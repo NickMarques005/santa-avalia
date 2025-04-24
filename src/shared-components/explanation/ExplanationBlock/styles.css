@@ -1,6 +1,9 @@
 .explanation-block {
+    display: flex;
+    flex-direction: column;
     text-align: center;
     padding-block: 6px;
+    gap: 10px;
 }
 
 .explanation-block h2{

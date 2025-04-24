@@ -3,6 +3,8 @@ import RolePage from '@pages/authentication/RolePage';
 import ProtectedAuthRoutes from './ProtectedAuthRoutes';
 import SignInPage from '@/pages/authentication/SignInPage';
 import SignUpPage from '@/pages/authentication/SignUpPage';
+import AccountVerifiedPage from '@/pages/authentication/AccountVerifiedPage/index';
+import VerifyAccountPage from '@/pages/authentication/VerifyAccountPage/index';
 
 
 const authRoutes: RouteObject[] = [
@@ -42,6 +44,14 @@ const authRoutes: RouteObject[] = [
             </ProtectedAuthRoutes>
         ),
     },
+    {
+        path: "/verificar-conta",
+        element: <VerifyAccountPage/>
+    },
+    {
+        path: "/verificar-conta/sucesso",
+        element: <AccountVerifiedPage/>
+    }
 ];
 
 export default authRoutes;

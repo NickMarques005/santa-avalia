@@ -13,6 +13,14 @@
     background: linear-gradient(00deg, #681e21, #490707);
 }
 
+.custom-success-background {
+    background: linear-gradient(125deg, #a54246, #203980);
+}
+
+.custom-error-background {
+    background: linear-gradient(125deg, #723335, #3b4a75);
+}
+
 .auth-content-container {
     height: 80%;
     width: 100%;

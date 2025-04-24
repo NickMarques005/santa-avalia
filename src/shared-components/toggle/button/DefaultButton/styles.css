@@ -1,0 +1,21 @@
+.default-button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, #607CD7, #FF1530);
+    border-radius: 15px;
+    font-weight: 700;
+    width: 100%;
+    padding-block: 1rem;
+    border: 1px solid #FFDADA;
+    transition: all 0.3s ease;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.default-label{
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+}

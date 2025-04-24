@@ -1,0 +1,11 @@
+.navigation-links {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.toggle-link {
+    background: linear-gradient(90deg, #7B2629, #47246A);
+    border-radius: 5rem;
+    padding: 10px;
+}

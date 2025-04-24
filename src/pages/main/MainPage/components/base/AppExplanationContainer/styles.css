@@ -1,0 +1,15 @@
+.app-explanation-container{
+    display: relative;
+    width: 100%;
+    flex-direction: column;
+}
+
+.main-title{
+    color: #FFFFFF;
+}
+
+.main-subtitle{
+    color: #F0D3D3;
+    font-weight: 500;
+    letter-spacing: 2px;
+}

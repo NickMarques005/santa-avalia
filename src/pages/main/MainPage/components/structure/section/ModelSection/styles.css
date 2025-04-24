@@ -1,0 +1,22 @@
+.model-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    height: 100vh;
+    z-index: 0;
+}
+
+.model-container {
+    position: relative;
+    top: 35px;
+    box-sizing: border-box;
+    height: 35rem;
+}
+
+.main-model-section {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    display: block;
+}

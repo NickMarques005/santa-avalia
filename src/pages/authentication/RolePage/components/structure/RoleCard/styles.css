@@ -1,0 +1,30 @@
+
+/* Role Page */
+
+.card-role{
+    max-width: 50%;
+    min-width: 26rem;
+    width: 30vw;
+    min-height: 26rem;
+    height: 50vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.role-explanation-container{
+    width: 70%;
+    min-height: 35%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.help-widget-card {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+}

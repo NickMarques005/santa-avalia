@@ -1,0 +1,51 @@
+.input-field-container {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #9E9CC1;
+    border-radius: 8px;
+    background-color: #f3f3f3;
+    padding: 0.45rem 0.75rem;
+    position: relative;
+    width: 100%;
+    gap: 0.5rem;
+    box-sizing: border-box;
+}
+
+.input-field-container .custom-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.input-icon--container-left, .input-icon--container-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.input-divider {
+    width: 1px;
+    height: 1.5rem;
+    background-color: #ccc;
+    margin-left: 0.5rem;
+}
+
+.input-field--input-core-container {
+    flex: 1;
+    display: flex;
+}
+
+.input-core {
+    flex: 1;
+    border: 0px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    background-color: transparent;
+    color: #635b5b;
+    outline: none;
+    transition: border-color 0.2s ease-in-out;
+    letter-spacing: 0.5px;
+}
+
+.input-core::placeholder {
+    color: #A29E9E;
+}

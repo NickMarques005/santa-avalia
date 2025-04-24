@@ -1,0 +1,17 @@
+.hero-section {
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-sizing: border-box;
+    width: 60%;
+}
+
+.section-wrapper{
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 15px;
+}

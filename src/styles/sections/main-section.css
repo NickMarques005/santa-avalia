@@ -1,0 +1,15 @@
+.main-container {
+    display: flex;
+    flex: 1;
+    background: linear-gradient(0deg, #A83234, #0d132a);
+    height: 100vh;
+    justify-content: center;
+}
+
+.content-container {
+    display: flex;
+    max-width: 85%;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}

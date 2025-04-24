@@ -1,0 +1,16 @@
+.main-header {
+    position: fixed;
+    top: 5rem; 
+    transform: translateY(-50%);
+    padding: 10px;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #FFFFFF, #FEEBEB);
+    justify-content: space-between;
+    display: inline-flex;
+    align-items: center;
+    max-width: 70%;
+    width: 50rem;
+    height: 2.5rem;
+    box-shadow: rgba(50, 50, 93, 0.50) 0px 20px 50px -10px, rgba(0, 0, 0, 0.3) 0px 15px 30px -15px;
+    z-index: 5;
+}

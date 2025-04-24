@@ -1,0 +1,14 @@
+.base-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+.base-icon .has-hover{
+    transition: transform 0.2s ease;
+}
+
+.base-icon .has-hover{
+    transform: scale(1.1);
+}

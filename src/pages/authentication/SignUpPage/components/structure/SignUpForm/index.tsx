@@ -31,7 +31,7 @@ const SignUpForm = ({
                     <ExplanationBlock
                         title={"Cadastrar"}
                         subTitle={`como ${userRole || "funcionário"}`}
-                        variant={""}
+                        variant={"custom-explanation-light"}
                     />
                 </div>
 
@@ -93,7 +93,7 @@ const SignUpForm = ({
                     <AuthPromptRedirect
                         promptText="Já possui uma conta?"
                         linkText="Entre agora"
-                        to="/entrar"
+                        to={"/auth/entrar"}
                         userRole={userRole}
                     />
                 </div>

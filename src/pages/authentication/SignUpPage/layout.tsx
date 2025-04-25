@@ -18,7 +18,7 @@ const SignUpLayout = () => {
 
     return (
         <div className={`auth-container ${authBackground}`}>
-            
+
             <div className={"sign-up-content-container"}>
                 <div className={"sign-up-form-section-container"}>
                     <AuthenticationHeader
@@ -31,7 +31,6 @@ const SignUpLayout = () => {
                         userRole={userRole}
                         loading={signUpLoading.loading}
                     />
-                    
                 </div>
                 <div className={"sign-up-background-container"}>
 

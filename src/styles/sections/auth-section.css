@@ -42,9 +42,8 @@
 .sign-up-form-section-container{
     display: flex;
     flex-direction: column;
-    width: 55%;
+    width: 48%;
     min-width: 38rem;
-    gap: 35px;
 }
 
 .sign-up-background-container {

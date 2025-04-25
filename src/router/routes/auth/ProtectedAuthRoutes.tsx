@@ -9,7 +9,7 @@ const ProtectedAuthRoutes = ({ children }: { children: JSX.Element }) => {
     console.log("User Role: ", userRole);
 
     if (!userRole) {
-        return <Navigate to="/quem-é-você" state={{ from: location }} replace />;
+        return <Navigate to="/auth/quem-é-você" state={{ from: location }} replace />;
     }
 
     return children;

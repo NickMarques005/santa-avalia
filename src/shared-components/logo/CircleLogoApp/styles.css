@@ -1,0 +1,7 @@
+.circle-logo-container{
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(0deg, #853030, #EB5555);
+}

@@ -2,16 +2,16 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     flex: 1;
     box-sizing: border-box;
-    
 }
 
 .sign-up-form-wrapper {
     display: flex;
     flex-direction: column;
     width: 22.6rem;
-    gap: 15px;
+    gap: 25px;
     box-sizing: border-box;
 }
 

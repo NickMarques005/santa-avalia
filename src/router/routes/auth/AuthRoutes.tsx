@@ -3,32 +3,32 @@ import RolePage from '@pages/authentication/RolePage';
 import ProtectedAuthRoutes from './ProtectedAuthRoutes';
 import SignInPage from '@/pages/authentication/SignInPage';
 import SignUpPage from '@/pages/authentication/SignUpPage';
-import AccountVerifiedPage from '@/pages/authentication/AccountVerifiedPage/index';
-import VerifyAccountPage from '@/pages/authentication/VerifyAccountPage/index';
+import AccountVerifiedPage from '@/pages/authentication/verify-account/AccountVerifiedPage/index';
+import VerifyAccountPage from '@/pages/authentication/verify-account/VerifyAccountPage/index';
 
 
 const authRoutes: RouteObject[] = [
     // Rota de escolha de papéis do usuário (avaliador, gerente ou admin)
     {
-        path: "/quem-é-você",
+        path: "/auth/quem-é-você",
         element: <RolePage />,
     },
     // Redirecionamentos da rota "quem-é-você"
     {
-        path: "/quem-e-voce",
-        element: <Navigate to="/quem-é-você" replace />,
+        path: "/auth/quem-e-voce",
+        element: <Navigate to="/auth/quem-é-você" replace />,
     },
     {
-        path: "/quem-é-voce",
-        element: <Navigate to="/quem-é-você" replace />,
+        path: "/auth/quem-é-voce",
+        element: <Navigate to="/auth/quem-é-você" replace />,
     },
     {
-        path: "/quem-e-você",
-        element: <Navigate to="/quem-é-você" replace />,
+        path: "/auth/quem-e-você",
+        element: <Navigate to="/auth/quem-é-você" replace />,
     },
     // Rota de Login
     {
-        path: "/entrar",
+        path: "/auth/entrar",
         element: (
             <ProtectedAuthRoutes>
                 <SignInPage />
@@ -37,7 +37,7 @@ const authRoutes: RouteObject[] = [
     },
     // Rota de Cadastro
     {
-        path: "/criar-conta",
+        path: "/auth/criar-conta",
         element: (
             <ProtectedAuthRoutes>
                 <SignUpPage />
@@ -45,11 +45,11 @@ const authRoutes: RouteObject[] = [
         ),
     },
     {
-        path: "/verificar-conta",
+        path: "/auth/verificar-conta",
         element: <VerifyAccountPage/>
     },
     {
-        path: "/verificar-conta/sucesso",
+        path: "/auth/verificar-conta/sucesso",
         element: <AccountVerifiedPage/>
     }
 ];

@@ -8,6 +8,7 @@ import RememberMeAndForgot from '../../../../auth-shared-components/RememberMeAn
 import AuthPromptRedirect from '../../../../auth-shared-components/AuthPromptRedirect';
 import ExplanationBlock from '@/shared-components/explanation/ExplanationBlock';
 import './styles.css';
+import AuthPageLinks from '@/resources/links/AuthPageLinks';
 
 interface SignInFormProps {
     signInForm: SignInFormState;
@@ -87,7 +88,7 @@ const SignInForm = ({
                 <AuthPromptRedirect
                     promptText="Não tem uma conta?"
                     linkText="Cadastre-se"
-                    to="/criar-conta"
+                    to={"/auth/criar-conta"}
                     userRole={userRole}
                 />
             </div>

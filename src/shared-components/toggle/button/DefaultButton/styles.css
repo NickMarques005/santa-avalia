@@ -3,14 +3,19 @@
     align-items: center;
     justify-content: center;
     background: linear-gradient(90deg, #607CD7, #FF1530);
-    border-radius: 15px;
+    border-radius: 40px;
     font-weight: 700;
     width: 100%;
     padding-block: 1rem;
     border: 1px solid #FFDADA;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     gap: 0.5rem;
     cursor: pointer;
+}
+
+.default-button:hover{
+    transform: scale(1.02);
+    background: linear-gradient(90deg, #738ee6, #f3495d);
 }
 
 .default-label{

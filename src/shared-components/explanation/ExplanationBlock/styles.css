@@ -3,11 +3,11 @@
     flex-direction: column;
     text-align: center;
     padding-block: 6px;
-    gap: 10px;
+    gap: 4px;
 }
 
 .explanation-block h2{
-    line-height: 1.2;
+    line-height: 1;
     font-size: 26px;
 }
 
@@ -22,4 +22,12 @@
     color: #A4ADC0;
     font-size: 18px;
     font-weight: 500;
+}
+
+.custom-explanation-light .explanation-title{
+    color: white;
+}
+
+.custom-explanation-light .explanation-subTitle{
+    color: rgb(214, 200, 200);
 }

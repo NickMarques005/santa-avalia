@@ -13,6 +13,7 @@ interface InputFieldProps {
     iconColor?: string;
     inputVariant?: string;
     disabled?: boolean;
+    variant?: "custom-generic-input-rounded"
 }
 
 const InputField = ({
@@ -25,10 +26,11 @@ const InputField = ({
     iconRightName,
     iconSize = 20,
     iconColor = "#444",
-    disabled = false
+    disabled = false,
+    variant
 }: InputFieldProps) => {
     return (
-        <div className={`input-field-container ${disabled && "custom-disabled"}`}>
+        <div className={`input-field-container ${variant && variant} ${disabled && "custom-disabled"}`}>
             {iconLeftName && (
                 <div className="input-icon--container-left">
                     <BaseIcon

@@ -4,7 +4,7 @@
     border: 1.5px solid #9E9CC1;
     border-radius: 8px;
     background-color: #f3f3f3;
-    padding: 0.45rem 0.75rem;
+    padding: 0.6rem 0.8rem;
     position: relative;
     width: 100%;
     gap: 0.5rem;
@@ -48,4 +48,26 @@
 
 .input-core::placeholder {
     color: #A29E9E;
+}
+
+.custom-generic-input-rounded {
+    padding: 0.8rem;
+    border-radius: 50px;
+    inline-size: 100%;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    margin-block: 0px;
+    border-radius: 5px;
+    padding: 15px;
+    background-color: #3b121291;
+    border: 1px solid #c5abab;
+}
+
+.custom-generic-input-rounded input{
+    color: white;
+    font-size: 16px;
+}
+
+.custom-generic-input-rounded input::placeholder{
+    color: #b3b1b1;
 }

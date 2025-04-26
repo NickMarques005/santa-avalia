@@ -6,11 +6,11 @@
 }
 
 .custom-admin-background {
-    background: linear-gradient(00deg, #1e3e68, #200749);
+    background: linear-gradient(-30deg, #1e3e68, #200749);
 }
 
 .custom-default-background{
-    background: linear-gradient(00deg, #681e21, #490707);
+    background: linear-gradient(-30deg, #681e21, #211e4c);
 }
 
 .custom-success-background {

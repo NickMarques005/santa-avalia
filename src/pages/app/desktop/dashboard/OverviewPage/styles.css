@@ -1,0 +1,8 @@
+.overview-container {
+    width: 100%;
+    height: 100%;
+    padding: 2rem;
+    background: linear-gradient(135deg, #FAEDED, #FAFBFF);
+    overflow-y: auto;
+    box-sizing: border-box;
+}

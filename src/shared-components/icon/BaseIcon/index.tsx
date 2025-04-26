@@ -7,7 +7,8 @@ export const BaseIcon: React.FC<BaseIconProps> = ({
     name, 
     size = 24, 
     color = "black",
-    hasHover = false
+    hasHover = false,
+    style
 }) => {
     const IconComponent = (Icons as any)[name];
 
@@ -16,5 +17,5 @@ export const BaseIcon: React.FC<BaseIconProps> = ({
         return null;
     }
 
-    return <IconComponent size={size} color={color} className={`base-icon ${hasHover && "has-hover"}`} />;
+    return <IconComponent style={style} size={size} color={color} className={`base-icon ${hasHover && "has-hover"}`} />;
 };

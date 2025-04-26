@@ -1,0 +1,39 @@
+.sso-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.sso-divider {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 0.5rem;
+}
+
+.sso-line {
+    flex: 1;
+    height: 1px;
+    background-color: #ccc;
+}
+
+.sso-default-text {
+    font-size: 0.85rem;
+    color: #AA9292;
+    white-space: nowrap;
+}
+
+.sso-light-text {
+    font-size: 0.85rem;
+    color: #d2d7e6;
+    white-space: nowrap;
+}
+
+.sso-buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+}

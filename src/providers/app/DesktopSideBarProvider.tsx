@@ -1,44 +1,53 @@
-import DesktopSidebar from "@/shared-components/sidebar/DesktopSidebar/index";
 import React, { useState, createContext, useContext } from "react";
-import { ProSidebarProvider } from "react-pro-sidebar";
+import { useLocation } from "react-router-dom";
 
-interface DesktopSidebarProviderProps{
+interface DesktopSidebarContextType {
+  rtl: boolean;
+  collapsed: boolean;
+  desktopLocation: ReturnType<typeof useLocation>;
+  handleToggleSidebarCollapse: () => void;
+  handleToggleSidebarRtl: () => void;
+}
+
+interface DesktopSidebarProviderProps {
   children: React.ReactNode;
 }
 
-const DesktopSidebarContext = createContext({});
+const DesktopSidebarContext = createContext<DesktopSidebarContextType | undefined>(undefined);
 
 export const DesktopSidebarProvider = ({ children }: DesktopSidebarProviderProps) => {
-  const [sidebarRTL, setSidebarRTL] = useState(false);
-  const [sidebarBackgroundColor, setSidebarBackgroundColor] = useState(undefined);
-  const [sidebarImage, setSidebarImage] = useState(undefined);
+  const [rtl, setRtl] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const desktopLocation = useLocation();
+
+  const handleToggleSidebarCollapse = () => {
+    setCollapsed((prev) => !prev);
+  };
+
+  const handleToggleSidebarRtl = () => {
+    setRtl((prev) => !prev);
+  };
 
   return (
-    <ProSidebarProvider>
-      <DesktopSidebarContext.Provider
-        value={{
-          sidebarBackgroundColor,
-          setSidebarBackgroundColor,
-
-          sidebarImage,
-          setSidebarImage,
-
-          sidebarRTL,
-          setSidebarRTL,
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            flexDirection: sidebarRTL ? "row-reverse" : "row",
-          }}
-        >
-          <DesktopSidebar/>
-          {children}
-        </div>
-      </DesktopSidebarContext.Provider>
-    </ProSidebarProvider>
+    <DesktopSidebarContext.Provider
+      value={{
+        rtl,
+        collapsed,
+        desktopLocation,
+        handleToggleSidebarCollapse,
+        handleToggleSidebarRtl,
+      }}
+    >
+      {children}
+    </DesktopSidebarContext.Provider>
   );
 };
 
-export const useSidebarContext = () => useContext(DesktopSidebarContext);
+// Hook seguro com validação
+export const useDesktopSidebar = () => {
+  const context = useContext(DesktopSidebarContext);
+  if (!context) {
+    throw new Error("useDesktopSidebar must be used within a DesktopSidebarProvider");
+  }
+  return context;
+};

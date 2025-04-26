@@ -3,4 +3,5 @@ export interface BaseIconProps {
     size?: number;
     color?: string;
     hasHover?: boolean;
+    style?: React.CSSProperties | undefined;
 }

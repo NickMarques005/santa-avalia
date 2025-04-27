@@ -1,28 +1,22 @@
-import { NavigationLinkStructure } from "../../types/components/LinkTypes";
-
-const mainPageLinks = {
-    MAIN_LINK: "/",
-    EVENT_LINK: "eventos",
-    HELP_LINK: "ajuda",
-    ABOUT_LINK: "sobre"
-}
+import { NavigationLinkStructure } from "@/types/components/LinkTypes";
+import MainPaths from "../paths/mainPaths";
 
 const mainNavigationLinks: NavigationLinkStructure[] = [
     {
         label: "Eventos",
-        href: mainPageLinks.EVENT_LINK,
+        href: MainPaths.EVENTS,
         variant: "light-link"
     },
     {
         label: "Ajuda",
-        href: mainPageLinks.HELP_LINK,
+        href: MainPaths.HELP,
         variant: "light-link"
     },
     {
         label: "Sobre",
-        href: mainPageLinks.ABOUT_LINK,
+        href: MainPaths.ABOUT,
         variant: "light-link"
     }
 ]
 
-export default { mainNavigationLinks, mainPageLinks };
+export default mainNavigationLinks;

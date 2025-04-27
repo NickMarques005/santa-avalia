@@ -8,18 +8,19 @@ interface SSOButtonProps {
     type?: "submit" | "reset" | "button";
     provider: SSOProvider;
     variant?: string;
+    disabled?: boolean;
 }
 
 export default function SSOButton({
     onClick,
     type = "button",
     provider,
-    variant
+    variant,
+    disabled
 }: SSOButtonProps) {
 
     const validateProviderIcon = (provider: SSOProvider) => {
-        switch(provider)
-        {
+        switch (provider) {
             case "google":
                 return images.authentication_images.single_signon_google_icon;
             case "microsoft":
@@ -34,7 +35,10 @@ export default function SSOButton({
     const providerIcon = validateProviderIcon(provider);
 
     return (
-        <button className={`sso-button ${variant && variant}`} onClick={onClick} type={type}>
+        <button
+            disabled={disabled}
+            className={`sso-button ${variant && variant} ${disabled && "disabled"}`}
+            onClick={onClick} type={type}>
             <img
                 src={providerIcon}
                 alt={`${provider} logo`}

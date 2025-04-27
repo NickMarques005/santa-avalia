@@ -5,14 +5,12 @@ import NavigationLinks from "@shared-components/navigation/NavigationLinks";
 import "./styles.css";
 
 const MainPageHeader = () => {
-    const mainPageNavigationLinks = MainPageLinks.mainNavigationLinks;
-    const mainPageAuthenticationLinks = AuthPageLinks.authenticationNavigationLinks;
 
     return (
         <header className="main-header">
             <LogoApp isLink={true}/>
-            <NavigationLinks links={mainPageNavigationLinks} />
-            <NavigationLinks links={mainPageAuthenticationLinks} />
+            <NavigationLinks links={MainPageLinks} />
+            <NavigationLinks links={AuthPageLinks} />
         </header>
     );
 };

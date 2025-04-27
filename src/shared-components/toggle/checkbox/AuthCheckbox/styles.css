@@ -37,6 +37,11 @@
     border-color: #f45959;
 }
 
+.auth-checkbox-container.disabled{
+    opacity: 0.85;
+    pointer-events: none;
+}
+
 .checkbox-admin input[type="checkbox"]:checked {
     background-color: #5988f4;
     border-color: #595cf4;

@@ -32,6 +32,7 @@ const RememberMeAndForgot = ({
                 checked={remember}
                 onChange={onToggleRemember}
                 isAdmin={isAdmin}
+                disabled={loading}
             />
             <AuthLink
                 to={forgotPasswordPath}

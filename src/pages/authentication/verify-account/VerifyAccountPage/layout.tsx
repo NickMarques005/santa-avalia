@@ -4,12 +4,19 @@ import "./styles.css";
 import LogoApp from "@/shared-components/logo/LogoApp/index";
 import InputField from "@/shared-components/input/InputField/index";
 import DefaultButton from "@/shared-components/toggle/button/DefaultButton/index";
+import { useResendAccountVerification } from "@/hooks/auth/useResendAccountToken";
+import FormInputField from "@/shared-components/input/FormInputField";
 
 const VerifyAccountLayout = () => {
 
     const verifyAccountLoading = useLoading(false);
     const customBackground = verifyAccountLoading.loading ?
         "custom-success-background" : "custom-error-background";
+
+    const { 
+        emailToResend,
+        handleEmailInputChange
+    } = useResendAccountVerification();
 
     return (
         <div className={`auth-container ${customBackground}`}>
@@ -48,7 +55,9 @@ const VerifyAccountLayout = () => {
                                     <div className={"input-title"}>
                                         <span>{"Email ou nome do usuário"}</span>
                                     </div>
-                                    <InputField
+                                    <FormInputField
+                                        value={emailToResend}
+                                        onChange={handleEmailInputChange()}
                                         placeholder={"Email ou nome do usuário"}
                                         variant={"custom-generic-input-rounded"}
                                     />

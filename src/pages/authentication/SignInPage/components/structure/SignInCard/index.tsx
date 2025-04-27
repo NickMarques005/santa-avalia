@@ -1,29 +1,21 @@
-import { ChangeEvent } from 'react';
-import { SignInFormState } from '@/types/auth/AuthFormTypes';
 import images from '@/utils/ui/images/images';
 import { UserRole } from '@/types/auth/UserRoleTypes';
 import { IconBubble } from '@/shared-components/bubble/IconBubble';
 import SignInForm from '../SignInForm';
 import './styles.css';
+import { SignInFormLogic } from '@/hooks/auth/useSignInForm';
+import AuthPaths from '@/resources/paths/authPaths';
 
 interface SignCardProps {
     background_img: string;
     userRole: UserRole;
-    signInForm: SignInFormState;
-    handleInputChange: (field: keyof SignInFormState) => (e: ChangeEvent<HTMLInputElement>) => void;
-    handleToggleRememberMe: (checked: boolean) => void;
-    onFormSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
-    loading: boolean;
+    signInFormLogic: SignInFormLogic;
 }
 
 const SignInCard = ({
     background_img,
     userRole,
-    signInForm,
-    handleInputChange,
-    handleToggleRememberMe,
-    onFormSubmit,
-    loading,
+    signInFormLogic
 }: SignCardProps) => {
     const logoImageUnisantaWhite = images.generic_images.logo.unisanta_logo_original_icon_white;
 
@@ -39,13 +31,18 @@ const SignInCard = ({
             </div>
 
             <SignInForm
-                signInForm={signInForm}
-                handleInputChange={handleInputChange}
-                handleToggleRememberMe={handleToggleRememberMe}
-                forgotPasswordPath="/esqueceu-senha"
-                onFormSubmit={onFormSubmit}
+                signInForm={signInFormLogic.signInForm}
+                handleInputChange={signInFormLogic.handleInputChange}
+                handleToggleRememberMe={signInFormLogic.handleToggleRememberMe}
+                forgotPasswordPath={AuthPaths.FORGOT_PASSWORD}
+                onFormSubmit={signInFormLogic.onFormSubmit}
                 userRole={userRole}
-                loading={loading}
+                signInLoading={signInFormLogic.signInLoading}
+                signInFormValidation={signInFormLogic.signInFormValidation}
+                showPasswords={signInFormLogic.showPasswords}
+                togglePasswordVisibility={signInFormLogic.togglePasswordVisibility}
+                signInFormErrors={signInFormLogic.signInFormErrors}
+                signInFormInputFieldValidation={signInFormLogic.signInFormInputFieldValidation}
             />
         </div>
     )

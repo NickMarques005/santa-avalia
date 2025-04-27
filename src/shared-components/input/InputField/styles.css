@@ -11,8 +11,8 @@
     box-sizing: border-box;
 }
 
-.input-field-container .custom-disabled {
-    opacity: 0.5;
+.input-field-container.custom-disabled {
+    opacity: 0.6;
     pointer-events: none;
 }
 
@@ -20,6 +20,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.input-icon-pressable{
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.input-icon-pressable:hover{
+    transform: scale(1.1);
 }
 
 .input-divider {
@@ -70,4 +79,24 @@
 
 .custom-generic-input-rounded input::placeholder{
     color: #b3b1b1;
+}
+
+.input-core:-webkit-autofill,
+.input-core:-webkit-autofill:hover,
+.input-core:-webkit-autofill:focus,
+.input-core:-webkit-autofill:active {
+    background-color: transparent !important;
+    -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+    -webkit-text-fill-color: #635b5b !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.custom-generic-input-rounded input:-webkit-autofill,
+.custom-generic-input-rounded input:-webkit-autofill:hover,
+.custom-generic-input-rounded input:-webkit-autofill:focus,
+.custom-generic-input-rounded input:-webkit-autofill:active {
+    background-color: transparent !important;
+    -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+    -webkit-text-fill-color: white !important;
+    transition: background-color 5000s ease-in-out 0s;
 }

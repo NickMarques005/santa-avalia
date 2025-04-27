@@ -1,0 +1,10 @@
+.form-input-field-container {
+    width: 100%;
+}
+
+.form-input-field-error {
+    color: #FF4D4F;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    margin-left: 0.5rem;
+}

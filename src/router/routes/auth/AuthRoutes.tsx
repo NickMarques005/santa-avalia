@@ -5,30 +5,31 @@ import SignInPage from '@/pages/authentication/SignInPage';
 import SignUpPage from '@/pages/authentication/SignUpPage';
 import AccountVerifiedPage from '@/pages/authentication/verify-account/AccountVerifiedPage/index';
 import VerifyAccountPage from '@/pages/authentication/verify-account/VerifyAccountPage/index';
+import AuthPaths from '@/resources/paths/authPaths';
 
 
-const authRoutes: RouteObject[] = [
+const AuthRoutes: RouteObject[] = [
     // Rota de escolha de papéis do usuário (avaliador, gerente ou admin)
     {
-        path: "/auth/quem-é-você",
+        path: AuthPaths.ROLE_SELECTION,
         element: <RolePage />,
     },
     // Redirecionamentos da rota "quem-é-você"
     {
         path: "/auth/quem-e-voce",
-        element: <Navigate to="/auth/quem-é-você" replace />,
+        element: <Navigate to={AuthPaths.ROLE_SELECTION} replace />,
     },
     {
         path: "/auth/quem-é-voce",
-        element: <Navigate to="/auth/quem-é-você" replace />,
+        element: <Navigate to={AuthPaths.ROLE_SELECTION} replace />,
     },
     {
         path: "/auth/quem-e-você",
-        element: <Navigate to="/auth/quem-é-você" replace />,
+        element: <Navigate to={AuthPaths.ROLE_SELECTION} replace />,
     },
     // Rota de Login
     {
-        path: "/auth/entrar",
+        path: AuthPaths.SIGNIN,
         element: (
             <ProtectedAuthRoutes>
                 <SignInPage />
@@ -37,7 +38,7 @@ const authRoutes: RouteObject[] = [
     },
     // Rota de Cadastro
     {
-        path: "/auth/criar-conta",
+        path: AuthPaths.SIGNUP,
         element: (
             <ProtectedAuthRoutes>
                 <SignUpPage />
@@ -45,13 +46,13 @@ const authRoutes: RouteObject[] = [
         ),
     },
     {
-        path: "/auth/verificar-conta",
+        path: AuthPaths.VERIFY_ACCOUNT,
         element: <VerifyAccountPage/>
     },
     {
-        path: "/auth/verificar-conta/sucesso",
+        path: AuthPaths.VERIFY_ACCOUNT_SUCCESS,
         element: <AccountVerifiedPage/>
     }
 ];
 
-export default authRoutes;
+export default AuthRoutes;

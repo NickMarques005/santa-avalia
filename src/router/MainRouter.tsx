@@ -1,11 +1,10 @@
 import { BrowserRouter } from 'react-router-dom';
-import AppRoutes from './routes/AppRoutes';
-
+import RootRoutes from './routes/RootRoutes';
 
 const MainRouter = () => {
     return (
         <BrowserRouter>
-            <AppRoutes/>
+            <RootRoutes/>
         </BrowserRouter>
 
     );

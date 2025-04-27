@@ -1,4 +1,4 @@
-import { RouteObject } from 'react-router-dom';
+import { Navigate, RouteObject } from 'react-router-dom';
 import OverviewPage from '@/pages/app/desktop/dashboard/OverviewPage';
 import PendingEventsPage from '@/pages/app/desktop/dashboard/PendingEventsPage';
 import MyEventsPage from '@/pages/app/desktop/events/MyEventsPage';
@@ -7,44 +7,49 @@ import MyEvaluationsPage from '@/pages/app/desktop/events/MyEvaluationsPage';
 import FormsPage from '@/pages/app/desktop/events/FormsPage';
 import ImportantNoticesPage from '@/pages/app/desktop/notifications/ImportantNoticesPage';
 import ManageUsersPage from '@/pages/app/desktop/administration/ManageUsersPage';
+import { DesktopPaths } from '@/resources/paths/app/desktopPaths';
 
 
 
-const desktopRoutes: RouteObject[] = [
+const DesktopRoutes: RouteObject[] = [
     {
-        path: "/desktop",
+        path: DesktopPaths.ROOT.replace("/", ""),
         element: <DesktopPageStructure />,
         children: [
             {
-                path: "dashboard/visao-geral",
+                index: true,
+                element: <Navigate to={DesktopPaths.DASHBOARD_OVERVIEW.replace(`${DesktopPaths.ROOT}/`, "")} replace />
+            },
+            {
+                path: DesktopPaths.DASHBOARD_OVERVIEW.replace(`${DesktopPaths.ROOT}/`, ""),
                 element: <OverviewPage />,
             },
             {
-                path: "dashboard/eventos-pendentes",
+                path: DesktopPaths.DASHBOARD_PENDING_EVENTS.replace(`${DesktopPaths.ROOT}/`, ""),
                 element: <PendingEventsPage />,
             },
             {
-                path: "eventos/meus-eventos",
+                path: DesktopPaths.EVENTS_MY_EVENTS.replace(`${DesktopPaths.ROOT}/`, ""),
                 element: <MyEventsPage />,
             },
             {
-                path: "eventos/minhas-avaliacoes",
+                path: DesktopPaths.EVENTS_MY_EVALUATIONS.replace(`${DesktopPaths.ROOT}/`, ""),
                 element: <MyEvaluationsPage />,
             },
             {
-                path: "eventos/formularios",
+                path: DesktopPaths.EVENTS_FORMS.replace(`${DesktopPaths.ROOT}/`, ""),
                 element: <FormsPage />,
             },
             {
-                path: "notificacoes/avisos-importantes",
+                path: DesktopPaths.NOTIFICATIONS_IMPORTANT_NOTICES.replace(`${DesktopPaths.ROOT}/`, ""),
                 element: <ImportantNoticesPage />,
             },
             {
-                path: "admin/gerenciar-usuarios",
+                path: DesktopPaths.ADMIN_MANAGE_USERS.replace(`${DesktopPaths.ROOT}/`, ""),
                 element: <ManageUsersPage />,
             }
         ]
     }
 ];
 
-export default desktopRoutes;
+export default DesktopRoutes;

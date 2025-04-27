@@ -1,11 +1,8 @@
-import { AuthenticationService } from "../../../resources/api/services/AuthenticationService";
-import { Response } from "../../../types/api/ResponseTypes";
-import { Request_CheckUserAccountArgs, Request_CreateSessionArgs, Request_SignUpArgs, Request_SSOArgs } from "../../../types/api/services/ServiceAuthTypes";
-import { SetLoading } from "../../../types/loading/LoadingTypes";
+import { AuthenticationService } from "@resources/api/services/AuthenticationService";
+import { Response } from "@/types/api/ResponseTypes";
+import { Request_CheckUserAccountArgs, Request_CreateSessionArgs, Request_SignUpArgs, Request_SSOArgs } from "@/types/api/services/ServiceAuthTypes";
+import { SetLoading } from "@/types/loading/LoadingTypes";
 import { useRequest } from "../UseRequest";
-
-
-
 
 export const UseAuthService = (setLoading: SetLoading) => {
     const { HandleRequest } = useRequest();

@@ -1,24 +1,19 @@
 import { NavigationLinkStructure } from "../../types/components/LinkTypes";
-
-const authenticationPageLinks = {
-    SIGNIN_LINK: "auth/entrar",
-    SIGNUP_LINK: "auth/criar-conta",
-    ROLE_LINK: "auth/quem-é-você",
-}
+import AuthPaths from "../paths/authPaths";
 
 const authenticationNavigationLinks: NavigationLinkStructure[] = [
     {
         label: "Entrar",
-        href: authenticationPageLinks.SIGNIN_LINK,
+        href: AuthPaths.SIGNIN,
         variant: "dark-link"
     },
     {
         label: "Criar Conta",
-        href: authenticationPageLinks.SIGNUP_LINK,
+        href: AuthPaths.SIGNUP,
         variant: "white-link",
         toggleVariant: "",
         isToggle: true
     }
 ]
 
-export default { authenticationNavigationLinks, authenticationPageLinks }
+export default authenticationNavigationLinks;

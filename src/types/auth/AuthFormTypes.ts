@@ -10,3 +10,12 @@ export interface SignInFormState {
     password: string;
     rememberMe: boolean;
 }
+
+export interface ShowPasswordSignUpState {
+    password: boolean;
+    confirmPassword: boolean;
+}
+
+export interface ShowPasswordSignInState {
+    password: boolean;
+}

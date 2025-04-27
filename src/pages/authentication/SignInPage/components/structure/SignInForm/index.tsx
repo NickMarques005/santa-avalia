@@ -1,5 +1,5 @@
 
-import { SignInFormState } from '@/types/auth/AuthFormTypes';
+import { ShowPasswordSignInState, SignInFormState } from '@/types/auth/AuthFormTypes';
 import { UserRole } from '@/types/auth/UserRoleTypes';
 import InputField from '@/shared-components/input/InputField';
 import SingleSignOnContainer from '../../../../auth-shared-components/SingleSignOnContainer';
@@ -8,16 +8,13 @@ import RememberMeAndForgot from '../../../../auth-shared-components/RememberMeAn
 import AuthPromptRedirect from '../../../../auth-shared-components/AuthPromptRedirect';
 import ExplanationBlock from '@/shared-components/explanation/ExplanationBlock';
 import './styles.css';
-import AuthPageLinks from '@/resources/links/AuthPageLinks';
+import AuthPaths from '@/resources/paths/authPaths';
+import { SignInFormLogic } from '@/hooks/auth/useSignInForm';
+import FormInputField from '@/shared-components/input/FormInputField';
 
-interface SignInFormProps {
-    signInForm: SignInFormState;
-    handleInputChange: (field: keyof SignInFormState) => (e: React.ChangeEvent<HTMLInputElement>) => void;
-    handleToggleRememberMe: (checked: boolean) => void;
+interface SignInFormProps extends SignInFormLogic {
     forgotPasswordPath: string;
-    onFormSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
     userRole: UserRole;
-    loading: boolean;
 }
 
 const SignInForm = ({
@@ -27,8 +24,16 @@ const SignInForm = ({
     forgotPasswordPath,
     onFormSubmit,
     userRole,
-    loading
+    signInLoading,
+    signInFormValidation,
+    showPasswords,
+    togglePasswordVisibility,
+    signInFormErrors,
+    signInFormInputFieldValidation
 }: SignInFormProps) => {
+
+    const isFormValid = signInFormValidation(signInForm);
+
     return (
         <form className="sign-in-form-container" onSubmit={onFormSubmit}>
             <div className="sign-in-form-title-container">
@@ -40,7 +45,7 @@ const SignInForm = ({
             </div>
 
             <div className="sign-in-form-inputs-container">
-                <InputField
+                <FormInputField
                     id="email"
                     type="email"
                     placeholder="Email"
@@ -48,20 +53,26 @@ const SignInForm = ({
                     onChange={handleInputChange("email")}
                     iconLeftName="FaEnvelope"
                     iconColor="#A29E9E"
-                    disabled={loading}
+                    disabled={signInLoading.loading}
+                    errorMessage={signInFormErrors.email}
+                    onBlur={() => {signInFormInputFieldValidation("email")}}
                 />
-                <InputField
+                <FormInputField
                     id="password"
-                    type="password"
+                    type={showPasswords.password ? "text" : "password"}
                     placeholder="Senha"
                     value={signInForm.password}
                     onChange={handleInputChange("password")}
                     iconLeftName="FaKey"
                     iconColor="#A29E9E"
-                    disabled={loading}
+                    iconRightName={showPasswords.password ? "FaEye" : "FaEyeSlash"}
+                    onIconRightPress={() => togglePasswordVisibility("password")}
+                    disabled={signInLoading.loading}
+                    errorMessage={signInFormErrors.password}
+                    onBlur={() => {signInFormInputFieldValidation("password")}}
                 />
                 <RememberMeAndForgot
-                    loading={loading}
+                    loading={signInLoading.loading}
                     remember={signInForm.rememberMe}
                     onToggleRemember={handleToggleRememberMe}
                     forgotPasswordPath={forgotPasswordPath}
@@ -70,10 +81,15 @@ const SignInForm = ({
             </div>
 
             <div className="sign-in-form-submit-container">
-                <AuthButton 
+                <AuthButton
+                    style={{
+                        opacity: signInFormValidation(signInForm) ? 1 : 0.5
+                    }}
                     type="submit"
                     textLabel={"ENTRAR"}
                     userRole={userRole}
+                    disabled={!isFormValid}
+                    loading={signInLoading.loading}
                 />
             </div>
 
@@ -82,13 +98,13 @@ const SignInForm = ({
                     onGoogleSignIn={() => console.log("Google Login")}
                     onMicrosoftSignIn={() => console.log("Microsoft Login")}
                     userRole={userRole}
-                    loading={loading}
+                    loading={signInLoading.loading}
                 />
 
                 <AuthPromptRedirect
                     promptText="Não tem uma conta?"
                     linkText="Cadastre-se"
-                    to={"/auth/criar-conta"}
+                    to={AuthPaths.SIGNUP}
                     userRole={userRole}
                 />
             </div>

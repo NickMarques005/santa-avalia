@@ -91,6 +91,10 @@
     margin-bottom: 5%;
 }
 
+.menu-item-custom.unique-item{
+    border-radius: 15px;
+}
+
 .sidebar-account-img-container {
     display: flex;
     align-items: center;

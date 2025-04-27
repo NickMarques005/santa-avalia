@@ -8,13 +8,7 @@ import "@styles/sections/auth-section.css";
 const SignInLayout = () => {
 
     const { userRole, clearRole } = useUserRole();
-    const {
-        signInForm,
-        handleInputChange,
-        onFormSubmit,
-        handleToggleRememberMe,
-        signInLoading,
-    } = useSignInForm();
+    const signInFormLogic = useSignInForm();
     const signInBackgroundImage = images.generic_images.background.sign_in_santa_background;
     const authBackground = userRole == "administrador" ? "custom-admin-background" : "custom-default-background";
     
@@ -27,11 +21,7 @@ const SignInLayout = () => {
                 <SignInCard
                     background_img={signInBackgroundImage}
                     userRole={userRole}
-                    signInForm={signInForm}
-                    handleInputChange={handleInputChange}
-                    onFormSubmit={onFormSubmit}
-                    handleToggleRememberMe={handleToggleRememberMe}
-                    loading={signInLoading.loading}
+                    signInFormLogic={signInFormLogic}
                 />                    {/* Card de Login */}
             </div>
         </div>

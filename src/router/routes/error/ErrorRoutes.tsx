@@ -2,7 +2,7 @@ import GenericErrorPage from '@/pages/error/GenericErrorPage/index';
 import NotFoundErrorPage from '@/pages/error/NotFoundPage/index';
 import { Navigate, RouteObject } from 'react-router-dom';
 
-const errorRoutes: RouteObject[] = [
+const ErrorRoutes: RouteObject[] = [
     // Rota de erro genérico
     {
         path: "/erro",
@@ -14,4 +14,4 @@ const errorRoutes: RouteObject[] = [
     },
 ];
 
-export default errorRoutes;
+export default ErrorRoutes;

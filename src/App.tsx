@@ -1,10 +1,15 @@
+import { Toaster } from 'react-hot-toast';
 import './App.css'
 import MainRouter from './router/MainRouter';
 
 const App = () => {
 
   return (
-    <MainRouter/>
+    <>
+      <Toaster position="bottom-center" reverseOrder={false} />
+      <MainRouter/>
+    </>
+    
   )
 }
 

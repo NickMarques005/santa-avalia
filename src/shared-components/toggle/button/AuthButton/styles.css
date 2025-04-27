@@ -4,14 +4,22 @@
     font-weight: 700;
     font-size: 16px;
     width: 100%;
-    padding-block: 0.8rem;
+    height: 3rem;
     border: 1px solid #FFDADA;
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
     cursor: pointer;
+}
+
+.button-auth-form.disabled{
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.button-auth-form.disabled label{
+    cursor: not-allowed;
 }
 
 .auth-label{

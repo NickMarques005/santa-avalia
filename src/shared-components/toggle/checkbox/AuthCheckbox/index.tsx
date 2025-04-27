@@ -6,6 +6,7 @@ interface AuthCheckboxProps {
     checked: boolean;
     onChange: (checked: boolean) => void;
     isAdmin?: boolean;
+    disabled?: boolean;
 }
 
 const AuthCheckbox = ({
@@ -14,12 +15,14 @@ const AuthCheckbox = ({
     checked,
     onChange,
     isAdmin = false,
+    disabled = false
 }: AuthCheckboxProps) => {
     const variant = isAdmin ? "checkbox-admin" : "";
 
     return (
-        <label htmlFor={id} className={`auth-checkbox-container ${variant}`}>
+        <label htmlFor={id} className={`auth-checkbox-container ${variant} ${disabled && "disabled"}`}>
             <input
+                disabled={disabled}
                 type="checkbox"
                 id={id}
                 checked={checked}

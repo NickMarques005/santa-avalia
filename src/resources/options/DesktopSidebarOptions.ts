@@ -1,35 +1,47 @@
-import { SidebarStructure } from "@/types/components/SIdeBarTypes";
+import { SidebarSettingsStructure, SidebarStructure } from "@/types/components/SIdeBarTypes";
+import { CompleteDesktopPaths } from "../paths/app/desktopPaths";
+import { SettingsPaths } from "../paths/app/settingsPaths";
 
 export const desktopSidebarOptions: SidebarStructure[] = [
     {
         title: "Dashboard",
-        icon: "FaTachographDigital",
         items: [
-            { label: "Visão Geral", path: "/desktop/dashboard/visao-geral", icon: "FaChartPie" },
-            { label: "Eventos Pendentes", path: "/desktop/dashboard/eventos-pendentes", icon: "FaClock" },
+            { label: "Visão Geral", path: `${CompleteDesktopPaths.DASHBOARD_OVERVIEW}`, icon: "FaChartPie" },           //Exemplo de Path que irá retornar: /app/desktop/dashboard/visão-geral
+            { label: "Eventos Pendentes", path: `${CompleteDesktopPaths.DASHBOARD_PENDING_EVENTS}`, icon: "FaClock" },
         ],
     },
     {
         title: "Eventos",
-        icon: "FaCalendarCheck",
         items: [
-            { label: "Meus Eventos", path: "/desktop/eventos/meus-eventos", icon: "FaCalendarDay" },
-            { label: "Minhas Avaliações", path: "/desktop/eventos/minhas-avaliacoes", icon: "FaStar" },
-            { label: "Formulários", path: "/desktop/eventos/formularios", icon: "FaWpforms" },
+            { label: "Meus Eventos", path: `${CompleteDesktopPaths.EVENTS_MY_EVENTS}`, icon: "FaCalendarDay" },
+            { label: "Minhas Avaliações", path: `${CompleteDesktopPaths.EVENTS_MY_EVALUATIONS}`, icon: "FaStar" },
+            { label: "Formulários", path: `${CompleteDesktopPaths.EVENTS_FORMS}`, icon: "FaWpforms" },
         ],
     },
     {
         title: "Notificações",
-        icon: "FaBell",
         items: [
-            { label: "Avisos Importantes", path: "/desktop/notificacoes/avisos-importantes", icon: "FaRegBell" },
+            { label: "Avisos Importantes", path: `${CompleteDesktopPaths.NOTIFICATIONS_IMPORTANT_NOTICES}`, icon: "FaRegBell" },
         ],
     },
     {
         title: "Administração",
-        icon: "FaUserShield",
         items: [
-            { label: "Gerenciar Usuários", path: "/desktop/admin/gerenciar-usuarios", icon: "FaUsersGear" },
+            { label: "Gerenciar Usuários", path: `${CompleteDesktopPaths.ADMIN_MANAGE_USERS}`, icon: "FaUsersGear" },
+        ],
+    },
+];
+
+export const desktopSidebarSettingsOptions: SidebarSettingsStructure[] = [
+    {
+        items: [
+            { label: "Configurações", path: SettingsPaths.ROOT, icon: "FaGear" },
+            { isAccount: true },
+        ],
+    },
+    {
+        items: [
+            { label: "Sair", isPressable: true, icon: "FaArrowRightFromBracket" }
         ],
     },
 ];

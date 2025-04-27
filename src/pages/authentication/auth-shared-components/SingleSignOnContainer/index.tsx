@@ -42,11 +42,13 @@ const SingleSignOnContainer = ({
                             type={"button"}
                             onClick={onGoogleSignIn}
                             provider={"google"}
+                            disabled={loading}
                         />
                         <SSOButton
                             type={"button"}
                             onClick={onMicrosoftSignIn}
                             provider={"microsoft"}
+                            disabled={loading}
                         />
                     </>
                 ) : (
@@ -55,6 +57,7 @@ const SingleSignOnContainer = ({
                             onClick={onUnisantaSignIn}
                             provider={"unisanta"}
                             variant={isAdmin}
+                            disabled={loading}
                         />
                 )}
             </div>

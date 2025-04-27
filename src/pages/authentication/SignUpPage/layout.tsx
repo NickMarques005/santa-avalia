@@ -13,6 +13,11 @@ const SignUpLayout = () => {
         handleInputChange,
         onFormSubmit,
         signUpLoading,
+        showPasswords,
+        togglePasswordVisibility,
+        signUpFormValidation,
+        signUpFormErrors,
+        signUpFormInputFieldValidation
     } = useSignUpForm();
     const authBackground = userRole == "administrador" ? "custom-admin-background" : "custom-default-background";
 
@@ -30,6 +35,11 @@ const SignUpLayout = () => {
                         onFormSubmit={onFormSubmit}
                         userRole={userRole}
                         loading={signUpLoading.loading}
+                        showPasswords={showPasswords}
+                        togglePasswordVisibility={togglePasswordVisibility}
+                        signUpFormValidation={signUpFormValidation}
+                        signUpFormErrors={signUpFormErrors}
+                        signUpFormInputFieldValidation={signUpFormInputFieldValidation}
                     />
                 </div>
                 <div className={"sign-up-background-container"}>

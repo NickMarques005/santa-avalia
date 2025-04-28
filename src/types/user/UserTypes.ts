@@ -1,4 +1,4 @@
-import { ProviderType } from "../auth/ProdiverTypes";
+import { ProviderType } from "../auth/ProviderTypes";
 import { UserRole } from "../auth/UserRoleTypes";
 
 

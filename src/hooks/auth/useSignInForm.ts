@@ -10,6 +10,7 @@ import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthS
 import { Request_CheckUserAccountArgs } from "@/types/api/services/ServiceAuthTypes";
 import { useUser } from "@/providers/user/UserProvider";
 import { useDesktopNavigation } from "../navigation/useDesktopNavigation";
+import { useUserRole } from "@/providers/auth/UserRoleProvider";
 
 export interface SignInFormLogic {
     signInForm: SignInFormState;
@@ -30,6 +31,7 @@ export const useSignInForm = (): SignInFormLogic => {
     const { performCheckUserAccount, performCreateSession } = UseAuthService(signInLoading.setLoading);
     const { refreshUser } = useUser();
     const { navigateToDashboardOverview } = useDesktopNavigation();
+    const { userRole } = useUserRole();
 
     const [signInForm, setSignInForm] = useState<SignInFormState>({
         email: "",
@@ -93,6 +95,7 @@ export const useSignInForm = (): SignInFormLogic => {
             const sessionOnly = signInForm.rememberMe ? false : true;   // Se for para persistir o usuário ou seja RememberMe ativado, sessionOnly precisa estar desativado
             const credentials: Request_CheckUserAccountArgs = {
                 email: signInForm.email,
+                role: userRole
             }
             
             // 1. Checa se a conta está apta

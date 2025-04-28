@@ -9,6 +9,7 @@ export interface Request_SignUpArgs {
 
 export interface Request_CheckUserAccountArgs {
     email: string;
+    role: UserRole;
 }
 
 export interface Request_CreateSessionArgs {

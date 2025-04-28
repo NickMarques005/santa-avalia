@@ -1,22 +1,34 @@
 import { PuffLoader } from "react-spinners";
-import { useLoading } from "@/hooks/loading/useLoading";
 import "./styles.css";
 import LogoApp from "@/shared-components/logo/LogoApp/index";
-import InputField from "@/shared-components/input/InputField/index";
 import DefaultButton from "@/shared-components/toggle/button/DefaultButton/index";
-import { useResendAccountVerification } from "@/hooks/auth/useResendAccountToken";
+import { useResendAccountVerification } from "@/hooks/auth/useResendAccountVerification";
 import FormInputField from "@/shared-components/input/FormInputField";
+import { useMainNavigation } from "@/hooks/navigation/useMainNavigation";
+import { useVerifyAccount } from "@/hooks/auth/useVerifyAccount";
 
 const VerifyAccountLayout = () => {
 
-    const verifyAccountLoading = useLoading(false);
+    const { navigateToMainRoot } = useMainNavigation();
+    const { verifyAccountLoading } = useVerifyAccount();
+
+    const { 
+        resendAccountVerificationForm,
+        resendAccountVerificationFormErrors,
+        handleResendAccountVerificationInputChange,
+        handleResendVerification,
+        isWaiting,
+        secondsLeft,
+        resendAccountVerificationLoading,
+        resendAccountVerificationInputFieldValidation,
+        validateResendForm
+    } = useResendAccountVerification();
+
+    // background de verificação de conta
     const customBackground = verifyAccountLoading.loading ?
         "custom-success-background" : "custom-error-background";
 
-    const { 
-        emailToResend,
-        handleEmailInputChange
-    } = useResendAccountVerification();
+    const isFormValid = validateResendForm();
 
     return (
         <div className={`auth-container ${customBackground}`}>
@@ -56,21 +68,27 @@ const VerifyAccountLayout = () => {
                                         <span>{"Email ou nome do usuário"}</span>
                                     </div>
                                     <FormInputField
-                                        value={emailToResend}
-                                        onChange={handleEmailInputChange()}
+                                        value={resendAccountVerificationForm.resendEmail}
+                                        onChange={handleResendAccountVerificationInputChange("resendEmail")}
                                         placeholder={"Email ou nome do usuário"}
                                         variant={"custom-generic-input-rounded"}
+                                        disabled={resendAccountVerificationLoading.loading || isWaiting}
+                                        errorMessage={resendAccountVerificationFormErrors.resendEmail}
+                                        onBlur={() => {resendAccountVerificationInputFieldValidation("resendEmail")}}
                                     />
                                 </div>
                                 
                                 <div className={"resend-email-buttons-container"}>
                                     <DefaultButton
-                                        onClick={() => { console.log("Reenviar código") }}
-                                        textLabel={"REENVIAR SOLICITAÇÃO"}
+                                        onClick={handleResendVerification}
+                                        textLabel={isWaiting ? `${secondsLeft}s` : "REENVIAR SOLICITAÇÃO"}
+                                        loading={resendAccountVerificationLoading.loading}
+                                        disabled={resendAccountVerificationLoading.loading || isWaiting || !isFormValid}
                                     />
                                     <DefaultButton
-                                        onClick={() => { console.log("Voltar ao início") }}
+                                        onClick={navigateToMainRoot}
                                         textLabel={"VOLTAR AO INÍCIO"}
+                                        disabled={resendAccountVerificationLoading.loading}
                                     />
                                 </div>
                             </div>

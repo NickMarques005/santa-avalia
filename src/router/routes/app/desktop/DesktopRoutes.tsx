@@ -8,13 +8,14 @@ import FormsPage from '@/pages/app/desktop/events/FormsPage';
 import ImportantNoticesPage from '@/pages/app/desktop/notifications/ImportantNoticesPage';
 import ManageUsersPage from '@/pages/app/desktop/administration/ManageUsersPage';
 import { DesktopPaths } from '@/resources/paths/app/desktopPaths';
-
-
+import NotFoundErrorPage from '@/pages/error/NotFoundPage';
+import { ProtectedUserRoute } from '../../protected/ProtectedUserRoute';
 
 const DesktopRoutes: RouteObject[] = [
     {
         path: DesktopPaths.ROOT.replace("/", ""),
         element: <DesktopPageStructure />,
+        errorElement: <NotFoundErrorPage />,
         children: [
             {
                 index: true,
@@ -22,31 +23,46 @@ const DesktopRoutes: RouteObject[] = [
             },
             {
                 path: DesktopPaths.DASHBOARD_OVERVIEW.replace(`${DesktopPaths.ROOT}/`, ""),
-                element: <OverviewPage />,
+                element: <ProtectedUserRoute requiredRoles={["administrador", "gerente", "avaliador"]}>
+                    <OverviewPage />
+                </ProtectedUserRoute>,
             },
             {
                 path: DesktopPaths.DASHBOARD_PENDING_EVENTS.replace(`${DesktopPaths.ROOT}/`, ""),
-                element: <PendingEventsPage />,
+                element: <ProtectedUserRoute requiredRoles={["administrador", "gerente", "avaliador"]}>
+                    <PendingEventsPage />
+                </ProtectedUserRoute>,
             },
             {
                 path: DesktopPaths.EVENTS_MY_EVENTS.replace(`${DesktopPaths.ROOT}/`, ""),
-                element: <MyEventsPage />,
+                element: <ProtectedUserRoute requiredRoles={["administrador", "gerente", "avaliador"]}>
+                    <MyEventsPage />
+                </ProtectedUserRoute>,
             },
             {
                 path: DesktopPaths.EVENTS_MY_EVALUATIONS.replace(`${DesktopPaths.ROOT}/`, ""),
-                element: <MyEvaluationsPage />,
+                element: <ProtectedUserRoute requiredRoles={["administrador", "gerente", "avaliador"]}>
+                    <MyEvaluationsPage />
+                </ProtectedUserRoute>,
             },
             {
                 path: DesktopPaths.EVENTS_FORMS.replace(`${DesktopPaths.ROOT}/`, ""),
-                element: <FormsPage />,
+                element: <ProtectedUserRoute requiredRoles={["administrador", "gerente"]}>
+                    <FormsPage />
+                </ProtectedUserRoute>
+                ,
             },
             {
                 path: DesktopPaths.NOTIFICATIONS_IMPORTANT_NOTICES.replace(`${DesktopPaths.ROOT}/`, ""),
-                element: <ImportantNoticesPage />,
+                element: <ProtectedUserRoute requiredRoles={["administrador", "gerente", "avaliador"]}>
+                    <ImportantNoticesPage />
+                </ProtectedUserRoute>,
             },
             {
                 path: DesktopPaths.ADMIN_MANAGE_USERS.replace(`${DesktopPaths.ROOT}/`, ""),
-                element: <ManageUsersPage />,
+                element: <ProtectedUserRoute requiredRoles={["administrador"]}>
+                    <ManageUsersPage />
+                </ProtectedUserRoute>,
             }
         ]
     }

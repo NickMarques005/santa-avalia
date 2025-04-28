@@ -5,7 +5,8 @@ import { MakeRequest } from '../MakeRequest';
 export const AuthenticationService = {
     // Checagem antes do login (verifica se a conta foi criada, verificada, etc.)
     check_user_account: async (args: Request_CheckUserAccountArgs): Promise<Response<any>> => {
-        return MakeRequest('auth/check-user-account', 'GET', { credentials: args });
+        console.log("Check user account: ", args)
+        return MakeRequest('auth/check-user-account', 'POST', { credentials: args });
     },
 
     // Cadastro de novo usuário
@@ -14,8 +15,8 @@ export const AuthenticationService = {
     },
 
     // Criação da sessão (envia o idToken do Firebase)
-    create_session: async (args: Request_CreateSessionArgs): Promise<Response<any>> => {
-        return MakeRequest('auth/create-session', 'POST', args);
+    create_user_session: async (args: Request_CreateSessionArgs): Promise<Response<any>> => {
+        return MakeRequest('auth/create-user-session', 'POST', args);
     },
 
     // Logout
@@ -30,6 +31,11 @@ export const AuthenticationService = {
 
     // Verificação de conta com token na query string
     verify_account_user: async (token: string): Promise<Response<any>> => {
-        return MakeRequest(`auth/verify-account-user?token=${token}`, 'GET');
+        return MakeRequest(`auth/verify-user-account?token=${token}`, 'GET');
+    },
+
+    // Reenvio de verificação de conta do usuário através do email
+    resend_user_account_verification: async (email: string): Promise<Response<any>> => {
+        return MakeRequest(`auth/resend-user-account-verification`, 'POST', { email });
     },
 };

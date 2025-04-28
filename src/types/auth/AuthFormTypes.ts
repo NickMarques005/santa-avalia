@@ -19,3 +19,7 @@ export interface ShowPasswordSignUpState {
 export interface ShowPasswordSignInState {
     password: boolean;
 }
+
+export interface ResendAccountVerificationFormState {
+    resendEmail: string;
+}

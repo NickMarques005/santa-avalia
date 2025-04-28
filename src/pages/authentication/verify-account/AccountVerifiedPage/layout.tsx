@@ -2,8 +2,11 @@ import ExplanationBlock from "@/shared-components/explanation/ExplanationBlock/i
 import LogoApp from "@/shared-components/logo/LogoApp/index";
 import DefaultButton from "@/shared-components/toggle/button/DefaultButton/index";
 import "./styles.css";
+import { useAuthNavigation } from "@/hooks/navigation/useAuthNavigation";
 
 const AccountVerifiedLayout = () => {
+
+    const { navigateToSignIn } = useAuthNavigation();
 
     return (
         <div className={"auth-container custom-success-background"}>
@@ -24,7 +27,7 @@ const AccountVerifiedLayout = () => {
 
                     <div className={"account-verified-button-container"}>
                         <DefaultButton
-                            onClick={() => { console.log("OK") }}
+                            onClick={navigateToSignIn}
                             textLabel={"OK"}
                         />
                     </div>

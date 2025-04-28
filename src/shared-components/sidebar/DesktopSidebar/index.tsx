@@ -1,19 +1,30 @@
 import { Sidebar } from "react-pro-sidebar";
-
-import "./styles.css";
 import { DesktopSidebarHeader } from "./components/DesktopSideBarHeader";
 import { DesktopSidebarMenu } from "./components/DesktopSidebarMenu";
 import { DesktopSidebarSettingsMenu } from "./components/DesktopSidebarSettingsMenu";
-import { desktopSidebarOptions, desktopSidebarSettingsOptions } from "@/resources/options/DesktopSidebarOptions";
+import { Location } from "react-router-dom";
+import "./styles.css";
+import { SidebarSettingsStructure, SidebarStructure } from "@/types/components/SIdeBarTypes";
+import { UserData } from "@/types/user/UserTypes";
 
 interface DesktopSidebarProps {
+    rtl: boolean;
     collapsed: boolean;
     handleToggleSidebarCollapse: () => void;
     handleToggleSidebarRtl: () => void;
-    accountImageUri?: string;
+    desktopLocation: Location<any>;
+    desktopMenuItems: SidebarStructure[];
+    desktopMenuSettingItems: SidebarSettingsStructure[];
+    user: UserData | null;
 }
 
-const DesktopSidebar = ({ collapsed, rtl, handleToggleSidebarCollapse, handleToggleSidebarRtl, accountImageUri }: DesktopSidebarProps) => {
+const DesktopSidebar = ({
+    collapsed, rtl,
+    handleToggleSidebarCollapse,
+    handleToggleSidebarRtl,
+    desktopLocation, desktopMenuItems,
+    desktopMenuSettingItems, user
+}: DesktopSidebarProps) => {
     return (
         <Sidebar collapsed={collapsed} rtl={rtl} backgroundColor="transparent" className="desktop-sidebar">
             <DesktopSidebarHeader
@@ -22,16 +33,23 @@ const DesktopSidebar = ({ collapsed, rtl, handleToggleSidebarCollapse, handleTog
                 handleToggleSidebarRtl={handleToggleSidebarRtl}
             />
             <div className="sidebar-divider" />
-            <DesktopSidebarMenu collapsed={collapsed} rtl={rtl} menuItems={desktopSidebarOptions} />
+                <DesktopSidebarMenu
+                    collapsed={collapsed}
+                    rtl={rtl}
+                    menuItems={desktopMenuItems}
+                    desktopLocation={desktopLocation}
+                    userRole={user?.role}
+                />
             <div className="sidebar-divider" />
-            <DesktopSidebarSettingsMenu
-                collapsed={collapsed}
-                settingsItems={desktopSidebarSettingsOptions}
-                accountImageUri={accountImageUri}
-                accountName={"João Silva"}
-                accountEmail={"joao@email.com"}
-                rtl={rtl}
-            />
+            
+                <DesktopSidebarSettingsMenu
+                    collapsed={collapsed}
+                    settingsItems={desktopMenuSettingItems}
+                    accountImageUri={user?.avatar}
+                    accountName={user?.name}
+                    accountEmail={user?.email}
+                    rtl={rtl}
+                />
         </Sidebar>
     );
 };

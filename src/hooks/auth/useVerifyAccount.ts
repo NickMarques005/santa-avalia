@@ -1,7 +1,57 @@
+import { LoadingStructure } from "@/types/loading/LoadingTypes";
+import { UseAuthService } from "../api/auth/useAuthService";
+import { useLoading } from "../loading/useLoading";
+import { useAuthNavigation } from "../navigation/useAuthNavigation";
+import { useRequestToast } from "../toast/useRequestToast";
+import { useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
 
+export interface VerifyAccountLogic {
+    verifyAccountLoading: LoadingStructure;
+}
 
-export const useVerifyAccount = () => {
+export const useVerifyAccount = (): VerifyAccountLogic => {
+    const verifyAccountLoading = useLoading(true);
+    const { navigateToVerifyAccountSuccess } = useAuthNavigation();
+    const { success, error } = useRequestToast();
+    const location = useLocation();
 
+    const { performVerifyAccount } = UseAuthService(verifyAccountLoading.setLoading);
 
-    return {}
+    const getTokenFromUrl = () => {
+        const urlParams = new URLSearchParams(location.search);
+        return urlParams.get('token'); // Retorna o valor do token
+    }
+
+    const handleAccountVerification = async (token: string | null) => {
+        if (token == null) {
+            console.log("Token não especificado");
+            error("Token não encontrado. Verifique o link de verificação.");
+            verifyAccountLoading.setLoading(false);
+            return;
+        }
+
+        try {
+            const response = await performVerifyAccount(token);
+            console.log(response);
+            if (response.success) {
+                success(response.message || "Sua conta foi verificada com sucesso!");
+                navigateToVerifyAccountSuccess();
+            } else {
+                error(response.error || "Houve um erro ao verificar conta.");
+            }
+        } catch (err) {
+            console.error("Erro na verificação de conta: ", err);
+            error("Erro inesperado ao verificar conta.");
+        }
+    }
+
+    useEffect(() => {
+        const token = getTokenFromUrl();
+        handleAccountVerification(token);
+    }, [location.search]); // Dependência para que o efeito só rode quando a URL mudar
+
+    return {
+        verifyAccountLoading
+    };
 }

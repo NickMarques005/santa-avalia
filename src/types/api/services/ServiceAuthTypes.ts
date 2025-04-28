@@ -13,6 +13,7 @@ export interface Request_CheckUserAccountArgs {
 
 export interface Request_CreateSessionArgs {
     idToken: string;
+    sessionOnly: boolean;
 }
 
 export interface Request_SSOArgs {

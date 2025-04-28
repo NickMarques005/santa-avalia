@@ -2,6 +2,8 @@
     flex: 1;
     display: flex;
     flex-direction: column;
+    padding-block: 3rem;
+    overflow-y:auto;
 }
 
 .resend-verification-card {
@@ -11,11 +13,10 @@
     justify-content: space-around;
     align-items: center;
     position: relative;
-    top: 6rem;
     gap: 25px;
     width: 34rem;
     min-height: 30rem;
-    background: linear-gradient(0deg, rgba(141, 42, 42, 0.2), rgba(221, 32, 32, 0.2));
+    background: linear-gradient(0deg, rgba(141, 42, 42, 0.4), rgba(221, 32, 32, 0.4));
     border-radius: 8px;
     padding: 5rem;
     box-sizing: border-box;
@@ -45,7 +46,9 @@
 }
 
 .resend-email-subTitle{
-    color: #ccc3c3;
+    color: #dfd4d4;
+    font-size: 14px;
+    text-align: justify;
 }
 
 .resend-email-divider{

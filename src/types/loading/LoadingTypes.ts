@@ -6,5 +6,5 @@ export type SetLoading = Dispatch<SetStateAction<LoadingState>>;
 
 export interface LoadingStructure {
     loading: boolean;
-    setLoading: SetStateAction<boolean>;
+    setLoading: React.Dispatch<React.SetStateAction<boolean>>;
 }

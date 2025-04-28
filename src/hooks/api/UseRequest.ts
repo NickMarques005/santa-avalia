@@ -1,7 +1,6 @@
 import { useCallback } from 'react';
-
-import { SetLoading } from '../../types/loading/LoadingTypes';
-import { Response } from '../../types/api/ResponseTypes';
+import { SetLoading } from '@/types/loading/LoadingTypes';
+import { Response } from '@/types/api/ResponseTypes';
 
 export interface ServiceFunction<T, Params extends any[]> {
     (...args: Params): Promise<Response<T>>;
@@ -27,11 +26,34 @@ export const useRequest = () => {
             if (response.success && onAfterSuccess) {
                 await onAfterSuccess(response);
             }
+            else {
+                let errorMessage = 'Erro inesperado.';
+
+                if (response.error == 'Failed to fetch') {
+                    errorMessage = 'Não foi possível conectar ao servidor. Verifique sua internet ou tente novamente mais tarde.';
+
+                    return {
+                        success: false,
+                        error: errorMessage,
+                    };
+                }
+            }
 
             return response;
         } catch (error) {
             console.error('(HandleRequest) Erro ao fazer requisição:', error);
-            return { success: false, error: (error as Error).message };
+            let errorMessage = 'Erro inesperado.';
+
+            if (error instanceof TypeError && error.message === 'Failed to fetch') {
+                errorMessage = 'Não foi possível conectar ao servidor. Verifique sua internet ou tente novamente mais tarde.';
+            } else if (error instanceof Error) {
+                errorMessage = error.message;
+            }
+
+            return {
+                success: false,
+                error: errorMessage,
+            };
         } finally {
             if (stopLoading) setLoading(false);
         }

@@ -1,4 +1,4 @@
-import { ZodType, ZodObject, ZodRawShape, ZodTypeAny, ZodEffects, z } from "zod";
+import { ZodObject, ZodRawShape, ZodTypeAny, ZodEffects, z } from "zod";
 
 // Função para validar um campo específico de um objeto usando Zod.
 export const validateField = (

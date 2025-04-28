@@ -11,7 +11,6 @@ interface GenericLoaderProps {
 
 const GenericLoader = ({
     size = 15,
-    color = "#ffffff",
     loading = true,
     className = "",
     style = {},

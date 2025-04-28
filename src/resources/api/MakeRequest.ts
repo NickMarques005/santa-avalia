@@ -1,7 +1,7 @@
 
 import useServerAttributes from '../../constants/server/ServerUrl';
-import { Response } from '../../types/api/ResponseTypes';
-import { Token } from '../../types/auth/SessionTypes';
+import { Response } from '@/types/api/ResponseTypes';
+import { Token } from '@/types/auth/SessionTypes';
 
 const makeHeaders = (token?: Token): HeadersInit => {
     const headers: HeadersInit = {
@@ -40,6 +40,8 @@ export const MakeRequest = async <T>(
         url += `?${query.toString()}`;
     }
 
+    console.log("URL: ", url);
+
     const headers = makeHeaders(token);
 
     const options: RequestInit = {
@@ -56,7 +58,7 @@ export const MakeRequest = async <T>(
         if (!res.ok) {
             return {
                 success: false,
-                error: resData?.message || `Erro: ${res.status}`,
+                error: resData?.error || `(${res.status}) Houve um erro`
             };
         }
 

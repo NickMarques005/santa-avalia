@@ -3,7 +3,10 @@ import { useDesktopSidebar } from "@/providers/app/DesktopSideBarProvider";
 import DesktopSidebar from "@/shared-components/sidebar/DesktopSidebar";
 import { Outlet } from "react-router-dom";
 import "./styles.css";
-import { desktopSidebarOptions } from "@/resources/options/DesktopSidebarOptions";
+import { desktopSidebarOptions, desktopSidebarSettingsOptions } from "@/resources/options/DesktopSidebarOptions";
+import { useUser } from "@/providers/user/UserProvider";
+import { UserData } from "@/types/user/UserTypes";
+import WaitPage from "@/pages/app/wait/WaitPage";
 
 const DesktopLayout = () => {
 
@@ -15,25 +18,33 @@ const DesktopLayout = () => {
         handleToggleSidebarRtl
     } = useDesktopSidebar();
 
+    const { userLoading, user } = useUser();
+
     return (
-        <div 
-        className="desktop-layout"
-        style={{
-            flexDirection: rtl ? 'row-reverse' : 'row'
-        }}
-        >
-            <DesktopSidebar
-                collapsed={collapsed}
-                rtl={rtl}
-                desktopLocation={desktopLocation}
-                handleToggleSidebarCollapse={handleToggleSidebarCollapse}
-                handleToggleSidebarRtl={handleToggleSidebarRtl}
-                menuItems={desktopSidebarOptions}
-            />
-            <main className="desktop-content">
-                <Outlet />
-            </main>
-        </div>
+        <>
+            {
+                !user && userLoading ? <WaitPage/> :
+                <div
+                    className="desktop-layout"
+                    style={{
+                        flexDirection: rtl ? 'row-reverse' : 'row'
+                    }}
+                >
+                    <DesktopSidebar
+                        collapsed={collapsed}
+                        rtl={rtl}
+                        desktopLocation={desktopLocation}
+                        handleToggleSidebarCollapse={handleToggleSidebarCollapse}
+                        handleToggleSidebarRtl={handleToggleSidebarRtl}
+                        desktopMenuItems={desktopSidebarOptions}
+                        desktopMenuSettingItems={desktopSidebarSettingsOptions}
+                        user={user}
+                    />
+                    <main className="desktop-content">
+                        <Outlet />
+                    </main>
+                </div>}
+        </>
     );
 };
 

@@ -9,23 +9,27 @@ export const UseAuthService = (setLoading: SetLoading) => {
 
     // Etapa 1: Verifica se a conta existe e pode logar
     const performCheckUserAccount = async (
-        args: Request_CheckUserAccountArgs
+        args: Request_CheckUserAccountArgs,
+        stopLoading?: boolean
     ): Promise<Response<any>> => {
         return HandleRequest({
             serviceFunction: AuthenticationService.check_user_account,
             setLoading,
             params: [args],
+            stopLoading
         });
     };
 
     // Etapa 2: Cria sessão após login com Firebase
     const performCreateSession = async (
-        args: Request_CreateSessionArgs
+        args: Request_CreateSessionArgs,
+        stopLoading?: boolean
     ): Promise<Response<any>> => {
         return HandleRequest({
-            serviceFunction: AuthenticationService.create_session,
+            serviceFunction: AuthenticationService.create_user_session,
             setLoading,
             params: [args],
+            stopLoading
         });
     };
 
@@ -36,7 +40,7 @@ export const UseAuthService = (setLoading: SetLoading) => {
         return HandleRequest({
             serviceFunction: AuthenticationService.sign_up_user,
             setLoading,
-            params: [args],
+            params: [args]
         });
     };
 
@@ -48,6 +52,16 @@ export const UseAuthService = (setLoading: SetLoading) => {
             serviceFunction: AuthenticationService.verify_account_user,
             setLoading,
             params: [token],
+        });
+    };
+
+    const performResendAccountVerification = async (
+        email: string
+    ): Promise<Response<any>> => {
+        return HandleRequest({
+            serviceFunction: AuthenticationService.resend_user_account_verification,
+            setLoading,
+            params: [email],
         });
     };
 
@@ -77,5 +91,6 @@ export const UseAuthService = (setLoading: SetLoading) => {
         performVerifyAccount,
         performSingleSignOn,
         performLogout,
+        performResendAccountVerification
     };
 };

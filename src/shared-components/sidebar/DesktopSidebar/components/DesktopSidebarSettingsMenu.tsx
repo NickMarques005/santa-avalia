@@ -22,7 +22,7 @@ export const DesktopSidebarSettingsMenu = ({
 }: DesktopSidebarSettingsMenuProps) => {
     return (
         <Menu style={{ marginBlock: 20, paddingInline: 10 }}>
-            {settingsItems.map((settingsMenu) =>
+            {settingsItems.map((settingsMenu, settingsIndex) =>
                 settingsMenu.items.map((item, index) => {
                     const isUnique = settingsMenu.items.length == 1;
                     const isFirst = index === 0 && settingsMenu.items.length != 1;
@@ -31,11 +31,13 @@ export const DesktopSidebarSettingsMenu = ({
                                         isFirst ? "first-item" :
                                         isLast ? "last-item" :
                                         isUnique ? "unique-item" : "";
-                    
+                                        
+                    const menuItemKey = `${settingsIndex}-${index}`;
                     
                     if (item.isAccount) {
                         return (
                             <MenuItem
+                                key={menuItemKey}
                                 icon={<div className={`sidebar-account-img-container`}>
                                     {accountImageUri ? (
                                         <img
@@ -94,7 +96,7 @@ export const DesktopSidebarSettingsMenu = ({
 
                     return (
                         <MenuItem
-                            key={item.path}
+                            key={menuItemKey}
                             icon={<BaseIcon name={item.icon!} color="#fff" size={18} />}
                             component={<Link style={{
                                 display: 'flex',

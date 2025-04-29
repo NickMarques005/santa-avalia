@@ -6,6 +6,7 @@ import { useUser } from "@/providers/user/UserProvider";
 import { useDesktopNavigation } from "../navigation/useDesktopNavigation";
 import { useUserRole } from "@/providers/auth/UserRoleProvider";
 import { LoadingStructure } from "@/types/loading/LoadingTypes";
+import { FirebaseError } from "firebase/app";
 
 export interface UseGoogleProviderLogic {
     handleGoogleSignIn: () => Promise<void>;
@@ -57,13 +58,27 @@ export const useGoogleProvider = (): UseGoogleProviderLogic => {
 
         } catch (err: any) {
             console.error(err);
-            await firebaseAuthService.logoutFromFirebase();
-            error("Houve um erro inesperado no login com o Google. Tente novamente.");
+            if (err instanceof FirebaseError) {
+                if (err.code === "auth/popup-closed-by-user") {
+                    error("Login cancelado. A janela foi fechada.");
+                } else if (err.code === "auth/cancelled-popup-request") {
+                    error("Login interrompido. Outra tentativa de login estava em andamento.");
+                } else if (err.code === "auth/account-exists-with-different-credential") {
+                    error("Essa conta já está autenticada com outro provedor");
+                }
+                else {
+                    await firebaseAuthService.logoutFromFirebase();
+                    error("Erro inesperado: " + err.message);
+                }
+            } else {
+                await firebaseAuthService.logoutFromFirebase();
+                error("Erro desconhecido durante o login.");
+            }
         } finally {
             googleSignInLoading.setLoading(false);
         }
     };
-    
+
 
     return {
         handleGoogleSignIn,

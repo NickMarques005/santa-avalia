@@ -10,11 +10,15 @@ import AuthPaths from '@/resources/paths/authPaths';
 import { SignInFormLogic } from '@/hooks/auth/useSignInForm';
 import FormInputField from '@/shared-components/input/FormInputField';
 import { UseGoogleProviderLogic } from '@/hooks/auth/useGoogleProvider';
+import { UseMicrosoftProviderLogic } from '@/hooks/auth/useMicrosoftProvider';
+import { UseUnisantaProviderLogic } from '@/hooks/auth/useUnisantaProvider';
 
 interface SignInFormProps extends SignInFormLogic {
     forgotPasswordPath: string;
     userRole: UserRole;
     googleProviderLogic: UseGoogleProviderLogic;
+    microsoftProviderLogic: UseMicrosoftProviderLogic;
+    unisantaProviderLogic: UseUnisantaProviderLogic;
 }
 
 const SignInForm = ({
@@ -30,13 +34,17 @@ const SignInForm = ({
     togglePasswordVisibility,
     signInFormErrors,
     signInFormInputFieldValidation,
-    googleProviderLogic
+    googleProviderLogic,
+    microsoftProviderLogic,
+    unisantaProviderLogic
 }: SignInFormProps) => {
 
     const isFormValid = signInFormValidation(signInForm);
-    const isSignInLoading = signInLoading.loading || googleProviderLogic.googleSignInLoading.loading;
-    const isProviderLoading = googleProviderLogic.googleSignInLoading.loading;
-
+    const isProviderLoading = googleProviderLogic.googleSignInLoading.loading 
+    || microsoftProviderLogic.microsoftSignInLoading.loading || unisantaProviderLogic.unisantaSignInLoading.loading;
+    const isSignInLoading = signInLoading.loading
+        || isProviderLoading;
+    
     return (
         <form className="sign-in-form-container" onSubmit={onFormSubmit}>
             <div className="sign-in-form-title-container">
@@ -58,7 +66,7 @@ const SignInForm = ({
                     iconColor="#A29E9E"
                     disabled={isSignInLoading}
                     errorMessage={signInFormErrors.email}
-                    onBlur={() => {signInFormInputFieldValidation("email")}}
+                    onBlur={() => { signInFormInputFieldValidation("email") }}
                 />
                 <FormInputField
                     id="password"
@@ -72,7 +80,7 @@ const SignInForm = ({
                     onIconRightPress={() => togglePasswordVisibility("password")}
                     disabled={isSignInLoading}
                     errorMessage={signInFormErrors.password}
-                    onBlur={() => {signInFormInputFieldValidation("password")}}
+                    onBlur={() => { signInFormInputFieldValidation("password") }}
                 />
                 <RememberMeAndForgot
                     loading={isSignInLoading}
@@ -99,7 +107,8 @@ const SignInForm = ({
             <div className="sign-in-form-footer-container">
                 <SingleSignOnContainer
                     onGoogleSignIn={() => googleProviderLogic.handleGoogleSignIn()}
-                    onMicrosoftSignIn={() => console.log("Microsoft Login")}
+                    onMicrosoftSignIn={() => microsoftProviderLogic.handleMicrosoftSignIn()}
+                    onUnisantaSignIn={() => unisantaProviderLogic.handleUnisantaSignIn()}
                     userRole={userRole}
                     loading={isSignInLoading}
                 />

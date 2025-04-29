@@ -1,5 +1,5 @@
 import {
-    GoogleAuthProvider, signInWithEmailAndPassword,
+    GoogleAuthProvider, OAuthProvider, signInWithEmailAndPassword,
     signInWithPopup,
     signOut, UserCredential
 } from "firebase/auth";
@@ -18,6 +18,25 @@ export const firebaseAuthService = {
 
     async loginWithGoogle(): Promise<{ idToken: string, credentials: SSOCredentials }> {
         const provider = new GoogleAuthProvider();
+        const result = await signInWithPopup(FIREBASE_AUTH, provider);
+
+        const user = result.user;
+        const idToken = await user.getIdToken();
+
+        return {
+            idToken,
+            credentials: {
+                email: user.email!,
+                name: user.displayName ?? "Usuário",
+                avatar: user.photoURL ?? "",
+                uid: user.uid
+            }
+        };
+    },
+
+    async loginWithMicrosoft(): Promise<{ idToken: string, credentials: SSOCredentials }> {
+
+        const provider = new OAuthProvider("microsoft.com");    // Provider da microsoft
         const result = await signInWithPopup(FIREBASE_AUTH, provider);
 
         const user = result.user;

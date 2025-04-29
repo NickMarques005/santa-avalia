@@ -1,4 +1,5 @@
 import { UserMainOptionKey } from "@/resources/options/UserMainOptions";
+import { useDesktopNavigation } from "../navigation/useDesktopNavigation";
 
 interface UseUserOptionsParams {
     logout: () => void;
@@ -9,11 +10,13 @@ export const useUserOptionHandler = ({
     logout,
     onUserModalClose
 }: UseUserOptionsParams) => {
+    const { navigateToDesktopRoot } = useDesktopNavigation();
 
     const handleOptionClick = (key: UserMainOptionKey) => {
         switch (key) {
             case "desktop":
                 console.log("Ir para área de trabalho");
+                navigateToDesktopRoot();
                 break;
             case "my-events":
                 console.log("Abrir eventos");

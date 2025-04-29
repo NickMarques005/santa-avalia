@@ -9,10 +9,12 @@ import './styles.css';
 import AuthPaths from '@/resources/paths/authPaths';
 import { SignInFormLogic } from '@/hooks/auth/useSignInForm';
 import FormInputField from '@/shared-components/input/FormInputField';
+import { UseGoogleProviderLogic } from '@/hooks/auth/useGoogleProvider';
 
 interface SignInFormProps extends SignInFormLogic {
     forgotPasswordPath: string;
     userRole: UserRole;
+    googleProviderLogic: UseGoogleProviderLogic;
 }
 
 const SignInForm = ({
@@ -27,10 +29,13 @@ const SignInForm = ({
     showPasswords,
     togglePasswordVisibility,
     signInFormErrors,
-    signInFormInputFieldValidation
+    signInFormInputFieldValidation,
+    googleProviderLogic
 }: SignInFormProps) => {
 
     const isFormValid = signInFormValidation(signInForm);
+    const isSignInLoading = signInLoading.loading || googleProviderLogic.googleSignInLoading.loading;
+    const isProviderLoading = googleProviderLogic.googleSignInLoading.loading;
 
     return (
         <form className="sign-in-form-container" onSubmit={onFormSubmit}>
@@ -51,7 +56,7 @@ const SignInForm = ({
                     onChange={handleInputChange("email")}
                     iconLeftName="FaEnvelope"
                     iconColor="#A29E9E"
-                    disabled={signInLoading.loading}
+                    disabled={isSignInLoading}
                     errorMessage={signInFormErrors.email}
                     onBlur={() => {signInFormInputFieldValidation("email")}}
                 />
@@ -65,12 +70,12 @@ const SignInForm = ({
                     iconColor="#A29E9E"
                     iconRightName={showPasswords.password ? "FaEye" : "FaEyeSlash"}
                     onIconRightPress={() => togglePasswordVisibility("password")}
-                    disabled={signInLoading.loading}
+                    disabled={isSignInLoading}
                     errorMessage={signInFormErrors.password}
                     onBlur={() => {signInFormInputFieldValidation("password")}}
                 />
                 <RememberMeAndForgot
-                    loading={signInLoading.loading}
+                    loading={isSignInLoading}
                     remember={signInForm.rememberMe}
                     onToggleRemember={handleToggleRememberMe}
                     forgotPasswordPath={forgotPasswordPath}
@@ -86,17 +91,17 @@ const SignInForm = ({
                     type="submit"
                     textLabel={"ENTRAR"}
                     userRole={userRole}
-                    disabled={!isFormValid}
+                    disabled={!isFormValid || isProviderLoading}
                     loading={signInLoading.loading}
                 />
             </div>
 
             <div className="sign-in-form-footer-container">
                 <SingleSignOnContainer
-                    onGoogleSignIn={() => console.log("Google Login")}
+                    onGoogleSignIn={() => googleProviderLogic.handleGoogleSignIn()}
                     onMicrosoftSignIn={() => console.log("Microsoft Login")}
                     userRole={userRole}
-                    loading={signInLoading.loading}
+                    loading={isSignInLoading}
                 />
 
                 <AuthPromptRedirect
@@ -106,7 +111,6 @@ const SignInForm = ({
                     userRole={userRole}
                 />
             </div>
-
         </form>
     );
 };

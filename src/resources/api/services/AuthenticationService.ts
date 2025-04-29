@@ -26,7 +26,7 @@ export const AuthenticationService = {
 
     // SSO Login/Register
     single_sign_on: async (args: Request_SSOArgs): Promise<Response<any>> => {
-        return MakeRequest('auth/sso', 'POST', args);
+        return MakeRequest('auth/single-sign-on', 'POST', args);
     },
 
     // Verificação de conta com token na query string

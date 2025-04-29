@@ -131,13 +131,13 @@
 
 .desktop-sidebar .ps-menuitem.ps-active .ps-menu-button {
     color: white !important;
-    /* força o texto branco no item ativo */
 }
 
 /* Alterações na label do menu do side bar */
 
-.desktop-sidebar .ps-menu-label {
+.desktop-sidebar .ps-menu-label, .desktop-sidebar span{
     font-size: 13px;
+    font-weight: 600;
 }
 
 /* Esconde o span do Menu quanto o sidebar estiver em collapsed */

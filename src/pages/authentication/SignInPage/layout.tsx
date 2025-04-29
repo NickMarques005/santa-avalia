@@ -4,11 +4,13 @@ import images from "../../../utils/ui/images/images";
 import { useSignInForm } from "@/hooks/auth/useSignInForm";
 import SignInCard from "./components/structure/SignInCard";
 import "@styles/sections/auth-section.css";
+import { useGoogleProvider } from "@/hooks/auth/useGoogleProvider";
 
 const SignInLayout = () => {
 
     const { userRole, clearRole } = useUserRole();
     const signInFormLogic = useSignInForm();
+    const googleProviderLogic = useGoogleProvider();
     const signInBackgroundImage = images.generic_images.background.sign_in_santa_background;
     const authBackground = userRole == "administrador" ? "custom-admin-background" : "custom-default-background";
     
@@ -22,6 +24,7 @@ const SignInLayout = () => {
                     background_img={signInBackgroundImage}
                     userRole={userRole}
                     signInFormLogic={signInFormLogic}
+                    googleProviderLogic={googleProviderLogic}
                 />                    {/* Card de Login */}
             </div>
         </div>

@@ -5,17 +5,20 @@ import SignInForm from '../SignInForm';
 import './styles.css';
 import { SignInFormLogic } from '@/hooks/auth/useSignInForm';
 import AuthPaths from '@/resources/paths/authPaths';
+import { UseGoogleProviderLogic } from '@/hooks/auth/useGoogleProvider';
 
 interface SignCardProps {
     background_img: string;
     userRole: UserRole;
     signInFormLogic: SignInFormLogic;
+    googleProviderLogic: UseGoogleProviderLogic;
 }
 
 const SignInCard = ({
     background_img,
     userRole,
-    signInFormLogic
+    signInFormLogic,
+    googleProviderLogic
 }: SignCardProps) => {
     const logoImageUnisantaWhite = images.generic_images.logo.unisanta_logo_original_icon_white;
 
@@ -43,6 +46,7 @@ const SignInCard = ({
                 togglePasswordVisibility={signInFormLogic.togglePasswordVisibility}
                 signInFormErrors={signInFormLogic.signInFormErrors}
                 signInFormInputFieldValidation={signInFormLogic.signInFormInputFieldValidation}
+                googleProviderLogic={googleProviderLogic}
             />
         </div>
     )

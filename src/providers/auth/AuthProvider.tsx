@@ -1,0 +1,46 @@
+import { createContext, useContext } from "react";
+import { useLoading } from "@/hooks/loading/useLoading";
+import { UseAuthService } from "@/hooks/api/auth/useAuthService";
+import { useUser } from "../user/UserProvider";
+import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
+import { useRequestToast } from "@/hooks/toast/useRequestToast";
+
+interface AuthContextType {
+    logoutUser: () => Promise<void>;
+}
+
+const AuthContext = createContext<AuthContextType>({} as AuthContextType);
+
+export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
+    const loading = useLoading();
+    const { performLogout } = UseAuthService(loading.setLoading);
+    const { clearUser } = useUser();
+    const { success, error } = useRequestToast();
+
+    const logoutUser = async () => {
+        try {
+            // Etapa 1: Faz logout no servidor (invalida a sessão backend)
+            const response = await performLogout();
+            console.log(response);
+
+            // Etapa 2: Faz logout no Firebase (cliente)
+            await firebaseAuthService.logoutFromFirebase();
+
+            // Etapa 3: Limpa o usuário do contexto (sessão frontend)
+            clearUser();
+
+            success("Você deslogou da sua conta com sucesso.");
+        } catch (error) {
+            console.error("Erro ao fazer logout:", error);
+            clearUser();
+        }
+    };
+
+    return (
+        <AuthContext.Provider value={{ logoutUser }}>
+            {children}
+        </AuthContext.Provider>
+    );
+};
+
+export const useAuth = () => useContext(AuthContext);

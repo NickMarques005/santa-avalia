@@ -1,5 +1,10 @@
-import { signInWithEmailAndPassword, signOut, UserCredential } from "firebase/auth";
+import {
+    GoogleAuthProvider, signInWithEmailAndPassword,
+    signInWithPopup,
+    signOut, UserCredential
+} from "firebase/auth";
 import { FIREBASE_AUTH } from "../FirebaseConfig";
+import { SSOCredentials } from "@/types/auth/ProviderTypes";
 
 export const firebaseAuthService = {
     /**
@@ -9,6 +14,24 @@ export const firebaseAuthService = {
         const userCredential: UserCredential = await signInWithEmailAndPassword(FIREBASE_AUTH, email, password);
         const idToken = await userCredential.user.getIdToken();
         return idToken;
+    },
+
+    async loginWithGoogle(): Promise<{ idToken: string, credentials: SSOCredentials }> {
+        const provider = new GoogleAuthProvider();
+        const result = await signInWithPopup(FIREBASE_AUTH, provider);
+
+        const user = result.user;
+        const idToken = await user.getIdToken();
+
+        return {
+            idToken,
+            credentials: {
+                email: user.email!,
+                name: user.displayName ?? "Usuário",
+                avatar: user.photoURL ?? "",
+                uid: user.uid
+            }
+        };
     },
 
     /**

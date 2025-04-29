@@ -1,5 +1,7 @@
 import { UserRole } from "../auth/UserRoleTypes";
 
+export type DesktopSidebarMenuKey = "logout";
+
 export interface SidebarStructure{
     title: string;
     items: SidebarMenuItem[];
@@ -21,4 +23,5 @@ export interface SidebarMenuItem {
     isPressable?: boolean;
     isAccount?: boolean;
     allowedRoles?: UserRole[];
+    key?: DesktopSidebarMenuKey;
 }

@@ -5,8 +5,9 @@ import { Outlet } from "react-router-dom";
 import "./styles.css";
 import { desktopSidebarOptions, desktopSidebarSettingsOptions } from "@/resources/options/DesktopSidebarOptions";
 import { useUser } from "@/providers/user/UserProvider";
-import { UserData } from "@/types/user/UserTypes";
 import WaitPage from "@/pages/app/wait/WaitPage";
+import { useDesktopSidebarOptionHandler } from "@/hooks/options/useDesktopSidebarOptionHandler";
+import { useAuth } from "@/providers/auth/AuthProvider";
 
 const DesktopLayout = () => {
 
@@ -17,6 +18,9 @@ const DesktopLayout = () => {
         handleToggleSidebarCollapse,
         handleToggleSidebarRtl
     } = useDesktopSidebar();
+    const { logoutUser } = useAuth();
+
+    const { handleOptionClick } = useDesktopSidebarOptionHandler({ logout: logoutUser});
 
     const { userLoading, user } = useUser();
 
@@ -39,6 +43,7 @@ const DesktopLayout = () => {
                         desktopMenuItems={desktopSidebarOptions}
                         desktopMenuSettingItems={desktopSidebarSettingsOptions}
                         user={user}
+                        handleOptionClick={handleOptionClick}
                     />
                     <main className="desktop-content">
                         <Outlet />

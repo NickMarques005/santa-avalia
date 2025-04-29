@@ -1,3 +1,4 @@
+import { SSOCredentials } from "@/types/auth/ProviderTypes";
 import { UserRole } from "../../auth/UserRoleTypes";
 
 export interface Request_SignUpArgs {
@@ -18,9 +19,7 @@ export interface Request_CreateSessionArgs {
 }
 
 export interface Request_SSOArgs {
-    email: string;
-    name: string;
-    uid: string;
-    provider: 'google' | 'microsoft' | 'email&password';
-    role: UserRole;
+    idToken: string;
+    credentials: SSOCredentials;
+    userRole: UserRole;
 }

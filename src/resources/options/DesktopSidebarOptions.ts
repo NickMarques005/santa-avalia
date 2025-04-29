@@ -41,7 +41,8 @@ export const desktopSidebarSettingsOptions: SidebarSettingsStructure[] = [
     },
     {
         items: [
-            { label: "Sair", isPressable: true, icon: "FaArrowRightFromBracket" }
+            { label: "Sair", isPressable: true, icon: "FaArrowRightFromBracket", key: "logout" },
+            
         ],
     },
 ];

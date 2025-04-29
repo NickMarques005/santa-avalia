@@ -4,7 +4,7 @@ import { DesktopSidebarMenu } from "./components/DesktopSidebarMenu";
 import { DesktopSidebarSettingsMenu } from "./components/DesktopSidebarSettingsMenu";
 import { Location } from "react-router-dom";
 import "./styles.css";
-import { SidebarSettingsStructure, SidebarStructure } from "@/types/components/SIdeBarTypes";
+import { DesktopSidebarMenuKey, SidebarSettingsStructure, SidebarStructure } from "@/types/components/SIdeBarTypes";
 import { UserData } from "@/types/user/UserTypes";
 
 interface DesktopSidebarProps {
@@ -16,6 +16,7 @@ interface DesktopSidebarProps {
     desktopMenuItems: SidebarStructure[];
     desktopMenuSettingItems: SidebarSettingsStructure[];
     user: UserData | null;
+    handleOptionClick: (key: DesktopSidebarMenuKey) => void;
 }
 
 const DesktopSidebar = ({
@@ -23,7 +24,8 @@ const DesktopSidebar = ({
     handleToggleSidebarCollapse,
     handleToggleSidebarRtl,
     desktopLocation, desktopMenuItems,
-    desktopMenuSettingItems, user
+    desktopMenuSettingItems, user,
+    handleOptionClick
 }: DesktopSidebarProps) => {
     return (
         <Sidebar collapsed={collapsed} rtl={rtl} backgroundColor="transparent" className="desktop-sidebar">
@@ -49,6 +51,7 @@ const DesktopSidebar = ({
                     accountName={user?.name}
                     accountEmail={user?.email}
                     rtl={rtl}
+                    handleOptionClick={handleOptionClick}
                 />
         </Sidebar>
     );

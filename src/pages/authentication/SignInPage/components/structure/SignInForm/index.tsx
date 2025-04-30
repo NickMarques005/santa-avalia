@@ -106,9 +106,9 @@ const SignInForm = ({
 
             <div className="sign-in-form-footer-container">
                 <SingleSignOnContainer
-                    onGoogleSignIn={() => googleProviderLogic.handleGoogleSignIn()}
-                    onMicrosoftSignIn={() => microsoftProviderLogic.handleMicrosoftSignIn()}
-                    onUnisantaSignIn={() => unisantaProviderLogic.handleUnisantaSignIn()}
+                    onGoogleSignIn={() => googleProviderLogic.handleGoogleLogin()}
+                    onMicrosoftSignIn={() => microsoftProviderLogic.handleMicrosoftLogin()}
+                    onUnisantaSignIn={() => unisantaProviderLogic.handleUnisantaLogin()}
                     userRole={userRole}
                     loading={isSignInLoading}
                 />

@@ -65,14 +65,23 @@ export const UseAuthService = (setLoading: SetLoading) => {
         });
     };
 
-    // Login ou registro via Single Sign-On
-    const performSingleSignOn = async (
-        args: Request_SSOArgs
-    ): Promise<Response<any>> => {
+    // SSO Registro
+    const performSSOSignUp = async (args: Request_SSOArgs, stopLoading?: boolean): Promise<Response<any>> => {
         return HandleRequest({
-            serviceFunction: AuthenticationService.single_sign_on,
+            serviceFunction: AuthenticationService.sso_sign_up_user,
             setLoading,
             params: [args],
+            stopLoading
+        });
+    };
+
+    // SSO Login
+    const performSSOSignIn = async (args: Request_SSOArgs, stopLoading?: boolean): Promise<Response<any>> => {
+        return HandleRequest({
+            serviceFunction: AuthenticationService.sso_sign_in_user,
+            setLoading,
+            params: [args],
+            stopLoading
         });
     };
 
@@ -89,7 +98,8 @@ export const UseAuthService = (setLoading: SetLoading) => {
         performCreateSession,
         performRegister,
         performVerifyAccount,
-        performSingleSignOn,
+        performSSOSignIn,
+        performSSOSignUp,
         performLogout,
         performResendAccountVerification
     };

@@ -4,6 +4,9 @@ import SignUpForm from "./components/structure/SignUpForm";
 import { useSignUpForm } from "@/hooks/auth/useSignUpForm";
 import "./styles.css";
 import "@styles/sections/auth-section.css";
+import { useGoogleProvider } from "@/hooks/auth/useGoogleProvider";
+import { useMicrosoftProvider } from "@/hooks/auth/useMicrosoftProvider";
+import { useUnisantaProvider } from "@/hooks/auth/useUnisantaProvider";
 
 const SignUpLayout = () => {
 
@@ -19,6 +22,10 @@ const SignUpLayout = () => {
         signUpFormErrors,
         signUpFormInputFieldValidation
     } = useSignUpForm();
+    const googleProviderLogic = useGoogleProvider();
+    const microsoftProviderLogic = useMicrosoftProvider();
+    const unisantaProviderLogic = useUnisantaProvider();
+
     const authBackground = userRole == "administrador" ? "custom-admin-background" : "custom-default-background";
 
     return (
@@ -40,6 +47,9 @@ const SignUpLayout = () => {
                         signUpFormValidation={signUpFormValidation}
                         signUpFormErrors={signUpFormErrors}
                         signUpFormInputFieldValidation={signUpFormInputFieldValidation}
+                        googleProviderLogic={googleProviderLogic}
+                        microsoftProviderLogic={microsoftProviderLogic}
+                        unisantaProviderLogic={unisantaProviderLogic}
                     />
                 </div>
                 <div className={"sign-up-background-container"}>

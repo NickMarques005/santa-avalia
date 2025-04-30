@@ -9,6 +9,9 @@ import SingleSignOnContainer from "@/pages/authentication/auth-shared-components
 import AuthPromptRedirect from "@/pages/authentication/auth-shared-components/AuthPromptRedirect";
 import AuthPaths from "@/resources/paths/authPaths";
 import FormInputField from "@/shared-components/input/FormInputField";
+import { UseGoogleProviderLogic } from "@/hooks/auth/useGoogleProvider";
+import { UseMicrosoftProviderLogic } from "@/hooks/auth/useMicrosoftProvider";
+import { UseUnisantaProviderLogic } from "@/hooks/auth/useUnisantaProvider";
 
 interface SignUpFormProps {
     signUpForm: SignUpFormState;
@@ -20,7 +23,10 @@ interface SignUpFormProps {
     togglePasswordVisibility: (field: keyof ShowPasswordSignUpState) => void;
     signUpFormValidation: (signUpForm: SignUpFormState) => boolean;
     signUpFormErrors: Partial<Record<keyof SignUpFormState, string>>;
-    signUpFormInputFieldValidation: (field: keyof SignUpFormState) => void
+    signUpFormInputFieldValidation: (field: keyof SignUpFormState) => void;
+    googleProviderLogic: UseGoogleProviderLogic;
+    microsoftProviderLogic: UseMicrosoftProviderLogic;
+    unisantaProviderLogic: UseUnisantaProviderLogic;
 }
 
 const SignUpForm = ({
@@ -33,10 +39,17 @@ const SignUpForm = ({
     togglePasswordVisibility,
     signUpFormValidation,
     signUpFormErrors,
-    signUpFormInputFieldValidation
+    signUpFormInputFieldValidation,
+    googleProviderLogic,
+    microsoftProviderLogic,
+    unisantaProviderLogic
 }: SignUpFormProps) => {
 
     const isFormValid = signUpFormValidation(signUpForm);
+    const isProviderLoading = googleProviderLogic.googleSignInLoading.loading 
+    || microsoftProviderLogic.microsoftSignInLoading.loading || unisantaProviderLogic.unisantaSignInLoading.loading;
+    const isSignUpLoading = loading
+        || isProviderLoading;
 
     return (
         <form className="sign-up-form-container" onSubmit={onFormSubmit}>
@@ -60,7 +73,7 @@ const SignUpForm = ({
                         iconColor={"#A29E9E"}
                         errorMessage={signUpFormErrors.name}
                         onBlur={() => {signUpFormInputFieldValidation("name")}}
-                        disabled={loading}
+                        disabled={isSignUpLoading}
                     />
                     <FormInputField
                         id={"email"}
@@ -72,7 +85,7 @@ const SignUpForm = ({
                         iconColor={"#A29E9E"}
                         errorMessage={signUpFormErrors.email}
                         onBlur={() => {signUpFormInputFieldValidation("email")}}
-                        disabled={loading}
+                        disabled={isSignUpLoading}
                     />
                     <FormInputField
                         id={"password"}
@@ -86,7 +99,7 @@ const SignUpForm = ({
                         onIconRightPress={() => togglePasswordVisibility("password")}
                         errorMessage={signUpFormErrors.password}
                         onBlur={() => {signUpFormInputFieldValidation("password")}}
-                        disabled={loading}
+                        disabled={isSignUpLoading}
                     />
                     <FormInputField
                         id={"confirm-password"}
@@ -100,7 +113,7 @@ const SignUpForm = ({
                         onIconRightPress={() => togglePasswordVisibility("confirmPassword")}
                         errorMessage={signUpFormErrors.confirmPassword}
                         onBlur={() => {signUpFormInputFieldValidation("confirmPassword")}}
-                        disabled={loading}
+                        disabled={isSignUpLoading}
                     />
                 </div>
 
@@ -113,17 +126,19 @@ const SignUpForm = ({
                         textLabel={"CADASTRAR"}
                         userRole={userRole}
                         disabled={!isFormValid}
-                        loading={loading}
+                        loading={isSignUpLoading}
                     />
                 </div>
 
                 <div className="sign-up-form-footer-container">
                     <SingleSignOnContainer
-                        onGoogleSignIn={() => console.log("Google Login")}
-                        onMicrosoftSignIn={() => console.log("Microsoft Login")}
+                        onGoogleSignIn={() => googleProviderLogic.handleGoogleRegister()}
+                        onMicrosoftSignIn={() => microsoftProviderLogic.handleMicrosoftRegister()}
+                        onUnisantaSignIn={() => unisantaProviderLogic.handleUnisantaRegister()}
                         userRole={userRole}
-                        loading={loading}
+                        loading={isSignUpLoading}
                         textType={"light"}
+                        dividerText={"ou inscreva-se com"}
                     />
 
                     <AuthPromptRedirect

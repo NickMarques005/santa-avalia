@@ -27,7 +27,7 @@ const AuthenticationHeader = ({
                 clearRole &&
                 <GenericButton
                     onClick={() => clearRole()}
-                    textLabel={"Trocar papél"}
+                    textLabel={"Trocar cargo"}
                     iconRight={changeRoleIcon}
                     variant={"no-color"}
                 />

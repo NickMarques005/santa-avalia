@@ -20,11 +20,11 @@ export const useMicrosoftProvider = (): UseMicrosoftProviderLogic => {
         ssoAction: performSSOSignIn,
         setLoading: microsoftSignInLoading.setLoading,
         successMessagePrefix: "Bem-vindo(a) ao SantaAvalia,",
-        providerName: "Google"
+        providerName: "Microsoft"
     });
 
     const handleMicrosoftRegister = () => handleSSOAuth({
-        providerLogin: firebaseAuthService.loginWithGoogle,
+        providerLogin: firebaseAuthService.loginWithMicrosoft,
         ssoAction: performSSOSignUp,
         setLoading: microsoftSignInLoading.setLoading,
         successMessagePrefix: "Cadastro realizado com sucesso,",

@@ -16,8 +16,7 @@ const RoleCard = ({ handleSelectRole }: RoleCardProps) => {
             <div className="role-explanation-container">
                 <ExplanationBlock
                     title="Quem é você?"
-                    subTitle="Indique seu papel a seguir para podermos começar."
-                    
+                    subTitle="Indique seu cargo a seguir para podermos começar."
                 />
             </div>
 

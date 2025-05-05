@@ -39,8 +39,10 @@ h1 {
   margin-block-end: 0.45em;
 }
 
-h4,
-h3 {
+h1,
+h2,
+h3,
+h4 {
   display: block;
   margin-block-start: 0em;
   margin-block-end: 0em;

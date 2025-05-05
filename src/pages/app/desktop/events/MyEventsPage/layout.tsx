@@ -4,7 +4,14 @@ const MyEventsLayout = () => {
 
     return (
         <div>
-            
+            <div>
+                <div>
+
+                </div>
+                <div>
+                    
+                </div>
+            </div>
         </div>
     )
 }

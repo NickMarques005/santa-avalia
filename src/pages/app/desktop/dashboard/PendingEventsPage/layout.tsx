@@ -1,4 +1,4 @@
-import "./styles.css";
+import styles from "./pending-events.module.css";
 
 const mockPendingEvents = [
     {
@@ -24,29 +24,40 @@ const mockPendingEvents = [
 const PendingEventsLayout = () => {
 
     return (
-        <div className={"pending-events-container"}>
-            <div className={"pending-events-wrapper"}>
-                <div className={"pending-events-content-box"}>
-                    <div className={"pending-events-main-title-container"}>
+        <div className={styles["pending-events-container"]}>
+            <div className={styles["pending-events-wrapper"]}>
+
+                <div className={styles["pending-events-header"]}>
+                    <div className={styles[""]}>
                         <h2>{"Eventos Pendentes"}</h2>
                         <span>
                             {"Veja os eventos que estão agendados."}
                         </span>
                     </div>
-                    <div className={"pending-events-grid-container"}>
-                        <div className={"pending-events-grid"}>
-                            {mockPendingEvents.map((event) => (
-                                <div key={event.id} className={"pending-event-card"}>
-                                    <div className={"pending-event-card-title-container"}>
-                                        <h3>{event.name}</h3>
+                    <div className={styles[""]}>
+
+                    </div>
+                </div>
+                <div className={styles["pending-events-content-box"]}>
+                    <div className={styles["pending-events-grid-container"]}>
+                        <div className={styles["pending-events-info"]}>
+                            {
+                                mockPendingEvents.map((event) => (
+                                    <div key={event.id} className={styles["pending-event-card"]}>
+
+                                        <div className={styles["pending-event-card-info-container"]}>
+                                            <p className={styles["event-date"]}>Data: {new Date(event.date).toLocaleDateString()}</p>
+                                            <div className={styles["pending-event-card-title-container"]}>
+                                                <h3>{event.name}</h3>
+                                            </div>
+                                            <p className={styles["event-description"]}>{event.description}</p>
+
+                                            <button className={styles["event-button"]}>Ver Detalhes</button>
+                                        </div>
                                     </div>
-                                    <div className={"pending-event-card-info-container"}>
-                                        <p className={"event-description"}>{event.description}</p>
-                                        <p className={"event-date"}>Data: {new Date(event.date).toLocaleDateString()}</p>
-                                        <button className={"event-button"}>Ver Detalhes</button>
-                                    </div>
-                                </div>
-                            ))}
+                                ))
+
+                            }
                         </div>
                     </div>
 

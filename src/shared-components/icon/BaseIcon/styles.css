@@ -5,10 +5,11 @@
     
 }
 
-.base-icon .has-hover{
+.base-icon.has-hover{
+    cursor: pointer;
     transition: transform 0.2s ease;
 }
 
-.base-icon .has-hover{
+.base-icon.has-hover:hover{
     transform: scale(1.1);
 }

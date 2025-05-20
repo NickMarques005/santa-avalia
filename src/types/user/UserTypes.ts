@@ -3,6 +3,7 @@ import { UserRole } from "../auth/UserRoleTypes";
 
 
 export interface UserData {
+    _id: string;
     uid: string;
     name: string;
     email: string;

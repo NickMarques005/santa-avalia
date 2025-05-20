@@ -1,25 +1,25 @@
 import React from "react";
-import "./styles.css";
+import styles from "./overview.module.css";
 
 const OverviewLayout: React.FC = () => {
     return (
-        <div className="overview-container">
-            <div className="overview-content">
+        <section className={styles.container}>
+            <div className={styles.wrapper}>
 
                 {/* SEÇÃO 1: Eventos e prazos */}
-                <div className="event-info-section">
-                    <div className="overview-info-box">
+                <div className={styles.overviewInfoSection}>
+                    <div className={styles.overviewInfoBox}>
                         <h3>Próximo Evento</h3>
                         <p>Nome: Semana de Engenharia</p>
                         <p>Data: 03/05/2025 às 14h</p>
                         <button>Ver Evento</button>
                     </div>
-                    <div className="overview-info-box" style={{ width: "100%" }}>
+                    <div className={styles.overviewInfoBox} style={{ width: "100%" }}>
                         <h3>Eventos Pendentes</h3>
                         <p>Você tem 2 eventos aguardando avaliação</p>
                         <button>Ir para Avaliações</button>
                     </div>
-                    <div className="overview-info-box" style={{ width: "60%" }}>
+                    <div className={styles.overviewInfoBox} style={{ width: "60%" }}>
                         <h3>Resumo Geral</h3>
                         <ul>
                             <li>Eventos Participando: 4</li>
@@ -30,20 +30,20 @@ const OverviewLayout: React.FC = () => {
                 </div>
 
                 {/* SEÇÃO 2: Análise de Avaliações */}
-                <div className="evaluation-analysis-section">
-                    <div className="overview-info-box">
+                <div className={styles.evaluationAnalysisSection}>
+                    <div className={styles.overviewInfoBox}>
                         <h3>Progresso das Avaliações</h3>
                         <p>Gráfico ou barra de progresso aqui</p>
                     </div>
-                    <div className="overview-info-column-container">
-                        <div className="overview-info-box">
+                    <div className={styles.overviewInfoColumnContainer}>
+                        <div className={styles.overviewInfoBox}>
                             <h3>Avaliações Recentes</h3>
                             <ul>
                                 <li>Projeto A - Evento X - Nota: 8.5</li>
                                 <li>Projeto B - Evento Y - Nota: 9.0</li>
                             </ul>
                         </div>
-                        <div className="overview-info-box">
+                        <div className={styles.overviewInfoBox}>
                             <h3>Eventos Finalizados</h3>
                             <ul>
                                 <li>Evento X - Finalizado em 20/04</li>
@@ -54,17 +54,17 @@ const OverviewLayout: React.FC = () => {
                 </div>
 
                 {/* SEÇÃO 3: Avisos ou Atalhos */}
-                <div className="event-info-section">
-                    <div className="overview-info-box">
+                <div className={styles.eventInfoSection}>
+                    <div className={styles.overviewInfoBox}>
                         <h3>Avisos Importantes</h3>
                         <ul>
                             <li>Avaliações devem ser concluídas até 02/05</li>
                             <li>Nova versão do sistema disponível</li>
                         </ul>
                     </div>
-                    <div className="overview-info-box">
+                    <div className={styles.overviewInfoBox}>
                         <h3>Acesso Rápido</h3>
-                        <div className="quick-links">
+                        <div className={styles.quickLinks}>
                             <button>Minhas Avaliações</button>
                             <button>Meus Eventos</button>
                         </div>
@@ -72,7 +72,7 @@ const OverviewLayout: React.FC = () => {
                 </div>
 
             </div>
-        </div>
+        </section>
     );
 };
 

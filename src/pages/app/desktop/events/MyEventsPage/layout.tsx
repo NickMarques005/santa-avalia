@@ -1,73 +1,46 @@
-import { BaseIcon } from "@/shared-components/icon/BaseIcon/index";
 import styles from "./my-events.module.css";
+import { EventStructure } from "@/types/features/event/EventTypes";
+import MyEventsHeader from "./components/MyEventsHeader";
+import MyEventsGrid from "./components/MyEventsGrid";
+import DefaultDivider from "@/shared-components/divider/DefaultDivider";
+import MyEventsControls from "./components/MyEventsControls";
 
-const mockMyEvents = [
+const mockMyEvents: EventStructure[] = [
     {
         id: "1",
-        name: "Evento 1",
-        description: "Evento com apresentações de projetos acadêmicos.",
+        name: "Semana Acadêmica",
+        description: "Apresentações de projetos interdisciplinares. wgergregrwg w g3gwr3 w h h3hrhhe h er ",
         date: "2025-05-10",
+        location: "Bloco B",
+        members: [
+            { _id: "01", uid: "01", name: "Ana", role: "administrador", email: "ana@gmail.com" },
+            { _id: "02", uid: "02", name: "Carlos", role: "avaliador", email: "carlos@gmail.com" },
+        ],
+        isPublished: true
     },
     {
         id: "2",
-        name: "Evento 2",
-        description: "Apresentações focadas em soluções criativas para problemas reais.",
-        date: "2025-05-20",
-    },
-    {
-        id: "3",
-        name: "Evento 3",
-        description: "Evento com projetos de diferentes cursos e áreas.",
-        date: "2025-06-01",
+        name: "Sketch Evento 1",
+        members: [
+            { _id: "01", uid: "01", name: "Ana", role: "administrador", email: "ana@gmail.com" },
+        ],
+        isPublished: false
     },
 ];
 
 const MyEventsLayout = () => {
 
     return (
-        <div className={styles["my-events-container"]}>
-            <div className={styles["my-events-wrapper"]}>
-                <div className={styles["my-events-header"]}>
-                    <div className={styles["my-events-title-container"]}>
-
-                    </div>
-                    <div className={"my-events-feature-options"}>
-
-                    </div>
-                </div>
-
-                <div className={styles["my-events-grid"]}>
-                    {mockMyEvents.map((event) => (
-                        <div key={event.id} className={styles["my-event-card"]}>
-                            <div className={styles["my-event-card-aspects"]}>
-                                <div className={styles["my-event-card-header"]}>
-                                    <h3>{event.name}</h3>
-                                    <div>
-                                        <BaseIcon
-                                            name={"FaCalendar"}
-                                            size={20}
-                                            color={"white"}
-                                        />
-                                    </div>
-                                </div>
-                                <div className={styles["my-event-card-info-container"]}>
-                                    <div>
-                                        <p className={styles["event-description"]}>{event.description}</p>
-                                        <p className={styles["event-date"]}>Data: {new Date(event.date).toLocaleDateString()}</p>
-                                    </div>
-                                    <button className={styles["event-button"]}>Ver Detalhes</button>
-                                </div>
-                            </div>
-                            <div className={styles["my-event-card-participants-container"]}>
-                                {
-                                    // avatares de Avaliadores, Gerentes e Administradores participando do evento
-                                }
-                            </div>
-                        </div>
-                    ))}
+        <section className={styles.container}>
+            <div className={styles.wrapper}>
+                <MyEventsHeader />
+                <div className={styles.contentBox}>
+                    <MyEventsControls/>
+                    <DefaultDivider/>
+                    <MyEventsGrid events={mockMyEvents} />
                 </div>
             </div>
-        </div>
+        </section>
     )
 }
 

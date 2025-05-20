@@ -1,0 +1,28 @@
+.importantHeader {
+    display: flex;
+    flex-direction: row;
+    gap: 0.8rem;
+    padding: 2rem 3.5rem;
+    background-color: transparent;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #6a6a6a;
+}
+
+.infoContainer {
+    flex: 1;
+}
+
+.infoDescription {
+    margin-top: 0.25rem;
+    max-width: 32vw;
+}
+
+.descriptionText {
+    font-size: 15px;
+    color: #777;
+    line-height: 1.4;
+}

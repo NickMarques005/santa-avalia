@@ -1,0 +1,22 @@
+.noNoticesContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4.5rem 1rem;
+    text-align: center;
+    gap: 1rem;
+}
+
+.iconBox {
+    border-radius: 50%;
+    padding: 1.6rem;
+    background-color: #acacac;
+}
+
+.noNoticesText {
+    font-size: 1.2rem;
+    color: #929292;
+    width: 20rem;
+    text-align: center;
+}

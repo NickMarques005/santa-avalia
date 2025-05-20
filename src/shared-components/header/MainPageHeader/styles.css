@@ -1,6 +1,6 @@
 .main-header {
     position: fixed;
-    top: 4rem; 
+    top: 2.8rem; 
     left: 50%;
     transform: translate(-50%, -20px); /* Começa um pouco mais acima */
     opacity: 0; /* Invisível inicialmente */
@@ -13,7 +13,7 @@
     align-items: center;
     max-width: 70%;
     width: 50rem;
-    height: 2.5rem;
+    height: 4rem;
     box-shadow: rgba(50, 50, 93, 0.50) 0px 20px 50px -10px, rgba(0, 0, 0, 0.3) 0px 15px 30px -15px;
     z-index: 5;
     will-change: transform, opacity;

@@ -1,31 +1,32 @@
 .filtersContainer {
     display: flex;
-    gap: 0.75rem;
     flex-wrap: wrap;
     margin-top: 1rem;
+    border-bottom: 1px solid rgb(235, 235, 235);
 }
 
 .filterButton {
-    padding: 0.6rem;
+    padding: 0.8rem;
     background-color: #fbfbfb;
-    border: 1px solid #858585;
-    border-radius: 45px;
+    border: none;
     cursor: pointer;
     font-size: 0.9rem;
-    transition: background-color 0.2s, border-color 0.2s;
+    transition: all 0.2s ease;
     color: #858585;
+    border-bottom: 3px solid transparent;
 }
 
 .filterButton:hover {
-    background-color: #e6e6e6;
+    background-color: #f7f7f7;
+    border-color: #e0e0e0;
 }
 
-.active {
-    background-color: #841c1c;
-    color: white;
-    border-color: white;
+.filterButton.active {
+    color: rgb(238, 84, 84);
+    border-color: #ff5757;
 }
 
-.active:hover {
-    background-color: #ae2525;
+.filterButton.active:hover {
+    color: rgb(252, 29, 29);
+    border-color: #ff1212;
 }

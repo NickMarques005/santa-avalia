@@ -1,7 +1,6 @@
 import { useState } from "react";
 import styles from "./important-notices.module.css";
 import ImportantNoticeFilters from "./components/ImportantNoticeFilters";
-import DefaultDivider from "@/shared-components/divider/DefaultDivider";
 import ImportantNoticesHeader from "./components/ImportantNoticesHeader";
 import NoNoticesFound from "./components/NoNoticesFound";
 
@@ -12,7 +11,6 @@ const ImportantNoticesLayout = () => {
         <section className={styles.container}>
             <div className={styles.wrapper}>
                 <ImportantNoticesHeader />
-                <DefaultDivider />
                 <div className={styles.content}>
                     <ImportantNoticeFilters selected={selectedFilter} onChange={setSelectedFilter} />
                     <div className={styles.notificationsContainer}>

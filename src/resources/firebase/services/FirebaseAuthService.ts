@@ -18,6 +18,7 @@ export const firebaseAuthService = {
 
     async loginWithGoogle(): Promise<{ idToken: string, credentials: SSOCredentials }> {
         const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
         const result = await signInWithPopup(FIREBASE_AUTH, provider);
 
         const user = result.user;

@@ -44,7 +44,6 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
             if (!user) { // só tenta buscar se o user ainda não existir
                 try {
                     await refreshUser();
-                    console.log("Usuário autenticado");
                 } catch (error) {
                     console.log("Usuário não autenticado");
                     clearUser();

@@ -1,3 +1,4 @@
+import DefaultDivider from "@/shared-components/divider/DefaultDivider/index";
 import PendingEventFilters from "./components/PendingEventFilters";
 import PendingEventList from "./components/PendingEventList";
 import PendingEventsHeader from "./components/PendingEventsHeader";
@@ -10,6 +11,7 @@ const PendingEventsLayout = () => {
                 <PendingEventsHeader />
                 <div className={styles.contentBox}>
                     <PendingEventFilters/>
+                    <DefaultDivider/>
                     <div className={styles.gridContainer}>
                         <PendingEventList />
                     </div>

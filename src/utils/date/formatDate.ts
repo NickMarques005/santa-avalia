@@ -1,4 +1,5 @@
-import { format } from "date-fns";
+
+import { format, parseISO, isYesterday, isToday } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 /**
@@ -19,3 +20,13 @@ export const formatHourFromISOString = (dateString: string): string => {
     const date = new Date(dateString);
     return format(date, "HH:mm");
 };
+
+/**
+ * Formata uma string ISO para a Label da data específica
+ */
+export const getDateLabel = (isoString: string) => {
+    const date = parseISO(isoString);
+    if (isToday(date)) return "Hoje";
+    if (isYesterday(date)) return "Ontem";
+    return format(date, "dd 'de' MMMM", { locale: ptBR });
+  };

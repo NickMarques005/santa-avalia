@@ -5,24 +5,25 @@
 }
 
 .filterButton {
-    padding: 0.6rem;
+    padding: 0.6rem 1rem;
     background-color: #fbfbfb;
     border: 1px solid #858585;
     border-radius: 45px;
     cursor: pointer;
     font-size: 0.9rem;
-    transition: background-color 0.2s, border-color 0.2s;
+    transition: all 0.2s ease-in;
     color: #858585;
 }
 
 .filterButton:hover {
     background-color: #e6e6e6;
+    transform: scale(1.03);
 }
 
 .active {
     background-color: #841c1c;
     color: white;
-    border-color: white;
+    border-color: rgb(235, 158, 158);
 }
 
 .active:hover {

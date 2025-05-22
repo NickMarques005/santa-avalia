@@ -1,17 +1,11 @@
-import styles from "./styles.module.css";
+import { DesktopTopicHeader } from "@/pages/app/desktop/_shared-page-structures/DesktopTopicHeader";
 
 const ImportantNoticesHeader = () => {
     return (
-        <div className={styles.importantHeader}>
-            <div className={styles.infoContainer}>
-                <h2 className={styles.title}>Avisos Importantes</h2>
-                <div className={styles.infoDescription}>
-                    <span className={styles.descriptionText}>
-                        Veja comunicados relevantes sobre eventos, solicitações, formulários e muito mais.
-                    </span>
-                </div>
-            </div>
-        </div>
+        <DesktopTopicHeader
+            title="Avisos Importantes"
+            description="Veja comunicados relevantes sobre eventos, solicitações, formulários e muito mais."
+        />
     );
 };
 

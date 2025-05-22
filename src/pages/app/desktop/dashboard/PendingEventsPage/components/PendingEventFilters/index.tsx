@@ -1,33 +1,17 @@
+import { pendingEventFilterOptions } from "@/constants/filter/desktop/PendingEventFilterOptions";
+import FilterGroup from "@/shared-components/filter/PillFilterGroup";
+import { FilterOption } from "@/types/components/FilterTypes";
 import { useState } from "react";
-import styles from "./styles.module.css";
-
-export interface EventFilterOption {
-    label: string;
-    value: "all" | "today" | "week" | "pending";
-}
-
-const eventFilterOptions: EventFilterOption[] = [
-    { label: "Todos", value: "all" },
-    { label: "Hoje", value: "today" },
-    { label: "Essa semana", value: "week" },
-    { label: "Aguardando aprovação", value: "pending" },
-];
 
 const PendingEventFilters = () => {
-    const [selectedEventFilter, setSelectedEventFilter] = useState("all");
+    const [selected, setSelected] = useState<FilterOption["value"]>("all");
 
     return (
-        <div className={styles.filtersContainer}>
-            {eventFilterOptions.map((option) => (
-                <button
-                    key={option.value}
-                    className={`${styles.filterButton} ${selectedEventFilter === option.value ? styles.active : ""}`}
-                    onClick={() => setSelectedEventFilter(option.value)}
-                >
-                    {option.label}
-                </button>
-            ))}
-        </div>
+        <FilterGroup
+            options={pendingEventFilterOptions}
+            selected={selected}
+            onChange={setSelected}
+        />
     );
 };
 

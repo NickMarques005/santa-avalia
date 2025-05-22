@@ -2,7 +2,7 @@ import { BaseIcon } from "@/shared-components/icon/BaseIcon";
 import styles from "./styles.module.css";
 import { formatFullDateTime, formatHourFromISOString } from "@/utils/date/formatDate";
 import { EventStructure } from "@/types/features/event/EventTypes";
-import EventMembersPreview from "../EventMembersPreview";
+import { EventMembersPreview } from "../EventMembersPreview";
 
 interface PendingEventCardProps {
     event: EventStructure;
@@ -17,7 +17,7 @@ const PendingEventCard = ({ event }: PendingEventCardProps) => {
             <div className={styles.cardInfoWrapper}>
                 <div className={styles.infoContainer}>
                     <div className={styles.dateContainer}>
-                        <p className={styles.date}>{formatFullDateTime(event.date)}</p>
+                        <p className={styles.date}>{event.date && formatFullDateTime(event.date)}</p>
                     </div>
                     <div className={styles.contentContainer}>
                         <h3>{event.name}</h3>
@@ -29,7 +29,7 @@ const PendingEventCard = ({ event }: PendingEventCardProps) => {
                             </div>
                             <div className={styles.infoRow}>
                                 <BaseIcon name="FaClock" size={16} color="#939393" />
-                                <span className={styles.infoText}>{formatHourFromISOString(event.date)}</span>
+                                <span className={styles.infoText}>{event.date && formatHourFromISOString(event.date)}</span>
                             </div>
                         </div>
                     </div>
@@ -47,7 +47,7 @@ const PendingEventCard = ({ event }: PendingEventCardProps) => {
                 </div>
             </div>
             <div className={styles.cardMembersContainer}>
-                    <EventMembersPreview members={event.members || []} />
+                <EventMembersPreview members={event.members || []} />
             </div>
         </div>
     );

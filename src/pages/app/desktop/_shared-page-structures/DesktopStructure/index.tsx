@@ -4,7 +4,6 @@ import DesktopLayout from "./layout";
 
 const DesktopPageStructure = () => {
 
-    
     return (
         <DesktopSidebarProvider>
             <DesktopLayout/>

@@ -1,0 +1,65 @@
+
+.fc .fc-toolbar-title {
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.fc .fc-button {
+    background-color: #C62828;
+    border: none;
+    border-radius: 6px;
+    color: white;
+}
+
+.fc .fc-button:hover {
+    background-color: #b71c1c;
+}
+
+.fc .fc-button:disabled {
+    background-color: #e0e0e0;
+    color: #888;
+}
+
+.fc .fc-daygrid-day-number {
+    color: #333;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.fc-h-event {
+    background-color: transparent !important;
+    border: none;
+    box-shadow: rgba(129, 30, 30, 0.4) 0px 5px 10px;
+    transition: all 0.3s ease;
+}
+
+.fc-h-event:hover{
+    box-shadow: rgba(129, 30, 30, 0.4) 0px 7px 20px;
+}
+
+.fc-day-today {
+    background-color: rgb(245, 182, 178) !important;
+}
+
+.fc-day-today .fc-daygrid-day-number a{
+    color: white;
+}
+
+.fc-event-title,
+.fc-event-time,
+.fc-event {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fc-daygrid-event-harness {
+    width: 100%;
+}
+
+.fc-daygrid-event {
+    white-space: normal !important;
+    height: auto !important;
+    text-align: center;
+  }

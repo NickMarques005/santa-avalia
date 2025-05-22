@@ -97,7 +97,7 @@ export const useSignInForm = (): SignInFormLogic => {
                 email: signInForm.email,
                 role: userRole
             }
-            
+
             // 1. Checa se a conta está apta
             const checkResponse = await performCheckUserAccount(credentials, stopLoading);
             if (!checkResponse.success) {
@@ -133,6 +133,14 @@ export const useSignInForm = (): SignInFormLogic => {
             console.error(err);
             // Em caso de erro inesperado, garantir que o Firebase deslogue também
             await firebaseAuthService.logoutFromFirebase();
+            if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") {
+                return error("E-mail ou senha incorretos.");
+            }
+
+            if (err.code === "auth/user-not-found") {
+                return error("Usuário não encontrado.");
+            }
+
             error("Houve um erro inesperado. Tente novamente.");
         } finally {
             signInLoading.setLoading(false);

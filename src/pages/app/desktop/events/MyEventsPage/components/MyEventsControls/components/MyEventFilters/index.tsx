@@ -1,16 +1,18 @@
+// MyEventFilters.tsx
+
 import { myEventFilterOptions } from "@/constants/filter/desktop/MyEventFilterOptions";
-import FilterGroup from "@/shared-components/filter/PillFilterGroup";
-import { FilterOption } from "@/types/components/FilterTypes";
-import { useState } from "react";
+import PillFilterGroup from "@/shared-components/filter/PillFilterGroup/index";
+import { FilterControls } from "@/types/pages/desktop/MyEventsControlsTypes";
 
-const MyEventsFilters = () => {
-    const [selected, setSelected] = useState<FilterOption["value"]>("all");
-
+const MyEventsFilters = ({
+    selected,
+    onChange
+}: FilterControls) => {
     return (
-        <FilterGroup
+        <PillFilterGroup
             options={myEventFilterOptions}
             selected={selected}
-            onChange={setSelected}
+            onChange={onChange}
         />
     );
 };

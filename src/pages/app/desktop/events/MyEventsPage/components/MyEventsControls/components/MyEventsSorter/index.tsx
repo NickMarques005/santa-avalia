@@ -1,20 +1,18 @@
-import { useState } from "react";
-import { SorterOption } from "@/types/components/SorterTypes";
-import SorterDropdown from "@/shared-components/sorter/SorterDropdown";
+// MyEventSorter.tsx
+
 import { myEventSorterOptions } from "@/constants/sorter/desktop/MyEventSorterOptions";
+import SorterDropdown from "@/shared-components/sorter/SorterDropdown/index";
+import { SortControls } from "@/types/pages/desktop/MyEventsControlsTypes";
 
-const MyEventsSorter = () => {
-    const [selectedSort, setSelectedSort] = useState<SorterOption["value"]>("recent");
-
-    const handleSortChange = (newValue: SorterOption["value"]) => {
-        setSelectedSort(newValue);
-    };
-
+const MyEventsSorter = ({
+    selected,
+    onChange
+}: SortControls) => {
     return (
         <SorterDropdown
             options={myEventSorterOptions}
-            selected={selectedSort}
-            onChange={handleSortChange}
+            selected={selected}
+            onChange={onChange}
         />
     );
 };

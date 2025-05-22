@@ -1,10 +1,12 @@
-import { useCallback, useState } from "react";
-import { BaseIcon } from "@/shared-components/icon/BaseIcon";
-import { ToggleGroup } from "@/shared-components/toggle/group/ToggleGroup";
+import { BaseIcon } from "@/shared-components/icon/BaseIcon/index";
+import { ToggleGroup } from "@/shared-components/toggle/group/ToggleGroup/index";
 import { ToggleOption } from "@/types/components/ToggleTypes";
+import { ViewToggleControls } from "@/types/pages/desktop/MyEventsControlsTypes";
 
-const MyEventsViewToggle = () => {
-    const [viewMode, setViewMode] = useState<ToggleOption["value"]>("grid");
+const MyEventsViewToggle = ({
+    selected,
+    onChange
+}: ViewToggleControls) => {
 
     const myEventViewToggleOptions: ToggleOption[] = [
         {
@@ -24,15 +26,11 @@ const MyEventsViewToggle = () => {
         },
     ] as const;
 
-    const handleViewMode = (value: string) => {
-        setViewMode(value);
-    }
-
     return (
         <ToggleGroup
             options={myEventViewToggleOptions}
-            value={viewMode}
-            onChange={handleViewMode}
+            value={selected}
+            onChange={onChange}
         />
     );
 };

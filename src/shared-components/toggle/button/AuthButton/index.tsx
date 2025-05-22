@@ -37,7 +37,7 @@ export default function AuthButton({
                 loading ?
                     <GenericLoader size={18} loading={loading} />
                     :
-                    <label className="auth-label">{textLabel}</label>
+                    textLabel
             }
         </button>
     );

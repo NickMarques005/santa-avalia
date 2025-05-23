@@ -6,6 +6,7 @@ import OverviewInfoCardSection from "./components/OverviewInfoCardSection";
 import { FaCalendarPlus, FaClipboardList } from "react-icons/fa6";
 import { MdCheckCircle, MdHistory } from "react-icons/md";
 import { useUser } from "@/providers/user/UserProvider";
+import EventOverviewSection from "./components/EventOverviewSection/index";
 
 const OverviewLayout: React.FC = () => {
     const { user } = useUser();
@@ -74,17 +75,17 @@ const OverviewLayout: React.FC = () => {
                     </div>
                 </div>
 
-                {/* Gráfico relacionado */}
-                <div className={`${styles.section} ${styles.sectionFull}`} style={{ height: "20rem" }}>
+                {/* SEÇÃO 2: Event Overview */}
+                <div className={`${styles.section} ${styles.sectionFull}`} style={{ height: "24rem" }}>
                     <div className={styles.overviewInfoBox}>
-                        {/* Inserir gráfico aqui */}
+                        <EventOverviewSection/>
                     </div>
                 </div>
 
-                {/* SEÇÃO 2: Análise de Avaliações */}
+                {/* SEÇÃO 3: Análise de Avaliações */}
                 <div className={`${styles.section} ${styles.sectionWideNarrow}`} style={{ height: "30rem" }}>
                     <div className={styles.overviewInfoBox}>
-                        {/* Gráfico de progresso, análise ou resumo */}
+                        
                     </div>
                     <div className={styles.overviewInfoBox}>
 
@@ -92,7 +93,7 @@ const OverviewLayout: React.FC = () => {
                     </div>
                 </div>
 
-                {/* SEÇÃO 3: Informações Finais */}
+                {/* SEÇÃO 4: Informações Finais */}
                 <div className={`${styles.section} ${styles.sectionFull}`} style={{ height: "12rem" }}>
                     <div className={styles.overviewInfoBox}>
                     </div>

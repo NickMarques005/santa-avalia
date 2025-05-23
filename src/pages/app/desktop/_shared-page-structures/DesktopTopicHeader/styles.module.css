@@ -1,7 +1,7 @@
 .header {
     display: flex;
     flex-direction: row;
-    background: linear-gradient(50deg, rgb(150, 22, 22), rgb(14, 29, 119));
+    background: linear-gradient(50deg, rgb(117, 32, 32), rgb(162, 60, 102));
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     gap: 0.8rem;
 }
@@ -23,7 +23,7 @@
 
 .infoDescription span {
     font-size: 16px;
-    color: rgb(214, 205, 205);
+    color: rgb(227, 220, 220);
 }
 
 .actionsContainer {

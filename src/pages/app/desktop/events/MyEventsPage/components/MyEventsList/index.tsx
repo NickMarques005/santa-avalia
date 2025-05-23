@@ -1,12 +1,12 @@
 import styles from "./styles.module.css";
 import { EventStructure } from "@/types/features/event/EventTypes";
-import MyEventCardList from "./components/MyEventCardList/index";
+import MyEventListCard from "./components/MyEventCardList/index";
 
-interface Props {
+interface MyEventsListProps {
     events: EventStructure[];
 }
 
-const MyEventsList = ({ events }: Props) => {
+const MyEventsList = ({ events }: MyEventsListProps) => {
     if (events.length === 0) {
         return <p className={styles.emptyMessage}>Nenhum evento encontrado.</p>;
     }
@@ -14,7 +14,7 @@ const MyEventsList = ({ events }: Props) => {
     return (
         <div className={styles.eventsListContainer}>
             {events.map((event) => (
-                <MyEventCardList key={event.id} event={event} />
+                <MyEventListCard key={event.id} event={event} />
             ))}
         </div>
     );

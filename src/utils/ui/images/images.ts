@@ -14,6 +14,12 @@ const generic_images = {
     }
 }
 
+const event_images = {
+    logo:{ 
+        santaavalia_event_icon_white: '/images/events/logo/santaavalia_event_icon_white.png'
+    },
+}
+
 const authentication_images = {
     single_signon_google_icon: '/images/authentication/single-signon-google-icon.png',
     single_signon_microsoft_icon: '/images/authentication/single-signon-microsoft-icon.png',
@@ -22,5 +28,6 @@ const authentication_images = {
 
 export default { 
     generic_images,
-    authentication_images
+    authentication_images,
+    event_images
 };

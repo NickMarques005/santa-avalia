@@ -1,3 +1,6 @@
+.fc {
+    width: 100% !important;
+}
 
 .fc .fc-toolbar-title {
     font-size: 18px;
@@ -62,4 +65,4 @@
     white-space: normal !important;
     height: auto !important;
     text-align: center;
-  }
+}

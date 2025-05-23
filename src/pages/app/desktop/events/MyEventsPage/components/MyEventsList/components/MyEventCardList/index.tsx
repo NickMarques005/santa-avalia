@@ -3,11 +3,11 @@ import { EventStructure } from "@/types/features/event/EventTypes";
 import { BaseIcon } from "@/shared-components/icon/BaseIcon/index";
 import DefaultDivider from "@/shared-components/divider/DefaultDivider/index";
 
-interface Props {
+interface MyEventListCardProps {
     event: EventStructure;
 }
 
-const MyEventCardList = ({ event }: Props) => {
+const MyEventListCard = ({ event }: MyEventListCardProps) => {
     const hasValidImage = !!event.image && event.image.trim() !== "";
 
     return (
@@ -76,4 +76,4 @@ const MyEventCardList = ({ event }: Props) => {
     );
 };
 
-export default MyEventCardList;
+export default MyEventListCard;

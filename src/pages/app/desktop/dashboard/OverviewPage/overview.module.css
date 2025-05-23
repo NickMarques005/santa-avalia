@@ -2,52 +2,54 @@
     width: 100%;
     flex: 1;
     height: 100%;
-    padding: 6rem;
     background: linear-gradient(135deg, #FAEDED, #eaedfc);
     overflow-y: auto;
     box-sizing: border-box;
 }
 
-.wrapper{
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+.wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 4rem 6rem;
+    min-width: 1300px;
+    max-width: 1600px;
     width: 100%;
     box-sizing: border-box;
-    gap: 20px;
-    color: #000000;
+    color: #000;
+    margin: 0 auto;
 }
 
-.eventInfoSection, .overviewInfoSection {
-    width: 100%;
-    height: 2rem;
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-    height: 10rem;
-}
-
-.evaluationAnalysisSection {
-    width: 100%;
-    height: 35rem;
-    display: flex;
-    flex-direction: row;
+/* Seções principais do dashboard */
+.section {
+    display: grid;
     gap: 20px;
 }
 
-.overviewInfoColumnContainer{
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+/* Seção com duas colunas (Eventos e Avaliações) */
+.sectionTwoColumns {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* Seção com proporções específicas (ex.: 70% e 30%) */
+.sectionWideNarrow {
+    grid-template-columns: 2fr 1fr;
+}
+
+/* Seção full width */
+.sectionFull {
+    grid-template-columns: 1fr;
 }
 
 .overviewInfoBox {
-    width: 100%;
-    height: 100%;
     background-color: #F9F8F8;
     border-radius: 10px;
-    padding: 1.5rem;
-    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    width: 100%;
+    height: 100%;
+}
+
+.overviewInfoBox:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }

@@ -1,35 +1,25 @@
-import { EventContentArg } from "@fullcalendar/core";
 import { BaseIcon } from "@/shared-components/icon/BaseIcon";
 import styles from "./styles.module.css";
-import { UserData } from "@/types/user/UserTypes";
 import DefaultDivider from "@/shared-components/divider/DefaultDivider/index";
 import { formatHourFromISOString } from "@/utils/date/formatDate";
 import { AvatarGroup } from "@/shared-components/avatar/AvatarGroup/index";
+import { EventStructure } from "@/types/features/event/EventTypes";
 
 interface CalendarEventCardProps {
-    event: EventContentArg;
+    event: EventStructure;
 }
 
 const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
-    const { title, extendedProps } = event.event;
-    const { description, date, location, image, members } = extendedProps as {
-        description?: string;
-        location?: string;
-        date?: string;
-        image?: string;
-        members?: UserData[];
-    };
+    const { name, description, date, location, image, members } = event;
 
     const hasValidImage = !!image && image.trim() !== "";
 
     return (
         <div className={styles.card}>
             <div className={styles.cardHeader}>
-                {
-                    hasValidImage && (
-                        <img src={image} alt={title} className={styles.eventImage} />
-                    )
-                }
+                {hasValidImage && (
+                    <img src={image} alt={name} className={styles.eventImage} />
+                )}
 
                 <div className={styles.cardHeaderOverlay}>
                     <div className={styles.eventIconWrapper}>
@@ -38,7 +28,7 @@ const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
                         </div>
                     </div>
 
-                    <span className={styles.title}>{title}</span>
+                    <span className={styles.title}>{name}</span>
                 </div>
             </div>
 
@@ -49,20 +39,18 @@ const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
                     <BaseIcon name="FaLocationDot" size={15} color="#888" />
                     <span className={styles.infoText}>{location || "Escolha uma localização"}</span>
                 </div>
+
                 <div className={styles.infoRow}>
                     <BaseIcon name="FaClock" size={15} color="#888" />
                     <span className={styles.infoText}>
-                        {
-                            date ?
-                                formatHourFromISOString(date)
-                                :
-                                "Escolha uma data"
-                        }
+                        {date ? formatHourFromISOString(date) : "Escolha uma data"}
                     </span>
                 </div>
+
                 <DefaultDivider />
+
                 {members?.length > 0 && (
-                    <AvatarGroup size={30} members={members} maxVisible={2} />
+                    <AvatarGroup size={34} members={members} maxVisible={2} />
                 )}
             </div>
         </div>

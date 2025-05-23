@@ -13,9 +13,17 @@ const MyEventsControls = ({
 }: MyEventsControlsProps) => {
     return (
         <div className={styles.controlsWrapper}>
-            <MyEventsFilters {...filterControls} />
-            <div className={styles.controlsRow}>
-                <MyEventsSorter {...sorterControls} />
+            <div className={styles.filterWrapper}>
+                {viewToggleControls.selected != "calendar" && <MyEventsFilters {...filterControls} />}
+            </div>
+
+            <div
+                className={styles.controlsRow}
+                style={{
+                    justifyContent: viewToggleControls.selected == "calendar" ? "flex-end" : "space-between"
+                }}
+            >
+                {viewToggleControls.selected != "calendar" && <MyEventsSorter {...sorterControls} />}
                 <MyEventsViewToggle {...viewToggleControls} />
             </div>
         </div>

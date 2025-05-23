@@ -11,3 +11,7 @@
     gap: 1rem;
     flex-wrap: wrap;
 }
+
+.filterWrapper {
+    min-height: 3.5rem;
+}

@@ -1,0 +1,30 @@
+.welcomeContainer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    color: rgb(164, 142, 142);
+    margin-bottom: 3rem;
+}
+
+.welcomeContent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.helloContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.helloText {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.welcomeText {
+    font-size: 2rem;
+    font-weight: 700;
+}

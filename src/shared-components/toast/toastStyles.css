@@ -4,7 +4,7 @@
     border-radius: 10px;
     box-shadow: 0 4px 14px rgba(239, 149, 149, 0.503);
     width: 90%;
-    max-width: 320px;
+    max-width: 400px;
     position: relative;
     cursor: pointer;
     animation: fadeSlideUp 0.5s ease-out forwards;
@@ -12,7 +12,7 @@
 }
 
 .success-toast {
-    border-left: 10px solid #f5f5fa;
+    border-left: 1rem solid #f5f5fa;
 }
 
 .error-toast {
@@ -26,12 +26,13 @@
 .toast-content {
     display: flex;
     flex-direction: row;
-    background: linear-gradient(60deg, #5e316f, #b02222);
+    background: linear-gradient(60deg, #6f3153, #b02222);
     align-items: center;
+    padding: 0.6rem 1rem;
 }
 
 .toast-content strong{
-    font-size: 17px;
+    font-size: 18px;
 }
 
 .toast-content p{
@@ -40,7 +41,7 @@
 }
 
 .toast-progress-bar {
-    height: 4px;
+    height: 6px;
     border-radius: 4px;
     position: absolute;
     bottom: 0;
@@ -50,7 +51,7 @@
 
 /* Progress bar por tipo */
 .success-toast .toast-progress-bar {
-    background: linear-gradient(90deg, #d68184, #728dd8);
+    background: linear-gradient(90deg, #c281d6, #d87291, transparent);
 }
 
 .success-toast .toast-content {
@@ -75,7 +76,7 @@
 
 .toast-icon{
     display: flex;
-    padding-inline: 10px;
+    padding-right: 10px;
 }
 
 .notification-icon-container{

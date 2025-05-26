@@ -14,7 +14,8 @@ const AuthRoutes: RouteObject[] = [
     },
     {
         path: AuthPaths.ROLE_SELECTION,
-        element: <RolePage />,
+        element: <RolePage />
+        ,
     },
     {
         path: "/auth/quem-e-voce",

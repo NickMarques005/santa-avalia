@@ -4,7 +4,8 @@ import {
     formatHourFromISOString,
     formatMonthShort,
     formatDay,
-    formatYear
+    formatYear,
+    formatDateRange
 } from '@/utils/date/formatDate';
 import DefaultDivider from '@/shared-components/divider/DefaultDivider';
 import { BaseIcon } from '@/shared-components/icon/BaseIcon';
@@ -15,6 +16,9 @@ interface MainCompletedEventCardProps {
 }
 
 const MainCompletedEventCard = ({ event }: MainCompletedEventCardProps) => {
+    
+    
+    
     return (
         <div className={styles.card}>
             <div className={styles.dateContainer}>
@@ -46,7 +50,7 @@ const MainCompletedEventCard = ({ event }: MainCompletedEventCardProps) => {
                         <div className={styles.metaInfoRow}>
                             <BaseIcon name="FaClock" size={15} color={"#9d9b9b"}/>
                             <p className={styles.metaInfoText}>
-                                {`${formatHourFromISOString(event.startDate)} - ${formatHourFromISOString(event.endDate)}`}
+                                {`${formatDateRange(event.startDate, event.endDate)}`}
                             </p>
                         </div>
 

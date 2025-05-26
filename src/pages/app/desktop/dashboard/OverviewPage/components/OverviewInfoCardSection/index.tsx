@@ -28,8 +28,10 @@ const OverviewInfoCardSection: React.FC<OverviewInfoCardSectionProps> = ({
             <div className={styles.content}>
                 <div className={styles.textContent}>
                     <h3 className={styles.title}>{title}</h3>
-                    <p className={styles.description}>{description}</p>
-                    <p className={styles.details}>{details}</p>
+                    <div className={styles.metaInfoContainer}>
+                        <p className={styles.description}>{description}</p>
+                        <p className={styles.details}>{details}</p>
+                    </div>
                     <button onClick={onButtonClick} className={`${styles.button} ${styles[`${colorVariant}Button`]}`}>
                         {buttonLabel}
                     </button>
@@ -37,7 +39,7 @@ const OverviewInfoCardSection: React.FC<OverviewInfoCardSectionProps> = ({
             </div>
             <div className={`${styles.iconContainer} ${styles[`${colorVariant}Gradient`]}`}>
                 <div className={styles.iconWrapper}>
-                    <Icon size={34} color={"#fafafa"}/>
+                    <Icon size={34} color={"#fafafa"} />
                 </div>
             </div>
         </div>

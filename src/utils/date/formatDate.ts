@@ -80,3 +80,22 @@ export const formatYear = (dateString: string): string => {
     const date = parseISO(dateString);
     return format(date, "yyyy");
 };
+
+/**
+ * Retorna o formato do range entre inicio e fim da data
+ */
+export function formatDateRange(startISOString: string, endISOString: string) {
+    const startDate = new Date(startISOString);
+    const endDate = new Date(endISOString);
+
+    const isSameDay =
+        startDate.getFullYear() === endDate.getFullYear() &&
+        startDate.getMonth() === endDate.getMonth() &&
+        startDate.getDate() === endDate.getDate();
+
+    if (isSameDay) {
+        return `${format(startDate, 'HH:mm')} - ${format(endDate, 'HH:mm')}`;
+    }
+
+    return `${format(startDate, 'dd/MM HH:mm')} - ${format(endDate, 'dd/MM HH:mm')}`;
+}

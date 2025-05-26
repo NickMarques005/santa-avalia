@@ -3,7 +3,7 @@
     padding: 24px;
     background-color: #f9f9f9;
     min-height: 100vh;
-    background: linear-gradient(135deg, #faeded, #eaedfc);
+    background: linear-gradient(135deg, #fcf9f9, #eaedfc);
     overflow-y: auto;
     box-sizing: border-box;
 }

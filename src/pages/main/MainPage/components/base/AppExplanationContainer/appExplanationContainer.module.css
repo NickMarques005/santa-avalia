@@ -8,7 +8,7 @@
 .mainTitle{
     color: #FFFFFF;
     font-size: clamp(2.2rem, .961vw + 1.85962rem, 3rem);
-    line-height: 2.955rem;
+    line-height: 3.2rem;
 }
 
 .mainSubtitle{

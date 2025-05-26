@@ -1,7 +1,7 @@
 .container {
     display: flex;
     padding: 24px;
-    background: linear-gradient(135deg, #FAEDED, #eaedfc);
+    background: linear-gradient(135deg, #fcf9f9, #eaedfc);
     min-height: 100vh;
     overflow-y: auto;
     box-sizing: border-box;

@@ -6,7 +6,7 @@ export const mockCompletedEvents: EventStructure[] = [
         name: "Semana de Engenharia 2024",
         description: "Evento com apresentações de projetos e palestras técnicas.",
         startDate: "2025-11-20T14:00:00.000Z",
-        endDate: "2025-11-20T18:00:00.000Z",
+        endDate: "2025-11-21T18:00:00.000Z",
         location: "Auditório Central - Unisanta",
         image: "",
         members: [

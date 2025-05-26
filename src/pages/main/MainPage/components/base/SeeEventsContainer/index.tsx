@@ -1,11 +1,17 @@
 import ToggleButton from "@/shared-components/toggle/button/GenericButton";
 import styles from "./seeEventsContainer.module.css";
 
-export const SeeEventsContainer = () => {
+interface SeeEventsContainerProps {
+    goToEvents: () => void;
+}
+
+export const SeeEventsContainer = ({
+    goToEvents
+}: SeeEventsContainerProps) => {
     return (
         <div className={styles.seeEventsContainer}>
             <ToggleButton
-                onClick={() => console.log("go to events!")} 
+                onClick={goToEvents} 
                 textLabel={"Ver Eventos"}
                 iconRight={{
                     name: "FaAngleRight",

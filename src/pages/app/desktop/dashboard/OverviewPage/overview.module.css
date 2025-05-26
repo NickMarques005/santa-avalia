@@ -2,7 +2,7 @@
     width: 100%;
     flex: 1;
     height: 100%;
-    background: linear-gradient(135deg, #FAEDED, #eaedfc);
+    background: linear-gradient(135deg, #fcf9f9, #eaedfc);
     overflow-y: auto;
     box-sizing: border-box;
 }

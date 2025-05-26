@@ -6,8 +6,12 @@ import PurposeFormBuilderSection from "./components/structure/section/PurposeFor
 import HighlightsSection from "./components/structure/section/HighlightsSection";
 import CTASection from "./components/structure/section/CTASection";
 import WaveBackground from "../shared-page-structures/background/WaveBackground";
+import { useMainNavigation } from "@/hooks/navigation/useMainNavigation";
+import { useStartAppHandling } from "@/hooks/main/useStartAppHandling";
 
 const MainLayout = () => {
+    const { navigateToEvents } = useMainNavigation();
+    const { handleStartApp } = useStartAppHandling();
 
     return (
         <div className={styles.mainContainer}>
@@ -17,7 +21,7 @@ const MainLayout = () => {
                 <div className={styles.initialContentGrid}>
                     <div className={styles.initContainer}>
                         {/* Hero Section */}
-                        <HeroSection />
+                        <HeroSection goToEvents={navigateToEvents}/>
                         {/* Model Section */}
                         <ModelSection />
                     </div>
@@ -32,7 +36,7 @@ const MainLayout = () => {
                 <HighlightsSection />
             </div>
             <div className={styles.ctaWrapper}>
-                <CTASection/>
+                <CTASection handleStartApp={handleStartApp}/>
             </div>
         </div>
     );

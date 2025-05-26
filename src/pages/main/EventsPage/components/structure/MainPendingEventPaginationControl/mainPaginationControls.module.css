@@ -14,6 +14,9 @@
     font-size: 0.9rem;
     cursor: pointer;
     transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .pageButton:hover {
@@ -36,6 +39,9 @@
     cursor: pointer;
     font-size: 1.8rem;
     transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .navButton:hover {

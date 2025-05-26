@@ -6,24 +6,23 @@
 /* Botões de navegação */
 .swiper-button-prev,
 .swiper-button-next {
-    color: #333;
+    color: #333 !important;
     background-color: rgba(255, 255, 255, 0.8);
     border-radius: 50%;
-    padding: 12px;
+    padding: 2rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     transition: background-color 0.3s;
 }
 
 .swiper-button-prev:hover,
 .swiper-button-next:hover {
-    background-color: #333;
-    color: white;
+    background-color: rgba(248, 244, 244, 0.8);
 }
 
 /* Ícones dos botões (opcional) */
 .swiper-button-prev::after,
 .swiper-button-next::after {
-    font-size: 18px;
+    font-size: 30px !important;
 }
 
 /* Paginação (bolinhas) */
@@ -37,7 +36,7 @@
 }
 
 .swiper-pagination-bullet-active {
-    background: #333;
+    background: rgb(73, 29, 29) !important;
     transform: scale(1.2);
 }
 

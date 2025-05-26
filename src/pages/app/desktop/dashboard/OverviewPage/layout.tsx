@@ -94,7 +94,7 @@ const OverviewLayout: React.FC = () => {
                 </div>
 
                 {/* SEÇÃO 4: Informações Finais */}
-                <div className={`${styles.section} ${styles.sectionFull}`} style={{ height: "12rem" }}>
+                <div className={`${styles.section} ${styles.sectionFull}`} style={{ height: "20rem" }}>
                     <div className={styles.overviewInfoBox}>
                     </div>
                 </div>

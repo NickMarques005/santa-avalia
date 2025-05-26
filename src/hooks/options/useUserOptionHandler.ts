@@ -11,6 +11,7 @@ export const useUserOptionHandler = ({
     onUserModalClose
 }: UseUserOptionsParams) => {
     const { navigateToDesktopRoot } = useDesktopNavigation();
+    const { navigateToEventsMyEvents } = useDesktopNavigation();
 
     const handleOptionClick = (key: UserMainOptionKey) => {
         switch (key) {
@@ -19,7 +20,7 @@ export const useUserOptionHandler = ({
                 navigateToDesktopRoot();
                 break;
             case "my-events":
-                console.log("Abrir eventos");
+                navigateToEventsMyEvents();
                 break;
             case "settings":
                 console.log("Abrir configurações");

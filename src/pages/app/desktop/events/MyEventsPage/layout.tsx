@@ -9,32 +9,7 @@ import { useFilter } from "@/hooks/controls/useFilter";
 import { useViewToggle } from "@/hooks/controls/useViewToggle";
 import MyEventsCalendar from "./components/MyEventsCalendar/index";
 import MyEventsList from "./components/MyEventsList/index";
-
-const mockMyEvents: EventStructure[] = [
-    {
-        id: "1",
-        name: "Semana Acadêmica Unisanta",
-        description: "Apresentações de projetos interdisciplinares. wgergregrwg w g3gwr3 w h h3hrhhe h er ",
-        date: "2025-05-10",
-        location: "Bloco B",
-        members: [
-            { _id: "01", uid: "01", name: "Ana", role: "administrador", email: "ana@gmail.com" },
-            { _id: "02", uid: "02", name: "Carlos", role: "avaliador", email: "carlos@gmail.com" },
-            { _id: "02", uid: "02", name: "Eduarda", role: "gerente", email: "eduarda@gmail.com" },
-            { _id: "02", uid: "02", name: "Bruno", role: "avaliador", email: "bruno@gmail.com" },
-            { _id: "02", uid: "02", name: "Tonynho", role: "avaliador", email: "tonynho@gmail.com" },
-        ],
-        isPublished: true
-    },
-    {
-        id: "2",
-        name: "Sketch Evento 1",
-        members: [
-            { _id: "01", uid: "01", name: "Ana", role: "administrador", email: "ana@gmail.com" },
-        ],
-        isPublished: false
-    },
-];
+import { mockMyEvents } from "@/mocks/myEventsMockData";
 
 const MyEventsLayout = () => {
 

@@ -5,28 +5,32 @@ import AboutPage from '@/pages/main/AboutPage';
 import HelpPage from '@/pages/main/HelpPage';
 import NotFoundErrorPage from '@/pages/error/NotFoundPage';
 import MainPaths from '@/resources/paths/mainPaths';
+import MainStructure from '@/pages/main/shared-page-structures/MainStructure';
 
 const MainRoutes: RouteObject[] = [
     {
         path: MainPaths.ROOT,
-        element: <MainPage />,
-        errorElement: <NotFoundErrorPage/>
+        element: <MainStructure />,
+        errorElement: <NotFoundErrorPage />,
+        children: [
+            {
+                index: true, // equivale a path: ''
+                element: <MainPage />,
+            },
+            {
+                path: MainPaths.EVENTS,
+                element: <EventsPage />,
+            },
+            {
+                path: MainPaths.ABOUT,
+                element: <AboutPage />,
+            },
+            {
+                path: MainPaths.HELP,
+                element: <HelpPage />,
+            },
+        ],
     },
-    {
-        path: MainPaths.EVENTS,
-        element: <EventsPage />,
-        errorElement: <NotFoundErrorPage/>
-    },
-    {
-        path: MainPaths.ABOUT,
-        element: <AboutPage/>,
-        errorElement: <NotFoundErrorPage/>
-    },
-    {
-        path: MainPaths.HELP,
-        element: <HelpPage/>,
-        errorElement: <NotFoundErrorPage/>
-    }
 ];
 
 export default MainRoutes;

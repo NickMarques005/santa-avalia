@@ -48,8 +48,8 @@ const MyEventCard = ({ event }: Props) => {
                         <BaseIcon name="FaCalendarDays" size={16} color="#939393" />
                         <span className={styles.infoText}>
                             {
-                                event.date ?
-                                    new Date(event.date).toLocaleDateString()
+                                event.startDate ?
+                                    new Date(event.startDate).toLocaleDateString()
                                     :
                                     "Escolha uma data"
                             }

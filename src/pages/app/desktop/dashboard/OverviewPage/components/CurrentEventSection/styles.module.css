@@ -17,7 +17,7 @@
 
     background-size: 400% 400%;
     background-repeat: no-repeat;
-    animation: gradientAnimation 20s ease-in-out infinite;
+    animation: gradientAnimation 17s ease-in-out infinite;
 }
 
 .currentEventContentContainer,

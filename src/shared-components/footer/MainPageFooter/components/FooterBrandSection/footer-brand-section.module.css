@@ -1,0 +1,31 @@
+.logoSection {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.logo {
+    width: 160px;
+    height: auto;
+}
+
+.infoContainer{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.socialIcons {
+    display: flex;
+    gap: 1rem;
+}
+
+.socialIcons a {
+    transition: opacity 0.3s;
+}
+
+.socialIcons a:hover {
+    opacity: 0.7;
+}

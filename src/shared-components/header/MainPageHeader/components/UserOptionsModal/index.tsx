@@ -1,7 +1,7 @@
 import { userMainOptions } from "@/resources/options/UserMainOptions";
 import { BaseIcon } from "@/shared-components/icon/BaseIcon";
-import "./styles.css";
-import { useEffect, useState } from "react";
+import styles from "./user-option-modal.module.css";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/providers/auth/AuthProvider";
 import { useUserOptionHandler } from "../../../../../hooks/options/useUserOptionHandler";
 
@@ -12,20 +12,46 @@ interface UserOptionsModalProps {
 
 const UserOptionsModal = ({ isOpen, onClose }: UserOptionsModalProps) => {
     const [show, setShow] = useState(false);
+    const modalRef = useRef<HTMLDivElement>(null);
     const { logoutUser } = useAuth();
     const { handleOptionClick } = useUserOptionHandler({
         logout: logoutUser,
         onUserModalClose: onClose
     });
 
+    /**
+     * Lógica de click fora do modal
+     */
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (
+                modalRef.current &&
+                !modalRef.current.contains(event.target as Node)
+            ) {
+                onClose();
+            }
+        };
+
+        if (isOpen) {
+            document.addEventListener("mousedown", handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, [isOpen, onClose]);
+
+    /**
+     * Lógica de animação do modal
+     */
     useEffect(() => {
         if (isOpen) {
             setShow(true);
         } else {
-            
+
             const timeout = setTimeout(() => {
                 setShow(false);
-                onClose(); 
+                onClose();
             }, 300);
 
             return () => clearTimeout(timeout);
@@ -35,11 +61,14 @@ const UserOptionsModal = ({ isOpen, onClose }: UserOptionsModalProps) => {
     if (!show && !isOpen) return null;
 
     return (
-        <div className={`user-main-modal ${isOpen && show ? "show" : "hide"}`}>
+        <div
+            ref={modalRef}
+            className={`${styles.userMainModal} ${isOpen && show ? styles.show : styles.hide}`}
+        >
             {userMainOptions.map((option, index) => (
                 <button
                     key={index}
-                    className="user-option-button"
+                    className={styles.userOptionButton}
                     onClick={() => handleOptionClick(option.key)}
                 >
                     <BaseIcon name={option.icon} size={15} color={"#000000"} />

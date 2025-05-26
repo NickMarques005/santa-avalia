@@ -1,4 +1,4 @@
-.main-header {
+.mainHeader {
     position: fixed;
     top: 2.8rem; 
     left: 50%;
@@ -20,7 +20,7 @@
 }
 
 /* Classe que será adicionada quando o usuário for autenticado */
-.main-header.visible {
+.mainHeader.visible {
     opacity: 1;
     transform: translate(-50%, 0);
 }

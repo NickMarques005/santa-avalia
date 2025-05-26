@@ -1,9 +1,9 @@
 import ToggleButton from "@/shared-components/toggle/button/GenericButton";
-import "./styles.css";
+import styles from "./seeEventsContainer.module.css";
 
 export const SeeEventsContainer = () => {
     return (
-        <div className={"see-events-container"}>
+        <div className={styles.seeEventsContainer}>
             <ToggleButton
                 onClick={() => console.log("go to events!")} 
                 textLabel={"Ver Eventos"}

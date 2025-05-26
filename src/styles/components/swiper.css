@@ -1,0 +1,61 @@
+/* Swiper */
+.swiper {
+    overflow: visible;
+}
+
+/* Botões de navegação */
+.swiper-button-prev,
+.swiper-button-next {
+    color: #333;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+    background-color: #333;
+    color: white;
+}
+
+/* Ícones dos botões (opcional) */
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    font-size: 18px;
+}
+
+/* Paginação (bolinhas) */
+.swiper-pagination-bullet {
+    background: #ccc;
+    opacity: 1;
+    width: 10px;
+    height: 10px;
+    margin: 0 6px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.swiper-pagination-bullet-active {
+    background: #333;
+    transform: scale(1.2);
+}
+
+/* Scrollbar */
+.swiper-scrollbar {
+    background-color: #f0f0f0;
+    border-radius: 8px;
+}
+
+.swiper-scrollbar-drag {
+    background-color: #333;
+    border-radius: 8px;
+}
+
+/* Responsividade dos botões */
+@media (max-width: 768px) {
+    .swiper-button-prev,
+    .swiper-button-next {
+        padding: 8px;
+    }
+}

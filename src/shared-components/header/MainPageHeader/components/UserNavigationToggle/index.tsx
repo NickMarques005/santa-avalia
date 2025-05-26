@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./styles.css";
+import styles from "./user-navigation-toggle.module.css";
 import UserOptionsModal from "../UserOptionsModal";
 import UserButton from "@/shared-components/toggle/button/UserButton";
 
@@ -21,7 +21,7 @@ const UserNavigationToggle = ({ userName, accountImageUri }: UserNavigationToggl
 
 
     return (
-        <div className="user-navigation-toggle-container">
+        <div className={styles.userNavigationToggleContainer}>
             <UserButton
                 userName={userName}
                 accountImageUri={accountImageUri}

@@ -1,15 +1,24 @@
 import Wave from 'react-wavify';
-import "./styles.css";
+import styles from './waveBackground.module.css';
 
-const WaveBackground = () => {
+interface WaveBackgroundProps {
+    topOffset: string;
+}
+
+const WaveBackground = ({
+    topOffset
+}: WaveBackgroundProps) => {
     return (
-        <section className="wave-bg-section">
+        <section className={styles.waveBackground}>
             {/* Onda 1 - Vermelha clara */}
             <Wave
-                className="wave-container wave-custom-1"
+                className={`${styles.wave} ${styles.waveLightRed}`}
+                style={{
+                    top: topOffset
+                }}
                 fill="url(#lightRedGradient)"
                 options={{
-                    height: 80,
+                    height: 100,
                     amplitude: 25,
                     speed: 0.15,
                     points: 5,
@@ -22,11 +31,13 @@ const WaveBackground = () => {
                     </linearGradient>
                 </defs>
             </Wave>
-            
 
             {/* Onda 2 - Azul clara */}
             <Wave
-                className="wave-container wave-custom-2"
+                className={`${styles.wave} ${styles.waveBlue}`}
+                style={{
+                    top: topOffset
+                }}
                 fill="url(#blueGradient)"
                 options={{
                     height: 60,
@@ -45,14 +56,16 @@ const WaveBackground = () => {
 
             {/* Onda 3 - Vermelha escura */}
             <Wave
-                className="wave-container wave-custom-3"
+                className={`${styles.wave} ${styles.waveDarkRed}`}
+                style={{
+                    top: topOffset
+                }}
                 fill="url(#redGradient)"
                 options={{
                     height: 40,
                     amplitude: 40,
                     speed: 0.25,
                     points: 3,
-                    
                 }}
             >
                 <defs>

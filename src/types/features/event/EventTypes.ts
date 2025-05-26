@@ -7,7 +7,8 @@ export interface EventStructure {
     id: string;
     name: string;
     description?: string;
-    date?: string;
+    startDate: string;
+    endDate: string;
     location?: string;
     image?: string;
     members: UserData[];

@@ -35,10 +35,12 @@ const MyEventsCalendar = ({ events }: MyEventsCalendarProps) => {
     const calendarEvents = publishedEvents.map(event => ({
         id: event.id,
         title: event.name,
-        start: event.date,
+        start: event.startDate,
         extendedProps: {
             description: event.description || "Sem descrição",
-            date: event.date || "Data não informada",
+            startDate: event.startDate || "Data de início não informada",
+            endDate: event.endDate || "Data de encerramento não informada",
+            disciplines: event.disciplines,
             location: event.location || "Local não informado",
             members: event.members,
         }

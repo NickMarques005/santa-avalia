@@ -10,7 +10,7 @@ interface CalendarEventCardProps {
 }
 
 const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
-    const { name, description, date, location, image, members } = event;
+    const { name, description, startDate, location, image, members } = event;
 
     const hasValidImage = !!image && image.trim() !== "";
 
@@ -43,7 +43,7 @@ const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
                 <div className={styles.infoRow}>
                     <BaseIcon name="FaClock" size={15} color="#888" />
                     <span className={styles.infoText}>
-                        {date ? formatHourFromISOString(date) : "Escolha uma data"}
+                        {startDate ? formatHourFromISOString(startDate) : "Escolha uma data"}
                     </span>
                 </div>
 

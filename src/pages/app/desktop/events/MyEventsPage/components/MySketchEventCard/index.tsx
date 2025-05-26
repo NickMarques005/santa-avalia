@@ -51,8 +51,8 @@ const MySketchEventCard = ({ event, onEdit }: MySketchEventCardProps) => {
                     <div className={styles.infoRow}>
                         <BaseIcon name="FaCalendarDays" size={16} color="#666" />
                         <span className={styles.infoText}>
-                            {event.date
-                                ? new Date(event.date).toLocaleDateString()
+                            {event.startDate
+                                ? new Date(event.startDate).toLocaleDateString()
                                 : "Data não definida"}
                         </span>
                     </div>

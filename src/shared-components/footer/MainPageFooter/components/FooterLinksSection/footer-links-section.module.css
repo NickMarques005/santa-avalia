@@ -1,0 +1,22 @@
+.linkSection {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.linkSection h4 {
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.linkSection a {
+    color: #f1f1f1;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.linkSection a:hover {
+    color: #e88b8b;
+}

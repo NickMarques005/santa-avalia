@@ -1,17 +1,17 @@
-.hero-section {
-    display:flex;
+.heroSection {
+    display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     position: relative;
     box-sizing: border-box;
-    width: 60%;
+    width: 100%;
 }
 
-.section-wrapper{
-    width: 75%;
+.sectionWrapper {
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    gap: 15px;
+    gap: 1rem;
 }

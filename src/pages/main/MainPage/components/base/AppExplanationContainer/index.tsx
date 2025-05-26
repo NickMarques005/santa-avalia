@@ -1,5 +1,5 @@
 import React from "react";
-import "./styles.css";
+import styles from "./appExplanationContainer.module.css";
 
 interface AppExplanationContainerProps {
     title: string;
@@ -12,9 +12,9 @@ export const AppExplanationContainer: React.FC<AppExplanationContainerProps> = (
 }) => {
 
     return (
-        <div className="app-explanation-container">
-            <h1 className={"main-title"}>{title}</h1>
-            <h3 className={"main-subtitle"}>{subtitle}</h3>
+        <div className={styles.appExplanationContainer}>
+            <h1 className={styles.mainTitle}>{title}</h1>
+            <h3 className={styles.mainSubtitle}>{subtitle}</h3>
         </div>
     );
 };

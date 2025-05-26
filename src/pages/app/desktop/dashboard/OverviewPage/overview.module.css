@@ -12,7 +12,6 @@
     grid-template-columns: 1fr;
     gap: 20px;
     padding: 4rem 6rem;
-    min-width: 1300px;
     max-width: 1600px;
     width: 100%;
     box-sizing: border-box;

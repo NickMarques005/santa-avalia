@@ -25,10 +25,12 @@ const CalendarEventPreview = ({ event }: CalendarEventPreviewProps) => {
         id: event.event.id,
         name: event.event.title,
         description: extendedProps.description,
-        date: extendedProps.date,
+        startDate: extendedProps.startDate,
+        endDate: extendedProps.endDate,
         location: extendedProps.location,
         members: extendedProps.members,
         image: extendedProps.image,
+        disciplines: extendedProps.disciplines || [],
         isPublished: true,
     };
 
@@ -83,9 +85,12 @@ const CalendarEventPreview = ({ event }: CalendarEventPreviewProps) => {
                 <div className={styles.iconContainer}>
                     <BaseIcon name="FaCalendar" size={16} color="#fff" />
                 </div>
-                <div className={styles.timeContainer}>
-                    {formatHourFromISOString(extendedProps.date)}
-                </div>
+                {
+                    extendedProps.startDate &&
+                    <div className={styles.timeContainer}>
+                        {formatHourFromISOString(extendedProps.startDate)}
+                    </div>
+                    }
             </div>
 
             {createPortal(

@@ -2,15 +2,15 @@ import { Navigate, useLocation } from "react-router-dom";
 import { useUserRole } from "@providers/auth/UserRoleProvider";
 import { JSX } from "react";
 import AuthPaths from "@/resources/paths/authPaths";
-import { useUser } from "@/providers/user/UserProvider";
 import AppPaths from "@/resources/paths/appPaths";
+import { checkIfSessionCookieExists } from "@/utils/cookies/checkSessionCookies";
 
 const ProtectedAuthRoute = ({ children }: { children: JSX.Element }) => {
     const { userRole } = useUserRole();
-    const { user } = useUser();
     const location = useLocation();
+    const sessionCookieExists = checkIfSessionCookieExists();
 
-    if(user)
+    if(!sessionCookieExists)
     {
         return <Navigate to={AppPaths.DESKTOP} state={{ from: location }} replace/>
     }

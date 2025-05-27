@@ -1,4 +1,4 @@
-import "./styles.css";
+import "./logoApp.css";
 import images from "@utils/ui/images/images";
 import { Link } from "react-router-dom";
 
@@ -7,12 +7,14 @@ interface LogoProps {
     isLink?: boolean;
     type?: 'default' | 'outline-red' | 'outline-white';
     variant?: string;
+    navigateTo?: () => void;
 }
 
 const LogoApp = ({
     showLabel = true,
     isLink = true,
     type = 'default',
+    navigateTo,
     variant
 }: LogoProps) => {
 
@@ -43,9 +45,9 @@ const LogoApp = ({
     );
 
     return isLink ? (
-        <Link to="/" className="logo-link-wrapper">
+        <a onClick={navigateTo} className="logo-link-wrapper">
             {logoContent}
-        </Link>
+        </a>
     ) : (
         logoContent
     );

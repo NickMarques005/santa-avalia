@@ -2,21 +2,21 @@ import React from "react";
 import "./styles.css";
 
 interface ToggleLinkProps {
-    href: string;
+    navigateTo: () => void;
     children: React.ReactNode;
     variant?: string;
     isToggle?: boolean;
 }
 
 const ToggleLink: React.FC<ToggleLinkProps> = ({
-    href,
+    navigateTo,
     children,
     variant = "default-link",
     isToggle = false,
 }) => {
     return (
-        <div className={isToggle ? "toggle-link" : ""}>
-            <a href={href} className={variant}>
+        <div className={`default-link ${isToggle ? "toggle-link" : ""}`}>
+            <a onClick={navigateTo} className={variant}>
                 {children}
             </a>
         </div>

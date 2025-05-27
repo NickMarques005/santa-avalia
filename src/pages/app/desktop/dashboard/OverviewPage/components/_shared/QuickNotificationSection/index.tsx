@@ -1,6 +1,6 @@
 
 import { BaseIcon } from "@/shared-components/icon/BaseIcon";
-import { formatHourFromISOString } from "@/utils/date/formatDate";
+import { formatHourFromISOString, formatRelativeTimeFromNow } from "@/utils/date/formatDate";
 import styles from "./quickNotificationSection.module.css";
 import { NotificationStructure } from "@/types/features/notification/NotificationTypes";
 
@@ -41,7 +41,7 @@ const QuickNotificationSection = ({ notifications }: QuickNotificationSectionPro
                                 <div className={styles.info}>
                                     <div className={styles.headerRow}>
                                         <span className={styles.title}>{title}</span>
-                                        <span className={styles.time}>{formatHourFromISOString(createdAt)}</span>
+                                        <span className={styles.time}>{formatRelativeTimeFromNow(createdAt)}</span>
                                     </div>
                                     <p className={styles.message}>{message}</p>
                                 </div>

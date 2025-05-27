@@ -6,8 +6,8 @@ import NavigationProgressBar from '@/shared-components/progress-bar/NavigationPr
 const MainRouter = () => {
     return (
         <MainProvider>
-                <NavigationProgressBar />
-                <RouterProvider router={RootRouter} />
+            <NavigationProgressBar />
+            <RouterProvider router={RootRouter}/>
         </MainProvider>
     );
 }

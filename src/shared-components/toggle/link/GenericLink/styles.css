@@ -1,3 +1,7 @@
+.default-link {
+    cursor: pointer;
+}
+
 .toggle-link{
     background: linear-gradient(90deg, #7B2629, #47246A);
     border-radius: 5rem;

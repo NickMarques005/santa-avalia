@@ -13,7 +13,7 @@ const NavigationLinks: React.FC<NavigationLinksProps> = ({ links }) => {
             {links.map((link, index) => (
                 <ToggleLink
                     key={index}
-                    href={link.href}
+                    navigateTo={link.navigateTo}
                     variant={link.variant}
                     isToggle={link.isToggle}
                 >

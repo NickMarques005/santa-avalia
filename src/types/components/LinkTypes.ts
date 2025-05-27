@@ -1,6 +1,6 @@
 export interface NavigationLinkStructure {
     label: string;
-    href: string;
+    navigateTo: () => void;
     variant: string;
     toggleVariant?: string;
     isToggle?: boolean;

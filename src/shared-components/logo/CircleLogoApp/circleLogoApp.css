@@ -28,3 +28,11 @@
     font-weight: 600;
     color: #ffffff;
 }
+
+.circle-logo-link-wrapper {
+    text-decoration: none;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}

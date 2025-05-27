@@ -30,9 +30,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             clearUser();
 
             success("Você deslogou da sua conta com sucesso.");
-        } catch (error) {
-            console.error("Erro ao fazer logout:", error);
-            clearUser();
+        } catch (err) {
+            console.error("Erro ao fazer logout:", err);
+            error("Erro inesperado ao fazer logout. Tente novamente");
         }
     };
 

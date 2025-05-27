@@ -1,4 +1,5 @@
 
+import { useMainNavigation } from "@/hooks/navigation/nav-types/useMainNavigation";
 import { BaseIconProps } from "../../../types/components/IconTypes";
 import LogoApp from "../../logo/LogoApp";
 import GenericButton from "../../toggle/button/GenericButton";
@@ -13,6 +14,7 @@ const AuthenticationHeader = ({
     clearRole,
     variant = "custom-white"
 }: AuthenticationHeaderProps) => {
+    const { navigateToMainRoot } = useMainNavigation();
 
     const changeRoleIcon: BaseIconProps = {
         name: "FaArrowRightArrowLeft",
@@ -22,7 +24,7 @@ const AuthenticationHeader = ({
 
     return (
         <div className="auth-header">
-            <LogoApp type={"outline-white"} variant={variant}/>
+            <LogoApp type={"outline-white"} variant={variant} navigateTo={() => navigateToMainRoot()}/>
             {
                 clearRole &&
                 <GenericButton

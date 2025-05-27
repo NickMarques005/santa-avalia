@@ -1,15 +1,16 @@
 import images from "@/utils/ui/images/images";
-import "./styles.css";
-import { Link } from "react-router-dom";
+import "./circleLogoApp.css";
 
 interface CircleLogoAppProps {
     isLink?: boolean;
     showLabel?: boolean;
+    navigateTo?: () => void;
 }
 
 const CircleLogoApp = ({
     isLink = true,
-    showLabel = true
+    showLabel = true,
+    navigateTo
 }: CircleLogoAppProps) => {
 
     const outlineWhiteLogoImage = images.generic_images.logo.santaavalia_icon_outline_white;
@@ -31,9 +32,9 @@ const CircleLogoApp = ({
             {
                 isLink ?
                     (
-                        <Link to="/">
+                        <a onClick={navigateTo} className={"circle-logo-link-wrapper"}>
                             {circleLogoContent}
-                        </Link>
+                        </a>
                     ) :
                     circleLogoContent
             }

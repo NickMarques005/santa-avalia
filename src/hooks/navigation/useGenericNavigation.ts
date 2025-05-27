@@ -23,6 +23,7 @@ export const useGenericNavigation = () => {
         const replace = options.replace ?? shouldReplaceNavigation(currentPath, path);
 
         navigate(path, { replace, state });
+        //Seta o usuário no topo da página: window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     const hardNavigateTo = (path: string) => {

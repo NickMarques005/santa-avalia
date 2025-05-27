@@ -1,8 +1,8 @@
-import { useAuthNavigation } from "@/hooks/navigation/nav-types/useAuthNavigation";
 import { useUser } from "@/providers/user/UserProvider";
+import AuthPaths from "@/resources/paths/authPaths";
 import ErrorPaths from "@/resources/paths/errorPaths";
 import { UserRole } from "@/types/auth/UserRoleTypes";
-import { useEffect } from "react";
+import { checkIfSessionCookieExists } from "@/utils/cookies/checkSessionCookies";
 import { Navigate } from "react-router-dom";
 
 interface ProtectedUserRouteProps {
@@ -12,13 +12,12 @@ interface ProtectedUserRouteProps {
 
 export const ProtectedUserRoute = ({ children, requiredRoles }: ProtectedUserRouteProps) => {
     const { user, userLoading } = useUser();
-    const { navigateToSignIn } = useAuthNavigation();
+    const sessionCookieExists = checkIfSessionCookieExists();
 
-    useEffect(() => {
-        if (!userLoading && !user) {
-            navigateToSignIn();
-        }
-    }, [user, userLoading]);
+    if (!user && !userLoading && !sessionCookieExists) {
+        window.location.href = AuthPaths.SIGNIN;
+        return null;
+    }
 
     // Se o usuário estiver autenticado, mas não tiver o papel necessário
     if (user && requiredRoles && !requiredRoles.includes(user.role)) {

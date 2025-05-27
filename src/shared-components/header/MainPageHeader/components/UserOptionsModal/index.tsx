@@ -4,6 +4,7 @@ import styles from "./user-option-modal.module.css";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/providers/auth/AuthProvider";
 import { useUserOptionHandler } from "../../../../../hooks/options/useUserOptionHandler";
+import { useAuthNavigation } from "@/hooks/navigation/nav-types/useAuthNavigation";
 
 interface UserOptionsModalProps {
     isOpen: boolean;
@@ -14,8 +15,9 @@ const UserOptionsModal = ({ isOpen, onClose }: UserOptionsModalProps) => {
     const [show, setShow] = useState(false);
     const modalRef = useRef<HTMLDivElement>(null);
     const { logoutUser } = useAuth();
+    const { navigateToSignIn } = useAuthNavigation();
     const { handleOptionClick } = useUserOptionHandler({
-        logout: logoutUser,
+        logout: () => navigateToSignIn({replace: true}, logoutUser()),
         onUserModalClose: onClose
     });
 

@@ -1,7 +1,7 @@
 import { LoadingStructure } from "@/types/loading/LoadingTypes";
 import { UseAuthService } from "../api/auth/useAuthService";
 import { useLoading } from "../loading/useLoading";
-import { useAuthNavigation } from "../navigation/useAuthNavigation";
+import { useAuthNavigation } from "../navigation/nav-types/useAuthNavigation";
 import { useRequestToast } from "../toast/useRequestToast";
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";

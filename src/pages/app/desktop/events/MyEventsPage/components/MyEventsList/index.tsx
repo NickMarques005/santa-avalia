@@ -1,9 +1,9 @@
 import styles from "./styles.module.css";
-import { EventStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/EventTypes";
 import MyEventListCard from "./components/MyEventCardList/index";
 
 interface MyEventsListProps {
-    events: EventStructure[];
+    events: AcademicStructure[];
 }
 
 const MyEventsList = ({ events }: MyEventsListProps) => {

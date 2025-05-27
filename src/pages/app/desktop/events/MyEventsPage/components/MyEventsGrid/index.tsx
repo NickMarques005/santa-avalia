@@ -1,9 +1,9 @@
 import MyEventCard from "../MyEventCard";
 import styles from "./styles.module.css";
-import { EventStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/EventTypes";
 
 interface Props {
-    events: EventStructure[];
+    events: AcademicStructure[];
 }
 
 const MyEventsGrid = ({ events }: Props) => {

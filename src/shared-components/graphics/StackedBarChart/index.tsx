@@ -9,14 +9,14 @@ import {
     Legend,
     ResponsiveContainer,
 } from "recharts";
-import styles from "./styles.module.css";
+import styles from "./stackedBarChart.module.css";
 
 type BarData = {
     name: string;
     [key: string]: number | string;
 };
 
-type BarConfig = {
+export type BarConfig = {
     dataKey: string;
     label: string;
     gradientColors: [string, string];

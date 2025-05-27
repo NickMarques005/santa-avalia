@@ -6,11 +6,11 @@ import "swiper/css/pagination";
 import "swiper/css/scrollbar";
 
 import styles from './mainCompletedEventList.module.css';
-import { EventStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/EventTypes";
 import MainCompletedEventCard from "../MainCompletedEventCard";
 
 interface MainCompletedEventListProps {
-    events: EventStructure[];
+    events: AcademicStructure[];
 }
 
 const MainCompletedEventList = ({ events }: MainCompletedEventListProps) => {

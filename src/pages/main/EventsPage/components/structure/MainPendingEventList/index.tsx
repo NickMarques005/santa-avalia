@@ -3,10 +3,10 @@ import { useState } from 'react';
 import styles from './mainPendingEventsList.module.css';
 import MainPaginationControls from '../MainPendingEventPaginationControl';
 import MainPendingEventCard from '../MainPendingEventCard';
-import { EventStructure } from '@/types/features/event/EventTypes';
+import { AcademicStructure } from '@/types/features/event/EventTypes';
 
 type MainPendingEventsListProps = {
-    events: EventStructure[];
+    events: AcademicStructure[];
 };
 
 const MainPendingEventsList = ({ events }: MainPendingEventsListProps) => {
@@ -22,7 +22,7 @@ const MainPendingEventsList = ({ events }: MainPendingEventsListProps) => {
             <div className={styles.cardsGrid}>
                 {currentEvents.map(event => (
                     <MainPendingEventCard
-                        key={event.id}
+                        key={event._id}
                         title={event.name}
                         date={event.startDate}
                         description={event.description}

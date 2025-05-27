@@ -1,5 +1,5 @@
 import { UserMainOptionKey } from "@/resources/options/UserMainOptions";
-import { useDesktopNavigation } from "../navigation/useDesktopNavigation";
+import { useDesktopNavigation } from "../navigation/nav-types/useDesktopNavigation";
 
 interface UseUserOptionsParams {
     logout: () => void;

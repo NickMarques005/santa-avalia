@@ -1,10 +1,11 @@
 import { UnderlineFilterGroup } from "@/shared-components/filter/UnderlineFilterGroup";
 import { FilterOption } from "@/types/components/FilterTypes";
 import { importantNoticeFilterOptions } from "@/constants/filter/desktop/ImportantNoticeFilterOptions";
+import { ImportantNoticeFilterValue } from "../../layout";
 
 interface ImportantNoticeFiltersProps {
-    selected: FilterOption["value"];
-    onChange: (value: FilterOption["value"]) => void;
+    selected: ImportantNoticeFilterValue;
+    onChange: (value: ImportantNoticeFilterValue) => void;
 }
 
 const ImportantNoticeFilters = ({ selected, onChange }: ImportantNoticeFiltersProps) => {

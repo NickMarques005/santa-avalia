@@ -1,20 +1,22 @@
 import { useUser } from "@/providers/user/UserProvider";
-import { useAppNavigation } from "../navigation/useAppNavigation"
-import { useAuthNavigation } from "../navigation/useAuthNavigation";
+import { useAppNavigation } from "../navigation/nav-types/useAppNavigation"
+import { useAuthNavigation } from "../navigation/nav-types/useAuthNavigation";
 
 
 export const useStartAppHandling = () => {
-    const { user } = useUser();
-    const { navigateToDesktop } = useAppNavigation();
-    const { navigateToSignUp } = useAuthNavigation();
+    const { user, verifySessionUser } = useUser();
+    const { hardNavigateToDesktop } = useAppNavigation();
+    const { hardNavigateToSignUp } = useAuthNavigation();
 
     const handleStartApp = () => {
+        console.log(user);
         if(!user)
         {   // Se o usuário não estiver logado será redirecionado para cadastro
-            navigateToSignUp();
+            hardNavigateToSignUp();
+            return;
         }
 
-        navigateToDesktop();    // Navegar para área de Desktop do usuário
+        hardNavigateToDesktop(verifySessionUser());    // Navegar para área de Desktop do usuário
     }
 
     return {

@@ -2,7 +2,7 @@ import ExplanationBlock from "@/shared-components/explanation/ExplanationBlock/i
 import LogoApp from "@/shared-components/logo/LogoApp/index";
 import DefaultButton from "@/shared-components/toggle/button/DefaultButton/index";
 import "./styles.css";
-import { useAuthNavigation } from "@/hooks/navigation/useAuthNavigation";
+import { useAuthNavigation } from "@/hooks/navigation/nav-types/useAuthNavigation";
 
 const AccountVerifiedLayout = () => {
 

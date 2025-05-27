@@ -8,6 +8,7 @@ interface UserContextType {
     user: UserData | null;
     userLoading: boolean;
     refreshUser: () => Promise<Response<UserData> | undefined>;
+    verifySessionUser: () => Promise<void>;
     clearUser: () => void;
 }
 
@@ -39,8 +40,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
         setUser(null);
     };
 
-    useEffect(() => {
-        const verifySession = async () => {
+    const verifySessionUser = async () => {
             if (!user) { // só tenta buscar se o user ainda não existir
                 try {
                     await refreshUser();
@@ -51,7 +51,8 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
             }
         };
 
-        verifySession();
+    useEffect(() => {
+        verifySessionUser();
     }, []);
 
     return (
@@ -59,6 +60,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
             user,
             userLoading: userLoading.loading,
             refreshUser,
+            verifySessionUser,
             clearUser
         }}>
             {children}

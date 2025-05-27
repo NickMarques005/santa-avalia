@@ -1,5 +1,7 @@
 import { UserRole } from "@/types/auth/UserRoleTypes";
 
+export type FormStatus = "draft" | "published" | "archived";
+
 export interface FormInvitation {
     senderId: string;
     senderName: string;
@@ -8,10 +10,28 @@ export interface FormInvitation {
 }
 
 export interface FormStructure {
-    id: string;
     title: string;
     description?: string;
     sections: FormSection[];
+    createdBy: string;
+    updatedBy?: string;
+}
+
+export interface Form extends FormStructure {
+    _id: string;
+    eventId: string;
+    projectId: string;
+    isPublished: boolean;
+    publishedBy?: string;
+    createdAt: string;
+    updatedAt: string;
+    status: FormStatus;
+}
+
+export interface FormTemplate extends FormStructure {
+    _id: string;
+    createdAt: string;
+    updatedAt: string;
 }
 
 export interface FormSection {
@@ -19,6 +39,7 @@ export interface FormSection {
     title: string;
     description?: string;
     questions: FormQuestion[];
+    order: number
 }
 
 export type FormQuestionType =
@@ -37,6 +58,7 @@ export interface FormQuestion {
     type: FormQuestionType;
     isRequired: boolean;
     options?: string[];      // Para múltipla escolha, dropdown, checkboxes
+    order: number;
     scale?: {
         min: number;
         max: number;

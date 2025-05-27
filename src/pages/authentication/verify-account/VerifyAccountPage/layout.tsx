@@ -4,7 +4,7 @@ import LogoApp from "@/shared-components/logo/LogoApp/index";
 import DefaultButton from "@/shared-components/toggle/button/DefaultButton/index";
 import { useResendAccountVerification } from "@/hooks/auth/useResendAccountVerification";
 import FormInputField from "@/shared-components/input/FormInputField";
-import { useMainNavigation } from "@/hooks/navigation/useMainNavigation";
+import { useMainNavigation } from "@/hooks/navigation/nav-types/useMainNavigation";
 import { useVerifyAccount } from "@/hooks/auth/useVerifyAccount";
 
 const VerifyAccountLayout = () => {

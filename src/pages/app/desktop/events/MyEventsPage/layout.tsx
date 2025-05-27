@@ -1,5 +1,4 @@
 import styles from "./my-events.module.css";
-import { EventStructure } from "@/types/features/event/EventTypes";
 import MyEventsHeader from "./components/MyEventsHeader";
 import MyEventsGrid from "./components/MyEventsGrid";
 import DefaultDivider from "@/shared-components/divider/DefaultDivider";

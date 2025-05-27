@@ -9,7 +9,7 @@ import { UseAuthService } from "../api/auth/useAuthService";
 import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
 import { Request_CheckUserAccountArgs } from "@/types/api/services/ServiceAuthTypes";
 import { useUser } from "@/providers/user/UserProvider";
-import { useDesktopNavigation } from "../navigation/useDesktopNavigation";
+import { useDesktopNavigation } from "../navigation/nav-types/useDesktopNavigation";
 import { useUserRole } from "@/providers/auth/UserRoleProvider";
 
 export interface SignInFormLogic {

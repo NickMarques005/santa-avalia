@@ -1,5 +1,6 @@
 
-import { format, parseISO, isYesterday, isToday } from "date-fns";
+import { format, parseISO, isYesterday, isToday, 
+    differenceInMinutes, differenceInHours, isThisYear } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 /**
@@ -99,3 +100,46 @@ export function formatDateRange(startISOString: string, endISOString: string) {
 
     return `${format(startDate, 'dd/MM HH:mm')} - ${format(endDate, 'dd/MM HH:mm')}`;
 }
+
+/**
+ * Formata uma data ISO string para um formato relativo de tempo.
+ * 
+ * - "Agora mesmo" → Se for no mesmo minuto.
+ * - "1 min atrás", "10 min atrás" → Até 59 minutos.
+ * - "1 hora atrás", "2 horas atrás"... até "9 horas atrás".
+ * - "Hoje HH:mm" → Se for hoje, mas acima de 9 horas de diferença.
+ * - "Ontem HH:mm" → Se for ontem.
+ * - "dd/MM HH:mm" → Se for este ano, mas dias anteriores.
+ * - "Ano passado dd/MM/yyyy HH:mm" → Se for do ano anterior.
+ * - "dd/MM/yyyy HH:mm" → Se for de anos anteriores (mais de 1 ano atrás).
+ */
+export const formatRelativeTimeFromNow = (isoString: string) => {
+    const date = parseISO(isoString);
+    const now = new Date();
+
+    const diffMinutes = differenceInMinutes(now, date);
+    const diffHours = differenceInHours(now, date);
+
+    const isSameYear = isThisYear(date);
+    const isLastYear = date.getFullYear() === now.getFullYear() - 1;
+
+    if (diffMinutes < 1) return "Agora mesmo";
+    if (diffMinutes === 1) return "1 min atrás";
+    if (diffMinutes < 60) return `${diffMinutes} min atrás`;
+
+    if (diffHours === 1) return "1 hora atrás";
+    if (diffHours < 10) return `${diffHours} horas atrás`;
+
+    if (isToday(date)) return `Hoje ${format(date, "HH:mm")}`;
+    if (isYesterday(date)) return `Ontem ${format(date, "HH:mm")}`;
+
+    if (isLastYear) {
+        return `Ano passado ${format(date, "dd/MM/yyyy HH:mm")}`;
+    }
+
+    if (isSameYear) {
+        return `${format(date, "dd/MM")} ${format(date, "HH:mm")}`;
+    }
+
+    return `${format(date, "dd/MM/yyyy")} ${format(date, "HH:mm")}`;
+};

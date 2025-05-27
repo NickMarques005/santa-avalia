@@ -1,11 +1,11 @@
-import { EventStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/EventTypes";
 import { BaseIcon } from "@/shared-components/icon/BaseIcon";
 import DefaultDivider from "@/shared-components/divider/DefaultDivider";
 import styles from "./styles.module.css";
 
 interface MySketchEventCardProps {
-    event: EventStructure;
-    onEdit?: (event: EventStructure) => void;
+    event: AcademicStructure;
+    onEdit?: (event: AcademicStructure) => void;
 }
 
 const MySketchEventCard = ({ event, onEdit }: MySketchEventCardProps) => {

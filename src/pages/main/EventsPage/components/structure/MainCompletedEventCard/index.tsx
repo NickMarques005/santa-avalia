@@ -1,4 +1,4 @@
-import { EventStructure } from '@/types/features/event/EventTypes';
+import { AcademicStructure } from '@/types/features/event/EventTypes';
 import styles from './mainCompletedEventCard.module.css';
 import {
     formatHourFromISOString,
@@ -12,7 +12,7 @@ import { BaseIcon } from '@/shared-components/icon/BaseIcon';
 
 
 interface MainCompletedEventCardProps {
-    event: EventStructure;
+    event: AcademicStructure;
 }
 
 const MainCompletedEventCard = ({ event }: MainCompletedEventCardProps) => {

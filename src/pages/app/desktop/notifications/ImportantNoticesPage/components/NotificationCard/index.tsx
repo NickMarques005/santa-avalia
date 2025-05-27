@@ -1,7 +1,7 @@
 import { BaseIcon } from "@/shared-components/icon/BaseIcon/index";
-import { NotificationStructure } from "@/types/NotificationTypes";
 import { formatHourFromISOString } from "@/utils/date/formatDate";
 import styles from "./styles.module.css";
+import { NotificationStructure } from "@/types/features/notification/NotificationTypes";
 
 interface NotificationCardProps {
     notification: NotificationStructure;

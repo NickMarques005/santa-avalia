@@ -3,10 +3,10 @@ import styles from "./styles.module.css";
 import DefaultDivider from "@/shared-components/divider/DefaultDivider/index";
 import { formatHourFromISOString } from "@/utils/date/formatDate";
 import { AvatarGroup } from "@/shared-components/avatar/AvatarGroup/index";
-import { EventStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/EventTypes";
 
 interface CalendarEventCardProps {
-    event: EventStructure;
+    event: AcademicStructure;
 }
 
 const CalendarEventCard = ({ event }: CalendarEventCardProps) => {

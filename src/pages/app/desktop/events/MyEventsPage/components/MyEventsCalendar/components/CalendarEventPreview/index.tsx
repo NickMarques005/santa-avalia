@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { EventContentArg } from '@fullcalendar/core';
 import { motion, AnimatePresence } from 'framer-motion';
 import CalendarEventCard from '../CalendarEventCard';
-import { EventStructure } from '@/types/features/event/EventTypes';
+import { AcademicStructure } from '@/types/features/event/EventTypes';
 import { formatHourFromISOString } from '@/utils/date/formatDate';
 import styles from './styles.module.css';
 import { BaseIcon } from '@/shared-components/icon/BaseIcon';
@@ -21,7 +21,7 @@ const CalendarEventPreview = ({ event }: CalendarEventPreviewProps) => {
     const modalHeight = 400;
 
     const { extendedProps } = event.event;
-    const eventData: EventStructure = {
+    const eventData: AcademicStructure = {
         id: event.event.id,
         name: event.event.title,
         description: extendedProps.description,

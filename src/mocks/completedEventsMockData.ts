@@ -1,8 +1,8 @@
-import { EventStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/EventTypes";
 
-export const mockCompletedEvents: EventStructure[] = [
+export const mockCompletedEvents: AcademicStructure[] = [
     {
-        id: "1",
+        _id: "1",
         name: "Semana de Engenharia 2024",
         description: "Evento com apresentações de projetos e palestras técnicas.",
         startDate: "2025-11-20T14:00:00.000Z",
@@ -28,35 +28,14 @@ export const mockCompletedEvents: EventStructure[] = [
             }
         ],
         disciplines: [
-            {
-                id: "d1",
-                name: "Engenharia de Software",
-                projects: [
-                    {
-                        id: "p1",
-                        name: "Sistema de Gestão Hospitalar",
-                        description: "Aplicação para otimizar processos hospitalares.",
-                        groupMembers: [
-                            { id: "gm1", name: "Lucas Silva", email: "lucas@aluno.unisanta.br" },
-                            { id: "gm2", name: "Juliana Costa", email: "juliana@aluno.unisanta.br" }
-                        ]
-                    },
-                    {
-                        id: "p2",
-                        name: "Plataforma de Educação Inclusiva",
-                        description: "Ferramenta para apoio no ensino de alunos com necessidades especiais.",
-                        groupMembers: [
-                            { id: "gm3", name: "Marcos Lima", email: "marcos@aluno.unisanta.br" }
-                        ]
-                    }
-                ]
-            }
+            { _id: "d1", name: "Engenharia de Software" }
         ],
+        projectIds: ["p1", "p2"],
         isPublished: true,
         status: "completed"
     },
     {
-        id: "2",
+        _id: "2",
         name: "Mostra de TCC 2023",
         description: "Apresentação dos Trabalhos de Conclusão de Curso.",
         startDate: "2025-12-10T10:00:00.000Z",
@@ -74,26 +53,14 @@ export const mockCompletedEvents: EventStructure[] = [
             }
         ],
         disciplines: [
-            {
-                id: "d2",
-                name: "Inteligência Artificial",
-                projects: [
-                    {
-                        id: "p3",
-                        name: "Classificador de Doenças com IA",
-                        description: "Modelo de machine learning para diagnósticos médicos.",
-                        groupMembers: [
-                            { id: "gm4", name: "Rafael Souza", email: "rafael@aluno.unisanta.br" }
-                        ]
-                    }
-                ]
-            }
+            { _id: "d2", name: "Inteligência Artificial" }
         ],
+        projectIds: ["p3"],
         isPublished: true,
         status: "completed"
     },
     {
-        id: "3",
+        _id: "3",
         name: "Feira de Projetos 2023",
         description: "Exposição dos projetos desenvolvidos pelos alunos ao longo do semestre.",
         startDate: "2025-06-15T09:00:00.000Z",
@@ -119,27 +86,14 @@ export const mockCompletedEvents: EventStructure[] = [
             }
         ],
         disciplines: [
-            {
-                id: "d3",
-                name: "Redes de Computadores",
-                projects: [
-                    {
-                        id: "p4",
-                        name: "Sistema de Monitoramento de Rede",
-                        description: "Ferramenta para análise e monitoramento de tráfego de rede.",
-                        groupMembers: [
-                            { id: "gm5", name: "Thiago Almeida", email: "thiago@aluno.unisanta.br" },
-                            { id: "gm6", name: "Beatriz Nunes", email: "beatriz@aluno.unisanta.br" }
-                        ]
-                    }
-                ]
-            }
+            { _id: "d3", name: "Redes de Computadores" }
         ],
+        projectIds: ["p4"],
         isPublished: true,
         status: "completed"
     },
     {
-        id: "4",
+        _id: "4",
         name: "Semana Acadêmica de Computação 2024",
         description: "Palestras e workshops sobre as tendências da tecnologia.",
         startDate: "2025-09-18T13:00:00.000Z",
@@ -157,27 +111,14 @@ export const mockCompletedEvents: EventStructure[] = [
             }
         ],
         disciplines: [
-            {
-                id: "d4",
-                name: "Desenvolvimento Web",
-                projects: [
-                    {
-                        id: "p5",
-                        name: "Marketplace Sustentável",
-                        description: "Plataforma para venda e troca de produtos ecológicos.",
-                        groupMembers: [
-                            { id: "gm7", name: "Larissa Melo", email: "larissa@aluno.unisanta.br" },
-                            { id: "gm8", name: "Pedro Santos", email: "pedro@aluno.unisanta.br" }
-                        ]
-                    }
-                ]
-            }
+            { _id: "d4", name: "Desenvolvimento Web" }
         ],
+        projectIds: ["p5"],
         isPublished: true,
         status: "completed"
     },
     {
-        id: "5",
+        _id: "5",
         name: "Hackathon Unisanta 2024",
         description: "Maratona de programação para resolver desafios reais.",
         startDate: "2025-08-05T08:00:00.000Z",
@@ -203,27 +144,14 @@ export const mockCompletedEvents: EventStructure[] = [
             }
         ],
         disciplines: [
-            {
-                id: "d5",
-                name: "Internet das Coisas (IoT)",
-                projects: [
-                    {
-                        id: "p6",
-                        name: "Smart Garden",
-                        description: "Sistema inteligente de irrigação para hortas urbanas.",
-                        groupMembers: [
-                            { id: "gm9", name: "João Victor", email: "joao@aluno.unisanta.br" },
-                            { id: "gm10", name: "Camila Rocha", email: "camila@aluno.unisanta.br" }
-                        ]
-                    }
-                ]
-            }
+            { _id: "d5", name: "Internet das Coisas (IoT)" }
         ],
+        projectIds: ["p6"],
         isPublished: true,
         status: "completed"
     },
     {
-        id: "6",
+        _id: "6",
         name: "Workshop de Segurança Cibernética 2023",
         description: "Oficinas práticas sobre segurança na web e proteção de dados.",
         startDate: "2025-10-12T15:00:00.000Z",
@@ -241,22 +169,9 @@ export const mockCompletedEvents: EventStructure[] = [
             }
         ],
         disciplines: [
-            {
-                id: "d6",
-                name: "Segurança da Informação",
-                projects: [
-                    {
-                        id: "p7",
-                        name: "Firewall Inteligente",
-                        description: "Sistema que detecta e bloqueia ameaças em tempo real.",
-                        groupMembers: [
-                            { id: "gm11", name: "Sofia Lima", email: "sofia@aluno.unisanta.br" },
-                            { id: "gm12", name: "Henrique Alves", email: "henrique@aluno.unisanta.br" }
-                        ]
-                    }
-                ]
-            }
+            { _id: "d6", name: "Segurança da Informação" }
         ],
+        projectIds: ["p7"],
         isPublished: true,
         status: "completed"
     }

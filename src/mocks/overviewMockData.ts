@@ -1,11 +1,10 @@
-
-import { EventStatus, EventStructure } from "@/types/features/event/EventTypes";
-import { UserData } from "@/types/user/UserTypes";
+import { Evaluation } from "@/types/features/evaluation/EvaluationTypes";
+import { EventStatus, AcademicStructure } from "@/types/features/event/EventTypes";
 
 // Mock de Eventos
-export const mockEvents: (EventStructure & { status: EventStatus })[] = [
+export const mockEvents: (AcademicStructure & { status: EventStatus })[] = [
     {
-        id: "event-001",
+        _id: "event-001",
         name: "Semana de Engenharia 2025",
         description: "Maior evento de tecnologia e inovação da faculdade.",
         startDate: "2025-08-23T11:00:00.000Z",
@@ -14,11 +13,14 @@ export const mockEvents: (EventStructure & { status: EventStatus })[] = [
         image: "/images/events/semana-engenharia.jpg",
         members: [],
         disciplines: [],
+        projectIds: ["proj-001", "proj-002"],
         isPublished: true,
         status: "in_progress",
+        createdAt: "2025-05-01T08:00:00.000Z",
+        updatedAt: "2025-05-15T12:00:00.000Z",
     },
     {
-        id: "event-002",
+        _id: "event-002",
         name: "Hackathon de Computação",
         description: "Competição de desenvolvimento de soluções.",
         startDate: "2025-05-30T18:00:00.000Z",
@@ -27,11 +29,14 @@ export const mockEvents: (EventStructure & { status: EventStatus })[] = [
         image: "/images/events/hackathon.jpg",
         members: [],
         disciplines: [],
+        projectIds: ["proj-003", "proj-004", "proj-005"],
         isPublished: true,
         status: "completed",
+        createdAt: "2025-04-20T09:00:00.000Z",
+        updatedAt: "2025-05-31T10:00:00.000Z",
     },
     {
-        id: "event-003",
+        _id: "event-003",
         name: "Mostra de Projetos 2025",
         description: "Exposição dos melhores projetos do semestre.",
         startDate: "2025-04-10T16:00:00.000Z",
@@ -40,65 +45,110 @@ export const mockEvents: (EventStructure & { status: EventStatus })[] = [
         image: "/images/events/mostra.jpg",
         members: [],
         disciplines: [],
+        projectIds: ["proj-006"],
         isPublished: true,
         status: "upcoming",
+        createdAt: "2025-03-01T07:00:00.000Z",
+        updatedAt: "2025-03-10T11:00:00.000Z",
     },
 ];
 
 // 👥 Mock de Avaliações
-export const mockEvaluations = {
-    pending: [
-        {
-            id: "eval-001",
-            eventId: "event-001",
-            projectName: "Sistema IoT de Monitoramento",
-        },
-        {
-            id: "eval-002",
-            eventId: "event-001",
-            projectName: "App de Saúde Mental",
-        },
-        {
-            id: "eval-003",
-            eventId: "event-003",
-            projectName: "Plataforma de Estudos",
-        },
-    ],
-    completed: [
-        {
-            id: "eval-004",
-            eventId: "event-002",
-            projectName: "Controle Residencial com Arduino",
-        },
-        {
-            id: "eval-005",
-            eventId: "event-002",
-            projectName: "Site Institucional",
-        },
-        {
-            id: "eval-006",
-            eventId: "event-002",
-            projectName: "Dashboard de Dados IoT",
-        },
-        {
-            id: "eval-007",
-            eventId: "event-002",
-            projectName: "Aplicativo de Feedback Acadêmico",
-        },
-        {
-            id: "eval-008",
-            eventId: "event-002",
-            projectName: "Plataforma de Eventos",
-        },
-    ],
-};
-
-// Mock de Usuário
-export const mockUser: UserData = {
-    _id: "user-001",
-    uid: "id-001",
-    name: "João Silva",
-    email: "joao.silva@unisanta.br",
-    avatar: "/images/users/joao.jpg",
-    role: "avaliador",
-};
+export const mockEvaluations: Evaluation[] = [
+    {
+        _id: "eval-001",
+        formId: "form-001",
+        projectId: "proj-001",
+        evaluatorId: "user-001",
+        eventId: "event-001",
+        answers: [],
+        status: "pending",
+        createdAt: "2025-08-23T11:10:00.000Z",
+        updatedAt: "2025-08-23T11:10:00.000Z",
+        generalFeedback: undefined,
+    },
+    {
+        _id: "eval-002",
+        formId: "form-002",
+        projectId: "proj-002",
+        evaluatorId: "user-002",
+        eventId: "event-001",
+        answers: [],
+        status: "pending",
+        createdAt: "2025-08-23T11:12:00.000Z",
+        updatedAt: "2025-08-23T11:12:00.000Z",
+    },
+    {
+        _id: "eval-003",
+        formId: "form-006",
+        projectId: "proj-006",
+        evaluatorId: "user-003",
+        eventId: "event-003",
+        answers: [],
+        status: "pending",
+        createdAt: "2025-04-10T16:05:00.000Z",
+        updatedAt: "2025-04-10T16:05:00.000Z",
+    },
+    {
+        _id: "eval-004",
+        formId: "form-003",
+        projectId: "proj-003",
+        evaluatorId: "user-004",
+        eventId: "event-002",
+        answers: [
+            {
+                questionId: "q1",
+                sectionId: "s1",
+                answer: "Ótimo projeto!",
+            },
+        ],
+        status: "completed",
+        createdAt: "2025-05-30T19:00:00.000Z",
+        updatedAt: "2025-05-30T20:30:00.000Z",
+        generalFeedback: "Projeto muito bem executado.",
+    },
+    {
+        _id: "eval-005",
+        formId: "form-004",
+        projectId: "proj-004",
+        evaluatorId: "user-005",
+        eventId: "event-002",
+        answers: [],
+        status: "completed",
+        createdAt: "2025-05-30T19:15:00.000Z",
+        updatedAt: "2025-05-30T20:20:00.000Z",
+    },
+    {
+        _id: "eval-006",
+        formId: "form-005",
+        projectId: "proj-005",
+        evaluatorId: "user-006",
+        eventId: "event-002",
+        answers: [],
+        status: "completed",
+        createdAt: "2025-05-30T19:30:00.000Z",
+        updatedAt: "2025-05-30T20:15:00.000Z",
+    },
+    {
+        _id: "eval-007",
+        formId: "form-007",
+        projectId: "proj-003",
+        evaluatorId: "user-007",
+        eventId: "event-002",
+        answers: [],
+        status: "completed",
+        createdAt: "2025-05-30T19:45:00.000Z",
+        updatedAt: "2025-05-30T20:10:00.000Z",
+    },
+    {
+        _id: "eval-008",
+        formId: "form-008",
+        projectId: "proj-005",
+        evaluatorId: "user-008",
+        eventId: "event-002",
+        answers: [],
+        status: "completed",
+        createdAt: "2025-05-30T20:00:00.000Z",
+        updatedAt: "2025-05-30T20:05:00.000Z",
+    },
+];

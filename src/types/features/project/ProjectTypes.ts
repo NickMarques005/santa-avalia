@@ -1,15 +1,20 @@
-import { FormStructure } from "../form/FormTypes";
+import { Form } from "../form/FormTypes";
 
 export interface Project {
-    id: string;
+    _id: string;
     name: string;
     description?: string;
     groupMembers: ProjectGroupMember[];
-    form?: FormStructure;
+    form?: Form;
+    eventId: string;
+    disciplineId?: string;
+    grade: string;
+    createdAt?: string;
+    updatedAt?: string;
 }
 
 export interface ProjectGroupMember {
-    id: string;
+    _id: string;
     name: string;
     email: string;
     avatar?: string;

@@ -1,10 +1,9 @@
 import { UserData } from "@/types/user/UserTypes";
-import { Project } from "../project/ProjectTypes";
 
 export type EventStatus = "upcoming" | "in_progress" | "completed";
 
-export interface EventStructure {
-    id: string;
+export interface AcademicStructure {
+    _id: string;
     name: string;
     description?: string;
     startDate: string;
@@ -13,12 +12,15 @@ export interface EventStructure {
     image?: string;
     members: UserData[];
     disciplines: Discipline[];
+    projectIds: string[];
     isPublished: boolean;
     status?: EventStatus;
+    createdAt?: string;
+    updatedAt?: string;
 }
 
 export interface Discipline {
-    id: string;
+    _id: string;
     name: string;
-    projects: Project[];
+    description?: string;
 }

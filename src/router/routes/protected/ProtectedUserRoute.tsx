@@ -1,4 +1,4 @@
-import { useAuthNavigation } from "@/hooks/navigation/useAuthNavigation";
+import { useAuthNavigation } from "@/hooks/navigation/nav-types/useAuthNavigation";
 import { useUser } from "@/providers/user/UserProvider";
 import ErrorPaths from "@/resources/paths/errorPaths";
 import { UserRole } from "@/types/auth/UserRoleTypes";

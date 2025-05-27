@@ -5,14 +5,14 @@ import { EventContentArg, DatesSetArg } from '@fullcalendar/core';
 import ptBrLocale from '@fullcalendar/core/locales/pt-br';
 import { useEffect, useRef, useState } from 'react';
 
-import { EventStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/EventTypes";
 import styles from './styles.module.css';
 import "./calendar.css";
 import CalendarEventPreview from './components/CalendarEventPreview';
 import MySketchEventList from '../MyEventSketchList';
 
 interface MyEventsCalendarProps {
-    events: EventStructure[];
+    events: AcademicStructure[];
 }
 
 const MyEventsCalendar = ({ events }: MyEventsCalendarProps) => {

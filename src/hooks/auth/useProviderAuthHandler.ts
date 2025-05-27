@@ -1,7 +1,7 @@
 import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
 import { FirebaseError } from "firebase/app";
 import { useRequestToast } from "../toast/useRequestToast";
-import { useDesktopNavigation } from "../navigation/useDesktopNavigation";
+import { useDesktopNavigation } from "../navigation/nav-types/useDesktopNavigation";
 import { useUserRole } from "@/providers/auth/UserRoleProvider";
 import { useUser } from "@/providers/user/UserProvider";
 import { Response } from "@/types/api/ResponseTypes";

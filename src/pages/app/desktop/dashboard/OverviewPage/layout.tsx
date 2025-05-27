@@ -1,12 +1,18 @@
 import React from "react";
 import styles from "./overview.module.css";
-import CurrentEventSection from "./components/CurrentEventSection";
-import WelcomeUserSection from "./components/WelcomeUserSection";
-import OverviewInfoCardSection from "./components/OverviewInfoCardSection";
+import CurrentEventSection from "./components/_shared/CurrentEventSection";
+import WelcomeUserSection from "./components/_shared/WelcomeUserSection";
+import OverviewInfoCardSection from "./components/_shared/OverviewInfoCardSection";
 import { FaCalendarPlus, FaClipboardList } from "react-icons/fa6";
 import { MdCheckCircle, MdHistory } from "react-icons/md";
 import { useUser } from "@/providers/user/UserProvider";
-import EventOverviewSection from "./components/EventOverviewSection/index";
+import EvaluationOverviewSection from "./components/evaluator/EventOverviewSection";
+import QuickNotificationSection from "./components/_shared/QuickNotificationSection";
+import { mockNotifications } from "@/mocks/notificationMockData";
+import ChecklistSection from "./components/_shared/ChecklistSection";
+import { mockChecklistTasks } from "@/mocks/checklistMockData";
+import ActivityFeedSection from "./components/_shared/ActivityFeedSection";
+import { mockActivityFeed } from "@/mocks/activityFeedMockData";
 
 const OverviewLayout: React.FC = () => {
     const { user } = useUser();
@@ -78,27 +84,26 @@ const OverviewLayout: React.FC = () => {
                 {/* SEÇÃO 2: Event Overview */}
                 <div className={`${styles.section} ${styles.sectionFull}`} style={{ height: "24rem" }}>
                     <div className={styles.overviewInfoBox}>
-                        <EventOverviewSection/>
+                        <EvaluationOverviewSection/>
                     </div>
                 </div>
 
                 {/* SEÇÃO 3: Análise de Avaliações */}
                 <div className={`${styles.section} ${styles.sectionWideNarrow}`} style={{ height: "30rem" }}>
                     <div className={styles.overviewInfoBox}>
-                        
+                        <ChecklistSection tasks={mockChecklistTasks} />
                     </div>
                     <div className={styles.overviewInfoBox}>
-
-                        {/* Notificações, alertas ou informações rápidas */}
+                        <QuickNotificationSection notifications={mockNotifications}/>
                     </div>
                 </div>
 
-                {/* SEÇÃO 4: Informações Finais */}
+                {/* SEÇÃO 4:  */}
                 <div className={`${styles.section} ${styles.sectionFull}`} style={{ height: "20rem" }}>
                     <div className={styles.overviewInfoBox}>
+                        <ActivityFeedSection items={mockActivityFeed} />
                     </div>
                 </div>
-
             </div>
         </section>
     );

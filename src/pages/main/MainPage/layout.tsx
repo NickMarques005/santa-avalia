@@ -6,7 +6,7 @@ import PurposeFormBuilderSection from "./components/structure/section/PurposeFor
 import HighlightsSection from "./components/structure/section/HighlightsSection";
 import CTASection from "./components/structure/section/CTASection";
 import WaveBackground from "../shared-page-structures/background/WaveBackground";
-import { useMainNavigation } from "@/hooks/navigation/useMainNavigation";
+import { useMainNavigation } from "@/hooks/navigation/nav-types/useMainNavigation";
 import { useStartAppHandling } from "@/hooks/main/useStartAppHandling";
 
 const MainLayout = () => {

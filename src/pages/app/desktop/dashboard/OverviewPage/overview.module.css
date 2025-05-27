@@ -32,7 +32,7 @@
 
 /* Seção com proporções específicas (ex.: 70% e 30%) */
 .sectionWideNarrow {
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1.6fr 1.3fr;
 }
 
 /* Seção full width */
@@ -46,7 +46,7 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     transition: all 0.3s ease;
     width: 100%;
-    height: 100%;
+    min-height: 0;
 }
 
 .overviewInfoBox:hover {

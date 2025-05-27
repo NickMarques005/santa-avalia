@@ -1,10 +1,10 @@
 import styles from "./styles.module.css";
-import { EventStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/EventTypes";
 import { BaseIcon } from "@/shared-components/icon/BaseIcon/index";
 import DefaultDivider from "@/shared-components/divider/DefaultDivider/index";
 
 interface MyEventListCardProps {
-    event: EventStructure;
+    event: AcademicStructure;
 }
 
 const MyEventListCard = ({ event }: MyEventListCardProps) => {

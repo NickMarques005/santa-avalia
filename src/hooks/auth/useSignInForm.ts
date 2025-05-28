@@ -121,6 +121,9 @@ export const useSignInForm = (): SignInFormLogic => {
             const response = await refreshUser();
 
             // Caso usuário seja retornado com sucesso navegar para o desktop
+            /**
+             * Arrumar a navegação para poder navegar para state.path
+             */
             navigateToDashboardOverview();
 
             const userName = response?.data?.name;

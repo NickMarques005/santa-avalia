@@ -2,8 +2,7 @@ import { useUser } from "@/providers/user/UserProvider";
 import AuthPaths from "@/resources/paths/authPaths";
 import ErrorPaths from "@/resources/paths/errorPaths";
 import { UserRole } from "@/types/auth/UserRoleTypes";
-import { checkIfSessionCookieExists } from "@/utils/cookies/checkSessionCookies";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 
 interface ProtectedUserRouteProps {
     children: React.ReactNode;
@@ -12,10 +11,10 @@ interface ProtectedUserRouteProps {
 
 export const ProtectedUserRoute = ({ children, requiredRoles }: ProtectedUserRouteProps) => {
     const { user, userLoading } = useUser();
-    const sessionCookieExists = checkIfSessionCookieExists();
+    const location = useLocation();
 
-    if (!user && !userLoading && !sessionCookieExists) {
-        window.location.href = AuthPaths.SIGNIN;
+    if (!user && !userLoading) {
+        <Navigate to={AuthPaths.SIGNIN} state={{ from: location }} replace />;
         return null;
     }
 

@@ -1,12 +1,19 @@
 import { createBrowserRouter } from 'react-router-dom';
 import MainRoutes from './main/MainRoutes';
-import AuthRoutes from './auth/AuthRoutes';
 import ErrorRoutes from './error/ErrorRoutes';
-import AppRoutes from './app/AppRoutes';
+import { useAuthRoutes } from './auth/AuthRoutes';
+import { useAppRoutes } from './app/AppRoutes';
 
-export const RootRouter = createBrowserRouter([
-    ...MainRoutes,
-    ...AuthRoutes,
-    ...AppRoutes,
-    ...ErrorRoutes,
-]);
+export const useRootRouter = () => {
+    const authRoutes = useAuthRoutes();
+    const appRoutes = useAppRoutes(); // Se também for hook, chama
+    const mainRoutes = MainRoutes;
+    const errorRoutes = ErrorRoutes;
+
+    return createBrowserRouter([
+        ...mainRoutes,
+        ...authRoutes,
+        ...appRoutes,
+        ...errorRoutes,
+    ]);
+};

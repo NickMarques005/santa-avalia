@@ -43,6 +43,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
     const verifySessionUser = async () => {
             if (!user) { // só tenta buscar se o user ainda não existir
                 try {
+                    console.log("Refresh USER!!!")
                     await refreshUser();
                 } catch (error) {
                     console.log("Usuário não autenticado");

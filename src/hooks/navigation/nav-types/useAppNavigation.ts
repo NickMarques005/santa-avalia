@@ -1,28 +1,29 @@
 import AppPaths from "@/resources/paths/appPaths";
-import { GenericNavigateOptions } from "../useGenericNavigation";
 import { useProgressNavigationWrapper } from "../wrapper/useProgressNavigationWrapper";
 
 export const useAppNavigation = () => {
     const { navigateWithProgress } = useProgressNavigationWrapper();
 
     return {
-        navigateToAppRoot: (options?: GenericNavigateOptions, task?: Promise<any>) =>
-            navigateWithProgress(AppPaths.ROOT, options, task),
-        hardNavigateToAppRoot: (task?: Promise<any>) =>
-            navigateWithProgress(AppPaths.ROOT, { reload: true }, task),
+        navigateToAppRoot: (params: { options?: any; task?: Promise<any>; onSuccess?: () => void } = {}) =>
+            navigateWithProgress({ path: AppPaths.ROOT, ...params }),
 
-        navigateToDesktop: (options?: GenericNavigateOptions, task?: Promise<any>) =>
-            navigateWithProgress(AppPaths.DESKTOP, options, task),
-        hardNavigateToDesktop: (task?: Promise<any>) =>
-            navigateWithProgress(AppPaths.DESKTOP, { reload: true }, task),
+        hardNavigateToAppRoot: (params: { task?: Promise<any>; onSuccess?: () => void } = {}) =>
+            navigateWithProgress({ path: AppPaths.ROOT, options: { reload: true }, ...params }),
 
-        navigateToFormBuilder: (options?: GenericNavigateOptions, task?: Promise<any>) =>
-            navigateWithProgress(AppPaths.FORM_BUILDER, options, task),
+        navigateToDesktop: (params: { options?: any; task?: Promise<any>; onSuccess?: () => void } = {}) =>
+            navigateWithProgress({ path: AppPaths.DESKTOP, ...params }),
 
-        navigateToEvaluations: (options?: GenericNavigateOptions, task?: Promise<any>) =>
-            navigateWithProgress(AppPaths.EVALUATIONS, options, task),
+        hardNavigateToDesktop: (params: { task?: Promise<any>; onSuccess?: () => void } = {}) =>
+            navigateWithProgress({ path: AppPaths.DESKTOP, options: { reload: true }, ...params }),
 
-        navigateToSettings: (options?: GenericNavigateOptions, task?: Promise<any>) =>
-            navigateWithProgress(AppPaths.SETTINGS, options, task),
+        navigateToFormBuilder: (params: { options?: any; task?: Promise<any>; onSuccess?: () => void } = {}) =>
+            navigateWithProgress({ path: AppPaths.FORM_BUILDER, ...params }),
+
+        navigateToEvaluations: (params: { options?: any; task?: Promise<any>; onSuccess?: () => void } = {}) =>
+            navigateWithProgress({ path: AppPaths.EVALUATIONS, ...params }),
+
+        navigateToSettings: (params: { options?: any; task?: Promise<any>; onSuccess?: () => void } = {}) =>
+            navigateWithProgress({ path: AppPaths.SETTINGS, ...params }),
     };
 };

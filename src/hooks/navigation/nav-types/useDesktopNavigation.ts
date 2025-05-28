@@ -1,4 +1,3 @@
-import { GenericNavigateOptions } from "../useGenericNavigation";
 import { CompleteDesktopPaths } from "@/resources/paths/app/desktopPaths";
 import { useProgressNavigationWrapper } from "../wrapper/useProgressNavigationWrapper";
 
@@ -6,34 +5,37 @@ export const useDesktopNavigation = () => {
     const { navigateWithProgress } = useProgressNavigationWrapper();
 
     return {
-        navigateToDesktopRoot: (options?: GenericNavigateOptions, task?: Promise<any>) =>
-            navigateWithProgress(CompleteDesktopPaths.ROOT, options, task),
-        hardNavigateToDesktopRoot: (task?: Promise<any>) =>
-            navigateWithProgress(CompleteDesktopPaths.ROOT, { reload: true }, task),
+        navigateToDesktopRoot: (params = {}) =>
+            navigateWithProgress({ path: CompleteDesktopPaths.ROOT, ...params }),
 
-        navigateToDashboardOverview: (options?: GenericNavigateOptions, task?: Promise<any>) =>
-            navigateWithProgress(CompleteDesktopPaths.DASHBOARD_OVERVIEW, options, task),
-        hardNavigateToDashboardOverview: (task?: Promise<any>) =>
-            navigateWithProgress(CompleteDesktopPaths.DASHBOARD_OVERVIEW, { reload: true }, task),
+        hardNavigateToDesktopRoot: (params = {}) =>
+            navigateWithProgress({ path: CompleteDesktopPaths.ROOT, options: { reload: true }, ...params }),
 
-        navigateToDashboardPendingEvents: (options?: GenericNavigateOptions, task?: Promise<any>) =>
-            navigateWithProgress(CompleteDesktopPaths.DASHBOARD_PENDING_EVENTS, options, task),
+        navigateToDashboardOverview: (params = {}) =>
+            navigateWithProgress({ path: CompleteDesktopPaths.DASHBOARD_OVERVIEW, ...params }),
 
-        navigateToEventsMyEvents: (options?: GenericNavigateOptions, task?: Promise<any>) =>
-            navigateWithProgress(CompleteDesktopPaths.EVENTS_MY_EVENTS, options, task),
-        hardNavigateToEventsMyEvents: (task?: Promise<any>) =>
-            navigateWithProgress(CompleteDesktopPaths.EVENTS_MY_EVENTS, { reload: true }, task),
+        hardNavigateToDashboardOverview: (params = {}) =>
+            navigateWithProgress({ path: CompleteDesktopPaths.DASHBOARD_OVERVIEW, options: { reload: true }, ...params }),
 
-        navigateToEventsMyEvaluations: (options?: GenericNavigateOptions, task?: Promise<any>) =>
-            navigateWithProgress(CompleteDesktopPaths.EVENTS_MY_EVALUATIONS, options, task),
+        navigateToDashboardPendingEvents: (params = {}) =>
+            navigateWithProgress({ path: CompleteDesktopPaths.DASHBOARD_PENDING_EVENTS, ...params }),
 
-        navigateToEventsForms: (options?: GenericNavigateOptions, task?: Promise<any>) =>
-            navigateWithProgress(CompleteDesktopPaths.EVENTS_FORMS, options, task),
+        navigateToEventsMyEvents: (params = {}) =>
+            navigateWithProgress({ path: CompleteDesktopPaths.EVENTS_MY_EVENTS, ...params }),
 
-        navigateToNotificationsImportantNotices: (options?: GenericNavigateOptions, task?: Promise<any>) =>
-            navigateWithProgress(CompleteDesktopPaths.NOTIFICATIONS_IMPORTANT_NOTICES, options, task),
+        hardNavigateToEventsMyEvents: (params = {}) =>
+            navigateWithProgress({ path: CompleteDesktopPaths.EVENTS_MY_EVENTS, options: { reload: true }, ...params }),
 
-        navigateToAdminManageUsers: (options?: GenericNavigateOptions, task?: Promise<any>) =>
-            navigateWithProgress(CompleteDesktopPaths.ADMIN_MANAGE_USERS, options, task),
+        navigateToEventsMyEvaluations: (params = {}) =>
+            navigateWithProgress({ path: CompleteDesktopPaths.EVENTS_MY_EVALUATIONS, ...params }),
+
+        navigateToEventsForms: (params = {}) =>
+            navigateWithProgress({ path: CompleteDesktopPaths.EVENTS_FORMS, ...params }),
+
+        navigateToNotificationsImportantNotices: (params = {}) =>
+            navigateWithProgress({ path: CompleteDesktopPaths.NOTIFICATIONS_IMPORTANT_NOTICES, ...params }),
+
+        navigateToAdminManageUsers: (params = {}) =>
+            navigateWithProgress({ path: CompleteDesktopPaths.ADMIN_MANAGE_USERS, ...params }),
     };
 };

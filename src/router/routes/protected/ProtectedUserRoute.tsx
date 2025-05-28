@@ -14,8 +14,7 @@ export const ProtectedUserRoute = ({ children, requiredRoles }: ProtectedUserRou
     const location = useLocation();
 
     if (!user && !userLoading) {
-        <Navigate to={AuthPaths.SIGNIN} state={{ from: location }} replace />;
-        return null;
+        return <Navigate to={AuthPaths.SIGNIN} state={{ from: location }} replace />;
     }
 
     // Se o usuário estiver autenticado, mas não tiver o papel necessário

@@ -7,7 +7,7 @@ interface ProtectedRouteWrapperProps {
     requiredRoles?: UserRole[];
 }
 
-const ProtectedRouteWrapper = ({ children, requiredRoles }: ProtectedRouteWrapperProps) => {
+const ProtectedUserRouteWrapper = ({ children, requiredRoles }: ProtectedRouteWrapperProps) => {
     return (
         <ProtectedUserRoute requiredRoles={requiredRoles}>
             {children}
@@ -15,4 +15,4 @@ const ProtectedRouteWrapper = ({ children, requiredRoles }: ProtectedRouteWrappe
     );
 };
 
-export default ProtectedRouteWrapper;
+export default ProtectedUserRouteWrapper;

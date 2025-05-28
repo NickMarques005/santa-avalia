@@ -1,4 +1,3 @@
-import { GenericNavigateOptions } from "../useGenericNavigation";
 import MainPaths from "@/resources/paths/mainPaths";
 import { useProgressNavigationWrapper } from "../wrapper/useProgressNavigationWrapper";
 
@@ -6,19 +5,19 @@ export const useMainNavigation = () => {
     const { navigateWithProgress } = useProgressNavigationWrapper();
 
     return {
-        navigateToMainRoot: (options?: GenericNavigateOptions, task?: Promise<any>) => 
-            navigateWithProgress(MainPaths.ROOT, options, task),
+        navigateToMainRoot: (params = {}) =>
+            navigateWithProgress({ path: MainPaths.ROOT, ...params }),
 
-        hardNavigateToMainRoot: (task?: Promise<any>) => 
-            navigateWithProgress(MainPaths.ROOT, { reload: true }, task),
+        hardNavigateToMainRoot: (params = {}) =>
+            navigateWithProgress({ path: MainPaths.ROOT, options: { reload: true }, ...params }),
 
-        navigateToEvents: (options?: GenericNavigateOptions, task?: Promise<any>) => 
-            navigateWithProgress(MainPaths.EVENTS, options, task),
+        navigateToEvents: (params = {}) =>
+            navigateWithProgress({ path: MainPaths.EVENTS, ...params }),
 
-        navigateToHelp: (options?: GenericNavigateOptions, task?: Promise<any>) => 
-            navigateWithProgress(MainPaths.HELP, options, task),
+        navigateToHelp: (params = {}) =>
+            navigateWithProgress({ path: MainPaths.HELP, ...params }),
 
-        navigateToAbout: (options?: GenericNavigateOptions, task?: Promise<any>) => 
-            navigateWithProgress(MainPaths.ABOUT, options, task),
+        navigateToAbout: (params = {}) =>
+            navigateWithProgress({ path: MainPaths.ABOUT, ...params }),
     };
 };

@@ -6,7 +6,7 @@ import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthS
 import { useRequestToast } from "@/hooks/toast/useRequestToast";
 
 interface AuthContextType {
-    logoutUser: () => Promise<void>;
+    logoutUser: (navigateTo?: () => Promise<void>) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType>({} as AuthContextType);
@@ -17,7 +17,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const { clearUser } = useUser();
     const { success, error } = useRequestToast();
 
-    const logoutUser = async () => {
+    const logoutUser = async (navigateTo?: () => Promise<void>) => {
         try {
             // Etapa 1: Faz logout no servidor (invalida a sessão backend)
             const response = await performLogout();
@@ -26,10 +26,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             // Etapa 2: Faz logout no Firebase (cliente)
             await firebaseAuthService.logoutFromFirebase();
 
-            // Etapa 3: Limpa o usuário do contexto (sessão frontend)
+            // Etapa 3: Navega de volta para página inicial ou específica e Limpa o usuário do contexto (sessão frontend)
+            navigateTo && await navigateTo();
             clearUser();
-
+            
+            // Etapa 4: Mensagem de sucesso indicando que foi deslogado
             success("Você deslogou da sua conta com sucesso.");
+
         } catch (err) {
             console.error("Erro ao fazer logout:", err);
             error("Erro inesperado ao fazer logout. Tente novamente");

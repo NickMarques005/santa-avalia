@@ -120,16 +120,15 @@ export const useSignInForm = (): SignInFormLogic => {
             // Executa a busca dos dados do usuário
             const response = await refreshUser();
 
-            // Caso usuário seja retornado com sucesso navegar para o desktop
+            const userName = response?.data?.name;
+
+            // 4. Caso usuário seja retornado com sucesso navegar para a tela autenticada
             /**
              * Arrumar a navegação para poder navegar para state.path
              */
-            navigateToDashboardOverview();
-
-            const userName = response?.data?.name;
-
-            // 4. Tudo deu certo
-            success(`Bem-vindo(a) ao SantaAvalia ${userName || "Usuário"}!`);
+            await navigateToDashboardOverview();
+            
+            success(`Bem-vindo(a) ao SantaAvalia, ${userName || "Usuário"}!`)
             console.log(sessionResponse);
 
         } catch (err: any) {

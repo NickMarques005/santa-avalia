@@ -1,16 +1,24 @@
 import { useNavigate } from "react-router-dom";
 import { shouldReplaceNavigation } from "./functions/handleReplaceNavigation";
 
-export type GenericNavigateOptions = {
-    replace?: boolean;
-    reload?: boolean;
-    state?: Record<string, unknown>;
-};
+export interface GenericNavigateParams {
+    path: string;
+    options?: {
+        replace?: boolean;
+        reload?: boolean;
+        state?: Record<string, unknown>;
+    };
+}
 
-export const useGenericNavigation = () => {
+export interface GenericNavigation {
+    navigateTo: (params: GenericNavigateParams) => void;
+    hardNavigateTo: (params: { path: string }) => void;
+}
+
+export const useGenericNavigation = (): GenericNavigation => {
     const navigate = useNavigate();
 
-    const navigateTo = (path: string, options: GenericNavigateOptions = {}) => {
+    const navigateTo = ({ path, options = {} }: GenericNavigateParams) => {
         const { reload = false, state } = options;
 
         if (reload) {
@@ -19,14 +27,12 @@ export const useGenericNavigation = () => {
         }
 
         const currentPath = location.pathname;
-
         const replace = options.replace ?? shouldReplaceNavigation(currentPath, path);
 
         navigate(path, { replace, state });
-        //Seta o usuário no topo da página: window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    const hardNavigateTo = (path: string) => {
+    const hardNavigateTo = ({ path }: { path: string }) => {
         window.location.href = path;
     };
 

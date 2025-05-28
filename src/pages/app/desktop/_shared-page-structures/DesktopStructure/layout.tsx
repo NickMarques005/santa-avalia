@@ -7,9 +7,8 @@ import { desktopSidebarOptions, desktopSidebarSettingsOptions } from "@/resource
 import { useUser } from "@/providers/user/UserProvider";
 import WaitPage from "@/pages/app/wait/WaitPage";
 import { useDesktopSidebarOptionHandler } from "@/hooks/options/useDesktopSidebarOptionHandler";
-import { useAuth } from "@/providers/auth/AuthProvider";
-import { useAuthNavigation } from "@/hooks/navigation/nav-types/useAuthNavigation";
 import { useEffect } from "react";
+import { useSignOut } from "@/hooks/auth/useSignOut";
 
 const DesktopLayout = () => {
 
@@ -21,43 +20,45 @@ const DesktopLayout = () => {
         handleToggleSidebarRtl
     } = useDesktopSidebar();
 
-    const { logoutUser } = useAuth();
-    const { navigateToSignIn } = useAuthNavigation();
+    const { handleLogout } = useSignOut();
 
-    const { handleOptionClick } = useDesktopSidebarOptionHandler({ logout: () => navigateToSignIn({replace: true }, logoutUser())});
+    const { handleOptionClick } = useDesktopSidebarOptionHandler(
+        {
+            logout: handleLogout
+        });
 
     const { userLoading, user, verifySessionUser } = useUser();
 
     // Verifica se usuário está autenticado ou não
     useEffect(() => {
-        if(!user) verifySessionUser();
-    }, [user])
+        if (!user) verifySessionUser();
+    }, [user]);
 
     return (
         <>
             {
-                !user && userLoading ? <WaitPage/> :
-                <div
-                    className={styles.desktopLayout}
-                    style={{
-                        flexDirection: rtl ? 'row-reverse' : 'row'
-                    }}
-                >
-                    <DesktopSidebar
-                        collapsed={collapsed}
-                        rtl={rtl}
-                        desktopLocation={desktopLocation}
-                        handleToggleSidebarCollapse={handleToggleSidebarCollapse}
-                        handleToggleSidebarRtl={handleToggleSidebarRtl}
-                        desktopMenuItems={desktopSidebarOptions}
-                        desktopMenuSettingItems={desktopSidebarSettingsOptions}
-                        user={user}
-                        handleOptionClick={handleOptionClick}
-                    />
-                    <main className={styles.desktopContent}>
-                        <Outlet />
-                    </main>
-                </div>}
+                !user && userLoading ? <WaitPage /> :
+                    <div
+                        className={styles.desktopLayout}
+                        style={{
+                            flexDirection: rtl ? 'row-reverse' : 'row'
+                        }}
+                    >
+                        <DesktopSidebar
+                            collapsed={collapsed}
+                            rtl={rtl}
+                            desktopLocation={desktopLocation}
+                            handleToggleSidebarCollapse={handleToggleSidebarCollapse}
+                            handleToggleSidebarRtl={handleToggleSidebarRtl}
+                            desktopMenuItems={desktopSidebarOptions}
+                            desktopMenuSettingItems={desktopSidebarSettingsOptions}
+                            user={user}
+                            handleOptionClick={handleOptionClick}
+                        />
+                        <main className={styles.desktopContent}>
+                            <Outlet />
+                        </main>
+                    </div>}
         </>
     );
 };

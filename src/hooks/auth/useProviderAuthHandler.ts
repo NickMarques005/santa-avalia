@@ -50,8 +50,9 @@ export const useProviderAuthHandler = () => {
             const response = await refreshUser();
             const userName = response?.data?.name || "Usuário";
 
-            navigateToDashboardOverview();
-            success(`${successMessagePrefix} ${userName}!`);
+            await navigateToDashboardOverview();
+
+            success(`${successMessagePrefix} ${userName}!`)
         } catch (err) {
             if (err instanceof FirebaseError) {
                 if (err.code === "auth/popup-closed-by-user") {

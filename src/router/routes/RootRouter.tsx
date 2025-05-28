@@ -6,7 +6,7 @@ import { useAppRoutes } from './app/AppRoutes';
 
 export const useRootRouter = () => {
     const authRoutes = useAuthRoutes();
-    const appRoutes = useAppRoutes(); // Se também for hook, chama
+    const appRoutes = useAppRoutes();
     const mainRoutes = MainRoutes;
     const errorRoutes = ErrorRoutes;
 

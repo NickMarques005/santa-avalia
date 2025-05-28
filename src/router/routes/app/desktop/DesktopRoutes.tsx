@@ -11,8 +11,8 @@ import ManageUsersPage from "@/pages/app/desktop/administration/ManageUsersPage"
 
 import NotFoundErrorPage from "@/pages/error/NotFoundPage";
 import { DesktopPaths } from "@/resources/paths/app/desktopPaths";
+import ProtectedUserRouteWrapper from "../../protected/ProtectedUserRouteWrapper";
 
-import { ProtectedUserRoute } from "../../protected/ProtectedUserRoute";
 
 const useDesktopRoutes = (): RouteObject[] => {
 
@@ -40,9 +40,9 @@ const useDesktopRoutes = (): RouteObject[] => {
                         ""
                     ),
                     element: (
-                        <ProtectedUserRoute requiredRoles={["administrador", "gerente", "avaliador"]}>
+                        <ProtectedUserRouteWrapper requiredRoles={["administrador", "gerente", "avaliador"]}>
                             <OverviewPage />
-                        </ProtectedUserRoute>
+                        </ProtectedUserRouteWrapper>
                     ),
                 },
                 {
@@ -51,9 +51,9 @@ const useDesktopRoutes = (): RouteObject[] => {
                         ""
                     ),
                     element: (
-                        <ProtectedUserRoute requiredRoles={["administrador", "gerente", "avaliador"]}>
+                        <ProtectedUserRouteWrapper requiredRoles={["administrador", "gerente", "avaliador"]}>
                             <PendingEventsPage />
-                        </ProtectedUserRoute>
+                        </ProtectedUserRouteWrapper>
                     ),
                 },
                 {
@@ -62,9 +62,9 @@ const useDesktopRoutes = (): RouteObject[] => {
                         ""
                     ),
                     element: (
-                        <ProtectedUserRoute requiredRoles={["administrador", "gerente", "avaliador"]}>
+                        <ProtectedUserRouteWrapper requiredRoles={["administrador", "gerente", "avaliador"]}>
                             <MyEventsPage />
-                        </ProtectedUserRoute>
+                        </ProtectedUserRouteWrapper>
                     ),
                 },
                 {
@@ -73,9 +73,9 @@ const useDesktopRoutes = (): RouteObject[] => {
                         ""
                     ),
                     element: (
-                        <ProtectedUserRoute requiredRoles={["administrador", "gerente", "avaliador"]}>
+                        <ProtectedUserRouteWrapper requiredRoles={["administrador", "gerente", "avaliador"]}>
                             <MyEvaluationsPage />
-                        </ProtectedUserRoute>
+                        </ProtectedUserRouteWrapper>
                     ),
                 },
                 {
@@ -84,9 +84,9 @@ const useDesktopRoutes = (): RouteObject[] => {
                         ""
                     ),
                     element: (
-                        <ProtectedUserRoute requiredRoles={["administrador", "gerente"]}>
+                        <ProtectedUserRouteWrapper requiredRoles={["administrador", "gerente"]}>
                             <FormsPage />
-                        </ProtectedUserRoute>
+                        </ProtectedUserRouteWrapper>
                     ),
                 },
                 {
@@ -95,9 +95,9 @@ const useDesktopRoutes = (): RouteObject[] => {
                         ""
                     ),
                     element: (
-                        <ProtectedUserRoute requiredRoles={["administrador", "gerente", "avaliador"]}>
+                        <ProtectedUserRouteWrapper requiredRoles={["administrador", "gerente", "avaliador"]}>
                             <ImportantNoticesPage />
-                        </ProtectedUserRoute>
+                        </ProtectedUserRouteWrapper>
                     ),
                 },
                 {
@@ -106,9 +106,9 @@ const useDesktopRoutes = (): RouteObject[] => {
                         ""
                     ),
                     element: (
-                        <ProtectedUserRoute requiredRoles={["administrador"]}>
+                        <ProtectedUserRouteWrapper requiredRoles={["administrador"]}>
                             <ManageUsersPage />
-                        </ProtectedUserRoute>
+                        </ProtectedUserRouteWrapper>
                     ),
                 },
             ],

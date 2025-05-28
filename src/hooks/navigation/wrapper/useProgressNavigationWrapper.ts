@@ -1,19 +1,18 @@
 import { useNavigationProgress } from "@/providers/navigation/NavigationProgressProbider";
-import { GenericNavigateOptions } from "../useGenericNavigation";
-import { useTaskNavigationWrapper } from "./useTaskNavigationWrapper";
+import { useTaskNavigationWrapper, TaskNavigateParams } from "./useTaskNavigationWrapper";
 
-export const useProgressNavigationWrapper = () => {
+export interface ProgressNavigation {
+    navigateWithProgress: (params: TaskNavigateParams) => Promise<void>;
+}
+
+export const useProgressNavigationWrapper = (): ProgressNavigation => {
     const { startLoading, stopLoading } = useNavigationProgress();
     const { navigateWithTask } = useTaskNavigationWrapper();
 
-    const navigateWithProgress = async (
-        path: string,
-        options?: GenericNavigateOptions,
-        task?: Promise<any>
-    ) => {
+    const navigateWithProgress = async (params: TaskNavigateParams) => {
         startLoading();
         try {
-            await navigateWithTask(path, options, task);
+            await navigateWithTask(params);
         } finally {
             stopLoading();
         }

@@ -1,46 +1,73 @@
 import { Response } from '@/types/api/ResponseTypes';
-import { Request_CheckUserAccountArgs, Request_CreateSessionArgs, Request_SignUpArgs, Request_SSOArgs } from '@/types/api/services/ServiceAuthTypes';
+import {
+    Request_CheckUserAccountArgs,
+    Request_CreateSessionArgs,
+    Request_SignUpArgs,
+    Request_SSOArgs,
+} from '@/types/api/services/ServiceAuthTypes';
 import { MakeRequest } from '../MakeRequest';
 
 export const AuthenticationService = {
-    // Checagem antes do login (verifica se a conta foi criada, verificada, etc.)
-    check_user_account: async (args: Request_CheckUserAccountArgs): Promise<Response<any>> => {
-        console.log("Check user account: ", args)
-        return MakeRequest('auth/check-user-account', 'POST', { credentials: args });
+    checkUserAccount: (args: Request_CheckUserAccountArgs): Promise<Response<any>> => {
+        return MakeRequest({
+            endpoint: 'auth/check-user-account',
+            method: 'POST',
+            data: { credentials: args },
+        });
     },
 
-    // Cadastro de novo usuário
-    sign_up_user: async (args: Request_SignUpArgs): Promise<Response<any>> => {
-        return MakeRequest('auth/sign-up-user', 'POST', { credentials: args });
+    signUpUser: (args: Request_SignUpArgs): Promise<Response<any>> => {
+        return MakeRequest({
+            endpoint: 'auth/sign-up-user',
+            method: 'POST',
+            data: { credentials: args },
+        });
     },
 
-    // Criação da sessão (envia o idToken do Firebase)
-    create_user_session: async (args: Request_CreateSessionArgs): Promise<Response<any>> => {
-        return MakeRequest('auth/create-user-session', 'POST', args);
+    createUserSession: (args: Request_CreateSessionArgs): Promise<Response<any>> => {
+        return MakeRequest({
+            endpoint: 'auth/create-user-session',
+            method: 'POST',
+            data: args,
+        });
     },
 
-    // Logout
-    sign_out_user: async (): Promise<Response<any>> => {
-        return MakeRequest('auth/sign-out-user', 'POST');
+    signOutUser: (): Promise<Response<any>> => {
+        return MakeRequest({
+            endpoint: 'auth/sign-out-user',
+            method: 'POST',
+        });
     },
 
-    // SSO SignUp (novo registro)
-    sso_sign_up_user: async (args: Request_SSOArgs): Promise<Response<any>> => {
-        return MakeRequest('auth/single-sign-on/sign-up', 'POST', args);
+    ssoSignUpUser: (args: Request_SSOArgs): Promise<Response<any>> => {
+        return MakeRequest({
+            endpoint: 'auth/single-sign-on/sign-up',
+            method: 'POST',
+            data: args,
+        });
     },
 
-    // SSO SignIn (login de quem já existe)
-    sso_sign_in_user: async (args: Request_SSOArgs): Promise<Response<any>> => {
-        return MakeRequest('auth/single-sign-on/login', 'POST', args);
+    ssoSignInUser: (args: Request_SSOArgs): Promise<Response<any>> => {
+        return MakeRequest({
+            endpoint: 'auth/single-sign-on/login',
+            method: 'POST',
+            data: args,
+        });
     },
 
-    // Verificação de conta com token na query string
-    verify_account_user: async (token: string): Promise<Response<any>> => {
-        return MakeRequest(`auth/verify-user-account?token=${token}`, 'GET');
+    verifyAccountUser: (token: string): Promise<Response<any>> => {
+        return MakeRequest({
+            endpoint: 'auth/verify-user-account',
+            method: 'GET',
+            queryParams: { token },
+        });
     },
 
-    // Reenvio de verificação de conta do usuário através do email
-    resend_user_account_verification: async (email: string): Promise<Response<any>> => {
-        return MakeRequest(`auth/resend-user-account-verification`, 'POST', { email });
+    resendUserAccountVerification: (email: string): Promise<Response<any>> => {
+        return MakeRequest({
+            endpoint: 'auth/resend-user-account-verification',
+            method: 'POST',
+            data: { email },
+        });
     },
 };

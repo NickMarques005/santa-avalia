@@ -1,8 +1,8 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import { UserData } from "@/types/user/UserTypes";
-import { UseUserService } from "@/hooks/api/user/useUserService";
 import { useLoading } from "@/hooks/loading/useLoading";
 import { Response } from '@/types/api/ResponseTypes';
+import { useUserService } from "@/hooks/api/user/useUserService";
 
 interface UserContextType {
     user: UserData | null;
@@ -17,7 +17,7 @@ const UserContext = createContext<UserContextType>({} as UserContextType);
 export const UserProvider = ({ children }: { children: React.ReactNode }) => {
     const [user, setUser] = useState<UserData | null>(null);
     const userLoading = useLoading(true);
-    const { performGetUserProfile } = UseUserService(userLoading.setLoading);
+    const { performGetUserProfile } = useUserService();
 
     const refreshUser = async () => {
         try {

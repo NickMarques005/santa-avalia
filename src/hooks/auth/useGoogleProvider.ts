@@ -1,8 +1,10 @@
 import { useLoading } from "../loading/useLoading";
-import { UseAuthService } from "../api/auth/useAuthService";
 import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
 import { LoadingStructure } from "@/types/loading/LoadingTypes";
 import { useProviderAuthHandler } from "./useProviderAuthHandler";
+import { useAuthService } from "../api/auth/useAuthService";
+
+
 export interface UseGoogleProviderLogic {
     handleGoogleLogin: () => Promise<void>;
     handleGoogleRegister: () => Promise<void>;
@@ -11,12 +13,12 @@ export interface UseGoogleProviderLogic {
 
 export const useGoogleProvider = (): UseGoogleProviderLogic => {
     const googleSignInLoading = useLoading(false);
-    const { performSSOSignIn, performSSOSignUp } = UseAuthService(googleSignInLoading.setLoading);
+    const { performSsoSignIn, performSsoSignUp } = useAuthService();
     const { handleSSOAuth } = useProviderAuthHandler();
 
     const handleGoogleLogin = () => handleSSOAuth({
         providerLogin: firebaseAuthService.loginWithGoogle,
-        ssoAction: performSSOSignIn,
+        ssoAction: performSsoSignIn,
         setLoading: googleSignInLoading.setLoading,
         successMessagePrefix: "Bem-vindo(a) ao SantaAvalia,",
         providerName: "Google"
@@ -24,7 +26,7 @@ export const useGoogleProvider = (): UseGoogleProviderLogic => {
 
     const handleGoogleRegister = () => handleSSOAuth({
         providerLogin: firebaseAuthService.loginWithGoogle,
-        ssoAction: performSSOSignUp,
+        ssoAction: performSsoSignUp,
         setLoading: googleSignInLoading.setLoading,
         successMessagePrefix: "Cadastro realizado com sucesso,",
         providerName: "Google"

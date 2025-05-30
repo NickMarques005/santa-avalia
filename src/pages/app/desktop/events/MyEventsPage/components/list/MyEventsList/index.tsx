@@ -14,7 +14,7 @@ const MyEventsList = ({ events }: MyEventsListProps) => {
     return (
         <div className={styles.eventsListContainer}>
             {events.map((event) => (
-                <MyEventListCard key={event.id} event={event} />
+                <MyEventListCard key={event._id} event={event} />
             ))}
         </div>
     );

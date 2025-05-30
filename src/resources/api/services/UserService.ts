@@ -3,7 +3,10 @@ import { MakeRequest } from '../MakeRequest';
 import { Response } from '@/types/api/ResponseTypes';
 
 export const UserService = {
-    get_authenticated_user: async (): Promise<Response<UserData>> => {
-        return MakeRequest('user/profile', 'GET');
+    getAuthenticatedUser: async (): Promise<Response<UserData>> => {
+        return MakeRequest({
+            endpoint: 'user/profile', 
+            method: 'GET'
+        });
     },
 };

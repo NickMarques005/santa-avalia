@@ -23,7 +23,7 @@
 }
 
 .cardImageSection {
-    width: 220px;
+    width: 26%;
     background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.4)),
         linear-gradient(120deg, rgb(138, 71, 71), rgb(174, 76, 84));
     display: flex;
@@ -58,7 +58,7 @@
 
 .cardContentSection {
     flex: 1;
-    padding: 20px;
+    padding: 2rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;

@@ -5,12 +5,12 @@ import { useRequestToast } from "../toast/useRequestToast";
 import { validateField, validateForm } from "@/resources/validations/validateField";
 import { signInValidationSchema } from "@/resources/validations/auth/signInValidationSchema";
 import { LoadingStructure } from "@/types/loading/LoadingTypes";
-import { UseAuthService } from "../api/auth/useAuthService";
 import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
 import { Request_CheckUserAccountArgs } from "@/types/api/services/ServiceAuthTypes";
 import { useUser } from "@/providers/user/UserProvider";
 import { useDesktopNavigation } from "../navigation/nav-types/useDesktopNavigation";
 import { useUserRole } from "@/providers/auth/UserRoleProvider";
+import { useAuthService } from "../api/auth/useAuthService";
 
 export interface SignInFormLogic {
     signInForm: SignInFormState;
@@ -27,8 +27,8 @@ export interface SignInFormLogic {
 
 export const useSignInForm = (): SignInFormLogic => {
     const signInLoading = useLoading(false);
+    const { performCheckUserAccount, performCreateSession } = useAuthService();
     const { success, error } = useRequestToast();
-    const { performCheckUserAccount, performCreateSession } = UseAuthService(signInLoading.setLoading);
     const { refreshUser } = useUser();
     const { navigateToDashboardOverview } = useDesktopNavigation();
     const { userRole } = useUserRole();
@@ -91,7 +91,7 @@ export const useSignInForm = (): SignInFormLogic => {
                 error("Preencha todos os campos corretamente.");
                 return;
             }
-            const stopLoading = false;
+
             const sessionOnly = signInForm.rememberMe ? false : true;   // Se for para persistir o usuário ou seja RememberMe ativado, sessionOnly precisa estar desativado
             const credentials: Request_CheckUserAccountArgs = {
                 email: signInForm.email,
@@ -99,7 +99,7 @@ export const useSignInForm = (): SignInFormLogic => {
             }
 
             // 1. Checa se a conta está apta
-            const checkResponse = await performCheckUserAccount(credentials, stopLoading);
+            const checkResponse = await performCheckUserAccount(credentials);
             if (!checkResponse.success) {
                 error(checkResponse.error || "Conta inválida ou não verificada.");
                 return;
@@ -109,7 +109,7 @@ export const useSignInForm = (): SignInFormLogic => {
             const idToken = await firebaseAuthService.loginWithEmailPassword(signInForm.email, signInForm.password);
 
             // 3. Cria a sessão no backend
-            const sessionResponse = await performCreateSession({ idToken, sessionOnly }, stopLoading);
+            const sessionResponse = await performCreateSession({ idToken, sessionOnly });
             if (!sessionResponse.success) {
                 // Algo deu errado ao criar sessão, força logout no Firebase
                 await firebaseAuthService.logoutFromFirebase();

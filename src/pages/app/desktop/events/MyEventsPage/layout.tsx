@@ -1,14 +1,14 @@
 import styles from "./my-events.module.css";
-import MyEventsHeader from "./components/MyEventsHeader";
-import MyEventsGrid from "./components/MyEventsGrid";
+import MyEventsHeader from "./components/shared/MyEventsHeader";
 import DefaultDivider from "@/shared-components/divider/DefaultDivider";
-import MyEventsControls from "./components/MyEventsControls";
+import MyEventsControls from "./components/shared/MyEventsControls";
 import { useSorter } from "@/hooks/controls/useSorter";
 import { useFilter } from "@/hooks/controls/useFilter";
 import { useViewToggle } from "@/hooks/controls/useViewToggle";
-import MyEventsCalendar from "./components/MyEventsCalendar/index";
-import MyEventsList from "./components/MyEventsList/index";
+import MyEventsList from "./components/list/MyEventsList/index";
 import { mockMyEvents } from "@/mocks/myEventsMockData";
+import MyEventsCalendar from "./components/calendar/MyEventsCalendar";
+import MyEventsGrid from "./components/grid/MyEventsGrid";
 
 const MyEventsLayout = () => {
 

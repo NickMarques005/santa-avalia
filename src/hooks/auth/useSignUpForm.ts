@@ -1,20 +1,18 @@
 import { useState, ChangeEvent } from 'react';
 import { ShowPasswordSignUpState, SignUpFormState } from '../../types/auth/AuthFormTypes';
-import { useLoading } from '../loading/useLoading';
 import { useRequestToast } from '../toast/useRequestToast';
 import { validateField, validateForm } from '@/resources/validations/validateField';
 import { signUpValidationSchema } from '@/resources/validations/auth/signUpValidationSchema';
 import { useNavigate } from "react-router-dom";
-import { UseAuthService } from '../api/auth/useAuthService';
 import AuthPaths from '@/resources/paths/authPaths';
 import { useUserRole } from '@/providers/auth/UserRoleProvider';
 import { Request_SignUpArgs } from '@/types/api/services/ServiceAuthTypes';
+import { useAuthService } from '../api/auth/useAuthService';
 
 export const useSignUpForm = () => {
-    const signUpLoading = useLoading();
     const { success, error } = useRequestToast();
     const navigate = useNavigate();
-    const { performRegister } = UseAuthService(signUpLoading.setLoading);
+    const { performSignUpUser, loading: signUpLoading} = useAuthService();
     const { userRole } = useUserRole();
 
     const [signUpForm, setSignUpForm] = useState<SignUpFormState>({
@@ -54,7 +52,7 @@ export const useSignUpForm = () => {
                 role: userRole
             }
 
-            const response = await performRegister(signUpCredentials);
+            const response = await performSignUpUser(signUpCredentials);
 
             if (response.success) {
                 success(response.message || "Conta cadastrado com sucesso!");

@@ -1,4 +1,4 @@
-import { DesktopTopicHeader } from "@/pages/app/desktop/_shared-page-structures/DesktopTopicHeader";
+import { DesktopTopicHeader } from "@/pages/app/desktop/_shared/DesktopTopicHeader";
 import { BaseIcon } from "@/shared-components/icon/BaseIcon";
 import styles from "./styles.module.css";
 

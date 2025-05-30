@@ -1,8 +1,8 @@
 import { useLoading } from "../loading/useLoading";
-import { UseAuthService } from "../api/auth/useAuthService";
 import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
 import { LoadingStructure } from "@/types/loading/LoadingTypes";
 import { useProviderAuthHandler } from "./useProviderAuthHandler";
+import { useAuthService } from "../api/auth/useAuthService";
 
 export interface UseUnisantaProviderLogic {
     handleUnisantaLogin: () => Promise<void>;
@@ -12,12 +12,12 @@ export interface UseUnisantaProviderLogic {
 
 export const useUnisantaProvider = (): UseUnisantaProviderLogic => {
     const unisantaSignInLoading = useLoading(false);
-    const { performSSOSignIn, performSSOSignUp } = UseAuthService(unisantaSignInLoading.setLoading);
+    const { performSsoSignIn, performSsoSignUp } = useAuthService();
     const { handleSSOAuth } = useProviderAuthHandler();
 
     const handleUnisantaLogin = () => handleSSOAuth({
         providerLogin: firebaseAuthService.loginWithMicrosoft,
-        ssoAction: performSSOSignIn,
+        ssoAction: performSsoSignIn,
         setLoading: unisantaSignInLoading.setLoading,
         successMessagePrefix: "Bem-vindo(a) ao SantaAvalia,",
         providerName: "Unisanta"
@@ -25,7 +25,7 @@ export const useUnisantaProvider = (): UseUnisantaProviderLogic => {
 
     const handleUnisantaRegister = () => handleSSOAuth({
         providerLogin: firebaseAuthService.loginWithMicrosoft,
-        ssoAction: performSSOSignUp,
+        ssoAction: performSsoSignUp,
         setLoading: unisantaSignInLoading.setLoading,
         successMessagePrefix: "Cadastro realizado com sucesso,",
         providerName: "Unisanta"

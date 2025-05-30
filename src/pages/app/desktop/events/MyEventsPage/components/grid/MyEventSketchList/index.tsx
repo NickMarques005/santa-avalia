@@ -7,7 +7,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import styles from "./styles.module.css";
-import MySketchEventCard from "../MySketchEventCard";
+import MySketchEventCard from "../../shared/MySketchEventCard";
 
 interface MySketchEventListProps {
     events: AcademicStructure[];

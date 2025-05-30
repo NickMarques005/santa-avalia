@@ -3,7 +3,7 @@ import { Navigate, RouteObject } from "react-router-dom";
 import OverviewPage from "@/pages/app/desktop/dashboard/OverviewPage";
 import PendingEventsPage from "@/pages/app/desktop/dashboard/PendingEventsPage";
 import MyEventsPage from "@/pages/app/desktop/events/MyEventsPage";
-import DesktopPageStructure from "@/pages/app/desktop/_shared-page-structures/DesktopStructure";
+import DesktopPageStructure from "@/pages/app/desktop/_shared/DesktopStructure";
 import MyEvaluationsPage from "@/pages/app/desktop/events/MyEvaluationsPage";
 import FormsPage from "@/pages/app/desktop/events/FormsPage";
 import ImportantNoticesPage from "@/pages/app/desktop/notifications/ImportantNoticesPage";

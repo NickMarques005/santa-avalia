@@ -1,7 +1,15 @@
-
-import useServerAttributes from '../../constants/server/ServerUrl';
-import { Response } from '@/types/api/ResponseTypes';
 import { Token } from '@/types/auth/SessionTypes';
+import { Response } from '@/types/api/ResponseTypes';
+import useServerAttributes from '@/constants/server/ServerUrl';
+
+export interface MakeRequestOptions<T = any> {
+    endpoint: string;
+    method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+    data?: any;
+    token?: Token;
+    queryParams?: Record<string, string | number | boolean>;
+    pathParams?: string;
+}
 
 const makeHeaders = (token?: Token): HeadersInit => {
     const headers: HeadersInit = {
@@ -15,14 +23,14 @@ const makeHeaders = (token?: Token): HeadersInit => {
     return headers;
 };
 
-export const MakeRequest = async <T>(
-    endpoint: string,
-    method: string = 'GET',
-    data?: object,
-    token?: Token,
-    queryParams?: Record<string, string | number>,
-    pathParams?: string
-): Promise<Response<T>> => {
+export const MakeRequest = async <T>({
+    endpoint,
+    method = 'GET',
+    data,
+    token,
+    queryParams,
+    pathParams,
+}: MakeRequestOptions<T>): Promise<Response<T>> => {
     const { fullApiServerUrl } = useServerAttributes();
 
     let url = pathParams
@@ -31,16 +39,11 @@ export const MakeRequest = async <T>(
 
     if (queryParams) {
         const query = new URLSearchParams();
-        for (const key in queryParams) {
-            const value = queryParams[key];
-            if (value !== undefined) {
-                query.append(key, value.toString());
-            }
-        }
+        Object.entries(queryParams).forEach(([key, value]) => {
+            if (value !== undefined) query.append(key, String(value));
+        });
         url += `?${query.toString()}`;
     }
-
-    console.log("URL: ", url);
 
     const headers = makeHeaders(token);
 
@@ -58,7 +61,7 @@ export const MakeRequest = async <T>(
         if (!res.ok) {
             return {
                 success: false,
-                error: resData?.error || `(${res.status}) Houve um erro`
+                error: resData?.error || `(${res.status}) Houve um erro.`,
             };
         }
 

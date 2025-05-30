@@ -1,10 +1,10 @@
 import { LoadingStructure } from "@/types/loading/LoadingTypes";
-import { UseAuthService } from "../api/auth/useAuthService";
 import { useLoading } from "../loading/useLoading";
 import { useAuthNavigation } from "../navigation/nav-types/useAuthNavigation";
 import { useRequestToast } from "../toast/useRequestToast";
 import { useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useAuthService } from "../api/auth/useAuthService";
 
 export interface VerifyAccountLogic {
     verifyAccountLoading: LoadingStructure;
@@ -16,7 +16,7 @@ export const useVerifyAccount = (): VerifyAccountLogic => {
     const { success, error } = useRequestToast();
     const location = useLocation();
 
-    const { performVerifyAccount } = UseAuthService(verifyAccountLoading.setLoading);
+    const { performVerifyAccount } = useAuthService();
 
     const getTokenFromUrl = () => {
         const urlParams = new URLSearchParams(location.search);
@@ -43,6 +43,9 @@ export const useVerifyAccount = (): VerifyAccountLogic => {
         } catch (err) {
             console.error("Erro na verificação de conta: ", err);
             error("Erro inesperado ao verificar conta.");
+        }
+        finally{
+            verifyAccountLoading.setLoading(false);
         }
     }
 

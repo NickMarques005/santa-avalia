@@ -1,63 +1,40 @@
 import { useCallback } from 'react';
-import { SetLoading } from '@/types/loading/LoadingTypes';
 import { Response } from '@/types/api/ResponseTypes';
-
-export interface ServiceFunction<T, Params extends any[]> {
-    (...args: Params): Promise<Response<T>>;
-}
-
-export interface RequestParams<T, Params extends any[]> {
-    serviceFunction: ServiceFunction<T, Params>;
-    setLoading: SetLoading;
-    params?: Params;
-    onAfterSuccess?: (res: Response<T>) => Promise<void> | void;
-    stopLoading?: boolean;
-}
+import { useLoading } from '../loading/useLoading';
 
 export const useRequest = () => {
-    const HandleRequest = useCallback(async <T, Params extends any[]>(
-        { serviceFunction, setLoading, params, onAfterSuccess, stopLoading = true }: RequestParams<T, Params>
+    const { loading, setLoading } = useLoading();
+
+    const handleRequest = useCallback(async <T>(
+        requestFn: () => Promise<Response<T>>
     ): Promise<Response<T>> => {
         setLoading(true);
 
         try {
-            const response = await serviceFunction(...(params ?? ([] as unknown as Params)));
+            const response = await requestFn();
 
-            if (response.success && onAfterSuccess) {
-                await onAfterSuccess(response);
-            }
-            else {
-                let errorMessage = 'Erro inesperado.';
-
-                if (response.error == 'Failed to fetch') {
-                    errorMessage = 'Não foi possível conectar ao servidor. Verifique sua internet ou tente novamente mais tarde.';
-
-                    return {
-                        success: false,
-                        error: errorMessage,
-                    };
-                }
+            if (!response.success) {
+                console.error('Request error:', response.error);
             }
 
             return response;
         } catch (error) {
-            console.error('(HandleRequest) Erro ao fazer requisição:', error);
-            let errorMessage = 'Erro inesperado.';
-
-            if (error instanceof TypeError && error.message === 'Failed to fetch') {
-                errorMessage = 'Não foi possível conectar ao servidor. Verifique sua internet ou tente novamente mais tarde.';
-            } else if (error instanceof Error) {
-                errorMessage = error.message;
-            }
+            console.error('Request failed:', error);
 
             return {
                 success: false,
-                error: errorMessage,
+                error:
+                    error instanceof Error
+                        ? error.message
+                        : 'Erro inesperado na requisição.',
             };
         } finally {
-            if (stopLoading) setLoading(false);
+            setLoading(false);
         }
     }, []);
 
-    return { HandleRequest };
+    return {
+        handleRequest,
+        loading,
+    };
 };

@@ -1,7 +1,7 @@
 import { Navigate, RouteObject } from "react-router-dom";
 
 import ProfileSettingsPage from "@/pages/app/settings/ProfileSettingsPage";
-import SettingsPageStructure from "@/pages/app/settings/_shared-page-structures/SettingsStructure/layout";
+import SettingsPageStructure from "@/pages/app/settings/_shared/SettingsStructure/layout";
 import { SettingsPaths } from "@/resources/paths/app/settingsPaths";
 
 const SettingsRoutes: RouteObject[] = [

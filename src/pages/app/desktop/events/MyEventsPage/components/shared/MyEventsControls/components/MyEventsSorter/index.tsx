@@ -1,13 +1,13 @@
 // MyEventSorter.tsx
 
-import { myEventSorterOptions } from "@/constants/sorter/desktop/MyEventSorterOptions";
+import { myEventSorterOptions } from "@/constants/options/sorter/desktop/MyEventSorterOptions";
 import SorterDropdown from "@/shared-components/sorter/SorterDropdown/index";
-import { SortControls } from "@/types/pages/desktop/MyEventsControlsTypes";
+import { SorterControls } from "@/types/pages/desktop/MyEventsControlsTypes";
 
 const MyEventsSorter = ({
     selected,
     onChange
-}: SortControls) => {
+}: SorterControls) => {
     return (
         <SorterDropdown
             options={myEventSorterOptions}

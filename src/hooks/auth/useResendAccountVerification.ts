@@ -1,17 +1,17 @@
 import { ChangeEvent, useEffect, useState } from "react"
-import { UseAuthService } from "../api/auth/useAuthService";
 import { useLoading } from "../loading/useLoading";
 import { useRequestToast } from "../toast/useRequestToast";
 import { validateField, validateForm } from "@/resources/validations/validateField";
 import { resendAccountVerificationValidationSchema } from "@/resources/validations/auth/resendAccountVerificationValidationSchema";
 import { ResendAccountVerificationFormState } from "@/types/auth/AuthFormTypes";
+import { useAuthService } from "../api/auth/useAuthService";
 
 
 export const useResendAccountVerification = () => {
     const { success, error } = useRequestToast();
 
     const resendAccountVerificationLoading = useLoading();
-    const { performResendAccountVerification } = UseAuthService(resendAccountVerificationLoading.setLoading);
+    const { performResendAccountVerification } = useAuthService();
 
     const [resendAccountVerificationForm, setResendAccountVerificationForm] = useState<ResendAccountVerificationFormState>({
         resendEmail: ""
@@ -41,12 +41,12 @@ export const useResendAccountVerification = () => {
     };
 
     const resendAccountVerificationInputFieldValidation = (field: keyof ResendAccountVerificationFormState) => {
-            const error = validateField(resendAccountVerificationValidationSchema, field, resendAccountVerificationForm);
-            setResendAccountVerificationFormErrors((prev) => ({
-                ...prev,
-                [field]: error,
-            }));
-        };
+        const error = validateField(resendAccountVerificationValidationSchema, field, resendAccountVerificationForm);
+        setResendAccountVerificationFormErrors((prev) => ({
+            ...prev,
+            [field]: error,
+        }));
+    };
 
     /** Contador */
 
@@ -74,25 +74,33 @@ export const useResendAccountVerification = () => {
     /** Request de Reenvio de verificação*/
 
     const handleResendVerification = async () => {
-        if (isWaiting) return; // impede novo envio
+        try {
+            if (isWaiting) return; // impede novo envio
 
-        const response = await performResendAccountVerification(resendAccountVerificationForm.resendEmail);
-        console.log(response);
-        if (response.success) {
-            success(response.message || "Email de verificação de conta reenviado com sucesso!");
-            setIsWaiting(true);
-            if (response.data?.secondsLeft) {
-                setSecondsLeft(response.data?.secondsLeft);
-            }
-            setSecondsLeft(60); // sucesso, contador padrão de 60s
-        } else {
-            error(response.error || "Você precisa esperar para poder reenviar a verificação novamente.");
-            // Se falhou mas veio secondsLeft no erro, começamos a contagem
-            
-            if (response.data?.secondsLeft) {
+            resendAccountVerificationLoading.setLoading(true);
+
+            const response = await performResendAccountVerification(resendAccountVerificationForm.resendEmail);
+            console.log(response);
+            if (response.success) {
+                success(response.message || "Email de verificação de conta reenviado com sucesso!");
                 setIsWaiting(true);
-                setSecondsLeft(response.data.secondsLeft);
+                if (response.data?.secondsLeft) {
+                    setSecondsLeft(response.data?.secondsLeft);
+                }
+                setSecondsLeft(60); // sucesso, contador padrão de 60s
+            } else {
+                error(response.error || "Você precisa esperar para poder reenviar a verificação novamente.");
+                // Se falhou mas veio secondsLeft no erro, começamos a contagem
+
+                if (response.data?.secondsLeft) {
+                    setIsWaiting(true);
+                    setSecondsLeft(response.data.secondsLeft);
+                }
             }
+        }
+        catch (err) {
+            console.error("Houve um erro ao reenviar verificação: ", err);
+            error("Houve um erro inesperado durante o reenvio de verificação. Tente novamente.");
         }
     };
 

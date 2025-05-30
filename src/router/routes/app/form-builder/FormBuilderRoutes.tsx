@@ -1,7 +1,7 @@
 import { RouteObject } from "react-router-dom";
 import FormResultsPage from "@/pages/app/form-builder/FormResultPage";
 import BuildFormPage from "@/pages/app/form-builder/BuildFormPage";
-import FormBuilderStructure from "@/pages/app/form-builder/_shared-page-structures/FormBuilderStructure";
+import FormBuilderStructure from "@/pages/app/form-builder/_shared/FormBuilderStructure";
 import { FormBuilderPaths } from "@/resources/paths/app/formBuilderPaths";
 import NotFoundErrorPage from "@/pages/error/NotFoundPage";
 

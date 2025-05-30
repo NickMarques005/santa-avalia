@@ -1,4 +1,4 @@
-import { pendingEventFilterOptions } from "@/constants/filter/desktop/PendingEventFilterOptions";
+import { pendingEventFilterOptions } from "@/constants/options/filter/desktop/PendingEventFilterOptions";
 import FilterGroup from "@/shared-components/filter/PillFilterGroup";
 import { FilterOption } from "@/types/components/FilterTypes";
 import { useState } from "react";

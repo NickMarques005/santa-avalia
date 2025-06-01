@@ -1,21 +1,21 @@
 import { CompleteDesktopPaths } from "@/resources/paths/app/desktopPaths";
-import { useProgressNavigationWrapper } from "../wrapper/useProgressNavigationWrapper";
+import { useNavigationHelpers } from "../helper/useNavigationHelpers";
 
 export const useDesktopNavigation = () => {
-    const { navigateWithProgress } = useProgressNavigationWrapper();
+    const { navigateWithProgress, hardNavigateTo } = useNavigationHelpers();
 
     return {
         navigateToDesktopRoot: (params = {}) =>
             navigateWithProgress({ path: CompleteDesktopPaths.ROOT, ...params }),
 
-        hardNavigateToDesktopRoot: (params = {}) =>
-            navigateWithProgress({ path: CompleteDesktopPaths.ROOT, options: { reload: true }, ...params }),
+        hardNavigateToDesktopRoot: () =>
+            hardNavigateTo(CompleteDesktopPaths.ROOT),
 
         navigateToDashboardOverview: (params = {}) =>
             navigateWithProgress({ path: CompleteDesktopPaths.DASHBOARD_OVERVIEW, ...params }),
 
-        hardNavigateToDashboardOverview: (params = {}) =>
-            navigateWithProgress({ path: CompleteDesktopPaths.DASHBOARD_OVERVIEW, options: { reload: true }, ...params }),
+        hardNavigateToDashboardOverview: () =>
+            hardNavigateTo(CompleteDesktopPaths.DASHBOARD_OVERVIEW),
 
         navigateToDashboardPendingEvents: (params = {}) =>
             navigateWithProgress({ path: CompleteDesktopPaths.DASHBOARD_PENDING_EVENTS, ...params }),
@@ -23,8 +23,8 @@ export const useDesktopNavigation = () => {
         navigateToEventsMyEvents: (params = {}) =>
             navigateWithProgress({ path: CompleteDesktopPaths.EVENTS_MY_EVENTS, ...params }),
 
-        hardNavigateToEventsMyEvents: (params = {}) =>
-            navigateWithProgress({ path: CompleteDesktopPaths.EVENTS_MY_EVENTS, options: { reload: true }, ...params }),
+        hardNavigateToEventsMyEvents: () =>
+            hardNavigateTo(CompleteDesktopPaths.EVENTS_MY_EVENTS),
 
         navigateToEventsMyEvaluations: (params = {}) =>
             navigateWithProgress({ path: CompleteDesktopPaths.EVENTS_MY_EVALUATIONS, ...params }),

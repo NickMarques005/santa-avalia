@@ -7,6 +7,7 @@ import "./globals.css";
  * Componentes específicos
  */
 import "./components/swiper.css"        // Swiper
+import "./components/calendar.css"      // Calendar
 
 /**
  * Seções do App

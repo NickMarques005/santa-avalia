@@ -1,8 +1,8 @@
 import AuthPaths from "@/resources/paths/authPaths";
-import { useProgressNavigationWrapper } from "../wrapper/useProgressNavigationWrapper";
+import { useNavigationHelpers } from "../helper/useNavigationHelpers";
 
 export const useAuthNavigation = () => {
-    const { navigateWithProgress } = useProgressNavigationWrapper();
+    const { navigateWithProgress } = useNavigationHelpers();
 
     return {
         navigateToSignIn: (params: { options?: any; task?: Promise<any>; onSuccess?: () => void } = {}) =>

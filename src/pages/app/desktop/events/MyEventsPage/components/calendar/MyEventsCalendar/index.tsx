@@ -7,9 +7,8 @@ import { useEffect, useRef, useState } from 'react';
 
 import { AcademicStructure } from "@/types/features/event/EventTypes";
 import styles from './styles.module.css';
-import "./calendar.css";
 import CalendarEventPreview from './components/CalendarEventPreview';
-import MySketchEventList from '../MyEventSketchList';
+import MySketchEventList from '../../grid/MyEventSketchList';
 
 interface MyEventsCalendarProps {
     events: AcademicStructure[];
@@ -33,7 +32,7 @@ const MyEventsCalendar = ({ events }: MyEventsCalendarProps) => {
     const sketchEvents = events.filter(event => !event.isPublished);
 
     const calendarEvents = publishedEvents.map(event => ({
-        id: event.id,
+        id: event._id,
         title: event.name,
         start: event.startDate,
         extendedProps: {

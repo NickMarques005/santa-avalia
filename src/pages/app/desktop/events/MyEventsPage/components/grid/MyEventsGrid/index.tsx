@@ -1,4 +1,5 @@
-import MyEventCard from "../MyEventCard";
+
+import MyEventCard from "../../shared/MyEventCard";
 import styles from "./styles.module.css";
 import { AcademicStructure } from "@/types/features/event/EventTypes";
 
@@ -11,7 +12,7 @@ const MyEventsGrid = ({ events }: Props) => {
         <div className={styles.gridContainer}>
             <div className={styles.grid}>
                 {events.map((event) => (
-                    <MyEventCard key={event.id} event={event} />
+                    <MyEventCard key={event._id} event={event} />
                 ))}
             </div>
         </div>

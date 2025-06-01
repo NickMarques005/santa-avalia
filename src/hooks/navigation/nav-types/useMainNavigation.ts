@@ -1,8 +1,8 @@
 import MainPaths from "@/resources/paths/mainPaths";
-import { useProgressNavigationWrapper } from "../wrapper/useProgressNavigationWrapper";
+import { useNavigationHelpers } from "../helper/useNavigationHelpers";
 
 export const useMainNavigation = () => {
-    const { navigateWithProgress } = useProgressNavigationWrapper();
+    const { navigateWithProgress } = useNavigationHelpers();
 
     return {
         navigateToMainRoot: (params = {}) =>

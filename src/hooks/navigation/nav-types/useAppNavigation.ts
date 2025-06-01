@@ -1,8 +1,8 @@
 import AppPaths from "@/resources/paths/appPaths";
-import { useProgressNavigationWrapper } from "../wrapper/useProgressNavigationWrapper";
+import { useNavigationHelpers } from "../helper/useNavigationHelpers";
 
 export const useAppNavigation = () => {
-    const { navigateWithProgress } = useProgressNavigationWrapper();
+    const { navigateWithProgress } = useNavigationHelpers();
 
     return {
         navigateToAppRoot: (params: { options?: any; task?: Promise<any>; onSuccess?: () => void } = {}) =>

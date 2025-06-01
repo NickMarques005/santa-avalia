@@ -7,7 +7,7 @@ export interface Project {
     groupMembers: ProjectGroupMember[];
     form?: Form;
     eventId: string;
-    disciplineId?: string;
+    disciplineIds?: string[];
     grade: string;
     createdAt?: string;
     updatedAt?: string;

@@ -10,7 +10,7 @@ import { MakeRequest } from '../MakeRequest';
 export const AuthenticationService = {
     checkUserAccount: (args: Request_CheckUserAccountArgs): Promise<Response<any>> => {
         return MakeRequest({
-            endpoint: 'auth/check-user-account',
+            endpoint: 'auth/check-account',
             method: 'POST',
             data: { credentials: args },
         });
@@ -18,7 +18,7 @@ export const AuthenticationService = {
 
     signUpUser: (args: Request_SignUpArgs): Promise<Response<any>> => {
         return MakeRequest({
-            endpoint: 'auth/sign-up-user',
+            endpoint: 'auth/sign-up',
             method: 'POST',
             data: { credentials: args },
         });
@@ -26,7 +26,7 @@ export const AuthenticationService = {
 
     createUserSession: (args: Request_CreateSessionArgs): Promise<Response<any>> => {
         return MakeRequest({
-            endpoint: 'auth/create-user-session',
+            endpoint: 'auth/session',
             method: 'POST',
             data: args,
         });
@@ -34,14 +34,14 @@ export const AuthenticationService = {
 
     signOutUser: (): Promise<Response<any>> => {
         return MakeRequest({
-            endpoint: 'auth/sign-out-user',
+            endpoint: 'auth/sign-out',
             method: 'POST',
         });
     },
 
     ssoSignUpUser: (args: Request_SSOArgs): Promise<Response<any>> => {
         return MakeRequest({
-            endpoint: 'auth/single-sign-on/sign-up',
+            endpoint: 'auth/sso/sign-up',
             method: 'POST',
             data: args,
         });
@@ -49,7 +49,7 @@ export const AuthenticationService = {
 
     ssoSignInUser: (args: Request_SSOArgs): Promise<Response<any>> => {
         return MakeRequest({
-            endpoint: 'auth/single-sign-on/login',
+            endpoint: 'auth/sso/sign-in',
             method: 'POST',
             data: args,
         });
@@ -57,7 +57,7 @@ export const AuthenticationService = {
 
     verifyAccountUser: (token: string): Promise<Response<any>> => {
         return MakeRequest({
-            endpoint: 'auth/verify-user-account',
+            endpoint: 'auth/verify-account',
             method: 'GET',
             queryParams: { token },
         });
@@ -65,7 +65,7 @@ export const AuthenticationService = {
 
     resendUserAccountVerification: (email: string): Promise<Response<any>> => {
         return MakeRequest({
-            endpoint: 'auth/resend-user-account-verification',
+            endpoint: 'auth/resend-verification',
             method: 'POST',
             data: { email },
         });

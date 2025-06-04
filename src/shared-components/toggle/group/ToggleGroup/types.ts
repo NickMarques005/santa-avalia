@@ -1,0 +1,12 @@
+export interface ToggleOption {
+    value: string | number | boolean;
+    label?: string;
+    icon?: React.ReactNode;
+    ariaLabel?: string;
+}
+
+export interface ToggleGroupProps<T> {
+    options: ToggleOption[];
+    value: T;
+    onChange: (value: ToggleOption["value"]) => void;
+}

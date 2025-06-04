@@ -1,6 +1,6 @@
 import { PuffLoader } from "react-spinners";
 import "./styles.css";
-import LogoApp from "@/shared-components/logo/LogoApp/index";
+import LogoApp from "@/shared-components/logo/BaseLogoApp/index";
 import DefaultButton from "@/shared-components/toggle/button/DefaultButton/index";
 import { useResendAccountVerification } from "@/hooks/auth/useResendAccountVerification";
 import FormInputField from "@/shared-components/input/FormInputField";

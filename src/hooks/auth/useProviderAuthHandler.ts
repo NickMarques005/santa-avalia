@@ -4,9 +4,9 @@ import { useRequestToast } from "../toast/useRequestToast";
 import { useDesktopNavigation } from "../navigation/nav-types/useDesktopNavigation";
 import { useUserRole } from "@/providers/auth/UserRoleProvider";
 import { useUser } from "@/providers/user/UserProvider";
-import { Response } from "@/types/api/ResponseTypes";
-import { Request_SSOArgs } from "@/types/api/services/ServiceAuthTypes";
-import { SSOCredentials } from "@/types/auth/ProviderTypes";
+import { Response } from "@/types/api/response";
+import { Request_SSOArgs } from "@/types/api/services/serviceAuth";
+import { SSOCredentials } from "@/types/auth/authProvider";
 
 export interface DefaultSSOAuth {
     providerLogin: () => Promise<{idToken: string; credentials: SSOCredentials;}>

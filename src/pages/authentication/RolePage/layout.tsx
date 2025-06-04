@@ -1,7 +1,7 @@
 
 import AuthenticationHeader from "@/shared-components/header/AuthenticationHeader";
 import RoleCard from "./components/structure/RoleCard";
-import GenericMessage from "@/shared-components/message/GenericMessage";
+import GenericMessage from "@/shared-components/message/BaseMessage";
 import "@styles/sections/auth-section.css";
 import "./styles.css";
 import { useUserRoleHandler } from "@/hooks/auth/useUserRoleHandler";

@@ -1,7 +1,7 @@
 
 import { userRoleOptions } from "@/resources/options/UserRoleOptions";
 import CircularOptionButton from "@/shared-components/option/CircularOptionButton";
-import { UserRole } from "@/types/auth/UserRoleTypes";
+import { UserRole } from "@/types/auth/userRole";
 import "./styles.css";
 
 interface UserRoleSelectorProps {

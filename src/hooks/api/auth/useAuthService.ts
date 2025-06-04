@@ -5,7 +5,7 @@ import {
     Request_CreateSessionArgs,
     Request_SignUpArgs,
     Request_SSOArgs,
-} from '@/types/api/services/ServiceAuthTypes';
+} from '@/types/api/services/serviceAuth';
 import { useRequest } from '../UseRequest';
 
 export const useAuthService = () => {

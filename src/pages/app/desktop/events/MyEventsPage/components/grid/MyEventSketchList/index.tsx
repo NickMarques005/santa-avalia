@@ -1,4 +1,4 @@
-import { AcademicStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/event";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
 

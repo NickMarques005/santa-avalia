@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { ProtectedUserRoute } from '../protected/ProtectedUserRoute';
-import { UserRole } from '@/types/auth/UserRoleTypes';
+import { UserRole } from '@/types/auth/userRole';
 
 interface ProtectedRouteWrapperProps {
     children: ReactNode;

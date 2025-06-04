@@ -1,4 +1,4 @@
-import { CheckListTask } from "@/types/features/checklist/ChecklistTypes";
+import { CheckListTask } from "@/types/features/checklist/checklist";
 
 export const mockChecklistTasks: CheckListTask[] = [
   { _id: "t1", label: "Avaliar Projeto A", completed: true },

@@ -3,7 +3,7 @@ import styles from "./important-notices.module.css";
 import ImportantNoticeFilters from "./components/ImportantNoticeFilters";
 import ImportantNoticesHeader from "./components/ImportantNoticesHeader";
 import NoNoticesFound from "./components/NoNoticesFound";
-import { NotificationStructure } from "@/types/features/notification/NotificationTypes";
+import { NotificationStructure } from "@/types/features/notification/notification";
 import NotificationCard from "./components/NotificationCard/index";
 import DateIndicator from "@/shared-components/date/DateIndicator/index";
 import { getDateLabel } from "@/utils/date/formatDate";

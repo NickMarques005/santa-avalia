@@ -4,7 +4,7 @@ import {
     signOut, UserCredential
 } from "firebase/auth";
 import { FIREBASE_AUTH } from "../FirebaseConfig";
-import { SSOCredentials } from "@/types/auth/ProviderTypes";
+import { SSOCredentials } from "@/types/auth/authProvider";
 
 export const firebaseAuthService = {
     /**

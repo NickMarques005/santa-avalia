@@ -1,5 +1,5 @@
 import { useMainNavigation } from "@/hooks/navigation/nav-types/useMainNavigation";
-import { NavigationLinkStructure } from "@/types/components/LinkTypes";
+import { NavigationLinkStructure } from "@/types/components/link";
 
 export const useMainPageLinks = () => {
     const { 

@@ -1,5 +1,5 @@
 import { useAuthNavigation } from "@/hooks/navigation/nav-types/useAuthNavigation";
-import { NavigationLinkStructure } from "../../types/components/LinkTypes";
+import { NavigationLinkStructure } from "../../types/components/link";
 
 export const useAuthPageLinks = () => {
 

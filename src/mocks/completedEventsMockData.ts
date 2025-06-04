@@ -1,4 +1,4 @@
-import { AcademicStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/event";
 
 export const mockCompletedEvents: AcademicStructure[] = [
     {

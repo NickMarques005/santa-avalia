@@ -1,10 +1,10 @@
-import { Response } from '@/types/api/ResponseTypes';
+import { Response } from '@/types/api/response';
 import {
     Request_CheckUserAccountArgs,
     Request_CreateSessionArgs,
     Request_SignUpArgs,
     Request_SSOArgs,
-} from '@/types/api/services/ServiceAuthTypes';
+} from '@/types/api/services/serviceAuth';
 import { MakeRequest } from '../MakeRequest';
 
 export const AuthenticationService = {

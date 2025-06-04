@@ -1,5 +1,5 @@
 import { ImportantNoticeFilterValue } from "@/pages/app/desktop/notifications/ImportantNoticesPage/layout";
-import { FilterOption } from "@/types/components/FilterTypes";
+import { FilterOption } from "@/types/components/filter";
 
 export const importantNoticeFilterOptions: FilterOption<ImportantNoticeFilterValue>[] = [
     { label: "Todos", value: "all" },

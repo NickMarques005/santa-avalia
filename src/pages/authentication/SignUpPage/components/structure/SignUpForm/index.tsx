@@ -1,8 +1,8 @@
 
 
-import { UserRole } from "@/types/auth/UserRoleTypes";
+import { UserRole } from "@/types/auth/userRole";
 import "./styles.css";
-import { ShowPasswordSignUpState, SignUpFormState } from "@/types/auth/AuthFormTypes";
+import { ShowPasswordSignUpState, SignUpFormState } from "@/types/auth/authForm";
 import ExplanationBlock from "@/shared-components/explanation/ExplanationBlock";
 import AuthButton from "@/shared-components/toggle/button/AuthButton";
 import SingleSignOnContainer from "@/pages/authentication/auth-shared-components/SingleSignOnContainer";

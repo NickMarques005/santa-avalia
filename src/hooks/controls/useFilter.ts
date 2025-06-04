@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FilterOption } from "@/types/components/FilterTypes";
+import { FilterOption } from "@/types/components/filter";
 
 export const useFilter = (initialValue: FilterOption["value"] = "all") => {
     const [selected, setSelected] = useState<FilterOption["value"]>(initialValue);

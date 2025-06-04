@@ -1,4 +1,4 @@
-import { ToggleOption } from "@/types/components/ToggleTypes";
+import { ToggleOption } from "@/types/components/toggle";
 import styles from "./styles.module.css";
 
 interface ToggleGroupProps<T> {

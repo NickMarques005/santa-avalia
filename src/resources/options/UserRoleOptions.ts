@@ -1,4 +1,4 @@
-import { UserRole } from "@/types/auth/UserRoleTypes";
+import { UserRole } from "@/types/auth/userRole";
 
 export interface RoleOption {
     role: UserRole;

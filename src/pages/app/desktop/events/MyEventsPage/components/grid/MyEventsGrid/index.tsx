@@ -1,7 +1,7 @@
 
 import MyEventCard from "../../shared/MyEventCard";
 import styles from "./styles.module.css";
-import { AcademicStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/event";
 
 interface Props {
     events: AcademicStructure[];

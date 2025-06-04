@@ -1,4 +1,4 @@
-import LogoApp from "@/shared-components/logo/LogoApp";
+import LogoApp from "@/shared-components/logo/BaseLogoApp";
 
 import NavigationLinks from "@shared-components/navigation/NavigationLinks";
 import { useUser } from "@/providers/user/UserProvider";

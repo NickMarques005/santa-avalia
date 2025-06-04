@@ -1,4 +1,4 @@
-import { FilterOption } from "@/types/components/FilterTypes";
+import { FilterOption } from "@/types/components/filter";
 
 export const myEventFilterOptions: FilterOption[] = [
     { label: "Todos", value: "all" },

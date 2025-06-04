@@ -1,4 +1,4 @@
-import { SorterOption } from "@/types/components/SorterTypes";
+import { SorterOption } from "@/types/components/sorter";
 
 export const myEventSorterOptions: SorterOption[] = [
     { label: "Mais recentes", value: "recent" },

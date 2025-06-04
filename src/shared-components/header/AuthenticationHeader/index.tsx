@@ -1,7 +1,7 @@
 
 import { useMainNavigation } from "@/hooks/navigation/nav-types/useMainNavigation";
-import { BaseIconProps } from "../../../types/components/IconTypes";
-import LogoApp from "../../logo/LogoApp";
+import { BaseIconProps } from "../../../types/components/icon";
+import LogoApp from "../../logo/BaseLogoApp";
 import GenericButton from "../../toggle/button/GenericButton";
 import "./styles.css";
 

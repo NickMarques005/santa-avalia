@@ -1,5 +1,5 @@
 import images from '@/utils/ui/images/images';
-import { UserRole } from '@/types/auth/UserRoleTypes';
+import { UserRole } from '@/types/auth/userRole';
 import { IconBubble } from '@/shared-components/bubble/IconBubble';
 import SignInForm from '../SignInForm';
 import './styles.css';

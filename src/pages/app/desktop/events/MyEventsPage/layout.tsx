@@ -1,6 +1,6 @@
 import styles from "./my-events.module.css";
 import MyEventsHeader from "./components/shared/MyEventsHeader";
-import DefaultDivider from "@/shared-components/divider/DefaultDivider";
+import DefaultDivider from "@/shared-components/divider/BaseDivider";
 import MyEventsControls from "./components/shared/MyEventsControls";
 import { useSorter } from "@/hooks/controls/useSorter";
 import { useFilter } from "@/hooks/controls/useFilter";

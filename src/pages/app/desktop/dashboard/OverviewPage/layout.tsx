@@ -1,6 +1,5 @@
 import React from "react";
 import styles from "./overview.module.css";
-import CurrentEventSection from "./components/_shared/CurrentEventSection";
 import WelcomeUserSection from "./components/_shared/WelcomeUserSection";
 import OverviewInfoCardSection from "./components/_shared/OverviewInfoCardSection";
 import { FaCalendarPlus, FaClipboardList } from "react-icons/fa6";
@@ -13,6 +12,7 @@ import ChecklistSection from "./components/_shared/ChecklistSection";
 import { mockChecklistTasks } from "@/mocks/checklistMockData";
 import ActivityFeedSection from "./components/_shared/ActivityFeedSection";
 import { mockActivityFeed } from "@/mocks/activityFeedMockData";
+import { CurrentEventSection } from "./components/_shared/CurrentEventSection";
 
 const OverviewLayout: React.FC = () => {
     const { user } = useUser();

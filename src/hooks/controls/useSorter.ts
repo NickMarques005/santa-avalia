@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SorterOption } from "@/types/components/SorterTypes";
+import { SorterOption } from "@/types/components/sorter";
 
 export const useSorter = (initialValue: SorterOption["value"] = "recent") => {
     const [selected, setSelected] = useState<SorterOption["value"]>(initialValue);

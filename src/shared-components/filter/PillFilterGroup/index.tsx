@@ -1,4 +1,4 @@
-import { FilterOption } from "@/types/components/FilterTypes";
+import { FilterOption } from "@/types/components/filter";
 import styles from "./styles.module.css";
 
 interface PillFilterGroupProps<T = string> {

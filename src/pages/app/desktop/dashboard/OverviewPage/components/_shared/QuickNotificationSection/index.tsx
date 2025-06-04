@@ -2,7 +2,7 @@
 import { BaseIcon } from "@/shared-components/icon/BaseIcon";
 import { formatHourFromISOString, formatRelativeTimeFromNow } from "@/utils/date/formatDate";
 import styles from "./quickNotificationSection.module.css";
-import { NotificationStructure } from "@/types/features/notification/NotificationTypes";
+import { NotificationStructure } from "@/types/features/notification/notification";
 
 interface QuickNotificationSectionProps {
     notifications: NotificationStructure[];

@@ -1,5 +1,5 @@
 import ExplanationBlock from "@/shared-components/explanation/ExplanationBlock/index";
-import LogoApp from "@/shared-components/logo/LogoApp/index";
+import LogoApp from "@/shared-components/logo/BaseLogoApp/index";
 import DefaultButton from "@/shared-components/toggle/button/DefaultButton/index";
 import "./styles.css";
 import { useAuthNavigation } from "@/hooks/navigation/nav-types/useAuthNavigation";

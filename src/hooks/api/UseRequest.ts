@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Response } from '@/types/api/ResponseTypes';
+import { Response } from '@/types/api/response';
 import { useLoading } from '../loading/useLoading';
 
 export const useRequest = () => {

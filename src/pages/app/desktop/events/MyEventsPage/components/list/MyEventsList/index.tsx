@@ -1,5 +1,5 @@
 import styles from "./styles.module.css";
-import { AcademicStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/event";
 import MyEventListCard from "./components/MyEventCardList/index";
 
 interface MyEventsListProps {

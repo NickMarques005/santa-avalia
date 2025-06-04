@@ -5,7 +5,7 @@ import { EventContentArg, DatesSetArg } from '@fullcalendar/core';
 import ptBrLocale from '@fullcalendar/core/locales/pt-br';
 import { useEffect, useRef, useState } from 'react';
 
-import { AcademicStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/event";
 import styles from './styles.module.css';
 import CalendarEventPreview from './components/CalendarEventPreview';
 import MySketchEventList from '../../grid/MyEventSketchList';

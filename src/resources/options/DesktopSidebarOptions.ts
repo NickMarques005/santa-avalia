@@ -1,4 +1,4 @@
-import { SidebarSettingsStructure, SidebarStructure } from "@/types/components/SIdeBarTypes";
+import { SidebarSettingsStructure, SidebarStructure } from "@/types/components/sidebar";
 import { CompleteDesktopPaths } from "../paths/app/desktopPaths";
 import { SettingsPaths } from "../paths/app/settingsPaths";
 

@@ -1,4 +1,4 @@
-import { UserRole } from "@/types/auth/UserRoleTypes";
+import { UserRole } from "@/types/auth/userRole";
 import "./styles.css";
 import AuthLink from "@/shared-components/toggle/link/AuthLink";
 

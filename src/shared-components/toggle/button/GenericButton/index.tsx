@@ -1,4 +1,4 @@
-import { BaseIconProps } from "@/types/components/IconTypes";
+import { BaseIconProps } from "@/types/components/icon";
 import { BaseIcon } from "../../../icon/BaseIcon";
 import "./styles.css";
 

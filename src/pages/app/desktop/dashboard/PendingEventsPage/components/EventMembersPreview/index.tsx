@@ -1,5 +1,5 @@
 import { AvatarGroup } from "@/shared-components/avatar/AvatarGroup";
-import { UserData } from "@/types/user/UserTypes";
+import { UserData } from "@/types/user/user";
 import { getRoleAvatarColor } from "@/utils/ui/colors/getRoleAvatarColor";
 
 interface EventMembersPreviewProps {

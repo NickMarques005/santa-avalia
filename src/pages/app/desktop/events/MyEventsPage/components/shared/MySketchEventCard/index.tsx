@@ -1,6 +1,6 @@
-import { AcademicStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/event";
 import { BaseIcon } from "@/shared-components/icon/BaseIcon";
-import DefaultDivider from "@/shared-components/divider/DefaultDivider";
+import DefaultDivider from "@/shared-components/divider/BaseDivider";
 import styles from "./styles.module.css";
 
 interface MySketchEventCardProps {

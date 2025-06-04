@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ToggleOption } from "@/types/components/ToggleTypes";
+import { ToggleOption } from "@/types/components/toggle";
 
 export const useViewToggle = (initialValue: ToggleOption["value"] = "grid") => {
     const [selected, setSelected] = useState<ToggleOption["value"]>(initialValue);

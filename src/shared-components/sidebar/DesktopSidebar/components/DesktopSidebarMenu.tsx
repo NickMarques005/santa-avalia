@@ -1,8 +1,8 @@
 import { Menu, MenuItem } from "react-pro-sidebar";
 import { Location } from "react-router-dom";
 import { BaseIcon } from "@/shared-components/icon/BaseIcon";
-import { SidebarStructure } from "@/types/components/SIdeBarTypes";
-import { UserRole } from "@/types/auth/UserRoleTypes";
+import { SidebarStructure } from "@/types/components/sidebar";
+import { UserRole } from "@/types/auth/userRole";
 import { useNavigationHelpers } from "@/hooks/navigation/helper/useNavigationHelpers";
 
 interface DesktopSidebarMenuProps {

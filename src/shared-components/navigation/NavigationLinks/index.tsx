@@ -1,6 +1,6 @@
 import React from "react";
 import "./styles.css";
-import { NavigationLinkStructure } from "@/types/components/LinkTypes";
+import { NavigationLinkStructure } from "@/types/components/link";
 import ToggleLink from "@/shared-components/toggle/link/GenericLink";
 
 interface NavigationLinksProps {

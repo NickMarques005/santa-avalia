@@ -1,7 +1,7 @@
 import React from "react";
 import { BaseIcon } from "@/shared-components/icon/BaseIcon";
 import styles from "./checklistSection.module.css";
-import { CheckListTask } from "@/types/features/checklist/ChecklistTypes";
+import { CheckListTask } from "@/types/features/checklist/checklist";
 
 interface ChecklistSectionProps {
     tasks: CheckListTask[];

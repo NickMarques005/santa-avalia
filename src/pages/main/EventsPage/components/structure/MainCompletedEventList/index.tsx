@@ -6,7 +6,7 @@ import "swiper/css/pagination";
 import "swiper/css/scrollbar";
 
 import styles from './mainCompletedEventList.module.css';
-import { AcademicStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/event";
 import MainCompletedEventCard from "../MainCompletedEventCard";
 
 interface MainCompletedEventListProps {

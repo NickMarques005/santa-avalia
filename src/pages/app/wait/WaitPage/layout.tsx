@@ -1,4 +1,4 @@
-import LogoApp from "@/shared-components/logo/LogoApp";
+import LogoApp from "@/shared-components/logo/BaseLogoApp";
 import "./styles.css";
 import { MoonLoader } from "react-spinners";
 

@@ -1,6 +1,6 @@
 // MyEventsControls.tsx
 
-import { MyEventsControlsProps } from "@/types/pages/desktop/MyEventsControlsTypes";
+import { MyEventsControlsProps } from "@/types/pages/desktop/myEventControls";
 import MyEventsFilters from "./components/MyEventFilters/index";
 import MyEventsSorter from "./components/MyEventsSorter/index";
 import MyEventsViewToggle from "./components/MyEventsViewToggle/index";

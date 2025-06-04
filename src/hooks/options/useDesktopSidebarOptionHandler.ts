@@ -1,4 +1,4 @@
-import { DesktopSidebarMenuKey } from "@/types/components/SIdeBarTypes";
+import { DesktopSidebarMenuKey } from "@/types/components/sidebar";
 
 interface UseDesktopSidebarOptionHandlerParams {
     logout: () => void;

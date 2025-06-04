@@ -1,12 +1,12 @@
 import { useState, ChangeEvent } from "react";
-import { ShowPasswordSignInState, SignInFormState } from "@/types/auth/AuthFormTypes";
+import { ShowPasswordSignInState, SignInFormState } from "@/types/auth/authForm";
 import { useLoading } from "../loading/useLoading";
 import { useRequestToast } from "../toast/useRequestToast";
 import { validateField, validateForm } from "@/resources/validations/validateField";
 import { signInValidationSchema } from "@/resources/validations/auth/signInValidationSchema";
-import { LoadingStructure } from "@/types/loading/LoadingTypes";
+import { LoadingStructure } from "@/types/loading/loading";
 import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
-import { Request_CheckUserAccountArgs } from "@/types/api/services/ServiceAuthTypes";
+import { Request_CheckUserAccountArgs } from "@/types/api/services/serviceAuth";
 import { useUser } from "@/providers/user/UserProvider";
 import { useDesktopNavigation } from "../navigation/nav-types/useDesktopNavigation";
 import { useUserRole } from "@/providers/auth/UserRoleProvider";

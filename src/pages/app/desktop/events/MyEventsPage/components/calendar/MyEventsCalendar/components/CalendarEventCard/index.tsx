@@ -1,9 +1,9 @@
 import { BaseIcon } from "@/shared-components/icon/BaseIcon";
 import styles from "./styles.module.css";
-import DefaultDivider from "@/shared-components/divider/DefaultDivider/index";
+import DefaultDivider from "@/shared-components/divider/BaseDivider/index";
 import { formatHourFromISOString } from "@/utils/date/formatDate";
 import { AvatarGroup } from "@/shared-components/avatar/AvatarGroup/index";
-import { AcademicStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/event";
 
 interface CalendarEventCardProps {
     event: AcademicStructure;

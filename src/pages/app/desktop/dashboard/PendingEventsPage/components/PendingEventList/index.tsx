@@ -1,6 +1,6 @@
 import styles from "./styles.module.css";
 import PendingEventCard from "../PendingEventCard";
-import { AcademicStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/event";
 
 const mockPendingEvents: AcademicStructure[] = [
     {

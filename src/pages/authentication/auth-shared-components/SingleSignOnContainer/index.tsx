@@ -1,6 +1,6 @@
 
 import SSOButton from "@/shared-components/toggle/button/SSOButton";
-import { UserRole } from "@/types/auth/UserRoleTypes";
+import { UserRole } from "@/types/auth/userRole";
 import "./styles.css";
 
 interface SingleSignOnContainerProps {

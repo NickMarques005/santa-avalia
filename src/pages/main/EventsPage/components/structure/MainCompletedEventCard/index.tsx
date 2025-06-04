@@ -1,4 +1,4 @@
-import { AcademicStructure } from '@/types/features/event/EventTypes';
+import { AcademicStructure } from '@/types/features/event/event';
 import styles from './mainCompletedEventCard.module.css';
 import {
     formatHourFromISOString,
@@ -7,7 +7,7 @@ import {
     formatYear,
     formatDateRange
 } from '@/utils/date/formatDate';
-import DefaultDivider from '@/shared-components/divider/DefaultDivider';
+import DefaultDivider from '@/shared-components/divider/BaseDivider';
 import { BaseIcon } from '@/shared-components/icon/BaseIcon';
 
 

@@ -1,4 +1,4 @@
-import { Form, FormQuestion, FormSection } from "@/types/features/form/FormTypes";
+import { Form, FormQuestion, FormSection } from "@/types/features/form/form";
 
 const formQuestions1: FormQuestion[] = [
     {

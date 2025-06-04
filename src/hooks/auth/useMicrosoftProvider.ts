@@ -1,6 +1,6 @@
 import { useLoading } from "../loading/useLoading";
 import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
-import { LoadingStructure } from "@/types/loading/LoadingTypes";
+import { LoadingStructure } from "@/types/loading/loading";
 import { useProviderAuthHandler } from "./useProviderAuthHandler";
 import { useAuthService } from "../api/auth/useAuthService";
 

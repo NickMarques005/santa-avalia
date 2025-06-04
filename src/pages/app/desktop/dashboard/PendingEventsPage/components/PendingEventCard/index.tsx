@@ -1,7 +1,7 @@
 import { BaseIcon } from "@/shared-components/icon/BaseIcon";
 import styles from "./styles.module.css";
 import { formatFullDateTime, formatHourFromISOString } from "@/utils/date/formatDate";
-import { AcademicStructure } from "@/types/features/event/EventTypes";
+import { AcademicStructure } from "@/types/features/event/event";
 import { EventMembersPreview } from "../EventMembersPreview";
 
 interface PendingEventCardProps {

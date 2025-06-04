@@ -1,5 +1,5 @@
-import { Token } from '@/types/auth/SessionTypes';
-import { Response } from '@/types/api/ResponseTypes';
+import { Token } from '@/types/auth/authSession';
+import { Response } from '@/types/api/response';
 import useServerAttributes from '@/constants/server/ServerUrl';
 
 export interface MakeRequestOptions<T = any> {

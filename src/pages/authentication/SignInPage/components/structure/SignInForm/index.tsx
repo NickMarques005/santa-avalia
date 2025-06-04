@@ -1,5 +1,5 @@
 
-import { UserRole } from '@/types/auth/UserRoleTypes';
+import { UserRole } from '@/types/auth/userRole';
 import SingleSignOnContainer from '../../../../auth-shared-components/SingleSignOnContainer';
 import AuthButton from '@/shared-components/toggle/button/AuthButton';
 import RememberMeAndForgot from '../../../../auth-shared-components/RememberMeAndForgot';

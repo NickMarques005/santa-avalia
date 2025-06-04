@@ -1,6 +1,6 @@
 import { useRedirect } from "../navigation/redirects/useRedirect";
 import { useUserRole } from "@providers/auth/UserRoleProvider";
-import { UserRole } from "@/types/auth/UserRoleTypes"
+import { UserRole } from "@/types/auth/userRole"
 
 export const useUserRoleHandler = () => {
     const { handleUserRole } = useUserRole();

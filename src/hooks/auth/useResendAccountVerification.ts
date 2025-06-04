@@ -3,7 +3,7 @@ import { useLoading } from "../loading/useLoading";
 import { useRequestToast } from "../toast/useRequestToast";
 import { validateField, validateForm } from "@/resources/validations/validateField";
 import { resendAccountVerificationValidationSchema } from "@/resources/validations/auth/resendAccountVerificationValidationSchema";
-import { ResendAccountVerificationFormState } from "@/types/auth/AuthFormTypes";
+import { ResendAccountVerificationFormState } from "@/types/auth/authForm";
 import { useAuthService } from "../api/auth/useAuthService";
 
 

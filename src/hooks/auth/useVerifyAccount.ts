@@ -1,4 +1,4 @@
-import { LoadingStructure } from "@/types/loading/LoadingTypes";
+import { LoadingStructure } from "@/types/loading/loading";
 import { useLoading } from "../loading/useLoading";
 import { useAuthNavigation } from "../navigation/nav-types/useAuthNavigation";
 import { useRequestToast } from "../toast/useRequestToast";

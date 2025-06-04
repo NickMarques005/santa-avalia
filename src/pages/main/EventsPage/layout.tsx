@@ -1,4 +1,4 @@
-import DefaultDivider from '@/shared-components/divider/DefaultDivider';
+import DefaultDivider from '@/shared-components/divider/BaseDivider';
 import WaveBackground from '../shared-page-structures/background/WaveBackground';
 import styles from './eventsLayout.module.css';
 import MainPendingEventsList from './components/structure/MainPendingEventList';

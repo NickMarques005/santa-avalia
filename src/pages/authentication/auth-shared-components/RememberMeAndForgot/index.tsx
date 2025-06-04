@@ -1,5 +1,5 @@
 
-import { UserRole } from "@/types/auth/UserRoleTypes";
+import { UserRole } from "@/types/auth/userRole";
 import AuthCheckbox from "@/shared-components/toggle/checkbox/AuthCheckbox";
 import AuthLink from "@/shared-components/toggle/link/AuthLink";
 import "./styles.css";

@@ -1,4 +1,4 @@
-import { FilterOption } from "@/types/components/FilterTypes";
+import { FilterOption } from "@/types/components/filter";
 
 export const pendingEventFilterOptions: FilterOption[] = [
     { label: "Todos", value: "all" },

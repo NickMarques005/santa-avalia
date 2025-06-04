@@ -1,6 +1,6 @@
-import GenericLoader from "@/shared-components/loader/GenericLoader";
+import GenericLoader from "@/shared-components/loader/BaseLoader";
 import "./styles.css";
-import { UserRole } from "@/types/auth/UserRoleTypes";
+import { UserRole } from "@/types/auth/userRole";
 
 interface AuthButtonProps {
     style?: React.CSSProperties | undefined;

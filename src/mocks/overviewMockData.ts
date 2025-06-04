@@ -1,5 +1,5 @@
-import { Evaluation } from "@/types/features/evaluation/EvaluationTypes";
-import { EventStatus, AcademicStructure } from "@/types/features/event/EventTypes";
+import { Evaluation } from "@/types/features/evaluation/evaluation";
+import { EventStatus, AcademicStructure } from "@/types/features/event/event";
 
 // Mock de Eventos
 export const mockEvents: (AcademicStructure & { status: EventStatus })[] = [

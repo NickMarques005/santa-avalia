@@ -2,7 +2,7 @@
 
 import { myEventSorterOptions } from "@/constants/options/sorter/desktop/MyEventSorterOptions";
 import SorterDropdown from "@/shared-components/sorter/SorterDropdown/index";
-import { SorterControls } from "@/types/pages/desktop/MyEventsControlsTypes";
+import { SorterControls } from "@/types/pages/desktop/myEventControls";
 
 const MyEventsSorter = ({
     selected,

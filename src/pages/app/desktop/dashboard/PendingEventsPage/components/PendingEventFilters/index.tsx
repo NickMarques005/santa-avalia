@@ -1,6 +1,6 @@
 import { pendingEventFilterOptions } from "@/constants/options/filter/desktop/PendingEventFilterOptions";
 import FilterGroup from "@/shared-components/filter/PillFilterGroup";
-import { FilterOption } from "@/types/components/FilterTypes";
+import { FilterOption } from "@/types/components/filter";
 import { useState } from "react";
 
 const PendingEventFilters = () => {

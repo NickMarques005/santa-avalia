@@ -3,7 +3,7 @@ import { useState } from 'react';
 import styles from './mainPendingEventsList.module.css';
 import MainPaginationControls from '../MainPendingEventPaginationControl';
 import MainPendingEventCard from '../MainPendingEventCard';
-import { AcademicStructure } from '@/types/features/event/EventTypes';
+import { AcademicStructure } from '@/types/features/event/event';
 
 type MainPendingEventsListProps = {
     events: AcademicStructure[];

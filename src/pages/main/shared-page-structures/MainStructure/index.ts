@@ -1,0 +1,1 @@
+export { default as MainStructure } from './MainStructure';

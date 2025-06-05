@@ -1,8 +1,8 @@
 import { Evaluation } from "@/types/features/evaluation/evaluation";
-import { EventStatus, AcademicStructure } from "@/types/features/event/event";
+import { EventStatus, AcademicEventStructure } from "@/types/features/event/event";
 
 // Mock de Eventos
-export const mockEvents: (AcademicStructure & { status: EventStatus })[] = [
+export const mockEvents: (AcademicEventStructure & { status: EventStatus })[] = [
     {
         _id: "event-001",
         name: "Semana de Engenharia 2025",

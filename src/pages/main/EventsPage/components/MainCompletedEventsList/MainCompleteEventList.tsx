@@ -5,17 +5,13 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/scrollbar";
 
-import styles from './mainCompletedEventList.module.css';
-import { AcademicStructure } from "@/types/features/event/event";
-import MainCompletedEventCard from "../MainCompletedEventCard";
-
-interface MainCompletedEventListProps {
-    events: AcademicStructure[];
-}
+import { MainCompletedEventListProps } from "./types";
+import * as Styled from "./MainCompleteEventList.styled";
+import { MainCompletedEventCard } from "./components/MainCompletedEventCard";
 
 const MainCompletedEventList = ({ events }: MainCompletedEventListProps) => {
     return (
-        <div className={styles.container}>
+        <Styled.Container>
             <Swiper
                 modules={[Navigation, Pagination, A11y, EffectCube]}
                 spaceBetween={24}
@@ -37,12 +33,14 @@ const MainCompletedEventList = ({ events }: MainCompletedEventListProps) => {
                 }}
             >
                 {events.map((event) => (
-                    <SwiperSlide key={event.id} className={styles.slide}>
-                        <MainCompletedEventCard event={event} />
+                    <SwiperSlide key={event._id}>
+                        <Styled.Slide>
+                            <MainCompletedEventCard event={event} />
+                        </Styled.Slide>
                     </SwiperSlide>
                 ))}
             </Swiper>
-        </div>
+        </Styled.Container>
     );
 };
 

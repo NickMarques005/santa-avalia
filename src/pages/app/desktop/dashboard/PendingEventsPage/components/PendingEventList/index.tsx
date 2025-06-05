@@ -1,8 +1,8 @@
 import styles from "./styles.module.css";
 import PendingEventCard from "../PendingEventCard";
-import { AcademicStructure } from "@/types/features/event/event";
+import { AcademicEventStructure } from "@/types/features/event/event";
 
-const mockPendingEvents: AcademicStructure[] = [
+const mockPendingEvents: AcademicEventStructure[] = [
     {
         id: "1",
         name: "Evento 1",

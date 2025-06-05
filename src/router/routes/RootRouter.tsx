@@ -12,8 +12,8 @@ export const useRootRouter = () => {
 
     return createBrowserRouter([
         ...mainRoutes,
-        ...authRoutes,
-        ...appRoutes,
-        ...errorRoutes,
+        //...authRoutes,
+        //...appRoutes,
+        //...errorRoutes,
     ]);
 };

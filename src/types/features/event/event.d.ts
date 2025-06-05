@@ -2,7 +2,7 @@ import { UserData } from "@/types/user/user";
 
 export type EventStatus = "upcoming" | "in_progress" | "completed";
 
-export interface AcademicStructure {
+export interface AcademicEventStructure {
     _id: string;
     name: string;
     description?: string;

@@ -1,4 +1,4 @@
-import { AcademicStructure } from "@/types/features/event/event";
+import { AcademicEventStructure } from "@/types/features/event/event";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
 
@@ -10,8 +10,8 @@ import styles from "./styles.module.css";
 import MySketchEventCard from "../../shared/MySketchEventCard";
 
 interface MySketchEventListProps {
-    events: AcademicStructure[];
-    onEdit?: (event: AcademicStructure) => void;
+    events: AcademicEventStructure[];
+    onEdit?: (event: AcademicEventStructure) => void;
 }
 
 const MySketchEventList = ({ events, onEdit }: MySketchEventListProps) => {

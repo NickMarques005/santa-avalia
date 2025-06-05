@@ -1,13 +1,10 @@
 import { useState } from 'react';
 
-import styles from './mainPendingEventsList.module.css';
-import MainPaginationControls from '../MainPendingEventPaginationControl';
-import MainPendingEventCard from '../MainPendingEventCard';
-import { AcademicStructure } from '@/types/features/event/event';
+import { MainPendingEventsListProps } from './types';
+import { ListContainer, CardsGrid } from './MainPendingEventsList.styled';
+import { MainPendingEventCard } from './components/MainPendingEventCard';
+import MainPendingEventPaginationControls from './components/MainPendingEventPaginationControls/MainPendingEventPaginationControls';
 
-type MainPendingEventsListProps = {
-    events: AcademicStructure[];
-};
 
 const MainPendingEventsList = ({ events }: MainPendingEventsListProps) => {
     const itemsPerPage = 5;
@@ -18,8 +15,8 @@ const MainPendingEventsList = ({ events }: MainPendingEventsListProps) => {
     const currentEvents = events.slice(startIndex, startIndex + itemsPerPage);
 
     return (
-        <div className={styles.listContainer}>
-            <div className={styles.cardsGrid}>
+        <ListContainer>
+            <CardsGrid>
                 {currentEvents.map(event => (
                     <MainPendingEventCard
                         key={event._id}
@@ -29,13 +26,13 @@ const MainPendingEventsList = ({ events }: MainPendingEventsListProps) => {
                         location={event.location}
                     />
                 ))}
-            </div>
-            <MainPaginationControls
+            </CardsGrid>
+            <MainPendingEventPaginationControls
                 currentPage={currentPage}
                 totalPages={totalPages}
                 onPageChange={setCurrentPage}
             />
-        </div>
+        </ListContainer>
     );
 };
 

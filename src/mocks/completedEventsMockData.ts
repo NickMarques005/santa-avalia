@@ -1,6 +1,6 @@
-import { AcademicStructure } from "@/types/features/event/event";
+import { AcademicEventStructure } from "@/types/features/event/event";
 
-export const mockCompletedEvents: AcademicStructure[] = [
+export const mockCompletedEvents: AcademicEventStructure[] = [
     {
         _id: "1",
         name: "Semana de Engenharia 2024",

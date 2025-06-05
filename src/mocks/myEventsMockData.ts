@@ -1,6 +1,6 @@
-import { AcademicStructure } from "@/types/features/event/event";
+import { AcademicEventStructure } from "@/types/features/event/event";
 
-export const mockMyEvents: AcademicStructure[] = [
+export const mockMyEvents: AcademicEventStructure[] = [
     {
         _id: "1",
         name: "Semana Acadêmica Unisanta",

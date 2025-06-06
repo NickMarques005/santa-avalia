@@ -15,8 +15,4 @@ export const CardsGrid = styled.div`
     @media (min-width: 1024px) {
         grid-template-columns: 1fr;
     }
-
-    @media (min-width: 1440px) {
-        grid-template-columns: repeat(2, 1fr);
-    }
 `;

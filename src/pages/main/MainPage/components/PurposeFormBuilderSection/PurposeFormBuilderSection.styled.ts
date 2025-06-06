@@ -3,7 +3,6 @@ import styled from 'styled-components';
 export const Section = styled.section`
     display: flex;
     justify-content: center;
-    padding: 3rem 2rem;
     background-color: #f8f8f8;
 `;
 

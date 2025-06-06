@@ -3,7 +3,7 @@ import { UserRole } from "@/types/auth/userRole";
 import "./styles.css";
 import { BaseIcon } from "@/shared-components/icon/BaseIcon";
 import ToggleLink from "@/shared-components/toggle/link/BaseLink";
-import UserRoleSelector from "../../base/UserRoleSelector";
+import UserRoleSelector from "../UserRoleSelector";
 import ExplanationBlock from "@/shared-components/explanation/ExplanationBlock";
 
 interface RoleCardProps {

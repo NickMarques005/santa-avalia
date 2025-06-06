@@ -6,8 +6,8 @@ import { mockCompletedEvents } from '@/mocks/completedEventsMockData';
 import * as Styled from './EventsLayout.styled';
 import { WaveBackground } from '../../shared-page-structures/background/WaveBackground';
 import { BaseDivider } from '@/shared-components/divider/BaseDivider';
-import MainPendingEventsList from '../components/MainPendingEventsList';
-import MainCompletedEventList from '../components/MainCompletedEventsList';
+import { MainCompletedEventList } from '../components/MainCompletedEventsList';
+import { MainPendingEventsList } from '../components/MainPendingEventsList';
 
 export const EventsLayout = () => {
     return (

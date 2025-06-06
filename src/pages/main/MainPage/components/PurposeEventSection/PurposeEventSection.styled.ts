@@ -6,7 +6,6 @@ export const Section = styled.section`
     justify-content: center;
     background-color: #f8f8f8;
     gap: 3rem;
-    padding: 4rem 2rem;
 `;
 
 export const Content = styled.div`

@@ -14,6 +14,6 @@ export const SectionWrapper = styled.div`
     width: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    align-items: flex-start;
     gap: 1rem;
 `;

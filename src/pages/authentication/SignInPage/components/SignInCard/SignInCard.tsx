@@ -1,22 +1,10 @@
-import images from '@/utils/ui/images/images';
-import { UserRole } from '@/types/auth/userRole';
-import { IconBubble } from '@/shared-components/bubble/IconBubble';
-import SignInForm from '../SignInForm';
-import './styles.css';
-import { SignInFormLogic } from '@/hooks/auth/useSignInForm';
-import AuthPaths from '@/resources/paths/authPaths';
-import { UseGoogleProviderLogic } from '@/hooks/auth/useGoogleProvider';
-import { UseMicrosoftProviderLogic } from '@/hooks/auth/useMicrosoftProvider';
-import { UseUnisantaProviderLogic } from '@/hooks/auth/useUnisantaProvider';
+import images from "@/utils/ui/images/images";
+import { IconBubble } from "@/shared-components/bubble/IconBubble";
+import AuthPaths from "@/resources/paths/authPaths";
 
-interface SignCardProps {
-    background_img: string;
-    userRole: UserRole;
-    signInFormLogic: SignInFormLogic;
-    googleProviderLogic: UseGoogleProviderLogic;
-    microsoftProviderLogic: UseMicrosoftProviderLogic;
-    unisantaProviderLogic: UseUnisantaProviderLogic;
-}
+import * as Styled from "./SignInCard.styled";
+import { SignInCardProps } from "./types";
+import { SignInForm } from "../SignInForm";
 
 const SignInCard = ({
     background_img,
@@ -25,19 +13,28 @@ const SignInCard = ({
     googleProviderLogic,
     microsoftProviderLogic,
     unisantaProviderLogic
-}: SignCardProps) => {
+}: SignInCardProps) => {
     const logoImageUnisantaWhite = images.generic_images.logo.unisanta_logo_original_icon_white;
 
+    const isAdmin = userRole === "administrador";
+    const bubbleColor = isAdmin ? "#1B3C73" : "#9a3838";
+    const borderColor = isAdmin ? "#C6D4EC" : "#f8dddd";
+
     return (
-        <div className={"authentication-card card-signin"}>
+        <Styled.CardContainer>
             <IconBubble
                 imageSrc={logoImageUnisantaWhite}
                 altText={"Imagem Logo da Unisanta"}
-                bubbleVariant={userRole == "administrador" ? "sign-in-blue" : "sign-in-red"}
+                bubbleColor={bubbleColor}
+                borderColor={borderColor}
             />
-            <div className={"auth-signin-bg-container"}>
-                <img src={background_img} alt={"Imagem ilustrativa da Unisanta"} className={"sign-in-background"} />
-            </div>
+
+            <Styled.BackgroundContainer>
+                <Styled.BackgroundImage
+                    src={background_img}
+                    alt={"Imagem ilustrativa da Unisanta"}
+                />
+            </Styled.BackgroundContainer>
 
             <SignInForm
                 signInForm={signInFormLogic.signInForm}
@@ -56,8 +53,8 @@ const SignInCard = ({
                 microsoftProviderLogic={microsoftProviderLogic}
                 unisantaProviderLogic={unisantaProviderLogic}
             />
-        </div>
-    )
-}
+        </Styled.CardContainer>
+    );
+};
 
 export default SignInCard;

@@ -51,7 +51,7 @@ export const Weekday = styled.span`
 
 export const Content = styled.div`
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 0.75rem;
     z-index: 1;
     width: 100%;
@@ -97,9 +97,6 @@ export const InfoRow = styled.div`
 export const InfoText = styled.span``;
 
 export const Actions = styled.div`
-    position: absolute;
-    right: 0;
-    bottom: 0;
     width: 100%;
     display: flex;
     justify-content: flex-end;
@@ -114,6 +111,11 @@ export const ViewButton = styled.button`
     cursor: pointer;
     font-size: 0.9rem;
     transition: background-color 0.2s ease;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
 
     &:hover {
         background-color: #d62839;

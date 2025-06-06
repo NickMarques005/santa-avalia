@@ -1,1 +1,1 @@
-export { default as MainpendingEventsList } from './MainPendingEventsList';
+export { default as MainPendingEventsList } from './MainPendingEventsList';

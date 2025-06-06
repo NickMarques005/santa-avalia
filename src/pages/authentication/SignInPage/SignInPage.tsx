@@ -1,4 +1,4 @@
-import SignInLayout from "./layout";
+import SignInLayout from "./layout/SignInLayout";
 
 const SignInPage = () => {
     return <SignInLayout />;

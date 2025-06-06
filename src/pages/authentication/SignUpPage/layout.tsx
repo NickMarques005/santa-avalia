@@ -1,6 +1,6 @@
 import AuthenticationHeader from "@/shared-components/header/AuthenticationHeader";
 import { useUserRole } from "../../../providers/auth/UserRoleProvider";
-import SignUpForm from "./components/structure/SignUpForm";
+import SignUpForm from "./components/SignUpForm";
 import { useSignUpForm } from "@/hooks/auth/useSignUpForm";
 import "./styles.css";
 import "@styles/sections/auth-section.css";

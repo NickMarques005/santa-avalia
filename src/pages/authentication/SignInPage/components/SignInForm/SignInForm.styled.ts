@@ -1,4 +1,6 @@
-.sign-in-form-container {
+import styled from 'styled-components';
+
+export const Container = styled.form`
     display: flex;
     flex-direction: column;
     justify-content: space-around;
@@ -7,26 +9,26 @@
     height: 100%;
     box-sizing: border-box;
     padding: 1.5rem 5%;
-}
+`;
 
-.sign-in-form-title-container{
+export const TitleContainer = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
-}
+`;
 
-.sign-in-form-inputs-container{
+export const InputsContainer = styled.div`
     display: flex;
     flex-direction: column;
     width: 100%;
     gap: 8px;
-}
+`;
 
-.sign-in-form-submit-container {
+export const SubmitContainer = styled.div`
     width: 100%;
     box-sizing: border-box;
-}
+`;
 
-.sign-in-form-footer-container {
+export const FooterContainer = styled.div`
     width: 100%;
-}
+`;

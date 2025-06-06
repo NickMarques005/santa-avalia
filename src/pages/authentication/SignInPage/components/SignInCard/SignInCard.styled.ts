@@ -1,5 +1,6 @@
+import styled from "styled-components";
 
-.card-signin{
+export const CardContainer = styled.div`
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -11,9 +12,9 @@
     gap: 2%;
     padding: 10px;
     box-sizing: border-box;
-}
+`;
 
-.auth-signin-bg-container {
+export const BackgroundContainer = styled.div`
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -21,11 +22,11 @@
     height: 100%;
     border-radius: 15px;
     overflow: hidden;
-}
+`;
 
-.auth-signin-bg-container .sign-in-background {
+export const BackgroundImage = styled.img`
     object-fit: cover;
     width: 100%;
     height: 100%;
     display: block;
-}
+`;

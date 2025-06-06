@@ -9,12 +9,12 @@ export const useAuthPageLinks = () => {
         {
             label: "Entrar",
             navigateTo: navigateToSignIn,
-            variant: "dark-link"
+            variant: "dark"
         },
         {
             label: "Criar Conta",
             navigateTo: navigateToSignUp,
-            variant: "white-link",
+            variant: "white",
             toggleVariant: "",
             isToggle: true
         }

@@ -49,8 +49,8 @@ export const InitContainer = styled.div`
 export const PurposeWrapper = styled.div`
     display: flex;
     flex-direction: column;
-    gap: 8rem;
-    padding: 6rem 2rem;
+    padding: 2rem;
+    gap: 2rem;
 `;
 
 export const Divider = styled.div`

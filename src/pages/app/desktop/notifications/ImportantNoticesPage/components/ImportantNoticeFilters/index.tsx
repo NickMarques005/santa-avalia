@@ -1,6 +1,5 @@
 import { UnderlineFilterGroup } from "@/shared-components/filter/UnderlineFilterGroup";
-import { FilterOption } from "@/types/components/filter";
-import { importantNoticeFilterOptions } from "@/constants/options/filter/desktop/ImportantNoticeFilterOptions";
+import { importantNoticeFilterOptions } from "@/constants/options/filter/desktop/ImportantNoticeFilter.options";
 import { ImportantNoticeFilterValue } from "../../layout";
 
 interface ImportantNoticeFiltersProps {

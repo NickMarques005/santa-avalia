@@ -1,11 +1,11 @@
 import { RouteObject } from 'react-router-dom';
-import NotFoundErrorPage from '@/pages/error/NotFoundPage';
 import MainPaths from '@/resources/paths/mainPaths';
 import { MainStructure } from '@/pages/main/shared-page-structures/MainStructure';
 import { MainPage } from '@/pages/main/MainPage';
 import { EventsPage } from '@/pages/main/EventsPage';
 import { AboutPage } from '@/pages/main/AboutPage';
 import { HelpPage } from '@/pages/main/HelpPage';
+import { NotFoundErrorPage } from '@/pages/error/NotFoundPage';
 
 const MainRoutes: RouteObject[] = [
     {

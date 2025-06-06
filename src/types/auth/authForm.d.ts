@@ -23,3 +23,5 @@ export interface ShowPasswordSignInState {
 export interface ResendAccountVerificationFormState {
     resendEmail: string;
 }
+
+export type SignUpFormFieldKey = 'name' | 'email' | 'password' | 'confirmPassword';

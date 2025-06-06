@@ -9,4 +9,5 @@ export type Variant =
   | "default"
   | "custom-light-default"
   | "custom-light-admin"
-  | "prompt";
+  | "prompt"
+  | string;

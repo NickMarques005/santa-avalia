@@ -1,16 +1,14 @@
 import { RouteObject, Navigate } from "react-router-dom";
-import { useUser } from "@/providers/user/UserProvider";
 import AuthPaths from "@/resources/paths/authPaths";
-import RolePage from "@/pages/authentication/RolePage";
-import SignInPage from "@/pages/authentication/SignInPage";
-import SignUpPage from "@/pages/authentication/SignUpPage";
-import VerifyAccountPage from "@/pages/authentication/verify-account/VerifyAccountPage";
-import AccountVerifiedPage from "@/pages/authentication/verify-account/AccountVerifiedPage";
 import ProtectedAuthRoute from "../protected/ProtectedAuthRoute";
+import { RolePage } from "@/pages/authentication/RolePage";
+import { SignInPage } from "@/pages/authentication/SignInPage";
+import { SignUpPage } from "@/pages/authentication/SignUpPage";
+import { VerifyAccountPage } from "@/pages/authentication/VerifyAccountPage";
+import { AccountVerifiedPage } from "@/pages/authentication/AccountVerifiedPage";
 
 export const useAuthRoutes = (): RouteObject[] => {
 
-    // Usuário não autenticado - registra rotas de auth
     return [
         {
             path: AuthPaths.ROOT,
@@ -36,7 +34,7 @@ export const useAuthRoutes = (): RouteObject[] => {
             path: AuthPaths.SIGNUP,
             element:
                 <ProtectedAuthRoute>
-                    <SignUpPage />
+                    <SignUpPage/>
                 </ProtectedAuthRoute>
             ,
         },

@@ -1,1 +1,1 @@
-export { default as AuthenticationHeader } from "./AuthenticationHeader";
+export { default as AuthenticationHeader } from "./component";

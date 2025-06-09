@@ -1,3 +1,4 @@
+import media from '@/styles/styled/media';
 import styled from 'styled-components';
 
 export const Section = styled.section`
@@ -18,6 +19,12 @@ export const Content = styled.div`
     @media (max-width: 900px) {
         grid-template-columns: 1fr;
         text-align: center;
+        gap: 0rem;
+    }
+
+    @media (max-width: 600px) {
+        gap: 0rem;
+        padding-inline: 2rem;
     }
 `;
 
@@ -43,10 +50,11 @@ export const ImageWrapper = styled.div`
         transform: scaleX(-1);
         z-index: 1;
 
-        @media (max-width: 600px) {
-        width: 20rem;
-        height: 15rem;
-        }
+        ${media.laptop`
+            width: 80%;
+            height: 80%;
+        `}
+
     }
 `;
 
@@ -56,17 +64,25 @@ export const Image = styled.img`
     z-index: 2;
     position: relative;
     padding: 2.5rem;
+
+    @media (max-width: 900px) {
+        padding: 2rem;
+    }
+
+    @media (max-width: 600px) {
+        padding: 1rem;
+    }
 `;
 
 export const TextWrapper = styled.div`
     h2 {
-        font-size: 2rem;
+        font-size: clamp(1.65rem, 4.5vw, 2.05rem);
         color: #a83234;
         margin-bottom: 1.5rem;
     }
 
     p {
-        font-size: 1.1rem;
+        font-size: clamp(1rem, 2.8vw, 1.2rem);;
         line-height: 1.7;
         color: #333;
     }

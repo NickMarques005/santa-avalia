@@ -1,1 +1,1 @@
-export { default as FooterBottomSection } from "./FooterBottomSection";
+export { default as FooterBottomSection } from "./component";

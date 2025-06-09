@@ -1,3 +1,4 @@
+import media from '@/styles/styled/media';
 import styled from 'styled-components';
 
 export const Section = styled.section`
@@ -14,6 +15,10 @@ export const TitleContainer = styled.div`
     text-align: center;
     max-width: 800px;
     margin: 0 auto 3rem;
+
+    ${media.laptop`
+        max-width: 550px;
+    `}
 
     h2 {
         font-size: 1.8rem;
@@ -34,6 +39,19 @@ export const Container = styled.div`
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
     gap: 2rem;
+
+    ${media.tablet`
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        width: 70vw;
+        min-width: 400px;
+    `}
+
+    ${media.mobile`
+        min-width: auto;
+        width: 100%;
+    `}
+
 `;
 
 export const Card = styled.div`
@@ -54,6 +72,11 @@ export const Card = styled.div`
         transform: translateY(-4px);
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
     }
+
+    ${media.tablet`
+        flex-direction: column;
+        height: auto;
+    `}
 
     h3 {
         font-size: 1.15rem;

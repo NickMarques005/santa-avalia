@@ -13,7 +13,8 @@ const UserRoleSelector = ({ handleOptionSelection }: UserRoleSelectorProps) => {
                     label={option.label}
                     iconSize={40}
                     iconColor="white"
-                    variant={option.optionVariant}
+                    positionVariant={option.positionVariant}
+                    colorVariant={option.colorVariant}
                     onClick={() => handleOptionSelection(option.role)}
                 />
             ))}

@@ -1,24 +1,9 @@
-import styled, { css } from "styled-components";
+import styled from "styled-components";
 
-interface ContainerProps {
-    userRole: string | null;
-}
-
-export const Container = styled.div<ContainerProps>`
+export const Container = styled.div`
     height: 100vh;
     display: flex;
     flex-direction: column;
-
-    ${({ userRole }) => {
-        if (userRole === "administrador") {
-            return css`
-                background: linear-gradient(-30deg, #1e3e68, #200749);
-            `;
-        }
-        return css`
-            background: linear-gradient(-30deg, #681e21, #211e4c);
-        `;
-    }}
 `;
 
 export const Content = styled.div`

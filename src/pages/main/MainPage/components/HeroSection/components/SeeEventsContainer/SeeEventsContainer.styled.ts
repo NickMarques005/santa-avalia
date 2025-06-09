@@ -1,7 +1,10 @@
+import media from '@/styles/styled/media';
+import { flexCenter } from '@/styles/styled/mixins';
 import styled from 'styled-components';
 
 export const Container = styled.div`
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    ${flexCenter}
+
+    width: 100%;
+    justify-content: flex-start;
 `;

@@ -1,3 +1,4 @@
+import media from '@/styles/styled/media';
 import styled from 'styled-components';
 
 export const ListContainer = styled.div`
@@ -11,8 +12,4 @@ export const CardsGrid = styled.div`
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.2rem;
-
-    @media (min-width: 1024px) {
-        grid-template-columns: 1fr;
-    }
 `;

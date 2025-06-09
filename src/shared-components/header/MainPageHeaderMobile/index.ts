@@ -1,0 +1,1 @@
+export { default as MainPageHeaderMobile } from "./component";

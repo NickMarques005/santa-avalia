@@ -1,3 +1,4 @@
+import media from '@/styles/styled/media';
 import styled from 'styled-components';
 
 export const Card = styled.div`
@@ -18,6 +19,15 @@ export const Card = styled.div`
         transform: translateY(-4px);
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
     }
+
+    ${media.laptop`
+        flex-direction: column;
+        height: auto;
+    `}
+
+    ${media.tablet`
+        gap: 0rem;
+    `}
 `;
 
 export const DateContainer = styled.div`
@@ -33,7 +43,7 @@ export const DateContainer = styled.div`
     position: relative;
 
     p {
-        font-size: 1.1rem;
+        font-size: clamp(0.8rem, 1vw + 0.3rem, 1.1rem);
         font-weight: 600;
         letter-spacing: 1px;
         text-transform: uppercase;
@@ -41,7 +51,7 @@ export const DateContainer = styled.div`
     }
 
     span {
-        font-size: 2.8rem;
+        font-size: clamp(1.8rem, 2vw + 1rem, 2.8rem);
         font-weight: 800;
         line-height: 1;
         margin-top: 0.3rem;
@@ -55,8 +65,12 @@ export const DateYearBox = styled.div`
 
     span {
         color: #e1d6d676;
-        font-size: 2rem;
+        font-size: clamp(1.2rem, 1vw + 0.4rem, 2rem);
     }
+
+    ${media.laptop`
+        right: 5%;
+    `}
 `;
 
 export const EventWrapper = styled.div`
@@ -64,6 +78,11 @@ export const EventWrapper = styled.div`
     display: flex;
     gap: 1.5rem;
     padding: 1.5rem;
+
+    ${media.tablet`
+        flex-direction: column;
+        gap: 0.2rem;
+    `}
 `;
 
 export const ImageWrapper = styled.div`
@@ -92,6 +111,13 @@ export const EventIconContainer = styled.div`
     align-items: center;
     justify-content: center;
     box-shadow: rgba(0, 0, 0, 0.05) 0px 5px 20px;
+    
+    ${media.tablet`
+        width: 20vw;
+        height: 20vw;
+        margin-block: 20%;
+        
+    `}
 `;
 
 export const Content = styled.div`
@@ -101,6 +127,10 @@ export const Content = styled.div`
     justify-content: flex-start;
     padding: 1.5rem;
     gap: 1rem;
+
+    ${media.tablet`
+        flex: 1;
+    `}
 `;
 
 export const EventInfoContainer = styled.div`
@@ -110,11 +140,12 @@ export const EventInfoContainer = styled.div`
 
     p {
         color: #666;
+        font-size: clamp(0.85rem, 0.9vw + 0.2rem, 1rem);
     }
 `;
 
 export const Title = styled.h3`
-    font-size: 1.8rem;
+    font-size: clamp(1.2rem, 2vw + 0.5rem, 1.8rem);
     font-weight: 700;
     color: #333;
 `;
@@ -139,5 +170,5 @@ export const MetaInfoRow = styled.div`
 
 export const MetaInfoText = styled.p`
     color: #9d9b9b;
-    font-size: 1rem;
+    font-size: clamp(0.85rem, 0.7vw + 0.3rem, 1rem);
 `;

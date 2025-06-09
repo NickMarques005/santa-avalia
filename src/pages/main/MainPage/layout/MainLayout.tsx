@@ -8,19 +8,24 @@ import { PurposeEventSection } from "../components/PurposeEventSection";
 import { PurposeFormBuilderSection } from "../components/PurposeFormBuilderSection";
 import { HighlightsSection } from "../components/HighlightsSection";
 import { WaveBackground } from "../../shared-page-structures/background/WaveBackground";
+import { useBreakpoint } from "@/hooks/ui/useBreakpoint";
 
 const MainLayout = () => {
     const { navigateToEvents } = useMainNavigation();
     const { handleStartApp } = useStartAppHandling();
+    const breakpoint = useBreakpoint();
+
+    const isMobileOrTablet = breakpoint === 'xs' || breakpoint === 'sm' || breakpoint === 'md';
 
     return (
         <Styled.MainContainer>
             <Styled.MainHeroWrapper>
                 <WaveBackground topOffset={"26rem"} />
+                {isMobileOrTablet && <ModelSection />}
                 <Styled.InitialContentGrid>
                     <Styled.InitContainer>
                         <HeroSection goToEvents={navigateToEvents} />
-                        <ModelSection />
+                        {!isMobileOrTablet && <ModelSection />}
                     </Styled.InitContainer>
                 </Styled.InitialContentGrid>
             </Styled.MainHeroWrapper>

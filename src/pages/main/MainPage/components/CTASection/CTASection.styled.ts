@@ -1,3 +1,4 @@
+import media from '@/styles/styled/media';
 import styled from 'styled-components';
 
 export const Container = styled.section`
@@ -30,6 +31,11 @@ export const BackgroundText = styled.h2`
     user-select: none;
     text-transform: uppercase;
     letter-spacing: 4px;
+
+    ${media.mobile`
+        font-size: clamp(2rem, 6vw, 2.4rem);
+        letter-spacing: 2px;
+    `}
 `;
 
 export const Wrapper = styled.div`
@@ -42,11 +48,29 @@ export const Wrapper = styled.div`
     flex-direction: column;
     z-index: 1;
     height: 460px;
+    
+    ${media.laptop`
+        height: 300px;
+    `}
+
+    ${media.mobile`
+        height: 200px;
+    `}
 
     img {
+        position: absolute;
         opacity: 0.4;
         height: 650px;
         object-fit: cover;
+
+        ${media.laptop`
+            max-height: 500px;
+        `}
+
+        ${media.mobile`
+            max-height: 330px;
+            bottom: -50%;
+        `}
     }
 `;
 
@@ -72,4 +96,10 @@ export const CTAButton = styled.button`
         box-shadow: 0 5px 60px rgba(255, 0, 0, 0.2), 0 5px 60px rgba(255, 0, 0, 0.2);
         color: #411515;
     }
+
+    ${media.tablet`
+        font-size: 1.025rem;
+        padding: 1.2rem 4rem;
+        bottom: -30px;
+    `}
 `;

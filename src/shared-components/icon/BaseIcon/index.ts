@@ -1,2 +1,2 @@
-export { default as BaseIcon } from './BaseIcon';
+export { default as BaseIcon } from './component';
 export * from './types';

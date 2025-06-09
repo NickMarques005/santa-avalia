@@ -1,1 +1,1 @@
-export { default as NavigationProgressBar } from "./NavigationProgressBar";
+export { default as NavigationProgressBar } from "./component";

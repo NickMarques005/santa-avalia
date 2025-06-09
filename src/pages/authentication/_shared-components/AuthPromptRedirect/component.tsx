@@ -9,22 +9,17 @@ const AuthPromptRedirect = ({
     userRole,
     promptType = "default",
 }: AuthPromptRedirectProps) => {
-    const promptLinkVariant = `
-        prompt--link ${
-            userRole === "administrador"
-                ? promptType === "light"
-                    ? "custom-light-admin-link"
-                    : "admin-link"
-                : promptType === "light"
-                ? "custom-light-default-link"
-                : "default-link"
-        }
-    `;
+    const getPromptLinkVariant = (): "admin" | "admin-light" | "default" | "default-light" => {
+    if (userRole === "administrador") {
+      return promptType === "light" ? "admin-light" : "admin";
+    }
+    return promptType === "light" ? "default-light" : "default";
+  };
 
     return (
         <Styled.PromptContainer>
             <Styled.PromptText>{promptText}</Styled.PromptText>
-            <AuthLink to={to} label={linkText} variant={promptLinkVariant} />
+            <AuthLink to={to} label={linkText} variant={getPromptLinkVariant()} />
         </Styled.PromptContainer>
     );
 };

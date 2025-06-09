@@ -1,2 +1,2 @@
-export { default as BaseLink } from "./BaseLink";
+export { default as BaseLink } from "./component";
 export type { Variant as BaseLinkVariant } from "./types";

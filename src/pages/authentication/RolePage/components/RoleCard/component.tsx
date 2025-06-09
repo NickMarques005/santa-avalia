@@ -23,7 +23,7 @@ const RoleCard = ({ handleSelectRole }: RoleCardProps) => {
             <Styled.HelpButtonContainer>
                 <BaseLink
                     navigateTo={navigateToMainRoot}
-                    variant="custom-filled-gray"
+                    variant="custom-circular-filled-gray"
                 >
                     <BaseIcon name="FaQuestion" />
                 </BaseLink>

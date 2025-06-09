@@ -31,6 +31,9 @@ const MainCompletedEventList = ({ events }: MainCompletedEventListProps) => {
                         spaceBetween: 24,
                     },
                 }}
+                style={{
+                    paddingInline: 25
+                }}
             >
                 {events.map((event) => (
                     <SwiperSlide key={event._id}>

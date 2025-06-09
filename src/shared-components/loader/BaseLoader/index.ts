@@ -1,2 +1,2 @@
-export { default as BaseLoader } from './BaseLoader';
+export { default as BaseLoader } from './component';
 export * from './types';

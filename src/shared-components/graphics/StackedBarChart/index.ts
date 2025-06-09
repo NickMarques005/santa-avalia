@@ -1,2 +1,2 @@
-export { default as StackedBarChart } from "./StackedBarChart";
+export { default as StackedBarChart } from "./component";
 export type { BarData, BarConfig } from "./types";

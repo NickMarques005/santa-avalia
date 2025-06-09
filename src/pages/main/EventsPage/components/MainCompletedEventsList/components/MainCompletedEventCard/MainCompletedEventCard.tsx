@@ -11,8 +11,19 @@ import * as Styled from './MainCompletedEventCard.styled';
 
 import { MainCompletedEventCardProps } from './types';
 import { BaseDivider } from '@/shared-components/divider/BaseDivider';
+import { useBreakpoint } from '@/hooks/ui/useBreakpoint';
 
 const MainCompletedEventCard = ({ event }: MainCompletedEventCardProps) => {
+    const breakpoint = useBreakpoint();
+
+    const getIconSize = () => {
+        if (breakpoint === 'xs' || breakpoint === 'sm') return 40; // Mobile
+        if (breakpoint === 'md') return 50; // Tablet
+        return 60; // Desktop
+    };
+
+    const smallIconSize = breakpoint === 'xs' || breakpoint === 'sm' ? 14 : 15;
+
     return (
         <Styled.Card>
             <Styled.DateContainer>
@@ -30,7 +41,7 @@ const MainCompletedEventCard = ({ event }: MainCompletedEventCardProps) => {
                         <img src={event.image} alt={event.name} />
                     ) : (
                         <Styled.EventIconContainer>
-                            <BaseIcon name="FaCalendar" size={60} color="#bebcbc" />
+                            <BaseIcon name="FaCalendar" size={getIconSize()} color="#bebcbc" />
                         </Styled.EventIconContainer>
                     )}
                 </Styled.ImageWrapper>
@@ -43,24 +54,24 @@ const MainCompletedEventCard = ({ event }: MainCompletedEventCardProps) => {
 
                     <Styled.MetaInfoContainer>
                         <Styled.MetaInfoRow>
-                            <BaseIcon name="FaClock" size={15} color="#9d9b9b" />
+                            <BaseIcon name="FaClock" size={smallIconSize} color="#9d9b9b" />
                             <Styled.MetaInfoText>
                                 {formatDateRange(event.startDate, event.endDate)}
                             </Styled.MetaInfoText>
                         </Styled.MetaInfoRow>
 
                         <Styled.MetaInfoRow>
-                            <BaseIcon name="FaLocationDot" size={15} color="#9d9b9b" />
+                            <BaseIcon name="FaLocationDot" size={smallIconSize} color="#9d9b9b" />
                             <Styled.MetaInfoText>Ocorreu em: {event.location}</Styled.MetaInfoText>
                         </Styled.MetaInfoRow>
 
                         <Styled.MetaInfoRow>
-                            <BaseIcon name="FaUsers" size={15} color="#9d9b9b" />
+                            <BaseIcon name="FaUsers" size={smallIconSize} color="#9d9b9b" />
                             <Styled.MetaInfoText>Participaram 5 avaliadores</Styled.MetaInfoText>
                         </Styled.MetaInfoRow>
 
                         <Styled.MetaInfoRow>
-                            <BaseIcon name="FaClipboardList" size={15} color="#9d9b9b" />
+                            <BaseIcon name="FaClipboardList" size={smallIconSize} color="#9d9b9b" />
                             <Styled.MetaInfoText>Houve o total de 9 projetos avaliados</Styled.MetaInfoText>
                         </Styled.MetaInfoRow>
                     </Styled.MetaInfoContainer>

@@ -1,2 +1,2 @@
-export { default as BaseLogoApp } from './BaseLogoApp';
+export { default as BaseLogoApp } from './component';
 export * from './types';

@@ -65,6 +65,7 @@ const SignUpForm = (props: SignUpFormProps) => {
                                     : undefined
                             }
                             errorMessage={props.signUpFormErrors[field.key]}
+                            errorMessageColor={"light"}
                             onBlur={() => props.signUpFormInputFieldValidation(field.key)}
                             disabled={isSignUpLoading}
                         />

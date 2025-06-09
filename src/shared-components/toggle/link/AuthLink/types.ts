@@ -6,8 +6,7 @@ export interface AuthLinkProps {
 
 export type Variant =
   | "admin"
+  | "admin-light"
   | "default"
-  | "custom-light-default"
-  | "custom-light-admin"
-  | "prompt"
-  | string;
+  | "default-light"
+  | "prompt";

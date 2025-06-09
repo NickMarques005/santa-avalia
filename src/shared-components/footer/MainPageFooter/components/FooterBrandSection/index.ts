@@ -1,1 +1,1 @@
-export { default as FooterBrandSection } from "./FooterBrandSection";
+export { default as FooterBrandSection } from "./component";

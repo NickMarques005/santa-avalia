@@ -1,1 +1,1 @@
-export { default as UserOptionModal } from "./UserOptionsModal";
+export { default as UserOptionModal } from "./component";

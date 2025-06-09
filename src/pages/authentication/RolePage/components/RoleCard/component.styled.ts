@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const CardContainer = styled.div`
     max-width: 50%;
-    min-width: 26rem;
+    min-width: 28rem;
     width: 30vw;
     min-height: 26rem;
     height: 50vh;
@@ -12,6 +12,9 @@ export const CardContainer = styled.div`
     justify-content: center;
     gap: 25px;
     position: relative;
+    box-sizing: border-box;
+    background: linear-gradient(50deg, #F0F9FF, #FFF9F9);
+    border-radius: 20px;
 `;
 
 export const ExplanationContainer = styled.div`

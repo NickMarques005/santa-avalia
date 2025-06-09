@@ -10,5 +10,4 @@ export interface BaseLinkProps {
 export type Variant =
   | "light"
   | "white"
-  | "custom-circular-filled"
-  | "custom-filled-gray";
+  | "custom-circular-filled-gray";

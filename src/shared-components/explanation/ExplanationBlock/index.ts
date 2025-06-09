@@ -1,2 +1,2 @@
-export { default as ExplanationBlock } from './ExplanationBlock';
+export { default as ExplanationBlock } from './component';
 export * from './types';

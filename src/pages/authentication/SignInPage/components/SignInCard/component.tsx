@@ -22,12 +22,14 @@ const SignInCard = ({
 
     return (
         <Styled.CardContainer>
-            <IconBubble
-                imageSrc={logoImageUnisantaWhite}
-                altText={"Imagem Logo da Unisanta"}
-                bubbleColor={bubbleColor}
-                borderColor={borderColor}
-            />
+            <Styled.BubbleWrapper>
+                <IconBubble
+                    imageSrc={logoImageUnisantaWhite}
+                    altText={"Imagem Logo da Unisanta"}
+                    bubbleColor={bubbleColor}
+                    borderColor={borderColor}
+                />
+            </Styled.BubbleWrapper>
 
             <Styled.BackgroundContainer>
                 <Styled.BackgroundImage

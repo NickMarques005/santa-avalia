@@ -1,3 +1,4 @@
+import media from '@/styles/styled/media';
 import styled from 'styled-components';
 
 export const MainContainer = styled.main`
@@ -30,6 +31,14 @@ export const ContentContainer = styled.div`
     width: 100%;
     align-items: center;
     justify-content: center;
+
+    ${media.tablet`
+        padding-top: 6rem;
+    `}
+
+    ${media.mobile`
+        padding-top: 4rem;
+    `}
 `;
 
 export const PendingEventsCard = styled.div`
@@ -44,6 +53,18 @@ export const PendingEventsCard = styled.div`
     z-index: 3;
     box-shadow: rgba(208, 186, 186, 0.191) 0px 10px 15px;
     margin-bottom: 12vh;
+
+    ${media.tablet`
+        padding: 3rem;
+    `}
+
+    ${media.mobile`
+        margin-top: 3rem;
+        padding: 1rem;
+        width: 100%;
+        background: linear-gradient(0deg, rgba(255, 255, 255, 0.92),rgba(255, 255, 255, 0.17));
+        margin-bottom: 5vh;
+    `}
 `;
 
 export const TitleContainer = styled.div`
@@ -52,9 +73,21 @@ export const TitleContainer = styled.div`
     margin-bottom: 10px;
 
     h2 {
-        font-size: 1.8rem;
+        font-size: clamp(1.4rem, 2vw + 0.5rem, 2rem);
         color: #685454;
+        text-align: center;
+
+        ${media.mobile`
+            color: white;
+        `}
     }
+
+    ${media.mobile`
+        padding-inline: 1.5rem;
+        margin-bottom: 0px;
+        margin-block: 1rem;
+    `}
+
 `;
 
 export const CompletedEventsTitleContainer = styled.div`
@@ -65,9 +98,16 @@ export const CompletedEventsTitleContainer = styled.div`
     justify-content: center;
 
     h2 {
-        font-size: 1.7rem;
+        font-size: clamp(1.3rem, 2vw + 0.3rem, 1.8rem);
         color: #685454;
+        text-align: center;
     }
+
+    ${media.mobile`
+        padding-inline: 1.5rem;
+        margin-bottom: 0px;
+        margin-block: 1rem;
+    `}
 `;
 
 export const EventCompletedContainer = styled.div`
@@ -79,4 +119,9 @@ export const EventCompletedContainer = styled.div`
     flex-direction: column;
     align-items: center;
     padding-block: 2rem;
+
+    ${media.mobile`
+        padding-block: 1.5rem;
+    `}
+
 `;

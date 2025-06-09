@@ -1,1 +1,1 @@
-export { default as UserNavigationToggle } from "./UserNavigationToggle";
+export { default as UserNavigationToggle } from "./component";

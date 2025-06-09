@@ -1,2 +1,2 @@
-export { default as UnderlineFilterGroup } from "./UnderlineFilterGroup";
+export { default as UnderlineFilterGroup } from "./component";
 export type { UnderlineFilterOption } from "./types";

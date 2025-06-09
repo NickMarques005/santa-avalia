@@ -24,7 +24,7 @@ const SignInForm = (props: SignInFormProps) => {
                 <ExplanationBlock
                     title={"Entrar"}
                     subTitle={`como ${props.userRole || "funcionário"}`}
-                    variant={"light"}
+                    variant={"default"}
                 />
             </Styled.TitleContainer>
 

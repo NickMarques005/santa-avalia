@@ -1,2 +1,2 @@
-export { default as CircleLogoApp } from './CircleLogoApp';
+export { default as CircleLogoApp } from './component';
 export * from './types';

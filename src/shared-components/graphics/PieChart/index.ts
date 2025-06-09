@@ -1,2 +1,2 @@
-export { default as PieChart } from "./PieChart";
+export { default as PieChart } from "./component";
 export * from "./types";

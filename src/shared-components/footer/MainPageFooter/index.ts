@@ -1,1 +1,1 @@
-export { default as MainPageFooter } from "./MainPageFooter";
+export { default as MainPageFooter } from "./component";

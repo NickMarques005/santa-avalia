@@ -4,7 +4,7 @@ export const PageContainer = styled.div`
     height: 100vh;
     display: flex;
     flex-direction: column;
-    background: linear-gradient(-30deg, #681e21, #211e4c);
+    background: linear-gradient(-30deg, #681e21,rgb(34, 12, 13));
 `;
 
 export const ContentContainer = styled.div`

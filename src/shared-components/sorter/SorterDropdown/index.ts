@@ -1,1 +1,1 @@
-export { default as SorterDropdown } from "./SorterDropdown";
+export { default as SorterDropdown } from "./component";

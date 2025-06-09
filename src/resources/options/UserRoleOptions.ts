@@ -4,7 +4,8 @@ export interface RoleOption {
     role: UserRole;
     label: string;
     iconName: string;
-    optionVariant?: string;
+    colorVariant?: string;
+    positionVariant?: string;
 }
 
 export const userRoleOptions: RoleOption[] = [
@@ -12,18 +13,21 @@ export const userRoleOptions: RoleOption[] = [
         role: "avaliador",
         label: "Avaliador",
         iconName: "FaClipboardCheck",
-        optionVariant: "role-option-position-up custom-dark-red"
+        positionVariant: "up",
+        colorVariant: "dark-red"
     },
     {
         role: "administrador",
         label: "Administrador",
         iconName: "FaUserGear",
-        optionVariant: "role-option-position-down custom-dark-red"
+        positionVariant: "down",
+        colorVariant: "dark-red"
     },
     {
         role: "gerente",
         label: "Gerente",
         iconName: "FaUserTie",
-        optionVariant: "role-option-position-up custom-dark-red"
+        positionVariant: "up",
+        colorVariant: "dark-red"
     }
 ];

@@ -21,8 +21,10 @@ const SignInLayout = () => {
 
     const signInBackgroundImage = images.generic_images.background.sign_in_santa_background;
 
+    const authBackground = userRole === "administrador" ? "custom-admin-background" : "custom-default-background";
+
     return (
-        <Styled.Container userRole={userRole}>
+        <Styled.Container className={`authContainer ${authBackground}`}>
             <AuthenticationHeader clearRole={clearRole} />
             <Styled.Content>
                 <SignInCard

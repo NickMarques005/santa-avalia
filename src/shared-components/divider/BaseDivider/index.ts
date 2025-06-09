@@ -1,1 +1,1 @@
-export { default as BaseDivider } from './BaseDivider';
+export { default as BaseDivider } from './component';

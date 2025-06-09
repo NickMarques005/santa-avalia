@@ -1,15 +1,10 @@
 /**
- * Estilos globais
- */
-import "./globals.css";
-
-/**
- * Componentes específicos
+ * Estilos CSS Puro de Componentes específicos
  */
 import "./components/swiper.css"        // Swiper
 import "./components/calendar.css"      // Calendar
 
 /**
- * Seções do App
+ * Estilos CSS Puro de Seções do App
  */
 //import "./sections/auth-section.css"    // Autenticação

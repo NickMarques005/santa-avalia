@@ -1,8 +1,12 @@
 import Wave from 'react-wavify';
 import * as Styled from './WaveBackground.styled';
 import { WaveBackgroundProps } from './types';
+import { useWaveOptions } from './hooks/useWaveOptions';
 
 const WaveBackground = ({ topOffset }: WaveBackgroundProps) => {
+
+    const { wave1, wave2, wave3 } = useWaveOptions();
+
     return (
         <Styled.WaveBackground>
             {/* Onda 1 - Vermelha clara */}
@@ -10,12 +14,7 @@ const WaveBackground = ({ topOffset }: WaveBackgroundProps) => {
                 as={Wave}
                 style={{ top: topOffset }}
                 fill="url(#lightRedGradient)"
-                options={{
-                    height: 100,
-                    amplitude: 25,
-                    speed: 0.15,
-                    points: 5,
-                }}
+                options={wave1}
                 opacity={0.3}
             >
                 <defs>
@@ -31,12 +30,7 @@ const WaveBackground = ({ topOffset }: WaveBackgroundProps) => {
                 as={Wave}
                 style={{ top: topOffset }}
                 fill="url(#blueGradient)"
-                options={{
-                    height: 60,
-                    amplitude: 30,
-                    speed: 0.2,
-                    points: 4,
-                }}
+                options={wave2}
                 opacity={0.5}
             >
                 <defs>
@@ -52,12 +46,7 @@ const WaveBackground = ({ topOffset }: WaveBackgroundProps) => {
                 as={Wave}
                 style={{ top: topOffset }}
                 fill="url(#redGradient)"
-                options={{
-                    height: 40,
-                    amplitude: 40,
-                    speed: 0.25,
-                    points: 3,
-                }}
+                options={wave3}
                 opacity={0.9}
             >
                 <defs>

@@ -1,3 +1,5 @@
+
+import media from "@/styles/styled/media";
 import styled from "styled-components";
 
 export const MainContainer = styled.div`
@@ -7,6 +9,10 @@ export const MainContainer = styled.div`
     width: 100%;
     background-color: #f8f8f8;
     align-items: center;
+    
+    ${media.laptop`
+        min-width: auto;
+    `}
 `;
 
 export const MainHeroWrapper = styled.div`
@@ -20,6 +26,13 @@ export const MainHeroWrapper = styled.div`
     overflow: hidden;
     clip-path: ellipse(120% 95% at center top);
     background: linear-gradient(0deg, #c15052, #080305);
+
+    ${media.laptop`
+        padding: 4rem 1rem;
+        clip-path: ellipse(200% 98% at center top);;
+        flex-direction: column;
+        height: auto;
+    `}
 `;
 
 export const InitialContentGrid = styled.div`
@@ -29,6 +42,13 @@ export const InitialContentGrid = styled.div`
     position: relative;
     top: -1rem;
     justify-content: center;
+
+    ${media.laptop`
+        width: 90%;
+        height: 85%;
+        flex-direction: column;
+        top: 0;
+    `}
 `;
 
 export const InitContainer = styled.div`
@@ -40,10 +60,10 @@ export const InitContainer = styled.div`
     position: relative;
     top: -15px;
 
-    @media (max-width: 1024px) {
+    ${media.laptop`
         grid-template-columns: 1fr;
-        gap: 2rem;
-    }
+        position: static;
+    `}
 `;
 
 export const PurposeWrapper = styled.div`
@@ -51,6 +71,11 @@ export const PurposeWrapper = styled.div`
     flex-direction: column;
     padding: 2rem;
     gap: 2rem;
+
+    ${media.mobile`
+        padding: 1rem;
+        gap: 1.5rem;
+    `}
 `;
 
 export const Divider = styled.div`
@@ -62,6 +87,11 @@ export const Divider = styled.div`
 
 export const HighlightsWrapper = styled.div`
     width: 100%;
+    padding: 2rem 0;
+
+    ${media.mobile`
+        padding: 1rem 0;
+    `}
 `;
 
 export const CTAWrapper = styled.div`
@@ -69,4 +99,8 @@ export const CTAWrapper = styled.div`
     flex-direction: column;
     gap: 8rem;
     width: 100%;
+
+    ${media.mobile`
+        gap: 4rem;
+    `}
 `;

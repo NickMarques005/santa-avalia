@@ -1,0 +1,1 @@
+export { default as NoNoticesFound } from "./component";

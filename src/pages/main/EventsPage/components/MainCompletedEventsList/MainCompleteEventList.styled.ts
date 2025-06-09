@@ -2,10 +2,10 @@ import media from "@/styles/styled/media";
 import styled from "styled-components";
 
 export const Container = styled.div`
-    width: 99vw;
+    width: 98%;
 
     ${media.laptop`
-        width: 100vw;
+        width: 100%;
         padding: 0 1rem;
     `} 
 

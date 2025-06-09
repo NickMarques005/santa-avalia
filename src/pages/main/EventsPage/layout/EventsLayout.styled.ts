@@ -18,6 +18,7 @@ export const Wrapper = styled.div`
     height: 120vh;
     min-height: 800px;
     width: 100%;
+    min-width: 340px;
     overflow: hidden;
     clip-path: ellipse(120% 95% at center top);
     background: linear-gradient(0deg, #c15052, #080305);
@@ -53,6 +54,10 @@ export const PendingEventsCard = styled.div`
     z-index: 3;
     box-shadow: rgba(208, 186, 186, 0.191) 0px 10px 15px;
     margin-bottom: 12vh;
+    
+    ${media.laptop`
+        width: 95%;
+    `}
 
     ${media.tablet`
         padding: 3rem;
@@ -73,7 +78,7 @@ export const TitleContainer = styled.div`
     margin-bottom: 10px;
 
     h2 {
-        font-size: clamp(1.4rem, 2vw + 0.5rem, 2rem);
+        font-size: clamp(1.4rem, 2vw + 0.5rem, 1.8rem);
         color: #685454;
         text-align: center;
 

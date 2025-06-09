@@ -18,7 +18,7 @@ export const Section = styled.div`
         left: 50%;
         transform: translate(-50%, -50%);
         z-index: 0;
-        opacity: 0.3;
+        opacity: 0.4;
         height: 100vh;
         min-height: 750px;
         width: 140vw;

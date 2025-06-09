@@ -1,0 +1,1 @@
+export { default as MyEventsCalendar } from "./component";

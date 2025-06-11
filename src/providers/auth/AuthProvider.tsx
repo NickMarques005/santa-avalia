@@ -1,9 +1,9 @@
 import { createContext, useContext } from "react";
-import { useLoading } from "@/hooks/loading/useLoading";
+import { useLoading } from "@/shared/hooks/loading/useLoading";
 import { useUser } from "../user/UserProvider";
 import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
-import { useRequestToast } from "@/hooks/toast/useRequestToast";
-import { useAuthService } from "@/hooks/api/auth/useAuthService";
+import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
+import { useAuthService } from "@/shared/hooks/api/auth/useAuthService";
 
 interface AuthContextType {
     logoutUser: (navigateTo?: () => Promise<void>) => Promise<void>;

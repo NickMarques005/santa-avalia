@@ -1,5 +1,5 @@
 
-import { NotificationToast } from "@/shared-components/toast/NotificationToast";
+import { NotificationToast } from "@/shared/components/toast/NotificationToast";
 import { toast } from "react-hot-toast";
 
 export const notificationToastService = {

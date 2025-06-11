@@ -1,7 +1,7 @@
 
 import { SingleSignOnContainerProps } from "./types";
 import * as Styled from "./component.styled";
-import { SSOButton } from "@/shared-components/toggle/button/SSOButton";
+import { SSOButton } from "@/shared/components/toggle/button/SSOButton";
 
 const SingleSignOnContainer = ({
     onGoogleSignIn,

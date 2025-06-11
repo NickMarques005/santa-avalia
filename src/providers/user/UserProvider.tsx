@@ -1,8 +1,8 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import { UserData } from "@/types/user/user";
-import { useLoading } from "@/hooks/loading/useLoading";
+import { useLoading } from "@/shared/hooks/loading/useLoading";
 import { Response } from '@/types/api/response';
-import { useUserService } from "@/hooks/api/user/useUserService";
+import { useUserService } from "@/shared/hooks/api/user/useUserService";
 
 interface UserContextType {
     user: UserData | null;

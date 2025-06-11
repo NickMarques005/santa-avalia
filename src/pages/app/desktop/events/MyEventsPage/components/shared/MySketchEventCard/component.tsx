@@ -1,7 +1,7 @@
-import { BaseIcon } from "@/shared-components/icon/BaseIcon";
+import { BaseIcon } from "@/shared/components/icon/BaseIcon";
 import * as Styled from "./component.styled";
 import { MySketchEventCardProps } from "./types";
-import { BaseDivider } from "@/shared-components/divider/BaseDivider";
+import { BaseDivider } from "@/shared/components/divider/BaseDivider";
 
 const MySketchEventCard = ({ event, onEdit }: MySketchEventCardProps) => {
   const hasImage = !!event.image?.trim();

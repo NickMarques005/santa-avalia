@@ -1,8 +1,8 @@
 import React from "react";
 import styles from "./activityFeedSection.module.css";
 import { ActivityFeedItem } from "@/types/features/activity-feed/activityFeed";
-import { formatRelativeTimeFromNow } from "@/utils/date/formatDate";
-import { useActivityFeedRedirect } from "@/hooks/navigation/redirects/useActivityFeedRedirect";
+import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
+import { useActivityFeedRedirect } from "@/shared/hooks/navigation/redirects/useActivityFeedRedirect";
 
 interface Props {
     items: ActivityFeedItem[];

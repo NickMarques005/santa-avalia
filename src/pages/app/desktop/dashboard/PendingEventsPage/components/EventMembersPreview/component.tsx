@@ -1,5 +1,5 @@
-import { AvatarGroup } from '@/shared-components/avatar/AvatarGroup';
-import { getRoleAvatarColor } from '@/utils/ui/colors/getRoleAvatarColor';
+import { AvatarGroup } from '@/shared/components/avatar/AvatarGroup';
+import { getRoleAvatarColor } from '@/shared/utils/ui/colors/getRoleAvatarColor';
 
 import * as Styled from './component.styled';
 import { EventMembersPreviewProps } from './types';

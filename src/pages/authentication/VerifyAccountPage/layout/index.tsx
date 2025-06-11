@@ -1,10 +1,10 @@
 import { PuffLoader } from "react-spinners";
-import { useResendAccountVerification } from "@/hooks/auth/useResendAccountVerification";
-import { useMainNavigation } from "@/hooks/navigation/nav-types/useMainNavigation";
-import { useVerifyAccount } from "@/hooks/auth/useVerifyAccount";
-import { BaseLogoApp } from "@/shared-components/logo/BaseLogoApp";
-import { FormInputField } from "@/shared-components/input/FormInputField";
-import { BaseButton } from "@/shared-components/toggle/button/DefaultButton";
+import { useResendAccountVerification } from "@/shared/hooks/auth/useResendAccountVerification";
+import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
+import { useVerifyAccount } from "@/shared/hooks/auth/useVerifyAccount";
+import { BaseLogoApp } from "@/shared/components/logo/BaseLogoApp";
+import { FormInputField } from "@/shared/components/input/FormInputField";
+import { BaseButton } from "@/shared/components/toggle/button/DefaultButton";
 
 import * as Styled from "./layout.styled";
 

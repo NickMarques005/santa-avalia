@@ -1,6 +1,6 @@
 import { AuthPromptRedirectProps } from "./types";
 import * as Styled from "./component.styled";
-import { AuthLink } from "@/shared-components/toggle/link/AuthLink";
+import { AuthLink } from "@/shared/components/toggle/link/AuthLink";
 
 const AuthPromptRedirect = ({
     promptText,

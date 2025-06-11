@@ -1,4 +1,4 @@
-import { GenericButton } from '@/shared-components/toggle/button/GenericButton';
+import { GenericButton } from '@/shared/components/toggle/button/GenericButton';
 import { SeeEventsContainerProps } from './types';
 import * as Styled from './SeeEventsContainer.styled';
 

@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { formatHourFromISOString } from '@/utils/date/formatDate';
-import { BaseIcon } from '@/shared-components/icon/BaseIcon';
+import { formatHourFromISOString } from '@/shared/utils/date/formatDate';
+import { BaseIcon } from '@/shared/components/icon/BaseIcon';
 import { CalendarEventCard } from '../CalendarEventCard';
 import { CalendarEventPreviewProps } from './types';
 import * as Styled from './component.styled';

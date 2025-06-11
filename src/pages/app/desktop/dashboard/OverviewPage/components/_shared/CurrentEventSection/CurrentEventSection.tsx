@@ -1,6 +1,6 @@
 import React from 'react';
-import { BaseIcon } from '@/shared-components/icon/BaseIcon';
-import images from '@/utils/ui/images/images';
+import { BaseIcon } from '@/shared/components/icon/BaseIcon';
+import images from '@/shared/utils/ui/images/images';
 
 import * as Styled from './CurrentEventSection.styled';
 import { CurrentEventSectionProps } from './types';

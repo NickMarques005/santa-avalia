@@ -1,8 +1,8 @@
-import { BaseIcon } from "@/shared-components/icon/BaseIcon";
+import { BaseIcon } from "@/shared/components/icon/BaseIcon";
 import { MyEventCardListTypeProps } from "./types";
 
 import * as Styled from "./component.styled";
-import { BaseDivider } from "@/shared-components/divider/BaseDivider";
+import { BaseDivider } from "@/shared/components/divider/BaseDivider";
 
 const MyEventCardListType = ({ event }: MyEventCardListTypeProps) => {
     const hasValidImage = !!event.image && event.image.trim() !== "";

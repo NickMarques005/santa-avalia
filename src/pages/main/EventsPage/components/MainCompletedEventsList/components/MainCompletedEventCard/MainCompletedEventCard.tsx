@@ -3,15 +3,15 @@ import {
     formatDateRange,
     formatMonthShort,
     formatYear,
-} from '@/utils/date/formatDate';
+} from '@/shared/utils/date/formatDate';
 
-import { BaseIcon } from '@/shared-components/icon/BaseIcon';
+import { BaseIcon } from '@/shared/components/icon/BaseIcon';
 
 import * as Styled from './MainCompletedEventCard.styled';
 
 import { MainCompletedEventCardProps } from './types';
-import { BaseDivider } from '@/shared-components/divider/BaseDivider';
-import { useBreakpoint } from '@/hooks/ui/useBreakpoint';
+import { BaseDivider } from '@/shared/components/divider/BaseDivider';
+import { useBreakpoint } from '@/shared/hooks/ui/useBreakpoint';
 
 const MainCompletedEventCard = ({ event }: MainCompletedEventCardProps) => {
     const breakpoint = useBreakpoint();

@@ -1,5 +1,5 @@
-import images from "@/utils/ui/images/images";
-import { IconBubble } from "@/shared-components/bubble/IconBubble";
+import images from "@/shared/utils/ui/images/images";
+import { IconBubble } from "@/shared/components/bubble/IconBubble";
 import AuthPaths from "@/resources/paths/authPaths";
 
 import * as Styled from "./component.styled";

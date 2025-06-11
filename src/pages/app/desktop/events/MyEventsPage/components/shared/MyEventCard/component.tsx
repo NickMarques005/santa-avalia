@@ -1,6 +1,6 @@
-import { BaseIcon } from "@/shared-components/icon/BaseIcon";
+import { BaseIcon } from "@/shared/components/icon/BaseIcon";
 import * as Styled from "./component.styled";
-import { BaseDivider } from "@/shared-components/divider/BaseDivider";
+import { BaseDivider } from "@/shared/components/divider/BaseDivider";
 import { MyEventCardProps } from "./types";
 
 const MyEventCard = ({ event }: MyEventCardProps) => {

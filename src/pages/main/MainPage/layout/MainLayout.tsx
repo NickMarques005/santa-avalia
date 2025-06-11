@@ -1,6 +1,6 @@
 import * as Styled from "./MainLayout.styled";
-import { useMainNavigation } from "@/hooks/navigation/nav-types/useMainNavigation";
-import { useStartAppHandling } from "@/hooks/main/useStartAppHandling";
+import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
+import { useStartAppHandling } from "@/shared/hooks/main/useStartAppHandling";
 import { CTASection } from "../components/CTASection";
 import { HeroSection } from "../components/HeroSection";
 import { ModelSection } from "../components/ModelSection";
@@ -8,7 +8,7 @@ import { PurposeEventSection } from "../components/PurposeEventSection";
 import { PurposeFormBuilderSection } from "../components/PurposeFormBuilderSection";
 import { HighlightsSection } from "../components/HighlightsSection";
 import { WaveBackground } from "../../shared-page-structures/background/WaveBackground";
-import { useBreakpoint } from "@/hooks/ui/useBreakpoint";
+import { useBreakpoint } from "@/shared/hooks/ui/useBreakpoint";
 
 const MainLayout = () => {
     const { navigateToEvents } = useMainNavigation();

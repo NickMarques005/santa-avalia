@@ -1,5 +1,5 @@
 
-import media from "@/styles/styled/media";
+import media from "@/shared/styles/styled/media";
 import styled from "styled-components";
 
 export const MainContainer = styled.div`

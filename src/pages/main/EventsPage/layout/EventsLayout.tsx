@@ -1,11 +1,11 @@
 
 
-import { mockEvents } from '@/mocks/overviewMockData';
-import { mockCompletedEvents } from '@/mocks/completedEventsMockData';
+import { mockEvents } from '@/shared/mocks/overviewMockData';
+import { mockCompletedEvents } from '@/shared/mocks/completedEventsMockData';
 
 import * as Styled from './EventsLayout.styled';
 import { WaveBackground } from '../../shared-page-structures/background/WaveBackground';
-import { BaseDivider } from '@/shared-components/divider/BaseDivider';
+import { BaseDivider } from '@/shared/components/divider/BaseDivider';
 import { MainCompletedEventList } from '../components/MainCompletedEventsList';
 import { MainPendingEventsList } from '../components/MainPendingEventsList';
 

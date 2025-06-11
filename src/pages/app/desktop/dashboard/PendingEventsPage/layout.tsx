@@ -1,4 +1,4 @@
-import DefaultDivider from "@/shared-components/divider/BaseDivider/index";
+import DefaultDivider from "@/shared/components/divider/BaseDivider/index";
 import PendingEventFilters from "./components/PendingEventFilters";
 import PendingEventList from "./components/PendingEventList";
 import PendingEventsHeader from "./components/PendingEventsHeader";

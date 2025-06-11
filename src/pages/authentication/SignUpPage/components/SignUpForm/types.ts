@@ -1,8 +1,8 @@
 import { UserRole } from "@/types/auth/userRole";
 import { ShowPasswordSignUpState, SignUpFormState } from "@/types/auth/authForm";
-import { UseGoogleProviderLogic } from "@/hooks/auth/useGoogleProvider";
-import { UseMicrosoftProviderLogic } from "@/hooks/auth/useMicrosoftProvider";
-import { UseUnisantaProviderLogic } from "@/hooks/auth/useUnisantaProvider";
+import { UseGoogleProviderLogic } from "@/shared/hooks/auth/useGoogleProvider";
+import { UseMicrosoftProviderLogic } from "@/shared/hooks/auth/useMicrosoftProvider";
+import { UseUnisantaProviderLogic } from "@/shared/hooks/auth/useUnisantaProvider";
 
 export interface SignUpFormProps {
   signUpForm: SignUpFormState;

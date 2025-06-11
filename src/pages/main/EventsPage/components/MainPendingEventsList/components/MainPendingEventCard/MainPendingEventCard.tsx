@@ -2,9 +2,9 @@ import {
     formatHourFromISOString, 
     formatMonthDayFromISOString, 
     formatWeekDayFromISOString 
-} from '@/utils/date/formatDate';
+} from '@/shared/utils/date/formatDate';
 
-import { BaseIcon } from '@/shared-components/icon/BaseIcon';
+import { BaseIcon } from '@/shared/components/icon/BaseIcon';
 import { MainPendingEventCardProps } from './types';
 
 import * as Styled from './MainPendingEventCard.styled';

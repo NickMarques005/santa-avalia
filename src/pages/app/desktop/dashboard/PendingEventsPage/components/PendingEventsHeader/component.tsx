@@ -1,5 +1,5 @@
 import { DesktopTopicHeader } from "@/pages/app/desktop/_shared/DesktopTopicHeader";
-import { BaseIcon } from "@/shared-components/icon/BaseIcon";
+import { BaseIcon } from "@/shared/components/icon/BaseIcon";
 import { CalendarButton } from "./component.styled";
 
 const PendingEventsHeader = () => {

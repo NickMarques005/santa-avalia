@@ -1,5 +1,5 @@
-import media from '@/styles/styled/media';
-import { flexCenter } from '@/styles/styled/mixins';
+import media from '@/shared/styles/styled/media';
+import { flexCenter } from '@/shared/styles/styled/mixins';
 import styled from 'styled-components';
 
 export const Container = styled.div`

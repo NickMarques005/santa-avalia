@@ -1,12 +1,12 @@
 
 import { useUserRole } from "@/providers/auth/UserRoleProvider";
-import { useSignUpForm } from "@/hooks/auth/useSignUpForm";
-import { useGoogleProvider } from "@/hooks/auth/useGoogleProvider";
-import { useMicrosoftProvider } from "@/hooks/auth/useMicrosoftProvider";
-import { useUnisantaProvider } from "@/hooks/auth/useUnisantaProvider";
+import { useSignUpForm } from "@/shared/hooks/auth/useSignUpForm";
+import { useGoogleProvider } from "@/shared/hooks/auth/useGoogleProvider";
+import { useMicrosoftProvider } from "@/shared/hooks/auth/useMicrosoftProvider";
+import { useUnisantaProvider } from "@/shared/hooks/auth/useUnisantaProvider";
 import * as Styled from "./layout.styled";
 import "@styles/sections/auth-section.css";
-import { AuthenticationHeader } from "@/shared-components/header/AuthenticationHeader";
+import { AuthenticationHeader } from "@/shared/components/header/AuthenticationHeader";
 import { SignUpForm } from "../components/SignUpForm";
 
 const SignUpLayout = () => {

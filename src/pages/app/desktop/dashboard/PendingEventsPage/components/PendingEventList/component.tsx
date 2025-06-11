@@ -1,6 +1,6 @@
 import { PendingEventCard } from "../PendingEventCard";
 import * as Styled from "./component.styled";
-import mockPendingEvents from "@/mocks/pendingEventsMockData";
+import mockPendingEvents from "@/shared/mocks/pendingEventsMockData";
 
 const PendingEventList = () => {
   return (

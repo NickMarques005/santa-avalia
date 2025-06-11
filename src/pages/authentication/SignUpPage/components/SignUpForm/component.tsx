@@ -2,10 +2,10 @@ import * as Styled from "./component.styled";
 import { SignUpFormProps } from "./types";
 
 import AuthPaths from "@/resources/paths/authPaths";
-import { ExplanationBlock } from "@/shared-components/explanation/ExplanationBlock";
-import { FormInputField } from "@/shared-components/input/FormInputField";
-import { AuthButton } from "@/shared-components/toggle/button/AuthButton";
-import { signUpFormInputs } from "@/constants/inputs/auth/SignUpForm.inputs";
+import { ExplanationBlock } from "@/shared/components/explanation/ExplanationBlock";
+import { FormInputField } from "@/shared/components/input/FormInputField";
+import { AuthButton } from "@/shared/components/toggle/button/AuthButton";
+import { signUpFormInputs } from "@/shared/constants/inputs/auth/SignUpForm.inputs";
 import { ShowPasswordSignUpState } from "@/types/auth/authForm";
 import { SingleSignOnContainer } from "@/pages/authentication/_shared-components/SingleSignOnContainer";
 import { AuthPromptRedirect } from "@/pages/authentication/_shared-components/AuthPromptRedirect";

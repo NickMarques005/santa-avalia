@@ -1,9 +1,9 @@
-import DefaultDivider from '@/shared-components/divider/BaseDivider';
+import DefaultDivider from '@/shared/components/divider/BaseDivider';
 import WaveBackground from '../shared-page-structures/background/WaveBackground';
 import styles from './eventsLayout.module.css';
 import MainPendingEventsList from './components/MainPendingEventsList';
-import { mockEvents } from '@/mocks/overviewMockData';
-import { mockCompletedEvents } from '@/mocks/completedEventsMockData';
+import { mockEvents } from '@/shared/mocks/overviewMockData';
+import { mockCompletedEvents } from '@/shared/mocks/completedEventsMockData';
 import MainCompletedEventList from './components/MainCompletedEventsList';
 
 const EventsLayout = () => {

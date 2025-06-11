@@ -1,5 +1,5 @@
-import { UnderlineFilterGroup } from '@/shared-components/filter/UnderlineFilterGroup';
-import { importantNoticeFilterOptions } from '@/constants/options/filter/desktop/ImportantNoticeFilter.options';
+import { UnderlineFilterGroup } from '@/shared/components/filter/UnderlineFilterGroup';
+import { importantNoticeFilterOptions } from '@/shared/constants/options/filter/desktop/ImportantNoticeFilter.options';
 import { ImportantNoticeFiltersProps } from './types';
 
 const ImportantNoticeFilters = ({ selected, onChange }: ImportantNoticeFiltersProps) => {

@@ -1,6 +1,6 @@
 
-import { BaseIcon } from "@/shared-components/icon/BaseIcon";
-import { formatHourFromISOString, formatRelativeTimeFromNow } from "@/utils/date/formatDate";
+import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import { formatHourFromISOString, formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import styles from "./quickNotificationSection.module.css";
 import { NotificationStructure } from "@/types/features/notification/notification";
 

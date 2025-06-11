@@ -1,4 +1,4 @@
-import StackedBarChart, { BarConfig } from "@/shared-components/graphics/StackedBarChart/index";
+import StackedBarChart, { BarConfig } from "@/shared/components/graphics/StackedBarChart/index";
 import React from "react";
 
 type ChartData = {

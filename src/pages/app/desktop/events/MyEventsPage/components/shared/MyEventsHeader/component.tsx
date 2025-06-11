@@ -1,4 +1,4 @@
-import { BaseIcon } from "@/shared-components/icon/BaseIcon";
+import { BaseIcon } from "@/shared/components/icon/BaseIcon";
 import { DesktopTopicHeader } from "@/pages/app/desktop/_shared/DesktopTopicHeader";
 import * as Styled from "./component.styled";
 

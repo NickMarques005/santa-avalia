@@ -1,9 +1,9 @@
-import { BaseIcon } from "@/shared-components/icon/BaseIcon";
-import { formatHourFromISOString } from "@/utils/date/formatDate";
-import { AvatarGroup } from "@/shared-components/avatar/AvatarGroup";
+import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import { formatHourFromISOString } from "@/shared/utils/date/formatDate";
+import { AvatarGroup } from "@/shared/components/avatar/AvatarGroup";
 import * as Styled from "./component.styled";
 import { CalendarEventCardProps } from "./types";
-import { BaseDivider } from "@/shared-components/divider/BaseDivider";
+import { BaseDivider } from "@/shared/components/divider/BaseDivider";
 
 const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
   const { name, description, startDate, location, image, members } = event;

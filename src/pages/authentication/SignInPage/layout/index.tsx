@@ -1,15 +1,15 @@
 
 import { useUserRole } from "@/providers/auth/UserRoleProvider";
-import images from "@/utils/ui/images/images";
+import images from "@/shared/utils/ui/images/images";
 
-import { useSignInForm } from "@/hooks/auth/useSignInForm";
-import { useGoogleProvider } from "@/hooks/auth/useGoogleProvider";
-import { useMicrosoftProvider } from "@/hooks/auth/useMicrosoftProvider";
-import { useUnisantaProvider } from "@/hooks/auth/useUnisantaProvider";
+import { useSignInForm } from "@/shared/hooks/auth/useSignInForm";
+import { useGoogleProvider } from "@/shared/hooks/auth/useGoogleProvider";
+import { useMicrosoftProvider } from "@/shared/hooks/auth/useMicrosoftProvider";
+import { useUnisantaProvider } from "@/shared/hooks/auth/useUnisantaProvider";
 
 import * as Styled from "./layout.styled";
 import { SignInCard } from "../components/SignInCard";
-import { AuthenticationHeader } from "@/shared-components/header/AuthenticationHeader";
+import { AuthenticationHeader } from "@/shared/components/header/AuthenticationHeader";
 
 const SignInLayout = () => {
     const { userRole, clearRole } = useUserRole();

@@ -7,11 +7,11 @@ import { MdCheckCircle, MdHistory } from "react-icons/md";
 import { useUser } from "@/providers/user/UserProvider";
 import EvaluationOverviewSection from "./components/evaluator/EventOverviewSection";
 import QuickNotificationSection from "./components/_shared/QuickNotificationSection";
-import { mockNotifications } from "@/mocks/notificationMockData";
+import { mockNotifications } from "@/shared/mocks/notificationMockData";
 import ChecklistSection from "./components/_shared/ChecklistSection";
-import { mockChecklistTasks } from "@/mocks/checklistMockData";
+import { mockChecklistTasks } from "@/shared/mocks/checklistMockData";
 import ActivityFeedSection from "./components/_shared/ActivityFeedSection";
-import { mockActivityFeed } from "@/mocks/activityFeedMockData";
+import { mockActivityFeed } from "@/shared/mocks/activityFeedMockData";
 import { CurrentEventSection } from "./components/_shared/CurrentEventSection";
 
 const OverviewLayout: React.FC = () => {

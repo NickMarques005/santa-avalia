@@ -1,4 +1,4 @@
-import { BaseIcon } from '@/shared-components/icon/BaseIcon';
+import { BaseIcon } from '@/shared/components/icon/BaseIcon';
 import * as Styled from './component.styled';
 
 const NoNoticesFound = () => {

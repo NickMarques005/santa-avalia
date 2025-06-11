@@ -1,5 +1,5 @@
-import { BaseIcon } from "@/shared-components/icon/BaseIcon";
-import { formatFullDateTime, formatHourFromISOString } from "@/utils/date/formatDate";
+import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import { formatFullDateTime, formatHourFromISOString } from "@/shared/utils/date/formatDate";
 import { EventMembersPreview } from "../EventMembersPreview";
 import { PendingEventCardProps } from "./types";
 import * as Styled from "./component.styled";

@@ -1,7 +1,7 @@
 import React from "react";
 import { BaseIcon } from "@/shared/components/icon/BaseIcon";
 import { userMainOptions } from "@/resources/options/UserMainOptions";
-import { useAuth } from "@/providers/auth/AuthProvider";
+import { useAuth } from "@/app/providers/auth/AuthProvider";
 import { useAuthNavigation } from "@/shared/hooks/navigation/nav-types/useAuthNavigation";
 import { useUserOptionHandler } from "@/shared/hooks/options/useUserOptionHandler";
 

@@ -1,4 +1,4 @@
-import { useUser } from "@/providers/user/UserProvider";
+import { useUser } from "@/app/providers/user/UserProvider";
 import { useAppNavigation } from "../navigation/nav-types/useAppNavigation"
 import { useAuthNavigation } from "../navigation/nav-types/useAuthNavigation";
 

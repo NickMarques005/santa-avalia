@@ -28,39 +28,34 @@
       "@/*": [
         "./*"
       ],
-      "@hooks/*": [
-        "./hooks/*"
-      ],
-      "@assets/*": [
-        "./assets/*"
-      ],
-      "@constants/*": [
-        "./constants/*"
-      ],
-      "@pages/*": [
-        "./pages/*"
-      ],
-      "@providers/*": [
-        "./providers/*"
-      ],
-      "@resources/*": [
-        "./resources/*"
-      ],
-      "@router/*": [
-        "./router/*"
-      ],
-      "@styles/*": [
-        "./styles/*"
-      ],
-      "@types/*": [
-        "./types/*"
-      ],
-      "@utils/*": [
-        "./utils/*"
-      ],
-      "@shared-components/*": [
-        "./shared-components/*"
-      ]
+      // Diretório da aplicação base
+      "@app/*": ["./app/*"],
+      "@providers/*": ["./app/providers/*"],
+      "@router/*": ["./app/router/*"],
+
+      // Funcionalidades específicas
+      "@features/*": ["./features/*"],
+      "@desktop-feature/*": ["./features/desktop/*"],
+      "@evaluation-feature/*": ["./features/evaluation/*"],
+      "@form-builder-feature/*": ["./features/form-builder/*"],
+      "@auth-feature/*": ["./features/auth/*"],
+      "@error-feature/*": ["./features/error/*"],
+      "@main-feature/*": ["./features/main/*"],
+      "@settings-feature/*": ["./features/settings/*"],
+      "@wait-feature/*": ["./features/wait/*"],
+
+
+      // Recursos
+      "@resources/*": ["./resources/*"],
+
+      // Elementos reutilizáveis
+      "@shared/*": ["./shared/*"],
+      "@shared-components/*": ["./shared/components/*"],
+      "@shared-hooks/*": ["./shared/hooks/*"],
+      "@shared-styles/*": ["./shared/styles/*"],
+      "@shared-types/*": ["./shared/types/*"],
+      "@shared-utils/*": ["./shared/utils/*"],
+      "@shared-mocks/*": ["./shared/mocks/*"]
     },
   },
   "include": [

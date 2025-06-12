@@ -1,4 +1,4 @@
-import { ImportantNoticeFilterValue } from "@/pages/app/desktop/notifications/ImportantNoticesPage/layout";
+import { ImportantNoticeFilterValue } from "@/features/desktop/sub-features/notifications/pages/ImportantNoticesPage/layout";
 import { FilterOption } from "@/types/components/filter";
 
 export const importantNoticeFilterOptions: FilterOption<ImportantNoticeFilterValue>[] = [

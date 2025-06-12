@@ -5,7 +5,7 @@ import { validateField, validateForm } from '@/resources/validations/validateFie
 import { signUpValidationSchema } from '@/resources/validations/auth/signUpValidationSchema';
 import { useNavigate } from "react-router-dom";
 import AuthPaths from '@/resources/paths/authPaths';
-import { useUserRole } from '@/providers/auth/UserRoleProvider';
+import { useUserRole } from '@/app/providers/auth/UserRoleProvider';
 import { Request_SignUpArgs } from '@/types/api/services/serviceAuth';
 import { useAuthService } from '../api/auth/useAuthService';
 

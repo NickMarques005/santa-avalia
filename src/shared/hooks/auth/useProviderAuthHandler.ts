@@ -2,8 +2,8 @@ import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthS
 import { FirebaseError } from "firebase/app";
 import { useRequestToast } from "../toast/useRequestToast";
 import { useDesktopNavigation } from "../navigation/nav-types/useDesktopNavigation";
-import { useUserRole } from "@/providers/auth/UserRoleProvider";
-import { useUser } from "@/providers/user/UserProvider";
+import { useUserRole } from "@/app/providers/auth/UserRoleProvider";
+import { useUser } from "@/app/providers/user/UserProvider";
 import { Response } from "@/types/api/response";
 import { Request_SSOArgs } from "@/types/api/services/serviceAuth";
 import { SSOCredentials } from "@/types/auth/authProvider";

@@ -1,5 +1,5 @@
 import { GenericNavigateParams, useGenericNavigation } from "../useGenericNavigation";
-import { useNavigationProgress } from "@/providers/navigation/NavigationProgressProbider";
+import { useNavigationProgress } from "@/app/providers/navigation/NavigationProgressProbider";
 
 
 export const useNavigationHelpers = () => {

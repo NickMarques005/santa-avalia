@@ -7,9 +7,9 @@ import { signInValidationSchema } from "@/resources/validations/auth/signInValid
 import { LoadingStructure } from "@/types/loading/loading";
 import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
 import { Request_CheckUserAccountArgs } from "@/types/api/services/serviceAuth";
-import { useUser } from "@/providers/user/UserProvider";
+import { useUser } from "@/app/providers/user/UserProvider";
 import { useDesktopNavigation } from "../navigation/nav-types/useDesktopNavigation";
-import { useUserRole } from "@/providers/auth/UserRoleProvider";
+import { useUserRole } from "@/app/providers/auth/UserRoleProvider";
 import { useAuthService } from "../api/auth/useAuthService";
 
 export interface SignInFormLogic {

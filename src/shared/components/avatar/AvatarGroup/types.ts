@@ -1,4 +1,4 @@
-import { AvatarGroupMember } from "@/types/components/avatar";
+import { AvatarGroupMember } from "@/shared-types/components/avatar";
 
 export interface AvatarGroupProps {
     members: AvatarGroupMember[];

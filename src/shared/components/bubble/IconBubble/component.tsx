@@ -1,6 +1,6 @@
 import React from "react";
 import { IconBubbleProps } from "./types";
-import * as Styled from "./component.styled";
+import styles from "./IconBubble.module.scss";
 import { BaseIcon } from "@/shared/components/icon/BaseIcon";
 
 const IconBubble: React.FC<IconBubbleProps> = ({
@@ -14,7 +14,8 @@ const IconBubble: React.FC<IconBubbleProps> = ({
     size = 96
 }) => {
     return (
-        <Styled.BubbleWrapper
+        <div
+            className={styles.bubbleWrapper}
             style={{
                 background: bubbleColor,
                 borderColor: borderColor,
@@ -26,9 +27,9 @@ const IconBubble: React.FC<IconBubbleProps> = ({
                 <BaseIcon name={iconName} size={iconSize} color={iconColor} />
             )}
             {imageSrc && (
-                <Styled.BubbleImage src={imageSrc} alt={altText} />
+                <img src={imageSrc} alt={altText} className={styles.bubbleImage} />
             )}
-        </Styled.BubbleWrapper>
+        </div>
     );
 };
 

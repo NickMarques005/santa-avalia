@@ -1,12 +1,12 @@
 import { AvatarGroupProps } from "./types";
-import * as Styled from "./component.styled";
+import styles from "./AvatarGroup.module.scss";
 import { BaseIcon } from "@/shared/components/icon/BaseIcon";
 
 const AvatarGroup: React.FC<AvatarGroupProps> = ({
     members,
     maxVisible = 3,
     label,
-    size = 40
+    size = 40,
 }) => {
     const overlap = size * 0.575;
 
@@ -19,56 +19,69 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
     const finalLabel = label
         ? label
         : members.length === 1
-        ? "1 membro"
-        : `${members.length} membros`;
+            ? "1 membro"
+            : `${members.length} membros`;
 
     return (
-        <Styled.MembersWrapper>
-            <Styled.AvatarsContainer style={{ width: containerWidth, height: size }}>
+        <div className={styles.membersWrapper}>
+            <div
+                className={styles.avatarsContainer}
+                style={{ width: containerWidth, height: size }}
+            >
                 {visibleMembers.map((member, index) => (
-                    <Styled.AvatarWrapper
+                    <div
                         key={member._id}
+                        className={styles.avatarWrapper}
                         style={{
                             left: `${index * overlap}px`,
                             zIndex: `${index + 1}`,
                             width: size,
-                            height: size
+                            height: size,
                         }}
                     >
                         {member.avatar ? (
-                            <Styled.AvatarImage src={member.avatar} alt={member.name} />
+                            <img
+                                src={member.avatar}
+                                alt={member.name}
+                                className={styles.avatarImage}
+                            />
                         ) : (
-                            <Styled.AvatarPlaceholder
+                            <div
+                                className={styles.avatarPlaceholder}
                                 style={{
                                     backgroundColor: member.color || "#bbb",
                                     width: size,
-                                    height: size
+                                    height: size,
                                 }}
                             >
                                 <BaseIcon name="FaUserLarge" size={size * 0.4} color="#fff" />
-                            </Styled.AvatarPlaceholder>
+                            </div>
                         )}
-                    </Styled.AvatarWrapper>
+                    </div>
                 ))}
 
                 {hasExtra && (
-                    <Styled.AvatarWrapper
+                    <div
+                        className={styles.avatarWrapper}
                         style={{
                             left: `${visibleMembers.length * overlap}px`,
                             zIndex: `${visibleMembers.length + 1}`,
                             width: size,
-                            height: size
+                            height: size,
                         }}
                     >
-                        <Styled.ExtraAvatar style={{ width: size, height: size, fontSize: size * 0.35 }}>
+                        <div
+                            className={styles.extraAvatar}
+                            style={{ width: size, height: size, fontSize: size * 0.35 }}
+                        >
                             +{extraCount}
-                        </Styled.ExtraAvatar>
-                    </Styled.AvatarWrapper>
+                        </div>
+                    </div>
                 )}
-            </Styled.AvatarsContainer>
+            </div>
 
-            <Styled.MembersText>{finalLabel}</Styled.MembersText>
-        </Styled.MembersWrapper>
+            <span className={styles.membersText}>{finalLabel}</span>
+        </div>
     );
 };
 

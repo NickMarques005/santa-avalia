@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useUser } from "@/providers/user/UserProvider";
+import { useUser } from "@/app/providers/user/UserProvider";
 
 export const useMainPageHeader = () => {
   const { user, userLoading } = useUser();

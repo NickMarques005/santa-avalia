@@ -1,0 +1,34 @@
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.logoContainer.custom-presentation img {
+  width: 8.8rem;
+  height: 8.8rem;
+}
+
+.logoImage {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.logoLabel {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #b30000;
+}
+
+.logoLabel.custom-white {
+  color: white;
+}
+
+.logoLinkWrapper {
+  text-decoration: none;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}

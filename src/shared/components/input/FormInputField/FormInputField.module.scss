@@ -1,0 +1,19 @@
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.errorMessage {
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  margin-left: 0.5rem;
+}
+
+.errorMessage.light {
+  color: rgb(247, 177, 177);
+}
+
+.errorMessage.default {
+  color: #ff4d4f;
+}

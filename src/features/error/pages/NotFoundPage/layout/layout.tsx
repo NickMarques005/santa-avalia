@@ -1,6 +1,6 @@
 import { BaseLogoApp } from "@/shared/components/logo/BaseLogoApp";
 import { ExplanationBlock } from "@/shared/components/explanation/ExplanationBlock";
-import { BaseButton } from "@/shared/components/toggle/button/DefaultButton";
+import { BaseButton } from "@/shared/components/toggle/button/BaseButton";
 import * as Styled from "./layout.styled";
 import { useNavigate } from "react-router-dom";
 

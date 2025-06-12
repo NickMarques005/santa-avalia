@@ -1,10 +1,10 @@
 import { NavigationLinksProps } from "./types";
-import * as Styled from "./component.styled";
+import styles from "./NavigationLinks.module.scss";
 import { BaseLink, BaseLinkVariant } from "@/shared/components/toggle/link/BaseLink";
 
 const NavigationLinks = ({ links }: NavigationLinksProps) => {
   return (
-    <Styled.Container>
+    <nav className={styles.container}>
       {links.map((link, index) => (
         <BaseLink
           key={index}
@@ -15,7 +15,7 @@ const NavigationLinks = ({ links }: NavigationLinksProps) => {
           {link.label}
         </BaseLink>
       ))}
-    </Styled.Container>
+    </nav>
   );
 };
 

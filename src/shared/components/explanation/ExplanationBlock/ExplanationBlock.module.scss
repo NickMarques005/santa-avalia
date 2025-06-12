@@ -1,0 +1,38 @@
+.blockWrapper {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  padding-block: 6px;
+  gap: 6px;
+
+  &.light {
+    .title {
+      color: white;
+    }
+
+    .subTitle {
+      color: rgb(214, 200, 200);
+    }
+  }
+
+  &.default {
+    .title {
+        color: #000000;
+    }
+
+    .subTitle {
+        color: #a4adc0;
+    }
+  }
+}
+
+.title {
+  font-size: 32px;
+  margin: 0;
+  line-height: 1;
+}
+
+.subTitle {
+  font-size: 18px;
+  font-weight: 500;
+}

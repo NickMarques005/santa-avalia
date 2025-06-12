@@ -1,7 +1,7 @@
-import * as Styled from "./component.styled";
+import styles from "./BaseDivider.module.scss";
 
 const BaseDivider: React.FC = () => {
-    return <Styled.Divider />;
+  return <div className={styles.divider} />;
 };
 
 export default BaseDivider;

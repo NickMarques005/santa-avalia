@@ -1,4 +1,4 @@
-import * as Styled from "./component.styled";
+import styles from "./DateIndicator.module.scss";
 
 export interface DateIndicatorProps {
   label: string;
@@ -6,9 +6,9 @@ export interface DateIndicatorProps {
 
 const DateIndicator = ({ label }: DateIndicatorProps) => {
   return (
-    <Styled.Container>
-      <Styled.DateLabel>{label}</Styled.DateLabel>
-    </Styled.Container>
+    <div className={styles.container}>
+      <span className={styles.dateLabel}>{label}</span>
+    </div>
   );
 };
 

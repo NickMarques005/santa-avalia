@@ -1,5 +1,5 @@
 import images from "@/shared/utils/ui/images/images";
-import * as Styled from "./component.styled";
+import styles from "./SSOButton.module.scss";
 import { SSOButtonProps } from "./types";
 
 const SSOButton: React.FC<SSOButtonProps> = ({
@@ -24,15 +24,16 @@ const SSOButton: React.FC<SSOButtonProps> = ({
   const providerIcon = getProviderIcon(provider);
 
   return (
-    <Styled.Container
+    <button
       onClick={onClick}
       type={type}
-      $variant={variant}
-      $disabled={disabled}
+      className={`${styles.container} ${styles[variant]} ${
+        disabled ? styles.disabled : ""
+      }`}
       disabled={disabled}
     >
-      <Styled.Icon src={providerIcon} alt={`${provider} logo`} />
-    </Styled.Container>
+      <img className={styles.icon} src={providerIcon} alt={`${provider} logo`} />
+    </button>
   );
 };
 

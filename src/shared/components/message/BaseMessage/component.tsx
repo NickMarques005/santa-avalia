@@ -1,25 +1,33 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
-import Styled from "./component.styled";
-import { BaseMessageProps } from "./types";
 import React from "react";
+import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import styles from "./BaseMessage.module.scss";
+import { BaseMessageProps } from "./types";
+import clsx from "clsx";
 
 const BaseMessage: React.FC<BaseMessageProps> = ({
-    iconName,
-    iconColor,
-    iconSize,
-    messageText,
-    variant,
-    className,
-    style
+  iconName,
+  iconColor,
+  iconSize,
+  messageText,
+  variant,
+  className,
+  style,
 }) => {
-    return (
-        <Styled.MessageContainer variant={variant} className={className} style={style}>
-            {iconName && (
-                <BaseIcon name={iconName} color={iconColor} size={iconSize} />
-            )}
-            <span>{messageText}</span>
-        </Styled.MessageContainer>
-    );
+  return (
+    <div
+      className={clsx(
+        styles.messageContainer,
+        {
+          [styles.customWhite]: variant === "custom-white",
+        },
+        className
+      )}
+      style={style}
+    >
+      {iconName && <BaseIcon name={iconName} color={iconColor} size={iconSize} />}
+      <span>{messageText}</span>
+    </div>
+  );
 };
 
 export default BaseMessage;

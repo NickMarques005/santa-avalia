@@ -4,7 +4,7 @@ import { BaseIconProps } from "../../../types/components/icon";
 import { BaseLogoApp } from "@/shared/components/logo/BaseLogoApp";
 import { GenericButton } from "@/shared/components/toggle/button/GenericButton";
 
-import * as Styled from "./component.styled";
+import styles from "./AuthenticationHeader.module.scss";
 import { AuthenticationHeaderProps } from "./types";
 
 const AuthenticationHeader: React.FC<AuthenticationHeaderProps> = ({
@@ -20,7 +20,7 @@ const AuthenticationHeader: React.FC<AuthenticationHeaderProps> = ({
   };
 
   return (
-    <Styled.Container>
+    <div className={styles.headerContainer}>
       <BaseLogoApp
         type="outline-white"
         variant={variant}
@@ -34,7 +34,7 @@ const AuthenticationHeader: React.FC<AuthenticationHeaderProps> = ({
           variant="no-color"
         />
       )}
-    </Styled.Container>
+    </div>
   );
 };
 

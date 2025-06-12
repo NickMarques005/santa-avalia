@@ -4,7 +4,7 @@ import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNa
 import { useVerifyAccount } from "@/shared/hooks/auth/useVerifyAccount";
 import { BaseLogoApp } from "@/shared/components/logo/BaseLogoApp";
 import { FormInputField } from "@/shared/components/input/FormInputField";
-import { BaseButton } from "@/shared/components/toggle/button/DefaultButton";
+import { BaseButton } from "@/shared/components/toggle/button/BaseButton";
 
 import * as Styled from "./layout.styled";
 

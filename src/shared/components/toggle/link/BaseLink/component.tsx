@@ -1,5 +1,12 @@
-import { BaseLinkProps } from "./types";
-import * as Styled from "./component.styled";
+import styles from "./BaseLink.module.scss";
+import clsx from "clsx";
+import { BaseLinkProps, Variant } from "./types";
+
+const variantClassMap: Record<Variant, string> = {
+  light: styles.light,
+  white: styles.white,
+  "custom-circular-filled-gray": styles.customCircularFilledGray,
+};
 
 const BaseLink = ({
   navigateTo,
@@ -8,11 +15,14 @@ const BaseLink = ({
   isToggle = false,
 }: BaseLinkProps) => {
   return (
-    <Styled.Container $isToggle={isToggle}>
-      <Styled.Link onClick={navigateTo} $variant={variant}>
+    <div className={clsx(styles.container, isToggle && styles.toggle)}>
+      <a
+        onClick={navigateTo}
+        className={clsx(styles.link, variant ? variantClassMap[variant] : null)}
+      >
         {children}
-      </Styled.Link>
-    </Styled.Container>
+      </a>
+    </div>
   );
 };
 

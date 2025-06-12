@@ -1,7 +1,7 @@
 import { BaseLogoApp } from "@/shared/components/logo/BaseLogoApp";
 import { useAuthNavigation } from "@/shared/hooks/navigation/nav-types/useAuthNavigation";
 import { ExplanationBlock } from "@/shared/components/explanation/ExplanationBlock";
-import { BaseButton } from "@/shared/components/toggle/button/DefaultButton";
+import { BaseButton } from "@/shared/components/toggle/button/BaseButton";
 
 import * as Styled from "./layout.styled";
 

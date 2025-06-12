@@ -1,63 +1,34 @@
 import { BaseIcon } from "@/shared/components/icon/BaseIcon";
-import * as Styled from "./component.styled";
+import styles from "./FooterBrandSection.module.scss";
+import { useFooterSocialLinks } from "./hooks/useFooterSocialLinks";
 
 const FooterBrandSection = () => {
+  const { socialLinkGroup } = useFooterSocialLinks();
+
   return (
-    <Styled.LogoSection>
-      <Styled.Logo
-        src={
-          "https://ik.imagekit.io/ogsugi6fx/santa-avalia/unisanta-logo-white.png?updatedAt=1748112728206"
-        }
+    <div className={styles.logoSection}>
+      <img
+        className={styles.logo}
+        src="https://ik.imagekit.io/ogsugi6fx/santa-avalia/unisanta-logo-white.png?updatedAt=1748112728206"
         alt="Logo"
       />
-      <Styled.InfoContainer>
+      <div className={styles.infoContainer}>
         <p>Conectando pessoas, avaliando projetos, impulsionando o futuro.</p>
-        <Styled.SocialIcons>
-          <a
-            href="https://www.facebook.com/universidadesantacecilia"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <BaseIcon name="FaFacebook" color="white" />
-          </a>
-          <a
-            href="https://www.twitter.com/unisantaoficial"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <BaseIcon name="FaTwitter" color="white" />
-          </a>
-          <a
-            href="https://www.youtube.com/user/unisantaweb"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <BaseIcon name="FaYoutube" color="white" />
-          </a>
-          <a
-            href="https://www.instagram.com/unisanta_oficial/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <BaseIcon name="FaInstagram" color="white" />
-          </a>
-          <a
-            href="https://www.linkedin.com/school/universidade-santa-cec%C3%ADlia/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <BaseIcon name="FaLinkedin" color="white" />
-          </a>
-          <a
-            href="https://www.tiktok.com/@unisanta_oficial?lang=pt-BR"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <BaseIcon name="FaTiktok" color="white" />
-          </a>
-        </Styled.SocialIcons>
-      </Styled.InfoContainer>
-    </Styled.LogoSection>
+        <div className={styles.socialIcons}>
+          {socialLinkGroup.map((link) => (
+            <a
+              key={link.name}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={link.name}
+            >
+              <BaseIcon name={link.icon} color="white" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 };
 

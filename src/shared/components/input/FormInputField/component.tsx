@@ -1,6 +1,7 @@
 import { FormInputFieldProps } from "./types";
-import * as Styled from "./component.styled";
+import styles from "./FormInputField.module.scss";
 import { BaseInputField } from "../BaseInputField";
+import clsx from "clsx";
 
 const FormInputField = ({
   id,
@@ -21,7 +22,7 @@ const FormInputField = ({
   onBlur,
 }: FormInputFieldProps) => {
   return (
-    <Styled.Container>
+    <div className={styles.container}>
       <BaseInputField
         id={id}
         type={type}
@@ -38,8 +39,17 @@ const FormInputField = ({
         onIconRightPress={onIconRightPress}
         onBlur={onBlur}
       />
-      {errorMessage && <Styled.ErrorMessage color={errorMessageColor}>{errorMessage}</Styled.ErrorMessage>}
-    </Styled.Container>
+      {errorMessage && (
+        <span
+          className={clsx(
+            styles.errorMessage,
+            errorMessageColor && styles[errorMessageColor]
+          )}
+        >
+          {errorMessage}
+        </span>
+      )}
+    </div>
   );
 };
 

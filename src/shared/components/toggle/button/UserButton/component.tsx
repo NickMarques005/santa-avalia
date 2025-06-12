@@ -1,15 +1,24 @@
 import { BaseIcon } from "@/shared/components/icon/BaseIcon";
-import * as Styled from "./component.styled";
+import styles from "./UserButton.module.scss";
 import { UserButtonProps } from "./types";
 
-const UserButton: React.FC<UserButtonProps> = ({ userName, accountImageUri, open, onToggle }) => {
+const UserButton: React.FC<UserButtonProps> = ({
+  userName,
+  accountImageUri,
+  open,
+  onToggle,
+}) => {
   const firstName = userName.split(" ")[0];
 
   return (
-    <Styled.Container onClick={onToggle}>
-      <Styled.Avatar>
+    <button className={styles.container} onClick={onToggle}>
+      <div className={styles.avatar}>
         {accountImageUri ? (
-          <Styled.AvatarImage src={accountImageUri} alt="Avatar Usuário" />
+          <img
+            src={accountImageUri}
+            alt="Avatar Usuário"
+            className={styles.avatarImage}
+          />
         ) : (
           <BaseIcon
             style={{ borderRadius: "40%" }}
@@ -18,14 +27,14 @@ const UserButton: React.FC<UserButtonProps> = ({ userName, accountImageUri, open
             size={20}
           />
         )}
-      </Styled.Avatar>
-      <Styled.UserName>{firstName}</Styled.UserName>
+      </div>
+      <label className={styles.userName}>{firstName}</label>
       <BaseIcon
         name={open ? "FaChevronUp" : "FaChevronDown"}
         color="#ded5d5"
         size={14}
       />
-    </Styled.Container>
+    </button>
   );
 };
 

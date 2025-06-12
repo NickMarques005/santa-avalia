@@ -1,4 +1,3 @@
-import media from "@/shared/styles/styled/media";
 import styled from "styled-components";
 
 export const LinksContainer = styled.div`

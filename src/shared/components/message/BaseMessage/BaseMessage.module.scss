@@ -1,0 +1,16 @@
+.messageContainer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.messageContainer span {
+  font-size: 16px;
+  color: #333;
+}
+
+.messageContainer.customWhite span {
+  color: white;
+}

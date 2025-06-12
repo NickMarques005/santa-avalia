@@ -1,0 +1,31 @@
+.filtersContainer {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgb(235, 235, 235);
+}
+
+.filterButton {
+  padding: 0.8rem;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #858585;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: #333;
+    border-color: #e0e0e0;
+  }
+}
+
+.active {
+  color: rgb(238, 84, 84);
+  border-bottom: 3px solid #ff5757;
+
+  &:hover {
+    color: rgb(252, 29, 29);
+    border-color: #ff1212;
+  }
+}

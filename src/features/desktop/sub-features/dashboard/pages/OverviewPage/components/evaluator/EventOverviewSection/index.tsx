@@ -2,7 +2,7 @@ import React from "react";
 import { mockEvents, mockEvaluations } from "@/shared/mocks/overviewMockData";
 import EventProgressGraphic from "./components/EventProgressGraphic/index";
 import styles from "./styles.module.css";
-import DefaultPieChart from "@/shared/components/graphics/PieChart";
+import { DefaultPieChart } from "@/shared/components/graphics/DefaultPieChart";
 
 const EvaluationOverviewSection: React.FC = () => {
     // Processamento dos dados dos gráficos

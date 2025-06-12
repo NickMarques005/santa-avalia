@@ -1,22 +1,22 @@
 import { FooterBottomSection } from "./components/FooterBottomSection";
 import { FooterBrandSection } from "./components/FooterBrandSection";
 import { FooterLinksSection } from "./components/FooterLinksSection";
-import * as Styled from "./component.styled";
+import styles from "./MainPageFooter.module.scss";
 
 const MainPageFooter: React.FC = () => {
   return (
-    <Styled.Footer>
-      <Styled.Wrapper>
-        <Styled.TopSection>
+    <footer className={styles.footer}>
+      <div className={styles.wrapper}>
+        <div className={styles.topSection}>
           <FooterBrandSection />
           <FooterLinksSection />
-        </Styled.TopSection>
+        </div>
 
-        <Styled.Divider />
+        <div className={styles.divider} />
 
         <FooterBottomSection />
-      </Styled.Wrapper>
-    </Styled.Footer>
+      </div>
+    </footer>
   );
 };
 

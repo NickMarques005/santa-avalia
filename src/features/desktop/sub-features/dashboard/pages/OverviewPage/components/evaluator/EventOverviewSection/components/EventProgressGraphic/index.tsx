@@ -1,4 +1,4 @@
-import StackedBarChart, { BarConfig } from "@/shared/components/graphics/StackedBarChart/index";
+import { BarConfig, DefaultStackedBarChart } from "@/shared/components/graphics/DefaultStackedBarChart/index";
 import React from "react";
 
 type ChartData = {
@@ -26,7 +26,7 @@ const EventProgressGraphic: React.FC<EventProgressGraphicProps> = ({ data }: Eve
     ];
 
     return (
-        <StackedBarChart
+        <DefaultStackedBarChart
             title="Progresso das Avaliações"
             data={data}
             bars={bars}

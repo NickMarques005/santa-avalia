@@ -1,7 +1,6 @@
-import * as Styled from "./component.styled";
-import {
-  UnderlineFilterGroupProps
-} from "./types";
+import { UnderlineFilterGroupProps } from "./types";
+import styles from "./UnderlineFilterGroup.module.scss";
+import clsx from "clsx";
 
 const UnderlineFilterGroup = <T extends string>({
   options,
@@ -9,17 +8,19 @@ const UnderlineFilterGroup = <T extends string>({
   onChange,
 }: UnderlineFilterGroupProps<T>) => {
   return (
-    <Styled.FiltersContainer>
+    <div className={styles.filtersContainer}>
       {options.map((option) => (
-        <Styled.FilterButton
+        <button
           key={option.value}
-          active={selected === option.value}
           onClick={() => onChange(option.value)}
+          className={clsx(styles.filterButton, {
+            [styles.active]: selected === option.value,
+          })}
         >
           {option.label}
-        </Styled.FilterButton>
+        </button>
       ))}
-    </Styled.FiltersContainer>
+    </div>
   );
 };
 

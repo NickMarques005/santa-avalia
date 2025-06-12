@@ -1,30 +1,34 @@
-import { FilterOption } from "@/types/components/filter";
-import * as Styled from "./component.styled";
+
+import { FilterOption } from "@/shared/types/components/filter";
+import styles from "./PillFilterGroup.module.scss";
+import clsx from "clsx";
 
 interface PillFilterGroupProps<T = string> {
-    options: FilterOption<T>[];
-    selected: T;
-    onChange: (value: T) => void;
+  options: FilterOption<T>[];
+  selected: T;
+  onChange: (value: T) => void;
 }
 
 function PillFilterGroup<T extends string>({
-    options,
-    selected,
-    onChange,
+  options,
+  selected,
+  onChange,
 }: PillFilterGroupProps<T>) {
-    return (
-        <Styled.FiltersContainer>
-            {options.map((option) => (
-                <Styled.FilterButton
-                    key={option.value}
-                    active={selected === option.value}
-                    onClick={() => onChange(option.value)}
-                >
-                    {option.label}
-                </Styled.FilterButton>
-            ))}
-        </Styled.FiltersContainer>
-    );
+  return (
+    <div className={styles.filtersContainer}>
+      {options.map((option) => (
+        <button
+          key={option.value}
+          className={clsx(styles.filterButton, {
+            [styles.active]: selected === option.value,
+          })}
+          onClick={() => onChange(option.value)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
 }
 
 export default PillFilterGroup;

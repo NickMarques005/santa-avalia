@@ -1,7 +1,8 @@
-
+import React from "react";
 import { BaseLoader } from "@/shared/components/loader/BaseLoader";
-import * as Styled from "./component.styled";
 import { AuthButtonProps } from "./types";
+import styles from "./AuthButton.module.scss";
+import clsx from "clsx";
 
 const AuthButton: React.FC<AuthButtonProps> = ({
   onClick,
@@ -15,20 +16,21 @@ const AuthButton: React.FC<AuthButtonProps> = ({
   const isAdmin = userRole === "administrador";
 
   return (
-    <Styled.Container
+    <button
       onClick={onClick}
       type={type}
       style={style}
       disabled={disabled}
-      $isAdmin={isAdmin}
-      $isDisabled={disabled}
-    >
-      {loading ? (
-        <BaseLoader size={18} loading={loading} />
-      ) : (
-        <Styled.Label>{textLabel}</Styled.Label>
+      className={clsx(
+        styles.container,
+        isAdmin ? styles.admin : styles.user,
+        !disabled && (isAdmin ? styles.adminHover : styles.userHover),
+        disabled && styles.disabled,
+        disabled && styles.disabledHoverOverride
       )}
-    </Styled.Container>
+    >
+      {loading ? <BaseLoader size={18} loading={loading} /> : <span className={styles.label}>{textLabel}</span>}
+    </button>
   );
 };
 

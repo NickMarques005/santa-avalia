@@ -1,5 +1,6 @@
 import { BaseIcon } from "@/shared/components/icon/BaseIcon";
-import * as Styled from "./component.styled";
+import styles from "./GenericButton.module.scss";
+import clsx from "clsx";
 import { GenericButtonProps } from "./types";
 
 const GenericButton = ({
@@ -10,7 +11,10 @@ const GenericButton = ({
   variant = "default",
 }: GenericButtonProps) => {
   return (
-    <Styled.Container onClick={onClick} $variant={variant}>
+    <button
+      onClick={onClick}
+      className={clsx(styles.container, styles[variant])}
+    >
       {iconLeft && (
         <BaseIcon
           name={iconLeft.name}
@@ -19,7 +23,7 @@ const GenericButton = ({
         />
       )}
 
-      {textLabel && <Styled.Label>{textLabel}</Styled.Label>}
+      {textLabel && <span className={styles.label}>{textLabel}</span>}
 
       {iconRight && (
         <BaseIcon
@@ -28,7 +32,7 @@ const GenericButton = ({
           color={iconRight.color}
         />
       )}
-    </Styled.Container>
+    </button>
   );
 };
 

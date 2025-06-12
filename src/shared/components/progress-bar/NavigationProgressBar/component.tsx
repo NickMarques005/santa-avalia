@@ -1,10 +1,10 @@
 import { useNavigationProgressBar } from "./hooks/useNavigationProgressBar";
-import * as Styled from "./component.styled";
+import styles from "./NavigationProgressBar.module.scss";
 
 const NavigationProgressBar: React.FC = () => {
-    const { progressRef } = useNavigationProgressBar();
+  const { progressRef } = useNavigationProgressBar();
 
-    return <Styled.ProgressBar ref={progressRef} />;
+  return <div ref={progressRef} className={styles.progressBar} />;
 };
 
 export default NavigationProgressBar;

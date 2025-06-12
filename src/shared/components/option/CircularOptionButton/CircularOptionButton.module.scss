@@ -1,0 +1,54 @@
+
+.optionContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.optionContainerUp {
+  position: relative;
+  bottom: 15%;
+}
+
+.optionContainerDown {
+  position: relative;
+}
+
+.iconWrapper {
+  @include flexCenter;
+
+  background: linear-gradient(0deg, #a83b3b, #ff7373);
+  border-radius: 50%;
+  width: 4.5rem;
+  height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.3s ease;
+}
+
+.iconWrapperSelected {
+  box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.6);
+}
+
+.label {
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  color: #000000;
+}
+
+.labelDarkRed {
+  color: rgb(95, 32, 32);
+}
+
+.labelWhite {
+  color: #ffffff;
+}

@@ -1,27 +1,28 @@
-import * as Styled from "./component.styled";
-import { useFooterLinksSection } from "./hooks/useFooterLinksSection";
+import styles from "./FooterLinksSection.module.scss";
+import { useFooterGeneralLinks } from "./hooks/useFooterGeneralLinks";
 
 const FooterLinksSection: React.FC = () => {
-  const { linkGroups } = useFooterLinksSection();
+  const { linkGroups } = useFooterGeneralLinks();
 
   return (
-    <Styled.LinksContainer>
+    <div className={styles.linksContainer}>
       {linkGroups.map((group) => (
-        <Styled.LinkSection key={group.title}>
-          <Styled.SectionTitle>{group.title}</Styled.SectionTitle>
+        <div key={group.title} className={styles.linkSection}>
+          <h4 className={styles.sectionTitle}>{group.title}</h4>
           {group.links.map((link) => (
-            <Styled.LinkItem
+            <a
               key={link.label}
+              className={styles.linkItem}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
             >
               {link.label}
-            </Styled.LinkItem>
+            </a>
           ))}
-        </Styled.LinkSection>
+        </div>
       ))}
-    </Styled.LinksContainer>
+    </div>
   );
 };
 

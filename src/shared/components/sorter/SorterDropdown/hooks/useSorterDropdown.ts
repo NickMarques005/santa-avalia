@@ -1,5 +1,5 @@
+import { SorterOption } from "@/shared/types/components/sorter";
 import { useCallback, useState } from "react";
-import { SorterOption } from "@/types/components/sorter";
 
 export const useSorterDropdown = <T extends string>(
     options: SorterOption<T>[],

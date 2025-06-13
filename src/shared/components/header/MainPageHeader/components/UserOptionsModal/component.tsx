@@ -5,7 +5,7 @@ import { useAuth } from "@/app/providers/auth/AuthProvider";
 import { useAuthNavigation } from "@/shared/hooks/navigation/nav-types/useAuthNavigation";
 import { useUserOptionHandler } from "@/shared/hooks/options/useUserOptionHandler";
 
-import * as Styled from "./component.styled";
+import styles from "./UserOptionsModal.module.scss";
 import { UserOptionsModalProps } from "./types";
 import { useUserOptionsModal } from "./hooks/useUserOptionModal";
 
@@ -23,14 +23,21 @@ const UserOptionsModal: React.FC<UserOptionsModalProps> = ({ isOpen, onClose }) 
   if (!show && !isOpen) return null;
 
   return (
-    <Styled.ModalContainer isVisible={show} isOpen={isOpen} ref={modalRef}>
+    <div
+      ref={modalRef}
+      className={`${styles.modalContainer} ${show ? styles.visible : isOpen ? styles.hidden : ""}`}
+    >
       {userMainOptions.map((option, index) => (
-        <Styled.OptionButton key={index} onClick={() => handleOptionClick(option.key)}>
+        <button
+          key={index}
+          onClick={() => handleOptionClick(option.key)}
+          className={styles.optionButton}
+        >
           <BaseIcon name={option.icon} size={15} color="#000000" />
           <span>{option.name}</span>
-        </Styled.OptionButton>
+        </button>
       ))}
-    </Styled.ModalContainer>
+    </div>
   );
 };
 

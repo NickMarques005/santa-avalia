@@ -5,7 +5,8 @@ import { useAuthPageLinks } from "@/shared/hooks/links/useAuthPageLinks";
 import { BaseLogoApp } from "@/shared/components/logo/BaseLogoApp";
 import { NavigationLinks } from "@/shared/components/navigation/NavigationLinks";
 import { UserNavigationToggle } from "./components/UserNavigationToggle";
-import * as Styled from "./component.styled";
+import styles from "./MainPageHeader.module.scss";
+import clsx from "clsx";
 
 const MainPageHeader: React.FC = () => {
   const { user, userLoading, isVisible } = useMainPageHeader();
@@ -18,7 +19,7 @@ const MainPageHeader: React.FC = () => {
   }
 
   return (
-    <Styled.Header visible={isVisible}>
+    <header className={clsx(styles.header, { [styles.visible]: isVisible })}>
       <BaseLogoApp isLink navigateTo={navigateToMainRoot} />
       <NavigationLinks links={mainLinks} />
       {user ? (
@@ -26,7 +27,7 @@ const MainPageHeader: React.FC = () => {
       ) : (
         <NavigationLinks links={authLinks} />
       )}
-    </Styled.Header>
+    </header>
   );
 };
 

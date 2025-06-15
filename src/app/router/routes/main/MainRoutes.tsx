@@ -1,11 +1,11 @@
 import { RouteObject } from 'react-router-dom';
 import MainPaths from '@/resources/paths/mainPaths';
 import { MainStructure } from '@/features/main/components/MainStructure';
-import { MainPage } from '@/pages/main/MainPage';
-import { EventsPage } from '@/pages/main/EventsPage';
-import { AboutPage } from '@/pages/main/AboutPage';
-import { HelpPage } from '@/pages/main/HelpPage';
 import { NotFoundErrorPage } from '@/features/error/pages/NotFoundPage';
+import { MainPage } from '@/features/main/pages/MainPage';
+import { EventsPage } from '@/features/main/pages/EventsPage';
+import { AboutPage } from '@/features/main/pages/AboutPage';
+import { HelpPage } from '@/features/main/pages/HelpPage';
 
 const MainRoutes: RouteObject[] = [
     {

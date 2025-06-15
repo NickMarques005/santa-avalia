@@ -1,4 +1,4 @@
-import * as Styled from "./MainLayout.styled";
+import styles from "./MainLayout.module.scss";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import { useStartAppHandling } from "@/shared/hooks/main/useStartAppHandling";
 import { CTASection } from "../components/CTASection";
@@ -7,43 +7,44 @@ import { ModelSection } from "../components/ModelSection";
 import { PurposeEventSection } from "../components/PurposeEventSection";
 import { PurposeFormBuilderSection } from "../components/PurposeFormBuilderSection";
 import { HighlightsSection } from "../components/HighlightsSection";
-import { WaveBackground } from "../../../../features/main/components/WaveBackground";
 import { useBreakpoint } from "@/shared/hooks/ui/useBreakpoint";
+import { WaveBackground } from "@/features/main/components/WaveBackground";
+import { isMobileOrTablet } from "@/shared/utils/ui/breakpoint/isMobileOrTablet";
 
 const MainLayout = () => {
     const { navigateToEvents } = useMainNavigation();
     const { handleStartApp } = useStartAppHandling();
     const breakpoint = useBreakpoint();
 
-    const isMobileOrTablet = breakpoint === 'xs' || breakpoint === 'sm' || breakpoint === 'md';
+    const isMobileOrTabletScreen = isMobileOrTablet(breakpoint);
 
     return (
-        <Styled.MainContainer>
-            <Styled.MainHeroWrapper>
+        <div className={styles.mainContainer}>
+            <div className={styles.mainHeroWrapper}>
                 <WaveBackground topOffset={"26rem"} />
-                {isMobileOrTablet && <ModelSection />}
-                <Styled.InitialContentGrid>
-                    <Styled.InitContainer>
+                {isMobileOrTabletScreen && <ModelSection />}
+                <div className={styles.initialContentGrid}>
+                    <div className={styles.initContainer}>
                         <HeroSection goToEvents={navigateToEvents} />
-                        {!isMobileOrTablet && <ModelSection />}
-                    </Styled.InitContainer>
-                </Styled.InitialContentGrid>
-            </Styled.MainHeroWrapper>
+                        {!isMobileOrTabletScreen && <ModelSection />}
+                    </div>
+                </div>
+            </div>
 
-            <Styled.PurposeWrapper>
+            <div className={styles.purposeWrapper}>
                 <PurposeEventSection />
-                <Styled.Divider />
+                <div className={styles.divider} />
                 <PurposeFormBuilderSection />
-            </Styled.PurposeWrapper>
+            </div>
 
-            <Styled.HighlightsWrapper>
+            <div className={styles.highlightsWrapper}>
                 <HighlightsSection />
-            </Styled.HighlightsWrapper>
+            </div>
 
-            <Styled.CTAWrapper>
+            <div className={styles.ctaWrapper}>
                 <CTASection handleStartApp={handleStartApp} />
-            </Styled.CTAWrapper>
-        </Styled.MainContainer>
+            </div>
+        </div>
     );
 };
 

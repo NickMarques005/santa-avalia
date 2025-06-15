@@ -4,10 +4,10 @@ import { mockEvents } from '@/shared/mocks/overviewMockData';
 import { mockCompletedEvents } from '@/shared/mocks/completedEventsMockData';
 
 import * as Styled from './EventsLayout.styled';
-import { WaveBackground } from '../../../../features/main/components/WaveBackground';
 import { BaseDivider } from '@/shared/components/divider/BaseDivider';
 import { MainCompletedEventList } from '../components/MainCompletedEventsList';
 import { MainPendingEventsList } from '../components/MainPendingEventsList';
+import { WaveBackground } from '@/features/main/components/WaveBackground';
 
 export const EventsLayout = () => {
     return (

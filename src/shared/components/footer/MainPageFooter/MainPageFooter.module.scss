@@ -1,4 +1,3 @@
-@import "../../../styles//utils/media-queries.scss";
 
 .footer {
   width: 100%;
@@ -11,7 +10,7 @@
   color: #fff8f8;
   padding: 4rem 2rem 2rem;
 
-  @include respond-above(xs) {
+  @include is-mobile-down {
     padding: 2rem 1rem;
   }
 }
@@ -29,11 +28,11 @@
   padding-bottom: 2rem;
   padding-inline: 5rem;
 
-  @include respond-above(lg) {
+  @include is-laptop-down {
     grid-template-columns: 1fr 1fr;
   }
 
-  @include respond-above(md) {
+  @include is-tablet-down {
     grid-template-columns: 1fr;
     gap: 2rem;
     justify-items: center;
@@ -41,7 +40,7 @@
     padding-inline: 5%;
   }
 
-  @include respond-above(xs) {
+  @include is-mobile-down {
     gap: 1.5rem;
     padding-bottom: 1.5rem;
   }

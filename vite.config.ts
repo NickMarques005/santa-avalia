@@ -23,12 +23,27 @@ export default defineConfig({
     }),
     tsconfigPaths()
   ],
+  resolve: {
+    alias: {
+      '@shared-styles': path.resolve(__dirname, './src/shared/styles'),
+      '@shared': path.resolve(__dirname, './src/shared'),
+    }
+  },
   css: {
     preprocessorOptions: {
       scss: {
-        includePaths: [path.resolve(__dirname, 'src')],
-        additionalData: `@import "@/shared/styles/utils/mixins.scss";`
+        // Importa automaticamente os arquivos base em todos os módulos SCSS
+        additionalData: `
+          @use "@shared-styles/sass/breakpoints" as *;
+          @use "@shared-styles/sass/mixins" as *;
+          @use "@shared-styles/sass/media-queries" as *;
+        `,
+        // Adiciona caminhos de importação para o Sass
+        includePaths: [
+          path.resolve(__dirname, './src/shared/styles'),
+          path.resolve(__dirname, './src/shared'),
+        ]
       }
     }
   }
-})
+});

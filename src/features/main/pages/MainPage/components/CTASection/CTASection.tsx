@@ -1,23 +1,26 @@
-import * as Styled from './CTASection.styled';
+import styles from './CTASection.module.scss';
 import { CTASectionProps } from './types';
 
 const CTASection = ({ handleStartApp }: CTASectionProps) => {
     return (
-        <Styled.Container>
-            <Styled.BackgroundParallelogram>
-                <Styled.BackgroundText>Conecte, Avalie</Styled.BackgroundText>
-            </Styled.BackgroundParallelogram>
+        <section className={styles.container}>
+            <div className={styles.backgroundContainer}>
+                <h2 className={styles.backgroundText}>Conecte, Avalie</h2>
+            </div>
 
-            <Styled.Wrapper>
+            <div className={styles.wrapper}>
                 <img
                     src="https://ik.imagekit.io/ogsugi6fx/santa-avalia/CTA_Section.png?updatedAt=1748107950597"
                     alt="imagem-santa-avalia-cta"
                 />
-                <Styled.CTAButton onClick={handleStartApp}>
+                <button
+                    className={styles.ctaButton}
+                    onClick={handleStartApp}
+                >
                     Começar Agora
-                </Styled.CTAButton>
-            </Styled.Wrapper>
-        </Styled.Container>
+                </button>
+            </div>
+        </section>
     );
 };
 

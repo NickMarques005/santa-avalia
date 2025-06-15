@@ -1,0 +1,124 @@
+@use "./breakpoints" as *;
+@use "sass:map";
+
+// Mixin principal para media queries responsivos
+@mixin respond($device, $type: 'max') {
+  @if not map.has-key($breakpoints, $device) {
+    @error "Dispositivo '#{$device}' não encontrado. Dispositivos disponíveis: #{map-keys($breakpoints)}";
+  }
+
+  $breakpoint: map.get($breakpoints, $device);
+  
+  @if $type == 'max' {
+    @media (max-width: $breakpoint) {
+      @content;
+    }
+  } @else if $type == 'min' {
+    @media (min-width: #{$breakpoint + 1px}) {
+      @content;
+    }
+  } @else if $type == 'only' {
+    @if $device == 'mobile-small' {
+      @media (max-width: $mobile-small) {
+        @content;
+      }
+    } @else if $device == 'mobile' {
+      @media (min-width: #{$mobile-small + 1px}) and (max-width: $mobile) {
+        @content;
+      }
+    } @else if $device == 'mobile-large' {
+      @media (min-width: #{$mobile + 1px}) and (max-width: $mobile-large) {
+        @content;
+      }
+    } @else if $device == 'tablet-small' {
+      @media (min-width: #{$mobile-large + 1px}) and (max-width: $tablet-small) {
+        @content;
+      }
+    } @else if $device == 'tablet' {
+      @media (min-width: #{$tablet-small + 1px}) and (max-width: $tablet) {
+        @content;
+      }
+    } @else if $device == 'tablet-large' {
+      @media (min-width: #{$tablet + 1px}) and (max-width: $tablet-large) {
+        @content;
+      }
+    } @else if $device == 'laptop' {
+      @media (min-width: #{$tablet-large + 1px}) and (max-width: $laptop) {
+        @content;
+      }
+    } @else if $device == 'laptop-large' {
+      @media (min-width: #{$laptop + 1px}) and (max-width: $laptop-large) {
+        @content;
+      }
+    } @else if $device == 'desktop' {
+      @media (min-width: #{$laptop-large + 1px}) and (max-width: $desktop) {
+        @content;
+      }
+    } @else if $device == 'desktop-large' {
+      @media (min-width: #{$desktop + 1px}) {
+        @content;
+      }
+    }
+  }
+}
+
+// Mixins Media Queries Convencionais
+@mixin is-mobile-small-down {
+  @include respond('mobile-small', 'max') {
+    @content;
+  }
+}
+
+@mixin is-mobile-down {
+  @include respond('mobile', 'max') {
+    @content;
+  }
+}
+
+@mixin is-mobile-large-down {
+  @include respond('mobile-large', 'max') {
+    @content;
+  }
+}
+
+@mixin is-tablet-small-down {
+  @include respond('tablet-small', 'max') {
+    @content;
+  }
+}
+
+@mixin is-tablet-down {
+  @include respond('tablet', 'max') {
+    @content;
+  }
+}
+
+@mixin is-tablet-large-down {
+  @include respond('tablet-large', 'max') {
+    @content;
+  }
+}
+
+@mixin is-laptop-down {
+  @include respond('laptop', 'max') {
+    @content;
+  }
+}
+
+@mixin is-laptop-large-down {
+  @include respond('laptop-large', 'max') {
+    @content;
+  }
+}
+
+@mixin is-desktop-down {
+  @include respond('desktop', 'max') {
+    @content;
+  }
+}
+
+@mixin is-desktop-large-down {
+  @include respond('desktop-large', 'min') {
+    @content;
+  }
+}

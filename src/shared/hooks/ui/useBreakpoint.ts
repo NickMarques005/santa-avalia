@@ -1,32 +1,35 @@
-import { breakpoints } from "@/shared/styles/utils/breakpoints";
+import { breakpoints } from "@/shared/styles/sass/breakpoints";
 import { useEffect, useState } from "react";
 
 /**
- * Hook que auxilia na especificação do tamanho das telas da aplicação
+ * Hook que retorna o breakpoint atual da tela com base nos valores definidos em breakpoints.ts
  */
-
-type Breakpoint = "xs" | "sm" | "md" | "lg" | "xl";
+export type AppBreakpoint = keyof typeof breakpoints;
 
 const parsePx = (value: string) => parseInt(value.replace("px", ""), 10);
 
-const numericBreakpoints = {
-    xs: parsePx(breakpoints.xs),
-    sm: parsePx(breakpoints.sm),
-    md: parsePx(breakpoints.md),
-    lg: parsePx(breakpoints.lg),
-    xl: parsePx(breakpoints.xl),
+const sortedBreakpoints = Object.entries(breakpoints)
+    .map(([key, value]) => [key, parsePx(value)] as [AppBreakpoint, number])
+    .sort((a, b) => a[1] - b[1]);
+
+const getBreakpoint = (width: number): AppBreakpoint => {
+    let current: AppBreakpoint = sortedBreakpoints[0][0];
+
+    for (const [key, value] of sortedBreakpoints) {
+        if (width >= value) {
+            current = key;
+        } else {
+            break;
+        }
+    }
+
+    return current;
 };
 
-const getBreakpoint = (width: number): Breakpoint => {
-    if (width <= numericBreakpoints.xs) return "xs";
-    if (width <= numericBreakpoints.sm) return "sm";
-    if (width <= numericBreakpoints.md) return "md";
-    if (width <= numericBreakpoints.lg) return "lg";
-    return "xl";
-};
-
-export const useBreakpoint = (): Breakpoint => {
-    const [breakpoint, setBreakpoint] = useState<Breakpoint>(getBreakpoint(window.innerWidth));
+export const useBreakpoint = (): AppBreakpoint => {
+    const [breakpoint, setBreakpoint] = useState<AppBreakpoint>(() =>
+        getBreakpoint(window.innerWidth)
+    );
 
     useEffect(() => {
         const handleResize = () => {

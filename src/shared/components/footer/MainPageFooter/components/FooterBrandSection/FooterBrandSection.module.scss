@@ -1,11 +1,10 @@
-@use "../../../../../styles/utils/media-queries" as *;
 
 .logoSection {
   display: flex;
   flex-direction: row;
   gap: 1rem;
 
-  @include respond-above(lg) {
+  @include is-laptop-down {
     flex-direction: column;
     align-items: center;
     text-align: center;
@@ -17,7 +16,7 @@
   height: 70%;
   object-fit: contain;
 
-  @include respond-above(xs) {
+  @include is-mobile-down {
     width: 120px;
   }
 }
@@ -29,7 +28,7 @@
   justify-content: center;
   padding: 1rem;
 
-  @include respond-above(md) {
+  @include is-tablet-down {
     padding: 0;
     align-items: center;
   }
@@ -41,7 +40,7 @@
   justify-content: flex-start;
   gap: 1rem;
 
-  @include respond-above(lg) {
+  @include is-laptop-down {
     justify-content: center;
   }
 

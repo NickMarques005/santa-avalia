@@ -1,4 +1,4 @@
-import images from '../../../../../shared/utils/ui/images/images';
+import images from '@/shared/utils/ui/images/images';
 import * as Styled from './ModelSection.styled';
 
 const ModelSection = () => {

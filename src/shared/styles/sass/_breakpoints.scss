@@ -1,0 +1,24 @@
+$mobile-small: 320px;       // iPhone SE, phones pequenos
+$mobile: 480px;             // Smartphones padrão
+$mobile-large: 600px;       // Smartphones grandes, phablets
+$tablet-small: 768px;       // iPad mini, tablets pequenos
+$tablet: 900px;             // iPad padrão
+$tablet-large: 1024px;      // iPad Pro, tablets grandes
+$laptop: 1280px;            // Laptops padrão
+$laptop-large: 1440px;      // Laptops grandes
+$desktop: 1680px;           // Desktops, monitores grandes
+$desktop-large: 1920px;     // Monitores ultrawide
+
+// Mapa de Breakpoints:
+$breakpoints: (
+    mobile-small: $mobile-small,
+    mobile: $mobile,
+    mobile-large: $mobile-large,
+    tablet-small: $tablet-small,
+    tablet: $tablet,
+    tablet-large: $tablet-large,
+    laptop: $laptop,
+    laptop-large: $laptop-large,
+    desktop: $desktop,
+    desktop-large: $desktop-large
+);

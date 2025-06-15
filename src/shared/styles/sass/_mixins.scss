@@ -1,14 +1,17 @@
 
-@mixin flexCenter {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+@mixin flexCenter($column: false) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    @if ($column){
+        flex-direction: column;
+    }
 }
 
 @mixin truncateText {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 @mixin visuallyHidden {
@@ -32,7 +35,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
     font-weight: 700;
     border: none;
     cursor: pointer;

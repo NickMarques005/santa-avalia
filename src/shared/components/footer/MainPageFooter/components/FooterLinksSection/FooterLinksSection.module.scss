@@ -1,11 +1,9 @@
-@use "../../../../../styles/utils/media-queries" as *;
-
 .linksContainer {
   display: flex;
   flex-direction: row;
   gap: 3rem;
 
-  @include respond-above(md) {
+  @include is-tablet-down {
     flex-wrap: wrap;
     justify-content: center;
   }

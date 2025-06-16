@@ -1,7 +1,7 @@
 import { Menu, MenuItem } from "react-pro-sidebar";
 import { Link } from "react-router-dom";
 import { BaseIcon } from "@/shared/components/icon/BaseIcon";
-import { DesktopSidebarMenuKey, SidebarSettingsStructure } from "@/types/components/sidebar";
+import { DesktopSidebarMenuKey, SidebarSettingsStructure } from "@shared/types/components/sidebar";
 
 interface DesktopSidebarSettingsMenuProps {
     rtl: boolean;

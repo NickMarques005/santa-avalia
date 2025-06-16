@@ -1,0 +1,5 @@
+.container {
+  @include flexCenter;
+  width: 100%;
+  justify-content: flex-start;
+}

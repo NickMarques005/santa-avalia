@@ -1,0 +1,30 @@
+.container {
+  width: 98%;
+
+  @include is-laptop-down {
+    width: 100%;
+    padding: 0 1rem;
+  }
+
+  @include is-tablet-down {
+    padding: 0 0.5rem;
+  }
+
+  @include is-mobile-down {
+    padding: 0 0.25rem;
+  }
+}
+
+.slide {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 2rem;
+
+  @include is-tablet-down {
+    padding-bottom: 1.5rem;
+  }
+
+  @include is-mobile-down {
+    padding-bottom: 1rem;
+  }
+}

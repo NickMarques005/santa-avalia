@@ -1,4 +1,4 @@
-import NotFoundErrorLayout from "./layout/layout";
+import NotFoundErrorLayout from "./layout";
 
 const NotFoundErrorPage = () => {
     return <NotFoundErrorLayout />;

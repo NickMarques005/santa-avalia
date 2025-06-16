@@ -1,5 +1,5 @@
 import { AuthPromptRedirectProps } from "./types";
-import * as Styled from "./component.styled";
+import styles from "./AuthPromptRedirect.module.scss";
 import { AuthLink } from "@/shared/components/toggle/link/AuthLink";
 
 const AuthPromptRedirect = ({
@@ -10,17 +10,17 @@ const AuthPromptRedirect = ({
     promptType = "default",
 }: AuthPromptRedirectProps) => {
     const getPromptLinkVariant = (): "admin" | "admin-light" | "default" | "default-light" => {
-    if (userRole === "administrador") {
-      return promptType === "light" ? "admin-light" : "admin";
-    }
-    return promptType === "light" ? "default-light" : "default";
-  };
+        if (userRole === "administrador") {
+            return promptType === "light" ? "admin-light" : "admin";
+        }
+        return promptType === "light" ? "default-light" : "default";
+    };
 
     return (
-        <Styled.PromptContainer>
-            <Styled.PromptText>{promptText}</Styled.PromptText>
+        <div className={styles.promptContainer}>
+            <span className={styles.promptText}>{promptText}</span>
             <AuthLink to={to} label={linkText} variant={getPromptLinkVariant()} />
-        </Styled.PromptContainer>
+        </div>
     );
 };
 

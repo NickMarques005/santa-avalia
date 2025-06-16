@@ -1,1 +1,1 @@
-export { default as SeeEventsContainer } from './SeeEventsContainer';
+export { default as SeeEventsContainer } from './component';

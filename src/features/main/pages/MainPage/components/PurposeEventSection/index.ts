@@ -1,1 +1,1 @@
-export { default as PurposeEventSection } from './PurposeEventSection';
+export { default as PurposeEventSection } from './component';

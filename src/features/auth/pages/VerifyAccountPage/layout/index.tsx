@@ -1,4 +1,5 @@
 import { PuffLoader } from "react-spinners";
+
 import { useResendAccountVerification } from "@/shared/hooks/auth/useResendAccountVerification";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import { useVerifyAccount } from "@/shared/hooks/auth/useVerifyAccount";
@@ -6,7 +7,7 @@ import { BaseLogoApp } from "@/shared/components/logo/BaseLogoApp";
 import { FormInputField } from "@/shared/components/input/FormInputField";
 import { BaseButton } from "@/shared/components/toggle/button/BaseButton";
 
-import * as Styled from "./layout.styled";
+import styles from "./VerifyAccountLayout.module.scss";
 
 const VerifyAccountLayout = () => {
   const { navigateToMainRoot } = useMainNavigation();
@@ -31,14 +32,14 @@ const VerifyAccountLayout = () => {
   const isFormValid = validateResendForm();
 
   return (
-    <Styled.Container className={customBackground}>
-      <Styled.Wrapper>
-        <Styled.LogoWrapper>
+    <div className={`${styles.container} ${customBackground}`}>
+      <div className={styles.wrapper}>
+        <div className={styles.logoWrapper}>
           <BaseLogoApp isLink={false} showLabel={false} type="outline-white" />
-        </Styled.LogoWrapper>
+        </div>
 
         {verifyAccountLoading.loading ? (
-          <Styled.LoadingContainer>
+          <div className={styles.loadingContainer}>
             <PuffLoader
               color="#FFFFFF"
               loading
@@ -46,21 +47,23 @@ const VerifyAccountLayout = () => {
               aria-label="ícone de carregamento"
               data-testid="loader"
             />
-          </Styled.LoadingContainer>
+          </div>
         ) : (
-          <Styled.Card>
-            <Styled.TitleContainer>
-              <Styled.Title>Seu link parece estar expirado ou inválido...</Styled.Title>
-              <Styled.SubTitle>
+          <div className={styles.card}>
+            <div className={styles.titleContainer}>
+              <h2 className={styles.title}>
+                Seu link parece estar expirado ou inválido...
+              </h2>
+              <span className={styles.subTitle}>
                 Seu ticket de verificação de conta expirou. Insira seu e-mail ou nome de seu usuário abaixo para requisitar um novo ticket para verificar sua conta.
-              </Styled.SubTitle>
-            </Styled.TitleContainer>
+              </span>
+            </div>
 
-            <Styled.Divider />
+            <div className={styles.divider} />
 
-            <Styled.ContentContainer>
-              <Styled.InputWrapper>
-                <Styled.InputLabel>Email ou nome do usuário</Styled.InputLabel>
+            <div className={styles.contentContainer}>
+              <div className={styles.inputWrapper}>
+                <span className={styles.inputLabel}>Email ou nome do usuário</span>
                 <FormInputField
                   value={resendAccountVerificationForm.resendEmail}
                   onChange={handleResendAccountVerificationInputChange("resendEmail")}
@@ -70,9 +73,9 @@ const VerifyAccountLayout = () => {
                   errorMessage={resendAccountVerificationFormErrors.resendEmail}
                   onBlur={() => resendAccountVerificationInputFieldValidation("resendEmail")}
                 />
-              </Styled.InputWrapper>
+              </div>
 
-              <Styled.ButtonGroup>
+              <div className={styles.buttonGroup}>
                 <BaseButton
                   onClick={handleResendVerification}
                   textLabel={isWaiting ? `${secondsLeft}s` : "REENVIAR SOLICITAÇÃO"}
@@ -88,12 +91,12 @@ const VerifyAccountLayout = () => {
                   textLabel="VOLTAR AO INÍCIO"
                   disabled={resendAccountVerificationLoading.loading}
                 />
-              </Styled.ButtonGroup>
-            </Styled.ContentContainer>
-          </Styled.Card>
+              </div>
+            </div>
+          </div>
         )}
-      </Styled.Wrapper>
-    </Styled.Container>
+      </div>
+    </div>
   );
 };
 

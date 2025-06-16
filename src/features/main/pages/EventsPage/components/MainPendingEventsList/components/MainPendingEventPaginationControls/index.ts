@@ -1,1 +1,1 @@
-export { default as PendingEventPaginationControls } from './PendingEventPaginationControls';
+export { default as PendingEventPaginationControls } from './component';

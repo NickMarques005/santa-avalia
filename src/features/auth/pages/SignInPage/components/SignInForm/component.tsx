@@ -4,31 +4,32 @@ import { FormInputField } from '@/shared/components/input/FormInputField';
 import { AuthButton } from '@/shared/components/toggle/button/AuthButton';
 import AuthPaths from '@/resources/paths/authPaths';
 
-import * as Styled from './component.styled';
+import styles from './SignInForm.module.scss';
+
 import { RememberMeAndForgot } from '@/features/auth/components/RememberMeAndForgot';
 import { SingleSignOnContainer } from '@/features/auth/components/SingleSignOnContainer';
 import { AuthPromptRedirect } from '@/features/auth/components/AuthPromptRedirect';
 
 const SignInForm = (props: SignInFormProps) => {
-
     const isFormValid = props.signInFormValidation(props.signInForm);
-    const isProviderLoading = props.googleProviderLogic.googleSignInLoading.loading 
-        || props.microsoftProviderLogic.microsoftSignInLoading.loading 
-        || props.unisantaProviderLogic.unisantaSignInLoading.loading;
+    const isProviderLoading =
+        props.googleProviderLogic.googleSignInLoading.loading ||
+        props.microsoftProviderLogic.microsoftSignInLoading.loading ||
+        props.unisantaProviderLogic.unisantaSignInLoading.loading;
 
     const isSignInLoading = props.signInLoading.loading || isProviderLoading;
 
     return (
-        <Styled.Container onSubmit={props.onFormSubmit}>
-            <Styled.TitleContainer>
+        <form onSubmit={props.onFormSubmit} className={styles.container}>
+            <div className={styles.titleContainer}>
                 <ExplanationBlock
-                    title={"Entrar"}
-                    subTitle={`como ${props.userRole || "funcionário"}`}
-                    variant={"default"}
+                    title="Entrar"
+                    subTitle={`como ${props.userRole || 'funcionário'}`}
+                    variant="default"
                 />
-            </Styled.TitleContainer>
+            </div>
 
-            <Styled.InputsContainer>
+            <div className={styles.inputsContainer}>
                 <FormInputField
                     id="email"
                     type="email"
@@ -44,13 +45,13 @@ const SignInForm = (props: SignInFormProps) => {
 
                 <FormInputField
                     id="password"
-                    type={props.showPasswords.password ? "text" : "password"}
+                    type={props.showPasswords.password ? 'text' : 'password'}
                     placeholder="Senha"
                     value={props.signInForm.password}
                     onChange={props.handleInputChange('password')}
                     iconLeftName="FaKey"
                     iconColor="#A29E9E"
-                    iconRightName={props.showPasswords.password ? "FaEye" : "FaEyeSlash"}
+                    iconRightName={props.showPasswords.password ? 'FaEye' : 'FaEyeSlash'}
                     onIconRightPress={() => props.togglePasswordVisibility('password')}
                     disabled={isSignInLoading}
                     errorMessage={props.signInFormErrors.password}
@@ -64,9 +65,9 @@ const SignInForm = (props: SignInFormProps) => {
                     forgotPasswordPath={props.forgotPasswordPath}
                     userRole={props.userRole}
                 />
-            </Styled.InputsContainer>
+            </div>
 
-            <Styled.SubmitContainer>
+            <div className={styles.submitContainer}>
                 <AuthButton
                     style={{ opacity: isFormValid ? 1 : 0.5 }}
                     type="submit"
@@ -75,9 +76,9 @@ const SignInForm = (props: SignInFormProps) => {
                     disabled={!isFormValid || isProviderLoading}
                     loading={props.signInLoading.loading}
                 />
-            </Styled.SubmitContainer>
+            </div>
 
-            <Styled.FooterContainer>
+            <div className={styles.footerContainer}>
                 <SingleSignOnContainer
                     onGoogleSignIn={props.googleProviderLogic.handleGoogleLogin}
                     onMicrosoftSignIn={props.microsoftProviderLogic.handleMicrosoftLogin}
@@ -91,8 +92,8 @@ const SignInForm = (props: SignInFormProps) => {
                     to={AuthPaths.SIGNUP}
                     userRole={props.userRole}
                 />
-            </Styled.FooterContainer>
-        </Styled.Container>
+            </div>
+        </form>
     );
 };
 

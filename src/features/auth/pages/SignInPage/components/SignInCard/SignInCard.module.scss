@@ -1,0 +1,37 @@
+.cardContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: clamp(55rem, 48vw, 75rem);
+  min-width: 55rem;
+  height: clamp(33rem, 52vh, 38rem);
+  gap: 2%;
+  padding: 10px;
+  box-sizing: border-box;
+  background: linear-gradient(50deg, #f0f9ff, #fff9f9);
+  border-radius: 20px;
+  position: relative;
+}
+
+.backgroundContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 50%;
+  height: 100%;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.bubbleWrapper {
+  position: absolute;
+  top: -35px;
+  left: -35px;
+}
+
+.backgroundImage {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}

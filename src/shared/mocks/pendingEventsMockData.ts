@@ -1,5 +1,5 @@
 
-import { AcademicEventStructure } from "@/types/features/event/event";
+import { AcademicEventStructure } from "@shared/types/features/event/event";
 
 const mockPendingEvents: AcademicEventStructure[] = [
   {

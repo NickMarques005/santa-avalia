@@ -1,5 +1,5 @@
 import { BaseIcon } from "@/shared/components/icon/BaseIcon";
-import * as Styled from "./component.styled";
+import styles from "./RoleCard.module.scss";
 import { RoleCardProps } from "./types";
 import { ExplanationBlock } from "@/shared/components/explanation/ExplanationBlock";
 import { UserRoleSelector } from "./components/UserRoleSelector";
@@ -10,25 +10,25 @@ const RoleCard = ({ handleSelectRole }: RoleCardProps) => {
     const { navigateToMainRoot } = useMainNavigation();
 
     return (
-        <Styled.CardContainer>
-            <Styled.ExplanationContainer>
+        <div className={styles.cardContainer}>
+            <div className={styles.explanationContainer}>
                 <ExplanationBlock
                     title="Quem é você?"
                     subTitle="Indique seu cargo a seguir para podermos começar."
                 />
-            </Styled.ExplanationContainer>
+            </div>
 
             <UserRoleSelector handleOptionSelection={handleSelectRole} />
 
-            <Styled.HelpButtonContainer>
+            <div className={styles.helpButtonContainer}>
                 <BaseLink
                     navigateTo={navigateToMainRoot}
                     variant="custom-circular-filled-gray"
                 >
                     <BaseIcon name="FaQuestion" />
                 </BaseLink>
-            </Styled.HelpButtonContainer>
-        </Styled.CardContainer>
+            </div>
+        </div>
     );
 };
 

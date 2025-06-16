@@ -1,7 +1,7 @@
 import { useUser } from "@/app/providers/user/UserProvider";
 import AuthPaths from "@/resources/paths/authPaths";
 import ErrorPaths from "@/resources/paths/errorPaths";
-import { UserRole } from "@/types/auth/userRole";
+import { UserRole } from "@shared/types/auth/userRole";
 import { Navigate, useLocation } from "react-router-dom";
 
 interface ProtectedUserRouteProps {

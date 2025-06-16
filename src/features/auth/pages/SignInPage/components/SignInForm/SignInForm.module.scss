@@ -1,0 +1,32 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1.5rem 5%;
+}
+
+.titleContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.inputsContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 8px;
+}
+
+.submitContainer {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.footerContainer {
+  width: 100%;
+}

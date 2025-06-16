@@ -1,6 +1,6 @@
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import { BaseIcon } from "@/shared/components/icon/BaseIcon";
-import CircleLogoApp from "@/shared/components/logo/CircleLogoApp";
+import { CircleLogoApp } from "@/shared/components/logo/CircleLogoApp";
 
 interface DesktopSidebarHeaderProps {
     collapsed: boolean;

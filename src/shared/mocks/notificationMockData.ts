@@ -1,4 +1,4 @@
-import { NotificationStructure } from "@/types/features/notification/notification";
+import { NotificationStructure } from "@shared/types/features/notification/notification";
 
 export const mockNotifications: NotificationStructure[] = [
     {

@@ -1,4 +1,4 @@
-import { ActivityFeedItem } from "@/types/features/activity-feed/activityFeed";
+import { ActivityFeedItem } from "@shared/types/features/activity-feed/activityFeed";
 
 export const mockActivityFeed: ActivityFeedItem[] = [
     {

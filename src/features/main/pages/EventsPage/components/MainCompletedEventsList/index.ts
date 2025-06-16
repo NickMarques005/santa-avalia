@@ -1,1 +1,1 @@
-export { default as MainCompletedEventList } from './MainCompleteEventList';
+export { default as MainCompletedEventList } from './component';

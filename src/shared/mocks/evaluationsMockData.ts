@@ -1,4 +1,4 @@
-import { Evaluation } from "@/types/features/evaluation/evaluation";
+import { Evaluation } from "@shared/types/features/evaluation/evaluation";
 
 export const mockEvaluations: Evaluation[] = [
     {

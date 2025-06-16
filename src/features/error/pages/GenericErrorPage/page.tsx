@@ -1,4 +1,4 @@
-import GenericErrorLayout from "./layout/layout";
+import GenericErrorLayout from "./layout";
 
 const GenericErrorPage = () => {
     return <GenericErrorLayout />;

@@ -1,0 +1,42 @@
+
+.section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  z-index: 2;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  @include is-laptop-down {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    opacity: 0.4;
+    height: 100vh;
+    min-height: 750px;
+    width: 140vw;
+  }
+
+  @include is-mobile-down {
+    width: 500px;
+    height: 500px;
+    top: 23rem;
+  }
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

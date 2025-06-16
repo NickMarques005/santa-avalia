@@ -1,0 +1,33 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  z-index: 2;
+
+  @include is-laptop-down {
+    top: 4rem;
+  }
+}
+
+.sectionWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+
+  @include is-laptop-down {
+    text-align: left;
+    align-items: center;
+    width: 80%;
+    max-width: 800px;
+  }
+
+  @include is-tablet-down {
+    width: 100%;
+  }
+}

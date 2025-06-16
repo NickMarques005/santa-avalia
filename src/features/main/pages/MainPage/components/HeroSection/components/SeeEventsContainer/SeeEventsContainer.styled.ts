@@ -1,4 +1,4 @@
-import media from '@/shared/styles/styled/media';
+
 import { flexCenter } from '@/shared/styles/styled/mixins';
 import styled from 'styled-components';
 

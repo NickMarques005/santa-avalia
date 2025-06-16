@@ -1,6 +1,5 @@
-
 import { SingleSignOnContainerProps } from "./types";
-import * as Styled from "./component.styled";
+import styles from "./SingleSignOnContainer.module.scss";
 import { SSOButton } from "@/shared/components/toggle/button/SSOButton";
 
 const SingleSignOnContainer = ({
@@ -12,20 +11,23 @@ const SingleSignOnContainer = ({
     userRole,
     loading
 }: SingleSignOnContainerProps) => {
-
     const isAdmin = userRole === "administrador" ? "admin" : "default";
 
     return (
-        <Styled.Container>
-            <Styled.Divider>
-                <Styled.Line />
-                <Styled.DividerText $type={textType}>
+        <div className={styles.container}>
+            <div className={styles.divider}>
+                <span className={styles.line} />
+                <span
+                    className={`${styles.dividerText} ${
+                        textType === "light" ? styles.light : styles.default
+                    }`}
+                >
                     {dividerText}
-                </Styled.DividerText>
-                <Styled.Line />
-            </Styled.Divider>
+                </span>
+                <span className={styles.line} />
+            </div>
 
-            <Styled.ButtonsContainer>
+            <div className={styles.buttonsContainer}>
                 {userRole === "avaliador" ? (
                     <>
                         <SSOButton
@@ -50,8 +52,8 @@ const SingleSignOnContainer = ({
                         disabled={loading}
                     />
                 )}
-            </Styled.ButtonsContainer>
-        </Styled.Container>
+            </div>
+        </div>
     );
 };
 

@@ -1,4 +1,4 @@
-import { SignUpFormFieldKey } from "@/types/auth/authForm";
+import { SignUpFormFieldKey } from "@shared/types/auth/authForm";
 
 export type SignUpFormInputConfig = {
   id: string;

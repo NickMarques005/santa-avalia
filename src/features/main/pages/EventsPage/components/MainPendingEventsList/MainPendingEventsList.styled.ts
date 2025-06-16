@@ -1,4 +1,4 @@
-import media from '@/shared/styles/styled/media';
+
 import styled from 'styled-components';
 
 export const ListContainer = styled.div`

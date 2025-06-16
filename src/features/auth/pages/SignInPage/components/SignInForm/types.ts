@@ -1,4 +1,4 @@
-import { UserRole } from '@/types/auth/userRole';
+import { UserRole } from '@shared/types/auth/userRole';
 import { SignInFormLogic } from '@/shared/hooks/auth/useSignInForm';
 import { UseGoogleProviderLogic } from '@/shared/hooks/auth/useGoogleProvider';
 import { UseMicrosoftProviderLogic } from '@/shared/hooks/auth/useMicrosoftProvider';

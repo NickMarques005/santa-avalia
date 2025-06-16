@@ -3,15 +3,15 @@ import { useAuthNavigation } from "@/shared/hooks/navigation/nav-types/useAuthNa
 import { ExplanationBlock } from "@/shared/components/explanation/ExplanationBlock";
 import { BaseButton } from "@/shared/components/toggle/button/BaseButton";
 
-import * as Styled from "./layout.styled";
+import styles from "./AccountVerifiedLayout.module.scss";
 
 const AccountVerifiedLayout = () => {
   const { navigateToSignIn } = useAuthNavigation();
 
   return (
-    <Styled.Container className="custom-success-background">
-      <Styled.Wrapper>
-        <Styled.Card>
+    <div className={`${styles.container} custom-success-background`}>
+      <div className={styles.wrapper}>
+        <div className={styles.card}>
           <BaseLogoApp
             showLabel={false}
             type="default"
@@ -19,19 +19,19 @@ const AccountVerifiedLayout = () => {
             variant="custom-presentation"
           />
 
-          <Styled.ExplanationContainer>
+          <div className={styles.explanationContainer}>
             <ExplanationBlock
               title="Conta Verificada!"
               subTitle="Sua conta foi verificada com sucesso. Agora você já pode acessar sua conta."
             />
-          </Styled.ExplanationContainer>
+          </div>
 
-          <Styled.ButtonContainer>
+          <div className={styles.buttonContainer}>
             <BaseButton onClick={navigateToSignIn} textLabel="OK" />
-          </Styled.ButtonContainer>
-        </Styled.Card>
-      </Styled.Wrapper>
-    </Styled.Container>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 

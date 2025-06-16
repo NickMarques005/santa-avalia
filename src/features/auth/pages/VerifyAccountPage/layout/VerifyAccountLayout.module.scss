@@ -1,0 +1,90 @@
+.container {
+  flex: 1;
+}
+
+.wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-block: 3rem;
+  overflow-y: auto;
+}
+
+.logoWrapper {
+  position: absolute;
+  left: 2rem;
+  top: 2rem;
+}
+
+.loadingContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  display: flex;
+  align-self: center;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  gap: 25px;
+  width: 34rem;
+  min-height: 30rem;
+  background: linear-gradient(
+    0deg,
+    rgba(141, 42, 42, 0.4),
+    rgba(221, 32, 32, 0.4)
+  );
+  border-radius: 8px;
+  padding: 5rem;
+  box-sizing: border-box;
+  box-shadow: rgba(22, 21, 21, 0.2) 0px 20px 60px 2px,
+    rgba(39, 52, 90, 0.3) 0px 15px 30px -15px;
+}
+
+.titleContainer {
+  text-align: left;
+}
+
+.title {
+  font-size: 26px;
+}
+
+.subTitle {
+  color: #dfd4d4;
+  font-size: 14px;
+  text-align: justify;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(204, 204, 204, 0.411);
+}
+
+.contentContainer {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inputLabel {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.buttonGroup {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+}

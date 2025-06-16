@@ -4,8 +4,8 @@ import { DesktopSidebarMenu } from "./components/DesktopSidebarMenu";
 import { DesktopSidebarSettingsMenu } from "./components/DesktopSidebarSettingsMenu";
 import { Location } from "react-router-dom";
 import "./styles.css";
-import { DesktopSidebarMenuKey, SidebarSettingsStructure, SidebarStructure } from "@/types/components/sidebar";
-import { UserData } from "@/types/user/user";
+import { DesktopSidebarMenuKey, SidebarSettingsStructure, SidebarStructure } from "@shared/types/components/sidebar";
+import { UserData } from "@/shared/types/user/user";
 
 interface DesktopSidebarProps {
     rtl: boolean;

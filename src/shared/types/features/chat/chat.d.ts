@@ -1,4 +1,4 @@
-import { UserRole } from "@/types/auth/userRole";
+import { UserRole } from "@shared/types/auth/userRole";
 
 export interface SenderData {
     _id: string;

@@ -1,6 +1,5 @@
-
 import { useUserRoleHandler } from "@/shared/hooks/auth/useUserRoleHandler";
-import * as Styled from "./layout.styled";
+import styles from "./RoleLayout.module.scss";
 import { AuthenticationHeader } from "@/shared/components/header/AuthenticationHeader";
 import { RoleCard } from "../components/RoleCard";
 import { BaseMessage } from "@/shared/components/message/BaseMessage";
@@ -9,10 +8,10 @@ const RoleLayout = () => {
     const { handleSelectRole } = useUserRoleHandler();
 
     return (
-        <Styled.PageContainer>
-            <AuthenticationHeader/>
+        <div className={styles.pageContainer}>
+            <AuthenticationHeader />
 
-            <Styled.ContentContainer>
+            <div className={styles.contentContainer}>
                 <RoleCard handleSelectRole={handleSelectRole} />
                 <BaseMessage
                     iconName="FaTriangleExclamation"
@@ -20,8 +19,8 @@ const RoleLayout = () => {
                     messageText="Somente funcionários autorizados podem se cadastrar."
                     variant="custom-white"
                 />
-            </Styled.ContentContainer>
-        </Styled.PageContainer>
+            </div>
+        </div>
     );
 };
 

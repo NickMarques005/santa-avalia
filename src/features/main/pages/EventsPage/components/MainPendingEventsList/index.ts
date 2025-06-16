@@ -1,1 +1,1 @@
-export { default as MainPendingEventsList } from './MainPendingEventsList';
+export { default as MainPendingEventsList } from './component';

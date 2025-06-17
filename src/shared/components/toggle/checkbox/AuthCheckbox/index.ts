@@ -1,1 +1,1 @@
-export { default as AuthCheckbox } from "./component";
+export { default } from "./component";

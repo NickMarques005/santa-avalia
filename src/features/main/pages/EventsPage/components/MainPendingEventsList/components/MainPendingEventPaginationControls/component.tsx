@@ -1,4 +1,4 @@
-import { BaseIcon } from '@/shared/components/icon/BaseIcon';
+import BaseIcon from '@/shared/components/icon/BaseIcon';
 import { MainPaginationControlsProps } from './types';
 import { usePaginationControls } from './hooks/usePaginationControls';
 

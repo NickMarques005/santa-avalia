@@ -1,1 +1,1 @@
-export { default as GenericButton } from "./component";
+export { default } from "./component";

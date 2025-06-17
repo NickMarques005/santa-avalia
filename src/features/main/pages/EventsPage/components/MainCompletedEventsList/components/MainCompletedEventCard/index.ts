@@ -1,1 +1,1 @@
-export { default as MainCompletedEventCard } from './component';
+export { default } from './component';

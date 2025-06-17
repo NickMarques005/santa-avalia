@@ -1,1 +1,1 @@
-export { default as EventsPage } from "./page";
+export { default } from "./page";

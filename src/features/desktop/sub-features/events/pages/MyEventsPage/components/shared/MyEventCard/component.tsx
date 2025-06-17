@@ -1,64 +1,65 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
-import * as Styled from "./component.styled";
-import { BaseDivider } from "@/shared/components/divider/BaseDivider";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
+import styles from "./MyEventCard.module.scss";
+import BaseDivider from "@/shared/components/divider/BaseDivider";
 import { MyEventCardProps } from "./types";
 
 const MyEventCard = ({ event }: MyEventCardProps) => {
   const hasValidImage = !!event.image && event.image.trim() !== "";
+  const isSketch = !event.isPublished;
 
   return (
-    <Styled.Card $isSketch={!event.isPublished}>
-      <Styled.CardHeader $isSketch={!event.isPublished}>
-        <Styled.CardHeaderOverlay>
-          <Styled.HeaderLeft>
-            <Styled.EventImageContainer>
+    <div className={`${styles.card} ${isSketch ? styles.sketch : ""}`}>
+      <div className={`${styles.cardHeader} ${isSketch ? styles.sketch : ""}`}>
+        <div className={styles.cardHeaderOverlay}>
+          <div className={styles.headerLeft}>
+            <div className={styles.eventImageContainer}>
               {hasValidImage ? (
-                <Styled.EventImage src={event.image} alt={event.name} />
+                <img className={styles.eventImage} src={event.image} alt={event.name} />
               ) : (
-                <Styled.PlaceholderIconContainer>
+                <div className={styles.placeholderIconContainer}>
                   <BaseIcon
                     name={event.isPublished ? "FaCalendar" : "FaPenToSquare"}
                     size={20}
                     color={event.isPublished ? "#fff" : "#feecec"}
                   />
-                </Styled.PlaceholderIconContainer>
+                </div>
               )}
-            </Styled.EventImageContainer>
-            <Styled.CardNameTitle>{event.name}</Styled.CardNameTitle>
-          </Styled.HeaderLeft>
-          <BaseIcon name="FaEllipsisVertical" hasHover={true} size={20} color="white" />
-        </Styled.CardHeaderOverlay>
-      </Styled.CardHeader>
+            </div>
+            <h3 className={styles.cardNameTitle}>{event.name}</h3>
+          </div>
+          <BaseIcon name="FaEllipsisVertical" hasHover size={20} color="white" />
+        </div>
+      </div>
 
-      <Styled.CardInfo>
-        <Styled.Description>{event.description || "Adicione uma descrição"}</Styled.Description>
-
-        <BaseDivider/>
-
-        <Styled.InfoRowsContainer>
-          <Styled.InfoRow>
-            <BaseIcon name="FaCalendarDays" size={16} color="#939393" />
-            <Styled.InfoText>
-              {event.startDate ? new Date(event.startDate).toLocaleDateString() : "Escolha uma data"}
-            </Styled.InfoText>
-          </Styled.InfoRow>
-
-          <Styled.InfoRow>
-            <BaseIcon name="FaLocationDot" size={16} color="#939393" />
-            <Styled.InfoText>{event.location || "Escolha um local"}</Styled.InfoText>
-          </Styled.InfoRow>
-        </Styled.InfoRowsContainer>
+      <div className={styles.cardInfo}>
+        <p className={styles.description}>{event.description || "Adicione uma descrição"}</p>
 
         <BaseDivider />
 
-        <Styled.MembersContainer>
-          <BaseIcon name="FaUsers" size={16} color="#939393" />
-          <Styled.MembersText>
-            {event.members.length} membro{event.members.length !== 1 ? "s" : ""} participando
-          </Styled.MembersText>
-        </Styled.MembersContainer>
+        <div className={styles.infoRowsContainer}>
+          <div className={styles.infoRow}>
+            <BaseIcon name="FaCalendarDays" size={16} color="#939393" />
+            <span className={styles.infoText}>
+              {event.startDate ? new Date(event.startDate).toLocaleDateString() : "Escolha uma data"}
+            </span>
+          </div>
 
-        <Styled.ActionButton>
+          <div className={styles.infoRow}>
+            <BaseIcon name="FaLocationDot" size={16} color="#939393" />
+            <span className={styles.infoText}>{event.location || "Escolha um local"}</span>
+          </div>
+        </div>
+
+        <BaseDivider />
+
+        <div className={styles.membersContainer}>
+          <BaseIcon name="FaUsers" size={16} color="#939393" />
+          <span className={styles.membersText}>
+            {event.members.length} membro{event.members.length !== 1 ? "s" : ""} participando
+          </span>
+        </div>
+
+        <button className={styles.actionButton}>
           {event.isPublished ? (
             "Ver Detalhes"
           ) : (
@@ -67,9 +68,9 @@ const MyEventCard = ({ event }: MyEventCardProps) => {
               Editar
             </>
           )}
-        </Styled.ActionButton>
-      </Styled.CardInfo>
-    </Styled.Card>
+        </button>
+      </div>
+    </div>
   );
 };
 

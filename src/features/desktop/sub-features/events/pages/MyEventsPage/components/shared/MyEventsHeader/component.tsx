@@ -1,6 +1,6 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
-import { DesktopTopicHeader } from "@/features/desktop/components/DesktopTopicHeader";
-import * as Styled from "./component.styled";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
+import DesktopTopicHeader from "@/features/desktop/components/DesktopTopicHeader";
+import styles from "./MyEventsHeader.module.scss";
 
 const MyEventsHeader = () => {
   return (
@@ -8,10 +8,10 @@ const MyEventsHeader = () => {
       title="Meus Eventos"
       description="Visualize e gerencie todos os eventos que você criou ou está associado."
     >
-      <Styled.AddEventButton onClick={() => console.log("Adicionar Evento")}>
+      <button className={styles.addEventButton} onClick={() => console.log("Adicionar Evento")}>
         <BaseIcon name="FaPlus" size={16} color="white" />
         <span>Adicionar Novo Evento</span>
-      </Styled.AddEventButton>
+      </button>
     </DesktopTopicHeader>
   );
 };

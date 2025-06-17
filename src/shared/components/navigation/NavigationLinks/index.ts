@@ -1,1 +1,1 @@
-export { default as NavigationLinks } from "./component";
+export { default } from "./component";

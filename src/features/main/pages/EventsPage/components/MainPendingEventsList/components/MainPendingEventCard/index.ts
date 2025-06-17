@@ -1,1 +1,1 @@
-export { default as MainPendingEventCard } from './component';
+export { default } from './component';

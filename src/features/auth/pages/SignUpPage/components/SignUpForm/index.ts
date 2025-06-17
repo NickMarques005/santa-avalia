@@ -1,1 +1,1 @@
-export { default as SignUpForm } from "./component";
+export { default } from "./component";

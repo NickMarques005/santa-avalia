@@ -1,1 +1,1 @@
-export { default as BaseToast } from "./component";
+export { default } from "./component";

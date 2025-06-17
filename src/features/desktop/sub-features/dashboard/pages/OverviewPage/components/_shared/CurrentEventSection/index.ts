@@ -1,2 +1,2 @@
-export { default as CurrentEventSection } from './CurrentEventSection';
+export { default } from './component';
 export * from './types';

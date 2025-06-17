@@ -1,6 +1,6 @@
+import { NotFoundErrorPage } from "@/features/error/pages/NotFoundPage";
 import EvaluationResultsPage from "@/features/evaluation/pages/EvaluationResultsPage";
 import MakeEvaluationPage from "@/features/evaluation/pages/MakeEvaluationPage";
-import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
 import { EvaluationsPaths } from "@/resources/paths/app/evaluationsPaths";
 import { RouteObject } from "react-router-dom";
 

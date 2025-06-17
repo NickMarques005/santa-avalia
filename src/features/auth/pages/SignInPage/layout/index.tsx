@@ -6,8 +6,8 @@ import { useGoogleProvider } from "@/shared/hooks/auth/useGoogleProvider";
 import { useMicrosoftProvider } from "@/shared/hooks/auth/useMicrosoftProvider";
 import { useUnisantaProvider } from "@/shared/hooks/auth/useUnisantaProvider";
 
-import { SignInCard } from "../components/SignInCard";
-import { AuthenticationHeader } from "@/shared/components/header/AuthenticationHeader";
+import SignInCard from "../components/SignInCard";
+import AuthenticationHeader from "@/shared/components/header/AuthenticationHeader";
 
 import styles from "./SignInLayout.module.scss";
 

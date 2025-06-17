@@ -1,1 +1,1 @@
-export { default as BaseButton } from "./component";
+export { default } from "./component";

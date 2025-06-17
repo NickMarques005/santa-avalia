@@ -1,1 +1,1 @@
-export { default as SignInForm } from './component';
+export { default } from './component';

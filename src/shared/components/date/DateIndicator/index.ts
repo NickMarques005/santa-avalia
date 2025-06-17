@@ -1,2 +1,2 @@
-export { default as DateIndicator } from "./component";
+export { default } from "./component";
 export * from "./types";

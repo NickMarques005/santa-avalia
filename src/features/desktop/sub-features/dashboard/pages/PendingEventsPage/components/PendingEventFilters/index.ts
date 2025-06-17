@@ -1,1 +1,1 @@
-export { default as PendingEventFilters } from "./component";
+export { default } from "./component";

@@ -1,7 +1,7 @@
-import { AvatarGroup } from '@/shared/components/avatar/AvatarGroup';
+import AvatarGroup from '@/shared/components/avatar/AvatarGroup';
 import { getRoleAvatarColor } from '@/shared/utils/ui/colors/getRoleAvatarColor';
 
-import * as Styled from './component.styled';
+import styles from './EventMembersPreview.module.scss';
 import { EventMembersPreviewProps } from './types';
 
 const EventMembersPreview = ({ members }: EventMembersPreviewProps) => {
@@ -13,10 +13,10 @@ const EventMembersPreview = ({ members }: EventMembersPreviewProps) => {
   }));
 
   return (
-    <Styled.MembersWrapper>
+    <div className={styles.membersWrapper}>
       <AvatarGroup members={formattedMembers} />
-      <Styled.MembersText>{members.length} membros</Styled.MembersText>
-    </Styled.MembersWrapper>
+      <span className={styles.membersText}>{members.length} membros</span>
+    </div>
   );
 };
 

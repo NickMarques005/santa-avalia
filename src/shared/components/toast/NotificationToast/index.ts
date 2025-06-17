@@ -1,1 +1,1 @@
-export { default as NotificationToast } from "./component";
+export { default } from "./component";

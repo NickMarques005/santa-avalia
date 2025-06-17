@@ -1,1 +1,1 @@
-export { default as RolePage } from "./page";
+export { default } from "./page";

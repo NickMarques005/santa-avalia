@@ -5,8 +5,8 @@ import {
     formatYear,
 } from '@/shared/utils/date/formatDate';
 
-import { BaseIcon } from '@/shared/components/icon/BaseIcon';
-import { BaseDivider } from '@/shared/components/divider/BaseDivider';
+import BaseIcon from '@/shared/components/icon/BaseIcon';
+import BaseDivider from '@/shared/components/divider/BaseDivider';
 
 import { MainCompletedEventCardProps } from './types';
 import { useBreakpoint } from '@/shared/hooks/ui/useBreakpoint';

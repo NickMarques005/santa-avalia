@@ -1,54 +1,63 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
 import { formatFullDateTime, formatHourFromISOString } from "@/shared/utils/date/formatDate";
-import { EventMembersPreview } from "../EventMembersPreview";
+import EventMembersPreview from "../EventMembersPreview";
 import { PendingEventCardProps } from "./types";
-import * as Styled from "./component.styled";
+
+import styles from "./PendingEventCard.module.scss";
 
 const PendingEventCard = ({ event }: PendingEventCardProps) => {
   const hasValidImage = !!event.image && event.image.trim() !== "";
 
   return (
-    <Styled.Card>
-      <Styled.CardInfoWrapper>
-        <Styled.InfoContainer>
-          <Styled.DateContainer>
-            <Styled.DateText>{event.startDate && formatFullDateTime(event.startDate)}</Styled.DateText>
-          </Styled.DateContainer>
+    <div className={styles.card}>
+      <div className={styles.cardInfoWrapper}>
+        <div className={styles.infoContainer}>
+          <div className={styles.dateContainer}>
+            <p className={styles.dateText}>
+              {event.startDate && formatFullDateTime(event.startDate)}
+            </p>
+          </div>
 
-          <Styled.ContentContainer>
-            <Styled.EventTitle>{event.name}</Styled.EventTitle>
-            <Styled.Description>{event.description}</Styled.Description>
+          <div className={styles.contentContainer}>
+            <h3 className={styles.eventTitle}>{event.name}</h3>
+            <p className={styles.description}>{event.description}</p>
 
-            <Styled.InfoRowsContainer>
-              <Styled.InfoRow>
+            <div className={styles.infoRowsContainer}>
+              <div className={styles.infoRow}>
                 <BaseIcon name="FaLocationDot" size={16} color="#939393" />
-                <Styled.InfoText>{event.location}</Styled.InfoText>
-              </Styled.InfoRow>
-              <Styled.InfoRow>
+                <span className={styles.infoText}>{event.location}</span>
+              </div>
+              <div className={styles.infoRow}>
                 <BaseIcon name="FaClock" size={16} color="#939393" />
-                <Styled.InfoText>{event.startDate && formatHourFromISOString(event.startDate)}</Styled.InfoText>
-              </Styled.InfoRow>
-            </Styled.InfoRowsContainer>
-          </Styled.ContentContainer>
+                <span className={styles.infoText}>
+                  {event.startDate && formatHourFromISOString(event.startDate)}
+                </span>
+              </div>
+            </div>
+          </div>
 
-          <Styled.SeeDetailsButton>Ver Detalhes</Styled.SeeDetailsButton>
-        </Styled.InfoContainer>
+          <button className={styles.seeDetailsButton}>Ver Detalhes</button>
+        </div>
 
-        <Styled.EventImageContainer>
+        <div className={styles.eventImageContainer}>
           {hasValidImage ? (
-            <Styled.EventImage src={event.image} alt={event.name} />
+            <img
+              src={event.image}
+              alt={event.name}
+              className={styles.eventImage}
+            />
           ) : (
-            <Styled.PlaceholderIconContainer>
+            <div className={styles.placeholderIconContainer}>
               <BaseIcon name="FaCalendar" size={30} color="#fff" />
-            </Styled.PlaceholderIconContainer>
+            </div>
           )}
-        </Styled.EventImageContainer>
-      </Styled.CardInfoWrapper>
+        </div>
+      </div>
 
-      <Styled.CardMembersContainer>
+      <div className={styles.cardMembersContainer}>
         <EventMembersPreview members={event.members || []} />
-      </Styled.CardMembersContainer>
-    </Styled.Card>
+      </div>
+    </div>
   );
 };
 

@@ -1,1 +1,1 @@
-export { default as RequestErrorToast } from "./component";
+export { default } from "./component";

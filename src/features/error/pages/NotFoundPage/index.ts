@@ -1,1 +1,1 @@
-export { default as NotFoundErrorPage } from "./page";
+export { default } from "./page";

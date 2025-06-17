@@ -1,1 +1,1 @@
-export { default as HelpPage } from "./page";
+export { default } from "./page";

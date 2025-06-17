@@ -1,1 +1,1 @@
-export { default as PendingEventList } from "./component";
+export { default } from "./component";

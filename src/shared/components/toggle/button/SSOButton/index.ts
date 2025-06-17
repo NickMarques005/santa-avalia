@@ -1,1 +1,1 @@
-export { default as SSOButton } from "./component";
+export { default } from "./component";

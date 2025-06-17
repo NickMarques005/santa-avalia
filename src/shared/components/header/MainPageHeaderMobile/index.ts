@@ -1,1 +1,1 @@
-export { default as MainPageHeaderMobile } from "./component";
+export { default } from "./component";

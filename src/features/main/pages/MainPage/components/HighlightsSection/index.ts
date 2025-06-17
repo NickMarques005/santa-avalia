@@ -1,1 +1,1 @@
-export { default as HighlightsSection } from './component';
+export { default } from './component';

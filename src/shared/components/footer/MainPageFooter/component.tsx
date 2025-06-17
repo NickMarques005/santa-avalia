@@ -1,6 +1,6 @@
-import { FooterBottomSection } from "./components/FooterBottomSection";
-import { FooterBrandSection } from "./components/FooterBrandSection";
-import { FooterLinksSection } from "./components/FooterLinksSection";
+import FooterBottomSection from "./components/FooterBottomSection";
+import FooterBrandSection from "./components/FooterBrandSection";
+import FooterLinksSection from "./components/FooterLinksSection";
 import styles from "./MainPageFooter.module.scss";
 
 const MainPageFooter: React.FC = () => {

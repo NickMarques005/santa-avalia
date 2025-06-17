@@ -1,1 +1,1 @@
-export { default as GenericErrorPage } from "./page";
+export { default } from "./page";

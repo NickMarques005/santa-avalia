@@ -1,1 +1,1 @@
-export { default as MyEventCardListType } from "./component";
+export { default } from "./component";

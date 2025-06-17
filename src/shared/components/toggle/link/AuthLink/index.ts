@@ -1,1 +1,1 @@
-export { default as AuthLink } from "./component";
+export { default } from "./component";

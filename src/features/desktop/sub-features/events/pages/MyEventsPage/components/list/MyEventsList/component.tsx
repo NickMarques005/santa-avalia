@@ -1,19 +1,19 @@
-import * as Styled from "./component.styled";
-import { MyEventCardListType } from "./components/MyEventCardListType";
+import styles from "./MyEventsList.module.scss";
+import MyEventCardListType from "./components/MyEventCardListType";
 import { MyEventsListProps } from "./types";
 
 const MyEventsList = ({ events }: MyEventsListProps) => {
-    if (events.length === 0) {
-        return <Styled.EmptyMessage>Nenhum evento encontrado.</Styled.EmptyMessage>;
-    }
+  if (events.length === 0) {
+    return <p className={styles.emptyMessage}>Nenhum evento encontrado.</p>;
+  }
 
-    return (
-        <Styled.EventsListContainer>
-            {events.map((event) => (
-                <MyEventCardListType key={event._id} event={event} />
-            ))}
-        </Styled.EventsListContainer>
-    );
+  return (
+    <div className={styles.eventsListContainer}>
+      {events.map((event) => (
+        <MyEventCardListType key={event._id} event={event} />
+      ))}
+    </div>
+  );
 };
 
 export default MyEventsList;

@@ -1,0 +1,7 @@
+import { ReactNode } from "react";
+
+export interface DesktopTopicHeaderProps {
+    title: string;
+    description?: string;
+    children?: ReactNode;
+}

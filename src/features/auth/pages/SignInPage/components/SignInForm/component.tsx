@@ -1,7 +1,7 @@
 import { SignInFormProps } from './types';
-import { ExplanationBlock } from '@/shared/components/explanation/ExplanationBlock';
-import { FormInputField } from '@/shared/components/input/FormInputField';
-import { AuthButton } from '@/shared/components/toggle/button/AuthButton';
+import ExplanationBlock from '@/shared/components/explanation/ExplanationBlock';
+import FormInputField from '@/shared/components/input/FormInputField';
+import AuthButton from '@/shared/components/toggle/button/AuthButton';
 import AuthPaths from '@/resources/paths/authPaths';
 
 import styles from './SignInForm.module.scss';

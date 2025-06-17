@@ -1,1 +1,1 @@
-export { default as ModelSection } from './component';
+export { default } from './component';

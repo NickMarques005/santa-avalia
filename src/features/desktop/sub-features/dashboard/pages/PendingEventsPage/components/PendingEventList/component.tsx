@@ -1,14 +1,14 @@
-import { PendingEventCard } from "../PendingEventCard";
-import * as Styled from "./component.styled";
+import PendingEventCard from "../PendingEventCard";
+import styles from "./PendingEventList.module.scss";
 import mockPendingEvents from "@/shared/mocks/pendingEventsMockData";
 
 const PendingEventList = () => {
   return (
-    <Styled.ListContainer>
+    <div className={styles.listContainer}>
       {mockPendingEvents.map((event) => (
         <PendingEventCard key={event._id} event={event} />
       ))}
-    </Styled.ListContainer>
+    </div>
   );
 };
 

@@ -1,18 +1,12 @@
 import { Navigate, RouteObject } from "react-router-dom";
 
-import OverviewPage from "@/features/desktop/sub-features/dashboard/pages/OverviewPage";
-import PendingEventsPage from "@/features/desktop/sub-features/dashboard/pages/PendingEventsPage";
-import MyEventsPage from "@/features/desktop/sub-features/events/pages/MyEventsPage";
-import DesktopPageStructure from "@/features/desktop/components/DesktopStructure";
-import MyEvaluationsPage from "@/features/desktop/sub-features/events/pages/MyEvaluationsPage";
-import FormsPage from "@/features/desktop/sub-features/events/pages/FormsPage";
-import ImportantNoticesPage from "@/features/desktop/sub-features/notifications/pages/ImportantNoticesPage";
-import ManageUsersPage from "@/features/desktop/sub-features/administration/pages/ManageUsersPage";
-
-import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
 import { DesktopPaths } from "@/resources/paths/app/desktopPaths";
+import PendingEventsPage from "@/features/desktop/sub-features/dashboard/pages/PendingEventsPage/page";
+import DesktopPageStructure from "@/features/desktop/components/DesktopStructure/component";
+import ManageUsersPage from "@/features/desktop/sub-features/administration/pages/ManageUsersPage";
 import ProtectedUserRouteWrapper from "../../protected/ProtectedUserRouteWrapper";
-
+import OverviewPage from "@/features/desktop/sub-features/dashboard/pages/OverviewPage";
+import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
 
 const useDesktopRoutes = (): RouteObject[] => {
 

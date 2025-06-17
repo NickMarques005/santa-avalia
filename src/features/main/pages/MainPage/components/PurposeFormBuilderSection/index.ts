@@ -1,1 +1,1 @@
-export { default as PurposeFormBuilderSection } from './component';
+export { default } from './component';

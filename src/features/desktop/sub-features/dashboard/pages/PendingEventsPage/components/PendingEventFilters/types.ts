@@ -1,4 +1,4 @@
-import { FilterOption } from "@/types/components/filter";
+import { FilterOption } from "@shared/types/components/filter";
 
 export interface PendingEventFiltersProps {
   defaultValue?: FilterOption["value"];

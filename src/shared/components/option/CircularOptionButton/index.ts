@@ -1,1 +1,1 @@
-export { default as CircularOptionButton } from "./component";
+export { default } from "./component";

@@ -4,8 +4,8 @@ import { useGoogleProvider } from "@/shared/hooks/auth/useGoogleProvider";
 import { useMicrosoftProvider } from "@/shared/hooks/auth/useMicrosoftProvider";
 import { useUnisantaProvider } from "@/shared/hooks/auth/useUnisantaProvider";
 import styles from "./SignUpLayout.module.scss";
-import { AuthenticationHeader } from "@/shared/components/header/AuthenticationHeader";
-import { SignUpForm } from "../components/SignUpForm";
+import AuthenticationHeader from "@/shared/components/header/AuthenticationHeader";
+import SignUpForm from "../components/SignUpForm";
 
 const SignUpLayout = () => {
   const { userRole, clearRole } = useUserRole();

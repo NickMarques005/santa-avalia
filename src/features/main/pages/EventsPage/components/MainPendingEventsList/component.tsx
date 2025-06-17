@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { MainPendingEventListProps } from './types';
 import styles from './MainPendingEventList.module.scss';
-import { MainPendingEventCard } from './components/MainPendingEventCard';
+import MainPendingEventCard from './components/MainPendingEventCard';
 import MainPendingEventPaginationControls from './components/MainPendingEventPaginationControls/component';
 
 const MainPendingEventList = ({ events }: MainPendingEventListProps) => {

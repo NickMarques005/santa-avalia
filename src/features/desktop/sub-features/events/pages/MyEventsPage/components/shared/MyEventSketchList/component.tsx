@@ -5,7 +5,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-import * as Styled from "./component.styled";
+import styles from "./MySketchEventList.module.scss";
 import { MySketchEventListProps } from "./types";
 import { MySketchEventCard } from "../MySketchEventCard";
 
@@ -13,11 +13,11 @@ const MySketchEventList = ({ events, onEdit }: MySketchEventListProps) => {
   const sketchEvents = events.filter((e) => !e.isPublished);
 
   if (sketchEvents.length === 0) {
-    return <Styled.EmptyMessage>Nenhum rascunho encontrado.</Styled.EmptyMessage>;
+    return <p className={styles.emptyMessage}>Nenhum rascunho encontrado.</p>;
   }
 
   return (
-    <Styled.MySketchEventListContainer>
+    <div className={styles.mySketchEventListContainer}>
       <Swiper
         spaceBetween={20}
         slidesPerView="auto"
@@ -27,13 +27,13 @@ const MySketchEventList = ({ events, onEdit }: MySketchEventListProps) => {
       >
         {sketchEvents.map((event) => (
           <SwiperSlide key={event._id} className="swiper-slide">
-            <Styled.Slide>
+            <div className={styles.slide}>
               <MySketchEventCard event={event} onEdit={onEdit} />
-            </Styled.Slide>
+            </div>
           </SwiperSlide>
         ))}
       </Swiper>
-    </Styled.MySketchEventListContainer>
+    </div>
   );
 };
 

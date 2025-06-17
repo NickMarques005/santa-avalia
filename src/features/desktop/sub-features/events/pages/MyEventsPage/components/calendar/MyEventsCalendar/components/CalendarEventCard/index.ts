@@ -1,1 +1,1 @@
-export { default as CalendarEventCard } from "./component";
+export { default } from "./component";

@@ -1,7 +1,7 @@
 import styles from './EventsLayout.module.scss';
-import { BaseDivider } from '@/shared/components/divider/BaseDivider';
-import { MainCompletedEventList } from '../components/MainCompletedEventsList';
-import { MainPendingEventsList } from '../components/MainPendingEventsList';
+import BaseDivider from '@/shared/components/divider/BaseDivider';
+import MainCompletedEventList from '../components/MainCompletedEventsList';
+import MainPendingEventsList from '../components/MainPendingEventsList';
 import { WaveBackground } from '@/features/main/components/WaveBackground';
 import { EventsLayoutProps } from './types';
 

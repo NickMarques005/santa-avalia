@@ -1,9 +1,9 @@
 import { SignUpFormProps } from "./types";
 
 import AuthPaths from "@/resources/paths/authPaths";
-import { ExplanationBlock } from "@/shared/components/explanation/ExplanationBlock";
-import { FormInputField } from "@/shared/components/input/FormInputField";
-import { AuthButton } from "@/shared/components/toggle/button/AuthButton";
+import ExplanationBlock from "@/shared/components/explanation/ExplanationBlock";
+import FormInputField from "@/shared/components/input/FormInputField";
+import AuthButton from "@/shared/components/toggle/button/AuthButton";
 import { signUpFormInputs } from "@/shared/constants/inputs/auth/SignUpForm.inputs";
 import { ShowPasswordSignUpState } from "@shared/types/auth/authForm";
 import { SingleSignOnContainer } from "@/features/auth/components/SingleSignOnContainer";

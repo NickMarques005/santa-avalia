@@ -1,8 +1,7 @@
-import { BaseLogoApp } from "@/shared/components/logo/BaseLogoApp";
 import { useAuthNavigation } from "@/shared/hooks/navigation/nav-types/useAuthNavigation";
-import { ExplanationBlock } from "@/shared/components/explanation/ExplanationBlock";
-import { BaseButton } from "@/shared/components/toggle/button/BaseButton";
-
+import ExplanationBlock from "@/shared/components/explanation/ExplanationBlock";
+import BaseButton from "@/shared/components/toggle/button/BaseButton";
+import BaseLogoApp from "@/shared/components/logo/BaseLogoApp";
 import styles from "./AccountVerifiedLayout.module.scss";
 
 const AccountVerifiedLayout = () => {

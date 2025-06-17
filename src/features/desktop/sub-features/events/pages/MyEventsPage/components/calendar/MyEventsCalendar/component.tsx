@@ -5,15 +5,11 @@ import { EventContentArg, DatesSetArg } from '@fullcalendar/core';
 import ptBrLocale from '@fullcalendar/core/locales/pt-br';
 import { useEffect, useRef, useState } from 'react';
 
-import { AcademicEventStructure } from "@/types/features/event/event";
 import MySketchEventList from '../../shared/MyEventSketchList/component';
 
-import * as Styled from './component.styled';
-import { CalendarEventPreview } from './components/CalendarEventPreview';
-
-interface MyEventsCalendarProps {
-  events: AcademicEventStructure[];
-}
+import styles from './MyEventsCalendar.module.scss';
+import CalendarEventPreview from './components/CalendarEventPreview';
+import { MyEventsCalendarProps } from './types';
 
 const MyEventsCalendar = ({ events }: MyEventsCalendarProps) => {
   const calendarRef = useRef<FullCalendar>(null);
@@ -22,27 +18,30 @@ const MyEventsCalendar = ({ events }: MyEventsCalendarProps) => {
 
   const handleDatesSet = (arg: DatesSetArg) => {
     const locale = ptBrLocale.code === 'pt-br' ? 'pt-BR' : undefined;
-    const formatter = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' });
+    const formatter = new Intl.DateTimeFormat(locale, {
+      month: 'long',
+      year: 'numeric',
+    });
     setCurrentTitle(formatter.format(arg.view.currentStart));
 
     calendarRef.current?.getApi().updateSize();
   };
 
-  const publishedEvents = events.filter(event => event.isPublished);
-  const sketchEvents = events.filter(event => !event.isPublished);
+  const publishedEvents = events.filter((event) => event.isPublished);
+  const sketchEvents = events.filter((event) => !event.isPublished);
 
-  const calendarEvents = publishedEvents.map(event => ({
+  const calendarEvents = publishedEvents.map((event) => ({
     id: event._id,
     title: event.name,
     start: event.startDate,
     extendedProps: {
-      description: event.description || "Sem descrição",
-      startDate: event.startDate || "Data de início não informada",
-      endDate: event.endDate || "Data de encerramento não informada",
+      description: event.description || 'Sem descrição',
+      startDate: event.startDate || 'Data de início não informada',
+      endDate: event.endDate || 'Data de encerramento não informada',
       disciplines: event.disciplines,
-      location: event.location || "Local não informado",
+      location: event.location || 'Local não informado',
       members: event.members,
-    }
+    },
   }));
 
   useEffect(() => {
@@ -65,36 +64,36 @@ const MyEventsCalendar = ({ events }: MyEventsCalendarProps) => {
 
   return (
     <>
-      <Styled.CalendarContainer ref={containerRef}>
-        <Styled.CalendarTitle>
+      <div className={styles.calendarContainer} ref={containerRef}>
+        <div className={styles.calendarTitle}>
           <h2>{currentTitle}</h2>
-        </Styled.CalendarTitle>
+        </div>
 
         <FullCalendar
           ref={calendarRef}
           plugins={[dayGridPlugin, interactionPlugin]}
-          initialView={"dayGridMonth"}
+          initialView="dayGridMonth"
           events={calendarEvents}
           eventContent={renderEventContent}
           height="auto"
           headerToolbar={{
             left: 'prev,next today',
             center: 'title',
-            right: ''
+            right: '',
           }}
           locale={ptBrLocale}
           dayMaxEventRows={3}
           fixedWeekCount={false}
           datesSet={handleDatesSet}
         />
-      </Styled.CalendarContainer>
+      </div>
 
-      <Styled.SketchContainer>
-        <Styled.SketchTitle>
+      <div className={styles.sketchContainer}>
+        <div className={styles.sketchTitle}>
           <h2>Rascunhos</h2>
-        </Styled.SketchTitle>
+        </div>
         <MySketchEventList events={sketchEvents} />
-      </Styled.SketchContainer>
+      </div>
     </>
   );
 };

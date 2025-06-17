@@ -6,7 +6,7 @@ import "swiper/css/pagination";
 
 import { MainCompletedEventListProps } from "./types";
 import styles from "./MainCompletedEventList.module.scss";
-import { MainCompletedEventCard } from "./components/MainCompletedEventCard";
+import MainCompletedEventCard from "./components/MainCompletedEventCard";
 
 const MainCompletedEventList = ({ events }: MainCompletedEventListProps) => {
     return (

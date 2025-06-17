@@ -1,6 +1,6 @@
-import { BaseLogoApp } from "@/shared/components/logo/BaseLogoApp";
-import { ExplanationBlock } from "@/shared/components/explanation/ExplanationBlock";
-import { BaseButton } from "@/shared/components/toggle/button/BaseButton";
+import BaseLogoApp from "@/shared/components/logo/BaseLogoApp";
+import ExplanationBlock from "@/shared/components/explanation/ExplanationBlock";
+import BaseButton from "@/shared/components/toggle/button/BaseButton";
 import styles from "./NotFoundLayout.module.scss";
 import { useNavigate } from "react-router-dom";
 

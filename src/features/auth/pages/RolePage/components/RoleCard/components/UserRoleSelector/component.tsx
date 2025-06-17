@@ -1,7 +1,7 @@
 import { userRoleOptions } from "@/resources/options/UserRoleOptions";
 import { UserRoleSelectorProps } from "./types";
 import styles from "./UserRoleSelector.module.scss";
-import { CircularOptionButton } from "@/shared/components/option/CircularOptionButton";
+import CircularOptionButton from "@/shared/components/option/CircularOptionButton";
 
 const UserRoleSelector = ({ handleOptionSelection }: UserRoleSelectorProps) => {
     return (

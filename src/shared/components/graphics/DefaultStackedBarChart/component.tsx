@@ -10,10 +10,10 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-import styles from "./StackedBarChart.module.scss";
+import styles from "./DefaultStackedBarChart.module.scss";
 import { DefaultStackedBarChartProps } from "./types";
 
-const StackedBarChart: React.FC<DefaultStackedBarChartProps> = ({
+const DefaultStackedBarChart: React.FC<DefaultStackedBarChartProps> = ({
   title,
   data,
   bars,
@@ -88,4 +88,4 @@ const StackedBarChart: React.FC<DefaultStackedBarChartProps> = ({
   );
 };
 
-export default StackedBarChart;
+export default DefaultStackedBarChart;

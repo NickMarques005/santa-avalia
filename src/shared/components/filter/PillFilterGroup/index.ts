@@ -1,1 +1,1 @@
-export { default as PillFilterGroup } from './component';
+export { default } from './component';

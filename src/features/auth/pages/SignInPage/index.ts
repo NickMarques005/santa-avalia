@@ -1,1 +1,1 @@
-export { default as SignInPage } from "./page";
+export { default } from "./page";

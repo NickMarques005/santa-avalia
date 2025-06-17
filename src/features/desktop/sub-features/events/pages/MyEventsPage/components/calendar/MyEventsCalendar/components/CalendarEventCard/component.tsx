@@ -1,9 +1,10 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
 import { formatHourFromISOString } from "@/shared/utils/date/formatDate";
-import { AvatarGroup } from "@/shared/components/avatar/AvatarGroup";
-import * as Styled from "./component.styled";
+import AvatarGroup from "@/shared/components/avatar/AvatarGroup";
+import BaseDivider from "@/shared/components/divider/BaseDivider";
+
+import styles from "./CalendarEventCard.module.scss";
 import { CalendarEventCardProps } from "./types";
-import { BaseDivider } from "@/shared/components/divider/BaseDivider";
 
 const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
   const { name, description, startDate, location, image, members } = event;
@@ -11,41 +12,41 @@ const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
   const hasValidImage = !!image && image.trim() !== "";
 
   return (
-    <Styled.Card>
-      <Styled.CardHeader>
-        {hasValidImage && <Styled.EventImage src={image} alt={name} />}
+    <div className={styles.card}>
+      <div className={styles.cardHeader}>
+        {hasValidImage && <img className={styles.eventImage} src={image} alt={name} />}
 
-        <Styled.CardHeaderOverlay>
-          <Styled.EventIconWrapper>
-            <Styled.PlaceholderIconContainer>
+        <div className={styles.cardHeaderOverlay}>
+          <div className={styles.eventIconWrapper}>
+            <div className={styles.placeholderIconContainer}>
               <BaseIcon name="FaCalendar" size={14} color="#fff" />
-            </Styled.PlaceholderIconContainer>
-          </Styled.EventIconWrapper>
+            </div>
+          </div>
 
-          <Styled.Title>{name}</Styled.Title>
-        </Styled.CardHeaderOverlay>
-      </Styled.CardHeader>
+          <span className={styles.title}>{name}</span>
+        </div>
+      </div>
 
-      <Styled.CardInfo>
-        <Styled.Description>{description || "Sem descrição"}</Styled.Description>
+      <div className={styles.cardInfo}>
+        <p className={styles.description}>{description || "Sem descrição"}</p>
 
-        <Styled.InfoRow>
+        <div className={styles.infoRow}>
           <BaseIcon name="FaLocationDot" size={15} color="#888" />
-          <Styled.InfoText>{location || "Escolha uma localização"}</Styled.InfoText>
-        </Styled.InfoRow>
+          <span className={styles.infoText}>{location || "Escolha uma localização"}</span>
+        </div>
 
-        <Styled.InfoRow>
+        <div className={styles.infoRow}>
           <BaseIcon name="FaClock" size={15} color="#888" />
-          <Styled.InfoText>
+          <span className={styles.infoText}>
             {startDate ? formatHourFromISOString(startDate) : "Escolha uma data"}
-          </Styled.InfoText>
-        </Styled.InfoRow>
+          </span>
+        </div>
 
         <BaseDivider />
 
         {members?.length > 0 && <AvatarGroup size={34} members={members} maxVisible={2} />}
-      </Styled.CardInfo>
-    </Styled.Card>
+      </div>
+    </div>
   );
 };
 

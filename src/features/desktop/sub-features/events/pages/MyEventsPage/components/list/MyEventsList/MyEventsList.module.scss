@@ -1,0 +1,12 @@
+.eventsListContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.emptyMessage {
+  color: #666;
+  font-size: 0.95rem;
+  text-align: center;
+}

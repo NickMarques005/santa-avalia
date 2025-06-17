@@ -1,10 +1,10 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
 import styles from "./RoleCard.module.scss";
 import { RoleCardProps } from "./types";
-import { ExplanationBlock } from "@/shared/components/explanation/ExplanationBlock";
-import { UserRoleSelector } from "./components/UserRoleSelector";
-import { BaseLink } from "@/shared/components/toggle/link/BaseLink";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
+import ExplanationBlock from "@/shared/components/explanation/ExplanationBlock";
+import UserRoleSelector from "./components/UserRoleSelector";
+import BaseLink from "@/shared/components/toggle/link/BaseLink";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
 
 const RoleCard = ({ handleSelectRole }: RoleCardProps) => {
     const { navigateToMainRoot } = useMainNavigation();

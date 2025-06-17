@@ -1,1 +1,1 @@
-export { default as CTASection } from './component';
+export { default } from './component';

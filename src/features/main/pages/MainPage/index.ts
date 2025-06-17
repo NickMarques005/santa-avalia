@@ -1,1 +1,1 @@
-export { default as MainPage } from "./page";
+export { default } from "./page";

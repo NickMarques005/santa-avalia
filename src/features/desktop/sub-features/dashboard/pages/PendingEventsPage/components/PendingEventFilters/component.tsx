@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { pendingEventFilterOptions } from "@/shared/constants/options/filter/desktop/PendingEventFilter.options";
-import { PillFilterGroup } from "@/shared/components/filter/PillFilterGroup";
-import { FilterOption } from "@/types/components/filter";
+import PillFilterGroup from "@/shared/components/filter/PillFilterGroup";
+import { FilterOption } from "@shared/types/components/filter";
 import { PendingEventFiltersProps } from "./types";
-import * as Styled from "./component.styled";
+import styles from "./PendingEventFilters.module.scss";
 
 const PendingEventFilters = ({
   defaultValue = "all",
@@ -17,13 +17,13 @@ const PendingEventFilters = ({
   };
 
   return (
-    <Styled.FiltersContainer>
+    <div className={styles.filtersContainer}>
       <PillFilterGroup
         options={pendingEventFilterOptions}
         selected={selected}
         onChange={handleChange}
       />
-    </Styled.FiltersContainer>
+    </div>
   );
 };
 

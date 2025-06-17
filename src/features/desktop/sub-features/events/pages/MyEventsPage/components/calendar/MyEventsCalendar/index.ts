@@ -1,1 +1,1 @@
-export { default as MyEventsCalendar } from "./component";
+export { default } from "./component";

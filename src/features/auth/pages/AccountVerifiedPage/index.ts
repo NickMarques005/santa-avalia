@@ -1,1 +1,1 @@
-export { default as AccountVerifiedPage } from "./page";
+export { default } from "./page";

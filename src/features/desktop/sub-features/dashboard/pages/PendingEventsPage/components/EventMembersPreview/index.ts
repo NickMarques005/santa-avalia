@@ -1,1 +1,1 @@
-export { default as EventMembersPreview } from './component';
+export { default } from './component';

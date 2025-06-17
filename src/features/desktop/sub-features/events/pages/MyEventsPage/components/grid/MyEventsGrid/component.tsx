@@ -1,17 +1,16 @@
-
 import { MyEventCard } from "../../shared/MyEventCard";
-import * as Styled from "./component.styled";
+import styles from "./MyEventsGrid.module.scss";
 import { MyEventsGridProps } from "./types";
 
 const MyEventsGrid = ({ events }: MyEventsGridProps) => {
   return (
-    <Styled.GridContainer>
-      <Styled.Grid>
+    <div className={styles.gridContainer}>
+      <div className={styles.grid}>
         {events.map((event) => (
           <MyEventCard key={event._id} event={event} />
         ))}
-      </Styled.Grid>
-    </Styled.GridContainer>
+      </div>
+    </div>
   );
 };
 

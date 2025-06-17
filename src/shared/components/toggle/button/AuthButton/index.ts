@@ -1,1 +1,1 @@
-export { default as AuthButton } from "./component";
+export { default } from "./component";

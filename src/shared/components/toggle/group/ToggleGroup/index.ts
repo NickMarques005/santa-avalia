@@ -1,1 +1,1 @@
-export { default as ToggleGroup } from "./component";
+export { default } from "./component";

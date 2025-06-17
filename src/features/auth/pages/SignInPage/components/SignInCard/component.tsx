@@ -1,9 +1,9 @@
 import images from "@/shared/utils/ui/images/images";
-import { IconBubble } from "@/shared/components/bubble/IconBubble";
 import AuthPaths from "@/resources/paths/authPaths";
-
 import { SignInCardProps } from "./types";
-import { SignInForm } from "../SignInForm";
+
+import IconBubble from "@/shared/components/bubble/IconBubble";
+import SignInForm from "../SignInForm";
 
 import styles from "./SignInCard.module.scss";
 

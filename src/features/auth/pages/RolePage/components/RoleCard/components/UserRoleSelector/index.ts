@@ -1,1 +1,1 @@
-export { default as UserRoleSelector } from "./component";
+export { default } from "./component";

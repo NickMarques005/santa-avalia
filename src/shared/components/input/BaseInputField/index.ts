@@ -1,2 +1,2 @@
-export { default as BaseInputField } from "./component";
+export { default } from "./component";
 export type { BaseInputFieldProps } from "./types";

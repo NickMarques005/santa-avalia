@@ -1,1 +1,1 @@
-export { default as MyEventsGrid } from "./component";
+export { default } from "./component";

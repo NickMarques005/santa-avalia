@@ -1,12 +1,12 @@
 import styles from "./MainLayout.module.scss";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import { useStartAppHandling } from "@/shared/hooks/main/useStartAppHandling";
-import { CTASection } from "../components/CTASection";
-import { HeroSection } from "../components/HeroSection";
-import { ModelSection } from "../components/ModelSection";
-import { PurposeEventSection } from "../components/PurposeEventSection";
-import { PurposeFormBuilderSection } from "../components/PurposeFormBuilderSection";
-import { HighlightsSection } from "../components/HighlightsSection";
+import CTASection from "../components/CTASection";
+import HeroSection from "../components/HeroSection";
+import ModelSection from "../components/ModelSection";
+import PurposeEventSection from "../components/PurposeEventSection";
+import PurposeFormBuilderSection from "../components/PurposeFormBuilderSection";
+import HighlightsSection from "../components/HighlightsSection";
 import { useBreakpoint } from "@/shared/hooks/ui/useBreakpoint";
 import { WaveBackground } from "@/features/main/components/WaveBackground";
 import { isMobileOrTablet } from "@/shared/utils/ui/breakpoint/isMobileOrTablet";

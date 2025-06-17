@@ -1,1 +1,1 @@
-export { default as BaseMessage } from "./component";
+export { default } from "./component";

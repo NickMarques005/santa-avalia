@@ -4,7 +4,7 @@ import {
     formatWeekDayFromISOString,
 } from '@/shared/utils/date/formatDate';
 
-import { BaseIcon } from '@/shared/components/icon/BaseIcon';
+import BaseIcon from '@/shared/components/icon/BaseIcon';
 import { MainPendingEventCardProps } from './types';
 
 import styles from './MainPendingEventCard.module.scss';

@@ -1,1 +1,1 @@
-export { default as SignInCard } from './component';
+export { default } from './component';

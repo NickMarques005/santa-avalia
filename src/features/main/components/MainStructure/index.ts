@@ -1,1 +1,1 @@
-export { default as MainStructure } from './MainStructure';
+export { default as MainStructure } from './component';

@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "./activityFeedSection.module.css";
+import styles from "./ActivityFeedSection.module.scss";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { useActivityFeedRedirect } from "@/shared/hooks/navigation/redirects/useActivityFeedRedirect";
 import { ActivityFeedSectionProps } from "./types";

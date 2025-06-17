@@ -1,6 +1,6 @@
 
 import BaseDivider from "@/shared/components/divider/BaseDivider";
-import styles from "./pending-events.module.css";
+import styles from "./PendingEventsLayout.module.scss";
 import PendingEventsHeader from "../components/PendingEventsHeader";
 import PendingEventFilters from "../components/PendingEventFilters";
 import PendingEventList from "../components/PendingEventList";

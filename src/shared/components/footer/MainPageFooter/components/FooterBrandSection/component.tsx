@@ -1,4 +1,4 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
 import styles from "./FooterBrandSection.module.scss";
 import { useFooterSocialLinks } from "./hooks/useFooterSocialLinks";
 

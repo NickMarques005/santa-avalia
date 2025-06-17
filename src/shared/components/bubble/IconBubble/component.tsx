@@ -1,7 +1,7 @@
 import React from "react";
 import { IconBubbleProps } from "./types";
 import styles from "./IconBubble.module.scss";
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
 
 const IconBubble: React.FC<IconBubbleProps> = ({
     iconName,

@@ -1,7 +1,7 @@
 import { RouterProvider } from 'react-router-dom';
-import MainProvider from '@/app/providers/MainProvider';
 import { useRootRouter } from './routes/RootRouter';
-import { NavigationProgressBar } from '@/shared/components/progress-bar/NavigationProgressBar';
+import NavigationProgressBar from '@/shared/components/progress-bar/NavigationProgressBar';
+import MainProvider from '@/app/providers/MainProvider';
 
 const MainRouter = () => {
     const RootRouter = useRootRouter();

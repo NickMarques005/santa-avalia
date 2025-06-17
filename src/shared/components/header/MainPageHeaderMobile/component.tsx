@@ -1,6 +1,6 @@
-import { BaseLogoApp } from "@/shared/components/logo/BaseLogoApp";
+import BaseLogoApp from "@/shared/components/logo/BaseLogoApp";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
 import styles from "./MainPageHeaderMobile.module.scss";
 
 const MainPageHeaderMobile: React.FC = () => {

@@ -1,8 +1,8 @@
 import React from "react";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import { BaseIconProps } from "../../../types/components/icon";
-import { BaseLogoApp } from "@/shared/components/logo/BaseLogoApp";
-import { GenericButton } from "@/shared/components/toggle/button/GenericButton";
+import BaseLogoApp from "@/shared/components/logo/BaseLogoApp";
+import GenericButton from "@/shared/components/toggle/button/GenericButton";
 
 import styles from "./AuthenticationHeader.module.scss";
 import { AuthenticationHeaderProps } from "./types";

@@ -1,6 +1,6 @@
 import { NavigationLinksProps } from "./types";
 import styles from "./NavigationLinks.module.scss";
-import { BaseLink, BaseLinkVariant } from "@/shared/components/toggle/link/BaseLink";
+import BaseLink, { BaseLinkVariant } from "@/shared/components/toggle/link/BaseLink";
 
 const NavigationLinks = ({ links }: NavigationLinksProps) => {
   return (

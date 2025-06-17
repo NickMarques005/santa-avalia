@@ -1,7 +1,7 @@
 import { RememberMeAndForgotProps } from "./types";
 import styles from "./RememberMeAndForgot.module.scss";
-import { AuthCheckbox } from "@/shared/components/toggle/checkbox/AuthCheckbox";
-import { AuthLink } from "@/shared/components/toggle/link/AuthLink";
+import AuthCheckbox from "@/shared/components/toggle/checkbox/AuthCheckbox";
+import AuthLink from "@/shared/components/toggle/link/AuthLink";
 
 const RememberMeAndForgot = ({
     remember,

@@ -1,5 +1,5 @@
 import React from "react";
-import { BaseLoader } from "@/shared/components/loader/BaseLoader";
+import BaseLoader from "@/shared/components/loader/BaseLoader";
 import { BaseButtonProps } from "./types";
 import styles from "./BaseButton.module.scss";
 import clsx from "clsx";

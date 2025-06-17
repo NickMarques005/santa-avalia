@@ -1,4 +1,4 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
 import { BaseInputFieldProps } from "./types";
 import styles from "./BaseInputField.module.scss";
 import clsx from "clsx";

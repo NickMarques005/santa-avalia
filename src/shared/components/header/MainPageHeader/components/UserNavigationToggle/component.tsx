@@ -1,6 +1,6 @@
 import React from "react";
 import UserOptionsModal from "../UserOptionsModal/component";
-import { UserButton } from "@/shared/components/toggle/button/UserButton";
+import UserButton from "@/shared/components/toggle/button/UserButton";
 import { useUserNavigationToggle } from "./hooks/useUserNavigationToggle";
 import { UserNavigationToggleProps } from "./types";
 

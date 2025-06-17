@@ -1,4 +1,4 @@
-import { RequestErrorToast } from "@/shared/components/toast/RequestErrorToast";
+import RequestErrorToast from "@/shared/components/toast/RequestErrorToast";
 import RequestSuccessToast from "@/shared/components/toast/RequestSuccessToast/component";
 import { toast } from "react-hot-toast";
 

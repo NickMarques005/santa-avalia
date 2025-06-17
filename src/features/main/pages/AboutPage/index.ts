@@ -1,1 +1,1 @@
-export { default as AboutPage } from "./page";
+export { default } from "./page";

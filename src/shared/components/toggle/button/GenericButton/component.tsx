@@ -1,4 +1,4 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
 import styles from "./GenericButton.module.scss";
 import clsx from "clsx";
 import { GenericButtonProps } from "./types";

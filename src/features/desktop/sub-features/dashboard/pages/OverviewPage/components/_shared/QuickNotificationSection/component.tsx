@@ -1,5 +1,5 @@
 
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import styles from "./QuickNotificationSection.module.scss";
 import { QuickNotificationSectionProps } from "./types";

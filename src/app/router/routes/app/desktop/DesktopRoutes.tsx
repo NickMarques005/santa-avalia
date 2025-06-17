@@ -7,6 +7,9 @@ import ManageUsersPage from "@/features/desktop/sub-features/administration/page
 import ProtectedUserRouteWrapper from "../../protected/ProtectedUserRouteWrapper";
 import OverviewPage from "@/features/desktop/sub-features/dashboard/pages/OverviewPage";
 import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
+import MyEventsPage from "@/features/desktop/sub-features/events/pages/MyEventsPage";
+import MyEvaluationsPage from "@/features/desktop/sub-features/events/pages/MyEvaluationsPage";
+import FormsPage from "@/features/desktop/sub-features/events/pages/FormsPage";
 
 const useDesktopRoutes = (): RouteObject[] => {
 

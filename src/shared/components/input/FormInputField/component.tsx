@@ -1,6 +1,6 @@
 import { FormInputFieldProps } from "./types";
 import styles from "./FormInputField.module.scss";
-import { BaseInputField } from "../BaseInputField";
+import BaseInputField from "../BaseInputField";
 import clsx from "clsx";
 
 const FormInputField = ({

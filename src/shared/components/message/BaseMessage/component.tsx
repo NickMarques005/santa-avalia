@@ -1,5 +1,5 @@
 import React from "react";
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
 import styles from "./BaseMessage.module.scss";
 import { BaseMessageProps } from "./types";
 import clsx from "clsx";

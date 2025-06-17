@@ -1,6 +1,6 @@
 import React from "react";
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
-import styles from "./checklistSection.module.css";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
+import styles from "./ChecklistSection.module.scss";
 import { ChecklistSectionProps } from "./types";
 
 const ChecklistSection: React.FC<ChecklistSectionProps> = ({ tasks }) => {

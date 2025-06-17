@@ -1,1 +1,1 @@
-export { default as RoleCard } from "./component";
+export { default } from "./component";

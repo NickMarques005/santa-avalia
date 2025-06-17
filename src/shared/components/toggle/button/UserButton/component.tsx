@@ -1,4 +1,4 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
 import styles from "./UserButton.module.scss";
 import { UserButtonProps } from "./types";
 

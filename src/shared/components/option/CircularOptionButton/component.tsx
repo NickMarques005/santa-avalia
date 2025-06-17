@@ -1,4 +1,4 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
 import { CircularOptionButtonProps } from "./types";
 import styles from "./CircularOptionButton.module.scss";
 import clsx from "clsx";

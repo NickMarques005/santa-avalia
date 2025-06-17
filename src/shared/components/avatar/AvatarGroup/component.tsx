@@ -1,6 +1,6 @@
 import { AvatarGroupProps } from "./types";
 import styles from "./AvatarGroup.module.scss";
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
 
 const AvatarGroup: React.FC<AvatarGroupProps> = ({
     members,

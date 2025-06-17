@@ -1,4 +1,4 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
 import { useSorterDropdown } from "./hooks/useSorterDropdown";
 import styles from "./SorterDropdown.module.scss";
 import { SorterDropdownProps } from "./types";

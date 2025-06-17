@@ -1,8 +1,8 @@
 import { useUserRoleHandler } from "@/shared/hooks/auth/useUserRoleHandler";
 import styles from "./RoleLayout.module.scss";
-import { AuthenticationHeader } from "@/shared/components/header/AuthenticationHeader";
-import { RoleCard } from "../components/RoleCard";
-import { BaseMessage } from "@/shared/components/message/BaseMessage";
+import AuthenticationHeader from "@/shared/components/header/AuthenticationHeader";
+import RoleCard from "../components/RoleCard";
+import BaseMessage from "@/shared/components/message/BaseMessage";
 
 const RoleLayout = () => {
     const { handleSelectRole } = useUserRoleHandler();

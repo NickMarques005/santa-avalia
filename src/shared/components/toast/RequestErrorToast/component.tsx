@@ -1,5 +1,5 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
-import { BaseToast } from "../BaseToast";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
+import BaseToast from "../BaseToast";
 import { SharedToastProps } from "../BaseToast/types";
 import styles from "./RequestErrorToast.module.scss";
 

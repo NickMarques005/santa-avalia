@@ -1,11 +1,11 @@
 import { RouteObject, Navigate } from "react-router-dom";
 import AuthPaths from "@/resources/paths/authPaths";
 import ProtectedAuthRoute from "../protected/ProtectedAuthRoute";
-import { RolePage } from "@/features/auth/pages/RolePage";
-import { SignInPage } from "@/features/auth/pages/SignInPage";
-import { SignUpPage } from "@/features/auth/pages/SignUpPage";
-import { VerifyAccountPage } from "@/features/auth/pages/VerifyAccountPage";
-import { AccountVerifiedPage } from "@/features/auth/pages/AccountVerifiedPage";
+import RolePage from "@/features/auth/pages/RolePage";
+import SignInPage from "@/features/auth/pages/SignInPage";
+import SignUpPage from "@/features/auth/pages/SignUpPage";
+import VerifyAccountPage from "@/features/auth/pages/VerifyAccountPage";
+import AccountVerifiedPage from "@/features/auth/pages/AccountVerifiedPage";
 
 export const useAuthRoutes = (): RouteObject[] => {
 

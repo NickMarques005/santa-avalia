@@ -34,9 +34,9 @@ export default defineConfig({
       scss: {
         // Importa automaticamente os arquivos base em todos os módulos SCSS
         additionalData: `
-          @use "@shared-styles/sass/breakpoints" as *;
-          @use "@shared-styles/sass/mixins" as *;
-          @use "@shared-styles/sass/media-queries" as *;
+          @use "@shared-styles/utils/breakpoints" as *;
+          @use "@shared-styles/utils/mixins" as *;
+          @use "@shared-styles/utils/media-queries" as *;
         `,
         // Adiciona caminhos de importação para o Sass
         includePaths: [

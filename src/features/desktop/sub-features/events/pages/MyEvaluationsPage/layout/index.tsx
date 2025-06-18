@@ -1,6 +1,6 @@
 
-import { MyEvaluationsHeader } from "../components/MyEvaluationsHeader";
-import styles from "./my-evaluations.module.css";
+import MyEvaluationsHeader from "../components/MyEvaluationsHeader";
+import styles from "./MyEvaluationsLayout.module.scss";
 
 const MyEvalutationLayout = () => {
 

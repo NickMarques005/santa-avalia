@@ -1,6 +1,5 @@
-
-import { MyEventsControlsProps } from "@/types/pages/desktop/myEventControls";
-import * as Styled from "./component.styled";
+import { MyEventsControlsProps } from "@shared/types/pages/desktop/myEventControls";
+import styles from "./MyEventsControls.module.scss";
 import MyEventsFilters from "./components/MyEventFilters";
 import MyEventsSorter from "./components/MyEventsSorter";
 import MyEventsViewToggle from "./components/MyEventsViewToggle";
@@ -13,18 +12,22 @@ const MyEventsControls = ({
   const isCalendarView = viewToggleControls.selected === "calendar";
 
   return (
-    <Styled.ControlsWrapper>
+    <div className={styles.controlsWrapper}>
       {!isCalendarView && (
-        <Styled.FilterWrapper>
+        <div className={styles.filterWrapper}>
           <MyEventsFilters {...filterControls} />
-        </Styled.FilterWrapper>
+        </div>
       )}
 
-      <Styled.ControlsRow $calendarView={isCalendarView}>
+      <div
+        className={`${styles.controlsRow} ${
+          isCalendarView ? styles.calendarView : styles.listView
+        }`}
+      >
         {!isCalendarView && <MyEventsSorter {...sorterControls} />}
         <MyEventsViewToggle {...viewToggleControls} />
-      </Styled.ControlsRow>
-    </Styled.ControlsWrapper>
+      </div>
+    </div>
   );
 };
 

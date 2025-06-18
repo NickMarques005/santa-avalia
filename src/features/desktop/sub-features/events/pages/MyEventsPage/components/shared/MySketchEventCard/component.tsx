@@ -1,5 +1,5 @@
 import BaseIcon from "@/shared/components/icon/BaseIcon";
-import * as Styled from "./component.styled";
+import styles from "./MySketchEventCard.module.scss";
 import { MySketchEventCardProps } from "./types";
 import BaseDivider from "@/shared/components/divider/BaseDivider";
 
@@ -7,64 +7,79 @@ const MySketchEventCard = ({ event, onEdit }: MySketchEventCardProps) => {
   const hasImage = !!event.image?.trim();
 
   return (
-    <Styled.Card>
-      <Styled.CardHeader>
-        <Styled.CardHeaderOverlay>
-          <Styled.HeaderLeft>
-            <Styled.EventImageContainer>
+    <div className={styles.card}>
+      <div className={styles.cardHeader}>
+        <div className={styles.cardHeaderOverlay}>
+          <div className={styles.headerLeft}>
+            <div className={styles.eventImageContainer}>
               {hasImage ? (
-                <Styled.EventImage src={event.image!} alt={event.name} />
+                <img
+                  className={styles.eventImage}
+                  src={event.image!}
+                  alt={event.name}
+                />
               ) : (
-                <Styled.PlaceholderIconContainer>
+                <div className={styles.placeholderIconContainer}>
                   <BaseIcon name="FaPenToSquare" size={20} color="#fff" />
-                </Styled.PlaceholderIconContainer>
+                </div>
               )}
-            </Styled.EventImageContainer>
-            <Styled.CardNameTitle>{event.name}</Styled.CardNameTitle>
-          </Styled.HeaderLeft>
+            </div>
+            <h3 className={styles.cardNameTitle}>{event.name}</h3>
+          </div>
 
-          <Styled.MoreButton onClick={() => onEdit?.(event)} aria-label="Editar rascunho">
+          <button
+            className={styles.moreButton}
+            onClick={() => onEdit?.(event)}
+            aria-label="Editar rascunho"
+          >
             <BaseIcon name="FaEllipsisVertical" size={18} color="#fff" />
-          </Styled.MoreButton>
-        </Styled.CardHeaderOverlay>
-      </Styled.CardHeader>
+          </button>
+        </div>
+      </div>
 
-      <Styled.CardInfo>
-        <Styled.Description>{event.description || "Sem descrição..."}</Styled.Description>
+      <div className={styles.cardInfo}>
+        <p className={styles.description}>
+          {event.description || "Sem descrição..."}
+        </p>
         <BaseDivider />
 
-        <Styled.InfoRowsContainer>
-          <Styled.InfoRow>
+        <div className={styles.infoRowsContainer}>
+          <div className={styles.infoRow}>
             <BaseIcon name="FaCalendarDays" size={16} color="#666" />
-            <Styled.InfoText>
+            <span className={styles.infoText}>
               {event.startDate
                 ? new Date(event.startDate).toLocaleDateString()
                 : "Data não definida"}
-            </Styled.InfoText>
-          </Styled.InfoRow>
+            </span>
+          </div>
 
-          <Styled.InfoRow>
+          <div className={styles.infoRow}>
             <BaseIcon name="FaLocationDot" size={16} color="#666" />
-            <Styled.InfoText>{event.location || "Local não definido"}</Styled.InfoText>
-          </Styled.InfoRow>
-        </Styled.InfoRowsContainer>
+            <span className={styles.infoText}>
+              {event.location || "Local não definido"}
+            </span>
+          </div>
+        </div>
 
         <BaseDivider />
 
-        <Styled.MembersContainer>
+        <div className={styles.membersContainer}>
           <BaseIcon name="FaUsers" size={16} color="#666" />
-          <Styled.MembersText>
+          <span className={styles.membersText}>
             {event.members.length}{" "}
             {event.members.length === 1 ? "membro" : "membros"} no rascunho
-          </Styled.MembersText>
-        </Styled.MembersContainer>
+          </span>
+        </div>
 
-        <Styled.EditButton onClick={() => onEdit?.(event)}>
+        <button
+          className={styles.editButton}
+          onClick={() => onEdit?.(event)}
+        >
           <BaseIcon name="FaPencil" size={16} color="#fff" />
           <span>Editar Rascunho</span>
-        </Styled.EditButton>
-      </Styled.CardInfo>
-    </Styled.Card>
+        </button>
+      </div>
+    </div>
   );
 };
 

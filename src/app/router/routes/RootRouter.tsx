@@ -6,14 +6,14 @@ import { useAppRoutes } from './app/AppRoutes';
 
 export const useRootRouter = () => {
     const authRoutes = useAuthRoutes();
-    //const appRoutes = useAppRoutes();
+    const appRoutes = useAppRoutes();
     const mainRoutes = MainRoutes;
     const errorRoutes = ErrorRoutes;
 
     return createBrowserRouter([
         ...mainRoutes,
         ...authRoutes,
-        //...appRoutes,
+        ...appRoutes,
         ...errorRoutes,
     ]);
 };

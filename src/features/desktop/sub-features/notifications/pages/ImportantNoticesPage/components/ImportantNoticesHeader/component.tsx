@@ -1,4 +1,4 @@
-import { DesktopTopicHeader } from '@/features/desktop/components/DesktopTopicHeader';
+import DesktopTopicHeader from '@/features/desktop/components/DesktopTopicHeader';
 
 const ImportantNoticesHeader = () => {
   return (

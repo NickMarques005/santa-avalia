@@ -1,5 +1,5 @@
 import React from 'react';
-import { BaseIcon } from '@/shared/components/icon/BaseIcon';
+import BaseIcon from '@/shared/components/icon/BaseIcon';
 import images from '@/shared/utils/ui/images/images';
 import styles from './CurrentEventSection.module.scss';
 import { CurrentEventSectionProps } from './types';

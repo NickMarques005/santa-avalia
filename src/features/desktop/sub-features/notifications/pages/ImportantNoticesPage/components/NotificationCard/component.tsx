@@ -1,46 +1,42 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon";
-import { formatHourFromISOString } from "@/shared/utils/date/formatDate";
-import { NotificationCardProps } from "./types";
-import * as Styled from "./component.styled";
-
-const typeMap = {
-  chat: { icon: "FaMessage", gradient: "linear-gradient(135deg, #4facfe, #00f2fe)" },
-  form: { icon: "FaFileLines", gradient: "linear-gradient(135deg, #9a93fb, #4245e3)" },
-  event: { icon: "FaCalendarDay", gradient: "linear-gradient(135deg, #e9437a, #a32121)" },
-  solicitation: { icon: "FaUserPlus", gradient: "linear-gradient(135deg, #ff7591, #d13d3f)" },
-  update: { icon: "FaArrowsRotate", gradient: "linear-gradient(135deg, #ff9966, #ff5e62)" },
-};
+import BaseIcon from '@/shared/components/icon/BaseIcon';
+import { formatHourFromISOString } from '@/shared/utils/date/formatDate';
+import { NotificationCardProps, NotificationType } from './types';
+import styles from './NotificationCard.module.scss';
+import { notificationTypeOptions } from './constants/NotificationOptions';
 
 const NotificationCard = ({ notification, isLastItem }: NotificationCardProps) => {
   const { title, message, createdAt, properties, new: isNew } = notification;
-  const type = properties.type;
+  const type = properties.type as NotificationType;
 
-  const iconName = typeMap[type]?.icon || "FaBell";
-  const backgroundGradient = typeMap[type]?.gradient || "linear-gradient(135deg, #c03354, rgb(243, 70, 70))";
+  const iconName = notificationTypeOptions[type]?.icon || 'FaBell';
+  const backgroundGradient =
+    notificationTypeOptions[type]?.gradient || 'linear-gradient(135deg, #c03354, rgb(243, 70, 70))';
 
   return (
-    <Styled.Card $customSpacing={!isLastItem}>
-      <Styled.NotificationTypeBox style={{ background: backgroundGradient }}>
-        <Styled.IsNew $visible={isNew} />
-        <Styled.TypeIconContainer>
+    <div className={`${styles.card} ${!isLastItem ? styles.customSpacing : ''}`}>
+      <div className={styles.notificationTypeBox} style={{ background: backgroundGradient }}>
+        <div className={`${styles.isNew} ${isNew ? styles.visible : ''}`} />
+        <div className={styles.typeIconContainer}>
           <BaseIcon name={iconName} size={28} color="white" />
-        </Styled.TypeIconContainer>
-      </Styled.NotificationTypeBox>
+        </div>
+      </div>
 
-      <Styled.NotificationInfoBox>
-        <Styled.Header>
-          <Styled.IconContainer />
-          <Styled.HeaderText>
-            <Styled.Title>{title}</Styled.Title>
-            <Date>{createdAt ? formatHourFromISOString(createdAt) : ""}</Date>
-          </Styled.HeaderText>
-        </Styled.Header>
+      <div className={styles.notificationInfoBox}>
+        <div className={styles.header}>
+          <div className={styles.iconContainer} />
+          <div className={styles.headerText}>
+            <span className={styles.title}>{title}</span>
+            <span className={styles.date}>
+              {createdAt ? formatHourFromISOString(createdAt) : ''}
+            </span>
+          </div>
+        </div>
 
-        <Styled.ContentContainer>
-          <Styled.Message>{message}</Styled.Message>
-        </Styled.ContentContainer>
-      </Styled.NotificationInfoBox>
-    </Styled.Card>
+        <div className={styles.contentContainer}>
+          <p className={styles.message}>{message}</p>
+        </div>
+      </div>
+    </div>
   );
 };
 

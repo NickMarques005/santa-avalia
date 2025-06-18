@@ -1,4 +1,4 @@
-import { UnderlineFilterGroup } from '@/shared/components/filter/UnderlineFilterGroup';
+import UnderlineFilterGroup from '@/shared/components/filter/UnderlineFilterGroup';
 import { importantNoticeFilterOptions } from '@/shared/constants/options/filter/desktop/ImportantNoticeFilter.options';
 import { ImportantNoticeFiltersProps } from './types';
 

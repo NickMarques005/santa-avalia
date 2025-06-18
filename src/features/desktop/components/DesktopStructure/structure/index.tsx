@@ -1,14 +1,14 @@
 
 import { useDesktopSidebar } from "@/app/providers/app/DesktopSideBarProvider";
-import DesktopSidebar from "@/shared/components/sidebar/DesktopSidebar";
 import { Outlet } from "react-router-dom";
 import styles from "./DesktopStructure.module.scss";
 import { desktopSidebarOptions, desktopSidebarSettingsOptions } from "@/resources/options/DesktopSidebarOptions";
 import { useUser } from "@/app/providers/user/UserProvider";
-import WaitPage from "@/features/wait/pages/WaitPage";
 import { useDesktopSidebarOptionHandler } from "@/shared/hooks/options/useDesktopSidebarOptionHandler";
 import { useEffect } from "react";
 import { useSignOut } from "@/shared/hooks/auth/useSignOut";
+import DesktopSidebar from "@/shared/components/sidebar/DesktopSidebar/component";
+import WaitPage from "@/features/wait/pages/WaitPage";
 
 const DesktopLayout = () => {
 

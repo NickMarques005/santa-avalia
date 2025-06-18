@@ -1,8 +1,8 @@
 // MyEventSorter.tsx
 
 import { myEventSorterOptions } from "@/shared/constants/options/sorter/desktop/MyEventSorter.options";
-import { SorterDropdown } from "@/shared/components/sorter/SorterDropdown";
-import { SorterControls } from "@/types/pages/desktop/myEventControls";
+import SorterDropdown from "@/shared/components/sorter/SorterDropdown";
+import { SorterControls } from "@shared/types/pages/desktop/myEventControls";
 
 const MyEventsSorter = ({
     selected,

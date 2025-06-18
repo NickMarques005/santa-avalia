@@ -1,4 +1,4 @@
-import { MyEventCard } from "../../shared/MyEventCard";
+import MyEventCard from "../../shared/MyEventCard";
 import styles from "./MyEventsGrid.module.scss";
 import { MyEventsGridProps } from "./types";
 

@@ -1,15 +1,17 @@
-import { BaseIcon } from '@/shared/components/icon/BaseIcon';
-import * as Styled from './component.styled';
+import BaseIcon from '@/shared/components/icon/BaseIcon';
+import styles from './NoNoticesFound.module.scss';
 
 const NoNoticesFound = () => {
   return (
-    <Styled.NoNoticesContainer>
-      <Styled.IconBox>
+    <div className={styles.noNoticesContainer}>
+      <div className={styles.iconBox}>
         <BaseIcon name="FaBellSlash" size={45} color="#FFFFFF" />
-      </Styled.IconBox>
+      </div>
 
-      <Styled.NoNoticesText>Nenhum aviso importante disponível no momento.</Styled.NoNoticesText>
-    </Styled.NoNoticesContainer>
+      <p className={styles.noNoticesText}>
+        Nenhum aviso importante disponível no momento.
+      </p>
+    </div>
   );
 };
 

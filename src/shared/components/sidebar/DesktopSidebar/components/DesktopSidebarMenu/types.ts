@@ -1,0 +1,11 @@
+import { UserRole } from "@/shared/types/auth/userRole";
+import { SidebarStructure } from "@/shared/types/components/sidebar";
+import { Location } from "react-router-dom";
+
+export interface DesktopSidebarMenuProps {
+    collapsed: boolean;
+    rtl: boolean;
+    menuItems: SidebarStructure[];
+    desktopLocation: Location<any>;
+    userRole?: UserRole;
+}

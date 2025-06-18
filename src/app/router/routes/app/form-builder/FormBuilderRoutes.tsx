@@ -3,7 +3,7 @@ import FormResultsPage from "@/features/form-builder/pages/FormResultPage";
 import BuildFormPage from "@/features/form-builder/pages/BuildFormPage";
 import FormBuilderStructure from "@/features/form-builder/components/FormBuilderStructure";
 import { FormBuilderPaths } from "@/resources/paths/app/formBuilderPaths";
-import { NotFoundErrorPage } from "@/features/error/pages/NotFoundPage";
+import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
 
 const FormBuilderRoutes: RouteObject[] = [
     {

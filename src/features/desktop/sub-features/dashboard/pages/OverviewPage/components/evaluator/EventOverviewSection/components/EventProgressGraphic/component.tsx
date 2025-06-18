@@ -1,4 +1,4 @@
-import { BarConfig, DefaultStackedBarChart } from "@/shared/components/graphics/DefaultStackedBarChart/index";
+import DefaultStackedBarChart, { BarConfig } from "@/shared/components/graphics/DefaultStackedBarChart/index";
 import React from "react";
 import { EventProgressGraphicProps } from "./types";
 

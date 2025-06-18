@@ -1,7 +1,7 @@
-import { BaseIcon } from "@/shared/components/icon/BaseIcon/index";
-import { ToggleGroup } from "@/shared/components/toggle/group/ToggleGroup/index";
-import { ToggleOption } from "@/types/components/toggle";
-import { ViewToggleControls } from "@/types/pages/desktop/myEventControls";
+import BaseIcon from "@/shared/components/icon/BaseIcon/index";
+import ToggleGroup from "@/shared/components/toggle/group/ToggleGroup/index";
+import { ToggleOption } from "@shared/types/components/toggle";
+import { ViewToggleControls } from "@shared/types/pages/desktop/myEventControls";
 
 const MyEventsViewToggle = ({
     selected,

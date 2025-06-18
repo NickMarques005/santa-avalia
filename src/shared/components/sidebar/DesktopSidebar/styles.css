@@ -23,7 +23,7 @@
     width: 100%;
 }
 
-.sidebar-toggle {
+.sidebarToggle {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -33,7 +33,7 @@
     cursor: pointer;
 }
 
-.sidebar-toggle:hover {
+.sidebarToggle:hover {
     transform: scale(1.2);
 }
 

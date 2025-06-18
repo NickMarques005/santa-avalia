@@ -1,1 +1,1 @@
-export { default as ImportantNoticesHeader } from "./component";
+export { default } from "./component";

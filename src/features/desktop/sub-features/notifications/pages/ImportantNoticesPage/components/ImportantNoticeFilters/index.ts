@@ -1,1 +1,1 @@
-export { default as ImportantNoticeFilters } from "./component";
+export { default } from "./component";

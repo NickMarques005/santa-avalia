@@ -1,9 +1,9 @@
 // MyEventFilters.tsx
 
 import { myEventFilterOptions } from "@/shared/constants/options/filter/desktop/MyEventFilter.options";
-import { PillFilterGroup } from "@/shared/components/filter/PillFilterGroup";
+import PillFilterGroup from "@/shared/components/filter/PillFilterGroup";
 
-import { FilterControls } from "@/types/pages/desktop/myEventControls";
+import { FilterControls } from "@shared/types/pages/desktop/myEventControls";
 
 const MyEventsFilters = ({
     selected,

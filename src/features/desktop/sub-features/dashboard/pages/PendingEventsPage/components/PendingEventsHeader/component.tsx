@@ -1,4 +1,4 @@
-import { DesktopTopicHeader } from "@/features/desktop/components/DesktopTopicHeader";
+import DesktopTopicHeader from "@/features/desktop/components/DesktopTopicHeader";
 import BaseIcon from "@/shared/components/icon/BaseIcon";
 import styles from "./PendingEventsHeader.module.scss";
 

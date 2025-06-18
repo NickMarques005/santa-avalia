@@ -1,1 +1,1 @@
-export { default as NoNoticesFound } from "./component";
+export { default } from "./component";

@@ -7,7 +7,7 @@ import "swiper/css/pagination";
 
 import styles from "./MySketchEventList.module.scss";
 import { MySketchEventListProps } from "./types";
-import { MySketchEventCard } from "../MySketchEventCard";
+import MySketchEventCard from "../MySketchEventCard";
 
 const MySketchEventList = ({ events, onEdit }: MySketchEventListProps) => {
   const sketchEvents = events.filter((e) => !e.isPublished);

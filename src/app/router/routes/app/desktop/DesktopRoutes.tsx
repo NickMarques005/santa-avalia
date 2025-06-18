@@ -10,6 +10,7 @@ import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
 import MyEventsPage from "@/features/desktop/sub-features/events/pages/MyEventsPage";
 import MyEvaluationsPage from "@/features/desktop/sub-features/events/pages/MyEvaluationsPage";
 import FormsPage from "@/features/desktop/sub-features/events/pages/FormsPage";
+import ImportantNoticesPage from "@/features/desktop/sub-features/notifications/pages/ImportantNoticesPage";
 
 const useDesktopRoutes = (): RouteObject[] => {
 

@@ -1,0 +1,28 @@
+.sidebarHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px 16px 0px 16px;
+  gap: 20px;
+}
+
+.sidebarHeaderToggleContainer {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.sidebarToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.sidebarToggle:hover {
+  transform: scale(1.2);
+}

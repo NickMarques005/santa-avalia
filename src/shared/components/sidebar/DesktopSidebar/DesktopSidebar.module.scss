@@ -1,0 +1,21 @@
+.desktopSidebar {
+  height: 100vh;
+  min-width: 250px;
+  background: linear-gradient(180deg, #141d3d 0%, #731f20 100%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  border: none;
+}
+
+.desktopSidebarCollapsed {
+  
+}
+
+.sidebarDivider {
+  display: flex;
+  height: 1px;
+  width: 100%;
+  background-color: hsla(0, 30%, 89%, 0.432);
+  margin-block: 1.2rem;
+}

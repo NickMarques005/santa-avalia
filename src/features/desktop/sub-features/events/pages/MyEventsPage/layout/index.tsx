@@ -3,6 +3,12 @@ import { useSorter } from "@/shared/hooks/controls/useSorter";
 import { useFilter } from "@/shared/hooks/controls/useFilter";
 import { useViewToggle } from "@/shared/hooks/controls/useViewToggle";
 import { mockMyEvents } from "@/shared/mocks/myEventsMockData";
+import MyEventsGrid from "../components/grid/MyEventsGrid";
+import MyEventsList from "../components/list/MyEventsList";
+import MyEventsCalendar from "../components/calendar/MyEventsCalendar";
+import BaseDivider from "@/shared/components/divider/BaseDivider";
+import { MyEventsControls } from "../components/shared/MyEventsControls";
+import { MyEventsHeader } from "../components/shared/MyEventsHeader";
 
 const MyEventsLayout = () => {
 
@@ -34,7 +40,7 @@ const MyEventsLayout = () => {
                         filterControls={filterControls}
                         viewToggleControls={viewToggleControls}
                     />
-                    <DefaultDivider />
+                    <BaseDivider />
                     {
                         // Renderização dos eventos de acordo com o modo de view (Grid, Lista ou Calendário)
                         renderEventsView()

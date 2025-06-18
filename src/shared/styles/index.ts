@@ -1,15 +1,15 @@
 /**
  * Estilos de Componentes específicos
  */
-import "./components/swiper.css"        // Swiper
-import "./components/calendar.css"      // Calendar
-
+import "./components/swiper.scss"            // Swiper
+import "./components/calendar.scss"          // Calendar
+import "./components/custom-sidebar.scss"     // Sidebar
 /**
  * Estilos de Seções
  */
-import "./sections/auth-section.css"    // Autenticação
+import "./sections/auth-section.scss"        // Autenticação
 
 /**
  * Estilo Global
  */
-import "./global.css"
+import "./global.scss"

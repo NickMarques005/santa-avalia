@@ -1,4 +1,4 @@
-import { NotFoundErrorPage } from "@/features/error/pages/NotFoundPage";
+import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
 import EvaluationResultsPage from "@/features/evaluation/pages/EvaluationResultsPage";
 import MakeEvaluationPage from "@/features/evaluation/pages/MakeEvaluationPage";
 import { EvaluationsPaths } from "@/resources/paths/app/evaluationsPaths";

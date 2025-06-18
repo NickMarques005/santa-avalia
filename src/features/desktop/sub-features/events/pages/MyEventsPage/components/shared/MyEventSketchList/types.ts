@@ -1,4 +1,4 @@
-import { AcademicEventStructure } from "@/types/features/event/event";
+import { AcademicEventStructure } from "@shared/types/features/event/event";
 
 export interface MySketchEventListProps {
   events: AcademicEventStructure[];

@@ -1,4 +1,4 @@
-import { breakpoints } from "@/shared/styles/sass/breakpoints";
+import { breakpoints } from "@/shared/styles/utils/breakpoints";
 import { useEffect, useState } from "react";
 
 /**

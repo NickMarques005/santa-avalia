@@ -1,7 +1,6 @@
 export interface BaseLogoAppProps {
     showLabel?: boolean;
     isLink?: boolean;
-    type?: 'default' | 'outline-red' | 'outline-white';
-    variant?: string;
+    variant?: 'default' | 'outline-red' | 'outline-white' | string;
     navigateTo?: () => void;
 }

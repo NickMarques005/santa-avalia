@@ -22,6 +22,10 @@
     width: 140vw;
   }
 
+  @include is-tablet-large-down {
+    top: 50%;
+  }
+
   @include is-mobile-down {
     width: 500px;
     height: 500px;
@@ -35,7 +39,7 @@
   height: 100%;
 }
 
-.image {
+.idleAnimation {
   width: 100%;
   height: 100%;
   object-fit: contain;

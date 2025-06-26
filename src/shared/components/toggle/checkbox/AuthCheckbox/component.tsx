@@ -9,14 +9,17 @@ const AuthCheckbox: React.FC<AuthCheckboxProps> = ({
   onChange,
   isAdmin = false,
   disabled = false,
+  variant = "default",
 }) => {
   const containerClass = clsx(styles.checkboxContainer, {
     [styles.disabled]: disabled,
+    [styles.light]: variant == "light"
   });
 
   const checkboxClass = clsx(styles.hiddenCheckbox, {
     [styles.checkedAdmin]: checked && isAdmin,
     [styles.checkedUser]: checked && !isAdmin,
+    [styles.light]: variant == "light"
   });
 
   return (

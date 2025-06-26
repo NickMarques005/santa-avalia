@@ -1,5 +1,5 @@
+import { UserRole } from "@/shared/types/auth/userRole";
 import { createContext, useContext, useState } from "react";
-import { UserRole } from "../../types/auth/userRole";
 
 interface UserRoleContextProps {
     userRole: UserRole;

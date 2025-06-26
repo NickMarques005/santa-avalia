@@ -37,6 +37,7 @@ export default defineConfig({
           @use "@shared-styles/utils/breakpoints" as *;
           @use "@shared-styles/utils/mixins" as *;
           @use "@shared-styles/utils/media-queries" as *;
+          @use "@shared-styles/config/theme" as *;
         `,
         // Adiciona caminhos de importação para o Sass
         includePaths: [

@@ -10,6 +10,8 @@ import { SingleSignOnContainer } from "@/features/auth/components/SingleSignOnCo
 import { AuthPromptRedirect } from "@/features/auth/components/AuthPromptRedirect";
 
 import styles from "./SignUpForm.module.scss";
+import { isMobileOrTablet } from "@/shared/utils/ui/breakpoint/isMobileOrTablet";
+import { useBreakpoint } from "@/shared/hooks/ui/useBreakpoint";
 
 const SignUpForm = (props: SignUpFormProps) => {
   const isFormValid = props.signUpFormValidation(props.signUpForm);
@@ -21,6 +23,9 @@ const SignUpForm = (props: SignUpFormProps) => {
 
   const isSignUpLoading = props.loading || isProviderLoading;
 
+  const breakpoint = useBreakpoint();
+  const isMobileOrTabletScreen = isMobileOrTablet(breakpoint);
+
   return (
     <form className={styles.container} onSubmit={props.onFormSubmit}>
       <div className={styles.wrapper}>
@@ -28,7 +33,7 @@ const SignUpForm = (props: SignUpFormProps) => {
           <ExplanationBlock
             title="Cadastrar"
             subTitle={`como ${props.userRole || "funcionário"}`}
-            variant="light"
+            variant={isMobileOrTabletScreen ? "light" : "default"}
           />
         </div>
 
@@ -68,9 +73,10 @@ const SignUpForm = (props: SignUpFormProps) => {
                   : undefined
               }
               errorMessage={props.signUpFormErrors[field.key]}
-              errorMessageColor={"light"}
+              errorMessageColor={"default"}
               onBlur={() => props.signUpFormInputFieldValidation(field.key)}
               disabled={isSignUpLoading}
+              variant={"custom-white"}
             />
           ))}
         </div>
@@ -93,15 +99,16 @@ const SignUpForm = (props: SignUpFormProps) => {
             onUnisantaSignIn={props.unisantaProviderLogic.handleUnisantaRegister}
             userRole={props.userRole}
             loading={isSignUpLoading}
-            textType="light"
+            textType={isMobileOrTabletScreen ? "light" : "default"}
             dividerText="ou inscreva-se com"
+            
           />
           <AuthPromptRedirect
             promptText="Já possui uma conta?"
             linkText="Entre agora"
             to={AuthPaths.SIGNIN}
             userRole={props.userRole}
-            promptType="light"
+            promptType={isMobileOrTabletScreen ? "light" : 'default'}
           />
         </div>
       </div>

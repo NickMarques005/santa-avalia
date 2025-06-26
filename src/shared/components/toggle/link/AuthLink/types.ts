@@ -9,4 +9,5 @@ export type Variant =
   | "admin-light"
   | "default"
   | "default-light"
-  | "prompt";
+  | "prompt"
+  | "prompt-light";

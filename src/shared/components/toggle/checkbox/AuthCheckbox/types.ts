@@ -5,4 +5,5 @@ export interface AuthCheckboxProps {
     onChange: (checked: boolean) => void;
     isAdmin?: boolean;
     disabled?: boolean;
+    variant?: "default" | "light";
 }

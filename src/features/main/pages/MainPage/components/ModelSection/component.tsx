@@ -1,17 +1,24 @@
-import images from '@/shared/utils/ui/images/images';
+
+import videos from '@/shared/utils/ui/videos/videos';
 import styles from './ModelSection.module.scss';
 
 const ModelSection = () => {
-    const modelSectionImage = images.generic_images.background.main_background;
+    const modelSectionVideo = videos.main.main_page_idle_animation
 
     return (
         <div className={styles.section}>
             <div className={styles.container}>
-                <img
-                    className={styles.image}
-                    src={modelSectionImage}
-                    alt="Imagem de Plano de Fundo Santa Avalia"
-                />
+                <video
+                    className={styles.idleAnimation}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                
+                >
+                    <source src={modelSectionVideo} type="video/webm" />
+                    Seu navegador não suporta vídeo.
+                </video>
             </div>
         </div>
     );

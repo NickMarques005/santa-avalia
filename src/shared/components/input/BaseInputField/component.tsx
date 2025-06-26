@@ -14,19 +14,20 @@ const BaseInputField = ({
   iconSize = 20,
   iconColor = "#444",
   disabled = false,
-  variant,
+  variant = "default",
   onIconLeftPress,
   onIconRightPress,
-  onBlur,
+  onBlur
 }: BaseInputFieldProps) => {
-  const isRounded = variant === "custom-generic-input-rounded";
 
   return (
     <div
-      className={clsx(styles.container, {
-        [styles.disabled]: disabled,
-        [styles.rounded]: isRounded,
-      })}
+      className={clsx(styles.container,
+        {
+          [styles.disabled]: disabled,
+        },
+        styles[variant]
+      )}
     >
       {iconLeftName && (
         <div
@@ -50,7 +51,6 @@ const BaseInputField = ({
           onBlur={onBlur}
           disabled={disabled}
           className={clsx(styles.input, {
-            [styles.rounded]: isRounded,
           })}
         />
       </div>

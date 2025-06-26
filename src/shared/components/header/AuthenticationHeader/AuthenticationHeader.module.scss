@@ -2,5 +2,71 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 35px;
+  max-width: 1600px;
+  width: 100%;
+  align-self: center;
+  padding: $spacing-lg;
+
+  @include is-tablet-large-down {
+    flex-direction: column;
+    padding: 0px;
+  }
+}
+
+.mainContent{
+  display: flex;
+  padding: 0px;
+
+  @include is-tablet-large-down {
+    padding: $spacing-md;
+    flex-direction: column;
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.105);
+    width: 100%;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+.subHeaderContent{
+  display: flex;
+
+  @include is-tablet-large-down {
+    flex: 1;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.030);
+  }
+}
+
+.clearRoleLinkMobile {
+  @include buttonResetBase;
+  width: 100%;
+  color: rgb(222, 222, 222);
+  text-align: center;
+  padding-block: $spacing-xs;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  padding-block: $spacing-md;
+  font-size: $font-size-md;
+
+  &:hover {
+    color: white;
+  }
+
+  &.default {
+    background-color: #873c56;
+
+    &:hover {
+      background-color: #a82f55;
+    }
+  }
+
+  &.admin {
+    background-color: #36267b;
+
+    &:hover {
+      background-color: #4d2fa8;
+    }
+  }
 }

@@ -15,7 +15,6 @@ const MainLayout = () => {
     const { navigateToEvents } = useMainNavigation();
     const { handleStartApp } = useStartAppHandling();
     const breakpoint = useBreakpoint();
-
     const isMobileOrTabletScreen = isMobileOrTablet(breakpoint);
 
     return (

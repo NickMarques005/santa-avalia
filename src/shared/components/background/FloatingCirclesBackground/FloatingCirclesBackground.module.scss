@@ -1,0 +1,116 @@
+$c-background: #c41d54;
+
+.circlesWrapper {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    background: $c-background;
+    mix-blend-mode: overlay;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    filter: blur(2px);
+    animation: float infinite ease-in-out alternate;
+    will-change: transform;
+}
+
+// Keyframes para flutuação suave
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(-20px, -30px) scale(1.05);
+    }
+
+    100% {
+        transform: translate(15px, 20px) scale(0.95);
+    }
+}
+
+// Círculos com posições, tamanhos e animações distintas
+
+.circle1 {
+    width: 1400px;
+    height: 1400px;
+    top: -100px;
+    left: -200px;
+    animation-duration: 16s;
+}
+
+.circle2 {
+    width: 1200px;
+    height: 1200px;
+    top: 50px;
+    right: -250px;
+    animation-duration: 14s;
+}
+
+.circle3 {
+    width: 1000px;
+    height: 1000px;
+    bottom: -100px;
+    left: -100px;
+    animation-duration: 18s;
+}
+
+.circle4 {
+    width: 1100px;
+    height: 1100px;
+    bottom: -200px;
+    right: -150px;
+    animation-duration: 17s;
+}
+
+.circle5 {
+    width: 1300px;
+    height: 1300px;
+    top: 30%;
+    left: 10%;
+    animation-duration: 20s;
+}
+
+.circle6 {
+    width: 900px;
+    height: 900px;
+    top: 60%;
+    right: 5%;
+    animation-duration: 13s;
+}
+
+.circle7 {
+    width: 863px;
+    height: 863px;
+    top: 40%;
+    left: 55%;
+    animation-duration: 19s;
+}
+
+.circle8 {
+    width: 950px;
+    height: 950px;
+    bottom: 10%;
+    left: 40%;
+    animation-duration: 15s;
+}
+
+.circle9 {
+    width: 1250px;
+    height: 1250px;
+    top: 5%;
+    left: 30%;
+    animation-duration: 16s;
+}
+
+.circle10 {
+    width: 980px;
+    height: 980px;
+    bottom: 0;
+    right: 25%;
+    animation-duration: 14s;
+}

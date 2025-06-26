@@ -9,13 +9,14 @@ const variantClassMap: Record<Variant, string> = {
   default: styles.default,
   "default-light": styles.defaultLight,
   prompt: styles.prompt,
+  "prompt-light": styles.promptLight
 };
 
 const AuthLink = ({ to, label, variant }: AuthLinkProps) => {
   return (
     <Link
       to={to}
-      className={clsx(styles.styledLink, variant ? variantClassMap[variant] : null)}
+      className={clsx(styles.authLink, variant ? variantClassMap[variant] : null)}
     >
       {label}
     </Link>

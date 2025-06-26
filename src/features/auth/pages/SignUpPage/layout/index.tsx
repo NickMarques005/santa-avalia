@@ -6,6 +6,10 @@ import { useUnisantaProvider } from "@/shared/hooks/auth/useUnisantaProvider";
 import styles from "./SignUpLayout.module.scss";
 import AuthenticationHeader from "@/shared/components/header/AuthenticationHeader";
 import SignUpForm from "../components/SignUpForm";
+import FloatingCirclesBackground from "@/shared/components/background/FloatingCirclesBackground/component";
+import images from "@/shared/utils/ui/images/images";
+import { useBreakpoint } from "@/shared/hooks/ui/useBreakpoint";
+import { isMobileOrTablet } from "@/shared/utils/ui/breakpoint/isMobileOrTablet";
 
 const SignUpLayout = () => {
   const { userRole, clearRole } = useUserRole();
@@ -26,16 +30,19 @@ const SignUpLayout = () => {
   const microsoftProviderLogic = useMicrosoftProvider();
   const unisantaProviderLogic = useUnisantaProvider();
 
-  const authBackground =
-    userRole === "administrador"
-      ? "custom-admin-background"
-      : "custom-default-background";
+  const breakpoint = useBreakpoint();
+  const isMobileOrTabletScreen = isMobileOrTablet(breakpoint);
 
   return (
-    <div className={`${styles.layoutWrapper} ${authBackground}`}>
+    <div className={`${styles.layoutWrapper}`}>
       <div className={styles.contentWrapper}>
         <section className={styles.formSection}>
-          <AuthenticationHeader clearRole={clearRole} />
+          <AuthenticationHeader
+            isMobile={isMobileOrTabletScreen}
+            clearRoleVariant={"outline"}
+            variant={isMobileOrTabletScreen ? "outline-white" : "outline-red"}
+            showLabel={!isMobileOrTabletScreen}
+            clearRole={clearRole} />
           <SignUpForm
             signUpForm={signUpForm}
             handleInputChange={handleInputChange}
@@ -52,7 +59,10 @@ const SignUpLayout = () => {
             unisantaProviderLogic={unisantaProviderLogic}
           />
         </section>
-        <aside className={styles.backgroundSection} />
+        <aside className={styles.backgroundSection}>
+          <img className={styles.backgroundIllustration} src={images.generic_images.background.sign_up_background_illustration} alt={"Ilustração do Santa Avalia"} />
+          <FloatingCirclesBackground theme={userRole == "administrador" ? "blue" : "red"} />
+        </aside>
       </div>
     </div>
   );

@@ -1,4 +1,7 @@
 export interface AuthenticationHeaderProps {
   clearRole?: () => void;
-  variant?: string;
+  variant?: "default" | "outline-red" | "outline-white";
+  clearRoleVariant?: "default" | "white" | "outline";
+  showLabel?: boolean;
+  isMobile?: boolean;
 }

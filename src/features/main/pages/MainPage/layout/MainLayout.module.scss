@@ -56,7 +56,7 @@
     position: relative;
     top: -15px;
 
-    @include is-tablet-large-down {
+    @include is-laptop-down {
         grid-template-columns: 1fr;
         position: static;
     }

@@ -38,3 +38,9 @@
   gap: 1rem;
   width: 100%;
 }
+
+@include is-mobile-small-down {
+  .buttonsContainer {
+    flex-direction: column;
+  }
+}

@@ -2,8 +2,8 @@
   display: flex;
   flex-direction: column;
   text-align: center;
-  padding-block: 6px;
-  gap: 6px;
+  padding-block: $spacing-xs;
+  gap: $spacing-2xs;
 
   &.light {
     .title {
@@ -27,12 +27,12 @@
 }
 
 .title {
-  font-size: 32px;
+  font-size: $font-size-3xl;
   margin: 0;
   line-height: 1;
 }
 
 .subTitle {
-  font-size: 18px;
+  font-size: $font-size-md;
   font-weight: 500;
 }

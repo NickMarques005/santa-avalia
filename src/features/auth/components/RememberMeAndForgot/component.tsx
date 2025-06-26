@@ -8,9 +8,21 @@ const RememberMeAndForgot = ({
     onToggleRemember,
     forgotPasswordPath,
     userRole,
-    loading
+    loading,
+    variant = "default"
 }: RememberMeAndForgotProps) => {
     const isAdmin = userRole === "administrador";
+
+    const handleLinkType = () => {
+        switch (variant) {
+            case "default":
+                return "prompt";
+            case "light":
+                return "prompt-light";
+            default:
+                return "prompt";
+        }
+    }
 
     return (
         <div className={styles.container}>
@@ -21,11 +33,12 @@ const RememberMeAndForgot = ({
                 onChange={onToggleRemember}
                 isAdmin={isAdmin}
                 disabled={loading}
+                variant={variant}
             />
             <AuthLink
                 to={forgotPasswordPath}
                 label={"Esqueceu a senha?"}
-                variant={"prompt"}
+                variant={handleLinkType()}
             />
         </div>
     );

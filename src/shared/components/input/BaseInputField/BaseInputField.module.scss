@@ -4,22 +4,26 @@
   border: 1.5px solid #9e9cc1;
   border-radius: 8px;
   background-color: #f3f3f3;
-  padding: 0.6rem 0.8rem;
+  padding: clamp(0.5rem, 1.2vw, 0.7rem) clamp(0.8rem, 2vw, 1rem);
   width: 100%;
   gap: 0.5rem;
   box-sizing: border-box;
   position: relative;
+  overflow-x: hidden;
 
   &.disabled {
     opacity: 0.6;
     pointer-events: none;
   }
 
-  &.rounded {
-    padding: 0.8rem 1rem;
-    border-radius: 50px;
-    background-color: #3b121291;
-    border: 1px solid #c5abab;
+  &.default {
+    background-color: #f3f3f3;
+    border: 1.5px solid #9e9cc1;
+  }
+
+  &.custom-white {
+    background-color: white;
+    border: 1.5px solid #d1d1d1;
   }
 }
 
@@ -54,23 +58,14 @@
   flex: 1;
   border: none;
   background-color: transparent;
-  font-size: 0.88rem;
+  font-size: $font-size-sm;
   font-weight: 500;
   color: #635b5b;
   outline: none;
   letter-spacing: 0.5px;
 
   &::placeholder {
-    color: #a29e9e;
-  }
-
-  &.rounded {
-    color: white;
-    font-size: 16px;
-
-    &::placeholder {
-      color: #b3b1b1;
-    }
+    color: #c8c2c2;
   }
 
   &:autofill,

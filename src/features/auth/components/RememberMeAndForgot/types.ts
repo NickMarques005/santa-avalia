@@ -6,4 +6,5 @@ export interface RememberMeAndForgotProps {
     forgotPasswordPath: string;
     userRole: UserRole;
     loading: boolean;
+    variant?: "default" | "light";
 }

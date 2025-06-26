@@ -4,13 +4,20 @@
     justify-content: center;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.95rem;
-    color: #aa9292;
+    font-size: $font-size-sm;
     flex-wrap: wrap;
     text-align: center;
 }
 
 .promptText {
-    font-size: inherit;
+    font-size: $font-size-sm;
     color: inherit;
+
+    &.defaultText {
+        color: #aa9292;
+    }
+
+    &.lightText {
+        color: #ffffff;
+    }
 }

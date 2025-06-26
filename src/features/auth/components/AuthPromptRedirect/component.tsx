@@ -1,6 +1,7 @@
 import { AuthPromptRedirectProps } from "./types";
 import styles from "./AuthPromptRedirect.module.scss";
 import AuthLink from "@/shared/components/toggle/link/AuthLink";
+import clsx from "clsx";
 
 const AuthPromptRedirect = ({
     promptText,
@@ -16,9 +17,16 @@ const AuthPromptRedirect = ({
         return promptType === "light" ? "default-light" : "default";
     };
 
+    const getPromptTextClass = (): string => {
+        return promptType === "light" ? styles.lightText : styles.defaultText;
+    };
+
+
     return (
         <div className={styles.promptContainer}>
-            <span className={styles.promptText}>{promptText}</span>
+            <span className={clsx(styles.promptText, getPromptTextClass())}>
+                {promptText}
+            </span>
             <AuthLink to={to} label={linkText} variant={getPromptLinkVariant()} />
         </div>
     );

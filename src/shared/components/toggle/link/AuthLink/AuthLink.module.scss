@@ -1,7 +1,7 @@
-.styledLink {
+.authLink {
   color: #aa9292;
   text-decoration: underline;
-  font-size: 0.95rem;
+  font-size: $font-size-sm;
   cursor: pointer;
   transition: color 0.3s ease;
   letter-spacing: 1px;
@@ -42,4 +42,18 @@
 .prompt {
   text-decoration: underline;
   font-weight: 500;
+}
+
+.promptLight {
+  text-decoration: underline;
+  font-weight: 500;
+  color: rgb(198, 198, 198);
+
+  @include is-mobile-down{
+    font-size: $font-size-xs;
+  }
+
+  &:hover {
+    color: rgb(224, 223, 223);
+  }
 }

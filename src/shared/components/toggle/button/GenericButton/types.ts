@@ -1,6 +1,13 @@
-import { BaseIconProps } from "@/types/components/icon";
+import { BaseIconProps } from "@shared/types/components/icon";
 
-export type GenericButtonVariant = "main" | "no-color" | "default";
+export type GenericButtonVariant = "default" | "main" | "auth-role";
+
+export type GenericButtonSubVariant =
+  | "red"
+  | "blue"
+  | "red-outline"
+  | "blue-outline"
+;
 
 export interface GenericButtonProps {
   onClick: () => void;
@@ -9,4 +16,6 @@ export interface GenericButtonProps {
   iconRight?: BaseIconProps;
   textLabel: string;
   variant?: GenericButtonVariant;
+  subVariant?: GenericButtonSubVariant;
+  className?: string;
 }

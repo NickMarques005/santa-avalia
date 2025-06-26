@@ -9,11 +9,18 @@ const GenericButton = ({
   iconLeft,
   iconRight,
   variant = "default",
+  subVariant,
+  className,
 }: GenericButtonProps) => {
   return (
     <button
       onClick={onClick}
-      className={clsx(styles.container, styles[variant])}
+      className={clsx(
+        styles.container,
+        styles[variant],
+        subVariant && styles[`${variant}--${subVariant}`],
+        className
+      )}
     >
       {iconLeft && (
         <BaseIcon

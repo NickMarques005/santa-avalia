@@ -9,8 +9,8 @@ const generic_images = {
 
     },
     background: {
-        main_background: '/images/generic/background/main-santa-avalia-background-icon.png',
-        sign_in_santa_background: '/images/generic/background/sign-in-santa-background.png'
+        sign_in_santa_background: '/images/generic/background/sign-in-santa-background.png',
+        sign_up_background_illustration: '/images/generic/background/sign-up-background-illustration.png'
     }
 }
 

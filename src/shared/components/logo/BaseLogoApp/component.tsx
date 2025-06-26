@@ -6,9 +6,8 @@ import clsx from "clsx";
 const BaseLogoApp: React.FC<BaseLogoAppProps> = ({
   showLabel = true,
   isLink = true,
-  type = "default",
   navigateTo,
-  variant,
+  variant = "default",
 }) => {
   const getLogoImage = (logoType: string) => {
     switch (logoType) {
@@ -26,14 +25,14 @@ const BaseLogoApp: React.FC<BaseLogoAppProps> = ({
   const logoContent = (
     <div className={clsx(styles.logoContainer, variant)}>
       <img
-        src={getLogoImage(type)}
+        src={getLogoImage(variant)}
         alt="Logo SantaAvalia"
         className={styles.logoImage}
       />
       {showLabel && (
         <span
           className={clsx(styles.logoLabel, {
-            [styles["custom-white"]]: variant === "custom-white",
+            [styles["custom-white"]]: variant === "outline-white",
           })}
         >
           Santa Avalia

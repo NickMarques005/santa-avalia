@@ -4,6 +4,16 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
+
+  @include is-tablet-down {
+    padding-inline: 2.2rem;
+    gap: 1rem;
+  }
+
+  @include is-mobile-down {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
 .messageContainer span {

@@ -2,13 +2,14 @@
   display: flex;
   width: clamp(55rem, 48vw, 75rem);
   min-width: 55rem;
-  height: clamp(33rem, 52vh, 38rem);
+  min-height: clamp(33rem, 52vh, 38rem);
   gap: 2%;
   padding: 10px;
   box-sizing: border-box;
   background: linear-gradient(50deg, #f0f9ff, #fff9f9);
   border-radius: 20px;
   position: relative;
+  margin-block: 2.5rem 2rem;
 
   @include is-tablet-large-down {
     flex-direction: column;
@@ -18,6 +19,7 @@
     background: none;
     padding: 0;
     flex: 1;
+    margin-block: 0;
   }
 }
 

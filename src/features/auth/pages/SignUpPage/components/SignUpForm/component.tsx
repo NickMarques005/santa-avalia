@@ -10,8 +10,7 @@ import { SingleSignOnContainer } from "@/features/auth/components/SingleSignOnCo
 import { AuthPromptRedirect } from "@/features/auth/components/AuthPromptRedirect";
 
 import styles from "./SignUpForm.module.scss";
-import { isMobileOrTablet } from "@/shared/utils/ui/breakpoint/isMobileOrTablet";
-import { useBreakpoint } from "@/shared/hooks/ui/useBreakpoint";
+import { useResponsive } from "@/shared/hooks/ui/useResponsive";
 
 const SignUpForm = (props: SignUpFormProps) => {
   const isFormValid = props.signUpFormValidation(props.signUpForm);
@@ -23,8 +22,9 @@ const SignUpForm = (props: SignUpFormProps) => {
 
   const isSignUpLoading = props.loading || isProviderLoading;
 
-  const breakpoint = useBreakpoint();
-  const isMobileOrTabletScreen = isMobileOrTablet(breakpoint);
+   const { isBetween } = useResponsive();
+    const isMobile = isBetween("mobileSmall", "tablet");
+  const isAdmin = props.userRole == "administrador";
 
   return (
     <form className={styles.container} onSubmit={props.onFormSubmit}>
@@ -33,7 +33,7 @@ const SignUpForm = (props: SignUpFormProps) => {
           <ExplanationBlock
             title="Cadastrar"
             subTitle={`como ${props.userRole || "funcionário"}`}
-            variant={isMobileOrTabletScreen ? "light" : "default"}
+            variant={isMobile ? "light" : "default"}
           />
         </div>
 
@@ -77,6 +77,7 @@ const SignUpForm = (props: SignUpFormProps) => {
               onBlur={() => props.signUpFormInputFieldValidation(field.key)}
               disabled={isSignUpLoading}
               variant={"custom-white"}
+              theme={isAdmin ? "admin" : "default"}
             />
           ))}
         </div>
@@ -99,7 +100,7 @@ const SignUpForm = (props: SignUpFormProps) => {
             onUnisantaSignIn={props.unisantaProviderLogic.handleUnisantaRegister}
             userRole={props.userRole}
             loading={isSignUpLoading}
-            textType={isMobileOrTabletScreen ? "light" : "default"}
+            textType={isMobile ? "light" : "default"}
             dividerText="ou inscreva-se com"
             
           />
@@ -108,7 +109,7 @@ const SignUpForm = (props: SignUpFormProps) => {
             linkText="Entre agora"
             to={AuthPaths.SIGNIN}
             userRole={props.userRole}
-            promptType={isMobileOrTabletScreen ? "light" : 'default'}
+            promptType={isMobile ? "light" : 'default'}
           />
         </div>
       </div>

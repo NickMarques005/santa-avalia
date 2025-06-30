@@ -1,8 +1,9 @@
 export interface BaseButtonProps {
-    style?: React.CSSProperties;
     onClick?: () => void;
     textLabel: string;
-    type?: "submit" | "reset" | "button";
+    type?: "button" | "submit" | "reset";
     disabled?: boolean;
     loading?: boolean;
+    style?: React.CSSProperties;
+    variant?: "default" | "outlined";
 }

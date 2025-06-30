@@ -17,7 +17,8 @@ const BaseInputField = ({
   variant = "default",
   onIconLeftPress,
   onIconRightPress,
-  onBlur
+  onBlur,
+  theme = "default"
 }: BaseInputFieldProps) => {
 
   return (
@@ -26,7 +27,8 @@ const BaseInputField = ({
         {
           [styles.disabled]: disabled,
         },
-        styles[variant]
+        styles[variant],
+        theme && styles[`theme-${theme}`]
       )}
     >
       {iconLeftName && (

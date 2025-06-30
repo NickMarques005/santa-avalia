@@ -1,3 +1,5 @@
+type ThemeVariant = "default" | "admin";
+
 export interface BaseInputFieldProps
     extends React.InputHTMLAttributes<HTMLInputElement> {
     iconLeftName?: string;
@@ -7,4 +9,5 @@ export interface BaseInputFieldProps
     iconSize?: number;
     iconColor?: string;
     variant?: string;
+    theme?: ThemeVariant;
 }

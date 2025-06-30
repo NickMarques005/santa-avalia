@@ -3,14 +3,20 @@
   display: flex;
   flex-direction: column;
   background: linear-gradient(-30deg, #681e21, rgb(34, 12, 13));
+  overflow-x: hidden;
 }
 
 .contentContainer {
-  height: 80%;
+  height: auto;
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 20px;
+  padding-block: 2rem;
+  
+  @include is-tablet-down{
+    justify-content: flex-start;
+  }
 }

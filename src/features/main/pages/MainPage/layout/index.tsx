@@ -7,25 +7,23 @@ import ModelSection from "../components/ModelSection";
 import PurposeEventSection from "../components/PurposeEventSection";
 import PurposeFormBuilderSection from "../components/PurposeFormBuilderSection";
 import HighlightsSection from "../components/HighlightsSection";
-import { useBreakpoint } from "@/shared/hooks/ui/useBreakpoint";
 import { WaveBackground } from "@/features/main/components/WaveBackground";
-import { isMobileOrTablet } from "@/shared/utils/ui/breakpoint/isMobileOrTablet";
+import { useResponsive } from "@/shared/hooks/ui/useResponsive";
 
 const MainLayout = () => {
     const { navigateToEvents } = useMainNavigation();
     const { handleStartApp } = useStartAppHandling();
-    const breakpoint = useBreakpoint();
-    const isMobileOrTabletScreen = isMobileOrTablet(breakpoint);
+    const { isMobileOrTablet } = useResponsive();
 
     return (
         <div className={styles.mainContainer}>
             <div className={styles.mainHeroWrapper}>
                 <WaveBackground topOffset={"26rem"} />
-                {isMobileOrTabletScreen && <ModelSection />}
+                {isMobileOrTablet && <ModelSection />}
                 <div className={styles.initialContentGrid}>
                     <div className={styles.initContainer}>
                         <HeroSection goToEvents={navigateToEvents} />
-                        {!isMobileOrTabletScreen && <ModelSection />}
+                        {!isMobileOrTablet && <ModelSection />}
                     </div>
                 </div>
             </div>

@@ -1,3 +1,10 @@
+@use "sass:map";
+
+$theme-colors: (
+  default: #f85858,
+  admin: #6090ff,
+);
+
 .container {
   display: flex;
   align-items: center;
@@ -24,6 +31,12 @@
   &.custom-white {
     background-color: white;
     border: 1.5px solid #d1d1d1;
+  }
+
+  @each $theme, $color in $theme-colors {
+    &.theme-#{$theme}:focus-within {
+      border-color: $color;
+    }
   }
 }
 

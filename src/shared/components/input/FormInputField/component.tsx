@@ -17,12 +17,11 @@ const FormInputField = ({
   iconColor,
   disabled,
   variant,
+  theme,
   onIconLeftPress,
   onIconRightPress,
   onBlur,
 }: FormInputFieldProps) => {
-
-
 
   return (
     <div className={styles.container}>
@@ -38,6 +37,7 @@ const FormInputField = ({
         iconColor={iconColor}
         disabled={disabled}
         variant={variant}
+        theme={theme}
         onIconLeftPress={onIconLeftPress}
         onIconRightPress={onIconRightPress}
         onBlur={onBlur}

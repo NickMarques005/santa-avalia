@@ -2,6 +2,7 @@ import BaseIcon from "@/shared/components/icon/BaseIcon";
 import { CircularOptionButtonProps } from "./types";
 import styles from "./CircularOptionButton.module.scss";
 import clsx from "clsx";
+import { useResponsive } from "@/shared/hooks/ui/useResponsive";
 
 const CircularOptionButton = ({
   iconName,
@@ -13,9 +14,14 @@ const CircularOptionButton = ({
   colorVariant,
   positionVariant,
   className,
-  style
+  style,
 }: CircularOptionButtonProps) => {
-  const iconWrapperSize = iconSize ? iconSize * 2.4 : undefined;
+  const { isTabletOrLarger } = useResponsive();
+
+  const size = iconSize ?? 40;
+  const iconWrapperSize = size * (isTabletOrLarger ? 2.4 : 2.0); // menor em telas pequenas
+
+  const showPositionVariant = isTabletOrLarger && positionVariant;
 
   return (
     <div
@@ -23,35 +29,29 @@ const CircularOptionButton = ({
       className={clsx(
         styles.optionContainer,
         {
-          [styles.optionContainerUp]: positionVariant === "up",
-          [styles.optionContainerDown]: positionVariant === "down",
+          [styles.optionContainerUp]: showPositionVariant === "up",
+          [styles.optionContainerDown]: showPositionVariant === "down",
         },
         className
       )}
       style={style}
     >
       <div
-        className={clsx(
-          styles.iconWrapper,
-          {
-            [styles.iconWrapperSelected]: selected,
-          }
-        )}
+        className={clsx(styles.iconWrapper, {
+          [styles.iconWrapperSelected]: selected,
+        })}
         style={{
-          width: iconWrapperSize ? `${iconWrapperSize}px` : undefined,
-          height: iconWrapperSize ? `${iconWrapperSize}px` : undefined,
+          width: `${iconWrapperSize}px`,
+          height: `${iconWrapperSize}px`,
         }}
       >
-        <BaseIcon name={iconName} size={iconSize} color={iconColor} />
+        <BaseIcon name={iconName} size={size} color={iconColor} />
       </div>
       <span
-        className={clsx(
-          styles.label,
-          {
-            [styles.labelDarkRed]: colorVariant === "dark-red",
-            [styles.labelWhite]: colorVariant === "white",
-          }
-        )}
+        className={clsx(styles.label, {
+          [styles.labelDarkRed]: colorVariant === "dark-red",
+          [styles.labelWhite]: colorVariant === "white",
+        })}
       >
         {label}
       </span>

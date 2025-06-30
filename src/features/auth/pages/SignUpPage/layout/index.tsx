@@ -8,8 +8,7 @@ import AuthenticationHeader from "@/shared/components/header/AuthenticationHeade
 import SignUpForm from "../components/SignUpForm";
 import FloatingCirclesBackground from "@/shared/components/background/FloatingCirclesBackground/component";
 import images from "@/shared/utils/ui/images/images";
-import { useBreakpoint } from "@/shared/hooks/ui/useBreakpoint";
-import { isMobileOrTablet } from "@/shared/utils/ui/breakpoint/isMobileOrTablet";
+import { useResponsive } from "@/shared/hooks/ui/useResponsive";
 
 const SignUpLayout = () => {
   const { userRole, clearRole } = useUserRole();
@@ -30,18 +29,18 @@ const SignUpLayout = () => {
   const microsoftProviderLogic = useMicrosoftProvider();
   const unisantaProviderLogic = useUnisantaProvider();
 
-  const breakpoint = useBreakpoint();
-  const isMobileOrTabletScreen = isMobileOrTablet(breakpoint);
+  const { isBetween } = useResponsive();
+  const isMobile = isBetween("mobileSmall", "tablet");
 
   return (
     <div className={`${styles.layoutWrapper}`}>
       <div className={styles.contentWrapper}>
         <section className={styles.formSection}>
           <AuthenticationHeader
-            isMobile={isMobileOrTabletScreen}
+            isMobile={isMobile}
             clearRoleVariant={"outline"}
-            variant={isMobileOrTabletScreen ? "outline-white" : "outline-red"}
-            showLabel={!isMobileOrTabletScreen}
+            variant={isMobile ? "outline-white" : "outline-red"}
+            showLabel={!isMobile}
             clearRole={clearRole} />
           <SignUpForm
             signUpForm={signUpForm}

@@ -6,6 +6,8 @@ import SignInPage from "@/features/auth/pages/SignInPage";
 import SignUpPage from "@/features/auth/pages/SignUpPage";
 import VerifyAccountPage from "@/features/auth/pages/VerifyAccountPage";
 import AccountVerifiedPage from "@/features/auth/pages/AccountVerifiedPage";
+import ForgotPasswordPage from "@/features/auth/pages/ForgotPasswordPage";
+import ResetPasswordPage from "@/features/auth/pages/ResetPasswordPage/page";
 
 export const useAuthRoutes = (): RouteObject[] => {
 
@@ -46,5 +48,13 @@ export const useAuthRoutes = (): RouteObject[] => {
             path: AuthPaths.VERIFY_ACCOUNT_SUCCESS,
             element: <AccountVerifiedPage />,
         },
+        {
+            path: AuthPaths.FORGOT_PASSWORD,
+            element: <ForgotPasswordPage />
+        },
+        {
+            path: AuthPaths.RESET_PASSWORD,
+            element: <ResetPasswordPage />
+        }
     ];
 };

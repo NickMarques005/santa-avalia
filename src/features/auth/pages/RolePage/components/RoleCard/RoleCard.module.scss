@@ -1,31 +1,60 @@
 .cardContainer {
-  max-width: 50%;
-  min-width: 28rem;
-  width: 30vw;
-  min-height: 26rem;
-  height: 50vh;
+  min-width: 35rem;
+  height: 55vh;
+  min-height: 28rem;
+  max-height: 32rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 25px;
+  gap: 20px;
   position: relative;
   box-sizing: border-box;
-  background: linear-gradient(50deg, #F0F9FF, #FFF9F9);
   border-radius: 20px;
+  padding: 2rem;
+  background: linear-gradient(60deg, rgb(242, 248, 252), rgb(247, 235, 235));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .explanationContainer {
   width: 70%;
-  min-height: 35%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding-top: 2rem;
 }
 
 .helpButtonContainer {
   position: absolute;
   top: 25px;
   right: 25px;
+}
+
+@include is-tablet-down {
+  .cardContainer {
+    background: none;
+    max-width: 95vw;
+    min-width: 0;
+    width: 100vw;
+    min-height: unset;
+    height: auto;
+    gap: 14px;
+    border-radius: 12px;
+    box-shadow: none;
+    padding: 1.2rem 0.5rem;
+    max-height: max-content;
+    justify-content: flex-start;
+  }
+
+  .explanationContainer {
+    padding-top: 0;
+  }
+
+  .helpButtonContainer {
+    position: static;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+  }
 }

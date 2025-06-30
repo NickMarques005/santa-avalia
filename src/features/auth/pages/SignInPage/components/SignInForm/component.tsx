@@ -9,8 +9,7 @@ import styles from './SignInForm.module.scss';
 import { RememberMeAndForgot } from '@/features/auth/components/RememberMeAndForgot';
 import { SingleSignOnContainer } from '@/features/auth/components/SingleSignOnContainer';
 import { AuthPromptRedirect } from '@/features/auth/components/AuthPromptRedirect';
-import { useBreakpoint } from '@/shared/hooks/ui/useBreakpoint';
-import { isMobileOrTablet } from '@/shared/utils/ui/breakpoint/isMobileOrTablet';
+import { useResponsive } from '@/shared/hooks/ui/useResponsive';
 
 const SignInForm = (props: SignInFormProps) => {
     const isFormValid = props.signInFormValidation(props.signInForm);
@@ -20,8 +19,9 @@ const SignInForm = (props: SignInFormProps) => {
         props.unisantaProviderLogic.unisantaSignInLoading.loading;
 
     const isSignInLoading = props.signInLoading.loading || isProviderLoading;
-    const breakpoint = useBreakpoint();
-    const isMobileOrTabletScreen = isMobileOrTablet(breakpoint);
+    const { isBetween } = useResponsive();
+    const isMobile = isBetween("mobileSmall", "tablet");
+    const isAdmin = props.userRole == "administrador";
 
     return (
         <form onSubmit={props.onFormSubmit} className={styles.container}>
@@ -29,7 +29,7 @@ const SignInForm = (props: SignInFormProps) => {
                 <ExplanationBlock
                     title="Entrar"
                     subTitle={`como ${props.userRole || 'funcionário'}`}
-                    variant={isMobileOrTabletScreen ? "light" : "default"}
+                    variant={isMobile ? "light" : "default"}
                 />
             </div>
 
@@ -45,6 +45,7 @@ const SignInForm = (props: SignInFormProps) => {
                     disabled={isSignInLoading}
                     errorMessage={props.signInFormErrors.email}
                     onBlur={() => props.signInFormInputFieldValidation('email')}
+                    theme={isAdmin ? "admin" : "default"}
                 />
 
                 <FormInputField
@@ -60,6 +61,7 @@ const SignInForm = (props: SignInFormProps) => {
                     disabled={isSignInLoading}
                     errorMessage={props.signInFormErrors.password}
                     onBlur={() => props.signInFormInputFieldValidation('password')}
+                    theme={isAdmin ? "admin" : "default"}
                 />
 
                 <RememberMeAndForgot
@@ -68,7 +70,7 @@ const SignInForm = (props: SignInFormProps) => {
                     onToggleRemember={props.handleToggleRememberMe}
                     forgotPasswordPath={props.forgotPasswordPath}
                     userRole={props.userRole}
-                    variant={isMobileOrTabletScreen ? "light" : "default"}
+                    variant={isMobile ? "light" : "default"}
                 />
             </div>
 
@@ -90,14 +92,14 @@ const SignInForm = (props: SignInFormProps) => {
                     onUnisantaSignIn={props.unisantaProviderLogic.handleUnisantaLogin}
                     userRole={props.userRole}
                     loading={isSignInLoading}
-                    textType={isMobileOrTabletScreen ? "light" : "default"}
+                    textType={isMobile ? "light" : "default"}
                 />
                 <AuthPromptRedirect
                     promptText="Não tem uma conta?"
                     linkText="Cadastre-se"
                     to={AuthPaths.SIGNUP}
                     userRole={props.userRole}
-                    promptType={isMobileOrTabletScreen ? "light" : "default"}
+                    promptType={isMobile ? "light" : "default"}
                 />
             </div>
         </form>

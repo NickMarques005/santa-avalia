@@ -10,8 +10,7 @@ import SignInCard from "../components/SignInCard";
 import AuthenticationHeader from "@/shared/components/header/AuthenticationHeader";
 
 import styles from "./SignInLayout.module.scss";
-import { isMobileOrTablet } from "@/shared/utils/ui/breakpoint/isMobileOrTablet";
-import { useBreakpoint } from "@/shared/hooks/ui/useBreakpoint";
+import { useResponsive } from "@/shared/hooks/ui/useResponsive";
 
 const SignInLayout = () => {
   const { userRole, clearRole } = useUserRole();
@@ -26,15 +25,15 @@ const SignInLayout = () => {
   const authBackground =
     userRole === "administrador" ? "custom-admin-background" : "custom-default-background";
 
-  const breakpoint = useBreakpoint();
-  const isMobileOrTabletScreen = isMobileOrTablet(breakpoint);
+  const { isBetween } = useResponsive();
+  const isMobile = isBetween("mobileSmall", "tablet");
 
   return (
     <div className={`${styles.container} ${authBackground}`}>
       <AuthenticationHeader
-        isMobile={isMobileOrTabletScreen}
+        isMobile={isMobile}
         clearRole={clearRole}
-        showLabel={!isMobileOrTabletScreen}
+        showLabel={!isMobile}
       />
       <div className={styles.content}>
         <SignInCard

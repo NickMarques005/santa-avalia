@@ -9,20 +9,20 @@ import BaseIcon from '@/shared/components/icon/BaseIcon';
 import BaseDivider from '@/shared/components/divider/BaseDivider';
 
 import { MainCompletedEventCardProps } from './types';
-import { useBreakpoint } from '@/shared/hooks/ui/useBreakpoint';
 
 import styles from './MainCompletedEventCard.module.scss';
+import { useResponsive } from '@/shared/hooks/ui/useResponsive';
 
 const MainCompletedEventCard = ({ event }: MainCompletedEventCardProps) => {
-    const breakpoint = useBreakpoint();
+    const { current, isMobile } = useResponsive();
 
     const getIconSize = () => {
-        if (breakpoint === 'mobile' || breakpoint === 'mobileLarge') return 40;
-        if (breakpoint === 'tablet') return 50;
+        if (["mobile", "mobileLarge"].includes(current)) return 40;
+        if (current === "tablet") return 50;
         return 60;
     };
 
-    const smallIconSize = breakpoint === 'mobile' || breakpoint === 'mobileLarge' ? 14 : 15;
+    const smallIconSize = isMobile ? 14 : 15;
 
     return (
         <div className={styles.card}>

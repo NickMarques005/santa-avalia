@@ -32,18 +32,16 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: 1rem;
+  gap: $spacing-sm;
 }
 
 .submitContainer {
   width: 100%;
   box-sizing: border-box;
-  margin-top: 1.2rem;
 }
 
 .footerContainer {
   width: 100%;
-  margin-top: 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;

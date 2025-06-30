@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(90deg, #607cd7, #ff1530);
+  background: linear-gradient(90deg, #d76060, #ff1530);
   border-radius: 40px;
   font-weight: 700;
   width: 100%;
@@ -16,7 +16,7 @@
 .containerHover {
   &:hover {
     transform: scale(1.02);
-    background: linear-gradient(90deg, #738ee6, #f3495d);
+    background: linear-gradient(90deg, #e67373, #f3495d);
   }
 }
 
@@ -36,4 +36,19 @@
   font-weight: 600;
   color: white;
   cursor: pointer;
+}
+
+.outlined {
+  background: white;
+  color: #ff1530;
+  border: 1.5px solid #ff1530;
+
+  .baseLabel {
+    color: #ff1530;
+  }
+
+  &:hover {
+    transform: scale(1.02);
+    background: #ffecec;
+  }
 }

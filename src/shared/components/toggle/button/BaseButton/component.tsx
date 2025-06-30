@@ -11,6 +11,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   disabled = false,
   loading = false,
   style,
+  variant = "default"
 }) => {
   return (
     <button
@@ -22,7 +23,8 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         styles.baseContainer,
         !disabled && styles.containerHover,
         disabled && styles.disabled,
-        disabled && styles.disabledHoverOverride
+        disabled && styles.disabledHoverOverride,
+        variant === "outlined" && styles.outlined
       )}
     >
       {loading ? <BaseLoader size={18} loading={loading} /> : <span className={styles.baseLabel}>{textLabel}</span>}

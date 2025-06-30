@@ -6,8 +6,7 @@ import IconBubble from "@/shared/components/bubble/IconBubble";
 import SignInForm from "../SignInForm";
 
 import styles from "./SignInCard.module.scss";
-import { useBreakpoint } from "@/shared/hooks/ui/useBreakpoint";
-import { isMobileOrTablet } from "@/shared/utils/ui/breakpoint/isMobileOrTablet";
+import { useResponsive } from "@/shared/hooks/ui/useResponsive";
 
 const SignInCard = ({
   background_img,
@@ -23,12 +22,12 @@ const SignInCard = ({
   const bubbleColor = isAdmin ? "#1B3C73" : "#9a3838";
   const borderColor = isAdmin ? "#C6D4EC" : "#f8dddd";
 
-  const breakpoint = useBreakpoint();
-  const isMobileOrTabletScreen = isMobileOrTablet(breakpoint);
+  const { isBetween } = useResponsive();
+  const isMobile = isBetween("mobileSmall", "tablet");
 
   return (
     <div className={styles.cardContainer}>
-      {!isMobileOrTabletScreen && <div className={styles.bubbleWrapper}>
+      {!isMobile && <div className={styles.bubbleWrapper}>
         <IconBubble
           imageSrc={logoImageUnisantaWhite}
           altText={"Imagem Logo da Unisanta"}

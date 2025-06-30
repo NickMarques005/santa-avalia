@@ -3,13 +3,15 @@ import styles from "./RoleLayout.module.scss";
 import AuthenticationHeader from "@/shared/components/header/AuthenticationHeader";
 import RoleCard from "../components/RoleCard";
 import BaseMessage from "@/shared/components/message/BaseMessage";
+import { useResponsive } from "@/shared/hooks/ui/useResponsive";
 
 const RoleLayout = () => {
     const { handleSelectRole } = useUserRoleHandler();
+    const { isMobile } = useResponsive();
 
     return (
         <div className={styles.pageContainer}>
-            <AuthenticationHeader />
+            <AuthenticationHeader showLabel={!isMobile}/>
 
             <div className={styles.contentContainer}>
                 <RoleCard handleSelectRole={handleSelectRole} />
@@ -18,6 +20,7 @@ const RoleLayout = () => {
                     iconColor="white"
                     messageText="Somente funcionários autorizados podem se cadastrar."
                     variant="custom-white"
+                    iconSize={ isMobile ? 28 : 24 }
                 />
             </div>
         </div>

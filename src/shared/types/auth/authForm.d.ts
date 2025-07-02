@@ -11,13 +11,9 @@ export interface SignInFormState {
     rememberMe: boolean;
 }
 
-export interface ShowPasswordSignUpState {
+export interface ShowPasswordState {
     password: boolean;
-    confirmPassword: boolean;
-}
-
-export interface ShowPasswordSignInState {
-    password: boolean;
+    confirmPassword?: boolean;
 }
 
 export interface ResendAccountVerificationFormState {

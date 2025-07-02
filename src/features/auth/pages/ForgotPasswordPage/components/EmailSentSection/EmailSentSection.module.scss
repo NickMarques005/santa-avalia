@@ -22,17 +22,40 @@
     font-size: 1.8rem;
     font-weight: 700;
     color: #1e1e1e;
+
+    @include is-mobile-large-down {
+        font-size: 1.5rem;
+    }
+
+    @include is-mobile-down {
+        font-size: 1.25rem;
+    }
 }
 
 .subtitle {
     font-size: 1rem;
     color: #8a8a8a;
+
+    @include is-mobile-large-down {
+        font-size: 0.95rem;
+    }
+
+    @include is-mobile-down {
+        font-size: 0.8rem;
+    }
 }
 
 .buttonContainer {
     display: flex;
     justify-content: center;
+    flex-direction: column;
+    align-items: center;
     margin-top: $spacing-md;
     width: 100%;
     padding-inline: 3rem;
+    gap: $spacing-md;
+
+    @include is-mobile-down {
+        padding-inline: 0.5rem;
+    }
 }

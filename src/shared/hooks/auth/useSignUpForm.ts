@@ -1,13 +1,13 @@
 import { useState, ChangeEvent } from 'react';
-import { ShowPasswordSignUpState, SignUpFormState } from '../../types/auth/authForm';
+import { ShowPasswordState, SignUpFormState } from '../../types/auth/authForm';
 import { useRequestToast } from '../toast/useRequestToast';
 import { validateField, validateForm } from '@/resources/validations/validateField';
 import { signUpValidationSchema } from '@/resources/validations/auth/signUpValidationSchema';
 import { useNavigate } from "react-router-dom";
 import AuthPaths from '@/resources/paths/authPaths';
 import { useUserRole } from '@/app/providers/auth/UserRoleProvider';
-import { Request_SignUpArgs } from '@/types/api/services/serviceAuth';
 import { useAuthService } from '../api/auth/useAuthService';
+import { Request_SignUpArgs } from '@/shared/types/api/services/serviceAuth';
 
 export const useSignUpForm = () => {
     const { success, error } = useRequestToast();
@@ -22,14 +22,14 @@ export const useSignUpForm = () => {
         confirmPassword: "",
     });
 
-    const [showPasswords, setShowPasswords] = useState<ShowPasswordSignUpState>({
+    const [showPasswords, setShowPasswords] = useState<ShowPasswordState>({
         password: false,
         confirmPassword: false,
     });
 
     const [signUpFormErrors, setSignUpFormErrors] = useState<Partial<Record<keyof SignUpFormState, string>>>({});
 
-    const togglePasswordVisibility = (field: keyof ShowPasswordSignUpState) => {
+    const togglePasswordVisibility = (field: keyof ShowPasswordState) => {
         setShowPasswords((prev) => ({
             ...prev,
             [field]: !prev[field],

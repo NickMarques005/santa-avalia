@@ -16,7 +16,7 @@ const ResetPasswordCard = () => {
                 }}
             >
                 <div className={styles.formWrapper}>
-                    <ResetPasswordForm />
+                    <ResetPasswordForm/>
                 </div>
             </div>
         </div>

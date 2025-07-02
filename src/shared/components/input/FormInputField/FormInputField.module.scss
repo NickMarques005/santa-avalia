@@ -4,6 +4,24 @@
   flex-direction: column;
 }
 
+.title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.title.default {
+  color: #868686;
+}
+
+.title.dark {
+  color: #1b1b1b;
+}
+
+.title.light {
+  color: #e7e7e7;
+}
+
 .errorMessage {
   font-size: 0.75rem;
   margin-top: 0.25rem;

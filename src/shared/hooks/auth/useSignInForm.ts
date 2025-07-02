@@ -1,16 +1,16 @@
 import { useState, ChangeEvent } from "react";
-import { ShowPasswordSignInState, SignInFormState } from "@/types/auth/authForm";
 import { useLoading } from "../loading/useLoading";
 import { useRequestToast } from "../toast/useRequestToast";
 import { validateField, validateForm } from "@/resources/validations/validateField";
 import { signInValidationSchema } from "@/resources/validations/auth/signInValidationSchema";
-import { LoadingStructure } from "@/types/loading/loading";
 import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
-import { Request_CheckUserAccountArgs } from "@/types/api/services/serviceAuth";
 import { useUser } from "@/app/providers/user/UserProvider";
 import { useDesktopNavigation } from "../navigation/nav-types/useDesktopNavigation";
 import { useUserRole } from "@/app/providers/auth/UserRoleProvider";
 import { useAuthService } from "../api/auth/useAuthService";
+import { LoadingStructure } from "@/shared/types/loading/loading";
+import { ShowPasswordState, SignInFormState } from "@/shared/types/auth/authForm";
+import { Request_CheckUserAccountArgs } from "@/shared/types/api/services/serviceAuth";
 
 export interface SignInFormLogic {
     signInForm: SignInFormState;
@@ -21,8 +21,8 @@ export interface SignInFormLogic {
     signInFormValidation: (form: SignInFormState) => boolean;
     signInFormInputFieldValidation: (field: keyof SignInFormState) => void;
     signInLoading: LoadingStructure;
-    showPasswords: ShowPasswordSignInState;
-    togglePasswordVisibility: (field: keyof ShowPasswordSignInState) => void;
+    showPasswords: ShowPasswordState;
+    togglePasswordVisibility: (field: keyof ShowPasswordState) => void;
 }
 
 export const useSignInForm = (): SignInFormLogic => {
@@ -41,11 +41,11 @@ export const useSignInForm = (): SignInFormLogic => {
 
     const [signInFormErrors, setSignInFormErrors] = useState<Partial<Record<keyof SignInFormState, string>>>({});
 
-    const [showPasswords, setShowPasswords] = useState<ShowPasswordSignInState>({
+    const [showPasswords, setShowPasswords] = useState<ShowPasswordState>({
         password: false,
     });
 
-    const togglePasswordVisibility = (field: keyof ShowPasswordSignInState) => {
+    const togglePasswordVisibility = (field: keyof ShowPasswordState) => {
         setShowPasswords((prev) => ({
             ...prev,
             [field]: !prev[field],

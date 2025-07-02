@@ -1,9 +1,17 @@
+import AuthLink from "@/shared/components/toggle/link/AuthLink";
 import styles from "./EmailSentSection.module.scss";
+import { useWebmailHandling } from "./hooks/useWebmail";
 import { EmailSentSectionProps } from "./types";
 import BaseButton from "@/shared/components/toggle/button/BaseButton";
 import images from "@/shared/utils/ui/images/images";
+import AuthPaths from "@/resources/paths/authPaths";
 
-const EmailSentSection = ({ onBackToLogin, emailSent }: EmailSentSectionProps) => {
+const EmailSentSection = ({ emailSent }: EmailSentSectionProps) => {
+
+    const {
+        openWebmail
+    } = useWebmailHandling();
+
     return (
         <>
             <div className={styles.illustrationContainer}>
@@ -25,7 +33,12 @@ const EmailSentSection = ({ onBackToLogin, emailSent }: EmailSentSectionProps) =
             </div>
 
             <div className={styles.buttonContainer}>
-                <BaseButton textLabel="Voltar ao Login" onClick={onBackToLogin} variant="outlined" />
+                <BaseButton textLabel="Acessar meu e-mail" onClick={() => openWebmail(emailSent)} variant="outlined" />
+                <AuthLink
+                    to={AuthPaths.SIGNIN}
+                    label={"Pular esta etapa"}
+                    variant={"default"}
+                />
             </div>
         </>
     );

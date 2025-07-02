@@ -1,5 +1,5 @@
 .container {
-  flex: 1;
+  min-height: 100vh;
 }
 
 .wrapper {
@@ -17,10 +17,10 @@
 }
 
 .loadingContainer {
-  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 80vh;
 }
 
 .card {
@@ -32,11 +32,7 @@
   gap: 25px;
   width: 34rem;
   min-height: 30rem;
-  background: linear-gradient(
-    0deg,
-    rgba(141, 42, 42, 0.4),
-    rgba(221, 32, 32, 0.4)
-  );
+  background-color: rgb(255, 255, 255);
   border-radius: 8px;
   padding: 5rem;
   box-sizing: border-box;
@@ -45,15 +41,19 @@
 }
 
 .titleContainer {
+  display: flex;
+  flex-direction: column;
   text-align: left;
+  gap: $spacing-sm
 }
 
 .title {
-  font-size: 26px;
+  font-size: 24px;
+  color: rgb(55, 55, 55);
 }
 
 .subTitle {
-  color: #dfd4d4;
+  color: #999191;
   font-size: 14px;
   text-align: justify;
 }

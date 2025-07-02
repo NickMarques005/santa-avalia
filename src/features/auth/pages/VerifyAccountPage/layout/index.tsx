@@ -1,5 +1,3 @@
-import { PuffLoader } from "react-spinners";
-
 import { useResendAccountVerification } from "@/shared/hooks/auth/useResendAccountVerification";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import { useVerifyAccount } from "@/shared/hooks/auth/useVerifyAccount";
@@ -8,6 +6,8 @@ import FormInputField from "@/shared/components/input/FormInputField";
 import BaseButton from "@/shared/components/toggle/button/BaseButton";
 
 import styles from "./VerifyAccountLayout.module.scss";
+import BaseLoaderBox from "@/shared/components/loader/BaseLoaderBox";
+import RequestErrorToast from "@/shared/components/toast/RequestErrorToast";
 
 const VerifyAccountLayout = () => {
   const { navigateToMainRoot } = useMainNavigation();
@@ -25,28 +25,27 @@ const VerifyAccountLayout = () => {
     validateResendForm,
   } = useResendAccountVerification();
 
-  const customBackground = verifyAccountLoading.loading
-    ? "custom-success-background"
-    : "custom-error-background";
-
   const isFormValid = validateResendForm();
 
   return (
-    <div className={`${styles.container} ${customBackground}`}>
+    <div className={`${styles.container}`}>
       <div className={styles.wrapper}>
         <div className={styles.logoWrapper}>
-          <BaseLogoApp isLink={false} showLabel={false} type="outline-white" />
+          <BaseLogoApp navigateTo={navigateToMainRoot} showLabel={false} />
+        </div>
+
+        <div style={{ marginBottom: "2rem" }}>
+          <RequestErrorToast
+            toastId="preview-toast"
+            message="Não foi possível validar o link de verificação."
+            visible={true}
+          />
         </div>
 
         {verifyAccountLoading.loading ? (
           <div className={styles.loadingContainer}>
-            <PuffLoader
-              color="#FFFFFF"
-              loading
-              size={68}
-              aria-label="ícone de carregamento"
-              data-testid="loader"
-            />
+            <BaseLoaderBox
+              size={200} />
           </div>
         ) : (
           <div className={styles.card}>

@@ -13,6 +13,9 @@ const BaseButton: React.FC<BaseButtonProps> = ({
   style,
   variant = "default"
 }) => {
+
+  const loadingColor = variant === "outlined" ? "#ff1530" : "#ffffff"
+
   return (
     <button
       onClick={onClick}
@@ -27,7 +30,7 @@ const BaseButton: React.FC<BaseButtonProps> = ({
         variant === "outlined" && styles.outlined
       )}
     >
-      {loading ? <BaseLoader size={18} loading={loading} /> : <span className={styles.baseLabel}>{textLabel}</span>}
+      {loading ? <BaseLoader size={18} color={loadingColor} loading={loading} /> : <span className={styles.baseLabel}>{textLabel}</span>}
     </button>
   );
 };

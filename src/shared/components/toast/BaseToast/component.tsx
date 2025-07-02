@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import React from "react";
 import { BaseToastProps } from "./types";
 import styles from "./BaseToast.module.scss";
@@ -10,7 +11,7 @@ const BaseToast: React.FC<BaseToastProps> = ({
   visible,
   onDismiss,
   children,
-  progressBarColor,
+  revealColor = "#e03b3b", // cor de fallback padrão
 }) => {
   const { progress } = useProgressBarToast();
 
@@ -26,14 +27,24 @@ const BaseToast: React.FC<BaseToastProps> = ({
       role="alert"
       aria-live="assertive"
     >
-      {children}
-      <div
-        className={styles.progressBar}
+      {/* Overlay animado */}
+      <motion.div
+        className={styles.revealOverlay}
+        initial={{ width: "0%" }}
+        animate={{ width: `${progress}%` }}
+        transition={{ ease: "linear", duration: 0.1 }}
         style={{
-          backgroundColor: progressBarColor ?? "black",
-          width: `${progress}%`,
+          background: `linear-gradient(to left, ${revealColor}, #ff5f6d)`,
         }}
       />
+
+      <div className={styles.contentLayer}>
+        {/* Clone do filho para passar o progresso, se necessário */}
+        {React.isValidElement(children) &&
+          React.cloneElement(children as React.ReactElement<{ progress: number }>, {
+            progress,
+          })}
+      </div>
     </div>
   );
 };

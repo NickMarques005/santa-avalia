@@ -1,14 +1,15 @@
 import styles from "./ResetPasswordLayout.module.scss";
-import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import ResetPasswordCard from "../components/ResetPasswordCard";
 import PasswordLogoApp from "@/shared/components/logo/PasswordLogoApp";
-import { useResponsive } from "@/shared/hooks/ui/useResponsive";
 import images from "@/shared/utils/ui/images/images";
+import { useResetPasswordLayoutHandling } from "../hooks/useResetPasswordLayoutHandling";
 
 const ResetPasswordLayout = () => {
-    const { hardNavigateToMainRoot } = useMainNavigation();
-    const { isBetween } = useResponsive();
-    const isMobile = isBetween("mobileSmall", "tabletSmall");
+    const { 
+        isMobile,
+        hardNavigateToMainRoot
+    } = useResetPasswordLayoutHandling();
+    
 
     return (
         <div className={styles.container}>
@@ -33,7 +34,7 @@ const ResetPasswordLayout = () => {
                         navigateTo={hardNavigateToMainRoot}
                     />
                 </div>
-                <ResetPasswordCard />
+                <ResetPasswordCard/>
             </div>
         </div>
     );

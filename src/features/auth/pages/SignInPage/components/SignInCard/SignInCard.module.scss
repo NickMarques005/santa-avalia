@@ -2,7 +2,7 @@
   display: flex;
   width: clamp(55rem, 48vw, 75rem);
   min-width: 55rem;
-  min-height: clamp(33rem, 52vh, 38rem);
+  height: 560px;
   gap: 2%;
   padding: 10px;
   box-sizing: border-box;
@@ -58,8 +58,7 @@
   flex: 1;
   
   @include is-tablet-large-down {
-    width: 50%;
-    min-width: 360px;
+    width: 380px;
     margin: 0 auto;
   }
 
@@ -74,6 +73,7 @@
   flex-direction: row;
   justify-content: space-between;
   width: 100%;
+  gap: 10px;
 
   @include is-tablet-large-down {
     flex-direction: column;
@@ -81,6 +81,7 @@
     align-items: center;
     position: relative;
     padding: 2rem 1rem;
+    gap: 0px;
     flex: 1;
   }
 }

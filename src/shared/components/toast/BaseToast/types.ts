@@ -6,6 +6,7 @@ export interface BaseToastProps {
     onDismiss?: () => void;
     children: ReactNode;
     progressBarColor?: string;
+    revealColor?: string;
 }
 
 export interface SharedToastProps {

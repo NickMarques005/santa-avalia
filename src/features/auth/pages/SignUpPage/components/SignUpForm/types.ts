@@ -1,5 +1,5 @@
 import { UserRole } from "@shared/types/auth/userRole";
-import { ShowPasswordSignUpState, SignUpFormState } from "@shared/types/auth/authForm";
+import { ShowPasswordState, SignUpFormState } from "@shared/types/auth/authForm";
 import { UseGoogleProviderLogic } from "@/shared/hooks/auth/useGoogleProvider";
 import { UseMicrosoftProviderLogic } from "@/shared/hooks/auth/useMicrosoftProvider";
 import { UseUnisantaProviderLogic } from "@/shared/hooks/auth/useUnisantaProvider";
@@ -10,8 +10,8 @@ export interface SignUpFormProps {
   onFormSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   userRole: UserRole;
   loading: boolean;
-  showPasswords: ShowPasswordSignUpState;
-  togglePasswordVisibility: (field: keyof ShowPasswordSignUpState) => void;
+  showPasswords: ShowPasswordState;
+  togglePasswordVisibility: (field: keyof ShowPasswordState) => void;
   signUpFormValidation: (signUpForm: SignUpFormState) => boolean;
   signUpFormErrors: Partial<Record<keyof SignUpFormState, string>>;
   signUpFormInputFieldValidation: (field: keyof SignUpFormState) => void;

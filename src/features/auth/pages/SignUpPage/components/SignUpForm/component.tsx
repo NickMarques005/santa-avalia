@@ -5,7 +5,7 @@ import ExplanationBlock from "@/shared/components/explanation/ExplanationBlock";
 import FormInputField from "@/shared/components/input/FormInputField";
 import AuthButton from "@/shared/components/toggle/button/AuthButton";
 import { signUpFormInputs } from "@/shared/constants/inputs/auth/SignUpForm.inputs";
-import { ShowPasswordSignUpState } from "@shared/types/auth/authForm";
+import { ShowPasswordState } from "@shared/types/auth/authForm";
 import { SingleSignOnContainer } from "@/features/auth/components/SingleSignOnContainer";
 import { AuthPromptRedirect } from "@/features/auth/components/AuthPromptRedirect";
 
@@ -69,7 +69,7 @@ const SignUpForm = (props: SignUpFormProps) => {
               onIconRightPress={
                 field.iconRight &&
                 (field.key === "password" || field.key === "confirmPassword")
-                  ? () => props.togglePasswordVisibility(field.key as keyof ShowPasswordSignUpState)
+                  ? () => props.togglePasswordVisibility(field.key as keyof ShowPasswordState)
                   : undefined
               }
               errorMessage={props.signUpFormErrors[field.key]}

@@ -14,7 +14,7 @@ interface BreakpointInfo {
     isLaptopOrLarger: boolean;
     isDesktopOrLarger: boolean;
     isBetween: (from: AppBreakpoint, to: AppBreakpoint) => boolean;
-};
+}
 
 const parsePx = (value: string) => parseInt(value.replace("px", ""), 10);
 
@@ -23,17 +23,18 @@ const sortedBreakpoints = Object.entries(breakpoints)
     .sort((a, b) => a[1] - b[1]);
 
 const getBreakpoint = (width: number): AppBreakpoint => {
-    let current: AppBreakpoint = sortedBreakpoints[0][0];
+    for (let i = 0; i < sortedBreakpoints.length; i++) {
+        const [key, minWidth] = sortedBreakpoints[i];
+        const next = sortedBreakpoints[i + 1];
 
-    for (const [key, value] of sortedBreakpoints) {
-        if (width >= value) {
-            current = key;
-        } else {
-            break;
+        const nextMin = next ? next[1] + 1 : Infinity;
+
+        if (width >= minWidth && width < nextMin) {
+            return key;
         }
     }
 
-    return current;
+    return sortedBreakpoints[0][0];
 };
 
 export const useResponsive = (): BreakpointInfo => {
@@ -48,27 +49,10 @@ export const useResponsive = (): BreakpointInfo => {
     const current = getBreakpoint(width);
 
     const group = {
-        isMobile: [
-            "mobileSmall",
-            "mobile",
-            "mobileLarge",
-        ].includes(current),
-
-        isTablet: [
-            "tabletSmall",
-            "tablet",
-            "tabletLarge",
-        ].includes(current),
-
-        isLaptop: [
-            "laptop",
-            "laptopLarge",
-        ].includes(current),
-
-        isDesktop: [
-            "desktop",
-            "desktopLarge",
-        ].includes(current),
+        isMobile: ["mobileSmall", "mobile", "mobileLarge"].includes(current),
+        isTablet: ["tabletSmall", "tablet", "tabletLarge"].includes(current),
+        isLaptop: ["laptop", "laptopLarge"].includes(current),
+        isDesktop: ["desktop", "desktopLarge"].includes(current),
     };
 
     return {

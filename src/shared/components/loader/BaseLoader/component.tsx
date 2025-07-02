@@ -6,7 +6,8 @@ const BaseLoader = ({
   size = 15,
   loading = true,
   className = "",
-  style = {}
+  style = {},
+  color = "#ffffff"
 }: BaseLoaderProps) => {
   if (!loading) return null;
 
@@ -14,7 +15,7 @@ const BaseLoader = ({
     <div className={`${styles.loaderContainer} ${className}`} style={style}>
       <CircularProgress
         size={size}
-        color="inherit"
+        sx={{ color }}
         aria-label="Ícone de carregamento"
         data-testid="base-loader"
       />

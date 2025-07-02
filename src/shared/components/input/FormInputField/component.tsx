@@ -21,10 +21,20 @@ const FormInputField = ({
   onIconLeftPress,
   onIconRightPress,
   onBlur,
+  showTitle = false,
+  titleColor = "default",
+  title,
 }: FormInputFieldProps) => {
 
   return (
     <div className={styles.container}>
+
+      {showTitle && title && (
+        <label htmlFor={id} className={clsx(styles.title, styles[titleColor])}>
+          {title}
+        </label>
+      )}
+
       <BaseInputField
         id={id}
         type={type}

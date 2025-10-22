@@ -1,0 +1,48 @@
+
+// Trunca texto com ellipsis
+@mixin truncateText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Trunca texto com múltiplas linhas
+@mixin lineClamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Imagem com object-fit cover
+@mixin imageCover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Imagem com object-fit contain
+@mixin imageContain {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+// Hover scale effect
+@mixin hoverScale($scale: 1.03) {
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale($scale);
+  }
+}
+
+// Estilo de círculo
+@mixin circleStyle {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}

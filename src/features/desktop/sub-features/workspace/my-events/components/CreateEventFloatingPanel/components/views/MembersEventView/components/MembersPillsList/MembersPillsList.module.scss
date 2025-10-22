@@ -1,0 +1,15 @@
+.listWrapper {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 12px;
+  border-radius: 12px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid transparent;
+}
+
+.empty {
+  color: #6b7280;
+  padding: 12px;
+}

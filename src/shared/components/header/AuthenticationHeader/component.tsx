@@ -1,13 +1,13 @@
 import React from "react";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
-import { BaseIconProps } from "../../../types/components/icon";
+import { BaseIconProps } from "../../../types/components/icon.types";
 import BaseLogoApp from "@/shared/components/logo/BaseLogoApp";
 import GenericButton from "@/shared/components/toggle/button/GenericButton";
 
 import styles from "./AuthenticationHeader.module.scss";
 import { AuthenticationHeaderProps } from "./types";
-import { useUserRole } from "@/app/providers/auth/UserRoleProvider";
 import clsx from "clsx";
+import { useUserRole } from "@/app/contexts/global/auth/UserRoleContext";
 
 const AuthenticationHeader: React.FC<AuthenticationHeaderProps> = ({
   clearRole,
@@ -22,7 +22,9 @@ const AuthenticationHeader: React.FC<AuthenticationHeaderProps> = ({
   const isAdmin = userRole === "administrador";
   const mobileRoleClass = isAdmin ? "admin" : "default";
 
-   const changeRoleSubVariant = () => {
+  const hasClearRole = !!clearRole;
+
+  const changeRoleSubVariant = () => {
     switch (clearRoleVariant) {
       case "default":
         return isAdmin ? "blue" : "red";
@@ -52,37 +54,41 @@ const AuthenticationHeader: React.FC<AuthenticationHeaderProps> = ({
 
   return (
     <div className={styles.headerContainer}>
-      <div className={styles.mainContent}>
-        <BaseLogoApp
-          variant={variant}
-          navigateTo={() => navigateToMainRoot()}
-          showLabel={showLabel}
-        />
-      </div>
-      <div className={styles.subHeaderContent}>
-        {isMobile ? (
-          <button
-            onClick={clearRole}
-            className={clsx(
-              styles.clearRoleLinkMobile,
-              styles[mobileRoleClass]
-            )}
-          >
-            Trocar cargo
-          </button>
-        ) : (
-          clearRole && (
-            <GenericButton
+      <div className={clsx(
+        styles.wrapper,
+        !hasClearRole && styles.onlyMainContent
+      )}>
+        <div className={styles.mainContent}>
+          <BaseLogoApp
+            variant={variant}
+            navigateTo={() => navigateToMainRoot()}
+            showLabel={showLabel}
+          />
+        </div>
+        <div className={styles.subHeaderContent}>
+          {isMobile ? (
+            <button
               onClick={clearRole}
-              textLabel="Trocar cargo"
-              iconRight={changeRoleIcon}
-              variant="auth-role"
-              subVariant={changeRoleSubVariant()}
-            />
-          )
-        )}
+              className={clsx(
+                styles.clearRoleLinkMobile,
+                styles[mobileRoleClass]
+              )}
+            >
+              Trocar cargo
+            </button>
+          ) : (
+            clearRole && (
+              <GenericButton
+                onClick={clearRole}
+                textLabel="Trocar cargo"
+                iconRight={changeRoleIcon}
+                variant="auth-role"
+                subVariant={changeRoleSubVariant()}
+              />
+            )
+          )}
+        </div>
       </div>
-
     </div>
   );
 };

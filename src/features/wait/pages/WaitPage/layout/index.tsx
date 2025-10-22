@@ -1,25 +1,16 @@
-import BaseLogoApp from "@/shared/components/logo/BaseLogoApp";
-import { MoonLoader } from "react-spinners";
 import styles from "./WaitLayout.module.scss";
+import BaseLoaderBox from "@/shared/components/loader/BaseLoaderBox";
 
 const WaitLayout = () => {
   return (
     <div className={styles.waitContainer}>
       <div className={styles.waitIconWrapper}>
         <div className={styles.loadingIcon}>
-          <BaseLogoApp
-            variant={"custom-presentation"}
-            type={"outline-white"}
-            showLabel={false}
-            isLink={false}
+          <BaseLoaderBox
+            showMessage={false}
+            size={280}
           />
         </div>
-        <div className={styles.waitLoaderIcon}>
-          <MoonLoader color="#FFFFFF" size={35} />
-        </div>
-      </div>
-      <div className={styles.waitTextContainer}>
-        <span>Aguarde um momento...</span>
       </div>
     </div>
   );

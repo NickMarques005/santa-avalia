@@ -1,0 +1,11 @@
+.tabsContainer {
+  margin: 0 0 16px 0;
+  width: 100%;
+}
+
+.topRow {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+  width: 100%;
+}

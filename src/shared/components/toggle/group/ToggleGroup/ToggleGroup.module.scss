@@ -1,26 +1,82 @@
+
 .container {
-  display: flex;
+  display: inline-flex;
   gap: 0.5rem;
+  align-items: center;
 }
 
 .toggleButton {
-  display: flex;
+  box-sizing: border-box;
+
+  height: var(--btn-control-height);
+  min-height: var(--btn-control-height);
+  display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0.6rem;
-  border: 1px solid #f8f8f8;
-  background-color: #f5f5f5;
-  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.04);
+  background-color: var(--toggle-bg, #f5f5f5);
+  border-radius: var(--btn-radius, 10px);
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 160ms ease, transform 140ms ease, box-shadow 160ms ease;
+  color: var(--toggle-color, #111);
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1;
+  white-space: nowrap;
+}
 
-  &:hover {
-    background-color: #d9cfcf;
-  }
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--btn-control-height) * 0.55);
+  height: calc(var(--btn-control-height) * 0.55);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.toggleButton:not(.toggleButtonActive):hover {
+  background-color: color-mix(in srgb, var(--toggle-bg, #f5f5f5) 80%, black 5%);
 }
 
 .toggleButtonActive {
-  background-color: #e2dada;
-  color: white;
-  border-color: #e8e8e8;
+  background: linear-gradient(90deg, rgba(209,42,48,0.12), rgba(209,42,48,0.06));
+  border-color: rgba(209,42,48,0.16);
+  color: var(--active-color, #d12a30);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.toggleButton:focus-visible {
+  outline: none;
+  box-shadow: var(--control-focus-ring, 0 0 0 4px rgba(205,34,34,0.06));
+  transform: translateZ(0);
+}
+
+.squareToggle {
+  padding: 0;
+  width: var(--btn-control-height);
+  aspect-ratio: 1 / 1;
+  height: auto;
+  display: inline-grid;
+  place-items: center;
+  border-radius: calc(var(--btn-control-radius, 10px) * 0.95);
+  gap: 0;
+}
+
+.circleToggle {
+  padding: 0;
+  width: var(--btn-control-height);
+  aspect-ratio: 1 / 1;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.compact {
+  padding: 0 0.45rem;
+  font-size: 0.85rem;
 }

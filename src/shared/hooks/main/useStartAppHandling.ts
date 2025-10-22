@@ -1,25 +1,29 @@
-import { useUser } from "@/app/providers/user/UserProvider";
-import { useAppNavigation } from "../navigation/nav-types/useAppNavigation"
-import { useAuthNavigation } from "../navigation/nav-types/useAuthNavigation";
-
+import { useUser } from "@/app/contexts/global/user/UserContext";
+import { useAppNavigation } from "../navigation/nav-types/useAppNavigation";
+import { useAuthAppNavigation } from "../navigation/nav-types/useAuthAppNavigation";
 
 export const useStartAppHandling = () => {
-    const { user, verifySessionUser } = useUser();
-    const { hardNavigateToDesktop } = useAppNavigation();
-    const { hardNavigateToSignUp } = useAuthNavigation();
+  const { user, verifySessionUser } = useUser();
+  const { hardNavigateToDesktop } = useAppNavigation();
+  const { hardNavigateToSignUp } = useAuthAppNavigation();
 
-    const handleStartApp = () => {
-        console.log(user);
-        if(!user)
-        {   // Se o usuário não estiver logado será redirecionado para cadastro
-            hardNavigateToSignUp();
-            return;
-        }
+  const handleStartApp = async () => {
+    try {
+      console.log(user);
+      if (!user) {
+        // Se o usuário não estiver logado será redirecionado para cadastro
+        hardNavigateToSignUp();
+        return;
+      }
 
-        hardNavigateToDesktop(verifySessionUser());    // Navegar para área de Desktop do usuário
+      await verifySessionUser();
+      hardNavigateToDesktop(); // Navegar para área de Desktop do usuário
+    } catch (err) {
+      console.error("Erro ao logar (inicializar app): ", err);
     }
+  };
 
-    return {
-        handleStartApp
-    }
-}
+  return {
+    handleStartApp,
+  };
+};

@@ -1,4 +1,4 @@
-import { BaseIconProps } from "@shared/types/components/icon";
+import { BaseIconProps } from "@/shared/types/components/icon.types";
 
 export type GenericButtonVariant = "default" | "main" | "auth-role";
 
@@ -18,4 +18,9 @@ export interface GenericButtonProps {
   variant?: GenericButtonVariant;
   subVariant?: GenericButtonSubVariant;
   className?: string;
+  loading?: boolean;
+  showLoader?: boolean;
+  loadingText?: string;
+  disabled?: boolean;
+  width?: string | number;
 }

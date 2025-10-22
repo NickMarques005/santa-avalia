@@ -1,0 +1,186 @@
+import React, { useMemo, useRef } from "react";
+import { Outlet } from "react-router-dom";
+import clsx from "clsx";
+import styles from "./AppLayout.module.scss";
+import AppSidebar from "@/shared/components/sidebar/AppSidebar";
+import MobileAppSidebar from "@/shared/components/sidebar/MobileAppSidebar";
+import { useUser } from "@/app/contexts/global/user/UserContext";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { useAppSidebarOptionHandler } from "@/shared/hooks/options/useAppSidebarOptionHandler";
+import ChatSidePanel from "@/features/chat/components/ChatSidePanel";
+import AccountMenuPopover from "@/shared/components/popover/AccountMenuPopover";
+import useAppToggleBehavior from "../hooks/useAppToggleBehavior";
+import { appSidebarOptions, appSidebarToolsOptions } from "@/shared/constants/options/sidebar/AppSidebar.options";
+import { AppSidebarProvider, useAppSidebar } from "@/features/app/contexts/AppSidebarContext";
+import UserNotificationsPopover from "@/features/notifications/components/UserNotificationsPopover";
+import PublicMenuPopover from "@/shared/components/popover/PublicMenuPopover/component";
+import MobileAppHeader from "@/shared/components/header/MobileAppHeader";
+import useScrollbarWidth from "@/shared/hooks/ui/useScrollbarWidth";
+import { AccountInfo, HeaderBadgesMeta } from "@/shared/types/components/header.types";
+import { TogglesMap } from "@/shared/types/components/toggle.types";
+
+const AppLayout: React.FC = () => {
+  const { user } = useUser();
+  const { isTabletDown, isLaptopDown } = useResponsive();
+  const { appLocation } = useAppSidebar();
+  const layoutRef = useRef<HTMLDivElement | null>(null);
+
+  useScrollbarWidth({
+    containerRef: layoutRef,
+    cssVarName: "--app-scrollbar-width",
+    throttleMs: 60,
+  });
+
+  const { toggles, handleToggleOption } = useAppToggleBehavior();
+
+  const { handleOptionClick } = useAppSidebarOptionHandler({
+    handleChat: () => handleToggleOption("chat"),
+    handleNotifications: () => handleToggleOption("notifications"),
+    handleAccount: () => handleToggleOption("account"),
+    handlePublicMenu: () => handleToggleOption("public"),
+  });
+
+  // Extrair toggles individuais
+  const isChatOpen = toggles["chat"]?.isOpen ?? false;
+  const accountToggle = toggles["account"];
+  const notificationsToggle = toggles["notifications"];
+  const publicToggle = toggles["public"];
+  const menuToggle = toggles["menu"];
+
+  // Contadores (em produção, viriam do estado global)
+  const notificationsCount = 12;
+  const unreadChatCount = 2;
+
+  // Memoizar togglesState para o header
+  const togglesState = useMemo<TogglesMap>(
+    () => ({
+      menu: toggles["menu"],
+      chat: toggles["chat"],
+      notifications: toggles["notifications"],
+      account: toggles["account"],
+      public: toggles["public"],
+    }),
+    [
+      toggles.menu,
+      toggles.chat,
+      toggles.notifications,
+      toggles.account,
+      toggles.public,
+    ]
+  );
+
+  // Memoizar accountData
+  const accountData = useMemo<AccountInfo>(
+    () => ({
+      userName: user?.name ?? null,
+      accountImageUri: user?.avatar ?? null,
+    }),
+    [user?.name, user?.avatar]
+  );
+
+  // Memoizar headerBadges
+  const headerBadges = useMemo<HeaderBadgesMeta>(
+    () => ({
+      notifications: notificationsCount,
+      chat: unreadChatCount,
+    }),
+    [notificationsCount, unreadChatCount]
+  );
+
+  return (
+    <AppSidebarProvider>
+      <div className={styles.layoutContainer}>
+
+        <>
+          {/* Desktop Sidebar */}
+          {!isTabletDown && (
+            <AppSidebar
+              menuItems={appSidebarOptions}
+              userRole={user?.role}
+              handleOptionClick={handleOptionClick}
+              appLocation={appLocation}
+              user={user}
+              toggles={toggles}
+              toolsItems={appSidebarToolsOptions}
+            />
+          )}
+
+          {/* Mobile Sidebar */}
+          {isTabletDown && menuToggle && (
+            <MobileAppSidebar
+              isOpen={menuToggle.isOpen ?? false}
+              onClose={menuToggle.close}
+              menuItems={appSidebarOptions}
+              userRole={user?.role}
+              appLocation={appLocation}
+              width={260}
+              closeOnEsc={true}
+            />
+          )}
+        </>
+
+        {/* Main Content */}
+        <main
+          data-scroll="app-main"
+          ref={layoutRef}
+          className={clsx(styles.appContent, isTabletDown && styles.withHeader)}
+        >
+          {isTabletDown && (
+            <MobileAppHeader
+              onMenuToggle={() => handleToggleOption("menu")}
+              menuTriggerRef={toggles["menu"]?.triggerRef}
+              togglesState={togglesState}
+              accountData={accountData}
+              headerBadges={headerBadges}
+            />
+          )}
+          <Outlet />
+        </main>
+        <>
+          {/* Chat Side Panel */}
+          {!isLaptopDown && (
+            <ChatSidePanel isOpen={isChatOpen} onClose={toggles["chat"]?.close} />
+          )}
+
+          {/* Public Menu Popover */}
+          {publicToggle && (
+            <PublicMenuPopover
+              isOpen={publicToggle.isOpen ?? false}
+              onClose={publicToggle.close}
+              triggerRef={publicToggle.triggerRef}
+              userRole={user?.role}
+              placement={isTabletDown ? "bottom-end" : "right-start"}
+            />
+          )}
+
+          {/* Account Menu Popover */}
+          {user && accountToggle && (
+            <AccountMenuPopover
+              isOpen={accountToggle.isOpen}
+              onClose={accountToggle.close}
+              triggerRef={accountToggle.triggerRef}
+              name={user.name}
+              email={user.email}
+              avatarUri={user.avatar}
+              userRole={user.role}
+              placement={isTabletDown ? "bottom-end" : "right-start"}
+            />
+          )}
+
+          {/* Notifications Popover */}
+          {notificationsToggle && (
+            <UserNotificationsPopover
+              isOpen={notificationsToggle.isOpen ?? false}
+              onClose={notificationsToggle.close}
+              triggerRef={notificationsToggle.triggerRef}
+              placement={isTabletDown ? "bottom-end" : "right-start"}
+              style={{ height: "100vh" }}
+            />
+          )}
+        </>
+      </div>
+    </AppSidebarProvider>
+  );
+};
+
+export default AppLayout;

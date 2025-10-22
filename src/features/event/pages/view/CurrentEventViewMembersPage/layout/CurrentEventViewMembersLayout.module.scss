@@ -1,0 +1,38 @@
+.wrapper {
+  width: 100%;
+}
+
+.group {
+  width: 100%;
+}
+
+.headerSmall {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.totalText {
+  color: #6b7280;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+@include is-mobile-down {
+  .headerSmall {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .totalText {
+    font-size: 0.95rem;
+  }
+}

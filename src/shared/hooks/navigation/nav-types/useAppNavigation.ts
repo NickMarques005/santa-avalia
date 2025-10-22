@@ -1,29 +1,32 @@
-import AppPaths from "@/resources/paths/appPaths";
-import { useNavigationHelpers } from "../helper/useNavigationHelpers";
+import AppPaths, { CompleteAppPaths } from "@/shared/constants/paths/app/appPaths";
+import { useNavigationHelper } from "../helper/useNavigationHelper";
 
+/**
+ * Hook de navegação para rotas da aplicação autenticada (App).
+ */
 export const useAppNavigation = () => {
-    const { navigateWithProgress } = useNavigationHelpers();
+  const { navigateTo, hardNavigateTo } = useNavigationHelper();
 
-    return {
-        navigateToAppRoot: (params: { options?: any; task?: Promise<any>; onSuccess?: () => void } = {}) =>
-            navigateWithProgress({ path: AppPaths.ROOT, ...params }),
+  return {
+    navigateToAppRoot: () => navigateTo(AppPaths.ROOT),
+    hardNavigateToAppRoot: () => hardNavigateTo(CompleteAppPaths.ROOT),
 
-        hardNavigateToAppRoot: (params: { task?: Promise<any>; onSuccess?: () => void } = {}) =>
-            navigateWithProgress({ path: AppPaths.ROOT, options: { reload: true }, ...params }),
+    navigateToDesktop: () => navigateTo(AppPaths.DESKTOP),
+    hardNavigateToDesktop: () => hardNavigateTo(CompleteAppPaths.DESKTOP),
 
-        navigateToDesktop: (params: { options?: any; task?: Promise<any>; onSuccess?: () => void } = {}) =>
-            navigateWithProgress({ path: AppPaths.DESKTOP, ...params }),
+    navigateToHome: () => navigateTo(AppPaths.HOME),
+    hardNavigateToHome: () => hardNavigateTo(CompleteAppPaths.HOME),
 
-        hardNavigateToDesktop: (params: { task?: Promise<any>; onSuccess?: () => void } = {}) =>
-            navigateWithProgress({ path: AppPaths.DESKTOP, options: { reload: true }, ...params }),
+    navigateToEvents: () => navigateTo(AppPaths.EVENTS),
+    hardNavigateToEvents: () => hardNavigateTo(AppPaths.EVENTS),
 
-        navigateToFormBuilder: (params: { options?: any; task?: Promise<any>; onSuccess?: () => void } = {}) =>
-            navigateWithProgress({ path: AppPaths.FORM_BUILDER, ...params }),
+    navigateToFormBuilder: () => navigateTo(AppPaths.FORM_BUILDER),
+    hardNavigateToFormBuiler: () => hardNavigateTo(CompleteAppPaths.FORM_BUILDER),
 
-        navigateToEvaluations: (params: { options?: any; task?: Promise<any>; onSuccess?: () => void } = {}) =>
-            navigateWithProgress({ path: AppPaths.EVALUATIONS, ...params }),
+    navigateToEvaluations: () => navigateTo(AppPaths.EVALUATIONS),
+    hardNavigateToEvaluations: () => hardNavigateTo(CompleteAppPaths.EVALUATIONS),
 
-        navigateToSettings: (params: { options?: any; task?: Promise<any>; onSuccess?: () => void } = {}) =>
-            navigateWithProgress({ path: AppPaths.SETTINGS, ...params }),
-    };
+    navigateToSettings: () => navigateTo(AppPaths.SETTINGS),
+    hardNavigateToSettings: () => hardNavigateTo(CompleteAppPaths.SETTINGS),
+  };
 };

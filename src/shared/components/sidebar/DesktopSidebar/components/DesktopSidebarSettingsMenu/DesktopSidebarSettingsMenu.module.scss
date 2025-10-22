@@ -5,8 +5,6 @@
   transition: all 0.3s ease;
   display: flex;
   box-sizing: border-box;
-  padding-left: 5px;
-  padding-right: 10px;
 
   &.userItemContainer {
     height: auto;
@@ -54,4 +52,89 @@
     border-radius: 50%;
     display: block;
   }
+}
+
+.menuItem {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.menuItemCollapsed {
+  padding-inline: 0;
+  padding-block: 5px 10px;
+}
+
+.menuItemExpanded {
+  padding-inline: 5px 10px;
+  padding-block: 5px 10px;
+}
+
+.accountInfo {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+  margin-left: 5px;
+}
+
+.accountText {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+}
+
+.accountName {
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.accountEmail {
+  font-size: 12px;
+  color: #ccc;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.itemContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.itemContentExpanded {
+  padding-left: 5px;
+  padding-right: 10px;
+}
+
+.itemButton,
+.itemLink {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding-left: 0;
+  padding-right: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.tooltipContainer {
+  position: absolute;
+  inset: 0;           /* cobre o mesmo espaço do item */
+  z-index: 1;         /* fica sobre o item, porém sem interceptar eventos */
+  pointer-events: none; /* ESSENCIAL: permite que clicks passem para baixo */
+  /* não precisa background - é invisível */
 }

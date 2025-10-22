@@ -1,0 +1,197 @@
+$color-muted: #8a8a8a;
+$fallback-bg-icon: rgba(238, 240, 242, 0.5);
+$radius: 999px;
+$max-width: 380px;
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: 1.25rem;
+  margin-block: 2rem;
+  color: $color-muted;
+  width: 100%;
+  box-sizing: border-box;
+  flex: 1;
+}
+
+.emptyState__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ICON WRAP (existente, mantive) */
+.emptyState__iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $fallback-bg-icon;
+  border-radius: $radius;
+  flex-shrink: 0;
+}
+
+.emptyState__iconWrap--noBg {
+  background: transparent;
+}
+
+/* ILLUSTRATION WRAP (novo) */
+/* funciona igual ao iconWrap, mas pensado para conter <img> */
+.emptyState__illustrationWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: $fallback-bg-icon;
+  border-radius: $radius;
+  padding: 12px; /* espaço entre background circular e imagem */
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* quando não desejar circular background (default quando há ilustração),
+   permitimos remover o bg com --noBg */
+.emptyState__illustrationWrap--noBg {
+  background: transparent;
+  padding: 10px !important; /* sem padding quando não houver bg */
+}
+
+/* a própria imagem dentro do wrap */
+.emptyState__illustration {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+}
+
+/* content */
+.emptyState__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+}
+
+/* título e descrição */
+.emptyState__title {
+  margin: 0;
+  color: inherit;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.emptyState__description {
+  margin: 0;
+  color: $color-muted;
+  line-height: 1.4;
+  max-width: $max-width;
+}
+
+/* CTA wrapper */
+.emptyState__cta {
+  margin-top: 8px;
+}
+
+/* sizes: adaptamos as dimensões do wrapper e da ilustração */
+.emptyState--small {
+  .emptyState__iconWrap {
+    width: 56px;
+    height: 56px;
+    font-size: 20px;
+  }
+
+  .emptyState__illustrationWrap {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    padding: 30px;
+  }
+
+  .emptyState__illustration {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .emptyState__title {
+    font-size: 1.1rem;
+  }
+
+  .emptyState__description {
+    font-size: 0.925rem;
+  }
+}
+
+.emptyState--medium {
+  .emptyState__iconWrap {
+    width: 96px;
+    height: 96px;
+    font-size: 32px;
+  }
+
+  .emptyState__illustrationWrap {
+    width: 220px;
+    height: 220px;
+    padding: 30px;
+  }
+
+  .emptyState__illustration {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .emptyState__title {
+    font-size: 1.2rem;
+  }
+
+  .emptyState__description {
+    font-size: 0.975rem;
+  }
+}
+
+.emptyState--large {
+  .emptyState__iconWrap {
+    width: 160px;
+    height: 160px;
+    font-size: 48px;
+  }
+
+  .emptyState__illustrationWrap {
+    width: 360px;
+    height: 360px;
+    padding: 30px;
+  }
+
+  .emptyState__illustration {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .emptyState__title {
+    font-size: 1.35rem;
+  }
+
+  .emptyState__description {
+    font-size: 1rem;
+  }
+}
+
+@include is-tablet-small-down {
+  .emptyState--large .emptyState__illustration {
+    width: 220px;
+  }
+
+  .emptyState--medium .emptyState__illustration {
+    width: 160px;
+  }
+
+  .emptyState__description {
+    padding: 0 0.75rem;
+  }
+}

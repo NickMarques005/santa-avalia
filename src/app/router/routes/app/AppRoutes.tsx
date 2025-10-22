@@ -1,26 +1,42 @@
-import AppPaths from "@/resources/paths/appPaths";
-import { Navigate, Outlet, RouteObject } from "react-router-dom";
-import SettingsRoutes from "./settings/SettingsRoutes";
-import EvaluationRoutes from "./evaluations/EvaluationsRoutes";
-import FormBuilderRoutes from "./form-builder/FormBuilderRoutes";
+import { Navigate, RouteObject } from "react-router-dom";
+import { CompleteAppPaths, default as AppPaths } from "@/shared/constants/paths/app/appPaths";
 import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
-import useDesktopRoutes from "./desktop/DesktopRoutes";
+import DesktopRoutes from "./desktop/DesktopRoutes";
+import AdminRoutes from "./admin/AdminRoutes";
+import EventRoutes from "./event/EventRoutes";
+import FormBuilderRoutes from "./form-builder/FormBuilderRoutes";
+import EvaluationRoutes from "./evaluations/EvaluationsRoutes";
+import SettingsRoutes from "./settings/SettingsRoutes";
+import AppAuthorizationShell from "@/features/app/components/AppAuthorizationShell";
+import AppPageStructure from "@/features/app/components/AppStructure";
+import { HomeRoutes } from "./home/HomeRoutes";
 
-export const useAppRoutes = (): RouteObject[] => {
-    const desktopRoutes = useDesktopRoutes();
+const AppRoutes: RouteObject[] = [
+  {
+    path: AppPaths.ROOT,
+    element: <AppAuthorizationShell />,
+    errorElement: <NotFoundErrorPage />,
+    children: [
+      // Desktop
+      ...DesktopRoutes,
+      // Admin
+      ...AdminRoutes,
 
-    return [
-        {
-            path: AppPaths.ROOT,
-            element: <Outlet />,
-            errorElement: <NotFoundErrorPage />,
-            children: [
-                { index: true, element: <Navigate to={AppPaths.DESKTOP} replace /> },
-                ...desktopRoutes,
-                ...FormBuilderRoutes,
-                ...EvaluationRoutes,
-                ...SettingsRoutes,
-            ],
-        },
-    ];
-};
+      {
+        path: "",
+        element: <AppPageStructure/>,
+        children: [
+          // redirecionamento inicial do /app para /app/home
+          { index: true, element: <Navigate to={CompleteAppPaths.HOME} replace /> },
+          ...HomeRoutes,
+          ...EventRoutes,
+          ...FormBuilderRoutes,
+          ...EvaluationRoutes,
+          ...SettingsRoutes,
+        ],
+      },
+    ],
+  },
+];
+
+export default AppRoutes;

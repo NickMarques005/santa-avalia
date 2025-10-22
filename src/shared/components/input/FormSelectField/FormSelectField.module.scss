@@ -1,0 +1,27 @@
+@use "sass:map";
+
+@use "../../../styles/components/form/form-field-base" as field;
+
+.selectWrapper {
+  @extend %inputWrapper;
+}
+
+.select {
+  width: 100%;
+  font-size: 0.875rem;
+  font-family: inherit;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: #333;
+  appearance: none;
+  padding: 0.2rem 0;
+  cursor: pointer;
+  z-index: 2;
+  position: relative;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

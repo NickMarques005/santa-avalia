@@ -1,0 +1,32 @@
+.menuContainer {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  overflow-y: hidden;
+}
+
+.optionButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-size: $font-size-sm;
+  padding: 0.75rem;
+  border-bottom: 1px solid #ddd;
+  transition: background-color 180ms ease, transform 120ms ease, box-shadow 180ms ease;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+
+  &:hover {
+    color: #333;
+    background-color: rgba(219, 219, 219, 0.4); /* sombra suave do brand */
+    box-shadow: 0 6px 16px rgba(16, 24, 40, 0.04);
+  }
+
+  &:active {
+    box-shadow: 0 4px 10px rgba(16, 24, 40, 0.03);
+  }
+}

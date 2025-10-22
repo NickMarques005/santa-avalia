@@ -1,0 +1,88 @@
+.listWrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+.pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 12px;
+    min-width: 220px;
+    max-width: 300px;
+    box-shadow: 0 6px 18px rgba(13, 23, 34, 0.04);
+}
+
+.pillSelected {
+    border-color: rgba(190, 18, 60, 0.12);
+    box-shadow: 0 10px 30px rgba(190, 18, 60, 0.06);
+}
+
+.left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #be123c;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.textWrapper {
+    min-width: 0;
+}
+
+.desc {
+    font-size: 0.82rem;
+    color: #6b7280;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.removeBtn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 6px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.moreInfo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px dashed #e5e7eb;
+    color: #374151;
+    font-weight: 600;
+}

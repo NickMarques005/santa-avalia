@@ -1,15 +1,92 @@
-import { useState } from "react";
-import { FilterOption } from "@/types/components/filter";
+import { useCallback, useEffect, useState } from "react";
 
-export const useFilter = (initialValue: FilterOption["value"] = "all") => {
-    const [selected, setSelected] = useState<FilterOption["value"]>(initialValue);
+export function useFilter<T extends string = string>({
+  initialValue,
+  allowedValues,
+  storageKey,
+  allowUndefined = true,
+}: {
+  initialValue?: T | string | null;
+  allowedValues?: readonly T[] | null;
+  storageKey?: string | null;
+  allowUndefined?: boolean;
+} = {}) {
+  const readFromStorage = (): T | undefined => {
+    if (!storageKey || typeof window === "undefined") return undefined;
+    try {
+      const raw = window.localStorage.getItem(storageKey);
+      if (!raw) return undefined;
+      return raw as T;
+    } catch {
+      return undefined;
+    }
+  };
 
-    const onChange = (newValue: FilterOption["value"]) => {
-        setSelected(newValue);
-    };
+  const isAllowed = (v?: T | string | null): boolean => {
+    if (v == null) return false;
+    if (allowedValues && allowedValues.length > 0) {
+      return (allowedValues as readonly string[]).includes(String(v));
+    }
+    return true; // sem whitelist, aceita qualquer string
+  };
 
-    return {
-        selected,
-        onChange
-    };
-};
+  // resolve initial respectando allowUndefined
+  const resolveInitial = (): T | undefined => {
+    const stored = readFromStorage();
+    if (stored && isAllowed(stored)) return stored as T;
+    if (initialValue && isAllowed(initialValue as T)) return initialValue as T;
+    if (allowedValues && allowedValues.length > 0) return allowedValues[0];
+    // se allowUndefined -> não forçamos fallback
+    if (allowUndefined) return undefined;
+    // fallback final prático para filtros de "meus eventos"
+    return ("all" as unknown) as T;
+  };
+
+  const [selected, setSelectedState] = useState<T | undefined>(() => resolveInitial());
+
+  // persistência no storage (se configurado)
+  useEffect(() => {
+    if (!storageKey) return;
+    try {
+      if (selected != null) window.localStorage.setItem(storageKey, selected as string);
+      else window.localStorage.removeItem(storageKey);
+    } catch {
+      /* noop */
+    }
+  }, [selected, storageKey]);
+
+  const setSelected = useCallback(
+    (v: T | string | null | undefined) => {
+      if (v == null) {
+        // limpar seleção
+        if (allowUndefined) {
+          setSelectedState(undefined);
+        } else {
+          // se não permitimos undefined, resetar para resolveInitial() não-undefined
+          setSelectedState(resolveInitial());
+        }
+        return;
+      }
+      if (!isAllowed(v as T)) {
+        console.warn(`[useFilter] valor não permitido: ${String(v)}`);
+        return;
+      }
+      setSelectedState(v as T);
+    },
+    // intentionally minimal deps to avoid recreate; allowedValues/initialValue are stable in practice.
+    []
+  );
+
+  const onChange = useCallback((v: T | string | null | undefined) => setSelected(v as T), [setSelected]);
+
+  const reset = useCallback(() => setSelectedState(resolveInitial()), []);
+
+  return {
+    selected,
+    setSelected,
+    onChange,
+    reset,
+  } as const;
+}
+
+export default useFilter;

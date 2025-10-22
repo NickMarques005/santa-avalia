@@ -1,78 +1,79 @@
-import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
-import { FirebaseError } from "firebase/app";
+// hooks/auth/useProviderAuthHandler.ts
 import { useRequestToast } from "../toast/useRequestToast";
 import { useDesktopNavigation } from "../navigation/nav-types/useDesktopNavigation";
-import { useUserRole } from "@/app/providers/auth/UserRoleProvider";
-import { useUser } from "@/app/providers/user/UserProvider";
-import { Response } from "@/types/api/response";
-import { Request_SSOArgs } from "@/types/api/services/serviceAuth";
-import { SSOCredentials } from "@/types/auth/authProvider";
+import { useUser } from "@/app/contexts/global/user/UserContext";
+import { useUserRole } from "@/app/contexts/global/auth/UserRoleContext";
+import { UseMutateAsyncFunction } from "@tanstack/react-query";
+import { Response } from "@/shared/types/api/response.types";
+import { Request_SSOArgs } from "@/shared/types/api/services/serviceAuth.types";
+import { isDefaultRequestError } from "@/shared/types/type-guards/isRequestError";
+import { FirebaseError } from "firebase/app";
+import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
+import { SSOCredentials } from "@/shared/types/auth/authProvider.types";
 
-export interface DefaultSSOAuth {
-    providerLogin: () => Promise<{idToken: string; credentials: SSOCredentials;}>
-    ssoAction: (args: Request_SSOArgs, stopLoading?: boolean) => Promise<Response<any>>;
-    setLoading: (loading: boolean) => void;
-    successMessagePrefix: string;
-    providerName: string;
+interface HandleSSOAuthParams<T = null> {
+  idToken: string;
+  credentials: SSOCredentials;
+  ssoAction: UseMutateAsyncFunction<Response<T>, Error, Request_SSOArgs, unknown>;
+  setLoading: (loading: boolean) => void;
+  successMessagePrefix: string;
+  providerName: string;
 }
 
 export const useProviderAuthHandler = () => {
-    
-    const { refreshUser } = useUser();
-    const { userRole } = useUserRole();
-    const { success, error } = useRequestToast();
-    const { navigateToDashboardOverview } = useDesktopNavigation();
+  const { refreshUser } = useUser();
+  const { userRole } = useUserRole();
+  const { success, error } = useRequestToast();
+  const { navigateToDashboardOverview } = useDesktopNavigation();
 
-    const handleSSOAuth = async ({
-        providerLogin,
-        ssoAction,
-        setLoading,
-        successMessagePrefix,
-        providerName
-    }: DefaultSSOAuth) => {
-        setLoading(true);
-        try {
-            const { idToken, credentials } = await providerLogin();
+  const handleSSOAuth = async <T = null>({
+    idToken,
+    credentials,
+    ssoAction,
+    setLoading,
+    successMessagePrefix,
+    providerName,
+  }: HandleSSOAuthParams<T>) => {
+    setLoading(true);
+    try {
+      if (!idToken || !credentials || !userRole) {
+        console.error(`Não foi possível realizar login com ${providerName}.`);
+        return;
+      }
 
-            if (!idToken || !credentials || !userRole) {
-                throw new Error(`Não foi possível realizar login com ${providerName}.`);
-            }
-            
-            const stopLoading = false;  // Não parar SSO até o final da operação            
-            const ssoResponse = await ssoAction({ idToken, credentials, userRole }, stopLoading);
+      const ssoResponse = await ssoAction({ idToken, credentials, userRole });
 
-            if (!ssoResponse.success) {
-                await firebaseAuthService.logoutFromFirebase();
-                throw new Error(ssoResponse.error || `Erro ao realizar login com ${providerName}.`);
-            }
+      if (!ssoResponse.success) {
+        await firebaseAuthService.logoutFromFirebase();
+        console.error(
+          ssoResponse.error || `Erro ao realizar login com ${providerName}.`
+        );
+        return;
+      }
 
-            
-            const response = await refreshUser();
-            const userName = response?.data?.name || "Usuário";
+      const response = await refreshUser();
+      const userName = response?.data?.name || "Usuário";
 
-            await navigateToDashboardOverview();
+      await navigateToDashboardOverview();
+      success(`${successMessagePrefix} ${userName}!`);
+    } catch (err) {
+      if (isDefaultRequestError(err)) return error(err.message);
 
-            success(`${successMessagePrefix} ${userName}!`)
-        } catch (err) {
-            if (err instanceof FirebaseError) {
-                if (err.code === "auth/popup-closed-by-user") {
-                    error("Login cancelado. A janela foi fechada.");
-                } else if (err.code === "auth/cancelled-popup-request") {
-                    error("Login interrompido. Outra tentativa de login estava em andamento.");
-                } else if (err.code === "auth/account-exists-with-different-credential") {
-                    error("Essa conta já está autenticada com outro provedor");
-                } else {
-                    await firebaseAuthService.logoutFromFirebase();
-                    error("Erro inesperado: " + err.message);
-                }
-            } else {
-                await firebaseAuthService.logoutFromFirebase();
-                error((err as Error).message || "Erro desconhecido durante o login.");
-            }
-        } finally {
-            setLoading(false);
+      if (err instanceof FirebaseError) {
+        if (err.code === "auth/account-exists-with-different-credential") {
+          error("Essa conta já está autenticada com outro provedor.");
+        } else {
+          error("Erro inesperado: " + err.message);
         }
-    };
+      } else {
+        error((err as Error).message || "Erro desconhecido durante o login.");
+      }
 
-    return { handleSSOAuth }
-}
+      await firebaseAuthService.logoutFromFirebase();
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return { handleSSOAuth };
+};

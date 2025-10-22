@@ -1,0 +1,92 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* header card */
+.headerCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff, #fffdfd);
+  box-shadow: 0 10px 30px rgba(14, 22, 45, 0.04);
+}
+
+.left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.iconBox {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #eef2ff, #f3f4ff);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.eventSelectWrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.selectLabel {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(14, 22, 45, 0.04);
+  background: white;
+  min-width: 220px;
+}
+
+.eventSummary {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.smallMeta {
+  color: #9ca3af;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+/* right actions */
+.right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.actionPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* list area */
+.listArea {
+  margin-top: 6px;
+}

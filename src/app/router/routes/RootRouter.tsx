@@ -1,19 +1,30 @@
 import { createBrowserRouter } from 'react-router-dom';
 import MainRoutes from './main/MainRoutes';
 import ErrorRoutes from './error/ErrorRoutes';
-import { useAuthRoutes } from './auth/AuthRoutes';
-import { useAppRoutes } from './app/AppRoutes';
+import RootLayout from './root';
+import NotFoundErrorPage from '@/features/error/pages/NotFoundPage';
+import GenericErrorPage from '@/features/error/pages/GenericErrorPage';
+import AppRoutes from './app/AppRoutes';
 
 export const useRootRouter = () => {
-    const authRoutes = useAuthRoutes();
-    const appRoutes = useAppRoutes();
+    const appRoutes = AppRoutes;
     const mainRoutes = MainRoutes;
     const errorRoutes = ErrorRoutes;
 
     return createBrowserRouter([
-        ...mainRoutes,
-        ...authRoutes,
-        ...appRoutes,
-        ...errorRoutes,
+        {
+            path: "/",
+            element: <RootLayout />,
+            errorElement: <GenericErrorPage />,
+            children: [
+                ...mainRoutes,
+                ...appRoutes,
+                ...errorRoutes,
+                {
+                    path: "*",
+                    element: <NotFoundErrorPage />, // Rota para caminhos inexistentes
+                },
+            ],
+        },
     ]);
 };

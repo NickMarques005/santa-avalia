@@ -1,0 +1,37 @@
+
+import { SidebarStructure } from "@/shared/types/components/sidebar.types";
+import { CompleteSettingsPaths } from "../../paths/app/settings/settingsPaths";
+
+export const settingsSidebarOptions: SidebarStructure[] = [
+  {
+    title: "Perfil e Conta",
+    items: [
+      { label: "Perfil", path: CompleteSettingsPaths.PROFILE, icon: "FaUser" },
+      { label: "Conta", path: CompleteSettingsPaths.ACCOUNT_MANAGEMENT, icon: "FaUserGear" },
+      { label: "Métodos de Login", path: CompleteSettingsPaths.LOGIN_METHODS, icon: "FaEnvelope" },
+    ],
+  },
+  {
+    title: "Autenticação",
+    items: [
+      { label: "Segurança de Acesso", path: CompleteSettingsPaths.SECURITY, icon: "FaShieldHalved" },
+      { label: "Senha", path: CompleteSettingsPaths.AUTHENTICATION, icon: "FaLock" },
+      { label: "Sessões", path: CompleteSettingsPaths.SESSIONS, icon: "FaLaptopCode" },
+    ],
+  },
+  {
+    title: "Preferências",
+    items: [
+      { label: "Notificações", path: CompleteSettingsPaths.NOTIFICATIONS, icon: "FaBell" },
+      { label: "Monitoramento", path: CompleteSettingsPaths.MONITORING, icon: "FaChartLine" },
+      { label: "Tema", path: CompleteSettingsPaths.THEME, icon: "FaPalette" },
+    ],
+  },
+  {
+    title: "Suporte",
+    items: [
+      { label: "Ajuda", path: CompleteSettingsPaths.HELP, icon: "FaCircleInfo" },
+      { label: "Termos & Privacidade", path: CompleteSettingsPaths.LEGAL, icon: "FaFileContract" },
+    ],
+  },
+];

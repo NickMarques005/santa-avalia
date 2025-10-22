@@ -4,7 +4,12 @@
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: linear-gradient(45deg, #5f2d29, #1c2854);
+  background: radial-gradient(
+    circle at center,
+    #46151b,
+    #2c111c 60%,
+    #1a0c13 100%
+  );
   gap: 25px;
 }
 

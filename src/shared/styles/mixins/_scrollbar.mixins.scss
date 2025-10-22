@@ -1,0 +1,285 @@
+@use "sass:map";
+
+/// Scrollbar customizado base
+@mixin custom-scrollbar(
+  $thumb-color,
+  $track-color: transparent,
+  $width: 10px,
+  $options: ()
+) {
+  // Opções padrão
+  $defaults: (
+    firefox-width: thin, // auto | thin | none
+    border-radius: 10px,
+    thumb-border: 2px,
+    thumb-border-color: null, // se null, usa $track-color
+    hover-thumb-color: null, // cor do thumb no hover
+    active-thumb-color: null, // cor do thumb no active
+    transition: false, // habilita transições suaves
+    transition-duration: 200ms,
+    overlay: false, // scrollbar overlay (não ocupa espaço)
+    hide-track: false, // esconde a track completamente
+    min-thumb-size: null, // tamanho mínimo do thumb
+  );
+
+  // Merge das opções
+  $config: map.merge($defaults, $options);
+
+  // FIREFOX
+  @if map.get($config, firefox-width) != none {
+    scrollbar-width: map.get($config, firefox-width);
+    scrollbar-color: $thumb-color $track-color;
+  } @else {
+    scrollbar-width: none;
+  }
+
+  // WEBKIT (Chrome, Safari, Edge)
+  // Scrollbar container
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+
+    @if map.get($config, overlay) {
+      position: absolute;
+    }
+  }
+
+  // Track (fundo do scrollbar)
+  &::-webkit-scrollbar-track {
+    @if map.get($config, hide-track) {
+      background: transparent;
+    } @else {
+      background: $track-color;
+      border-radius: map.get($config, border-radius);
+    }
+  }
+
+  // Thumb (parte que se move)
+  &::-webkit-scrollbar-thumb {
+    background-color: $thumb-color;
+    border-radius: map.get($config, border-radius);
+
+    // Border do thumb
+    $thumb-border-color: map.get($config, thumb-border-color);
+
+    @if $thumb-border-color {
+      border: map.get($config, thumb-border) solid $thumb-border-color;
+    } @else if $track-color != transparent {
+      border: map.get($config, thumb-border) solid $track-color;
+    }
+
+    // Tamanho mínimo do thumb
+    @if map.get($config, min-thumb-size) {
+      min-height: map.get($config, min-thumb-size);
+      min-width: map.get($config, min-thumb-size);
+    }
+
+    // Transição suave
+    @if map.get($config, transition) {
+      transition: background-color map.get($config, transition-duration) ease;
+    }
+  }
+
+  // Hover state
+  @if map.get($config, hover-thumb-color) {
+    &::-webkit-scrollbar-thumb:hover {
+      background-color: map.get($config, hover-thumb-color);
+    }
+  }
+
+  // Active state
+  @if map.get($config, active-thumb-color) {
+    &::-webkit-scrollbar-thumb:active {
+      background-color: map.get($config, active-thumb-color);
+    }
+  }
+
+  // Corner (canto quando há scroll vertical e horizontal)
+  &::-webkit-scrollbar-corner {
+    background: $track-color;
+  }
+}
+
+// Scrollbar invisível
+@mixin invisible-scrollbar {
+  @include custom-scrollbar(
+    transparent,
+    transparent,
+    0px,
+    (firefox-width: none)
+  );
+}
+
+// Scrollbar para chat
+@mixin chat-scrollbar {
+  @include custom-scrollbar(
+    rgba(123, 38, 41, 0.5),
+    rgba(235, 235, 235, 0.3),
+    10px,
+    (
+      firefox-width: thin,
+      border-radius: 8px,
+      thumb-border: 2px,
+      hover-thumb-color: rgba(123, 38, 41, 0.7),
+      active-thumb-color: rgba(123, 38, 41, 0.9),
+      transition: true,
+      transition-duration: 150ms,
+    )
+  );
+}
+
+// Scrollbar para temas escuros
+@mixin dark-scrollbar {
+  @include custom-scrollbar(
+    rgba(255, 255, 255, 0.3),
+    rgba(50, 50, 50, 0.3),
+    10px,
+    (
+      firefox-width: thin,
+      border-radius: 8px,
+      thumb-border: 2px,
+      hover-thumb-color: rgba(255, 255, 255, 0.45),
+      active-thumb-color: rgba(255, 255, 255, 0.6),
+      transition: true,
+    )
+  );
+}
+
+// Scrollbar padrão do app
+@mixin app-scrollbar {
+  @include custom-scrollbar(
+    rgba(123, 38, 41, 0.4),
+    rgba(240, 240, 240, 0.4),
+    12px,
+    (
+      firefox-width: thin,
+      border-radius: 10px,
+      thumb-border: 2px,
+      hover-thumb-color: rgba(123, 38, 41, 0.6),
+      transition: true,
+      min-thumb-size: 40px,
+    )
+  );
+}
+
+// Scrollbar thin (fino e discreto)
+@mixin thin-scrollbar($color: rgba(0, 0, 0, 0.2)) {
+  @include custom-scrollbar(
+    $color,
+    transparent,
+    6px,
+    (
+      firefox-width: thin,
+      border-radius: 3px,
+      thumb-border: 0px,
+      hover-thumb-color: rgba(0, 0, 0, 0.4),
+      transition: true,
+      hide-track: true,
+    )
+  );
+}
+
+// Scrollbar overlay (não ocupa espaço na página)
+@mixin overlay-scrollbar($color: rgba(0, 0, 0, 0.3)) {
+  @include custom-scrollbar(
+    $color,
+    transparent,
+    8px,
+    (
+      firefox-width: thin,
+      border-radius: 4px,
+      thumb-border: 0px,
+      overlay: true,
+      hide-track: true,
+      hover-thumb-color: rgba(0, 0, 0, 0.5),
+      transition: true,
+    )
+  );
+}
+
+// Scrollbar para sidebar
+@mixin sidebar-scrollbar {
+  @include custom-scrollbar(
+    rgba(247, 228, 232, 0.5),
+    transparent,
+    8px,
+    (
+      firefox-width: thin,
+      border-radius: 6px,
+      thumb-border: 0px,
+      hover-thumb-color: rgba(247, 228, 232, 0.7),
+      active-thumb-color: rgba(247, 228, 232, 0.9),
+      transition: true,
+      hide-track: true,
+      min-thumb-size: 30px,
+    )
+  );
+}
+
+// Scrollbar para tabelas
+@mixin table-scrollbar {
+  @include custom-scrollbar(
+    rgba(123, 38, 41, 0.35),
+    rgba(240, 240, 240, 0.5),
+    10px,
+    (
+      firefox-width: thin,
+      border-radius: 5px,
+      thumb-border: 1px,
+      hover-thumb-color: rgba(123, 38, 41, 0.55),
+      transition: true,
+    )
+  );
+}
+
+// Scrollbar para modals/popovers
+@mixin modal-scrollbar {
+  @include custom-scrollbar(
+    rgba(123, 38, 41, 0.4),
+    rgba(255, 255, 255, 0.1),
+    8px,
+    (
+      firefox-width: thin,
+      border-radius: 8px,
+      thumb-border: 2px,
+      thumb-border-color: rgba(255, 255, 255, 0.5),
+      hover-thumb-color: rgba(123, 38, 41, 0.6),
+      transition: true,
+    )
+  );
+}
+
+// Scrollbar com gradiente
+@mixin gradient-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #b33750 rgba(235, 235, 235, 0.3);
+
+  &::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(235, 235, 235, 0.3);
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #b33750, #eb4d5a);
+    border-radius: 10px;
+    border: 2px solid rgba(235, 235, 235, 0.3);
+    transition: opacity 200ms ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &:active {
+      opacity: 1;
+    }
+  }
+
+  &::-webkit-scrollbar-corner {
+    background: rgba(235, 235, 235, 0.3);
+  }
+}

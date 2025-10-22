@@ -1,23 +1,26 @@
-import MainPaths from "@/resources/paths/mainPaths";
-import { useNavigationHelpers } from "../helper/useNavigationHelpers";
+import MainPaths from "@/shared/constants/paths/mainPaths";
+import { useNavigationHelper } from "../helper/useNavigationHelper";
 
+/**
+ * Hook de navegação para rotas públicas do site principal.
+ */
 export const useMainNavigation = () => {
-    const { navigateWithProgress } = useNavigationHelpers();
+  const { navigateTo, hardNavigateTo } = useNavigationHelper();
 
-    return {
-        navigateToMainRoot: (params = {}) =>
-            navigateWithProgress({ path: MainPaths.ROOT, ...params }),
+  return {
+    navigateToMainRoot: () => navigateTo(MainPaths.ROOT),
+    hardNavigateToMainRoot: () => hardNavigateTo(MainPaths.ROOT),
 
-        hardNavigateToMainRoot: (params = {}) =>
-            navigateWithProgress({ path: MainPaths.ROOT, options: { reload: true }, ...params }),
+    navigateToEvents: () => navigateTo(MainPaths.EVENTS),
+    hardNavigateToEvents: () => hardNavigateTo(MainPaths.EVENTS),
 
-        navigateToEvents: (params = {}) =>
-            navigateWithProgress({ path: MainPaths.EVENTS, ...params }),
+    navigateToProjects: () => navigateTo(MainPaths.PROJECTS),
+    hardNavigateToProjects: () => hardNavigateTo(MainPaths.PROJECTS),
 
-        navigateToHelp: (params = {}) =>
-            navigateWithProgress({ path: MainPaths.HELP, ...params }),
+    navigateToHelp: () => navigateTo(MainPaths.HELP),
+    hardNavigateToHelp: () => hardNavigateTo(MainPaths.HELP),
 
-        navigateToAbout: (params = {}) =>
-            navigateWithProgress({ path: MainPaths.ABOUT, ...params }),
-    };
+    navigateToAbout: () => navigateTo(MainPaths.ABOUT),
+    hardNavigateToAbout: () => hardNavigateTo(MainPaths.ABOUT),
+  };
 };

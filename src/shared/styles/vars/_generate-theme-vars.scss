@@ -1,0 +1,23 @@
+@use "../tokens/theme.tokens" as theme;
+@use "../tokens/fonts.tokens" as fonts;
+
+:root {
+  /* Fonts */
+  --font-body: #{fonts.$font-body};
+  --font-heading: #{fonts.$font-heading};
+
+  /* Colors */
+  --color-primary: #{theme.$color-primary};
+  --color-primary-light: #{theme.$color-primary-light};
+  --color-secondary: #{theme.$color-secondary};
+  --color-background: #{theme.$color-background};
+  --color-surface: #{theme.$color-surface};
+  --color-text: #{theme.$color-text};
+  --color-muted: #{theme.$color-muted};
+
+  /* Feedback */
+  --color-success: #{theme.$color-success};
+  --color-danger: #{theme.$color-danger};
+  --color-warning: #{theme.$color-warning};
+  --color-info: #{theme.$color-info};
+}

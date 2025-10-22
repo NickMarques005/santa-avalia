@@ -1,0 +1,202 @@
+.popoverContainer {
+  padding: 0;
+}
+
+.popoverCard {
+  min-width: 320px;
+  max-width: 520px;
+  border-radius: 12px;
+  overflow: clip;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(255, 255, 255, 0.97));
+  box-shadow: 0 22px 50px rgba(11, 15, 20, 0.16), 0 8px 20px rgba(11, 15, 20, 0.06);
+  border: 1px solid rgba(11, 15, 20, 0.05);
+  color: #0b0b0b;
+  display: flex;
+  flex-direction: column;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px;
+  gap: 12px;
+  background: linear-gradient(90deg, #8a1d2f, #b7374a);
+  /* vermelho elegante */
+  box-shadow: 0 6px 18px rgba(183, 28, 28, 0.12);
+  color: #fff;
+}
+
+.headerLeft {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.iconGlass {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(6px) saturate(120%);
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+
+.subtitle {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.88);
+  margin-top: 4px;
+}
+
+.headerAction {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 120ms ease;
+}
+
+.headerAction:hover {
+  background: rgba(11, 15, 20, 0.16);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionTitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(11, 15, 20, 0.6);
+  padding: 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.optionList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 4px 6px 0;
+}
+
+.optionButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 160ms ease, background 120ms ease;
+  text-align: left;
+  width: 100%;
+  outline: none;
+  position: relative;
+}
+
+.optionButton:focus-visible {
+  box-shadow: 0 6px 18px rgba(11, 15, 20, 0.02), 0 0 0 4px rgba(183, 28, 28, 0.03);
+}
+
+.optionButton:hover,
+.optionButton:focus {
+  transform: translateY(-4px);
+  background: linear-gradient(90deg, rgba(245, 245, 245, 0.9), rgba(250, 250, 250, 0.95));
+  box-shadow: 0 18px 40px rgba(11, 15, 20, 0.03);
+}
+
+.optionIconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.optionIconBg {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(11, 15, 20, 0.03), rgba(11, 15, 20, 0.01));
+  border: 1px solid rgba(11, 15, 20, 0.03);
+  box-shadow: 0 6px 14px rgba(11, 15, 20, 0.03);
+}
+
+.optionTextContainer {
+  display: flex;
+  flex-direction: column;
+  line-height: normal;
+  overflow: hidden;
+  gap: 0.25rem;
+}
+
+.optionLabel {
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: rgba(11, 15, 20, 0.95);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.optionDescription {
+  font-size: 0.8rem;
+  color: rgba(11, 15, 20, 0.55);
+}
+
+.optionChevron {
+  margin-left: auto;
+  opacity: 0.9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footerHint {
+  margin-top: 8px;
+  font-size: 0.74rem;
+  color: rgba(11, 15, 20, 0.55);
+  padding: 10px;
+  text-align: center;
+  border-top: 1px dashed rgba(11, 15, 20, 0.04);
+}

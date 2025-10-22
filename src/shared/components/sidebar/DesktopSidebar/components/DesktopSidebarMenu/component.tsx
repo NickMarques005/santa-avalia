@@ -1,8 +1,10 @@
 import { Menu, MenuItem } from "react-pro-sidebar";
+import Tooltip from "@mui/material/Tooltip";
 import BaseIcon from "@/shared/components/icon/BaseIcon";
-import { useNavigationHelpers } from "@/shared/hooks/navigation/helper/useNavigationHelpers";
 import { DesktopSidebarMenuProps } from "./types";
 import styles from "./DesktopSidebarMenu.module.scss";
+import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
+import clsx from "clsx";
 
 const DesktopSidebarMenu = ({
   collapsed,
@@ -11,7 +13,10 @@ const DesktopSidebarMenu = ({
   desktopLocation,
   userRole,
 }: DesktopSidebarMenuProps) => {
-  const desktopNavigation = useNavigationHelpers();
+  const { navigateTo } = useNavigationHelper();
+
+  const tooltipPlacement = rtl ? "left" as const : "right" as const;
+  const currentPath = decodeURIComponent(desktopLocation.pathname).replace(/\/$/, "");
 
   return (
     <Menu style={{ paddingInline: 10 }}>
@@ -24,7 +29,7 @@ const DesktopSidebarMenu = ({
         if (visibleItems.length === 0) return null;
 
         return (
-          <div key={menu.title} className={styles.menuSection}>
+          <div key={menu.title} className={clsx(styles.menuSection, collapsed && styles.collapsed)}>
             {!collapsed && (
               <div className={styles.menuSectionTitle}>{menu.title}</div>
             )}
@@ -36,67 +41,74 @@ const DesktopSidebarMenu = ({
               const positionClass = isFirst
                 ? styles.firstItem
                 : isLast
-                ? styles.lastItem
-                : isUnique
-                ? styles.uniqueItem
-                : "";
+                  ? styles.lastItem
+                  : isUnique
+                    ? styles.uniqueItem
+                    : "";
+
+              const itemPathNormalized = (item.path || "").replace(/\/$/, "");
 
               const isActive =
-                decodeURIComponent(desktopLocation.pathname) === item.path;
+                itemPathNormalized !== "" &&
+                (currentPath === itemPathNormalized || currentPath.startsWith(itemPathNormalized + "/"));
 
               const handleNavigate = () => {
-                item.path &&
-                  desktopNavigation.navigateWithProgress({
-                    path: item.path,
-                    options: { replace: true },
-                  });
+                if (item.path) navigateTo(item.path);
               };
 
+              // Tooltip: só "ativa" o hover quando collapsed (se não, o tooltip fica desativado)
               return (
-                <MenuItem
-                  key={item.path}
-                  active={isActive}
-                  icon={
-                    item.icon && (
-                      <BaseIcon name={item.icon} color="#fff" size={18} />
-                    )
-                  }
-                  component={
-                    item.path && (
-                      <div
-                        style={{
-                          display: "flex",
-                          width: "100%",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          height: "100%",
-                          paddingLeft: 0,
-                          paddingRight: 0,
-                        }}
-                        onClick={handleNavigate}
-                      />
-                    )
-                  }
-                  className={`${styles.menuItemCustom} ${positionClass}`}
+                <Tooltip
+                  key={item.path ?? `${menu.title}-${index}`}
+                  title={item.label}
+                  placement={tooltipPlacement}
+                  arrow
+                  enterDelay={300}
+                  leaveDelay={80}
+                  disableHoverListener={!collapsed}
                 >
-                  {!collapsed && (
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        width: "100%",
-                      }}
+                    <MenuItem
+                      active={isActive}
+                      icon={
+                        item.icon ? <BaseIcon name={item.icon} color="#fff" size={18} /> : undefined
+                      }
+                      component={
+                        item.path && (
+                          <div
+                            style={{
+                              display: "flex",
+                              width: "100%",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              height: "100%",
+                              paddingLeft: collapsed ? 0 : 5,
+                              paddingRight: collapsed ? 0 : 10,
+                            }}
+                            onClick={handleNavigate}
+                          />
+                        )
+                      }
+                      className={`${styles.menuItemCustom} ${positionClass}`}
                     >
-                      <span>{item.label}</span>
-                      <BaseIcon
-                        name={rtl ? "FaChevronLeft" : "FaChevronRight"}
-                        color={isActive ? "#fff" : "#b0adad"}
-                        size={14}
-                      />
-                    </div>
-                  )}
-                </MenuItem>
+                      {!collapsed && (
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            width: "100%",
+                          }}
+                        >
+                          <span className={styles.label}>{item.label}</span>
+                          <BaseIcon
+                            name={rtl ? "FaChevronLeft" : "FaChevronRight"}
+                            color={isActive ? "#fff" : "#b0adad"}
+                            size={14}
+                          />
+                        </div>
+                      )}
+                    </MenuItem>
+                </Tooltip>
               );
             })}
           </div>

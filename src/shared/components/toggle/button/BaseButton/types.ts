@@ -5,5 +5,5 @@ export interface BaseButtonProps {
     disabled?: boolean;
     loading?: boolean;
     style?: React.CSSProperties;
-    variant?: "default" | "outlined";
+    variant?: "default" | "outlined" | "danger";
 }

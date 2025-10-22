@@ -3,39 +3,24 @@ import { BaseInputFieldProps } from "./types";
 import styles from "./BaseInputField.module.scss";
 import clsx from "clsx";
 
-const BaseInputField = ({
+const BaseInputField: React.FC<BaseInputFieldProps> = ({
   id,
   type = "text",
-  placeholder,
-  value,
-  onChange,
   iconLeftName,
   iconRightName,
   iconSize = 20,
   iconColor = "#444",
   disabled = false,
-  variant = "default",
   onIconLeftPress,
   onIconRightPress,
-  onBlur,
-  theme = "default"
-}: BaseInputFieldProps) => {
-
+  className,
+  ...props // props de input nativo
+}) => {
   return (
-    <div
-      className={clsx(styles.container,
-        {
-          [styles.disabled]: disabled,
-        },
-        styles[variant],
-        theme && styles[`theme-${theme}`]
-      )}
-    >
+    <div className={clsx(styles.container, { [styles.disabled]: disabled }, className)}>
       {iconLeftName && (
         <div
-          className={clsx(styles.iconContainer, {
-            [styles.pressable]: !!onIconLeftPress,
-          })}
+          className={clsx(styles.iconContainer, { [styles.pressable]: !!onIconLeftPress })}
           onClick={onIconLeftPress}
         >
           <BaseIcon name={iconLeftName} size={iconSize} color={iconColor} />
@@ -47,21 +32,15 @@ const BaseInputField = ({
         <input
           id={id}
           type={type}
-          placeholder={placeholder}
-          value={value}
-          onChange={onChange}
-          onBlur={onBlur}
           disabled={disabled}
-          className={clsx(styles.input, {
-          })}
+          className={styles.input}
+          {...props}
         />
       </div>
 
       {iconRightName && (
         <div
-          className={clsx(styles.iconContainer, {
-            [styles.pressable]: !!onIconRightPress,
-          })}
+          className={clsx(styles.iconContainer, { [styles.pressable]: !!onIconRightPress })}
           onClick={onIconRightPress}
         >
           <BaseIcon name={iconRightName} size={iconSize} color={iconColor} />

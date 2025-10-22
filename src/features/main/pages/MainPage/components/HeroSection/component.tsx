@@ -10,8 +10,9 @@ const HeroSection = ({ goToEvents }: HeroSectionProps) => {
         <AppExplanationContainer
           title="Eventos e Avaliações Acadêmicas da Unisanta"
           subtitle="Eventos acadêmicos e projetos centralizados em um só lugar, permitindo que avaliadores interajam e atribuam notas de forma prática e eficiente."
-        />
-        <SeeEventsContainer goToEvents={goToEvents} />
+        >
+          <SeeEventsContainer goToEvents={goToEvents} />
+        </AppExplanationContainer>
       </div>
     </section>
   );

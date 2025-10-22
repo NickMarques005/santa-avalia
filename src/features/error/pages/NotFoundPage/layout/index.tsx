@@ -11,22 +11,23 @@ const NotFoundErrorLayout = () => {
     <div className={styles.mainContainer}>
       <div className={styles.wrapper}>
         <div className={styles.card}>
-          <BaseLogoApp
-            showLabel={false}
-            type={"default"}
-            isLink={false}
-            variant={"custom-presentation"}
-          />
+          <div className={styles.logoCircle}>
+            <BaseLogoApp showLabel={false} isLink={false} variant="outline-white" />
+          </div>
 
           <div className={styles.explanationContainer}>
             <ExplanationBlock
               title={"Página não encontrada"}
               subTitle={"(404) A página que você tentou acessar não existe."}
+              size={"sm"}
             />
           </div>
 
           <div className={styles.buttonContainer}>
-            <BaseButton onClick={() => navigate("/")} textLabel={"VOLTAR AO INÍCIO"} />
+            <BaseButton
+              onClick={() => navigate("/")}
+              textLabel={"VOLTAR AO INÍCIO"}
+            />
           </div>
         </div>
       </div>

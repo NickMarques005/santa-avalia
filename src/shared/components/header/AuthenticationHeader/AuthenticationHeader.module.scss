@@ -1,11 +1,9 @@
 .headerContainer {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  max-width: 1600px;
   width: 100%;
-  align-self: center;
-  padding: $spacing-lg;
+  background-color: rgba(255, 255, 255, 0.05);
 
   @include is-tablet-large-down {
     flex-direction: column;
@@ -13,9 +11,30 @@
   }
 }
 
-.mainContent{
+.wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: $max-screen-width;
+  padding: $spacing-sm;
+  gap: $spacing-md;
+
+  &.onlyMainContent {
+    justify-content: center;
+  }
+
+  @include is-tablet-large-down {
+    flex-direction: column;
+    padding: 0px;
+    gap: 0px;
+  }
+}
+
+.mainContent {
   display: flex;
   padding: 0px;
+  justify-content: center;
 
   @include is-tablet-large-down {
     padding: $spacing-md;
@@ -29,7 +48,7 @@
   }
 }
 
-.subHeaderContent{
+.subHeaderContent {
   display: flex;
 
   @include is-tablet-large-down {

@@ -1,20 +1,16 @@
 import images from "@/shared/utils/ui/images/images";
-import AuthPaths from "@/resources/paths/authPaths";
+import { AuthPaths } from "@/shared/constants/paths/authPaths";
 import { SignInCardProps } from "./types";
 
 import IconBubble from "@/shared/components/bubble/IconBubble";
 import SignInForm from "../SignInForm";
 
 import styles from "./SignInCard.module.scss";
-import { useResponsive } from "@/shared/hooks/ui/useResponsive";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 
 const SignInCard = ({
   background_img,
-  userRole,
-  signInFormLogic,
-  googleProviderLogic,
-  microsoftProviderLogic,
-  unisantaProviderLogic,
+  userRole
 }: SignInCardProps) => {
   const logoImageUnisantaWhite = images.generic_images.logo.unisanta_logo_original_icon_white;
 
@@ -46,21 +42,8 @@ const SignInCard = ({
         </div>
         <div className={styles.formWrapper}>
           <SignInForm
-            signInForm={signInFormLogic.signInForm}
-            handleInputChange={signInFormLogic.handleInputChange}
-            handleToggleRememberMe={signInFormLogic.handleToggleRememberMe}
-            forgotPasswordPath={AuthPaths.FORGOT_PASSWORD}
-            onFormSubmit={signInFormLogic.onFormSubmit}
             userRole={userRole}
-            signInLoading={signInFormLogic.signInLoading}
-            signInFormValidation={signInFormLogic.signInFormValidation}
-            showPasswords={signInFormLogic.showPasswords}
-            togglePasswordVisibility={signInFormLogic.togglePasswordVisibility}
-            signInFormErrors={signInFormLogic.signInFormErrors}
-            signInFormInputFieldValidation={signInFormLogic.signInFormInputFieldValidation}
-            googleProviderLogic={googleProviderLogic}
-            microsoftProviderLogic={microsoftProviderLogic}
-            unisantaProviderLogic={unisantaProviderLogic}
+            forgotPasswordPath={AuthPaths.FORGOT_PASSWORD}
           />
         </div>
       </div>

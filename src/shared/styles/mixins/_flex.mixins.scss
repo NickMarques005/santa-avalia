@@ -1,0 +1,33 @@
+
+// Centraliza conteúdo usando flexbox
+@mixin flexCenter($column: false) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  @if ($column) {
+    flex-direction: column;
+  }
+}
+
+// Flex com espaçamento entre itens
+@mixin flexBetween($gap: 8px) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $gap;
+}
+
+// Flex inline centralizado
+@mixin inlineFlexCenter {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Flex wrap com gap
+@mixin flexWrap($gap: 16px) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap;
+}

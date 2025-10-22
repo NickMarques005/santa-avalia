@@ -1,0 +1,16 @@
+import { AppUser } from "@/shared/types/user/user.types";
+
+export interface MemberCardForEventCreationProps {
+  user: AppUser;
+  removable?: boolean;
+  onRemove?: (id: string) => void;
+  onAssignAsOrganizer?: (id: string) => void;
+  onUnassignAsOrganizer?: (id: string) => void;
+  showRole?: boolean;
+  isOrganizer?: boolean;
+  className?: string;
+  allowAssign?: boolean;
+  allowUnassign?: boolean;
+  currentUserId?: string;
+  organizerCount?: number;
+}

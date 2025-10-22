@@ -1,0 +1,120 @@
+.row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%);
+  border: 1px solid rgba(230, 230, 230, 1);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(6, 9, 18, 0.04);
+  transition: all 0.3s ease;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.row:hover {
+  transform: translateY(-0.5px);
+  border-color: #666;
+}
+
+.compact {
+  padding: 0.6rem 0.75rem;
+}
+
+.rowLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.rowTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  color: #111827;
+  font-size: 1rem;
+  min-width: 0;
+}
+
+.titleText {
+  display: inline-block;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowSubtitle {
+  color: #6b7280;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.iconContainer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 9px;
+  border: 1px solid #e8e8e8;
+  background: linear-gradient(135deg, #ffffff 0%, #fbf9f9 100%);
+  box-shadow: 0 6px 16px rgba(195, 20, 40, 0.06);
+  color: white;
+  flex-shrink: 0;
+
+  & > * {
+    color: inherit;
+  }
+}
+
+.iconVariant_default {
+  background: linear-gradient(135deg, #ffffff 0%, #fbf9f9 100%);
+  border-color: #e8e8e8;
+  color: #666666;
+  box-shadow: 0 6px 16px rgba(6, 9, 18, 0.04);
+}
+
+.iconVariant_wine {
+  background: linear-gradient(135deg, #f7ebec 0%, #f6b4b7 100%);
+  border-color: rgba(197, 20, 40, 0.08);
+  color: #aa4a4a;
+  box-shadow: 0 6px 18px rgba(197, 20, 40, 0.06);
+}
+
+.iconVariant_success {
+  background: linear-gradient(135deg, #d8eee4 0%, #bbeed4 100%);
+  border-color: rgba(34, 197, 94, 0.06);
+  color: #509e88;
+  box-shadow: 0 6px 18px rgba(6, 160, 90, 0.06);
+}
+
+.iconVariant_muted {
+  background: linear-gradient(135deg, #eef2f6 0%, #dae5ef 100%);
+  border-color: rgba(148, 163, 184, 0.06);
+  color: #9ca3af;
+  box-shadow: 0 6px 16px rgba(6, 9, 18, 0.04);
+}
+
+.rowRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  width: 100%;
+  min-width: 0;
+}
+
+@include is-tablet-large-down {
+  .row {
+    padding: 0.8rem;
+  }
+}

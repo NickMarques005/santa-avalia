@@ -1,0 +1,12 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: $spacing-sm;
+}
+
+.toolbarReports {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}

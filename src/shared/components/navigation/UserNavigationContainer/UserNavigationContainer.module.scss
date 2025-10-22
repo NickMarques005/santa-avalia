@@ -1,0 +1,16 @@
+.container {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+
+  @include is-mobile-down {
+    gap: 0.5rem;
+  }
+}
+
+.profile {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+}

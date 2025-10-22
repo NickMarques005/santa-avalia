@@ -1,0 +1,40 @@
+.sidePanelWrapper {
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  overflow-x: hidden;
+  position: relative;
+
+  &.right {
+    order: 1;
+  }
+
+  &.left {
+    order: -1;
+  }
+}
+
+.sidePanel {
+  background-color: #fff;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+
+  &.right {
+    right: 0;
+  }
+  &.left {
+    left: 0;
+  }
+}
+
+.panelContent {
+  flex: 1;
+  overflow-y: auto;
+  height: 100%;
+}

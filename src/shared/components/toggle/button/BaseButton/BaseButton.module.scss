@@ -11,6 +11,38 @@
   transition: all 0.2s ease;
   gap: 0.5rem;
   cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  position: relative;
+  overflow: visible;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  visibility: visible;
+}
+
+.loading .content {
+  visibility: hidden;
+}
+
+.loaderOverlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.baseLabel {
+  white-space: nowrap;
 }
 
 .containerHover {
@@ -31,13 +63,6 @@
   }
 }
 
-.baseLabel {
-  font-size: 16px;
-  font-weight: 600;
-  color: white;
-  cursor: pointer;
-}
-
 .outlined {
   background: white;
   color: #ff1530;
@@ -50,5 +75,20 @@
   &:hover {
     transform: scale(1.02);
     background: #ffecec;
+  }
+}
+
+.danger {
+  background: linear-gradient(90deg, #ff3b3b, #b30000);
+  border: 1.5px solid #ff3b3b;
+
+  .baseLabel {
+    color: white;
+  }
+
+  &:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 3px rgba(255, 59, 59, 0.3);
+    background: linear-gradient(90deg, #ff4d4d, #cc0000);
   }
 }

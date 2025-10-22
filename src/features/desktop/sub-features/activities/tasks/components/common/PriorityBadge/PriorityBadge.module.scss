@@ -1,0 +1,31 @@
+.priorityBadge {
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 6px 8px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* variants */
+.priorityLow {
+    background: #f8fafc;
+    color: #64748b;
+    border: 1px solid rgba(99, 102, 241, 0.04);
+}
+
+.priorityMedium {
+    background: linear-gradient(90deg, #fff7ed, #fffbeb);
+    color: #92400e;
+}
+
+.priorityHigh {
+    background: linear-gradient(90deg, #fff1f2, #fee2e2);
+    color: #b91c1c;
+}
+
+.priorityCritical {
+    background: linear-gradient(90deg, #fff1f2, #fee2e2);
+    color: #7f1d1d;
+}

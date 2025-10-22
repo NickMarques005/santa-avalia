@@ -1,0 +1,106 @@
+@use "../tokens/transitions.tokens" as *;
+@use "../tokens/sizes.tokens" as *;
+
+// ==========================================
+// CONTROLS MIXINS - Buttons, Inputs, etc
+// ==========================================
+
+/// Base para botões reset
+@mixin buttonResetBase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+}
+
+/// Base para componentes de controle (inputs, selects, etc)
+/// @param {Color} $bg [var(--control-bg)] - Background color
+/// @param {String} $border [var(--control-border)] - Border style
+@mixin control-base($bg: var(--control-bg), $border: var(--control-border)) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--control-height);
+  min-height: var(--control-height);
+  border-radius: var(--control-radius-md);
+  padding-inline: var(--control-padding-x);
+  background: $bg;
+  border: $border;
+  font-size: var(--control-font-md);
+  line-height: 1;
+  vertical-align: middle;
+  transition: $transition-default;
+}
+
+// Base para componentes genéricos (botões, links, etc)
+@mixin component-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  border: none;
+  box-sizing: border-box;
+  transition: $transition-default;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+// Estado disabled
+@mixin disabled-state($opacity: 0.6) {
+  &:disabled,
+  &.disabled {
+    opacity: $opacity;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+// Estilo disabled com transformações
+@mixin disabledStyle {
+  opacity: 0.7;
+  cursor: not-allowed;
+
+  &:hover {
+    transform: none;
+  }
+}
+
+// Loading state para botões
+@mixin loading-state {
+  &.loading {
+    pointer-events: none;
+    position: relative;
+
+    // Esconde o conteúdo durante loading
+    > *:not(.loader) {
+      visibility: hidden;
+    }
+  }
+}
+
+// Reset completo de botão
+@mixin button-reset {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+
+  &:focus {
+    outline: none;
+  }
+}

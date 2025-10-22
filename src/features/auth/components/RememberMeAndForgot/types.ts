@@ -1,4 +1,4 @@
-import { UserRole } from "@shared/types/auth/userRole";
+import { UserRole } from "@/shared/types/auth/userRole.types";
 
 export interface RememberMeAndForgotProps {
     remember: boolean;

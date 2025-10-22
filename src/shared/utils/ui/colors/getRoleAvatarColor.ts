@@ -1,4 +1,4 @@
-import { UserRole } from "@shared/types/auth/userRole";
+import { UserRole } from "@/shared/types/auth/userRole.types";
 
 /**
  * Retorna uma cor hexadecimal associada ao papel do usuário.

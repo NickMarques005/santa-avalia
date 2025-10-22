@@ -1,0 +1,13 @@
+.myEventsGridWrapper {
+  flex: 1;
+  height: 100%;
+  width: 100%;
+  padding: 1rem;
+}
+
+.myEventsGrid {
+  width: 100%;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  box-sizing: border-box;
+}

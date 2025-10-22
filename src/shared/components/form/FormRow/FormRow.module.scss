@@ -1,0 +1,21 @@
+.row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--formrow-gap, 1rem);
+  align-items: start;
+  justify-items: start;
+  min-width: 0;
+
+  /* garante que cada filho tenha o comportamento esperado (overflow controlado) */
+  & > * {
+    min-width: 0;
+  }
+}
+
+/* quando telas pequenas for forçar coluna única */
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr !important;
+  }
+}

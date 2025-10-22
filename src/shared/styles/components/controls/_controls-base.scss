@@ -1,0 +1,120 @@
+@use "../../tokens/controls.tokens";
+
+.control-base {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--control-height);
+    min-height: var(--control-height);
+    border-radius: var(--control-radius-md);
+    padding-inline: var(--control-padding-x);
+    background: var(--bg, #fff);
+    border: var(--control-border);
+    font-size: var(--control-font-md);
+    line-height: 1;
+    vertical-align: middle;
+}
+
+/* Input wrapper (container) */
+.input-wrapper {
+    @extend .control-base;
+    padding-inline: var(--control-padding-x);
+
+    /* input interno ocupa toda altura */
+    >input {
+        height: 100%;
+        border: none;
+        outline: none;
+        padding: 0;
+        /* sem padding vertical */
+        background: transparent;
+        font-size: inherit;
+        color: inherit;
+        min-width: 0;
+        /* para truncamento dentro de flex */
+    }
+
+    /* icon inside left */
+    .icon-left {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--control-icon-size-md);
+        height: var(--control-icon-size-md);
+    }
+
+    /* clear button */
+    .clear-btn {
+        margin-left: 8px;
+        padding: 6px;
+        border-radius: 8px;
+        background: transparent;
+        border: none;
+    }
+
+    &:focus-within {
+        box-shadow: var(--control-focus-ring);
+        border-color: #cd2222;
+    }
+}
+
+/* Button base (mantém mesma altura) */
+.btn-base {
+    @extend .control-base;
+    padding-inline: 12px;
+    cursor: pointer;
+    justify-content: center;
+    user-select: none;
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+/* variants */
+.btn-filled {
+    background: #cd2222;
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 6px 18px rgba(205, 34, 34, 0.12);
+}
+
+.btn-outlined {
+    background: transparent;
+    color: #222;
+    border-color: #e5e5e5;
+}
+
+.btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: #222;
+}
+
+/* sizes (override token vars) */
+.xs {
+    --control-height: 36px;
+    --control-font-md: 13px;
+    --control-icon-size-md: 16px;
+}
+
+.sm {
+    --control-height: 40px;
+    --control-font-md: 14px;
+    --control-icon-size-md: 18px;
+}
+
+.md {
+    --control-height: 44px;
+    --control-font-md: 15px;
+    --control-icon-size-md: 20px;
+}
+
+.lg {
+    --control-height: 52px;
+    --control-font-md: 16px;
+    --control-icon-size-md: 22px;
+}

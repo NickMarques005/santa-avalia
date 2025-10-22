@@ -1,0 +1,51 @@
+.header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.leftContent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+.title {
+    margin: 0;
+    font-size: $font-size-xl;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.description {
+    margin: 0;
+    font-size: 1rem;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.rightContent {
+    display: flex;
+    align-items: center;
+}
+
+@include is-tablet-small-down {
+
+    .header {
+        flex-direction: column;
+        text-align: center;
+        padding-block: 1rem;
+    }
+
+    .title {
+        font-size: $font-size-xl;
+    }
+
+    .description {
+        font-size: 0.9rem;
+    }
+}

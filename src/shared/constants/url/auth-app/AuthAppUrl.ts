@@ -1,0 +1,1 @@
+export const AuthAppUrl = import.meta.env.VITE_SANTA_AVALIA_AUTH_APP_URL;

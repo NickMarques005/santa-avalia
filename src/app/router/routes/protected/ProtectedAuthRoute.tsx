@@ -1,12 +1,10 @@
 import { Navigate, useLocation } from "react-router-dom";
-import { useUserRole } from "@/app/providers/auth/UserRoleProvider";
 import { JSX } from "react";
-import AuthPaths from "@/resources/paths/authPaths";
-import { useUser } from "@/app/providers/user/UserProvider";
+import { AuthPaths } from "@/shared/constants/paths/authPaths";
+import { useUserRole } from "@/app/contexts/global/auth/UserRoleContext";
 
 const ProtectedAuthRoute = ({ children }: { children: JSX.Element }) => {
     const { userRole } = useUserRole();
-    const { } = useUser();
     const location = useLocation();
 
     if (!userRole) {

@@ -1,0 +1,31 @@
+import { useUser } from "@/app/contexts/global/user/UserContext";
+import { useEffect } from "react";
+import WaitPage from "@/features/wait/pages/WaitPage";
+import { Outlet } from "react-router-dom";
+import { useAuthAppNavigation } from "@/shared/hooks/navigation/nav-types/useAuthAppNavigation";
+
+const AppAuthorizationShell = () => {
+    const { user, userLoading, verifySessionUser } = useUser();
+    const { hardNavigateToSignIn } = useAuthAppNavigation();
+
+    const handleUserVerificationOnApp = async () => {
+        if (!user) {
+            const result = await verifySessionUser();
+            if (!result?.success) {
+                hardNavigateToSignIn();
+            }
+        }
+    }
+
+    useEffect(() => {
+        handleUserVerificationOnApp();
+    }, [user]);
+
+    if (userLoading || !user) {
+        return <WaitPage />;
+    }
+
+    return <Outlet />;
+};
+
+export default AppAuthorizationShell;

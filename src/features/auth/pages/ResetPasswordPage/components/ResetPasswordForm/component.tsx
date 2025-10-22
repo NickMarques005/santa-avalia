@@ -9,14 +9,16 @@ const ResetPasswordForm = () => {
     const {
         password,
         confirmPassword,
-        errorMessage,
+        errors,
         passwordChanged,
         showPasswords,
+        isLoading,
         handleChangePassword,
         handleChangeConfirmPassword,
         handleResetPassword,
         hardNavigateToSignIn,
-        togglePasswordVisibility
+        togglePasswordVisibility,
+        validateResetPasswordField
     } = useResetPasswordFormHandling();
 
     if (passwordChanged) {
@@ -29,6 +31,7 @@ const ResetPasswordForm = () => {
     const passwordIconRight = showPasswords.password ? "FaEyeSlash" : "FaEye";
     const confirmPasswordIconRight = showPasswords.confirmPassword ? "FaEyeSlash" : "FaEye";
 
+
     return (
         <div className={styles.formContainer}>
             <div className={styles.textContainer}>
@@ -38,7 +41,7 @@ const ResetPasswordForm = () => {
                 </p>
             </div>
 
-            <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
+            <form className={styles.form} onSubmit={handleResetPassword}>
                 <div className={styles.inputsContainer}>
                     <FormInputField
                         id="new-password"
@@ -48,11 +51,15 @@ const ResetPasswordForm = () => {
                         iconColor="#A29E9E"
                         value={password}
                         onChange={handleChangePassword}
-                        title={"Nova Senha"}
-                        showTitle={true}
+                        onBlur={() => validateResetPasswordField("password")}
+                        title="Nova Senha"
+                        showTitle
                         iconRightName={passwordIconRight}
                         onIconRightPress={() => togglePasswordVisibility("password")}
+                        errorMessage={errors.password}
+                        disabled={isLoading}
                     />
+
                     <FormInputField
                         id="confirm-password"
                         type={confirmPasswordType}
@@ -61,10 +68,13 @@ const ResetPasswordForm = () => {
                         iconColor="#A29E9E"
                         value={confirmPassword}
                         onChange={handleChangeConfirmPassword}
-                        showTitle={true}
-                        title={"Confirmar Senha"}
+                        onBlur={() => validateResetPasswordField("confirmPassword")}
+                        title="Confirmar Senha"
+                        showTitle
                         iconRightName={confirmPasswordIconRight}
                         onIconRightPress={() => togglePasswordVisibility("confirmPassword")}
+                        errorMessage={errors.confirmPassword}
+                        disabled={isLoading}
                     />
                 </div>
 
@@ -72,15 +82,11 @@ const ResetPasswordForm = () => {
                     <BaseButton
                         type="submit"
                         textLabel="Alterar"
-                        onClick={handleResetPassword}
+                        disabled={isLoading}
+                        loading={isLoading}
                     />
                 </div>
-
-                {errorMessage && (
-                    <span className={styles.errorMessage}>Houve um erro: {errorMessage}</span>
-                )}
             </form>
-
         </div>
     );
 };

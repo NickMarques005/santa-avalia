@@ -1,0 +1,15 @@
+.listContainer {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-y: scroll;
+  @include custom-scrollbar(null, transparent, 4px);
+}
+
+.listWrap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}

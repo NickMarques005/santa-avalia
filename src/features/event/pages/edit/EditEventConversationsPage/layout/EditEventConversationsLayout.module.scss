@@ -1,0 +1,105 @@
+.content {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sections {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.addButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    background: linear-gradient(135deg, #7c2d3a 0%, #991b1b 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(124, 45, 58, 0.2);
+
+    &:hover {
+        background: linear-gradient(135deg, #991b1b 0%, #7c2d3a 100%);
+        box-shadow: 0 4px 8px rgba(124, 45, 58, 0.3);
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.pinnedContent {
+    margin-top: 1rem;
+}
+
+.pinnedList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.conversationsContent {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.lastMessagesContent {
+    margin-top: 1rem;
+}
+
+.virtualizedListWrapper {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.07);
+}
+
+.virtualizedList {
+    padding: 0.5rem;
+
+    &>div {
+        padding: 0.375rem 0;
+    }
+}
+
+@include is-tablet-small-down {
+    .content {
+        padding: 0;
+        gap: 1.5rem;
+    }
+
+    .sections {
+        gap: 1.5rem;
+    }
+
+    .addButton {
+        padding: 0.5rem 1rem;
+        font-size: 0.8125rem;
+
+        span {
+            display: none;
+        }
+    }
+
+    .conversationsContent {
+        padding: 0.75rem;
+    }
+
+    .virtualizedListWrapper {
+        max-height: 500px;
+    }
+}

@@ -1,0 +1,7 @@
+.viewContent {
+    padding: 0 1.5rem;
+
+    @include is-tablet-small-down {
+        padding: 0 1rem;
+    }
+}

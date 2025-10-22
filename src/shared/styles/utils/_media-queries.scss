@@ -1,124 +1,304 @@
-@use "./breakpoints" as *;
+@use "../tokens/breakpoints.tokens" as *;
 @use "sass:map";
+@use "sass:list";
 
-// Mixin principal para media queries responsivos
-@mixin respond($device, $type: 'max') {
+/* --- Helpers --- */
+@function _get-breakpoint($device) {
   @if not map.has-key($breakpoints, $device) {
-    @error "Dispositivo '#{$device}' não encontrado. Dispositivos disponíveis: #{map-keys($breakpoints)}";
+    @error "Dispositivo '#{$device}' não encontrado. Dispositivos disponíveis: #{map.keys($breakpoints)}";
   }
 
-  $breakpoint: map.get($breakpoints, $device);
-  
-  @if $type == 'max' {
-    @media (max-width: $breakpoint) {
+  @return map.get($breakpoints, $device);
+}
+
+/* pega breakpoint anterior (ou null) */
+@function _get-prev-breakpoint($device) {
+  $keys: map.keys($breakpoints);
+  $pos: list.index($keys, $device);
+
+  @if $pos ==null {
+    @error "Dispositivo '#{$device}' não encontrado em map.keys($breakpoints).";
+  }
+
+  @if $pos >1 {
+    $prevKey: list.nth($keys, $pos - 1);
+    @return map.get($breakpoints, $prevKey);
+  }
+
+  @return null;
+}
+
+/* --- respond genérico --- */
+/* tipos: 'max' (<=), 'min' (>= breakpoint+1px), 'only' (faixa prev+1 .. bp), 'between' (entre dois breakpoints) */
+@mixin respond($device, $type: 'max', $toDevice: null) {
+  $bp: _get-breakpoint($device);
+  $prev: _get-prev-breakpoint($device);
+
+  @if $type =='max' {
+    @media (max-width: $bp) {
       @content;
     }
-  } @else if $type == 'min' {
-    @media (min-width: #{$breakpoint + 1px}) {
+  }
+
+  @else if $type =='min' {
+    $minVal: $bp + 1px;
+
+    @media (min-width: $minVal) {
       @content;
     }
-  } @else if $type == 'only' {
-    @if $device == 'mobile-small' {
-      @media (max-width: $mobile-small) {
-        @content;
-      }
-    } @else if $device == 'mobile' {
-      @media (min-width: #{$mobile-small + 1px}) and (max-width: $mobile) {
-        @content;
-      }
-    } @else if $device == 'mobile-large' {
-      @media (min-width: #{$mobile + 1px}) and (max-width: $mobile-large) {
-        @content;
-      }
-    } @else if $device == 'tablet-small' {
-      @media (min-width: #{$mobile-large + 1px}) and (max-width: $tablet-small) {
-        @content;
-      }
-    } @else if $device == 'tablet' {
-      @media (min-width: #{$tablet-small + 1px}) and (max-width: $tablet) {
-        @content;
-      }
-    } @else if $device == 'tablet-large' {
-      @media (min-width: #{$tablet + 1px}) and (max-width: $tablet-large) {
-        @content;
-      }
-    } @else if $device == 'laptop' {
-      @media (min-width: #{$tablet-large + 1px}) and (max-width: $laptop) {
-        @content;
-      }
-    } @else if $device == 'laptop-large' {
-      @media (min-width: #{$laptop + 1px}) and (max-width: $laptop-large) {
-        @content;
-      }
-    } @else if $device == 'desktop' {
-      @media (min-width: #{$laptop-large + 1px}) and (max-width: $desktop) {
-        @content;
-      }
-    } @else if $device == 'desktop-large' {
-      @media (min-width: #{$desktop + 1px}) {
+  }
+
+  @else if $type =='only' {
+    @if $prev ==null {
+      @media (max-width: $bp) {
         @content;
       }
     }
+
+    @else {
+      $minVal: $prev + 1px;
+
+      @media (min-width: $minVal) and (max-width: $bp) {
+        @content;
+      }
+    }
+  }
+
+  @else if $type =='between' {
+    @if $toDevice ==null {
+      @error "Para 'between' você deve passar o segundo dispositivo: @include respond('tablet','between','desktop')";
+    }
+
+    $toBp: _get-breakpoint($toDevice);
+    $fromVal: if($bp < $toBp, $bp, $toBp);
+    $toVal: if($bp < $toBp, $toBp, $bp);
+    $minVal: $fromVal + 1px;
+
+    @media (min-width: $minVal) and (max-width: $toVal) {
+      @content;
+    }
+  }
+
+  @else {
+    @error "Tipo '#{$type}' inválido em respond(). Tipos suportados: max, min, only, between.";
   }
 }
 
-// Mixins Media Queries Convencionais
+/* --- Mixins utilitários genéricos --- */
+@mixin is-down($device) {
+  @include respond($device, 'max') {
+    @content;
+  }
+}
+
+@mixin is-up($device) {
+  @include respond($device, 'min') {
+    @content;
+  }
+}
+
+@mixin is-only($device) {
+  @include respond($device, 'only') {
+    @content;
+  }
+}
+
+@mixin is-between($fromDevice, $toDevice) {
+  @include respond($fromDevice, 'between', $toDevice) {
+    @content;
+  }
+}
+
+/*----
+   Mixins nomeados
+---*/
+
+/* MOBILE SMALL */
 @mixin is-mobile-small-down {
-  @include respond('mobile-small', 'max') {
+  @include is-down('mobile-small') {
     @content;
   }
 }
 
+@mixin is-mobile-small-up {
+  @include is-up('mobile-small') {
+    @content;
+  }
+}
+
+@mixin is-mobile-small-only {
+  @include is-only('mobile-small') {
+    @content;
+  }
+}
+
+/* MOBILE */
 @mixin is-mobile-down {
-  @include respond('mobile', 'max') {
+  @include is-down('mobile') {
     @content;
   }
 }
 
+@mixin is-mobile-up {
+  @include is-up('mobile') {
+    @content;
+  }
+}
+
+@mixin is-mobile-only {
+  @include is-only('mobile') {
+    @content;
+  }
+}
+
+/* MOBILE LARGE */
 @mixin is-mobile-large-down {
-  @include respond('mobile-large', 'max') {
+  @include is-down('mobile-large') {
     @content;
   }
 }
 
+@mixin is-mobile-large-up {
+  @include is-up('mobile-large') {
+    @content;
+  }
+}
+
+@mixin is-mobile-large-only {
+  @include is-only('mobile-large') {
+    @content;
+  }
+}
+
+/* TABLET SMALL */
 @mixin is-tablet-small-down {
-  @include respond('tablet-small', 'max') {
+  @include is-down('tablet-small') {
     @content;
   }
 }
 
+@mixin is-tablet-small-up {
+  @include is-up('tablet-small') {
+    @content;
+  }
+}
+
+@mixin is-tablet-small-only {
+  @include is-only('tablet-small') {
+    @content;
+  }
+}
+
+/* TABLET */
 @mixin is-tablet-down {
-  @include respond('tablet', 'max') {
+  @include is-down('tablet') {
     @content;
   }
 }
 
+@mixin is-tablet-up {
+  @include is-up('tablet') {
+    @content;
+  }
+}
+
+@mixin is-tablet-only {
+  @include is-only('tablet') {
+    @content;
+  }
+}
+
+/* TABLET LARGE */
 @mixin is-tablet-large-down {
-  @include respond('tablet-large', 'max') {
+  @include is-down('tablet-large') {
     @content;
   }
 }
 
+@mixin is-tablet-large-up {
+  @include is-up('tablet-large') {
+    @content;
+  }
+}
+
+@mixin is-tablet-large-only {
+  @include is-only('tablet-large') {
+    @content;
+  }
+}
+
+/* LAPTOP */
 @mixin is-laptop-down {
-  @include respond('laptop', 'max') {
+  @include is-down('laptop') {
     @content;
   }
 }
 
+@mixin is-laptop-up {
+  @include is-up('laptop') {
+    @content;
+  }
+}
+
+@mixin is-laptop-only {
+  @include is-only('laptop') {
+    @content;
+  }
+}
+
+/* LAPTOP LARGE */
 @mixin is-laptop-large-down {
-  @include respond('laptop-large', 'max') {
+  @include is-down('laptop-large') {
     @content;
   }
 }
 
+@mixin is-laptop-large-up {
+  @include is-up('laptop-large') {
+    @content;
+  }
+}
+
+@mixin is-laptop-large-only {
+  @include is-only('laptop-large') {
+    @content;
+  }
+}
+
+/* DESKTOP */
 @mixin is-desktop-down {
-  @include respond('desktop', 'max') {
+  @include is-down('desktop') {
     @content;
   }
 }
 
+@mixin is-desktop-up {
+  @include is-up('desktop') {
+    @content;
+  }
+}
+
+@mixin is-desktop-only {
+  @include is-only('desktop') {
+    @content;
+  }
+}
+
+/* DESKTOP LARGE */
 @mixin is-desktop-large-down {
-  @include respond('desktop-large', 'min') {
+  @include is-down('desktop-large') {
+    @content;
+  }
+}
+
+@mixin is-desktop-large-up {
+  @include is-up('desktop-large') {
+    @content;
+  }
+}
+
+@mixin is-desktop-large-only {
+  @include is-only('desktop-large') {
     @content;
   }
 }

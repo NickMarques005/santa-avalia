@@ -1,8 +1,20 @@
+@keyframes rotateGlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotatingBoxShadow {
+  
+}
+
 .section {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background-color: #f8f8f8;
   gap: 3rem;
 }
 
@@ -12,8 +24,9 @@
   align-items: center;
   max-width: 1200px;
   width: 100%;
-  gap: 3rem;
+  gap: 5rem;
   margin: 0 auto;
+  position: relative;
 
   @include is-tablet-down {
     grid-template-columns: 1fr;
@@ -27,46 +40,92 @@
   }
 }
 
-.imageWrapper {
-  position: relative;
+.cardContainer {
   width: 100%;
-  height: 100%;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 2;
+  animation: rotatingBoxShadow 4s linear infinite;
+  /* Enable 3d transform perspective */
+  perspective: 1000px;
+  /* Preserve 3d children */
+  transform-style: preserve-3d;
+  cursor: pointer;
+  will-change: transform;
+  user-select: none;
+  background-color: rgba(255, 255, 255, 0.1);
+
+  box-shadow:
+    30px 0 90px rgba(240, 74, 74, 0.4),
+    15px 0 60px rgba(186, 22, 74, 0.3),
+    inset 10px 0 30px rgba(255, 213, 213, 0.2);
 
   &::before {
     content: '';
     position: absolute;
-    width: 30rem;
-    height: 22rem;
-    background: radial-gradient(
-      circle at 20% 20%,
-      rgb(152, 66, 93),
-      rgb(201, 77, 77) 100%
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: conic-gradient(
+      from 0deg,
+      #ff4f4f,
+      #fd5255,
+      #ffb9b9,
+      #ff4f52,
+      #ff2f2f
     );
-    border-radius: 60% 40% 60% 40% / 50% 60% 40% 50%;
-    z-index: 1;
-    opacity: 0;
+    filter: blur(50px);
+    animation: rotateGlow 4s linear infinite;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+}
 
-    @include is-tablet-down {
-      width: 80%;
-      height: 80%;
-    }
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 1.8rem;
+  background: radial-gradient(circle at top right, #ff4b4b72 10%, #4c0d0d 90%);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 90, 90, 0.6),
+    0 0 30px rgba(255, 50, 50, 0.5),
+    0 0 60px rgba(255, 20, 20, 0.3);
+  overflow: hidden;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+
+  .imageShadow {
+    position: absolute;
+    border-radius: inherit;
+    filter: blur(3px);
+    opacity: 0.25;
+    pointer-events: none;
+    user-select: none;
+    mix-blend-mode: multiply; // tente também "overlay" ou "soft-light" para testar efeitos
+    transition: filter 0.3s ease;
+    width: 110%;
   }
 }
 
 .image {
-  width: 100%;
+  width: 110%;
   object-fit: contain;
   z-index: 2;
   position: relative;
   padding: 2.5rem;
+  will-change: transform;
+  transition: transform 0.3s ease;
 
   @include is-tablet-down {
     width: 80%;
-    
   }
 
   @include is-mobile-large-down {
@@ -77,8 +136,9 @@
 
 .textWrapper {
   h2 {
-    font-size: clamp(1.65rem, 4.5vw, 2.05rem);
-    color: #a83234;
+    font-size: 2rem;
+    font-weight: $font-weight-regular;
+    color: #ffffff;
     margin-bottom: 1.5rem;
 
     @include is-mobile-down {
@@ -88,8 +148,8 @@
   }
 
   p {
-    font-size: clamp(1rem, 2.8vw, 1.2rem);
-    line-height: 1.7;
-    color: #333;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #cbcbcb;
   }
 }

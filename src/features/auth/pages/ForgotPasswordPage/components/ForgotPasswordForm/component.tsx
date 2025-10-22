@@ -5,15 +5,17 @@ import images from "@/shared/utils/ui/images/images";
 import { ForgotPasswordFormProps } from "./types";
 import { useForgotPasswordFormHandling } from "./hooks/useForgotPasswordFormHandling";
 
-const ForgotPasswordForm = ({ 
+const ForgotPasswordForm = ({
     onSuccessEmailSend
 }: ForgotPasswordFormProps) => {
 
-    const { 
+    const {
         email, errorMessage,
         handleChangeEmail,
-        handleSendEmail,
-        hardNavigateToSignIn
+        handleSubmitForm,
+        hardNavigateToSignIn,
+        validateForgotPasswordField,
+        isLoading
     } = useForgotPasswordFormHandling({ onSuccessEmailSend });
 
     return (
@@ -34,7 +36,7 @@ const ForgotPasswordForm = ({
                     </p>
                 </div>
 
-                <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
+                <form className={styles.form} onSubmit={handleSubmitForm}>
                     <FormInputField
                         id="email"
                         type="email"
@@ -43,14 +45,18 @@ const ForgotPasswordForm = ({
                         iconColor="#A29E9E"
                         value={email}
                         onChange={handleChangeEmail}
+                        onBlur={() => validateForgotPasswordField("email")}
                         errorMessage={errorMessage}
+                        disabled={isLoading}
                     />
                     <div className={styles.formListButton}>
-                        <BaseButton type="submit" textLabel="Enviar" onClick={handleSendEmail} />
+                        <BaseButton type="submit" textLabel="Enviar" disabled={isLoading} />
                         <BaseButton
                             textLabel="Voltar ao Login"
                             onClick={hardNavigateToSignIn}
                             variant="outlined"
+                            disabled={isLoading}
+                            loading={isLoading}
                         />
                     </div>
                 </form>

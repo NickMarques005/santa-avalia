@@ -2,13 +2,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  line-height: 1;
+  vertical-align: middle;
+
+  color: var(--icon-color, #666666);
+
+  transition: color 220ms ease, transform 180ms ease;
 }
 
 .hasHover {
   cursor: pointer;
-  transition: transform 0.2s ease;
 
   &:hover {
-    transform: scale(1.1);
+    color: var(--icon-hover-color, #ded5d5);
+    transform: scale(1.05);
+  }
+
+  &:focus {
+    outline: none;
+    color: var(--icon-hover-color, #ded5d5);
+    transform: scale(1.05);
   }
 }

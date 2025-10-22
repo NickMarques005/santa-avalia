@@ -1,0 +1,75 @@
+.group {
+  display: flex;
+  flex-direction: column;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 0.4rem;
+  padding-inline: 0.5rem;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.label, .title {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.labelWrapper, .titleWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.labelWrapper > :first-child,
+.titleWrapper > :first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.labelText, .titleText {
+  font-size: $font-size-md;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.descriptionInline {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+@include is-mobile-large-down {
+  .title {
+    margin-top: $spacing-2xs;
+  }
+
+  .headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .smallContent {
+    align-self: stretch;
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+}

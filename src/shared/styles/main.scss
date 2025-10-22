@@ -1,0 +1,7 @@
+// Variaveis de estilos globais
+@use "./vars/generate-controls-vars"; // Controls
+@use "./vars/generate-scrollbar-vars"; // Scrollbar
+@use "./vars/generate-theme-vars"; // Tema
+
+// global styles (reset, base, tipografia)
+@use "./global";

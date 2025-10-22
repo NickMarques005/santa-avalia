@@ -1,42 +1,18 @@
-@use "sass:map";
-
-$theme-colors: (
-  default: #f85858,
-  admin: #6090ff,
-);
-
 .container {
   display: flex;
   align-items: center;
-  border: 1.5px solid #9e9cc1;
-  border-radius: 8px;
-  background-color: #f3f3f3;
-  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  padding: 0;
   width: 100%;
   gap: 0.5rem;
   box-sizing: border-box;
   position: relative;
-  overflow-x: hidden;
 
   &.disabled {
     opacity: 0.6;
     pointer-events: none;
-  }
-
-  &.default {
-    background-color: #f3f3f3;
-    border: 1.5px solid #9e9cc1;
-  }
-
-  &.custom-white {
-    background-color: white;
-    border: 1.5px solid #d1d1d1;
-  }
-
-  @each $theme, $color in $theme-colors {
-    &.theme-#{$theme}:focus-within {
-      border-color: $color;
-    }
   }
 }
 

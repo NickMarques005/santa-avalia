@@ -1,0 +1,160 @@
+.messageContainer {
+  display: flex;
+  padding-inline: 10px;
+  align-items: flex-start;
+  margin-block: 10px;
+
+  &.own {
+    justify-content: flex-end;
+  }
+
+  &.other {
+    justify-content: flex-start;
+  }
+
+  &.firstOfGroup {
+    margin-bottom: 4px;
+
+    .bubble {
+      &.own {
+        &::before {
+          content: "";
+          position: absolute;
+          top: 0px;
+          right: -5px;
+          width: 0;
+          height: 0;
+          border-bottom: 8px solid transparent;
+          border-left: 8px solid #c21515;
+        }
+      }
+
+      &.other {
+        &::before {
+          content: "";
+          position: absolute;
+          top: 0px;
+          left: -5px;
+          width: 0;
+          height: 0;
+          border-bottom: 8px solid transparent;
+          border-right: 8px solid #f4efef;
+        }
+      }
+    }
+  }
+
+  &.lastOfGroup {
+    margin-top: 4px;
+  }
+
+  &.singleMessage {
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+    .bubble {
+      &.own {
+        &::before {
+          content: "";
+          position: absolute;
+          top: 0px;
+          right: -5px;
+          width: 0;
+          height: 0;
+          border-bottom: 8px solid transparent;
+          border-left: 8px solid #c21515;
+        }
+      }
+
+      &.other {
+        &::before {
+          content: "";
+          position: absolute;
+          top: 0px;
+          left: -5px;
+          width: 0;
+          height: 0;
+          border-bottom: 8px solid transparent;
+          border-right: 8px solid #f4efef;
+        }
+      }
+    }
+  }
+
+  &.middleMessage {
+    margin-block: 4px;
+  }
+}
+
+.avatar {
+  min-width: 36px;
+  margin-right: 8px;
+}
+
+.bubbleContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &.own {
+    align-items: flex-end;
+  }
+
+  &.other {
+    align-items: flex-start;
+  }
+}
+
+.senderName {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #666;
+  margin-left: 6px;
+}
+
+.bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  max-width: 70%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &.own {
+    border-top-right-radius: 0;
+    background-color: #c21515;
+    color: white;
+  }
+
+  &.other {
+    border-top-left-radius: 0;
+    background-color: #f4efef;
+    color: black;
+  }
+
+  .messageContent {
+    font-size: $font-size-sm;
+
+    &.own {
+      color: white;
+    }
+
+    &.other {
+      color: black;
+    }
+  }
+
+  .timestamp {
+    font-size: 0.75rem;
+    align-self: flex-end;
+
+    &.own {
+      color: #f6e9e9ff;
+    }
+
+    &.other {
+      color: #888;
+    }
+  }
+}

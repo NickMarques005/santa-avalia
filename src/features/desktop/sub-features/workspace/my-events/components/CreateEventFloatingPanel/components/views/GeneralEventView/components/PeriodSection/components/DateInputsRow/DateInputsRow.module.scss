@@ -1,0 +1,178 @@
+@use "sass:map";
+@use "sass:color";
+
+/* mapas esperados (se já estão definidos globalmente você pode removê-los daqui) */
+$theme-colors: (
+    default: #f3f3f3,
+    settings: #f8f8f8,
+    form: #f7f7f7,
+    admin: #f2f6fc,
+    light: #fdfdfd
+);
+
+$theme-borders: (
+    default: #f04a4a,
+    settings: #585757,
+    form: #c2c2f2,
+    admin: #6090ff,
+    light: #ff7b7b
+);
+
+/* Container geral para a linha */
+.globalDatesRow {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Cada coluna (start / end) */
+.globalDate {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: $spacing-lg;
+}
+
+.startDateContainer {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+}
+
+.switchContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 0.8rem;
+    border: 1px solid #dfdfdf;
+    border-radius: 0.5rem;
+    height: 40px;
+}
+
+/* label textual */
+.inputLabel {
+    font-size: 0.875rem;
+    color: #374151;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+/* wrapper que imita FormInputField.inputWrapper */
+.inputWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0.7rem 0.9rem;
+    border-radius: 10px;
+    border: 1.25px solid #e6e6e6;
+    background-color: map.get($theme-colors, default);
+    transition: border-color 0.14s ease, box-shadow 0.12s ease, transform 0.12s ease;
+    min-height: 44px;
+    box-sizing: border-box;
+
+    &:hover {
+        border-color: #cfcfcf;
+    }
+
+    &:focus-within {
+        transform: translateY(-1px);
+    }
+}
+
+/* campo de data/hora de fato */
+.dateInput,
+.timeInput {
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    background: transparent;
+    font-size: 0.95rem;
+    color: #111827;
+    outline: none;
+    width: 100%;
+    padding: 0;
+    /* wrapper já tem padding */
+    margin: 0;
+    box-sizing: border-box;
+    font-weight: 600;
+}
+
+/* placeholder / disabled */
+.dateInput::placeholder,
+.timeInput::placeholder {
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.dateInput:disabled,
+.timeInput:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* espaço à direita para o indicador do calendário (WebKit) */
+.dateInput,
+.timeInput {
+    padding-right: 0.6rem;
+}
+
+/* foco visual do wrapper */
+.inputWrapper:focus-within {
+    border-color: map.get($theme-borders, form);
+    box-shadow: 0 10px 28px rgba(196, 43, 43, 0.06);
+}
+
+/* estilos para o indicador do date/time nas engines webkit (apenas visual) */
+.dateInput::-webkit-calendar-picker-indicator,
+.timeInput::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: saturate(0.8) contrast(0.95);
+    opacity: 0.95;
+}
+
+/* esconder botões indesejados no webkit */
+.dateInput::-webkit-clear-button,
+.dateInput::-webkit-inner-spin-button,
+.timeInput::-webkit-clear-button,
+.timeInput::-webkit-inner-spin-button {
+    display: none;
+}
+
+/* tema variants (loop) */
+@each $theme, $bg in $theme-colors {
+    .inputWrapper {
+        .theme-#{$theme} {
+            background-color: $bg;
+
+            &:focus-within {
+                border-color: map.get($theme-borders, $theme);
+            }
+        }
+    }
+}
+
+/* Botão/ícone à direita (caso queria inserir um ícone com position absolute) */
+.iconRight {
+    position: absolute;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+/* responsividade */
+@media (max-width: 720px) {
+    .globalDatesRow {
+        gap: 0.6rem;
+    }
+
+    .globalDate {
+        max-width: none;
+        min-width: 0;
+        width: 100%;
+    }
+}

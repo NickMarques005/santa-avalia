@@ -1,25 +1,24 @@
-import { useAuthNavigation } from "@/shared/hooks/navigation/nav-types/useAuthNavigation";
-import { NavigationLinkStructure } from "../../types/components/link";
+import { useAuthAppNavigation } from "@/shared/hooks/navigation/nav-types/useAuthAppNavigation";
+import { NavigationLinkStructure } from "../../types/components/link.types";
 
 export const useAuthPageLinks = () => {
 
-    const { navigateToSignUp, navigateToSignIn } = useAuthNavigation();
+    const { hardNavigateToSignUp, hardNavigateToSignIn } = useAuthAppNavigation();
 
     const authenticationNavigationLinks: NavigationLinkStructure[] = [
         {
             label: "Entrar",
-            navigateTo: navigateToSignIn,
-            variant: "dark"
+            navigateTo: hardNavigateToSignIn,
+            variant: "filled-black"
         },
         {
             label: "Criar Conta",
-            navigateTo: navigateToSignUp,
-            variant: "white",
+            navigateTo: hardNavigateToSignUp,
+            variant: "outlined-red",
             toggleVariant: "",
-            isToggle: true
         }
     ]
-    
+
     return authenticationNavigationLinks;
 }
 

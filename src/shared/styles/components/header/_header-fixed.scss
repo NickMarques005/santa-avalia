@@ -1,0 +1,16 @@
+.header-fixed-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-index-header;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  padding-top: env(safe-area-inset-top, 0px);
+  width: calc(100% - var(--app-scrollbar-width, 0px));
+}
+
+.header-fixed-wrapper > * {
+  pointer-events: auto;
+}

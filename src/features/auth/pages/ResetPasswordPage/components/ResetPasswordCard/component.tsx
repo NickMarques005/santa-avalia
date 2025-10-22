@@ -1,7 +1,7 @@
 import images from "@/shared/utils/ui/images/images";
 import ResetPasswordForm from "../ResetPasswordForm";
 import styles from "./ResetPasswordCard.module.scss";
-import { useResponsive } from "@/shared/hooks/ui/useResponsive";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 
 const ResetPasswordCard = () => {
 

@@ -1,0 +1,15 @@
+/**
+ * Tipagem reutilizável para "lado" / "posição" de componentes UI
+ * (drawers, sidebars, modals, popovers, tooltips que tenham um "lado").
+ */
+
+export type UISide = "left" | "right" | "top" | "bottom";
+export type UIAxis = "x" | "y";
+
+/**
+ * Converte um lado (UISide) para o eixo correspondente (x | y).
+ * left/right -> x, top/bottom -> y
+ */
+export const sideToAxis = (side: UISide): UIAxis => {
+  return side === "left" || side === "right" ? "x" : "y";
+};

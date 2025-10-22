@@ -4,6 +4,7 @@ import DesktopSidebarSettingsMenu from "./components/DesktopSidebarSettingsMenu"
 import styles from "./DesktopSidebar.module.scss";
 import { DesktopSidebarProps } from "./types";
 import DesktopSidebarHeader from "./components/DekstopSidebarHeader";
+import { useSidebarControlsBehavior } from "./hooks/useSidebarControlsBehavior";
 
 const DesktopSidebar = ({
   collapsed,
@@ -15,38 +16,58 @@ const DesktopSidebar = ({
   desktopMenuSettingItems,
   user,
   handleOptionClick,
+  toggles
 }: DesktopSidebarProps) => {
+  const { handleBlurWithin, handleFocusWithin,
+    handleMouseEnterSidebar, handleMouseLeaveSidebar,
+    showSidebarControls } = useSidebarControlsBehavior();
+
   return (
-    <Sidebar
-      collapsed={collapsed}
-      rtl={rtl}
-      backgroundColor="transparent"
-      className={`${styles.desktopSidebar} ${collapsed ? styles.desktopSidebarCollapsed : ""}`}
-    >
-      <DesktopSidebarHeader
-        collapsed={collapsed}
-        handleToggleSidebarCollapse={handleToggleSidebarCollapse}
-        handleToggleSidebarRtl={handleToggleSidebarRtl}
-      />
-      <div className={styles.sidebarDivider} />
-      <DesktopSidebarMenu
+    <div
+      className={styles.sidebarWrapper}
+      onMouseEnter={handleMouseEnterSidebar}
+      onMouseLeave={handleMouseLeaveSidebar}
+      onFocus={handleFocusWithin}       // captura focus via teclado
+      onBlur={handleBlurWithin}>
+      <Sidebar
         collapsed={collapsed}
         rtl={rtl}
-        menuItems={desktopMenuItems}
-        desktopLocation={desktopLocation}
-        userRole={user?.role}
-      />
-      <div className={styles.sidebarDivider} />
-      <DesktopSidebarSettingsMenu
-        collapsed={collapsed}
-        settingsItems={desktopMenuSettingItems}
-        accountImageUri={user?.avatar}
-        accountName={user?.name}
-        accountEmail={user?.email}
-        rtl={rtl}
-        handleOptionClick={handleOptionClick}
-      />
-    </Sidebar>
+        collapsedWidth="80px"
+        backgroundColor="transparent"
+        className={`${styles.desktopSidebar} ${collapsed ? styles.desktopSidebarCollapsed : ""}`}
+      >
+        <DesktopSidebarHeader
+          collapsed={collapsed}
+          handleToggleSidebarCollapse={handleToggleSidebarCollapse}
+          handleToggleSidebarRtl={handleToggleSidebarRtl}
+          showControls={showSidebarControls}
+        />
+        <div className={styles.sidebarDivider} />
+
+        <div className={styles.menuWrapper}>
+          <DesktopSidebarMenu
+            collapsed={collapsed}
+            rtl={rtl}
+            menuItems={desktopMenuItems}
+            desktopLocation={desktopLocation}
+            userRole={user?.role}
+          />
+        </div>
+
+        <div className={styles.settingsWrapper}>
+          <DesktopSidebarSettingsMenu
+            collapsed={collapsed}
+            settingsItems={desktopMenuSettingItems}
+            accountImageUri={user?.avatar}
+            accountName={user?.name}
+            accountEmail={user?.email}
+            rtl={rtl}
+            handleOptionClick={handleOptionClick}
+            toggles={toggles}
+          />
+        </div>
+      </Sidebar>
+    </div>
   );
 };
 

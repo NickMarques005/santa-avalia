@@ -1,10 +1,10 @@
-import { useAuthNavigation } from "@/shared/hooks/navigation/nav-types/useAuthNavigation";
+import { useAuthAppNavigation } from "@/shared/hooks/navigation/nav-types/useAuthAppNavigation";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import { useState } from "react";
 
 export const useForgotPasswordLayoutHandling = () => {
     const { hardNavigateToMainRoot } = useMainNavigation();
-    const { hardNavigateToSignIn } = useAuthNavigation();
+    const { hardNavigateToSignIn } = useAuthAppNavigation();
 
     const [emailSent, setEmailSent] = useState<string | null>(null);
 

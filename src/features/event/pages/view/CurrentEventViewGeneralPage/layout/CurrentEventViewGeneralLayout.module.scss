@@ -1,0 +1,20 @@
+
+.viewContainer {
+  width: 100%;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: $mid-screen-width;
+  margin: 0 auto;
+}
+
+.customRow {
+  flex-direction: row;
+
+  @include is-tablet-large-down {
+    flex-direction: column;
+  }
+}

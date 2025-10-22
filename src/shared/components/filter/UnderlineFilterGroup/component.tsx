@@ -1,3 +1,4 @@
+import HorizontalScrollSlider from "../../slider/HorizontalScrollSlider/component";
 import { UnderlineFilterGroupProps } from "./types";
 import styles from "./UnderlineFilterGroup.module.scss";
 import clsx from "clsx";
@@ -8,6 +9,7 @@ const UnderlineFilterGroup = <T extends string>({
   onChange,
 }: UnderlineFilterGroupProps<T>) => {
   return (
+    <HorizontalScrollSlider>
     <div className={styles.filtersContainer}>
       {options.map((option) => (
         <button
@@ -21,6 +23,7 @@ const UnderlineFilterGroup = <T extends string>({
         </button>
       ))}
     </div>
+    </HorizontalScrollSlider>
   );
 };
 

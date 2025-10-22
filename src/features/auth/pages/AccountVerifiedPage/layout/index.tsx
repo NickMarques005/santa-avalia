@@ -1,33 +1,23 @@
-import { useAuthNavigation } from "@/shared/hooks/navigation/nav-types/useAuthNavigation";
-import ExplanationBlock from "@/shared/components/explanation/ExplanationBlock";
-import BaseButton from "@/shared/components/toggle/button/BaseButton";
-import BaseLogoApp from "@/shared/components/logo/BaseLogoApp";
+import { useAuthAppNavigation } from "@/shared/hooks/navigation/nav-types/useAuthAppNavigation";
 import styles from "./AccountVerifiedLayout.module.scss";
 
+import AccountVerifiedHeader from "../components/AccountVerifiedHeader/component";
+import AccountVerifiedTitle from "../components/AccountVerifiedTitle";
+import AccountVerifiedAction from "../components/AccountVerifiedAction";
+import AnimatedSeahorse from "@/shared/components/feedback/AnimatedSeahorse";
+
 const AccountVerifiedLayout = () => {
-  const { navigateToSignIn } = useAuthNavigation();
+  const { hardNavigateToSignIn } = useAuthAppNavigation();
 
   return (
-    <div className={`${styles.container} custom-success-background`}>
+    <div className={`${styles.container}`}>
       <div className={styles.wrapper}>
+        <AccountVerifiedHeader />
         <div className={styles.card}>
-          <BaseLogoApp
-            showLabel={false}
-            type="default"
-            isLink={false}
-            variant="custom-presentation"
-          />
-
-          <div className={styles.explanationContainer}>
-            <ExplanationBlock
-              title="Conta Verificada!"
-              subTitle="Sua conta foi verificada com sucesso. Agora você já pode acessar sua conta."
-            />
-          </div>
-
-          <div className={styles.buttonContainer}>
-            <BaseButton onClick={navigateToSignIn} textLabel="OK" />
-          </div>
+          <AccountVerifiedTitle />
+          <div className={styles.divider} />
+          <AnimatedSeahorse size={150}/>
+          <AccountVerifiedAction onClick={hardNavigateToSignIn} />
         </div>
       </div>
     </div>

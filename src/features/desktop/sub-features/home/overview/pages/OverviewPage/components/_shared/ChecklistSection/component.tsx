@@ -1,0 +1,28 @@
+import React from "react";
+import BaseIcon from "@/shared/components/icon/BaseIcon";
+import styles from "./ChecklistSection.module.scss";
+import { ChecklistSectionProps } from "./types";
+
+const ChecklistSection: React.FC<ChecklistSectionProps> = ({ tasks }) => {
+    return (
+        <div className={styles.container}>
+            <h3 className={styles.title}>Minha Checklist</h3>
+            <ul className={styles.list}>
+                {tasks.map(task => (
+                    <li key={task.id} className={styles.item}>
+                        <BaseIcon
+                            name={task.completed ? "FaRegCircleCheck" : "FaRegCircle"}
+                            size={20}
+                            color={task.completed ? "#60dd6f" : "#ccc"}
+                        />
+                        <span className={task.completed ? styles.done : ""}>
+                            {task.label}
+                        </span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+};
+
+export default ChecklistSection;

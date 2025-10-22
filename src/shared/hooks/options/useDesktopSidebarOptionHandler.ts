@@ -1,17 +1,32 @@
-import { DesktopSidebarMenuKey } from "@/types/components/sidebar";
+import { DesktopSidebarMenuKey } from "@/shared/types/components/sidebar.types";
 
 interface UseDesktopSidebarOptionHandlerParams {
-    logout: () => void;
+    handleNotifications: () => void;
+    handleChat: () => void;
+    handleAccount: () => void;
+    handleAppMenu: () => void;
 }
 
 export const useDesktopSidebarOptionHandler = ({
-    logout
+    handleChat,
+    handleNotifications,
+    handleAccount,
+    handleAppMenu
 }: UseDesktopSidebarOptionHandlerParams) => {
 
     const handleOptionClick = (key: DesktopSidebarMenuKey) => {
         switch (key) {
-            case "logout":
-                logout();
+            case "chat":
+                handleChat();
+                break;
+            case "notifications":
+                handleNotifications();
+                break;
+            case "account":
+                handleAccount();
+                break;
+            case "app":
+                handleAppMenu();
                 break;
             default:
                 console.log("Opção não reconhecida");

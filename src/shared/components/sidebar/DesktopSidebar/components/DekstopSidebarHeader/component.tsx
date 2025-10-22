@@ -1,35 +1,65 @@
+import React from "react";
+import clsx from "clsx";
+import { AnimatePresence, Variants } from "framer-motion";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
-import BaseIcon from "@/shared/components/icon/BaseIcon";
-import CircleLogoApp from "@/shared/components/logo/CircleLogoApp";
+import WrapperLogoApp from "@/shared/components/logo/WrapperLogoApp";
 import { DesktopSidebarHeaderProps } from "./types";
-import styles from './DesktopSidebarHeader.module.scss';
+import styles from "./DesktopSidebarHeader.module.scss";
+import SidebarToggle from "../../../sub-components/SidebarToggle";
+import SidebarToggleList from "../../../sub-components/SidebarToggleList";
 
-const DesktopSidebarHeader = ({
-    collapsed, handleToggleSidebarCollapse,
-    handleToggleSidebarRtl }: DesktopSidebarHeaderProps) => {
+const toggleVariants: Variants = {
+    hidden: { opacity: 0, x: 8, transition: { duration: 0.18 } },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.22 } },
+};
 
+const DesktopSidebarHeader: React.FC<DesktopSidebarHeaderProps & { showControls?: boolean }> = ({
+    collapsed,
+    handleToggleSidebarCollapse,
+    showControls = false,
+}) => {
     const { navigateToMainRoot } = useMainNavigation();
 
     return (
         <div className={styles.sidebarHeader}>
-            <div
-                className={styles.sidebarHeaderToggleContainer}
-                style={{
-                    justifyContent: collapsed ? "center" : "space-between",
-                }}
-            >
-                {!collapsed && (
-                    <button className={styles.sidebarToggle} onClick={handleToggleSidebarRtl}>
-                        <BaseIcon name="FaRetweet" color="#fff" size={24} />
-                    </button>
+            <AnimatePresence>
+                {showControls && (
+                    <SidebarToggleList
+                        key="sidebar-toggle-list"
+                        initial="hidden"
+                        animate="visible"
+                        exit="hidden"
+                        variants={toggleVariants}
+                        collapsed={!!collapsed}
+                        className={clsx(collapsed && styles.collapsed)}
+                        style={{ pointerEvents: showControls ? "auto" : "none" }}
+                        role="toolbar"
+                        aria-label="Controles do sidebar"
+                    >
+                        <SidebarToggle
+                            onClick={handleToggleSidebarCollapse}
+                            ariaLabel={collapsed ? "Expandir painel" : "Recolher painel"}
+                            ariaPressed={!!collapsed}
+                            title={collapsed ? "Expandir painel" : "Recolher painel"}
+                            iconName={collapsed ? "TbMenu" : "TbChevronLeft"}
+                            outlined
+                        />
+                    </SidebarToggleList>
                 )}
-                <button className={styles.sidebarToggle} onClick={handleToggleSidebarCollapse}>
-                    <BaseIcon name={collapsed ? "FaBars" : "FaXmark"} color="#fff" size={24} />
-                </button>
+            </AnimatePresence>
+
+            <div className={styles.logoContainer}>
+                {/* Logo (conteúdo do header) */}
+                <WrapperLogoApp
+                    showLabel={!collapsed}
+                    size={"3rem"}
+                    isLink={true}
+                    navigateTo={() => navigateToMainRoot()}
+                />
             </div>
-            <CircleLogoApp showLabel={!collapsed} isLink={true} navigateTo={() => navigateToMainRoot()} />
+
         </div>
-    )
+    );
 };
 
 export default DesktopSidebarHeader;

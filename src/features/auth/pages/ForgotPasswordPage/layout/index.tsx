@@ -8,7 +8,6 @@ const ForgotPasswordLayout = () => {
 
     const { 
         emailSent,
-        hardNavigateToSignIn,
         hardNavigateToMainRoot,
         handleSuccessEmailSend
     } = useForgotPasswordLayoutHandling();
@@ -25,7 +24,7 @@ const ForgotPasswordLayout = () => {
                     {!emailSent ? (
                         <ForgotPasswordForm onSuccessEmailSend={handleSuccessEmailSend} />
                     ) : (
-                        <EmailSentSection emailSent={emailSent} onBackToLogin={hardNavigateToSignIn} />
+                        <EmailSentSection emailSent={emailSent} />
                     )}
                 </div>
             </div>

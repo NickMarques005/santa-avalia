@@ -6,8 +6,9 @@
   width: 100%;
   position: relative;
   gap: 1rem;
-  background: none;
   z-index: 2;
+  background: transparent;
+  transition: color 0.3s ease;
 }
 
 .coloredBorder {
@@ -45,14 +46,15 @@
   gap: 4px;
   flex: 1;
 
-  strong {
+  strong,
+  p {
     font-size: 1.1rem;
-    color: #222;
+    color: #000; /* cor escura para legibilidade */
+    transition: color 0.3s ease;
   }
 
   p {
     font-size: 1rem;
-    color: #666;
     line-height: 1.4;
   }
 }

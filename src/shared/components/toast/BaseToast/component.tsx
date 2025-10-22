@@ -11,12 +11,13 @@ const BaseToast: React.FC<BaseToastProps> = ({
   visible,
   onDismiss,
   children,
-  revealColor = "#e03b3b", // cor de fallback padrão
+  progressColor = "#e03b3b",
+  borderColor,
 }) => {
   const { progress } = useProgressBarToast();
 
   return (
-    <div
+    <motion.div
       className={clsx(styles.toastContainer, {
         [styles.hide]: !visible,
       })}
@@ -26,26 +27,31 @@ const BaseToast: React.FC<BaseToastProps> = ({
       }}
       role="alert"
       aria-live="assertive"
+      initial={{ opacity: 0, y: 40, scale: 0.8 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 40, scale: 0.8 }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      style={{
+        border: borderColor ? `2px solid ${borderColor}` : undefined
+      }}
     >
-      {/* Overlay animado */}
-      <motion.div
-        className={styles.revealOverlay}
-        initial={{ width: "0%" }}
-        animate={{ width: `${progress}%` }}
-        transition={{ ease: "linear", duration: 0.1 }}
-        style={{
-          background: `linear-gradient(to left, ${revealColor}, #ff5f6d)`,
-        }}
-      />
-
       <div className={styles.contentLayer}>
-        {/* Clone do filho para passar o progresso, se necessário */}
         {React.isValidElement(children) &&
           React.cloneElement(children as React.ReactElement<{ progress: number }>, {
             progress,
           })}
       </div>
-    </div>
+
+      <div className={styles.progressBarContainer}>
+        <motion.div
+          className={styles.progressBar}
+          initial={{ width: "0%" }}
+          animate={{ width: `${progress}%` }}
+          transition={{ ease: "linear", duration: 0.1 }}
+          style={{ background: progressColor }}
+        />
+      </div>
+    </motion.div>
   );
 };
 

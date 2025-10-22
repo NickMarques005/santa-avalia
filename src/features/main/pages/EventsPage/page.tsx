@@ -1,4 +1,4 @@
-import { mockEvents } from '@/shared/mocks/overviewMockData';
+import { mockEvents } from '@/shared/mocks/mainOverviewMockData';
 import { EventsLayout } from './layout';
 import { mockCompletedEvents } from '@/shared/mocks/completedEventsMockData';
 

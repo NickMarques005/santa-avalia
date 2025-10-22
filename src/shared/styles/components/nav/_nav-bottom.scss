@@ -1,0 +1,16 @@
+.nav-bottom-fixed-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-index-bottom-nav;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  padding-bottom: env(safe-area-inset-top, 0px);
+  width: calc(100% - var(--app-scrollbar-width, 0px));
+}
+
+.header-fixed-wrapper > * {
+  pointer-events: auto;
+}

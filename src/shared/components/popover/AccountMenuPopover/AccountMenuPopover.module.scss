@@ -1,0 +1,150 @@
+.popoverContainer {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow:
+    0 8px 20px rgba(32, 8, 100, 0.15),
+    0 0 12px rgba(121, 40, 202, 0.2),
+    0 0 24px rgba(0, 191, 255, 0.1);
+  width: 320px;
+  padding: $spacing-sm;
+  color: #1c1c1c;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  pointer-events: auto;
+  gap: 0.5rem;
+}
+
+.header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  border: 1px solid #dddddd;
+  border-radius: 15px;
+  padding: $spacing-sm;
+  box-shadow:rgba(255, 0, 0, 0.05) 0px 0px 4px 2px inset;
+}
+
+.avatar {
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.iconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: 3px solid #d32f2f;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.name {
+  font-weight: 600;
+  font-size: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #111;
+}
+
+.email {
+  font-size: 12px;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.divider {
+  height: 1px;
+  background: #eee;
+  margin: 0.3rem 0;
+}
+
+.roleSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.roleLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: #555;
+  margin-left: 0.25rem;
+}
+
+.roleTag {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+}
+
+.avaliador {
+  background: linear-gradient(135deg, #fdd6b4,  #ff7700, #e53935);
+}
+
+.gerente {
+  background: linear-gradient(135deg, #ee8888, #d54545, #9a1b61);
+}
+
+.administrador {
+  background: linear-gradient(135deg, #e99099, #9a1b69, #6d1383);
+}
+
+.optionsGroup {
+  display: block;
+}
+
+.option:last-child {
+  border-top: 1px solid #eee;
+}
+
+.option {
+  display: flex;
+  width: 100%;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all ease 0.2s;
+  border: none;
+  background: white;
+
+  &:hover {
+    background-color: #f7f7f7;
+  }
+
+  &Icon {
+    flex-shrink: 0;
+  }
+
+  &Label {
+    font-size: 14px;
+    color: #222;
+  }
+}

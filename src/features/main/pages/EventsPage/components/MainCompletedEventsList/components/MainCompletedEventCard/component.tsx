@@ -11,7 +11,7 @@ import BaseDivider from '@/shared/components/divider/BaseDivider';
 import { MainCompletedEventCardProps } from './types';
 
 import styles from './MainCompletedEventCard.module.scss';
-import { useResponsive } from '@/shared/hooks/ui/useResponsive';
+import { useResponsive } from '@/app/contexts/global/ui/ResponsiveContext';
 
 const MainCompletedEventCard = ({ event }: MainCompletedEventCardProps) => {
     const { current, isMobile } = useResponsive();

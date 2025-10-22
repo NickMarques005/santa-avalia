@@ -1,0 +1,53 @@
+.container {
+    width: 100%;
+    flex: 1;
+    height: 100%;
+    background: linear-gradient(135deg, #fcf9f9, #eaedfc);
+    box-sizing: border-box;
+}
+
+.wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 4rem 6rem;
+    max-width: 1600px;
+    width: 100%;
+    box-sizing: border-box;
+    color: #000;
+    margin: 0 auto;
+}
+
+/* Seções principais do dashboard */
+.section {
+    display: grid;
+    gap: 20px;
+}
+
+/* Seção com duas colunas (Eventos e Avaliações) */
+.sectionTwoColumns {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* Seção com proporções específicas (ex.: 70% e 30%) */
+.sectionWideNarrow {
+    grid-template-columns: 1.6fr 1.3fr;
+}
+
+/* Seção full width */
+.sectionFull {
+    grid-template-columns: 1fr;
+}
+
+.overviewInfoBox {
+    background-color: #F9F8F8;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    width: 100%;
+    min-height: 0;
+}
+
+.overviewInfoBox:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}

@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Response } from '@/types/api/response';
+import { Response } from '@/shared/types/api/response.types';
 import { useLoading } from '../loading/useLoading';
 
 export const useRequest = () => {
@@ -14,12 +14,12 @@ export const useRequest = () => {
             const response = await requestFn();
 
             if (!response.success) {
-                console.error('Request error:', response.error);
+                console.error('Requisição deu erro:', response.error);
             }
 
             return response;
         } catch (error) {
-            console.error('Request failed:', error);
+            console.error('Requisição falhou:', error);
 
             return {
                 success: false,
@@ -31,7 +31,7 @@ export const useRequest = () => {
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [setLoading]);
 
     return {
         handleRequest,

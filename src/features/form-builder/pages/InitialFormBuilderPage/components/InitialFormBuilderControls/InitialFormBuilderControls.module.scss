@@ -1,0 +1,45 @@
+.controlsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.controlsWrapper {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.filterSection {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.searchContainer {
+  min-width: 280px;
+  max-width: 400px;
+}
+
+@include is-tablet-small-down {
+  .controlsWrapper {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .filterSection {
+    width: 100%;
+    min-width: none;
+  }
+
+  .searchContainer {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+}

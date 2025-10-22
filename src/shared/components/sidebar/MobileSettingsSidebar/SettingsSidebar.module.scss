@@ -1,0 +1,85 @@
+.settingsSidebar {
+  min-width: 240px;
+  background: transparent;
+  padding: 1rem;
+  box-shadow: inset -1px 0px 0px #eeeeee;
+
+  display: flex;
+  flex-direction: column;
+
+  :global {
+    .ps-menu-button {
+      background: none !important;
+      background-color: transparent !important;
+      padding-right: 0px;
+      padding-left: 0px;
+      width: 100%;
+
+      &:hover {
+        background: none !important;
+        background-color: transparent !important;
+      }
+
+      .ps-menu-icon {
+        margin-right: 0px;
+      }
+    }
+
+    .ps-menuitem-root.ps-active {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.03), rgba(65, 1, 1, 0.03));
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 6px;
+        bottom: 6px;
+        left: -8px;
+        width: 4px;
+        background-color: #ef4444; // vermelho estilo Tailwind (Red-500)
+        border-radius: 20px;
+      }
+    }
+
+    .ps-menuitem-root .ps-menu-button {
+      padding-right: 0px;
+      padding-left: 0px;
+    }
+
+    .ps-menuitem-root.ps-active .ps-menu-button {
+      color: #888585 !important;
+      font-weight: $font-weight-medium;
+    }
+  }
+}
+
+.menuSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.menuSectionTitle {
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #666;
+  padding: 0.5rem 0;
+}
+
+.menuItem {
+  border-radius: 8px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  transition: background 0.3s;
+  color: #999;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-regular;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+}

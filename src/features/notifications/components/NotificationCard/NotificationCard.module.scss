@@ -1,0 +1,153 @@
+.card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: row;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #f9f9f9;
+    transform: scale(1.01);
+  }
+
+  &.customSpacing {
+    margin-bottom: 0px;
+  }
+
+  // Gradientes por tipo de notificação
+  &.chat .notificationTypeBox {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+  }
+  &.chat:hover .notificationTypeBox {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+  }
+
+  &.form .notificationTypeBox {
+    background: linear-gradient(135deg, #9a93fb, #4245e3);
+  }
+  &.form:hover .notificationTypeBox {
+    background: linear-gradient(135deg, #756bff, #2d2fa7);
+  }
+
+  &.event .notificationTypeBox {
+    background: linear-gradient(135deg, #e9437a, #a32121);
+  }
+  &.event:hover .notificationTypeBox {
+    background: linear-gradient(135deg, #c52b57, #781010);
+  }
+
+  &.solicitation .notificationTypeBox {
+    background: linear-gradient(135deg, #ff7591, #d13d3f);
+  }
+  &.solicitation:hover .notificationTypeBox {
+    background: linear-gradient(135deg, #e64560, #b12d2f);
+  }
+
+  &.update .notificationTypeBox {
+    background: linear-gradient(135deg, #ff9966, #ff5e62);
+  }
+  &.update:hover .notificationTypeBox {
+    background: linear-gradient(135deg, #ff7b4a, #e94040);
+  }
+}
+
+.notificationTypeBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  color: white;
+  position: relative;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+  transition: background 0.3s ease;
+}
+
+.typeIconContainer {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.16);
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 10px;
+}
+
+.isNew {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 10px;
+  height: 10px;
+  background-color: white;
+  border-radius: 50%;
+  opacity: 0.4;
+
+  &.visible {
+    opacity: 1;
+  }
+}
+
+.notificationInfoBox {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iconContainer {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.avatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgb(100, 100, 100);
+}
+
+.date {
+  font-size: 11px;
+  color: #888;
+}
+
+.contentContainer {
+  padding: 10px;
+  box-shadow: rgba(50, 50, 93, 0.05) 0px 10px 30px -10px,
+    rgba(0, 0, 0, 0.05) 0px 8px 20px -15px;
+  margin-top: 6px;
+}
+
+.message {
+  font-size: $font-size-sm;
+  color: #555;
+  margin: 0;
+}

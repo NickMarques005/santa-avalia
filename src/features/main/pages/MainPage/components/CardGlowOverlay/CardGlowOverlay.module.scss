@@ -1,0 +1,24 @@
+.glow {
+  position: absolute;
+  width: 850px;
+  height: 850px;
+  transform: translateY(-50%);
+  background: radial-gradient(
+    circle at center,
+    rgba(251, 163, 191, 0.9),
+    rgba(255, 30, 30, 0.4),
+    transparent 90%
+  );
+  filter: blur(60px);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.left {
+  left: 28%;
+}
+
+.right {
+  right: 28%;
+}

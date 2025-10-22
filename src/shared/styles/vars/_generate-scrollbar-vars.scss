@@ -1,0 +1,6 @@
+@use "../tokens/scrollbar.tokens" as scrollbar;
+
+:root {
+  /* Scrollbar */
+  --app-scrollbar-width: #{scrollbar.$app-scrollbar-width};
+}

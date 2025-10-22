@@ -10,7 +10,7 @@ export const requestToastService = {
                 message={message} 
                 visible={t.visible}
                 />, {
-            duration: 10000,
+            duration: 11500,
         });
     },
     error(message: string) {
@@ -20,7 +20,7 @@ export const requestToastService = {
                 message={message} 
                 visible={t.visible}
                 />, {
-            duration: 10000,
+            duration: 11500,
         });
     }
 };

@@ -1,0 +1,90 @@
+
+.drawerOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2,6,23,0.5);
+  z-index: $z-index-drawer-overlay;
+  will-change: opacity;
+}
+
+.drawerOverlay.darkOverlay {
+  background: rgba(2,6,23,0.6);
+}
+
+.drawerOverlay.lightOverlay {
+  background: rgba(2,6,23,0.18);
+  backdrop-filter: blur(2px);
+}
+
+.drawerOverlay.glassOverlay {
+  background: rgba(2,6,23,0.36);
+  backdrop-filter: blur(4px);
+}
+
+.drawerContainer {
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.12);
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  position: fixed;
+  overflow: hidden;
+  -webkit-overflow-scrolling: touch;
+  z-index: $z-index-drawer;
+}
+
+.drawerContainer.dark {
+  background: linear-gradient(0deg, #262121 0%, rgb(42, 37, 37) 100%);
+  color: #fff;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+  border-left: 1px solid rgba(255,255,255,0.03);
+}
+
+.drawerContainer.light {
+  background: linear-gradient(180deg, #ffffff, #fbfbfb);
+  color: #111827;
+  box-shadow: 0 12px 30px rgba(2,6,23,0.08);
+  border-left: 1px solid rgba(17,24,39,0.04);
+}
+
+.drawerContainer.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color: #fff;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.32);
+  border-left: 1px solid rgba(255,255,255,0.06);
+}
+
+.dragHandle {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.handleBottom {
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.handleLeft {
+  top: 12px;
+  right: 12px;
+}
+
+.handleRight {
+  top: 12px;
+  left: 12px;
+}
+
+.handlePill {
+  width: 44px;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.drawerContainer.light .handlePill {
+  background: rgba(0, 0, 0, 0.12);
+}

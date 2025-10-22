@@ -9,4 +9,8 @@ export interface ToggleGroupProps<T> {
     options: ToggleOption[];
     value: T;
     onChange: (value: ToggleOption["value"]) => void;
+    buttonStyle?: React.CSSProperties;
+    containerClassName?: string;
+    toggleClassName?: string;
+    variant?: "default" | "square" | "circle";
 }

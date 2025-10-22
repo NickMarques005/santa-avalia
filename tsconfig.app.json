@@ -54,8 +54,7 @@
       "@shared-hooks/*": ["./shared/hooks/*"],
       "@shared-styles/*": ["./shared/styles/*"],
       "@shared-types/*": ["./shared/types/*"],
-      "@shared-utils/*": ["./shared/utils/*"],
-      "@shared-mocks/*": ["./shared/mocks/*"]
+      "@shared-utils/*": ["./shared/utils/*"]
     },
   },
   "include": [

@@ -12,6 +12,35 @@
   justify-content: center;
   cursor: pointer;
   gap: 0.5rem;
+  position: relative;
+  overflow: visible;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  visibility: visible;
+}
+
+.loading .content {
+  visibility: hidden;
+}
+
+.loaderOverlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.label {
+  white-space: nowrap;
 }
 
 .admin {
@@ -41,8 +70,4 @@
   &:hover {
     transform: none;
   }
-}
-
-.label {
-  cursor: pointer;
 }

@@ -3,4 +3,5 @@ export interface UserButtonProps {
   accountImageUri?: string;
   open: boolean;
   onToggle: () => void;
+  triggerRef?: React.Ref<HTMLButtonElement>;
 }

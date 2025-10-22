@@ -1,0 +1,1 @@
+export type DefaultRadius = "rounded" | "pill" | "circle" | "square";

@@ -1,15 +1,19 @@
 /**
  * Estilos de Componentes específicos
  */
-import "./components/swiper.scss"            // Swiper
-import "./components/calendar.scss"          // Calendar
-import "./components/custom-sidebar.scss"     // Sidebar
+import "./components/swiper/_swiper.scss"               // Swiper
+import "./components/calendar/_calendar.scss"           // Calendar
+import "./components/sidebar/_custom-sidebar.scss"      // Sidebar
+import "./components/controls/_controls-base.scss"      // Controls
+import "./components/header/_header-fixed.scss"         // Header
+import "./components/nav/_nav-bottom.scss"              // Nav Bottom
+
 /**
  * Estilos de Seções
  */
-import "./sections/auth-section.scss"        // Autenticação
+import "./sections/_auth-section.scss"               // Autenticação
 
 /**
- * Estilo Global
+ * Estilo Principal do App
  */
-import "./global.scss"
+import "./main.scss";

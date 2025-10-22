@@ -1,33 +1,37 @@
 import { SignUpFormProps } from "./types";
 
-import AuthPaths from "@/resources/paths/authPaths";
+import AuthPaths from "@/shared/constants/paths/authPaths";
 import ExplanationBlock from "@/shared/components/explanation/ExplanationBlock";
 import FormInputField from "@/shared/components/input/FormInputField";
 import AuthButton from "@/shared/components/toggle/button/AuthButton";
 import { signUpFormInputs } from "@/shared/constants/inputs/auth/SignUpForm.inputs";
-import { ShowPasswordState } from "@shared/types/auth/authForm";
+import { ShowPasswordState } from "@/shared/types/auth/authForm.types";
 import { SingleSignOnContainer } from "@/features/auth/components/SingleSignOnContainer";
 import { AuthPromptRedirect } from "@/features/auth/components/AuthPromptRedirect";
 
 import styles from "./SignUpForm.module.scss";
-import { useResponsive } from "@/shared/hooks/ui/useResponsive";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { useSignUpForm } from "../../hooks/useSignUpForm";
+import { useSignUpHandler } from "@/shared/hooks/auth/useSignUpHandler";
 
 const SignUpForm = (props: SignUpFormProps) => {
-  const isFormValid = props.signUpFormValidation(props.signUpForm);
 
-  const isProviderLoading =
-    props.googleProviderLogic.googleSignInLoading.loading ||
-    props.microsoftProviderLogic.microsoftSignInLoading.loading ||
-    props.unisantaProviderLogic.unisantaSignInLoading.loading;
+  const signUpLogic = useSignUpHandler();
 
-  const isSignUpLoading = props.loading || isProviderLoading;
+  const formHandler = useSignUpForm({ signUp: signUpLogic.signUp });
 
-   const { isBetween } = useResponsive();
-    const isMobile = isBetween("mobileSmall", "tablet");
+  const isFormValid = formHandler.signUpFormValidation(formHandler.signUpForm);
+
+  const isProviderLoading = false;
+
+  const isSignUpLoading = signUpLogic.signUpLoading.loading || isProviderLoading;
+
+  const { isBetween } = useResponsive();
+  const isMobile = isBetween("mobileSmall", "tablet");
   const isAdmin = props.userRole == "administrador";
 
   return (
-    <form className={styles.container} onSubmit={props.onFormSubmit}>
+    <form className={styles.container} onSubmit={formHandler.onFormSubmit}>
       <div className={styles.wrapper}>
         <div className={styles.titleContainer}>
           <ExplanationBlock
@@ -44,37 +48,37 @@ const SignUpForm = (props: SignUpFormProps) => {
               id={field.id}
               type={
                 field.key === "password"
-                  ? props.showPasswords.password
+                  ? formHandler.showPasswords.password
                     ? "text"
                     : "password"
                   : field.key === "confirmPassword"
-                  ? props.showPasswords.confirmPassword
-                    ? "text"
-                    : "password"
-                  : field.type
+                    ? formHandler.showPasswords.confirmPassword
+                      ? "text"
+                      : "password"
+                    : field.type
               }
               placeholder={field.placeholder}
-              value={props.signUpForm[field.key]}
-              onChange={props.handleInputChange(field.key)}
+              value={formHandler.signUpForm[field.key]}
+              onChange={formHandler.handleInputChange(field.key)}
               iconLeftName={field.icon}
               iconColor="#A29E9E"
               iconRightName={
                 field.iconRight &&
-                (field.key === "password" || field.key === "confirmPassword")
-                  ? props.showPasswords[field.key]
+                  (field.key === "password" || field.key === "confirmPassword")
+                  ? formHandler.showPasswords[field.key]
                     ? field.iconRight.show
                     : field.iconRight.hide
                   : undefined
               }
               onIconRightPress={
                 field.iconRight &&
-                (field.key === "password" || field.key === "confirmPassword")
-                  ? () => props.togglePasswordVisibility(field.key as keyof ShowPasswordState)
+                  (field.key === "password" || field.key === "confirmPassword")
+                  ? () => formHandler.togglePasswordVisibility(field.key as keyof ShowPasswordState)
                   : undefined
               }
-              errorMessage={props.signUpFormErrors[field.key]}
+              errorMessage={formHandler.signUpFormErrors[field.key]}
               errorMessageColor={"default"}
-              onBlur={() => props.signUpFormInputFieldValidation(field.key)}
+              onBlur={() => formHandler.signUpFormInputFieldValidation(field.key)}
               disabled={isSignUpLoading}
               variant={"custom-white"}
               theme={isAdmin ? "admin" : "default"}
@@ -95,14 +99,14 @@ const SignUpForm = (props: SignUpFormProps) => {
 
         <div className={styles.footerContainer}>
           <SingleSignOnContainer
-            onGoogleSignIn={props.googleProviderLogic.handleGoogleRegister}
-            onMicrosoftSignIn={props.microsoftProviderLogic.handleMicrosoftRegister}
-            onUnisantaSignIn={props.unisantaProviderLogic.handleUnisantaRegister}
+            onGoogleSignIn={() => {}}
+            onMicrosoftSignIn={() => {}}
+            onUnisantaSignIn={() => {}}
             userRole={props.userRole}
             loading={isSignUpLoading}
             textType={isMobile ? "light" : "default"}
             dividerText="ou inscreva-se com"
-            
+
           />
           <AuthPromptRedirect
             promptText="Já possui uma conta?"

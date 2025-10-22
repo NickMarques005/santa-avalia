@@ -1,0 +1,25 @@
+.refreshWrap {
+  --refresh-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--refresh-size);
+  height: var(--refresh-size);
+  line-height: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.refreshIcon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-box: fill-box;
+  -webkit-transform-box: fill-box;
+  transform-origin: center;
+  -webkit-transform-origin: center;
+  will-change: transform;
+  animation: spin 1000ms linear infinite;
+}

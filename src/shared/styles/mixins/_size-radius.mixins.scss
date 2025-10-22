@@ -1,0 +1,94 @@
+@use "../tokens/sizes.tokens" as *;
+@use "../tokens/radius.tokens" as *;
+
+// Tamanho extra small (xs)
+@mixin size-xs {
+  height: $size-xs-height;
+  padding: 0 $size-xs-padding;
+  font-size: $size-xs-font;
+}
+
+// Tamanho small (sm)
+@mixin size-sm {
+  height: $size-sm-height;
+  padding: 0 $size-sm-padding;
+  font-size: $size-sm-font;
+}
+
+// Tamanho medium (md) - padrão
+@mixin size-md {
+  height: $size-md-height;
+  padding: 0 $size-md-padding;
+  font-size: $size-md-font;
+}
+
+// Tamanho large (lg)
+@mixin size-lg {
+  height: $size-lg-height;
+  padding: 0 $size-lg-padding;
+  font-size: $size-lg-font;
+}
+
+// Border radius arredondado padrão
+@mixin radius-rounded {
+  border-radius: $radius-rounded;
+}
+
+// Border radius pill (totalmente arredondado)
+@mixin radius-pill {
+  border-radius: $radius-pill;
+}
+
+// Border radius círculo perfeito
+@mixin radius-circle {
+  border-radius: $radius-circle;
+  width: var(--component-size, $size-md-height);
+  height: var(--component-size, $size-md-height);
+  min-width: var(--component-size, $size-md-height);
+  padding: 0;
+}
+
+// Border radius quadrado suave
+@mixin radius-square {
+  border-radius: $radius-square;
+}
+
+// Border radius customizado
+@mixin radius-custom($radius) {
+  border-radius: $radius;
+}
+
+// Tamanho de ícone extra small
+@mixin icon-size-xs {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+
+// Tamanho de ícone small
+@mixin icon-size-sm {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+// Tamanho de ícone medium
+@mixin icon-size-md {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+// Tamanho de ícone large
+@mixin icon-size-lg {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+}
+
+// Tamanho de ícone extra large
+@mixin icon-size-xl {
+  width: 32px;
+  height: 32px;
+  font-size: 32px;
+}

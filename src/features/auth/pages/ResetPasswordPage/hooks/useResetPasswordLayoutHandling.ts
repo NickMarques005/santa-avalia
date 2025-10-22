@@ -1,11 +1,11 @@
-import { useAuthNavigation } from "@/shared/hooks/navigation/nav-types/useAuthNavigation";
+import { useAuthAppNavigation } from "@/shared/hooks/navigation/nav-types/useAuthAppNavigation";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
-import { useResponsive } from "@/shared/hooks/ui/useResponsive";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 
 export const useResetPasswordLayoutHandling = () => {
     /**Navegação*/
     const { hardNavigateToMainRoot } = useMainNavigation();
-    const { hardNavigateToSignIn } = useAuthNavigation();
+    const { hardNavigateToSignIn } = useAuthAppNavigation();
 
     /**Responsividade*/
     const { isBetween } = useResponsive();

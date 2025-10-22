@@ -1,0 +1,22 @@
+.page {
+  position: relative;
+  width: 100%;
+}
+
+.headerSlot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.fallbackContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+}
+
+.maxWidthContent {
+  max-width: $min-screen-width;
+}

@@ -4,7 +4,7 @@ import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNa
 import ExplanationBlock from "@/shared/components/explanation/ExplanationBlock";
 import BaseLink from "@/shared/components/toggle/link/BaseLink";
 import BaseIcon from "@/shared/components/icon/BaseIcon";
-import { useResponsive } from "@/shared/hooks/ui/useResponsive";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import UserRoleSelector from "./components/UserRoleSelector";
 
 const RoleCard = ({ handleSelectRole }: RoleCardProps) => {
@@ -17,7 +17,7 @@ const RoleCard = ({ handleSelectRole }: RoleCardProps) => {
         <div className={styles.cardContainer}>
             <div className={styles.helpButtonContainer}>
                 <BaseLink
-                    navigateTo={navigateToMainRoot}
+                    onClick={navigateToMainRoot}
                     variant="custom-circular-filled-gray"
                 >
                     <BaseIcon name="FaQuestion" />

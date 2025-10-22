@@ -1,0 +1,14 @@
+.sidebarHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  overflow: visible;
+}
+
+.logoContainer {
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+}

@@ -1,0 +1,466 @@
+:root {
+  --card-radius: 16px;
+}
+
+/* =======================
+   CARD (base)
+   ======================= */
+.card {
+  position: relative;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.28s ease, border-color 0.28s ease;
+  cursor: pointer;
+  background: #fff;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  border: 1px solid transparent;
+}
+
+.card:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* layout vertical por padrão */
+.vertical {
+  flex-direction: column;
+}
+
+/* =======================
+   THUMBNAIL (desktop / vertical)
+   ======================= */
+.thumbnail {
+  position: relative;
+  width: 100%;
+  height: clamp(168px, 2.5vw, 180px);
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+/* gradient base por trás do conteúdo da thumbnail */
+.thumbnailGradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* atrás do conteúdo */
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+
+/* overlay sutil em cima da imagem (para ajustar contraste) */
+.thumbnailOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  /* acima da imagem; abaixo de botões */
+  pointer-events: none;
+  background-repeat: no-repeat;
+  transition: opacity 260ms ease;
+}
+
+/* ---------- Normalizamos thumbnailInner:
+   por padrão POSITION: relative e HEIGHT controlado.
+   Na variante vertical aplicamos position:absolute para manter o mesmo comportamento antigo. */
+.thumbnailInner {
+  position: relative;
+  /* importante: relative por padrão (para compact funcionar) */
+  inset: auto;
+  z-index: 1;
+  /* entre gradient e overlay */
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 0;
+  /* evita colapsos em flex children */
+}
+
+/* manter compatibilidade com o layout vertical: aqui sobrepomos para absolute */
+.vertical .thumbnailInner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* imagem real escalável */
+.thumbnailImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+  transition: transform 420ms cubic-bezier(0.22, 0.8, 0.2, 1), filter 260ms ease;
+}
+
+/* placeholder (quando não há imagem) */
+.thumbnailPlaceholder {
+  position: relative;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ícone dentro do placeholder */
+.iconContainer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(6px) saturate(120%);
+  -webkit-backdrop-filter: blur(6px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  width: 120px;
+  aspect-ratio: 1/1;
+  transition: transform 420ms cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.placeholderIcon {
+  width: 50%;
+  height: 50%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
+}
+
+/* botão de menu da thumbnail (desktop) */
+.thumbnailMenuButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  transition: background 160ms ease, transform 120ms ease;
+}
+
+/* =======================
+   ZOOM on hover (aplica à imagem e ao iconContainer)
+   ======================= */
+.thumbnail:hover .thumbnailInner>.thumbnailImage,
+.thumbnail:hover .thumbnailInner>.thumbnailPlaceholder>.iconContainer,
+.compact .compactThumbnail:hover .thumbnailInner>.thumbnailImage,
+.compact .compactThumbnail:hover .thumbnailInner>.thumbnailPlaceholder>.iconContainer {
+  transform: scale(1.06);
+}
+
+.statusBadge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: clamp(16px, 10vw, 30px);
+  padding: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,0.08);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.85);
+  box-sizing: border-box;
+}
+
+/* =======================
+   INFO (título, detalhes)
+   ======================= */
+.info {
+  z-index: 4;
+  flex: 1;
+  padding: clamp(12px, 2vw, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1vw, 8px);
+}
+
+.localDetail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.detailItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* =======================
+   CONTROLS & MENU
+   ======================= */
+.menuButton {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menuButton:hover {
+  background: #f1f5f9;
+}
+
+/* =======================
+   COMPACT (mobile / list) - colocadas ao final conforme pedido
+   ======================= */
+.compact {
+  flex-direction: row;
+  min-height: 100px;
+  max-height: 140px;
+  /* aumentado para acomodar thumbnail maior */
+  align-items: stretch;
+  /* important: stretch para o thumbnail ocupar 100% da altura */
+  gap: 8px;
+}
+
+/* legacy / compatibility (se usado) */
+.backgroundGradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+
+/* compact thumbnail: maior, com padding e border-radius */
+.compactThumbnail {
+  position: relative;
+  flex: 0 0 148px;
+  width: 128px;
+  padding: 8px;
+  /* espaço interno entre borda e conteúdo */
+  box-sizing: border-box;
+  /* garante que padding não expanda o elemento visualmente */
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  /* faz com que o inner preencha o espaço vertical */
+  justify-content: center;
+  background: transparent;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.compact .iconContainer {
+  width: 74px;
+  padding: 4px;
+}
+
+/* gradiente dentro do compact thumbnail (atrás do conteúdo) */
+.compactThumbnailGradient {
+  position: absolute;
+  inset: 0;
+  /* cobre todo o compactThumbnail */
+  z-index: 0;
+  /* atrás do conteúdo */
+  pointer-events: none;
+  border-radius: inherit;
+  /* segue o border-radius do container */
+  background-repeat: no-repeat;
+}
+
+/* thumbnailInner adaptado para compact (mantém imagem com border-radius interior) */
+.compactThumbnail .thumbnailInner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  min-height: 0;
+}
+
+.compactThumbnail .thumbnailImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+  transition: transform 420ms cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.compactThumbnail .thumbnailPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  background: transparent;
+}
+
+.thumbnailMenuButtonCompact {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  background: rgba(15, 23, 42, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.thumbnailMenuButtonCompact:hover {
+  background: rgba(15, 23, 42, 0.72);
+  transform: scale(1.02);
+}
+
+.compact .statusBadge {
+  left: 8px;
+  bottom: 8px;
+  min-width: 32px;
+  height: 24px;
+  padding: 3px 6px;
+  border-radius: 8px;
+}
+
+.compactInfo {
+  flex: 1;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  z-index: 2;
+}
+
+.compactHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.compactTitle {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.compactMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metaLargeItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.metaLargeItem {
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* responsive tweaks */
+@media (max-width: 420px) {
+  .compactThumbnail {
+    flex: 0 0 110px;
+    width: 110px;
+    padding: 6px;
+    border-radius: 10px;
+  }
+
+  .compactTitle {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .vertical .info {
+    padding: 12px;
+  }
+
+  .vertical .title {
+    font-size: 0.9rem;
+  }
+
+  .vertical .detailItem {
+    font-size: 0.75rem;
+  }
+}

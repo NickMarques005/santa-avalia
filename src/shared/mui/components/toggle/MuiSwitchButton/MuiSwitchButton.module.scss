@@ -1,0 +1,27 @@
+.switchWrapper {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 8px;
+}
+
+.labelStart {
+  flex-direction: row-reverse;
+}
+
+.labelEnd {
+  flex-direction: row;
+}
+
+.switchLabel {
+  color: #374151;
+  user-select: none;
+}
+
+.labelSmall {
+  font-size: $font-size-sm;
+}
+
+.labelMedium {
+  font-size: $font-size-md;
+}

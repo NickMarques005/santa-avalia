@@ -1,0 +1,27 @@
+import { CSSProperties } from "react";
+
+export type AnimationPreset = "slide" | "fade" | "scale" | "stack" | "chat";
+
+export interface MotionVariantsShape {
+  initial: Record<string, any>;
+  animate: Record<string, any>;
+  exit: Record<string, any>;
+  transition: Record<string, any>;
+}
+
+export interface BaseViewNavigationProps<VT extends string> {
+  currentView: VT;
+  renderView: (view: VT) => React.ReactNode;
+  isNavigatingForward?: boolean;
+  navAnimation?: "wait" | "sync" | "popLayout";
+  animationPreset?: AnimationPreset;
+  customAnimation?: MotionVariantsShape;
+  className?: string;
+  containerStyle?: CSSProperties;
+  wrapperStyle?: CSSProperties;
+  showBackBar?: boolean;
+  onBack?: () => void;
+  backLabel?: string;
+  enableOverflowHidden?: boolean;
+  useAbsolutePositioning?: boolean;
+}

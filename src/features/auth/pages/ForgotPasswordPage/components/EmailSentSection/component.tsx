@@ -4,7 +4,7 @@ import { useWebmailHandling } from "./hooks/useWebmail";
 import { EmailSentSectionProps } from "./types";
 import BaseButton from "@/shared/components/toggle/button/BaseButton";
 import images from "@/shared/utils/ui/images/images";
-import AuthPaths from "@/resources/paths/authPaths";
+import { AuthPaths } from "@/shared/constants/paths/authPaths";
 
 const EmailSentSection = ({ emailSent }: EmailSentSectionProps) => {
 

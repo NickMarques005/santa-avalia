@@ -1,73 +1,117 @@
-import { Token } from '@/types/auth/authSession';
-import { Response } from '@/types/api/response';
-import useServerAttributes from '@/shared/constants/server/ServerUrl';
+import { Token } from "@/shared/types/auth/authSession.types";
+import { fullApiServerUrl } from "@/shared/constants/url/server/ServerUrl";
+import { DefaultRequestError } from "@/shared/types/api/default-error";
+import { isApiErrorResponse } from "@/shared/types/type-guards/isApiErrorResponse";
+import { handleApiErrorCodeInterceptor } from "./interceptors/errorCodeInterceptor";
 
-export interface MakeRequestOptions<T = any> {
-    endpoint: string;
-    method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
-    data?: any;
-    token?: Token;
-    queryParams?: Record<string, string | number | boolean>;
-    pathParams?: string;
+export interface MakeRequestOptions<TData = unknown> {
+  endpoint: string;
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  data?: TData;
+  token?: Token;
+  queryParams?: Record<string, string | number | boolean | Array<string | number | boolean> | undefined>;
+  pathParams?: string;
+  arrayFormat?: "repeat" | "comma";
 }
 
 const makeHeaders = (token?: Token): HeadersInit => {
-    const headers: HeadersInit = {
-        'Content-Type': 'application/json',
-    };
-
-    if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
-    }
-
-    return headers;
+  const headers: HeadersInit = {
+    "Content-Type": "application/json",
+  };
+  if (token) headers["Authorization"] = `Bearer ${token}`;
+  return headers;
 };
 
-export const MakeRequest = async <T>({
+export const makeRequest = async <T = unknown>(
+  options: MakeRequestOptions
+): Promise<T> => {
+  const {
     endpoint,
-    method = 'GET',
+    method = "GET",
     data,
     token,
     queryParams,
     pathParams,
-}: MakeRequestOptions<T>): Promise<Response<T>> => {
-    const { fullApiServerUrl } = useServerAttributes();
+    arrayFormat = "repeat"
+  } = options;
 
-    let url = pathParams
-        ? `${fullApiServerUrl}/${endpoint}/${pathParams}`
-        : `${fullApiServerUrl}/${endpoint}`;
+  let url = pathParams
+    ? `${fullApiServerUrl}/${endpoint}/${pathParams}`
+    : `${fullApiServerUrl}/${endpoint}`;
 
-    if (queryParams) {
-        const query = new URLSearchParams();
-        Object.entries(queryParams).forEach(([key, value]) => {
-            if (value !== undefined) query.append(key, String(value));
-        });
-        url += `?${query.toString()}`;
-    }
+if (queryParams) {
+    const query = new URLSearchParams();
 
-    const headers = makeHeaders(token);
+    Object.entries(queryParams).forEach(([key, value]) => {
+      if (value === undefined) return;
 
-    const options: RequestInit = {
-        method,
-        headers,
-        credentials: 'include',
-        body: method !== 'GET' && data ? JSON.stringify(data) : undefined,
-    };
+      // array handling
+      if (Array.isArray(value)) {
+        const format = arrayFormat ?? "repeat";
 
-    try {
-        const res = await fetch(url, options);
-        const resData = await res.json();
-
-        if (!res.ok) {
-            return {
-                success: false,
-                error: resData?.error || `(${res.status}) Houve um erro.`,
-            };
+        if (format === "repeat") {
+          // query params repetidos (exemplo: ?id=a&id=b)
+          value.forEach((v) => {
+            if (v !== undefined && v !== null) query.append(key, String(v));
+          });
+        } else {
+          // comma query params (exemplo: ?id=a,b)
+          query.append(key, value.map((v) => String(v)).join(","));
         }
+      } else {
+        query.append(key, String(value));
+      }
+    });
 
-        return resData as Response<T>;
-    } catch (err) {
-        console.error('Erro na requisição:', err);
-        return { success: false, error: (err as Error).message };
+    url += `?${query.toString()}`;
+  }
+
+  const res = await fetch(url, {
+    method,
+    headers: makeHeaders(token),
+    credentials: "include",
+    body: method !== "GET" && data ? JSON.stringify(data) : undefined,
+  });
+
+  const contentType = res.headers.get("content-type");
+
+  let resData: unknown = null;
+
+  try {
+    if (contentType && contentType.includes("application/json")) {
+      resData = await res.json();
+    } else {
+      const text = await res.text();
+      console.warn("Resposta não-JSON recebida:", text);
+      throw new DefaultRequestError(
+        `Resposta inesperada do servidor (${res.status})`,
+        res.status
+      );
     }
+  } catch (parseError) {
+    console.error("Erro ao fazer parse da resposta:", parseError);
+    throw new DefaultRequestError(
+      `Erro ao interpretar resposta do servidor (${res.status})`,
+      res.status
+    );
+  }
+
+  if (!res.ok) {
+    if (isApiErrorResponse(resData)) {
+      const message = resData.error || resData.message || `Erro ${res.status}`;
+
+      const code = resData.code;
+
+    if (code) {
+      // Interceptador para verificar código de erro
+      handleApiErrorCodeInterceptor(code);
+    }
+
+      throw new DefaultRequestError(message, res.status, resData.data);
+    } else {
+      throw new DefaultRequestError(`Erro ${res.status}`, res.status);
+    }
+  }
+
+  return resData as T;
 };

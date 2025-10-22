@@ -1,0 +1,17 @@
+.group {
+  flex: 1;
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #374151;
+    font-size: 0.9375rem;
+  }
+
+  .description {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: #6b7280;
+  }
+}

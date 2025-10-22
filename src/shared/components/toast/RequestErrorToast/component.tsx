@@ -11,40 +11,33 @@ interface RequestErrorToastProps extends SharedToastProps {
 const RequestErrorToast: React.FC<RequestErrorToastProps> = ({
   toastId,
   message,
-  visible,
-  progress = 0,
+  visible
 }) => {
-  const darkTheme = progress > 50;
-
   return (
-    <BaseToast toastId={toastId} visible={visible} revealColor="#e03b3b">
-      <div
-        className={styles.toastContent}
-      >
+    <BaseToast
+      toastId={toastId}
+      visible={visible}
+      progressColor="linear-gradient(90deg,  #e03b3b, #c12d2d)"
+      borderColor={"rgb(246, 117, 117)"}
+    >
+      <div className={styles.toastContent}>
         <div className={styles.iconWrapper}>
-          <div
-            className={styles.iconBackground}
-            style={{
-              background: darkTheme
-                ? "linear-gradient(135deg, #fff, #ddd)"
-                : "linear-gradient(135deg, #ff5f6d, #ff719c)",
-            }}
-          >
+          <div className={styles.iconBackground}>
             <BaseIcon
               name="FaTriangleExclamation"
               size={22}
-              color={darkTheme ? "#222" : "#fff"}
+              color="#fff" // Ícone branco sobre fundo vermelho
             />
           </div>
         </div>
 
         <div className={styles.textContent}>
-          <strong style={{ color: darkTheme ? "#fff" : "#222" }}>Erro</strong>
-          <p style={{ color: darkTheme ? "#eee" : "#666" }}>{message}</p>
+          <strong>Erro</strong>
+          <p>{message}</p>
         </div>
 
         <div className={styles.closeButton}>
-          <IoClose size={24} color={darkTheme ? "#fff" : "#aaa"} />
+          <IoClose size={24} color="#aaa" />
         </div>
       </div>
     </BaseToast>

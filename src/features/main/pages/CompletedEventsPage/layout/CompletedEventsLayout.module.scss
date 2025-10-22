@@ -1,0 +1,231 @@
+.mainContainer {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  background: transparent;
+  padding: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: $med-screen-width;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.headerBackground {
+  position: relative;
+  min-height: 180px;
+  height: 20vh;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+
+  /* PALETA: vinho -> vermelho -> laranja */
+  background: linear-gradient(135deg,
+      #58121a 0%,
+      #bf2e41 30%,
+      #a83c3c 65%,
+      #941f44 100%);
+
+  /* maior variação para um movimento mais suave */
+  background-size: 360% 360%;
+  animation: gradientShift 16s ease-in-out infinite;
+
+  z-index: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+}
+
+/* blobs quentes por trás (efeito sutil e moderno) */
+.headerBackground::before {
+  content: '';
+  position: absolute;
+  inset: -22% -12% -12% -12%;
+  background:
+    radial-gradient(540px 260px at 8% 28%, rgba(18, 76, 139, 0.3), transparent 14%),
+    radial-gradient(480px 240px at 82% 62%, rgba(207, 61, 61, 0.11), transparent 14%),
+    radial-gradient(420px 220px at 52% 12%, rgba(138, 48, 174, 0.2), transparent 12%);
+  filter: blur(56px);
+  mix-blend-mode: screen;
+  transform-origin: center;
+  animation: blobsMove 18s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* overlay escuro para contraste do texto */
+.headerBackground::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.24), rgba(0, 0, 0, 0.50));
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* animação do gradiente — deslocamento horizontal mais pronunciado */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  25% {
+    background-position: 50% 40%;
+  }
+
+  50% {
+    background-position: 100% 60%;
+  }
+
+  75% {
+    background-position: 50% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* movimento dos "blobs" — lentos, levemente oscilantes */
+@keyframes blobsMove {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.92;
+  }
+
+  30% {
+    transform: translate3d(6%, -10%, 0) scale(1.04);
+    opacity: 1;
+  }
+
+  60% {
+    transform: translate3d(10%, 6%, 0) scale(0.98);
+    opacity: 0.94;
+  }
+
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.92;
+  }
+}
+
+.headerInner {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  padding: 0 1rem;
+}
+
+.headerInfoContainer {
+  width: 100%;
+  padding: 1rem 0;
+  color: #fff;
+  text-shadow: 0 6px 20px rgba(3, 6, 12, 0.6);
+  position: relative;
+  z-index: 3;
+}
+
+.contentWrapper {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+  width: 100%;
+  flex: 1;
+}
+
+.content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+}
+
+.topRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.controlsBox {
+  width: 100%;
+  padding: 1rem;
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  box-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.068),
+    0 0 0 1px rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.contentBox {
+  width: 100%;
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  flex: 1;
+}
+
+@include is-tablet-small-down {
+
+  .wrapper {
+    padding: 0;
+  }
+
+  .headerBackground {
+    min-height: 160px;
+    height: 26vh;
+    background-size: 300% 300%;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .headerBackground::before {
+    inset: -30% -18% -8% -18%;
+    filter: blur(48px);
+  }
+
+  .headerInner {
+    padding: 0 0.75rem;
+  }
+
+  .contentWrapper {
+    padding: 0.75rem;
+  }
+
+  .headerInfoContainer {
+    padding: 0.6rem 0;
+  }
+
+  .contentBox,
+  .controlsBox {
+    padding: 0.75rem;
+  }
+
+  .content {
+    padding-block: 0;
+  }
+
+  .topRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

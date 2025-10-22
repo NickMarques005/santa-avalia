@@ -1,0 +1,19 @@
+/* src/features/desktop/sub-features/pending-events/components/PendingEventsGrid.module.scss */
+.wrapper {
+  width: 100%;
+  padding: 1rem 0;
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(700px, 1fr));
+  justify-items: stretch;
+}
+
+.cardWrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}

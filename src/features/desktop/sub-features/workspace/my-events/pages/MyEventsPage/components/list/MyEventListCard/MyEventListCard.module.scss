@@ -1,0 +1,260 @@
+.cardHorizontal {
+  background-color: #fdfdfd;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  overflow: hidden;
+  transition: all 0.18s ease;
+  cursor: pointer;
+  min-height: 120px;
+
+  &.draft {
+    opacity: 0.78;
+  }
+
+  &:hover:not(.draft) {
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+  }
+
+  @include is-mobile-large-down {
+    flex-direction: column;
+  }
+}
+
+/* left image section */
+.cardImageSection {
+  position: relative;
+  width: 30%;
+  min-width: 200px;
+  max-width: 300px;
+  border-radius: 10px 0 0 10px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.18)), linear-gradient(120deg, rgb(149, 36, 74), rgb(203, 81, 101));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* image / fallback */
+.eventImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.imageOverlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(6px);
+  background-color: rgba(50, 50, 50, 0.34);
+}
+
+/* top-left placeholder icon */
+.headerTopLeftIcon {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 6;
+}
+
+.placeholderIconContainer {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* fallback placeholder image centered */
+.placeholderImageContainer {
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  height: 55%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.eventImagePlaceholder {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  transition: filter 0.28s ease, transform 0.28s ease, opacity 0.28s ease;
+  opacity: 0.8;
+}
+
+.cardHorizontal:hover .eventImagePlaceholder {
+  opacity: 0.9;
+}
+
+/* date badge */
+.dateBadgeContainer {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 6;
+}
+
+.dateBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  min-width: 52px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  font-weight: 800;
+}
+
+.dateDay {
+  font-size: 18px;
+  line-height: 1;
+  color: #222;
+  font-weight: 900;
+}
+
+.dateMonth {
+  font-size: 12px;
+  color: #666;
+  margin-top: 2px;
+}
+
+.dateBadgePlaceholder {
+  background: #fff;
+  padding: 6px 8px;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  color: #666;
+}
+
+/* options top-right */
+.actionsGroup {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 7;
+}
+
+.optionsButton {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* content */
+.cardContent {
+  flex: 1;
+  min-width: 0;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+/* header / title */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.headerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.headerRightIcon {
+  display: none;
+}
+
+.nameTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #222;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+/* horizontal info block with dot */
+.infoBlockHorizontal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: normal;
+  min-width: 0;
+}
+
+.infoText {
+  font-size: 13px;
+  color: #555;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.infoDot {
+  width: 6px;
+  height: 6px;
+  background-color: #ddd;
+  border-radius: 50%;
+}
+
+/* stats */
+.statsContainer {
+  display: flex;
+  gap: 0.8rem;
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  margin-top: 6px;
+  align-items: center;
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.statsDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ccc;
+}

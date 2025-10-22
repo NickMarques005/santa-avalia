@@ -1,0 +1,67 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background-color: rgb(246, 246, 246);
+  border-bottom: 1px solid #b7b7b7;
+  border-radius: 6px;
+  min-height: 128px;
+}
+
+.deviceIcon {
+  margin-right: 16px;
+  color: #858484;
+  flex-shrink: 0;
+}
+
+.sessionInfo {
+  flex-grow: 1;
+}
+
+.location {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+
+  span {
+    font-weight: normal;
+    margin-left: 8px;
+    color: rgb(143, 143, 143);
+  }
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+
+  &.active {
+    background-color: #28a745;
+  }
+
+  &.revoked {
+    background-color: #d73a49;
+  }
+}
+
+.lastSeen {
+  color: var(--gray-500);
+}
+
+.country {
+  color: var(--gray-500);
+}
+
+.actions {
+  margin-left: 16px;
+}

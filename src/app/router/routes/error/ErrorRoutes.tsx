@@ -1,4 +1,3 @@
-
 import GenericErrorPage from '@/features/error/pages/GenericErrorPage';
 import NotFoundErrorPage from '@/features/error/pages/NotFoundPage';
 import { RouteObject } from 'react-router-dom';

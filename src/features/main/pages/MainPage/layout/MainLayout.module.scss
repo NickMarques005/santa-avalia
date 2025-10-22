@@ -3,8 +3,9 @@
     flex-direction: column;
     min-height: 100vh;
     width: 100%;
-    background-color: #f8f8f8;
+    background-color: #301b1b;
     align-items: center;
+    position: relative;
 
     @include is-laptop-down {
         min-width: auto;
@@ -22,6 +23,8 @@
     overflow: hidden;
     clip-path: ellipse(120% 95% at center top);
     background: linear-gradient(0deg, #c15052, #080305);
+    margin-bottom: 8rem;
+    z-index: 1;
 
     @include is-laptop-down {
         padding: 4rem 1rem;
@@ -88,6 +91,16 @@
     @include is-mobile-down {
         padding: 1rem 0;
     }
+}
+
+.evaluationWrapper {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+
+  @include is-mobile-down {
+    padding: 2rem 0;
+  }
 }
 
 .ctaWrapper {

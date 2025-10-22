@@ -8,7 +8,7 @@ const NavigationLinks = ({ links }: NavigationLinksProps) => {
       {links.map((link, index) => (
         <BaseLink
           key={index}
-          navigateTo={link.navigateTo}
+          onClick={link.navigateTo}
           variant={link.variant as BaseLinkVariant}
           isToggle={link.isToggle}
         >

@@ -1,0 +1,24 @@
+// ModalRenderer.module.scss
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 999; // Certifique-se que está abaixo dos modais
+}
+
+.wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1001;
+  pointer-events: auto;
+}

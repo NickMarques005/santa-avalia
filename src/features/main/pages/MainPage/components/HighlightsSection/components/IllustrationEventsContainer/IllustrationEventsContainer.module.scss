@@ -1,0 +1,21 @@
+.wrapper {
+  width: 100%;
+  max-width: 700px;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.illustration {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  opacity: 1;
+  pointer-events: none;
+  user-select: none;
+}

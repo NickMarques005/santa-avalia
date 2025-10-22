@@ -1,5 +1,5 @@
+import { useNavigationProgress } from "@/app/contexts/local/navigation/NavigationProgressContext";
 import { useEffect, useRef } from "react";
-import { useNavigationProgress } from "@/app/providers/navigation/NavigationProgressProbider";
 
 export const useNavigationProgressBar = () => {
     const { isLoading } = useNavigationProgress();

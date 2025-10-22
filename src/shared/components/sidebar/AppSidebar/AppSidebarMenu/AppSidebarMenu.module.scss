@@ -1,0 +1,52 @@
+.label {
+    font-size: 0.7rem;
+    line-height: normal;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 72px;
+    white-space: wrap;
+    padding: 2px;
+}
+
+.label.active {
+    color: rgba(255, 255, 255, 1);
+}
+
+.badge {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: #e74c3c;
+    color: #fff;
+    min-width: 18px;
+    text-align: center;
+}
+
+/* menu item custom */
+.menuItemCustom {
+    background-color: transparent;
+    border-radius: 12px;
+    height: auto;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 160ms cubic-bezier(.2, .9, .3, 1), background 140ms ease;
+    margin-bottom: 7%;
+}
+
+/* hover / focus adjustments */
+.menuItemCustom:hover,
+.menuItemCustom:focus {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* accessibility */
+.menuItemCustom:focus-visible {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+}

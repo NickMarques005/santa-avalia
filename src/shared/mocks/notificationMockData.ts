@@ -1,142 +1,314 @@
-import { NotificationStructure } from "@shared/types/features/notification/notification";
+import { NotificationStructure } from "@/shared/types/features/notification/notification.types";
 
 export const mockNotifications: NotificationStructure[] = [
-    {
-        id: "1",
-        title: "Nova mensagem em formulário",
-        new: true,
-        message: "Lucas enviou uma nova mensagem no formulário 'Avaliação Final'.",
-        properties: {
-            type: "form",
-            content: {
-                formId: "form123",
-                formTitle: "Avaliação Final",
-                action: "message",
-                sender: { _id: "u1", name: "Lucas", avatar: "", role: "gerente" },
-                messagePreview: "Oi, você pode revisar a seção 2?",
-                redirectTo: "/forms/form123/chat",
-            },
-        },
-        createdAt: "2025-05-21T10:00:00Z",
+  {
+    id: "1",
+    title: "Nova mensagem em formulário",
+    read: false,
+    message: "Lucas enviou uma nova mensagem no formulário 'Avaliação Final'.",
+    properties: {
+      type: "form",
+      content: {
+        formId: "form123",
+        formTitle: "Avaliação Final",
+        action: "message",
+        actor: { id: "u1", name: "Lucas", avatar: "", role: "gerente" },
+        messagePreview: "Oi, você pode revisar a seção 2?",
+        redirectTo: "/forms/form123/chat",
+      },
     },
-    {
-        id: "2",
-        title: "Convite para colaborar",
-        new: true,
-        message: "Você foi convidado para colaborar no formulário 'Projeto Integrador'.",
-        properties: {
-            type: "form",
-            content: {
-                formId: "form456",
-                formTitle: "Projeto Integrador",
-                action: "member_invite",
-                invite: {
-                    senderId: "sender134",
-                    senderName: "Maria",
-                    senderAvatar: "",
-                    senderRole: "gerente"
-                },
-                redirectTo: "/forms/form456",
-            },
+    createdAt: "2025-05-21T10:00:00Z",
+  },
+  {
+    id: "2",
+    title: "Convite para colaborar",
+    read: false,
+    message: "Você foi convidado para colaborar no formulário 'Projeto Integrador'.",
+    properties: {
+      type: "form",
+      content: {
+        formId: "form456",
+        formTitle: "Projeto Integrador",
+        action: "member_invite",
+        invite: {
+          id: "id-invite1",
+          senderId: "sender134",
+          senderName: "Maria",
+          senderAvatar: "",
+          senderRole: "gerente"
         },
-        createdAt: "2025-05-20T18:01:00Z",
+        redirectTo: "/forms/form456",
+      },
     },
-    {
-        id: "3",
-        title: "Alteração no formulário",
-        new: false,
-        message: "Eduardo atualizou o formulário 'Ficha de Avaliação'.",
-        properties: {
-            type: "form",
-            content: {
-                formId: "form789",
-                formTitle: "Ficha de Avaliação",
-                action: "edit",
-                sender: { _id: "u2", name: "Eduardo", avatar: "", role: "administrador" },
-                changedFields: ["Critério 1", "Observações"],
-                redirectTo: "/forms/form789",
-            },
-        },
-        createdAt: "2025-05-20T13:00:00Z",
+    createdAt: "2025-05-20T18:01:00Z",
+  },
+  {
+    id: "3",
+    title: "Alteração no formulário",
+    read: true,
+    readAt: "2025-05-20T13:30:00Z",
+    message: "Giovanna atualizou o formulário 'Ficha de Avaliação'.",
+    properties: {
+      type: "form",
+      content: {
+        formId: "form789",
+        formTitle: "Ficha de Avaliação",
+        action: "edit",
+        actor: { id: "u2", name: "Giovanna", avatar: "", role: "administrador" },
+        changedFields: ["Critério 1", "Observações"],
+        redirectTo: "/forms/form789",
+      },
     },
-    {
-        id: "4",
-        title: "Nova versão disponível",
-        new: false,
-        message: "Versão 2.3 foi lançada com correções importantes.",
-        properties: {
-            type: "update",
-            content: {
-                version: "2.3",
-                changelogUrl: "/changelog/v2.3",
-                important: true,
-                redirectTo: "/changelog/v2.3",
-            },
-        },
-        createdAt: "2025-05-19T08:30:00Z",
+    createdAt: "2025-05-20T13:00:00Z",
+  },
+  {
+    id: "4",
+    title: "Nova versão disponível",
+    read: true,
+    readAt: "2025-05-19T09:00:00Z",
+    message: "Versão 2.3 foi lançada com correções importantes.",
+    properties: {
+      type: "update",
+      content: {
+        version: "2.3",
+        changelogUrl: "/changelog/v2.3",
+        important: true,
+        redirectTo: "/changelog/v2.3",
+      },
     },
-    {
-        id: "5",
-        title: "Nova mensagem no chat",
-        new: true,
-        message: "João enviou uma nova mensagem no chat do projeto 'TCC'.",
-        properties: {
-            type: "chat",
-            content: {
-                conversationId: "conv001",
-                sender: { _id: "u3", name: "João", avatar: "", role: "avaliador" },
-                messagePreview: "Você viu a última atualização do grupo?",
-                redirectTo: "/chat/conv001",
-            },
-        },
-        createdAt: "2025-05-21T11:00:00Z",
+    createdAt: "2025-05-19T08:30:00Z",
+  },
+  {
+    id: "5",
+    title: "Nova mensagem no chat",
+    read: false,
+    message: "João enviou uma nova mensagem no chat do projeto 'TCC'.",
+    properties: {
+      type: "chat",
+      content: {
+        conversationId: "conv001",
+        actor: { id: "u3", name: "João", avatar: "", role: "avaliador" },
+        messagePreview: "Você viu a última atualização do grupo?",
+        redirectTo: "/chat/conv001",
+      },
     },
-    {
-        id: "6",
-        title: "Novo evento agendado",
-        new: true,
-        message: "Evento 'Banca Final' foi agendado para 25 de junho.",
-        properties: {
-            type: "event",
-            content: {
-                eventId: "event001",
-                eventName: "Banca Final",
-                eventDate: "2025-06-25T14:00:00Z",
-                eventLocation: "Auditório 2",
-                redirectTo: "/events/event001",
-            },
-        },
-        createdAt: "2025-05-19T09:30:00Z",
+    createdAt: "2025-05-21T11:00:00Z",
+  },
+  {
+    id: "6",
+    title: "Novo evento agendado",
+    read: false,
+    message: "Evento 'Banca Final' foi agendado para 25 de junho.",
+    properties: {
+      type: "event",
+      content: {
+        eventId: "event001",
+        eventName: "Banca Final",
+        eventDate: "2025-06-25T14:00:00Z",
+        eventLocation: "Auditório 2",
+        redirectTo: "/events/event001",
+      },
     },
-    {
-        id: "7",
-        title: "Solicitação de participação pendente",
-        new: false,
-        message: "Sua solicitação para participar do evento 'Semana Acadêmica' está pendente.",
-        properties: {
-            type: "solicitation",
-            content: {
-                solicitationId: "sol001",
-                solicitationStatus: "pending",
-                redirectTo: "/solicitations/sol001",
-            },
-        },
-        createdAt: "2025-05-18T16:45:00Z",
+    createdAt: "2025-05-19T09:30:00Z",
+  },
+  {
+    id: "7",
+    title: "Solicitação de participação pendente",
+    read: true,
+    readAt: "2025-05-18T17:00:00Z",
+    message: "Sua solicitação para participar do evento 'Semana Acadêmica' está pendente.",
+    properties: {
+      type: "solicitation",
+      content: {
+        solicitationId: "sol001",
+        solicitationStatus: "pending",
+        redirectTo: "/solicitations/sol001",
+      },
     },
-    {
-        id: "8",
-        title: "Atualização menor disponível",
-        new: false,
-        message: "Versão 2.3.1 está disponível com pequenas melhorias.",
-        properties: {
-            type: "update",
-            content: {
-                version: "2.3.1",
-                changelogUrl: "/changelog/v2.3.1",
-                important: false,
-                redirectTo: "/changelog/v2.3.1",
-            },
-        },
-        createdAt: "2025-05-17T07:10:00Z",
-    }
+    createdAt: "2025-05-18T16:45:00Z",
+  },
+  {
+    id: "8",
+    title: "Atualização menor disponível",
+    read: true,
+    readAt: "2025-05-17T08:00:00Z",
+    message: "Versão 2.3.1 está disponível com pequenas melhorias.",
+    properties: {
+      type: "update",
+      content: {
+        version: "2.3.1",
+        changelogUrl: "/changelog/v2.3.1",
+        important: false,
+        redirectTo: "/changelog/v2.3.1",
+      },
+    },
+    createdAt: "2025-05-17T07:10:00Z",
+  },
+  {
+    id: "9",
+    title: "Formulário enviado para revisão",
+    read: false,
+    message: "Carlos enviou o formulário 'Autoavaliação' para revisão.",
+    properties: {
+      type: "form",
+      content: {
+        formId: "form321",
+        formTitle: "Autoavaliação",
+        action: "submit",
+        actor: { id: "u4", name: "Carlos", avatar: "", role: "gerente" },
+        redirectTo: "/forms/form321",
+      },
+    },
+    createdAt: "2025-05-22T08:15:00Z",
+  },
+  {
+    id: "10",
+    title: "Edição feita no formulário 'Plano de Curso'",
+    read: true,
+    readAt: "2025-05-22T12:00:00Z",
+    message: "Fernanda fez alterações no formulário 'Plano de Curso'.",
+    properties: {
+      type: "form",
+      content: {
+        formId: "form654",
+        formTitle: "Plano de Curso",
+        action: "edit",
+        actor: { id: "u5", name: "Fernanda", avatar: "", role: "gerente" },
+        redirectTo: "/forms/form654",
+      },
+    },
+    createdAt: "2025-05-22T11:45:00Z",
+  },
+  {
+    id: "11",
+    title: "Atualização de evento",
+    read: false,
+    message: "O local do evento 'Defesa de Projeto' foi alterado para Sala 105.",
+    properties: {
+      type: "event",
+      content: {
+        eventId: "event002",
+        eventName: "Defesa de Projeto",
+        eventDate: "2025-06-30T10:00:00Z",
+        eventLocation: "Sala 105",
+        redirectTo: "/events/event002",
+      },
+    },
+    createdAt: "2025-05-23T09:00:00Z",
+  },
+  {
+    id: "12",
+    title: "Mensagem de grupo",
+    read: false,
+    message: "Bruna comentou no grupo do formulário 'Atividade 3'.",
+    properties: {
+      type: "chat",
+      content: {
+        conversationId: "conv002",
+        actor: { id: "u6", name: "Bruna", avatar: "", role: "administrador" },
+        messagePreview: "Pessoal, a introdução precisa de revisão.",
+        redirectTo: "/chat/conv002",
+      },
+    },
+    createdAt: "2025-05-24T14:00:00Z",
+  },
+  {
+    id: "13",
+    title: "Solicitação aprovada",
+    read: true,
+    readAt: "2025-05-25T10:30:00Z",
+    message: "Sua solicitação para o evento 'Workshop de Pesquisa' foi aprovada.",
+    properties: {
+      type: "solicitation",
+      content: {
+        solicitationId: "sol002",
+        solicitationStatus: "approved",
+        redirectTo: "/solicitations/sol002",
+      },
+    },
+    createdAt: "2025-05-25T09:50:00Z",
+  },
+  {
+    id: "14",
+    title: "Nova atualização no sistema",
+    read: false,
+    message: "Versão 2.4 chegou com melhorias no painel de formulários.",
+    properties: {
+      type: "update",
+      content: {
+        version: "2.4",
+        changelogUrl: "/changelog/v2.4",
+        important: true,
+        redirectTo: "/changelog/v2.4",
+      },
+    },
+    createdAt: "2025-05-26T07:30:00Z",
+  },
+  {
+    id: "15",
+    title: "Novo template de formulário adicionado à galeria",
+    read: false,
+    message: "O formulário 'Pesquisa de Satisfação' foi adicionado como template aos Templates de Formulários.",
+    properties: {
+      type: "form",
+      content: {
+        formId: "form852",
+        formTitle: "Pesquisa de Satisfação",
+        action: "transform_template",
+        actor: { id: "u7", name: "Roberto", avatar: "", role: "administrador" },
+        redirectTo: "/forms/form852",
+      },
+    },
+    createdAt: "2025-05-26T12:15:00Z",
+  },
+  {
+    id: "16",
+    title: "Você foi mencionado",
+    read: false,
+    message: "Patrícia mencionou você no chat do grupo 'TCC Grupo A'.",
+    properties: {
+      type: "chat",
+      content: {
+        conversationId: "conv003",
+        actor: { id: "u8", name: "Patrícia", avatar: "", role: "administrador" },
+        messagePreview: "@você pode revisar essa parte?",
+        redirectTo: "/chat/conv003",
+      },
+    },
+    createdAt: "2025-05-27T13:45:00Z",
+  },
+  {
+    id: "17",
+    title: "Formulário duplicado com sucesso",
+    read: true,
+    readAt: "2025-05-27T14:30:00Z",
+    message: "O formulário 'Checklist Final' foi duplicado com sucesso.",
+    properties: {
+      type: "form",
+      content: {
+        formId: "form963",
+        formTitle: "Checklist Final",
+        action: "edit",
+        redirectTo: "/forms/form963",
+      },
+    },
+    createdAt: "2025-05-27T14:15:00Z",
+  },
+  {
+    id: "18",
+    title: "Evento cancelado",
+    read: false,
+    message: "O evento 'Reunião Geral' foi cancelado.",
+    properties: {
+      type: "event",
+      content: {
+        eventId: "event003",
+        eventName: "Reunião Geral",
+        eventDate: "2025-06-05T15:00:00Z",
+        eventLocation: "Sala 204",
+        redirectTo: "/events/event003",
+      },
+    },
+    createdAt: "2025-05-28T08:00:00Z",
+  }
 ];

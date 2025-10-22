@@ -1,30 +1,26 @@
-import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
-import { NavigationLinkStructure } from "@/types/components/link";
+import MainPaths from "@/shared/constants/paths/mainPaths";
+import { NavigationLinkStructure } from "@/shared/types/components/link.types";
 
 export const useMainPageLinks = () => {
-    const { 
-        navigateToEvents,
-        navigateToHelp,
-        navigateToAbout
-    } = useMainNavigation();
 
-    const mainNavigationLinks: NavigationLinkStructure[] = [
-        {
-            label: "Eventos",
-            navigateTo: () => navigateToEvents(),
-            variant: "light-link"
-        },
-        {
-            label: "Ajuda",
-            navigateTo: () => navigateToHelp(),
-            variant: "light-link"
-        },
-        {
-            label: "Sobre",
-            navigateTo: () => navigateToAbout(),
-            variant: "light-link"
-        }
-    ]
+  const mainNavigationLinks: NavigationLinkStructure[] = [
+    {
+      label: "Eventos",
+      to: MainPaths.EVENTS
+    },
+    {
+      label: "Colaboradores",
+      to: MainPaths.COLLABORATORS
+    },
+    {
+      label: "Projetos",
+      to: MainPaths.PROJECTS
+    },
+    {
+      label: "Sobre",
+      to: MainPaths.ABOUT
+    },
+  ];
 
-    return mainNavigationLinks;
-}
+  return mainNavigationLinks;
+};

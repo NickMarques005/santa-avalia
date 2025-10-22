@@ -1,41 +1,56 @@
-import { CompleteDesktopPaths } from "@/resources/paths/app/desktopPaths";
-import { useNavigationHelpers } from "../helper/useNavigationHelpers";
+import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
+import { useNavigationHelper } from "../helper/useNavigationHelper";
+
+interface NavigateParams {
+  replace?: boolean;
+  state?: Record<string, unknown>;
+}
 
 export const useDesktopNavigation = () => {
-    const { navigateWithProgress, hardNavigateTo } = useNavigationHelpers();
+  const { navigateTo, hardNavigateTo } = useNavigationHelper();
 
-    return {
-        navigateToDesktopRoot: (params = {}) =>
-            navigateWithProgress({ path: CompleteDesktopPaths.ROOT, ...params }),
+  return {
+    // app root
+    navigateToDesktopRoot: (params?: NavigateParams) =>
+      navigateTo(CompleteDesktopPaths.ROOT, params),
 
-        hardNavigateToDesktopRoot: () =>
-            hardNavigateTo(CompleteDesktopPaths.ROOT),
+    hardNavigateToDesktopRoot: () =>
+      hardNavigateTo(CompleteDesktopPaths.ROOT),
 
-        navigateToDashboardOverview: (params = {}) =>
-            navigateWithProgress({ path: CompleteDesktopPaths.DASHBOARD_OVERVIEW, ...params }),
+    // workspace
+    navigateToWorkspaceMyEvents: (params?: NavigateParams) =>
+      navigateTo(CompleteDesktopPaths.WORKSPACE_MY_EVENTS, params),
 
-        hardNavigateToDashboardOverview: () =>
-            hardNavigateTo(CompleteDesktopPaths.DASHBOARD_OVERVIEW),
+    hardNavigateToWorkspaceMyEvents: () =>
+      hardNavigateTo(CompleteDesktopPaths.WORKSPACE_MY_EVENTS),
 
-        navigateToDashboardPendingEvents: (params = {}) =>
-            navigateWithProgress({ path: CompleteDesktopPaths.DASHBOARD_PENDING_EVENTS, ...params }),
+    navigateToWorkspaceMyEvaluations: (params?: NavigateParams) =>
+      navigateTo(CompleteDesktopPaths.WORKSPACE_MY_EVALUATIONS, params),
 
-        navigateToEventsMyEvents: (params = {}) =>
-            navigateWithProgress({ path: CompleteDesktopPaths.EVENTS_MY_EVENTS, ...params }),
+    hardNavigateToWorkspaceMyEvaluations: () =>
+      hardNavigateTo(CompleteDesktopPaths.WORKSPACE_MY_EVALUATIONS),
 
-        hardNavigateToEventsMyEvents: () =>
-            hardNavigateTo(CompleteDesktopPaths.EVENTS_MY_EVENTS),
+    navigateToWorkspaceMyForms: (params?: NavigateParams) =>
+      navigateTo(CompleteDesktopPaths.WORKSPACE_MY_FORMS, params),
 
-        navigateToEventsMyEvaluations: (params = {}) =>
-            navigateWithProgress({ path: CompleteDesktopPaths.EVENTS_MY_EVALUATIONS, ...params }),
+    // library
+    navigateToLibraryTemplates: (params?: NavigateParams) =>
+      navigateTo(CompleteDesktopPaths.LIBRARY_TEMPLATES, params),
 
-        navigateToEventsForms: (params = {}) =>
-            navigateWithProgress({ path: CompleteDesktopPaths.EVENTS_FORMS, ...params }),
+    navigateToLibraryReports: (params?: NavigateParams) =>
+      navigateTo(CompleteDesktopPaths.LIBRARY_REPORTS, params),
 
-        navigateToNotificationsImportantNotices: (params = {}) =>
-            navigateWithProgress({ path: CompleteDesktopPaths.NOTIFICATIONS_IMPORTANT_NOTICES, ...params }),
+    navigateToLibraryFiles: (params?: NavigateParams) =>
+      navigateTo(CompleteDesktopPaths.LIBRARY_FILES, params),
 
-        navigateToAdminManageUsers: (params = {}) =>
-            navigateWithProgress({ path: CompleteDesktopPaths.ADMIN_MANAGE_USERS, ...params }),
-    };
+    // activities
+    navigateToActivitiesMyActivities: (params?: NavigateParams) =>
+      navigateTo(CompleteDesktopPaths.ACTIVITIES_MY_ACTIVITIES, params),
+
+    navigateToActivitiesTasks: (params?: NavigateParams) =>
+      navigateTo(CompleteDesktopPaths.ACTIVITIES_TASKS, params),
+  };
 };
+
+export type UseDesktopNavigation = ReturnType<typeof useDesktopNavigation>;
+export default useDesktopNavigation;

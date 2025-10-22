@@ -1,0 +1,6 @@
+.verticalDivider {
+  width: var(--vd-thickness, 1px);
+  height: var(--vd-height, 100%);
+  background-color: var(--vd-color, #cccccc);
+  margin: var(--vd-margin, 0);
+}

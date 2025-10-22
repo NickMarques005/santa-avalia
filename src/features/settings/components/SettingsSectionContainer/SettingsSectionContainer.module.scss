@@ -1,0 +1,12 @@
+.container {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #e5e7eb;
+
+  &:first-child {
+    padding-top: 0px;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}

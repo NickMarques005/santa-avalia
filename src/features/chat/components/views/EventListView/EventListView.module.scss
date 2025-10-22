@@ -1,0 +1,20 @@
+.viewContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px 30px;
+}
+
+.header {
+  padding-block: 12px;
+  h2 {
+    font-size: 20px;
+    margin: 0 0 8px 0;
+  }
+}
+
+.listContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding-top: 8px;
+}

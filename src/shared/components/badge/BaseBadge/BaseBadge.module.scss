@@ -1,0 +1,61 @@
+.badgeBase {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 50%;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 0.75rem;
+}
+
+.variant--counter {
+  background-color: #e52f2c;
+  color: #fff;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 9999px;
+}
+
+.variant--text {
+  background-color: #555;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  min-width: auto;
+  height: auto;
+}
+
+// tamanhos
+.size--sm {
+  min-width: 12px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 0.65rem;
+}
+
+.size--md {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 8px;
+  font-size: 0.75rem;
+}
+
+.size--lg {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 0.85rem;
+}
+
+.badgeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #d93025;
+}

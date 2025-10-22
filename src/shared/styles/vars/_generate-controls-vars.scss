@@ -1,0 +1,19 @@
+@use "../tokens/controls.tokens" as controls;
+
+:root {
+      /* Controls */
+  --control-height: #{controls.$control-height};
+  --control-radius-md: #{controls.$control-radius-md};
+  --control-radius-pill: #{controls.$control-radius-pill};
+  --control-padding-x: #{controls.$control-padding-x};
+  --control-border: #{controls.$control-border};
+  --control-focus-ring: #{controls.$control-focus-ring};
+  --control-font-md: #{controls.$control-font-md};
+  --control-icon-size-md: #{controls.$control-icon-size-md};
+  --control-bg: #{controls.$control-bg};
+  --control-color: #{controls.$control-color};
+
+  --btn-control-height: var(--control-height);
+  --btn-control-radius: var(--control-radius-md);
+  --btn-control-padding-x: 12px;
+}

@@ -1,7 +1,7 @@
-import AppPaths from "@/resources/paths/appPaths";
-import AuthPaths from "@/resources/paths/authPaths";
-import ErrorPaths from "@/resources/paths/errorPaths";
-import MainPaths from "@/resources/paths/mainPaths";
+import AppPaths from "@/shared/constants/paths/app/appPaths";
+import { AuthPaths } from "@/shared/constants/paths/authPaths";
+import ErrorPaths from "@/shared/constants/paths/errorPaths";
+import MainPaths from "@/shared/constants/paths/mainPaths";
 
 const pathGroups = {
     APP: Object.values(AppPaths),

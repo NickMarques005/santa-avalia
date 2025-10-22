@@ -1,28 +1,67 @@
 .toastContent {
   display: flex;
-  align-items: center;
-  padding: 0.6rem 1rem;
-  background: linear-gradient(60deg, #6f3153, #b02222);
+  align-items: flex-start;
+  border-radius: 12px;
+  padding: 1rem;
+  width: 100%;
+  position: relative;
+  gap: 1rem;
+  z-index: 2;
+  background: transparent;
+  transition: color 0.3s ease;
 }
 
-.iconContainer {
-  padding-right: 10px;
+.iconWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 2px;
+}
+
+.iconBackground {
+  background: linear-gradient(135deg, #2dca52, #64d4b4);
+  padding: 8px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(40, 167, 69, 0.4);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
 }
 
 .textContent {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  padding: 5px 5px 15px;
-  box-sizing: border-box;
+  gap: 4px;
+  flex: 1;
 
   strong {
-    font-size: 18px;
-    color: #f6cece;
+    font-size: 1.1rem;
+    color: #222;
+    transition: color 0.3s ease;
   }
 
   p {
     font-size: 1rem;
-    color: #f6cece;
+    color: #666;
+    transition: color 0.3s ease;
+  }
+}
+
+.closeButton {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    opacity: 0.7;
   }
 }

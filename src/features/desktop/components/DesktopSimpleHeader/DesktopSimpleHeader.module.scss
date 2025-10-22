@@ -1,0 +1,58 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.6rem 2rem;
+    border-radius: 8px;
+    background-color: #fff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    min-height: 7rem;
+    gap: 1rem;
+}
+
+.infoContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.infoContainer h2 {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1;
+
+    @include is-laptop-large-down {
+        font-size: 24px;
+    }
+
+    @include is-tablet-large-down {
+        font-size: 22px;
+    }
+}
+
+.infoDescription span {
+    font-size: 14px;
+    color: #555;
+
+    @include is-laptop-large-down {
+        font-size: 13px;
+    }
+    @include is-tablet-large-down {
+        font-size: 12px;
+    }
+}
+
+.actionsContainer {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 2rem;
+
+    @include is-tablet-large-down {
+        justify-content: flex-start;
+        padding: 1rem 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+}

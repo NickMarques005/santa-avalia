@@ -1,0 +1,16 @@
+.notificationPopoverContainer {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow:
+    0 8px 20px rgba(32, 8, 100, 0.15),
+    0 0 12px rgba(121, 40, 202, 0.2),
+    0 0 24px rgba(0, 191, 255, 0.1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  pointer-events: auto;
+  padding: 0;
+}

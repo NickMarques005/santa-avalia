@@ -1,0 +1,28 @@
+import { BASE_APP_PATH } from "../appPaths";
+
+
+const ROOT = "avaliacoes";
+
+export const EvaluationsPaths = {
+  ROOT,
+  MAKE_EVALUATION: "avaliar",
+  EVALUATION_RESULTS: "resultados",
+} as const;
+
+type EvaluationsPathKey = keyof typeof EvaluationsPaths;
+
+/**
+ * CompleteEvaluationsPaths: caminhos completos com leading slash
+ * Ex: CompleteEvaluationsPaths.MAKE_EVALUATION -> "/app/avaliacoes/avaliar"
+ */
+export const CompleteEvaluationsPaths: Record<EvaluationsPathKey, string> = Object.fromEntries(
+  Object.entries(EvaluationsPaths).map(([key, value]) => {
+    if (key === "ROOT") return [key, `${BASE_APP_PATH}/${ROOT}`];
+    return [key, `${BASE_APP_PATH}/${ROOT}/${value}`];
+  })
+) as Record<EvaluationsPathKey, string>;
+
+export default {
+  EvaluationsPaths,
+  CompleteEvaluationsPaths,
+};

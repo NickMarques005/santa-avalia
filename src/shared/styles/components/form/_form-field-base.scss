@@ -1,0 +1,50 @@
+@use "sass:map";
+
+$theme-colors: (
+  default: #f3f3f3,
+  settings: #f8f8f8,
+  form: #f7f7f7,
+  admin: #f2f6fc
+);
+
+$theme-borders: (
+  default: #f04a4a,
+  settings: #585757,
+  form: #c2c2f2,
+  admin: #6090ff
+);
+
+%inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid #ccc;
+  background-color: #f3f3f3;
+  transition: border-color 0.2s ease;
+}
+
+%errorBalloon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  background-color: #ff4d4f;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  z-index: 10;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+%balloonArrow {
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  transform: translateY(-50%);
+  z-index: 10;
+}

@@ -9,7 +9,7 @@
   z-index: 2;
 
   @include is-laptop-down {
-    top: 6rem;
+    top: 11rem;
   }
 }
 
@@ -18,7 +18,6 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
 
   @include is-laptop-down {
     text-align: left;
@@ -28,6 +27,10 @@
   }
 
   @include is-tablet-down {
+    justify-content: center;
+  }
+
+  @include is-mobile-down {
     width: 100%;
   }
 }

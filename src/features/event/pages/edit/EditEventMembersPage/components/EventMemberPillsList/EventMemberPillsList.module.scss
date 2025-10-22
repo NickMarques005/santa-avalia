@@ -1,0 +1,36 @@
+.listWrapper {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 12px;
+  border-radius: 12px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid transparent;
+
+  /* Estilo customizado da scrollbar */
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+
+    &:hover {
+      background: #94a3b8;
+    }
+  }
+}
+
+.empty {
+  color: #6b7280;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+}

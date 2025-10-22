@@ -1,0 +1,12 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badgeContainer {
+  position: absolute;
+  top: 2px;
+  left: 14px;
+}

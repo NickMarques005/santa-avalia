@@ -1,5 +1,5 @@
 import { RouteObject, Navigate } from "react-router-dom";
-import AuthPaths from "@/resources/paths/authPaths";
+import { AuthPaths } from "@/shared/constants/paths/authPaths";
 import ProtectedAuthRoute from "../protected/ProtectedAuthRoute";
 import RolePage from "@/features/auth/pages/RolePage";
 import SignInPage from "@/features/auth/pages/SignInPage";

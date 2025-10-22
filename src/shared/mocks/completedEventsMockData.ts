@@ -1,178 +1,323 @@
-import { AcademicEventStructure } from "@shared/types/features/event/event";
+import type { AcademicEvent } from "@/shared/types/features/event/event.types";
 
-export const mockCompletedEvents: AcademicEventStructure[] = [
-    {
-        _id: "1",
-        name: "Semana de Engenharia 2024",
-        description: "Evento com apresentações de projetos e palestras técnicas.",
-        startDate: "2025-11-20T14:00:00.000Z",
-        endDate: "2025-11-21T18:00:00.000Z",
-        location: "Auditório Central - Unisanta",
-        image: "",
-        members: [
-            {
-                _id: "u1",
-                uid: "uid1",
-                name: "Ana Clara Souza",
-                email: "ana.souza@unisanta.br",
-                role: "gerente",
-                avatar: ""
-            },
-            {
-                _id: "u2",
-                uid: "uid2",
-                name: "Carlos Henrique",
-                email: "carlos.henrique@unisanta.br",
-                role: "avaliador",
-                avatar: ""
-            }
-        ],
-        disciplines: [
-            { _id: "d1", name: "Engenharia de Software" }
-        ],
-        projectIds: ["p1", "p2"],
-        isPublished: true,
-        status: "completed"
+export const mockCompletedEvents: AcademicEvent[] = [
+  {
+    id: "1",
+    name: "Semana de Engenharia 2024",
+    slug: "semana-engenharia-2024",
+    shortDescription: "Evento com apresentações de projetos e palestras técnicas.",
+    description: "Evento com apresentações de projetos e palestras técnicas.",
+    period: {
+      id: "period-1",
+      startDate: "2025-11-20",
+      endDate: "2025-11-21",
+      timezone: "America/Sao_Paulo",
+      slots: [
+        {
+          id: "slot-1-1",
+          recurrence: "single",
+          date: "2025-11-20",
+          startTime: "14:00",
+          endTime: "18:00",
+          meta: { title: "Abertura" },
+        },
+      ],
     },
-    {
-        _id: "2",
-        name: "Mostra de TCC 2023",
-        description: "Apresentação dos Trabalhos de Conclusão de Curso.",
-        startDate: "2025-12-10T10:00:00.000Z",
-        endDate: "2025-12-10T14:00:00.000Z",
-        location: "Bloco E - Sala 305",
-        image: "",
-        members: [
-            {
-                _id: "u3",
-                uid: "uid3",
-                name: "Fernanda Lima",
-                email: "fernanda.lima@unisanta.br",
-                role: "gerente",
-                avatar: ""
-            }
-        ],
-        disciplines: [
-            { _id: "d2", name: "Inteligência Artificial" }
-        ],
-        projectIds: ["p3"],
-        isPublished: true,
-        status: "completed"
+    location: {
+      name: "Auditório Central - Unisanta",
+      address: "Campus - Auditório Central",
     },
-    {
-        _id: "3",
-        name: "Feira de Projetos 2023",
-        description: "Exposição dos projetos desenvolvidos pelos alunos ao longo do semestre.",
-        startDate: "2025-06-15T09:00:00.000Z",
-        endDate: "2025-06-15T11:00:00.000Z",
-        location: "Pátio Bloco F",
-        image: "",
-        members: [
-            {
-                _id: "u4",
-                uid: "uid4",
-                name: "Paulo Ricardo",
-                email: "paulo.ricardo@unisanta.br",
-                role: "gerente",
-                avatar: ""
-            },
-            {
-                _id: "u5",
-                uid: "uid5",
-                name: "Mariana Costa",
-                email: "mariana.costa@unisanta.br",
-                role: "avaliador",
-                avatar: ""
-            }
-        ],
-        disciplines: [
-            { _id: "d3", name: "Redes de Computadores" }
-        ],
-        projectIds: ["p4"],
-        isPublished: true,
-        status: "completed"
+    image: null,
+    organizerIds: [],
+    memberIds: ["u1", "u2"],
+    conversationIds: [],
+    disciplineIds: ["d1"],
+    projectIds: ["p1", "p2"],
+    settings: undefined,
+    isPublished: true,
+    publishedAt: "2025-11-01T08:00:00.000Z",
+    status: "completed",
+    createdAt: "2025-09-01T09:00:00.000Z",
+    updatedAt: "2025-11-22T10:00:00.000Z",
+    members: [
+      {
+        id: "u1",
+        username: "ana.souza",
+        email: "ana.souza@unisanta.br",
+        name: "Ana Clara Souza",
+        avatar: "",
+        role: "gerente",
+        recentEvents: [],
+      },
+      {
+        id: "u2",
+        username: "carlos.henrique",
+        email: "carlos.henrique@unisanta.br",
+        name: "Carlos Henrique",
+        avatar: "",
+        role: "avaliador",
+        recentEvents: [],
+      },
+    ],
+  },
+
+  {
+    id: "2",
+    name: "Mostra de TCC 2023",
+    slug: "mostra-tcc-2023",
+    shortDescription: "Apresentação dos Trabalhos de Conclusão de Curso.",
+    description: "Apresentação dos Trabalhos de Conclusão de Curso.",
+    period: {
+      id: "period-2",
+      startDate: "2025-12-10",
+      endDate: "2025-12-10",
+      timezone: "America/Sao_Paulo",
+      slots: [
+        {
+          id: "slot-2-1",
+          recurrence: "single",
+          date: "2025-12-10",
+          startTime: "10:00",
+          endTime: "14:00",
+          meta: { title: "Sessão TCC" },
+        },
+      ],
     },
-    {
-        _id: "4",
-        name: "Semana Acadêmica de Computação 2024",
-        description: "Palestras e workshops sobre as tendências da tecnologia.",
-        startDate: "2025-09-18T13:00:00.000Z",
-        endDate: "2025-09-18T16:00:00.000Z",
-        location: "Auditório Bloco D - Unisanta",
-        image: "",
-        members: [
-            {
-                _id: "u6",
-                uid: "uid6",
-                name: "Gabriel Fernandes",
-                email: "gabriel.fernandes@unisanta.br",
-                role: "gerente",
-                avatar: ""
-            }
-        ],
-        disciplines: [
-            { _id: "d4", name: "Desenvolvimento Web" }
-        ],
-        projectIds: ["p5"],
-        isPublished: true,
-        status: "completed"
+    location: { name: "Bloco E - Sala 305" },
+    image: null,
+    organizerIds: [],
+    memberIds: ["u3"],
+    conversationIds: [],
+    disciplineIds: ["d2"],
+    projectIds: ["p3"],
+    settings: undefined,
+    isPublished: true,
+    publishedAt: "2025-11-15T08:00:00.000Z",
+    status: "completed",
+    createdAt: "2025-10-05T09:00:00.000Z",
+    updatedAt: "2025-12-11T11:00:00.000Z",
+    members: [
+      {
+        id: "u3",
+        username: "fernanda.lima",
+        email: "fernanda.lima@unisanta.br",
+        name: "Fernanda Lima",
+        avatar: "",
+        role: "gerente",
+        recentEvents: [],
+      },
+    ],
+  },
+
+  {
+    id: "3",
+    name: "Feira de Projetos 2023",
+    slug: "feira-projetos-2023",
+    shortDescription: "Exposição dos projetos desenvolvidos pelos alunos.",
+    description: "Exposição dos projetos desenvolvidos pelos alunos ao longo do semestre.",
+    period: {
+      id: "period-3",
+      startDate: "2025-06-15",
+      endDate: "2025-06-15",
+      timezone: "America/Sao_Paulo",
+      slots: [
+        {
+          id: "slot-3-1",
+          recurrence: "single",
+          date: "2025-06-15",
+          startTime: "09:00",
+          endTime: "11:00",
+          meta: { title: "Feira" },
+        },
+      ],
     },
-    {
-        _id: "5",
-        name: "Hackathon Unisanta 2024",
-        description: "Maratona de programação para resolver desafios reais.",
-        startDate: "2025-08-05T08:00:00.000Z",
-        endDate: "2025-08-05T11:00:00.000Z",
-        location: "Sala de Inovação - Bloco C",
-        image: "",
-        members: [
-            {
-                _id: "u7",
-                uid: "uid7",
-                name: "Luciana Pereira",
-                email: "luciana.pereira@unisanta.br",
-                role: "gerente",
-                avatar: ""
-            },
-            {
-                _id: "u8",
-                uid: "uid8",
-                name: "Bruno Oliveira",
-                email: "bruno.oliveira@unisanta.br",
-                role: "avaliador",
-                avatar: ""
-            }
-        ],
-        disciplines: [
-            { _id: "d5", name: "Internet das Coisas (IoT)" }
-        ],
-        projectIds: ["p6"],
-        isPublished: true,
-        status: "completed"
+    location: { name: "Pátio Bloco F" },
+    image: null,
+    organizerIds: [],
+    memberIds: ["u4", "u5"],
+    conversationIds: [],
+    disciplineIds: ["d3"],
+    projectIds: ["p4"],
+    settings: undefined,
+    isPublished: true,
+    publishedAt: "2025-05-20T08:00:00.000Z",
+    status: "completed",
+    createdAt: "2025-04-01T09:00:00.000Z",
+    updatedAt: "2025-06-16T12:00:00.000Z",
+    members: [
+      {
+        id: "u4",
+        username: "paulo.ricardo",
+        email: "paulo.ricardo@unisanta.br",
+        name: "Paulo Ricardo",
+        avatar: "",
+        role: "gerente",
+        recentEvents: [],
+      },
+      {
+        id: "u5",
+        username: "mariana.costa",
+        email: "mariana.costa@unisanta.br",
+        name: "Mariana Costa",
+        avatar: "",
+        role: "avaliador",
+        recentEvents: [],
+      },
+    ],
+  },
+
+  {
+    id: "4",
+    name: "Semana Acadêmica de Computação 2024",
+    slug: "semana-academica-computacao-2024",
+    shortDescription: "Palestras e workshops sobre tendências da tecnologia.",
+    description: "Palestras e workshops sobre as tendências da tecnologia.",
+    period: {
+      id: "period-4",
+      startDate: "2025-09-18",
+      endDate: "2025-09-18",
+      timezone: "America/Sao_Paulo",
+      slots: [
+        {
+          id: "slot-4-1",
+          recurrence: "single",
+          date: "2025-09-18",
+          startTime: "13:00",
+          endTime: "16:00",
+          meta: { title: "Programação" },
+        },
+      ],
     },
-    {
-        _id: "6",
-        name: "Workshop de Segurança Cibernética 2023",
-        description: "Oficinas práticas sobre segurança na web e proteção de dados.",
-        startDate: "2025-10-12T15:00:00.000Z",
-        endDate: "2025-10-12T17:00:00.000Z",
-        location: "Lab de Redes - Bloco B",
-        image: "",
-        members: [
-            {
-                _id: "u9",
-                uid: "uid9",
-                name: "Ricardo Martins",
-                email: "ricardo.martins@unisanta.br",
-                role: "gerente",
-                avatar: ""
-            }
-        ],
-        disciplines: [
-            { _id: "d6", name: "Segurança da Informação" }
-        ],
-        projectIds: ["p7"],
-        isPublished: true,
-        status: "completed"
-    }
+    location: { name: "Auditório Bloco D - Unisanta" },
+    image: null,
+    organizerIds: [],
+    memberIds: ["u6"],
+    conversationIds: [],
+    disciplineIds: ["d4"],
+    projectIds: ["p5"],
+    settings: undefined,
+    isPublished: true,
+    publishedAt: "2025-08-01T08:00:00.000Z",
+    status: "completed",
+    createdAt: "2025-07-10T09:00:00.000Z",
+    updatedAt: "2025-09-19T10:00:00.000Z",
+    members: [
+      {
+        id: "u6",
+        username: "gabriel.fernandes",
+        email: "gabriel.fernandes@unisanta.br",
+        name: "Gabriel Fernandes",
+        avatar: "",
+        role: "gerente",
+        recentEvents: [],
+      },
+    ],
+  },
+
+  {
+    id: "5",
+    name: "Hackathon Unisanta 2024",
+    slug: "hackathon-unisanta-2024",
+    shortDescription: "Maratona de programação para resolver desafios reais.",
+    description: "Maratona de programação para resolver desafios reais.",
+    period: {
+      id: "period-5",
+      startDate: "2025-08-05",
+      endDate: "2025-08-05",
+      timezone: "America/Sao_Paulo",
+      slots: [
+        {
+          id: "slot-5-1",
+          recurrence: "single",
+          date: "2025-08-05",
+          startTime: "08:00",
+          endTime: "11:00",
+          meta: { title: "Hackathon" },
+        },
+      ],
+    },
+    location: { name: "Sala de Inovação - Bloco C" },
+    image: null,
+    organizerIds: [],
+    memberIds: ["u7", "u8"],
+    conversationIds: [],
+    disciplineIds: ["d5"],
+    projectIds: ["p6"],
+    settings: undefined,
+    isPublished: true,
+    publishedAt: "2025-07-15T08:00:00.000Z",
+    status: "completed",
+    createdAt: "2025-06-01T09:00:00.000Z",
+    updatedAt: "2025-08-06T11:00:00.000Z",
+    members: [
+      {
+        id: "u7",
+        username: "luciana.pereira",
+        email: "luciana.pereira@unisanta.br",
+        name: "Luciana Pereira",
+        avatar: "",
+        role: "gerente",
+        recentEvents: [],
+      },
+      {
+        id: "u8",
+        username: "bruno.oliveira",
+        email: "bruno.oliveira@unisanta.br",
+        name: "Bruno Oliveira",
+        avatar: "",
+        role: "avaliador",
+        recentEvents: [],
+      },
+    ],
+  },
+
+  {
+    id: "6",
+    name: "Workshop de Segurança Cibernética 2023",
+    slug: "workshop-seguranca-cibernetica-2023",
+    shortDescription: "Oficinas práticas sobre segurança na web e proteção de dados.",
+    description: "Oficinas práticas sobre segurança na web e proteção de dados.",
+    period: {
+      id: "period-6",
+      startDate: "2025-10-12",
+      endDate: "2025-10-12",
+      timezone: "America/Sao_Paulo",
+      slots: [
+        {
+          id: "slot-6-1",
+          recurrence: "single",
+          date: "2025-10-12",
+          startTime: "15:00",
+          endTime: "17:00",
+          meta: { title: "Oficina" },
+        },
+      ],
+    },
+    location: { name: "Lab de Redes - Bloco B" },
+    image: null,
+    organizerIds: [],
+    memberIds: ["u9"],
+    conversationIds: [],
+    disciplineIds: ["d6"],
+    projectIds: ["p7"],
+    settings: undefined,
+    isPublished: true,
+    publishedAt: "2025-09-20T08:00:00.000Z",
+    status: "completed",
+    createdAt: "2025-08-01T09:00:00.000Z",
+    updatedAt: "2025-10-13T10:00:00.000Z",
+    members: [
+      {
+        id: "u9",
+        username: "ricardo.martins",
+        email: "ricardo.martins@unisanta.br",
+        name: "Ricardo Martins",
+        avatar: "",
+        role: "gerente",
+        recentEvents: [],
+      },
+    ],
+  },
 ];
+
+export default mockCompletedEvents;

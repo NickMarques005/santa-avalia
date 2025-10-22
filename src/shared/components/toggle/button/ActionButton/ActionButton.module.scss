@@ -1,0 +1,128 @@
+
+
+.actionButton {
+  --btn-bg: linear-gradient(90deg, rgb(217, 105, 105), rgb(186, 59, 139));
+  --btn-color:  #ffffff;
+  --btn-border: none;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--btn-color);
+  padding: 0 calc(var(--btn-control-padding-x));
+  font-size: 14px;
+  font-weight: 500;
+  border: var(--btn-border);
+  cursor: pointer;
+  border-radius: var(--btn-control-radius);
+  transition:
+    transform 160ms ease,
+    filter 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+  height: var(--btn-control-height);
+  line-height: 1;
+  white-space: nowrap;
+  position: relative;
+  overflow: visible;
+  background: var(--btn-bg);
+  box-sizing: border-box;
+
+  &:hover:not(.disabled) {
+    filter: brightness(1.06);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--control-focus-ring, 0 0 0 4px rgba(205,34,34,0.06));
+    transform: translateZ(0);
+  }
+
+  /* prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover { transform: none; filter: none; box-shadow: none; }
+  }
+}
+
+/* conteúdo que ocupa espaço */
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+
+.loading .content {
+  visibility: hidden;
+}
+
+/* overlay do loader */
+.loaderOverlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: inherit;
+}
+
+/* variantes */
+
+.admin {
+  --btn-bg: linear-gradient(90deg, #6a11cb, #2575fc);
+  --btn-color: #ffffff;
+}
+
+.red {
+  --btn-bg: linear-gradient(90deg, #e53e3e, #c53030);
+  --btn-color: #ffffff;
+}
+
+/* outline variante*/
+.outline {
+  --btn-bg: transparent;
+  --btn-border: 2px solid #c0392b;
+  --btn-color: #841c1c;
+  background: transparent;
+  color: var(--btn-color);
+
+  &:hover:not(.disabled) {
+    /* pequeno fundo translúcido em hover */
+    background-color: rgba(200, 50, 50, 0.08);
+    filter: none; /* evitar brightness sobre transparente */
+    transform: translateY(-1px);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(200, 50, 50, 0.12);
+  }
+}
+
+.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+  cursor: not-allowed;
+  transform: none !important;
+  filter: none !important;
+}
+
+.label {
+  display: inline-block;
+}
+
+.onlyIcon {
+  padding-left: 8px;
+  padding-right: 8px;
+  width: var(--btn-control-height);
+  min-width: var(--btn-control-height);
+  justify-content: center;
+  border-radius: 999px;
+}

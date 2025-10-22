@@ -7,11 +7,17 @@ const UserButton: React.FC<UserButtonProps> = ({
   accountImageUri,
   open,
   onToggle,
+  triggerRef
 }) => {
   const firstName = userName.split(" ")[0];
+  const buttonRef = triggerRef as React.RefObject<HTMLButtonElement>;
 
   return (
-    <button className={styles.container} onClick={onToggle}>
+    <button 
+    ref={buttonRef} 
+    className={styles.container} 
+    aria-pressed={!!open}
+    onClick={onToggle}>
       <div className={styles.avatar}>
         {accountImageUri ? (
           <img
@@ -23,7 +29,7 @@ const UserButton: React.FC<UserButtonProps> = ({
           <BaseIcon
             style={{ borderRadius: "40%" }}
             name="FaUser"
-            color="#fff"
+            color="#666"
             size={20}
           />
         )}
@@ -31,8 +37,8 @@ const UserButton: React.FC<UserButtonProps> = ({
       <label className={styles.userName}>{firstName}</label>
       <BaseIcon
         name={open ? "FaChevronUp" : "FaChevronDown"}
-        color="#ded5d5"
         size={14}
+        style={{ zIndex: 1 }}
       />
     </button>
   );

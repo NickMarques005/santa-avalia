@@ -1,0 +1,151 @@
+.menuTabBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  --tab-accent: #d12a30;
+  /* allow this container to shrink/grow where used */
+}
+
+.xs {
+  gap: 8px;
+  padding: 4px 6px;
+}
+
+.md {
+  gap: 12px;
+  padding: 6px 8px;
+}
+
+.lg {
+  gap: 18px;
+  padding: 8px 12px;
+}
+
+/* each tab */
+.tabButton {
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: color 180ms ease, transform 180ms ease, background 120ms;
+  color: #6b6b6b;
+  position: relative;
+
+  /* crucial: flex basis determines the "preferred" size, flex-grow allows expansion,
+     flex-shrink lets them reduce when container is smaller */
+  flex: 1 1 200px;
+  min-width: 72px;
+  max-width: 320px;
+  height: 52px;
+  line-height: 0;
+  padding: 6px;
+}
+
+/* subtle hover */
+.tabButton:hover {
+  background: rgba(0, 0, 0, 0.03);
+  transform: translateY(-2px);
+}
+
+/* active */
+.tabButton.active,
+.tabButton:focus {
+  color: var(--tab-accent);
+  outline: none;
+}
+
+/* mix hover for active: use color-mix if supported, fallback rgba */
+.tabButton.active:hover {
+  background: color-mix(in srgb, var(--tab-accent) 10%, transparent);
+}
+
+/* fallback for browsers without color-mix */
+@supports not (background: color-mix(in srgb, var(--tab-accent) 10%, transparent)) {
+  .tabButton.active:hover {
+    background: rgba(209, 42, 48, 0.06);
+  }
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+}
+
+/* underline indicator */
+.indicator {
+  position: absolute;
+  height: 3px;
+  border-radius: 3px;
+  bottom: 0;
+  left: 0;
+  background: var(--tab-accent);
+  transform: translateX(0);
+  transition:
+    transform 220ms cubic-bezier(.22, .9, .3, 1),
+    width 220ms cubic-bezier(.22, .9, .3, 1),
+    opacity 160ms;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.visible {
+  opacity: 1;
+}
+
+/* size tweaks */
+.xs .tabButton {
+  flex: 1 1 50px;
+  min-width: 50px;
+  max-width: 70px;
+  height: 40px;
+  flex-basis: 120px;
+}
+
+.md .tabButton {
+  min-width: 90px;
+  max-width: 110px;
+  height: 52px;
+  flex-basis: 200px;
+}
+
+.lg .tabButton {
+  min-width: 96px;
+  max-width: 120px;
+  height: 60px;
+  flex-basis: 240px;
+}
+
+/* responsiveness */
+@media (max-width: 920px) {
+  .md .tabButton {
+    min-width: 60px;
+    height: 48px;
+    flex-basis: 160px;
+  }
+
+  .lg .tabButton {
+    min-width: 72px;
+    height: 52px;
+    flex-basis: 200px;
+  }
+}
+
+@media (max-width: 720px) {
+  .menuTabBar {
+    gap: 8px;
+    padding: 6px;
+  }
+
+  .tabButton {
+    min-width: 48px;
+    height: 44px;
+    flex-basis: 120px;
+  }
+}

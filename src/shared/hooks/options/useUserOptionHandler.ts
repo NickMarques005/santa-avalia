@@ -1,41 +1,57 @@
-import { UserMainOptionKey } from "@/resources/options/UserMainOptions";
 import { useDesktopNavigation } from "../navigation/nav-types/useDesktopNavigation";
+import { useSettingsNavigation } from "../navigation/nav-types/useSettingsNavigation";
+import { UserData } from "@/shared/types/user/user.types";
+import useProfileNavigation from "../navigation/nav-types/userProfileNavigation";
+import { UserMainOptionKey } from "@/shared/types/ui/menu/user-main-menu.types";
+import { useAppNavigation } from "../navigation/nav-types/useAppNavigation";
 
 interface UseUserOptionsParams {
-    logout: () => void;
-    onUserModalClose: () => void;
+  user?: UserData | null;
+  logout: () => void;
+  onUserModalClose: () => void;
 }
 
 export const useUserOptionHandler = ({
-    logout,
-    onUserModalClose
+  user,
+  logout,
+  onUserModalClose,
 }: UseUserOptionsParams) => {
-    const { navigateToDesktopRoot } = useDesktopNavigation();
-    const { navigateToEventsMyEvents } = useDesktopNavigation();
+  const {
+    hardNavigateToWorkspaceMyEvaluations,
+    hardNavigateToWorkspaceMyEvents,
+  } = useDesktopNavigation();
+  const { hardNavigateToSettingsRoot } = useSettingsNavigation();
+  const { hardNavigateToViewProfile } = useProfileNavigation();
+  const { hardNavigateToHome } = useAppNavigation();
 
-    const handleOptionClick = (key: UserMainOptionKey) => {
-        switch (key) {
-            case "desktop":
-                console.log("Ir para área de trabalho");
-                navigateToDesktopRoot();
-                break;
-            case "my-events":
-                navigateToEventsMyEvents();
-                break;
-            case "settings":
-                console.log("Abrir configurações");
-                break;
-            case "logout":
-                logout();
-                break;
-            default:
-                console.log("Opção não reconhecida");
-        }
-
-        onUserModalClose(); // Fecha o modal depois de clicar na opção
-    };
-
-    return {
-        handleOptionClick
+  const handleOptionClick = (key: UserMainOptionKey) => {
+    switch (key) {
+      case "profile":
+        hardNavigateToViewProfile(user?.username);
+        break;
+      case "home":
+        hardNavigateToHome();
+        break;
+      case "my-events":
+        hardNavigateToWorkspaceMyEvents();
+        break;
+      case "my-evaluations":
+        hardNavigateToWorkspaceMyEvaluations();
+        break;
+      case "settings":
+        hardNavigateToSettingsRoot();
+        break;
+      case "logout":
+        logout();
+        break;
+      default:
+        console.log("Opção não reconhecida");
     }
-}
+
+    onUserModalClose(); // Fecha o modal depois de clicar na opção
+  };
+
+  return {
+    handleOptionClick,
+  };
+};

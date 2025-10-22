@@ -1,42 +1,77 @@
-import { forgotPasswordValidationSchema } from "@/resources/validations/auth/forgotPasswordSchema";
-import { useAuthNavigation } from "@/shared/hooks/navigation/nav-types/useAuthNavigation";
-import { useState } from "react";
+import { useState, ChangeEvent } from "react";
+import { forgotPasswordValidationSchema } from "@/shared/constants/validations/auth/forgotPasswordSchema";
+import {
+  validateField,
+  validateForm,
+} from "@/shared/constants/validations/validateField";
+import { useResetPasswordHandler } from "@/shared/hooks/auth/useResetPasswordHandler";
+import { useAuthAppNavigation } from "@/shared/hooks/navigation/nav-types/useAuthAppNavigation";
 
 interface ForgotPasswordFormHandlingParams {
-    onSuccessEmailSend: (email: string) => void;
+  onSuccessEmailSend: (email: string) => void;
 }
+
+type ForgotPasswordFormState = {
+  email: string;
+};
 
 export const useForgotPasswordFormHandling = ({
-    onSuccessEmailSend
+  onSuccessEmailSend,
 }: ForgotPasswordFormHandlingParams) => {
-    const { hardNavigateToSignIn } = useAuthNavigation();
+  const { hardNavigateToSignIn } = useAuthAppNavigation();
+  const { requestResetHandler, requestResetLoading } =
+    useResetPasswordHandler();
 
-    const [email, setEmail] = useState("");
-    const [errorMessage, setErrorMessage] = useState("");
+  const [form, setForm] = useState<ForgotPasswordFormState>({ email: "" });
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof ForgotPasswordFormState, string>>
+  >({});
 
-    const handleChangeEmail = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setEmail(e.target.value);
-        setErrorMessage("");
+  const handleChangeField =
+    (field: keyof ForgotPasswordFormState) =>
+    (e: ChangeEvent<HTMLInputElement>) => {
+      setForm((prev) => ({ ...prev, [field]: e.target.value }));
+      setErrors((prev) => ({ ...prev, [field]: "" }));
     };
 
-    const handleSendEmail = async () => {
-        const result = forgotPasswordValidationSchema.safeParse({ email });
+  const validateForgotPasswordForm = (formData: ForgotPasswordFormState) => {
+    const validationErrors = validateForm(
+      forgotPasswordValidationSchema,
+      formData
+    );
+    setErrors(validationErrors);
+    return Object.keys(validationErrors).length === 0;
+  };
 
-        if (!result.success) {
-            setErrorMessage(result.error.format().email?._errors?.[0] || "Email inválido");
-            return;
-        }
+  const validateForgotPasswordField = (
+    field: keyof ForgotPasswordFormState
+  ) => {
+    const fieldError = validateField(
+      forgotPasswordValidationSchema,
+      field,
+      form
+    );
+    setErrors((prev) => ({ ...prev, [field]: fieldError }));
+  };
 
-        // Simulação do envio de e-mail
-        console.log("Enviando e-mail para:", email);
-        onSuccessEmailSend(email);
-    };
+  const handleSubmitForm = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const isValid = validateForgotPasswordForm(form);
+    if (!isValid) return;
 
-    return {
-        email,
-        errorMessage,
-        handleSendEmail,
-        hardNavigateToSignIn,
-        handleChangeEmail
+    const success = await requestResetHandler(form.email);
+    if (success) {
+      onSuccessEmailSend(form.email);
     }
-}
+  };
+
+  return {
+    email: form.email,
+    errorMessage: errors.email,
+    handleChangeEmail: handleChangeField("email"),
+    validateForgotPasswordField,
+    handleSubmitForm,
+    hardNavigateToSignIn,
+    isLoading: requestResetLoading,
+  };
+};

@@ -1,0 +1,97 @@
+import { AppTask } from "../types/features/task/task.types";
+
+const iso = (d: Date) => d.toISOString();
+const now = new Date();
+
+export const mockMyTasks: AppTask[] = [
+  {
+    id: "task-001",
+    title: "Avaliar Projeto — Sistema de Reservas",
+    description: "Avaliar critérios: usabilidade, robustez e documentação. Use a rubrica padrão.",
+    checklist: [
+      { id: "c1", label: "Revisar documentação", done: true },
+      { id: "c2", label: "Testar funcionalidades principais", done: false },
+      { id: "c3", label: "Preencher feedback", done: false },
+    ],
+    dueDate: iso(new Date(now.getTime() + 1000 * 60 * 60 * 24)), // +1 dia
+    assignedBy: "coordenador-01",
+    assignedTo: "user-001",
+    createdAt: iso(new Date(now.getTime() - 1000 * 60 * 60 * 30)),
+    updatedAt: iso(new Date(now.getTime() - 1000 * 60 * 60 * 6)),
+    completed: false,
+    priority: "high",
+    status: "in_progress",
+    related: { type: "project", id: "p-reservas", label: "Sistema de Reservas" },
+    scope: "personal",
+    tags: ["avaliação", "prioridade-alta"],
+  },
+  {
+    id: "task-002",
+    title: "Submeter template DOCX ao Repositório",
+    description: "Enviar template com instruções e marcar evento 'Onboard 2025'.",
+    checklist: [{ id: "c1", label: "Checar cabeçalho", done: true }],
+    dueDate: iso(new Date(now.getTime() + 1000 * 60 * 60 * 24 * 3)), // +3 dias
+    assignedBy: "user-001",
+    createdAt: iso(new Date(now.getTime() - 1000 * 60 * 60 * 72)),
+    updatedAt: iso(new Date(now.getTime() - 1000 * 60 * 60 * 48)),
+    completed: false,
+    priority: "medium",
+    status: "todo",
+    related: { type: "event", id: "event-007", label: "Onboard 2025" },
+    scope: "event",
+    tags: ["forms", "template"],
+  },
+  {
+    id: "task-003",
+    title: "Gerar relatório final do evento Beta",
+    description: "Consolidar métricas e exportar PDF; revisar com a equipe.",
+    checklist: [
+      { id: "c1", label: "Exportar métricas", done: false },
+      { id: "c2", label: "Montar sumário executivo", done: false },
+    ],
+    dueDate: null,
+    assignedBy: "coordenador-02",
+    createdAt: iso(new Date(now.getTime() - 1000 * 60 * 60 * 8)),
+    updatedAt: iso(new Date(now.getTime() - 1000 * 60 * 60 * 7)),
+    completed: false,
+    priority: "high",
+    status: "todo",
+    related: { type: "event", id: "event-003", label: "Evento Beta" },
+    scope: "event",
+    tags: ["relatório"],
+  },
+  {
+    id: "task-004",
+    title: "Criar rascunho de formulário de inscrição",
+    description: "Campos básicos + validação de e-mail e CPF. Disponibilizar versão 0.1 para revisão.",
+    checklist: [
+      { id: "c1", label: "Estruturar campos", done: true },
+      { id: "c2", label: "Adicionar validações", done: false },
+    ],
+    dueDate: iso(new Date(now.getTime() + 1000 * 60 * 60 * 48)), // +2 dias
+    assignedBy: null,
+    assignedTo: "user-001",
+    createdAt: iso(new Date(now.getTime() - 1000 * 60 * 60 * 20)),
+    updatedAt: iso(new Date(now.getTime() - 1000 * 60 * 60 * 4)),
+    completed: false,
+    priority: "low",
+    status: "in_progress",
+    scope: "personal",
+    tags: ["form-builder"],
+  },
+  {
+    id: "task-005",
+    title: "Reprocessar planilha de notas (CSV → XLSX)",
+    description: "Corrigir mapa, validar colunas e salvar como versão 2.",
+    checklist: [],
+    dueDate: null,
+    assignedBy: null,
+    createdAt: iso(new Date(now.getTime() - 1000 * 60 * 60 * 70)),
+    updatedAt: iso(new Date(now.getTime() - 1000 * 60 * 60 * 70)),
+    completed: false,
+    priority: "medium",
+    status: "blocked",
+    scope: "personal",
+    tags: ["csv", "reprocess"],
+  },
+];

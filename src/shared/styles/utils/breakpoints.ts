@@ -1,5 +1,6 @@
 export const breakpoints = {
   mobileSmall: "320px",
+  mobileMedium: "400px",
   mobile: "480px",
   mobileLarge: "600px",
   tabletSmall: "768px",

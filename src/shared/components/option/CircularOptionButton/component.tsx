@@ -2,7 +2,7 @@ import BaseIcon from "@/shared/components/icon/BaseIcon";
 import { CircularOptionButtonProps } from "./types";
 import styles from "./CircularOptionButton.module.scss";
 import clsx from "clsx";
-import { useResponsive } from "@/shared/hooks/ui/useResponsive";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 
 const CircularOptionButton = ({
   iconName,

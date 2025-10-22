@@ -14,22 +14,37 @@ const AuthButton: React.FC<AuthButtonProps> = ({
   loading = false,
 }) => {
   const isAdmin = userRole === "administrador";
+  const isDisabled = disabled || loading;
+  const loadingColor = "#ffffff";
 
   return (
     <button
       onClick={onClick}
       type={type}
       style={style}
-      disabled={disabled}
+      disabled={isDisabled}
       className={clsx(
         styles.container,
         isAdmin ? styles.admin : styles.user,
         !disabled && (isAdmin ? styles.adminHover : styles.userHover),
-        disabled && styles.disabled,
-        disabled && styles.disabledHoverOverride
+        isDisabled && styles.disabled,
+        isDisabled && styles.disabledHoverOverride,
+        loading && styles.loading
       )}
+      aria-disabled={isDisabled}
+      aria-busy={loading}
     >
-      {loading ? <BaseLoader size={18} loading={loading} /> : <span className={styles.label}>{textLabel}</span>}
+      {/* conteúdo */}
+      <span className={styles.content} aria-hidden={loading}>
+        <span className={styles.label}>{textLabel}</span>
+      </span>
+
+      {/* overlay loading */}
+      {loading && (
+        <span className={styles.loaderOverlay} role="status" aria-live="polite">
+          <BaseLoader size={18} color={loadingColor} loading={loading} />
+        </span>
+      )}
     </button>
   );
 };

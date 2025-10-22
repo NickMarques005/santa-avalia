@@ -3,7 +3,7 @@
   flex-direction: column;
   text-align: center;
   padding-block: $spacing-xs;
-  gap: $spacing-2xs;
+  gap: $spacing-sm;
 
   &.light {
     .title {
@@ -30,9 +30,33 @@
   font-size: $font-size-3xl;
   margin: 0;
   line-height: 1;
+
+  &.title_sm {
+    font-size: $font-size-2xl;
+  }
+
+  &.title_md {
+    font-size: $font-size-3xl;
+  }
+
+  &.title_lg {
+    font-size: $font-size-4xl;
+  }
 }
 
 .subTitle {
   font-size: $font-size-md;
   font-weight: 500;
+
+  &.subTitle_sm {
+    font-size: $font-size-sm;
+  }
+
+  &.subTitle_md {
+    font-size: $font-size-md;
+  }
+
+  &.subTitle_lg {
+    font-size: $font-size-lg;
+  }
 }

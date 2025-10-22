@@ -1,0 +1,27 @@
+.groupsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 0;
+  width: 100%;
+}
+
+.panelGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+  width: 100%;
+  grid-auto-rows: minmax(110px, auto);
+}
+
+@include is-tablet-small-down {
+
+  .groupsSection {
+    padding: 0;
+  }
+
+  .panelGrid {
+    grid-auto-rows: minmax(100px, auto);
+
+  }
+}

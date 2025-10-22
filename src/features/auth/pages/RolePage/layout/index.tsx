@@ -3,8 +3,7 @@ import styles from "./RoleLayout.module.scss";
 import AuthenticationHeader from "@/shared/components/header/AuthenticationHeader";
 import RoleCard from "../components/RoleCard";
 import BaseMessage from "@/shared/components/message/BaseMessage";
-import { useResponsive } from "@/shared/hooks/ui/useResponsive";
-
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 const RoleLayout = () => {
     const { handleSelectRole } = useUserRoleHandler();
     const { isMobile } = useResponsive();

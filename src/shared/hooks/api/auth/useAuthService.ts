@@ -1,49 +1,44 @@
-import { AuthenticationService } from '@/resources/api/services/AuthenticationService';
-
 import {
-    Request_CheckUserAccountArgs,
-    Request_CreateSessionArgs,
-    Request_SignUpArgs,
-    Request_SSOArgs,
-} from '@/types/api/services/serviceAuth';
-import { useRequest } from '../UseRequest';
+  useCheckUserAccount,
+  useCreateUserSession,
+  useSignUpUser,
+  useVerifyAccountUser,
+  useResendVerificationEmail,
+  useSsoSignUpUser,
+  useSsoSignInUser,
+  useSignOutUser,
+  useResetPassword,
+  useRequestPasswordReset,
+  useValidateResetPasswordToken,
+} from '@/resources/api/services/auth';
+import { useGetCustomToken } from '@/resources/api/services/auth/getCustomToken';
 
 export const useAuthService = () => {
-    const { handleRequest, loading } = useRequest();
+  const checkUserAccount = useCheckUserAccount();
+  const createSession = useCreateUserSession();
+  const signUp = useSignUpUser();
+  const verifyAccount = useVerifyAccountUser();
+  const resendVerification = useResendVerificationEmail();
+  const ssoSignUp = useSsoSignUpUser();
+  const ssoSignIn = useSsoSignInUser();
+  const signOut = useSignOutUser();
+  const requestPasswordReset = useRequestPasswordReset();
+  const validateResetPasswordToken = useValidateResetPasswordToken();
+  const resetPassword = useResetPassword();
+  const getCustomToken = useGetCustomToken();
 
-    const performCheckUserAccount = (args: Request_CheckUserAccountArgs) =>
-        handleRequest(() => AuthenticationService.checkUserAccount(args));
-
-    const performCreateSession = (args: Request_CreateSessionArgs) =>
-        handleRequest(() => AuthenticationService.createUserSession(args));
-
-    const performSignUpUser = (args: Request_SignUpArgs) =>
-        handleRequest(() => AuthenticationService.signUpUser(args));
-
-    const performVerifyAccount = (token: string) =>
-        handleRequest(() => AuthenticationService.verifyAccountUser(token));
-
-    const performResendAccountVerification = (email: string) =>
-        handleRequest(() => AuthenticationService.resendUserAccountVerification(email));
-
-    const performSsoSignUp = (args: Request_SSOArgs) =>
-        handleRequest(() => AuthenticationService.ssoSignUpUser(args));
-
-    const performSsoSignIn = (args: Request_SSOArgs) =>
-        handleRequest(() => AuthenticationService.ssoSignInUser(args));
-
-    const performSignOutUser = () =>
-        handleRequest(() => AuthenticationService.signOutUser());
-
-    return {
-        performCheckUserAccount,
-        performCreateSession,
-        performSignUpUser,
-        performVerifyAccount,
-        performResendAccountVerification,
-        performSsoSignUp,
-        performSsoSignIn,
-        performSignOutUser,
-        loading,
-    };
+  return {
+    checkUserAccount,
+    createSession,
+    signUp,
+    verifyAccount,
+    resendVerification,
+    ssoSignUp,
+    ssoSignIn,
+    signOut,
+    requestPasswordReset,
+    validateResetPasswordToken,
+    resetPassword,
+    getCustomToken
+  };
 };

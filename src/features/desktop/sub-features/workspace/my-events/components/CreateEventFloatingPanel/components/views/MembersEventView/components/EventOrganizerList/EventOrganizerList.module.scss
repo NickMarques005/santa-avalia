@@ -1,0 +1,15 @@
+.listWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 12px;
+  border-radius: 12px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid transparent;
+}
+
+.customList {
+  gap: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+}

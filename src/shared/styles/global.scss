@@ -1,3 +1,4 @@
+@use "./mixins/index" as mixins;
 
 *,
 *::before,
@@ -5,24 +6,6 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-}
-
-:root {
-  --font-body: 'Inter', sans-serif;
-  --font-heading: 'Poppins', sans-serif;
-
-  --color-primary: #7B2629;
-  --color-secondary: #EDB3B3;
-  --color-background: #f8f8f8;
-  --color-white: #ffffff;
-  --color-black: #000000;
-  --color-gray: #d8d8d8;
-  --color-text: #333333;
-  --color-success: #28a745;
-  --color-danger: #dc3545;
-  --color-warning: #ffc107;
-  --color-info: #17a2b8;
-  --color-muted: #6c757d;
 }
 
 body {
@@ -33,9 +16,17 @@ body {
   background-color: var(--color-background);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
 
+html, body, #root {
   height: 100%;
 }
+
+html, body {
+  overflow: hidden;
+}
+
+/* Links */
 
 a {
   color: var(--color-primary);
@@ -47,6 +38,7 @@ a:hover {
   color: var(--color-secondary);
 }
 
+/* Titulos */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: bold;
@@ -54,9 +46,13 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0;
 }
 
+/* Parágrafo */
+
 p {
   margin: 0;
 }
+
+/* Input */
 
 input[type="number"] {
   -moz-appearance: textfield;
@@ -67,4 +63,24 @@ input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
+}
+
+/* Text Area */
+
+textarea {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+  /* reset básico para textarea */
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray);
+  border-radius: 8px;
+  padding: 8px 12px;
+  resize: vertical;
+}
+
+/* Scroll Bar */
+
+html, body {
+  @include mixins.app-scrollbar;
 }

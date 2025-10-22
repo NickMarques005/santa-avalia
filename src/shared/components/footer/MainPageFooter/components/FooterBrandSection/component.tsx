@@ -1,15 +1,17 @@
 import BaseIcon from "@/shared/components/icon/BaseIcon";
 import styles from "./FooterBrandSection.module.scss";
 import { useFooterSocialLinks } from "./hooks/useFooterSocialLinks";
+import images from "@/shared/utils/ui/images/images";
 
 const FooterBrandSection = () => {
   const { socialLinkGroup } = useFooterSocialLinks();
+  const unisantaLogo = images.generic_images.logo.unisanta_logo_original_icon_white;
 
   return (
     <div className={styles.logoSection}>
       <img
         className={styles.logo}
-        src="https://ik.imagekit.io/ogsugi6fx/santa-avalia/unisanta-logo-white.png?updatedAt=1748112728206"
+        src={unisantaLogo}
         alt="Logo"
       />
       <div className={styles.infoContainer}>

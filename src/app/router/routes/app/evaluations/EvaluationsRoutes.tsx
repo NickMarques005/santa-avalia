@@ -1,20 +1,26 @@
 import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
 import EvaluationResultsPage from "@/features/evaluation/pages/EvaluationResultsPage";
+import InitialEvaluationPage from "@/features/evaluation/pages/InitialEvaluationPage";
 import MakeEvaluationPage from "@/features/evaluation/pages/MakeEvaluationPage";
-import { EvaluationsPaths } from "@/resources/paths/app/evaluationsPaths";
+import { EvaluationsPaths } from "@/shared/constants/paths/app/evaluation/evaluationPaths";
 import { RouteObject } from "react-router-dom";
 
 const EvaluationsRoutes: RouteObject[] = [
     {
-        path: EvaluationsPaths.ROOT.replace("/", ""),
+        path: EvaluationsPaths.ROOT,
         errorElement: <NotFoundErrorPage/>,
         children: [
             {
-                path: EvaluationsPaths.MAKE_EVALUATION.replace(`${EvaluationsPaths.ROOT}/`, ""),
+                index: true,
+                element: <InitialEvaluationPage />
+            },
+
+            {
+                path: EvaluationsPaths.MAKE_EVALUATION,
                 element: <MakeEvaluationPage/>
             },
             {
-                path: EvaluationsPaths.EVALUATION_RESULTS.replace(`${EvaluationsPaths.ROOT}/`, ""),
+                path: EvaluationsPaths.EVALUATION_RESULTS,
                 element: <EvaluationResultsPage/>
             }
         ]

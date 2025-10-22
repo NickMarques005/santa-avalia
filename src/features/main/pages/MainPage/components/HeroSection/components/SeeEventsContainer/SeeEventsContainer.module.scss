@@ -2,4 +2,8 @@
   display: flex;
   width: 100%;
   justify-content: flex-start;
+
+  @include is-tablet-down {
+    justify-content: center;
+  }
 }

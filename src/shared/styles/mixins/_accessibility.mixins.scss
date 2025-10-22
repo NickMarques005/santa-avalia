@@ -1,0 +1,74 @@
+@use "../tokens/shadows.tokens" as *;
+
+// Esconde elemento visualmente mas mantém acessível para leitores de tela
+@mixin visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+  margin: -1px;
+}
+
+// Reverte visuallyHidden
+@mixin visuallyVisible {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  margin: 0;
+}
+
+// Focus ring personalizado
+@mixin focus-ring($color: $shadow-focus, $offset: 0) {
+  &:focus-visible {
+    outline: none;
+    box-shadow: $color;
+
+    @if $offset != 0 {
+      outline-offset: $offset;
+    }
+  }
+}
+
+// Focus ring com outline (para alto contraste)
+@mixin focus-outline($color: #eb2525, $width: 2px) {
+  &:focus-visible {
+    outline: $width solid $color;
+    outline-offset: 2px;
+  }
+}
+
+// Remove focus visible padrão
+@mixin no-focus-outline {
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+// Skip link (para navegação por teclado)
+@mixin skip-link {
+  @include visuallyHidden;
+
+  &:focus {
+    @include visuallyVisible;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 9999;
+    padding: 12px 20px;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+  }
+}

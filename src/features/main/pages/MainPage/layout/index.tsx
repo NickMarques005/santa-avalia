@@ -7,8 +7,10 @@ import ModelSection from "../components/ModelSection";
 import PurposeEventSection from "../components/PurposeEventSection";
 import PurposeFormBuilderSection from "../components/PurposeFormBuilderSection";
 import HighlightsSection from "../components/HighlightsSection";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { WaveBackground } from "@/features/main/components/WaveBackground";
-import { useResponsive } from "@/shared/hooks/ui/useResponsive";
+import GlowOverlay from "../components/GlowOverlay";
+import EvaluationSlideSection from "../components/EvaluationSlideSection";
 
 const MainLayout = () => {
     const { navigateToEvents } = useMainNavigation();
@@ -18,8 +20,11 @@ const MainLayout = () => {
     return (
         <div className={styles.mainContainer}>
             <div className={styles.mainHeroWrapper}>
-                <WaveBackground topOffset={"26rem"} />
+
+                <WaveBackground topOffset={"20rem"} />
+
                 {isMobileOrTablet && <ModelSection />}
+
                 <div className={styles.initialContentGrid}>
                     <div className={styles.initContainer}>
                         <HeroSection goToEvents={navigateToEvents} />
@@ -27,15 +32,19 @@ const MainLayout = () => {
                     </div>
                 </div>
             </div>
+            <GlowOverlay />
 
             <div className={styles.purposeWrapper}>
                 <PurposeEventSection />
-                <div className={styles.divider} />
                 <PurposeFormBuilderSection />
             </div>
 
             <div className={styles.highlightsWrapper}>
                 <HighlightsSection />
+            </div>
+
+            <div className={styles.evaluationWrapper}>
+                <EvaluationSlideSection />
             </div>
 
             <div className={styles.ctaWrapper}>

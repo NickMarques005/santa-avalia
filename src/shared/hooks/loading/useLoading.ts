@@ -1,4 +1,4 @@
-import { LoadingStructure } from "@/types/loading/loading";
+import { LoadingStructure } from "@/shared/types/components/loading.types";
 import { useState } from "react";
 
 export const useLoading = (value?: boolean): LoadingStructure => {

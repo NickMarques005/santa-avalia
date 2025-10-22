@@ -1,0 +1,49 @@
+.ps-sidebar-root {
+
+  // Comportamento colapsado
+  &.ps-collapsed .menu-item-custom.last-item {
+    margin-bottom: 1rem;
+  }
+
+  &.ps-collapsed .ps-menu-label {
+    display: none !important;
+  }
+
+  // Tipografia padrão
+  .ps-menu-label,
+  .ps-menu-button span {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .ps-menu-icon {
+    margin-right: 5px;
+  }
+
+  &.ps-collapsed .ps-menu-icon {
+    margin-right: 0;
+  }
+
+  // Reset de botão
+  .ps-menu-button {
+    background: none !important;
+    background-color: transparent !important;
+    color: #444;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+  }
+
+  // Hover neutro
+  .ps-menu-button:hover {
+    background: rgba(0, 0, 0, 0.04) !important;
+  }
+
+  // Ativo padrão
+  .ps-menuitem-root.ps-active {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .ps-menuitem.ps-active .ps-menu-button {
+    color: #000 !important;
+  }
+}

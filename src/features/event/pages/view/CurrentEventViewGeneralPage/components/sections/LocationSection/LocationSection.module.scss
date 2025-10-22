@@ -1,0 +1,171 @@
+.groupWrapper {
+  width: 100%;
+}
+
+.content {
+  display: flex;
+  gap: 1.5rem;
+  align-items: stretch;
+  width: 100%;
+  min-height: 280px;
+  padding: 0.75rem 0.75rem 0 0.75rem;
+}
+
+.locationGrid {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.locationCard {
+  display: flex;
+  gap: 1rem;
+  padding: 1.15rem;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%);
+  border: 1px solid rgba(226, 226, 226, 0.9);
+  box-shadow: 0 6px 16px rgba(6, 9, 18, 0.04);
+  align-items: center;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  min-width: 0;
+}
+
+.locationCard:hover {
+  transform: translateY(-1px);
+  border-color: rgba(195, 20, 40, 0.16);
+  box-shadow: 0 10px 28px rgba(197, 20, 40, 0.06);
+}
+
+.cardIcon {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #c31432 0%, #bc475b 100%);
+  box-shadow: 0 8px 20px rgba(195, 20, 40, 0.12);
+  color: white;
+  flex-shrink: 0;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.cardLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cardValue {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+  word-wrap: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mapPreviewWrapper {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(6, 9, 18, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  background: #fff;
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+}
+
+.customMapPreview {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mapFallback {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: linear-gradient(180deg,#fff,#fafafa);
+}
+
+.fallbackInner {
+  text-align: center;
+  max-width: 420px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  color: #6b7280;
+}
+
+.fallbackIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg,#fff5f5,#ffecec);
+  box-shadow: 0 8px 20px rgba(195,20,40,0.06);
+}
+
+.fallbackTitle {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #111827;
+}
+
+.fallbackText {
+  font-size: 0.9rem;
+  color: #6b7280;
+  line-height: 1.4;
+  max-width: 420px;
+}
+
+@include is-tablet-large-down {
+  .content {
+    flex-direction: column;
+    padding: 0.75rem 0 0 0;
+  }
+
+  .mapPreviewWrapper {
+    width: 100%;
+    min-height: 180px;
+    max-height: 320px;
+  }
+
+  .cardIcon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 10px;
+  }
+
+  .cardValue {
+    font-size: 0.95rem;
+  }
+
+  .mapFallback .fallbackIcon {
+    width: 56px;
+    height: 56px;
+  }
+}

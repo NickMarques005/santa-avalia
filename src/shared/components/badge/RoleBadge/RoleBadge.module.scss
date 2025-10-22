@@ -1,0 +1,91 @@
+.roleBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(2, 6, 23, 0.06);
+  color: #fff;
+  width: auto;
+  align-self: baseline;
+}
+
+.roleOrganizer {
+  background: linear-gradient(135deg, #d73e92, #d8415a);
+  color: #fff;
+  border: 1px solid rgba(123, 14, 26, 0.7);
+  box-shadow: 0 8px 22px rgba(195,20,40,0.10);
+}
+
+.roleOrganizerOutlined {
+  background: #fff5f6;
+  color: #a21f67;
+  border: 1px solid rgba(195,20,40,0.12);
+  box-shadow: none;
+}
+
+.roleAdmin {
+  background: #2563eb;
+}
+.roleGerente {
+  background: #b91c1c;
+}
+.roleAvaliador {
+  background: #f97316;
+}
+.roleDefault {
+  background: #6b7280;
+}
+
+.roleAdminOutlined {
+  background: #c8bafe;
+  color: rgb(27, 0, 110);
+  border: 1px solid rgb(68, 0, 255);
+  box-shadow: none;
+}
+.roleGerenteOutlined {
+  background: #feaeae;
+  color: rgb(110, 0, 0);
+  border: 1px solid rgb(255, 0, 0);
+  box-shadow: none;
+}
+.roleAvaliadorOutlined {
+  background: #feceae;
+  color: rgb(110, 62, 0);
+  border: 1px solid rgb(255, 132, 0);
+  box-shadow: none;
+}
+.roleDefaultOutlined {
+  background: #f1f5f9;
+  color: #374151;
+  border: 1px solid rgba(55, 65, 81, 0.08);
+  box-shadow: none;
+}
+
+.list {
+  font-size: 0.82rem;
+  padding: 8px 10px;
+  min-width: 138px;
+  text-align: center;
+}
+
+.grid {
+  font-size: 0.95rem;
+  padding: 8px 12px;
+  min-width: 148px;
+}
+
+.small {
+  font-size: 0.72rem;
+  padding: 4px 8px;
+  min-width: 84px;
+}
+
+@include is-tablet-small-down {
+  .list {
+    min-width: auto;
+  }
+}

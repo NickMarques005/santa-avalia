@@ -1,1 +1,0 @@
-export type UserRole = "avaliador" | "gerente" | "administrador" | null;

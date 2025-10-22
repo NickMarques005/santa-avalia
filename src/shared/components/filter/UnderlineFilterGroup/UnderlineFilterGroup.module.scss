@@ -1,7 +1,9 @@
 .filtersContainer {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
+  flex-wrap: nowrap;
   border-bottom: 1px solid rgb(235, 235, 235);
+  white-space: nowrap;
+  flex: 1;
 }
 
 .filterButton {
@@ -9,7 +11,7 @@
   background-color: transparent;
   border: none;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: $font-size-sm;
   color: #858585;
   border-bottom: 3px solid transparent;
   transition: all 0.2s ease;

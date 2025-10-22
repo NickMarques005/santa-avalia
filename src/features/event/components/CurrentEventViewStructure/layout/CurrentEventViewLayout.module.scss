@@ -1,0 +1,39 @@
+.tabsRow {
+  width: 100%;
+}
+
+.fallbackContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1rem;
+  min-height: 220px;
+}
+
+.controlsPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.subHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.backLink {
+  span {
+    font-size: $font-size-sm;
+  }
+}
+
+.contentArea {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}

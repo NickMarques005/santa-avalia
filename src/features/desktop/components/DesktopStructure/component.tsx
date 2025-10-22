@@ -1,5 +1,5 @@
-import { DesktopSidebarProvider } from "@/app/providers/app/DesktopSideBarProvider";
-import DesktopLayout from "./structure";
+import { DesktopSidebarProvider } from "@/features/desktop/contexts/DesktopSidebarContext";
+import DesktopLayout from "./layout";
 
 const DesktopPageStructure = () => {
 

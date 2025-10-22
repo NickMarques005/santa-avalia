@@ -1,16 +1,18 @@
-import { UserService } from '@resources/api/services/UserService';
-import { useRequest } from '../UseRequest';
+import { useGetUserData } from "@/resources/api/services/user";
+import { useCheckCurrentUserSession } from "@/resources/api/services/user/useCheckCurrentUserSession.api";
 
-export const useUserService = () => {
-    const { handleRequest, loading } = useRequest();
+export function useUserService() {
+  const userQuery = useGetUserData();
+  const sessionQuery = useCheckCurrentUserSession();
 
-    // Recupera os dados do usuário autenticado
-    const performGetUserProfile = () =>
-        handleRequest(() => UserService.getAuthenticatedUser());
-    ;
-
-    return {
-        performGetUserProfile,
-        loading
-    };
-};
+  return {
+    isUserLoading: userQuery.isLoading,
+    isUserFetching: userQuery.isFetching,
+    isUserPending: userQuery.isPending,
+    userError: userQuery.error,
+    fetchUser: userQuery.refetch,
+    checkCurrentUserSession: sessionQuery.refetch,
+    userQuery,
+    sessionQuery,
+  };
+}

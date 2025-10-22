@@ -1,0 +1,70 @@
+.header {
+  position: relative;
+  height: 60px;
+  width: 100%;
+  z-index: $z-index-header;
+  padding: 0.25rem 0.5rem;
+  box-sizing: border-box;
+  border-bottom: none;
+  background: linear-gradient(130deg, #3d192f 0%, #651c25 100%);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.15),
+    0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.headerWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+.toggleMenu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  width: auto;
+  padding: 0;
+  line-height: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  box-sizing: border-box;
+  min-width: 0;
+  transition: background 140ms ease, transform 120ms ease, box-shadow 160ms ease;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    0 2px 4px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.toggleMenu:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.toggleMenu:active {
+  transform: scale(0.96);
+}
+
+.toggleMenu:focus-visible {
+  outline: none;
+  box-shadow: 
+    0 0 0 3px rgba(235, 77, 90, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+}

@@ -3,6 +3,7 @@
     opacity: 0;
     transform: translateY(40px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -14,6 +15,7 @@
     opacity: 1;
     transform: translateY(0);
   }
+
   to {
     opacity: 0;
     transform: translateY(40px);
@@ -22,36 +24,41 @@
 
 .toastContainer {
   display: flex;
-  background: transparent;
+  flex-direction: column;
   border-radius: 12px;
   width: 95%;
   max-width: 520px;
   min-height: 110px;
   position: relative;
   cursor: pointer;
-  animation: fadeSlideUp 0.5s ease-out forwards;
   overflow: hidden;
+  background: linear-gradient(30deg, #f9fcff, #ffffff);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 .hide {
   animation: fadeSlideDown 0.5s ease forwards;
 }
 
-/* Camada que "revela" cor conforme o progresso */
-.revealOverlay {
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  background: linear-gradient(to left, #e03b3b, #ff5f6d); // padrão para erro
-}
-
-/* Conteúdo real do toast, acima da camada animada */
 .contentLayer {
   position: relative;
   z-index: 2;
   width: 100%;
+}
+
+.progressBarContainer {
+  position: relative;
+  width: 100%;
+  background-color: rgba(209, 208, 208, 0.394);
+  height: 16px;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
 }

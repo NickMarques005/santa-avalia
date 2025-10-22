@@ -9,6 +9,42 @@
   border-radius: 3rem;
   border: none;
   transition: all 0.3s ease;
+  font-size: $spacing-md;
+  position: relative; // necessário para overlay do loader
+  overflow: visible;
+}
+
+/* conteúdo que ocupa espaço */
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  visibility: visible;
+}
+
+.loading .content {
+  visibility: hidden;
+}
+
+.loaderOverlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.loaderLabel {
+  font-size: $spacing-md;
+  font-weight: 500;
+  color: inherit;
+}
+
+.label {
+  white-space: nowrap;
 }
 
 .container.default {
@@ -39,7 +75,6 @@
   padding: 0.8rem 1.5rem;
   font-weight: 600;
   border-radius: 50px;
-  border: 2px solid transparent;
   transition: all 0.3s ease;
   box-shadow: $box-shadow-sm;
 
@@ -49,22 +84,26 @@
 }
 
 .auth-role--red {
-  background-color: #7b2629;
-  color: white;
-  border-color: transparent;
+  background-color: rgba(123, 38, 41, 0.1);
+  color: #fde2e3;
+  border: 2px solid #f9eeef20;
 
   &:hover {
-    background-color: #a82f33;
+    background-color: rgba(168, 47, 51, 0.15);
+    border-color: #ffffff;
+    color: #ffffff;
   }
 }
 
 .auth-role--blue {
-  background-color: #36267b;
-  color: white;
-  border-color: transparent;
+  background-color: rgba(54, 38, 123, 0.1);
+  color: #e9e2fd;
+  border: 2px solid #f9eeef20;
 
   &:hover {
-    background-color: #4d2fa8;
+    background-color: rgba(77, 47, 168, 0.15);
+    border-color: #ffffff;
+    color: #ffffff;
   }
 }
 
@@ -86,10 +125,4 @@
   &:hover {
     background-color: rgba(163, 160, 176, 0.1);
   }
-}
-
-.label {
-  font-size: $spacing-md;
-  color: inherit;
-  cursor: pointer;
 }

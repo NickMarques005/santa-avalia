@@ -1,0 +1,161 @@
+@use "../tokens/variants.tokens" as *;
+@use "../tokens/shadows.tokens" as *;
+@use "../tokens/sizes.tokens" as *;
+@use "../tokens/radius.tokens" as *;
+
+/// Variante default
+@mixin variant-default {
+  background: $variant-default-bg;
+  color: $variant-default-color;
+  border: 1px solid $variant-default-border;
+
+  &:hover:not(:disabled) {
+    background: $variant-default-hover-bg;
+    box-shadow: $shadow-subtle;
+  }
+}
+
+/// Variante light
+@mixin variant-light {
+  background: $variant-light-bg;
+  color: $variant-light-color;
+  border: 1px solid $variant-light-border;
+
+  &:hover:not(:disabled) {
+    background: $variant-light-hover-bg;
+    transform: translateY(-2px);
+  }
+}
+
+/// Variante white
+@mixin variant-white {
+  background: $variant-white-bg;
+  color: $variant-white-color;
+  border: 1px solid $variant-white-border;
+
+  &:hover:not(:disabled) {
+    background: $variant-white-hover-bg;
+    border-color: $variant-white-hover-border;
+  }
+}
+
+/// Variante ghost
+@mixin variant-ghost {
+  background: $variant-ghost-bg;
+  color: $variant-ghost-color;
+  border: 1px solid $variant-ghost-border;
+  border-radius: $radius-square;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(10px);
+
+  &:hover:not(:disabled) {
+    background: $variant-ghost-hover-bg;
+  }
+}
+
+/// Variante filled black
+@mixin variant-filled-black {
+  background: $variant-filled-black-bg;
+  color: $variant-filled-black-color;
+  box-shadow: $variant-filled-black-shadow;
+
+  &:hover:not(:disabled) {
+    background: $variant-filled-black-hover-bg;
+  }
+}
+
+/// Variante outlined black
+@mixin variant-outlined-black {
+  background: $variant-outlined-black-bg;
+  color: $variant-outlined-black-color;
+  border: $variant-outlined-black-border;
+
+  &:hover:not(:disabled) {
+    background: $variant-outlined-black-hover-bg;
+  }
+}
+
+/// Variante filled red
+@mixin variant-filled-red {
+  background: $variant-filled-red-bg;
+  color: $variant-filled-red-color;
+  box-shadow: $variant-filled-red-shadow;
+
+  &:hover:not(:disabled) {
+    background: $variant-filled-red-hover-bg;
+  }
+}
+
+/// Variante outlined red
+@mixin variant-outlined-red {
+  background: $variant-outlined-red-bg;
+  color: $variant-outlined-red-color;
+  border: $variant-outlined-red-border;
+
+  &:hover:not(:disabled) {
+    background: $variant-outlined-red-hover-bg;
+    box-shadow: $variant-outlined-red-hover-shadow;
+  }
+}
+
+/// Variante filled wine
+@mixin variant-filled-wine {
+  background: $variant-filled-wine-bg;
+  color: $variant-filled-wine-color;
+  box-shadow: $variant-filled-wine-shadow;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+}
+
+// Variante outlined wine
+@mixin variant-outlined-wine {
+  background: $variant-outlined-wine-bg;
+  color: $variant-outlined-wine-color;
+  border: $variant-outlined-wine-border;
+
+  &:hover:not(:disabled) {
+    background: $variant-outlined-wine-hover-bg;
+  }
+}
+
+// Variante danger
+@mixin variant-danger {
+  background: $variant-danger-bg;
+  color: $variant-danger-color;
+  border: $variant-danger-border;
+
+  &:hover:not(:disabled) {
+    background: $variant-danger-hover-bg;
+    color: $variant-danger-hover-color;
+    box-shadow: $variant-danger-shadow;
+  }
+}
+
+// Variante simple
+@mixin variant-simple {
+  background: $variant-simple-bg;
+  color: $variant-simple-color;
+  border: $variant-simple-border;
+
+  &:hover:not(:disabled) {
+    background: $variant-simple-hover-bg;
+  }
+}
+
+// Variante outlined white
+@mixin variant-outlined-white {
+  background: $variant-outlined-white-bg;
+  color: $variant-outlined-white-color;
+  border: $variant-outlined-white-border;
+
+  &:focus-visible {
+    outline: $variant-outlined-white-focus-outline;
+    outline-offset: 2px;
+  }
+
+  &:hover:not(:disabled) {
+    background: $variant-outlined-white-hover-bg;
+  }
+}

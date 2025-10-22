@@ -1,0 +1,114 @@
+@use "sass:map";
+@use "sass:color";
+
+$theme-colors: (
+    default: #f3f3f3,
+    settings: #f8f8f8,
+    form: #fdfdfd,
+    admin: #f2f6fc,
+    light: #fff
+);
+
+$theme-borders: (
+    default: #f04a4a,
+    settings: #585757,
+    form: #7d7d7d,
+    admin: #6090ff,
+    light: #ff7b7b
+);
+
+.container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+
+    &.disabled {
+        opacity: 0.6;
+        pointer-events: none;
+    }
+}
+
+.title {
+    font-weight: 500;
+    font-size: 0.875rem;
+    margin-bottom: 0.35rem;
+
+    &.default {
+        color: #333;
+    }
+
+    &.light {
+        color: #777;
+    }
+
+    &.dark {
+        color: #000;
+    }
+
+    &.custom {
+        color: var(--custom-title-color);
+    }
+}
+
+.textareaWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    background-color: #f3f3f3;
+    transition: border-color 0.2s ease;
+
+    &:hover {
+        border-color: #949494;
+    }
+
+    &.variant-default {
+        border: 1.5px solid #ccc;
+    }
+
+    &.variant-flat {
+        border: 1.5px solid transparent;
+    }
+}
+
+/* mensagem de erro */
+.errorMessage {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: #ef4444;
+}
+
+.fullHeight {
+    height: 100%;
+    min-height: 0;
+    display: block;
+}
+
+@each $theme, $bg in $theme-colors {
+    .theme-#{$theme} .textareaWrapper {
+        background-color: $bg;
+
+        &:focus-within {
+            border-color: map.get($theme-borders, $theme);
+        }
+    }
+}
+
+/* Opções de cor do título (compatibilidade com FormInputField) */
+.default {
+    color: #111827;
+}
+
+.light {
+    color: #6b7280;
+}
+
+.dark {
+    color: #fff;
+}
+
+.custom {
+    color: var(--custom-title-color);
+}

@@ -1,0 +1,157 @@
+
+.iconBtn {
+  --icon-color: #6b6b6b;
+  --icon-hover-color: #ded5d5;
+  --icon-active-color: #d12a30;
+  --badge-color: #{$badge-bg};
+  --component-size: #{$size-md-height};
+
+  @include component-base;
+  @include focus-ring;
+  @include disabled-state;
+
+  width: var(--component-size);
+  height: var(--component-size);
+  min-width: var(--component-size);
+  padding: 0;
+  color: var(--icon-color);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.badge {
+  @include badge;
+  background: var(--badge-color);
+}
+
+.active {
+  color: var(--icon-active-color);
+  background: rgba(209, 42, 48, 0.08);
+  box-shadow: $state-active-shadow;
+}
+
+.default {
+  @include variant-default;
+  border-radius: $radius-pill;
+
+  &.active {
+    color: $variant-default-active-color;
+    background: $variant-default-active-bg;
+
+    &:hover:not(:disabled) {
+    color: $variant-default-active-color;
+    background: $variant-default-active-bg;
+  }
+  }
+}
+
+.light {
+  @include variant-light;
+}
+
+.white {
+  @include variant-white;
+}
+
+.ghost {
+  @include variant-ghost;
+
+  &.active {
+    color: $variant-ghost-active-color;
+    background: $variant-ghost-active-bg;
+
+    &:hover:not(:disabled) {
+    color: $variant-ghost-active-color;
+    background: $variant-ghost-active-bg;
+  }
+  }
+}
+
+.filled-black,
+.filledBlack {
+  @include variant-filled-black;
+}
+
+.outlined-black,
+.outlinedBlack {
+  @include variant-outlined-black;
+}
+
+.filled-red,
+.filledRed {
+  @include variant-filled-red;
+}
+
+.outlined-red,
+.outlinedRed {
+  @include variant-outlined-red;
+}
+
+.filled-wine,
+.filledWine {
+  @include variant-filled-wine;
+}
+
+.outlined-wine,
+.outlinedWine {
+  @include variant-outlined-wine;
+}
+
+.danger {
+  @include variant-danger;
+}
+
+.simple {
+  @include variant-simple;
+}
+
+.outlined-white,
+.outlinedWhite {
+  @include variant-outlined-white;
+}
+
+/* ========== Tamanhos ========== */
+.xs {
+  --component-size: #{$size-xs-height};
+}
+
+.sm {
+  --component-size: #{$size-sm-height};
+}
+
+.md {
+  --component-size: #{$size-md-height};
+}
+
+.lg {
+  --component-size: #{$size-lg-height};
+}
+
+/* ========== Raios ========== */
+.rounded {
+  @include radius-rounded;
+}
+
+.pill {
+  @include radius-pill;
+}
+
+.circle {
+  @include radius-circle;
+}
+
+.square {
+  @include radius-square;
+}

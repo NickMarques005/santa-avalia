@@ -1,0 +1,11 @@
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 8px;
+}
+
+.projectCard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}

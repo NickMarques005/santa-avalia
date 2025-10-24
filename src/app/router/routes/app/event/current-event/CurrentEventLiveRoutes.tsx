@@ -1,6 +1,6 @@
 import { Outlet, RouteObject, Navigate } from "react-router-dom";
 import { CurrentEventLivePaths, CurrentEventLiveSubPaths } from "@/shared/constants/paths/app/event/currentEventLivePaths";
-import { CurrentEventProvider } from "@/features/desktop/contexts/CurrentEventContext";
+import { CurrentEventProvider } from "@/features/event/contexts/CurrentEventContext";
 
 const LiveSection = ({ name }: { name: string }) => (
   <div style={{ padding: 16 }}>

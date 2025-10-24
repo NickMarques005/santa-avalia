@@ -31,6 +31,7 @@ const BaseGrid = <T extends object>({
   manualLoadComponent,
   autoLoadLimit = Infinity,
   loadMoreDebounceMs = 800,
+  maxColumns = 4,
 }: BaseGridProps<T>) => {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const lastCallRef = useRef<number>(0);
@@ -44,28 +45,26 @@ const BaseGrid = <T extends object>({
   const initialStartRef = useRef<number | null>(null);
   const paginatedStartRef = useRef<number | null>(null);
 
-  // columns: usado para calcular skeletons quando paginatedSkeletonCount não informado
   const [columns, setColumns] = useState<number>(() => {
     if (typeof window === "undefined") return 1;
     const w = typeof document !== "undefined" && document.documentElement ? document.documentElement.clientWidth : window.innerWidth;
     const available = Math.max(0, w - gap);
     const itemWidthWithGap = Math.max(1, minCardWidth) + gap;
-    return Math.max(1, Math.floor(available / itemWidthWithGap));
+    const calcCols = Math.max(1, Math.floor(available / itemWidthWithGap));
+    return Math.max(1, Math.min(calcCols, maxColumns));
   });
 
-  // ResizeObserver para atualizar columns
   useEffect(() => {
     const updateColumns = () => {
       const width = wrapperRef.current?.clientWidth ?? (typeof window !== "undefined" ? window.innerWidth : 0);
       const available = Math.max(0, width - gap);
       const itemWidthWithGap = Math.max(1, minCardWidth) + gap;
       const cols = Math.max(1, Math.floor(available / itemWidthWithGap));
-      setColumns(cols);
+      setColumns(Math.max(1, Math.min(cols, maxColumns)));
     };
 
     updateColumns();
     if (!wrapperRef.current || typeof ResizeObserver === "undefined") {
-      // fallback: listener de resize global
       const handler = () => updateColumns();
       window.addEventListener("resize", handler);
       return () => window.removeEventListener("resize", handler);
@@ -74,15 +73,13 @@ const BaseGrid = <T extends object>({
     const ro = new ResizeObserver(() => updateColumns());
     ro.observe(wrapperRef.current);
     return () => ro.disconnect();
-  }, [minCardWidth, gap]);
+  }, [minCardWidth, gap, maxColumns]);
 
-  // Reset autoLoad quando troca dataset
   useEffect(() => {
     if (items.length < prevItemsLengthRef.current) autoLoadCountRef.current = 0;
     prevItemsLengthRef.current = items.length;
   }, [items.length]);
 
-  // Trigger load
   const triggerLoadMore = (reason?: "manual" | "auto") => {
     if (!loadMore || !hasMore || isLoadingMore) return false;
     const now = Date.now();
@@ -93,7 +90,6 @@ const BaseGrid = <T extends object>({
     return true;
   };
 
-  // Initial loading mínimo
   useEffect(() => {
     if (initialLoading) {
       initialStartRef.current = Date.now();
@@ -110,7 +106,6 @@ const BaseGrid = <T extends object>({
     };
   }, [initialLoading, loadMoreDebounceMs]);
 
-  // Paginated / reload loading mínimo
   useEffect(() => {
     if (isLoadingMore || reloadLoading) {
       paginatedStartRef.current = Date.now();
@@ -178,7 +173,7 @@ const BaseGrid = <T extends object>({
           : manualLoadComponent ?? (
             <SecondaryButton
               text="Carregar mais"
-              variant="filledBlack"
+              variant="filled-black"
               onClick={handleManualLoadClick}
               width="220px"
             />
@@ -190,9 +185,7 @@ const BaseGrid = <T extends object>({
       );
     }
 
-    // render normal item
     const actualItem = item as T;
-    // compute wrapper style:
     let wrapperStyle: React.CSSProperties | undefined = undefined;
     if (typeof cardStyle === "function") {
       wrapperStyle = cardStyle(actualItem, index);
@@ -200,7 +193,6 @@ const BaseGrid = <T extends object>({
       wrapperStyle = { ...cardStyle };
     }
 
-    // If a global aspect ratio is provided and the wrapperStyle doesn't set it, apply it.
     if (cardAspectRatio && (!wrapperStyle || wrapperStyle.aspectRatio == null)) {
       wrapperStyle = { ...(wrapperStyle ?? {}), aspectRatio: cardAspectRatio };
     }
@@ -223,6 +215,7 @@ const BaseGrid = <T extends object>({
   const isGridEmpty = isEmpty ?? (!initialLoading && items.length === 0);
 
   const maxWidthConstraint = maxCardWidth ? `min(100%, ${maxCardWidth}px)` : '1fr';
+  const maxGridWidth = `calc((${minCardWidth}px * ${maxColumns}) + (${gap}px * ${Math.max(0, maxColumns - 1)}))`;
 
   return (
     <div ref={wrapperRef} className={clsx(styles.gridContainer, wrapperClassName)}>
@@ -241,6 +234,8 @@ const BaseGrid = <T extends object>({
           style={{
             gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${minCardWidth}px), ${maxWidthConstraint}))`,
             gap,
+            maxWidth: maxGridWidth,
+            margin: "0 auto",
           }}
         >
           {itemsWithLoaders.map(renderItem)}

@@ -13,3 +13,11 @@ export type UIAxis = "x" | "y";
 export const sideToAxis = (side: UISide): UIAxis => {
   return side === "left" || side === "right" ? "x" : "y";
 };
+
+export type UIPosition =
+  | "bottom-right"
+  | "bottom-left"
+  | "top-right"
+  | "top-left"
+  | "bottom-center"
+  | "top-center";

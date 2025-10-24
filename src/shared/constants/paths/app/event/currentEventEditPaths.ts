@@ -7,6 +7,7 @@ const SLUG_EDIT_ROOT = `${EDIT_ROUTE}/:slug`; // relative piece (no leading slas
 export const CurrentEventEditSubPaths = {
   GENERAL: "geral",
   RESOURCES: "recursos",
+  INFO: "info",
   MEMBERS: "membros",
   CHAT: "chat",
   ACTIVITIES: "atividades",

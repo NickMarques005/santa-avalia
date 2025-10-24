@@ -1,9 +1,9 @@
 import React from "react";
+import clsx from "clsx";
 import BaseIcon from "@/shared/components/icon/BaseIcon";
-import { formatFullDateTime, formatHourFromISOString } from "@/shared/utils/date/formatDate";
-import { MobileMyEventListCardProps } from "./types";
-import styles from "./MobileMyEventListCard.module.scss";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import styles from "./MobileMyEventListCard.module.scss";
+import { MobileMyEventListCardProps } from "./types";
 import type { EventImage, EventLocation } from "@/shared/types/features/event/event.structure.types";
 import images from "@/shared/utils/ui/images/images";
 import MyEventCardDropdown from "../../dropdown/MyEventCardDropdown";
@@ -46,38 +46,34 @@ const MobileMyEventListCard: React.FC<MobileMyEventListCardProps> = ({ event, cu
   const { isMobileDown } = useResponsive();
   const imageUrl = getImageUrl(event.image);
   const hasValidImage = typeof imageUrl === "string" && imageUrl.trim() !== "";
-  const projectsCount = Array.isArray(event.projectIds) ? event.projectIds.length : 0;
-  const membersCount = Array.isArray(event.memberIds) ? event.memberIds.length : (Array.isArray(event.members) ? event.members.length : 0);
 
-  const startIso = event.period?.startDate ?? null;
-  const displayFullDate = startIso ? formatFullDateTime(startIso) : null;
-  const displayHour = startIso ? formatHourFromISOString(startIso) : null;
-  const startDayMonth = getStartDayAndMonth(startIso ?? undefined);
+  const startDate = event.period?.startDate ?? null;
+  const endDate = event.period?.endDate ?? null;
+  const dateDisplay =
+    startDate && endDate
+      ? `${new Date(startDate).toLocaleDateString()} — ${new Date(endDate).toLocaleDateString()}`
+      : startDate
+        ? new Date(startDate).toLocaleDateString()
+        : "Escolha as datas";
 
+  const startDayMonth = getStartDayAndMonth(startDate ?? undefined);
   const locationLabel = getLocationLabel(event.location);
 
-  return (
-    <article className={styles.card} onClick={() => onClick?.()}>
-      {/* Imagem / Placeholder */}
-      <div className={styles.imageWrapper}>
-        {/* placeholder icon top-left */}
-        <div className={styles.headerTopLeftIcon}>
-          <div className={styles.placeholderIconContainer}>
-            <BaseIcon
-              name={event.isPublished ? "FaCalendar" : "FaPenToSquare"}
-              size={isMobileDown ? 24 : 28}
-              color={event.isPublished ? "#fff" : "#feecec"}
-            />
-          </div>
-        </div>
+  const membersCount = Array.isArray(event.members) ? event.members.length : Array.isArray(event.memberIds) ? event.memberIds.length : 0;
+  const projectCount = Array.isArray(event.projectIds) ? event.projectIds.length : 0;
 
+  return (
+    <article
+      onClick={() => onClick?.()}
+      className={`${styles.cardHorizontal} ${!event.isPublished ? styles.draft : ""}`}
+    >
+      <div className={styles.cardImageSection}>
         {hasValidImage ? (
-          <div className={styles.placeholderImageContainer}>
-            <img src={imageUrl} alt={event.name ?? "Evento"} className={styles.image} />
-            <div className={styles.imageOverlay} />
-          </div>
+          <>
+            <img className={styles.eventImage} src={imageUrl} alt={event.name ?? "Evento"} />
+          </>
         ) : (
-          <div className={styles.placeholderImageContainer}>
+          <div className={styles.placeholderImageContainer} aria-hidden>
             <img
               className={styles.eventImagePlaceholder}
               src={images.event_images.logo.santaavalia_event_vector_icon}
@@ -86,8 +82,7 @@ const MobileMyEventListCard: React.FC<MobileMyEventListCardProps> = ({ event, cu
           </div>
         )}
 
-        {/* date badge bottom-right */}
-        <div className={styles.dateBadgeContainer}>
+        <div className={styles.dateBadgeContainer} aria-hidden>
           {startDayMonth ? (
             <div className={styles.dateBadge}>
               <div className={styles.dateDay}>{startDayMonth.day}</div>
@@ -97,42 +92,60 @@ const MobileMyEventListCard: React.FC<MobileMyEventListCardProps> = ({ event, cu
             <div className={styles.dateBadgePlaceholder}>—</div>
           )}
         </div>
+
+        <div
+          className={clsx(styles.actionsGroup)}
+          onClick={(e) => e.stopPropagation()}
+          role="group"
+          aria-label="Ações do cartão"
+        >
+          <button
+            type="button"
+            className={clsx(styles.placeholderIconContainer, hasValidImage && styles.overlayAction)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClick?.();
+            }}
+            aria-label={event.isPublished ? "Ver evento" : "Editar rascunho"}
+            title={event.isPublished ? "Ver evento" : "Editar rascunho"}
+          >
+            <BaseIcon
+              name={event.isPublished ? "FaCalendar" : "FaPenToSquare"}
+              size={isMobileDown ? 16 : 18}
+              color={event.isPublished ? "#fff" : "#feecec"}
+            />
+          </button>
+
+          <div className={clsx(styles.placeholderActionContainer, hasValidImage && styles.overlayAction)}>
+            <MyEventCardDropdown event={event} currentUser={currentUser} onAction={(a) => console.log("action", a)} />
+          </div>
+        </div>
       </div>
 
-      {/* Conteúdo */}
-      <div className={styles.content}>
-        <div className={styles.header}>
-          <div className={styles.headerInfo}>
-            <h3 className={styles.title}>{event.name}</h3>
+      <div className={styles.cardContent}>
+        <div className={styles.headerSection}>
+          <h3 className={styles.nameTitle} title={event.name}>{event.name}</h3>
+
+          <div className={styles.locationItem}>
+            <BaseIcon name="LuMapPin" size={16} color="#999" />
+            <span className={styles.locationText}>{locationLabel}</span>
           </div>
-          <MyEventCardDropdown event={event} currentUser={currentUser} onAction={(a) => console.log('action', a)} />
+
+          <div className={styles.dateItem}>
+            <BaseIcon name="LuClock" size={16} color="#999" />
+            <span className={styles.dateText}>{dateDisplay}</span>
+          </div>
         </div>
 
-        {/* Localização */}
-        <div className={styles.locationContainer}>
-          <BaseIcon name="FaLocationDot" size={13} color="#888" />
-          <span className={styles.location}>{locationLabel}</span>
-        </div>
-
-        {/* Estatísticas */}
-        <div className={styles.infoRow}>
-          <div className={styles.infoBlock}>
-            <BaseIcon name="FaUsers" size={14} color="#939393" />
-            <span className={styles.infoText}>
-              {membersCount} membro{membersCount !== 1 ? "s" : ""}
-            </span>
+        <div className={styles.statsContainer}>
+          <div className={styles.statItem}>
+            <BaseIcon name="FaUsers" size={16} color="#939393" />
+            <span className={styles.statValue}>{membersCount}</span>
           </div>
 
-          <div className={styles.infoBlock}>
-            <BaseIcon name="FaFolder" size={14} color="#939393" />
-            <span className={styles.infoText}>
-              {projectsCount} projeto{projectsCount !== 1 ? "s" : ""}
-            </span>
-          </div>
-
-          <div className={styles.eventDate}>
-            <span className={styles.date}>{displayFullDate ?? "—"}</span>
-            <span className={styles.time}>{displayHour ?? ""}</span>
+          <div className={styles.statItem}>
+            <BaseIcon name="FaFolder" size={16} color="#939393" />
+            <span className={styles.statValue}>{projectCount}</span>
           </div>
         </div>
       </div>

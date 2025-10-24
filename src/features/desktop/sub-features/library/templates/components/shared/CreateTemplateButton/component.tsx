@@ -12,7 +12,7 @@ const CreateTemplateButton = ({
             onClick={onCreateTemplate}
             content="Criar template"
             nameIcon={nameIcon}
-            variant="default"
+            variant="action"
             className={styles.buttonContainer}
         />
     )

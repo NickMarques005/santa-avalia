@@ -1,3 +1,4 @@
+// Variante Default
 $variant-default-bg: rgba(15, 23, 36, 0.03);
 $variant-default-border: rgba(15, 23, 36, 0.04);
 $variant-default-color: #0f1724;
@@ -5,17 +6,20 @@ $variant-default-hover-bg: rgba(15, 23, 36, 0.05);
 $variant-default-active-color: #c72c2c;
 $variant-default-active-bg: rgba(254, 172, 172, 0.3);
 
+// Variante Light
 $variant-light-bg: rgba(198, 78, 78, 0.04);
 $variant-light-border: rgba(198, 78, 78, 0.06);
 $variant-light-color: #c64e4e;
 $variant-light-hover-bg: rgba(198, 78, 78, 0.08);
 
+// Variante White
 $variant-white-bg: rgba(255, 255, 255, 0.06);
 $variant-white-border: rgba(255, 255, 255, 0.06);
 $variant-white-color: #ffffff;
 $variant-white-hover-bg: rgba(255, 255, 255, 0.2);
 $variant-white-hover-border: rgba(255, 255, 255, 0.8);
 
+// Variante Ghost
 $variant-ghost-bg: rgba(255, 255, 255, 0.12);
 $variant-ghost-border: rgba(255, 255, 255, 0.18);
 $variant-ghost-color: #ffffff;
@@ -23,36 +27,43 @@ $variant-ghost-hover-bg: rgba(255, 255, 255, 0.22);
 $variant-ghost-active-bg: rgba(255, 255, 255, 0.3);
 $variant-ghost-active-color: #ffffff;
 
+// Variante Filled Black
 $variant-filled-black-bg: #0b0b0b;
 $variant-filled-black-color: #ffffff;
-$variant-filled-black-hover-bg: #595959;
+$variant-filled-black-hover-bg: #3b3b3b;
 $variant-filled-black-shadow: 0 6px 14px rgba(11, 11, 11, 0.08);
 
+// Variante Outlined Black
 $variant-outlined-black-bg: transparent;
 $variant-outlined-black-border: 1px solid rgba(16, 24, 40, 0.08);
 $variant-outlined-black-color: #111827;
 $variant-outlined-black-hover-bg: rgba(16, 24, 40, 0.03);
 
+// Variante Filled Red
 $variant-filled-red-bg: #c7212c;
 $variant-filled-red-color: #ffffff;
 $variant-filled-red-hover-bg: #e56464;
 $variant-filled-red-shadow: 0 8px 20px rgba(199, 33, 44, 0.12);
 
+// Variante Outlined Red
 $variant-outlined-red-bg: #ffffff;
 $variant-outlined-red-border: 1.5px solid #bf1f2a;
 $variant-outlined-red-color: #bf1f2a;
 $variant-outlined-red-hover-bg: #fff0f0;
 $variant-outlined-red-hover-shadow: 0 6px 14px rgba(191, 31, 42, 0.08);
 
+// Variante Filled Wine
 $variant-filled-wine-bg: #6b1020;
 $variant-filled-wine-color: #ffffff;
 $variant-filled-wine-shadow: 0 8px 20px rgba(107, 16, 32, 0.10);
 
+// Variante Outlined Wine
 $variant-outlined-wine-bg: transparent;
 $variant-outlined-wine-border: 1px solid rgba(107, 16, 32, 0.08);
 $variant-outlined-wine-color: #6b1020;
 $variant-outlined-wine-hover-bg: rgba(107, 16, 32, 0.03);
 
+// Variante Danger
 $variant-danger-bg: #ffffff;
 $variant-danger-border: 1.5px solid #ff1530;
 $variant-danger-color: #ff1530;
@@ -60,13 +71,54 @@ $variant-danger-hover-bg: #ff1530;
 $variant-danger-hover-color: #ffffff;
 $variant-danger-shadow: 0 8px 20px rgba(255, 21, 48, 0.12);
 
+// Variante Simple
 $variant-simple-bg: #ffffff;
 $variant-simple-border: 1.5px solid #d1d5db;
 $variant-simple-color: #666666;
 $variant-simple-hover-bg: #f3f4f6;
 
+// Variante Outlined White
 $variant-outlined-white-bg: transparent;
 $variant-outlined-white-border: 1px solid rgba(255, 255, 255, 0.12);
 $variant-outlined-white-color: #ffffff;
 $variant-outlined-white-hover-bg: rgba(255, 255, 255, 0.06);
 $variant-outlined-white-focus-outline: 2px solid rgba(255, 255, 255, 0.12);
+
+// Variante Red Accent
+$variant-red-accent-bg: linear-gradient(90deg, #ef4444 0%, #c31432 100%);
+$variant-red-accent-color: #ffffff;
+$variant-red-accent-border: 1px solid rgba(195,20,40,0.12);
+$variant-red-accent-hover-bg: linear-gradient(90deg, #f05555 0%, #b50f22 100%);
+$variant-red-accent-active-bg: linear-gradient(90deg, #d63131 0%, #9f1016 100%);
+
+// Variante Action
+$variant-action-bg: linear-gradient(90deg, rgb(217, 105, 105), rgb(186, 59, 139));
+$variant-action-color: #ffffff;
+$variant-action-border: none;
+$variant-action-hover-bg: linear-gradient(90deg, rgb(227, 115, 115), rgb(196, 69, 149));
+$variant-action-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+$variant-action-focus-ring: 0 0 0 4px rgba(205, 34, 34, 0.06);
+
+// Variante Admin
+$variant-admin-bg: linear-gradient(90deg, #6a11cb, #2575fc);
+$variant-admin-color: #ffffff;
+$variant-admin-border: none;
+$variant-admin-hover-bg: linear-gradient(90deg, #7a21db, #3585ff);
+$variant-admin-shadow: 0 8px 22px rgba(37, 117, 252, 0.12);
+$variant-admin-focus-ring: 0 0 0 4px rgba(37, 117, 252, 0.06);
+
+// Variante outlined blue
+$variant-outlined-blue-bg: transparent;
+$variant-outlined-blue-border: 2px solid #2563eb;
+$variant-outlined-blue-color: #1e40af;
+$variant-outlined-blue-hover-bg: rgba(37, 99, 235, 0.08);
+$variant-outlined-blue-hover-shadow: 0 6px 14px rgba(37, 99, 235, 0.08);
+$variant-outlined-blue-focus-ring: 0 0 0 4px rgba(37, 99, 235, 0.12);
+
+// Variante Action Outline
+$variant-action-outline-bg: transparent;
+$variant-action-outline-border: 2px solid #c0392b;
+$variant-action-outline-color: #841c1c;
+$variant-action-outline-hover-bg: rgba(200, 50, 50, 0.08);
+$variant-action-outline-hover-shadow: none;
+$variant-action-outline-focus-ring: 0 0 0 4px rgba(200, 50, 50, 0.12);

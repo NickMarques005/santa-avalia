@@ -1,4 +1,5 @@
 import React from "react";
+import clsx from "clsx";
 import BaseIcon from "@/shared/components/icon/BaseIcon";
 import styles from "./MyEventGridCard.module.scss";
 import { MyEventGridCardProps } from "./types";
@@ -37,9 +38,9 @@ const getStartDayAndMonth = (start?: string | null) => {
     const d = new Date(start);
     if (Number.isNaN(d.getTime())) return null;
     const day = d.getDate();
-    let monthRaw = d.toLocaleString("pt-BR", { month: "short" }); // "jun."
+    let monthRaw = d.toLocaleString("pt-BR", { month: "short" });
     monthRaw = monthRaw.replace(".", "");
-    const month = monthRaw.charAt(0).toUpperCase() + monthRaw.slice(1).toLowerCase(); // "Jun"
+    const month = monthRaw.charAt(0).toUpperCase() + monthRaw.slice(1).toLowerCase();
     return { day, month };
   } catch {
     return null;
@@ -51,13 +52,11 @@ const MyEventGridCard: React.FC<MyEventGridCardProps> = ({ event, currentUser, o
   const hasValidImage = !!imageUrl;
   const isSketch = !(event.isPublished);
 
-  // period dates (defensive)
   const startDate = event.period?.startDate ?? null;
   const endDate = event.period?.endDate ?? null;
   const dateRange = formatDateRange(startDate ?? undefined, endDate ?? undefined);
   const startDayMonth = getStartDayAndMonth(startDate ?? undefined);
 
-  // location display
   let locationLabel = "Escolha um local";
   if (event.location) {
     if (typeof event.location === "string") locationLabel = event.location;
@@ -67,7 +66,6 @@ const MyEventGridCard: React.FC<MyEventGridCardProps> = ({ event, currentUser, o
 
   const projectCount = Array.isArray(event.projectIds) ? event.projectIds.length : 0;
 
-  // members: prefer members (full objects) else fallback to memberIds length
   const membersCount = Array.isArray(event.members)
     ? event.members.length
     : Array.isArray(event.memberIds)
@@ -78,29 +76,37 @@ const MyEventGridCard: React.FC<MyEventGridCardProps> = ({ event, currentUser, o
     <article
       className={`${styles.card} ${isSketch ? styles.sketch : ""}`}
       onClick={() => onClick?.()}>
-      {/* HEADER */}
       <div className={`${styles.cardHeader} ${isSketch ? styles.sketch : ""}`}>
-        {/* placeholder icon kept top-left */}
-        <div className={styles.headerTopLeftIcon}>
-          <div className={styles.placeholderIconContainer}>
+        {hasValidImage ? (
+          <img className={styles.eventImage} src={imageUrl} alt={event.name ?? "Evento"} />
+        ) : (
+          <div className={styles.placeholderImageContainer}>
+            <img className={styles.eventImagePlaceholder} src={images.event_images.logo.santaavalia_event_vector_icon} alt={"PlaceholderEvento"} />
+          </div>
+        )}
+
+        <div className={clsx(styles.actionsGroup, hasValidImage && styles.overlayContainer)} onClick={(e) => e.stopPropagation()}>
+          <div
+            onClick={(e) => {
+              e.stopPropagation();
+              onClick?.();
+            }}
+            aria-label={event.isPublished ? "Ver evento" : "Editar rascunho"}
+            title={event.isPublished ? "Ver evento" : "Editar rascunho"}
+            className={clsx(styles.placeholderIconContainer, hasValidImage && styles.overlayAction)}
+          >
             <BaseIcon
               name={event.isPublished ? "FaCalendar" : "FaPenToSquare"}
               size={18}
               color={event.isPublished ? "#fff" : "#feecec"}
             />
           </div>
+
+          <div className={clsx(styles.placeholderActionContainer, hasValidImage && styles.overlayAction)}>
+            <MyEventCardDropdown event={event} currentUser={currentUser} onAction={(a) => console.log('action', a)} />
+          </div>
         </div>
 
-        {hasValidImage ? (
-          <img className={styles.eventImage} src={imageUrl} alt={event.name ?? "Evento"} />
-        )
-          :
-          <div className={styles.placeholderImageContainer}>
-            <img className={styles.eventImagePlaceholder} src={images.event_images.logo.santaavalia_event_vector_icon} alt={"PLaceholderEvento"} />
-          </div>
-        }
-
-        {/* date badge bottom-right */}
         <div className={styles.dateBadgeContainer} aria-hidden>
           {startDayMonth ? (
             <div className={styles.dateBadge}>
@@ -113,46 +119,38 @@ const MyEventGridCard: React.FC<MyEventGridCardProps> = ({ event, currentUser, o
             </div>
           )}
         </div>
-
-        {/* options button */}
-        <div className={styles.actionsGroup}>
-          <MyEventCardDropdown event={event} currentUser={currentUser} onAction={(a) => console.log('action', a)} />
-        </div>
       </div>
 
-      {/* BODY */}
       <div className={styles.cardInfo}>
-        {/* Título do evento (moved from header) */}
         <h3 className={styles.cardNameTitle} title={event.name ?? undefined}>
           {event.name}
         </h3>
 
         <div className={styles.infoBlock}>
-          {/* Local */}
           <div className={styles.infoRow}>
-            <BaseIcon name="FaLocationDot" size={16} color="#999" />
+            <BaseIcon name="LuMapPin" size={18} color="#888" />
             <span>{locationLabel}</span>
           </div>
 
-          {/* Datas (secondary, kept as text row) */}
           <div className={styles.infoRow}>
-            <BaseIcon name="FaClock" size={16} color="#999" />
+            <BaseIcon name="LuClock" size={18} color="#888" />
             {dateRange ? <span>{dateRange}</span> : <span>Escolha as datas</span>}
           </div>
         </div>
 
-        {/* Projetos + Membros */}
         <div className={styles.statsContainer}>
           <div className={styles.statItem}>
-            <BaseIcon name="FaFolderOpen" size={18} color="#939393" />
-            <span>
+            <BaseIcon name="FaFolderOpen" size={16} color="#999" />
+            <span className={styles.statText}>
               {projectCount} projeto{projectCount !== 1 ? "s" : ""}
             </span>
           </div>
-          <div className={styles.statDot} />
+
+          <div className={styles.statDot} aria-hidden />
+
           <div className={styles.statItem}>
-            <BaseIcon name="FaUsers" size={18} color="#939393" />
-            <span>
+            <BaseIcon name="FaUsers" size={16} color="#999" />
+            <span className={styles.statText}>
               {membersCount} membro{membersCount !== 1 ? "s" : ""}
             </span>
           </div>

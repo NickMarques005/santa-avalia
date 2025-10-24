@@ -10,18 +10,18 @@ import DesktopSidebar from "@/shared/components/sidebar/DesktopSidebar";
 import { useDesktopSidebar } from "@/features/desktop/contexts/DesktopSidebarContext";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 
-import ChatSidePanel from "@/features/chat/components/ChatSidePanel";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import AppMenuPopover from "@/shared/components/popover/AppMenuPopover";
 import AccountMenuPopover from "@/shared/components/popover/AccountMenuPopover";
 import UserNotificationsPopover from "@/features/notifications/components/UserNotificationsPopover";
 import MobileDesktopHeader from "@/shared/components/header/MobileDesktopHeader";
 import MobileDesktopSidebar from "@/shared/components/sidebar/MobileDesktopSidebar";
-import useScrollbarWidth from "@/shared/hooks/ui/useScrollbarWidth";
+import useScrollbarWidth from "@/shared/hooks/ui/scrollbar/useScrollbarWidth";
 import { useRef, useMemo } from "react";
 import { AccountInfo, HeaderBadgesMeta } from "@/shared/types/components/header.types";
 import { TogglesMap } from "@/shared/types/components/toggle.types";
 import useDesktopToggleBehavior from "../hooks/useDesktopSidebarToggle";
+import ChatPanel from "@/features/chat/components/ChatPanel";
 
 const DesktopLayout = () => {
   const { user } = useUser();
@@ -46,7 +46,7 @@ const DesktopLayout = () => {
   });
 
   // Memoizar togglesState
-const togglesState = useMemo<TogglesMap>(
+  const togglesState = useMemo<TogglesMap>(
     () => ({
       menu: toggles["menu"],
       chat: toggles["chat"],
@@ -119,21 +119,21 @@ const togglesState = useMemo<TogglesMap>(
         ref={layoutRef}
       >
         {
-        isTabletDown && (
-          <MobileDesktopHeader
-            onMenuToggle={() => handleToggleOption("menu")}
-            menuTriggerRef={toggles["menu"]?.triggerRef}
-            togglesState={togglesState}
-            accountData={accountData}
-            headerBadges={headerBadges}
-          />
-        )
+          isTabletDown && (
+            <MobileDesktopHeader
+              onMenuToggle={() => handleToggleOption("menu")}
+              menuTriggerRef={toggles["menu"]?.triggerRef}
+              togglesState={togglesState}
+              accountData={accountData}
+              headerBadges={headerBadges}
+            />
+          )
         }
         <Outlet />
       </main>
 
       {!isLaptopDown && (
-        <ChatSidePanel isOpen={isChatOpen} onClose={toggles["chat"]?.close} />
+        <ChatPanel isOpen={isChatOpen} onClose={toggles["chat"]?.close} />
       )}
 
       {appMenuToggle && (
@@ -142,7 +142,7 @@ const togglesState = useMemo<TogglesMap>(
           onClose={appMenuToggle.close}
           triggerRef={appMenuToggle.triggerRef}
           userRole={user?.role}
-          placement={"left-end"}
+          placement={!isTabletDown ? "right-end" : "bottom-end"}
         />
       )}
 
@@ -155,7 +155,7 @@ const togglesState = useMemo<TogglesMap>(
           email={user?.email}
           avatarUri={user?.avatar}
           userRole={user?.role}
-          placement="left-end"
+          placement={!isTabletDown ? "right-end" : "bottom-end"}
         />
       )}
 
@@ -164,8 +164,7 @@ const togglesState = useMemo<TogglesMap>(
           isOpen={notificationsToggle.isOpen ?? false}
           onClose={notificationsToggle.close}
           triggerRef={notificationsToggle.triggerRef}
-          placement="left-end"
-          style={{ height: "100vh" }}
+          placement={!isTabletDown ? "right-end" : "bottom-end"}
         />
       )}
     </div>

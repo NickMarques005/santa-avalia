@@ -21,6 +21,7 @@ const BaseLink = forwardRef<HTMLElement, BaseLinkProps>(
       iconOnly = false,
       iconSize,
       title,
+      style,
       ...rest
     },
     ref
@@ -28,11 +29,12 @@ const BaseLink = forwardRef<HTMLElement, BaseLinkProps>(
     const isIconLink = iconOnly && (leftIcon || rightIcon);
 
     const computedStyles = useMemo(() => {
-      if (!isIconLink || !iconSize) return undefined;
+      if (!isIconLink || !iconSize) return style;
       return {
         ["--icon-link-size" as string]: `${iconSize}px`,
+        ...style,
       };
-    }, [isIconLink, iconSize]);
+    }, [isIconLink, iconSize, style]);
 
     const containerClass = clsx(
       styles.container,

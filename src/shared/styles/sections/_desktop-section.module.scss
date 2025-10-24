@@ -45,6 +45,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    position: relative;
 
     @include is-tablet-down {
         padding: 1.5rem;

@@ -3,7 +3,6 @@ import { ReactNode, CSSProperties } from "react";
 export interface BaseGridProps<T extends object> {
   items: T[];
   renderCard: (item: T, index: number) => ReactNode;
-
   reloadLoading?: boolean;
   initialLoading?: boolean;
   initialLoadingComponent?: ReactNode;
@@ -15,6 +14,7 @@ export interface BaseGridProps<T extends object> {
   isEmpty?: boolean;
   minCardWidth?: number;
   maxCardWidth?: number;
+  maxColumns?: number;
   cardAspectRatio?: string | null;
   gap?: number;
   className?: string;

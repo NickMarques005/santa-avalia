@@ -60,7 +60,7 @@ const MyTasksToolbar: FC<MyTasksToolbarProps> = ({
             iconSize={14}
             content="Criar Tarefa"
             onClick={onCreateTask}
-            variant="default"
+            variant="action"
           />
         </div>
       </ToolbarRow>

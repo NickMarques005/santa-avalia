@@ -8,13 +8,6 @@ import { dropIn } from "../popoverAnimations";
 
 type Props = BasePopoverProps & MotionProps;
 
-function normalizeSize(v: unknown): string | undefined {
-  if (v == null) return undefined;
-  if (typeof v === "number") return `${v}px`;
-  if (typeof v === "string") return v;
-  return undefined;
-}
-
 const BasePopover: React.FC<Props> = ({
   isOpen,
   onClose,
@@ -25,78 +18,78 @@ const BasePopover: React.FC<Props> = ({
   triggerRef,
   autoPosition = true,
   placement = DEFAULT_POPOVER_PLACEMENT,
+  maxWidth,
   ...motionProps
 }) => {
-  const { setFloatingRef, floatingStyle } = useBasePopoverBehavior({
+  const { setFloatingRef, floatingStyle, dimensions } = useBasePopoverBehavior({
     isOpen,
     onClose,
     triggerRef,
     placement,
     autoPosition,
+    maxWidth,
   });
 
   if (typeof document === "undefined") return null;
 
-  // Extrair valores disponíveis calculados pelo floating
-  const floatingMaxHeight = normalizeSize((floatingStyle as any)?.maxHeight);
-  const floatingMaxWidth = normalizeSize((floatingStyle as any)?.maxWidth);
+  const merged: React.CSSProperties = {
+    ...floatingStyle,
+  };
 
-  // Extrair valores do usuário
-  const userMaxHeight = normalizeSize((style as any)?.maxHeight);
-  const userHeight = normalizeSize((style as any)?.height);
-  const userMaxWidth = normalizeSize((style as any)?.maxWidth);
-  const userWidth = normalizeSize((style as any)?.width);
-
-  const merged = { ...floatingStyle, ...(style ?? {}) } as React.CSSProperties;
-
-  if (userHeight) {
-    // Prioridade para height fixo
-    if (floatingMaxHeight) {
-      merged.height = `min(${userHeight}, ${floatingMaxHeight})`;
+  // style tem prioridade sobre tudo
+  if (style?.height !== undefined) {
+    const heightValue = typeof style.height === "number" ? `${style.height}px` : style.height;
+    if (dimensions.maxHeight) {
+      merged.height = `min(${heightValue}, ${dimensions.maxHeight}px)`;
     } else {
-      merged.height = userHeight;
+      merged.height = heightValue;
     }
-    if (!merged.overflowY) merged.overflowY = "auto";
-  } else if (userMaxHeight) {
-    // Prioridade para maxHeight do usuário
-    if (floatingMaxHeight) {
-      merged.maxHeight = `min(${userMaxHeight}, ${floatingMaxHeight})`;
+    merged.overflowY = "auto";
+  } else if (style?.maxHeight !== undefined) {
+    const maxHeightValue = typeof style.maxHeight === "number" ? `${style.maxHeight}px` : style.maxHeight;
+    if (dimensions.maxHeight) {
+      merged.maxHeight = `min(${maxHeightValue}, ${dimensions.maxHeight}px)`;
     } else {
-      merged.maxHeight = userMaxHeight;
+      merged.maxHeight = maxHeightValue;
     }
-    if (!merged.overflowY) merged.overflowY = "auto";
-  } else if (floatingMaxHeight) {
-    // Apenas o disponível calculado
-    merged.maxHeight = floatingMaxHeight;
-    if (!merged.overflowY) merged.overflowY = "auto";
+    merged.overflowY = "auto";
+  } else if (dimensions.maxHeight) {
+    merged.maxHeight = `${dimensions.maxHeight}px`;
+    merged.overflowY = "auto";
   }
 
-  if (userWidth) {
-    // Prioridade para width fixo
-    if (floatingMaxWidth) {
-      merged.width = `min(${userWidth}, ${floatingMaxWidth})`;
+  // style tem prioridade absoluta sobre prop maxWidth
+  if (style?.width !== undefined) {
+    // Width fixo do style
+    const widthValue = typeof style.width === "number" ? `${style.width}px` : style.width;
+    if (dimensions.maxWidth) {
+      merged.width = `min(${widthValue}, ${dimensions.maxWidth}px)`;
     } else {
-      merged.width = userWidth;
+      merged.width = widthValue;
     }
-  } else if (userMaxWidth) {
-    // Prioridade para maxWidth do usuário
-    if (floatingMaxWidth) {
-      merged.maxWidth = `min(${userMaxWidth}, ${floatingMaxWidth})`;
+  } else if (style?.maxWidth !== undefined) {
+    const maxWidthValue = typeof style.maxWidth === "number" ? `${style.maxWidth}px` : style.maxWidth;
+    if (dimensions.maxWidth) {
+      merged.maxWidth = `min(${maxWidthValue}, ${dimensions.maxWidth}px)`;
     } else {
-      merged.maxWidth = userMaxWidth;
+      merged.maxWidth = maxWidthValue;
     }
-    // Para comportamento mobile: width 100% até o maxWidth
-    if (!merged.width) {
-      merged.width = "100%";
+    merged.width = "100%";
+  } else if (maxWidth !== undefined) {
+    merged.width = "100%";
+  } else {
+    // Sem maxWidth: usa largura do conteúdo (fit-content)
+    // mas respeitando o maxWidth da viewport
+    merged.width = "fit-content";
+    merged.minWidth = "100px"; // Largura mínima
+    if (dimensions.maxWidth) {
+      merged.maxWidth = `${dimensions.maxWidth}px`;
     }
-  } else if (floatingMaxWidth) {
-    // Apenas o disponível calculado - aplicar como maxWidth
-    merged.maxWidth = floatingMaxWidth;
   }
 
-  // Garantir overflow horizontal quando necessário
-  if (userWidth || userMaxWidth || floatingMaxWidth) {
-    if (!merged.overflowX) merged.overflowX = "auto";
+  if (style) {
+    const { height, maxHeight, width, maxWidth: _maxWidth, ...otherStyles } = style;
+    Object.assign(merged, otherStyles);
   }
 
   return createPortal(

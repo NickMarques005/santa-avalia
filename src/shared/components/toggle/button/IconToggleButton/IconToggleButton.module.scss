@@ -1,20 +1,14 @@
-
 .iconBtn {
-  --icon-color: #6b6b6b;
-  --icon-hover-color: #ded5d5;
-  --icon-active-color: #d12a30;
-  --badge-color: #{$badge-bg};
-  --component-size: #{$size-md-height};
-
   @include component-base;
   @include focus-ring;
   @include disabled-state;
+
+  --component-size: #{$size-md-height};
 
   width: var(--component-size);
   height: var(--component-size);
   min-width: var(--component-size);
   padding: 0;
-  color: var(--icon-color);
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
@@ -33,14 +27,13 @@
 
 .badge {
   @include badge;
-  background: var(--badge-color);
+  background: $badge-bg;
 }
 
 .active {
-  color: var(--icon-active-color);
-  background: rgba(209, 42, 48, 0.08);
   box-shadow: $state-active-shadow;
 }
+
 
 .default {
   @include variant-default;
@@ -51,18 +44,61 @@
     background: $variant-default-active-bg;
 
     &:hover:not(:disabled) {
-    color: $variant-default-active-color;
-    background: $variant-default-active-bg;
+      color: $variant-default-active-color;
+      background: $variant-default-active-bg;
+    }
   }
+}
+
+.action {
+  @include variant-action;
+  border-radius: $radius-pill;
+}
+
+.none {
+  @include variant-none;
+}
+
+.white {
+  @include variant-white;
+}
+
+.black {
+  background: none;
+  border: none;
+  color: #000;
+
+  &:hover:not(:disabled) {
+    background: none;
+    color: rgba(0, 0, 0, 0.7);
+    box-shadow: none;
+  }
+
+  &.active {
+    color: #000;
+    background: rgba(0, 0, 0, 0.08);
+  }
+}
+
+.red {
+  background: none;
+  border: none;
+  color: #d12a30;
+
+  &:hover:not(:disabled) {
+    background: none;
+    color: #a91f24;
+    box-shadow: none;
+  }
+
+  &.active {
+    color: #d12a30;
+    background: rgba(209, 42, 48, 0.08);
   }
 }
 
 .light {
   @include variant-light;
-}
-
-.white {
-  @include variant-white;
 }
 
 .ghost {
@@ -73,9 +109,18 @@
     background: $variant-ghost-active-bg;
 
     &:hover:not(:disabled) {
-    color: $variant-ghost-active-color;
-    background: $variant-ghost-active-bg;
+      color: $variant-ghost-active-color;
+      background: $variant-ghost-active-bg;
+    }
   }
+}
+
+.red-accent,
+.redAccent {
+  @include variant-red-accent;
+
+  .iconWrap svg {
+    color: $variant-red-accent-color;
   }
 }
 
@@ -122,7 +167,7 @@
   @include variant-outlined-white;
 }
 
-/* ========== Tamanhos ========== */
+
 .xs {
   --component-size: #{$size-xs-height};
 }
@@ -139,7 +184,15 @@
   --component-size: #{$size-lg-height};
 }
 
-/* ========== Raios ========== */
+.xl {
+  --component-size: #{$size-xl-height};
+}
+
+.xxl {
+  --component-size: #{$size-xxl-height};
+}
+
+
 .rounded {
   @include radius-rounded;
 }

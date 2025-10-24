@@ -20,10 +20,8 @@ const UserNotificationsPopover: React.FC<UserNotificationsPopoverProps> = ({
       onClose={onClose}
       triggerRef={triggerRef}
       className={styles.notificationPopoverContainer}
-      style={{
-        maxWidth: 488,
-        ...style,
-      }}
+      maxWidth={488}
+      style={style}
       placement={placement}
     >
       <BaseNotificationsContent onClose={onClose} notifications={notifications} />

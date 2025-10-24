@@ -1,0 +1,143 @@
+.navBar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 0.75rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  min-width: 220px;
+}
+
+.navContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #475569;
+  text-align: left;
+  width: 100%;
+
+  &:hover {
+    background: #f8fafc;
+    color: #1e293b;
+  }
+
+  &.active {
+    background: #ca4b6b;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
+  }
+}
+
+.navIcon {
+  flex-shrink: 0;
+}
+
+.navLabel {
+  white-space: nowrap;
+}
+
+// Variant: Light
+.navBar.light {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+
+  .navItem {
+    color: #64748b;
+
+    &:hover {
+      background: #ffffff;
+      color: #334155;
+    }
+
+    &.active {
+      background: #ca4b6b;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.2);
+    }
+  }
+}
+
+// Variant: Outlined
+.navBar.outlined {
+  background: transparent;
+  border: 2px solid #e2e8f0;
+  backdrop-filter: blur(8px);
+
+  .navItem {
+    color: #475569;
+    border: 1px solid transparent;
+
+    &:hover {
+      background: rgba(248, 250, 252, 0.8);
+      border-color: #e2e8f0;
+    }
+
+    &.active {
+      background: transparent;
+      color: #ca4b6b;
+      border-color: #ca4b6b;
+      box-shadow: none;
+    }
+  }
+}
+
+// Variant: Ghost
+.navBar.ghost {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+
+  .navItem {
+    color: #64748b;
+
+    &:hover {
+      background: rgba(248, 250, 252, 0.6);
+      color: #1e293b;
+    }
+
+    &.active {
+      background: rgba(220, 38, 38, 0.1);
+      color: #ca4b6b;
+      box-shadow: none;
+    }
+  }
+}
+
+@include is-tablet-small-down {
+  .navBar {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .navContent {
+    flex-direction: row;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .navItem {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}

@@ -10,35 +10,27 @@
   max-height: 400px;
   height: 100%;
   cursor: pointer;
+}
 
-  &.sketch {
-    opacity: 0.76;
+.card.sketch {
+  opacity: 0.76;
+}
 
-    &:hover {
-      box-shadow: none;
-      transform: scale(1.02);
+.card.sketch:hover {
+  box-shadow: none;
+  transform: scale(1.02);
+}
 
-      @include is-tablet-down {
-        transform: scale(1.01);
-      }
-    }
-  }
-
-  &:hover:not(.sketch) {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
-    transform: scale(1.025);
-
-    @include is-tablet-down {
-      transform: scale(1.01);
-    }
-  }
+.card:hover:not(.sketch) {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+  transform: scale(1.025);
 }
 
 .cardHeader {
   position: relative;
   display: flex;
   align-items: flex-end;
-  height: 180px;
+  aspect-ratio: 1/0.6;
   background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2)),
     linear-gradient(120deg, rgb(149, 36, 74), rgb(203, 81, 101));
   background-size: cover;
@@ -47,7 +39,6 @@
   border-radius: 12px;
 }
 
-/* image sits behind */
 .eventImage {
   position: absolute;
   top: 0;
@@ -64,13 +55,14 @@
   width: 55%;
   height: 55%;
   margin: auto;
+  z-index: 0;
 }
 
 .eventImagePlaceholder {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: brightness(0) invert(1); /* deixa branco */
+  filter: brightness(0) invert(1);
   transition: filter 0.3s ease;
   opacity: 0.7;
 }
@@ -79,68 +71,80 @@
   opacity: 0.8;
 }
 
-/* placeholder icon moved to top-left corner */
-.headerTopLeftIcon {
+.actionsGroup {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 3;
+  top: 6px;
+  right: 6px;
+  z-index: 6;
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 0.5rem;
+  padding: 6px;
+  border-radius: 50px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(7, 12, 18, 0.08);
 }
 
 .placeholderIconContainer {
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   flex: 0 0 auto;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-}
-
-/* options button in top-right */
-.actionsGroup {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 4;
-}
-
-.optionsButton {
-  background: transparent;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: all 0.18s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  z-index: $z-index-above-component;
   cursor: pointer;
-  padding: 6px;
-  border-radius: 6px;
+}
+
+.placeholderActionContainer {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-
-  &:hover,
-  &:focus {
-    background-color: rgba(0, 0, 0, 0.12);
-    outline: none;
-  }
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: all 0.18s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  z-index: $z-index-above-component;
 }
 
-/* date badge bottom-right */
+.overlayContainer {
+  background: linear-gradient(180deg, rgba(165, 0, 0, 0.4), rgba(159, 0, 0, 0.3));
+}
+
+.overlayAction {
+  background: linear-gradient(180deg, rgba(195, 20, 40, 0.95), rgba(163, 18, 34, 0.9));
+  border-color: rgba(195, 20, 40, 0.95);
+  box-shadow: 0 10px 28px rgba(195, 20, 40, 0.28), 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
 .dateBadgeContainer {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  left: 10px;
+  bottom: 10px;
   z-index: 5;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* real badge with day + month */
 .dateBadge {
   display: flex;
   flex-direction: column;
@@ -155,7 +159,6 @@
   font-weight: 700;
 }
 
-/* big day */
 .dateDay {
   font-size: 20px;
   line-height: 1;
@@ -163,16 +166,14 @@
   font-weight: 800;
 }
 
-/* month label */
 .dateMonth {
-  font-size: 12px;
+  font-size: 0.9rem;
   line-height: 1;
   color: #666;
   margin-top: 2px;
   text-transform: none;
 }
 
-/* placeholder when no date */
 .dateBadgePlaceholder {
   background: #fff;
   min-width: 48px;
@@ -197,7 +198,7 @@
 }
 
 .cardNameTitle {
-  font-size: 17px;
+  font-size: 18px;
   color: #222;
   font-weight: 600;
   line-height: 1.2;
@@ -218,7 +219,7 @@
 }
 
 .description {
-  font-size: $font-size-sm;
+  font-size: 0.9rem;
   color: #888;
   font-weight: 500;
   line-height: 1.4;
@@ -234,38 +235,55 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: $font-size-sm;
+  font-size: 0.85rem;
   font-weight: 500;
   color: #555;
 }
 
 .statsContainer {
   display: flex;
-  padding: 12px;
-  border: 1px solid #e0e0e0;
-  border-radius: 10px;
-  background-color: #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff, #fbfcfd);
+  box-shadow: 0 6px 18px rgba(8, 12, 20, 0.04);
   align-items: center;
-  gap: 0.5rem;
+  justify-content: flex-start;
+  overflow: hidden;
+}
 
-  .statItem {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    color: #333;
-    position: relative;
-    text-align: center;
-  }
+.statItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 0 1 auto;
+  color: #999;
+  font-weight: 400;
+  font-size: $font-size-sm;
+}
 
-  .statDot {
-    width: 4px;
-    height: 4px;
-    background-color: #ccc;
-    border-radius: 50%;
-  }
+.statText {
+  display: inline-block;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #666;
+  font-weight: 400;
+  max-width: 10rem;
+}
+
+.statDot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 8px;
+  background-color: rgba(203, 213, 225, 1);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset;
+  align-self: center;
 }
 
 .actionButton {
@@ -283,26 +301,25 @@
   align-items: center;
   gap: 0.5rem;
   transition: all 0.3s ease;
-
-  &:hover {
-    background-color: #b31b1b;
-    transform: scale(1.01);
-  }
 }
 
-/* Responsividade simples */
-@media (max-width: 768px) {
-  .cardHeader {
-    height: 150px;
-  }
+.actionButton:hover {
+  background-color: #b31b1b;
+  transform: scale(1.01);
+}
+
+@include is-tablet-small-down {
+
   .placeholderIconContainer {
     width: 40px;
     height: 40px;
   }
+
   .dateBadge {
     min-width: 56px;
     padding: 6px 8px;
   }
+
   .dateDay {
     font-size: 18px;
   }

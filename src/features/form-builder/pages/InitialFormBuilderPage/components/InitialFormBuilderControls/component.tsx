@@ -29,7 +29,7 @@ const FormBuilderControls: React.FC<FormBuilderControlsProps> = ({
             content="Criar Formulário"
             onClick={onCreateForm}
             ariaLabel="Criar novo formulário"
-            variant="red"
+            variant="red-accent"
           />
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { Navigate, Outlet, RouteObject } from "react-router-dom";
 import { CurrentEventViewPaths } from "@/shared/constants/paths/app/event/currentEventPaths";
-import CurrentEventViewPageStructure from "@/features/event/components/CurrentEventViewStructure";
+import CurrentEventViewPageStructure from "@/features/event/components/view/base/CurrentEventViewStructure";
 import CurrentEventViewProjectsPage from "@/features/event/pages/view/CurrentEventViewProjectsPage";
 import CurrentEventViewMembersPage from "@/features/event/pages/view/CurrentEventViewMembersPage";
 import CurrentEventViewActivitiesPage from "@/features/event/pages/view/CurrentEventViewActivitiesPage";

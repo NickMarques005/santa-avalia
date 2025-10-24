@@ -16,8 +16,6 @@ const SecondaryButton: FC<SecondaryButtonProps> = ({
   loaderComponent,
   iconLeftName,
   iconRightName,
-  iconLeftColor,
-  iconRightColor,
   iconLeftSize = 18,
   iconRightSize = 18,
   className,
@@ -26,30 +24,9 @@ const SecondaryButton: FC<SecondaryButtonProps> = ({
   radius = "rounded",
   width,
   autoIconPadding = false,
+  style,
 }) => {
   const isDisabled = disabled || loading;
-
-  const getColorByVariant = () => {
-    const variantColors: Record<string, string> = {
-      default: "#ffffff",
-      light: "#c64e4e",
-      white: "#ffffff",
-      ghost: "#ffffff",
-      "filled-black": "#ffffff",
-      "outlined-black": "#111827",
-      "filled-red": "#ffffff",
-      "outlined-red": "#bf1f2a",
-      "filled-wine": "#ffffff",
-      "outlined-wine": "#6b1020",
-      danger: "#ff1530",
-      simple: "#666666",
-      "outlined-white": "#ffffff",
-    };
-    return variantColors[variant] || "#000000";
-  };
-
-  const iconColorLeft = iconLeftColor || getColorByVariant();
-  const iconColorRight = iconRightColor || getColorByVariant();
 
   const paddingLeft = autoIconPadding && iconLeftName ? "0.95rem" : undefined;
   const paddingRight = autoIconPadding && iconRightName ? "0.95rem" : undefined;
@@ -58,6 +35,7 @@ const SecondaryButton: FC<SecondaryButtonProps> = ({
     width,
     ...(paddingLeft && { ["--btn-padding-left"]: paddingLeft }),
     ...(paddingRight && { ["--btn-padding-right"]: paddingRight }),
+    ...style,
   } as React.CSSProperties;
 
   return (
@@ -80,13 +58,13 @@ const SecondaryButton: FC<SecondaryButtonProps> = ({
       <span className={styles.content} aria-hidden={loading}>
         {iconLeftName && (
           <span className={styles.iconLeft}>
-            <BaseIcon name={iconLeftName} size={iconLeftSize} color={iconColorLeft} />
+            <BaseIcon name={iconLeftName} size={iconLeftSize} color="currentColor" />
           </span>
         )}
         {text && <span className={styles.label}>{text}</span>}
         {iconRightName && (
           <span className={styles.iconRight}>
-            <BaseIcon name={iconRightName} size={iconRightSize} color={iconColorRight} />
+            <BaseIcon name={iconRightName} size={iconRightSize} color="currentColor" />
           </span>
         )}
       </span>
@@ -94,7 +72,7 @@ const SecondaryButton: FC<SecondaryButtonProps> = ({
       {loading && (
         <span className={styles.loaderOverlay} role="status" aria-live="polite">
           {showLoader ? (
-            loaderComponent ?? <BaseLoader size={16} color={getColorByVariant()} />
+            loaderComponent ?? <BaseLoader size={16} />
           ) : (
             <span className={styles.loaderLabel}>{loadingText}</span>
           )}

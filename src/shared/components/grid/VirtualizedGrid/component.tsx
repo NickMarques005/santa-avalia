@@ -1,4 +1,3 @@
-// src/shared/components/grid/VirtualizedGrid.tsx
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import clsx from "clsx";
@@ -27,7 +26,7 @@ export default function VirtualizedGrid<T extends object>({
   paginatedSkeletonItem,
   autoLoadLimit = Infinity,
   manualLoadComponent = ((onClick: () => void) => (
-    <SecondaryButton text="Carregar mais" variant="filledBlack" onClick={onClick} width="220px" />
+    <SecondaryButton text="Carregar mais" variant="filled-black" onClick={onClick} width="220px" />
   )) as ManualLoadRenderer,
   className,
   containerStyle,
@@ -36,6 +35,7 @@ export default function VirtualizedGrid<T extends object>({
   emptyComponent,
   footerBufferHeight = 0,
   paginatedSentinelHeight = 0,
+  maxColumns = 4,
 }: VirtualizedGridProps<T>) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
@@ -44,7 +44,6 @@ export default function VirtualizedGrid<T extends object>({
   const autoLoadCountRef = useRef<number>(0);
   const prevItemsLengthRef = useRef<number>(items.length);
 
-  // timers e visibilidades mínimas
   const initialTimerRef = useRef<number | null>(null);
   const paginatedTimerRef = useRef<number | null>(null);
   const initialStartRef = useRef<number | null>(null);
@@ -64,9 +63,10 @@ export default function VirtualizedGrid<T extends object>({
 
     const availableWidth = Math.max(0, width - gap);
     const itemWidthWithGap = Math.max(1, minCardWidth) + gap;
-    const cols = Math.max(1, Math.floor(availableWidth / itemWidthWithGap));
+    const calculatedCols = Math.max(1, Math.floor(availableWidth / itemWidthWithGap));
+    const cols = Math.max(1, Math.min(maxColumns, calculatedCols));
     setColumns(cols);
-  }, [minCardWidth, gap]);
+  }, [minCardWidth, gap, maxColumns]);
 
   useEffect(() => {
     updateColumns();
@@ -74,7 +74,7 @@ export default function VirtualizedGrid<T extends object>({
     const ro = new ResizeObserver(() => updateColumns());
     ro.observe(containerRef.current);
     return () => ro.disconnect();
-  }, [updateColumns]);
+  }, [updateColumns, maxColumns]);
 
   const rows = useMemo(() => {
     const out: T[][] = [];
@@ -166,7 +166,6 @@ export default function VirtualizedGrid<T extends object>({
       lastCallRef.current = now;
       if (reason === "auto") autoLoadCountRef.current += 1;
 
-      // mostrar paginated loader localmente
       paginatedStartRef.current = Date.now();
       setLocalPaginatedVisible(true);
       if (paginatedTimerRef.current) {
@@ -174,16 +173,12 @@ export default function VirtualizedGrid<T extends object>({
         paginatedTimerRef.current = null;
       }
 
-      // debug
-      console.log("triggerLoadMore called", { reason, lastCall: lastCallRef.current, autoLoadCount: autoLoadCountRef.current });
-
       loadMore();
       return true;
     },
     [hasMore, isLoadingMore, loadMore, loadMoreThrottleMs]
   );
 
-  // reset contador se items diminuem
   useEffect(() => {
     if (items.length < prevItemsLengthRef.current) autoLoadCountRef.current = 0;
     prevItemsLengthRef.current = items.length;
@@ -198,42 +193,25 @@ export default function VirtualizedGrid<T extends object>({
 
   const shouldVirtualize = typeof height === "number";
 
-  // garante que o observer é recriado exatamente quando o sentinel aparece no DOM
   const attachSentinel = useCallback(
     (el: HTMLDivElement | null) => {
-      // disconnect previous observer
       if (observerRef.current) {
         observerRef.current.disconnect();
         observerRef.current = null;
       }
       sentinelRef.current = el;
-
-      // se não temos sentinel ou não devemos observar, aborta
       if (!el || !hasMore) return;
 
-      // root: se virtualizado, usamos o container; se não, usamos viewport (null)
       const root = shouldVirtualize ? containerRef.current : null;
-      const rootMargin = "300px"; // dispara antes de chegar no final (tune isso)
+      const rootMargin = "300px";
 
       observerRef.current = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
             if (entry.isIntersecting) {
-              // log para debugging quando detectar fim da grid
-              // inclui info útil: bounding box e índice atual dos itens virtuais (se aplicável)
-              console.log("📍 sentinel intersecting", {
-                isVirtualized: shouldVirtualize,
-                entry,
-                virtualItems: shouldVirtualize ? virtualizer.getVirtualItems() : undefined,
-                rowsCount: rows.length,
-                autoLoadCount: autoLoadCountRef.current,
-              });
-
               if (hasMore && autoLoadCountRef.current < autoLoadLimit) {
                 triggerLoadMore("auto");
               }
-            } else {
-              console.log("sentinel not intersecting", entry);
             }
           }
         },
@@ -242,10 +220,9 @@ export default function VirtualizedGrid<T extends object>({
 
       observerRef.current.observe(el);
     },
-    [hasMore, shouldVirtualize, triggerLoadMore, autoLoadLimit, virtualizer, rows.length]
+    [hasMore, shouldVirtualize, triggerLoadMore, autoLoadLimit]
   );
 
-  // garante cleanup do observer no unmount
   useEffect(() => {
     return () => {
       if (observerRef.current) {
@@ -255,7 +232,6 @@ export default function VirtualizedGrid<T extends object>({
     };
   }, []);
 
-  // ---------- fallback via virtual items: se virtualizer mostra próximos indices -> trigger ----------
   useEffect(() => {
     if (!shouldVirtualize || !hasMore || autoLoadCountRef.current >= autoLoadLimit || isLoadingMore) return;
     const virtualItems = virtualizer.getVirtualItems();
@@ -263,16 +239,12 @@ export default function VirtualizedGrid<T extends object>({
     const lastVirtual = virtualItems[virtualItems.length - 1];
     if (!lastVirtual) return;
 
-    // Se os últimos 3 rows estão visíveis (considerando overscan), tentamos carregar
     const triggerThreshold = Math.max(0, rows.length - 3);
     if (lastVirtual.index >= triggerThreshold) {
-      console.log("virtual fallback trigger", { lastVirtualIndex: lastVirtual.index, triggerThreshold, rowsLength: rows.length });
       triggerLoadMore("auto");
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [virtualizer.getVirtualItems(), rows.length, shouldVirtualize, hasMore, isLoadingMore, autoLoadLimit]);
+  }, [virtualizer.getVirtualItems(), rows.length, shouldVirtualize, hasMore, isLoadingMore, autoLoadLimit, triggerLoadMore]);
 
-  // ---------- fallback scroll listener (virtualized mode) ----------
   useEffect(() => {
     if (!shouldVirtualize || !hasMore || !containerRef.current || autoLoadCountRef.current >= autoLoadLimit) return;
     const container = containerRef.current;
@@ -281,7 +253,6 @@ export default function VirtualizedGrid<T extends object>({
       const { scrollTop, scrollHeight, clientHeight } = container;
       const scrollPercentage = (scrollTop + clientHeight) / scrollHeight;
       if (scrollPercentage >= 0.85) {
-        console.log("📜 scroll fallback trigger", { scrollPercentage: Math.round(scrollPercentage * 100) });
         triggerLoadMore("auto");
       }
     };
@@ -289,10 +260,8 @@ export default function VirtualizedGrid<T extends object>({
     return () => container.removeEventListener("scroll", handleScroll);
   }, [shouldVirtualize, hasMore, isLoadingMore, autoLoadLimit, triggerLoadMore]);
 
-  // ---------- renderRow helper ----------
   const renderRow = useCallback(
     (rowIndex: number, style: React.CSSProperties) => {
-      // footer row
       if (rowIndex === rows.length) {
         const showLoader = localPaginatedVisible;
         const manualSentinelActive = hasMore && !showLoader && autoLoadCountRef.current >= autoLoadLimit;
@@ -320,7 +289,6 @@ export default function VirtualizedGrid<T extends object>({
                   </div>
                 ))}
               </div>
-              {/* sentinel (garante que existe mesmo se mostramos loader) */}
               <div ref={attachSentinel} style={{ width: "100%", height: 1, pointerEvents: "none" }} />
             </div>
           );
@@ -335,7 +303,6 @@ export default function VirtualizedGrid<T extends object>({
           );
         }
 
-        // footer vazio: ainda colocamos sentinel
         return (
           <div style={{ ...style, height: totalFooterHeight }} key="footer-empty">
             <div ref={attachSentinel} style={{ width: "100%", height: 1, pointerEvents: "none" }} />
@@ -343,7 +310,6 @@ export default function VirtualizedGrid<T extends object>({
         );
       }
 
-      // row normal
       const rowData = rows[rowIndex];
       if (!rowData) return null;
       const itemWidth = (containerWidth - gap * (columns - 1)) / columns;
@@ -381,7 +347,6 @@ export default function VirtualizedGrid<T extends object>({
     ]
   );
 
-  // ---------- prioridade initial / empty ----------
   const explicitEmpty = typeof isEmpty === "boolean" ? isEmpty : items.length === 0;
   const shouldShowInitial = initialLoading || localInitialVisible;
 
@@ -406,7 +371,6 @@ export default function VirtualizedGrid<T extends object>({
     );
   }
 
-  // ---------- render não virtualizado ----------
   if (!shouldVirtualize) {
     return (
       <div ref={containerRef} className={className} style={{ height: containerHeight, ...(containerStyle ?? {}) }}>
@@ -414,7 +378,6 @@ export default function VirtualizedGrid<T extends object>({
           <React.Fragment key={`frag-${rowIndex}`}>{renderRow(rowIndex, { height: rowHeight + gap })}</React.Fragment>
         ))}
 
-        {/* Footer (fora do map) — sentinel incluído nas variantes acima */}
         {hasMore &&
           (() => {
             const showLoader = localPaginatedVisible;
@@ -463,7 +426,6 @@ export default function VirtualizedGrid<T extends object>({
     );
   }
 
-  // ---------- render virtualizado ----------
   return (
     <div ref={containerRef} className={className} style={{ height: containerHeight, overflow: "auto", ...(containerStyle ?? {}) }}>
       <div style={{ height: `${virtualizer.getTotalSize()}px`, width: "100%", position: "relative" }}>
@@ -473,7 +435,6 @@ export default function VirtualizedGrid<T extends object>({
           </div>
         ))}
 
-        {/* sentinel absoluto no final do conteúdo virtualizado */}
         <div
           ref={attachSentinel}
           style={{

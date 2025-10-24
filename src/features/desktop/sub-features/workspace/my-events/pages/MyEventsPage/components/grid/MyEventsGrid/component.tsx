@@ -11,7 +11,7 @@ import { useUser } from "@/app/contexts/global/user/UserContext";
 
 const MyEventsGrid: React.FC<MyEventsGridProps> = ({
   events,
-  itemMinWidth = 280,
+  itemMinWidth = 240,
   gap = 12,
   initialLoading = false,
   hasMore = false,
@@ -31,27 +31,20 @@ const MyEventsGrid: React.FC<MyEventsGridProps> = ({
         minCardWidth={itemMinWidth}
         gap={gap}
         rowHeight={400}
-
-        /* loading / skeletons */
         initialLoading={initialLoading && events.length === 0}
         reloadLoading={initialLoading && events.length > 0}
-
         initialLoadingComponent={
           <SkeletonCardGrid
             gridGap={12}
             cardMinWidth={itemMinWidth}
             gridClassName={styles.myEventsGrid}
-            cardHeight="250px"
+            cardHeight="400px"
             SkeletonComponent={SkeletonEventCard}
           />
         }
-
-        /* pagination / load more */
         hasMore={!!hasMore}
         isLoadingMore={!!isLoadingMore}
         loadMore={loadMore}
-
-        /* make paginated loading show skeletons (like UserProfileGrid) */
         paginatedLoadingMode="skeleton"
         paginatedSkeletonRows={1}
         paginatedSkeletonItem={() => (
@@ -59,15 +52,11 @@ const MyEventsGrid: React.FC<MyEventsGridProps> = ({
             <SkeletonEventCard />
           </div>
         )}
-
-        /* virtual grid tuning (same defaults that funcionam no user grid) */
         overscan={2}
         autoLoadLimit={2}
         loadMoreThrottleMs={1050}
-
         isEmpty={events.length === 0}
         emptyComponent={<EmptyMyEventsFallback isFilterActive={isFilterActive} />}
-
         className={styles.myEventsGrid}
         containerStyle={{ width: "100%" }}
       />

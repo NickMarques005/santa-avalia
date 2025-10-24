@@ -23,7 +23,7 @@ interface StatusConfig {
 const StatusMap: Record<EventStatus, StatusConfig> = {
   upcoming: {
     label: "Pendente",
-    icon: "FaCalendarDay",
+    icon: "LuClock",
     variant: "upcoming",
     color: "#c31432",
   },
@@ -68,7 +68,7 @@ const EventStatusBadge: React.FC<EventStatusBadgeProps> = ({
       aria-label={`Estado do evento: ${info.label}`}
     >
       <div className={styles.iconContainer}>
-        <BaseIcon name={info.icon} size={18} color={info.color} />
+        <BaseIcon name={info.icon} size={18} color={"currentColor"} />
       </div>
 
       <div className={styles.content}>

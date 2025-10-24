@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 import MainPageHeader from "@/shared/components/header/MainPageHeader";
 import MainPageFooter from "@/shared/components/footer/MainPageFooter";
-import useScrollHandling from "@/shared/hooks/ui/useScrollHandling";
+import useScrollHandling from "@/shared/hooks/ui/scrollbar/useScrollHandling";
 import MobileMainPageHeader from "@/shared/components/header/MobileMainPageHeader";
 import styles from "./MainStructure.module.scss";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
@@ -11,7 +11,7 @@ import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useEffect, useMemo, useRef } from "react";
 import MobileOverlays from "./components/MainMobileOverlaysContainer";
 import MainOverlaysContainer from "./components/MainOverlaysContainer";
-import useScrollbarWidth from "@/shared/hooks/ui/useScrollbarWidth";
+import useScrollbarWidth from "@/shared/hooks/ui/scrollbar/useScrollbarWidth";
 import AuthNavigationDrawer from "@/shared/components/drawer/AuthNavigationDrawer";
 import { AccountInfo, HeaderBadgesMeta } from "@/shared/types/components/header.types";
 import { TogglesMap } from "@/shared/types/components/toggle.types";

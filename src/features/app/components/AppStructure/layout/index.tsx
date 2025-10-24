@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import { Outlet } from "react-router-dom";
 import clsx from "clsx";
 import styles from "./AppLayout.module.scss";
@@ -7,23 +7,29 @@ import MobileAppSidebar from "@/shared/components/sidebar/MobileAppSidebar";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useAppSidebarOptionHandler } from "@/shared/hooks/options/useAppSidebarOptionHandler";
-import ChatSidePanel from "@/features/chat/components/ChatSidePanel";
 import AccountMenuPopover from "@/shared/components/popover/AccountMenuPopover";
 import useAppToggleBehavior from "../hooks/useAppToggleBehavior";
 import { appSidebarOptions, appSidebarToolsOptions } from "@/shared/constants/options/sidebar/AppSidebar.options";
-import { AppSidebarProvider, useAppSidebar } from "@/features/app/contexts/AppSidebarContext";
+import { useAppSidebar } from "@/features/app/contexts/AppSidebarContext";
 import UserNotificationsPopover from "@/features/notifications/components/UserNotificationsPopover";
 import PublicMenuPopover from "@/shared/components/popover/PublicMenuPopover/component";
 import MobileAppHeader from "@/shared/components/header/MobileAppHeader";
-import useScrollbarWidth from "@/shared/hooks/ui/useScrollbarWidth";
+import useScrollbarWidth from "@/shared/hooks/ui/scrollbar/useScrollbarWidth";
 import { AccountInfo, HeaderBadgesMeta } from "@/shared/types/components/header.types";
 import { TogglesMap } from "@/shared/types/components/toggle.types";
+import ChatPanel from "@/features/chat/components/ChatPanel";
+import { AppLayoutConfig, AppLayoutContext, DEFAULT_APP_LAYOUT_CONFIG } from "@/features/app/types/app-layout.types";
 
 const AppLayout: React.FC = () => {
   const { user } = useUser();
   const { isTabletDown, isLaptopDown } = useResponsive();
   const { appLocation } = useAppSidebar();
   const layoutRef = useRef<HTMLDivElement | null>(null);
+  const [layoutConfig, setLayoutConfig] = useState<AppLayoutConfig>(DEFAULT_APP_LAYOUT_CONFIG);
+
+  const updateConfig = useCallback((newConfig: Partial<AppLayoutConfig>) => {
+    setLayoutConfig(prev => ({ ...prev, ...newConfig }));
+  }, []);
 
   useScrollbarWidth({
     containerRef: layoutRef,
@@ -87,13 +93,24 @@ const AppLayout: React.FC = () => {
     [notificationsCount, unreadChatCount]
   );
 
-  return (
-    <AppSidebarProvider>
-      <div className={styles.layoutContainer}>
+  const layoutContext = useMemo<AppLayoutContext>(
+    () => ({
+      config: layoutConfig,
+      updateConfig,
+    }),
+    [layoutConfig, updateConfig]
+  );
 
+  const showDesktopSidebar = !layoutConfig.hideDesktopSidebar && !isTabletDown;
+  const showMobileSidebar = !layoutConfig.hideMobileSidebar && isTabletDown && menuToggle;
+  const showMobileHeader = !layoutConfig.hideMobileHeader && isTabletDown;
+  const showChatPanel = !layoutConfig.hideChatPanel && !isLaptopDown;
+
+  return (
+    <div className={styles.layoutContainer}>
         <>
           {/* Desktop Sidebar */}
-          {!isTabletDown && (
+          {showDesktopSidebar && (
             <AppSidebar
               menuItems={appSidebarOptions}
               userRole={user?.role}
@@ -106,7 +123,7 @@ const AppLayout: React.FC = () => {
           )}
 
           {/* Mobile Sidebar */}
-          {isTabletDown && menuToggle && (
+          {showMobileSidebar && (
             <MobileAppSidebar
               isOpen={menuToggle.isOpen ?? false}
               onClose={menuToggle.close}
@@ -123,9 +140,14 @@ const AppLayout: React.FC = () => {
         <main
           data-scroll="app-main"
           ref={layoutRef}
-          className={clsx(styles.appContent, isTabletDown && styles.withHeader)}
+          className={clsx(
+            styles.appContent,
+            showMobileHeader && styles.withHeader,
+            layoutConfig.customMainClassName,
+          )}
         >
-          {isTabletDown && (
+          {/* Mobile Header - só renderiza se não estiver oculto */}
+          {showMobileHeader && (
             <MobileAppHeader
               onMenuToggle={() => handleToggleOption("menu")}
               menuTriggerRef={toggles["menu"]?.triggerRef}
@@ -134,12 +156,15 @@ const AppLayout: React.FC = () => {
               headerBadges={headerBadges}
             />
           )}
-          <Outlet />
+          
+          {/* Passa o contexto para as rotas filhas */}
+          <Outlet context={layoutContext} />
         </main>
+
         <>
           {/* Chat Side Panel */}
-          {!isLaptopDown && (
-            <ChatSidePanel isOpen={isChatOpen} onClose={toggles["chat"]?.close} />
+          {showChatPanel && (
+            <ChatPanel isOpen={isChatOpen} onClose={toggles["chat"]?.close} />
           )}
 
           {/* Public Menu Popover */}
@@ -179,7 +204,6 @@ const AppLayout: React.FC = () => {
           )}
         </>
       </div>
-    </AppSidebarProvider>
   );
 };
 

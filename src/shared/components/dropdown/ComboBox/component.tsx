@@ -5,7 +5,7 @@ import { useComboBoxHandler } from "./hooks/useComboBoxHandler";
 import styles from "./ComboBox.module.scss";
 import { useClickOutsideComponent } from "@/shared/hooks/ui/useClickOutsideComponent";
 import { ComboBoxProps } from "./types";
-import { useDropdownPosition } from "@/shared/hooks/ui/useDropdownPosition";
+import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
 
 const ComboBox: React.FC<ComboBoxProps> = ({
     options,

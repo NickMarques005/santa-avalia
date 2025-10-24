@@ -14,4 +14,6 @@ export interface BasePopoverProps extends MotionProps {
   triggerRef?: RefObject<HTMLElement | null>;
   autoPosition?: boolean;
   placement?: Placement;
+  enableFlip?: boolean;
+  maxWidth?: number | string;
 }

@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useClickOutsideComponent } from "@/shared/hooks/ui/useClickOutsideComponent";
 import { useSelectDropdown } from "../SelectDropdown/hooks/useSelectDropdown";
 import { ActionDropdownProps } from "./types";
-import { useDropdownPosition } from "@/shared/hooks/ui/useDropdownPosition";
+import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
 
 const ActionDropdown = <T extends string = string>({
   label,

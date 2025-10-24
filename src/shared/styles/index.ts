@@ -7,6 +7,7 @@ import "./components/sidebar/_custom-sidebar.scss"      // Sidebar
 import "./components/controls/_controls-base.scss"      // Controls
 import "./components/header/_header-fixed.scss"         // Header
 import "./components/nav/_nav-bottom.scss"              // Nav Bottom
+import "./components/fixed/_fixed-components.scss"      // Fixed Components
 
 /**
  * Estilos de Seções

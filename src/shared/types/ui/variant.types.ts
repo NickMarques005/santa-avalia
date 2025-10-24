@@ -1,7 +1,10 @@
 export type DefaultComponentVariant =
+  | "none"
   | "default"
   | "light"
   | "white"
+  | "black"
+  | "red"
   | "ghost"
   | "filled-black"
   | "outlined-black"
@@ -11,4 +14,9 @@ export type DefaultComponentVariant =
   | "outlined-wine"
   | "danger"
   | "simple"
-  | "outlined-white";
+  | "outlined-white"
+  | "outlined-blue"
+  | "red-accent"
+  | "action"
+  | "action-outline"
+  | "admin";

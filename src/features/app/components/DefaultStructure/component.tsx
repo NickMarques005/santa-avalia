@@ -14,7 +14,7 @@ import clsx from "clsx";
 import AccountMenuPopover from "@/shared/components/popover/AccountMenuPopover";
 import UserNotificationsPopover from "@/features/notifications/components/UserNotificationsPopover";
 import useDefaultToggleBehavior from "./hooks/useDefaultToggleBehavior";
-import useScrollbarWidth from "@/shared/hooks/ui/useScrollbarWidth";
+import useScrollbarWidth from "@/shared/hooks/ui/scrollbar/useScrollbarWidth";
 import AuthNavigationDrawer from "@/shared/components/drawer/AuthNavigationDrawer";
 import { TogglesMap } from "@/shared/types/components/toggle.types";
 import { AccountInfo, HeaderBadgesMeta } from "@/shared/types/components/header.types";
@@ -105,8 +105,8 @@ const DefaultStructure: React.FC = () => {
         <AuthNavigationDrawer
           open={!!authToggle?.isOpen}
           onClose={authToggle?.toggle ?? (() => { })}
-          variant="light"
-          side="bottom"
+          variant={"light"}
+          side={"bottom"}
         />
       )}
 
@@ -119,7 +119,7 @@ const DefaultStructure: React.FC = () => {
           email={user.email}
           avatarUri={user.avatar || ""}
           userRole={user.role}
-          placement="bottom-start"
+          placement={"bottom-end"}
         />
       )}
 
@@ -128,8 +128,7 @@ const DefaultStructure: React.FC = () => {
           isOpen={notificationsToggle.isOpen}
           onClose={notificationsToggle.close}
           triggerRef={notificationsToggle.triggerRef}
-          placement="bottom-start"
-          style={{ height: "50rem" }}
+          placement={"bottom-end"}
         />
       )}
     </div>

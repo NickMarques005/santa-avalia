@@ -4,7 +4,7 @@ import ProtectedUserRoleRouteWrapper from "@/app/router/routes/protected/Protect
 import FormsPage from "@/features/desktop/sub-features/workspace/forms/pages/GeneralFormsPage";
 import MyFormsPage from "@/features/desktop/sub-features/workspace/forms/pages/MyFormsPage";
 import ProjectFormsPage from "@/features/desktop/sub-features/workspace/forms/pages/ProjectFormsPage";
-import FormsStructure from "@/features/desktop/sub-features/workspace/forms/components/FormsStructure";
+import FormsStructure from "@/features/desktop/sub-features/workspace/forms/components/base/FormsStructure";
 
 const FormsRoutes: RouteObject[] = [
   {

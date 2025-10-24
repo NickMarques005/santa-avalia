@@ -1,52 +1,33 @@
-
-
 .actionButton {
-  --btn-bg: linear-gradient(90deg, rgb(217, 105, 105), rgb(186, 59, 139));
-  --btn-color:  #ffffff;
-  --btn-border: none;
-
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  color: var(--btn-color);
-  padding: 0 calc(var(--btn-control-padding-x));
-  font-size: 14px;
   font-weight: 500;
-  border: var(--btn-border);
   cursor: pointer;
-  border-radius: var(--btn-control-radius);
   transition:
     transform 160ms ease,
     filter 180ms ease,
     box-shadow 180ms ease,
-    background-color 180ms ease;
-  height: var(--btn-control-height);
+    background 180ms ease,
+    opacity 150ms ease;
   line-height: 1;
   white-space: nowrap;
   position: relative;
   overflow: visible;
-  background: var(--btn-bg);
   box-sizing: border-box;
+  border: none;
 
-  &:hover:not(.disabled) {
-    filter: brightness(1.06);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
-  }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: var(--control-focus-ring, 0 0 0 4px rgba(205,34,34,0.06));
-    transform: translateZ(0);
-  }
-
-  /* prefer reduced motion */
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-    &:hover { transform: none; filter: none; box-shadow: none; }
+    &:hover {
+      transform: none !important;
+      filter: none !important;
+      box-shadow: none !important;
+    }
   }
 }
 
-/* conteúdo que ocupa espaço */
 .content {
   display: inline-flex;
   align-items: center;
@@ -59,7 +40,16 @@
   visibility: hidden;
 }
 
-/* overlay do loader */
+.iconWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.label {
+  display: inline-block;
+}
+
 .loaderOverlay {
   position: absolute;
   left: 50%;
@@ -72,37 +62,92 @@
   color: inherit;
 }
 
-/* variantes */
+.action {
+  @include variant-action;
+}
+
+.action-outline {
+  @include variant-action-outline;
+}
 
 .admin {
-  --btn-bg: linear-gradient(90deg, #6a11cb, #2575fc);
-  --btn-color: #ffffff;
+  @include variant-admin;
 }
 
-.red {
-  --btn-bg: linear-gradient(90deg, #e53e3e, #c53030);
-  --btn-color: #ffffff;
+.red-accent {
+  @include variant-red-accent;
 }
 
-/* outline variante*/
-.outline {
-  --btn-bg: transparent;
-  --btn-border: 2px solid #c0392b;
-  --btn-color: #841c1c;
-  background: transparent;
-  color: var(--btn-color);
+.outlined-blue {
+  @include variant-outlined-blue;
+}
 
-  &:hover:not(.disabled) {
-    /* pequeno fundo translúcido em hover */
-    background-color: rgba(200, 50, 50, 0.08);
-    filter: none; /* evitar brightness sobre transparente */
-    transform: translateY(-1px);
-    box-shadow: none;
+.xs {
+  @include size-xs;
+  font-size: 12px;
+}
+
+.sm {
+  @include size-sm;
+  font-size: 13px;
+}
+
+.md {
+  @include size-md;
+  font-size: 14px;
+}
+
+.lg {
+  @include size-lg;
+  font-size: 15px;
+}
+
+.xl {
+  @include size-xl;
+  font-size: 16px;
+}
+
+.square {
+  @include radius-square;
+}
+
+.rounded {
+  @include radius-rounded;
+}
+
+.pill {
+  @include radius-pill;
+}
+
+.onlyIcon {
+  &.xs {
+    width: var(--btn-control-height-xs);
+    min-width: var(--btn-control-height-xs);
+    padding: 0;
   }
 
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px rgba(200, 50, 50, 0.12);
+  &.sm {
+    width: var(--btn-control-height-sm);
+    min-width: var(--btn-control-height-sm);
+    padding: 0;
+  }
+
+  &.md {
+    width: var(--btn-control-height-md);
+    min-width: var(--btn-control-height-md);
+    padding: 0;
+  }
+
+  &.lg {
+    width: var(--btn-control-height-lg);
+    min-width: var(--btn-control-height-lg);
+    padding: 0;
+  }
+
+  &.xl {
+    width: var(--btn-control-height-xl);
+    min-width: var(--btn-control-height-xl);
+    padding: 0;
   }
 }
 
@@ -112,17 +157,4 @@
   cursor: not-allowed;
   transform: none !important;
   filter: none !important;
-}
-
-.label {
-  display: inline-block;
-}
-
-.onlyIcon {
-  padding-left: 8px;
-  padding-right: 8px;
-  width: var(--btn-control-height);
-  min-width: var(--btn-control-height);
-  justify-content: center;
-  border-radius: 999px;
 }

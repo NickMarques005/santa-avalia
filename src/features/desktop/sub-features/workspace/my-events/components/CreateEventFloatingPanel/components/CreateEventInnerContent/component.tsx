@@ -90,7 +90,7 @@ const CreateEventInnerContentView: React.FC<CreateEventInnerContentViewProps> = 
         <ActionButton
           nameIcon="HiOutlineSparkles"
           content="Criar Novo Evento"
-          variant="red"
+          variant="red-accent"
           onClick={handleCreateEvent}
           disabled={submitDisabled}
           loading={isSubmitLoading}

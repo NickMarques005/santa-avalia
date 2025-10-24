@@ -12,39 +12,50 @@ const ActionButton: React.FC<ActionButtonProps> = ({
   loading = false,
   content,
   onClick,
-  variant = "default",
+  variant = "action",
+  size = "md",
+  radius = "rounded",
   style,
   className,
   ariaLabel,
+  width,
 }) => {
   const isDisabled = disabled || loading;
+  const onlyIcon = nameIcon && !content;
+
+  const cssVars = {
+    ...(width && { width }),
+    ...style,
+  } as React.CSSProperties;
 
   return (
     <button
       className={clsx(
         styles.actionButton,
         styles[variant],
+        styles[size],
+        styles[radius],
+        onlyIcon && styles.onlyIcon,
         isDisabled && styles.disabled,
         loading && styles.loading,
         className
       )}
       disabled={isDisabled}
       onClick={onClick}
-      style={style}
+      style={cssVars}
       aria-disabled={isDisabled}
       aria-busy={loading}
       aria-label={ariaLabel}
     >
-      {/* Conteúdo */}
       <span className={styles.content} aria-hidden={loading}>
         {nameIcon && (
-          /* icon herda color do botão via currentColor */
-          <BaseIcon name={nameIcon} size={iconSize} color="currentColor" />
+          <span className={styles.iconWrapper}>
+            <BaseIcon name={nameIcon} size={iconSize} color="currentColor" />
+          </span>
         )}
         {content && <span className={styles.label}>{content}</span>}
       </span>
 
-      {/* Loader overlay */}
       {loading && (
         <span className={styles.loaderOverlay} aria-hidden={false}>
           <BaseLoader size={18} color="currentColor" />

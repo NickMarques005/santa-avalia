@@ -1,4 +1,4 @@
-import { TabOption } from "@/shared/components/tab/BaseTabsBar/types";
+import { TabOption } from "@/shared/types/components/tab.types";
 
 export type FilesTabType = "overview" | "my" | "event" | "repository";
 

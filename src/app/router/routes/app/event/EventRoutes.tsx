@@ -1,13 +1,13 @@
-import { Outlet } from "react-router-dom";
 import { EventPaths } from "@/shared/constants/paths/app/event/eventPaths";
-import EditEventRoutes from "./current-event/CurrentEventEditRoutes";
-import LiveEventRoutes from "./current-event/CurrentEventLiveRoutes";
+import CurrentEventEditRoutes from "./current-event/CurrentEventEditRoutes";
+import CurrentEventLiveRoutes from "./current-event/CurrentEventLiveRoutes";
 import AvailableEventsPage from "@/features/event/pages/view/AvailableEventsPage";
 import CurrentEventViewRoutes from "./current-event/CurrentEventRoutes";
+import AppRouteWrapper from "@/features/app/components/AppRouteWrapper/AppRouteWrapper";
 
 const EventRoutes = [{
     path: EventPaths.ROOT, // "eventos"
-    element: <Outlet />,
+    element: <AppRouteWrapper />,
     children: [
         { index: true, element: <AvailableEventsPage /> },
 
@@ -15,10 +15,10 @@ const EventRoutes = [{
         CurrentEventViewRoutes,
 
         // /eventos/editor/:slug/...
-        EditEventRoutes,
+        CurrentEventEditRoutes,
 
         // /eventos/em-andamento/:slug/...
-        LiveEventRoutes,
+        CurrentEventLiveRoutes,
     ],
 }];
 

@@ -13,27 +13,16 @@ const IconToggleButton = React.forwardRef<HTMLButtonElement, IconToggleButtonPro
       active = false,
       badge = null,
       onClick,
-      color = "#6b6b6b",
-      hoverColor,
-      activeColor = "#fff",
-      badgeColor,
       className,
       title,
       variant = "default",
       size = "md",
       radius = "circle",
       style,
+      disabled = false,
     },
     ref
   ) => {
-    const vars: React.CSSProperties = {
-      ["--icon-color" as string]: color,
-      ...(hoverColor ? { ["--icon-hover-color" as string]: hoverColor } : {}),
-      ["--icon-active-color" as string]: activeColor,
-      ...(badgeColor ? { ["--badge-color" as string]: badgeColor } : {}),
-      ...style,
-    };
-
     return (
       <button
         ref={ref}
@@ -41,6 +30,7 @@ const IconToggleButton = React.forwardRef<HTMLButtonElement, IconToggleButtonPro
         aria-label={ariaLabel}
         title={title ?? ariaLabel}
         aria-pressed={active}
+        disabled={disabled}
         className={clsx(
           styles.iconBtn,
           styles[variant],
@@ -53,7 +43,7 @@ const IconToggleButton = React.forwardRef<HTMLButtonElement, IconToggleButtonPro
           e.stopPropagation();
           onClick?.(e);
         }}
-        style={vars}
+        style={style}
       >
         <div className={styles.iconWrap}>
           <BaseIcon name={icon} size={iconSize} color="currentColor" />

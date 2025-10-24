@@ -20,8 +20,7 @@ const MainOverlaysContainer: React.FC<MainOverlaysContainerProps> = ({
         isOpen={notificationsOpen}
         onClose={onNotificationsClose}
         triggerRef={notificationsTriggerRef}
-        placement="bottom-start"
-        style={{ height: "50rem" }}
+        placement="bottom-end"
       />
 
       <UserMenuPopover

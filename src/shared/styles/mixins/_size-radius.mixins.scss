@@ -29,6 +29,18 @@
   font-size: $size-lg-font;
 }
 
+@mixin size-xl {
+  height: $size-xl-height;
+  padding: 0 $size-xl-padding;
+  font-size: $size-xl-font;
+}
+
+@mixin size-xl {
+  height: $size-xxl-height;
+  padding: 0 $size-xxl-padding;
+  font-size: $size-xxl-font;
+}
+
 // Border radius arredondado padrão
 @mixin radius-rounded {
   border-radius: $radius-rounded;

@@ -27,6 +27,7 @@ export type VirtualizedGridProps<T extends object> = {
   minCardWidth?: number;
   gap?: number;
   overscan?: number;
+  maxColumns?: number;
 
   // paginação / load
   loadMore?: () => void;

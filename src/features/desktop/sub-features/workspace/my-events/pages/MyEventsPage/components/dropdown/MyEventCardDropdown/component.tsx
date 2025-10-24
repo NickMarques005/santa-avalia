@@ -1,3 +1,4 @@
+// MyEventCardDropdown.tsx - Componente atualizado
 import React, { useCallback, useState } from "react";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
@@ -22,10 +23,13 @@ const MyEventCardDropdown: React.FC<MyEventCardDropdownProps> = ({ event, curren
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
-  const handleOpen = (e: React.MouseEvent<HTMLElement>) => setAnchorEl(e.currentTarget);
+  const handleOpen = (e: React.MouseEvent<HTMLElement>) => {
+    e.stopPropagation();
+    setAnchorEl(e.currentTarget);
+  };
+
   const handleClose = () => setAnchorEl(null);
 
-  // permission check: organizer (explicit) OR role-based organizer allowed
   const isOrganizer = isIdentifierInOrganizerIds(event.organizerIds ?? [], currentUser);
   const hasOrganizerRole = userCanBeEventOrganizer(currentUser);
   const hasManagementRole = userHasManagementPermission(currentUser);
@@ -33,11 +37,12 @@ const MyEventCardDropdown: React.FC<MyEventCardDropdownProps> = ({ event, curren
   const canManage = Boolean(isOrganizer || hasOrganizerRole || hasManagementRole);
 
   const handleAction = useCallback(
-    (action: MyEventMenuAction) => {
-      // fechar menu primeiro
+    (action: MyEventMenuAction, e?: React.MouseEvent) => {
+      if (e) {
+        e.stopPropagation();
+      }
       handleClose();
 
-      // default behavior: apenas log por enquanto
       console.log(`[MyEventCardDropdown] action=${action}`, { eventId: event?.id ?? null, title: event?.name });
 
       if (onAction) {
@@ -48,7 +53,6 @@ const MyEventCardDropdown: React.FC<MyEventCardDropdownProps> = ({ event, curren
         }
       }
 
-      // switch stub example (troque para navegação / abrir modal / etc)
       switch (action) {
         case "view":
           console.log("-> open view page/modal (implement)");
@@ -83,7 +87,7 @@ const MyEventCardDropdown: React.FC<MyEventCardDropdownProps> = ({ event, curren
           onClick={handleOpen}
           size="small"
         >
-          <BaseIcon name="FaEllipsisVertical" size={18} color={open ? "#dddddd" : "#fff"} />
+          <BaseIcon name="FaEllipsisVertical" size={20} color={open ? "#dddddd" : "#fff"} />
         </IconButton>
       </Tooltip>
 

@@ -1,51 +1,110 @@
 .header {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    width: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.leftContent {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    flex: 1;
+.topContent {
+  width: 100%;
+}
+
+.headerWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.titleRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.titleLeft {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  width:max-content;
+  overflow: hidden;
 }
 
 .title {
-    margin: 0;
-    font-size: $font-size-xl;
-    font-weight: 600;
-    color: #0f172a;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .description {
-    margin: 0;
-    font-size: 1rem;
-    color: #64748b;
-    line-height: 1.5;
+  margin: 0;
+  font-size: 1rem;
+  color: #64748b;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.titleRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .rightContent {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: 1rem;
+  flex-shrink: 0;
+}
+
+.bottomContent {
+  width: 100%;
 }
 
 @include is-tablet-small-down {
+  .headerWrapper {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+  }
 
-    .header {
-        flex-direction: column;
-        text-align: center;
-        padding-block: 1rem;
-    }
+  .titleRow {
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+  }
 
-    .title {
-        font-size: $font-size-xl;
-    }
+  .titleLeft {
+    align-items: center;
+  }
 
-    .description {
-        font-size: 0.9rem;
-    }
+  .titleRight {
+    margin-left: 0;
+  }
+
+  .rightContent {
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  .title {
+    font-size: 1.125rem;
+  }
+
+  .description {
+    font-size: 0.95rem;
+  }
 }

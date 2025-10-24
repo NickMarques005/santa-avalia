@@ -17,7 +17,7 @@ const MyEventsControls = ({
   sorterControls,
   viewToggleControls,
 }: MyEventsControlsProps) => {
-  const { isOpen, toggle, close } = useCreateEventPanelBehavior();
+  const { isOpen, toggle: toggleCreateEvent, close } = useCreateEventPanelBehavior();
   const { isMobileLargeDown } = useResponsive();
   const isCalendarView = viewToggleControls.selected === "calendar";
   const canAddEvent = useRoleHasPermission("CREATE_EVENT");
@@ -40,7 +40,7 @@ const MyEventsControls = ({
                 {showDivider && <VerticalDivider />}
                 {canAddEvent && (
                   <CreateEventButton
-                    onClick={toggle}
+                    onClick={toggleCreateEvent}
                   />
                 )}
               </>
@@ -53,11 +53,7 @@ const MyEventsControls = ({
         isMobileLargeDown &&
         canAddEvent && (
           <CreateEventButton
-            onClick={() => console.log("Adicionar evento")}
-            style={{
-              padding: "1rem"
-            }}
-            iconSize={isMobileLargeDown ? 20 : 18}
+            onClick={toggleCreateEvent}
           />
         )
       }

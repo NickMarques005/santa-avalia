@@ -1,26 +1,96 @@
 .section {
-    display: flex;
-    flex-direction: column;
-    gap: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
 }
 
 .header {
-    width: 100%;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
-.header h3 {
-    margin: 0 0 .25rem 0;
-    font-size: 1.05rem;
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.titleWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.titleText {
+  display: inline-block;
 }
 
 .description {
-    margin: 0;
-    color: #6b7280;
-    font-size: .9rem;
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .content {
-    display: flex;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@include is-tablet-small-down {
+  .header {
     flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .headerRight {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .title {
+    font-size: 1.05rem;
+  }
+
+  .description {
+    font-size: 0.85rem;
+  }
+}
+
+@include is-mobile-down {
+  .section {
     gap: 1rem;
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+
+  .titleWrapper {
+    gap: 0.4rem;
+  }
+
+  .content {
+    gap: 0.85rem;
+  }
 }

@@ -1,0 +1,259 @@
+.wrapper {
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  padding: 0.75rem 0 0 0;
+}
+
+.card {
+  background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.card:hover {
+  border-color: rgba(195, 20, 40, 0.18);
+  box-shadow: 0 8px 24px rgba(195, 20, 40, 0.08);
+  transform: translateY(-3px);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.iconBox {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 12px;
+  background: #ca1717;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 28px rgba(163, 24, 36, 0.18);
+  flex-shrink: 0;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.headerLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.headerValue {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: transparent;
+  background: linear-gradient(90deg, #bc6876 0%, #c7253d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  line-height: 1.1;
+  letter-spacing: -0.2px;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &.published {
+    color: transparent;
+    background: linear-gradient(90deg, #e53a57 0%, #dc3f56 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+.badgeWrapper {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(229, 231, 235, 0.6);
+}
+
+.dateLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.dateValue {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.countdownHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-bottom: 0.625rem;
+  padding: 0.125rem 0;
+}
+
+.countdownLabel {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.countdownGrid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 76px;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(195, 20, 40, 0.12), rgba(163, 18, 34, 0.08));
+  position: relative;
+  overflow: visible;
+  will-change: transform;
+  box-shadow: 0 8px 28px rgba(195, 20, 40, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.countdownGrid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: #fffcfc;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.timeUnit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  min-width: 64px;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgb(238, 37, 54), rgb(204, 77, 87));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.timeUnit:hover,
+.timeUnit:focus {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.timeValue {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1;
+  letter-spacing: -0.6px;
+  text-shadow: 0 4px 18px rgba(163, 18, 34, 0.48);
+}
+
+.timeLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+@include is-tablet-large-down {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+
+  .iconBox {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+  }
+
+  .headerValue {
+    font-size: 1.05rem;
+  }
+
+  .countdownGrid {
+    padding: 0.5rem;
+  }
+
+  .timeUnit {
+    min-width: 60px;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .timeValue {
+    font-size: 1.5rem;
+  }
+}
+
+@include is-mobile-down {
+  .countdownGrid {
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.45rem;
+  }
+
+  .timeUnit {
+    min-width: 58px;
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+  }
+
+  .timeValue {
+    font-size: 1.6rem;
+  }
+
+  .headerValue {
+    font-size: 1.25rem;
+  }
+}

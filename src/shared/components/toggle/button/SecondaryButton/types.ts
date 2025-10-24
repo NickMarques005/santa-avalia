@@ -13,11 +13,10 @@ export interface SecondaryButtonProps {
   loaderComponent?: React.ReactNode;
   iconLeftName?: string;
   iconRightName?: string;
-  iconLeftColor?: string;
-  iconRightColor?: string;
   iconLeftSize?: number;
   iconRightSize?: number;
   className?: string;
+  style?: React.CSSProperties;
   variant?: DefaultComponentVariant;
   size?: DefaultComponentSizeDefinitions;
   radius?: DefaultRadius;

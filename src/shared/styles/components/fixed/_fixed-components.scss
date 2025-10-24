@@ -1,0 +1,131 @@
+@use "../../tokens/fixed.tokens";
+
+.component-fixed {
+    position: fixed;
+    z-index: $z-index-component-fixed;
+
+    &.compensate-scrollbar-right {
+        margin-right: var(--app-scrollbar-width, 0px);
+    }
+
+    &.compensate-scrollbar-left {
+        margin-left: var(--app-scrollbar-width, 0px);
+    }
+}
+
+.component-fixed-bottom-right {
+    @extend .component-fixed;
+    bottom: $fixed-spacing;
+    right: $fixed-spacing;
+    @extend .compensate-scrollbar-right;
+}
+
+.component-fixed-bottom-left {
+    @extend .component-fixed;
+    bottom: $fixed-spacing;
+    left: $fixed-spacing;
+    @extend .compensate-scrollbar-left;
+}
+
+.component-fixed-top-right {
+    @extend .component-fixed;
+    top: $fixed-spacing;
+    right: $fixed-spacing;
+    @extend .compensate-scrollbar-right;
+}
+
+.component-fixed-top-left {
+    @extend .component-fixed;
+    top: $fixed-spacing;
+    left: $fixed-spacing;
+    @extend .compensate-scrollbar-left;
+}
+
+.component-fixed-bottom-center {
+    @extend .component-fixed;
+    bottom: $fixed-spacing;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.component-fixed-top-center {
+    @extend .component-fixed;
+    top: $fixed-spacing;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.component-fixed-spacing-sm {
+
+    &.component-fixed-bottom-right,
+    &.component-fixed-bottom-left,
+    &.component-fixed-bottom-center {
+        bottom: calc($fixed-spacing / 2);
+    }
+
+    &.component-fixed-top-right,
+    &.component-fixed-top-left,
+    &.component-fixed-top-center {
+        top: calc($fixed-spacing / 2);
+    }
+
+    &.component-fixed-bottom-right,
+    &.component-fixed-top-right {
+        right: calc($fixed-spacing / 2);
+    }
+
+    &.component-fixed-bottom-left,
+    &.component-fixed-top-left {
+        left: calc($fixed-spacing / 2);
+    }
+}
+
+.component-fixed-spacing-lg {
+
+    &.component-fixed-bottom-right,
+    &.component-fixed-bottom-left,
+    &.component-fixed-bottom-center {
+        bottom: calc($fixed-spacing * 2);
+    }
+
+    &.component-fixed-top-right,
+    &.component-fixed-top-left,
+    &.component-fixed-top-center {
+        top: calc($fixed-spacing * 2);
+    }
+
+    &.component-fixed-bottom-right,
+    &.component-fixed-top-right {
+        right: calc($fixed-spacing * 2);
+    }
+
+    &.component-fixed-bottom-left,
+    &.component-fixed-top-left {
+        left: calc($fixed-spacing * 2);
+    }
+}
+
+@include is-tablet-small-down {
+
+    .component-fixed-bottom-right,
+    .component-fixed-bottom-left,
+    .component-fixed-bottom-center {
+        bottom: $fixed-spacing-mobile;
+    }
+
+    .component-fixed-top-right,
+    .component-fixed-top-left,
+    .component-fixed-top-center {
+        top: $fixed-spacing-mobile;
+    }
+
+    .component-fixed-bottom-right,
+    .component-fixed-top-right {
+        right: $fixed-spacing-mobile;
+    }
+
+    .component-fixed-bottom-left,
+    .component-fixed-top-left {
+        left: $fixed-spacing-mobile;
+    }
+}

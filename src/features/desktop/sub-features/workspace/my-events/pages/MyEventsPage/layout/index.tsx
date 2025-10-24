@@ -13,6 +13,7 @@ import styles from "./MyEventsLayout.module.scss";
 import { MyEventStatusFilterValue } from "@/shared/constants/controls/filter/eventTypeFilterMap";
 import { GlobalSorterValue } from "@/shared/constants/controls/sorter/sorterMap";
 import { useMyEventSelection } from "../hooks/useEventSelection";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 
 const DEFAULT_PAGE_LIMIT = 10;
 
@@ -20,6 +21,7 @@ const MyEventsLayout: React.FC = () => {
     const sorterControls = useSorter<GlobalSorterValue>({ allowUndefined: true, initialValue: "recent" });
     const filterControls = useFilter<MyEventStatusFilterValue>({ allowUndefined: true, initialValue: "all" });
     const viewToggleControls = useViewToggle();
+    const { isMobileLargeDown } = useResponsive();
 
     const {
         events,
@@ -45,7 +47,7 @@ const MyEventsLayout: React.FC = () => {
                     <MyEventsGrid
                         events={events}
                         initialLoading={showInitialLoading}
-                        itemMinWidth={280}
+                        itemMinWidth={240}
                         hasMore={!!hasNextPage}
                         isLoadingMore={!!isFetchingNextPage}
                         loadMore={fetchNextPage}
@@ -58,7 +60,7 @@ const MyEventsLayout: React.FC = () => {
                     <MyEventsList
                         events={events}
                         initialLoading={showInitialLoading}
-                        itemHeight={180}
+                        itemHeight={isMobileLargeDown ? 140 : 180}
                         hasMore={!!hasNextPage}
                         isLoadingMore={!!isFetchingNextPage}
                         onLoadMore={fetchNextPage}

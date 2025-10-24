@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useSelectDropdown } from "./hooks/useSelectDropdown";
 import { useClickOutsideComponent } from "@/shared/hooks/ui/useClickOutsideComponent";
 import { Z_INDEX } from "@/shared/styles/utils/z-index";
-import { useDropdownPosition } from "@/shared/hooks/ui/useDropdownPosition";
+import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
 
 const SelectDropdown = <T extends string = string>({
   options,

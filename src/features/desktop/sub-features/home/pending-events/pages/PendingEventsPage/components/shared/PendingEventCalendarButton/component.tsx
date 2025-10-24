@@ -13,7 +13,7 @@ const PendingEventCalendarButton = ({
       iconSize={iconSize}
       content={content}
       onClick={onClick}
-      variant="outline"
+      variant="action-outline"
       style={style}
     />
   );

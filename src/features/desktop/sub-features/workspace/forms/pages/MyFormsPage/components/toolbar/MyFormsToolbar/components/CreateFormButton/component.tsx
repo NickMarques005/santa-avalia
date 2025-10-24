@@ -7,7 +7,7 @@ const CreateFormButton = ({ onClick }: CreateFormButtonProps) => (
     content="Criar Formulário"
     nameIcon="FaPlus"
     onClick={onClick}
-    variant={"default"}
+    variant={"action"}
     className={styles.createFormButton}
   />
 );

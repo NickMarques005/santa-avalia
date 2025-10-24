@@ -1,7 +1,9 @@
 $z-index-base: 0;
+$z-index-above-component: 1;
 $z-index-slider: 2;
-$z-index-header: 10;
-$z-index-bottom-nav: 8;
+$z-index-component-fixed: 10;
+$z-index-header: 14;
+$z-index-bottom-nav: 12;
 $z-index-dropdown: 100;
 $z-index-sticky: 200;
 $z-index-sidebar: 252;

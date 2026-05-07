@@ -4,11 +4,15 @@ import AppLoaderBox from "@/shared/components/feedback/loader/AppLoaderBox";
 import styles from "./WaitPage.module.scss";
 import { useUserRouteVerification } from "@/app/contexts/global/user/UserRouteVerificationContext";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import useVideoPreload from "@/shared/hooks/ui/video/useVideoPreload";
+import videos from "@/shared/utils/ui/videos/videos";
 
 const WaitPage = () => {
   const { isMobileLargeDown } = useResponsive();
   const { variant, message, status } = useUserRouteVerification();
   const isAdmin = variant === "admin";
+
+  const videoReady = useVideoPreload(videos.loading.loading_animation);
 
   const prevVariantRef = useRef(variant);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -19,7 +23,6 @@ const WaitPage = () => {
     if (prev !== variant) {
       if (prev === "default" && variant === "admin") {
         setIsTransitioning(true);
-        // Duração total da transição: 1.2s
         const timer = setTimeout(() => setIsTransitioning(false), 1200);
         prevVariantRef.current = variant;
         return () => clearTimeout(timer);
@@ -32,7 +35,6 @@ const WaitPage = () => {
 
   return (
     <div className={styles.waitContainer}>
-      {/* Background default */}
       <motion.div
         className={styles.backgroundLayer}
         initial={{ opacity: isAdmin ? 0 : 1 }}
@@ -44,7 +46,6 @@ const WaitPage = () => {
         }}
       />
 
-      {/* Background admin */}
       <motion.div
         className={styles.backgroundLayer}
         initial={{ opacity: isAdmin ? 1 : 0 }}
@@ -56,7 +57,6 @@ const WaitPage = () => {
         }}
       />
 
-      {/* Flash de transição: breve pulso de luz ao trocar para admin */}
       <AnimatePresence>
         {isTransitioning && (
           <motion.div
@@ -69,7 +69,6 @@ const WaitPage = () => {
         )}
       </AnimatePresence>
 
-      {/* Loader com scale suave ao entrar em admin */}
       <motion.div
         className={styles.waitIconWrapper}
         animate={
@@ -86,7 +85,7 @@ const WaitPage = () => {
             : { duration: 0.4 }
         }
       >
-        <AppLoaderBox size={loaderSize} variant={variant} />
+        <AppLoaderBox size={loaderSize} variant={variant} videoReady={videoReady} />
       </motion.div>
 
       <AnimatePresence mode="wait">

@@ -6,6 +6,7 @@ import videos from "@/shared/utils/ui/videos/videos";
 const AppLoaderBox: React.FC<AppLoaderBoxProps> = ({
   size = 160,
   variant = "default",
+  videoReady = false,
 }) => {
   const loadingAnimation = videos.loading.loading_animation;
   const isAdmin = variant === "admin";
@@ -22,23 +23,32 @@ const AppLoaderBox: React.FC<AppLoaderBoxProps> = ({
         <div className={`${styles.glowBorder} ${isAdmin ? styles.adminGlow : ""}`} />
         <div className={`${styles.circle} ${isAdmin ? styles.adminCircle : ""}`}>
           <div className={styles.innerContent}>
-            <div className={`${styles.videoSlot} ${isAdmin ? styles.hidden : styles.visible}`}>
-              <video
-                className={styles.loadingAnimation}
-                autoPlay
-                muted
-                loop
-                playsInline
-              >
-                <source src={loadingAnimation} type="video/webm" />
-              </video>
+
+            <div className={`${styles.shieldSlot} ${!isAdmin ? styles.visible : styles.hidden}`}>
+              <div className={styles.shieldWrapper}>
+                <div className={styles.defaultBadge}>
+                  <div className={`${styles.videoSlot} ${videoReady ? styles.videoVisible : styles.videoHidden}`}>
+                    <video
+                      className={styles.loadingAnimation}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                    >
+                      <source src={loadingAnimation} type="video/webm" />
+                    </video>
+                  </div>
+                </div>
+                <div className={styles.defaultRing} />
+                <div className={styles.defaultRing2} />
+              </div>
             </div>
 
             <div className={`${styles.shieldSlot} ${isAdmin ? styles.visible : styles.hidden}`}>
               <div className={styles.shieldWrapper}>
                 <div className={styles.shieldBadge}>
                   <img
-                    src="/public/vectors/admin-shield.svg"
+                    src="/vectors/admin-shield.svg"
                     alt="Shield"
                     className={styles.shieldSvg}
                     draggable={false}
@@ -48,6 +58,7 @@ const AppLoaderBox: React.FC<AppLoaderBoxProps> = ({
                 <div className={styles.shieldRing2} />
               </div>
             </div>
+
           </div>
         </div>
       </div>

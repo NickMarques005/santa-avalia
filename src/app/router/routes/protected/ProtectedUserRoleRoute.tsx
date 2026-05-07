@@ -5,6 +5,7 @@ import ErrorPaths from "@/shared/constants/paths/errorPaths";
 import { UserRole, UserRoleVariant } from "@/shared/types/auth/userRole.types";
 import WaitPage from "@/features/wait/pages/WaitPage";
 import { useUserRouteVerification } from "@/app/contexts/global/user/UserRouteVerificationContext";
+import { resolveUserAccess } from "@/shared/utils/permissions/userAccessPermissions";
 
 interface ProtectedUserRoleRouteProps {
   children: React.ReactNode;
@@ -43,9 +44,28 @@ export const ProtectedUserRoleRoute = ({
     return <WaitPage />;
   }
 
-  if (user && requiredRoles && !requiredRoles.includes(user.role)) {
+  // Sem usuário autenticado — o AuthGuard já cuida disso antes,
+  // mas garantimos o fallback aqui.
+  if (!user) {
     return <Navigate to={ErrorPaths.ERROR_NOT_AUTHORIZED} replace />;
   }
 
-  return <>{children}</>;
+  // 1. Verificação de status de acesso
+  //    Isso ocorre antes da verificação de cargo — não adianta checar role
+  //    se o usuário nem tem acesso ao app ainda.
+  const accessResult = resolveUserAccess(user);
+  if (!accessResult.allowed) {
+    if (accessResult.external) {
+      window.location.href = accessResult.redirectTo;
+      return null;
+    }
+    return <Navigate to={accessResult.redirectTo} replace />;
+  }
+
+  // 2. Verificação de cargo para a rota específica.
+  if (requiredRoles && !requiredRoles.includes(user.role)) {
+    return <Navigate to={ErrorPaths.ERROR_NOT_AUTHORIZED} replace />;
+  }
+
+  return children;
 };

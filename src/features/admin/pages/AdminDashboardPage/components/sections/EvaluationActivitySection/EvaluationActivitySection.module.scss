@@ -1,0 +1,100 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    container-type: inline-size;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    height: 100%;
+}
+
+.summaryRow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.625rem;
+
+    @container (max-width: 320px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.summaryCard {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.625rem;
+    background: #f0f6ff;
+    border: 1px solid #bfdbfe;
+    overflow: hidden;
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem;
+    border-radius: 0.5rem;
+    background: #2563eb;
+    color: #fff;
+    flex-shrink: 0;
+    margin-top: 2px;
+
+    &.iconGreen {
+        background: #19ce5c;
+    }
+
+    &.iconAmber {
+        background: #f68708;
+    }
+}
+
+.summaryItem {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.summaryLabel {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #3b5ea6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.valueContainer {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+
+.summaryValue {
+    font-size: clamp(1.2rem, 5cqw, 1.55rem);
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.summaryMeta {
+    font-size: 0.72rem;
+    color: #64748b;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chartWrap {
+    width: 100%;
+    flex: 1;
+    min-height: 140px;
+}

@@ -1,0 +1,390 @@
+// Configurações de página
+@page {
+    size: A4;
+    margin: 16mm;
+}
+
+// Configurações de impressão
+@media print {
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        color: #111;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+            "Helvetica Neue", Arial, sans-serif;
+        font-size: 11pt;
+        line-height: 1.5;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    // Remove backgrounds e sombras por padrão
+    * {
+        background: transparent !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    // Utilitários de visibilidade
+
+    .no-print {
+        display: none !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+
+    // Quebras de linha
+
+    .page-break-before {
+        page-break-before: always;
+        break-before: always;
+    }
+
+    .page-break-after {
+        page-break-after: always;
+        break-after: always;
+    }
+
+    .avoid-break {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .print-page-break {
+        page-break-after: always;
+        break-after: always;
+        height: 0;
+        margin: 0;
+        padding: 0;
+        border: none;
+    }
+
+    // Tipografia
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        page-break-after: avoid;
+        break-after: avoid;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    h1 {
+        font-size: 18pt;
+        font-weight: 700;
+        margin: 0 0 8pt 0;
+        line-height: 1.3;
+    }
+
+    h2 {
+        font-size: 15pt;
+        font-weight: 600;
+        margin: 12pt 0 6pt 0;
+        line-height: 1.3;
+    }
+
+    h3 {
+        font-size: 13pt;
+        font-weight: 600;
+        margin: 8pt 0 4pt 0;
+        line-height: 1.3;
+    }
+
+    h4 {
+        font-size: 12pt;
+        font-weight: 600;
+        margin: 6pt 0 3pt 0;
+        line-height: 1.3;
+    }
+
+    p {
+        margin: 0 0 6pt 0;
+        orphans: 3;
+        widows: 3;
+    }
+
+    // Links
+
+    a {
+        text-decoration: underline;
+        color: #111;
+
+        &[href^="http"]::after {
+            content: " (" attr(href) ")";
+            font-size: 9pt;
+            color: #666;
+        }
+    }
+
+    // Imagens
+
+    img {
+        max-width: 100% !important;
+        height: auto !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    // Tabelas
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        page-break-inside: auto;
+
+        thead {
+            display: table-header-group;
+        }
+
+        tbody {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        th,
+        td {
+            padding: 4pt 6pt;
+            border: 1pt solid #ddd;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            font-weight: 600;
+            background: #f5f5f5 !important;
+        }
+    }
+
+    // Componentes Core
+
+    .print-container {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .print-header {
+        margin-bottom: 12pt;
+        page-break-after: avoid;
+        break-after: avoid;
+
+        &-banner {
+            margin-bottom: 8pt;
+            max-height: 60mm;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &-image {
+                width: 100%;
+                height: auto;
+                display: block;
+                object-fit: cover;
+            }
+        }
+
+        &-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 10pt;
+        }
+
+        &-image {
+            flex-shrink: 0;
+            width: 40mm;
+            height: 40mm;
+
+            &-img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border: 1pt solid #ddd;
+            }
+        }
+
+        &-text {
+            flex: 1;
+        }
+
+        &-title {
+            font-size: 18pt;
+            font-weight: 700;
+            margin: 0 0 4pt 0;
+            color: #111;
+        }
+
+        &-subtitle {
+            font-size: 11pt;
+            color: #555;
+            margin: 0;
+            line-height: 1.4;
+        }
+    }
+
+    .print-footer {
+        margin-top: 16pt;
+        padding-top: 8pt;
+        border-top: 1pt solid #ddd;
+        font-size: 9pt;
+        color: #666;
+        page-break-inside: avoid;
+        break-inside: avoid;
+
+        &-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6pt;
+        }
+
+        &-text {
+            margin: 0;
+        }
+
+        &-metadata {
+            display: flex;
+            gap: 12pt;
+            font-size: 8pt;
+        }
+
+        &-date,
+        &-id {
+            white-space: nowrap;
+        }
+    }
+
+    .print-section {
+        margin-bottom: 12pt;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        &-header {
+            margin-bottom: 8pt;
+            page-break-after: avoid;
+            break-after: avoid;
+        }
+
+        &-title {
+            font-size: 15pt;
+            font-weight: 600;
+            margin: 0 0 4pt 0;
+            color: #111;
+        }
+
+        &-description {
+            font-size: 10pt;
+            color: #555;
+            margin: 0;
+            line-height: 1.4;
+        }
+    }
+
+    // Espaçamento e Margens
+
+    .mt-1 {
+        margin-top: 4pt;
+    }
+
+    .mt-2 {
+        margin-top: 8pt;
+    }
+
+    .mt-3 {
+        margin-top: 12pt;
+    }
+
+    .mt-4 {
+        margin-top: 16pt;
+    }
+
+    .mb-1 {
+        margin-bottom: 4pt;
+    }
+
+    .mb-2 {
+        margin-bottom: 8pt;
+    }
+
+    .mb-3 {
+        margin-bottom: 12pt;
+    }
+
+    .mb-4 {
+        margin-bottom: 16pt;
+    }
+
+    .p-1 {
+        padding: 4pt;
+    }
+
+    .p-2 {
+        padding: 8pt;
+    }
+
+    .p-3 {
+        padding: 12pt;
+    }
+
+    // Bordas e Linhas
+
+    .border {
+        border: 1pt solid #ddd;
+    }
+
+    .border-top {
+        border-top: 1pt solid #ddd;
+    }
+
+    .border-bottom {
+        border-bottom: 1pt solid #ddd;
+    }
+
+    .border-dashed {
+        border-style: dashed;
+    }
+
+    // Texto
+
+    .text-center {
+        text-align: center;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    .text-muted {
+        color: #666;
+    }
+
+    .text-small {
+        font-size: 9pt;
+    }
+
+    .font-bold {
+        font-weight: 600;
+    }
+}

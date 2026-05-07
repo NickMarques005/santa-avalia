@@ -1,0 +1,20 @@
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sliderWrap {
+  flex: 1;
+  overflow: hidden;
+}
+
+.skeletonRow {
+  display: flex;
+  gap: 14px;
+}
+
+.skeletonItem {
+  flex-shrink: 0;
+}

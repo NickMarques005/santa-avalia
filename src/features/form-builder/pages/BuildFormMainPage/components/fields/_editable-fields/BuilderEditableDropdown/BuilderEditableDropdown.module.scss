@@ -1,0 +1,50 @@
+
+.dropdownPreview {
+  width: 100%;
+}
+
+.selectPreview {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #fff;
+  font-family: inherit;
+  cursor: not-allowed;
+
+  &:disabled {
+    background-color: #f5f5f5;
+  }
+}
+
+.dropdownBuilder {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.placeholderSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.optionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.optionsLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.optionsContainerWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

@@ -1,0 +1,15 @@
+.questionFieldWrapperContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.questionField {
+  transition: all 0.2s ease;
+}
+
+@include is-tablet-small-down {
+  .wrapperContainer {
+    gap: 14px;
+  }
+}

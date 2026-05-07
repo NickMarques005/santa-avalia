@@ -1,2 +1,2 @@
-export { default } from "./component";
-export type { SettingsSectionHeaderProps } from "./types";
+export { default } from "./SettingsMainHeader";
+export type { SettingsMainHeaderProps } from "./types";

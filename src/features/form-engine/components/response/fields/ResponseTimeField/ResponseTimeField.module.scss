@@ -1,0 +1,14 @@
+.fieldWrapper {
+  width: 100%;
+  max-width: 300px;
+}
+
+.muiTimePicker {
+  width: 100%;
+}
+
+@include is-mobile-large-down {
+  .fieldWrapper {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,289 @@
+// _theme-preview-card.scss
+
+// ============================================================================
+// TOOLBOX PREVIEW - BACKGROUND
+// ============================================================================
+
+// Preview Background - Tema Blue
+.theme-blue .theme-preview-bg {
+  --tb-bg: #ffffff !important;
+}
+
+// Preview Background - Tema Purple
+.theme-purple .theme-preview-bg {
+  --tb-bg: #fff8ff !important;
+}
+
+// Preview Background - Tema Wine
+.theme-wine .theme-preview-bg {
+  --tb-bg: #fff4fb !important;
+}
+
+// Preview Background - Tema Red
+.theme-red .theme-preview-bg {
+  --tb-bg: #fff6f6 !important;
+}
+
+// Preview Background - Tema Orange
+.theme-orange .theme-preview-bg {
+  --tb-bg: #fff8f2 !important;
+}
+
+// Preview Background - Tema White
+.theme-white .theme-preview-bg {
+  --tb-bg: #ffffff !important;
+}
+
+// Preview Background - Tema Green
+.theme-green .theme-preview-bg {
+  --tb-bg: #f0fdf4 !important;
+}
+
+// Preview Background - Tema Teal
+.theme-teal .theme-preview-bg {
+  --tb-bg: #f0fdfa !important;
+}
+
+// Preview Background - Tema Indigo
+.theme-indigo .theme-preview-bg {
+  --tb-bg: #f8f8ff !important;
+}
+
+// Preview Background - Tema Yellow
+.theme-yellow .theme-preview-bg {
+  --tb-bg: #fffbf0 !important;
+}
+
+// ============================================================================
+// TOOLBOX PREVIEW - BORDER
+// ============================================================================
+
+// Preview Border - Tema Blue
+.theme-blue .theme-preview-border {
+  --tb-border: #3b82f6 !important;
+}
+
+// Preview Border - Tema Purple
+.theme-purple .theme-preview-border {
+  --tb-border: #8b5cf6 !important;
+}
+
+// Preview Border - Tema Wine
+.theme-wine .theme-preview-border {
+  --tb-border: #d857a0 !important;
+}
+
+// Preview Border - Tema Red
+.theme-red .theme-preview-border {
+  --tb-border: #dc2626 !important;
+}
+
+// Preview Border - Tema Orange
+.theme-orange .theme-preview-border {
+  --tb-border: #f19035 !important;
+}
+
+// Preview Border - Tema White
+.theme-white .theme-preview-border {
+  --tb-border: #454545 !important;
+}
+
+// Preview Border - Tema Green
+.theme-green .theme-preview-border {
+  --tb-border: #10b981 !important;
+}
+
+// Preview Border - Tema Teal
+.theme-teal .theme-preview-border {
+  --tb-border: #14b8a6 !important;
+}
+
+// Preview Border - Tema Indigo
+.theme-indigo .theme-preview-border {
+  --tb-border: #6366f1 !important;
+}
+
+// Preview Border - Tema Yellow
+.theme-yellow .theme-preview-border {
+  --tb-border: #f59e0b !important;
+}
+
+// ============================================================================
+// TOOLBOX PREVIEW - ICON BACKGROUND
+// ============================================================================
+
+// Preview Icon Background - Tema Blue
+.theme-blue .theme-preview-icon-bg {
+  --tb-icon-bg: #eff6ff !important;
+}
+
+// Preview Icon Background - Tema Purple
+.theme-purple .theme-preview-icon-bg {
+  --tb-icon-bg: #f1dcfc !important;
+}
+
+// Preview Icon Background - Tema Wine
+.theme-wine .theme-preview-icon-bg {
+  --tb-icon-bg: #fcdcf6 !important;
+}
+
+// Preview Icon Background - Tema Red
+.theme-red .theme-preview-icon-bg {
+  --tb-icon-bg: #fcdcdc !important;
+}
+
+// Preview Icon Background - Tema Orange
+.theme-orange .theme-preview-icon-bg {
+  --tb-icon-bg: #fce8dc !important;
+}
+
+// Preview Icon Background - Tema White
+.theme-white .theme-preview-icon-bg {
+  --tb-icon-bg: #f3f3f3 !important;
+}
+
+// Preview Icon Background - Tema Green
+.theme-green .theme-preview-icon-bg {
+  --tb-icon-bg: #dcfce7 !important;
+}
+
+// Preview Icon Background - Tema Teal
+.theme-teal .theme-preview-icon-bg {
+  --tb-icon-bg: #ccfbf1 !important;
+}
+
+// Preview Icon Background - Tema Indigo
+.theme-indigo .theme-preview-icon-bg {
+  --tb-icon-bg: #e0e7ff !important;
+}
+
+// Preview Icon Background - Tema Yellow
+.theme-yellow .theme-preview-icon-bg {
+  --tb-icon-bg: #fef3c7 !important;
+}
+
+// ============================================================================
+// TOOLBOX PREVIEW - ICON COLOR
+// ============================================================================
+
+// Preview Icon Color - Tema Blue
+.theme-blue .theme-preview-icon-color {
+  --tb-icon-color: #3b82f6 !important;
+}
+
+// Preview Icon Color - Tema Purple
+.theme-purple .theme-preview-icon-color {
+  --tb-icon-color: #8b5cf6 !important;
+}
+
+// Preview Icon Color - Tema Wine
+.theme-wine .theme-preview-icon-color {
+  --tb-icon-color: #d857a0 !important;
+}
+
+// Preview Icon Color - Tema Red
+.theme-red .theme-preview-icon-color {
+  --tb-icon-color: #dc2626 !important;
+}
+
+// Preview Icon Color - Tema Orange
+.theme-orange .theme-preview-icon-color {
+  --tb-icon-color: #f19035 !important;
+}
+
+// Preview Icon Color - Tema White
+.theme-white .theme-preview-icon-color {
+  --tb-icon-color: #111827 !important;
+}
+
+// Preview Icon Color - Tema Green
+.theme-green .theme-preview-icon-color {
+  --tb-icon-color: #10b981 !important;
+}
+
+// Preview Icon Color - Tema Teal
+.theme-teal .theme-preview-icon-color {
+  --tb-icon-color: #14b8a6 !important;
+}
+
+// Preview Icon Color - Tema Indigo
+.theme-indigo .theme-preview-icon-color {
+  --tb-icon-color: #6366f1 !important;
+}
+
+// Preview Icon Color - Tema Yellow
+.theme-yellow .theme-preview-icon-color {
+  --tb-icon-color: #f59e0b !important;
+}
+
+// ============================================================================
+// TOOLBOX PREVIEW - TEXT COLOR
+// ============================================================================
+
+// Preview Text - Tema Blue
+.theme-blue .theme-preview-text {
+  --tb-text: #1f2937 !important;
+}
+
+// Preview Text - Tema Purple
+.theme-purple .theme-preview-text {
+  --tb-text: #251435 !important;
+}
+
+// Preview Text - Tema Wine
+.theme-wine .theme-preview-text {
+  --tb-text: #2a122a !important;
+}
+
+// Preview Text - Tema Red
+.theme-red .theme-preview-text {
+  --tb-text: #1f1720 !important;
+}
+
+// Preview Text - Tema Orange
+.theme-orange .theme-preview-text {
+  --tb-text: #2b1f12 !important;
+}
+
+// Preview Text - Tema White
+.theme-white .theme-preview-text {
+  --tb-text: #111827 !important;
+}
+
+// Preview Text - Tema Green
+.theme-green .theme-preview-text {
+  --tb-text: #14532d !important;
+}
+
+// Preview Text - Tema Teal
+.theme-teal .theme-preview-text {
+  --tb-text: #134e4a !important;
+}
+
+// Preview Text - Tema Indigo
+.theme-indigo .theme-preview-text {
+  --tb-text: #312e81 !important;
+}
+
+// Preview Text - Tema Yellow
+.theme-yellow .theme-preview-text {
+  --tb-text: #78350f !important;
+}
+
+// ============================================================================
+// TOOLBOX PREVIEW - DRAG ICON COLOR
+// ============================================================================
+
+// Preview Drag Icon - Todos os temas
+.theme-blue .theme-preview-drag-icon,
+.theme-purple .theme-preview-drag-icon,
+.theme-wine .theme-preview-drag-icon,
+.theme-red .theme-preview-drag-icon,
+.theme-orange .theme-preview-drag-icon,
+.theme-white .theme-preview-drag-icon,
+.theme-green .theme-preview-drag-icon,
+.theme-teal .theme-preview-drag-icon,
+.theme-indigo .theme-preview-drag-icon,
+.theme-yellow .theme-preview-drag-icon {
+  --tb-drag-icon: #9aa0a6 !important;
+}

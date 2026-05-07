@@ -1,4 +1,4 @@
-import { Variant } from "@/shared/components/toggle/link/BaseLink/types";
+import { Variant } from "@/shared/components/controls/toggle/link/BaseLink/types";
 
 /**
  * Estrutura base de link de navegação

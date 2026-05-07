@@ -1,0 +1,460 @@
+///  Configurações de estilos de impressão
+@forward "../../tokens/print.tokens";
+@forward "./print.scss";
+
+
+@media print {
+  // Formulário - Estrutura base
+
+  #printable-form-root {
+    width: 100%;
+  }
+
+  .printable-form {
+    &-header {
+      margin-bottom: 16pt;
+    }
+
+    &-footer {
+      margin-top: 20pt;
+    }
+  }
+
+  // Seção do Formulário
+
+  .printable-form-section {
+    margin-bottom: 16pt;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .print-section-title {
+      font-size: 14pt;
+      color: #222;
+      border-bottom: 1pt solid #ddd;
+      padding-bottom: 4pt;
+    }
+  }
+
+  // Questão - Estrutura base
+
+  .printable-question {
+    margin-bottom: 12pt;
+    padding: 8pt 0;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &.is-required {
+      background: #fafafa !important;
+      padding: 8pt;
+      border-left: 2pt solid #333;
+    }
+
+    &-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 6pt;
+      margin-bottom: 6pt;
+    }
+
+    &-number {
+      font-weight: 600;
+      font-size: 11pt;
+      color: #333;
+      flex-shrink: 0;
+      min-width: 18pt;
+    }
+
+    &-title-wrapper {
+      flex: 1;
+    }
+
+    &-title {
+      font-size: 11pt;
+      font-weight: 500;
+      margin: 0;
+      color: #111;
+      line-height: 1.4;
+    }
+
+    &-required {
+      color: #d32f2f;
+      font-weight: 700;
+    }
+
+    &-description {
+      font-size: 9pt;
+      color: #666;
+      margin: 4pt 0 6pt 24pt;
+      line-height: 1.4;
+    }
+
+    &-inline-image {
+      margin: 6pt 0 6pt 24pt;
+      max-width: 100%;
+
+      &-img {
+        max-width: 80mm;
+        max-height: 60mm;
+        display: block;
+        border: 1pt solid #ddd;
+      }
+
+      &-caption {
+        font-size: 8pt;
+        color: #666;
+        margin: 2pt 0 0 0;
+        font-style: italic;
+      }
+    }
+
+    &-body {
+      margin-left: 24pt;
+    }
+
+    &-unsupported {
+      font-size: 9pt;
+      color: #999;
+      font-style: italic;
+    }
+
+    &-no-options,
+    &-no-scale,
+    &-no-grid {
+      font-size: 9pt;
+      color: #999;
+      font-style: italic;
+    }
+  }
+
+  // Questões de Espaço Resposta
+
+  .printable-answer-space {
+    border: 1pt solid #ccc;
+    border-radius: 4pt;
+    padding: 6pt;
+    margin-top: 6pt;
+    background: #fafafa !important;
+  }
+
+  // Questões de Escolha
+
+  .printable-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6pt;
+    margin-top: 6pt;
+
+    &-dropdown {
+      margin-top: 6pt;
+
+      .printable-options-list {
+        margin: 0;
+        padding-left: 20pt;
+
+        li {
+          margin-bottom: 4pt;
+          line-height: 1.4;
+        }
+      }
+    }
+  }
+
+  .printable-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 6pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+
+    &-marker {
+      flex-shrink: 0;
+      width: 12pt;
+      height: 12pt;
+      border: 1pt solid #333;
+      margin-top: 1pt;
+
+      &-radio {
+        border-radius: 50%;
+      }
+
+      &-checkbox {
+        border-radius: 2pt;
+      }
+    }
+
+    &-label {
+      flex: 1;
+      font-size: 10pt;
+      line-height: 1.4;
+    }
+
+    &-image {
+      margin-top: 4pt;
+      margin-left: 18pt;
+
+      &-img {
+        max-width: 40mm;
+        max-height: 30mm;
+        display: block;
+        border: 1pt solid #ddd;
+      }
+    }
+  }
+
+  // Questões de Escala
+
+  .printable-scale {
+    &-linear {
+      margin-top: 6pt;
+    }
+
+    &-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6pt;
+      font-size: 9pt;
+      color: #666;
+    }
+
+    &-label-min,
+    &-label-max {
+      font-weight: 500;
+    }
+
+    &-numbers {
+      display: flex;
+      gap: 8pt;
+      justify-content: space-between;
+      max-width: 150mm;
+    }
+
+    &-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2pt;
+    }
+
+    &-marker {
+      width: 12pt;
+      height: 12pt;
+      border: 1pt solid #333;
+      border-radius: 50%;
+      display: block;
+    }
+
+    &-value {
+      font-size: 9pt;
+      font-weight: 500;
+    }
+
+    &-rating {
+      margin-top: 6pt;
+    }
+
+    &-stars {
+      display: flex;
+      gap: 4pt;
+    }
+
+    &-star {
+      font-size: 16pt;
+      color: #333;
+      line-height: 1;
+    }
+  }
+
+  // Questões de Grid
+
+  .printable-grid {
+    margin-top: 6pt;
+    overflow-x: auto;
+
+    &-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+
+      th,
+      td {
+        border: 1pt solid #ccc;
+        padding: 4pt 6pt;
+        text-align: center;
+        vertical-align: middle;
+      }
+
+      thead {
+        background: #f5f5f5 !important;
+
+        th {
+          font-weight: 600;
+          text-align: center;
+        }
+      }
+    }
+
+    &-header {
+      &-empty {
+        background: transparent !important;
+        border: none;
+      }
+
+      &-col {
+        font-size: 9pt;
+        min-width: 25mm;
+      }
+    }
+
+    &-row {
+      &-label {
+        text-align: left;
+        font-weight: 500;
+        background: #fafafa !important;
+      }
+    }
+
+    &-cell {
+      width: 25mm;
+    }
+
+    &-marker {
+      width: 10pt;
+      height: 10pt;
+      border: 1pt solid #333;
+      display: inline-block;
+
+      &-radio {
+        border-radius: 50%;
+      }
+
+      &-checkbox {
+        border-radius: 2pt;
+      }
+    }
+  }
+
+  // Questões de Data/Hora
+
+  .printable-datetime {
+    margin-top: 6pt;
+
+    &-date,
+    &-time {
+      display: flex;
+      align-items: center;
+      gap: 4pt;
+    }
+
+    &-field {
+      display: flex;
+      flex-direction: column;
+      gap: 2pt;
+    }
+
+    &-label {
+      font-size: 8pt;
+      color: #666;
+      font-weight: 500;
+    }
+
+    &-input {
+      width: 15mm;
+      height: 8mm;
+      border: 1pt solid #ccc;
+      border-radius: 2pt;
+      background: #fafafa !important;
+
+      &-year {
+        width: 20mm;
+      }
+    }
+
+    &-separator {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #333;
+      padding: 0 2pt;
+    }
+  }
+
+  // Título descrição
+
+  .printable-title-description {
+    margin-bottom: 12pt;
+    padding: 8pt 0;
+    border-bottom: 1pt dashed #ddd;
+
+    &-title {
+      font-size: 13pt;
+      font-weight: 600;
+      margin: 0 0 4pt 0;
+      color: #111;
+    }
+
+    &-text {
+      font-size: 10pt;
+      color: #555;
+      margin: 0;
+      line-height: 1.4;
+    }
+  }
+
+  // Imagem
+
+  .printable-image {
+    margin-bottom: 12pt;
+    padding: 8pt 0;
+
+    &-title {
+      font-size: 11pt;
+      font-weight: 600;
+      margin: 0 0 4pt 0;
+    }
+
+    &-description {
+      font-size: 9pt;
+      color: #666;
+      margin: 0 0 6pt 0;
+    }
+
+    &-wrapper {
+      max-width: 100%;
+      text-align: center;
+    }
+
+    &-img {
+      max-width: 120mm;
+      max-height: 100mm;
+      display: inline-block;
+      border: 1pt solid #ddd;
+    }
+
+    &-caption {
+      font-size: 9pt;
+      color: #666;
+      margin: 4pt 0 0 0;
+      text-align: center;
+      font-style: italic;
+    }
+  }
+
+
+  // Evita quebras ruins
+  .printable-question-header,
+  .printable-option,
+  .printable-scale-item,
+  .printable-datetime-field {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  // Força quebra antes de seção se configurado
+  .printable-form-section.page-break-before {
+    margin-top: 0;
+    padding-top: 0;
+  }
+}

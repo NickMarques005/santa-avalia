@@ -1,0 +1,73 @@
+// ContentContainer.module.scss
+//
+// Layout de conteúdo centralizado com max-width configurável.
+//
+// Estrutura:
+//   .wrapper    → ocupa 100% da largura, centraliza o .content
+//   .content    → define max-width e comportamento de card (opcional)
+//   .container  → padding responsivo interno
+
+.wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+// ─── Variantes de max-width ──────────────────────────────────────────────────
+// Mapeadas para as variáveis SCSS existentes no projeto.
+// Adicione novas variantes conforme necessário.
+
+.content {
+  display: flex;
+  width: 100%;
+  flex: 1;
+  min-height: 600px;
+
+  &.maxWidth-xs {
+    max-width: $xs-screen-width;
+  }
+
+  &.maxWidth-sm {
+    max-width: $min-screen-width;
+  }
+
+  &.maxWidth-md {
+    max-width: $med-screen-width;
+  }
+
+  &.maxWidth-lg {
+    max-width: $max-screen-width;
+  }
+
+  &.card {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+}
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--container-gap, 0.5rem);
+  padding: var(--container-padding, 3rem 1rem);
+  box-sizing: border-box;
+
+  &.noPadding {
+    padding: 0;
+  }
+}
+
+@include is-tablet-down {
+  .container:not(.noPadding) {
+    padding: var(--container-padding, 2rem 1rem);
+  }
+}
+
+@include is-mobile-large-down {
+  .container:not(.noPadding) {
+    padding: var(--container-padding, 1rem 0);
+  }
+}

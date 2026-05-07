@@ -1,0 +1,33 @@
+@use '../../skeleton.tokens' as sk;
+@use 'sass:color';
+
+.container {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+  flex: 1;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.25rem;
+  height: 38px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.indicator {
+  position: absolute;
+  bottom: -2px;
+  left: 8px;
+  right: 8px;
+  height: 3px;
+  border-radius: 2px;
+  @extend %sk-base;
+  // Tom levemente mais escuro para destacar sobre o border-bottom
+  background: linear-gradient(160deg, sk.$dark 0%, color.adjust(sk.$dark, $lightness: -6%) 100%);
+  animation: none;
+}

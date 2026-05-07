@@ -1,0 +1,25 @@
+.cardLink {
+  position: relative;
+  display: block;
+}
+
+.stretchLink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+.cardBody {
+  position: relative;
+}
+
+.interactive {
+  position: relative;
+  z-index: 2;
+}

@@ -1,0 +1,208 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding-block: 1.5rem;
+  margin-bottom: 2rem;
+
+  @include is-tablet-down {
+    padding-block: 0;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ff6b79;
+  background: rgba(255, 87, 104, 0.1);
+  border: 1px solid rgba(255, 109, 124, 0.25);
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+}
+
+.sectionTitle {
+  font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+  font-weight: 500;
+  color: #f0e8ff;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  // align-items: start garante que cada coluna cresce independentemente
+  // sem tentar igualar alturas — o accordion expande sem arrastar o painel
+  align-items: start;
+
+  @include is-tablet-down {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.accordionList {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.accordionItem {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.3s ease;
+  padding-inline: 1.5rem;
+  background: transparent;
+
+  &:first-child {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  &.accordionItemOpen {
+    background: linear-gradient(
+      135deg,
+      rgba(210, 11, 87, 0.28) 0%,
+      rgba(255, 47, 68, 0.04) 80%,
+      transparent 90%
+    );
+  }
+}
+
+.accordionTrigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+
+  &:hover .accordionTitle {
+    color: #ffd0d5;
+  }
+}
+
+.accordionTitle {
+  flex: 1;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #cfb8c5;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+
+  .accordionItemOpen & {
+    color: #f0e8ff;
+  }
+}
+
+.accordionIcon {
+  flex-shrink: 0;
+  color: #ff6b79;
+  display: flex;
+  align-items: center;
+}
+
+.accordionBody {
+  overflow: hidden;
+  will-change: height, opacity;
+}
+
+.accordionBodyInner {
+  padding-inline: 0.5rem;
+  padding-bottom: 1.25rem;
+}
+
+.accordionText {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #b8a0b2;
+  margin: 0;
+}
+
+.accordionInlineImage {
+  display: none;
+  width: 100%;
+  border-radius: 0.75rem;
+  margin-top: 1rem;
+  border: 1px solid rgba(255, 47, 68, 0.2);
+
+  @include is-tablet-down {
+    display: block;
+  }
+}
+
+.mediaPanel {
+  position: sticky;
+  top: 6rem;
+  border-radius: 0 1.2rem 1.2rem 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, transparent 0%, rgba(20, 0, 5, 0.2) 100%);
+  aspect-ratio: 16 / 13;
+
+  @include is-tablet-down {
+    display: none;
+  }
+}
+
+.mediaPanelInner {
+  position: absolute;
+  inset: 0;
+}
+
+.mediaImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.2rem;
+}
+
+.mediaPanelIcon {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ff4d62;
+  background: rgba(20, 0, 5, 0.55);
+  border: 1px solid rgba(255, 47, 68, 0.3);
+  box-shadow:
+    0 0 14px rgba(255, 47, 68, 0.15),
+    inset 0 1px 0 rgba(255, 100, 120, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  @include is-tablet-down {
+    width: 48px;
+    height: 48px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}

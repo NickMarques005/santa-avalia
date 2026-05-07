@@ -1,0 +1,42 @@
+.errorBalloon {
+  min-width: 20px;
+  font-size: 0.75rem;
+  background-color: #ff4d4f;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+
+  &.light {
+    background-color: rgb(247, 177, 177);
+  }
+}
+
+.balloonText {
+  display: block;
+}
+
+.balloonArrow {
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  transform: translateY(-50%);
+
+  &.right {
+    left: -11.8px;
+    border-right-color: #ff4d4f;
+  }
+
+  &.left {
+    right: -11.8px;
+    border-left-color: #ff4d4f;
+  }
+}
+
+.light .balloonArrow {
+  &.right { border-right-color: rgb(247, 177, 177); }
+  &.left  { border-left-color:  rgb(247, 177, 177); }
+}

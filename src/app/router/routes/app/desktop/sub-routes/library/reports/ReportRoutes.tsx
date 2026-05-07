@@ -1,9 +1,11 @@
+import { lazy } from "react";
 import { RouteObject } from "react-router-dom";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import ProtectedUserRoleRouteWrapper from "@/app/router/routes/protected/ProtectedUserRoleRouteWrapper";
-import ReportsStructure from "@/features/desktop/sub-features/library/reports/components/ReportsStructure/component";
-import ReportsOverviewPage from "@/features/desktop/sub-features/library/reports/pages/ReportsOverviewPage";
-import ReportDetailsPage from "@/features/desktop/sub-features/library/reports/pages/ReportDetailsPage";
+
+const ReportsStructure = lazy(() => import("@/features/desktop/subfeatures/library/reports/components/ReportsStructure/ReportsStructure"));
+const ReportsOverviewPage = lazy(() => import("@/features/desktop/subfeatures/library/reports/pages/ReportsOverviewPage"));
+const ReportDetailsPage = lazy(() => import("@/features/desktop/subfeatures/library/reports/pages/ReportDetailsPage"));
 
 const ReportsRoutes: RouteObject[] = [
   {
@@ -14,15 +16,8 @@ const ReportsRoutes: RouteObject[] = [
       </ProtectedUserRoleRouteWrapper>
     ),
     children: [
-      {
-        index: true,
-        element: <ReportsOverviewPage />,
-      },
-      {
-        // rota detalhe de relatório
-        path: ":reportId",
-        element: <ReportDetailsPage />,
-      },
+      { index: true, element: <ReportsOverviewPage /> },
+      { path: ":reportId", element: <ReportDetailsPage /> },
     ],
   },
 ];

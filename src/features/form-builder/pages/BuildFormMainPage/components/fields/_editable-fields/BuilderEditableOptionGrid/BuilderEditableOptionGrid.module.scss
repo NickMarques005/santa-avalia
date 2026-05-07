@@ -1,0 +1,132 @@
+.gridShell {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.featuresContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.gridPreview {
+  width: 100%;
+}
+
+.gridContainer {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.gridTable {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.gridRow {
+  display: table-row;
+
+  &:not(:first-child) {
+    border-top: 1px solid #e0e0e0;
+  }
+
+  &:nth-child(even):not(:first-child) {
+    background-color: #fafafa;
+  }
+}
+
+.gridCell {
+  display: table-cell;
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 14px;
+  vertical-align: middle;
+  border-right: 1px solid #e0e0e0;
+  min-width: 120px;
+
+  &:last-child {
+    border-right: none;
+  }
+
+  // Primeira célula do header (canto superior esquerdo vazio)
+  &.gridHeader {
+    background-color: #f9fafb;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 2px solid #e0e0e0;
+
+    &:first-child {
+      background-color: #fff;
+      border-bottom: 2px solid #e0e0e0;
+    }
+  }
+
+  // Labels das linhas (primeira coluna)
+  &.gridRowLabel {
+    text-align: left;
+    font-weight: 500;
+    color: #111827;
+    background-color: #fff;
+  }
+}
+
+.gridBuilder {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  .editSection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+
+    .sectionColumn {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      .sectionHeader {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #e0e0e0;
+
+        .sectionTitle {
+          font-size: 14px;
+          font-weight: 600;
+          color: #333;
+        }
+      }
+
+      .itemsList,
+      .optionsContainerWrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  }
+}
+
+@include is-tablet-small-down {
+  .gridBuilder {
+    .editSection {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .gridCell {
+    min-width: 80px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}

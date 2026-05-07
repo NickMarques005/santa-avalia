@@ -7,19 +7,19 @@
 
 .glowOverlay {
   position: absolute;
-  top: -53rem;
+  top: -(132vh);
   left: 50%;
   transform: translateX(-50%);
   width: 150%;
-  height: 150vh;
+  height: 170vh;
   pointer-events: none;
   opacity: 0.7;
   overflow: hidden;
 
   background: radial-gradient(
       ellipse at center,
-      rgba(255, 60, 209, 0.2) 0%,
-      rgba(230, 79, 217, 0.05) 40%,
+      rgba(211, 93, 168, 0.6) 0%,
+      rgba(230, 79, 217, 0.1) 30%,
       transparent 100%
     ),
     linear-gradient(
@@ -54,8 +54,8 @@
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 177, 246, 0.9) 0%,
-    rgba(241, 65, 65, 0.1) 30%,
+    rgba(136, 31, 75, 0.4) 0%,
+    rgba(241, 65, 65, 0.2) 30%,
     rgba(120, 60, 160, 0.05) 70%,
     transparent 100%
   );

@@ -1,0 +1,51 @@
+.sidebarInner {
+  height: 100vh;
+  background: linear-gradient(130deg, #0a1929 0%, #1a3a5c 100%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  border-right-style: none !important;
+
+  :global {
+    .ps-sidebar-container {
+      display: flex;
+      flex-direction: column;
+      overflow: visible;
+    }
+
+    .ps-menuitem-root.ps-active {
+      background: linear-gradient(90deg, #2563eb, #3b82f6) !important;
+      background-color: transparent;
+      color: white !important;
+    }
+
+    .ps-menu-button {
+      color: #eee;
+      transition: background 0.3s ease;
+      width: 100%;
+      height: 46px !important;
+      padding-right: 0.5rem !important;
+      padding-left: 0.5rem !important;
+    }
+
+    .ps-menu-button:hover {
+      background: rgba(59, 130, 246, 0.15) !important;
+    }
+  }
+}
+
+.headerSection {
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(59, 130, 246, 0.5) transparent;
+}
+
+.menuSection {
+  padding-block: 1rem;
+}

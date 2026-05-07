@@ -2,13 +2,12 @@ import { useState } from "react";
 import { AuthSessionContext } from "./AuthSessionContext";
 import { AuthSessionContextType } from "./types";
 import { useUserService } from "@/shared/hooks/api/user/useUserService";
-import { useIdleSessionChecker } from "@/shared/hooks/session/useIdleSessionChecker";
 
 export const AuthSessionProvider = ({ children }: { children: React.ReactNode }) => {
   const [isSessionExpired, setSessionExpired] = useState(false);
   const { checkCurrentUserSession } = useUserService();
 
-  const handleSessionExpired = () => {
+  const activateSessionExpiration = () => {
     setSessionExpired(true);
   };
 
@@ -21,14 +20,11 @@ export const AuthSessionProvider = ({ children }: { children: React.ReactNode })
     }
   };
 
-  useIdleSessionChecker({
-    onSessionExpired: handleSessionExpired,
-    checkSession: handleCheckSession,
-  });
-
   const value: AuthSessionContextType = {
     isSessionExpired,
     setSessionExpired,
+    handleCheckSession,
+    activateSessionExpiration
   };
 
   return (

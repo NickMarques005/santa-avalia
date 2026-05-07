@@ -1,13 +1,25 @@
+import { IconType } from "react-icons";
+
+export type DropdownOptionVariant = "default" | "danger" | "success" | "warning";
 export interface SelectDropdownOption<T = string> {
-    label: string;
-    value: T;
-    iconName?: string;
+  label: string;
+  value: T;
+  icon?: IconType;
+  hasBottomDivider?: boolean;
 }
-
-export type ActionDropdownOption<T = string> = SelectDropdownOption<T>;
-
+export interface ActionDropdownOption<T = string> {
+  label: string;
+  value: T;
+  icon?: IconType;
+  variant?: DropdownOptionVariant;
+  hasBottomDivider?: boolean;
+  submenu?: ActionDropdownOption<T>[];
+  disabled?: boolean;
+}
 export interface ComboBoxOption {
   label: string;
   value: string;
+  variant?: DropdownOptionVariant;
+  hasBottomDivider?: boolean;
   [key: string]: any;
 }

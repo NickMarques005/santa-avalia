@@ -38,6 +38,22 @@ export const getDateLabel = (isoString: string) => {
 };
 
 /**
+ * Formata uma string ISO para a Label compacta
+ */
+export const formatDateCompactLabel = (iso?: string | null): string => {
+  if (!iso) return "";
+  try {
+    return new Date(iso).toLocaleDateString("pt-BR", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  } catch {
+    return "";
+  }
+};
+
+/**
  * Formata uma string ISO para Dia/Mês
  */
 export const formatMonthDayFromISOString = (isoString: string) => {
@@ -268,3 +284,51 @@ export function formatPeriodLabel(startIso?: string | null, endIso?: string | nu
   const endFull = `${endDM} de ${fmtYear(end)}`;
   return { main: `${startFull} à ${endFull}` };
 }
+
+/**
+ * Retorna uma saudação baseada no horário atual do sistema.
+ * - 00h–11h59 → "Bom dia"
+ * - 12h–17h59 → "Boa tarde"
+ * - 18h–23h59 → "Boa noite"
+ */
+export const getTimeGreeting = (): string => {
+    const hour = new Date().getHours();
+    if (hour < 12) return "Bom dia";
+    if (hour < 18) return "Boa tarde";
+    return "Boa noite";
+};
+
+/**
+ * Formata a data atual para exibição longa localizada em pt-BR.
+ */
+export const formatTodayLong = (): string => {
+    return new Date().toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+    });
+};
+
+/**
+ * Formata uma due date para exibição em task cards.
+ * - "Atrasada"  → data no passado
+ * - "Hoje"      → vence hoje
+ * - "Amanhã"    → vence amanhã
+ * - "dd MMM"    → demais casos (ex: "14 abr")
+ */
+export const formatDueDateLabel = (iso?: string | null): string | null => {
+    if (!iso) return null;
+    const date = parseISO(iso);
+    if (!isValid(date)) return null;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const diffDays = Math.ceil((date.getTime() - today.getTime()) / 86_400_000);
+
+    if (diffDays < 0)  return "Atrasada";
+    if (diffDays === 0) return "Hoje";
+    if (diffDays === 1) return "Amanhã";
+
+    return format(date, "dd MMM", { locale: ptBR });
+};

@@ -1,0 +1,8 @@
+// SkeletonCircle.module.scss
+@use '../../skeleton.tokens' as sk;
+
+.circle {
+  @extend %sk-base;
+  border-radius: 50%;
+  flex-shrink: 0;
+}

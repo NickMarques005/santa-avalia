@@ -1,10 +1,52 @@
-import { MenuTabOption } from "@/shared/components/tab/MenuTabBar/types";
+// src/shared/constants/options/tab/mainHeaderOptions.ts
+import { MenuTabOption } from "@/shared/components/navigation/tab/MenuTabBar/types";
+import MainPaths from "@/shared/constants/paths/mainPaths";
+import {
+  BiCalendarStar,
+  BiInfoCircle,
+  BiSolidCalendarStar,
+  BiSolidInfoCircle,
+} from "react-icons/bi";
+import {
+  HiFolderOpen,
+  HiOutlineFolder,
+  HiOutlineUsers,
+  HiUsers,
+} from "react-icons/hi2";
 
-export type MainHeaderOptionKey = "events" | "collaborators" | "projects" | "about";
+export type MainHeaderOptionKey =
+  | "events"
+  | "collaborators"
+  | "projects"
+  | "about";
 
 export const mainHeaderOptions: MenuTabOption<MainHeaderOptionKey>[] = [
-  { key: "events", name: "Eventos", icon: "BiCalendarStar", iconActive: "BiSolidCalendarStar" },
-  { key: "collaborators", name: "Colaboradores", icon: "HiOutlineUsers", iconActive: "HiUsers" },
-  { key: "projects", name: "Projetos", icon: "HiOutlineFolder", iconActive: "HiFolderOpen" },
-  { key: "about", name: "Sobre", icon: "BiInfoCircle", iconActive: "BiSolidInfoCircle" },
+  {
+    key: "events",
+    name: "Eventos",
+    icon: BiCalendarStar,
+    iconActive: BiSolidCalendarStar,
+    path: MainPaths.EVENTS
+  },
+  {
+    key: "collaborators",
+    name: "Colaboradores",
+    icon: HiOutlineUsers,
+    iconActive: HiUsers,
+    path: MainPaths.COLLABORATORS
+  },
+  {
+    key: "projects",
+    name: "Projetos",
+    icon: HiOutlineFolder,
+    iconActive: HiFolderOpen,
+    path: MainPaths.PROJECTS
+  },
+  {
+    key: "about",
+    name: "Sobre",
+    icon: BiInfoCircle,
+    iconActive: BiSolidInfoCircle,
+    path: MainPaths.ABOUT
+  },
 ];

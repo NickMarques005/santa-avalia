@@ -1,19 +1,57 @@
-$z-index-base: 0;
-$z-index-above-component: 1;
-$z-index-slider: 2;
-$z-index-component-fixed: 10;
-$z-index-header: 14;
-$z-index-bottom-nav: 12;
-$z-index-dropdown: 100;
-$z-index-sticky: 200;
-$z-index-sidebar: 252;
-$z-index-sidebar-overlay: 250;
-$z-index-drawer: 252;
-$z-index-drawer-overlay: 250;
-$z-index-tooltip: 300;
-$z-index-popover: 400;
-$z-index-floating-panel: 500;
-$z-index-modal: 1000;
-$z-index-overlay: 1100;
-$z-index-toast: 1200;
-$z-index-tooltip: 1300;
+// Camada de componente inline
+$z-index-base:                      0;
+$z-index-above-component:           2;
+$z-index-slider:                    4;
+$z-index-balloon:                   6;
+$z-index-handle-bar-resize-image:   8;
+
+// Camada de slider/carousel
+$z-index-slider-card:               20;
+$z-index-slider-controls:           30;
+
+// Camada de editor/builder local
+$z-index-resize-image-indicator:    40;
+$z-index-toolbar-local:             50;
+$z-index-toolbox-local:             60;
+$z-index-toolbox-overlay-local:     62;
+
+// Camada de layout fixo
+$z-index-sidebar-local:             80;
+$z-index-sidebar-overlay-local:     78;
+$z-index-component-fixed:           90;
+$z-index-component-dragged:         95;
+$z-index-header:                    100;
+$z-index-bottom-nav:                105;
+
+// Camada de overlays flutuantes
+$z-index-dropdown:                  200;
+$z-index-dropdown-menu:             210;
+$z-index-dropdown-submenu:          220;
+$z-index-drag-item:                 250;
+$z-index-sticky:                    300;
+
+// Camada de painéis laterais
+$z-index-sidebar-overlay:           400;
+$z-index-sidebar:                   410;
+$z-index-drawer-overlay:            400;
+$z-index-drawer:                    410;
+
+// Camada de painéis flutuantes
+$z-index-popover:                   500;
+$z-index-floating-panel:            600;
+
+// Camada de modais
+$z-index-modal-overlay:             1000;
+$z-index-modal:                     1010;
+$z-index-overlay:                   1100;
+
+// Camada de feedback
+$z-index-toast:                     1200;
+$z-index-tooltip:                   1300;
+
+// Camada de builder
+$z-index-builder-drag-trash-can:    6900;
+$z-index-builder-drag-overlay:      7000;
+
+// Overlay de carregamento do app
+$z-index-app-loading-overlay:       9999;

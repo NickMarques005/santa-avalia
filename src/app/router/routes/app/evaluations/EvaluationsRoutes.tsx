@@ -1,30 +1,22 @@
+import { lazy } from "react";
 import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
-import EvaluationResultsPage from "@/features/evaluation/pages/EvaluationResultsPage";
-import InitialEvaluationPage from "@/features/evaluation/pages/InitialEvaluationPage";
-import MakeEvaluationPage from "@/features/evaluation/pages/MakeEvaluationPage";
 import { EvaluationsPaths } from "@/shared/constants/paths/app/evaluation/evaluationPaths";
 import { RouteObject } from "react-router-dom";
 
-const EvaluationsRoutes: RouteObject[] = [
-    {
-        path: EvaluationsPaths.ROOT,
-        errorElement: <NotFoundErrorPage/>,
-        children: [
-            {
-                index: true,
-                element: <InitialEvaluationPage />
-            },
+const InitialEvaluationsPage = lazy(() => import("@/features/evaluations/pages/InitialEvaluationsPage"));
+const MakeEvaluationPage     = lazy(() => import("@/features/evaluations/pages/MakeEvaluationPage"));
+const EvaluationResultsPage  = lazy(() => import("@/features/evaluations/pages/EvaluationResultsPage"));
 
-            {
-                path: EvaluationsPaths.MAKE_EVALUATION,
-                element: <MakeEvaluationPage/>
-            },
-            {
-                path: EvaluationsPaths.EVALUATION_RESULTS,
-                element: <EvaluationResultsPage/>
-            }
-        ]
-    }
+const EvaluationsRoutes: RouteObject[] = [
+  {
+    path: EvaluationsPaths.ROOT,
+    errorElement: <NotFoundErrorPage />,
+    children: [
+      { index: true,                            element: <InitialEvaluationsPage /> },
+      { path: EvaluationsPaths.MAKE_EVALUATION, element: <MakeEvaluationPage /> },
+      { path: EvaluationsPaths.EVALUATION_RESULTS, element: <EvaluationResultsPage /> },
+    ],
+  },
 ];
 
 export default EvaluationsRoutes;

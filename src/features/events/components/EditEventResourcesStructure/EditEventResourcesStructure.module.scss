@@ -1,0 +1,49 @@
+.resourceContainer {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.navContainer {
+  flex-shrink: 0;
+  position: sticky;
+  top: 2rem;
+}
+
+.wrapper {
+  flex: 1;
+  min-height: 400px;
+  height: 100%;
+  overflow: hidden;
+  padding: 3rem;
+}
+
+@include is-tablet-large-down {
+  .wrapper {
+    padding: 2rem;
+  }
+}
+
+@include is-tablet-small-down {
+  .wrapper {
+    padding: 1.5rem;
+  }
+
+  .resourceContainer {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .navContainer {
+    position: relative;
+    top: 0;
+    width: 100%;
+  }
+
+  .wrapper {
+    border-radius: 12px;
+    min-height: 300px;
+    width: 100%;
+  }
+}

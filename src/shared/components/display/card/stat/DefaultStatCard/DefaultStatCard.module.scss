@@ -1,0 +1,277 @@
+.card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: all 0.3s ease;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+
+    &::before {
+      opacity: 1;
+    }
+
+    .viewMoreBtn {
+      opacity: 1;
+    }
+  }
+
+  // Variantes de cores
+  &.red {
+    &::before {
+      background: linear-gradient(90deg, #d32f2f 0%, #ef5350 100%);
+    }
+
+    .iconWrapper {
+      background: #fef2f2;
+      color: #d32f2f;
+    }
+
+    .totalCount {
+      color: #d32f2f;
+    }
+
+    .completedCount {
+      color: #d96f7b;
+    }
+  }
+
+  &.wine {
+    &::before {
+      background: linear-gradient(90deg, #ed3aab 0%, #fa8bed 100%);
+    }
+
+    .iconWrapper {
+      background: linear-gradient(180deg, #fff5f6 0%, #fff0f2 100%);
+      color: #d32f91;
+    }
+
+    .totalCount {
+      color: #d32f91;
+    }
+
+    .completedCount {
+      color: #d96f96;
+    }
+  }
+
+  &.purple {
+    &::before {
+      background: linear-gradient(90deg, #7c3aed 0%, #a78bfa 100%);
+    }
+
+    .iconWrapper {
+      background: #f5f3ff;
+      color: #7c3aed;
+    }
+
+    .totalCount {
+      color: #7c3aed;
+    }
+
+    .completedCount {
+      color: #ab6fd9;
+    }
+  }
+
+  &.blue {
+    &::before {
+      background: linear-gradient(90deg, #4f3aed 0%, #3b5af6 100%);
+    }
+
+    .iconWrapper {
+      background: linear-gradient(180deg, #eef8ff 0%, #f0f9ff 100%);
+      color: #3b5af6;
+    }
+
+    .totalCount {
+      color: #3b5af6;
+    }
+
+    .completedCount {
+      color: #6f7ad9;
+    }
+  }
+
+  &.orange {
+    &::before {
+      background: linear-gradient(90deg, #d97706 0%, #fbbf24 100%);
+    }
+
+    .iconWrapper {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .totalCount {
+      color: #d97706;
+    }
+
+    .completedCount {
+      color: #d9a96f;
+    }
+  }
+
+  &.green {
+    &::before {
+      background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+    }
+
+    .iconWrapper {
+      background: #ecfdf5;
+      color: #059669;
+    }
+
+    .totalCount {
+      color: #059669;
+    }
+
+    .completedCount {
+      color: #7fd96f;
+    }
+  }
+
+  .cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .iconWrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .headerActions {
+    display: flex;
+    align-items: center;
+  }
+
+  .viewMoreBtn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    opacity: 0;
+
+    &:hover {
+      background: #f3f4f6;
+      border-color: #d1d5db;
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  .cardContent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .countContainer {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .totalCount {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    transition: color 0.3s ease;
+  }
+
+  .completedCount {
+    font-size: 1.25rem;
+    color: #958282;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .title {
+    font-size: 0.95rem;
+    color: #666;
+    font-weight: 500;
+  }
+
+  .cardFooter {
+    display: flex;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    border-top: 1px solid #f3f4f6;
+  }
+
+  .trend {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #666;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  @include is-tablet-down {
+    .card {
+      padding: 1.25rem;
+    }
+
+    .count {
+      font-size: 1.75rem;
+    }
+
+    .title {
+      font-size: 0.9rem;
+    }
+  }
+
+  @include is-mobile-down {
+    .card {
+      padding: 1rem;
+    }
+
+    .iconWrapper {
+      width: 40px;
+      height: 40px;
+    }
+
+    .count {
+      font-size: 1.5rem;
+    }
+
+    .viewMoreBtn {
+      opacity: 1;
+    }
+  }
+}

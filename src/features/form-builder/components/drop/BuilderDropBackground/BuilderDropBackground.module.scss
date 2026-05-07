@@ -1,0 +1,44 @@
+.dropBackground {
+    position: relative;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    border: 2px dashed;
+    min-height: 120px;
+    overflow: hidden;
+    backdrop-filter: blur(4px);
+}
+
+.backgroundPattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 16px 16px;
+}
+
+.pulseEffect {
+    position: absolute;
+    inset: -2px;
+    border-radius: 8px;
+    animation: pulse-glow 1.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.dropBackground.section {
+    min-height: 180px;
+
+    .backgroundPattern {
+        background-size: 20px 20px;
+    }
+}
+
+@keyframes pulse-glow {
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}

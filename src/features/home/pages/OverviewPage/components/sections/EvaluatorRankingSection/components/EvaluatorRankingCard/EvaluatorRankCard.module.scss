@@ -1,0 +1,151 @@
+.card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.55rem 0.6rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    transition: background 0.14s, border-color 0.14s;
+
+    &:hover {
+        background: #fafafa;
+        border-color: #f3f4f6;
+    }
+}
+
+.rank {
+    width: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+}
+
+.medalWrap {
+    width: 28px;
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rankNumber {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #b5b9be;
+    line-height: 1;
+}
+
+.avatar {
+    flex-shrink: 0;
+}
+
+.avatarImg {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fee2e2;
+    display: block;
+}
+
+.avatarFallback {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff1f2;
+    border: 2px solid #fee2e2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 800;
+    color: #9f1239;
+    letter-spacing: 0.03em;
+}
+
+.info {
+    flex: 1;
+    min-width: 120px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.nameRow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem;
+}
+
+.name {
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: #111827;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.3;
+}
+
+.percentageBadge {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 0.25rem 0.5rem;
+    border-radius: 8px;
+    border: 1px solid;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    min-width: 40px;
+    text-align: center;
+}
+
+.barRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.barTrack {
+    max-width: 120px;
+    flex: 1;
+    height: 6px;
+    background: #f3f4f6;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.barFill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.count {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #374151;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.countTotal {
+    font-weight: 500;
+    color: #9ca3af;
+}
+
+.content {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: stretch;
+    flex: 1;
+}

@@ -1,10 +1,10 @@
 import { AccountInfo, HeaderBadgesMeta } from "@/shared/types/components/header.types";
-import { ToggleMenuItem, TogglesMap } from "@/shared/types/components/toggle.types";
-
-export type UserNavigationContainerVariant = "default" | "ghost";
+import { ButtonScheme, ButtonVariant, ToggleMenuItem, TogglesMap } from "@/shared/types/components/toggle.types";
+import { ThemeMode } from "@/shared/types/theme/theme.types";
 
 export interface UserNavigationContainerProps {
-  variant?: UserNavigationContainerVariant;
+  variant?: ButtonVariant;
+  scheme?: ButtonScheme;
   headerType?: "main" | "mobile" | "app";
   toggleItems: ToggleMenuItem[];
   togglesState: TogglesMap;
@@ -12,4 +12,6 @@ export interface UserNavigationContainerProps {
   toggleBadges?: HeaderBadgesMeta;
   hideMobileIcons?: boolean;
   useCompact?: boolean;
+  mode?: ThemeMode;
+  isAdmin?: boolean;
 }

@@ -1,0 +1,82 @@
+$purple: #7c3aed;
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(139, 0, 255, 0.2);
+  border-radius: 999px;
+  padding: 10px;
+  box-shadow:
+    0 2px 16px rgba(139, 0, 255, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  width: fit-content;
+}
+
+.track {
+  position: relative;
+  height: var(--coin-size);
+  width: var(--track-width);
+  flex-shrink: 0;
+}
+
+.coinSlot {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  will-change: transform;
+}
+
+.exchangeCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.exchangeIcon {
+  width: 62px;
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #f0e6ff 0%, #ddd0ff 100%);
+  border: 1px solid rgba(139, 0, 255, 0.28);
+  box-shadow:
+    0 2px 10px rgba(139, 0, 255, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $purple;
+  flex-shrink: 0;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+
+  @include is-tablet-down {
+    width: 50px;
+    height: 36px;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  @include is-mobile-large-down {
+    width: 40px;
+    height: 30px;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}

@@ -1,1 +1,0 @@
-export { default as RememberMeAndForgot } from "./component";

@@ -1,0 +1,80 @@
+.content {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.scrollContent {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px;
+
+  @include thin-scrollbar;
+}
+
+.optionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.subOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-left: 32px;
+  margin-top: 8px;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+}
+
+.subLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  margin: 0;
+}
+
+.radioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radioOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: #f3f4f6;
+  }
+
+  input[type="radio"] {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    accent-color: #1a73e8;
+  }
+}
+
+.radioLabel {
+  font-size: 14px;
+  color: #374151;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .scrollContent {
+    padding: 20px;
+  }
+}

@@ -1,20 +1,51 @@
+import { useEffect, useRef } from "react";
+import { Navigate } from "react-router-dom";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import ErrorPaths from "@/shared/constants/paths/errorPaths";
-import { UserRole } from "@/shared/types/auth/userRole.types";
-import { Navigate } from "react-router-dom";
+import { UserRole, UserRoleVariant } from "@/shared/types/auth/userRole.types";
+import WaitPage from "@/features/wait/pages/WaitPage";
+import { useUserRouteVerification } from "@/app/contexts/global/user/UserRouteVerificationContext";
 
 interface ProtectedUserRoleRouteProps {
-    children: React.ReactNode;
-    requiredRoles?: UserRole[];
+  children: React.ReactNode;
+  requiredRoles?: UserRole[];
+  variant?: UserRoleVariant;
 }
 
-export const ProtectedUserRoleRoute = ({ children, requiredRoles }: ProtectedUserRoleRouteProps) => {
-    const { user } = useUser();
+export const ProtectedUserRoleRoute = ({
+  children,
+  requiredRoles,
+  variant = "default",
+}: ProtectedUserRoleRouteProps) => {
+  const { user } = useUser();
+  const { status, startVerification, finishVerification } = useUserRouteVerification();
+  const verified = useRef(false);
 
-    // Se o usuário estiver autenticado, mas não tiver o papel necessário
-    if (user && requiredRoles && !requiredRoles.includes(user.role)) {
-        return <Navigate to={ErrorPaths.ERROR_NOT_AUTHORIZED} replace />; // Redireciona para página de acesso negado
-    }
+  useEffect(() => {
+    if (verified.current) return;
+    verified.current = true;
 
-    return <>{children}</>;
+    startVerification(
+      variant,
+      variant === "admin" ? "Validando acesso administrativo" : "Validando dados do usuário",
+    );
+
+    // Simulação — substituir pela chamada real ao backend futuramente
+    const simulate = async () => {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      finishVerification();
+    };
+
+    simulate();
+  }, []);
+
+  if (status === "idle" || status === "verifying") {
+    return <WaitPage />;
+  }
+
+  if (user && requiredRoles && !requiredRoles.includes(user.role)) {
+    return <Navigate to={ErrorPaths.ERROR_NOT_AUTHORIZED} replace />;
+  }
+
+  return <>{children}</>;
 };

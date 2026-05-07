@@ -1,0 +1,17 @@
+import { IconType } from "react-icons";
+
+export interface ManageUsersControlsProps {
+  categories: Array<{
+    label: string;
+    value: string;
+    icon: IconType;
+  }>;
+  selectedCategory: string;
+  setSelectedCategory: (value: string) => void;
+  searchQuery: string;
+  setSearchQuery: (value: string) => void;
+  className?: string;
+  onCreateUser?: (payload?: unknown) => void;
+  onExport?: () => void;
+  isExporting?: boolean;
+}

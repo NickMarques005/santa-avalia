@@ -1,9 +1,23 @@
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
+import { FaBoxArchive, FaFileExport, FaTrash } from "react-icons/fa6";
 
 export type ManageReportTemplatesOption = "export" | "archive" | "delete";
 
-export const manageReportTemplatesDropdownOptions: SelectDropdownOption<ManageReportTemplatesOption>[] = [
-  { label: "Exportar", value: "export", iconName: "FaFileExport" },
-  { label: "Arquivar", value: "archive", iconName: "FaBoxArchive" },
-  { label: "Excluir", value: "delete", iconName: "FaTrash" },
-];
+export const manageReportTemplatesDropdownOptions: SelectDropdownOption<ManageReportTemplatesOption>[] =
+  [
+    {
+      label: "Exportar",
+      value: "export",
+      icon: FaFileExport,
+    },
+    {
+      label: "Arquivar",
+      value: "archive",
+      icon: FaBoxArchive,
+    },
+    {
+      label: "Excluir",
+      value: "delete",
+      icon: FaTrash,
+    },
+  ];

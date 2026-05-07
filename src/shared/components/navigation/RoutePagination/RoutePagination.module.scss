@@ -1,0 +1,140 @@
+.nav {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.side {
+  flex: 1 1 200px; // cresce, encolhe, mas wrapa antes de 200px
+  display: flex;
+  min-width: 0;
+}
+
+.sideRight {
+  justify-content: flex-end;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+  min-width: 0;
+
+  &:hover {
+    border-color: #d12945;
+    box-shadow: 0 0 0 3px rgba(195, 20, 50, 0.07);
+    background: #fff9fa;
+
+    .iconWrapper {
+      color: #d12945;
+      border-color: #fca5b4;
+    }
+
+    .label {
+      color: #d12945;
+    }
+
+    .direction {
+      color: #d59ba5;
+    }
+  }
+
+  &:active {
+    background: #fff1f3;
+  }
+}
+
+.cardPrev {
+  text-align: left;
+}
+
+.cardNext {
+  flex-direction: row;
+  text-align: right;
+
+  .textGroup {
+    align-items: flex-end;
+  }
+}
+
+.iconWrapper {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  color: #6b7280;
+  background: #f9fafb;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.textGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.direction {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: break-word;
+  transition: color 150ms ease;
+}
+
+
+@include is-mobile-large-down {
+  .nav {
+    gap: 0.75rem;
+  }
+
+  .side,
+  .sideRight {
+    flex-basis: 100%; // força cada card em linha própria no mobile
+    justify-content: stretch;
+  }
+
+  .label {
+    white-space: normal;
+  }
+}
+
+@container doc-page (max-width: 520px) {
+  .side {
+    flex-basis: 100%;
+    justify-content: stretch;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .sideRight {
+    justify-content: stretch;
+  }
+}

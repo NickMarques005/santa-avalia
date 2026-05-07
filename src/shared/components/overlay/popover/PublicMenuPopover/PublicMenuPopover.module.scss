@@ -1,0 +1,80 @@
+.popoverContainer {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow:
+    0 8px 20px rgba(32, 8, 100, 0.15),
+    0 0 12px rgba(121, 40, 202, 0.2),
+    0 0 24px rgba(0, 191, 255, 0.1);
+  width: 320px;
+  padding: 0.5rem 0;
+  color: #1c1c1c;
+  max-height: calc(100vh - 16px);
+  overflow: hidden;
+}
+
+.popoverCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.optionList {
+  display: block;
+}
+
+.option {
+  display: flex;
+  width: 100%;
+  gap: 0.5rem;
+  padding: 0.25rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  border: none;
+  background: white;
+  text-decoration: none;
+  color: inherit;
+
+  &:hover {
+    background-color: #f7f7f7;
+  }
+}
+
+.optionIcon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: #efefef;
+  border-radius: 40px;
+}
+
+.optionText {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.optionLabel {
+  font-size: 14px;
+  font-weight: 400;
+  color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.optionDescription {
+  font-size: 12px;
+  color: #666;
+}
+
+.footerHint {
+  font-size: 0.74rem;
+  color: #999;
+  padding: 6px 4px 2px;
+  text-align: center;
+  border-top: 1px dashed #eee;
+}

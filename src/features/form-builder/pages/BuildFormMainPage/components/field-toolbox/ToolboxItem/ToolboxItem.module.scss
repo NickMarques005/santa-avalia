@@ -1,0 +1,129 @@
+.toolboxItem {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    cursor: grab;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+
+    &:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+        transform: translateY(-1px);
+    }
+
+    &.dragging {
+        transform: scale(1.02);
+        cursor: grabbing;
+        border-color: #f16363;
+        box-shadow: 0 8px 24px rgba(241, 99, 194, 0.15), 0 4px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    &.collapsed {
+        justify-content: center;
+        padding: 5px;
+        width: 100%;
+        aspect-ratio: 1/1;
+
+        .iconWrap {
+            margin: 0;
+        }
+    }
+}
+
+.left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.iconWrap {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f1f5f9 0%, #f8fafc 100%);
+    color: #475569;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    .toolboxItem:hover & {
+        background: linear-gradient(135deg, #ffe0e3 0%, #fed6dd 100%);
+        color: #d44b62;
+        transform: scale(1.05);
+    }
+
+    .toolboxItem.dragging & {
+        background: linear-gradient(135deg, #f1637f 0%, #f65c5f 100%);
+        color: #ffffff;
+    }
+
+    .toolboxItem.collapsed & {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.middle {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+
+.description {
+    font-size: 11px;
+    color: #64748b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.3;
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    color: #cbd5e1;
+    transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    .toolboxItem:hover & {
+        color: #94a3b8;
+    }
+
+    .toolboxItem.dragging & {
+        color: #f16376;
+    }
+}
+
+@include is-mobile-large-down {
+    .toolboxItem {
+        padding: 8px 10px;
+        border-radius: 6px;
+        gap: 8px;
+    }
+
+    .iconWrap {
+        width: 32px;
+        height: 32px;
+    }
+
+    .label {
+        font-size: 12px;
+    }
+}

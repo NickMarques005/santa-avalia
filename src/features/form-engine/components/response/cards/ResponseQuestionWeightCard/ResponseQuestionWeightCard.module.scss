@@ -1,0 +1,269 @@
+.weightCard {
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-top: 12px;
+  transition: all 0.2s ease;
+}
+
+.cardContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.leftSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.titleContainer {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.weightTitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: #202124;
+  margin: 0;
+}
+
+.weightBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.weightValueContainer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.maxPoints {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.pointsLabel {
+  font-size: 10px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  line-height: 1;
+  margin-bottom: 0.05rem;
+}
+
+.typeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: $radius-pill;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  width: fit-content;
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  min-width: 100px;
+  justify-content: flex-end;
+}
+
+.earnedContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.earnedPoints {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.earnedValue {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.earnedLabel {
+  font-size: 14px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  line-height: 1;
+}
+
+.percentageText {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.emptyEarned {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  min-width: 80px;
+}
+
+.placeholderText {
+  font-size: 16px;
+  font-weight: 600;
+  color: #d1d5db;
+  line-height: 1;
+}
+
+.readOnly {
+  pointer-events: none;
+}
+
+.readOnlyContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.readOnlyLeft {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.readOnlyTypeBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: $radius-pill;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  width: fit-content;
+}
+
+.readOnlyLabel {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.readOnlyRight {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.readOnlyScore {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.readOnlyEarned {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.readOnlyDivider {
+  font-size: 14px;
+  font-weight: 300;
+  margin: 0 1px;
+}
+
+.readOnlyMax {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.readOnlyUnit {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-left: 1px;
+  margin-bottom: 1px;
+}
+
+.readOnlyPercentage {
+  font-size: 14px;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.readOnlyUnanswered {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.readOnlyNotAnswered {
+  font-size: 14px;
+  font-style: italic;
+  margin-left: 4px;
+}
+
+.progressBar {
+  margin-top: 10px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.customBarTrack {
+  background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0.6));
+}
+
+@include is-tablet-small-down {
+  .weightCard {
+    padding: 10px 12px;
+  }
+
+  .earnedValue {
+    font-size: 20px;
+  }
+
+  .readOnlyEarned {
+    font-size: 18px;
+  }
+}
+
+@include is-mobile-large-down {
+  .typeBadge,
+  .readOnlyTypeBadge {
+    font-size: 9px;
+    padding: 3px 6px;
+  }
+
+  .earnedValue {
+    font-size: 18px;
+  }
+
+  .readOnlyEarned {
+    font-size: 16px;
+  }
+
+  .readOnlyContent {
+    gap: 8px;
+  }
+}

@@ -1,0 +1,86 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 8px;
+  flex: 1;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #92400e;
+}
+
+.actionsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.actionItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #fff5e5;
+  color: #c1760d;
+  border-radius: 6px;
+  border: 1px solid #e88700;
+  transition: all 0.15s ease;
+  border-radius: $radius-pill;
+  width: fit-content;
+
+  &:hover {
+    background: #fdedd2;
+  }
+}
+
+.actionLabel {
+  font-size: 12px;
+  flex: 1;
+}
+
+.removeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  color: #c1760d;
+
+  &:hover {
+    background: rgba(190, 96, 14, 0.4);
+    color: #fff;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+@include is-tablet-small-down {
+  .container {
+    padding: 10px;
+  }
+
+  .actionItem {
+    padding: 8px;
+  }
+
+  .actionLabel {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,74 @@
+.outerGrid {
+    align-items: stretch;
+}
+
+.rightCol {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dashboard-gap-md, 1rem);
+    min-width: 0;
+}
+
+.evaluationActivityCell {
+    min-height: 460px;
+}
+
+.activityCell {
+    display: flex;
+    flex-direction: column;
+
+    >* {
+        flex: 1;
+        min-height: 0;
+    }
+}
+
+.miniRow {
+    align-items: stretch;
+    flex: 1;
+}
+
+.leftCol {
+    min-width: 0;
+    --list-max: clamp(300px, 85vh, 600px);
+
+    @include is-tablet-large-down {
+        --list-max: 420px;
+    }
+}
+
+.emptyCard {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.emptyBody {
+    flex: 1;
+    min-height: 80px;
+    border-radius: 8px;
+    background: repeating-linear-gradient(-45deg,
+            #f8fafc,
+            #f8fafc 4px,
+            #f1f5f9 4px,
+            #f1f5f9 8px);
+    opacity: 0.6;
+}
+
+@include is-tablet-large-down {
+    .outerGrid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .rightCol {
+        >* {
+            flex: none;
+        }
+    }
+}
+
+@include is-tablet-down {
+    .miniRow {
+        grid-template-columns: 1fr !important;
+    }
+}

@@ -8,54 +8,33 @@ export interface PublicEventGradient {
 
 export const COMPLETED_GRADIENT: PublicEventGradient = {
   key: "gradient-completd",
-  background: "linear-gradient(135deg, #b13a4cff 0%, #64133cff 100%)",
+  background: "linear-gradient(135deg, #b13a4cff 0%, #933f69ff 100%)",
   name: "Completed",
   border: "#7a1216",
-  titleColor: "#3a0d0d",
+  titleColor: "#942222ff",
 };
 
 export const PUBLIC_EVENT_GRADIENTS: PublicEventGradient[] = [
   {
-    key: "gradient-red-rose",
-    name: "Red / Rose",
-    background: "linear-gradient(135deg, #891835ff 0%, #ff8ea2 100%)",
-    border: "#be123c",
-    titleColor: "#5f1218",
+    key: "gradient-blue-royal",
+    name: "Blue / Royal",
+    background: "linear-gradient(135deg, #6075abff 0%, #1e3a8aff 100%)",
+    border: "#152a66",
+    titleColor: "#2752a1ff",
   },
   {
-    key: "gradient-crimson",
-    name: "Crimson / Wine",
-    background: "linear-gradient(135deg, #963131ff 0%, #ff7a7a 100%)",
-    border: "#8b1220",
-    titleColor: "#5a0f14",
+    key: "gradient-red-warm",
+    name: "Red / Warm",
+    background: "linear-gradient(135deg, #dc7069ff 0%, #c03346ff 100%)",
+    border: "#9b1f1f",
+    titleColor: "#9e282aff",
   },
   {
-    key: "gradient-blue-deep",
-    name: "Blue / Deep",
-    background: "linear-gradient(135deg, #2a407bff 0%, #5ea0ff 100%)",
-    border: "#1e3a8a",
-    titleColor: "#0b2546",
-  },
-  {
-    key: "gradient-blue-sky",
-    name: "Blue / Sky",
-    background: "linear-gradient(135deg, #217097ff 0%, #8fd7ff 100%)",
-    border: "#0369a1",
-    titleColor: "#073e58",
-  },
-  {
-    key: "gradient-violet",
-    name: "Violet / Purple",
-    background: "linear-gradient(135deg, #6235b0ff 0%, #cbb7ff 100%)",
-    border: "#5b21b6",
-    titleColor: "#3a0f6a",
-  },
-  {
-    key: "gradient-orange",
-    name: "Orange / Warm",
-    background: "linear-gradient(135deg, #b6531dff 0%, #ffd0a3 100%)",
-    border: "#c2410c",
-    titleColor: "#6b2b10",
+    key: "gradient-wine-deep",
+    name: "Wine / Deep",
+    background: "linear-gradient(135deg, #b75a5aff 0%, #7a1a2bff 100%)",
+    border: "#5a0f19",
+    titleColor: "#a52f35ff",
   },
 ];
 

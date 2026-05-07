@@ -1,0 +1,26 @@
+.searchContainer {
+    flex: 1;
+    width: 100%;
+    max-width: 240px;
+}
+
+@include is-tablet-large-down {
+    .searchContainer {
+        max-width: 200px;
+    }
+
+}
+
+@include is-tablet-small-down {
+    .searchContainer {
+        max-width: 100%;
+    }
+}
+
+@include is-mobile-large-down {
+    .searchContainer {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+}

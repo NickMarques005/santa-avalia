@@ -1,0 +1,6 @@
+import { BuilderTimeConfig } from "@/features/form-builder/types/builder-config.types";
+import { ResponseFieldBaseProps } from "../fields.types";
+
+export interface ResponseTimeFieldProps extends ResponseFieldBaseProps {
+  config: BuilderTimeConfig;
+}

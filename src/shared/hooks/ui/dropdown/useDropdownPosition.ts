@@ -1,4 +1,3 @@
-// /shared/hooks/ui/useDropdownPosition.ts
 import { useCallback, useLayoutEffect, useRef, useState, RefObject } from "react";
 
 type Placement = "bottom" | "top" | "auto";

@@ -1,0 +1,123 @@
+.container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  border-radius: 3rem;
+  cursor: pointer;
+  height: 100%;
+  padding-inline: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, #a29cf0, #e63e87, #fe351f);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.customAdmin::before {
+  background: linear-gradient(120deg, #db6ef1, #603ee6, #1f62fe);
+}
+
+.container:hover::before,
+.container[aria-pressed="true"]::before {
+  opacity: 1;
+}
+
+.container:hover,
+.container[aria-pressed="true"] {
+  color: #ffffff;
+}
+
+.avatar,
+.userName,
+.icon {
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.icon {
+  margin-right: 0.25rem;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imageWrapper {
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarImage {
+  height: 1.8rem;
+  width: 1.8rem;
+  object-fit: cover;
+}
+
+.userName {
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.light {
+  background: #f2f2f2;
+  border: 1px solid #cccccc;
+  color: #0f172a;
+
+  .userName {
+    color: #0f172a;
+  }
+
+  .icon {
+    color: #666666;
+  }
+
+  &:hover,
+  &[aria-pressed="true"] {
+    color: #ffffff;
+
+    .icon {
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+}
+
+.dark {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  .userName {
+    color: #ffffff;
+  }
+
+  .icon {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  &:hover,
+  &[aria-pressed="true"] {
+    color: #ffffff;
+
+    .icon {
+      color: rgba(255, 255, 255, 0.85);
+    }
+  }
+}

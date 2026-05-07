@@ -1,11 +1,12 @@
-// src/features/desktop/routes/library/TemplatesRoutes.tsx
+import { lazy } from "react";
 import { Navigate, Outlet, RouteObject } from "react-router-dom";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import ProtectedUserRoleRouteWrapper from "@/app/router/routes/protected/ProtectedUserRoleRouteWrapper";
-import TemplatesStructure from "@/features/desktop/sub-features/library/templates/components/TemplatesStructure";
-import FormTemplatesPage from "@/features/desktop/sub-features/library/templates/pages/FormTemplatesPage";
-import DisciplineTemplatesPage from "@/features/desktop/sub-features/library/templates/pages/DisciplineTemplatesPage";
-import ReportTemplatesPage from "@/features/desktop/sub-features/library/templates/pages/ReportTemplatesPage";
+
+const TemplatesStructure       = lazy(() => import("@/features/desktop/subfeatures/library/templates/components/TemplatesStructure"));
+const FormTemplatesPage        = lazy(() => import("@/features/desktop/subfeatures/library/templates/pages/FormTemplatesPage"));
+const DisciplineTemplatesPage  = lazy(() => import("@/features/desktop/subfeatures/library/templates/pages/DisciplineTemplatesPage"));
+const ReportTemplatesPage      = lazy(() => import("@/features/desktop/subfeatures/library/templates/pages/ReportTemplatesPage"));
 
 const TemplatesRoutes: RouteObject[] = [
   {
@@ -16,32 +17,10 @@ const TemplatesRoutes: RouteObject[] = [
       </ProtectedUserRoleRouteWrapper>
     ),
     children: [
-      { index: true, element: <Navigate to={`${CompleteDesktopPaths.LIBRARY_TEMPLATES}/formularios`} replace /> },
-
-      {
-        path: "formularios",
-        element: (
-          <TemplatesStructure>
-            <FormTemplatesPage />
-          </TemplatesStructure>
-        ),
-      },
-      {
-        path: "disciplinas",
-        element: (
-          <TemplatesStructure>
-            <DisciplineTemplatesPage />
-          </TemplatesStructure>
-        ),
-      },
-      {
-        path: "relatorios",
-        element: (
-          <TemplatesStructure>
-            <ReportTemplatesPage />
-          </TemplatesStructure>
-        ),
-      },
+      { index: true,          element: <Navigate to={`${CompleteDesktopPaths.LIBRARY_TEMPLATES}/formularios`} replace /> },
+      { path: "formularios",  element: <TemplatesStructure><FormTemplatesPage /></TemplatesStructure> },
+      { path: "disciplinas",  element: <TemplatesStructure><DisciplineTemplatesPage /></TemplatesStructure> },
+      { path: "relatorios",   element: <TemplatesStructure><ReportTemplatesPage /></TemplatesStructure> },
     ],
   },
 ];

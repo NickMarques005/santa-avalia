@@ -1,6 +1,16 @@
 import { SidebarStructure } from "@/shared/types/components/sidebar.types";
 import { CompleteAppPaths } from "../../paths/app/appPaths";
 import { CompleteDesktopPaths } from "../../paths/app/desktop/desktopPaths";
+import { HiHome } from "react-icons/hi2";
+import {
+  FaArrowRightFromBracket,
+  FaCalendarDay,
+  FaCircleUser,
+  FaGear,
+  FaRegStarHalfStroke,
+  FaShieldHalved,
+} from "react-icons/fa6";
+import { CompleteAdminPaths } from "../../paths/app/admin/adminPaths";
 
 export const userMainSidebarOptions: SidebarStructure[] = [
   {
@@ -8,31 +18,37 @@ export const userMainSidebarOptions: SidebarStructure[] = [
       {
         label: "Home",
         path: CompleteAppPaths.HOME,
-        icon: "HiHome",
+        icon: HiHome,
       },
       {
         label: "Ver Perfil",
-        icon: "FaCircleUser",
-        key: "profile"
+        icon: FaCircleUser,
+        key: "profile",
       },
       {
         label: "Meus Eventos",
         path: CompleteDesktopPaths.WORKSPACE_MY_EVENTS,
-        icon: "FaCalendarDay",
+        icon: FaCalendarDay,
       },
       {
         label: "Minhas Avaliações",
         path: CompleteDesktopPaths.WORKSPACE_MY_EVALUATIONS,
-        icon: "FaRegStarHalfStroke",
+        icon: FaRegStarHalfStroke,
+      },
+      {
+        label: "Admin",
+        path: CompleteAdminPaths.ROOT,
+        icon: FaShieldHalved,
+        allowedRoles: ["administrador"],
       },
       {
         label: "Configurações",
         path: CompleteAppPaths.SETTINGS,
-        icon: "FaGear",
+        icon: FaGear,
       },
       {
         label: "Sair",
-        icon: "FaArrowRightFromBracket",
+        icon: FaArrowRightFromBracket,
         key: "logout",
         isPressable: true,
       },

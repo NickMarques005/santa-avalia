@@ -1,0 +1,169 @@
+
+.toggleActionDropdownContainer {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+}
+
+.toggleButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  user-select: none;
+  padding: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  height: 100%;
+  min-height: var(--btn-control-height, 42px);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.toggleIconOnly {
+  min-width: var(--btn-control-height, 42px);
+  justify-content: center;
+}
+
+.toggle_icon_light {
+  @include btn-neutral-ghost;
+
+  border: none;
+
+  &:focus {
+    background: $btn-neutral-ghost-hover-bg;
+  }
+}
+
+.toggle_icon_dark {
+  @include btn-white-ghost;
+
+  border: none;
+
+  &:focus {
+    background: $btn-white-ghost-hover-bg;
+  }
+}
+
+.toggle_icon_simple {
+  @include btn-neutral-outline;
+}
+
+.dropdown {
+  position: fixed;
+  z-index: $z-index-dropdown;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  padding: 6px;
+  overflow: hidden;
+}
+
+.dropdownOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: #374151;
+  transition: background-color 0.12s ease;
+  border-radius: 8px;
+  gap: 12px;
+
+  &:hover {
+    background-color: #f7f7f7;
+  }
+
+  &:active {
+    background-color: #e2e8f0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: background-color 0.2s ease;
+  }
+}
+
+.optionContent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.optionIcon {
+  flex-shrink: 0;
+}
+
+.optionLabel {
+  line-height: 1.4;
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  color: #cc2525;
+  opacity: 0.9;
+}
+
+.active {
+  background-color: #fff0f3;
+
+  &:hover {
+    background-color: #fee0e4;
+  }
+
+  &:active {
+    background-color: #fdbaba;
+  }
+}
+
+.option_default {
+  color: #374151;
+}
+
+.option_danger {
+  color: #d43131;
+
+  &:hover { background-color: #fef2f2; }
+  &:active { background-color: #fee2e2; }
+
+  &.active {
+    background-color: #fef2f2;
+    &:hover { background-color: #fee2e2; }
+  }
+}
+
+.option_success {
+  color: #16a34a;
+
+  &:hover { background-color: #f0fdf4; }
+  &:active { background-color: #dcfce7; }
+
+  &.active {
+    background-color: #f0fdf4;
+    &:hover { background-color: #dcfce7; }
+  }
+}
+
+.option_warning {
+  color: #d47a31;
+
+  &:hover { background-color: #fffbeb; }
+  &:active { background-color: #fef3c7; }
+
+  &.active {
+    background-color: #fffbeb;
+    &:hover { background-color: #fef3c7; }
+  }
+}
+
+.rounded { @include radius-rounded; }
+.pill    { @include radius-pill;    }
+.circle  { @include radius-circle;  }
+.square  { @include radius-square;  }

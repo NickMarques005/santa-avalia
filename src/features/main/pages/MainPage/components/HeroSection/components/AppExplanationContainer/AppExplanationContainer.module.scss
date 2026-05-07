@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: 0.4rem;
+  gap: 1.5rem;
 
   @include is-tablet-down {
     text-align: center;
@@ -12,85 +12,74 @@
 
 .title {
   display: flex;
-  flex-direction: column;
-  font-weight: bold;
-  color: #ffffff;
-  font-size: clamp(2.2rem, 0.961vw + 1.85962rem, 3rem);
-  line-height: 1.3; // proporcional ao tamanho da fonte
-
-  @include is-laptop-down {
-    font-size: 2.4rem;
-    line-height: 1.3;
-  }
+  flex-wrap: wrap;
+  column-gap: 0.3em;
+  row-gap: 0.08em;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: #fff;
+  font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 
   @include is-tablet-down {
-    font-size: 1.8rem;
-    line-height: 1.35;
+    justify-content: center;
+    font-size: clamp(1.6rem, 5.5vw, 2.5rem);
   }
 
   @include is-mobile-down {
-    font-size: 1.6rem;
-    line-height: 1.4;
+    font-size: clamp(1.35rem, 7vw, 2rem);
   }
 }
 
-.lineWrapper {
+.wordWrapper {
   display: inline-flex;
   overflow: hidden;
-  position: relative;
-  line-height: 1.28;
-
-  @include is-tablet-down{
-    justify-content: center;
-  }
+  padding-bottom: 0.1em;
+  line-height: inherit;
 }
 
-.lineClip {
+.word {
   display: inline-block;
-  position: relative;
-  overflow: hidden;
+  line-height: inherit;
+  will-change: transform, opacity;
 }
 
-.lineText {
-  display: inline-block;
-  position: relative;
-}
-
-.lineMask {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #ffffff;
-  z-index: 1;
+.wordGradient {
+  background: linear-gradient(180deg,
+      #ffa4b8 0%,
+      #f5436a 80%,
+      #ff2f44 100%,
+    );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-right: 0.04em;
 }
 
 .subtitleAndButton {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .subtitle {
-  color: #f0d3d3;
-  font-weight: 500;
-  letter-spacing: 1px;
-  font-size: 1.2rem;
-
-  @include is-desktop-down {
-    font-size: 1.1rem;
-  }
-
-  @include is-laptop-down {
-    font-size: 1rem;
-  }
+  font-family: var(--font-heading);
+  color: rgba(237, 222, 226, 0.85);
+  font-weight: 400;
+  font-size: clamp(0.9rem, 1.4vw, 1.02rem);
+  line-height: 1.7;
+  max-width: 44ch;
+  letter-spacing: 0.008em;
 
   @include is-tablet-down {
-    font-size: 0.95rem;
+    max-width: 52ch;
+    font-size: clamp(0.88rem, 2.5vw, 0.98rem);
   }
 
   @include is-mobile-down {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
+    max-width: 36ch;
   }
 }

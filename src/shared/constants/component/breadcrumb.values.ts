@@ -1,0 +1,1 @@
+export const BREADCRUMB_HIDDEN = "__hidden__" as const;

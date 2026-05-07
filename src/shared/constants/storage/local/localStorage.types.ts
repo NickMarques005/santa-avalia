@@ -1,0 +1,1 @@
+export type LocalStorageState = Partial<Record<string, unknown | null>>;

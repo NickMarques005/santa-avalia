@@ -1,0 +1,280 @@
+import Button from "@/shared/components/controls/toggle/button/Button";
+import React, { useMemo, useCallback } from "react";
+import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
+import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
+import UnsavedBadge from "@/shared/components/primitives/badge/UnsavedBadge";
+import { useBuilderScoring } from "@/features/form-builder/contexts/BuilderScoringContext";
+import { useFormBuilderStore } from "@/app/stores/form-builder";
+import { getThemeGradient } from "@/shared/constants/component/form.theme.map.gradient";
+import clsx from "clsx";
+import styles from "./ScoringManagementFloatingPanel.module.scss";
+import { ScoringManagementFloatingPanelProps } from "./types";
+import DefaultSection from "@/shared/components/composition/section/DefaultSection";
+import { SCORING_MANAGEMENT_CONFIG } from "@/shared/constants/config/scoring-management.config";
+import ScoringControlRenderer from "./components/ScoringControlRenderer/ScoringControlRenderer";
+import { useScoringManagementState } from "@/features/form-builder/hooks/scoring/useScoringManagementState";
+import PendingActionsPreview from "./components/PendingActionsPreview/PendingActionsPreview";
+import { getThemeColor } from "@/shared/constants/component/form.theme.map.colors";
+import { useScoringManagementSave } from "@/features/form-builder/hooks/saving/useScoringManagementSave";
+import { TbWeight } from "react-icons/tb";
+import { LuX } from "react-icons/lu";
+
+const ScoringManagementFloatingPanel: React.FC<
+  ScoringManagementFloatingPanelProps
+> = ({ isOpen, onClose, themeColor = "blue" }) => {
+  const { calculateFormTotalPoints, validateScoring } = useBuilderScoring();
+  const sections = useFormBuilderStore((state) => state.sections.sections);
+  const gradient = getThemeGradient(themeColor);
+  const checkboxColor = getThemeColor(themeColor);
+
+  // Estado local do painel (agora com ações pendentes)
+  const {
+    localState,
+    hasChanges,
+    hasPendingActions,
+    setEnabled,
+    setMaxScore,
+    setAutoDistribute,
+    addPendingAction,
+    removePendingAction,
+    resetToGlobal,
+    canSave,
+  } = useScoringManagementState(isOpen);
+
+  // Salvamento
+  const { saveChanges, isSaving } = useScoringManagementSave({
+    onSuccess: () => {
+      onClose();
+    },
+    onError: (error) => {
+      console.error("Erro ao salvar configurações de scoring:", error);
+      // TODO: Mostrar toast de erro
+    },
+  });
+
+  // Estatísticas (calculadas com base no estado GLOBAL, não local)
+  const stats = useMemo(() => {
+    const totalSections = sections.length;
+    const sectionsWithWeight = sections.filter((s) => s.weight?.enabled).length;
+    let totalQuestions = 0;
+    let questionsWithWeight = 0;
+
+    sections.forEach((section) => {
+      const questions = section.content.filter((c) => c.type === "question");
+      totalQuestions += questions.length;
+      questionsWithWeight += questions.filter(
+        (q) => q.type === "question" && q.weight?.enabled,
+      ).length;
+    });
+
+    const totalPoints = calculateFormTotalPoints();
+    const validation = validateScoring();
+
+    return {
+      totalSections,
+      sectionsWithWeight,
+      totalQuestions,
+      questionsWithWeight,
+      totalPoints,
+      validation,
+    };
+  }, [sections, calculateFormTotalPoints, validateScoring]);
+
+  // Handlers - agora atualizam o estado LOCAL
+  const handlers = useMemo(
+    () => ({
+      onToggleScoring: (checked: boolean) => {
+        setEnabled(checked);
+      },
+      onMaxScoreChange: (value: number) => {
+        setMaxScore(value);
+      },
+      onMaxScoreBlur: () => {
+        // Não faz nada - mudanças só aplicam ao salvar
+      },
+      onToggleAutoDistribute: () => {
+        setAutoDistribute(!localState.autoDistribute);
+      },
+      // AÇÕES PENDENTES: apenas agendam para execução ao salvar
+      onDistributeAll: () => {
+        addPendingAction("distributeAll");
+      },
+      onNormalizeWeights: () => {
+        addPendingAction("normalizeWeights");
+      },
+    }),
+    [localState, setEnabled, setMaxScore, setAutoDistribute, addPendingAction],
+  );
+
+  // Estado para renderização - usa estado LOCAL
+  const renderState = {
+    scoringEnabled: localState.enabled,
+    localMaxScore: localState.maxScore,
+    config: {
+      ...localState,
+      scale: {
+        min: 0,
+        max: localState.maxScore,
+      },
+    },
+    stats,
+    gradient,
+    checkboxColor,
+  };
+
+  // Verifica se seção deve ser exibida
+  const shouldShowSection = useCallback(
+    (section: (typeof SCORING_MANAGEMENT_CONFIG)[0]) => {
+      if (!section.showWhen) return true;
+      if (section.showWhen.condition === "always") return true;
+      if (section.showWhen.condition === "scoring.enabled") {
+        return localState.enabled === section.showWhen.value;
+      }
+      return true;
+    },
+    [localState.enabled],
+  );
+
+  // Handler de fechamento
+  const handleClose = useCallback(() => {
+    if (hasChanges) {
+      const confirm = window.confirm(
+        "Você tem alterações não salvas. Deseja descartar?",
+      );
+      if (!confirm) return;
+    }
+    resetToGlobal();
+    onClose();
+  }, [hasChanges, resetToGlobal, onClose]);
+
+  // Handler de salvamento
+  const handleSave = useCallback(async () => {
+    if (!canSave()) return;
+    await saveChanges(localState);
+  }, [canSave, saveChanges, localState]);
+
+  return (
+    <BaseFloatingPanel
+      isOpen={isOpen}
+      onClose={handleClose}
+      size="sm"
+      maxHeight="90vh"
+      className={clsx(styles.customPanel, themeColor && `theme-${themeColor}`)}
+      contentClassName={styles.customPanelContent}
+      overlayDismissible={!hasChanges}
+    >
+      <div className={styles.container}>
+        {/* Header */}
+        <header className={styles.header}>
+          <div className={styles.headerTop}>
+            <div className={styles.headerTitleContainer}>
+              <h2 className={styles.title}>Critérios e Pesos</h2>
+              <p className={styles.subtitle}>
+                Configure o sistema de pontuação do formulário
+              </p>
+            </div>
+
+            <IconToggleButton
+              icon={LuX}
+              iconSize={20}
+              ariaLabel="Fechar"
+              variant="glass"
+              scheme="neutral"
+              size="md"
+              onClick={handleClose}
+            />
+          </div>
+
+          <div className={styles.headerBottom}>
+            <div className={styles.scoringInfo}>
+              <TbWeight size={18} color="#999" />
+              <span className={styles.scoringStatus}>
+                {localState.enabled ? "Sistema ativo" : "Sistema inativo"}
+              </span>
+              {hasChanges && <UnsavedBadge />}
+            </div>
+
+            {localState.enabled && (
+              <div className={clsx(styles.maxScoreInfo, "theme-badge-soft")}>
+                <span className={styles.maxScoreLabel}>Nota máxima:</span>
+                <span className={styles.maxScoreValue}>
+                  {localState.maxScore.toFixed(2)} pontos
+                </span>
+              </div>
+            )}
+          </div>
+        </header>
+
+        {/* Content */}
+        <div className={styles.content}>
+          {SCORING_MANAGEMENT_CONFIG.filter(shouldShowSection).map(
+            (section, sectionIndex, visibleSections) => (
+              <React.Fragment key={section.id}>
+                <DefaultSection
+                  title={section.title}
+                  icon={section.icon}
+                  iconColor={section.iconColor}
+                  iconSize={section.iconSize}
+                >
+                  {section.controls.map((control) => (
+                    <ScoringControlRenderer
+                      key={control.id}
+                      control={control}
+                      state={renderState}
+                      handlers={handlers}
+                    />
+                  ))}
+                </DefaultSection>
+
+                {sectionIndex < visibleSections.length - 1 && (
+                  <BaseDivider margin="4px 0" />
+                )}
+              </React.Fragment>
+            ),
+          )}
+        </div>
+
+        {/* Footer */}
+        <div className={styles.footer}>
+          {/* Preview de ações pendentes */}
+          {hasPendingActions && (
+            <PendingActionsPreview
+              actions={localState.pendingActions}
+              onRemove={removePendingAction}
+              className={styles.pendingActions}
+            />
+          )}
+
+          <div className={styles.actionsContainer}>
+            <Button
+              scheme="neutral"
+              variant="ghost"
+              onClick={handleClose}
+              disabled={isSaving}
+              size="md"
+              radius="pill"
+              className="theme-secondary-btn"
+            >
+              Cancelar
+            </Button>
+
+            <Button
+              scheme="neutral"
+              variant="ghost"
+              onClick={handleSave}
+              disabled={!canSave() || isSaving}
+              size="md"
+              radius="pill"
+              className="theme-primary-btn"
+            >
+              {isSaving ? "Salvando..." : "Salvar"}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </BaseFloatingPanel>
+  );
+};
+
+export default ScoringManagementFloatingPanel;

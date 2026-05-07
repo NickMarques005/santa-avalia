@@ -1,0 +1,10 @@
+// SkeletonBadge.module.scss
+@use '../../skeleton.tokens' as sk;
+
+.badge {
+  @extend %sk-base;
+  display: inline-block;
+  border-radius: 999px;
+  height: 24px;
+  width: 80px;
+}

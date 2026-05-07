@@ -1,0 +1,30 @@
+
+.actionItem {
+  @include component-base;
+  @include focus-ring;
+  @include disabled-state;
+  @include btn-neutral-outline;
+
+  --component-size: #{$control-height};
+
+  width: var(--component-size);
+  height: var(--component-size);
+  min-width: var(--component-size);
+  padding: 0;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    transform: scale(1.05);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}

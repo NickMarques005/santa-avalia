@@ -1,0 +1,583 @@
+// _theme-background.scss
+
+// ============================================================================
+// CANVAS BACKGROUND
+// ============================================================================
+
+// Canvas Background - Tema Blue
+.theme-blue .theme-canvas-bg {
+  background: linear-gradient(180deg, #eff6ff 0%, #e2e3f6 100%) !important;
+}
+
+// Canvas Background - Tema Purple
+.theme-purple .theme-canvas-bg {
+  background: linear-gradient(180deg, #f5f3ff 0%, #eee2f9 100%) !important;
+}
+
+// Canvas Background - Tema Wine
+.theme-wine .theme-canvas-bg {
+  background: linear-gradient(180deg, #fff1f2 0%, #f9e4f3 100%) !important;
+}
+
+// Canvas Background - Tema Red
+.theme-red .theme-canvas-bg {
+  background: linear-gradient(180deg, #fef2f2 0%, #f9e2e2 100%) !important;
+}
+
+// Canvas Background - Tema Orange
+.theme-orange .theme-canvas-bg {
+  background: linear-gradient(180deg, #fef7f2 0%, #f6e8e0 100%) !important;
+}
+
+// Canvas Background - Tema White
+.theme-white .theme-canvas-bg {
+  background: linear-gradient(180deg, #f7f7f7 0%, #f0f0f0 100%) !important;
+}
+
+// Canvas Background - Tema Green
+.theme-green .theme-canvas-bg {
+  background: linear-gradient(180deg, #f0fdf4 0%, #e4faf0 100%) !important;
+}
+
+// Canvas Background - Tema Teal
+.theme-teal .theme-canvas-bg {
+  background: linear-gradient(180deg, #f0fdfa 0%, #e3f9f4 100%) !important;
+}
+
+// Canvas Background - Tema Indigo
+.theme-indigo .theme-canvas-bg {
+  background: linear-gradient(180deg, #eef2ff 0%, #dde2f3 100%) !important;
+}
+
+// Canvas Background - Tema Yellow
+.theme-yellow .theme-canvas-bg {
+  background: linear-gradient(180deg, #fffef0 0%, #f8f7e3 100%) !important;
+}
+
+// ============================================================================
+// EMPTY STATE BACKGROUND
+// ============================================================================
+
+// Empty State Background - Tema Blue
+.theme-blue .theme-empty-bg {
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%) !important;
+}
+
+// Empty State Background - Tema Purple
+.theme-purple .theme-empty-bg {
+  background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%) !important;
+}
+
+// Empty State Background - Tema Wine
+.theme-wine .theme-empty-bg {
+  background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%) !important;
+}
+
+// Empty State Background - Tema Red
+.theme-red .theme-empty-bg {
+  background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%) !important;
+}
+
+// Empty State Background - Tema Orange
+.theme-orange .theme-empty-bg {
+  background: linear-gradient(180deg, #fef7f2 0%, #ffffff 100%) !important;
+}
+
+// Empty State Background - Tema White
+.theme-white .theme-empty-bg {
+  background: linear-gradient(180deg, #ffffff 0%, #f9f9f9 100%) !important;
+}
+
+// Empty State Background - Tema Green
+.theme-green .theme-empty-bg {
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%) !important;
+}
+
+// Empty State Background - Tema Teal
+.theme-teal .theme-empty-bg {
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%) !important;
+}
+
+// Empty State Background - Tema Indigo
+.theme-indigo .theme-empty-bg {
+  background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%) !important;
+}
+
+// Empty State Background - Tema Yellow
+.theme-yellow .theme-empty-bg {
+  background: linear-gradient(180deg, #fefce8 0%, #ffffff 100%) !important;
+}
+
+// ============================================================================
+// BANNER BACKGROUND
+// ============================================================================
+
+// Banner Background - Tema Blue
+.theme-blue .theme-banner-bg {
+  background: rgba(59, 130, 246, 0.08) !important;
+}
+
+// Banner Background - Tema Purple
+.theme-purple .theme-banner-bg {
+  background: rgba(139, 92, 246, 0.08) !important;
+}
+
+// Banner Background - Tema Wine
+.theme-wine .theme-banner-bg {
+  background: rgba(216, 87, 160, 0.08) !important;
+}
+
+// Banner Background - Tema Red
+.theme-red .theme-banner-bg {
+  background: rgba(220, 38, 38, 0.08) !important;
+}
+
+// Banner Background - Tema Orange
+.theme-orange .theme-banner-bg {
+  background: rgba(241, 144, 53, 0.08) !important;
+}
+
+// Banner Background - Tema White
+.theme-white .theme-banner-bg {
+  background: rgba(160, 160, 160, 0.08) !important;
+}
+
+// Banner Background - Tema Green
+.theme-green .theme-banner-bg {
+  background: rgba(16, 185, 129, 0.08) !important;
+}
+
+// Banner Background - Tema Teal
+.theme-teal .theme-banner-bg {
+  background: rgba(20, 184, 166, 0.08) !important;
+}
+
+// Banner Background - Tema Indigo
+.theme-indigo .theme-banner-bg {
+  background: rgba(99, 102, 241, 0.08) !important;
+}
+
+// Banner Background - Tema Yellow
+.theme-yellow .theme-banner-bg {
+  background: rgba(245, 158, 11, 0.08) !important;
+}
+
+// ============================================================================
+// PRIMARY BACKGROUND
+// ============================================================================
+
+// Primary Background - Tema Blue
+.theme-blue .theme-primary-bg {
+  background-color: #3b82f6 !important;
+}
+
+// Primary Background - Tema Purple
+.theme-purple .theme-primary-bg {
+  background-color: #8b5cf6 !important;
+}
+
+// Primary Background - Tema Wine
+.theme-wine .theme-primary-bg {
+  background-color: #d857a0 !important;
+}
+
+// Primary Background - Tema Red
+.theme-red .theme-primary-bg {
+  background-color: #dc2626 !important;
+}
+
+// Primary Background - Tema Orange
+.theme-orange .theme-primary-bg {
+  background-color: #f19035 !important;
+}
+
+// Primary Background - Tema White
+.theme-white .theme-primary-bg {
+  background-color: #a0a0a0 !important;
+}
+
+// Primary Background - Tema Green
+.theme-green .theme-primary-bg {
+  background-color: #10b981 !important;
+}
+
+// Primary Background - Tema Teal
+.theme-teal .theme-primary-bg {
+  background-color: #14b8a6 !important;
+}
+
+// Primary Background - Tema Indigo
+.theme-indigo .theme-primary-bg {
+  background-color: #6366f1 !important;
+}
+
+// Primary Background - Tema Yellow
+.theme-yellow .theme-primary-bg {
+  background-color: #f5c20b !important;
+}
+
+// ============================================================================
+// PRIMARYCARD BACKGROUND
+// ============================================================================
+
+// Primary Card - Tema Blue
+.theme-blue .theme-primary-card-bg {
+  background: linear-gradient(to right, #eff6ff 0%, #dbeafe 100%) !important;
+  border-color: #bfdbfe !important;
+}
+
+// Primary Card - Tema Purple
+.theme-purple .theme-primary-card-bg {
+  background: linear-gradient(to right, #f5f3ff 0%, #e9d5ff 100%) !important;
+  border-color: #e9d5ff !important;
+}
+
+// Primary Card - Tema Wine
+.theme-wine .theme-primary-card-bg {
+  background: linear-gradient(to right, #fdf2f8 0%, #fce7f3 100%) !important;
+  border-color: #fbcfe8 !important;
+}
+
+// Primary Card - Tema Red
+.theme-red .theme-primary-card-bg {
+  background: linear-gradient(to right, #fef2f2 0%, #fee2e2 100%) !important;
+  border-color: #fecaca !important;
+}
+
+// Primary Card - Tema Orange
+.theme-orange .theme-primary-card-bg {
+  background: linear-gradient(to right, #fff7ed 0%, #ffedd5 100%) !important;
+  border-color: #fed7aa !important;
+}
+
+// Primary Card - Tema White
+.theme-white .theme-primary-card-bg {
+  background: linear-gradient(to right, #f9fafb 0%, #f3f4f6 100%) !important;
+  border-color: #e5e7eb !important;
+}
+
+// Primary Card - Tema Green
+.theme-green .theme-primary-card-bg {
+  background: linear-gradient(to right, #f0fdf4 0%, #dcfce7 100%) !important;
+  border-color: #bbf7d0 !important;
+}
+
+// Primary Card - Tema Teal
+.theme-teal .theme-primary-card-bg {
+  background: linear-gradient(to right, #f0fdfa 0%, #ccfbf1 100%) !important;
+  border-color: #99f6e4 !important;
+}
+
+// Primary Card - Tema Indigo
+.theme-indigo .theme-primary-card-bg {
+  background: linear-gradient(to right, #eef2ff 0%, #e0e7ff 100%) !important;
+  border-color: #c7d2fe !important;
+}
+
+// Primary Card - Tema Yellow
+.theme-yellow .theme-primary-card-bg {
+  background: linear-gradient(to right, #fefce8 0%, #fef3c7 100%) !important;
+  border-color: #fde68a !important;
+}
+
+// ============================================================================
+// SECONDARY CARD BACKGROUND
+// ============================================================================
+
+// Secondary Card - Tema Blue
+.theme-blue .theme-secondary-card-bg {
+  background: #f8fbff !important;
+  border-color: #bfdbfe !important;
+}
+
+// Secondary Card - Tema Purple
+.theme-purple .theme-secondary-card-bg {
+  background: #fbfaff !important;
+  border-color: #e9d5ff !important;
+}
+
+// Secondary Card - Tema Wine
+.theme-wine .theme-secondary-card-bg {
+  background: #fff9fc !important;
+  border-color: #fbcfe8 !important;
+}
+
+// Secondary Card - Tema Red
+.theme-red .theme-secondary-card-bg {
+  background: #fef9f9 !important;
+  border-color: #fecaca !important;
+}
+
+// Secondary Card - Tema Orange
+.theme-orange .theme-secondary-card-bg {
+  background: #fdfaf5 !important;
+  border-color: #fed7aa !important;
+}
+
+// Secondary Card - Tema White
+.theme-white .theme-secondary-card-bg {
+  background: #f9fafb !important;
+  border-color: #e5e7eb !important;
+}
+
+// Secondary Card - Tema Green
+.theme-green .theme-secondary-card-bg {
+  background: #f8fcfa !important;
+  border-color: #bbf7d0 !important;
+}
+
+// Secondary Card - Tema Teal
+.theme-teal .theme-secondary-card-bg {
+  background: #f8fefc !important;
+  border-color: #99f6e4 !important;
+}
+
+// Secondary Card - Tema Indigo
+.theme-indigo .theme-secondary-card-bg {
+  background: #fafbff !important;
+  border-color: #c7d2fe !important;
+}
+
+// Secondary Card - Tema Yellow
+.theme-yellow .theme-secondary-card-bg {
+  background: #fffff9 !important;
+  border-color: #fde68a !important;
+}
+
+// ============================================================================
+// DROP BACKGROUND
+// ============================================================================
+
+// Drop Background - Tema Blue
+.theme-blue .theme-drop-bg {
+  border-color: rgba(59, 130, 246, 0.4) !important;
+  background: rgba(59, 130, 246, 0.08) !important;
+  color: #3b82f6 !important;
+}
+
+.theme-blue .theme-drop-bg .theme-drop-pulse {
+  box-shadow:
+    0 0 0 1px rgba(59, 130, 246, 0.3),
+    inset 0 0 20px rgba(59, 130, 246, 0.1) !important;
+}
+
+// Drop Background - Tema Purple
+.theme-purple .theme-drop-bg {
+  border-color: rgba(139, 92, 246, 0.4) !important;
+  background: rgba(139, 92, 246, 0.08) !important;
+  color: #8b5cf6 !important;
+}
+
+.theme-purple .theme-drop-bg .theme-drop-pulse {
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.3),
+    inset 0 0 20px rgba(139, 92, 246, 0.1) !important;
+}
+
+// Drop Background - Tema Wine
+.theme-wine .theme-drop-bg {
+  border-color: rgba(216, 87, 160, 0.4) !important;
+  background: rgba(216, 87, 160, 0.08) !important;
+  color: #d857a0 !important;
+}
+
+.theme-wine .theme-drop-bg .theme-drop-pulse {
+  box-shadow:
+    0 0 0 1px rgba(216, 87, 160, 0.3),
+    inset 0 0 20px rgba(216, 87, 160, 0.1) !important;
+}
+
+// Drop Background - Tema Red
+.theme-red .theme-drop-bg {
+  border-color: rgba(220, 38, 38, 0.4) !important;
+  background: rgba(220, 38, 38, 0.08) !important;
+  color: #dc2626 !important;
+}
+
+.theme-red .theme-drop-bg .theme-drop-pulse {
+  box-shadow:
+    0 0 0 1px rgba(220, 38, 38, 0.3),
+    inset 0 0 20px rgba(220, 38, 38, 0.1) !important;
+}
+
+// Drop Background - Tema Orange
+.theme-orange .theme-drop-bg {
+  border-color: rgba(241, 144, 53, 0.4) !important;
+  background: rgba(241, 144, 53, 0.08) !important;
+  color: #f19035 !important;
+}
+
+.theme-orange .theme-drop-bg .theme-drop-pulse {
+  box-shadow:
+    0 0 0 1px rgba(241, 144, 53, 0.3),
+    inset 0 0 20px rgba(241, 144, 53, 0.1) !important;
+}
+
+// Drop Background - Tema White
+.theme-white .theme-drop-bg {
+  border-color: rgba(160, 160, 160, 0.4) !important;
+  background: rgba(160, 160, 160, 0.08) !important;
+  color: #a0a0a0 !important;
+}
+
+.theme-white .theme-drop-bg .theme-drop-pulse {
+  box-shadow:
+    0 0 0 1px rgba(160, 160, 160, 0.3),
+    inset 0 0 20px rgba(160, 160, 160, 0.1) !important;
+}
+
+// Drop Background - Tema Green
+.theme-green .theme-drop-bg {
+  border-color: rgba(16, 185, 129, 0.4) !important;
+  background: rgba(16, 185, 129, 0.08) !important;
+  color: #10b981 !important;
+}
+
+.theme-green .theme-drop-bg .theme-drop-pulse {
+  box-shadow:
+    0 0 0 1px rgba(16, 185, 129, 0.3),
+    inset 0 0 20px rgba(16, 185, 129, 0.1) !important;
+}
+
+// Drop Background - Tema Teal
+.theme-teal .theme-drop-bg {
+  border-color: rgba(20, 184, 166, 0.4) !important;
+  background: rgba(20, 184, 166, 0.08) !important;
+  color: #14b8a6 !important;
+}
+
+.theme-teal .theme-drop-bg .theme-drop-pulse {
+  box-shadow:
+    0 0 0 1px rgba(20, 184, 166, 0.3),
+    inset 0 0 20px rgba(20, 184, 166, 0.1) !important;
+}
+
+// Drop Background - Tema Indigo
+.theme-indigo .theme-drop-bg {
+  border-color: rgba(99, 102, 241, 0.4) !important;
+  background: rgba(99, 102, 241, 0.08) !important;
+  color: #6366f1 !important;
+}
+
+.theme-indigo .theme-drop-bg .theme-drop-pulse {
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.3),
+    inset 0 0 20px rgba(99, 102, 241, 0.1) !important;
+}
+
+// Drop Background - Tema Yellow
+.theme-yellow .theme-drop-bg {
+  border-color: rgba(245, 158, 11, 0.4) !important;
+  background: rgba(245, 158, 11, 0.08) !important;
+  color: #f5c20b !important;
+}
+
+.theme-yellow .theme-drop-bg .theme-drop-pulse {
+  box-shadow:
+    0 0 0 1px rgba(245, 158, 11, 0.3),
+    inset 0 0 20px rgba(245, 158, 11, 0.1) !important;
+}
+
+// ============================================================================
+// DROP INDICATOR
+// ============================================================================
+
+// Drop Indicator - Tema Blue
+.theme-blue .theme-drop-indicator-line {
+  background: #3b82f6 !important;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.4) !important;
+}
+
+.theme-blue .theme-drop-indicator-highlight {
+  background: #3b82f6 !important;
+}
+
+// Drop Indicator - Tema Purple
+.theme-purple .theme-drop-indicator-line {
+  background: #8b5cf6 !important;
+  box-shadow: 0 0 8px rgba(139, 92, 246, 0.4) !important;
+}
+
+.theme-purple .theme-drop-indicator-highlight {
+  background: #8b5cf6 !important;
+}
+
+// Drop Indicator - Tema Wine
+.theme-wine .theme-drop-indicator-line {
+  background: #d857a0 !important;
+  box-shadow: 0 0 8px rgba(216, 87, 160, 0.4) !important;
+}
+
+.theme-wine .theme-drop-indicator-highlight {
+  background: #d857a0 !important;
+}
+
+// Drop Indicator - Tema Red
+.theme-red .theme-drop-indicator-line {
+  background: #dc2626 !important;
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.4) !important;
+}
+
+.theme-red .theme-drop-indicator-highlight {
+  background: #dc2626 !important;
+}
+
+// Drop Indicator - Tema Orange
+.theme-orange .theme-drop-indicator-line {
+  background: #f19035 !important;
+  box-shadow: 0 0 8px rgba(241, 144, 53, 0.4) !important;
+}
+
+.theme-orange .theme-drop-indicator-highlight {
+  background: #f19035 !important;
+}
+
+// Drop Indicator - Tema White
+.theme-white .theme-drop-indicator-line {
+  background: #a0a0a0 !important;
+  box-shadow: 0 0 8px rgba(160, 160, 160, 0.4) !important;
+}
+
+.theme-white .theme-drop-indicator-highlight {
+  background: #a0a0a0 !important;
+}
+
+// Drop Indicator - Tema Green
+.theme-green .theme-drop-indicator-line {
+  background: #10b981 !important;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4) !important;
+}
+
+.theme-green .theme-drop-indicator-highlight {
+  background: #10b981 !important;
+}
+
+// Drop Indicator - Tema Teal
+.theme-teal .theme-drop-indicator-line {
+  background: #14b8a6 !important;
+  box-shadow: 0 0 8px rgba(20, 184, 166, 0.4) !important;
+}
+
+.theme-teal .theme-drop-indicator-highlight {
+  background: #14b8a6 !important;
+}
+
+// Drop Indicator - Tema Indigo
+.theme-indigo .theme-drop-indicator-line {
+  background: #6366f1 !important;
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.4) !important;
+}
+
+.theme-indigo .theme-drop-indicator-highlight {
+  background: #6366f1 !important;
+}
+
+// Drop Indicator - Tema Yellow
+.theme-yellow .theme-drop-indicator-line {
+  background: #f5c20b !important;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.4) !important;
+}
+
+.theme-yellow .theme-drop-indicator-highlight {
+  background: #f5c20b !important;
+}

@@ -1,0 +1,29 @@
+
+.grid {
+    align-items: stretch;
+}
+
+.cell {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+
+    > * {
+        flex: 1;
+        min-height: 0;
+    }
+}
+
+@include is-tablet-large-down {
+    .grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .cell {
+        height: auto;
+
+        > * {
+            flex: none;
+        }
+    }
+}

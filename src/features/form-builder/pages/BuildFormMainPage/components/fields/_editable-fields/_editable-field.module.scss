@@ -1,0 +1,171 @@
+.editableFieldWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.customTextConfig {
+    width: 55%;
+    line-height: 1.5;
+    min-height: var(--control-height);
+    align-items: center;
+}
+
+.customLongTextConfig {
+    width: 85%;
+    line-height: 1.5 !important;
+    min-height: var(--control-height);
+    resize: none;
+    min-height: 65.6px;
+    align-items: flex-start;
+}
+
+.customNumberConfig {
+    width: 25%;
+    line-height: 1.5;
+    min-width: 200px;
+    min-height: var(--control-height);
+    align-items: center;
+}
+
+.customDropdownConfig {
+    min-width: 25%;
+    max-width: 100%;
+    width: fit-content;
+    gap: 0.5rem;
+    line-height: 1.5;
+    min-height: var(--control-height);
+    align-items: center;
+}
+
+.customInputConfig {
+    @include input-reset;
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    line-height: 1.5;
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    align-self: center;
+
+    &:active,
+    &:focus,
+    &:focus-visible {
+        outline: none !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+}
+
+.customInputWithIconWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-right: 40px !important;
+    min-height: inherit;
+
+    .inputIcon {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        color: #666;
+    }
+}
+
+.editHint {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    font-size: 12px;
+    color: #666;
+    opacity: 0;
+    transition: opacity 0.2s;
+    align-self: flex-end;
+}
+
+.customConfigDisplayTextbox {
+    position: relative;
+    padding: 0.5rem 0.75rem;
+    border: 1px dashed #ccc;
+    border-radius: 0.5rem;
+    cursor: text;
+    background-color: #fafafa;
+    transition: all 0.2s;
+    display: flex;
+    box-sizing: border-box;
+
+    &:hover {
+        border-color: #999;
+        background-color: #f5f5f5;
+
+        .editHint {
+            opacity: 1;
+        }
+    }
+}
+
+.customConfigDisplayLongTextbox {
+    position: relative;
+    padding: 0.5rem 0.75rem;
+    border: 1px dashed #ccc;
+    border-radius: 0.5rem;
+    cursor: text;
+    background-color: #fafafa;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all 0.2s;
+    line-height: inherit;
+
+    &:hover {
+        border-color: #999;
+        background-color: #f5f5f5;
+
+        .editHint {
+            opacity: 1;
+        }
+    }
+}
+
+.customConfigEditTextbox,
+.customConfigEditDatebox {
+    position: relative;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 0.5rem;
+    font-size: 14px;
+    background-color: #fff;
+    font-family: inherit;
+    box-sizing: border-box;
+    display: block;
+    line-height: 1.5;
+}
+
+.previewInputConfig {
+    &:disabled {
+        cursor: auto;
+        background-color: #f5f5f5;
+    }
+}
+
+.displayText {
+    color: #999;
+    line-height: 1.5;
+    font-size: 14px;
+    display: block;
+}
+
+@include is-mobile-down {
+
+    .customNumberConfig,
+    .customTextConfig,
+    .customLongTextConfig {
+        width: 100%;
+    }
+}

@@ -8,7 +8,7 @@ export type HeaderToggleKeys =
   | "auth";
 
 export const useMainPageHeaderBehavior = () => {
-  const { isOpen, toggle, open, close, closeAll, getTriggerRef, getRefCallback, refreshTriggerRef } =
+  const { isOpen, toggle, open, close, closeAll, getTriggerRef, getRefCallback } =
     useMultiToggle();
 
   const make = (key: HeaderToggleKeys) => ({
@@ -17,8 +17,7 @@ export const useMainPageHeaderBehavior = () => {
     close: () => close(key),
     isOpen: isOpen(key),
     triggerRef: getTriggerRef(key),         // para leitura do ref
-    ref: getRefCallback(key),               // callback para passar no ref
-    refreshRef: (el: HTMLElement | null) => refreshTriggerRef(key, el),
+    ref: getRefCallback(key)
   });
 
   return {

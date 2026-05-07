@@ -8,7 +8,7 @@
   justify-content: center;
   pointer-events: none;
   padding-top: env(safe-area-inset-top, 0px);
-  width: calc(100% - var(--app-scrollbar-width, 0px));
+  width: calc(100% - var(--default-scrollbar-width, 0px));
 }
 
 .header-fixed-wrapper > * {

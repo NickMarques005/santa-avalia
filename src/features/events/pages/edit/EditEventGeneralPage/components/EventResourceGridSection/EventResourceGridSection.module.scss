@@ -1,0 +1,20 @@
+
+.gridContainer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+}
+
+@include is-tablet-down {
+  .gridContainer {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+}
+
+@include is-mobile-down {
+  .gridContainer {
+    grid-template-columns: 1fr;
+  }
+}

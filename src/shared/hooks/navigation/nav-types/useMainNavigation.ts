@@ -17,6 +17,9 @@ export const useMainNavigation = () => {
     navigateToProjects: () => navigateTo(MainPaths.PROJECTS),
     hardNavigateToProjects: () => hardNavigateTo(MainPaths.PROJECTS),
 
+    navigateToCollaborators: () => navigateTo(MainPaths.COLLABORATORS),
+    hardNavigateToCollaborators: () => hardNavigateTo(MainPaths.COLLABORATORS),
+
     navigateToHelp: () => navigateTo(MainPaths.HELP),
     hardNavigateToHelp: () => hardNavigateTo(MainPaths.HELP),
 

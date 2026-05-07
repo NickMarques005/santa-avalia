@@ -1,0 +1,34 @@
+$red-dark:  #7f1d1d;
+$red-mid:   #b91c1c;
+$red-vivid: #ef4444;
+$red-light: #fecaca;
+$red-pale:  #fff5f5;
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.chartWrap {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+}
+
+.barLabel {
+    font-size: 12px;
+    font-weight: 700;
+    fill: #374151;
+}
+
+.limitHint {
+    font-size: 0.72rem;
+    color: #9ca3af;
+    font-style: italic;
+    align-self: flex-end;
+    flex-shrink: 0;   /* garante que nunca seja comprimido pelo chartWrap */
+}

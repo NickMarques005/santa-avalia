@@ -1,5 +1,5 @@
 export interface NextEventsHeaderProps {
     title: string;
-    subtitle: string;
+    subtitle?: string;
     actions?: React.ReactNode;
 }

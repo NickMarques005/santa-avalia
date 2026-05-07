@@ -1,0 +1,113 @@
+.textLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    font-weight: 500;
+    line-height: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    background: none;
+    padding: 0;
+    transition: color 0.15s ease, opacity 0.15s ease;
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+}
+
+.buttonReset {
+    font-family: inherit;
+    appearance: none;
+}
+
+.size-xs {
+    font-size: 0.75rem;
+}
+
+.size-sm {
+    font-size: 0.8125rem;
+}
+
+.size-md {
+    font-size: 0.875rem;
+}
+
+.size-lg {
+    font-size: 1rem;
+}
+
+.underline-always {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.underline-hover {
+    text-decoration: none;
+
+    &:hover:not(.disabled) {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+}
+
+.underline-none {
+    text-decoration: none;
+}
+
+.variant-default {
+    color: #3b82f6;
+
+    &:hover:not(.disabled) {
+        color: #2563eb;
+    }
+}
+
+.variant-red {
+    color: #e54646;
+
+    &:hover:not(.disabled) {
+        color: #ca3838;
+    }
+}
+
+.variant-muted {
+    color: #6b7280;
+
+    &:hover:not(.disabled) {
+        color: #374151;
+    }
+}
+
+.variant-black {
+    color: #111827;
+
+    &:hover:not(.disabled) {
+        color: #000000;
+    }
+}
+
+.variant-wine {
+    color: #7c2d3e;
+
+    &:hover:not(.disabled) {
+        color: #5f2031;
+    }
+}
+
+.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+// ── Icon ──────────────────────────────────────────────────────
+
+.icon {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+    flex-shrink: 0;
+}

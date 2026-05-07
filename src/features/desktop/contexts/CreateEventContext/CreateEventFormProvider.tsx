@@ -6,7 +6,7 @@ import { CreateEventFormContext } from "./CreateEventFormContext";
 import { EventMember } from "@/shared/types/features/event/event.types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { DefaultEventForm } from "@/shared/constants/defaults/events/defaultEventForm";
-import { useCancelEventCreationBehavior } from "../../sub-features/workspace/my-events/hooks/useCancelCreationEventBehavior";
+import { useCancelEventCreationBehavior } from "../../subfeatures/workspace/my-events/hooks/useCancelCreationEventBehavior";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 
 export type CreateEventProviderHandle = {

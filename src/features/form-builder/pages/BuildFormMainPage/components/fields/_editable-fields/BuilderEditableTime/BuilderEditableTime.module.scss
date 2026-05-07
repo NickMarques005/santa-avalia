@@ -1,0 +1,21 @@
+.timePreviewWrapper {
+  width: 100%;
+}
+
+.timeBuilder {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .placeholderSection {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .sectionLabel {
+      font-size: 13px;
+      font-weight: 500;
+      color: #666;
+    }
+  }
+}

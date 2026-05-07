@@ -11,3 +11,5 @@ export const breakpoints = {
   desktop: "1680px",
   desktopLarge: "1920px",
 } as const;
+
+export type AppBreakpoint = keyof typeof breakpoints;

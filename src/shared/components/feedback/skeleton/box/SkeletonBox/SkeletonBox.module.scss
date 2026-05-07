@@ -1,0 +1,9 @@
+// SkeletonBox.module.scss
+@use '../../skeleton.tokens' as sk;
+
+.skeleton {
+  @extend %sk-base;
+  display: block;
+  width: 100%;
+  height: 16px;
+}

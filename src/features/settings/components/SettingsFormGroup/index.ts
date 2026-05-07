@@ -1,2 +1,2 @@
-export { default } from "./component";
+export { default } from "./SettingsFormGroup";
 export type { SettingsFormGroupProps } from "./types";

@@ -1,8 +1,7 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { ResponsiveContext } from "./ResponsiveContext";
 import { ResponsiveProviderProps } from "./types";
-import { breakpoints } from "@/shared/styles/utils/breakpoints";
-import { AppBreakpoint } from "@/shared/hooks/ui/useResponsiveStandalone";
+import { breakpoints, AppBreakpoint } from "@/shared/styles/utils/breakpoints";
 
 /** Converte "123px" -> 123 com fallback seguro */
 const parsePx = (value: string) => {

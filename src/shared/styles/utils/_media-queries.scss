@@ -132,6 +132,26 @@
   }
 }
 
+/* MOBILE MEDIUM */
+
+@mixin is-mobile-medium-down {
+  @include is-down('mobile-medium') {
+    @content;
+  }
+}
+
+@mixin is-mobile-medium-up {
+  @include is-up('mobile-medium') {
+    @content;
+  }
+}
+
+@mixin is-mobile-medium-only {
+  @include is-only('mobile-medium') {
+    @content;
+  }
+}
+
 /* MOBILE */
 @mixin is-mobile-down {
   @include is-down('mobile') {

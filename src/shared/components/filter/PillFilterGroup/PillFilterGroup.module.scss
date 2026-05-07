@@ -1,3 +1,4 @@
+
 .filtersContainer {
   display: flex;
   flex-wrap: nowrap;
@@ -6,39 +7,18 @@
   min-width: 0;
 }
 
-.xs .filterButton {
-  padding-inline: 8px;
-  gap: 0.4rem;
-  font-size: 0.82rem;
-}
-.sm .filterButton {
-  padding-inline: 10px;
-  gap: 0.45rem;
-  font-size: 0.88rem;
-}
-.md .filterButton {
-  padding-inline: 12px;
-  gap: 0.5rem;
-  font-size: 0.95rem;
-}
-.lg .filterButton {
-  padding-inline: 14px;
-  gap: 0.6rem;
-  font-size: 1rem;
-}
-
 .filterButton {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  height: var(--control-height);
-  min-height: var(--control-height);
-  padding-inline: var(--control-padding-x);
-  border-radius: var(--control-radius-pill);
-  font-size: var(--control-font-md);
+  height: var(--control-height, 42px);
+  min-height: var(--control-height, 42px);
+  padding-inline: var(--control-padding-x, 12px);
+  border-radius: var(--control-radius-pill, 20px);
+  font-size: var(--control-font-md, 0.95rem);
   font-weight: 500;
   cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  transition: all 0.18s ease;
   white-space: nowrap;
   user-select: none;
   border: none;
@@ -49,7 +29,7 @@
   padding-bottom: 0;
 
   &:focus-visible {
-    box-shadow: var(--control-focus-ring);
+    box-shadow: var(--control-focus-ring, 0 0 0 3px rgba(203, 207, 222, 0.2));
     outline: none;
   }
 
@@ -70,9 +50,41 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--control-icon-size-md);
-  height: var(--control-icon-size-md);
+  width: var(--control-icon-size-md, 16px);
+  height: var(--control-icon-size-md, 16px);
   flex: 0 0 auto;
+}
+
+.xs .filterButton {
+  height: calc(var(--control-height, 42px) - 0.5rem);
+  min-height: calc(var(--control-height, 42px) - 0.5rem);
+  padding-inline: calc(var(--control-padding-x, 12px) - 4px);
+  gap: 0.4rem;
+  font-size: calc(var(--control-font-md, 0.95rem) - 0.13rem);
+}
+
+.sm .filterButton {
+  height: calc(var(--control-height, 42px) - 0.25rem);
+  min-height: calc(var(--control-height, 42px) - 0.25rem);
+  padding-inline: calc(var(--control-padding-x, 12px) - 2px);
+  gap: 0.45rem;
+  font-size: calc(var(--control-font-md, 0.95rem) - 0.07rem);
+}
+
+.md .filterButton {
+  height: var(--control-height, 42px);
+  min-height: var(--control-height, 42px);
+  padding-inline: var(--control-padding-x, 12px);
+  gap: 0.5rem;
+  font-size: var(--control-font-md, 0.95rem);
+}
+
+.lg .filterButton {
+  height: calc(var(--control-height, 42px) + 0.25rem);
+  min-height: calc(var(--control-height, 42px) + 0.25rem);
+  padding-inline: calc(var(--control-padding-x, 12px) + 2px);
+  gap: 0.6rem;
+  font-size: calc(var(--control-font-md, 0.95rem) + 0.05rem);
 }
 
 .filterButton.default {
@@ -83,18 +95,19 @@
 
   &:hover {
     background-color: #f1f1f1;
-    color: #4e3939;
+    color: #4e4e4e;
     transform: translateY(-1px);
   }
 
   &.active {
     background-color: #d32f2f;
-    color: white;
+    color: #ffffff;
     border-color: #d32f2f;
     box-shadow: 0 2px 6px rgba(211, 47, 47, 0.3);
 
     &:hover {
       background-color: #b71c1c;
+      color: #ffffff;
     }
   }
 }
@@ -102,11 +115,12 @@
 .filterButton.outlined {
   background: transparent;
   border: 2px solid #e0e0e0;
-  color: #666;
+  color: #666666;
 
   &:hover {
     border-color: #bdbdbd;
     background: #fafafa;
+    color: #333333;
   }
 
   &.active {
@@ -124,9 +138,9 @@
 }
 
 .filterButton.red {
-  background: #fff;
+  background: #ffffff;
   border: 2px solid #e5e5e5;
-  color: #666;
+  color: #666666;
 
   &:hover {
     border-color: #d32f2f;
@@ -143,6 +157,7 @@
     &:hover {
       background: linear-gradient(135deg, #c62828 0%, #a71515 100%);
       box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
+      color: #ffffff;
     }
   }
 }
@@ -150,47 +165,77 @@
 .filterButton.filled-black {
   background: #f5f5f5;
   border: 1px solid #e0e0e0;
-  color: #333;
+  color: #333333;
 
   &:hover {
     background: #eeeeee;
     border-color: #bdbdbd;
-    color: #000;
+    color: #000000;
   }
 
   &.active {
-    background: linear-gradient(135deg, #333 0%, #111 100%);
-    border-color: #333;
+    background: linear-gradient(135deg, #333333 0%, #111111 100%);
+    border-color: #333333;
     color: #ffffff;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 
     &:hover {
-      background: linear-gradient(135deg, #222 0%, #000 100%);
+      background: linear-gradient(135deg, #222222 0%, #000000 100%);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      color: #ffffff;
     }
   }
 }
 
-.filterButton.category {
-  background: #fff;
+.filterButton.category,
+.filterButton.category-red {
+  background: #ffffff;
   border: 2px solid #e5e5e5;
-  color: #666;
+  color: #666666;
   font-weight: 400;
 
   &:hover {
-    border-color: #ccc;
+    border-color: #cccccc;
     background: #fafafa;
+    color: #333333;
   }
 
   &.active {
-    background: #df2626;
+    background: linear-gradient(135deg, #df2626 0%, #c62020 100%);
     border-color: #ff5e5e;
     color: #ffffff;
     box-shadow: 0 2px 8px rgba(205, 34, 34, 0.12);
 
     &:hover {
-      background: #c62020;
+      background: linear-gradient(135deg, #c62020 0%, #a30f0f 100%);
       border-color: #ff4545;
+      color: #ffffff;
+    }
+  }
+}
+
+.filterButton.category-blue {
+  background: #ffffff;
+  border: 2px solid #e5e5e5;
+  color: #666666;
+  font-weight: 400;
+
+  &:hover {
+    border-color: #cfd1f6;
+    background: #fbfdff;
+    color: #2b43b0;
+  }
+
+  &.active {
+    background: #607cfa;
+    border-color: #324dff;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(40, 70, 144, 0.12);
+
+    &:hover {
+      background: #4f66e6;
+      border-color: #324dff;
+      color: #ffffff;
     }
   }
 }
@@ -201,7 +246,49 @@
   }
 
   .iconWrap {
-    width: calc(var(--control-icon-size-md) * 0.9);
-    height: calc(var(--control-icon-size-md) * 0.9);
+    width: calc(var(--control-icon-size-md, 16px) * 0.9);
+    height: calc(var(--control-icon-size-md, 16px) * 0.9);
+  }
+
+  .xs .filterButton {
+    height: calc(var(--control-height, 42px) - 0.75rem);
+    min-height: calc(var(--control-height, 42px) - 0.75rem);
+    padding-inline: calc(var(--control-padding-x, 12px) - 6px);
+    gap: 0.3rem;
+    font-size: calc(var(--control-font-md, 0.95rem) - 0.17rem);
+  }
+
+  .sm .filterButton {
+    height: calc(var(--control-height, 42px) - 0.5rem);
+    min-height: calc(var(--control-height, 42px) - 0.5rem);
+    padding-inline: calc(var(--control-padding-x, 12px) - 4px);
+    gap: 0.35rem;
+    font-size: calc(var(--control-font-md, 0.95rem) - 0.11rem);
+  }
+
+  .md .filterButton {
+    height: calc(var(--control-height, 42px) - 0.25rem);
+    min-height: calc(var(--control-height, 42px) - 0.25rem);
+    padding-inline: calc(var(--control-padding-x, 12px) - 2px);
+    gap: 0.4rem;
+    font-size: calc(var(--control-font-md, 0.95rem) - 0.05rem);
+  }
+
+  .lg .filterButton {
+    height: var(--control-height, 42px);
+    min-height: var(--control-height, 42px);
+    padding-inline: var(--control-padding-x, 12px);
+    gap: 0.5rem;
+    font-size: var(--control-font-md, 0.95rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filterButton {
+    transition: none;
+    
+    &:active {
+      transform: none;
+    }
   }
 }

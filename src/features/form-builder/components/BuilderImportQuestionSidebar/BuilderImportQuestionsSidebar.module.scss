@@ -1,0 +1,22 @@
+.sidebar {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 360px;
+    height: 100%;
+    background: #ffffff;
+    border-left: 1px solid #e2e8f0;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.08);
+    z-index: $z-index-sidebar-local;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+@include is-tablet-small-down {
+  .sidebar {
+    width: 100%;
+    max-width: 320px;
+  }
+}

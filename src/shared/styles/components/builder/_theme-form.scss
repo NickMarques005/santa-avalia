@@ -1,0 +1,323 @@
+// _theme-form.scss
+
+// ============================================================================
+// REQUIRED BUTTON
+// ============================================================================
+
+// Required Button - Tema Blue
+.theme-blue .theme-required-btn {
+  background-color: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #3b82f6 !important;
+}
+
+.theme-blue .theme-required-btn:hover,
+.theme-blue .theme-required-btn:focus-visible {
+  background-color: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #3b82f6 !important;
+}
+
+// Required Button - Tema Purple
+.theme-purple .theme-required-btn {
+  background-color: #faf5ff !important;
+  border-color: #e9d5ff !important;
+  color: #a855f7 !important;
+}
+
+.theme-purple .theme-required-btn:hover,
+.theme-purple .theme-required-btn:focus-visible {
+  background-color: #faf5ff !important;
+  border-color: #e9d5ff !important;
+  color: #a855f7 !important;
+}
+
+// Required Button - Tema Wine
+.theme-wine .theme-required-btn {
+  background-color: #fdf2f8 !important;
+  border-color: #fbcfe8 !important;
+  color: #d857a0 !important;
+}
+
+.theme-wine .theme-required-btn:hover,
+.theme-wine .theme-required-btn:focus-visible {
+  background-color: #fdf2f8 !important;
+  border-color: #fbcfe8 !important;
+  color: #d857a0 !important;
+}
+
+// Required Button - Tema Red
+.theme-red .theme-required-btn {
+  background-color: #fef2f2 !important;
+  border-color: #fecaca !important;
+  color: #dc2626 !important;
+}
+
+.theme-red .theme-required-btn:hover,
+.theme-red .theme-required-btn:focus-visible {
+  background-color: #fef2f2 !important;
+  border-color: #fecaca !important;
+  color: #dc2626 !important;
+}
+
+// Required Button - Tema Orange
+.theme-orange .theme-required-btn {
+  background-color: #fff7ed !important;
+  border-color: #fed7aa !important;
+  color: #f97316 !important;
+}
+
+.theme-orange .theme-required-btn:hover,
+.theme-orange .theme-required-btn:focus-visible {
+  background-color: #fff7ed !important;
+  border-color: #fed7aa !important;
+  color: #f97316 !important;
+}
+
+// Required Button - Tema White
+.theme-white .theme-required-btn {
+  background-color: #f9f9f9 !important;
+  border-color: #e0e0e0 !important;
+  color: #a0a0a0 !important;
+}
+
+.theme-white .theme-required-btn:hover,
+.theme-white .theme-required-btn:focus-visible {
+  background-color: #f9f9f9 !important;
+  border-color: #e0e0e0 !important;
+  color: #a0a0a0 !important;
+}
+
+// Required Button - Tema Green
+.theme-green .theme-required-btn {
+  background-color: #f0fdf4 !important;
+  border-color: #bbf7d0 !important;
+  color: #10b981 !important;
+}
+
+.theme-green .theme-required-btn:hover,
+.theme-green .theme-required-btn:focus-visible {
+  background-color: #f0fdf4 !important;
+  border-color: #bbf7d0 !important;
+  color: #10b981 !important;
+}
+
+// Required Button - Tema Teal
+.theme-teal .theme-required-btn {
+  background-color: #f0fdfa !important;
+  border-color: #99f6e4 !important;
+  color: #14b8a6 !important;
+}
+
+.theme-teal .theme-required-btn:hover,
+.theme-teal .theme-required-btn:focus-visible {
+  background-color: #f0fdfa !important;
+  border-color: #99f6e4 !important;
+  color: #14b8a6 !important;
+}
+
+// Required Button - Tema Indigo
+.theme-indigo .theme-required-btn {
+  background-color: #eef2ff !important;
+  border-color: #c7d2fe !important;
+  color: #6366f1 !important;
+}
+
+.theme-indigo .theme-required-btn:hover,
+.theme-indigo .theme-required-btn:focus-visible {
+  background-color: #eef2ff !important;
+  border-color: #c7d2fe !important;
+  color: #6366f1 !important;
+}
+
+// Required Button - Tema Yellow
+.theme-yellow .theme-required-btn {
+  background-color: #fefce8 !important;
+  border-color: #fde68a !important;
+  color: #f59e0b !important;
+}
+
+.theme-yellow .theme-required-btn:hover,
+.theme-yellow .theme-required-btn:focus-visible {
+  background-color: #fefce8 !important;
+  border-color: #fde68a !important;
+  color: #f59e0b !important;
+}
+
+// ============================================================================
+// DROPDOWN OPTION ACTIVE
+// ============================================================================
+
+// Dropdown Active - Tema Blue
+.theme-blue .theme-dropdown-option-active {
+  background-color: #dbeafe !important;
+  color: #1e40af !important;
+  &:hover { background-color: #dbeafe !important; }
+}
+
+.theme-blue .theme-dropdown-option-active * {
+  color: inherit !important;
+}
+
+// Dropdown Active - Tema Purple
+.theme-purple .theme-dropdown-option-active {
+  background-color: #f1dcfc !important;
+  color: #751cb9 !important;
+  &:hover { background-color: #f1dcfc !important; }
+}
+
+.theme-purple .theme-dropdown-option-active * {
+  color: inherit !important;
+}
+
+// Dropdown Active - Tema Wine
+.theme-wine .theme-dropdown-option-active {
+  background-color: #fcdcf6 !important;
+  color: #ae1cb9 !important;
+  &:hover { background-color: #fcdcf6 !important; }
+}
+
+.theme-wine .theme-dropdown-option-active * {
+  color: inherit !important;
+}
+
+// Dropdown Active - Tema Red
+.theme-red .theme-dropdown-option-active {
+  background-color: #fcdcdc !important;
+  color: #b91c1c !important;
+  &:hover { background-color: #fcdcdc !important; }
+}
+
+.theme-red .theme-dropdown-option-active * {
+  color: inherit !important;
+}
+
+// Dropdown Active - Tema Orange
+.theme-orange .theme-dropdown-option-active {
+  background-color: #fce8dc !important;
+  color: #b9601c !important;
+  &:hover { background-color: #fce8dc !important; }
+}
+
+.theme-orange .theme-dropdown-option-active * {
+  color: inherit !important;
+}
+
+// Dropdown Active - Tema White
+.theme-white .theme-dropdown-option-active {
+  background-color: #f3f3f3 !important;
+  color: #111827 !important;
+  &:hover { background-color: #f3f3f3 !important; }
+}
+
+.theme-white .theme-dropdown-option-active * {
+  color: inherit !important;
+}
+
+// Dropdown Active - Tema Green
+.theme-green .theme-dropdown-option-active {
+  background-color: #d1fae5 !important;
+  color: #065f46 !important;
+  &:hover { background-color: #d1fae5 !important; }
+}
+
+.theme-green .theme-dropdown-option-active * {
+  color: inherit !important;
+}
+
+// Dropdown Active - Tema Teal
+.theme-teal .theme-dropdown-option-active {
+  background-color: #ccfbf1 !important;
+  color: #115e59 !important;
+  &:hover { background-color: #ccfbf1 !important; }
+}
+
+.theme-teal .theme-dropdown-option-active * {
+  color: inherit !important;
+}
+
+// Dropdown Active - Tema Indigo
+.theme-indigo .theme-dropdown-option-active {
+  background-color: #e0e7ff !important;
+  color: #3730a3 !important;
+  &:hover { background-color: #e0e7ff !important; }
+}
+
+.theme-indigo .theme-dropdown-option-active * {
+  color: inherit !important;
+}
+
+// Dropdown Active - Tema Yellow
+.theme-yellow .theme-dropdown-option-active {
+  background-color: #fef3c7 !important;
+  color: #92400e !important;
+  &:hover { background-color: #fef3c7 !important; }
+}
+
+.theme-yellow .theme-dropdown-option-active * {
+  color: inherit !important;
+}
+
+// ============================================================================
+// INPUT BORDER FOCUS
+// ============================================================================
+
+// Input Border - Tema Blue
+.theme-blue .theme-input-border:has(textarea:focus),
+.theme-blue .theme-input-border:has(input:focus) {
+  border-bottom-color: #3b82f6;
+}
+
+// Input Border - Tema Purple
+.theme-purple .theme-input-border:has(textarea:focus),
+.theme-purple .theme-input-border:has(input:focus) {
+  border-bottom-color: #8b5cf6;
+}
+
+// Input Border - Tema Wine
+.theme-wine .theme-input-border:has(textarea:focus),
+.theme-wine .theme-input-border:has(input:focus) {
+  border-bottom-color: #d857a0;
+}
+
+// Input Border - Tema Red
+.theme-red .theme-input-border:has(textarea:focus),
+.theme-red .theme-input-border:has(input:focus) {
+  border-bottom-color: #dc2626;
+}
+
+// Input Border - Tema Orange
+.theme-orange .theme-input-border:has(textarea:focus),
+.theme-orange .theme-input-border:has(input:focus) {
+  border-bottom-color: #f19035;
+}
+
+// Input Border - Tema White
+.theme-white .theme-input-border:has(textarea:focus),
+.theme-white .theme-input-border:has(input:focus) {
+  border-bottom-color: #a0a0a0;
+}
+
+// Input Border - Tema Green
+.theme-green .theme-input-border:has(textarea:focus),
+.theme-green .theme-input-border:has(input:focus) {
+  border-bottom-color: #10b981;
+}
+
+// Input Border - Tema Teal
+.theme-teal .theme-input-border:has(textarea:focus),
+.theme-teal .theme-input-border:has(input:focus) {
+  border-bottom-color: #14b8a6;
+}
+
+// Input Border - Tema Indigo
+.theme-indigo .theme-input-border:has(textarea:focus),
+.theme-indigo .theme-input-border:has(input:focus) {
+  border-bottom-color: #6366f1;
+}
+
+// Input Border - Tema Yellow
+.theme-yellow .theme-input-border:has(textarea:focus),
+.theme-yellow .theme-input-border:has(input:focus) {
+  border-bottom-color: #f59e0b;
+}

@@ -1,0 +1,269 @@
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border: none;
+    line-height: 1;
+    position: relative;
+    overflow: visible;
+    box-sizing: border-box;
+    font-family: inherit;
+    appearance: none;
+    text-decoration: none;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s,
+        transform 0.15s,
+        opacity 0.15s;
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+    &:active:not(:disabled) {
+        transform: scale(0.97);
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+        opacity: 0.45;
+        cursor: not-allowed;
+        pointer-events: none;
+        transform: none !important;
+        filter: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:active {
+            transform: none;
+        }
+    }
+}
+
+.content {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    visibility: visible;
+}
+
+.loading .content {
+    visibility: hidden;
+}
+
+.loaderOverlay {
+    position: absolute;
+    inset: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    color: inherit;
+}
+
+.loadingText {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    color: inherit;
+}
+
+.iconLeft,
+.iconRight {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    flex-shrink: 0;
+}
+
+.label {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.iconOnly {
+    padding: 0;
+
+    &.size-xs {
+        width: $size-xs-height;
+        min-width: $size-xs-height;
+    }
+
+    &.size-sm {
+        width: $size-sm-height;
+        min-width: $size-sm-height;
+    }
+
+    &.size-md {
+        width: $size-md-height;
+        min-width: $size-md-height;
+    }
+
+    &.size-lg {
+        width: $size-lg-height;
+        min-width: $size-lg-height;
+    }
+
+    &.size-xl {
+        width: $size-xl-height;
+        min-width: $size-xl-height;
+    }
+}
+
+.size-xs {
+    height: $size-xs-height;
+    padding-inline: $size-xs-padding;
+    font-size: 0.75rem;
+}
+
+.size-sm {
+    height: $size-sm-height;
+    padding-inline: $size-sm-padding;
+    font-size: 0.8rem;
+}
+
+.size-md {
+    height: $size-md-height;
+    padding-inline: $size-md-padding;
+    font-size: 0.9rem;
+}
+
+.size-lg {
+    height: $size-lg-height;
+    padding-inline: $size-lg-padding;
+    font-size: 1rem;
+}
+
+.size-xl {
+    height: $size-xl-height;
+    padding-inline: $size-xl-padding;
+    font-size: 1.0625rem;
+}
+
+.radius-square {
+    border-radius: $radius-square;
+}
+
+.radius-rounded {
+    border-radius: $radius-rounded;
+}
+
+.radius-pill {
+    border-radius: $radius-pill;
+}
+
+.radius-circle {
+    border-radius: $radius-circle;
+}
+
+// Primary
+.scheme-primary.variant-filled {
+    @include btn-primary-filled;
+}
+
+.scheme-primary.variant-outline {
+    @include btn-primary-outline;
+}
+
+.scheme-primary.variant-ghost {
+    @include btn-primary-ghost;
+}
+
+.scheme-primary.variant-glass {
+    @include btn-primary-glass;
+}
+
+// Neutral
+.scheme-neutral.variant-filled {
+    @include btn-neutral-filled;
+}
+
+.scheme-neutral.variant-outline {
+    @include btn-neutral-outline;
+}
+
+.scheme-neutral.variant-ghost {
+    @include btn-neutral-ghost;
+}
+
+.scheme-neutral.variant-glass {
+    @include btn-neutral-glass;
+}
+
+// White
+.scheme-white.variant-filled {
+    @include btn-white-filled;
+}
+
+.scheme-white.variant-outline {
+    @include btn-white-outline;
+}
+
+.scheme-white.variant-ghost {
+    @include btn-white-ghost;
+}
+
+.scheme-white.variant-glass {
+    @include btn-white-glass;
+}
+
+// Action
+.scheme-action.variant-filled {
+    @include btn-action-filled;
+}
+
+.scheme-action.variant-outline {
+    @include btn-action-outline;
+}
+
+.scheme-action.variant-ghost {
+    @include btn-action-ghost;
+}
+
+.scheme-action.variant-glass {
+    @include btn-action-glass;
+}
+
+// Admin
+.scheme-admin.variant-filled {
+    @include btn-admin-filled;
+}
+
+.scheme-admin.variant-outline {
+    @include btn-admin-outline;
+}
+
+.scheme-admin.variant-ghost {
+    @include btn-admin-ghost;
+}
+
+.scheme-admin.variant-glass {
+    @include btn-admin-glass;
+}
+
+// Danger
+.scheme-danger.variant-filled {
+    @include btn-danger-filled;
+}
+
+.scheme-danger.variant-outline {
+    @include btn-danger-outline;
+}
+
+.scheme-danger.variant-ghost {
+    @include btn-danger-ghost;
+}

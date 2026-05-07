@@ -1,0 +1,112 @@
+.rubricSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.rubricHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rubricInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.titleContainer {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.rubricLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.rubricBadge {
+  padding: 2px 8px;
+  background: #dbeafe;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #a8a8a8;
+}
+
+.rubricLevelsPreview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+.rubricLevelItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 14px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.levelInfo {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.levelNumber {
+  font-weight: 600;
+  color: #6b7280;
+  min-width: 18px;
+}
+
+.levelLabel {
+  flex: 1;
+  color: #374151;
+  font-weight: 500;
+}
+
+.levelPoints {
+  font-weight: 600;
+  color: #a8a8a8;
+  white-space: nowrap;
+}
+
+@include is-mobile-large-down {
+  .rubricLevelsPreview {
+    padding: 0.15rem;
+    gap: 0;
+  }
+  
+  .rubricLevelItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    border-bottom: 1px solid #e5e7eb;
+    padding-block: 0.5rem;
+  }
+
+  .levelInfo {
+    gap: 0.1rem;
+  }
+
+  .rubricInfo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .levelPoints {
+    font-size: 13px;
+    align-self: flex-end;
+  }
+}

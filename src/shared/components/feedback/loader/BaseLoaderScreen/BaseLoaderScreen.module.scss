@@ -1,0 +1,181 @@
+.loadingScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-index-app-loading-overlay;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.preventInteraction {
+  pointer-events: auto;
+  cursor: wait;
+
+  * {
+    pointer-events: none;
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  animation: scaleIn 0.3s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  width: fit-content;
+  height: fit-content;
+}
+
+.messageContainer {
+  top: -140px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.messageWrapper {
+  padding: 12px 24px;
+  border-radius: 8px;
+}
+
+.message {
+  font-size: 16px;
+  font-weight: 500;
+  color: #fdfdfd;
+  text-align: center;
+  margin: 0;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.dots {
+  display: inline-flex;
+  margin-left: 2px;
+}
+
+.dot {
+  animation: dotBlink 1.4s infinite;
+  opacity: 0;
+
+  &:nth-child(1) {
+    animation-delay: 0s;
+  }
+
+  &:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  &:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+}
+
+@keyframes dotBlink {
+  0%, 20% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.progressWrapper {
+  width: 280px;
+  max-width: 90vw;
+}
+
+.customProgressFill {
+  background-color: #f44242 !important;
+
+  &.customAnimated {
+    background: linear-gradient(
+      90deg,
+      #f44242 0%,
+      #f57d7d 50%,
+      #f44242 100%
+    ) !important;
+    background-size: 200% 100% !important;
+    animation: customProgressShimmer 2s infinite !important;
+  }
+}
+
+@keyframes customProgressShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@include is-tablet-small-down {
+  .content {
+    gap: 20px;
+  }
+
+  .messageWrapper {
+    padding: 10px 20px;
+    max-width: 90vw;
+  }
+
+  .message {
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  .progressWrapper {
+    width: 240px;
+  }
+}

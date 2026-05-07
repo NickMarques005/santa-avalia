@@ -1,0 +1,290 @@
+.resizableWrapper {
+  display: inline-block;
+  position: relative;
+  width: 100%;
+  overflow: visible;
+
+  &.isResizing {
+    user-select: none;
+    * {
+      user-select: none;
+      pointer-events: none;
+    }
+  }
+}
+
+.resizableContainer {
+  position: relative;
+  width: 100%;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  transition: border-color 0.2s ease;
+  overflow: visible;
+
+  &:hover {
+    border-color: #e8eaed;
+  }
+
+  .isResizing & {
+    border-color: #1a73e8;
+  }
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  border-radius: 2px;
+}
+
+
+.resizeHandle {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: $z-index-handle-bar-resize-image;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  touch-action: none;
+
+  .resizableContainer:hover &,
+  .isResizing & {
+    opacity: 1;
+  }
+
+  &.active {
+    opacity: 1 !important;
+  }
+
+  &.handle-w,
+  &.handle-e {
+    top: 0;
+    bottom: 0;
+    width: 24px;
+    cursor: ew-resize;
+  }
+
+  &.handle-w {
+    left: -12px;
+  }
+
+  &.handle-e {
+    right: -12px;
+  }
+
+  &.handle-n,
+  &.handle-s {
+    left: 0;
+    right: 0;
+    height: 24px;
+    cursor: ns-resize;
+  }
+
+  &.handle-n {
+    top: -12px;
+  }
+
+  &.handle-s {
+    bottom: -12px;
+  }
+
+  &.handle-nw,
+  &.handle-ne,
+  &.handle-sw,
+  &.handle-se {
+    width: 24px;
+    height: 24px;
+  }
+
+  &.handle-nw {
+    top: -12px;
+    left: -12px;
+    cursor: nwse-resize;
+  }
+
+  &.handle-ne {
+    top: -12px;
+    right: -12px;
+    cursor: nesw-resize;
+  }
+
+  &.handle-sw {
+    bottom: -12px;
+    left: -12px;
+    cursor: nesw-resize;
+  }
+
+  &.handle-se {
+    bottom: -12px;
+    right: -12px;
+    cursor: nwse-resize;
+  }
+
+  &:hover .handleBar,
+  &.active .handleBar {
+    background: #1a73e8;
+    box-shadow: 0 2px 6px rgba(26, 115, 232, 0.4);
+    transform: scale(1.1);
+  }
+
+  &:hover .cornerDot,
+  &.active .cornerDot {
+    background: #1a73e8;
+    box-shadow: 0 2px 6px rgba(26, 115, 232, 0.4);
+    transform: scale(1.15);
+  }
+}
+
+.handleBar {
+  background: #5f6368;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(60, 64, 67, 0.4);
+
+  .horizontal & {
+    width: 6px;
+    height: 60px;
+  }
+
+  .vertical & {
+    width: 60px;
+    height: 6px;
+  }
+}
+
+.cornerDot {
+  width: 14px;
+  height: 14px;
+  background: #5f6368;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(60, 64, 67, 0.4);
+}
+
+.sizeIndicator {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(32, 33, 36, 0.95);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: $z-index-resize-image-indicator;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@include is-tablet-small-down {
+  .resizeHandle {
+    &.handle-w,
+    &.handle-e {
+      width: 32px;
+    }
+
+    &.handle-w {
+      left: -16px;
+    }
+
+    &.handle-e {
+      right: -16px;
+    }
+
+    &.handle-n,
+    &.handle-s {
+      height: 32px;
+    }
+
+    &.handle-n {
+      top: -16px;
+    }
+
+    &.handle-s {
+      bottom: -16px;
+    }
+
+    &.handle-nw,
+    &.handle-ne,
+    &.handle-sw,
+    &.handle-se {
+      width: 32px;
+      height: 32px;
+    }
+
+    &.handle-nw {
+      top: -16px;
+      left: -16px;
+    }
+
+    &.handle-ne {
+      top: -16px;
+      right: -16px;
+    }
+
+    &.handle-sw {
+      bottom: -16px;
+      left: -16px;
+    }
+
+    &.handle-se {
+      bottom: -16px;
+      right: -16px;
+    }
+  }
+
+  .handleBar {
+    .horizontal & {
+      width: 8px;
+      height: 70px;
+    }
+
+    .vertical & {
+      width: 70px;
+      height: 8px;
+    }
+  }
+
+  .cornerDot {
+    width: 16px;
+    height: 16px;
+    border-width: 3px;
+  }
+
+  .sizeIndicator {
+    font-size: 12px;
+    padding: 5px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resizableContainer,
+  .resizeHandle,
+  .handleBar,
+  .cornerDot {
+    transition: none;
+  }
+
+  .sizeIndicator {
+    animation: none;
+  }
+}

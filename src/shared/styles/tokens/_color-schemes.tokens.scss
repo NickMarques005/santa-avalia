@@ -1,0 +1,176 @@
+// Scheme: primary
+
+$btn-primary-filled-bg: #e03030;
+$btn-primary-filled-color: #ffffff;
+$btn-primary-filled-border: none;
+$btn-primary-filled-hover-bg: #e84444;
+$btn-primary-filled-shadow: 0 2px 8px rgba(224, 48, 48, 0.18);
+
+$btn-primary-outline-bg: transparent;
+$btn-primary-outline-color: #e03030;
+$btn-primary-outline-border: 1.5px solid #d38d8d;
+$btn-primary-outline-hover-bg: rgba(172, 48, 48, 0.08);
+$btn-primary-outline-hover-border: 1.5px solid #e84444;
+
+$btn-primary-ghost-bg: transparent;
+$btn-primary-ghost-color: #e03030;
+$btn-primary-ghost-border: none;
+$btn-primary-ghost-hover-bg: rgba(224, 48, 48, 0.06);
+
+$btn-primary-glass-bg: rgba(255, 27, 27, 0.1);
+$btn-primary-glass-color: #e03030;
+$btn-primary-glass-border: 1px solid rgba(224, 48, 48, 0.22);
+$btn-primary-glass-hover-bg: rgba(224, 48, 48, 0.17);
+$btn-primary-glass-hover-border: 1px solid rgba(224, 48, 48, 0.50);
+
+// Scheme: neutral
+
+$btn-neutral-filled-bg: #1f2937;
+$btn-neutral-filled-color: #ffffff;
+$btn-neutral-filled-border: none;
+$btn-neutral-filled-hover-bg: #111827;
+$btn-neutral-filled-shadow: 0 4px 14px rgba(17, 24, 39, 0.18);
+
+$btn-neutral-outline-bg: transparent;
+$btn-neutral-outline-color: #111827;
+$btn-neutral-outline-border: 1.5px solid #d1d5db;
+$btn-neutral-outline-hover-bg: rgba(17, 24, 39, 0.04);
+$btn-neutral-outline-hover-border: 1.5px solid #9ca3af;
+
+$btn-neutral-ghost-bg: transparent;
+$btn-neutral-ghost-color: #545e6e;
+$btn-neutral-ghost-border: none;
+$btn-neutral-ghost-hover-bg: rgba(17, 24, 39, 0.05);
+$btn-neutral-ghost-hover-color: #374151;
+
+$btn-neutral-glass-bg: rgba(17, 24, 39, 0.07);
+$btn-neutral-glass-color: #374151;
+$btn-neutral-glass-border: 1px solid rgba(17, 24, 39, 0.15);
+$btn-neutral-glass-hover-bg: rgba(17, 24, 39, 0.12);
+$btn-neutral-glass-hover-border: 1px solid rgba(17, 24, 39, 0.28);
+
+// Scheme: white
+
+$btn-white-filled-bg: #ffffff;
+$btn-white-filled-color: #1f2937;
+$btn-white-filled-border: 1.5px solid #d1d5db;
+$btn-white-filled-hover-bg: #f1f5f9;
+$btn-white-filled-hover-border: 1.5px solid #9ca3af;
+
+$btn-white-outline-bg: transparent;
+$btn-white-outline-color: #ffffff;
+$btn-white-outline-border: 1.5px solid rgba(255, 255, 255, 0.6);
+$btn-white-outline-hover-bg: rgba(255, 255, 255, 0.10);
+$btn-white-outline-hover-border: 1.5px solid #ffffff;
+
+$btn-white-ghost-bg: transparent;
+$btn-white-ghost-color: rgba(255, 255, 255, 0.85);
+$btn-white-ghost-border: none;
+$btn-white-ghost-hover-bg: rgba(255, 255, 255, 0.10);
+$btn-white-ghost-hover-color: #ffffff;
+
+$btn-white-glass-bg: rgba(255, 255, 255, 0.12);
+$btn-white-glass-color: #ffffff;
+$btn-white-glass-border: 1px solid rgba(255, 255, 255, 0.25);
+$btn-white-glass-hover-bg: rgba(255, 255, 255, 0.20);
+$btn-white-glass-hover-border: 1px solid rgba(255, 255, 255, 0.55);
+
+// Scheme: action
+
+$btn-action-filled-bg: linear-gradient(90deg, rgb(217, 105, 105), rgb(186, 59, 139));
+$btn-action-filled-color: #ffffff;
+$btn-action-filled-border: none;
+$btn-action-filled-hover-bg: linear-gradient(90deg, rgb(227, 115, 115), rgb(196, 69, 149));
+$btn-action-filled-shadow: 0 8px 22px rgba(186, 59, 139, 0.22);
+
+$btn-action-outline-bg: transparent;
+$btn-action-outline-color: #841c1c;
+$btn-action-outline-border: 2px solid #c0392b;
+$btn-action-outline-hover-bg: rgba(200, 50, 50, 0.06);
+
+$btn-action-ghost-bg: transparent;
+$btn-action-ghost-color: #c0392b;
+$btn-action-ghost-border: none;
+$btn-action-ghost-hover-bg: rgba(200, 50, 50, 0.06);
+
+$btn-action-glass-bg: rgba(200, 50, 50, 0.09);
+$btn-action-glass-color: #c0392b;
+$btn-action-glass-border: 1px solid rgba(200, 50, 50, 0.22);
+$btn-action-glass-hover-bg: rgba(200, 50, 50, 0.16);
+$btn-action-glass-hover-border: 1px solid rgba(200, 50, 50, 0.48);
+
+// Scheme: admin
+
+$btn-admin-filled-bg: linear-gradient(135deg, #483ed6 0%, #5184dd 100%);
+$btn-admin-filled-color: #ffffff;
+$btn-admin-filled-border: none;
+$btn-admin-filled-hover-bg: linear-gradient(135deg, #6644e0 0%, #5988d9 100%);
+$btn-admin-filled-shadow: 0 8px 22px rgba(37, 117, 252, 0.18);
+
+$btn-admin-outline-bg: transparent;
+$btn-admin-outline-color: #483ed6;
+$btn-admin-outline-border: 1.5px solid #a9a4ec;
+$btn-admin-outline-hover-bg: rgba(72, 62, 214, 0.07);
+$btn-admin-outline-hover-border: 1.5px solid #483ed6;
+
+$btn-admin-ghost-bg: transparent;
+$btn-admin-ghost-color: #483ed6;
+$btn-admin-ghost-border: none;
+$btn-admin-ghost-hover-bg: rgba(72, 62, 214, 0.07);
+
+$btn-admin-glass-bg: rgba(72, 62, 214, 0.09);
+$btn-admin-glass-color: #483ed6;
+$btn-admin-glass-border: 1px solid rgba(72, 62, 214, 0.22);
+$btn-admin-glass-hover-bg: rgba(72, 62, 214, 0.16);
+$btn-admin-glass-hover-border: 1px solid rgba(72, 62, 214, 0.48);
+
+// Scheme: danger
+
+$btn-danger-filled-bg: #f21212;
+$btn-danger-filled-color: #ffffff;
+$btn-danger-filled-border: none;
+$btn-danger-filled-hover-bg: #ff0f0f;
+$btn-danger-filled-shadow: 0 4px 16px rgba(196, 26, 26, 0.40);
+
+$btn-danger-outline-bg: transparent;
+$btn-danger-outline-color: #f21212;
+$btn-danger-outline-border: 1.5px solid #f21212;
+$btn-danger-outline-hover-bg: #f21212;
+$btn-danger-outline-hover-color: #ffffff;
+$btn-danger-outline-shadow: 0 4px 14px rgba(196, 26, 26, 0.28);
+
+$btn-danger-ghost-bg: transparent;
+$btn-danger-ghost-color: #f21212;
+$btn-danger-ghost-border: none;
+$btn-danger-ghost-hover-bg: rgba(196, 26, 26, 0.08);
+
+$btn-danger-glass-bg: rgba(196, 26, 26, 0.10);
+$btn-danger-glass-color: #f21212;
+$btn-danger-glass-border: 1px solid rgba(196, 26, 26, 0.28);
+$btn-danger-glass-hover-bg: rgba(196, 26, 26, 0.18);
+$btn-danger-glass-hover-border: 1px solid rgba(196, 26, 26, 0.55);
+
+// Scheme: Success
+
+$btn-success-filled-bg: #16a34a;
+$btn-success-filled-color: #ffffff;
+$btn-success-filled-border: none;
+$btn-success-filled-hover-bg: #15803d;
+$btn-success-filled-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
+
+$btn-success-outline-bg: transparent;
+$btn-success-outline-color: #16a34a;
+$btn-success-outline-border: 1.5px solid #86efac;
+$btn-success-outline-hover-bg: rgba(22, 163, 74, 0.07);
+$btn-success-outline-hover-border: 1.5px solid #16a34a;
+
+$btn-success-ghost-bg: transparent;
+$btn-success-ghost-color: #16a34a;
+$btn-success-ghost-border: none;
+$btn-success-ghost-hover-bg: rgba(22, 163, 74, 0.07);
+
+$btn-success-glass-bg: rgba(22, 163, 74, 0.09);
+$btn-success-glass-color: #16a34a;
+$btn-success-glass-border: 1px solid rgba(22, 163, 74, 0.24);
+$btn-success-glass-hover-bg: rgba(22, 163, 74, 0.16);
+$btn-success-glass-hover-border: 1px solid rgba(22, 163, 74, 0.52);

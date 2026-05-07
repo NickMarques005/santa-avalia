@@ -3,20 +3,14 @@ export type ViewMetaBase<ViewType extends string> = {
   id: ViewType;
   title: string;
   description: string;
-  icon: string;
+  icon: ReactNode;
   [key: string]: unknown;
 };
-
-export type ViewMeta<
-  ViewType extends string = string,
-  Extra extends Record<string, unknown> = Record<string, unknown>
-> = ViewMetaBase<ViewType> & Extra;
-
+export type ViewMeta<ViewType extends string = string, Extra extends Record<string, unknown> = Record<string, unknown>> = ViewMetaBase<ViewType> & Extra;
 export type NavHistoryItem<ViewType extends string> = {
   view: ViewType;
   ts: number;
 };
-
 export interface InternalNavigationState<ViewType extends string> {
   currentView: ViewType;
   history: NavHistoryItem<ViewType>[];
@@ -26,10 +20,7 @@ export interface InternalNavigationState<ViewType extends string> {
 /**
  * API exposta pelo provider / hook.
  */
-export interface InternalNavigationApi<
-  ViewType extends string = string,
-  Meta extends ViewMeta<ViewType> = ViewMeta<ViewType>
-> {
+export interface InternalNavigationApi<ViewType extends string = string, Meta extends ViewMeta<ViewType> = ViewMeta<ViewType>> {
   // estado
   currentView: ViewType;
   currentViewMeta?: Meta;
@@ -48,10 +39,7 @@ export interface InternalNavigationApi<
 }
 
 /** Props do provider */
-export interface InternalNavigationProviderProps<
-  ViewType extends string = string,
-  Meta extends ViewMeta<ViewType> = ViewMeta<ViewType>
-> {
+export interface InternalNavigationProviderProps<ViewType extends string = string, Meta extends ViewMeta<ViewType> = ViewMeta<ViewType>> {
   initialView: ViewType;
   children: React.ReactNode;
   maxHistory?: number;

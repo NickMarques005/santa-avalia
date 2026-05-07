@@ -1,0 +1,224 @@
+
+.wrapper {
+  --hsi-radius: 999px;
+  --hsi-icon-color: rgba(255, 255, 255, 0.45);
+  --hsi-text-color: #ffffff;
+  --hsi-placeholder-color: rgba(255, 200, 200, 0.45);
+  --hsi-clear-color: rgba(255, 200, 200, 0.8);
+  --hsi-separator-color: rgba(255, 255, 255, 0.12);
+  --hsi-btn-bg: #e54646;
+  --hsi-btn-hover-bg: #ca3838;
+  --hsi-btn-color: #ffffff;
+  --hsi-btn-shadow: 0 2px 14px rgba(229, 70, 70, 0.45);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--hsi-radius);
+  overflow: hidden;
+  width: 100%;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+
+  &:focus-within {
+    box-shadow: 0 0 0 3px rgba(229, 70, 70, 0.22);
+
+    .separator {
+      opacity: 0.7;
+    }
+  }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  &:focus-within {
+    border-color: rgba(229, 70, 70, 0.55);
+    background: rgba(255, 255, 255, 0.11);
+  }
+}
+
+.solid {
+  --hsi-icon-color: #9ca3af;
+  --hsi-text-color: #111827;
+  --hsi-placeholder-color: #9ca3af;
+  --hsi-clear-color: #9ca3af;
+  --hsi-separator-color: #e5e7eb;
+
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+
+  &:focus-within {
+    border-color: rgba(229, 70, 70, 0.5);
+    box-shadow: 0 0 0 3px rgba(229, 70, 70, 0.12);
+  }
+}
+
+.outlined {
+  --hsi-icon-color: #9ca3af;
+  --hsi-text-color: #111827;
+  --hsi-placeholder-color: #9ca3af;
+  --hsi-clear-color: #9ca3af;
+  --hsi-separator-color: #e5e7eb;
+
+  background: transparent;
+  border: 1.5px solid #d1d5db;
+
+  &:focus-within {
+    border-color: #e54646;
+  }
+}
+
+.md {
+  height: 48px;
+  --hsi-pad-x: 1rem;
+  --hsi-icon-size: 18px;
+  --hsi-font: 0.9rem;
+  --hsi-btn-pad: 1.1rem;
+  --hsi-btn-font: 0.875rem;
+}
+
+.lg {
+  height: 56px;
+  --hsi-pad-x: 1.25rem;
+  --hsi-icon-size: 20px;
+  --hsi-font: 0.9375rem;
+  --hsi-btn-pad: 1.35rem;
+  --hsi-btn-font: 0.9rem;
+}
+
+.xl {
+  height: 64px;
+  --hsi-pad-x: 1.5rem;
+  --hsi-icon-size: 22px;
+  --hsi-font: 1rem;
+  --hsi-btn-pad: 1.6rem;
+  --hsi-btn-font: 0.9375rem;
+}
+
+.iconWrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: var(--hsi-pad-x);
+  color: var(--hsi-icon-color);
+}
+
+.input {
+  flex: 1 1 auto;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--hsi-text-color);
+  font-size: var(--hsi-font, 0.9375rem);
+  padding: 0 0.5rem 0 0.75rem;
+  min-width: 0;
+  height: 100%;
+  caret-color: #e54646;
+
+  &::placeholder {
+    color: var(--hsi-placeholder-color);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.clearBtn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin-right: 0.25rem;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--hsi-clear-color);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, transform 0.1s;
+
+  &:hover {
+    color: rgba(255, 255, 255, 1);
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+}
+
+.solid .clearBtn:hover,
+.outlined .clearBtn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #374151;
+}
+
+.separator {
+  flex-shrink: 0;
+  width: 1px;
+  height: 60%;
+  background: var(--hsi-separator-color);
+  opacity: 0.5;
+  margin: 0 0.25rem;
+  transition: opacity 0.18s;
+}
+
+.searchBtn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: calc(100% - 8px);
+  padding: 0 var(--hsi-btn-pad);
+  margin: 4px 4px 4px 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--hsi-btn-bg);
+  color: var(--hsi-btn-color);
+  font-size: var(--hsi-btn-font, 0.875rem);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--hsi-btn-shadow);
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+
+  &:hover:not(:disabled) {
+    background: var(--hsi-btn-hover-bg);
+    box-shadow: 0 4px 18px rgba(229, 70, 70, 0.5);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+.searchBtnLabel {
+  @media (max-width: 400px) {
+    display: none;
+  }
+}
+
+.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@include is-mobile-large-down {
+    .searchBtn {
+        padding: 0 calc(var(--hsi-btn-pad) - 0.4rem);
+    }
+}

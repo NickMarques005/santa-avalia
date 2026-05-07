@@ -1,0 +1,30 @@
+// Paleta base — dois tons formam o gradiente de pulse
+$base:    #eeeeee;
+$dark:    #e0e0e0;
+$surface: #f6f6f6; // usado em superfícies que precisam de contraste menor
+
+// Duração e easing padrão
+$duration: 1.2s;
+$easing:   ease-in-out;
+
+// Opacidade mínima do pulse (no ponto mais "apagado")
+$pulse-min-opacity: 0.55;
+
+@keyframes skPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: #{$pulse-min-opacity}; }
+}
+
+// Placeholder base — aplicar em todo elemento skeleton
+%sk-base {
+  background: linear-gradient(160deg, #{$base} 0%, #{$dark} 100%);
+  animation: skPulse #{$duration} #{$easing} infinite;
+  border-radius: 6px;
+}
+
+// Variante para superfícies mais claras (ex: dentro de cards brancos)
+%sk-surface {
+  background: linear-gradient(160deg, #{$surface} 0%, #{$base} 100%);
+  animation: skPulse #{$duration} #{$easing} infinite;
+  border-radius: 6px;
+}

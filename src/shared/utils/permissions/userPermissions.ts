@@ -21,6 +21,10 @@ export const userHasAllowedRole = (user: UserData | null, allowedRoles: UserRole
   return allowedRoles?.includes(userRole) ?? false;
 }
 
+export const userRoleIsAllowed = (role: UserRole, allowedRoles: UserRole[]) => {
+  return allowedRoles?.includes(role) ?? false;
+}
+
 export const userHasManagementPermission = (user: UserData | null) => {
   return userHasAllowedRole(user, ["gerente", "administrador"]);
 }

@@ -1,0 +1,32 @@
+.sidebar {
+  width: 260px;
+  padding: 1.9rem 0.75rem 3rem;
+  position: sticky;
+  top: 4rem;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  flex-shrink: 0;
+  align-self: flex-start;
+
+  scrollbar-width: thin;
+  scrollbar-color: #e5e7eb transparent;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #e5e7eb;
+    border-radius: 4px;
+  }
+}
+
+.mobileWrapper {
+  position: fixed;
+  z-index: $z-index-sidebar-local;
+  width: calc(100% - var(--default-scrollbar-width, 0px));
+}

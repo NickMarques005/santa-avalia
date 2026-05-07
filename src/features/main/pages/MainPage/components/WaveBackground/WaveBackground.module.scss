@@ -1,0 +1,70 @@
+
+.waveBackground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+// Cada camada de onda (fill + stroke) fica num div container
+// para isolar o posicionamento e opacity por onda
+.waveLayer {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  // will-change por causa do opacity herdado da animação do pai
+  will-change: opacity;
+}
+
+// O SVG gerado pelo react-wavify
+.waveCanvas {
+  width: 100%;
+  height: 100%;
+}
+
+// Camada de stroke (borda com glow) — mesmo tamanho, sobreposta ao fill
+// O stroke é aplicado via className injetado no SVG filho do react-wavify
+.waveEdge {
+  pointer-events: none;
+
+  // react-wavify renderiza um <svg> com um <path> interno.
+  // Selecionamos o path diretamente para aplicar stroke + filter.
+  // O filter é referenciado por id definido no SVG global (defs 0x0).
+  :global(path) {
+    fill: none;
+  }
+
+  // Onda 1 — borda rosa-avermelhada
+  &:nth-of-type(2) :global(path) {
+    stroke: #be2c69;
+    stroke-width: 2px;
+    filter: url(#waveGlow1);
+  }
+}
+
+// Estilos dos strokes por onda — aplicados via seletor :global no path do SVG
+// Onda 1
+.waveLayer:nth-child(1) .waveEdge :global(path) {
+  stroke: #be2c69;
+  stroke-width: 1.5px;
+  filter: url(#waveGlow1);
+}
+
+// Onda 2
+.waveLayer:nth-child(2) .waveEdge :global(path) {
+  stroke: #be2c2c;
+  stroke-width: 1.2px;
+  filter: url(#waveGlow2);
+}
+
+// Onda 3
+.waveLayer:nth-child(3) .waveEdge :global(path) {
+  stroke: #e95757;
+  stroke-width: 2px;
+  filter: url(#waveGlow3);
+}

@@ -1,0 +1,17 @@
+.printPanelContent {
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 80vh;
+  max-height: 80vh;
+}
+
+@include is-tablet-small-down {
+  .container {
+    height: 90vh;
+    max-height: 100%;
+  }
+}

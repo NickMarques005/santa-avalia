@@ -1,0 +1,218 @@
+.bannerWrapper {
+    position: relative;
+    width: 100%;
+    max-height: 200px;
+    aspect-ratio: 4/1.5;
+    overflow: hidden;
+    background: #f1f3f4;
+    border-radius: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.bannerImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.titleCard {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    position: relative;
+    transition: box-shadow 0.2s ease;
+
+    &:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+}
+
+.accentBar {
+    height: 10px;
+    width: 100%;
+    transition: background 0.3s ease;
+}
+
+.content {
+    display: flex;
+    flex-direction: row;
+    padding: 32px 24px 24px;
+    gap: 1.5rem;
+    box-sizing: border-box;
+    align-items: stretch;
+}
+
+.infoContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.miniImageWrapper {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 15vw;
+    max-width: 100px;
+    min-width: 0;
+    aspect-ratio: 1/1;
+    border-radius: $radius-circle;
+    border: 2px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.imageWrapper {
+    position: relative;
+    flex-shrink: 0;
+    align-self: stretch;
+    width: auto;
+    max-width: 160px;
+    min-width: 80px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f1f3f4;
+    box-sizing: border-box;
+    display: block;
+    max-height: 160px;
+}
+
+.referenceImage {
+    display: block;
+    height: 100%;
+    width: auto;
+    object-fit: cover;
+    max-width: 100%;
+}
+
+.titleWrapper {
+    width: 100%;
+    margin-bottom: 4px;
+    border-bottom: 4px solid transparent;
+    transition: border-color 0.2s ease;
+
+    &:hover {
+        border-color: #eaeaea;
+    }
+}
+
+.title {
+    font-size: 32px;
+    font-weight: 500;
+    color: #202124;
+    cursor: text;
+    font-family: var(--font-heading);
+    line-height: 1.4;
+    margin: 0;
+    padding: 0 0 8px 0;
+    display: block;
+    width: 100%;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    word-break: break-word;
+    white-space: pre-wrap;
+    box-sizing: border-box;
+    margin-block-end: 0;
+    margin-block-start: 0;
+
+    &:hover {
+        color: #5f6368;
+    }
+}
+
+.titleInput {
+    padding: 0 0 8px 0 !important;
+    margin: 0 !important;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease !important;
+    border-radius: 0 !important;
+    font-size: 32px !important;
+
+    &:focus {
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+}
+
+.descriptionWrapper {
+    width: 100%;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s ease;
+
+    &:hover {
+        border-color: #eaeaea;
+    }
+}
+
+.description {
+    font-size: 14px;
+    color: #5f6368;
+    cursor: text;
+    margin: 0;
+    padding: 0 0 6px 0;
+    display: block;
+    width: 100%;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    box-sizing: border-box;
+
+    &:hover {
+        color: #202124;
+    }
+
+    &.empty {
+        color: #9aa0a6;
+        font-style: italic;
+    }
+}
+
+.descriptionInput {
+    padding: 0 0 6px 0 !important;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease !important;
+    border-radius: 0 !important;
+    box-sizing: border-box;
+
+    &:focus {
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    }
+}
+
+@include is-tablet-small-down {
+    .content {
+        flex-direction: column;
+        padding: 24px 16px 20px;
+        gap: 1rem;
+    }
+
+    .infoContainer {
+        width: 100%;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+
+    .titleInput {
+        font-size: 24px !important;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .descriptionInput {
+        font-size: 13px;
+    }
+
+    .bannerWrapper {
+        max-height: 150px;
+    }
+}
+
+@include is-mobile-large-down {
+    .accentBar {
+        height: 18px;
+    }
+}

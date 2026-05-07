@@ -1,0 +1,13 @@
+.searchContainer {
+  flex: 0 0 auto;
+  width: clamp(300px, 32vw, 350px);
+}
+
+@include is-tablet-small-down {
+  .searchContainer {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+}

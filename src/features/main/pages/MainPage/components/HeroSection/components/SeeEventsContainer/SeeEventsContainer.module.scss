@@ -1,9 +1,134 @@
+
 .container {
   display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.875rem;
   width: 100%;
-  justify-content: flex-start;
 
   @include is-tablet-down {
     justify-content: center;
+  }
+
+  @include is-mobile-down {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+}
+
+.btnPrimary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #000000;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(220, 60, 75, 0.25),
+    0 4px 16px rgba(180, 35, 50, 0.35),
+    0 1px 3px rgba(0, 0, 0, 0.4);
+
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    color 0.3s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    background: #d63e5f;
+    box-shadow:
+      0 0 0 1px rgba(230, 80, 95, 0.4),
+      0 6px 22px rgba(200, 40, 60, 0.45),
+      0 1px 4px rgba(0, 0, 0, 0.45);
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(220, 60, 75, 0.7);
+    outline-offset: 3px;
+  }
+
+  @include is-mobile-down {
+    justify-content: center;
+    padding: 0.8rem 1.5rem;
+  }
+}
+
+.btnPrimaryGlow {
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 130, 130, 0.22) 0%,
+    transparent 65%
+  );
+  pointer-events: none;
+  opacity: 0;
+}
+
+.btnLabel {
+  position: relative;
+  z-index: 1;
+}
+
+.iconWrapper {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.4rem;
+  border-radius: 10px;
+  border: 1px solid #fcebee;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #fcebee;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+
+  &:hover {
+    background: rgba(255, 132, 132, 0.3);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  @include is-mobile-down {
+    justify-content: center;
+    padding: 0.8rem 1.5rem;
   }
 }

@@ -1,0 +1,14 @@
+.gridItem {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    min-height: 0;
+    overflow: hidden;
+
+    // Filhos diretos do gridItem preenchem toda a célula
+    > * {
+        flex: 1;
+        min-height: 0;
+    }
+}

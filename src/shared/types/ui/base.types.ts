@@ -1,5 +1,6 @@
+import { IconType } from "react-icons";
 import { DefaultComponentSizeDefinitions } from "./size.types";
-import { DefaultComponentVariant } from "./variant.types";
+import { DefaultBadgeVariant, DefaultComponentVariant, DefaultMetaInfoVariant } from "./variant.types";
 
 /**
  * Props base compartilhadas entre componentes
@@ -10,4 +11,16 @@ export interface DefaultComponentProps {
   className?: string;
   disabled?: boolean;
   style?: React.CSSProperties;
+}
+
+export interface DefaultBadgeProps {
+  label: string;
+  value: string;
+  variant?: DefaultBadgeVariant;
+}
+
+export interface DefaultMetaInfoProps {
+  icon: IconType;
+  label: string;
+  variant?: DefaultMetaInfoVariant;
 }

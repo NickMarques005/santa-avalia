@@ -124,6 +124,7 @@ export interface NotificationStructure<
   read: boolean;
   readAt?: string;
   properties: NotificationProperties<T>;
+  new?: boolean;
   createdAt: string;
   updatedAt?: string;
 }

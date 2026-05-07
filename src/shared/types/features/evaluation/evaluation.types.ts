@@ -1,4 +1,4 @@
-import { FormQuestionType } from "../form/form.types";
+import { FormQuestionType } from "../form/form-question-config.types";
 
 export type EvaluationStatus =
   | "available"          // Evento começou, avaliação disponível para iniciar
@@ -25,8 +25,8 @@ export interface Evaluation {
     answers: EvaluationAnswer[];
     generalFeedback?: string;
     status: EvaluationStatus;
-    createdAt: string;
-    updatedAt: string;
+    createdAt?: string;
+    updatedAt?: string;
 }
 
 export interface FormattedEvaluation extends Evaluation {

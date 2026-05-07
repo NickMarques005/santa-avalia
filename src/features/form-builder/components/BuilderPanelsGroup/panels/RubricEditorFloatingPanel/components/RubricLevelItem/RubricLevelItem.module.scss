@@ -1,0 +1,250 @@
+.levelItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    padding: 1px;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  &:hover {
+    border-color: #d1d5db;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &.dragging {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    border-color: #9ca3af;
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+}
+
+.dragHandleHeader {
+  display: flex;
+  justify-content: space-between;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+  border-bottom: 1px solid #e5e7eb;
+  color: #80858a;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  .levelItem:hover & {
+    opacity: 0.9;
+  }
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem;
+}
+
+.levelHeaderContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem;
+  cursor: grab;
+  width: 100%;
+  min-width: 0;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.levelTitleContainer {
+  display: flex;
+  gap: 0.75rem;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.levelLabelBadge {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  min-width: 0;
+  overflow: hidden;
+  flex: 1;
+  
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+  }
+}
+
+.levelBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  background: rgba(218, 218, 218, 0.2);
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.levelNumber {
+  line-height: 1;
+}
+
+.levelContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1rem;
+}
+
+.levelFields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 80%;
+  width: 100%;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.pointsRange {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.pointInput {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pointLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding-left: 2px;
+}
+
+.rangeSeparator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 20px;
+  opacity: 0.5;
+}
+
+.dragOverlay {
+  cursor: grabbing;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  opacity: 0.7;
+  transition: opacity 0.2s ease
+}
+
+.dragging {
+  opacity: 0.4;
+}
+
+.rubricCustomDropzone {
+  border-radius: 16px !important;
+}
+
+@include is-tablet-small-down {
+
+  .pointsRange {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .rangeSeparator {
+    padding-top: 0;
+    transform: rotate(90deg);
+  }
+
+  .pointInput {
+    width: 100%;
+  }
+}
+
+@include is-mobile-large-down {
+  .levelHeaderContainer {
+    padding: 0.75rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .headerActions {
+    padding: 0.75rem;
+  }
+
+  .levelContent {
+    padding: 0.5rem;
+  }
+
+  .levelFields {
+    max-width: 100%;
+  }
+
+  .levelLabelBadge {
+    font-size: 14px;
+    max-width: 100%;
+  }
+}

@@ -19,7 +19,20 @@ export interface ReportMetric {
 
 export type GroupByType = "project" | "discipline" | "event" | null;
 
-export type ReportStatus = "ready" | "scheduled" | "failed" | "draft" | "running";
+/**
+ * Tipo do relatório — define o escopo do que está sendo reportado.
+ * - evaluation: relatório de uma avaliação individual (avaliador × projeto)
+ * - project: consolidado de todas as avaliações de um projeto
+ * - event: visão geral de todo o evento (todos os projetos + avaliações)
+ * - comparative: ranking/comparação entre projetos de um evento
+ */
+export type ReportType = "evaluation" | "project" | "event" | "comparative";
+
+/** Formato de exportação do arquivo gerado */
+export type ReportFormatType = "pdf" | "csv" | "xlsx";
+
+/** Status do ciclo de vida do relatório — sem aprovação/rejeição */
+export type ReportStatus = "generated" | "exported";
 
 export interface ReportTemplate {
   id: string;
@@ -41,8 +54,9 @@ export interface ReportTemplate {
 export interface ReportItem {
   id: string;
   title: string;
+  type: ReportType;
   description?: string;
-  metrics: ReportMetric[];
+  metrics?: ReportMetric[];
   groupBy?: GroupByType;
   filters?: {
     eventId?: string;
@@ -55,17 +69,19 @@ export interface ReportItem {
   updatedAt?: string;
   lastRunAt?: string;
   version?: number;
-  // UI-only / infra
   status?: ReportStatus;
-  format?: "pdf" | "csv" | "xlsx";
+  format?: ReportFormatType;
   fileSizeKb?: number | null;
   previewSnapshot?: string;
+  eventName?: string;
+  sizeLabel?: string;
 }
 
 export interface CompactReportView {
   id: string;
   title: string;
+  type: ReportType;
   description?: string;
   status?: ReportStatus;
-  format?: "pdf" | "csv" | "xlsx";
+  format?: ReportFormatType;
 }

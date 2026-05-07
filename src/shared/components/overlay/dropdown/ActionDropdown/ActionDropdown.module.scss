@@ -1,0 +1,235 @@
+.actionDropdownContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--control-height);
+}
+
+.toggleButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  user-select: none;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #111827;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  height: 100%;
+  min-height: var(--btn-control-height, 42px);
+
+  &:focus {
+    background: rgba(40, 16, 16, 0.04);
+  }
+
+  & .toggleLabel {
+    line-height: 1;
+  }
+}
+
+.toggleIconOnly {
+  min-width: var(--btn-control-height, 42px);
+  justify-content: center;
+}
+
+.filled_label_light {
+  background: #ffffff;
+  border-color: #e5e7eb;
+  color: #111827;
+
+  &:hover {
+    background: #f8fafc;
+    border-color: #d1d5db;
+  }
+}
+
+.filled_label_dark {
+  background: rgba(0, 0, 0, 0.6);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: #fff;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.7);
+  }
+}
+
+.toggle_icon_light {
+  padding: 6px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  color: #6b7280;
+
+  &:hover {
+    background: rgba(15, 23, 42, 0.04);
+    color: #111827;
+  }
+}
+
+.toggle_icon_dark {
+  padding: 6px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.action {
+  background: $btn-action-filled-bg;
+  color: $btn-action-filled-color;
+  border: $btn-action-filled-border;
+  font-weight: 500;
+  transition: transform 160ms ease, filter 180ms ease, box-shadow 180ms ease;
+
+  &:hover:not(:disabled),
+  &:focus {
+    background: $btn-action-filled-hover-bg;
+    filter: brightness(1.06);
+    box-shadow: $btn-action-filled-shadow;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(205, 34, 34, 0.06);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+      filter: none;
+      box-shadow: none;
+    }
+  }
+}
+
+.dropdown {
+  position: fixed;
+  z-index: $z-index-dropdown;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.dropdownOptions {
+  padding: 6px;
+}
+
+.dropdownHeader {
+  padding: 12px 14px;
+}
+
+.dropdownOption {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: #374151;
+  transition: background-color 0.12s ease;
+  border-radius: 8px;
+  opacity: 0.85;
+
+  &:hover {
+    opacity: 1;
+    background-color: #f7f7f7;
+  }
+
+  &.hasSubmenu {
+    padding-right: 32px;
+  }
+
+  &:active {
+    opacity: 1;
+    background-color: #f0e2e2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: background-color 0.2s ease;
+
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+.submenuIndicator {
+  position: absolute;
+  right: 10px;
+  opacity: 0.8;
+}
+
+.option_default {
+  color: #374151;
+
+  &:hover {
+    background-color: #f7f7f7;
+  }
+
+  &:active {
+    background-color: #f0e2e2;
+  }
+}
+
+.option_danger {
+  color: #d43131;
+
+  &:hover {
+    background-color: #fef2f2;
+  }
+
+  &:active {
+    background-color: #fee2e2;
+  }
+}
+
+.option_success {
+  color: #54d431;
+
+  &:hover {
+    background-color: #f0fdf4;
+  }
+
+  &:active {
+    background-color: #dcfce7;
+  }
+}
+
+.option_warning {
+  color: #d47a31;
+
+  &:hover {
+    background-color: #fffbeb;
+  }
+
+  &:active {
+    background-color: #fef3c7;
+  }
+}
+
+.rounded {
+  @include radius-rounded;
+}
+
+.pill {
+  @include radius-pill;
+}
+
+.circle {
+  @include radius-circle;
+}
+
+.square {
+  @include radius-square;
+}

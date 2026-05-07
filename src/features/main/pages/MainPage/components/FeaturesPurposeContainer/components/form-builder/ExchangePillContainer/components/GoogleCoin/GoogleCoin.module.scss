@@ -1,0 +1,112 @@
+.coin {
+  --coin-size: 92px;
+
+  position: relative;
+  width: var(--coin-size);
+  height: var(--coin-size);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.coinRim4 {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: translateY(7px);
+  background: radial-gradient(circle at 50% 65%, #909098 0%, #707078 55%, #545460 100%);
+}
+
+.coinRim3 {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: translateY(5px);
+  background: radial-gradient(circle at 50% 60%, #a8a8b4 0%, #888894 55%, #686878 100%);
+}
+
+.coinRim2 {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: translateY(3px);
+  background: radial-gradient(circle at 50% 55%, #c4c4ce 0%, #a4a4b0 55%, #888898 100%);
+}
+
+.coinRim1 {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: translateY(1.5px);
+  background: radial-gradient(circle at 45% 45%, #e0e0ea 0%, #c8c8d4 45%, #b0b0be 80%, #9898a8 100%);
+}
+
+.coinFace {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 1) 0%, transparent 50%),
+    radial-gradient(circle at 68% 72%, rgba(140, 140, 158, 0.55) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #f6f6fa 0%, #dcdce8 55%, #c4c4d4 100%);
+
+  box-shadow:
+    0 0 0 2px rgba(200, 200, 215, 0.8),
+    0 -1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 16px rgba(0, 0, 0, 0.22),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 0 rgba(100, 100, 120, 0.3);
+}
+
+.coinHighlight {
+  position: absolute;
+  top: 7%;
+  left: 10%;
+  width: 40%;
+  height: 30%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, transparent 100%);
+  filter: blur(4px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.coinHighlightSecondary {
+  position: absolute;
+  top: 14%;
+  left: 16%;
+  width: 55%;
+  height: 18%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.45) 0%, transparent 100%);
+  filter: blur(6px);
+  transform: rotate(-30deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.coinReflection {
+  position: absolute;
+  bottom: 8%;
+  right: 12%;
+  width: 28%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 200, 220, 0.4) 0%, transparent 100%);
+  filter: blur(4px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.coinIcon {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

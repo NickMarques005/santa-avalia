@@ -65,3 +65,9 @@ export interface AppFile {
   metadata?: FileMetadata;
   folderId?: string | null;
 }
+
+export interface FilePreview {
+  file: File;
+  preview: string;
+  isImage: boolean;
+}

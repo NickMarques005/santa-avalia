@@ -1,0 +1,44 @@
+
+.numberPreviewWrapper {
+  width: 100%;
+}
+
+.numberBuilder {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.placeholderSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: #666;
+}
+
+.configSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.configRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.configLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: #666;
+}

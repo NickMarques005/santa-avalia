@@ -1,0 +1,57 @@
+.footerCard {
+  min-width: 250px;
+  min-height: 74px;
+  max-width: $max-custom-card-builder-width;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  padding: 16px 24px;
+  transition: box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  &:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.endActionContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.endActionLabel {
+  font-size: 14px;
+  color: #5f6368;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@include is-tablet-small-down {
+  .footerCard {
+    padding: 12px 20px;
+  }
+
+  .endActionContainer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .endActionLabel {
+    font-size: 13px;
+  }
+}
+
+@include is-mobile-large-down {
+  .footerCard {
+    padding: 12px 16px;
+  }
+
+  .endActionContainer {
+    width: 100%;
+  }
+}

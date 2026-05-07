@@ -1,0 +1,288 @@
+.featureCard {
+  background:
+    radial-gradient(ellipse 90% 55% at 0% 0%, rgba(227, 70, 86, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 100% 100%, rgba(134, 149, 236, 0.04) 0%, transparent 55%),
+    rgba(255, 255, 255, 0.78);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1.6rem;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(227, 70, 86, 0.22),
+    0 1px 3px rgba(15, 20, 40, 0.05),
+    0 4px 12px rgba(15, 20, 40, 0.04);
+
+  transition:
+    transform 1080ms cubic-bezier(0.5, 1, 0.8, 1),
+    box-shadow 680ms cubic-bezier(0.22, 1, 0.8, 1),
+    background 680ms cubic-bezier(0.22, 1, 0.8, 1);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  height: 100%;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(227, 70, 86, 0.5) 20%,
+      rgba(227, 70, 86, 0.85) 45%,
+      rgba(134, 149, 236, 0.55) 75%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: -105px;
+    left: -105px;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at center,
+      rgba(227, 70, 86, 0.06) 0%,
+      rgba(188, 70, 227, 0.04) 30%,
+      transparent 95%
+    );
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.88);
+    transition:
+      opacity 900ms cubic-bezier(0.22, 1, 0.6, 1),
+      transform 900ms cubic-bezier(0.22, 1, 0.6, 1);
+    z-index: 0;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    transition:
+      transform 340ms cubic-bezier(0.22, 1, 0.9, 1),
+      box-shadow 340ms cubic-bezier(0.22, 1, 0.8, 1),
+      background 340ms cubic-bezier(0.22, 1, 0.7, 1);
+
+    background:
+      radial-gradient(ellipse 90% 55% at 0% 0%, rgba(227, 70, 86, 0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 100% 100%, rgba(134, 149, 236, 0.06) 0%, transparent 55%),
+      rgba(255, 255, 255, 0.94);
+
+    box-shadow:
+      inset 0 0 0 1px rgba(227, 70, 86, 0.38),
+      inset 0 -1px 0 rgba(134, 149, 236, 0.18),
+      0 2px 6px rgba(15, 20, 40, 0.02),
+      0 8px 24px rgba(15, 20, 40, 0.04);
+
+    &::after {
+      opacity: 1;
+      transform: scale(1.1);
+      transition:
+        opacity 280ms cubic-bezier(0.22, 1, 0.7, 1),
+        transform 280ms cubic-bezier(0.22, 1, 0.7, 1);
+    }
+  }
+}
+
+.featureIconContainer {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(227, 70, 86, 0.12) 0%,
+      rgba(134, 149, 236, 0.05) 100%
+    );
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(227, 70, 86, 0.55) 0%,
+      rgba(134, 149, 236, 0.3) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  color: #d93f53;
+
+  transition:
+    background 680ms cubic-bezier(0.22, 1, 0.7, 1),
+    box-shadow 680ms cubic-bezier(0.22, 1, 0.6, 1),
+    color 680ms cubic-bezier(0.22, 1, 0.5, 1);
+
+  svg {
+    width: 26px;
+    height: 26px;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.featureCard:hover .featureIconContainer {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(227, 70, 86, 0.18) 0%,
+      rgba(134, 149, 236, 0.08) 100%
+    );
+  box-shadow:
+    0 0 0 3px rgba(227, 70, 86, 0.08),
+    0 4px 14px rgba(227, 70, 86, 0.14);
+  color: #c93347;
+  transition:
+    background 300ms cubic-bezier(0.22, 1, 0.8, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.7, 1),
+    color 300ms cubic-bezier(0.22, 1, 0.6, 1);
+}
+
+.featureTitle {
+  font-size: clamp(1.05rem, 1rem + 0.8vw, 1.15rem);
+  font-weight: 600;
+  margin: 0 0 0.6rem 0;
+  color: #111827;
+  background: transparent;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: initial;
+  line-height: 1.2;
+  position: relative;
+  z-index: 1;
+  -webkit-text-fill-color: initial;
+  transition:
+    color 680ms cubic-bezier(0.22, 1, 0.8, 1),
+    -webkit-text-fill-color 680ms cubic-bezier(0.22, 1, 0.8, 1);
+}
+
+.featureCard:hover .featureTitle {
+  background: linear-gradient(135deg, #e34656 0%, #8695ec 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition:
+    color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-text-fill-color 300ms cubic-bezier(0.22, 1, 0.8, 1);
+}
+
+.featureDescription {
+  font-size: clamp(0.875rem, 0.875rem + 0.2vw, 0.95rem);
+  line-height: 1.65;
+  color: #64748b;
+  margin: 0;
+  flex: 1 1 auto;
+  position: relative;
+  z-index: 1;
+}
+
+@include is-tablet-large-down {
+  .featureCard {
+    padding: 1.35rem;
+    border-radius: 14px;
+  }
+
+  .featureIconContainer {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1rem;
+  }
+
+  .featureTitle {
+    font-size: 1.05rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .featureDescription {
+    font-size: 0.93rem;
+  }
+}
+
+@include is-tablet-small-down {
+  .featureCard {
+    padding: 1.1rem;
+    border-radius: 12px;
+
+    &:hover {
+      transform: none;
+    }
+  }
+
+  .featureIconContainer {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    margin-bottom: 0.875rem;
+  }
+
+  .featureTitle {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .featureDescription {
+    font-size: 0.925rem;
+  }
+}
+
+@include is-mobile-down {
+  .featureCard {
+    padding: 1rem;
+  }
+
+  .featureIconContainer {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    margin-bottom: 0.75rem;
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  .featureTitle {
+    font-size: 0.975rem;
+  }
+
+  .featureDescription {
+    font-size: 0.9rem;
+  }
+}

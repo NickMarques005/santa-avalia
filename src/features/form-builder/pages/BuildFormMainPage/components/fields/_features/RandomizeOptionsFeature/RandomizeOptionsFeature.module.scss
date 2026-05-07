@@ -1,0 +1,94 @@
+.card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: #f9fafb;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: currentColor;
+    }
+}
+
+.iconContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    margin: 0;
+}
+
+.description {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.theme-blue {
+    color: #3b82f6;
+
+    .iconContainer {
+        background-color: rgba(59, 130, 246, 0.1);
+    }
+}
+
+.theme-red {
+    color: #ef4444;
+
+    .iconContainer {
+        background-color: rgba(239, 68, 68, 0.1);
+    }
+}
+
+.theme-wine {
+    color: #ef44ef;
+
+    .iconContainer {
+        background-color: rgba(239, 68, 222, 0.1);
+    }
+}
+
+.theme-orange {
+    color: #e5773c;
+
+    .iconContainer {
+        background-color: rgba(185, 98, 16, 0.1);
+    }
+}
+
+.theme-white {
+    color: #f2f2f2;
+
+    .iconContainer {
+        background-color: rgba(220, 220, 220, 0.1);
+    }
+}
+
+.theme-purple {
+    color: #8b5cf6;
+
+    .iconContainer {
+        background-color: rgba(139, 92, 246, 0.1);
+    }
+}

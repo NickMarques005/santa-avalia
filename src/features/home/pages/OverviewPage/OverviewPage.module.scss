@@ -1,0 +1,31 @@
+.container {
+    width: 100%;
+    flex: 1;
+    min-height: 100%;
+    background: #faf5f5;
+    box-sizing: border-box;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2.5rem 3rem;
+    max-width: 1600px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+
+    @include is-laptop-down {
+        padding: 2rem 1.5rem;
+    }
+
+    @include is-tablet-small-down {
+        padding: 1.25rem 1rem;
+        gap: 1rem;
+    }
+
+    @include is-mobile-large-down {
+        padding: 0.75rem;
+    }
+}

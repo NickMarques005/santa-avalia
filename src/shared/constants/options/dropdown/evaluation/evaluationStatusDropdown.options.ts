@@ -1,5 +1,7 @@
-import { EvaluationStatusDropdownOption } from "@/features/desktop/sub-features/workspace/my-evaluations/pages/MyEvaluationsPage/components/toolbar/MyEvaluationsToolbar/components/EvaluationStatusDropdown/types";
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
+import { EvaluationStatus } from "@/shared/types/features/evaluation/evaluation.types";
+
+export type EvaluationStatusDropdownOption = EvaluationStatus | "all";
 
 export const evaluationStatusDropdownOptions: SelectDropdownOption<EvaluationStatusDropdownOption>[] = [
   { value: "all", label: "Todas" },

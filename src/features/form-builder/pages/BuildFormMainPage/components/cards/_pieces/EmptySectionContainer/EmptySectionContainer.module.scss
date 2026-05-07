@@ -1,0 +1,153 @@
+.emptySectionContainer {
+    position: relative;
+    min-height: 196px;
+    margin: 0.25rem 0;
+    padding: 1.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: $border-radius-lg;
+    transition: all 0.2s ease-out;
+
+    &.emptyState {
+        background: rgba(250, 250, 250, 0.4);
+        border: 5px dashed #d4d4d8;
+
+        &:hover {
+            border-color: #c2c2c2;
+            background: rgba(245, 245, 245, 0.5);
+        }
+    }
+
+    // Drag de toolbox
+    &.toolboxDrag {
+        background: rgba(250, 250, 250, 0.5);
+        border: 5px dashed #a1a1aa;
+
+        &.toolboxOver {
+            border-style: solid;
+            border-width: 5px;
+        }
+    }
+
+    // Drag de content
+    &.contentDrag {
+        background: rgba(250, 250, 250, 0.5);
+        border: 5px dashed #a1a1aa;
+
+        &.contentOver {
+            border-style: solid;
+            border-width: 5px;
+        }
+    }
+}
+
+.emptyContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    color: #acacac;
+    padding-block: 0.5rem;
+}
+
+.emptyIcon {
+    opacity: 0.6;
+}
+
+.emptyText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.emptyTitle {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #acacac;
+    margin: 0;
+}
+
+.emptyDescription {
+    font-size: 0.875rem;
+    color: #a1a1aa;
+    margin: 0;
+    max-width: 320px;
+}
+
+.toolboxDragContent,
+.contentDragContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    text-align: center;
+}
+
+.toolboxIcon,
+.contentIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+
+    border-radius: 50%;
+    color: #71717a;
+    box-shadow: $shadow-ambient-md;
+
+    transition: all 0.2s ease-out;
+}
+
+.toolboxText,
+.contentText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.toolboxTitle,
+.contentTitle {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #acacac;
+    margin: 0;
+}
+
+.toolboxDescription,
+.contentDescription {
+    font-size: 0.875rem;
+    color: #a1a1aa;
+    margin: 0;
+    max-width: 320px;
+}
+
+@include is-tablet-small-down {
+    .emptySectionContainer {
+        min-height: 100px;
+        padding: 0.5rem;
+    }
+
+    .emptyIcon,
+    .toolboxIcon,
+    .contentIcon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .emptyTitle,
+    .toolboxTitle,
+    .contentTitle {
+        font-size: 14px;
+    }
+
+    .emptyDescription,
+    .toolboxDescription,
+    .contentDescription {
+        font-size: 12px;
+        max-width: 240px;
+    }
+}

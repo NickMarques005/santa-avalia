@@ -1,10 +1,10 @@
 import { Navigate, RouteObject } from "react-router-dom";
-import EditEventResourcesStructure from "@/features/event/components/edit/resources/EditEventResourcesStructure";
 import { CurrentEventResourceSubPaths } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
-import EditProjectResourcePage from "@/features/event/pages/edit/EditEventResourcesPages/EditProjectResourcePage";
-import EditDisciplineResourcePage from "@/features/event/pages/edit/EditEventResourcesPages/EditDisciplineResourcePage";
-import EditEvaluationResourcePage from "@/features/event/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage";
-import EditReportResourcePage from "@/features/event/pages/edit/EditEventResourcesPages/EditReportResourcePage";
+import EditEventResourcesStructure from "@/features/events/components/EditEventResourcesStructure";
+import EditProjectResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectResourcePage";
+import EditDisciplineResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditDisciplineResourcePage";
+import EditEvaluationResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage";
+import EditReportResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage";
 
 const EditResourcesRoutes: RouteObject = {
   element: <EditEventResourcesStructure />,

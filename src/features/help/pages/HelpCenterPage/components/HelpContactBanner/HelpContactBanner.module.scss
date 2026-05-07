@@ -1,0 +1,86 @@
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2rem 2.5rem;
+  background: linear-gradient(135deg, #fffbfb 0%, #fffdfe 100%);
+  border: 1.5px solid #edcece;
+  border-radius: 16px;
+
+  @include is-tablet-down {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+    gap: 1.25rem;
+  }
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+
+  @include is-mobile-large-down {
+    align-items: center;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+}
+
+.iconWrapper {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background: #e54646;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.1);
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #111827;
+  margin: 0 0 0.25rem;
+}
+
+.desc {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+
+  @include is-mobile-large-down {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+
+  @include is-mobile-large-down {
+    width: 100%;
+    flex-wrap: wrap;
+
+    // Garante que os containers do BaseLink se expandam
+    > div {
+      flex: 1;
+      width: 100%;
+
+      a {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+}

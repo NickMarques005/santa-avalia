@@ -1,0 +1,21 @@
+.layoutContainer {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+.adminContent {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+
+  &.withHeader {
+    padding-top: calc(60px + env(safe-area-inset-top));
+    overflow-y: initial;
+  }
+}

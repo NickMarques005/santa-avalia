@@ -1,0 +1,80 @@
+.fieldWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.questionText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.required {
+  color: #ef4444;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  background-color: #ffffff;
+  transition: box-shadow .14s, border-color .14s;
+
+  &:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 10px rgba(59,130,246,0.08);
+  }
+
+  &::placeholder {
+    color: #9ca3af;
+  }
+}
+
+.inputError {
+  border-color: #ef4444;
+  &:focus {
+    box-shadow: 0 4px 12px rgba(239,68,68,0.08);
+  }
+}
+
+.helper {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.feedback {
+  font-size: 12px;
+  color: #b91c1c;
+}
+
+.disabled {
+  opacity: 0.86;
+  .input {
+    background: #f3f4f6;
+    cursor:auto;
+  }
+}
+
+@include is-mobile-down {
+  .input {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .questionText {
+    font-size: 13px;
+  }
+}

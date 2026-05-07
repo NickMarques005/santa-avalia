@@ -1,0 +1,38 @@
+.addSectionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  background: rgba(250, 250, 250, 0.4);
+  border: 3px solid #d4d4d8;
+  border-radius: 12px;
+  color: #acacac;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  min-height: 74px;
+
+  &:hover {
+    border-color: #3e3e3e;
+    border-style: solid;
+    color: #3e3e3e;
+    background: #f8fbff;
+    box-shadow: 0 2px 4px rgba(233, 233, 233, 0.1);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+@include is-tablet-small-down {
+  .addSectionBtn {
+    padding: 14px;
+    font-size: 13px;
+  }
+}

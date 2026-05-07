@@ -1,0 +1,162 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    container-type: inline-size;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+}
+
+.summaryRow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+
+    @container (max-width: 460px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.summaryCard {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.625rem;
+    background: #f0f6ff;
+    border: 1px solid #dbeafe;
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem;
+    border-radius: 2rem;
+    background: #5933e3;
+    color: #fff;
+    flex-shrink: 0;
+    margin-top: 1px;
+
+    &.iconMid {
+        background: #4452e9;
+    }
+
+    &.iconLight {
+        background: #5e95ee;
+    }
+}
+
+.summaryItem {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+    min-width: 0;
+}
+
+.summaryLabel {
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: #3b5ea6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.summaryValue {
+    font-size: clamp(1.15rem, 4.5cqw, 1.5rem);
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.legend {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.legendItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.legendSolid {
+    display: inline-block;
+    width: 14px;
+    height: 2.5px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.legendDashed {
+    display: inline-block;
+    width: 14px;
+    height: 0;
+    border-top: 2px dashed;
+    flex-shrink: 0;
+}
+
+.chartWrap {
+    width: 100%;
+    flex: 1;
+    min-height: 150px;
+}
+
+.tooltip {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 180px;
+}
+
+.tooltipLabel {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #94a3b8;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid #f1f5f9;
+    margin-bottom: 0.1rem;
+}
+
+.tooltipRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tooltipDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.tooltipName {
+    font-size: 0.78rem;
+    color: #475569;
+    flex: 1;
+}
+
+.tooltipValue {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #0f172a;
+}

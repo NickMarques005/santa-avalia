@@ -4,6 +4,7 @@ import { UserData } from "@/shared/types/user/user.types";
 import useProfileNavigation from "../navigation/nav-types/userProfileNavigation";
 import { UserMainOptionKey } from "@/shared/types/ui/menu/user-main-menu.types";
 import { useAppNavigation } from "../navigation/nav-types/useAppNavigation";
+import useAdminNavigation from "../navigation/nav-types/useAdminNavigation";
 
 interface UseUserOptionsParams {
   user?: UserData | null;
@@ -23,6 +24,7 @@ export const useUserOptionHandler = ({
   const { hardNavigateToSettingsRoot } = useSettingsNavigation();
   const { hardNavigateToViewProfile } = useProfileNavigation();
   const { hardNavigateToHome } = useAppNavigation();
+  const { hardNavigateToAdminRoot } = useAdminNavigation();
 
   const handleOptionClick = (key: UserMainOptionKey) => {
     switch (key) {
@@ -37,6 +39,9 @@ export const useUserOptionHandler = ({
         break;
       case "my-evaluations":
         hardNavigateToWorkspaceMyEvaluations();
+        break;
+      case "admin":
+        hardNavigateToAdminRoot();
         break;
       case "settings":
         hardNavigateToSettingsRoot();

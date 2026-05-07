@@ -1,0 +1,35 @@
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  line-height: 1.4;
+
+  span {
+    display: block;
+  }
+}
+
+.fieldInput {
+    max-width: 220px;
+    width: 100%;
+}
+
+.fieldHelp {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@include is-mobile-down {
+    .fieldInput {
+        max-width: 100%;
+    }
+}

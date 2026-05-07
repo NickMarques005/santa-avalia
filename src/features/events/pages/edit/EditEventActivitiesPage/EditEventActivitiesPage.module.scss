@@ -1,0 +1,208 @@
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.headerStats {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.headerButtons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.refreshBtn {
+  padding: 0.5rem;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+
+  &:hover:not(:disabled) {
+    background: #e5e7eb;
+    border-color: #d1d5db;
+    transform: rotate(90deg);
+  }
+
+  &:active:not(:disabled) {
+    transform: rotate(90deg) scale(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.toggleStatsBtn {
+  padding: 0.5rem 1rem;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background: #e5e7eb;
+    border-color: #d1d5db;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.statValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1;
+}
+
+.statValueUnread {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f59e0b;
+  line-height: 1;
+}
+
+.listContainer {
+  flex: 1;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+.statsSection {
+  padding: 1.5rem 1.5rem 0;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.emptyTitle {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.emptyDescription {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #6b7280;
+  max-width: 400px;
+}
+
+@include is-tablet-small-down {
+
+
+  .headerActions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .headerStats {
+    gap: 1rem;
+  }
+
+  .toggleStatsBtn {
+    align-self: flex-start;
+  }
+
+  .stat {
+    align-items: center;
+  }
+
+  .statValue,
+  .statValueUnread {
+    font-size: 1.25rem;
+  }
+
+  .statsSection {
+    padding: 0;
+  }
+
+  .emptyState {
+    padding: 3rem 1.5rem;
+  }
+
+  .emptyIcon {
+    font-size: 3rem;
+  }
+
+  .emptyTitle {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .headerStats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .stat {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .statLabel {
+    font-size: 0.6875rem;
+  }
+
+  .statValue,
+  .statValueUnread {
+    font-size: 1.125rem;
+  }
+
+  .listContainer {
+    padding: 0.875rem;
+  }
+}

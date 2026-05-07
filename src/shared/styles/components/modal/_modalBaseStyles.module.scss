@@ -19,8 +19,8 @@
 }
 
 .title {
-  font-size: 1.15rem;
-  font-weight: 600;
+  font-size: 1.125rem;
+  font-weight: 500;
   margin: 0;
   color: #333;
 }
@@ -46,59 +46,49 @@
   justify-content: center;
   min-width: 3rem;
   min-height: 3rem;
-  padding: 1.5rem;
+  padding: 1.25rem;
   border-radius: 50%;
   flex-shrink: 0;
   background-color: #f8f8f8;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
   aspect-ratio: 1 / 1;
   align-self: center;
+
+  &.customDanger {
+    box-shadow: 0 4px 18px rgba(186, 27, 27, 0.25);
+    background-color: #fff0f0;
+
+    svg {
+      color: rgb(255, 26, 26) !important;
+    }
+  }
 }
 
 .message {
   text-align: center;
   color: rgb(89, 89, 89);
+  font-size: $font-size-sm;
 }
 
 .actions {
   display: flex;
-  justify-content: center;
-  gap: 1rem;
+  justify-content: flex-end;
+  width: 100%;
+  gap: 0.5rem;
 }
 
-.button {
-  padding: 0.75rem 1.25rem;
-  border-radius: 6px;
-  border: none;
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+@include is-mobile-small-down {
+  .actions {
+    flex-direction: column-reverse;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
 
-  &.secondary {
-    background: #f0f0f0;
-    color: #333;
-
-    &:hover {
-      background: #e0e0e0;
-    }
-  }
-
-  &.primary {
-    background: #000;
-    color: white;
-
-    &:hover {
-      background: #111;
-    }
-  }
-
-  &.danger {
-    background: #e74c3c;
-    color: white;
-
-    &:hover {
-      background: #c0392b;
+    >* {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      display: block;
     }
   }
 }

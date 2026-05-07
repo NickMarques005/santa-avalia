@@ -1,9 +1,9 @@
-
 import { useModalManager } from "@/app/contexts/global/ui/ModalManagerContext";
-import AuthSessionHandler from "../../route-components/AuthSessionHandler/component";
-import { Outlet, ScrollRestoration } from "react-router-dom";
-import ModalRenderer from "@/shared/components/modal/ModalRenderer";
+import { Outlet } from "react-router-dom";
+import ModalRenderer from "@/shared/components/overlay/modal/ModalRenderer";
 import RouteToastListener from "../../route-components/RouteToastListener";
+import PrintRenderer from "@/features/print/components/PrintRenderer";
+import ScrollToTop from "@/shared/components/layout/ScrollToTop";
 
 /**
  * Componente raiz da aplicação
@@ -15,8 +15,8 @@ const RootLayout = () => {
 
     return (
         <>
-            {/* Controlador global de sessão*/}
-            <AuthSessionHandler />
+            {/* Componente que garante scroll to top ao trocar de rota */}
+            <ScrollToTop />
 
             {/* Listener global que processa toasts vindos por rota (sessionStorage) */}
             <RouteToastListener />
@@ -27,8 +27,8 @@ const RootLayout = () => {
             {/* Renderizador de modais globais */}
             <ModalRenderer modals={modals} />
 
-            {/* Restauração do scroll ao alterar de rota */}
-            <ScrollRestoration />
+            {/* Renderizador de impressão */}
+            <PrintRenderer />
         </>
     );
 };

@@ -1,0 +1,84 @@
+
+.header {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+  gap: 0.75rem;
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.headerTitleContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  color: #202124;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #5f6368;
+}
+
+.metaInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.metaLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.badgeLabel {
+  font-size: 13px;
+}
+
+.badgeValue {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@include is-tablet-small-down {
+  .header {
+    padding: 20px 20px 16px 20px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+}

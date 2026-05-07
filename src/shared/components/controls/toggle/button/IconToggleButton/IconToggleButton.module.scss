@@ -1,0 +1,77 @@
+.iconToggleBtn {
+  @include component-base;
+  @include focus-ring;
+  @include disabled-state;
+
+  --icon-btn-size: #{$size-md-height};
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-btn-size);
+  height: var(--icon-btn-size);
+  min-width: var(--icon-btn-size);
+  padding: 0;
+  line-height: 1;
+
+  &:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+}
+
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+// Estado ativo — reforço visual sobre a variante atual
+.active {
+  box-shadow: $state-active-shadow;
+  filter: brightness(0.94);
+}
+
+.size-xxs {
+  --icon-btn-size: #{$size-xxs-height};
+}
+
+.size-xs {
+  --icon-btn-size: #{$size-xs-height};
+}
+
+.size-sm {
+  --icon-btn-size: #{$size-sm-height};
+}
+
+.size-md {
+  --icon-btn-size: #{$size-md-height};
+}
+
+.size-lg {
+  --icon-btn-size: #{$size-lg-height};
+}
+
+.size-xl {
+  --icon-btn-size: #{$size-xl-height};
+}
+
+.size-xxl {
+  --icon-btn-size: #{$size-xxl-height};
+}
+
+.radius-square {
+  border-radius: $radius-square;
+}
+
+.radius-rounded {
+  border-radius: $radius-rounded;
+}
+
+.radius-pill {
+  border-radius: $radius-pill;
+}
+
+.radius-circle {
+  border-radius: $radius-circle;
+}

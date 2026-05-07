@@ -1,0 +1,138 @@
+.container {
+  padding: 1rem;
+}
+
+.title {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.statCard {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f3f4f6;
+    transform: translateY(-2px);
+  }
+}
+
+.iconContainer {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  color: #fff;
+}
+
+.customBlue {
+  .iconContainer {
+    background: linear-gradient(135deg, #6272d6 0%, #2d2bc0 100%);
+  }
+}
+
+.customRed {
+  .iconContainer {
+    background: linear-gradient(135deg, #e36161 0%, #c03434 100%);
+  }
+}
+
+.customWine {
+  .iconContainer {
+    background: linear-gradient(135deg, #e770a8 0%, #c22775 100%);
+  }
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.counts {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.total {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1;
+}
+
+.unread {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #f59e0b;
+}
+
+@include is-tablet-large-down {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+@include is-tablet-small-down {
+  .container {
+    padding: 0;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .statCard {
+    padding: 0.5rem;
+  }
+
+  .iconContainer {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .total {
+    font-size: 1.375rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .grid {
+    gap: 0.25rem;
+  }
+}
+
+@include is-mobile-down {
+  .grid{
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}

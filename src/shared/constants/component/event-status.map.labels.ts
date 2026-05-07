@@ -1,0 +1,56 @@
+import { EventStatus } from "@/shared/types/features/event/event.structure.types";
+
+export interface EventStatusConfig {
+  label: string;
+  color: string;
+  bg: string;
+  border: string;
+  dot: string;
+}
+
+export const EVENT_STATUS_CONFIG: Record<EventStatus, EventStatusConfig> = {
+  in_progress: {
+    label: "Em andamento",
+    color: "#059669",
+    bg: "#ecfdf5",
+    border: "#a7f3d0",
+    dot: "#10b981",
+  },
+  upcoming: {
+    label: "Próximo",
+    color: "#2563eb",
+    bg: "#eff6ff",
+    border: "#bfdbfe",
+    dot: "#3b82f6",
+  },
+  completed: {
+    label: "Concluído",
+    color: "#6b7280",
+    bg: "#f3f4f6",
+    border: "#e5e7eb",
+    dot: "#9ca3af",
+  },
+  draft: {
+    label: "Rascunho",
+    color: "#d97706",
+    bg: "#fffbeb",
+    border: "#fde68a",
+    dot: "#f59e0b",
+  },
+  cancelled: {
+    label: "Cancelado",
+    color: "#dc2626",
+    bg: "#fef2f2",
+    border: "#fecaca",
+    dot: "#ef4444",
+  },
+};
+
+export const FORCE_ACTION_LABELS: Record<
+  "publish" | "close" | "archive",
+  string
+> = {
+  publish: "Publicar",
+  close: "Encerrar",
+  archive: "Arquivar",
+};

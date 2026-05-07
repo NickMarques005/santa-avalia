@@ -21,7 +21,7 @@ export const useAppNavigation = () => {
     hardNavigateToEvents: () => hardNavigateTo(AppPaths.EVENTS),
 
     navigateToFormBuilder: () => navigateTo(AppPaths.FORM_BUILDER),
-    hardNavigateToFormBuiler: () => hardNavigateTo(CompleteAppPaths.FORM_BUILDER),
+    hardNavigateToFormBuilder: () => hardNavigateTo(CompleteAppPaths.FORM_BUILDER),
 
     navigateToEvaluations: () => navigateTo(AppPaths.EVALUATIONS),
     hardNavigateToEvaluations: () => hardNavigateTo(CompleteAppPaths.EVALUATIONS),

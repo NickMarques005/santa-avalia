@@ -1,0 +1,231 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    container-type: inline-size;
+}
+
+.content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+    flex: 1;
+}
+
+.donutWrapper {
+    position: relative;
+    flex-shrink: 0;
+    width: 170px;
+    height: 170px;
+}
+
+.donutCenter {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    gap: 0.15rem;
+}
+
+.donutTotal {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.donutLabel {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.tooltip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.45rem 0.7rem;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.tooltipDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.tooltipName {
+    color: #475569;
+    font-weight: 500;
+    flex: 1;
+}
+
+.tooltipValue {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.legendList {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.45rem 0.25rem;
+    border-bottom: 1px solid #f8fafc;
+
+    &:last-child { border-bottom: none; }
+}
+
+.legendItemEmpty {
+    opacity: 0.45;
+}
+
+.legendLine {
+    width: 3px;
+    height: 1.5rem;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.legendBody {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+    gap: 0.5rem;
+}
+
+.legendName {
+    font-size: 0.83rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.legendValueRow {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    flex-shrink: 0;
+}
+
+.legendCount {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.legendCountEmpty {
+    color: #94a3b8;
+}
+
+.legendPct {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #94a3b8;
+    min-width: 2.5rem;
+    text-align: right;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.875rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid #e8ecf0;
+}
+
+.footerItem {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.iconContainer {
+    padding: 0.5rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.footerWarnContainer {
+    color: #dc2626;
+    .iconContainer { background: #fff0f0; }
+}
+
+.footerActiveContainer {
+    color: #059669;
+    .iconContainer { background: #ecfdf5; }
+}
+
+.footerDivider {
+    width: 1px;
+    height: 1.4rem;
+    background: #e2e8f0;
+    flex-shrink: 0;
+}
+
+.footerLabel {
+    display: block;
+    font-size: 0.73rem;
+    color: #94a3b8;
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+}
+
+.footerValue {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+@include is-laptop-down {
+    .content {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+}
+
+@include is-tablet-small-down {
+    .content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .legendList {
+        width: 100%;
+    }
+}

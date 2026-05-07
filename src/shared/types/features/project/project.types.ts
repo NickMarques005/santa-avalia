@@ -1,6 +1,6 @@
 
 import { WithAudit } from "../../audit/audit.types";
-import { CompactDisciplineView } from "../discipline/discipline.types";
+import { DisciplineItem } from "../discipline/discipline.types";
 import { DynamicImage } from "../image/image.types";
 
 export type ProjectStatus = "draft" | "submitted" | "presented" | "not_presented";
@@ -30,15 +30,8 @@ export interface ProjectBase {
   totalGrade?: number | null;
   status?: ProjectStatus;
   submissionDate?: string | null; // ISO string
-  compactDisciplines?: CompactDisciplineView[];
+  compactDisciplines?: DisciplineItem[];
   evaluationIds?: string[];
-}
-
-export interface CompactProjectView {
-  id: string;
-  imageUrl?: string;
-  name: string;
-  status?: ProjectStatus;
 }
 
 /** Projeto com audit (createdAt/updatedAt) */

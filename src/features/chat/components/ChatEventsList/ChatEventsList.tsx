@@ -1,27 +1,17 @@
 import styles from "./ChatEventsList.module.scss";
-import BaseIcon from "@/shared/components/icon/BaseIcon";
 import { ChatEventListProps } from "./types";
-
-const ChatEventsList = ({ events, onSelect }: ChatEventListProps) => {
-  return (
-    <ul className={styles.list}>
-      {events.map((event) => (
-        <li
-          key={event.id}
-          className={styles.eventCard}
-          onClick={() => onSelect(event)}
-        >
+import { RiCalendarEventLine, RiDraftLine } from "react-icons/ri";
+const ChatEventsList = ({
+  events,
+  onSelect
+}: ChatEventListProps) => {
+  return <ul className={styles.list}>
+      {events.map(event => <li key={event.id} className={styles.eventCard} onClick={() => onSelect(event)}>
           <div className={styles.iconContainer}>
-            <BaseIcon
-              name={event.isSketch ? "RiDraftLine" : "RiCalendarEventLine"}
-              size={20}
-            />
+            {event.isSketch ? <RiDraftLine color="currentColor" /> : <RiCalendarEventLine color="currentColor" />}
           </div>
           <span className={styles.eventName}>{event.name}</span>
-        </li>
-      ))}
-    </ul>
-  );
+        </li>)}
+    </ul>;
 };
-
 export default ChatEventsList;

@@ -1,0 +1,228 @@
+// _theme-color-card.scss
+// Estilos globais de tema para o componente ThemeColorCard
+
+// ============================================================================
+// CARD SELECTED BORDER
+// ============================================================================
+
+// Card Selected - Tema Blue
+.theme-color-card.selected--blue {
+  border-color: #637df1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+}
+
+// Card Selected - Tema Purple
+.theme-color-card.selected--purple {
+  border-color: #8963f1 !important;
+  box-shadow: 0 0 0 3px rgba(161, 99, 241, 0.1) !important;
+}
+
+// Card Selected - Tema Wine
+.theme-color-card.selected--wine {
+  border-color: #f163ec !important;
+  box-shadow: 0 0 0 3px rgba(229, 99, 241, 0.1) !important;
+}
+
+// Card Selected - Tema Red
+.theme-color-card.selected--red {
+  border-color: #f16363 !important;
+  box-shadow: 0 0 0 3px rgba(241, 99, 101, 0.1) !important;
+}
+
+// Card Selected - Tema Orange
+.theme-color-card.selected--orange {
+  border-color: #f19763 !important;
+  box-shadow: 0 0 0 3px rgba(241, 158, 99, 0.1) !important;
+}
+
+// Card Selected - Tema White
+.theme-color-card.selected--white {
+  border-color: #7f7f7f !important;
+  box-shadow: 0 0 0 3px rgba(161, 161, 161, 0.1) !important;
+}
+
+// Card Selected - Tema Green
+.theme-color-card.selected--green {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+}
+
+// Card Selected - Tema Teal
+.theme-color-card.selected--teal {
+  border-color: #14b8a6 !important;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1) !important;
+}
+
+// Card Selected - Tema Indigo
+.theme-color-card.selected--indigo {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+}
+
+// Card Selected - Tema Yellow
+.theme-color-card.selected--yellow {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1) !important;
+}
+
+// ============================================================================
+// PREVIEW BACKGROUND GRADIENT
+// ============================================================================
+
+// Preview - Tema Blue
+.theme-color-preview--blue {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%) !important;
+}
+
+// Preview - Tema Purple
+.theme-color-preview--purple {
+  background: linear-gradient(135deg, #e9d5ff 0%, #d8b4fe 100%) !important;
+}
+
+// Preview - Tema Wine
+.theme-color-preview--wine {
+  background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%) !important;
+}
+
+// Preview - Tema Red
+.theme-color-preview--red {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%) !important;
+}
+
+// Preview - Tema Orange
+.theme-color-preview--orange {
+  background: linear-gradient(135deg, #feeee2 0%, #fee0ca 100%) !important;
+}
+
+// Preview - Tema White
+.theme-color-preview--white {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+}
+
+// Preview - Tema Green
+.theme-color-preview--green {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%) !important;
+}
+
+// Preview - Tema Teal
+.theme-color-preview--teal {
+  background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%) !important;
+}
+
+// Preview - Tema Indigo
+.theme-color-preview--indigo {
+  background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%) !important;
+}
+
+// Preview - Tema Yellow
+.theme-color-preview--yellow {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
+}
+
+// ============================================================================
+// MINI FORM HEADER (dentro do preview)
+// ============================================================================
+
+// Mini Header - Tema Blue
+.theme-color-preview--blue .theme-mini-header {
+  background: #3b82f6 !important;
+}
+
+// Mini Header - Tema Purple
+.theme-color-preview--purple .theme-mini-header {
+  background: #a855f7 !important;
+}
+
+// Mini Header - Tema Wine
+.theme-color-preview--wine .theme-mini-header {
+  background: #ec4899 !important;
+}
+
+// Mini Header - Tema Red
+.theme-color-preview--red .theme-mini-header {
+  background: #ef4444 !important;
+}
+
+// Mini Header - Tema Orange
+.theme-color-preview--orange .theme-mini-header {
+  background: #ef9144 !important;
+}
+
+// Mini Header - Tema White
+.theme-color-preview--white .theme-mini-header {
+  background: #64748b !important;
+}
+
+// Mini Header - Tema Green
+.theme-color-preview--green .theme-mini-header {
+  background: #10b981 !important;
+}
+
+// Mini Header - Tema Teal
+.theme-color-preview--teal .theme-mini-header {
+  background: #14b8a6 !important;
+}
+
+// Mini Header - Tema Indigo
+.theme-color-preview--indigo .theme-mini-header {
+  background: #6366f1 !important;
+}
+
+// Mini Header - Tema Yellow
+.theme-color-preview--yellow .theme-mini-header {
+  background: #f59e0b !important;
+}
+
+// ============================================================================
+// MINI FORM BUTTON (dentro do preview)
+// ============================================================================
+
+// Mini Button - Tema Blue
+.theme-color-preview--blue .theme-mini-button {
+  background: #3b82f6 !important;
+}
+
+// Mini Button - Tema Purple
+.theme-color-preview--purple .theme-mini-button {
+  background: #a855f7 !important;
+}
+
+// Mini Button - Tema Wine
+.theme-color-preview--wine .theme-mini-button {
+  background: #ec4899 !important;
+}
+
+// Mini Button - Tema Red
+.theme-color-preview--red .theme-mini-button {
+  background: #ef4444 !important;
+}
+
+// Mini Button - Tema Orange
+.theme-color-preview--orange .theme-mini-button {
+  background: #ef9144 !important;
+}
+
+// Mini Button - Tema White
+.theme-color-preview--white .theme-mini-button {
+  background: #64748b !important;
+}
+
+// Mini Button - Tema Green
+.theme-color-preview--green .theme-mini-button {
+  background: #10b981 !important;
+}
+
+// Mini Button - Tema Teal
+.theme-color-preview--teal .theme-mini-button {
+  background: #14b8a6 !important;
+}
+
+// Mini Button - Tema Indigo
+.theme-color-preview--indigo .theme-mini-button {
+  background: #6366f1 !important;
+}
+
+// Mini Button - Tema Yellow
+.theme-color-preview--yellow .theme-mini-button {
+  background: #f59e0b !important;
+}

@@ -1,0 +1,102 @@
+import React, { useCallback } from "react";
+import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
+import { isFormQuestion } from "@/shared/types/features/form/form-content.types";
+import { BuilderQuestionCardProps } from "./types";
+import { useFormContentFeature } from "@/features/form-builder/contexts/FormContentFeatureContext";
+import { FormQuestionFeature } from "@/shared/types/features/form/form-feature.types";
+import BuilderContentItemBaseCard from "../BuilderContentItemBaseCard";
+import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
+
+const BuilderQuestionCard: React.FC<BuilderQuestionCardProps> = ({
+  id,
+  sectionId,
+  questionId,
+  questionType,
+  isSelected,
+  isEditSelected = false,
+  isRequired = false,
+  children,
+  onSelect,
+  onEditSelect,
+  onClearSelection,
+  themeColor = "blue",
+  className,
+  isDragOverlayComponent = false,
+  ...dataAttributes
+}) => {
+  // Store
+  const question = useFormBuilderStore((s) => {
+    const section = s.sections.sections.find((sec) => sec.id === sectionId);
+    const content = section?.content.find((c) => c.id === questionId);
+    return content && isFormQuestion(content) ? content : null;
+  });
+
+  const { toggleQuestionRequired, duplicateQuestion, removeQuestion } =
+    useBuilderFormActions();
+
+  const {
+    getAvailableQuestionFeatures,
+    toggleQuestionFeature,
+    getActiveQuestionFeatures,
+  } = useFormContentFeature();
+
+  const activeFeatures = getActiveQuestionFeatures(questionId);
+  const availableFeatures = getAvailableQuestionFeatures(questionType);
+
+  // Handlers
+  const handleToggleRequired = useCallback(
+    (e: React.MouseEvent<HTMLButtonElement>) => {
+      e.stopPropagation();
+      toggleQuestionRequired(sectionId, questionId);
+    },
+    [sectionId, questionId, toggleQuestionRequired],
+  );
+
+  const handleDuplicate = useCallback(() => {
+    duplicateQuestion(sectionId, questionId);
+  }, [sectionId, questionId, duplicateQuestion]);
+
+  const handleDelete = useCallback(() => {
+    removeQuestion(sectionId, questionId);
+  }, [sectionId, questionId, removeQuestion]);
+
+  const handleToggleFeature = useCallback(
+    (feature: FormQuestionFeature) => {
+      toggleQuestionFeature(questionId, feature, questionType);
+    },
+    [questionId, questionType, toggleQuestionFeature],
+  );
+
+  if (!question) return null;
+
+  return (
+    <BuilderContentItemBaseCard<FormQuestionFeature>
+      id={id}
+      itemId={questionId}
+      sectionId={sectionId}
+      itemType="question"
+      questionType={questionType}
+      isSelected={isSelected}
+      isEditSelected={isEditSelected}
+      onSelect={onSelect}
+      onEditSelect={onEditSelect}
+      onClearSelection={onClearSelection}
+      onDuplicate={handleDuplicate}
+      onDelete={handleDelete}
+      availableFeatures={availableFeatures}
+      activeFeatures={activeFeatures}
+      onToggleFeature={handleToggleFeature}
+      showRequiredButton={true}
+      isRequired={isRequired}
+      onToggleRequired={handleToggleRequired}
+      themeColor={themeColor}
+      className={className}
+      isDragOverlayComponent={isDragOverlayComponent}
+      {...dataAttributes}
+    >
+      {children}
+    </BuilderContentItemBaseCard>
+  );
+};
+
+export default BuilderQuestionCard;

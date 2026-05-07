@@ -1,0 +1,55 @@
+.fieldWrapper {
+  width: 100%;
+  max-width: 600px;
+}
+
+.textarea {
+  width: 100%;
+  padding: 10px 12px !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+  background-color: #fff;
+  resize: vertical;
+  transition: all 0.2s ease;
+  line-height: 1.5;
+  color: #202124;
+  min-height: 80px;
+
+  &::placeholder {
+    color: #9aa0a6;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: #b0b0b0;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &.invalid {
+    border-color: #d93025;
+  }
+
+  &.readOnly,
+  &:disabled {
+    cursor: auto !important;
+    opacity: 1 !important;
+    background-color: transparent;
+    color: #5f6368;
+    border-color: #e0e0e0;
+
+    &:hover {
+      border-color: #e0e0e0;
+    }
+  }
+}
+
+@include is-mobile-large-down {
+  .textarea {
+    font-size: 13px;
+    padding: 9px 10px;
+  }
+}

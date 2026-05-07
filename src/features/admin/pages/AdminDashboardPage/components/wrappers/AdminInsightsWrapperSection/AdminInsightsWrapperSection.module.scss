@@ -1,0 +1,17 @@
+.outerGrid {
+  align-items: stretch;
+}
+
+.col {
+  min-width: 0;
+}
+
+.stretchItem {
+  min-height: 0;
+}
+
+@media (max-width: 1024px) {
+  .outerGrid {
+    grid-template-columns: 1fr !important;
+  }
+}

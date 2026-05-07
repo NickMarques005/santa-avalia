@@ -1,0 +1,38 @@
+@use "@shared-styles/mixins" as *;
+
+.binContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.contentBox {
+  flex: 1;
+  gap: 1.2rem;
+  width: 100%;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@include is-tablet-down {
+  .binContainer {
+    padding: 1rem;
+  }
+
+  .contentBox {
+    gap: 1rem;
+  }
+}
+
+@include is-mobile-down {
+  .binContainer {
+    padding: 0.875rem;
+  }
+
+  .contentBox {
+    gap: 0.875rem;
+  }
+}

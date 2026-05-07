@@ -1,1 +1,1 @@
-export { default as AppExplanationContainer } from './component';
+export { default as AppExplanationContainer } from './AppExplanationContainer';

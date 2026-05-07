@@ -1,0 +1,41 @@
+
+.listWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.list {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pills-gap, 12px);
+}
+
+.manualLoadWrapper {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.5rem;
+  width: 100%;
+}
+
+.moreInfo {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #6b7280;
+  padding: 0.25rem 0;
+}
+
+.emptyWrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.empty {
+  color: #9ca3af;
+  font-size: 0.9375rem;
+}

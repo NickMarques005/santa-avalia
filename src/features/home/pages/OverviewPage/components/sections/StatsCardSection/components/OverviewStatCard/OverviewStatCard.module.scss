@@ -1,0 +1,225 @@
+$red-dark: #7f1d1d;
+$red-mid: #b91c1c;
+$red-vivid: #ef4444;
+$red-light: #fecaca;
+$red-pale: #fff5f5;
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    border-radius: 18px;
+    padding: 1.5rem 1.5rem 1.25rem;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+    }
+}
+
+.blob {
+    pointer-events: none;
+    position: absolute;
+    top: -32px;
+    right: -32px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    opacity: 0.18;
+}
+
+.red {
+    background: linear-gradient(180deg, $red-dark 0%, $red-mid 55%, #c0392b 100%);
+    box-shadow: 0 8px 28px rgba(185, 28, 28, 0.38), 0 2px 8px rgba(0, 0, 0, 0.12);
+
+    .blob {
+        background: rgba(255, 255, 255, 0.9);
+    }
+
+    /* ícone */
+    .iconBox {
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(4px);
+    }
+
+    .title {
+        color: rgba(255, 255, 255, 0.78);
+    }
+
+    .value {
+        color: #fff;
+    }
+
+    .label {
+        color: rgba(255, 255, 255, 0.65);
+    }
+
+    .detail {
+        color: rgba(255, 255, 255, 0.55);
+    }
+
+    .btn {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(4px);
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.26);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btnIcon {
+            color: rgba(255, 255, 255, 0.8);
+        }
+    }
+
+    &:hover {
+        box-shadow: 0 14px 36px rgba(185, 28, 28, 0.48), 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+}
+
+.default {
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-top: 3px solid #e5e7eb;
+
+    .blob {
+        background: #cbcbcb;
+    }
+
+    .iconBox {
+        background: #f3f4f6;
+        color: #4b5563;
+    }
+
+    .title {
+        color: #6b7280;
+    }
+
+    .value {
+        color: #111827;
+    }
+
+    .label {
+        color: #9ca3af;
+    }
+
+    .detail {
+        color: #9ca3af;
+    }
+
+    .btn {
+        background: transparent;
+        color: #374151;
+        border: 1.5px solid #d1d5db;
+
+        &:hover {
+            background: #f9fafb;
+            border-color: #9ca3af;
+        }
+
+        .btnIcon {
+            color: #6b7280;
+        }
+    }
+
+    &:hover {
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.10);
+        border-top-color: $red-mid;
+
+        .iconBox {
+            background: $red-pale;
+            color: $red-mid;
+        }
+    }
+}
+
+.iconBox {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s;
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    flex: 1;
+}
+
+.title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0;
+    transition: color 0.2s;
+}
+
+.valueRow {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: 0.1rem;
+}
+
+.value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    transition: color 0.2s;
+}
+
+.label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.detail {
+    font-size: 0.78rem;
+    margin: 0.15rem 0 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    width: 100%;
+    padding: 0.58rem 1rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    margin-top: auto;
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+.btnIcon {
+    transition: transform 0.2s;
+}
+
+.btn:hover .btnIcon {
+    transform: translate(2px, -2px);
+}

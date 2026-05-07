@@ -7,18 +7,22 @@
   position: relative;
   width: 100%;
   height: 100%;
-  overflow: hidden;
 
   @include is-laptop-down {
     position: absolute;
-    top: 0;
-    left: -20%;
-    transform: translate(-50%, -50%);
     z-index: 0;
     opacity: 0.4;
     height: 900px;
     min-height: 750px;
     width: 140vw;
+    top: -10%;
+  }
+
+  @include is-tablet-large-down {
+    top: -8%;
+    left: -15%;
+    width: 130vw;
+    height: 850px;
   }
 
   @include is-mobile-large-down {
@@ -28,9 +32,8 @@
     left: -8%
   }
 
-  @include is-mobile-down{
+  @include is-mobile-down {
     height: 550px;
-    
     left: -10%;
   }
 }
@@ -39,6 +42,11 @@
   position: relative;
   width: 100%;
   height: 100%;
+  transition: transform 0.8s ease;
+
+  &:hover {
+    transform: rotateY(10deg) scale(1.1);
+  }
 }
 
 .idleAnimation {

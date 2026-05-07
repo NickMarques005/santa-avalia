@@ -1,4 +1,4 @@
-export type DefaultComponentSizeDefinitions = "xs" | "sm" | "md" | "lg" | "xl" | "xxl";
+export type DefaultComponentSizeDefinitions = "xxs" | "xs" | "sm" | "md" | "lg" | "xl" | "xxl";
 
 /**
  * Tipo para valores de tamanho aceitos
@@ -15,3 +15,8 @@ export interface NormalizedSize {
 }
 
 export type FixedSpacingDefinitions = "sm" | "md" | "lg";
+
+export interface ElementDimensions {
+  width: number;
+  height: number;
+}

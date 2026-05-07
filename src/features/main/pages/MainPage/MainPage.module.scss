@@ -1,0 +1,116 @@
+.mainContainer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #301b1b;
+  align-items: center;
+  position: relative;
+
+  @include is-laptop-down {
+    min-width: auto;
+  }
+}
+
+.mainHeroWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  height: 120svh;
+  min-height: 640px;
+  overflow: hidden;
+  clip-path: ellipse(115% 92% at center top);
+
+  background:
+    radial-gradient(ellipse 120% 135% at 70% 70%, rgba(204, 90, 134, 0.6) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 15% 20%, rgba(60, 10, 40, 0.4) 0%, transparent 65%),
+    radial-gradient(ellipse 35% 25% at 85% 15%, rgba(55, 10, 35, 0.35) 0%, transparent 60%),
+    linear-gradient(175deg, #060208 0%, #120610 30%, #1c0a10 60%, #28101a 100%);
+
+  margin-bottom: 3rem;
+  z-index: 1;
+
+  @include is-laptop-down {
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem 1rem;
+    clip-path: ellipse(200% 98% at center top);
+    height: 120svh;
+    max-height: 1020px;
+  }
+
+  @include is-laptop-up {
+    max-height: 1020px;
+  }
+
+  @include is-mobile-large-down {
+    height: 120svh;
+    max-height: 920px;
+  }
+
+  @include is-desktop-up {
+    height: 1080px;
+  }
+}
+
+.initialContentGrid {
+  display: flex;
+  width: 90%;
+  justify-content: center;
+  align-items: center;
+
+  @include is-laptop-down {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.initContainer {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  grid-column-gap: 5%;
+  place-items: center self-end;
+  max-width: 76.875rem;
+  width: 100%;
+
+  @include is-laptop-down {
+    grid-template-columns: 1fr;
+    place-items: center;
+  }
+}
+
+.purposeWrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+  padding: 0;
+
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 30%, rgba(255, 47, 68, 0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 70%, rgba(139, 0, 255, 0.04) 0%, transparent 70%);
+}
+
+.highlightsWrapper {
+  width: 100%;
+}
+
+.featuresShowcaseWrapper {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.ctaWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+  width: 100%;
+
+  @include is-mobile-down {
+    gap: 4rem;
+  }
+}

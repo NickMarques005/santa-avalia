@@ -1,0 +1,90 @@
+.menuWrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.sectionWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.sectionTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 0.25rem;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.25rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #666;
+  transition: background 180ms ease,
+    color 180ms ease;
+  position: relative;
+
+  &:hover {
+    background-color: #fff1f1;
+
+    .iconBox {
+      background: rgba(224, 48, 48, 0.1);
+      color: #e03030;
+    }
+
+    .itemLabel {
+      color: #e03030;
+    }
+  }
+
+  &.active {
+    background-color: #ffe8e8;
+
+    .iconBox {
+      background: rgba(224, 48, 48, 0.25);
+      color: #fe3e3e;
+    }
+
+    .itemLabel {
+      color: #fe3e3e;
+    }
+  }
+}
+
+.iconBox {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(216, 216, 216, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.itemLabel {
+  font-size: $font-size-sm;
+  font-weight: 400;
+  color: #666;
+  transition: color 180ms ease, font-weight 180ms ease;
+}

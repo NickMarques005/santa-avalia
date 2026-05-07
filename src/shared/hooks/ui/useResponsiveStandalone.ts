@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-import { breakpoints } from "@/shared/styles/utils/breakpoints";
-
-export type AppBreakpoint = keyof typeof breakpoints;
+import { breakpoints, AppBreakpoint } from "@/shared/styles/utils/breakpoints";
 
 interface BreakpointInfo {
   current: AppBreakpoint;

@@ -8,6 +8,10 @@ import "./components/controls/_controls-base.scss"      // Controls
 import "./components/header/_header-fixed.scss"         // Header
 import "./components/nav/_nav-bottom.scss"              // Nav Bottom
 import "./components/fixed/_fixed-components.scss"      // Fixed Components
+import "./components/card/_dashboard-card.scss"         // Dashboard Card
+
+/* Theme Classes do Form Builder */
+import "./components/builder/index.scss";
 
 /**
  * Estilos de Seções

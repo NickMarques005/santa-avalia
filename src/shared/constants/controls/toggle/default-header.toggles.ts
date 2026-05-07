@@ -1,16 +1,20 @@
 import { ToggleMenuItem } from "@/shared/types/components/toggle.types";
-import { createAccountToggleItem, createIconToggleItem } from "../../builders/header.builder";
+import {
+  createAccountToggleItem,
+  createIconToggleItem,
+} from "../../builders/header.builder";
+import { LuBell, LuMessageSquareText } from "react-icons/lu";
 
 export const defaultGhostHeaderToggleItems: ToggleMenuItem[] = [
   createIconToggleItem({
     key: "notifications",
-    icon: "LuBell",
+    icon: LuBell,
     ariaLabel: "Notificações",
     variant: "ghost",
   }),
   createIconToggleItem({
     key: "chat",
-    icon: "LuMessageSquareText",
+    icon: LuMessageSquareText,
     ariaLabel: "Mensagens",
     variant: "ghost",
   }),
@@ -22,13 +26,13 @@ export const defaultGhostHeaderToggleItems: ToggleMenuItem[] = [
 export const defaultSolidHeaderToggleItems: ToggleMenuItem[] = [
   createIconToggleItem({
     key: "notifications",
-    icon: "LuBell",
+    icon: LuBell,
     ariaLabel: "Notificações",
     variant: "ghost",
   }),
   createIconToggleItem({
     key: "chat",
-    icon: "LuMessageSquareText",
+    icon: LuMessageSquareText,
     ariaLabel: "Mensagens",
     variant: "ghost",
   }),

@@ -52,7 +52,8 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(0deg, #853030, #EB5555);
+      background: linear-gradient(180deg,
+          #d63e5f 0%, #dd5151 100%);
       opacity: 0;
       transition: opacity 0.4s ease;
       z-index: -1;
@@ -92,7 +93,8 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(0deg, #853030, #EB5555);
+      background: linear-gradient(180deg,
+          #d63e5f 0%, #dd5151 100%);
       opacity: 0;
       transition: opacity 0.4s ease;
       z-index: -1;

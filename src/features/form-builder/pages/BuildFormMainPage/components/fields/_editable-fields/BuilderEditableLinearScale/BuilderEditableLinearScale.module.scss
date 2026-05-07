@@ -1,0 +1,85 @@
+
+.scalePreviewWrapper {
+  width: 100%;
+}
+
+.scaleBuilder {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.configSection {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.labelsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.labelEdit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.labelTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: #666;
+}
+
+// Preview styles
+.scalePreview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.scaleLabels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #666;
+}
+
+.minLabel,
+.maxLabel {
+  font-weight: 500;
+}
+
+.scaleTrack {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.scaleButton {
+  min-width: 40px;
+  height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  cursor: not-allowed;
+  transition: all 0.2s;
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}

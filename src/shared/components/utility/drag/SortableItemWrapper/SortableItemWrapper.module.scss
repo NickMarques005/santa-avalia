@@ -1,0 +1,98 @@
+.wrapper {
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    width: 100%;
+    touch-action: none;
+
+    &:hover .dragHandle,
+    &:focus-within .dragHandle {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+.positionLeft {
+    flex-direction: row;
+}
+
+.positionRight {
+    flex-direction: row-reverse;
+}
+
+.positionTop {
+    flex-direction: column;
+}
+
+.positionBottom {
+    flex-direction: column-reverse;
+}
+
+.dragging {
+    z-index: $z-index-component-dragged;
+    cursor: grabbing !important;
+
+    .dragHandle {
+        opacity: 1 !important;
+    }
+
+    * {
+        cursor: grabbing !important;
+    }
+}
+
+.disabled {
+    opacity: 1;
+
+    .dragHandle {
+        opacity: 0 !important;
+        pointer-events: none;
+    }
+}
+
+.dragHandle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    padding: 4px;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+    flex-shrink: 0;
+    user-select: none;
+    touch-action: none;
+
+    &:active {
+        cursor: grabbing;
+    }
+
+    &.positionLeft,
+    &.positionRight {
+        height: auto;
+    }
+
+    &.positionTop,
+    &.positionBottom {
+        width: 100%;
+        min-height: 22px;
+        align-self: center;
+    }
+}
+
+.content {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: block;
+    padding: 0;
+    pointer-events: none;
+
+    .wrapper:not(.dragging) & {
+        pointer-events: auto;
+    }
+}
+
+@include is-tablet-small-down {
+    .dragHandle {
+        opacity: 0.4;
+    }
+}

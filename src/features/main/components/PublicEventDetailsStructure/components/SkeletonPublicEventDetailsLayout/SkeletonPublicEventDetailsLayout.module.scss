@@ -1,0 +1,52 @@
+
+@use '@shared/components/feedback/skeleton/skeleton.tokens' as sk;
+
+.eventHeaderSkeleton {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.eventCoverSkeleton {
+  @extend %sk-base;
+  width: 100%;
+  height: 420px;
+  border-radius: 0;
+
+  @include is-tablet-small-down {
+    height: 620px;
+  }
+
+  @include is-mobile-large-down {
+    height: 640px;
+  }
+}
+
+.eventHeaderFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1.25rem 1rem;
+  background: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+
+  @include is-tablet-small-down {
+    padding: 1rem 0.75rem;
+  }
+
+  @include is-mobile-large-down {
+    padding: 0.875rem 0.5rem;
+  }
+}
+
+.eventHeaderMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.loaderContainer {
+    margin-block: 2.5rem;
+}

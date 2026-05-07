@@ -5,7 +5,9 @@ export type PillFilterVariant =
   | "outlined"
   | "red"
   | "filled-black"
-  | "category";
+  | "category"
+  | "category-red"
+  | "category-blue";
 
 export interface PillFilterGroupProps<T = string> {
   options: FilterOption<T>[];

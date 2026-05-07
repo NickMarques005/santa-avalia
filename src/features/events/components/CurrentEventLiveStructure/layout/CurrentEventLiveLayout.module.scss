@@ -1,0 +1,42 @@
+.controlsPanel {
+  position: relative;
+  width: 100%;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.5rem;
+}
+
+.tabsRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+}
+
+.contentArea {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+}
+
+.fallbackContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  width: 100%;
+}
+
+@include is-tablet-down {
+  .controlsPanel {
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+}
+
+@include is-mobile-down {
+  .contentArea {
+    min-height: 300px;
+  }
+}

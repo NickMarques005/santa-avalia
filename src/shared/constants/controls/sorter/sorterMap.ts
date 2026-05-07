@@ -18,6 +18,8 @@ export const GLOBAL_SORTER_MAP = {
   most_answered: { label: "Mais respondidos", value: "most_answered" },
   least_answered: { label: "Menos respondidos", value: "least_answered" },
   recent_edit: { label: "Última edição", value: "recent_edit" },
+  grade_desc: { label: "Maior nota", value: "grade_desc" },
+  grade_asc: { label: "Menor nota", value: "grade_asc" },
 } as const;
 
 /**

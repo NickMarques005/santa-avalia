@@ -1,0 +1,190 @@
+.wrapper {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  --btn-size: 28px;
+  --btn-offset: 4px;
+  --btn-zone: calc(var(--btn-size) + var(--btn-offset) * 2);
+  --fade-width: 60px;
+  --mask-edge: calc(var(--fade-width));
+}
+
+.scrollContainer {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  white-space: nowrap;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
+}
+
+.scrollContainer > * {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.scrollContainer.maskedBoth {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0.5) calc(var(--mask-edge) * 0.95),
+    rgba(0,0,0,1) var(--mask-edge),
+    rgba(0,0,0,1) calc(100% - var(--mask-edge)),
+    rgba(0,0,0,0.5) calc(100% - calc(var(--mask-edge) * 0.95)),
+    rgba(0,0,0,0) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0.5) calc(var(--mask-edge) * 0.95),
+    rgba(0,0,0,1) var(--mask-edge),
+    rgba(0,0,0,1) calc(100% - var(--mask-edge)),
+    rgba(0,0,0,0.5) calc(100% - calc(var(--mask-edge) * 0.95)),
+    rgba(0,0,0,0) 100%
+  );
+}
+
+.scrollContainer.maskedRight {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,1) calc(100% - var(--mask-edge)),
+    rgba(0,0,0,0.5) calc(100% - calc(var(--mask-edge) * 0.95)),
+    rgba(0,0,0,0) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,1) calc(100% - var(--mask-edge)),
+    rgba(0,0,0,0.5) calc(100% - calc(var(--mask-edge) * 0.95)),
+    rgba(0,0,0,0) 100%
+  );
+}
+
+.scrollContainer.maskedLeft {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0.5) calc(var(--mask-edge) * 0.95),
+    rgba(0,0,0,1) var(--mask-edge),
+    rgba(0,0,0,1) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0.5) calc(var(--mask-edge) * 0.95),
+    rgba(0,0,0,1) var(--mask-edge),
+    rgba(0,0,0,1) 100%
+  );
+}
+
+.scrollContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollLeftOverlay,
+.scrollRightOverlay {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: var(--btn-zone);
+  display: flex;
+  align-items: center;
+  z-index: 4;
+  border: 0;
+  padding: 0 var(--btn-offset);
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.12s ease;
+}
+
+.scrollLeftOverlay {
+  left: 0;
+  justify-content: flex-start;
+}
+
+.scrollRightOverlay {
+  right: 0;
+  justify-content: flex-end;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlayGradientLeft,
+.overlayGradientRight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: none;
+}
+
+@supports not (mask-image: linear-gradient(to right, #000, #000)) {
+  .overlayGradientLeft,
+  .overlayGradientRight {
+    display: block;
+  }
+}
+
+.overlayGradientLeft {
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.0) 100%
+  );
+}
+
+.overlayGradientRight {
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.0) 100%
+  );
+}
+
+.iconContainer {
+  position: relative;
+  z-index: 2;
+  width: var(--btn-size);
+  height: var(--btn-size);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease;
+  border: none;
+  flex-shrink: 0;
+}
+
+.iconFilled {
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+.iconGhost {
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+}
+
+.scrollLeftOverlay:focus,
+.scrollRightOverlay:focus {
+  outline: none;
+}
+
+.scrollLeftOverlay:hover .iconContainer,
+.scrollRightOverlay:hover .iconContainer {
+  transform: scale(1.08);
+}
+
+.scrollLeftOverlay[disabled] .iconContainer,
+.scrollRightOverlay[disabled] .iconContainer {
+  opacity: 0.4;
+  transform: none;
+  pointer-events: none;
+}

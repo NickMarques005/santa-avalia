@@ -1,9 +1,13 @@
 import { ChatEventsViewProps } from "./types";
 import styles from "./ChatEventsView.module.scss";
-import BaseDivider from "@/shared/components/divider/BaseDivider";
+import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import EventList from "../../components/ChatEventsList";
 
-const ChatEventsView = ({ events, onSelectEvent, loading }: ChatEventsViewProps) => {
+const ChatEventsView = ({
+  events,
+  onSelectEvent,
+  loading,
+}: ChatEventsViewProps) => {
   return (
     <div className={styles.viewContainer}>
       <div className={styles.header}>

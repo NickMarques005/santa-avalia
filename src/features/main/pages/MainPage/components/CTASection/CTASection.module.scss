@@ -1,20 +1,20 @@
 .container {
-    width: 100%;
-    padding: 5rem 2rem;
-    @include flexCenter;
-    position: relative;
-    overflow: hidden;
+  width: 100%;
+  padding: 5rem 2rem;
+  @include flexCenter;
+  position: relative;
+  overflow: hidden;
 
-    @include is-tablet-down {
-        padding: 4rem 1.5rem;
-    }
+  @include is-tablet-down {
+    padding: 4rem 1.5rem;
+  }
 
-    @include is-mobile-down {
-        padding: 3rem 1rem;
-    }
+  @include is-mobile-down {
+    padding: 3rem 1rem;
+  }
 }
 
-.backgroundContainer {
+.backgroundSlide {
   position: absolute;
   top: 0;
   left: 0;
@@ -22,189 +22,182 @@
   height: 100%;
   @include flexCenter;
   overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at center,
-      rgba(253, 113, 157, 0.374) 0%,
-      rgba(80, 30, 50, 0.7) 40%,
-      rgba(30, 10, 20, 0.9) 100%
-    ),
-    linear-gradient(to top, #1e0d10 0%, #2b121d 100%);
-}
-
-.backgroundText {
-    font-size: clamp(3rem, 8vw, 8rem);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 4px;
-    user-select: none;
-    white-space: nowrap;
-    color: white;
-    position: absolute;
-    z-index: 3;
-    text-shadow:
-        -1px -1px 0 #b13b62,
-        1px -1px 0 #b13b62,
-        -1px 6px 0 #e76590,
-        1px 1px 0 #b13b62;
-
-    @include is-tablet-down {
-        font-size: clamp(2.5rem, 7vw, 4rem);
-        letter-spacing: 3px;
-    }
-
-    @include is-mobile-down {
-        font-size: clamp(2rem, 6vw, 2.8rem);
-        letter-spacing: 2px;
-    }
-
-    .cursor {
-        display: inline-block;
-        margin-left: 6px;
-        width: 4px;
-        animation: blink 1s steps(2, start) infinite;
-        vertical-align: bottom;
-    }
-}
-
-.outlineText {
-    position: absolute;
-    font-size: clamp(3rem, 8vw, 8rem);
-    font-weight: 800;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    white-space: nowrap;
-    user-select: none;
-    pointer-events: none;
-    color: transparent;
-    -webkit-text-stroke-width: 2px;
-    -webkit-text-stroke-color: white;
-    -webkit-text-fill-color: transparent;
-    mix-blend-mode: screen;
-    z-index: 1;
-    opacity: 0;
-
-    @include is-tablet-down {
-        font-size: clamp(2.5rem, 7vw, 4rem);
-        letter-spacing: 3px;
-    }
-
-    @include is-mobile-down {
-        font-size: clamp(2rem, 6vw, 2.8rem);
-        letter-spacing: 2px;
-    }
-}
-
-
-@keyframes blink {
-
-    0%,
-    50% {
-        opacity: 1;
-    }
-
-    50.01%,
-    100% {
-        opacity: 0;
-    }
+  z-index: 1;
 }
 
 .wrapper {
-    @include flexCenter(true);
-    position: relative;
-    width: 100%;
-    max-width: 500px;
-    z-index: 0;
-    height: 460px;
+  @include flexCenter(true);
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  z-index: 2;
+  height: 460px;
 
-    @include is-laptop-down {
-        height: 400px;
-        max-width: 450px;
-    }
+  @include is-laptop-down {
+    height: 400px;
+    max-width: 450px;
+  }
 
-    @include is-tablet-down {
-        height: 300px;
-        max-width: 400px;
-    }
+  @include is-tablet-down {
+    height: 300px;
+    max-width: 580px;
+  }
 
-    @include is-mobile-down {
-        height: 250px;
-        max-width: 320px;
-    }
+  @include is-mobile-down {
+    height: 280px;
+    max-width: 420px;
+  }
+}
 
-    img {
-        position: absolute;
-        opacity: 1;
-        height: 650px;
-        object-fit: cover;
+.image {
+  position: absolute;
+  height: 650px;
+  object-fit: cover;
+  z-index: 0;
 
-        @include is-tablet-down {
-            height: 450px;
-        }
+  @include is-tablet-down {
+    height: 450px;
+  }
 
-        @include is-mobile-down {
-            height: 400px;
-            bottom: -30%;
-        }
-    }
+  @include is-mobile-down {
+    height: 400px;
+    left: -10%;
+    bottom: -30%;
+    object-fit: contain;
+  }
+}
+
+.backgroundText {
+  font-size: clamp(2.8rem, 8vw, 8rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  user-select: none;
+  white-space: nowrap;
+  color: white;
+  position: absolute;
+  z-index: 2;
+  text-shadow:
+    -1px -1px 0 #b13b62,
+    1px -1px 0 #b13b62,
+    -1px 6px 0 #e76590,
+    1px 1px 0 #b13b62;
+
+  @include is-tablet-down {
+    font-size: clamp(2.4rem, 8vw, 4rem);
+    letter-spacing: 3px;
+  }
+
+  @include is-mobile-large-down {
+    // Maior que o clamp anterior para compensar tela pequena
+    font-size: clamp(2rem, 8.5vw, 3rem);
+    letter-spacing: 2.5px;
+    white-space: nowrap;
+    text-align: center;
+    max-width: 92vw;
+  }
+
+  @include is-mobile-down {
+    font-size: clamp(1.8rem, 8vw, 3rem);
+    letter-spacing: 1.5px;
+  }
+}
+
+.outlineText {
+  position: absolute;
+  font-size: clamp(2.8rem, 8vw, 8rem);
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  color: transparent;
+  -webkit-text-stroke-width: 2px;
+  -webkit-text-stroke-color: white;
+  -webkit-text-fill-color: transparent;
+  mix-blend-mode: screen;
+  z-index: 1;
+  opacity: 0;
+
+  @include is-tablet-down {
+    font-size: clamp(2.4rem, 8vw, 4rem);
+    letter-spacing: 3px;
+    -webkit-text-stroke-width: 1.5px;
+    margin-top: -16px;
+  }
+
+  @include is-mobile-large-down {
+    font-size: clamp(2rem, 8.5vw, 3rem);
+    letter-spacing: 2.5px;
+    -webkit-text-stroke-width: 1.2px;
+    white-space: nowrap;
+    text-align: center;
+    max-width: 92vw;
+    margin-top: -26px;
+  }
+
+  @include is-mobile-down {
+    font-size: clamp(1.8rem, 8vw, 3rem);
+    letter-spacing: 1.5px;
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor {
+  display: inline-block;
+  margin-left: 4px;
+  animation: blink 1s steps(2, start) infinite;
+  vertical-align: bottom;
 }
 
 .ctaButton {
-    @include buttonResetBase;
-    @include hoverScale;
-    position: absolute;
-    bottom: -10px;
-    z-index: 2;
-    color: #4c2121;
-    padding: 1.4rem 5rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-    background: linear-gradient(0deg, rgb(243, 234, 234), rgb(235, 255, 255));
-    transition: none;
+  @include buttonResetBase;
+  @include hoverScale;
+  position: absolute;
+  bottom: -10px;
+  z-index: 3;
+  color: #4c2121;
+  padding: 1.4rem 5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(0deg, rgb(243, 234, 234), rgb(235, 255, 255));
+  transition: none;
 
-    @include is-mobile-large-down {
-        width: 100%;
-    }
+  @include is-mobile-large-down {
+    width: 100%;
+  }
 
-    @include is-mobile-down {
-        font-size: 1rem;
-        padding: 1rem 3rem;
-        bottom: -25px;
+  @include is-mobile-down {
+    font-size: 1rem;
+    padding: 1rem 3rem;
+    bottom: -25px;
 
-        &:hover {
-            border-radius: 25px;
-        }
-    }
+  }
 }
 
 .pulseEffect {
-    position: absolute;
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    background: white;
-    opacity: 0.12;
-    z-index: 0;
-    pointer-events: none;
-    transform: scale(0.5);
-    filter: blur(0px);
-}
-
-.glowTop {
   position: absolute;
-  top: -1100px;
-  width: 2000px;
-  height: 2000px;
-  background: radial-gradient(
-    ellipse at center,
-    rgb(255, 206, 206),
-    rgba(255, 100, 150, 0.5),
-    rgba(180, 50, 150, 0.3),
-    transparent 80%
-  );
-  filter: blur(10px);
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.12;
   z-index: 0;
   pointer-events: none;
+  transform: scale(0.5);
 }

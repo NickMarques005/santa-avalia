@@ -1,0 +1,30 @@
+@use '../../skeleton.tokens' as sk;
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #f0f0f0;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.padded {
+  padding: 1.25rem;
+}
+
+// Seção header com borda inferior — usada em cards com título + conteúdo
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.cardBody {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}

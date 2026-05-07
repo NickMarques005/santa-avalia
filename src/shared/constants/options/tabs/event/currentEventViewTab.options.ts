@@ -1,5 +1,11 @@
-import { TabOption } from "@/shared/components/tab/BaseTabsBar/types";
-
+import { TabOption } from "@/shared/types/components/tab.types";
+import {
+  LuClipboardPen,
+  LuFileChartColumn,
+  LuFolderOpen,
+  LuListChecks,
+} from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa6";
 export type CurrentEventViewTabType =
   | "general"
   | "projects"
@@ -7,10 +13,31 @@ export type CurrentEventViewTabType =
   | "activities"
   | "reports";
 
-export const currentEventViewTabOptions: TabOption<CurrentEventViewTabType>[] = [
-  { label: "Geral", value: "general", iconName: "LuClipboardPen" },
-  { label: "Projetos", value: "projects", iconName: "LuFolderOpen" },
-  { label: "Membros", value: "members", iconName: "FaRegUser" },
-  { label: "Atividades", value: "activities", iconName: "LuListChecks" },
-  { label: "Relatórios", value: "reports", iconName: "LuFileChartColumn" },
-];
+export const currentEventViewTabOptions: TabOption<CurrentEventViewTabType>[] =
+  [
+    {
+      label: "Geral",
+      value: "general",
+      icon: LuClipboardPen,
+    },
+    {
+      label: "Projetos",
+      value: "projects",
+      icon: LuFolderOpen,
+    },
+    {
+      label: "Membros",
+      value: "members",
+      icon: FaRegUser,
+    },
+    {
+      label: "Atividades",
+      value: "activities",
+      icon: LuListChecks,
+    },
+    {
+      label: "Relatórios",
+      value: "reports",
+      icon: LuFileChartColumn,
+    },
+  ];

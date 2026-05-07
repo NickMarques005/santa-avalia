@@ -1,0 +1,66 @@
+import React from "react";
+import clsx from "clsx";
+import styles from "./DefaultRadioButton.module.scss";
+import { DefaultRadioButtonProps } from "./types";
+
+const DefaultRadioButton: React.FC<DefaultRadioButtonProps> = ({
+  id,
+  name,
+  value,
+  checked = false,
+  disabled = false,
+  color = "#1a73e8",
+  size = 20,
+  onChange,
+  className,
+  ariaLabel = "Escolha uma opção",
+}) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!disabled) {
+      onChange?.(e.target.checked);
+    }
+  };
+
+  return (
+    <label
+      className={clsx(styles.radioContainer, disabled && styles.disabled, className)}
+      style={{
+        width: size,
+        height: size,
+        "--radio-color": color,
+      } as React.CSSProperties}
+    >
+      <input
+        id={id}
+        aria-label={ariaLabel}
+        type="radio"
+        className={styles.radioInput}
+        checked={checked}
+        disabled={disabled}
+        onChange={handleChange}
+        name={name}
+        value={value}
+      />
+
+      <span
+        className={clsx(styles.radioCustom, checked && styles.checked)}
+        style={{
+          width: size,
+          height: size,
+          borderColor: checked ? color : undefined,
+        }}
+      >
+        <span
+          className={styles.radioInner}
+          style={{
+            width: size * 0.5,
+            height: size * 0.5,
+            backgroundColor: color,
+          }}
+        />
+      </span>
+    </label>
+  );
+};
+
+export default DefaultRadioButton;

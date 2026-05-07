@@ -1,0 +1,499 @@
+@use "../tokens/color-schemes.tokens" as *;
+@use "../tokens/shadows.tokens" as *;
+
+// Primary
+
+@mixin btn-primary-filled {
+  background: $btn-primary-filled-bg;
+  color: $btn-primary-filled-color;
+  border: $btn-primary-filled-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-primary-filled-hover-bg;
+    box-shadow: $btn-primary-filled-shadow;
+  }
+}
+
+@mixin btn-primary-outline {
+  background: $btn-primary-outline-bg;
+  color: $btn-primary-outline-color;
+  border: $btn-primary-outline-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-primary-outline-hover-bg;
+    border: $btn-primary-outline-hover-border;
+  }
+}
+
+@mixin btn-primary-ghost {
+  background: $btn-primary-ghost-bg;
+  color: $btn-primary-ghost-color;
+  border: $btn-primary-ghost-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-primary-ghost-hover-bg;
+  }
+}
+
+@mixin btn-primary-glass {
+  background: $btn-primary-glass-bg;
+  color: $btn-primary-glass-color;
+  border: $btn-primary-glass-border;
+  backdrop-filter: blur(6px);
+
+  &:hover:not(:disabled) {
+    background: $btn-primary-glass-hover-bg;
+    border: $btn-primary-glass-hover-border;
+  }
+}
+
+// Neutral
+
+@mixin btn-neutral-filled {
+  background: $btn-neutral-filled-bg;
+  color: $btn-neutral-filled-color;
+  border: $btn-neutral-filled-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-neutral-filled-hover-bg;
+    box-shadow: $btn-neutral-filled-shadow;
+  }
+}
+
+@mixin btn-neutral-outline {
+  background: $btn-neutral-outline-bg;
+  color: $btn-neutral-outline-color;
+  border: $btn-neutral-outline-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-neutral-outline-hover-bg;
+    border: $btn-neutral-outline-hover-border;
+  }
+}
+
+@mixin btn-neutral-ghost {
+  background: $btn-neutral-ghost-bg;
+  color: $btn-neutral-ghost-color;
+  border: $btn-neutral-ghost-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-neutral-ghost-hover-bg;
+    color: $btn-neutral-ghost-hover-color;
+  }
+}
+
+@mixin btn-neutral-glass {
+  background: $btn-neutral-glass-bg;
+  color: $btn-neutral-glass-color;
+  border: $btn-neutral-glass-border;
+  backdrop-filter: blur(6px);
+
+  &:hover:not(:disabled) {
+    background: $btn-neutral-glass-hover-bg;
+    border: $btn-neutral-glass-hover-border;
+  }
+}
+
+// White
+
+@mixin btn-white-filled {
+  background: $btn-white-filled-bg;
+  color: $btn-white-filled-color;
+  border: $btn-white-filled-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-white-filled-hover-bg;
+    border: $btn-white-filled-hover-border;
+  }
+}
+
+@mixin btn-white-outline {
+  background: $btn-white-outline-bg;
+  color: $btn-white-outline-color;
+  border: $btn-white-outline-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-white-outline-hover-bg;
+    border: $btn-white-outline-hover-border;
+  }
+}
+
+@mixin btn-white-ghost {
+  background: $btn-white-ghost-bg;
+  color: $btn-white-ghost-color;
+  border: $btn-white-ghost-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-white-ghost-hover-bg;
+    color: $btn-white-ghost-hover-color;
+  }
+}
+
+@mixin btn-white-glass {
+  background: $btn-white-glass-bg;
+  color: $btn-white-glass-color;
+  border: $btn-white-glass-border;
+  backdrop-filter: blur(6px);
+
+  &:hover:not(:disabled) {
+    background: $btn-white-glass-hover-bg;
+    border: $btn-white-glass-hover-border;
+  }
+}
+
+// Action
+
+@mixin btn-action-filled {
+  background: $btn-action-filled-bg;
+  color: $btn-action-filled-color;
+  border: $btn-action-filled-border;
+  transition: transform 160ms ease, filter 180ms ease, box-shadow 180ms ease;
+
+  &:hover:not(:disabled) {
+    background: $btn-action-filled-hover-bg;
+    filter: brightness(1.06);
+    box-shadow: $btn-action-filled-shadow;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(205, 34, 34, 0.06);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+      filter: none;
+      box-shadow: none;
+    }
+  }
+}
+
+@mixin btn-action-outline {
+  background: $btn-action-outline-bg;
+  color: $btn-action-outline-color;
+  border: $btn-action-outline-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-action-outline-hover-bg;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(200, 50, 50, 0.10);
+  }
+}
+
+@mixin btn-action-ghost {
+  background: $btn-action-ghost-bg;
+  color: $btn-action-ghost-color;
+  border: $btn-action-ghost-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-action-ghost-hover-bg;
+  }
+}
+
+@mixin btn-action-glass {
+  background: $btn-action-glass-bg;
+  color: $btn-action-glass-color;
+  border: $btn-action-glass-border;
+  backdrop-filter: blur(6px);
+
+  &:hover:not(:disabled) {
+    background: $btn-action-glass-hover-bg;
+    border: $btn-action-glass-hover-border;
+  }
+}
+
+// Admin
+
+@mixin btn-admin-filled {
+  background: $btn-admin-filled-bg;
+  color: $btn-admin-filled-color;
+  border: $btn-admin-filled-border;
+  transition: transform 160ms ease, filter 180ms ease, box-shadow 180ms ease;
+
+  &:hover:not(:disabled) {
+    background: $btn-admin-filled-hover-bg;
+    filter: brightness(1.06);
+    box-shadow: $btn-admin-filled-shadow;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(37, 117, 252, 0.08);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+      filter: none;
+      box-shadow: none;
+    }
+  }
+}
+
+@mixin btn-admin-outline {
+  background: $btn-admin-outline-bg;
+  color: $btn-admin-outline-color;
+  border: $btn-admin-outline-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-admin-outline-hover-bg;
+    border: $btn-admin-outline-hover-border;
+  }
+}
+
+@mixin btn-admin-ghost {
+  background: $btn-admin-ghost-bg;
+  color: $btn-admin-ghost-color;
+  border: $btn-admin-ghost-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-admin-ghost-hover-bg;
+  }
+}
+
+@mixin btn-admin-glass {
+  background: $btn-admin-glass-bg;
+  color: $btn-admin-glass-color;
+  border: $btn-admin-glass-border;
+  backdrop-filter: blur(6px);
+
+  &:hover:not(:disabled) {
+    background: $btn-admin-glass-hover-bg;
+    border: $btn-admin-glass-hover-border;
+  }
+}
+
+// Danger
+
+@mixin btn-danger-filled {
+  background: $btn-danger-filled-bg;
+  color: $btn-danger-filled-color;
+  border: $btn-danger-filled-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-danger-filled-hover-bg;
+    box-shadow: $btn-danger-filled-shadow;
+  }
+}
+
+@mixin btn-danger-outline {
+  background: $btn-danger-outline-bg;
+  color: $btn-danger-outline-color;
+  border: $btn-danger-outline-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-danger-outline-hover-bg;
+    color: $btn-danger-outline-hover-color;
+    box-shadow: $btn-danger-outline-shadow;
+  }
+}
+
+@mixin btn-danger-ghost {
+  background: $btn-danger-ghost-bg;
+  color: $btn-danger-ghost-color;
+  border: $btn-danger-ghost-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-danger-ghost-hover-bg;
+  }
+}
+
+@mixin btn-danger-glass {
+  background: $btn-danger-glass-bg;
+  color: $btn-danger-glass-color;
+  border: $btn-danger-glass-border;
+  backdrop-filter: blur(6px);
+
+  &:hover:not(:disabled) {
+    background: $btn-danger-glass-hover-bg;
+    border: $btn-danger-glass-hover-border;
+  }
+}
+
+// Success
+
+@mixin btn-success-filled {
+  background: $btn-success-filled-bg;
+  color: $btn-success-filled-color;
+  border: $btn-success-filled-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-success-filled-hover-bg;
+    box-shadow: $btn-success-filled-shadow;
+  }
+}
+
+@mixin btn-success-outline {
+  background: $btn-success-outline-bg;
+  color: $btn-success-outline-color;
+  border: $btn-success-outline-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-success-outline-hover-bg;
+    border: $btn-success-outline-hover-border;
+  }
+}
+
+@mixin btn-success-ghost {
+  background: $btn-success-ghost-bg;
+  color: $btn-success-ghost-color;
+  border: $btn-success-ghost-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-success-ghost-hover-bg;
+  }
+}
+
+@mixin btn-success-glass {
+  background: $btn-success-glass-bg;
+  color: $btn-success-glass-color;
+  border: $btn-success-glass-border;
+  backdrop-filter: blur(6px);
+
+  &:hover:not(:disabled) {
+    background: $btn-success-glass-hover-bg;
+    border: $btn-success-glass-hover-border;
+  }
+}
+
+//
+// Dispatcher — @include btn-variant($scheme, $variant)
+//
+
+@mixin btn-variant($scheme, $variant) {
+  @if $scheme =="primary" {
+    @if $variant =="filled" {
+      @include btn-primary-filled;
+    }
+
+    @if $variant =="outline" {
+      @include btn-primary-outline;
+    }
+
+    @if $variant =="ghost" {
+      @include btn-primary-ghost;
+    }
+
+    @if $variant =="glass" {
+      @include btn-primary-glass;
+    }
+  }
+
+  @else if $scheme =="neutral" {
+    @if $variant =="filled" {
+      @include btn-neutral-filled;
+    }
+
+    @if $variant =="outline" {
+      @include btn-neutral-outline;
+    }
+
+    @if $variant =="ghost" {
+      @include btn-neutral-ghost;
+    }
+
+    @if $variant =="glass" {
+      @include btn-neutral-glass;
+    }
+  }
+
+  @else if $scheme =="white" {
+    @if $variant =="filled" {
+      @include btn-white-filled;
+    }
+
+    @if $variant =="outline" {
+      @include btn-white-outline;
+    }
+
+    @if $variant =="ghost" {
+      @include btn-white-ghost;
+    }
+
+    @if $variant =="glass" {
+      @include btn-white-glass;
+    }
+  }
+
+  @else if $scheme =="action" {
+    @if $variant =="filled" {
+      @include btn-action-filled;
+    }
+
+    @if $variant =="outline" {
+      @include btn-action-outline;
+    }
+
+    @if $variant =="ghost" {
+      @include btn-action-ghost;
+    }
+
+    @if $variant =="glass" {
+      @include btn-action-glass;
+    }
+  }
+
+  @else if $scheme =="admin" {
+    @if $variant =="filled" {
+      @include btn-admin-filled;
+    }
+
+    @if $variant =="outline" {
+      @include btn-admin-outline;
+    }
+
+    @if $variant =="ghost" {
+      @include btn-admin-ghost;
+    }
+
+    @if $variant =="glass" {
+      @include btn-admin-glass;
+    }
+  }
+
+
+  @else if $scheme =="danger" {
+    @if $variant =="filled" {
+      @include btn-danger-filled;
+    }
+
+    @if $variant =="outline" {
+      @include btn-danger-outline;
+    }
+
+    @if $variant =="ghost" {
+      @include btn-danger-ghost;
+    }
+
+    @if $variant =="glass" {
+      @include btn-danger-glass;
+    }
+  }
+
+  @else if $scheme =="success" {
+
+    @if $variant =="filled" {
+      @include btn-success-filled;
+    }
+
+    @if $variant =="outline" {
+      @include btn-success-outline;
+    }
+
+    @if $variant =="ghost" {
+      @include btn-success-ghost;
+    }
+
+    @if $variant =="glass" {
+      @include btn-success-glass;
+    }
+  }
+}

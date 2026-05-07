@@ -1,0 +1,43 @@
+
+.footer {
+  padding: 16px 24px 24px 24px;
+  border-top: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.actionsContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.right .actionsContainer {
+  justify-content: flex-end;
+}
+
+.left .actionsContainer {
+  justify-content: flex-start;
+}
+
+.center .actionsContainer {
+  justify-content: center;
+}
+
+.between .actionsContainer {
+  justify-content: space-between;
+}
+
+@include is-tablet-small-down {
+  .footer {
+    padding: 16px 20px 20px 20px;
+  }
+
+  .actionsContainer {
+    flex-direction: column-reverse;
+    width: 100%;
+
+    button {
+      width: 100%;
+    }
+  }
+}

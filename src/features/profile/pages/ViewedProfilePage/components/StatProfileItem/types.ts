@@ -1,7 +1,8 @@
+import { IconType } from "react-icons";
+
 export interface StatProfileItemProps {
-  iconName: string;
+  icon: IconType;
   label: string;
   value?: number | string;
-  description?: string;
   className?: string;
 }

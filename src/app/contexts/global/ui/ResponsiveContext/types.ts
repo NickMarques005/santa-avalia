@@ -1,4 +1,4 @@
-import { AppBreakpoint } from "@/shared/hooks/ui/useResponsiveStandalone";
+import { AppBreakpoint } from "@/shared/styles/utils/breakpoints";
 
 export interface ResponsiveContextValue {
   current: AppBreakpoint;

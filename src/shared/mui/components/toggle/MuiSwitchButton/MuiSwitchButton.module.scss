@@ -1,8 +1,25 @@
+
 .switchWrapper {
   display: inline-flex;
   align-items: center;
   cursor: pointer;
   gap: 8px;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    .switchLabel {
+      color: #1f2937;
+    }
+  }
+
+  &:has(.Mui-disabled) {
+    cursor: not-allowed;
+    opacity: 0.6;
+
+    .switchLabel {
+      color: #9ca3af;
+    }
+  }
 }
 
 .labelStart {
@@ -16,6 +33,9 @@
 .switchLabel {
   color: #374151;
   user-select: none;
+  transition: color 0.2s ease;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .labelSmall {
@@ -24,4 +44,22 @@
 
 .labelMedium {
   font-size: $font-size-md;
+}
+
+.labelLarge {
+  font-size: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .switchLabel {
+    color: #e5e7eb;
+  }
+
+  .switchWrapper:hover .switchLabel {
+    color: #f9fafb;
+  }
+
+  .switchWrapper:has(.Mui-disabled) .switchLabel {
+    color: #6b7280;
+  }
 }

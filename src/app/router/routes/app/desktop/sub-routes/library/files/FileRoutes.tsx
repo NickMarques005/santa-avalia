@@ -1,13 +1,13 @@
-// src/features/desktop/sub-features/files/routes/FilesRoutes.tsx
-import { RouteObject } from "react-router-dom";
+import { lazy } from "react";
+import { Outlet, RouteObject } from "react-router-dom";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import ProtectedUserRoleRouteWrapper from "@/app/router/routes/protected/ProtectedUserRoleRouteWrapper";
-import { Outlet } from "react-router-dom";
-import FilesStructure from "@/features/desktop/sub-features/library/files/components/FilesStructure";
-import FilesOverviewPage from "@/features/desktop/sub-features/library/files/pages/FilesOverviewPage";
-import MyFilesPage from "@/features/desktop/sub-features/library/files/pages/MyFilesPage";
-import EventFilesPage from "@/features/desktop/sub-features/library/files/pages/EventFilesPage";
-import RepositoryPage from "@/features/desktop/sub-features/library/files/pages/RepositoryPage";
+
+const FilesStructure    = lazy(() => import("@/features/desktop/subfeatures/library/files/components/FilesStructure"));
+const FilesOverviewPage = lazy(() => import("@/features/desktop/subfeatures/library/files/pages/FilesOverviewPage"));
+const MyFilesPage       = lazy(() => import("@/features/desktop/subfeatures/library/files/pages/MyFilesPage"));
+const EventFilesPage    = lazy(() => import("@/features/desktop/subfeatures/library/files/pages/EventFilesPage"));
+const RepositoryPage    = lazy(() => import("@/features/desktop/subfeatures/library/files/pages/RepositoryFilePage"));
 
 const FilesRoutes: RouteObject[] = [
   {
@@ -18,38 +18,10 @@ const FilesRoutes: RouteObject[] = [
       </ProtectedUserRoleRouteWrapper>
     ),
     children: [
-      {
-        index: true,
-        element: (
-          <FilesStructure>
-            <FilesOverviewPage />
-          </FilesStructure>
-        ),
-      },
-      {
-        path: "meus",
-        element: (
-          <FilesStructure>
-            <MyFilesPage />
-          </FilesStructure>
-        ),
-      },
-      {
-        path: "eventos",
-        element: (
-          <FilesStructure>
-            <EventFilesPage />
-          </FilesStructure>
-        ),
-      },
-      {
-        path: "repositorio",
-        element: (
-          <FilesStructure>
-            <RepositoryPage />
-          </FilesStructure>
-        ),
-      },
+      { index: true,         element: <FilesStructure><FilesOverviewPage /></FilesStructure> },
+      { path: "meus",        element: <FilesStructure><MyFilesPage /></FilesStructure> },
+      { path: "eventos",     element: <FilesStructure><EventFilesPage /></FilesStructure> },
+      { path: "repositorio", element: <FilesStructure><RepositoryPage /></FilesStructure> },
     ],
   },
 ];

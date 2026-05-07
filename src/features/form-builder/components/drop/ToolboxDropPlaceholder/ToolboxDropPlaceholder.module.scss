@@ -1,0 +1,62 @@
+.placeholder {
+    position: relative;
+    margin: 0.5rem 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f8f9fa;
+    border: 2px dashed #e0e0e0;
+    transition: all 0.2s ease;
+
+    .border {
+        position: absolute;
+        inset: 0;
+        border-radius: 6px;
+        background: linear-gradient(90deg,
+                transparent,
+                #4285f4 50%,
+                transparent);
+        opacity: 0.1;
+        animation: shimmer 2s infinite;
+    }
+
+    .content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        padding: 1.5rem;
+        position: relative;
+        z-index: 1;
+        height: 100%;
+    }
+
+    .icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #4285f4;
+        color: white;
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1;
+    }
+
+    .label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #5f6368;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}

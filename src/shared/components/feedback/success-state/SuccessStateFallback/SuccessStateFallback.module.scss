@@ -1,0 +1,233 @@
+$color-success: #22c55e;
+$color-success-muted: #6b7280;
+$fallback-bg-icon: rgba(34, 197, 94, 0.08);
+$radius: 999px;
+$max-width: 380px;
+
+.successState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: 1.25rem;
+  margin-block: 2rem;
+  color: $color-success;
+  width: 100%;
+  box-sizing: border-box;
+  flex: 1;
+}
+
+.successState__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.successState__iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $fallback-bg-icon;
+  border-radius: $radius;
+  flex-shrink: 0;
+}
+
+.successState__iconWrap--noBg {
+  background: transparent;
+}
+
+.successState__iconWrap--emoji {
+  background: transparent;
+  border-radius: 0;
+}
+
+.successState__illustrationWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: $fallback-bg-icon;
+  border-radius: $radius;
+  padding: 12px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.successState__illustrationWrap--noBg {
+  background: transparent;
+  padding: 10px !important;
+}
+
+.successState__illustration {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+}
+
+.successState__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.successState__title {
+  margin: 0;
+  color: $color-success;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.successState__description {
+  margin: 0;
+  color: $color-success-muted;
+  line-height: 1.4;
+  max-width: $max-width;
+}
+
+.successState__cta {
+  margin-top: 8px;
+}
+
+.successState--boxed {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.03), rgba(16, 185, 129, 0.02));
+  border-radius: 16px;
+  border: 2px dashed rgba(34, 197, 94, 0.18);
+  padding: 3rem 2rem;
+  margin-block: 0;
+  height: 100%;
+
+  .successState__title {
+    color: $color-success;
+  }
+}
+
+.successState--minimal {
+  padding: 1rem;
+  margin-block: 1rem;
+  gap: 12px;
+}
+
+.successState--small {
+  .successState__iconWrap {
+    width: 56px;
+    height: 56px;
+    font-size: 20px;
+  }
+
+  .successState__iconWrap--emoji {
+    font-size: 42px;
+  }
+
+  .successState__illustrationWrap {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    padding: 30px;
+  }
+
+  .successState__illustration {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .successState__title {
+    font-size: 1.1rem;
+  }
+
+  .successState__description {
+    font-size: 0.925rem;
+  }
+}
+
+.successState--medium {
+  .successState__iconWrap {
+    width: 80px;
+    height: 80px;
+    font-size: 32px;
+  }
+
+  .successState__iconWrap--emoji {
+    font-size: 48px;
+  }
+
+  .successState__illustrationWrap {
+    width: 220px;
+    height: 220px;
+    padding: 30px;
+  }
+
+  .successState__illustration {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .successState__title {
+    font-size: 1.25rem;
+  }
+
+  .successState__description {
+    font-size: 0.9375rem;
+  }
+}
+
+.successState--large {
+  .successState__iconWrap {
+    width: 160px;
+    height: 160px;
+    font-size: 48px;
+  }
+
+  .successState__iconWrap--emoji {
+    font-size: 64px;
+  }
+
+  .successState__illustrationWrap {
+    width: 360px;
+    height: 360px;
+    padding: 30px;
+  }
+
+  .successState__illustration {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .successState__title {
+    font-size: 1.35rem;
+  }
+
+  .successState__description {
+    font-size: 1rem;
+  }
+}
+
+@include is-tablet-small-down {
+  .successState--large .successState__illustration {
+    width: 220px;
+  }
+
+  .successState--medium .successState__illustration {
+    width: 160px;
+  }
+
+  .successState__description {
+    padding: 0 0.75rem;
+  }
+
+  .successState--boxed {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .successState__iconWrap--emoji {
+    font-size: 42px !important;
+  }
+}

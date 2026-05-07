@@ -1,0 +1,52 @@
+
+.sectionMeta {
+  font-size: 0.875rem;
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.countBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: #ffebee;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #e53a3a;
+    border-radius: 20px;
+    color: #e53a3a;
+    flex-shrink: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
+
+    .icon {
+        font-size: 1.2rem;
+    }
+}
+
+.errorState {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #dc2626;
+  font-size: 0.9375rem;
+  padding: 1rem 0;
+}
+
+.retryButton {
+  background: none;
+  border: none;
+  color: #bd263f;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  margin-left: 0.25rem;
+
+  &:hover {
+    color: #a8213a;
+  }
+}

@@ -1,0 +1,19 @@
+.chevronArrow {
+    width: 1.25em;
+    height: 0.75em;
+    flex-shrink: 0;
+    overflow: visible;
+    margin-left: 0.05rem;
+}
+
+// stroke compartilhado para stem e head
+.stem,
+.head {
+    stroke: rgba(255, 80, 100, 0.85);
+    stroke-width: 1.6;
+    transition: stroke 0.2s ease;
+
+    .link:hover & {
+        stroke: rgba(255, 110, 130, 1);
+    }
+}

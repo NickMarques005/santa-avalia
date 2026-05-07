@@ -1,0 +1,72 @@
+.sortableItem {
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ffffff, #fbfbfc);
+    padding: 8px;
+    transition: box-shadow .12s ease, transform .12s ease, background .12s ease;
+    border: 1px solid transparent;
+    display: block;
+}
+
+.dragging {
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.14);
+    transform-origin: center;
+}
+
+.header {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+.handleWrapper {
+    display: flex;
+    align-items: start;
+}
+
+.handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    cursor: grab;
+    transition: background .12s ease, color .12s ease, transform .12s ease;
+}
+
+.handle:hover {
+    background: rgba(15, 23, 42, 0.04);
+    color: #374151;
+}
+
+.handle:active {
+    cursor: grabbing;
+    transform: scale(.98);
+}
+
+@include is-mobile-large-down {
+    .sortableItem {
+        padding: 6px;
+        border-radius: 8px;
+    }
+
+    .handle {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+.sortableItem:focus-within {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.06);
+}

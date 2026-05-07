@@ -1,0 +1,66 @@
+.header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  z-index: $z-index-header;
+}
+
+.topSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.titleContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.title {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #374151;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scoreContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@include is-tablet-small-down {
+  .topSection {
+    padding: 0.875rem 1rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .title{
+    font-size: 0.975rem;
+  }
+}
+
+@include is-mobile-down {
+  .topSection {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .titleContainer {
+    width: 100%;
+  }
+
+  .scoreContainer {
+    width: 100%;
+    justify-content: center;
+  }
+}

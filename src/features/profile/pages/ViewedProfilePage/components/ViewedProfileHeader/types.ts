@@ -9,4 +9,5 @@ export interface ViewedProfileHeaderProps {
   onInvite?: (userId: string) => void;
   onContact?: (email?: string) => void;
   className?: string;
+  isAuthenticated?: boolean;
 }

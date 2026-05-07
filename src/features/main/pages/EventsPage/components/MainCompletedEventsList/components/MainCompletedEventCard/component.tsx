@@ -1,31 +1,23 @@
-import {
-    formatDay,
-    formatDateRange,
-    formatMonthShort,
-    formatYear,
-} from '@/shared/utils/date/formatDate';
-
-import BaseIcon from '@/shared/components/icon/BaseIcon';
-import BaseDivider from '@/shared/components/divider/BaseDivider';
-
+import { formatDay, formatDateRange, formatMonthShort, formatYear } from '@/shared/utils/date/formatDate';
+import BaseDivider from '@/shared/components/primitives/divider/BaseDivider';
 import { MainCompletedEventCardProps } from './types';
-
 import styles from './MainCompletedEventCard.module.scss';
 import { useResponsive } from '@/app/contexts/global/ui/ResponsiveContext';
-
-const MainCompletedEventCard = ({ event }: MainCompletedEventCardProps) => {
-    const { current, isMobile } = useResponsive();
-
-    const getIconSize = () => {
-        if (["mobile", "mobileLarge"].includes(current)) return 40;
-        if (current === "tablet") return 50;
-        return 60;
-    };
-
-    const smallIconSize = isMobile ? 14 : 15;
-
-    return (
-        <div className={styles.card}>
+import { FaCalendar, FaClipboardList, FaClock, FaLocationDot, FaUsers } from "react-icons/fa6";
+const MainCompletedEventCard = ({
+  event
+}: MainCompletedEventCardProps) => {
+  const {
+    current,
+    isMobile
+  } = useResponsive();
+  const getIconSize = () => {
+    if (["mobile", "mobileLarge"].includes(current)) return 40;
+    if (current === "tablet") return 50;
+    return 60;
+  };
+  const smallIconSize = isMobile ? 14 : 15;
+  return <div className={styles.card}>
             <div className={styles.dateContainer}>
                 <div className={styles.dateYearBox}>
                     <span>{formatYear(event.startDate)}</span>
@@ -37,13 +29,9 @@ const MainCompletedEventCard = ({ event }: MainCompletedEventCardProps) => {
 
             <div className={styles.eventWrapper}>
                 <div className={styles.imageWrapper}>
-                    {event.image ? (
-                        <img src={event.image} alt={event.name} />
-                    ) : (
-                        <div className={styles.eventIconContainer}>
-                            <BaseIcon name="FaCalendar" size={getIconSize()} color="#bebcbc" />
-                        </div>
-                    )}
+                    {event.image ? <img src={event.image} alt={event.name} /> : <div className={styles.eventIconContainer}>
+                            <FaCalendar size={getIconSize()} color="#bebcbc" />
+                        </div>}
                 </div>
 
                 <div className={styles.content}>
@@ -54,28 +42,28 @@ const MainCompletedEventCard = ({ event }: MainCompletedEventCardProps) => {
 
                     <div className={styles.metaInfoContainer}>
                         <div className={styles.metaInfoRow}>
-                            <BaseIcon name="FaClock" size={smallIconSize} color="#9d9b9b" />
+                            <FaClock size={smallIconSize} color="#9d9b9b" />
                             <p className={styles.metaInfoText}>
                                 {formatDateRange(event.startDate, event.endDate)}
                             </p>
                         </div>
 
                         <div className={styles.metaInfoRow}>
-                            <BaseIcon name="FaLocationDot" size={smallIconSize} color="#9d9b9b" />
+                            <FaLocationDot size={smallIconSize} color="#9d9b9b" />
                             <p className={styles.metaInfoText}>
                                 Ocorreu em: {event.location}
                             </p>
                         </div>
 
                         <div className={styles.metaInfoRow}>
-                            <BaseIcon name="FaUsers" size={smallIconSize} color="#9d9b9b" />
+                            <FaUsers size={smallIconSize} color="#9d9b9b" />
                             <p className={styles.metaInfoText}>
                                 Participaram 5 avaliadores
                             </p>
                         </div>
 
                         <div className={styles.metaInfoRow}>
-                            <BaseIcon name="FaClipboardList" size={smallIconSize} color="#9d9b9b" />
+                            <FaClipboardList size={smallIconSize} color="#9d9b9b" />
                             <p className={styles.metaInfoText}>
                                 Houve o total de 9 projetos avaliados
                             </p>
@@ -83,8 +71,6 @@ const MainCompletedEventCard = ({ event }: MainCompletedEventCardProps) => {
                     </div>
                 </div>
             </div>
-        </div>
-    );
+        </div>;
 };
-
 export default MainCompletedEventCard;

@@ -1,4 +1,4 @@
-import ResourceToast from "@/shared/components/toast/ResourceToast";
+import ResourceToast from "@/shared/components/feedback/toast/ResourceToast";
 import { ServiceToastArgs } from "@/shared/types/toast/toast.types";
 import { toast } from "react-hot-toast";
 

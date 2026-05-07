@@ -1,0 +1,20 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-bg-primary, #f8f9fa);
+}
+
+.content {
+  max-width: $med-screen-width;
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+@include is-mobile-large-down {
+  .content {
+    gap: 2rem;
+    padding: 0 1rem 4rem;
+  }
+}

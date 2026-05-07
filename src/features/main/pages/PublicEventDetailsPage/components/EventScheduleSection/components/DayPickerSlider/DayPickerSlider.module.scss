@@ -1,0 +1,87 @@
+.dayChipsContainer {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.dayChip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.6rem 0.875rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  background: #fafafa;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+  min-width: 60px;
+  flex-shrink: 0;
+
+  &:hover:not(.dayChipSelected) {
+    border-color: rgba(195, 20, 40, 0.18);
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(195, 20, 40, 0.05);
+  }
+}
+
+.dayChipSelected {
+  background: #c31432;
+  border-color: #c31432;
+  box-shadow: 0 4px 14px rgba(195, 20, 40, 0.28);
+
+  .chipWeekday,
+  .chipDay,
+  .chipMonth {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .chipDay {
+    color: #ffffff;
+  }
+}
+
+.dayChipToday:not(.dayChipSelected) {
+  border-color: rgba(195, 20, 40, 0.3);
+}
+
+.chipWeekday {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  line-height: 1;
+  transition: color 150ms ease;
+}
+
+.chipDay {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1;
+  transition: color 150ms ease;
+}
+
+.chipMonth {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #9ca3af;
+  line-height: 1;
+  transition: color 150ms ease;
+  letter-spacing: 0.2px;
+}
+
+.todayDot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c31432;
+
+  .dayChipSelected & {
+    background: rgba(255, 255, 255, 0.7);
+  }
+}

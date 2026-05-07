@@ -1,0 +1,25 @@
+.bottomSection {
+  min-height: 660px;
+}
+
+.customContainer {
+  --container-gap: 0.75rem;
+}
+
+@include is-tablet-large-down {
+  .bottomGrid {
+    min-height: 0;
+  }
+}
+
+@include is-tablet-down {
+  .bottomGrid {
+    padding: 12px;
+  }
+}
+
+@include is-tablet-small-down {
+  .customContainer {
+    --container-gap: 1rem;
+  }
+}

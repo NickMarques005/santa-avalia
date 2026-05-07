@@ -6,6 +6,7 @@ export interface SettingsSectionHeaderProps {
   icon?: ReactNode;
   className?: string;
   variant?: "default" | "danger" | "balloon";
+  toggleVariant?: "filled" | "glass";
   hasToggleAction?: boolean;
   toggleLabel?: string;
   onToggleClick?: () => void;

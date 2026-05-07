@@ -1,0 +1,35 @@
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100%;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.containerWrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0px auto;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 1248px;
+  flex: 1;
+}
+
+@include is-tablet-down {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 0;
+  }
+
+  .containerWrapper {
+    margin-top: 58px;
+  }
+}

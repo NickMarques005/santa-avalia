@@ -1,0 +1,21 @@
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 12px 24px 12px 30px;
+  border-top: 1px solid #ddd;
+  background: #fcfcfc;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+@include is-tablet-small-down {
+  .footer {
+    padding: 10px 20px 10px 26px;
+  }
+}

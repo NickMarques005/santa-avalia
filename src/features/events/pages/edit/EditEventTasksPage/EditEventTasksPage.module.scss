@@ -1,0 +1,24 @@
+.headerActions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.tasksContainer {
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.tasksGrid,
+.tasksList {
+    width: 100%;
+}
+
+@include is-mobile-large-down {
+  .headerActions {
+    width: 100%;
+  }
+}

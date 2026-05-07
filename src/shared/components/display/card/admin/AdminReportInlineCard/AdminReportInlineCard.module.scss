@@ -1,0 +1,209 @@
+$border: #f0f2f5;
+$text-primary: #0f172a;
+$text-secondary: #64748b;
+$text-muted: #94a3b8;
+
+.row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    border-bottom: 1px solid $border;
+    transition: background 0.12s;
+    container-type: inline-size;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &:hover {
+        background: #f8faff;
+
+        .title {
+            color: #2563eb;
+        }
+    }
+}
+
+.rowLink {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0.5rem 0.75rem 0.875rem;
+    min-width: 0;
+    width: 100%;
+}
+
+.formatBlock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+    width: 42px;
+}
+
+.formatIcon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.formatImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+}
+
+.info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.title {
+    font-size: 0.845rem;
+    font-weight: 500;
+    color: $text-primary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.12s;
+    line-height: 1.2;
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+.metaRow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow: hidden;
+}
+
+.typeBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.18rem 0.5rem 0.18rem 0.38rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    line-height: 1;
+    letter-spacing: 0.01em;
+}
+
+.metaItem {
+    font-size: 0.72rem;
+    color: $text-muted;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    &::before {
+        content: "·";
+        margin: 0 0.4rem;
+        color: #cbd5e1;
+    }
+}
+
+.statusBadge {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.statusDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.statusCompact {
+    display: none;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.dropdownCol {
+    flex: 0 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 0.5rem;
+}
+
+.dropdownCreatedBy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.dropdownCreatedByLabel {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: $text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.dropdownCreatedByAuthor {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dropdownCreatedByName {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: $text-primary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@container (max-width: 380px) {
+    .statusBadge {
+        display: none;
+    }
+
+    .statusCompact {
+        display: inline-flex;
+    }
+}

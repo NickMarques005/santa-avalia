@@ -1,0 +1,194 @@
+.placeholderContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    flex: 1;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+.placeholderBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    margin: 0 auto;
+    gap: 24px;
+}
+
+.illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+    box-shadow: 10px 6px 40px rgba(95, 43, 178, 0.15);
+    flex-shrink: 0;
+}
+
+.googleFormsImage {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.contentWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+}
+
+.textContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    width: 100%;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.description {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 450px;
+}
+
+.connectButton {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+        box-shadow: 0 4px 12px rgba(114, 72, 182, 0.3);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(0);
+    }
+}
+
+.note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 18px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    width: 100%;
+    max-width: 450px;
+    align-self: flex-end;
+
+    span {
+        text-align: left;
+    }
+
+    svg {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+}
+
+@include is-tablet-small-down {
+    .placeholderContent {
+        gap: 28px;
+        padding: 32px 20px;
+    }
+
+    .illustration {
+        width: 120px;
+        height: 120px;
+    }
+
+    .googleFormsImage {
+        width: 70px;
+        height: 70px;
+    }
+
+    .title {
+        font-size: 20px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+}
+
+@include is-mobile-large-down {
+    .textContent {
+        padding-inline: 1rem;
+        gap: 0.5rem;
+    }
+
+    .description {
+        line-height: 1.3;
+    }
+}
+
+@include is-mobile-down {
+    .placeholderContent {
+        gap: 24px;
+        padding: 24px 16px;
+    }
+
+    .illustration {
+        width: 100px;
+        height: 100px;
+    }
+
+    .googleFormsImage {
+        width: 60px;
+        height: 60px;
+    }
+
+    .title {
+        font-size: 18px;
+    }
+
+    .description {
+        font-size: 13px;
+
+        br {
+            display: none;
+        }
+    }
+
+    .note {
+        font-size: 12px;
+        padding: 12px 14px;
+    }
+
+    .connectButton {
+        max-width: 100%;
+    }
+}

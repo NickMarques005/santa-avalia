@@ -1,0 +1,82 @@
+
+.outerGrid {
+    align-items: stretch;
+    grid-template-rows: minmax(0, clamp(550px, 62vh, 680px));
+}
+
+.eventsCell,
+.rightCell {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    > * {
+        flex: 1;
+        min-height: 0;
+    }
+}
+
+.rightGrid {
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+}
+
+.donutCell {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    > * {
+        flex: 1;
+        min-height: 0;
+    }
+}
+
+.infoCell {
+    flex-shrink: 0;
+    container-type: inline-size;
+}
+
+@include is-laptop-down {
+    .outerGrid {
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: minmax(0, 740px);
+    }
+}
+
+@include is-tablet-large-down {
+    .outerGrid {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: none;
+    }
+
+    .eventsCell {
+        max-height: 520px;
+    }
+
+    .rightCell {
+        height: auto;
+        overflow: visible;
+    }
+
+    .rightGrid {
+        height: auto;
+        display: grid !important;
+    }
+
+    .donutCell {
+        flex: none;
+        height: auto;
+        overflow: visible;
+
+        > * { flex: none; }
+    }
+}
+
+@include is-mobile-large-down {
+    .eventsCell {
+        max-height: 580px;
+    }
+}

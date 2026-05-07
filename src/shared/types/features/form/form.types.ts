@@ -1,91 +1,104 @@
-import { UserRole } from "@/shared/types/auth/userRole.types";
+//form.types.ts
+import { CompactCollaborator } from "../../user/user.types";
+import { FormThemeColor } from "./form-theme.types";
+import { FormContent } from "./form-content.types";
+import { FormSettings } from "./form-settings.types";
+import { FormScoringConfig, SectionWeight } from "./form-scoring.types";
 
-export type FormStatus = "draft" | "published";
+// Status do formulário
+export type FormStatus = "draft" | "published" | "archived";
 
-export type FormType = 'single' | 'event';
+// Tipo do formulário
+export type FormType = "single" | "event";
 
-export interface FormInvitation {
-    id: string;
-    senderId: string;
-    senderName: string;
-    senderAvatar?: string;
-    senderRole: UserRole;
+// Usuário do formulário (alias para melhor semântica)
+export type FormUser = CompactCollaborator;
+
+// Header do formulário
+export interface FormHeader {
+  title: string;
+  description?: string;
+  bannerUrl?: string;
+  imageReferenceUrl?: string;
 }
 
-export interface FormUser {
-    id: string;
-    name: string;
-    avatar?: string;
-}
+// Tipo de ação após completar a seção
+export type SectionEndAction = "continue" | "submit";
 
-export interface FormActiveUser {
-  id: string;
-  name: string;
-  avatar?: string;
-}
-
-export interface FormattedProjectForm extends Form {
-  projectName: string;
-  eventName?: string;
-  activeUsers: FormActiveUser[];
-}
-
-export interface FormStructure {
-    title: string;
-    description?: string;
-    sections: FormSection[];
-    createdBy: string[];
-    updatedBy?: string[];
-}
-
-export interface Form extends FormStructure {
-    id: string;
-    type: FormType;
-    eventId?: string;
-    projectId?: string;
-    isPublished: boolean;
-    publishedBy?: string;
-    createdAt: string;
-    updatedAt: string;
-    status: FormStatus;
-}
-
-export interface FormTemplate extends FormStructure {
-    id: string;
-    templateAddedBy?: FormUser;
-    createdAt?: string;
-    updatedAt?: string;
-}
-
+// Seção do formulário
 export interface FormSection {
-    id: string;
-    title: string;
-    description?: string;
-    questions: FormQuestion[];
-    order: number;
+  id: string;
+  title?: string;
+  description?: string;
+
+  content: FormContent[];
+
+  order: number;
+
+  // Configuração de peso da seção
+  weight?: SectionWeight;
+
+  settings?: {
+    shuffleQuestions?: boolean;
+    showProgress?: boolean;
+  };
+
+  // Define o que acontece após preencher esta seção
+  endAction?: SectionEndAction; // Padrão: "continue"
 }
 
-export type FormQuestionType =
-    | "short_text"      // Resposta curta
-    | "long_text"       // Parágrafo
-    | "multiple_choice" // Escolha única
-    | "checkboxes"      // Múltipla escolha
-    | "dropdown"        // Seleção em lista
-    | "linear_scale"    // Escala (ex.: 1 a 5)
-    | "date"            // Data
-    | "time";           // Hora
+// Estrutura base do formulário (usada para templates e forms)
+export interface FormStructure {
+  title: string;
+  description?: string;
+  header?: FormHeader;
+  settings?: FormSettings;
+  scoring?: FormScoringConfig;
+  theme?: {
+    color?: FormThemeColor;
+  };
+  formSnapshotUrl?: string;
+  sections: FormSection[];
+  collaborators?: FormUser[];
+  createdBy?: FormUser;
+  updatedBy?: FormUser;
+}
 
-export interface FormQuestion {
-    id: string;
-    question: string;
-    type: FormQuestionType;
-    isRequired: boolean;
-    options?: string[];      // Para múltipla escolha, dropdown, checkboxes
-    order: number;
-    scale?: {
-        min: number;
-        max: number;
-        minLabel?: string;
-        maxLabel?: string;
-    };                       // Para linear_scale
+// Formulário completo (persisted)
+export interface Form extends FormStructure {
+  id: string;
+  type: FormType;
+  eventId?: string;
+  projectId?: string;
+  isPublished: boolean;
+  publishedBy?: FormUser;
+  createdAt: string;
+  updatedAt?: string;
+  status: FormStatus;
+}
+
+// Template de formulário
+export interface FormTemplate extends FormStructure {
+  id: string;
+  templateAddedBy?: FormUser;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+// Obtém todo o conteúdo de uma seção ordenado
+export function getSectionContent(section: FormSection): FormContent[] {
+  return [...section.content].sort((a, b) => a.order - b.order);
+}
+
+// Determina se seção é a última a ser preenchida
+export function isFinalSection(section: FormSection): boolean {
+  return section.endAction === "submit";
+}
+
+// Obtém ação padrão baseada na posição
+export function getDefaultEndAction(
+  sectionIndex: number,
+  totalSections: number
+): SectionEndAction {
+  return sectionIndex === totalSections - 1 ? "submit" : "continue";
 }

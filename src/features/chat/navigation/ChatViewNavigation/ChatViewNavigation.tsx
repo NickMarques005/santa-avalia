@@ -26,9 +26,9 @@ const ChatViewNavigation = () => {
   const { myEvents, loading: loadingEvents } = useMyEvents();
   const { groupChats, loading: loadingGroups } = useEventGroupChat();
 
-  const eventChatList: EventChatType[] = myEvents.map(event => ({
+  const eventChatList: EventChatType[] = myEvents.map((event) => ({
     id: event.id,
-    name: event.name
+    name: event.name,
   }));
 
   const renderCurrentView = () => {
@@ -47,8 +47,9 @@ const ChatViewNavigation = () => {
       }
       case "groups": {
         if (!selectedEvent) return null;
-        const filteredGroups: EventChatGroup[] = groupChats
-          .filter(group => group.eventId === selectedEvent.id);
+        const filteredGroups: EventChatGroup[] = groupChats.filter(
+          (group) => group.eventId === selectedEvent.id,
+        );
 
         return (
           <GroupChatView
@@ -70,7 +71,9 @@ const ChatViewNavigation = () => {
         const allMembers = mockGroupMembers[selectedGroup.id] || [];
         const onChatIds = mockOnChatMemberIds[selectedGroup.id] || [];
 
-        const onChatMembers = allMembers.filter(member => onChatIds.includes(member.id));
+        const onChatMembers = allMembers.filter((member) =>
+          onChatIds.includes(member.id),
+        );
         return (
           <ChatConversationView
             group={selectedGroup}

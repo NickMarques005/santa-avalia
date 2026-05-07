@@ -1,0 +1,9 @@
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    max-height: 415px;
+    overflow-y: auto;
+
+    @include thin-scrollbar;
+}

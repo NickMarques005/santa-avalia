@@ -1,0 +1,1015 @@
+// _theme-button.scss
+
+// ============================================================================
+// ADD SECTION BUTTON
+// ============================================================================
+
+// Add Section Button - Tema Blue
+.theme-blue .theme-add-section-btn {
+  box-shadow: 0 1px 3px rgba(59, 130, 246, 0.3) !important;
+}
+
+.theme-blue .theme-add-section-btn:hover {
+  border-color: #4285f4 !important;
+  border-style: solid !important;
+  color: #4285f4 !important;
+  background: rgba(197, 216, 255, 0.5) !important;
+  box-shadow: 0 2px 4px rgba(66, 133, 244, 0.1) !important;
+}
+
+// Add Section Button - Tema Purple
+.theme-purple .theme-add-section-btn {
+  box-shadow: 0 1px 3px rgba(139, 92, 246, 0.3) !important;
+}
+
+.theme-purple .theme-add-section-btn:hover {
+  border-color: #a742f4 !important;
+  border-style: solid !important;
+  color: #a742f4 !important;
+  background: rgba(235, 197, 255, 0.5) !important;
+  box-shadow: 0 2px 4px rgba(188, 66, 244, 0.1) !important;
+}
+
+// Add Section Button - Tema Wine
+.theme-wine .theme-add-section-btn {
+  box-shadow: 0 1px 3px rgba(216, 87, 160, 0.3) !important;
+}
+
+.theme-wine .theme-add-section-btn:hover {
+  border-color: #d748ac !important;
+  border-style: solid !important;
+  color: #d748ac !important;
+  background: rgba(255, 197, 242, 0.5) !important;
+  box-shadow: 0 2px 4px rgba(244, 66, 164, 0.1) !important;
+}
+
+// Add Section Button - Tema Red
+.theme-red .theme-add-section-btn {
+  box-shadow: 0 1px 3px rgba(220, 38, 38, 0.3) !important;
+}
+
+.theme-red .theme-add-section-btn:hover {
+  border-color: #f44242 !important;
+  border-style: solid !important;
+  color: #f44242 !important;
+  background: rgba(255, 197, 197, 0.5) !important;
+  box-shadow: 0 2px 4px rgba(244, 66, 66, 0.1) !important;
+}
+
+// Add Section Button - Tema Orange
+.theme-orange .theme-add-section-btn {
+  box-shadow: 0 1px 3px rgba(241, 144, 53, 0.3) !important;
+}
+
+.theme-orange .theme-add-section-btn:hover {
+  border-color: #d78448 !important;
+  border-style: solid !important;
+  color: #d78448 !important;
+  background: rgba(255, 222, 197, 0.5) !important;
+  box-shadow: 0 2px 4px rgba(244, 131, 66, 0.1) !important;
+}
+
+// Add Section Button - Tema White
+.theme-white .theme-add-section-btn {
+  box-shadow: 0 1px 3px rgba(160, 160, 160, 0.3) !important;
+}
+
+.theme-white .theme-add-section-btn:hover {
+  border-color: #3e3e3e !important;
+  border-style: solid !important;
+  color: #3e3e3e !important;
+  background: rgba(217, 217, 217, 0.5) !important;
+  box-shadow: 0 2px 4px rgba(233, 233, 233, 0.1) !important;
+}
+
+// Add Section Button - Tema Green
+.theme-green .theme-add-section-btn {
+  box-shadow: 0 1px 3px rgba(16, 185, 129, 0.3) !important;
+}
+
+.theme-green .theme-add-section-btn:hover {
+  border-color: #059669 !important;
+  border-style: solid !important;
+  color: #059669 !important;
+  background: rgba(197, 255, 220, 0.5) !important;
+  box-shadow: 0 2px 4px rgba(66, 244, 120, 0.1) !important;
+}
+
+// Add Section Button - Tema Teal
+.theme-teal .theme-add-section-btn {
+  box-shadow: 0 1px 3px rgba(20, 184, 166, 0.3) !important;
+}
+
+.theme-teal .theme-add-section-btn:hover {
+  border-color: #0d9488 !important;
+  border-style: solid !important;
+  color: #0d9488 !important;
+  background: rgba(197, 255, 247, 0.5) !important;
+  box-shadow: 0 2px 4px rgba(66, 244, 228, 0.1) !important;
+}
+
+// Add Section Button - Tema Indigo
+.theme-indigo .theme-add-section-btn {
+  box-shadow: 0 1px 3px rgba(99, 102, 241, 0.3) !important;
+}
+
+.theme-indigo .theme-add-section-btn:hover {
+  border-color: #4f46e5 !important;
+  border-style: solid !important;
+  color: #4f46e5 !important;
+  background: rgba(197, 203, 255, 0.5) !important;
+  box-shadow: 0 2px 4px rgba(66, 80, 244, 0.1) !important;
+}
+
+// Add Section Button - Tema Yellow
+.theme-yellow .theme-add-section-btn {
+  box-shadow: 0 1px 3px rgba(245, 158, 11, 0.3) !important;
+}
+
+.theme-yellow .theme-add-section-btn:hover {
+  border-color: #d97706 !important;
+  border-style: solid !important;
+  color: #d97706 !important;
+  background: rgba(255, 244, 197, 0.5) !important;
+  box-shadow: 0 2px 4px rgba(244, 200, 66, 0.1) !important;
+}
+
+// ============================================================================
+// TOGGLE BUTTON ACTIVE
+// ============================================================================
+
+// Toggle Button Active - Tema Blue
+.theme-blue .theme-toggle-btn {
+  background-color: #eff6ff !important;
+  color: #3b82f6 !important;
+  border-color: #bfdbfe !important;
+}
+
+// Toggle Button Active - Tema Purple
+.theme-purple .theme-toggle-btn {
+  background-color: #faf5ff !important;
+  color: #a855f7 !important;
+  border-color: #e9d5ff !important;
+}
+
+// Toggle Button Active - Tema Wine
+.theme-wine .theme-toggle-btn {
+  background-color: #fdf2f8 !important;
+  color: #d857a0 !important;
+  border-color: #fbcfe8 !important;
+}
+
+// Toggle Button Active - Tema Red
+.theme-red .theme-toggle-btn {
+  background-color: #fef2f2 !important;
+  color: #dc2626 !important;
+  border-color: #fecaca !important;
+}
+
+// Toggle Button Active - Tema Orange
+.theme-orange .theme-toggle-btn {
+  background-color: #fff7ed !important;
+  color: #f97316 !important;
+  border-color: #fed7aa !important;
+}
+
+// Toggle Button Active - Tema White
+.theme-white .theme-toggle-btn {
+  background-color: #f9f9f9 !important;
+  color: #a0a0a0 !important;
+  border-color: #e0e0e0 !important;
+}
+
+// Toggle Button Active - Tema Green
+.theme-green .theme-toggle-btn {
+  background-color: #f0fdf4 !important;
+  color: #10b981 !important;
+  border-color: #bbf7d0 !important;
+}
+
+// Toggle Button Active - Tema Teal
+.theme-teal .theme-toggle-btn {
+  background-color: #f0fdfa !important;
+  color: #14b8a6 !important;
+  border-color: #99f6e4 !important;
+}
+
+// Toggle Button Active - Tema Indigo
+.theme-indigo .theme-toggle-btn {
+  background-color: #eef2ff !important;
+  color: #6366f1 !important;
+  border-color: #c7d2fe !important;
+}
+
+// Toggle Button Active - Tema Yellow
+.theme-yellow .theme-toggle-btn {
+  background-color: #fefce8 !important;
+  color: #f59e0b !important;
+  border-color: #fde68a !important;
+}
+
+// ============================================================================
+// DRAG HANDLE SELECTED
+// ============================================================================
+
+// Drag Handle Selected - Tema Blue
+.theme-blue .theme-drag-handle.selected {
+  background: #3b82f6 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Purple
+.theme-purple .theme-drag-handle.selected {
+  background: #8b5cf6 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Wine
+.theme-wine .theme-drag-handle.selected {
+  background: #d857a0 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Red
+.theme-red .theme-drag-handle.selected {
+  background: #dc2626 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Orange
+.theme-orange .theme-drag-handle.selected {
+  background: #f19035 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema White
+.theme-white .theme-drag-handle.selected {
+  background: #a0a0a0 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Green
+.theme-green .theme-drag-handle.selected {
+  background: #10b981 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Teal
+.theme-teal .theme-drag-handle.selected {
+  background: #14b8a6 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Indigo
+.theme-indigo .theme-drag-handle.selected {
+  background: #6366f1 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Yellow
+.theme-yellow .theme-drag-handle.selected {
+  background: #f59e0b !important;
+  color: #fff !important;
+}
+
+// ============================================================================
+// DRAG HANDLE ITEM HOVER
+// ============================================================================
+
+// Drag Handle Selected - Tema Blue
+.theme-blue .theme-drag-handle-item:hover {
+  background: #3b82f6 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Purple
+.theme-purple .theme-drag-handle-item:hover {
+  background: #8b5cf6 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Wine
+.theme-wine .theme-drag-handle-item:hover {
+  background: #d857a0 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Red
+.theme-red .theme-drag-handle-item:hover {
+  background: #dc2626 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Orange
+.theme-orange .theme-drag-handle-item:hover {
+  background: #f19035 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema White
+.theme-white .theme-drag-handle-item:hover {
+  background: #a0a0a0 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Green
+.theme-green .theme-drag-handle-item:hover {
+  background: #10b981 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Teal
+.theme-teal .theme-drag-handle-item:hover {
+  background: #14b8a6 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Indigo
+.theme-indigo .theme-drag-handle-item:hover {
+  background: #6366f1 !important;
+  color: #fff !important;
+}
+
+// Drag Handle Selected - Tema Yellow
+.theme-yellow .theme-drag-handle-item:hover {
+  background: #f59e0b !important;
+  color: #fff !important;
+}
+
+// ============================================================================
+// PRIMARY BORDER
+// ============================================================================
+
+// Primary Border - Tema Blue
+.theme-blue .theme-primary-border {
+  border-color: #3b82f6 !important;
+}
+
+// Primary Border - Tema Purple
+.theme-purple .theme-primary-border {
+  border-color: #8b5cf6 !important;
+}
+
+// Primary Border - Tema Wine
+.theme-wine .theme-primary-border {
+  border-color: #d857a0 !important;
+}
+
+// Primary Border - Tema Red
+.theme-red .theme-primary-border {
+  border-color: #dc2626 !important;
+}
+
+// Primary Border - Tema Orange
+.theme-orange .theme-primary-border {
+  border-color: #f19035 !important;
+}
+
+// Primary Border - Tema White
+.theme-white .theme-primary-border {
+  border-color: #a0a0a0 !important;
+}
+
+// Primary Border - Tema Green
+.theme-green .theme-primary-border {
+  border-color: #10b981 !important;
+}
+
+// Primary Border - Tema Teal
+.theme-teal .theme-primary-border {
+  border-color: #14b8a6 !important;
+}
+
+// Primary Border - Tema Indigo
+.theme-indigo .theme-primary-border {
+  border-color: #6366f1 !important;
+}
+
+// Primary Border - Tema Yellow
+.theme-yellow .theme-primary-border {
+  border-color: #f59e0b !important;
+}
+
+// ============================================================================
+// PRIMARY COLOR
+// ============================================================================
+
+// Primary Color - Tema Blue
+.theme-blue .theme-primary-color {
+  color: #3b82f6 !important;
+}
+
+// Primary Color - Tema Purple
+.theme-purple .theme-primary-color {
+  color: #8b5cf6 !important;
+}
+
+// Primary Color - Tema Wine
+.theme-wine .theme-primary-color {
+  color: #d857a0 !important;
+}
+
+// Primary Color - Tema Red
+.theme-red .theme-primary-color {
+  color: #dc2626 !important;
+}
+
+// Primary Color - Tema Orange
+.theme-orange .theme-primary-color {
+  color: #f19035 !important;
+}
+
+// Primary Color - Tema White
+.theme-white .theme-primary-color {
+  color: #a0a0a0 !important;
+}
+
+// Primary Color - Tema Green
+.theme-green .theme-primary-color {
+  color: #10b981 !important;
+}
+
+// Primary Color - Tema Teal
+.theme-teal .theme-primary-color {
+  color: #14b8a6 !important;
+}
+
+// Primary Color - Tema Indigo
+.theme-indigo .theme-primary-color {
+  color: #6366f1 !important;
+}
+
+// Primary Color - Tema Yellow
+.theme-yellow .theme-primary-color {
+  color: #f59e0b !important;
+}
+
+// ============================================================================
+// PRIMARY BUTTON
+// ============================================================================
+
+// Primary Button - Tema Blue
+.theme-blue .theme-primary-btn {
+  background: #3b82f6 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(59, 130, 246, 0.3) !important;
+}
+
+.theme-blue .theme-primary-btn:hover {
+  background: #3574d9 !important;
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.4) !important;
+}
+
+.theme-blue .theme-primary-btn:active {
+  box-shadow: 0 1px 3px rgba(59, 130, 246, 0.3) !important;
+}
+
+// Primary Button - Tema Purple
+.theme-purple .theme-primary-btn {
+  background: #8b5cf6 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(139, 92, 246, 0.3) !important;
+}
+
+.theme-purple .theme-primary-btn:hover {
+  background: #6e26cd !important;
+  box-shadow: 0 2px 6px rgba(139, 92, 246, 0.4) !important;
+}
+
+.theme-purple .theme-primary-btn:active {
+  box-shadow: 0 1px 3px rgba(139, 92, 246, 0.3) !important;
+}
+
+// Primary Button - Tema Wine
+.theme-wine .theme-primary-btn {
+  background: #d857a0 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(216, 87, 160, 0.3) !important;
+}
+
+.theme-wine .theme-primary-btn:hover {
+  background: #c726cd !important;
+  box-shadow: 0 2px 6px rgba(216, 87, 160, 0.4) !important;
+}
+
+.theme-wine .theme-primary-btn:active {
+  box-shadow: 0 1px 3px rgba(216, 87, 160, 0.3) !important;
+}
+
+// Primary Button - Tema Red
+.theme-red .theme-primary-btn {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(220, 38, 38, 0.3) !important;
+}
+
+.theme-red .theme-primary-btn:hover {
+  background: #cd2626 !important;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.4) !important;
+}
+
+.theme-red .theme-primary-btn:active {
+  box-shadow: 0 1px 3px rgba(220, 38, 38, 0.3) !important;
+}
+
+// Primary Button - Tema Orange
+.theme-orange .theme-primary-btn {
+  background: #f19035 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(241, 144, 53, 0.3) !important;
+}
+
+.theme-orange .theme-primary-btn:hover {
+  background: #cd6e26 !important;
+  box-shadow: 0 2px 6px rgba(241, 144, 53, 0.4) !important;
+}
+
+.theme-orange .theme-primary-btn:active {
+  box-shadow: 0 1px 3px rgba(241, 144, 53, 0.3) !important;
+}
+
+// Primary Button - Tema White
+.theme-white .theme-primary-btn {
+  background: #a0a0a0 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(160, 160, 160, 0.3) !important;
+}
+
+.theme-white .theme-primary-btn:hover {
+  background: #878787 !important;
+  box-shadow: 0 2px 6px rgba(160, 160, 160, 0.4) !important;
+}
+
+.theme-white .theme-primary-btn:active {
+  box-shadow: 0 1px 3px rgba(160, 160, 160, 0.3) !important;
+}
+
+// Primary Button - Tema Green
+.theme-green .theme-primary-btn {
+  background: #10b981 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(16, 185, 129, 0.3) !important;
+}
+
+.theme-green .theme-primary-btn:hover {
+  background: #059669 !important;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4) !important;
+}
+
+.theme-green .theme-primary-btn:active {
+  box-shadow: 0 1px 3px rgba(16, 185, 129, 0.3) !important;
+}
+
+// Primary Button - Tema Teal
+.theme-teal .theme-primary-btn {
+  background: #14b8a6 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(20, 184, 166, 0.3) !important;
+}
+
+.theme-teal .theme-primary-btn:hover {
+  background: #0d9488 !important;
+  box-shadow: 0 2px 6px rgba(20, 184, 166, 0.4) !important;
+}
+
+.theme-teal .theme-primary-btn:active {
+  box-shadow: 0 1px 3px rgba(20, 184, 166, 0.3) !important;
+}
+
+// Primary Button - Tema Indigo
+.theme-indigo .theme-primary-btn {
+  background: #6366f1 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(99, 102, 241, 0.3) !important;
+}
+
+.theme-indigo .theme-primary-btn:hover {
+  background: #4f46e5 !important;
+  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.4) !important;
+}
+
+.theme-indigo .theme-primary-btn:active {
+  box-shadow: 0 1px 3px rgba(99, 102, 241, 0.3) !important;
+}
+
+// Primary Button - Tema Yellow
+.theme-yellow .theme-primary-btn {
+  background: #f59e0b !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(245, 158, 11, 0.3) !important;
+}
+
+.theme-yellow .theme-primary-btn:hover {
+  background: #d97706 !important;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.4) !important;
+}
+
+.theme-yellow .theme-primary-btn:active {
+  box-shadow: 0 1px 3px rgba(245, 158, 11, 0.3) !important;
+}
+
+// ============================================================================
+// SECONDARY BUTTON
+// ============================================================================
+
+// Secondary Button - Tema Blue
+.theme-blue .theme-secondary-btn {
+  background: rgba(59, 130, 246, 0.08) !important;
+  color: #3b82f6 !important;
+  border: 1px solid rgba(59, 130, 246, 0.3) !important;
+}
+
+.theme-blue .theme-secondary-btn:hover {
+  background: rgba(59, 130, 246, 0.15) !important;
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+.theme-blue .theme-secondary-btn:active {
+  background: rgba(59, 130, 246, 0.12) !important;
+}
+
+// Secondary Button - Tema Purple
+.theme-purple .theme-secondary-btn {
+  background: rgba(139, 92, 246, 0.08) !important;
+  color: #8b5cf6 !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+.theme-purple .theme-secondary-btn:hover {
+  background: rgba(139, 92, 246, 0.15) !important;
+  border-color: rgba(139, 92, 246, 0.5) !important;
+}
+
+.theme-purple .theme-secondary-btn:active {
+  background: rgba(139, 92, 246, 0.12) !important;
+}
+
+// Secondary Button - Tema Wine
+.theme-wine .theme-secondary-btn {
+  background: rgba(216, 87, 160, 0.08) !important;
+  color: #d857a0 !important;
+  border: 1px solid rgba(216, 87, 160, 0.3) !important;
+}
+
+.theme-wine .theme-secondary-btn:hover {
+  background: rgba(216, 87, 160, 0.15) !important;
+  border-color: rgba(216, 87, 160, 0.5) !important;
+}
+
+.theme-wine .theme-secondary-btn:active {
+  background: rgba(216, 87, 160, 0.12) !important;
+}
+
+// Secondary Button - Tema Red
+.theme-red .theme-secondary-btn {
+  background: rgba(220, 38, 38, 0.08) !important;
+  color: #dc2626 !important;
+  border: 1px solid rgba(220, 38, 38, 0.3) !important;
+}
+
+.theme-red .theme-secondary-btn:hover {
+  background: rgba(220, 38, 38, 0.15) !important;
+  border-color: rgba(220, 38, 38, 0.5) !important;
+}
+
+.theme-red .theme-secondary-btn:active {
+  background: rgba(220, 38, 38, 0.12) !important;
+}
+
+// Secondary Button - Tema Orange
+.theme-orange .theme-secondary-btn {
+  background: rgba(241, 144, 53, 0.08) !important;
+  color: #f19035 !important;
+  border: 1px solid rgba(241, 144, 53, 0.3) !important;
+}
+
+.theme-orange .theme-secondary-btn:hover {
+  background: rgba(241, 144, 53, 0.15) !important;
+  border-color: rgba(241, 144, 53, 0.5) !important;
+}
+
+.theme-orange .theme-secondary-btn:active {
+  background: rgba(241, 144, 53, 0.12) !important;
+}
+
+// Secondary Button - Tema White
+.theme-white .theme-secondary-btn {
+  background: rgba(160, 160, 160, 0.08) !important;
+  color: #6b7280 !important;
+  border: 1px solid rgba(160, 160, 160, 0.3) !important;
+}
+
+.theme-white .theme-secondary-btn:hover {
+  background: rgba(160, 160, 160, 0.15) !important;
+  border-color: rgba(160, 160, 160, 0.5) !important;
+}
+
+.theme-white .theme-secondary-btn:active {
+  background: rgba(160, 160, 160, 0.12) !important;
+}
+
+// Secondary Button - Tema Green
+.theme-green .theme-secondary-btn {
+  background: rgba(16, 185, 129, 0.08) !important;
+  color: #10b981 !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+}
+
+.theme-green .theme-secondary-btn:hover {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border-color: rgba(16, 185, 129, 0.5) !important;
+}
+
+.theme-green .theme-secondary-btn:active {
+  background: rgba(16, 185, 129, 0.12) !important;
+}
+
+// Secondary Button - Tema Teal
+.theme-teal .theme-secondary-btn {
+  background: rgba(20, 184, 166, 0.08) !important;
+  color: #14b8a6 !important;
+  border: 1px solid rgba(20, 184, 166, 0.3) !important;
+}
+
+.theme-teal .theme-secondary-btn:hover {
+  background: rgba(20, 184, 166, 0.15) !important;
+  border-color: rgba(20, 184, 166, 0.5) !important;
+}
+
+.theme-teal .theme-secondary-btn:active {
+  background: rgba(20, 184, 166, 0.12) !important;
+}
+
+// Secondary Button - Tema Indigo
+.theme-indigo .theme-secondary-btn {
+  background: rgba(99, 102, 241, 0.08) !important;
+  color: #6366f1 !important;
+  border: 1px solid rgba(99, 102, 241, 0.3) !important;
+}
+
+.theme-indigo .theme-secondary-btn:hover {
+  background: rgba(99, 102, 241, 0.15) !important;
+  border-color: rgba(99, 102, 241, 0.5) !important;
+}
+
+.theme-indigo .theme-secondary-btn:active {
+  background: rgba(99, 102, 241, 0.12) !important;
+}
+
+// Secondary Button - Tema Yellow
+.theme-yellow .theme-secondary-btn {
+  background: rgba(245, 158, 11, 0.08) !important;
+  color: #f59e0b !important;
+  border: 1px solid rgba(245, 158, 11, 0.3) !important;
+}
+
+.theme-yellow .theme-secondary-btn:hover {
+  background: rgba(245, 158, 11, 0.15) !important;
+  border-color: rgba(245, 158, 11, 0.5) !important;
+}
+
+.theme-yellow .theme-secondary-btn:active {
+  background: rgba(245, 158, 11, 0.12) !important;
+}
+
+// ============================================================================
+// ICON COLOR
+// ============================================================================
+
+// Icon Color - Tema Blue
+.theme-blue .theme-icon-color {
+  color: #3b82f6 !important;
+}
+
+// Icon Color - Tema Purple
+.theme-purple .theme-icon-color {
+  color: #8b5cf6 !important;
+}
+
+// Icon Color - Tema Wine
+.theme-wine .theme-icon-color {
+  color: #d857a0 !important;
+}
+
+// Icon Color - Tema Red
+.theme-red .theme-icon-color {
+  color: #dc2626 !important;
+}
+
+// Icon Color - Tema Orange
+.theme-orange .theme-icon-color {
+  color: #f19035 !important;
+}
+
+// Icon Color - Tema White
+.theme-white .theme-icon-color {
+  color: #9a9a9a !important;
+}
+
+// Icon Color - Tema Green
+.theme-green .theme-icon-color {
+  color: #10b981 !important;
+}
+
+// Icon Color - Tema Teal
+.theme-teal .theme-icon-color {
+  color: #14b8a6 !important;
+}
+
+// Icon Color - Tema Indigo
+.theme-indigo .theme-icon-color {
+  color: #6366f1 !important;
+}
+
+// Icon Color - Tema Yellow
+.theme-yellow .theme-icon-color {
+  color: #f59e0b !important;
+}
+
+// ============================================================================
+// SELECTABLE CARD
+// ============================================================================
+
+// Selectable Card - Tema Blue
+.theme-blue .theme-selectable-card:hover:not(.disabled) {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.1) !important;
+}
+
+.theme-blue .theme-selectable-card.selected {
+  border-color: #3b82f6 !important;
+  background: #eff6ff !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15) !important;
+}
+
+// Selectable Card - Tema Purple
+.theme-purple .theme-selectable-card:hover:not(.disabled) {
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 2px 4px rgba(139, 92, 246, 0.1) !important;
+}
+
+.theme-purple .theme-selectable-card.selected {
+  border-color: #8b5cf6 !important;
+  background: #f5f3ff !important;
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.15) !important;
+}
+
+// Selectable Card - Tema Wine
+.theme-wine .theme-selectable-card:hover:not(.disabled) {
+  border-color: #d857a0 !important;
+  box-shadow: 0 2px 4px rgba(216, 87, 160, 0.1) !important;
+}
+
+.theme-wine .theme-selectable-card.selected {
+  border-color: #d857a0 !important;
+  background: #fdf2f8 !important;
+  box-shadow: 0 2px 8px rgba(216, 87, 160, 0.15) !important;
+}
+
+// Selectable Card - Tema Red
+.theme-red .theme-selectable-card:hover:not(.disabled) {
+  border-color: #dc2626 !important;
+  box-shadow: 0 2px 4px rgba(220, 38, 38, 0.1) !important;
+}
+
+.theme-red .theme-selectable-card.selected {
+  border-color: #dc2626 !important;
+  background: #fef2f2 !important;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.15) !important;
+}
+
+// Selectable Card - Tema Orange
+.theme-orange .theme-selectable-card:hover:not(.disabled) {
+  border-color: #f19035 !important;
+  box-shadow: 0 2px 4px rgba(241, 144, 53, 0.1) !important;
+}
+
+.theme-orange .theme-selectable-card.selected {
+  border-color: #f19035 !important;
+  background: #fff7ed !important;
+  box-shadow: 0 2px 8px rgba(241, 144, 53, 0.15) !important;
+}
+
+// Selectable Card - Tema White
+.theme-white .theme-selectable-card:hover:not(.disabled) {
+  border-color: #a0a0a0 !important;
+  box-shadow: 0 2px 4px rgba(160, 160, 160, 0.1) !important;
+}
+
+.theme-white .theme-selectable-card.selected {
+  border-color: #a0a0a0 !important;
+  background: #f9fafb !important;
+  box-shadow: 0 2px 8px rgba(160, 160, 160, 0.15) !important;
+}
+
+// Selectable Card - Tema Green
+.theme-green .theme-selectable-card:hover:not(.disabled) {
+  border-color: #10b981 !important;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.1) !important;
+}
+
+.theme-green .theme-selectable-card.selected {
+  border-color: #10b981 !important;
+  background: #f0fdf4 !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.15) !important;
+}
+
+// Selectable Card - Tema Teal
+.theme-teal .theme-selectable-card:hover:not(.disabled) {
+  border-color: #14b8a6 !important;
+  box-shadow: 0 2px 4px rgba(20, 184, 166, 0.1) !important;
+}
+
+.theme-teal .theme-selectable-card.selected {
+  border-color: #14b8a6 !important;
+  background: #f0fdfa !important;
+  box-shadow: 0 2px 8px rgba(20, 184, 166, 0.15) !important;
+}
+
+// Selectable Card - Tema Indigo
+.theme-indigo .theme-selectable-card:hover:not(.disabled) {
+  border-color: #6366f1 !important;
+  box-shadow: 0 2px 4px rgba(99, 102, 241, 0.1) !important;
+}
+
+.theme-indigo .theme-selectable-card.selected {
+  border-color: #6366f1 !important;
+  background: #eef2ff !important;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15) !important;
+}
+
+// Selectable Card - Tema Yellow
+.theme-yellow .theme-selectable-card:hover:not(.disabled) {
+  border-color: #f59e0b !important;
+  box-shadow: 0 2px 4px rgba(245, 158, 11, 0.1) !important;
+}
+
+.theme-yellow .theme-selectable-card.selected {
+  border-color: #f59e0b !important;
+  background: #fefce8 !important;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.15) !important;
+}
+
+// ============================================================================
+// SELECTABLE CHECKBOX
+// ============================================================================
+
+// Selectable Checkbox - Tema Blue
+.theme-blue .theme-selectable-checkbox {
+  background: #3b82f6 !important;
+  border-color: #3b82f6 !important;
+}
+
+// Selectable Checkbox - Tema Purple
+.theme-purple .theme-selectable-checkbox {
+  background: #8b5cf6 !important;
+  border-color: #8b5cf6 !important;
+}
+
+// Selectable Checkbox - Tema Wine
+.theme-wine .theme-selectable-checkbox {
+  background: #d857a0 !important;
+  border-color: #d857a0 !important;
+}
+
+// Selectable Checkbox - Tema Red
+.theme-red .theme-selectable-checkbox {
+  background: #dc2626 !important;
+  border-color: #dc2626 !important;
+}
+
+// Selectable Checkbox - Tema Orange
+.theme-orange .theme-selectable-checkbox {
+  background: #f19035 !important;
+  border-color: #f19035 !important;
+}
+
+// Selectable Checkbox - Tema White
+.theme-white .theme-selectable-checkbox {
+  background: #a0a0a0 !important;
+  border-color: #a0a0a0 !important;
+}
+
+// Selectable Checkbox - Tema Green
+.theme-green .theme-selectable-checkbox {
+  background: #10b981 !important;
+  border-color: #10b981 !important;
+}
+
+// Selectable Checkbox - Tema Teal
+.theme-teal .theme-selectable-checkbox {
+  background: #14b8a6 !important;
+  border-color: #14b8a6 !important;
+}
+
+// Selectable Checkbox - Tema Indigo
+.theme-indigo .theme-selectable-checkbox {
+  background: #6366f1 !important;
+  border-color: #6366f1 !important;
+}
+
+// Selectable Checkbox - Tema Yellow
+.theme-yellow .theme-selectable-checkbox {
+  background: #f59e0b !important;
+  border-color: #f59e0b !important;
+}

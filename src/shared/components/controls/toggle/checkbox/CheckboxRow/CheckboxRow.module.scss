@@ -1,0 +1,138 @@
+.checkboxRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  cursor: pointer;
+  padding: 0.625rem 0.875rem;
+  border-radius: 8px;
+  border: 1.5px solid #e0e0e0;
+  background-color: #fff;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  user-select: none;
+
+  &:hover:not(.disabled, .checked) {
+    border-color: #bbb;
+    background-color: #fafafa;
+  }
+
+  &.disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.box {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid #d1d5db;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  color: transparent; // ícone invisível quando desmarcado
+
+  svg {
+    display: block;
+  }
+}
+
+.checked .box {
+  color: #fff;
+}
+
+.default {
+  &.checked {
+    border-color: #fde8e6;
+    background-color: #fff5f5;
+
+    .box {
+      background-color: #e8392a;
+      border-color: #e8392a;
+    }
+  }
+}
+
+.admin {
+  &.checked {
+    border-color: #dbeafe;
+    background-color: #eff6ff;
+
+    .box {
+      background-color: #4f7ef8;
+      border-color: #4f7ef8;
+    }
+  }
+}
+
+.green {
+  &.checked {
+    border-color: #d1fae5;
+    background-color: #f0fdf4;
+
+    .box {
+      background-color: #16a34a;
+      border-color: #16a34a;
+    }
+  }
+}
+
+.white {
+  border-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.06);
+
+  &:hover:not(.disabled) {
+    border-color: rgba(255, 255, 255, 0.35);
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .box {
+    border-color: rgba(255, 255, 255, 0.35);
+    background-color: transparent;
+  }
+
+  &.checked {
+    border-color: rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.12);
+
+    .box {
+      background-color: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+  }
+}
+
+.textGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  line-height: 1.4;
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #444;
+
+  .white & {
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.hint {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #888;
+
+  .white & {
+    color: rgba(255, 255, 255, 0.55);
+  }
+}

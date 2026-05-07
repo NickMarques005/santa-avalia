@@ -22,3 +22,6 @@ export interface BaseHeaderProps {
   accountData?: AccountInfo;
   headerBadges?: HeaderBadgesMeta;
 }
+
+// Variante do header main
+export type MainHeaderVariant = "default" | "doc" | "help";

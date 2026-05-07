@@ -1,0 +1,131 @@
+.featuresSection {
+  padding: 5rem 2rem;
+  position: relative;
+}
+
+.sectionContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.headingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  letter-spacing: -.00525rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: #c0393b;
+  background: rgba(192, 57, 75, 0.08);
+  border-radius: 999px;
+  padding: 0.25rem 0.875rem;
+  line-height: 1.5;
+}
+
+.sectionTitle {
+  font-weight: 700;
+  margin: 0;
+  font-size: clamp(1.5rem, 2rem + 1.2vw, 2rem);
+  line-height: 1.05;
+}
+
+.sectionTitleText {
+  background: linear-gradient(135deg, #d45463 0%, #c0393e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: clamp(0.95rem, calc(1rem + 0.3vw), 1.05rem);
+  line-height: 1.65;
+  color: #475569;
+  max-width: 58ch;
+  margin: 0;
+}
+
+.featuresGrid {
+  display: grid;
+  gap: 1rem;
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@include is-tablet-large-down {
+  .featuresGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .sectionContent {
+    gap: 3.5rem;
+  }
+}
+
+@include is-tablet-small-down {
+  .featuresSection {
+    padding: 3rem 1.5rem;
+  }
+
+  .featuresGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .headingContainer {
+    gap: 1.25rem;
+  }
+
+  .sectionTitle {
+    font-size: clamp(1.375rem, 1.1rem + 2.2vw, 1.75rem);
+  }
+
+  .subtitle {
+    font-size: clamp(0.9rem, calc(0.875rem + 0.8vw), 1rem);
+    max-width: 100%;
+  }
+}
+
+@include is-mobile-large-down {
+
+  .sectionContent {
+    gap: 2.5rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.5rem;
+  }
+}
+
+@include is-mobile-down {
+  .featuresSection {
+    padding: 2rem 1rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.375rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+  }
+}

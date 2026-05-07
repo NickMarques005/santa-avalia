@@ -1,0 +1,116 @@
+
+@keyframes shimmer {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
+
+@mixin skeleton-base {
+  background: linear-gradient(
+    to right,
+    #f0f0f0 8%,
+    #f8f8f8 18%,
+    #f0f0f0 33%
+  );
+  background-size: 800px 104px;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.04);
+  overflow: hidden;
+}
+
+.cardVertical {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.cardHorizontal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+.skeletonAvatar {
+  @include skeleton-base;
+  border-radius: 8px 8px 0 0;
+  flex-shrink: 0;
+}
+
+.skeletonAvatarCircle {
+  @include skeleton-base;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.detailsHorizontal {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.textGroup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.skeletonTitle {
+  height: 16px;
+  border-radius: 4px;
+  @include skeleton-base;
+}
+
+.skeletonSubtitle {
+  height: 14px;
+  border-radius: 4px;
+  @include skeleton-base;
+}
+
+.skeletonBadge {
+  width: 80px;
+  height: 24px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  @include skeleton-base;
+}
+
+.cardVertical .skeletonBadge {
+  align-self: flex-start;
+}
+
+@include is-tablet-down {
+  .card {
+    border-radius: 10px;
+  }
+
+  .cardHorizontal {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .details {
+    padding: 14px;
+    gap: 8px;
+  }
+}

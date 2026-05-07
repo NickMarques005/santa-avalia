@@ -1,31 +1,38 @@
 import { ToggleMenuItem } from "@/shared/types/components/toggle.types";
-import { createAccountToggleItem, createIconToggleItem } from "../../builders/header.builder";
-
+import {
+  createAccountToggleItem,
+  createIconToggleItem,
+} from "../../builders/header.builder";
 
 /**
  * Toggles padrão do AppHeader
  */
+import { LuBell, LuGlobe, LuMessageSquareText } from "react-icons/lu";
+
 export const appHeaderToggleItems: ToggleMenuItem[] = [
   createIconToggleItem({
     key: "notifications",
-    icon: "LuBell",
+    icon: LuBell,
     ariaLabel: "Notificações",
     variant: "default",
     hidden: false,
+    iconSize: 20
   }),
   createIconToggleItem({
     key: "chat",
-    icon: "LuMessageSquareText",
+    icon: LuMessageSquareText,
     ariaLabel: "Mensagens",
     variant: "default",
     hidden: false,
+    iconSize: 20
   }),
   createIconToggleItem({
     key: "public",
-    icon: "FaEarthAmericas",
+    icon: LuGlobe,
     ariaLabel: "Área Pública",
     variant: "default",
     hidden: false,
+    iconSize: 20
   }),
   createAccountToggleItem({
     key: "account",
@@ -36,18 +43,21 @@ export const appHeaderToggleItems: ToggleMenuItem[] = [
 /**
  * Variante compacta dos toggles
  */
-export const appHeaderToggleItemsCompact: ToggleMenuItem[] = appHeaderToggleItems.map(
-  (item) =>
+export const appHeaderToggleItemsCompact: ToggleMenuItem[] =
+  appHeaderToggleItems.map((item) =>
     item.type === "icon"
-      ? { ...item, iconSize: 18 } // ícones menores
-      : item
-);
+      ? {
+          ...item,
+          iconSize: 18,
+        } // ícones menores
+      : item,
+  );
 
 /**
  * Helper para filtrar itens baseado em visibilidade
  */
 export const getVisibleToggleItems = (
-  items: ToggleMenuItem[]
+  items: ToggleMenuItem[],
 ): ToggleMenuItem[] => {
   return items.filter((item) => {
     // Se é ícone e está marcado como hidden, filtra

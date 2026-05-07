@@ -1,0 +1,88 @@
+.statusContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-end;
+}
+
+.statusBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(253, 252, 252, 0.9));
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.iconContainer {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.statusAction {
+    margin-left: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.statusLabel {
+    white-space: nowrap;
+}
+
+.statusNotReady .iconContainer {
+    background: linear-gradient(135deg, #ff9800, #ffb74d);
+}
+
+.statusReady .iconContainer {
+    background: linear-gradient(135deg, #3bcc43ff, #66bb6a);
+}
+
+.statusScheduled .iconContainer {
+    background: linear-gradient(135deg, #1976d2, #42a5f5);
+}
+
+.statusInProgress .iconContainer {
+    background: linear-gradient(135deg, #9c27b0, #e91e63);
+}
+
+.statusCompleted .iconContainer {
+    background: linear-gradient(135deg, #607d8b, #90a4ae);
+}
+
+.statusCancelled .iconContainer {
+    background: linear-gradient(135deg, #ef4444, #f97316);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 12px rgba(156, 39, 176, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 4px 20px rgba(233, 30, 99, 0.5);
+    }
+}
+
+@include is-mobile-down {
+    .statusContainer {
+        align-items: flex-start;
+    }
+
+    .statusBadge {
+        padding: 0.4rem 0.6rem;
+    }
+}

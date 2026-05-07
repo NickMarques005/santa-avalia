@@ -21,3 +21,16 @@ export type UIPosition =
   | "top-left"
   | "bottom-center"
   | "top-center";
+
+export type BorderUIPosition = "top-right" | "top-left" | "bottom-right" | "bottom-left";
+
+/**
+ * Alinhamentos horizontais e verticais.
+ */
+export type UIHorizontalAlignment = "start" | "center" | "end";
+export type UIVerticalAlignment = "start" | "center" | "end";
+
+export type Alignment = {
+  horizontal?: UIHorizontalAlignment;
+  vertical?: UIVerticalAlignment;
+};

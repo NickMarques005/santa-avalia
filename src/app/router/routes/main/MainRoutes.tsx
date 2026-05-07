@@ -2,13 +2,19 @@ import { RouteObject } from "react-router-dom";
 import MainPaths from "@/shared/constants/paths/mainPaths";
 import { MainStructure } from "@/features/main/components/MainStructure";
 import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
-import MainPage from "@/features/main/pages/MainPage";
-import AboutPage from "@/features/main/pages/AboutPage";
-import HelpPage from "@/features/main/pages/HelpPage";
-import CollaboratorsPage from "@/features/main/pages/CollaboratorsPage";
 import DefaultStructure from "@/features/app/components/DefaultStructure";
-import ProfileRoutes from "./profile/ProfileRoutes";
-import PublicEventRoutes from "./public-event/PublicEventRoutes";
+import SupportStructure from "@/features/app/components/SupportStructure";
+import PublicEventRoutes from "./PublicEventRoutes";
+import PublicProjectRoutes from "./PublicProjectRoutes";
+import ProfileRoutes from "./ProfileRoutes";
+import DocumentationRoutes from "./DocumentationRoutes";
+import HelpRoutes from "./HelpRoutes";
+import { lazy } from "react";
+
+const MainPage          = lazy(() => import("@/features/main/pages/MainPage"));
+const AboutPage         = lazy(() => import("@/features/main/pages/AboutPage"));
+const CollaboratorsPage = lazy(() => import("@/features/main/pages/CollaboratorsPage"));
+
 
 const relative = (p: string) => p.replace(/^\/+/, "");
 
@@ -17,7 +23,8 @@ const MainRoutes: RouteObject[] = [
     path: MainPaths.ROOT,
     errorElement: <NotFoundErrorPage />,
     children: [
-      // Layout/principal específico para a MainPage
+
+      // Layout hero — home
       {
         element: <MainStructure />,
         children: [
@@ -25,21 +32,29 @@ const MainRoutes: RouteObject[] = [
         ],
       },
 
-      // Layout padrão (DefaultStructure)
+      // Layout padrão — secundárias + eventos + projetos + perfil
       {
         element: <DefaultStructure />,
+        errorElement: <NotFoundErrorPage />,
         children: [
-          { path: relative(MainPaths.PROJECTS), element: <>Projetos Públicos</> }, // "/projetos"}
-          { path: relative(MainPaths.ABOUT), element: <AboutPage /> }, // "/sobre"
-          { path: relative(MainPaths.HELP), element: <HelpPage /> }, // "/ajuda"
-          { path: relative(MainPaths.COLLABORATORS), element: <CollaboratorsPage /> }, // "/colaboradores"
+          { path: relative(MainPaths.ABOUT), element: <AboutPage /> },
+          { path: relative(MainPaths.COLLABORATORS), element: <CollaboratorsPage /> },
+          ...PublicEventRoutes,
+          ...PublicProjectRoutes,
+          ...ProfileRoutes,
         ],
       },
-      // rotas públicas de /eventos
-      ...PublicEventRoutes,
 
-      // rotas de /perfil
-      ...ProfileRoutes,
+      // Layout de suporte — documentação + ajuda
+      {
+        element: <SupportStructure />,
+        errorElement: <NotFoundErrorPage />,
+        children: [
+          ...DocumentationRoutes,
+          ...HelpRoutes,
+        ],
+      },
+
     ],
   },
 ];

@@ -1,0 +1,49 @@
+.fieldWrapper {
+  width: 100%;
+  max-width: 400px;
+}
+
+.dropdownContainer {
+  width: 100%;
+
+  &.invalid {
+    .container {
+      border-color: #d93025 !important;
+    }
+  }
+
+  &.readOnly {
+    .container {
+      cursor: auto !important;
+      opacity: 1 !important;
+      background-color: #f5f5f5;
+      border-color: #e0e0e0;
+
+      &:hover {
+        border-color: #e0e0e0;
+      }
+    }
+  }
+}
+
+.emptyState {
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background-color: #f9fafb;
+  color: #6b7280;
+  font-size: 14px;
+  text-align: center;
+}
+
+@include is-mobile-large-down {
+  .fieldWrapper {
+    max-width: 100%;
+  }
+
+  .dropdownContainer {
+    .container {
+      font-size: 13px;
+    }
+  }
+}

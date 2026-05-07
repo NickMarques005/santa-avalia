@@ -1,0 +1,85 @@
+.optionPreview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .optionLabel {
+    font-size: 14px;
+    color: #333;
+  }
+}
+
+.optionBuilder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  border: 1px solid transparent;
+  outline: 2px solid transparent;
+
+  // Hover padrão (não selecionado)
+  &:hover:not(.optionSelected) {
+    background-color: #f5fbff;
+
+    .imageOptionBtn {
+      opacity: 1;
+    }
+  }
+
+  .optionNumber {
+    font-size: 13px;
+    color: #666;
+    min-width: 24px;
+    flex-shrink: 0;
+  }
+
+  .optionInput {
+    flex: 1;
+    border: none;
+    border-bottom: 1px solid #1976d2;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+    background-color: transparent;
+    transition: border-color 0.2s;
+    height: $size-sm-height;
+    line-height: $size-sm-height;
+    box-sizing: border-box;
+  }
+
+  .optionEditableLabel {
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+    cursor: text;
+    font-family: inherit;
+    height: $size-sm-height;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid transparent;
+    padding: 0;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+
+    // Hover apenas se não estiver selecionado
+    .optionBuilder:not(.optionSelected) &:hover {
+      border-color: #b6b8e3;
+    }
+  }
+
+  .optionActions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .imageOptionBtn {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+}

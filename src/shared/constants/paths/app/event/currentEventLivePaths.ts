@@ -4,10 +4,9 @@ const LIVE_ROUTE = "em-andamento";
 const SLUG_LIVE_ROOT = `${LIVE_ROUTE}/:slug`;
 
 export const CurrentEventLiveSubPaths = {
-  DASHBOARD: "", // dashboard is the root of the live route
-  SESSIONS: "sessoes",
-  ATTENDANCE: "presencas",
-  CHAT: "chat",
+  DASHBOARD: "", // root
+  PROJECTS: "projetos",
+  EVALUATIONS: "avaliacoes",
   REPORTS: "relatorios",
 } as const;
 

@@ -1,6 +1,6 @@
 
 
-export const useProfileActions = () => {
+export const useViewedProfileActions = () => {
   const handleAddToEvent = (id: string) => {
     // Ex: abrir modal, dispatch context etc
     console.log("useProfileActions: adicionar ao evento ->", id);
@@ -13,4 +13,4 @@ export const useProfileActions = () => {
   return { handleAddToEvent, handleMessage };
 };
 
-export default useProfileActions;
+export default useViewedProfileActions;

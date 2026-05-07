@@ -18,23 +18,33 @@
   width: 100%;
   height: 100%;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.06));
-  filter: saturate(.9);
+}
+
+.bannerImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
 }
 
 .content {
+  position: relative;
   padding: 0 20px 20px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
+  gap: 3rem;
   box-sizing: border-box;
   background: white;
+  z-index: 1;
 }
 
 .basicInfoContainer {
   display: flex;
   gap: 18px;
   align-items: flex-start;
+  min-width: 0;
+  height: 135px;
 }
 
 .avatarWrap {
@@ -48,9 +58,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 4px solid rgba(255, 255, 255, 0.08);
+  padding: 6px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(11, 16, 23, 0.06);
 }
 
 .avatar {
@@ -58,73 +67,36 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  border-radius: 50%;
 }
 
 .avatarFallback {
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 2px solid #edd2d6;
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #fcecef 0%, #fddbde 100%);
 }
 
 .topRow {
   display: flex;
+  flex-wrap: wrap;
   width: 100%;
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
   padding-top: $spacing-lg;
-}
-
-.statsRow {
-  display: flex;
-  gap: 12px;
-  align-items: stretch;
-}
-
-.statItem {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: linear-gradient(180deg, rgba(179, 39, 39, 0.08), rgba(139, 20, 20, 0.04));
-  padding: 10px 12px;
-  border-radius: 10px;
-  min-width: 120px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
-}
-
-.statIcon {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #b91c1c, #6b1020);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 12px rgba(107, 16, 32, 0.12);
-}
-
-.statText {
-  display: flex;
-  flex-direction: column;
-  color: #222;
-}
-
-.statValue {
-  font-weight: 600;
-  font-size: 1.05rem;
-  color: #2b2b2b;
-}
-
-.statLabel {
-  font-size: 0.78rem;
-  opacity: 0.9;
-  color: #666;
+  min-width: 0;
 }
 
 .actions {
   display: flex;
-  gap: 10px;
+  gap: 0.5rem;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .bottomRow {
@@ -132,19 +104,23 @@
   align-items: center;
   justify-content: flex-start;
   gap: 18px;
+  width: 100%;
 }
 
 .headerText {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0.5rem;
   margin-top: 1.5rem;
+  min-width: 0;
+  position: relative;
+  top: -0.6rem;
 }
 
 .name {
   margin: 0;
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #111827;
   line-height: 1.2rem;
 }
@@ -160,52 +136,104 @@
   color: #9a9a9a;
 }
 
-@media (max-width: 920px) {
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+@include is-tablet-large-down {
   .content {
     padding: 0 14px 18px;
-    gap: 12px;
+    gap: 2.5rem;
   }
 
   .avatarWrap {
-    width: 96px;
-    height: 96px;
-  }
-
-  .statsRow {
-    overflow-x: auto;
-    gap: 8px;
-  }
-
-  .statItem {
-    min-width: 100px;
-    padding: 8px 10px;
+    width: 160px;
+    height: 160px;
   }
 }
 
-@media (max-width: 620px) {
+@include is-tablet-down {
+  .bannerContainer, .headerContainer {
+    border-radius: 0;
+  }
+}
+
+@include is-tablet-small-down {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@include is-mobile-large-down {
   .content {
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 0rem;
     margin-top: -56px;
     text-align: center;
   }
 
   .topRow {
-    width: 100%;
     flex-direction: column;
+    align-items: center;
     gap: 8px;
   }
 
-  .statsRow {
-    justify-content: center;
+  .basicInfoContainer {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    height: auto;
+
+    .customBadge {
+      align-self: center;
+    }
+  }
+
+  .headerText {
+    margin-top: 1rem;
+    top: 0;
+  }
+
+  .topRow {
+    position: relative;
+    gap: 1rem;
+    top: -4rem;
+  }
+
+  .avatarWrap {
+    top: 0;
   }
 
   .actions {
     justify-content: center;
+    width: 100%;
+    flex-wrap: wrap;
   }
 
   .bottomRow {
+    justify-content: center;
     text-align: center;
+  }
+
+
+}
+
+@include is-mobile-down {
+
+  .actions {
+    button {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+}
+
+@include is-mobile-small-down {
+  .statsGrid {
+    grid-template-columns: repeat(1, 1fr);
   }
 }

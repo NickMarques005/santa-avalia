@@ -1,0 +1,31 @@
+.ratingPreview {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+
+  .ratingIcons {
+    display: flex;
+    gap: 8px;
+
+    .ratingIcon {
+      cursor: auto;
+      transition: all 0.2s;
+    }
+  }
+}
+
+.ratingBuilder {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .configSection {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+  }
+}

@@ -1,0 +1,19 @@
+.optionsPreview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.optionsBuilder,
+.optionsContainerWrapper
+{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.optionsShell {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

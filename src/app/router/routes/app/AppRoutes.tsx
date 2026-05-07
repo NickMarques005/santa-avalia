@@ -11,6 +11,7 @@ import AppAuthorizationShell from "@/features/app/components/AppAuthorizationShe
 import AppPageStructure from "@/features/app/components/AppStructure";
 import { HomeRoutes } from "./home/HomeRoutes";
 
+// Rotas do app autenticado
 const AppRoutes: RouteObject[] = [
   {
     path: AppPaths.ROOT,

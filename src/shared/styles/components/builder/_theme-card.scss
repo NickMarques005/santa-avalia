@@ -1,0 +1,442 @@
+// _theme-card.scss
+
+// BORDER ACCENT
+
+// Border Accent - Tema Blue
+.theme-blue .theme-border-accent {
+  background: #3b82f6 !important;
+}
+
+// Border Accent - Tema Purple
+.theme-purple .theme-border-accent {
+  background: #8b5cf6 !important;
+}
+
+// Border Accent - Tema Wine
+.theme-wine .theme-border-accent {
+  background: #d857a0 !important;
+}
+
+// Border Accent - Tema Red
+.theme-red .theme-border-accent {
+  background: #dc2626 !important;
+}
+
+// Border Accent - Tema Orange
+.theme-orange .theme-border-accent {
+  background: #f19035 !important;
+}
+
+// Border Accent - Tema White
+.theme-white .theme-border-accent {
+  background: #a0a0a0 !important;
+}
+
+// Border Accent - Tema Green
+.theme-green .theme-border-accent {
+  background: #10b981 !important;
+}
+
+// Border Accent - Tema Teal
+.theme-teal .theme-border-accent {
+  background: #14b8a6 !important;
+}
+
+// Border Accent - Tema Indigo
+.theme-indigo .theme-border-accent {
+  background: #6366f1 !important;
+}
+
+// Border Accent - Tema Yellow
+.theme-yellow .theme-border-accent {
+  background: #f59e0b !important;
+}
+
+// CARD SELECTION
+
+// Card Selection - Tema Blue
+.theme-blue .theme-card-selection.editSelected {
+  border-color: rgba(59, 130, 246, 0.3) !important;
+  &:hover { border-color: rgba(59, 130, 246, 0.5) !important; }
+}
+
+.theme-blue .theme-card-selection.selected {
+  border-color: rgba(59, 130, 246, 0.4) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), 0 0 0 2px rgba(59, 130, 246, 0.04) !important;
+}
+
+// Card Selection - Tema Purple
+.theme-purple .theme-card-selection.editSelected {
+  border-color: rgba(139, 92, 246, 0.3) !important;
+  &:hover { border-color: rgba(139, 92, 246, 0.5) !important; }
+}
+
+.theme-purple .theme-card-selection.selected {
+  border-color: rgba(139, 92, 246, 0.4) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), 0 0 0 2px rgba(139, 92, 246, 0.04) !important;
+}
+
+// Card Selection - Tema Wine
+.theme-wine .theme-card-selection.editSelected {
+  border-color: rgba(216, 87, 160, 0.3) !important;
+  &:hover { border-color: rgba(216, 87, 160, 0.5) !important; }
+}
+
+.theme-wine .theme-card-selection.selected {
+  border-color: rgba(216, 87, 160, 0.4) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), 0 0 0 2px rgba(216, 87, 160, 0.04) !important;
+}
+
+// Card Selection - Tema Red
+.theme-red .theme-card-selection.editSelected {
+  border-color: rgba(220, 38, 38, 0.3) !important;
+  &:hover { border-color: rgba(220, 38, 38, 0.5) !important; }
+}
+
+.theme-red .theme-card-selection.selected {
+  border-color: rgba(220, 38, 38, 0.4) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), 0 0 0 2px rgba(220, 38, 38, 0.04) !important;
+}
+
+// Card Selection - Tema Orange
+.theme-orange .theme-card-selection.editSelected {
+  border-color: rgba(241, 144, 53, 0.3) !important;
+  &:hover { border-color: rgba(241, 144, 53, 0.5) !important; }
+}
+
+.theme-orange .theme-card-selection.selected {
+  border-color: rgba(241, 144, 53, 0.4) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), 0 0 0 2px rgba(241, 144, 53, 0.04) !important;
+}
+
+// Card Selection - Tema White
+.theme-white .theme-card-selection.editSelected {
+  border-color: rgba(160, 160, 160, 0.3) !important;
+  &:hover { border-color: rgba(160, 160, 160, 0.5) !important; }
+}
+
+.theme-white .theme-card-selection.selected {
+  border-color: rgba(160, 160, 160, 0.4) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), 0 0 0 2px rgba(160, 160, 160, 0.04) !important;
+}
+
+// Card Selection - Tema Green
+.theme-green .theme-card-selection.editSelected {
+  border-color: rgba(16, 185, 129, 0.3) !important;
+  &:hover { border-color: rgba(16, 185, 129, 0.5) !important; }
+}
+
+.theme-green .theme-card-selection.selected {
+  border-color: rgba(16, 185, 129, 0.4) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), 0 0 0 2px rgba(16, 185, 129, 0.04) !important;
+}
+
+// Card Selection - Tema Teal
+.theme-teal .theme-card-selection.editSelected {
+  border-color: rgba(20, 184, 166, 0.3) !important;
+  &:hover { border-color: rgba(20, 184, 166, 0.5) !important; }
+}
+
+.theme-teal .theme-card-selection.selected {
+  border-color: rgba(20, 184, 166, 0.4) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), 0 0 0 2px rgba(20, 184, 166, 0.04) !important;
+}
+
+// Card Selection - Tema Indigo
+.theme-indigo .theme-card-selection.editSelected {
+  border-color: rgba(99, 102, 241, 0.3) !important;
+  &:hover { border-color: rgba(99, 102, 241, 0.5) !important; }
+}
+
+.theme-indigo .theme-card-selection.selected {
+  border-color: rgba(99, 102, 241, 0.4) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), 0 0 0 2px rgba(99, 102, 241, 0.04) !important;
+}
+
+// Card Selection - Tema Yellow
+.theme-yellow .theme-card-selection.editSelected {
+  border-color: rgba(245, 158, 11, 0.3) !important;
+  &:hover { border-color: rgba(245, 158, 11, 0.5) !important; }
+}
+
+.theme-yellow .theme-card-selection.selected {
+  border-color: rgba(245, 158, 11, 0.4) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), 0 0 0 2px rgba(245, 158, 11, 0.04) !important;
+}
+
+// EDIT CHECKMARK
+
+// Edit Checkmark - Tema Blue
+.theme-blue .theme-edit-checkmark.editSelected::after {
+  background-color: #3b82f6 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
+}
+
+// Edit Checkmark - Tema Purple
+.theme-purple .theme-edit-checkmark.editSelected::after {
+  background-color: #8b5cf6 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(139, 92, 246, 0.2) !important;
+}
+
+// Edit Checkmark - Tema Wine
+.theme-wine .theme-edit-checkmark.editSelected::after {
+  background-color: #d857a0 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(216, 87, 160, 0.2) !important;
+}
+
+// Edit Checkmark - Tema Red
+.theme-red .theme-edit-checkmark.editSelected::after {
+  background-color: #dc2626 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(220, 38, 38, 0.2) !important;
+}
+
+// Edit Checkmark - Tema Orange
+.theme-orange .theme-edit-checkmark.editSelected::after {
+  background-color: #f19035 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(241, 144, 53, 0.2) !important;
+}
+
+// Edit Checkmark - Tema White
+.theme-white .theme-edit-checkmark.editSelected::after {
+  background-color: #a0a0a0 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(160, 160, 160, 0.2) !important;
+}
+
+// Edit Checkmark - Tema Green
+.theme-green .theme-edit-checkmark.editSelected::after {
+  background-color: #10b981 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(16, 185, 129, 0.2) !important;
+}
+
+// Edit Checkmark - Tema Teal
+.theme-teal .theme-edit-checkmark.editSelected::after {
+  background-color: #14b8a6 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(20, 184, 166, 0.2) !important;
+}
+
+// Edit Checkmark - Tema Indigo
+.theme-indigo .theme-edit-checkmark.editSelected::after {
+  background-color: #6366f1 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+}
+
+// Edit Checkmark - Tema Yellow
+.theme-yellow .theme-edit-checkmark.editSelected::after {
+  background-color: #f59e0b !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(245, 158, 11, 0.2) !important;
+}
+
+// EDIT OVERLAY
+
+// Edit Overlay - Tema Blue
+.theme-blue .editSelected .theme-edit-overlay {
+  background-color: rgba(59, 130, 246, 0.12) !important;
+  opacity: 1 !important;
+}
+
+// Edit Overlay - Tema Purple
+.theme-purple .editSelected .theme-edit-overlay {
+  background-color: rgba(139, 92, 246, 0.12) !important;
+  opacity: 1 !important;
+}
+
+// Edit Overlay - Tema Wine
+.theme-wine .editSelected .theme-edit-overlay {
+  background-color: rgba(216, 87, 160, 0.12) !important;
+  opacity: 1 !important;
+}
+
+// Edit Overlay - Tema Red
+.theme-red .editSelected .theme-edit-overlay {
+  background-color: rgba(220, 38, 38, 0.12) !important;
+  opacity: 1 !important;
+}
+
+// Edit Overlay - Tema Orange
+.theme-orange .editSelected .theme-edit-overlay {
+  background-color: rgba(241, 144, 53, 0.12) !important;
+  opacity: 1 !important;
+}
+
+// Edit Overlay - Tema White
+.theme-white .editSelected .theme-edit-overlay {
+  background-color: rgba(160, 160, 160, 0.12) !important;
+  opacity: 1 !important;
+}
+
+// Edit Overlay - Tema Green
+.theme-green .editSelected .theme-edit-overlay {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+  opacity: 1 !important;
+}
+
+// Edit Overlay - Tema Teal
+.theme-teal .editSelected .theme-edit-overlay {
+  background-color: rgba(20, 184, 166, 0.12) !important;
+  opacity: 1 !important;
+}
+
+// Edit Overlay - Tema Indigo
+.theme-indigo .editSelected .theme-edit-overlay {
+  background-color: rgba(99, 102, 241, 0.12) !important;
+  opacity: 1 !important;
+}
+
+// Edit Overlay - Tema Yellow
+.theme-yellow .editSelected .theme-edit-overlay {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+  opacity: 1 !important;
+}
+
+// ACCENT BAR
+
+// Accent Bar - Tema Blue
+.theme-blue .theme-accent-bar {
+  background: #3b82f6 !important;
+}
+
+// Accent Bar - Tema Purple
+.theme-purple .theme-accent-bar {
+  background: #8b5cf6 !important;
+}
+
+// Accent Bar - Tema Wine
+.theme-wine .theme-accent-bar {
+  background: #d857a0 !important;
+}
+
+// Accent Bar - Tema Red
+.theme-red .theme-accent-bar {
+  background: #dc2626 !important;
+}
+
+// Accent Bar - Tema Orange
+.theme-orange .theme-accent-bar {
+  background: #f19035 !important;
+}
+
+// Accent Bar - Tema White
+.theme-white .theme-accent-bar {
+  background: #a0a0a0 !important;
+}
+
+// Accent Bar - Tema Green
+.theme-green .theme-accent-bar {
+  background: #10b981 !important;
+}
+
+// Accent Bar - Tema Teal
+.theme-teal .theme-accent-bar {
+  background: #14b8a6 !important;
+}
+
+// Accent Bar - Tema Indigo
+.theme-indigo .theme-accent-bar {
+  background: #6366f1 !important;
+}
+
+// Accent Bar - Tema Yellow
+.theme-yellow .theme-accent-bar {
+  background: #f59e0b !important;
+}
+
+// INFO MESSAGE
+
+// Accent Bar - Tema Blue
+.theme-blue .theme-info-message {
+  background: #e4eaff !important;
+  border-color: #3b82f6 !important;
+  color: #2269db !important;
+}
+
+// Accent Bar - Tema Purple
+.theme-purple .theme-info-message {
+  background: #f6e4ff !important;
+  border-color: #8b5cf6 !important;
+  color: #8222db !important;
+}
+
+// Accent Bar - Tema Wine
+.theme-wine .theme-info-message {
+  background: #fee4ff !important;
+  border-color: #d857a0 !important;
+  color: #db22a7 !important;
+}
+
+// Accent Bar - Tema Red
+.theme-red .theme-info-message {
+  background: #ffe4e4 !important;
+  border-color: #dc2626 !important;
+  color: #db2222 !important;
+}
+
+// Accent Bar - Tema Orange
+.theme-orange .theme-info-message {
+  background: #fff0df !important;
+  border-color: #f19035 !important;
+  color: #af6a1b !important;
+}
+
+// Accent Bar - Tema White
+.theme-white .theme-info-message {
+  background: #fafafa !important;
+  border-color: #a0a0a0 !important;
+  color: #8f8f8f !important;
+}
+
+// Accent Bar - Tema Green
+.theme-green .theme-info-message {
+  background: #f1ffe4 !important;
+  border-color: #10b981 !important;
+  color: #1bab25 !important;
+}
+
+// Accent Bar - Tema Teal
+.theme-teal .theme-info-message {
+  background: #e4ffec !important;
+  border-color: #14b8a6 !important;
+  color: #1bad86 !important;
+}
+
+// Accent Bar - Tema Indigo
+.theme-indigo .theme-info-message {
+  background: #e4e8ff !important;
+  border-color: #6366f1 !important;
+  color: #1b1eaa !important;
+}
+
+// Accent Bar - Tema Yellow
+.theme-yellow .theme-info-message {
+  background: #fffee4 !important;
+  border-color: #f59e0b !important;
+  color: #b88e1c !important;
+}
+
+// CHECKMARK ANIMATION
+
+.theme-checkmark.editSelected::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  background-color: #3b82f6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 0 0 2px #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 14px 14px;
+  animation: checkmarkAppear 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes checkmarkAppear {
+  0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+  50% { transform: scale(1.15) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}

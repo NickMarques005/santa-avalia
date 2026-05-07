@@ -1,0 +1,26 @@
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    container-type: inline-size;
+    flex: 1;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+
+    @include is-laptop-down {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include is-mobile-large-down {
+        gap: 0.5rem;
+    }
+
+    @container (max-width: 420px) {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}

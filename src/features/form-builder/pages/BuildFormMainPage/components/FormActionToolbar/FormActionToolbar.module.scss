@@ -1,0 +1,32 @@
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: $radius-pill;
+  box-shadow: $box-shadow-md;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
+}
+
+.toolbarMobile {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: row;
+  background: rgba(255, 255, 255, 0.95);
+  z-index: $z-index-toolbar-local;
+  padding: 0.75rem 1rem;
+  box-shadow: $box-shadow-lg;
+  border-color: #d1d1d1;
+}
+
+@include is-tablet-large-down {
+  .toolbar:not(.toolbarMobile) {
+    flex-direction: row;
+    background: rgba(255, 255, 255, 0.95);
+  }
+}

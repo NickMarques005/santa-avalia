@@ -1,0 +1,215 @@
+$red-dark:  #7f1d1d;
+$red-mid:   #b91c1c;
+$red-light: #fecaca;
+$red-pale:  #fff5f5;
+
+.chartArea {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.chartWrapper {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.donutContainer {
+    width: 160px;
+    height: 160px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.donutCenter {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    gap: 0.1rem;
+}
+
+.donutTotal {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.donutLabel {
+    font-size: 0.56rem;
+    font-weight: 700;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.legendList {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.25rem;
+
+    &:not(:last-child) {
+        border-bottom: 1px solid #f3f4f6;
+    }
+}
+
+.legendVerticalLine {
+    width: 3px;
+    height: 1.75rem;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.legendContent {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.legendTop {
+    display: flex;
+    align-items: center;
+}
+
+.legendName {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #6b7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.legendValueRow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem;
+}
+
+.legendCount {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1;
+}
+
+.legendPct {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #9ca3af;
+}
+
+@include is-laptop-down {
+    .chartArea {
+        flex-direction: row;
+    }
+
+    .donutContainer {
+        width: 150px;
+        height: 150px;
+    }
+
+    .donutTotal {
+        font-size: 1.3rem;
+    }
+
+    .legendItem {
+        padding: 0.35rem 0.25rem;
+    }
+
+    .legendCount {
+        font-size: 0.85rem;
+    }
+}
+
+@include is-tablet-large-down {
+    .chartArea {
+        flex-direction: row;
+    }
+}
+
+@include is-tablet-down {
+
+    .chartArea {
+        flex-direction: row;
+    }
+
+    .donutContainer {
+        width: 160px;
+        height: 160px;
+    }
+
+    .donutTotal {
+        font-size: 1.4rem;
+    }
+
+    .legendItem {
+        padding: 0.5rem 0.25rem;
+    }
+
+    .legendCount {
+        font-size: 1rem;
+    }
+}
+
+@include is-tablet-small-down {
+    .chartArea {
+        flex-direction: column;
+    }
+}
+
+// Em mobile pequeno, donut menor para legend ter espaço
+@include is-mobile-large-down {
+    .chartArea {
+        gap: 0.75rem;
+    }
+
+    .donutContainer {
+        width: 180px;
+        height: 180px;
+    }
+
+    .donutTotal {
+        font-size: 1.65rem;
+    }
+
+    .legendVerticalLine {
+        height: 1.55rem;
+    }
+
+    .legendName {
+        font-size: 0.8rem;
+    }
+
+    .legendCount {
+        font-size: 0.95rem;
+    }
+
+    .legendPct {
+        font-size: 0.75rem;
+    }
+}

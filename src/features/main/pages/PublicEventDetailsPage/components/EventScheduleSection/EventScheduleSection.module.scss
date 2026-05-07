@@ -1,0 +1,138 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.dateRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.dateCard {
+  display: flex;
+  align-items: stretch;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  background: #fafafa;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(2, 6, 23, 0.04);
+  transition: box-shadow 160ms ease, border-color 160ms ease;
+
+  &:hover {
+    border-color: rgba(195, 20, 40, 0.18);
+    box-shadow: 0 4px 16px rgba(195, 20, 40, 0.06);
+  }
+}
+
+.dateCardAccent {
+  width: 6px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #c31432 0%, #e05878 100%);
+}
+
+.dateCardInner {
+  padding: 0.7rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.dateCardLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dateCardValue {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.dateArrow {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.timezonePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #6b7280;
+  margin-left: auto;
+}
+
+.scheduleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.scheduleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.scheduleLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.scheduleCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+@include is-tablet-small-down {
+  .body {
+    padding: 1rem 1rem 1.25rem;
+  }
+
+  .timezonePill {
+    margin-left: 0;
+  }
+}
+
+@include is-mobile-large-down {
+  .dateRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dateArrow {
+    transform: rotate(90deg);
+  }
+
+  .dateCard {
+    width: 100%;
+  }
+}

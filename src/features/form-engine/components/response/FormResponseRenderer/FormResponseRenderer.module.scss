@@ -1,0 +1,95 @@
+.responseRenderer {
+  flex: 1;
+  padding-inline: 0.5rem;
+  transition: background 0.3s ease;
+  position: relative;
+}
+
+.successWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.contentWrapper {
+  padding-block: 32px;
+  max-width: $max-custom-card-builder-width;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.currentSectionWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.paginationWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.singleQuestionContent {
+  min-height: 200px;
+}
+
+.sectionsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sectionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sectionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contentItems {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.emptySection {
+  padding: 24px;
+  text-align: center;
+}
+
+.emptyText {
+  font-size: 14px;
+  color: #9aa0a6;
+  font-style: italic;
+  margin: 0;
+}
+
+.emptyPage {
+  padding: 48px 24px;
+  text-align: center;
+
+  p {
+    font-size: 16px;
+    color: #9aa0a6;
+    margin: 0;
+  }
+}
+
+@include is-tablet-small-down {
+  .responseRenderer {
+    padding-inline: 12px;
+  }
+
+  .contentWrapper {
+    padding-block: 24px;
+  }
+}

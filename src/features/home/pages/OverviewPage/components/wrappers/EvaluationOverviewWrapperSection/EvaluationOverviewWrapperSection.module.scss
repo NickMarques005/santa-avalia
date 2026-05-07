@@ -1,0 +1,177 @@
+
+.outerGrid {
+    align-items: stretch;
+    grid-template-rows: minmax(0, clamp(890px, 58vh, 900px));
+}
+
+.leftCol {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+
+    > * { flex: 1; min-height: 0; }
+}
+
+.leftGrid {
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+}
+
+.rankingCell {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    > * { flex: 1; min-height: 0; }
+}
+
+.activeCell {
+    flex-shrink: 0;
+}
+
+.rightCol {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+
+    > * { flex: 1; min-height: 0; }
+}
+
+.rightGrid {
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+}
+
+.topRightCell {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    > * { flex: 1; min-height: 0; }
+}
+
+.topRightGrid {
+    height: 100%;
+}
+
+.timelineCell {
+    flex: 0 0 clamp(360px, 22vh, 450px);
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    > * { flex: 1; min-height: 0; }
+}
+
+@include is-desktop-down {
+    .outerGrid {
+        grid-template-columns: 1fr 2.4fr !important;
+    }
+}
+
+@include is-laptop-down {
+    .outerGrid {
+        grid-template-columns: 1fr 1.65fr !important;
+        grid-template-rows: minmax(0, 1080px);
+    }
+
+    .topRightGrid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@include is-tablet-large-down {
+    .outerGrid {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: none;
+    }
+
+    .leftCol,
+    .rightCol {
+        height: auto;
+        overflow: visible;
+
+        > * { flex: none; }
+    }
+
+    .leftGrid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        height: auto;
+        max-height: 420px;
+    }
+
+    .rankingCell {
+        overflow: hidden;
+    }
+
+    .rightGrid {
+        height: auto;
+        display: grid !important;
+    }
+
+    .topRightGrid {
+        grid-template-columns: 1fr !important;
+        height: auto;
+    }
+
+    .topRightCell {
+        height: auto;
+        flex: none;
+        overflow: visible;
+
+        > * { flex: none; }
+    }
+
+    .timelineCell {
+        flex: none;
+        height: clamp(360px, 22vh, 450px);
+    }
+}
+
+@include is-tablet-down {
+    .activeCell {
+        height: auto;
+    }
+
+    .topRightCell {
+        height: auto;
+        flex: none;
+    }
+}
+
+@include is-tablet-small-down {
+    .topRightCell {
+        grid-template-columns: 1fr !important;
+        height: auto;
+    }
+
+    .scoreCell {
+        height: 400px;
+    }
+}
+
+@include is-mobile-large-down {
+    .outerGrid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .leftGrid {
+        grid-template-columns: 1fr !important;
+        max-height: none;
+    }
+
+    .topRightGrid {
+        grid-template-columns: 1fr !important;
+        height: auto;
+    }
+}

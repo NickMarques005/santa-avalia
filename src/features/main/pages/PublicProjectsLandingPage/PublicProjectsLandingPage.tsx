@@ -1,0 +1,31 @@
+import React from "react";
+import styles from "./PublicProjectsLandingPage.module.scss";
+import AppRouteBreadcrumb from "@/shared/components/navigation/breadcrumb/AppRouteBreadcrumb";
+import RankingProjectSection from "./components/RankingProjectSection";
+import RecentProjectsSection from "./components/RecentProjectsSection";
+
+const PublicProjectsLandingPage: React.FC = () => {
+  return (
+    <div className={styles.page}>
+      <div className={styles.contentWrapper}>
+        <div className={styles.content}>
+          <div className={styles.topRow}>
+            <AppRouteBreadcrumb
+              size="sm"
+              labelMap={{ projetos: "Projetos" }}
+              prefix={{ to: "/", label: "Página Inicial" }}
+            />
+          </div>
+
+          {/* Seção 1: Ranking top 10 do último evento */}
+          <RankingProjectSection />
+
+          {/* Seção 2: Projetos recentes com link para explorar todos */}
+          <RecentProjectsSection />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default PublicProjectsLandingPage;

@@ -26,3 +26,12 @@ export const CompleteEventPaths: Record<EventPathKey, string> = Object.fromEntri
     return [k, `${BASE_APP_PATH}/${ROOT}/${v}`];
   })
 ) as Record<EventPathKey, string>;
+
+export const getEventViewPath = (slug: string): string =>
+  `${CompleteEventPaths.ROOT}/${slug}`;
+
+export const getEventEditPath = (slug: string): string =>
+  `${CompleteEventPaths.EDIT_PREFIX}/${slug}`;
+
+export const getEventLivePath = (slug: string): string =>
+  `${CompleteEventPaths.LIVE_PREFIX}/${slug}`;

@@ -1,0 +1,60 @@
+
+.progressBarWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.labelWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #5f6368;
+}
+
+.progressTrack {
+  width: 100%;
+  background-color: #ede8e8;
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: #1a73e8;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+
+  &.animated {
+    background: linear-gradient(
+      90deg,
+      #1a73e8 0%,
+      #4285f4 50%,
+      #1a73e8 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@include is-mobile-large-down {
+  .label {
+    font-size: 12px;
+  }
+}

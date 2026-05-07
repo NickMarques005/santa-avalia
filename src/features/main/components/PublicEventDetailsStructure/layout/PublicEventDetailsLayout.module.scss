@@ -1,0 +1,67 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+.tabBarWrapper {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+  box-shadow: 0 2px 8px rgba(2, 6, 23, 0.05);
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tabBarInner {
+  width: 100%;
+  max-width: $med-screen-width;
+  padding: 0 1rem;
+}
+
+.contentWrapper {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  flex: 1;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: $med-screen-width;
+}
+
+.loaderWrapper,
+.fallbackWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  width: 100%;
+}
+
+@include is-tablet-small-down {
+  .contentWrapper {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .tabBarInner {
+    padding: 0 0.75rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .contentWrapper {
+    padding: 1rem 0.5rem;
+  }
+
+  .tabBarInner {
+    padding: 0 0.5rem;
+  }
+}

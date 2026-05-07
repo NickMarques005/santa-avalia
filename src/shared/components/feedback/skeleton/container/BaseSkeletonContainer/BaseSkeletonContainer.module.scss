@@ -1,0 +1,58 @@
+
+:root {
+    --skeleton-base: #eeeeee;
+    --skeleton-dark: #dddddd;
+    --skeleton-accent: #f6f6f6;
+}
+
+.wrapper {
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: var(--skeleton-base);
+    border-radius: inherit;
+}
+
+.overlayShimmer {
+    background: linear-gradient(90deg, var(--skeleton-base) 8%, var(--skeleton-dark) 38%, var(--skeleton-accent) 54%, var(--skeleton-base) 100%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.2s linear infinite;
+    will-change: background-position;
+}
+
+@keyframes skeletonShimmer {
+    0% {
+        background-position: -150% 0;
+    }
+
+    100% {
+        background-position: 150% 0;
+    }
+}
+
+.overlayPulse {
+    background: linear-gradient(180deg, var(--skeleton-base), var(--skeleton-dark));
+    animation: skeletonPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes skeletonPulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}

@@ -17,8 +17,8 @@ export const useRootRouter = () => {
             element: <RootLayout />,
             errorElement: <GenericErrorPage />,
             children: [
-                ...mainRoutes,
                 ...appRoutes,
+                ...mainRoutes,
                 ...errorRoutes,
                 {
                     path: "*",

@@ -4,18 +4,22 @@ import GroupChatList from "../../components/GroupChatList";
 import { GroupChatViewProps } from "./types";
 
 const GroupChatView = ({
-    event,
-    groups,
-    onSelectGroup,
-    onBack,
-    canGoBack
+  event,
+  groups,
+  onSelectGroup,
+  onBack,
+  canGoBack,
 }: GroupChatViewProps) => {
-    return (
-        <div className={styles.viewContainer}>
-            <EventHeader event={event} onBack={onBack} canGoBack={canGoBack} />
-            <GroupChatList event={event} groups={groups} onSelectGroup={onSelectGroup} />
-        </div>
-    );
+  return (
+    <div className={styles.viewContainer}>
+      <EventHeader event={event} onBack={onBack} canGoBack={canGoBack} />
+      <GroupChatList
+        event={event}
+        groups={groups}
+        onSelectGroup={onSelectGroup}
+      />
+    </div>
+  );
 };
 
 export default GroupChatView;

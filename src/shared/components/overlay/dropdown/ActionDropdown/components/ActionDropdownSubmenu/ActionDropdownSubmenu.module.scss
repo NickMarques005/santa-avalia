@@ -1,0 +1,108 @@
+.submenuDropdown {
+    position: fixed;
+    z-index: $z-index-dropdown-submenu;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    padding: 6px;
+    overflow: hidden;
+    min-width: 180px;
+}
+
+.dropdownOption {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: #374151;
+  transition: background-color 0.12s ease;
+  border-radius: 8px;
+  opacity: 0.85;
+
+  &:hover {
+    opacity: 1;
+    background-color: #f7f7f7;
+  }
+
+  &:active {
+    opacity: 1;
+    background-color: #f0e2e2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: background-color 0.2s ease;
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+
+// Variantes de opções
+.option_default {
+  color: #374151;
+
+  &:hover {
+    background-color: #f7f7f7;
+  }
+
+  &:active {
+    background-color: #f0e2e2;
+  }
+}
+
+.option_danger {
+  color: #d43131;
+
+  &:hover {
+    background-color: #fef2f2;
+  }
+
+  &:active {
+    background-color: #fee2e2;
+  }
+}
+
+.option_success {
+  color: #54d431;
+
+  &:hover {
+    background-color: #f0fdf4;
+  }
+
+  &:active {
+    background-color: #dcfce7;
+  }
+}
+
+.option_warning {
+  color: #d47a31;
+
+  &:hover {
+    background-color: #fffbeb;
+  }
+
+  &:active {
+    background-color: #fef3c7;
+  }
+}
+
+// Raios
+.rounded {
+  @include radius-rounded;
+}
+
+.pill {
+  @include radius-pill;
+}
+
+.circle {
+  @include radius-circle;
+}
+
+.square {
+  @include radius-square;
+}

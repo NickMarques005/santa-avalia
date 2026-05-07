@@ -1,0 +1,27 @@
+.content {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    flex: 1;
+    height: 100%;
+}
+
+.sectionContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+}
+
+@include is-tablet-down {
+    .content {
+        padding-block: 1rem;
+        gap: 1.5rem;
+    }
+
+    .sectionContainer {
+        gap: 1rem;
+    }
+}

@@ -1,0 +1,57 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.searchRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.searchWrapper {
+  flex: 1;
+  min-width: 0;
+  max-width: 420px;
+}
+
+// Sort + ComboBox lado a lado
+.filtersWrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+@include is-tablet-small-down {
+  .searchRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .searchWrapper {
+    max-width: 100%;
+  }
+
+  .filtersWrapper {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@include is-mobile-large-down {
+  .filtersWrapper {
+    flex-direction: column;
+    align-items: stretch;
+
+    // ComboBox e SelectDropdown ocupam largura total
+    > * {
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+  }
+}

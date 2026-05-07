@@ -1,0 +1,210 @@
+.sliderWrapper {
+  position: relative;
+  width: 100%;
+  padding: 1rem 0;
+
+  --edge: 48px;
+
+  @include is-tablet-down {
+    .sliderWrapper {
+      --edge: 36px;
+    }
+  }
+}
+
+.sliderTrack {
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  user-select: none;
+  scroll-behavior: smooth;
+  position: relative;
+  padding: 16px;
+  margin: -16px 0;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &.dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+
+    .sliderItem {
+      pointer-events: none;
+      user-select: none;
+    }
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.sliderTrack.maskedBoth {
+  -webkit-mask-image: linear-gradient(to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 1) var(--edge),
+      rgba(0, 0, 0, 1) calc(100% - var(--edge)),
+      rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 1) var(--edge),
+      rgba(0, 0, 0, 1) calc(100% - var(--edge)),
+      rgba(0, 0, 0, 0) 100%);
+}
+
+.sliderTrack.maskedRight {
+  -webkit-mask-image: linear-gradient(to right,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 1) calc(100% - var(--edge)),
+      rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to right,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 1) calc(100% - var(--edge)),
+      rgba(0, 0, 0, 0) 100%);
+}
+
+.sliderTrack.maskedLeft {
+  -webkit-mask-image: linear-gradient(to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 1) var(--edge),
+      rgba(0, 0, 0, 1) 100%);
+  mask-image: linear-gradient(to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 1) var(--edge),
+      rgba(0, 0, 0, 1) 100%);
+}
+
+/* fallback visual caso browser NÃO suporte mask-image */
+.overlayGradientLeft,
+.overlayGradientRight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: none;
+}
+
+@supports not (mask-image: linear-gradient(to right, #000, #000)) {
+
+  .overlayGradientLeft,
+  .overlayGradientRight {
+    display: block;
+  }
+}
+
+.overlayGradientLeft {
+  background: linear-gradient(to right,
+      rgba(255, 255, 255, 0.0) 0%,
+      rgba(255, 255, 255, 0.6) 35%,
+      rgba(255, 255, 255, 0.95) 100%);
+  border-radius: 0 12px 12px 0;
+}
+
+.overlayGradientRight {
+  background: linear-gradient(to left,
+      rgba(255, 255, 255, 0.0) 0%,
+      rgba(255, 255, 255, 0.6) 35%,
+      rgba(255, 255, 255, 0.95) 100%);
+  border-radius: 12px 0 0 12px;
+}
+
+.sliderContent {
+  display: flex;
+  padding: 0;
+  will-change: transform;
+}
+
+.sliderItem {
+  flex-shrink: 0;
+  will-change: transform, opacity;
+  transform-origin: center center;
+
+  // Remove manual transitions since Framer Motion handles them
+  &:hover {
+    z-index: 2;
+  }
+
+  .dragging & {
+    cursor: grabbing;
+  }
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(2, 6, 23, 0.9);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: $z-index-slider;
+  box-shadow: 0 4px 20px rgba(2, 6, 23, 0.2), 0 2px 8px rgba(2, 6, 23, 0.15);
+  backdrop-filter: blur(8px);
+  will-change: transform;
+  transform: translateY(-50%);
+  color: #fff;
+
+  &:focus-visible {
+    outline: 3px solid #f63b3b;
+    outline-offset: 3px;
+  }
+
+  @include is-tablet-down {
+    width: 40px;
+    height: 40px;
+  }
+
+  @media (max-width: 640px) {
+    width: 36px;
+    height: 36px;
+    box-shadow: 0 3px 16px rgba(2, 6, 23, 0.22);
+  }
+}
+
+.arrowLeft {
+  left: 8px;
+
+  @include is-tablet-down {
+    left: -4px;
+  }
+
+  @media (max-width: 640px) {
+    left: -2px;
+  }
+}
+
+.arrowRight {
+  right: 8px;
+
+  @include is-tablet-down {
+    right: -4px;
+  }
+
+  @media (max-width: 640px) {
+    right: -2px;
+  }
+}
+
+.loadingState,
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 24px;
+  color: #666;
+  font-size: 0.95rem;
+
+  p {
+    margin: 0;
+  }
+}

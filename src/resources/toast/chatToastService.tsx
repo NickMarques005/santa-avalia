@@ -1,5 +1,5 @@
 // src/resources/toast/chatToastService.ts
-import ChatNotificationToast from "@/shared/components/toast/ChatNotificationToast";
+import ChatNotificationToast from "@/shared/components/feedback/toast/ChatNotificationToast";
 import { toast } from "react-hot-toast";
 
 export const chatToastService = {

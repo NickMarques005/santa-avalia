@@ -1,0 +1,50 @@
+
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  // Quando o próprio Page controla o scroll
+  &.scrollable {
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-gutter: stable;
+  }
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+
+  // Garante que o body+footer sempre ocupem no mínimo a altura visível
+  // mesmo quando o scroll é externo (controlado pelo layout pai)
+  min-height: 100%;
+
+  // Padding contextual — ativado via props
+  &.withHeader {
+    padding-top: calc(60px + env(safe-area-inset-top));
+  }
+
+  &.withBottomNav {
+    padding-bottom: calc(75px + env(safe-area-inset-bottom));
+  }
+
+  &.withFooter {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+}
+
+// Ocupa todo o espaço restante entre header e footer.
+// Isso garante que o footer nunca flutue no meio da tela
+// quando o conteúdo é menor que a viewport.
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}

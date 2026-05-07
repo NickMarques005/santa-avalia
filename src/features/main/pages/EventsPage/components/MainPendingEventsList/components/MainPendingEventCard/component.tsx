@@ -1,29 +1,19 @@
-import {
-    formatHourFromISOString,
-    formatMonthDayFromISOString,
-    formatWeekDayFromISOString,
-} from '@/shared/utils/date/formatDate';
-
-import BaseIcon from '@/shared/components/icon/BaseIcon';
+import { formatHourFromISOString, formatMonthDayFromISOString, formatWeekDayFromISOString } from '@/shared/utils/date/formatDate';
 import { MainPendingEventCardProps } from './types';
-
 import styles from './MainPendingEventCard.module.scss';
-
+import { FaCalendarDays, FaLocationDot } from "react-icons/fa6";
 const MainPendingEventCard = ({
-    title,
-    date,
-    description,
-    location,
+  title,
+  date,
+  description,
+  location
 }: MainPendingEventCardProps) => {
-    return (
-        <div className={styles.card}>
+  return <div className={styles.card}>
             <div className={styles.dateContainer}>
-                {date && (
-                    <>
+                {date && <>
                         <h2 className={styles.date}>{formatMonthDayFromISOString(date)}</h2>
                         <span className={styles.weekday}>{formatWeekDayFromISOString(date)}</span>
-                    </>
-                )}
+                    </>}
             </div>
 
             <div className={styles.content}>
@@ -33,21 +23,17 @@ const MainPendingEventCard = ({
                     <div className={styles.subInfo}>
                         {description && <p className={styles.description}>{description}</p>}
 
-                        {(location || date) && (
-                            <div className={styles.metaInfo}>
-                                {date && (
-                                    <div className={styles.infoRow}>
-                                        <BaseIcon name="FaCalendarDays" size={16} color="#939393" />
+                        {(location || date) && <div className={styles.metaInfo}>
+                                {date && <div className={styles.infoRow}>
+                                        <FaCalendarDays size={16} color="#939393" />
                                         <span className={styles.infoText}>{formatHourFromISOString(date)}</span>
-                                    </div>
-                                )}
+                                    </div>}
 
                                 <div className={styles.infoRow}>
-                                    <BaseIcon name="FaLocationDot" size={16} color="#939393" />
+                                    <FaLocationDot size={16} color="#939393" />
                                     <span className={styles.infoText}>{location || 'Escolha um local'}</span>
                                 </div>
-                            </div>
-                        )}
+                            </div>}
                     </div>
                 </div>
 
@@ -55,8 +41,6 @@ const MainPendingEventCard = ({
                     <button className={styles.viewButton}>Visualizar Evento</button>
                 </div>
             </div>
-        </div>
-    );
+        </div>;
 };
-
 export default MainPendingEventCard;

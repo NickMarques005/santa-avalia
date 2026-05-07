@@ -18,6 +18,36 @@ const generic_images = {
       "/images/generic/logo/rounded-santaavalia-icon.avif",
     rounded_santaavalia_red_icon:
       "/images/generic/logo/rounded-santaavalia-red-icon.avif",
+    santaavalia_icon_admin_white:
+      "/images/generic/logo/santaavalia-icon-admin-white.webp",
+  },
+  icons: {
+    files: {
+      csv: {
+        default: "/images/generic/icons/default-csv-icon.webp",
+      },
+      pdf: {
+        default: "/images/generic/icons/default-pdf-icon.webp",
+      },
+      xls: {
+        default: "/images/generic/icons/default-xls-icon.webp",
+      },
+    },
+  },
+  illustration: {
+    slider_card_background_illustraton:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/slider-background-illustration.webp",
+  },
+};
+
+const home_images = {
+  illustrations: {
+    home_events_background:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/home-events-background.webp?updatedAt=1772577433326",
+    home_events_seahorse:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/home-events-seahorse.webp?updatedAt=1772715287797",
+    home_no_events_seahorse:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/home-no-events-seahorse.avif?updatedAt=1772670736613",
   },
 };
 
@@ -71,6 +101,20 @@ const state_images = {
   },
 };
 
+const form_images = {
+  logo: {
+    santaavalia_form_icon_default:
+      "/images/forms/logo/santaavalia-form-icon-default.avif",
+  },
+  illustrations: {
+    generic_form_icon: "/images/forms/illustrations/generic-form-icon.avif",
+    google_forms_logo_icon:
+      "/images/forms/illustrations/google-forms-logo-icon.png",
+    google_form_content_icon:
+      "/images/forms/illustrations/google-form-content-icon.png",
+  },
+};
+
 const event_images = {
   logo: {
     santaavalia_event_icon_white:
@@ -104,7 +148,29 @@ const main_images = {
     main_page_form_builder_illustration:
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/santa-avalia-main-form-builder-section-illustration-1.avif?updatedAt=1753975737067",
     main_page_cta_illustration:
-      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/CTA_Section.avif?updatedAt=1753975737140",
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/CTA_Section.avif?updatedAt=1772117297143",
+    main_about_hero_section_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/main-about-hero-section-illustration.avif?updatedAt=1762207905203",
+    about_page_event_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/academic-event-santa-illustration.avif?updatedAt=1761870582137",
+    about_page_hero_background_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/about-page-hero-background-illustration.avif?updatedAt=1773767503124",
+    profile_page_background_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/profile-page-background-illustration.webp?updatedAt=1773767502544",
+    public_next_event_background_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/unisanta-front-illustration.avif?updatedAt=1761870536870",
+    form_builder_compatibility_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/form-builder-compatibility-illustration.avif?updatedAt=1772243673035",
+    public_events_seahorse_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/public-events-seahorse-illustration.avif?updatedAt=1773801888056",
+    help_center_hero_background_illustration:
+      "/images/main/illustrations/help-center-hero-background-illustration.png",
+  },
+  icons: {
+    main_page_event_icon:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/main-event-icon.webp?updatedAt=1772196840483",
+    main_page_form_builder_icon:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/main-form-builder-icon.webp?updatedAt=1772196840478",
   },
 };
 
@@ -124,4 +190,6 @@ export default {
   authentication_images,
   event_images,
   chat_images,
+  form_images,
+  home_images,
 };

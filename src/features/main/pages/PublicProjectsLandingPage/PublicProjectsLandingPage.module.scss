@@ -1,0 +1,45 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.contentWrapper {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  flex: 1;
+
+  @include is-tablet-down {
+    padding: 1.5rem 1rem;
+  }
+
+  @include is-mobile-large-down {
+    padding: 1rem 0.75rem;
+  }
+}
+
+.content {
+  width: 100%;
+  max-width: $med-screen-width;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  @include is-mobile-large-down {
+    gap: 1rem;
+  }
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  @include is-mobile-large-down {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -3,6 +3,7 @@ export const AppPaths = {
   HOME: "home",
   DESKTOP: "desktop",
   EVENTS: "eventos",
+  ADMIN: "admin",
   FORM_BUILDER: "form-builder",
   EVALUATIONS: "avaliacoes",
   SETTINGS: "configuracoes",

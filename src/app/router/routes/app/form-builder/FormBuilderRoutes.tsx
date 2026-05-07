@@ -1,31 +1,24 @@
+import { lazy } from "react";
 import { RouteObject } from "react-router-dom";
-import FormResultsPage from "@/features/form-builder/pages/FormResultPage";
-import BuildFormPage from "@/features/form-builder/pages/BuildFormPage";
 import { FormBuilderPaths } from "@/shared/constants/paths/app/form-builder/formBuilderPaths";
 import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
-import InitialFormBuilderPage from "@/features/form-builder/pages/InitialFormBuilderPage";
-import FormFrameStructure from "@/features/form-builder/components/FormFrameStructure";
+import BuilderCurrentFormRoutes from "./sub-routes/BuilderCurrentFormRoutes";
+
+const FormFrameStructure = lazy(() => import("@/features/form-builder/components/FormFrameStructure"));
+const InitialFormBuilderPage = lazy(() => import("@/features/form-builder/pages/InitialFormBuilderPage"));
+const FormResultsPage = lazy(() => import("@/features/form-builder/pages/FormResultsPage"));
 
 const FormBuilderRoutes: RouteObject[] = [
-    {
-        path: FormBuilderPaths.ROOT,
-        element: <FormFrameStructure />,
-        errorElement: <NotFoundErrorPage/>,
-        children: [
-            {
-                index: true,
-                element: <InitialFormBuilderPage />
-            },
-            {
-                path: FormBuilderPaths.BUILD_FORM,
-                element: <BuildFormPage/>
-            },
-            {
-                path: FormBuilderPaths.FORM_RESULTS,
-                element: <FormResultsPage/>
-            }
-        ]
-    }
+  {
+    path: FormBuilderPaths.ROOT,
+    element: <FormFrameStructure />,
+    errorElement: <NotFoundErrorPage />,
+    children: [
+      { index: true, element: <InitialFormBuilderPage /> },
+      { path: `${FormBuilderPaths.BUILD_FORM}/:id`, ...BuilderCurrentFormRoutes },
+      { path: FormBuilderPaths.FORM_RESULTS, element: <FormResultsPage /> },
+    ],
+  },
 ];
 
 export default FormBuilderRoutes;

@@ -1,0 +1,315 @@
+.variant-dark {
+    --hs-bg-from: #111318;
+    --hs-bg-mid: #0d0f14;
+    --hs-bg-to: rgba(10, 12, 16, 0.2);
+    --hs-outer-bg: #0a0c10;
+    --hs-glow-primary: rgba(99, 108, 130, 0.22);
+    --hs-glow-secondary: rgba(60, 65, 80, 0.14);
+    --hs-card-border: rgba(255, 255, 255, 0.09);
+    --hs-card-shadow: rgba(0, 0, 0, 0.55);
+    --hs-card-bg: rgba(255, 255, 255, 0.05);
+    --hs-ctrl-bg: rgba(10, 12, 16, 0.72);
+    --hs-ctrl-border: rgba(255, 255, 255, 0.1);
+    --hs-dot-active: #e2e8f0;
+    --hs-dot-hover: rgba(255, 255, 255, 0.55);
+    --hs-arrow-hover-bg: rgba(255, 255, 255, 0.35);
+}
+
+.variant-red {
+    --hs-bg-from: #361b23;
+    --hs-bg-mid: #140d0e;
+    --hs-bg-to: rgba(38, 12, 17, 0.2);
+    --hs-outer-bg: #2a0d0d;
+    --hs-glow-primary: rgba(215, 100, 100, 0.26);
+    --hs-glow-secondary: rgba(220, 101, 101, 0.13);
+    --hs-card-border: rgba(239, 68, 68, 0.18);
+    --hs-card-shadow: rgba(122, 61, 61, 0.4);
+    --hs-card-bg: rgba(255, 255, 255, 0.05);
+    --hs-ctrl-bg: rgba(24, 12, 12, 0.72);
+    --hs-ctrl-border: rgba(239, 68, 68, 0.2);
+    --hs-dot-active: #ef4444;
+    --hs-dot-hover: rgba(252, 165, 165, 0.7);
+    --hs-arrow-hover-bg: rgba(239, 68, 68, 0.6);
+}
+
+.variant-blue {
+    --hs-bg-from: #111318;
+    --hs-bg-mid: #0d0f14;
+    --hs-bg-to: rgba(10, 12, 16, 0.2);
+    --hs-outer-bg: #0c1428;
+    --hs-glow-primary: rgba(37, 99, 235, 0.24);
+    --hs-glow-secondary: rgba(59, 130, 246, 0.13);
+    --hs-card-border: rgba(59, 130, 246, 0.2);
+    --hs-card-shadow: rgba(0, 20, 80, 0.45);
+    --hs-card-bg: rgba(255, 255, 255, 0.05);
+    --hs-ctrl-bg: rgba(4, 10, 20, 0.72);
+    --hs-ctrl-border: rgba(59, 130, 246, 0.22);
+    --hs-dot-active: #3b82f6;
+    --hs-dot-hover: rgba(147, 197, 253, 0.7);
+    --hs-arrow-hover-bg: rgba(37, 99, 235, 0.45);
+}
+
+.outerWrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background: var(--hs-outer-bg);
+}
+
+.root {
+    position: relative;
+    width: 100%;
+    max-width: 1600px;
+    height: clamp(520px, 58vh, 620px);
+    border-radius: 24px;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--hs-bg-to);
+    display: flex;
+    flex-direction: column;
+
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 25%, black 75%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 25%, black 75%, transparent 100%);
+}
+
+.bgImage {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(36px) saturate(1.15) brightness(0.45);
+    transform: scale(1.1);
+    z-index: 0;
+}
+
+.bgBase {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(135deg, var(--hs-bg-from) 0%, var(--hs-bg-mid) 45%, var(--hs-bg-to) 100%),
+        repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255, 255, 255, 0.012) 40px, rgba(255, 255, 255, 0.012) 41px),
+        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255, 255, 255, 0.012) 40px, rgba(255, 255, 255, 0.012) 41px);
+    opacity: 0.94;
+}
+
+.bgGlow {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: -20%;
+        right: -8%;
+        width: 60%;
+        height: 75%;
+        background: radial-gradient(ellipse at center, var(--hs-glow-primary) 0%, transparent 68%);
+        filter: blur(6px);
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        bottom: -15%;
+        left: 5%;
+        width: 45%;
+        height: 55%;
+        background: radial-gradient(ellipse at center, var(--hs-glow-secondary) 0%, transparent 68%);
+        filter: blur(10px);
+    }
+}
+
+.bgNoise {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+}
+
+.track {
+    position: relative;
+    z-index: 4;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.card {
+    position: absolute;
+    width: min(60%, 680px);
+    height: 85%;
+    left: 50%;
+    top: 50%;
+    transform-origin: center center;
+    translate: -50% -50%;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--hs-card-border);
+    box-shadow: 0 20px 60px var(--hs-card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    &:not(.cardActive) {
+        cursor: pointer;
+    }
+}
+
+.cardActive {
+    background: var(--hs-card-bg);
+    backdrop-filter: blur(16px);
+    box-shadow:
+        0 28px 72px var(--hs-card-shadow),
+        0 0 0 1px var(--hs-card-border),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.cardAdjacent {
+    background: rgba(255, 255, 255, 0.025);
+    backdrop-filter: blur(8px);
+}
+
+.mascotWrapper {
+    position: absolute;
+    bottom: -20px;
+    left: clamp(-80px, 35.29vw - 454px, 100px);
+    z-index: 20;
+    pointer-events: none;
+    filter: drop-shadow(0 -8px 32px rgba(0, 0, 0, 0.5));
+}
+
+.mascotImage {
+    width: clamp(370px, 41.18vw - 96px, 420px);
+    height: auto;
+    display: block;
+    user-select: none;
+}
+
+.controlsBar {
+    position: relative;
+    z-index: 30;
+    flex-shrink: 0;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--hs-ctrl-bg);
+    border: 1px solid var(--hs-ctrl-border);
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    backdrop-filter: blur(16px);
+    white-space: nowrap;
+}
+
+.arrowBtn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #f8fafc;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+
+    &:hover:not(:disabled) {
+        background: var(--hs-arrow-hover-bg);
+        border-color: transparent;
+        transform: scale(1.1);
+    }
+
+    &:disabled {
+        opacity: 0.28;
+        cursor: default;
+    }
+}
+
+.dotsRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 2px;
+}
+
+.dotBtn {
+    width: 10px;
+    height: 10px;
+    border-radius: 20px;
+    border: none;
+    background: rgba(255, 255, 255, 0.32);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s, width 0.25s, transform 0.2s;
+
+    &:hover {
+        background: var(--hs-dot-hover);
+        transform: scale(1.2);
+    }
+}
+
+.dotActive {
+    width: 24px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--hs-dot-active);
+    transform: none;
+
+    &:hover {
+        background: var(--hs-dot-active);
+        transform: none;
+    }
+}
+
+@include is-tablet-down {
+    .root {
+        height: clamp(500px, 55vh, 580px);
+        border-radius: 18px;
+
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+    }
+
+    .card {
+        width: 80%;
+        aspect-ratio: none;
+        height: 90%;
+    }
+
+    .mascotWrapper {
+        display: none;
+    }
+}
+
+@include is-mobile-large-down {
+    .root {
+        height: auto;
+        min-height: 460px;
+        border-radius: 14px;
+
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+    }
+
+    .card {
+        width: 88%;
+        aspect-ratio: unset;
+        height: 95%;
+        top: 50%;
+        left: 6%;
+        translate: 0 -50%;
+    }
+
+    .controlsWithMascot {
+        margin-left: 0;
+    }
+}

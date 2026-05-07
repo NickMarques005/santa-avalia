@@ -1,0 +1,82 @@
+
+.panelContent {
+  overflow: hidden;
+}
+
+.panel {
+  border-radius: 2rem;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  min-width: 700px;
+  max-width: 1200px;
+  max-height: 90vh;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+}
+
+.gridTableWrapper {
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.gridTable {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #e5e7eb;
+  }
+
+  thead {
+    background: #f9fafb;
+  }
+}
+
+.emptyCell {
+  width: 150px;
+  background: #ffffff;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.colHeader {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  min-width: 120px;
+  text-align: center;
+}
+
+.rowLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  background: #f9fafb;
+}
+
+.gridCell {
+  background: #ffffff;
+  text-align: center;
+}
+
+@include is-tablet-small-down {
+  .container {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .gridTableWrapper {
+    overflow-x: scroll;
+  }
+}

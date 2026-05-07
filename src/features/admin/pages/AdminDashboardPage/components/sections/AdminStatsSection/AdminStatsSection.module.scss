@@ -1,0 +1,14 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    container-type: inline-size;
+
+    @include is-tablet-large-down {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include is-mobile-down {
+        grid-template-columns: 1fr;
+    }
+}

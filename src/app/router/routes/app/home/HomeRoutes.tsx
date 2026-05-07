@@ -1,7 +1,9 @@
+import { lazy } from "react";
 import { RouteObject } from "react-router-dom";
-import OverviewPage from "@/features/desktop/sub-features/home/overview/pages/OverviewPage";
 import ProtectedUserRoleRouteWrapper from "@/app/router/routes/protected/ProtectedUserRoleRouteWrapper";
 import AppPaths from "@/shared/constants/paths/app/appPaths";
+
+const OverviewPage = lazy(() => import("@/features/home/pages/OverviewPage"));
 
 export const HomeRoutes: RouteObject[] = [
   {

@@ -1,0 +1,154 @@
+.card {
+    position: relative;
+    border-radius: 14px;
+    padding: 0.9rem 0.95rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: default;
+
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    box-shadow:
+        0 1px 3px rgba(15, 30, 60, 0.05),
+        0 4px 12px rgba(15, 30, 60, 0.06),
+        0 0 0 0 rgba(var(--accent-rgb), 0);
+
+    transition:
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        transform 0.22s ease;
+
+    &:hover {
+        border-color: rgba(var(--accent-rgb), 0.3);
+        transform: translateY(-2px);
+        box-shadow:
+            0 2px 6px rgba(15, 30, 60, 0.06),
+            0 8px 24px rgba(15, 30, 60, 0.09),
+            0 0 0 3px rgba(var(--accent-rgb), 0.07);
+
+        .cardSheen {
+            opacity: 1;
+        }
+    }
+}
+
+.cardSheen {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(var(--accent-rgb), 0.04) 0%,
+        transparent 60%
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    z-index: 0;
+}
+
+.top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+}
+
+.iconWrap {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid;
+}
+
+.body {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.count {
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.labels {
+    display: flex;
+    flex-direction: column;
+    gap: 0.06rem;
+    min-width: 0;
+    padding-bottom: 0.1rem;
+}
+
+.label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.sublabel {
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #e8edf5;
+    margin-top: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.exportRow {
+    display: flex;
+    align-items: baseline;
+    gap: 0.22rem;
+    min-width: 0;
+}
+
+.exportCount {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.exportLabel {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+.lastGen {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: #b8c4d4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+}

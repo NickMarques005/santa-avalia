@@ -1,14 +1,15 @@
+export type DefaultPeriodKey = "day" | "week" | "month" | "year";
+export type TimelinePeriodKey =
+  | "last24h"
+  | "last7days"
+  | "last30days"
+  | "semester"
+  | "year";
 
-// -----------------------------
-// Tipos básicos legíveis
-// -----------------------------
 export type DateString = string; // formato esperado: "YYYY-MM-DD" (validar em runtime)
 export type TimeHHMM = string; // formato esperado: "HH:mm" (validar em runtime)
 export type Timezone = string; // IANA timezone, ex: "America/Sao_Paulo"
 
-// -----------------------------
-// Metadados de um slot (informações úteis sem envolver inscrições)
-// -----------------------------
 export interface SlotMeta {
   id?: string; // id local do meta (opcional)
   title?: string; // ex: "Sessão de Avaliação A"
@@ -19,14 +20,8 @@ export interface SlotMeta {
   extra?: Record<string, any>; // campo para extensões
 }
 
-// -----------------------------
-// Recorrência suportada
-// -----------------------------
 export type Recurrence = "single" | "daily" | "weekly";
 
-// -----------------------------
-// Base para todos os slots
-// -----------------------------
 export interface BaseSlot {
   id: string; // identificador único do slot dentro do evento
   recurrence: Recurrence; // tipo de recorrência
@@ -51,9 +46,6 @@ export interface BaseSlot {
   meta?: SlotMeta;
 }
 
-// -----------------------------
-// Tipos específicos para cada recorrência
-// -----------------------------
 export interface SingleSlot extends BaseSlot {
   recurrence: "single";
   date: DateString; // data única em que este slot ocorre
@@ -73,9 +65,6 @@ export interface WeeklySlot extends BaseSlot {
 
 export type EventPeriodSlot = SingleSlot | DailySlot | WeeklySlot;
 
-// -----------------------------
-// Período principal do evento
-// -----------------------------
 export interface EventPeriod {
   id?: string; // id para referência dentro do event
   // limites do período (datas ISO YYYY-MM-DD). startDate sempre existe.

@@ -1,11 +1,10 @@
-import { CompactProjectView } from "../project/project.types";
 import { CompactEvaluationView } from "../evaluation/evaluation.types";
-import { CompactDisciplineView } from "../discipline/discipline.types";
+import { DisciplineItem } from "../discipline/discipline.types";
 import { CompactReportView } from "../report/report.types";
-
+import { CompactProjectViewItemData } from "../project/project.item.types";
 export interface EventCompactResources {
   projects: {
-    items: CompactProjectView[];
+    items: CompactProjectViewItemData[];
     total: number;
   };
   evaluations: {
@@ -13,7 +12,7 @@ export interface EventCompactResources {
     total: number;
   };
   disciplines: {
-    items: CompactDisciplineView[];
+    items: DisciplineItem[];
     total: number;
   };
   reports: {

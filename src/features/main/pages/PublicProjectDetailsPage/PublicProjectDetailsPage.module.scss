@@ -1,0 +1,382 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: $med-screen-width;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  gap: 1.75rem;
+}
+
+.loaderWrapper,
+.fallbackWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  width: 100%;
+  min-height: 320px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+  text-decoration: none;
+  transition: color 0.15s ease, transform 0.15s ease;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  margin-left: -0.5rem;
+
+  &:hover {
+    color: #111827;
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  &:active {
+    transform: translateX(-2px);
+  }
+}
+
+.mediaContainer {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.875rem;
+  height: 340px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.projectImageWrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #0a0205;
+}
+
+.projectImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+
+  .projectImageWrapper:hover & {
+    transform: scale(1.02);
+  }
+}
+
+.projectImageOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.35) 100%),
+    linear-gradient(90deg, transparent 60%, rgba(0, 0, 0, 0.1) 100%);
+  pointer-events: none;
+}
+
+.projectImageFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: linear-gradient(145deg, #601e33 0%, #3a0b18 100%);
+}
+
+.fallbackSpot1 {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 120% 120% at 70% 40%, rgba(195, 20, 40, 0.5) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.fallbackSpot2 {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 10% 100%, rgba(110, 12, 35, 0.4) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.statusBadge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid;
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.2px;
+}
+
+.disciplinesWrapper {
+  background: linear-gradient(160deg, #1a0a12 0%, #2d0f1e 100%);
+  border-radius: 1rem;
+  padding: 0.875rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.contentContainer {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: sticky;
+  top: 80px;
+}
+
+.titleBlock {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.titleLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.eventBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff1f3;
+  border: 1px solid #fecdd3;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem 0.3rem 0.4rem;
+  width: fit-content;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #ffe4e9;
+  }
+}
+
+.eventIconWrapper {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(195, 20, 40, 0.08);
+  flex-shrink: 0;
+}
+
+.eventIcon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eventName {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #c31432;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 28ch;
+}
+
+.gradeContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.gradeCircle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c31432 0%, #e05878 100%);
+  box-shadow:
+    0 8px 24px rgba(195, 20, 40, 0.3),
+    0 2px 8px rgba(195, 20, 40, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid rgba(195, 20, 40, 0.2);
+  }
+}
+
+.gradeValue {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.gradeLabel {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.gradeSubtext {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@include is-tablet-down {
+  .page {
+    padding: 1.25rem 0.75rem 2.5rem;
+    gap: 1.5rem;
+  }
+
+  .mediaContainer {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .projectImageWrapper {
+    height: 260px;
+  }
+
+  .disciplinesWrapper {
+    height: 260px;
+  }
+
+  .contentContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .sideColumn {
+    position: static;
+  }
+}
+
+@include is-tablet-small-down {
+  .page {
+    padding: 1rem 0.75rem 2rem;
+    gap: 1.25rem;
+  }
+
+  .mediaContainer {
+    border-radius: 14px;
+    gap: 0.75rem;
+  }
+
+  .projectImageWrapper {
+    height: 220px;
+  }
+
+  .disciplinesWrapper {
+    height: 220px;
+  }
+
+  .titleBlock {
+    gap: 1rem;
+  }
+
+  .gradeCircle {
+    width: 72px;
+    height: 72px;
+  }
+
+  .gradeValue {
+    font-size: 1.35rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .page {
+    padding: 0.875rem 0.5rem 1.75rem;
+    gap: 1rem;
+  }
+
+  .projectImageWrapper {
+    height: 190px;
+  }
+
+  .disciplinesWrapper {
+    height: 190px;
+    padding: 0.75rem;
+  }
+
+  .title {
+    font-size: 1.25rem;
+  }
+
+  .gradeCircle {
+    width: 64px;
+    height: 64px;
+  }
+
+  .gradeValue {
+    font-size: 1.2rem;
+  }
+
+  .titleBlock {
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .gradeContainer {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .gradeSubtext {
+    text-align: left;
+  }
+}

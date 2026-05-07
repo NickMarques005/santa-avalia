@@ -1,0 +1,136 @@
+@use "sass:map";
+
+// Variant color tokens
+$variants: (
+  "success": (
+    "bg": #ecfdf5,
+    "border": #6ee7b7,
+    "icon-bg": #d1fae5,
+    "icon-color": #059669,
+    "text": #065f46,
+    "score-color": #059669,
+  ),
+  "warning": (
+    "bg": #fffbeb,
+    "border": #fcd34d,
+    "icon-bg": #fef3c7,
+    "icon-color": #d97706,
+    "text": #92400e,
+    "score-color": #d97706,
+  ),
+  "danger": (
+    "bg": #fef2f2,
+    "border": #fca5a5,
+    "icon-bg": #fee2e2,
+    "icon-color": #dc2626,
+    "text": #991b1b,
+    "score-color": #dc2626,
+  ),
+  "neutral": (
+    "bg": #f8fafc,
+    "border": #cbd5e1,
+    "icon-bg": #f1f5f9,
+    "icon-color": #64748b,
+    "text": #475569,
+    "score-color": #334155,
+  ),
+);
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+
+  &.sm {
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    border-radius: 8px;
+
+    .iconWrapper {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+    }
+  }
+
+  &.md {
+    padding: 0.375rem 0.875rem;
+    font-size: 0.875rem;
+
+    .iconWrapper {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+    }
+  }
+
+  &.lg {
+    padding: 0.5rem 1.125rem;
+    font-size: 1rem;
+
+    .iconWrapper {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+  }
+
+  @each $name, $tokens in $variants {
+    &.#{$name} {
+      background-color: map.get($tokens, "bg");
+      border-color: map.get($tokens, "border");
+      color: map.get($tokens, "text");
+
+      .iconWrapper {
+        background-color: map.get($tokens, "icon-bg");
+        color: map.get($tokens, "icon-color");
+      }
+
+      .score {
+        color: map.get($tokens, "score-color");
+      }
+    }
+  }
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.content {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  line-height: 1;
+}
+
+.score {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.separator {
+  font-weight: 400;
+  opacity: 0.5;
+  font-size: 0.9em;
+}
+
+.max {
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.percentage {
+  font-weight: 400;
+  opacity: 0.6;
+  font-size: 0.85em;
+  margin-left: 0.15rem;
+}

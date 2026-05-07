@@ -1,44 +1,79 @@
+import { lazy } from "react";
 import { Navigate, RouteObject } from "react-router-dom";
-
-import ProfileSettingsPage from "@/features/settings/pages/ProfileSettingsPage/page";
-import { CompleteSettingsPaths, SettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
+import {
+  CompleteSettingsPaths,
+  SettingsPaths,
+} from "@/shared/constants/paths/app/settings/settingsPaths";
 import SettingsStructure from "@/features/settings/components/SettingsStructure";
-import AccountSettingsPage from "@/features/settings/pages/AccountSettingsPage";
-import LoginMethodsSettingsPage from "@/features/settings/pages/LoginMethodsSettingsPage";
-import SecurityAccessSettingsPage from "@/features/settings/pages/SecurityAccessSettingsPage";
-import PasswordSettingsPage from "@/features/settings/pages/PasswordSettingsPage";
-import SessionsSettingsPage from "@/features/settings/pages/SessionsSettingsPage";
-import NotificationsSettingsPage from "@/features/settings/pages/NotificationsSettingsPage";
-import MonitoringSettingsPage from "@/features/settings/pages/MonitoringSettingsPage";
-import HelpSettingsPage from "@/features/settings/pages/HelpSettingsPage";
+
+const ProfileSettingsPage = lazy(
+  () =>
+    import("@/features/settings/pages/ProfileSettingsPage/ProfileSettingsPage"),
+);
+const AccountSettingsPage = lazy(
+  () => import("@/features/settings/pages/AccountSettingsPage"),
+);
+const LoginMethodsSettingsPage = lazy(
+  () => import("@/features/settings/pages/LoginMethodsSettingsPage"),
+);
+const SecurityAccessSettingsPage = lazy(
+  () => import("@/features/settings/pages/SecurityAccessSettingsPage"),
+);
+const PasswordSettingsPage = lazy(
+  () => import("@/features/settings/pages/PasswordSettingsPage"),
+);
+const SessionsSettingsPage = lazy(
+  () => import("@/features/settings/pages/SessionsSettingsPage"),
+);
+const NotificationsSettingsPage = lazy(
+  () => import("@/features/settings/pages/NotificationsSettingsPage"),
+);
+const MonitoringSettingsPage = lazy(
+  () => import("@/features/settings/pages/MonitoringSettingsPage"),
+);
+const HelpSettingsPage = lazy(
+  () => import("@/features/settings/pages/HelpSettingsPage"),
+);
 
 const SettingsRoutes: RouteObject[] = [
-    {
-        path: SettingsPaths.ROOT.replace("/", ""),
-        element: <SettingsStructure />,
-        children: [
-            { index: true, element: <Navigate to={CompleteSettingsPaths.PROFILE} replace /> },
+  {
+    path: SettingsPaths.ROOT.replace("/", ""),
+    element: <SettingsStructure />,
+    children: [
+      {
+        index: true,
+        element: <Navigate to={CompleteSettingsPaths.PROFILE} replace />,
+      },
 
-            // Perfil e Conta
-            { path: SettingsPaths.PROFILE, element: <ProfileSettingsPage /> },
-            { path: SettingsPaths.ACCOUNT_MANAGEMENT, element: <AccountSettingsPage /> },
-            { path: SettingsPaths.LOGIN_METHODS, element: <LoginMethodsSettingsPage /> },
+      // Perfil e Conta
+      { path: SettingsPaths.PROFILE, element: <ProfileSettingsPage /> },
+      {
+        path: SettingsPaths.ACCOUNT_MANAGEMENT,
+        element: <AccountSettingsPage />,
+      },
+      {
+        path: SettingsPaths.LOGIN_METHODS,
+        element: <LoginMethodsSettingsPage />,
+      },
 
-            // Autenticação
-            { path: SettingsPaths.SECURITY, element: <SecurityAccessSettingsPage /> },
-            { path: SettingsPaths.AUTHENTICATION, element: <PasswordSettingsPage /> },
-            { path: SettingsPaths.SESSIONS, element: <SessionsSettingsPage /> },
+      // Autenticação
+      { path: SettingsPaths.SECURITY, element: <SecurityAccessSettingsPage /> },
+      { path: SettingsPaths.AUTHENTICATION, element: <PasswordSettingsPage /> },
+      { path: SettingsPaths.SESSIONS, element: <SessionsSettingsPage /> },
 
-            // Preferências
-            { path: SettingsPaths.NOTIFICATIONS, element: <NotificationsSettingsPage /> },
-            { path: SettingsPaths.MONITORING, element: <MonitoringSettingsPage /> },
-            { path: SettingsPaths.THEME, element: <div /> },
+      // Preferências
+      {
+        path: SettingsPaths.NOTIFICATIONS,
+        element: <NotificationsSettingsPage />,
+      },
+      { path: SettingsPaths.MONITORING, element: <MonitoringSettingsPage /> },
+      { path: SettingsPaths.THEME, element: <div /> },
 
-            // Suporte
-            { path: SettingsPaths.HELP, element: <HelpSettingsPage /> },
-            { path: SettingsPaths.LEGAL, element: <div /> },
-        ],
-    }
+      // Suporte
+      { path: SettingsPaths.HELP, element: <HelpSettingsPage /> },
+      { path: SettingsPaths.LEGAL, element: <div /> },
+    ],
+  },
 ];
 
 export default SettingsRoutes;

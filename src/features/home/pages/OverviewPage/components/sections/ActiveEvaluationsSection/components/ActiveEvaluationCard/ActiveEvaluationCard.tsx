@@ -1,0 +1,112 @@
+import React from "react";
+import { LuClock, LuFileText } from "react-icons/lu";
+import { ActiveEvaluationItem } from "@/shared/types/features/evaluation/evaluation.item.types";
+import styles from "./ActiveEvaluationCard.module.scss";
+import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
+
+function getProgressColor(pct: number) {
+  if (pct >= 80) return "#dc2626";
+  if (pct >= 40) return "#f97316";
+  return "#d1d5db";
+}
+
+function getProgressBadgeStyle(pct: number) {
+  if (pct >= 80)
+    return { color: "#dc2626", background: "#fff1f2", borderColor: "#fecaca" };
+  if (pct >= 40)
+    return { color: "#f97316", background: "#fff7ed", borderColor: "#fed7aa" };
+  return { color: "#6b7280", background: "#f9fafb", borderColor: "#f3f4f6" };
+}
+
+interface Props {
+  item: ActiveEvaluationItem;
+}
+
+const ActiveEvaluationCard: React.FC<Props> = ({ item }) => {
+  const pct = item.progressPct;
+  const evaluatorInitials = item.evaluatorName
+    .trim()
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+  const badgeStyle = getProgressBadgeStyle(pct);
+
+  return (
+    <div className={styles.card}>
+      {/* Ícone do projeto + avatar do avaliador sobreposto */}
+      <div className={styles.projectIconWrap}>
+        {item.projectImage ? (
+          <img
+            src={item.projectImage}
+            alt={item.projectName}
+            className={styles.projectImg}
+          />
+        ) : (
+          <span className={styles.projectIconFallback}>
+            <LuFileText size={18} strokeWidth={1.8} />
+          </span>
+        )}
+        {/* Avatar do avaliador — canto inferior direito */}
+        <div className={styles.evaluatorBadge}>
+          {item.evaluatorAvatar ? (
+            <img
+              src={item.evaluatorAvatar}
+              alt={item.evaluatorName}
+              className={styles.evaluatorImg}
+            />
+          ) : (
+            <span className={styles.evaluatorInitials}>
+              {evaluatorInitials}
+            </span>
+          )}
+          <span className={styles.activeDot} />
+        </div>
+      </div>
+
+      {/* Content com wrap */}
+      <div className={styles.content}>
+        {/* Info principal */}
+        <div className={styles.info}>
+          <span className={styles.projectName}>{item.projectName}</span>
+
+          <div className={styles.metaRow}>
+            <span className={styles.evaluatorName}>{item.evaluatorName}</span>
+            <span className={styles.separator}>·</span>
+            <span className={styles.eventName}>{item.eventName}</span>
+          </div>
+
+          <div className={styles.progressRow}>
+            <div className={styles.progressTrack}>
+              <div
+                className={styles.progressFill}
+                style={{ width: `${pct}%`, background: getProgressColor(pct) }}
+              />
+            </div>
+            <span className={styles.progressLabel}>
+              {item.criteriaFilled}
+              <span className={styles.progressTotal}>
+                /{item.criteriaTotal}
+              </span>
+            </span>
+          </div>
+        </div>
+
+        {/* Badge de % + tempo */}
+        <div className={styles.rightCol}>
+          <div className={styles.pctBadge} style={badgeStyle}>
+            {pct}%
+          </div>
+          <span className={styles.elapsed}>
+            <LuClock size={10} />
+            {formatRelativeTimeFromNow(item.startedAt)}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ActiveEvaluationCard;

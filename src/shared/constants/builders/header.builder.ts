@@ -11,7 +11,7 @@ export const createIconToggleItem = (
 ): IconToggleMenuItem => ({
   type: "icon",
   key: "",
-  icon: "",
+  icon: undefined,
   ariaLabel: "",
   hidden: false,
   ...overrides

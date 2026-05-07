@@ -1,0 +1,32 @@
+.autoSizeInputWrapper {
+    position: relative;
+    display: inline-block;
+
+    input {
+        width: 100%;
+        display: block;
+        box-sizing: border-box;
+    }
+}
+
+.mirror {
+    position: absolute;
+    top: 0;
+    left: -9999px;
+    visibility: hidden;
+    white-space: pre;
+    pointer-events: none;
+    overflow: hidden;
+
+    font: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    font-family: inherit;
+    letter-spacing: inherit;
+    word-spacing: inherit;
+    text-transform: inherit;
+    border: none;
+    box-sizing: content-box;
+    padding: 0;
+    margin: 0;
+}

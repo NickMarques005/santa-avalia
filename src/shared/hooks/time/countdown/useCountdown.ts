@@ -1,41 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
-
-export type CountdownResult = {
-  totalMs: number;
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-  isFinished: boolean;
-};
-
-const ms = {
-  second: 1000,
-  minute: 60 * 1000,
-  hour: 60 * 60 * 1000,
-  day: 24 * 60 * 60 * 1000,
-};
-
-export function computeCountdown(targetTime: number | null | undefined): CountdownResult {
-  const now = Date.now();
-  const totalMs = targetTime ? Math.max(0, targetTime - now) : 0;
-  const days = Math.floor(totalMs / ms.day);
-  const hours = Math.floor((totalMs % ms.day) / ms.hour);
-  const minutes = Math.floor((totalMs % ms.hour) / ms.minute);
-  const seconds = Math.floor((totalMs % ms.minute) / ms.second);
-  return {
-    totalMs,
-    days,
-    hours,
-    minutes,
-    seconds,
-    isFinished: totalMs <= 0,
-  };
-}
+import { CountdownResult } from "@/shared/types/time/countdown.types";
+import { computeCountdown, DEFAULT_COUNTDOWN_TICK_INTERVAL } from "@/shared/utils/countdown/computeCountdown";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 export default function useCountdown(
   target?: Date | number | string | null,
-  tickInterval = 1000
+  tickInterval = DEFAULT_COUNTDOWN_TICK_INTERVAL
 ): CountdownResult {
   const targetMs: number | null = useMemo(() => {
     if (!target) return null;
@@ -47,24 +16,70 @@ export default function useCountdown(
     return (target as Date).getTime();
   }, [target]);
 
-  const [state, setState] = useState<CountdownResult>(() => computeCountdown(targetMs ?? null));
+  const [state, setState] = useState<CountdownResult>(() =>
+    computeCountdown(targetMs ?? null)
+  );
+
+  const timeoutRef = useRef<number | null>(null);
+  const intervalRef = useRef<number | null>(null);
+  const mountedRef = useRef(true);
 
   useEffect(() => {
-    // initialize
+    mountedRef.current = true;
+    // inicializa imediatamente
     setState(computeCountdown(targetMs ?? null));
-    if (!targetMs) return;
 
-    let mounted = true;
+    // se não há target, só inicializar e retornar
+    if (!targetMs) return () => {
+      mountedRef.current = false;
+    };
+
     const tick = () => {
-      if (!mounted) return;
+      if (!mountedRef.current) return;
       setState(computeCountdown(targetMs));
     };
 
-    // Tick aligned to interval
-    const id = window.setInterval(tick, Math.max(500, tickInterval));
+    const clearTimers = () => {
+      if (timeoutRef.current != null) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+      if (intervalRef.current != null) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+    };
+
+    const scheduleAlignedTicks = () => {
+      // alinha ao próximo segundo (evita drift)
+      const now = Date.now();
+      const msToNextSecond = 1000 - (now % 1000);
+      // usa timeout para alinhar, depois interval regular
+      timeoutRef.current = window.setTimeout(() => {
+        tick();
+        intervalRef.current = window.setInterval(tick, Math.max(500, tickInterval));
+        timeoutRef.current = null;
+      }, msToNextSecond);
+    };
+
+    // visibilidade: quando aba oculta, limpamos timers; quando volta, recalculamos
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        clearTimers();
+      } else {
+        // atualiza imediatamente e reagenda
+        tick();
+        scheduleAlignedTicks();
+      }
+    };
+
+    scheduleAlignedTicks();
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     return () => {
-      mounted = false;
-      clearInterval(id);
+      mountedRef.current = false;
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      clearTimers();
     };
   }, [targetMs, tickInterval]);
 

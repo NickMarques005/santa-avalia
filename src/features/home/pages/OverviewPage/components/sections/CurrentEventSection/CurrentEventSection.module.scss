@@ -1,0 +1,108 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.sliderViewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    isolation: isolate;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0 0.5rem;
+    position: relative;
+}
+
+.arrowBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1.5px solid rgba(185, 28, 28, 0.18);
+    color: #b91c1c;
+    cursor: pointer;
+    transition: background 0.18s, border-color 0.18s, transform 0.15s;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+
+    &:hover:not(:disabled) {
+        background: #fef2f2;
+        border-color: #b91c1c;
+        transform: scale(1.08);
+    }
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: default;
+    }
+}
+
+.dots {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fecaca;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s, transform 0.2s, width 0.25s;
+
+    &:hover {
+        background: #f87171;
+        transform: scale(1.2);
+    }
+}
+
+.dotActive {
+    background: #b91c1c;
+    width: 22px;
+    border-radius: 999px;
+    transform: none;
+
+    &:hover {
+        background: #991b1b;
+    }
+}
+
+/* ── Progress bar (autoplay timer visual) ─── */
+.progressBar {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background: #fecaca;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    background: #b91c1c;
+    border-radius: 999px;
+    animation: fillProgress 16s linear forwards;
+}
+
+@keyframes fillProgress {
+    from { width: 0%; }
+    to   { width: 100%; }
+}

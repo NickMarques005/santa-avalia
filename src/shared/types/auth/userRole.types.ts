@@ -8,3 +8,11 @@ export const ROLE_LABELS: Record<AppRoles, string> = {
   avaliador: "Avaliador",
   gerente: "Gerente",
 };
+
+export const ROLE_LABELS_SHORT: Record<AppRoles, string> = {
+    administrador: "Admin",
+    gerente:       "Gerente",
+    avaliador:     "Avaliador",
+};
+
+export type UserRoleVariant = "default" | "admin";

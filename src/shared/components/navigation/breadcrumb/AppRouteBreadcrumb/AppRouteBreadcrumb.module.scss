@@ -1,0 +1,177 @@
+.routeBreadcrumb {
+  display: flex;
+  align-items: center;
+  user-select: none;
+  line-height: 1;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.link {
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 2px 4px;
+  transition: color 140ms ease, background 140ms ease;
+  max-width: 22ch;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.current {
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 2px 4px;
+  max-width: 22ch;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sepWrap {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sep {
+  font-size: 0.85em;
+}
+
+.size_sm {
+  font-size: $font-size-sm;
+}
+
+.size_md {
+  font-size: $font-size-md;
+}
+
+.size_lg {
+  font-size: $font-size-lg;
+}
+
+@include is-mobile-large-down {
+  .list {
+    gap: 0.25rem;
+  }
+
+  .item {
+    gap: 0.25rem;
+  }
+
+  .link {
+    font-size: 0.85em;
+    padding: 1px 2px;
+  }
+
+  .current {
+    font-size: 0.85em;
+    padding: 1px 2px;
+  }
+
+  .size_sm {
+    font-size: 0.85em;
+  }
+
+  .size_md {
+    font-size: 0.95em;
+  }
+
+  .size_lg {
+    font-size: 1em;
+  }
+}
+
+.variant_neutral {
+  .link {
+    color: rgba(15, 23, 42, 0.6);
+
+    &:hover {
+      color: rgba(15, 23, 42, 1);
+      background: rgba(2, 6, 23, 0.04);
+    }
+  }
+
+  .current {
+    color: rgba(2, 6, 23, 0.9);
+  }
+
+  .sepWrap {
+    color: rgba(15, 23, 42, 0.28);
+  }
+}
+
+.variant_light {
+  .link {
+    color: rgba(255, 255, 255, 0.6);
+
+    &:hover {
+      color: rgba(255, 255, 255, 1);
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  .current {
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  .sepWrap {
+    color: rgba(255, 255, 255, 0.28);
+  }
+}
+
+.variant_red {
+  .link {
+    color: rgba(74, 25, 25, 0.6);
+
+    &:hover {
+      color: #dc4753;
+      background: rgba(190, 18, 60, 0.06);
+    }
+  }
+
+  .current {
+    color: #e0193a;
+    font-weight: 700;
+  }
+
+  .sepWrap {
+    color: rgba(159, 18, 57, 0.3);
+  }
+}
+
+.variant_admin {
+  .link {
+    color: #1a73e8;
+
+    &:hover {
+      color: #1557b0;
+      background: #e8f0fe;
+    }
+  }
+
+  .current {
+    color: #1f2937;
+  }
+
+  .sepWrap {
+    color: #c5d3e8;
+  }
+}

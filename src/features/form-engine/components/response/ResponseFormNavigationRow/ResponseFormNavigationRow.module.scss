@@ -1,0 +1,121 @@
+.navigationRow {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 20px 24px;
+  background-color: #fff;
+  border-top: 1px solid #dadce0;
+  border-radius: 8px;
+  gap: 24px;
+  min-height: 60px;
+}
+
+.leftSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  grid-column: 1;
+  grid-row: 1;
+  z-index: 2;
+}
+
+.centerSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  grid-column: 2;
+  grid-row: 1;
+  z-index: 1;
+  pointer-events: none;
+  justify-self: center;
+  width: 100%;
+  max-width: min(600px, 100%);
+  padding-inline: 1rem;
+
+  > * {
+    pointer-events: auto;
+    width: 100%;
+  }
+}
+
+.rightSection {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  grid-column: 3;
+  grid-row: 1;
+  z-index: 2;
+}
+
+@include is-tablet-small-down {
+  .navigationRow {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+
+  .leftSection {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .centerSection {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    max-width: 100%;
+    padding-inline: 0;
+    pointer-events: auto;
+    z-index: auto;
+    justify-self: stretch;
+  }
+
+  .rightSection {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@include is-mobile-large-down {
+  .navigationRow {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 0;
+    padding: 12px;
+    min-height: auto;
+  }
+
+  .leftSection {
+    grid-column: 1;
+    grid-row: 3;
+    justify-content: center;
+    align-items: center;
+
+    button {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  .centerSection {
+    grid-column: 1;
+    grid-row: 1;
+    padding-inline: 0;
+    padding-inline: 0.5rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .rightSection {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: center;
+    flex-direction: column-reverse;
+
+    button {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+}

@@ -1,0 +1,82 @@
+.textCard {
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #dadce0;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.borderAccent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  transition: opacity 0.2s ease;
+  z-index: $z-index-above-component;
+}
+
+.content {
+  position: relative;
+  padding: 24px;
+  padding-left: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #202124;
+  margin: 0;
+  line-height: 1.4;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  font-size: 14px;
+  color: #5f6368;
+  margin: 0;
+  line-height: 1.5;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.emptyText {
+  font-size: 14px;
+  color: #9aa0a6;
+  font-style: italic;
+  margin: 0;
+}
+
+@include is-tablet-small-down {
+  .content {
+    padding: 20px;
+    padding-left: 26px;
+  }
+
+  .title {
+    font-size: 15px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+}
+
+@include is-mobile-large-down {
+  .content {
+    padding: 16px;
+    padding-left: 22px;
+  }
+
+  .title {
+    font-size: 14px;
+  }
+}

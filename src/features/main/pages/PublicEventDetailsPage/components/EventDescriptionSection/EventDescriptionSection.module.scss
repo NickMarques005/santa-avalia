@@ -1,0 +1,125 @@
+.descriptionContainer {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 0;
+  min-height: 220px;
+  padding: 0;
+}
+
+.imageWrap {
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 70%, rgba(255, 255, 255, 0.16) 100%),
+    linear-gradient(180deg, transparent 72%, rgba(255, 255, 255, 0.08) 100%);
+  pointer-events: none;
+}
+
+.imageFallback {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: linear-gradient(145deg, #601e33 0%, #460b1a 100%);
+}
+
+.fallbackSpot1 {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 120% 125% at 68% 50%, rgba(200, 35, 65, 0.5) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.fallbackSpot2 {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 45% at 10% 100%, rgba(110, 12, 35, 0.35) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.textWrap {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.descriptionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.paragraph {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #374151;
+  line-height: 1.72;
+  font-weight: 400;
+}
+
+.paragraph:first-child {
+  color: #1f2937;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #9ca3af;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+@include is-tablet-down {
+  .body {
+    grid-template-columns: 1fr;
+  }
+
+  .imageWrap {
+    height: 75%;
+    max-height: 380px;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom-right-radius: 20px;
+  }
+
+  .imageFallback {
+    min-height: 200px;
+  }
+}
+
+@include is-mobile-large-down {
+
+  .descriptionContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .textWrap {
+    padding: 1.25rem 1rem;
+  }
+
+  .imageWrap {
+    height: 170px;
+    border-bottom-left-radius: 20px;
+  }
+}

@@ -1,14 +1,52 @@
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
 import { AppTaskType } from "@/shared/types/features/task/task.types";
+import {
+  FaBox,
+  FaCalendar,
+  FaChartSimple,
+  FaClipboardList,
+  FaFile,
+  FaList,
+} from "react-icons/fa6";
+import { IoIosConstruct } from "react-icons/io";
 
 export type MyTaskFilterType = AppTaskType | "all";
 
-export const myTaskFilterDropdownOptions: SelectDropdownOption<MyTaskFilterType>[] = [
-  { value: "all", label: "Todos", iconName: "FaList" },
-  { value: "event", label: "Evento", iconName: "FaCalendar" },
-  { value: "project", label: "Projeto", iconName: "FaBox" },
-  { value: "form", label: "Formulário", iconName: "FaFile" },
-  { value: "form-builder", label: "Form Builder", iconName: "IoIosConstruct" },
-  { value: "evaluation", label: "Avaliação", iconName: "FaClipboardList" },
-  { value: "report", label: "Relatório", iconName: "FaChartSimple" },
-];
+export const myTaskFilterDropdownOptions: SelectDropdownOption<MyTaskFilterType>[] =
+  [
+    {
+      value: "all",
+      label: "Todos",
+      icon: FaList,
+    },
+    {
+      value: "event",
+      label: "Evento",
+      icon: FaCalendar,
+    },
+    {
+      value: "project",
+      label: "Projeto",
+      icon: FaBox,
+    },
+    {
+      value: "form",
+      label: "Formulário",
+      icon: FaFile,
+    },
+    {
+      value: "form-builder",
+      label: "Form Builder",
+      icon: IoIosConstruct,
+    },
+    {
+      value: "evaluation",
+      label: "Avaliação",
+      icon: FaClipboardList,
+    },
+    {
+      value: "report",
+      label: "Relatório",
+      icon: FaChartSimple,
+    },
+  ];

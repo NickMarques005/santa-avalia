@@ -78,7 +78,9 @@ export type EventActivityScope =
   | "event-settings"
   | "chat"
   | "resource"
-  | "report";
+  | "report"
+  | "default"
+  | "task";
 
 export interface EventActivityResources {
   projectId?: string;

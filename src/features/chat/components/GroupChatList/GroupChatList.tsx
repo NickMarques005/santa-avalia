@@ -1,6 +1,6 @@
 import { GroupChatListProps } from "./types";
 import styles from "./GroupChatList.module.scss";
-import CounterBadge from "@/shared/components/badge/CounterBadge";
+import CounterBadge from "@/shared/components/primitives/badge/CounterBadge";
 import images from "@/shared/utils/ui/images/images";
 
 const GroupChatList = ({ event, groups, onSelectGroup }: GroupChatListProps) => {

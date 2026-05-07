@@ -1,2 +1,2 @@
-export { default } from "./component";
+export { default } from "./SettingsMainContainer";
 export type { SettingsMainContainerProps } from "./types";

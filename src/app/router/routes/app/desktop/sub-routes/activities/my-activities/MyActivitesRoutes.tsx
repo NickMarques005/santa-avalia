@@ -1,8 +1,10 @@
+import { lazy } from "react";
 import { RouteObject } from "react-router-dom";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import ProtectedUserRoleRouteWrapper from "@/app/router/routes/protected/ProtectedUserRoleRouteWrapper";
-import MyActivitiesPage from "@/features/desktop/sub-features/activities/my-activities/pages/MyActivitiesPage";
-import MyActivitiesStructure from "@/features/desktop/sub-features/activities/my-activities/components/MyActivitiesStructure";
+
+const MyActivitiesStructure = lazy(() => import("@/features/desktop/subfeatures/activities/my-activities/components/MyActivitiesStructure"));
+const MyActivitiesPage      = lazy(() => import("@/features/desktop/subfeatures/activities/my-activities/pages/MyActivitiesPage"));
 
 const MyActivitiesRoutes: RouteObject[] = [
   {
@@ -13,10 +15,7 @@ const MyActivitiesRoutes: RouteObject[] = [
       </ProtectedUserRoleRouteWrapper>
     ),
     children: [
-      {
-        index: true,
-        element: <MyActivitiesPage />,
-      },
+      { index: true, element: <MyActivitiesPage /> },
     ],
   },
 ];

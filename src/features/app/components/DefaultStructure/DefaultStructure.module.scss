@@ -1,26 +1,3 @@
-.layoutContainer {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  width: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-gutter: stable;
-  background: linear-gradient(180deg, #F2F4F7 0%, #f8fbfe 100%);
-}
-
-.defaultContent {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  &.withBottomNav {
-    padding-bottom: calc(75px + env(safe-area-inset-bottom));
-  }
-
-  &.withHeader {
-    padding-top: calc(60px + env(safe-area-inset-top));
-  }
+.root {
+  background: linear-gradient(180deg, #f2f4f7 0%, #f8fbfe 100%);
 }

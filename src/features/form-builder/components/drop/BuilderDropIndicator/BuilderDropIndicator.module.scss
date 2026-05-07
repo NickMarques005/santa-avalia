@@ -1,0 +1,53 @@
+.dropIndicator {
+  position: relative;
+  height: 4px;
+  margin: 12px 0;
+  z-index: $z-index-base;
+}
+
+.line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 2px;
+  transform: translateY(-50%);
+  animation: pulse 0.8s ease-in-out infinite;
+}
+
+.areaHighlight {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 40px;
+  transform: translateY(-50%);
+  border-radius: 8px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.dropIndicator.section {
+  height: 6px;
+  margin: 16px 0;
+
+  .line {
+    height: 4px;
+  }
+
+  .areaHighlight {
+    height: 60px;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: translateY(-50%) scaleY(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(-50%) scaleY(1.2);
+  }
+}

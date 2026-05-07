@@ -1,0 +1,218 @@
+
+.sectionCard {
+  min-width: 250px;
+  max-width: $max-custom-card-builder-width;
+  background: transparent;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &.itemCut {
+    pointer-events: all;
+  }
+}
+
+.sectionCard.dragging {
+  opacity: 0.7;
+}
+
+.sectionBadge {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.headerTitleCard {
+  display: flex;
+  flex-direction: row;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+  position: relative;
+  border: 1px solid #dadce0;
+
+  &:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.editSelectionOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 5;
+}
+
+.headerTitleCard.editSelected .editSelectionOverlay {
+  opacity: 1;
+}
+
+.dragHandle {
+  width: 5%;
+  min-width: 60px;
+  padding: 4px;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px 0 0 4px;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  background: #fafafa;
+  color: #9aa0a6;
+
+  &:hover {
+    background: #f1f3f4;
+    color: #5f6368;
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  padding: 20px 24px;
+  gap: 16px;
+}
+
+.headerTitleContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.titleWrapper {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: #f1f3f4;
+  }
+}
+
+%title-base {
+  width: 100%;
+  min-width: 0;
+  display: block;
+  font-size: 18px !important;
+  font-weight: 500;
+  font-family: var(--font-heading, "Inter");
+  line-height: 1.4;
+  color: #202124;
+  padding: 8px 0 !important;
+  border: none;
+  border-bottom: none !important;
+  background: transparent;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.titleText {
+  @extend %title-base;
+  cursor: text;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #5f6368;
+  }
+}
+
+.titleInput {
+  @extend %title-base;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  transition: none !important;
+
+  &:focus {
+    outline: none;
+  }
+
+  &::placeholder {
+    color: #9aa0a6;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+@include is-tablet-small-down {
+  .headerContent {
+    padding: 16px 20px;
+  }
+
+  .titleText,
+  .titleInput {
+    font-size: 16px !important;
+  }
+}
+
+@include is-mobile-large-down {
+  .headerTitleCard {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dragHandle {
+    width: 100%;
+    min-width: auto;
+    padding: 10px;
+    border-radius: 8px 8px 0 0;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .headerContent {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .headerTitleContainer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .titleWrapper {
+    min-width: 0;
+  }
+
+  .titleText,
+  .titleInput {
+    padding: 6px 0 !important;
+  }
+
+  .actions {
+    align-self: flex-end;
+    display: flex;
+    gap: 8px;
+  }
+}

@@ -1,0 +1,77 @@
+
+.trashCanWrapper {
+    position: absolute;
+    bottom: 8px;
+    right: 24px;
+    z-index: $z-index-drag-item;
+    pointer-events: auto;
+}
+
+.trashCan {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+
+    background: #fdfdfd;
+    border: 2px solid #b3b3b3;
+    border-radius: $radius-circle;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+
+    transition: all 0.2s ease-out;
+    cursor: pointer;
+    overflow: visible;
+
+    &.isOver {
+        background: rgb(255, 224, 224);
+        border-color: rgb(239, 68, 68);
+        box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px, 0 0 0 4px rgba(239, 68, 68, 0.1);
+
+        .iconContainer {
+            color: rgb(239, 68, 68);
+        }
+    }
+}
+
+.iconContainer {
+    position: relative; // Para garantir que fique acima do pulse
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+
+    color: #bbb;
+    transition: color 0.2s ease-out;
+}
+
+.icon {
+    width: 28px;
+    height: 28px;
+}
+
+// Responsividade
+@include is-tablet-small-down {
+    .trashCanWrapper {
+        bottom: 12px;
+        right: 12px;
+    }
+
+    .trashCan {
+        width: 56px;
+        height: 56px;
+    }
+
+    .iconContainer {
+        width: 40px;
+        height: 40px;
+    }
+
+    .icon {
+        width: 24px;
+        height: 24px;
+    }
+}

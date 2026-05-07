@@ -6,10 +6,13 @@ import type {
 } from "@/shared/types/ui/size.types";
 
 export const HEADER_COMPONENT_SIZES: Record<DefaultComponentSizeDefinitions, number> = {
+  xxs: 24,
   xs: 36,
   sm: 40,
   md: 44,
   lg: 56,
+  xl: 64,
+  xxl: 72,
 };
 
 /** Retorna font-size da raiz (document.documentElement) em px. SSR-safe (fallback 16). */

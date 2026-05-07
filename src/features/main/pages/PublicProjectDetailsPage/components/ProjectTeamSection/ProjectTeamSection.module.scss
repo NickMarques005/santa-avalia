@@ -1,0 +1,23 @@
+.countBadge {
+  display: inline-flex;
+  align-items: center;
+  background: #ffebee;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #fca5a5;
+  border-radius: 999px;
+  color: #dc2626;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.memberList {
+  display: flex;
+  flex-direction: column;
+}
+
+@include is-tablet-small-down {
+  .body {
+    padding: 1rem;
+  }
+}

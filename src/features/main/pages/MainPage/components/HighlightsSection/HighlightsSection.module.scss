@@ -1,3 +1,4 @@
+
 .section {
   width: 100%;
   padding: 6rem 2rem;
@@ -8,13 +9,12 @@
   position: relative;
 
   box-shadow:
-    0 0px 20px rgba(255, 218, 218, 0.4),
-    0 -10px 80px rgba(255, 60, 90, 0.3),
+    0 0px 40px rgba(255, 218, 218, 0.4),
+    0 -10px 200px rgba(255, 60, 90, 0.3),
     0 -460px 500px rgba(128, 0, 32, 0.04);
 
-  background: radial-gradient(circle at 50% 50%,
-      rgba(207, 65, 86, 0.235),
-      transparent 80%),
+  background:
+    radial-gradient(circle at 50% 50%, rgba(207, 65, 86, 0.235), transparent 80%),
     linear-gradient(145deg, #450019, #110d16fb);
 
   &::before {
@@ -24,213 +24,58 @@
     margin: auto;
     width: 140%;
     height: 140%;
-    background: radial-gradient(circle,
-        rgba(236, 124, 141, 0.574),
-        rgba(255, 50, 80, 0.15),
-        transparent 80%);
+    background: radial-gradient(
+      circle,
+      rgba(236, 124, 141, 0.574),
+      rgba(255, 50, 80, 0.15),
+      transparent 80%
+    );
     filter: blur(100px);
     z-index: 0;
     pointer-events: none;
     left: -20%;
   }
+
+  @include is-mobile-large-down {
+    margin-block: 4rem 2.5rem;
+  }
 }
 
-.glassCard {
+.inner {
   position: relative;
   z-index: 1;
   width: 100%;
   max-width: 1200px;
-  backdrop-filter: blur(14px);
-  border-radius: 24px;
-  padding-block: 14rem 2.5rem;
-
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
-.illustrationSlot {
-  position: absolute;
-  top: -40px;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
+.visualStack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.illustrationLayer {
   width: 100%;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  z-index: 0;
   pointer-events: none;
-}
-
-.contentWrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3rem;
-  width: 100%;
-  height: 100%;
   position: relative;
-  z-index: 2
-}
-
-.titleContainer {
-  text-align: center;
-  color: #fff;
-
-  h2 {
-    font-size: 2rem;
-    margin-bottom: 0.8rem;
-  }
-
-  p {
-    font-size: 1.1rem;
-    color: #eaeaea;
-    max-width: 700px;
-    margin-inline: auto;
-  }
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 0.5rem;
-  width: 100%;
-}
-
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: rgba(213, 82, 113, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 2rem;
-  text-align: center;
-  backdrop-filter: blur(8px);
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  transition: box-shadow 0.3s ease, background-color 0.3s ease;
-
-  &:hover {
-    box-shadow: 0 12px 30px rgba(255, 50, 80, 0.3);
-    background-color: rgba(255, 100, 130, 0.25);
-  }
-}
-
-.contentContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  z-index: 2;
-}
-
-.titleTextContainer {
-  text-align: center;
-
-  h3 {
-    color: #fff;
-    font-size: 1.2rem;
-    margin: 1rem 0 0.5rem;
-  }
-
-  p {
-    color: #eaeaea;
-    font-size: 0.95rem;
-    line-height: 1.4;
-  }
-}
-
-.iconWrapper {
-  width: 56px;
-  height: 56px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.6rem;
-  color: #fff;
-  margin-bottom: 0.5rem;
-  backdrop-filter: blur(4px);
-  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.2);
-}
-
-.imageWrapper {
-  position: relative;
-  width: 100%;
-  margin-top: 1.5rem;
-  z-index: 2;
-}
-
-.image {
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-  border-radius: 12px;
-  transition: opacity 0.4s ease;
-
-  .card:hover & {
-    opacity: 0.3;
-  }
-}
-
-.underline {
-  position: relative;
-  width: 60%;
-  height: 2px;
-  margin-top: 0.75rem;
-  border-radius: 2px;
-  background: linear-gradient(90deg,
-      rgba(255, 255, 255, 0.8) 0%,
-      rgba(255, 255, 255, 1) 50%,
-      rgba(255, 255, 255, 0.8) 100%);
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6), 0 0 12px rgba(255, 255, 255, 0.4);
-  transform-origin: center;
-  transform: scaleX(0.1);
-  opacity: 0;
-  z-index: 3;
-}
-
-.videoBackgroundContainer {
-  position: absolute;
-  inset: 0;
   z-index: 0;
-  overflow: hidden;
-  border-radius: 16px;
-  background: radial-gradient(circle,
-      rgba(206, 59, 81, 0.4),
-      rgba(255, 50, 132, 0.15),
-      transparent 80%);
 }
 
-.video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
+.cardsLayer {
+  position: relative;
   z-index: 1;
-  transition: opacity 0.5s ease;
-  pointer-events: none;
-}
+  margin-top: -22%;
 
-.videoOverlayGradient {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: radial-gradient(circle at center,
-      rgba(165, 27, 27, 0.55),
-      rgba(92, 13, 38, 0.65) 100%);
-  pointer-events: none;
-}
+  @include is-tablet-down {
+    margin-top: -20%;
+  }
 
-.cardGlow {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: radial-gradient(circle at center,
-      rgba(255, 255, 255, 0.405),
-      rgba(255, 50, 132, 0.62),
-      transparent 70%);
-  pointer-events: none;
+  @include is-mobile-large-down {
+    margin-top: -8%;
+  }
 }

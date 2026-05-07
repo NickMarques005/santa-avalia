@@ -1,0 +1,65 @@
+.modal {
+  background: white;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  max-height: 90vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+
+  &.sm {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  &.md {
+    width: 100%;
+    max-width: 500px;
+  }
+
+  &.lg {
+    width: 100%;
+    max-width: 700px;
+  }
+
+  &.xl {
+    width: 100%;
+    max-width: 900px;
+  }
+
+  &.radius-none {
+    border-radius: 0;
+  }
+
+  &.radius-sm {
+    border-radius: 4px;
+  }
+
+  &.radius-md {
+    border-radius: 12px;
+  }
+
+  &.radius-lg {
+    border-radius: 16px;
+  }
+
+  &.radius-xl {
+    border-radius: 20px;
+  }
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #d0d0d0;
+    border-radius: 4px;
+
+    &:hover {
+      background: #b0b0b0;
+    }
+  }
+}

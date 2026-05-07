@@ -1,0 +1,25 @@
+@use '../../skeleton.tokens' as sk;
+
+.section {
+  border-radius: 12px;
+  border: 1px solid #f0f0f0;
+  background: #fff;
+  overflow: hidden;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #f5f5f5;
+  gap: 0.75rem;
+}
+
+.body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}

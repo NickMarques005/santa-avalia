@@ -11,6 +11,7 @@ export const CurrentEventEditSubPaths = {
   MEMBERS: "membros",
   CHAT: "chat",
   ACTIVITIES: "atividades",
+  TASKS: "tarefas",
   SETTINGS: "configuracoes",
 } as const;
 

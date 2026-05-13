@@ -11,7 +11,7 @@ const AdminRoutes: RouteObject[] = [
     {
         path: AdminPaths.ROOT,
         element: (
-            <ProtectedUserRoleRouteWrapper variant={"admin"} requiredRoles={["administrador"]}>
+            <ProtectedUserRoleRouteWrapper requiredRoles={["administrador"]}>
                 <AdminPageStructure />
             </ProtectedUserRoleRouteWrapper>
         ),

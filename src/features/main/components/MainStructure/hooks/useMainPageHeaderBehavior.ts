@@ -5,19 +5,27 @@ export type HeaderToggleKeys =
   | "chat"
   | "notifications"
   | "account"
-  | "auth";
+  | "auth"
+  | "awaitingApproval";
 
 export const useMainPageHeaderBehavior = () => {
-  const { isOpen, toggle, open, close, closeAll, getTriggerRef, getRefCallback } =
-    useMultiToggle();
+  const {
+    isOpen,
+    toggle,
+    open,
+    close,
+    closeAll,
+    getTriggerRef,
+    getRefCallback,
+  } = useMultiToggle();
 
   const make = (key: HeaderToggleKeys) => ({
     toggle: () => toggle(key),
     open: () => open(key),
     close: () => close(key),
     isOpen: isOpen(key),
-    triggerRef: getTriggerRef(key),         // para leitura do ref
-    ref: getRefCallback(key)
+    triggerRef: getTriggerRef(key),
+    ref: getRefCallback(key),
   });
 
   return {
@@ -26,6 +34,7 @@ export const useMainPageHeaderBehavior = () => {
     notifications: make("notifications"),
     account: make("account"),
     auth: make("auth"),
+    awaitingApproval: make("awaitingApproval"),
     closeAll,
   };
 };

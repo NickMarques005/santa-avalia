@@ -34,7 +34,7 @@ export const useAppUserBehavior = () => {
       },
       {
         label: "Pendentes",
-        value: "pending",
+        value: "awaiting_approval",
         icon: FaClock,
       },
     ],
@@ -63,11 +63,11 @@ export const useAppUserBehavior = () => {
   const stats = useMemo(() => {
     const total = appUsers.length;
     const active = appUsers.filter((u) => u.status === "active").length;
-    const pending = appUsers.filter((u) => u.status === "pending").length;
+    const awaitingApproval = appUsers.filter((u) => u.status === "awaiting_approval").length;
     return {
       total,
       active,
-      pending,
+      awaitingApproval,
     };
   }, [appUsers]);
   const handleUserClick = useCallback((user: AppUser) => {

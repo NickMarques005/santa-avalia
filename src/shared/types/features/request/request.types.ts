@@ -1,0 +1,1 @@
+export type ApprovalRequestStatus = "idle" | "pending" | "sent";

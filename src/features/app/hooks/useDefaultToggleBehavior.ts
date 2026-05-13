@@ -2,10 +2,16 @@
 import useMultiToggle from "@/shared/hooks/toggle/useMultiToggle";
 
 export const useDefaultToggleBehavior = () => {
-  const { isOpen, toggle, open, close, closeAll, getTriggerRef, getRefCallback } =
-    useMultiToggle();
+  const {
+    isOpen,
+    toggle,
+    open,
+    close,
+    closeAll,
+    getTriggerRef,
+    getRefCallback,
+  } = useMultiToggle();
 
-  // Sem memo: cria um novo objeto 'toggles' a cada render
   const toggles = {
     chat: {
       toggle: () => toggle("chat"),
@@ -30,6 +36,14 @@ export const useDefaultToggleBehavior = () => {
       isOpen: isOpen("account"),
       triggerRef: getTriggerRef("account"),
       ref: getRefCallback("account"),
+    },
+    awaitingApproval: {
+      toggle: () => toggle("awaitingApproval"),
+      open: () => open("awaitingApproval"),
+      close: () => close("awaitingApproval"),
+      isOpen: isOpen("awaitingApproval"),
+      triggerRef: getTriggerRef("awaitingApproval"),
+      ref: getRefCallback("awaitingApproval"),
     },
     auth: {
       toggle: () => toggle("auth"),

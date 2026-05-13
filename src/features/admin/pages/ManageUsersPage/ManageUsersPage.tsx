@@ -89,7 +89,7 @@ const ManageUsersPage: React.FC = () => {
             subtitle="Gerencie e monitore todos os usuários da plataforma"
             totalUsers={stats.total}
             activeUsers={stats.active}
-            pendingUsers={stats.pending}
+            awaitingApprovalUsers={stats.awaitingApproval}
           />
 
           <div className={styles.contentBox}>

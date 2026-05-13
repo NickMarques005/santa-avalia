@@ -8,4 +8,5 @@ export interface UserContextType {
   verifySessionUser: () => Promise<Response<UserData> | undefined>;
   clearUser: () => void;
   updateUserFields: (fields: Partial<UserData>) => void;
+  userInitialized: boolean;
 }

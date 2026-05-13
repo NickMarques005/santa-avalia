@@ -1,5 +1,8 @@
 import { UserRole } from "../../auth/userRole.types";
-import { FormInvitation } from "../form/form.types";
+import {
+  EventInvitationStatus,
+  EventInvitationType,
+} from "../invitation/eventInvitation.types";
 
 /**
  * Autor da notificação
@@ -28,10 +31,10 @@ export type FormNotificationAction =
   | "message" // nova mensagem no chat do formulário
   | "edit" // alteração feita no formulário
   | "member_invite" // convite de novo membro
-  | "duplicate"     // duplicação do formulário
+  | "duplicate" // duplicação do formulário
   | "transform_template" // transformar em template de formulário
-  | "submit"           // envia formulário
-  | "update"          // atualiza formulário
+  | "submit" // envia formulário
+  | "update"; // atualiza formulário
 
 /**
  * Dados comuns a todas as notificações
@@ -60,7 +63,6 @@ export interface FormNotificationData extends BaseNotificationContent {
   // Dados opcionais por tipo de ação
   actor?: ActorData; // para "message" ou "edit"
   messagePreview?: string; // para "message"
-  invite?: FormInvitation; // para "member_invite"
   changedFields?: string[]; // para "edit"
 }
 
@@ -72,6 +74,31 @@ export interface EventNotificationData extends BaseNotificationContent {
   eventName: string;
   eventDate: string;
   eventLocation?: string;
+}
+
+/**
+ * Conteúdo para notificação de convite de evento
+ */
+export interface EventInvitationNotificationData extends BaseNotificationContent {
+  invitationId: string;
+  invitationType: EventInvitationType;
+  eventId: string;
+  eventName: string;
+  eventDate?: string;
+  eventImage?: string;
+
+  // Quem está fazendo a ação
+  actor: {
+    id: string;
+    name: string;
+    avatar?: string;
+  };
+
+  status: EventInvitationStatus;
+
+  // Rotas de ação rápida (para toast/popup)
+  acceptAction?: string; // URL para aceitar
+  rejectAction?: string; // URL para rejeitar
 }
 
 /**
@@ -100,13 +127,14 @@ export type NotificationContentMap = {
   event: EventNotificationData;
   solicitation: SolicitationNotificationData;
   update: UpdateNotificationData;
+  event_invitation: EventInvitationNotificationData;
 };
 
 /**
  * Propriedades específicas da notificação
  */
 export interface NotificationProperties<
-  T extends NotificationType = NotificationType
+  T extends NotificationType = NotificationType,
 > {
   type: T;
   content: NotificationContentMap[T];
@@ -116,7 +144,7 @@ export interface NotificationProperties<
  * Estrutura principal da notificação
  */
 export interface NotificationStructure<
-  T extends NotificationType = NotificationType
+  T extends NotificationType = NotificationType,
 > {
   id: string;
   title: string;

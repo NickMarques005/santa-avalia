@@ -1,11 +1,16 @@
+import React from "react";
+import { AppUser } from "@/shared/types/user/user.types";
+
 export interface MainOverlaysContainerProps {
-  // Notifications
+  user: AppUser;
+  isUserActive: boolean;
   notificationsOpen: boolean;
   onNotificationsClose: () => void;
   notificationsTriggerRef: React.RefObject<HTMLElement>;
-
-  // Account Menu
   accountMenuOpen: boolean;
   onAccountMenuClose: () => void;
   accountMenuTriggerRef: React.RefObject<HTMLElement>;
+  awaitingApprovalOpen: boolean;
+  onAwaitingApprovalClose: () => void;
+  awaitingApprovalTriggerRef: React.RefObject<HTMLElement>;
 }

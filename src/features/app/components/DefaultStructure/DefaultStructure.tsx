@@ -12,13 +12,18 @@ import { MainHeaderOptionKey } from "@/shared/constants/options/menu/app/MainHea
 import MainBottomNavigation from "@/shared/components/navigation/nav-bar/MainBottomNavigation";
 import AccountMenuPopover from "@/shared/components/overlay/popover/AccountMenuPopover";
 import UserNotificationsPopover from "@/features/notifications/components/UserNotificationsPopover";
+import AwaitingApprovalPopover from "@/shared/components/overlay/popover/AwaitingApprovalPopover";
 import useDefaultToggleBehavior from "../../hooks/useDefaultToggleBehavior";
 import useScrollbarWidth from "@/shared/hooks/ui/scroll/useScrollbarWidth";
 import AuthNavigationDrawer from "@/shared/components/overlay/drawer/AuthNavigationDrawer";
 import Page from "@/shared/components/layout/Page";
 import { TogglesMap } from "@/shared/types/components/toggle.types";
-import { AccountInfo, HeaderBadgesMeta } from "@/shared/types/components/header.types";
+import {
+  AccountInfo,
+  HeaderBadgesMeta,
+} from "@/shared/types/components/header.types";
 import { MAIN_LAYOUT_SCROLL_ID } from "@/shared/constants/layout/scroll.constants";
+import { AppUserStatus } from "@/shared/types/user/user.types";
 
 const routeMap = {
   events: MainPaths.EVENTS,
@@ -26,6 +31,14 @@ const routeMap = {
   projects: MainPaths.PROJECTS,
   about: MainPaths.ABOUT,
 } as Record<MainHeaderOptionKey, string>;
+
+// Status que bloqueiam acesso ao app mas permitem login
+const RESTRICTED_STATUSES: AppUserStatus[] = ["awaiting_approval"];
+
+const isRestrictedStatus = (
+  status: AppUserStatus,
+): status is "awaiting_approval" | "inactive" =>
+  RESTRICTED_STATUSES.includes(status);
 
 const DefaultStructure: React.FC = () => {
   const { user } = useUser();
@@ -41,11 +54,18 @@ const DefaultStructure: React.FC = () => {
   const sidebarToggle = useGenericToggle(false);
   const { toggles } = useDefaultToggleBehavior();
 
+  // Usuário com status restrito vê apenas o popover de awaiting/inactive,
+  // sem acesso a notificações e chat.
+  const userIsRestricted = !!user && isRestrictedStatus(user.status);
+  const userIsActive = !!user && user.status === "active";
+
   const togglesState: TogglesMap = {
     menu: sidebarToggle,
-    account: toggles.account,
-    notifications: toggles.notifications,
-    chat: toggles.chat,
+    account: userIsActive ? toggles.account : undefined,
+    notifications: userIsActive ? toggles.notifications : undefined,
+    chat: userIsActive ? toggles.chat : undefined,
+    // Toggle do popover de acesso restrito
+    awaitingApproval: userIsRestricted ? toggles.awaitingApproval : undefined,
     auth: toggles.auth,
   };
 
@@ -55,17 +75,19 @@ const DefaultStructure: React.FC = () => {
       userName: user.name ?? null,
       accountImageUri: user.avatar ?? null,
       userRole: user.role,
+      userStatus: user.status,
     };
-  }, [user?.name, user?.avatar, user?.role]);
+  }, [user?.name, user?.avatar, user?.role, user?.status]);
 
   const headerBadges = useMemo<HeaderBadgesMeta>(
     () => ({ notifications: 12, chat: 0 }),
-    []
+    [],
   );
 
-  const accountToggle = toggles["account"];
-  const notificationsToggle = toggles["notifications"];
-  const authToggle = toggles["auth"];
+  const accountToggle = toggles.account;
+  const notificationsToggle = toggles.notifications;
+  const authToggle = toggles.auth;
+  const awaitingApprovalToggle = toggles.awaitingApproval;
 
   return (
     <>
@@ -89,8 +111,6 @@ const DefaultStructure: React.FC = () => {
         <Outlet />
       </Page>
 
-      {/* Elementos fora do fluxo de scroll — portals e overlays */}
-
       {isTabletSmallDown && (
         <MainBottomNavigation
           options={mainHeaderOptions}
@@ -110,7 +130,8 @@ const DefaultStructure: React.FC = () => {
         />
       )}
 
-      {user && accountToggle && (
+      {/* Popover padrão — só para usuários ativos */}
+      {userIsActive && user && accountToggle && (
         <AccountMenuPopover
           isOpen={accountToggle.isOpen}
           onClose={accountToggle.close}
@@ -124,7 +145,21 @@ const DefaultStructure: React.FC = () => {
         />
       )}
 
-      {user && notificationsToggle && (
+      {/* Popover de acesso restrito — awaiting_approval */}
+      {userIsRestricted && user && awaitingApprovalToggle && (
+        <AwaitingApprovalPopover
+          isOpen={awaitingApprovalToggle.isOpen}
+          onClose={awaitingApprovalToggle.close}
+          triggerRef={awaitingApprovalToggle.triggerRef}
+          name={user.name}
+          email={user.email}
+          avatarUri={user.avatar}
+          status={user.status as "awaiting_approval"}
+          placement="bottom-end"
+        />
+      )}
+
+      {userIsActive && user && notificationsToggle && (
         <UserNotificationsPopover
           isOpen={notificationsToggle.isOpen}
           onClose={notificationsToggle.close}

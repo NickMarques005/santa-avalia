@@ -11,7 +11,7 @@ export interface ManageUsersHeaderProps {
   icon?: IconType;
   totalUsers?: number;
   activeUsers?: number;
-  pendingUsers?: number;
+  awaitingApprovalUsers?: number;
 }
 const ManageUsersHeader: React.FC<ManageUsersHeaderProps> = ({
   title = "Gerenciar Usuários",
@@ -19,7 +19,7 @@ const ManageUsersHeader: React.FC<ManageUsersHeaderProps> = ({
   icon: Icon = FaUsersGear,
   totalUsers = 0,
   activeUsers = 0,
-  pendingUsers = 0,
+  awaitingApprovalUsers = 0,
 }) => {
   const { isMobileDown } = useResponsive();
   return (
@@ -99,7 +99,7 @@ const ManageUsersHeader: React.FC<ManageUsersHeaderProps> = ({
 
         {isMobileDown ? (
           <InfoMessageBalloon
-            message={`${pendingUsers} Usuários Pendentes`}
+            message={`${awaitingApprovalUsers} Usuários com Aprovação Pendente`}
             icon={FaClock}
             placement="bottom"
             variant="default"
@@ -107,7 +107,7 @@ const ManageUsersHeader: React.FC<ManageUsersHeaderProps> = ({
             toggleContent={
               <div className={styles.statCard}>
                 <div
-                  className={`${styles.statIconContainer} ${styles.pendingIcon}`}
+                  className={`${styles.statIconContainer} ${styles.awaitingApprovalIcon}`}
                 >
                   <FaClock size={18} color="#f59e0b" />
                 </div>
@@ -115,17 +115,17 @@ const ManageUsersHeader: React.FC<ManageUsersHeaderProps> = ({
             }
             className={styles.customToggleBalloon}
           >
-            <span className={styles.statBadge}>{pendingUsers}</span>
+            <span className={styles.statBadge}>{awaitingApprovalUsers}</span>
           </InfoMessageBalloon>
         ) : (
           <div className={styles.statCard}>
             <div
-              className={`${styles.statIconContainer} ${styles.pendingIcon}`}
+              className={`${styles.statIconContainer} ${styles.awaitingApprovalIcon}`}
             >
               <FaClock size={18} color="#f59e0b" />
             </div>
             <div className={styles.statInfo}>
-              <span className={styles.statValue}>{pendingUsers}</span>
+              <span className={styles.statValue}>{awaitingApprovalUsers}</span>
               <span className={styles.statLabel}>Pendentes</span>
             </div>
           </div>

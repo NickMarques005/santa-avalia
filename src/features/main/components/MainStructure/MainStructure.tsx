@@ -28,46 +28,46 @@ const MainStructure = () => {
     throttleMs: 60,
   });
 
-  const { isMobileOrTablet, isTabletLargeDown, isMobileLargeDown } =
-    useResponsive();
+  const { isMobileOrTablet, isTabletLargeDown, isMobileLargeDown } = useResponsive();
   const { user } = useUser();
-
   const headerBehavior = useMainPageHeaderBehavior();
 
-  // Memoizar togglesState
+  const isUserActive = user?.status === "active";
+  const isAwaitingApproval = !!user && user.status === "awaiting_approval";
+
   const togglesState = useMemo<TogglesMap>(
     () => ({
       menu: headerBehavior.mainMenu,
-      chat: headerBehavior.chat,
-      notifications: headerBehavior.notifications,
-      account: headerBehavior.account,
+      chat: isUserActive ? headerBehavior.chat : undefined,
+      notifications: isUserActive ? headerBehavior.notifications : undefined,
+      account: isUserActive ? headerBehavior.account : undefined,
+      awaitingApproval: isAwaitingApproval ? headerBehavior.awaitingApproval : undefined,
       auth: headerBehavior.auth,
     }),
     [
+      isUserActive,
+      isAwaitingApproval,
       headerBehavior.mainMenu,
       headerBehavior.chat,
       headerBehavior.notifications,
       headerBehavior.account,
+      headerBehavior.awaitingApproval,
       headerBehavior.auth,
     ]
   );
 
-  // Memoizar accountData
   const accountData = useMemo<AccountInfo | undefined>(() => {
     if (!user) return undefined;
     return {
-      userName: user?.name ?? null,
-      accountImageUri: user?.avatar ?? null,
-      userRole: user?.role,
+      userName: user.name ?? null,
+      accountImageUri: user.avatar ?? null,
+      userRole: user.role,
+      userStatus: user.status,
     };
-  }, [user?.name, user?.avatar, user?.role, user]);
+  }, [user?.name, user?.avatar, user?.role, user?.status]);
 
-  // Memoizar headerBadges
   const headerBadges = useMemo<HeaderBadgesMeta>(
-    () => ({
-      notifications: 12,
-      chat: 2,
-    }),
+    () => ({ notifications: 12, chat: 2 }),
     []
   );
 
@@ -83,9 +83,7 @@ const MainStructure = () => {
       id={MAIN_LAYOUT_SCROLL_ID}
       ref={layoutRef}
     >
-      <main className={clsx(
-        styles.mainContent
-      )}>
+      <main className={clsx(styles.mainContent)}>
         {isMobileOrTablet ? (
           <>
             <MobileMainPageHeader
@@ -97,17 +95,24 @@ const MainStructure = () => {
             <MobileOverlays
               mainMenuOpen={headerBehavior.mainMenu.isOpen}
               onMainMenuClose={headerBehavior.mainMenu.close}
-              showUserSidebar={isTabletLargeDown && !!user}
+              showUserSidebar={isTabletLargeDown && isUserActive}
               userAccountOpen={headerBehavior.account.isOpen}
               onUserAccountClose={headerBehavior.account.close}
               userName={user?.name}
-              username={user?.username || user?.email.split("@")[0]}
+              username={user?.username || user?.email?.split("@")[0]}
               accountImageUri={user?.avatar}
               userRole={user?.role}
               onChatToggle={headerBehavior.chat.toggle}
               isChatOpen={headerBehavior.chat.isOpen}
               onNotificationsToggle={headerBehavior.notifications.toggle}
               isNotificationsOpen={headerBehavior.notifications.isOpen}
+              isAwaitingApproval={isAwaitingApproval}
+              awaitingApprovalOpen={headerBehavior.awaitingApproval.isOpen}
+              onAwaitingApprovalClose={headerBehavior.awaitingApproval.close}
+              awaitingApprovalTriggerRef={
+                headerBehavior.awaitingApproval.triggerRef as React.RefObject<HTMLElement>
+              }
+              user={user}
             />
 
             {isMobileLargeDown && (
@@ -130,6 +135,8 @@ const MainStructure = () => {
 
             {user && (
               <MainOverlaysContainer
+                user={user}
+                isUserActive={isUserActive}
                 notificationsOpen={headerBehavior.notifications.isOpen}
                 onNotificationsClose={headerBehavior.notifications.toggle}
                 notificationsTriggerRef={
@@ -139,6 +146,11 @@ const MainStructure = () => {
                 onAccountMenuClose={headerBehavior.account.close}
                 accountMenuTriggerRef={
                   headerBehavior.account.triggerRef as React.RefObject<HTMLElement>
+                }
+                awaitingApprovalOpen={headerBehavior.awaitingApproval.isOpen}
+                onAwaitingApprovalClose={headerBehavior.awaitingApproval.close}
+                awaitingApprovalTriggerRef={
+                  headerBehavior.awaitingApproval.triggerRef as React.RefObject<HTMLElement>
                 }
               />
             )}

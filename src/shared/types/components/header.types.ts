@@ -1,4 +1,5 @@
 import { UserRole } from "../auth/userRole.types";
+import { AppUserStatus } from "../user/user.types";
 import { BadgeValue } from "./badge.types";
 import { TogglesMap } from "./toggle.types";
 
@@ -6,6 +7,7 @@ export type AccountInfo = {
   userName?: string | null;
   accountImageUri?: string | null;
   userRole?: UserRole;
+  userStatus?: AppUserStatus;
 };
 
 export type HeaderBadgesMeta = {

@@ -102,7 +102,7 @@ export const resolveUserAccess = (user: AppUser): UserAccessResult => {
     default:
       return {
         allowed: false,
-        redirectTo: AccessPaths.AWAITING_APPROVAL,
+        redirectTo: AccessPaths.INACTIVE_USER,
         external: false,
       };
   }
@@ -117,3 +117,8 @@ export const canViewAwaitingApprovalPage = (user: AppUser | null): boolean => {
   if (!user) return false;
   return user.status === "awaiting_approval";
 };
+
+export const canViewInactiveUserPage = (user: AppUser | null): boolean => {
+  if(!user) return false;
+  return user.status === "inactive";
+}

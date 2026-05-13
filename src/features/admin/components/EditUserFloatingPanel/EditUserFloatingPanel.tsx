@@ -22,7 +22,7 @@ const editUserSchema = z.object({
     .min(2, "Nome deve ter ao menos 2 caracteres")
     .max(80, "Nome muito longo"),
   role: z.enum(APP_ROLE_KEYS, { required_error: "Selecione um papel" }),
-  status: z.enum(["pending", "active", "inactive"], {
+  status: z.enum(["active", "inactive", "awaiting_approval"], {
     required_error: "Selecione um status",
   }),
 });
@@ -31,7 +31,7 @@ const STATUS_OPTIONS: { value: EditUserFormValues["status"]; label: string }[] =
   [
     { value: "active", label: "Ativo" },
     { value: "inactive", label: "Inativo" },
-    { value: "pending", label: "Pendente" },
+    { value: "awaiting_approval", label: "Aguardando Aprovação" }
   ];
 
 const EditUserFloatingPanel: React.FC<EditUserFloatingPanelProps> = ({

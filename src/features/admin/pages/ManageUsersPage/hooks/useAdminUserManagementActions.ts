@@ -119,7 +119,7 @@ export const useAdminUserManagementActions = ({
           username: data.username,
           email: data.email,
           role: data.role,
-          status: data.skipVerification ? "active" : "pending",
+          status: data.skipVerification ? "active" : "inactive",
           providers: [],
           createdAt: new Date().toISOString(),
         };
@@ -147,7 +147,7 @@ export const useAdminUserManagementActions = ({
     deletePanel,
     createPanel,
     mobileDetailsPanel,
-    
+
     // Ações
     handleEditUser,
     handleSaveUser,
@@ -168,8 +168,12 @@ export const useAdminUserManagementActions = ({
 
     // Carregamentos
     isEditLoading: isSpecificLoading(ADMIN_USER_MANAGEMENT_LOADING_KEYS.EDIT),
-    isCreateLoading: isSpecificLoading(ADMIN_USER_MANAGEMENT_LOADING_KEYS.CREATE),
-    isRemoveLoading: isSpecificLoading(ADMIN_USER_MANAGEMENT_LOADING_KEYS.REMOVE),
+    isCreateLoading: isSpecificLoading(
+      ADMIN_USER_MANAGEMENT_LOADING_KEYS.CREATE,
+    ),
+    isRemoveLoading: isSpecificLoading(
+      ADMIN_USER_MANAGEMENT_LOADING_KEYS.REMOVE,
+    ),
   } as const;
 };
 

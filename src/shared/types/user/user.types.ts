@@ -1,8 +1,8 @@
 import { ProviderType } from "../auth/authProvider.types";
 import { UserRole } from "../auth/userRole.types";
+import { CompactRecentEventItem } from "../features/event/event.item.types";
 
 export type AppUserStatus =
-  | "pending"
   | "awaiting_approval"
   | "active"
   | "inactive";
@@ -31,7 +31,7 @@ export interface AppUser {
   name: string;
   avatar?: string;
   role: UserRole;
-  recentEvents?: string[];
+  recentEvents?: CompactRecentEventItem[];
   status: AppUserStatus;
   providers?: ProviderType[];
   createdAt?: string;
@@ -48,3 +48,14 @@ export interface CompactAppUser {
 }
 
 export type CompactCollaborator = CompactAppUser;
+
+// Snapshot do usuário para salvamento
+export interface UserSnapshot {
+  id: string;
+  username?: string;
+  name: string;
+  avatar?: string;
+  role: UserRole;
+  snapshotAt: string;      // quando esse snapshot foi tirado
+  isAnonymized?: boolean;  // se o usuário foi deletado permanentemente
+}

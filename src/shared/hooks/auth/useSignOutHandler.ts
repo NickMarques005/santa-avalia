@@ -2,6 +2,7 @@ import { useAuth } from "@/app/contexts/global/auth/AuthContext";
 import { useAuthAppNavigation } from "../navigation/nav-types/useAuthAppNavigation";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 
+// Hook central para deeslogar usuário
 export const useSignOut = () => {
     const { logoutUser } = useAuth();
     const { clearUser } = useUser();

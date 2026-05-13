@@ -29,9 +29,10 @@ export const AwaitingApprovalGuard = ({
     return <>{children}</>;
   }
 
+  /*
   if (!canViewAwaitingApprovalPage(user)) {
     return <Navigate to={MainPaths.ROOT} replace />;
-  }
+  }*/
 
   return <>{children}</>;
 };

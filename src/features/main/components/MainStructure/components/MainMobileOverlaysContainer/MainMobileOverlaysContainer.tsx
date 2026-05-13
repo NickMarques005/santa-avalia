@@ -1,6 +1,7 @@
 import React from "react";
 import MobileMainPageSidebar from "@/shared/components/navigation/sidebar/MobileMainPageSidebar";
 import MobileUserSidebar from "@/shared/components/navigation/sidebar/MobileUserSidebar/MobileUserSidebar";
+import AwaitingApprovalPopover from "@/shared/components/overlay/popover/AwaitingApprovalPopover";
 import { mainPageSidebarOptions } from "@/shared/constants/options/sidebar/MainPageSidebar.options";
 import { MainMobileOverlaysContainerProps } from "./types";
 
@@ -18,6 +19,11 @@ const MainMobileOverlaysContainer: React.FC<MainMobileOverlaysContainerProps> = 
   isChatOpen,
   onNotificationsToggle,
   isNotificationsOpen,
+  isAwaitingApproval,
+  awaitingApprovalOpen,
+  onAwaitingApprovalClose,
+  awaitingApprovalTriggerRef,
+  user,
 }) => {
   return (
     <>
@@ -26,6 +32,17 @@ const MainMobileOverlaysContainer: React.FC<MainMobileOverlaysContainerProps> = 
         onClose={onMainMenuClose}
         menuItems={mainPageSidebarOptions}
       />
+
+      {isAwaitingApproval && user && (
+        <AwaitingApprovalPopover
+          isOpen={awaitingApprovalOpen}
+          onClose={onAwaitingApprovalClose}
+          triggerRef={awaitingApprovalTriggerRef}
+          name={user.name}
+          email={user.email}
+          status={user.status as "awaiting_approval"}
+        />
+      )}
 
       {showUserSidebar && (
         <MobileUserSidebar

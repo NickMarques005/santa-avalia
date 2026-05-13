@@ -4,7 +4,7 @@ import {
   GridColumnVisibilityModel,
 } from "@mui/x-data-grid";
 import styles from "./ManageUsersTableColumns.module.scss";
-import { AppUser } from "@/shared/types/user/user.types";
+import { AppUser, AppUserStatus } from "@/shared/types/user/user.types";
 import { ROLE_LABELS } from "@/shared/types/auth/userRole.types";
 import { formatMessageTime } from "@/shared/utils/date/formatDate";
 import { ProviderType } from "@/shared/types/auth/authProvider.types";
@@ -16,11 +16,11 @@ import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown"
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 
-const getStatusLabel = (status?: string): string => {
-  const labels: Record<string, string> = {
+const getStatusLabel = (status?: AppUserStatus): string => {
+  const labels: Record<AppUserStatus, string> = {
     active: "Ativo",
     inactive: "Inativo",
-    pending: "Pendente",
+    awaiting_approval: "Aguardando Aprovação",
   };
   return labels[status ?? "active"] ?? "Ativo";
 };
@@ -244,7 +244,7 @@ export const getManageUsersColumns = (
                 isTabletDown && styles.statusBadgeSm,
               )}
             >
-              {getStatusLabel(params.value)}
+              {getStatusLabel(params.value as AppUserStatus)}
             </span>
           </div>
         );

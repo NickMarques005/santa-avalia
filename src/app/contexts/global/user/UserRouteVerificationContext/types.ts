@@ -5,6 +5,13 @@ export interface UserRouteVerificationContextType {
   variant: UserRouteVerificationVariant;
   status: UserRouteVerificationStatus;
   message: string;
-  startVerification: (variant: UserRouteVerificationVariant, message?: string) => void;
+  startVerification: (
+    variant: UserRouteVerificationVariant,
+    message?: string,
+  ) => void;
+  transitionTo: (
+    variant: UserRouteVerificationVariant,
+    message: string,
+  ) => void;
   finishVerification: () => void;
 }

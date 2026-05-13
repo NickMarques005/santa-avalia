@@ -23,27 +23,27 @@ const UserNavigationContainer: React.FC<UserNavigationContainerProps> = ({
   hideMobileIcons = false,
   useCompact = false,
   mode = "light",
-  isAdmin = false
+  isAdmin = false,
 }) => {
   const headerSizes = useHeaderComponentSize(headerType);
   const { isMobileMediumDown, isTabletLargeDown } = useResponsive();
-  //const config = headerToggleColorVariantConfig[variant];
+
+  const userIsRestricted =
+    accountData?.userStatus === "awaiting_approval" ||
+    accountData?.userStatus === "inactive";
 
   const renderIconToggle = (item: IconToggleMenuItem) => {
-    // Esconde em mobile se hideMobileIcons estiver true
-    if (hideMobileIcons && isMobileMediumDown) {
-      return null;
-    }
+    if (hideMobileIcons && isMobileMediumDown) return null;
+    if (item.hidden) return null;
 
-    // Verifica se o item está marcado como hidden
-    if (item.hidden) {
+    // Esconde ícones de notificação/chat para usuários com acesso restrito
+    if (userIsRestricted && (item.key === "notifications" || item.key === "chat")) {
       return null;
     }
 
     const toggleState = togglesState[item.key];
     if (!toggleState) return null;
 
-    // Pega badge dinâmico se disponível
     const badge =
       item.badge !== undefined ? item.badge : toggleBadges?.[item.key];
 
@@ -65,10 +65,11 @@ const UserNavigationContainer: React.FC<UserNavigationContainerProps> = ({
   };
 
   const renderAccountToggle = (item: AccountToggleMenuItem) => {
-    const toggleState = togglesState[item.key];
+    // Para usuário restrito, usa o toggle de awaitingApproval no lugar de account
+    const toggleKey = userIsRestricted ? "awaitingApproval" : item.key;
+    const toggleState = togglesState[toggleKey];
     if (!toggleState) return null;
 
-    // Determina se deve usar compact: usa o prop useCompact passado, depois o item.useCompact, depois breakpoint
     const shouldUseCompact =
       useCompact !== undefined
         ? useCompact
@@ -109,12 +110,8 @@ const UserNavigationContainer: React.FC<UserNavigationContainerProps> = ({
   };
 
   const renderToggleItem = (item: (typeof toggleItems)[number]) => {
-    if (item.type === "icon") {
-      return renderIconToggle(item);
-    }
-    if (item.type === "account") {
-      return renderAccountToggle(item);
-    }
+    if (item.type === "icon") return renderIconToggle(item);
+    if (item.type === "account") return renderAccountToggle(item);
     return null;
   };
 

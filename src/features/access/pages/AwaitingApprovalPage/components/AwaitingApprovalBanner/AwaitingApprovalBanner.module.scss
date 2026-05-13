@@ -1,0 +1,68 @@
+.bannerContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.illustrationWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 180px;
+  border-radius: 999px;
+  background: rgba(238, 240, 242, 0.5);
+  padding: 28px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.illustration {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.textContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: rgb(45, 45, 45);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.description {
+  font-size: 0.9rem;
+  color: #8a8a8a;
+  margin: 0;
+  max-width: 340px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+@include is-mobile-large-down {
+  .illustrationWrap {
+    width: 140px;
+    height: 140px;
+    padding: 22px;
+  }
+
+  .title {
+    font-size: 1.2rem;
+  }
+
+  .description {
+    font-size: 0.95rem;
+    max-width: 100%;
+  }
+}

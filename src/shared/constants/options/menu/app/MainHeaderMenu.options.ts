@@ -2,9 +2,7 @@
 import { MenuTabOption } from "@/shared/components/navigation/tab/MenuTabBar/types";
 import MainPaths from "@/shared/constants/paths/mainPaths";
 import {
-  BiCalendarStar,
   BiInfoCircle,
-  BiSolidCalendarStar,
   BiSolidInfoCircle,
 } from "react-icons/bi";
 import {
@@ -13,6 +11,7 @@ import {
   HiOutlineUsers,
   HiUsers,
 } from "react-icons/hi2";
+import { RiCalendarEventLine, RiCalendarScheduleFill } from "react-icons/ri";
 
 export type MainHeaderOptionKey =
   | "events"
@@ -24,8 +23,8 @@ export const mainHeaderOptions: MenuTabOption<MainHeaderOptionKey>[] = [
   {
     key: "events",
     name: "Eventos",
-    icon: BiCalendarStar,
-    iconActive: BiSolidCalendarStar,
+    icon: RiCalendarEventLine,
+    iconActive: RiCalendarScheduleFill,
     path: MainPaths.EVENTS
   },
   {

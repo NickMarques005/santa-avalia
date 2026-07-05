@@ -1,24 +1,33 @@
 .card {
   background-color: #fff;
-  border-radius: 12px;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: row;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:first-child {
+    border-top: 1px solid #eee;
+  }
 
   &:hover {
     background-color: #f9f9f9;
-    transform: scale(1.01);
   }
 
   &.customSpacing {
-    margin-bottom: 0px;
+    margin-bottom: 0;
   }
 
-  // Gradientes por tipo de notificação
+  // Gradientes por tipo
   &.chat .notificationTypeBox {
     background: linear-gradient(135deg, #4facfe, #00f2fe);
   }
+
   &.chat:hover .notificationTypeBox {
     background: linear-gradient(135deg, #00c6ff, #0072ff);
   }
@@ -26,6 +35,7 @@
   &.form .notificationTypeBox {
     background: linear-gradient(135deg, #9a93fb, #4245e3);
   }
+
   &.form:hover .notificationTypeBox {
     background: linear-gradient(135deg, #756bff, #2d2fa7);
   }
@@ -33,22 +43,50 @@
   &.event .notificationTypeBox {
     background: linear-gradient(135deg, #e9437a, #a32121);
   }
+
   &.event:hover .notificationTypeBox {
     background: linear-gradient(135deg, #c52b57, #781010);
+  }
+
+  &.event_invitation .notificationTypeBox {
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+  }
+
+  &.event_invitation:hover .notificationTypeBox {
+    background: linear-gradient(135deg, #e08010, #e6b800);
   }
 
   &.solicitation .notificationTypeBox {
     background: linear-gradient(135deg, #ff7591, #d13d3f);
   }
+
   &.solicitation:hover .notificationTypeBox {
     background: linear-gradient(135deg, #e64560, #b12d2f);
+  }
+
+  &.account .notificationTypeBox {
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+  }
+
+  &.account:hover .notificationTypeBox {
+    background: linear-gradient(135deg, #2aaa84, #0f3f73);
   }
 
   &.update .notificationTypeBox {
     background: linear-gradient(135deg, #ff9966, #ff5e62);
   }
+
   &.update:hover .notificationTypeBox {
     background: linear-gradient(135deg, #ff7b4a, #e94040);
+  }
+
+  // Fallback para tipos desconhecidos
+  &.default .notificationTypeBox {
+    background: linear-gradient(135deg, #b0bec5, #78909c);
+  }
+
+  &.default:hover .notificationTypeBox {
+    background: linear-gradient(135deg, #90a4ae, #546e7a);
   }
 }
 
@@ -57,23 +95,21 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 1.15rem;
   color: white;
   position: relative;
-  border-top-left-radius: 12px;
-  border-bottom-left-radius: 12px;
   transition: background 0.3s ease;
 }
 
 .typeIconContainer {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.16);
-  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 10px;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.05);
 }
 
 .isNew {
@@ -84,7 +120,8 @@
   height: 10px;
   background-color: white;
   border-radius: 50%;
-  opacity: 0.4;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 
   &.visible {
     opacity: 1;
@@ -94,7 +131,9 @@
 .notificationInfoBox {
   display: flex;
   flex-direction: column;
+  flex: 1;
   padding: 12px;
+  min-width: 0;
 }
 
 .header {
@@ -104,6 +143,7 @@
 }
 
 .iconContainer {
+  flex-shrink: 0;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -126,28 +166,38 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
+  flex: 1;
 }
 
 .title {
-  font-size: 15px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: rgb(100, 100, 100);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .date {
-  font-size: 11px;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
   color: #888;
 }
 
-.contentContainer {
-  padding: 10px;
-  box-shadow: rgba(50, 50, 93, 0.05) 0px 10px 30px -10px,
-    rgba(0, 0, 0, 0.05) 0px 8px 20px -15px;
-  margin-top: 6px;
-}
-
 .message {
-  font-size: $font-size-sm;
+  font-size: 0.85rem;
   color: #555;
   margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;
+  box-orient: vertical;
+  overflow: hidden;
+}
+
+.dropdownContainer {
+  flex-shrink: 0;
+  margin-left: auto;
 }

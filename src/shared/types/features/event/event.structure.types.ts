@@ -7,7 +7,7 @@ export type EventStatus =
   | "in_progress"
   | "completed"
   | "cancelled";
-export type EventVisibility = "public" | "private" | "unlisted";
+export type EventVisibility = "public" | "authenticated" | "private" | "unlisted";
 
 /** papéis usados nas permissões do evento */
 export type EventRole = "organizador" | AppRoles;
@@ -20,4 +20,11 @@ export interface EventLocation {
   address?: string;
   latitude?: number;
   longitude?: number;
+}
+
+export interface EventSetup {
+  // 0–100 calculado pelo backend com base nos campos obrigatórios preenchidos
+  percent: number;
+  completedSteps?: string[];
+  totalSteps?: number;
 }

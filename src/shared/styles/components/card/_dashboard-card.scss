@@ -7,7 +7,6 @@
         0 1px 3px rgba(0, 0, 0, 0.05),
         0 1px 2px rgba(0, 0, 0, 0.03);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    height: 100%;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -30,6 +29,7 @@
     padding-bottom: 1.25rem;
     border-bottom: 2px solid #f3f4f6;
     position: relative;
+    gap: 0.5rem;
 }
 
 .dashboard-card-title {
@@ -72,8 +72,7 @@
     .dashboard-card-header {
         margin-bottom: 1.5rem;
         padding-bottom: 1rem;
-        flex-direction: column;
-        align-items: flex-start;
+        flex-wrap: wrap;
     }
 
     .dashboard-card-title {
@@ -83,5 +82,12 @@
     .dashboard-card-icon-wrapper {
         width: 36px;
         height: 36px;
+    }
+}
+
+@include is-mobile-down {
+    .dashboard-card-header {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }

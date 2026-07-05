@@ -7,7 +7,7 @@ const AwaitingApprovalHeader = () => {
     <header className={styles.header}>
       <WrapperLogoApp
         navigateTo={() => (window.location.href = MainPaths.ROOT)}
-        size="4.4rem"
+        size="4rem"
         showLabel={false}
         variant={"filled-red"}
       />

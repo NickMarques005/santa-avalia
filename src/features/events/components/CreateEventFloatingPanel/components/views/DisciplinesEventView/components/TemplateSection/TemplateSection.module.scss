@@ -1,0 +1,15 @@
+.footer {
+  margin-top: 0.75rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@include is-mobile-large-down {
+  .footer {
+    margin-top: 0.5rem;
+  }
+
+  .footer>* {
+    width: 100%;
+  }
+}

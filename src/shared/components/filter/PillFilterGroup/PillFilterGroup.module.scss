@@ -1,8 +1,7 @@
-
 .filtersContainer {
   display: flex;
   flex-wrap: nowrap;
-  gap: 0.5rem;
+  gap: 0.375rem;
   align-items: center;
   min-width: 0;
 }
@@ -10,18 +9,20 @@
 .filterButton {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  height: var(--control-height, 42px);
-  min-height: var(--control-height, 42px);
-  padding-inline: var(--control-padding-x, 12px);
-  border-radius: var(--control-radius-pill, 20px);
-  font-size: var(--control-font-md, 0.95rem);
+  gap: 0.4rem;
+  height: var(--control-height, 38px);
+  min-height: var(--control-height, 38px);
+  padding-inline: var(--control-padding-x, 14px);
+  border-radius: var(--control-radius-pill, 999px);
+  font-size: var(--control-font-md, 0.875rem);
   font-weight: 500;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+    box-shadow 0.15s ease, transform 0.12s ease;
   white-space: nowrap;
   user-select: none;
-  border: none;
+  border: 1.5px solid transparent;
   outline: none;
   background: transparent;
   align-self: center;
@@ -29,12 +30,12 @@
   padding-bottom: 0;
 
   &:focus-visible {
-    box-shadow: var(--control-focus-ring, 0 0 0 3px rgba(203, 207, 222, 0.2));
-    outline: none;
+    outline: 2px solid rgba(211, 47, 47, 0.4);
+    outline-offset: 2px;
   }
 
   &:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 
   .label {
@@ -50,192 +51,208 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--control-icon-size-md, 16px);
-  height: var(--control-icon-size-md, 16px);
+  width: var(--control-icon-size-md, 15px);
+  height: var(--control-icon-size-md, 15px);
   flex: 0 0 auto;
+  opacity: 0.8;
 }
 
+// Sizes
 .xs .filterButton {
-  height: calc(var(--control-height, 42px) - 0.5rem);
-  min-height: calc(var(--control-height, 42px) - 0.5rem);
-  padding-inline: calc(var(--control-padding-x, 12px) - 4px);
-  gap: 0.4rem;
-  font-size: calc(var(--control-font-md, 0.95rem) - 0.13rem);
+  height: 28px;
+  min-height: 28px;
+  padding-inline: 10px;
+  gap: 0.3rem;
+  font-size: 0.75rem;
 }
 
 .sm .filterButton {
-  height: calc(var(--control-height, 42px) - 0.25rem);
-  min-height: calc(var(--control-height, 42px) - 0.25rem);
-  padding-inline: calc(var(--control-padding-x, 12px) - 2px);
-  gap: 0.45rem;
-  font-size: calc(var(--control-font-md, 0.95rem) - 0.07rem);
+  height: 32px;
+  min-height: 32px;
+  padding-inline: 12px;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
 }
 
 .md .filterButton {
-  height: var(--control-height, 42px);
-  min-height: var(--control-height, 42px);
-  padding-inline: var(--control-padding-x, 12px);
-  gap: 0.5rem;
-  font-size: var(--control-font-md, 0.95rem);
+  height: 38px;
+  min-height: 38px;
+  padding-inline: 14px;
+  gap: 0.4rem;
+  font-size: 0.875rem;
 }
 
 .lg .filterButton {
-  height: calc(var(--control-height, 42px) + 0.25rem);
-  min-height: calc(var(--control-height, 42px) + 0.25rem);
-  padding-inline: calc(var(--control-padding-x, 12px) + 2px);
-  gap: 0.6rem;
-  font-size: calc(var(--control-font-md, 0.95rem) + 0.05rem);
+  height: 42px;
+  min-height: 42px;
+  padding-inline: 16px;
+  gap: 0.45rem;
+  font-size: 0.9375rem;
 }
 
+// Variants
+
 .filterButton.default {
-  background-color: #f9f9f9;
-  border: 1px solid transparent;
-  color: #5f5f5f;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  background: #f4f4f5;
+  border-color: transparent;
+  color: #52525b;
 
   &:hover {
-    background-color: #f1f1f1;
-    color: #4e4e4e;
-    transform: translateY(-1px);
+    background: #e4e4e7;
+    color: #27272a;
   }
 
   &.active {
-    background-color: #d32f2f;
-    color: #ffffff;
-    border-color: #d32f2f;
-    box-shadow: 0 2px 6px rgba(211, 47, 47, 0.3);
+    background: #18181b;
+    border-color: #18181b;
+    color: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
 
     &:hover {
-      background-color: #b71c1c;
-      color: #ffffff;
+      background: #09090b;
     }
   }
 }
 
 .filterButton.outlined {
   background: transparent;
-  border: 2px solid #e0e0e0;
-  color: #666666;
+  border-color: #d4d4d8;
+  color: #71717a;
 
   &:hover {
-    border-color: #bdbdbd;
+    border-color: #a1a1aa;
+    color: #27272a;
     background: #fafafa;
-    color: #333333;
   }
 
   &.active {
     background: transparent;
-    border-color: #d32f2f;
-    color: #d32f2f;
+    border-color: #dc2626;
+    color: #dc2626;
     font-weight: 600;
 
     &:hover {
-      background: #fff5f5;
-      border-color: #b71c1c;
-      color: #b71c1c;
+      background: #fef2f2;
+      border-color: #b91c1c;
+      color: #b91c1c;
     }
   }
 }
 
 .filterButton.red {
-  background: #ffffff;
-  border: 2px solid #e5e5e5;
-  color: #666666;
+  background: #fff;
+  border-color: #e4e4e7;
+  color: #71717a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 
   &:hover {
-    border-color: #d32f2f;
-    background: #fff5f5;
-    color: #d32f2f;
+    border-color: #fca5a5;
+    background: #fff7f7;
+    color: #dc2626;
   }
 
   &.active {
-    background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
-    border-color: #d32f2f;
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(211, 47, 47, 0.25);
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.28);
 
     &:hover {
-      background: linear-gradient(135deg, #c62828 0%, #a71515 100%);
-      box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
-      color: #ffffff;
+      background: #b91c1c;
+      border-color: #b91c1c;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.32);
     }
   }
 }
 
 .filterButton.filled-black {
-  background: #f5f5f5;
-  border: 1px solid #e0e0e0;
-  color: #333333;
+  background: #f4f4f5;
+  border-color: #e4e4e7;
+  color: #3f3f46;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 
   &:hover {
-    background: #eeeeee;
-    border-color: #bdbdbd;
-    color: #000000;
+    background: #e4e4e7;
+    border-color: #d4d4d8;
+    color: #18181b;
   }
 
   &.active {
-    background: linear-gradient(135deg, #333333 0%, #111111 100%);
-    border-color: #333333;
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    background: #18181b;
+    border-color: #18181b;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
 
     &:hover {
-      background: linear-gradient(135deg, #222222 0%, #000000 100%);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      color: #ffffff;
+      background: #09090b;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
     }
   }
 }
 
 .filterButton.category,
 .filterButton.category-red {
-  background: #ffffff;
-  border: 2px solid #e5e5e5;
-  color: #666666;
+  background: #fff;
+  border-color: #e4e4e7;
+  color: #71717a;
   font-weight: 400;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 
   &:hover {
-    border-color: #cccccc;
+    border-color: #d4d4d8;
     background: #fafafa;
-    color: #333333;
+    color: #3f3f46;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
   }
 
   &.active {
-    background: linear-gradient(135deg, #df2626 0%, #c62020 100%);
-    border-color: #ff5e5e;
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(205, 34, 34, 0.12);
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #fff;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
+
+    .iconWrap {
+      opacity: 1;
+    }
 
     &:hover {
-      background: linear-gradient(135deg, #c62020 0%, #a30f0f 100%);
-      border-color: #ff4545;
-      color: #ffffff;
+      background: #b91c1c;
+      border-color: #b91c1c;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
     }
   }
 }
 
 .filterButton.category-blue {
-  background: #ffffff;
-  border: 2px solid #e5e5e5;
-  color: #666666;
+  background: #fff;
+  border-color: #e4e4e7;
+  color: #71717a;
   font-weight: 400;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 
   &:hover {
-    border-color: #cfd1f6;
-    background: #fbfdff;
-    color: #2b43b0;
+    border-color: #c7d2fe;
+    background: #f5f7ff;
+    color: #4338ca;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
   }
 
   &.active {
-    background: #607cfa;
-    border-color: #324dff;
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(40, 70, 144, 0.12);
+    background: #4f46e5;
+    border-color: #4f46e5;
+    color: #fff;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+
+    .iconWrap {
+      opacity: 1;
+    }
 
     &:hover {
-      background: #4f66e6;
-      border-color: #324dff;
-      color: #ffffff;
+      background: #4338ca;
+      border-color: #4338ca;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.3);
     }
   }
 }
@@ -246,47 +263,43 @@
   }
 
   .iconWrap {
-    width: calc(var(--control-icon-size-md, 16px) * 0.9);
-    height: calc(var(--control-icon-size-md, 16px) * 0.9);
+    width: 14px;
+    height: 14px;
   }
 
   .xs .filterButton {
-    height: calc(var(--control-height, 42px) - 0.75rem);
-    min-height: calc(var(--control-height, 42px) - 0.75rem);
-    padding-inline: calc(var(--control-padding-x, 12px) - 6px);
-    gap: 0.3rem;
-    font-size: calc(var(--control-font-md, 0.95rem) - 0.17rem);
+    height: 26px;
+    min-height: 26px;
+    padding-inline: 8px;
+    font-size: 0.7rem;
   }
 
   .sm .filterButton {
-    height: calc(var(--control-height, 42px) - 0.5rem);
-    min-height: calc(var(--control-height, 42px) - 0.5rem);
-    padding-inline: calc(var(--control-padding-x, 12px) - 4px);
-    gap: 0.35rem;
-    font-size: calc(var(--control-font-md, 0.95rem) - 0.11rem);
+    height: 30px;
+    min-height: 30px;
+    padding-inline: 10px;
+    font-size: 0.775rem;
   }
 
   .md .filterButton {
-    height: calc(var(--control-height, 42px) - 0.25rem);
-    min-height: calc(var(--control-height, 42px) - 0.25rem);
-    padding-inline: calc(var(--control-padding-x, 12px) - 2px);
-    gap: 0.4rem;
-    font-size: calc(var(--control-font-md, 0.95rem) - 0.05rem);
+    height: 34px;
+    min-height: 34px;
+    padding-inline: 12px;
+    font-size: 0.84rem;
   }
 
   .lg .filterButton {
-    height: var(--control-height, 42px);
-    min-height: var(--control-height, 42px);
-    padding-inline: var(--control-padding-x, 12px);
-    gap: 0.5rem;
-    font-size: var(--control-font-md, 0.95rem);
+    height: 38px;
+    min-height: 38px;
+    padding-inline: 14px;
+    font-size: 0.875rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .filterButton {
     transition: none;
-    
+
     &:active {
       transform: none;
     }

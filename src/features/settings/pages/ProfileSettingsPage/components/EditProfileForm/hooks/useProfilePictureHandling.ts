@@ -1,15 +1,14 @@
 import { useState } from "react";
 import { uploadImage } from "@/resources/cloudinary/storage/image/uploadImage";
+import { deleteTempImage } from "@/resources/cloudinary/storage/image/deleteImage";
 import { resizeProfilePicture } from "@/shared/utils/storage/images/resizeProfilePicture";
 import { getImageFileExtensionFromMimeType } from "@/shared/utils/storage/file/getFileExtension";
 import { useUser } from "@/app/contexts/global/user/UserContext";
-import { useStorageImagesService } from "@/shared/hooks/api/storage/useStorageImagesService";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useLoading } from "@/shared/hooks/loading/useLoading";
 
 export const useProfilePictureHandling = () => {
   const { user } = useUser();
-  const { deleteTempImage } = useStorageImagesService();
   const { error } = useRequestToast();
   const { loading: uploading, setLoading: setUploading } = useLoading(false);
   const { loading: removing, setLoading: setRemoving } = useLoading(false);
@@ -43,13 +42,11 @@ export const useProfilePictureHandling = () => {
       // Redimensiona e renomeia
       const blob = await resizeProfilePicture(file, 500, 500);
       const extension = getImageFileExtensionFromMimeType(blob.type);
-      const fileName = `${user.username.replace(
-        /[^a-zA-Z0-9_-]/g,
-        ""
-      )}-profile.${extension}`;
+      const fileName = `${user.username.replace(/[^a-zA-Z0-9_-]/g, "")}-profile.${extension}`;
       const resizedFile = new File([blob], fileName, { type: blob.type });
 
-      const { url, publicId } = await uploadImage(resizedFile);
+      // contexto "profile" — backend valida permissão e gera assinatura para santaavalia/temp/
+      const { url, publicId } = await uploadImage(resizedFile, "profile");
       setPreviewUrl(url);
       setPreviewId(publicId);
     } catch (err) {
@@ -62,7 +59,7 @@ export const useProfilePictureHandling = () => {
 
   const handleSelectImageToUpload = (
     e: React.ChangeEvent<HTMLInputElement>,
-    reset?: () => void
+    reset?: () => void,
   ) => {
     const file = e.target.files?.[0];
     if (file) void handleUploadImage(file).finally(() => reset?.());
@@ -72,15 +69,10 @@ export const useProfilePictureHandling = () => {
   const resetImage = async () => {
     try {
       setRemoving(true);
-      /*
-      // Se o preview atual for o avatar do usuário (ou seja, já salvo)
-      if (previewId && previewId === user?.avatarId) {
-        await deleteProfilePicture.mutateAsync();
-      }*/
 
-      // Se for imagem temporária
+      // Se for imagem temporária (ainda não confirmada no banco), deleta do Cloudinary
       if (previewId && previewId !== user?.avatarId) {
-        await deleteTempImage.mutateAsync(previewId);
+        await deleteTempImage(previewId);
       }
 
       // Volta para imagem anterior, se existir
@@ -102,29 +94,29 @@ export const useProfilePictureHandling = () => {
   };
 
   const clearTempAndPreviousIds = async (finalAvatarId?: string | null) => {
-  try {
-    // Se a imagem anterior for diferente da final (foi substituída)
-    if (previousId && previousId !== finalAvatarId) {
-      await deleteTempImage.mutateAsync(previousId);
+    try {
+      // Se a imagem anterior foi substituída por uma nova, deleta a anterior do Cloudinary
+      if (previousId && previousId !== finalAvatarId) {
+        await deleteTempImage(previousId);
+      }
+
+      // Caso especial: usuário removeu a imagem sem colocar uma nova no lugar
+      const isAvatarRemoved =
+        !previewId && // preview vazio (imagem atual foi removida)
+        !finalAvatarId && // nenhum id novo foi salvo
+        !!user?.avatarId; // mas havia uma imagem anteriormente
+
+      if (isAvatarRemoved && user.avatarId) {
+        await deleteTempImage(user.avatarId);
+      }
+
+      setPreviousUrl(null);
+      setPreviousId(null);
+    } catch (err) {
+      console.error("Erro ao limpar imagens antigas:", err);
+      error("Erro ao limpar imagens anteriores do perfil.");
     }
-
-    // 📦 Caso especial: o usuário removeu a imagem sem colocar uma nova no lugar
-    const isAvatarRemoved =
-      !previewId && // preview vazio (imagem atual foi removida)
-      !finalAvatarId && // nenhum id novo foi salvo
-      !!user?.avatarId; // mas havia uma imagem anteriormente
-
-    if (isAvatarRemoved && user.avatarId) {
-      await deleteTempImage.mutateAsync(user?.avatarId);
-    }
-
-    setPreviousUrl(null);
-    setPreviousId(null);
-  } catch (err) {
-    console.error("Erro ao limpar imagens antigas:", err);
-    error("Erro ao limpar imagens anteriores do perfil.");
-  }
-};
+  };
 
   return {
     previewUrl,

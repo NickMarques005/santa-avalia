@@ -21,6 +21,10 @@ const DefaultCheckbox: React.FC<DefaultCheckboxProps> = ({
     }
   };
 
+  const handleClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+  };
+
   return (
     <label
       className={clsx(
@@ -35,6 +39,7 @@ const DefaultCheckbox: React.FC<DefaultCheckboxProps> = ({
           '--checkbox-color': color,
         } as React.CSSProperties
       }
+      onClick={handleClick}
     >
       <input
         aria-label={ariaLabel}

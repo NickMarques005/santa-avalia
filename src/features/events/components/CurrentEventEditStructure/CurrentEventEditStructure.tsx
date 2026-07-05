@@ -14,6 +14,7 @@ import MobileCurrentEventEditHeader from "../CurrentEventEditHeader/components/M
 import {
   DEFAULT_DESKTOP_HEADER_COLLAPSED_HEIGHT,
   DEFAULT_DESKTOP_HEADER_EXPANDED_HEIGHT,
+  DEFAULT_LAPTOP_HEADER_EXPANDED_HEIGHT,
 } from "../CurrentEventEditHeader/hooks/useCurrentEventHeaderAnimation";
 import {
   MOBILE_HEADER_COLLAPSED_HEIGHT,
@@ -22,24 +23,26 @@ import {
 import { EditEventSettingsProvider } from "../../contexts/EditEventSettingsContext";
 import { useCustomLayoutConfig } from "@/features/app/hooks/useAppLayoutConfig";
 import { useCurrentEvent } from "../../contexts/CurrentEventContext";
-
-const PAGE_GAP = 20;
+import { useCurrentEventActions } from "../../hooks/useCurrentEventActions";
+import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 
 const CurrentEventEditStructure: React.FC<CurrentEventEditStructureProps> = ({
   children,
 }) => {
-  const { isTabletDown } = useResponsive();
+  const { isTabletDown, isLaptopLargeDown } = useResponsive();
+  const PAGE_GAP = isTabletDown ? 10 : 20;
+  const CUSTOM_DESKTOP_HEADER_HEIGHT = isLaptopLargeDown
+    ? DEFAULT_LAPTOP_HEADER_EXPANDED_HEIGHT
+    : DEFAULT_DESKTOP_HEADER_EXPANDED_HEIGHT;
 
-  useCustomLayoutConfig({
-    hideMobileHeader: true,
-  });
+  useCustomLayoutConfig({ hideMobileHeader: true });
 
   const collapsedHeight = isTabletDown
     ? MOBILE_HEADER_COLLAPSED_HEIGHT
     : DEFAULT_DESKTOP_HEADER_COLLAPSED_HEIGHT;
   const expandedHeight = isTabletDown
     ? MOBILE_HEADER_EXPANDED_HEIGHT
-    : DEFAULT_DESKTOP_HEADER_EXPANDED_HEIGHT;
+    : CUSTOM_DESKTOP_HEADER_HEIGHT;
 
   const pageRef = useRef<HTMLDivElement | null>(null);
   const progressMotion = useMotionValue(0);
@@ -53,11 +56,15 @@ const CurrentEventEditStructure: React.FC<CurrentEventEditStructureProps> = ({
     damping: 26,
   });
 
-  // contexto
   const { isLoading: rawLoading, error, currentEvent } = useCurrentEvent();
   const isLoading = useMinimumDurationLoading(rawLoading, 500);
 
-  // decide o que renderizar: loader -> fallback -> outlet
+  const { handleVisualize, handleEdit, handleShare, handleHeaderMoreAction } =
+    useCurrentEventActions({
+      eventSlug: currentEvent?.event?.slug,
+      eventId: currentEvent?.event?.id,
+    });
+
   const renderContent = () => {
     if (isLoading) {
       return (
@@ -79,7 +86,7 @@ const CurrentEventEditStructure: React.FC<CurrentEventEditStructureProps> = ({
   };
 
   return (
-    <EditEventSettingsProvider initialSettings={currentEvent?.settings}>
+    <EditEventSettingsProvider initialSettings={currentEvent?.event?.settings}>
       <div className={styles.page} ref={pageRef}>
         {isTabletDown ? (
           <MobileCurrentEventEditHeader
@@ -87,6 +94,10 @@ const CurrentEventEditStructure: React.FC<CurrentEventEditStructureProps> = ({
             notFound={!!error && !isLoading}
             currentEvent={currentEvent}
             progressMotion={progressMotion}
+            backTo={CompleteDesktopPaths.WORKSPACE_MY_EVENTS}
+            onVisualize={handleVisualize}
+            onShare={handleShare}
+            onMoreAction={handleHeaderMoreAction}
           />
         ) : (
           <CurrentEventEditHeader
@@ -95,13 +106,18 @@ const CurrentEventEditStructure: React.FC<CurrentEventEditStructureProps> = ({
             progressMotion={progressMotion}
             currentEvent={currentEvent}
             notFound={!!error && !isLoading}
+            height={expandedHeight}
+            onVisualize={handleVisualize}
+            onEdit={handleEdit}
+            onShare={handleShare}
+            onMoreAction={handleHeaderMoreAction}
           />
         )}
         <motion.section
           className={clsx(baseStyles.container, styles.contentSection)}
           style={{ paddingTop: paddingSpring }}
         >
-          <div className={clsx(baseStyles.wrapper, styles.maxWidthContent)}>
+          <div className={clsx(baseStyles.wrapper)}>
             <div className={clsx(baseStyles.contentBox)}>{renderContent()}</div>
           </div>
         </motion.section>

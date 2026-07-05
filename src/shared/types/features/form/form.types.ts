@@ -59,7 +59,7 @@ export interface FormStructure {
   };
   formSnapshotUrl?: string;
   sections: FormSection[];
-  collaborators?: FormUser[];
+  collaborators?: FormUser[]; // usuários colaboradores que estão trabalhando (no momento) no formulário
   createdBy?: FormUser;
   updatedBy?: FormUser;
 }

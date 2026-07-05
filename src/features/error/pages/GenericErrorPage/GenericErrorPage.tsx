@@ -1,11 +1,10 @@
-import Button from "@/shared/components/controls/toggle/button/Button";
 import BaseLogoApp from "@/shared/components/primitives/logo/BaseLogoApp";
 import ExplanationBlock from "@/shared/components/composition/instructional/ExplanationBlock";
-import styles from "./GenericErrorPage.module.scss";
-import { useNavigate, useRouteError } from "react-router-dom";
+import styles from "../../styles/ErrorPage.module.scss";
+import { useRouteError } from "react-router-dom";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 
 const GenericErrorPage = () => {
-  const navigate = useNavigate();
   const error = useRouteError();
   console.error(error);
 
@@ -25,12 +24,14 @@ const GenericErrorPage = () => {
             <ExplanationBlock
               title="Erro inesperado"
               subTitle="(500) Algo deu errado. Tente novamente em instantes."
-              size="sm"
+              size="md"
             />
           </div>
 
           <div className={styles.buttonContainer}>
-            <Button onClick={() => navigate("/")}>VOLTAR AO INÍCIO</Button>
+            <ButtonLink to="/" variant="block">
+              Voltar ao Início
+            </ButtonLink>
           </div>
         </div>
       </div>

@@ -1,191 +1,269 @@
 
+$red-600: #c8102e;
+$red-700: #a30d26;
+$red-50: #fdf2f4;
+
+$gray-900: #111827;
+$gray-700: #374151;
+$gray-500: #6b7280;
+$gray-400: #9ca3af;
+$gray-200: #e5e7eb;
+$gray-100: #f3f4f6;
+
 .groupWrapper {
     width: 100%;
 }
 
-.rowDivider {
-    display: flex;
-    justify-content: center;
-    margin-block: 1rem;
-    width: 100%;
-
-}
-
-.customDivider {
-    width: 30%;
-    max-width: 100px;
-    height: 3px;
-    border-radius: 6px;
-    background: #dddddd;
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: stretch;
+  width: 100%;
+  padding: 0.75rem 0 0 0;
 }
 
 .periodGrid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-    padding: 1rem 0 0 0;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
 }
 
-/* Card (date / timezone) */
 .periodCard {
     display: flex;
-    gap: 1rem;
-    padding: 1.35rem;
-    border-radius: 12px;
-    background: linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%);
-    border: 1px solid rgba(226, 226, 226, 0.9);
-    box-shadow: 0 6px 16px rgba(6, 9, 18, 0.04);
-    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
     align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid $gray-200;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
 
     &:hover {
-        transform: translateY(-1px);
-        border-color: rgba(195, 20, 40, 0.18);
-        box-shadow: 0 10px 30px rgba(197, 20, 40, 0.06);
+        border-color: rgba($red-600, 0.3);
+        box-shadow: 0 4px 14px rgba($red-600, 0.06);
     }
 }
 
-.cardIcon {
-    width: 56px;
-    height: 56px;
-    min-width: 56px;
-    border-radius: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #c31432 0%, #bc475b 100%);
-    box-shadow: 0 8px 20px rgba(195, 20, 40, 0.12);
-    color: white;
+.dateBadge {
+    flex-shrink: 0;
+    width: 52px;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid $gray-200;
+    text-align: center;
 }
 
-/* content area */
+.dateBadgeMonth {
+    display: block;
+    background: $red-600;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.22rem 0;
+}
+
+.dateBadgeDay {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: $gray-900;
+    padding: 0.2rem 0 0.3rem;
+}
+
 .cardContent {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
     min-width: 0;
 }
 
 .cardLabel {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 600;
-    color: #9ca3af;
+    color: $gray-400;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.04em;
 }
 
-.cardValue {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #111827;
+.cardWeekday {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: $gray-900;
+    margin-top: 0.1rem;
+}
+
+.cardYear {
+    font-size: 0.8rem;
+    color: $gray-500;
+}
+
+.durationRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $red-700;
 }
 
 .slotsList {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1rem;
-    padding: 1rem 0;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.85rem;
+    padding-top: 0.25rem;
 }
 
-/* each slot card */
 .slotCard {
-    padding: 1.2rem;
-    background: linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%);
+    padding: 1.1rem;
+    background: #fff;
     border-radius: 12px;
-    border: 1px solid rgba(229, 231, 235, 0.95);
-    box-shadow: 0 6px 18px rgba(6, 9, 18, 0.04);
-    transition: transform 160ms ease, box-shadow 160ms ease;
+    border: 1px solid $gray-200;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+
+    &:hover {
+        border-color: rgba($red-600, 0.25);
+        box-shadow: 0 6px 18px rgba(17, 24, 39, 0.06);
+    }
 }
 
-.slotCard:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(6, 9, 18, 0.06);
-}
-
-/* header of slot (time + badge) */
-.slotHeader {
+.slotCardHeader {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 0.75rem;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
 }
 
 .slotTime {
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: #2c0a0c;
+    font-size: 1rem;
+    font-weight: 600;
+    color: $gray-900;
 }
 
-.slotType {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #6b7280;
-    background: #f3f4f6;
-    padding: 0.28rem 0.6rem;
+.recurrenceBadge {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.25rem 0.55rem;
     border-radius: 999px;
+    background: $gray-100;
+    color: $gray-500;
+
+    &--weekly {
+        background: $red-50;
+        color: $red-700;
+    }
 }
 
 .slotTitle {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #111827;
-    margin-bottom: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: $gray-900;
+    margin: 0 0 0.45rem;
 }
 
-.slotDate {
+.slotDateInline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: $gray-700;
+}
+
+.slotRecurrenceDetail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.weekdayChipsRow {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.weekdayChip {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    background: $gray-100;
+    color: $gray-400;
+}
+
+.weekdayChipActive {
+    background: $red-600;
+    color: #fff;
+}
+
+.effectiveRange {
+    font-size: 0.75rem;
+    color: $gray-500;
+}
+
+.slotDescription {
+    font-size: 0.82rem;
+    color: $gray-500;
+    margin: 0.55rem 0 0;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.slotLocation {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: $gray-700;
+}
+
+.slotException {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+    font-size: 0.72rem;
+    color: $gray-400;
+}
+
+.emptyState {
+    padding: 1.5rem 0;
+    text-align: center;
     font-size: 0.85rem;
-    color: #6b7280;
+    color: $gray-400;
 }
 
-/* RESPONSIVE tweaks */
 @include is-laptop-down {
-    .periodGrid {
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    }
-
     .slotsList {
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    }
-
-    .cardIcon {
-        width: 52px;
-        height: 52px;
-        min-width: 52px;
-    }
-
-    .cardValue {
-        font-size: 1rem;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     }
 }
 
 @include is-tablet-large-down {
-    .headerRow {
-        justify-content: center;
-    }
-
-    .headerDivider {
-        width: 60%;
-        max-width: 320px;
-    }
-
     .periodGrid {
-        gap: 0.75rem;
-        padding: 0.75rem 0 0 0;
+        gap: 0.6rem;
     }
 
     .slotsList {
         grid-template-columns: 1fr;
-        padding: 0.75rem 0 0 0;
     }
 
     .slotTime {
-        font-size: 1.2rem;
-    }
-
-    .cardIcon {
-        width: 48px;
-        height: 48px;
-        min-width: 48px;
-        border-radius: 10px;
+        font-size: 1.05rem;
     }
 }

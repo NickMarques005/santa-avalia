@@ -1,7 +1,7 @@
 import React from "react";
 import { FcGoogle } from "react-icons/fc";
 import { MdOutlineEmail } from "react-icons/md";
-import { ProviderType } from "@/shared/types/auth/authProvider.types";
+import { ProviderId } from "@/shared/types/auth/authProvider.types";
 import images from "@/shared/utils/ui/images/images";
 import styles from "./ProviderBadge.module.scss";
 import clsx from "clsx";
@@ -10,20 +10,20 @@ interface ProviderConfig {
   label: string;
 }
 
-const PROVIDER_CONFIG: Record<ProviderType, ProviderConfig> = {
-  google: {
+const PROVIDER_CONFIG: Record<ProviderId, ProviderConfig> = {
+  "google.com": {
     label: "Google",
   },
-  microsoft: {
+  "microsoft.com": {
     label: "Microsoft",
   },
-  "email&password": {
+  "password": {
     label: "E-mail",
   },
 };
 
 interface ProviderBadgeProps {
-  provider: ProviderType;
+  provider: ProviderId;
   showLabel?: boolean;
   size?: "sm" | "md" | "lg";
   variant?: "default" | "plain";
@@ -44,10 +44,10 @@ const ProviderBadge: React.FC<ProviderBadgeProps> = ({
 
   const renderIcon = () => {
     switch (provider) {
-      case "google":
+      case "google.com":
         return <FcGoogle size={iconSize} />;
 
-      case "microsoft":
+      case "microsoft.com":
         return (
           <img
             src={images.authentication_images.single_signon_microsoft_icon}
@@ -58,7 +58,7 @@ const ProviderBadge: React.FC<ProviderBadgeProps> = ({
           />
         );
 
-      case "email&password":
+      case "password":
         return <MdOutlineEmail size={iconSize} />;
 
       default:

@@ -9,17 +9,16 @@ interface FetchPaginationArgs {
   query: Record<string, any>;
 }
 
-export async function fetchPagination<T>({
+export async function fetchPagination<T, TMeta = undefined>({
   endpoint,
   query,
-}: FetchPaginationArgs): Promise<PaginatedResult<T>> {
+}: FetchPaginationArgs): Promise<PaginatedResult<T, TMeta>> {
   const payload = await makeRequest<PaginatedResponse<T>>({
     endpoint,
     method: "GET",
     queryParams: query,
   });
 
-  // payload segue seu Response<T> do backend: { success, data, meta, ... }
   if (!payload || !payload.success) {
     const err =
       (payload && (payload.error || payload.message)) || "Erro na requisição";
@@ -27,19 +26,25 @@ export async function fetchPagination<T>({
   }
 
   const data = payload.data ?? [];
-  const meta = payload.meta ?? {
+  const rawMeta = payload.meta ?? {
     page: (query.page as number) ?? 1,
     limit: (query.limit as number) ?? data.length,
     total: data.length,
   };
 
-  const hasMore = meta.page * meta.limit < meta.total;
+  const { page, limit, total, totalPages: _tp, ...extraMeta } =
+    rawMeta as any;
+  const hasMore = page * limit < total;
+
   return {
     data,
     hasMore,
-    nextPage: hasMore ? meta.page + 1 : undefined,
-    page: meta.page,
-    limit: meta.limit,
-    total: meta.total,
+    nextPage: hasMore ? page + 1 : undefined,
+    page,
+    limit,
+    total,
+    // Passa campos extras do meta (ex: counts) quando presentes; undefined caso contrário
+    meta: (Object.keys(extraMeta).length > 0 ? extraMeta : undefined) as
+      TMeta extends undefined ? undefined : TMeta,
   };
 }

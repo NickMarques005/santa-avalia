@@ -1,5 +1,5 @@
 
-import { DefaultRequestError } from "@/shared/types/api/default-error";
+import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import { isApiErrorResponse } from "@/shared/types/type-guards/isApiErrorResponse";
 
 export default function getRequestErrorMessage(err: unknown): string {

@@ -14,7 +14,6 @@ import {
   appSidebarToolsOptions,
 } from "@/shared/constants/options/sidebar/AppSidebar.options";
 import { useAppSidebar } from "@/features/app/contexts/AppSidebarContext";
-import UserNotificationsPopover from "@/features/notifications/components/UserNotificationsPopover";
 import PublicMenuPopover from "@/shared/components/overlay/popover/PublicMenuPopover";
 import MobileAppHeader from "@/shared/components/navigation/header/MobileAppHeader";
 import useScrollbarWidth from "@/shared/hooks/ui/scroll/useScrollbarWidth";
@@ -29,6 +28,8 @@ import {
   AppLayoutContext,
   DEFAULT_APP_LAYOUT_CONFIG,
 } from "@/features/app/types/app-layout.types";
+import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext";
+import NotificationController from "@/features/notifications/controller/NotificationController";
 
 const AppLayout: React.FC = () => {
   const { user } = useUser();
@@ -38,6 +39,7 @@ const AppLayout: React.FC = () => {
   const [layoutConfig, setLayoutConfig] = useState<AppLayoutConfig>(
     DEFAULT_APP_LAYOUT_CONFIG,
   );
+  const { unreadCount } = useNotifications();
 
   const updateConfig = useCallback((newConfig: Partial<AppLayoutConfig>) => {
     setLayoutConfig((prev) => ({ ...prev, ...newConfig }));
@@ -65,8 +67,8 @@ const AppLayout: React.FC = () => {
   const publicToggle = toggles["public"];
   const menuToggle = toggles["menu"];
 
-  // Contadores (em produção, viriam do estado global)
-  const notificationsCount = 12;
+  // Contadores
+  const notificationsCount = unreadCount;
   const unreadChatCount = 2;
 
   // Memoizar togglesState para o header
@@ -208,7 +210,7 @@ const AppLayout: React.FC = () => {
 
         {/* Notifications Popover */}
         {notificationsToggle && (
-          <UserNotificationsPopover
+          <NotificationController
             isOpen={notificationsToggle.isOpen ?? false}
             onClose={notificationsToggle.close}
             triggerRef={notificationsToggle.triggerRef}

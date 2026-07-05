@@ -1,0 +1,21 @@
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.sticky {
+    position: sticky;
+}
+
+.gap-sm {
+    gap: 0.75rem;
+}
+
+.gap-md {
+    gap: 1rem;
+}
+
+.gap-lg {
+    gap: 1.5rem;
+}

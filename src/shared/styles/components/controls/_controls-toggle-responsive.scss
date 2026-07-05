@@ -1,0 +1,10 @@
+.toggle-compact-responsive {
+    @include is-mobile-large-down {
+        --icon-btn-size: #{$size-xxs-height} !important;
+
+        :global(svg) {
+            width: 12px !important;
+            height: 12px !important;
+        }
+    }
+}

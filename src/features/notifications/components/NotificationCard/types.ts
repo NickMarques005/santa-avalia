@@ -1,9 +1,12 @@
-import { NotificationStructure } from "@/shared/types/features/notification/notification.types";
+import { NotificationData } from "@/shared/types/features/notification/notification.types";
+import type { IconType } from "react-icons";
+
 export interface NotificationCardProps {
-  notification: NotificationStructure;
+  notification: NotificationData;
   isLastItem: boolean;
+  onMarkAsRead: (id: string) => void;
 }
-export type NotificationType = 'chat' | 'form' | 'event' | 'solicitation' | 'update';
+
 export interface NotificationTypeProps {
-  icon: ReactNode;
+  icon: IconType;
 }

@@ -8,4 +8,6 @@ export interface InfoMessageProps {
   compact?: boolean;
   hasIcon?: boolean;
   iconSize?: number;
+  dismissible?: boolean;
+  onDismiss?: () => void;
 }

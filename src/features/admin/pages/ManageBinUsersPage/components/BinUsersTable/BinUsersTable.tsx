@@ -4,11 +4,18 @@ import MuiBaseTable from "@/shared/mui/components/table/MuiBaseTable";
 import { BinUsersTableProps } from "./types";
 import { AppUser } from "@/shared/types/user/user.types";
 import NoBinUsersFoundFallback from "../NoBinUsersFoundFallback";
+import { GridPaginationModel } from "@mui/x-data-grid";
 
-const BinUsersTable: React.FC<BinUsersTableProps> = ({
+export interface BinUsersTableExtendedProps extends BinUsersTableProps {
+  paginationModel:         GridPaginationModel;
+  onPaginationModelChange: (model: GridPaginationModel) => void;
+}
+
+const BinUsersTable: React.FC<BinUsersTableExtendedProps> = ({
   columns,
   columnVisibilityModel,
   users,
+  totalItems,
   isLoading = false,
   onRowClick,
   height = "100%",
@@ -16,15 +23,21 @@ const BinUsersTable: React.FC<BinUsersTableProps> = ({
   isFilterActive = false,
   deletingId,
   restoringId,
+  deletingIds,
+  restoringIds,
   isTabletDown = false,
+  paginationModel,
+  onPaginationModelChange,
 }) => {
   return (
     <MuiBaseTable<AppUser>
       columns={columns}
       columnVisibilityModel={columnVisibilityModel}
       rows={users}
-      total={users.length}
-      initialPageSize={10}
+      total={totalItems}
+      paginationMode="server"
+      paginationModel={paginationModel}
+      onPaginationModelChange={onPaginationModelChange}
       pageSizeOptions={[10, 25, 50]}
       onRowClick={onRowClick}
       loading={isLoading}
@@ -36,12 +49,18 @@ const BinUsersTable: React.FC<BinUsersTableProps> = ({
       }
       getRowClassName={(params) => {
         const classes: string[] = [];
-        if (params.row.id === deletingId || params.row.id === restoringId) {
+        const id = params.row.id;
+        // Aplica loading na row para qualquer operação em andamento
+        if (
+          id === deletingId  || deletingIds?.has(id)  ||
+          id === restoringId || restoringIds?.has(id)
+        ) {
           classes.push(styles.rowLoading);
         }
         if (isTabletDown) classes.push(styles.mobileRow);
         return classes.join(" ");
       }}
+      loadingScheme={"admin"}
     />
   );
 };

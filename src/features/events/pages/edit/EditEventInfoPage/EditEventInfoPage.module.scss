@@ -1,0 +1,40 @@
+.pageGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+
+.fullRow {
+    width: 100%;
+}
+
+.twoCol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+
+    @include is-tablet-large-down {
+        grid-template-columns: 1fr;
+    }
+}
+
+.threeCol {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+
+    @include is-laptop-down {
+        grid-template-columns: 1fr 1fr;
+
+        > :last-child {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @include is-tablet-large-down {
+        grid-template-columns: 1fr;
+    }
+}

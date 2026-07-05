@@ -37,6 +37,10 @@ const generic_images = {
   illustration: {
     slider_card_background_illustraton:
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/slider-background-illustration.webp",
+    background_map_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/background-map-illustration.webp?updatedAt=1780424500411",
+    featured_event_background:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/featured-event-background.webp?updatedAt=1781632513430",
   },
 };
 
@@ -51,6 +55,32 @@ const home_images = {
   },
 };
 
+const popup_images = {
+  onboarding: {
+    book: "/images/popup/onboarding/onboarding-modal-feature-book-icon.png",
+    database:
+      "/images/popup/onboarding/onboarding-modal-feature-database-icon.png",
+    evaluation:
+      "/images/popup/onboarding/onboarding-modal-feature-evaluation-icon.png",
+    event: "/images/popup/onboarding/onboarding-modal-feature-event-icon.png",
+    help: "/images/popup/onboarding/onboarding-modal-feature-help-icon.png",
+    project:
+      "/images/popup/onboarding/onboarding-modal-feature-project-icon.png",
+    report: "/images/popup/onboarding/onboarding-modal-feature-report-icon.png",
+    support:
+      "/images/popup/onboarding/onboarding-modal-feature-support-icon.png",
+    users: "/images/popup/onboarding/onboarding-modal-feature-users-icon.png",
+    activity:
+      "/images/popup/onboarding/onboarding-modal-feature-activity-icon.png",
+    management:
+      "/images/popup/onboarding/onboarding-modal-feature-management-icon.png",
+    security:
+      "/images/popup/onboarding/onboarding-modal-feature-security-icon.png",
+    hero_section_background:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/onboarding-hero-section-background-image.png?updatedAt=1779320971038",
+  },
+};
+
 const state_images = {
   illustrations: {
     // Large
@@ -60,6 +90,8 @@ const state_images = {
       "/images/state/illustrations/large-no-message-illustration.webp",
     large_no_notification:
       "/images/state/illustrations/large-no-notification-illustration.webp",
+    large_no_event:
+      "/images/state/illustrations/large-no-event-illustration.webp",
     large_not_found:
       "/images/state/illustrations/large-not-found-illustration.webp",
 
@@ -99,6 +131,12 @@ const state_images = {
     small_upload_failed:
       "/images/state/illustrations/small-upload-failed-illustration.webp",
   },
+};
+
+const desktop_images = {
+  my_events_banner: "/images/desktop/desktop-my-events-banner.png",
+  my_evaluations_banner: "/images/desktop/desktop-my-evaluations-banner.png",
+  my_forms_banner: "/images/desktop/desktop-my-forms-banner.png",
 };
 
 const form_images = {
@@ -181,6 +219,8 @@ const authentication_images = {
     "/images/authentication/single-signon-microsoft-icon.webp",
   single_signon_unisanta_icon:
     "/images/authentication/single-signon-unisanta-icon.webp",
+  reactivation_account_confirm_illustration:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/reactivation-account-confirm-illustration.webp",
 };
 
 export default {
@@ -192,4 +232,6 @@ export default {
   chat_images,
   form_images,
   home_images,
+  popup_images,
+  desktop_images,
 };

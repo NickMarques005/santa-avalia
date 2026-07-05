@@ -11,7 +11,8 @@ const ContentSection: React.FC<ContentSectionProps> = ({
   className,
   groupIcon: GroupIcon,
   groupIconSize = 18,
-  groupIconColor = "#666",
+  groupIconColor = "currentColor",
+  showIconWrapper = false,
   hasDivider = false,
   headerSmallContent,
   headerClassName,
@@ -19,7 +20,13 @@ const ContentSection: React.FC<ContentSectionProps> = ({
 }) => {
   const renderIcon = () => {
     if (!GroupIcon) return null;
-    return <GroupIcon size={groupIconSize} color={groupIconColor} />;
+    return showIconWrapper ? (
+      <div className={styles.iconWrapper}>
+        <GroupIcon size={groupIconSize} color={groupIconColor} />
+      </div>
+    ) : (
+      <GroupIcon size={groupIconSize} color={groupIconColor} />
+    );
   };
 
   const hasHeader = title || description || headerSmallContent;

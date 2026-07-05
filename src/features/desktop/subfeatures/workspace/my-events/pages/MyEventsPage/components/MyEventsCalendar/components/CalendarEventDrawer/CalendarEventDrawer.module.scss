@@ -1,0 +1,136 @@
+.drawer {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.media {
+  position: relative;
+  width: 200px;
+  min-width: 200px;
+  align-self: stretch;
+}
+
+.mediaImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mediaGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--gradient-from), var(--gradient-to));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 0;
+}
+
+.contentHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.statusBadge {
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.eventName {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1f1f1f;
+  margin: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.infoIcon {
+  flex-shrink: 0;
+  color: #aaa;
+}
+
+.infoText {
+  color: #555;
+  font-size: 13px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  margin-top: 16px;
+  border-top: 1px solid #f3f4f6;
+  color: #c62828;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+  transition: opacity 0.12s ease;
+
+  &:hover {
+    opacity: 0.75;
+  }
+}
+
+@include is-tablet-down {
+  .drawer {
+    flex-direction: column;
+  }
+
+  .media {
+    width: 100%;
+    min-width: 0;
+    height: 140px;
+  }
+
+  .content {
+    padding: 16px 16px 0;
+  }
+
+  .eventName {
+    font-size: 16px;
+  }
+
+  .footer {
+    padding: 10px 0;
+    margin-top: 12px;
+  }
+}

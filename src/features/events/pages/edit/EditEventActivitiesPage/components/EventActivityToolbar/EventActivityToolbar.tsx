@@ -115,7 +115,6 @@ const EventActivityToolbar: React.FC<EventActivityToolbarProps> = ({
         </div>
 
         <ActionDropdown
-          variant="toggle-icon-light"
           ariaLabel="Mais ações"
           iconSize={20}
           actions={[

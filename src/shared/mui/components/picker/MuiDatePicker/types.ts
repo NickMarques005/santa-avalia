@@ -1,13 +1,34 @@
-import { SxProps, TextFieldProps, Theme } from "@mui/material";
+import { SxProps, Theme } from "@mui/material";
+import { Control, FieldPath, FieldValues } from "react-hook-form";
 
-export type MuiDatePickerProps<TFormValues> = {
-  name: keyof TFormValues & string;
-  control: any;
+export interface MuiDatePickerProps<
+  TFieldValues extends FieldValues = FieldValues,
+> {
+  name: FieldPath<TFieldValues>;
+  control: Control<TFieldValues>;
   label?: string;
+  placeholder?: string;
   disablePast?: boolean;
   minDate?: string;
-  textFieldSx?: SxProps<Theme>;
-  slotProps?: {
-    textField?: TextFieldProps;
-  };
-};
+  maxDate?: string;
+  disabled?: boolean;
+  showTitle?: boolean;
+  title?: string;
+  titleColor?: "default" | "light" | "dark" | "custom";
+  theme?:
+    | "default"
+    | "settings"
+    | "form"
+    | "light"
+    | "ocean"
+    | "dark-default"
+    | "dark-admin"
+    | string;
+  variant?: "default" | "flat" | string;
+  maxWidth?: string;
+  errorMessage?: string;
+  showErrorBalloon?: boolean;
+  errorMessageColor?: "light" | "default" | string;
+  errorMessagePosition?: "right" | "left";
+  sx?: SxProps<Theme>;
+}

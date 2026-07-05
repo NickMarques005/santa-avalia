@@ -92,41 +92,169 @@ export const mockAcademicEvent: AcademicEvent = {
 export const mockEventCompactResources: EventCompactResources = {
   projects: {
     items: [
-      { id: "proj-1", name: "Sistema de Gerenciamento Escolar", status: "submitted" },
-      { id: "proj-2", name: "App de Monitoramento Ambiental", status: "presented" },
-      { id: "proj-3", name: "Plataforma de E-learning", status: "submitted" },
-      { id: "proj-4", name: "Sistema de IoT para Smart Home", status: "draft" },
-      { id: "proj-5", name: "Aplicativo de Saúde Mental", status: "presented" },
+      {
+        id: "proj-1",
+        name: "Sistema de Gerenciamento Escolar",
+        status: "submitted",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80",
+      },
+      {
+        id: "proj-2",
+        name: "App de Monitoramento Ambiental",
+        status: "presented",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&q=80",
+      },
+      {
+        id: "proj-3",
+        name: "Plataforma de E-learning",
+        status: "submitted",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&q=80",
+      },
+      {
+        id: "proj-4",
+        name: "Sistema de IoT para Smart Home",
+        status: "draft",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1558002038-1055907df827?w=500&q=80",
+      },
+      {
+        id: "proj-5",
+        name: "Aplicativo de Saúde Mental",
+        status: "presented",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&q=80",
+      },
     ],
     total: 25,
   },
-  evaluations: {
+
+  forms: {
     items: [
-      { id: "eval-1", title: "Avaliação Final - Projeto 1", projectName: "Sistema Escolar", finalGrade: 9.5, status: "completed" },
-      { id: "eval-2", title: "Avaliação Parcial - Projeto 2", projectName: "App Ambiental", finalGrade: 8.7, status: "completed" },
-      { id: "eval-3", title: "Apresentação - Projeto 3", projectName: "E-learning", finalGrade: 9.2, status: "in_progress" },
-      { id: "eval-4", title: "Avaliação Final - Projeto 4", projectName: "IoT Smart Home", status: "available" },
-      { id: "eval-5", title: "Defesa - Projeto 5", projectName: "Saúde Mental", finalGrade: 9.8, status: "completed" },
+      {
+        id: "form-101",
+        title: "Formulário de Avaliação Técnica",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=500&q=80",
+      },
+      {
+        id: "form-201",
+        title: "Avaliação de Apresentação Oral",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=500&q=80",
+      },
+      {
+        id: "form-401",
+        title: "Rubrica de Poster Científico",
+      },
     ],
-    total: 18,
+    total: 7,
   },
+
   disciplines: {
     items: [
-      { id: "disc-1", name: "Engenharia de Software" },
-      { id: "disc-2", name: "Banco de Dados" },
-      { id: "disc-3", name: "Inteligência Artificial" },
-      { id: "disc-4", name: "Desenvolvimento Mobile" },
-      { id: "disc-5", name: "Redes de Computadores" },
+      {
+        id: "disc-1",
+        name: "Engenharia de Software",
+        imageUrl:
+          "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&q=80",
+      },
+      {
+        id: "disc-2",
+        name: "Banco de Dados",
+        // sem imageUrl → mostra initial "B" no card regular
+      },
+      {
+        id: "disc-3",
+        name: "Inteligência Artificial",
+        imageUrl:
+          "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500&q=80",
+      },
+      {
+        id: "disc-4",
+        name: "Desenvolvimento Mobile",
+        // sem imageUrl → mostra initial "D"
+      },
+      {
+        id: "disc-5",
+        name: "Redes de Computadores",
+        imageUrl:
+          "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80",
+      },
     ],
     total: 12,
   },
+
+  evaluations: {
+    items: [
+      {
+        id: "eval-1",
+        title: "Avaliação Final - Projeto 1",
+        projectName: "Sistema Escolar",
+        finalGrade: 9.5,
+        status: "completed",
+        projectAvatarUrl:
+          "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80",
+      },
+      {
+        id: "eval-2",
+        title: "Avaliação Parcial - Projeto 2",
+        projectName: "App Ambiental",
+        finalGrade: 8.7,
+        status: "completed",
+        projectAvatarUrl:
+          "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&q=80",
+      },
+      {
+        id: "eval-3",
+        title: "Apresentação - Projeto 3",
+        projectName: "E-learning",
+        finalGrade: 9.2,
+        status: "in_progress",
+      },
+    ],
+    total: 18,
+  },
+
   reports: {
     items: [
-      { id: "rep-1", title: "Relatório Geral de Avaliações", status: "ready", format: "pdf" },
-      { id: "rep-2", title: "Análise de Desempenho por Disciplina", status: "ready", format: "xlsx" },
-      { id: "rep-3", title: "Estatísticas de Participação", status: "scheduled", format: "csv" },
-      { id: "rep-4", title: "Notas Finais Consolidadas", status: "ready", format: "pdf" },
-      { id: "rep-5", title: "Relatório de Projetos Submetidos", status: "draft", format: "xlsx" },
+      {
+        id: "rep-1",
+        title: "Relatório Geral de Avaliações",
+        type: "evaluation",
+        status: "ready",
+        format: "pdf",
+      },
+      {
+        id: "rep-2",
+        title: "Análise de Desempenho por Disciplina",
+        type: "comparative",
+        status: "ready",
+        format: "xlsx",
+      },
+      {
+        id: "rep-3",
+        title: "Estatísticas de Participação",
+        type: "event",
+        status: "requested",
+        format: "csv",
+      },
+      {
+        id: "rep-4",
+        title: "Notas Finais Consolidadas",
+        type: "evaluation",
+        status: "ready",
+        format: "pdf",
+      },
+      {
+        id: "rep-5",
+        title: "Relatório de Projetos Submetidos",
+        type: "project",
+        status: "ready",
+        format: "xlsx",
+      },
     ],
     total: 8,
   },
@@ -137,15 +265,14 @@ export function makeEventMockWithSlug(slug?: string): AcademicEvent {
   return { ...mockAcademicEvent, slug };
 }
 
-export async function fetchEventCompactResources(
-): Promise<EventCompactResources> {
+export async function fetchEventCompactResources(): Promise<EventCompactResources> {
   await new Promise((resolve) => setTimeout(resolve, 300));
   return mockEventCompactResources;
 }
 
 export async function fetchEventProjects(
   eventId?: string,
-  opts?: { page?: number; pageSize?: number }
+  opts?: { page?: number; pageSize?: number },
 ): Promise<{ items: Project[]; total: number }> {
   await new Promise((resolve) => setTimeout(resolve, 350));
 
@@ -155,22 +282,30 @@ export async function fetchEventProjects(
     {
       id: "proj-1",
       name: "Sistema de Gerenciamento Escolar",
-      image: undefined,
+      avatarUrl:
+        "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80",
       description: "Projeto para gestão acadêmica",
       groupMembers: [
-        { id: "u-01", name: "João Doe", email: "jdoe@example.com", isLeader: true },
+        {
+          id: "u-01",
+          name: "João Doe",
+          email: "jdoe@example.com",
+          isLeader: true,
+        },
         { id: "u-02", name: "Maria Silva", email: "maria@example.com" },
       ],
-      formIds: ["form-101", "form-102", "form-103"],           // mais forms
-      evaluationIds: ["eval-101", "eval-102"],                // avaliações linkadas
+      formIds: ["form-101", "form-102", "form-103"], // mais forms
+      evaluationIds: ["eval-101", "eval-102"], // avaliações linkadas
       eventId: eventId ?? "evt-mock-001",
-      disciplineIds: ["disc-1", "disc-2"],                    // múltiplas disciplinas
+      disciplineIds: ["disc-1", "disc-2"], // múltiplas disciplinas
       totalGrade: 89.4,
       status: "submitted",
-      submissionDate: new Date(baseDate - 1000 * 60 * 60 * 24 * 3).toISOString(),
+      submissionDate: new Date(
+        baseDate - 1000 * 60 * 60 * 24 * 3,
+      ).toISOString(),
       compactDisciplines: [
         { id: "disc-1", name: "Engenharia de Software" },
-        { id: "disc-2", name: "Banco de Dados" }
+        { id: "disc-2", name: "Banco de Dados" },
       ],
       createdAt: new Date(baseDate - 1000 * 60 * 60 * 24 * 30).toISOString(),
       updatedAt: new Date(baseDate - 1000 * 60 * 60 * 24 * 2).toISOString(),
@@ -178,7 +313,8 @@ export async function fetchEventProjects(
     {
       id: "proj-2",
       name: "App de Monitoramento Ambiental",
-      image: undefined,
+      avatarUrl:
+        "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&q=80",
       description: "App mobile para monitoramento de parâmetros ambientais",
       groupMembers: [{ id: "u-03", name: "Pedro Almeida", isLeader: true }],
       formIds: ["form-201"],
@@ -187,7 +323,9 @@ export async function fetchEventProjects(
       disciplineIds: ["disc-3"],
       totalGrade: 92.1,
       status: "presented",
-      submissionDate: new Date(baseDate - 1000 * 60 * 60 * 24 * 10).toISOString(),
+      submissionDate: new Date(
+        baseDate - 1000 * 60 * 60 * 24 * 10,
+      ).toISOString(),
       compactDisciplines: [{ id: "disc-3", name: "Inteligência Artificial" }],
       createdAt: new Date(baseDate - 1000 * 60 * 60 * 24 * 40).toISOString(),
       updatedAt: new Date(baseDate - 1000 * 60 * 60 * 24 * 5).toISOString(),
@@ -196,10 +334,11 @@ export async function fetchEventProjects(
       id: "proj-3",
       name: "Plataforma de E-learning",
       image: undefined,
-      description: "Plataforma com conteúdo interativo e avaliações automatizadas",
+      description:
+        "Plataforma com conteúdo interativo e avaliações automatizadas",
       groupMembers: [
         { id: "u-01", name: "João Doe" },
-        { id: "u-02", name: "Maria Silva" }
+        { id: "u-02", name: "Maria Silva" },
       ],
       formIds: ["form-301", "form-302"],
       evaluationIds: [], // ainda sem avaliações
@@ -210,7 +349,7 @@ export async function fetchEventProjects(
       submissionDate: null,
       compactDisciplines: [
         { id: "disc-2", name: "Banco de Dados" },
-        { id: "disc-4", name: "Desenvolvimento Mobile" }
+        { id: "disc-4", name: "Desenvolvimento Mobile" },
       ],
       createdAt: new Date(baseDate - 1000 * 60 * 60 * 24 * 5).toISOString(),
       updatedAt: new Date(baseDate - 1000 * 60 * 60 * 24 * 1).toISOString(),
@@ -227,10 +366,12 @@ export async function fetchEventProjects(
       disciplineIds: ["disc-4", "disc-5"],
       totalGrade: 78.2,
       status: "submitted",
-      submissionDate: new Date(baseDate - 1000 * 60 * 60 * 24 * 12).toISOString(),
+      submissionDate: new Date(
+        baseDate - 1000 * 60 * 60 * 24 * 12,
+      ).toISOString(),
       compactDisciplines: [
         { id: "disc-4", name: "Desenvolvimento Mobile" },
-        { id: "disc-5", name: "Redes de Computadores" }
+        { id: "disc-5", name: "Redes de Computadores" },
       ],
       createdAt: new Date(baseDate - 1000 * 60 * 60 * 24 * 60).toISOString(),
       updatedAt: new Date(baseDate - 1000 * 60 * 60 * 24 * 7).toISOString(),
@@ -238,7 +379,8 @@ export async function fetchEventProjects(
     {
       id: "proj-5",
       name: "Aplicativo de Saúde Mental",
-      image: undefined,
+      avatarUrl:
+        "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&q=80",
       description: "App com recursos de suporte e acompanhamento",
       groupMembers: [{ id: "u-05", name: "Lucas Martins" }],
       formIds: ["form-501"],
@@ -247,7 +389,9 @@ export async function fetchEventProjects(
       disciplineIds: ["disc-6"],
       totalGrade: 88.0,
       status: "presented",
-      submissionDate: new Date(baseDate - 1000 * 60 * 60 * 24 * 20).toISOString(),
+      submissionDate: new Date(
+        baseDate - 1000 * 60 * 60 * 24 * 20,
+      ).toISOString(),
       compactDisciplines: [{ id: "disc-6", name: "Psicologia Aplicada" }],
       createdAt: new Date(baseDate - 1000 * 60 * 60 * 24 * 80).toISOString(),
       updatedAt: new Date(baseDate - 1000 * 60 * 60 * 24 * 3).toISOString(),
@@ -267,14 +411,14 @@ export async function fetchEventProjects(
       submissionDate: null,
       compactDisciplines: [
         { id: "disc-1", name: "Engenharia de Software" },
-        { id: "disc-3", name: "Inteligência Artificial" }
+        { id: "disc-3", name: "Inteligência Artificial" },
       ],
       createdAt: new Date(baseDate - 1000 * 60 * 60 * 24 * 15).toISOString(),
       updatedAt: new Date(baseDate - 1000 * 60 * 60 * 24 * 2).toISOString(),
     },
   ];
 
-  const total = 25
+  const total = 25;
 
   return { items: projects, total };
 }

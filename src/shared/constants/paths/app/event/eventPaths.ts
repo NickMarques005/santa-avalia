@@ -5,7 +5,7 @@ const ROOT = AppPaths.EVENTS ?? "eventos";
 export const EventPaths = {
   ROOT,
   SLUG_ROUTE: `${ROOT}/:slug`,
-  EDIT_PREFIX: "editar",
+  EDIT_PREFIX: "editor",
   LIVE_PREFIX: "em-andamento",
 } as const;
 
@@ -15,7 +15,7 @@ export type EventPathKey = keyof typeof EventPaths;
  * CompleteEventPaths: caminhos completos com leading slash e com prefixo BASE_APP_PATH
  * - ROOT => "/app/eventos"
  * - SLUG_ROUTE => "/app/eventos/:slug"
- * - EDIT_PREFIX => "/app/eventos/editar"
+ * - EDIT_PREFIX => "/app/eventos/editor"
  * - LIVE_PREFIX => "/app/eventos/em-andamento"
  */
 export const CompleteEventPaths: Record<EventPathKey, string> = Object.fromEntries(

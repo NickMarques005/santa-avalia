@@ -18,7 +18,7 @@ export const DefaultEventForm: CreateEventFormValues = {
   organizerIds: [],
   memberIds: [],
 
-  // period (start/end empty = single-day not set)
+  // period (start/end vazio = single-day não setado, slots vazio = sem definição de vagas)
   period: {
     startDate: null,
     endDate: null,

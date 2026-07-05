@@ -7,17 +7,13 @@ const DEFAULT_TITLE = "Nenhum item encontrado.";
 const DEFAULT_DESCRIPTION = "Oops! Parece que não há nada aqui.";
 const DEFAULT_ICON = <FiInbox aria-hidden="true" />;
 
-// Função para detectar o tipo de ícone
 const detectIconType = (
   icon: React.ReactNode,
 ): "react-icon" | "emoji" | "custom" => {
   if (typeof icon === "string") {
-    // Detecta emojis (caracteres Unicode de emoji)
     const emojiRegex = /[\p{Emoji}\p{Emoji_Presentation}]/u;
     return emojiRegex.test(icon) ? "emoji" : "custom";
   }
-
-  // Verifica se é um elemento React com span contendo emoji
   if (
     icon &&
     typeof icon === "object" &&
@@ -26,8 +22,7 @@ const detectIconType = (
   ) {
     return "emoji";
   }
-
-  // Padrão para ícones de bibliotecas como react-icons
+  // Assumindo que qualquer outro tipo de ReactNode é um ícone React
   return "react-icon";
 };
 
@@ -36,6 +31,7 @@ export default function EmptyStateFallback({
   description,
   icon,
   iconType,
+  iconImgBackground,
   illustrationSrc,
   illustrationAlt = "Ilustração de fallback",
   size = "medium",
@@ -46,14 +42,12 @@ export default function EmptyStateFallback({
   circularBackgroundClassName,
   centered = true,
   role = "status",
+  style,
   "aria-live": ariaLive = "polite",
 }: EmptyStateFallbackProps) {
-  // Detecta o tipo de ícone automaticamente se não for especificado
   const detectedIconType =
     iconType ?? (icon ? detectIconType(icon) : "react-icon");
 
-  // Se tiver ilustração, por padrão não colocamos background circular
-  // Para emojis, também não usa background circular por padrão
   const useCircularBackground =
     typeof showCircularBackground === "boolean"
       ? showCircularBackground
@@ -73,10 +67,16 @@ export default function EmptyStateFallback({
     styles.emptyState__iconWrap,
     styles[`emptyState__iconWrap--${detectedIconType}`],
     !useCircularBackground && styles["emptyState__iconWrap--noBg"],
+    iconImgBackground && styles["emptyState__iconWrap--withImgBg"],
   );
 
   return (
-    <div role={role} aria-live={ariaLive} className={containerClass}>
+    <div
+      role={role}
+      aria-live={ariaLive}
+      className={containerClass}
+      style={style}
+    >
       <div className={styles.emptyState__visual}>
         {illustrationSrc ? (
           <div
@@ -97,7 +97,16 @@ export default function EmptyStateFallback({
             />
           </div>
         ) : (
-          <div className={iconWrapClass} aria-hidden="true">
+          <div
+            className={iconWrapClass}
+            aria-hidden="true"
+            // background-image aplicado via style inline quando fornecido
+            style={
+              iconImgBackground
+                ? { backgroundImage: `url(${iconImgBackground})` }
+                : undefined
+            }
+          >
             {chosenIcon}
           </div>
         )}

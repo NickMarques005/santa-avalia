@@ -160,7 +160,6 @@ const InlineImageField: React.FC<InlineImageFieldProps> = ({
               iconSize={25}
               actions={inlineImageActionDropdownOptions}
               onSelect={handleActionSelect}
-              variant="toggle-icon-light"
               radius="circle"
               ariaLabel="Opções da imagem"
               dropdownMaxWidth={220}

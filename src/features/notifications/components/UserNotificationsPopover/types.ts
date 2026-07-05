@@ -1,5 +1,11 @@
-import { Placement } from "@floating-ui/react";
-import { CSSProperties, RefObject } from "react";
+import {
+  NotificationData,
+  NotificationType,
+  NotificationCategoryFilter,
+  NotificationReadFilter,
+} from "@/shared/types/features/notification/notification.types";
+import type { Placement } from "@floating-ui/react";
+import type { CSSProperties, RefObject } from "react";
 
 export interface UserNotificationsPopoverProps {
   isOpen: boolean;
@@ -7,4 +13,24 @@ export interface UserNotificationsPopoverProps {
   triggerRef?: RefObject<HTMLElement | null>;
   style?: CSSProperties;
   placement?: Placement;
+  // Dados
+  notifications: NotificationData<NotificationType>[];
+  isLoading: boolean;
+  isFetching: boolean;
+  isLoadingMore: boolean;
+  hasNextPage: boolean;
+  isMarkingAsRead: boolean;
+  isMarkingAllAsRead: boolean;
+  unreadCount: number;
+  // Ações de leitura
+  onMarkAsRead: (id: string) => void;
+  onMarkAllAsRead: () => void;
+  onMarkBatchAsRead: (ids: string[]) => void;
+  onLoadMore: () => void;
+  onRefetch: () => void;
+  // Filtros — controlados pelo NotificationController
+  categoryFilter: NotificationCategoryFilter;
+  readFilter: NotificationReadFilter;
+  onCategoryFilterChange: (value: NotificationCategoryFilter) => void;
+  onReadFilterChange: (value: NotificationReadFilter) => void;
 }

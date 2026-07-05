@@ -3,6 +3,7 @@ import baseStyles from "@shared-styles/sections/_desktop-section.module.scss";
 import styles from "./ManageBinUsersPage.module.scss";
 import useBinUserBehavior from "./hooks/useBinUserBehavior";
 import useBinUserManagementActions from "./hooks/useBinUserManagementActions";
+import { useBinUserSelection } from "./hooks/useBinUserSelection";
 import {
   getBinUsersColumns,
   getBinUsersColumnVisibility,
@@ -14,67 +15,112 @@ import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-pane
 import { LuTrash2, LuRotateCcw } from "react-icons/lu";
 import { textHighlight } from "@/shared/utils/string/textHighlight";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import { AppUser } from "@/shared/types/user/user.types";
 import ChooseExportThemeFloatingPanel from "@/features/export/components/ChooseExportThemeFloatingPanel";
 
 const ManageBinUsersPage: React.FC = () => {
   const { isTabletDown, isMobileLargeDown } = useResponsive();
 
+  // Dados e serviços
   const {
-    setBinUsers,
     filteredUsers,
-    deletedCount,
+    totalUsers,
     searchQuery,
     setSearchQuery,
-    isLoading,
-    handleUserClick,
+    isListLoading,
+    isListFetching,
+    paginationModel,
+    handlePaginationModelChange,
+    restoreUser,
+    restoreMany,
+    restoreAll,
+    permanentDelete,
+    permanentDeleteMany,
+    emptyBin,
   } = useBinUserBehavior();
 
-  const {
-    // Painéis
-    permanentDeletePanel,
-    restorePanel,
-    restoreAllPanel,
-    emptyBinPanel,
+  // Seleção — responsabilidade exclusiva de seleção de ids
+  const binSelection = useBinUserSelection();
 
-    // Handlers individuais
+  // Ações e UI
+  const {
+    // Restore individual
+    restorePanel,
+    restoringId,
     handleRestoreUser,
     handleConfirmRestore,
+
+    // Restore bulk
+    bulkRestorePanel,
+    restoringIds,
+    handleOpenBulkRestore,
+    handleConfirmBulkRestore,
+
+    // Restore all
+    restoreAllPanel,
+    isRestoringAll,
+    handleOpenRestoreAll,
+    handleConfirmRestoreAll,
+
+    // Permanent delete individual
+    permanentDeletePanel,
+    deletingId,
     handlePermanentDelete,
     handleConfirmPermanentDelete,
 
-    // Handlers em massa
-    handleRestoreAll,
-    handleConfirmRestoreAll,
-    handleEmptyBin,
+    // Permanent delete bulk
+    bulkPermanentDeletePanel,
+    deletingIds,
+    handleOpenBulkPermanentDelete,
+    handleConfirmBulkPermanentDelete,
+
+    // Empty bin
+    emptyBinPanel,
+    isEmptyingBin,
+    handleOpenEmptyBin,
     handleConfirmEmptyBin,
 
-    // Exportação
+    // Mobile
+    handleRowClick,
+
+    // Export
     handleExport,
     isExporting,
     isExportPanelOpen,
     confirmExport,
     closeExportPanel,
     selectedTheme,
-
-    // Loading/estado por linha
-    deletingId,
-    restoringId,
-    isRestoreAllLoading,
-    isEmptyBinLoading,
   } = useBinUserManagementActions({
-    setBinUsers,
     filteredUsers,
-    onRestore: (user: AppUser) => console.log("restaurado:", user),
-    onPermanentDelete: (id) => console.log("excluído permanentemente:", id),
-    onRestoreAll: () => console.log("todos restaurados"),
-    onEmptyBin: () => console.log("lixeira esvaziada"),
+    restoreUser,
+    restoreMany,
+    restoreAll,
+    permanentDelete,
+    permanentDeleteMany,
+    emptyBin,
+    onRestored: (id) => console.log("usuário restaurado:", id),
+    // Limpa seleção após bulk restore concluir, mantendo selectionMode ativo
+    onRestoredMany: (ids) => {
+      binSelection.clearSelection();
+      console.log("usuários restaurados:", ids);
+    },
+    onRestoredAll: () => console.log("todos restaurados"),
+    onDeleted: (id) => console.log("excluído permanentemente:", id),
+    // Limpa seleção após bulk delete concluir, mantendo selectionMode ativo
+    onDeletedMany: (ids) => {
+      binSelection.clearSelection();
+      console.log("excluídos permanentemente:", ids);
+    },
+    onEmptied: () => console.log("lixeira esvaziada"),
   });
 
+  // Tabela
   const columnVisibilityModel = useMemo(
     () => getBinUsersColumnVisibility({ isTabletDown, isMobileLargeDown }),
     [isTabletDown, isMobileLargeDown],
   );
+
+  // Há algum id selecionado — exibe opção "Limpar seleção" no header da coluna
+  const hasSelection = !binSelection.selection.isEmpty;
 
   const columns = useMemo(
     () =>
@@ -82,20 +128,39 @@ const ManageBinUsersPage: React.FC = () => {
         onRestore: handleRestoreUser,
         onPermanentDelete: handlePermanentDelete,
         deletingId,
+        deletingIds,
         restoringId,
+        restoringIds,
         isTabletDown,
+        selectionMode: binSelection.selectionMode,
+        onEnterSelectionMode: binSelection.enterSelectionMode,
+        onExitSelectionMode: binSelection.exitSelectionMode,
+        selectedIds: binSelection.selection.selectedIds,
+        onToggleSelect: binSelection.selection.toggle,
+        onClearSelection: binSelection.clearSelection,
+        onTogglePageSelection: () =>
+          binSelection.togglePageSelection(filteredUsers),
+        isPageFullySelected: binSelection.isPageFullySelected(filteredUsers),
+        hasSelection,
       }),
     [
       handleRestoreUser,
       handlePermanentDelete,
       deletingId,
+      deletingIds,
       restoringId,
+      restoringIds,
       isTabletDown,
+      binSelection,
+      filteredUsers,
+      hasSelection,
     ],
   );
 
-  const deleteTargetName = permanentDeletePanel.payload?.name ?? "este usuário";
+  const isFilterActive = searchQuery.length > 0;
+  const bulkCount = binSelection.selection.count;
   const restoreTargetName = restorePanel.payload?.name ?? "este usuário";
+  const deleteTargetName = permanentDeletePanel.payload?.name ?? "este usuário";
 
   return (
     <section className={baseStyles.container}>
@@ -104,39 +169,50 @@ const ManageBinUsersPage: React.FC = () => {
           <BinUsersHeader
             title="Lixeira de Usuários"
             subtitle="Usuários deletados que podem ser restaurados ou removidos permanentemente"
-            deletedUsers={deletedCount}
+            deletedUsers={totalUsers}
           />
 
           <div className={styles.contentBox}>
             <BinUsersControls
               searchQuery={searchQuery}
               setSearchQuery={setSearchQuery}
-              onRestoreAll={deletedCount > 0 ? handleRestoreAll : undefined}
-              onEmptyBin={deletedCount > 0 ? handleEmptyBin : undefined}
-              isRestoreAllLoading={isRestoreAllLoading}
-              isEmptyBinLoading={isEmptyBinLoading}
+              onRestoreAll={totalUsers > 0 ? handleOpenRestoreAll : undefined}
+              onEmptyBin={totalUsers > 0 ? handleOpenEmptyBin : undefined}
               onExport={() => handleExport("xlsx")}
+              isRestoreAllLoading={isRestoringAll}
+              isEmptyBinLoading={isEmptyingBin}
               isExporting={isExporting}
+              selectionMode={binSelection.selectionMode}
+              selectionCount={bulkCount}
+              onEnterSelectionMode={binSelection.enterSelectionMode}
+              onExitSelectionMode={binSelection.exitSelectionMode}
+              onBulkRestore={handleOpenBulkRestore}
+              onBulkDelete={handleOpenBulkPermanentDelete}
             />
 
             <BinUsersTable
               columns={columns}
               columnVisibilityModel={columnVisibilityModel}
               users={filteredUsers}
-              isLoading={isLoading}
-              onRowClick={isTabletDown ? handleUserClick : undefined}
+              totalItems={totalUsers}
+              isLoading={isListLoading || isListFetching}
+              onRowClick={isTabletDown ? handleRowClick : undefined}
               height="100%"
               maxHeight="100%"
-              isFilterActive={searchQuery.length > 0}
+              isFilterActive={isFilterActive}
               deletingId={deletingId}
+              deletingIds={deletingIds}
               restoringId={restoringId}
+              restoringIds={restoringIds}
               isTabletDown={isTabletDown}
+              paginationModel={paginationModel}
+              onPaginationModelChange={handlePaginationModelChange}
             />
           </div>
         </div>
       </div>
 
-      {/* Confirmar restaurar individual */}
+      {/* Painel de confirmação — restaurar individual */}
       <ConfirmationFloatingPanel
         isOpen={restorePanel.isOpen}
         onClose={restorePanel.close}
@@ -152,7 +228,44 @@ const ManageBinUsersPage: React.FC = () => {
         iconSize={32}
       />
 
-      {/* Confirmar excluir permanentemente individual */}
+      {/* Painel de confirmação — restaurar em massa */}
+      <ConfirmationFloatingPanel
+        isOpen={bulkRestorePanel.isOpen}
+        onClose={bulkRestorePanel.close}
+        onConfirm={() =>
+          handleConfirmBulkRestore(
+            Array.from(binSelection.selection.selectedIds),
+          )
+        }
+        title="Restaurar usuários selecionados"
+        description={textHighlight(
+          `Restaurar ${bulkCount} ${bulkCount === 1 ? "usuário selecionado" : "usuários selecionados"}? Eles voltarão à lista de usuários ativos.`,
+          [String(bulkCount)],
+        )}
+        confirmText={`Restaurar ${bulkCount === 1 ? "1 usuário" : `${bulkCount} usuários`}`}
+        cancelText="Cancelar"
+        icon={LuRotateCcw}
+        iconSize={32}
+      />
+
+      {/* Painel de confirmação — restaurar todos */}
+      <ConfirmationFloatingPanel
+        isOpen={restoreAllPanel.isOpen}
+        onClose={restoreAllPanel.close}
+        onConfirm={handleConfirmRestoreAll}
+        title="Restaurar todos os usuários"
+        description={textHighlight(
+          `Restaurar todos os usuários da lixeira? Eles voltarão para a lista de usuários.`,
+          [`todos`],
+        )}
+        confirmText="Restaurar todos"
+        cancelText="Cancelar"
+        icon={LuRotateCcw}
+        iconSize={32}
+        isLoading={isRestoringAll}
+      />
+
+      {/* Painel de confirmação — excluir permanentemente individual */}
       <ConfirmationFloatingPanel
         isOpen={permanentDeletePanel.isOpen}
         onClose={permanentDeletePanel.close}
@@ -169,37 +282,43 @@ const ManageBinUsersPage: React.FC = () => {
         iconSize={32}
       />
 
-      {/* Confirmar restaurar todos */}
+      {/* Painel de confirmação — excluir permanentemente em massa */}
       <ConfirmationFloatingPanel
-        isOpen={restoreAllPanel.isOpen}
-        onClose={restoreAllPanel.close}
-        onConfirm={handleConfirmRestoreAll}
-        title="Restaurar todos os usuários"
+        isOpen={bulkPermanentDeletePanel.isOpen}
+        onClose={bulkPermanentDeletePanel.close}
+        onConfirm={() =>
+          handleConfirmBulkPermanentDelete(
+            Array.from(binSelection.selection.selectedIds),
+          )
+        }
+        title="Excluir permanentemente selecionados"
         description={textHighlight(
-          `Restaurar todos os ${deletedCount} usuário${deletedCount !== 1 ? "s" : ""} da lixeira? Eles voltarão para a lista de usuários.`,
-          [`todos os ${deletedCount}`],
+          `Excluir permanentemente ${bulkCount} ${bulkCount === 1 ? "usuário selecionado" : "usuários selecionados"}? Esta ação não pode ser desfeita.`,
+          [String(bulkCount)],
         )}
-        confirmText="Restaurar todos"
+        confirmText={`Excluir ${bulkCount === 1 ? "1 usuário" : `${bulkCount} usuários`}`}
         cancelText="Cancelar"
-        icon={LuRotateCcw}
+        danger
+        icon={LuTrash2}
         iconSize={32}
       />
 
-      {/* Confirmar esvaziar lixeira */}
+      {/* Painel de confirmação — esvaziar lixeira */}
       <ConfirmationFloatingPanel
         isOpen={emptyBinPanel.isOpen}
         onClose={emptyBinPanel.close}
         onConfirm={handleConfirmEmptyBin}
         title="Esvaziar lixeira"
         description={textHighlight(
-          `Excluir permanentemente todos os ${deletedCount} usuário${deletedCount !== 1 ? "s" : ""} da lixeira? Esta ação não pode ser desfeita.`,
-          [`todos os ${deletedCount}`],
+          `Excluir permanentemente todos os ${totalUsers} usuário${totalUsers !== 1 ? "s" : ""} da lixeira? Esta ação não pode ser desfeita.`,
+          [`todos os ${totalUsers}`],
         )}
         confirmText="Esvaziar lixeira"
         cancelText="Cancelar"
         danger
         icon={LuTrash2}
         iconSize={32}
+        isLoading={isEmptyingBin}
       />
 
       <ChooseExportThemeFloatingPanel

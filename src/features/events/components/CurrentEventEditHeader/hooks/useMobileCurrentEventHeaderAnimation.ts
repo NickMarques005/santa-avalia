@@ -10,8 +10,8 @@ interface UseMobileCurrentEventHeaderAnimationReturn {
   titleTranslateY: MotionValue<number>;
 }
 
-export const MOBILE_HEADER_COLLAPSED_HEIGHT = 200;
-export  const MOBILE_HEADER_EXPANDED_HEIGHT = 280;
+export const MOBILE_HEADER_COLLAPSED_HEIGHT = 210;
+export  const MOBILE_HEADER_EXPANDED_HEIGHT = 296;
 
 export  const MOBILE_HEADER_COLLAPSED_IMAGE_SIZE = 120;
 export  const MOBILE_HEADER_EXPANDED_IMAGE_SIZE = 150;

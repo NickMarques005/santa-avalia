@@ -4,6 +4,7 @@ import { useModalManager } from "@/app/contexts/global/ui/ModalManagerContext";
 import { FiAlertTriangle } from "react-icons/fi";
 import type { UseFormReturn } from "react-hook-form";
 import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import { safeStringify } from "@/shared/utils/serialization/safeStringify";
 
 type UseCancelEventCreationBehaviorArgs = {
   methods: UseFormReturn<CreateEventFormValues>;
@@ -11,18 +12,8 @@ type UseCancelEventCreationBehaviorArgs = {
   localMembersAdded?: { id: string }[];
   handleRemoveLocalMember?: (id: string) => void;
   resetForm?: () => void;
-  onConfirmDiscard: () => void; // executa reset e fecha
-  onCloseFallback?: () => void; // fechar sem confirmação (opcional)
-};
-
-const stableStringify = (v: any) => {
-  // Serialização simples e estável suficiente para dados de formulário comuns.
-  try {
-    return JSON.stringify(v, Object.keys(v || {}).sort());
-  } catch {
-    // fallback simples
-    return JSON.stringify(v);
-  }
+  onConfirmDiscard: () => void;
+  onCloseFallback?: () => void;
 };
 
 export const useCancelEventCreationBehavior = ({
@@ -34,43 +25,58 @@ export const useCancelEventCreationBehavior = ({
   onConfirmDiscard,
   onCloseFallback,
 }: UseCancelEventCreationBehaviorArgs) => {
-  const { openModal, closeModal, updateModal } = useModalManager();
-  const modalIdRef = useRef<string | null>(null);
+  const { openModal, closeModal, updateModal } = useModalManager(); // contexto de modais para abrir o modal de confirmação
+  const modalIdRef = useRef<string | null>(null); // ref para armazenar o ID do modal aberto, permitindo fechá-lo programaticamente
 
-  // observa todos os valores do form (watch full object)
   const currentValues = useWatch({ control: methods.control });
 
-  // compara deep (stringify simples). Se precisar de isEqual mais robusto, substitua.
-  const formChanged = useMemo(() => {
-    // Normaliza undefined/null -> "" para campos string se desejar; aqui deixamos direto.
-    return stableStringify(currentValues) !== stableStringify(initialValues);
-  }, [currentValues, initialValues]);
+  // safeStringify com chaves ordenadas garante comparação estável
+  // independente da ordem em que o RHF retorna os campos
+  const initialSnapshot = useMemo(
+    () => safeStringify(initialValues),
+    // snapshot fixo — calculado uma única vez na montagem
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
 
-  const hasLocalMembers = useMemo(() => {
-    return Array.isArray(localMembersAdded) && localMembersAdded.length > 0;
-  }, [localMembersAdded]);
+  const formChanged = useMemo(
+    () => safeStringify(currentValues) !== initialSnapshot,
+    [currentValues, initialSnapshot],
+  );
 
-  const hasUnsavedChanges = useMemo(() => {
-    return formChanged || hasLocalMembers;
-  }, [formChanged, hasLocalMembers]);
+  // Verifica se há mudanças não salvas comparando o snapshot inicial com os valores atuais do formulário
+  const hasUnsavedChanges = formChanged;
+
+  // cleanup de membros locais extraído para evitar duplicação
+  const cleanupLocalMembers = useCallback(() => {
+    if (
+      localMembersAdded.length > 0 &&
+      typeof handleRemoveLocalMember === "function"
+    ) {
+      localMembersAdded.forEach((m) => handleRemoveLocalMember(m.id));
+    }
+  }, [localMembersAdded, handleRemoveLocalMember]);
 
   const performClose = useCallback(() => {
     try {
-      // preferir resetForm se passado (garante mesma lógica do provider)
       if (typeof resetForm === "function") resetForm();
       else methods.reset();
-      // limpar membros locais, se for o caso
-      if (Array.isArray(localMembersAdded) && localMembersAdded.length > 0 && typeof handleRemoveLocalMember === "function") {
-        localMembersAdded.forEach((m) => handleRemoveLocalMember(m.id));
-      }
+      cleanupLocalMembers();
     } catch (e) {
-      console.warn("performClose reset failed", e);
+      console.warn("[useCancelEventCreationBehavior] performClose falhou:", e);
     }
+    onCloseFallback?.();
+  }, [methods, resetForm, cleanupLocalMembers, onCloseFallback]);
 
-    if (typeof onCloseFallback === "function") onCloseFallback();
-  }, [methods, resetForm, localMembersAdded, handleRemoveLocalMember, onCloseFallback]);
+  const closeConfirmModal = useCallback(() => {
+    if (modalIdRef.current) {
+      closeModal(modalIdRef.current);
+      modalIdRef.current = null;
+    }
+  }, [closeModal]);
 
   const openConfirmModal = useCallback(() => {
+    // se já existe modal aberto, apenas traz para foco
     if (modalIdRef.current) {
       updateModal(modalIdRef.current, {});
       return;
@@ -86,18 +92,9 @@ export const useCancelEventCreationBehavior = ({
         confirmText: "Sim, descartar",
         icon: <FiAlertTriangle />,
         iconColor: "#666",
-        onCancel: () => {
-          if (modalIdRef.current) {
-            closeModal(modalIdRef.current);
-            modalIdRef.current = null;
-          }
-        },
+        onCancel: closeConfirmModal,
         onConfirm: () => {
-          if (modalIdRef.current) {
-            closeModal(modalIdRef.current);
-            modalIdRef.current = null;
-          }
-          // callback que realiza o reset e fecha (fornecido pelo provider)
+          closeConfirmModal();
           onConfirmDiscard();
         },
       },
@@ -110,7 +107,7 @@ export const useCancelEventCreationBehavior = ({
     });
 
     modalIdRef.current = id;
-  }, [openModal, closeModal, updateModal, onConfirmDiscard]);
+  }, [openModal, closeConfirmModal, updateModal, onConfirmDiscard]);
 
   const handleRequestClose = useCallback(() => {
     if (hasUnsavedChanges) {
@@ -121,21 +118,27 @@ export const useCancelEventCreationBehavior = ({
   }, [hasUnsavedChanges, openConfirmModal, performClose]);
 
   const handleExited = useCallback(() => {
-    // optional: reset após animação
     try {
       if (typeof resetForm === "function") resetForm();
     } catch (err) {
-      console.warn("resetForm erro:", err);
+      console.warn(
+        "[useCancelEventCreationBehavior] handleExited falhou:",
+        err,
+      );
     }
   }, [resetForm]);
 
+  // garante que o modal de confirmação fecha se o hook for desmontado
   useEffect(() => {
     return () => {
       if (modalIdRef.current) {
         try {
           closeModal(modalIdRef.current);
         } catch (e) {
-          console.warn("cleanup closeModal falhou: ", e);
+          console.warn(
+            "[useCancelEventCreationBehavior] cleanup closeModal falhou:",
+            e,
+          );
         }
         modalIdRef.current = null;
       }

@@ -1,0 +1,30 @@
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sectionLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.starIcon {
+    color: #f59e0b;
+    flex-shrink: 0;
+    height: 22px;
+    width: 22px;
+}
+
+.sectionTitle {
+    font-size: 1.14rem;
+    font-weight: 500;
+    color: #111;
+}

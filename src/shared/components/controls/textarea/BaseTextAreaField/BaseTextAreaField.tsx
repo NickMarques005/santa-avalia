@@ -1,37 +1,74 @@
-import React from "react";
+import React, { useRef, useEffect, useCallback } from "react";
 import { BaseTextAreaFieldProps } from "./types";
 import clsx from "clsx";
 import styles from "./BaseTextAreaField.module.scss";
 
 const BaseTextAreaField: React.FC<BaseTextAreaFieldProps> = ({
   id,
-  value,
-  placeholder,
-  onChange,
-  onBlur,
-  disabled,
-  rows = 4,
-  maxLength,
   className,
   style,
   height,
+  maxHeight,
+  minHeight,
+  rows,
+  resizable = false,
+  onChange,
+  value,
+  defaultValue,
+  ...rest
 }) => {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  const isFullHeight = height === "100%";
+
+  const autoResize = useCallback(() => {
+    const el = ref.current;
+    if (!el || resizable || isFullHeight || height) return;
+
+    // Colapsa para calcular o scrollHeight real
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  }, [resizable, isFullHeight, height]);
+
+  // Resize no mount (para valores pré-preenchidos)
+  useEffect(() => {
+    autoResize();
+  }, [autoResize, value, defaultValue]);
+
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    if (onChange) onChange(e);
+    autoResize();
+    onChange?.(e);
+  };
+
+  const computedStyle: React.CSSProperties = {
+    ...(style ?? {}),
+    // Altura fixa explícita
+    ...(height && !isFullHeight ? { height } : {}),
+    // minHeight e maxHeight aplicados diretamente no textarea
+    ...(minHeight !== undefined ? { minHeight } : {}),
+    ...(maxHeight !== undefined ? { maxHeight } : {}),
+    // Quando auto-resize está ativo, esconde scrollbar até atingir maxHeight
+    ...(!resizable && !isFullHeight && !height
+      ? { overflowY: maxHeight ? "auto" : "hidden" }
+      : {}),
   };
 
   return (
     <textarea
+      ref={ref}
       id={id}
-      className={clsx(styles.textarea, className, height === "100%" && styles.fullHeight)}
-      placeholder={placeholder}
-      value={value ?? ""}
+      // rows só é aplicado se não houver auto-resize ativo
+      rows={!height && !isFullHeight && !resizable ? rows : undefined}
+      value={value}
+      defaultValue={defaultValue}
       onChange={handleChange}
-      onBlur={onBlur}
-      disabled={disabled}
-      rows={rows}
-      maxLength={maxLength}
-      style={{ ...(style || {}), ...(height && height !== "100%" ? { height } : {}) }}
+      className={clsx(
+        styles.textarea,
+        resizable && styles.resizable,
+        isFullHeight && styles.fullHeight,
+        className,
+      )}
+      style={computedStyle}
+      {...rest}
     />
   );
 };

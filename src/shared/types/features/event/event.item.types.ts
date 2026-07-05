@@ -1,4 +1,5 @@
-import { EventStatus } from "./event.structure.types";
+import { EventRole, EventStatus } from "./event.structure.types";
+import { EventCompactMember } from "./event.view.types";
 
 // Representação de um evento (pasta)
 export interface EventFolderItem {
@@ -150,4 +151,120 @@ export interface CompactRecentEventItem {
   name: string;
   slug?: string;
   avatar?: string;
+}
+
+export type AvailableEventStatus = Extract<
+  EventStatus,
+  "upcoming" | "in_progress" | "completed"
+>;
+
+export type AvailableEventAlertType =
+  | "needs_evaluators" // Precisa de avaliadores para preencher ainda os formulários dos projetos
+  | "upcoming_soon" // Está chegando perto de começar (menos de uma semana)
+  | "pending_projects" // projetos que precisam terminar de serem publicados (finalizar a criação e alocação de formulários para serem avaliados)
+  | "low_progress"; // Pouco progresso por um longo periodo
+
+// Simplified card item for the events grid
+export interface AvailableEventCardItem {
+  id: string;
+  name: string;
+  slug: string;
+  status: AvailableEventStatus;
+  imageUrl?: string | null;
+  startDate?: string | null;
+  endDate?: string | null;
+  locationName?: string | null;
+  projectCount?: number;
+  memberCount?: number;
+  isPublished: boolean;
+  userRole?: EventRole | null;
+  alertType?: AvailableEventAlertType | null;
+  alertCount?: number;
+}
+
+export interface FeaturedEventItem {
+  id: string;
+  name: string;
+  slug: string;
+  status: AvailableEventStatus;
+  imageUrl?: string | null;
+  startDate?: string | null;
+  endDate?: string | null;
+  locationName?: string | null;
+  projectCount?: number;
+  memberCount?: number;
+  shortDescription?: string | null;
+  isOpenForRegistration?: boolean;
+  isPublished?: boolean;
+  availableVacancies?: number;
+  allowsDirectJoin?: boolean;
+  isUserMember?: boolean;
+}
+
+export interface AppEventItem {
+  id: string;
+  name: string;
+  slug: string;
+  status: EventStatus;
+  isPublished: boolean;
+  imageUrl?: string | null;
+  startDate?: string | null;
+  endDate?: string | null;
+  locationName?: string | null;
+  projectCount: number;
+  memberCount: number;
+  memberAvatars?: EventCompactMember[];
+  updatedAt?: string;
+  // Identidade do usuário em relação ao evento
+  isUserOrganizer?: boolean;
+  isEventMember?: boolean;
+
+  // Permissões granulares
+  canEditEvent?: boolean;
+  canManageMembers?: boolean;
+  canPublish?: boolean;
+  canManageSettings?: boolean;
+  canModerateChat?: boolean;
+  canExportData?: boolean;
+
+  // Inscrição
+  allowsDirectJoin?: boolean;
+  isOpenForRegistration?: boolean;
+}
+
+export interface CalendarEventItem {
+  id: string;
+  name: string;
+  slug: string;
+  status: EventStatus;
+  isPublished: boolean;
+  startDate: string;
+  endDate?: string | null;
+  imageUrl?: string | null;
+  locationName?: string | null;
+  isUserOrganizer?: boolean;
+  updatedAt?: string;
+}
+
+export interface MyEventsAwaitingDateMeta {
+  total: number;
+  draftCount: number;
+}
+
+export interface MyEventItem extends AppEventItem {
+  pendingEvaluations?: number;
+  alertType?: AvailableEventAlertType | null;
+  alertCount?: number;
+}
+
+export interface MyEventsCounts {
+  all: number;
+  in_progress: number;
+  upcoming: number;
+  completed: number;
+  draft: number;
+}
+
+export interface MyEventsMeta {
+  counts?: MyEventsCounts;
 }

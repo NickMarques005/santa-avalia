@@ -8,3 +8,5 @@ export interface NavListItem {
   title: string;
   path: string;
 }
+
+export type PaginationVariant = "primary" | "neutral" | "minimal" | "admin";

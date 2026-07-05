@@ -1,0 +1,73 @@
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.inputRow {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  flex-wrap: wrap; // botão desce quando não há espaço
+}
+
+.stagedList {
+  flex: 1;
+  min-width: 0; // evita overflow do flex item
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #eee;
+  background: #fff;
+  min-height: 56px;
+}
+
+.stagedPill {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  background: #f43f5e;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 50px;
+  font-weight: 500;
+  font-size: $font-size-sm;
+}
+
+.stagedRemove {
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  padding: 2px;
+  margin-left: 2px;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+
+.input {
+  border: none;
+  outline: none;
+  min-width: 120px;
+  flex: 1 1 auto;
+  padding: 6px 8px;
+  font-size: $font-size-sm;
+  background: transparent;
+}
+
+@include is-mobile-large-down {
+  .inputRow {
+    flex-direction: column;
+  }
+
+  .stagedList {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .inputRow> :last-child {
+    width: 100%;
+  }
+}

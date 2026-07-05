@@ -1,0 +1,198 @@
+.card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 0.75rem 0.875rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    transition: all 0.2s ease;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    &.cardLink {
+        cursor: pointer;
+
+        &:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transform: translateY(-1px);
+            border-color: #d1d5db;
+
+            &::before {
+                opacity: 1;
+            }
+
+            .linkIndicator {
+                opacity: 1;
+                transform: translate(1px, -1px);
+            }
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+
+    &.red {
+        &::before { background: linear-gradient(180deg, #d32f2f, #ef5350); }
+        .iconWrapper { background: #fef2f2; color: #d32f2f; }
+        .totalCount { color: #d32f2f; }
+        .completedLabel { color: #d96f7b; }
+        .trend { color: #d32f2f; }
+        .linkIndicator { color: #d32f2f; }
+    }
+
+    &.wine {
+        &::before { background: linear-gradient(180deg, #ed3aab, #fa8bed); }
+        .iconWrapper { background: #fff0f2; color: #d32f91; }
+        .totalCount { color: #d32f91; }
+        .completedLabel { color: #d96f96; }
+        .trend { color: #d32f91; }
+        .linkIndicator { color: #d32f91; }
+    }
+
+    &.purple {
+        &::before { background: linear-gradient(180deg, #7c3aed, #a78bfa); }
+        .iconWrapper { background: #f5f3ff; color: #7c3aed; }
+        .totalCount { color: #7c3aed; }
+        .completedLabel { color: #ab6fd9; }
+        .trend { color: #7c3aed; }
+        .linkIndicator { color: #7c3aed; }
+    }
+
+    &.blue {
+        &::before { background: linear-gradient(180deg, #4f3aed, #3b5af6); }
+        .iconWrapper { background: #eef8ff; color: #3b5af6; }
+        .totalCount { color: #3b5af6; }
+        .completedLabel { color: #6f7ad9; }
+        .trend { color: #3b5af6; }
+        .linkIndicator { color: #3b5af6; }
+    }
+
+    &.orange {
+        &::before { background: linear-gradient(180deg, #d97706, #fbbf24); }
+        .iconWrapper { background: #fef3c7; color: #d97706; }
+        .totalCount { color: #d97706; }
+        .completedLabel { color: #d9a96f; }
+        .trend { color: #d97706; }
+        .linkIndicator { color: #d97706; }
+    }
+
+    &.green {
+        &::before { background: linear-gradient(180deg, #059669, #34d399); }
+        .iconWrapper { background: #ecfdf5; color: #059669; }
+        .totalCount { color: #059669; }
+        .completedLabel { color: #7fd96f; }
+        .trend { color: #059669; }
+        .linkIndicator { color: #059669; }
+    }
+
+    &.teal {
+        &::before { background: linear-gradient(180deg, #0d9488, #2dd4bf); }
+        .iconWrapper { background: #f0fdfa; color: #0d9488; }
+        .totalCount { color: #0d9488; }
+        .completedLabel { color: #6fbfba; }
+        .trend { color: #0d9488; }
+        .linkIndicator { color: #0d9488; }
+    }
+
+    .cardHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .iconWrapper {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .linkIndicator {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.18s ease, transform 0.18s ease;
+        flex-shrink: 0;
+
+        @include is-mobile-down {
+            opacity: 0.5;
+        }
+    }
+
+    .textGroup {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+    }
+
+    .totalCount {
+        font-size: 1.375rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .title {
+        font-size: 0.8125rem;
+        color: #6b7280;
+        font-weight: 500;
+        line-height: 1.2;
+    }
+
+    .metaRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-top: 0.25rem;
+        border-top: 1px solid #f3f4f6;
+        margin-top: 0.125rem;
+    }
+
+    .completedLabel {
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.2;
+    }
+
+    .trend {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.725rem;
+        font-weight: 500;
+        margin-left: auto;
+    }
+
+    .trendText {
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .cardFooter {
+        display: flex;
+        align-items: center;
+        margin-top: auto;
+        padding-top: 0.5rem;
+        border-top: 1px solid #e3e5ea;
+    }
+}

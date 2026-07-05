@@ -1,6 +1,15 @@
-import { AcademicEventStructure } from "@/shared/types/features/event/event.types";
-
+import {
+  CalendarEventItem,
+  MyEventItem,
+  MyEventsAwaitingDateMeta,
+} from "@/shared/types/features/event/event.item.types";
 
 export interface MyEventsCalendarProps {
-  events: AcademicEventStructure[];
+  calendarEvents: CalendarEventItem[];
+  awaitingDateEvents: MyEventItem[];
+  awaitingDateMeta?: MyEventsAwaitingDateMeta;
+  draftsCount?: number;
+  isCalendarLoading?: boolean;
+  isAwaitingDateLoading?: boolean;
+  onRangeChange: (dateFrom: string, dateTo: string) => void;
 }

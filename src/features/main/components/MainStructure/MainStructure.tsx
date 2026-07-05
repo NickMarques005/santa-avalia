@@ -13,10 +13,14 @@ import MobileOverlays from "./components/MainMobileOverlaysContainer";
 import MainOverlaysContainer from "./components/MainOverlaysContainer";
 import useScrollbarWidth from "@/shared/hooks/ui/scroll/useScrollbarWidth";
 import AuthNavigationDrawer from "@/shared/components/overlay/drawer/AuthNavigationDrawer";
-import { AccountInfo, HeaderBadgesMeta } from "@/shared/types/components/header.types";
+import {
+  AccountInfo,
+  HeaderBadgesMeta,
+} from "@/shared/types/components/header.types";
 import { TogglesMap } from "@/shared/types/components/toggle.types";
 import clsx from "clsx";
 import { MAIN_LAYOUT_SCROLL_ID } from "@/shared/constants/layout/scroll.constants";
+import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
 
 const MainStructure = () => {
   useScrollHandling();
@@ -28,8 +32,10 @@ const MainStructure = () => {
     throttleMs: 60,
   });
 
-  const { isMobileOrTablet, isTabletLargeDown, isMobileLargeDown } = useResponsive();
+  const { isMobileOrTablet, isTabletLargeDown, isMobileLargeDown } =
+    useResponsive();
   const { user } = useUser();
+  const { unreadCount } = useNotifications();
   const headerBehavior = useMainPageHeaderBehavior();
 
   const isUserActive = user?.status === "active";
@@ -41,7 +47,9 @@ const MainStructure = () => {
       chat: isUserActive ? headerBehavior.chat : undefined,
       notifications: isUserActive ? headerBehavior.notifications : undefined,
       account: isUserActive ? headerBehavior.account : undefined,
-      awaitingApproval: isAwaitingApproval ? headerBehavior.awaitingApproval : undefined,
+      awaitingApproval: isAwaitingApproval
+        ? headerBehavior.awaitingApproval
+        : undefined,
       auth: headerBehavior.auth,
     }),
     [
@@ -53,7 +61,7 @@ const MainStructure = () => {
       headerBehavior.account,
       headerBehavior.awaitingApproval,
       headerBehavior.auth,
-    ]
+    ],
   );
 
   const accountData = useMemo<AccountInfo | undefined>(() => {
@@ -67,8 +75,8 @@ const MainStructure = () => {
   }, [user?.name, user?.avatar, user?.role, user?.status]);
 
   const headerBadges = useMemo<HeaderBadgesMeta>(
-    () => ({ notifications: 12, chat: 2 }),
-    []
+    () => ({ notifications: unreadCount, chat: 2 }),
+    [unreadCount],
   );
 
   useEffect(() => {
@@ -110,7 +118,8 @@ const MainStructure = () => {
               awaitingApprovalOpen={headerBehavior.awaitingApproval.isOpen}
               onAwaitingApprovalClose={headerBehavior.awaitingApproval.close}
               awaitingApprovalTriggerRef={
-                headerBehavior.awaitingApproval.triggerRef as React.RefObject<HTMLElement>
+                headerBehavior.awaitingApproval
+                  .triggerRef as React.RefObject<HTMLElement>
               }
               user={user}
             />
@@ -140,17 +149,20 @@ const MainStructure = () => {
                 notificationsOpen={headerBehavior.notifications.isOpen}
                 onNotificationsClose={headerBehavior.notifications.toggle}
                 notificationsTriggerRef={
-                  headerBehavior.notifications.triggerRef as React.RefObject<HTMLElement>
+                  headerBehavior.notifications
+                    .triggerRef as React.RefObject<HTMLElement>
                 }
                 accountMenuOpen={headerBehavior.account.isOpen}
                 onAccountMenuClose={headerBehavior.account.close}
                 accountMenuTriggerRef={
-                  headerBehavior.account.triggerRef as React.RefObject<HTMLElement>
+                  headerBehavior.account
+                    .triggerRef as React.RefObject<HTMLElement>
                 }
                 awaitingApprovalOpen={headerBehavior.awaitingApproval.isOpen}
                 onAwaitingApprovalClose={headerBehavior.awaitingApproval.close}
                 awaitingApprovalTriggerRef={
-                  headerBehavior.awaitingApproval.triggerRef as React.RefObject<HTMLElement>
+                  headerBehavior.awaitingApproval
+                    .triggerRef as React.RefObject<HTMLElement>
                 }
               />
             )}

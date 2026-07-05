@@ -9,6 +9,7 @@ export interface ContentSectionProps {
   groupIcon?: IconType;
   groupIconSize?: number;
   groupIconColor?: string;
+  showIconWrapper?: boolean;
   hasDivider?: boolean;
   headerSmallContent?: ReactNode;
   headerClassName?: string;

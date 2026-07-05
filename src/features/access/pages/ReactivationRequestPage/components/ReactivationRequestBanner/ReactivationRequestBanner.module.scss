@@ -1,0 +1,88 @@
+.bannerContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.iconOuter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 128px;
+  height: 128px;
+  border-radius: 999px;
+  background: rgba(251, 236, 220, 0.6);
+  flex-shrink: 0;
+}
+
+.iconInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow:
+    0 4px 16px rgba(234, 88, 12, 0.12),
+    0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.icon {
+  font-size: 2.6rem;
+  color: #ea580c;
+  display: block;
+  flex-shrink: 0;
+}
+
+.textContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: rgb(45, 45, 45);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.description {
+  font-size: 0.9rem;
+  color: #8a8a8a;
+  margin: 0;
+  max-width: 440px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+@include is-mobile-large-down {
+  .iconOuter {
+    width: 104px;
+    height: 104px;
+  }
+
+  .iconInner {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+  }
+
+  .icon {
+    font-size: 2rem;
+  }
+
+  .title {
+    font-size: 1.2rem;
+  }
+
+  .description {
+    font-size: 0.95rem;
+    max-width: 100%;
+  }
+}

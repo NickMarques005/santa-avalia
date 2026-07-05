@@ -1,6 +1,7 @@
 .cardLink {
   position: relative;
   display: block;
+  isolation: isolate;
 }
 
 .stretchLink {
@@ -17,9 +18,33 @@
 
 .cardBody {
   position: relative;
+  height: 100%;
 }
 
-.interactive {
-  position: relative;
-  z-index: 2;
+.actionsSlot {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+
+  >* {
+    pointer-events: auto;
+  }
+}
+
+.actionsSlotHoverReveal {
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+
+  .cardLink:hover &,
+  .cardLink:focus-within & {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 0.12s ease;
+    transform: none;
+  }
 }

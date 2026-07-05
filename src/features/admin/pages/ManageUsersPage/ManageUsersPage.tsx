@@ -18,22 +18,42 @@ import MobileUserDetailsFloatingPanel from "../../components/MobileUserDetailsFl
 import { textHighlight } from "@/shared/utils/string/textHighlight";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import ChooseExportThemeFloatingPanel from "@/features/export/components/ChooseExportThemeFloatingPanel";
+import { useAdminUserSelection } from "./hooks/useAdminUserSelection";
+import { useGetPendingAdminRequestCount } from "@/resources/api/services/admin/requests/useGetPendingAdminRequestCount.api";
 
 const ManageUsersPage: React.FC = () => {
   const { isTabletDown, isMobileLargeDown } = useResponsive();
 
+  // Dados e serviços
   const {
     filteredUsers,
+    totalUsers,
     stats,
     categories,
     searchQuery,
     setSearchQuery,
     selectedCategory,
     setSelectedCategory,
-    isLoading,
-    setAppUsers,
+    isListLoading,
+    isListFetching,
+    paginationModel,
+    handlePaginationModelChange,
+    createUser,
+    updateUser,
+    removeUser,
+    removeManyUsers,
+    isCreating,
+    isUpdating,
   } = useAppUserBehavior();
 
+  // Contagem de solicitações pendentes para o badge
+  const { data: pendingRequestData } = useGetPendingAdminRequestCount();
+  const pendingRequestCount = pendingRequestData?.data?.pending ?? 0;
+
+  // Seleção — responsabilidade exclusiva de seleção de ids
+  const userSelection = useAdminUserSelection();
+
+  // Ações e UI
   const {
     editPanel,
     deletePanel,
@@ -48,6 +68,10 @@ const ManageUsersPage: React.FC = () => {
     isEditLoading,
     isCreateLoading,
     deletingId,
+    deletingIds,
+    bulkDeletePanel,
+    handleOpenBulkDelete,
+    handleConfirmBulkDelete,
     handleExport,
     isExporting,
     isExportPanelOpen,
@@ -55,17 +79,31 @@ const ManageUsersPage: React.FC = () => {
     closeExportPanel,
     selectedTheme,
   } = useAdminUserManagementActions({
-    setAppUsers,
     filteredUsers,
+    createUser,
+    updateUser,
+    removeUser,
+    removeManyUsers,
+    isCreating,
+    isUpdating,
     onDeleted: (id) => console.log("usuário deletado:", id),
+    // Limpa seleção após bulk delete concluir, mantendo selectionMode ativo
+    onDeletedMany: (ids) => {
+      userSelection.clearSelection();
+      console.log("usuários deletados:", ids);
+    },
     onSaved: (id, data) => console.log("usuário atualizado:", id, data),
     onCreated: (data) => console.log("usuário criado:", data),
   });
 
+  // Tabela
   const columnVisibilityModel = useMemo(
     () => getManageUsersColumnVisibility({ isTabletDown, isMobileLargeDown }),
     [isTabletDown, isMobileLargeDown],
   );
+
+  // Há algum id selecionado — exibe opção "Limpar seleção" no header da coluna
+  const hasSelection = !userSelection.selection.isEmpty;
 
   const columns = useMemo(
     () =>
@@ -73,12 +111,34 @@ const ManageUsersPage: React.FC = () => {
         onEdit: handleEditUser,
         onDelete: handleDeleteUser,
         deletingId,
+        deletingIds,
         isTabletDown,
+        selectionMode: userSelection.selectionMode,
+        onEnterSelectionMode: userSelection.enterSelectionMode,
+        onExitSelectionMode: userSelection.exitSelectionMode,
+        selectedIds: userSelection.selection.selectedIds,
+        onToggleSelect: userSelection.selection.toggle,
+        onClearSelection: userSelection.clearSelection,
+        onTogglePageSelection: () =>
+          userSelection.togglePageSelection(filteredUsers),
+        isPageFullySelected: userSelection.isPageFullySelected(filteredUsers),
+        hasSelection,
       }),
-    [handleEditUser, handleDeleteUser, deletingId, isTabletDown],
+    [
+      handleEditUser,
+      handleDeleteUser,
+      deletingId,
+      deletingIds,
+      isTabletDown,
+      userSelection,
+      filteredUsers,
+      hasSelection,
+    ],
   );
 
+  const isFilterActive = searchQuery.length > 0 || selectedCategory !== "all";
   const deleteTargetName = deletePanel.payload?.name ?? "este usuário";
+  const bulkCount = userSelection.selection.count;
 
   return (
     <section className={baseStyles.container}>
@@ -102,25 +162,35 @@ const ManageUsersPage: React.FC = () => {
               onCreateUser={createPanel.open}
               onExport={() => handleExport("xlsx")}
               isExporting={isExporting}
+              pendingRequestCount={pendingRequestCount}
+              selectionMode={userSelection.selectionMode}
+              selectionCount={bulkCount}
+              onEnterSelectionMode={userSelection.enterSelectionMode}
+              onExitSelectionMode={userSelection.exitSelectionMode}
+              onBulkDelete={handleOpenBulkDelete}
             />
 
             <ManageUsersTable
               columns={columns}
+              totalItems={totalUsers}
               columnVisibilityModel={columnVisibilityModel}
               users={filteredUsers}
-              isLoading={isLoading}
+              isLoading={isListLoading || isListFetching}
               onRowClick={isTabletDown ? handleRowClick : undefined}
               height="100%"
               maxHeight="100%"
-              isFilterActive={
-                searchQuery.length > 0 || selectedCategory !== "all"
-              }
+              isFilterActive={isFilterActive}
               deletingId={deletingId}
+              deletingIds={deletingIds}
               isTabletDown={isTabletDown}
+              paginationModel={paginationModel}
+              onPaginationModelChange={handlePaginationModelChange}
             />
           </div>
         </div>
       </div>
+
+      {/* Painéis */}
 
       <CreateUserFloatingPanel
         isOpen={createPanel.isOpen}
@@ -135,6 +205,7 @@ const ManageUsersPage: React.FC = () => {
         user={editPanel.payload}
         onSave={handleSaveUser}
         isLoading={isEditLoading}
+        primaryButtonScheme={"admin"}
       />
 
       <MobileUserDetailsFloatingPanel
@@ -146,6 +217,7 @@ const ManageUsersPage: React.FC = () => {
         deletingId={deletingId}
       />
 
+      {/* Painel de confirmação — remoção individual */}
       <ConfirmationFloatingPanel
         isOpen={deletePanel.isOpen}
         onClose={deletePanel.close}
@@ -156,6 +228,27 @@ const ManageUsersPage: React.FC = () => {
           [deleteTargetName],
         )}
         confirmText="Remover"
+        cancelText="Cancelar"
+        danger
+        icon={LuTrash2}
+        iconSize={32}
+      />
+
+      {/* Painel de confirmação — remoção em massa */}
+      <ConfirmationFloatingPanel
+        isOpen={bulkDeletePanel.isOpen}
+        onClose={bulkDeletePanel.close}
+        onConfirm={() =>
+          handleConfirmBulkDelete(
+            Array.from(userSelection.selection.selectedIds),
+          )
+        }
+        title="Remover usuários selecionados"
+        description={textHighlight(
+          `Remover ${bulkCount} ${bulkCount === 1 ? "usuário selecionado" : "usuários selecionados"}? Eles serão enviados para a Lixeira e poderão ser recuperados posteriormente.`,
+          [String(bulkCount)],
+        )}
+        confirmText={`Remover ${bulkCount === 1 ? "1 usuário" : `${bulkCount} usuários`}`}
         cancelText="Cancelar"
         danger
         icon={LuTrash2}

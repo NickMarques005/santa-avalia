@@ -1,20 +1,30 @@
-
 import type { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
-import type { AcademicEvent } from "@/shared/types/features/event/event.types";
 import type {
   UseMutationOptions,
   UseMutationResult,
 } from "@tanstack/react-query";
 import { useRequestMutation } from "../../useRequestMutation";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import { DefaultRequestError } from "@/shared/types/api/default-error";
+import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import { Response } from "@/shared/types/api/response.types";
 
+// Resposta mínima da API após criação do evento.
+// O frontend só precisa de id, name e slug para navegar e exibir o toast.
+// Os dados completos do evento são buscados na rota de destino.
+export interface CreateEventResponse {
+  id: string;
+  name: string;
+  slug: string;
+}
+
 type Vars = CreateEventFormValues;
-type Data = Response<AcademicEvent>;
+type Data = Response<CreateEventResponse>;
 
 export default function useCreateNewEvent(
-  options?: Omit<UseMutationOptions<Data, DefaultRequestError, Vars>, "mutationFn">
+  options?: Omit<
+    UseMutationOptions<Data, DefaultRequestError, Vars>,
+    "mutationFn"
+  >,
 ): UseMutationResult<Data, DefaultRequestError, Vars> {
   return useRequestMutation<Data, DefaultRequestError, Vars>({
     requestConfig: (payload: Vars) => ({

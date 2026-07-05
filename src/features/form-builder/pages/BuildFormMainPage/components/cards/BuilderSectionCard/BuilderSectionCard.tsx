@@ -363,7 +363,6 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
                     onSelect={(v: SectionActionValue) =>
                       handleSectionActionSelect(v)
                     }
-                    variant="toggle-icon-light"
                     ariaLabel="Mais ações"
                     showChevron={false}
                     radius="circle"

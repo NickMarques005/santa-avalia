@@ -182,7 +182,6 @@ const FormBuilderWorkspaceHeader: FC = () => {
               <ActionDropdown
                 actions={dropdownOptions}
                 onSelect={handleActionSelect}
-                variant="toggle-icon-light"
                 iconSize={20}
                 ariaLabel="Mais opções"
                 radius={"circle"}

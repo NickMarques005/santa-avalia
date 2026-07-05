@@ -1,6 +1,10 @@
 import { IconType } from "react-icons";
 
-export type DropdownOptionVariant = "default" | "danger" | "success" | "warning";
+export type DropdownOptionVariant =
+  | "default"
+  | "danger"
+  | "success"
+  | "warning";
 export interface SelectDropdownOption<T = string> {
   label: string;
   value: T;
@@ -9,6 +13,7 @@ export interface SelectDropdownOption<T = string> {
 }
 export interface ActionDropdownOption<T = string> {
   label: string;
+  description?: string;
   value: T;
   icon?: IconType;
   variant?: DropdownOptionVariant;
@@ -16,6 +21,7 @@ export interface ActionDropdownOption<T = string> {
   submenu?: ActionDropdownOption<T>[];
   disabled?: boolean;
 }
+
 export interface ComboBoxOption {
   label: string;
   value: string;
@@ -23,3 +29,7 @@ export interface ComboBoxOption {
   hasBottomDivider?: boolean;
   [key: string]: any;
 }
+
+export type DropdownVariant = "red" | "black" | "blue" | "none";
+export type DropdownRadius = "rounded" | "pill" | "circle" | "square";
+export type DropdownSize = "sm" | "md" | "lg";

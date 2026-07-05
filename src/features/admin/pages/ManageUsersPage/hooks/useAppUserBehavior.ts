@@ -1,92 +1,66 @@
-// useAppUserBehavior.ts
-import { useCallback, useMemo, useState } from "react";
-import { mockAdminManageUsers } from "@/shared/mocks/adminManageUsersMockData";
-import { AppUser } from "@/shared/types/user/user.types";
-import {
-  FaCircleCheck,
-  FaCircleXmark,
-  FaClock,
-  FaGlobe,
-} from "react-icons/fa6";
+import { useMemo } from "react";
+import { useAdminUserManagementService } from "@/shared/hooks/api/admin/userManagement/useAdminUserManagementService";
+import { useAdminUserFilters } from "./useAdminUserFilters";
+import { useAdminUserPagination } from "./useAdminUserPagination";
+import { LuCircleCheck, LuCircleX, LuClock, LuGlobe } from "react-icons/lu";
 
 export const useAppUserBehavior = () => {
-  const [appUsers, setAppUsers] = useState<AppUser[]>(mockAdminManageUsers);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [isLoading, setIsLoading] = useState(false); // expõe caso queira alterar loading
+  const filters = useAdminUserFilters();
+
+  const { paginationModel, handlePaginationModelChange } =
+    useAdminUserPagination({
+      resetDeps: [filters.debouncedSearch, filters.selectedCategory],
+    });
+
+  const service = useAdminUserManagementService({
+    search: filters.debouncedSearch || undefined,
+    status: filters.statusFilter,
+    page: paginationModel.page + 1,
+    limit: paginationModel.pageSize,
+  });
 
   const categories = useMemo(
     () => [
-      {
-        label: "Todos",
-        value: "all",
-        icon: FaGlobe,
-      },
-      {
-        label: "Ativos",
-        value: "active",
-        icon: FaCircleCheck,
-      },
-      {
-        label: "Inativos",
-        value: "inactive",
-        icon: FaCircleXmark,
-      },
-      {
-        label: "Pendentes",
-        value: "awaiting_approval",
-        icon: FaClock,
-      },
+      { label: "Todos", value: "all", icon: LuGlobe },
+      { label: "Ativos", value: "active", icon: LuCircleCheck },
+      { label: "Inativos", value: "inactive", icon: LuCircleX },
+      { label: "Pendentes", value: "awaiting_approval", icon: LuClock },
     ],
     [],
   );
 
-  // Filtra e busca sobre o estado appUsers
-  const filteredUsers = useMemo(() => {
-    let list = [...appUsers];
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      list = list.filter(
-        (user) =>
-          (user.name ?? "").toLowerCase().includes(q) ||
-          (user.username ?? "").toLowerCase().includes(q) ||
-          (user.email ?? "").toLowerCase().includes(q),
-      );
-    }
-    if (selectedCategory !== "all") {
-      list = list.filter((user) => user.status === selectedCategory);
-    }
-    return list;
-  }, [appUsers, searchQuery, selectedCategory]);
-
-  // Estatísticas derivadas do estado atual
-  const stats = useMemo(() => {
-    const total = appUsers.length;
-    const active = appUsers.filter((u) => u.status === "active").length;
-    const awaitingApproval = appUsers.filter((u) => u.status === "awaiting_approval").length;
-    return {
-      total,
-      active,
-      awaitingApproval,
-    };
-  }, [appUsers]);
-  const handleUserClick = useCallback((user: AppUser) => {
-    console.log("Usuário selecionado:", user);
-  }, []);
-
   return {
-    appUsers,
-    setAppUsers,
-    searchQuery,
-    setSearchQuery,
-    selectedCategory,
-    setSelectedCategory,
-    isLoading,
-    setIsLoading,
+    // Dados
+    filteredUsers: service.users,
+    totalUsers: service.total,
+    // Stats vindos da query dedicada — refletem o sistema completo, não a página atual
+    stats: service.stats,
     categories,
-    filteredUsers,
-    stats,
-    handleUserClick,
+
+    // Filtros
+    searchQuery: filters.searchQuery,
+    setSearchQuery: filters.setSearchQuery,
+    selectedCategory: filters.selectedCategory,
+    setSelectedCategory: filters.setSelectedCategory,
+
+    // Paginação
+    paginationModel,
+    handlePaginationModelChange,
+
+    // Loading
+    isListLoading: service.isListLoading,
+    isListFetching: service.isListFetching,
+    isStatsLoading: service.isStatsLoading,
+
+    // Mutations
+    createUser: service.createUser,
+    updateUser: service.updateUser,
+    removeUser: service.removeUser,
+    removeManyUsers: service.removeManyUsers,
+    isCreating: service.isCreating,
+    isUpdating: service.isUpdating,
+    isRemoving: service.isRemoving,
+    isRemovingMany: service.isRemovingMany,
   } as const;
 };
 

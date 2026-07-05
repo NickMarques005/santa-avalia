@@ -34,58 +34,84 @@ const StatusEventContainer: React.FC<StatusEventContainerProps> = ({
       label: string;
       icon: IconType;
       showButton: boolean;
-      className: string;
+      iconBg: string;
+      dotColor: string;
     }
   > = {
     not_ready: {
       label: "Evento Incompleto",
       icon: FaTriangleExclamation,
       showButton: false,
-      className: styles.statusNotReady,
+      iconBg: "linear-gradient(135deg, #f59e0b, #fbbf24)",
+      dotColor: "#f59e0b",
     },
     ready: {
       label: "Pronto para Publicar",
       icon: FaCircleCheck,
       showButton: true,
-      className: styles.statusReady,
+      iconBg: "linear-gradient(135deg, #22c55e, #4ade80)",
+      dotColor: "#22c55e",
     },
     scheduled: {
       label: "Agendado",
       icon: FaClock,
       showButton: false,
-      className: styles.statusScheduled,
+      iconBg: "linear-gradient(135deg, #3b82f6, #60a5fa)",
+      dotColor: "#3b82f6",
     },
     in_progress: {
       label: "Em Andamento",
       icon: FaPlay,
       showButton: false,
-      className: styles.statusInProgress,
+      iconBg: "linear-gradient(135deg, #9c27b0, #e91e63)",
+      dotColor: "#e91e63",
     },
     completed: {
       label: "Encerrado",
       icon: FaFlag,
       showButton: false,
-      className: styles.statusCompleted,
+      iconBg: "linear-gradient(135deg, #64748b, #94a3b8)",
+      dotColor: "#94a3b8",
     },
     cancelled: {
       label: "Cancelado",
       icon: FaBan,
       showButton: false,
-      className: styles.statusCancelled,
+      iconBg: "linear-gradient(135deg, #ef4444, #f97316)",
+      dotColor: "#ef4444",
     },
   };
 
   const config = statusConfig[currentStatus];
+
   return (
     <div className={styles.statusContainer}>
-      <div className={`${styles.statusBadge} ${config.className}`}>
-        <div className={styles.iconContainer} aria-hidden="true">
-          {config.icon && <config.icon size={16} color="currentColor" />}
+      <div className={styles.statusBadge}>
+        <div
+          className={styles.iconContainer}
+          style={{ background: config.iconBg }}
+          aria-hidden="true"
+        >
+          <config.icon size={15} color="#ffffff" />
         </div>
+
         <span className={styles.statusLabel}>{config.label}</span>
+
+        <span
+          className={styles.dot}
+          style={{ background: config.dotColor }}
+          aria-hidden="true"
+        />
+
         {config.showButton && onPublish && (
           <div className={styles.statusAction}>
-            <Button leftIcon={FaRocket} onClick={onPublish} size="sm">
+            <Button
+              leftIcon={FaRocket}
+              onClick={onPublish}
+              size="sm"
+              variant="filled"
+              scheme="primary"
+            >
               Publicar
             </Button>
           </div>

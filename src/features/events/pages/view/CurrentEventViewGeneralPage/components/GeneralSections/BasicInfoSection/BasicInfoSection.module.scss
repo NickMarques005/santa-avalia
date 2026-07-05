@@ -1,4 +1,3 @@
-
 .twoColumn {
     display: grid;
     grid-template-columns: minmax(120px, 30%) 1fr;
@@ -21,10 +20,112 @@
     position: relative;
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 8px 30px rgba(6, 9, 18, 0.08);
-    border: 1px solid rgba(0, 0, 0, 0.04);
-    background: linear-gradient(180deg, rgba(250, 250, 250, 0.6), rgba(245, 245, 245, 0.85));
+    box-shadow:
+        0 22px 50px rgba(214, 68, 79, 0.22),
+        0 8px 22px rgba(6, 9, 18, 0.08),
+        0 0 0 1px rgba(214, 68, 79, 0.12);
+    border: 1px solid rgba(235, 77, 90, 0.16);
+    background:
+        radial-gradient(circle at 50% 34%,
+            rgba(255, 255, 255, 0.72) 0%,
+            rgba(250, 220, 224, 0.52) 34%,
+            transparent 64%),
+        linear-gradient(180deg,
+            #fff6f7 0%,
+            #f8d9dd 46%,
+            #efadb5 100%);
     display: block;
+}
+
+/*
+  Onda inferior corrigida:
+  - curva mais limpa e fluida;
+  - sem "morro" estranho no centro;
+  - funciona em square card e também em proporções mais retangulares;
+  - a waveShapeAura fica dentro do stacking context, sem z-index negativo.
+*/
+
+$event-wave-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0,62 C16,48 31,44 47,52 C64,61 76,68 100,60 L100,100 L0,100 Z'/></svg>");
+
+.waveShapeAura {
+    position: absolute;
+    inset: -10px;
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(20px);
+    opacity: 0.42;
+    background:
+        radial-gradient(ellipse at 22% 58%,
+            rgba(255, 165, 174, 0.5) 0%,
+            rgba(214, 68, 79, 0.28) 42%,
+            transparent 70%);
+    -webkit-mask-image: $event-wave-mask;
+    mask-image: $event-wave-mask;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+.waveShape {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 24% 44%,
+            rgba(255, 151, 160, 0.78) 0%,
+            rgba(232, 93, 104, 0.34) 42%,
+            transparent 68%),
+        linear-gradient(145deg,
+            #e8848e 0%,
+            #d6444f 42%,
+            #b12d42 72%,
+            #8f1b33 100%);
+    -webkit-mask-image: $event-wave-mask;
+    mask-image: $event-wave-mask;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+.waveShapeGlow {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+    background:
+        radial-gradient(ellipse 42% 30% at 18% 66%,
+            rgba(255, 255, 255, 0.42) 0%,
+            transparent 64%),
+        radial-gradient(ellipse 72% 46% at 84% 96%,
+            rgba(70, 6, 18, 0.34) 0%,
+            transparent 68%);
+    -webkit-mask-image: $event-wave-mask;
+    mask-image: $event-wave-mask;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+/*
+  Opcional:
+  Use apenas se quiser uma linha sutil acompanhando a curva.
+  Para visual mais premium/minimalista, pode remover o elemento do JSX.
+*/
+
+.waveShapeEdge {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.42;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0,62 C16,48 31,44 47,52 C64,61 76,68 100,60' fill='none' stroke='white' stroke-opacity='0.48' stroke-width='0.7' vector-effect='non-scaling-stroke'/></svg>");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
 }
 
 .eventBg {
@@ -33,48 +134,87 @@
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    filter: saturate(0.98) contrast(0.98);
-    transform: translateZ(0);
-    z-index: 0;
+    filter: saturate(0.95) contrast(0.96) brightness(0.95);
+    transform: scale(1.025) translateZ(0);
+    z-index: 4;
 }
 
 .gradientOverlay {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 5;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 48% 36%,
+            rgba(255, 255, 255, 0.16) 0%,
+            transparent 44%),
+        linear-gradient(180deg,
+            rgba(255, 255, 255, 0.02) 0%,
+            rgba(232, 93, 104, 0.12) 52%,
+            rgba(98, 12, 32, 0.22) 100%);
+    mix-blend-mode: normal;
+    will-change: opacity, background;
+}
+
+.imageBox::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    background:
+        linear-gradient(135deg,
+            rgba(255, 255, 255, 0.28) 0%,
+            rgba(255, 255, 255, 0.08) 24%,
+            transparent 46%),
+        radial-gradient(circle at 50% 48%,
+            rgba(255, 255, 255, 0.08) 0%,
+            transparent 44%);
+    opacity: 0.72;
+}
+
+.imageBox::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 42%;
+    z-index: 6;
     pointer-events: none;
     background:
         linear-gradient(180deg,
-            rgba(187, 37, 37, 0.5) 0%,
-            rgba(116, 2, 15, 0.7) 100%);
-    mix-blend-mode: normal;
-    will-change: opacity, background;
+            transparent 0%,
+            rgba(85, 10, 28, 0.16) 100%);
 }
 
 .decoration {
     position: absolute;
     left: 50%;
     top: 50%;
-    z-index: 2;
+    z-index: 7;
     width: 55%;
     min-width: 160px;
     transform: translate(-50%, -50%) translateZ(0);
-    opacity: 0.55;
+    opacity: 0.96;
     pointer-events: none;
     user-select: none;
+    filter:
+        drop-shadow(0 14px 24px rgba(92, 12, 28, 0.26)) drop-shadow(0 4px 10px rgba(255, 210, 214, 0.16));
     will-change: transform, opacity;
 }
 
 .placeholderOverlay {
     position: absolute;
     inset: 0;
-    z-index: 3;
+    z-index: 8;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 1rem;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(250, 250, 250, 0.7));
+    background:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, 0.85),
+            rgba(250, 250, 250, 0.7));
     color: #6b7280;
 }
 
@@ -116,10 +256,15 @@
     height: 36%;
     border-radius: 999px;
     z-index: 3;
-    background: linear-gradient(180deg,
-            rgba(227, 81, 81, 0.95) 0%,
-            rgba(129, 10, 30, 1) 100%);
-    box-shadow: -10px 0 30px rgba(197, 20, 40, 0.14), -6px 0 18px rgba(197, 20, 40, 0.08);
+    background:
+        linear-gradient(180deg,
+            #ff9ca4 0%,
+            #e8848e 28%,
+            #d6444f 62%,
+            #a13442 100%);
+    box-shadow:
+        -10px 0 30px rgba(232, 93, 104, 0.14),
+        -4px 0 14px rgba(214, 68, 79, 0.1);
     pointer-events: none;
 }
 
@@ -132,7 +277,7 @@
 .infoLabel {
     font-size: 0.78rem;
     font-weight: 700;
-    color: #7b8290;
+    color: #7b8494;
     text-transform: uppercase;
     letter-spacing: 0.4px;
 }
@@ -143,26 +288,31 @@
     font-size: clamp(1.2rem, 2.8vw, 1.45rem);
     line-height: 1.12;
     word-wrap: break-word;
-    background: linear-gradient(90deg, rgba(229, 103, 103, 0.7) 0%, #c31432 45%, #0d0606 100%);
+    background:
+        linear-gradient(90deg,
+            #e8848e 0%,
+            #d6444f 58%,
+            #a13442 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    -webkit-text-stroke: 0.25px rgba(0, 0, 0, 0.18);
+    -webkit-text-stroke: 0;
+    filter: drop-shadow(0 2px 5px rgba(214, 68, 79, 0.1));
 }
 
 @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
     .infoValue {
-        color: #0f1724;
+        color: #d6444f;
         background: none;
         -webkit-text-stroke: 0;
-        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        text-shadow: 0 2px 6px rgba(214, 68, 79, 0.12);
     }
 }
 
 .infoValueLong {
     font-size: clamp(0.85rem, 1.6vw, 0.95rem);
     font-weight: 400;
-    color: #374151;
+    color: #273247;
     line-height: 1.6;
     overflow-y: auto;
     padding-right: 0.25rem;
@@ -173,7 +323,7 @@
 }
 
 .infoValueLong::-webkit-scrollbar-thumb {
-    background: rgba(0, 0, 0, 0.08);
+    background: rgba(214, 68, 79, 0.16);
     border-radius: 8px;
 }
 
@@ -223,11 +373,15 @@
         width: 56px;
         height: 4px;
         border-radius: 6px;
-        box-shadow: 0 6px 18px rgba(197, 20, 40, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
-        background: linear-gradient(90deg,
-                rgba(255, 125, 125, 0.95) 0%,
-                rgba(195, 20, 40, 1) 60%,
-                rgba(120, 10, 25, 1) 100%);
+        box-shadow:
+            0 8px 20px rgba(232, 93, 104, 0.14),
+            0 2px 8px rgba(0, 0, 0, 0.06);
+        background:
+            linear-gradient(90deg,
+                #ffadb4 0%,
+                #e8848e 36%,
+                #d6444f 70%,
+                #a13442 100%);
     }
 
     .infoValue {

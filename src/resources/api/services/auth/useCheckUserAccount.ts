@@ -1,5 +1,5 @@
 
-import { Request_CheckUserAccountArgs } from '@/shared/types/api/services/serviceAuth.types';
+import { Request_CheckUserAccountArgs } from '@/shared/types/api/services/authService.types';
 import { useRequestMutation } from '../../useRequestMutation';
 import { AUTH_ENDPOINTS } from '@/shared/constants/url/server/endpoints';
 import { Response } from '@/shared/types/api/response.types';

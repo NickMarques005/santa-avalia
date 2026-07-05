@@ -1,6 +1,5 @@
-import { AppTask } from "@/shared/types/features/task/task.types";
+import type { EventMainTaskKey } from "@/shared/types/features/event/event-task.types";
 
 export interface EventProgressSectionProps {
-  tasks: AppTask[];
-  onViewAllTasks?: () => void;
+  taskStatuses: Partial<Record<EventMainTaskKey, boolean>>;
 }

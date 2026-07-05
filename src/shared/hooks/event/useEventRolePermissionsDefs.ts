@@ -2,7 +2,11 @@ import { useMemo } from "react";
 import { APP_ROLE_KEYS, ROLE_LABELS } from "@/shared/types/auth/userRole.types";
 import { RoleDef } from "@/shared/components/controls/toggle/group/RoleToggleGroup/types";
 import { IconType } from "react-icons";
-import { FaClipboardCheck, FaUserShield, FaUserTie } from "react-icons/fa6";
+import {
+  RiFileCheckLine,
+  RiShieldUserLine,
+  RiUserSettingsLine,
+} from "react-icons/ri";
 
 export function useEventRolePermissionDefs() {
   return useMemo<RoleDef[]>(() => {
@@ -11,10 +15,11 @@ export function useEventRolePermissionDefs() {
       gerente: "#dc2626",
       avaliador: "#f97316",
     };
+
     const iconMap: Record<string, IconType> = {
-      administrador: FaUserShield,
-      gerente: FaUserTie,
-      avaliador: FaClipboardCheck,
+      administrador: RiShieldUserLine,
+      gerente: RiUserSettingsLine,
+      avaliador: RiFileCheckLine,
     };
 
     return APP_ROLE_KEYS.map((role) => ({

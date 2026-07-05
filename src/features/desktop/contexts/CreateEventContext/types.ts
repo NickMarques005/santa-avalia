@@ -3,7 +3,7 @@ import { CreateEventFormValues } from "@/shared/constants/validations/event/crea
 import { EventMember } from "@/shared/types/features/event/event.types";
 
 export interface CreateEventFormContextValue {
- methods: UseFormReturn<CreateEventFormValues>;
+  methods: UseFormReturn<CreateEventFormValues>;
   localMembersAdded: EventMember[];
   handleAddLocalMember: (member: EventMember) => void;
   handleAddLocalMembers: (members: EventMember[]) => void;
@@ -11,5 +11,5 @@ export interface CreateEventFormContextValue {
   resetForm: () => void;
   requestClose: () => void;
   performCloseDirectly: () => void;
-
+  hasUnsavedChanges: boolean;
 }

@@ -1,5 +1,5 @@
 
-import { ErrorCode } from "@/shared/types/api/response.types";
+import { ErrorCode } from "@/shared/types/api/errorCode.types";
 import { authSession } from "../helper/authSessionClient";
 
 export const handleApiErrorCodeInterceptor = (code: ErrorCode) => {
@@ -9,7 +9,7 @@ export const handleApiErrorCodeInterceptor = (code: ErrorCode) => {
       break;
 
     case "UNAUTHORIZED_ROLE":
-      console.warn("Acesso negado devido ao papel do usuário");
+      console.warn("Acesso negado devido ao cargo do usuário");
       break;
 
     default:

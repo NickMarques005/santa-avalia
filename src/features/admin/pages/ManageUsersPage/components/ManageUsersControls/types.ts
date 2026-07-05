@@ -14,4 +14,11 @@ export interface ManageUsersControlsProps {
   onCreateUser?: (payload?: unknown) => void;
   onExport?: () => void;
   isExporting?: boolean;
+  pendingRequestCount?: number;
+  // Seleção
+  selectionMode?: boolean;
+  selectionCount?: number;
+  onEnterSelectionMode?: () => void;
+  onExitSelectionMode?: () => void;
+  onBulkDelete?: () => void;
 }

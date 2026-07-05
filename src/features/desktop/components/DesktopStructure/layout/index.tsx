@@ -12,19 +12,24 @@ import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import AppMenuPopover from "@/shared/components/overlay/popover/AppMenuPopover";
 import AccountMenuPopover from "@/shared/components/overlay/popover/AccountMenuPopover";
-import UserNotificationsPopover from "@/features/notifications/components/UserNotificationsPopover";
+import NotificationController from "@/features/notifications/controller/NotificationController";
 import MobileDesktopHeader from "@/shared/components/navigation/header/MobileDesktopHeader";
 import MobileDesktopSidebar from "@/shared/components/navigation/sidebar/MobileDesktopSidebar";
 import useScrollbarWidth from "@/shared/hooks/ui/scroll/useScrollbarWidth";
 import { useRef, useMemo, Suspense } from "react";
-import { AccountInfo, HeaderBadgesMeta } from "@/shared/types/components/header.types";
+import {
+  AccountInfo,
+  HeaderBadgesMeta,
+} from "@/shared/types/components/header.types";
 import { TogglesMap } from "@/shared/types/components/toggle.types";
 import useDesktopToggleBehavior from "../hooks/useDesktopSidebarToggle";
 import ChatPanel from "@/features/chat/components/ChatPanel";
 import ContentLoader from "@/shared/components/feedback/loader/ContentLoader";
+import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
 
 const DesktopLayout = () => {
   const { user } = useUser();
+  const { unreadCount } = useNotifications();
   const { isTabletDown, isLaptopDown } = useResponsive();
   const layoutRef = useRef<HTMLDivElement | null>(null);
 
@@ -73,10 +78,10 @@ const DesktopLayout = () => {
 
   const headerBadges = useMemo<HeaderBadgesMeta>(
     () => ({
-      notifications: 12,
+      notifications: unreadCount,
       chat: 0,
     }),
-    [],
+    [unreadCount],
   );
 
   const isChatOpen = toggles.chat?.isOpen ?? false;
@@ -171,7 +176,7 @@ const DesktopLayout = () => {
       )}
 
       {notificationsToggle && (
-        <UserNotificationsPopover
+        <NotificationController
           isOpen={notificationsToggle.isOpen ?? false}
           onClose={notificationsToggle.close}
           triggerRef={notificationsToggle.triggerRef}

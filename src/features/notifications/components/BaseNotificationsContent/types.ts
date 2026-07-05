@@ -1,7 +1,30 @@
-import { NotificationStructure } from "@/shared/types/features/notification/notification.types";
-import { NotificationType } from "../NotificationCard/types";
+import {
+  NotificationData,
+  NotificationType,
+  NotificationCategoryFilter,
+  NotificationReadFilter,
+} from "@/shared/types/features/notification/notification.types";
 
 export interface BaseNotificationsContentProps {
-    notifications: NotificationStructure<NotificationType>[];
-    onClose?: () => void;
+  onClose?: () => void;
+  // Dados
+  notifications: NotificationData<NotificationType>[];
+  isLoading: boolean;
+  isFetching: boolean;
+  isLoadingMore: boolean;
+  hasNextPage: boolean;
+  isMarkingAsRead: boolean;
+  isMarkingAllAsRead: boolean;
+  unreadCount: number;
+  // Ações
+  onMarkAsRead: (id: string) => void;
+  onMarkAllAsRead: () => void;
+  onMarkBatchAsRead: (ids: string[]) => void;
+  onLoadMore: () => void;
+  onRefetch: () => void;
+  // Filtros
+  categoryFilter: NotificationCategoryFilter;
+  readFilter: NotificationReadFilter;
+  onCategoryFilterChange: (value: NotificationCategoryFilter) => void;
+  onReadFilterChange: (value: NotificationReadFilter) => void;
 }

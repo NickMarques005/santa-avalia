@@ -1,0 +1,12 @@
+.item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+
+    // Filhos diretos do item preenchem a célula verticalmente
+    >* {
+        flex: 1;
+        min-height: 0;
+    }
+}

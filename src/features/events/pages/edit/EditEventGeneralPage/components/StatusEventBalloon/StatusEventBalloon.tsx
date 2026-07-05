@@ -30,74 +30,77 @@ const StatusEventBalloon: React.FC<StatusEventBalloonProps> = ({
     return "ready";
   };
   const currentStatus = getEventStatus();
+
   const statusConfig: Record<
     string,
     {
       label: string;
       icon: IconType;
       showButton: boolean;
-      color: string;
-      bgGradient: string;
+      iconBg: string;
+      dotColor: string;
     }
   > = {
     not_ready: {
       label: "Evento Incompleto",
       icon: FaTriangleExclamation,
       showButton: false,
-      color: "#ff9800",
-      bgGradient: "linear-gradient(135deg, #ff9800, #ffb74d)",
+      iconBg: "linear-gradient(135deg, #f59e0b, #fbbf24)",
+      dotColor: "#f59e0b",
     },
     ready: {
       label: "Pronto para Publicar",
       icon: FaCircleCheck,
       showButton: true,
-      color: "#2e7d32",
-      bgGradient: "linear-gradient(135deg, #3bcc43ff, #66bb6a)",
+      iconBg: "linear-gradient(135deg, #22c55e, #4ade80)",
+      dotColor: "#22c55e",
     },
     scheduled: {
       label: "Agendado",
       icon: FaClock,
       showButton: false,
-      color: "#1976d2",
-      bgGradient: "linear-gradient(135deg, #2e88e2ff, #42a5f5)",
+      iconBg: "linear-gradient(135deg, #3b82f6, #60a5fa)",
+      dotColor: "#3b82f6",
     },
     in_progress: {
       label: "Em Andamento",
       icon: FaPlay,
       showButton: false,
-      color: "#9c27b0",
-      bgGradient: "linear-gradient(135deg, #9c27b0, #e91e63)",
+      iconBg: "linear-gradient(135deg, #9c27b0, #e91e63)",
+      dotColor: "#e91e63",
     },
     completed: {
       label: "Encerrado",
       icon: FaFlag,
       showButton: false,
-      color: "#607d8b",
-      bgGradient: "linear-gradient(135deg, #607d8b, #90a4ae)",
+      iconBg: "linear-gradient(135deg, #64748b, #94a3b8)",
+      dotColor: "#94a3b8",
     },
     cancelled: {
       label: "Cancelado",
       icon: FaBan,
       showButton: false,
-      color: "#ef4444",
-      bgGradient: "linear-gradient(135deg, #ef4444, #f97316)",
+      iconBg: "linear-gradient(135deg, #ef4444, #f97316)",
+      dotColor: "#ef4444",
     },
   };
 
   const config = statusConfig[currentStatus];
 
+  // Trigger no mesmo estilo pill do StatusEventContainer
   const triggerButton = (
-    <div className={styles.triggerButton}>
-      <div
-        className={styles.statusIcon}
-        style={{
-          background: config.bgGradient,
-        }}
-      >
-        {config.icon && <config.icon size={16} color="#ffffff" />}
+    <div className={styles.triggerPill}>
+      <div className={styles.triggerIcon} style={{ background: config.iconBg }}>
+        <config.icon size={14} color="#ffffff" />
       </div>
+      <span className={styles.triggerLabel}>{config.label}</span>
+      <span
+        className={styles.triggerDot}
+        style={{ background: config.dotColor }}
+      />
     </div>
   );
+
   return (
     <CustomBalloon
       triggerButton={triggerButton}
@@ -111,11 +114,9 @@ const StatusEventBalloon: React.FC<StatusEventBalloonProps> = ({
         <div className={styles.statusHeader}>
           <div
             className={styles.statusIconLarge}
-            style={{
-              background: config.bgGradient,
-            }}
+            style={{ background: config.iconBg }}
           >
-            {config.icon && <config.icon size={20} color="#ffffff" />}
+            <config.icon size={20} color="#ffffff" />
           </div>
           <div className={styles.statusInfo}>
             <span className={styles.statusLabel}>Status</span>
@@ -134,4 +135,5 @@ const StatusEventBalloon: React.FC<StatusEventBalloonProps> = ({
     </CustomBalloon>
   );
 };
+
 export default StatusEventBalloon;

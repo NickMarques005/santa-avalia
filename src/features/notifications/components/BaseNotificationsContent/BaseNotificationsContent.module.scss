@@ -10,35 +10,54 @@
 .header {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding-inline: 0.5rem;
-  padding-top: 1rem;
+  gap: $spacing-xs;
+  padding-top: $spacing-sm;
+  padding-inline: $spacing-sm;
   flex-shrink: 0;
 }
 
 .headerInfo {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding-inline: $spacing-sm;
+  gap: $spacing-xs;
+  padding-inline: $spacing-xs;
 }
 
 .titleContainer {
   display: flex;
   align-items: center;
-  gap: $font-size-3xs;
+  gap: $spacing-3xs;
+  flex-shrink: 0;
+}
+
+.titleFilterContainer {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  flex: 1;
+  min-width: 0;
 }
 
 .title {
   font-size: $font-size-lg;
-  font-weight: 600;
+  font-weight: $font-weight-semibold;
   color: #1f1f1f;
   margin: 0;
+  white-space: nowrap;
+}
+
+.readFilterInline {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
 }
 
 .actionsContainer {
   display: flex;
-  gap: 0.25rem;
+  align-items: center;
+  gap: $spacing-2xs;
+  flex-shrink: 0;
 }
 
 .content {
@@ -52,27 +71,33 @@
 .notificationsContainer {
   flex: 1;
   overflow-y: auto;
-  padding-inline: $spacing-md;
   position: relative;
   min-height: 0;
 }
 
 @include is-mobile-down {
   .header {
-    gap: 0.75rem;
+    gap: $spacing-sm;
   }
 
   .headerInfo {
     flex-direction: column-reverse;
-    gap: 0.75rem;
+    align-items: flex-start;
+    gap: $spacing-sm;
     padding-inline: $spacing-xs;
   }
 
+  .titleFilterContainer {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .readFilterInline {
+    flex: 0 0 auto;
+  }
+
   .actionsContainer {
-    flex: 1;
     width: 100%;
-    display: flex;
-    gap: 0.5rem;
     justify-content: flex-end;
   }
 

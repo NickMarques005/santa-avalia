@@ -1,15 +1,15 @@
 import React from "react";
-import MyEventListCard from "../MyEventListCard";
-import MobileMyEventListCard from "../MobileMyEventListCard";
-import type { AcademicEvent } from "@/shared/types/features/event/event.types";
-import SkeletonHorizontalEventCard from "@/shared/components/feedback/skeleton/card/SkeletonHorizontalEventCard";
+import type { MyEventItem } from "@/shared/types/features/event/event.item.types";
+import SkeletonMyEventListCard from "@/shared/components/feedback/skeleton/card/event/SkeletonMyEventListCard";
+import SkeletonMobileMyEventListCard from "@/shared/components/feedback/skeleton/card/event/SkeletonMobileMyEventListCard";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import styles from "./MyEventsList.module.scss";
 import { MyEventsListProps } from "./types";
 import VirtualizedList from "@/shared/components/display/list/VirtualizedList";
 import EmptyMyEventsFallback from "../EmptyMyEventsFallback";
-import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
 import { useUser } from "@/app/contexts/global/user/UserContext";
+import MobileMyEventListCard from "@/shared/components/display/card/event/MobileMyEventListCard";
+import MyEventListCard from "@/shared/components/display/card/event/MyEventListCard";
 
 const MyEventsList: React.FC<MyEventsListProps> = ({
   events,
@@ -19,16 +19,15 @@ const MyEventsList: React.FC<MyEventsListProps> = ({
   isLoadingMore = false,
   onLoadMore,
   isFilterActive = false,
-  onSelectEvent,
 }) => {
   const { user: currentUser } = useUser();
   const { isMobileLargeDown } = useResponsive();
-  const cardHeight = !isMobileLargeDown ? itemHeight : 102;
+  const cardHeight = isMobileLargeDown ? 102 : itemHeight;
 
   return (
     <div className={styles.eventsListWrapper}>
       <div className={styles.eventsListContainer}>
-        <VirtualizedList<AcademicEvent>
+        <VirtualizedList<MyEventItem>
           items={events}
           itemHeight={cardHeight}
           gap={4}
@@ -39,7 +38,6 @@ const MyEventsList: React.FC<MyEventsListProps> = ({
                 currentUser={currentUser}
                 key={event.id}
                 event={event}
-                onClick={() => onSelectEvent?.(event)}
               />
             ) : (
               <MyEventListCard
@@ -47,28 +45,24 @@ const MyEventsList: React.FC<MyEventsListProps> = ({
                 itemHeight={itemHeight}
                 key={event.id}
                 event={event}
-                onClick={() => onSelectEvent?.(event)}
               />
             )
           }
           initialLoading={initialLoading}
-          initialLoadingComponent={
-            <SkeletonCardList
-              cardHeight={"220px"}
-              SkeletonComponent={SkeletonHorizontalEventCard}
-            />
+          skeletonItem={
+            isMobileLargeDown ? (
+              <SkeletonMobileMyEventListCard />
+            ) : (
+              <SkeletonMyEventListCard />
+            )
           }
+          initialSkeletonCount={6}
           hasMore={!!hasMore}
           isLoadingMore={!!isLoadingMore}
           onLoadMore={onLoadMore}
           emptyComponent={
             <EmptyMyEventsFallback isFilterActive={isFilterActive} />
           }
-          paginatedLoadingComponent={
-            <div style={{ padding: 12 }}>Carregando…</div>
-          }
-          paginatedSkeletonCount={3}
-          paginatedSkeletonItem={<SkeletonHorizontalEventCard />}
           containerStyle={{ width: "100%" }}
         />
       </div>

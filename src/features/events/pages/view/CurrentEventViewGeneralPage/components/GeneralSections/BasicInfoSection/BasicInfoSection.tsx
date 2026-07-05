@@ -3,14 +3,20 @@ import styles from "./BasicInfoSection.module.scss";
 import { BasicInfoSectionProps } from "./types";
 import images from "@/shared/utils/ui/images/images";
 
-const BasicInfoSection: React.FC<BasicInfoSectionProps> = ({ publicEvent }) => {
-  const eventImageUrl = publicEvent.image?.url ?? null;
-  const decorUrl = images.main_images.illustration.main_page_highlights_illustration;
+const BasicInfoSection: React.FC<BasicInfoSectionProps> = ({ eventView }) => {
+  const eventImageUrl = eventView.imageUrl ?? null;
+  const decorUrl =
+    images.main_images.illustration.main_page_highlights_illustration;
 
   return (
     <div className={styles.twoColumn}>
       <div className={styles.imageColumn}>
         <div className={styles.imageBox} aria-hidden={false}>
+          <div className={styles.waveShapeAura} aria-hidden="true" />
+          <div className={styles.waveShape} aria-hidden="true" />
+          <div className={styles.waveShapeEdge} aria-hidden="true" />
+          <div className={styles.waveShapeGlow} aria-hidden="true" />
+
           {eventImageUrl && (
             <div
               className={styles.eventBg}
@@ -21,26 +27,28 @@ const BasicInfoSection: React.FC<BasicInfoSectionProps> = ({ publicEvent }) => {
 
           <div className={styles.gradientOverlay} aria-hidden="true" />
 
-          <img
-            src={decorUrl}
-            alt=""
-            aria-hidden="true"
-            className={styles.decoration}
-            loading="lazy"
-          />
+          {!eventImageUrl && (
+            <img
+              src={decorUrl}
+              alt=""
+              aria-hidden="true"
+              className={styles.decoration}
+              loading="lazy"
+            />
+          )}
         </div>
       </div>
 
       <div className={styles.infoColumn}>
         <div className={styles.infoGroup}>
           <label className={styles.infoLabel}>Nome do Evento</label>
-          <div className={styles.infoValue}>{publicEvent.name}</div>
+          <div className={styles.infoValue}>{eventView.name}</div>
         </div>
 
-        {publicEvent.description && (
+        {eventView.description && (
           <div className={styles.infoGroup}>
             <label className={styles.infoLabel}>Descrição Completa</label>
-            <div className={styles.infoValueLong}>{publicEvent.description}</div>
+            <div className={styles.infoValueLong}>{eventView.description}</div>
           </div>
         )}
       </div>

@@ -1,40 +1,49 @@
-import { useCallback, useMemo, useState } from "react";
-import { mockAdminManageBinUsers } from "@/shared/mocks/adminManageBinUsersMockData";
-import { AppUser } from "@/shared/types/user/user.types";
+import { useAdminUsersBinService } from "@/shared/hooks/api/admin/usersBin/useAdminUsersBinService";
+import { useBinUserFilters } from "./useBinUserFilters";
+import { useBinUserPagination } from "./useBinUserPagination";
 
-const useBinUserBehavior = () => {
-  const [binUsers, setBinUsers] = useState<AppUser[]>(mockAdminManageBinUsers);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
+export const useBinUserBehavior = () => {
+  const filters = useBinUserFilters();
 
-  const filteredUsers = useMemo(() => {
-    if (!searchQuery.trim()) return binUsers;
+  const { paginationModel, handlePaginationModelChange } = useBinUserPagination({
+    resetDeps: [filters.debouncedSearch],
+  });
 
-    const query = searchQuery.toLowerCase();
-    return binUsers.filter(
-      (user) =>
-        user.name?.toLowerCase().includes(query) ||
-        user.username?.toLowerCase().includes(query) ||
-        user.email?.toLowerCase().includes(query),
-    );
-  }, [binUsers, searchQuery]);
-
-  const deletedCount = binUsers.length;
-
-  const handleUserClick = useCallback((user: AppUser) => {
-    console.log("Usuário clicado:", user);
-  }, []);
+  const service = useAdminUsersBinService({
+    search: filters.debouncedSearch || undefined,
+    page:   paginationModel.page + 1,
+    limit:  paginationModel.pageSize,
+  });
 
   return {
-    binUsers,
-    setBinUsers,
-    filteredUsers,
-    deletedCount,
-    searchQuery,
-    setSearchQuery,
-    isLoading,
-    setIsLoading,
-    handleUserClick,
+    // Dados
+    filteredUsers: service.users,
+    totalUsers:    service.total,
+
+    // Filtros
+    searchQuery:    filters.searchQuery,
+    setSearchQuery: filters.setSearchQuery,
+
+    // Paginação
+    paginationModel,
+    handlePaginationModelChange,
+
+    // Loading
+    isListLoading:  service.isListLoading,
+    isListFetching: service.isListFetching,
+
+    // Actions (repassadas para useBinUserManagementActions)
+    restoreUser:         service.restoreUser,
+    restoreMany:         service.restoreMany,
+    restoreAll:          service.restoreAll,
+    permanentDelete:     service.permanentDelete,
+    permanentDeleteMany: service.permanentDeleteMany,
+    emptyBin:            service.emptyBin,
+
+    // Loading states
+    isRestoringAll:          service.isRestoringAll,
+    isPermanentDeletingMany: service.isPermanentDeletingMany,
+    isEmptyingBin:           service.isEmptyingBin,
   } as const;
 };
 

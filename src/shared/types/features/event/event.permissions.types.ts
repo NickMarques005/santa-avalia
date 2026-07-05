@@ -15,21 +15,41 @@ export const EVENT_ROLE_PERMISSIONS = [
 
 export type EventPermissionKey = (typeof EVENT_ROLE_PERMISSIONS)[number];
 
-/** Permissões específicas atribuíveis a um cargo (gerente/administrador) dentro do evento */
+// Conjunto de permissões atribuíveis a um papel dentro do evento
 export interface EventRolePermissions {
-  canEditEvent: boolean;          // editar nome, datas, descrição
-  canManageMembers: boolean;      // convidar / remover membros
-  canPublish: boolean;            // publicar/despublicar
-  canManageSettings: boolean;     // alterar settings gerais
-  canGrade?: boolean;             // relevante se houver avaliações
-  canSubmitProject?: boolean;     // submeter projetos
-  canModerateChat?: boolean;      // moderar mensagens no chat
-  canInviteGuests?: boolean;      // convidar usuários
-  canViewActivities?: boolean;    // visualizar atividades do evento
-  canExportData?: boolean;        // exportar dados / realizar exportações
+  // Pode editar nome, datas e descrição do evento
+  canEditEvent: boolean;
+  // Pode convidar e remover membros do evento
+  canManageMembers: boolean;
+  // Pode publicar e despublicar o evento
+  canPublish: boolean;
+  // Pode alterar as configurações gerais (EventSettings)
+  canManageSettings: boolean;
+  // Pode realizar e submeter avaliações de projetos
+  canGrade?: boolean;
+  // Pode submeter projetos ao evento
+  canSubmitProject?: boolean;
+  // Pode moderar (aprovar/remover) mensagens no chat do evento
+  canModerateChat?: boolean;
+  // Pode enviar convites para novos usuários participarem
+  canInviteGuests?: boolean;
+  // Pode visualizar o log de atividades do evento
+  canViewActivities?: boolean;
+  // Pode exportar dados do evento (respostas, relatórios, etc.)
+  canExportData?: boolean;
+  // Permissões customizadas definidas pelo organizador do evento
   [customPermission: string]: boolean | undefined;
 }
 
+// Mapa de permissões por papel — apenas os papéis e permissões explicitamente
+// definidos aqui sobrescrevem os defaults; campos ausentes herdam o padrão do sistema
 export type EventRolePermissionsMap = Partial<
   Record<EventRole, Partial<EventRolePermissions>>
 >;
+
+// Preset de configuração de permissões
+// default = permissões padrão do sistema
+// open    = permissões mais abertas (ex: avaliadores podem editar)
+// strict  = permissões restritas (ex: apenas organizador edita)
+// custom  = mapa de permissões totalmente customizado pelo organizador
+export type EventPermissionPreset = "default" | "open" | "strict" | "custom";

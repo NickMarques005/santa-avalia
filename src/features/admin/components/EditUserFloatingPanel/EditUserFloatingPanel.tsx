@@ -21,9 +21,11 @@ const editUserSchema = z.object({
     .string()
     .min(2, "Nome deve ter ao menos 2 caracteres")
     .max(80, "Nome muito longo"),
-  role: z.enum(APP_ROLE_KEYS, { required_error: "Selecione um papel" }),
+  role: z.enum(APP_ROLE_KEYS, {
+    errorMap: () => ({ message: "Cargo inválido ou não reconhecido" }),
+  }),
   status: z.enum(["active", "inactive", "awaiting_approval"], {
-    required_error: "Selecione um status",
+    errorMap: () => ({ message: "Selecione um status válido" }),
   }),
 });
 
@@ -31,7 +33,7 @@ const STATUS_OPTIONS: { value: EditUserFormValues["status"]; label: string }[] =
   [
     { value: "active", label: "Ativo" },
     { value: "inactive", label: "Inativo" },
-    { value: "awaiting_approval", label: "Aguardando Aprovação" }
+    { value: "awaiting_approval", label: "Aguardando Aprovação" },
   ];
 
 const EditUserFloatingPanel: React.FC<EditUserFloatingPanelProps> = ({
@@ -40,6 +42,7 @@ const EditUserFloatingPanel: React.FC<EditUserFloatingPanelProps> = ({
   user,
   onSave,
   isLoading = false,
+  primaryButtonScheme,
 }) => {
   const methods = useForm<EditUserFormValues>({
     resolver: zodResolver(editUserSchema),
@@ -242,7 +245,7 @@ const EditUserFloatingPanel: React.FC<EditUserFloatingPanelProps> = ({
               loading={isLoading}
               size="md"
               radius="pill"
-              scheme="primary"
+              scheme={primaryButtonScheme}
               variant="filled"
             >
               Salvar alterações

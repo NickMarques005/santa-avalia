@@ -2,17 +2,27 @@
 @use "sass:color";
 
 $theme-colors: (
-  default: #fafafa,
+  default: #fdfdfd,
   settings: #f8f8f8,
-  form: #f2f2f2,
-  admin: #f2f6fc
+  form: #fdfdfd,
+  admin: #f2f6fc,
+  light: #fff
 );
 
 $theme-borders: (
   default: #f04a4a,
   settings: #585757,
-  form: #c2c2f2,
-  admin: #6090ff
+  form: #7d7d7d,
+  admin: #6090ff,
+  light: #ff7b7b
+);
+
+$floating-label-colors: (
+  default: #f04a4a,
+  settings: #585757,
+  form: #7d7d7d,
+  admin: #6090ff,
+  light: #ff7b7b
 );
 
 .container {
@@ -55,34 +65,98 @@ $theme-borders: (
   padding: 0.7rem 1rem;
   min-height: 44px;
   border-radius: 8px;
-  border: 1.5px solid #ccc;
+  border: 2px solid #e0e0e0;
   background-color: #f3f3f3;
-  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+
+  &:hover {
+    border-color: #949494;
+  }
+
+  &:focus-within {
+    outline: none;
+    border-color: #f04a4a; // sobrescrito por tema abaixo
+  }
 
   &.variant-default {
-    border: 1.5px solid #ccc;
+    border: 2px solid #e0e0e0;
   }
 
   &.variant-flat {
-    border: 1.5px solid transparent;
+    border: 2px solid transparent;
   }
 }
 
-@each $theme, $bg in $theme-colors {
-  .theme-#{$theme} .inputWrapper {
-    background-color: $bg;
+.floatingLabel {
+  position: absolute;
+  top: 0;
+  left: 0.875rem;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  padding: 0 0.25rem;
+  border-radius: 2px;
+  color: #aaa;
+  background: var(--floating-label-bg, #f3f3f3);
+  opacity: 0;
+  transition: opacity 0.18s ease, color 0.18s ease;
+}
 
-    &:focus-within {
-      border-color: map.get($theme-borders, $theme);
+.inputWrapper:focus-within .floatingLabel,
+.inputWrapper:has(input:not(:placeholder-shown)) .floatingLabel {
+  opacity: 1;
+}
+
+.inputWrapper:has(input:not(:placeholder-shown)):not(:focus-within) .floatingLabel {
+  color: #999;
+}
+
+// Temas base
+@each $theme, $bg in $theme-colors {
+  .theme-#{$theme} {
+    .inputWrapper {
+      background-color: $bg;
+      --floating-label-bg: #{$bg};
+
+      &:focus-within {
+        border-color: map.get($theme-borders, $theme);
+
+        .floatingLabel {
+          color: map.get($floating-label-colors, $theme);
+        }
+      }
     }
   }
 }
 
+// Tema ocean
 .theme-ocean {
   .inputWrapper {
     background-color: rgba(36, 45, 84, 0.5);
-    border: none;
+    border-color: transparent;
     border-radius: 9px;
+    --floating-label-bg: transparent;
+
+    .floatingLabel {
+      color: rgba(180, 185, 210, 0.6);
+      background: transparent;
+    }
+
+    &:hover {
+      border-color: transparent;
+    }
+
+    &:focus-within .floatingLabel {
+      color: rgba(160, 140, 240, 0.9);
+    }
+
+    &:has(input:not(:placeholder-shown)):not(:focus-within) .floatingLabel {
+      color: rgba(180, 185, 210, 0.55);
+    }
 
     input:-webkit-autofill,
     input:-webkit-autofill:hover,
@@ -103,13 +177,9 @@ $theme-borders: (
           rgba(255, 40, 68, 0.55) 0%,
           rgba(90, 60, 160, 0.4) 40%,
           rgba(35, 75, 235, 0.55) 100%);
-      mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       mask-composite: exclude;
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       pointer-events: none;
       transition: opacity 0.2s ease;
@@ -127,6 +197,7 @@ $theme-borders: (
 
     &:focus-within {
       background-color: rgba(20, 25, 46, 0.7);
+      border-color: transparent;
       box-shadow: 0 0 0 3px rgba(100, 80, 200, 0.12);
 
       &::before {
@@ -139,11 +210,30 @@ $theme-borders: (
   }
 }
 
+// Tema dark-default
 .theme-dark-default {
   .inputWrapper {
     background-color: rgba(240, 74, 74, 0.07);
     border-color: rgba(240, 74, 74, 0.25);
     border-radius: 8px;
+    --floating-label-bg: transparent;
+
+    .floatingLabel {
+      color: rgba(220, 160, 160, 0.5);
+      background: transparent;
+    }
+
+    &:hover {
+      border-color: rgba(240, 74, 74, 0.4);
+    }
+
+    &:focus-within .floatingLabel {
+      color: rgba(240, 120, 120, 0.9);
+    }
+
+    &:has(input:not(:placeholder-shown)):not(:focus-within) .floatingLabel {
+      color: rgba(220, 160, 160, 0.5);
+    }
 
     input,
     textarea {
@@ -174,13 +264,9 @@ $theme-borders: (
           rgba(240, 74, 74, 0.8) 0%,
           rgba(160, 40, 80, 0.3) 50%,
           rgba(80, 20, 40, 0.2) 100%);
-      mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       mask-composite: exclude;
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       pointer-events: none;
       transition: opacity 0.2s ease;
@@ -201,11 +287,30 @@ $theme-borders: (
   }
 }
 
+// Tema dark-admin
 .theme-dark-admin {
   .inputWrapper {
     background-color: rgba(96, 144, 255, 0.07);
     border-color: rgba(96, 144, 255, 0.25);
     border-radius: 8px;
+    --floating-label-bg: transparent;
+
+    .floatingLabel {
+      color: rgba(160, 190, 240, 0.5);
+      background: transparent;
+    }
+
+    &:hover {
+      border-color: rgba(96, 144, 255, 0.4);
+    }
+
+    &:focus-within .floatingLabel {
+      color: rgba(96, 144, 255, 0.9);
+    }
+
+    &:has(input:not(:placeholder-shown)):not(:focus-within) .floatingLabel {
+      color: rgba(160, 190, 240, 0.5);
+    }
 
     input,
     textarea {
@@ -236,13 +341,9 @@ $theme-borders: (
           rgba(96, 144, 255, 0.8) 0%,
           rgba(60, 90, 200, 0.3) 50%,
           rgba(30, 50, 140, 0.2) 100%);
-      mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       mask-composite: exclude;
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       pointer-events: none;
       transition: opacity 0.2s ease;

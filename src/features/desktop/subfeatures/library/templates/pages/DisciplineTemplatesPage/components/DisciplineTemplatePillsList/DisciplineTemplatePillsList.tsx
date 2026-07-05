@@ -2,7 +2,7 @@ import React from "react";
 import clsx from "clsx";
 import styles from "./DisciplineTemplatePillsList.module.scss";
 import { DisciplinePillsListProps } from "./types";
-import EmptyDisciplineTemplateFallback from "../EmptyDisciplineTemplateFallback";
+import EmptyDisciplineTemplateFallback from "../EmptyDisciplineFallback";
 import { TbSchool } from "react-icons/tb";
 const DisciplineTemplatePillsList: React.FC<DisciplinePillsListProps> = ({
   disciplineTemplates,

@@ -1,0 +1,89 @@
+.sectionWrapper {
+    width: 100%;
+}
+
+.actionsList {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid rgba(229, 231, 235, 0.8);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.actionRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1.1rem;
+    background: #fff;
+    border: none;
+    border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+    cursor: pointer;
+    text-align: left;
+    transition: background 150ms;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &:hover {
+        background: #fafafa;
+    }
+
+    &[data-danger]:hover {
+        background: #fff5f5;
+    }
+}
+
+.actionLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.actionIconBox {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 150ms, color 150ms;
+
+    &[data-danger] {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+}
+
+.actionText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.actionLabel {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #1f2937;
+
+    .actionRow[data-danger] & {
+        color: #dc2626;
+    }
+}
+
+.actionDescription {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

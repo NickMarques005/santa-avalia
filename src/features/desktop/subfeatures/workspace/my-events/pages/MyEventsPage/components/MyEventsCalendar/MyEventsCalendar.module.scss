@@ -1,41 +1,374 @@
-.calendarContainer {
-  width: 100%;
-  background-color: white;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+.container {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 1rem;
+}
+
+.calendarContainer {
+  width: 100%;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.calendarHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.calendarHeaderTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.calendarHeaderTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .calendarTitle {
-  display: flex;
-  width: auto;
-  background: linear-gradient(90deg, rgb(211, 76, 94), rgb(172, 52, 52));
-  padding: 1rem;
-  color: rgb(255, 239, 239);
-  font-size: 1rem;
-  border-radius: 10px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #111;
+  margin: 0;
+  line-height: 1.2;
 }
 
-.sketchContainer {
-  width: 100%;
-  background-color: white;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+.calendarSubtitle {
+  font-size: 0.8rem;
+  color: #979797;
+  margin: 0;
+}
+
+.calendarStats {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+// Card único, neutro por padrão. No hover, todos assumem o mesmo tom vermelho da marca.
+.statCard {
+  position: relative;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 7px 10px 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #e5e7eb;
+    border-radius: 0 0 10px 10px;
+    transition: background 0.18s ease;
+  }
+
+  &:hover {
+    border-color: rgba(198, 40, 40, 0.25);
+    box-shadow: 0 4px 14px rgba(198, 40, 40, 0.14);
+
+    &::after {
+      background: #c62828;
+    }
+
+    .statIconBadge {
+      background: #c62828;
+      color: #fff;
+    }
+  }
+}
+
+.statTextGroup {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 1px;
+  white-space: nowrap;
 }
 
-.sketchTitle {
+.statIconBadge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   display: flex;
-  width: auto;
-  background: linear-gradient(90deg, rgb(211, 76, 94), rgb(172, 52, 52));
-  padding: 1rem;
-  color: rgb(255, 239, 239);
-  font-size: 1rem;
-  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #f3f4f6;
+  color: #6b7280;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.statValue {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #111;
+  line-height: 1.05;
+  letter-spacing: -0.6px;
+  display: block;
+}
+
+.statLabel {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #65686f;
+  line-height: 1.2;
+  display: block;
+}
+
+.calendarHeaderNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #555;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+    transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    background: #fdf0f2;
+    color: #b12a45;
+    border-color: rgba(177, 42, 69, 0.25);
+    box-shadow: 0 3px 8px rgba(177, 42, 69, 0.14);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+.todayBtn {
+  height: 38px;
+  padding: 0 18px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 999px;
+  color: #444;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+    transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    background: #fdf0f2;
+    color: #b12a45;
+    border-color: rgba(177, 42, 69, 0.25);
+    box-shadow: 0 3px 8px rgba(177, 42, 69, 0.14);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.currentDateLabel {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1f1f1f;
+  text-transform: capitalize;
+  letter-spacing: 0.1px;
+  animation: dateColorFlash 0.7s ease-out;
+}
+
+@keyframes dateColorFlash {
+  0% {
+    color: #c62828;
+  }
+
+  100% {
+    color: #1f1f1f;
+  }
+}
+
+.draftEvent {
+  opacity: 0.9;
+  filter: saturate(0.75);
+}
+
+.activeEvent {
+  outline: 2px solid #c62828;
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+// Seção "Aguardando data"
+.awaitingContainer {
+  width: 100%;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.awaitingSectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.awaitingSectionTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #111;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.awaitingIcon {
+  color: #111;
+}
+
+.awaitingCount {
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: #f3f4f6;
+  color: #4b505a;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+// Responsivo
+@include is-tablet-down {
+  .container {
+    gap: 0.75rem;
+  }
+
+  .calendarContainer {
+    padding: 14px;
+  }
+
+  .statCard {
+    padding: 6px 8px 8px;
+    gap: 6px;
+  }
+
+  .statValue {
+    font-size: 1.05rem;
+  }
+
+  .statLabel {
+    font-size: 0.68rem;
+  }
+
+  .calendarStats {
+    gap: 5px;
+  }
+
+  .navBtn,
+  .todayBtn {
+    height: 34px;
+  }
+
+  .navBtn {
+    width: 34px;
+  }
+
+  .currentDateLabel {
+    font-size: 0.95rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .container {
+    gap: 0.5rem;
+  }
+
+  .calendarContainer {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .calendarHeaderTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .calendarStats {
+    width: 100%;
+  }
+
+  .statCard {
+    flex: 1;
+    min-width: 108px;
+    padding: 6px 7px 8px;
+    gap: 5px;
+  }
+
+  .statIconBadge {
+    width: 26px;
+    height: 26px;
+  }
+
+  .statValue {
+    font-size: 1rem;
+  }
+
+  .statLabel {
+    white-space: normal;
+    font-size: 0.66rem;
+  }
+
+  .calendarSubtitle {
+    display: none;
+  }
+
+  .calendarHeaderNav {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .currentDateLabel {
+    font-size: 0.9rem;
+  }
 }

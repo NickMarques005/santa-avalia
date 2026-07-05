@@ -1,7 +1,11 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { PaginatedResult } from "@/shared/types/api/pagination.types";
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
-import { fetchEventsPage } from "./helpers/fetchEventsPage.helper.api";
+import {
+  MyEventItem,
+  MyEventsMeta,
+} from "@/shared/types/features/event/event.item.types";
+import { fetchMyEventsPage } from "./helpers/fetchMyEventsPage.helper.api";
+import type { EventStatus } from "@/shared/types/features/event/event.structure.types";
 
 const DEFAULT_LIMIT = 10;
 
@@ -10,37 +14,57 @@ interface UseGetMyEventsArgs {
   limit?: number;
   enabled?: boolean;
   sort?: string;
-  status?: string | string[];
+  status?: EventStatus[];
+  isPublished?: boolean;
+  search?: string;
+  updatedFilter?: string;
 }
 
 export function useGetMyEvents({
   username,
   sort,
   status,
+  isPublished,
+  search,
+  updatedFilter,
   limit = DEFAULT_LIMIT,
   enabled = true,
 }: UseGetMyEventsArgs) {
-  // Normalizado status para a chave do query (string) — arrays viram csv via join(',').
-  // Isso mantém a queryKey simples e estável.
-  const statusKey =
-    status === undefined ? undefined : Array.isArray(status) ? status.join(",") : status;
+  const statusKey = status ? status.join(",") : null;
 
-  const key = ["events", "my", username ?? "self", limit, sort ?? null, statusKey ?? null] as const;
+  const key = [
+    "events",
+    "my",
+    username ?? "self",
+    limit,
+    sort ?? null,
+    statusKey,
+    isPublished ?? null,
+    search ?? null,
+    updatedFilter ?? null,
+  ] as const;
 
-  return useInfiniteQuery<PaginatedResult<AcademicEvent>, Error>({
+  return useInfiniteQuery<PaginatedResult<MyEventItem, MyEventsMeta>, Error>({
     queryKey: key,
-    queryFn: async ({ pageParam }) => {
-      const page = typeof pageParam === "number" ? pageParam : Number(pageParam) || 1;
+    queryFn: ({
+      pageParam,
+    }): Promise<PaginatedResult<MyEventItem, MyEventsMeta>> => {
+      const page =
+        typeof pageParam === "number" ? pageParam : Number(pageParam) || 1;
 
-      return fetchEventsPage({
-        scope: "my",
+      const query = {
+        username: username ?? undefined,
+        sort: sort ?? undefined,
+        status: status ?? undefined,
+        isPublished: isPublished ?? undefined,
+        search: search || undefined,
+        updatedFilter: updatedFilter ?? undefined,
+      };
+
+      return fetchMyEventsPage({
         pageParam: page,
         limit,
-        extraQuery: {
-          username: username ?? undefined,
-          sort: sort ?? undefined,
-          status: status ?? undefined, // string | string[] | undefined
-        },
+        extraQuery: query,
       });
     },
     getNextPageParam: (last) => last.nextPage,

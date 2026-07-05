@@ -1,6 +1,7 @@
 // EditUserFloatingPanel/types.ts
 import { AppUser, AppUserStatus } from "@/shared/types/user/user.types";
 import { AppRoles } from "@/shared/types/auth/userRole.types";
+import { ButtonScheme } from "@/shared/types/components/toggle.types";
 
 export interface EditUserFormValues {
   name: string;
@@ -14,4 +15,5 @@ export interface EditUserFloatingPanelProps {
   user: AppUser | undefined;
   onSave: (userId: string, data: EditUserFormValues) => void | Promise<void>;
   isLoading?: boolean;
+  primaryButtonScheme?: ButtonScheme;
 }

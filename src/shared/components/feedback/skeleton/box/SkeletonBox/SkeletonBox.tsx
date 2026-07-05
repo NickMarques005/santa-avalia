@@ -8,6 +8,7 @@ interface SkeletonBoxProps {
   className?: string;
   style?: React.CSSProperties;
   animationDelay?: string;
+  variant?: "base" | "surface";
 }
 
 const toPx = (v?: string | number) =>
@@ -20,18 +21,22 @@ const SkeletonBox: FC<SkeletonBoxProps> = ({
   className,
   style,
   animationDelay,
-}) => (
-  <div
-    className={`${styles.skeleton}${className ? ` ${className}` : ""}`}
-    style={{
-      height: toPx(height),
-      width: toPx(width),
-      borderRadius: toPx(radius),
-      animationDelay,
-      ...style,
-    }}
-    aria-hidden
-  />
-);
+  variant = "base",
+}) => {
+  const cls = variant === "surface" ? styles.skeletonSurface : styles.skeleton;
+  return (
+    <div
+      className={`${cls}${className ? ` ${className}` : ""}`}
+      style={{
+        height: toPx(height),
+        width: toPx(width),
+        borderRadius: toPx(radius),
+        animationDelay,
+        ...style,
+      }}
+      aria-hidden
+    />
+  );
+};
 
 export default SkeletonBox;

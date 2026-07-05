@@ -1,5 +1,5 @@
-import type { AcademicEvent } from "@/shared/types/features/event/event.types";
+import type { EventViewData } from "@/shared/types/features/event/event.view.types";
 
 export type BasicInfoSectionProps = {
-  publicEvent: AcademicEvent;
+  eventView: EventViewData;
 };

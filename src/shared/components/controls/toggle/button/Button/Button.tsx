@@ -31,6 +31,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const isDisabled = disabled || loading;
     const hasIcon = LeftIcon || RightIcon;
     const isIconOnly = iconOnly && hasIcon;
+    const isBlock = variant === "block";
 
     const cssVars = {
       ...(width && { width: typeof width === "number" ? `${width}px` : width }),
@@ -46,13 +47,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         style={cssVars}
         aria-disabled={isDisabled}
         aria-busy={loading}
-        aria-label={ariaLabel ?? (isIconOnly ? undefined : undefined)}
+        aria-label={ariaLabel}
         className={clsx(
           styles.button,
           styles[`scheme-${scheme}`],
-          styles[`variant-${variant}`],
-          styles[`size-${size}`],
-          styles[`radius-${radius}`],
+          isBlock ? styles["variant-block"] : styles[`variant-${variant}`],
+          !isBlock && styles[`size-${size}`],
+          !isBlock && styles[`radius-${radius}`],
           isIconOnly && styles.iconOnly,
           loading && styles.loading,
           className,

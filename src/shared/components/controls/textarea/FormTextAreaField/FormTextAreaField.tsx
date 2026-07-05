@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import clsx from "clsx";
 import styles from "./FormTextAreaField.module.scss";
 import { FormTextAreaFieldProps } from "./types";
@@ -13,19 +13,42 @@ const FormTextAreaField: React.FC<FormTextAreaFieldProps> = ({
   errorMessageColor = "default",
   className,
   height,
+  maxHeight,
+  minHeight,
   theme = "default",
   variant = "default",
+  showCharCount = false,
+  maxLength,
+  value,
   ...rest
 }) => {
+  const isFullHeight = height === "100%";
+
+  const charCount = useMemo(() => {
+    if (!showCharCount || maxLength === undefined) return null;
+    const current = typeof value === "string" ? value.length : 0;
+    return { current, max: maxLength };
+  }, [showCharCount, maxLength, value]);
+
+  const isNearLimit = charCount
+    ? charCount.current >= charCount.max * 0.9
+    : false;
+
+  const isAtLimit = charCount ? charCount.current >= charCount.max : false;
+
   return (
     <div
       className={clsx(
         styles.container,
         theme && styles[`theme-${theme}`],
         variant && styles[`variant-${variant}`],
-        className
+        className,
       )}
-      style={height === "100%" ? { height: "100%", display: "flex", flexDirection: "column" } : undefined}
+      style={
+        isFullHeight
+          ? { height: "100%", display: "flex", flexDirection: "column" }
+          : undefined
+      }
     >
       {showTitle && label && (
         <label htmlFor={id} className={clsx(styles.title, styles[titleColor])}>
@@ -33,16 +56,42 @@ const FormTextAreaField: React.FC<FormTextAreaFieldProps> = ({
         </label>
       )}
 
-      <div className={styles.textareaWrapper} style={height === "100%" ? { flex: 1, display: "flex" } : undefined}>
+      <div
+        className={styles.textareaWrapper}
+        style={isFullHeight ? { flex: 1, display: "flex" } : undefined}
+      >
         <BaseTextAreaField
           id={id}
-          className={clsx(height === "100%" && styles.fullHeight)}
-          {...rest}
+          className={clsx(
+            isFullHeight && styles.fullHeight,
+            charCount && styles.withCharCount,
+          )}
           height={height}
+          maxHeight={maxHeight}
+          minHeight={minHeight}
+          maxLength={maxLength}
+          value={value}
+          {...rest}
         />
+
+        {charCount && (
+          <span
+            className={clsx(
+              styles.charCount,
+              isAtLimit && styles.charCountLimit,
+              !isAtLimit && isNearLimit && styles.charCountNear,
+            )}
+          >
+            {charCount.current}/{charCount.max}
+          </span>
+        )}
       </div>
 
-      {errorMessage && <div className={clsx(styles.errorMessage, styles[errorMessageColor])}>{errorMessage}</div>}
+      {errorMessage && (
+        <div className={clsx(styles.errorMessage, styles[errorMessageColor])}>
+          {errorMessage}
+        </div>
+      )}
     </div>
   );
 };

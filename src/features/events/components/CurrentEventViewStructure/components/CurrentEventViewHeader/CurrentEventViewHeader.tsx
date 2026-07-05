@@ -5,27 +5,52 @@ import CurrentEventActionSection from "../CurrentEventActionSection";
 import { CurrentEventViewHeaderProps } from "./types";
 
 const CurrentEventViewHeader: React.FC<CurrentEventViewHeaderProps> = ({
-  publicEvent,
+  eventView,
   isLoading,
   onJoin,
   onLike,
   onShare,
   onSave,
 }) => {
+  const eventImageUrl = eventView?.imageUrl;
+
   return (
     <header className={styles.eventHeader}>
+      {eventImageUrl ? (
+        <>
+          <div
+            className={styles.headerBg}
+            style={{ backgroundImage: `url(${eventImageUrl})` }}
+            aria-hidden="true"
+          />
+          <div className={styles.headerColorOverlay} aria-hidden="true" />
+        </>
+      ) : (
+        <div className={styles.headerDefaultBg} aria-hidden="true" />
+      )}
+
+      <div className={styles.headerLightLeft} aria-hidden="true" />
+      <div className={styles.headerLightRight} aria-hidden="true" />
+      <div className={styles.headerLightBottom} aria-hidden="true" />
+      <div className={styles.headerTopStreak} aria-hidden="true" />
+      <div className={styles.headerBottomFade} aria-hidden="true" />
+
       <div className={styles.headerContent}>
-        <CurrentEventInfoSection
-          publicEvent={publicEvent}
-          isLoading={isLoading}
-        />
-        <CurrentEventActionSection
-          isLoading={isLoading}
-          onJoin={onJoin}
-          onLike={onLike}
-          onShare={onShare}
-          onSave={onSave}
-        />
+        <div className={styles.infoWrapper}>
+          <CurrentEventInfoSection
+            eventView={eventView}
+            isLoading={isLoading}
+          />
+        </div>
+        <div className={styles.actionsWrapper}>
+          <CurrentEventActionSection
+            isLoading={isLoading}
+            onJoin={onJoin}
+            onLike={onLike}
+            onShare={onShare}
+            onSave={onSave}
+          />
+        </div>
       </div>
     </header>
   );

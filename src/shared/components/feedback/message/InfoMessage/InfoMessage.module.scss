@@ -1,20 +1,26 @@
 .container {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 0.5rem;
   padding: 1rem 1.25rem;
   border-radius: 10px;
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   background-color: #f9f9f9;
   border-left: 4px solid #ccc;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
   transition: all 0.2s ease;
 }
 
+.content {
+  display: flex;
+  gap: 0.75rem;
+  flex: 1;
+}
+
 .icon {
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .texts {
@@ -22,7 +28,7 @@
   flex-direction: column;
   gap: 0.2rem;
   height: 100%;
-  margin-top: 0.27rem;
+  margin-top: 0.18rem;
 }
 
 .title {
@@ -35,7 +41,6 @@
   line-height: 1.4;
 }
 
-/* === Variants === */
 .success {
   background-color: #e6f8ec;
   border-left-color: #28a745;
@@ -93,22 +98,23 @@
 }
 
 .compact {
-  padding: 0.5rem 0.75rem;
-  font-size: 0.75rem;
-  border-radius: 6px;
+  padding: 0.75rem;
+  font-size: 0.825rem;
+  border-radius: 8px;
   gap: 0.5rem;
 
   .icon {
-    font-size: 1rem;
+    font-size: 1.5rem;
     margin-top: 0;
   }
 
-  .title {
-    display: none;
+  .texts {
+    gap: 0;
   }
 
   .description {
     color: inherit;
     margin: 0;
+    font-size: 0.8rem;
   }
 }

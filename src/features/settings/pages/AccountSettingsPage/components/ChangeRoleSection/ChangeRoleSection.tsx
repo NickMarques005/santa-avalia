@@ -5,10 +5,16 @@ import SettingsFormGroup from "@/features/settings/components/SettingsFormGroup"
 import FormSelectField from "@/shared/components/controls/input/FormSelectField";
 import { useChangeRoleHandling } from "./hooks/useChangeRoleHandling";
 import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
-import { UserRole } from "@/shared/types/auth/userRole.types";
 import SettingsSectionContainer from "@/features/settings/components/SettingsSectionContainer/SettingsSectionContainer";
 import SettingsSectionHeader from "@/features/settings/components/SettingsSectionContainer/components/SettingsSectionHeader";
 import FormTextAreaField from "@/shared/components/controls/textarea/FormTextAreaField";
+import styles from "./ChangeRoleSection.module.scss";
+
+const ROLE_LABELS: Record<string, string> = {
+  avaliador: "Avaliador",
+  gerente: "Gerente",
+  administrador: "Administrador",
+};
 
 const ChangeRoleSection: FC = () => {
   const {
@@ -40,7 +46,7 @@ const ChangeRoleSection: FC = () => {
     if (requestSent) {
       return (
         <InfoMessage
-          title="Solicitação enviada"
+          title="Solicitação recebida"
           description="Sua solicitação foi enviada e será analisada por um administrador."
           variant="success"
         />
@@ -64,58 +70,69 @@ const ChangeRoleSection: FC = () => {
     return null;
   })();
 
+  const roleOptions = availableRoles.map((role) => ({
+    label: ROLE_LABELS[role] ?? role.charAt(0).toUpperCase() + role.slice(1),
+    value: role,
+  }));
+
   return (
     <SettingsSectionContainer>
       <SettingsSectionHeader
         title="Trocar de cargo"
         description="Gerencie a função do seu perfil no Santa Avalia."
       />
-      {infoMessage && infoMessage}
+      <div className={styles.content}>
+        {infoMessage}
 
-      {(canRequestChange || canChangeDirectly) && (
-        <SettingsForm onSubmit={handleSubmit}>
-          <SettingsFormGroup
-            label="Novo cargo desejado"
-            htmlFor="role"
-            description="Escolha o cargo para o qual deseja mudar."
-          >
-            <FormSelectField
-              id="role"
-              options={availableRoles.map((role) => ({
-                label: role.charAt(0).toUpperCase() + role.slice(1),
-                value: role,
-              }))}
-              value={selectedRole as string}
-              onChange={(e) => setSelectedRole(e.target.value as UserRole)}
-              placeholder="Selecione um cargo"
-            />
-          </SettingsFormGroup>
-
-          {!canChangeDirectly && (
+        {(canRequestChange || canChangeDirectly) && (
+          <SettingsForm onSubmit={handleSubmit}>
             <SettingsFormGroup
-              label="Justificativa"
-              htmlFor="justification"
-              description="Explique o motivo da mudança de cargo."
+              label="Novo cargo desejado"
+              htmlFor="role"
+              description="Escolha o cargo para o qual deseja mudar."
             >
-              <FormTextAreaField
-                id="justification"
-                placeholder="Escreva uma breve justificativa..."
-                value={justification}
-                onChange={(e) => setJustification(e.target.value)}
+              <FormSelectField
+                id="role"
+                options={roleOptions}
+                value={selectedRole ?? ""}
+                onChange={(e) =>
+                  setSelectedRole(
+                    e.target.value as NonNullable<typeof selectedRole>,
+                  )
+                }
+                placeholder="Selecione um cargo"
               />
             </SettingsFormGroup>
-          )}
 
-          <Button
-            type="submit"
-            disabled={!selectedRole || isSubmitting}
-            loading={isSubmitting}
-            width="240px"
-          >
-            {canChangeDirectly ? "Alterar cargo" : "Solicitar mudança de cargo"}
-          </Button>
-        </SettingsForm>
-      )}
+            {!canChangeDirectly && (
+              <SettingsFormGroup
+                label="Justificativa"
+                htmlFor="justification"
+                description="Explique o motivo da mudança de cargo."
+              >
+                <FormTextAreaField
+                  id="justification"
+                  placeholder="Escreva uma breve justificativa..."
+                  value={justification}
+                  onChange={(e) => setJustification(e.target.value)}
+                  theme={"light"}
+                />
+              </SettingsFormGroup>
+            )}
+
+            <Button
+              type="submit"
+              disabled={!selectedRole || isSubmitting}
+              loading={isSubmitting}
+              width="240px"
+            >
+              {canChangeDirectly
+                ? "Alterar cargo"
+                : "Solicitar mudança de cargo"}
+            </Button>
+          </SettingsForm>
+        )}
+      </div>
     </SettingsSectionContainer>
   );
 };

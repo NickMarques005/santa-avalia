@@ -10,6 +10,7 @@
     ],
     "module": "ESNext",
     "skipLibCheck": true,
+
     /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
@@ -17,45 +18,44 @@
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
+
     /* Linting */
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
-    "baseUrl": "./src",
+
     "paths": {
-      "@/*": [
-        "./*"
-      ],
+      "@/*": ["./src/*"],
+
       // Diretório da aplicação base
-      "@app/*": ["./app/*"],
-      "@providers/*": ["./app/providers/*"],
-      "@router/*": ["./app/router/*"],
+      "@app/*": ["./src/app/*"],
+      "@providers/*": ["./src/app/providers/*"],
+      "@router/*": ["./src/app/router/*"],
 
       // Funcionalidades específicas
-      "@features/*": ["./features/*"],
-      "@desktop-feature/*": ["./features/desktop/*"],
-      "@evaluation-feature/*": ["./features/evaluation/*"],
-      "@form-builder-feature/*": ["./features/form-builder/*"],
-      "@auth-feature/*": ["./features/auth/*"],
-      "@error-feature/*": ["./features/error/*"],
-      "@main-feature/*": ["./features/main/*"],
-      "@settings-feature/*": ["./features/settings/*"],
-      "@wait-feature/*": ["./features/wait/*"],
-
+      "@features/*": ["./src/features/*"],
+      "@desktop-feature/*": ["./src/features/desktop/*"],
+      "@evaluation-feature/*": ["./src/features/evaluation/*"],
+      "@form-builder-feature/*": ["./src/features/form-builder/*"],
+      "@auth-feature/*": ["./src/features/auth/*"],
+      "@error-feature/*": ["./src/features/error/*"],
+      "@main-feature/*": ["./src/features/main/*"],
+      "@settings-feature/*": ["./src/features/settings/*"],
+      "@wait-feature/*": ["./src/features/wait/*"],
 
       // Recursos
-      "@resources/*": ["./resources/*"],
+      "@resources/*": ["./src/resources/*"],
 
       // Elementos reutilizáveis
-      "@shared/*": ["./shared/*"],
-      "@shared-components/*": ["./shared/components/*"],
-      "@shared-hooks/*": ["./shared/hooks/*"],
-      "@shared-styles/*": ["./shared/styles/*"],
-      "@shared-types/*": ["./shared/types/*"],
-      "@shared-utils/*": ["./shared/utils/*"]
-    },
+      "@shared/*": ["./src/shared/*"],
+      "@shared-components/*": ["./src/shared/components/*"],
+      "@shared-hooks/*": ["./src/shared/hooks/*"],
+      "@shared-styles/*": ["./src/shared/styles/*"],
+      "@shared-types/*": ["./src/shared/types/*"],
+      "@shared-utils/*": ["./src/shared/utils/*"]
+    }
   },
   "include": [
     "src"

@@ -2,7 +2,7 @@
 @use "sass:color";
 
 $theme-colors: (
-    default: #f3f3f3,
+    default: #fdfdfd,
     settings: #f8f8f8,
     form: #fdfdfd,
     admin: #f2f6fc,
@@ -53,31 +53,24 @@ $theme-borders: (
 .textareaWrapper {
     position: relative;
     display: flex;
-    align-items: center;
-    padding: 0.7rem 1rem;
+    align-items: stretch;
     border-radius: 8px;
     border: 2px solid #e0e0e0;
     background-color: #f3f3f3;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
 
     &:hover {
         border-color: #949494;
     }
 
-    &.variant-default {
-        border: 1.5px solid #ccc;
+    &:focus-within {
+        border-color: #f04a4a;
     }
 
     &.variant-flat {
-        border: 1.5px solid transparent;
+        border: 2px solid transparent;
     }
-}
-
-/* mensagem de erro */
-.errorMessage {
-    margin-top: 0.5rem;
-    font-size: 0.8rem;
-    color: #ef4444;
 }
 
 .fullHeight {
@@ -86,29 +79,214 @@ $theme-borders: (
     display: block;
 }
 
-@each $theme, $bg in $theme-colors {
-    .theme-#{$theme} .textareaWrapper {
-        background-color: $bg;
+// Padding extra no textarea quando o contador está visível
+// para o texto não sobrepor o label no canto inferior direito
+.withCharCount {
+    padding-bottom: 1.6rem;
+}
 
-        &:focus-within {
-            border-color: map.get($theme-borders, $theme);
+// Contador de caracteres
+.charCount {
+    position: absolute;
+    bottom: 0.4rem;
+    right: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: #aaa;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+    transition: color 0.15s ease;
+}
+
+.charCountNear {
+    color: #e0a020;
+}
+
+.charCountLimit {
+    color: #e03030;
+    font-weight: 500;
+}
+
+// Temas base
+@each $theme, $bg in $theme-colors {
+    .theme-#{$theme} {
+        .textareaWrapper {
+            background-color: $bg;
+
+            &:focus-within {
+                border-color: map.get($theme-borders, $theme);
+            }
         }
     }
 }
 
-/* Opções de cor do título (compatibilidade com FormInputField) */
-.default {
-    color: #111827;
+// Tema ocean
+.theme-ocean {
+    .textareaWrapper {
+        background-color: rgba(36, 45, 84, 0.5);
+        border-color: transparent;
+        border-radius: 9px;
+
+        &:hover {
+            border-color: transparent;
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 9px;
+            padding: 1.5px;
+            background: linear-gradient(120deg,
+                    rgba(255, 40, 68, 0.55) 0%,
+                    rgba(90, 60, 160, 0.4) 40%,
+                    rgba(35, 75, 235, 0.55) 100%);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        textarea {
+            color: #e8eaf0;
+
+            &::placeholder {
+                color: rgba(180, 185, 210, 0.45);
+            }
+        }
+
+        &:focus-within {
+            background-color: rgba(20, 25, 46, 0.7);
+            border-color: transparent;
+            box-shadow: 0 0 0 3px rgba(100, 80, 200, 0.12);
+
+            &::before {
+                background: linear-gradient(120deg,
+                        rgba(255, 40, 68, 0.9) 0%,
+                        rgba(120, 80, 220, 0.7) 40%,
+                        rgba(35, 75, 235, 0.9) 100%);
+            }
+        }
+    }
 }
 
-.light {
-    color: #6b7280;
+// Tema dark-default
+.theme-dark-default {
+    .textareaWrapper {
+        background-color: rgba(240, 74, 74, 0.07);
+        border-color: rgba(240, 74, 74, 0.25);
+        border-radius: 8px;
+
+        &:hover {
+            border-color: rgba(240, 74, 74, 0.4);
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            padding: 1.5px;
+            background: linear-gradient(120deg,
+                    rgba(240, 74, 74, 0.8) 0%,
+                    rgba(160, 40, 80, 0.3) 50%,
+                    rgba(80, 20, 40, 0.2) 100%);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        textarea {
+            color: #f0d0d0;
+
+            &::placeholder {
+                color: rgba(220, 160, 160, 0.4);
+            }
+        }
+
+        &:focus-within {
+            background-color: rgba(240, 74, 74, 0.11);
+            border-color: rgba(240, 74, 74, 0.45);
+            box-shadow: 0 0 0 3px rgba(240, 74, 74, 0.08);
+
+            &::before {
+                background: linear-gradient(120deg,
+                        rgba(240, 74, 74, 0.9) 0%,
+                        rgba(180, 50, 80, 0.6) 50%,
+                        rgba(120, 30, 60, 0.4) 100%);
+            }
+        }
+    }
 }
 
-.dark {
-    color: #fff;
+// Tema dark-admin
+.theme-dark-admin {
+    .textareaWrapper {
+        background-color: rgba(96, 144, 255, 0.07);
+        border-color: rgba(96, 144, 255, 0.25);
+        border-radius: 8px;
+
+        &:hover {
+            border-color: rgba(96, 144, 255, 0.4);
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            padding: 1.5px;
+            background: linear-gradient(120deg,
+                    rgba(96, 144, 255, 0.8) 0%,
+                    rgba(60, 90, 200, 0.3) 50%,
+                    rgba(30, 50, 140, 0.2) 100%);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        textarea {
+            color: #cdd8f8;
+
+            &::placeholder {
+                color: rgba(160, 190, 240, 0.4);
+            }
+        }
+
+        &:focus-within {
+            background-color: rgba(96, 144, 255, 0.11);
+            border-color: rgba(96, 144, 255, 0.45);
+            box-shadow: 0 0 0 3px rgba(96, 144, 255, 0.08);
+
+            &::before {
+                background: linear-gradient(120deg,
+                        rgba(96, 144, 255, 0.9) 0%,
+                        rgba(60, 100, 220, 0.7) 50%,
+                        rgba(35, 70, 200, 0.5) 100%);
+            }
+        }
+    }
 }
 
-.custom {
-    color: var(--custom-title-color);
+.errorMessage {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    margin-left: 0.5rem;
+
+    &.default {
+        color: #ff4d4f;
+    }
+
+    &.light {
+        color: rgb(247, 177, 177);
+    }
 }

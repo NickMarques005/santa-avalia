@@ -1,14 +1,16 @@
 import React from "react";
-import EmptyListFallback from "@/shared/components/feedback/empty-state/EmptyListFallback";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { FaChartSimple } from "react-icons/fa6";
 
-const EmptyReportFallback: React.FC = () => {
+const EmptyReportsFallback: React.FC = () => {
   return (
-    <EmptyListFallback
-      icon={FaChartSimple}
-      message="Nenhum relatório encontrado."
+    <EmptyStateFallback
+      icon={<FaChartSimple />}
+      title="Nenhum relatório encontrado."
+      size="small"
+      variant="minimal"
     />
   );
 };
 
-export default EmptyReportFallback;
+export default EmptyReportsFallback;

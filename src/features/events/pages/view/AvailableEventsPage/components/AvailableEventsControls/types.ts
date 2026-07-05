@@ -1,11 +1,22 @@
-import { CategoryItem } from "@/shared/types/controls/category.types";
+import type { CategoryItem } from "@/shared/types/controls/category.types";
+import type { AvailableEventCategory } from "../../hooks/useAvailableEventsFilters";
+import { GlobalPeriodFilterValue } from "@/shared/constants/controls/filter/filterMap";
+import { AvailableEventSorterValue } from "../../constants/availableEventsSorter.options";
+import { EventLifecycleFilterValue } from "@/shared/types/controls/filter.types";
 
 export interface AvailableEventsControlsProps {
-  categories: CategoryItem[];
-  selectedCategory: string;
-  setSelectedCategory: (v: string) => void;
+  categories: CategoryItem<AvailableEventCategory>[];
+  selectedCategory: AvailableEventCategory;
+  setSelectedCategory: (value: AvailableEventCategory) => void;
   searchQuery: string;
-  setSearchQuery: (v: string) => void;
-  filteredCount: number;
+  setSearchQuery: (value: string) => void;
+  selectedSorter: AvailableEventSorterValue;
+  setSelectedSorter: (value: AvailableEventSorterValue | undefined) => void;
+  statusFilter: EventLifecycleFilterValue | undefined;
+  setStatusFilter: (value: EventLifecycleFilterValue | undefined) => void;
+  periodFilter: GlobalPeriodFilterValue | undefined;
+  setPeriodFilter: (value: GlobalPeriodFilterValue | undefined) => void;
+  updatedFilter: GlobalPeriodFilterValue | undefined;
+  setUpdatedFilter: (value: GlobalPeriodFilterValue | undefined) => void;
   className?: string;
 }

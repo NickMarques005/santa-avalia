@@ -3,7 +3,6 @@ import { Outlet, useMatch } from "react-router-dom";
 import MainHeader from "@/shared/components/navigation/header/MainHeader";
 import MainPageFooter from "@/shared/components/navigation/footer/MainPageFooter";
 import AccountMenuPopover from "@/shared/components/overlay/popover/AccountMenuPopover";
-import UserNotificationsPopover from "@/features/notifications/components/UserNotificationsPopover";
 import AuthNavigationDrawer from "@/shared/components/overlay/drawer/AuthNavigationDrawer";
 import Page from "@/shared/components/layout/Page";
 import { useUser } from "@/app/contexts/global/user/UserContext";
@@ -17,9 +16,12 @@ import { AccountInfo, HeaderBadgesMeta, MainHeaderVariant } from "@/shared/types
 import { MAIN_LAYOUT_SCROLL_ID } from "@/shared/constants/layout/scroll.constants";
 import styles from "./SupportStructure.module.scss";
 import useDefaultToggleBehavior from "../../hooks/useDefaultToggleBehavior";
+import NotificationController from "@/features/notifications/controller/NotificationController";
+import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext";
 
 const SupportStructure: React.FC = () => {
   const { user } = useUser();
+  const { unreadCount } = useNotifications();
   const { isTabletSmallDown } = useResponsive();
   const layoutRef = useRef<HTMLDivElement | null>(null);
 
@@ -50,8 +52,8 @@ const SupportStructure: React.FC = () => {
   }, [user?.name, user?.avatar, user?.role]);
 
   const headerBadges = useMemo<HeaderBadgesMeta>(
-    () => ({ notifications: 12, chat: 0 }),
-    []
+    () => ({ notifications: unreadCount, chat: 0 }),
+    [unreadCount]
   );
 
   // Resolve a variant do header pela URL — sem prop drilling nem context extra
@@ -110,7 +112,7 @@ const SupportStructure: React.FC = () => {
       )}
 
       {user && notificationsToggle && (
-        <UserNotificationsPopover
+        <NotificationController
           isOpen={notificationsToggle.isOpen}
           onClose={notificationsToggle.close}
           triggerRef={notificationsToggle.triggerRef}

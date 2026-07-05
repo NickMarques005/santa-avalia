@@ -6,6 +6,8 @@ const DesktopTopicHeader = ({
   title,
   description,
   children,
+  imageSrc,
+  imageAlt = "",
 }: DesktopTopicHeaderProps) => {
   const { isTabletOrLarger } = useResponsive();
 
@@ -19,10 +21,13 @@ const DesktopTopicHeader = ({
           </div>
         )}
       </div>
-      {children && (
-        <>
-          <div className={styles.actionsContainer}>{children}</div>
-        </>
+
+      {children && <div className={styles.actionsContainer}>{children}</div>}
+
+      {imageSrc && (
+        <div className={styles.imageContainer}>
+          <img src={imageSrc} alt={imageAlt} className={styles.image} />
+        </div>
       )}
     </div>
   );

@@ -4,195 +4,115 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
-  padding: 0.75rem 0 0 0;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 0.75rem 0 0;
+
+  @include is-laptop-down {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include is-mobile-large-down {
+    grid-template-columns: 1fr;
+  }
 }
 
 .card {
-  background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
-  border: 1px solid rgba(229, 231, 235, 0.8);
-  border-radius: 14px;
-  padding: 1.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.card:hover {
-  border-color: rgba(195, 20, 40, 0.18);
-  box-shadow: 0 8px 24px rgba(195, 20, 40, 0.08);
-  transform: translateY(-3px);
-}
-
-.cardHeader {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+
+  &:hover {
+    border-color: rgba(195, 20, 40, 0.18);
+    box-shadow: 0 8px 24px rgba(195, 20, 40, 0.08);
+    transform: translateY(-2px);
+  }
 }
 
-.iconBox {
-  width: 56px;
-  height: 56px;
-  min-width: 56px;
+.cardIconBox {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
   border-radius: 12px;
   background: #c14b4b;
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 28px rgba(163, 24, 36, 0.18);
+  box-shadow: 0 6px 20px rgba(163, 24, 36, 0.2);
   flex-shrink: 0;
-}
-
-.headerText {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.headerLabel {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #9ca3af;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.headerValue {
-  font-size: 1.18rem;
-  font-weight: 700;
-  line-height: 1.1;
-  display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  background: none;
-  -webkit-background-clip: unset;
-  background-clip: unset;
-  color: inherit;
-}
-
-.badgeWrapper {
-  display: inline-flex;
-  align-items: center;
-  margin-top: 2px;
 }
 
 .cardBody {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(229, 231, 235, 0.6);
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 0;
 }
 
-.dateLabel {
-  font-size: 0.78rem;
+.cardLabel {
+  font-size: 0.72rem;
   font-weight: 700;
-  color: #6b7280;
+  color: #9ca3af;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.6px;
 }
 
-.dateValue {
-  font-size: 0.98rem;
-  font-weight: 500;
+.cardValue {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardSub {
+  font-size: 0.78rem;
   color: #6b7280;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
-.countdownBanner {
-  margin-top: 1.75rem;
+.badgeWrap {
+  margin-top: 0.25rem;
+  display: inline-flex;
+}
+
+.alertBanner {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 2rem 2.5rem;
-  border-radius: 20px;
-  background: linear-gradient(135deg, rgb(177, 112, 157) 0%, rgb(204, 77, 87) 100%);
-  box-shadow: 
-    0 12px 40px rgba(195, 20, 40, 0.25),
-    0 4px 12px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  position: relative;
-  overflow: hidden;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  background: #fff5f5;
+  border: 1.5px solid rgba(195, 20, 40, 0.25);
+  border-radius: 12px;
 }
 
-@include is-tablet-large-down {
-
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    padding: 0;
-  }
-
-  .card {
-    padding: 1.25rem;
-  }
-
-  .iconBox {
-    width: 52px;
-    height: 52px;
-    min-width: 52px;
-  }
-
-  .headerValue {
-    font-size: 1.05rem;
-  }
+.alertIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
-@include is-mobile-large-down {
-  .sectionWrapper {
-    padding-block: 0.75rem;
-  }
-}
+.alertText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.88rem;
+  color: #374151;
+  line-height: 1.55;
 
-@include is-mobile-down {
-  .countdownBanner {
-    padding: 1.5rem 1rem;
-    border-radius: 16px;
-  }
-
-  .bannerIconContainer {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-  }
-
-  .bannerTitle,
-  .bannerTitleShadow {
-    font-size: 1.25rem;
-    letter-spacing: 0.5px;
-  }
-
-  .countdownGrid {
-    gap: 0.5rem;
-    grid-auto-columns: minmax(70px, auto);
-  }
-
-  .timeUnit {
-    min-width: 70px;
-    padding: 1.25rem 0.75rem;
-    border-radius: 12px;
-  }
-
-  .timeValue {
-    font-size: 2rem;
-  }
-
-  .timeLabel {
-    font-size: 0.7rem;
-  }
-
-  .headerValue {
-    font-size: 1.4rem;
+  strong {
+    color: #c31432;
+    font-weight: 700;
+    font-size: 0.9rem;
   }
 }

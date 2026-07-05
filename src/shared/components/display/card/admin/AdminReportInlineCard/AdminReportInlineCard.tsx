@@ -221,7 +221,6 @@ const AdminReportInlineCard: React.FC<AdminReportInlineCardProps> = ({
         <ActionDropdown
           actions={dropdownActions}
           onSelect={handleSelect}
-          variant="toggle-icon-light"
           iconSize={17}
           ariaLabel={`Ações do relatório ${report.title}`}
           dropdownMaxWidth={220}

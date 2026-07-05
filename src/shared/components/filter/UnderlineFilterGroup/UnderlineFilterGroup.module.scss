@@ -7,6 +7,9 @@
 }
 
 .filterButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   padding: 0.8rem;
   background-color: transparent;
   border: none;
@@ -29,5 +32,26 @@
   &:hover {
     color: rgb(252, 29, 29);
     border-color: #ff1212;
+  }
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  background: rgba(0, 0, 0, 0.055);
+  color: #888;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  .active & {
+    background: rgba(255, 87, 87, 0.14);
+    color: rgb(220, 60, 60);
   }
 }

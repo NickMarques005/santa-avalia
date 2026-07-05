@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import BasePopover from "../BasePopover";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import styles from "./AwaitingApprovalPopover.module.scss";
@@ -6,9 +6,10 @@ import { FaUser, FaHourglassHalf } from "react-icons/fa6";
 import { AppUserStatus } from "@/shared/types/user/user.types";
 import { useSignOut } from "@/shared/hooks/auth/useSignOutHandler";
 import clsx from "clsx";
-import { useRequestAppAccessHandler } from "@/shared/hooks/auth/useRequestAppAccessHandler";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { MdLogout } from "react-icons/md";
+import { useAccountValidationPopoverBehavior } from "./hooks/useAccountValidationPopoverBehavior";
+import ApprovalRequestAlreadySentState from "@/features/access/components/ApprovalRequestAlreadySentState";
 
 interface AwaitingApprovalPopoverProps {
   isOpen: boolean;
@@ -29,7 +30,7 @@ const STATUS_CONFIG = {
     title: "Acesso pendente de aprovação",
     description:
       "Sua conta foi verificada, mas ainda aguarda a liberação de um administrador para acessar o sistema. Você pode reenviar uma solicitação de acesso.",
-  }
+  },
 } as const;
 
 const AwaitingApprovalPopover: React.FC<AwaitingApprovalPopoverProps> = ({
@@ -42,21 +43,19 @@ const AwaitingApprovalPopover: React.FC<AwaitingApprovalPopoverProps> = ({
   status,
   placement = "bottom-end",
 }) => {
-  const config = STATUS_CONFIG[status];
-  const StatusIcon = config.icon;
-
-  const { requestAccess, isLoading } = useRequestAppAccessHandler();
+  const config = STATUS_CONFIG[status as keyof typeof STATUS_CONFIG];
+  const { requestAccess, isLoading, submitStatus } =
+    useAccountValidationPopoverBehavior();
   const { handleLogout } = useSignOut();
 
-  const [requestState, setRequestState] = useState<
-    "idle" | "success" | "error"
-  >("idle");
+  // status inesperado — não renderiza nada para evitar crash
+  if (!config) return null;
 
-  const handleRequestAccess = async () => {
-    setRequestState("idle");
-    const result = await requestAccess();
-    setRequestState(result.success ? "success" : "error");
-  };
+  const StatusIcon = config.icon;
+
+  const showAction = submitStatus === "idle";
+  const showAlreadySentState =
+    submitStatus === "sent" || submitStatus === "already_sent";
 
   const handleLogoutClick = () => {
     onClose();
@@ -86,49 +85,39 @@ const AwaitingApprovalPopover: React.FC<AwaitingApprovalPopoverProps> = ({
         </div>
       </div>
 
-      <div className={clsx(styles.statusBadge, styles[config.colorClass])}>
-        <StatusIcon size={14} />
-        <span>{config.label}</span>
-      </div>
+      {!showAction && (
+        <div className={clsx(styles.statusBadge, styles[config.colorClass])}>
+          <StatusIcon size={14} />
+          <span>{config.label}</span>
+        </div>
+      )}
 
       <div className={styles.descriptionBlock}>
         <p className={styles.descriptionTitle}>{config.title}</p>
         <p className={styles.description}>{config.description}</p>
       </div>
 
-      {status === "awaiting_approval" && (
+      {!showAlreadySentState && <ApprovalRequestAlreadySentState size="md" />}
+
+      {!showAction && (
         <div className={styles.actionBlock}>
-          {requestState === "success" ? (
-            <div className={styles.feedbackSuccess}>
-              Solicitação enviada! Um administrador irá analisar em breve.
-            </div>
-          ) : (
-            <>
-              <Button
-                variant="filled"
-                scheme={"primary"}
-                size="md"
-                radius="rounded"
-                width="100%"
-                loading={isLoading}
-                loadingText="Enviando solicitação..."
-                onClick={handleRequestAccess}
-              >
-                Solicitar Acesso
-              </Button>
-              {requestState === "error" && (
-                <p className={styles.feedbackError}>
-                  Erro ao enviar solicitação. Tente novamente.
-                </p>
-              )}
-            </>
-          )}
+          <Button
+            variant="filled"
+            scheme="primary"
+            size="md"
+            radius="rounded"
+            width="100%"
+            loading={isLoading}
+            loadingText="Enviando solicitação..."
+            onClick={requestAccess}
+          >
+            Solicitar Acesso
+          </Button>
         </div>
       )}
 
       <BaseDivider margin="0.5rem 0" />
 
-      {/* Sair */}
       <button
         type="button"
         className={styles.logoutOption}
@@ -138,7 +127,7 @@ const AwaitingApprovalPopover: React.FC<AwaitingApprovalPopoverProps> = ({
       >
         <span className={styles.logoutLabel}>
           <MdLogout size={22} color="currentColor" /> Sair da conta
-          </span>
+        </span>
       </button>
     </BasePopover>
   );

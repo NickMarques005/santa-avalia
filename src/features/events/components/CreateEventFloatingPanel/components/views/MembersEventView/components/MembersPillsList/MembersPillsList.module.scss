@@ -1,0 +1,20 @@
+.listWrapper {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  overflow-y: auto;
+  border: 1px solid transparent;
+}
+
+.empty {
+  color: #6b7280;
+  padding: 12px;
+}
+
+@include is-mobile-large-down {
+  .listWrapper {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}

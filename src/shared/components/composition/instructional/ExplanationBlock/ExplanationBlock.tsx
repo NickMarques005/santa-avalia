@@ -7,10 +7,17 @@ const ExplanationBlock: React.FC<ExplanationBlockProps> = ({
   title,
   subTitle,
   variant = "default",
-  size = "md",
+  size = "lg",
+  align = "center",
 }) => {
   return (
-    <div className={clsx(styles.blockWrapper, styles[variant])}>
+    <div
+      className={clsx(
+        styles.blockWrapper,
+        styles[variant],
+        styles[`align_${align}`],
+      )}
+    >
       <h2 className={clsx(styles.title, styles[`title_${size}`])}>{title}</h2>
       <span className={clsx(styles.subTitle, styles[`subTitle_${size}`])}>
         {subTitle}

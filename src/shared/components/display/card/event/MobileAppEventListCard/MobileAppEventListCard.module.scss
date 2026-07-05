@@ -1,0 +1,262 @@
+@use "../styles/EventCardText.module.scss" as text;
+
+.cardArticle {
+  display: block;
+  height: 100%;
+
+  &.sketch {
+    .card {
+      opacity: 0.76;
+    }
+  }
+
+  &:hover {
+    .card {
+      box-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 20, 0.06);
+    }
+  }
+}
+
+.card {
+  background-color: #fdfdfd;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+  display: flex;
+  overflow: hidden;
+  transition: box-shadow 0.18s ease;
+  cursor: pointer;
+  min-height: 90px;
+  height: 100%;
+}
+
+// Mesma estrutura do MobileMyEventListCard — glow estático, sem keyframe
+.thumbnailWrapWrapper {
+  position: relative;
+  width: 36%;
+  min-width: 100px;
+  max-width: 140px;
+  flex-shrink: 0;
+  border-radius: 8px 0 0 8px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+
+    box-shadow:
+      0 0 0 2px rgba(239, 68, 68, 0.95),
+      0 0 16px 4px rgba(239, 68, 68, 0.28),
+      0 0 30px 8px rgba(220, 38, 38, 0.1);
+
+    transition: opacity 0.35s ease;
+  }
+}
+
+.cardArticle:hover .thumbnailWrapWrapper::after {
+  opacity: 1;
+}
+
+.thumbnailWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05), rgba(43, 57, 87, 0.2)), #eb4d5a;
+}
+
+.sketchThumbnail {
+  filter: grayscale(10%);
+}
+
+.eventImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.placeholderImageContainer {
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  height: 55%;
+  margin: auto;
+  z-index: 0;
+}
+
+.eventImagePlaceholder {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
+}
+
+.cardArticle:hover .eventImagePlaceholder {
+  opacity: 0.8;
+}
+
+.headerTopLeftIcon {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholderIconContainer {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+  .placeholderIcon {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+.overlayIconContainer {
+  background: linear-gradient(180deg, #e22b40, #da2e42);
+  border: 1px solid rgba(243, 28, 53, 0.9);
+  box-shadow: 0 6px 18px rgba(195, 20, 40, 0.25);
+}
+
+.statusBadgeContainer {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  z-index: 5;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+.statusBadgeInProgress {
+  background: #2563eb;
+}
+
+.statusBadgeCompleted {
+  background: #6b7280;
+}
+
+.statusBadgeCancelled {
+  background: #b91c1c;
+}
+
+.dateBadgeContainer {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  z-index: 5;
+}
+
+.dateBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  width: 38px;
+  height: 36px;
+  border-radius: 6px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+  text-align: center;
+}
+
+.dateDay {
+  font-size: 13px;
+  line-height: 1;
+  color: #2b2b2b;
+  font-weight: 800;
+}
+
+.dateMonth {
+  font-size: 0.6rem;
+  line-height: 1;
+  color: #888;
+  margin-top: 1px;
+}
+
+.dateBadgePlaceholder {
+  width: 38px;
+  height: 36px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.cardContent {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+// Texto: herda de EventCardText, com font-size compacto pro mobile
+.nameTitle {
+  @extend %title;
+  font-size: 0.85rem;
+}
+
+.actionsGroup {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+}
+
+.statsRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.statItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  color: #999;
+}
+
+.statDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(203, 213, 225, 1);
+  flex-shrink: 0;
+}

@@ -1,18 +1,12 @@
-import { IconType } from "react-icons";
+import type React from "react";
+import { ViewToggleOption } from "@/shared/types/controls/view.types";
 
-export interface ToggleOption {
-    value: string | number | boolean;
-    label?: string;
-    icon?: IconType;
-    ariaLabel?: string;
-}
-
-export interface ToggleGroupProps<T> {
-    options: ToggleOption[];
-    value: T;
-    onChange: (value: ToggleOption["value"]) => void;
-    buttonStyle?: React.CSSProperties;
-    containerClassName?: string;
-    toggleClassName?: string;
-    variant?: "default" | "square" | "circle";
+export interface ToggleGroupProps<T extends string | number | boolean> {
+  options: ViewToggleOption<T>[];
+  value?: T;
+  onChange: (value: T) => void;
+  buttonStyle?: React.CSSProperties;
+  containerClassName?: string;
+  toggleClassName?: string;
+  variant?: "default" | "square" | "circle";
 }

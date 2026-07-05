@@ -1,106 +1,59 @@
-import { useReducer, useEffect } from "react";
+import { useEffect } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { NotificationsContext } from "./NotificationsContext";
+import { useUser } from "@/app/contexts/global/user/UserContext";
 import {
-  NotificationsState,
-  NotificationActions,
-} from "./types";
-import { mockNotifications } from "@/shared/mocks/notificationMockData";
+  useGetNotificationUnreadCount,
+  NOTIFICATION_UNREAD_COUNT_QUERY_KEY,
+} from "@/resources/api/services/notification/useGetNotificationUnreadCount.api";
+import { useSocket } from "../../realtime/SocketContext";
+import { NotificationData } from "@/shared/types/features/notification/notification.types";
+import type { Response } from "@/shared/types/api/response.types";
 
-const initialState: NotificationsState = {
-  notifications: [],
-  unreadCount: 0,
-};
-
-const calculateUnreadCount = (notifications: NotificationsState["notifications"]) =>
-  notifications.filter((n) => !n.read).length;
-
-const reducer = (
-  state: NotificationsState,
-  action: NotificationActions
-): NotificationsState => {
-  switch (action.type) {
-    case "ADD_NOTIFICATION": {
-      const notifications = [action.payload, ...state.notifications];
-      return {
-        notifications,
-        unreadCount: calculateUnreadCount(notifications),
-      };
-    }
-
-    case "ADD_MULTIPLE_NOTIFICATIONS": {
-      const notifications = [...action.payload, ...state.notifications];
-      return {
-        notifications,
-        unreadCount: calculateUnreadCount(notifications),
-      };
-    }
-
-    case "REMOVE_NOTIFICATION": {
-      const notifications = state.notifications.filter(
-        (n) => n.id !== action.payload.id
-      );
-      return {
-        notifications,
-        unreadCount: calculateUnreadCount(notifications),
-      };
-    }
-
-    case "CLEAR_ALL_NOTIFICATIONS": {
-      return {
-        notifications: [],
-        unreadCount: 0,
-      };
-    }
-
-    case "MARK_AS_READ": {
-      const notifications = state.notifications.map((n) =>
-        n.id === action.payload.id ? { ...n, read: true } : n
-      );
-      return {
-        notifications,
-        unreadCount: calculateUnreadCount(notifications),
-      };
-    }
-
-    case "MARK_ALL_AS_READ": {
-      const notifications = state.notifications.map((n) => ({
-        ...n,
-        read: true,
-      }));
-      return {
-        notifications,
-        unreadCount: 0,
-      };
-    }
-
-    default:
-      return state;
-  }
-};
+interface NotificationsProviderProps {
+  children: React.ReactNode;
+}
 
 export const NotificationsProvider = ({
   children,
-}: {
-  children: React.ReactNode;
-}) => {
-  const [state, dispatch] = useReducer(reducer, initialState);
+}: NotificationsProviderProps) => {
+  const queryClient = useQueryClient();
+  const { socket } = useSocket();
+  const { user } = useUser();
 
-  // Mock para desenvolvimento
+  // Busca o unreadCount ao logar — fonte de verdade única, sem depender do popover
+  const { data } = useGetNotificationUnreadCount({ enabled: !!user?.uid });
+
   useEffect(() => {
-    dispatch({
-      type: "ADD_MULTIPLE_NOTIFICATIONS",
-      payload: mockNotifications,
-    });
-  }, []);
+    if (!socket || !user?.id) return;
+
+    socket.emit("subscribeNotifications", user.id);
+
+    const handleNewNotification = (_notification: NotificationData) => {
+      // Nova notificação chega não lida — incrementa o count no cache sem refetch
+      queryClient.setQueryData<Response<{ unread: number }>>(
+        [...NOTIFICATION_UNREAD_COUNT_QUERY_KEY],
+        (old) => {
+          if (!old?.data) return old;
+          return {
+            ...old,
+            data: { unread: (old.data.unread ?? 0) + 1 },
+          };
+        },
+      );
+    };
+
+    socket.on("notification:new", handleNewNotification);
+
+    return () => {
+      socket.off("notification:new", handleNewNotification);
+    };
+  }, [socket, user?.id, queryClient]);
+
+  const unreadCount = data?.data?.unread ?? 0;
 
   return (
-    <NotificationsContext.Provider
-      value={{
-        notifications: state.notifications,
-        unreadCount: state.unreadCount,
-        dispatch,
-      }}
-    >
+    <NotificationsContext.Provider value={{ unreadCount }}>
       {children}
     </NotificationsContext.Provider>
   );

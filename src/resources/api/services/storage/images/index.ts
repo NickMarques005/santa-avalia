@@ -1,1 +1,2 @@
-export * from "./deleteTempImage"
+export * from "./useDeleteImage.api";
+export * from "./useUploadImage.api";

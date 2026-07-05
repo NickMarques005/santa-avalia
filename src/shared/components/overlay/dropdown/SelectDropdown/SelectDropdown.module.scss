@@ -1,9 +1,7 @@
-
 .selectDropdownContainer {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  height: 100%;
 }
 
 .labelContainer {
@@ -142,13 +140,37 @@
   }
 }
 
+.clearOption {
+  color: #9ca3af;
+  font-size: 0.84rem;
+
+  &:hover {
+    background-color: #f9fafb;
+    color: #6b7280;
+    opacity: 1;
+  }
+
+  &:active {
+    background-color: #f3f4f6;
+  }
+}
+
+.clearOptionActive {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  font-weight: 500;
+  opacity: 1;
+}
+
 .red {
   .option.active {
     opacity: 1;
     background-color: #fcdcdc;
     color: #b91c1c;
 
-    &:hover { background-color: #fcdcdc; }
+    &:hover {
+      background-color: #fcdcdc;
+    }
   }
 }
 
@@ -158,7 +180,9 @@
     background-color: #f3f4f6;
     color: #111827;
 
-    &:hover { background-color: #f3f4f6; }
+    &:hover {
+      background-color: #f3f4f6;
+    }
   }
 }
 
@@ -168,7 +192,9 @@
     background-color: #dbeafe;
     color: #1e40af;
 
-    &:hover { background-color: #dbeafe; }
+    &:hover {
+      background-color: #dbeafe;
+    }
   }
 }
 
@@ -178,6 +204,8 @@
     background-color: #f3f3f3;
     color: #111827;
 
-    &:hover { background-color: #ececec; }
+    &:hover {
+      background-color: #ececec;
+    }
   }
 }

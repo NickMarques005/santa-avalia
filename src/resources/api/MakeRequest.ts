@@ -1,6 +1,6 @@
 import { Token } from "@/shared/types/auth/authSession.types";
 import { fullApiServerUrl } from "@/shared/constants/url/server/ServerUrl";
-import { DefaultRequestError } from "@/shared/types/api/default-error";
+import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import { isApiErrorResponse } from "@/shared/types/type-guards/isApiErrorResponse";
 import { handleApiErrorCodeInterceptor } from "./interceptors/errorCodeInterceptor";
 
@@ -107,7 +107,7 @@ if (queryParams) {
       handleApiErrorCodeInterceptor(code);
     }
 
-      throw new DefaultRequestError(message, res.status, resData.data);
+      throw new DefaultRequestError(message, res.status, resData.data, code);
     } else {
       throw new DefaultRequestError(`Erro ${res.status}`, res.status);
     }

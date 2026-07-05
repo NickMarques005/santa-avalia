@@ -1,165 +1,98 @@
-.collaboratorsContent {
+.collaboratorsLayout {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  margin-top: 0.5rem;
-  width: 100%;
-}
-
-.collaboratorsStats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, max-content));
   gap: 0.75rem;
-  align-items: center;
-  justify-content: end;
-  align-self: flex-end;
-  max-width: 100%;
+  flex-wrap: wrap;
 }
 
-.statPillCard {
+.avatarBlock {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  padding: 0.5rem 0.75rem;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
-  min-width: 110px;
-  box-sizing: border-box;
-  width: max-content;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.iconContainer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  background: rgba(130, 130, 130, 0.06);
-  border-radius: 8px;
-  flex-shrink: 0;
-  transition: background 160ms ease, transform 160ms ease;
-  color: #666;
-}
-
-.statContent {
+.activeInfo {
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
-  flex: 1;
-  min-width: 0;
 }
 
-.statValue {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: #333;
-  line-height: 1;
+.activeCount {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.96rem;
+  color: #374151;
+
+  strong {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111827;
+  }
 }
 
-.statLabel {
-  font-size: 0.675rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #6f6365;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.activeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
 }
 
-@include is-tablet-small-down {
-  .collaboratorsContent {
-    gap: 0.75rem;
+.activeSub {
+  font-size: 0.775rem;
+  color: #6b7280;
+}
+
+.inlineStats {
+  display: flex;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.engagementBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.875rem;
+  font-size: 0.8rem;
+  color: #374151;
+}
+
+@include is-tablet-large-down {
+  .collaboratorsLayout {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
   }
 
-  .collaboratorsStats {
+  .inlineStats {
     width: 100%;
-    justify-content: start;
-    grid-template-columns: repeat(2, minmax(200px, 1fr));
-    align-self: stretch;
   }
 
-  .statPillCard {
-    padding: 0.5rem 0.625rem;
-    min-width: 0;
-    width: 100%;
-  }
-
-  .iconContainer {
-    width: 40px;
-    height: 40px;
-  }
-
-  .statValue {
-    font-size: 1rem;
-  }
-
-  .statLabel {
-    font-size: 0.65rem;
+  .inlineStats > * {
+    flex: 1;
   }
 }
 
 @include is-mobile-large-down {
-  .collaboratorsStats {
-    width: 100%;
-    justify-content: start;
-    grid-template-columns: repeat(2, minmax(180px, 1fr));
-    gap: 0.5rem;
-    align-self: stretch;
+  .inlineStats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .statPillCard {
-    padding: 0.45rem 0.6rem;
-    width: 100%;
-  }
-
-  .iconContainer {
-    width: 36px;
-    height: 36px;
-  }
-
-  .statValue {
-    font-size: 0.95rem;
-  }
-
-  .statLabel {
-    font-size: 0.62rem;
+  .inlineStats > * {
+    flex: unset;
   }
 }
 
 @include is-mobile-down {
-  .collaboratorsContent {
-    gap: 1rem;
-  }
-
-  .collaboratorsStats {
-    width: 100%;
-    justify-content: start;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 0.75rem;
-    align-self: stretch;
-  }
-
-  .statPillCard {
-    padding: 0.4rem 0.5rem;
-    border-radius: 8px;
-    width: 100%;
-  }
-
-  .iconContainer {
-    width: 32px;
-    height: 32px;
-  }
-
-  .statValue {
-    font-size: 1rem;
-  }
-
-  .statLabel {
-    font-size: 0.6rem;
+  .inlineStats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
   }
 }

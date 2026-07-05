@@ -1,65 +1,105 @@
-import { useMemo, useRef, useState } from "react";
-import { useVirtualizer } from "@tanstack/react-virtual";
+import { useCallback } from "react";
 import styles from "./BaseNotificationsContent.module.scss";
 import NotificationFilters from "../NotificationFilters";
-import NoNoticesFound from "../NoNotificationsFound";
+import NoNotificationsFound from "../NoNotificationsFound";
 import NotificationCard from "../NotificationCard";
 import { BaseNotificationsContentProps } from "./types";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
 import NewNotificationBadge from "../NewNotificationBadge";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import PillFilterGroup from "@/shared/components/filter/PillFilterGroup/PillFilterGroup";
+import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { useNotificationAutoRead } from "@/features/notifications/hooks/useNotificationAutoRead";
 import { TbSettings2 } from "react-icons/tb";
 import { LuX } from "react-icons/lu";
+import VirtualizedList from "@/shared/components/display/list/VirtualizedList";
+import { NotificationData } from "@/shared/types/features/notification/notification.types";
+import { notificationReadOptions } from "@/shared/constants/options/filter/notification/NotificationFilter.options";
+import { SkeletonCardList } from "@/shared/components/feedback/skeleton";
+import RefreshButton from "@/shared/components/controls/toggle/button/RefreshButton";
 
-export type NotificationFilterValue =
-  | "all"
-  | "events"
-  | "requests"
-  | "forms"
-  | "others";
+const LIST_HEIGHT = 580;
 
 const BaseNotificationsContent = ({
-  notifications,
   onClose,
+  notifications,
+  isLoading,
+  isFetching,
+  isLoadingMore,
+  hasNextPage,
+  unreadCount,
+  onMarkAsRead,
+  onMarkBatchAsRead,
+  onLoadMore,
+  onRefetch,
+  categoryFilter,
+  readFilter,
+  onCategoryFilterChange,
+  onReadFilterChange,
 }: BaseNotificationsContentProps) => {
-  const [selectedFilter, setSelectedFilter] =
-    useState<NotificationFilterValue>("all");
-  const { isMobileDown, isTabletDown } = useResponsive();
-  const filteredNotifications = useMemo(() => {
-    return notifications.filter((notification) => {
-      const type = notification.properties.type;
-      if (selectedFilter === "all") return true;
-      if (selectedFilter === "events") return type === "event";
-      if (selectedFilter === "requests") return type === "solicitation";
-      if (selectedFilter === "forms") return type === "form";
-      if (selectedFilter === "others")
-        return type === "update" || type === "chat";
-      return false;
-    });
-  }, [selectedFilter, notifications]);
-  const listRef = useRef<HTMLDivElement>(null);
-  const virtualizer = useVirtualizer({
-    count: filteredNotifications.length,
-    getScrollElement: () => listRef.current,
-    estimateSize: () => 120,
-    overscan: 0,
+  const { isMobileDown } = useResponsive();
+
+  const { handleVisibleItemsChange } = useNotificationAutoRead({
+    notifications,
+    onMarkBatchAsRead,
   });
+
+  const renderNotification = useCallback(
+    (notification: NotificationData, index: number) => (
+      <NotificationCard
+        notification={notification}
+        isLastItem={index === notifications.length - 1}
+        onMarkAsRead={onMarkAsRead}
+      />
+    ),
+    [notifications.length, onMarkAsRead],
+  );
+
+  const readOptionsWithCount = notificationReadOptions.map((opt) =>
+    opt.value === "unread" && unreadCount > 0
+      ? { ...opt, count: unreadCount }
+      : opt,
+  );
+
   return (
     <div className={styles.container}>
       <div className={styles.header}>
         <div className={styles.headerInfo}>
-          <div className={styles.titleContainer}>
-            <h2 className={styles.title}>Minhas Notificações</h2>
-            <NewNotificationBadge />
+          <div className={styles.titleFilterContainer}>
+            <div className={styles.titleContainer}>
+              <h2 className={styles.title}>Minhas Notificações</h2>
+              <NewNotificationBadge />
+            </div>
+
+            <div className={styles.readFilterInline}>
+              <PillFilterGroup
+                options={readOptionsWithCount}
+                selected={readFilter}
+                onChange={onReadFilterChange}
+                toggleValue="all"
+                variant="default"
+                size="sm"
+                showCount
+                hasSlider={false}
+              />
+            </div>
           </div>
+
           <div className={styles.actionsContainer}>
+            <RefreshButton
+              onClick={onRefetch}
+              isLoading={isFetching}
+              size="md"
+              iconSize={18}
+            />
             <ButtonLink
-              size={isTabletDown ? "sm" : "md"}
+              size="md"
               leftIcon={TbSettings2}
-              scheme={"white"}
-              iconOnly={true}
+              scheme="neutral"
+              variant="ghost"
+              iconOnly
               to={CompleteSettingsPaths.NOTIFICATIONS}
             />
             {isMobileDown && (
@@ -68,60 +108,44 @@ const BaseNotificationsContent = ({
                 ariaLabel="Fechar painel de notificações"
                 title="Fechar"
                 onClick={() => onClose?.()}
-                size={"sm"}
+                size="md"
                 iconSize={18}
-                radius={"rounded"}
-                variant="glass"
+                variant="ghost"
               />
             )}
           </div>
         </div>
+
         <NotificationFilters
-          selected={selectedFilter}
-          onChange={setSelectedFilter}
+          selected={categoryFilter}
+          onChange={onCategoryFilterChange}
         />
       </div>
 
       <div className={styles.content}>
-        <div className={styles.notificationsContainer} ref={listRef}>
-          {filteredNotifications.length === 0 ? (
-            <NoNoticesFound />
-          ) : (
-            <div
-              style={{
-                height: virtualizer.getTotalSize(),
-                position: "relative",
-              }}
-            >
-              {virtualizer.getVirtualItems().map((virtualRow, _, array) => {
-                const i = virtualRow.index;
-                const notification = filteredNotifications[i];
-                const isLast = i === array.length - 1;
-                return (
-                  <div
-                    key={notification.id}
-                    data-index={virtualRow.index}
-                    ref={(el) => {
-                      if (el) virtualizer.measureElement(el);
-                    }}
-                    style={{
-                      position: "absolute",
-                      top: 0,
-                      transform: `translateY(${virtualRow.start}px)`,
-                      width: "100%",
-                      padding: "3px",
-                    }}
-                  >
-                    <NotificationCard
-                      notification={notification}
-                      isLastItem={isLast}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
+        <VirtualizedList
+          items={notifications}
+          renderItem={renderNotification}
+          height={LIST_HEIGHT}
+          overscan={3}
+          gap={0}
+          hasMore={hasNextPage}
+          isLoadingMore={isLoadingMore}
+          onLoadMore={onLoadMore}
+          autoLoadLimit={2}
+          initialLoading={isLoading}
+          initialLoadingComponent={
+            <SkeletonCardList items={6} cardHeight="108px" />
+          }
+          paginatedLoadingComponent={
+            <BaseLoader size={16} color="currentColor" />
+          }
+          emptyComponent={<NoNotificationsFound />}
+          isEmpty={!isLoading && notifications.length === 0}
+          className={styles.notificationsContainer}
+          onVisibleItemsChange={handleVisibleItemsChange}
+          visibilityRootMargin={32}
+        />
       </div>
     </div>
   );

@@ -1,49 +1,79 @@
-
-import { format, parseISO, isYesterday, isToday, 
-    differenceInMinutes, differenceInHours, isThisYear, 
-    isValid} from "date-fns";
+import {
+  format,
+  parseISO,
+  isYesterday,
+  isToday,
+  differenceInMinutes,
+  differenceInHours,
+  isThisYear,
+  isValid,
+} from "date-fns";
 import { ptBR } from "date-fns/locale";
+
+// ─────────────────────────────────────────────
+// HELPERS INTERNOS
+// ─────────────────────────────────────────────
+
+/**
+ * Normaliza date-only strings ("YYYY-MM-DD") para evitar offset UTC.
+ * parseISO e new Date() tratam date-only como UTC midnight, o que causa
+ * regressão de 1 dia em timezones negativos (ex: Brasília UTC-3).
+ * Ao adicionar T00:00:00 forçamos interpretação no horário local.
+ */
+export const parseDateSafe = (iso: string): Date =>
+  new Date(iso.includes("T") ? iso : `${iso}T00:00:00`);
+
+/**
+ * Versão segura do parseISO do date-fns para date-only strings.
+ * Usar no lugar de parseISO quando a string pode ser "YYYY-MM-DD".
+ */
+const parseSafe = (iso: string): Date => parseDateSafe(iso);
+
+// ─────────────────────────────────────────────
+// FORMATAÇÕES GERAIS
+// ─────────────────────────────────────────────
 
 /**
  * Formata uma data ISO string para o formato:
- * *Dia da semana*, *dia* de *mês* de *ano* - às *horário*
+ * *Dia da semana*, *dia* de *mês* de *ano*
  */
 export const formatFullDateTime = (dateString: string): string => {
-    const date = parseISO(dateString);
-    return format(date, "EEEE, dd 'de' MMMM 'de' yyyy", {
-        locale: ptBR,
-    });
+  const date = parseSafe(dateString);
+  return format(date, "EEEE, dd 'de' MMMM 'de' yyyy", { locale: ptBR });
 };
 
 /**
- * Formata uma string ISO para hora no formato HH:mm
+ * Formata uma string ISO para hora no formato HH:mm.
+ * Requer datetime completo (com T).
  */
 export const formatHourFromISOString = (isoString: string): string => {
-    if(!isoString) {
-        console.error("Houve um erro ao formatar horário: data inválida");
-        return "";
-    }
-    const date = parseISO(isoString);
-    return format(date, "HH:mm");
+  if (!isoString) {
+    console.error("Houve um erro ao formatar horário: data inválida");
+    return "";
+  }
+  const date = parseISO(isoString);
+  return format(date, "HH:mm");
 };
 
 /**
- * Formata uma string ISO para a Label da data específica
+ * Formata uma string ISO para a Label da data específica.
+ * Hoje / Ontem / dd de MMMM
  */
 export const getDateLabel = (isoString: string) => {
-    const date = parseISO(isoString);
-    if (isToday(date)) return "Hoje";
-    if (isYesterday(date)) return "Ontem";
-    return format(date, "dd 'de' MMMM", { locale: ptBR });
+  const date = parseSafe(isoString);
+  if (isToday(date)) return "Hoje";
+  if (isYesterday(date)) return "Ontem";
+  return format(date, "dd 'de' MMMM", { locale: ptBR });
 };
 
 /**
- * Formata uma string ISO para a Label compacta
+ * Formata uma string ISO para Label compacta: "18 de mai. de 2025".
+ * Seguro para date-only strings ("YYYY-MM-DD").
  */
 export const formatDateCompactLabel = (iso?: string | null): string => {
   if (!iso) return "";
   try {
-    return new Date(iso).toLocaleDateString("pt-BR", {
+    return parseDateSafe(iso).toLocaleDateString("pt-BR", {
       day: "2-digit",
       month: "short",
       year: "numeric",
@@ -54,97 +84,120 @@ export const formatDateCompactLabel = (iso?: string | null): string => {
 };
 
 /**
- * Formata uma string ISO para Dia/Mês
+ * Formata uma string ISO para "dd/MM/yyyy".
+ * Seguro para date-only strings.
  */
-export const formatMonthDayFromISOString = (isoString: string) => {
-    const date = parseISO(isoString);
-    const dayMonth = format(date, "dd/MM");
-
-    return dayMonth;
+export const formatDateBR = (iso?: string | null): string => {
+  if (!iso) return "";
+  try {
+    return parseDateSafe(iso).toLocaleDateString("pt-BR");
+  } catch {
+    return "";
+  }
 };
 
 /**
- * Formatação de data customizada
+ * Formata uma string ISO para Dia/Mês: "18/05".
+ * Seguro para date-only strings.
  */
-export const formatDateCustom = (isoString: string, formatString = "dd/MM/yyyy") => {
-  const date = parseISO(isoString);
+export const formatMonthDayFromISOString = (isoString: string) => {
+  const date = parseSafe(isoString);
+  return format(date, "dd/MM");
+};
+
+/**
+ * Formatação de data customizada.
+ * Seguro para date-only strings.
+ */
+export const formatDateCustom = (
+  isoString: string,
+  formatString = "dd/MM/yyyy",
+) => {
+  const date = parseSafe(isoString);
   return format(date, formatString, { locale: ptBR });
 };
 
 /**
- * Formata uma string ISO para o formato Dia/Mês/Ano
+ * Formata uma string ISO para o formato "dd/MM/yyyy".
+ * Seguro para date-only strings.
  */
 export const formatDate_ddMMyyyy = (isoString: string): string => {
-  const date = parseISO(isoString);
+  const date = parseSafe(isoString);
   return format(date, "dd/MM/yyyy");
 };
 
 /**
- * Formata uma string ISO para o dia da semana
+ * Formata uma string ISO para o dia da semana capitalizado.
+ * Seguro para date-only strings.
  */
 export const formatWeekDayFromISOString = (isoString: string) => {
-    const weekDay = format(isoString, "EEEE", { locale: ptBR });
-
-    // Capitaliza a primeira letra do dia da semana
-    const weekDayCapitalized = weekDay.charAt(0).toUpperCase() + weekDay.slice(1);
-
-    return weekDayCapitalized;
-}
+  const date = parseSafe(isoString);
+  const weekDay = format(date, "EEEE", { locale: ptBR });
+  return weekDay.charAt(0).toUpperCase() + weekDay.slice(1);
+};
 
 /**
- * Retorna o mês abreviado (JAN, FEV, MAR, ...) em maiúsculo.
+ * Retorna o mês abreviado em maiúsculo: "MAI".
+ * Seguro para date-only strings.
  */
 export const formatMonthShort = (dateString: string): string => {
-    const date = parseISO(dateString);
-    return format(date, "MMM", { locale: ptBR }).toUpperCase();
+  const date = parseSafe(dateString);
+  return format(date, "MMM", { locale: ptBR }).toUpperCase();
 };
 
 /**
- * Retorna o dia da data
+ * Retorna o dia da data: "18".
+ * Seguro para date-only strings.
  */
 export const formatDay = (dateString: string): string => {
-    const date = parseISO(dateString);
-    return format(date, "dd");
+  const date = parseSafe(dateString);
+  return format(date, "dd");
 };
 
 /**
- * Retorna o ano da data
+ * Retorna o ano da data: "2025".
+ * Seguro para date-only strings.
  */
 export const formatYear = (dateString: string): string => {
-    const date = parseISO(dateString);
-    return format(date, "yyyy");
+  const date = parseSafe(dateString);
+  return format(date, "yyyy");
 };
 
 /**
- * Retorna o formato do range entre inicio e fim da data
+ * Retorna o formato do range entre início e fim.
+ * Espera datetime completo (com T) para cálculo correto de horário.
  */
 export function formatDateRange(startISOString: string, endISOString: string) {
-    const startDate = new Date(startISOString);
-    const endDate = new Date(endISOString);
+  const startDate = new Date(startISOString);
+  const endDate = new Date(endISOString);
 
-    const isSameDay =
-        startDate.getFullYear() === endDate.getFullYear() &&
-        startDate.getMonth() === endDate.getMonth() &&
-        startDate.getDate() === endDate.getDate();
+  const isSameDay =
+    startDate.getFullYear() === endDate.getFullYear() &&
+    startDate.getMonth() === endDate.getMonth() &&
+    startDate.getDate() === endDate.getDate();
 
-    if (isSameDay) {
-        return `${format(startDate, 'HH:mm')} - ${format(endDate, 'HH:mm')}`;
-    }
+  if (isSameDay) {
+    return `${format(startDate, "HH:mm")} - ${format(endDate, "HH:mm")}`;
+  }
 
-    return `${format(startDate, 'dd/MM HH:mm')} - ${format(endDate, 'dd/MM HH:mm')}`;
+  return `${format(startDate, "dd/MM HH:mm")} - ${format(endDate, "dd/MM HH:mm")}`;
 }
+
+// ─────────────────────────────────────────────
+// FORMATAÇÕES RELATIVAS
+// ─────────────────────────────────────────────
 
 /**
  * Formata uma data ISO string para um formato relativo de tempo.
- * 
- * - "Agora mesmo" → Se for no mesmo minuto.
- * - "1 min atrás", "10 min atrás" → Até 59 minutos.
+ *
+ * - "Agora mesmo" - Se for no mesmo minuto.
+ * - "1 min atrás", "10 min atrás" - Até 59 minutos.
  * - "1 hora atrás", "2 horas atrás"... até "9 horas atrás".
- * - "Hoje HH:mm" → Se for hoje, mas acima de 9 horas de diferença.
- * - "Ontem HH:mm" → Se for ontem.
- * - "dd/MM HH:mm" → Se for este ano, mas dias anteriores.
- * - "Ano passado dd/MM/yyyy HH:mm" → Se for do ano anterior.
- * - "dd/MM/yyyy HH:mm" → Se for de anos anteriores (mais de 1 ano atrás).
+ * - "Hoje HH:mm" - Se for hoje, mas acima de 9 horas de diferença.
+ * - "Ontem HH:mm" - Se for ontem.
+ * - "dd/MM HH:mm" - Se for este ano, mas dias anteriores.
+ * - "Ano passado dd/MM/yyyy HH:mm" - Se for do ano anterior.
+ * - "dd/MM/yyyy HH:mm" - Se for de anos anteriores (mais de 1 ano atrás).
  */
 export const formatRelativeTimeFromNow = (isoString: string): string => {
   const date = parseISO(isoString);
@@ -164,7 +217,8 @@ export const formatRelativeTimeFromNow = (isoString: string): string => {
   if (diffHours < 10) return `${diffHours} horas atrás`;
 
   if (isToday(date)) return `Hoje ${format(date, "HH:mm", { locale: ptBR })}`;
-  if (isYesterday(date)) return `Ontem ${format(date, "HH:mm", { locale: ptBR })}`;
+  if (isYesterday(date))
+    return `Ontem ${format(date, "HH:mm", { locale: ptBR })}`;
 
   if (isLastYear) {
     return `Ano passado ${format(date, "dd/MM/yyyy HH:mm", { locale: ptBR })}`;
@@ -192,44 +246,74 @@ export const formatMessageTime = (isoOrDate?: string | Date): string => {
   const date = typeof isoOrDate === "string" ? parseISO(isoOrDate) : isoOrDate;
   if (!isValid(date)) return "";
 
-  if (isToday(date)) {
-    return format(date, "HH:mm", { locale: ptBR });
-  }
-
-  if (isYesterday(date)) {
+  if (isToday(date)) return format(date, "HH:mm", { locale: ptBR });
+  if (isYesterday(date))
     return `Ontem ${format(date, "HH:mm", { locale: ptBR })}`;
-  }
-
-  if (isThisYear(date)) {
-    return format(date, "dd/MM HH:mm", { locale: ptBR });
-  }
+  if (isThisYear(date)) return format(date, "dd/MM HH:mm", { locale: ptBR });
 
   return format(date, "dd/MM/yyyy HH:mm", { locale: ptBR });
 };
 
+// ─────────────────────────────────────────────
+// PERIOD / EVENT
+// ─────────────────────────────────────────────
+
 /**
- * Gera uma label amigável para um período específico
- *
+ * Calcula a duração em dias entre duas date-only strings ("YYYY-MM-DD").
+ * Retorna string legível: "1 dia", "5 dias" ou null se dados insuficientes.
+ * Seguro para date-only strings.
  */
-export function formatPeriodLabel(startIso?: string | null, endIso?: string | null) {
+export const calcPeriodDuration = (
+  start?: string | null,
+  end?: string | null,
+): string | null => {
+  if (!start || !end) return null;
+  const s = parseDateSafe(start);
+  const e = parseDateSafe(end);
+  const days = Math.round((e.getTime() - s.getTime()) / (1000 * 60 * 60 * 24));
+  if (days <= 0) return "1 dia";
+  const total = days + 1;
+  return `${total} ${total === 1 ? "dia" : "dias"}`;
+};
+
+/**
+ * Gera uma label amigável para um período específico.
+ * Aceita date-only ("YYYY-MM-DD") ou datetime completo ("YYYY-MM-DDTHH:mm").
+ * Retorna { main, sub? } onde sub é o horário quando presente.
+ *
+ * Exemplos:
+ * - "18 de maio" (mesmo ano, sem horário)
+ * - "18 de maio" + sub "09:00" (com horário)
+ * - "18 de maio à 20 de maio" (range, mesmo ano)
+ * - "18 de maio de 2024 à 20 de janeiro de 2025" (anos diferentes)
+ */
+export function formatPeriodLabel(
+  startIso?: string | null,
+  endIso?: string | null,
+): { main: string; sub?: string } {
   if (!startIso) return { main: "Data indisponível" };
 
-  const start = parseISO(startIso);
-  const startValid = isValid(start);
-  const end = endIso ? parseISO(endIso) : null;
-  const endValid = end ? isValid(end) : false;
+  const start = parseDateSafe(startIso);
+  if (!isValid(start)) return { main: "Data indisponível" };
 
-  if (!startValid) return { main: "Data indisponível" };
+  const end = endIso ? parseDateSafe(endIso) : null;
+  const endValid = end ? isValid(end) : false;
 
   const fmtDayMonth = (d: Date) => format(d, "dd 'de' MMMM", { locale: ptBR });
   const fmtYear = (d: Date) => format(d, "yyyy");
   const fmtTime = (d: Date) => format(d, "HH:mm");
 
-  const startHasTime = typeof startIso === "string" && startIso.includes("T") && /\d{2}:\d{2}/.test(startIso);
-  const endHasTime = typeof endIso === "string" && endIso?.includes("T") && /\d{2}:\d{2}/.test(endIso ?? "");
+  const startHasTime =
+    typeof startIso === "string" &&
+    startIso.includes("T") &&
+    /\d{2}:\d{2}/.test(startIso);
+  const endHasTime =
+    typeof endIso === "string" &&
+    !!endIso?.includes("T") &&
+    /\d{2}:\d{2}/.test(endIso ?? "");
 
   // Apenas start
-  if (!endValid) {
+  if (!endValid || !end) {
     const dayMonth = fmtDayMonth(start);
     const yearSuffix = isThisYear(start) ? "" : ` de ${fmtYear(start)}`;
     const main = `${dayMonth}${yearSuffix}`;
@@ -237,98 +321,134 @@ export function formatPeriodLabel(startIso?: string | null, endIso?: string | nu
     return sub ? { main, sub } : { main };
   }
 
-  // Ambos válidos
-  if (!end) return { main: "Data indisponível" };
-
   const sameDay =
     start.getFullYear() === end.getFullYear() &&
     start.getMonth() === end.getMonth() &&
     start.getDate() === end.getDate();
 
-  // same day -> show date as main, and times (if present) as sub
   if (sameDay) {
     const dayMonth = fmtDayMonth(start);
     const yearSuffix = isThisYear(start) ? "" : ` de ${fmtYear(start)}`;
     const main = `${dayMonth}${yearSuffix}`;
 
     if (startHasTime || endHasTime) {
-      // if both have time show range; if only one has time, show whichever exists
       const startT = startHasTime ? fmtTime(start) : undefined;
       const endT = endHasTime ? fmtTime(end) : undefined;
       const sub =
-        startT && endT ? `${startT} - ${endT}` : startT ? startT : endT ? endT : undefined;
+        startT && endT
+          ? `${startT} - ${endT}`
+          : startT
+            ? startT
+            : endT
+              ? endT
+              : undefined;
       return sub ? { main, sub } : { main };
     }
 
     return { main };
   }
 
-  // different days
+  // Dias diferentes
   const startDM = fmtDayMonth(start);
   const endDM = fmtDayMonth(end);
-
   const sameYear = start.getFullYear() === end.getFullYear();
 
   if (sameYear) {
-    // same year: if this year omit year, else append single year after end
-    if (isThisYear(start)) {
-      return { main: `${startDM} à ${endDM}` };
-    } else {
-      const y = fmtYear(start); // same as end year
-      return { main: `${startDM} à ${endDM} de ${y}` };
-    }
+    if (isThisYear(start)) return { main: `${startDM} à ${endDM}` };
+    return { main: `${startDM} à ${endDM} de ${fmtYear(start)}` };
   }
 
-  // different years -> show year for both
-  const startFull = `${startDM} de ${fmtYear(start)}`;
-  const endFull = `${endDM} de ${fmtYear(end)}`;
-  return { main: `${startFull} à ${endFull}` };
+  return {
+    main: `${startDM} de ${fmtYear(start)} à ${endDM} de ${fmtYear(end)}`,
+  };
 }
+
+// ─────────────────────────────────────────────
+// DUE DATE / TASK
+// ─────────────────────────────────────────────
+
+/**
+ * Formata uma due date para exibição em task cards.
+ * - "Atrasada"  - data no passado
+ * - "Hoje"      - vence hoje
+ * - "Amanhã"    - vence amanhã
+ * - "dd MMM"    - demais casos (ex: "14 abr")
+ * Seguro para date-only strings.
+ */
+export const formatDueDateLabel = (iso?: string | null): string | null => {
+  if (!iso) return null;
+  const date = parseDateSafe(iso);
+  if (!isValid(date)) return null;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const diffDays = Math.ceil((date.getTime() - today.getTime()) / 86_400_000);
+
+  if (diffDays < 0) return "Atrasada";
+  if (diffDays === 0) return "Hoje";
+  if (diffDays === 1) return "Amanhã";
+
+  return format(date, "dd MMM", { locale: ptBR });
+};
+
+// ─────────────────────────────────────────────
+// SAUDAÇÃO / TODAY
+// ─────────────────────────────────────────────
 
 /**
  * Retorna uma saudação baseada no horário atual do sistema.
- * - 00h–11h59 → "Bom dia"
- * - 12h–17h59 → "Boa tarde"
- * - 18h–23h59 → "Boa noite"
+ * - 00h–11h59 - "Bom dia"
+ * - 12h–17h59 - "Boa tarde"
+ * - 18h–23h59 - "Boa noite"
  */
 export const getTimeGreeting = (): string => {
-    const hour = new Date().getHours();
-    if (hour < 12) return "Bom dia";
-    if (hour < 18) return "Boa tarde";
-    return "Boa noite";
+  const hour = new Date().getHours();
+  if (hour < 12) return "Bom dia";
+  if (hour < 18) return "Boa tarde";
+  return "Boa noite";
 };
 
 /**
  * Formata a data atual para exibição longa localizada em pt-BR.
  */
 export const formatTodayLong = (): string => {
-    return new Date().toLocaleDateString("pt-BR", {
-        weekday: "long",
-        day: "2-digit",
-        month: "long",
-        year: "numeric",
-    });
+  return new Date().toLocaleDateString("pt-BR", {
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
 };
 
-/**
- * Formata uma due date para exibição em task cards.
- * - "Atrasada"  → data no passado
- * - "Hoje"      → vence hoje
- * - "Amanhã"    → vence amanhã
- * - "dd MMM"    → demais casos (ex: "14 abr")
- */
-export const formatDueDateLabel = (iso?: string | null): string | null => {
-    if (!iso) return null;
-    const date = parseISO(iso);
-    if (!isValid(date)) return null;
+export const formatEditedAtLabel = (isoString?: string | null): string => {
+  if (!isoString) return "";
 
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const diffDays = Math.ceil((date.getTime() - today.getTime()) / 86_400_000);
+  const date = parseISO(isoString);
+  if (!isValid(date)) return "";
 
-    if (diffDays < 0)  return "Atrasada";
-    if (diffDays === 0) return "Hoje";
-    if (diffDays === 1) return "Amanhã";
+  const now = new Date();
 
-    return format(date, "dd MMM", { locale: ptBR });
+  const diffMinutes = differenceInMinutes(now, date);
+  const diffHours = differenceInHours(now, date);
+
+  if (diffMinutes < 1) return "Editado agora";
+  if (diffMinutes === 1) return "Editado há 1 min";
+  if (diffMinutes < 60) return `Editado há ${diffMinutes} min`;
+
+  if (diffHours === 1) return "Editado há 1 hora";
+  if (diffHours < 10) return `Editado há ${diffHours} horas`;
+
+  if (isToday(date)) {
+    return `Editado hoje às ${format(date, "HH:mm", { locale: ptBR })}`;
+  }
+
+  if (isYesterday(date)) {
+    return `Editado ontem às ${format(date, "HH:mm", { locale: ptBR })}`;
+  }
+
+  if (isThisYear(date)) {
+    return `Editado em ${format(date, "dd/MM 'às' HH:mm", { locale: ptBR })}`;
+  }
+
+  return `Editado em ${format(date, "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}`;
 };

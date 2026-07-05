@@ -1,8 +1,7 @@
-import AppPaths from "../appPaths";
-import { EventPaths } from "./eventPaths";
+import { EventPaths, CompleteEventPaths } from "./eventPaths";
 
-const EDIT_ROUTE = "editor";
-const SLUG_EDIT_ROOT = `${EDIT_ROUTE}/:slug`; // relative piece (no leading slash)
+const EDIT_ROUTE = EventPaths.EDIT_PREFIX;
+const SLUG_EDIT_ROOT = `${EDIT_ROUTE}/:slug`;
 
 export const CurrentEventEditSubPaths = {
   GENERAL: "geral",
@@ -23,9 +22,7 @@ export const CurrentEventEditPaths = {
 
 type Key = keyof typeof CurrentEventEditPaths;
 
-// base completo: app/eventos/editar/:slug
-const BASE = `${AppPaths.ROOT}/${EventPaths.ROOT}/${SLUG_EDIT_ROOT}`; // no leading slash
-const BASE_WITH_SLASH = `/${BASE}`;
+const BASE_WITH_SLASH = `${CompleteEventPaths.EDIT_PREFIX}/:slug`;
 
 export const CompleteCurrentEventEditPaths: Record<Key, string> = Object.fromEntries(
   Object.entries(CurrentEventEditPaths).map(([k, v]) => {

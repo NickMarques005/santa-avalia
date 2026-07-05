@@ -1,16 +1,29 @@
-import styles from "./NoNotificationsFound.module.scss";
-import { FaBellSlash } from "react-icons/fa6";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
+import images from "@/shared/utils/ui/images/images";
 
 const NoNotificationsFound = () => {
   return (
-    <div className={styles.noNotificationsContainer}>
-      <div className={styles.iconBox}>
-        <FaBellSlash size={45} color="#FFFFFF" />
-      </div>
-
-      <p className={styles.noNotificationsText}>
-        Nenhum aviso importante disponível no momento.
-      </p>
+    <div
+      style={{
+        flex: 1,
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <EmptyStateFallback
+        illustrationSrc={
+          images.state_images.illustrations.large_no_notification
+        }
+        illustrationAlt="Nenhuma notificação"
+        title="Nenhuma notificação"
+        description="Você está em dia. Novos avisos e atualizações aparecerão aqui."
+        size="large"
+        variant="default"
+        style={{ gap: 0 }}
+      />
     </div>
   );
 };

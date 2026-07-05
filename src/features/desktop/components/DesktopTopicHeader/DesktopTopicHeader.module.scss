@@ -1,16 +1,22 @@
 .header {
     display: flex;
     flex-direction: row;
-    background: linear-gradient(50deg, rgb(117, 32, 32), rgb(162, 60, 102));
+    background: linear-gradient(135deg, #4F1020, #4f0b20, #80263e, #95223b);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     gap: 0.8rem;
     position: relative;
     overflow: hidden;
-    min-height: 10rem;
+    height: 11.2rem;
     border-radius: 18px;
+    container-type: inline-size;
+
+    @include is-desktop-large-up {
+        height: 13.6rem;
+    }
 
     @include is-tablet-down {
         border-radius: 0px;
+        height: 7.6rem;
     }
 }
 
@@ -21,6 +27,12 @@
     padding: 2rem;
     justify-content: flex-end;
     gap: $spacing-2xs;
+    position: relative;
+    z-index: 2;
+
+    @include is-tablet-large-down {
+        padding: 1.75rem 1rem;
+    }
 }
 
 .infoContainer h2 {
@@ -34,7 +46,7 @@
     }
 
     @include is-tablet-large-down {
-        font-size: 22px;
+        font-size: 20px;
     }
 }
 
@@ -54,28 +66,9 @@
     @include is-laptop-large-down {
         font-size: 13px;
     }
+
     @include is-tablet-large-down {
         font-size: 12px;
-    }
-}
-
-.circle {
-    position: absolute;
-    top: 0;
-    right: 0;
-    transform: translate(10%, -40%);
-    width: 300px;
-    height: 600px;
-    background-color: white;
-    border-radius: 50%;
-    z-index: 0;
-    opacity: 1;
-    pointer-events: none;
-
-    box-shadow: 0 0 60px 20px rgba(255, 255, 255, 0.4);
-
-    @include is-tablet-large-down {
-        transform: translate(30%, -40%);
     }
 }
 
@@ -93,4 +86,37 @@
         flex-wrap: wrap;
         gap: 1rem;
     }
+}
+
+.imageContainer {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 55%;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+    display: flex;
+    align-items: stretch;
+    mask-image: linear-gradient(to right, transparent 0%, black 22%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%);
+
+    @include is-tablet-down {
+        width: 100%;
+    }
+}
+
+@container (max-width: 1000px) {
+  .imageContainer {
+    width: 90%;
+  }
+}
+
+.image {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: left center;
+    display: block;
 }

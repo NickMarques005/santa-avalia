@@ -1,0 +1,63 @@
+// Row estático (non-scrollable)
+.row {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+}
+
+.rowScrollable {
+    display: flex;
+    width: auto;
+    flex-wrap: nowrap;
+}
+
+.justifyStart {
+    justify-content: flex-start;
+}
+
+.justifyEnd {
+    justify-content: flex-end;
+}
+
+.justifyBetween {
+    justify-content: space-between;
+}
+
+.justifyCenter {
+    justify-content: center;
+}
+
+// Modificadores de align
+.alignStart {
+    align-items: flex-start;
+}
+
+.alignCenter {
+    align-items: center;
+}
+
+.alignEnd {
+    align-items: flex-end;
+}
+
+.alignStretch {
+    align-items: stretch;
+}
+
+// Wrap
+.wrap {
+    flex-wrap: wrap;
+}
+
+// Responsividade apenas no row estático com wrap
+@include is-tablet-down {
+    .row.wrap {
+        gap: 0.5rem;
+    }
+}
+
+@include is-mobile-large-down {
+    .row {
+        min-width: 0;
+    }
+}

@@ -1,0 +1,228 @@
+// sm e md — layout horizontal compacto
+.container {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: #fff8ed;
+    border: 1px solid #f5c97a;
+    border-radius: 10px;
+    color: #7a4f00;
+}
+
+.sm {
+    padding: 0.5rem 0.75rem;
+    gap: 0.5rem;
+
+    .iconWrapper {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+    }
+
+    .icon {
+        font-size: 13px;
+    }
+
+    .title {
+        font-size: 12px;
+    }
+
+    .description {
+        font-size: 11px;
+    }
+}
+
+.md {
+    padding: 0.75rem 1rem;
+
+    .iconWrapper {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+    }
+
+    .icon {
+        font-size: 16px;
+    }
+
+    .title {
+        font-size: 13px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fde8b0;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.icon {
+    color: #b86b00;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.title {
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.description {
+    margin: 0;
+    line-height: 1.5;
+    color: #9a6200;
+}
+
+// lg — layout centralizado, espelha ApprovalRequestedState
+.containerLg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    text-align: center;
+    animation: fadeSlideIn 0.4s ease forwards;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.iconOuter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 128px;
+    height: 128px;
+    border-radius: 999px;
+    background: rgba(253, 232, 176, 0.55);
+    flex-shrink: 0;
+}
+
+.iconInner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow:
+        0 4px 16px rgba(184, 107, 0, 0.12),
+        0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.iconLg {
+    font-size: 2.6rem;
+    color: #b86b00;
+    display: block;
+    flex-shrink: 0;
+}
+
+.textContent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.titleLg {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: rgb(45, 45, 45);
+    margin: 0;
+    line-height: 1.25;
+}
+
+.descriptionLg {
+    font-size: 0.9rem;
+    color: #8a8a8a;
+    margin: 0;
+    max-width: 340px;
+    line-height: 1.55;
+    text-align: center;
+}
+
+.infoTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(184, 107, 0, 0.08);
+    border: 1px solid rgba(184, 107, 0, 0.2);
+}
+
+.infoTagDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #b86b00;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(0.85);
+    }
+}
+
+.infoTagText {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #b86b00;
+    letter-spacing: 0.01em;
+}
+
+@include is-mobile-large-down {
+    .iconOuter {
+        width: 104px;
+        height: 104px;
+    }
+
+    .iconInner {
+        width: 68px;
+        height: 68px;
+        border-radius: 18px;
+    }
+
+    .iconLg {
+        font-size: 2rem;
+    }
+
+    .titleLg {
+        font-size: 1.2rem;
+    }
+
+    .descriptionLg {
+        font-size: 0.95rem;
+        max-width: 100%;
+    }
+}

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import clsx from "clsx";
 import styles from "./BaseFloatingPanel.module.scss";
 import { BaseFloatingPanelProps } from "./types";
+import { DropdownLayerProvider } from "@/app/contexts/local/ui/DropdownLayerContext";
 
 const toCssValue = (v?: string | number) =>
   typeof v === "number" ? `${v}px` : v;
@@ -33,9 +34,7 @@ const BaseFloatingPanel: React.FC<BaseFloatingPanelProps> = ({
   }, [height, maxHeight, minHeight]);
 
   const handleOverlayClick = () => {
-    if (overlayDismissible && onClose) {
-      onClose();
-    }
+    if (overlayDismissible && onClose) onClose();
   };
 
   return createPortal(
@@ -59,14 +58,14 @@ const BaseFloatingPanel: React.FC<BaseFloatingPanelProps> = ({
               className={clsx(
                 styles.overlay,
                 overlayClassName,
-                !overlayDismissible && styles.overlayNonDismissible
+                !overlayDismissible && styles.overlayNonDismissible,
               )}
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.18 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
               onClick={handleOverlayClick}
-              style={{ cursor: overlayDismissible ? 'pointer' : 'default' }}
+              style={{ cursor: overlayDismissible ? "pointer" : "default" }}
             />
           )}
           <motion.div
@@ -82,12 +81,16 @@ const BaseFloatingPanel: React.FC<BaseFloatingPanelProps> = ({
               if (stopPropagation) e.stopPropagation();
             }}
           >
-            <div className={clsx(styles.content, contentClassName)}>{children}</div>
+            <div className={clsx(styles.content, contentClassName)}>
+              <DropdownLayerProvider zIndex={610}>
+                {children}
+              </DropdownLayerProvider>
+            </div>
           </motion.div>
         </motion.div>
       )}
     </AnimatePresence>,
-    document.body
+    document.body,
   );
 };
 

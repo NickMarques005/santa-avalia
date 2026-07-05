@@ -1,0 +1,63 @@
+.feed {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+    padding-left: 1.25rem;
+    margin-bottom: 0.75rem;
+
+    // Linha vertical conectando os dots
+    &::before {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 8px;
+        bottom: 8px;
+        width: 1px;
+        background: #e5e7eb;
+    }
+}
+
+.feedItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    position: relative;
+}
+
+.dot {
+    position: absolute;
+    left: -1.25rem;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.feedContent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.feedText {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #374151;
+    line-height: 1.4;
+
+    strong {
+        font-weight: 600;
+        color: #111827;
+    }
+}
+
+.feedTime {
+    font-size: 0.72rem;
+    color: #9ca3af;
+}

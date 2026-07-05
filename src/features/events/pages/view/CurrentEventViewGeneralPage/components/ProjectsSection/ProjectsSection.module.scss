@@ -1,0 +1,377 @@
+.projectsWrapper {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 1.35rem;
+    background:
+        radial-gradient(circle at 100% 0%,
+            rgba(255, 255, 255, 0.18) 0%,
+            transparent 34%),
+        radial-gradient(ellipse at 0% 100%,
+            rgba(255, 148, 158, 0.14) 0%,
+            transparent 48%),
+        linear-gradient(135deg,
+            #d13a3d 0%,
+            #bc2e4a 100%);
+    box-shadow:
+        0 18px 46px rgba(130, 16, 38, 0.2),
+        0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.projectsWrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(115deg,
+            rgba(255, 255, 255, 0.12) 0%,
+            transparent 24%,
+            transparent 100%);
+    opacity: 0.56;
+}
+
+.sectionHeader {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.headerLeft {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.headerIconBox {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, 0.28) 0%,
+            rgba(255, 255, 255, 0.18) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.headerText {
+    min-width: 0;
+}
+
+.sectionTitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 0.2rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.sectionSubtitle {
+    font-size: 0.84rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.projectsCountPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    padding: 0.36rem 0.7rem;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.84);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    span:first-child {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #ffffff;
+    }
+
+    span:last-child {
+        font-size: 0.84rem;
+        font-weight: 500;
+    }
+}
+
+.projectsGrid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.projectCard {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background:
+        linear-gradient(180deg,
+            #ffffff 0%,
+            #fffafa 100%);
+    border: 2.5px solid rgba(255, 255, 255, 0.82);
+    box-shadow:
+        0 12px 26px rgba(68, 10, 24, 0.12),
+        0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.projectThumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 8.8;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 34% 22%,
+            rgba(255, 255, 255, 0.72) 0%,
+            rgba(255, 226, 230, 0.48) 38%,
+            transparent 66%),
+        linear-gradient(135deg,
+            #fff6f7 0%,
+            #ffdce1 48%,
+            #f5a5ae 100%);
+    border-bottom: 1px solid rgba(244, 184, 193, 0.48);
+}
+
+.projectImage {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    filter: saturate(0.96) contrast(0.96);
+}
+
+.projectFallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(198, 35, 58, 0.28);
+    background:
+        radial-gradient(circle at 35% 22%,
+            rgba(255, 255, 255, 0.72) 0%,
+            rgba(255, 226, 230, 0.48) 38%,
+            transparent 66%),
+        linear-gradient(135deg,
+            #fff7f8 0%,
+            #ffdfe3 48%,
+            #f7b0b8 100%);
+}
+
+.projectFallback::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 44%;
+    background:
+        linear-gradient(180deg,
+            transparent 0%,
+            rgba(198, 35, 58, 0.12) 100%);
+}
+
+.projectFallback svg {
+    position: relative;
+    z-index: 1;
+}
+
+.statusBadge {
+    position: absolute;
+    top: 0.48rem;
+    left: 0.48rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    max-width: calc(100% - 0.96rem);
+    min-width: 0;
+    border-radius: 999px;
+    padding: 0.18rem 0.46rem;
+    font-size: 0.56rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.statusDraft {
+    background: rgba(100, 116, 139, 0.12);
+    color: #475569;
+    border: 1px solid rgba(100, 116, 139, 0.16);
+}
+
+.statusSubmitted {
+    background: rgba(59, 130, 246, 0.12);
+    color: #2563eb;
+    border: 1px solid rgba(59, 130, 246, 0.16);
+}
+
+.statusPresented {
+    background: rgba(34, 197, 94, 0.12);
+    color: #15803d;
+    border: 1px solid rgba(34, 197, 94, 0.16);
+}
+
+.statusNotPresented {
+    background: rgba(244, 63, 94, 0.12);
+    color: #be123c;
+    border: 1px solid rgba(244, 63, 94, 0.16);
+}
+
+.projectBody {
+    padding: 0.64rem 0.72rem 0.72rem;
+    min-height: 3.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.projectName {
+    margin: 0;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: #243044;
+    line-height: 1.32;
+    letter-spacing: -0.005em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.moreCard {
+    background:
+        linear-gradient(180deg,
+            #ffffff 0%,
+            #fff7f8 100%);
+    border: 1px dashed rgba(198, 35, 58, 0.28);
+}
+
+.moreThumb {
+    aspect-ratio: 16 / 8.8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(198, 35, 58, 0.34);
+    background:
+        radial-gradient(circle at 50% 28%,
+            rgba(255, 209, 216, 0.7) 0%,
+            transparent 54%),
+        linear-gradient(135deg,
+            #fff7f8 0%,
+            #ffe1e5 100%);
+    border-bottom: 1px solid rgba(244, 184, 193, 0.48);
+}
+
+.moreCount {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #b62a45;
+    line-height: 1;
+}
+
+.moreLabel {
+    margin-top: 0.16rem;
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: #697386;
+    line-height: 1.25;
+}
+
+@include is-tablet-small-down {
+    .projectsWrapper {
+        border-radius: 16px;
+        padding: 1.1rem;
+    }
+
+    .projectsGrid {
+        grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+        gap: 0.65rem;
+    }
+
+    .sectionHeader {
+        margin-bottom: 0.85rem;
+    }
+
+    .sectionTitle {
+        font-size: 0.95rem;
+    }
+
+    .sectionSubtitle {
+        font-size: 0.72rem;
+    }
+}
+
+@include is-mobile-down {
+    .projectsWrapper {
+        padding: 1rem;
+    }
+
+    .sectionHeader {
+        align-items: center;
+    }
+
+    .headerIconBox {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        border-radius: 9px;
+    }
+
+    .sectionSubtitle {
+        display: none;
+    }
+
+    .projectsCountPill {
+        padding: 0.32rem 0.58rem;
+
+        span:first-child {
+            font-size: 0.74rem;
+        }
+
+        span:last-child {
+            font-size: 0.68rem;
+        }
+    }
+
+    .projectsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+    }
+
+    .projectName {
+        font-size: 0.7rem;
+    }
+
+    .statusBadge {
+        font-size: 0.54rem;
+        padding: 0.16rem 0.4rem;
+    }
+}
+
+@include is-mobile-small-down {
+    .projectsGrid {
+        grid-template-columns: 1fr;
+    }
+}

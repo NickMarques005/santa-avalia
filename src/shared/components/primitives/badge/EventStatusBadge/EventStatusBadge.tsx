@@ -1,9 +1,8 @@
-// src/shared/components/badge/EventStatusBadge.tsx
 import React from "react";
 import clsx from "clsx";
 import styles from "./EventStatusBadge.module.scss";
 import { EventStatus } from "@/shared/types/features/event/event.structure.types";
-import { CompleteEventStatusConfig, EventStatusBadgeProps } from "./types";
+import { EventStatusBadgeProps, CompleteEventStatusConfig } from "./types";
 import { LuClock } from "react-icons/lu";
 import { FaPlay } from "react-icons/fa6";
 import { MdCheckCircle } from "react-icons/md";
@@ -11,25 +10,25 @@ import { TbCancel, TbEdit } from "react-icons/tb";
 
 const STATUS_MAP: Record<EventStatus, CompleteEventStatusConfig> = {
   upcoming: {
-    label: "Este Evento está Agendado.",
+    label: "Este evento está agendado.",
     icon: LuClock,
     variant: "upcoming",
-    color: "#c31432",
+    color: "#9b0f26",
   },
   in_progress: {
-    label: "Este Evento está em andamento.",
+    label: "Este evento está em andamento.",
     icon: FaPlay,
     variant: "inProgress",
-    color: "#d97706",
+    color: "#92400e",
   },
   completed: {
-    label: "Este Evento já foi concluído.",
+    label: "Este evento já foi concluído.",
     icon: MdCheckCircle,
     variant: "completed",
-    color: "#16a34a",
+    color: "#14532d",
   },
   cancelled: {
-    label: "Oops! Parece que este evento foi cancelado.",
+    label: "Oops! Este evento foi cancelado.",
     icon: TbCancel,
     variant: "cancelled",
     color: "#7f1d1d",
@@ -38,7 +37,7 @@ const STATUS_MAP: Record<EventStatus, CompleteEventStatusConfig> = {
     label: "No momento, este evento está em desenvolvimento.",
     icon: TbEdit,
     variant: "draft",
-    color: "#64748b",
+    color: "#334155",
   },
 };
 
@@ -55,6 +54,9 @@ const STATUS_PHRASES: Record<EventStatus, string> = {
     "Este evento ainda está em elaboração. Complete as informações e publique quando estiver pronto.",
 };
 
+// Estados que recebem shimmer no card
+const SHIMMER_STATES: EventStatus[] = ["upcoming", "completed", "draft"];
+
 const EventStatusBadge: React.FC<EventStatusBadgeProps> = ({
   status,
   className,
@@ -62,39 +64,31 @@ const EventStatusBadge: React.FC<EventStatusBadgeProps> = ({
 }) => {
   const info = STATUS_MAP[status] ?? STATUS_MAP.draft;
   const phrase = STATUS_PHRASES[status];
+  const hasShimmer = SHIMMER_STATES.includes(status);
+
   return (
     <div
-      className={clsx(styles.badge, className, {
-        [styles.fullWidth]: fullWidth,
-      })}
+      className={clsx(
+        styles.badge,
+        styles[info.variant],
+        hasShimmer && styles.shimmer,
+        fullWidth && styles.fullWidth,
+        className,
+      )}
       role="status"
       aria-label={`Estado do evento: ${info.label}. ${phrase}`}
-      style={
-        fullWidth
-          ? {
-              width: "100%",
-            }
-          : undefined
-      }
     >
-      <div
-        className={clsx(styles.iconContainer, styles[info.variant])}
-        style={{
-          color: info.color,
-        }}
-      >
-        {info.icon && <info.icon size={20} color={"currentColor"} />}
+      {/* Ícone com gradiente — animação específica por estado via CSS */}
+      <div className={clsx(styles.iconWrap, styles[`icon-${info.variant}`])}>
+        {/* Live dot apenas para in_progress */}
+        {status === "in_progress" && (
+          <span className={styles.liveDot} aria-hidden="true" />
+        )}
+        {info.icon && <info.icon size={20} color="#fff" />}
       </div>
 
       <div className={styles.content}>
-        <span
-          className={styles.statusLabel}
-          style={{
-            color: info.color,
-          }}
-        >
-          {info.label}
-        </span>
+        <span className={styles.statusLabel}>{info.label}</span>
         <span className={styles.statusPhrase}>{phrase}</span>
       </div>
     </div>

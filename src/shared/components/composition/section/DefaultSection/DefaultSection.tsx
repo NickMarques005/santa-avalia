@@ -11,9 +11,10 @@ const DefaultSection: React.FC<DefaultSectionProps> = ({
   children,
   className,
   contentClassName,
-  headerClassName
+  headerClassName,
 }) => {
-  return <div className={clsx(styles.section, className)}>
+  return (
+    <div className={clsx(styles.section, className)}>
       <div className={clsx(styles.sectionHeader, headerClassName)}>
         {Icon && <Icon size={iconSize} color={iconColor} />}
         <h3 className={styles.sectionTitle}>{title}</h3>
@@ -21,6 +22,8 @@ const DefaultSection: React.FC<DefaultSectionProps> = ({
       <div className={clsx(styles.sectionContent, contentClassName)}>
         {children}
       </div>
-    </div>;
+    </div>
+  );
 };
+
 export default DefaultSection;

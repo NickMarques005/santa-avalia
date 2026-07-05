@@ -1,0 +1,26 @@
+.group {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.groupScrollable {
+    display: flex;
+    flex-wrap: nowrap;
+    width: auto;
+}
+
+.wrap {
+    flex-wrap: wrap;
+}
+
+.alignStart {
+    align-items: flex-start;
+}
+
+.alignCenter {
+    align-items: center;
+}
+
+.alignEnd {
+    align-items: flex-end;
+}

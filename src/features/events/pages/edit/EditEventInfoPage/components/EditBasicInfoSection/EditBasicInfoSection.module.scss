@@ -1,28 +1,57 @@
 .sectionWrapper {
   width: 100%;
-}
-
-.container {
+  height: 100%;
   display: flex;
-  gap: 2rem;
-  padding: 0.75rem 0 0 0;
-  align-items: flex-start;
+  flex-direction: column;
 }
 
-.imageSection {
-  flex: 0 0 auto;
-  width: 380px;
+.imageWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
 }
 
 .imageFrame {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 0.64;
-  border-radius: 16px;
+  aspect-ratio: 1 / 0.62;
+  border-radius: 12px;
   overflow: hidden;
   background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
   border: 1px solid rgba(229, 231, 235, 0.8);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.imageInner {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  transition: border-color 450ms, box-shadow 550ms;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 40px rgba(195, 20, 40, 0.22);
+    pointer-events: none;
+    z-index: 1;
+    transition: box-shadow 600ms ease;
+  }
+
+  &:hover {
+    box-shadow: 0 6px 20px rgba(195, 20, 40, 0.18);
+
+    .eventImage {
+      transform: scale(1.025);
+    }
+
+    &::after {
+      box-shadow: inset 0 0 60px rgba(195, 20, 40, 0.38);
+    }
+  }
 }
 
 .eventImage {
@@ -31,256 +60,257 @@
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-  z-index: 0;
+  transition: transform 500ms ease;
 }
 
-.overlayBadgeContainer {
+.overlayBadge {
   position: absolute;
-  bottom: 12px;
-  right: 12px;
-  width: 72px;
-  aspect-ratio: 1 / 1;
-  border-radius: 12px;
-  background:
-    radial-gradient(circle at center, rgba(195, 20, 40, 1) 0%, rgba(141, 34, 34, 0.4) 100%),
-    linear-gradient(90deg, rgba(241, 214, 214, 0.4), rgba(226, 185, 185, 0.4));
-  border: 3px solid #fff;
+  bottom: 10px;
+  right: 10px;
+  width: 60px;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: radial-gradient(circle at center, rgba(195, 20, 40, 1) 0%, rgba(141, 34, 34, 0.5) 100%);
+  border: 2.5px solid #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
-  z-index: 3;
-  overflow: hidden;
-  -webkit-backdrop-filter: blur(6px);
+  padding: 10px;
   backdrop-filter: blur(6px);
-  box-shadow:
-    0 8px 22px rgba(195, 20, 50, 0.5),
-    0 2px 6px rgba(41, 15, 22, 0.1),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+  box-shadow: 0 6px 18px rgba(195, 20, 50, 0.45);
+  z-index: 2;
 }
 
-.overlayBadgeImage {
+.overlayBadgeImg {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.95;
-  display: block;
   filter: invert(1);
+  opacity: 0.95;
 }
 
 .imagePlaceholder {
   position: absolute;
   inset: 8px;
-  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  background: linear-gradient(135deg, #fafbfc 0%, #fbfcfd 100%);
+  gap: 0.85rem;
+  background: linear-gradient(135deg, #fafbfc 0%, #f5f7f9 100%);
   border: 2px dashed rgba(156, 163, 175, 0.4);
-  border-radius: 12px;
-  transition: all 300ms ease;
-}
+  border-radius: 10px;
+  transition: border-color 250ms, box-shadow 250ms;
+  box-shadow: inset 0 0 32px rgba(195, 20, 40, 0.07);
 
-.imagePlaceholder:hover {
-  border-color: rgba(156, 163, 175, 0.6);
+  &:hover {
+    border-color: rgba(195, 20, 40, 0.3);
+    box-shadow: inset 0 0 48px rgba(195, 20, 40, 0.12);
+  }
 }
 
 .placeholderIcon {
-  width: 86px;
-  height: 86px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #eff1f4 0%, #e4e7ec 100%);
+  background: linear-gradient(135deg, #eff1f4, #e4e7ec);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 3px solid rgba(255, 255, 255, 0.8);
-  box-shadow:
-    0 8px 16px rgba(0, 0, 0, 0.08),
-    inset 0 2px 4px rgba(255, 255, 255, 0.5);
-  position: relative;
-  transition: transform 300ms ease;
-}
+  border: 2.5px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.07), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  transition: transform 250ms;
 
-.imagePlaceholder:hover .placeholderIcon {
-  transform: scale(1.05);
-}
-
-.placeholderIcon::before {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  padding: 3px;
-  background: linear-gradient(135deg, rgba(198, 202, 210, 0.04), rgba(177, 183, 196, 0.1));
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.6;
+  .imagePlaceholder:hover & {
+    transform: scale(1.04);
+  }
 }
 
 .placeholderText {
-  font-size: 0.8rem;
-  font-weight: 400;
+  font-size: 0.78rem;
   color: #9ca3af;
-  margin-top: -0.5rem;
+  font-weight: 400;
 }
 
-.infoSection {
-  flex: 1;
+// Fields
+.fieldsList {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  min-width: 0;
-}
-
-.infoCard {
-  background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+  flex: 1;
+  background: linear-gradient(135deg, #ffffff, #fafafa);
   border: 1px solid rgba(229, 231, 235, 0.8);
-  border-radius: 12px;
-  padding: 1.25rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-  transition: all 200ms ease;
+  border-radius: 10px;
+  overflow: hidden;
 }
 
-.infoHeader {
+.fieldRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.fieldRowGrow {
+  flex: 1;
+  min-height: 0;
+}
+
+.fieldLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.fieldValue {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1f2937;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.fieldValueEmpty {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: #c4cad4;
+  font-style: italic;
+}
+
+.slugValue {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.875rem;
+  color: #c31432;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+// Metadados
+.metaDivider {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(229, 231, 235, 0.6);
+  padding: 0.55rem 0.9rem;
+  border-top: 1px solid rgba(229, 231, 235, 0.7);
+  border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+  background: #f9fafb;
 }
 
-.infoTitle {
+.metaDividerLabel {
   font-size: 0.8rem;
-  font-weight: 700;
-  color: #6b7280;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-weight: 600;
+  color: #9ca3af;
+  letter-spacing: 0.2px;
 }
 
-.infoContent {
+// Lista vertical — estilo Linear / GitHub
+.metaList {
+  display: flex;
+  flex-direction: column;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.metaRowLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   min-width: 0;
 }
 
-.eventName {
-  margin: 0;
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: transparent;
-  background: linear-gradient(90deg, #ff5672 0%, #7a0a1a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-stroke: 0.3px rgba(0, 0, 0, 0.15);
-  line-height: 1.3;
-  word-wrap: break-word;
+.metaIconWrap {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
-  .eventName {
-    color: #111827;
-    background: none;
-    -webkit-text-stroke: 0;
-  }
+.metaLabel {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #374151;
+  white-space: nowrap;
 }
 
-.eventDescription {
-  margin: 0;
-  font-size: 0.95rem;
+.metaValue {
+  font-size: 0.8rem;
   font-weight: 400;
-  color: #4b5563;
-  line-height: 1.65;
-  max-height: 280px;
-  overflow-y: auto;
-  word-wrap: break-word;
+  color: #6b7280;
+  text-align: right;
+  word-break: break-word;
 }
 
-.eventDescription::-webkit-scrollbar {
-  width: 6px;
+.metaValueEmpty {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #a3aab3;
+  font-style: italic;
+  text-align: right;
 }
 
-.eventDescription::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 6px;
-}
+.metaBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.2rem 0.5rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  width: fit-content;
+  background: rgba(107, 114, 128, 0.08);
+  color: #6b7280;
+  border: 1px solid rgba(107, 114, 128, 0.15);
 
-@include is-laptop-down {
-  .imageSection {
-    width: 320px;
+  // ponto de status
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+    flex-shrink: 0;
   }
 
-  .eventName {
-    font-size: 1.2rem;
+  &[data-active="true"] {
+    background: rgba(22, 163, 74, 0.08);
+    color: #16a34a;
+    border-color: rgba(22, 163, 74, 0.2);
   }
 
-  .eventDescription {
-    font-size: 0.9rem;
-  }
-
-  .placeholderIcon {
-    width: 70px;
-    height: 70px;
-  }
-}
-
-@include is-tablet-large-down {
-  .container {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .imageSection {
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-
-  .imageFrame {
-    max-height: 240px;
-  }
-
-  .infoSection {
-    width: 100%;
-  }
-
-  .eventName {
-    text-align: center;
+  &[data-deleted="true"] {
+    background: rgba(220, 38, 38, 0.08);
+    color: #dc2626;
+    border-color: rgba(220, 38, 38, 0.2);
   }
 }
 
 @include is-mobile-large-down {
-  .sectionWrapper {
-    padding-block: 0.75rem;
-  }
-
   .placeholderText {
     display: none;
-  }
-}
-
-@include is-mobile-down {
-  .imageSection {
-    max-width: 100%;
-  }
-
-  .imageFrame {
-    border-radius: 12px;
-  }
-
-  .overlayBadgeContainer {
-    width: 78px;
-    bottom: 10px;
-    right: 10px;
-  }
-
-  .eventName {
-    font-size: 1.15rem;
   }
 }

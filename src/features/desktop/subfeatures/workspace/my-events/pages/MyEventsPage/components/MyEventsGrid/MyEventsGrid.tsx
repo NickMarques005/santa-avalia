@@ -1,15 +1,14 @@
 import React from "react";
-import MyEventGridCard from "../MyEventGridCard";
-import type { AcademicEvent } from "@/shared/types/features/event/event.types";
-import SkeletonEventCard from "@/shared/components/feedback/skeleton/card/SkeletonEventCard";
+import MyEventGridCard from "@/shared/components/display/card/event/MyEventGridCard";
+import type { MyEventItem } from "@/shared/types/features/event/event.item.types";
 import styles from "./MyEventsGrid.module.scss";
 import { MyEventsGridProps } from "./types";
 import VirtualizedGrid from "@/shared/components/display/grid/VirtualizedGrid";
-import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import EmptyMyEventsFallback from "../EmptyMyEventsFallback";
+import SkeletonMyEventGridCard from "@/shared/components/feedback/skeleton/card/event/SkeletonMyEventGridCard";
 
-const EVENT_CARD_HEIGHT = 290;
+const EVENT_CARD_HEIGHT = 300;
 
 const MyEventsGrid: React.FC<MyEventsGridProps> = ({
   events,
@@ -20,46 +19,28 @@ const MyEventsGrid: React.FC<MyEventsGridProps> = ({
   isLoadingMore = false,
   loadMore,
   isFilterActive = false,
-  onSelectEvent,
 }) => {
   const { user: currentUser } = useUser();
 
   return (
     <div className={styles.myEventsGridWrapper}>
-      <VirtualizedGrid<AcademicEvent>
+      <VirtualizedGrid<MyEventItem>
         items={events}
         renderCard={(ev) => (
-          <MyEventGridCard
-            currentUser={currentUser}
-            key={ev.id}
-            event={ev}
-            onClick={() => onSelectEvent?.(ev)}
-          />
+          <MyEventGridCard currentUser={currentUser} key={ev.id} event={ev} />
         )}
         minCardWidth={itemMinWidth}
         gap={gap}
         rowHeight={EVENT_CARD_HEIGHT}
         initialLoading={initialLoading && events.length === 0}
         reloadLoading={initialLoading && events.length > 0}
-        initialLoadingComponent={
-          <SkeletonCardGrid
-            gridGap={12}
-            cardMinWidth={itemMinWidth}
-            gridClassName={styles.myEventsGrid}
-            cardHeight={EVENT_CARD_HEIGHT}
-            SkeletonComponent={SkeletonEventCard}
-          />
-        }
+        skeletonItem={<SkeletonMyEventGridCard />}
+        initialSkeletonCount={2}
         hasMore={!!hasMore}
         isLoadingMore={!!isLoadingMore}
         loadMore={loadMore}
         paginatedLoadingMode="skeleton"
         paginatedSkeletonRows={2}
-        paginatedSkeletonItem={() => (
-          <div style={{ padding: 6, boxSizing: "border-box" }}>
-            <SkeletonEventCard />
-          </div>
-        )}
         overscan={2}
         autoLoadLimit={2}
         loadMoreThrottleMs={1050}

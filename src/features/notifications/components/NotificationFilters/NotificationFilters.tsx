@@ -1,7 +1,6 @@
 import UnderlineFilterGroup from "@/shared/components/filter/UnderlineFilterGroup";
-
 import { NotificationFiltersProps } from "./types";
-import { notificationFilterOptions } from "@/shared/constants/options/filter/notification/NotificationFilter.options";
+import { notificationCategoryOptions } from "@/shared/constants/options/filter/notification/NotificationFilter.options";
 
 const NotificationFilters = ({
   selected,
@@ -9,7 +8,7 @@ const NotificationFilters = ({
 }: NotificationFiltersProps) => {
   return (
     <UnderlineFilterGroup
-      options={notificationFilterOptions}
+      options={notificationCategoryOptions}
       onChange={onChange}
       selected={selected}
     />

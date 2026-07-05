@@ -4,45 +4,77 @@ import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper
 import BasicInfoSection from "./components/GeneralSections/BasicInfoSection";
 import PeriodSection from "./components/GeneralSections/PeriodSection";
 import LocationSection from "./components/GeneralSections/LocationSection";
-import ResourcesSection from "./components/GeneralSections/ResourcesSection";
-import StatusSection from "./components/GeneralSections/StatusSection";
+import EventStatsSection from "./components/EventStatsSection";
+import ProjectsSection from "./components/ProjectsSection";
+import EventResourcesSummarySection from "./components/EventResourcesSummarySection";
 import { useCurrentEventView } from "@/features/events/contexts/CurrentEventViewContext/useCurrentEventView";
+import EventMembersSection from "./components/EventMembersSection";
 
 const CurrentEventViewGeneralPage: React.FC = () => {
-  const { publicEvent, compactResources } = useCurrentEventView();
+  const { eventView, members, isMembersLoading } = useCurrentEventView();
 
-  if (!publicEvent) {
-    return null;
-  }
+  if (!eventView) return null;
+
+  const hasPeriod = !!(
+    eventView.period?.startDate || eventView.period?.endDate
+  );
+  const hasLocation = !!eventView.location?.name;
+  const hasPeriodAndLocation = hasPeriod && hasLocation;
 
   return (
     <div className={styles.viewContainer}>
       <div className={styles.wrapper}>
-        <CustomWrapper>
-          <StatusSection publicEvent={publicEvent} />
-        </CustomWrapper>
+        <EventStatsSection eventView={eventView} />
 
         <CustomWrapper>
-          <BasicInfoSection publicEvent={publicEvent} />
+          <BasicInfoSection eventView={eventView} />
         </CustomWrapper>
 
-        {publicEvent.period && (
-          <CustomWrapper>
-            <PeriodSection period={publicEvent.period} />
-          </CustomWrapper>
-        )}
-        {publicEvent.location && (
-          <CustomWrapper>
-            <LocationSection location={publicEvent.location} />
-          </CustomWrapper>
+        {hasPeriodAndLocation && (
+          <div className={styles.twoColGrid}>
+            <CustomWrapper>
+              <PeriodSection period={eventView.period!} />
+            </CustomWrapper>
+            <CustomWrapper>
+              <LocationSection location={eventView.location!} />
+            </CustomWrapper>
+          </div>
         )}
 
-        <CustomWrapper>
-          <ResourcesSection
-            publicEvent={publicEvent}
-            resources={compactResources}
-          />
-        </CustomWrapper>
+        {hasPeriod && !hasLocation && (
+          <CustomWrapper>
+            <PeriodSection period={eventView.period!} />
+          </CustomWrapper>
+        )}
+
+        {hasLocation && !hasPeriod && (
+          <CustomWrapper>
+            <LocationSection location={eventView.location!} />
+          </CustomWrapper>
+        )}
+
+        <ProjectsSection
+          projects={eventView.resources?.projects.items}
+          total={eventView.resources?.projects.total}
+        />
+
+        <div className={styles.resourcesMembersGrid}>
+          <CustomWrapper>
+            <EventResourcesSummarySection resources={eventView.resources} />
+          </CustomWrapper>
+          <CustomWrapper>
+            <EventMembersSection
+              members={members}
+              isLoading={isMembersLoading}
+              onView={(id, username) => {
+                console.log("view", id, username);
+              }}
+              onAddToEvent={(id) => {
+                console.log("add to event", id);
+              }}
+            />
+          </CustomWrapper>
+        </div>
       </div>
     </div>
   );

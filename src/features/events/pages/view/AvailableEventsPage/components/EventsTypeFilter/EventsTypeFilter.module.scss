@@ -1,0 +1,7 @@
+.filterWrapper {
+    flex: 1;
+
+    @include is-mobile-large-down {
+        width: 100%;
+    }
+}

@@ -78,7 +78,7 @@ const EditReportResourcePage: React.FC = () => {
           isTabletSmallDown && (
             <InfoMessageBalloon
               message={groupDescription}
-              icon={<LuInfo color="currentColor" />}
+              icon={LuInfo}
               buttonSize={32}
               placement="bottom-start"
               maxWidth={380}
@@ -98,7 +98,6 @@ const EditReportResourcePage: React.FC = () => {
               <ActionDropdown<ReportResourceActionType>
                 actions={reportResourceActionDropdownOptions}
                 onSelect={handleAction}
-                variant="toggle-icon-light"
                 ariaLabel="Mais ações"
                 iconSize={20}
               />

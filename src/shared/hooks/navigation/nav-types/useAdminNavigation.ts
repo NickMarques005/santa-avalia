@@ -28,8 +28,8 @@ export const useAdminNavigation = () => {
     navigateToManageUsersBin: () => navigateTo(AdminManageUserPaths.BIN),
     hardNavigateToManageUsersBin: () => hardNavigateTo(CompleteAdminManageUserPaths.BIN),
 
-    navigateToManageUsersInvitations: () => navigateTo(AdminManageUserPaths.INVITATIONS),
-    hardNavigateToManageUsersInvitations: () => hardNavigateTo(CompleteAdminManageUserPaths.INVITATIONS),
+    navigateToManageUsersInvitations: () => navigateTo(AdminManageUserPaths.REQUESTS),
+    hardNavigateToManageUsersInvitations: () => hardNavigateTo(CompleteAdminManageUserPaths.REQUESTS),
 
     // EVENTOS
     navigateToManageEvents: () => navigateTo(AdminPaths.MANAGE_EVENTS),

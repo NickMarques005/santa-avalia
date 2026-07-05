@@ -11,7 +11,6 @@ import MainPaths from "@/shared/constants/paths/mainPaths";
 import { MainHeaderOptionKey } from "@/shared/constants/options/menu/app/MainHeaderMenu.options";
 import MainBottomNavigation from "@/shared/components/navigation/nav-bar/MainBottomNavigation";
 import AccountMenuPopover from "@/shared/components/overlay/popover/AccountMenuPopover";
-import UserNotificationsPopover from "@/features/notifications/components/UserNotificationsPopover";
 import AwaitingApprovalPopover from "@/shared/components/overlay/popover/AwaitingApprovalPopover";
 import useDefaultToggleBehavior from "../../hooks/useDefaultToggleBehavior";
 import useScrollbarWidth from "@/shared/hooks/ui/scroll/useScrollbarWidth";
@@ -24,6 +23,8 @@ import {
 } from "@/shared/types/components/header.types";
 import { MAIN_LAYOUT_SCROLL_ID } from "@/shared/constants/layout/scroll.constants";
 import { AppUserStatus } from "@/shared/types/user/user.types";
+import NotificationController from "@/features/notifications/controller/NotificationController";
+import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
 
 const routeMap = {
   events: MainPaths.EVENTS,
@@ -42,6 +43,7 @@ const isRestrictedStatus = (
 
 const DefaultStructure: React.FC = () => {
   const { user } = useUser();
+  const { unreadCount } = useNotifications();
   const { isTabletSmallDown } = useResponsive();
   const layoutRef = useRef<HTMLDivElement | null>(null);
 
@@ -80,8 +82,8 @@ const DefaultStructure: React.FC = () => {
   }, [user?.name, user?.avatar, user?.role, user?.status]);
 
   const headerBadges = useMemo<HeaderBadgesMeta>(
-    () => ({ notifications: 12, chat: 0 }),
-    [],
+    () => ({ notifications: unreadCount, chat: 0 }),
+    [unreadCount],
   );
 
   const accountToggle = toggles.account;
@@ -160,7 +162,7 @@ const DefaultStructure: React.FC = () => {
       )}
 
       {userIsActive && user && notificationsToggle && (
-        <UserNotificationsPopover
+        <NotificationController
           isOpen={notificationsToggle.isOpen}
           onClose={notificationsToggle.close}
           triggerRef={notificationsToggle.triggerRef}

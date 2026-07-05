@@ -5,7 +5,7 @@ import styles from "./MobileDisciplineTemplatesList.module.scss";
 import { useDisciplineTemplateOptionsMenu } from "../../hooks/useDisciplineTemplateOptionsMenu";
 import { MobileDisciplineTemplatesListProps } from "./types";
 import MobileDisciplineTemplateListCard from "../MobileDisciplineTemplateListCard";
-import EmptyDisciplineTemplateFallback from "../EmptyDisciplineTemplateFallback";
+import EmptyDisciplineTemplateFallback from "../EmptyDisciplineFallback";
 
 const MobileDisciplineTemplatesList: React.FC<
   MobileDisciplineTemplatesListProps

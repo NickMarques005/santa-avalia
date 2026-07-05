@@ -1,109 +1,88 @@
 import React from "react";
 import baseStyles from "@shared-styles/sections/_desktop-section.module.scss";
-import { useSorter } from "@/shared/hooks/controls/useSorter";
-import { useFilter } from "@/shared/hooks/controls/useFilter";
-import { useViewToggle } from "@/shared/hooks/controls/useViewToggle";
 import { useMyEventsService } from "@/shared/hooks/api/event/useMyEventsService";
+import { useMyCalendarEventsService } from "@/shared/hooks/api/event/useMyCalendarEventsService";
 import styles from "./MyEventsPage.module.scss";
-import { MyEventStatusFilterValue } from "@/shared/constants/controls/filter/eventTypeFilterMap";
-import { GlobalSorterValue } from "@/shared/constants/controls/sorter/sorterMap";
-import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import { useMyEventSelection } from "../../hooks/useMyEventSelection";
-import MyEventsGrid from "./components/MyEventsGrid";
-import MyEventsList from "./components/MyEventsList";
-import MyEventsCalendar from "./components/MyEventsCalendar";
-import { MyEventsHeader } from "./components/shared/MyEventsHeader";
-import MyEventsControls from "./components/shared/MyEventsControls";
+import { MyEventsHeader } from "./components/MyEventsHeader";
+import MyEventsControls from "./components/MyEventsControls";
+import MyEventsViewRenderer from "./components/MyEventsViewRenderer";
+import { useMyEventControls } from "./hooks/useMyEventControls";
 
 const DEFAULT_PAGE_LIMIT = 10;
 
 const MyEventsPage: React.FC = () => {
-    const sorterControls = useSorter<GlobalSorterValue>({ allowUndefined: true, initialValue: "recent" });
-    const filterControls = useFilter<MyEventStatusFilterValue>({ allowUndefined: true, initialValue: "all" });
-    const viewToggleControls = useViewToggle();
-    const { isMobileLargeDown } = useResponsive();
+  const {
+    sorterControls,
+    statusFilterControls,
+    updatedFilterControls,
+    viewToggleControls,
+    searchControls,
+    isFilterActive,
+    queryParams,
+  } = useMyEventControls();
 
-    const {
-        events,
-        fetchNextPage,
-        hasNextPage,
-        isFetchingNextPage,
-        isLoading,
-    } = useMyEventsService({
-        limit: DEFAULT_PAGE_LIMIT,
-        enabled: true,
-        sort: sorterControls.selected,
-        status: filterControls.selected,
-    });
+  const isCalendarView = viewToggleControls.selected === "calendar";
 
-    const { handleSelectEvent } = useMyEventSelection();
+  const {
+    events,
+    counts,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading,
+  } = useMyEventsService({
+    limit: DEFAULT_PAGE_LIMIT,
+    ...queryParams,
+    enabled: !isCalendarView, // pausa a listagem paginada enquanto o calendário está ativo
+  });
 
-    const showInitialLoading = isLoading && (!events || events.length === 0);
+  const {
+    calendarEvents,
+    awaitingDateEvents,
+    awaitingDateMeta,
+    isCalendarLoading,
+    isAwaitingDateLoading,
+    setVisibleRange,
+  } = useMyCalendarEventsService({
+    search: queryParams.search,
+    enabled: isCalendarView,
+  });
 
-    const renderEventsView = () => {
-        switch (viewToggleControls.selected) {
-            case "grid":
-                return (
-                    <MyEventsGrid
-                        events={events}
-                        initialLoading={showInitialLoading}
-                        itemMinWidth={240}
-                        hasMore={!!hasNextPage}
-                        isLoadingMore={!!isFetchingNextPage}
-                        loadMore={fetchNextPage}
-                        isFilterActive={filterControls.selected !== "all"}
-                        onSelectEvent={handleSelectEvent}
-                    />
-                );
-            case "list":
-                return (
-                    <MyEventsList
-                        events={events}
-                        initialLoading={showInitialLoading}
-                        itemHeight={isMobileLargeDown ? 140 : 180}
-                        hasMore={!!hasNextPage}
-                        isLoadingMore={!!isFetchingNextPage}
-                        onLoadMore={fetchNextPage}
-                        isFilterActive={filterControls.selected !== "all"}
-                        onSelectEvent={handleSelectEvent}
-                    />
-                );
-            case "calendar":
-                return <MyEventsCalendar events={events} />;
-            default:
-                return (
-                    <MyEventsGrid
-                        events={events}
-                        initialLoading={showInitialLoading}
-                        itemMinWidth={280}
-                        hasMore={!!hasNextPage}
-                        isLoadingMore={!!isFetchingNextPage}
-                        loadMore={fetchNextPage}
-                        isFilterActive={filterControls.selected !== "all"}
-                        onSelectEvent={handleSelectEvent}
-                    />
-                );
-        }
-    };
-
-    return (
-        <section className={baseStyles.container}>
-            <div className={baseStyles.wrapper}>
-                <MyEventsHeader />
-
-                <div className={baseStyles.contentBox}>
-                    <MyEventsControls
-                        sorterControls={sorterControls}
-                        filterControls={filterControls}
-                        viewToggleControls={viewToggleControls}
-                    />
-                    <div className={styles.content}>
-                        {renderEventsView()}
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+  return (
+    <section className={baseStyles.container}>
+      <div className={baseStyles.wrapper}>
+        <MyEventsHeader />
+        <div className={baseStyles.contentBox}>
+          <MyEventsControls
+            sorterControls={sorterControls}
+            filterControls={statusFilterControls}
+            viewToggleControls={viewToggleControls}
+            searchControls={searchControls}
+            updatedFilterControls={updatedFilterControls}
+            counts={counts}
+          />
+          <div className={styles.content}>
+            <MyEventsViewRenderer
+              viewType={viewToggleControls.selected}
+              events={events}
+              initialLoading={isLoading && events.length === 0}
+              hasMore={!!hasNextPage}
+              isLoadingMore={!!isFetchingNextPage}
+              onLoadMore={fetchNextPage}
+              isFilterActive={isFilterActive}
+              calendarEvents={calendarEvents}
+              awaitingDateEvents={awaitingDateEvents}
+              awaitingDateMeta={awaitingDateMeta}
+              draftsCount={counts?.draft}
+              isCalendarLoading={isCalendarLoading}
+              isAwaitingDateLoading={isAwaitingDateLoading}
+              onCalendarRangeChange={setVisibleRange}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default MyEventsPage;

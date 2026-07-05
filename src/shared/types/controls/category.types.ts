@@ -1,7 +1,8 @@
 import { IconType } from "react-icons";
 
-export interface CategoryItem {
+export interface CategoryItem<T extends string = string> {
   label: string;
-  value: string;
+  value: T;
   icon?: IconType;
+  count?: number;
 }

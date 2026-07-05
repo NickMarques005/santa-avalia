@@ -40,7 +40,6 @@ const DefaultEventActivityCard: React.FC<DefaultEventActivityCardProps> = ({
     ? eventActivityScopeLabelMap[activity.scope]
     : eventActivityScopeLabelMap["default"];
 
-  // iconInfo.icon é IconType (já migrado no activity.map.icons)
   const ActivityIcon = iconInfo.icon;
 
   const SeverityIcon =
@@ -71,12 +70,36 @@ const DefaultEventActivityCard: React.FC<DefaultEventActivityCardProps> = ({
 
         <div className={styles.mainContent}>
           <div className={styles.titleRow}>
-            <h4 className={styles.title} title={activity.message}>
+            <span className={styles.title} title={activity.message}>
               {activity.message || kindLabel}
-            </h4>
-            {scopeLabel && (
-              <span className={styles.scopeBadge}>{scopeLabel}</span>
-            )}
+            </span>
+            <div className={styles.badges}>
+              {scopeLabel && (
+                <span
+                  className={clsx(
+                    styles.scopeBadge,
+                    styles[`scope-${activity.scope ?? "default"}`],
+                  )}
+                >
+                  {scopeLabel}
+                </span>
+              )}
+              {SeverityIcon && (
+                <div
+                  className={clsx(
+                    styles.severityBadge,
+                    styles[
+                      `severity${activity.severity!.charAt(0).toUpperCase()}${activity.severity!.slice(1)}`
+                    ],
+                  )}
+                >
+                  <SeverityIcon size={13} color="#fff" />
+                  <span>
+                    {activity.severity === "critical" ? "Crítico" : "Aviso"}
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
 
           {!compact && (
@@ -99,27 +122,14 @@ const DefaultEventActivityCard: React.FC<DefaultEventActivityCardProps> = ({
       </div>
 
       <div className={styles.rightSection}>
-        <div className={styles.timeStamp}>
-          {formatRelativeTimeFromNow(activity.createdAt)}
-        </div>
+        <div className={styles.dataContainer}>
+          <span className={styles.timeStamp}>
+            {formatRelativeTimeFromNow(activity.createdAt)}
+          </span>
 
-        <div className={styles.statusContainer}>
-          {SeverityIcon && (
-            <div
-              className={clsx(
-                styles.severityBadge,
-                styles[
-                  `severity${activity.severity!.charAt(0).toUpperCase()}${activity.severity!.slice(1)}`
-                ],
-              )}
-            >
-              <SeverityIcon size={14} color="#fff" />
-              <span>
-                {activity.severity === "critical" ? "Crítico" : "Aviso"}
-              </span>
-            </div>
-          )}
-          {!activity.isRead && <div className={styles.unreadIndicator} />}
+          <div className={styles.statusContainer}>
+            {!activity.isRead && <div className={styles.unreadIndicator} />}
+          </div>
         </div>
       </div>
     </div>

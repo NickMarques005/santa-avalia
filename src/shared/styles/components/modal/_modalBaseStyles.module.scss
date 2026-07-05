@@ -77,7 +77,7 @@
   gap: 0.5rem;
 }
 
-@include is-mobile-small-down {
+@include is-mobile-down {
   .actions {
     flex-direction: column-reverse;
     justify-content: center;

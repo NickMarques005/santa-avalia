@@ -1,425 +1,338 @@
 // mocks/mockEventsApp.ts
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
-import { EventStatus } from "@/shared/types/features/event/event.structure.types";
+import { AppEventItem } from "@/shared/types/features/event/event.item.types";
 
-export const mockAvailableEvents: AcademicEvent[] = [
+export const mockAvailableEvents: AppEventItem[] = [
+  // 1. Organizador (todas as permissões via isOrganizer, flags individuais
+  //    também true para refletir o que o backend mandaria de verdade)
   {
     id: "evt-001",
     name: "Semana de Tecnologia e Inovação 2025",
     slug: "semana-tecnologia-inovacao-2025",
-    shortDescription: "Evento anual de tecnologia e inovação",
-    description: "Evento anual reunindo especialistas em tecnologia, startups e inovação para debates e networking.",
+    status: "upcoming",
     isPublished: true,
-    status: "upcoming" as EventStatus,
-    image: null,
-    period: {
-      startDate: "2025-10-15",
-      endDate: "2025-10-18",
-      timezone: "America/Sao_Paulo",
-      slots: [
-        {
-          id: "slot-001",
-          recurrence: "daily",
-          startTime: "08:00",
-          endTime: "18:00",
-          interval: 1,
-          meta: {
-            title: "Sessão Diária",
-            locationName: "Centro de Convenções"
-          }
-        }
-      ]
-    },
-    location: {
-      name: "Centro de Convenções",
-      address: "Av. Principal, 1000 - Centro"
-    },
-    organizerIds: ["org-01", "org-02"],
-    memberIds: ["usr-01", "usr-02", "usr-03", "usr-04", "usr-05"],
-    projectIds: ["proj-01", "proj-02", "proj-03"],
-    disciplineIds: ["disc-01"],
-    conversationIds: ["conv-01"],
-    members: [],
-    settings: {
-      visibility: "public"
-    },
-    createdAt: "2025-01-15T10:00:00Z",
-    updatedAt: "2025-09-20T14:30:00Z"
+    imageUrl:
+      "https://imgs.search.brave.com/mmrflmywJjsWnmSyl_LsGsRK0uFX4X_A2TiL_c8Zdn4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvODg3/NjgwNDkyL3Bob3Rv/L3Zpc2l0b3JzLWFt/b25nLXRoZS1zdGFu/ZHMtb2YtY29tcGFu/aWVzLmpwZz9zPTYx/Mng2MTImdz0wJms9/MjAmYz14VXpGVjBp/SDlIcUFrdnZSWHRr/dHNyNEFHb2FwMzF0/M3hFaTAwaDB1NTZZ/PQ",
+    startDate: "2025-10-15",
+    endDate: "2025-10-18",
+    locationName: "Centro de Convenções",
+    projectCount: 3,
+    memberCount: 5,
+    memberAvatars: [
+      {
+        id: "usr-01",
+        name: "Ana Costa",
+        avatar: "https://i.pravatar.cc/150?img=25",
+      },
+      { id: "usr-02", name: "Bruno Lima", avatar: undefined },
+    ],
+    updatedAt: "2025-09-20T14:30:00Z",
+    isEventMember: true,
+    isUserOrganizer: true,
+    canEditEvent: true,
+    canManageMembers: true,
+    canPublish: true,
+    canManageSettings: true,
+    canModerateChat: true,
+    canExportData: true,
   },
+
+  // 2. Membro comum, SEM nenhuma permissão de gestão — só "Colaborar" e
+  //    "Ver Conversas" devem aparecer.
   {
     id: "evt-002",
     name: "Hackathon Regional 2025",
     slug: "hackathon-regional-2025",
-    shortDescription: "Competição de 48 horas",
-    description: "Competição de 48 horas para desenvolvimento de soluções inovadoras em tecnologia.",
+    status: "upcoming",
     isPublished: true,
-    status: "upcoming" as EventStatus,
-    image: null,
-    period: {
-      startDate: "2025-11-05",
-      endDate: "2025-11-07",
-      timezone: "America/Sao_Paulo",
-      slots: [
-        {
-          id: "slot-002",
-          recurrence: "single",
-          date: "2025-11-05",
-          startTime: "09:00",
-          endTime: "17:00",
-          meta: {
-            title: "Dia de Abertura"
-          }
-        }
-      ]
-    },
-    location: {
-      name: "Campus Universitário",
-      address: "Rua Acadêmica, 500"
-    },
-    organizerIds: ["org-03"],
-    memberIds: ["usr-06", "usr-07", "usr-08"],
-    projectIds: ["proj-04", "proj-05"],
-    disciplineIds: ["disc-02", "disc-03"],
-    conversationIds: ["conv-02"],
-    members: [],
-    settings: {
-      visibility: "public"
-    },
-    createdAt: "2025-02-10T11:00:00Z",
-    updatedAt: "2025-09-22T09:15:00Z"
+    imageUrl: null,
+    startDate: "2025-11-05",
+    endDate: "2025-11-07",
+    locationName: "Campus Universitário",
+    projectCount: 2,
+    memberCount: 3,
+    memberAvatars: [{ id: "usr-06", name: "Carla Souza", avatar: undefined }],
+    updatedAt: "2025-09-22T09:15:00Z",
+    isEventMember: true,
+    isUserOrganizer: false,
+    canEditEvent: false,
+    canManageMembers: false,
+    canPublish: false,
+    canManageSettings: false,
+    canModerateChat: false,
+    canExportData: false,
   },
+
+  // 3. Visitante puro, evento FECHADO (sem allowsDirectJoin nem
+  //    isOpenForRegistration) — só "Visualizar Evento" deve aparecer,
+  //    nenhuma opção de entrada.
   {
     id: "evt-003",
     name: "Congresso de Educação Digital",
     slug: "congresso-educacao-digital",
-    shortDescription: "Metodologias ativas e tecnologias educacionais",
-    description: "Discussões sobre metodologias ativas e tecnologias educacionais do futuro.",
+    status: "upcoming",
     isPublished: true,
-    status: "upcoming" as EventStatus,
-    image: null,
-    period: {
-      startDate: "2025-10-25",
-      endDate: "2025-10-27",
-      timezone: "America/Sao_Paulo",
-      slots: [
-        {
-          id: "slot-003",
-          recurrence: "daily",
-          startTime: "08:30",
-          endTime: "17:00",
-          interval: 1,
-          meta: {
-            title: "Sessões do Congresso"
-          }
-        }
-      ]
-    },
-    location: {
-      name: "Auditório Principal",
-      address: "Av. Educação, 200"
-    },
-    organizerIds: ["org-04", "org-05"],
-    memberIds: ["usr-09", "usr-10", "usr-11", "usr-12"],
-    projectIds: ["proj-06", "proj-07", "proj-08", "proj-09"],
-    disciplineIds: ["disc-04"],
-    conversationIds: ["conv-03"],
-    members: [],
-    settings: {
-      visibility: "public"
-    },
-    createdAt: "2025-03-05T14:00:00Z",
-    updatedAt: "2025-09-21T16:45:00Z"
+    imageUrl:
+      "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=860&q=80",
+    startDate: "2025-10-25",
+    endDate: "2025-10-27",
+    locationName: "Auditório Principal",
+    projectCount: 4,
+    memberCount: 4,
+    memberAvatars: [
+      { id: "usr-09", name: "Diego Alves", avatar: undefined },
+      {
+        id: "usr-10",
+        name: "Elaine Rocha",
+        avatar: "https://i.pravatar.cc/150?img=31",
+      },
+    ],
+    updatedAt: "2025-09-21T16:45:00Z",
+    isEventMember: false,
+    isUserOrganizer: false,
+    allowsDirectJoin: false,
+    isOpenForRegistration: false,
   },
+
+  // 4. Visitante, evento com JOIN DIRETO habilitado — deve aparecer
+  //    "Entrar no Evento", não "Solicitar Participação".
   {
     id: "evt-004",
     name: "Workshop de Design Thinking",
     slug: "workshop-design-thinking",
-    shortDescription: "Metodologias de Design Thinking aplicadas",
-    description: "Aprenda metodologias de Design Thinking aplicadas a projetos reais.",
+    status: "upcoming",
     isPublished: true,
-    status: "upcoming" as EventStatus,
-    image: null,
-    period: {
-      startDate: "2025-10-12",
-      timezone: "America/Sao_Paulo",
-      slots: [
-        {
-          id: "slot-004",
-          recurrence: "single",
-          date: "2025-10-12",
-          startTime: "14:00",
-          endTime: "18:00",
-          meta: {
-            title: "Workshop Intensivo"
-          }
-        }
-      ]
-    },
-    location: {
-      name: "Sala de Inovação",
-      address: "Rua Criativa, 75"
-    },
-    organizerIds: ["org-06"],
-    memberIds: ["usr-13", "usr-14"],
-    projectIds: ["proj-10"],
-    disciplineIds: ["disc-05"],
-    conversationIds: [],
-    members: [],
-    settings: {
-      visibility: "public"
-    },
-    createdAt: "2025-04-12T10:30:00Z",
-    updatedAt: "2025-09-19T11:20:00Z"
+    imageUrl: null,
+    startDate: "2025-10-12",
+    endDate: null,
+    locationName: "Sala de Inovação",
+    projectCount: 1,
+    memberCount: 2,
+    memberAvatars: [
+      {
+        id: "usr-13",
+        name: "Felipe Martins",
+        avatar: "https://i.pravatar.cc/150?img=10",
+      },
+    ],
+    updatedAt: "2025-09-19T11:20:00Z",
+    isEventMember: false,
+    isUserOrganizer: false,
+    allowsDirectJoin: true,
+    isOpenForRegistration: true,
   },
+
+  // 5. Membro com permissão GRANULAR PARCIAL: só canModerateChat true,
+  //    o resto false. Caso real de "Avaliador" com algum extra pontual
+  //    — cobre o cenário que a matriz da imagem mostra (cada papel com
+  //    um subconjunto diferente de permissões, não tudo-ou-nada).
   {
     id: "evt-005",
     name: "Feira de Ciências e Robótica",
     slug: "feira-ciencias-robotica",
-    shortDescription: "Exposição de projetos científicos",
-    description: "Exposição de projetos científicos e competição de robótica para estudantes.",
+    status: "upcoming",
     isPublished: true,
-    status: "upcoming" as EventStatus,
-    image: null,
-    period: {
-      startDate: "2025-11-20",
-      endDate: "2025-11-22",
-      timezone: "America/Sao_Paulo",
-      slots: [
-        {
-          id: "slot-005",
-          recurrence: "daily",
-          startTime: "09:00",
-          endTime: "17:00",
-          interval: 1,
-          meta: {
-            title: "Feira Diária"
-          }
-        }
-      ]
-    },
-    location: {
-      name: "Ginásio Municipal",
-      address: "Praça da Ciência, s/n"
-    },
-    organizerIds: ["org-07"],
-    memberIds: ["usr-15", "usr-16", "usr-17", "usr-18", "usr-19", "usr-20"],
-    projectIds: ["proj-11", "proj-12", "proj-13"],
-    disciplineIds: ["disc-06", "disc-07"],
-    conversationIds: ["conv-04"],
-    members: [],
-    settings: {
-      visibility: "public"
-    },
-    createdAt: "2025-05-20T09:00:00Z",
-    updatedAt: "2025-09-23T10:00:00Z"
+    imageUrl:
+      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=860&q=80",
+    startDate: "2025-11-20",
+    endDate: "2025-11-22",
+    locationName: "Ginásio Municipal",
+    projectCount: 3,
+    memberCount: 6,
+    memberAvatars: [
+      { id: "usr-15", name: "Gabriela Nunes", avatar: undefined },
+      {
+        id: "usr-16",
+        name: "Henrique Dias",
+        avatar: "https://i.pravatar.cc/150?img=12",
+      },
+    ],
+    updatedAt: "2025-09-23T10:00:00Z",
+    isEventMember: true,
+    isUserOrganizer: false,
+    canEditEvent: false,
+    canManageMembers: false,
+    canPublish: false,
+    canManageSettings: false,
+    canModerateChat: true,
+    canExportData: false,
   },
+
+  // 6. Visitante, evento com SOLICITAÇÃO ABERTA mas SEM join direto —
+  //    deve aparecer "Solicitar Participação", não "Entrar no Evento".
   {
     id: "evt-006",
     name: "Simpósio de Inteligência Artificial",
     slug: "simposio-inteligencia-artificial",
-    shortDescription: "O futuro da IA e aplicações práticas",
-    description: "Palestras e painéis sobre o futuro da IA e suas aplicações práticas.",
+    status: "upcoming",
     isPublished: true,
-    status: "upcoming" as EventStatus,
-    image: null,
-    period: {
-      startDate: "2025-12-01",
-      endDate: "2025-12-03",
-      timezone: "America/Sao_Paulo",
-      slots: [
-        {
-          id: "slot-006",
-          recurrence: "daily",
-          startTime: "08:00",
-          endTime: "19:00",
-          interval: 1,
-          meta: {
-            title: "Simpósio"
-          }
-        }
-      ]
-    },
-    location: {
-      name: "Hotel e Centro de Eventos",
-      address: "Av. Tecnológica, 3000"
-    },
-    organizerIds: ["org-08", "org-09"],
-    memberIds: ["usr-21", "usr-22", "usr-23"],
-    projectIds: ["proj-14", "proj-15", "proj-16", "proj-17"],
-    disciplineIds: ["disc-08"],
-    conversationIds: ["conv-05"],
-    members: [],
-    settings: {
-      visibility: "public"
-    },
-    createdAt: "2025-06-15T13:00:00Z",
-    updatedAt: "2025-09-24T15:30:00Z"
+    imageUrl: null,
+    startDate: "2025-12-01",
+    endDate: "2025-12-03",
+    locationName: "Hotel e Centro de Eventos",
+    projectCount: 4,
+    memberCount: 3,
+    memberAvatars: [{ id: "usr-21", name: "Igor Tavares", avatar: undefined }],
+    updatedAt: "2025-09-24T15:30:00Z",
+    isEventMember: false,
+    isUserOrganizer: false,
+    allowsDirectJoin: false,
+    isOpenForRegistration: true,
   },
+
+  // 7. Membro com permissão GRANULAR PARCIAL DIFERENTE: canEditEvent +
+  //    canManageSettings true, mas SEM canManageMembers nem
+  //    canModerateChat. Garante que "Editar Evento" e "Configurações"
+  //    aparecem isolados das outras opções de gestão.
   {
     id: "evt-007",
     name: "Meetup de Desenvolvedores",
     slug: "meetup-desenvolvedores",
-    shortDescription: "Encontro mensal de desenvolvedores",
-    description: "Encontro mensal para troca de experiências entre desenvolvedores locais.",
+    status: "upcoming",
     isPublished: true,
-    status: "upcoming" as EventStatus,
-    image: null,
-    period: {
-      startDate: "2025-10-08",
-      timezone: "America/Sao_Paulo",
-      slots: [
-        {
-          id: "slot-007",
-          recurrence: "single",
-          date: "2025-10-08",
-          startTime: "19:00",
-          endTime: "22:00",
-          meta: {
-            title: "Meetup Noturno"
-          }
-        }
-      ]
-    },
-    location: {
-      name: "Coworking Tech Hub",
-      address: "Rua dos Devs, 123"
-    },
-    organizerIds: ["org-10"],
-    memberIds: ["usr-24", "usr-25", "usr-26", "usr-27"],
-    projectIds: ["proj-18"],
-    disciplineIds: ["disc-09"],
-    conversationIds: [],
-    members: [],
-    settings: {
-      visibility: "public",
-    },
-    createdAt: "2025-07-10T16:00:00Z",
-    updatedAt: "2025-09-18T12:00:00Z"
+    imageUrl:
+      "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=860&q=80",
+    startDate: "2025-10-08",
+    endDate: null,
+    locationName: "Coworking Tech Hub",
+    projectCount: 1,
+    memberCount: 4,
+    memberAvatars: [
+      { id: "usr-24", name: "Júlia Pires", avatar: undefined },
+      { id: "usr-25", name: "Kleber Souza", avatar: undefined },
+    ],
+    updatedAt: "2025-09-18T12:00:00Z",
+    isEventMember: true,
+    isUserOrganizer: false,
+    canEditEvent: true,
+    canManageMembers: false,
+    canPublish: false,
+    canManageSettings: true,
+    canModerateChat: false,
+    canExportData: false,
   },
+
+  // 8. Visitante, evento com AMBAS as flags true (allowsDirectJoin E
+  //    isOpenForRegistration) — testa que join direto tem prioridade
+  //    sobre solicitação quando os dois estão habilitados ao mesmo tempo.
   {
     id: "evt-008",
     name: "Conferência de Sustentabilidade",
     slug: "conferencia-sustentabilidade",
-    shortDescription: "Práticas sustentáveis e tecnologias verdes",
-    description: "Discussões sobre práticas sustentáveis e tecnologias verdes.",
+    status: "upcoming",
     isPublished: true,
-    status: "upcoming" as EventStatus,
-    image: null,
-    period: {
-      startDate: "2025-11-10",
-      endDate: "2025-11-11",
-      timezone: "America/Sao_Paulo",
-      slots: [
-        {
-          id: "slot-008",
-          recurrence: "daily",
-          startTime: "09:00",
-          endTime: "18:00",
-          interval: 1,
-          meta: {
-            title: "Conferência"
-          }
-        }
-      ]
-    },
-    location: {
-      name: "Parque Ecológico",
-      address: "Estrada Verde, Km 5"
-    },
-    organizerIds: ["org-11"],
-    memberIds: ["usr-28", "usr-29", "usr-30"],
-    projectIds: ["proj-19", "proj-20"],
-    disciplineIds: ["disc-10"],
-    conversationIds: ["conv-06"],
-    members: [],
-    settings: {
-      visibility: "public",
-    },
-    createdAt: "2025-08-05T10:00:00Z",
-    updatedAt: "2025-09-25T14:15:00Z"
+    imageUrl: null,
+    startDate: "2025-11-10",
+    endDate: "2025-11-11",
+    locationName: "Parque Ecológico",
+    projectCount: 2,
+    memberCount: 3,
+    memberAvatars: [
+      { id: "usr-28", name: "Larissa Mendes", avatar: undefined },
+    ],
+    updatedAt: "2025-09-25T14:15:00Z",
+    isEventMember: false,
+    isUserOrganizer: false,
+    allowsDirectJoin: true,
+    isOpenForRegistration: true,
   },
+
+  // 9. Organizador de evento em DRAFT (não publicado) — garante que a
+  //    visibilidade das opções de gestão independe de isPublished/status.
   {
     id: "evt-009",
     name: "Maratona de Empreendedorismo",
     slug: "maratona-empreendedorismo",
-    shortDescription: "Desenvolvimento de planos de negócio",
-    description: "Evento intensivo para desenvolvimento de planos de negócio e pitches.",
+    status: "draft",
     isPublished: false,
-    status: "draft" as EventStatus,
-    image: null,
-    period: {
-      startDate: "2025-12-15",
-      endDate: "2025-12-16",
-      timezone: "America/Sao_Paulo",
-      slots: [
-        {
-          id: "slot-009",
-          recurrence: "daily",
-          startTime: "08:00",
-          endTime: "20:00",
-          interval: 1,
-          meta: {
-            title: "Maratona"
-          }
-        }
-      ]
-    },
-    location: {
-      name: "Incubadora de Startups",
-      address: "Av. Empreendedor, 888"
-    },
-    organizerIds: ["org-12"],
-    memberIds: ["usr-31", "usr-32"],
-    projectIds: ["proj-21", "proj-22", "proj-23"],
-    disciplineIds: ["disc-11"],
-    conversationIds: [],
-    members: [],
-    settings: {
-      visibility: "private"
-    },
-    createdAt: "2025-09-01T11:00:00Z",
-    updatedAt: "2025-09-26T16:00:00Z"
+    imageUrl: null,
+    startDate: "2025-12-15",
+    endDate: "2025-12-16",
+    locationName: "Incubadora de Startups",
+    projectCount: 3,
+    memberCount: 2,
+    memberAvatars: [
+      { id: "usr-31", name: "Marcelo Ferreira", avatar: undefined },
+    ],
+    updatedAt: "2025-09-26T16:00:00Z",
+    isEventMember: true,
+    isUserOrganizer: true,
+    canEditEvent: true,
+    canManageMembers: true,
+    canPublish: true,
+    canManageSettings: true,
+    canModerateChat: true,
+    canExportData: true,
   },
+
+  // 10. Membro SEM nenhuma flag granular definida (undefined, não false)
+  //     — garante que ausência de campo se comporta como "sem permissão",
+  //     não como erro/undefined vazando pra UI.
   {
     id: "evt-010",
     name: "Festival de Games e E-sports",
     slug: "festival-games-esports",
-    shortDescription: "Competições e exposição de games",
-    description: "Competições de jogos eletrônicos e exposição da indústria de games.",
+    status: "upcoming",
     isPublished: true,
-    status: "upcoming" as EventStatus,
-    image: null,
-    period: {
-      startDate: "2025-11-28",
-      endDate: "2025-11-30",
-      timezone: "America/Sao_Paulo",
-      slots: [
-        {
-          id: "slot-010",
-          recurrence: "daily",
-          startTime: "10:00",
-          endTime: "22:00",
-          interval: 1,
-          meta: {
-            title: "Festival Diário"
-          }
-        }
-      ]
-    },
-    location: {
-      name: "Arena Digital",
-      address: "Complexo Esportivo, Portão 3"
-    },
-    organizerIds: ["org-13", "org-14"],
-    memberIds: ["usr-33", "usr-34", "usr-35", "usr-36", "usr-37", "usr-38", "usr-39"],
-    projectIds: ["proj-24", "proj-25", "proj-26", "proj-27", "proj-28"],
-    disciplineIds: ["disc-12"],
-    conversationIds: ["conv-07"],
-    members: [],
-    settings: {
-      visibility: "public"
-    },
-    createdAt: "2025-09-10T15:00:00Z",
-    updatedAt: "2025-09-27T13:45:00Z"
-  }
+    imageUrl:
+      "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=860&q=80",
+    startDate: "2025-11-28",
+    endDate: "2025-11-30",
+    locationName: "Arena Digital",
+    projectCount: 5,
+    memberCount: 7,
+    memberAvatars: [
+      { id: "usr-33", name: "Natália Borges", avatar: undefined },
+      { id: "usr-34", name: "Otávio Reis", avatar: undefined },
+    ],
+    updatedAt: "2025-09-27T13:45:00Z",
+    isEventMember: true,
+    isUserOrganizer: false,
+  },
+
+  // 11. Visitante de evento CANCELADO, sem inscrição aberta — caso de
+  //     borda comum em produção: card aparece na listagem mas a ação
+  //     de entrar não deveria existir mesmo que as flags estivessem true.
+  {
+    id: "evt-011",
+    name: "Encontro de Robótica Educacional",
+    slug: "encontro-robotica-educacional",
+    status: "cancelled",
+    isPublished: true,
+    imageUrl: null,
+    startDate: "2025-08-10",
+    endDate: "2025-08-11",
+    locationName: "Centro Cultural",
+    projectCount: 0,
+    memberCount: 2,
+    memberAvatars: [],
+    updatedAt: "2025-08-01T09:00:00Z",
+    isEventMember: false,
+    isUserOrganizer: false,
+    allowsDirectJoin: false,
+    isOpenForRegistration: false,
+  },
+
+  // 12. Organizador com TODAS as flags granulares ausentes (apenas
+  //     isUserOrganizer: true) — cobre o caso real onde o backend confia
+  //     só no papel "organizador" e não duplica cada flag individual.
+  {
+    id: "evt-012",
+    name: "Olimpíada de Matemática Aplicada",
+    slug: "olimpiada-matematica-aplicada",
+    status: "in_progress",
+    isPublished: true,
+    imageUrl:
+      "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=860&q=80",
+    startDate: "2025-09-01",
+    endDate: "2025-09-05",
+    locationName: "Instituto de Ciências Exatas",
+    projectCount: 6,
+    memberCount: 9,
+    memberAvatars: [
+      { id: "usr-40", name: "Patrícia Gomes", avatar: undefined },
+    ],
+    updatedAt: "2025-09-28T08:30:00Z",
+    isEventMember: true,
+    isUserOrganizer: true,
+  },
 ];

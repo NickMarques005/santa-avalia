@@ -6,8 +6,8 @@ import { SelectDropdownProps } from "./types";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSelectDropdown } from "./hooks/useSelectDropdown";
 import { useClickOutsideComponent } from "@/shared/hooks/ui/useClickOutsideComponent";
-import { Z_INDEX } from "@/shared/styles/utils/z-index";
 import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
+import { useDropdownLayer } from "@/app/contexts/local/ui/DropdownLayerContext";
 import BaseDivider from "../../../primitives/divider/BaseDivider";
 import { LuChevronDown } from "react-icons/lu";
 
@@ -25,7 +25,6 @@ const SelectDropdown = <T extends string = string>({
   title,
   titleIcon,
   labelText,
-  context = "default",
   variant = "red",
   radius = "pill",
   size = "md",
@@ -34,8 +33,11 @@ const SelectDropdown = <T extends string = string>({
   dropdownOptionClassName,
   dropdownOptionActiveClassName,
   containerClassName,
+  showClearOption = false,
+  clearOptionLabel = "Limpar seleção",
 }: SelectDropdownProps<T>) => {
   const { open, toggleOpen, close, containerRef } = useSelectDropdown();
+  const { zIndex: dropdownZIndex } = useDropdownLayer();
 
   const refTriggerCallback = useCallback(
     (node: HTMLButtonElement | HTMLDivElement | null) => {
@@ -69,20 +71,21 @@ const SelectDropdown = <T extends string = string>({
   const TriggerIcon = selectedOption?.icon || selectedIcon || icon;
   const TitleIcon = titleIcon;
 
-  const handleDropdownZIndex = () => {
-    switch (context) {
-      case "modal":
-        return Z_INDEX.modal + 10;
-      case "floating-panel":
-        return Z_INDEX.floating_panel + 10;
-      default:
-        return Z_INDEX.dropdown;
-    }
-  };
+  const isCleared = selected === undefined || selected === null;
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!disabled) toggleOpen();
+  };
+
+  const handleClear = () => {
+    onChange?.(undefined);
+    close();
+  };
+
+  const handleSelect = (value: T) => {
+    onChange?.(value);
+    close();
   };
 
   return (
@@ -147,7 +150,7 @@ const SelectDropdown = <T extends string = string>({
                   maxWidth: dropdownMaxWidth,
                   maxHeight: maxHeight ?? undefined,
                   position: "fixed",
-                  zIndex: handleDropdownZIndex(),
+                  zIndex: dropdownZIndex,
                   overflow: maxHeight ? "auto" : undefined,
                 }}
                 initial={{ opacity: 0, y: -8 }}
@@ -163,6 +166,29 @@ const SelectDropdown = <T extends string = string>({
                   </div>
                 )}
 
+                {/* Opção de limpar — sempre no topo quando habilitada */}
+                {showClearOption && (
+                  <React.Fragment>
+                    <div
+                      className={clsx(
+                        styles.option,
+                        styles.clearOption,
+                        isCleared && styles.clearOptionActive,
+                      )}
+                      onClick={handleClear}
+                      role="option"
+                      aria-selected={isCleared}
+                    >
+                      {clearOptionLabel}
+                    </div>
+                    <BaseDivider
+                      margin="0.25rem 0"
+                      color="#e5e5e5"
+                      thickness="1px"
+                    />
+                  </React.Fragment>
+                )}
+
                 {options.map((option, index) => (
                   <React.Fragment key={String(option.value)}>
                     <div
@@ -173,10 +199,7 @@ const SelectDropdown = <T extends string = string>({
                         selected === option.value &&
                           dropdownOptionActiveClassName,
                       )}
-                      onClick={() => {
-                        onChange?.(option.value);
-                        close();
-                      }}
+                      onClick={() => handleSelect(option.value)}
                       role="option"
                       aria-selected={selected === option.value}
                     >

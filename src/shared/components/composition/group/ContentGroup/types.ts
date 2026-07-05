@@ -1,13 +1,14 @@
 import { ReactNode } from "react";
+import { IconType } from "react-icons";
 
 export interface ContentGroupProps {
   label?: string;
   htmlFor?: string;
   title?: string;
   description?: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
   className?: string;
-  groupIcon?: React.ReactNode | string;
+  groupIcon?: ReactNode | IconType;
   groupIconSize?: number;
   hasDivider?: boolean;
   smallContent?: ReactNode;

@@ -1,5 +1,5 @@
-import { AcademicEventStructure } from "@/types/features/event/event";
+import { AppEventItem } from "@/shared/types/features/event/event.item.types";
 
 export interface CalendarEventCardProps {
-  event: AcademicEventStructure;
+  event: AppEventItem;
 }

@@ -1,14 +1,157 @@
+// Animações por estado
+@keyframes rock {
+
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes spin-pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes live-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6);
+  }
+
+  70% {
+    box-shadow: 0 0 0 6px rgba(22, 163, 74, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+  }
+}
+
+@keyframes check-pop {
+
+  0%,
+  85%,
+  100% {
+    transform: scale(1);
+  }
+
+  90% {
+    transform: scale(1.1) rotate(-3deg);
+  }
+
+  95% {
+    transform: scale(0.97) rotate(2deg);
+  }
+}
+
+@keyframes shake {
+
+  0%,
+  90%,
+  100% {
+    transform: translateX(0);
+  }
+
+  92% {
+    transform: translateX(-3px);
+  }
+
+  94% {
+    transform: translateX(3px);
+  }
+
+  96% {
+    transform: translateX(-2px);
+  }
+
+  98% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes write {
+
+  0%,
+  100% {
+    transform: rotate(-2deg) translateX(0);
+  }
+
+  25% {
+    transform: rotate(1deg) translateX(1px);
+  }
+
+  50% {
+    transform: rotate(-1deg) translateX(-1px);
+  }
+
+  75% {
+    transform: rotate(2deg) translateX(1px);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    left: -100%;
+  }
+
+  40%,
+  100% {
+    left: 160%;
+  }
+}
+
+// Base do badge
 .badge {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-  padding: 1.05rem 1.25rem;
+  gap: 14px;
+  padding: 14px 16px 14px 0;
   border-radius: 14px;
-  background: linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(90deg, #e6e7e9, #dcdde0) border-box;
-  border: 2px solid transparent;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  border: 1px solid transparent;
+  border-left: 4px solid transparent;
+  position: relative;
+  overflow: hidden;
   min-width: 220px;
+
+  // Tint de fundo via pseudo
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+
+  // Shimmer sweep — ativado pela classe .shimmer
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(105deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.36) 50%,
+        transparent 80%);
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  &.shimmer::after {
+    animation: shimmer-sweep 3.2s ease-in-out infinite;
+  }
 }
 
 .fullWidth {
@@ -16,119 +159,226 @@
   min-width: 0;
 }
 
-.iconContainer {
+// Ícone base
+.iconWrap {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  border-radius: 10px;
-  background: linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(135deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.02)) border-box;
-  border: 1px solid transparent;
+  margin-left: 16px;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(7, 12, 18, 0.04), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
-  color: #111827;
-  -webkit-font-smoothing: antialiased;
-  contain: layout paint;
+  position: relative;
+  isolation: isolate;
+
+  // Brilho interno
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.26) 0%, transparent 55%);
+    pointer-events: none;
+  }
+}
+
+// Live dot — in_progress
+.liveDot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #16a34a;
+  border: 2px solid #fffbf0;
+  animation: live-dot 1.4s ease-in-out infinite;
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: 0.06rem;
+  gap: 4px;
   min-width: 0;
+  flex: 1;
   overflow: hidden;
 }
 
 .statusLabel {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: #111827;
+  line-height: 1.2;
 }
 
 .statusPhrase {
-  font-size: 0.8rem;
-  font-weight: 400;
-  color: #475569;
-  opacity: 0.95;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  opacity: 0.82;
 }
 
-.publishState {
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: #6b7280;
-  text-transform: lowercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-top: 4px;
-}
+// ── Variantes do badge (borda + fundo + tint) ──
 
 .upcoming {
-  background: linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(135deg, #f87171 0%, #c31432 100%) border-box;
-  border: 2px solid transparent;
-  box-shadow: 0 8px 22px rgba(195, 20, 50, 0.12);
-  color: #c31432;
-}
+  background: #fff5f6;
+  border-color: #fcd4d9;
+  border-left-color: #c31432;
 
-.inProgress {
-  background: linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(135deg, #fbbf24 0%, #d97706 100%) border-box;
-  border: 2px solid transparent;
-  box-shadow: 0 8px 22px rgba(217, 119, 6, 0.12);
-  color: #d97706;
-}
-
-.completed {
-  background: linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(135deg, #34d399 0%, #16a34a 100%) border-box;
-  border: 2px solid transparent;
-  box-shadow: 0 8px 22px rgba(16, 163, 74, 0.12);
-  color: #16a34a;
-}
-
-.cancelled {
-  background: linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(135deg, #fca5a5 0%, #7f1d1d 100%) border-box;
-  border: 2px solid transparent;
-  box-shadow: 0 8px 22px rgba(127, 29, 29, 0.12);
-  color: #7f1d1d;
-}
-
-.draft {
-  background: linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(135deg, #94a3b8 0%, #475569 100%) border-box;
-  border: 2px solid transparent;
-  box-shadow: 0 8px 22px rgba(57, 72, 82, 0.1);
-  color: #64748b;
-}
-
-@include is-tablet-small-down {
-  .badge {
-    min-width: 0;
-    padding: 0.82rem 1rem;
-    gap: 0.6rem;
-  }
-
-  .iconContainer {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
+  &::before {
+    background: #c31432;
   }
 
   .statusLabel {
-    font-size: 0.98rem;
+    color: #9b0f26;
   }
 
   .statusPhrase {
-    font-size: 0.85rem;
+    color: #7f1d1d;
+  }
+}
+
+.inProgress {
+  background: #fffbf0;
+  border-color: #fde68a;
+  border-left-color: #d97706;
+
+  &::before {
+    background: #d97706;
   }
 
-  .publishState {
-    font-size: 0.7rem;
+  // live dot precisa da cor de borda do badge pai como border
+  .liveDot {
+    border-color: #fffbf0;
+  }
+
+  .statusLabel {
+    color: #92400e;
+  }
+
+  .statusPhrase {
+    color: #78350f;
+  }
+}
+
+.completed {
+  background: #f0faf4;
+  border-color: #bbf7d0;
+  border-left-color: #16a34a;
+
+  &::before {
+    background: #16a34a;
+  }
+
+  .statusLabel {
+    color: #14532d;
+  }
+
+  .statusPhrase {
+    color: #166534;
+  }
+}
+
+.cancelled {
+  background: #fdf4f4;
+  border-color: #fecaca;
+  border-left-color: #7f1d1d;
+
+  &::before {
+    background: #7f1d1d;
+  }
+
+  .statusLabel {
+    color: #7f1d1d;
+  }
+
+  .statusPhrase {
+    color: #991b1b;
+  }
+}
+
+.draft {
+  background: #f8f9fb;
+  border-color: #e2e8f0;
+  border-left-color: #64748b;
+
+  &::before {
+    background: #64748b;
+  }
+
+  .statusLabel {
+    color: #334155;
+  }
+
+  .statusPhrase {
+    color: #475569;
+  }
+}
+
+// ── Ícones com gradiente + sombra + animação por variante ──
+
+.icon-upcoming {
+  background: linear-gradient(135deg, #f43f5e 0%, #9b0f26 100%);
+  box-shadow:
+    0 6px 18px rgba(195, 20, 50, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  animation: rock 4s ease-in-out infinite;
+}
+
+.icon-inProgress {
+  background: linear-gradient(135deg, #fbbf24 0%, #b45309 100%);
+  box-shadow:
+    0 6px 18px rgba(217, 119, 6, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  animation: spin-pulse 2s ease-in-out infinite;
+}
+
+.icon-completed {
+  background: linear-gradient(135deg, #34d399 0%, #15803d 100%);
+  box-shadow:
+    0 6px 18px rgba(22, 163, 74, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  animation: check-pop 3s ease-in-out infinite;
+}
+
+.icon-cancelled {
+  background: linear-gradient(135deg, #f87171 0%, #7f1d1d 100%);
+  box-shadow:
+    0 6px 18px rgba(127, 29, 29, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  animation: shake 5s ease-in-out infinite;
+}
+
+.icon-draft {
+  background: linear-gradient(135deg, #94a3b8 0%, #334155 100%);
+  box-shadow:
+    0 6px 16px rgba(71, 85, 105, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  animation: write 2.5s ease-in-out infinite;
+}
+
+// Responsive
+@include is-tablet-small-down {
+  .badge {
+    min-width: 0;
+    padding: 0.82rem 1rem 0.82rem 0;
+    gap: 0.6rem;
+  }
+
+  .iconWrap {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    margin-left: 12px;
+  }
+
+  .statusLabel {
+    font-size: 0.875rem;
+  }
+
+  .statusPhrase {
+    font-size: 0.75rem;
   }
 }
 
@@ -136,10 +386,5 @@
   .badge {
     width: 100%;
     min-width: 0;
-    justify-content: flex-start;
-  }
-
-  .content {
-    gap: 0.06rem;
   }
 }

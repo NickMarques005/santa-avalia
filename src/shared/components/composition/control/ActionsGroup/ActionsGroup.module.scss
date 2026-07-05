@@ -1,0 +1,30 @@
+.actionsGroup {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.pushRight {
+    margin-left: auto;
+}
+
+.stretch {
+    align-self: stretch;
+}
+
+@include is-tablet-down {
+    .pushRight {
+        margin-left: 0;
+    }
+}
+
+@include is-mobile-large-down {
+    .actionsGroup {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .pushRight {
+        margin-left: 0;
+    }
+}

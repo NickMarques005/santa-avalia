@@ -1,25 +1,49 @@
 import React from "react";
 import ContentGroup from "@/shared/components/composition/group/ContentGroup";
+import CustomMapPreview from "@/shared/components/media/map/CustomMapPreview";
+import { LuMapPin, LuExternalLink } from "react-icons/lu";
 import styles from "./LocationSection.module.scss";
 import type { LocationSectionProps } from "./types";
-import CustomMapPreview from "@/shared/components/media/map/CustomMapPreview";
-import {
-  MdLocationOn,
-  MdMeetingRoom,
-  MdOutlineLocationOn,
-} from "react-icons/md";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
+import { FaMapMarkedAlt } from "react-icons/fa";
+import { GrMap } from "react-icons/gr";
+
+// Gera o link de busca do Google Maps a partir de coordenadas ou, na falta delas, do endereço em texto
+const buildMapsHref = (
+  location: LocationSectionProps["location"],
+): string | null => {
+  if (
+    typeof location.latitude === "number" &&
+    typeof location.longitude === "number"
+  ) {
+    return `https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}`;
+  }
+  if (location.address) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.address)}`;
+  }
+  return null;
+};
 
 const LocationSection: React.FC<LocationSectionProps> = ({ location }) => {
   if (!location) return null;
+
   const hasCoords =
     typeof location.latitude === "number" &&
     typeof location.longitude === "number";
+  const hasInfo = !!(location.name || location.address);
+  const mapsHref = buildMapsHref(location);
+  const primaryLabel = location.name
+    ? "Local"
+    : location.address
+      ? "Endereço"
+      : "Local";
+
   return (
     <ContentGroup
       title="Localização"
-      groupIcon={<MdOutlineLocationOn color="currentColor" />}
+      groupIcon={LuMapPin}
       groupIconSize={20}
-      hasDivider={true}
+      hasDivider
       className={styles.groupWrapper}
     >
       <div
@@ -27,71 +51,59 @@ const LocationSection: React.FC<LocationSectionProps> = ({ location }) => {
         role="group"
         aria-label="Informações de localização"
       >
-        <div className={styles.locationGrid}>
-          {location.name && (
-            <div className={styles.locationCard}>
-              <div className={styles.cardIcon}>
-                <MdMeetingRoom size={18} color="white" />
-              </div>
-
-              <div className={styles.cardContent}>
-                <label className={styles.cardLabel}>Local</label>
-                <div className={styles.cardValue}>{location.name}</div>
-              </div>
+        <div className={styles.infoPanel}>
+          <div
+            className={`${styles.locationCard} ${!hasInfo ? styles["locationCard--empty"] : ""}`}
+          >
+            <div className={styles.cardIcon}>
+              <FaMapMarkedAlt size={20} />
             </div>
-          )}
-
-          {location.address && (
-            <div className={styles.locationCard}>
-              <div className={styles.cardIcon}>
-                <MdLocationOn size={18} color="white" />
+            <div className={styles.cardContent}>
+              <span className={styles.cardLabel}>{primaryLabel}</span>
+              <div className={styles.cardValue}>
+                {location.name || location.address || "Não informado"}
               </div>
-
-              <div className={styles.cardContent}>
-                <label className={styles.cardLabel}>Endereço</label>
-                <div className={styles.cardValue}>{location.address}</div>
-              </div>
+              {location.name && location.address && (
+                <div className={styles.cardSubvalue}>{location.address}</div>
+              )}
             </div>
-          )}
+          </div>
 
-          {!location.name && !location.address && (
-            <div className={styles.locationCard}>
-              <div className={styles.cardIcon}>
-                <MdLocationOn size={18} color="white" />
-              </div>
-              <div className={styles.cardContent}>
-                <label className={styles.cardLabel}>Local</label>
-                <div className={styles.cardValue}>Não informado</div>
-              </div>
-            </div>
+          {mapsHref && (
+            <a
+              href={mapsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.mapsLink}
+            >
+              Abrir no Google Maps
+              <LuExternalLink size={14} />
+            </a>
           )}
         </div>
 
-        <div className={styles.mapPreviewWrapper} aria-hidden={false}>
+        <div className={styles.mapPreviewWrapper}>
           {hasCoords ? (
             <CustomMapPreview
               lat={location.latitude!}
               lng={location.longitude!}
               zoom={13}
-              height="100%"
+              height="300px"
               className={styles.customMapPreview}
-              disableInteraction={true}
+              disableInteraction
             />
           ) : (
             <div className={styles.mapFallback}>
-              <div className={styles.fallbackInner}>
-                <div className={styles.fallbackIcon}>
-                  <MdOutlineLocationOn size={32} color="#c31432" />
-                </div>
-                <div className={styles.fallbackTitle}>
-                  Coordenadas não configuradas
-                </div>
-                <div className={styles.fallbackText}>
-                  Não há latitude/longitude definidas para este evento. Você
-                  pode inserir as coordenadas manualmente no editor do evento
-                  para habilitar o mapa de preview.
-                </div>
-              </div>
+              <EmptyStateFallback
+                icon={<GrMap size={24} />}
+                title="Mapa indisponível"
+                description={
+                  location.address
+                    ? "A localização exata ainda não foi configurada. Use o endereço informado para chegar ao local."
+                    : "Os organizadores ainda não configuraram a localização deste evento."
+                }
+                className={styles.mapEmptyState}
+              />
             </div>
           )}
         </div>

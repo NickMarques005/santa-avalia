@@ -92,6 +92,10 @@ export const eventSecuritySettingsSchema = z.object({
   dataExportEnabled: z.boolean().optional(),
 });
 
+export const eventAdvancedSettingsSchema = z.object({
+  frozen: z.boolean().optional(),
+});
+
 // Full settings schema
 export const fullEventSettingsSchema = z.object({
   visibility: eventVisibilityEnum.optional(),
@@ -106,6 +110,7 @@ export const fullEventSettingsSchema = z.object({
   feedback: eventFeedbackSettingsSchema.optional(),
   collaboration: eventCollaborationSettingsSchema.optional(),
   security: eventSecuritySettingsSchema.optional(),
+  advanced: eventAdvancedSettingsSchema.optional(),
 });
 
 export type FullEventSettingsSchemaType = z.infer<typeof fullEventSettingsSchema>;

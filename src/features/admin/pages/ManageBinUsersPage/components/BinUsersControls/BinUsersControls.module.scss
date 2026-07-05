@@ -10,7 +10,10 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  flex-shrink: 0;
+}
+
+.rightSection {
+  flex-wrap: wrap;
 }
 
 .toggleSection {
@@ -22,6 +25,23 @@
 
 .toggleActive {
   opacity: 0.8;
+}
+
+.generalActions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.bulkActions {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+}
+
+@include is-tablet-large-down {
+  .rightSection {
+    flex-direction: column;
+  }
 }
 
 @include is-mobile-large-down {

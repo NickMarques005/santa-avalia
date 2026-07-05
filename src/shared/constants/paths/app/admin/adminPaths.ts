@@ -15,8 +15,8 @@ export const AdminPaths = {
 export const AdminManageUserPaths = {
   ROOT: AdminPaths.MANAGE_USERS,
   BIN: "lixeira",
-  INVITATIONS: "solicitacoes",
-  INVITATION_DETAILS: "solicitacoes/:invitationId",
+  REQUESTS: "solicitacoes",
+  REQUEST_DETAILS: "solicitacoes/:requestId",
 } as const;
 
 export const AdminManageEventPaths = {
@@ -40,8 +40,8 @@ export const CompleteAdminManageUserPaths: Record<ManageUserSubKey, string> = Ob
   })
 ) as Record<ManageUserSubKey, string>;
 
-export const buildInvitationDetailPath = (invitationId: string): string =>
-  `${baseManageUsers}/${AdminManageUserPaths.INVITATIONS}/${invitationId}`;
+export const buildRequestDetailPath = (requestId: string): string =>
+  `${baseManageUsers}/${AdminManageUserPaths.REQUESTS}/${requestId}`;
 
 type ManageEventSubKey = keyof typeof AdminManageEventPaths;
 const baseManageEvents = `${BASE_APP_PATH}/${ROOT}/${AdminPaths.MANAGE_EVENTS}`;

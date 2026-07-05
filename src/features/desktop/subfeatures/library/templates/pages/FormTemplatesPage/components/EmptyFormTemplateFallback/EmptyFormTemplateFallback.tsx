@@ -1,12 +1,14 @@
 import React from "react";
-import EmptyListFallback from "@/shared/components/feedback/empty-state/EmptyListFallback";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { LuClipboardList } from "react-icons/lu";
 
 const EmptyFormTemplateFallback: React.FC = () => {
   return (
-    <EmptyListFallback
-      icon={LuClipboardList}
-      message="Nenhum template de formulário encontrado."
+    <EmptyStateFallback
+      icon={<LuClipboardList />}
+      title="Nenhum template de formulário encontrado."
+      size="small"
+      variant="minimal"
     />
   );
 };

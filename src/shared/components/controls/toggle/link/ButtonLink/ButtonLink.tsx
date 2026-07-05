@@ -25,6 +25,7 @@ const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
     ref,
   ) => {
     const isIconOnly = iconOnly && (LeftIcon || RightIcon);
+    const isBlock = variant === "block";
 
     const cssVars = {
       ...(width && { width: typeof width === "number" ? `${width}px` : width }),
@@ -34,9 +35,9 @@ const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
     const linkClass = clsx(
       styles.button,
       styles[`scheme-${scheme}`],
-      styles[`variant-${variant}`],
-      styles[`size-${size}`],
-      styles[`radius-${radius}`],
+      isBlock ? styles["variant-block"] : styles[`variant-${variant}`],
+      !isBlock && styles[`size-${size}`],
+      !isBlock && styles[`radius-${radius}`],
       isIconOnly && styles.iconOnly,
       className,
     );
@@ -46,7 +47,7 @@ const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
         {LeftIcon && (
           <span className={styles.iconLeft} aria-hidden="true">
             <LeftIcon
-              size={size === "sm" ? 16 : size === "md" ? 20 : 24}
+              size={size === "sm" ? 18 : size === "md" ? 20 : 24}
               color={"currentColor"}
             />
           </span>
@@ -57,7 +58,7 @@ const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
         {RightIcon && (
           <span className={styles.iconRight} aria-hidden="true">
             <RightIcon
-              size={size === "sm" ? 16 : size === "md" ? 20 : 24}
+              size={size === "sm" ? 18 : size === "md" ? 20 : 24}
               color={"currentColor"}
             />
           </span>

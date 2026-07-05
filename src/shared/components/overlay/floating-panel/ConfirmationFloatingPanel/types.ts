@@ -1,3 +1,4 @@
+import { ButtonScheme } from "@/shared/types/components/toggle.types";
 import { IconType } from "react-icons";
 
 export interface ConfirmationFloatingPanelProps {
@@ -13,4 +14,5 @@ export interface ConfirmationFloatingPanelProps {
   icon?: IconType;
   iconSize?: number;
   className?: string;
+  scheme?: ButtonScheme;
 }

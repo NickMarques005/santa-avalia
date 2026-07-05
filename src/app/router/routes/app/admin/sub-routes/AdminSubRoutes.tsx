@@ -5,7 +5,7 @@ import {
   AdminManageUserPaths,
   CompleteAdminPaths,
 } from "@/shared/constants/paths/app/admin/adminPaths";
-import UserInvitationDetailsPage from "@/features/admin/pages/UserInvitationDetailsPage";
+import UserInvitationDetailsPage from "@/features/admin/pages/RequestDetailsPage";
 
 const AdminDashboardPage = lazy(
   () => import("@/features/admin/pages/AdminDashboardPage"),
@@ -16,8 +16,8 @@ const ManageUsersPage = lazy(
 const ManageBinUsersPage = lazy(
   () => import("@/features/admin/pages/ManageBinUsersPage/ManageBinUsersPage"),
 );
-const ManageUserInvitationsPage = lazy(
-  () => import("@/features/admin/pages/ManageUserInvitationsPage"),
+const ManageRequestsPage = lazy(
+  () => import("@/features/admin/pages/ManageRequestsPage"),
 );
 const ManageEventsPage = lazy(
   () => import("@/features/admin/pages/ManageEventsPage"),
@@ -45,11 +45,11 @@ export const AdminSubRoutes: RouteObject[] = [
     element: <ManageBinUsersPage />,
   },
   {
-    path: `${AdminPaths.MANAGE_USERS}/${AdminManageUserPaths.INVITATIONS}`,
-    element: <ManageUserInvitationsPage />,
+    path: `${AdminPaths.MANAGE_USERS}/${AdminManageUserPaths.REQUESTS}`,
+    element: <ManageRequestsPage />,
   },
   {
-    path: `${AdminPaths.MANAGE_USERS}/${AdminManageUserPaths.INVITATION_DETAILS}`,
+    path: `${AdminPaths.MANAGE_USERS}/${AdminManageUserPaths.REQUEST_DETAILS}`,
     element: <UserInvitationDetailsPage />,
   },
   {

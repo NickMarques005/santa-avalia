@@ -4,7 +4,8 @@ import { useHoverProgress } from "./useHoverProgress";
 import type { MotionValue } from "framer-motion";
 
 export const DEFAULT_DESKTOP_HEADER_COLLAPSED_HEIGHT = 100;
-export const DEFAULT_DESKTOP_HEADER_EXPANDED_HEIGHT = 340;
+export const DEFAULT_DESKTOP_HEADER_EXPANDED_HEIGHT = 360;
+export const DEFAULT_LAPTOP_HEADER_EXPANDED_HEIGHT = 460;
 
 interface UseCurrentEventHeaderAnimationArgs {
   progressMotion: MotionValue<number>;

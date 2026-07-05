@@ -1,18 +1,17 @@
-
-.taskSeeMore {
+.seeAllButton {
   @include button-reset;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  border-radius: 10px;
   color: #ce2b5c;
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: opacity 0.15s ease;
 
   &:hover {
     text-decoration: underline;
+    opacity: 0.85;
   }
 
   &:active {
@@ -20,119 +19,219 @@
   }
 }
 
-.taskSeeMoreCount {
+.seeAllBadge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 24px;
-  height: 24px;
-  padding: 0 7px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
   border-radius: 50%;
   background: #ce2b5c;
   font-weight: 600;
-  font-size: 0.85rem;
-  color: #ffffff;
+  font-size: 0.8rem;
+  color: #fff;
 }
 
-.tasksContent {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  height: 100%;
-}
-
-.tasksList {
-  flex: 1;
-  overflow-y: auto;
-  max-height: 480px;
-  padding-right: 0.5rem;
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
 
   &::-webkit-scrollbar {
-    width: 8px;
+    height: 4px;
   }
 
   &::-webkit-scrollbar-track {
-    background: #f9fafb;
-    border-radius: 10px;
+    background: transparent;
   }
 
   &::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #d1d5db, #9ca3af);
-    border-radius: 10px;
-    border: 2px solid #f9fafb;
-
-    &:hover {
-      background: linear-gradient(180deg, #9ca3af, #6b7280);
-    }
+    background: #e5e7eb;
+    border-radius: 4px;
   }
 }
 
-.listContainer {
-  padding: 0;
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
 }
 
-.listWrapper {
+.table th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #9ca3af;
+  text-align: left;
+  padding: 0 0.75rem 0.625rem 0;
+  border-bottom: 1px solid #f3f4f6;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.thTask {
+  width: 100%;
+}
+
+.thPriority {
+  text-align: center;
+}
+
+.row {
+  border-bottom: 1px solid #f9fafb;
+  transition: background 0.1s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: #fafafa;
+  }
+}
+
+.table td {
+  padding: 0.625rem 0.75rem 0.625rem 0;
+  vertical-align: middle;
+}
+
+.tdPriority {
+  text-align: center;
+}
+
+.taskCell {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.viewAllButton {
-  @include button-reset;
+.taskCircle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid #d1d5db;
+  flex-shrink: 0;
+}
+
+.taskTitle {
+  font-size: 0.8375rem;
+  font-weight: 500;
+  color: #374151;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.dateCell {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.dateIcon {
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+.assigneeCell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.assigneeAvatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.assigneeInitials {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  padding: 0.875rem 1.25rem;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #f9fafb, #f3f4f6);
-  border: 1px solid #e5e7eb;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.assigneeName {
+  font-size: 0.8rem;
   font-weight: 500;
-  font-size: 0.9375rem;
   color: #374151;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  white-space: nowrap;
+}
 
-  &:hover {
-    background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
-    border-color: #d1d5db;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  }
+.priorityBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
 
-  &:active {
-    transform: translateY(0);
-  }
+.priorityHigh {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
 
-  span {
-    line-height: 1;
-  }
+.priorityMedium {
+  background: rgba(245, 158, 11, 0.1);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.priorityLow {
+  background: rgba(34, 197, 94, 0.1);
+  color: #16a34a;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.priorityCritical {
+  background: rgba(127, 29, 29, 0.1);
+  color: #991b1b;
+  border: 1px solid rgba(127, 29, 29, 0.25);
+}
+
+.noDate,
+.noAssignee,
+.noPriority {
+  font-size: 0.8rem;
+  color: #d1d5db;
 }
 
 @include is-tablet-small-down {
-  .taskSeeMore {
-    align-self: flex-end;
-  }
-}
-
-@include is-mobile-large-down {
-  .taskSeeMore {
-    padding: 0.4rem 0.75rem;
+  .seeAllButton {
     font-size: 0.8125rem;
   }
 
-  .taskSeeMoreCount {
-    min-width: 24px;
+  .seeAllBadge {
+    min-width: 20px;
     height: 20px;
     font-size: 0.75rem;
   }
 
-  .tasksList {
-    max-height: 360px;
+  .taskTitle {
+    max-width: 160px;
   }
 
-  .viewAllButton {
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
+  .assigneeName {
+    display: none;
   }
 }

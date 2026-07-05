@@ -2,6 +2,7 @@ import {
   DataGridProps,
   GridColDef,
   GridLocaleText,
+  GridPaginationModel,
   GridSlots,
 } from "@mui/x-data-grid";
 import React from "react";
@@ -16,6 +17,8 @@ export interface FetchMuiTableParams<T> {
   query?: string;
 }
 
+export type TableLoadingVariant = "both" | "skeleton" | "linear-progress";
+
 export type TypedSortModel<T> = { field: keyof T; sort: "asc" | "desc" }[];
 
 export type MuiBaseTableProps<T extends { id?: string }> = Omit<
@@ -28,6 +31,9 @@ export type MuiBaseTableProps<T extends { id?: string }> = Omit<
   | "slots"
   | "slotProps"
   | "onRowClick"
+  | "paginationModel"
+  | "onPaginationModelChange"
+  | "paginationMode"
 > & {
   columns: GridColDef[];
   fetchRows?: (
@@ -41,15 +47,23 @@ export type MuiBaseTableProps<T extends { id?: string }> = Omit<
   height?: number | string;
   minHeight?: number | string;
   maxHeight?: number | string;
-
   loading?: boolean;
   checkboxSelection?: boolean;
   onRowClick?: (row: T) => void;
   className?: string;
   query?: string;
-
   emptyFallback?: React.ReactNode;
   localeText?: Partial<GridLocaleText>;
   slots?: Partial<GridSlots>;
   slotProps?: Record<string, unknown>;
+
+  // Server-side pagination (opcional)
+  // Quando fornecidos, o componente opera em modo controlled (server-side).
+  // O estado interno de paginação é ignorado.
+  paginationMode?: "client" | "server";
+  paginationModel?: GridPaginationModel;
+  onPaginationModelChange?: (model: GridPaginationModel) => void;
+
+  topPagination?: boolean;
+  loadingVariant?: TableLoadingVariant;
 };

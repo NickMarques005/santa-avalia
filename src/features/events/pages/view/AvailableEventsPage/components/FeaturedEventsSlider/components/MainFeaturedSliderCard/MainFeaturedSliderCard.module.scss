@@ -1,0 +1,349 @@
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  container-type: size;
+  container-name: featuredMainCard;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 3px;
+  background: conic-gradient(from var(--shimmer-angle),
+      #7f1d1d 0%,
+      #cd2222 12%,
+      #ff4d4d 18%,
+      #ffb3b3 22%,
+      #ff4d4d 26%,
+      #cd2222 32%,
+      #7f1d1d 50%,
+      #cd2222 68%,
+      #7f1d1d 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: 0 0 14px rgba(255, 60, 60, 0.55);
+  animation: shimmerRotate 4s linear infinite;
+}
+
+@property --shimmer-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes shimmerRotate {
+  to {
+    --shimmer-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before {
+    animation: none;
+  }
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease;
+}
+
+.card:hover .background {
+  transform: scale(1.03);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.05) 38%,
+      rgba(42, 9, 9, 0.65) 65%,
+      rgba(41, 2, 2, 0.9) 100%);
+  z-index: 1;
+}
+
+.topRow {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  z-index: 2;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.featuredBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: #f59e0b;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.openBadge,
+.progressBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.openBadge {
+  background: #16a34a;
+  color: #fff;
+}
+
+.progressBadge {
+  background: #2563eb;
+  color: #fff;
+}
+
+.secondaryBadgeDot {
+  display: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.secondaryBadgeText {
+  display: inline;
+}
+
+.dateBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 11px;
+  min-width: 46px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.dateDay {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #111;
+  line-height: 1;
+}
+
+.dateMonth {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #888;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+
+.content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.25rem 1.5rem;
+  z-index: 2;
+}
+
+.title {
+  font-size: clamp(1.05rem, 2.4vw, 1.45rem);
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 0.5rem;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+  margin: 0 0 0.5rem;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.77rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+.statsRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  margin: 0.5rem 0 0.875rem;
+}
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.statVacancy {
+  color: #fcd34d;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.detailsLink {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  color: #fff !important;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.6) !important;
+  }
+}
+
+// Queries de largura: cobrem o card ficando estreito (não costuma
+// disparar no mobile, onde o card é largo porém baixo - ver bloco
+// de altura abaixo para esse caso).
+@container featuredMainCard (max-width: 320px) {
+  .content {
+    padding: 1rem 1.125rem;
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+
+  .statsRow {
+    gap: 0.625rem;
+  }
+
+  .actions {
+    gap: 0.5rem;
+  }
+}
+
+@container featuredMainCard (max-width: 260px) {
+  .topRow {
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .featuredBadge,
+  .openBadge,
+  .progressBadge {
+    padding: 4px;
+    gap: 0;
+  }
+
+  .featuredBadgeText,
+  .secondaryBadgeText {
+    display: none;
+  }
+
+  .secondaryBadgeDot {
+    display: block;
+  }
+
+  .dateBadge {
+    padding: 4px 7px;
+    min-width: 32px;
+  }
+
+  .dateDay {
+    font-size: 1.1rem;
+  }
+
+  .dateMonth {
+    font-size: 0.54rem;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@container featuredMainCard (max-height: 280px) {
+  .content {
+    padding: 0.875rem 1rem;
+  }
+
+  .title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    overflow: hidden;
+    margin-bottom: 0.3rem;
+  }
+
+  .metaRow {
+    margin-bottom: 0.3rem;
+  }
+
+  .meta:nth-of-type(2) {
+    display: none;
+  }
+
+  .statsRow {
+    margin: 0.3rem 0 0.625rem;
+  }
+
+  .stat:not(.statVacancy) {
+    display: none;
+  }
+}
+
+@container featuredMainCard (max-height: 220px) {
+  .statsRow {
+    display: none;
+  }
+}

@@ -1,28 +1,26 @@
 .modal {
   background: white;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-  max-height: 90vh;
+  max-height: 100%;
   overflow: auto;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
 
   &.sm {
-    width: 100%;
     max-width: 400px;
   }
 
   &.md {
-    width: 100%;
     max-width: 500px;
   }
 
   &.lg {
-    width: 100%;
     max-width: 700px;
   }
 
   &.xl {
-    width: 100%;
     max-width: 900px;
   }
 
@@ -60,6 +58,26 @@
 
     &:hover {
       background: #b0b0b0;
+    }
+  }
+}
+
+@include is-mobile-large-down {
+  .modal {
+
+    &.sm,
+    &.md,
+    &.lg,
+    &.xl {
+      max-width: 100%;
+    }
+
+    &.radius-lg {
+      border-radius: 14px;
+    }
+
+    &.radius-xl {
+      border-radius: 16px;
     }
   }
 }

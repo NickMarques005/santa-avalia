@@ -1,0 +1,19 @@
+import { useViewToggle } from "@/shared/hooks/controls/useViewToggle";
+import type { ToggleOption } from "@/shared/types/components/toggle.types";
+import type { RenderViewType } from "@/shared/types/controls/view.types";
+import { LuGrid2X2, LuList } from "react-icons/lu";
+
+const VIEW_TOGGLE_OPTIONS: ToggleOption<RenderViewType>[] = [
+  { value: "grid", icon: LuGrid2X2, ariaLabel: "Visualizar em grade" },
+  { value: "list", icon: LuList, ariaLabel: "Visualizar em lista" },
+];
+
+export function useAvailableEventsView() {
+  const controls = useViewToggle<RenderViewType>({ initialValue: "grid" });
+
+  return {
+    viewMode: controls.selected,
+    onViewModeChange: controls.onChange,
+    viewToggleOptions: VIEW_TOGGLE_OPTIONS,
+  };
+}

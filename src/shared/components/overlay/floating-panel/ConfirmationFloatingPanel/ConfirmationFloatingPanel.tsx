@@ -1,4 +1,3 @@
-// ConfirmationFloatingPanel.tsx
 import Button from "@/shared/components/controls/toggle/button/Button";
 import React from "react";
 import { LuX } from "react-icons/lu";
@@ -16,6 +15,7 @@ const ConfirmationFloatingPanel: React.FC<ConfirmationFloatingPanelProps> = ({
   description = "Tem certeza que deseja continuar?",
   confirmText = "Confirmar",
   cancelText = "Cancelar",
+  scheme = "primary",
   danger = true,
   icon: Icon = FiAlertCircle,
   iconSize = 36,
@@ -93,7 +93,7 @@ const ConfirmationFloatingPanel: React.FC<ConfirmationFloatingPanelProps> = ({
               loadingText="Aguarde..."
               size="md"
               radius="pill"
-              scheme={danger ? "danger" : "primary"}
+              scheme={danger ? "danger" : scheme}
               variant={danger ? "outline" : "filled"}
             >
               {confirmText}

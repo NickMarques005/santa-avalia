@@ -1,0 +1,61 @@
+import { motion } from "framer-motion";
+import React from "react";
+import { BaseToastProps } from "./types";
+import styles from "./BaseToast.module.scss";
+import clsx from "clsx";
+import { toast } from "react-hot-toast";
+import { useProgressBarToast } from "./hooks/useProgressBarToast";
+
+const TOAST_DURATION = 5000;
+
+const BaseToast: React.FC<BaseToastProps> = ({
+  toastId,
+  visible,
+  onDismiss,
+  children,
+  progressColor = "#ef4444",
+  borderColor,
+}) => {
+  const { progress, pause, resume } = useProgressBarToast({
+    toastId,
+    duration: TOAST_DURATION,
+  });
+
+  const handleDismiss = () => {
+    toast.dismiss(toastId);
+    onDismiss?.();
+  };
+
+  return (
+    <motion.div
+      className={clsx(styles.toastContainer, { [styles.hide]: !visible })}
+      onMouseEnter={pause}
+      onMouseLeave={resume}
+      role="alert"
+      aria-live="assertive"
+      initial={{ opacity: 0, y: 16, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 16, scale: 0.97 }}
+      transition={{ type: "spring", stiffness: 380, damping: 28 }}
+      style={{
+        borderColor: borderColor ?? undefined,
+      }}
+    >
+      <div className={styles.contentLayer} onClick={handleDismiss}>
+        {children}
+      </div>
+
+      <div className={styles.progressBarTrack}>
+        <div
+          className={styles.progressBar}
+          style={{
+            width: `${progress}%`,
+            background: progressColor,
+          }}
+        />
+      </div>
+    </motion.div>
+  );
+};
+
+export default BaseToast;

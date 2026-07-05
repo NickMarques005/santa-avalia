@@ -1,104 +1,120 @@
-import { useState, useMemo } from "react";
 import baseStyles from "@shared-styles/sections/_desktop-section.module.scss";
 import styles from "./AvailableEventsPage.module.scss";
-import { mockAvailableEvents } from "@/shared/mocks/availableEventsMockData";
-import type { AcademicEvent } from "@/shared/types/features/event/event.types";
-import AvailableEventsHeader from "./components/AvailableEventsHeader";
-import AvailableEventsControls from "./components/AvailableEventsControls";
-import AvailableEventsList from "./components/AvailableEventsList";
-import { useEventViewSelection } from "./hooks/useEventViewSelection";
-import {
-  FaCircleCheck,
-  FaClock,
-  FaGlobe,
-  FaPenToSquare,
-} from "react-icons/fa6";
-import { CategoryItem } from "@/shared/types/controls/category.types";
+
+import AvailableEventsHeader from "./components/AvailableEventsHeader/AvailableEventsHeader";
+import AvailableEventsControls from "./components/AvailableEventsControls/AvailableEventsControls";
+import AvailableEventsViewRenderer from "./components/AvailableEventsViewRenderer";
+import AllEventsSection from "./components/AllEventsSection";
+import FeaturedEventsSection from "./components/FeaturedEventsSection";
+import SectionGrid from "@/shared/components/composition/grid/SectionGrid";
+import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
+import { useAvailableEventsPageBehavior } from "./hooks/useAvailableEventsPageBehavior";
 
 const AvailableEventsPage: React.FC = () => {
-  const { handleSelectEvent } = useEventViewSelection();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [isLoading] = useState(false);
+  const {
+    searchQuery,
+    setSearchQuery,
+    selectedCategory,
+    setSelectedCategory,
+    statusFilter,
+    setStatusFilter,
+    periodFilter,
+    setPeriodFilter,
+    updatedFilter,
+    setUpdatedFilter,
+    categories,
+    selectedSorter,
+    setSelectedSorter,
+    viewMode,
+    onViewModeChange,
+    viewToggleOptions,
+    currentPage,
+    totalPages,
+    onPageChange,
+    events,
+    featuredEvents,
+    total,
+    highlights,
+    isHighlightsLoading,
+    isEventsLoading,
+    isEventsFetching,
+    isFeaturedLoading,
+    isSearching,
+  } = useAvailableEventsPageBehavior();
 
-  const categories: CategoryItem[] = useMemo(
-    () => [
-      {
-        label: "Todos",
-        value: "all",
-        icon: FaGlobe,
-      },
-      {
-        label: "Pendentes",
-        value: "pending",
-        icon: FaClock,
-      },
-      {
-        label: "Publicados",
-        value: "published",
-        icon: FaCircleCheck,
-      },
-      {
-        label: "Rascunhos",
-        value: "draft",
-        icon: FaPenToSquare,
-      },
-    ],
-    [],
-  );
-
-  // Filtrar eventos baseado na busca e categoria
-  const filteredEvents = useMemo(() => {
-    let events: AcademicEvent[] = [...mockAvailableEvents];
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      events = events.filter(
-        (ev) =>
-          String(ev.name ?? "")
-            .toLowerCase()
-            .includes(q) ||
-          String(ev.description ?? "")
-            .toLowerCase()
-            .includes(q),
-      );
-    }
-    if (selectedCategory === "published") {
-      events = events.filter((ev) => ev.isPublished);
-    } else if (selectedCategory === "draft") {
-      events = events.filter((ev) => !ev.isPublished);
-    }
-    return events;
-  }, [searchQuery, selectedCategory]);
+  const isLoading = isEventsLoading || isEventsFetching;
+  const showFeatured =
+    (!isSearching && featuredEvents.length > 0) || isFeaturedLoading;
 
   return (
     <section className={baseStyles.container}>
       <div className={baseStyles.wrapper}>
-        <div className={styles.eventsContainer}>
+        <div className={baseStyles.customPageContent}>
           <AvailableEventsHeader
-            title="Eventos Disponíveis"
-            subtitle="Explore e participe dos eventos acadêmicos"
-            statValue={filteredEvents.length}
+            highlights={highlights}
+            isLoading={isHighlightsLoading}
+            statusFilter={statusFilter}
+            onStatusFilterChange={setStatusFilter}
           />
 
-          <div className={styles.contentBox}>
-            <AvailableEventsControls
-              categories={categories}
-              selectedCategory={selectedCategory}
-              setSelectedCategory={setSelectedCategory}
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              filteredCount={filteredEvents.length}
-            />
+          <SectionGrid
+            columns="1fr"
+            gap="lg"
+            fullHeight={false}
+            className={styles.mainGrid}
+          >
+            <div className={styles.mainContent}>
+              <AvailableEventsControls
+                categories={categories}
+                selectedCategory={selectedCategory}
+                setSelectedCategory={setSelectedCategory}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+                selectedSorter={selectedSorter}
+                setSelectedSorter={setSelectedSorter}
+                statusFilter={statusFilter}
+                setStatusFilter={setStatusFilter}
+                periodFilter={periodFilter}
+                setPeriodFilter={setPeriodFilter}
+                updatedFilter={updatedFilter}
+                setUpdatedFilter={setUpdatedFilter}
+              />
 
-            <AvailableEventsList
-              events={filteredEvents}
-              isLoading={isLoading}
-              onSelectEvent={handleSelectEvent}
-              isFilterActive={
-                selectedCategory !== "all" || Boolean(searchQuery)
-              }
-            />
-          </div>
+              {showFeatured && (
+                <>
+                  <FeaturedEventsSection
+                    items={featuredEvents}
+                    isLoading={isFeaturedLoading}
+                  />
+                  <BaseDivider maxWidth="70%" style={{ alignSelf: "center" }} />
+                </>
+              )}
+
+              <AllEventsSection
+                resultCount={total}
+                searchQuery={searchQuery}
+                viewMode={viewMode ?? "grid"}
+                onViewModeChange={onViewModeChange}
+                viewToggleOptions={viewToggleOptions}
+                statusFilter={statusFilter}
+                onClearStatusFilter={() => setStatusFilter(undefined)}
+                periodFilter={periodFilter}
+                onClearPeriodFilter={() => setPeriodFilter(undefined)}
+                updatedFilter={updatedFilter}
+                onClearUpdatedFilter={() => setUpdatedFilter(undefined)}
+                isLoading={isLoading}
+              >
+                <AvailableEventsViewRenderer
+                  viewMode={viewMode ?? "grid"}
+                  pageEvents={events}
+                  isLoading={isLoading}
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={onPageChange}
+                />
+              </AllEventsSection>
+            </div>
+          </SectionGrid>
         </div>
       </div>
     </section>

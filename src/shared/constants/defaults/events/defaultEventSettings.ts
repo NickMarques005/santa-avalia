@@ -9,7 +9,6 @@ export const DefaultEventSettings: EventSettings = {
 
   roles: DefaultEventRolePermissions,
 
-  // chat defaults: desligado por padrão
   chat: {
     enabled: false,
     retentionDays: 30,
@@ -23,9 +22,8 @@ export const DefaultEventSettings: EventSettings = {
     registrationDeadline: null,
   },
 
-  // notifications defaults
   notifications: {
-    emailOnRegistration: false,
+    emailOnMemberJoined: false,
     emailOnProjectSubmission: true,
     notifyRoles: [],
     pushEnabled: false,
@@ -43,7 +41,7 @@ export const DefaultEventSettings: EventSettings = {
   },
 
   formBuilder: {
-    requiredFields: ["grade", "comment"],
+    requiredFields: [],
     allowEditsAfterSubmit: false,
     maxCollaboratorsPerBuild: 3,
   },
@@ -56,7 +54,7 @@ export const DefaultEventSettings: EventSettings = {
   },
 
   collaboration: {
-    presenceEnabled: false,
+    presenceEnabled: true,
     showCursors: false,
   },
 };

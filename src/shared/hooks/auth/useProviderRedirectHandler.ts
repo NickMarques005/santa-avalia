@@ -6,7 +6,7 @@ import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useUserRole } from "@/app/contexts/global/auth/UserRoleContext";
 import { UseMutateAsyncFunction } from "@tanstack/react-query";
 import { Response } from "@/shared/types/api/response.types";
-import { Request_SSOArgs } from "@/shared/types/api/services/serviceAuth.types";
+import { Request_SSOArgs } from "@/shared/types/api/services/authService.types";
 import { isDefaultRequestError } from "@/shared/types/type-guards/isRequestError";
 import { FirebaseError } from "firebase/app";
 

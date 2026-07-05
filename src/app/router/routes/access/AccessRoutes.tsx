@@ -3,12 +3,10 @@ import AwaitingApprovalPage from "@/features/access/pages/AwaitingApprovalPage";
 import { AwaitingApprovalGuard } from "../protected/AwaitingApprovalGuard";
 import AccessPaths from "@/shared/constants/paths/accessPaths";
 import AccessStructure from "@/features/access/components/AccessStructure/AccessStructure";
-import InactiveUserPage from "@/features/access/pages/InactiveUserPage";
-import { InactiveUserGuard } from "../protected/InactiveUserGuard";
+import ReactivationRequestPage from "@/features/access/pages/ReactivationRequestPage";
+import { ReactivationRequestGuard } from "../protected/ReactivationRequestGuard";
+import ReactivationConfirmPage from "@/features/access/pages/ReactivationConfirmPage";
 
-/**
- * Rotas de controle de acesso.
- */
 const AccessRoutes: RouteObject[] = [
   {
     element: <AccessStructure />,
@@ -22,12 +20,18 @@ const AccessRoutes: RouteObject[] = [
         ),
       },
       {
-        path: AccessPaths.INACTIVE_USER,
+        // Etapa 1 — envia identifier para receber email com link
+        path: AccessPaths.REACTIVATION_REQUEST,
         element: (
-          <InactiveUserGuard>
-            <InactiveUserPage />
-          </InactiveUserGuard>
+          <ReactivationRequestGuard>
+            <ReactivationRequestPage />
+          </ReactivationRequestGuard>
         ),
+      },
+      {
+        // Etapa 2 — token válido, coleta justificativa e confirma
+        path: AccessPaths.REACTIVATION_CONFIRM,
+        element: <ReactivationConfirmPage />,
       },
     ],
   },

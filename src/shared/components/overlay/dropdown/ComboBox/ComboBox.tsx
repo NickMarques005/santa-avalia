@@ -1,10 +1,12 @@
 import React, { useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import ReactDOM from "react-dom";
 import { useComboBoxHandler } from "./hooks/useComboBoxHandler";
 import styles from "./ComboBox.module.scss";
 import { useClickOutsideComponent } from "@/shared/hooks/ui/useClickOutsideComponent";
 import { ComboBoxProps } from "./types";
 import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
+import { useDropdownLayer } from "@/app/contexts/local/ui/DropdownLayerContext";
 import { LuChevronDown, LuCircleX, LuFilter } from "react-icons/lu";
 
 const ComboBox: React.FC<ComboBoxProps> = ({
@@ -38,6 +40,7 @@ const ComboBox: React.FC<ComboBoxProps> = ({
 
   const containerRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const { zIndex: dropdownZIndex } = useDropdownLayer();
 
   const { position, maxHeight } = useDropdownPosition(
     containerRef,
@@ -51,6 +54,7 @@ const ComboBox: React.FC<ComboBoxProps> = ({
       maxHeight: dropdownMaxHeight,
     },
   );
+
   useClickOutsideComponent({
     componentRef: dropdownRef,
     triggerRef: containerRef,
@@ -95,65 +99,58 @@ const ComboBox: React.FC<ComboBoxProps> = ({
         />
       </div>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            className={styles.dropdown}
-            ref={dropdownRef}
-            initial={{
-              opacity: 0,
-              y: -8,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            exit={{
-              opacity: 0,
-              y: -8,
-            }}
-            transition={{
-              duration: 0.2,
-            }}
-            style={{
-              top: position.top,
-              left: position.left,
-              minWidth: position.width,
-              maxWidth: 420,
-              maxHeight: maxHeight ?? dropdownMaxHeight,
-              position: "fixed",
-              overflow: "auto",
-            }}
-          >
-            {allowMultiple && (
-              <button
-                className={styles.selectAllButton}
-                onClick={toggleSelectAll}
-              >
-                {isAllSelected ? "Remover seleção" : "Selecionar todos"}
-              </button>
-            )}
+      {ReactDOM.createPortal(
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              className={styles.dropdown}
+              ref={dropdownRef}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+              style={{
+                top: position.top,
+                left: position.left,
+                minWidth: position.width,
+                maxWidth: 420,
+                maxHeight: maxHeight ?? dropdownMaxHeight,
+                position: "fixed",
+                overflow: "auto",
+                zIndex: dropdownZIndex,
+              }}
+            >
+              {allowMultiple && (
+                <button
+                  className={styles.selectAllButton}
+                  onClick={toggleSelectAll}
+                >
+                  {isAllSelected ? "Remover seleção" : "Selecionar todos"}
+                </button>
+              )}
 
-            {filteredOptions.length > 0 ? (
-              filteredOptions.map((option) => (
-                <label key={option.value} className={styles.option}>
-                  <input
-                    type="checkbox"
-                    checked={selected.includes(option.value)}
-                    onChange={() => toggleOption(option.value)}
-                  />
-                  <span>{option.label}</span>
-                  {option.status && (
-                    <span className={styles.status}>{option.status}</span>
-                  )}
-                </label>
-              ))
-            ) : (
-              <div className={styles.empty}>Nenhuma opção encontrada</div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+              {filteredOptions.length > 0 ? (
+                filteredOptions.map((option) => (
+                  <label key={option.value} className={styles.option}>
+                    <input
+                      type="checkbox"
+                      checked={selected.includes(option.value)}
+                      onChange={() => toggleOption(option.value)}
+                    />
+                    <span>{option.label}</span>
+                    {option.status && (
+                      <span className={styles.status}>{option.status}</span>
+                    )}
+                  </label>
+                ))
+              ) : (
+                <div className={styles.empty}>Nenhuma opção encontrada</div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body,
+      )}
     </div>
   );
 };

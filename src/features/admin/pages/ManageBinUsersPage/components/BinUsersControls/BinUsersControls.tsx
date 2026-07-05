@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import styles from "./BinUsersControls.module.scss";
 import { BinUsersControlsProps } from "./types";
 import DefaultControlRow from "@/shared/components/composition/row/DefaultControlRow";
@@ -17,29 +17,14 @@ import {
   LuRotateCcw,
   LuTrash2,
 } from "react-icons/lu";
+import { PiSelectionBold, PiSelectionSlashBold } from "react-icons/pi";
 
-type BinActionType = "restore-all" | "export" | "empty-bin";
-
-const binActionOptions: ActionDropdownOption<BinActionType>[] = [
-  {
-    label: "Restaurar Todos",
-    value: "restore-all",
-    icon: LuRotateCcw,
-    variant: "default",
-  },
-  {
-    label: "Exportar",
-    value: "export",
-    icon: LuDownload,
-    variant: "default",
-  },
-  {
-    label: "Esvaziar Lixeira",
-    value: "empty-bin",
-    icon: LuTrash2,
-    variant: "danger",
-  },
-];
+type BinActionType =
+  | "restore-all"
+  | "export"
+  | "empty-bin"
+  | "select_users"
+  | "exit_selection";
 
 const BinUsersControls: React.FC<BinUsersControlsProps> = ({
   searchQuery,
@@ -51,26 +36,64 @@ const BinUsersControls: React.FC<BinUsersControlsProps> = ({
   isRestoreAllLoading = false,
   isEmptyBinLoading = false,
   isExporting = false,
+  selectionMode = false,
+  selectionCount = 0,
+  onEnterSelectionMode,
+  onExitSelectionMode,
+  onBulkRestore,
+  onBulkDelete,
 }) => {
   const { isTabletDown, isMobileLargeDown } = useResponsive();
   const navigate = useNavigate();
 
-  const handleGoBack = () => {
-    navigate(CompleteAdminPaths.MANAGE_USERS);
-  };
+  const handleGoBack = () => navigate(CompleteAdminPaths.MANAGE_USERS);
+
+  // Recalcula as opções conforme o modo de seleção
+  const dropdownActions = useMemo<ActionDropdownOption<BinActionType>[]>(
+    () => [
+      {
+        label: "Restaurar Todos",
+        value: "restore-all",
+        icon: LuRotateCcw,
+        variant: "default",
+        hasBottomDivider: true,
+      },
+      {
+        label: "Exportar",
+        value: "export",
+        icon: LuDownload,
+        variant: "default",
+      },
+      {
+        label: "Esvaziar Lixeira",
+        value: "empty-bin",
+        icon: LuTrash2,
+        variant: "danger",
+        hasBottomDivider: true,
+      },
+      selectionMode
+        ? {
+            label: "Sair da seleção",
+            value: "exit_selection" as BinActionType,
+            icon: PiSelectionSlashBold,
+            variant: "danger" as const,
+          }
+        : {
+            label: "Selecionar usuários",
+            value: "select_users" as BinActionType,
+            icon: PiSelectionBold,
+            variant: "default" as const,
+          },
+    ],
+    [selectionMode],
+  );
 
   const handleDropdownSelect = (value: BinActionType) => {
-    switch (value) {
-      case "restore-all":
-        onRestoreAll?.();
-        break;
-      case "export":
-        onExport?.();
-        break;
-      case "empty-bin":
-        onEmptyBin?.();
-        break;
-    }
+    if (value === "restore-all") onRestoreAll?.();
+    if (value === "export") onExport?.();
+    if (value === "empty-bin") onEmptyBin?.();
+    if (value === "select_users") onEnterSelectionMode?.();
+    if (value === "exit_selection") onExitSelectionMode?.();
   };
 
   const isBusy = isRestoreAllLoading || isEmptyBinLoading || isExporting;
@@ -89,76 +112,119 @@ const BinUsersControls: React.FC<BinUsersControlsProps> = ({
             size="md"
           />
 
+          <BinUsersSearchInput value={searchQuery} onChange={setSearchQuery} />
+
+          {/* Botões de bulk — visíveis apenas no selectionMode com ao menos 1 item */}
+            {selectionMode && selectionCount > 0 && (
+              <div className={styles.bulkActions}>
+                <Button
+                  variant="filled"
+                  scheme="white"
+                  size="md"
+                  leftIcon={LuRotateCcw}
+                  onClick={onBulkRestore}
+                >
+                  {isMobileLargeDown
+                    ? `(${selectionCount})`
+                    : `Restaurar (${selectionCount})`}
+                </Button>
+                <Button
+                  variant="filled"
+                  scheme="danger"
+                  size="md"
+                  leftIcon={LuTrash2}
+                  onClick={onBulkDelete}
+                >
+                  {isMobileLargeDown
+                    ? `(${selectionCount})`
+                    : `Excluir (${selectionCount})`}
+                </Button>
+              </div>
+            )}
+
           {isMobileLargeDown && (
             <ActionDropdown
-              actions={binActionOptions}
+              actions={dropdownActions}
               onSelect={handleDropdownSelect}
-              variant="toggle-icon-light"
+              buttonVariant="outline"
+              buttonScheme="neutral"
               icon={LuEllipsisVertical}
               iconSize={18}
               ariaLabel="Mais opções"
-              dropdownMaxWidth={200}
+              dropdownMaxWidth={220}
               disabled={isBusy}
             />
           )}
         </div>
 
         <div className={styles.rightSection}>
-          <BinUsersSearchInput value={searchQuery} onChange={setSearchQuery} />
-
-          {isTabletDown && !isMobileLargeDown && (
-            <div className={styles.toggleSection}>
+            {isTabletDown && !isMobileLargeDown && (
               <ActionDropdown
-                actions={binActionOptions}
+                actions={dropdownActions}
                 onSelect={handleDropdownSelect}
-                variant="toggle-icon-light"
+                buttonVariant="outline"
+                buttonScheme={"neutral"}
                 icon={LuEllipsisVertical}
                 iconSize={18}
                 ariaLabel="Mais opções"
-                dropdownMaxWidth={200}
+                dropdownMaxWidth={220}
                 disabled={isBusy}
               />
-            </div>
-          )}
+            )}
 
-          {!isTabletDown && (
-            <div className={styles.toggleSection}>
-              <Button
-                variant="filled"
-                scheme="white"
-                size="md"
-                leftIcon={LuRotateCcw}
-                onClick={onRestoreAll}
-                loading={isRestoreAllLoading}
-                disabled={isBusy || !onRestoreAll}
-              >
-                Restaurar Todos
-              </Button>
-              <Button
-                variant="filled"
-                scheme="white"
-                size="md"
-                leftIcon={LuDownload}
-                onClick={onExport}
-                disabled={isBusy}
-                loading={isExporting}
-                loadingText={"Exportando..."}
-              >
-                Exportar
-              </Button>
-              <Button
-                variant="filled"
-                scheme="danger"
-                size="md"
-                leftIcon={LuTrash2}
-                onClick={onEmptyBin}
-                loading={isEmptyBinLoading}
-                disabled={isBusy || !onEmptyBin}
-              >
-                Esvaziar Lixeira
-              </Button>
-            </div>
-          )}
+            {!isTabletDown && (
+              <div className={styles.toggleSection}>
+                <Button
+                  variant="filled"
+                  scheme="white"
+                  size="md"
+                  leftIcon={LuRotateCcw}
+                  onClick={onRestoreAll}
+                  loading={isRestoreAllLoading}
+                  disabled={isBusy || !onRestoreAll}
+                >
+                  Restaurar Todos
+                </Button>
+                <Button
+                  variant="filled"
+                  scheme="white"
+                  size="md"
+                  leftIcon={LuDownload}
+                  onClick={onExport}
+                  disabled={isBusy}
+                  loading={isExporting}
+                  loadingText="Exportando..."
+                >
+                  Exportar
+                </Button>
+                <Button
+                  variant="filled"
+                  scheme="danger"
+                  size="md"
+                  leftIcon={LuTrash2}
+                  onClick={onEmptyBin}
+                  loading={isEmptyBinLoading}
+                  disabled={isBusy || !onEmptyBin}
+                >
+                  Esvaziar Lixeira
+                </Button>
+                <ActionDropdown
+                  actions={dropdownActions.filter(
+                    (a) =>
+                      a.value === "select_users" ||
+                      a.value === "exit_selection",
+                  )}
+                  onSelect={handleDropdownSelect}
+                  buttonVariant="outline"
+                  buttonScheme={"neutral"}
+                  icon={LuEllipsisVertical}
+                  iconSize={18}
+                  ariaLabel="Mais opções"
+                  dropdownMaxWidth={220}
+                  disabled={isBusy}
+                />
+              </div>
+            )}
         </div>
       </DefaultControlRow>
     </div>

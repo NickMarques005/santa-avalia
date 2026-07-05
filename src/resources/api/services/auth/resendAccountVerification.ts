@@ -1,7 +1,7 @@
 import { Response } from '@/shared/types/api/response.types';
 import { useRequestMutation } from '../../useRequestMutation';
 import { AUTH_ENDPOINTS } from '@/shared/constants/url/server/endpoints';
-import { Response_ResendAccountVerification } from '@/shared/types/api/services/serviceAuth.types';
+import { Response_ResendAccountVerification } from '@/shared/types/api/services/authService.types';
 
 export function useResendVerificationEmail() {
   return useRequestMutation<Response<Response_ResendAccountVerification>, string>({

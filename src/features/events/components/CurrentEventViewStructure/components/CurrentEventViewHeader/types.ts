@@ -1,7 +1,7 @@
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
+import type { EventViewData } from "@/shared/types/features/event/event.view.types";
 
 export type CurrentEventViewHeaderProps = {
-  publicEvent: AcademicEvent | null;
+  eventView: EventViewData | null;
   isLoading: boolean;
   onJoin: () => void;
   onLike: () => void;

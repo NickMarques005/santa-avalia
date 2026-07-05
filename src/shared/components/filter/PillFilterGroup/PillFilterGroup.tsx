@@ -14,21 +14,31 @@ function PillFilterGroup<T extends string>({
   iconSize = 16,
   hasSlider = true,
   size = "md",
+  showCount = false,
+  toggleValue,
 }: PillFilterGroupProps<T>) {
   const handleKey = (e: React.KeyboardEvent<HTMLButtonElement>, value: T) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
+      handleClick(value);
+    }
+  };
+
+  const handleClick = (value: T) => {
+    // Toggle: se o item já está ativo e toggleValue está definido, volta para toggleValue
+    if (toggleValue !== undefined && selected === value) {
+      onChange(toggleValue);
+    } else {
       onChange(value);
     }
   };
+
   const content = (
     <div
       className={clsx(
         styles.filtersContainer,
         styles[size],
-        {
-          [styles.noSlider]: !hasSlider,
-        },
+        { [styles.noSlider]: !hasSlider },
         className,
       )}
       role="list"
@@ -46,25 +56,26 @@ function PillFilterGroup<T extends string>({
             className={clsx(styles.filterButton, styles[variant], {
               [styles.active]: isActive,
             })}
-            onClick={() => onChange(option.value)}
+            onClick={() => handleClick(option.value)}
             onKeyDown={(e) => handleKey(e, option.value)}
           >
             {showIcons && option.icon && (
               <span className={styles.iconWrap} aria-hidden>
-                {option.icon && (
-                  <option.icon size={iconSize} color="currentColor" />
-                )}
+                <option.icon size={iconSize} color="currentColor" />
               </span>
             )}
-            <span className={styles.label}>{option.label}</span>
+            <span className={styles.label}>
+              {option.label}
+              {showCount && option.count !== undefined && ` (${option.count})`}
+            </span>
           </button>
         );
       })}
     </div>
   );
-  if (hasSlider) {
+
+  if (hasSlider)
     return <HorizontalScrollSlider>{content}</HorizontalScrollSlider>;
-  }
   return content;
 }
 

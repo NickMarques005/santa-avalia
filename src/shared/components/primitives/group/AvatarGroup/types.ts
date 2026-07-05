@@ -1,7 +1,9 @@
 import { AvatarGroupMember } from "@/shared/types/components/avatar.types";
 
+export type AvatarGroupItem = AvatarGroupMember | string;
+
 export interface AvatarGroupProps {
-  members: AvatarGroupMember[];
+  members: AvatarGroupItem[];
   maxVisible?: number;
   label?: string;
   hasLabel?: boolean;
@@ -10,4 +12,5 @@ export interface AvatarGroupProps {
   noMembersLabel?: string;
   size?: number;
   style?: React.CSSProperties;
+  labelClassName?: string;
 }

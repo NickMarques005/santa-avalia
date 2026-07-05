@@ -40,6 +40,7 @@ export interface CompactEvaluationView {
   id: string;
   title: string;
   projectName?: string;
+  projectAvatarUrl?: string;
   eventName?: string;
   finalGrade?: number;
   status?: EvaluationStatus;

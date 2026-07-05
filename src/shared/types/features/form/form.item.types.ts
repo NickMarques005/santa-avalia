@@ -48,3 +48,9 @@ export interface RecentFormItemData {
     fieldCount: number;
     lastEditedAt: string; // ISO 8601
 }
+
+export interface CompactFormView {
+  id: string;
+  title: string;
+  avatarUrl?: string;
+}

@@ -1,40 +1,67 @@
-import { useCallback, useState } from "react";
-import { AppUser } from "@/shared/types/user/user.types";
-import { EditUserFormValues } from "@/features/admin/components/EditUserFloatingPanel/types";
-import { CreateUserFormValues } from "@/features/admin/components/CreateUserFloatingPanel/types";
+import { useCallback } from "react";
 import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelToggle";
-import { useMultiLoading } from "@/shared/hooks/loading/useMultiLoading";
 import { useExportPanel } from "@/features/export/hooks/useExportPanel";
-import { UserExportFormat } from "@/features/export/hooks/useUsersExport";
+import { useUserEditActions } from "./actions/useUserEditActions";
+import { useUserDeleteActions } from "./actions/useUserDeleteActions";
+import { useUserCreateActions } from "./actions/useUserCreateActions";
+import type { AppUser } from "@/shared/types/user/user.types";
+import type {
+  AdminUser,
+  CreateAdminUserPayload,
+  UpdateAdminUserPayload,
+} from "@/shared/types/features/admin/adminUser.types";
+import type { Response } from "@/shared/types/api/response.types";
+import type { EditUserFormValues } from "@/features/admin/components/EditUserFloatingPanel/types";
+import type { CreateUserFormValues } from "@/features/admin/components/CreateUserFloatingPanel/types";
+import type { UserExportFormat } from "@/features/export/hooks/useUsersExport";
 
 export interface UseAdminUserManagementActionsParams {
-  setAppUsers: React.Dispatch<React.SetStateAction<AppUser[]>>;
   filteredUsers: AppUser[];
+  createUser: (payload: CreateAdminUserPayload) => Promise<Response<AdminUser>>;
+  updateUser: (
+    id: string,
+    payload: UpdateAdminUserPayload,
+  ) => Promise<Response<AdminUser>>;
+  removeUser: (id: string) => Promise<Response<null>>;
+  removeManyUsers: (ids: string[]) => Promise<unknown>;
+  isCreating: boolean;
+  isUpdating: boolean;
   onDeleted?: (userId: string) => void;
+  onDeletedMany?: (ids: string[]) => void;
   onSaved?: (userId: string, data: EditUserFormValues) => void;
   onCreated?: (data: CreateUserFormValues) => void;
 }
 
-export const ADMIN_USER_MANAGEMENT_LOADING_KEYS = {
-  EDIT: "edit",
-  REMOVE: "remove",
-  CREATE: "create",
-} as const;
-
 export const useAdminUserManagementActions = ({
-  setAppUsers,
   filteredUsers,
+  createUser,
+  updateUser,
+  removeUser,
+  removeManyUsers,
+  isCreating,
+  isUpdating,
   onDeleted,
+  onDeletedMany,
   onSaved,
   onCreated,
 }: UseAdminUserManagementActionsParams) => {
-  const editPanel = useOverlayPanelToggle<AppUser>();
-  const deletePanel = useOverlayPanelToggle<AppUser>();
-  const createPanel = useOverlayPanelToggle();
-  const mobileDetailsPanel = useOverlayPanelToggle<AppUser>();
-  const { setSpecificLoading, isSpecificLoading } = useMultiLoading();
-  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const edit = useUserEditActions({ updateUser, isUpdating, onSaved });
+  const remove = useUserDeleteActions({
+    removeUser,
+    removeManyUsers,
+    onDeleted,
+    onDeletedMany,
+  });
+  const create = useUserCreateActions({ createUser, isCreating, onCreated });
 
+  // Mobile details panel
+  const mobileDetailsPanel = useOverlayPanelToggle<AppUser>();
+  const handleRowClick = useCallback(
+    (user: AppUser) => mobileDetailsPanel.open(user),
+    [mobileDetailsPanel],
+  );
+
+  // Exportação
   const {
     isPanelOpen: isExportPanelOpen,
     isExporting,
@@ -54,110 +81,35 @@ export const useAdminUserManagementActions = ({
     [openExportPanel, filteredUsers],
   );
 
-  const handleEditUser = useCallback(
-    (user: AppUser) => {
-      editPanel.open(user);
-    },
-    [editPanel],
-  );
-
-  const handleSaveUser = useCallback(
-    async (userId: string, data: EditUserFormValues) => {
-      try {
-        setSpecificLoading(ADMIN_USER_MANAGEMENT_LOADING_KEYS.EDIT, true);
-        await new Promise((resolve) => setTimeout(resolve, 1200));
-        setAppUsers((prev) =>
-          prev.map((u) =>
-            u.id === userId
-              ? { ...u, name: data.name, role: data.role, status: data.status }
-              : u,
-          ),
-        );
-        onSaved?.(userId, data);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setSpecificLoading(ADMIN_USER_MANAGEMENT_LOADING_KEYS.EDIT, false);
-      }
-    },
-    [setAppUsers, onSaved, setSpecificLoading],
-  );
-
-  const handleDeleteUser = useCallback(
-    (user: AppUser) => {
-      deletePanel.open(user);
-    },
-    [deletePanel],
-  );
-
-  const handleConfirmDelete = useCallback(async () => {
-    const user = deletePanel.payload;
-    if (!user) return;
-
-    deletePanel.close();
-    setDeletingId(user.id);
-
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 1200));
-      setAppUsers((prev) => prev.filter((u) => u.id !== user.id));
-      onDeleted?.(user.id);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setDeletingId(null);
-    }
-  }, [deletePanel, setAppUsers, onDeleted]);
-
-  const handleCreateUser = useCallback(
-    async (data: CreateUserFormValues) => {
-      try {
-        setSpecificLoading(ADMIN_USER_MANAGEMENT_LOADING_KEYS.CREATE, true);
-        await new Promise((resolve) => setTimeout(resolve, 1400));
-        const newUser: AppUser = {
-          id: crypto.randomUUID(),
-          name: data.name,
-          username: data.username,
-          email: data.email,
-          role: data.role,
-          status: data.skipVerification ? "active" : "inactive",
-          providers: [],
-          createdAt: new Date().toISOString(),
-        };
-        setAppUsers((prev) => [newUser, ...prev]);
-        onCreated?.(data);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setSpecificLoading(ADMIN_USER_MANAGEMENT_LOADING_KEYS.CREATE, false);
-      }
-    },
-    [setAppUsers, onCreated, setSpecificLoading],
-  );
-
-  const handleRowClick = useCallback(
-    (user: AppUser) => {
-      mobileDetailsPanel.open(user);
-    },
-    [mobileDetailsPanel],
-  );
-
   return {
-    // Painel
-    editPanel,
-    deletePanel,
-    createPanel,
+    // Edit
+    editPanel: edit.editPanel,
+    handleEditUser: edit.handleEditUser,
+    handleSaveUser: edit.handleSaveUser,
+    isEditLoading: edit.isEditLoading,
+
+    // Delete individual
+    deletePanel: remove.deletePanel,
+    deletingId: remove.deletingId,
+    handleDeleteUser: remove.handleDeleteUser,
+    handleConfirmDelete: remove.handleConfirmDelete,
+
+    // Delete bulk
+    bulkDeletePanel: remove.bulkDeletePanel,
+    deletingIds: remove.deletingIds,
+    handleOpenBulkDelete: remove.handleOpenBulkDelete,
+    handleConfirmBulkDelete: remove.handleConfirmBulkDelete,
+
+    // Create
+    createPanel: create.createPanel,
+    handleCreateUser: create.handleCreateUser,
+    isCreateLoading: create.isCreateLoading,
+
+    // Mobile
     mobileDetailsPanel,
-
-    // Ações
-    handleEditUser,
-    handleSaveUser,
-    handleDeleteUser,
-    handleConfirmDelete,
-    handleCreateUser,
     handleRowClick,
-    deletingId,
 
-    // Exportação
+    // Export
     handleExport,
     isExporting,
     isExportPanelOpen,
@@ -165,15 +117,6 @@ export const useAdminUserManagementActions = ({
     closeExportPanel,
     selectedTheme,
     setSelectedTheme,
-
-    // Carregamentos
-    isEditLoading: isSpecificLoading(ADMIN_USER_MANAGEMENT_LOADING_KEYS.EDIT),
-    isCreateLoading: isSpecificLoading(
-      ADMIN_USER_MANAGEMENT_LOADING_KEYS.CREATE,
-    ),
-    isRemoveLoading: isSpecificLoading(
-      ADMIN_USER_MANAGEMENT_LOADING_KEYS.REMOVE,
-    ),
   } as const;
 };
 

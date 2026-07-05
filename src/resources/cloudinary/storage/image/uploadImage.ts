@@ -1,40 +1,38 @@
-import { CLOUDINARY_CLOUD_NAME, CLOUDINARY_UPLOAD_PRESET } from "../../CloudinaryConfig";
+import { STORAGE_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
+import { UploadContext, UploadResponse } from "../../types/cloudinary.types";
+import { Response } from "@/shared/types/api/response.types";
+import { makeFileRequest } from "@/resources/api/MakeFileRequest";
 
-interface CloudinaryUploadResponse {
-  secure_url: string;
-  public_id: string;
-  original_filename: string;
-  error?: { message: string };
-}
-
+/**
+ * Envia uma imagem para o backend via makeFileRequest.
+ * O backend faz upload no Cloudinary para santaavalia/temp/ e retorna { url, imageId }.
+ *
+ * Chamado diretamente por useImageHandling — que gerencia seu próprio estado de loading.
+ * Para uso com estado React Query, prefira useUploadImage.api.ts.
+ */
 export const uploadImage = async (
-  file: File
-): Promise<{ url: string; publicId: string }> => {
-  try {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+  file: File,
+  context: UploadContext,
+): Promise<UploadResponse> => {
+  console.log("[uploadImage] iniciando", {
+    context,
+    fileName: file.name,
+    fileSize: file.size,
+  });
 
-    const response = await fetch(
-      `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-      {
-        method: "POST",
-        body: formData,
-      }
-    );
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("context", context);
 
-    const data = (await response.json()) as CloudinaryUploadResponse;
+  const response = await makeFileRequest<Response<UploadResponse>>({
+    endpoint: STORAGE_ENDPOINTS.UPLOAD_IMAGE,
+    method: "POST",
+    body: formData,
+  });
 
-    if (!response.ok || !data.secure_url || !data.public_id) {
-      throw new Error(data.error?.message || "Erro ao fazer upload da imagem no Cloudinary");
-    }
-
-    return {
-      url: data.secure_url,
-      publicId: data.public_id,
-    };
-  } catch (error) {
-    console.error("Erro no uploadImage:", error);
-    throw error;
-  }
+  console.log("[uploadImage] concluído", {
+    url: response.data?.url,
+    imageId: response.data?.imageId,
+  });
+  return response.data!;
 };

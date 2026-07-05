@@ -7,7 +7,10 @@ export interface FilterOption<T = string> {
   description?: string;
   count?: number;
 }
+
 export interface FilterControls<T = string> {
-  selected: T;
-  onChange: (value: T) => void;
+  selected: T | undefined;
+  onChange: (value: T | undefined) => void;
+  setSelected?: (v: string | T | null | undefined) => void;
+  reset?: () => void;
 }

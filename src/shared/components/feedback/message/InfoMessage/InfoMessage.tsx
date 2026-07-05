@@ -1,4 +1,4 @@
-import { FC } from "react";
+import { FC, useState } from "react";
 import styles from "./InfoMessage.module.scss";
 import classNames from "classnames";
 import { InfoMessageProps } from "./types";
@@ -7,8 +7,10 @@ import {
   FiCheckCircle,
   FiInfo,
   FiXCircle,
+  FiX,
 } from "react-icons/fi";
 import { IconType } from "react-icons";
+import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 
 const iconMap: Record<string, IconType> = {
   success: FiCheckCircle,
@@ -24,10 +26,20 @@ const InfoMessage: FC<InfoMessageProps> = ({
   className,
   compact = false,
   hasIcon = true,
-  iconSize = 16,
+  iconSize = 20,
+  dismissible = false,
+  onDismiss,
 }) => {
+  const [dismissed, setDismissed] = useState(false);
+
+  if (dismissed) return null;
 
   const IconComponent = iconMap[variant] || FiInfo;
+
+  const handleDismiss = () => {
+    setDismissed(true);
+    onDismiss?.();
+  };
 
   return (
     <div
@@ -35,24 +47,35 @@ const InfoMessage: FC<InfoMessageProps> = ({
         styles.container,
         styles[variant],
         compact && styles.compact,
+        dismissible && styles.hasDismiss,
         className,
       )}
     >
-      {hasIcon && (
-        <div className={styles.icon}>
-          {IconComponent && (
-            <IconComponent color={"currentColor"} size={iconSize} />
-          )}
-        </div>
-      )}
-      <div className={styles.texts}>
-        {title && !compact && <strong className={styles.title}>{title}</strong>}
-        {description && (
-          <p className={styles.description}>
-            {compact && !title ? description : description}
-          </p>
+      <div className={styles.content}>
+        {hasIcon && (
+          <div className={styles.icon}>
+            <IconComponent color="currentColor" size={iconSize} />
+          </div>
         )}
+        <div className={styles.texts}>
+          {title && <strong className={styles.title}>{title}</strong>}
+          {description && <p className={styles.description}>{description}</p>}
+        </div>
       </div>
+
+      {dismissible && (
+        <IconToggleButton
+          className={"toggle-compact-responsive"}
+          icon={FiX}
+          iconSize={14}
+          ariaLabel="Fechar mensagem"
+          scheme="neutral"
+          variant="ghost"
+          size={compact ? "xs" : "sm"}
+          radius="circle"
+          onClick={handleDismiss}
+        />
+      )}
     </div>
   );
 };

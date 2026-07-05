@@ -1,20 +1,21 @@
 import styles from "./AwaitingApprovalPage.module.scss";
 import AwaitingApprovalHeader from "./components/AwaitingApprovalHeader";
 import AwaitingApprovalBanner from "./components/AwaitingApprovalBanner";
-import ApprovalRequestForm from "./components/ApprovalRequestForm";
+import AccountValidationRequestForm from "./components/AccountValidationRequestForm";
 import ApprovalRequestedState from "./components/ApprovalRequestedState";
+import ApprovalRequestAlreadySentState from "../../components/ApprovalRequestAlreadySentState";
 import SignOutMessage from "../../components/SignOutMessage";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import MainPaths from "@/shared/constants/paths/mainPaths";
 import { useApprovalRequestHandler } from "@/features/access/hooks/useApprovalRequestHandler";
-import { useUser } from "@/app/contexts/global/user/UserContext";
 
 const AwaitingApprovalPage = () => {
-  const { user } = useUser();
-  const { requestLoading, requestStatus, handleSendApprovalRequest } =
+  const { submitStatus, isLoading, handleSendApprovalRequest } =
     useApprovalRequestHandler();
 
-  const hasSent = requestStatus === "sent" || requestStatus === "pending";
+  const showForm = submitStatus === "idle";
+  const showSent = submitStatus === "sent";
+  const showAlreadySent = submitStatus === "already_sent";
 
   return (
     <div className={styles.container}>
@@ -22,25 +23,47 @@ const AwaitingApprovalPage = () => {
         <AwaitingApprovalHeader />
 
         <div className={styles.card}>
-          {hasSent ? (
+          {showForm && (
+            <>
+              <AwaitingApprovalBanner />
+              <div className={styles.divider} />
+              <AccountValidationRequestForm
+                onSubmit={handleSendApprovalRequest}
+                isLoading={isLoading}
+                showSignOut
+              />
+            </>
+          )}
+
+          {showSent && (
             <>
               <ApprovalRequestedState />
               <div className={styles.buttonGroup}>
-                <ButtonLink to={MainPaths.ROOT} scheme="primary" variant="glass">
+                <ButtonLink
+                  to={MainPaths.ROOT}
+                  scheme="primary"
+                  variant="glass"
+                >
                   Voltar ao Início
                 </ButtonLink>
               </div>
               <SignOutMessage />
             </>
-          ) : (
+          )}
+
+          {showAlreadySent && (
             <>
-              <AwaitingApprovalBanner />
-              <div className={styles.divider} />
-              <ApprovalRequestForm
-                onSubmit={handleSendApprovalRequest}
-                isLoading={requestLoading.loading}
-                userEmail={user?.email}
-              />
+              <ApprovalRequestAlreadySentState size="lg" />
+              <div className={styles.buttonGroup}>
+                <ButtonLink
+                  to={MainPaths.ROOT}
+                  scheme="primary"
+                  variant="glass"
+                >
+                  Voltar ao Início
+                </ButtonLink>
+              </div>
+              <SignOutMessage />
             </>
           )}
         </div>

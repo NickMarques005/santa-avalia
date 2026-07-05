@@ -1,0 +1,17 @@
+// EditEventGeneralPage/EditEventGeneralPage.module.scss
+// Apenas overrides responsivos — SectionGrid não usa inline style aqui,
+// então não é necessário !important.
+
+.mainGrid {
+  grid-template-columns: 55% 1fr;
+  align-items: start;
+
+  @include is-tablet-large-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rightColumn {
+  grid-template-columns: 1fr;
+
+}

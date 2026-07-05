@@ -1,8 +1,10 @@
+import { IconType } from "react-icons";
+
 export interface AppUserStatusFilterProps {
   categories: Array<{
     label: string;
     value: string;
-    icon: ReactNode;
+    icon: IconType;
   }>;
   selected: string;
   onSelect: (value: string) => void;

@@ -1,10 +1,13 @@
-import { NotificationType, NotificationTypeProps } from "../types";
+import { NotificationType } from "@/shared/types/features/notification/notification.types";
+import { NotificationTypeProps } from "../types";
 import {
   FaArrowsRotate,
   FaCalendarDay,
+  FaCalendarPlus,
+  FaUserPen,
   FaFileLines,
   FaMessage,
-  FaUserPlus,
+  FaEnvelope
 } from "react-icons/fa6";
 
 export const notificationTypeOptions: Record<
@@ -20,8 +23,14 @@ export const notificationTypeOptions: Record<
   event: {
     icon: FaCalendarDay,
   },
+  event_invitation: {
+    icon: FaCalendarPlus,
+  },
   solicitation: {
-    icon: FaUserPlus,
+    icon: FaEnvelope,
+  },
+  account: {
+    icon: FaUserPen,
   },
   update: {
     icon: FaArrowsRotate,

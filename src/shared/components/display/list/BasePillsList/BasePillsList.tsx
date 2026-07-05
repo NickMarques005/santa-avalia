@@ -2,9 +2,9 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
 import styles from "./BasePillsList.module.scss";
-import Pagination from "@/shared/components/navigation/Pagination";
 import type { BasePillsListProps } from "./types";
 import SkeletonPillList from "@/shared/components/feedback/skeleton/list/SkeletonPillList";
+import Pagination from "@/shared/components/navigation/pagination/BasePagination";
 
 function BasePillsListInner<T extends { id: string }>({
   items = [],

@@ -5,7 +5,10 @@ import buttonStyles from "@/shared/components/controls/toggle/button/Button/Butt
 import { IconToggleButtonProps } from "./types";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 
-const IconToggleButton = React.forwardRef<HTMLButtonElement, IconToggleButtonProps>(
+const IconToggleButton = React.forwardRef<
+  HTMLButtonElement,
+  IconToggleButtonProps
+>(
   (
     {
       icon: Icon,
@@ -22,6 +25,7 @@ const IconToggleButton = React.forwardRef<HTMLButtonElement, IconToggleButtonPro
       style,
       disabled = false,
       isLoading = false,
+      spinOnLoading = false,
     },
     ref,
   ) => {
@@ -53,11 +57,19 @@ const IconToggleButton = React.forwardRef<HTMLButtonElement, IconToggleButtonPro
           onClick?.(e);
         }}
       >
-        <span className={styles.iconWrap} aria-hidden={isLoading}>
-          {!isLoading && Icon && <Icon size={iconSize} color="currentColor" />}
+        <span
+          className={clsx(
+            styles.iconWrap,
+            spinOnLoading && isLoading && styles.spinning,
+          )}
+          aria-hidden={isLoading && !spinOnLoading}
+        >
+          {(spinOnLoading || !isLoading) && Icon && (
+            <Icon size={iconSize} color="currentColor" />
+          )}
         </span>
 
-        {isLoading && (
+        {!spinOnLoading && isLoading && (
           <span
             className={styles.loaderOverlay}
             role="status"

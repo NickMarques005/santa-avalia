@@ -32,6 +32,7 @@ export interface ProjectBase {
   submissionDate?: string | null; // ISO string
   compactDisciplines?: DisciplineItem[];
   evaluationIds?: string[];
+  avatarUrl?: string;
 }
 
 /** Projeto com audit (createdAt/updatedAt) */

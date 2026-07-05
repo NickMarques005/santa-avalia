@@ -49,8 +49,12 @@
   background-color: transparent;
   font-size: $font-size-sm;
   font-weight: 500;
-  color: #635b5b;
+  color: #111827;
   outline: none;
+
+  &:focus-visible {
+    outline: none;
+  }
 
   &::placeholder {
     color: #c8c2c2;
@@ -67,7 +71,6 @@
     transition: background-color 5000s ease-in-out 0s;
   }
 
-  // Tamanhos de fonte
   &.fontSize-xs {
     font-size: $font-size-xs;
   }

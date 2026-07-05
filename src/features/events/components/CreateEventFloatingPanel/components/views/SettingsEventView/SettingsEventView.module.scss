@@ -1,0 +1,35 @@
+.viewContainer {
+  flex-grow: 1;
+  overflow-y: auto;
+  position: relative;
+  @include app-scrollbar;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrapper {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1rem;
+  gap: $spacing-lg;
+}
+
+.gridGroup {
+  display: grid;
+  gap: $spacing-lg;
+  width: 100%;
+  min-width: 0;
+}
+
+@include is-mobile-large-down {
+  .wrapper {
+    padding: 0.75rem;
+  }
+}
+
+@include is-mobile-down {
+  .wrapper {
+    padding: 0.5rem;
+  }
+}

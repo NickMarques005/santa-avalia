@@ -1,5 +1,5 @@
 import React from "react";
-import UserNotificationsPopover from "@/features/notifications/components/UserNotificationsPopover";
+import NotificationController from "@/features/notifications/controller/NotificationController";
 import UserMenuPopover from "@/shared/components/navigation/UserMenuPopover/UserMenuPopover";
 import AwaitingApprovalPopover from "@/shared/components/overlay/popover/AwaitingApprovalPopover";
 import { MainOverlaysContainerProps } from "./types";
@@ -25,6 +25,7 @@ const MainOverlaysContainer: React.FC<MainOverlaysContainerProps> = ({
         triggerRef={awaitingApprovalTriggerRef}
         name={user.name}
         email={user.email}
+        avatarUri={user.avatar}
         status={user.status as "awaiting_approval"}
         placement="bottom-end"
       />
@@ -33,7 +34,7 @@ const MainOverlaysContainer: React.FC<MainOverlaysContainerProps> = ({
 
   return (
     <>
-      <UserNotificationsPopover
+      <NotificationController
         isOpen={notificationsOpen}
         onClose={onNotificationsClose}
         triggerRef={notificationsTriggerRef}

@@ -15,8 +15,10 @@ import {
   MdGroups,
   MdNotifications,
   MdSecurity,
+  MdTune,
   MdUpload,
 } from "react-icons/md";
+
 export const SETTINGS_VIEWS = {
   GROUPS: "groups",
   VISIBILITY: "visibility",
@@ -31,12 +33,15 @@ export const SETTINGS_VIEWS = {
   FEEDBACK: "feedback",
   COLLABORATION: "collaboration",
   SECURITY: "security",
+  ADVANCED: "advanced",
 } as const;
+
 export type SettingsViewType =
   (typeof SETTINGS_VIEWS)[keyof typeof SETTINGS_VIEWS];
 
 // Metadados de cada view
 export type SettingsViewMeta<T extends string> = ViewMeta<T>;
+
 export const SETTINGS_VIEW_METADATA: Record<
   SettingsViewType,
   SettingsViewMeta<SettingsViewType>
@@ -121,5 +126,11 @@ export const SETTINGS_VIEW_METADATA: Record<
     title: "Segurança & Compliance",
     description: "Configurações de auditoria e exportação de dados.",
     icon: MdSecurity,
+  },
+  [SETTINGS_VIEWS.ADVANCED]: {
+    id: SETTINGS_VIEWS.ADVANCED,
+    title: "Configurações Avançadas",
+    description: "Congelar, duplicar, exportar e excluir o evento.",
+    icon: MdTune,
   },
 };

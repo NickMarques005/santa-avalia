@@ -1,138 +1,119 @@
-import { UserRole } from "../../auth/userRole.types";
-import {
-  EventInvitationStatus,
-  EventInvitationType,
-} from "../invitation/eventInvitation.types";
-
-/**
- * Autor da notificação
- */
-export interface ActorData {
+// Representa um usuário referenciado dentro do conteúdo de uma notificação
+export interface NotificationAppUser {
   id: string;
   name: string;
-  avatar?: string;
-  role: UserRole;
+  avatarUrl?: string;
 }
 
-/**
- * Tipos de notificação
- *  */
 export type NotificationType =
   | "chat"
   | "form"
   | "event"
   | "solicitation"
+  | "update"
+  | "account"
+  | "event_invitation";
+
+export type FormNotificationAction =
+  | "message"
+  | "edit"
+  | "member_invite"
+  | "duplicate"
+  | "transform_template"
+  | "submit"
   | "update";
 
-/**
- * Ações possíveis em uma notificação de formulário
- */
-export type FormNotificationAction =
-  | "message" // nova mensagem no chat do formulário
-  | "edit" // alteração feita no formulário
-  | "member_invite" // convite de novo membro
-  | "duplicate" // duplicação do formulário
-  | "transform_template" // transformar em template de formulário
-  | "submit" // envia formulário
-  | "update"; // atualiza formulário
+export type AccountNotificationAction =
+  | "account_created"
+  | "account_deactivated"
+  | "role_changed"
+  | "status_changed";
 
-/**
- * Dados comuns a todas as notificações
- */
 interface BaseNotificationContent {
-  redirectTo?: string; // rota para redirecionamento
-  metadata?: Record<string, any>; // dados adicionais genéricos
+  redirectTo?: string;
+  metadata?: Record<string, unknown>;
 }
 
-/**
- * Conteúdo para notificação de chat
- */
 export interface ChatNotificationData extends BaseNotificationContent {
-  actor: ActorData;
+  sender: NotificationAppUser;
   messagePreview?: string;
   conversationId: string;
 }
 
-/**
- * Conteúdo para notificação de formulários
- */
 export interface FormNotificationData extends BaseNotificationContent {
   formId: string;
   formTitle?: string;
   action: FormNotificationAction;
-  // Dados opcionais por tipo de ação
-  actor?: ActorData; // para "message" ou "edit"
-  messagePreview?: string; // para "message"
-  changedFields?: string[]; // para "edit"
+  sender?: NotificationAppUser;
+  messagePreview?: string;
+  invite?: {
+    invitedById: string;
+    invitedByName: string;
+    inviteeEmail: string;
+  };
+  changedFields?: string[];
 }
 
-/**
- *  Conteúdo para notificação de evento
- */
 export interface EventNotificationData extends BaseNotificationContent {
   eventId: string;
   eventName: string;
-  eventDate: string;
-  eventLocation?: string;
-}
-
-/**
- * Conteúdo para notificação de convite de evento
- */
-export interface EventInvitationNotificationData extends BaseNotificationContent {
-  invitationId: string;
-  invitationType: EventInvitationType;
-  eventId: string;
-  eventName: string;
   eventDate?: string;
-  eventImage?: string;
-
-  // Quem está fazendo a ação
-  actor: {
-    id: string;
-    name: string;
-    avatar?: string;
-  };
-
-  status: EventInvitationStatus;
-
-  // Rotas de ação rápida (para toast/popup)
-  acceptAction?: string; // URL para aceitar
-  rejectAction?: string; // URL para rejeitar
+  eventLocation?: string;
+  actor?: NotificationAppUser;
 }
 
-/**
- * Conteúdo para notificação de solicitação
- */
 export interface SolicitationNotificationData extends BaseNotificationContent {
   solicitationId: string;
   solicitationStatus: "pending" | "approved" | "rejected";
+  solicitationType?: string;
+  rejectionReason?: string;
 }
 
-/**
- * Conteúdo para notificação de atualização
- */
 export interface UpdateNotificationData extends BaseNotificationContent {
   version: string;
   changelogUrl?: string;
   important?: boolean;
 }
 
-/**
- * Mapeamento dos tipos de notificação
- */
+export interface AccountNotificationData extends BaseNotificationContent {
+  action: AccountNotificationAction;
+  previousRole?: string;
+  newRole?: string;
+  newStatus?: string;
+}
+
+export interface EventInvitationNotificationData extends BaseNotificationContent {
+  invitationId: string;
+  eventId: string;
+  eventName: string;
+  invitedBy: NotificationAppUser;
+}
+
 export type NotificationContentMap = {
   chat: ChatNotificationData;
   form: FormNotificationData;
   event: EventNotificationData;
   solicitation: SolicitationNotificationData;
   update: UpdateNotificationData;
+  account: AccountNotificationData;
   event_invitation: EventInvitationNotificationData;
 };
 
 /**
- * Propriedades específicas da notificação
+ * Define quais tipos requerem ação explícita do usuário.
+ * true  → permanece não lida até ação manual
+ * false → marcada como lida automaticamente ao entrar no viewport
  */
+export const NOTIFICATION_REQUIRES_ACTION: Record<NotificationType, boolean> = {
+  chat: false,
+  form: false,
+  event: false,
+  solicitation: true,
+  update: false,
+  account: false,
+  event_invitation: true,
+};
+
 export interface NotificationProperties<
   T extends NotificationType = NotificationType,
 > {
@@ -140,19 +121,53 @@ export interface NotificationProperties<
   content: NotificationContentMap[T];
 }
 
-/**
- * Estrutura principal da notificação
- */
-export interface NotificationStructure<
+export interface NotificationData<
   T extends NotificationType = NotificationType,
 > {
   id: string;
   title: string;
   message?: string;
   read: boolean;
-  readAt?: string;
+  readAt: string | null;
+  requiresAction: boolean;
   properties: NotificationProperties<T>;
-  new?: boolean;
   createdAt: string;
   updatedAt?: string;
 }
+
+export interface ListNotificationsResult {
+  notifications: NotificationData[];
+  meta: {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+    unread: number;
+  };
+}
+
+// Eixo 1: status de leitura
+export type NotificationReadFilter = "all" | "unread";
+
+// Eixo 2: categoria (agrupa tipos relacionados)
+export type NotificationCategoryFilter =
+  | "all"
+  | "events"
+  | "requests"
+  | "forms"
+  | "others";
+
+/**
+ * Mapeia cada categoria para os NotificationType que ela agrupa.
+ * Usado tanto no frontend (filtro local de fallback) quanto para
+ * construir o query param `types` enviado ao backend.
+ */
+export const CATEGORY_FILTER_TYPE_MAP: Record<
+  Exclude<NotificationCategoryFilter, "all">,
+  NotificationType[]
+> = {
+  events: ["event", "event_invitation"],
+  requests: ["solicitation"],
+  forms: ["form"],
+  others: ["update", "account", "chat"],
+};

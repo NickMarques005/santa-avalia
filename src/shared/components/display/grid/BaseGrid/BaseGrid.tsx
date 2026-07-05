@@ -4,7 +4,7 @@ import clsx from "clsx";
 import styles from "./BaseGrid.module.scss";
 import SkeletonCardGrid from "../../../feedback/skeleton/grid/SkeletonCardGrid";
 import type { BaseGridProps } from "./types";
-import Pagination from "../../../navigation/Pagination";
+import Pagination from "@/shared/components/navigation/pagination/BasePagination";
 
 const BaseGrid = <T extends object>({
   items,

@@ -1,12 +1,14 @@
 import React from "react";
-import EmptyListFallback from "@/shared/components/feedback/empty-state/EmptyListFallback";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { FaChartSimple } from "react-icons/fa6";
 
 const EmptyReportTemplateFallback: React.FC = () => {
   return (
-    <EmptyListFallback
-      icon={FaChartSimple}
-      message="Nenhum template de relatório encontrado."
+    <EmptyStateFallback
+      icon={<FaChartSimple />}
+      title="Nenhum template de relatório encontrado."
+      size="small"
+      variant="minimal"
     />
   );
 };

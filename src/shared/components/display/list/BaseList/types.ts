@@ -1,4 +1,4 @@
-import { PaginationVariant } from "@/shared/components/navigation/Pagination/types";
+import { PaginationVariant } from "@/shared/types/navigation/page.navigation.types";
 import { ReactNode, CSSProperties } from "react";
 
 export interface BaseListProps<T extends object> {
@@ -18,7 +18,9 @@ export interface BaseListProps<T extends object> {
   loadMore?: () => void;
   hasMore?: boolean;
   isLoadingMore?: boolean;
-  manualLoadComponent?: ReactNode | ((onClick: () => void, isLoading: boolean) => ReactNode);
+  manualLoadComponent?:
+    | ReactNode
+    | ((onClick: () => void, isLoading: boolean) => ReactNode);
   autoLoadLimit?: number;
   loadMoreDebounceMs?: number;
   containerClassName?: string;
@@ -36,4 +38,6 @@ export interface BaseListProps<T extends object> {
   paginationShowFirstLast?: boolean;
   paginationVariant?: PaginationVariant;
   skeletonCardHeight?: string;
+  leftSidebarRenderer?: (item: T, index: number) => ReactNode;
+  leftSidebarWidth?: number;
 }

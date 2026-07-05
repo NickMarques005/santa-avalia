@@ -1,8 +1,21 @@
+import { EventPeriodSummary } from "@/shared/types/features/event/event.view.types";
 import type { EventPeriod } from "@/shared/types/features/period/period.types";
 
+type PeriodInput = EventPeriod | EventPeriodSummary | null | undefined;
+
 const MONTHS_PT = [
-  "Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
-  "Jul", "Ago", "Set", "Out", "Nov", "Dez",
+  "Jan",
+  "Fev",
+  "Mar",
+  "Abr",
+  "Mai",
+  "Jun",
+  "Jul",
+  "Ago",
+  "Set",
+  "Out",
+  "Nov",
+  "Dez",
 ];
 
 function formatDate(iso: string): string {
@@ -18,7 +31,7 @@ function formatDate(iso: string): string {
  *   "22 Mai 2025" (evento de um dia)
  *   null (sem período)
  */
-export function formatEventPeriodLabel(period?: EventPeriod | null): string | null {
+export function formatEventPeriodLabel(period?: PeriodInput): string | null {
   if (!period?.startDate) return null;
 
   const start = formatDate(period.startDate);
@@ -38,8 +51,16 @@ export function formatEventPeriodLabel(period?: EventPeriod | null): string | nu
  * Retorna apenas o horário de início do primeiro slot, se disponível.
  * Exemplo: "09:00"
  */
-export function formatEventStartTime(period?: EventPeriod | null): string | null {
-  if (!period?.slots?.length) return null;
-  const first = period.slots[0];
-  return first.startTime ?? null;
+export function formatEventStartTime(period?: PeriodInput): string | null {
+  if (!period) return null;
+
+  // EventPeriodSummary tem startTime direto
+  if ("startTime" in period && period.startTime) return period.startTime;
+
+  // EventPeriod tem slots
+  if ("slots" in period && period.slots?.length) {
+    return period.slots[0].startTime ?? null;
+  }
+
+  return null;
 }

@@ -1,8 +1,7 @@
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
+import { MyEventItem } from "@/shared/types/features/event/event.item.types";
 
 export interface MyEventsGridProps {
-  events: AcademicEvent[];
-  // virtualized/grid controls
+  events: MyEventItem[];
   itemMinWidth?: number;
   gap?: number;
   initialLoading?: boolean;
@@ -10,5 +9,5 @@ export interface MyEventsGridProps {
   isLoadingMore?: boolean;
   loadMore?: () => void;
   isFilterActive?: boolean;
-  onSelectEvent: (event: AcademicEvent) => void;
+  onSelectEvent?: (event: MyEventItem) => void;
 }

@@ -25,7 +25,7 @@ const ConversationsSection: React.FC<ConversationsSectionProps> = ({
         <ActionDropdown
           actions={eventConversationActionDropdownOptions}
           onSelect={onAction}
-          variant="toggle-icon-light"
+          buttonScheme="neutral"
           ariaLabel="Mais ações"
           iconSize={20}
         />

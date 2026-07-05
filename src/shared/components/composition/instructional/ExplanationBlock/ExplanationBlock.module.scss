@@ -1,62 +1,75 @@
 .blockWrapper {
   display: flex;
   flex-direction: column;
-  text-align: center;
   padding-block: $spacing-xs;
-  gap: $spacing-sm;
+  gap: $spacing-xs;
+
+  &.align_left {
+    text-align: left;
+  }
+
+  &.align_center {
+    text-align: center;
+  }
+
+  &.align_right {
+    text-align: right;
+  }
 
   &.light {
     .title {
-      color: white;
+      color: #ffffff;
     }
 
     .subTitle {
-      color: rgb(214, 200, 200);
+      color: rgba(232, 220, 220, 0.9);
     }
   }
 
   &.default {
     .title {
-        color: #000000;
+      color: #0f1117;
     }
 
     .subTitle {
-        color: #a4adc0;
+      color: #7c8290;
     }
   }
 }
 
 .title {
-  font-size: $font-size-3xl;
   margin: 0;
-  line-height: 1;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 
   &.title_sm {
-    font-size: $font-size-2xl;
+    font-size: $font-size-lg;
   }
 
   &.title_md {
-    font-size: $font-size-3xl;
+    font-size: $font-size-2xl;
   }
 
   &.title_lg {
-    font-size: $font-size-4xl;
+    font-size: 1.85rem;
   }
 }
 
 .subTitle {
-  font-size: $font-size-md;
-  font-weight: 500;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
 
   &.subTitle_sm {
-    font-size: $font-size-sm;
+    font-size: $font-size-xs;
   }
 
   &.subTitle_md {
-    font-size: $font-size-md;
+    font-size: $font-size-sm;
   }
 
   &.subTitle_lg {
-    font-size: $font-size-lg;
+    font-size: $font-size-md;
   }
 }

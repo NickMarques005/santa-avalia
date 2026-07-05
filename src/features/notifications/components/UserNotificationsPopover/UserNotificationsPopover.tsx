@@ -3,7 +3,6 @@ import styles from "./UserNotificationsPopover.module.scss";
 import BasePopover from "@/shared/components/overlay/popover/BasePopover";
 import { UserNotificationsPopoverProps } from "./types";
 import BaseNotificationsContent from "../BaseNotificationsContent/BaseNotificationsContent";
-import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext";
 
 const UserNotificationsPopover: React.FC<UserNotificationsPopoverProps> = ({
   isOpen,
@@ -11,9 +10,24 @@ const UserNotificationsPopover: React.FC<UserNotificationsPopoverProps> = ({
   triggerRef,
   style,
   placement = "bottom-end",
+  notifications,
+  isLoading,
+  isFetching,
+  isLoadingMore,
+  hasNextPage,
+  isMarkingAsRead,
+  isMarkingAllAsRead,
+  unreadCount,
+  onMarkAsRead,
+  onMarkAllAsRead,
+  onMarkBatchAsRead,
+  onLoadMore,
+  onRefetch,
+  categoryFilter,
+  readFilter,
+  onCategoryFilterChange,
+  onReadFilterChange,
 }) => {
-  const { notifications } = useNotifications();
-
   return (
     <BasePopover
       isOpen={isOpen}
@@ -29,6 +43,22 @@ const UserNotificationsPopover: React.FC<UserNotificationsPopoverProps> = ({
       <BaseNotificationsContent
         onClose={onClose}
         notifications={notifications}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        isLoadingMore={isLoadingMore}
+        hasNextPage={hasNextPage}
+        isMarkingAsRead={isMarkingAsRead}
+        isMarkingAllAsRead={isMarkingAllAsRead}
+        unreadCount={unreadCount}
+        onMarkAsRead={onMarkAsRead}
+        onMarkAllAsRead={onMarkAllAsRead}
+        onMarkBatchAsRead={onMarkBatchAsRead}
+        onLoadMore={onLoadMore}
+        onRefetch={onRefetch}
+        categoryFilter={categoryFilter}
+        readFilter={readFilter}
+        onCategoryFilterChange={onCategoryFilterChange}
+        onReadFilterChange={onReadFilterChange}
       />
     </BasePopover>
   );

@@ -58,7 +58,7 @@ const RoleToggleGroup: React.FC<RoleToggleGroupProps> = ({
               {Icon ? (
                 <div className={styles.iconWrap}>
                   {Icon && (
-                    <Icon size={16} color={active ? "white" : "#666"} />
+                    <Icon size={18} color={active ? "white" : "#666"} />
                   )}
                 </div>
               ) : (

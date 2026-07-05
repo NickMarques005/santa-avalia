@@ -34,7 +34,6 @@ const EventMemberGroupControls: FC<EventMemberGroupControlsProps> = ({
               : defaultMemberActionDropdownOptions
           }
           onSelect={handleChange}
-          variant="toggle-icon-light"
           ariaLabel="Mais ações"
           iconSize={20}
         />

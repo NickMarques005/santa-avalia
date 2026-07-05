@@ -43,10 +43,10 @@ const EditEventResourcesStructure: React.FC = () => {
     _value: EditResourceNavType,
     resourcePath: string,
   ) => {
-    if (!currentEvent?.slug) return;
+    if (!currentEvent?.event.slug) return;
 
     // Constrói o path absoluto completo
-    const absolutePath = `/${AppPaths.ROOT}/${EventPaths.ROOT}/${CurrentEventEditPaths.EDIT_ROUTE}/${currentEvent.slug}/${CurrentEventEditPaths.RESOURCES}/${resourcePath}`;
+    const absolutePath = `/${AppPaths.ROOT}/${EventPaths.ROOT}/${CurrentEventEditPaths.EDIT_ROUTE}/${currentEvent.event.slug}/${CurrentEventEditPaths.RESOURCES}/${resourcePath}`;
     navigate(absolutePath);
   };
   return (
@@ -74,7 +74,8 @@ const EditEventResourcesStructure: React.FC = () => {
                 label="Criar Novo Recurso"
                 icon={LuPlus}
                 iconSize={18}
-                variant="action"
+                buttonVariant="outline"
+                buttonScheme="action"
                 actions={eventResourceActionDropdownOptions}
                 onSelect={handleCreateEventResource}
                 ariaLabel="Criar novo recurso do evento"

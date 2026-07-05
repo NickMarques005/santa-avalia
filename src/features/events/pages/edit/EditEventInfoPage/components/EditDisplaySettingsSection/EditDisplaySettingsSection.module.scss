@@ -1,0 +1,92 @@
+.sectionWrapper {
+    width: 100%;
+}
+
+.settingsList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.settingRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0.85rem;
+    background: #fff;
+    border: 1px solid rgba(229, 231, 235, 0.8);
+    border-radius: 10px;
+    transition: border-color 160ms, box-shadow 160ms;
+
+    &:hover {
+        border-color: #e0e2e6;
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+    }
+}
+
+.settingLeft {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+}
+
+// Design premium — camadas de profundidade sem gradient
+.settingIconBox {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    // fundo base
+    background: #f4f5f7;
+    // borda interna sutil — dá o efeito "inset" sem sombra
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+        0 1px 2px rgba(0, 0, 0, 0.07);
+    color: #6b7280;
+    transition: background 160ms, box-shadow 160ms, color 160ms;
+
+    .settingRow:hover & {
+        background: #eceef1;
+        color: #374151;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.85),
+            inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+            0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+}
+
+.settingText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.settingLabel {
+    font-size: 0.855rem;
+    font-weight: 600;
+    color: #1f2937;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.settingDescription {
+    font-size: 0.73rem;
+    color: #9ca3af;
+    line-height: 1.3;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

@@ -1,11 +1,14 @@
-import EmptyListFallback from "@/shared/components/feedback/empty-state/EmptyListFallback";
+import React from "react";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { LuClipboardX } from "react-icons/lu";
 
-const EmptyMyEvaluationFallback = () => {
+const EmptyMyEvaluationFallback: React.FC = () => {
   return (
-    <EmptyListFallback
-      icon={LuClipboardX}
-      message="Nenhuma avaliação encontrada."
+    <EmptyStateFallback
+      icon={<LuClipboardX />}
+      title="Nenhuma avaliação encontrada."
+      size="small"
+      variant="minimal"
     />
   );
 };

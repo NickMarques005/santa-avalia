@@ -6,8 +6,10 @@ export const mockAppUsers: AppUser[] = [
     name: "Maria Silva",
     username: "maria.silva",
     email: "maria.silva@uni.edu",
-    avatar: "https://res.cloudinary.com/dn5fb092n/image/upload/v1756151843/p6ikonzwc1c2f2zk1ov6.jpg",
+    avatar:
+      "https://res.cloudinary.com/dn5fb092n/image/upload/v1756151843/p6ikonzwc1c2f2zk1ov6.jpg",
     role: "avaliador",
+    status: "active",
   },
   {
     id: "u2",
@@ -16,6 +18,7 @@ export const mockAppUsers: AppUser[] = [
     email: "joao.pereira@empresa.com",
     avatar: "",
     role: "gerente",
+    status: "active",
   },
   {
     id: "u3",
@@ -23,7 +26,8 @@ export const mockAppUsers: AppUser[] = [
     username: "laura.costa",
     email: "laura.costa@escola.edu",
     avatar: "",
-    role: "administrador"
+    role: "administrador",
+    status: "active",
   },
   {
     id: "u4",
@@ -32,6 +36,7 @@ export const mockAppUsers: AppUser[] = [
     email: "carlos.edu@org.com",
     avatar: "",
     role: "administrador",
+    status: "active",
   },
   {
     id: "u5",
@@ -40,6 +45,7 @@ export const mockAppUsers: AppUser[] = [
     email: "ana.clara@instituto.org",
     avatar: "",
     role: "gerente",
+    status: "active",
   },
   {
     id: "u6",
@@ -48,6 +54,7 @@ export const mockAppUsers: AppUser[] = [
     email: "felipe.andrade@corp.com",
     avatar: "",
     role: "avaliador",
+    status: "active",
   },
   {
     id: "u7",
@@ -56,6 +63,7 @@ export const mockAppUsers: AppUser[] = [
     email: "beatriz.ramos@uni.edu",
     avatar: "",
     role: "avaliador",
+    status: "active",
   },
   {
     id: "u8",
@@ -64,6 +72,7 @@ export const mockAppUsers: AppUser[] = [
     email: "rafael.gomes@empresa.com",
     avatar: "",
     role: "gerente",
+    status: "active",
   },
   {
     id: "u9",
@@ -72,6 +81,7 @@ export const mockAppUsers: AppUser[] = [
     email: "carolina.nunes@escola.edu",
     avatar: "",
     role: "avaliador",
+    status: "active",
   },
   {
     id: "u10",
@@ -80,6 +90,7 @@ export const mockAppUsers: AppUser[] = [
     email: "gustavo.lima@org.com",
     avatar: "",
     role: "avaliador",
+    status: "active",
   },
   {
     id: "u11",
@@ -87,7 +98,8 @@ export const mockAppUsers: AppUser[] = [
     username: "patricia.meireles",
     email: "patricia.meireles@uni.edu",
     avatar: "",
-    role: "administrador"
+    role: "administrador",
+    status: "active",
   },
   {
     id: "u12",
@@ -96,6 +108,7 @@ export const mockAppUsers: AppUser[] = [
     email: "mateus.rocha@empresa.com",
     avatar: "",
     role: "avaliador",
+    status: "active",
   },
   {
     id: "u13",
@@ -104,6 +117,7 @@ export const mockAppUsers: AppUser[] = [
     email: "bianca.faria@instituto.org",
     avatar: "",
     role: "gerente",
+    status: "active",
   },
   {
     id: "u14",
@@ -112,6 +126,7 @@ export const mockAppUsers: AppUser[] = [
     email: "diego.alves@org.com",
     avatar: "",
     role: "avaliador",
+    status: "active",
   },
   {
     id: "u15",
@@ -120,5 +135,6 @@ export const mockAppUsers: AppUser[] = [
     email: "livia.moreira@uni.edu",
     avatar: "",
     role: "administrador",
+    status: "active",
   },
 ];

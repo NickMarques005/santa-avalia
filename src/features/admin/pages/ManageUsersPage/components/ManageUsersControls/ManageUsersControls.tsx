@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import styles from "./ManageUsersControls.module.scss";
 import { ManageUsersControlsProps } from "./types";
 import AppUserStatusFilter from "../AppUserStatusFilter";
@@ -13,17 +13,9 @@ import { CompleteAdminManageUserPaths } from "@/shared/constants/paths/app/admin
 import ButtonLinkWithBadge from "@/shared/components/controls/toggle/link/ButtonLinkWithBadge";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
+import { PiSelectionBold, PiSelectionSlashBold } from "react-icons/pi";
 
-type ManageUsersActionType = "export";
-
-const manageUsersActions: ActionDropdownOption<ManageUsersActionType>[] = [
-  {
-    label: "Exportar",
-    value: "export",
-    icon: LuDownload,
-    variant: "default",
-  },
-];
+type ManageUsersActionType = "export" | "select_users" | "exit_selection";
 
 const ManageUsersControls: React.FC<ManageUsersControlsProps> = ({
   categories,
@@ -35,11 +27,48 @@ const ManageUsersControls: React.FC<ManageUsersControlsProps> = ({
   onCreateUser,
   onExport,
   isExporting = false,
+  pendingRequestCount = 0,
+  selectionMode = false,
+  selectionCount = 0,
+  onEnterSelectionMode,
+  onExitSelectionMode,
+  onBulkDelete,
 }) => {
   const { isTabletSmallDown } = useResponsive();
 
+  // Recalcula as opções conforme o modo de seleção
+  const manageUsersActions = useMemo<
+    ActionDropdownOption<ManageUsersActionType>[]
+  >(
+    () => [
+      {
+        label: "Exportar",
+        value: "export",
+        icon: LuDownload,
+        variant: "default",
+        hasBottomDivider: true,
+      },
+      selectionMode
+        ? {
+            label: "Sair da seleção",
+            value: "exit_selection",
+            icon: PiSelectionSlashBold,
+            variant: "danger",
+          }
+        : {
+            label: "Selecionar usuários",
+            value: "select_users",
+            icon: PiSelectionBold,
+            variant: "default",
+          },
+    ],
+    [selectionMode],
+  );
+
   const handleActionSelect = (value: ManageUsersActionType) => {
     if (value === "export") onExport?.();
+    if (value === "select_users") onEnterSelectionMode?.();
+    if (value === "exit_selection") onExitSelectionMode?.();
   };
 
   return (
@@ -51,10 +80,11 @@ const ManageUsersControls: React.FC<ManageUsersControlsProps> = ({
             variant="filled"
             scheme="white"
             size="md"
-            badge={4}
+            badge={pendingRequestCount}
+            showBadge={pendingRequestCount > 0}
             leftIcon={TbMail}
             iconOnly={isTabletSmallDown}
-            to={CompleteAdminManageUserPaths.INVITATIONS}
+            to={CompleteAdminManageUserPaths.REQUESTS}
           >
             {isTabletSmallDown ? undefined : "Solicitações"}
           </ButtonLinkWithBadge>
@@ -70,6 +100,21 @@ const ManageUsersControls: React.FC<ManageUsersControlsProps> = ({
             {isTabletSmallDown ? undefined : "Lixeira"}
           </ButtonLink>
 
+          {/* Botão de remover selecionados — visível apenas no selectionMode com ao menos 1 item */}
+          {selectionMode && selectionCount > 0 && (
+            <Button
+              variant="filled"
+              scheme="danger"
+              size="md"
+              leftIcon={TbTrash}
+              onClick={onBulkDelete}
+            >
+              {isTabletSmallDown
+                ? `(${selectionCount})`
+                : `Remover (${selectionCount})`}
+            </Button>
+          )}
+
           <Button
             variant={"filled"}
             scheme="admin"
@@ -83,11 +128,12 @@ const ManageUsersControls: React.FC<ManageUsersControlsProps> = ({
           <ActionDropdown
             actions={manageUsersActions}
             onSelect={handleActionSelect}
-            variant="toggle-icon-light"
+            buttonVariant="outline"
+            buttonScheme="neutral"
             icon={LuEllipsisVertical}
             iconSize={18}
             ariaLabel="Mais ações"
-            dropdownMaxWidth={180}
+            dropdownMaxWidth={220}
             disabled={isExporting}
           />
         </div>

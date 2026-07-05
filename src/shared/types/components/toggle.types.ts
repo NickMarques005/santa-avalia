@@ -40,19 +40,19 @@ export interface ToggleState {
 export type TogglesMap = Record<string, ToggleState | undefined>;
 
 /** Define a aparência da forma do botão */
-export type ButtonVariant = "filled" | "outline" | "ghost" | "glass";
+export type ButtonVariant = "filled" | "outline" | "ghost" | "glass" | "block";
 
 /**
  * Define a família de cor.
- * - primary  → vermelho (ações principais da plataforma)
- * - neutral  → cinza/preto (ações secundárias, cancelar, etc.)
- * - white    → branco, para uso sobre fundos escuros
- * - action   → gradiente rosa→roxo (CTAs de destaque)
- * - admin    → gradiente azul (área administrativa)
- * - danger   → vermelho intenso (ações destrutivas irreversíveis)
+ * - primary  - vermelho (ações principais da plataforma)
+ * - neutral  - cinza/preto (ações secundárias, cancelar, etc.)
+ * - white    - branco, para uso sobre fundos escuros
+ * - action   - gradiente rosa-roxo (CTAs de destaque)
+ * - admin    - gradiente azul (área administrativa)
+ * - danger   - vermelho intenso (ações destrutivas irreversíveis)
  */
 export type ButtonScheme = "primary" | "neutral" | "white" | "action" | "admin" | "danger" | "success";
-
+export type ButtonSize =  "xs" | "sm" | "md" | "lg";
 /** Combinações válidas de scheme × variant */
 export type ButtonVariantCombo = {
   variant?: ButtonVariant;

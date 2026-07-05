@@ -33,7 +33,7 @@ const Row: React.FC<RowProps> = ({
   }
 
   return (
-    <div className={classNames(styles.Row, className)} style={style} {...rest}>
+    <div className={classNames(styles.row, className)} style={style} {...rest}>
       {children}
     </div>
   );

@@ -9,6 +9,7 @@ const SkeletonCardList: FC<SkeletonCardListProps> = ({
   cardHeight = "80px",
   rows = 0,
   rowSpacing = "0.75rem",
+  gap = "0.5rem",
   SkeletonRenderer,
   cardClassName,
   listClassName,
@@ -24,7 +25,7 @@ const SkeletonCardList: FC<SkeletonCardListProps> = ({
   };
 
   return (
-    <div className={clsx(styles.list, listClassName)}>
+    <div style={{ gap }} className={clsx(styles.list, listClassName)}>
       {Array.from({ length: items }).map((_, i) => (
         <div key={i} className={clsx(styles.cardContainer, cardClassName)}>
           {rows > 0

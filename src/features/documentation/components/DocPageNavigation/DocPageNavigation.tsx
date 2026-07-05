@@ -1,4 +1,4 @@
-import RoutePagination from "@/shared/components/navigation/RoutePagination";
+import RoutePagination from "@/shared/components/navigation/pagination/RoutePagination";
 import usePageNavigation from "@/shared/hooks/navigation/page/usePageNavigation";
 import {
   flattenDocItems,

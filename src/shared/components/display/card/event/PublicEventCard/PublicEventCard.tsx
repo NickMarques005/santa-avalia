@@ -3,14 +3,26 @@ import React, { useState } from "react";
 import clsx from "clsx";
 import styles from "./PublicEventCard.module.scss";
 import type { PublicEventCardProps } from "./types";
-import { resolveEventImageUrl, getEventLocation } from "@/shared/utils/event/event.helpers";
+import {
+  resolveEventImageUrl,
+  getEventLocation,
+} from "@/shared/utils/event/event.helpers";
 import { hashStringToIndex } from "@/shared/utils/string/hashString";
 import images from "@/shared/utils/ui/images/images";
-import { COMPLETED_GRADIENT, PUBLIC_EVENT_GRADIENTS } from "@/shared/constants/component/public-event.map.gradients";
+import {
+  COMPLETED_GRADIENT,
+  PUBLIC_EVENT_GRADIENTS,
+} from "@/shared/constants/component/public-event.map.gradients";
 import { formatPeriodLabel } from "@/shared/utils/date/formatDate";
 
 /** conversor hex -> rgba (aceita #rgb, #rrggbb, com/sem '#') */
-import { FaCalendar, FaCheck, FaEllipsisVertical, FaLocationDot } from "react-icons/fa6";
+import {
+  FaCalendar,
+  FaCheck,
+  FaEllipsisVertical,
+  FaLocationDot,
+} from "react-icons/fa6";
+
 function hexToRgba(hex: string, alpha = 1) {
   if (!hex) return `rgba(0,0,0,${alpha})`;
   const h = hex.replace("#", "");
@@ -28,15 +40,22 @@ function hexToRgba(hex: string, alpha = 1) {
   }
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
+
 const PublicEventCard: React.FC<PublicEventCardProps> = ({
   event,
   colorIndex,
   onClick,
   onMenuClick,
-  compact = false
+  compact = false,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
-  const gradientIndex = typeof colorIndex === "number" ? Math.abs(colorIndex) % PUBLIC_EVENT_GRADIENTS.length : hashStringToIndex(event.id ?? event.name ?? "x", PUBLIC_EVENT_GRADIENTS.length);
+  const gradientIndex =
+    typeof colorIndex === "number"
+      ? Math.abs(colorIndex) % PUBLIC_EVENT_GRADIENTS.length
+      : hashStringToIndex(
+          event.id ?? event.name ?? "x",
+          PUBLIC_EVENT_GRADIENTS.length,
+        );
   const baseGradient = PUBLIC_EVENT_GRADIENTS[gradientIndex];
   const isCompleted = event.status === "completed";
   const gradient = isCompleted ? COMPLETED_GRADIENT : baseGradient;
@@ -62,52 +81,91 @@ const PublicEventCard: React.FC<PublicEventCardProps> = ({
   const badgeBorderColor = gradient.border ?? "#be123c";
   const badgeStyle: React.CSSProperties = {
     borderColor: badgeBorderColor,
-    boxShadow: `0 6px 18px ${hexToRgba(badgeBorderColor, 0.12)}`
+    boxShadow: `0 6px 18px ${hexToRgba(badgeBorderColor, 0.12)}`,
   };
   if (compact) {
-    return <article className={clsx(styles.card, styles.compact)} onClick={() => onClick?.()} role={onClick ? "button" : undefined} tabIndex={onClick ? 0 : undefined} onMouseEnter={handlePointerEnter} onMouseLeave={handlePointerLeave} onFocus={handleFocus} onBlur={handleBlur} style={{
-      borderColor: isHovered ? gradient.border : "transparent",
-      boxShadow: isHovered ? cardBoxShadow : undefined
-    }} aria-roledescription="public-event-card-compact">
+    return (
+      <article
+        className={clsx(styles.card, styles.compact)}
+        onClick={() => onClick?.()}
+        role={onClick ? "button" : undefined}
+        tabIndex={onClick ? 0 : undefined}
+        onMouseEnter={handlePointerEnter}
+        onMouseLeave={handlePointerLeave}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        style={{
+          borderColor: isHovered ? gradient.border : "transparent",
+          boxShadow: isHovered ? cardBoxShadow : undefined,
+        }}
+        aria-roledescription="public-event-card-compact"
+      >
         <div className={styles.compactThumbnail}>
           {/* gradient atrás, dentro do thumbnail */}
-          <div className={styles.compactThumbnailGradient} style={{
-          background: gradient.background
-        }} aria-hidden />
+          <div
+            className={styles.compactThumbnailGradient}
+            style={{
+              background: gradient.background,
+            }}
+            aria-hidden
+          />
 
           {/* badge de status (ex.: concluído) */}
-          {isCompleted && <div className={styles.statusBadge} style={badgeStyle} aria-hidden>
+          {isCompleted && (
+            <div className={styles.statusBadge} style={badgeStyle} aria-hidden>
               <FaCheck size={12} color={gradient.border ?? "#ffffffff"} />
-            </div>}
+            </div>
+          )}
 
           {/* conteúdo escalável dentro do thumbnail (imagem ou placeholder) */}
           <div className={styles.thumbnailInner}>
-            {imageUrl ? <img src={imageUrl} alt={event.name} className={styles.thumbnailImage} /> : <div className={styles.thumbnailPlaceholder}>
+            {imageUrl ? (
+              <img
+                src={imageUrl}
+                alt={event.name}
+                className={styles.thumbnailImage}
+              />
+            ) : (
+              <div className={styles.thumbnailPlaceholder}>
                 <div className={styles.iconContainer}>
-                  <img src={images.event_images.logo.santaavalia_event_vector_icon} alt="placeholder" className={styles.placeholderIcon} />
+                  <img
+                    src={images.event_images.logo.santaavalia_event_vector_icon}
+                    alt="placeholder"
+                    className={styles.placeholderIcon}
+                  />
                 </div>
-              </div>}
+              </div>
+            )}
           </div>
 
           {/* opcional: menu pequeno dentro do thumbnail (se quiser) */}
-          <button className={styles.thumbnailMenuButtonCompact} onClick={handleMenuClick} aria-label="Menu">
+          <button
+            className={styles.thumbnailMenuButtonCompact}
+            onClick={handleMenuClick}
+            aria-label="Menu"
+          >
             <FaEllipsisVertical size={14} color="#fff" />
           </button>
         </div>
 
         <div className={styles.compactInfo}>
           <div className={styles.compactHeader}>
-            <h3 className={styles.compactTitle} style={{
-            color: titleColor
-          }}>
+            <h3
+              className={styles.compactTitle}
+              style={{
+                color: titleColor,
+              }}
+            >
               {event.name}
             </h3>
           </div>
 
           <div className={styles.compactMeta}>
-            {locationLabel && <div className={styles.metaLargeItem}>
+            {locationLabel && (
+              <div className={styles.metaLargeItem}>
                 <span>{locationLabel}</span>
-              </div>}
+              </div>
+            )}
             <div className={styles.metaItem}>
               <span>
                 {dateLabel.main}
@@ -116,53 +174,93 @@ const PublicEventCard: React.FC<PublicEventCardProps> = ({
             </div>
           </div>
         </div>
-      </article>;
+      </article>
+    );
   }
 
   // normal / vertical
-  return <article className={clsx(styles.card, styles.vertical)} onClick={() => onClick?.()} role={onClick ? "button" : undefined} tabIndex={onClick ? 0 : undefined} onMouseEnter={handlePointerEnter} onMouseLeave={handlePointerLeave} onFocus={handleFocus} onBlur={handleBlur} style={{
-    borderColor: isHovered ? gradient.border : "transparent",
-    boxShadow: isHovered ? cardBoxShadow : undefined
-  }} aria-roledescription="public-event-card">
+  return (
+    <article
+      className={clsx(styles.card, styles.vertical)}
+      onClick={() => onClick?.()}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onMouseEnter={handlePointerEnter}
+      onMouseLeave={handlePointerLeave}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+      style={{
+        borderColor: isHovered ? gradient.border : "transparent",
+        boxShadow: isHovered ? cardBoxShadow : undefined,
+      }}
+      aria-roledescription="public-event-card"
+    >
       {/* THUMBNAIL wrapper (mantém height/clamp e overflow) */}
       <div className={styles.thumbnail}>
         {/* static gradient layer INSIDE the thumbnail */}
-        <div className={styles.thumbnailGradient} style={{
-        background: gradient.background
-      }} />
+        <div
+          className={styles.thumbnailGradient}
+          style={{
+            background: gradient.background,
+          }}
+        />
 
         {/* badge de status */}
-        {isCompleted && <div className={styles.statusBadge} style={badgeStyle} aria-hidden>
+        {isCompleted && (
+          <div className={styles.statusBadge} style={badgeStyle} aria-hidden>
             <FaCheck size={14} color={gradient.border ?? "#fff"} />
-          </div>}
+          </div>
+        )}
 
         {/* inner content mantém a imagem com tamanho correto */}
         <div className={styles.thumbnailInner}>
-          {imageUrl ? <img src={imageUrl} alt={event.name} className={styles.thumbnailImage} /> : <div className={styles.thumbnailPlaceholder}>
+          {imageUrl ? (
+            <img
+              src={imageUrl}
+              alt={event.name}
+              className={styles.thumbnailImage}
+            />
+          ) : (
+            <div className={styles.thumbnailPlaceholder}>
               <div className={styles.iconContainer}>
-                <img src={images.event_images.logo.santaavalia_event_vector_icon} alt="placeholder" className={styles.placeholderIcon} />
+                <img
+                  src={images.event_images.logo.santaavalia_event_vector_icon}
+                  alt="placeholder"
+                  className={styles.placeholderIcon}
+                />
               </div>
-            </div>}
+            </div>
+          )}
         </div>
 
-        <button className={styles.thumbnailMenuButton} onClick={handleMenuClick} aria-label="Menu">
+        <button
+          className={styles.thumbnailMenuButton}
+          onClick={handleMenuClick}
+          aria-label="Menu"
+        >
           <FaEllipsisVertical size={18} color="#fff" />
         </button>
       </div>
 
       {/* Info */}
       <div className={styles.info}>
-        <h3 className={styles.title} title={event.name} style={{
-        color: titleColor
-      }}>
+        <h3
+          className={styles.title}
+          title={event.name}
+          style={{
+            color: titleColor,
+          }}
+        >
           {event.name}
         </h3>
 
         <div className={styles.details}>
-          {locationLabel && <div className={styles.localDetail}>
+          {locationLabel && (
+            <div className={styles.localDetail}>
               <FaLocationDot size={14} color="#64748b" />
               <span>{locationLabel}</span>
-            </div>}
+            </div>
+          )}
 
           <div className={styles.detailItem}>
             <FaCalendar size={14} color="#64748b" />
@@ -173,6 +271,7 @@ const PublicEventCard: React.FC<PublicEventCardProps> = ({
           </div>
         </div>
       </div>
-    </article>;
+    </article>
+  );
 };
 export default PublicEventCard;

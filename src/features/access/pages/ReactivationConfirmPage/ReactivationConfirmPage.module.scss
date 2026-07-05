@@ -1,0 +1,70 @@
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(160deg, #fff9f8 0%, #fef3f0 50%, #fef5f2 100%);
+    width: 100%;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+}
+
+.card {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #f5e2de;
+    border-radius: 20px;
+    padding: 2.5rem 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow:
+        0 4px 24px rgba(232, 115, 90, 0.08),
+        0 1px 4px rgba(0, 0, 0, 0.04);
+
+    @include is-mobile-down {
+        padding: 2rem 1.25rem 1.5rem;
+        border-radius: 16px;
+    }
+}
+
+.buttonGroup {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.625rem;
+}
+
+.errorState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.875rem;
+    text-align: center;
+    width: 100%;
+    padding: 0.5rem 0;
+}
+
+.errorTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #b91c1c;
+    margin: 0;
+}
+
+.errorDescription {
+    font-size: 0.875rem;
+    color: #6b7280;
+    line-height: 1.65;
+    margin: 0 0 0.25rem;
+    max-width: 300px;
+}

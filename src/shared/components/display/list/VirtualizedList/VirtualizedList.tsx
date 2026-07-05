@@ -1,5 +1,11 @@
 import Button from "@/shared/components/controls/toggle/button/Button";
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import clsx from "clsx";
 import type { VirtualizedListProps, ManualLoadRenderer } from "./types";
@@ -19,13 +25,22 @@ export default function VirtualizedList<T>({
   initialLoading = false,
   reloadLoading = false,
   initialLoadingComponent,
+  skeletonItem,
+  initialSkeletonCount = 6,
   paginatedLoadingComponent,
   paginatedLoadingMode = "loader",
   paginatedSkeletonCount = 3,
   paginatedSkeletonItem,
   autoLoadLimit = Infinity,
   manualLoadComponent = (onClick: () => void, isLoading: boolean) => (
-    <Button scheme="neutral" onClick={onClick} disabled={isLoading} width="220px">Carregar mais</Button>
+    <Button
+      scheme="neutral"
+      onClick={onClick}
+      disabled={isLoading}
+      width="220px"
+    >
+      Carregar mais
+    </Button>
   ),
   threshold = 5,
   loadMoreThrottleMs = 300,
@@ -34,13 +49,15 @@ export default function VirtualizedList<T>({
   isEmpty,
   emptyComponent,
   paginatedSentinelHeight,
-}: VirtualizedListProps<T> & { gap?: number; paginatedSentinelHeight?: number }) {
+  onVisibleItemsChange,
+  visibilityRootMargin = 16,
+}: VirtualizedListProps<T> & {
+  gap?: number;
+  paginatedSentinelHeight?: number;
+}) {
   const parentRef = useRef<HTMLDivElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
-
-  const resizeObserversRef = useRef<Map<number, ResizeObserver>>(new Map());
-  const elementRefMap = useRef<Map<number, Element | null>>(new Map());
 
   const lastCallRef = useRef<number>(0);
   const autoLoadCountRef = useRef<number>(0);
@@ -53,43 +70,111 @@ export default function VirtualizedList<T>({
   const initialStartRef = useRef<number | null>(null);
   const paginatedStartRef = useRef<number | null>(null);
 
-  const totalRows = useMemo(() => items.length + (hasMore ? 1 : 0), [items.length, hasMore]);
+  const prevVisibleIndicesRef = useRef<string>("");
 
-  const estimatedItem = itemHeight ?? 140;
+  const visibilityObserverRef = useRef<IntersectionObserver | null>(null);
+  const visibleIndicesSetRef = useRef<Set<number>>(new Set());
+  const observedElementsRef = useRef<Map<number, HTMLElement>>(new Map());
+  const itemsLengthRef = useRef(items.length);
+  useEffect(() => {
+    itemsLengthRef.current = items.length;
+  }, [items.length]);
+
+  const totalRows = useMemo(
+    () => items.length + (hasMore ? 1 : 0),
+    [items.length, hasMore],
+  );
+
+  const estimatedItem = itemHeight ?? 80;
+
+  // paginatedSkeletonItem tem prioridade; skeletonItem cai como fallback
+  const resolvedPaginatedSkeletonItem = paginatedSkeletonItem ?? skeletonItem;
+
   const rowVirtualizer = useVirtualizer({
     count: totalRows,
-    estimateSize: () => estimatedItem + gap,
+    estimateSize: () => (itemHeight ?? estimatedItem) + gap,
     overscan,
     getScrollElement: () => {
       if (typeof document === "undefined") return null;
       return height ? parentRef.current : document.scrollingElement;
     },
+    measureElement:
+      typeof window !== "undefined"
+        ? (el) => (el as HTMLElement).offsetHeight
+        : undefined,
   });
 
-  // CRITICAL FIX: Force remeasure quando itemHeight muda
-  const prevItemHeightRef = useRef(itemHeight);
-  useEffect(() => {
-    if (prevItemHeightRef.current !== itemHeight) {
-      prevItemHeightRef.current = itemHeight;
-      // Force full remeasure
-      rowVirtualizer.measure();
-    }
-  }, [itemHeight, rowVirtualizer]);
+  const virtualItems = rowVirtualizer.getVirtualItems();
+  const totalSize = rowVirtualizer.getTotalSize();
 
-  const measureElementOrFull = useCallback(
-    (el?: Element | null) => {
-      try {
-        if (el && typeof rowVirtualizer.measureElement === "function") {
-          rowVirtualizer.measureElement(el);
-        } else {
-          rowVirtualizer.measure();
-        }
-      } catch {
-        rowVirtualizer.measure();
+  const setupVisibilityObserver = useCallback(
+    (container: HTMLDivElement) => {
+      visibilityObserverRef.current?.disconnect();
+      visibilityObserverRef.current = null;
+      visibleIndicesSetRef.current.clear();
+
+      if (!onVisibleItemsChange) return;
+
+      visibilityObserverRef.current = new IntersectionObserver(
+        (entries) => {
+          let changed = false;
+          for (const entry of entries) {
+            const el = entry.target as HTMLElement;
+            const index = parseInt(el.dataset.index ?? "-1", 10);
+            if (index < 0 || index >= itemsLengthRef.current) continue;
+            if (entry.isIntersecting) {
+              if (!visibleIndicesSetRef.current.has(index)) {
+                visibleIndicesSetRef.current.add(index);
+                changed = true;
+              }
+            } else {
+              if (visibleIndicesSetRef.current.has(index)) {
+                visibleIndicesSetRef.current.delete(index);
+                changed = true;
+              }
+            }
+          }
+          if (!changed) return;
+          const visibleIndices = Array.from(visibleIndicesSetRef.current).sort(
+            (a, b) => a - b,
+          );
+          const key = visibleIndices.join(",");
+          if (key === prevVisibleIndicesRef.current) return;
+          prevVisibleIndicesRef.current = key;
+          onVisibleItemsChange(visibleIndices);
+        },
+        {
+          root: container,
+          threshold: 0,
+          rootMargin: `-${visibilityRootMargin}px 0px -${visibilityRootMargin}px 0px`,
+        },
+      );
+
+      observedElementsRef.current.forEach((el) => {
+        visibilityObserverRef.current?.observe(el);
+      });
+    },
+    [onVisibleItemsChange, visibilityRootMargin],
+  );
+
+  const containerRefCallback = useCallback(
+    (el: HTMLDivElement | null) => {
+      parentRef.current = el;
+      if (el) {
+        setupVisibilityObserver(el);
+      } else {
+        visibilityObserverRef.current?.disconnect();
+        visibilityObserverRef.current = null;
+        visibleIndicesSetRef.current.clear();
       }
     },
-    [rowVirtualizer]
+    [setupVisibilityObserver],
   );
+
+  useEffect(() => {
+    if (!parentRef.current) return;
+    setupVisibilityObserver(parentRef.current);
+  }, [setupVisibilityObserver]);
 
   const triggerLoadMore = useCallback(
     (opts?: { reason?: "auto" | "manual" }) => {
@@ -109,10 +194,11 @@ export default function VirtualizedList<T>({
       onLoadMore();
       return true;
     },
-    [hasMore, isLoadingMore, onLoadMore, loadMoreThrottleMs]
+    [hasMore, isLoadingMore, onLoadMore, loadMoreThrottleMs],
   );
 
   const shouldVirtualize = !!height;
+
   const attachSentinel = useCallback(
     (el: HTMLDivElement | null) => {
       if (observerRef.current) {
@@ -123,36 +209,49 @@ export default function VirtualizedList<T>({
       if (!el || !hasMore) return;
 
       const root = shouldVirtualize ? parentRef.current : null;
-      const rootMargin = "300px";
       observerRef.current = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (entry.isIntersecting) {
-              if (autoLoadCountRef.current < autoLoadLimit) {
-                triggerLoadMore({ reason: "auto" });
-              }
+            if (
+              entry.isIntersecting &&
+              autoLoadCountRef.current < autoLoadLimit
+            ) {
+              triggerLoadMore({ reason: "auto" });
             }
           }
         },
-        { root, rootMargin, threshold: 0.01 }
+        { root, rootMargin: "300px", threshold: 0.01 },
       );
       observerRef.current.observe(el);
     },
-    [hasMore, shouldVirtualize, triggerLoadMore, autoLoadLimit]
+    [hasMore, shouldVirtualize, triggerLoadMore, autoLoadLimit],
+  );
+
+  const getItemRef = useCallback(
+    (index: number) => (el: Element | null) => {
+      rowVirtualizer.measureElement(el);
+
+      const prevEl = observedElementsRef.current.get(index);
+      if (prevEl) {
+        visibilityObserverRef.current?.unobserve(prevEl);
+        observedElementsRef.current.delete(index);
+      }
+
+      if (el) {
+        visibilityObserverRef.current?.observe(el);
+        observedElementsRef.current.set(index, el as HTMLElement);
+      } else {
+        visibleIndicesSetRef.current.delete(index);
+      }
+    },
+    [rowVirtualizer],
   );
 
   useEffect(() => {
-    const roMap = resizeObserversRef.current;
-    const elemMap = elementRefMap.current;
     const obsRef = observerRef;
     return () => {
-      if (obsRef.current) {
-        obsRef.current.disconnect();
-        obsRef.current = null;
-      }
-      roMap.forEach((o) => o.disconnect());
-      roMap.clear();
-      elemMap.clear();
+      obsRef.current?.disconnect();
+      obsRef.current = null;
     };
   }, []);
 
@@ -230,75 +329,90 @@ export default function VirtualizedList<T>({
   }, [isLoadingMore, reloadLoading, loadMoreThrottleMs]);
 
   useEffect(() => {
-    if (!hasMore) return;
-    const vItems = rowVirtualizer.getVirtualItems();
-    if (!vItems || vItems.length === 0) return;
-    const lastVirtual = vItems[vItems.length - 1];
-    const lastIndex = lastVirtual.index;
-    if (lastIndex >= items.length - 1 - threshold && autoLoadCountRef.current < autoLoadLimit) {
+    if (!hasMore || virtualItems.length === 0) return;
+    const lastIndex = virtualItems[virtualItems.length - 1].index;
+    if (
+      lastIndex >= items.length - 1 - threshold &&
+      autoLoadCountRef.current < autoLoadLimit
+    ) {
       triggerLoadMore({ reason: "auto" });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rowVirtualizer.getVirtualItems(), items.length, hasMore, threshold, autoLoadLimit]);
+  }, [
+    virtualItems,
+    items.length,
+    hasMore,
+    threshold,
+    autoLoadLimit,
+    triggerLoadMore,
+  ]);
 
   useEffect(() => {
-    if (!shouldVirtualize || !hasMore || !parentRef.current || autoLoadCountRef.current >= autoLoadLimit) return;
+    if (
+      !shouldVirtualize ||
+      !hasMore ||
+      !parentRef.current ||
+      autoLoadCountRef.current >= autoLoadLimit
+    )
+      return;
     const container = parentRef.current;
     const onScroll = () => {
       if (isLoadingMore) return;
       const { scrollTop, scrollHeight, clientHeight } = container;
-      const ratio = (scrollTop + clientHeight) / scrollHeight;
-      if (ratio >= 0.85) {
+      if ((scrollTop + clientHeight) / scrollHeight >= 0.85) {
         triggerLoadMore({ reason: "auto" });
       }
     };
     container.addEventListener("scroll", onScroll, { passive: true });
     return () => container.removeEventListener("scroll", onScroll);
-  }, [shouldVirtualize, hasMore, isLoadingMore, autoLoadLimit, triggerLoadMore]);
+  }, [
+    shouldVirtualize,
+    hasMore,
+    isLoadingMore,
+    autoLoadLimit,
+    triggerLoadMore,
+  ]);
 
-  const itemRefCallback = useCallback(
-    (index: number) =>
-      (el: Element | null) => {
-        elementRefMap.current.set(index, el);
+  // skeleton inicial: cada item recebe height: itemHeight + gap (com border-box)
+  // para que cards com height: 100% preencham o mesmo espaço que o card real
+  const renderSkeletonList = useCallback(() => {
+    if (!skeletonItem) return null;
+    return (
+      <div>
+        {Array.from({ length: initialSkeletonCount }).map((_, i) => (
+          <div
+            key={i}
+            style={{
+              paddingBottom: gap,
+              boxSizing: "border-box",
+              ...(itemHeight != null ? { height: itemHeight + gap } : {}),
+            }}
+          >
+            {typeof skeletonItem === "function"
+              ? skeletonItem(i)
+              : skeletonItem}
+          </div>
+        ))}
+      </div>
+    );
+  }, [skeletonItem, initialSkeletonCount, itemHeight, gap]);
 
-        // CRITICAL: Sempre desconecta observer anterior
-        const prevObserver = resizeObserversRef.current.get(index);
-        if (prevObserver) {
-          prevObserver.disconnect();
-          resizeObserversRef.current.delete(index);
-        }
-
-        if (!el) return;
-
-        // Se itemHeight é fornecido, apenas mede uma vez e não observa
-        if (itemHeight) {
-          measureElementOrFull(el);
-          return;
-        }
-
-        // Sem itemHeight: usa ResizeObserver
-        const ro = new ResizeObserver(() => {
-          measureElementOrFull(el);
-        });
-        ro.observe(el);
-        resizeObserversRef.current.set(index, ro);
-
-        // Medição imediata
-        measureElementOrFull(el);
-      },
-    [itemHeight, measureElementOrFull]
-  );
-
-  const showLoaderItem = isLoadingMore || reloadLoading || localPaginatedVisible;
-  const manualSentinelActive = hasMore && !showLoaderItem && autoLoadCountRef.current >= autoLoadLimit;
-  const totalSize = rowVirtualizer.getTotalSize();
+  const showLoaderItem =
+    isLoadingMore || reloadLoading || localPaginatedVisible;
+  const manualSentinelActive =
+    hasMore && !showLoaderItem && autoLoadCountRef.current >= autoLoadLimit;
 
   if (initialLoading || localInitialVisible) {
     const mergedStyle: React.CSSProperties = {
-      ...(height ? { height, overflow: "auto" } : {}),
+      ...(height ? { height, overflow: "hidden" } : {}),
       ...(containerStyle ?? {}),
     };
-    return <div style={mergedStyle}>{initialLoadingComponent ?? <SkeletonCardList />}</div>;
+    return (
+      <div style={mergedStyle}>
+        {/* prioridade: override manual > skeleton interno > SkeletonCardList padrão */}
+        {initialLoadingComponent ??
+          (skeletonItem ? renderSkeletonList() : <SkeletonCardList />)}
+      </div>
+    );
   }
 
   const isListEmpty = isEmpty ?? (!initialLoading && items.length === 0);
@@ -308,7 +422,11 @@ export default function VirtualizedList<T>({
       ...(containerStyle ?? {}),
     };
     return (
-      <div ref={parentRef} style={mergedStyle} className={clsx(styles.emptyWrapper, className)}>
+      <div
+        ref={parentRef}
+        style={mergedStyle}
+        className={clsx(styles.emptyWrapper, className)}
+      >
         {emptyComponent ?? (
           <div className={clsx(styles.defaultEmpty)}>
             <div className={styles.emptyIcon} />
@@ -321,7 +439,7 @@ export default function VirtualizedList<T>({
 
   return (
     <div
-      ref={parentRef}
+      ref={containerRefCallback}
       style={{
         ...(height ? { height, overflow: "auto" } : {}),
         ...(containerStyle ?? {}),
@@ -329,14 +447,14 @@ export default function VirtualizedList<T>({
       className={className}
     >
       <div style={{ height: totalSize, position: "relative" }}>
-        {rowVirtualizer.getVirtualItems().map((virtualRow) => {
+        {virtualItems.map((virtualRow) => {
           const index = virtualRow.index;
           const top = virtualRow.start;
-          const size = virtualRow.size;
 
           if (index >= items.length) {
-            const footerHeight = paginatedSentinelHeight ?? itemHeight ?? estimatedItem;
-            const totalFooterHeight = footerHeight;
+            const footerHeight =
+              paginatedSentinelHeight ?? itemHeight ?? estimatedItem;
+
             if (showLoaderItem) {
               return (
                 <div
@@ -344,7 +462,7 @@ export default function VirtualizedList<T>({
                   style={{
                     position: "absolute",
                     top,
-                    height: totalFooterHeight,
+                    height: footerHeight,
                     left: 0,
                     right: 0,
                     display: "flex",
@@ -355,11 +473,37 @@ export default function VirtualizedList<T>({
                   }}
                 >
                   {paginatedLoadingMode === "loader"
-                    ? paginatedLoadingComponent ?? <div>Carregando…</div>
-                    : Array.from({ length: paginatedSkeletonCount }).map((_, i) =>
-                        typeof paginatedSkeletonItem === "function" ? paginatedSkeletonItem(i) : <div key={i} style={{ height: itemHeight ?? estimatedItem }} />
+                    ? (paginatedLoadingComponent ?? <div>Carregando…</div>)
+                    : Array.from({ length: paginatedSkeletonCount }).map(
+                        (_, i) => {
+                          // fix: ReactNode não é function — envolve em wrapper para renderizar corretamente
+                          const resolved = resolvedPaginatedSkeletonItem;
+                          if (!resolved) {
+                            return (
+                              <div
+                                key={i}
+                                style={{ height: itemHeight ?? estimatedItem }}
+                              />
+                            );
+                          }
+                          const node =
+                            typeof resolved === "function"
+                              ? resolved(i)
+                              : resolved;
+                          return (
+                            <div
+                              key={i}
+                              style={{ height: itemHeight ?? estimatedItem }}
+                            >
+                              {node}
+                            </div>
+                          );
+                        },
                       )}
-                  <div ref={attachSentinel} style={{ width: "100%", height: 1, pointerEvents: "none" }} />
+                  <div
+                    ref={attachSentinel}
+                    style={{ width: "100%", height: 1, pointerEvents: "none" }}
+                  />
                 </div>
               );
             }
@@ -371,7 +515,7 @@ export default function VirtualizedList<T>({
                   style={{
                     position: "absolute",
                     top,
-                    height: totalFooterHeight,
+                    height: footerHeight,
                     left: 0,
                     right: 0,
                     display: "flex",
@@ -381,15 +525,36 @@ export default function VirtualizedList<T>({
                     boxSizing: "border-box",
                   }}
                 >
-                  {typeof manualLoadComponent === "function" ? (manualLoadComponent as ManualLoadRenderer)(() => triggerLoadMore({ reason: "manual" }), !!isLoadingMore) : manualLoadComponent}
-                  <div ref={attachSentinel} style={{ width: "100%", height: 1, pointerEvents: "none" }} />
+                  {typeof manualLoadComponent === "function"
+                    ? (manualLoadComponent as ManualLoadRenderer)(
+                        () => triggerLoadMore({ reason: "manual" }),
+                        !!isLoadingMore,
+                      )
+                    : manualLoadComponent}
+                  <div
+                    ref={attachSentinel}
+                    style={{ width: "100%", height: 1, pointerEvents: "none" }}
+                  />
                 </div>
               );
             }
 
             return (
-              <div key={`footer-empty-${index}`} style={{ position: "absolute", top, height: totalFooterHeight, left: 0, right: 0, boxSizing: "border-box" }}>
-                <div ref={attachSentinel} style={{ width: "100%", height: 1, pointerEvents: "none" }} />
+              <div
+                key={`footer-empty-${index}`}
+                style={{
+                  position: "absolute",
+                  top,
+                  height: footerHeight,
+                  left: 0,
+                  right: 0,
+                  boxSizing: "border-box",
+                }}
+              >
+                <div
+                  ref={attachSentinel}
+                  style={{ width: "100%", height: 1, pointerEvents: "none" }}
+                />
               </div>
             );
           }
@@ -399,34 +564,32 @@ export default function VirtualizedList<T>({
           return (
             <div
               key={index}
-              ref={itemRefCallback(index)}
+              ref={getItemRef(index)}
               data-index={index}
-              data-virtual-index={index}
               style={{
                 position: "absolute",
                 top,
-                height: size,
                 left: 0,
                 right: 0,
-                padding: `${gap / 2}px 0`,
+                paddingBottom: gap,
                 boxSizing: "border-box",
-                overflow: "visible",
               }}
             >
-              <div
-                style={{
-                  height: itemHeight ? itemHeight : undefined,
-                  boxSizing: "border-box",
-                  width: "100%",
-                }}
-              >
-                {item ? renderItem(item, index) : null}
-              </div>
+              {item ? renderItem(item, index) : null}
             </div>
           );
         })}
 
-        <div style={{ position: "absolute", top: Math.max(0, totalSize - 2), left: 0, width: "100%", height: 2, pointerEvents: "none" }}>
+        <div
+          style={{
+            position: "absolute",
+            top: Math.max(0, totalSize - 2),
+            left: 0,
+            width: "100%",
+            height: 2,
+            pointerEvents: "none",
+          }}
+        >
           <div ref={attachSentinel} style={{ width: "100%", height: "100%" }} />
         </div>
       </div>

@@ -9,7 +9,7 @@
   justify-content: space-between;
   gap: 1rem;
   width: 100%;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
   padding-inline: 0.5rem;
 }
 
@@ -19,41 +19,81 @@
   flex: 1;
 }
 
-.label, .title {
+.label,
+.title {
   display: block;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
 }
 
-.labelWrapper, .titleWrapper {
+.labelWrapper,
+.titleWrapper {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
-.labelWrapper > :first-child,
-.titleWrapper > :first-child {
+.labelWrapper> :first-child,
+.titleWrapper> :first-child {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.labelText, .titleText {
-  font-size: $font-size-md;
+.labelText,
+.titleText {
+  font-size: 1.1rem;
   font-weight: 600;
   color: #0f172a;
+  letter-spacing: -0.01em;
 }
 
 .descriptionInline {
   color: #6b7280;
-  font-size: 0.9rem;
-  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin-top: 0.3rem;
 }
 
 .control {
   display: flex;
   flex-direction: column;
   flex: 1;
+}
+
+@include is-tablet-large-down {
+
+  .labelText,
+  .titleText {
+    font-size: 1rem;
+  }
+
+  .descriptionInline {
+    font-size: 0.85rem;
+  }
+}
+
+@include is-tablet-down {
+
+  .labelWrapper> :first-child,
+  .titleWrapper> :first-child {
+    transform: scale(0.92);
+    transform-origin: center;
+  }
+
+  .labelWrapper,
+  .titleWrapper {
+    gap: 0.4rem;
+  }
+
+  .labelText,
+  .titleText {
+    font-size: 0.98rem;
+  }
+
+  .descriptionInline {
+    font-size: 0.8rem;
+  }
 }
 
 @include is-mobile-large-down {

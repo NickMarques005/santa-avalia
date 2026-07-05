@@ -1,8 +1,14 @@
-import { LinkProps } from "react-router-dom";
+import React from "react";
+import { Link } from "react-router-dom";
 
-export interface CardLinkProps extends Omit<LinkProps, "to"> {
+type LinkOwnProps = React.ComponentProps<typeof Link>;
+
+export interface CardLinkProps extends Omit<LinkOwnProps, "to" | "className"> {
   to: string;
-  children: React.ReactNode;
   className?: string;
+  cardBodyClassName?: string;
   linkLabel: string;
+  actions?: React.ReactNode;
+  actionsClassName?: string;
+  showActionsOnHover?: boolean;
 }

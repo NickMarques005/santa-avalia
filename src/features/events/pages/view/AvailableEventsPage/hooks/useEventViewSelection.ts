@@ -11,6 +11,8 @@ export const useEventViewSelection = () => {
     handleSelectResourceBySlug({ slug, onNavigate: hardNavigateToEventView });
   };
 
+  
+
   return {
     handleSelectEvent,
   };

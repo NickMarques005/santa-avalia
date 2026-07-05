@@ -1,130 +1,109 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import styles from "./EditEventMembersPage.module.scss";
-import ContentGroup from "@/shared/components/composition/group/ContentGroup";
-import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import { separateMembersByRole } from "@/shared/utils/event/eventMember.helpers";
-import useProfileNavigation from "@/shared/hooks/navigation/nav-types/userProfileNavigation";
-import EventMemberPillsList from "./components/EventMemberPillsList";
-import { useEventMemberActions } from "./hooks/useEventMemberActions";
-import EventMemberGroupControls from "./components/EventMemberGroupControls";
-import SectionHeader from "@/shared/components/composition/section/SectionHeader";
 import pageStyles from "../EditEventPages.module.scss";
-import { mockAppUsers } from "@/shared/mocks/appUsersMockData";
 import { useCurrentEvent } from "@/features/events/contexts/CurrentEventContext";
+import { mockEventMembers } from "@/shared/mocks/eventMembersMockData";
+import useProfileNavigation from "@/shared/hooks/navigation/nav-types/userProfileNavigation";
+import { useEventMemberActions } from "./hooks/useEventMemberActions";
 import CollaboratorsSection from "./components/CollaboratorsSection";
-import { FaStar, FaUsers } from "react-icons/fa6";
+import MembersTableSection from "./components/MembersTableSection";
+import PendingInvitesCard from "./components/PendingInvitesCard";
+import RolePermissionsCard from "./components/RolePermissionsCard";
+import RecentActivityCard from "./components/RecentActivityCard";
+import EventMembersPageHeader from "./components/EventMembersPageHeader";
+import SectionGridItem from "@/shared/components/composition/grid/SectionGridItem";
+import SectionGrid from "@/shared/components/composition/grid/SectionGrid";
+import SectionSidebar from "@/shared/components/composition/section/SectionSidebar";
+import RoleDistributionCard from "./components/RoleDistributionCard";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import clsx from "clsx";
 
 const EditEventMembersPage: React.FC = () => {
   const { currentEvent } = useCurrentEvent();
-
   const { hardNavigateToViewProfile } = useProfileNavigation();
+  const { handleAddMember } = useEventMemberActions();
+  const { isLaptopDown, isTabletLargeDown } = useResponsive();
 
-  const {
-    handleAddMember,
-    handleAddOrganizer,
-    handleMemberAction,
-    handleOrganizerAction,
-  } = useEventMemberActions();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [roleFilter, setRoleFilter] = useState<string | undefined>(undefined);
+  const [statusFilter, setStatusFilter] = useState<string | undefined>(
+    undefined,
+  );
+  const [permissionFilter, setPermissionFilter] = useState<string | undefined>(
+    undefined,
+  );
+  const [orderFilter, setOrderFilter] = useState<string>("most_active");
 
-  const allMembers = useMemo(() => {
-    return currentEvent?.members || [];
-  }, [currentEvent]);
+  const allMembers = useMemo(() => mockEventMembers || [], []);
 
-  const { organizers, regularMembers } = useMemo(() => {
-    return separateMembersByRole(allMembers, currentEvent);
-  }, [allMembers, currentEvent]);
+  // Grid externo: lado a lado em laptop+, coluna única abaixo
+  const outerColumns = isLaptopDown ? "1fr" : "1fr 380px";
 
-  const handleViewProfile = (username: string) => {
-    console.log("Ver perfil do usuário:", username);
-    hardNavigateToViewProfile(username);
-  };
-
-  const hasOrganizers = organizers.length > 0;
-  const hasMembers = regularMembers.length > 0;
+  const sidebarColumns = isTabletLargeDown
+    ? "1fr"
+    : isLaptopDown
+      ? "1fr 1fr"
+      : "1fr";
 
   return (
-    <div className={pageStyles.content}>
-      <SectionHeader title="Membros do Evento" />
-
-      <CollaboratorsSection members={mockAppUsers} />
-
-      <div className={pageStyles.sectionContainer}>
-        <ContentGroup
-          title="Organizadores"
-          description="Membros com permissões de organização do evento"
-          groupIcon={<FaStar color="currentColor" />}
-          groupIconSize={18}
-          hasDivider={true}
-          smallContent={
-            <EventMemberGroupControls
-              onAdd={handleAddOrganizer}
-              onAction={handleOrganizerAction}
-              addLabel="Adicionar"
-              isOrganizerControls={true}
+    <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>
+      <SectionGrid columns={outerColumns} gap="md">
+        {/* Coluna principal */}
+        <SectionGridItem>
+          <div className={styles.mainColumn}>
+            <EventMembersPageHeader
+              onImport={() => console.log("importar membros")}
+              onInviteByLink={() => console.log("convidar por link")}
+              onAddMember={() => handleAddMember()}
             />
-          }
-        >
-          <div className={styles.groupContent}>
-            {hasOrganizers ? (
-              <EventMemberPillsList
-                members={organizers}
-                onViewProfile={handleViewProfile}
-                maxHeight="350px"
-                className={styles.organizersList}
-              />
-            ) : (
-              <div className={styles.emptyWrapper}>
-                <EmptyStateFallback
-                  title="Nenhum organizador"
-                  description="Não há organizadores cadastrados neste evento."
-                  icon={<FaStar size={36} color="#cbd5e1" />}
-                  size="small"
-                  showCircularBackground={true}
-                  centered={true}
-                />
-              </div>
-            )}
-          </div>
-        </ContentGroup>
 
-        {/* Grupo: Membros */}
-        <ContentGroup
-          title="Membros"
-          description="Participantes do evento"
-          groupIcon={<FaUsers color="currentColor" />}
-          groupIconSize={18}
-          hasDivider={true}
-          smallContent={
-            <EventMemberGroupControls
-              onAdd={handleAddMember}
-              onAction={handleMemberAction}
-              addLabel="Adicionar"
+            <CollaboratorsSection
+              members={mockEventMembers}
+              currentEvent={currentEvent}
             />
-          }
-        >
-          <div className={styles.groupContent}>
-            {hasMembers ? (
-              <EventMemberPillsList
-                members={regularMembers}
-                onViewProfile={handleViewProfile}
-                maxHeight="700px"
-                className={styles.membersList}
-              />
-            ) : (
-              <div className={styles.emptyWrapper}>
-                <EmptyStateFallback
-                  title="Nenhum membro"
-                  description="Não há membros cadastrados neste evento."
-                  icon={<FaUsers size={36} color="#cbd5e1" />}
-                  size="small"
-                  showCircularBackground={true}
-                  centered={true}
-                />
-              </div>
-            )}
+
+            <MembersTableSection
+              members={allMembers}
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              roleFilter={roleFilter}
+              onRoleFilterChange={setRoleFilter}
+              statusFilter={statusFilter}
+              onStatusFilterChange={setStatusFilter}
+              permissionFilter={permissionFilter}
+              onPermissionFilterChange={setPermissionFilter}
+              orderFilter={orderFilter}
+              onOrderFilterChange={setOrderFilter}
+              onViewProfile={(username) => hardNavigateToViewProfile(username)}
+            />
           </div>
-        </ContentGroup>
-      </div>
+        </SectionGridItem>
+
+        <SectionGridItem>
+          <SectionSidebar gap="md" stickyTop="1rem">
+            <SectionGrid columns={sidebarColumns} gap="md">
+              <SectionGridItem>
+                <RoleDistributionCard
+                  members={allMembers}
+                  currentEvent={currentEvent}
+                />
+              </SectionGridItem>
+
+              <SectionGridItem>
+                <PendingInvitesCard />
+              </SectionGridItem>
+
+              <SectionGridItem>
+                <RolePermissionsCard />
+              </SectionGridItem>
+
+              <SectionGridItem>
+                <RecentActivityCard />
+              </SectionGridItem>
+            </SectionGrid>
+          </SectionSidebar>
+        </SectionGridItem>
+      </SectionGrid>
     </div>
   );
 };

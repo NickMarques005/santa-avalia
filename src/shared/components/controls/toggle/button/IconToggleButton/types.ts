@@ -24,4 +24,5 @@ export interface IconToggleButtonProps {
   style?: CSSProperties;
   disabled?: boolean;
   isLoading?: boolean;
+  spinOnLoading?: boolean;
 }

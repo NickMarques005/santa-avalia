@@ -4,7 +4,7 @@ import clsx from "clsx";
 import styles from "./BaseList.module.scss";
 import SkeletonCardList from "../../../feedback/skeleton/list/SkeletonCardList";
 import { BaseListProps } from "./types";
-import Pagination from "../../../navigation/Pagination";
+import Pagination from "@/shared/components/navigation/pagination/BasePagination";
 
 const BaseList = <T extends object>({
   items,
@@ -33,7 +33,6 @@ const BaseList = <T extends object>({
   cardStyle,
   emptyWrapperClassName,
   defaultEmptyClassName,
-  // Pagination props
   usePagination = false,
   currentPage = 1,
   totalPages = 1,
@@ -42,6 +41,8 @@ const BaseList = <T extends object>({
   paginationMaxVisiblePages = 8,
   paginationShowFirstLast = true,
   paginationVariant = "primary",
+  leftSidebarRenderer,
+  leftSidebarWidth = 24,
 }: BaseListProps<T>) => {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const lastCallRef = useRef<number>(0);
@@ -55,13 +56,11 @@ const BaseList = <T extends object>({
   const initialStartRef = useRef<number | null>(null);
   const paginatedStartRef = useRef<number | null>(null);
 
-  // Reset autoLoad quando troca dataset
   useEffect(() => {
     if (items.length < prevItemsLengthRef.current) autoLoadCountRef.current = 0;
     prevItemsLengthRef.current = items.length;
   }, [items.length]);
 
-  // Trigger load
   const triggerLoadMore = (reason?: "manual" | "auto") => {
     if (!loadMore || !hasMore || isLoadingMore) return false;
     const now = Date.now();
@@ -72,7 +71,6 @@ const BaseList = <T extends object>({
     return true;
   };
 
-  // Initial loading mínimo
   useEffect(() => {
     if (initialLoading) {
       initialStartRef.current = Date.now();
@@ -87,13 +85,11 @@ const BaseList = <T extends object>({
           remain,
         );
     }
-
     return () => {
       if (initialTimerRef.current) clearTimeout(initialTimerRef.current);
     };
   }, [initialLoading, loadMoreDebounceMs]);
 
-  // Paginated / reload loading mínimo
   useEffect(() => {
     if (isLoadingMore || reloadLoading) {
       paginatedStartRef.current = Date.now();
@@ -108,7 +104,6 @@ const BaseList = <T extends object>({
           remain,
         );
     }
-
     return () => {
       if (paginatedTimerRef.current) clearTimeout(paginatedTimerRef.current);
     };
@@ -129,11 +124,7 @@ const BaseList = <T extends object>({
     | { __isManualLoad: true };
 
   const itemsWithLoaders: ListItem[] = useMemo(() => {
-    // Se usar paginação, não adiciona loaders/skeletons
-    if (usePagination) {
-      return items;
-    }
-
+    if (usePagination) return items;
     if (showLoaderItem) {
       const skeletonCount = paginatedSkeletonCount ?? 3;
       const skeletonItems: ListItem[] = Array.from({
@@ -161,6 +152,8 @@ const BaseList = <T extends object>({
 
   const handleManualLoadClick = () => triggerLoadMore("manual");
 
+  const hasSidebar = !!leftSidebarRenderer;
+
   const renderListItem = (item: ListItem, index: number) => {
     if ("__isLoader" in item) {
       return (
@@ -181,7 +174,6 @@ const BaseList = <T extends object>({
       ) : (
         <SkeletonCardList cardHeight={skeletonCardHeight} />
       );
-
       return (
         <div
           key={`skeleton-${item.__skeletonId}`}
@@ -208,6 +200,30 @@ const BaseList = <T extends object>({
       return (
         <div key="manual-load" className={styles.manualLoadWrapper}>
           {inner}
+        </div>
+      );
+    }
+
+    const isLast = index === itemsWithLoaders.length - 1;
+
+    if (hasSidebar) {
+      return (
+        <div
+          key={index}
+          className={clsx(styles.sidebarRow, cardClassName)}
+          style={{
+            ["--sidebar-width" as string]: `${leftSidebarWidth}px`,
+            ...cardStyle,
+          }}
+        >
+          <div
+            className={clsx(styles.sidebarCol, isLast && styles.sidebarColLast)}
+          >
+            {leftSidebarRenderer!(item as T, index)}
+          </div>
+          <div className={styles.sidebarContent}>
+            {renderItem(item as T, index)}
+          </div>
         </div>
       );
     }
@@ -264,7 +280,6 @@ const BaseList = <T extends object>({
           <div className={clsx(styles.list, listClassName)}>
             {itemsWithLoaders.map(renderListItem)}
           </div>
-
           {usePagination && onPageChange && totalPages > 1 && (
             <Pagination
               currentPage={currentPage}

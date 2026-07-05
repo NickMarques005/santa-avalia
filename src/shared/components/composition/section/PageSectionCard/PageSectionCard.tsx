@@ -1,0 +1,64 @@
+import React from "react";
+import clsx from "clsx";
+import styles from "./PageSectionCard.module.scss";
+import { PageSectionCardProps } from "./types";
+
+const PageSectionCard: React.FC<PageSectionCardProps> = ({
+  children,
+  title,
+  description,
+  icon: Icon,
+  iconSize = 16,
+  showIconWrapper = true,
+  headerRight,
+  hasDivider = true,
+  className,
+  contentClassName,
+  style,
+  padding,
+}) => {
+  const hasHeader = !!(title || description || headerRight);
+
+  const inlineStyle: React.CSSProperties = {
+    ...style,
+    ...(padding ? { padding } : {}),
+  };
+
+  return (
+    <div className={clsx(styles.card, className)} style={inlineStyle}>
+      {hasHeader && (
+        <div className={clsx(styles.header, hasDivider && styles.headerDivider)}>
+          <div className={styles.headerLeft}>
+            {title && (
+              <h3 className={styles.title}>
+                {Icon && (
+                  showIconWrapper ? (
+                    <div className={styles.iconWrapper}>
+                      <Icon size={iconSize} color="currentColor" />
+                    </div>
+                  ) : (
+                    <Icon size={iconSize} color="currentColor" />
+                  )
+                )}
+                <span>{title}</span>
+              </h3>
+            )}
+            {description && (
+              <p className={styles.description}>{description}</p>
+            )}
+          </div>
+
+          {headerRight && (
+            <div className={styles.headerRight}>{headerRight}</div>
+          )}
+        </div>
+      )}
+
+      <div className={clsx(styles.content, contentClassName)}>
+        {children}
+      </div>
+    </div>
+  );
+};
+
+export default PageSectionCard;

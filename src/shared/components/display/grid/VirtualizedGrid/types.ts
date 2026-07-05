@@ -21,8 +21,8 @@ export type VirtualizedGridProps<T extends object> = {
   items: T[];
   renderCard: (item: T, index: number) => ReactNode;
 
-  // layout / virtuoso
-  height?: number; // Se definido, usa scroll interno + virtualização. Se não, cresce dinamicamente
+  // layout / virtualização
+  height?: number;       // se definido, usa scroll interno + virtualização; se não, cresce dinamicamente
   rowHeight?: number;
   minCardWidth?: number;
   gap?: number;
@@ -37,14 +37,16 @@ export type VirtualizedGridProps<T extends object> = {
 
   // loading inicial
   initialLoading?: boolean;
-  initialLoadingComponent?: ReactNode;
+  initialLoadingComponent?: ReactNode; // override total do skeleton interno
+
+  skeletonItem?: ReactNode | ((index: number) => ReactNode);
+  initialSkeletonCount?: number; // linhas de skeleton no loading inicial (default: 2)
 
   // paginação (scroll infinito ou skeletons)
   paginatedLoadingComponent?: ReactNode; // modo "loader" full-width
   paginatedLoadingMode?: "loader" | "skeleton";
-  paginatedSkeletonCount?: number;
-  paginatedSkeletonRows?: number;
-  paginatedSkeletonItem?: ReactNode | ((index: number) => ReactNode);
+  paginatedSkeletonRows?: number;       // linhas completas de skeleton após os dados (default: 1)
+  paginatedSkeletonItem?: ReactNode | ((index: number) => ReactNode); // override do skeletonItem no modo paginado
 
   // comportamento auto/manual
   autoLoadLimit?: number; // quantas vezes carregar automaticamente (default: Infinity)
@@ -54,14 +56,14 @@ export type VirtualizedGridProps<T extends object> = {
   className?: string;
   containerStyle?: CSSProperties;
 
-  // throttling - agora controla delay nos loadings visuais também
+  // throttling — controla delay nos loadings visuais também
   loadMoreThrottleMs?: number; // >= 300ms aplica delay visual nos loadings
 
   // estados especiais
   isEmpty?: boolean;
   emptyComponent?: ReactNode;
 
-  // ajustes de altura do footer
+  // ajustes de altura do footer (loader/manual/sentinel)
   footerBufferHeight?: number;
   paginatedSentinelHeight?: number;
 };

@@ -20,14 +20,19 @@ import {
 import { useAdminSidebar } from "@/features/admin/contexts/AdminSidebarContext";
 import useAdminToggleBehavior from "../hooks/useAdminToggleBehavior";
 import AdminSidebar from "@/shared/components/navigation/sidebar/AdminSidebar/AdminSidebar";
-import UserNotificationsPopover from "@/features/notifications/components/UserNotificationsPopover";
 import MobileAdminHeader from "@/shared/components/navigation/header/MobileAdminHeader";
-import { AccountInfo, HeaderBadgesMeta } from "@/shared/types/components/header.types";
+import {
+  AccountInfo,
+  HeaderBadgesMeta,
+} from "@/shared/types/components/header.types";
 import useAdminSidebarOptionHandler from "@/shared/hooks/options/useAdminSidebarOptionHandler";
 import ContentLoader from "@/shared/components/feedback/loader/ContentLoader";
+import NotificationController from "@/features/notifications/controller/NotificationController";
+import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
 
 const AdminLayout: React.FC = () => {
   const { user } = useUser();
+  const { unreadCount } = useNotifications();
   const { isTabletDown, isLaptopDown } = useResponsive();
   const { adminLocation } = useAdminSidebar();
   const layoutRef = useRef<HTMLDivElement | null>(null);
@@ -54,7 +59,7 @@ const AdminLayout: React.FC = () => {
   const notificationsToggle = toggles.notifications;
   const appToggle = toggles.app;
 
-  const notificationsCount = 12;
+  const notificationsCount = unreadCount;
   const unreadChatCount = 2;
 
   const togglesState = useMemo(
@@ -97,7 +102,8 @@ const AdminLayout: React.FC = () => {
   );
 
   const showAdminSidebar = !layoutConfig.hideAdminSidebar && !isTabletDown;
-  const showMobileSidebar = !layoutConfig.hideMobileSidebar && isTabletDown && menuToggle;
+  const showMobileSidebar =
+    !layoutConfig.hideMobileSidebar && isTabletDown && menuToggle;
   const showMobileHeader = !layoutConfig.hideMobileHeader && isTabletDown;
   const showChatPanel = !layoutConfig.hideChatPanel && !isLaptopDown;
 
@@ -180,7 +186,7 @@ const AdminLayout: React.FC = () => {
       )}
 
       {notificationsToggle && (
-        <UserNotificationsPopover
+        <NotificationController
           isOpen={notificationsToggle.isOpen ?? false}
           onClose={notificationsToggle.close}
           triggerRef={notificationsToggle.triggerRef}

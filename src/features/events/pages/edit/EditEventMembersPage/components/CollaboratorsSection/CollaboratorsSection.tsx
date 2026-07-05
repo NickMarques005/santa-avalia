@@ -4,43 +4,69 @@ import { CollaboratorsSectionProps } from "./types";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import {
-  FaUserGroup,
-  FaClipboardCheck,
-  FaStar,
-  FaUserShield,
-  FaUserTie,
-} from "react-icons/fa6";
-import { IconType } from "react-icons";
+  TbShieldCheck,
+  TbUserStar,
+  TbClipboardCheck,
+  TbShieldLock,
+} from "react-icons/tb";
+import { TiHeartFullOutline } from "react-icons/ti";
+import { LuMail, LuCircleDot } from "react-icons/lu";
+import { EventMember } from "@/shared/types/features/event/event.types";
+import MemberInlineStatCard from "../MemberInlineStatCard";
+import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 
 interface StatConfig {
   key: string;
   label: string;
-  icon: IconType;
-  filter?: (member: any) => boolean;
+  subLabel?: string;
+  accentColor: string;
+  icon: React.ComponentProps<typeof MemberInlineStatCard>["icon"];
+  filter?: (member: EventMember) => boolean;
 }
+
 const STAT_CONFIGS: StatConfig[] = [
   {
-    key: "organizers",
-    label: "Organizador",
-    icon: FaStar,
-  },
-  {
     key: "admins",
-    label: "Admin",
-    icon: FaUserShield,
+    label: "Admins",
+    icon: TbShieldCheck,
+    accentColor: "#ef4444",
     filter: (m) => m.role === "administrador",
   },
   {
     key: "managers",
-    label: "Gerente",
-    icon: FaUserTie,
+    label: "Gerentes",
+    icon: TbUserStar,
+    accentColor: "#3b82f6",
     filter: (m) => m.role === "gerente",
   },
   {
     key: "evaluators",
-    label: "Avaliador",
-    icon: FaClipboardCheck,
+    label: "Avaliadores",
+    icon: TbClipboardCheck,
+    accentColor: "#8b5cf6",
     filter: (m) => m.role === "avaliador",
+  },
+  {
+    key: "invites",
+    label: "Convites",
+    subLabel: "pendentes",
+    icon: LuMail,
+    accentColor: "#f97316",
+  },
+  {
+    key: "online",
+    label: "Online",
+    subLabel: "agora",
+    icon: LuCircleDot,
+    accentColor: "#10b981",
+  },
+  {
+    key: "advanced",
+    label: "Permissões",
+    subLabel: "avançadas",
+    icon: TbShieldLock,
+    accentColor: "#6366f1",
+    filter: (m) => m.role === "administrador" || m.role === "gerente",
   },
 ];
 
@@ -67,12 +93,10 @@ function generateColorFromName(name: string): string {
   return colors[Math.abs(hash) % colors.length];
 }
 
-
 const CollaboratorsSection: React.FC<CollaboratorsSectionProps> = ({
   members = [],
-  currentEvent,
 }) => {
-  const { isMobileDown, isMobileLargeDown, isTabletSmallDown } =
+  const { isMobileDown, isTabletLargeDown, isMobileLargeDown } =
     useResponsive();
 
   const avatarMembers = members.map((member) => ({
@@ -82,83 +106,85 @@ const CollaboratorsSection: React.FC<CollaboratorsSectionProps> = ({
     color: member.avatar ? undefined : generateColorFromName(member.name),
   }));
 
-  const stats = useMemo(() => {
-    let organizersCount = 0;
-    if (currentEvent?.organizers && currentEvent.organizers.length > 0) {
-      organizersCount = currentEvent.organizers.length;
-    } else if (
-      currentEvent?.organizerIds &&
-      currentEvent.organizerIds.length > 0
-    ) {
-      organizersCount = currentEvent.organizerIds.length;
-    }
-    return STAT_CONFIGS.map((config) => {
-      let count = 0;
-      if (config.key === "organizers") count = organizersCount;
-      else if (config.filter) count = members.filter(config.filter).length;
-      const label =
-        count === 1
-          ? config.label
-          : config.label === "Admin" || config.label === "Gerente"
-            ? `${config.label}s`
-            : `${config.label}es`;
-      return {
-        ...config,
-        count,
-        label,
-      };
-    });
-  }, [members, currentEvent]);
-  const statsModifiers = [
-    isTabletSmallDown ? styles.tabletSmall : "",
-    isMobileLargeDown ? styles.mobileLarge : "",
-    isMobileDown ? styles.mobile : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-  return (
-    <div className={"dashboard-card"}>
-      <div className={"dashboard-card-header"}>
-        <h3 className={"dashboard-card-title"}>
-          <div className={"dashboard-card-icon-wrapper"}>
-            <FaUserGroup size={16} color="currentColor" />
-          </div>
-          Colaboradores participando
-        </h3>
-      </div>
+  const PENDING_INVITES = 3;
+  // Mock: usuários online agora — substituir por dado real (ex: presença via socket)
+  const ONLINE_NOW = 4;
 
-      <div className={"dashboard-card-content"}>
-        <div className={styles.collaboratorsContent}>
+  const statCounts = useMemo(
+    () => ({
+      admins: members.filter((m) => m.role === "administrador").length,
+      managers: members.filter((m) => m.role === "gerente").length,
+      evaluators: members.filter((m) => m.role === "avaliador").length,
+      invites: PENDING_INVITES,
+      online: ONLINE_NOW,
+      advanced: members.filter(
+        (m) => m.role === "administrador" || m.role === "gerente",
+      ).length,
+    }),
+    [members],
+  );
+
+  const totalActive = members.length;
+  const activeRecent = Math.floor(members.length * 0.8);
+
+  const avatarMaxVisible = isMobileDown
+    ? 8
+    : isMobileLargeDown
+      ? 9
+      : isTabletLargeDown
+        ? 10
+        : 7;
+  const avatarSize = isMobileDown
+    ? 38
+    : isTabletLargeDown
+      ? 48
+      : isMobileLargeDown
+        ? 56
+        : 64;
+
+  return (
+    <PageSectionCard
+      title="Colaboradores participando"
+    >
+      <div className={styles.collaboratorsLayout}>
+        <div className={styles.avatarBlock}>
           <AvatarGroup
             members={avatarMembers}
-            maxVisible={isMobileDown ? 5 : 8}
-            size={isMobileDown ? 36 : 48}
-            singleMemberLabel="colaborador"
-            multipleMembersLabel="colaboradores"
-            noMembersLabel="Nenhum colaborador"
+            maxVisible={avatarMaxVisible}
+            size={avatarSize}
+            hasLabel={false}
           />
-
-          <div className={`${styles.collaboratorsStats} ${statsModifiers}`}>
-            {stats.map((stat) => (
-              <div
-                key={stat.key}
-                className={styles.statPillCard}
-                role="group"
-                aria-label={`${stat.label} ${stat.count}`}
-              >
-                <div className={styles.iconContainer}>
-                  {stat.icon && <stat.icon size={14} color="currentColor" />}
-                </div>
-                <div className={styles.statContent}>
-                  <span className={styles.statValue}>{stat.count}</span>
-                  <span className={styles.statLabel}>{stat.label}</span>
-                </div>
-              </div>
-            ))}
+          <div className={styles.activeInfo}>
+            <span className={styles.activeCount}>
+              <strong>{totalActive}</strong> colaboradores ativos
+              <span className={styles.activeDot} />
+            </span>
+            <span className={styles.activeSub}>
+              {activeRecent} ativos nos últimos 7 dias
+            </span>
           </div>
         </div>
+
+        <div className={styles.inlineStats}>
+          {STAT_CONFIGS.map((config) => (
+            <MemberInlineStatCard
+              key={config.key}
+              icon={config.icon}
+              count={statCounts[config.key as keyof typeof statCounts] ?? 0}
+              label={config.label}
+              subLabel={config.subLabel}
+              accentColor={config.accentColor}
+              compact={isMobileDown}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+
+      <div className={styles.engagementBadge}>
+        <TiHeartFullOutline size={18} color="#e11d48" />
+        <span>Ótimo engajamento! 80% da equipe esteve ativa esta semana.</span>
+      </div>
+    </PageSectionCard>
   );
 };
 

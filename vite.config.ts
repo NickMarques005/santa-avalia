@@ -54,6 +54,8 @@ export default defineConfig({
 
   resolve: {
     alias: {
+      // Necessário para o SCSS additionalData resolver @shared-styles
+      // (o preprocessador não passa pelo tsconfigPaths)
       "@shared-styles": path.resolve(__dirname, "./src/shared/styles"),
       "@shared": path.resolve(__dirname, "./src/shared"),
     },
@@ -80,8 +82,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: (id) => {
-          // ─── React core ──────────────────────────────────────────────────────
-          // Carregado em toda página, separado para cache de longo prazo
+          // React core
           if (
             id.includes("node_modules/react/") ||
             id.includes("node_modules/react-dom/") ||
@@ -91,17 +92,15 @@ export default defineConfig({
             return "vendor-react";
           }
 
-          // ─── MUI — o maior bloco do projeto ──────────────────────────────────
-          // @mui/material carrega @emotion automaticamente como peer dep.
-          // Separar em sub-chunks permite que rotas que não usam DataGrid
-          // não baixem o chunk desnecessariamente (funciona com lazy loading).
+          // MUI X — pacotes mais pesados, separados para lazy loading
           if (
             id.includes("node_modules/@mui/x-data-grid/") ||
             id.includes("node_modules/@mui/x-date-pickers/")
           ) {
-            return "vendor-mui-x"; // pacotes X separados — são os mais pesados
+            return "vendor-mui-x";
           }
 
+          // MUI Core
           if (
             id.includes("node_modules/@mui/material/") ||
             id.includes("node_modules/@mui/system/") ||
@@ -117,8 +116,7 @@ export default defineConfig({
             return "vendor-mui-core";
           }
 
-          // ─── Firebase ────────────────────────────────────────────────────────
-          // SDK pesado e raramente muda — cache de longo prazo
+          // Firebase — SDK pesado, raramente muda
           if (
             id.includes("node_modules/firebase/") ||
             id.includes("node_modules/@firebase/")
@@ -126,8 +124,7 @@ export default defineConfig({
             return "vendor-firebase";
           }
 
-          // ─── FullCalendar ─────────────────────────────────────────────────────
-          // 4 pacotes juntos formam um bloco grande — isolados para lazy loading
+          // FullCalendar
           if (
             id.includes("node_modules/@fullcalendar/react/") ||
             id.includes("node_modules/@fullcalendar/core/") ||
@@ -138,7 +135,7 @@ export default defineConfig({
             return "vendor-fullcalendar";
           }
 
-          // ─── Mapas ────────────────────────────────────────────────────────────
+          // Mapas
           if (
             id.includes("node_modules/leaflet/") ||
             id.includes("node_modules/react-leaflet/")
@@ -146,18 +143,17 @@ export default defineConfig({
             return "vendor-maps";
           }
 
-          // ─── Gráficos ─────────────────────────────────────────────────────────
+          // Gráficos
           if (id.includes("node_modules/recharts/")) {
             return "vendor-charts";
           }
 
-          // ─── Framer Motion ───────────────────────────────────────────────────
+          // Framer Motion
           if (id.includes("node_modules/framer-motion/")) {
             return "vendor-motion";
           }
 
-          // ─── Partículas ───────────────────────────────────────────────────────
-          // tsparticles + @tsparticles/react juntos — usados na mesma tela
+          // Partículas
           if (
             id.includes("node_modules/tsparticles/") ||
             id.includes("node_modules/@tsparticles/")
@@ -165,12 +161,12 @@ export default defineConfig({
             return "vendor-particles";
           }
 
-          // ─── Lottie ───────────────────────────────────────────────────────────
+          // Lottie
           if (id.includes("node_modules/lottie-react/")) {
             return "vendor-lottie";
           }
 
-          // ─── Markdown pipeline ────────────────────────────────────────────────
+          // Markdown pipeline
           if (
             id.includes("node_modules/react-markdown/") ||
             id.includes("node_modules/rehype-") ||
@@ -183,14 +179,12 @@ export default defineConfig({
             return "vendor-markdown";
           }
 
-          // ─── DnD Kit ──────────────────────────────────────────────────────────
+          // DnD Kit
           if (id.includes("node_modules/@dnd-kit/")) {
             return "vendor-dnd";
           }
 
-          // ─── Virtualização ────────────────────────────────────────────────────
-          // Manter apenas @tanstack/react-virtual no longo prazo.
-          // Por ora, agrupa todas as libs de lista para isolar o peso.
+          // Virtualização
           if (
             id.includes("node_modules/react-virtualized/") ||
             id.includes("node_modules/react-virtuoso/") ||
@@ -200,7 +194,7 @@ export default defineConfig({
             return "vendor-virtual";
           }
 
-          // ─── Carrossel ────────────────────────────────────────────────────────
+          // Carrossel
           if (
             id.includes("node_modules/swiper/") ||
             id.includes("node_modules/keen-slider/")
@@ -208,7 +202,7 @@ export default defineConfig({
             return "vendor-carousel";
           }
 
-          // ─── Resize / drag helpers ────────────────────────────────────────────
+          // Resize / drag helpers
           if (
             id.includes("node_modules/react-rnd/") ||
             id.includes("node_modules/react-resizable/") ||
@@ -217,7 +211,7 @@ export default defineConfig({
             return "vendor-resize";
           }
 
-          // ─── Formulários ──────────────────────────────────────────────────────
+          // Formulários
           if (
             id.includes("node_modules/react-hook-form/") ||
             id.includes("node_modules/zod/") ||
@@ -226,28 +220,27 @@ export default defineConfig({
             return "vendor-forms";
           }
 
-          // ─── TanStack Query ───────────────────────────────────────────────────
+          // TanStack Query
           if (id.includes("node_modules/@tanstack/react-query/")) {
             return "vendor-query";
           }
 
-          // ─── Floating UI ──────────────────────────────────────────────────────
+          // Floating UI
           if (id.includes("node_modules/@floating-ui/")) {
             return "vendor-floating";
           }
 
-          // ─── Zustand ──────────────────────────────────────────────────────────
+          // Zustand
           if (id.includes("node_modules/zustand/")) {
             return "vendor-zustand";
           }
 
-          // ─── React Icons ──────────────────────────────────────────────────────
-          // NÃO pré-bundlar — só importar o sub-pacote específico no código
+          // React Icons — importar só o sub-pacote específico no código
           if (id.includes("node_modules/react-icons/")) {
             return "vendor-icons";
           }
 
-          // ─── Cloudinary ───────────────────────────────────────────────────────
+          // Cloudinary
           if (
             id.includes("node_modules/@cloudinary/react/") ||
             id.includes("node_modules/@cloudinary/url-gen/")
@@ -255,12 +248,12 @@ export default defineConfig({
             return "vendor-cloudinary";
           }
 
-          // ─── Signature Canvas ─────────────────────────────────────────────────
+          // Signature Canvas
           if (id.includes("node_modules/react-signature-canvas/")) {
             return "vendor-signature";
           }
 
-          // ─── Utilitários leves ────────────────────────────────────────────────
+          // Utilitários leves
           if (
             id.includes("node_modules/clsx/") ||
             id.includes("node_modules/uuid/") ||
@@ -273,7 +266,7 @@ export default defineConfig({
             return "vendor-utils";
           }
 
-          // ─── Sidebar ──────────────────────────────────────────────────────────
+          // Sidebar
           if (id.includes("node_modules/react-pro-sidebar/")) {
             return "vendor-sidebar";
           }
@@ -307,8 +300,8 @@ export default defineConfig({
       "@floating-ui/react",
     ],
     exclude: [
-      "react-icons",         // evita pré-bundle do pacote inteiro — importar só o sub-pacote
-      "react-virtualized",   // pesado demais para pré-bundle, lazy no código
+      "react-icons", // evita pré-bundle do pacote inteiro — importar só o sub-pacote
+      "react-virtualized", // pesado demais para pré-bundle, lazy no código
     ],
   },
 

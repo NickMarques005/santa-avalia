@@ -1,0 +1,232 @@
+// Mixin do card base — fundo claro padrão skeleton
+@mixin cardBase {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f0f0f0;
+}
+
+// Estrutura — espelha FeaturedEventsSlider.module.scss
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.sliderViewport {
+    position: relative;
+}
+
+.track {
+    position: relative;
+    height: clamp(230px, 27vw, 330px);
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.cardActive {
+    @include cardBase;
+    left: 0;
+    width: calc(58% - 6px);
+    z-index: 10;
+}
+
+.cardNext1 {
+    @include cardBase;
+    left: calc(58% + 6px);
+    width: calc(23% - 6px);
+    z-index: 9;
+    opacity: 0.85;
+}
+
+.cardNext2 {
+    @include cardBase;
+    left: calc(81% + 6px);
+    width: calc(19% - 6px);
+    z-index: 8;
+    opacity: 0.65;
+}
+
+.cardNext3 {
+    @include cardBase;
+    left: 110%;
+    width: calc(16% - 6px);
+    z-index: 7;
+    opacity: 0;
+    pointer-events: none;
+}
+
+// Layout interno — card ativo
+.topRow {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    z-index: 2;
+}
+
+.badges {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.25rem 1.5rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.statsRow {
+    display: flex;
+    gap: 0.875rem;
+    margin-top: 0.1rem;
+}
+
+.actionsRow {
+    display: flex;
+    gap: 0.625rem;
+    margin-top: 0.25rem;
+}
+
+// Layout interno — mini cards
+.miniTopRow {
+    position: absolute;
+    top: 0.625rem;
+    left: 0.625rem;
+    right: 0.625rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 2;
+}
+
+.miniContent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.875rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+// Setas
+.arrowPrev,
+.arrowNext {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+}
+
+.arrowPrev {
+    left: -1rem;
+}
+
+.arrowNext {
+    right: -1rem;
+}
+
+// Dots
+.dotsRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+// Telas grandes
+@media (min-width: 1600px) {
+    .track {
+        height: clamp(260px, 24vw, 380px);
+    }
+
+    .cardActive {
+        width: calc(46% - 6px);
+    }
+
+    .cardNext1 {
+        left: calc(46% + 6px);
+        width: calc(21% - 6px);
+    }
+
+    .cardNext2 {
+        left: calc(67% + 6px);
+        width: calc(17% - 6px);
+    }
+
+    .cardNext3 {
+        left: calc(84% + 6px);
+        width: calc(16% - 6px);
+        opacity: 0.55;
+    }
+}
+
+@include is-tablet-down {
+    .track {
+        height: clamp(260px, 38vw, 380px);
+    }
+
+    .cardActive {
+        width: calc(70% - 5px);
+    }
+
+    .cardNext1 {
+        left: calc(70% + 5px);
+        width: calc(30% - 5px);
+    }
+
+    .cardNext2,
+    .cardNext3 {
+        display: none;
+    }
+
+    .arrowPrev,
+    .arrowNext {
+        width: 32px;
+        height: 32px;
+    }
+
+    .arrowPrev {
+        left: -0.75rem;
+    }
+
+    .arrowNext {
+        right: -0.75rem;
+    }
+}
+
+@include is-mobile-large-down {
+    .track {
+        height: clamp(250px, 64vw, 360px);
+    }
+
+    .cardActive {
+        width: 100%;
+    }
+
+    .cardNext1,
+    .cardNext2,
+    .cardNext3 {
+        display: none;
+    }
+
+    .arrowPrev,
+    .arrowNext {
+        display: none;
+    }
+}

@@ -22,7 +22,7 @@ const ActionPanel: React.FC<ActionPanelProps> = ({
   title,
   description,
   icon: Icon,
-  iconSize = 18,
+  iconSize = 20,
   variant = "default",
   iconContainer: explicitIconContainer,
   smallContent,

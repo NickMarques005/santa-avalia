@@ -1,0 +1,9 @@
+.notifyRolesControlRow {
+  flex-wrap: wrap;
+}
+
+@include is-mobile-large-down {
+  .notifyRolesControlRow {
+    width: 100%;
+  }
+}

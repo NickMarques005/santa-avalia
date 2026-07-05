@@ -7,8 +7,10 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  transition: all 0.3s ease;
+  transition: all 0.22s ease;
   overflow: hidden;
+  text-decoration: none;
+  color: inherit;
 
   &::before {
     content: "";
@@ -16,25 +18,37 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 4px;
+    height: 3px;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.22s ease;
   }
 
-  &:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    transform: translateY(-2px);
+  &.cardLink {
+    cursor: pointer;
 
-    &::before {
-      opacity: 1;
+    &:hover {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+      transform: translateY(-2px);
+      border-color: #d1d5db;
+
+      &::before {
+        opacity: 1;
+      }
+
+      .linkIndicator {
+        opacity: 1;
+        transform: translate(1px, -1px);
+      }
     }
 
-    .viewMoreBtn {
-      opacity: 1;
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
   }
 
-  // Variantes de cores
+  // Variantes de cor
+
   &.red {
     &::before {
       background: linear-gradient(90deg, #d32f2f 0%, #ef5350 100%);
@@ -49,8 +63,16 @@
       color: #d32f2f;
     }
 
-    .completedCount {
+    .completedLabel {
       color: #d96f7b;
+    }
+
+    .trend {
+      color: #d32f2f;
+    }
+
+    .linkIndicator {
+      color: #d32f2f;
     }
   }
 
@@ -68,8 +90,16 @@
       color: #d32f91;
     }
 
-    .completedCount {
+    .completedLabel {
       color: #d96f96;
+    }
+
+    .trend {
+      color: #d32f91;
+    }
+
+    .linkIndicator {
+      color: #d32f91;
     }
   }
 
@@ -87,8 +117,16 @@
       color: #7c3aed;
     }
 
-    .completedCount {
+    .completedLabel {
       color: #ab6fd9;
+    }
+
+    .trend {
+      color: #7c3aed;
+    }
+
+    .linkIndicator {
+      color: #7c3aed;
     }
   }
 
@@ -106,8 +144,16 @@
       color: #3b5af6;
     }
 
-    .completedCount {
+    .completedLabel {
       color: #6f7ad9;
+    }
+
+    .trend {
+      color: #3b5af6;
+    }
+
+    .linkIndicator {
+      color: #3b5af6;
     }
   }
 
@@ -125,8 +171,16 @@
       color: #d97706;
     }
 
-    .completedCount {
+    .completedLabel {
       color: #d9a96f;
+    }
+
+    .trend {
+      color: #d97706;
+    }
+
+    .linkIndicator {
+      color: #d97706;
     }
   }
 
@@ -144,15 +198,50 @@
       color: #059669;
     }
 
-    .completedCount {
+    .completedLabel {
       color: #7fd96f;
+    }
+
+    .trend {
+      color: #059669;
+    }
+
+    .linkIndicator {
+      color: #059669;
+    }
+  }
+
+  &.teal {
+    &::before {
+      background: linear-gradient(90deg, #0d9488 0%, #2dd4bf 100%);
+    }
+
+    .iconWrapper {
+      background: #f0fdfa;
+      color: #0d9488;
+    }
+
+    .totalCount {
+      color: #0d9488;
+    }
+
+    .completedLabel {
+      color: #6fbfba;
+    }
+
+    .trend {
+      color: #0d9488;
+    }
+
+    .linkIndicator {
+      color: #0d9488;
     }
   }
 
   .cardHeader {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
   }
 
   .iconWrapper {
@@ -162,35 +251,20 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s ease;
+    flex-shrink: 0;
+    transition: all 0.22s ease;
   }
 
-  .headerActions {
-    display: flex;
-    align-items: center;
-  }
-
-  .viewMoreBtn {
-    width: 32px;
-    height: 32px;
+  .linkIndicator {
+    width: 24px;
+    height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    border-radius: 6px;
     opacity: 0;
-
-    &:hover {
-      background: #f3f4f6;
-      border-color: #d1d5db;
-    }
-
-    &:active {
-      transform: scale(0.95);
-    }
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    flex-shrink: 0;
   }
 
   .cardContent {
@@ -199,30 +273,23 @@
     gap: 0.25rem;
   }
 
-  .countContainer {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
+  .title {
+    font-size: 0.875rem;
+    color: #6b7280;
+    font-weight: 500;
   }
 
   .totalCount {
     font-size: 2rem;
     font-weight: 700;
-    line-height: 1;
-    transition: color 0.3s ease;
+    line-height: 1.1;
+    transition: color 0.22s ease;
   }
 
-  .completedCount {
-    font-size: 1.25rem;
-    color: #958282;
-    font-weight: 600;
-    line-height: 1;
-  }
-
-  .title {
-    font-size: 0.95rem;
-    color: #666;
+  .completedLabel {
+    font-size: 0.8125rem;
     font-weight: 500;
+    line-height: 1.3;
   }
 
   .cardFooter {
@@ -230,48 +297,47 @@
     align-items: center;
     margin-top: auto;
     padding-top: 0.5rem;
-    border-top: 1px solid #f3f4f6;
+    border-top: 1px solid #e3e5ea;
   }
 
   .trend {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    color: #666;
+    gap: 0.375rem;
     font-size: 0.8rem;
     font-weight: 500;
   }
 
-  @include is-tablet-down {
-    .card {
-      padding: 1.25rem;
-    }
+  .trendText {
+    line-height: 1;
+  }
 
-    .count {
+  @include is-tablet-down {
+    padding: 1.25rem;
+
+    .totalCount {
       font-size: 1.75rem;
     }
 
     .title {
-      font-size: 0.9rem;
+      font-size: 0.875rem;
     }
   }
 
   @include is-mobile-down {
-    .card {
-      padding: 1rem;
-    }
+    padding: 1rem;
 
     .iconWrapper {
       width: 40px;
       height: 40px;
     }
 
-    .count {
+    .totalCount {
       font-size: 1.5rem;
     }
 
-    .viewMoreBtn {
-      opacity: 1;
+    .linkIndicator {
+      opacity: 0.6;
     }
   }
 }

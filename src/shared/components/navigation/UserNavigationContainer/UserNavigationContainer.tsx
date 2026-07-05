@@ -37,7 +37,10 @@ const UserNavigationContainer: React.FC<UserNavigationContainerProps> = ({
     if (item.hidden) return null;
 
     // Esconde ícones de notificação/chat para usuários com acesso restrito
-    if (userIsRestricted && (item.key === "notifications" || item.key === "chat")) {
+    if (
+      userIsRestricted &&
+      (item.key === "notifications" || item.key === "chat")
+    ) {
       return null;
     }
 
@@ -46,6 +49,9 @@ const UserNavigationContainer: React.FC<UserNavigationContainerProps> = ({
 
     const badge =
       item.badge !== undefined ? item.badge : toggleBadges?.[item.key];
+
+    const isBadgeEmpty = badge === null || badge === undefined || badge === 0;
+    const showBadge = !isBadgeEmpty;
 
     return (
       <IconToggleButtonWithBadge
@@ -60,6 +66,7 @@ const UserNavigationContainer: React.FC<UserNavigationContainerProps> = ({
         scheme={scheme}
         size={headerSizes.iconButton}
         iconSize={item.iconSize}
+        showBadge={showBadge}
       />
     );
   };

@@ -12,4 +12,5 @@ export interface FormInputFieldProps extends BaseInputFieldProps {
   maxWidth?: string;
   wrapperClassName?: string;
   showErrorBalloon?: boolean;
+  showPlaceholderLabel?: boolean;
 }

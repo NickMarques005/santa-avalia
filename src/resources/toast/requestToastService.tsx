@@ -1,5 +1,5 @@
 import RequestErrorToast from "@/shared/components/feedback/toast/RequestErrorToast";
-import RequestSuccessToast from "@/shared/components/feedback/toast/RequestSuccessToast/component";
+import RequestSuccessToast from "@/shared/components/feedback/toast/RequestSuccessToast/RequestSuccessToast";
 import { toast } from "react-hot-toast";
 
 export const requestToastService = {

@@ -4,7 +4,7 @@ import { ProjectGroupMember, ProjectStatus } from "./project.types";
 export interface PublicProjectRankingItemData {
   id: string;
   name: string;
-  imageUrl?: string;
+  avatarUrl?: string;
   groupMembers?: ProjectGroupMember[];
   description?: string|null;
   avgGrade?: number|null;
@@ -14,7 +14,7 @@ export interface PublicProjectRankingItemData {
 
 export interface CompactProjectViewItemData {
   id: string;
-  imageUrl?: string;
+  avatarUrl?: string;
   name: string;
   status?: ProjectStatus;
 }
@@ -23,7 +23,7 @@ export type PublicProjectItemData = {
   id: string;
   name: string;
   description?: string | null;
-  imageUrl?: string | null;
+  avatarUrl?: string | null;
   eventId?: string;
   eventName?: string | null;
   avgGrade?: number | null;

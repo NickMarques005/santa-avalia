@@ -7,6 +7,7 @@ import { useClickOutsideComponent } from "@/shared/hooks/ui/useClickOutsideCompo
 import { useSelectDropdown } from "../SelectDropdown/hooks/useSelectDropdown";
 import { ToggleActionDropdownProps } from "./types";
 import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
+import { useDropdownLayer } from "@/app/contexts/local/ui/DropdownLayerContext";
 import clsx from "clsx";
 import { LuCheck, LuEllipsisVertical } from "react-icons/lu";
 
@@ -29,6 +30,7 @@ const ToggleActionDropdown = <T extends string = string>({
 }: ToggleActionDropdownProps<T>) => {
   const { open, toggleOpen, close, containerRef } = useSelectDropdown();
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const { zIndex: dropdownZIndex } = useDropdownLayer();
 
   const refDropdownCallback = useCallback(
     (node: HTMLButtonElement | HTMLDivElement | null) => {
@@ -71,7 +73,6 @@ const ToggleActionDropdown = <T extends string = string>({
 
   const handleToggle = (value: T) => {
     onToggle(value);
-    // Não fecha o dropdown para permitir múltiplas seleções
   };
 
   return (
@@ -105,22 +106,12 @@ const ToggleActionDropdown = <T extends string = string>({
                 minWidth: position.width,
                 maxWidth: dropdownMaxWidth,
                 position: "fixed",
+                zIndex: dropdownZIndex,
               }}
-              initial={{
-                opacity: 0,
-                y: -8,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              exit={{
-                opacity: 0,
-                y: -8,
-              }}
-              transition={{
-                duration: 0.14,
-              }}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.14 }}
               role="menu"
             >
               {actions.map(

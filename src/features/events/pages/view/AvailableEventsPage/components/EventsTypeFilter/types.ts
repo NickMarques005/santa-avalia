@@ -1,8 +1,9 @@
 import { CategoryItem } from "@/shared/types/controls/category.types";
+import { AvailableEventCategory } from "../../hooks/useAvailableEventsFilters";
 
 export interface EventsTypeFilterProps {
-  categories: CategoryItem[];
-  selected: string;
-  onSelect: (value: string) => void;
+  categories: CategoryItem<AvailableEventCategory>[];
+  selected: AvailableEventCategory;
+  onSelect: (value: AvailableEventCategory) => void;
   className?: string;
 }

@@ -1,6 +1,8 @@
 import React from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
-import { FiAlertCircle } from "react-icons/fi";
+import { FiAlertCircle, FiEye, FiShare2 } from "react-icons/fi";
+import { HiArrowLeft } from "react-icons/hi2";
+import { FaChevronDown, FaChevronUp } from "react-icons/fa6";
 import styles from "./MobileCurrentEventEditHeader.module.scss";
 import CurrentEventEditTabBar from "../../../CurrentEventEditTabBar";
 import type { MobileCurrentEventEditHeaderProps } from "./types";
@@ -10,12 +12,44 @@ import SkeletonContainer from "@/shared/components/feedback/skeleton/container/B
 import MobileCurrentEventEditHeaderSkeleton from "../MobileCurrentEventEditHeaderSkeleton";
 import { useMobileCurrentEventHeaderAnimation } from "../../hooks/useMobileCurrentEventHeaderAnimation";
 import { useMobileCurrentEventHeaderBehavior } from "../../hooks/useMobileCurrentEventHeaderBehavior";
-import { FaChevronDown, FaChevronUp } from "react-icons/fa6";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import Button from "@/shared/components/controls/toggle/button/Button/Button";
+import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
+import {
+  EVENT_EDIT_HEADER_MORE_ACTIONS,
+  EventEditHeaderMoreActionValue,
+} from "@/features/events/constants/eventEditHeaderContent.actions";
+
+const STATUS_LABELS: Record<string, string> = {
+  draft: "Rascunho",
+  upcoming: "Em breve",
+  in_progress: "Em andamento",
+  completed: "Concluído",
+  cancelled: "Cancelado",
+};
+
+const StatusBadge = ({ status }: { status: string }) => (
+  <span className={styles.statusBadge} data-status={status}>
+    <span className={styles.statusDot} />
+    {STATUS_LABELS[status] ?? status}
+  </span>
+);
 
 const MobileCurrentEventEditHeader: React.FC<
   MobileCurrentEventEditHeaderProps
-> = ({ isLoading = false, currentEvent, notFound = false, progressMotion }) => {
-  const { title, imgSrc } = useCurrentEventHeaderData(currentEvent);
+> = ({
+  isLoading = false,
+  currentEvent,
+  notFound = false,
+  progressMotion,
+  backTo = CompleteDesktopPaths.WORKSPACE_MY_EVENTS,
+  onVisualize,
+  onShare,
+  onMoreAction,
+}) => {
+  const { title, imgSrc } = useCurrentEventHeaderData(currentEvent?.event);
   const { expanded, handleToggle, progress } =
     useMobileCurrentEventHeaderBehavior({
       isLoading,
@@ -25,63 +59,131 @@ const MobileCurrentEventEditHeader: React.FC<
     });
   const { headerHeight, imageSize } =
     useMobileCurrentEventHeaderAnimation(progress);
+  const { isMobileDown } = useResponsive();
   const shouldShowTabs = !isLoading && !notFound;
+
+  const status = currentEvent?.event?.status;
+  const onlineCount = currentEvent?.presence?.onlineCount ?? 0;
+
+  const dropdownActions = [
+    ...(isMobileDown
+      ? [
+          {
+            value: "visualize" as EventEditHeaderMoreActionValue,
+            label: "Visualizar evento",
+            icon: FiEye,
+          },
+          {
+            value: "share" as EventEditHeaderMoreActionValue,
+            label: "Compartilhar",
+            icon: FiShare2,
+            hasBottomDivider: true,
+          },
+        ]
+      : []),
+    ...EVENT_EDIT_HEADER_MORE_ACTIONS,
+  ];
+
   const titleShellVariants: Variants = {
     expanded: {
       maxHeight: 48,
       paddingTop: 12,
       paddingBottom: 12,
       opacity: 1,
-      transition: {
-        duration: 0.26,
-        ease: [0.4, 0, 0.2, 1],
-      },
+      transition: { duration: 0.26, ease: [0.4, 0, 0.2, 1] },
     },
     collapsed: {
       maxHeight: 0,
       paddingTop: 0,
       paddingBottom: 0,
       opacity: 0,
-      transition: {
-        duration: 0.22,
-        ease: [0.4, 0, 0.2, 1],
-      },
+      transition: { duration: 0.22, ease: [0.4, 0, 0.2, 1] },
     },
   };
+
   const titleContentVariants: Variants = {
     expanded: {
       opacity: 1,
       y: 0,
       scale: 1,
-      transition: {
-        duration: 0.25,
-      },
+      transition: { duration: 0.25 },
     },
     collapsed: {
       opacity: 0,
       y: 8,
       scale: 0.9,
-      transition: {
-        duration: 0.2,
-      },
+      transition: { duration: 0.2 },
     },
   };
+
   return (
     <div className={"header-fixed-wrapper"}>
       <motion.header
         className={styles.header}
         aria-busy={isLoading}
-        style={{
-          height: headerHeight,
-        }}
+        style={{ height: headerHeight }}
       >
         <div className={styles.gradientDecor} aria-hidden="true" />
 
         <div className={styles.content}>
-          {/* Content normal */}
+          <div className={styles.headerActionToolbar}>
+            <ButtonLink
+              to={backTo}
+              variant="outline"
+              scheme="white"
+              size="sm"
+              radius="pill"
+              leftIcon={HiArrowLeft}
+              iconOnly
+              aria-label="Voltar para eventos"
+            />
+
+            {!isLoading && !notFound && (
+              <div className={styles.toolbarRight}>
+                {!isMobileDown && (
+                  <>
+                    <Button
+                      variant="outline"
+                      scheme="white"
+                      size="sm"
+                      leftIcon={FiEye}
+                      onClick={onVisualize}
+                      iconOnly
+                      aria-label="Visualizar evento"
+                    />
+                    <Button
+                      variant="outline"
+                      scheme="white"
+                      size="sm"
+                      leftIcon={FiShare2}
+                      onClick={onShare}
+                      iconOnly
+                      aria-label="Compartilhar evento"
+                    />
+                  </>
+                )}
+                <ActionDropdown<EventEditHeaderMoreActionValue>
+                  buttonVariant="outline"
+                  buttonScheme="white"
+                  dropdownVariant="light"
+                  actions={dropdownActions}
+                  onSelect={(v) => {
+                    if (v === "visualize") {
+                      onVisualize?.();
+                    } else {
+                      onMoreAction?.(v);
+                    }
+                  }}
+                  dropdownMaxWidth={220}
+                  iconOnly
+                  showChevron={false}
+                />
+              </div>
+            )}
+          </div>
+
           {!notFound && !isLoading && (
             <div className={styles.headerContent}>
-              {/* Image Container (clicável) */}
               <motion.div
                 className={styles.imageContainer}
                 style={{
@@ -104,9 +206,7 @@ const MobileCurrentEventEditHeader: React.FC<
                     handleToggle();
                   }
                 }}
-                whileTap={{
-                  scale: 0.95,
-                }}
+                whileTap={{ scale: 0.95 }}
               >
                 {imgSrc ? (
                   <div className={styles.imageWrapper}>
@@ -131,7 +231,6 @@ const MobileCurrentEventEditHeader: React.FC<
                   </div>
                 )}
 
-                {/* Chevron indicator */}
                 <div className={styles.chevronIndicator} aria-hidden>
                   {expanded ? (
                     <FaChevronDown color="currentColor" />
@@ -141,7 +240,17 @@ const MobileCurrentEventEditHeader: React.FC<
                 </div>
               </motion.div>
 
-              {/* AnimatePresence garante que o exit animation rode antes de remover do DOM */}
+              <div className={styles.infoRow}>
+                {status && <StatusBadge status={status} />}
+                {status && <span className={styles.infoSep}>·</span>}
+                <div className={styles.onlineInfo}>
+                  <span className={styles.onlineDot} />
+                  <span className={styles.onlineLabel}>
+                    {onlineCount} online agora
+                  </span>
+                </div>
+              </div>
+
               <AnimatePresence initial={false}>
                 {expanded && (
                   <motion.div
@@ -167,20 +276,16 @@ const MobileCurrentEventEditHeader: React.FC<
             </div>
           )}
 
-          {/* Loading state */}
           {isLoading && (
             <div className={styles.loadingContainer}>
               <MobileCurrentEventEditHeaderSkeleton expanded={expanded} />
             </div>
           )}
 
-          {/* TabBar */}
           <div
             className={styles.tabsRow}
             aria-hidden={!shouldShowTabs}
-            style={{
-              pointerEvents: shouldShowTabs ? undefined : "none",
-            }}
+            style={{ pointerEvents: shouldShowTabs ? undefined : "none" }}
           >
             {isLoading ? (
               <SkeletonContainer
@@ -189,16 +294,9 @@ const MobileCurrentEventEditHeader: React.FC<
                 opacity={0.25}
                 borderRadius="8px"
                 display="block"
-                style={{
-                  height: "48px",
-                  width: "100%",
-                }}
+                style={{ height: "48px", width: "100%" }}
               >
-                <div
-                  style={{
-                    height: "48px",
-                  }}
-                />
+                <div style={{ height: "48px" }} />
               </SkeletonContainer>
             ) : notFound ? (
               <div className={styles.tabsNotFoundFallback}>

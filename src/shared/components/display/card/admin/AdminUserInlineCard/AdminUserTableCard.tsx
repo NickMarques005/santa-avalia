@@ -7,13 +7,13 @@ import { profileViewPath } from "@/shared/constants/paths/main/profilePaths";
 import {
   getAvatarColor,
   getAvatarTextColor,
-  getInitials,
   USER_STATUS_CONFIG,
 } from "@/shared/constants/component/user-status.map.labels";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { AppUser } from "@/shared/types/user/user.types";
 import { ROLE_LABELS_SHORT } from "@/shared/types/auth/userRole.types";
 import styles from "./AdminUserTableCard.module.scss";
+import { getInitials } from "@/shared/utils/string/getInitials";
 
 type UserAction = "view" | "delete";
 
@@ -125,7 +125,6 @@ const AdminUserTableCard: React.FC<AdminUserTableCardProps> = ({
         <ActionDropdown
           actions={userActions}
           onSelect={(value) => onAction(value, user)}
-          variant="toggle-icon-light"
           iconSize={18}
           ariaLabel={`Ações de ${user.name}`}
           dropdownMaxWidth={170}

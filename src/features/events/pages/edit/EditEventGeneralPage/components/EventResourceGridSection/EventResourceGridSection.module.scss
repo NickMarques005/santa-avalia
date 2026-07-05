@@ -1,20 +1,40 @@
+.gridWrapper {
+  container-type: inline-size;
+  container-name: resource-grid;
+  width: 100%;
+}
 
 .gridContainer {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, 1fr);
   gap: 0.75rem;
   width: 100%;
 }
 
-@include is-tablet-down {
+@container resource-grid (max-width: 1100px) {
+  .gridContainer {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.625rem;
+  }
+}
+
+@container resource-grid (max-width: 560px) {
   .gridContainer {
     grid-template-columns: repeat(2, 1fr);
     gap: 0.5rem;
   }
 }
 
-@include is-mobile-down {
-  .gridContainer {
+.mobileGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  width: 100%;
+}
+
+@include is-mobile-small-down {
+  .mobileGrid {
     grid-template-columns: 1fr;
+    gap: 0.375rem;
   }
 }

@@ -10,6 +10,7 @@ const FormInputField = ({
   id,
   type = "text",
   placeholder,
+  showPlaceholderLabel = false,
   value,
   onChange,
   errorMessage,
@@ -40,6 +41,9 @@ const FormInputField = ({
     ? isMobile && errorMessage
     : errorMessage;
 
+  const showFloatingLabel =
+    !showTitle && !!placeholder && showPlaceholderLabel && value;
+
   return (
     <div
       className={clsx(
@@ -61,8 +65,19 @@ const FormInputField = ({
         className={clsx(
           styles.inputWrapper,
           theme && styles[`wrapper-${theme}`],
+          showFloatingLabel && styles.hasFloatingLabel,
         )}
       >
+        {showFloatingLabel && (
+          <label
+            htmlFor={id}
+            className={styles.floatingLabel}
+            aria-hidden="true"
+          >
+            {placeholder}
+          </label>
+        )}
+
         <BaseInputField
           id={id}
           type={type}

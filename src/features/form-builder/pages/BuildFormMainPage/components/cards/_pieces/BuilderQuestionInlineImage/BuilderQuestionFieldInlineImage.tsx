@@ -143,7 +143,6 @@ const BuilderQuestionFieldInlineImage: React.FC<
               iconSize={24}
               actions={inlineImageActionDropdownOptions}
               onSelect={handleActionSelect}
-              variant="toggle-icon-light"
               radius="circle"
               ariaLabel="Opções da imagem"
               dropdownMaxWidth={220}

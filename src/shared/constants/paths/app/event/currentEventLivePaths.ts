@@ -1,6 +1,6 @@
-import { EventPaths } from "./eventPaths";
+import { EventPaths, CompleteEventPaths } from "./eventPaths";
 
-const LIVE_ROUTE = "em-andamento";
+const LIVE_ROUTE = EventPaths.LIVE_PREFIX;
 const SLUG_LIVE_ROOT = `${LIVE_ROUTE}/:slug`;
 
 export const CurrentEventLiveSubPaths = {
@@ -18,13 +18,11 @@ export const CurrentEventLivePaths = {
 
 type Key = keyof typeof CurrentEventLivePaths;
 
-const BASE = `${EventPaths.ROOT}/${SLUG_LIVE_ROOT}`;
-const BASE_WITH_SLASH = `/${BASE}`;
+const BASE_WITH_SLASH = `${CompleteEventPaths.LIVE_PREFIX}/:slug`;
 
 export const CompleteCurrentEventLivePaths: Record<Key, string> = Object.fromEntries(
   Object.entries(CurrentEventLivePaths).map(([k, v]) => {
     if (k === "ROOT" || v === "") {
-      // DASHBOARD ("") should map to base root without extra slash
       return [k, BASE_WITH_SLASH];
     }
     return [k, `${BASE_WITH_SLASH}/${v}`];

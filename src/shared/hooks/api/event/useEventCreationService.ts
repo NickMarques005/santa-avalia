@@ -7,15 +7,11 @@ export default function useEventCreationService() {
   const qc = useQueryClient();
 
   const mutation = useCreateNewEvent({
-    onSuccess(response) {
-      const event = response.data;
-
-      if (event) {
-        // invalida listas/queries relacionadas a eventos
-        qc.invalidateQueries({ queryKey: ["events"] });
-        // adicionar evento recém-criado em cache de detalhe
-        qc.setQueryData(["events", event.id], event);
-      }
+    onSuccess() {
+      // invalida listagens de eventos para refletir o novo item
+      qc.invalidateQueries({ queryKey: ["events"] });
+      // não popula cache de detalhe — os dados completos são buscados
+      // pela rota de destino após a navegação
     },
   });
 
@@ -24,7 +20,7 @@ export default function useEventCreationService() {
       return mutation.mutateAsync(payload);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [],
   );
 
   return {

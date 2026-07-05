@@ -3,10 +3,11 @@ import { UserData } from "@/shared/types/user/user.types";
 import { useUserService } from "@/shared/hooks/api/user/useUserService";
 import { Response } from "@/shared/types/api/response.types";
 import { UserContext } from "./UserContext";
+import { GetUserMeta } from "@/shared/types/api/payloads/user.payloads";
 
 export const UserProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<UserData | null>(null);
-  // Sinaliza que a verificação inicial de sessão terminou (com ou sem usuário).
+  const [userMeta, setUserMeta] = useState<GetUserMeta | null>(null);
   const [userInitialized, setUserInitialized] = useState(false);
   const { fetchUser, isUserPending } = useUserService();
 
@@ -20,13 +21,23 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
     });
   };
 
-  const refreshUser = async (): Promise<Response<UserData>> => {
+  const updateUserMeta = (meta: Partial<GetUserMeta>) => {
+    setUserMeta((prev) => ({ ...(prev ?? {}), ...meta }));
+  };
+
+  const refreshUser = async (): Promise<Response<UserData> | undefined> => {
     try {
       const result = await fetchUser();
 
       if (result.data?.data) {
         const userData = result.data.data;
         setUser(userData);
+
+        // Extrai meta se vier na resposta
+        if (result.data?.meta) {
+          setUserMeta(result.data.meta as GetUserMeta);
+        }
+
         return { data: userData, success: true };
       }
 
@@ -48,16 +59,15 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
 
   const clearUser = () => {
     setUser(null);
+    setUserMeta(null);
   };
 
-  // Verifica sessão do usuário
   const verifySessionUser = async (): Promise<
     Response<UserData> | undefined
   > => {
     if (!user) {
       try {
-        const result = await refreshUser();
-        return result;
+        return await refreshUser();
       } catch (error) {
         console.error("Erro ao buscar usuário: ", error);
         clearUser();
@@ -79,12 +89,14 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
     <UserContext.Provider
       value={{
         user,
+        userMeta,
         userLoading: isUserPending,
         userInitialized,
         refreshUser,
         verifySessionUser,
         clearUser,
         updateUserFields,
+        updateUserMeta,
       }}
     >
       {children}

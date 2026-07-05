@@ -1,10 +1,8 @@
-export interface UnderlineFilterOption<T = string> {
-  label: string;
-  value: T;
-}
+import type { FilterOption } from "@/shared/types/components/filter.types";
 
-export interface UnderlineFilterGroupProps<T = string> {
-  options: UnderlineFilterOption<T>[];
+export interface UnderlineFilterGroupProps<T extends string = string> {
+  options: FilterOption<T>[];
   selected: T;
   onChange: (value: T) => void;
+  showCount?: boolean;
 }

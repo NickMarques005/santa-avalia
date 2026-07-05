@@ -6,5 +6,6 @@ export type NavOption<T extends string> = {
   icon?: IconType;
   path: string;
 };
+
 export type NavVariant = "default" | "light" | "outlined" | "ghost";
 export type NavLayout = "vertical" | "horizontal" | "grid";

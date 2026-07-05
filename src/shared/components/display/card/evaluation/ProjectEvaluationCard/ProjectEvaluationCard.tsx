@@ -4,7 +4,7 @@ import { ProjectCompactEvaluation } from "@/shared/types/features/project/public
 import clsx from "clsx";
 import { LuClipboardCheck, LuClipboardList, LuClipboardX, LuUser } from "react-icons/lu";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
-import { getNameInitials } from "@/shared/utils/string/textHelpers";
+import { getInitials } from "@/shared/utils/string/getInitials";
 
 interface ProjectEvaluationCardProps {
   evaluation: ProjectCompactEvaluation;
@@ -93,7 +93,7 @@ const EvaluatorAvatar: React.FC<{
   }
   return (
     <div className={styles.avatarFallback}>
-      <span className={styles.avatarInitials}>{getNameInitials(name)}</span>
+      <span className={styles.avatarInitials}>{getInitials(name)}</span>
     </div>
   );
 };

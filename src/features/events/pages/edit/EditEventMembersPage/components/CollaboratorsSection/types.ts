@@ -2,5 +2,5 @@ import { AcademicEvent, EventMember } from "@/shared/types/features/event/event.
 
 export interface CollaboratorsSectionProps {
   members: EventMember[];
-  currentEvent?: AcademicEvent;
+  currentEvent: AcademicEvent | null;
 }

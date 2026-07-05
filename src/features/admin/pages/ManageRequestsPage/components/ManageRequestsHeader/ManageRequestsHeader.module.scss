@@ -1,0 +1,269 @@
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  padding: 0.75rem;
+}
+
+.headerTitle {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.iconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3), 0 2px 8px rgba(37, 99, 235, 0.2);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s;
+}
+
+.iconContainer:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 32px rgba(59, 130, 246, 0.35),
+    0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.titleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.title {
+  font-size: clamp(1.4rem, 3vw, 1.6rem);
+  font-weight: 500;
+  color: #1a202c;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: #718096;
+  margin: 0;
+  font-weight: 500;
+}
+
+.headerStats {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.statCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1.125rem;
+  background: linear-gradient(135deg, #fff 0%, #f8fafc 100%);
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+}
+
+.statCard:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
+  transform: translateY(-1px);
+}
+
+.statIconContainer {
+  width: clamp(40px, 5.2vw, 52px);
+  height: clamp(40px, 5.2vw, 52px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+}
+
+.pendingIcon {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+}
+
+.urgentIcon {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+}
+
+.statInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.statValue {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #1a202c;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  color: #718096;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.statBadge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.customToggleBalloon {
+  flex: 1;
+}
+
+@include is-laptop-down {
+  .iconContainer {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    border-radius: 14px;
+  }
+
+  .title {
+    font-size: clamp(1.3rem, 2.4vw, 1.5rem);
+  }
+
+  .headerStats {
+    gap: 0.75rem;
+  }
+
+  .statCard {
+    gap: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+  }
+
+  .statIconContainer {
+    width: clamp(36px, 4.8vw, 44px);
+    height: clamp(36px, 4.8vw, 44px);
+    border-radius: 10px;
+  }
+
+  .statIcon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .statValue {
+    font-size: 1.125rem;
+  }
+
+  .statLabel {
+    font-size: 0.72rem;
+  }
+}
+
+@include is-tablet-large-down {
+  .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@include is-tablet-small-down {
+  .pageHeader {
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+  }
+
+  .headerStats {
+    width: 100%;
+  }
+
+  .statCard {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .iconContainer {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 12px;
+  }
+
+  .statIconContainer {
+    width: 40px;
+    height: 40px;
+  }
+
+  .statValue {
+    font-size: 1rem;
+  }
+}
+
+@include is-mobile-down {
+  .title {
+    font-size: 1.25rem;
+  }
+
+  .statCard {
+    padding: 0.45rem 0.5rem;
+    border-radius: 10px;
+    width: 100%;
+  }
+
+  .statIconContainer {
+    width: 100%;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .statIcon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .statCard:hover {
+    transform: none;
+  }
+
+  .statBadge {
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    font-size: 0.7rem;
+    border-radius: 10px;
+  }
+}

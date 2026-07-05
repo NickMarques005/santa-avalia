@@ -1,17 +1,8 @@
-import images from "@/shared/utils/ui/images/images";
 import styles from "./AwaitingApprovalBanner.module.scss";
 
 const AwaitingApprovalBanner = () => {
   return (
     <div className={styles.bannerContainer}>
-      <div className={styles.illustrationWrap}>
-        <img
-          src={images.state_images.illustrations.large_not_found}
-          alt="Conta aguardando aprovação"
-          className={styles.illustration}
-        />
-      </div>
-
       <div className={styles.textContent}>
         <h2 className={styles.title}>Sua conta ainda não foi aprovada</h2>
         <p className={styles.description}>

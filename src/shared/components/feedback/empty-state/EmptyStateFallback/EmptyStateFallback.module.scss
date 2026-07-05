@@ -41,6 +41,19 @@ $max-width: 380px;
   border-radius: 0;
 }
 
+.emptyState__iconWrap--withImgBg {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: transparent;
+
+  >* {
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.18));
+    position: relative;
+    z-index: 1;
+  }
+}
+
 .emptyState__illustrationWrap {
   display: inline-flex;
   align-items: center;
@@ -77,7 +90,8 @@ $max-width: 380px;
   margin: 0;
   color: inherit;
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.25;
+  font-size: 1.12rem;
 }
 
 .emptyState__description {
@@ -85,6 +99,28 @@ $max-width: 380px;
   color: $color-muted;
   line-height: 1.4;
   max-width: $max-width;
+  font-size: 0.9rem;
+}
+
+@include is-tablet-small-down {
+  .emptyState__title {
+    font-size: 0.98rem;
+  }
+
+  .emptyState__description {
+    font-size: 0.825rem;
+    padding: 0 0.75rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .emptyState__title {
+    font-size: 0.92rem;
+  }
+
+  .emptyState__description {
+    font-size: 0.8rem;
+  }
 }
 
 .emptyState__cta {
@@ -114,6 +150,40 @@ $max-width: 380px;
   gap: 12px;
 }
 
+.emptyState--compact {
+  gap: 10px;
+  padding: 0.75rem;
+
+  .emptyState__iconWrap {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .emptyState__iconWrap--emoji {
+    font-size: 28px;
+  }
+
+  .emptyState__illustrationWrap {
+    width: 72px;
+    height: 72px;
+    padding: 12px;
+  }
+
+  .emptyState__title {
+    font-size: 0.82rem !important;
+  }
+
+  .emptyState__description {
+    font-size: 0.72rem !important;
+    padding: 0 !important;
+  }
+
+  .emptyState__content {
+    gap: 4px;
+  }
+}
+
 .emptyState--small {
   .emptyState__iconWrap {
     width: 56px;
@@ -130,20 +200,6 @@ $max-width: 380px;
     width: 128px;
     height: 128px;
     padding: 20px;
-  }
-
-  .emptyState__illustration {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .emptyState__title {
-    font-size: 1.1rem;
-  }
-
-  .emptyState__description {
-    font-size: 0.925rem;
   }
 }
 
@@ -163,20 +219,6 @@ $max-width: 380px;
     height: 200px;
     padding: 24px;
   }
-
-  .emptyState__illustration {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .emptyState__title {
-    font-size: 1.2rem;
-  }
-
-  .emptyState__description {
-    font-size: 0.975rem;
-  }
 }
 
 .emptyState--large {
@@ -195,34 +237,17 @@ $max-width: 380px;
     height: 320px;
     padding: 30px;
   }
-
-  .emptyState__illustration {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .emptyState__title {
-    font-size: 1.35rem;
-  }
-
-  .emptyState__description {
-    font-size: 1rem;
-  }
 }
 
-
 @include is-tablet-small-down {
-  .emptyState--large .emptyState__illustration {
+  .emptyState--large .emptyState__illustrationWrap {
     width: 220px;
+    height: 220px;
   }
 
-  .emptyState--medium .emptyState__illustration {
+  .emptyState--medium .emptyState__illustrationWrap {
     width: 160px;
-  }
-
-  .emptyState__description {
-    padding: 0 0.75rem;
+    height: 160px;
   }
 
   .emptyState--boxed {

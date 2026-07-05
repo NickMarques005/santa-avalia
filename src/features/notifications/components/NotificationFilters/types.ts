@@ -1,6 +1,11 @@
-export type NotificationFilterValue = "all" | "events" | "requests" | "forms" | "others";
+import {
+  NotificationCategoryFilter,
+  NotificationReadFilter,
+} from "@/shared/types/features/notification/notification.types";
+
+export type { NotificationCategoryFilter, NotificationReadFilter };
 
 export interface NotificationFiltersProps {
-  selected: NotificationFilterValue;
-  onChange: (value: NotificationFilterValue) => void;
+  selected: NotificationCategoryFilter;
+  onChange: (value: NotificationCategoryFilter) => void;
 }

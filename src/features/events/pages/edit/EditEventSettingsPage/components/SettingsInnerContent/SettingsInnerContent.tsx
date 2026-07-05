@@ -1,5 +1,4 @@
 import React, { useCallback } from "react";
-import SectionHeader from "@/shared/components/composition/section/SectionHeader";
 import {
   SETTINGS_VIEWS,
   SettingsViewType,
@@ -17,12 +16,30 @@ import SettingsFormBuilderView from "../SettingsViews/SettingsFormBuilderView";
 import SettingsEvaluationView from "../SettingsViews/SettingsEvaluationView";
 import SettingsSubmissionsView from "../SettingsViews/SettingsSubmissionsView";
 import SettingsViewNavigation from "../SettingsViewNavigation";
+import PageSectionHeader from "@/shared/components/composition/section/PageSectionHeader";
 import styles from "./SettingsInnerContent.module.scss";
 import pageStyles from "../../../EditEventPages.module.scss";
+import clsx from "clsx";
+import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
+import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
+import SettingsSearchView from "../SettingsViews/SettingsSearchView";
+import SettingsAdvancedView from "../SettingsViews/SettingsAdvancedView";
 
 const SettingsInnerContent: React.FC = () => {
   const { currentView, navigateTo, isNavigatingForward, canGoBack } =
     useInternalNavigation<SettingsViewType>();
+
+  const { search, debouncedSearch, onSearchChange } = useSearchInput({
+    debounceMs: 300,
+  });
+
+  const handleSearchNavigate = useCallback(
+    (view: SettingsViewType) => {
+      onSearchChange("");
+      navigateTo(view);
+    },
+    [navigateTo, onSearchChange],
+  );
 
   const renderView = useCallback(
     (view: SettingsViewType) => {
@@ -49,6 +66,8 @@ const SettingsInnerContent: React.FC = () => {
           return <SettingsFeedbackView />;
         case SETTINGS_VIEWS.COLLABORATION:
           return <SettingsCollaborationView />;
+        case SETTINGS_VIEWS.ADVANCED:
+          return <SettingsAdvancedView />;
         default:
           return <SettingsGroupSection onNavigate={navigateTo} />;
       }
@@ -57,22 +76,39 @@ const SettingsInnerContent: React.FC = () => {
   );
 
   const isGroupsView = currentView === SETTINGS_VIEWS.GROUPS;
+  const isSearching = debouncedSearch.trim().length > 0;
 
   return (
-    <div className={pageStyles.content}>
-      <SectionHeader
+    <div className={clsx(pageStyles.content, pageStyles.minWidthContainer)}>
+      <PageSectionHeader
         title="Configurações do Evento"
         description="Ajuste as preferências do evento: visibilidade, permissões, chat, inscrições e muito mais."
+        bottomContent={
+          <SearchDynamicInputField
+            value={search}
+            onChange={onSearchChange}
+            placeholder="Buscar configuração..."
+            className={styles.searchInput}
+            aria-label="Buscar configuração"
+          />
+        }
       />
 
       <div className={pageStyles.sectionContainer}>
         <div className={styles.navigationWrapper}>
-          <SettingsViewNavigation
-            currentView={currentView}
-            isNavigatingForward={isNavigatingForward}
-            renderView={renderView}
-            showBackBar={!isGroupsView && canGoBack()}
-          />
+          {isSearching ? (
+            <SettingsSearchView
+              query={debouncedSearch}
+              onNavigate={handleSearchNavigate}
+            />
+          ) : (
+            <SettingsViewNavigation
+              currentView={currentView}
+              isNavigatingForward={isNavigatingForward}
+              renderView={renderView}
+              showBackBar={!isGroupsView && canGoBack()}
+            />
+          )}
         </div>
       </div>
     </div>

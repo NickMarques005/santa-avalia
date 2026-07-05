@@ -1,15 +1,12 @@
 import React from "react";
 
-export interface BaseTextAreaFieldProps {
-  id?: string;
-  value?: string;
-  placeholder?: string;
-  onChange?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
-  onBlur?: (e?: React.FocusEvent<HTMLTextAreaElement>) => void;
-  disabled?: boolean;
-  rows?: number;
-  maxLength?: number;
-  className?: string;
-  style?: React.CSSProperties;
+export interface BaseTextAreaFieldProps extends Omit<
+  React.TextareaHTMLAttributes<HTMLTextAreaElement>,
+  "style"
+> {
   height?: string | number;
+  maxHeight?: string | number;
+  minHeight?: string | number;
+  style?: React.CSSProperties;
+  resizable?: boolean;
 }

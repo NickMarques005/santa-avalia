@@ -14,7 +14,7 @@ export const USER_STATUS_CONFIG: Record<AppUserStatus, UserStatusConfig> = {
         bg: "#ecfdf5",
         border: "#a7f3d0",
     },
-    pending: {
+    awaiting_approval: {
         label: "Pendente",
         color: "#d97706",
         bg: "#fffbeb",
@@ -26,16 +26,6 @@ export const USER_STATUS_CONFIG: Record<AppUserStatus, UserStatusConfig> = {
         bg: "#f3f4f6",
         border: "#e5e7eb",
     },
-};
-
-/**
- * Gera as iniciais de um nome para o avatar fallback.
- * Ex: "Ana Lima" → "AL"
- */
-export const getInitials = (name: string): string => {
-    const parts = name.trim().split(/\s+/);
-    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 };
 
 /**

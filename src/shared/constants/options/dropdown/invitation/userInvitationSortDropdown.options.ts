@@ -1,12 +1,5 @@
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
-
-export type InvitationSortType =
-  | "dateDesc"
-  | "dateAsc"
-  | "priorityDesc"
-  | "priorityAsc"
-  | "nameAsc"
-  | "nameDesc";
+import { InvitationSortType } from "@/shared/types/features/admin/adminRequest.filters.types";
 
 export const invitationSortOptions: SelectDropdownOption<InvitationSortType>[] =
   [

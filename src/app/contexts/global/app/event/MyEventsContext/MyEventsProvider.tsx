@@ -1,7 +1,6 @@
 import { useReducer, useEffect } from "react";
 import { MyEventsContext } from "./MyEventsContext";
 import { MyEventsAction, MyEventsState } from "./types";
-import { AcademicEventStructure } from "@/shared/types/features/event/event.types";
 import { mockMyEvents } from "@/shared/mocks/myEventsMockData";
 
 const initialState: MyEventsState = {

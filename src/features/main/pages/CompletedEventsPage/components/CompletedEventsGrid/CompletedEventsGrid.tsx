@@ -3,7 +3,7 @@ import BaseGrid from '@/shared/components/display/grid/BaseGrid';
 import styles from './CompletedEventsGrid.module.scss';
 import PublicEventCard from '@/features/events/components/_cards/PublicEventCard';
 import SkeletonCardGrid from '@/shared/components/feedback/skeleton/grid/SkeletonCardGrid';
-import { PublicEventGradientLength } from '@/shared/constants/component/public-event.map.gradients';
+import { PublicEventGradientLength } from '@/features/events/constants/public-event.map.gradients';
 import { CompletedEventsGridProps } from './types';
 import CompletedEventsFallback from '../CompletedEventsFallback';
 

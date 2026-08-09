@@ -8,7 +8,7 @@ import {
   getAvatarColor,
   getAvatarTextColor,
   USER_STATUS_CONFIG,
-} from "@/shared/constants/component/user-status.map.labels";
+} from "@/features/admin/constants/user-status.map.labels";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { AppUser } from "@/features/user/types/user.types";
 import { ROLE_LABELS_SHORT } from "@/shared/types/auth/userRole.types";

@@ -13,7 +13,7 @@ import { isFormQuestion } from "@/features/form/types/form-content.types";
 import clsx from "clsx";
 import styles from "./RubricEditorFloatingPanel.module.scss";
 import { RubricEditorFloatingPanelProps } from "./types";
-import { FORM_THEME_COLORS } from "@/shared/constants/component/form.theme.map.colors";
+import { FORM_THEME_COLORS } from "@/features/form-builder/constants/form.theme.map.colors";
 import { useRubricEditorState } from "@/features/form-builder/hooks/scoring/useRubricEditorState";
 import { useRubricEditorSave } from "@/features/form-builder/hooks/saving/useRubricEditorSave";
 import { useRubricItemsCollapsingBehavior } from "@/features/form-builder/hooks/collapse-expand/useRubricItemCollapsingBehavior";

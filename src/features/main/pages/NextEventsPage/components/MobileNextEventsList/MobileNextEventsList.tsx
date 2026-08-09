@@ -5,7 +5,7 @@ import { NextEventsListProps } from "./types";
 import PublicEventCard from "@/features/events/components/_cards/PublicEventCard";
 import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
 import NextEventsFallback from "../NextEventsFallback";
-import { PublicEventGradientLength } from "@/shared/constants/component/public-event.map.gradients";
+import { PublicEventGradientLength } from "@/features/events/constants/public-event.map.gradients";
 
 const MobileNextEventsList: React.FC<NextEventsListProps> = ({
   events,

@@ -6,7 +6,7 @@ import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import UnsavedBadge from "@/shared/components/primitives/badge/UnsavedBadge";
 import { useBuilderScoring } from "@/features/form-builder/contexts/BuilderScoringContext";
 import { useFormBuilderStore } from "@/app/stores/form-builder";
-import { getThemeGradient } from "@/shared/constants/component/form.theme.map.gradient";
+import { getThemeGradient } from "@/features/form-builder/constants/form.theme.map.gradient";
 import clsx from "clsx";
 import styles from "./ScoringManagementFloatingPanel.module.scss";
 import { ScoringManagementFloatingPanelProps } from "./types";
@@ -15,7 +15,7 @@ import { SCORING_MANAGEMENT_CONFIG } from "@/shared/constants/config/scoring-man
 import ScoringControlRenderer from "./components/ScoringControlRenderer/ScoringControlRenderer";
 import { useScoringManagementState } from "@/features/form-builder/hooks/scoring/useScoringManagementState";
 import PendingActionsPreview from "./components/PendingActionsPreview/PendingActionsPreview";
-import { getThemeColor } from "@/shared/constants/component/form.theme.map.colors";
+import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 import { useScoringManagementSave } from "@/features/form-builder/hooks/saving/useScoringManagementSave";
 import { TbWeight } from "react-icons/tb";
 import { LuX } from "react-icons/lu";

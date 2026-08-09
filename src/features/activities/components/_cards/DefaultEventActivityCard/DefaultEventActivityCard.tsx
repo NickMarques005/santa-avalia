@@ -11,8 +11,8 @@ import styles from "./DefaultEventActivityCard.module.scss";
 import { getActivityIconInfo } from "@/features/activities/constants/activity.map.icons";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { DefaultEventActivityCardProps } from "./types";
-import { activityKindLabelMap } from "@/shared/constants/component/activity-kind.map.labels";
-import { eventActivityScopeLabelMap } from "@/shared/constants/component/event-activity-scope.map.labels";
+import { activityKindLabelMap } from "@/features/activities/constants/activity-kind.map.labels";
+import { eventActivityScopeLabelMap } from "@/features/activities/constants/event-activity-scope.map.labels";
 
 const SEVERITY_ICON_MAP: Record<string, IconType> = {
   critical: FaCircleExclamation,

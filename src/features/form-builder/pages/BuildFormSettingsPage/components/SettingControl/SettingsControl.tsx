@@ -3,7 +3,7 @@ import React from "react";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import FormInputField from "@/shared/components/controls/input/FormInputField";
-import { getThemeGradient } from "@/shared/constants/component/form.theme.map.gradient";
+import { getThemeGradient } from "@/features/form-builder/constants/form.theme.map.gradient";
 import styles from "./SettingsControl.module.scss";
 import { SettingsControlProps } from "./types";
 import clsx from "clsx";

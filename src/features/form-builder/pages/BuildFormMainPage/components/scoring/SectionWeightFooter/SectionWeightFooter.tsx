@@ -8,7 +8,7 @@ import { useBuilderScoring } from "@/features/form-builder/contexts/BuilderScori
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
 import FormInputField from "@/shared/components/controls/input/FormInputField";
 import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
-import { getThemeGradient } from "@/shared/constants/component/form.theme.map.gradient";
+import { getThemeGradient } from "@/features/form-builder/constants/form.theme.map.gradient";
 import { useFormBuilderStore } from "@/app/stores/form-builder";
 import CustomCollapsibleSection from "@/shared/components/composition/collapsible/CustomCollapsibleSection";
 import { TbEqual, TbPercentage, TbWeight } from "react-icons/tb";

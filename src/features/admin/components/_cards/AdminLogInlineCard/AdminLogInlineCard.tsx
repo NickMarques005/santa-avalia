@@ -4,7 +4,7 @@ import {
     LOG_ACTION_LABELS,
     LOG_CONTEXT_LABELS,
     LOG_LEVEL_CONFIG,
-} from "@/shared/constants/component/log-status.map.labels";
+} from "@/features/admin/constants/log-status.map.labels";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import styles from "./AdminLogInlineCard.module.scss";
 import { SystemLog } from "@/features/log/types/log.types";

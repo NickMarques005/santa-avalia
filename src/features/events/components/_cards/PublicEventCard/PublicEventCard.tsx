@@ -12,7 +12,7 @@ import images from "@/shared/utils/ui/images/images";
 import {
   COMPLETED_GRADIENT,
   PUBLIC_EVENT_GRADIENTS,
-} from "@/shared/constants/component/public-event.map.gradients";
+} from "@/features/events/constants/public-event.map.gradients";
 import { formatPeriodLabel } from "@/shared/utils/date/formatDate";
 
 /** conversor hex -> rgba (aceita #rgb, #rrggbb, com/sem '#') */

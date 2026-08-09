@@ -4,7 +4,7 @@ import TextBadge from "@/shared/components/primitives/badge/TextBadge";
 import styles from "./DefaultFormGridCard.module.scss";
 import { DefaultFormGridCardProps } from "./types";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
-import { formStatusLabelMap } from "@/shared/constants/component/form-status.map.labels";
+import { formStatusLabelMap } from "@/features/form/constants/form-status.map.labels";
 import { PiClipboardTextBold } from "react-icons/pi";
 import { FaEllipsisVertical } from "react-icons/fa6";
 

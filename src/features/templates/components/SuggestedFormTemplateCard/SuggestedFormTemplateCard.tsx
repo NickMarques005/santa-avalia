@@ -5,7 +5,7 @@ import { TbCube } from "react-icons/tb";
 import { LuLayers, LuListChecks, LuArrowRight } from "react-icons/lu";
 import { SuggestedFormTemplateCardProps } from "./types";
 import styles from "./SuggestedFormTemplateCard.module.scss";
-import { TEMPLATE_CARD_COLOR_THEME } from "@/shared/constants/component/template-card.colors";
+import { TEMPLATE_CARD_COLOR_THEME } from "@/features/templates/constants/template-card.colors";
 
 const SuggestedFormTemplateCard: React.FC<SuggestedFormTemplateCardProps> = ({
   template,

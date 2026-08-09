@@ -11,13 +11,13 @@ import {
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import CardLink from "@/shared/components/controls/toggle/link/CardLink";
 import ProfileAvatar from "@/shared/components/primitives/avatar/ProfileAvatar";
-import { REPORT_STATUS_CONFIG } from "@/shared/constants/component/report-status.map.labels";
+import { REPORT_STATUS_CONFIG } from "@/features/admin/constants/report-status.map.labels";
 import { formatFileSize } from "@/shared/utils/file/fileValidation";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import {
   getAvatarColor,
   getAvatarTextColor,
-} from "@/shared/constants/component/user-status.map.labels";
+} from "@/features/admin/constants/user-status.map.labels";
 import {
   ReportItem,
   ReportFormatType,

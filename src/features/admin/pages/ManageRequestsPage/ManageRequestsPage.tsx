@@ -1,5 +1,5 @@
 import React from "react";
-import baseStyles from "@shared-styles/sections/_desktop-section.module.scss";
+import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./ManageRequestsPage.module.scss";
 import ManageRequestsHeader from "./components/ManageRequestsHeader/ManageRequestsHeader";
 import AdminRequestControls from "./components/AdminRequestControls/AdminRequestControls";
@@ -95,8 +95,8 @@ const ManageRequestsPage: React.FC = () => {
   const bulkCount = requestSelection.selection.count;
 
   return (
-    <section className={baseStyles.container}>
-      <div className={baseStyles.wrapper}>
+    <>
+      <ScreenFrame withBody={false}>
         <div className={styles.invitationsContainer}>
           <ManageRequestsHeader
             totalInvitations={stats.total}
@@ -141,7 +141,6 @@ const ManageRequestsPage: React.FC = () => {
                 const request = requests.find((r) => r.id === id);
                 if (request) handleOpenDelete(request);
               }}
-              // Seleção
               selectionMode={requestSelection.selectionMode}
               selectedIds={requestSelection.selection.selectedIds}
               selectionCount={bulkCount}
@@ -156,7 +155,6 @@ const ManageRequestsPage: React.FC = () => {
               onClearSelection={requestSelection.clearSelection}
               onEnterSelectionMode={requestSelection.enterSelectionMode}
               onExitSelectionMode={requestSelection.exitSelectionMode}
-              // Batch
               onBatchApprove={handleOpenBatchApprove}
               onBatchDelete={handleOpenBatchDelete}
               isApprovingMany={isApprovingMany}
@@ -164,9 +162,8 @@ const ManageRequestsPage: React.FC = () => {
             />
           </div>
         </div>
-      </div>
+      </ScreenFrame>
 
-      {/* Approve individual */}
       <ConfirmationFloatingPanel
         isOpen={approvePanel.isOpen}
         onClose={approvePanel.close}
@@ -190,7 +187,6 @@ const ManageRequestsPage: React.FC = () => {
         icon={LuCheck}
       />
 
-      {/* Reject */}
       <RejectRequestFloatingPanel
         isOpen={rejectPanel.isOpen}
         onClose={rejectPanel.close}
@@ -202,7 +198,6 @@ const ManageRequestsPage: React.FC = () => {
         error={rejectForm.error}
       />
 
-      {/* Delete individual */}
       <ConfirmationFloatingPanel
         isOpen={deletePanel.isOpen}
         onClose={deletePanel.close}
@@ -226,7 +221,6 @@ const ManageRequestsPage: React.FC = () => {
         icon={LuTrash2}
       />
 
-      {/* Approve batch */}
       <ConfirmationFloatingPanel
         isOpen={batchApprovePanel.isOpen}
         onClose={batchApprovePanel.close}
@@ -248,7 +242,6 @@ const ManageRequestsPage: React.FC = () => {
         icon={LuCheck}
       />
 
-      {/* Delete batch */}
       <ConfirmationFloatingPanel
         isOpen={batchDeletePanel.isOpen}
         onClose={batchDeletePanel.close}
@@ -268,7 +261,7 @@ const ManageRequestsPage: React.FC = () => {
         danger
         icon={LuTrash2}
       />
-    </section>
+    </>
   );
 };
 

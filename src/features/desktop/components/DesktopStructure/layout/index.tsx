@@ -23,14 +23,13 @@ import {
 } from "@/shared/types/components/header.types";
 import { TogglesMap } from "@/shared/types/components/toggle.types";
 import useDesktopToggleBehavior from "../hooks/useDesktopSidebarToggle";
-import ChatPanel from "@/features/chat/components/ChatPanel";
 import ContentLoader from "@/shared/components/feedback/loader/ContentLoader";
 import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
 
 const DesktopLayout = () => {
   const { user } = useUser();
   const { unreadCount } = useNotifications();
-  const { isTabletDown, isLaptopDown } = useResponsive();
+  const { isTabletDown } = useResponsive();
   const layoutRef = useRef<HTMLDivElement | null>(null);
 
   useScrollbarWidth({
@@ -50,7 +49,6 @@ const DesktopLayout = () => {
   const { toggles, handleToggleOption } = useDesktopToggleBehavior();
 
   const { handleOptionClick } = useDesktopSidebarOptionHandler({
-    handleChat: () => handleToggleOption("chat"),
     handleNotifications: () => handleToggleOption("notifications"),
     handleAccount: () => handleToggleOption("account"),
     handleAppMenu: () => handleToggleOption("app"),
@@ -59,7 +57,6 @@ const DesktopLayout = () => {
   const togglesState = useMemo<TogglesMap>(
     () => ({
       menu: toggles.menu,
-      chat: toggles.chat,
       notifications: toggles.notifications,
       account: toggles.account,
       app: toggles.app,
@@ -79,12 +76,10 @@ const DesktopLayout = () => {
   const headerBadges = useMemo<HeaderBadgesMeta>(
     () => ({
       notifications: unreadCount,
-      chat: 0,
     }),
     [unreadCount],
   );
 
-  const isChatOpen = toggles.chat?.isOpen ?? false;
   const appMenuToggle = toggles.app;
   const notificationsToggle = toggles.notifications;
   const accountToggle = toggles.account;
@@ -146,10 +141,6 @@ const DesktopLayout = () => {
           <Outlet />
         </Suspense>
       </main>
-
-      {!isLaptopDown && (
-        <ChatPanel isOpen={isChatOpen} onClose={toggles.chat?.close} />
-      )}
 
       {appMenuToggle && (
         <AppMenuPopover

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import styles from "./EventScheduleSection.module.scss";
 import MidSection from "@/shared/components/composition/section/MidSection";
 import sectionStyles from "../../../../styles/section-header.module.scss";
-import { expandPeriodSlots } from "@/shared/lib/event/expand-period-slots";
+import { expandPeriodSlots } from "@/features/events/helpers/expand-period-slots";
 import DayPickerSlider from "./components/DayPickerSlider/DayPickerSlider";
 import DaySlotList from "./components/DaySlotList/DaySlotList";
 import type { EventPeriod } from "@/shared/types/features/period/period.types";

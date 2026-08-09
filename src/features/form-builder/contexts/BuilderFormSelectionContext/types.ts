@@ -1,7 +1,7 @@
 import { GoogleAuthState } from "@/features/google-forms/types/google-auth.types";
 import { FormSelectionTabType } from "@/shared/constants/options/tabs/form-builder/importQuestionTab.options";
-import { BuilderEventFolder } from "@/shared/types/features/builder/form-builder-import.types";
-import { ImportableFormItem } from "@/shared/types/features/form/form.item.types";
+import { BuilderEventFolder } from "@/features/form-builder/types/form-builder-import.types";
+import { ImportableFormItem } from "@/features/form/types/form.item.types";
 
 // Estado de seleção de formulários
 export interface FormSelectionState {

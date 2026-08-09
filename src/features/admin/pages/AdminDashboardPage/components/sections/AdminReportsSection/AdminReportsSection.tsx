@@ -6,8 +6,8 @@ import DashboardCardSection from "@/shared/components/layout/dashboard/Dashboard
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import AdminReportInlineCard from "@/shared/components/display/card/admin/AdminReportInlineCard";
-import { ReportItem } from "@/shared/types/features/report/report.types";
+import AdminReportInlineCard from "@/features/admin/components/_cards/AdminReportInlineCard";
+import { ReportItem } from "@/features/reports/types/report.types";
 import styles from "./AdminReportsSection.module.scss";
 
 // ─── Types ───────────────────────────────────────────────────────────────────

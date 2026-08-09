@@ -5,7 +5,7 @@ import type {
   PublicEventDetailsContextValue,
   PublicEventDetailsProviderProps,
 } from "./types";
-import { PublicEventDetails } from "@/shared/types/features/event/public-event.types";
+import { PublicEventDetails } from "@/features/events/types/public-event.types";
 import { mockFetchPublicEventById } from "@/shared/mocks/publicEventDetailsMockData";
 
 export const PublicEventDetailsProvider: React.FC<PublicEventDetailsProviderProps> = ({

@@ -1,4 +1,4 @@
-import { EvaluatorRankingItem } from "../types/features/evaluation/evaluation.item.types";
+import { EvaluatorRankingItem } from "../../features/evaluations/types/evaluation.item.types";
 
 /**
  * Simulates GET /dashboard/evaluators/ranking

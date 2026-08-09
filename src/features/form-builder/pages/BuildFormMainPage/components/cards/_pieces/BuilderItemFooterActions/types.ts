@@ -1,8 +1,8 @@
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
-import { FormContentType } from "@/shared/types/features/form/form-content.types";
-import { FormContentFeature } from "@/shared/types/features/form/form-feature.types";
-import { FormQuestionType } from "@/shared/types/features/form/form-question-config.types";
-import { FormThemeColor } from "@/shared/types/features/form/form-theme.types";
+import { FormContentType } from "@/features/form/types/form-content.types";
+import { FormContentFeature } from "@/features/form/types/form-feature.types";
+import { FormQuestionType } from "@/features/form/types/form-question-config.types";
+import { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 export interface BuilderItemFooterActionsProps {
   sectionId?: string;

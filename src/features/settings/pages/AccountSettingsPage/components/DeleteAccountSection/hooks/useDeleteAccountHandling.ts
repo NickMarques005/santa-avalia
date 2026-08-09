@@ -2,7 +2,7 @@ import { useLoading } from "@/shared/hooks/loading/useLoading";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useDeleteAccount as useDeleteAccountMutation } from "@/resources/api/services/settings/account";
 import { isDefaultRequestError } from "@/shared/types/type-guards/isRequestError";
-import { useFormValidation } from "@/shared/hooks/form/useFormValidation";
+import { useFormValidation } from "@/features/form/hooks/useFormValidation";
 import { settingsDeleteAccountSchema } from "@/shared/constants/validations/settings/settingsAccountSchema";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useAuthAppNavigation } from "@/shared/hooks/navigation/nav-types/useAuthAppNavigation";

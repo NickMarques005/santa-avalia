@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { useGetEventViewBySlug } from "@/resources/api/services/event/useGetEventViewBySlug.api";
 import { useGetEventMembers } from "@/resources/api/services/event/useGetEventMembers.api";
-import type { EventMember } from "@/shared/types/features/event/event.types";
+import type { EventMember } from "@/features/events/types/event.types";
 
 export interface UseEventViewServiceParams {
   slug: string | null;

@@ -2,7 +2,7 @@ import { useState, useCallback } from "react";
 import {
   FormScoringData,
   QuestionScoringData,
-} from "@/shared/types/features/form/form.response.types";
+} from "@/features/form/types/form.response.types";
 
 interface UseAppFormScoringDataOptions {
   initialScoringData?: FormScoringData;

@@ -10,7 +10,7 @@ import {
   LuChevronUp,
 } from "react-icons/lu";
 import { IconType } from "react-icons";
-import { RequestData } from "@/shared/types/features/request/request.types";
+import { RequestData } from "@/features/request/types/request.types";
 
 const TYPE_ICON_MAP: Record<RequestData["type"], IconType> = {
   account_validation: LuMail,

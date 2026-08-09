@@ -3,13 +3,13 @@ import styles from "./EditStatusSection.module.scss";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import DefaultCountdownBanner from "@/shared/components/feedback/banner/DefaultCountdownBanner";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import useEventCountdown from "@/shared/hooks/event/useEventCountdown";
+import useEventCountdown from "@/features/events/hooks/useEventCountdown";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
+import { AcademicEvent } from "@/features/events/types/event.types";
 import {
   EventStatus,
   EventVisibility,
-} from "@/shared/types/features/event/event.structure.types";
+} from "@/features/events/types/event.structure.types";
 import {
   MdOutlineDonutLarge,
   MdEditSquare,

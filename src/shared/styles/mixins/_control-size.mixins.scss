@@ -1,0 +1,27 @@
+@use "./size-radius.mixins" as *;
+@use "../tokens/fonts.tokens" as *;
+
+@mixin control-size-xs {
+  @include size-xs;
+  font-size: $font-size-xs;
+}
+
+@mixin control-size-sm {
+  @include size-sm;
+  font-size: $font-size-sm;
+}
+
+@mixin control-size-md {
+  @include size-md;
+  font-size: $font-size-md;
+}
+
+@mixin control-size-lg {
+  @include size-lg;
+  font-size: $font-size-lg;
+}
+
+@mixin control-size-xl {
+  @include size-xl;
+  font-size: $font-size-xl;
+}

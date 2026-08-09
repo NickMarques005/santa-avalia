@@ -1,10 +1,10 @@
 import React from "react";
 import BaseList from "@/shared/components/display/list/BaseList";
 import styles from "./EventOrganizerList.module.scss";
-import type { AppUser } from "@/shared/types/user/user.types";
+import type { AppUser } from "@/features/user/types/user.types";
 import { EventOrganizerListProps } from "./types";
 import { useUser } from "@/app/contexts/global/user/UserContext";
-import MemberCardForEventCreation from "@/shared/components/display/card/user/MemberCardForEventCreation";
+import MemberCardForEventCreation from "@/features/user/components/_cards/MemberCardForEventCreation";
 
 const EventOrganizerList: React.FC<EventOrganizerListProps> = ({
   organizers,

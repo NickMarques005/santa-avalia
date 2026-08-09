@@ -1,5 +1,5 @@
 import { PaginatedResult } from "@/shared/types/api/pagination.types";
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
+import { AcademicEvent } from "@/features/events/types/event.types";
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 

@@ -1,11 +1,6 @@
 import React from "react";
 import { SettingVisibility } from "../components/SettingsViews/atoms/visibility.atoms";
 import {
-  SettingChatEnabled,
-  SettingChatModeration,
-  SettingChatRetention,
-} from "../components/SettingsViews/atoms/chat.atoms";
-import {
   SettingRegistrationEnabled,
   SettingRegistrationApproval,
   SettingRegistrationMaxParticipants,
@@ -79,30 +74,6 @@ export const SETTINGS_SEARCH_REGISTRY: SettingSearchEntry[] = [
       "administrador", "gerente", "avaliador", "acesso",
     ],
     component: SettingRolesPermissions,
-  },
-  {
-    id: "chat.enabled",
-    label: "Habilitar chat",
-    section: "Chat / Comunicação",
-    view: SETTINGS_VIEWS.CHAT,
-    keywords: ["mensagem", "comunicação", "canal"],
-    component: SettingChatEnabled,
-  },
-  {
-    id: "chat.moderationEnabled",
-    label: "Moderação de mensagens",
-    section: "Chat / Comunicação",
-    view: SETTINGS_VIEWS.CHAT,
-    keywords: ["moderação", "revisão", "aprovar mensagem"],
-    component: SettingChatModeration,
-  },
-  {
-    id: "chat.retentionDays",
-    label: "Retenção de mensagens (dias)",
-    section: "Chat / Comunicação",
-    view: SETTINGS_VIEWS.CHAT,
-    keywords: ["armazenamento", "histórico", "expirar", "dias"],
-    component: SettingChatRetention,
   },
   {
     id: "registration.enabled",

@@ -1,7 +1,7 @@
 // types.ts - FormQuestionEditor
 import { InlineImageData } from "@/shared/types/image/inline-image.types";
-import { FormQuestionType, QuestionValidationConfig } from "@/shared/types/features/form/form-question-config.types";
-import { FormQuestion } from "@/shared/types/features/form/form-content.types";
+import { FormQuestionType, QuestionValidationConfig } from "@/features/form/types/form-question-config.types";
+import { FormQuestion } from "@/features/form/types/form-content.types";
 
 export interface FormQuestionEditorProviderProps {
   children: React.ReactNode;

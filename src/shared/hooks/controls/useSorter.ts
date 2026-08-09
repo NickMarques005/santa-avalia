@@ -1,6 +1,45 @@
-import { GlobalSorterValue, isValidSorterValue } from "@/shared/constants/controls/sorter/sorterMap";
+import {
+  GlobalSorterValue,
+  isValidSorterValue,
+} from "@/shared/constants/controls/sorter/sorterMap";
 import { useCallback, useEffect, useState } from "react";
 
+interface UseSorterOptionsBase<T> {
+  initialValue?: T | string | null;
+  allowedValues?: readonly T[] | null;
+  storageKey?: string | null;
+}
+
+interface UseSorterOptionsRequired<T> extends UseSorterOptionsBase<T> {
+  allowUndefined: false;
+}
+
+interface UseSorterOptionsOptional<T> extends UseSorterOptionsBase<T> {
+  allowUndefined?: true;
+}
+
+interface UseSorterReturn<T> {
+  selected: T;
+  setSelected: (v: T | string | null | undefined) => void;
+  onChange: (v: T | string | null | undefined) => void;
+  reset: () => void;
+}
+
+interface UseSorterReturnOptional<T> {
+  selected: T | undefined;
+  setSelected: (v: T | string | null | undefined) => void;
+  onChange: (v: T | string | null | undefined) => void;
+  reset: () => void;
+}
+
+// allowUndefined: false → selected é sempre T (nunca undefined)
+export function useSorter<T extends string = GlobalSorterValue>(
+  options: UseSorterOptionsRequired<T>,
+): UseSorterReturn<T>;
+// allowUndefined omitido ou true → selected pode ser undefined
+export function useSorter<T extends string = GlobalSorterValue>(
+  options?: UseSorterOptionsOptional<T>,
+): UseSorterReturnOptional<T>;
 export function useSorter<T extends string = GlobalSorterValue>({
   initialValue,
   allowedValues,
@@ -11,7 +50,7 @@ export function useSorter<T extends string = GlobalSorterValue>({
   allowedValues?: readonly T[] | null;
   storageKey?: string | null;
   allowUndefined?: boolean;
-} = {}) {
+} = {}): UseSorterReturn<T> | UseSorterReturnOptional<T> {
   const readFromStorage = (): T | undefined => {
     if (!storageKey || typeof window === "undefined") return undefined;
     try {
@@ -25,7 +64,8 @@ export function useSorter<T extends string = GlobalSorterValue>({
 
   const isAllowed = (v?: T | string | null): boolean => {
     if (v == null) return false;
-    if (allowedValues && allowedValues.length > 0) return (allowedValues as readonly string[]).includes(String(v));
+    if (allowedValues && allowedValues.length > 0)
+      return (allowedValues as readonly string[]).includes(String(v));
     // sem whitelist, valida contra map global (se existir) — se não existir map, aceita qualquer string
     return isValidSorterValue(String(v)) ?? true;
   };
@@ -36,38 +76,47 @@ export function useSorter<T extends string = GlobalSorterValue>({
     if (initialValue && isAllowed(initialValue as T)) return initialValue as T;
     if (allowedValues && allowedValues.length > 0) return allowedValues[0];
     if (allowUndefined) return undefined;
-    return ("recent" as unknown) as T;
+    return "recent" as unknown as T;
   };
 
-  const [selected, setSelectedState] = useState<T | undefined>(() => resolveInitial());
+  const [selected, setSelectedState] = useState<T | undefined>(() =>
+    resolveInitial(),
+  );
 
   useEffect(() => {
     if (!storageKey) return;
     try {
-      if (selected != null) window.localStorage.setItem(storageKey, selected as string);
+      if (selected != null)
+        window.localStorage.setItem(storageKey, selected as string);
       else window.localStorage.removeItem(storageKey);
     } catch {
       /* noop */
     }
   }, [selected, storageKey]);
 
-  const setSelected = useCallback((v: T | string | null | undefined) => {
-    if (v == null) {
-      if (allowUndefined) {
-        setSelectedState(undefined);
-      } else {
-        setSelectedState(resolveInitial());
+  const setSelected = useCallback(
+    (v: T | string | null | undefined) => {
+      if (v == null) {
+        if (allowUndefined) {
+          setSelectedState(undefined);
+        } else {
+          setSelectedState(resolveInitial());
+        }
+        return;
       }
-      return;
-    }
-    if (!isAllowed(v as T)) {
-      console.warn(`[useSorter] valor não permitido: ${String(v)}`);
-      return;
-    }
-    setSelectedState(v as T);
-  }, [allowedValues, allowUndefined]);
+      if (!isAllowed(v as T)) {
+        console.warn(`[useSorter] valor não permitido: ${String(v)}`);
+        return;
+      }
+      setSelectedState(v as T);
+    },
+    [allowedValues, allowUndefined],
+  );
 
-  const onChange = useCallback((v: T | string | null | undefined) => setSelected(v as T), [setSelected]);
+  const onChange = useCallback(
+    (v: T | string | null | undefined) => setSelected(v as T),
+    [setSelected],
+  );
 
   const reset = useCallback(() => setSelectedState(resolveInitial()), []);
 
@@ -76,7 +125,7 @@ export function useSorter<T extends string = GlobalSorterValue>({
     setSelected,
     onChange,
     reset,
-  } as const;
+  } as UseSorterReturn<T> | UseSorterReturnOptional<T>;
 }
 
 export default useSorter;

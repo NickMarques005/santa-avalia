@@ -36,4 +36,5 @@ export interface ActionDropdownProps<T extends string = string> {
   zIndex?: number;
   dropdownStyle?: React.CSSProperties;
   iconStyle?: ActionDropdownIconStyle;
+  onOpenChange?: (open: boolean) => void;
 }

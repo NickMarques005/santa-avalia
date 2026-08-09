@@ -1,14 +1,27 @@
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: #8a8a8a;
+  margin-bottom: 0.75rem;
+
+  .breadcrumbCurrent {
+    color: #1f1f1f;
+    font-weight: 500;
+  }
+}
+
 .resourceContainer {
   display: flex;
-  gap: 0.5rem;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 1.25rem;
   height: 100%;
 }
 
-.navContainer {
-  flex-shrink: 0;
-  position: sticky;
-  top: 2rem;
+.tabBarWrap {
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .wrapper {
@@ -16,29 +29,12 @@
   min-height: 400px;
   height: 100%;
   overflow: hidden;
-  padding: 3rem;
-}
-
-@include is-tablet-large-down {
-  .wrapper {
-    padding: 2rem;
-  }
+  padding-top: 0.25rem;
 }
 
 @include is-tablet-small-down {
-  .wrapper {
-    padding: 1.5rem;
-  }
-
   .resourceContainer {
-    flex-direction: column;
     gap: 1rem;
-  }
-
-  .navContainer {
-    position: relative;
-    top: 0;
-    width: 100%;
   }
 
   .wrapper {

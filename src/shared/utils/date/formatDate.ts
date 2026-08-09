@@ -207,7 +207,6 @@ export const formatRelativeTimeFromNow = (isoString: string): string => {
   const diffHours = differenceInHours(now, date);
 
   const isSameYear = isThisYear(date);
-  const isLastYear = date.getFullYear() === now.getFullYear() - 1;
 
   if (diffMinutes < 1) return "Agora mesmo";
   if (diffMinutes === 1) return "1 min atrás";
@@ -219,10 +218,6 @@ export const formatRelativeTimeFromNow = (isoString: string): string => {
   if (isToday(date)) return `Hoje ${format(date, "HH:mm", { locale: ptBR })}`;
   if (isYesterday(date))
     return `Ontem ${format(date, "HH:mm", { locale: ptBR })}`;
-
-  if (isLastYear) {
-    return `Ano passado ${format(date, "dd/MM/yyyy HH:mm", { locale: ptBR })}`;
-  }
 
   if (isSameYear) {
     return `${format(date, "dd/MM HH:mm", { locale: ptBR })}`;
@@ -420,7 +415,14 @@ export const formatTodayLong = (): string => {
   });
 };
 
-export const formatEditedAtLabel = (isoString?: string | null): string => {
+// Formata a data de atualização de um registro para exibição amigável, com opção compacta.
+export const formatUpdatedAtLabel = ({
+  isoString,
+  compact = false,
+}: {
+  isoString?: string | null;
+  compact?: boolean;
+}): string => {
   if (!isoString) return "";
 
   const date = parseISO(isoString);
@@ -431,24 +433,139 @@ export const formatEditedAtLabel = (isoString?: string | null): string => {
   const diffMinutes = differenceInMinutes(now, date);
   const diffHours = differenceInHours(now, date);
 
-  if (diffMinutes < 1) return "Editado agora";
-  if (diffMinutes === 1) return "Editado há 1 min";
-  if (diffMinutes < 60) return `Editado há ${diffMinutes} min`;
+  if (compact) {
+    if (diffMinutes < 1) return "agora";
+    if (diffMinutes < 60) return `há ${diffMinutes}m`;
+    if (diffHours < 10) return `há ${diffHours}h`;
 
-  if (diffHours === 1) return "Editado há 1 hora";
-  if (diffHours < 10) return `Editado há ${diffHours} horas`;
+    if (isToday(date)) {
+      return format(date, "HH:mm", { locale: ptBR });
+    }
+
+    if (isYesterday(date)) {
+      return "ontem";
+    }
+
+    if (isThisYear(date)) {
+      return format(date, "dd/MM", { locale: ptBR });
+    }
+
+    return format(date, "dd/MM/yy", { locale: ptBR });
+  }
+
+  if (diffMinutes < 1) return "Atualizado agora";
+  if (diffMinutes === 1) return "Atualizado há 1 min";
+  if (diffMinutes < 60) return `Atualizado há ${diffMinutes} min`;
+
+  if (diffHours === 1) return "Atualizado há 1 hora";
+  if (diffHours < 10) return `Atualizado há ${diffHours} horas`;
 
   if (isToday(date)) {
-    return `Editado hoje às ${format(date, "HH:mm", { locale: ptBR })}`;
+    return `Atualizado hoje às ${format(date, "HH:mm", { locale: ptBR })}`;
   }
 
   if (isYesterday(date)) {
-    return `Editado ontem às ${format(date, "HH:mm", { locale: ptBR })}`;
+    return `Atualizado ontem às ${format(date, "HH:mm", { locale: ptBR })}`;
   }
 
   if (isThisYear(date)) {
-    return `Editado em ${format(date, "dd/MM 'às' HH:mm", { locale: ptBR })}`;
+    return `Atualizado em ${format(date, "dd/MM 'às' HH:mm", { locale: ptBR })}`;
   }
 
-  return `Editado em ${format(date, "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}`;
+  return `Atualizado em ${format(date, "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}`;
+};
+
+// Formata uma data para exibição no formato brasileiro "dd/MM/yyyy" a partir de um objeto Date.
+export function formatDateBRFromDate(d: Date): string {
+  return d.toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+}
+
+/**
+ * Formata uma data ISO string para um formato relativo compacto:
+ * - "Agora mesmo" - no mesmo minuto
+ * - "1min atrás", "10min atrás" - até 59 minutos
+ * - "1h atrás", "2h atrás"... até "23h atrás"
+ * - "1d atrás", "2d atrás"... até 6 dias
+ * - "dd MMM" - acima de 7 dias, mesmo ano (ex: "18 mai.")
+ * - "dd MMM yyyy" - anos anteriores
+ * Seguro para date-only strings ("YYYY-MM-DD").
+ */
+export const formatCompactRelativeTime = (iso: string): string => {
+  const date = parseDateSafe(iso);
+  if (!isValid(date)) return "";
+
+  const now = new Date();
+  const diffMinutes = differenceInMinutes(now, date);
+  const diffHours = differenceInHours(now, date);
+  const diffDays = Math.floor(diffHours / 24);
+
+  if (diffMinutes < 1) return "Agora mesmo";
+  if (diffMinutes < 60) return `${diffMinutes}min atrás`;
+  if (diffHours < 24) return `${diffHours}h atrás`;
+  if (diffDays < 7) return `${diffDays}d atrás`;
+
+  if (isThisYear(date)) {
+    return format(date, "dd MMM", { locale: ptBR });
+  }
+
+  return format(date, "dd MMM yyyy", { locale: ptBR });
+};
+
+/**
+ * Formata um horário agendado (Evaluation.scheduledAt) com sensibilidade a
+ * horário — diferente de formatCompactRelativeTime (só passado) e
+ * formatDateCompactLabel (sem hora). Usado tanto para agendamento futuro
+ * ("Apresentação em X") quanto para a última apresentação já ocorrida
+ * ("Apresentado em X").
+ *
+ * Futuro:
+ * - "Em 5min", "Em 40min" - até 59 minutos
+ * - "Em 1h", "Em 3h" - até 23h
+ * - "Amanhã às 09:00"
+ * - "26/09 às 09:00" - mesmo ano, além de amanhã
+ * - "26/09/2027 às 09:00" - anos seguintes
+ *
+ * Passado:
+ * - "Hoje às 09:00"
+ * - "Ontem às 09:00"
+ * - "26/09 às 09:00" - mesmo ano
+ * - "26/09/2025 às 09:00" - anos anteriores
+ *
+ * Seguro para datetime completo (precisa de horário — não usar com
+ * date-only strings).
+ */
+export const formatScheduledDateTime = (iso: string): string => {
+  const date = parseISO(iso);
+  if (!isValid(date)) return "";
+
+  const now = new Date();
+  const isFuture = date.getTime() > now.getTime();
+  const time = format(date, "HH:mm", { locale: ptBR });
+
+  if (isFuture) {
+    const diffMinutes = differenceInMinutes(date, now);
+    const diffHours = differenceInHours(date, now);
+
+    if (diffMinutes < 60) return `Em ${diffMinutes}min`;
+    if (diffHours < 24) return `Em ${diffHours}h`;
+
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const isTomorrow = tomorrow.toDateString() === date.toDateString();
+    if (isTomorrow) return `Amanhã às ${time}`;
+
+    if (isThisYear(date))
+      return `${format(date, "dd/MM", { locale: ptBR })} às ${time}`;
+    return `${format(date, "dd/MM/yyyy", { locale: ptBR })} às ${time}`;
+  }
+
+  if (isToday(date)) return `Hoje às ${time}`;
+  if (isYesterday(date)) return `Ontem às ${time}`;
+  if (isThisYear(date))
+    return `${format(date, "dd/MM", { locale: ptBR })} às ${time}`;
+  return `${format(date, "dd/MM/yyyy", { locale: ptBR })} às ${time}`;
 };

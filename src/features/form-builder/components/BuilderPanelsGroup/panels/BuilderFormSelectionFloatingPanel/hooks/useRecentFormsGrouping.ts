@@ -1,6 +1,6 @@
 import { getRecentTimeGroup, getRecentTimeGroupLabel } from "@/features/form-builder/helpers/import/formGrouping.helper";
-import { GroupedRecentForms } from "@/shared/types/features/builder/form-builder-import.types";
-import { ImportableFormItem } from "@/shared/types/features/form/form.item.types";
+import { GroupedRecentForms } from "@/features/form-builder/types/form-builder-import.types";
+import { ImportableFormItem } from "@/features/form/types/form.item.types";
 import { RecentTimeGroup } from "@/shared/types/time/time-group.types";
 import { useMemo } from "react";
 

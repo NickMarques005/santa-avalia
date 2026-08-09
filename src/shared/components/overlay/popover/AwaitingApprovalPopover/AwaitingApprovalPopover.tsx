@@ -3,13 +3,13 @@ import BasePopover from "../BasePopover";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import styles from "./AwaitingApprovalPopover.module.scss";
 import { FaUser, FaHourglassHalf } from "react-icons/fa6";
-import { AppUserStatus } from "@/shared/types/user/user.types";
-import { useSignOut } from "@/shared/hooks/auth/useSignOutHandler";
+import { AppUserStatus } from "@/features/user/types/user.types";
 import clsx from "clsx";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { MdLogout } from "react-icons/md";
 import { useAccountValidationPopoverBehavior } from "./hooks/useAccountValidationPopoverBehavior";
 import ApprovalRequestAlreadySentState from "@/features/access/components/ApprovalRequestAlreadySentState";
+import { useSignOut } from "@/app/contexts/global/auth/SignOutContext/useSignOut";
 
 interface AwaitingApprovalPopoverProps {
   isOpen: boolean;

@@ -2,14 +2,13 @@ import React from "react";
 import styles from "./EditDisplaySettingsSection.module.scss";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton/MuiSwitchButton";
-import { EventSettings } from "@/shared/types/features/event/event.settings.types";
+import { EventSettings } from "@/features/events/types/event.settings.types";
 import { TbAdjustmentsHorizontal } from "react-icons/tb";
 import {
   TbUserPlus,
   TbLayoutGrid,
   TbBook2,
   TbUsers,
-  TbMessageCircle,
 } from "react-icons/tb";
 
 interface EditDisplaySettingsSectionProps {
@@ -50,13 +49,6 @@ const SETTINGS_CONFIG: {
     label: "Exibir membros",
     description: "Mostrar lista de membros na página pública",
     value: (s) => !!s?.display?.showMembers,
-  },
-  {
-    key: "chat",
-    icon: TbMessageCircle,
-    label: "Chat habilitado",
-    description: "Permitir chat entre participantes do evento",
-    value: (s) => !!s?.chat?.enabled,
   },
 ];
 

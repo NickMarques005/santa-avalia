@@ -11,16 +11,20 @@ import { InternalNavigationProvider } from "@/app/contexts/navigation/InternalNa
 import { HiOutlineSparkles } from "react-icons/hi2";
 import { IoMdClose } from "react-icons/io";
 import { CreateEventInnerContentViewProps } from "./types";
+import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
 
 const CreateEventInnerContent: React.FC = () => {
   const { methods, requestClose, performCloseDirectly } = useCreateEventForm();
-  const { handleCreateEvent, isSubmitLoading, submitDisabled } =
+  const { activeTab, previousTab, onTabChange } =
+    useTabNavigation<CreateEventTabType>("general");
+
+  const { handleCreateEvent, isSubmitLoading, submitDisabled, confirmationProps } =
     useCreateEventHandler({
       methods,
       onClose: performCloseDirectly ?? requestClose,
+      activeTab,
+      onTabChange,
     });
-  const { activeTab, previousTab, onTabChange } =
-    useTabNavigation<CreateEventTabType>("general");
 
   return (
     <InternalNavigationProvider<CreateEventTabType>
@@ -36,6 +40,8 @@ const CreateEventInnerContent: React.FC = () => {
         isSubmitLoading={isSubmitLoading}
         submitDisabled={submitDisabled}
       />
+
+      <ConfirmationFloatingPanel {...confirmationProps} />
     </InternalNavigationProvider>
   );
 };
@@ -93,4 +99,5 @@ const CreateEventInnerContentView: React.FC<
     </div>
   );
 };
+
 export default CreateEventInnerContent;

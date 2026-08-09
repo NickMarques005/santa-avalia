@@ -1,7 +1,7 @@
-import { CalendarEventItem } from "@/shared/types/features/event/event.item.types";
+import { EventPillItem } from "@/features/events/types/event.item.types";
 
-export interface EventPillCardProps {
-  event: CalendarEventItem;
-  onClick?: (event: CalendarEventItem) => void;
+export interface EventPillCardProps<T extends EventPillItem = EventPillItem> {
+  event: T;
+  onClick?: (event: T) => void;
   isActive?: boolean;
 }

@@ -1,4 +1,4 @@
-import { RecentlyEditedEventItem } from "../types/features/event/event.item.types";
+import { RecentlyEditedEventItem } from "../../features/events/types/event.item.types";
 
 export const recentlyEditedEventsMock: RecentlyEditedEventItem[] = [
     {

@@ -2,7 +2,7 @@
 import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { SETTINGS_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import { Response } from "@/shared/types/api/response.types";
-import { EditProfileValues } from "@/shared/types/features/settings/profile/settingsProfile.types.types";
+import { EditProfileValues } from "@/features/settings/types/settingsProfile.types";
 
 export const useUpdateProfile = () => {
   return useRequestMutation<

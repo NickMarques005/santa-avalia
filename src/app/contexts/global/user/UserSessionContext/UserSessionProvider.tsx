@@ -1,7 +1,7 @@
 import { ReactNode, useState, useCallback } from "react";
 import { UserSessionContext } from "./UserSessionContext";
 import { useSettingsUserSessionService } from "@/shared/hooks/api/settings/useSettingsUserSessionService";
-import { UserSession } from "@/shared/types/user/session.types";
+import { UserSession } from "@/features/user/types/session.types";
 import { useLoading } from "@/shared/hooks/loading/useLoading";
 
 export const UserSessionProvider = ({ children }: { children: ReactNode }) => {

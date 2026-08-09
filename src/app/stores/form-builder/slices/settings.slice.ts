@@ -4,7 +4,7 @@ import { get as lodashGet, set as lodashSet, cloneDeep } from "lodash";
 import {
   DEFAULT_FORM_SETTINGS,
   type FormSettings,
-} from "@/shared/types/features/form/form-settings.types";
+} from "@/features/form/types/form-settings.types";
 import type { FormBuilderStore } from "../types";
 
 const initialState = {

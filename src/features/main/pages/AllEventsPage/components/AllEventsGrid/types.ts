@@ -1,4 +1,4 @@
-import { PublicEventItem } from "@/shared/types/features/event/event.item.types";
+import { PublicEventItem } from "@/features/events/types/event.item.types";
 
 export interface AllEventsGridProps {
   events: PublicEventItem[];

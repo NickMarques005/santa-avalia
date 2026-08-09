@@ -1,6 +1,6 @@
-import { FormQuestion } from "@/shared/types/features/form/form-content.types";
-import { RubricResponseData } from "@/shared/types/features/form/form-scoring-response.types";
-import { FormThemeColor } from "@/shared/types/features/form/form-theme.types";
+import { FormQuestion } from "@/features/form/types/form-content.types";
+import { RubricResponseData } from "@/features/form/types/form-scoring-response.types";
+import { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 export interface ResponseRubricSelectorCardProps {
   question: FormQuestion;

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { InvitationFilterType } from "@/shared/constants/options/dropdown/invitation/userInvitationFilterDropdown.options";
-import { RequestStatusFilterType } from "@/shared/types/features/request/request.types";
-import { InvitationSortType } from "@/shared/types/features/admin/adminRequest.filters.types";
+import { RequestStatusFilterType } from "@/features/request/types/request.types";
+import { InvitationSortType } from "@/features/admin/types/adminRequest.filters.types";
 
 const SEARCH_DEBOUNCE_MS = 400;
 

@@ -1,4 +1,4 @@
-import { ActivityBase } from "@/shared/types/features/activity/activity.types";
+import { ActivityBase } from "@/features/activities/types/activity.types";
 
 export interface EventActivityListProps {
   activities: ActivityBase[];

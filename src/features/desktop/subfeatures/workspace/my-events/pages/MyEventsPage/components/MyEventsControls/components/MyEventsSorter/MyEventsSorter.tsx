@@ -10,10 +10,6 @@ const MyEventsSorter = ({ selected, onChange }: SorterControls) => {
       selected={selected}
       onChange={onChange}
       icon={MdSort}
-      toggleDropdownStyle={{
-        height: "100%",
-        padding: "0 0.5rem",
-      }}
     />
   );
 };

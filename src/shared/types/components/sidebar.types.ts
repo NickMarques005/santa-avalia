@@ -3,13 +3,11 @@ import { UserRole } from "../auth/userRole.types";
 
 export type DesktopSidebarMenuKey =
   | "logout"
-  | "chat"
   | "notifications"
   | "account"
   | "app";
 
 export type AppSidebarMenuKey =
-  | "chat"
   | "notifications"
   | "account"
   | "public"
@@ -17,7 +15,7 @@ export type AppSidebarMenuKey =
 
 export type UserMainSidebarMenuKey = "profile" | "logout";
 
-export type AdminSidebarMenuKey = "chat" | "notifications" | "account" | "app";
+export type AdminSidebarMenuKey = "notifications" | "account" | "app";
 
 export interface SidebarStructure {
   title?: string;

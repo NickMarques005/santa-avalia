@@ -1,25 +1,20 @@
-import React, { useRef } from "react";
+import React from "react";
 import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
 import { CreateEventProviderHandle } from "@/features/desktop/contexts/CreateEventContext/CreateEventFormProvider";
 import { CreateEventFormProvider } from "@/features/desktop/contexts/CreateEventContext";
 import CreateEventInnerContent from "./components/CreateEventInnerContent";
 import { CreateEventFloatingPanelProps } from "./types";
+import { useImperativeRef } from "@/shared/hooks/ref/useImperativeRef";
 
 const CreateEventFloatingPanel: React.FC<CreateEventFloatingPanelProps> = ({
   isOpen,
   onClose,
 }) => {
-  const providerRef = useRef<CreateEventProviderHandle | null>(null);
+  const { ref: providerRef, call } =
+    useImperativeRef<CreateEventProviderHandle>();
 
-  // quando overlay/esc/X for clicado -> delegar ao provider para decidir (confirm etc)
-  const handlePanelCloseRequested = () => {
-    providerRef.current?.handleRequestClose();
-  };
-
-  // quando animação terminou (AnimatePresence onExitComplete) -> provider faz reset final
-  const handlePanelExited = () => {
-    providerRef.current?.handleExited();
-  };
+  const handlePanelCloseRequested = () => call("handleRequestClose");
+  const handlePanelExited = () => call("handleExited");
 
   return (
     <BaseFloatingPanel

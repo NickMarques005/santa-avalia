@@ -28,7 +28,8 @@ export const parseDateLocal = (s?: string | null): Date | null => {
   const dt = new Date(trimmed);
   if (Number.isNaN(dt.getTime())) return null;
 
-  const hasTimeOrTZ = /T/.test(trimmed) || /Z$/.test(trimmed) || /[+-]\d{2}:\d{2}$/.test(trimmed);
+  const hasTimeOrTZ =
+    /T/.test(trimmed) || /Z$/.test(trimmed) || /[+-]\d{2}:\d{2}$/.test(trimmed);
   if (hasTimeOrTZ) {
     // usa componentes UTC para preservar o dia calendário do ISO datetime
     return new Date(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate());
@@ -39,7 +40,28 @@ export const parseDateLocal = (s?: string | null): Date | null => {
 };
 
 /** verifica se duas datas representam o mesmo dia calendário (ignora horas) */
-export const isSameCalendarDay = (a?: Date | null, b?: Date | null): boolean => {
+export const isSameCalendarDay = (
+  a?: Date | null,
+  b?: Date | null,
+): boolean => {
   if (!a || !b) return false;
-  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
+};
+
+export const toDateOnlyString = (d: Date): string => {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+};
+
+export const toDateOnlyStringFromUTC = (d: Date): string => {
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(d.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
 };

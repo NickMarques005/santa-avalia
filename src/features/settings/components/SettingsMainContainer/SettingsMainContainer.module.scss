@@ -7,3 +7,15 @@
 .sectionContent {
   flex: 1;
 }
+
+@include is-tablet-down {
+  .main {
+    padding: 1.5rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .main {
+    padding: 0.5rem;
+  }
+}

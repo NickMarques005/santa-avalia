@@ -63,11 +63,11 @@ $floating-label-colors: (
   display: flex;
   align-items: center;
   padding: 0.7rem 1rem;
+  min-width: 0;
   min-height: 44px;
-  border-radius: 8px;
   border: 2px solid #e0e0e0;
   background-color: #f3f3f3;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, border-radius 0.2s ease;
   box-sizing: border-box;
 
   &:hover {
@@ -86,6 +86,27 @@ $floating-label-colors: (
   &.variant-flat {
     border: 2px solid transparent;
   }
+}
+
+// Radius — mesmo padrão do Button (classes que chamam os tokens de
+// radius). rounded é o default aplicado pelo componente quando `radius`
+// não é passado. Temas que fixam seu próprio border-radius (ocean,
+// dark-default, dark-admin) sobrescrevem naturalmente por especificidade
+// maior (.theme-x .inputWrapper vence .radius-x sozinha).
+.radius-square {
+  border-radius: $radius-square;
+}
+
+.radius-rounded {
+  border-radius: $radius-rounded;
+}
+
+.radius-pill {
+  border-radius: $radius-pill;
+}
+
+.radius-circle {
+  border-radius: $radius-circle;
 }
 
 .floatingLabel {
@@ -138,7 +159,6 @@ $floating-label-colors: (
   .inputWrapper {
     background-color: rgba(36, 45, 84, 0.5);
     border-color: transparent;
-    border-radius: 9px;
     --floating-label-bg: transparent;
 
     .floatingLabel {
@@ -171,7 +191,7 @@ $floating-label-colors: (
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: 9px;
+      border-radius: inherit;
       padding: 1.5px;
       background: linear-gradient(120deg,
           rgba(255, 40, 68, 0.55) 0%,
@@ -215,7 +235,6 @@ $floating-label-colors: (
   .inputWrapper {
     background-color: rgba(240, 74, 74, 0.07);
     border-color: rgba(240, 74, 74, 0.25);
-    border-radius: 8px;
     --floating-label-bg: transparent;
 
     .floatingLabel {
@@ -258,7 +277,7 @@ $floating-label-colors: (
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: 8px;
+      border-radius: inherit;
       padding: 1.5px;
       background: linear-gradient(120deg,
           rgba(240, 74, 74, 0.8) 0%,
@@ -292,7 +311,6 @@ $floating-label-colors: (
   .inputWrapper {
     background-color: rgba(96, 144, 255, 0.07);
     border-color: rgba(96, 144, 255, 0.25);
-    border-radius: 8px;
     --floating-label-bg: transparent;
 
     .floatingLabel {
@@ -335,7 +353,7 @@ $floating-label-colors: (
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: 8px;
+      border-radius: inherit;
       padding: 1.5px;
       background: linear-gradient(120deg,
           rgba(96, 144, 255, 0.8) 0%,

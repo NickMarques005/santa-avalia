@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./DayPickerSlider.module.scss";
 import HorizontalScrollSlider from "@/shared/components/media/slider/HorizontalScrollSlider/HorizontalScrollSlider";
-import type { DayOccurrences } from "@/shared/lib/event/expand-period-slots";
+import type { DayOccurrences } from "@/features/events/helpers/expand-period-slots";
 
 const MONTHS_PT = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 const WEEKDAYS_SHORT_PT = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];

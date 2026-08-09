@@ -1,5 +1,5 @@
 import { mockProfileUsers } from "@/shared/mocks/profileUsersMockData";
-import { AppUser } from "@/shared/types/user/user.types";
+import { AppUser } from "@/features/user/types/user.types";
 
 interface UseViewedProfileUsernameHandlingParams {
   username: string;

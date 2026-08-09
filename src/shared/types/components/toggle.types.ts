@@ -1,5 +1,7 @@
 import { CSSProperties, MouseEvent, ReactNode } from "react";
 import { IconType } from "react-icons";
+import { ControlSize } from "../ui/control.types";
+import { DefaultRadius } from "../ui/radius.types";
 export interface ToggleOption<T = string | number | boolean> {
   value: T;
   icon?: IconType;
@@ -50,9 +52,20 @@ export type ButtonVariant = "filled" | "outline" | "ghost" | "glass" | "block";
  * - action   - gradiente rosa-roxo (CTAs de destaque)
  * - admin    - gradiente azul (área administrativa)
  * - danger   - vermelho intenso (ações destrutivas irreversíveis)
+ * - google   - roxo Google Forms, com toques de vermelho em certas variantes
  */
-export type ButtonScheme = "primary" | "neutral" | "white" | "action" | "admin" | "danger" | "success";
-export type ButtonSize =  "xs" | "sm" | "md" | "lg";
+export type ButtonScheme =
+  | "primary"
+  | "neutral"
+  | "white"
+  | "action"
+  | "admin"
+  | "danger"
+  | "success"
+  | "google";
+
+export type ButtonSize = ControlSize;
+
 /** Combinações válidas de scheme × variant */
 export type ButtonVariantCombo = {
   variant?: ButtonVariant;
@@ -73,7 +86,7 @@ interface ButtonSharedProps extends ButtonVariantCombo {
   /** Tamanho do botão */
   size?: "xs" | "sm" | "md" | "lg" | "xl";
   /** Raio das bordas */
-  radius?: "square" | "rounded" | "pill" | "circle";
+  radius?: DefaultRadius;
   /** Largura personalizada via CSS string ou número (px) */
   width?: string | number;
   /** Estilos inline adicionais */
@@ -141,12 +154,20 @@ interface TextLinkButtonProps extends TextLinkShared {
   to?: never;
   href?: never;
 }
-export type TextLinkProps = TextLinkInternalProps | TextLinkExternalProps | TextLinkButtonProps;
+export type TextLinkProps =
+  | TextLinkInternalProps
+  | TextLinkExternalProps
+  | TextLinkButtonProps;
 
 /**
  * Variantes semânticas para componentes de status/feedback.
  * Não usado por Button/ButtonLink — esses usam ButtonVariant + ButtonScheme.
  */
-export type DefaultStatusVariant = "default" | "info" | "warning" | "danger" | "success";
+export type DefaultStatusVariant =
+  | "default"
+  | "info"
+  | "warning"
+  | "danger"
+  | "success";
 export type DefaultBadgeVariant = DefaultStatusVariant;
 export type DefaultMetaInfoVariant = DefaultStatusVariant;

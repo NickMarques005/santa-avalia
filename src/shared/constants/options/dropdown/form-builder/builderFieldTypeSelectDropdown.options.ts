@@ -1,5 +1,5 @@
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
-import { FormQuestionType } from "@/shared/types/features/form/form-question-config.types";
+import { FormQuestionType } from "@/features/form/types/form-question-config.types";
 import {
   LuCalendar,
   LuChartBarBig,

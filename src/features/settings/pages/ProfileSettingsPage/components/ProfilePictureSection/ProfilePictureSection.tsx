@@ -47,6 +47,7 @@ const ProfilePictureSection: FC<ProfilePictureSectionProps> = ({
             loadingText={"Carregando..."}
             variant={"outline"}
             scheme={"neutral"}
+            className={"mobile-full-width-control"}
           >
             Enviar foto
           </Button>
@@ -58,6 +59,7 @@ const ProfilePictureSection: FC<ProfilePictureSectionProps> = ({
             loadingText={"Removendo..."}
             scheme={"danger"}
             variant={"outline"}
+            className={"mobile-full-width-control"}
           >
             Remover
           </Button>

@@ -14,7 +14,7 @@ import Button from "@/shared/components/controls/toggle/button/Button/Button";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import styles from "./CurrentEventEditHeaderContent.module.scss";
 import type { CurrentEventEditHeaderContentProps } from "./types";
-import type { EventCompactMember } from "@/shared/types/features/event/event.view.types";
+import type { EventCompactMember } from "@/features/events/types/event.view.types";
 import {
   calcPeriodDuration,
   formatDateCompactLabel,
@@ -22,7 +22,7 @@ import {
 import {
   formatEventPeriodLabel,
   formatEventStartTime,
-} from "@/shared/lib/event/event-period";
+} from "@/features/events/helpers/eventPeriodFormat";
 import {
   actionsVariants,
   containerVariants,

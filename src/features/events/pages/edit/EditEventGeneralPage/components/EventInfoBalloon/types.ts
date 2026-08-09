@@ -1,4 +1,4 @@
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
+import { AcademicEvent } from "@/features/events/types/event.types";
 import { Placement } from "@floating-ui/react";
 
 export interface EventInfoBalloonProps {

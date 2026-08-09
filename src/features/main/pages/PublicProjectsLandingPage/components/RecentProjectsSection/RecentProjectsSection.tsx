@@ -2,7 +2,7 @@ import React from "react";
 import MidSection from "@/shared/components/composition/section/MidSection";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
-import PublicProjectCard from "@/shared/components/display/card/project/PublicProjectCard";
+import PublicProjectCard from "@/features/projects/components/_cards/PublicProjectCard";
 import { PUBLIC_PROJECTS_RECENT_MOCK } from "@/shared/mocks/publicProjectsMockData";
 import {
   allProjectsPath,

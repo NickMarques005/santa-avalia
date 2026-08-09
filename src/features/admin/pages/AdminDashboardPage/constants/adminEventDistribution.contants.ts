@@ -1,4 +1,4 @@
-import { EventStatus } from "@/shared/types/features/event/event.structure.types";
+import { EventStatus } from "@/features/events/types/event.structure.types";
 
 // adminEventDistribution.constants.ts
 export interface EventDistributionSlice {

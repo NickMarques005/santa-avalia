@@ -1,6 +1,6 @@
 import { LuFileText, LuDownload } from "react-icons/lu";
 import { IconType } from "react-icons";
-import { ReportStatus } from "@/shared/types/features/report/report.types";
+import { ReportStatus } from "@/features/reports/types/report.types";
 
 interface ReportStatusConfig {
   label: string;

@@ -2,8 +2,10 @@ import React, { useRef } from "react";
 import { Outlet } from "react-router-dom";
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
 import styles from "./CurrentEventEditStructure.module.scss";
-import baseStyles from "@shared-styles/sections/_desktop-section.module.scss";
 import clsx from "clsx";
+import ScreenBackdrop from "@/shared/components/composition/screen/ScreenFrame/ScreenBackdrop";
+import ScreenPanel from "@/shared/components/composition/screen/ScreenFrame/ScreenPanel";
+import ScreenBody from "@/shared/components/composition/screen/ScreenFrame/ScreenBody";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import CurrentEventEditNotFoundFallback from "../CurrentEventEditFallback";
 import useMinimumDurationLoading from "@/shared/hooks/loading/useMinimumDurationLoading";
@@ -25,6 +27,11 @@ import { useCustomLayoutConfig } from "@/features/app/hooks/useAppLayoutConfig";
 import { useCurrentEvent } from "../../contexts/CurrentEventContext";
 import { useCurrentEventActions } from "../../hooks/useCurrentEventActions";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
+
+// motion() sobre o próprio elemento renderizado pelo ScreenBackdrop —
+// ScreenBackdrop já é um <section>, então envolvemos com motion(ScreenBackdrop)
+// em vez de recriar um <motion.section> paralelo com as mesmas classes.
+const MotionScreenBackdrop = motion.create(ScreenBackdrop);
 
 const CurrentEventEditStructure: React.FC<CurrentEventEditStructureProps> = ({
   children,
@@ -113,14 +120,14 @@ const CurrentEventEditStructure: React.FC<CurrentEventEditStructureProps> = ({
             onMoreAction={handleHeaderMoreAction}
           />
         )}
-        <motion.section
-          className={clsx(baseStyles.container, styles.contentSection)}
+        <MotionScreenBackdrop
+          className={clsx(styles.contentSection)}
           style={{ paddingTop: paddingSpring }}
         >
-          <div className={clsx(baseStyles.wrapper)}>
-            <div className={clsx(baseStyles.contentBox)}>{renderContent()}</div>
-          </div>
-        </motion.section>
+          <ScreenPanel>
+            <ScreenBody>{renderContent()}</ScreenBody>
+          </ScreenPanel>
+        </MotionScreenBackdrop>
       </div>
     </EditEventSettingsProvider>
   );

@@ -3,7 +3,7 @@ import type { StateCreator } from "zustand";
 import {
   getDefaultEndAction,
   type FormSection,
-} from "@/shared/types/features/form/form.types";
+} from "@/features/form/types/form.types";
 import type {
   FormBuilderStore,
   SectionsSlice,

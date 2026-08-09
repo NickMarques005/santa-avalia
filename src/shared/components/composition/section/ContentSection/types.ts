@@ -14,4 +14,5 @@ export interface ContentSectionProps {
   headerSmallContent?: ReactNode;
   headerClassName?: string;
   contentClassName?: string;
+  compact?: boolean;
 }

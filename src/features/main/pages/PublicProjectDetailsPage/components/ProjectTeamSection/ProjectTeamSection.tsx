@@ -2,9 +2,9 @@ import React from "react";
 import styles from "./ProjectTeamSection.module.scss";
 import MidSection from "@/shared/components/composition/section/MidSection";
 import BaseList from "@/shared/components/display/list/BaseList";
-import { ProjectGroupMember } from "@/shared/types/features/project/project.types";
+import { ProjectGroupMember } from "@/features/projects/types/project.types";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import PublicGroupMemberCard from "@/shared/components/display/card/group-member/PublicGroupMemberCard";
+import PublicGroupMemberCard from "@/features/projects/components/_cards/PublicGroupMemberCard";
 import { LuUsers } from "react-icons/lu";
 interface ProjectTeamSectionProps {
   members: ProjectGroupMember[];

@@ -1,12 +1,12 @@
 import React, { useMemo } from "react";
 import ContentGroup from "@/shared/components/composition/group/ContentGroup";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import UserProfileCard from "@/shared/components/display/card/user/UserProfileCard";
+import UserProfileCard from "@/features/user/components/_cards/UserProfileCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { LuUsers } from "react-icons/lu";
-import type { EventMember } from "@/shared/types/features/event/event.types";
-import type { AppUser } from "@/shared/types/user/user.types";
-import type { EventRole } from "@/shared/types/features/event/event.structure.types";
+import type { EventMember } from "@/features/events/types/event.types";
+import type { AppUser } from "@/features/user/types/user.types";
+import type { EventRole } from "@/features/events/types/event.structure.types";
 import styles from "./EventMembersSection.module.scss";
 
 const ROLE_LABELS: Partial<Record<EventRole, string>> = {

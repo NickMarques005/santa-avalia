@@ -1,21 +1,15 @@
 import { TemplateSortType } from "@/shared/constants/options/dropdown/templates/templateSortDropdown.options";
-import { ChangeEvent } from "react";
-
-export type SearchProps = {
-  value: string;
-  onSearch: () => void;
-  onSearchChange: (value: string | ChangeEvent<HTMLInputElement>) => void;
-};
-
-export type SortProps = {
-  selected: TemplateSortType;
-  onChange: (value: TemplateSortType) => void;
-};
+import { TemplateOwnershipFilter } from "@/features/templates/types/template-ownership.types";
+import { FilterOption } from "@/shared/types/components/filter.types";
 
 export interface FormTemplatesToolbarProps {
-  sort: SortProps;
-  actions: {
-    onImportTemplate: () => void;
-    onExportSelected: () => void;
+  sort: {
+    selected: TemplateSortType;
+    onChange: (value: TemplateSortType | undefined) => void;
+  };
+  ownership: {
+    selected: TemplateOwnershipFilter;
+    onChange: (value: TemplateOwnershipFilter) => void;
+    options: FilterOption<TemplateOwnershipFilter>[];
   };
 }

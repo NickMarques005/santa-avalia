@@ -10,7 +10,7 @@ import type {
   RequestAccountValidationPayload,
   CreateEventAccessRequestPayload,
   CreateProjectEvaluationRequestPayload,
-} from "@/shared/types/features/request/request.payload.types";
+} from "@/features/request/types/request.payload.types";
 
 export function useRequestCreationService(enabled = true) {
   const qc = useQueryClient();

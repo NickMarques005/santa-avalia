@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import styles from "./CurrentEventLiveProjectsPage.module.scss";
 import { mockFetchLiveEventProjects } from "@/shared/mocks/liveEventProjectsMockData";
-import type { Project } from "@/shared/types/features/project/project.types";
+import type { Project } from "@/features/projects/types/project.types";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import DefaultProjectGridCard from "@/shared/components/display/card/project/DefaultProjectGridCard";
+import DefaultProjectGridCard from "@/features/projects/components/_cards/DefaultProjectGridCard";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import images from "@/shared/utils/ui/images/images";

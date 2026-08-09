@@ -1,5 +1,5 @@
 import { recentlyEditedEventsMock } from "@/shared/mocks/recentlyEventsMockData";
-import { RecentlyEditedEventItem } from "@/shared/types/features/event/event.item.types";
+import { RecentlyEditedEventItem } from "@/features/events/types/event.item.types";
 import { useState, useEffect } from "react";
 
 interface UseRecentlyEditedEventsReturn {

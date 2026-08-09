@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { AdminEventItem } from "@/shared/types/features/event/event.item.types";
+import { AdminEventItem } from "@/features/events/types/event.item.types";
 
 // Mock — substituir por: GET /admin/events/attention?limit=20
 // Já vem ordenado por urgência pelo backend.

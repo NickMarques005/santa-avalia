@@ -2,10 +2,10 @@ import { PaginatedResult } from "@/shared/types/api/pagination.types";
 import {
   MyEventItem,
   MyEventsMeta,
-} from "@/shared/types/features/event/event.item.types";
+} from "@/features/events/types/event.item.types";
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { EventStatus } from "@/shared/types/features/event/event.structure.types";
+import type { EventStatus } from "@/features/events/types/event.structure.types";
 
 interface FetchMyEventsPageArgs {
   pageParam: number;
@@ -13,7 +13,7 @@ interface FetchMyEventsPageArgs {
   extraQuery?: {
     username?: string;
     sort?: string;
-    status?: EventStatus[];
+    status?: EventStatus;
     isPublished?: boolean;
     search?: string;
     updatedFilter?: string;
@@ -32,7 +32,7 @@ export async function fetchMyEventsPage({
     page: pageParam,
     limit,
     ...restExtra,
-    ...(status?.length ? { status } : {}),
+    ...(status !== undefined ? { status } : {}),
     ...(isPublished !== undefined ? { isPublished } : {}),
     ...(updatedFilter !== undefined ? { updatedPeriod: updatedFilter } : {}),
   };

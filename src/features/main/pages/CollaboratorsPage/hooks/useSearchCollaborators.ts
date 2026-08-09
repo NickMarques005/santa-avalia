@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AppUser } from "@/shared/types/user/user.types";
+import { AppUser } from "@/features/user/types/user.types";
 import { useLoading } from "@/shared/hooks/loading/useLoading";
 
 export type FetchUsersFn = (

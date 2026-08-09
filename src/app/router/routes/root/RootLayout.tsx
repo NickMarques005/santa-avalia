@@ -6,8 +6,8 @@ import PrintRenderer from "@/features/print/components/PrintRenderer";
 import ScrollToTop from "@/shared/components/layout/ScrollToTop";
 import AppPopupControllerGroup from "@/features/ui/popup/controllers/app";
 import AppPanelControllerGroup from "@/features/ui/panel/controllers";
-import { resourceToastService } from "@/resources/toast/resourceToastService";
-import { requestToastService } from "@/resources/toast/requestToastService";
+//import { resourceToastService } from "@/resources/toast/resourceToastService";
+//import { requestToastService } from "@/resources/toast/requestToastService";
 
 /**
  * Componente raiz da aplicação

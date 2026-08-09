@@ -69,6 +69,7 @@ const AccessProviderGrid: FC<AccessProviderGridProps> = ({
                   variant="error"
                   description="Provedor não permitido com este e-mail"
                   compact
+                  className={styles.customMessage}
                 />
               </div>
             ) : (

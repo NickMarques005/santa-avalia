@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { FormBuilderActionType } from "@/shared/types/features/builder/form-builder-actions.types";
+import { FormBuilderActionType } from "@/features/form-builder/types/form-builder-actions.types";
 import { useCurrentBuildForm } from "@/features/form-builder/contexts/CurrentBuildFormContext";
 import { useFormBuilderTheme } from "@/features/form-builder/contexts/FormBuilderThemeContext";
 import { useFormRemovalModalBehavior } from "./useFormRemovalModalBehavior";

@@ -14,6 +14,7 @@ const PageSectionCard: React.FC<PageSectionCardProps> = ({
   hasDivider = true,
   className,
   contentClassName,
+  headerClassName,
   style,
   padding,
 }) => {
@@ -27,7 +28,7 @@ const PageSectionCard: React.FC<PageSectionCardProps> = ({
   return (
     <div className={clsx(styles.card, className)} style={inlineStyle}>
       {hasHeader && (
-        <div className={clsx(styles.header, hasDivider && styles.headerDivider)}>
+        <div className={clsx(styles.header, headerClassName, hasDivider && styles.headerDivider)}>
           <div className={styles.headerLeft}>
             {title && (
               <h3 className={styles.title}>

@@ -1,16 +1,14 @@
 import { LuCalendar } from "react-icons/lu";
 import styles from "./EventPillCard.module.scss";
 import { EventPillCardProps } from "./types";
+import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
+import { EventPillItem } from "@/features/events/types/event.item.types";
 
-function formatPillDate(dateIso?: string | null) {
-  if (!dateIso) return "";
-  return new Date(dateIso).toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "short",
-  });
-}
-
-const EventPillCard = ({ event, onClick, isActive }: EventPillCardProps) => {
+function EventPillCard<T extends EventPillItem>({
+  event,
+  onClick,
+  isActive,
+}: EventPillCardProps<T>) {
   const hasImage = !!event.imageUrl?.trim();
   const isDraft = !event.isPublished;
 
@@ -39,12 +37,12 @@ const EventPillCard = ({ event, onClick, isActive }: EventPillCardProps) => {
           {event.name}
         </span>
         <span className={styles.pillSubtitle}>
-          {formatPillDate(event.startDate)}
+          {formatDateCompactLabel(event.date)}
           {isDraft ? " · Rascunho" : ""}
         </span>
       </div>
     </button>
   );
-};
+}
 
 export default EventPillCard;

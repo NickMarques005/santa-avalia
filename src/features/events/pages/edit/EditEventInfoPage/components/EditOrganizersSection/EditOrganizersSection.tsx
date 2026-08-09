@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./EditOrganizersSection.module.scss";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import { EventMember } from "@/shared/types/features/event/event.types";
+import { EventMember } from "@/features/events/types/event.types";
 import { MdPeople, MdChevronRight } from "react-icons/md";
 import { FaUsers } from "react-icons/fa6";
 import ProfileAvatar from "@/shared/components/primitives/avatar/ProfileAvatar/ProfileAvatar";

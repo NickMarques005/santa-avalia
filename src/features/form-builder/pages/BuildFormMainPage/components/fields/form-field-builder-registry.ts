@@ -15,7 +15,7 @@ import LinearScaleBuilderField from "./LinearScaleBuilderField";
 import RatingBuilderField from "./RatingBuilderField";
 import SignatureBuilderField from "./SignatureBuilderField";
 import { BuilderFieldBaseProps } from "@/features/form-builder/types/builder-config.types";
-import { FormQuestionType } from "@/shared/types/features/form/form-question-config.types";
+import { FormQuestionType } from "@/features/form/types/form-question-config.types";
 
 export const FormFieldBuilderRegistry: Record<FormQuestionType, React.FC<BuilderFieldBaseProps<any>>> = {
   checkboxes: CheckboxesBuilderField,

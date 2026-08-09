@@ -13,6 +13,9 @@ import {
 import { EVENT_SETUP_TASKS } from "@/features/events/constants/eventMainTasks.constants";
 
 import { useCurrentEvent } from "@/features/events/contexts/CurrentEventContext";
+import { useUser } from "@/app/contexts/global/user/UserContext";
+import { useActivityLastSeen } from "@/features/activities/hooks/useActivityLastSeen";
+import { countUnreadEventActivities } from "@/features/activities/helpers/activityLastSeen.helpers";
 
 import HeaderEventBanner from "./components/HeaderEventBanner";
 import EventResourceGridSection from "./components/EventResourceGridSection";
@@ -30,7 +33,13 @@ const PHASES = [1, 2, 3, 4] as const;
 
 const EditEventGeneralPage: React.FC = () => {
   const { currentEvent } = useCurrentEvent();
+  const { user } = useUser();
   const { isLaptopDown } = useResponsive();
+
+  const { lastSeen } = useActivityLastSeen({
+    userId: user?.id ?? "",
+    eventId: currentEvent?.event.id ?? "",
+  });
 
   if (!currentEvent) return null;
 
@@ -62,9 +71,10 @@ const EditEventGeneralPage: React.FC = () => {
     (t) => t.status !== "done" && t.status !== "cancelled",
   ).length;
 
-  const unreadActivitiesCount = mockEditEventActivities.filter(
-    (a) => !a.isRead,
-  ).length;
+  const unreadActivitiesCount = countUnreadEventActivities(
+    mockEditEventActivities,
+    lastSeen,
+  );
 
   return (
     <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>
@@ -105,6 +115,7 @@ const EditEventGeneralPage: React.FC = () => {
           <SectionGridItem>
             <LastActivitySection
               activities={mockEditEventActivities}
+              activityLastSeen={lastSeen}
               eventName={currentEventData.name}
               eventSlug={currentEventData.slug}
               onViewAllActivities={handleViewAllActivities}

@@ -1,0 +1,118 @@
+.pageHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.titleSection {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.iconContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 14px;
+    box-shadow:
+        0 6px 20px rgba(185, 16, 44, 0.22),
+        0 2px 6px rgba(185, 16, 98, 0.12);
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow:
+            0 10px 28px rgba(205, 34, 34, 0.28),
+            0 4px 10px rgba(205, 34, 34, 0.16);
+    }
+}
+
+// Gradientes disponíveis — "red" é o padrão herdado do AvailableEventsHeader,
+// os demais ficam prontos pras próximas páginas que reusarem o componente.
+.gradient-red {
+    background: linear-gradient(135deg, #cd3322 0%, #96056a 100%);
+}
+
+.gradient-violet {
+    background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+}
+
+.gradient-blue {
+    background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+}
+
+.gradient-green {
+    background: linear-gradient(135deg, #16a34a 0%, #14532d 100%);
+}
+
+.titleGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    min-width: 0;
+}
+
+.title {
+    font-size: clamp(1.4rem, 3vw, 1.6rem);
+    font-weight: 600;
+    color: #222;
+    margin: 0;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.subtitle {
+    font-size: 0.82rem;
+    color: #777;
+    margin: 0;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.rightSlot {
+    display: flex;
+    align-items: stretch;
+    gap: 0.875rem;
+    min-width: 0;
+}
+
+@include is-tablet-small-down {
+    .pageHeader {
+        gap: 1rem;
+    }
+
+    .titleSection {
+        width: 100%;
+    }
+
+    .rightSlot {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}
+
+@include is-mobile-large-down {
+    .title {
+        font-size: 1.25rem;
+    }
+
+    .subtitle {
+        display: none;
+    }
+}
+
+@include is-mobile-down {
+    .pageHeader {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

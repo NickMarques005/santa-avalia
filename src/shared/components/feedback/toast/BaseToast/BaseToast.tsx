@@ -15,6 +15,7 @@ const BaseToast: React.FC<BaseToastProps> = ({
   children,
   progressColor = "#ef4444",
   borderColor,
+  dismissOnClick = false,
 }) => {
   const { progress, pause, resume } = useProgressBarToast({
     toastId,
@@ -25,6 +26,10 @@ const BaseToast: React.FC<BaseToastProps> = ({
     toast.dismiss(toastId);
     onDismiss?.();
   };
+
+  // Clique no corpo do toast só dispensa se dismissOnClick for explicitamente
+  // habilitado pelo consumidor — caso contrário o conteúdo é apenas leitura
+  const handleContentClick = dismissOnClick ? handleDismiss : undefined;
 
   return (
     <motion.div
@@ -41,7 +46,11 @@ const BaseToast: React.FC<BaseToastProps> = ({
         borderColor: borderColor ?? undefined,
       }}
     >
-      <div className={styles.contentLayer} onClick={handleDismiss}>
+      <div
+        className={styles.contentLayer}
+        onClick={handleContentClick}
+        style={{ cursor: dismissOnClick ? "pointer" : "default" }}
+      >
         {children}
       </div>
 

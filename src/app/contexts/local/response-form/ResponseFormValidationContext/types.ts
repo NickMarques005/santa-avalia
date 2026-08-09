@@ -1,4 +1,4 @@
-import { FormSection } from "@/shared/types/features/form/form.types";
+import { FormSection } from "@/features/form/types/form.types";
 import { BaseValidationResult } from "@/shared/types/validation/base-validation.types";
 
 // Props do provider de validação

@@ -26,6 +26,15 @@ html, body {
   overflow: hidden;
 }
 
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
 /* Links */
 
 a {
@@ -83,4 +92,19 @@ textarea {
 
 html, body {
   @include mixins.app-scrollbar;
+}
+
+/* Remove tap highlight em dispositivos móveis */
+button,
+a,
+li,
+[role="button"],
+[role="link"],
+[role="combobox"],
+[role="option"],
+[role="overlay"],
+[role="card"],
+[role="menuitem"],
+[onClick] {
+  -webkit-tap-highlight-color: transparent;
 }

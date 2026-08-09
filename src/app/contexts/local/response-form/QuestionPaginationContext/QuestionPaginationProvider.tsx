@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useCallback } from "react";
 import { QuestionPaginationContext } from "./QuestionPaginationContext";
 import { QuestionPaginationProviderProps } from "./types";
-import { QuestionPageInfo } from "@/shared/types/features/form/form.response.types";
+import { QuestionPageInfo } from "@/features/form/types/form.response.types";
 
 export const QuestionPaginationProvider: React.FC<QuestionPaginationProviderProps> = ({
   sections,

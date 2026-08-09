@@ -74,7 +74,7 @@ export function expandSlotDates(
   periodStart: Date,
   periodEnd?: Date | null,
   periodExcludedDates: DateString[] = [],
-  options?: { maxDaysLimit?: number }
+  options?: { maxDaysLimit?: number },
 ): { dates: DateString[]; isTruncated: boolean } {
   const maxDaysLimit = options?.maxDaysLimit ?? 365;
   const out = new Set<string>();
@@ -83,8 +83,12 @@ export function expandSlotDates(
   const slotExcluded = new Set((slot.excludedDates ?? []).map((d) => d));
   const periodExcluded = new Set((periodExcludedDates ?? []).map((d) => d));
 
-  const effStart = slot.effectiveStartDate ? parseDateYMD(slot.effectiveStartDate) : periodStart;
-  const effEnd = slot.effectiveEndDate ? parseDateYMD(slot.effectiveEndDate) : periodEnd ?? null;
+  const effStart = slot.effectiveStartDate
+    ? parseDateYMD(slot.effectiveStartDate)
+    : periodStart;
+  const effEnd = slot.effectiveEndDate
+    ? parseDateYMD(slot.effectiveEndDate)
+    : (periodEnd ?? null);
 
   const rangeStart = periodStart > effStart ? periodStart : effStart;
   let rangeEnd: Date | null;
@@ -113,26 +117,26 @@ export function expandSlotDates(
   if (slot.recurrence === "single") {
     const single = slot as SingleSlot;
     const d = parseDateYMD(single.date);
-    if (dateIsBetweenInclusive(d, rangeStart, rangeEnd ?? undefined)) tryAddDate(d);
+    if (dateIsBetweenInclusive(d, rangeStart, rangeEnd ?? undefined))
+      tryAddDate(d);
   }
 
   // DAILY
   else if (slot.recurrence === "daily") {
     const daily = slot as DailySlot;
-    const interval = daily.interval && daily.interval > 1 ? Math.max(1, Math.floor(daily.interval)) : 1;
+    const interval =
+      daily.interval && daily.interval > 1
+        ? Math.max(1, Math.floor(daily.interval))
+        : 1;
     const start = rangeStart;
     const end = rangeEnd ?? addDays(start, maxDaysLimit);
-    const weekdays = daily.weekdays ? daily.weekdays.map(normalizeWeekday) : undefined;
 
     const totalDays = daysBetween(start, end);
-    const cap = Math.min(totalDays + 1, maxDaysLimit + 1);
+    const cap = Math.min(totalDays, maxDaysLimit);
 
     for (let i = 0; i <= cap; i++) {
       if (i % interval !== 0) continue;
       const cur = addDays(start, i);
-      if (weekdays && weekdays.length) {
-        if (!weekdays.includes(cur.getDay())) continue;
-      }
       tryAddDate(cur);
     }
 
@@ -142,7 +146,10 @@ export function expandSlotDates(
   // WEEKLY
   else if (slot.recurrence === "weekly") {
     const weekly = slot as WeeklySlot;
-    const interval = weekly.interval && weekly.interval > 1 ? Math.max(1, Math.floor(weekly.interval)) : 1;
+    const interval =
+      weekly.interval && weekly.interval > 1
+        ? Math.max(1, Math.floor(weekly.interval))
+        : 1;
     const weekdays = weekly.weekdays.map(normalizeWeekday);
     const start = rangeStart;
     const end = rangeEnd ?? addDays(start, maxDaysLimit);
@@ -184,7 +191,7 @@ export function expandSlotDates(
    ------------------------- */
 export function countOccurrencesForPeriod(
   period?: EventPeriod | null,
-  opts?: { maxDaysLimit?: number; maxSample?: number }
+  opts?: { maxDaysLimit?: number; maxSample?: number },
 ): PeriodCountResult {
   if (!period) return { count: 0, isTruncated: false, occurrencesSample: [] };
   const maxDaysLimit = opts?.maxDaysLimit ?? 365;
@@ -198,7 +205,13 @@ export function countOccurrencesForPeriod(
   let truncated = false;
 
   for (const slot of period.slots ?? []) {
-    const { dates, isTruncated } = expandSlotDates(slot, periodStart, periodEnd, periodExcludedDates, { maxDaysLimit });
+    const { dates, isTruncated } = expandSlotDates(
+      slot,
+      periodStart,
+      periodEnd,
+      periodExcludedDates,
+      { maxDaysLimit },
+    );
     if (isTruncated) truncated = true;
 
     for (const d of dates) {
@@ -226,7 +239,9 @@ export function countOccurrencesForPeriod(
     if (!map.has(key)) map.set(key, occ);
   }
 
-  const occurrences = Array.from(map.values()).sort((a, b) => (a.startsAt > b.startsAt ? 1 : -1));
+  const occurrences = Array.from(map.values()).sort((a, b) =>
+    a.startsAt > b.startsAt ? 1 : -1,
+  );
   const sample = occurrences.slice(0, maxSample);
   return {
     count: occurrences.length,
@@ -242,7 +257,7 @@ export function countOccurrencesForPeriod(
    ------------------------- */
 export function formatEventPeriod(
   period?: EventPeriod | null,
-  opts?: { showSlotsHint?: boolean }
+  opts?: { showSlotsHint?: boolean },
 ) {
   if (!period) return undefined;
 

@@ -23,7 +23,6 @@
   font-size: 0.875rem;
   color: #111827;
   transition: border-color 0.16s ease, background-color 0.16s ease;
-  min-height: var(--control-height);
 
   &:hover {
     border-color: #9ca3af;
@@ -74,22 +73,20 @@
   @include radius-square;
 }
 
+.xs {
+  @include control-size-xs;
+}
+
 .sm {
-  padding: 0.3rem 0.6rem;
-  font-size: 0.8125rem;
-  min-height: 32px;
+  @include control-size-sm;
 }
 
 .md {
-  padding: 0.45rem 0.75rem;
-  font-size: 0.875rem;
-  min-height: var(--btn-control-height, 42px);
+  @include control-size-md;
 }
 
 .lg {
-  padding: 0.6rem 1rem;
-  font-size: 0.9375rem;
-  min-height: 48px;
+  @include control-size-lg;
 }
 
 .dropdown {

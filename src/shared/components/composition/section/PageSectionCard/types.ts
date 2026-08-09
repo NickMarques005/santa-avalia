@@ -16,6 +16,7 @@ export interface PageSectionCardProps {
   hasDivider?: boolean;
   className?: string;
   contentClassName?: string;
+  headerClassName?: string;
   style?: CSSProperties;
   // Passa padding customizado para o card
   padding?: string;

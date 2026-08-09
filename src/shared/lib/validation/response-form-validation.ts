@@ -1,7 +1,7 @@
 
-import { FormContent } from "@/shared/types/features/form/form-content.types";
-import { FormResponses, FormScoringData } from "@/shared/types/features/form/form.response.types";
-import { FormSection } from "@/shared/types/features/form/form.types";
+import { FormContent } from "@/features/form/types/form-content.types";
+import { FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
+import { FormSection } from "@/features/form/types/form.types";
 
 type QuestionContent = Extract<FormContent, { type: "question" }>;
 

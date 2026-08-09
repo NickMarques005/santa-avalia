@@ -47,6 +47,10 @@
   }
 }
 
+.noSlider {
+  flex-wrap: wrap;
+}
+
 .iconWrap {
   display: inline-flex;
   align-items: center;
@@ -126,13 +130,12 @@
   }
 
   &.active {
-    background: transparent;
     border-color: #dc2626;
     color: #dc2626;
-    font-weight: 600;
+    background: rgba(255, 46, 46, 0.1);
 
     &:hover {
-      background: #fef2f2;
+      background: rgba(255, 46, 46, 0.15);
       border-color: #b91c1c;
       color: #b91c1c;
     }

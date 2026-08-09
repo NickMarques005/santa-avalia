@@ -1,0 +1,338 @@
+
+.card {
+    background: #fdfdfd;
+    border-radius: 12px;
+    box-shadow: $shadow-ambient-lg;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    cursor: pointer;
+    height: 100%;
+    transition: box-shadow 0.22s ease, transform 0.22s ease;
+
+    &:hover {
+        box-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 20, 0.06);
+    }
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.iconWrap {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at bottom right, rgba(255, 184, 148, 0.55), rgba(255, 255, 255, 0) 55%),
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2)), #eb4d5a;
+}
+
+.titleBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: #222;
+    line-height: 1.25;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.statusBadge {
+    align-self: flex-start;
+}
+
+.divider {
+    border: none;
+    height: 1px;
+    background: #e5e7eb;
+    margin: 0;
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.contextRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.contextIcon {
+    color: #6b7280;
+    flex-shrink: 0;
+}
+
+.contextText {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #555;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.evaluatorRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.evaluatorAvatar {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #eef0f3;
+}
+
+.evaluatorAvatarImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.evaluatorAvatarFallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+}
+
+.evaluatorName {
+    font-size: 0.78rem;
+    color: #6b7280;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.metaRow {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.metaCell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.metaLabel {
+    font-size: 0.72rem;
+    color: #9ca3af;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.footer {
+    font-size: 0.78rem;
+    color: #9ca3af;
+    text-align: right;
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.gradeBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+    border: 1.5px solid transparent;
+    width: fit-content;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.gradeBadgeNeutral {
+    background: #f3f4f6 !important;
+    color: #6b7280 !important;
+    border-color: transparent !important;
+    font-weight: 600;
+    font-size: 0.92rem;
+    box-shadow: none;
+}
+
+.dueBadge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    width: fit-content;
+    white-space: nowrap;
+}
+
+.due_overdue {
+    color: #dc2626;
+}
+
+.due_today {
+    color: #ea580c;
+}
+
+.due_soon {
+    color: #d97706;
+}
+
+.due_normal {
+    color: #d97706;
+}
+
+.due_none {
+    color: #9ca3af;
+}
+
+.listCard {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fdfdfd;
+    border-radius: 10px;
+    box-shadow: $shadow-ambient-lg;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: box-shadow 0.22s ease;
+
+    &:hover {
+        box-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 20, 0.06);
+    }
+}
+
+.listIconWrap {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at bottom right, rgba(255, 184, 148, 0.55), rgba(255, 255, 255, 0) 55%),
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2)), #eb4d5a;
+}
+
+.listMain {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.listRowTop {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    column-gap: 10px;
+}
+
+.listTitle {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #222;
+    margin: 0;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.listStatusBadge {
+    flex-shrink: 0;
+}
+
+.listContextGroup {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 2px;
+    column-gap: 14px;
+    min-width: 0;
+}
+
+.listContextText {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #555;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.listRowBottom {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 6px;
+    column-gap: 20px;
+}
+
+.listEvaluator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.listInlineMeta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.listUpdatedAt {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+@include is-tablet-down {
+
+    .listContextGroup {
+        display: none;
+    }
+}
+
+@include is-mobile-large-down {
+    .listUpdatedAt {
+        display: none;
+    }
+
+    .listEvaluator {
+        display: none;
+    }
+}

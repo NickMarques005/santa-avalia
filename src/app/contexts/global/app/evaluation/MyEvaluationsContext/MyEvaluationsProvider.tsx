@@ -1,7 +1,7 @@
 import { useReducer, useEffect } from "react";
 import { MyEvaluationsContext } from "./MyEvaluationsContext";
 import { MyEvaluationsAction, MyEvaluationsState } from "./types";
-import { FormattedEvaluation } from "@/shared/types/features/evaluation/evaluation.types";
+import { FormattedEvaluation } from "@/features/evaluations/types/evaluation.types";
 import { mockMyEvaluations } from "@/shared/mocks/myEvaluationsMockData";
 
 const initialState: MyEvaluationsState = {

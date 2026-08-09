@@ -17,7 +17,7 @@ import DocRenderer from "../../components/DocumentationRenderer";
 import SkeletonDocPage from "./components/SkeletonDocPage/SkeletonDocPage";
 import { useExtractToc } from "../../hooks/useTableOfContents";
 import DocTableOfContents from "./components/DocTableContents/DocTabletContents";
-import { DocItem } from "@/shared/types/features/doc/documentation.types";
+import { DocItem } from "@/features/documentation/types/documentation.types";
 
 // Gerado uma vez fora do componente — sem re-render desnecessário
 const DOC_LABEL_MAP = buildDocLabelMap();

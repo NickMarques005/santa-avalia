@@ -7,7 +7,7 @@ import type { CSSProperties } from "react";
 import {
   NotificationCategoryFilter,
   NotificationReadFilter,
-} from "@/shared/types/features/notification/notification.types";
+} from "@/features/notifications/types/notification.types";
 
 interface NotificationControllerProps {
   isOpen: boolean;

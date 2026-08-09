@@ -27,7 +27,7 @@ const SettingsSearchView: React.FC<SettingsSearchViewProps> = ({
         title="Nenhuma configuração encontrada"
         description={
           <>
-            Tente buscar por <em>notificação</em>, <em>chat</em> ou{" "}
+            Tente buscar por <em>notificação</em>, <em>inscrição</em> ou{" "}
             <em>avaliação</em>.
           </>
         }

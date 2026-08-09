@@ -1,187 +1,313 @@
-import React, { useEffect } from "react";
-import { Controller, useFormContext, FieldPath } from "react-hook-form";
+import React from "react";
+import { useFormContext, useWatch } from "react-hook-form";
 import styles from "./SlotRow.module.scss";
 import WeekdayPicker from "../WeekdayPicker";
 import { SlotRowProps } from "./types";
 import { FormControl, InputLabel, Select, MenuItem } from "@mui/material";
-import MuiTimePicker from "@/shared/mui/components/picker/MuiTimePicker";
 import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
 import { EventPeriodSlot } from "@/shared/types/features/period/period.types";
 import { formatDate_ddMMyyyy } from "@/shared/utils/date/formatDate";
-import { LuTrash } from "react-icons/lu";
-import MuiDatePicker from "@/shared/mui/components/picker/MuiDatePicker";
+import {
+  LuArrowRight,
+  LuArrowDown,
+  LuTrash,
+  LuChevronUp,
+  LuChevronDown,
+} from "react-icons/lu";
+import Button from "@/shared/components/controls/toggle/button/Button";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import MuiDatePicker from "@/shared/mui/components/picker/MuiDatePicker";
+import MuiTimePicker from "@/shared/mui/components/picker/MuiTimePicker";
+import FormInputField from "@/shared/components/controls/input/FormInputField";
+import clsx from "clsx";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { formatTimeString } from "@/shared/utils/date/formatTime";
 
-const SlotRow: React.FC<SlotRowProps> = ({ index, field, remove }) => {
-  const { control, watch, setValue, getValues } =
-    useFormContext<CreateEventFormValues>();
-  const base = `period.slots.${index}`;
-  const recurrencePath = `${base}.recurrence`;
-  const datePath = `${base}.date`;
-  const weekdaysPath = `${base}.weekdays`;
-  const startTimePath = `${base}.startTime`;
-  const endTimePath = `${base}.endTime`;
-  const period = watch("period") ?? { startDate: "", endDate: "" };
+const WEEKDAY_SHORT_NAMES: Record<number, string> = {
+  0: "Dom",
+  1: "Seg",
+  2: "Ter",
+  3: "Qua",
+  4: "Qui",
+  5: "Sex",
+  6: "Sáb",
+};
+
+const RECURRENCE_LABELS: Record<EventPeriodSlot["recurrence"], string> = {
+  single: "Data específica",
+  daily: "Diariamente",
+  weekly: "Semanal",
+};
+
+const SlotRow: React.FC<SlotRowProps> = ({
+  index,
+  field,
+  remove,
+  onUpdate,
+  isExpanded,
+  onToggleExpanded,
+}) => {
+  const { control } = useFormContext<CreateEventFormValues>();
+  const { isMobileLargeDown, isMobileDown } = useResponsive();
+
+  const slot = useWatch({
+    control,
+    name: `period.slots.${index}` as `period.slots.${number}`,
+  }) as unknown as EventPeriodSlot | undefined;
+
+  const period = useWatch({ control, name: "period" });
   const startDate = period?.startDate;
   const endDate = period?.endDate;
-
-  const slot = watch(
-    base as unknown as FieldPath<CreateEventFormValues>,
-  ) as unknown as Partial<EventPeriodSlot & { date?: string }>;
-
-  const recurrence = (slot?.recurrence ?? undefined) as
-    | EventPeriodSlot["recurrence"]
-    | undefined;
   const isSingleDay = !endDate || endDate === startDate;
+
+  console.log(`${index} slot:`, field.id);
+
+  if (!slot) return null;
+
   const formattedStartDate = startDate
     ? (formatDate_ddMMyyyy(startDate) ?? "—")
     : "—";
 
-  useEffect(() => {
-    if (isSingleDay) {
-      setValue(
-        recurrencePath as unknown as FieldPath<CreateEventFormValues>,
-        "single",
-        { shouldDirty: true, shouldValidate: true },
-      );
-      const existingDate = getValues(
-        datePath as unknown as FieldPath<CreateEventFormValues>,
-      );
-      if (!existingDate && startDate) {
-        setValue(
-          datePath as unknown as FieldPath<CreateEventFormValues>,
-          startDate,
-          { shouldDirty: true, shouldValidate: true },
-        );
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isSingleDay, startDate]);
-
-  useEffect(() => {
+  const handleRecurrenceChange = (
+    recurrence: EventPeriodSlot["recurrence"],
+  ) => {
+    const base = {
+      id: slot.id,
+      startTime: slot.startTime,
+      endTime: slot.endTime,
+      meta: slot.meta,
+    };
     if (recurrence === "single") {
-      const existingDate = slot?.date;
-      if (!existingDate && startDate) {
-        setValue(
-          datePath as unknown as FieldPath<CreateEventFormValues>,
-          startDate,
-          { shouldDirty: true, shouldValidate: true },
-        );
-      }
+      onUpdate({ ...base, recurrence: "single", date: startDate ?? "" });
+    } else if (recurrence === "weekly") {
+      onUpdate({ ...base, recurrence: "weekly", weekdays: [] });
+    } else {
+      onUpdate({ ...base, recurrence: "daily", weekdays: [] });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [recurrence, startDate]);
+  };
+
+  const handleDateChange = (date: string) => {
+    if (slot.recurrence !== "single") return;
+    onUpdate({ ...slot, date });
+  };
+
+  const handleWeekdaysChange = (weekdays: number[]) => {
+    if (slot.recurrence !== "weekly") return;
+    onUpdate({ ...slot, weekdays });
+  };
+
+  const handleStartTimeChange = (startTime: string) => {
+    onUpdate({ ...slot, startTime });
+  };
+
+  const handleEndTimeChange = (endTime: string) => {
+    onUpdate({ ...slot, endTime });
+  };
+
+  const handleTitleChange = (title: string) => {
+    onUpdate({ ...slot, meta: { ...slot.meta, title } });
+  };
+
+  const slotDate = slot.recurrence === "single" ? slot.date : undefined;
+  const dateMaxWidth = isMobileLargeDown ? "100%" : "180px";
+
+  const summaryParts: string[] = [];
+
+  if (isSingleDay) {
+    summaryParts.push(formattedStartDate);
+  } else if (slot.recurrence === "single") {
+    summaryParts.push(
+      slot.date ? (formatDate_ddMMyyyy(slot.date) ?? "Sem data") : "Sem data",
+    );
+  } else if (slot.recurrence === "weekly") {
+    const days = (slot.weekdays ?? [])
+      .map((w) => WEEKDAY_SHORT_NAMES[w])
+      .join(", ");
+    summaryParts.push(days || "Nenhum dia selecionado");
+  } else {
+    summaryParts.push(RECURRENCE_LABELS.daily);
+  }
+
+  summaryParts.push(
+    `${formatTimeString(slot.startTime)} - ${formatTimeString(slot.endTime)}`,
+  );
+
+  const recurrenceLabel = isSingleDay
+    ? RECURRENCE_LABELS.single
+    : RECURRENCE_LABELS[slot.recurrence];
+
+  const summaryText = `${recurrenceLabel} · ${summaryParts.join(" · ")}`;
 
   return (
-    <div className={styles.slotRow}>
-      {/* LEFT */}
-      <div className={styles.slotLeft}>
-        {!isSingleDay ? (
-          <Controller
-            control={control}
-            name={recurrencePath as unknown as FieldPath<CreateEventFormValues>}
-            defaultValue={field.recurrence}
-            render={({ field: f }) => (
-              <FormControl fullWidth size="small">
-                <InputLabel id={`recurrence-label-${index}`}>
-                  Recorrência
-                </InputLabel>
-                <Select
-                  labelId={`recurrence-label-${index}`}
-                  label="Recorrência"
-                  value={f.value ?? "daily"}
-                  onChange={(e) =>
-                    f.onChange(e.target.value as EventPeriodSlot["recurrence"])
-                  }
-                >
-                  <MenuItem value="daily">Diariamente</MenuItem>
-                  <MenuItem value="weekly">Semanal (dias)</MenuItem>
-                  <MenuItem value="single">Data específica</MenuItem>
-                </Select>
-              </FormControl>
+    <div className={clsx(styles.slotRow, !isExpanded && styles.collapsed)}>
+      <div className={styles.slotOuterRow}>
+        <div className={styles.slotContent}>
+          <div className={styles.slotTitleRow}>
+            <FormInputField
+              id={`slot-title-${slot.id}`}
+              value={slot.meta?.title ?? ""}
+              onChange={(e) => handleTitleChange(e?.target?.value ?? e)}
+              placeholder="Ex: Apresentação de projetos A"
+              theme="default"
+              title="Nome do horário"
+              showTitle
+            />
+
+            {!isMobileLargeDown && (
+              <IconToggleButton
+                icon={isExpanded ? LuChevronUp : LuChevronDown}
+                iconSize={18}
+                ariaLabel={isExpanded ? "Recolher horário" : "Expandir horário"}
+                scheme="neutral"
+                variant="outline"
+                size="md"
+                radius="circle"
+                onClick={onToggleExpanded}
+                className={styles.toggleButton}
+              />
             )}
-          />
-        ) : (
-          <div className={styles.singleDayLabel}>
-            <div className={styles.singleDayTitle}>Horário do dia</div>
-            <div className={styles.singleDayDate}>{formattedStartDate}</div>
           </div>
-        )}
-      </div>
 
-      {/* CENTER */}
-      <div className={styles.slotCenter}>
-        {!isSingleDay && recurrence === "single" && (
-          <MuiDatePicker<CreateEventFormValues>
-            control={control}
-            name={datePath as unknown as FieldPath<CreateEventFormValues>}
-            title="Data específica"
-            showTitle
-            theme="default"
-            maxWidth="180px"
-          />
-        )}
+          {!isExpanded && (
+            <div className={styles.collapsedSummary}>{summaryText}</div>
+          )}
 
-        {isSingleDay && (
-          <MuiDatePicker<CreateEventFormValues>
-            control={control}
-            name={datePath as unknown as FieldPath<CreateEventFormValues>}
-            title="Data"
-            showTitle
-            theme="default"
-            disabled
-            maxWidth="180px"
-          />
-        )}
+          {isExpanded && (
+            <div className={styles.slotBody}>
+              <div className={styles.slotFields}>
+                {!isSingleDay ? (
+                  <FormControl fullWidth size="small">
+                    <InputLabel id={`recurrence-label-${index}`}>
+                      Recorrência
+                    </InputLabel>
+                    <Select
+                      labelId={`recurrence-label-${index}`}
+                      label="Recorrência"
+                      value={slot.recurrence}
+                      onChange={(e) =>
+                        handleRecurrenceChange(
+                          e.target.value as EventPeriodSlot["recurrence"],
+                        )
+                      }
+                    >
+                      <MenuItem value="daily">Diariamente</MenuItem>
+                      <MenuItem value="weekly">Semanal (dias)</MenuItem>
+                      <MenuItem value="single">Data específica</MenuItem>
+                    </Select>
+                  </FormControl>
+                ) : (
+                  <div className={styles.singleDayLabel}>
+                    <div className={styles.singleDayTitle}>Horário do dia</div>
+                    <div className={styles.singleDayDate}>
+                      {formattedStartDate}
+                    </div>
+                  </div>
+                )}
 
-        {recurrence === "weekly" && !isSingleDay && (
-          <WeekdayPicker
-            value={
-              (watch(
-                weekdaysPath as unknown as FieldPath<CreateEventFormValues>,
-              ) as number[]) || []
-            }
-            onChange={(arr: number[]) =>
-              setValue(
-                weekdaysPath as unknown as FieldPath<CreateEventFormValues>,
-                arr,
-                { shouldDirty: true },
-              )
-            }
-          />
-        )}
+                <div className={styles.dateTimeGroup}>
+                  {!isSingleDay && slot.recurrence === "single" && (
+                    <MuiDatePicker
+                      value={slotDate}
+                      onChange={handleDateChange}
+                      title="Data"
+                      showTitle
+                      theme="default"
+                      maxWidth={dateMaxWidth}
+                    />
+                  )}
 
-        <div className={styles.timeRow}>
-          <MuiTimePicker<CreateEventFormValues>
-            control={control}
-            name={startTimePath as unknown as keyof CreateEventFormValues}
-            label="Início"
-            minutesStep={15}
-            textFieldSx={{ width: 120 }}
-          />
-          <span className={styles.timeSeparator}>→</span>
-          <MuiTimePicker<CreateEventFormValues>
-            control={control}
-            name={endTimePath as unknown as keyof CreateEventFormValues}
-            label="Fim"
-            minutesStep={15}
-            textFieldSx={{ width: 120 }}
-          />
+                  {isSingleDay && (
+                    <MuiDatePicker
+                      value={startDate}
+                      onChange={() => {}}
+                      title="Data"
+                      showTitle
+                      theme="default"
+                      disabled
+                      maxWidth={dateMaxWidth}
+                    />
+                  )}
+
+                  {slot.recurrence === "weekly" && !isSingleDay && (
+                    <div className={styles.weekdaysField}>
+                      <span className={styles.fieldLabel}>Dias</span>
+                      <WeekdayPicker
+                        value={slot.weekdays ?? []}
+                        onChange={handleWeekdaysChange}
+                      />
+                    </div>
+                  )}
+
+                  <div className={styles.timeRow}>
+                    <span className={styles.fieldLabel}>Horário</span>
+                    <div className={styles.timeInputsGroup}>
+                      <MuiTimePicker
+                        value={slot.startTime}
+                        onChange={handleStartTimeChange}
+                        minutesStep={15}
+                        textFieldSx={
+                          isMobileDown ? { width: "100%" } : { width: 120 }
+                        }
+                      />
+                      <span className={styles.timeSeparator}>
+                        {isMobileDown ? <LuArrowDown /> : <LuArrowRight />}
+                      </span>
+                      <MuiTimePicker
+                        value={slot.endTime}
+                        onChange={handleEndTimeChange}
+                        minutesStep={15}
+                        textFieldSx={
+                          isMobileDown ? { width: "100%" } : { width: 120 }
+                        }
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-      </div>
 
-      {/* RIGHT */}
-      <div className={styles.slotRight}>
-        <IconToggleButton
-          icon={LuTrash}
-          iconSize={18}
-          ariaLabel="Remover horário"
-          scheme="danger"
-          variant="outline"
-          size="md"
-          radius="circle"
-          onClick={remove}
-        />
+        <div className={styles.slotActions}>
+          {isMobileLargeDown ? (
+            <>
+              <Button
+                leftIcon={isExpanded ? LuChevronUp : LuChevronDown}
+                scheme="neutral"
+                variant="outline"
+                size="md"
+                radius="pill"
+                onClick={onToggleExpanded}
+                className={styles.toggleButtonMobile}
+              >
+                {isExpanded ? "Recolher" : "Expandir"}
+              </Button>
+              <Button
+                leftIcon={LuTrash}
+                scheme="danger"
+                variant="outline"
+                size="md"
+                radius="pill"
+                onClick={remove}
+                className={styles.deleteButton}
+              >
+                Remover
+              </Button>
+            </>
+          ) : (
+            <Button
+              leftIcon={LuTrash}
+              scheme="danger"
+              variant="outline"
+              size="md"
+              radius="circle"
+              iconOnly
+              aria-label="Remover horário"
+              onClick={remove}
+              className={styles.deleteButton}
+            />
+          )}
+        </div>
       </div>
     </div>
   );

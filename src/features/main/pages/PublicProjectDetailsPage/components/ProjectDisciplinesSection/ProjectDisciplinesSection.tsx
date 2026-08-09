@@ -1,13 +1,15 @@
 import React, { useState } from "react";
 import styles from "./ProjectDisciplinesSection.module.scss";
-import { DisciplineItem } from "@/shared/types/features/discipline/discipline.types";
+import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
 import { motion, AnimatePresence } from "framer-motion";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import { MdSchool } from "react-icons/md";
 interface ProjectDisciplinesSectionProps {
   disciplines: DisciplineItem[];
 }
+
 const ITEMS_PER_PAGE = 4;
+
 const ProjectDisciplinesSection: React.FC<ProjectDisciplinesSectionProps> = ({
   disciplines,
 }) => {
@@ -82,9 +84,9 @@ const ProjectDisciplinesSection: React.FC<ProjectDisciplinesSectionProps> = ({
             {visibleDisciplines.map((disc) => (
               <div key={disc.id} className={styles.disciplineCard}>
                 <div className={styles.cardImageWrapper}>
-                  {disc.imageUrl ? (
+                  {disc.avatarUrl ? (
                     <img
-                      src={disc.imageUrl}
+                      src={disc.avatarUrl}
                       alt={disc.name}
                       className={styles.cardImage}
                     />

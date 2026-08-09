@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from "react";
 import { ViewedProfileContextType } from "./types";
 import { ViewedProfileContext } from "./ViewedProfileContext";
-import { ViewedProfile } from "@/shared/types/user/profile.types";
+import { ViewedProfile } from "@/features/user/types/profile.types";
 
 export const ViewedProfileProvider = ({ children }: { children: React.ReactNode }) => {
   const [viewedProfile, setViewedProfile] = useState<ViewedProfile | null>(null);

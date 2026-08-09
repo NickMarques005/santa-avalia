@@ -1,0 +1,92 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.25rem 0.25rem;
+    border-radius: 12px;
+    background: #F6F7F8;
+    min-height: 100%;
+}
+
+.headerRow {
+    margin-bottom: 8px;
+}
+
+.title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #6B7280;
+}
+
+.valueRow {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.rate {
+    font-size: 28px;
+    font-weight: 600;
+    color: #17181C;
+    line-height: 1;
+}
+
+.deltaPositive {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #16A34A;
+}
+
+.deltaNegative {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #C81E2C;
+}
+
+.chartWrapper {
+    flex: 1;
+    width: 60%;
+    max-width: 600px;
+    min-height: 100px;
+    align-self: flex-end;
+}
+
+@include is-tablet-down {
+    .rate {
+        font-size: 26px;
+    }
+
+    .chartWrapper {
+        min-height: 80px;
+    }
+}
+
+@include is-mobile-large-down {
+    .card {
+        padding: 0.875rem 1rem 0.25rem;
+    }
+
+    .title {
+        font-size: 13px;
+    }
+
+    .rate {
+        font-size: 24px;
+    }
+
+    .deltaPositive,
+    .deltaNegative {
+        font-size: 12px;
+    }
+
+    .chartWrapper {
+        min-height: 70px;
+    }
+}

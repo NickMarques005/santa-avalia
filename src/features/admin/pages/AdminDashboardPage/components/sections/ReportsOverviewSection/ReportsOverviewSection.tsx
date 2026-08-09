@@ -3,7 +3,7 @@ import { MdArrowOutward } from "react-icons/md";
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
-import { ReportOverviewData } from "@/shared/types/features/report/report-overview.types";
+import { ReportOverviewData } from "@/features/reports/types/report-overview.types";
 import { mockReportOverviewData } from "@/shared/mocks/adminReportOverviewMockData";
 import styles from "./ReportsOverviewSection.module.scss";
 import ReportTypeCard from "./components/ReportTypeCard";

@@ -10,15 +10,12 @@ export interface UseSortableItemOptions {
 }
 
 export const useSortableItem = (options: UseSortableItemOptions | string) => {
-  const config = typeof options === "string"
-    ? { id: options, axis: "both" as DragAxis }
-    : options;
+  const config =
+    typeof options === "string"
+      ? { id: options, axis: "both" as DragAxis }
+      : options;
 
-  const {
-    id,
-    axis = "both",
-    disabled = false
-  } = config;
+  const { id, axis = "both", disabled = false } = config;
 
   const {
     attributes,
@@ -26,10 +23,10 @@ export const useSortableItem = (options: UseSortableItemOptions | string) => {
     setNodeRef,
     transform,
     transition,
-    isDragging
+    isDragging,
   } = useSortable({
     id,
-    disabled
+    disabled,
   });
 
   let constrainedTransform = transform;
@@ -42,7 +39,10 @@ export const useSortableItem = (options: UseSortableItemOptions | string) => {
   }
 
   const style: React.CSSProperties = {
-    transform: constrainedTransform ? CSS.Transform.toString(constrainedTransform) : undefined,
+    // aplica a transformação apenas se houver uma transformação válida
+    transform: constrainedTransform
+      ? CSS.Translate.toString(constrainedTransform)
+      : undefined,
     transition,
     zIndex: isDragging ? 1 : undefined,
   };

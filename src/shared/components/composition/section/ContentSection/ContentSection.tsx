@@ -10,35 +10,49 @@ const ContentSection: React.FC<ContentSectionProps> = ({
   children,
   className,
   groupIcon: GroupIcon,
-  groupIconSize = 18,
+  groupIconSize,
   groupIconColor = "currentColor",
   showIconWrapper = false,
   hasDivider = false,
   headerSmallContent,
   headerClassName,
   contentClassName,
+  compact = false,
 }) => {
+  const resolvedIconSize = groupIconSize ?? (compact ? 15 : 18);
+
   const renderIcon = () => {
     if (!GroupIcon) return null;
     return showIconWrapper ? (
       <div className={styles.iconWrapper}>
-        <GroupIcon size={groupIconSize} color={groupIconColor} />
+        <GroupIcon size={resolvedIconSize} color={groupIconColor} />
       </div>
     ) : (
-      <GroupIcon size={groupIconSize} color={groupIconColor} />
+      <GroupIcon size={resolvedIconSize} color={groupIconColor} />
     );
   };
 
   const hasHeader = title || description || headerSmallContent;
 
   return (
-    <section className={classNames(styles.section, className)}>
+    <section
+      className={classNames(
+        styles.section,
+        compact && styles.sectionCompact,
+        className,
+      )}
+    >
       {hasHeader && (
         <>
           <header className={classNames(styles.header, headerClassName)}>
             <div className={styles.headerLeft}>
               {title && (
-                <h3 className={styles.title}>
+                <h3
+                  className={classNames(
+                    styles.title,
+                    compact && styles.titleCompact,
+                  )}
+                >
                   <span className={styles.titleWrapper}>
                     {renderIcon()}
                     <span className={styles.titleText}>{title}</span>
@@ -46,7 +60,14 @@ const ContentSection: React.FC<ContentSectionProps> = ({
                 </h3>
               )}
               {description && (
-                <p className={styles.description}>{description}</p>
+                <p
+                  className={classNames(
+                    styles.description,
+                    compact && styles.descriptionCompact,
+                  )}
+                >
+                  {description}
+                </p>
               )}
             </div>
 
@@ -61,7 +82,13 @@ const ContentSection: React.FC<ContentSectionProps> = ({
         </>
       )}
 
-      <div className={classNames(styles.content, contentClassName)}>
+      <div
+        className={classNames(
+          styles.content,
+          compact && styles.contentCompact,
+          contentClassName,
+        )}
+      >
         {children}
       </div>
     </section>

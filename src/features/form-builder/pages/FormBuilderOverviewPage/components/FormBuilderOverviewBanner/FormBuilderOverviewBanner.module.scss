@@ -1,0 +1,82 @@
+.banner {
+    position: relative;
+    width: 100%;
+    min-height: 260px;
+    border-radius: 20px;
+    border: 1px solid #eef0f2;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 45% -30%, rgba(120, 85, 247, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 26% 95%, rgba(236, 72, 153, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 18% 55%, rgba(208, 93, 36, 0.04) 0%, transparent 70%),
+        #ffffff;
+}
+
+.artworkArea {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 75%;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+
+    mask-image: linear-gradient(to left, black 55%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 55%, transparent 100%);
+}
+
+.statsColumn {
+    container-type: inline-size;
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(200px, 1fr));
+    gap: 0.75rem;
+    align-content: center;
+
+    width: 65%;
+    max-width: 65%;
+    min-width: 340px;
+    padding: 1.5rem;
+}
+
+@container (max-width: 1480px) {
+    .statsColumn {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+}
+
+@container (max-width: 760px) {
+    .statsColumn {
+        grid-template-columns: repeat(2, minmax(200px, 1fr));
+    }
+}
+
+@container (max-width: 420px) {
+    .statsColumn {
+        grid-template-columns: 1fr;
+    }
+}
+
+@include is-tablet-down {
+    .banner {
+        min-height: unset;
+    }
+
+    .artworkArea {
+        width: 100%;
+    }
+
+    .statsColumn {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 1.25rem;
+    }
+}

@@ -1,5 +1,5 @@
 import { activeEvaluationsMock } from "@/shared/mocks/activeEvaluationsMockData";
-import { ActiveEvaluationItem } from "@/shared/types/features/evaluation/evaluation.item.types";
+import { ActiveEvaluationItem } from "@/features/evaluations/types/evaluation.item.types";
 import { useState, useEffect } from "react";
 
 interface UseActiveEvaluationsReturn {

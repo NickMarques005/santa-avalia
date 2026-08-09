@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
-import { NotificationData } from "@/shared/types/features/notification/notification.types";
+import { NotificationData } from "@/features/notifications/types/notification.types";
 
 const AUTO_READ_DEBOUNCE_MS = 800;
 

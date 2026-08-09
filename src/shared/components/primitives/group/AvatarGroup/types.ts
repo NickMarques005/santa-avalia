@@ -3,7 +3,8 @@ import { AvatarGroupMember } from "@/shared/types/components/avatar.types";
 export type AvatarGroupItem = AvatarGroupMember | string;
 
 export interface AvatarGroupProps {
-  members: AvatarGroupItem[];
+  members?: AvatarGroupItem[];
+  count?: number;
   maxVisible?: number;
   label?: string;
   hasLabel?: boolean;

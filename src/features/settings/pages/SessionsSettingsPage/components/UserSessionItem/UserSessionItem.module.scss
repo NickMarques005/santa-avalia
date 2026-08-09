@@ -2,6 +2,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   padding: 16px;
   background-color: rgb(246, 246, 246);
   border-bottom: 1px solid #b7b7b7;
@@ -17,12 +19,14 @@
 
 .sessionInfo {
   flex-grow: 1;
+  min-width: 0;
 }
 
 .location {
   display: block;
   font-weight: 600;
   margin-bottom: 4px;
+  font-size: $font-size-md;
 
   span {
     font-weight: normal;
@@ -35,6 +39,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  font-size: $font-size-sm;
 }
 
 .statusDot {
@@ -64,4 +69,54 @@
 
 .actions {
   margin-left: 16px;
+  flex-shrink: 0;
+}
+
+@include is-tablet-down {
+  .container {
+    padding: 14px;
+    min-height: 112px;
+  }
+
+  .deviceIcon {
+    margin-right: 12px;
+  }
+
+  .location {
+    font-size: $font-size-sm;
+    margin-bottom: 3px;
+
+    span {
+      margin-left: 6px;
+    }
+  }
+
+  .details {
+    font-size: $font-size-xs;
+    gap: 3px;
+  }
+
+  .actions {
+    margin-left: 12px;
+  }
+}
+
+@include is-mobile-large-down {
+  .container {
+    padding: 12px;
+    min-height: 0;
+  }
+
+  .deviceIcon {
+    margin-right: 10px;
+  }
+
+  .actions {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .actions>button {
+    width: 100% !important;
+  }
 }

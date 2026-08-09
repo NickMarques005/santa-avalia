@@ -1,4 +1,4 @@
-import { UserSession } from "../types/user/session.types";
+import { UserSession } from "../../features/user/types/session.types";
 
 
 export const mockSessions: UserSession[] = [

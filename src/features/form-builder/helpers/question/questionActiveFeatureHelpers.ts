@@ -1,4 +1,4 @@
-import { FormQuestionFeature } from "@/shared/types/features/form/form-question-config.types";
+import { FormQuestionFeature } from "@/features/form/types/form-question-config.types";
 
 // Adiciona uma feature ao array de activeFeatures (sem duplicatas)
 export function addActiveFeature(

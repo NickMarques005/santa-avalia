@@ -1,4 +1,5 @@
 import { IconType } from "react-icons";
+import { ControlSize } from "../ui/control.types";
 
 export type DropdownOptionVariant =
   | "default"
@@ -32,4 +33,4 @@ export interface ComboBoxOption {
 
 export type DropdownVariant = "red" | "black" | "blue" | "none";
 export type DropdownRadius = "rounded" | "pill" | "circle" | "square";
-export type DropdownSize = "sm" | "md" | "lg";
+export type DropdownSize = ControlSize;

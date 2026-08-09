@@ -8,7 +8,7 @@ import { useFormBuilderCollapse } from "@/features/form-builder/contexts/FormBui
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { BuilderContentItemBaseCardProps } from "./types";
 import BuilderItemFooterActions from "../_pieces/BuilderItemFooterActions";
-import { FormContentFeature } from "@/shared/types/features/form/form-feature.types";
+import { FormContentFeature } from "@/features/form/types/form-feature.types";
 import { useBuilderClipboardMenu } from "@/features/form-builder/contexts/BuilderClipboardMenuContext";
 import { useFormBuilderClipboard } from "@/features/form-builder/contexts/FormBuilderClipboardContext";
 import BuilderDropBackground from "../../../../../components/drop/BuilderDropBackground";

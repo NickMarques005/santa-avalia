@@ -19,8 +19,8 @@ import {
   questionHasChoiceWeights,
   questionHasGridWeights,
   questionHasScaleScoring,
-} from "@/shared/types/features/form/form-question-config.types";
-import { isFormQuestion } from "@/shared/types/features/form/form-content.types";
+} from "@/features/form/types/form-question-config.types";
+import { isFormQuestion } from "@/features/form/types/form-content.types";
 import ChoiceWeightsSection from "../sections/ChoiceWeightsSection";
 import RubricSection from "../sections/RubricSection";
 import GridWeightsSection from "../sections/GridWeightsSection";

@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Form } from "@/shared/types/features/form/form.types";
+import { Form } from "@/features/form/types/form.types";
 import {
   FlatMappedForm,
   MappedFormImportableItem,

@@ -1,44 +1,44 @@
 @use "../tokens/sizes.tokens" as *;
 @use "../tokens/radius.tokens" as *;
 
+// Tamanho extra extra small (xxs)
+@mixin size-xxs {
+  height: $size-xxs-height;
+  padding: 0 $size-xxs-padding;
+}
+
 // Tamanho extra small (xs)
 @mixin size-xs {
   height: $size-xs-height;
   padding: 0 $size-xs-padding;
-  font-size: $size-xs-font;
 }
 
 // Tamanho small (sm)
 @mixin size-sm {
   height: $size-sm-height;
   padding: 0 $size-sm-padding;
-  font-size: $size-sm-font;
 }
 
 // Tamanho medium (md) - padrão
 @mixin size-md {
   height: $size-md-height;
   padding: 0 $size-md-padding;
-  font-size: $size-md-font;
 }
 
 // Tamanho large (lg)
 @mixin size-lg {
   height: $size-lg-height;
   padding: 0 $size-lg-padding;
-  font-size: $size-lg-font;
 }
 
 @mixin size-xl {
   height: $size-xl-height;
   padding: 0 $size-xl-padding;
-  font-size: $size-xl-font;
 }
 
-@mixin size-xl {
+@mixin size-xxl {
   height: $size-xxl-height;
   padding: 0 $size-xxl-padding;
-  font-size: $size-xxl-font;
 }
 
 // Border radius arredondado padrão

@@ -10,7 +10,7 @@ import {
 } from "recharts";
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown/SelectDropdown";
-import { LogLevel } from "@/shared/types/features/logs/log.types";
+import { LogLevel } from "@/features/log/types/log.types";
 import styles from "./LogsVolumeSection.module.scss";
 import {
   LEVEL_COLORS,

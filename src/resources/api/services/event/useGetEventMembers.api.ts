@@ -1,7 +1,7 @@
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { UseQueryResult } from "@tanstack/react-query";
-import type { EventMember } from "@/shared/types/features/event/event.types";
+import type { EventMember } from "@/features/events/types/event.types";
 
 interface EventMembersApiResponse {
   success: boolean;

@@ -2,7 +2,7 @@ import React from "react";
 import clsx from "clsx";
 import styles from "./DisciplinePillsList.module.scss";
 import { DisciplinePillsListProps } from "./types";
-import PillDisciplineRemovableCard from "@/shared/components/display/card/discipline/PillDisciplineRemovableCard";
+import PillDisciplineRemovableCard from "@/features/disciplines/components/_cards/PillDisciplineRemovableCard";
 
 const DisciplinePillsList: React.FC<DisciplinePillsListProps> = ({
   disciplines,

@@ -1,10 +1,10 @@
-import { BaseEventCardData } from "@/shared/components/display/card/event/BaseEventCard/types";
+import { BaseEventCardData } from "@/features/events/components/_cards/BaseEventCard/types";
 import {
   CompletedPublicEventItem,
   InProgressPublicEventItem,
   PublicEventItem,
   UpcomingPublicEventItem,
-} from "@/shared/types/features/event/event.item.types";
+} from "@/features/events/types/event.item.types";
 
 /** Mapeia evento em andamento para BaseEventCardData */
 export function mapInProgressToCardData(

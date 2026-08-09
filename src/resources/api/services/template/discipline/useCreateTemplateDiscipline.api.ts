@@ -1,6 +1,6 @@
 import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { TEMPLATE_DISCIPLINE_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import { CreateTemplateDisciplineDto, TemplateDiscipline } from "@/shared/types/features/template/template-discipline.types";
+import { CreateTemplateDisciplineDto, TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
 import { UseMutationOptions, useQueryClient } from "@tanstack/react-query";
 
 export function useCreateTemplateDiscipline(options?: UseMutationOptions<TemplateDiscipline, Error, CreateTemplateDisciplineDto>) {

@@ -4,7 +4,7 @@ import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/Skeleto
 import styles from "./EventReportsGrid.module.scss";
 import EventReportsFallback from "../EventReportsFallback";
 import { EventReportsGridProps } from "./types";
-import DefaultReportGridCard from "@/shared/components/display/card/report/DefaultReportGridCard";
+import DefaultReportGridCard from "@/features/reports/components/_cards/DefaultReportGridCard";
 
 const EventReportsGrid: React.FC<EventReportsGridProps> = ({
   reports,

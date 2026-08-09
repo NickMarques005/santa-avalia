@@ -1,5 +1,5 @@
 import { evaluatorRankingMock } from "@/shared/mocks/evaluatorRankingMockData";
-import { EvaluatorRankingItem } from "@/shared/types/features/evaluation/evaluation.item.types";
+import { EvaluatorRankingItem } from "@/features/evaluations/types/evaluation.item.types";
 import { useState, useEffect } from "react";
 
 

@@ -1,8 +1,8 @@
 import React from "react";
 import styles from "./EventResourceGridSection.module.scss";
-import DefaultStatCard from "@/shared/components/display/card/stat/DefaultStatCard";
+import DefaultStatCard from "@/shared/components/display/stats/DefaultStatCard";
 import { EventResourceGridSectionProps } from "./types";
-import { DefaultStatVariant } from "@/shared/components/display/card/stat/DefaultStatCard/types";
+import { DefaultStatVariant } from "@/shared/components/display/stats/DefaultStatCard/types";
 import { IconType } from "react-icons";
 import { RiFolderOpenFill } from "react-icons/ri";
 import {
@@ -15,7 +15,7 @@ import { HiUserGroup } from "react-icons/hi2";
 import { CompleteCurrentEventEditPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
 import { getCompleteResourcePath } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import CompactDefaultStatCard from "@/shared/components/display/card/stat/CompactDefaultStatCard";
+import CompactDefaultStatCard from "@/shared/components/display/stats/CompactDefaultStatCard";
 
 interface StatCardConfig {
   title: string;

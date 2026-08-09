@@ -4,7 +4,7 @@ import styles from "./MobileEventReportsList.module.scss";
 import { useEffect, useState } from "react";
 import { MobileEventReportsListProps } from "./types";
 import EventReportsFallback from "../EventReportsFallback";
-import MobileDefaultReportListCard from "@/shared/components/display/card/report/MobileDefaultReportListCard";
+import MobileDefaultReportListCard from "@/features/reports/components/_cards/MobileDefaultReportListCard";
 
 const MobileEventReportsList: React.FC<MobileEventReportsListProps> = ({
   reports,

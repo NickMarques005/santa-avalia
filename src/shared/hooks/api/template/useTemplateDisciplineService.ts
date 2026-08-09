@@ -15,8 +15,8 @@ import {
 import {
   CreateTemplateDisciplineDto,
   UpdateTemplateDisciplineDto,
-} from "@/shared/types/features/template/template-discipline.types";
-import { TemplateDiscipline } from "@/shared/types/features/template/template-discipline.types";
+} from "@/features/templates/types/template-discipline.types";
+import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
 import { PaginatedResult } from "@/shared/types/api/pagination.types";
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { TEMPLATE_DISCIPLINE_ENDPOINTS } from "@/shared/constants/url/server/endpoints";

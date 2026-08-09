@@ -1,4 +1,4 @@
-import { AdminEventDistributionData } from "../types/features/event/event.distribution.types";
+import { AdminEventDistributionData } from "../../features/events/types/event.distribution.types";
 
 
 export const adminEventDistributionMock: AdminEventDistributionData = {

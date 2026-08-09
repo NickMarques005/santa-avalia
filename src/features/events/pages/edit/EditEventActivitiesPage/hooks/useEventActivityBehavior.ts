@@ -1,138 +1,76 @@
-import { useMemo, useState, useCallback } from "react";
-import { ActivityTimeRange, EventActivity, EventActivityScope } from "@/shared/types/features/activity/activity.types";
-import { countUnreadActivities, downloadActivitiesCSV, filterActivitiesByScope, filterActivitiesByTimeRange, sortActivitiesByDate } from "./activity.utils";
+import { useCallback, useState } from "react";
+import { EventActivity } from "@/features/activities/types/activity.types";
+import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 
-
-interface UseEventActivitiesOptions {
-  initialTimeRange?: ActivityTimeRange;
-  initialScope?: EventActivityScope | "all";
-  autoSort?: boolean;
-}
-
-interface UseEventActivitiesReturn {
-  // State
-  activities: EventActivity[];
-  filteredActivities: EventActivity[];
-  timeRange: ActivityTimeRange;
-  scopeFilter: EventActivityScope | "all";
-  unreadCount: number;
-
-  // Actions
-  setTimeRange: (range: ActivityTimeRange) => void;
-  setScopeFilter: (scope: EventActivityScope | "all") => void;
-  markAsRead: (activityId: string) => void;
-  markAllAsRead: () => void;
-  exportToCSV: (filename?: string) => void;
-  refreshActivities: () => void;
-
-  // Loading states
-  isLoading: boolean;
-  isRefreshing: boolean;
+interface UseEventActivityDataOptions {
+  pageSize?: number;
 }
 
 export function useEventActivityBehavior(
-  activities: EventActivity[],
-  options: UseEventActivitiesOptions = {}
-): UseEventActivitiesReturn {
-  const {
-    initialTimeRange = "all",
-    initialScope = "all",
-    autoSort = true,
-  } = options;
+  initialActivities: EventActivity[],
+  options: UseEventActivityDataOptions = {},
+) {
+  const { pageSize = 20 } = options;
 
-  const [timeRange, setTimeRange] =
-    useState<ActivityTimeRange>(initialTimeRange);
-  const [scopeFilter, setScopeFilter] = useState<EventActivityScope | "all">(
-    initialScope
-  );
-  const [isLoading] = useState(false);
+  const [localActivities, setLocalActivities] = useState<EventActivity[]>(initialActivities);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [localActivities, setLocalActivities] =
-    useState<EventActivity[]>(activities);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(pageSize);
 
-  // Atualiza atividades locais quando as props mudam
-  useMemo(() => {
-    setLocalActivities(activities);
-  }, [activities]);
+  const { search, debouncedSearch, onSearchChange, clearSearch } = useSearchInput({
+    debounceMs: 300,
+    minLength: 1,
+  });
 
-  // Aplica filtros
-  const filteredActivities = useMemo(() => {
-    let filtered = [...localActivities];
-
-    // Aplica filtro de scope
-    filtered = filterActivitiesByScope(filtered, scopeFilter);
-
-    // Aplica filtro de tempo
-    filtered = filterActivitiesByTimeRange(filtered, timeRange);
-
-    // Ordena se necessário
-    if (autoSort) {
-      filtered = sortActivitiesByDate(filtered, "desc");
-    }
-
-    return filtered;
-  }, [localActivities, scopeFilter, timeRange, autoSort]);
-
-  // Conta não lidas
-  const unreadCount = useMemo(() => {
-    return countUnreadActivities(filteredActivities);
-  }, [filteredActivities]);
-
-  // Marca atividade como lida
-  const markAsRead = useCallback((activityId: string) => {
-    setLocalActivities((prev) =>
-      prev.map((activity) =>
-        activity.id === activityId ? { ...activity, isRead: true } : activity
-      )
-    );
-    // TODO: Implementar chamada API
-    console.log(`Marking activity ${activityId} as read`);
-  }, []);
-
-  // Marca todas como lidas
-  const markAllAsRead = useCallback(() => {
-    setLocalActivities((prev) =>
-      prev.map((activity) => ({ ...activity, isRead: true }))
-    );
-    // TODO: Implementar chamada API
-    console.log("Marking all activities as read");
-  }, []);
-
-  // Exporta para CSV
-  const exportToCSV = useCallback(
-    (filename?: string) => {
-      const timestamp = new Date().toISOString().split("T")[0];
-      const defaultFilename = `atividades-evento-${timestamp}.csv`;
-      downloadActivitiesCSV(filteredActivities, filename || defaultFilename);
-    },
-    [filteredActivities]
-  );
-
-  // Refresh de atividades
   const refreshActivities = useCallback(async () => {
     setIsRefreshing(true);
-    // TODO: Implementar chamada API para buscar novas atividades
-    console.log("Refreshing activities...");
-
-    // Simula delay de rede
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
+    // TODO: trocar por chamada real à API de atividades do evento
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    setLocalActivities(initialActivities);
+    setVisibleCount(pageSize);
     setIsRefreshing(false);
+  }, [initialActivities, pageSize]);
+
+  const loadMore = useCallback(async () => {
+    setIsLoadingMore(true);
+    // TODO: trocar pela próxima página via API (cursor/offset)
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    setVisibleCount((prev) => prev + pageSize);
+    setIsLoadingMore(false);
+  }, [pageSize]);
+
+  const resetPagination = useCallback(() => setVisibleCount(pageSize), [pageSize]);
+
+  const markLocalAsRead = useCallback((activityId: string) => {
+    setLocalActivities((prev) =>
+      prev.map((a) => (a.id === activityId ? { ...a, isRead: true } : a)),
+    );
+    // TODO: chamada API
+  }, []);
+
+  const markAllLocalAsRead = useCallback(() => {
+    setLocalActivities((prev) => prev.map((a) => ({ ...a, isRead: true })));
+    // TODO: chamada API
+  }, []);
+
+  const hideLocalActivity = useCallback((activityId: string) => {
+    setLocalActivities((prev) => prev.filter((a) => a.id !== activityId));
   }, []);
 
   return {
-    activities: localActivities,
-    filteredActivities,
-    timeRange,
-    scopeFilter,
-    unreadCount,
-    setTimeRange,
-    setScopeFilter,
-    markAsRead,
-    markAllAsRead,
-    exportToCSV,
-    refreshActivities,
-    isLoading,
+    localActivities,
     isRefreshing,
+    isLoadingMore,
+    visibleCount,
+    search,
+    debouncedSearch,
+    onSearchChange,
+    clearSearch,
+    refreshActivities,
+    loadMore,
+    resetPagination,
+    markLocalAsRead,
+    markAllLocalAsRead,
+    hideLocalActivity,
   };
 }

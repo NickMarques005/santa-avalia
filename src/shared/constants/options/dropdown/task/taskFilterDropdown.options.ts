@@ -1,5 +1,5 @@
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
-import { AppTaskType } from "@/shared/types/features/task/task.types";
+import { AppTaskType } from "@/features/tasks/types/task.types";
 import {
   FaBox,
   FaCalendar,

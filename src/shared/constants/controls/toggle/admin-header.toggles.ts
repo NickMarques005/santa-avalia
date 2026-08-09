@@ -7,21 +7,13 @@ import {
 /**
  * Toggles padrão do AdminHeader
  */
-import { LuBell, LuLayers, LuMessageSquareText } from "react-icons/lu";
+import { LuBell, LuLayers } from "react-icons/lu";
 
 export const adminHeaderToggleItems: ToggleMenuItem[] = [
   createIconToggleItem({
     key: "notifications",
     icon: LuBell,
     ariaLabel: "Notificações",
-    variant: "default",
-    hidden: false,
-    iconSize: 20,
-  }),
-  createIconToggleItem({
-    key: "chat",
-    icon: LuMessageSquareText,
-    ariaLabel: "Mensagens",
     variant: "default",
     hidden: false,
     iconSize: 20,

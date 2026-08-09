@@ -1,4 +1,4 @@
-import { NotificationType } from "@/shared/types/features/notification/notification.types";
+import { NotificationType } from "@/features/notifications/types/notification.types";
 import { NotificationTypeProps } from "../types";
 import {
   FaArrowsRotate,
@@ -6,7 +6,6 @@ import {
   FaCalendarPlus,
   FaUserPen,
   FaFileLines,
-  FaMessage,
   FaEnvelope
 } from "react-icons/fa6";
 
@@ -14,9 +13,6 @@ export const notificationTypeOptions: Record<
   NotificationType,
   NotificationTypeProps
 > = {
-  chat: {
-    icon: FaMessage,
-  },
   form: {
     icon: FaFileLines,
   },

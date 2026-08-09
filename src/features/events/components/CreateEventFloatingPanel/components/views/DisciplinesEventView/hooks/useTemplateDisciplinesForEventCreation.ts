@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useGetTemplateDisciplines } from "@/resources/api/services/template/discipline";
-import { TemplateDiscipline } from "@/shared/types/features/template/template-discipline.types";
+import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
 
 export function useTemplateDisciplinesForEventCreation({
   initialSearch = "",

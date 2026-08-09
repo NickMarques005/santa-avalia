@@ -4,7 +4,7 @@ import ContentGroup from "@/shared/components/composition/group/ContentGroup";
 import styles from "./StatusSection.module.scss";
 import type { StatusSectionProps } from "./types";
 import EventStatusBadge from "@/shared/components/primitives/badge/EventStatusBadge";
-import useEventCountdown from "@/shared/hooks/event/useEventCountdown";
+import useEventCountdown from "@/features/events/hooks/useEventCountdown";
 import { FaClock, FaFlag } from "react-icons/fa6";
 import { MdEditSquare } from "react-icons/md";
 import { FaInfoCircle } from "react-icons/fa";

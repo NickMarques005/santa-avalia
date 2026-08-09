@@ -1,7 +1,7 @@
 import Button from "@/shared/components/controls/toggle/button/Button";
 import React, { useEffect } from "react";
 import styles from "./ViewedProfilePage.module.scss";
-import useProfileNavigation from "@/shared/hooks/navigation/nav-types/userProfileNavigation";
+import useProfileNavigation from "@/shared/hooks/navigation/nav-types/useProfileNavigation";
 import SessionLoader from "@/shared/components/feedback/loader/SessionLoader";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import useViewedProfileRouteParam from "./hooks/useViewedProfileRouteParam";

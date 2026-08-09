@@ -31,13 +31,6 @@ export const simpleSettingsSchema = z.object({
     })
     .optional(),
 
-  // chat interno do evento
-  chat: z
-    .object({
-      enabled: z.boolean().optional(),
-    })
-    .optional(),
-
   // notificações operacionais para a equipe organizadora
   notifications: z
     .object({

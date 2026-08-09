@@ -1,7 +1,7 @@
 .header {
 
   h2 {
-    font-size: 1.5rem;
+    font-size: $font-size-2xl;
     font-weight: 600;
     color: #1f2937;
     margin: 0;
@@ -9,7 +9,32 @@
 
   p {
     margin-top: 0.25rem;
-    font-size: 0.875rem;
+    font-size: $font-size-md;
     color: #6b7280;
+  }
+}
+
+@include is-tablet-down {
+  .header {
+    h2 {
+      font-size: 1.35rem;
+    }
+
+    p {
+      font-size: $font-size-sm;
+    }
+  }
+}
+
+@include is-mobile-large-down {
+  .header {
+    h2 {
+      font-size: 1.25rem;
+    }
+
+    p {
+      margin-top: 0.1875rem;
+      font-size: $font-size-xs;
+    }
   }
 }

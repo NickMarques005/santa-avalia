@@ -4,7 +4,7 @@ import styles from "./EventPermissionPresetSelect.module.scss";
 import { EventPermissionPresetSelectProps } from "./types";
 import { FaLockOpen, FaLock, FaSliders } from "react-icons/fa6";
 import { MdOutlineBalance } from "react-icons/md";
-import { EventPermissionPreset } from "@/shared/types/features/event/event.permissions.types";
+import { EventPermissionPreset } from "@/features/events/types/event.permissions.types";
 
 interface PresetDef {
   value: EventPermissionPreset;

@@ -1,4 +1,4 @@
-import { ClipboardItem } from "@/shared/types/features/builder/form-builder-clipboard.types";
+import { ClipboardItem } from "@/features/form-builder/types/form-builder-clipboard.types";
 
 export interface FormBuilderClipboardContextValue {
   // Estados

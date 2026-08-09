@@ -1,4 +1,4 @@
-import { AcademicEventStructure, EventStatus } from "@/shared/types/features/event/event.types";
+import { AcademicEventStructure, EventStatus } from "@/features/events/types/event.types";
 
 export interface EventsLayoutProps {
     pendingEvents: (AcademicEventStructure & { status: EventStatus })[];

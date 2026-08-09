@@ -9,7 +9,7 @@ import RubricLevelItem from "./components/RubricLevelItem";
 import RubricDndContextWrapper from "./components/RubricDndContextWrapper";
 import { useBuilderScoring } from "@/features/form-builder/contexts/BuilderScoringContext";
 import { useFormBuilderStore } from "@/app/stores/form-builder";
-import { isFormQuestion } from "@/shared/types/features/form/form-content.types";
+import { isFormQuestion } from "@/features/form/types/form-content.types";
 import clsx from "clsx";
 import styles from "./RubricEditorFloatingPanel.module.scss";
 import { RubricEditorFloatingPanelProps } from "./types";

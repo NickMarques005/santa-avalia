@@ -35,3 +35,25 @@
   width: 100%;
   flex: 1;
 }
+
+@include is-tablet-small-down {
+  .settingsWrapper {
+    flex-direction: column;
+    padding: $spacing-md;
+  }
+
+  .settingsContent {
+    padding: 1.5rem 1rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .settingsWrapper {
+    flex-direction: column;
+    padding: $spacing-sm;
+  }
+
+  .settingsContent {
+    padding: 1rem 0.5rem;
+  }
+}

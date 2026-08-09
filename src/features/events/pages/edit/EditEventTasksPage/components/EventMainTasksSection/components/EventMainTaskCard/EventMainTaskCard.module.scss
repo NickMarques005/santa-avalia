@@ -1,0 +1,313 @@
+$card-face-height: 230px;
+$card-face-height-mobile: 190px;
+
+.card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    color: #fff;
+    box-sizing: border-box;
+
+    background-color: #450a0a;
+    transition: box-shadow 0.3s ease;
+}
+
+.gradientTint {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg,
+            rgba(69, 10, 10, 0.95) 0%,
+            rgba(127, 29, 29, 0.85) 55%,
+            rgba(23, 1, 1, 0.65) 100%);
+    pointer-events: none;
+}
+
+.cardFace {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 0;
+    height: $card-face-height;
+    background-image: var(--card-bg-image, none);
+    background-size: cover;
+    background-position: center;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+    pointer-events: none;
+}
+
+.facets {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.22), transparent 38%),
+        conic-gradient(from 210deg at 75% 25%, rgba(255, 255, 255, 0.1), transparent 30%, rgba(255, 255, 255, 0.06) 55%, transparent 78%),
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 2px, transparent 2px, transparent 26px),
+        repeating-linear-gradient(35deg, rgba(0, 0, 0, 0.08) 0px, rgba(0, 0, 0, 0.08) 1px, transparent 1px, transparent 30px);
+    mix-blend-mode: overlay;
+}
+
+.cardFaceAccent {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg,
+            rgba(220, 38, 38, 0.45) 0%,
+            rgba(127, 29, 29, 0.25) 100%);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    transition: background 0.3s ease;
+}
+
+.contentPadding {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    min-height: $card-face-height;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+}
+
+.phaseNumber {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.5rem;
+    height: 26px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 0.825rem;
+    font-weight: 600;
+}
+
+.body {
+    margin-top: 0.75rem;
+}
+
+.phaseTitle {
+    margin: 0 0 0.375rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.blurb {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.footer {
+    margin-top: auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.progressBlock {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.progressText {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    white-space: nowrap;
+}
+
+.currentTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.currentDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 6px #fff;
+}
+
+.progressTrack {
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    border-radius: 999px;
+    background: #fff;
+    transition: width 0.4s ease;
+}
+
+.badgeCompleted {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    color: #dc2626;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.lockOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: rgba(69, 13, 13, 0.4);
+    pointer-events: none;
+}
+
+.lockContainer {
+    position: absolute;
+    z-index: 3;
+    right: 1rem;
+    bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.35), transparent 45%),
+        radial-gradient(circle at center, rgba(56, 28, 28, 0.9) 0%, rgba(135, 26, 26, 0.65) 50%, rgba(255, 27, 27, 0.8) 100%);
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(4px);
+}
+
+.taskPanel {
+    position: relative;
+    z-index: 1;
+    height: var(--panel-height, 0px);
+    overflow: hidden;
+    transition: height var(--panel-duration, 0.4s) var(--panel-ease, cubic-bezier(0.22, 1, 0.36, 1)) var(--reveal-delay, 0s);
+    mask-image: linear-gradient(to bottom, transparent 0, transparent 4px, #000 16px, #000 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 4px, #000 16px, #000 100%);
+}
+
+.taskList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px 1.25rem 12px;
+    opacity: var(--panel-opacity, 0);
+    transition: opacity var(--panel-duration, 0.4s) var(--panel-ease, cubic-bezier(0.22, 1, 0.36, 1)) var(--reveal-delay, 0s);
+}
+
+.taskRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.taskCheck {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    color: #dc2626;
+}
+
+.taskCheckDone {
+    background: #fff;
+    border-color: #fff;
+}
+
+.taskLabel {
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.92);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.status-completed {
+    box-shadow: 0 10px 30px rgba(220, 38, 38, 0.25);
+
+    .cardFaceAccent {
+        background: linear-gradient(145deg,
+                rgba(234, 88, 12, 0.35) 0%,
+                rgba(220, 38, 38, 0.2) 100%);
+    }
+}
+
+.status-current {
+    box-shadow:
+        0 0 0 2px #fff,
+        0 0 0 6px rgba(239, 68, 68, 0.5),
+        0 18px 46px rgba(239, 68, 68, 0.5),
+        0 0 70px rgba(248, 113, 113, 0.35);
+
+    .cardFaceAccent {
+        background: linear-gradient(145deg,
+                rgba(248, 113, 113, 0.55) 0%,
+                rgba(239, 68, 68, 0.3) 100%);
+        mix-blend-mode: screen;
+    }
+}
+
+.status-locked {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+
+    .cardFaceAccent {
+        background: rgba(25, 25, 25, 0.55);
+    }
+}
+
+@include is-mobile-large-down {
+    .cardFace {
+        height: $card-face-height-mobile;
+    }
+
+    .contentPadding {
+        min-height: $card-face-height-mobile;
+        padding: 1rem;
+    }
+
+    .lockContainer {
+        width: 44px;
+        height: 44px;
+        right: 0.75rem;
+        bottom: 0.75rem;
+    }
+}

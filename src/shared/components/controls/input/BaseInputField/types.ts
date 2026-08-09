@@ -1,6 +1,6 @@
+import { InputFontSize } from "@/shared/types/components/input.types";
 import React from "react";
 import { IconType } from "react-icons";
-export type InputFontSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 export interface BaseInputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
   id: string; // obrigatório para acessibilidade

@@ -1,4 +1,4 @@
-import { RequestSubmitStatus, RequestType } from "../../features/request/request.types";
+import { RequestSubmitStatus, RequestType } from "../../../../features/request/types/request.types";
 
 export interface PendingRequestMeta {
   type: RequestType;

@@ -2,7 +2,7 @@ import React from "react";
 import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
 import { GridMultipleBuilderFieldProps } from "./types";
 import BuilderEditableGrid from "../_editable-fields/BuilderEditableOptionGrid";
-import { QuestionGridConfig } from "@/shared/types/features/form/form-question-config.types";
+import { QuestionGridConfig } from "@/features/form/types/form-question-config.types";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 
 const GridMultipleBuilderField: React.FC<GridMultipleBuilderFieldProps> = ({

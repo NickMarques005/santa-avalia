@@ -1,4 +1,4 @@
-import { ImportableFormItem } from "../types/features/form/form.item.types";
+import { ImportableFormItem } from "../../features/form/types/form.item.types";
 
 
 export // Simulação de dados mockados do Google Forms

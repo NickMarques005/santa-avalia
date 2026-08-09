@@ -3,7 +3,7 @@ import styles from "./EventLocationSection.module.scss";
 import MidSection from "@/shared/components/composition/section/MidSection";
 import CustomMapPreview from "@/shared/components/media/map/CustomMapPreview";
 import sectionStyles from "../../../../styles/section-header.module.scss";
-import type { EventLocation } from "@/shared/types/features/event/event.structure.types";
+import type { EventLocation } from "@/features/events/types/event.structure.types";
 import { TRANSPORT_MODES } from "@/features/main/constants/event-location.constants";
 import { buildMapsUrl } from "@/features/main/helpers/map-url";
 import { LuBuilding2, LuMapPinOff, LuNavigation } from "react-icons/lu";

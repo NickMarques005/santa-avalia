@@ -1,2 +1,2 @@
-import { AppTask } from "@/shared/types/features/task/task.types";
+import { AppTask } from "@/features/tasks/types/task.types";
 export type PriorityBadgeProps = { priorityTask: AppTask["priority"] };

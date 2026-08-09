@@ -1,0 +1,88 @@
+.wrap {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.filled {
+  color: #ffffff;
+
+  .icon {
+    color: #ffffff;
+  }
+}
+
+.bgProject {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+
+.bgEvaluation {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.bgReport {
+  background: linear-gradient(135deg, #06b6d4, #0e7490);
+}
+
+.bgForm {
+  background: #3b82f6;
+}
+
+.bgFormBuilder {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.bgManageUser {
+  background: linear-gradient(135deg, #ec4899, #db2777);
+}
+
+.bgTask {
+  background: #22c55e;
+}
+
+.bgEventSettings {
+  background: #64748b;
+}
+
+.bgResource {
+  background: #0ea5e9;
+}
+
+.bgDefault {
+  background: #9ca3af;
+}
+
+.bgSystem {
+  background: linear-gradient(135deg, #475569, #1e293b);
+}
+
+.bgNotification {
+  background: #f43f5e;
+}
+
+.bgUser {
+  background: linear-gradient(135deg, #14b8a6, #0d9488);
+}
+
+.outline {
+  background: color-mix(in srgb, #ddd 12%, white);
+  border: 1.5px solid color-mix(in srgb, #666 35%, white);
+  color: #666;
+
+  .icon {
+    color: #666;
+  }
+}

@@ -1,4 +1,4 @@
-import { ActivityEntityType } from "@/shared/types/features/activity/activity.types";
+import { ActivityEntityType } from "@/features/activities/types/activity.types";
 import { useNavigate } from "react-router-dom";
 
 export const useActivityFeedRedirect = () => {

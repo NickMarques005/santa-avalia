@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { useSelection } from "@/shared/hooks/ui/selection/useSelection";
-import type { AppUser } from "@/shared/types/user/user.types";
+import type { AppUser } from "@/features/user/types/user.types";
 import type { SelectionState } from "@/shared/types/ui/selection.types";
 
 export interface UseAdminUserSelectionReturn {

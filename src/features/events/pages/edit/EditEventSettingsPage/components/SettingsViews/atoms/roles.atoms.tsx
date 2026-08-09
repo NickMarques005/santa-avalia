@@ -2,14 +2,14 @@ import React, { useCallback } from "react";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import RoleToggleGroup from "@/shared/components/controls/toggle/group/RoleToggleGroup";
 import Button from "@/shared/components/controls/toggle/button/Button";
-import { useEventRolePermissionDefs } from "@/shared/hooks/event/useEventRolePermissionsDefs";
-import { useSettingsEventRolesForm } from "@/shared/hooks/event/useEventRolesForm";
+import { useEventRolePermissionDefs } from "@/features/events/hooks/useEventRolePermissionsDefs";
+import { useSettingsEventRolesForm } from "@/features/events/hooks/useEventRolesForm";
 import {
   EVALUATOR_ALLOWED_PERMS,
   EVENT_ROLE_PERMISSION_DEFINITIONS,
   PermissionKey,
 } from "@/shared/constants/permissions/eventRolePermissions";
-import { EventRole } from "@/shared/types/features/event/event.structure.types";
+import { EventRole } from "@/features/events/types/event.structure.types";
 import { isEditableRole } from "@/shared/utils/permissions/eventOrganizerPermissions";
 import styles from "../SettingsAtoms.module.scss";
 

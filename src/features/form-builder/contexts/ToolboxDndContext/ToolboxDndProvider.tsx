@@ -13,7 +13,7 @@ import { ToolboxDndContext } from "./ToolboxDndContext";
 import { ToolboxDndProviderProps } from "./types";
 import { DragActiveToolboxItem } from "../../types/builder-drag.types";
 import ToolboxItemPreview from "../../pages/BuildFormMainPage/components/field-toolbox/ToolboxItemPreview/ToolboxItemPreview";
-import { FormQuestionType } from "@/shared/types/features/form/form-question-config.types";
+import { FormQuestionType } from "@/features/form/types/form-question-config.types";
 
 const ToolboxDndProvider: React.FC<ToolboxDndProviderProps> = ({
   children,

@@ -8,13 +8,11 @@ import {
   LuSettings,
 } from "react-icons/lu";
 import { FaRegUser } from "react-icons/fa6";
-import { BiMessageRounded } from "react-icons/bi";
 export type CurrentEventEditTabType =
   | "general"
   | "resources"
   | "info"
   | "members"
-  | "chat"
   | "tasks"
   | "activities"
   | "settings";
@@ -40,11 +38,6 @@ export const currentEventEditTabOptions: TabOption<CurrentEventEditTabType>[] =
       label: "Membros",
       value: "members",
       icon: FaRegUser,
-    },
-    {
-      label: "Chat",
-      value: "chat",
-      icon: BiMessageRounded,
     },
     {
       label: "Tarefas",

@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import type { EventPeriod } from "@/shared/types/features/period/period.types";
 import { formatEventPeriod, countOccurrencesForPeriod } from "@/shared/utils/period/formatPeriod";
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
+import { AcademicEvent } from "@/features/events/types/event.types";
 
 export function useCurrentEventHeaderData(currentEvent?: AcademicEvent | null) {
   return useMemo(() => {

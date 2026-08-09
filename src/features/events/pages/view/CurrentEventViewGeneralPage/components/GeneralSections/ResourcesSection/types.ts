@@ -1,5 +1,5 @@
-import { EventCompactResources } from "@/shared/types/features/event/event.compact.resources.types";
-import type { AcademicEvent } from "@/shared/types/features/event/event.types";
+import { EventCompactResources } from "@/features/events/types/event.compact.resources.types";
+import type { AcademicEvent } from "@/features/events/types/event.types";
 
 export type ResourcesSectionProps = {
   publicEvent: AcademicEvent;

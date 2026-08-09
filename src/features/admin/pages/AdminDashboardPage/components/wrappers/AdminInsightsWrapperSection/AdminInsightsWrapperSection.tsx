@@ -1,6 +1,6 @@
 import React from "react";
-import { SystemLog } from "@/shared/types/features/logs/log.types";
-import { ReportItem } from "@/shared/types/features/report/report.types";
+import { SystemLog } from "@/features/log/types/log.types";
+import { ReportItem } from "@/features/reports/types/report.types";
 import DashboardGrid from "@/shared/components/layout/dashboard/DashboardGrid";
 import DashboardGridItem from "@/shared/components/layout/dashboard/DashboardGridItem";
 import AdminReportsSection from "../../sections/AdminReportsSection";

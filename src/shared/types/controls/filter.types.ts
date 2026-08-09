@@ -1,8 +1,3 @@
-export type FilterOption<T extends string = string> = {
-  label: string;
-  value: T;
-};
-
 /**
  * Período relativo genérico — reutilizável em qualquer dropdown que filtre
  * por janela de tempo (eventos, projetos, relatórios, etc).

@@ -1,6 +1,6 @@
 import React from "react";
 import { LuClock, LuFileText } from "react-icons/lu";
-import { ActiveEvaluationItem } from "@/shared/types/features/evaluation/evaluation.item.types";
+import { ActiveEvaluationItem } from "@/features/evaluations/types/evaluation.item.types";
 import styles from "./ActiveEvaluationCard.module.scss";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 

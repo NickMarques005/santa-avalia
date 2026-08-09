@@ -11,7 +11,7 @@ import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import MidSection from "@/shared/components/composition/section/MidSection";
 import SnapCarousel from "@/shared/components/media/carousel/SnapCarousel/SnapCarousel";
-import BaseEventCard from "@/shared/components/display/card/event/BaseEventCard/BaseEventCard";
+import BaseEventCard from "@/features/events/components/_cards/BaseEventCard/BaseEventCard";
 import EventHeroSlider from "./components/EventHeroSlider/EventHeroSlider";
 import EventCarouselCard from "./components/EventCarouselCard/EventCarouselCard";
 import {

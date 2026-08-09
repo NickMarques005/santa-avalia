@@ -48,6 +48,7 @@
   flex-shrink: 0;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.05);
+  -webkit-tap-highlight-color: transparent;
 
   &:hover {
     background: rgba(0, 0, 0, 0.1);
@@ -141,6 +142,10 @@
   .actionsContainer {
     gap: 0.5rem;
     padding: 0.6rem 0.75rem;
+  }
+
+  .content {
+    padding-inline: 0rem;
   }
 }
 

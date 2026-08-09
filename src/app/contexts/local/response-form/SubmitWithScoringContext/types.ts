@@ -1,5 +1,5 @@
-import { FormScoreResult } from "@/shared/types/features/form/form-scoring-response.types";
-import { FormSection } from "@/shared/types/features/form/form.types";
+import { FormScoreResult } from "@/features/form/types/form-scoring-response.types";
+import { FormSection } from "@/features/form/types/form.types";
 
 export interface SubmitWithScoringProviderProps {
   formId: string | null;

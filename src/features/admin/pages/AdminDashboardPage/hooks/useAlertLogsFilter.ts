@@ -3,7 +3,7 @@ import {
   SystemLog,
   LogLevel,
   LogContext,
-} from "@/shared/types/features/logs/log.types";
+} from "@/features/log/types/log.types";
 
 export type AlertLevelFilter = "all" | LogLevel;
 export type AlertContextFilter = "all" | LogContext;

@@ -1,10 +1,10 @@
 import { useCallback } from "react";
 import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelToggle";
-import type { AppUser } from "@/shared/types/user/user.types";
+import type { AppUser } from "@/features/user/types/user.types";
 import type {
   AdminUser,
   UpdateAdminUserPayload,
-} from "@/shared/types/features/admin/adminUser.types";
+} from "@/features/admin/types/adminUser.types";
 import type { Response } from "@/shared/types/api/response.types";
 import type { EditUserFormValues } from "@/features/admin/components/EditUserFloatingPanel/types";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";

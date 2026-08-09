@@ -1,49 +1,41 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
+import { GridPaginationModel } from "@mui/x-data-grid";
 import styles from "./DisciplineTemplatesPage.module.scss";
-import { TemplateSortType } from "@/shared/constants/options/dropdown/templates/templateSortDropdown.options";
-import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { mockTemplateDisciplines } from "@/shared/mocks/templateDisciplinesMockData";
 import DisciplineTemplatesToolbar from "./components/DisciplineTemplatesToolbar";
-import MobileDisciplineTemplatesList from "./components/MobileDisciplineTemplatesList";
-import DisciplineTemplatePillsList from "./components/DisciplineTemplatePillsList";
+import DisciplineTemplateTable from "./components/DisciplineTemplateTable/DisciplineTemplateTable";
+import { getDisciplineTemplateColumns } from "./components/DisciplineTemplateTableColumns/DisciplineTemplateTableColumns";
+import { useDisciplineTemplateControls } from "./hooks/useDisciplineTemplateControls";
+import { useDisciplineTemplateActions } from "./hooks/useDisciplineTemplateActions";
+import { useUser } from "@/app/contexts/global/user/UserContext";
 
 const DisciplineTemplatesPage = () => {
-  const { isTabletSmallDown } = useResponsive();
-  const [selectedSort, setSelectedSort] =
-    useState<TemplateSortType>("createdAt");
-  const disciplineTemplates = mockTemplateDisciplines;
+  const { user } = useUser();
+  const { items, sort, ownership } = useDisciplineTemplateControls({
+    items: mockTemplateDisciplines,
+    userId: user?.id,
+  });
+  const { handleMenuAction } = useDisciplineTemplateActions();
 
-  const onCreateTemplate = useCallback(() => {
-    console.log("Criar template de disciplina");
-  }, []);
+  const [paginationModel, setPaginationModel] = useState<GridPaginationModel>({
+    page: 0,
+    pageSize: 10,
+  });
 
-  const onManageAction = useCallback((value: string) => {
-    console.log("Gerenciar templates de disciplina:", value);
-  }, []);
+  const columns = getDisciplineTemplateColumns({
+    onMenuAction: handleMenuAction,
+  });
 
   return (
     <div className={styles.pageContainer}>
-      <DisciplineTemplatesToolbar
-        sort={{
-          selected: selectedSort,
-          onChange: setSelectedSort,
-        }}
-        actions={{
-          onCreateTemplate,
-          onManageAction,
-        }}
+      <DisciplineTemplatesToolbar sort={sort} ownership={ownership} />
+
+      <DisciplineTemplateTable
+        columns={columns}
+        items={items}
+        paginationModel={paginationModel}
+        onPaginationModelChange={setPaginationModel}
       />
-      <>
-        {isTabletSmallDown ? (
-          <MobileDisciplineTemplatesList
-            disciplineTemplates={disciplineTemplates}
-          />
-        ) : (
-          <DisciplineTemplatePillsList
-            disciplineTemplates={disciplineTemplates}
-          />
-        )}
-      </>
     </div>
   );
 };

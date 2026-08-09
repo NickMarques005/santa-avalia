@@ -1,8 +1,8 @@
 import { DragEndEvent, DragStartEvent } from "@dnd-kit/core";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
-import { FormSection } from "@/shared/types/features/form/form.types";
-import { FormQuestionType } from "@/shared/types/features/form/form-question-config.types";
-import { FormContent } from "@/shared/types/features/form/form-content.types";
+import { FormSection } from "@/features/form/types/form.types";
+import { FormQuestionType } from "@/features/form/types/form-question-config.types";
+import { FormContent } from "@/features/form/types/form-content.types";
 
 interface DragData {
   type?: FormQuestionType;

@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import type { FetchMuiTableParams, FetchMuiTableResult } from "@/shared/mui/components/table/MuiBaseTable/types";
 import { mockActivityFeed } from "@/shared/mocks/activityFeedMockData";
-import { FeedActivity } from "@/shared/types/features/activity/activity.types";
+import { FeedActivity } from "@/features/activities/types/activity.types";
 
 export const useMyActivityFeed = () => {
   const fetchActivityFeed = useCallback(

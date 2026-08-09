@@ -1,4 +1,4 @@
-import { FeaturedEventItem } from "@/shared/types/features/event/event.item.types";
+import { FeaturedEventItem } from "@/features/events/types/event.item.types";
 import {
   AvailableEventsStats,
   SidebarPendingItem,

@@ -2,7 +2,7 @@ import type { FormBuilderStore } from "../types";
 import type {
   Form,
   FormSection,
-} from "@/shared/types/features/form/form.types";
+} from "@/features/form/types/form.types";
 
 /**
  * HELPER CENTRALIZADO: Sincroniza sections com formData

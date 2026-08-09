@@ -1,5 +1,5 @@
 import { assignedProjectsMock } from "@/shared/mocks/formProjectMockData";
-import { AssignedProjectItemData } from "@/shared/types/features/project/project.item.types";
+import { AssignedProjectItemData } from "@/features/projects/types/project.item.types";
 import { useState, useEffect } from "react";
 
 interface UseAssignedProjectsReturn {

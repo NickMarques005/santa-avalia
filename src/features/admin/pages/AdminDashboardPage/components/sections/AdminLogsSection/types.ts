@@ -1,4 +1,4 @@
-import { SystemLog } from "@/shared/types/features/logs/log.types";
+import { SystemLog } from "@/features/log/types/log.types";
 
 export interface AdminLogsSectionProps {
     logs: SystemLog[];

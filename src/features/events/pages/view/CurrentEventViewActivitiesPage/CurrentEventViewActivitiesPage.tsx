@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
 import ContentGroup from "@/shared/components/composition/group/ContentGroup";
 import styles from "./CurrentEventViewActivitiesPage.module.scss";
-import { ActivityBase } from "@/shared/types/features/activity/activity.types";
+import { ActivityBase } from "@/features/activities/types/activity.types";
 import EventActivitiesList from "./components/EventActivitiyList";
 import { useCurrentEventView } from "@/features/events/contexts/CurrentEventViewContext/useCurrentEventView";
 import { FaBell } from "react-icons/fa6";

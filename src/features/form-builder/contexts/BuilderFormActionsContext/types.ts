@@ -1,10 +1,10 @@
 import { ReactNode } from "react";
-import { FormQuestionType } from "@/shared/types/features/form/form-question-config.types";
+import { FormQuestionType } from "@/features/form/types/form-question-config.types";
 import type { InlineImageData } from "@/shared/types/image/inline-image.types";
-import type { FormQuestion } from "@/shared/types/features/form/form-content.types";
-import type { QuestionValidationConfig } from "@/shared/types/features/form/form-question-config.types";
-import { BuilderItemType } from "@/shared/types/features/builder/form-builder-selection.types";
-import { FormSection, SectionEndAction } from "@/shared/types/features/form/form.types";
+import type { FormQuestion } from "@/features/form/types/form-content.types";
+import type { QuestionValidationConfig } from "@/features/form/types/form-question-config.types";
+import { BuilderItemType } from "@/features/form-builder/types/form-builder-selection.types";
+import { FormSection, SectionEndAction } from "@/features/form/types/form.types";
 
 export interface BuilderFormActionContextValue {
   // Ações de questão

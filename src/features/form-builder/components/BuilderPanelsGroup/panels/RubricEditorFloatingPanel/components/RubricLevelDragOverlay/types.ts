@@ -1,5 +1,5 @@
-import { RubricLevel } from "@/shared/types/features/form/form-scoring.types";
-import { FormThemeColor } from "@/shared/types/features/form/form-theme.types";
+import { RubricLevel } from "@/features/form/types/form-scoring.types";
+import { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 export interface RubricLevelDragOverlayProps {
   level: RubricLevel;

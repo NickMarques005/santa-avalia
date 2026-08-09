@@ -40,6 +40,7 @@ const DeleteAccountSection: FC = () => {
         loading={deletingAccount}
         loadingText="Deletando..."
         width="200px"
+        className={"mobile-full-width-control"}
         scheme={"danger"}
         variant={"outline"}
       >

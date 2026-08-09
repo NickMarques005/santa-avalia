@@ -1,0 +1,31 @@
+.section {
+  margin-top: 2rem;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: 500;
+  color: #0f172a;
+  margin: 0;
+}
+
+.draftsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+
+  @include is-tablet-down {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include is-mobile-large-down {
+    grid-template-columns: 1fr;
+  }
+}

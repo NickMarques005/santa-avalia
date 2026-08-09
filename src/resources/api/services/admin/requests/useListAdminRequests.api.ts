@@ -9,7 +9,7 @@ import type { PaginatedResult } from "@/shared/types/api/pagination.types";
 import type {
   AdminRequest,
   UseListAdminRequestsParams,
-} from "@/shared/types/features/admin/adminRequest.types";
+} from "@/features/admin/types/adminRequest.types";
 
 export function useListAdminRequests({
   type,

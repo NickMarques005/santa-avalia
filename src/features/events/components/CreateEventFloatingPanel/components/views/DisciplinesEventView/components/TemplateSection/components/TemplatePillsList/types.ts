@@ -1,4 +1,4 @@
-import { TemplateDiscipline } from "@/shared/types/features/template/template-discipline.types";
+import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
 
 export interface TemplatePillsListProps {
   templates: TemplateDiscipline[];

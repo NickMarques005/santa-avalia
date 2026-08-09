@@ -1,0 +1,72 @@
+.item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+}
+
+.iconWrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    object-fit: cover;
+    display: block;
+}
+
+.iconOnly {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.actionBadge {
+    position: absolute;
+    bottom: -3px;
+    right: -3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+}
+
+.info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.message {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: #52525b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    strong {
+        font-weight: 600;
+        color: #18181b;
+    }
+}
+
+.time {
+    font-size: 0.6875rem;
+    color: #a1a1aa;
+    white-space: nowrap;
+}

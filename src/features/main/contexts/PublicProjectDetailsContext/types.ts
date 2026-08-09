@@ -1,4 +1,4 @@
-import { PublicProjectDetails } from "@/shared/types/features/project/public-project.types";
+import { PublicProjectDetails } from "@/features/projects/types/public-project.types";
 
 export interface PublicProjectDetailsContextValue {
   /** Id do projeto lido da URL */

@@ -1,4 +1,4 @@
-import { FormTemplate } from "@/shared/types/features/form/form.types";
+import { FormTemplate } from "@/features/form/types/form.types";
 
 export interface BuilderFormTemplateGridProps {
   formTemplates: FormTemplate[];

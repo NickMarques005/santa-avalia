@@ -1,4 +1,4 @@
-import { SubmissionTimelineResponse } from "@/shared/types/features/evaluation/evaluation-submission.types";
+import { SubmissionTimelineResponse } from "@/features/evaluations/types/evaluation-submission.types";
 import { TimelinePeriodKey } from "@/shared/types/features/period/period.types";
 
 export const ADMIN_NOW_MOCK = new Date("2026-05-02T18:00:00.000Z");

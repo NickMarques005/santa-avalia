@@ -15,8 +15,6 @@ const MainMobileOverlaysContainer: React.FC<MainMobileOverlaysContainerProps> = 
   username,
   accountImageUri,
   userRole,
-  onChatToggle,
-  isChatOpen,
   onNotificationsToggle,
   isNotificationsOpen,
   isAwaitingApproval,
@@ -53,8 +51,6 @@ const MainMobileOverlaysContainer: React.FC<MainMobileOverlaysContainerProps> = 
           username={username || ""}
           accountImageUri={accountImageUri}
           variant="dark"
-          onChatToggle={onChatToggle}
-          isChatOpen={isChatOpen}
           onNotificationsToggle={onNotificationsToggle}
           isNotificationsOpen={isNotificationsOpen}
           userRole={userRole}

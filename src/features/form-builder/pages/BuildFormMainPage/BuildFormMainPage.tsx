@@ -12,7 +12,7 @@ import { useFormDropFieldBehavior } from "./hooks/useFormDropFieldBehavior";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useQuestionToolboxSidebarBehavior } from "./hooks/useQuestionToolboxSidebar";
 import { useToolboxAdaptiveBehavior } from "./hooks/useToolboxAdaptiveBehavior";
-import { FormQuestionType } from "@/shared/types/features/form/form-question-config.types";
+import { FormQuestionType } from "@/features/form/types/form-question-config.types";
 import BuilderClipboardMenu from "../../components/BuilderClipboardMenu";
 import clsx from "clsx";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";

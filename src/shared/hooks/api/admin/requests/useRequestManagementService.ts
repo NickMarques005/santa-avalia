@@ -6,7 +6,7 @@ import { useRejectRequest } from "@/resources/api/services/admin/requests/useRej
 import { useDeleteAdminRequest } from "@/resources/api/services/admin/requests/useDeleteAdminRequest.api";
 import { useApproveManyRequests } from "@/resources/api/services/admin/requests/useApproveManyRequests.api";
 import { useDeleteManyRequests } from "@/resources/api/services/admin/requests/useDeleteManyRequests.api";
-import type { UseListAdminRequestsParams } from "@/shared/types/features/admin/adminRequest.types";
+import type { UseListAdminRequestsParams } from "@/features/admin/types/adminRequest.types";
 import { extractPaginationMeta } from "@/shared/utils/pagination/extractPaginationMeta";
 
 export function useRequestManagementService({

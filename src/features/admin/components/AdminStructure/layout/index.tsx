@@ -7,7 +7,6 @@ import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import AccountMenuPopover from "@/shared/components/overlay/popover/AccountMenuPopover";
 import AppMenuPopover from "@/shared/components/overlay/popover/AppMenuPopover";
-import ChatPanel from "@/features/chat/components/ChatPanel";
 import useScrollbarWidth from "@/shared/hooks/ui/scroll/useScrollbarWidth";
 import {
   adminSidebarOptions,
@@ -33,7 +32,7 @@ import { useNotifications } from "@/app/contexts/global/app/notifications/Notifi
 const AdminLayout: React.FC = () => {
   const { user } = useUser();
   const { unreadCount } = useNotifications();
-  const { isTabletDown, isLaptopDown } = useResponsive();
+  const { isTabletDown } = useResponsive();
   const { adminLocation } = useAdminSidebar();
   const layoutRef = useRef<HTMLDivElement | null>(null);
   const [layoutConfig, setLayoutConfig] = useState(DEFAULT_ADMIN_LAYOUT_CONFIG);
@@ -53,19 +52,16 @@ const AdminLayout: React.FC = () => {
 
   const { toggles, handleToggleOption } = useAdminToggleBehavior();
 
-  const isChatOpen = toggles.chat?.isOpen ?? false;
   const menuToggle = toggles.menu;
   const accountToggle = toggles.account;
   const notificationsToggle = toggles.notifications;
   const appToggle = toggles.app;
 
   const notificationsCount = unreadCount;
-  const unreadChatCount = 2;
 
   const togglesState = useMemo(
     () => ({
       menu: toggles.menu,
-      chat: toggles.chat,
       notifications: toggles.notifications,
       account: toggles.account,
       app: toggles.app,
@@ -74,7 +70,6 @@ const AdminLayout: React.FC = () => {
   );
 
   const { handleOptionClick } = useAdminSidebarOptionHandler({
-    handleChat: () => handleToggleOption("chat"),
     handleNotifications: () => handleToggleOption("notifications"),
     handleAccount: () => handleToggleOption("account"),
     handleAppMenu: () => handleToggleOption("app"),
@@ -91,9 +86,8 @@ const AdminLayout: React.FC = () => {
   const headerBadges = useMemo<HeaderBadgesMeta>(
     () => ({
       notifications: notificationsCount,
-      chat: unreadChatCount,
     }),
-    [notificationsCount, unreadChatCount],
+    [notificationsCount],
   );
 
   const layoutContext = useMemo<AdminLayoutContext>(
@@ -105,7 +99,6 @@ const AdminLayout: React.FC = () => {
   const showMobileSidebar =
     !layoutConfig.hideMobileSidebar && isTabletDown && menuToggle;
   const showMobileHeader = !layoutConfig.hideMobileHeader && isTabletDown;
-  const showChatPanel = !layoutConfig.hideChatPanel && !isLaptopDown;
 
   return (
     <div className={styles.layoutContainer}>
@@ -156,10 +149,6 @@ const AdminLayout: React.FC = () => {
           <Outlet context={layoutContext} />
         </Suspense>
       </main>
-
-      {showChatPanel && (
-        <ChatPanel isOpen={isChatOpen} onClose={toggles.chat?.close} />
-      )}
 
       {appToggle && (
         <AppMenuPopover

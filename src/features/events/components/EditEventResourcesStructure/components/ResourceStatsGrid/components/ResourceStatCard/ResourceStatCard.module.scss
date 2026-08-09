@@ -1,0 +1,156 @@
+.card {
+  container-type: inline-size;
+  container-name: stat-card;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #f0f0f0;
+  border-radius: 20px;
+  padding: 1.125rem;
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.03);
+  transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+
+  &:hover {
+    border-color: #fca5a5;
+    box-shadow: 0 14px 28px -8px rgba(185, 28, 28, 0.22);
+  }
+}
+
+.iconTile {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #423636;
+  background: #fffcfc;
+  box-shadow:
+    0 4px 10px -2px rgba(147, 144, 144, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  transition: color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 28% 22%,
+      rgba(255, 255, 255, 0.35),
+      transparent 55%
+    );
+  }
+
+  svg {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card:hover & {
+    color: #d02323;
+    background: rgb(253, 229, 229);
+    box-shadow:
+      0 6px 14px -3px rgba(185, 28, 28, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  min-width: 0;
+}
+
+.value {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #18181b;
+  line-height: 1.2;
+}
+
+.label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #8a8a8a;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.description {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: #b0b0b0;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+@include is-tablet-down {
+  .card {
+    padding: 1rem;
+    gap: 0.625rem;
+  }
+
+  .iconTile {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .value {
+    font-size: 1.25rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .card {
+    padding: 0.875rem;
+    border-radius: 16px;
+  }
+
+  .iconTile {
+    width: 36px;
+    height: 36px;
+  }
+
+  .value {
+    font-size: 1.125rem;
+  }
+
+  .label {
+    font-size: 0.6875rem;
+  }
+
+  .description {
+    display: none;
+  }
+}
+
+@container stat-card (max-width: 150px) {
+  .card {
+    padding: 0.875rem;
+    gap: 0.5rem;
+  }
+
+  .iconTile {
+    width: 34px;
+    height: 34px;
+  }
+
+  .value {
+    font-size: 1.125rem;
+  }
+
+  .description {
+    display: none;
+  }
+}

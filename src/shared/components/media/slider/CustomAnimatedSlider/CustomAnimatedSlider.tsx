@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import clsx from "clsx";
 import styles from "./CustomAnimatedSlider.module.scss";
@@ -20,7 +20,29 @@ export default function CustomAnimatedSlider<T>({
   autoPlay = false,
   autoPlayInterval = 5000,
   className,
+  theme = "dark",
 }: CustomAnimatedSliderProps<T>) {
+  const wrapperRef = React.useRef<HTMLDivElement | null>(null);
+  const [trackWidth, setTrackWidth] = useState<number | null>(null);
+
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+
+    const ro = new ResizeObserver((entries) => {
+      const width = entries[0]?.contentRect.width;
+      if (width) setTrackWidth(width);
+    });
+    ro.observe(wrapper);
+    setTrackWidth(wrapper.clientWidth);
+
+    return () => ro.disconnect();
+  }, []);
+
+  const effectiveItemWidth = trackWidth
+    ? Math.min(itemWidth, trackWidth)
+    : itemWidth;
+
   const {
     sliderRef,
     canScrollLeft,
@@ -34,7 +56,7 @@ export default function CustomAnimatedSlider<T>({
     handlePointerMove,
     handlePointerUp,
   } = useSliderAnimation({
-    itemWidth,
+    itemWidth: effectiveItemWidth,
     gap,
     autoPlay,
     autoPlayInterval,
@@ -42,9 +64,15 @@ export default function CustomAnimatedSlider<T>({
     itemsLength: items.length,
     loadThrottleMs,
   });
+
+  const themeClass = styles[`theme-${theme}`];
+
   if (loading) {
     return (
-      <div className={clsx(styles.sliderWrapper, className)}>
+      <div
+        ref={wrapperRef}
+        className={clsx(styles.sliderWrapper, themeClass, className)}
+      >
         <motion.div
           initial={{
             opacity: 0,
@@ -65,7 +93,10 @@ export default function CustomAnimatedSlider<T>({
   }
   if (items.length === 0) {
     return (
-      <div className={clsx(styles.sliderWrapper, className)}>
+      <div
+        ref={wrapperRef}
+        className={clsx(styles.sliderWrapper, themeClass, className)}
+      >
         <motion.div
           initial={{
             opacity: 0,
@@ -98,7 +129,10 @@ export default function CustomAnimatedSlider<T>({
           ? styles.maskedRight
           : "";
   return (
-    <div className={clsx(styles.sliderWrapper, className)}>
+    <div
+      ref={wrapperRef}
+      className={clsx(styles.sliderWrapper, themeClass, className)}
+    >
       <AnimatePresence>
         {showArrows && canScrollLeft && (
           <motion.button
@@ -163,8 +197,8 @@ export default function CustomAnimatedSlider<T>({
                 ref={registerElement}
                 className={styles.sliderItem}
                 style={{
-                  width: `${itemWidth}px`,
-                  minWidth: `${itemWidth}px`,
+                  width: `${effectiveItemWidth}px`,
+                  minWidth: `${effectiveItemWidth}px`,
                 }}
                 initial={{
                   scale: 0.85,

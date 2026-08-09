@@ -1,5 +1,5 @@
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
-import { EvaluationStatus } from "@/shared/types/features/evaluation/evaluation.types";
+import { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
 
 export type EvaluationStatusDropdownOption = EvaluationStatus | "all";
 

@@ -1,4 +1,4 @@
-import type { EventViewData } from "@/shared/types/features/event/event.view.types";
+import type { EventViewData } from "@/features/events/types/event.view.types";
 
 export type CurrentEventInfoSectionProps = {
   eventView: EventViewData | null;

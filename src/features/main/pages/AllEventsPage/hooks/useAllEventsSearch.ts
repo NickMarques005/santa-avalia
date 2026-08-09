@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { PublicEventItem } from "@/shared/types/features/event/event.item.types";
+import { PublicEventItem } from "@/features/events/types/event.item.types";
 import { useSetSearchParams } from "@/shared/hooks/params/useSearchParam";
 import { stringParam } from "@/shared/lib/params/search-params.serializers";
 import { useSearchParams } from "react-router-dom";

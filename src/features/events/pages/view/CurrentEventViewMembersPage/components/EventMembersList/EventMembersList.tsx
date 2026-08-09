@@ -1,9 +1,9 @@
 import React from "react";
-import UserProfileCard from "@/shared/components/display/card/user/UserProfileCard";
+import UserProfileCard from "@/features/user/components/_cards/UserProfileCard";
 import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
 import VirtualizedList from "@/shared/components/display/list/VirtualizedList";
 import SkeletonProfileCard from "@/shared/components/feedback/skeleton/card/SkeletonProfileCard";
-import type { EventMember } from "@/shared/types/features/event/event.types";
+import type { EventMember } from "@/features/events/types/event.types";
 import EventMembersFallback from "../EventMembersFallback";
 import { EventMembersListProps } from "./types";
 import { isIdentifierInOrganizerIds } from "@/shared/utils/permissions/eventOrganizerPermissions";

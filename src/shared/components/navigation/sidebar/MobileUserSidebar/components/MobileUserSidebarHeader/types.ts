@@ -6,8 +6,6 @@ export interface MobileUserSidebarHeaderProps {
   username: string;
   accountImageUri?: string | null;
   variant?: MobileUserSidebarVariant;
-  onChatToggle?: () => void;
-  isChatOpen?: boolean;
   onNotificationsToggle?: () => void;
   isNotificationsOpen?: boolean;
 }

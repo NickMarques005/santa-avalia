@@ -1,4 +1,4 @@
-import { DocItem } from "@/shared/types/features/doc/documentation.types";
+import { DocItem } from "@/features/documentation/types/documentation.types";
 
 export interface DocSidebarItemProps {
   item: DocItem;

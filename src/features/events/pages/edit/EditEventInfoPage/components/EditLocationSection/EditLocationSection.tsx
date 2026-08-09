@@ -4,7 +4,7 @@ import ContentSection from "@/shared/components/composition/section/ContentSecti
 import CustomMapPreview from "@/shared/components/media/map/CustomMapPreview";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import Button from "@/shared/components/controls/toggle/button/Button/Button";
-import { EventLocation } from "@/shared/types/features/event/event.structure.types";
+import { EventLocation } from "@/features/events/types/event.structure.types";
 import { FaMapLocationDot } from "react-icons/fa6";
 import {
   MdOutlineLocationOn,

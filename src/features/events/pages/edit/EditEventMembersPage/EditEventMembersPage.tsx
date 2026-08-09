@@ -3,7 +3,7 @@ import styles from "./EditEventMembersPage.module.scss";
 import pageStyles from "../EditEventPages.module.scss";
 import { useCurrentEvent } from "@/features/events/contexts/CurrentEventContext";
 import { mockEventMembers } from "@/shared/mocks/eventMembersMockData";
-import useProfileNavigation from "@/shared/hooks/navigation/nav-types/userProfileNavigation";
+import useProfileNavigation from "@/shared/hooks/navigation/nav-types/useProfileNavigation";
 import { useEventMemberActions } from "./hooks/useEventMemberActions";
 import CollaboratorsSection from "./components/CollaboratorsSection";
 import MembersTableSection from "./components/MembersTableSection";

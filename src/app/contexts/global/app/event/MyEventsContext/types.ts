@@ -1,4 +1,4 @@
-import { AcademicEventStructure } from "@/shared/types/features/event/event.types";
+import { AcademicEventStructure } from "@/features/events/types/event.types";
 
 export interface MyEventsState {
   events: AcademicEventStructure[];

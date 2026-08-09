@@ -1,5 +1,5 @@
-import { ClipboardMenuActionType, ClipboardMenuPosition, ClipboardMenuState, ClipboardMenuTarget } from "@/shared/types/features/builder/form-builder-clipboard.types";
-import { FormContentType } from "@/shared/types/features/form/form-content.types";
+import { ClipboardMenuActionType, ClipboardMenuPosition, ClipboardMenuState, ClipboardMenuTarget } from "@/features/form-builder/types/form-builder-clipboard.types";
+import { FormContentType } from "@/features/form/types/form-content.types";
 import { MoveToSectionHookReturn } from "../../hooks/builder-item/useMoveToSection";
 
 export interface BuilderClipboardMenuContextValue {

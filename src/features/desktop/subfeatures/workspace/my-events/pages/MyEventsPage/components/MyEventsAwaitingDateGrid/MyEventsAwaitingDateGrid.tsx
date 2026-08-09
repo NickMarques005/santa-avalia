@@ -1,11 +1,11 @@
 import React from "react";
 import { LuCalendarClock } from "react-icons/lu";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import MyEventGridCard from "@/shared/components/display/card/event/MyEventGridCard";
+import MyEventGridCard from "@/features/events/components/_cards/MyEventGridCard";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import SkeletonMyEventGridCard from "@/shared/components/feedback/skeleton/card/event/SkeletonMyEventGridCard";
 import { useUser } from "@/app/contexts/global/user/UserContext";
-import type { MyEventItem } from "@/shared/types/features/event/event.item.types";
+import type { MyEventItem } from "@/features/events/types/event.item.types";
 import { MyEventsAwaitingDateGridProps } from "./types";
 import styles from "./MyEventsAwaitingDateGrid.module.scss";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";

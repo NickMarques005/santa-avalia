@@ -5,7 +5,7 @@ import {
   BuilderImportQuestionsState,
 } from "./types";
 import { BuilderImportQuestionsContext } from "./BuilderImportQuestionsContext";
-import { Form } from "@/shared/types/features/form/form.types";
+import { Form } from "@/features/form/types/form.types";
 import { useImportQuestionsSidebarBehavior } from "../../hooks/import-questions/useImportQuestionsSidebarBehavior";
 import { useFormFlatMapping } from "../../hooks/import-questions/useFormFlatMapping";
 import { useFormItemsSelection } from "../../hooks/import-questions/useFormItemsSelection";

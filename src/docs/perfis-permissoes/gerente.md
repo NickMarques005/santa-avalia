@@ -26,7 +26,6 @@ O Gerente é o responsável pela criação, configuração e execução de event
 
 ### Comunicação
 - Criar tarefas e atribuí-las à equipe
-- Usar o bate-papo interno do evento
 
 ## O que o Gerente não pode fazer
 

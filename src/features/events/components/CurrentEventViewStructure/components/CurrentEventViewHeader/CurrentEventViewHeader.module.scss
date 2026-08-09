@@ -51,7 +51,7 @@
   background-position: center;
   background-repeat: no-repeat;
   transform: scale(1.06);
-  filter: blur(3px) brightness(0.58) saturate(1.12) contrast(1.04);
+  filter: blur(4px) brightness(0.58) saturate(1.12) contrast(1.04);
   will-change: transform;
 }
 
@@ -73,11 +73,11 @@
       rgba(122, 20, 38, 0.18) 44%,
       transparent 72%),
     linear-gradient(135deg,
-      #f36a72 0%,
-      #eb4d5a 24%,
-      #e22b40 55%,
-      #b91f36 78%,
-      #681225 100%);
+      #d65a62 0%,
+      #d64450 24%,
+      #e22b5c 55%,
+      #b91f52 78%,
+      #681232 100%);
 }
 
 .headerColorOverlay {
@@ -187,6 +187,7 @@
 .infoWrapper {
   flex: 1;
   min-width: 0;
+  width: 100%;
 }
 
 .actionsWrapper {

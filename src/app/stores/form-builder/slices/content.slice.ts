@@ -1,20 +1,20 @@
 import { nanoid } from "nanoid";
 import type { StateCreator } from "zustand";
 import type { FormBuilderStore, ContentActions } from "../types";
-import type { FormSection } from "@/shared/types/features/form/form.types";
+import type { FormSection } from "@/features/form/types/form.types";
 import type {
   FormContent,
   FormQuestion,
   FormTitleDescription,
   FormImage,
-} from "@/shared/types/features/form/form-content.types";
+} from "@/features/form/types/form-content.types";
 import {
   LinearScaleConfig,
   RatingScaleConfig,
   QuestionFileConfig,
   ChoiceOptionItem,
   FormQuestionType,
-} from "@/shared/types/features/form/form-question-config.types";
+} from "@/features/form/types/form-question-config.types";
 import { recordHistory } from "../middlewares/history.middleware";
 import { syncFormDataWithSections, updateStateWithSections } from "../helpers/form-sync.helpers";
 import { insertAfterItem, insertAtOrder, reorderContent } from "../helpers/form-content-order.helpers";

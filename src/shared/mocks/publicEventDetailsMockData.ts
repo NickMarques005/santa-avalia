@@ -1,4 +1,4 @@
-import { PublicEventDetails } from "@/shared/types/features/event/public-event.types";
+import { PublicEventDetails } from "@/features/events/types/public-event.types";
 
 // IDs devem bater exatamente com os do publicEventsMockData.ts
 // Lookup: slug.split("-").at(-1) === event.id

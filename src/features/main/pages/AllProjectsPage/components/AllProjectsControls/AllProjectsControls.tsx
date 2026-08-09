@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./AllProjectsControls.module.scss";
 import { AllProjectsControlsProps } from "./types";
-import { ProjectSortType } from "@/shared/types/features/project/project-controls.types";
+import { ProjectSortType } from "@/features/projects/types/project-controls.types";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField/SearchDynamicInputField";
 import ComboBox from "@/shared/components/overlay/dropdown/ComboBox/ComboBox";

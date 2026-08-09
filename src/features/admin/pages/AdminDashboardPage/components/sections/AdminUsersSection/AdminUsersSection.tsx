@@ -8,8 +8,8 @@ import styles from "./AdminUsersSection.module.scss";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { CompleteAdminManageUserPaths } from "@/shared/constants/paths/app/admin/adminPaths";
-import { AppUser } from "@/shared/types/user/user.types";
-import AdminUserTableCard from "@/shared/components/display/card/admin/AdminUserInlineCard";
+import { AppUser } from "@/features/user/types/user.types";
+import AdminUserTableCard from "@/features/admin/components/_cards/AdminUserInlineCard";
 
 const PREVIEW_COUNT = 20;
 

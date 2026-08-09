@@ -1,3 +1,5 @@
+import { IconType } from "react-icons";
+
 /** Estilo visual dos itens de navegação ativos */
 export type BaseNavSidebarVariant = "subtle" | "filled";
 
@@ -12,7 +14,7 @@ export interface BaseNavSidebarChildItem {
 export interface BaseNavSidebarItem {
   label?: string;
   path: string;
-  icon?: ReactNode;
+  icon?: IconType;
   children?: BaseNavSidebarChildItem[];
 }
 export interface BaseNavSidebarSection {

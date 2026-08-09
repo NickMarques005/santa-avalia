@@ -1,4 +1,4 @@
-import type { AcademicEvent } from "@/shared/types/features/event/event.types";
+import type { AcademicEvent } from "@/features/events/types/event.types";
 
 export const mockCompletedEvents: AcademicEvent[] = [
   {
@@ -30,7 +30,6 @@ export const mockCompletedEvents: AcademicEvent[] = [
     image: null,
     organizerIds: [],
     memberIds: ["u1", "u2"],
-    conversationIds: [],
     disciplineIds: ["d1"],
     projectIds: ["p1", "p2"],
     settings: undefined,
@@ -87,7 +86,6 @@ export const mockCompletedEvents: AcademicEvent[] = [
     image: null,
     organizerIds: [],
     memberIds: ["u3"],
-    conversationIds: [],
     disciplineIds: ["d2"],
     projectIds: ["p3"],
     settings: undefined,
@@ -135,7 +133,6 @@ export const mockCompletedEvents: AcademicEvent[] = [
     image: null,
     organizerIds: [],
     memberIds: ["u4", "u5"],
-    conversationIds: [],
     disciplineIds: ["d3"],
     projectIds: ["p4"],
     settings: undefined,
@@ -192,7 +189,6 @@ export const mockCompletedEvents: AcademicEvent[] = [
     image: null,
     organizerIds: [],
     memberIds: ["u6"],
-    conversationIds: [],
     disciplineIds: ["d4"],
     projectIds: ["p5"],
     settings: undefined,
@@ -240,7 +236,6 @@ export const mockCompletedEvents: AcademicEvent[] = [
     image: null,
     organizerIds: [],
     memberIds: ["u7", "u8"],
-    conversationIds: [],
     disciplineIds: ["d5"],
     projectIds: ["p6"],
     settings: undefined,
@@ -297,7 +292,6 @@ export const mockCompletedEvents: AcademicEvent[] = [
     image: null,
     organizerIds: [],
     memberIds: ["u9"],
-    conversationIds: [],
     disciplineIds: ["d6"],
     projectIds: ["p7"],
     settings: undefined,

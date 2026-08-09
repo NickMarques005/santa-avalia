@@ -115,7 +115,10 @@ const ChangeRoleSection: FC = () => {
                   placeholder="Escreva uma breve justificativa..."
                   value={justification}
                   onChange={(e) => setJustification(e.target.value)}
-                  theme={"light"}
+                  theme={"settings"}
+                  maxHeight={600}
+                  maxLength={150}
+                  showCharCount
                 />
               </SettingsFormGroup>
             )}
@@ -125,6 +128,7 @@ const ChangeRoleSection: FC = () => {
               disabled={!selectedRole || isSubmitting}
               loading={isSubmitting}
               width="240px"
+              className={"mobile-full-width-control"}
             >
               {canChangeDirectly
                 ? "Alterar cargo"

@@ -2,7 +2,7 @@ import React from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import styles from "./ReportsGrid.module.scss";
 import { ReportsGridProps } from "./types";
-import DefaultReportGridCard from "@/shared/components/display/card/report/DefaultReportGridCard";
+import DefaultReportGridCard from "@/features/reports/components/_cards/DefaultReportGridCard";
 import EmptyReportFallback from "../EmptyReportsFallback";
 
 const ReportsGrid: React.FC<ReportsGridProps> = ({ reports }) => {

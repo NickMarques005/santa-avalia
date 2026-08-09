@@ -1,5 +1,5 @@
-import type { FormQuestionType } from "@/shared/types/features/form/form-question-config.types";
-import type { QuestionWeight } from "@/shared/types/features/form/form-scoring.types";
+import type { FormQuestionType } from "@/features/form/types/form-question-config.types";
+import type { QuestionWeight } from "@/features/form/types/form-scoring.types";
 
 /**
  * Calcula pontuação automática para questões do tipo Linear Scale

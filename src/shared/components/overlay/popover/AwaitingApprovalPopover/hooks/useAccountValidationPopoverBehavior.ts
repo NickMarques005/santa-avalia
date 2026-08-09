@@ -1,5 +1,5 @@
-import { useAccountValidationRequest } from "@/shared/hooks/request/useAccountValidationRequest";
-import { RequestSubmitStatus } from "@/shared/types/features/request/request.types";
+import { useAccountValidationRequest } from "@/features/request/hooks/useAccountValidationRequest";
+import { RequestSubmitStatus } from "@/features/request/types/request.types";
 
 interface UseRequestAppAccessReturn {
   requestAccess: () => Promise<{ success: boolean }>;

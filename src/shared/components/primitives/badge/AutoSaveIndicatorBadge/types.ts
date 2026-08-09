@@ -1,4 +1,4 @@
-import { AutoSaveStatus } from "@/shared/types/features/form/form.response.types";
+import { AutoSaveStatus } from "@/features/form/types/form.response.types";
 
 export interface AutoSaveIndicatorBadgeProps {
   status: AutoSaveStatus;

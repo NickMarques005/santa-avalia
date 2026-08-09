@@ -6,7 +6,7 @@ import {
   formatDateCompactLabel,
   formatMessageTime,
 } from "@/shared/utils/date/formatDate";
-import { RequestData } from "@/shared/types/features/request/request.types";
+import { RequestData } from "@/features/request/types/request.types";
 import { LuAlarmClock, LuCheck, LuX, LuAlarmClockOff } from "react-icons/lu";
 import { getInitials } from "@/shared/utils/string/getInitials";
 import clsx from "clsx";

@@ -6,10 +6,10 @@ import { BuilderFormActionContextValue, BuilderFormActionProviderProps } from ".
 import {
   FormQuestionType,
   QuestionValidationConfig,
-} from "@/shared/types/features/form/form-question-config.types";
-import { FormQuestion } from "@/shared/types/features/form/form-content.types";
-import { BuilderItemType } from "@/shared/types/features/builder/form-builder-selection.types";
-import { FormSection, SectionEndAction } from "@/shared/types/features/form/form.types";
+} from "@/features/form/types/form-question-config.types";
+import { FormQuestion } from "@/features/form/types/form-content.types";
+import { BuilderItemType } from "@/features/form-builder/types/form-builder-selection.types";
+import { FormSection, SectionEndAction } from "@/features/form/types/form.types";
 
 const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ children }) => {
   // Store selectors

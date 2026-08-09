@@ -7,12 +7,12 @@ import FloatingPanelHeader from "@/shared/components/overlay/floating-panel/Floa
 import FloatingPanelContent from "@/shared/components/overlay/floating-panel/FloatingPanelContent";
 import FloatingPanelFooter from "@/shared/components/overlay/floating-panel/FloatingPanelFooter";
 import { useFormBuilderStore } from "@/app/stores/form-builder";
-import { isFormQuestion } from "@/shared/types/features/form/form-content.types";
+import { isFormQuestion } from "@/features/form/types/form-content.types";
 import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import FormInputField from "@/shared/components/controls/input/FormInputField";
 import CustomCheckboxField from "@/shared/components/controls/input/CustomCheckboxField";
 import { ChoiceWeightsEditorFloatingPanelProps } from "./types";
-import { ChoiceOptionItem } from "@/shared/types/features/form/form-question-config.types";
+import { ChoiceOptionItem } from "@/features/form/types/form-question-config.types";
 import { omitObject } from "@/shared/utils/object/omit";
 import { TbEqual, TbTrash, TbCheckbox } from "react-icons/tb";
 

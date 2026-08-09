@@ -1,6 +1,6 @@
-import { FormSection } from "@/shared/types/features/form/form.types";
+import { FormSection } from "@/features/form/types/form.types";
 import { BuilderCanvasRef, DragActiveItem, DragActiveToolboxItem, OverData } from "../../types/builder-drag.types";
-import { FormThemeColor } from "@/shared/types/features/form/form-theme.types";
+import { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 export interface BuilderDndProviderProps {
     sections: FormSection[];

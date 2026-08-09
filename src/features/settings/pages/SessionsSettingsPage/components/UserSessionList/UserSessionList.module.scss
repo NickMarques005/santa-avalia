@@ -4,3 +4,15 @@
     gap: 1rem;
     flex: 1;
 }
+
+@include is-tablet-down {
+    .list {
+        gap: 0.75rem;
+    }
+}
+
+@include is-mobile-large-down {
+    .list {
+        gap: 0.625rem;
+    }
+}

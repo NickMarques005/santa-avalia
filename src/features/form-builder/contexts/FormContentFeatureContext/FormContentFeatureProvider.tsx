@@ -5,15 +5,15 @@ import type {
   FormTitleDescriptionFeature,
   FormImageFeature,
   FormContentFeature
-} from "@/shared/types/features/form/form-feature.types";
-import type { FormContentType } from "@/shared/types/features/form/form-content.types";
+} from "@/features/form/types/form-feature.types";
+import type { FormContentType } from "@/features/form/types/form-content.types";
 import {
   QUESTION_FEATURES_MAP,
   getQuestionFeatures
 } from "@/shared/constants/options/dropdown/form-builder/builderQuestionFeaturesActionDropdown.options";
 import { getTitleDescriptionFeatures } from "@/shared/constants/options/dropdown/form-builder/builderTitleDescriptionFeaturesActionDropdown.options";
 import { getImageFeatures } from "@/shared/constants/options/dropdown/form-builder/builderImageFeaturesActionDropdown.options";
-import { FormQuestionType } from "@/shared/types/features/form/form-question-config.types";
+import { FormQuestionType } from "@/features/form/types/form-question-config.types";
 import { FormContentFeatureContextValue, FormContentFeatureProviderProps } from "./types";
 import { FormContentFeatureContext } from "./FormContentFeatureContext";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";

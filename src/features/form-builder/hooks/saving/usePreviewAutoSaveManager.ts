@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { FormResponses, FormScoringData } from "@/shared/types/features/form/form.response.types";
+import { FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
 import { useAppFormAutoSave } from "@/shared/hooks/app-form/useAppFormAutoSave";
 
 interface UsePreviewAutoSaveManagerOptions {

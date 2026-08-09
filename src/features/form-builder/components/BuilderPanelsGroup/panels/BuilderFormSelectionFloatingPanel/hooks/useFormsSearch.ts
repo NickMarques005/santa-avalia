@@ -1,4 +1,4 @@
-import { GroupedRecentForms } from "@/shared/types/features/builder/form-builder-import.types";
+import { GroupedRecentForms } from "@/features/form-builder/types/form-builder-import.types";
 import { useMemo } from "react";
 
 // Filtra grupos de formulários baseado em query de busca

@@ -15,14 +15,14 @@ import { MdOutlineMenuBook } from "react-icons/md";
 import { FaRegFileExcel, FaRegFilePdf, FaRegFileWord } from "react-icons/fa";
 import { HiClipboardDocumentList } from "react-icons/hi2";
 import styles from "./EventResourcesSummarySection.module.scss";
-import type { EventCompactResources } from "@/shared/types/features/event/event.compact.resources.types";
+import type { EventCompactResources } from "@/features/events/types/event.compact.resources.types";
 import type {
   EvaluationStatus,
   CompactEvaluationView,
-} from "@/shared/types/features/evaluation/evaluation.types";
-import type { DisciplineItem } from "@/shared/types/features/discipline/discipline.types";
-import type { CompactFormView } from "@/shared/types/features/form/form.item.types";
-import type { CompactReportView } from "@/shared/types/features/report/report.types";
+} from "@/features/evaluations/types/evaluation.types";
+import type { DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import type { CompactFormView } from "@/features/form/types/form.item.types";
+import type { CompactReportView } from "@/features/reports/types/report.types";
 
 const EVAL_STATUS_COLOR: Record<EvaluationStatus, string> = {
   completed: "#16a34a",

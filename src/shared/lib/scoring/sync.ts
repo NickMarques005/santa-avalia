@@ -1,5 +1,5 @@
-import { ScoringMode } from "@/shared/types/features/form/form-scoring.types";
-import { FormSettings } from "@/shared/types/features/form/form-settings.types";
+import { ScoringMode } from "@/features/form/types/form-scoring.types";
+import { FormSettings } from "@/features/form/types/form-settings.types";
 
 /**
  * Verifica se scoring está habilitado baseado no scoringMode

@@ -1,4 +1,4 @@
-import { CurrentEventEditData } from "@/shared/types/features/event/event.edit.types";
+import { CurrentEventEditData } from "@/features/events/types/event.edit.types";
 import { MotionValue } from "framer-motion";
 
 export type ComponentRef = React.RefObject<HTMLElement | null>;

@@ -1,0 +1,44 @@
+.wrapper {
+    position: relative;
+    height: 100%;
+}
+
+.wrapperSelected {
+    outline: 2px solid #e81a1a;
+    outline-offset: 2px;
+    border-radius: 14px;
+}
+
+.checkboxSlot {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(17, 17, 17, 0.18);
+    border: 1px solid rgba(17, 17, 17, 0.04);
+}
+
+.position_top-left {
+    top: 0.75rem;
+    left: 0.75rem;
+}
+
+.position_top-right {
+    top: 0.75rem;
+    right: 0.75rem;
+}
+
+.position_bottom-left {
+    bottom: 0.75rem;
+    left: 0.75rem;
+}
+
+.position_bottom-right {
+    bottom: 0.75rem;
+    right: 0.75rem;
+}

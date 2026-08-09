@@ -1,4 +1,4 @@
-import { AutoSaveStatus, FormResponses, FormScoringData } from "@/shared/types/features/form/form.response.types";
+import { AutoSaveStatus, FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
 
 export interface AutoSaveContextValue {
   isEnabled: boolean;

@@ -1,4 +1,4 @@
-import useProfileNavigation from "@/shared/hooks/navigation/nav-types/userProfileNavigation";
+import useProfileNavigation from "@/shared/hooks/navigation/nav-types/useProfileNavigation";
 import { useCallback } from "react";
 
 export const useUserProfileHandling = () => {

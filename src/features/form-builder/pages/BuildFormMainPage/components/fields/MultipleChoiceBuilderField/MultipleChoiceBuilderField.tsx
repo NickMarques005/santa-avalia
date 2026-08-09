@@ -2,7 +2,7 @@ import React from "react";
 import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
 import { MultipleChoiceBuilderFieldProps } from "./types";
 import BuilderEditableOptions from "../_editable-fields/BuilderEditableOptions";
-import { ChoiceOptionItem } from "@/shared/types/features/form/form-question-config.types";
+import { ChoiceOptionItem } from "@/features/form/types/form-question-config.types";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 
 const MultipleChoiceBuilderField: React.FC<MultipleChoiceBuilderFieldProps> = ({

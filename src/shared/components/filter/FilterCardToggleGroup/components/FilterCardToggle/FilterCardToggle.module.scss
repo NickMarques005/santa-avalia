@@ -1,0 +1,75 @@
+.card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border: 1.5px solid #ececee;
+    border-radius: 16px;
+    background: #fff;
+    cursor: pointer;
+    min-width: 200px;
+    text-align: left;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.card:hover {
+    border-color: color-mix(in srgb, var(--card-color) 45%, white);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--card-color) 16%, transparent);
+}
+
+.iconWrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 44px;
+}
+
+.textBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.label {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: #26262b;
+    white-space: nowrap;
+}
+
+.count {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #9a9aa2;
+}
+
+.card[data-theme="dark"].cardActive {
+    border-color: transparent;
+    background: var(--card-color);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--card-color) 35%, transparent);
+}
+
+.card[data-theme="dark"].cardActive .label {
+    color: #fff;
+}
+
+.card[data-theme="dark"].cardActive .count {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.card[data-theme="light"].cardActive {
+    border-color: color-mix(in srgb, var(--card-color) 35%, white);
+    background: color-mix(in srgb, var(--card-color) 14%, white);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--card-color) 18%, transparent);
+}
+
+.card[data-theme="light"].cardActive .label {
+    color: color-mix(in srgb, var(--card-color) 75%, black);
+}
+
+.card[data-theme="light"].cardActive .count {
+    color: color-mix(in srgb, var(--card-color) 55%, black);
+}

@@ -1,5 +1,5 @@
 
-import { UserSessionData } from "@/shared/types/user/session.types";
+import { UserSessionData } from "@/features/user/types/session.types";
 import { LoadingStructure } from "@/shared/types/components/loading.types";
 
 export interface UserSessionContextValue {

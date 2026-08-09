@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from "react";
 import styles from "./MembersTableSection.module.scss";
-import { EventMember } from "@/shared/types/features/event/event.types";
+import { EventMember } from "@/features/events/types/event.types";
 import MuiBaseTable from "@/shared/mui/components/table/MuiBaseTable";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { GridPaginationModel } from "@mui/x-data-grid";
-import { AppUser } from "@/shared/types/user/user.types";
+import { AppUser } from "@/features/user/types/user.types";
 import { LuDownload, LuSquareCheck } from "react-icons/lu";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { TbUsers } from "react-icons/tb";

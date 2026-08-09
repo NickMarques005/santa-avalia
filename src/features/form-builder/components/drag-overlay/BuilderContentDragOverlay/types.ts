@@ -1,5 +1,5 @@
-import { FormContent } from "@/shared/types/features/form/form-content.types";
-import { FormThemeColor } from "@/shared/types/features/form/form-theme.types";
+import { FormContent } from "@/features/form/types/form-content.types";
+import { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 export interface BuilderContentDragOverlayProps {
   content: FormContent;

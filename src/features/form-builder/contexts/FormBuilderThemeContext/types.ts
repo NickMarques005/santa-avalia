@@ -1,4 +1,4 @@
-import { FormThemeColor, FormThemeConfig } from "@/shared/types/features/form/form-theme.types";
+import { FormThemeColor, FormThemeConfig } from "@/features/form/types/form-theme.types";
 
 export interface FormBuilderThemeContextValue {
   theme: FormThemeConfig;

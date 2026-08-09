@@ -364,6 +364,69 @@
   }
 }
 
+// Google
+
+@mixin btn-google-filled {
+  background: $btn-google-filled-bg;
+  color: $btn-google-filled-color;
+  border: $btn-google-filled-border;
+  transition: transform 160ms ease, filter 180ms ease, box-shadow 180ms ease;
+
+  &:hover:not(:disabled) {
+    background: $btn-google-filled-hover-bg;
+    filter: brightness(1.06);
+    box-shadow: $btn-google-filled-shadow;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(103, 58, 183, 0.08);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+      filter: none;
+      box-shadow: none;
+    }
+  }
+}
+
+@mixin btn-google-outline {
+  background: $btn-google-outline-bg;
+  color: $btn-google-outline-color;
+  border: $btn-google-outline-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-google-outline-hover-bg;
+    border: $btn-google-outline-hover-border;
+  }
+}
+
+@mixin btn-google-ghost {
+  background: $btn-google-ghost-bg;
+  color: $btn-google-ghost-color;
+  border: $btn-google-ghost-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-google-ghost-hover-bg;
+  }
+}
+
+@mixin btn-google-glass {
+  background: $btn-google-glass-bg;
+  color: $btn-google-glass-color;
+  border: $btn-google-glass-border;
+  backdrop-filter: blur(6px);
+
+  &:hover:not(:disabled) {
+    background: $btn-google-glass-hover-bg;
+    border: $btn-google-glass-hover-border;
+  }
+}
+
 //
 // Dispatcher — @include btn-variant($scheme, $variant)
 //
@@ -494,6 +557,25 @@
 
     @if $variant =="glass" {
       @include btn-success-glass;
+    }
+  }
+
+  @else if $scheme =="google" {
+
+    @if $variant =="filled" {
+      @include btn-google-filled;
+    }
+
+    @if $variant =="outline" {
+      @include btn-google-outline;
+    }
+
+    @if $variant =="ghost" {
+      @include btn-google-ghost;
+    }
+
+    @if $variant =="glass" {
+      @include btn-google-glass;
     }
   }
 }

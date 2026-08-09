@@ -1,8 +1,8 @@
 import React, { useEffect, useState, ReactNode } from "react";
 import styles from "./CurrentEventLiveEvaluationsPage.module.scss";
-import type { FormattedEvaluation } from "@/shared/types/features/evaluation/evaluation.types";
+import type { FormattedEvaluation } from "@/features/evaluations/types/evaluation.types";
 import VirtualizedGrid from "@/shared/components/display/grid/VirtualizedGrid";
-import DefaultEvaluationGridCard from "@/shared/components/display/card/evaluation/DefaultEvaluationGridCard";
+import DefaultEvaluationGridCard from "@/features/evaluations/components/_cards/DefaultEvaluationGridCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import images from "@/shared/utils/ui/images/images";
 import BaseTabsBar from "@/shared/components/navigation/tab/BaseTabsBar";

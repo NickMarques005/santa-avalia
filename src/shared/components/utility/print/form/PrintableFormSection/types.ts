@@ -1,4 +1,4 @@
-import { FormPrintOptions, PrintableSection } from "@/shared/types/features/form/form-print.types";
+import { FormPrintOptions, PrintableSection } from "@/features/form/types/form-print.types";
 
 export interface PrintableFormSectionProps {
   section: PrintableSection;

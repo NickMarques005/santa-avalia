@@ -9,7 +9,7 @@ import type { DefaultRequestError } from "@/shared/types/api/defaultRequestError
 import type {
   AdminRequest,
   RejectAdminRequestPayload,
-} from "@/shared/types/features/admin/adminRequest.types";
+} from "@/features/admin/types/adminRequest.types";
 
 type Data = Response<AdminRequest>;
 

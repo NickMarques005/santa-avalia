@@ -11,7 +11,7 @@ import DashboardCardSection from "@/shared/components/layout/dashboard/Dashboard
 import {
   LogsHealthData,
   SystemHealthStatus,
-} from "@/shared/types/features/logs/logs-health.types";
+} from "@/features/log/types/logs-health.types";
 import styles from "./LogsHealthSection.module.scss";
 import { mockLogsHealthData } from "@/shared/mocks/adminLogsHealthMockData";
 import { IconType } from "react-icons";

@@ -1,6 +1,6 @@
 import { CompleteDocumentationPaths } from "@/shared/constants/paths/main/documentationPaths";
 import { CompleteHelpPaths } from "@/shared/constants/paths/main/helpPaths";
-import { HelpCategory } from "@/shared/types/features/help/help-category.types";
+import { HelpCategory } from "@/features/help/types/help-category.types";
 import {
   LuBookOpen,
   LuCalendarDays,

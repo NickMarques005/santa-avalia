@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./EventMemberPillsList.module.scss";
-import DefaultEventMemberCard from "@/shared/components/display/card/user/DefaultEventMemberCard";
+import DefaultEventMemberCard from "@/features/user/components/_cards/DefaultEventMemberCard";
 import { EventMemberPillsListProps } from "./types";
 
 const EventMemberPillsList: React.FC<EventMemberPillsListProps> = ({

@@ -5,7 +5,7 @@ import styles from "./FormResponseRenderer.module.scss";
 import { FormResponseRendererProps } from "./types";
 import ResponseSectionCard from "../cards/ResponseSectionCard";
 import ResponseTitleCard from "../cards/ResponseTitleCard";
-import { FormContent } from "@/shared/types/features/form/form-content.types";
+import { FormContent } from "@/features/form/types/form-content.types";
 import ResponseQuestionCard from "../cards/ResponseQuestionCard";
 import ResponseImageCard from "../cards/ResponseImageCard";
 import ResponseFormNavigationRow from "../ResponseFormNavigationRow";
@@ -14,14 +14,14 @@ import {
   QuestionNavigationConfig,
   QuestionNumberingConfig,
   SectionNavigationConfig,
-} from "@/shared/types/features/form/form.response.types";
+} from "@/features/form/types/form.response.types";
 import {
   containerStaggerVariants,
   pageTransitionVariants,
 } from "../../../constants/response-renderer.animations";
 import FormSubmitSuccess from "../FormSubmitSuccess/FormSubmitSuccess";
 import ResponseValidationBanner from "../validation/ResponseValidationBanner";
-import { QuestionScoreResult } from "@/shared/types/features/form/form-scoring-response.types";
+import { QuestionScoreResult } from "@/features/form/types/form-scoring-response.types";
 import { LuRefreshCw } from "react-icons/lu";
 
 const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({

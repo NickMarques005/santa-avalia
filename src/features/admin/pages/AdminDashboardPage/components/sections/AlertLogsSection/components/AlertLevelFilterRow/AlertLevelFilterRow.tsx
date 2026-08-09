@@ -1,6 +1,6 @@
 import React from "react";
 import { LuShieldAlert, LuTriangleAlert, LuInfo, LuBug } from "react-icons/lu";
-import { LogLevel } from "@/shared/types/features/logs/log.types";
+import { LogLevel } from "@/features/log/types/log.types";
 import styles from "./AlertLevelFilterRow.module.scss";
 import { AlertLogsCounts } from "@/features/admin/pages/AdminDashboardPage/hooks/useAlertLogsFilter";
 import { IconType } from "react-icons";

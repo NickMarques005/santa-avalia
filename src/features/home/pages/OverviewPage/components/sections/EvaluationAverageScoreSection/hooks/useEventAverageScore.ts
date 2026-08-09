@@ -3,7 +3,7 @@ import {
     EventAverageScoreAggregate,
     EventAverageScoreChartRow,
     MAX_COMPARABLE_EVENTS,
-} from "@/shared/types/features/event/event-average-score.types";
+} from "@/features/events/types/event-average-score.types";
 import { eventAverageScoreMock } from "@/shared/mocks/evaluationInsightsMockData";
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
 

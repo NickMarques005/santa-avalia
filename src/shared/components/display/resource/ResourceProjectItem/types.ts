@@ -1,4 +1,4 @@
-import { CompactProjectViewItemData } from "@/shared/types/features/project/project.item.types";
+import { CompactProjectViewItemData } from "@/features/projects/types/project.item.types";
 
 export interface ResourceProjectItemProps {
   project: CompactProjectViewItemData;

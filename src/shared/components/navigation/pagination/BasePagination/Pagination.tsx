@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useRef, useState, useEffect } from "react";
 import clsx from "clsx";
 import styles from "./Pagination.module.scss";
 import { PaginationProps } from "./types";
@@ -9,6 +9,17 @@ import {
   FaChevronRight,
 } from "react-icons/fa6";
 
+// largura aproximada de cada botao por size, em px — usada so para calcular
+// quantos itens cabem no container real, nao para estilizar (isso continua
+// 100% no SCSS). valores espelham .sm/.md/.lg do module.
+const BUTTON_WIDTH: Record<"sm" | "md" | "lg", number> = {
+  sm: 36,
+  md: 44,
+  lg: 54,
+};
+
+const GAP_PX = 8;
+
 const Pagination: React.FC<PaginationProps> = ({
   currentPage,
   totalPages,
@@ -18,11 +29,75 @@ const Pagination: React.FC<PaginationProps> = ({
   disabled = false,
   className,
   size = "md",
-  variant = "primary"
+  variant = "primary",
 }) => {
+  const navRef = useRef<HTMLElement | null>(null);
+  const [containerWidth, setContainerWidth] = useState<number | null>(null);
+
+  useEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+
+    const ro = new ResizeObserver((entries) => {
+      const width = entries[0]?.contentRect.width;
+      if (width) setContainerWidth(width);
+    });
+    ro.observe(el);
+    setContainerWidth(el.clientWidth);
+
+    return () => ro.disconnect();
+  }, []);
+
+  // decide, a partir da largura real disponivel, quantos botoes de pagina
+  // cabem e se ha espaco para os botoes de primeira/ultima pagina. degrada
+  // em ordem: primeiro esconde first/last (menos essenciais), so depois
+  // reduz a quantidade de paginas numeradas visiveis.
+  const { effectiveMaxVisible, effectiveShowFirstLast } = useMemo(() => {
+    const buttonWidth = BUTTON_WIDTH[size];
+    const wantsFirstLast = showFirstLast && totalPages > maxVisiblePages;
+
+    if (!containerWidth) {
+      return {
+        effectiveMaxVisible: maxVisiblePages,
+        effectiveShowFirstLast: wantsFirstLast,
+      };
+    }
+
+    // sempre reservados: prev + next
+    const fixedButtons = 2 + (wantsFirstLast ? 2 : 0);
+    const fixedWidth = fixedButtons * (buttonWidth + GAP_PX);
+    const availableForPages = containerWidth - fixedWidth;
+    const fitsWithFirstLast = Math.max(
+      1,
+      Math.floor(availableForPages / (buttonWidth + GAP_PX)),
+    );
+
+    if (fitsWithFirstLast >= 3 || !wantsFirstLast) {
+      return {
+        effectiveMaxVisible: Math.min(maxVisiblePages, fitsWithFirstLast),
+        effectiveShowFirstLast: wantsFirstLast,
+      };
+    }
+
+    // nao coube com first/last — tenta de novo sem eles antes de cortar
+    // mais paginas numeradas, que sao mais uteis que os atalhos de extremo
+    const fixedWidthNoFirstLast = 2 * (buttonWidth + GAP_PX);
+    const fitsWithoutFirstLast = Math.max(
+      1,
+      Math.floor(
+        (containerWidth - fixedWidthNoFirstLast) / (buttonWidth + GAP_PX),
+      ),
+    );
+
+    return {
+      effectiveMaxVisible: Math.min(maxVisiblePages, fitsWithoutFirstLast),
+      effectiveShowFirstLast: false,
+    };
+  }, [containerWidth, maxVisiblePages, showFirstLast, totalPages, size]);
+
   // Calcula quais páginas devem ser exibidas
   const visiblePages = useMemo(() => {
-    if (totalPages <= maxVisiblePages) {
+    if (totalPages <= effectiveMaxVisible) {
       // Se total de páginas cabe no limite, mostra todas
       return Array.from(
         {
@@ -32,7 +107,7 @@ const Pagination: React.FC<PaginationProps> = ({
       );
     }
     const pages: (number | "ellipsis")[] = [];
-    const halfVisible = Math.floor(maxVisiblePages / 2);
+    const halfVisible = Math.floor(effectiveMaxVisible / 2);
 
     // Sempre mostra primeira página
     pages.push(1);
@@ -40,9 +115,9 @@ const Pagination: React.FC<PaginationProps> = ({
     let endPage: number;
     if (currentPage <= halfVisible + 1) {
       startPage = 2;
-      endPage = maxVisiblePages - 1;
+      endPage = effectiveMaxVisible - 1;
     } else if (currentPage >= totalPages - halfVisible) {
-      startPage = totalPages - maxVisiblePages + 2;
+      startPage = totalPages - effectiveMaxVisible + 2;
       endPage = totalPages - 1;
     } else {
       startPage = currentPage - halfVisible + 1;
@@ -71,7 +146,7 @@ const Pagination: React.FC<PaginationProps> = ({
       pages.push(totalPages);
     }
     return pages;
-  }, [currentPage, totalPages, maxVisiblePages]);
+  }, [currentPage, totalPages, effectiveMaxVisible]);
   const handlePageChange = (page: number) => {
     if (disabled || page === currentPage || page < 1 || page > totalPages) {
       return;
@@ -89,6 +164,7 @@ const Pagination: React.FC<PaginationProps> = ({
   }
   return (
     <nav
+      ref={navRef}
       className={clsx(
         styles.pagination,
         styles[size],
@@ -97,7 +173,7 @@ const Pagination: React.FC<PaginationProps> = ({
       )}
       aria-label="Navegação de páginas"
     >
-      {showFirstLast && totalPages > maxVisiblePages && (
+      {effectiveShowFirstLast && (
         <button
           type="button"
           onClick={handleFirst}
@@ -170,7 +246,7 @@ const Pagination: React.FC<PaginationProps> = ({
         />
       </button>
 
-      {showFirstLast && totalPages > maxVisiblePages && (
+      {effectiveShowFirstLast && (
         <button
           type="button"
           onClick={handleLast}

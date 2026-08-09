@@ -5,6 +5,10 @@
   flex: 1;
 }
 
+.sectionCompact {
+  gap: 0.625rem;
+}
+
 .header {
   width: 100%;
   display: flex;
@@ -14,12 +18,20 @@
   flex-wrap: wrap;
 }
 
+.headerCompact {
+  gap: 0.5rem;
+}
+
 .headerLeft {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   flex: 1;
   min-width: 0;
+}
+
+.headerLeftCompact {
+  gap: 0.125rem;
 }
 
 .headerRight {
@@ -31,16 +43,24 @@
 
 .title {
   margin: 0;
-  font-size: 1.125rem;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 500;
   color: #111827;
   letter-spacing: -0.01em;
+}
+
+.titleCompact {
+  font-size: 1rem;
 }
 
 .titleWrapper {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
+}
+
+.titleWrapperCompact {
+  gap: 0.4rem;
 }
 
 .titleText {
@@ -61,6 +81,12 @@
   flex-shrink: 0;
 }
 
+.iconWrapperCompact {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+}
+
 .description {
   margin: 0;
   color: #6b7280;
@@ -68,11 +94,30 @@
   line-height: 1.5;
 }
 
+.descriptionCompact {
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
 .content {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   flex: 1;
+}
+
+.contentCompact {
+  gap: 0.625rem;
+}
+
+@include is-tablet-down {
+  .content {
+    gap: 0.75rem;
+  }
+
+  .title {
+    font-size: 1.15rem;
+  }
 }
 
 @include is-tablet-small-down {
@@ -87,7 +132,7 @@
   }
 
   .title {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
   }
 
   .iconWrapper {

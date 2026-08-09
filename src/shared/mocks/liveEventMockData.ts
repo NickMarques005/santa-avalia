@@ -1,5 +1,5 @@
 // liveEventMockData.ts
-import type { AcademicEvent } from "@/shared/types/features/event/event.types";
+import type { AcademicEvent } from "@/features/events/types/event.types";
 
 export const mockLiveEvent: AcademicEvent = {
   id: "evt-live-1",
@@ -46,8 +46,6 @@ export const mockLiveEvent: AcademicEvent = {
     "u13",
     "u14",
   ],
-  conversationIds: ["conv-general-1", "conv-organizers-1"],
-
   disciplineIds: [
     "disc-prog",
     "disc-db",
@@ -82,7 +80,6 @@ export const mockLiveEvent: AcademicEvent = {
         canPublish: true,
         canManageSettings: true,
         canGrade: true,
-        canModerateChat: true,
         canInviteGuests: true,
         canViewActivities: true,
         canExportData: true,
@@ -93,17 +90,10 @@ export const mockLiveEvent: AcademicEvent = {
         canPublish: false,
         canManageSettings: false,
         canGrade: true,
-        canModerateChat: false,
         canInviteGuests: false,
         canViewActivities: true,
         canExportData: false,
       },
-    },
-
-    chat: {
-      enabled: true,
-      retentionDays: 30,
-      moderationEnabled: true,
     },
 
     registration: {

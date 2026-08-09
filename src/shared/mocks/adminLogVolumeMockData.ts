@@ -1,4 +1,4 @@
-import { LogVolumeData } from "@/shared/types/features/logs/log-volume.types";
+import { LogVolumeData } from "@/features/log/types/log-volume.types";
 
 export const mockLogVolumeData: LogVolumeData = {
   last24h: [

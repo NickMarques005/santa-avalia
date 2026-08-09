@@ -1,0 +1,123 @@
+.card {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 4px 14px rgba(168, 55, 79, 0.06);
+  transition: box-shadow 0.16s ease, transform 0.12s ease;
+  cursor: pointer;
+  width: 100%;
+
+  &:hover {
+    box-shadow: 0 6px 18px rgba(168, 55, 79, 0.09);
+  }
+}
+
+.coverWrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.cover {
+  width: 44px;
+  height: 44px;
+  position: relative;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at bottom right, rgba(255, 184, 148, 0.65), rgba(255, 255, 255, 0) 55%),
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2)),
+    #eb4d5a;
+}
+
+.coverImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.customBadge {
+  position: absolute !important;
+  bottom: -4px !important;
+  right: -4px !important;
+}
+
+.body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.topRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1f2937;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-clamp: 2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-width: 0;
+}
+
+.actionWrap {
+  flex-shrink: 0;
+}
+
+.statsRow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: $font-size-xxs;
+  font-weight: 500;
+  color: #8a8a8a;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.authorText {
+  font-size: $font-size-xxs;
+  font-weight: 600;
+  color: #52525b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: $font-size-xxs;
+  font-weight: 400;
+  color: #848891;
+  flex-shrink: 0;
+}

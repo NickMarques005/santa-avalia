@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
-import { FormResponses, FormScoringData } from "@/shared/types/features/form/form.response.types";
-import { FormSection } from "@/shared/types/features/form/form.types";
-import { AverageScoreValidation } from "@/shared/types/features/form/form-scoring-response.types";
+import { FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
+import { FormSection } from "@/features/form/types/form.types";
+import { AverageScoreValidation } from "@/features/form/types/form-scoring-response.types";
 
 export interface OnSubmitResponseFormSuccessParams {
   responses: FormResponses;

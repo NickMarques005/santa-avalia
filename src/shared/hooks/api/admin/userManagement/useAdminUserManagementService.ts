@@ -10,7 +10,7 @@ import type {
   AdminUserStatus,
   CreateAdminUserPayload,
   UpdateAdminUserPayload,
-} from "@/shared/types/features/admin/adminUser.types";
+} from "@/features/admin/types/adminUser.types";
 
 export interface UseAdminUserManagementServiceParams {
   search?: string;

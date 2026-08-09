@@ -1,8 +1,8 @@
 // CÁLCULO DE PONTOS
 
-import { FormQuestion, isFormQuestion } from "@/shared/types/features/form/form-content.types";
-import { QuestionWeight, ScoringMode, SectionWeight } from "@/shared/types/features/form/form-scoring.types";
-import { FormSection } from "@/shared/types/features/form/form.types";
+import { FormQuestion, isFormQuestion } from "@/features/form/types/form-content.types";
+import { QuestionWeight, ScoringMode, SectionWeight } from "@/features/form/types/form-scoring.types";
+import { FormSection } from "@/features/form/types/form.types";
 
 /**
  * Calcula pontos máximos de uma questão com base no peso e escala

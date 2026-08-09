@@ -1,4 +1,4 @@
-import { EventAverageScoreAggregate } from "../types/features/event/event-average-score.types";
+import { EventAverageScoreAggregate } from "../../features/events/types/event-average-score.types";
 import { ScoreDistributionDocument } from "../types/features/scoring/score-distribution.types";
 
 export interface EvaluationInsightEvent {

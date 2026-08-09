@@ -2,7 +2,7 @@ import React from "react";
 import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
 import { LongTextBuilderFieldProps } from "./types";
 import BuilderEditableTextarea from "../_editable-fields/BuilderEditableTextArea";
-import { TextValidationConfig } from "@/shared/types/features/form/form-question-config.types";
+import { TextValidationConfig } from "@/features/form/types/form-question-config.types";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 
 const LongTextBuilderField: React.FC<LongTextBuilderFieldProps> = ({

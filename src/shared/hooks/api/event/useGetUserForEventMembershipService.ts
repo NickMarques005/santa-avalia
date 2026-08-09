@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { USER_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import { AppUser } from "@/shared/types/user/user.types";
+import { AppUser } from "@/features/user/types/user.types";
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { PaginatedResult } from "@/shared/types/api/pagination.types";
 import { useGetCollaborators } from "@/resources/api/services/user/useGetCollaborators.api";

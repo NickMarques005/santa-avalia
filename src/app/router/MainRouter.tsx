@@ -1,13 +1,11 @@
 import { RouterProvider } from 'react-router-dom';
-import { useRootRouter } from './routes/RootRouter';
+import { router } from './routes/RootRouter';
 import GlobalProviders from '@/app/contexts/global/GlobalProvider';
 
 const MainRouter = () => {
-    const RootRouter = useRootRouter();
-
     return (
         <GlobalProviders>
-            <RouterProvider router={RootRouter}/>
+            <RouterProvider router={router} />
         </GlobalProviders>
     );
 }

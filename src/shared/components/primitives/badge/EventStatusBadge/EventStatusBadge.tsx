@@ -1,7 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import styles from "./EventStatusBadge.module.scss";
-import { EventStatus } from "@/shared/types/features/event/event.structure.types";
+import { EventStatus } from "@/features/events/types/event.structure.types";
 import { EventStatusBadgeProps, CompleteEventStatusConfig } from "./types";
 import { LuClock } from "react-icons/lu";
 import { FaPlay } from "react-icons/fa6";

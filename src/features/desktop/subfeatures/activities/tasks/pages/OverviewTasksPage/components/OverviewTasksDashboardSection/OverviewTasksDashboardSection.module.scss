@@ -1,0 +1,63 @@
+.dashboardContainer {
+    container-type: inline-size;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(320px, 1.4fr) minmax(320px, 420px);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+        "pending criticalToday highlights"
+        "pending completion highlights";
+    gap: 16px;
+}
+
+.pendingArea {
+    grid-area: pending;
+}
+
+.criticalTodayArea {
+    grid-area: criticalToday;
+}
+
+.completionArea {
+    grid-area: completion;
+}
+
+.highlightsArea {
+    grid-area: highlights;
+}
+
+@container (max-width: 920px) {
+    .dashboard {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "pending pending"
+            "criticalToday criticalToday"
+            "completion completion"
+            "highlights highlights";
+    }
+}
+
+@container (max-width: 520px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "pending"
+            "criticalToday"
+            "completion"
+            "highlights";
+    }
+}
+
+@include is-tablet-down {
+    .dashboard {
+        gap: 12px;
+    }
+}
+
+@include is-mobile-large-down {
+    .dashboard {
+        gap: 10px;
+    }
+}

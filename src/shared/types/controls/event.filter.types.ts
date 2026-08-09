@@ -5,7 +5,7 @@
  * canônico, sem duplicar literais string em múltiplos lugares.
  */
 
-import { GlobalLifecycleFilterValue, GlobalPeriodFilterValue } from "@/shared/constants/controls/filter/filterMap";
+import { GlobalPeriodFilterValue } from "@/shared/constants/controls/filter/filterMap";
 import { GlobalSorterValue } from "@/shared/constants/controls/sorter/sorterMap";
 
 export type NextEventsSortType = Extract<

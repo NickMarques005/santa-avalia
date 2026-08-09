@@ -1,24 +1,19 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { LuChevronDown, LuChevronUp } from "react-icons/lu";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import styles from "./MuiMonthYearPicker.module.scss";
 import { MuiMonthYearPickerProps } from "./types";
 
-const pickerSx = {
-  "& .MuiPickersOutlinedInput-root, & .MuiInputBase-root": {
-    background: "transparent",
-    border: "none !important",
-    boxShadow: "none !important",
-    padding: 0,
-    cursor: "pointer",
-  },
-  "& .MuiOutlinedInput-notchedOutline": { border: "none !important" },
-  "& .MuiPickersSectionList-root": { padding: 0 },
-  "& .MuiPickersInputBase-sectionsContainer": {
-    fontSize: "1rem",
-    fontWeight: 600,
-    color: "inherit",
-    pointerEvents: "none",
-  },
-  "& .MuiInputAdornment-root": { display: "none" },
+const fieldSx = {
+  width: 0,
+  height: 0,
+  padding: 0,
+  margin: 0,
+  border: "none",
+  visibility: "hidden",
+  position: "absolute",
 };
 
 const MuiMonthYearPicker: React.FC<MuiMonthYearPickerProps> = ({
@@ -27,24 +22,57 @@ const MuiMonthYearPicker: React.FC<MuiMonthYearPickerProps> = ({
   minDate,
   maxDate,
   disabled,
-  sx,
 }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const anchorRef = useRef<HTMLButtonElement>(null);
+
+  const label = format(value, "MMMM 'de' yyyy", { locale: ptBR });
+
   return (
     <DatePicker
       value={value}
       onChange={(newVal) => {
         if (newVal) onSelect(newVal as Date);
       }}
+      open={isOpen && !!anchorRef.current}
+      onOpen={() => setIsOpen(true)}
+      onClose={() => setIsOpen(false)}
       views={["year", "month"]}
       openTo="month"
       minDate={minDate}
       maxDate={maxDate}
       disabled={disabled}
-      format="MMMM 'de' yyyy"
+      enableAccessibleFieldDOMStructure={false}
       slotProps={{
-        textField: {
-          sx: { ...pickerSx, ...sx },
+        popper: {
+          anchorEl: () => anchorRef.current as HTMLElement,
+          placement: "bottom-start",
         },
+      }}
+      slots={{
+        textField: (params) => (
+          <button
+            ref={anchorRef}
+            type="button"
+            className={styles.trigger}
+            disabled={disabled}
+            onClick={() => setIsOpen((prev) => !prev)}
+          >
+            <span className={styles.triggerLabel}>{label}</span>
+            {isOpen ? (
+              <LuChevronUp size={16} className={styles.triggerIcon} />
+            ) : (
+              <LuChevronDown size={16} className={styles.triggerIcon} />
+            )}
+            <input
+              {...params.inputProps}
+              ref={params.inputRef}
+              readOnly
+              tabIndex={-1}
+              style={fieldSx as React.CSSProperties}
+            />
+          </button>
+        ),
       }}
     />
   );

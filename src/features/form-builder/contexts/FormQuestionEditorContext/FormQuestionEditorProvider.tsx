@@ -6,8 +6,8 @@ import { FormQuestionEditorContext } from "./FormQuestionEditorContext";
 import {
     FormQuestionType,
     QuestionValidationConfig
-} from "@/shared/types/features/form/form-question-config.types";
-import { FormQuestion } from "@/shared/types/features/form/form-content.types";
+} from "@/features/form/types/form-question-config.types";
+import { FormQuestion } from "@/features/form/types/form-content.types";
 
 const FormQuestionEditorProvider: React.FC<FormQuestionEditorProviderProps> = ({ children }) => {
     // Store actions

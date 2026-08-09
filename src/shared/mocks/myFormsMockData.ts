@@ -1,4 +1,4 @@
-import { Form } from "@/shared/types/features/form/form.types";
+import { Form } from "@/features/form/types/form.types";
 
 // Helper para criar seção com conteúdo padronizado
 const createInfoSection = (idSuffix: string) => ({

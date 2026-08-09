@@ -1,7 +1,7 @@
 import { useDesktopNavigation } from "../navigation/nav-types/useDesktopNavigation";
 import { useSettingsNavigation } from "../navigation/nav-types/useSettingsNavigation";
-import { UserData } from "@/shared/types/user/user.types";
-import useProfileNavigation from "../navigation/nav-types/userProfileNavigation";
+import { UserData } from "@/features/user/types/user.types";
+import useProfileNavigation from "../navigation/nav-types/useProfileNavigation";
 import { UserMainOptionKey } from "@/shared/types/ui/menu/user-main-menu.types";
 import { useAppNavigation } from "../navigation/nav-types/useAppNavigation";
 import useAdminNavigation from "../navigation/nav-types/useAdminNavigation";

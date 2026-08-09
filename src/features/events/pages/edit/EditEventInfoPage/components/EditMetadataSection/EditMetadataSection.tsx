@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./EditMetadataSection.module.scss";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
+import { AcademicEvent } from "@/features/events/types/event.types";
 import {
   MdOutlineInfo,
   MdAddCircleOutline,

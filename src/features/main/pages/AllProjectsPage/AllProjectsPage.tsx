@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import styles from "./AllProjectsPage.module.scss";
 import AppRouteBreadcrumb from "@/shared/components/navigation/breadcrumb/AppRouteBreadcrumb";
-import { PublicProjectItemData } from "@/shared/types/features/project/project.item.types";
+import { PublicProjectItemData } from "@/features/projects/types/project.item.types";
 import { PUBLIC_PROJECTS_MOCK } from "@/shared/mocks/publicProjectsMockData";
 import { LuFolder } from "react-icons/lu";
 import { useAllProjectsSearch } from "./hooks/useAllProjectsSearch";

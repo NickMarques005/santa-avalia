@@ -10,6 +10,7 @@ import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosit
 import { useDropdownLayer } from "@/app/contexts/local/ui/DropdownLayerContext";
 import BaseDivider from "../../../primitives/divider/BaseDivider";
 import { LuChevronDown } from "react-icons/lu";
+import { CONTROL_ICON_SIZE } from "@/shared/constants/controls/control-size.constants";
 
 const SelectDropdown = <T extends string = string>({
   options,
@@ -70,6 +71,7 @@ const SelectDropdown = <T extends string = string>({
   const selectedLabel = selectedOption?.label ?? placeholder;
   const TriggerIcon = selectedOption?.icon || selectedIcon || icon;
   const TitleIcon = titleIcon;
+  const iconSize = CONTROL_ICON_SIZE[size];
 
   const isCleared = selected === undefined || selected === null;
 
@@ -117,12 +119,15 @@ const SelectDropdown = <T extends string = string>({
         }}
       >
         {TriggerIcon && (
-          <TriggerIcon size={16} color={disabled ? "#9ca3af" : "#6b7280"} />
+          <TriggerIcon
+            size={iconSize}
+            color={disabled ? "#9ca3af" : "#6b7280"}
+          />
         )}
         <span className={styles.label}>{selectedLabel}</span>
         {!disabled && (
           <LuChevronDown
-            size={14}
+            size={iconSize - 2}
             style={{
               transform: open ? "rotate(180deg)" : "rotate(0deg)",
               transition: "transform 0.2s ease",
@@ -166,7 +171,6 @@ const SelectDropdown = <T extends string = string>({
                   </div>
                 )}
 
-                {/* Opção de limpar — sempre no topo quando habilitada */}
                 {showClearOption && (
                   <React.Fragment>
                     <div

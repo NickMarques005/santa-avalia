@@ -1,7 +1,7 @@
 // scoring-validation.helpers.ts
-import { FormSection } from "@/shared/types/features/form/form.types";
-import { Form } from "@/shared/types/features/form/form.types";
-import { isFormQuestion } from "@/shared/types/features/form/form-content.types";
+import { FormSection } from "@/features/form/types/form.types";
+import { Form } from "@/features/form/types/form.types";
+import { isFormQuestion } from "@/features/form/types/form-content.types";
 import { validateRubricLevels } from "./rubrics";
 import { calculateFormTotalPoints } from "./calculations";
 import { canQuestionHaveWeight } from "./compability";

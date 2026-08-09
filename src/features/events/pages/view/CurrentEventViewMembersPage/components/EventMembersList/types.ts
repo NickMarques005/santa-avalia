@@ -1,4 +1,4 @@
-import { EventMember } from "@/shared/types/features/event/event.types";
+import { EventMember } from "@/features/events/types/event.types";
 
 export type EventMembersListProps = {
   members?: EventMember[];

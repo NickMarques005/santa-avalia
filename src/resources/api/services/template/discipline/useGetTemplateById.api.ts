@@ -1,7 +1,7 @@
 import { MakeRequestOptions } from "@/resources/api/MakeRequest";
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { TEMPLATE_DISCIPLINE_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import { TemplateDiscipline } from "@/shared/types/features/template/template-discipline.types";
+import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
 
 export function useGetTemplateDisciplineById(id?: string, enabled = true) {
   return useRequestQuery<TemplateDiscipline>(

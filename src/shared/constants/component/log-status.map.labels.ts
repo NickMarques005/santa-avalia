@@ -3,7 +3,7 @@ import {
   LogContext,
   LogLevel,
   SystemAction,
-} from "@/shared/types/features/logs/log.types";
+} from "@/features/log/types/log.types";
 
 export interface LogLevelConfig {
   label: string;

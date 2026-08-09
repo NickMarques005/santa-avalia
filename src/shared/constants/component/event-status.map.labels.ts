@@ -1,4 +1,4 @@
-import { EventStatus } from "@/shared/types/features/event/event.structure.types";
+import { EventStatus } from "@/features/events/types/event.structure.types";
 
 export interface EventStatusConfig {
   label: string;
@@ -53,4 +53,47 @@ export const FORCE_ACTION_LABELS: Record<
   publish: "Publicar",
   close: "Encerrar",
   archive: "Arquivar",
+};
+
+export interface AppEventStatusBadgeConfig {
+  label: string;
+  text: string;
+  bg: string;
+  dot: string;
+}
+
+export const APP_EVENT_STATUS_BADGE_CONFIG: Record<
+  EventStatus,
+  AppEventStatusBadgeConfig
+> = {
+  in_progress: {
+    label: "Em andamento",
+    text: "#059669",
+    bg: "#ecfdf5",
+    dot: "#10b981",
+  },
+  upcoming: {
+    label: "Próximo",
+    text: "#2563eb",
+    bg: "#eff6ff",
+    dot: "#3b82f6",
+  },
+  completed: {
+    label: "Concluído",
+    text: "#6b7280",
+    bg: "#f3f4f6",
+    dot: "#9ca3af",
+  },
+  draft: {
+    label: "Rascunho",
+    text: "#d97706",
+    bg: "#fffbeb",
+    dot: "#f59e0b",
+  },
+  cancelled: {
+    label: "Cancelado",
+    text: "#dc2626",
+    bg: "#fef2f2",
+    dot: "#ef4444",
+  },
 };

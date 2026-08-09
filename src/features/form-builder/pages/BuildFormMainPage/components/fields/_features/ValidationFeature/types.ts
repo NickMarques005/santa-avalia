@@ -1,4 +1,4 @@
-import { ValidationConfig } from "@/shared/types/features/form/form-question-config.types";
+import { ValidationConfig } from "@/features/form/types/form-question-config.types";
 
 export interface ValidationFeatureProps {
   validation?: ValidationConfig;

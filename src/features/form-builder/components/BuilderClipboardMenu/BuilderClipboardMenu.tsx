@@ -5,7 +5,7 @@ import { useBuilderClipboardMenu } from "../../contexts/BuilderClipboardMenuCont
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import styles from "./BuilderClipboardMenu.module.scss";
 import clsx from "clsx";
-import { ClipboardMenuActionType } from "@/shared/types/features/builder/form-builder-clipboard.types";
+import { ClipboardMenuActionType } from "@/features/form-builder/types/form-builder-clipboard.types";
 import { useMenuPosition } from "@/shared/hooks/ui/menu/useMenuPosition";
 import ActionDropdownSubmenu from "@/shared/components/overlay/dropdown/ActionDropdown/components/ActionDropdownSubmenu";
 import { useSubmenuHandler } from "@/shared/hooks/ui/menu/useSubmenuHandler";

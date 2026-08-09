@@ -1,0 +1,10 @@
+.wrapper {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+@include is-mobile-large-down {
+    .wrapper {
+        margin-bottom: 0.25rem;
+    }
+}

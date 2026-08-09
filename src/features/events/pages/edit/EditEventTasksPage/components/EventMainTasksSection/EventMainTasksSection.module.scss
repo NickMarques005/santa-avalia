@@ -1,0 +1,42 @@
+.container {
+    container-type: inline-size;
+    container-name: event-main-tasks;
+    width: 100%;
+    margin-block: 0.75rem;
+}
+
+.header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.625rem;
+}
+
+.toggleAllBtn {
+    svg {
+        transition: transform 0.25s ease;
+    }
+}
+
+.toggleAllBtnOpen {
+    svg {
+        transform: rotate(180deg);
+    }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@container event-main-tasks (min-width: 640px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@container event-main-tasks (min-width: 1040px) {
+    .grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

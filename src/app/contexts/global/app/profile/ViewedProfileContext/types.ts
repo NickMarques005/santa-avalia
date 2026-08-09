@@ -1,4 +1,4 @@
-import { ViewedProfile } from "@/shared/types/user/profile.types";
+import { ViewedProfile } from "@/features/user/types/profile.types";
 
 export interface ViewedProfileContextType {
   viewedProfile: ViewedProfile | null;

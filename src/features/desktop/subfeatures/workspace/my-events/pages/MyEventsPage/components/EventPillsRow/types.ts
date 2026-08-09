@@ -1,8 +1,11 @@
-import { CalendarEventItem } from "@/shared/types/features/event/event.item.types";
+import { EventPillItem } from "@/features/events/types/event.item.types";
 
-export interface EventPillsRowProps {
-  events: CalendarEventItem[];
+export interface EventPillsRowProps<T extends EventPillItem = EventPillItem> {
+  events: T[];
   activeEventId?: string | null;
-  onSelectEvent: (event: CalendarEventItem) => void;
-  isLoading?: boolean;
+  onSelectEvent: (event: T) => void;
+  isInitialLoading?: boolean;
+  isFetching?: boolean;
+  title?: string;
+  subtitle?: string;
 }

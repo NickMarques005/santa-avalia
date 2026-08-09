@@ -1,4 +1,4 @@
-import { EventActivity } from "@/shared/types/features/activity/activity.types";
+import { EventActivity } from "@/features/activities/types/activity.types";
 
 export const mockEditEventActivities: EventActivity[] = [
   {
@@ -8,9 +8,12 @@ export const mockEditEventActivities: EventActivity[] = [
     scope: "project",
     eventId: "evt-001",
     message: "Novo projeto 'Sistema de Gestão Acadêmica' foi criado",
-    actorName: "Maria Silva",
+    actor: {
+      id: "user-maria-silva",
+      name: "Maria Silva",
+      username: "mariasilva",
+    },
     severity: "info",
-    isRead: false,
     createdAt: new Date(Date.now() - 1000 * 60 * 30).toISOString(), // 30 min ago
     entity: {
       type: "project",
@@ -27,9 +30,12 @@ export const mockEditEventActivities: EventActivity[] = [
     scope: "evaluation",
     eventId: "evt-001",
     message: "Avaliação 'Prova Final de Matemática' foi publicada",
-    actorName: "João Santos",
+    actor: {
+      id: "user-joao-santos",
+      name: "João Santos",
+      username: "joaosantos",
+    },
     severity: "warning",
-    isRead: false,
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(), // 2h ago
     entity: {
       type: "evaluation",
@@ -47,9 +53,8 @@ export const mockEditEventActivities: EventActivity[] = [
     scope: "manage-user",
     eventId: "evt-001",
     message: "Pedro Oliveira foi adicionado como membro do evento",
-    actorName: "Ana Costa",
+    actor: { id: "user-ana-costa", name: "Ana Costa", username: "anacosta" },
     severity: "info",
-    isRead: true,
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(), // 5h ago
     entity: {
       type: "manage-user",
@@ -63,9 +68,12 @@ export const mockEditEventActivities: EventActivity[] = [
     scope: "form",
     eventId: "evt-001",
     message: "Formulário 'Inscrição Evento 2025' recebeu nova resposta",
-    actorName: "Lucas Ferreira",
+    actor: {
+      id: "user-lucas-ferreira",
+      name: "Lucas Ferreira",
+      username: "lucasferreira",
+    },
     severity: "info",
-    isRead: true,
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(), // 1 day ago
     entity: {
       type: "form",
@@ -82,9 +90,8 @@ export const mockEditEventActivities: EventActivity[] = [
     scope: "form-builder",
     eventId: "evt-001",
     message: "Novo construtor de formulário 'Template Avaliação' foi criado",
-    actorName: "Carla Lima",
+    actor: { id: "user-carla-lima", name: "Carla Lima", username: "carlalima" },
     severity: "info",
-    isRead: true,
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2).toISOString(), // 2 days ago
     entity: {
       type: "form-builder",
@@ -95,31 +102,18 @@ export const mockEditEventActivities: EventActivity[] = [
     },
   },
   {
-    id: "evt-act-6",
-    activityType: "event",
-    kind: "chat-message-sent",
-    scope: "chat",
-    eventId: "evt-001",
-    message: "Nova mensagem no chat do evento",
-    actorName: "Roberto Alves",
-    severity: "info",
-    isRead: false,
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 3).toISOString(), // 3 days ago
-    entity: {
-      type: "chat",
-      label: "Chat Geral",
-    },
-  },
-  {
     id: "evt-act-7",
     activityType: "event",
     kind: "event-settings-updated",
     scope: "event-settings",
     eventId: "evt-001",
     message: "Configurações do evento foram atualizadas",
-    actorName: "Fernanda Rocha",
+    actor: {
+      id: "user-fernanda-rocha",
+      name: "Fernanda Rocha",
+      username: "fernandarocha",
+    },
     severity: "warning",
-    isRead: true,
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 5).toISOString(), // 5 days ago
     entity: {
       type: "event-settings",
@@ -133,9 +127,12 @@ export const mockEditEventActivities: EventActivity[] = [
     scope: "resource",
     eventId: "evt-001",
     message: "Novo recurso 'Manual do Participante.pdf' foi carregado",
-    actorName: "Gabriel Martins",
+    actor: {
+      id: "user-gabriel-martins",
+      name: "Gabriel Martins",
+      username: "gabrielmartins",
+    },
     severity: "info",
-    isRead: true,
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).toISOString(), // 1 week ago
     entity: {
       type: "resource",
@@ -152,9 +149,8 @@ export const mockEditEventActivities: EventActivity[] = [
     scope: "report",
     eventId: "evt-001",
     message: "Relatório 'Participação Mensal' foi gerado",
-    actorName: "Sistema",
+    // gerado pelo sistema — sem actor humano, sem username navegável
     severity: "info",
-    isRead: false,
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 10).toISOString(), // 10 days ago
     entity: {
       type: "report",
@@ -171,9 +167,12 @@ export const mockEditEventActivities: EventActivity[] = [
     scope: "evaluation",
     eventId: "evt-001",
     message: "Nova avaliação 'Quiz Rápido de História' foi criada",
-    actorName: "Paula Mendes",
+    actor: {
+      id: "user-paula-mendes",
+      name: "Paula Mendes",
+      username: "paulamendes",
+    },
     severity: "info",
-    isRead: true,
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 14).toISOString(), // 2 weeks ago
     entity: {
       type: "evaluation",
@@ -191,9 +190,12 @@ export const mockEditEventActivities: EventActivity[] = [
     scope: "project",
     eventId: "evt-001",
     message: "Projeto 'App Mobile Educacional' foi atualizado",
-    actorName: "Ricardo Souza",
+    actor: {
+      id: "user-ricardo-souza",
+      name: "Ricardo Souza",
+      username: "ricardosouza",
+    },
     severity: "info",
-    isRead: true,
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 20).toISOString(), // 20 days ago
     entity: {
       type: "project",
@@ -210,9 +212,8 @@ export const mockEditEventActivities: EventActivity[] = [
     scope: "manage-user",
     eventId: "evt-001",
     message: "Beatriz Campos teve sua função alterada para Coordenador",
-    actorName: "Administrador",
+    actor: { id: "user-admin", name: "Administrador", username: "admin" },
     severity: "warning",
-    isRead: true,
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 25).toISOString(), // 25 days ago
     entity: {
       type: "manage-user",
@@ -222,13 +223,14 @@ export const mockEditEventActivities: EventActivity[] = [
 ];
 
 // Função utilitária para gerar mais atividades para teste
-export function generateMockEditEventActivities(count: number): EventActivity[] {
+export function generateMockEditEventActivities(
+  count: number,
+): EventActivity[] {
   const activities: EventActivity[] = [];
   const kinds: EventActivity["kind"][] = [
     "project-created",
     "evaluation-published",
     "form-submitted",
-    "chat-message-sent",
     "event-settings-updated",
   ];
   const names = ["João", "Maria", "Pedro", "Ana", "Lucas", "Carla", "Roberto"];
@@ -237,6 +239,7 @@ export function generateMockEditEventActivities(count: number): EventActivity[] 
     const kind = kinds[Math.floor(Math.random() * kinds.length)];
     const scope = kind.split("-")[0] as EventActivity["scope"];
     const daysAgo = Math.floor(Math.random() * 60);
+    const actorName = names[Math.floor(Math.random() * names.length)];
 
     activities.push({
       id: `evt-act-gen-${i}`,
@@ -245,10 +248,15 @@ export function generateMockEditEventActivities(count: number): EventActivity[] 
       scope,
       eventId: "evt-001",
       message: `Atividade de teste #${i + 1}`,
-      actorName: names[Math.floor(Math.random() * names.length)],
+      actor: {
+        id: `user-${actorName.toLowerCase()}-${i}`,
+        name: actorName,
+        username: `${actorName.toLowerCase()}${i}`,
+      },
       severity: Math.random() > 0.8 ? "warning" : "info",
-      isRead: Math.random() > 0.3,
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * daysAgo).toISOString(),
+      createdAt: new Date(
+        Date.now() - 1000 * 60 * 60 * 24 * daysAgo,
+      ).toISOString(),
       entity: {
         type: scope,
         label: `Item ${i + 1}`,

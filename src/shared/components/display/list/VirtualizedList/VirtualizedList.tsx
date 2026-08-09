@@ -75,7 +75,9 @@ export default function VirtualizedList<T>({
   const visibilityObserverRef = useRef<IntersectionObserver | null>(null);
   const visibleIndicesSetRef = useRef<Set<number>>(new Set());
   const observedElementsRef = useRef<Map<number, HTMLElement>>(new Map());
+
   const itemsLengthRef = useRef(items.length);
+  
   useEffect(() => {
     itemsLengthRef.current = items.length;
   }, [items.length]);
@@ -384,7 +386,7 @@ export default function VirtualizedList<T>({
             style={{
               paddingBottom: gap,
               boxSizing: "border-box",
-              ...(itemHeight != null ? { height: itemHeight + gap } : {}),
+              ...(itemHeight != null ? { minHeight: itemHeight + gap } : {}),
             }}
           >
             {typeof skeletonItem === "function"
@@ -476,13 +478,12 @@ export default function VirtualizedList<T>({
                     ? (paginatedLoadingComponent ?? <div>Carregando…</div>)
                     : Array.from({ length: paginatedSkeletonCount }).map(
                         (_, i) => {
-                          // fix: ReactNode não é function — envolve em wrapper para renderizar corretamente
                           const resolved = resolvedPaginatedSkeletonItem;
                           if (!resolved) {
                             return (
                               <div
                                 key={i}
-                                style={{ height: itemHeight ?? estimatedItem }}
+                                style={{ minHeight: itemHeight ?? estimatedItem }}
                               />
                             );
                           }
@@ -493,7 +494,7 @@ export default function VirtualizedList<T>({
                           return (
                             <div
                               key={i}
-                              style={{ height: itemHeight ?? estimatedItem }}
+                              style={{ minHeight: itemHeight ?? estimatedItem }}
                             >
                               {node}
                             </div>

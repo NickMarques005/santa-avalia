@@ -1,5 +1,5 @@
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
-import { ProjectStatus } from "@/shared/types/features/project/project.types";
+import { ProjectStatus } from "@/features/projects/types/project.types";
 import { FaCircleCheck, FaFile, FaList, FaSquareXmark } from "react-icons/fa6";
 import { TbPresentationFilled } from "react-icons/tb";
 

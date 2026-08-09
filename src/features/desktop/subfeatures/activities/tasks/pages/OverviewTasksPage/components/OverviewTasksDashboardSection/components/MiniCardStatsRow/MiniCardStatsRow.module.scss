@@ -1,0 +1,29 @@
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    min-width: 0;
+    min-height: 0;
+
+    >* {
+        min-width: 0;
+    }
+}
+
+@include is-tablet-down {
+    .row {
+        gap: 12px;
+    }
+}
+
+@include is-mobile-large-down {
+    .row {
+        gap: 10px;
+    }
+}
+
+@container (max-width: 260px) {
+    .row {
+        grid-template-columns: 1fr;
+    }
+}

@@ -57,6 +57,7 @@ const ChangePasswordSection: FC = () => {
               toggleVariant={showForm ? "glass" : "filled"}
               onToggleClick={handleChangePasswordFormVisibility}
               disabled={!hasPasswordProvider}
+              className={styles.customHeader}
             />
           </>
         )}
@@ -92,6 +93,7 @@ const ChangePasswordSection: FC = () => {
                 loading={isSubmitting}
                 loadingText="Alterando..."
                 width="200px"
+                className={"mobile-full-width-control"}
               >
                 Atualizar senha
               </Button>

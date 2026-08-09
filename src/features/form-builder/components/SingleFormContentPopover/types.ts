@@ -1,4 +1,4 @@
-import { FormStatus } from "@/shared/types/features/form/form.types";
+import { FormStatus } from "@/features/form/types/form.types";
 import { Placement } from "@floating-ui/react";
 import { RefObject } from "react";
 

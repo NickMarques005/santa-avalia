@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { PaginatedResult } from "@/shared/types/api/pagination.types";
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
+import { AcademicEvent } from "@/features/events/types/event.types";
 import { useGetAllEvents } from "@/resources/api/services/event/useGetAllEvents.api";
 import { fetchEventsPage } from "@/resources/api/services/event/helpers/fetchEventsPage.helper.api";
 

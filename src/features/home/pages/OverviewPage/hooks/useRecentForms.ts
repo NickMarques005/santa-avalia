@@ -1,5 +1,5 @@
 import { recentFormsMock } from "@/shared/mocks/formProjectMockData";
-import { RecentFormItemData } from "@/shared/types/features/form/form.item.types";
+import { RecentFormItemData } from "@/features/form/types/form.item.types";
 import { useState, useEffect } from "react";
 
 interface UseRecentFormsReturn {

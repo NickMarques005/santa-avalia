@@ -1,4 +1,4 @@
-import { EventStatus } from "@/shared/types/features/event/event.structure.types";
+import { EventStatus } from "@/features/events/types/event.structure.types";
 export interface EventStatusBadgeProps {
   status: EventStatus;
   isPublished?: boolean;

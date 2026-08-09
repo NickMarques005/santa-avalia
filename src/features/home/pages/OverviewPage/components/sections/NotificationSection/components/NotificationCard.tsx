@@ -1,13 +1,12 @@
 import React from "react";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import styles from "./NotificationCard.module.scss";
-import { NotificationStructure } from "@/shared/types/features/notification/notification.types";
+import { NotificationStructure } from "@/features/notifications/types/notification.types";
 import {
   FaArrowsRotate,
   FaBell,
   FaCalendarDay,
   FaFileLines,
-  FaMessage,
   FaUserPlus,
 } from "react-icons/fa6";
 import { IconType } from "react-icons";
@@ -20,12 +19,6 @@ export interface NotificationTypeConfig {
 }
 
 const TYPE_CONFIG: Record<string, NotificationTypeConfig> = {
-  chat: {
-    icon: FaMessage,
-    bg: "linear-gradient(135deg, #0e7490, #0891b2)",
-    accent: "#0891b2",
-    label: "Mensagem",
-  },
   form: {
     icon: FaFileLines,
     bg: "linear-gradient(135deg, #be123c, #e11d48)",

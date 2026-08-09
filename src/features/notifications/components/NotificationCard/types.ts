@@ -1,4 +1,4 @@
-import { NotificationData } from "@/shared/types/features/notification/notification.types";
+import { NotificationData } from "@/features/notifications/types/notification.types";
 import type { IconType } from "react-icons";
 
 export interface NotificationCardProps {

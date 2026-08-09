@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import baseStyles from "@shared-styles/sections/_desktop-section.module.scss";
+import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./ManageUsersPage.module.scss";
 import ManageUsersHeader from "./components/ManageUsersHeader/ManageUsersHeader";
 import ManageUsersControls from "./components/ManageUsersControls/ManageUsersControls";
@@ -24,7 +24,6 @@ import { useGetPendingAdminRequestCount } from "@/resources/api/services/admin/r
 const ManageUsersPage: React.FC = () => {
   const { isTabletDown, isMobileLargeDown } = useResponsive();
 
-  // Dados e serviços
   const {
     filteredUsers,
     totalUsers,
@@ -46,14 +45,11 @@ const ManageUsersPage: React.FC = () => {
     isUpdating,
   } = useAppUserBehavior();
 
-  // Contagem de solicitações pendentes para o badge
   const { data: pendingRequestData } = useGetPendingAdminRequestCount();
   const pendingRequestCount = pendingRequestData?.data?.pending ?? 0;
 
-  // Seleção — responsabilidade exclusiva de seleção de ids
   const userSelection = useAdminUserSelection();
 
-  // Ações e UI
   const {
     editPanel,
     deletePanel,
@@ -87,7 +83,6 @@ const ManageUsersPage: React.FC = () => {
     isCreating,
     isUpdating,
     onDeleted: (id) => console.log("usuário deletado:", id),
-    // Limpa seleção após bulk delete concluir, mantendo selectionMode ativo
     onDeletedMany: (ids) => {
       userSelection.clearSelection();
       console.log("usuários deletados:", ids);
@@ -96,13 +91,11 @@ const ManageUsersPage: React.FC = () => {
     onCreated: (data) => console.log("usuário criado:", data),
   });
 
-  // Tabela
   const columnVisibilityModel = useMemo(
     () => getManageUsersColumnVisibility({ isTabletDown, isMobileLargeDown }),
     [isTabletDown, isMobileLargeDown],
   );
 
-  // Há algum id selecionado — exibe opção "Limpar seleção" no header da coluna
   const hasSelection = !userSelection.selection.isEmpty;
 
   const columns = useMemo(
@@ -141,8 +134,8 @@ const ManageUsersPage: React.FC = () => {
   const bulkCount = userSelection.selection.count;
 
   return (
-    <section className={baseStyles.container}>
-      <div className={baseStyles.wrapper}>
+    <>
+      <ScreenFrame withBody={false}>
         <div className={styles.usersContainer}>
           <ManageUsersHeader
             title="Gerenciar Usuários"
@@ -188,9 +181,7 @@ const ManageUsersPage: React.FC = () => {
             />
           </div>
         </div>
-      </div>
-
-      {/* Painéis */}
+      </ScreenFrame>
 
       <CreateUserFloatingPanel
         isOpen={createPanel.isOpen}
@@ -217,7 +208,6 @@ const ManageUsersPage: React.FC = () => {
         deletingId={deletingId}
       />
 
-      {/* Painel de confirmação — remoção individual */}
       <ConfirmationFloatingPanel
         isOpen={deletePanel.isOpen}
         onClose={deletePanel.close}
@@ -234,7 +224,6 @@ const ManageUsersPage: React.FC = () => {
         iconSize={32}
       />
 
-      {/* Painel de confirmação — remoção em massa */}
       <ConfirmationFloatingPanel
         isOpen={bulkDeletePanel.isOpen}
         onClose={bulkDeletePanel.close}
@@ -262,7 +251,7 @@ const ManageUsersPage: React.FC = () => {
         isExporting={isExporting}
         initialTheme={selectedTheme}
       />
-    </section>
+    </>
   );
 };
 

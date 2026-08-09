@@ -4,7 +4,7 @@ import MuiBaseTable from "@/shared/mui/components/table/MuiBaseTable";
 import {
   RequestData,
   RequestStatusFilterType,
-} from "@/shared/types/features/request/request.types";
+} from "@/features/request/types/request.types";
 import {
   GridColumnVisibilityModel,
   GridPaginationModel,

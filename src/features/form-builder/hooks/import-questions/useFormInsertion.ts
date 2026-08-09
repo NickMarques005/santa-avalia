@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { Form } from "@/shared/types/features/form/form.types";
+import { Form } from "@/features/form/types/form.types";
 import { getFormsToImportByIds } from "@/shared/mocks/formsToImportQuestionsMockData";
 
 export const useFormInsertion = (selectedFormIds: Set<string>) => {

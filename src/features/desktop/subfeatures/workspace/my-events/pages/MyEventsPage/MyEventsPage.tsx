@@ -1,5 +1,5 @@
 import React from "react";
-import baseStyles from "@shared-styles/sections/_desktop-section.module.scss";
+import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import { useMyEventsService } from "@/shared/hooks/api/event/useMyEventsService";
 import { useMyCalendarEventsService } from "@/shared/hooks/api/event/useMyCalendarEventsService";
 import styles from "./MyEventsPage.module.scss";
@@ -14,6 +14,7 @@ const MyEventsPage: React.FC = () => {
   const {
     sorterControls,
     statusFilterControls,
+    lifecycleFilterControls,
     updatedFilterControls,
     viewToggleControls,
     searchControls,
@@ -36,52 +37,58 @@ const MyEventsPage: React.FC = () => {
     enabled: !isCalendarView, // pausa a listagem paginada enquanto o calendário está ativo
   });
 
+  const calendarLifecycleStatus =
+    lifecycleFilterControls.selected === "all"
+      ? undefined
+      : lifecycleFilterControls.selected;
+
   const {
     calendarEvents,
+    lifecycleCounts,
     awaitingDateEvents,
     awaitingDateMeta,
     isCalendarLoading,
+    isCalendarFetching,
     isAwaitingDateLoading,
     setVisibleRange,
   } = useMyCalendarEventsService({
+    status: calendarLifecycleStatus,
     search: queryParams.search,
     enabled: isCalendarView,
   });
 
   return (
-    <section className={baseStyles.container}>
-      <div className={baseStyles.wrapper}>
-        <MyEventsHeader />
-        <div className={baseStyles.contentBox}>
-          <MyEventsControls
-            sorterControls={sorterControls}
-            filterControls={statusFilterControls}
-            viewToggleControls={viewToggleControls}
-            searchControls={searchControls}
-            updatedFilterControls={updatedFilterControls}
-            counts={counts}
-          />
-          <div className={styles.content}>
-            <MyEventsViewRenderer
-              viewType={viewToggleControls.selected}
-              events={events}
-              initialLoading={isLoading && events.length === 0}
-              hasMore={!!hasNextPage}
-              isLoadingMore={!!isFetchingNextPage}
-              onLoadMore={fetchNextPage}
-              isFilterActive={isFilterActive}
-              calendarEvents={calendarEvents}
-              awaitingDateEvents={awaitingDateEvents}
-              awaitingDateMeta={awaitingDateMeta}
-              draftsCount={counts?.draft}
-              isCalendarLoading={isCalendarLoading}
-              isAwaitingDateLoading={isAwaitingDateLoading}
-              onCalendarRangeChange={setVisibleRange}
-            />
-          </div>
-        </div>
+    <ScreenFrame header={<MyEventsHeader />}>
+      <MyEventsControls
+        sorterControls={sorterControls}
+        filterControls={statusFilterControls}
+        lifecycleFilterControls={lifecycleFilterControls}
+        viewToggleControls={viewToggleControls}
+        searchControls={searchControls}
+        updatedFilterControls={updatedFilterControls}
+        counts={counts}
+        lifecycleCounts={lifecycleCounts}
+      />
+      <div className={styles.content}>
+        <MyEventsViewRenderer
+          viewType={viewToggleControls.selected}
+          events={events}
+          initialLoading={isLoading && events.length === 0}
+          hasMore={!!hasNextPage}
+          isLoadingMore={!!isFetchingNextPage}
+          onLoadMore={fetchNextPage}
+          isFilterActive={isFilterActive}
+          calendarEvents={calendarEvents}
+          awaitingDateEvents={awaitingDateEvents}
+          awaitingDateMeta={awaitingDateMeta}
+          draftsCount={counts?.draft}
+          isCalendarLoading={isCalendarLoading}
+          isCalendarFetching={isCalendarFetching}
+          isAwaitingDateLoading={isAwaitingDateLoading}
+          onCalendarRangeChange={setVisibleRange}
+        />
       </div>
-    </section>
+    </ScreenFrame>
   );
 };
 

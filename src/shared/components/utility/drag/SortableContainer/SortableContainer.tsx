@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   DndContext,
   closestCenter,
@@ -6,6 +7,8 @@ import {
   useSensor,
   useSensors,
   DragEndEvent,
+  DragStartEvent,
+  DragOverlay,
   type Modifier,
 } from "@dnd-kit/core";
 import {
@@ -29,7 +32,10 @@ const SortableContainer = <T extends SortableItem>({
   dragActivationDistance = 8,
   axis = "both",
   limitToParentElement = true,
+  renderOverlay,
 }: SortableContainerProps<T>) => {
+  const [activeId, setActiveId] = useState<string | number | null>(null);
+
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
@@ -38,11 +44,16 @@ const SortableContainer = <T extends SortableItem>({
     }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
-    })
+    }),
   );
+
+  const handleDragStart = (event: DragStartEvent) => {
+    setActiveId(event.active.id);
+  };
 
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
+    setActiveId(null);
 
     if (!over || active.id === over.id) {
       return;
@@ -57,7 +68,10 @@ const SortableContainer = <T extends SortableItem>({
     }
   };
 
-  // Modificadores do dragging
+  const handleDragCancel = () => {
+    setActiveId(null);
+  };
+
   const modifiers: Modifier[] = [];
 
   if (limitToParentElement) {
@@ -70,11 +84,16 @@ const SortableContainer = <T extends SortableItem>({
     modifiers.push(restrictToHorizontalAxis);
   }
 
+  const activeItem =
+    activeId != null ? items.find((item) => item.id === activeId) : null;
+
   return (
     <DndContext
       sensors={sensors}
       collisionDetection={closestCenter}
+      onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
+      onDragCancel={handleDragCancel}
       modifiers={modifiers}
     >
       <SortableContext
@@ -83,6 +102,12 @@ const SortableContainer = <T extends SortableItem>({
       >
         {children}
       </SortableContext>
+
+      {renderOverlay && (
+        <DragOverlay>
+          {activeItem ? renderOverlay(activeItem) : null}
+        </DragOverlay>
+      )}
     </DndContext>
   );
 };

@@ -4,12 +4,12 @@ import { useExportPanel } from "@/features/export/hooks/useExportPanel";
 import { useUserEditActions } from "./actions/useUserEditActions";
 import { useUserDeleteActions } from "./actions/useUserDeleteActions";
 import { useUserCreateActions } from "./actions/useUserCreateActions";
-import type { AppUser } from "@/shared/types/user/user.types";
+import type { AppUser } from "@/features/user/types/user.types";
 import type {
   AdminUser,
   CreateAdminUserPayload,
   UpdateAdminUserPayload,
-} from "@/shared/types/features/admin/adminUser.types";
+} from "@/features/admin/types/adminUser.types";
 import type { Response } from "@/shared/types/api/response.types";
 import type { EditUserFormValues } from "@/features/admin/components/EditUserFloatingPanel/types";
 import type { CreateUserFormValues } from "@/features/admin/components/CreateUserFloatingPanel/types";

@@ -38,7 +38,12 @@ const SortableItem = ({
         setNodeRef(el);
         if (onMountRef) onMountRef(el);
       }}
-      className={clsx(styles.sortableItem, wrapperClassName, isDragging && styles.dragging, className)}
+      className={clsx(
+        styles.sortableItem,
+        wrapperClassName,
+        isDragging && styles.dragging,
+        className,
+      )}
       style={mergedStyle}
       data-sortable-id={id}
       aria-roledescription="item arrastável"
@@ -56,8 +61,20 @@ const SortableItem = ({
                 {...attributes}
                 {...listeners}
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path d="M10 6h.01M14 6h.01M10 11h.01M14 11h.01M10 16h.01M14 16h.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden
+                >
+                  <path
+                    d="M10 6h.01M14 6h.01M10 11h.01M14 11h.01M10 16h.01M14 16h.01"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </button>
             )}
@@ -72,7 +89,7 @@ const SortableItem = ({
       )}
     </div>
   );
-}
+};
 
 export default SortableItem;
 

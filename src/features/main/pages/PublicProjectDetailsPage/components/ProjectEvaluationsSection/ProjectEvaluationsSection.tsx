@@ -1,8 +1,8 @@
 import React from "react";
 import styles from "./ProjectEvaluationsSection.module.scss";
 import MidSection from "@/shared/components/composition/section/MidSection";
-import { ProjectCompactEvaluation } from "@/shared/types/features/project/public-project.types";
-import ProjectEvaluationCard from "@/shared/components/display/card/evaluation/ProjectEvaluationCard";
+import { ProjectCompactEvaluation } from "@/features/projects/types/public-project.types";
+import ProjectEvaluationCard from "@/features/evaluations/components/_cards/ProjectEvaluationCard";
 import { LuClipboardList } from "react-icons/lu";
 interface ProjectEvaluationsSectionProps {
   evaluations: ProjectCompactEvaluation[];

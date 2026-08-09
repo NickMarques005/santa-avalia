@@ -15,7 +15,7 @@ import { useNotificationAutoRead } from "@/features/notifications/hooks/useNotif
 import { TbSettings2 } from "react-icons/tb";
 import { LuX } from "react-icons/lu";
 import VirtualizedList from "@/shared/components/display/list/VirtualizedList";
-import { NotificationData } from "@/shared/types/features/notification/notification.types";
+import { NotificationData } from "@/features/notifications/types/notification.types";
 import { notificationReadOptions } from "@/shared/constants/options/filter/notification/NotificationFilter.options";
 import { SkeletonCardList } from "@/shared/components/feedback/skeleton";
 import RefreshButton from "@/shared/components/controls/toggle/button/RefreshButton";

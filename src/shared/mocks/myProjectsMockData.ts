@@ -1,4 +1,4 @@
-import { Project } from "@/shared/types/features/project/project.types";
+import { Project } from "@/features/projects/types/project.types";
 
 export const mockMyProjects: Project[] = [
   {

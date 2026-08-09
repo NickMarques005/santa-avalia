@@ -1,5 +1,5 @@
 import React from "react";
-import baseStyles from "@shared-styles/sections/_desktop-section.module.scss";
+import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./CurrentEventViewLayout.module.scss";
 import { Outlet } from "react-router-dom";
 import CurrentEventViewHeader from "../components/CurrentEventViewHeader";
@@ -40,9 +40,9 @@ const CurrentEventViewLayout: React.FC = () => {
   };
 
   return (
-    <section className={baseStyles.container}>
-      <div className={baseStyles.wrapper}>
-        {!error && (
+    <ScreenFrame
+      header={
+        !error && (
           <CurrentEventViewHeader
             eventView={eventView}
             isLoading={isLoading}
@@ -51,13 +51,11 @@ const CurrentEventViewLayout: React.FC = () => {
             onShare={handleShareEvent}
             onSave={handleSaveEvent}
           />
-        )}
-
-        <div className={baseStyles.contentBox}>
-          <div className={styles.contentArea}>{renderContent()}</div>
-        </div>
-      </div>
-    </section>
+        )
+      }
+    >
+      <div className={styles.contentArea}>{renderContent()}</div>
+    </ScreenFrame>
   );
 };
 

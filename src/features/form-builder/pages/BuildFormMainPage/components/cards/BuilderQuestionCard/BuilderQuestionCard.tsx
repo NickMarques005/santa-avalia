@@ -1,9 +1,9 @@
 import React, { useCallback } from "react";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
-import { isFormQuestion } from "@/shared/types/features/form/form-content.types";
+import { isFormQuestion } from "@/features/form/types/form-content.types";
 import { BuilderQuestionCardProps } from "./types";
 import { useFormContentFeature } from "@/features/form-builder/contexts/FormContentFeatureContext";
-import { FormQuestionFeature } from "@/shared/types/features/form/form-feature.types";
+import { FormQuestionFeature } from "@/features/form/types/form-feature.types";
 import BuilderContentItemBaseCard from "../BuilderContentItemBaseCard";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 

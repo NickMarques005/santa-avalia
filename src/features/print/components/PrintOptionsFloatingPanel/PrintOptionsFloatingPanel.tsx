@@ -5,7 +5,7 @@ import PrintOptionsContent from "./components/PrintOptionsContent";
 import PrintOptionsFooter from "./components/PrintOptionsFooter";
 import { useFormPrintingHandling } from "@/features/form-builder/hooks/main-menu/useFormPrintingHandling";
 import { usePrint } from "@/app/contexts/global/feature/PrintContext";
-import { FormPrintOptions } from "@/shared/types/features/form/form-print.types";
+import { FormPrintOptions } from "@/features/form/types/form-print.types";
 import styles from "./PrintOptionsFloatingPanel.module.scss";
 import { PrintOptionsFloatingPanelProps } from "./types";
 

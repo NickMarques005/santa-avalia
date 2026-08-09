@@ -8,6 +8,13 @@ export interface FilterOption<T = string> {
   count?: number;
 }
 
+export interface FilterCardOption<T extends string = string> {
+  value: T;
+  label: string;
+  color: string;
+  icon?: React.FC<{ active?: boolean }> | IconType;
+}
+
 export interface FilterControls<T = string> {
   selected: T | undefined;
   onChange: (value: T | undefined) => void;

@@ -1,6 +1,6 @@
 import { UseFormReturn } from "react-hook-form";
 import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
-import { EventMember } from "@/shared/types/features/event/event.types";
+import { EventMember } from "@/features/events/types/event.types";
 
 export interface CreateEventFormContextValue {
   methods: UseFormReturn<CreateEventFormValues>;

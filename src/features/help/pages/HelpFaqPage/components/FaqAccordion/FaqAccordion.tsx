@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styles from "./FaqAccordion.module.scss";
-import { HelpFaqItem } from "@/shared/types/features/help/help-faq.types";
+import { HelpFaqItem } from "@/features/help/types/help-faq.types";
 import { LuChevronDown, LuChevronUp, LuExternalLink } from "react-icons/lu";
 
 interface FaqAccordionProps {

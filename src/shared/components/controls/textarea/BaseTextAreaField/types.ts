@@ -1,3 +1,4 @@
+import { InputFontSize } from "@/shared/types/components/input.types";
 import React from "react";
 
 export interface BaseTextAreaFieldProps extends Omit<
@@ -9,4 +10,6 @@ export interface BaseTextAreaFieldProps extends Omit<
   minHeight?: string | number;
   style?: React.CSSProperties;
   resizable?: boolean;
+  fontSize?: InputFontSize;
+  textareaClassName?: string;
 }

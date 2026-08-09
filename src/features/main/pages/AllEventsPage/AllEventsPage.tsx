@@ -6,7 +6,7 @@ import AllEventsGrid from "./components/AllEventsGrid/AllEventsGrid";
 import { useAllEventsFilters } from "./hooks/useAllEventsFilters";
 import { useAllEventsSearch } from "./hooks/useAllEventsSearch";
 import { useAllEventsPagination } from "./hooks/useAllEventsPagination";
-import { PublicEventItem } from "@/shared/types/features/event/event.item.types";
+import { PublicEventItem } from "@/features/events/types/event.item.types";
 import {
   mockInProgressEvents,
   mockUpcomingEvents,
@@ -14,7 +14,6 @@ import {
 } from "@/shared/mocks/publicEventsMockData";
 import { LuCalendarDays } from "react-icons/lu";
 
-// ─── Dataset local (substituir por chamada de API futuramente) ────────────────
 const ALL_PUBLIC_EVENTS: PublicEventItem[] = [
   ...mockInProgressEvents,
   ...mockUpcomingEvents,
@@ -91,7 +90,6 @@ const AllEventsPage: React.FC = () => {
 
   return (
     <div className={styles.mainContainer}>
-      {/* Cabeçalho */}
       <div className={styles.headerWrapper}>
         <div className={styles.header}>
           <div className={styles.topRow}>

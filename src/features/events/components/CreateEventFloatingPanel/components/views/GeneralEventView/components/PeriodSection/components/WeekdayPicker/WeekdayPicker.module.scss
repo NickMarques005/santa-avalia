@@ -2,7 +2,7 @@
   display: flex;
   gap: 0.5rem;
   align-items: center;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   background: transparent;
   padding: 0.25rem;
 }
@@ -23,8 +23,8 @@
   padding: 0 10px;
   border-radius: 10px;
 
-  font-weight: 600;
-  font-size: 0.85rem;
+  font-weight: 500;
+  font-size: 0.875rem;
   line-height: 1;
   color: #374151;
   background: #ffffff;
@@ -49,16 +49,15 @@
 }
 
 .active {
-  color: #fff !important;
-  background: linear-gradient(180deg, #7B2629 0%, #5f1b1d 100%);
-  border-color: rgba(123, 38, 41, 0.9);
-  box-shadow: 0 8px 28px rgba(123, 38, 41, 0.12);
+  color: #e10000 !important;
+  background: #fcdbdc;
+  box-shadow: 0 8px 28px rgba(187, 43, 48, 0.05);
   transform: translateY(0);
 }
 
 .weekend {
   background: #fff7f6;
-  color: #6b1a1a;
+  color: #de1515;
   border-color: rgba(219, 90, 90, 0.12);
 }
 

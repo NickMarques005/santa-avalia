@@ -2,7 +2,6 @@ import { useMultiToggle } from "@/shared/hooks/toggle/useMultiToggle";
 
 export type HeaderToggleKeys =
   | "menu"
-  | "chat"
   | "notifications"
   | "account"
   | "auth"
@@ -30,7 +29,6 @@ export const useMainPageHeaderBehavior = () => {
 
   return {
     mainMenu: make("menu"),
-    chat: make("chat"),
     notifications: make("notifications"),
     account: make("account"),
     auth: make("auth"),

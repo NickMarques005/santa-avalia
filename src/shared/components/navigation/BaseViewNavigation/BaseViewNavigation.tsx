@@ -39,12 +39,6 @@ const getAnimationVariants = (
     exit: { x: -20 * direction, y: -12, scale: 0.995, opacity: 0 },
     transition: { duration: 0.26, ease: "easeInOut" },
   };
-  const chatStyle = {
-    initial: { x: 120 * direction, opacity: 0 },
-    animate: { x: 0, opacity: 1 },
-    exit: { x: -120 * direction, opacity: 0 },
-    transition: { type: "spring", stiffness: 300, damping: 30, mass: 0.6 },
-  };
 
   switch (preset) {
     case "fade":
@@ -53,8 +47,6 @@ const getAnimationVariants = (
       return baseScale;
     case "stack":
       return baseStack;
-    case "chat":
-      return chatStyle;
     case "slide":
     default:
       return baseSlide;

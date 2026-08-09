@@ -1,4 +1,4 @@
-import { ReportTemplate } from "@/shared/types/features/report/report.types";
+import { ReportTemplate } from "@/features/reports/types/report.types";
 
 export interface MobileReportTemplateListProps {
     reportTemplates: ReportTemplate[];

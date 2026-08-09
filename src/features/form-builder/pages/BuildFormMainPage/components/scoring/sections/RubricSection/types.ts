@@ -1,4 +1,4 @@
-import { RubricLevel } from "@/shared/types/features/form/form-scoring.types";
+import { RubricLevel } from "@/features/form/types/form-scoring.types";
 
 export interface RubricSectionProps {
   sectionId: string;

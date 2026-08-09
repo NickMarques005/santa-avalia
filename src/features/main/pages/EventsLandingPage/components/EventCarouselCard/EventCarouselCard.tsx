@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import styles from "./EventCarouselCard.module.scss";
-import { UpcomingPublicEventItem } from "@/shared/types/features/event/event.item.types";
+import { UpcomingPublicEventItem } from "@/features/events/types/event.item.types";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
 import { EventCarouselCardProps } from "./types";
 import { LuClock, LuMapPin } from "react-icons/lu";

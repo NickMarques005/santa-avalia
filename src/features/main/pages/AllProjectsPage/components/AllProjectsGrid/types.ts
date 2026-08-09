@@ -1,4 +1,4 @@
-import { PublicProjectItemData } from "@/shared/types/features/project/project.item.types";
+import { PublicProjectItemData } from "@/features/projects/types/project.item.types";
 
 export interface AllProjectsGridProps {
   projects: PublicProjectItemData[];

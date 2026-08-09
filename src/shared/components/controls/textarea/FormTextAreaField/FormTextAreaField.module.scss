@@ -54,10 +54,9 @@ $theme-borders: (
     position: relative;
     display: flex;
     align-items: stretch;
-    border-radius: 8px;
     border: 2px solid #e0e0e0;
     background-color: #f3f3f3;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, border-radius 0.2s ease;
     box-sizing: border-box;
 
     &:hover {
@@ -71,6 +70,22 @@ $theme-borders: (
     &.variant-flat {
         border: 2px solid transparent;
     }
+}
+
+.radius-square {
+    border-radius: $radius-square;
+}
+
+.radius-rounded {
+    border-radius: $radius-rounded;
+}
+
+.radius-pill {
+    border-radius: $radius-pill;
+}
+
+.radius-circle {
+    border-radius: $radius-circle;
 }
 
 .fullHeight {
@@ -126,7 +141,6 @@ $theme-borders: (
     .textareaWrapper {
         background-color: rgba(36, 45, 84, 0.5);
         border-color: transparent;
-        border-radius: 9px;
 
         &:hover {
             border-color: transparent;
@@ -136,7 +150,7 @@ $theme-borders: (
             content: "";
             position: absolute;
             inset: 0;
-            border-radius: 9px;
+            border-radius: inherit;
             padding: 1.5px;
             background: linear-gradient(120deg,
                     rgba(255, 40, 68, 0.55) 0%,
@@ -178,7 +192,6 @@ $theme-borders: (
     .textareaWrapper {
         background-color: rgba(240, 74, 74, 0.07);
         border-color: rgba(240, 74, 74, 0.25);
-        border-radius: 8px;
 
         &:hover {
             border-color: rgba(240, 74, 74, 0.4);
@@ -188,7 +201,7 @@ $theme-borders: (
             content: "";
             position: absolute;
             inset: 0;
-            border-radius: 8px;
+            border-radius: inherit;
             padding: 1.5px;
             background: linear-gradient(120deg,
                     rgba(240, 74, 74, 0.8) 0%,
@@ -230,7 +243,6 @@ $theme-borders: (
     .textareaWrapper {
         background-color: rgba(96, 144, 255, 0.07);
         border-color: rgba(96, 144, 255, 0.25);
-        border-radius: 8px;
 
         &:hover {
             border-color: rgba(96, 144, 255, 0.4);
@@ -240,7 +252,7 @@ $theme-borders: (
             content: "";
             position: absolute;
             inset: 0;
-            border-radius: 8px;
+            border-radius: inherit;
             padding: 1.5px;
             background: linear-gradient(120deg,
                     rgba(96, 144, 255, 0.8) 0%,

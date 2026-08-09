@@ -1,4 +1,4 @@
-import { ActiveEvaluationItem } from "../types/features/evaluation/evaluation.item.types";
+import { ActiveEvaluationItem } from "../../features/evaluations/types/evaluation.item.types";
 
 /**
  * Simulates GET /dashboard/evaluations/active

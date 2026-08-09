@@ -7,7 +7,7 @@ import {
   NOTIFICATION_UNREAD_COUNT_QUERY_KEY,
 } from "@/resources/api/services/notification/useGetNotificationUnreadCount.api";
 import { useSocket } from "../../realtime/SocketContext";
-import { NotificationData } from "@/shared/types/features/notification/notification.types";
+import { NotificationData } from "@/features/notifications/types/notification.types";
 import type { Response } from "@/shared/types/api/response.types";
 
 interface NotificationsProviderProps {

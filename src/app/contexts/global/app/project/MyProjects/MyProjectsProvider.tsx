@@ -1,7 +1,7 @@
 import React, { useReducer, useEffect } from "react";
 import { MyProjectsContext } from "./MyProjectsContext";
 import { MyProjectsAction, MyProjectsState } from "./types";
-import { Project } from "@/shared/types/features/project/project.types";
+import { Project } from "@/features/projects/types/project.types";
 import { mockMyProjects } from "@/shared/mocks/myProjectsMockData";
 
 const initialState: MyProjectsState = {

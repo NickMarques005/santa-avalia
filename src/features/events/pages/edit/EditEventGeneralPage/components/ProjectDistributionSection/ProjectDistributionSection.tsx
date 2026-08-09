@@ -8,7 +8,7 @@ import {
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import styles from "./ProjectDistributionSection.module.scss";
 import { ProjectDistributionSectionProps } from "./types";
-import { ProjectDistributionItem } from "@/shared/types/features/event/event-project.types";
+import { ProjectDistributionItem } from "@/features/events/types/event-project.types";
 
 const STATUS_GRADIENTS: Record<string, [string, string]> = {
   evaluated: ["#8b1556", "#ce2b5c"],

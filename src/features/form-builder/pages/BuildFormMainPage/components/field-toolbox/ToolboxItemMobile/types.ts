@@ -1,4 +1,4 @@
-import { FormQuestionType } from "@/shared/types/features/form/form-question-config.types";
+import { FormQuestionType } from "@/features/form/types/form-question-config.types";
 export interface ToolboxItemMobileProps {
   type: FormQuestionType;
   label: string;

@@ -2,7 +2,7 @@ import React from "react";
 import HomeCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import styles from "./ChecklistSection.module.scss";
 import { ChecklistSectionProps } from "./types";
-import ChecklistTaskCard from "@/shared/components/display/card/task/ChecklistTaskCard";
+import ChecklistTaskCard from "@/features/tasks/components/_cards/ChecklistTaskCard";
 
 const ChecklistSection: React.FC<ChecklistSectionProps> = ({ tasks }) => {
     const done = tasks.filter((t) => t.completed).length;

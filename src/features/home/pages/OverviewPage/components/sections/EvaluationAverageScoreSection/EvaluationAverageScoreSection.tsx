@@ -14,7 +14,7 @@ import {
 import HomeCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import ChartTooltip from "@/shared/components/overlay/tooltip/ChartTooltip/ChartTooltip";
 import ComboBox from "@/shared/components/overlay/dropdown/ComboBox";
-import { MAX_COMPARABLE_EVENTS } from "@/shared/types/features/event/event-average-score.types";
+import { MAX_COMPARABLE_EVENTS } from "@/features/events/types/event-average-score.types";
 import { useContainerSize } from "@/shared/hooks/ui/useContainerSize";
 import AverageLabel from "./components/AverageLabel";
 import styles from "./EvaluationAverageScoreSection.module.scss";

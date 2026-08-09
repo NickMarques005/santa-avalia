@@ -1,5 +1,5 @@
 import React from "react";
-import baseStyles from "@shared-styles/sections/_desktop-section.module.scss";
+import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./CurrentEventLiveLayout.module.scss";
 import { Outlet } from "react-router-dom";
 import CurrentEventLiveHeader from "../components/CurrentEventLiveHeader";
@@ -36,25 +36,21 @@ const CurrentEventLiveLayout: React.FC = () => {
   };
 
   return (
-    <section className={baseStyles.container}>
-      <div className={baseStyles.wrapper}>
-        {!error && (
-          <CurrentEventLiveHeader event={event} isLoading={isLoading} />
-        )}
-
-        <div className={baseStyles.contentBox}>
-          {!isLoading && !error && (
-            <div className={styles.controlsPanel}>
-              <div className={styles.tabsRow}>
-                <CurrentEventLiveTabBar variant="default" />
-              </div>
-            </div>
-          )}
-
-          <div className={styles.contentArea}>{renderContent()}</div>
+    <ScreenFrame
+      header={
+        !error && <CurrentEventLiveHeader event={event} isLoading={isLoading} />
+      }
+    >
+      {!isLoading && !error && (
+        <div className={styles.controlsPanel}>
+          <div className={styles.tabsRow}>
+            <CurrentEventLiveTabBar variant="default" />
+          </div>
         </div>
-      </div>
-    </section>
+      )}
+
+      <div className={styles.contentArea}>{renderContent()}</div>
+    </ScreenFrame>
   );
 };
 

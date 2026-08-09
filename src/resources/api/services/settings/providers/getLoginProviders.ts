@@ -2,7 +2,7 @@
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { SETTINGS_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import { Response } from "@/shared/types/api/response.types";
-import { ResponseGetLoginProvidersValues } from "@/shared/types/features/settings/login-methods/settingsLoginMethods.types.types";
+import { ResponseGetLoginProvidersValues } from "@/features/settings/types/settingsLoginMethods.types";
 
 export const useGetLoginProviders = () => {
   return useRequestQuery<Response<ResponseGetLoginProvidersValues>>(

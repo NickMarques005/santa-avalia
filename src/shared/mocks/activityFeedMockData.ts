@@ -1,4 +1,4 @@
-import { FeedActivity } from "../types/features/activity/activity.types";
+import { FeedActivity } from "../../features/activities/types/activity.types";
 
 export const mockActivityFeed: FeedActivity[] = [
   {
@@ -86,10 +86,10 @@ export const mockActivityFeed: FeedActivity[] = [
     message: "Novo comentário no formulário de feedback.",
     createdAt: "2025-06-03T11:10:00.000Z",
     isRead: false,
-    entity: { type: "form-chat", id: "c1", label: "Feedback - Formulário" },
+    entity: { type: "form-comment", id: "c1", label: "Feedback - Formulário" },
     actorName: "Ana Souza",
     severity: "info",
-    link: "/app/forms/f-feedback/chat/c1",
+    link: "/app/forms/f-feedback/comments/c1",
   },
   {
     id: "af-009",

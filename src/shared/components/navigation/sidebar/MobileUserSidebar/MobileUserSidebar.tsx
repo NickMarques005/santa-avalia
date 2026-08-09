@@ -7,10 +7,10 @@ import { userMainSidebarOptions } from "@/shared/constants/options/sidebar/UserM
 import MobileUserHeader from "./components/MobileUserSidebarHeader";
 import MobileUserMenu from "./components/MobileUserSidebarMenu/MobileUserSidebarMenu";
 import BaseDivider from "../../../primitives/divider/BaseDivider";
-import { useSignOut } from "@/shared/hooks/auth/useSignOutHandler";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useUserOptionHandler } from "@/shared/hooks/options/useUserOptionHandler";
 import { useOverlayWidth } from "@/shared/hooks/ui/useOverlayWidth";
+import { useSignOut } from "@/app/contexts/global/auth/SignOutContext/useSignOut";
 
 const MobileUserSidebar: React.FC<MobileUserSidebarProps> = ({
     isOpen,
@@ -23,8 +23,6 @@ const MobileUserSidebar: React.FC<MobileUserSidebarProps> = ({
     closeOnEsc = true,
     userRole,
     variant = "dark",
-    onChatToggle,
-    isChatOpen,
     onNotificationsToggle,
     isNotificationsOpen,
 }) => {
@@ -73,8 +71,6 @@ const MobileUserSidebar: React.FC<MobileUserSidebarProps> = ({
                         username={username}
                         accountImageUri={accountImageUri}
                         variant={variant}
-                        onChatToggle={onChatToggle}
-                        isChatOpen={isChatOpen}
                         onNotificationsToggle={onNotificationsToggle}
                         isNotificationsOpen={isNotificationsOpen}
                     />

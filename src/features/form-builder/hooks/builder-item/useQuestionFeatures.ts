@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import { FormQuestionType } from "@/shared/types/features/form/form.types";
+import { FormQuestionType } from "@/features/form/types/form.types";
 import { getQuestionFeatures } from "@/shared/constants/options/dropdown/form-builder/builderQuestionFeaturesActionDropdown.options";
-import { FormQuestionFeature } from "@/shared/types/features/form/form-question-config.types";
+import { FormQuestionFeature } from "@/features/form/types/form-question-config.types";
 
 export interface UseQuestionFeaturesArgs {
   questionType: FormQuestionType;

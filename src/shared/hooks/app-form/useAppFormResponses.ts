@@ -2,7 +2,7 @@ import { useState, useCallback } from "react";
 import {
   FormResponses,
   QuestionResponseValue,
-} from "@/shared/types/features/form/form.response.types";
+} from "@/features/form/types/form.response.types";
 
 interface UseAppFormResponsesOptions {
   initialResponses?: FormResponses;

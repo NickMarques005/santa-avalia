@@ -1,0 +1,23 @@
+.groupWrap {
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+.grow {
+    flex-shrink: 1;
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+}
+
+.spacingContent {
+    justify-content: space-between;
+}
+
+.wrap {
+    flex-wrap: wrap;
+}

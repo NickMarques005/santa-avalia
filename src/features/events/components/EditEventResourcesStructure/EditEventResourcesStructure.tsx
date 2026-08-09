@@ -1,54 +1,102 @@
 import React, { useMemo } from "react";
-import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
+import clsx from "clsx";
 import styles from "./EditEventResourcesStructure.module.scss";
 import pageStyles from "../../pages/edit/EditEventPages.module.scss";
-import SectionHeader from "@/shared/components/composition/section/SectionHeader";
-import NavBar from "@/shared/components/navigation/nav-bar/NavBar/NavBar";
+import PageSectionHeader from "@/shared/components/composition/section/PageSectionHeader";
+import AppRouteBreadcrumb from "@/shared/components/navigation/breadcrumb/AppRouteBreadcrumb";
+import { BREADCRUMB_HIDDEN } from "@/shared/constants/component/breadcrumb.values";
 import { RelativeResourcePaths } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
-import {
-  editResourceNavOptions,
-  EditResourceNavType,
-} from "@/shared/constants/options/navbar/editResourceNav.options";
-import { EventPaths } from "@/shared/constants/paths/app/event/eventPaths";
 import { CurrentEventEditPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
 import AppPaths from "@/shared/constants/paths/app/appPaths";
-import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
-import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
-import { eventResourceActionDropdownOptions } from "@/shared/constants/options/dropdown/event/eventResourceActionDropdown.options";
+import { EventPaths } from "@/shared/constants/paths/app/event/eventPaths";
+import { EditResourceTabType } from "@/shared/constants/options/tabs/event/editResourceTab.options";
 import ComponentFixedWrapper from "@/shared/components/composition/wrapper/ComponentFixedWrapper";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useCurrentEvent } from "../../contexts/CurrentEventContext";
 import { useCreateEventResource } from "../../hooks/useCreateEventResource";
+import EditEventResourceTabBar from "./components/EditEventResourceTabBar/EditEventResourceTabBar";
+import ResourceActionsRenderer from "./components/ResourceActionsRenderer/ResourceActionsRenderer";
 import { LuPlus } from "react-icons/lu";
+
+const RESOURCE_PAGE_META: Record<
+  EditResourceTabType,
+  { title: string; description: string }
+> = {
+  overview: {
+    title: "Recursos do Evento",
+    description:
+      "Centralize projetos, disciplinas, forms, avaliações e relatórios vinculados a este evento.",
+  },
+  projects: {
+    title: "Projetos do Evento",
+    description:
+      "Gerencie projetos, equipes, entregas e apresentações vinculadas a este evento.",
+  },
+  disciplines: {
+    title: "Disciplinas do Evento",
+    description:
+      "Gerencie as disciplinas e os professores responsáveis por este evento.",
+  },
+  forms: {
+    title: "Formulários do Evento",
+    description:
+      "Gerencie os formulários de avaliação vinculados a este evento.",
+  },
+  evaluations: {
+    title: "Avaliações do Evento",
+    description:
+      "Acompanhe as avaliações realizadas pelos avaliadores neste evento.",
+  },
+  reports: {
+    title: "Relatórios do Evento",
+    description:
+      "Gere e acompanhe relatórios com métricas e análises deste evento.",
+  },
+};
+
+const BASE_BREADCRUMB_LABEL_MAP: Record<string, string> = {
+  [AppPaths.ROOT]: BREADCRUMB_HIDDEN,
+  [EventPaths.ROOT]: BREADCRUMB_HIDDEN,
+  [CurrentEventEditPaths.EDIT_ROUTE]: BREADCRUMB_HIDDEN,
+  [CurrentEventEditPaths.RESOURCES]: "Recursos",
+  [RelativeResourcePaths.OVERVIEW]: "Visão Geral",
+  [RelativeResourcePaths.PROJECTS]: "Projetos",
+  [RelativeResourcePaths.DISCIPLINES]: "Disciplinas",
+  [RelativeResourcePaths.FORMS]: "Forms",
+  [RelativeResourcePaths.EVALUATIONS]: "Avaliações",
+  [RelativeResourcePaths.REPORTS]: "Relatórios",
+};
 
 const EditEventResourcesStructure: React.FC = () => {
   const location = useLocation();
-  const navigate = useNavigate();
   const { currentEvent } = useCurrentEvent();
-  const { handleCreateEventResource } = useCreateEventResource();
+  const {  handleCreateEventResource } = useCreateEventResource();
   const { isTabletSmallDown } = useResponsive();
-  const activeNav = useMemo((): EditResourceNavType => {
-    const path = location.pathname;
 
-    // Verifica qual recurso está ativo baseado no path
+  const activeTab = useMemo<EditResourceTabType>(() => {
+    const path = location.pathname;
+    if (path.includes(`/${RelativeResourcePaths.PROJECTS}`)) return "projects";
     if (path.includes(`/${RelativeResourcePaths.DISCIPLINES}`))
       return "disciplines";
+    if (path.includes(`/${RelativeResourcePaths.FORMS}`)) return "forms";
     if (path.includes(`/${RelativeResourcePaths.EVALUATIONS}`))
       return "evaluations";
     if (path.includes(`/${RelativeResourcePaths.REPORTS}`)) return "reports";
-    return "projects"; // default
+    return "overview";
   }, [location.pathname]);
-  const handleNavigate = (
-    _value: EditResourceNavType,
-    resourcePath: string,
-  ) => {
-    if (!currentEvent?.event.slug) return;
 
-    // Constrói o path absoluto completo
-    const absolutePath = `/${AppPaths.ROOT}/${EventPaths.ROOT}/${CurrentEventEditPaths.EDIT_ROUTE}/${currentEvent.event.slug}/${CurrentEventEditPaths.RESOURCES}/${resourcePath}`;
-    navigate(absolutePath);
-  };
+  const meta = RESOURCE_PAGE_META[activeTab];
+
+  const breadcrumbLabelMap = useMemo(() => {
+    if (!currentEvent?.event.slug) return BASE_BREADCRUMB_LABEL_MAP;
+    return {
+      ...BASE_BREADCRUMB_LABEL_MAP,
+      [currentEvent.event.slug]: currentEvent.event.name,
+    };
+  }, [currentEvent?.event.slug, currentEvent?.event.name]);
+
   return (
     <>
       {isTabletSmallDown && (
@@ -65,40 +113,33 @@ const EditEventResourcesStructure: React.FC = () => {
           />
         </ComponentFixedWrapper>
       )}
-      <div className={pageStyles.content}>
-        <SectionHeader
-          title="Recursos do Evento"
+      <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>
+        <AppRouteBreadcrumb
+          size="sm"
+          variant="red"
+          labelMap={breadcrumbLabelMap}
+          className={styles.breadcrumb}
+        />
+
+        <PageSectionHeader
+          title={meta.title}
+          description={meta.description}
           rightContent={
-            !isTabletSmallDown && (
-              <ActionDropdown
-                label="Criar Novo Recurso"
-                icon={LuPlus}
-                iconSize={18}
-                buttonVariant="outline"
-                buttonScheme="action"
-                actions={eventResourceActionDropdownOptions}
-                onSelect={handleCreateEventResource}
-                ariaLabel="Criar novo recurso do evento"
-                showChevron={false}
+            !isTabletSmallDown ? (
+              <ResourceActionsRenderer
+                activeTab={activeTab}
+                onCreateResource={handleCreateEventResource}
               />
-            )
+            ) : undefined
           }
         />
 
         <div className={styles.resourceContainer}>
-          <div className={styles.navContainer}>
-            <NavBar
-              options={editResourceNavOptions}
-              activeValue={activeNav}
-              variant="ghost"
-              layout="vertical"
-              onNavigate={handleNavigate}
-            />
+          <div className={styles.tabBarWrap}>
+            <EditEventResourceTabBar />
           </div>
 
-          <CustomWrapper className={styles.wrapper}>
-            <Outlet />
-          </CustomWrapper>
+          <Outlet />
         </div>
       </div>
     </>

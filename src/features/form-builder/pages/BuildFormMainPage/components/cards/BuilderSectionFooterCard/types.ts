@@ -1,5 +1,5 @@
-import { FormThemeColor } from "@/shared/types/features/form/form-theme.types";
-import { SectionEndAction } from "@/shared/types/features/form/form.types";
+import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { SectionEndAction } from "@/features/form/types/form.types";
 
 export interface BuilderSectionFooterCardProps {
   id?: string; // id sortable (section-footer:sectionId)

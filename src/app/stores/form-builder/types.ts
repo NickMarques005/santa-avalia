@@ -3,19 +3,19 @@ import type {
   FormSection,
   FormHeader,
   SectionEndAction,
-} from "@/shared/types/features/form/form.types";
+} from "@/features/form/types/form.types";
 import type {
   FormContent,
   FormQuestion,
   FormTitleDescription,
   FormImage,
-} from "@/shared/types/features/form/form-content.types";
-import type { CompactCollaborator } from "@/shared/types/user/user.types";
-import type { AcademicEvent } from "@/shared/types/features/event/event.types";
-import type { Project } from "@/shared/types/features/project/project.types";
-import type { SelectedBuilderItem, SelectedQuestionOption } from "@/shared/types/features/builder/form-builder-selection.types";
-import { ChoiceOptionItem, FormQuestionType } from "@/shared/types/features/form/form-question-config.types";
-import { ClipboardItem } from "@/shared/types/features/builder/form-builder-clipboard.types";
+} from "@/features/form/types/form-content.types";
+import type { CompactCollaborator } from "@/features/user/types/user.types";
+import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { Project } from "@/features/projects/types/project.types";
+import type { SelectedBuilderItem, SelectedQuestionOption } from "@/features/form-builder/types/form-builder-selection.types";
+import { ChoiceOptionItem, FormQuestionType } from "@/features/form/types/form-question-config.types";
+import { ClipboardItem } from "@/features/form-builder/types/form-builder-clipboard.types";
 import {
   HistoryConfig,
   HistorySlice,
@@ -24,10 +24,10 @@ import {
   FormBuilderHistoryAction,
   FormBuilderSelectionSnapshot,
   FormBuilderSnapshot,
-} from "@/shared/types/features/builder/form-builder-history.types";
-import { FormThemeColor, FormThemeConfig } from "@/shared/types/features/form/form-theme.types";
-import { FormSettings } from "@/shared/types/features/form/form-settings.types";
-import { FormScoringConfig, GridWeightConfig, QuestionRubric, QuestionWeight, RubricLevel, SectionWeight } from "@/shared/types/features/form/form-scoring.types";
+} from "@/features/form-builder/types/form-builder-history.types";
+import { FormThemeColor, FormThemeConfig } from "@/features/form/types/form-theme.types";
+import { FormSettings } from "@/features/form/types/form-settings.types";
+import { FormScoringConfig, GridWeightConfig, QuestionRubric, QuestionWeight, RubricLevel, SectionWeight } from "@/features/form/types/form-scoring.types";
 
 // Slice de dados do formulário
 export type FormDataSlice = Form | null;

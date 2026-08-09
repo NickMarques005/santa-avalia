@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { PublicProjectItemData } from "@/shared/types/features/project/project.item.types";
+import { PublicProjectItemData } from "@/features/projects/types/project.item.types";
 import { useSetSearchParams } from "@/shared/hooks/params/useSearchParam";
 import { stringParam } from "@/shared/lib/params/search-params.serializers";
 import { useSearchParams } from "react-router-dom";

@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelToggle";
-import type { RequestData } from "@/shared/types/features/request/request.types";
+import type { RequestData } from "@/features/request/types/request.types";
 
 interface UseRequestBulkActionsParams {
   requests: RequestData[];

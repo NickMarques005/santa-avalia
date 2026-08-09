@@ -1,105 +1,178 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useMemo } from "react";
 import styles from "./MyActivitiesPage.module.scss";
-import {
-  Activity,
-  ActivityEntityType,
-} from "@/shared/types/features/activity/activity.types";
-import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
-import { getActivityFeedColumns } from "./components/ActivityFeedTableColumns/ActivityFeedTableColumns";
-import useMyActivityFeed from "../../hooks/useMyActivityFeed";
-import ActivityFeedHeaderStats from "./components/ActivityFeedHeaderStats";
-import ActivityFeedToolbar from "./components/ActivityFeedToolbar";
-import ActivityFeedTable from "./components/ActivityFeedTable";
+import { LuInbox, LuSearchX } from "react-icons/lu";
+import { useUser } from "@/app/contexts/global/user/UserContext";
+import { useActivityLastSeen } from "@/features/activities/hooks/useActivityLastSeen";
+import { useMyActivityBehavior } from "./hooks/useMyActivityBehavior";
+import { useMyActivityControls } from "./hooks/useMyActivityControls";
+import { useMyActivityActions } from "./hooks/useMyActivityActions";
+import { useMyActivityResourceNavigation } from "./hooks/useMyActivityResourceNavigation";
+import MyActivityHeaderStats from "./components/MyActivityHeaderStats";
+import MyActivityTypeFilterCards from "./components/MyActivityTypeFilterCards";
+import MyActivityControls from "./components/MyActivityControls";
+import MyActivityFeed from "./components/MyActivityFeed";
+import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
+import { Activity } from "@/features/activities/types/activity.types";
+import { useActivityProfileNavigation } from "@/features/activities/hooks/useActivityProfileNavigation";
+import { generateMockMyActivities } from "@/features/activities/mocks/myActivitiesMockData";
+import { groupActivitiesByPeriod } from "@/features/activities/helpers/activityGrouping.helpers";
 
 const MyActivitiesPage: React.FC = () => {
-  const { fetchActivityFeed, markAllAsRead } = useMyActivityFeed();
-  const columns = getActivityFeedColumns();
+  const { user } = useUser();
+  const allActivities = useMemo(() => generateMockMyActivities(80), []);
 
-  const [query, setQuery] = useState<string>("");
-  const [entityFilter, setEntityFilter] = useState<ActivityEntityType | "all">(
-    "all",
-  );
+  const {
+    localActivities,
+    isRefreshing,
+    isLoadingMore,
+    visibleCount,
+    search,
+    debouncedSearch,
+    onSearchChange,
+    refreshActivities,
+    loadMore,
+    resetPagination,
+  } = useMyActivityBehavior(allActivities, { pageSize: 20 });
 
-  const [total, setTotal] = useState<number>(0);
-  const [unread, setUnread] = useState<number>(0);
-  const [todayCount, setTodayCount] = useState<number>(0);
-  const [lastActivityAt, setLastActivityAt] = useState<string | null>(null);
+  const { lastSeen, markSeenUpTo, markAllSeen } = useActivityLastSeen({
+    userId: user?.id ?? "",
+    scope: "global",
+  });
 
-  // função de cálculo de resumo (demo: solicita uma página grande; no backend crie rota /summary)
-  const computeStats = useCallback(async () => {
-    try {
-      const { rows, total: t } = await fetchActivityFeed({
-        page: 0,
-        pageSize: 2000,
-        sortModel: [],
-        query,
-      });
-      setTotal(t);
+  const { openActivityResource } = useMyActivityResourceNavigation();
+  const { openActorProfile } = useActivityProfileNavigation();
 
-      // unread mock: assumimos que ActivityFeedItem não tem isRead na tipagem — se tiver, use-a
-      const unreadCount = rows.filter((r) => r.isRead === false).length;
-      setUnread(unreadCount);
-
-      // today count
-      const startOfDay = new Date();
-      startOfDay.setHours(0, 0, 0, 0);
-      const today = rows.filter(
-        (r) => new Date(r.createdAt) >= startOfDay,
-      ).length;
-      setTodayCount(today);
-
-      // last activity
-      const last = rows.length ? rows[0].createdAt : null;
-      setLastActivityAt(last ? formatRelativeTimeFromNow(last) : null);
-    } catch (err) {
-      console.error("Erro ao calcular estatísticas de atividades", err);
-    }
-  }, [fetchActivityFeed, query]);
+  const {
+    entityFilter,
+    setEntityFilter,
+    showUnreadOnly,
+    setShowUnreadOnly,
+    unreadCount,
+    unreadInFilterCount,
+    sortOrder,
+    setSortOrder,
+    entityCounts,
+    total,
+    filteredActivities,
+    view,
+    setView,
+  } = useMyActivityControls(localActivities, debouncedSearch, {
+    activityLastSeen: lastSeen,
+  });
 
   useEffect(() => {
-    computeStats();
-  }, [computeStats, entityFilter]);
+    resetPagination();
+  }, [entityFilter, showUnreadOnly, debouncedSearch, resetPagination]);
 
-  const handleRowClick = useCallback((row: Activity) => {
-    console.log("Clicou na atividade:", row.id, row);
-  }, []);
+  const visibleActivities = filteredActivities.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredActivities.length;
+  const groupedActivities = groupActivitiesByPeriod(visibleActivities);
 
-  const handleExport = useCallback(() => {
-    console.log("Exportar atividades - query:", query, "entity:", entityFilter);
-  }, [query, entityFilter]);
+  const handleMarkAsReadRaw = (activity: Activity) =>
+    markSeenUpTo(activity.id, activity.createdAt);
+  const handleMarkAllAsReadRaw = () => {
+    if (filteredActivities.length === 0) return;
+    const latest = filteredActivities.reduce(
+      (l, a) => (new Date(a.createdAt) > new Date(l) ? a.createdAt : l),
+      filteredActivities[0].createdAt,
+    );
+    markAllSeen(latest);
+  };
+
+  const {
+    handleMarkAllRead,
+    handleMarkAsRead,
+    handleExport,
+    handleOpenResource,
+    handleOpenActorProfile,
+    confirmationProps,
+  } = useMyActivityActions({
+    filteredActivities,
+    unreadCount: unreadInFilterCount,
+    onMarkAsRead: handleMarkAsReadRaw,
+    onMarkAllAsRead: handleMarkAllAsReadRaw,
+    onOpenResource: openActivityResource,
+    onOpenActorProfile: openActorProfile,
+  });
+
+  const hasActiveFilters =
+    entityFilter !== "all" || showUnreadOnly || Boolean(debouncedSearch);
 
   return (
-    <div className={styles.view}>
-      <div className={styles.header}>
-        <ActivityFeedHeaderStats
-          total={total}
-          unread={unread}
-          today={todayCount}
-          lastActivityAt={lastActivityAt}
+    <>
+      <MyActivityHeaderStats
+        total={total}
+        unread={unreadCount}
+        today={
+          localActivities.filter((a) => {
+            const d = new Date();
+            d.setHours(0, 0, 0, 0);
+            return new Date(a.createdAt) >= d;
+          }).length
+        }
+        lastActivityAt={localActivities[0]?.createdAt ?? null}
+      />
+
+      <MyActivityTypeFilterCards
+        counts={entityCounts}
+        total={total}
+        selected={entityFilter}
+        onSelect={setEntityFilter}
+      />
+
+      <MyActivityControls
+        search={search}
+        onSearchChange={onSearchChange}
+        showUnreadOnly={showUnreadOnly}
+        onShowUnreadOnlyChange={setShowUnreadOnly}
+        unreadCount={unreadInFilterCount}
+        sortOrder={sortOrder}
+        onSortOrderChange={setSortOrder}
+        onExport={handleExport}
+        onMarkAllRead={handleMarkAllRead}
+        onRefresh={refreshActivities}
+        isRefreshing={isRefreshing}
+        view={view}
+        onViewChange={setView}
+      />
+
+      <div className={styles.listContainer}>
+        <MyActivityFeed
+          view={view}
+          groups={groupedActivities}
+          activityLastSeen={lastSeen}
+          onActivityClick={() => {}}
+          onMarkAsRead={handleMarkAsRead}
+          onOpenResource={handleOpenResource}
+          onOpenActorProfile={handleOpenActorProfile}
+          hasMore={hasMore}
+          isLoadingMore={isLoadingMore}
+          onLoadMore={loadMore}
+          emptyComponent={
+            <EmptyStateFallback
+              icon={
+                hasActiveFilters ? (
+                  <LuSearchX aria-hidden="true" />
+                ) : (
+                  <LuInbox aria-hidden="true" />
+                )
+              }
+              title="Nenhuma atividade encontrada"
+              description={
+                hasActiveFilters
+                  ? "Não há atividades que correspondam aos filtros selecionados."
+                  : "Você ainda não tem atividades registradas."
+              }
+              size="medium"
+              variant="minimal"
+            />
+          }
         />
       </div>
 
-      <div className={styles.tableContent}>
-        <ActivityFeedToolbar
-          query={query}
-          onQueryChange={setQuery}
-          entityFilter={entityFilter}
-          onEntityFilterChange={setEntityFilter}
-          onExport={handleExport}
-          onMarkAllRead={() => markAllAsRead && markAllAsRead()}
-        />
-
-        <ActivityFeedTable
-          columns={columns}
-          fetchRows={fetchActivityFeed}
-          query={query}
-          initialPageSize={10}
-          pageSizeOptions={[10, 25, 50]}
-          onRowClick={handleRowClick}
-          height="100%"
-        />
-      </div>
-    </div>
+      <ConfirmationFloatingPanel {...confirmationProps} />
+    </>
   );
 };
 

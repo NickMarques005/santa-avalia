@@ -1,4 +1,4 @@
-import { PublicProjectItemData } from "@/shared/types/features/project/project.item.types";
+import { PublicProjectItemData } from "@/features/projects/types/project.item.types";
 
 // ─── Semana de Tecnologia e Inovação 2025 (a1b2c3d4) ─────────────────────────
 const projectsSemana: PublicProjectItemData[] = [

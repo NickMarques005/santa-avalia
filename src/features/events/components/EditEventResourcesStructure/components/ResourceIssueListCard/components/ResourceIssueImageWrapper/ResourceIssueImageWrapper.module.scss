@@ -1,0 +1,53 @@
+.wrapper {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    overflow: visible;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    border-radius: 13px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(0.15) contrast(1.02);
+}
+
+.fallback {
+    width: 100%;
+    height: 100%;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3e3636;
+    background: linear-gradient(155deg, #fafaff 0%, #edeaeb 100%);
+    border: 1px solid rgba(128, 125, 125, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.warningBadge {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 3px 8px -1px rgba(17, 17, 17, 0.25);
+}
+
+.warningBadge_warning {
+    background: linear-gradient(155deg, #fbbf24 0%, #d97706 100%);
+}
+
+.warningBadge_danger {
+    background: linear-gradient(155deg, #ef4444 0%, #b91c1c 100%);
+}

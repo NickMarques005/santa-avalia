@@ -4,14 +4,19 @@ import ContentSection from "@/shared/components/composition/section/ContentSecti
 import FormInputField from "@/shared/components/controls/input/FormInputField";
 import FormTextAreaField from "@/shared/components/controls/textarea/FormTextAreaField";
 import styles from "./BasicInfoSection.module.scss";
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import {
+  CreateEventFormValues,
+  createEventSchema,
+} from "@/shared/constants/validations/event/create/createEventSchema";
 import { MdEdit, MdEditCalendar } from "react-icons/md";
 import { LuTrash } from "react-icons/lu";
 import { useImageHandling } from "@/shared/hooks/ui/image/useImageHandling";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
+import { useRequiredFields } from "@/shared/hooks/validation/useRequiredFields";
 
 const BasicInfoSection: React.FC = () => {
   const { control, setValue } = useFormContext<CreateEventFormValues>();
+  const required = useRequiredFields(createEventSchema, ["name"]);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
 
   const { previewUrl, uploading, handleSelectImage, handleRemoveImage } =
@@ -103,16 +108,21 @@ const BasicInfoSection: React.FC = () => {
           <Controller
             control={control}
             name="name"
-            render={({ field }) => (
+            render={({ field, fieldState }) => (
               <FormInputField
+                ref={field.ref}
                 id="name"
                 autoComplete="name"
                 value={field.value}
                 onChange={(e) => field.onChange(e?.target?.value ?? e)}
+                onBlur={field.onBlur}
                 placeholder="Nome do evento"
                 theme={"default"}
                 title={"Nome"}
                 showTitle={true}
+                showErrorBalloon={false}
+                required={required.name}
+                errorMessage={fieldState.error?.message}
               />
             )}
           />

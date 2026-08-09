@@ -1,10 +1,10 @@
 import { SidebarSettingsStructure, SidebarStructure } from "@/shared/types/components/sidebar.types";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import { CompleteSettingsPaths } from "../../paths/app/settings/settingsPaths";
-import { FaCalendarDay, FaChartSimple, FaComments, FaCopy, FaFileZipper, FaListCheck, FaStar } from "react-icons/fa6";
+import { FaCalendarDay, FaChartSimple, FaCopy, FaFileZipper, FaListCheck, FaStar } from "react-icons/fa6";
 import { HiDocumentText } from "react-icons/hi2";
 import { MdLayers, MdTaskAlt } from "react-icons/md";
-import { RiChatAiFill, RiSettingsFill } from "react-icons/ri";
+import { RiSettingsFill } from "react-icons/ri";
 import { TbBellFilled, TbBellRingingFilled } from "react-icons/tb";
 import { BiSolidLayer } from "react-icons/bi";
 
@@ -60,12 +60,6 @@ export const desktopSidebarOptions: SidebarStructure[] = [{
 }];
 export const desktopSidebarSettingsOptions: SidebarSettingsStructure[] = [{
   items: [{
-    label: "Chat",
-    isPressable: true,
-    icon: FaComments,
-    iconActive: RiChatAiFill,
-    key: "chat"
-  }, {
     label: "Notificações",
     isPressable: true,
     icon: TbBellFilled,

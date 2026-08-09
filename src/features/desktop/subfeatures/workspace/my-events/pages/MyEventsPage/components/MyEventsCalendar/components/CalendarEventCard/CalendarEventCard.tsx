@@ -1,20 +1,24 @@
 import {
-  LuArrowRight,
-  LuCalendar,
   LuClock,
   LuMapPin,
-  LuUsers,
+  LuTimer,
+  LuArrowRight,
+  LuRadio,
 } from "react-icons/lu";
-import { Link } from "react-router-dom";
-import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
-import { getEventEditPath } from "@/shared/constants/paths/app/event/eventPaths";
-import { formatHourFromISOString } from "@/shared/utils/date/formatDate";
+import {
+  getEventEditPath,
+  getEventViewPath,
+  getEventLivePath,
+} from "@/shared/constants/paths/app/event/eventPaths";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink/ButtonLink";
 import styles from "./CalendarEventCard.module.scss";
 import { CalendarEventCardProps } from "./types";
 import {
   DRAFT_COLOR,
   getEventColor,
 } from "../../../../constants/eventColor.constants";
+import { getPeriodDisplayData } from "@/features/events/helpers/appEventDisplay";
+import { BiCalendarStar } from "react-icons/bi";
 
 const STATUS_LABELS: Partial<Record<string, string>> = {
   draft: "Rascunho",
@@ -24,15 +28,6 @@ const STATUS_LABELS: Partial<Record<string, string>> = {
   cancelled: "Cancelado",
 };
 
-function formatEventDate(iso?: string | null): string {
-  if (!iso) return "";
-  return new Date(iso).toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-}
-
 const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
   const {
     id,
@@ -40,31 +35,20 @@ const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
     slug,
     status,
     isPublished,
-    startDate,
-    endDate,
+    period,
     locationName,
     imageUrl,
-    memberAvatars,
-    memberCount,
   } = event;
 
   const isDraft = !isPublished;
+  const isLive = status === "in_progress";
   const hasImage = !!imageUrl?.trim();
-  const hasMemberAvatars = !!memberAvatars?.length;
   const color = isDraft ? DRAFT_COLOR : getEventColor(id);
 
-  const dateLabel = startDate ? formatEventDate(startDate) : null;
-  const startTime = startDate ? formatHourFromISOString(startDate) : null;
-  const endTime = endDate ? formatHourFromISOString(endDate) : null;
-  const timeLabel = startTime
-    ? endTime && endTime !== startTime
-      ? `${startTime} – ${endTime}`
-      : startTime
-    : null;
+  const { dateLabel, slotLines, durationLabel } = getPeriodDisplayData(period);
 
   return (
     <div className={styles.card}>
-      {/* Header com imagem de capa ou gradiente */}
       <div className={styles.header}>
         {hasImage ? (
           <img className={styles.headerImage} src={imageUrl!} alt={name} />
@@ -78,8 +62,8 @@ const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
               } as React.CSSProperties
             }
           >
-            <LuCalendar
-              size={36}
+            <BiCalendarStar
+              size={42}
               color={"#fff"}
               className={styles.headerIcon}
             />
@@ -94,15 +78,29 @@ const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
         </div>
       </div>
 
-      {/* Info */}
       <div className={styles.body}>
-        {(dateLabel || timeLabel) && (
+        {dateLabel && (
           <div className={styles.infoRow}>
             <LuClock size={13} className={styles.infoIcon} />
-            <span className={styles.infoText}>
-              {dateLabel}
-              {timeLabel && <> &middot; {timeLabel}</>}
-            </span>
+            <span className={styles.infoText}>{dateLabel}</span>
+          </div>
+        )}
+
+        {slotLines.length > 0 && (
+          <div className={styles.slotsList}>
+            {slotLines.map((slot) => (
+              <span key={slot.slotId} className={styles.slotLine}>
+                {slot.title && `${slot.title}: `}
+                {slot.recurrenceLabel} {slot.timeRangeText}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {durationLabel && (
+          <div className={styles.infoRow}>
+            <LuTimer size={13} className={styles.infoIcon} />
+            <span className={styles.infoText}>{durationLabel} no total</span>
           </div>
         )}
 
@@ -112,43 +110,39 @@ const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
             <span className={styles.infoText}>{locationName}</span>
           </div>
         )}
-
-        {hasMemberAvatars ? (
-          <AvatarGroup
-            size={24}
-            members={memberAvatars!.map((m) => ({
-              id: m.id,
-              name: m.name,
-              avatar: m.avatar ?? undefined,
-            }))}
-            maxVisible={4}
-            label={
-              memberCount
-                ? `${memberCount} membro${memberCount !== 1 ? "s" : ""}`
-                : undefined
-            }
-            style={{ marginTop: 2 }}
-          />
-        ) : typeof memberCount === "number" && memberCount > 0 ? (
-          <div className={styles.infoRow}>
-            <LuUsers size={13} className={styles.infoIcon} />
-            <span className={styles.infoText}>
-              {memberCount} membro{memberCount !== 1 ? "s" : ""}
-            </span>
-          </div>
-        ) : null}
       </div>
 
-      {/* Footer — link de ação */}
       {slug && (
-        <Link
-          to={getEventEditPath(slug)}
-          className={styles.footer}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <span>Gerenciar evento</span>
-          <LuArrowRight size={13} />
-        </Link>
+        <div className={styles.footer}>
+          {isLive ? (
+            <ButtonLink
+              to={getEventLivePath(slug)}
+              variant="outline"
+              scheme="danger"
+              size="xs"
+              leftIcon={LuRadio}
+            >
+              Ao vivo
+            </ButtonLink>
+          ) : (
+            <ButtonLink
+              to={getEventViewPath(slug)}
+              variant="outline"
+              scheme="neutral"
+              size="xs"
+            >
+              Ver
+            </ButtonLink>
+          )}
+          <ButtonLink
+            to={getEventEditPath(slug)}
+            variant="glass"
+            scheme="primary"
+            size="xs"
+          >
+            Gerenciar <LuArrowRight size={14} />
+          </ButtonLink>
+        </div>
       )}
     </div>
   );

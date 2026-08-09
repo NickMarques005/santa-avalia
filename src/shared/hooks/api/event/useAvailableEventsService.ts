@@ -10,7 +10,7 @@ import type { GlobalPeriodFilterValue } from "@/shared/constants/controls/filter
 import {
   mapCategoryToIsPublished,
   mapLifecycleToStatuses,
-} from "@/shared/lib/event/eventFilterMapper";
+} from "@/features/events/helpers/eventFilterMapper";
 
 export interface UseAvailableEventsServiceParams {
   search?: string;

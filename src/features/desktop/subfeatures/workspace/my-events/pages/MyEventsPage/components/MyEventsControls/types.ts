@@ -8,13 +8,18 @@ import type {
   SorterControls,
   ViewToggleControls,
 } from "@/shared/types/controls/control.types";
-import type { MyEventsCounts } from "@/shared/types/features/event/event.item.types";
+import type { MyEventLifecycleCounts, MyEventsCounts } from "@/features/events/types/event.item.types";
+import type {
+  PublicationStatusFilter,
+} from "@/features/events/types/event-controls.types";
 
 export interface MyEventsControlsProps {
   filterControls: FilterControls<MyEventStatusFilterValue>;
+  lifecycleFilterControls: FilterControls<PublicationStatusFilter>;
   sorterControls: SorterControls<GlobalSorterValue>;
   viewToggleControls: ViewToggleControls<RenderViewType>;
   searchControls: SearchInputControls;
   updatedFilterControls: FilterControls<GlobalPeriodFilterValue>;
   counts?: MyEventsCounts;
+  lifecycleCounts?: MyEventLifecycleCounts;
 }

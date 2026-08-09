@@ -6,10 +6,9 @@ import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import {
   NotificationData,
   NotificationType,
-  ChatNotificationData,
   FormNotificationData,
   EventInvitationNotificationData,
-} from "@/shared/types/features/notification/notification.types";
+} from "@/features/notifications/types/notification.types";
 import { notificationTypeOptions } from "./constants/NotificationOptions";
 import styles from "./NotificationCard.module.scss";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
@@ -27,9 +26,6 @@ function resolveActor(
   type: NotificationType,
   content: NotificationData["properties"]["content"],
 ): { name: string; avatarUrl?: string } | null {
-  if (type === "chat") {
-    return (content as ChatNotificationData).sender ?? null;
-  }
   if (type === "form") {
     return (content as FormNotificationData).sender ?? null;
   }

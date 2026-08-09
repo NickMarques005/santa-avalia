@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, useMemo } from "react";
-import { ClipboardMenuActionType } from "@/shared/types/features/builder/form-builder-clipboard.types";
+import { ClipboardMenuActionType } from "@/features/form-builder/types/form-builder-clipboard.types";
 
 export interface SubmenuHandlerReturn {
   activeSubmenu: ClipboardMenuActionType | null;

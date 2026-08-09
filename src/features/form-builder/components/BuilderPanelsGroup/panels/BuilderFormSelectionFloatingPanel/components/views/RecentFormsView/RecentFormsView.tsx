@@ -4,7 +4,7 @@ import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptySt
 import images from "@/shared/utils/ui/images/images";
 import { useFormsSearch } from "../../../hooks/useFormsSearch";
 import { useRecentFormsGrouping } from "../../../hooks/useRecentFormsGrouping";
-import FormSimpleItemCard from "@/shared/components/display/card/form/FormSimpleItemCard";
+import FormSimpleItemCard from "@/features/form/components/_cards/FormSimpleItemCard";
 import FormsSectionLabel from "./components/FormsSectionLabel";
 import CardSelectWrapper from "@/shared/components/controls/select/CardSelectWrapper";
 import { useBuilderFormSelection } from "@/features/form-builder/contexts/BuilderFormSelectionContext/useBuilderFormSelection";

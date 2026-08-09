@@ -11,8 +11,6 @@ const MobileUserSidebarHeader: React.FC<MobileUserSidebarHeaderProps> = ({
   username = "user",
   accountImageUri,
   variant = "dark",
-  onChatToggle,
-  isChatOpen,
   onNotificationsToggle,
   isNotificationsOpen
 }) => {
@@ -43,10 +41,8 @@ const MobileUserSidebarHeader: React.FC<MobileUserSidebarHeaderProps> = ({
           </div>
         </div>
       </div>
-      {isMobileMediumDown && <div className={styles.togglesContainer} role="toolbar" aria-label="Controles de notificação e chat">
+      {isMobileMediumDown && <div className={styles.togglesContainer} role="toolbar" aria-label="Controles de notificação">
           {onNotificationsToggle && <IconToggleButtonWithBadge icon="LuBell" iconSize={20} ariaLabel="Notificações" active={isNotificationsOpen} onClick={onNotificationsToggle} badge={null} variant="ghost" />}
-
-          {onChatToggle && <IconToggleButtonWithBadge icon="LuMessageSquareText" iconSize={20} ariaLabel="Mensagens" active={isChatOpen} onClick={onChatToggle} badge={null} variant="ghost" />}
         </div>}
     </div>;
 };

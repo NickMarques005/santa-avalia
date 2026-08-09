@@ -1,4 +1,4 @@
-import type { Form } from "@/shared/types/features/form/form.types";
+import type { Form } from "@/features/form/types/form.types";
 
 const mockLatestFormBuilderForms: Form[] = [
   {

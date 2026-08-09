@@ -3,7 +3,7 @@ import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelTogg
 import type {
   AdminUser,
   CreateAdminUserPayload,
-} from "@/shared/types/features/admin/adminUser.types";
+} from "@/features/admin/types/adminUser.types";
 import type { Response } from "@/shared/types/api/response.types";
 import type { CreateUserFormValues } from "@/features/admin/components/CreateUserFloatingPanel/types";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";

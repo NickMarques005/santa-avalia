@@ -56,7 +56,6 @@
   justify-content: flex-end;
 }
 
-// Card único, neutro por padrão. No hover, todos assumem o mesmo tom vermelho da marca.
 .statCard {
   position: relative;
   background: #fff;
@@ -125,6 +124,17 @@
   line-height: 1.05;
   letter-spacing: -0.6px;
   display: block;
+  animation: dateColorFlash 0.7s ease-out;
+}
+
+@keyframes dateColorFlash {
+  0% {
+    color: #c62828;
+  }
+
+  100% {
+    color: #111;
+  }
 }
 
 .statLabel {
@@ -206,25 +216,6 @@
   }
 }
 
-.currentDateLabel {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #1f1f1f;
-  text-transform: capitalize;
-  letter-spacing: 0.1px;
-  animation: dateColorFlash 0.7s ease-out;
-}
-
-@keyframes dateColorFlash {
-  0% {
-    color: #c62828;
-  }
-
-  100% {
-    color: #1f1f1f;
-  }
-}
-
 .draftEvent {
   opacity: 0.9;
   filter: saturate(0.75);
@@ -236,7 +227,6 @@
   border-radius: 4px;
 }
 
-// Seção "Aguardando data"
 .awaitingContainer {
   width: 100%;
   background-color: #fff;
@@ -277,7 +267,98 @@
   border-radius: 999px;
 }
 
-// Responsivo
+:global {
+  .fc .fc-scrollgrid-sync-table {
+    table-layout: fixed !important;
+    width: 100% !important;
+  }
+
+  .fc .fc-daygrid-body {
+    width: 100% !important;
+  }
+
+  .fc .fc-daygrid-day-frame,
+  .fc .fc-daygrid-day-events {
+    overflow: visible !important;
+  }
+
+  .fc .fc-daygrid-event-harness {
+    box-sizing: border-box;
+    width: auto;
+  }
+
+  .fc .fc-daygrid-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin: 2px 4px 0;
+    padding: 3px 9px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #b12a45;
+    background: #fdf0f2;
+    border: 1px solid rgba(177, 42, 69, 0.15);
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+      box-shadow 0.15s ease, transform 0.15s ease;
+
+    &:hover {
+      background: #c62828;
+      color: #fff;
+      border-color: #c62828;
+      box-shadow: 0 3px 8px rgba(198, 40, 40, 0.24);
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+
+  .fc .fc-daygrid-more-link.active-more-link {
+    background: #e33a5c;
+    color: #fff;
+    border-color: #e33a5c;
+    outline: 2px solid #c62828;
+    outline-offset: 1px;
+    box-shadow: 0 3px 8px rgba(227, 58, 92, 0.24);
+  }
+
+  .fc .fc-more-popover {
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+    overflow: hidden;
+  }
+
+  .fc .fc-more-popover .fc-popover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fdf0f2;
+    color: #111;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 10px 12px;
+  }
+
+  .fc .fc-more-popover .fc-popover-close {
+    opacity: 0.6;
+    transition: opacity 0.15s ease;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .fc .fc-more-popover .fc-popover-body {
+    padding: 8px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
 @include is-tablet-down {
   .container {
     gap: 0.75rem;
@@ -311,10 +392,6 @@
 
   .navBtn {
     width: 34px;
-  }
-
-  .currentDateLabel {
-    font-size: 0.95rem;
   }
 }
 
@@ -366,9 +443,5 @@
   .calendarHeaderNav {
     flex-wrap: wrap;
     gap: 10px;
-  }
-
-  .currentDateLabel {
-    font-size: 0.9rem;
   }
 }

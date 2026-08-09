@@ -1,7 +1,7 @@
 import {
   RequestData,
   RequestStats,
-} from "../types/features/request/request.types";
+} from "../../features/request/types/request.types";
 
 // Data de referência: 19/05/2026
 const NOW = new Date("2026-05-19T12:00:00");

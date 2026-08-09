@@ -1,4 +1,4 @@
-import { AppTask } from "../types/features/task/task.types";
+import { AppTask } from "../../features/tasks/types/task.types";
 
 const iso = (d: Date) => d.toISOString();
 const now = new Date();

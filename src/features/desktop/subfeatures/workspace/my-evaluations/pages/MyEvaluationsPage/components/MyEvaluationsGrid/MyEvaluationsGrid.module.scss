@@ -1,9 +1,0 @@
-.myEvaluationsGridWrapper {
-  padding: 1rem;
-}
-
-.myEvaluationsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 8px;
-}

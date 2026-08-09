@@ -1,5 +1,5 @@
 import React from "react";
-import { AppUser } from "@/shared/types/user/user.types";
+import { AppUser } from "@/features/user/types/user.types";
 import { UserRole } from "@/shared/types/auth/userRole.types";
 
 export interface MainMobileOverlaysContainerProps {
@@ -12,8 +12,6 @@ export interface MainMobileOverlaysContainerProps {
   username?: string | null;
   accountImageUri?: string | null;
   userRole?: UserRole;
-  onChatToggle: () => void;
-  isChatOpen: boolean;
   onNotificationsToggle: () => void;
   isNotificationsOpen: boolean;
   isAwaitingApproval: boolean;

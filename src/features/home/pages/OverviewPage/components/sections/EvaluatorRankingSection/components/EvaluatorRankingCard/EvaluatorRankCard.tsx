@@ -1,6 +1,6 @@
 import React from "react";
 import { LuMedal } from "react-icons/lu";
-import { EvaluatorRankingItem } from "@/shared/types/features/evaluation/evaluation.item.types";
+import { EvaluatorRankingItem } from "@/features/evaluations/types/evaluation.item.types";
 import styles from "./EvaluatorRankCard.module.scss";
 
 const MEDAL: Record<number, { color: string; bg: string }> = {

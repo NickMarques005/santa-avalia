@@ -11,3 +11,9 @@
   padding: 1rem;
   gap: $spacing-lg;
 }
+
+@include is-mobile-large-down {
+  .wrapper {
+    padding: 0.75rem 0.5rem;
+  }
+}

@@ -1,4 +1,3 @@
-// src/shared/components/input/SearchButtonInputField.tsx
 import React, { InputHTMLAttributes, KeyboardEvent } from "react";
 import clsx from "clsx";
 import styles from "./SearchButtonInputField.module.scss";

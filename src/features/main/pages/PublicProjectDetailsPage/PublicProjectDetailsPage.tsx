@@ -12,6 +12,7 @@ import { CompletePublicProjectPaths } from "@/shared/constants/paths/main/public
 import images from "@/shared/utils/ui/images/images";
 import SkeletonPublicProjectDetailsLayout from "./components/SkeletonPublicProjectDetailsLayout";
 import { LuArrowLeft, LuCalendarDays, LuFolder } from "react-icons/lu";
+
 const STATUS_LABEL: Record<
   string,
   {
@@ -41,6 +42,7 @@ const STATUS_LABEL: Record<
     backgroundColor: "#7b1b1b9f",
   },
 };
+
 const PublicProjectDetailsPage: React.FC = () => {
   const { projectDetails, isLoading, error } = usePublicProjectDetails();
   if (isLoading) {
@@ -76,16 +78,17 @@ const PublicProjectDetailsPage: React.FC = () => {
     name,
     description,
     longDescription,
-    imageUrl,
+    avatarUrl,
     avgGrade,
     evaluationsCount,
     eventName,
-    eventImageUrl,
+    eventAvatarUrl,
     status,
     groupMembers = [],
     disciplines = [],
     evaluations = [],
   } = projectDetails;
+
   const statusInfo = status ? STATUS_LABEL[status] : null;
   return (
     <div className={styles.page}>
@@ -98,9 +101,9 @@ const PublicProjectDetailsPage: React.FC = () => {
 
       <div className={styles.mediaContainer}>
         <div className={styles.projectImageWrapper}>
-          {imageUrl ? (
+          {avatarUrl ? (
             <>
-              <img src={imageUrl} alt={name} className={styles.projectImage} />
+              <img src={avatarUrl} alt={name} className={styles.projectImage} />
               <div className={styles.projectImageOverlay} />
             </>
           ) : (
@@ -141,9 +144,9 @@ const PublicProjectDetailsPage: React.FC = () => {
               {eventName && (
                 <div className={styles.eventBadge}>
                   <div className={styles.eventIconWrapper}>
-                    {eventImageUrl ? (
+                    {eventAvatarUrl ? (
                       <img
-                        src={eventImageUrl}
+                        src={eventAvatarUrl}
                         alt={eventName}
                         className={styles.eventIcon}
                       />

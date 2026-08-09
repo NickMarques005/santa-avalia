@@ -110,24 +110,6 @@
   );
 }
 
-// Scrollbar para chat
-@mixin chat-scrollbar {
-  @include custom-scrollbar(
-    rgba(123, 38, 41, 0.5),
-    rgba(235, 235, 235, 0.3),
-    10px,
-    (
-      firefox-width: thin,
-      border-radius: 8px,
-      thumb-border: 2px,
-      hover-thumb-color: rgba(123, 38, 41, 0.7),
-      active-thumb-color: rgba(123, 38, 41, 0.9),
-      transition: true,
-      transition-duration: 150ms,
-    )
-  );
-}
-
 // Scrollbar para temas escuros
 @mixin dark-scrollbar {
   @include custom-scrollbar(

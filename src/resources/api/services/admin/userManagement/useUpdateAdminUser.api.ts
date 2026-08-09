@@ -3,7 +3,7 @@ import { ADMIN_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { UseMutationOptions, UseMutationResult } from "@tanstack/react-query";
 import type { Response } from "@/shared/types/api/response.types";
 import type { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
-import type { AdminUser, UpdateAdminUserPayload } from "@/shared/types/features/admin/adminUser.types";
+import type { AdminUser, UpdateAdminUserPayload } from "@/features/admin/types/adminUser.types";
 
 export interface UpdateAdminUserVars {
   id: string;

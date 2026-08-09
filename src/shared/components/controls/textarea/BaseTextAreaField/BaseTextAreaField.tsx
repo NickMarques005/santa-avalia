@@ -12,6 +12,8 @@ const BaseTextAreaField: React.FC<BaseTextAreaFieldProps> = ({
   minHeight,
   rows,
   resizable = false,
+  fontSize = "md",
+  textareaClassName,
   onChange,
   value,
   defaultValue,
@@ -63,9 +65,11 @@ const BaseTextAreaField: React.FC<BaseTextAreaFieldProps> = ({
       onChange={handleChange}
       className={clsx(
         styles.textarea,
+        styles[`fontSize-${fontSize}`],
         resizable && styles.resizable,
         isFullHeight && styles.fullHeight,
         className,
+        textareaClassName,
       )}
       style={computedStyle}
       {...rest}

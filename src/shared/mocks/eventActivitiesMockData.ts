@@ -1,4 +1,4 @@
-import { ActivityBase, ActivityEntityItem, CompactActivities } from "@/shared/types/features/activity/activity.types";
+import { ActivityBase, ActivityEntityItem, CompactActivities } from "@/features/activities/types/activity.types";
 
 const nowIso = (offsetMs = 0) => new Date(Date.now() - offsetMs).toISOString();
 

@@ -1,4 +1,4 @@
-import { FormattedEvaluation } from "@/shared/types/features/evaluation/evaluation.types";
+import { FormattedEvaluation } from "@/features/evaluations/types/evaluation.types";
 
 export interface MyEvaluationsState {
   evaluations: FormattedEvaluation[];

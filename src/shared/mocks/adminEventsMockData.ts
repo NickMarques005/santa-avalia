@@ -1,4 +1,4 @@
-import { AdminEventItem } from "../types/features/event/event.item.types";
+import { AdminEventItem } from "../../features/events/types/event.item.types";
 
 const daysAgo = (n: number) => new Date(Date.now() - n * 864e5).toISOString();
 

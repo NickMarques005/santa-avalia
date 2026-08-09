@@ -1,5 +1,5 @@
-import type { EventViewData } from "@/shared/types/features/event/event.view.types";
-import type { EventMember } from "@/shared/types/features/event/event.types";
+import type { EventViewData } from "@/features/events/types/event.view.types";
+import type { EventMember } from "@/features/events/types/event.types";
 
 export interface CurrentEventViewContextValue {
   eventSlug: string | null;

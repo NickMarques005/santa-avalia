@@ -1,4 +1,4 @@
-import { AssignedTaskItemData } from "../types/features/task/task.item.types";
+import { AssignedTaskItemData } from "../../features/tasks/types/task.item.types";
 
 /**
  * Simula GET /tasks/assigned

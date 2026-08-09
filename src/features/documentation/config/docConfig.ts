@@ -1,7 +1,7 @@
 import {
   DocItem,
   DocSection,
-} from "@/shared/types/features/doc/documentation.types";
+} from "@/features/documentation/types/documentation.types";
 
 // Para adicionar um novo tópico:
 //   1. Crie o arquivo .md em src/docs/<caminho>.md

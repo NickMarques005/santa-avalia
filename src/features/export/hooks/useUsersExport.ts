@@ -5,7 +5,7 @@ import {
   buildBinUsersXlsxPayload,
   buildUsersCsvPayload,
 } from "../adapters/userExportAdapter";
-import type { AppUser } from "@/shared/types/user/user.types";
+import type { AppUser } from "@/features/user/types/user.types";
 import { XlsxThemeId } from "@/shared/lib/export/types";
 
 export type UserExportFormat = "xlsx" | "csv";

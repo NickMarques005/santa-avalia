@@ -1,49 +1,49 @@
 import { UserMainOption } from "@/shared/types/ui/menu/user-main-menu.types";
-import { HiHome } from "react-icons/hi2";
 import {
-  FaArrowRightFromBracket,
-  FaCalendarDay,
-  FaCircleUser,
-  FaGear,
-  FaRegStarHalfStroke,
-  FaUserShield,
-} from "react-icons/fa6";
+  LuHouse,
+  LuCircleUserRound,
+  LuCalendarDays,
+  LuStar,
+  LuShieldCheck,
+  LuSettings,
+  LuLogOut,
+} from "react-icons/lu";
 
 export const userMainOptions: UserMainOption[] = [
   {
     name: "Home",
-    icon: HiHome,
+    icon: LuHouse,
     key: "home",
   },
   {
     name: "Ver Perfil",
-    icon: FaCircleUser,
+    icon: LuCircleUserRound,
     key: "profile",
   },
   {
     name: "Meus Eventos",
-    icon: FaCalendarDay,
+    icon: LuCalendarDays,
     key: "my-events",
   },
   {
     name: "Minhas Avaliações",
-    icon: FaRegStarHalfStroke,
+    icon: LuStar,
     key: "my-evaluations",
   },
   {
     name: "Admin",
-    icon: FaUserShield,
+    icon: LuShieldCheck,
     key: "admin",
     allowedRoles: ["administrador"],
   },
   {
     name: "Configurações",
-    icon: FaGear,
+    icon: LuSettings,
     key: "settings",
   },
   {
     name: "Sair",
-    icon: FaArrowRightFromBracket,
+    icon: LuLogOut,
     key: "logout",
   },
 ];

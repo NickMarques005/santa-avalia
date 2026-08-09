@@ -1,5 +1,5 @@
 // src/shared/mocks/mockNextEvents.ts
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
+import { AcademicEvent } from "@/features/events/types/event.types";
 
 const mockNextEvents: AcademicEvent[] = [
   {
@@ -41,7 +41,6 @@ const mockNextEvents: AcademicEvent[] = [
     image: null,
     organizerIds: ["u1"],
     memberIds: ["u1", "u2", "u3", "u4"],
-    conversationIds: [],
     disciplineIds: [],
     projectIds: [],
     settings: undefined,
@@ -120,7 +119,6 @@ const mockNextEvents: AcademicEvent[] = [
     image: null,
     organizerIds: ["u5"],
     memberIds: ["u5", "u6"],
-    conversationIds: [],
     disciplineIds: [],
     projectIds: [],
     settings: undefined,
@@ -181,7 +179,6 @@ const mockNextEvents: AcademicEvent[] = [
     image: null,
     organizerIds: ["u7"],
     memberIds: ["u7"],
-    conversationIds: [],
     disciplineIds: [],
     projectIds: [],
     settings: undefined,

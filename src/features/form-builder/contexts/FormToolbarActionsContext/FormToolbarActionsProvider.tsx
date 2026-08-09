@@ -3,7 +3,7 @@ import { FormToolbarActionsProviderProps } from "./types";
 import {
   FormToolbarAction,
   FormToolbarActionType,
-} from "@/shared/types/features/builder/form-builder-actions.types";
+} from "@/features/form-builder/types/form-builder-actions.types";
 import { FormToolbarActionsContext } from "./FormToolbarActionsContext";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { useBuilderFormActions } from "../BuilderFormActionsContext";

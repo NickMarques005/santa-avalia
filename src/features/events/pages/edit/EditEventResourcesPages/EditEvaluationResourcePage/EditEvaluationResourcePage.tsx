@@ -2,7 +2,7 @@ import React, { useState, useMemo } from "react";
 import styles from "../EditResourcePage.module.scss";
 import ContentGroup from "@/shared/components/composition/group/ContentGroup";
 import BaseList from "@/shared/components/display/list/BaseList";
-import CompactHorizontalEvaluationCard from "@/shared/components/display/card/evaluation/CompactHorizontalEvaluationCard";
+import CompactHorizontalEvaluationCard from "@/features/evaluations/components/_cards/CompactHorizontalEvaluationCard";
 import { mockMyEvaluations } from "@/shared/mocks/myEvaluationsMockData";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";

@@ -22,7 +22,7 @@ import {
   HeaderBadgesMeta,
 } from "@/shared/types/components/header.types";
 import { MAIN_LAYOUT_SCROLL_ID } from "@/shared/constants/layout/scroll.constants";
-import { AppUserStatus } from "@/shared/types/user/user.types";
+import { AppUserStatus } from "@/features/user/types/user.types";
 import NotificationController from "@/features/notifications/controller/NotificationController";
 import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
 
@@ -57,7 +57,7 @@ const DefaultStructure: React.FC = () => {
   const { toggles } = useDefaultToggleBehavior();
 
   // Usuário com status restrito vê apenas o popover de awaiting/inactive,
-  // sem acesso a notificações e chat.
+  // sem acesso a notificações.
   const userIsRestricted = !!user && isRestrictedStatus(user.status);
   const userIsActive = !!user && user.status === "active";
 
@@ -65,7 +65,6 @@ const DefaultStructure: React.FC = () => {
     menu: sidebarToggle,
     account: userIsActive ? toggles.account : undefined,
     notifications: userIsActive ? toggles.notifications : undefined,
-    chat: userIsActive ? toggles.chat : undefined,
     // Toggle do popover de acesso restrito
     awaitingApproval: userIsRestricted ? toggles.awaitingApproval : undefined,
     auth: toggles.auth,
@@ -82,7 +81,7 @@ const DefaultStructure: React.FC = () => {
   }, [user?.name, user?.avatar, user?.role, user?.status]);
 
   const headerBadges = useMemo<HeaderBadgesMeta>(
-    () => ({ notifications: unreadCount, chat: 0 }),
+    () => ({ notifications: unreadCount }),
     [unreadCount],
   );
 

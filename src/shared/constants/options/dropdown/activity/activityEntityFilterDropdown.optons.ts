@@ -1,5 +1,5 @@
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
-import { ActivityEntityType } from "@/shared/types/features/activity/activity.types";
+import { ActivityEntityType } from "@/features/activities/types/activity.types";
 
 export const activityEntityFilterDropdownOptions: SelectDropdownOption<ActivityEntityType | "all">[] = [
   { value: "all", label: "Todos" },
@@ -9,6 +9,5 @@ export const activityEntityFilterDropdownOptions: SelectDropdownOption<ActivityE
   { value: "evaluation", label: "Avaliação" },
   { value: "form", label: "Formulário" },
   { value: "form-builder", label: "Construtor" },
-  { value: "form-chat", label: "Chat" },
   { value: "settings", label: "Configurações" },
 ] as const;

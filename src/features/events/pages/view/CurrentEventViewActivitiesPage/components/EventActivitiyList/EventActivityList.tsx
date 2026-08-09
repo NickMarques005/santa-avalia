@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import VirtualizedList from "@/shared/components/display/list/VirtualizedList";
-import DefaultEventActivityCard from "@/shared/components/display/card/activity/DefaultEventActivityCard";
+import DefaultEventActivityCard from "@/features/activities/components/_cards/DefaultEventActivityCard";
 import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
-import { ActivityBase } from "@/shared/types/features/activity/activity.types";
+import { ActivityBase } from "@/features/activities/types/activity.types";
 import styles from "./EventActivityList.module.scss";
 import EventActivitiesFallback from "../EventActivityFallback";
 import { EventActivityListProps } from "./types";

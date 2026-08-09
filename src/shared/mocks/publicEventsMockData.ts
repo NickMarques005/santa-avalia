@@ -2,7 +2,7 @@ import {
   CompletedPublicEventItem,
   InProgressPublicEventItem,
   UpcomingPublicEventItem,
-} from "../types/features/event/event.item.types";
+} from "../../features/events/types/event.item.types";
 
 // IDs no formato nanoid(8) — nunca expor o _id do MongoDB
 // O slug é montado no frontend: buildSlug(event.name, event.id)

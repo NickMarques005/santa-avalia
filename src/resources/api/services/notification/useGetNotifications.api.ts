@@ -6,7 +6,7 @@ import {
 import {
   NotificationCategoryFilter,
   NotificationReadFilter,
-} from "@/shared/types/features/notification/notification.types";
+} from "@/features/notifications/types/notification.types";
 
 const DEFAULT_LIMIT = 20;
 

@@ -2,9 +2,11 @@ import SettingsMainContainer from "@/features/settings/components/SettingsMainCo
 import SkeletonStack from "@/shared/components/feedback/skeleton/stack/SkeletonStack";
 import { useUserSessionsView } from "./hooks/useUserSessionsView";
 import UserSessionList from "./components/UserSessionList";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 
 const SessionsSettingsLayout = () => {
   const { sessions, handleDetails, sessionsLoading } = useUserSessionsView();
+  const { isMobileLargeDown } = useResponsive();
 
   return (
     <SettingsMainContainer
@@ -17,6 +19,7 @@ const SessionsSettingsLayout = () => {
         <UserSessionList
           sessions={sessions ?? []} // passa lista real (ou vazia caso nula)
           onSessionDetails={handleDetails}
+          isMobile={isMobileLargeDown}
         />
       )}
     </SettingsMainContainer>

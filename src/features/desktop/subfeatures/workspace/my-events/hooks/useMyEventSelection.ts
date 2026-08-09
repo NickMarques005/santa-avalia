@@ -1,5 +1,5 @@
 import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
-import { MyEventItem } from "@/shared/types/features/event/event.item.types";
+import { MyEventItem } from "@/features/events/types/event.item.types";
 
 export const useMyEventSelection = () => {
   const { hardNavigateToEventEditRoot } = useEventNavigation();

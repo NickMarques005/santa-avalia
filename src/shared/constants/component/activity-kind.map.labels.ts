@@ -1,4 +1,4 @@
-import { ActivityKind } from "@/shared/types/features/activity/activity.types";
+import { ActivityKind } from "@/features/activities/types/activity.types";
 
 export const activityKindLabelMap: Record<ActivityKind, string> = {
   login: "Login",

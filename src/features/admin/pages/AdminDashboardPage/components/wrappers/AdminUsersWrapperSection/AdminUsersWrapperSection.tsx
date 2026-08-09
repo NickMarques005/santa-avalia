@@ -4,7 +4,7 @@ import DashboardGridItem from "@/shared/components/layout/dashboard/DashboardGri
 import UserActivitySection from "../../sections/UserActivitySection";
 import AdminUsersSection from "../../sections/AdminUsersSection";
 import styles from "./AdminUsersWrapperSection.module.scss";
-import { AppUser } from "@/shared/types/user/user.types";
+import { AppUser } from "@/features/user/types/user.types";
 import EvaluationActivitySection from "../../sections/EvaluationActivitySection";
 import AdminEventsAttentionSection from "../../sections/AdminEventsAttentionSection";
 import PendingProjectsSection from "../../sections/PendingProjectsSection";

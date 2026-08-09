@@ -1,6 +1,6 @@
 .content {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   padding: 12px 14px;
   width: 100%;
@@ -39,9 +39,8 @@
   font-size: 13px;
   color: #555;
   line-height: 1.4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .close {

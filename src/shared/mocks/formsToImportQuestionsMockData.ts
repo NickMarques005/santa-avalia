@@ -1,6 +1,6 @@
 // src/features/form-builder/data/mocks/formsToImportQuestionsMockData.ts
 
-import { Form } from "@/shared/types/features/form/form.types";
+import { Form } from "@/features/form/types/form.types";
 
 /**
  * Mock: Formulários completos com estrutura detalhada para importação de questões

@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { FormBuilderActionType } from "@/shared/types/features/builder/form-builder-actions.types";
+import { FormBuilderActionType } from "@/features/form-builder/types/form-builder-actions.types";
 
 export interface BuilderMainMenuContextValue {
   // Ações principais

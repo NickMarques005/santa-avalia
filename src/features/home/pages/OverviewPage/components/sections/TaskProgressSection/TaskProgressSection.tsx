@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useState, useLayoutEffect } from "react";
 import { PieChart, Pie, Cell } from "recharts";
 import HomeCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import styles from "./TaskProgressSection.module.scss";
-import { AssignedTaskItemData } from "@/shared/types/features/task/task.item.types";
+import { AssignedTaskItemData } from "@/features/tasks/types/task.item.types";
 
 interface TaskProgressSectionProps {
     tasks: AssignedTaskItemData[];

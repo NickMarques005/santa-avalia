@@ -14,8 +14,6 @@ export interface MobileUserSidebarProps {
   closeOnEsc?: boolean;
   userRole?: UserRole;
   variant?: MobileUserSidebarVariant;
-  onChatToggle?: () => void;
-  isChatOpen?: boolean;
   onNotificationsToggle?: () => void;
   isNotificationsOpen?: boolean;
 }

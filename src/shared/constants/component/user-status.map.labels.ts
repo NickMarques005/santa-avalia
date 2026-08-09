@@ -1,4 +1,4 @@
-import { AppUserStatus } from "@/shared/types/user/user.types";
+import { AppUserStatus } from "@/features/user/types/user.types";
 
 export interface UserStatusConfig {
     label: string;

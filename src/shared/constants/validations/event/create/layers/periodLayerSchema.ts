@@ -2,8 +2,8 @@ import { z } from "zod";
 
 // Single / Daily / Weekly slots
 const baseSlot = z.object({
-  id: z.string().optional(),
-  startTime: z.string(), // "HH:mm" - você pode adicionar refine
+  id: z.string(),
+  startTime: z.string(), // "HH:mm"
   endTime: z.string(),
 });
 
@@ -34,7 +34,7 @@ export const periodSchemaBase = z.object({
     (s) => s === null || s === undefined || s === "" || !isNaN(Date.parse(String(s))),
     { message: "Data de fim inválida" }
   ),
-  slots: z.array(eventSlotSchema).optional(),
+  slots: z.array(eventSlotSchema).default([]),
 });
 
 export const periodSchema = periodSchemaBase.superRefine((data, ctx) => {

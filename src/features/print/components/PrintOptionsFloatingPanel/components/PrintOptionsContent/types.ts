@@ -1,4 +1,4 @@
-import { FormPrintOptions } from "@/shared/types/features/form/form-print.types";
+import { FormPrintOptions } from "@/features/form/types/form-print.types";
 
 export interface PrintOptionsContentProps {
   options: FormPrintOptions;

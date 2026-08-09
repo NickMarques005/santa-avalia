@@ -1,9 +1,9 @@
 import { nanoid } from "nanoid";
 import type { StateCreator } from "zustand";
 import type { FormBuilderStore, EditActions } from "../types";
-import type { FormSection } from "@/shared/types/features/form/form.types";
-import type { FormContent } from "@/shared/types/features/form/form-content.types";
-import { createFormBuilderAction } from "@/shared/types/features/builder/form-builder-history.types";
+import type { FormSection } from "@/features/form/types/form.types";
+import type { FormContent } from "@/features/form/types/form-content.types";
+import { createFormBuilderAction } from "@/features/form-builder/types/form-builder-history.types";
 import { recordHistory } from "../middlewares/history.middleware";
 
 // Ações de edição de itens do formulário

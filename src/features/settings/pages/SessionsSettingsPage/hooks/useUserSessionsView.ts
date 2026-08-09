@@ -1,5 +1,5 @@
 import { useUserSession } from "@/app/contexts/global/user/UserSessionContext";
-import { UserSession } from "@/shared/types/user/session.types";
+import { UserSession } from "@/features/user/types/session.types";
 import { useEffect } from "react";
 
 interface UseUserSessionsViewResult {

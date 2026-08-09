@@ -1,4 +1,4 @@
-import { CompactAppUser } from "@/shared/types/user/user.types";
+import { CompactAppUser } from "@/features/user/types/user.types";
 
 // IDs de eventos batem com publicEventDetailsMockData.ts
 

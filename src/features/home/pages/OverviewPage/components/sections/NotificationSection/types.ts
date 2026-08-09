@@ -1,4 +1,4 @@
-import { NotificationStructure } from "@/shared/types/features/notification/notification.types";
+import { NotificationStructure } from "@/features/notifications/types/notification.types";
 
 export interface NotificationSectionProps {
     notifications: NotificationStructure[];

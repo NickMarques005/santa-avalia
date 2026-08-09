@@ -4,10 +4,9 @@ import {
 } from "@/shared/types/components/sidebar.types";
 import { CompleteAppPaths } from "../../paths/app/appPaths";
 import { GoHome, GoHomeFill } from "react-icons/go";
-import { FaLaptop, FaRegComments } from "react-icons/fa";
+import { FaLaptop } from "react-icons/fa";
 import {
   FaCalendarDay,
-  FaComments,
   FaRegCalendar,
   FaRegStar,
   FaShieldHalved,
@@ -80,16 +79,7 @@ export const appSidebarOptions: SidebarStructure[] = [
 
 export const appSidebarToolsOptions: SidebarSettingsStructure[] = [
   {
-    // conjunto principal com Chat + Conta juntos (como pediu)
     items: [
-      {
-        label: "Chat",
-        isPressable: true,
-        icon: FaRegComments,
-        iconActive: FaComments,
-        key: "chat",
-        iconSize: 24,
-      },
       {
         label: "Notificações",
         isPressable: true,

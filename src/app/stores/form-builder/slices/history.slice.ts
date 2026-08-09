@@ -4,7 +4,7 @@ import type {
   BuilderHistorySlice,
   FormBuilderStore,
 } from "../types";
-import type { Form } from "@/shared/types/features/form/form.types";
+import type { Form } from "@/features/form/types/form.types";
 import {
   createHistoryId,
   DEFAULT_HISTORY_CONFIG,
@@ -13,7 +13,7 @@ import {
 import {
   FormBuilderSelectionSnapshot,
   FormBuilderSnapshot,
-} from "@/shared/types/features/builder/form-builder-history.types";
+} from "@/features/form-builder/types/form-builder-history.types";
 
 // Estado inicial do histórico do form builder
 const initialState: BuilderHistorySlice = {

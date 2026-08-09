@@ -1,4 +1,4 @@
-import { Activity } from "../types/features/activity/activity.types";
+import { Activity } from "../../features/activities/types/activity.types";
 
 export const mockActivities: Activity[] = [
   {

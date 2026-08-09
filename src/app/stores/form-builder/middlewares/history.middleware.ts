@@ -1,4 +1,4 @@
-import { FormBuilderHistoryAction } from "@/shared/types/features/builder/form-builder-history.types";
+import { FormBuilderHistoryAction } from "@/features/form-builder/types/form-builder-history.types";
 import { FormBuilderStore } from "../types";
 
 type FormBuilderHistoryActionWithOperations = Omit<

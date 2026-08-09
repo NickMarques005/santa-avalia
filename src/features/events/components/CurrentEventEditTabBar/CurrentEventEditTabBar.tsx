@@ -13,7 +13,6 @@ const CurrentEventEditTabBar = ({
     resources: CompleteCurrentEventEditPaths.RESOURCES,
     info: CompleteCurrentEventEditPaths.INFO,
     members: CompleteCurrentEventEditPaths.MEMBERS,
-    chat: CompleteCurrentEventEditPaths.CHAT,
     tasks: CompleteCurrentEventEditPaths.TASKS,
     activities: CompleteCurrentEventEditPaths.ACTIVITIES,
     settings: CompleteCurrentEventEditPaths.SETTINGS,

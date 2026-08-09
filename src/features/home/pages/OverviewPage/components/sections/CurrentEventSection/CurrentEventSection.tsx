@@ -1,5 +1,5 @@
 import React from "react";
-import { CurrentEventItem } from "@/shared/types/features/event/event.item.types";
+import { CurrentEventItem } from "@/features/events/types/event.item.types";
 import { CurrentEventSectionProps } from "./types";
 import EventSlideCard from "./components/EventSlideCard";
 import NoCurrentEventFallbackCard from "./components/NoCurrentEventFallbackCard/NoCurrentEventFallbackCard";

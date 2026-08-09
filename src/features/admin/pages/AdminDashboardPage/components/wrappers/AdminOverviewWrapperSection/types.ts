@@ -1,6 +1,6 @@
 
-import { AdminEventItem } from "@/shared/types/features/event/event.item.types";
-import { AppUser } from "@/shared/types/user/user.types";
+import { AdminEventItem } from "@/features/events/types/event.item.types";
+import { AppUser } from "@/features/user/types/user.types";
 
 export interface AdminOverviewWrapperSectionProps {
     users: AppUser[];

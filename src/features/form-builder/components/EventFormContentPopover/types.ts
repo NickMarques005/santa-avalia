@@ -1,5 +1,5 @@
-import { FormStatus } from "@/shared/types/features/form/form.types";
-import { CompactCollaborator } from "@/shared/types/user/user.types";
+import { FormStatus } from "@/features/form/types/form.types";
+import { CompactCollaborator } from "@/features/user/types/user.types";
 import { Placement } from "@floating-ui/react";
 import { RefObject } from "react";
 

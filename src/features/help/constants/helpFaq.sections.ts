@@ -1,4 +1,4 @@
-import { HelpFaqItem } from "@/shared/types/features/help/help-faq.types";
+import { HelpFaqItem } from "@/features/help/types/help-faq.types";
 import { CompleteDocumentationPaths } from "@/shared/constants/paths/main/documentationPaths";
 
 export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [

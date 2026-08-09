@@ -1,11 +1,11 @@
 // @/shared/mocks/editEventGeneralMockData.ts
 
-import type { AppTask } from "@/shared/types/features/task/task.types";
+import type { AppTask } from "@/features/tasks/types/task.types";
 import type {
   EventTimelineStep,
   EventMainTaskKey,
-} from "@/shared/types/features/event/event-task.types";
-import { ProjectDistributionData } from "../types/features/event/event-project.types";
+} from "@/features/events/types/event-task.types";
+import { ProjectDistributionData } from "../../features/events/types/event-project.types";
 
 export const mockEventTimeline: EventTimelineStep[] = [
   { key: "created", label: "Criado", date: "2025-12-15", status: "completed" },

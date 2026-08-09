@@ -5,7 +5,7 @@ import {
   LuChartBarBig,
 } from "react-icons/lu";
 import { IconType } from "react-icons";
-import { ReportType } from "@/shared/types/features/report/report.types";
+import { ReportType } from "@/features/reports/types/report.types";
 
 export interface ReportTypeConfig {
   label: string;

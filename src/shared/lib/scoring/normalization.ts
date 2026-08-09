@@ -6,7 +6,7 @@
  * Quando um peso muda, os outros se ajustam proporcionalmente
  */
 
-import { WeightItem } from "@/shared/types/features/form/form-scoring.types";
+import { WeightItem } from "@/features/form/types/form-scoring.types";
 
 /**
  * Normaliza pesos para somar 100%

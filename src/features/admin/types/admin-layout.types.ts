@@ -2,7 +2,6 @@ export interface AdminLayoutConfig {
   hideMobileHeader?: boolean;
   hideAdminSidebar?: boolean;
   hideMobileSidebar?: boolean;
-  hideChatPanel?: boolean;
   customMainClassName?: string;
 }
 
@@ -15,5 +14,4 @@ export const DEFAULT_ADMIN_LAYOUT_CONFIG: AdminLayoutConfig = {
   hideMobileHeader: false,
   hideAdminSidebar: false,
   hideMobileSidebar: false,
-  hideChatPanel: false,
 };

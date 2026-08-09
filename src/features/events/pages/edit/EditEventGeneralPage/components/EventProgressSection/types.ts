@@ -1,4 +1,4 @@
-import type { EventMainTaskKey } from "@/shared/types/features/event/event-task.types";
+import type { EventMainTaskKey } from "@/features/events/types/event-task.types";
 
 export interface EventProgressSectionProps {
   taskStatuses: Partial<Record<EventMainTaskKey, boolean>>;

@@ -1,5 +1,5 @@
 // liveEventEvaluationsMockData.ts
-import type { FormattedEvaluation } from "@/shared/types/features/evaluation/evaluation.types";
+import type { FormattedEvaluation } from "@/features/evaluations/types/evaluation.types";
 
 const liveEventEvaluationsMock: FormattedEvaluation[] = [
   {

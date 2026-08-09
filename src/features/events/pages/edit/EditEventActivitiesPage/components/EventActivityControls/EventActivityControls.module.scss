@@ -1,0 +1,35 @@
+.toolbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding-block: 0.75rem;
+}
+
+.search {
+    width: 100%;
+}
+
+.unreadBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding-inline: 0.3rem;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.unreadBadgeActive {
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+}
+
+@include is-mobile-large-down {
+    .toolbar {
+        padding-block: 0.625rem;
+    }
+}

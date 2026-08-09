@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FormPreviewResult } from "@/shared/types/features/form/form.draft.types";
+import { FormPreviewResult } from "@/features/form/types/form.draft.types";
 import { usePreviewResultsManager } from "./usePreviewResultsManager";
 
 interface UsePreviewResultLoaderOptions {

@@ -1,7 +1,7 @@
 import { useReducer, useEffect } from "react";
 import { PendingEventsContext } from "./PendingEventsContext";
 import { PendingEventsAction, PendingEventsState } from "./types";
-import { AcademicEventStructure } from "@/shared/types/features/event/event.types";
+import { AcademicEventStructure } from "@/features/events/types/event.types";
 import mockPendingEvents from "@/shared/mocks/NextEventsMockData";
 
 const initialState: PendingEventsState = {

@@ -6,7 +6,7 @@ import {
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { ADMIN_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { PaginatedResult } from "@/shared/types/api/pagination.types";
-import type { BinUser } from "@/shared/types/features/admin/adminUser.types";
+import type { BinUser } from "@/features/admin/types/adminUser.types";
 
 export interface UseListBinUsersParams {
   search?: string;

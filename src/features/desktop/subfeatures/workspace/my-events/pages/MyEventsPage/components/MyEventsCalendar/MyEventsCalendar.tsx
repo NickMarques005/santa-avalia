@@ -11,21 +11,23 @@ import {
   LuPencil,
   LuClock,
 } from "react-icons/lu";
-import { CalendarEventItem } from "@/shared/types/features/event/event.item.types";
+import { CalendarEventItem } from "@/features/events/types/event.item.types";
 import styles from "./MyEventsCalendar.module.scss";
 import CalendarEventPreview from "./components/CalendarEventPreview";
 import { MyEventsCalendarProps } from "./types";
 import EventPillsRow from "../EventPillsRow";
 import MyEventsAwaitingDateGrid from "../MyEventsAwaitingDateGrid";
 import MuiMonthYearPicker from "@/shared/mui/components/picker/MuiMonthYearPicker";
-
-// Formata Date local em "YYYY-MM-DD" sem passar por UTC (toISOString desloca o dia perto da virada)
-function toISODate(d: Date): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
+import {
+  formatDateCustom,
+  parseDateSafe,
+} from "@/shared/utils/date/formatDate";
+import { useCalendarEventOverlay } from "../../hooks/useCalendarEventOverlay";
+import DayEventsDrawer from "./components/DayEventsDrawer";
+import {
+  toDateOnlyString,
+  toDateOnlyStringFromUTC,
+} from "@/shared/utils/date/dateConverter";
 
 const MyEventsCalendar = ({
   calendarEvents,
@@ -33,6 +35,7 @@ const MyEventsCalendar = ({
   awaitingDateMeta,
   draftsCount,
   isCalendarLoading,
+  isCalendarFetching,
   isAwaitingDateLoading,
   onRangeChange,
 }: MyEventsCalendarProps) => {
@@ -40,65 +43,96 @@ const MyEventsCalendar = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const [visibleMonthDate, setVisibleMonthDate] = useState<Date>(new Date());
   const [activeEventId, setActiveEventId] = useState<string | null>(null);
+  const [dayDrawerDate, setDayDrawerDate] = useState<Date | null>(null);
 
-  const currentTitle = useMemo(
-    () =>
-      visibleMonthDate.toLocaleDateString("pt-BR", {
-        month: "long",
-        year: "numeric",
-      }),
-    [visibleMonthDate],
+  const {
+    overlay,
+    handleEventMouseEnter,
+    handleEventMouseLeave,
+    handleEventClick,
+  } = useCalendarEventOverlay();
+
+  const eventsWithStart = useMemo(
+    () => calendarEvents.filter((e) => !!e.period?.startDate),
+    [calendarEvents],
   );
 
-  // calendarEvents já vem só com itens com startDate, dentro do range pedido via onRangeChange
   const eventsThisMonth = useMemo(
     () =>
-      calendarEvents.filter((e) => {
-        const d = new Date(e.startDate);
+      eventsWithStart.filter((e) => {
+        const d = parseDateSafe(e.period.startDate!);
         return (
           d.getFullYear() === visibleMonthDate.getFullYear() &&
           d.getMonth() === visibleMonthDate.getMonth()
         );
       }).length,
-    [calendarEvents, visibleMonthDate],
+    [eventsWithStart, visibleMonthDate],
   );
 
   const todayCount = useMemo(() => {
     const todayStr = new Date().toDateString();
-    return calendarEvents.filter(
-      (e) => new Date(e.startDate).toDateString() === todayStr,
+    return eventsWithStart.filter(
+      (e) => parseDateSafe(e.period.startDate!).toDateString() === todayStr,
     ).length;
-  }, [calendarEvents]);
+  }, [eventsWithStart]);
 
   const pillEvents = useMemo(
     () =>
-      [...calendarEvents]
+      [...eventsWithStart]
         .sort(
           (a, b) =>
-            new Date(a.startDate).getTime() - new Date(b.startDate).getTime(),
+            parseDateSafe(a.period.startDate!).getTime() -
+            parseDateSafe(b.period.startDate!).getTime(),
         )
-        .slice(0, 15),
-    [calendarEvents],
+        .map((e) => ({ ...e, date: e.period.startDate! })),
+    [eventsWithStart],
   );
 
   const fcEvents: EventInput[] = useMemo(
     () =>
-      calendarEvents.map((e) => ({
-        id: e.id,
-        title: e.name,
-        start: e.startDate,
-        end: e.endDate || undefined,
-        extendedProps: { raw: e, isDraft: !e.isPublished },
-      })),
-    [calendarEvents],
+      eventsWithStart.map((e) => {
+        let end: string | undefined;
+        if (e.period.endDate) {
+          const endDate = parseDateSafe(e.period.endDate);
+          endDate.setDate(endDate.getDate() + 1);
+          end = toDateOnlyString(endDate);
+        }
+
+        return {
+          id: e.id,
+          title: e.name,
+          start: e.period.startDate,
+          end,
+          extendedProps: { raw: e, isDraft: !e.isPublished },
+        };
+      }),
+    [eventsWithStart],
   );
+
+  const getEventsForDay = (day: Date) => {
+    const dayStr = toDateOnlyString(day);
+    return eventsWithStart.filter((e) => {
+      const start = e.period.startDate!;
+      const end = e.period.endDate ?? start;
+      return dayStr >= start && dayStr <= end;
+    });
+  };
+
+  const dayDrawerEvents = useMemo(
+    () => (dayDrawerDate ? getEventsForDay(dayDrawerDate) : []),
+    [dayDrawerDate, eventsWithStart],
+  );
+
+  const handleMoreLinkClick = (arg: { date: Date }) => {
+    setDayDrawerDate(new Date(toDateOnlyStringFromUTC(arg.date) + "T00:00:00"));
+    return "none" as const;
+  };
 
   const handleDatesSet = (arg: DatesSetArg) => {
     const monthStart = arg.view.currentStart;
     setVisibleMonthDate(monthStart);
     calendarRef.current?.getApi().updateSize();
 
-    // Mesmo range -1/+2 meses usado no pillEvents, pra não faltar dado nas bordas da navegação
     const rangeStart = new Date(
       monthStart.getFullYear(),
       monthStart.getMonth() - 1,
@@ -109,16 +143,25 @@ const MyEventsCalendar = ({
       monthStart.getMonth() + 2,
       0,
     );
-    onRangeChange(toISODate(rangeStart), toISODate(rangeEnd));
+    onRangeChange(
+      formatDateCustom(rangeStart.toISOString(), "yyyy-MM-dd"),
+      formatDateCustom(rangeEnd.toISOString(), "yyyy-MM-dd"),
+    );
   };
 
   const handlePrev = () => calendarRef.current?.getApi().prev();
   const handleNext = () => calendarRef.current?.getApi().next();
   const handleToday = () => calendarRef.current?.getApi().today();
 
-  const handleSelectPillEvent = (event: CalendarEventItem) => {
+  const handleSelectPillEvent = (
+    event: CalendarEventItem & { date: string },
+  ) => {
+    if(activeEventId === event.id) {
+      setActiveEventId(null);
+      return;
+    }
     setActiveEventId(event.id);
-    calendarRef.current?.getApi().gotoDate(event.startDate);
+    calendarRef.current?.getApi().gotoDate(event.date);
   };
 
   useEffect(() => {
@@ -128,6 +171,44 @@ const MyEventsCalendar = ({
     if (containerRef.current) ro.observe(containerRef.current);
     return () => ro.disconnect();
   }, []);
+
+  // O FullCalendar não expõe eventClassNames para o link "+X" — quando um
+  // evento estoura dayMaxEventRows, ele só existe dentro do popover, sem
+  // elemento próprio na célula. Para destacar o dia do evento pill ativo
+  // mesmo quando ele está escondido atrás do "+X", localizamos a célula via
+  // data-date e aplicamos a classe diretamente no more-link daquele dia.
+  useEffect(() => {
+    const api = calendarRef.current?.getApi();
+    if (!api) return;
+
+    const container = containerRef.current;
+    if (!container) return;
+
+    const moreLinks = container.querySelectorAll<HTMLElement>(
+      ".fc-daygrid-more-link",
+    );
+    moreLinks.forEach((el) => el.classList.remove("active-more-link"));
+
+    if (!activeEventId) return;
+
+    const activeEvent = eventsWithStart.find((e) => e.id === activeEventId);
+    if (!activeEvent) return;
+
+    const start = activeEvent.period.startDate!;
+    const end = activeEvent.period.endDate ?? start;
+
+    container
+      .querySelectorAll<HTMLElement>(".fc-daygrid-day")
+      .forEach((dayEl) => {
+        const dayDate = dayEl.getAttribute("data-date");
+        if (!dayDate || dayDate < start || dayDate > end) return;
+
+        const moreLink = dayEl.querySelector<HTMLElement>(
+          ".fc-daygrid-more-link",
+        );
+        moreLink?.classList.add("active-more-link");
+      });
+  }, [activeEventId, eventsWithStart, fcEvents, visibleMonthDate]);
 
   const renderEventContent = (arg: EventContentArg) => (
     <CalendarEventPreview event={arg} />
@@ -139,9 +220,13 @@ const MyEventsCalendar = ({
   return (
     <div className={styles.container}>
       <EventPillsRow
+        title="Próximos eventos"
+        subtitle="Acesso rápido aos eventos com data definida"
         events={pillEvents}
         activeEventId={activeEventId}
         onSelectEvent={handleSelectPillEvent}
+        isInitialLoading={isCalendarLoading}
+        isFetching={isCalendarFetching}
       />
 
       <div className={styles.calendarContainer} ref={containerRef}>
@@ -160,7 +245,10 @@ const MyEventsCalendar = ({
                   <LuCalendarDays size={18} />
                 </div>
                 <div className={styles.statTextGroup}>
-                  <span className={styles.statValue}>
+                  <span
+                    key={`${visibleMonthDate.getFullYear()}-${visibleMonthDate.getMonth()}`}
+                    className={styles.statValue}
+                  >
                     {isCalendarLoading ? "–" : eventsThisMonth}
                   </span>
                   <span className={styles.statLabel}>Eventos neste mês</span>
@@ -232,6 +320,16 @@ const MyEventsCalendar = ({
           initialView="dayGridMonth"
           events={fcEvents}
           eventContent={renderEventContent}
+          eventMouseEnter={(info) =>
+            handleEventMouseEnter(
+              info.el,
+              info.event.extendedProps.raw as CalendarEventItem,
+            )
+          }
+          eventMouseLeave={handleEventMouseLeave}
+          eventClick={(info) =>
+            handleEventClick(info.event.extendedProps.raw as CalendarEventItem)
+          }
           eventTimeFormat={{
             hour: "2-digit",
             minute: "2-digit",
@@ -248,7 +346,9 @@ const MyEventsCalendar = ({
           height="auto"
           headerToolbar={false}
           locale={ptBrLocale}
-          dayMaxEventRows={3}
+          dayMaxEventRows={4}
+          moreLinkText={(num) => `+${num} ${num === 1 ? "evento" : "eventos"}`}
+          moreLinkClick={handleMoreLinkClick}
           fixedWeekCount={false}
           datesSet={handleDatesSet}
         />
@@ -266,6 +366,15 @@ const MyEventsCalendar = ({
           <MyEventsAwaitingDateGrid events={awaitingDateEvents} />
         </div>
       )}
+
+      {overlay}
+
+      <DayEventsDrawer
+        date={dayDrawerDate}
+        events={dayDrawerEvents}
+        open={!!dayDrawerDate}
+        onClose={() => setDayDrawerDate(null)}
+      />
     </div>
   );
 };

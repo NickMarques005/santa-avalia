@@ -1,11 +1,11 @@
-import { FormScoringConfig } from "@/shared/types/features/form/form-scoring.types";
-import { FormSettings } from "@/shared/types/features/form/form-settings.types";
+import { FormScoringConfig } from "@/features/form/types/form-scoring.types";
+import { FormSettings } from "@/features/form/types/form-settings.types";
 import {
   FormResponses,
   FormScoringData,
   ResponseFormFeatures,
-} from "@/shared/types/features/form/form.response.types";
-import { FormSection } from "@/shared/types/features/form/form.types";
+} from "@/features/form/types/form.response.types";
+import { FormSection } from "@/features/form/types/form.types";
 import { ReactNode } from "react";
 
 export interface ResponseFormProviderGroupProps {

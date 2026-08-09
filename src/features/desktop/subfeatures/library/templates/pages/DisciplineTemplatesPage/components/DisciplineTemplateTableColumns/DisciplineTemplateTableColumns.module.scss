@@ -1,0 +1,22 @@
+.emptyText {
+    color: #d1d5db;
+    font-size: $font-size-sm;
+}
+
+.usageText {
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: #52525b;
+}
+
+.dateCell {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: $font-size-sm;
+    color: #6b7280;
+}
+
+.customBadge {
+    align-self: auto;
+}

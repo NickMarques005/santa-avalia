@@ -36,11 +36,8 @@ const UserNavigationContainer: React.FC<UserNavigationContainerProps> = ({
     if (hideMobileIcons && isMobileMediumDown) return null;
     if (item.hidden) return null;
 
-    // Esconde ícones de notificação/chat para usuários com acesso restrito
-    if (
-      userIsRestricted &&
-      (item.key === "notifications" || item.key === "chat")
-    ) {
+    // Esconde ícone de notificação para usuários com acesso restrito
+    if (userIsRestricted && item.key === "notifications") {
       return null;
     }
 

@@ -1,6 +1,6 @@
 // components/EventTasksSection/types.ts
 
-import type { AppTask } from "@/shared/types/features/task/task.types";
+import type { AppTask } from "@/features/tasks/types/task.types";
 
 export interface EventTasksSectionProps {
   tasks: AppTask[];

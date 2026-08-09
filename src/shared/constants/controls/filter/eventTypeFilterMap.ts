@@ -1,21 +1,23 @@
-import type { EventStatus } from "@/shared/types/features/event/event.structure.types";
+import type { EventStatus } from "@/features/events/types/event.structure.types";
 
 export type MyEventStatusFilterValue =
   | "all"
   | "in_progress"
   | "upcoming"
   | "completed"
+  | "cancelled"
   | "draft";
 
 export const MY_EVENT_STATUS_FILTER_MAP: Record<
   MyEventStatusFilterValue,
-  { label: string; statuses: EventStatus[] | undefined }
+  { label: string; status: EventStatus | undefined }
 > = {
-  all:         { label: "Todos",        statuses: undefined },
-  in_progress: { label: "Em andamento", statuses: ["in_progress"] },
-  upcoming:    { label: "Pendentes",    statuses: ["upcoming"] },
-  completed:   { label: "Encerrados",   statuses: ["completed"] },
-  draft:       { label: "Rascunhos",    statuses: ["draft"] },
+  all: { label: "Todos", status: undefined },
+  in_progress: { label: "Em andamento", status: "in_progress" },
+  upcoming: { label: "Pendentes", status: "upcoming" },
+  completed: { label: "Encerrados", status: "completed" },
+  cancelled: { label: "Cancelados", status: "cancelled" },
+  draft: { label: "Rascunhos", status: "draft" },
 };
 
 export const MY_EVENT_FILTER_VALUES: MyEventStatusFilterValue[] = [
@@ -28,12 +30,4 @@ export const MY_EVENT_FILTER_VALUES: MyEventStatusFilterValue[] = [
 
 export const isValidMyEventStatusFilterValue = (
   v?: string,
-): v is MyEventStatusFilterValue =>
-  !!v && (v in MY_EVENT_STATUS_FILTER_MAP);
-
-export function mapMyEventFilterToStatuses(
-  v?: string,
-): EventStatus[] | undefined {
-  if (!v || !isValidMyEventStatusFilterValue(v)) return undefined;
-  return MY_EVENT_STATUS_FILTER_MAP[v].statuses;
-}
+): v is MyEventStatusFilterValue => !!v && v in MY_EVENT_STATUS_FILTER_MAP;

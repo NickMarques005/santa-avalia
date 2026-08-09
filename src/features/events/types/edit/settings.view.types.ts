@@ -4,7 +4,6 @@ import { ViewMeta } from "@/app/contexts/navigation/InternalNavigationContext/ty
 import {
   FaEarthAmericas,
   FaFilePen,
-  FaMessage,
   FaUserShield,
   FaUsers,
 } from "react-icons/fa6";
@@ -23,7 +22,6 @@ export const SETTINGS_VIEWS = {
   GROUPS: "groups",
   VISIBILITY: "visibility",
   ROLES: "roles",
-  CHAT: "chat",
   REGISTRATION: "registration",
   NOTIFICATIONS: "notifications",
   ANALYTICS: "analytics",
@@ -63,12 +61,6 @@ export const SETTINGS_VIEW_METADATA: Record<
     title: "Permissões por Cargo",
     description: "Defina permissões específicas por papel.",
     icon: FaUserShield,
-  },
-  [SETTINGS_VIEWS.CHAT]: {
-    id: SETTINGS_VIEWS.CHAT,
-    title: "Chat / Comunicação",
-    description: "Configurações do chat interno.",
-    icon: FaMessage,
   },
   [SETTINGS_VIEWS.REGISTRATION]: {
     id: SETTINGS_VIEWS.REGISTRATION,

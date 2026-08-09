@@ -1,7 +1,7 @@
 import {
   MyEventItem,
   MyEventsAwaitingDateMeta,
-} from "@/shared/types/features/event/event.item.types";
+} from "@/features/events/types/event.item.types";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import { useRequestQuery } from "../../useRequestQuery";
 import { Response } from "@/shared/types/api/response.types";

@@ -10,3 +10,15 @@
     border-bottom: none;
   }
 }
+
+@include is-tablet-down {
+  .container {
+    padding: 1.25rem 0;
+  }
+}
+
+@include is-mobile-large-down {
+  .container {
+    padding: 1rem 0;
+  }
+}

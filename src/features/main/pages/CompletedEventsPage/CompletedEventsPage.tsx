@@ -4,7 +4,7 @@ import {
   CompletedEventsFilterType,
   CompletedEventsSortType,
 } from "@/shared/types/controls/filter.types";
-import type { AcademicEvent } from "@/shared/types/features/event/event.types";
+import type { AcademicEvent } from "@/features/events/types/event.types";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import AppRouteBreadcrumb from "@/shared/components/navigation/breadcrumb/AppRouteBreadcrumb";

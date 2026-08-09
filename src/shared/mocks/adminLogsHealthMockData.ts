@@ -1,4 +1,4 @@
-import { LogsHealthData } from "@/shared/types/features/logs/logs-health.types";
+import { LogsHealthData } from "@/features/log/types/logs-health.types";
 
 export const mockLogsHealthData: LogsHealthData = {
   status: "warning",

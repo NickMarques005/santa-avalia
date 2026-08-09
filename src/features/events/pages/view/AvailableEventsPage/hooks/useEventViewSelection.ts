@@ -1,6 +1,6 @@
 import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
 import { useResourceSelection } from "@/shared/hooks/resource/useResourceSelection";
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
+import { AcademicEvent } from "@/features/events/types/event.types";
 
 export const useEventViewSelection = () => {
   const { hardNavigateToEventView } = useEventNavigation();

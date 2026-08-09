@@ -1,4 +1,4 @@
-import { EventActivityScope } from "@/shared/types/features/activity/activity.types";
+import { EventActivityScope } from "@/features/activities/types/activity.types";
 
 export const eventActivityScopeLabelMap: Record<EventActivityScope, string> = {
   project: "Projeto",
@@ -6,7 +6,6 @@ export const eventActivityScopeLabelMap: Record<EventActivityScope, string> = {
   form: "Formulário",
   "form-builder": "Form Builder",
   "event-settings": "Configurações",
-  chat: "Chat",
   resource: "Recurso",
   report: "Relatório",
   "manage-user": "Gerenciamento",

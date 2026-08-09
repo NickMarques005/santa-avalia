@@ -11,7 +11,7 @@ import { useFormBuilderCollapse } from "@/features/form-builder/contexts/FormBui
 import { useBuilderDnd } from "@/features/form-builder/contexts/BuilderDndContext";
 import { useBuilderFormMapping } from "@/features/form-builder/contexts/BuilderFormMappingContext";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
-import { SelectedBuilderItem } from "@/shared/types/features/builder/form-builder-selection.types";
+import { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
 import { BuilderFormListProps } from "./types";
 import { useBuilderSectionPreview } from "../../hooks/useBuilderSectionPreview";
 import { parseBuilderDragId } from "@/features/form-builder/helpers/builder/builderDnd.helpers";

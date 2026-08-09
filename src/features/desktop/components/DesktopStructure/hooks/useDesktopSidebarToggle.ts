@@ -14,14 +14,6 @@ export const useDesktopToggleBehavior = () => {
       triggerRef: getTriggerRef("menu"),
       ref: getRefCallback("menu"),
     },
-    chat: {
-      toggle: () => toggle("chat"),
-      open: () => open("chat"),
-      close: () => close("chat"),
-      isOpen: isOpen("chat"),
-      triggerRef: getTriggerRef("chat"),
-      ref: getRefCallback("chat"),
-    },
     notifications: {
       toggle: () => toggle("notifications"),
       open: () => open("notifications"),

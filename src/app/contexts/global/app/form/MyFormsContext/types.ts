@@ -1,4 +1,4 @@
-import { Form } from "@/shared/types/features/form/form.types";
+import { Form } from "@/features/form/types/form.types";
 
 export interface MyFormsState {
   forms: Form[];

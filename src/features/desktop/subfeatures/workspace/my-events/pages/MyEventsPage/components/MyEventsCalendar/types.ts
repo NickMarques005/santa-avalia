@@ -2,7 +2,7 @@ import {
   CalendarEventItem,
   MyEventItem,
   MyEventsAwaitingDateMeta,
-} from "@/shared/types/features/event/event.item.types";
+} from "@/features/events/types/event.item.types";
 
 export interface MyEventsCalendarProps {
   calendarEvents: CalendarEventItem[];
@@ -10,6 +10,7 @@ export interface MyEventsCalendarProps {
   awaitingDateMeta?: MyEventsAwaitingDateMeta;
   draftsCount?: number;
   isCalendarLoading?: boolean;
+  isCalendarFetching?: boolean;
   isAwaitingDateLoading?: boolean;
   onRangeChange: (dateFrom: string, dateTo: string) => void;
 }

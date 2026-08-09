@@ -2,7 +2,7 @@ import React, { useCallback, useMemo } from "react";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { useFormBuilderTheme } from "@/features/form-builder/contexts/FormBuilderThemeContext";
 import { useCurrentBuildForm } from "@/features/form-builder/contexts/CurrentBuildFormContext";
-import { FormBuilderActionType } from "@/shared/types/features/builder/form-builder-actions.types";
+import { FormBuilderActionType } from "@/features/form-builder/types/form-builder-actions.types";
 
 // Importar todos os hooks de funcionalidades
 import { useFormRemovalHandling } from "../../hooks/main-menu/useFormRemovalHandling";

@@ -5,7 +5,7 @@ import type {
   PublicProjectDetailsContextValue,
   PublicProjectDetailsProviderProps,
 } from "./types";
-import { PublicProjectDetails } from "@/shared/types/features/project/public-project.types";
+import { PublicProjectDetails } from "@/features/projects/types/public-project.types";
 import { mockFetchPublicProjectById } from "@/shared/mocks/publicProjectDetailsMockData";
 
 export const PublicProjectDetailsProvider: React.FC<PublicProjectDetailsProviderProps> = ({

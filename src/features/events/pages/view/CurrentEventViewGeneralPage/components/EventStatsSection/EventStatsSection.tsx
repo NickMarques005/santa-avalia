@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./EventStatsSection.module.scss";
-import type { EventViewData } from "@/shared/types/features/event/event.view.types";
-import useEventCountdown from "@/shared/hooks/event/useEventCountdown";
+import type { EventViewData } from "@/features/events/types/event.view.types";
+import useEventCountdown from "@/features/events/hooks/useEventCountdown";
 import {
   formatDateCompactLabel,
   calcPeriodDuration,

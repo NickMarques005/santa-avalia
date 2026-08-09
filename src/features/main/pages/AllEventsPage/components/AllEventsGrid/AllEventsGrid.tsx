@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./AllEventsGrid.module.scss";
 import { AllEventsGridProps } from "./types";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import BaseEventCard from "@/shared/components/display/card/event/BaseEventCard/BaseEventCard";
+import BaseEventCard from "@/features/events/components/_cards/BaseEventCard/BaseEventCard";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { mapPublicEventToCardData } from "@/features/main/helpers/public-event-mappers";

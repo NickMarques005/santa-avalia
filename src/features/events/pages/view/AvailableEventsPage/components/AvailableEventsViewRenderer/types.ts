@@ -1,5 +1,5 @@
 import { RenderViewType } from "@/shared/types/controls/view.types";
-import type { AppEventItem } from "@/shared/types/features/event/event.item.types";
+import type { AppEventItem } from "@/features/events/types/event.item.types";
 
 export interface AvailableEventsViewRendererProps {
   viewMode: RenderViewType;

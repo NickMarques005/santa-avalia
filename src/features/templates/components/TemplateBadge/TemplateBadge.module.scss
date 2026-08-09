@@ -1,0 +1,64 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.size-xs {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+}
+
+.size-sm {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+}
+
+.size-md {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+}
+
+.size-lg {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+}
+
+.variant-solid {
+    background: #ffffff;
+    color: #374151;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.variant-gradient {
+    background: linear-gradient(135deg, #ef4444, #ff3131);
+    color: #fff;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 10px rgba(185, 28, 28, 0.25);
+}
+
+.floating {
+    position: absolute;
+    z-index: 3;
+}
+
+.floating.size-sm {
+    right: 0.5rem;
+    bottom: 0.5rem;
+}
+
+.floating.size-md {
+    right: 0.75rem;
+    bottom: 0.75rem;
+}
+
+.floating.size-lg {
+    right: 16px;
+    bottom: -18px;
+}

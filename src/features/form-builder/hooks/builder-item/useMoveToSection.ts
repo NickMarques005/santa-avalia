@@ -1,6 +1,6 @@
 import { useState, useCallback, useMemo } from "react";
-import { FormSection } from "@/shared/types/features/form/form.types";
-import { SelectedBuilderItem } from "@/shared/types/features/builder/form-builder-selection.types";
+import { FormSection } from "@/features/form/types/form.types";
+import { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
 
 export interface MoveToSectionHookParams {
   moveContentToSection: (

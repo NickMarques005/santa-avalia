@@ -38,7 +38,6 @@ const SupportStructure: React.FC = () => {
     menu: sidebarToggle,
     account: toggles.account,
     notifications: toggles.notifications,
-    chat: toggles.chat,
     auth: toggles.auth,
   };
 
@@ -52,7 +51,7 @@ const SupportStructure: React.FC = () => {
   }, [user?.name, user?.avatar, user?.role]);
 
   const headerBadges = useMemo<HeaderBadgesMeta>(
-    () => ({ notifications: unreadCount, chat: 0 }),
+    () => ({ notifications: unreadCount }),
     [unreadCount]
   );
 

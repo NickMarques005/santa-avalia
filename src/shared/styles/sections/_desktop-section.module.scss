@@ -45,7 +45,6 @@
     align-self: center;
     display: flex;
     flex-direction: column;
-    align-items: center;
     position: relative;
 
     @include is-tablet-large-down {
@@ -57,7 +56,7 @@
     }
 
     @include is-mobile-large-down {
-        padding: 0.5rem;
+        padding: 0.5rem 0.75rem;
     }
 }
 
@@ -67,10 +66,10 @@
     padding: 1.5rem;
 
     @include is-tablet-down {
-        padding: 1rem;
+        padding: 1.5rem 1rem;
     }
 
     @include is-mobile-large-down {
-        padding: 1rem 0.75rem;
+        padding: 1.5rem 0.75rem;
     }
 }

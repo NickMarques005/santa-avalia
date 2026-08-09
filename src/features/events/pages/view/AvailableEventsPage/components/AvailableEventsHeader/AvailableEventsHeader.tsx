@@ -1,9 +1,10 @@
 import React from "react";
-import styles from "./AvailableEventsHeader.module.scss";
 import { FaCalendarDay } from "react-icons/fa6";
 import InProgressEventsCard from "./components/InProgressEventsCard";
 import StartingSoonEventsCard from "./components/StartingSoonEventsCard";
+import styles from "./AvailableEventsHeader.module.scss";
 import type { AvailableEventsHeaderProps } from "./types";
+import BaseAppHeader from "@/features/app/components/BaseAppHeader";
 
 const AvailableEventsHeader: React.FC<AvailableEventsHeaderProps> = ({
   title = "Eventos Disponíveis",
@@ -21,17 +22,7 @@ const AvailableEventsHeader: React.FC<AvailableEventsHeaderProps> = ({
   };
 
   return (
-    <div className={styles.pageHeader}>
-      <div className={styles.titleSection}>
-        <div className={styles.iconContainer}>
-          <FaCalendarDay size={22} color="#fff" />
-        </div>
-        <div className={styles.titleGroup}>
-          <h1 className={styles.title}>{title}</h1>
-          <p className={styles.subtitle}>{subtitle}</p>
-        </div>
-      </div>
-
+    <BaseAppHeader icon={FaCalendarDay} title={title} subtitle={subtitle} className={styles.pageHeader}>
       <div className={styles.highlightCardsRow}>
         <InProgressEventsCard
           data={highlights?.inProgress ?? null}
@@ -46,7 +37,7 @@ const AvailableEventsHeader: React.FC<AvailableEventsHeaderProps> = ({
           onClick={() => toggleStatusFilter("upcoming")}
         />
       </div>
-    </div>
+    </BaseAppHeader>
   );
 };
 

@@ -5,29 +5,32 @@ import styles from "./SortableItemWrapper.module.scss";
 import { SortableItemWrapperProps } from "./types";
 import { useSortableItem } from "@/features/form-builder/hooks/ui/useSortableItem";
 import { LuGripHorizontal, LuGripVertical } from "react-icons/lu";
+
 const SortableItemWrapper: React.FC<SortableItemWrapperProps> = ({
   id,
   children,
   disabled = false,
   dragHandlePosition = "left",
   className,
-  axis = "y"
+  axis = "y",
 }) => {
   const {
     attributes,
     listeners,
     setNodeRef,
     style: sortableStyle,
-    isDragging
+    isDragging,
   } = useSortableItem({
     id,
     axis,
-    disabled
+    disabled,
   });
+
   const style: React.CSSProperties = {
     ...sortableStyle,
-    opacity: isDragging ? 0.5 : 1
+    opacity: isDragging ? 0.5 : 1,
   };
+
   const positionClass = (() => {
     switch (dragHandlePosition) {
       case "right":
@@ -41,13 +44,42 @@ const SortableItemWrapper: React.FC<SortableItemWrapperProps> = ({
         return styles.positionLeft;
     }
   })();
-  const isPositionVertical = dragHandlePosition === "top" || dragHandlePosition === "bottom";
-  return <div ref={setNodeRef} style={style} className={clsx(styles.wrapper, positionClass, className, isDragging && styles.dragging, disabled && styles.disabled)}>
-            {!disabled && <div className={clsx(styles.dragHandle, positionClass)} {...attributes} {...listeners} aria-hidden={false} role="button" tabIndex={0}>
-                    {isPositionVertical ? <LuGripHorizontal color="currentColor" /> : <LuGripVertical color="currentColor" />}
-                </div>}
 
-            <div className={styles.content}>{children}</div>
-        </div>;
+  const isPositionVertical =
+    dragHandlePosition === "top" || dragHandlePosition === "bottom";
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={style}
+      className={clsx(
+        styles.wrapper,
+        positionClass,
+        className,
+        isDragging && styles.dragging,
+        disabled && styles.disabled,
+      )}
+    >
+      {!disabled && (
+        <div
+          className={clsx(styles.dragHandle, positionClass)}
+          {...attributes}
+          {...listeners}
+          aria-hidden={false}
+          role="button"
+          tabIndex={0}
+        >
+          {isPositionVertical ? (
+            <LuGripHorizontal color="currentColor" />
+          ) : (
+            <LuGripVertical color="currentColor" />
+          )}
+        </div>
+      )}
+
+      <div className={styles.content}>{children}</div>
+    </div>
+  );
 };
+
 export default SortableItemWrapper;

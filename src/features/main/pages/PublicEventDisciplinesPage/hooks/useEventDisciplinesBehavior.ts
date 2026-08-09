@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { DisciplineItem } from "@/shared/types/features/discipline/discipline.types";
+import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
 import { mockFetchDisciplinesByEvent } from "@/shared/mocks/publicEventDisciplinesMockData";
 
 export interface UseEventDisciplinesReturn {

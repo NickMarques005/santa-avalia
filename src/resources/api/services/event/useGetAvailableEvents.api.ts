@@ -6,8 +6,8 @@ import {
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { PaginatedResult } from "@/shared/types/api/pagination.types";
-import type { AppEventItem } from "@/shared/types/features/event/event.item.types";
-import type { EventStatus } from "@/shared/types/features/event/event.structure.types";
+import type { AppEventItem } from "@/features/events/types/event.item.types";
+import type { EventStatus } from "@/features/events/types/event.structure.types";
 import type { GlobalPeriodFilterValue } from "@/shared/constants/controls/filter/filterMap";
 
 export interface AvailableEventsCounts {

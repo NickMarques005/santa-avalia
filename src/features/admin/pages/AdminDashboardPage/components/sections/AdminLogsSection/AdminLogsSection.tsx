@@ -7,7 +7,7 @@ import styles from "./AdminLogsSection.module.scss";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import AdminLogInlineCard from "@/shared/components/display/card/admin/AdminLogInlineCard";
+import AdminLogInlineCard from "@/features/admin/components/_cards/AdminLogInlineCard";
 
 const PREVIEW_COUNT = 5;
 

@@ -1,11 +1,11 @@
 import { useState, useCallback, useMemo } from "react";
-import { FormSection } from "@/shared/types/features/form/form.types";
+import { FormSection } from "@/features/form/types/form.types";
 import {
   ResponseFormNavigationMode,
   QuestionPageInfo,
   SectionNavigationConfig,
   QuestionNavigationConfig,
-} from "@/shared/types/features/form/form.response.types";
+} from "@/features/form/types/form.response.types";
 import { FormEndInfo } from "@/app/contexts/local/response-form/FormSectionEndActionContext/types";
 
 export interface UseResponseAppFormNavigationOptions {

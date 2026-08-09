@@ -1,6 +1,6 @@
 import React from "react";
 import { LuTrendingUp, LuTrendingDown, LuMinus } from "react-icons/lu";
-import { LogLevel } from "@/shared/types/features/logs/log.types";
+import { LogLevel } from "@/features/log/types/log.types";
 import styles from "./VolumeSummaryStrip.module.scss";
 import {
   LEVEL_COLORS,

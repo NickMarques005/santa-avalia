@@ -9,7 +9,7 @@ import DashboardCardSection from "@/shared/components/layout/dashboard/Dashboard
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
-import { ReportItem, ReportFormatType } from "@/shared/types/features/report/report.types";
+import { ReportItem, ReportFormatType } from "@/features/reports/types/report.types";
 import styles from "./ReportsPendingQueueSection.module.scss";
 import clsx from "clsx";
 

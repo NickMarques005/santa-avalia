@@ -1,7 +1,7 @@
 
 import { useSearchParam, useSetSearchParams } from "@/shared/hooks/params/useSearchParam";
 import { enumParam, stringParam } from "@/shared/lib/params/search-params.serializers";
-import { ProjectSortType } from "@/shared/types/features/project/project-controls.types";
+import { ProjectSortType } from "@/features/projects/types/project-controls.types";
 
 const SORT_VALUES = [
   "dateDesc",

@@ -1,5 +1,5 @@
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
-import { ReportFormatType } from "@/shared/types/features/report/report.types";
+import { ReportFormatType } from "@/features/reports/types/report.types";
 import { FaFileAlt, FaFileCsv, FaFilePdf } from "react-icons/fa";
 import { FaFileExcel } from "react-icons/fa6";
 

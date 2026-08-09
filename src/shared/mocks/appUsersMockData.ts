@@ -1,4 +1,4 @@
-import { AppUser } from "@/shared/types/user/user.types";
+import { AppUser } from "@/features/user/types/user.types";
 
 export const mockAppUsers: AppUser[] = [
   {

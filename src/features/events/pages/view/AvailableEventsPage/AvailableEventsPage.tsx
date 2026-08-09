@@ -1,4 +1,4 @@
-import baseStyles from "@shared-styles/sections/_desktop-section.module.scss";
+import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./AvailableEventsPage.module.scss";
 
 import AvailableEventsHeader from "./components/AvailableEventsHeader/AvailableEventsHeader";
@@ -11,113 +11,97 @@ import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import { useAvailableEventsPageBehavior } from "./hooks/useAvailableEventsPageBehavior";
 
 const AvailableEventsPage: React.FC = () => {
-  const {
-    searchQuery,
-    setSearchQuery,
-    selectedCategory,
-    setSelectedCategory,
-    statusFilter,
-    setStatusFilter,
-    periodFilter,
-    setPeriodFilter,
-    updatedFilter,
-    setUpdatedFilter,
-    categories,
-    selectedSorter,
-    setSelectedSorter,
-    viewMode,
-    onViewModeChange,
-    viewToggleOptions,
-    currentPage,
-    totalPages,
-    onPageChange,
-    events,
-    featuredEvents,
-    total,
-    highlights,
-    isHighlightsLoading,
-    isEventsLoading,
-    isEventsFetching,
-    isFeaturedLoading,
-    isSearching,
-  } = useAvailableEventsPageBehavior();
+  const { controls, categories, data, status } =
+    useAvailableEventsPageBehavior();
 
-  const isLoading = isEventsLoading || isEventsFetching;
+  const {
+    searchControls,
+    categoryControls,
+    statusFilterControls,
+    periodFilterControls,
+    updatedFilterControls,
+    sorterControls,
+    viewToggleControls,
+    viewToggleOptions,
+    paginationControls,
+    isSearching,
+  } = controls;
+
+  const isLoading = status.isEventsLoading || status.isEventsFetching;
   const showFeatured =
-    (!isSearching && featuredEvents.length > 0) || isFeaturedLoading;
+    (!isSearching && data.featuredEvents.length > 0) ||
+    status.isFeaturedLoading;
 
   return (
-    <section className={baseStyles.container}>
-      <div className={baseStyles.wrapper}>
-        <div className={baseStyles.customPageContent}>
-          <AvailableEventsHeader
-            highlights={highlights}
-            isLoading={isHighlightsLoading}
-            statusFilter={statusFilter}
-            onStatusFilterChange={setStatusFilter}
+    <ScreenFrame bodyVariant="custom">
+      <AvailableEventsHeader
+        highlights={data.highlights}
+        isLoading={status.isHighlightsLoading}
+        statusFilter={statusFilterControls.selected}
+        onStatusFilterChange={statusFilterControls.onChange}
+      />
+
+      <SectionGrid
+        columns="1fr"
+        gap="lg"
+        fullHeight={false}
+        className={styles.mainGrid}
+      >
+        <div className={styles.mainContent}>
+          <AvailableEventsControls
+            categories={categories}
+            selectedCategory={categoryControls.selected}
+            setSelectedCategory={categoryControls.onChange}
+            searchQuery={searchControls.search}
+            setSearchQuery={searchControls.onSearchChange}
+            selectedSorter={sorterControls.selected}
+            setSelectedSorter={sorterControls.onChange}
+            statusFilter={statusFilterControls.selected}
+            setStatusFilter={statusFilterControls.onChange}
+            periodFilter={periodFilterControls.selected}
+            setPeriodFilter={periodFilterControls.onChange}
+            updatedFilter={updatedFilterControls.selected}
+            setUpdatedFilter={updatedFilterControls.onChange}
           />
 
-          <SectionGrid
-            columns="1fr"
-            gap="lg"
-            fullHeight={false}
-            className={styles.mainGrid}
-          >
-            <div className={styles.mainContent}>
-              <AvailableEventsControls
-                categories={categories}
-                selectedCategory={selectedCategory}
-                setSelectedCategory={setSelectedCategory}
-                searchQuery={searchQuery}
-                setSearchQuery={setSearchQuery}
-                selectedSorter={selectedSorter}
-                setSelectedSorter={setSelectedSorter}
-                statusFilter={statusFilter}
-                setStatusFilter={setStatusFilter}
-                periodFilter={periodFilter}
-                setPeriodFilter={setPeriodFilter}
-                updatedFilter={updatedFilter}
-                setUpdatedFilter={setUpdatedFilter}
+          {showFeatured && (
+            <>
+              <FeaturedEventsSection
+                items={data.featuredEvents}
+                isLoading={status.isFeaturedLoading}
               />
+              <BaseDivider maxWidth="70%" style={{ alignSelf: "center" }} />
+            </>
+          )}
 
-              {showFeatured && (
-                <>
-                  <FeaturedEventsSection
-                    items={featuredEvents}
-                    isLoading={isFeaturedLoading}
-                  />
-                  <BaseDivider maxWidth="70%" style={{ alignSelf: "center" }} />
-                </>
-              )}
-
-              <AllEventsSection
-                resultCount={total}
-                searchQuery={searchQuery}
-                viewMode={viewMode ?? "grid"}
-                onViewModeChange={onViewModeChange}
-                viewToggleOptions={viewToggleOptions}
-                statusFilter={statusFilter}
-                onClearStatusFilter={() => setStatusFilter(undefined)}
-                periodFilter={periodFilter}
-                onClearPeriodFilter={() => setPeriodFilter(undefined)}
-                updatedFilter={updatedFilter}
-                onClearUpdatedFilter={() => setUpdatedFilter(undefined)}
-                isLoading={isLoading}
-              >
-                <AvailableEventsViewRenderer
-                  viewMode={viewMode ?? "grid"}
-                  pageEvents={events}
-                  isLoading={isLoading}
-                  currentPage={currentPage}
-                  totalPages={totalPages}
-                  onPageChange={onPageChange}
-                />
-              </AllEventsSection>
-            </div>
-          </SectionGrid>
+          <AllEventsSection
+            resultCount={data.total}
+            searchQuery={searchControls.search}
+            viewMode={viewToggleControls.selected ?? "grid"}
+            onViewModeChange={viewToggleControls.onChange}
+            viewToggleOptions={viewToggleOptions}
+            statusFilter={statusFilterControls.selected}
+            onClearStatusFilter={() => statusFilterControls.onChange(undefined)}
+            periodFilter={periodFilterControls.selected}
+            onClearPeriodFilter={() => periodFilterControls.onChange(undefined)}
+            updatedFilter={updatedFilterControls.selected}
+            onClearUpdatedFilter={() =>
+              updatedFilterControls.onChange(undefined)
+            }
+            isLoading={isLoading}
+          >
+            <AvailableEventsViewRenderer
+              viewMode={viewToggleControls.selected ?? "grid"}
+              pageEvents={data.events}
+              isLoading={isLoading}
+              currentPage={paginationControls.currentPage}
+              totalPages={paginationControls.totalPages}
+              onPageChange={paginationControls.onPageChange}
+            />
+          </AllEventsSection>
         </div>
-      </div>
-    </section>
+      </SectionGrid>
+    </ScreenFrame>
   );
 };
 

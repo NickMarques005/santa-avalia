@@ -4,7 +4,6 @@ export const CurrentEventSubPaths = {
   GENERAL: "geral",
   RESOURCES: "recursos",
   MEMBERS: "membros",
-  CHAT: "chat",
   ACTIVITIES: "atividades",
   SETTINGS: "configuracoes",
 } as const;

@@ -1,8 +1,8 @@
-import { Form } from "@/shared/types/features/form/form.types";
-import { CompactCollaborator } from "@/shared/types/user/user.types";
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
-import { Project } from "@/shared/types/features/project/project.types";
-import { generateDefaultRubricLevels } from "../types/features/form/form-scoring.types";
+import { Form } from "@/features/form/types/form.types";
+import { CompactCollaborator } from "@/features/user/types/user.types";
+import { AcademicEvent } from "@/features/events/types/event.types";
+import { Project } from "@/features/projects/types/project.types";
+import { generateDefaultRubricLevels } from "../../features/form/types/form-scoring.types";
 
 // IDs em base64
 export const SINGLE_FORM_ID = "690e20a6-a724-832f-82af-bee12a966edf";

@@ -1,18 +1,21 @@
 import { Navigate, RouteObject } from "react-router-dom";
 import { CurrentEventResourceSubPaths } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
-import EditEventResourcesStructure from "@/features/events/components/EditEventResourcesStructure";
+import EditOverviewResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditOverviewResourcePage";
 import EditProjectResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectResourcePage";
 import EditDisciplineResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditDisciplineResourcePage";
-import EditEvaluationResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage";
-import EditReportResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage";
+import EditEventResourcesStructure from "@/features/events/components/EditEventResourcesStructure/EditEventResourcesStructure";
+import EditFormResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditFormResourcePage";
 
 const EditResourcesRoutes: RouteObject = {
   element: <EditEventResourcesStructure />,
   children: [
-    // Default redirect para projetos
     {
       index: true,
-      element: <Navigate to={CurrentEventResourceSubPaths.PROJECTS} replace />,
+      element: <Navigate to={CurrentEventResourceSubPaths.OVERVIEW} replace />,
+    },
+    {
+      path: CurrentEventResourceSubPaths.OVERVIEW,
+      element: <EditOverviewResourcePage />,
     },
     {
       path: CurrentEventResourceSubPaths.PROJECTS,
@@ -23,12 +26,16 @@ const EditResourcesRoutes: RouteObject = {
       element: <EditDisciplineResourcePage />,
     },
     {
+      path: CurrentEventResourceSubPaths.FORMS,
+      element: <EditFormResourcePage />,
+    },
+    {
       path: CurrentEventResourceSubPaths.EVALUATIONS,
-      element: <EditEvaluationResourcePage />,
+      element: <></>,
     },
     {
       path: CurrentEventResourceSubPaths.REPORTS,
-      element: <EditReportResourcePage />,
+      element: <></>,
     },
   ],
 };

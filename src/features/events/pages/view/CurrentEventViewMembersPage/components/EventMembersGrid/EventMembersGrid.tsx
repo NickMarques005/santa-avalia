@@ -1,9 +1,9 @@
 import React from "react";
-import type { EventMember } from "@/shared/types/features/event/event.types";
+import type { EventMember } from "@/features/events/types/event.types";
 import VirtualizedGrid from "@/shared/components/display/grid/VirtualizedGrid";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import styles from "./EventMembersGrid.module.scss";
-import UserProfileCard from "@/shared/components/display/card/user/UserProfileCard";
+import UserProfileCard from "@/features/user/components/_cards/UserProfileCard";
 import { EventMembersGridProps } from "./types";
 import EventMembersFallback from "../EventMembersFallback";
 import { isIdentifierInOrganizerIds } from "@/shared/utils/permissions/eventOrganizerPermissions";

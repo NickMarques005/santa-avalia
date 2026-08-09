@@ -44,7 +44,6 @@ const MainStructure = () => {
   const togglesState = useMemo<TogglesMap>(
     () => ({
       menu: headerBehavior.mainMenu,
-      chat: isUserActive ? headerBehavior.chat : undefined,
       notifications: isUserActive ? headerBehavior.notifications : undefined,
       account: isUserActive ? headerBehavior.account : undefined,
       awaitingApproval: isAwaitingApproval
@@ -56,7 +55,6 @@ const MainStructure = () => {
       isUserActive,
       isAwaitingApproval,
       headerBehavior.mainMenu,
-      headerBehavior.chat,
       headerBehavior.notifications,
       headerBehavior.account,
       headerBehavior.awaitingApproval,
@@ -75,7 +73,7 @@ const MainStructure = () => {
   }, [user?.name, user?.avatar, user?.role, user?.status]);
 
   const headerBadges = useMemo<HeaderBadgesMeta>(
-    () => ({ notifications: unreadCount, chat: 2 }),
+    () => ({ notifications: unreadCount }),
     [unreadCount],
   );
 
@@ -110,8 +108,6 @@ const MainStructure = () => {
               username={user?.username || user?.email?.split("@")[0]}
               accountImageUri={user?.avatar}
               userRole={user?.role}
-              onChatToggle={headerBehavior.chat.toggle}
-              isChatOpen={headerBehavior.chat.isOpen}
               onNotificationsToggle={headerBehavior.notifications.toggle}
               isNotificationsOpen={headerBehavior.notifications.isOpen}
               isAwaitingApproval={isAwaitingApproval}

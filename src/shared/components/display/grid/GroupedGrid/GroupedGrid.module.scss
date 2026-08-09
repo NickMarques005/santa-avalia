@@ -1,0 +1,55 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--group-gap, 28px);
+    width: 100%;
+}
+
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.groupLabel {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    &.sticky {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #ffffff;
+        padding-block: 0.25rem;
+    }
+}
+
+.grid {
+    display: grid;
+    width: 100%;
+}
+
+.cardWrapper {
+    width: 100%;
+    height: 100%;
+
+    >* {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.loadMoreSentinel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 1.5rem;
+}
+
+.loadingText {
+    font-size: 0.8125rem;
+    color: #9ca3af;
+}

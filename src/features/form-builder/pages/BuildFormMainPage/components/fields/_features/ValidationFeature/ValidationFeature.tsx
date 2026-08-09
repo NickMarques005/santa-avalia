@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import clsx from "clsx";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
-import { TextValidationConfig } from "@/shared/types/features/form/form-question-config.types";
+import { TextValidationConfig } from "@/features/form/types/form-question-config.types";
 import styles from "./ValidationFeature.module.scss";
 import { ValidationFeatureProps } from "./types";
 import { textValidationCategoryOptions, textValidationOperatorOptions, lengthValidationOperatorOptions, regexValidationOperatorOptions } from "@/shared/constants/options/dropdown/form-builder/featureValidationSelectDropdown.options";

@@ -4,7 +4,7 @@ import type {
   NameType,
   ValueType,
 } from "recharts/types/component/DefaultTooltipContent";
-import { LogLevel } from "@/shared/types/features/logs/log.types";
+import { LogLevel } from "@/features/log/types/log.types";
 import styles from "./VolumeTooltip.module.scss";
 import { LEVEL_COLORS } from "@/features/admin/pages/AdminDashboardPage/hooks/useLogsVolumeBehavior";
 

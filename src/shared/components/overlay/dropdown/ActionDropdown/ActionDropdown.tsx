@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import styles from "./ActionDropdown.module.scss";
@@ -6,28 +6,18 @@ import buttonStyles from "@/shared/components/controls/toggle/button/Button/Butt
 import { motion, AnimatePresence } from "framer-motion";
 import { useClickOutsideComponent } from "@/shared/hooks/ui/useClickOutsideComponent";
 import { useSelectDropdown } from "../SelectDropdown/hooks/useSelectDropdown";
-import {  ActionDropdownProps } from "./types";
+import { ActionDropdownProps } from "./types";
 import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
 import ActionDropdownSubmenu from "./components/ActionDropdownSubmenu";
 import clsx from "clsx";
 import { LuChevronRight, LuEllipsisVertical } from "react-icons/lu";
 import { TbChevronDown } from "react-icons/tb";
 import { useDropdownLayer } from "@/app/contexts/local/ui/DropdownLayerContext";
-import { ButtonSize } from "@/shared/types/components/toggle.types";
-
-const BUTTON_SIZE_HEIGHT: Record<ButtonSize, string> = {
-  xs: "28px",
-  sm: "32px",
-  md: "40px",
-  lg: "42px"
-};
-
-const BUTTON_SIZE_ICON_SIZE: Record<ButtonSize, number> = {
-  xs: 14,
-  sm: 16,
-  md: 18,
-  lg: 20
-};
+import {
+  CONTROL_CIRCLE_SIZE_VAR,
+  CONTROL_HEIGHT,
+  CONTROL_ICON_SIZE,
+} from "@/shared/constants/controls/control-size.constants";
 
 const ActionDropdown = <T extends string = string>({
   label,
@@ -38,6 +28,7 @@ const ActionDropdown = <T extends string = string>({
   buttonSize = "md",
   actions,
   onSelect,
+  onOpenChange,
   toggleDropdownStyle,
   toggleDropdownClassName,
   containerDropdownStyle,
@@ -62,8 +53,11 @@ const ActionDropdown = <T extends string = string>({
 
   const submenuParentRefs = useRef<Map<T, HTMLDivElement>>(new Map());
 
-  const resolvedIconSize = iconSize ?? BUTTON_SIZE_ICON_SIZE[buttonSize];
+  useEffect(() => {
+    onOpenChange?.(open);
+  }, [open, onOpenChange]);
 
+  const resolvedIconSize = iconSize ?? CONTROL_ICON_SIZE[buttonSize];
   const refDropdownCallback = useCallback(
     (node: HTMLButtonElement | HTMLDivElement | null) => {
       containerRef.current = node;
@@ -85,7 +79,11 @@ const ActionDropdown = <T extends string = string>({
     containerRef,
     dropdownRef,
     open,
-    { margin: 8, maxWidth: dropdownMaxWidth, matchTriggerWidth: false },
+    {
+      margin: 8,
+      maxWidth: dropdownMaxWidth,
+      matchTriggerWidth: false,
+    },
   );
 
   const radiusClass = styles[radius];
@@ -107,7 +105,7 @@ const ActionDropdown = <T extends string = string>({
       : {
           borderRadius: radiusFallbackMap[radius] ?? radiusFallbackMap.rounded,
         }),
-    ["--component-size" as string]: BUTTON_SIZE_HEIGHT[buttonSize],
+    [CONTROL_CIRCLE_SIZE_VAR]: CONTROL_HEIGHT[buttonSize],
   };
 
   const handleMouseEnter = (value: T, hasSubmenu: boolean) => {
@@ -174,7 +172,7 @@ const ActionDropdown = <T extends string = string>({
           styles[`buttonSize-${buttonSize}`],
           radiusClass,
           toggleLayoutClass,
-          toggleDropdownClassName
+          toggleDropdownClassName,
         )}
         onClick={(e) => {
           e.stopPropagation();
@@ -214,7 +212,8 @@ const ActionDropdown = <T extends string = string>({
               style={{
                 top: position.top,
                 left: position.left,
-                minWidth: hasAnyDescription ? 220 : position.width,
+                width: "max-content",
+                minWidth: hasAnyDescription ? 220 : undefined,
                 maxWidth: dropdownMaxWidth,
                 maxHeight: maxHeight,
                 overflowY: maxHeight ? "auto" : "visible",

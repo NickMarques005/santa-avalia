@@ -1,0 +1,16 @@
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+.emptyText {
+    font-size: 0.8125rem;
+    color: #9ca3af;
+}
+
+.viewAllLink {
+    width: 100%;
+    margin-top: 1.125rem;
+    justify-content: center;
+}

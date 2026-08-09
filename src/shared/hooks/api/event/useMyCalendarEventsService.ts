@@ -1,9 +1,11 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useGetMyCalendarEvents } from "@/resources/api/services/event/useGetMyCalendarEvents.api";
 import { useGetMyEventsAwaitingDate } from "@/resources/api/services/event/useGetMyEventsAwaitingDate.api";
+import { PublicationStatusFilter } from "@/features/events/types/event-controls.types";
+import { MyEventLifecycleCounts } from "@/features/events/types/event.item.types";
 
 interface UseMyCalendarEventsServiceOpts {
-  status?: "published" | "draft";
+  status?: Exclude<PublicationStatusFilter, "all">;
   search?: string;
   enabled?: boolean;
 }
@@ -42,7 +44,19 @@ export function useMyCalendarEventsService({
     [calendarQuery.data],
   );
 
-  
+  const rawLifecycleCounts = calendarQuery.data?.success
+    ? calendarQuery.data.meta?.counts
+    : undefined;
+
+  // Persiste os counts anteriores enquanto novos dados carregam.
+  // Evita que os tabs de status fiquem sem contagem durante troca de mês/filtro.
+  const lifecycleCountsRef = useRef<MyEventLifecycleCounts | undefined>(
+    undefined,
+  );
+  if (rawLifecycleCounts !== undefined) {
+    lifecycleCountsRef.current = rawLifecycleCounts;
+  }
+  const lifecycleCounts = rawLifecycleCounts ?? lifecycleCountsRef.current;
 
   const awaitingDatePayload = awaitingDateQuery.data?.success
     ? awaitingDateQuery.data.data
@@ -50,6 +64,7 @@ export function useMyCalendarEventsService({
 
   return {
     calendarEvents,
+    lifecycleCounts,
     isCalendarLoading: calendarQuery.isLoading,
     isCalendarFetching: calendarQuery.isFetching,
     awaitingDateEvents: awaitingDatePayload?.data ?? [],

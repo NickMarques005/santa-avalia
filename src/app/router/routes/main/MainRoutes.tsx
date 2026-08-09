@@ -11,10 +11,11 @@ import DocumentationRoutes from "./DocumentationRoutes";
 import HelpRoutes from "./HelpRoutes";
 import { lazy } from "react";
 
-const MainPage          = lazy(() => import("@/features/main/pages/MainPage"));
-const AboutPage         = lazy(() => import("@/features/main/pages/AboutPage"));
-const CollaboratorsPage = lazy(() => import("@/features/main/pages/CollaboratorsPage"));
-
+const MainPage = lazy(() => import("@/features/main/pages/MainPage"));
+const AboutPage = lazy(() => import("@/features/main/pages/AboutPage"));
+const CollaboratorsPage = lazy(
+  () => import("@/features/main/pages/CollaboratorsPage"),
+);
 
 const relative = (p: string) => p.replace(/^\/+/, "");
 
@@ -23,13 +24,10 @@ const MainRoutes: RouteObject[] = [
     path: MainPaths.ROOT,
     errorElement: <NotFoundErrorPage />,
     children: [
-
       // Layout hero — home
       {
         element: <MainStructure />,
-        children: [
-          { index: true, element: <MainPage /> },
-        ],
+        children: [{ index: true, element: <MainPage /> }],
       },
 
       // Layout padrão — secundárias + eventos + projetos + perfil
@@ -38,7 +36,10 @@ const MainRoutes: RouteObject[] = [
         errorElement: <NotFoundErrorPage />,
         children: [
           { path: relative(MainPaths.ABOUT), element: <AboutPage /> },
-          { path: relative(MainPaths.COLLABORATORS), element: <CollaboratorsPage /> },
+          {
+            path: relative(MainPaths.COLLABORATORS),
+            element: <CollaboratorsPage />,
+          },
           ...PublicEventRoutes,
           ...PublicProjectRoutes,
           ...ProfileRoutes,
@@ -49,12 +50,8 @@ const MainRoutes: RouteObject[] = [
       {
         element: <SupportStructure />,
         errorElement: <NotFoundErrorPage />,
-        children: [
-          ...DocumentationRoutes,
-          ...HelpRoutes,
-        ],
+        children: [...DocumentationRoutes, ...HelpRoutes],
       },
-
     ],
   },
 ];

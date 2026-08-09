@@ -6,7 +6,7 @@ import type { NameType, ValueType } from "recharts/types/component/DefaultToolti
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import styles from "./AdminEventDistributionSection.module.scss";
 import { EVENT_DISTRIBUTION_CONFIG } from "../../../constants/adminEventDistribution.contants";
-import { AdminEventDistributionData } from "@/shared/types/features/event/event.distribution.types";
+import { AdminEventDistributionData } from "@/features/events/types/event.distribution.types";
 import clsx from "clsx";
 
 interface AdminEventDistributionSectionProps {

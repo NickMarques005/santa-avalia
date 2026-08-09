@@ -45,12 +45,10 @@ const BasicInfoSection: React.FC<BasicInfoSectionProps> = ({ eventView }) => {
           <div className={styles.infoValue}>{eventView.name}</div>
         </div>
 
-        {eventView.description && (
           <div className={styles.infoGroup}>
             <label className={styles.infoLabel}>Descrição Completa</label>
-            <div className={styles.infoValueLong}>{eventView.description}</div>
+            <div className={styles.infoValueLong}>{eventView.description || "Nenhuma descrição disponível."}</div>
           </div>
-        )}
       </div>
     </div>
   );

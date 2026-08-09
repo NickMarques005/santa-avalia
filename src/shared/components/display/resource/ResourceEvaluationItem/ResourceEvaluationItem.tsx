@@ -1,5 +1,5 @@
 import React from "react";
-import { CompactEvaluationView } from "@/shared/types/features/evaluation/evaluation.types";
+import { CompactEvaluationView } from "@/features/evaluations/types/evaluation.types";
 import styles from "../ResourceItem.module.scss";
 import { FaClipboardCheck } from "react-icons/fa6";
 interface ResourceEvaluationItemProps {

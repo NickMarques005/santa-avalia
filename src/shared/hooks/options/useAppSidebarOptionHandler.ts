@@ -1,23 +1,18 @@
 import { AppSidebarMenuKey } from "@/shared/types/components/sidebar.types";
 
 interface UseAppSidebarOptionHandlerParams {
-  handleChat: () => void;
   handleNotifications: () => void;
   handleAccount: () => void;
   handlePublicMenu: () => void;
 }
 
 export const useAppSidebarOptionHandler = ({
-  handleChat,
   handleNotifications,
   handleAccount,
   handlePublicMenu
 }: UseAppSidebarOptionHandlerParams) => {
   const handleOptionClick = (key: AppSidebarMenuKey) => {
     switch (key) {
-      case "chat":
-        handleChat();
-        break;
       case "notifications":
         handleNotifications();
         break;

@@ -12,7 +12,7 @@ import {
 } from "react-icons/lu";
 import { IconType } from "react-icons";
 import clsx from "clsx";
-import { RequestData } from "@/shared/types/features/request/request.types";
+import { RequestData } from "@/features/request/types/request.types";
 
 interface RequestDetailsHeaderProps {
   request: RequestData;

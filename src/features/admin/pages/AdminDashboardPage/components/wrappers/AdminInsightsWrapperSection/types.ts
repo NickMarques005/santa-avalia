@@ -1,5 +1,5 @@
-import { ReportItem } from "@/shared/types/features/report/report.types";
-import { SystemLog } from "@/shared/types/features/logs/log.types";
+import { ReportItem } from "@/features/reports/types/report.types";
+import { SystemLog } from "@/features/log/types/log.types";
 
 export interface AdminInsightsWrapperSectionProps {
   logs: SystemLog[];

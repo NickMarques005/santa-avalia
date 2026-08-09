@@ -7,10 +7,6 @@ import { AvatarGroupMember } from "@/shared/types/components/avatar.types";
 const isMemberObject = (item: AvatarGroupItem): item is AvatarGroupMember =>
   typeof item !== "string";
 
-// Normaliza string[] (URLs puras) e AvatarGroupMember[] para um único
-// shape interno. Quando o item é só uma URL, usa a própria URL (ou o
-// índice como fallback) como key — aceitável porque o grupo é
-// decorativo e não reordena dinamicamente.
 const normalizeMember = (
   item: AvatarGroupItem,
   index: number,
@@ -23,8 +19,17 @@ const normalizeMember = (
   };
 };
 
+// Placeholder genérico usado quando não há dados individuais de membro
+// (apenas um total numérico, ex: memberCount do backend sem avatars).
+const buildGenericMember = (index: number): AvatarGroupMember => ({
+  id: `avatar-generic-${index}`,
+  name: "",
+  avatar: undefined,
+});
+
 const AvatarGroup: React.FC<AvatarGroupProps> = ({
   members,
+  count,
   maxVisible = 3,
   label,
   hasLabel = true,
@@ -35,25 +40,50 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
   style,
   labelClassName,
 }) => {
-  const normalizedMembers = members.map(normalizeMember);
+  const hasRealMembers = !!members && members.length > 0;
+
+  // total de membros considerado para label/"+N": count tem prioridade
+  // quando fornecido (é a fonte mais confiável quando não há avatars),
+  // senão cai para members.length.
+  const totalCount = count ?? members?.length ?? 0;
+
+  // Lista normalizada para renderização dos avatares visíveis:
+  // - se há members reais, usa eles (comportamento inalterado)
+  // - senão, se há count > 0, gera placeholders genéricos suficientes
+  //   para preencher os slots visíveis (maxVisible), sem depender de
+  //   nenhuma imagem/objeto de membro real
+  const normalizedMembers: AvatarGroupMember[] = hasRealMembers
+    ? members!.map(normalizeMember)
+    : Array.from({ length: Math.min(totalCount, maxVisible) }, (_, i) =>
+        buildGenericMember(i),
+      );
 
   const overlap = size * 0.575;
   const visibleMembers = normalizedMembers.slice(0, maxVisible);
-  const extraCount = normalizedMembers.length - maxVisible;
+  const extraCount = totalCount - visibleMembers.length;
   const hasExtra = extraCount > 0;
   const containerWidth = `${(visibleMembers.length + (hasExtra ? 1 : 0)) * overlap + size * 0.425}px`;
 
   const finalLabel = (() => {
     if (label !== undefined) return label;
-    const count = normalizedMembers.length;
-    if (count === 0) {
+    if (totalCount === 0) {
       return noMembersLabel ?? ""; // se não tiver, retorna string vazia
     }
-    if (count === 1) {
+    if (totalCount === 1) {
       return `1 ${singleMemberLabel}`;
     }
-    return `${count} ${multipleMembersLabel}`;
+    return `${totalCount} ${multipleMembersLabel}`;
   })();
+
+  if (totalCount === 0 && !hasRealMembers) {
+    return hasLabel && finalLabel ? (
+      <div className={styles.membersWrapper} style={style}>
+        <span className={clsx(styles.membersText, labelClassName)}>
+          {finalLabel}
+        </span>
+      </div>
+    ) : null;
+  }
 
   return (
     <div className={styles.membersWrapper} style={style}>

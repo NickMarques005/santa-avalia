@@ -22,7 +22,6 @@ import {
   HeaderBadgesMeta,
 } from "@/shared/types/components/header.types";
 import { TogglesMap } from "@/shared/types/components/toggle.types";
-import ChatPanel from "@/features/chat/components/ChatPanel";
 import {
   AppLayoutConfig,
   AppLayoutContext,
@@ -33,7 +32,7 @@ import NotificationController from "@/features/notifications/controller/Notifica
 
 const AppLayout: React.FC = () => {
   const { user } = useUser();
-  const { isTabletDown, isLaptopDown } = useResponsive();
+  const { isTabletDown } = useResponsive();
   const { appLocation } = useAppSidebar();
   const layoutRef = useRef<HTMLDivElement | null>(null);
   const [layoutConfig, setLayoutConfig] = useState<AppLayoutConfig>(
@@ -54,14 +53,12 @@ const AppLayout: React.FC = () => {
   const { toggles, handleToggleOption } = useAppToggleBehavior();
 
   const { handleOptionClick } = useAppSidebarOptionHandler({
-    handleChat: () => handleToggleOption("chat"),
     handleNotifications: () => handleToggleOption("notifications"),
     handleAccount: () => handleToggleOption("account"),
     handlePublicMenu: () => handleToggleOption("public"),
   });
 
   // Extrair toggles individuais
-  const isChatOpen = toggles["chat"]?.isOpen ?? false;
   const accountToggle = toggles["account"];
   const notificationsToggle = toggles["notifications"];
   const publicToggle = toggles["public"];
@@ -69,20 +66,17 @@ const AppLayout: React.FC = () => {
 
   // Contadores
   const notificationsCount = unreadCount;
-  const unreadChatCount = 2;
 
   // Memoizar togglesState para o header
   const togglesState = useMemo<TogglesMap>(
     () => ({
       menu: toggles["menu"],
-      chat: toggles["chat"],
       notifications: toggles["notifications"],
       account: toggles["account"],
       public: toggles["public"],
     }),
     [
       toggles.menu,
-      toggles.chat,
       toggles.notifications,
       toggles.account,
       toggles.public,
@@ -102,9 +96,8 @@ const AppLayout: React.FC = () => {
   const headerBadges = useMemo<HeaderBadgesMeta>(
     () => ({
       notifications: notificationsCount,
-      chat: unreadChatCount,
     }),
-    [notificationsCount, unreadChatCount],
+    [notificationsCount],
   );
 
   const layoutContext = useMemo<AppLayoutContext>(
@@ -119,7 +112,6 @@ const AppLayout: React.FC = () => {
   const showMobileSidebar =
     !layoutConfig.hideMobileSidebar && isTabletDown && menuToggle;
   const showMobileHeader = !layoutConfig.hideMobileHeader && isTabletDown;
-  const showChatPanel = !layoutConfig.hideChatPanel && !isLaptopDown;
 
   return (
     <div className={styles.layoutContainer}>
@@ -177,11 +169,6 @@ const AppLayout: React.FC = () => {
       </main>
 
       <>
-        {/* Chat Side Panel */}
-        {showChatPanel && (
-          <ChatPanel isOpen={isChatOpen} onClose={toggles["chat"]?.close} />
-        )}
-
         {/* Public Menu Popover */}
         {publicToggle && (
           <PublicMenuPopover

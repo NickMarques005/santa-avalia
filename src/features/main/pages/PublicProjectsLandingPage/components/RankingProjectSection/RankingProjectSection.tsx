@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import styles from "./RankingProjectSection.module.scss";
 import StackedCarousel from "@/shared/components/media/carousel/StackedCarousel/StackedCarousel";
-import RankingProjectCard from "@/shared/components/display/card/project/RankingProjectCard";
+import RankingProjectCard from "@/features/projects/components/_cards/RankingProjectCard";
 import SkeletonStackedCarousel from "@/shared/components/feedback/skeleton/carousel/SkeletonStackedCarousel";
 import MidSection from "@/shared/components/composition/section/MidSection";
-import { PublicProjectRankingItemData } from "@/shared/types/features/project/project.item.types";
+import { PublicProjectRankingItemData } from "@/features/projects/types/project.item.types";
 import { PUBLIC_PROJECTS_RANKING_MOCK } from "@/shared/mocks/publicProjectsMockData";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 

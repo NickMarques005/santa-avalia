@@ -1,5 +1,5 @@
-import { RecentFormItemData } from "../types/features/form/form.item.types";
-import { AssignedProjectItemData } from "../types/features/project/project.item.types";
+import { RecentFormItemData } from "../../features/form/types/form.item.types";
+import { AssignedProjectItemData } from "../../features/projects/types/project.item.types";
 
 /**
  * Simula GET /forms/recent

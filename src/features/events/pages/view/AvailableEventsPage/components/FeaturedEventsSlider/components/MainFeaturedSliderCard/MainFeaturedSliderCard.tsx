@@ -16,7 +16,7 @@ import {
   formatMonthShort,
   formatDateCustom,
 } from "@/shared/utils/date/formatDate";
-import type { FeaturedEventItem } from "@/shared/types/features/event/event.item.types";
+import type { FeaturedEventItem } from "@/features/events/types/event.item.types";
 import images from "@/shared/utils/ui/images/images";
 
 const getDateRangeLabel = (startDate: string, endDate?: string | null) => {

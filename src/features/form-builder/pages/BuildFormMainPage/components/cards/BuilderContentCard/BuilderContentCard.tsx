@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { BuilderContentCardProps } from "./types";
 import BuilderQuestionCard from "../BuilderQuestionCard";
 import BuilderTitleDescriptionCard from "../BuilderTitleDescriptionCard";
-import { isFormQuestion } from "@/shared/types/features/form/form-content.types";
+import { isFormQuestion } from "@/features/form/types/form-content.types";
 import { useRenderContentItem } from "../../../hooks/useRenderContentItem";
 import BuilderImageCard from "../BuilderImageCard/BuilderImageCard";
 import {
@@ -10,7 +10,7 @@ import {
   useQuestionScrollDataAttributes,
   useTitleDescriptionScrollDataAttributes,
 } from "../../../hooks/useBuilderScrollDataAttributes";
-import { SelectedBuilderItem } from "@/shared/types/features/builder/form-builder-selection.types";
+import { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
 import { useEditSelectionHandlers } from "@/features/form-builder/hooks/builder-selection/useEditSelectionHandlers";
 
 /**

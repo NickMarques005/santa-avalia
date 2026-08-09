@@ -15,6 +15,8 @@ import CurrentEventEditHeaderSkeleton from "./components/CurrentEventEditHeaderS
 import useCurrentEventHeaderBehavior from "./hooks/useCurrentEventHeaderBehavior";
 import { HiChevronDown, HiChevronUp } from "react-icons/hi2";
 import CurrentEventEditHeaderContent from "./components/CurrentEventEditHeaderContent";
+import pageStyles from "../../pages/edit/EditEventPages.module.scss";
+import clsx from "clsx";
 
 const CurrentEventEditHeader: React.FC<CurrentEventEditHeaderProps> = ({
   height = DEFAULT_DESKTOP_HEADER_EXPANDED_HEIGHT,
@@ -67,7 +69,7 @@ const CurrentEventEditHeader: React.FC<CurrentEventEditHeaderProps> = ({
 
   return (
     <motion.header
-      className={styles.header}
+      className={clsx(styles.header)}
       style={{ ...style, height: transforms.headerHeight }}
       tabIndex={-1}
       aria-hidden={false}
@@ -75,7 +77,7 @@ const CurrentEventEditHeader: React.FC<CurrentEventEditHeaderProps> = ({
     >
       <div className={styles.gradientDecor} />
 
-      <div className={styles.content}>
+      <div className={clsx(styles.content, pageStyles.maxWidthContainer)}>
         <AnimatePresence initial={false} mode="wait">
           {!notFound && (
             <motion.div

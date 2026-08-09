@@ -1,5 +1,5 @@
 import { useGetAdminRequestById } from "@/resources/api/services/admin/requests/useGetAdminRequestById.api";
-import { RequestData } from "@/shared/types/features/request/request.types";
+import { RequestData } from "@/features/request/types/request.types";
 
 interface UseRequestDetailsReturn {
   request: RequestData | null;

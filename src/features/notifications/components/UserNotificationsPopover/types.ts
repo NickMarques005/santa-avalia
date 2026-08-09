@@ -3,7 +3,7 @@ import {
   NotificationType,
   NotificationCategoryFilter,
   NotificationReadFilter,
-} from "@/shared/types/features/notification/notification.types";
+} from "@/features/notifications/types/notification.types";
 import type { Placement } from "@floating-ui/react";
 import type { CSSProperties, RefObject } from "react";
 

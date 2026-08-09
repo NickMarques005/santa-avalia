@@ -20,11 +20,13 @@ import MyEventsFilters from "./components/MyEventsFilters";
 
 const MyEventsControls = ({
   filterControls,
+  lifecycleFilterControls,
   sorterControls,
   viewToggleControls,
   searchControls,
   updatedFilterControls,
   counts,
+  lifecycleCounts,
 }: MyEventsControlsProps) => {
   const { toggle: toggleCreateEvent } = useCreateEventPanel();
   const { isMobileLargeDown } = useResponsive();
@@ -46,7 +48,7 @@ const MyEventsControls = ({
         </SearchWrap>
 
         {!isCalendarView && (
-          <ControlsGroup gap="sm">
+          <ControlsGroup wrap gap="sm">
             <SelectDropdown<GlobalPeriodFilterValue>
               options={eventUpdatedFilterOptions}
               selected={updatedFilterControls.selected}
@@ -76,7 +78,13 @@ const MyEventsControls = ({
         <CreateEventButton onClick={toggleCreateEvent} />
       )}
 
-      <MyEventsFilters {...filterControls} counts={counts} />
+      <MyEventsFilters
+        isCalendarView={isCalendarView}
+        statusControls={filterControls}
+        lifecycleControls={lifecycleFilterControls}
+        counts={counts}
+        lifecycleCounts={lifecycleCounts}
+      />
     </ControlsStack>
   );
 };

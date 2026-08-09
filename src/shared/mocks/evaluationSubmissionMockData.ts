@@ -1,4 +1,4 @@
-import { SubmissionTimelineResponse } from "@/shared/types/features/evaluation/evaluation-submission.types";
+import { SubmissionTimelineResponse } from "@/features/evaluations/types/evaluation-submission.types";
 import { TimelinePeriodKey } from "@/shared/types/features/period/period.types";
 
 /**

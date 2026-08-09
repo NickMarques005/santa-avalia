@@ -9,7 +9,6 @@ O Avaliador é o usuário responsável por analisar e pontuar os projetos durant
 - Preencher e enviar avaliações
 - Salvar avaliações como rascunho
 - Visualizar o formulário de avaliação do evento
-- Trocar mensagens pelo bate-papo interno do evento
 - Marcar tarefas atribuídas a ele como concluídas
 
 ## O que o Avaliador não pode fazer

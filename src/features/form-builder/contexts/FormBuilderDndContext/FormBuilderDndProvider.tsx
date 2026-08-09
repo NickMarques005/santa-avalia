@@ -14,7 +14,7 @@ import {
 } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
-import type { FormQuestion } from "@/shared/types/features/form/form-content.types";
+import type { FormQuestion } from "@/features/form/types/form-content.types";
 import styles from "./FormBuilderDndContext.module.scss";
 import BuilderQuestionCard from "@/features/form-builder/pages/BuildFormMainPage/components/cards/BuilderQuestionCard";
 import BuilderSectionCard from "@/features/form-builder/pages/BuildFormMainPage/components/cards/BuilderSectionCard";

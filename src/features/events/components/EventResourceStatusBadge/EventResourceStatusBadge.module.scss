@@ -1,0 +1,40 @@
+.statusItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    width: fit-content;
+
+    svg {
+        flex-shrink: 0;
+    }
+}
+
+.statusVariant_success {
+    color: #11b50c;
+    background: #d8f3d2;
+}
+
+.statusVariant_warning {
+    color: #b5710c;
+    background: #f3ead2;
+}
+
+.statusVariant_danger {
+    color: #ff0505;
+    background: #ffdada;
+}
+
+.statusVariant_neutral {
+    color: #a1a1aa;
+    background: #f0f0f0;
+}
+
+.statusEmpty {
+    font-size: 0.8125rem;
+    color: #d1d5db;
+}

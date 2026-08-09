@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./DaySlotList.module.scss";
-import type { DayOccurrences } from "@/shared/lib/event/expand-period-slots";
+import type { DayOccurrences } from "@/features/events/helpers/expand-period-slots";
 import VerticalDivider from "@/shared/components/primitives/divider/VerticalDivider";
 import { LuClock } from "react-icons/lu";
 const MONTHS_PT = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];

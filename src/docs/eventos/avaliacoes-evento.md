@@ -20,7 +20,7 @@ Durante o período de avaliação, o Gerente acessa **Evento → Avaliações** 
 - Quais avaliadores já concluíram e quais ainda têm avaliações pendentes
 - Porcentagem de conclusão por disciplina
 
-Esse painel permite identificar rapidamente avaliadores com pendências e entrar em contato via bate-papo interno.
+Esse painel permite identificar rapidamente avaliadores com pendências.
 
 ## Avaliações parciais e rascunhos
 

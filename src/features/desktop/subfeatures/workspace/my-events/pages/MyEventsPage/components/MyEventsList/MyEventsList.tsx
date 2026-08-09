@@ -1,5 +1,5 @@
 import React from "react";
-import type { MyEventItem } from "@/shared/types/features/event/event.item.types";
+import type { MyEventItem } from "@/features/events/types/event.item.types";
 import SkeletonMyEventListCard from "@/shared/components/feedback/skeleton/card/event/SkeletonMyEventListCard";
 import SkeletonMobileMyEventListCard from "@/shared/components/feedback/skeleton/card/event/SkeletonMobileMyEventListCard";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
@@ -8,8 +8,8 @@ import { MyEventsListProps } from "./types";
 import VirtualizedList from "@/shared/components/display/list/VirtualizedList";
 import EmptyMyEventsFallback from "../EmptyMyEventsFallback";
 import { useUser } from "@/app/contexts/global/user/UserContext";
-import MobileMyEventListCard from "@/shared/components/display/card/event/MobileMyEventListCard";
-import MyEventListCard from "@/shared/components/display/card/event/MyEventListCard";
+import MobileMyEventListCard from "@/features/events/components/_cards/MobileMyEventListCard";
+import MyEventListCard from "@/features/events/components/_cards/MyEventListCard";
 
 const MyEventsList: React.FC<MyEventsListProps> = ({
   events,

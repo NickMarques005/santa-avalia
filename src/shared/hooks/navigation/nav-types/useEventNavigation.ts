@@ -1,4 +1,3 @@
-// src/shared/hooks/navigation/nav-types/useEventNavigation.ts
 import { CompleteCurrentEventEditPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
 import { useNavigationHelper } from "../helper/useNavigationHelper";
 import { CompleteEventPaths } from "@/shared/constants/paths/app/event/eventPaths";

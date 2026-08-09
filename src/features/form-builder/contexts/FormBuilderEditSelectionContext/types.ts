@@ -1,4 +1,4 @@
-import type { SelectedBuilderItem } from "@/shared/types/features/builder/form-builder-selection.types";
+import type { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
 
 export interface FormBuilderEditSelectionContextValue {
   // State

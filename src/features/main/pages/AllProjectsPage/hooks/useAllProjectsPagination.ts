@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { PublicProjectItemData } from "@/shared/types/features/project/project.item.types";
+import { PublicProjectItemData } from "@/features/projects/types/project.item.types";
 import { useSearchParam } from "@/shared/hooks/params/useSearchParam";
 import { numberParam } from "@/shared/lib/params/search-params.serializers";
 import { MAIN_LAYOUT_SCROLL_ID } from "@/shared/constants/layout/scroll.constants";

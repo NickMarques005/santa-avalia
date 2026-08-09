@@ -1,6 +1,6 @@
 
 import { useState, useCallback, useEffect } from "react";
-import { TextValidationConfig } from "@/shared/types/features/form/form-question-config.types";
+import { TextValidationConfig } from "@/features/form/types/form-question-config.types";
 import {
   validateQuestionTextValue,
   getValidationHint,

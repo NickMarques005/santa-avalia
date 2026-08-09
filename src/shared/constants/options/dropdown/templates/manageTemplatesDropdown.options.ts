@@ -1,18 +1,19 @@
-import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
-import { FaBoxArchive, FaTrash } from "react-icons/fa6";
+
+import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
+import { LuArchive, LuTrash2 } from "react-icons/lu";
 
 export type ManageTemplatesOption = "archive" | "delete";
 
-export const manageTemplatesDropdownOptions: SelectDropdownOption<ManageTemplatesOption>[] =
+export const manageTemplatesDropdownOptions: ActionDropdownOption<ManageTemplatesOption>[] =
   [
     {
-      label: "Arquivar",
+      label: "Arquivar Templates",
       value: "archive",
-      icon: FaBoxArchive,
+      icon: LuArchive,
     },
     {
-      label: "Excluir",
+      label: "Excluir Templates",
       value: "delete",
-      icon: FaTrash,
+      icon: LuTrash2,
     },
   ];

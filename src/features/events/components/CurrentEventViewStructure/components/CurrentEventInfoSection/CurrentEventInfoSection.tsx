@@ -4,22 +4,7 @@ import images from "@/shared/utils/ui/images/images";
 import { CurrentEventInfoSectionProps } from "./types";
 import { MdLocationOn, MdCalendarToday } from "react-icons/md";
 import { FaUsers } from "react-icons/fa6";
-
-const fmtShort = (iso: string) =>
-  new Date(iso).toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-
-const formatMetaDates = (
-  startDate?: string | null,
-  endDate?: string | null,
-): string => {
-  if (!startDate) return "";
-  if (!endDate) return fmtShort(startDate);
-  return `${fmtShort(startDate)} — ${fmtShort(endDate)}`;
-};
+import { formatPeriodLabel } from "@/shared/utils/date/formatDate";
 
 const CurrentEventInfoSection: React.FC<CurrentEventInfoSectionProps> = ({
   eventView,
@@ -27,12 +12,12 @@ const CurrentEventInfoSection: React.FC<CurrentEventInfoSectionProps> = ({
 }) => {
   const eventImage = eventView?.imageUrl;
   const eventName = eventView?.name ?? "Evento";
-  const eventDescription = eventView?.shortDescription ?? eventView?.description;
+  const eventShortDescription =
+    eventView?.shortDescription || "Descrição curta não disponível";
   const membersCount = eventView?.memberCount ?? 0;
-  const dateRange = formatMetaDates(
-    eventView?.period?.startDate,
-    eventView?.period?.endDate,
-  );
+  const periodLabel = eventView?.period?.startDate
+    ? formatPeriodLabel(eventView.period.startDate, eventView.period.endDate)
+    : null;
 
   return (
     <div className={styles.eventInfoSection}>
@@ -62,9 +47,7 @@ const CurrentEventInfoSection: React.FC<CurrentEventInfoSectionProps> = ({
         ) : (
           <>
             <h1 className={styles.eventTitle}>{eventName}</h1>
-            {eventDescription && (
-              <p className={styles.eventDescription}>{eventDescription}</p>
-            )}
+            <p className={styles.eventDescription}>{eventShortDescription}</p>
 
             <div className={styles.metadataRow}>
               {eventView?.isPublished && (
@@ -74,10 +57,11 @@ const CurrentEventInfoSection: React.FC<CurrentEventInfoSectionProps> = ({
                 </span>
               )}
 
-              {dateRange && (
+              {periodLabel && (
                 <span className={styles.metaBadge}>
                   <MdCalendarToday size={14} />
-                  {dateRange}
+                  {periodLabel.main}
+                  {periodLabel.sub ? ` · ${periodLabel.sub}` : ""}
                 </span>
               )}
 

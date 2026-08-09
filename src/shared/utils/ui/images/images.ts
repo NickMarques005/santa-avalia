@@ -96,8 +96,6 @@ const state_images = {
       "/images/state/illustrations/large-not-found-illustration.webp",
 
     // Medium
-    medium_chat_messages:
-      "/images/state/illustrations/medium-chat-messages-illustration.webp",
     medium_mailbox_empty:
       "/images/state/illustrations/medium-mailbox-empty-illustration.webp",
     medium_no_results_found:
@@ -164,16 +162,9 @@ const event_images = {
     santaavalia_event_icon_default:
       "/images/events/logo/santaavalia_event_icon_default.avif",
   },
-};
-
-const chat_images = {
-  logo: {
-    santaavalia_chat_vector_icon:
-      "/images/chat/logo/santaavalia-chat-vector-icon.webp",
-    santaavalia_chat_icon_default:
-      "/images/chat/logo/santaavalia-chat-icon-default.webp",
-    santaavalia_group_chat_icon_default:
-      "/images/chat/logo/santaavalia-group-chat-icon-default.webp",
+  background: {
+    event_task_card_background:
+      "/images/events/background/event-task-card-background.png",
   },
 };
 
@@ -223,15 +214,22 @@ const authentication_images = {
     "https://ik.imagekit.io/ogsugi6fx/santa-avalia/reactivation-account-confirm-illustration.webp",
 };
 
+const task_images = {
+  illustrations: {
+    tasks_summary_clipboard_illustration: "",
+    weekly_highlights_clipboard_illustration: "",
+  },
+};
+
 export default {
   generic_images,
   state_images,
   main_images,
   authentication_images,
   event_images,
-  chat_images,
   form_images,
   home_images,
   popup_images,
   desktop_images,
+  task_images,
 };

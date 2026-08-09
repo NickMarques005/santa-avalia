@@ -1,5 +1,5 @@
 // formSettings.config.ts
-import { FormSettings, SettingOption, SettingSection } from "@/shared/types/features/form/form-settings.types";
+import { FormSettings, SettingOption, SettingSection } from "@/features/form/types/form-settings.types";
 
 /**
  * Configuração completa de todas as seções do formulário

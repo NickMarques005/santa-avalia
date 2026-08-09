@@ -1,5 +1,5 @@
 import React from "react";
-import { DisciplineItem } from "@/shared/types/features/discipline/discipline.types";
+import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
 import styles from "../ResourceItem.module.scss";
 import { FaBook } from "react-icons/fa6";
 interface ResourceDisciplineItemProps {

@@ -1,13 +1,13 @@
 import React, { useCallback } from "react";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
-import { isFormImage } from "@/shared/types/features/form/form-content.types";
+import { isFormImage } from "@/features/form/types/form-content.types";
 import { BuilderImageCardProps } from "./types";
 import { useFormContentFeature } from "@/features/form-builder/contexts/FormContentFeatureContext";
 import { useFormBuilderCollapse } from "@/features/form-builder/contexts/FormBuilderCollapseContext";
 import BuilderItemTitleHeader from "../_pieces/BuilderItemTitleHeader";
 import BuilderContentItemBaseCard from "../BuilderContentItemBaseCard";
 import BuilderQuestionFieldInlineImage from "../_pieces/BuilderQuestionInlineImage";
-import { FormImageFeature } from "@/shared/types/features/form/form-feature.types";
+import { FormImageFeature } from "@/features/form/types/form-feature.types";
 import { useBuilderDnd } from "@/features/form-builder/contexts/BuilderDndContext";
 
 const BuilderImageCard: React.FC<BuilderImageCardProps> = ({

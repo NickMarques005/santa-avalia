@@ -1,20 +1,97 @@
 .slotRow {
     display: flex;
-    gap: 0.75rem;
-    align-items: center;
+    flex-direction: column;
+    gap: 0.65rem;
     background: #ffffff;
     border: 1px solid #eef2f6;
-    padding: 0.75rem;
-    border-radius: 12px;
-    box-shadow: 0 8px 20px rgba(16, 24, 40, 0.06);
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    border-left: 3px solid #e53e3e;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(16, 24, 40, 0.05);
+    transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
     width: 100%;
     box-sizing: border-box;
 
     &:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 36px rgba(16, 24, 40, 0.08);
+        transform: scale(1.004);
+        box-shadow: 0 10px 24px rgba(16, 24, 40, 0.07);
     }
+
+    &.collapsed {
+        padding-bottom: 0.9rem;
+    }
+}
+
+.slotOuterRow {
+    display: flex;
+    gap: 0.75rem;
+    align-items: stretch;
+}
+
+.slotContent {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.slotActions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 1.875rem;
+}
+
+.slotTitleRow {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.6rem;
+
+    :global(.container) {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+.toggleButton {
+    flex-shrink: 0;
+}
+
+.deleteButton {
+    flex-shrink: 0;
+}
+
+.collapsedSummary {
+    font-size: 0.86rem;
+    color: #6b7280;
+    padding: 0.15rem 0.1rem 0;
+    white-space: wrap;
+}
+
+.slotBody {
+    display: flex;
+    gap: 1rem;
+    align-items: stretch;
+    padding-top: 0.65rem;
+    border-top: 1px dashed #eef2f6;
+}
+
+.slotFields {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.fieldLabel {
+    font-size: 0.82rem;
+    color: #9ca3af;
+    font-weight: 500;
+    margin-bottom: 0.15rem;
 }
 
 .singleDayLabel {
@@ -41,47 +118,9 @@
     color: #374151;
 }
 
-.slotLeft {
-    width: 180px;
-    min-width: 140px;
-    flex-shrink: 0;
-}
-
-.select {
-    width: 100%;
-    padding: 0.45rem 0.6rem;
-    border-radius: 8px;
-    border: 1px solid #e9eef2;
-    background: #fff;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: #111827;
-    outline: none;
-    box-sizing: border-box;
-    transition: border-color 0.12s ease, box-shadow 0.12s ease;
-
-    &:focus {
-        border-color: #e53e3e;
-        box-shadow: 0 6px 20px rgba(229, 62, 62, 0.06);
-    }
-}
-
-.slotCenter {
-    flex: 1;
+.weekdaysField {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    min-width: 0;
-}
-
-.dateInput {
-    padding: 0.45rem 0.6rem;
-    border-radius: 8px;
-    border: 1px solid #e9eef2;
-    background: #fff;
-    font-size: 0.92rem;
-    min-width: 160px;
-    box-sizing: border-box;
 }
 
 .weekdays {
@@ -98,112 +137,140 @@
     cursor: pointer;
     font-size: 0.82rem;
     color: #6b7280;
-    transition: background 0.12s ease, transform 0.08s ease;
+    transition: background 0.12s ease, transform 0.1s ease;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+
+    &.active {
+        background: rgba(229, 62, 62, 0.484);
+        border-color: rgba(229, 62, 62, 0.18);
+        color: #7a1f1f;
+        font-weight: 700;
+    }
 }
 
-.weekdayBtn:hover {
-    transform: translateY(-2px);
-}
-
-.weekdayBtn.active {
-    background: rgba(229, 62, 62, 0.484);
-    border-color: rgba(229, 62, 62, 0.18);
-    color: #7a1f1f;
-    font-weight: 700;
+.dateTimeGroup {
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
 }
 
 .timeRow {
     display: flex;
+    flex-direction: column;
+}
+
+.timeInputsGroup {
+    display: flex;
     gap: 0.5rem;
     align-items: center;
-    margin-top: 0.25rem;
     flex-wrap: wrap;
 }
 
-.timeInput {
-    padding: 0.35rem 0.5rem;
-    border-radius: 8px;
-    border: 1px solid #e9eef2;
-    background: #fff;
-    min-width: 120px;
-    font-size: 0.92rem;
-    box-sizing: border-box;
-    font-weight: 600;
-}
-
 .timeSeparator {
-    opacity: 0.65;
-    font-weight: 700;
+    display: flex;
+    align-items: center;
+    opacity: 0.55;
     color: #6b7280;
+    font-size: 0.95rem;
 }
 
-.slotRight {
+.slotSummaryCard {
+    flex-shrink: 0;
+    width: 200px;
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    background: rgba(229, 62, 62, 0.05);
+    border: 1px solid rgba(229, 62, 62, 0.1);
+    border-radius: 12px;
+    padding: 0.75rem;
+}
+
+.slotSummaryIcon {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: rgba(229, 62, 62, 0.12);
+    color: #e53e3e;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
 }
 
-@include is-tablet-large-down {
-    .slotLeft {
-        width: 160px;
-        min-width: 120px;
-    }
+.slotSummaryText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.slotSummaryTitle {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #d52626;
+}
+
+.slotSummaryDate {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #ea2323;
+}
+
+.slotSummaryTime {
+    font-size: 0.82rem;
+    color: #a08d94;
 }
 
 @include is-tablet-down {
-    .slotRow {
+    .slotBody {
         flex-direction: column;
-        align-items: stretch;
-        gap: 0.65rem;
     }
 
-    .slotLeft {
+    .slotSummaryCard {
         width: 100%;
-        min-width: 0;
+    }
+}
+@include is-mobile-large-down {
+    .slotRow {
+        padding: 0.65rem;
+        border-radius: 12px;
     }
 
     .singleDayLabel {
-        flex-direction: row;
         width: 100%;
-        justify-content: center;
-        gap: 0.5rem;
     }
 
-    .slotRight {
+    .slotOuterRow {
+        flex-direction: column;
+    }
+
+    .slotActions {
+        flex-direction: column;
+        gap: 0.5rem;
         justify-content: flex-end;
+        padding-top: 0;
     }
 
-    .timeRow {
-        flex-wrap: nowrap;
-    }
-}
-
-@include is-mobile-large-down {
-    .slotRow {
-        padding: 0.6rem;
-        border-radius: 10px;
+    .deleteButton,
+    .toggleButtonMobile {
+        max-width: 100%;
+        width: 100%;
     }
 
-    .timeRow {
-        flex-wrap: wrap;
-        gap: 0.5rem;
-    }
-
-    .timeSeparator {
-        display: none;
+    .timeInputsGroup {
+        justify-content: center;
     }
 }
 
 @include is-mobile-down {
-    .timeRow {
+    .dateTimeGroup {
         flex-direction: column;
         align-items: stretch;
-        gap: 1rem;
-    }
-
-    .timeInput {
-        min-width: 0;
-        width: 100%;
     }
 }

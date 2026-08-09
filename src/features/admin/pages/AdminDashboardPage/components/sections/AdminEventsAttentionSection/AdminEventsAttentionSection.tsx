@@ -5,10 +5,10 @@ import CustomAnimatedSlider from "@/shared/components/media/slider/CustomAnimate
 import SkeletonSliderCard from "@/shared/components/feedback/skeleton/card/SkeletonSliderCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { FiCalendar } from "react-icons/fi";
-import { AdminEventItem } from "@/shared/types/features/event/event.item.types";
+import { AdminEventItem } from "@/features/events/types/event.item.types";
 import styles from "./AdminEventsAttentionSection.module.scss";
 import { useAdminEventsBehavior } from "../../../hooks/useAdminEventsBehavior";
-import AdminEventSliderCard from "@/shared/components/display/card/admin/AdminEventSliderCard";
+import AdminEventSliderCard from "@/features/admin/components/_cards/AdminEventSliderCard";
 import { getEventViewPath } from "@/shared/constants/paths/app/event/eventPaths";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteAdminManageEventPaths } from "@/shared/constants/paths/app/admin/adminPaths";

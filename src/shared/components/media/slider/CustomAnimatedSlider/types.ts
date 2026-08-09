@@ -1,3 +1,5 @@
+export type CustomAnimatedSliderTheme = "light" | "dark";
+
 export interface CustomAnimatedSliderProps<T> {
   items: T[];
   renderItem: (item: T, index: number) => React.ReactNode;
@@ -11,4 +13,5 @@ export interface CustomAnimatedSliderProps<T> {
   autoPlayInterval?: number;
   className?: string;
   loadThrottleMs?: number;
+  theme?: CustomAnimatedSliderTheme;
 }

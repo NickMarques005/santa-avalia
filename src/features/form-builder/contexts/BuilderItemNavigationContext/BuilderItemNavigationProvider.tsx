@@ -6,7 +6,7 @@ import {
   BuilderItemNavigationContextValue,
   BuilderItemNavigationProviderProps
 } from "./types";
-import { SelectedBuilderItem } from "@/shared/types/features/builder/form-builder-selection.types";
+import { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
 import { isNonSelectableBuilderItemType, MappedBuilderItem } from "../../types/builder-drag.types";
 
 // Provider do contexto de navegação entre itens do construtor de formulários

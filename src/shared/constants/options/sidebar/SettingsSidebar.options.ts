@@ -2,6 +2,7 @@ import { SidebarStructure } from "@/shared/types/components/sidebar.types";
 import { CompleteSettingsPaths } from "../../paths/app/settings/settingsPaths";
 import { FaBell, FaChartLine, FaCircleInfo, FaEnvelope, FaFileContract, FaLock, FaPalette, FaShieldHalved, FaUser, FaUserGear } from "react-icons/fa6";
 import { FaLaptopCode } from "react-icons/fa";
+
 export const settingsSidebarOptions: SidebarStructure[] = [{
   title: "Perfil e Conta",
   items: [{

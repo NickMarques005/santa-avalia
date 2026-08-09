@@ -1,4 +1,4 @@
-import { ProjectSortType } from "@/shared/types/features/project/project-controls.types";
+import { ProjectSortType } from "@/features/projects/types/project-controls.types";
 
 export interface AllProjectsControlsProps {
   sortBy: ProjectSortType;

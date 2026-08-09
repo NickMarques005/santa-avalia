@@ -6,16 +6,16 @@ import DashboardCardSection from "@/shared/components/layout/dashboard/Dashboard
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
-import { SystemLog } from "@/shared/types/features/logs/log.types";
+import { SystemLog } from "@/features/log/types/log.types";
 import {
   useAlertLogsFilter,
   AlertLevelFilter,
   AlertContextFilter,
 } from "../../../hooks/useAlertLogsFilter";
 import AlertLogsControls from "./components/AlertLogsControls/AlertLogsControls";
-import AlertLogCard from "@/shared/components/display/card/log/AlertLogCard/AlertLogCard";
 import styles from "./AlertLogsSection.module.scss";
 import AlertLevelFilterRow from "./components/AlertLevelFilterRow";
+import AlertLogCard from "@/features/log/components/_cards/AlertLogCard";
 
 const PREVIEW_COUNT = 20;
 

@@ -1,5 +1,5 @@
 // liveEventProjectsMockData.ts
-import type { Project } from "@/shared/types/features/project/project.types";
+import type { Project } from "@/features/projects/types/project.types";
 
 const liveEventProjectsMock: Project[] = [
   {

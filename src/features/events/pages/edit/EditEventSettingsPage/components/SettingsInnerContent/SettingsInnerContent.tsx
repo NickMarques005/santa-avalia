@@ -7,7 +7,6 @@ import { useInternalNavigation } from "@/app/contexts/navigation/InternalNavigat
 import SettingsVisibilityView from "../SettingsViews/SettingsVisibilityView";
 import SettingsGroupSection from "../SettingsGroupSection";
 import SettingsRolesView from "../SettingsViews/SettingsRolesView";
-import SettingsChatView from "../SettingsViews/SettingsChatView";
 import SettingsRegistrationView from "../SettingsViews/SettingsRegistrationView";
 import SettingsNotificationsView from "../SettingsViews/SettingsNotificationsView";
 import SettingsCollaborationView from "../SettingsViews/SettingsCollaborationView";
@@ -50,8 +49,6 @@ const SettingsInnerContent: React.FC = () => {
           return <SettingsVisibilityView />;
         case SETTINGS_VIEWS.ROLES:
           return <SettingsRolesView />;
-        case SETTINGS_VIEWS.CHAT:
-          return <SettingsChatView />;
         case SETTINGS_VIEWS.REGISTRATION:
           return <SettingsRegistrationView />;
         case SETTINGS_VIEWS.NOTIFICATIONS:
@@ -79,10 +76,10 @@ const SettingsInnerContent: React.FC = () => {
   const isSearching = debouncedSearch.trim().length > 0;
 
   return (
-    <div className={clsx(pageStyles.content, pageStyles.minWidthContainer)}>
+    <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>
       <PageSectionHeader
         title="Configurações do Evento"
-        description="Ajuste as preferências do evento: visibilidade, permissões, chat, inscrições e muito mais."
+        description="Ajuste as preferências do evento: visibilidade, permissões, inscrições e muito mais."
         bottomContent={
           <SearchDynamicInputField
             value={search}

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import type { AdminUserStatus } from "@/shared/types/features/admin/adminUser.types";
+import type { AdminUserStatus } from "@/features/admin/types/adminUser.types";
 
 const SEARCH_DEBOUNCE_MS = 400;
 

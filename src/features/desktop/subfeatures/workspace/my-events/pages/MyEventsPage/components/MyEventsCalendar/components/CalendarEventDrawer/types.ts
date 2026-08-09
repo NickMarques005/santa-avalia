@@ -1,7 +1,7 @@
-import { AppEventItem } from "@/shared/types/features/event/event.item.types";
+import { CalendarEventItem } from "@/features/events/types/event.item.types";
 
 export interface CalendarEventDrawerProps {
-  event: AppEventItem;
+  event: CalendarEventItem;
   open: boolean;
   onClose: () => void;
 }

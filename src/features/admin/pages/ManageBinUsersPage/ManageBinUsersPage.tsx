@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import baseStyles from "@shared-styles/sections/_desktop-section.module.scss";
+import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./ManageBinUsersPage.module.scss";
 import useBinUserBehavior from "./hooks/useBinUserBehavior";
 import useBinUserManagementActions from "./hooks/useBinUserManagementActions";
@@ -20,7 +20,6 @@ import ChooseExportThemeFloatingPanel from "@/features/export/components/ChooseE
 const ManageBinUsersPage: React.FC = () => {
   const { isTabletDown, isMobileLargeDown } = useResponsive();
 
-  // Dados e serviços
   const {
     filteredUsers,
     totalUsers,
@@ -38,51 +37,34 @@ const ManageBinUsersPage: React.FC = () => {
     emptyBin,
   } = useBinUserBehavior();
 
-  // Seleção — responsabilidade exclusiva de seleção de ids
   const binSelection = useBinUserSelection();
 
-  // Ações e UI
   const {
-    // Restore individual
     restorePanel,
     restoringId,
     handleRestoreUser,
     handleConfirmRestore,
-
-    // Restore bulk
     bulkRestorePanel,
     restoringIds,
     handleOpenBulkRestore,
     handleConfirmBulkRestore,
-
-    // Restore all
     restoreAllPanel,
     isRestoringAll,
     handleOpenRestoreAll,
     handleConfirmRestoreAll,
-
-    // Permanent delete individual
     permanentDeletePanel,
     deletingId,
     handlePermanentDelete,
     handleConfirmPermanentDelete,
-
-    // Permanent delete bulk
     bulkPermanentDeletePanel,
     deletingIds,
     handleOpenBulkPermanentDelete,
     handleConfirmBulkPermanentDelete,
-
-    // Empty bin
     emptyBinPanel,
     isEmptyingBin,
     handleOpenEmptyBin,
     handleConfirmEmptyBin,
-
-    // Mobile
     handleRowClick,
-
-    // Export
     handleExport,
     isExporting,
     isExportPanelOpen,
@@ -98,14 +80,12 @@ const ManageBinUsersPage: React.FC = () => {
     permanentDeleteMany,
     emptyBin,
     onRestored: (id) => console.log("usuário restaurado:", id),
-    // Limpa seleção após bulk restore concluir, mantendo selectionMode ativo
     onRestoredMany: (ids) => {
       binSelection.clearSelection();
       console.log("usuários restaurados:", ids);
     },
     onRestoredAll: () => console.log("todos restaurados"),
     onDeleted: (id) => console.log("excluído permanentemente:", id),
-    // Limpa seleção após bulk delete concluir, mantendo selectionMode ativo
     onDeletedMany: (ids) => {
       binSelection.clearSelection();
       console.log("excluídos permanentemente:", ids);
@@ -113,13 +93,11 @@ const ManageBinUsersPage: React.FC = () => {
     onEmptied: () => console.log("lixeira esvaziada"),
   });
 
-  // Tabela
   const columnVisibilityModel = useMemo(
     () => getBinUsersColumnVisibility({ isTabletDown, isMobileLargeDown }),
     [isTabletDown, isMobileLargeDown],
   );
 
-  // Há algum id selecionado — exibe opção "Limpar seleção" no header da coluna
   const hasSelection = !binSelection.selection.isEmpty;
 
   const columns = useMemo(
@@ -163,8 +141,8 @@ const ManageBinUsersPage: React.FC = () => {
   const deleteTargetName = permanentDeletePanel.payload?.name ?? "este usuário";
 
   return (
-    <section className={baseStyles.container}>
-      <div className={baseStyles.wrapper}>
+    <>
+      <ScreenFrame withBody={false}>
         <div className={styles.binContainer}>
           <BinUsersHeader
             title="Lixeira de Usuários"
@@ -210,9 +188,8 @@ const ManageBinUsersPage: React.FC = () => {
             />
           </div>
         </div>
-      </div>
+      </ScreenFrame>
 
-      {/* Painel de confirmação — restaurar individual */}
       <ConfirmationFloatingPanel
         isOpen={restorePanel.isOpen}
         onClose={restorePanel.close}
@@ -228,7 +205,6 @@ const ManageBinUsersPage: React.FC = () => {
         iconSize={32}
       />
 
-      {/* Painel de confirmação — restaurar em massa */}
       <ConfirmationFloatingPanel
         isOpen={bulkRestorePanel.isOpen}
         onClose={bulkRestorePanel.close}
@@ -248,7 +224,6 @@ const ManageBinUsersPage: React.FC = () => {
         iconSize={32}
       />
 
-      {/* Painel de confirmação — restaurar todos */}
       <ConfirmationFloatingPanel
         isOpen={restoreAllPanel.isOpen}
         onClose={restoreAllPanel.close}
@@ -265,7 +240,6 @@ const ManageBinUsersPage: React.FC = () => {
         isLoading={isRestoringAll}
       />
 
-      {/* Painel de confirmação — excluir permanentemente individual */}
       <ConfirmationFloatingPanel
         isOpen={permanentDeletePanel.isOpen}
         onClose={permanentDeletePanel.close}
@@ -282,7 +256,6 @@ const ManageBinUsersPage: React.FC = () => {
         iconSize={32}
       />
 
-      {/* Painel de confirmação — excluir permanentemente em massa */}
       <ConfirmationFloatingPanel
         isOpen={bulkPermanentDeletePanel.isOpen}
         onClose={bulkPermanentDeletePanel.close}
@@ -303,7 +276,6 @@ const ManageBinUsersPage: React.FC = () => {
         iconSize={32}
       />
 
-      {/* Painel de confirmação — esvaziar lixeira */}
       <ConfirmationFloatingPanel
         isOpen={emptyBinPanel.isOpen}
         onClose={emptyBinPanel.close}
@@ -328,7 +300,7 @@ const ManageBinUsersPage: React.FC = () => {
         isExporting={isExporting}
         initialTheme={selectedTheme}
       />
-    </section>
+    </>
   );
 };
 

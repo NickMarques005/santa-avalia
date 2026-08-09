@@ -1,4 +1,4 @@
-import { PublicProjectDetails } from "@/shared/types/features/project/public-project.types";
+import { PublicProjectDetails } from "@/features/projects/types/public-project.types";
 import { buildSlug } from "@/shared/utils/string/slugHandler";
 
 const delay = (ms: number) => new Promise<void>((res) => setTimeout(res, ms));
@@ -15,13 +15,13 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
       "Modelo de aprendizado de máquina para triagem de imagens radiológicas com 94% de acurácia.",
     longDescription:
       "Este projeto desenvolve um sistema de inteligência artificial capaz de analisar imagens radiológicas e auxiliar médicos na triagem e diagnóstico de patologias pulmonares.\n\nUtilizando redes neurais convolucionais (CNN) treinadas em um dataset de 120.000 imagens anotadas por radiologistas, o modelo alcança 94% de acurácia na identificação de pneumonia, nódulos pulmonares e pneumotórax.\n\nA interface web permite upload de imagens DICOM, exibe o mapa de ativação grad-CAM para explicabilidade e gera um relatório estruturado em PDF.",
-    imageUrl:
+    avatarUrl:
       "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800",
     avgGrade: 9.8,
     evaluationsCount: 3,
     eventId: "evt-001",
     eventName: "Feira de Ciências 2024",
-    eventImageUrl:
+    eventAvatarUrl:
       "https://images.unsplash.com/photo-1532094349884-543559087264?w=400",
     status: "presented",
     createdAt: "2024-11-10T08:00:00Z",
@@ -56,42 +56,42 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
       {
         id: "disc-001",
         name: "Inteligência Artificial",
-        imageUrl:
+        avatarUrl:
           "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=200",
         description: "Fundamentos e aplicações de IA",
       },
       {
         id: "disc-002",
         name: "Visão Computacional",
-        imageUrl:
+        avatarUrl:
           "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=200",
         description: "Processamento de imagens digitais",
       },
       {
         id: "disc-003",
         name: "Ciência de Dados",
-        imageUrl:
+        avatarUrl:
           "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200",
         description: "Análise e visualização de dados",
       },
       {
         id: "disc-004",
         name: "Sistemas Embarcados",
-        imageUrl:
+        avatarUrl:
           "https://images.unsplash.com/photo-1518770660439-4636190af475?w=200",
         description: "Hardware e software integrados",
       },
       {
         id: "disc-005",
         name: "Redes Neurais",
-        imageUrl:
+        avatarUrl:
           "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=200",
         description: "Deep learning e arquiteturas neurais",
       },
       {
         id: "disc-006",
         name: "Saúde Digital",
-        imageUrl:
+        avatarUrl:
           "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=200",
         description: "Tecnologia aplicada à saúde",
       },
@@ -107,7 +107,7 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
         generalFeedback:
           "Projeto excepcional com aplicação real e metodologia rigorosa. A acurácia alcançada é impressionante para um trabalho de graduação.",
         submittedAt: "2024-11-10T15:30:00Z",
-        formImageUrl: null,
+        formSnapshotUrl: null,
       },
       {
         id: "eval-002",
@@ -118,7 +118,7 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
         generalFeedback:
           "Excelente trabalho. A explicabilidade via grad-CAM demonstra maturidade técnica. Recomendo para publicação.",
         submittedAt: "2024-11-10T16:00:00Z",
-        formImageUrl: null,
+        formSnapshotUrl: null,
       },
       {
         id: "eval-003",
@@ -129,7 +129,7 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
         generalFeedback:
           "Ótima apresentação e domínio técnico. A validação clínica é um diferencial importante.",
         submittedAt: "2024-11-10T17:00:00Z",
-        formImageUrl: null,
+        formSnapshotUrl: null,
       },
     ],
   },
@@ -143,13 +143,13 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
       "LMS com mecânicas de jogo, trilhas adaptativas e rankings de alunos.",
     longDescription:
       "Plataforma de aprendizado online que integra mecânicas de gamificação para aumentar o engajamento dos estudantes.\n\nO sistema oferece trilhas de aprendizagem adaptativas baseadas no desempenho do aluno, sistema de conquistas e badges, ranking gamificado e missões em grupo. O backend foi desenvolvido em Node.js com banco de dados MongoDB e o frontend em React com animações em Framer Motion.\n\nTestes com 200 alunos mostraram aumento de 47% no tempo de estudo e 32% na taxa de conclusão de módulos comparado a plataformas tradicionais.",
-    imageUrl:
+    avatarUrl:
       "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800",
     avgGrade: 9.5,
     evaluationsCount: 3,
     eventId: "evt-002",
     eventName: "Hackathon de IA 2024",
-    eventImageUrl:
+    eventAvatarUrl:
       "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400",
     status: "not_presented",
     createdAt: "2024-10-20T12:00:00Z",
@@ -176,21 +176,21 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
       {
         id: "disc-010",
         name: "Engenharia de Software",
-        imageUrl:
+        avatarUrl:
           "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=200",
         description: "Processos e metodologias de desenvolvimento",
       },
       {
         id: "disc-011",
         name: "UX/UI Design",
-        imageUrl:
+        avatarUrl:
           "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=200",
         description: "Design centrado no usuário",
       },
       {
         id: "disc-012",
         name: "Banco de Dados",
-        imageUrl:
+        avatarUrl:
           "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=200",
         description: "Modelagem e persistência de dados",
       },
@@ -206,7 +206,7 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
         generalFeedback:
           "Solução criativa e bem executada. Os dados de engajamento apresentados são convincentes.",
         submittedAt: "2024-10-20T18:00:00Z",
-        formImageUrl: null,
+        formSnapshotUrl: null,
       },
       {
         // Avaliador que ainda não enviou a avaliação
@@ -217,7 +217,7 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
         finalGrade: null,
         generalFeedback: null,
         submittedAt: null,
-        formImageUrl: null,
+        formSnapshotUrl: null,
       },
       {
         // Avaliador marcou como não compareceu (ex: grupo ausente em outra sessão)
@@ -228,7 +228,7 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
         finalGrade: null,
         generalFeedback: null,
         submittedAt: "2024-10-20T14:00:00Z",
-        formImageUrl: null,
+        formSnapshotUrl: null,
       },
     ],
   },
@@ -242,14 +242,14 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
       "Plataforma mobile que gamifica hábitos sustentáveis e conecta empresas a ONGs locais.",
     longDescription:
       "Aplicativo mobile desenvolvido em React Native que incentiva práticas sustentáveis por meio de gamificação.\n\nO app permite que usuários registrem ações sustentáveis (reciclagem, transporte alternativo, economia de energia), acumulem pontos e troquem por benefícios em empresas parceiras. Um módulo de marketplace conecta ONGs locais a doadores e voluntários.\n\nLançado como MVP, o app conta com 1.200 usuários cadastrados e 45 empresas parceiras na cidade, tendo evitado o descarte incorreto de 2,3 toneladas de resíduos recicláveis no período de testes.",
-    imageUrl: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800",
+    avatarUrl: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800",
     avgGrade: 9.2,
     evaluationsCount: 3,
     eventId: "evt-003",
     eventName: "TCC — Eng. de Software",
-    eventImageUrl:
+    eventAvatarUrl:
       "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400",
-    status: "submitted",
+    status: "presented",
     createdAt: "2024-12-05T10:00:00Z",
     updatedAt: "2024-12-05T16:00:00Z",
     groupMembers: [
@@ -290,14 +290,14 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
       {
         id: "disc-020",
         name: "Desenvolvimento Mobile",
-        imageUrl:
+        avatarUrl:
           "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=200",
         description: "Apps iOS e Android",
       },
       {
         id: "disc-021",
         name: "Sustentabilidade",
-        imageUrl:
+        avatarUrl:
           "https://images.unsplash.com/photo-1542601906897-c7cb5a0cad3d?w=200",
         description: "Tecnologia e meio ambiente",
       },
@@ -313,7 +313,7 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
         generalFeedback:
           "Impacto social claro e métricas reais de uso. A parceria com empresas locais demonstra viabilidade de negócio.",
         submittedAt: "2024-12-05T14:00:00Z",
-        formImageUrl: null,
+        formSnapshotUrl: null,
       },
       {
         id: "eval-021",
@@ -323,7 +323,7 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
         finalGrade: null,
         generalFeedback: null,
         submittedAt: null,
-        formImageUrl: null,
+        formSnapshotUrl: null,
       },
       {
         id: "eval-022",
@@ -333,7 +333,7 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
         finalGrade: null,
         generalFeedback: null,
         submittedAt: null,
-        formImageUrl: null,
+        formSnapshotUrl: null,
       },
     ],
   },
@@ -347,13 +347,13 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
       "Modelo de visão computacional que traduz gestos de Libras para texto com 88% de precisão.",
     longDescription:
       "Projeto de visão computacional que utiliza MediaPipe e TensorFlow.js para traduzir gestos da Língua Brasileira de Sinais (Libras) para texto em tempo real, diretamente no navegador.\n\nO modelo foi treinado com um dataset de 15.000 amostras de gestos gravados por usuários surdos e intérpretes certificados, alcançando 88% de precisão no conjunto de teste. A aplicação funciona offline e é acessível via dispositivos móveis.\n\nO projeto foi reconhecido pelo MEC como iniciativa de tecnologia assistiva e está em processo de parceria com escolas de inclusão.",
-    imageUrl:
+    avatarUrl:
       "https://images.unsplash.com/photo-1573164713988-8665fc963095?w=800",
     avgGrade: 9.3,
     evaluationsCount: 3,
     eventId: "evt-002",
     eventName: "Hackathon de IA 2024",
-    eventImageUrl:
+    eventAvatarUrl:
       "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400",
     status: "presented",
     createdAt: "2024-10-18T09:00:00Z",
@@ -388,21 +388,21 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
       {
         id: "disc-030",
         name: "Visão Computacional",
-        imageUrl:
+        avatarUrl:
           "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=200",
         description: "Processamento de imagens e vídeos",
       },
       {
         id: "disc-031",
         name: "Acessibilidade Digital",
-        imageUrl:
+        avatarUrl:
           "https://images.unsplash.com/photo-1573497491765-dccce02b29df?w=200",
         description: "Tecnologia para inclusão",
       },
       {
         id: "disc-032",
         name: "Machine Learning",
-        imageUrl:
+        avatarUrl:
           "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=200",
         description: "Aprendizado de máquina aplicado",
       },
@@ -418,7 +418,7 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
         generalFeedback:
           "Projeto com impacto social imenso. A precisão de 88% é excelente considerando a diversidade de usuários.",
         submittedAt: "2024-10-18T15:00:00Z",
-        formImageUrl: null,
+        formSnapshotUrl: null,
       },
       {
         // Nota na faixa amarela (≥7 e <9) — exercita a pill âmbar
@@ -430,7 +430,7 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
         generalFeedback:
           "Boa iniciativa, porém a cobertura do vocabulário de Libras ainda é limitada. Recomendo expandir o dataset nas próximas versões.",
         submittedAt: "2024-10-18T16:30:00Z",
-        formImageUrl: null,
+        formSnapshotUrl: null,
       },
       {
         // Avaliador que registrou ausência do grupo na sua sessão
@@ -441,7 +441,7 @@ export const PUBLIC_PROJECT_DETAILS_MOCK: PublicProjectDetails[] = [
         finalGrade: null,
         generalFeedback: null,
         submittedAt: "2024-10-18T11:00:00Z",
-        formImageUrl: null,
+        formSnapshotUrl: null,
       },
     ],
   },

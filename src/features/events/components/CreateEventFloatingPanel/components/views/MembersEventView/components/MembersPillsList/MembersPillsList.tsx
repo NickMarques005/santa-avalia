@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./MembersPillsList.module.scss";
 import { MembersPillsListProps } from "./types";
 import { useUser } from "@/app/contexts/global/user/UserContext";
-import MemberCardForEventCreation from "@/shared/components/display/card/user/MemberCardForEventCreation";
+import MemberCardForEventCreation from "@/features/user/components/_cards/MemberCardForEventCreation";
 
 const MembersPillsList: React.FC<MembersPillsListProps> = ({
   members = [],

@@ -1,8 +1,8 @@
 import React from "react";
 import styles from "./ProjectsSection.module.scss";
 import { TbFolderFilled, TbFoldersFilled } from "react-icons/tb";
-import type { CompactProjectViewItemData } from "@/shared/types/features/project/project.item.types";
-import type { ProjectStatus } from "@/shared/types/features/project/project.types";
+import type { CompactProjectViewItemData } from "@/features/projects/types/project.item.types";
+import type { ProjectStatus } from "@/features/projects/types/project.types";
 
 interface ProjectsSectionProps {
   projects?: CompactProjectViewItemData[];

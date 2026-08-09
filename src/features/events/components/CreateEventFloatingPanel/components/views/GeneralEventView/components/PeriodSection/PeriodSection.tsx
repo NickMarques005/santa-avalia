@@ -6,17 +6,32 @@ import Row from "@/shared/components/composition/row/Row";
 import styles from "./PeriodSection.module.scss";
 import DateInputsRow from "./components/DateInputsRow";
 import SlotRow from "./components/SlotRow/SlotRow";
-import ComputeSummary from "./components/ComputeSummary";
+import ComputeEventPeriodSummary from "../../../../../../ComputeEventPeriodSummary";
 import {
   EventPeriod,
   EventPeriodSlot,
 } from "@/shared/types/features/period/period.types";
 import { usePeriodSlotsBehavior } from "./hooks/usePeriodSlotsBehavior";
+import { useSlotControls } from "./hooks/useSlotControls";
 import { MdAddCircle } from "react-icons/md";
+import SortableContainer from "@/shared/components/utility/drag/SortableContainer";
+import SortableItemWrapper from "@/shared/components/utility/drag/SortableItemWrapper";
 
 const PeriodSection: React.FC = () => {
-  const { periodSlotsArray, addSlot, removeSlot, hasStart, period } =
-    usePeriodSlotsBehavior();
+  const {
+    periodSlotsArray,
+    addSlot,
+    removeSlot,
+    updateSlot,
+    reorderSlots,
+    hasStart,
+    period,
+  } = usePeriodSlotsBehavior();
+
+  const { isSlotExpanded, toggleSlotExpanded, handleRemove, handleUpdate } =
+    useSlotControls({ removeSlot, updateSlot });
+
+  const sortableSlots = periodSlotsArray.fields as unknown as EventPeriodSlot[];
 
   return (
     <ContentSection
@@ -24,7 +39,7 @@ const PeriodSection: React.FC = () => {
       description="Defina o período do evento e adicione horários/recorrências."
     >
       <Row cols={1}>
-        <DateInputsRow />
+        <DateInputsRow periodSlotsArray={periodSlotsArray} />
       </Row>
 
       <div className={styles.slotsHeader}>
@@ -41,19 +56,39 @@ const PeriodSection: React.FC = () => {
       </div>
 
       <div className={styles.slotsList}>
-        <AnimatePresence initial={false}>
-          {periodSlotsArray.fields.map((field, idx) => (
-            <SlotRow
-              key={field.id ?? idx}
-              index={idx}
-              field={field as EventPeriodSlot}
-              remove={() => removeSlot(idx)}
-            />
-          ))}
-        </AnimatePresence>
+        <SortableContainer
+          items={sortableSlots}
+          onReorder={reorderSlots}
+          axis="y"
+        >
+          <AnimatePresence initial={false}>
+            {periodSlotsArray.fields.map((field, idx) => (
+              <SortableItemWrapper
+                key={field.id}
+                id={field.id}
+                dragHandlePosition="left"
+                axis="y"
+              >
+                <SlotRow
+                  index={idx}
+                  field={field}
+                  remove={() => handleRemove(field.id)}
+                  onUpdate={(next) => handleUpdate(field.id, next)}
+                  isExpanded={isSlotExpanded(field.id)}
+                  onToggleExpanded={() => toggleSlotExpanded(field.id)}
+                />
+              </SortableItemWrapper>
+            ))}
+          </AnimatePresence>
+        </SortableContainer>
       </div>
 
-      <ComputeSummary values={period as EventPeriod} />
+      <ComputeEventPeriodSummary
+        values={{
+          ...(period as EventPeriod),
+          slots: (period.slots ?? []) as EventPeriod["slots"],
+        }}
+      />
     </ContentSection>
   );
 };

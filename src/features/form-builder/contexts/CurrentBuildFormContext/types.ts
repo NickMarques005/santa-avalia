@@ -1,6 +1,6 @@
-import { CompactCollaborator } from "@/shared/types/user/user.types";
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
-import { Project } from "@/shared/types/features/project/project.types";
+import { CompactCollaborator } from "@/features/user/types/user.types";
+import { AcademicEvent } from "@/features/events/types/event.types";
+import { Project } from "@/features/projects/types/project.types";
 import { FormDataSlice } from "@/app/stores/form-builder/types";
 
 export interface CurrentBuildFormContextValue {

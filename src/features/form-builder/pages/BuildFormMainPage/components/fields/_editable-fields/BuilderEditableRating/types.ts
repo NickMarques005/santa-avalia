@@ -1,4 +1,4 @@
-import { FormThemeColor } from "@/shared/types/features/form/form-theme.types";
+import { FormThemeColor } from "@/features/form/types/form-theme.types";
 import { RatingIconType } from "@/shared/types/features/rating/rating.types";
 
 export interface BuilderEditableRatingProps {

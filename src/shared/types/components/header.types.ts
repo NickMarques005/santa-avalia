@@ -1,5 +1,5 @@
 import { UserRole } from "../auth/userRole.types";
-import { AppUserStatus } from "../user/user.types";
+import { AppUserStatus } from "../../../features/user/types/user.types";
 import { BadgeValue } from "./badge.types";
 import { TogglesMap } from "./toggle.types";
 
@@ -12,7 +12,6 @@ export type AccountInfo = {
 
 export type HeaderBadgesMeta = {
   notifications?: BadgeValue;
-  chat?: BadgeValue;
   [key: string]: BadgeValue;
 };
 

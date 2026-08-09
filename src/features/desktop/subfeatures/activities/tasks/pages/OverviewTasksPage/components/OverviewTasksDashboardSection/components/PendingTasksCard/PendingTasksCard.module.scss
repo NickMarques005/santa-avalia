@@ -1,0 +1,73 @@
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    background: #F6F7F8;
+    overflow: hidden;
+    min-height: 100%;
+}
+
+.label {
+    font-size: 13px;
+    color: #6B7280;
+    margin-bottom: 8px;
+}
+
+.value {
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1;
+    color: #17181C;
+    margin-bottom: 8px;
+}
+
+.hint {
+    font-size: 13px;
+    color: #6B7280;
+    max-width: 60%;
+}
+
+.illustration {
+    position: absolute;
+    right: -8px;
+    bottom: -8px;
+    width: 140px;
+    height: auto;
+    pointer-events: none;
+}
+
+@include is-tablet-down {
+    .card {
+        padding: 1.25rem;
+    }
+
+    .value {
+        font-size: 34px;
+    }
+
+    .illustration {
+        width: 110px;
+    }
+}
+
+@include is-mobile-large-down {
+    .card {
+        padding: 1rem;
+        min-height: 160px;
+    }
+
+    .value {
+        font-size: 30px;
+    }
+
+    .hint {
+        max-width: 75%;
+    }
+
+    .illustration {
+        width: 90px;
+    }
+}

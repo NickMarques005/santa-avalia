@@ -9,7 +9,7 @@ import type { PaginatedResult } from "@/shared/types/api/pagination.types";
 import type {
   AdminUser,
   AdminUserStatus,
-} from "@/shared/types/features/admin/adminUser.types";
+} from "@/features/admin/types/adminUser.types";
 
 export interface UseListAdminUsersParams {
   search?: string;

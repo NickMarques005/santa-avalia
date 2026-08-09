@@ -1,8 +1,8 @@
 // shared/lib/scoring/distribution.ts
 // DISTRIBUIÇÃO IGUAL DE PESOS
 
-import { FormQuestion, isFormQuestion } from "@/shared/types/features/form/form-content.types";
-import { FormSection } from "@/shared/types/features/form/form.types";
+import { FormQuestion, isFormQuestion } from "@/features/form/types/form-content.types";
+import { FormSection } from "@/features/form/types/form.types";
 
 /**
  * Distribui pesos igualmente entre N itens

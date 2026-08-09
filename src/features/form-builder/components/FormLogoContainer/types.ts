@@ -1,4 +1,4 @@
-import { FormType } from "@/shared/types/features/form/form.types";
+import { FormType } from "@/features/form/types/form.types";
 
 export interface FormLogoContainerProps {
   formType: FormType;

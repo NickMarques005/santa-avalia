@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import BaseList from "@/shared/components/display/list/BaseList";
 import styles from "./MobileNextEventsList.module.scss";
 import { NextEventsListProps } from "./types";
-import PublicEventCard from "@/shared/components/display/card/event/PublicEventCard";
+import PublicEventCard from "@/features/events/components/_cards/PublicEventCard";
 import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
 import NextEventsFallback from "../NextEventsFallback";
 import { PublicEventGradientLength } from "@/shared/constants/component/public-event.map.gradients";

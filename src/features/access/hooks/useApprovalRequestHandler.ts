@@ -1,4 +1,4 @@
-import { useAccountValidationRequest } from "@/shared/hooks/request/useAccountValidationRequest";
+import { useAccountValidationRequest } from "@/features/request/hooks/useAccountValidationRequest";
 
 export const useApprovalRequestHandler = () => {
   const { submitStatus, isLoading, send, reset } =

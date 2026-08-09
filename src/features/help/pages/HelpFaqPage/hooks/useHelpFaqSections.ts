@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { HelpFaqItem } from "@/shared/types/features/help/help-faq.types";
+import { HelpFaqItem } from "@/features/help/types/help-faq.types";
 
 interface UseHelpFaqSectionsProps {
   items: HelpFaqItem[];

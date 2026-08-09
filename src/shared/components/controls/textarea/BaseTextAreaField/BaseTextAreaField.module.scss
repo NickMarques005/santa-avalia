@@ -6,7 +6,7 @@
   border: none;
   background-color: transparent;
   resize: none;
-  font-size: $font-size-sm;
+  font-size: $font-size-md;
   line-height: 1.4;
   box-sizing: border-box;
   color: #111827;
@@ -24,6 +24,26 @@
 
   &:disabled {
     pointer-events: none;
+  }
+
+  &.fontSize-xs {
+    font-size: $font-size-xs;
+  }
+
+  &.fontSize-sm {
+    font-size: $font-size-sm;
+  }
+
+  &.fontSize-md {
+    font-size: $font-size-md;
+  }
+
+  &.fontSize-lg {
+    font-size: $font-size-lg;
+  }
+
+  &.fontSize-xl {
+    font-size: $font-size-xl;
   }
 }
 

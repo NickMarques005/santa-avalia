@@ -1,4 +1,4 @@
-import { FormSection } from "@/shared/types/features/form/form.types";
+import { FormSection } from "@/features/form/types/form.types";
 
 export interface FormProgressBarContextValue {
   isEnabled: boolean;

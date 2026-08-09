@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import styles from "./MemberStatCardGrid.module.scss";
-import { EventMember } from "@/shared/types/features/event/event.types";
+import { EventMember } from "@/features/events/types/event.types";
 import { TbUsers, TbBolt, TbShield } from "react-icons/tb";
 import { LuMail } from "react-icons/lu";
 import MemberStatCard from "../MemberStatCard/MemberStatCard";

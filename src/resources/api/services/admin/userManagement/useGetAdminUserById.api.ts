@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { ADMIN_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { Response } from "@/shared/types/api/response.types";
-import type { AdminUser } from "@/shared/types/features/admin/adminUser.types";
+import type { AdminUser } from "@/features/admin/types/adminUser.types";
 
 export function useGetAdminUserById(id?: string, opts?: { enabled?: boolean }) {
   const enabled = opts?.enabled ?? Boolean(id);

@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import type { AppUser } from "@/shared/types/user/user.types";
+import type { AppUser } from "@/features/user/types/user.types";
 import { useGetProfile } from "@/resources/api/services/user/useGetProfileData.api";
 
 export function useProfileService(username?: string, enabled = true) {

@@ -1,4 +1,4 @@
-import { Discipline } from "@/shared/types/features/discipline/discipline.types";
+import { Discipline } from "@/features/disciplines/types/discipline.types";
 
 export interface TemplateSectionProps {
   templates: Discipline[];

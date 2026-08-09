@@ -1,4 +1,4 @@
-import { ReportOverviewData } from "@/shared/types/features/report/report-overview.types";
+import { ReportOverviewData } from "@/features/reports/types/report-overview.types";
 
 export const mockReportOverviewData: ReportOverviewData = {
   total: 18,

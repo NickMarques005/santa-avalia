@@ -4,7 +4,7 @@ import {
   SystemLog,
   LogLevel,
   LogContext,
-} from "@/shared/types/features/logs/log.types";
+} from "@/features/log/types/log.types";
 import styles from "./LogsBreakdownSection.module.scss";
 
 interface LogsBreakdownSectionProps {

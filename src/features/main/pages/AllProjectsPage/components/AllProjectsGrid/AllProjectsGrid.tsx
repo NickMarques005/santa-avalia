@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./AllProjectsGrid.module.scss";
 import { AllProjectsGridProps } from "./types";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import PublicProjectCard from "@/shared/components/display/card/project/PublicProjectCard";
+import PublicProjectCard from "@/features/projects/components/_cards/PublicProjectCard";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { projectViewPath } from "@/shared/constants/paths/main/publicProjectPaths";

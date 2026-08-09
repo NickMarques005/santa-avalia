@@ -4,7 +4,7 @@ import {
   FormSection,
   FormQuestion,
   FormQuestionType,
-} from "@/shared/types/features/form/form.types";
+} from "@/features/form/types/form.types";
 
 interface FormBuilderState {
   // Estado do formulário

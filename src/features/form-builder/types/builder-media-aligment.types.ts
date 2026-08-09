@@ -1,4 +1,4 @@
-import { FormImage, FormQuestion } from "@/shared/types/features/form/form-content.types";
+import { FormImage, FormQuestion } from "@/features/form/types/form-content.types";
 
 // Tipo para representar qual item tem mídia alinhável
 export type AlignableMediaItem = 

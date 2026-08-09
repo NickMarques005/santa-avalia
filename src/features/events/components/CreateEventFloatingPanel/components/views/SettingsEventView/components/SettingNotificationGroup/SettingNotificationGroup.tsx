@@ -7,7 +7,7 @@ import { MdNotifications } from "react-icons/md";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
 import PillSelectGroup from "@/shared/components/controls/toggle/group/PillSelectGroup";
 import { PillSelectOption } from "@/shared/components/controls/toggle/group/PillSelectGroup/types";
-import { EventRole } from "@/shared/types/features/event/event.structure.types";
+import { EventRole } from "@/features/events/types/event.structure.types";
 import styles from "./SettingNotificationGroup.module.scss";
 
 const NOTIFY_ROLE_OPTIONS: PillSelectOption<EventRole>[] = [

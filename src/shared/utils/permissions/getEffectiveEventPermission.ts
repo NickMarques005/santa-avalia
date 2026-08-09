@@ -2,8 +2,8 @@ import {
   EventPermissionKey,
   EventRolePermissions,
   EventRolePermissionsMap,
-} from "@/shared/types/features/event/event.permissions.types";
-import { EventRole } from "@/shared/types/features/event/event.structure.types";
+} from "@/features/events/types/event.permissions.types";
+import { EventRole } from "@/features/events/types/event.structure.types";
 
 /**
  * Calcula a permissão efetiva considerando (em ordem):

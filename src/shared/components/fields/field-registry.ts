@@ -12,7 +12,7 @@ import EmailFieldBase from "./base/EmailFieldBase";
 import DateFieldBase from "./base/DateFieldBase";
 import RatingFieldBase from "./base/RatingFieldBase";
 import SignatureFieldBase from "./base/SignatureFieldBase";
-import { FormQuestionType } from "@/shared/types/features/form/form.types";
+import { FormQuestionType } from "@/features/form/types/form.types";
 import CheckboxesBase from "./base/CheckboxesBase";
 
 export const FormFieldBaseRegistry: Record<FormQuestionType, React.FC<any>> = {

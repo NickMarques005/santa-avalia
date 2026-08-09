@@ -1,4 +1,4 @@
-import { AppUser } from "../types/user/user.types";
+import { AppUser } from "../../features/user/types/user.types";
 
 const NOW = new Date("2026-05-02T18:00:00.000Z");
 const hoursAgo = (h: number) => new Date(NOW.getTime() - h * 3_600_000).toISOString();

@@ -1,9 +1,9 @@
 import { useCallback } from "react";
-import { FormResponses, FormScoringData } from "@/shared/types/features/form/form.response.types";
-import { FormScoreResult } from "@/shared/types/features/form/form-scoring-response.types";
+import { FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
+import { FormScoreResult } from "@/features/form/types/form-scoring-response.types";
 import { getFormPreviewResultKey } from "@/shared/constants/storage/local/localStorage-keys";
 import { useLocalStorage } from "@/app/contexts/global/storage/LocalStorageContext";
-import { FormPreviewResult } from "@/shared/types/features/form/form.draft.types";
+import { FormPreviewResult } from "@/features/form/types/form.draft.types";
 
 interface UsePreviewResultManagerOptions {
   formId: string | null;

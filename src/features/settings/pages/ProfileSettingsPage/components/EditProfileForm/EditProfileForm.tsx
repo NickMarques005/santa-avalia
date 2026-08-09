@@ -73,7 +73,8 @@ const EditProfileForm: FC<EditProfileProps> = (props) => {
         disabled={!hasChanges || isLoading}
         loading={updatingProfile}
         loadingText="Salvando..."
-        width="200px"
+        width={"200px"}
+        className={"mobile-full-width-control"}
       >
         Salvar alterações
       </Button>

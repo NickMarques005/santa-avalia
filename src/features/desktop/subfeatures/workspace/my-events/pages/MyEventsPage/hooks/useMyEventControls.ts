@@ -6,6 +6,7 @@ import type { MyEventStatusFilterValue } from "@/shared/constants/controls/filte
 import type { GlobalSorterValue } from "@/shared/constants/controls/sorter/sorterMap";
 import type { GlobalPeriodFilterValue } from "@/shared/constants/controls/filter/filterMap";
 import type { RenderViewType } from "@/shared/types/controls/view.types";
+import { PublicationStatusFilter } from "@/features/events/types/event-controls.types";
 
 export function useMyEventControls() {
   const sorterControls = useSorter<GlobalSorterValue>({
@@ -14,6 +15,12 @@ export function useMyEventControls() {
   });
 
   const statusFilterControls = useFilter<MyEventStatusFilterValue>({
+    allowUndefined: true,
+    initialValue: "all",
+  });
+
+  // Filtro específico da calendar view: só distingue publicado/rascunho
+  const lifecycleFilterControls = useFilter<PublicationStatusFilter>({
     allowUndefined: true,
     initialValue: "all",
   });
@@ -28,12 +35,16 @@ export function useMyEventControls() {
 
   const searchControls = useSearchInput({ debounceMs: 400 });
 
-  const isFilterActive =
-    statusFilterControls.selected !== "all" ||
-    !!searchControls.debouncedSearch ||
-    !!updatedFilterControls.selected;
+  const isCalendarView = viewToggleControls.selected === "calendar";
 
-  // params prontos para useMyEventsService
+  const isFilterActive = isCalendarView
+    ? lifecycleFilterControls.selected !== "all" ||
+      !!searchControls.debouncedSearch
+    : statusFilterControls.selected !== "all" ||
+      !!searchControls.debouncedSearch ||
+      !!updatedFilterControls.selected;
+
+  // params prontos para passar ao service de listagem paginada
   const queryParams = {
     sort: sorterControls.selected,
     statusFilter: statusFilterControls.selected,
@@ -44,6 +55,7 @@ export function useMyEventControls() {
   return {
     sorterControls,
     statusFilterControls,
+    lifecycleFilterControls,
     updatedFilterControls,
     viewToggleControls,
     searchControls,

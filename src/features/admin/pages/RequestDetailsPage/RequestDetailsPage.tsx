@@ -1,6 +1,6 @@
 import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import baseStyles from "@shared-styles/sections/_desktop-section.module.scss";
+import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./RequestDetailsPage.module.scss";
 import { CompleteAdminManageUserPaths } from "@/shared/constants/paths/app/admin/adminPaths";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
@@ -25,7 +25,6 @@ const RequestDetailsPage: React.FC = () => {
   const { handleApprove, rejectForm, isApproving, isRejecting } =
     useRequestDetailActions({
       requestId: requestId ?? "",
-      // Refetch após ação bem-sucedida para refletir o novo status
       onApproveSuccess: refresh,
       onRejectSuccess: refresh,
     });
@@ -35,56 +34,54 @@ const RequestDetailsPage: React.FC = () => {
   const isInvalidId = !requestId || requestId.trim() === "";
 
   return (
-    <section className={baseStyles.container}>
-      <div className={baseStyles.wrapper}>
-        <div className={styles.detailsContainer}>
-          <div className={styles.topBar}>
-            <IconToggleButton
-              icon={LuArrowLeft}
-              iconSize={20}
-              ariaLabel="Voltar para solicitações"
-              onClick={handleGoBack}
-              variant="ghost"
-              scheme="neutral"
-              size="md"
-            />
-            <AppRouteBreadcrumb
-              variant="admin"
-              size="sm"
-              labelMap={{
-                [requestId ?? ""]: isLoading
-                  ? "Carregando..."
-                  : (request?.title ?? "Detalhes"),
-              }}
-            />
-          </div>
-
-          {isInvalidId || isNotFound ? (
-            <InvalidRequestFallback />
-          ) : isLoading ? (
-            <RequestDetailsSkeleton />
-          ) : request ? (
-            <div className={styles.contentGrid}>
-              <div className={styles.mainColumn}>
-                <RequestDetailsHeader request={request} />
-                <RequestDetailsBody request={request} />
-              </div>
-              <aside className={styles.sideColumn}>
-                <RequestDetailsActions
-                  request={request}
-                  onApprove={handleApprove}
-                  isApproving={isApproving}
-                  isRejecting={isRejecting}
-                  rejectForm={rejectForm}
-                />
-              </aside>
-            </div>
-          ) : (
-            <InvalidRequestFallback />
-          )}
+    <ScreenFrame withBody={false}>
+      <div className={styles.detailsContainer}>
+        <div className={styles.topBar}>
+          <IconToggleButton
+            icon={LuArrowLeft}
+            iconSize={20}
+            ariaLabel="Voltar para solicitações"
+            onClick={handleGoBack}
+            variant="ghost"
+            scheme="neutral"
+            size="md"
+          />
+          <AppRouteBreadcrumb
+            variant="admin"
+            size="sm"
+            labelMap={{
+              [requestId ?? ""]: isLoading
+                ? "Carregando..."
+                : (request?.title ?? "Detalhes"),
+            }}
+          />
         </div>
+
+        {isInvalidId || isNotFound ? (
+          <InvalidRequestFallback />
+        ) : isLoading ? (
+          <RequestDetailsSkeleton />
+        ) : request ? (
+          <div className={styles.contentGrid}>
+            <div className={styles.mainColumn}>
+              <RequestDetailsHeader request={request} />
+              <RequestDetailsBody request={request} />
+            </div>
+            <aside className={styles.sideColumn}>
+              <RequestDetailsActions
+                request={request}
+                onApprove={handleApprove}
+                isApproving={isApproving}
+                isRejecting={isRejecting}
+                rejectForm={rejectForm}
+              />
+            </aside>
+          </div>
+        ) : (
+          <InvalidRequestFallback />
+        )}
       </div>
-    </section>
+    </ScreenFrame>
   );
 };
 

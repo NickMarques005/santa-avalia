@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./TemplatePillsList.module.scss";
 import { TemplatePillsListProps } from "./types";
 import BasePillsList from "@/shared/components/display/list/BasePillsList";
-import PillDisciplineTemplateCard from "@/shared/components/display/card/discipline/PillDisciplineTemplateCard";
+import PillDisciplineTemplateCard from "@/features/disciplines/components/_cards/PillDisciplineTemplateCard";
 
 const TemplatePillsList: React.FC<TemplatePillsListProps> = ({
   templates = [],

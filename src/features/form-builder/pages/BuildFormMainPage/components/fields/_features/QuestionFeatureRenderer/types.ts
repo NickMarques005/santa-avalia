@@ -1,5 +1,5 @@
-import { DateConfig, FormQuestionFeature, GridConfig, OptionsConfig, ValidationConfig } from "@/shared/types/features/form/form-question-config.types";
-import { FormQuestionType } from "@/shared/types/features/form/form.types";
+import { DateConfig, FormQuestionFeature, GridConfig, OptionsConfig, ValidationConfig } from "@/features/form/types/form-question-config.types";
+import { FormQuestionType } from "@/features/form/types/form.types";
 
 export interface QuestionFeatureRendererProps {
   questionId: string;

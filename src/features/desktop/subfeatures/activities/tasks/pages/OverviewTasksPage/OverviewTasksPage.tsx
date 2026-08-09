@@ -1,102 +1,90 @@
 import React from "react";
 import styles from "./OverviewTasksPage.module.scss";
-import { mockDashboardTasks } from "@/shared/mocks/dashboardTaskMockData";
-import { mockPendingTasks } from "@/shared/mocks/pendingTasksMockData";
-import RecommendationsList from "./components/RecommendationsList";
-import SmallKpiCard from "./components/SmallKpiCard";
-import DashboardCardStat from "./components/DashboardCardStat";
-import PendingTaskList from "./components/PendingTasksList";
-import { MdTaskAlt } from "react-icons/md";
-import { FaChartLine, FaTriangleExclamation } from "react-icons/fa6";
-import { PiSparkleFill } from "react-icons/pi";
+import OverviewTasksDashboardSection from "./components/OverviewTasksDashboardSection/OverviewTasksDashboardSection";
+import UrgentTasksSection from "./components/UrgentTasksSection/UrgentTasksSection";
+import EventsWithPendingTasksCard from "./components/EventsWithPendingTasksCard/EventsWithPendingTasksCard";
+import RecentTaskActivityCard from "./components/RecentTaskActivityCard/RecentTaskActivityCard";
+import SectionSidebar from "@/shared/components/composition/section/SectionSidebar";
+import type { ManualTask } from "@/features/tasks/types/task.types";
+import type {
+  EventActivity,
+  EventActivityKind,
+} from "@/features/activities/types/activity.types";
+import {
+  mockOverviewSummary,
+  mockOverviewUrgentTasks,
+} from "./mocks/overviewTasksMockData";
+import { mockEventsWithPendingTasks } from "./mocks/overviewEventsMockData";
+import { mockRecentTaskActivities } from "./mocks/overviewTaskActivitiesMockData";
+import { TasksOverviewSummary } from "./types/task-overview-summary.types";
+import { EventWithPendingTasks } from "@/features/tasks/types/event-pending-task.types";
 
-const OverviewTasksPage: React.FC = () => {
-  const dashboardTasks = mockDashboardTasks;
-  const pendingTasks = mockPendingTasks;
+type TaskActivityKind = Extract<
+  EventActivityKind,
+  | "task-created"
+  | "task-completed"
+  | "task-updated"
+  | "task-blocked"
+  | "task-deleted"
+>;
+
+type TaskActivity = EventActivity & { kind: TaskActivityKind };
+
+interface OverviewTasksPageProps {
+  summary?: TasksOverviewSummary;
+  urgentTasks?: ManualTask[];
+  eventsWithPendingTasks?: EventWithPendingTasks[];
+  recentTaskActivities?: TaskActivity[];
+  onNavigateToMyTasks?: () => void;
+  onNavigateToEvents?: () => void;
+  onNavigateToActivityFeed?: () => void;
+  onEventClick?: (event: EventWithPendingTasks) => void;
+  onTaskClick?: (task: ManualTask) => void;
+  onMarkDone?: (task: ManualTask) => void;
+  onCreateTask?: () => void;
+}
+
+const OverviewTasksPage: React.FC<OverviewTasksPageProps> = ({
+  summary = mockOverviewSummary,
+  urgentTasks = mockOverviewUrgentTasks,
+  eventsWithPendingTasks = mockEventsWithPendingTasks,
+  recentTaskActivities = mockRecentTaskActivities,
+  onNavigateToMyTasks,
+  onNavigateToEvents,
+  onNavigateToActivityFeed,
+  onEventClick,
+  onTaskClick,
+  onMarkDone,
+  onCreateTask,
+}) => {
   return (
-    <div className={styles.view}>
-      <section className={styles.dashboardContainer}>
-        <div className={styles.leftColumn}>
-          <div className={styles.bigCard}>
-            <div className={styles.headerRow}>
-              <div>
-                <h3 className={styles.bigCardTitle}>Minha Lista de tarefas</h3>
-                <p className={styles.bigCardSubtitle}>
-                  Painel com indicadores principais e próximas ações
-                  recomendadas.
-                </p>
-              </div>
-              <div className={styles.smallBadge}>
-                <MdTaskAlt size={18} color="currentColor" />
-              </div>
-            </div>
+    <div className={styles.page}>
+      <OverviewTasksDashboardSection
+        summary={summary}
+        onNavigateToMyTasks={onNavigateToMyTasks}
+        onCreateTask={onCreateTask}
+      />
 
-            <div className={styles.kpisRow}>
-              <SmallKpiCard
-                label="Tarefas pendentes"
-                value={dashboardTasks.pending}
-                note="Geral"
-              />
-              <SmallKpiCard
-                label="Críticas"
-                value={dashboardTasks.critical}
-                note="Atenção"
-              />
-              <SmallKpiCard
-                label="Vencendo hoje"
-                value={dashboardTasks.dueToday}
-                note="Hoje"
-              />
-            </div>
-
-            <div className={styles.recsSection}>
-              <div className={styles.recsHeader}>
-                <h4 className={styles.recsTitle}>Próximas ações</h4>
-                <div className={styles.recsMeta}>
-                  {dashboardTasks.recommendations.length} itens
-                </div>
-              </div>
-
-              <RecommendationsList items={dashboardTasks.recommendations} />
-            </div>
-          </div>
-        </div>
-
-        <aside className={styles.rightColumn}>
-          <DashboardCardStat
-            title="Taxa de conclusão"
-            value={`${dashboardTasks.completionRate}%`}
-            note="Última semana"
-            variant="red"
-            icon={FaChartLine}
+      <div className={styles.belowDashboard}>
+        <SectionSidebar gap="md" sticky={false} className={styles.sidebar}>
+          <EventsWithPendingTasksCard
+            events={eventsWithPendingTasks}
+            onEventClick={onEventClick}
+            onViewAll={onNavigateToEvents}
           />
-
-          <DashboardCardStat
-            title="Novas tarefas"
-            value={`${dashboardTasks.newTasks}`}
-            note="Últimos 7 dias"
-            variant="wine"
-            icon={PiSparkleFill}
+          <RecentTaskActivityCard
+            activities={recentTaskActivities}
+            onViewAll={onNavigateToActivityFeed}
           />
+        </SectionSidebar>
 
-          <DashboardCardStat
-            title="Críticas"
-            value={`${dashboardTasks.critical}`}
-            note="Prioridade alta"
-            variant="purple"
-            icon={FaTriangleExclamation}
-          />
-        </aside>
-      </section>
-
-      <section className={styles.pendingSection}>
-        <div className={styles.pendingHeader}>
-          <h3>Urgentes — próximas</h3>
-          <div className={styles.pendingMeta}>{pendingTasks.length} itens</div>
-        </div>
-
-        <PendingTaskList tasks={pendingTasks} />
-      </section>
+        <UrgentTasksSection
+          tasks={urgentTasks}
+          onViewAll={onNavigateToMyTasks}
+          onTaskClick={onTaskClick}
+          onMarkDone={onMarkDone}
+        />
+      </div>
     </div>
   );
 };

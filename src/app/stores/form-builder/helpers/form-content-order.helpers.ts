@@ -1,4 +1,4 @@
-import { FormContent } from "@/shared/types/features/form/form-content.types";
+import { FormContent } from "@/features/form/types/form-content.types";
 
 // Helper para reordenar conteúdo
 export const reorderContent = (content: FormContent[]): FormContent[] => {

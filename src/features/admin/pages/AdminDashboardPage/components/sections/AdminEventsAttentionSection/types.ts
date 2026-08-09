@@ -1,4 +1,4 @@
-import { AdminEventItem } from "@/shared/types/features/event/event.item.types";
+import { AdminEventItem } from "@/features/events/types/event.item.types";
 
 export interface AdminEventsSectionProps {
     events: AdminEventItem[];

@@ -1,0 +1,9 @@
+.statsGrid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+@include is-tablet-large-down {
+    .statsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

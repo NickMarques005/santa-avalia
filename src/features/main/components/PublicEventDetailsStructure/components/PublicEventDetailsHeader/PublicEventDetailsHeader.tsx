@@ -3,7 +3,7 @@ import styles from "./PublicEventDetailsHeader.module.scss";
 import { PublicEventDetailsHeaderProps } from "./types";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup/AvatarGroup";
 import AppRouteBreadcrumb from "@/shared/components/navigation/breadcrumb/AppRouteBreadcrumb";
-import { formatEventPeriodLabel } from "@/shared/lib/event/event-period";
+import { formatEventPeriodLabel } from "@/features/events/helpers/eventPeriodFormat";
 import { buildSlug } from "@/shared/utils/string/slugHandler";
 import images from "@/shared/utils/ui/images/images";
 import { BREADCRUMB_HIDDEN } from "@/shared/constants/component/breadcrumb.values";

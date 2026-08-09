@@ -5,6 +5,7 @@ import clsx from "clsx";
 import styles from "./BaseFloatingPanel.module.scss";
 import { BaseFloatingPanelProps } from "./types";
 import { DropdownLayerProvider } from "@/app/contexts/local/ui/DropdownLayerContext";
+import { useEscapeKey } from "@/shared/hooks/ui/key/useEscapeKey";
 
 const toCssValue = (v?: string | number) =>
   typeof v === "number" ? `${v}px` : v;
@@ -25,6 +26,8 @@ const BaseFloatingPanel: React.FC<BaseFloatingPanelProps> = ({
   maxHeight,
   minHeight,
 }) => {
+  useEscapeKey(isOpen && overlayDismissible, onClose);
+
   const wrapperStyle = useMemo<React.CSSProperties>(() => {
     const s: React.CSSProperties = {};
     if (height) s.height = toCssValue(height);
@@ -60,6 +63,7 @@ const BaseFloatingPanel: React.FC<BaseFloatingPanelProps> = ({
                 overlayClassName,
                 !overlayDismissible && styles.overlayNonDismissible,
               )}
+              role={"overlay"}
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.18 }}
               exit={{ opacity: 0 }}

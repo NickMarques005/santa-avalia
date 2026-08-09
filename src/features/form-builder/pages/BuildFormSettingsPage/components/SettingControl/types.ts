@@ -1,5 +1,5 @@
-import { SettingOption } from "@/shared/types/features/form/form-settings.types";
-import { FormThemeColor } from "@/shared/types/features/form/form-theme.types";
+import { SettingOption } from "@/features/form/types/form-settings.types";
+import { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 export interface SettingsControlProps {
   option: SettingOption;

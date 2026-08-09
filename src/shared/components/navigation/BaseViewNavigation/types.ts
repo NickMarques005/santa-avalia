@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
 
-export type AnimationPreset = "slide" | "fade" | "scale" | "stack" | "chat";
+export type AnimationPreset = "slide" | "fade" | "scale" | "stack";
 
 export interface MotionVariantsShape {
   initial: Record<string, any>;

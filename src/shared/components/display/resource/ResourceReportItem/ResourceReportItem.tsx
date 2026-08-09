@@ -1,5 +1,5 @@
 import React from "react";
-import { CompactReportView } from "@/shared/types/features/report/report.types";
+import { CompactReportView } from "@/features/reports/types/report.types";
 import styles from "../ResourceItem.module.scss";
 import { FaFile, FaFileCsv, FaFileExcel, FaFilePdf } from "react-icons/fa6";
 import { IconType } from "react-icons";

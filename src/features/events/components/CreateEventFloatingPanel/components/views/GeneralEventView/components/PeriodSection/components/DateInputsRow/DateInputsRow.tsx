@@ -4,14 +4,15 @@ import styles from "./DateInputsRow.module.scss";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
 import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
-import { useToggleMultiDay } from "./hooks/useToggleMultiDay";
 import MuiDatePicker from "@/shared/mui/components/picker/MuiDatePicker";
+import { useToggleMultiDay } from "../../hooks/useToggleMultiDay";
+import { DateInputsRowProps } from "./types";
 
-const DateInputsRow: React.FC = () => {
+const DateInputsRow: React.FC<DateInputsRowProps> = ({ periodSlotsArray }) => {
   const { control, watch } = useFormContext<CreateEventFormValues>();
   const period = watch("period") ?? { startDate: "", endDate: "" };
   const hasEndDate = !!period.endDate && period.endDate !== "";
-  const { handleToggle } = useToggleMultiDay();
+  const { handleToggle } = useToggleMultiDay(periodSlotsArray);
 
   const startDateLabel = hasEndDate ? "Data de início" : "Data do evento";
 
@@ -20,6 +21,7 @@ const DateInputsRow: React.FC = () => {
       <div className={styles.globalDateContainer}>
         <div className={styles.startDateContainer}>
           <MuiDatePicker<CreateEventFormValues>
+            controlled
             control={control}
             name="period.startDate"
             title={startDateLabel}
@@ -30,6 +32,7 @@ const DateInputsRow: React.FC = () => {
           {hasEndDate && (
             <div className={styles.endDateContainer}>
               <MuiDatePicker<CreateEventFormValues>
+                controlled
                 control={control}
                 name="period.endDate"
                 title="Data de término"

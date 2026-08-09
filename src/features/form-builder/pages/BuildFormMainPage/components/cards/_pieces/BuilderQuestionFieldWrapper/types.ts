@@ -1,5 +1,5 @@
-import { FormQuestion } from "@/shared/types/features/form/form-content.types";
-import { FormThemeColor } from "@/shared/types/features/form/form-theme.types";
+import { FormQuestion } from "@/features/form/types/form-content.types";
+import { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 export interface BuilderQuestionFieldWrapperProps {
   sectionId: string;

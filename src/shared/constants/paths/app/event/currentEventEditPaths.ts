@@ -8,7 +8,6 @@ export const CurrentEventEditSubPaths = {
   RESOURCES: "recursos",
   INFO: "info",
   MEMBERS: "membros",
-  CHAT: "chat",
   ACTIVITIES: "atividades",
   TASKS: "tarefas",
   SETTINGS: "configuracoes",

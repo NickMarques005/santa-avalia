@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { ADMIN_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { Response } from "@/shared/types/api/response.types";
-import type { AdminRequest } from "@/shared/types/features/admin/adminRequest.types";
+import type { AdminRequest } from "@/features/admin/types/adminRequest.types";
 
 export function useGetAdminRequestById(
   id?: string,

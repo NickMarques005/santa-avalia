@@ -1,5 +1,5 @@
 // mocks/mockEventsApp.ts
-import { AppEventItem } from "@/shared/types/features/event/event.item.types";
+import { AppEventItem } from "@/features/events/types/event.item.types";
 
 export const mockAvailableEvents: AppEventItem[] = [
   // 1. Organizador (todas as permissões via isOrganizer, flags individuais
@@ -32,12 +32,11 @@ export const mockAvailableEvents: AppEventItem[] = [
     canManageMembers: true,
     canPublish: true,
     canManageSettings: true,
-    canModerateChat: true,
     canExportData: true,
   },
 
-  // 2. Membro comum, SEM nenhuma permissão de gestão — só "Colaborar" e
-  //    "Ver Conversas" devem aparecer.
+  // 2. Membro comum, SEM nenhuma permissão de gestão — só "Colaborar"
+  //    deve aparecer.
   {
     id: "evt-002",
     name: "Hackathon Regional 2025",
@@ -58,7 +57,6 @@ export const mockAvailableEvents: AppEventItem[] = [
     canManageMembers: false,
     canPublish: false,
     canManageSettings: false,
-    canModerateChat: false,
     canExportData: false,
   },
 
@@ -121,10 +119,10 @@ export const mockAvailableEvents: AppEventItem[] = [
     isOpenForRegistration: true,
   },
 
-  // 5. Membro com permissão GRANULAR PARCIAL: só canModerateChat true,
-  //    o resto false. Caso real de "Avaliador" com algum extra pontual
-  //    — cobre o cenário que a matriz da imagem mostra (cada papel com
-  //    um subconjunto diferente de permissões, não tudo-ou-nada).
+  // 5. Membro com permissão GRANULAR PARCIAL: nenhuma flag de gestão true.
+  //    Caso real de "Avaliador" sem extras — cobre o cenário que a matriz
+  //    da imagem mostra (cada papel com um subconjunto diferente de
+  //    permissões, não tudo-ou-nada).
   {
     id: "evt-005",
     name: "Feira de Ciências e Robótica",
@@ -153,7 +151,6 @@ export const mockAvailableEvents: AppEventItem[] = [
     canManageMembers: false,
     canPublish: false,
     canManageSettings: false,
-    canModerateChat: true,
     canExportData: false,
   },
 
@@ -180,9 +177,9 @@ export const mockAvailableEvents: AppEventItem[] = [
   },
 
   // 7. Membro com permissão GRANULAR PARCIAL DIFERENTE: canEditEvent +
-  //    canManageSettings true, mas SEM canManageMembers nem
-  //    canModerateChat. Garante que "Editar Evento" e "Configurações"
-  //    aparecem isolados das outras opções de gestão.
+  //    canManageSettings true, mas SEM canManageMembers. Garante que
+  //    "Editar Evento" e "Configurações" aparecem isolados das outras
+  //    opções de gestão.
   {
     id: "evt-007",
     name: "Meetup de Desenvolvedores",
@@ -207,7 +204,6 @@ export const mockAvailableEvents: AppEventItem[] = [
     canManageMembers: false,
     canPublish: false,
     canManageSettings: true,
-    canModerateChat: false,
     canExportData: false,
   },
 
@@ -260,7 +256,6 @@ export const mockAvailableEvents: AppEventItem[] = [
     canManageMembers: true,
     canPublish: true,
     canManageSettings: true,
-    canModerateChat: true,
     canExportData: true,
   },
 

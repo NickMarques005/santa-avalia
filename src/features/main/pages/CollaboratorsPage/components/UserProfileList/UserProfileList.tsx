@@ -1,8 +1,8 @@
 import React from "react";
-import UserProfileCard from "../../../../../../shared/components/display/card/user/UserProfileCard";
+import UserProfileCard from "../../../../../user/components/_cards/UserProfileCard";
 import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
 import { UserProfileListProps } from "./types";
-import type { AppUser } from "@/shared/types/user/user.types";
+import type { AppUser } from "@/features/user/types/user.types";
 import VirtualizedList from "@/shared/components/display/list/VirtualizedList";
 import BaseList from "@/shared/components/display/list/BaseList";
 import SkeletonProfileCard from "@/shared/components/feedback/skeleton/card/SkeletonProfileCard";

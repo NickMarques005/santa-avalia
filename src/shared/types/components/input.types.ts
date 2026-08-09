@@ -1,6 +1,6 @@
 import { InputHTMLAttributes } from "react";
 
-export type InputSize = "xs" | "sm" | "md" | "lg";
+export type InputFontSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 export type InputVariant = "default" | "outlined" | "filled";
 

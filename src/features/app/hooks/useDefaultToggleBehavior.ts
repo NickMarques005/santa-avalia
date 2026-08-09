@@ -13,14 +13,6 @@ export const useDefaultToggleBehavior = () => {
   } = useMultiToggle();
 
   const toggles = {
-    chat: {
-      toggle: () => toggle("chat"),
-      open: () => open("chat"),
-      close: () => close("chat"),
-      isOpen: isOpen("chat"),
-      triggerRef: getTriggerRef("chat"),
-      ref: getRefCallback("chat"),
-    },
     notifications: {
       toggle: () => toggle("notifications"),
       open: () => open("notifications"),

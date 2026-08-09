@@ -2,7 +2,6 @@ export interface AppLayoutConfig {
   hideMobileHeader?: boolean;
   hideDesktopSidebar?: boolean;
   hideMobileSidebar?: boolean;
-  hideChatPanel?: boolean;
   customMainClassName?: string;
 }
 
@@ -21,5 +20,4 @@ export const DEFAULT_APP_LAYOUT_CONFIG: AppLayoutConfig = {
   hideMobileHeader: false,
   hideDesktopSidebar: false,
   hideMobileSidebar: false,
-  hideChatPanel: false,
 };

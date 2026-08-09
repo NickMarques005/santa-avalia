@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { CompactAppUser } from "@/shared/types/user/user.types";
+import { CompactAppUser } from "@/features/user/types/user.types";
 import { mockFetchCollaboratorsByEvent } from "@/shared/mocks/publicEventCollaboratorsMockData";
 
 export interface UseEventCollaboratorsReturn {

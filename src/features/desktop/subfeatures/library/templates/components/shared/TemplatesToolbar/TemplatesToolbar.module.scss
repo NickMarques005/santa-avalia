@@ -3,7 +3,12 @@
 }
 
 .searchWrapper {
-  width: 48%;
+  width: 35%;
+  min-width: 300px;
+
+  @include is-mobile-large-down {
+    width: 100%;
+  }
 }
 
 .actionGroup {

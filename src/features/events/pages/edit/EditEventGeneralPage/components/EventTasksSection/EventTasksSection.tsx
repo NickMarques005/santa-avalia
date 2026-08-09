@@ -4,7 +4,7 @@ import { FaCalendarDays, FaCircleCheck } from "react-icons/fa6";
 import SuccessStateFallback from "@/shared/components/feedback/success-state/SuccessStateFallback/SuccessStateFallback";
 import styles from "./EventTasksSection.module.scss";
 import { EventTasksSectionProps } from "./types";
-import type { TaskPriority } from "@/shared/types/features/task/task.types";
+import type { TaskPriority } from "@/features/tasks/types/task.types";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import pageStyles from "../../../EditEventPages.module.scss";
 
@@ -108,8 +108,8 @@ const EventTasksSection: React.FC<EventTasksSectionProps> = ({
             <tbody>
               {pendingTasks.map((task) => {
                 // assignedTo é string (nome ou ID) — tratado como nome até integração com backend
-                const assigneeName = task.assignedTo ?? "—";
-                const hasAssignee = !!task.assignedTo;
+                const assigneeName = task.assignedBy ?? "—";
+                const hasAssignee = !!task.assignedBy;
 
                 return (
                   <tr key={task.id} className={styles.row}>

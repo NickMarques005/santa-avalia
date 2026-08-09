@@ -1,5 +1,5 @@
 import { FC, useEffect, useState } from "react";
-import { FormTemplate } from "@/shared/types/features/form/form.types";
+import { FormTemplate } from "@/features/form/types/form.types";
 import { mockTemplateForms } from "@/shared/mocks/templateFormsMockData";
 import BuilderFormTemplateGrid from "./components/BuilderFormTemplateGrid";
 import styles from "./BuildFormTemplatesPage.module.scss";

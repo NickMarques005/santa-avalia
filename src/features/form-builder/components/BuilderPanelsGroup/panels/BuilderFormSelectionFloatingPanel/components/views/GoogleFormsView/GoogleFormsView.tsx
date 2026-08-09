@@ -4,7 +4,7 @@ import styles from "./GoogleFormsView.module.scss";
 import GoogleFormsPlaceholderContent from "./components/GoogleFormsPlaceholderContent";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import images from "@/shared/utils/ui/images/images";
-import FormSimpleItemCard from "@/shared/components/display/card/form/FormSimpleItemCard";
+import FormSimpleItemCard from "@/features/form/components/_cards/FormSimpleItemCard";
 import CardSelectWrapper from "@/shared/components/controls/select/CardSelectWrapper";
 import { useBuilderFormSelection } from "@/features/form-builder/contexts/BuilderFormSelectionContext/useBuilderFormSelection";
 import { LuChevronDown, LuLoaderCircle, LuLogOut } from "react-icons/lu";

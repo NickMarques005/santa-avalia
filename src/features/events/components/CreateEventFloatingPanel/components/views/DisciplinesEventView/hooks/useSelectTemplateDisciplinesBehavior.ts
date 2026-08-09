@@ -1,5 +1,5 @@
 import { useMemo, useState, useCallback } from "react";
-import { TemplateDiscipline } from "@/shared/types/features/template/template-discipline.types";
+import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
 
 interface UseSelectTemplateDisciplineBehaviorProps {
   templates: TemplateDiscipline[];

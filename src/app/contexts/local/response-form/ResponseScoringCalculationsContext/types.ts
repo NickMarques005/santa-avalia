@@ -1,12 +1,12 @@
-import { FormSection } from "@/shared/types/features/form/form.types";
-import { FormSettings } from "@/shared/types/features/form/form-settings.types";
-import { FormScoringConfig } from "@/shared/types/features/form/form-scoring.types";
+import { FormSection } from "@/features/form/types/form.types";
+import { FormSettings } from "@/features/form/types/form-settings.types";
+import { FormScoringConfig } from "@/features/form/types/form-scoring.types";
 import {
   FormScoreResult,
   QuestionScoreResult,
   SectionScoreResult,
   AverageScoreValidation,
-} from "@/shared/types/features/form/form-scoring-response.types";
+} from "@/features/form/types/form-scoring-response.types";
 import { ReactNode } from "react";
 
 // Props do Provider de Scoring Calculations

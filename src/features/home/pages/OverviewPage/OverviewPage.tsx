@@ -10,30 +10,29 @@ import ActivityEngagementWrapperSection from "./components/wrappers/ActivityEnga
 import { mockCurrentEvents } from "@/shared/mocks/overviewCurrentEventsMock";
 
 const OverviewPage: React.FC = () => {
-    const { user } = useUser();
+  const { user } = useUser();
 
-    const isAdminOrManager =
-        user?.role === "administrador" || user?.role === "gerente";
+  const isAdminOrManager =
+    user?.role === "administrador" || user?.role === "gerente";
 
-    return (
-        <section className={styles.container}>
-            <div className={styles.wrapper}>
-                <WelcomeUserSection userName={user?.name} />
-                <CurrentEventSection events={mockCurrentEvents} />
-                <StatsCardSection />
+  return (
+    <section className={styles.container}>
+      <div className={styles.wrapper}>
+        <WelcomeUserSection userName={user?.name} />
+        <CurrentEventSection events={mockCurrentEvents} />
+        <StatsCardSection />
 
-                {isAdminOrManager && (
-                    <>
-                        <EventWrapperSection />
-                        <EvaluationOverviewWrapperSection />
-                    </>
-                )}
+        {isAdminOrManager && (
+          <>
+            <EventWrapperSection />
+            <EvaluationOverviewWrapperSection />
+          </>
+        )}
 
-                <ActivityEngagementWrapperSection />
-
-            </div>
-        </section>
-    );
+        <ActivityEngagementWrapperSection />
+      </div>
+    </section>
+  );
 };
 
 export default OverviewPage;

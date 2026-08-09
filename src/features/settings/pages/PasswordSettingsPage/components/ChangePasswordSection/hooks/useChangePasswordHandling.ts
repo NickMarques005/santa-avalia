@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useFormValidation } from "@/shared/hooks/form/useFormValidation";
+import { useFormValidation } from "@/features/form/hooks/useFormValidation";
 import { changePasswordSchema } from "@/shared/constants/validations/settings/settingsPasswordSchema";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUser } from "@/app/contexts/global/user/UserContext";

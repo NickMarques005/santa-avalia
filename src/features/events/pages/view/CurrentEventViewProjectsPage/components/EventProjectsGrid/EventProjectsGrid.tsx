@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
-import type { Project } from "@/shared/types/features/project/project.types";
+import type { Project } from "@/features/projects/types/project.types";
 import styles from "./EventProjectsGrid.module.scss";
 import { EventProjectsGridProps } from "./types";
-import DefaultProjectGridCard from "@/shared/components/display/card/project/DefaultProjectGridCard";
+import DefaultProjectGridCard from "@/features/projects/components/_cards/DefaultProjectGridCard";
 import EventProjectsFallback from "../EventProjectsFallback";
 
 const EventProjectsGrid: React.FC<EventProjectsGridProps> = ({ projects, initialLoading = true, onOpenProject }) => {

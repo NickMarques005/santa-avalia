@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import clsx from "clsx";
 import BaseList from "@/shared/components/display/list/BaseList";
-import DefaultEventActivityCard from "@/shared/components/display/card/activity/DefaultEventActivityCard";
+import DefaultEventActivityCard from "@/features/activities/components/_cards/DefaultEventActivityCard";
 import styles from "./LastActivitySection.module.scss";
 import { LastActivitySectionProps } from "./types";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
@@ -10,9 +10,14 @@ import images from "@/shared/utils/ui/images/images";
 import { FaArrowRight } from "react-icons/fa6";
 import { CompleteCurrentEventEditPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
+import {
+  countUnreadEventActivities,
+  isEventActivityUnread,
+} from "@/features/activities/helpers/activityLastSeen.helpers";
 
 const LastActivitySection: React.FC<LastActivitySectionProps> = ({
   activities,
+  activityLastSeen,
   eventName,
   eventSlug,
   onViewAllActivities,
@@ -22,7 +27,7 @@ const LastActivitySection: React.FC<LastActivitySectionProps> = ({
 }) => {
   const displayLastActivities = activities.slice(0, maxItems);
   const totalActivities = activities.length;
-  const unreadCount = activities.filter((a) => !a.isRead).length;
+  const unreadCount = countUnreadEventActivities(activities, activityLastSeen);
 
   const activitiesPath = eventSlug
     ? CompleteCurrentEventEditPaths.ACTIVITIES.replace(":slug", eventSlug)
@@ -58,10 +63,7 @@ const LastActivitySection: React.FC<LastActivitySectionProps> = ({
   );
 
   return (
-    <PageSectionCard
-      title="Atividades Recentes"
-      headerRight={headerRight}
-    >
+    <PageSectionCard title="Atividades Recentes" headerRight={headerRight}>
       <div className={styles.activitiesContent}>
         <div className={styles.activitiesList}>
           <BaseList
@@ -69,6 +71,7 @@ const LastActivitySection: React.FC<LastActivitySectionProps> = ({
             renderItem={(activity) => (
               <DefaultEventActivityCard
                 activity={activity}
+                isUnread={isEventActivityUnread(activity, activityLastSeen)}
                 eventName={eventName}
                 showEventName={showEventName}
                 compact
@@ -80,7 +83,8 @@ const LastActivitySection: React.FC<LastActivitySectionProps> = ({
               <div
                 className={clsx(
                   styles.timelineDot,
-                  !activity.isRead && styles.timelineDotUnread,
+                  isEventActivityUnread(activity, activityLastSeen) &&
+                    styles.timelineDotUnread,
                 )}
               />
             )}

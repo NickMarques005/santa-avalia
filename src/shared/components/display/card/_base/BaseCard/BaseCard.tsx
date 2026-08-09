@@ -19,11 +19,13 @@ const BaseCard: React.FC<BaseCardProps> = ({
         className={styles.trigger}
         aria-label={ariaLabel}
         tabIndex={0}
+        role={"link"}
         {...rest.linkProps}
       />
     ) : (
       <button
         type="button"
+        role="button"
         className={styles.trigger}
         aria-label={ariaLabel}
         aria-pressed={rest.selected}
@@ -33,7 +35,7 @@ const BaseCard: React.FC<BaseCardProps> = ({
     );
 
   return (
-    <article id={id} className={clsx(styles.baseCard, className)}>
+    <article id={id} role={"card"} className={clsx(styles.baseCard, className)}>
       {trigger}
       <div className={styles.cardBody}>{children}</div>
     </article>

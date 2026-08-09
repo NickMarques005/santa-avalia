@@ -12,7 +12,6 @@ O Santa Avalia envia notificações automáticas para manter todos os envolvidos
 | Projeto delegado | Ao receber um novo projeto para avaliar |
 | Lembrete de prazo | 48h e 24h antes do encerramento das avaliações |
 | Tarefa atribuída | Ao receber uma nova tarefa |
-| Mensagem recebida | Ao receber mensagem no bate-papo interno |
 
 ### Para Gerentes
 
@@ -22,7 +21,6 @@ O Santa Avalia envia notificações automáticas para manter todos os envolvidos
 | Avaliação concluída | Quando um avaliador envia uma avaliação |
 | Tarefa concluída | Quando um colaborador marca uma tarefa como feita |
 | Evento avançado de fase | Quando a transição automática ocorre |
-| Mensagem recebida | Ao receber mensagem no bate-papo |
 
 ## Canais de notificação
 

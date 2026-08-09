@@ -2,7 +2,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import React from "react";
 import styles from "./CurrentEventLiveHeader.module.scss";
 import images from "@/shared/utils/ui/images/images";
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
+import { AcademicEvent } from "@/features/events/types/event.types";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";

@@ -1,5 +1,5 @@
 // EditUserFloatingPanel/types.ts
-import { AppUser, AppUserStatus } from "@/shared/types/user/user.types";
+import { AppUser, AppUserStatus } from "@/features/user/types/user.types";
 import { AppRoles } from "@/shared/types/auth/userRole.types";
 import { ButtonScheme } from "@/shared/types/components/toggle.types";
 

@@ -5,7 +5,7 @@ import styles from "./UserSessionItem.module.scss";
 import { UserSessionItemProps } from "./types";
 import { formatFullDateTime } from "@/shared/utils/date/formatDate";
 
-const UserSessionItem: FC<UserSessionItemProps> = ({ session, onDetails }) => {
+const UserSessionItem: FC<UserSessionItemProps> = ({ session, onDetails, isMobile }) => {
   const {
     sessionId,
     deviceType,
@@ -56,6 +56,7 @@ const UserSessionItem: FC<UserSessionItemProps> = ({ session, onDetails }) => {
           onClick={() => onDetails?.(sessionId)}
           width="100px"
           variant={"glass"}
+          size={isMobile ? "sm" : "md"}
         >
           Detalhes
         </Button>

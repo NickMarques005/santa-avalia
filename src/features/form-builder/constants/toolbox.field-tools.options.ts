@@ -1,4 +1,4 @@
-import { FormQuestionType } from "@/shared/types/features/form/form-question-config.types";
+import { FormQuestionType } from "@/features/form/types/form-question-config.types";
 import { BuilderToolboxCategoryType } from "./toolbox.categories.options";
 import { LuAlignLeft, LuCalendar, LuChartBarBig, LuChevronDown, LuCircleDot, LuClock, LuHash, LuMail, LuPenTool, LuSquareCheck, LuStar, LuText, LuUpload } from "react-icons/lu";
 import { BsUiChecksGrid, BsUiRadiosGrid } from "react-icons/bs";

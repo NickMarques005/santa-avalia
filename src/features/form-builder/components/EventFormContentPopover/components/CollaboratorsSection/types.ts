@@ -1,4 +1,4 @@
-import { CompactCollaborator } from "@/shared/types/user/user.types";
+import { CompactCollaborator } from "@/features/user/types/user.types";
 
 export interface CollaboratorsSectionProps {
   collaborators?: CompactCollaborator[];

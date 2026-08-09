@@ -1,22 +1,14 @@
 import React from "react";
 import BaseToolbar from "@/shared/components/composition/toolbar/BaseToolbar";
 import ToolbarRow from "@/shared/components/composition/toolbar/ToolbarRow";
-import SearchButtonInputField from "@/shared/components/controls/input/SearchButtonInputField";
+import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import { TemplatesTabType } from "@/shared/constants/options/tabs/template/desktopTemplatesTab.options";
 
 import styles from "./TemplatesToolbar.module.scss";
 import CreateTemplateButton from "../CreateTemplateButton";
 import ManageTemplatesDropdown from "../ManageTemplatesDropdown/ManageTemplatesDropdown";
 import { TemplatesToolbarProps } from "./types";
-import { IconType } from "react-icons";
-import { RiBookOpenLine, RiFileList3Line } from "react-icons/ri";
-import { FaChartSimple } from "react-icons/fa6";
-
-const iconMap: Record<TemplatesTabType, IconType> = {
-  forms: RiFileList3Line,
-  disciplines: RiBookOpenLine,
-  reports: FaChartSimple,
-};
+import { BiSolidCube } from "react-icons/bi";
 
 const placeholderMap: Record<TemplatesTabType, string> = {
   forms: "Buscar templates de formulários...",
@@ -30,16 +22,15 @@ const TemplatesToolbar: React.FC<TemplatesToolbarProps> = ({
   onCreateTemplate,
   onManageAction,
 }) => {
-  const icon = iconMap[currentView] ?? "RiFileList3Line";
-  const placeholder = placeholderMap[currentView] ?? "Buscar...";
+  const icon = BiSolidCube;
+  const placeholder = placeholderMap[currentView] ?? "Buscar templates...";
 
   return (
     <BaseToolbar className={styles.templatesToolbar}>
-      <ToolbarRow spacingContent>
+      <ToolbarRow spacingContent wrap>
         <div className={styles.searchWrapper}>
-          <SearchButtonInputField
+          <SearchDynamicInputField
             placeholder={placeholder}
-            onSearch={search.onSearch}
             value={search.value}
             onChange={search.onSearchChange}
           />

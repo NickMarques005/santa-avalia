@@ -1,4 +1,5 @@
-import { useSignOut } from "../auth/useSignOutHandler";
+
+import { useSignOut } from "@/app/contexts/global/auth/SignOutContext/useSignOut";
 import { AccountPopoverOptionKey } from "@/shared/types/ui/menu/account-popover-menu.types";
 
 interface UseAccountPopoverOptionsHandlerParams {

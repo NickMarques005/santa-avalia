@@ -1,4 +1,4 @@
-import { FormattedEvaluation } from "../types/features/evaluation/evaluation.types";
+import { FormattedEvaluation } from "../../features/evaluations/types/evaluation.types";
 
 export const mockLatestEvaluations: FormattedEvaluation[] = [
   {

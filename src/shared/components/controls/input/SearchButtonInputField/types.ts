@@ -1,4 +1,4 @@
-import { InputSize, InputVariant, SearchInputFieldProps } from "@/shared/types/components/input.types";
+import { InputFontSize, InputVariant, SearchInputFieldProps } from "@/shared/types/components/input.types";
 import { InputHTMLAttributes } from "react";
 import { IconType } from "react-icons";
 
@@ -11,6 +11,6 @@ export type SearchButtonInputFieldProps = {
   buttonType?: "button" | "submit";
   disabled?: boolean;
   variant?: InputVariant;
-  inputSize?: InputSize;
+  inputSize?: InputFontSize;
   className?: string;
 } & SearchInputFieldProps & Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value">;

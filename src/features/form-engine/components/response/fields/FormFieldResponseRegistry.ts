@@ -1,4 +1,4 @@
-import { FormQuestionType } from "@/shared/types/features/form/form-question-config.types";
+import { FormQuestionType } from "@/features/form/types/form-question-config.types";
 import { ResponseFieldBaseProps } from "./fields.types";
 import ResponseShortTextField from "./ResponseShortTextField";
 import ResponseLongTextField from "./ResponseLongTextField";

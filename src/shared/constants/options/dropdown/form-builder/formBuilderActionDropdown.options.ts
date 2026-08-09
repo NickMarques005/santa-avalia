@@ -1,5 +1,5 @@
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
-import { FormBuilderActionType } from "@/shared/types/features/builder/form-builder-actions.types";
+import { FormBuilderActionType } from "@/features/form-builder/types/form-builder-actions.types";
 import { LuCopy, LuKeyboard, LuPrinter, LuTrash2 } from "react-icons/lu";
 import { TbWeight } from "react-icons/tb";
 export const formBuilderActionDropdownOptions: ActionDropdownOption<FormBuilderActionType>[] = [{

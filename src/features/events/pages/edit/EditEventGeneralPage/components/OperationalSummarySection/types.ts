@@ -1,6 +1,6 @@
 // components/OperationalSummarySection/types.ts
 
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
+import { AcademicEvent } from "@/features/events/types/event.types";
 
 export interface OperationalSummarySectionProps {
   event: AcademicEvent;

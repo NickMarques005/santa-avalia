@@ -4,7 +4,7 @@ import { evaluatorEngagementMock } from "@/shared/mocks/evaluatorEngagementMockD
 import {
   EvaluatorEngagementChartRow,
   EvaluatorEngagementResponse,
-} from "@/shared/types/features/evaluation/evaluator.types";
+} from "@/features/evaluations/types/evaluator.types";
 
 interface UseEvaluatorEngagementReturn {
   rows: EvaluatorEngagementChartRow[];

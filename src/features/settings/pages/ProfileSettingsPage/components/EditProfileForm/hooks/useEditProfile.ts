@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { useUpdateProfile } from "@/resources/api/services/settings/profile";
 import { settingsProfileValidationSchema } from "@/shared/constants/validations/settings/settingsProfileSchema";
-import { EditProfileValues } from "@/shared/types/features/settings/profile/settingsProfile.types.types";
+import { EditProfileValues } from "@/features/settings/types/settingsProfile.types";
 import { isDefaultRequestError } from "@/shared/types/type-guards/isRequestError";
 import { useLoading } from "@/shared/hooks/loading/useLoading";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
-import { UserData } from "@/shared/types/user/user.types";
+import { UserData } from "@/features/user/types/user.types";
 
 type EditProfileErrors = Partial<Record<keyof EditProfileValues, string>>;
 

@@ -4,9 +4,9 @@ import {
   QuestionNavigationConfig,
   QuestionResponseValue,
   SectionNavigationConfig,
-} from "@/shared/types/features/form/form.response.types";
-import { FormSection } from "@/shared/types/features/form/form.types";
-import { FormScoreResult } from "@/shared/types/features/form/form-scoring-response.types";
+} from "@/features/form/types/form.response.types";
+import { FormSection } from "@/features/form/types/form.types";
+import { FormScoreResult } from "@/features/form/types/form-scoring-response.types";
 
 /**
  * Context disponibilizado pelo ResponseFormHandlerComponent via Outlet.

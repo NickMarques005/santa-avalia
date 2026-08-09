@@ -6,6 +6,7 @@ import styles from "./UserSessionList.module.scss";
 const UserSessionList: FC<UserSessionListProps> = ({
   sessions,
   onSessionDetails,
+  isMobile
 }) => {
   return (
     <div className={styles.list}>
@@ -14,6 +15,7 @@ const UserSessionList: FC<UserSessionListProps> = ({
           key={session.sessionId}
           session={session}
           onDetails={onSessionDetails}
+          isMobile={isMobile}
         />
       ))}
     </div>

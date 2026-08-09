@@ -1,7 +1,7 @@
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { SETTINGS_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import { Response } from "@/shared/types/api/response.types";
-import { UserSession } from "@/shared/types/user/session.types";
+import { UserSession } from "@/features/user/types/session.types";
 
 export const useGetUserSessions = () => {
   return useRequestQuery<Response<UserSession[]>>(

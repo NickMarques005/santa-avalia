@@ -19,16 +19,8 @@ export const eventRolePermissionsSchema = z.object({
   canManageSettings: z.boolean().optional(),
   canGrade: z.boolean().optional(),
   canSubmitProject: z.boolean().optional(),
-  canModerateChat: z.boolean().optional(),
   canInviteGuests: z.boolean().optional(),
   canViewAnalytics: z.boolean().optional(),
-});
-
-// Chat settings
-export const eventChatSettingsSchema = z.object({
-  enabled: z.boolean().default(false),
-  retentionDays: z.number().nullable().optional(),
-  moderationEnabled: z.boolean().optional(),
 });
 
 // Registration settings
@@ -100,7 +92,6 @@ export const eventAdvancedSettingsSchema = z.object({
 export const fullEventSettingsSchema = z.object({
   visibility: eventVisibilityEnum.optional(),
   roles: z.record(eventRoleEnum, eventRolePermissionsSchema).optional(),
-  chat: eventChatSettingsSchema.optional(),
   registration: eventRegistrationSettingsSchema.optional(),
   notifications: eventNotificationSettingsSchema.optional(),
   analytics: eventAnalyticsSettingsSchema.optional(),

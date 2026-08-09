@@ -1,72 +1,111 @@
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import styles from "./MyTasksPage.module.scss";
+import MyTaskControls from "./components/MyTaskControls";
+import MyTasksRenderer from "./components/MyTasksRenderer";
+import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
+import { useMyTaskBehavior } from "./hooks/useMyTaskBehavior";
+import { useMyTaskControls } from "./hooks/useMyTaskControls";
+import { useMyTaskActions } from "./hooks/useMyTaskActions";
+import type { ManualTask } from "@/features/tasks/types/task.types";
 import { mockMyTasks } from "@/shared/mocks/myTasksMockData";
-import { AppTask } from "@/shared/types/features/task/task.types";
-import { MyTaskSortType } from "@/shared/constants/options/dropdown/task/taskSortDropdown.options";
-import { MyTaskFilterType } from "@/shared/constants/options/dropdown/task/taskFilterDropdown.options";
-import MyTasksToolbar from "./components/MyTasksToolbar";
-import MyTaskList from "./components/MyTaskList";
+
+const TASKS_PAGE_SIZE = 20;
 
 const MyTasksPage: React.FC = () => {
-  const [tasks, setTasks] = useState<AppTask[]>(() => mockMyTasks.slice());
-  const [sort, setSort] = useState<MyTaskSortType>("priority_desc");
-  const [filter, setFilter] = useState<MyTaskFilterType>("all");
+  const {
+    localTasks,
+    isRefreshing,
+    search,
+    debouncedSearch,
+    onSearchChange,
+    refreshTasks,
+    setTaskStatus,
+    removeTask,
+  } = useMyTaskBehavior(mockMyTasks);
 
-  const handleCreate = useCallback(() => {
-    console.log("Criar tarefa");
-  }, []);
+  const {
+    statusFilter,
+    setStatusFilter,
+    sortOrder,
+    setSortOrder,
+    view,
+    setView,
+    statusCounts,
+    filteredTasks,
+  } = useMyTaskControls(localTasks, debouncedSearch);
 
-  const handleBulk = useCallback((action: string) => {
-    console.log("Ação em massa:", action);
-  }, []);
+  const {
+    handleExport,
+    handleMarkDone,
+    handleMarkTodo,
+    handleCancel,
+    handleRemove,
+    confirmationProps,
+  } = useMyTaskActions({
+    filteredTasks,
+    onSetStatus: setTaskStatus,
+    onRemoveTask: removeTask,
+  });
 
-  const onToggleDone = useCallback((id: string) => {
-    setTasks((prev) =>
-      prev.map((t) =>
-        t.id === id
-          ? {
-              ...t,
-              completed: !t.completed,
-              status: !t.completed
-                ? "done"
-                : t.status === "done"
-                  ? "todo"
-                  : t.status,
-              updatedAt: new Date().toISOString(),
-            }
-          : t,
+  const [page, setPage] = useState(0);
+  useEffect(() => setPage(0), [statusFilter, sortOrder, debouncedSearch]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredTasks.length / TASKS_PAGE_SIZE),
+  );
+  const pageTasks = useMemo(
+    () =>
+      filteredTasks.slice(
+        page * TASKS_PAGE_SIZE,
+        page * TASKS_PAGE_SIZE + TASKS_PAGE_SIZE,
       ),
-    );
-  }, []);
-
-  const onOpenMenu = useCallback((id: string) => {
-    console.log("Abrir menu da task:", id);
-  }, []);
-
-  const personal = useMemo(
-    () => tasks.filter((t) => t.scope === "personal"),
-    [tasks],
+    [filteredTasks, page],
   );
 
+  const hasActiveFilters = statusFilter !== "all" || Boolean(debouncedSearch);
+
+  const handleTaskClick = (task: ManualTask) => {
+    console.log("Task clicked:", task);
+  };
+
   return (
-    <div className={styles.view}>
-      <div className={styles.toolbarWrapper}>
-        <MyTasksToolbar
-          sort={sort}
-          onSortChange={setSort}
-          filter={filter}
-          onFilterChange={setFilter}
-          onCreateTask={handleCreate}
-          onBulkAction={handleBulk}
+    <>
+      <MyTaskControls
+        search={search}
+        onSearchChange={onSearchChange}
+        statusFilter={statusFilter}
+        onStatusFilterChange={setStatusFilter}
+        statusCounts={statusCounts}
+        totalCount={localTasks.length}
+        sortOrder={sortOrder}
+        onSortOrderChange={setSortOrder}
+        view={view}
+        onViewChange={setView}
+        onExport={handleExport}
+        onRefresh={refreshTasks}
+        isRefreshing={isRefreshing}
+      />
+
+      <div className={styles.tasksContainer}>
+        <MyTasksRenderer
+          view={view}
+          tasks={pageTasks}
+          hasActiveFilters={hasActiveFilters}
+          isLoading={isRefreshing}
+          currentPage={page + 1}
+          totalPages={totalPages}
+          onPageChange={(next) => setPage(next - 1)}
+          onTaskClick={handleTaskClick}
+          onMarkDone={handleMarkDone}
+          onMarkTodo={handleMarkTodo}
+          onCancel={handleCancel}
+          onRemove={handleRemove}
         />
       </div>
 
-      <MyTaskList
-        tasks={personal}
-        onToggleDone={onToggleDone}
-        onOpenMenu={onOpenMenu}
-      />
-    </div>
+      <ConfirmationFloatingPanel {...confirmationProps} />
+    </>
   );
 };
 

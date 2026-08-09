@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { PaginatedResult } from "@/shared/types/api/pagination.types";
-import { AcademicEvent } from "@/shared/types/features/event/event.types";
+import { AcademicEvent } from "@/features/events/types/event.types";
 import { fetchEventsPage } from "./helpers/fetchEventsPage.helper.api";
 
 const DEFAULT_LIMIT = 10;

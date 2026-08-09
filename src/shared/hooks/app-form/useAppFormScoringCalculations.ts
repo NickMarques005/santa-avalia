@@ -2,13 +2,13 @@ import { useCallback, useMemo } from "react";
 import {
   FormQuestion,
   isFormQuestion,
-} from "@/shared/types/features/form/form-content.types";
+} from "@/features/form/types/form-content.types";
 import {
   FormScoreResult,
   QuestionScoreResult,
   SectionScoreResult,
   AverageScoreValidation,
-} from "@/shared/types/features/form/form-scoring-response.types";
+} from "@/features/form/types/form-scoring-response.types";
 import {
   calculateCheckboxesPoints,
   calculateCheckboxGridPoints,
@@ -18,16 +18,16 @@ import {
   calculateMultipleChoicePoints,
   calculateRatingPoints,
 } from "@/shared/lib/scoring/auto-scoring-calculations";
-import { LinearScaleConfig } from "@/shared/types/features/form/form-question-config.types";
-import { FormSection } from "@/shared/types/features/form/form.types";
+import { LinearScaleConfig } from "@/features/form/types/form-question-config.types";
+import { FormSection } from "@/features/form/types/form.types";
 import {
   FormResponses,
   FormScoringData,
   QuestionResponseValue,
   QuestionScoringData,
-} from "@/shared/types/features/form/form.response.types";
-import { FormSettings } from "@/shared/types/features/form/form-settings.types";
-import { FormScoringConfig } from "@/shared/types/features/form/form-scoring.types";
+} from "@/features/form/types/form.response.types";
+import { FormSettings } from "@/features/form/types/form-settings.types";
+import { FormScoringConfig } from "@/features/form/types/form-scoring.types";
 
 // Props para o hook de cálculos
 export interface UseAppFormScoringCalculationsProps {

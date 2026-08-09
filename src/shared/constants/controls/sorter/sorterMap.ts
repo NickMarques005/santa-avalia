@@ -13,6 +13,7 @@ export const GLOBAL_SORTER_MAP = {
   nameAsc: { label: "Nome A-Z", value: "nameAsc" },
   nameDesc: { label: "Nome Z-A", value: "nameDesc" },
   createdAt: { label: "Data de criação", value: "createdAt" },
+  eventDate: { label: "Data do evento (mais próxima)", value: "eventDate" },
   updatedAt: { label: "Última edição", value: "updatedAt" },
   mostUsed: { label: "Mais usados", value: "mostUsed" },
   mostAnswered: { label: "Mais respondidos", value: "mostAnswered" },

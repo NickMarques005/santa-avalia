@@ -1,4 +1,4 @@
-import { FormToolbarAction, FormToolbarActionType } from "@/shared/types/features/builder/form-builder-actions.types";
+import { FormToolbarAction, FormToolbarActionType } from "@/features/form-builder/types/form-builder-actions.types";
 
 export interface FormToolbarActionsContextValue {
   actions: FormToolbarAction[];

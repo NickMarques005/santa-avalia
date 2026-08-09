@@ -3,7 +3,7 @@ import SkeletonCardList from "@/shared/components/feedback/skeleton/list/Skeleto
 import styles from "./MobileReportsList.module.scss";
 import { useEffect, useState } from "react";
 import { MobileReportsListProps } from "./types";
-import MobileDefaultReportListCard from "@/shared/components/display/card/report/MobileDefaultReportListCard";
+import MobileDefaultReportListCard from "@/features/reports/components/_cards/MobileDefaultReportListCard";
 import EmptyReportFallback from "../EmptyReportsFallback";
 
 const MobileReportsList: React.FC<MobileReportsListProps> = ({ reports }) => {

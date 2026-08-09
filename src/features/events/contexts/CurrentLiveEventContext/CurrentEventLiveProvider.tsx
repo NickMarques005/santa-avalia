@@ -2,9 +2,9 @@ import React, { useCallback, useEffect, useMemo, useState, useRef } from "react"
 import { useParams } from "react-router-dom";
 import { CurrentEventLiveContext } from "./CurrentEventLiveContext";
 import type { CurrentEventLiveProviderProps } from "./types";
-import type { AcademicEvent } from "@/shared/types/features/event/event.types";
-import type { Project } from "@/shared/types/features/project/project.types";
-import type { FormattedEvaluation } from "@/shared/types/features/evaluation/evaluation.types";
+import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { Project } from "@/features/projects/types/project.types";
+import type { FormattedEvaluation } from "@/features/evaluations/types/evaluation.types";
 import { mockFetchLiveEvent } from "@/shared/mocks/liveEventMockData";
 import { mockFetchLiveEventProjects } from "@/shared/mocks/liveEventProjectsMockData";
 import { mockFetchLiveEventEvaluations } from "@/shared/mocks/liveEventEvaluationsMock";

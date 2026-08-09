@@ -1,4 +1,4 @@
-import { FeedActivity } from "@/shared/types/features/activity/activity.types";
+import { FeedActivity } from "@/features/activities/types/activity.types";
 
 export interface ActivityFeedSectionProps {
     items: FeedActivity[];

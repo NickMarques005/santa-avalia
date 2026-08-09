@@ -1,0 +1,76 @@
+.countBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 0.375rem;
+    border-radius: 999px;
+    background: #f4f4f5;
+    color: #71717a;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 140px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.itemIcon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #f7f7f8;
+    color: #52525b;
+    border: 1px solid #f0f0f0;
+}
+
+.itemInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.0625rem;
+    min-width: 0;
+}
+
+.itemTitle {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #18181b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.itemDesc {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #9ca3af;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.emptyText {
+    font-size: 0.8125rem;
+    color: #9ca3af;
+}
+
+.viewAllLink {
+    width: 100%;
+    margin-top: 1rem;
+    justify-content: center;
+}

@@ -1,4 +1,4 @@
-import { generateDefaultRubricLevels, QuestionRubric, RubricLevel } from "@/shared/types/features/form/form-scoring.types";
+import { generateDefaultRubricLevels, QuestionRubric, RubricLevel } from "@/features/form/types/form-scoring.types";
 
 // GERAÇÃO DE RUBRICAS
 

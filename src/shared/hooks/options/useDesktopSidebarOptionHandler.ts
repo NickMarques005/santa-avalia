@@ -2,13 +2,11 @@ import { DesktopSidebarMenuKey } from "@/shared/types/components/sidebar.types";
 
 interface UseDesktopSidebarOptionHandlerParams {
     handleNotifications: () => void;
-    handleChat: () => void;
     handleAccount: () => void;
     handleAppMenu: () => void;
 }
 
 export const useDesktopSidebarOptionHandler = ({
-    handleChat,
     handleNotifications,
     handleAccount,
     handleAppMenu
@@ -16,9 +14,6 @@ export const useDesktopSidebarOptionHandler = ({
 
     const handleOptionClick = (key: DesktopSidebarMenuKey) => {
         switch (key) {
-            case "chat":
-                handleChat();
-                break;
             case "notifications":
                 handleNotifications();
                 break;

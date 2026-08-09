@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { uploadImage } from "@/resources/cloudinary/storage/image/uploadImage";
-import { deleteTempImage } from "@/resources/cloudinary/storage/image/deleteImage";
+import { deleteImage } from "@/resources/cloudinary/storage/image/deleteImage";
 import { resizeProfilePicture } from "@/shared/utils/storage/images/resizeProfilePicture";
 import { getImageFileExtensionFromMimeType } from "@/shared/utils/storage/file/getFileExtension";
 import { useUser } from "@/app/contexts/global/user/UserContext";
@@ -46,9 +46,9 @@ export const useProfilePictureHandling = () => {
       const resizedFile = new File([blob], fileName, { type: blob.type });
 
       // contexto "profile" — backend valida permissão e gera assinatura para santaavalia/temp/
-      const { url, publicId } = await uploadImage(resizedFile, "profile");
+      const { url, imageId } = await uploadImage(resizedFile, "profile");
       setPreviewUrl(url);
-      setPreviewId(publicId);
+      setPreviewId(imageId);
     } catch (err) {
       console.error("Erro no upload:", err);
       error("Erro ao fazer upload da imagem. Tente novamente.");
@@ -72,7 +72,7 @@ export const useProfilePictureHandling = () => {
 
       // Se for imagem temporária (ainda não confirmada no banco), deleta do Cloudinary
       if (previewId && previewId !== user?.avatarId) {
-        await deleteTempImage(previewId);
+        await deleteImage(previewId);
       }
 
       // Volta para imagem anterior, se existir
@@ -97,7 +97,7 @@ export const useProfilePictureHandling = () => {
     try {
       // Se a imagem anterior foi substituída por uma nova, deleta a anterior do Cloudinary
       if (previousId && previousId !== finalAvatarId) {
-        await deleteTempImage(previousId);
+        await deleteImage(previousId);
       }
 
       // Caso especial: usuário removeu a imagem sem colocar uma nova no lugar
@@ -107,7 +107,7 @@ export const useProfilePictureHandling = () => {
         !!user?.avatarId; // mas havia uma imagem anteriormente
 
       if (isAvatarRemoved && user.avatarId) {
-        await deleteTempImage(user.avatarId);
+        await deleteImage(user.avatarId);
       }
 
       setPreviousUrl(null);

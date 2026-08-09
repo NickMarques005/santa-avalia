@@ -5,8 +5,8 @@ import { useResponseFormFeatures } from "@/shared/hooks/app-form/useResponseForm
 import { ResponseFormProviderGroup } from "@/app/contexts/local/response-form/ResponseFormProviderGroup/ResponseFormProviderGroup";
 import { usePreviewAutoSaveManager } from "../../hooks/saving/usePreviewAutoSaveManager";
 import { usePreviewInitializeUnsavedData } from "../../hooks/saving/usePreviewInitializeUnsavedData";
-import { DEFAULT_FORM_SETTINGS } from "@/shared/types/features/form/form-settings.types";
-import { DEFAULT_FORM_SCORING_CONFIG } from "@/shared/types/features/form/form-scoring.types";
+import { DEFAULT_FORM_SETTINGS } from "@/features/form/types/form-settings.types";
+import { DEFAULT_FORM_SCORING_CONFIG } from "@/features/form/types/form-scoring.types";
 import PreviewPanelsGroup from "../PreviewPanelsGroup";
 import { ResponseFormHandlerComponent } from "@/app/contexts/local/response-form/ResponseFormHandlerComponent/ResponseFormHandlerComponent";
 

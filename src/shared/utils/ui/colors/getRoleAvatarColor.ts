@@ -1,5 +1,5 @@
 import { UserRole } from "@/shared/types/auth/userRole.types";
-import { EventRole } from "@/shared/types/features/event/event.structure.types";
+import { EventRole } from "@/features/events/types/event.structure.types";
 
 /**
  * Retorna uma cor hexadecimal associada ao papel do usuário.

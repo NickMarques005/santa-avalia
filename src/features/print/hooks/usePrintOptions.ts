@@ -1,4 +1,4 @@
-import { DEFAULT_FORM_PRINT_OPTIONS, FormPrintOptions } from "@/shared/types/features/form/form-print.types";
+import { DEFAULT_FORM_PRINT_OPTIONS, FormPrintOptions } from "@/features/form/types/form-print.types";
 import { useState, useCallback, useEffect } from "react";
 
 // const STORAGE_KEY = "form-print-options";

@@ -1,0 +1,45 @@
+.trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 999px;
+    padding: 0 14px;
+    height: 38px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+        box-shadow 0.15s ease;
+
+    &:hover {
+        background: #fdf0f2;
+        border-color: rgba(177, 42, 69, 0.25);
+        box-shadow: 0 3px 8px rgba(177, 42, 69, 0.14);
+
+        .triggerLabel,
+        .triggerIcon {
+            color: #b12a45;
+        }
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+}
+
+.triggerLabel {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #1f1f1f;
+    text-transform: capitalize;
+    letter-spacing: 0.1px;
+    transition: color 0.15s ease;
+}
+
+.triggerIcon {
+    color: #555;
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+}

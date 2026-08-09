@@ -1,4 +1,4 @@
-import { EventSettings } from "@/shared/types/features/event/event.settings.types";
+import { EventSettings } from "@/features/events/types/event.settings.types";
 import { DefaultEventRolePermissions } from "./defaultEventRolePermissions";
 
 /**
@@ -8,12 +8,6 @@ export const DefaultEventSettings: EventSettings = {
   visibility: "private",
 
   roles: DefaultEventRolePermissions,
-
-  chat: {
-    enabled: false,
-    retentionDays: 30,
-    moderationEnabled: false,
-  },
 
   registration: {
     enabled: false,

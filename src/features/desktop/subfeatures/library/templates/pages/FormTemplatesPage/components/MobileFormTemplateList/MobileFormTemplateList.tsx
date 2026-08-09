@@ -4,14 +4,13 @@ import SkeletonCardList from "@/shared/components/feedback/skeleton/list/Skeleto
 import styles from "./MobileFormTemplateList.module.scss";
 import EmptyFormTemplateFallback from "@/features/desktop/subfeatures/library/templates/pages/FormTemplatesPage/components/EmptyFormTemplateFallback";
 import { MobileFormTemplateListProps } from "./types";
-import { useFormTemplateOptionsMenu } from "../../hooks/useFormTemplateOptionsMenu";
-import MobileFormTemplateListCard from "../MobileFormTemplateListCard";
+import MobileFormTemplateListCard from "@/features/templates/components/MobileFormTemplateListCard";
+import { manageFormTemplatesDropdownOptions } from "@/shared/constants/options/dropdown/templates/manageFormTemplatesDropdown.options";
 
 const MobileFormTemplateList: React.FC<MobileFormTemplateListProps> = ({
   formTemplates,
+  onMenuAction,
 }) => {
-  const { isMenuOpen, selectedId, handleToggleMenu } =
-    useFormTemplateOptionsMenu();
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -26,8 +25,8 @@ const MobileFormTemplateList: React.FC<MobileFormTemplateListProps> = ({
         <MobileFormTemplateListCard
           key={template.id}
           formTemplate={template}
-          isMenuOpen={isMenuOpen && selectedId === template.id}
-          onToggleMenu={() => handleToggleMenu(template.id)}
+          onMenuAction={onMenuAction}
+          actions={manageFormTemplatesDropdownOptions}
         />
       )}
       isEmpty={formTemplates.length === 0}

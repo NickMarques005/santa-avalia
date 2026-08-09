@@ -3,7 +3,7 @@ import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import styles from "./BuilderFormTemplateGrid.module.scss";
 import { useFormTemplateOptionsMenu } from "../../hooks/useFormTemplateOptionsMenu";
-import FormTemplateGridCard from "@/shared/components/display/card/form/FormTemplateGridCard";
+import FormTemplateGridCard from "@/features/form/components/_cards/FormTemplateGridCard";
 import { BuilderFormTemplateGridProps } from "./types";
 import EmptyBuilderFormTemplateFallback from "../EmptyBuilderFormTemplateFallback";
 

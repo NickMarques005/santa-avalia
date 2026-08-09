@@ -13,11 +13,6 @@ export const EditEventSettingsProvider: React.FC<EditEventSettingsProviderProps>
     defaultValues: {
       visibility: "public",
       roles: {},
-      chat: {
-        enabled: false,
-        retentionDays: null,
-        moderationEnabled: false,
-      },
       registration: {
         enabled: false,
         requireApproval: true,

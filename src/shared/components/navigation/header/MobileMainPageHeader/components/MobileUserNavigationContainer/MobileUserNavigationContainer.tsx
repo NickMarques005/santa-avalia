@@ -9,9 +9,6 @@ import IconToggleButtonWithBadge from "@/shared/components/controls/toggle/butto
 const MobileUserNavigationContainer: React.FC<MobileUserNavigationContainerProps> = ({
   userName,
   accountImageUri,
-  onChatToggle,
-  isChatOpen,
-  chatTriggerRef,
   onNotificationsToggle,
   isNotificationsOpen,
   notificationsTriggerRef,
@@ -30,17 +27,6 @@ const MobileUserNavigationContainer: React.FC<MobileUserNavigationContainerProps
     >
       {!isMobileMediumDown && (
         <>
-          <IconToggleButtonWithBadge
-            ref={chatTriggerRef as React.RefObject<HTMLButtonElement>}
-            icon="BiMessageDetail"
-            ariaLabel="Chat"
-            active={isChatOpen}
-            onClick={onChatToggle}
-            badge={null}
-            variant="ghost"
-            size={headerSizes.iconButton}
-          />
-
           <IconToggleButtonWithBadge
             ref={notificationsTriggerRef as React.RefObject<HTMLButtonElement>}
             icon="BiBell"

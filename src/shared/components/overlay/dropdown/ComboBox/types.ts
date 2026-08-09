@@ -1,12 +1,38 @@
-import { ComboBoxOption } from "@/shared/types/components/dropdown.types";
+import {
+  ComboBoxOption,
+  DropdownSize,
+} from "@/shared/types/components/dropdown.types";
+import { DefaultRadius } from "@/shared/types/ui/radius.types";
 
 export interface ComboBoxProps {
-    options: ComboBoxOption[];
-    placeholder?: string;
-    onSearch?: (term: string) => void;
-    initialSelected?: string[];
-    allowMultiple?: boolean;
-    dropdownMaxHeight?: number;
-    onChange?: (selected: string[]) => void;
-    style?: React.CSSProperties;
+  options: ComboBoxOption[];
+  placeholder?: string;
+  onSearch?: (term: string) => void;
+  initialSelected?: string[];
+  allowMultiple?: boolean;
+  dropdownMaxHeight?: number;
+  onChange?: (selected: string[]) => void;
+  size?: DropdownSize;
+  radius?: DefaultRadius;
+  disabled?: boolean;
+  showHeader?: boolean;
+  title?: string;
+  labelText?: React.ReactNode;
+  dropdownMaxWidth?: number;
+  containerClassName?: string;
+  toggleDropdownStyle?: React.CSSProperties;
+  style?: React.CSSProperties;
+
+  isLoading?: boolean;
+  isFetchingNextPage?: boolean;
+  hasNextPage?: boolean;
+  onLoadMore?: () => void;
+  loadingLabel?: string;
+  loadingMoreLabel?: string;
+
+  selectedLabels?: string[];
+  resourceNameSingular?: string;
+  resourceNamePlural?: string;
+
+  totalOptionsCount?: number;
 }

@@ -1,0 +1,182 @@
+import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
+import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox";
+import MuiTableCellContent from "@/shared/mui/components/table/MuiTableCellContent/MuiTableCellContent";
+import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
+import { LuCalendar } from "react-icons/lu";
+import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
+import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
+import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
+import {
+  getProjectItemActions,
+  handleProjectItemAction,
+  ProjectItemActionHandlers,
+} from "../../constants/projectItem.actions";
+import styles from "./EventProjectTableColumns.module.scss";
+import { getProjectStatusBadge } from "../../constants/projectStatusBadge.config";
+import { FaRegFolderOpen } from "react-icons/fa6";
+
+interface EventProjectColumnsHandlers extends ProjectItemActionHandlers {
+  selectedIds?: Set<string>;
+  onToggleSelect?: (id: string) => void;
+  onTogglePageSelection?: () => void;
+  isPageFullySelected?: boolean;
+}
+
+export const getEventProjectColumns = (
+  handlers?: EventProjectColumnsHandlers,
+): GridColDef<EditProjectItem>[] => {
+  const selectedIds = handlers?.selectedIds ?? new Set<string>();
+  const isPageFullySelected = handlers?.isPageFullySelected ?? false;
+
+  const selectionColumn: GridColDef<EditProjectItem> = {
+    field: "selection",
+    headerName: "",
+    minWidth: 52,
+    maxWidth: 52,
+    sortable: false,
+    filterable: false,
+    disableExport: true,
+    disableColumnMenu: true,
+    align: "center",
+    headerAlign: "center",
+    renderHeader: () => (
+      <div className={styles.selectionHeader}>
+        <DefaultCheckbox
+          checked={isPageFullySelected}
+          onChange={() => handlers?.onTogglePageSelection?.()}
+          size={18}
+          ariaLabel="Selecionar todos da página"
+          color={"#e81a1a"}
+        />
+      </div>
+    ),
+    renderCell: (params: GridRenderCellParams<EditProjectItem>) => (
+      <div className={styles.selectionCell}>
+        <DefaultCheckbox
+          checked={selectedIds.has(params.row.id)}
+          onChange={() => handlers?.onToggleSelect?.(params.row.id)}
+          size={18}
+          ariaLabel={`Selecionar ${params.row.name}`}
+          color={"#e81a1a"}
+        />
+      </div>
+    ),
+  };
+
+  const actionsColumn: GridColDef<EditProjectItem> = {
+    field: "actions",
+    headerName: "",
+    width: 60,
+    sortable: false,
+    filterable: false,
+    disableExport: true,
+    disableColumnMenu: true,
+    renderCell: (params) => (
+      <MuiTableCellContent>
+        <ActionDropdown
+          iconOnly
+          buttonVariant="ghost"
+          buttonScheme="neutral"
+          buttonSize="md"
+          showChevron={false}
+          actions={getProjectItemActions(params.row)}
+          onSelect={(value) =>
+            handleProjectItemAction(value, params.row, handlers)
+          }
+          ariaLabel={`Ações de ${params.row.name}`}
+        />
+      </MuiTableCellContent>
+    ),
+  };
+
+  return [
+    selectionColumn,
+    {
+      field: "name",
+      headerName: "Projeto",
+      flex: 1.6,
+      minWidth: 220,
+      sortable: false,
+      renderCell: (params) => (
+        <MuiTableCellContent>
+          {params.row.avatarUrl ? (
+            <img
+              src={params.row.avatarUrl}
+              alt=""
+              className={styles.resourceImage}
+            />
+          ) : (
+            <div className={styles.resourceFallback}>
+              <FaRegFolderOpen size={18} />
+            </div>
+          )}
+          <div className={styles.resourceInfo}>
+            <span className={styles.resourceName}>{params.row.name}</span>
+            {params.row.description && (
+              <span className={styles.resourceDesc}>
+                {params.row.description}
+              </span>
+            )}
+          </div>
+        </MuiTableCellContent>
+      ),
+    },
+    {
+      field: "status",
+      headerName: "Status",
+      width: 160,
+      sortable: false,
+      renderCell: (params) => {
+        const badge = getProjectStatusBadge(params.row);
+        return (
+          <MuiTableCellContent>
+            <EventResourceStatusBadge
+              label={badge.label}
+              variant={badge.variant}
+            />
+          </MuiTableCellContent>
+        );
+      },
+    },
+    {
+      field: "groupMembers",
+      headerName: "Equipe",
+      width: 130,
+      sortable: false,
+      renderCell: (params) => (
+        <MuiTableCellContent>
+          <AvatarGroup
+            members={params.row.groupMembers.map((m) => ({
+              id: m.id,
+              name: m.name,
+              avatar: m.avatar ?? undefined,
+            }))}
+            maxVisible={3}
+            size={24}
+            hasLabel={false}
+          />
+        </MuiTableCellContent>
+      ),
+    },
+    {
+      field: "submissionDate",
+      headerName: "Data",
+      width: 130,
+      sortable: false,
+      renderCell: (params) => (
+        <MuiTableCellContent>
+          {params.row.submissionDate ? (
+            <span className={styles.dateCell}>
+              <LuCalendar size={13} />{" "}
+              {formatDateCompactLabel(params.row.submissionDate)}
+            </span>
+          ) : (
+            <span className={styles.dateCellEmpty}>—</span>
+          )}
+        </MuiTableCellContent>
+      ),
+    },
+    actionsColumn,
+  ];
+};

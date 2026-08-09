@@ -7,21 +7,13 @@ import {
 /**
  * Toggles padrão do AppHeader
  */
-import { LuBell, LuGlobe, LuMessageSquareText } from "react-icons/lu";
+import { LuBell, LuGlobe } from "react-icons/lu";
 
 export const appHeaderToggleItems: ToggleMenuItem[] = [
   createIconToggleItem({
     key: "notifications",
     icon: LuBell,
     ariaLabel: "Notificações",
-    variant: "default",
-    hidden: false,
-    iconSize: 20
-  }),
-  createIconToggleItem({
-    key: "chat",
-    icon: LuMessageSquareText,
-    ariaLabel: "Mensagens",
     variant: "default",
     hidden: false,
     iconSize: 20

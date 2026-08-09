@@ -1,10 +1,10 @@
-import type { Form } from "@/shared/types/features/form/form.types";
+import type { Form } from "@/features/form/types/form.types";
 import type {
   FormContent,
   FormQuestion,
   FormTitleDescription,
   FormImage,
-} from "@/shared/types/features/form/form-content.types";
+} from "@/features/form/types/form-content.types";
 import {
   FormPrintOptions,
   PrintableForm,
@@ -15,7 +15,7 @@ import {
   PrintableTitleDescription,
   PrintableImage,
   NON_PRINTABLE_QUESTION_TYPES,
-} from "@/shared/types/features/form/form-print.types";
+} from "@/features/form/types/form-print.types";
 
 // Prepara os dados do formulário para impressão
 // Remove tipos não imprimíveis, normaliza estruturas, calcula numeração

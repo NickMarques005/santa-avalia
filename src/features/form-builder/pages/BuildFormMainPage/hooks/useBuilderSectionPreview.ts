@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useBuilderDnd } from "@/features/form-builder/contexts/BuilderDndContext";
 import { parseBuilderDragId } from "@/features/form-builder/helpers/builder/builderDnd.helpers";
-import { FormSection } from "@/shared/types/features/form/form.types";
+import { FormSection } from "@/features/form/types/form.types";
 
 /**
  * Hook que calcula os números de seção preview durante drag and drop

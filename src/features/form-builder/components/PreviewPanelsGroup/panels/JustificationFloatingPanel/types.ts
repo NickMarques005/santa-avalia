@@ -1,5 +1,5 @@
-import { FormScoreResult } from "@/shared/types/features/form/form-scoring-response.types";
-import { FormThemeColor } from "@/shared/types/features/form/form-theme.types";
+import { FormScoreResult } from "@/features/form/types/form-scoring-response.types";
+import { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 export interface JustificationFloatingPanelProps {
   isOpen: boolean;

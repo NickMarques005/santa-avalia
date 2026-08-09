@@ -1,14 +1,16 @@
-
 $chip-min-height: 5px + 14px + 2px + (12.5px * 1.35 * 2) + 5px;
 
 .chip {
+  container-type: inline-size;
+  container-name: chip;
+
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
   padding: 5px 10px;
   border-radius: 6px;
-  border-left: 3px solid var(--event-border);
+  border-left: 4px solid var(--event-border);
   background-color: var(--event-bg);
   color: var(--event-text);
   font-size: 12.5px;
@@ -27,18 +29,15 @@ $chip-min-height: 5px + 14px + 2px + (12.5px * 1.35 * 2) + 5px;
     filter: brightness(0.94);
   }
 
-  // No touch não existe hover real — usa :active para dar feedback ao tap
   &:active {
     filter: brightness(0.9);
   }
 }
 
-// Primeiro segmento de evento multi-day
 .chipStart {
   border-radius: 6px 0 0 6px;
 }
 
-// Segmento do meio — sem borda esquerda, sem arredondamento
 .chipMiddle {
   border-left-color: transparent;
   border-radius: 0;
@@ -52,14 +51,10 @@ $chip-min-height: 5px + 14px + 2px + (12.5px * 1.35 * 2) + 5px;
   padding-left: 10px;
 }
 
-// Fecha visualmente o bloco no fim do período: evento de dia único
-// (isStart && isEnd, cai em .chipStart) ou último segmento de multi-day
-// (.chipEnd). Sem isso o bloco "vazava" sem indicar onde o evento termina.
 .chipClosed {
-  border-right: 3px solid var(--event-border);
+  border-right: 4px solid var(--event-border);
 }
 
-// Draft: borda tracejada + leve desaturação para indicar "incompleto"
 .chipDraft {
   border-left-style: dashed;
 
@@ -70,7 +65,6 @@ $chip-min-height: 5px + 14px + 2px + (12.5px * 1.35 * 2) + 5px;
   opacity: 0.9;
 }
 
-// Linha de cima: ícone + hora + indicadores de draft, lado a lado
 .chipMeta {
   display: flex;
   align-items: center;
@@ -88,12 +82,37 @@ $chip-min-height: 5px + 14px + 2px + (12.5px * 1.35 * 2) + 5px;
 
 .chipTime {
   flex-shrink: 0;
+  min-width: 0;
+  overflow: hidden;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 12px;
   opacity: 0.95;
 }
 
-// Título: quebra em até 2 linhas, sem nowrap/ellipsis
+// Texto completo: "Começa às XX:XX · Total no geral"
+// Some quando o container não tem largura suficiente.
+.chipTimeFull {
+  white-space: nowrap;
+}
+
+// Texto compacto: só a duração total ("Total")
+// Some por padrão, só aparece quando o texto completo não cabe.
+.chipTimeCompact {
+  display: none;
+  white-space: nowrap;
+}
+
+// Threshold: abaixo de 190px de largura do .chip, troca pro texto compacto.
+@container chip (max-width: 190px) {
+  .chipTimeFull {
+    display: none;
+  }
+
+  .chipTimeCompact {
+    display: inline;
+  }
+}
+
 .chipTitle {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -108,7 +127,6 @@ $chip-min-height: 5px + 14px + 2px + (12.5px * 1.35 * 2) + 5px;
   min-width: 0;
 }
 
-// Ponto indicador de rascunho
 .chipDraftDot {
   flex-shrink: 0;
   width: 5px;
@@ -119,7 +137,6 @@ $chip-min-height: 5px + 14px + 2px + (12.5px * 1.35 * 2) + 5px;
   margin-left: 2px;
 }
 
-// Ícone de lápis ao lado do ponto — reforça visualmente "rascunho"
 .chipDraftIcon {
   flex-shrink: 0;
   display: flex;
@@ -129,13 +146,11 @@ $chip-min-height: 5px + 14px + 2px + (12.5px * 1.35 * 2) + 5px;
   opacity: 0.85;
 }
 
-// Tablet: compacta pouco, mantém legibilidade e espaço para conteúdo
 @include is-tablet-down {
   .chip {
     padding: 4px 8px;
     gap: 2px;
     font-size: 12px;
-    // Recalculado para os tamanhos de fonte deste breakpoint (chipTime 11px, título 12px)
     min-height: 4px + 11px + 2px + (12px * 1.35 * 2) + 4px;
   }
 
@@ -152,45 +167,28 @@ $chip-min-height: 5px + 14px + 2px + (12.5px * 1.35 * 2) + 5px;
   }
 }
 
-// Mobile: mantém as 2 linhas (é o que dá contexto sem abrir o drawer),
-// só reduz fonte/paddings. O toque abre o drawer com os detalhes completos.
 @include is-mobile-large-down {
   .chip {
-    padding: 4px 7px;
-    gap: 2px;
-    font-size: 11px;
-    border-left-width: 2.5px;
-    // Recalculado para os tamanhos de fonte deste breakpoint (chipTime 10.5px, título 11px)
-    min-height: 4px + 10.5px + 2px + (11px * 1.35 * 2) + 4px;
+    padding: 3px 6px;
+    gap: 1px;
+    font-size: 10.5px;
+    border-left-width: 2px;
+    min-height: 3px + (10.5px * 1.3 * 2) + 3px;
   }
 
   .chipClosed {
-    border-right-width: 2.5px;
+    border-right-width: 2px;
   }
 
   .chipMeta {
-    gap: 3px;
-  }
-
-  .chipTime {
-    font-size: 10.5px;
+    display: none;
   }
 
   .chipTitle {
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 10.5px;
+    line-height: 1.3;
     -webkit-line-clamp: 2;
     line-clamp: 2;
-  }
-
-  .chipDraftDot {
-    width: 4px;
-    height: 4px;
-  }
-
-  .chipDraftIcon svg {
-    width: 10px;
-    height: 10px;
   }
 }
 

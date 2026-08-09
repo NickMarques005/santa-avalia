@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { TimelinePeriodKey } from "@/shared/types/features/period/period.types";
-import { SubmissionChartPoint, SubmissionTimelineResponse } from "@/shared/types/features/evaluation/evaluation-submission.types";
+import { SubmissionChartPoint, SubmissionTimelineResponse } from "@/features/evaluations/types/evaluation-submission.types";
 import { groupSubmissionsByPeriod } from "@/features/home/helpers/groupSubmissionsByPeriod";
 import { submissionTimelineMock } from "@/shared/mocks/evaluationSubmissionMockData";
 import { PERIOD_TOTAL_LABEL } from "../../../../../../constants/timelinePeriodOptions";

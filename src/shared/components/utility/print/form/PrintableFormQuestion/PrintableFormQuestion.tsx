@@ -3,7 +3,7 @@ import { PrintableFormQuestionProps } from "./types";
 import {
   FormPrintOptions,
   PrintableQuestion,
-} from "@/shared/types/features/form/form-print.types";
+} from "@/features/form/types/form-print.types";
 import PrintableTextQuestion from "../question-fields/PrintableTextQuestion";
 import PrintableChoiceQuestion from "../question-fields/PrintableChoiceQuestion";
 import PrintableScaleQuestion from "../question-fields/PrintableScaleQuestion";

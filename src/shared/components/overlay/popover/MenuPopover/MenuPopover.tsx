@@ -4,6 +4,7 @@ import styles from "./MenuPopover.module.scss";
 import { MenuPopoverProps } from "./types";
 import BasePopover from "../BasePopover";
 import { itemAnimation } from "./constants/animations";
+
 const MenuPopover = <TKey,>({
   isOpen,
   onClose,
@@ -11,19 +12,36 @@ const MenuPopover = <TKey,>({
   onOptionClick,
   style,
   triggerRef,
-  userRole
+  userRole,
 }: MenuPopoverProps<TKey>): JSX.Element => {
-  return <BasePopover triggerRef={triggerRef} isOpen={isOpen} onClose={onClose} style={style}>
+  const visibleOptions = options.filter(
+    (option) =>
+      !option.allowedRoles ||
+      (userRole && option.allowedRoles.includes(userRole)),
+  );
+
+  return (
+    <BasePopover
+      triggerRef={triggerRef}
+      isOpen={isOpen}
+      onClose={onClose}
+      style={style}
+    >
       <div className={styles.menuContainer}>
-        {options.map((option, index) => {
-        if (!userRole) return null;
-        if (option.allowedRoles && !option.allowedRoles.includes(userRole)) return null;
-        return <motion.button key={index} onClick={() => onOptionClick(option.key)} className={styles.optionButton} variants={itemAnimation}>
-              {option.icon && <option.icon size={16} color={"currentColor"} />}
-              <span>{option.name}</span>
-            </motion.button>;
-      })}
+        {visibleOptions.map((option, index) => (
+          <motion.button
+            key={index}
+            onClick={() => onOptionClick(option.key)}
+            className={styles.optionButton}
+            variants={itemAnimation}
+          >
+            {option.icon && <option.icon size={18} color={"currentColor"} />}
+            <span>{option.name}</span>
+          </motion.button>
+        ))}
       </div>
-    </BasePopover>;
+    </BasePopover>
+  );
 };
+
 export default MenuPopover;

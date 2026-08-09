@@ -1,6 +1,6 @@
 import React from "react";
 import { Outlet } from "react-router-dom";
-import baseStyles from "@shared-styles/sections/_desktop-section.module.scss";
+import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import MyActivitiesHeader from "../MyActivitiesHeader";
 import { MyActivitiesStructureProps } from "./types";
 
@@ -8,12 +8,9 @@ const MyActivitiesStructure: React.FC<MyActivitiesStructureProps> = ({
   children,
 }) => {
   return (
-    <section className={baseStyles.container}>
-      <div className={baseStyles.wrapper}>
-        <MyActivitiesHeader />
-        <div className={baseStyles.contentBox}>{children ?? <Outlet />}</div>
-      </div>
-    </section>
+    <ScreenFrame header={<MyActivitiesHeader />}>
+      {children ?? <Outlet />}
+    </ScreenFrame>
   );
 };
 

@@ -1,4 +1,4 @@
-import { EvaluatorEngagementResponse } from "../types/features/evaluation/evaluator.types";
+import { EvaluatorEngagementResponse } from "../../features/evaluations/types/evaluator.types";
 
 export const evaluatorEngagementMock: Record<string, EvaluatorEngagementResponse> = {
     "evt-1": {

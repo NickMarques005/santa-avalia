@@ -7,6 +7,7 @@
   padding: 0;
   width: 100%;
   gap: 0.5rem;
+  min-width: 0;
   box-sizing: border-box;
   position: relative;
 
@@ -20,6 +21,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  min-width: 0;
 
   &.pressable {
     cursor: pointer;
@@ -40,14 +42,16 @@
 
 .inputContainer {
   flex: 1;
+  min-width: 0;
   display: flex;
 }
 
 .input {
   flex: 1;
+  min-width: 0;
   border: none;
   background-color: transparent;
-  font-size: $font-size-sm;
+  font-size: $font-size-md;
   font-weight: 500;
   color: #111827;
   outline: none;
@@ -58,6 +62,8 @@
 
   &::placeholder {
     color: #c8c2c2;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   &:autofill,

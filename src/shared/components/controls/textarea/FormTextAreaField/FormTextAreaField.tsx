@@ -17,6 +17,7 @@ const FormTextAreaField: React.FC<FormTextAreaFieldProps> = ({
   minHeight,
   theme = "default",
   variant = "default",
+  radius = "rounded",
   showCharCount = false,
   maxLength,
   value,
@@ -57,7 +58,7 @@ const FormTextAreaField: React.FC<FormTextAreaFieldProps> = ({
       )}
 
       <div
-        className={styles.textareaWrapper}
+        className={clsx(styles.textareaWrapper, styles[`radius-${radius}`])}
         style={isFullHeight ? { flex: 1, display: "flex" } : undefined}
       >
         <BaseTextAreaField

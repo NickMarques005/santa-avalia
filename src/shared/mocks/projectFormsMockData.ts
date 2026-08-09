@@ -1,4 +1,4 @@
-import { EventFormItemData } from "../types/features/form/form.item.types";
+import { EventFormItemData } from "../../features/form/types/form.item.types";
 
 export const mockProjectForms: EventFormItemData[] = [
   {

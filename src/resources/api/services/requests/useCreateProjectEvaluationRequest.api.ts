@@ -6,8 +6,8 @@ import type {
 } from "@tanstack/react-query";
 import type { Response } from "@/shared/types/api/response.types";
 import type { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
-import { RequestData } from "@/shared/types/features/request/request.types";
-import { CreateProjectEvaluationRequestPayload } from "@/shared/types/features/request/request.payload.types";
+import { RequestData } from "@/features/request/types/request.types";
+import { CreateProjectEvaluationRequestPayload } from "@/features/request/types/request.payload.types";
 
 type Data = Response<RequestData>;
 

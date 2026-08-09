@@ -73,7 +73,7 @@ export const useSliderAnimation = ({
     setVisibleIndices(newIndices);
   }, [calculateVisibleIndices]);
 
-  // ---- scroll buttons ----
+  // Atualiza estado dos botões de scroll
   const updateScrollButtons = useCallback(() => {
     const slider = sliderRef.current;
     if (!slider) return;
@@ -82,7 +82,7 @@ export const useSliderAnimation = ({
       setCanScrollLeft(scrollLeft > 5);
       setCanScrollRight(
         scrollWidth > clientWidth + 5 &&
-          scrollLeft < scrollWidth - clientWidth - 5
+          scrollLeft < scrollWidth - clientWidth - 5,
       );
     });
   }, []);
@@ -91,22 +91,37 @@ export const useSliderAnimation = ({
     (index: number) => {
       const slider = sliderRef.current;
       if (!slider) return;
-      const left = Math.max(0, Math.round(index) * itemFull);
+      const maxIndex = Math.max(0, itemsLength - 1);
+      const clampedIndex = Math.min(Math.max(0, Math.round(index)), maxIndex);
+      const left = Math.max(0, clampedIndex * itemFull);
       slider.scrollTo({ left, behavior: "smooth" });
     },
-    [itemFull]
+    [itemFull, itemsLength],
   );
 
+  // Navega por "pagina": quantos itens cabem inteiros na viewport atual,
+  // nunca menos que 1. Isso evita pular cards em telas menores, onde
+  // itemFull * 2 fixo podia jogar o destino no meio de um card ou pular
+  // um card inteiro sem o usuario conseguir ve-lo passar.
   const scrollByDirection = useCallback(
     (direction: number) => {
       const slider = sliderRef.current;
       if (!slider) return;
-      slider.scrollBy({ left: itemFull * 2 * direction, behavior: "smooth" });
+
+      const itemsPerView = Math.max(
+        1,
+        Math.floor(slider.clientWidth / itemFull),
+      );
+
+      const currentIndex = Math.round(slider.scrollLeft / itemFull);
+      const targetIndex = currentIndex + itemsPerView * direction;
+
+      scrollToIndex(targetIndex);
     },
-    [itemFull]
+    [itemFull, scrollToIndex],
   );
 
-  // ---- pointer-based drag + snapping ----
+  // Pointer events para drag + scroll
   const pointerStateRef = useRef<{
     active: boolean;
     startX: number;
@@ -138,7 +153,7 @@ export const useSliderAnimation = ({
       updateScrollButtons();
       updateVisibility();
     },
-    [updateScrollButtons, updateVisibility]
+    [updateScrollButtons, updateVisibility],
   );
 
   const handlePointerUp = useCallback(
@@ -172,7 +187,7 @@ export const useSliderAnimation = ({
 
       return dragged;
     },
-    [itemFull, scrollToIndex]
+    [itemFull, scrollToIndex],
   );
 
   const handleItemClick = useCallback((e: React.MouseEvent) => {
@@ -182,7 +197,7 @@ export const useSliderAnimation = ({
     }
   }, []);
 
-  // ---- intersection observer (fallback) ----
+  // Inicializa observer de visibilidade dos cards, que atualiza o estado de visibilidade
   useEffect(() => {
     const root = sliderRef.current;
     if (!root) return;
@@ -201,13 +216,13 @@ export const useSliderAnimation = ({
         root,
         threshold: [0.5],
         rootMargin: "0px",
-      }
+      },
     );
 
     return () => observerRef.current?.disconnect();
   }, [itemsLength, isDragging, updateVisibility]);
 
-  // ---- register elements ----
+  // Registra um elemento para ser observado pelo IntersectionObserver
   const registerElement = useCallback((el: HTMLElement | null) => {
     if (!observerRef.current || !el) return;
     if (!observedElementsRef.current.has(el)) {
@@ -216,7 +231,7 @@ export const useSliderAnimation = ({
     }
   }, []);
 
-  // ---- scroll + resize listeners ----
+  // Scroll + resize listeners para atualizar botões de scroll e visibilidade
   useEffect(() => {
     const slider = sliderRef.current;
     if (!slider) return;
@@ -246,7 +261,7 @@ export const useSliderAnimation = ({
     };
   }, [itemsLength, loading, updateScrollButtons, updateVisibility]);
 
-  // ---- hover pause for autoplay ----
+  // Hover pause: pausa autoplay quando o mouse entra no slider, retoma quando sai.
   useEffect(() => {
     const el = sliderRef.current;
     if (!el) return;
@@ -260,7 +275,7 @@ export const useSliderAnimation = ({
     };
   }, []);
 
-  // ---- loading throttle ----
+  // Loading throttle: garante que o estado de loading seja visível por pelo menos loadThrottleMs milissegundos, mesmo que a prop loading mude rapidamente.
   useEffect(() => {
     // Limpa timer de loading se houver
     if (loadingTimerRef.current) {
@@ -280,7 +295,7 @@ export const useSliderAnimation = ({
       const remain = Math.max(0, loadThrottleMs - elapsed);
 
       if (remain <= 0) {
-        // Enough time has passed
+        // Se o tempo mínimo já passou, esconde imediatamente
         setLocalLoadingVisible(false);
         loadingStartRef.current = null;
       } else {
@@ -302,7 +317,7 @@ export const useSliderAnimation = ({
     };
   }, [loading, loadThrottleMs]);
 
-  // ---- autoplay ----
+  // Autoplay: se habilitado, rola automaticamente para a direita a cada autoPlayInterval milissegundos, a menos que o usuário esteja arrastando ou o mouse esteja sobre o slider.
   useEffect(() => {
     if (!autoPlay || loading || itemsLength === 0) return;
     if (autoPlayTimerRef.current) {

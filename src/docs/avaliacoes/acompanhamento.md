@@ -16,7 +16,7 @@ Acesse **Evento → Avaliações** para visualizar:
 
 ## Identificando pendências
 
-O painel destaca avaliadores com pendências próximas ao prazo. O Gerente pode entrar em contato diretamente pelo bate-papo interno do evento.
+O painel destaca avaliadores com pendências próximas ao prazo, permitindo ao Gerente identificar rapidamente quem precisa de acompanhamento.
 
 ## Notificações automáticas
 

@@ -10,7 +10,7 @@ import {
   NotificationCategoryFilter,
   NotificationReadFilter,
   CATEGORY_FILTER_TYPE_MAP,
-} from "@/shared/types/features/notification/notification.types";
+} from "@/features/notifications/types/notification.types";
 
 export interface NotificationPaginationMeta extends PaginationMeta {
   unread: number;

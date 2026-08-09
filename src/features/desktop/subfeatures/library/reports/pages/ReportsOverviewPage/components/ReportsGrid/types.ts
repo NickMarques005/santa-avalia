@@ -1,4 +1,4 @@
-import { ReportItem } from "@/shared/types/features/report/report.types";
+import { ReportItem } from "@/features/reports/types/report.types";
 
 export interface ReportsGridProps {
   reports: ReportItem[];

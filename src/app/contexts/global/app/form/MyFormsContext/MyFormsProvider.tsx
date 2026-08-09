@@ -1,7 +1,7 @@
 import React, { useReducer, useEffect } from "react";
 import { MyFormsContext } from "./MyFormsContext";
 import { MyFormsAction, MyFormsState } from "./types";
-import { Form } from "@/shared/types/features/form/form.types";
+import { Form } from "@/features/form/types/form.types";
 import { mockMyForms } from "@/shared/mocks/myFormsMockData";
 
 const initialState: MyFormsState = {

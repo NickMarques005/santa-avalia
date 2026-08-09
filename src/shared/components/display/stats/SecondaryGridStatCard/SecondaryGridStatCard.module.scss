@@ -1,0 +1,235 @@
+.card {
+    position: relative;
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid #eef0f4;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+    &:hover {
+        box-shadow: 0 10px 24px rgba(14, 22, 45, 0.08);
+    }
+
+    @include is-tablet-down {
+        border-radius: 14px;
+        padding: 14px 16px;
+        gap: 8px;
+    }
+
+    @include is-mobile-large-down {
+        border-radius: 12px;
+        padding: 12px 14px;
+        gap: 6px;
+    }
+}
+
+.clickable {
+    cursor: pointer;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.titleRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    @include is-mobile-large-down {
+        gap: 6px;
+    }
+}
+
+.iconWrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 1rem;
+    flex-shrink: 0;
+    background: rgba(15, 23, 42, 0.06);
+    color: #686c73;
+
+    @include is-tablet-down {
+        width: 25px;
+        height: 25px;
+        font-size: 0.92rem;
+        border-radius: 7px;
+    }
+
+    @include is-mobile-large-down {
+        width: 22px;
+        height: 22px;
+        font-size: 0.85rem;
+        border-radius: 6px;
+    }
+}
+
+.title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #6b7280;
+
+    @include is-tablet-down {
+        font-size: 0.8rem;
+    }
+
+    @include is-mobile-large-down {
+        font-size: 0.74rem;
+    }
+}
+
+.valueRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    @include is-mobile-large-down {
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+}
+
+.value {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+
+    @include is-tablet-down {
+        font-size: 1.45rem;
+    }
+
+    @include is-mobile-large-down {
+        font-size: 1.25rem;
+    }
+}
+
+.trendBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+
+    @include is-mobile-large-down {
+        font-size: 0.68rem;
+        padding: 1px 6px;
+    }
+}
+
+.trendUp {
+    background: rgba(21, 128, 61, 0.1);
+    color: #15803d;
+}
+
+.trendDown {
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+}
+
+.sublabel {
+    font-size: 0.78rem;
+    color: #9ca3af;
+
+    @include is-tablet-down {
+        font-size: 0.73rem;
+    }
+
+    @include is-mobile-large-down {
+        font-size: 0.7rem;
+    }
+}
+
+.hero {
+    background: linear-gradient(135deg, #eb4d5a, #bc234a);
+    border-color: transparent;
+
+    &:hover {
+        box-shadow: 0 10px 24px rgba(160, 0, 0, 0.12);
+    }
+
+    .title {
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .iconWrapper {
+        background: rgba(255, 255, 255, 0.25);
+        color: #fff;
+    }
+
+    .value {
+        color: #fff;
+    }
+
+    .trendUp {
+        background: rgba(255, 255, 255, 0.2);
+        color: #dcfce7;
+    }
+
+    .trendDown {
+        background: rgba(255, 255, 255, 0.2);
+        color: #fecaca;
+    }
+
+    .sublabel {
+        color: rgba(255, 255, 255, 0.75);
+    }
+}
+
+.outline {
+    background: transparent;
+    border: 1px dashed #d8dce4;
+
+    &:hover {
+        box-shadow: none;
+        border-color: #b9bfcb;
+    }
+}
+
+.toneRed .iconWrapper {
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+}
+
+.toneAmber .iconWrapper {
+    background: rgba(217, 119, 6, 0.1);
+    color: #d97706;
+}
+
+.toneViolet .iconWrapper {
+    background: rgba(124, 58, 237, 0.1);
+    color: #7c3aed;
+}
+
+.toneGreen .iconWrapper {
+    background: rgba(21, 128, 61, 0.1);
+    color: #15803d;
+}
+
+.toneBlue .iconWrapper {
+    background: rgba(37, 99, 235, 0.1);
+    color: #2563eb;
+}
+
+.toneSlate .iconWrapper {
+    background: rgba(71, 85, 105, 0.1);
+    color: #475569;
+}

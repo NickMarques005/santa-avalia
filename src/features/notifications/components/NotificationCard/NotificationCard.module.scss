@@ -24,14 +24,6 @@
   }
 
   // Gradientes por tipo
-  &.chat .notificationTypeBox {
-    background: linear-gradient(135deg, #4facfe, #00f2fe);
-  }
-
-  &.chat:hover .notificationTypeBox {
-    background: linear-gradient(135deg, #00c6ff, #0072ff);
-  }
-
   &.form .notificationTypeBox {
     background: linear-gradient(135deg, #9a93fb, #4245e3);
   }

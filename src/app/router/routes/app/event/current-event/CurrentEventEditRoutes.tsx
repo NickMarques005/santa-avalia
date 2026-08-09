@@ -8,7 +8,6 @@ const CurrentEventEditStructure     = lazy(() => import("@/features/events/compo
 const EditEventGeneralPage          = lazy(() => import("@/features/events/pages/edit/EditEventGeneralPage"));
 const EditEventInfoPage             = lazy(() => import("@/features/events/pages/edit/EditEventInfoPage"));
 const EditEventMembersPage          = lazy(() => import("@/features/events/pages/edit/EditEventMembersPage"));
-const EditEventConversationsPage    = lazy(() => import("@/features/events/pages/edit/EditEventConversationsPage"));
 const EditEventTasksPage            = lazy(() => import("@/features/events/pages/edit/EditEventTasksPage"));
 const EditEventActivitiesPage       = lazy(() => import("@/features/events/pages/edit/EditEventActivitiesPage"));
 const EditEventSettingsPage         = lazy(() => import("@/features/events/pages/edit/EditEventSettingsPage"));
@@ -30,7 +29,6 @@ const CurrentEventEditRoutes: RouteObject = {
     },
     { path: CurrentEventEditSubPaths.INFO, element: <EditEventInfoPage /> },
     { path: CurrentEventEditSubPaths.MEMBERS, element: <EditEventMembersPage /> },
-    { path: CurrentEventEditSubPaths.CHAT, element: <EditEventConversationsPage /> },
     { path: CurrentEventEditSubPaths.TASKS, element: <EditEventTasksPage /> },
     {
       path: CurrentEventEditSubPaths.ACTIVITIES,

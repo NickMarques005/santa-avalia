@@ -1,0 +1,3 @@
+export {
+  getEventResourcesColumns
+} from "./EventResourcesTableColumns";

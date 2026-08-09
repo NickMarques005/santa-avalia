@@ -1,4 +1,4 @@
-import { ReportItem } from "../types/features/report/report.types";
+import { ReportItem } from "../../features/reports/types/report.types";
 
 export const mockReports: ReportItem[] = [
   {

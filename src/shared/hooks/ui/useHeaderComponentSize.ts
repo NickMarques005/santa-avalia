@@ -21,7 +21,7 @@ export const HEADER_COMPONENT_SIZES = {
 export interface HeaderSizeConfig {
   /** Tamanho do logo */
   logo: HeaderComponentSizeDefinitions;
-  /** Tamanho dos botões de ícone (menu, notificações, chat, etc) */
+  /** Tamanho dos botões de ícone (menu, notificações, etc) */
   iconButton: HeaderComponentSizeDefinitions;
   /** Tamanho do avatar do usuário */
   avatar: HeaderComponentSizeDefinitions;

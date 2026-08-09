@@ -1,4 +1,4 @@
-import { NotificationStructure } from "@/shared/types/features/notification/notification.types";
+import { NotificationStructure } from "@/features/notifications/types/notification.types";
 
 export const mockNotifications: NotificationStructure[] = [
   {
@@ -14,7 +14,7 @@ export const mockNotifications: NotificationStructure[] = [
         action: "message",
         actor: { id: "u1", name: "Lucas", avatar: "", role: "gerente" },
         messagePreview: "Oi, você pode revisar a seção 2?",
-        redirectTo: "/forms/form123/chat",
+        redirectTo: "/forms/form123",
       },
     },
     createdAt: "2025-05-21T10:00:00Z",
@@ -77,22 +77,6 @@ export const mockNotifications: NotificationStructure[] = [
       },
     },
     createdAt: "2025-05-19T08:30:00Z",
-  },
-  {
-    id: "5",
-    title: "Nova mensagem no chat",
-    read: false,
-    message: "João enviou uma nova mensagem no chat do projeto 'TCC'.",
-    properties: {
-      type: "chat",
-      content: {
-        conversationId: "conv001",
-        actor: { id: "u3", name: "João", avatar: "", role: "avaliador" },
-        messagePreview: "Você viu a última atualização do grupo?",
-        redirectTo: "/chat/conv001",
-      },
-    },
-    createdAt: "2025-05-21T11:00:00Z",
   },
   {
     id: "6",
@@ -197,22 +181,6 @@ export const mockNotifications: NotificationStructure[] = [
     createdAt: "2025-05-23T09:00:00Z",
   },
   {
-    id: "12",
-    title: "Mensagem de grupo",
-    read: false,
-    message: "Bruna comentou no grupo do formulário 'Atividade 3'.",
-    properties: {
-      type: "chat",
-      content: {
-        conversationId: "conv002",
-        actor: { id: "u6", name: "Bruna", avatar: "", role: "administrador" },
-        messagePreview: "Pessoal, a introdução precisa de revisão.",
-        redirectTo: "/chat/conv002",
-      },
-    },
-    createdAt: "2025-05-24T14:00:00Z",
-  },
-  {
     id: "13",
     title: "Solicitação aprovada",
     read: true,
@@ -260,22 +228,6 @@ export const mockNotifications: NotificationStructure[] = [
       },
     },
     createdAt: "2025-05-26T12:15:00Z",
-  },
-  {
-    id: "16",
-    title: "Você foi mencionado",
-    read: false,
-    message: "Patrícia mencionou você no chat do grupo 'TCC Grupo A'.",
-    properties: {
-      type: "chat",
-      content: {
-        conversationId: "conv003",
-        actor: { id: "u8", name: "Patrícia", avatar: "", role: "administrador" },
-        messagePreview: "@você pode revisar essa parte?",
-        redirectTo: "/chat/conv003",
-      },
-    },
-    createdAt: "2025-05-27T13:45:00Z",
   },
   {
     id: "17",

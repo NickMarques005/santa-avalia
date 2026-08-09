@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { useFormBuilderEditSelection } from "@/features/form-builder/contexts/FormBuilderEditSelectionContext";
 import { useFormBuilderSelection } from "@/features/form-builder/contexts/FormBuilderSelectionContext";
-import type { SelectedBuilderItem } from "@/shared/types/features/builder/form-builder-selection.types";
+import type { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
 
 interface UseEditSelectionHandlersProps {
   item: SelectedBuilderItem;

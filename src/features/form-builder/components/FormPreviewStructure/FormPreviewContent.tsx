@@ -3,7 +3,7 @@ import { Outlet } from "react-router-dom";
 import {
   FormResponses,
   QuestionResponseValue,
-} from "@/shared/types/features/form/form.response.types";
+} from "@/features/form/types/form.response.types";
 import { useResponseAppFormNavigation } from "@/shared/hooks/app-form/useResponseAppFormNavigation";
 import { useResponseFormFeatures } from "@/shared/hooks/app-form/useResponseFormFeatures";
 import { useQuestionShuffle } from "@/app/contexts/local/response-form/QuestionShuffleContext";

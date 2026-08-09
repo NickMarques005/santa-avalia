@@ -1,173 +1,127 @@
-import React, { useState, useMemo } from "react";
-import styles from "../EditResourcePage.module.scss";
-import ContentGroup from "@/shared/components/composition/group/ContentGroup";
-import { Discipline } from "@/shared/types/features/discipline/discipline.types";
-import BaseList from "@/shared/components/display/list/BaseList";
-import DefaultDisciplineCard from "@/shared/components/display/card/discipline/DefaultDisciplineCard";
-import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
-import {
-  disciplineResourceActionDropdownOptions,
-  DisciplineResourceActionType,
-} from "@/shared/constants/options/dropdown/discipline/disciplineResourceActionDropdown.options";
+import React, { useMemo, useState } from "react";
+import { GridPaginationModel } from "@mui/x-data-grid";
+import styles from "./EditDisciplineResourcePage.module.scss";
+import SectionGrid from "@/shared/components/composition/grid/SectionGrid";
+import SectionGridItem from "@/shared/components/composition/grid/SectionGridItem";
+import SectionSidebar from "@/shared/components/composition/section/SectionSidebar";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import InfoMessageBalloon from "@/shared/components/overlay/balloon/InfoMessageBalloon";
-import ResourceToolbar from "@/features/events/components/shared/ResourceToolbar";
-import { FaBookBookmark } from "react-icons/fa6";
-import { LuInfo } from "react-icons/lu";
-
-const mockDisciplines: Discipline[] = [
-  {
-    id: "1",
-    name: "Engenharia de Software",
-    description: "Princípios e práticas de desenvolvimento de software",
-  },
-  {
-    id: "2",
-    name: "Banco de Dados",
-    description: "Modelagem e gerenciamento de bases de dados",
-  },
-  {
-    id: "3",
-    name: "Redes de Computadores",
-    description: "Fundamentos de comunicação e protocolos de rede",
-  },
-  {
-    id: "4",
-    name: "Inteligência Artificial",
-    description: "Algoritmos e técnicas de aprendizado de máquina",
-  },
-  {
-    id: "5",
-    name: "Desenvolvimento Web",
-    description: "Tecnologias frontend e backend para web",
-  },
-  {
-    id: "6",
-    name: "Sistemas Operacionais",
-    description: "Gerenciamento de recursos e processos computacionais",
-  },
-  {
-    id: "7",
-    name: "Estrutura de Dados",
-    description: "Organização e manipulação eficiente de dados",
-  },
-  {
-    id: "8",
-    name: "Algoritmos",
-    description: "Técnicas para resolução de problemas computacionais",
-  },
-];
+import ResourceStatsBar from "@/features/events/components/EditEventResourcesStructure/components/ResourceStatsBar";
+import { useEventDisciplineControls } from "./hooks/useEventDisciplineControls";
+import { useEventDisciplineSelection } from "./hooks/useEventDisciplineSelection";
+import { useDisciplineStats } from "./hooks/useDisciplineStats";
+import { mockEditDisciplines } from "@/features/events/mocks/eventResourcesMockData";
+import DisciplineCoverageSectionCard from "./components/DisciplineCoverageSectionCard/DisciplineCoverageSectionCard";
+import DisciplineWithoutResponsibleSectionCard from "./components/DisciplineWithoutResponsibleSectionCard/DisciplineWithoutResponsibleSectionCard";
+import { getEventDisciplineColumns } from "./components/EventDisciplineTableColumns/EventDisciplineTableColumns";
+import EventDisciplinesSection from "./components/EventDisciplinesSection/EventDisciplinesSection";
+import SuggestedDisciplineTemplatesSectionCard from "./components/SuggestedDisciplineTemplatesSectionCard";
+import { mockDisciplineTemplates } from "./mocks/disciplineTemplateMockData";
 
 const EditDisciplineResourcePage: React.FC = () => {
-  const { isTabletSmallDown } = useResponsive();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
+  const { isLaptopDown } = useResponsive();
 
-  const filteredDisciplines = useMemo(() => {
-    if (!searchQuery.trim()) return mockDisciplines;
-    const query = searchQuery.toLowerCase();
-    return mockDisciplines.filter(
-      (discipline) =>
-        discipline.name.toLowerCase().includes(query) ||
-        discipline.description?.toLowerCase().includes(query),
-    );
-  }, [searchQuery]);
+  const outerColumns = isLaptopDown ? "1fr" : "1fr 380px";
 
-  const handleEdit = (id: string) => {
-    console.log("Editar disciplina:", id);
-  };
+  const {
+    searchControls,
+    typeFilterControls,
+    linkageFilterControls,
+    sorterControls,
+    isFilterActive,
+    filteredItems,
+  } = useEventDisciplineControls(mockEditDisciplines);
 
-  const handleDelete = (id: string) => {
-    console.log("Excluir disciplina:", id);
-  };
+  const [paginationModel, setPaginationModel] = useState<GridPaginationModel>({
+    page: 0,
+    pageSize: 10,
+  });
 
-  const handleClick = (id: string) => {
-    setSelectedId(selectedId === id ? null : id);
-  };
+  const {
+    selection,
+    clearSelection,
+    togglePageSelection,
+    isPageFullySelected,
+  } = useEventDisciplineSelection();
 
-  const handleAction = (action: DisciplineResourceActionType) => {
-    console.log("Ação do recurso:", action);
-  };
+  const pageItems = useMemo(() => {
+    const start = paginationModel.page * paginationModel.pageSize;
+    return filteredItems.slice(start, start + paginationModel.pageSize);
+  }, [filteredItems, paginationModel]);
 
-  const groupDescription =
-    "Gerencie as disciplinas associadas aos projetos deste evento. As disciplinas ajudam a organizar e categorizar os projetos por área de conhecimento.";
+  const disciplineActionHandlers = useMemo(
+    () => ({
+      onOpenDiscipline: (discipline: (typeof filteredItems)[number]) =>
+        console.log("open", discipline.id),
+      onEditDiscipline: (discipline: (typeof filteredItems)[number]) =>
+        console.log("edit", discipline.id),
+      onDuplicateDiscipline: (discipline: (typeof filteredItems)[number]) =>
+        console.log("duplicate", discipline.id),
+      onDeleteDiscipline: (discipline: (typeof filteredItems)[number]) =>
+        console.log("delete", discipline.id),
+    }),
+    [],
+  );
+
+  const columns = useMemo(
+    () =>
+      getEventDisciplineColumns({
+        ...disciplineActionHandlers,
+        selectedIds: selection.selectedIds,
+        onToggleSelect: selection.toggle,
+        onTogglePageSelection: () => togglePageSelection(pageItems),
+        isPageFullySelected: isPageFullySelected(pageItems),
+      }),
+    [
+      disciplineActionHandlers,
+      selection.selectedIds,
+      selection.toggle,
+      togglePageSelection,
+      isPageFullySelected,
+      pageItems,
+    ],
+  );
+
+  const stats = useDisciplineStats(mockEditDisciplines);
 
   return (
-    <div className={styles.pageContainer}>
-      <ContentGroup
-        title="Disciplinas"
-        description={!isTabletSmallDown ? groupDescription : undefined}
-        groupIcon={<FaBookBookmark color="currentColor" />}
-        groupIconSize={20}
-        hasDivider={false}
-        className={styles.groupSection}
-        titleContent={
-          isTabletSmallDown && (
-            <InfoMessageBalloon
-              message={groupDescription}
-              icon={LuInfo}
-              buttonSize={32}
-              placement="bottom-start"
-              maxWidth={380}
-              variant="light"
-              ariaLabel="Informações sobre disciplinas"
-            />
-          )
-        }
-      >
-        <div className={styles.contentWrapper}>
-          <ResourceToolbar
-            searchValue={searchQuery}
-            onSearchChange={setSearchQuery}
-            searchPlaceholder="Buscar disciplinas..."
-            rightControls={
-              <ActionDropdown<DisciplineResourceActionType>
-                actions={disciplineResourceActionDropdownOptions}
-                onSelect={handleAction}
-                buttonScheme={isTabletSmallDown ? "neutral" : "white"}
-                ariaLabel="Mais ações"
-                iconSize={18}
-                label={isTabletSmallDown ? "Ações" : undefined}
-              />
-            }
-          />
+    <SectionGrid columns={outerColumns} gap="md">
+      <SectionGridItem>
+        <div className={styles.mainColumn}>
+          <ResourceStatsBar items={stats} />
 
-          <BaseList
-            items={filteredDisciplines}
-            renderItem={(discipline) => (
-              <DefaultDisciplineCard
-                discipline={discipline}
-                selected={selectedId === discipline.id}
-                onClick={() => handleClick(discipline.id)}
-                onEdit={() => handleEdit(discipline.id)}
-                onDelete={() => handleDelete(discipline.id)}
-              />
-            )}
-            cardMaxWidth={600}
-            gap={8}
-            emptyWrapperClassName={styles.customEmptyWrapper}
-            emptyComponent={
-              <EmptyStateFallback
-                icon={"📚"}
-                title={
-                  searchQuery
-                    ? "Nenhuma disciplina encontrada"
-                    : "Nenhuma disciplina cadastrada"
-                }
-                description={
-                  searchQuery
-                    ? "Tente ajustar sua busca ou cadastre uma nova disciplina."
-                    : "Este evento ainda não possui disciplinas vinculadas."
-                }
-                size="medium"
-                variant={"boxed"}
-              />
-            }
+          <EventDisciplinesSection
+            items={filteredItems}
+            totalCount={mockEditDisciplines.length}
+            isFilterActive={isFilterActive}
+            searchControls={searchControls}
+            typeFilterControls={typeFilterControls}
+            linkageFilterControls={linkageFilterControls}
+            sorterControls={sorterControls}
+            columns={columns}
+            paginationModel={paginationModel}
+            onPaginationModelChange={setPaginationModel}
+            selectedCount={selection.count}
+            onClearSelection={clearSelection}
+            {...disciplineActionHandlers}
           />
         </div>
-      </ContentGroup>
-    </div>
+      </SectionGridItem>
+
+      <SectionGridItem>
+        <SectionSidebar gap="md" stickyTop="1rem">
+          <DisciplineCoverageSectionCard disciplines={mockEditDisciplines} />
+          <SuggestedDisciplineTemplatesSectionCard
+            templates={mockDisciplineTemplates}
+            onAddTemplate={(template) =>
+              console.log("aplicar template", template.id)
+            }
+          />
+          <DisciplineWithoutResponsibleSectionCard
+            disciplines={mockEditDisciplines}
+          />
+        </SectionSidebar>
+      </SectionGridItem>
+    </SectionGrid>
   );
 };
 

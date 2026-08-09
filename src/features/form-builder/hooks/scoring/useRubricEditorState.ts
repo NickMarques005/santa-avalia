@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { RubricLevel } from "@/shared/types/features/form/form-scoring.types";
+import { RubricLevel } from "@/features/form/types/form-scoring.types";
 
 /**
  * Estado local da rubrica para edição no painel flutuante.

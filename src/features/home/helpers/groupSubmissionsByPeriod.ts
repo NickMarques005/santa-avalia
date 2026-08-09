@@ -1,5 +1,5 @@
 import { MONTH_LABELS, WEEKDAY_LABELS } from "@/shared/constants/labels/default-period.labels";
-import { SubmissionRecord, SubmissionChartPoint } from "@/shared/types/features/evaluation/evaluation-submission.types";
+import { SubmissionRecord, SubmissionChartPoint } from "@/features/evaluations/types/evaluation-submission.types";
 import { TimelinePeriodKey } from "@/shared/types/features/period/period.types";
 
 /**

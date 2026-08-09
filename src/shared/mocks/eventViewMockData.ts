@@ -1,9 +1,9 @@
 import type {
   AcademicEvent,
   EventMember,
-} from "@/shared/types/features/event/event.types";
-import { EventCompactResources } from "../types/features/event/event.compact.resources.types";
-import { Project } from "../types/features/project/project.types";
+} from "@/features/events/types/event.types";
+import { EventCompactResources } from "../../features/events/types/event.compact.resources.types";
+import { Project } from "../../features/projects/types/project.types";
 
 const nowIso = (offsetMs = 0) => new Date(Date.now() - offsetMs).toISOString();
 

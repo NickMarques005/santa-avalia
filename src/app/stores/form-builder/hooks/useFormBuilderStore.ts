@@ -1,6 +1,6 @@
 import { useFormBuilderStore as useStore } from "../index";
 import { useMemo } from "react";
-import type { FormContent } from "@/shared/types/features/form/form-content.types";
+import type { FormContent } from "@/features/form/types/form-content.types";
 
 // Hook padrão de acesso ao Form Builder Store
 export const useFormBuilderStore = useStore;

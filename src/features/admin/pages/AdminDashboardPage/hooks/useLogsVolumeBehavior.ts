@@ -1,10 +1,10 @@
 import { useMemo, useState, useCallback } from "react";
-import { LogLevel } from "@/shared/types/features/logs/log.types";
+import { LogLevel } from "@/features/log/types/log.types";
 import {
   LogVolumeData,
   LogVolumePeriod,
   LogVolumeSummary,
-} from "@/shared/types/features/logs/log-volume.types";
+} from "@/features/log/types/log-volume.types";
 import { mockLogVolumeData } from "@/shared/mocks/adminLogVolumeMockData";
 
 export type VolumePeriod = LogVolumePeriod;

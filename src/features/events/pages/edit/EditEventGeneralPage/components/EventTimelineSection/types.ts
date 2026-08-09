@@ -1,4 +1,4 @@
-import type { EventTimelineStep } from "@/shared/types/features/event/event-task.types";
+import type { EventTimelineStep } from "@/features/events/types/event-task.types";
 
 export interface EventTimelineSectionProps {
   steps: EventTimelineStep[];

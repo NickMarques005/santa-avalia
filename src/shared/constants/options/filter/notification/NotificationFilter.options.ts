@@ -1,7 +1,7 @@
 import {
   NotificationCategoryFilter,
   NotificationReadFilter,
-} from "@/shared/types/features/notification/notification.types";
+} from "@/features/notifications/types/notification.types";
 import { FilterOption } from "@/shared/types/components/filter.types";
 
 export const notificationCategoryOptions: FilterOption<NotificationCategoryFilter>[] =

@@ -1,6 +1,6 @@
 import { GetUserMeta } from "@/shared/types/api/payloads/user.payloads";
 import { Response } from "@/shared/types/api/response.types";
-import { UserData } from "@/shared/types/user/user.types";
+import { UserData } from "@/features/user/types/user.types";
 
 export interface UserContextType {
   user: UserData | null;

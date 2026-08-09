@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState, useId } from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 import { FaCircleCheck } from "react-icons/fa6";
 import styles from "./EventProgressSection.module.scss";
-import { getEventProgressStatus } from "@/shared/utils/event/eventTask.helpers";
+import { getEventProgressStatus } from "@/features/events/helpers/eventTask.helpers";
 import { EventProgressSectionProps } from "./types";
-import type { EventTaskPhase } from "@/shared/types/features/event/event-task.types";
+import type { EventTaskPhase } from "@/features/events/types/event-task.types";
 import { EVENT_SETUP_TASKS, PHASE_LABELS } from "@/features/events/constants/eventMainTasks.constants";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 

@@ -37,10 +37,6 @@ export const useEventSettingsNavigation = () => {
     navigateTo(SETTINGS_VIEWS.ROLES);
   }, [navigateTo]);
 
-  const navigateToChat = useCallback(() => {
-    navigateTo(SETTINGS_VIEWS.CHAT);
-  }, [navigateTo]);
-
   const navigateToRegistration = useCallback(() => {
     navigateTo(SETTINGS_VIEWS.REGISTRATION);
   }, [navigateTo]);
@@ -102,7 +98,6 @@ export const useEventSettingsNavigation = () => {
     navigateToGroups,
     navigateToVisibility,
     navigateToRoles,
-    navigateToChat,
     navigateToRegistration,
     navigateToNotifications,
     navigateToAnalytics,

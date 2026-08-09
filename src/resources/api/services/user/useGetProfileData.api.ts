@@ -2,7 +2,7 @@
 import { useRequestQuery } from "../../useRequestQuery";
 import { USER_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { Response } from "@/shared/types/api/response.types";
-import type { AppUser } from "@/shared/types/user/user.types";
+import type { AppUser } from "@/features/user/types/user.types";
 
 /**
  * Hook que busca o profile público de um usuário via GET /user/profile/:username

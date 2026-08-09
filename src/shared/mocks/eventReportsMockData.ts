@@ -1,5 +1,5 @@
 // src/shared/mocks/mockReportsMockData.ts
-import type { ReportItem } from "@/shared/types/features/report/report.types";
+import type { ReportItem } from "@/features/reports/types/report.types";
 
 const nowIso = (offsetMs = 0) => new Date(Date.now() - offsetMs).toISOString();
 

@@ -13,7 +13,7 @@ import {
   getScoringModeFromSettings,
   isScoringEnabled,
 } from "@/shared/lib/scoring/sync";
-import { FormScoringConfig } from "@/shared/types/features/form/form-scoring.types";
+import { FormScoringConfig } from "@/features/form/types/form-scoring.types";
 import { useBuilderScoringSync } from "../../hooks/scoring/useBuilderScoringSync";
 
 export const BuilderScoringProvider: React.FC<BuilderScoringProviderProps> = ({

@@ -1,6 +1,6 @@
 import React, { ReactNode, useMemo, useCallback } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import baseStyles from "@shared-styles/sections/_desktop-section.module.scss";
+import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./TasksStructure.module.scss";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import { TasksTabType } from "@/shared/constants/options/tabs/tasks/desktopTasksTab.options";
@@ -42,18 +42,13 @@ const TasksStructure: React.FC<TasksStructureProps> = ({ children }) => {
   );
 
   return (
-    <section className={baseStyles.container}>
-      <div className={baseStyles.wrapper}>
-        <TasksHeader />
-        <div className={baseStyles.contentBox}>
-          <div className={styles.tabsRow}>
-            <TasksTabBar currentView={currentTab} navigateTo={navigateTo} />
-          </div>
-
-          {children ?? <Outlet />}
-        </div>
+    <ScreenFrame header={<TasksHeader />}>
+      <div className={styles.tabsRow}>
+        <TasksTabBar currentView={currentTab} navigateTo={navigateTo} />
       </div>
-    </section>
+
+      {children ?? <Outlet />}
+    </ScreenFrame>
   );
 };
 

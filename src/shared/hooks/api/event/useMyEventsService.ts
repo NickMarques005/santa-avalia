@@ -5,13 +5,13 @@ import {
   MyEventItem,
   MyEventsCounts,
   MyEventsMeta,
-} from "@/shared/types/features/event/event.item.types";
+} from "@/features/events/types/event.item.types";
 import { useGetMyEvents } from "@/resources/api/services/event/useGetMyEvents.api";
 import type { MyEventStatusFilterValue } from "@/shared/constants/controls/filter/eventTypeFilterMap";
 import {
-  mapMyEventStatusToStatuses,
+  mapMyEventStatusToStatus,
   mapMyEventStatusToIsPublished,
-} from "@/shared/lib/event/eventFilterMapper";
+} from "@/features/events/helpers/eventFilterMapper";
 
 interface UseMyEventsServiceOpts {
   username?: string;
@@ -44,7 +44,7 @@ export function useMyEventsService({
   search,
   updatedFilter,
 }: UseMyEventsServiceOpts = {}) {
-  const status = mapMyEventStatusToStatuses(statusFilter);
+  const status = mapMyEventStatusToStatus(statusFilter);
   const isPublished = mapMyEventStatusToIsPublished(statusFilter);
 
   const eventsQuery = useGetMyEvents({

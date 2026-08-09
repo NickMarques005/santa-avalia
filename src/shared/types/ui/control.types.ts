@@ -1,4 +1,14 @@
-export type ControlType = "toggle" | "number" | "checkbox" | "actions" | "stats" | "validation";
+import { ReactNode } from "react";
+
+export type ControlSize = "xs" | "sm" | "md" | "lg";
+
+export type ControlType =
+  | "toggle"
+  | "number"
+  | "checkbox"
+  | "actions"
+  | "stats"
+  | "validation";
 export interface BaseControl {
   id: string;
   controlType: ControlType;
@@ -11,6 +21,7 @@ export interface BaseControl {
     required?: boolean;
   };
 }
+
 export interface ToggleControl extends BaseControl {
   controlType: "toggle";
   settingKey: "scoring.enabled";
@@ -19,6 +30,7 @@ export interface ToggleControl extends BaseControl {
   useGradient: boolean;
   themeClassName?: string;
 }
+
 export interface NumberControl extends BaseControl {
   controlType: "number";
   settingKey: "scoring.maxScore";
@@ -67,4 +79,10 @@ export interface ValidationControl extends BaseControl {
   showErrors: boolean;
   showWarnings: boolean;
 }
-export type SectionControl = ToggleControl | NumberControl | CheckboxControl | ActionsControl | StatsControl | ValidationControl;
+export type SectionControl =
+  | ToggleControl
+  | NumberControl
+  | CheckboxControl
+  | ActionsControl
+  | StatsControl
+  | ValidationControl;

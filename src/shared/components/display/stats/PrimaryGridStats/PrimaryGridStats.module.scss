@@ -1,0 +1,22 @@
+.container {
+    container-type: inline-size;
+    width: 100%;
+}
+
+.grid {
+    display: grid;
+    align-items: stretch;
+    width: 100%;
+    gap: var(--pgs-gap, 20px);
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--pgs-min-card-width, 260px), 100%), 1fr));
+
+    @include is-tablet-down {
+        gap: var(--pgs-gap-tablet, 14px);
+        grid-template-columns: repeat(auto-fit, minmax(min(var(--pgs-min-card-width-tablet, 220px), 100%), 1fr));
+    }
+
+    @include is-mobile-large-down {
+        gap: var(--pgs-gap-mobile, 10px);
+        grid-template-columns: repeat(auto-fit, minmax(min(var(--pgs-min-card-width-mobile, 200px), 100%), 1fr));
+    }
+}

@@ -1,6 +1,6 @@
 // FormResponseRenderer/types.ts
-import { FormThemeColor } from "@/shared/types/features/form/form-theme.types";
-import { FormHeader, FormSection } from "@/shared/types/features/form/form.types";
+import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { FormHeader, FormSection } from "@/features/form/types/form.types";
 import {
   FormResponses,
   QuestionNumberingConfig,
@@ -9,9 +9,9 @@ import {
   QuestionResponseValue,
   FormScoringData,
   QuestionScoringData,
-} from "@/shared/types/features/form/form.response.types";
+} from "@/features/form/types/form.response.types";
 import { RefObject } from "react";
-import { FormScoreResult, QuestionScoreResult } from "@/shared/types/features/form/form-scoring-response.types";
+import { FormScoreResult, QuestionScoreResult } from "@/features/form/types/form-scoring-response.types";
 
 export interface FormResponseRendererProps {
   header?: FormHeader;

@@ -1,4 +1,4 @@
-import { WelcomePopupStatus } from "@/shared/types/features/popup/popup.welcome.types";
+import { WelcomePopupStatus } from "@/features/ui/popup/types/popup.welcome.types";
 import { UserRole } from "@/shared/types/auth/userRole.types";
 
 export type WelcomeSlideKey =

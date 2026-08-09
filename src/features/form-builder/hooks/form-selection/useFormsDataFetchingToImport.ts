@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
-import { ImportableFormItem } from "@/shared/types/features/form/form.item.types";
-import { BuilderEventFolder } from "@/shared/types/features/builder/form-builder-import.types";
+import { ImportableFormItem } from "@/features/form/types/form.item.types";
+import { BuilderEventFolder } from "@/features/form-builder/types/form-builder-import.types";
 import {
   mockFormsToSelect,
   mockEventContainingFormsToSelect,

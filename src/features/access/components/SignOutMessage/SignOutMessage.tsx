@@ -1,5 +1,5 @@
 import styles from "./SignOutMessage.module.scss";
-import { useSignOut } from "@/shared/hooks/auth/useSignOutHandler";
+import { useSignOut } from "@/app/contexts/global/auth/SignOutContext/useSignOut";
 
 const SignOutMessage = () => {
   const { handleLogout } = useSignOut();

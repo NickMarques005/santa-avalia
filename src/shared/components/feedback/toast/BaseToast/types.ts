@@ -8,6 +8,7 @@ export interface BaseToastProps {
     progressBarColor?: string;
     progressColor?: string;
     borderColor?: string;
+    dismissOnClick?: boolean;
 }
 
 export interface SharedToastProps {

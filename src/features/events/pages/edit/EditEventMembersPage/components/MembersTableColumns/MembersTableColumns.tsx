@@ -1,6 +1,6 @@
 import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 import styles from "./MembersTableColumns.module.scss";
-import { AppUser } from "@/shared/types/user/user.types";
+import { AppUser } from "@/features/user/types/user.types";
 import { ROLE_LABELS_SHORT } from "@/shared/types/auth/userRole.types";
 import { getInitials } from "@/shared/utils/string/getInitials";
 import { LuEllipsisVertical } from "react-icons/lu";

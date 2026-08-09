@@ -12,7 +12,7 @@ import {
   NotificationData,
   NotificationCategoryFilter,
   NotificationReadFilter,
-} from "@/shared/types/features/notification/notification.types";
+} from "@/features/notifications/types/notification.types";
 
 type NotificationsInfiniteData = InfiniteData<NotificationPaginatedResult>;
 

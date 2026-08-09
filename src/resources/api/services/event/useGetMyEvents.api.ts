@@ -3,9 +3,9 @@ import { PaginatedResult } from "@/shared/types/api/pagination.types";
 import {
   MyEventItem,
   MyEventsMeta,
-} from "@/shared/types/features/event/event.item.types";
+} from "@/features/events/types/event.item.types";
 import { fetchMyEventsPage } from "./helpers/fetchMyEventsPage.helper.api";
-import type { EventStatus } from "@/shared/types/features/event/event.structure.types";
+import type { EventStatus } from "@/features/events/types/event.structure.types";
 
 const DEFAULT_LIMIT = 10;
 
@@ -14,7 +14,7 @@ interface UseGetMyEventsArgs {
   limit?: number;
   enabled?: boolean;
   sort?: string;
-  status?: EventStatus[];
+  status?: EventStatus;
   isPublished?: boolean;
   search?: string;
   updatedFilter?: string;
@@ -30,15 +30,13 @@ export function useGetMyEvents({
   limit = DEFAULT_LIMIT,
   enabled = true,
 }: UseGetMyEventsArgs) {
-  const statusKey = status ? status.join(",") : null;
-
   const key = [
     "events",
     "my",
     username ?? "self",
     limit,
     sort ?? null,
-    statusKey,
+    status ?? null,
     isPublished ?? null,
     search ?? null,
     updatedFilter ?? null,

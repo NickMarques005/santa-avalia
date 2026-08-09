@@ -1,0 +1,11 @@
+.mobile-full-width-control {
+    @include is-mobile-down {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+.full-width-control {
+    width: 100% !important;
+    max-width: 100% !important;
+}

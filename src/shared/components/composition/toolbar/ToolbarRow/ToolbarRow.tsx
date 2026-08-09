@@ -6,23 +6,29 @@ import HorizontalScrollSlider from "../../../media/slider/HorizontalScrollSlider
 
 const ToolbarRow: React.FC<ToolbarRowProps> = ({
   spacingContent = false,
+  wrap = false,
   className,
   children,
   ...rest
-}) => (
-  <div className={clsx(styles.barRow)} {...rest}>
-    <HorizontalScrollSlider>
-      <div
-        className={clsx(
-          styles.content,
-          spacingContent && styles.spacingContent,
-          className,
-        )}
-      >
-        {children}
-      </div>
-    </HorizontalScrollSlider>
-  </div>
-);
+}) => {
+  const content = (
+    <div
+      className={clsx(
+        styles.content,
+        spacingContent && styles.spacingContent,
+        wrap && styles.wrap,
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+
+  return (
+    <div className={styles.barRow} {...rest}>
+      {wrap ? content : <HorizontalScrollSlider>{content}</HorizontalScrollSlider>}
+    </div>
+  );
+};
 
 export default ToolbarRow;

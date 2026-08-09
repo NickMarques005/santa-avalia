@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { USER_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import { AppUser } from "@/shared/types/user/user.types";
+import { AppUser } from "@/features/user/types/user.types";
 import { PaginatedResult } from "@/shared/types/api/pagination.types";
 import { fetchPagination } from "@/resources/api/FetchPagination";
 

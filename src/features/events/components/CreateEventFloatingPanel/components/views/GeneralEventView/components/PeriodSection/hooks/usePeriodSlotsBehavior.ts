@@ -6,7 +6,7 @@ import {
   SingleSlot,
   EventPeriodSlot,
 } from "@/shared/types/features/period/period.types";
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 
 export function usePeriodSlotsBehavior() {
   const { control, watch } = useFormContext<CreateEventFormValues>();

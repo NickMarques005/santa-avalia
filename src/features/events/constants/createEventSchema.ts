@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { localSchema } from "./layers/localLayerSchema";
-import { periodSchema } from "./layers/periodLayerSchema";
-import { basicInfoSchema } from "./layers/basicInfoLayerSchema";
-import { membersCreateSchema } from "./layers/membersLayerSchema";
-import { disciplineCreateSchema } from "./layers/disciplineLayerSchema";
-import { simpleProjectSchema } from "./layers/projectLayerSchema";
-import { simpleSettingsSchema } from "./layers/simpleSettingsLayerSchema";
+import { localSchema } from "./localLayerSchema";
+import { periodSchema } from "./periodLayerSchema";
+import { basicInfoSchema } from "./basicInfoLayerSchema";
+import { membersCreateSchema } from "./membersLayerSchema";
+import { disciplineCreateSchema } from "./disciplineLayerSchema";
+import { simpleProjectSchema } from "./projectLayerSchema";
+import { simpleSettingsSchema } from "./simpleSettingsLayerSchema";
 
 export const createEventSchema = z
   .object({})

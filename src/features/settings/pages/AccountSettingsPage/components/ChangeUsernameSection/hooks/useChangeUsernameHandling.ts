@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useLoading } from "@/shared/hooks/loading/useLoading";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
-import { settingsAccountValidationSchema } from "@/shared/constants/validations/settings/settingsAccountSchema";
+import { settingsAccountValidationSchema } from "@/features/settings/constants/settingsAccountSchema";
 import { isDefaultRequestError } from "@/shared/types/type-guards/isRequestError";
 import { useChangeUsername } from "@/features/settings/services/account";
 import { UserData } from "@/features/user/types/user.types";

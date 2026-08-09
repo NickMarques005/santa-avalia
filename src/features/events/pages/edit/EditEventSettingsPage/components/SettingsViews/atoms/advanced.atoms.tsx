@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
-import { FullEventSettingsSchemaType } from "@/shared/constants/validations/event/edit/editEventSchema";
+import { FullEventSettingsSchemaType } from "@/features/events/constants/editEventSchema";
 import Button from "@/shared/components/controls/toggle/button/Button";
 
 // Congelar Evento

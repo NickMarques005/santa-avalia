@@ -3,7 +3,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import TextField from "@mui/material/TextField";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
-import { FullEventSettingsSchemaType } from "@/shared/constants/validations/event/edit/editEventSchema";
+import { FullEventSettingsSchemaType } from "@/features/events/constants/editEventSchema";
 
 export const SettingFormBuilderEditsAfterSubmit: React.FC = () => {
   const { control } = useFormContext<FullEventSettingsSchemaType>();

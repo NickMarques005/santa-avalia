@@ -1,4 +1,4 @@
-import { FullEventSettingsSchemaType } from "@/shared/constants/validations/event/edit/editEventSchema";
+import { FullEventSettingsSchemaType } from "@/features/events/constants/editEventSchema";
 import { UseFormReturn } from "react-hook-form";
 
 export interface EditEventSettingsContextValue {

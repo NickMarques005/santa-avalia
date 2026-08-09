@@ -1,4 +1,4 @@
-import type { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import type { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 import type {
   UseMutationOptions,
   UseMutationResult,

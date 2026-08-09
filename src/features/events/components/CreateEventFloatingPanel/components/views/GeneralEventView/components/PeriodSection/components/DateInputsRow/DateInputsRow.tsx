@@ -3,7 +3,7 @@ import { useFormContext } from "react-hook-form";
 import styles from "./DateInputsRow.module.scss";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 import MuiDatePicker from "@/shared/mui/components/picker/MuiDatePicker";
 import { useToggleMultiDay } from "../../hooks/useToggleMultiDay";
 import { DateInputsRowProps } from "./types";

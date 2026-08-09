@@ -2,7 +2,7 @@ import { FC } from "react";
 import SectionHeader from "@/shared/components/composition/section/SectionHeader";
 import SettingsSectionComponent from "./components/SettingsSectionComponent";
 import styles from "./BuildFormSettingsPage.module.scss";
-import { FORM_SETTINGS_CONFIG } from "@/shared/constants/config/formSettings.config";
+import { FORM_SETTINGS_CONFIG } from "@/features/form-builder/constants/formSettings.config";
 import { useFormBuilderTheme } from "../../contexts/FormBuilderThemeContext";
 import clsx from "clsx";
 

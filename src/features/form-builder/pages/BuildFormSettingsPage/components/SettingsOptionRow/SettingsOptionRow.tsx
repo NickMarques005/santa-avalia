@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import styles from "./SettingsOptionRow.module.scss";
 import { useBuilderSettings } from "@/features/form-builder/contexts/BuilderSettingsContext/useBuilderSettings";
 import { SettingsOptionRowProps } from "./types";
-import { shouldShowOption } from "@/shared/constants/config/formSettings.config";
+import { shouldShowOption } from "@/features/form-builder/constants/formSettings.config";
 import FormInputField from "@/shared/components/controls/input/FormInputField";
 import { motion, AnimatePresence } from "framer-motion";
 import SettingsControl from "../SettingControl";

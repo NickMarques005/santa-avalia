@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { useFormContext } from "react-hook-form";
 import { generateFakeId } from "@/shared/utils/id/generateFakeId";
 import { EventPeriodSlot } from "@/shared/types/features/period/period.types";
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 import { UseFieldArrayReturn } from "react-hook-form";
 
 type PeriodSlotsFieldArray = UseFieldArrayReturn<

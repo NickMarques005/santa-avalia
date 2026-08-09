@@ -1,5 +1,5 @@
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
-import { DisciplineCreate } from "@/shared/constants/validations/event/create/layers/disciplineLayerSchema";
+import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
+import { DisciplineCreate } from "@/features/events/constants/disciplineLayerSchema";
 import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
 import { generateFakeId } from "@/shared/utils/id/generateFakeId";
 import { FieldArrayWithId, UseFieldArrayAppend, UseFieldArrayRemove } from "react-hook-form";

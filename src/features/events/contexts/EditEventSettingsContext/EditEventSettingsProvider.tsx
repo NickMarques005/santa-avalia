@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { useForm, FormProvider, Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { EditEventSettingsContextValue, EditEventSettingsProviderProps } from "./types";
-import { FullEventSettingsSchemaType, fullEventSettingsSchema } from "@/shared/constants/validations/event/edit/editEventSchema";
+import { FullEventSettingsSchemaType, fullEventSettingsSchema } from "@/features/events/constants/editEventSchema";
 import { EditEventSettingsContext } from "./EditEventSettingsContext";
 
 export const EditEventSettingsProvider: React.FC<EditEventSettingsProviderProps> = ({

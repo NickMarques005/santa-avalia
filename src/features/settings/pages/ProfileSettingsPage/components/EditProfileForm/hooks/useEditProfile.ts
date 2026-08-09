@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useUpdateProfile } from "@/features/settings/services/profile";
-import { settingsProfileValidationSchema } from "@/shared/constants/validations/settings/settingsProfileSchema";
+import { settingsProfileValidationSchema } from "@/features/settings/constants/settingsProfileSchema";
 import { EditProfileValues } from "@/features/settings/types/settingsProfile.types";
 import { isDefaultRequestError } from "@/shared/types/type-guards/isRequestError";
 import { useLoading } from "@/shared/hooks/loading/useLoading";

@@ -1,4 +1,4 @@
-import { DisciplineCreate } from "@/shared/constants/validations/event/create/layers/disciplineLayerSchema";
+import { DisciplineCreate } from "@/features/events/constants/disciplineLayerSchema";
 
 export interface EventDisciplineSectionProps {
   fields: DisciplineCreate[];

@@ -2,7 +2,7 @@ import React from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import FormInputField from "@/shared/components/controls/input/FormInputField";
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 import { MdLocationOn, MdMeetingRoom } from "react-icons/md";
 import styles from "./LocationSection.module.scss";
 

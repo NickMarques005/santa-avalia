@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useRequestCreationService } from "@/features/request/hooks/useRequestCreationService";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUser } from "@/app/contexts/global/user/UserContext";
-import { ACCOUNT_VALIDATION_BODY_DEFAULTS } from "@/shared/constants/defaults/requests/defaultRequestBodies";
+import { ACCOUNT_VALIDATION_BODY_DEFAULTS } from "@/features/request/constants/defaultRequestBodies";
 import { RequestSubmitStatus } from "@/features/request/types/request.types";
 
 interface UseAccountValidationRequestReturn {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useFormValidation } from "@/features/form/hooks/useFormValidation";
-import { changePasswordSchema } from "@/shared/constants/validations/settings/settingsPasswordSchema";
+import { changePasswordSchema } from "@/features/settings/constants/settingsPasswordSchema";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";

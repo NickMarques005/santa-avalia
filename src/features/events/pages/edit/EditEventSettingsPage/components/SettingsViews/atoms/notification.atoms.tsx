@@ -3,7 +3,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
-import { FullEventSettingsSchemaType } from "@/shared/constants/validations/event/edit/editEventSchema";
+import { FullEventSettingsSchemaType } from "@/features/events/constants/editEventSchema";
 import { LuClock } from "react-icons/lu";
 
 const digestFrequencyOptions = [

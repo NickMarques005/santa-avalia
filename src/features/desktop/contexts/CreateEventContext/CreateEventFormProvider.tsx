@@ -10,12 +10,12 @@ import { useForm, FormProvider, Resolver, useFormState } from "react-hook-form";
 import {
   CreateEventFormValues,
   createEventSchema,
-} from "@/shared/constants/validations/event/create/createEventSchema";
+} from "@/features/events/constants/createEventSchema";
 import { CreateEventFormContextValue } from "./types";
 import { CreateEventFormContext } from "./CreateEventFormContext";
 import { EventMember } from "@/features/events/types/event.types";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { DefaultEventForm } from "@/shared/constants/defaults/events/defaultEventForm";
+import { DefaultEventForm } from "@/features/events/constants/defaultEventForm";
 import { useCancelEventCreationBehavior } from "../../subfeatures/workspace/my-events/hooks/useCancelCreationEventBehavior";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 

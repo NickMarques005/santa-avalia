@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { Control, UseFormSetValue, useWatch } from "react-hook-form";
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 import { AppUser, UserData } from "@/features/user/types/user.types";
 import { useCreateEventForm } from "@/features/desktop/contexts/CreateEventContext";
 import { userCanBeEventOrganizer } from "@/shared/utils/permissions/eventOrganizerPermissions";

@@ -11,7 +11,7 @@ import clsx from "clsx";
 import styles from "./ScoringManagementFloatingPanel.module.scss";
 import { ScoringManagementFloatingPanelProps } from "./types";
 import DefaultSection from "@/shared/components/composition/section/DefaultSection";
-import { SCORING_MANAGEMENT_CONFIG } from "@/shared/constants/config/scoring-management.config";
+import { SCORING_MANAGEMENT_CONFIG } from "@/features/form-builder/constants/scoring-management.config";
 import ScoringControlRenderer from "./components/ScoringControlRenderer/ScoringControlRenderer";
 import { useScoringManagementState } from "@/features/form-builder/hooks/scoring/useScoringManagementState";
 import PendingActionsPreview from "./components/PendingActionsPreview/PendingActionsPreview";

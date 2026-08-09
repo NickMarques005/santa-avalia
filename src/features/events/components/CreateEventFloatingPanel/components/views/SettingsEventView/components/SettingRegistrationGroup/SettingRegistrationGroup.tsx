@@ -5,7 +5,7 @@ import TextField from "@mui/material/TextField";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import { FaUsers } from "react-icons/fa6";
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 
 const SettingRegistrationGroup: React.FC = () => {
   const { control, watch } = useFormContext<CreateEventFormValues>();

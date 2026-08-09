@@ -6,7 +6,7 @@ import AddMembersSection from "./components/AddMembersSection";
 import MembersPillsList from "./components/MembersPillsList";
 import ContentGroup from "@/shared/components/composition/group/ContentGroup";
 import { FcContacts, FcDataConfiguration } from "react-icons/fc";
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 import useSelectMembersBehavior from "./hooks/useSelectMembersBehavior";
 import useGetUsersForMembershipService from "@/features/events/hooks/useGetUserForEventMembershipService";
 import { useUser } from "@/app/contexts/global/user/UserContext";

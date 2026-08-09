@@ -1,7 +1,7 @@
 import React from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import ContentGroup from "@/shared/components/composition/group/ContentGroup";
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 import { FaLock } from "react-icons/fa6";
 import EventPermissionPresetSelect from "@/features/events/components/EventPermissionRoleSelect";
 import styles from "./SettingRolesGroup.module.scss";

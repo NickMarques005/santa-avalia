@@ -7,7 +7,7 @@ import styles from "./BasicInfoSection.module.scss";
 import {
   CreateEventFormValues,
   createEventSchema,
-} from "@/shared/constants/validations/event/create/createEventSchema";
+} from "@/features/events/constants/createEventSchema";
 import { MdEdit, MdEditCalendar } from "react-icons/md";
 import { LuTrash } from "react-icons/lu";
 import { useImageHandling } from "@/shared/hooks/ui/image/useImageHandling";

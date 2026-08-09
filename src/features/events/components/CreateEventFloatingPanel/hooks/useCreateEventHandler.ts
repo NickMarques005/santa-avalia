@@ -4,7 +4,7 @@ import { SessionStorageKeys } from "@/shared/constants/storage/session/sessionSt
 import {
   CreateEventFormValues,
   createEventSchema,
-} from "@/shared/constants/validations/event/create/createEventSchema";
+} from "@/features/events/constants/createEventSchema";
 import useEventCreationService from "@/features/events/hooks/useEventCreationService";
 import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";

@@ -9,8 +9,8 @@ import AddProjectCard from "./components/AddProjectCard";
 import { generateFakeId } from "@/shared/utils/id/generateFakeId";
 import { FcIdea } from "react-icons/fc";
 
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
-import { SimpleProjectCreate } from "@/shared/constants/validations/event/create/layers/projectLayerSchema";
+import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
+import { SimpleProjectCreate } from "@/features/events/constants/projectLayerSchema";
 
 const ProjectsEventView: React.FC = () => {
   const { control } = useFormContext<CreateEventFormValues>();

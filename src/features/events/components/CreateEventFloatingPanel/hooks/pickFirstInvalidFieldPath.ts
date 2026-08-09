@@ -1,6 +1,6 @@
 // src/features/desktop/.../hooks/pickFirstInvalidFieldPath.ts
 import { FieldErrors, FieldPath } from "react-hook-form";
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 
 // Ordem de prioridade — hoje só "name" é required de fato, mas a lista já
 // fica pronta para crescer conforme mais campos ganharem validação

@@ -3,7 +3,7 @@ import { useWatch } from "react-hook-form";
 import { useModalManager } from "@/app/contexts/global/ui/ModalManagerContext";
 import { FiAlertTriangle } from "react-icons/fi";
 import type { UseFormReturn } from "react-hook-form";
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 import { safeStringify } from "@/shared/utils/serialization/safeStringify";
 
 type UseCancelEventCreationBehaviorArgs = {

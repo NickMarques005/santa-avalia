@@ -4,7 +4,7 @@ import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper
 import styles from "./DisciplinesEventView.module.scss";
 import TemplateSection from "./components/TemplateSection";
 import EventDisciplineSection from "./components/EventDisciplineSection";
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 import useTemplateDisciplinesForEventCreation from "./hooks/useTemplateDisciplinesForEventCreation";
 import { useTemplateDisciplineHandling } from "./hooks/useTemplateDisciplineHandling";
 

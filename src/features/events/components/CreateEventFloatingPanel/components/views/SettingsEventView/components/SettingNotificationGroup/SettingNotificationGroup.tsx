@@ -2,7 +2,7 @@ import React from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import ContentGroup from "@/shared/components/composition/group/ContentGroup";
 import CustomControlRow from "@/shared/components/composition/row/CustomControlRow";
-import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 import { MdNotifications } from "react-icons/md";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
 import PillSelectGroup from "@/shared/components/controls/toggle/group/PillSelectGroup";

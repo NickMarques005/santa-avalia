@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import type { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
+import type { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 import useCreateNewEvent from "@/features/events/services/useCreateNewEvent.api";
 
 export default function useEventCreationService() {

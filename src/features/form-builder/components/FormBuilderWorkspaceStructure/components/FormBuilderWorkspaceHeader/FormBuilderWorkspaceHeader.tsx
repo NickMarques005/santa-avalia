@@ -6,7 +6,7 @@ import IconToggleButton from "@/shared/components/controls/toggle/button/IconTog
 import {
   formBuilderActionDropdownOptions,
   scoringActionOption, // NOVO
-} from "@/shared/constants/options/dropdown/form-builder/formBuilderActionDropdown.options";
+} from "@/features/form-builder/constants/formBuilderActionDropdown.options";
 import FormBuilderTabBar from "../FormBuilderTabBar";
 import TitleCustomInput from "@/shared/components/controls/input/TitleCustomInput";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";

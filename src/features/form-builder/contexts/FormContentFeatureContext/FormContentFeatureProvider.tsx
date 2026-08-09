@@ -10,9 +10,9 @@ import type { FormContentType } from "@/features/form/types/form-content.types";
 import {
   QUESTION_FEATURES_MAP,
   getQuestionFeatures
-} from "@/shared/constants/options/dropdown/form-builder/builderQuestionFeaturesActionDropdown.options";
-import { getTitleDescriptionFeatures } from "@/shared/constants/options/dropdown/form-builder/builderTitleDescriptionFeaturesActionDropdown.options";
-import { getImageFeatures } from "@/shared/constants/options/dropdown/form-builder/builderImageFeaturesActionDropdown.options";
+} from "@/features/form-builder/constants/builderQuestionFeaturesActionDropdown.options";
+import { getTitleDescriptionFeatures } from "@/features/form-builder/constants/builderTitleDescriptionFeaturesActionDropdown.options";
+import { getImageFeatures } from "@/features/form-builder/constants/builderImageFeaturesActionDropdown.options";
 import { FormQuestionType } from "@/features/form/types/form-question-config.types";
 import { FormContentFeatureContextValue, FormContentFeatureProviderProps } from "./types";
 import { FormContentFeatureContext } from "./FormContentFeatureContext";

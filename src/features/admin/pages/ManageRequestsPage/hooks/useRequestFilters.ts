@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { InvitationFilterType } from "@/shared/constants/options/dropdown/invitation/userInvitationFilterDropdown.options";
+import { InvitationFilterType } from "@/features/invitation/constants/userInvitationFilterDropdown.options";
 import { RequestStatusFilterType } from "@/features/request/types/request.types";
 import { InvitationSortType } from "@/features/admin/types/adminRequest.filters.types";
 

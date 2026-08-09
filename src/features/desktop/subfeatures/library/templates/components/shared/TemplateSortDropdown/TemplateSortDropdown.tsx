@@ -3,7 +3,7 @@ import { TemplateSortDropdownProps } from "./types";
 import {
   templateSortDropdownOptions,
   TemplateSortType,
-} from "@/shared/constants/options/dropdown/templates/templateSortDropdown.options";
+} from "@/features/templates/constants/templateSortDropdown.options";
 
 const TemplateSortDropdown = ({
   selected,

@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { ManageTemplatesOption } from "@/shared/constants/options/dropdown/templates/manageTemplatesDropdown.options";
+import { ManageTemplatesOption } from "@/features/templates/constants/manageTemplatesDropdown.options";
 import { TemplatesTabType } from "@/shared/constants/options/tabs/template/desktopTemplatesTab.options";
 import { BaseTemplateItem } from "@/features/templates/types/template-base.types";
 

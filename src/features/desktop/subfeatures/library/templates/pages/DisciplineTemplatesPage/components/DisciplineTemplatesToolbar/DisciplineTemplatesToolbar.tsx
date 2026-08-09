@@ -3,7 +3,7 @@ import BaseToolbar from "@/shared/components/composition/toolbar/BaseToolbar";
 import ToolbarRow from "@/shared/components/composition/toolbar/ToolbarRow";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import TemplateFilterOwnershipGroup from "@/features/templates/components/TemplateFilterOwnershipGroup";
-import { templateSortDropdownOptions } from "@/shared/constants/options/dropdown/templates/templateSortDropdown.options";
+import { templateSortDropdownOptions } from "@/features/templates/constants/templateSortDropdown.options";
 import styles from "./DisciplineTemplatesToolbar.module.scss";
 import { DisciplineTemplatesToolbarProps } from "./types";
 import { MdSort } from "react-icons/md";

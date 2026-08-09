@@ -4,7 +4,7 @@ import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown"
 import { TextValidationConfig } from "@/features/form/types/form-question-config.types";
 import styles from "./ValidationFeature.module.scss";
 import { ValidationFeatureProps } from "./types";
-import { textValidationCategoryOptions, textValidationOperatorOptions, lengthValidationOperatorOptions, regexValidationOperatorOptions } from "@/shared/constants/options/dropdown/form-builder/featureValidationSelectDropdown.options";
+import { textValidationCategoryOptions, textValidationOperatorOptions, lengthValidationOperatorOptions, regexValidationOperatorOptions } from "@/features/form-builder/constants/featureValidationSelectDropdown.options";
 import { LuShieldCheck } from "react-icons/lu";
 
 const ValidationFeature: React.FC<ValidationFeatureProps> = ({

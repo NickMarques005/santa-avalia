@@ -8,7 +8,7 @@ import { BuilderQuestionFieldInlineImageProps } from "./types";
 import {
   inlineImageActionDropdownOptions,
   InlineImageActionType,
-} from "@/shared/constants/options/dropdown/image/inlineImageActionDropdown.options";
+} from "@/features/form-builder/constants/inlineImageActionDropdown.options";
 
 const BuilderQuestionFieldInlineImage: React.FC<
   BuilderQuestionFieldInlineImageProps

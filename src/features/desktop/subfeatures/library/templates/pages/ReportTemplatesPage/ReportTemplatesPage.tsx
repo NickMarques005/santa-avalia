@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import styles from "./ReportTemplatesPage.module.scss";
-import { TemplateSortType } from "@/shared/constants/options/dropdown/templates/templateSortDropdown.options";
+import { TemplateSortType } from "@/features/templates/constants/templateSortDropdown.options";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { mockTemplateReports } from "@/shared/mocks/templateReportsMockData";
 import ReportTemplatesToolbar from "./components/ReportTemplatesToolbar";

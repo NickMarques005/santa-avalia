@@ -5,7 +5,7 @@ import styles from "./FormTemplateGrid.module.scss";
 import { FormTemplateGridProps } from "./types";
 import EmptyFormTemplateFallback from "../EmptyFormTemplateFallback";
 import FormTemplateGridCard from "@/features/form/components/_cards/FormTemplateGridCard";
-import { manageFormTemplatesDropdownOptions } from "@/shared/constants/options/dropdown/templates/manageFormTemplatesDropdown.options";
+import { manageFormTemplatesDropdownOptions } from "@/features/templates/constants/manageFormTemplatesDropdown.options";
 
 const FormTemplateGrid: React.FC<FormTemplateGridProps> = ({
   formTemplates,

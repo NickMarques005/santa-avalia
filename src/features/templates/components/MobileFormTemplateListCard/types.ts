@@ -1,5 +1,5 @@
 import { EditFormTemplateItem } from "@/features/templates/types/template-form.types";
-import { ManageTemplatesOption } from "@/shared/constants/options/dropdown/templates/manageTemplatesDropdown.options";
+import { ManageTemplatesOption } from "@/features/templates/constants/manageTemplatesDropdown.options";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 
 export interface MobileFormTemplateListCardProps {

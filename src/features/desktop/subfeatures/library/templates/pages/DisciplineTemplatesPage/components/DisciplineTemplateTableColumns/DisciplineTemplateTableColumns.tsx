@@ -5,10 +5,10 @@ import MuiTableCellContent from "@/shared/mui/components/table/MuiTableCellConte
 import CustomBadge from "@/shared/components/primitives/badge/CustomBadge";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
 import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
-import { ManageTemplatesOption } from "@/shared/constants/options/dropdown/templates/manageTemplatesDropdown.options";
+import { ManageTemplatesOption } from "@/features/templates/constants/manageTemplatesDropdown.options";
 import styles from "./DisciplineTemplateTableColumns.module.scss";
 import DisciplineTemplateNameCell from "./components/DisciplineTemplateNameCell";
-import { manageDisciplineTemplatesDropdownOptions } from "@/shared/constants/options/dropdown/templates/manageDisciplineTemplatesDropdown.options";
+import { manageDisciplineTemplatesDropdownOptions } from "@/features/templates/constants/manageDisciplineTemplatesDropdown.options";
 
 interface DisciplineTemplateColumnsHandlers {
   onMenuAction?: (

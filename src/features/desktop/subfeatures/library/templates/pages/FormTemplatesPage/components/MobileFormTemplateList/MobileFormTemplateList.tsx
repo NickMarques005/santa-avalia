@@ -5,7 +5,7 @@ import styles from "./MobileFormTemplateList.module.scss";
 import EmptyFormTemplateFallback from "@/features/desktop/subfeatures/library/templates/pages/FormTemplatesPage/components/EmptyFormTemplateFallback";
 import { MobileFormTemplateListProps } from "./types";
 import MobileFormTemplateListCard from "@/features/templates/components/MobileFormTemplateListCard";
-import { manageFormTemplatesDropdownOptions } from "@/shared/constants/options/dropdown/templates/manageFormTemplatesDropdown.options";
+import { manageFormTemplatesDropdownOptions } from "@/features/templates/constants/manageFormTemplatesDropdown.options";
 
 const MobileFormTemplateList: React.FC<MobileFormTemplateListProps> = ({
   formTemplates,

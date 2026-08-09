@@ -1,4 +1,4 @@
-import { EventResourceActionType } from "@/shared/constants/options/dropdown/event/eventResourceActionDropdown.options";
+import { EventResourceActionType } from "@/features/events/constants/eventResourceActionDropdown.options";
 
 export const useCreateEventResource = () => {
   const handleCreateEventResource = (resourceType: EventResourceActionType) => {

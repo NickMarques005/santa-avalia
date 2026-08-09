@@ -1,10 +1,10 @@
 import { useMemo } from "react";
 import { useSorter } from "@/shared/hooks/controls/useSorter";
 import { useFilter } from "@/shared/hooks/controls/useFilter";
-import { TemplateSortType } from "@/shared/constants/options/dropdown/templates/templateSortDropdown.options";
+import { TemplateSortType } from "@/features/templates/constants/templateSortDropdown.options";
 import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
 import { TemplateOwnershipFilter } from "@/features/templates/types/template-ownership.types";
-import { getTemplateOwnershipOptions } from "@/shared/constants/options/dropdown/templates/templateOwnership.options";
+import { getTemplateOwnershipOptions } from "@/features/templates/constants/templateOwnership.options";
 
 interface UseDisciplineTemplatesControlsParams {
   items: TemplateDiscipline[];

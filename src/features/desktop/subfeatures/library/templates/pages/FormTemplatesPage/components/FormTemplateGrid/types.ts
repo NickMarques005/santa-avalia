@@ -1,5 +1,5 @@
 import { EditFormTemplateItem } from "@/features/templates/types/template-form.types";
-import { ManageFormTemplatesOption } from "@/shared/constants/options/dropdown/templates/manageFormTemplatesDropdown.options";
+import { ManageFormTemplatesOption } from "@/features/templates/constants/manageFormTemplatesDropdown.options";
 
 export interface FormTemplateGridProps {
   formTemplates: EditFormTemplateItem[];

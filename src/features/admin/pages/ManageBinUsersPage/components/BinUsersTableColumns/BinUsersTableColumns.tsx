@@ -19,7 +19,7 @@ import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox"
 import {
   getSelectionOptions,
   SelectionActionType,
-} from "@/shared/constants/options/dropdown/ui/selectionDropdown.options";
+} from "@/features/admin/constants/selectionDropdown.options";
 import { PiSelectionBold } from "react-icons/pi";
 import { getInitials } from "@/shared/utils/string/getInitials";
 

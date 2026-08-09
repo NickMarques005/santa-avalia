@@ -4,7 +4,7 @@ import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown"
 import styles from "./QuestionFieldTitleHeader.module.scss";
 import { QuestionFieldTitleHeaderProps } from "./types";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
-import { builderFieldTypeSelectDropdownOptions } from "@/shared/constants/options/dropdown/form-builder/builderFieldTypeSelectDropdown.options";
+import { builderFieldTypeSelectDropdownOptions } from "@/features/form-builder/constants/builderFieldTypeSelectDropdown.options";
 import AutoExpandTextarea from "@/shared/components/controls/textarea/AutoExpandTextArea";
 import { getRequiredIcon } from "@/features/form-builder/helpers/question/requiredQuestionHelpers";
 import { useFormContentFeature } from "@/features/form-builder/contexts/FormContentFeatureContext";

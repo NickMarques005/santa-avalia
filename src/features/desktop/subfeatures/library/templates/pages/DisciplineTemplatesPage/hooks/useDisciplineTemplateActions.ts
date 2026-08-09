@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
-import { ManageDisciplineTemplateOption } from "@/shared/constants/options/dropdown/templates/manageDisciplineTemplatesDropdown.options";
+import { ManageDisciplineTemplateOption } from "@/features/templates/constants/manageDisciplineTemplatesDropdown.options";
 
 export function useDisciplineTemplateActions() {
   // Item aguardando seleção de evento — abre o seletor quando setado,

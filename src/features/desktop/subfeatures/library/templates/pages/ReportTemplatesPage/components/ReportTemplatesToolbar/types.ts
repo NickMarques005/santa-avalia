@@ -1,4 +1,4 @@
-import { TemplateSortType } from "@/shared/constants/options/dropdown/templates/templateSortDropdown.options";
+import { TemplateSortType } from "@/features/templates/constants/templateSortDropdown.options";
 
 type Actions = {
 };

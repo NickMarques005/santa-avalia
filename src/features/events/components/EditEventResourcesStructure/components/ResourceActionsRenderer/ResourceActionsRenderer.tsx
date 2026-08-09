@@ -12,7 +12,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import {
   eventResourceActionDropdownOptions,
   EventResourceActionType,
-} from "@/shared/constants/options/dropdown/event/eventResourceActionDropdown.options";
+} from "@/features/events/constants/eventResourceActionDropdown.options";
 import { EditResourceTabType } from "@/shared/constants/options/tabs/event/editResourceTab.options";
 
 interface ResourceActionsRendererProps {

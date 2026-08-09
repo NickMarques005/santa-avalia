@@ -2,8 +2,8 @@ import React from 'react';
 import SelectDropdown from '@/shared/components/overlay/dropdown/SelectDropdown';
 import styles from './NextEventsControls.module.scss';
 import { NextEventsControlsProps } from './types';
-import { nextEventFilterDropdownOptions } from '@/shared/constants/options/dropdown/event/nextEventFilterDropdown.options';
-import { nextEventSorterDropdownOptions } from '@/shared/constants/options/dropdown/event/nextEventSorterDropdown.options';
+import { nextEventFilterDropdownOptions } from '@/features/events/constants/nextEventFilterDropdown.options';
+import { nextEventSorterDropdownOptions } from '@/features/events/constants/nextEventSorterDropdown.options';
 import { FaFilter, FaArrowDownWideShort } from "react-icons/fa6";
 const NextEventsControls: React.FC<NextEventsControlsProps> = ({
   sortBy,

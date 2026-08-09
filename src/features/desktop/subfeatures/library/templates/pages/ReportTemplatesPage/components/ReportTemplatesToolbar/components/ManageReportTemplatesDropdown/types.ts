@@ -1,4 +1,4 @@
-import { ManageReportTemplatesOption } from "@/shared/constants/options/dropdown/templates/manageReportTemplatesDropdown.options";
+import { ManageReportTemplatesOption } from "@/features/templates/constants/manageReportTemplatesDropdown.options";
 
 export interface ManageReportTemplatesDropdownProps {
   onManageAction: (value: ManageReportTemplatesOption) => void;

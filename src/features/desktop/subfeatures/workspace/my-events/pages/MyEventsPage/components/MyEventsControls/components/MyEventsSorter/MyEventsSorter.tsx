@@ -1,4 +1,4 @@
-import { myEventSorterDropdownOptions } from "@/shared/constants/options/dropdown/event/myEventSorterDropdown.options";
+import { myEventSorterDropdownOptions } from "@/features/events/constants/myEventSorterDropdown.options";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import { SorterControls } from "@/shared/types/controls/control.types";
 import { MdSort } from "react-icons/md";

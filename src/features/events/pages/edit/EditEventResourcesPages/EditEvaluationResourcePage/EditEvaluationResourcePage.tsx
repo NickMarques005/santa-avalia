@@ -9,11 +9,11 @@ import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown"
 import {
   EvaluationStatusDropdownOption,
   evaluationStatusDropdownOptions,
-} from "@/shared/constants/options/dropdown/evaluation/evaluationStatusDropdown.options";
+} from "@/features/evaluations/constants/evaluationStatusDropdown.options";
 import {
   evaluationResourceActionDropdownOptions,
   EvaluationResourceActionType,
-} from "@/shared/constants/options/dropdown/evaluation/evaluationResourceActionDropdown.options";
+} from "@/features/evaluations/constants/evaluationResourceActionDropdown.options";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import InfoMessageBalloon from "@/shared/components/overlay/balloon/InfoMessageBalloon";

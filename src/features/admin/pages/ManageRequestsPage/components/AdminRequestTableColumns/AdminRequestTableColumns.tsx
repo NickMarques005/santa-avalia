@@ -34,7 +34,7 @@ import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox"
 import {
   getSelectionOptions,
   SelectionActionType,
-} from "@/shared/constants/options/dropdown/ui/selectionDropdown.options";
+} from "@/features/admin/constants/selectionDropdown.options";
 
 const TYPE_ICON_MAP: Record<RequestType, IconType> = {
   account_validation: LuMail,

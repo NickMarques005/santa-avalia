@@ -10,7 +10,7 @@ import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown"
 import {
   builderSectionCardActionDropdownOptions,
   SectionActionValue,
-} from "@/shared/constants/options/dropdown/form-builder/builderSectionCardActionDropdown.options";
+} from "@/features/form-builder/constants/builderSectionCardActionDropdown.options";
 import BuilderDropIndicator from "../../../../../components/drop/BuilderDropIndicator";
 import AutoExpandTextarea from "@/shared/components/controls/textarea/AutoExpandTextArea";
 import { useFormBuilderCollapse } from "@/features/form-builder/contexts/FormBuilderCollapseContext";

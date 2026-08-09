@@ -2,7 +2,7 @@ import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown/
 import {
   manageReportTemplatesDropdownOptions,
   ManageReportTemplatesOption,
-} from "@/shared/constants/options/dropdown/templates/manageReportTemplatesDropdown.options";
+} from "@/features/templates/constants/manageReportTemplatesDropdown.options";
 import { ManageReportTemplatesDropdownProps } from "./types";
 import { TbSettings2 } from "react-icons/tb";
 

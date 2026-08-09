@@ -3,8 +3,8 @@ import SelectDropdown from '@/shared/components/overlay/dropdown/SelectDropdown'
 import SearchDynamicInputField from '@/shared/components/controls/input/SearchDynamicInputField';
 import styles from './CompletedEventsControls.module.scss';
 import { CompletedEventsControlsProps } from './types';
-import { completedEventFilterDropdownOptions } from '@/shared/constants/options/dropdown/event/completedEventFilterDropdown.options';
-import { completedEventSorterDropdownOptions } from '@/shared/constants/options/dropdown/event/completedEventSorterDropdown.options';
+import { completedEventFilterDropdownOptions } from '@/features/events/constants/completedEventFilterDropdown.options';
+import { completedEventSorterDropdownOptions } from '@/features/events/constants/completedEventSorterDropdown.options';
 import HorizontalScrollSlider from '@/shared/components/media/slider/HorizontalScrollSlider/HorizontalScrollSlider';
 import { FaFilter, FaArrowDownWideShort } from "react-icons/fa6";
 const CompletedEventsControls: React.FC<CompletedEventsControlsProps> = ({

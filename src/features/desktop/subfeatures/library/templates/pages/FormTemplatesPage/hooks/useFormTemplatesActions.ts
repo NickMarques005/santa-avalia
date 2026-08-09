@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { EditFormTemplateItem } from "@/features/templates/types/template-form.types";
-import { ManageFormTemplatesOption } from "@/shared/constants/options/dropdown/templates/manageFormTemplatesDropdown.options";
+import { ManageFormTemplatesOption } from "@/features/templates/constants/manageFormTemplatesDropdown.options";
 
 // Handler único de ações de FormTemplates. Cobre tanto o clique direto no
 // card (que dispara "view" manualmente) quanto o ActionDropdown — o

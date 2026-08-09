@@ -9,11 +9,11 @@ import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown"
 import {
   reportFormatDropdownOptions,
   ReportFormatDropdownOption,
-} from "@/shared/constants/options/dropdown/report/reportFormatDropdown.options";
+} from "@/features/reports/constants/reportFormatDropdown.options";
 import {
   reportResourceActionDropdownOptions,
   ReportResourceActionType,
-} from "@/shared/constants/options/dropdown/report/reportResourceActionDropdown.options";
+} from "@/features/reports/constants/reportResourceActionDropdown.options";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import InfoMessageBalloon from "@/shared/components/overlay/balloon/InfoMessageBalloon";

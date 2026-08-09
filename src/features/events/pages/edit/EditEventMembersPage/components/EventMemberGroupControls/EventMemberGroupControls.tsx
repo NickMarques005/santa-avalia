@@ -2,8 +2,8 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import { FC, useCallback } from "react";
 import styles from "./EventMemberGroupControls.module.scss";
 import { EventMemberGroupControlsProps } from "./types";
-import { defaultOrganizerActionDropdownOptions } from "@/shared/constants/options/dropdown/event/eventOrganizerActionDropdown.options";
-import { defaultMemberActionDropdownOptions } from "@/shared/constants/options/dropdown/event/eventMemberActionDropdown.options";
+import { defaultOrganizerActionDropdownOptions } from "@/features/events/constants/eventOrganizerActionDropdown.options";
+import { defaultMemberActionDropdownOptions } from "@/features/events/constants/eventMemberActionDropdown.options";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import { FaUserPlus } from "react-icons/fa6";
 

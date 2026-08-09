@@ -1,5 +1,5 @@
 import { AUTH_ENDPOINTS } from '@/shared/constants/url/server/endpoints';
-import { Request_CreateSessionArgs } from '@/shared/types/api/services/authService.types';
+import { Request_CreateSessionArgs } from '@/features/auth/types/authService.types';
 import { useRequestMutation } from '@/resources/api/useRequestMutation';
 import { Response } from '@/shared/types/api/response.types';
 

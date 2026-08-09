@@ -1,4 +1,4 @@
-import { NotificationStructure } from "../../../../features/notifications/types/notification.types";
+import { NotificationStructure } from "@/features/notifications/types/notification.types";
 
 export interface NotificationsMeta {
   total: number;

@@ -1,6 +1,6 @@
 
 import { AUTH_ENDPOINTS } from '@/shared/constants/url/server/endpoints';
-import { Request_SignUpArgs } from '@/shared/types/api/services/authService.types';
+import { Request_SignUpArgs } from '@/features/auth/types/authService.types';
 import { useRequestMutation } from '@/resources/api/useRequestMutation';
 import { Response } from '@/shared/types/api/response.types';
 

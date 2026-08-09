@@ -1,6 +1,6 @@
 
-import { SSOCredentials } from "../../auth/authProvider.types";
-import { UserRole } from "../../auth/userRole.types";
+import { SSOCredentials } from "@/shared/types/auth/authProvider.types";
+import { UserRole } from "@/shared/types/auth/userRole.types";
 
 export interface Request_SignUpArgs {
     name: string;

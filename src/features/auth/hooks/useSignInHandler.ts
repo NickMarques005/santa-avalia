@@ -6,7 +6,7 @@ import { useDesktopNavigation } from "@/shared/hooks/navigation/nav-types/useDes
 import { SignInFormState } from "@/shared/types/auth/authForm.types";
 import { isFirebaseError } from "@/shared/types/type-guards/isFirebaseError";
 import { useLoading } from "@/shared/hooks/loading/useLoading";
-import { Request_CheckUserAccountArgs } from "@/shared/types/api/services/authService.types";
+import { Request_CheckUserAccountArgs } from "@/features/auth/types/authService.types";
 import { UserRole } from "@/shared/types/auth/userRole.types";
 import { LoadingStructure } from "@/shared/types/components/loading.types";
 import { isDefaultRequestError } from "@/shared/types/type-guards/isRequestError";

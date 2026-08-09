@@ -1,5 +1,5 @@
 import { BaseNavSidebarSection } from "@/shared/components/navigation/nav-bar/BaseNavSidebar/types";
-import { settingsSidebarOptions } from "@/shared/constants/options/sidebar/SettingsSidebar.options";
+import { settingsSidebarOptions } from "@/features/settings/constants/SettingsSidebar.options";
 
 export const settingsNavSidebarSections: BaseNavSidebarSection[] = settingsSidebarOptions.map((group) => ({
   title: group.title,

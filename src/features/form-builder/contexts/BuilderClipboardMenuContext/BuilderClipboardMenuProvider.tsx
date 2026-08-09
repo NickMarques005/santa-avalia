@@ -15,7 +15,7 @@ import {
   buildClipboardMenuActions,
   determineContextType,
   getClipboardItemType,
-} from "@/shared/constants/options/menu/builder/builderClipboardMenu.options";
+} from "@/features/form-builder/constants/builderClipboardMenu.options";
 import { FormContentType } from "@/features/form/types/form-content.types";
 import { useMoveToSection } from "../../hooks/builder-item/useMoveToSection";
 

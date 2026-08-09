@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useLocation } from "react-router-dom";
-import { settingsSidebarOptions } from "@/shared/constants/options/sidebar/SettingsSidebar.options";
+import { settingsSidebarOptions } from "@/features/settings/constants/SettingsSidebar.options";
 
 export interface ActiveSettingsNavItem {
   groupTitle?: string;

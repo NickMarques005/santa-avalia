@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useAdminUserManagementService } from "@/shared/hooks/api/admin/userManagement/useAdminUserManagementService";
+import { useAdminUserManagementService } from "@/features/admin/hooks/useAdminUserManagementService";
 import { useAdminUserFilters } from "./useAdminUserFilters";
 import { useAdminUserPagination } from "./useAdminUserPagination";
 import { LuCircleCheck, LuCircleX, LuClock, LuGlobe } from "react-icons/lu";

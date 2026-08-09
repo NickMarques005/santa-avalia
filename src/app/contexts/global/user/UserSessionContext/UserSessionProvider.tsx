@@ -1,6 +1,6 @@
 import { ReactNode, useState, useCallback } from "react";
 import { UserSessionContext } from "./UserSessionContext";
-import { useSettingsUserSessionService } from "@/shared/hooks/api/settings/useSettingsUserSessionService";
+import { useSettingsUserSessionService } from "@/features/settings/hooks/useSettingsUserSessionService";
 import { UserSession } from "@/features/user/types/session.types";
 import { useLoading } from "@/shared/hooks/loading/useLoading";
 

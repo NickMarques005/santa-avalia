@@ -4,8 +4,8 @@ import type { AvailableEventCategory } from "./useAvailableEventControls";
 import { PAGE_SIZE } from "./useAvailableEventControls";
 import type { CategoryItem } from "@/shared/types/controls/category.types";
 import { FaCircleCheck, FaGlobe, FaPenToSquare } from "react-icons/fa6";
-import { useAvailableEventsService } from "@/shared/hooks/api/event/useAvailableEventsService";
-import { useAvailableEventsHighlightsService } from "@/shared/hooks/api/event/useAvailableEventHighlightsService";
+import { useAvailableEventsService } from "@/features/events/hooks/useAvailableEventsService";
+import { useAvailableEventsHighlightsService } from "@/features/events/hooks/useAvailableEventHighlightsService";
 
 export function useAvailableEventsPageBehavior() {
   const controls = useAvailableEventControls();

@@ -1,7 +1,7 @@
 import React from "react";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
-import { useMyEventsService } from "@/shared/hooks/api/event/useMyEventsService";
-import { useMyCalendarEventsService } from "@/shared/hooks/api/event/useMyCalendarEventsService";
+import { useMyEventsService } from "@/features/events/hooks/useMyEventsService";
+import { useMyCalendarEventsService } from "@/features/events/hooks/useMyCalendarEventsService";
 import styles from "./MyEventsPage.module.scss";
 import { MyEventsHeader } from "./components/MyEventsHeader";
 import MyEventsControls from "./components/MyEventsControls";

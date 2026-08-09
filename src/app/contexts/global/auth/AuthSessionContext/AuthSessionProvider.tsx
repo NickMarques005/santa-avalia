@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AuthSessionContext } from "./AuthSessionContext";
 import { AuthSessionContextType } from "./types";
-import { useUserService } from "@/shared/hooks/api/user/useUserService";
+import { useUserService } from "@/features/user/hooks/useUserService";
 
 export const AuthSessionProvider = ({ children }: { children: React.ReactNode }) => {
   const [isSessionExpired, setSessionExpired] = useState(false);

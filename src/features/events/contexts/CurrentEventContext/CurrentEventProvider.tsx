@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { CurrentEventContext } from "./CurrentEventContext";
-import useCurrentMyEventService from "@/shared/hooks/api/event/useCurrentMyEventService";
+import useCurrentMyEventService from "@/features/events/hooks/useCurrentMyEventService";
 import { CurrentEventProviderProps } from "./types";
 
 export const CurrentEventProvider: React.FC<CurrentEventProviderProps> = ({

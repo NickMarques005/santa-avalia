@@ -3,7 +3,7 @@ import { useModalManager } from "@/app/contexts/global/ui/ModalManagerContext";
 import { useEffect, useRef, useState } from "react";
 import { isFirebaseError } from "@/shared/types/type-guards/isFirebaseError";
 import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
-import { useAuthService } from "@/shared/hooks/api/auth/useAuthService";
+import { useAuthService } from "@/features/auth/hooks/useAuthService";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { firebaseProviderService } from "@/resources/firebase/services/FirebaseProviderService";
 import { ShowPasswordState } from "@/shared/types/auth/authForm.types";

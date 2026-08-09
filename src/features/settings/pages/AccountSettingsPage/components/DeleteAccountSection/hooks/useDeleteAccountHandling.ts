@@ -1,6 +1,6 @@
 import { useLoading } from "@/shared/hooks/loading/useLoading";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
-import { useDeleteAccount as useDeleteAccountMutation } from "@/resources/api/services/settings/account";
+import { useDeleteAccount as useDeleteAccountMutation } from "@/features/settings/services/account";
 import { isDefaultRequestError } from "@/shared/types/type-guards/isRequestError";
 import { useFormValidation } from "@/features/form/hooks/useFormValidation";
 import { settingsDeleteAccountSchema } from "@/shared/constants/validations/settings/settingsAccountSchema";

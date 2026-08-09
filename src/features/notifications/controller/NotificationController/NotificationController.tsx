@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type RefObject } from "react";
-import { useNotificationsService } from "@/shared/hooks/api/notifications/useNotificationsService";
+import { useNotificationsService } from "@/features/notifications/hooks/useNotificationsService";
 import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
 import UserNotificationsPopover from "../../components/UserNotificationsPopover";
 import type { Placement } from "@floating-ui/react";

@@ -3,7 +3,7 @@ import { AuthContext } from './AuthContext';
 import { useLoading } from '@/shared/hooks/loading/useLoading';
 import { firebaseAuthService } from '@/resources/firebase/services/FirebaseAuthService';
 import { useRequestToast } from '@/shared/hooks/toast/useRequestToast';
-import { useAuthService } from '@/shared/hooks/api/auth/useAuthService';
+import { useAuthService } from '@/features/auth/hooks/useAuthService';
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const authLoading = useLoading();

@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useUser } from "@/app/contexts/global/user/UserContext";
-import { useStaticPopupsService } from "@/shared/hooks/api/popups/useStaticPopupsService";
+import { useStaticPopupsService } from "@/features/ui/popup/hooks/useStaticPopupsService";
 
 export interface UseWelcomePopupBehaviorReturn {
   shouldShow: boolean;

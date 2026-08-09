@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useGetTemplateDisciplines } from "@/resources/api/services/template/discipline";
+import { useGetTemplateDisciplines } from "@/features/templates/services/discipline";
 import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
 
 export function useTemplateDisciplinesForEventCreation({

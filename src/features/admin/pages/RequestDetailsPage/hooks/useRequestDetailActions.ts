@@ -1,8 +1,8 @@
 import { useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useApproveRequest } from "@/resources/api/services/admin/requests/useApproveRequest.api";
-import { useRejectRequest } from "@/resources/api/services/admin/requests/useRejectRequest.api";
-import { useDeleteAdminRequest } from "@/resources/api/services/admin/requests/useDeleteAdminRequest.api";
+import { useApproveRequest } from "@/features/admin/services/requests/useApproveRequest.api";
+import { useRejectRequest } from "@/features/admin/services/requests/useRejectRequest.api";
+import { useDeleteAdminRequest } from "@/features/admin/services/requests/useDeleteAdminRequest.api";
 import { useRequestRejectForm } from "@/features/admin/hooks/useRequestRejectForm";
 
 interface UseRequestDetailActionsParams {

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useLoading } from "@/shared/hooks/loading/useLoading";
 import { isDefaultRequestError } from "@/shared/types/type-guards/isRequestError";
-import { useReactivationAccountService } from "@/shared/hooks/api/auth/useReactivationAccountService";
+import { useReactivationAccountService } from "@/features/auth/hooks/useReactivationAccountService";
 
 type ConfirmStatus = "idle" | "sent" | "expired" | "used" | "invalid";
 

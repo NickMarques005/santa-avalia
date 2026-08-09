@@ -1,4 +1,4 @@
-import { useProfileService } from "@/shared/hooks/api/user/useProfileService";
+import { useProfileService } from "@/features/user/hooks/useProfileService";
 import { useMemo } from "react";
 
 export const useViewedProfileFetcher = (decodedUsername: string | null) => {

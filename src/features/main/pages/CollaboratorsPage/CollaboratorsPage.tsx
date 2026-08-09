@@ -2,7 +2,7 @@ import React, { useCallback, useMemo } from "react";
 import styles from "./CollaboratorsPage.module.scss";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
-import { useCollaboratorService } from "@/shared/hooks/api/user/useCollaboratorsService";
+import { useCollaboratorService } from "@/features/user/hooks/useCollaboratorsService";
 import useUserProfileHandling from "./hooks/useUserProfileHandling";
 import UserProfileGrid from "./components/UserProfileGrid";
 import SearchContentBalloon from "@/shared/components/overlay/balloon/SearchContentBalloon";

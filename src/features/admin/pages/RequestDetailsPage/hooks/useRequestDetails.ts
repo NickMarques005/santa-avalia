@@ -1,4 +1,4 @@
-import { useGetAdminRequestById } from "@/resources/api/services/admin/requests/useGetAdminRequestById.api";
+import { useGetAdminRequestById } from "@/features/admin/services/requests/useGetAdminRequestById.api";
 import { RequestData } from "@/features/request/types/request.types";
 
 interface UseRequestDetailsReturn {

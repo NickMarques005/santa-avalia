@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { UserData } from "@/features/user/types/user.types";
-import { useUserService } from "@/shared/hooks/api/user/useUserService";
+import { useUserService } from "@/features/user/hooks/useUserService";
 import { Response } from "@/shared/types/api/response.types";
 import { UserContext } from "./UserContext";
 import { GetUserMeta } from "@/shared/types/api/payloads/user.payloads";

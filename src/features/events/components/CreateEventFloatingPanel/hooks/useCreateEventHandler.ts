@@ -5,7 +5,7 @@ import {
   CreateEventFormValues,
   createEventSchema,
 } from "@/shared/constants/validations/event/create/createEventSchema";
-import useEventCreationService from "@/shared/hooks/api/event/useEventCreationService";
+import useEventCreationService from "@/features/events/hooks/useEventCreationService";
 import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";

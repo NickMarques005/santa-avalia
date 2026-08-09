@@ -1,8 +1,8 @@
 import { ProviderId } from "@/shared/types/auth/authProvider.types";
 import { useOAuthProviderLinker } from "./useOAuthProviderLinker";
-import { useSettingsLoginMethodsService } from "@/shared/hooks/api/settings/useSettingsLoginMethodsService";
+import { useSettingsLoginMethodsService } from "@/features/settings/hooks/useSettingsLoginMethodsService";
 import { firebaseProviderService } from "@/resources/firebase/services/FirebaseProviderService";
-import { useAuthService } from "@/shared/hooks/api/auth/useAuthService";
+import { useAuthService } from "@/features/auth/hooks/useAuthService";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useLinkEmailPasswordModalLinker } from "./useEmailPasswordModaLinker";
 import { useLoginMethods } from "@/app/contexts/global/user/LoginMethodsContext";

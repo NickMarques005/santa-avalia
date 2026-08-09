@@ -4,7 +4,7 @@ import { useLoading } from "@/shared/hooks/loading/useLoading";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { settingsAccountValidationSchema } from "@/shared/constants/validations/settings/settingsAccountSchema";
 import { isDefaultRequestError } from "@/shared/types/type-guards/isRequestError";
-import { useChangeUsername } from "@/resources/api/services/settings/account";
+import { useChangeUsername } from "@/features/settings/services/account";
 import { UserData } from "@/features/user/types/user.types";
 
 type Values = { username: string };

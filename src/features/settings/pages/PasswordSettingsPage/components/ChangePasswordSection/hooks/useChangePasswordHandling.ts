@@ -4,9 +4,9 @@ import { changePasswordSchema } from "@/shared/constants/validations/settings/se
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
-import { useSettingsPasswordService } from "@/shared/hooks/api/settings/useSettingsPasswordService";
+import { useSettingsPasswordService } from "@/features/settings/hooks/useSettingsPasswordService";
 import { isFirebaseError } from "@/shared/types/type-guards/isFirebaseError";
-import { useUserService } from "@/shared/hooks/api/user/useUserService";
+import { useUserService } from "@/features/user/hooks/useUserService";
 
 export const useChangePasswordHandling = () => {
   const { success, error } = useRequestToast();

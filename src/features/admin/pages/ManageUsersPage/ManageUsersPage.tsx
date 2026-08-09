@@ -19,7 +19,7 @@ import { textHighlight } from "@/shared/utils/string/textHighlight";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import ChooseExportThemeFloatingPanel from "@/features/export/components/ChooseExportThemeFloatingPanel";
 import { useAdminUserSelection } from "./hooks/useAdminUserSelection";
-import { useGetPendingAdminRequestCount } from "@/resources/api/services/admin/requests/useGetPendingAdminRequestCount.api";
+import { useGetPendingAdminRequestCount } from "@/features/admin/services/requests/useGetPendingAdminRequestCount.api";
 
 const ManageUsersPage: React.FC = () => {
   const { isTabletDown, isMobileLargeDown } = useResponsive();

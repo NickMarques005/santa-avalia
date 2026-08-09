@@ -2,7 +2,7 @@ import { ReactNode, useEffect, useState } from "react";
 import { LoginMethodsContext } from "./LoginMethodsContext";
 import { LoginMethodsContextType } from "./types";
 import { ProviderId } from "@/shared/types/auth/authProvider.types";
-import { useSettingsLoginMethodsService } from "@/shared/hooks/api/settings/useSettingsLoginMethodsService";
+import { useSettingsLoginMethodsService } from "@/features/settings/hooks/useSettingsLoginMethodsService";
 import { useUser } from "../UserContext";
 
 interface Props {

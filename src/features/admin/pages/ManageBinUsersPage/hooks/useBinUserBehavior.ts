@@ -1,4 +1,4 @@
-import { useAdminUsersBinService } from "@/shared/hooks/api/admin/usersBin/useAdminUsersBinService";
+import { useAdminUsersBinService } from "@/features/admin/hooks/useAdminUsersBinService";
 import { useBinUserFilters } from "./useBinUserFilters";
 import { useBinUserPagination } from "./useBinUserPagination";
 

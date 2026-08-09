@@ -5,7 +5,7 @@ import { useUser } from "@/app/contexts/global/user/UserContext";
 import {
   useGetNotificationUnreadCount,
   NOTIFICATION_UNREAD_COUNT_QUERY_KEY,
-} from "@/resources/api/services/notification/useGetNotificationUnreadCount.api";
+} from "@/features/notifications/services/useGetNotificationUnreadCount.api";
 import { useSocket } from "../../realtime/SocketContext";
 import { NotificationData } from "@/features/notifications/types/notification.types";
 import type { Response } from "@/shared/types/api/response.types";

@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { CurrentEventViewContext } from "./CurrentEventViewContext";
 import type { CurrentEventViewProviderProps } from "./types";
-import { useEventViewService } from "@/shared/hooks/api/event/useEventViewService";
+import { useEventViewService } from "@/features/events/hooks/useEventViewService";
 
 export const CurrentEventViewProvider: React.FC<
   CurrentEventViewProviderProps

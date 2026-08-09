@@ -1,6 +1,6 @@
 import { firebaseProviderService } from "@/resources/firebase/services/FirebaseProviderService";
-import { useAuthService } from "@/shared/hooks/api/auth/useAuthService";
-import { useSettingsLoginMethodsService } from "@/shared/hooks/api/settings/useSettingsLoginMethodsService";
+import { useAuthService } from "@/features/auth/hooks/useAuthService";
+import { useSettingsLoginMethodsService } from "@/features/settings/hooks/useSettingsLoginMethodsService";
 import { ProviderId } from "@/shared/types/auth/authProvider.types";
 
 export const useOAuthProviderLinker = () => {

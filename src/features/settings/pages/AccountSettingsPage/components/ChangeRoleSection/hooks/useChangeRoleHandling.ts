@@ -5,7 +5,7 @@ import { useState, useMemo, useCallback } from "react";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useLoading } from "@/shared/hooks/loading/useLoading";
 import { isDefaultRequestError } from "@/shared/types/type-guards/isRequestError";
-import { useRequestCreationService } from "@/shared/hooks/api/requests/useRequestCreationService";
+import { useRequestCreationService } from "@/features/request/hooks/useRequestCreationService";
 
 export const useChangeRoleHandling = () => {
   const { user } = useUser();

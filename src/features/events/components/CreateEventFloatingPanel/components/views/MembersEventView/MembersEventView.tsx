@@ -8,7 +8,7 @@ import ContentGroup from "@/shared/components/composition/group/ContentGroup";
 import { FcContacts, FcDataConfiguration } from "react-icons/fc";
 import { CreateEventFormValues } from "@/shared/constants/validations/event/create/createEventSchema";
 import useSelectMembersBehavior from "./hooks/useSelectMembersBehavior";
-import useGetUsersForMembershipService from "@/shared/hooks/api/event/useGetUserForEventMembershipService";
+import useGetUsersForMembershipService from "@/features/events/hooks/useGetUserForEventMembershipService";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import EventOrganizerList from "./components/EventOrganizerList";
 

@@ -1,5 +1,5 @@
 import { ManageTemplatesOption } from "@/features/templates/constants/manageTemplatesDropdown.options";
-import { TemplatesTabType } from "@/shared/constants/options/tabs/template/desktopTemplatesTab.options";
+import { TemplatesTabType } from "@/features/templates/constants/desktopTemplatesTab.options";
 
 interface SearchProps {
   value: string;

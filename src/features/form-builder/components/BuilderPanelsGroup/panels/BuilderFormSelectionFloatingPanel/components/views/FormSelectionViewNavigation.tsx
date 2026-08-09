@@ -4,7 +4,7 @@ import { useInternalNavigation } from "@/app/contexts/navigation/InternalNavigat
 import RecentFormsView from "./RecentFormsView";
 import EventFormsView from "./EventFormsView";
 import GoogleFormsView from "./GoogleFormsView";
-import { FormSelectionTabType } from "@/shared/constants/options/tabs/form-builder/importQuestionTab.options";
+import { FormSelectionTabType } from "@/features/form-builder/constants/importQuestionTab.options";
 
 interface FormSelectionViewNavigationProps {
   activeTab: FormSelectionTabType;

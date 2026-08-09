@@ -1,4 +1,4 @@
-import { createEventTabOptions, CreateEventTabType } from "@/shared/constants/options/tabs/event/createEventTab.options";
+import { createEventTabOptions, CreateEventTabType } from "@/features/events/constants/createEventTab.options";
 import React, { useEffect, useMemo } from "react";
 import GeneralEventView from "./GeneralEventView";
 import ProjectsEventView from "./ProjectsEventView";

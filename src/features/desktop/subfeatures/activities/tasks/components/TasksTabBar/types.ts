@@ -1,4 +1,4 @@
-import { TasksTabType } from "@/shared/constants/options/tabs/tasks/desktopTasksTab.options";
+import { TasksTabType } from "@/features/tasks/constants/desktopTasksTab.options";
 
 export interface TasksTabBarProps {
   currentView: TasksTabType;

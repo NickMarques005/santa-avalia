@@ -1,4 +1,4 @@
-import { TemplatesTabType } from "@/shared/constants/options/tabs/template/desktopTemplatesTab.options";
+import { TemplatesTabType } from "@/features/templates/constants/desktopTemplatesTab.options";
 import { TemplatesNavigationCardsProps } from "./types";
 import NavigationCardToggleGroup from "@/shared/components/navigation/nav-bar/NavigationCardToggleGroup/NavigationCardToggleGroup";
 import { templatesNavigationOptions } from "../../constants/templatesNavigation.options";

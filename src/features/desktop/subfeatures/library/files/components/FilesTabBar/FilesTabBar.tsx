@@ -1,7 +1,7 @@
 import {
   desktopFilesTabOptions,
   FilesTabType,
-} from "@/shared/constants/options/tabs/archives/desktopFilesTab.options";
+} from "@/features/desktop/constants/desktopFilesTab.options";
 import { FilesTabBarProps } from "./types";
 import BaseTabsBar from "@/shared/components/navigation/tab/BaseTabsBar";
 

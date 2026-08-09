@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
-import { TemplatesTabType } from "@/shared/constants/options/tabs/template/desktopTemplatesTab.options";
+import { TemplatesTabType } from "@/features/templates/constants/desktopTemplatesTab.options";
 import { useTabRouteNavigation } from "@/shared/hooks/navigation/tabs/useTabRouteNavigation";
 
 const templatesTabMapping: Record<TemplatesTabType, string> = {

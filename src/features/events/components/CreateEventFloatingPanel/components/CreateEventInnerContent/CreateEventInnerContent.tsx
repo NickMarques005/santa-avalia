@@ -5,7 +5,7 @@ import { useCreateEventForm } from "@/features/desktop/contexts/CreateEventConte
 import { useCreateEventHandler } from "../../hooks/useCreateEventHandler";
 import CreateEventTabBar from "../CreateEventTabBar";
 import CreateEventViewNavigation from "../views";
-import { CreateEventTabType } from "@/shared/constants/options/tabs/event/createEventTab.options";
+import { CreateEventTabType } from "@/features/events/constants/createEventTab.options";
 import { useTabNavigation } from "@/shared/hooks/internal-navigation/useTabNavigation";
 import { InternalNavigationProvider } from "@/app/contexts/navigation/InternalNavigationContext/InternalNavigationProvider";
 import { HiOutlineSparkles } from "react-icons/hi2";

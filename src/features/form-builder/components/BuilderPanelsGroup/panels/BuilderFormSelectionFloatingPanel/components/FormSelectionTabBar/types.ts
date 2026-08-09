@@ -1,4 +1,4 @@
-import { FormSelectionTabType } from "@/shared/constants/options/tabs/form-builder/importQuestionTab.options";
+import { FormSelectionTabType } from "@/features/form-builder/constants/importQuestionTab.options";
 
 export interface FormSelectionTabBarProps {
     activeTab: FormSelectionTabType;

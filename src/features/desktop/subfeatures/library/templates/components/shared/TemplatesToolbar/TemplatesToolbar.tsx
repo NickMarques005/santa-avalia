@@ -2,7 +2,7 @@ import React from "react";
 import BaseToolbar from "@/shared/components/composition/toolbar/BaseToolbar";
 import ToolbarRow from "@/shared/components/composition/toolbar/ToolbarRow";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
-import { TemplatesTabType } from "@/shared/constants/options/tabs/template/desktopTemplatesTab.options";
+import { TemplatesTabType } from "@/features/templates/constants/desktopTemplatesTab.options";
 
 import styles from "./TemplatesToolbar.module.scss";
 import CreateTemplateButton from "../CreateTemplateButton";

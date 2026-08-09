@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./PrintTypeBox.module.scss";
 import { PrintTypeBoxProps } from "./types";
-import { PRINT_TYPE_MAP } from "@/shared/constants/options/print/printTypeMap.options";
+import { PRINT_TYPE_MAP } from "@/features/print/constants/printTypeMap.options";
 const PrintTypeBox: React.FC<PrintTypeBoxProps> = ({
   type
 }) => {

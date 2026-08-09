@@ -2,7 +2,7 @@ import React from "react";
 import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
 import { BuilderFormSelectionFloatingPanelProps } from "./types";
 import { InternalNavigationProvider } from "@/app/contexts/navigation/InternalNavigationContext/InternalNavigationProvider";
-import { FormSelectionTabType } from "@/shared/constants/options/tabs/form-builder/importQuestionTab.options";
+import { FormSelectionTabType } from "@/features/form-builder/constants/importQuestionTab.options";
 import FormSelectionInnerContent from "./components/FormSelectionInnerContent";
 import { useBuilderFormSelection } from "../../../../contexts/BuilderFormSelectionContext/useBuilderFormSelection";
 

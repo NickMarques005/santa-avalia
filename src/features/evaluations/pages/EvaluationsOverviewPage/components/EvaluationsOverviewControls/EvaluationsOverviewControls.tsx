@@ -18,8 +18,8 @@ import {
 } from "react-icons/lu";
 import { PiFileCsv, PiChartBar } from "react-icons/pi";
 import ToggleGroup from "@/shared/components/controls/toggle/group/ToggleGroup/index";
-import { evaluationStatusFilterOptions } from "@/shared/constants/options/filter/evaluation/evaluationStatusFilter.options";
-import { evaluationPeriodOptions } from "@/shared/constants/options/filter/evaluation/EvaluationPeriodFilter.options";
+import { evaluationStatusFilterOptions } from "@/features/evaluations/constants/evaluationStatusFilter.options";
+import { evaluationPeriodOptions } from "@/features/evaluations/constants/EvaluationPeriodFilter.options";
 import type {
   EvaluationSortOrder,
   EvaluationPeriod,

@@ -1,5 +1,5 @@
 // src/features/desktop/.../constants/createEventFieldTabMap.ts
-import { CreateEventTabType } from "@/shared/constants/options/tabs/event/createEventTab.options";
+import { CreateEventTabType } from "@/features/events/constants/createEventTab.options";
 
 // Mapa mínimo: só os campos que hoje têm validação required/bloqueante
 // precisam estar aqui. name é o único required no momento (basicInfoSchema).

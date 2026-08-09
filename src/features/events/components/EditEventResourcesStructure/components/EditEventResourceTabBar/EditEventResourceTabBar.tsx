@@ -5,7 +5,7 @@ import { useTabRouteNavigation } from "@/shared/hooks/navigation/tabs/useTabRout
 import {
   editResourceTabOptions,
   EditResourceTabType,
-} from "@/shared/constants/options/tabs/event/editResourceTab.options";
+} from "@/features/events/constants/editResourceTab.options";
 import { CompleteCurrentEventResourcePaths } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 
 interface EditEventResourceTabBarProps {

@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { ManageTemplatesOption } from "@/features/templates/constants/manageTemplatesDropdown.options";
-import { TemplatesTabType } from "@/shared/constants/options/tabs/template/desktopTemplatesTab.options";
+import { TemplatesTabType } from "@/features/templates/constants/desktopTemplatesTab.options";
 import { BaseTemplateItem } from "@/features/templates/types/template-base.types";
 
 export function useTemplateActions(currentTab: TemplatesTabType) {

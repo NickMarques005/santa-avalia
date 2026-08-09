@@ -18,8 +18,8 @@ import {
   LuRefreshCw,
 } from "react-icons/lu";
 import { PiFileCsv, PiChartBar } from "react-icons/pi";
-import { evaluationStatusFilterOptions } from "@/shared/constants/options/filter/evaluation/evaluationStatusFilter.options";
-import { evaluationPeriodOptions } from "@/shared/constants/options/filter/evaluation/EvaluationPeriodFilter.options";
+import { evaluationStatusFilterOptions } from "@/features/evaluations/constants/evaluationStatusFilter.options";
+import { evaluationPeriodOptions } from "@/features/evaluations/constants/EvaluationPeriodFilter.options";
 import type {
   MyEvaluationSortOrder,
   MyEvaluationPeriod,

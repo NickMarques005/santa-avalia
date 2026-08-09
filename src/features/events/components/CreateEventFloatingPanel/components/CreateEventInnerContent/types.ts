@@ -1,4 +1,4 @@
-import { CreateEventTabType } from "@/shared/constants/options/tabs/event/createEventTab.options";
+import { CreateEventTabType } from "@/features/events/constants/createEventTab.options";
 
 export type CreateEventInnerContentProps = {
   onClose?: () => void;

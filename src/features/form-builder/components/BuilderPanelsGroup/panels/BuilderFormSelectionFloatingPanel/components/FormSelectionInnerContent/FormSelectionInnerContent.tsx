@@ -2,7 +2,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import React from "react";
 import styles from "./FormSelectionInnerContent.module.scss";
 import { useTabNavigation } from "@/shared/hooks/internal-navigation/useTabNavigation";
-import { FormSelectionTabType } from "@/shared/constants/options/tabs/form-builder/importQuestionTab.options";
+import { FormSelectionTabType } from "@/features/form-builder/constants/importQuestionTab.options";
 import ImportQuestionsHeader from "../FormSelectionHeader";
 import ImportQuestionsTabBar from "../FormSelectionTabBar";
 import ImportQuestionsViewNavigation from "../views/FormSelectionViewNavigation";

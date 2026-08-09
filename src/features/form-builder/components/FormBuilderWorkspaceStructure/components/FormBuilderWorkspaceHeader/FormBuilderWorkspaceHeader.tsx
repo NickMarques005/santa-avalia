@@ -12,7 +12,7 @@ import TitleCustomInput from "@/shared/components/controls/input/TitleCustomInpu
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useCurrentBuildForm } from "@/features/form-builder/contexts/CurrentBuildFormContext";
 import FormLogoContainer from "../../../FormLogoContainer";
-import { buildFormTabOptions } from "@/shared/constants/options/tabs/form-builder/buildFormTab.options";
+import { buildFormTabOptions } from "@/features/form-builder/constants/buildFormTab.options";
 import TabNavigationDropdown from "@/shared/components/navigation/tab/TabNavigationDropdown";
 import { useBuilderTabNavigation } from "@/features/form-builder/contexts/BuilderTabNavigationContext";
 import { useBuilderMainMenu } from "@/features/form-builder/contexts/BuilderMainMenuContext";

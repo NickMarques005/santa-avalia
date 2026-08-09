@@ -1,7 +1,7 @@
 import {
   createEventTabOptions,
   CreateEventTabType,
-} from "@/shared/constants/options/tabs/event/createEventTab.options";
+} from "@/features/events/constants/createEventTab.options";
 import React from "react";
 import { CreateEventTabBarProps } from "./types";
 import BaseTabsBar from "@/shared/components/navigation/tab/BaseTabsBar";

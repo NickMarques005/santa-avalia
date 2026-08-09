@@ -4,7 +4,7 @@ import { FormSelectionTabBarProps } from "./types";
 import {
   formSelectionTabOptions,
   FormSelectionTabType,
-} from "@/shared/constants/options/tabs/form-builder/importQuestionTab.options";
+} from "@/features/form-builder/constants/importQuestionTab.options";
 import HorizontalScrollSlider from "@/shared/components/media/slider/HorizontalScrollSlider";
 
 const FormSelectionTabBar: React.FC<FormSelectionTabBarProps> = ({

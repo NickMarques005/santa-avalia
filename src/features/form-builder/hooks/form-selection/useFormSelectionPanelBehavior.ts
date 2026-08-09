@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { FormSelectionTabType } from "@/shared/constants/options/tabs/form-builder/importQuestionTab.options";
+import { FormSelectionTabType } from "@/features/form-builder/constants/importQuestionTab.options";
 import { useGenericToggle } from "@/shared/hooks/toggle/useGenericToggle";
 
 // Hook para gerenciar o comportamento do painel de seleção de formulário para importação

@@ -1,6 +1,6 @@
 import BaseTabsBar from "@/shared/components/navigation/tab/BaseTabsBar";
 import HorizontalScrollSlider from "@/shared/components/media/slider/HorizontalScrollSlider/HorizontalScrollSlider";
-import { buildFormTabOptions } from "@/shared/constants/options/tabs/form-builder/buildFormTab.options";
+import { buildFormTabOptions } from "@/features/form-builder/constants/buildFormTab.options";
 import { useFormBuilderTabs } from "@/features/form-builder/hooks/navigation/useFormBuilderTabs";
 
 const FormBuilderTabBar = () => {

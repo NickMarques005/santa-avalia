@@ -15,7 +15,7 @@ import { useEventCreationValidation } from "./useCreateEventValidation";
 import { useFocusFieldAcrossNavigation } from "@/features/form/hooks/useFocusFieldAcrossNavigation";
 import { resolveTabForFieldPath } from "../constants/createEventFieldTabMap";
 import { pickFirstInvalidFieldPath } from "./pickFirstInvalidFieldPath";
-import { CreateEventTabType } from "@/shared/constants/options/tabs/event/createEventTab.options";
+import { CreateEventTabType } from "@/features/events/constants/createEventTab.options";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { HiOutlineSparkles } from "react-icons/hi2";
 

@@ -2,7 +2,7 @@ import React from "react";
 import {
   desktopTasksTabOptions,
   TasksTabType,
-} from "@/shared/constants/options/tabs/tasks/desktopTasksTab.options";
+} from "@/features/tasks/constants/desktopTasksTab.options";
 import { TasksTabBarProps } from "./types";
 import BaseTabsBar from "@/shared/components/navigation/tab/BaseTabsBar";
 

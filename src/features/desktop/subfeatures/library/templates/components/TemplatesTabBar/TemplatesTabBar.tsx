@@ -1,7 +1,7 @@
 import {
   desktopTemplatesTabOptions,
   TemplatesTabType,
-} from "@/shared/constants/options/tabs/template/desktopTemplatesTab.options";
+} from "@/features/templates/constants/desktopTemplatesTab.options";
 import { TemplatesTabBarProps } from "./types";
 import BaseTabsBar from "@/shared/components/navigation/tab/BaseTabsBar";
 

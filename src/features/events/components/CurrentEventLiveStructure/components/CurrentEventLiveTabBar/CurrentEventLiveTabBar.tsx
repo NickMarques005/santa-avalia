@@ -3,7 +3,7 @@ import { useTabRouteNavigation } from "@/shared/hooks/navigation/tabs/useTabRout
 import HorizontalScrollSlider from "@/shared/components/media/slider/HorizontalScrollSlider/HorizontalScrollSlider";
 import { CompleteCurrentEventLivePaths } from "@/shared/constants/paths/app/event/currentEventLivePaths";
 import { CurrentEventLiveTabBarProps } from "./types";
-import { currentEventLiveTabOptions } from "@/shared/constants/options/tabs/event/currentEventLiveTab.options";
+import { currentEventLiveTabOptions } from "@/features/events/constants/currentEventLiveTab.options";
 
 const CurrentEventLiveTabBar = ({
   variant = "default",

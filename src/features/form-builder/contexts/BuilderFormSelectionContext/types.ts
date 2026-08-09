@@ -1,5 +1,5 @@
 import { GoogleAuthState } from "@/features/google-forms/types/google-auth.types";
-import { FormSelectionTabType } from "@/shared/constants/options/tabs/form-builder/importQuestionTab.options";
+import { FormSelectionTabType } from "@/features/form-builder/constants/importQuestionTab.options";
 import { BuilderEventFolder } from "@/features/form-builder/types/form-builder-import.types";
 import { ImportableFormItem } from "@/features/form/types/form.item.types";
 

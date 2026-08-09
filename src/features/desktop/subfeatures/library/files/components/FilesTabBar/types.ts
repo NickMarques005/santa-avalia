@@ -1,4 +1,4 @@
-import { FilesTabType } from "@/shared/constants/options/tabs/archives/desktopFilesTab.options";
+import { FilesTabType } from "@/features/desktop/constants/desktopFilesTab.options";
 
 export interface FilesTabBarProps {
   currentView: FilesTabType;

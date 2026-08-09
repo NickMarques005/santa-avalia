@@ -13,7 +13,7 @@ import {
   eventResourceActionDropdownOptions,
   EventResourceActionType,
 } from "@/features/events/constants/eventResourceActionDropdown.options";
-import { EditResourceTabType } from "@/shared/constants/options/tabs/event/editResourceTab.options";
+import { EditResourceTabType } from "@/features/events/constants/editResourceTab.options";
 
 interface ResourceActionsRendererProps {
   activeTab: EditResourceTabType;

@@ -1,7 +1,7 @@
 import {
   desktopTemplatesTabOptions,
   TemplatesTabType,
-} from "@/shared/constants/options/tabs/template/desktopTemplatesTab.options";
+} from "@/features/templates/constants/desktopTemplatesTab.options";
 import { NavigationCardOption } from "@/shared/types/components/navigation-card.types";
 
 // Cores por tab

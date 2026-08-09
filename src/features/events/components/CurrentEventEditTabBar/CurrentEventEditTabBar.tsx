@@ -2,7 +2,7 @@ import BaseTabsBar from "@/shared/components/navigation/tab/BaseTabsBar";
 import { CurrentEventEditTabBarProps } from "./types";
 import { useTabRouteNavigation } from "@/shared/hooks/navigation/tabs/useTabRouteNavigation";
 import HorizontalScrollSlider from "@/shared/components/media/slider/HorizontalScrollSlider/HorizontalScrollSlider";
-import { currentEventEditTabOptions } from "@/shared/constants/options/tabs/event/currentEventEditTab.options";
+import { currentEventEditTabOptions } from "@/features/events/constants/currentEventEditTab.options";
 import { CompleteCurrentEventEditPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
 
 const CurrentEventEditTabBar = ({

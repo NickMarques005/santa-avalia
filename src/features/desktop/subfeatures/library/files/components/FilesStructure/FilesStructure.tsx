@@ -3,7 +3,7 @@ import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./FilesStructure.module.scss";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
-import { FilesTabType } from "@/shared/constants/options/tabs/archives/desktopFilesTab.options";
+import { FilesTabType } from "@/features/desktop/constants/desktopFilesTab.options";
 import FilesTabBar from "../FilesTabBar";
 import FilesHeader from "../FilesHeader";
 

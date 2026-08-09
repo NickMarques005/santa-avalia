@@ -10,7 +10,7 @@ import { RelativeResourcePaths } from "@/shared/constants/paths/app/event/curren
 import { CurrentEventEditPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
 import AppPaths from "@/shared/constants/paths/app/appPaths";
 import { EventPaths } from "@/shared/constants/paths/app/event/eventPaths";
-import { EditResourceTabType } from "@/shared/constants/options/tabs/event/editResourceTab.options";
+import { EditResourceTabType } from "@/features/events/constants/editResourceTab.options";
 import ComponentFixedWrapper from "@/shared/components/composition/wrapper/ComponentFixedWrapper";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";

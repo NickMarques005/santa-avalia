@@ -2,7 +2,7 @@ import React, { Suspense, useCallback, useMemo, useRef, useState } from "react";
 import { Outlet } from "react-router-dom";
 import clsx from "clsx";
 import styles from "./AdminLayout.module.scss";
-import MobileAdminSidebar from "@/shared/components/navigation/sidebar/MobileAdminSidebar";
+import MobileAdminSidebar from "@/features/admin/components/MobileAdminSidebar";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import AccountMenuPopover from "@/shared/components/overlay/popover/AccountMenuPopover";
@@ -11,14 +11,14 @@ import useScrollbarWidth from "@/shared/hooks/ui/scroll/useScrollbarWidth";
 import {
   adminSidebarOptions,
   adminSidebarToolsOptions,
-} from "@/shared/constants/options/sidebar/AdminSidebar.options";
+} from "@/features/admin/constants/AdminSidebar.options";
 import {
   AdminLayoutContext,
   DEFAULT_ADMIN_LAYOUT_CONFIG,
 } from "@/features/admin/types/admin-layout.types";
 import { useAdminSidebar } from "@/features/admin/contexts/AdminSidebarContext";
 import useAdminToggleBehavior from "../hooks/useAdminToggleBehavior";
-import AdminSidebar from "@/shared/components/navigation/sidebar/AdminSidebar/AdminSidebar";
+import AdminSidebar from "@/features/admin/components/AdminSidebar/AdminSidebar";
 import MobileAdminHeader from "@/shared/components/navigation/header/MobileAdminHeader";
 import {
   AccountInfo,

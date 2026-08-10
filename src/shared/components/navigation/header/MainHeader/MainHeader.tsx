@@ -9,8 +9,8 @@ import {
 } from "@/shared/constants/options/menu/app/MainHeaderMenu.options";
 import AppMainMenuTabBar from "../../tab/AppMainMenuTabBar";
 import MainPaths from "@/shared/constants/paths/mainPaths";
-import MainSidebar from "../../sidebar/MainSidebar";
-import { mainSidebarOptions } from "@/shared/constants/options/sidebar/MainSidebar.options";
+import MainSidebar from "@/features/app/components/MainSidebar";
+import { mainSidebarOptions } from "@/features/app/constants/MainSidebar.options";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import {
   useHeaderComponentSize,

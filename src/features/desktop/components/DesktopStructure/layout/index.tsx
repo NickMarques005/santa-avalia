@@ -4,9 +4,9 @@ import styles from "./DesktopLayout.module.scss";
 import {
   desktopSidebarOptions,
   desktopSidebarSettingsOptions,
-} from "@/shared/constants/options/sidebar/DesktopSidebar.options";
+} from "@/features/desktop/constants/DesktopSidebar.options";
 import { useDesktopSidebarOptionHandler } from "@/shared/hooks/options/useDesktopSidebarOptionHandler";
-import DesktopSidebar from "@/shared/components/navigation/sidebar/DesktopSidebar";
+import DesktopSidebar from "@/features/desktop/components/DesktopSidebar";
 import { useDesktopSidebar } from "@/features/desktop/contexts/DesktopSidebarContext";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
@@ -14,7 +14,7 @@ import AppMenuPopover from "@/shared/components/overlay/popover/AppMenuPopover";
 import AccountMenuPopover from "@/shared/components/overlay/popover/AccountMenuPopover";
 import NotificationController from "@/features/notifications/controller/NotificationController";
 import MobileDesktopHeader from "@/shared/components/navigation/header/MobileDesktopHeader";
-import MobileDesktopSidebar from "@/shared/components/navigation/sidebar/MobileDesktopSidebar";
+import MobileDesktopSidebar from "@/features/desktop/components/MobileDesktopSidebar";
 import useScrollbarWidth from "@/shared/hooks/ui/scroll/useScrollbarWidth";
 import { useRef, useMemo, Suspense } from "react";
 import {

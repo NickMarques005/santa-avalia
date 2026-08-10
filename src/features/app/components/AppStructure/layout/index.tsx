@@ -2,8 +2,8 @@ import React, { useCallback, useMemo, useRef, useState } from "react";
 import { Outlet } from "react-router-dom";
 import clsx from "clsx";
 import styles from "./AppLayout.module.scss";
-import AppSidebar from "@/shared/components/navigation/sidebar/AppSidebar";
-import MobileAppSidebar from "@/shared/components/navigation/sidebar/MobileAppSidebar";
+import AppSidebar from "@/features/app/components/AppSidebar";
+import MobileAppSidebar from "@/features/app/components/MobileAppSidebar";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useAppSidebarOptionHandler } from "@/shared/hooks/options/useAppSidebarOptionHandler";
@@ -12,7 +12,7 @@ import useAppToggleBehavior from "../hooks/useAppToggleBehavior";
 import {
   appSidebarOptions,
   appSidebarToolsOptions,
-} from "@/shared/constants/options/sidebar/AppSidebar.options";
+} from "@/features/app/constants/AppSidebar.options";
 import { useAppSidebar } from "@/features/app/contexts/AppSidebarContext";
 import PublicMenuPopover from "@/shared/components/overlay/popover/PublicMenuPopover";
 import MobileAppHeader from "@/shared/components/navigation/header/MobileAppHeader";

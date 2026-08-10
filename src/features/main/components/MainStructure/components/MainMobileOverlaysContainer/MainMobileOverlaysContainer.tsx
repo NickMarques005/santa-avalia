@@ -1,8 +1,8 @@
 import React from "react";
-import MobileMainPageSidebar from "@/shared/components/navigation/sidebar/MobileMainPageSidebar";
-import MobileUserSidebar from "@/shared/components/navigation/sidebar/MobileUserSidebar/MobileUserSidebar";
+import MobileMainPageSidebar from "@/features/main/components/MobileMainPageSidebar";
+import MobileUserSidebar from "@/features/main/components/MobileUserSidebar/MobileUserSidebar";
 import AwaitingApprovalPopover from "@/shared/components/overlay/popover/AwaitingApprovalPopover";
-import { mainPageSidebarOptions } from "@/shared/constants/options/sidebar/MainPageSidebar.options";
+import { mainPageSidebarOptions } from "@/features/main/constants/MainPageSidebar.options";
 import { MainMobileOverlaysContainerProps } from "./types";
 
 const MainMobileOverlaysContainer: React.FC<MainMobileOverlaysContainerProps> = ({

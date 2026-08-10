@@ -1,7 +1,7 @@
 import { lazy } from "react";
 import { RouteObject } from "react-router-dom";
 import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
-import { CompletePublicEventPaths, PublicEventPaths } from "@/shared/constants/paths/main/publicEventPaths";
+import { CompletePublicEventPaths, PublicEventPaths } from "@/features/main/constants/publicEventPaths";
 import PublicEventDetailsRoutes from "./PublicEventDetailsRoutes";
 
 const EventsLandingPage = lazy(() => import("@/features/main/pages/EventsLandingPage"));

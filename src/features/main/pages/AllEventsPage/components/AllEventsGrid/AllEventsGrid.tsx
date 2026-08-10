@@ -7,7 +7,7 @@ import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/Skeleto
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { mapPublicEventToCardData } from "@/features/main/helpers/public-event-mappers";
 import images from "@/shared/utils/ui/images/images";
-import { eventViewPath } from "@/shared/constants/paths/main/publicEventPaths";
+import { eventViewPath } from "@/features/main/constants/publicEventPaths";
 
 const ROW_HEIGHT = 330;
 

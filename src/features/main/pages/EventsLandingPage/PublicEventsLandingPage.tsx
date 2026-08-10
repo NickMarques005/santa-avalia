@@ -17,7 +17,7 @@ import EventCarouselCard from "./components/EventCarouselCard/EventCarouselCard"
 import {
   allEventsPath,
   eventViewPath,
-} from "@/shared/constants/paths/main/publicEventPaths";
+} from "@/features/main/constants/publicEventPaths";
 import { mapCompletedToCardData } from "../../helpers/public-event-mappers";
 import images from "@/shared/utils/ui/images/images";
 

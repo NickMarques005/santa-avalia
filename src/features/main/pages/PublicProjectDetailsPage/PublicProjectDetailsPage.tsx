@@ -8,7 +8,7 @@ import ProjectDisciplinesSection from "./components/ProjectDisciplinesSection";
 import ProjectDescriptionSection from "./components/ProjectDescriptionSection";
 import ProjectEvaluationsSection from "./components/ProjectEvaluationsSection";
 import ProjectTeamSection from "./components/ProjectTeamSection";
-import { CompletePublicProjectPaths } from "@/shared/constants/paths/main/publicProjectPaths";
+import { CompletePublicProjectPaths } from "@/features/main/constants/publicProjectPaths";
 import images from "@/shared/utils/ui/images/images";
 import SkeletonPublicProjectDetailsLayout from "./components/SkeletonPublicProjectDetailsLayout";
 import { LuArrowLeft, LuCalendarDays, LuFolder } from "react-icons/lu";

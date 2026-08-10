@@ -7,7 +7,7 @@ import { PUBLIC_PROJECTS_RECENT_MOCK } from "@/shared/mocks/publicProjectsMockDa
 import {
   allProjectsPath,
   projectViewPath,
-} from "@/shared/constants/paths/main/publicProjectPaths";
+} from "@/features/main/constants/publicProjectPaths";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { LuChevronRight } from "react-icons/lu";
 

@@ -1,4 +1,4 @@
-import { BASE_APP_PATH } from "../appPaths";
+import { BASE_APP_PATH } from "@/shared/constants/paths/app/appPaths";
 
 
 const ROOT = "avaliacoes";

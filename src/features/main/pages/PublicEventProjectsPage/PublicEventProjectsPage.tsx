@@ -9,7 +9,7 @@ import sectionStyles from "../../styles/section-header.module.scss";
 import { PublicProjectItemData } from "@/features/projects/types/project.item.types";
 import { useEventProjectsBehavior } from "./hooks/useEventProjectsBehavior";
 import PublicProjectCard from "@/features/projects/components/_cards/PublicProjectCard";
-import { projectViewPath } from "@/shared/constants/paths/main/publicProjectPaths";
+import { projectViewPath } from "@/features/main/constants/publicProjectPaths";
 import clsx from "clsx";
 import { MdError } from "react-icons/md";
 import { RiFolderOpenFill } from "react-icons/ri";

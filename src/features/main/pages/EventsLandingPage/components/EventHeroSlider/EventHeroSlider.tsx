@@ -3,7 +3,7 @@ import HeroSlider from "@/shared/components/media/slider/HeroSlider/HeroSlider";
 import type { HeroSliderRenderContext } from "@/shared/components/media/slider/HeroSlider/types";
 import type { EventHeroSliderProps } from "./types";
 import EventHeroSliderCard from "./components/EventHeroSliderCard";
-import { eventViewPath } from "@/shared/constants/paths/main/publicEventPaths";
+import { eventViewPath } from "@/features/main/constants/publicEventPaths";
 
 const EventHeroSlider: React.FC<EventHeroSliderProps> = ({
   events,

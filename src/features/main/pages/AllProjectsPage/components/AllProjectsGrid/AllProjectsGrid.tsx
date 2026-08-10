@@ -5,7 +5,7 @@ import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import PublicProjectCard from "@/features/projects/components/_cards/PublicProjectCard";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import { projectViewPath } from "@/shared/constants/paths/main/publicProjectPaths";
+import { projectViewPath } from "@/features/main/constants/publicProjectPaths";
 import images from "@/shared/utils/ui/images/images";
 
 const AllProjectsGrid: React.FC<AllProjectsGridProps> = ({

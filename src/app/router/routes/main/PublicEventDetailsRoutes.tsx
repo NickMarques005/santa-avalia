@@ -6,7 +6,7 @@ const PublicEventDisciplinesPage = lazy(() => import("@/features/main/pages/Publ
 const PublicEventProjectsPage = lazy(() => import("@/features/main/pages/PublicEventProjectsPage"));
 const PublicEventCollaboratorsPage = lazy(() => import("@/features/main/pages/PublicEventCollaboratorsPage"));
 
-import { PublicEventPaths } from "@/shared/constants/paths/main/publicEventPaths";
+import { PublicEventPaths } from "@/features/main/constants/publicEventPaths";
 
 
 const PublicEventDetailsRoutes: RouteObject = {

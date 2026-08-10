@@ -9,7 +9,7 @@ import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import AppRouteBreadcrumb from "@/shared/components/navigation/breadcrumb/AppRouteBreadcrumb";
 import mockCompletedEvents from "@/shared/mocks/completedEventsMockData";
-import { CompletePublicEventPaths } from "@/shared/constants/paths/main/publicEventPaths";
+import { CompletePublicEventPaths } from "@/features/main/constants/publicEventPaths";
 import CompletedEventsHeader from "./components/CompletedEventsHeader";
 import CompletedEventsControls from "./components/CompletedEventsControls";
 import MobileCompletedEventsList from "./components/MobileCompletedEventsList";

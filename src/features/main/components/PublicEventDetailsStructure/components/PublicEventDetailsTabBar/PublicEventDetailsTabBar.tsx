@@ -3,7 +3,7 @@ import BaseTabsBar from "@/shared/components/navigation/tab/BaseTabsBar";
 import HorizontalScrollSlider from "@/shared/components/media/slider/HorizontalScrollSlider/HorizontalScrollSlider";
 import { useTabRouteNavigation } from "@/shared/hooks/navigation/tabs/useTabRouteNavigation";
 import { TabOption } from "@/shared/types/components/tab.types";
-import { eventTabPath } from "@/shared/constants/paths/main/publicEventPaths";
+import { eventTabPath } from "@/features/main/constants/publicEventPaths";
 import { usePublicEventDetails } from "@/features/main/contexts/PublicEventDetailsContext";
 import { LuBookOpen, LuFolderOpen, LuInfo, LuUsers } from "react-icons/lu";
 type PublicEventTab = "details" | "disciplines" | "projects" | "collaborators";

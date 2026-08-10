@@ -1,6 +1,6 @@
 import { RouteObject } from "react-router-dom";
 import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
-import { CompletePublicProjectPaths, PublicProjectPaths } from "@/shared/constants/paths/main/publicProjectPaths";
+import { CompletePublicProjectPaths, PublicProjectPaths } from "@/features/main/constants/publicProjectPaths";
 import { lazy } from "react";
 const PublicProjectsLandingPage    = lazy(() => import("@/features/main/pages/PublicProjectsLandingPage"));
 const AllProjectsPage              = lazy(() => import("@/features/main/pages/AllProjectsPage"));

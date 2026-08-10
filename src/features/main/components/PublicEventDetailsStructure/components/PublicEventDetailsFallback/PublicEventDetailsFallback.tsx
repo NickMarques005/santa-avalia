@@ -1,7 +1,7 @@
 import React from "react";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
-import { CompletePublicEventPaths } from "@/shared/constants/paths/main/publicEventPaths";
+import { CompletePublicEventPaths } from "@/features/main/constants/publicEventPaths";
 import images from "@/shared/utils/ui/images/images";
 
 const PublicEventDetailsNotFoundFallback: React.FC = () => {

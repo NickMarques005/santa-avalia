@@ -9,31 +9,38 @@ import styles from "./EventResourcesTable.module.scss";
 interface EventResourcesTableProps {
   columns: GridColDef<ResourceOverviewItem>[];
   items: ResourceOverviewItem[];
+  total: number;
   isFilterActive?: boolean;
   isLoading?: boolean;
   paginationModel: GridPaginationModel;
   onPaginationModelChange: (model: GridPaginationModel) => void;
   height?: number | string;
+  onRowClick?: (row: ResourceOverviewItem) => void;
 }
 
+// paginationMode="server" — `items` já vem só com a página atual (busca real
+// via useListEventResources), mock/paginação client-side eliminados.
 const EventResourcesTable: React.FC<EventResourcesTableProps> = ({
   columns,
   items,
+  total,
   isFilterActive = false,
   isLoading = false,
   paginationModel,
   onPaginationModelChange,
   height = "100%",
+  onRowClick,
 }) => (
   <MuiBaseTable<ResourceOverviewItem>
     columns={columns}
     rows={items}
-    total={items.length}
-    paginationMode="client"
+    total={total}
+    paginationMode="server"
     paginationModel={paginationModel}
     onPaginationModelChange={onPaginationModelChange}
     pageSizeOptions={[10, 25, 50]}
     loading={isLoading}
+    onRowClick={onRowClick}
     className={styles.tableWrap}
     minHeight={500}
     height={height}

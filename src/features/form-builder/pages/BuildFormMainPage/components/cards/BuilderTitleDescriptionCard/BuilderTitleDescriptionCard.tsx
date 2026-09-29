@@ -8,6 +8,7 @@ import BuilderContentItemBaseCard from "../BuilderContentItemBaseCard";
 import BuilderItemTitleHeader from "../_pieces/BuilderItemTitleHeader";
 import { FormTitleDescriptionFeature } from "@/features/form/types/form-feature.types";
 import { useBuilderDnd } from "@/features/form-builder/contexts/BuilderDndContext";
+import { useFormBuilderYjs } from "@/features/form-builder/contexts/FormBuilderYjsContext";
 
 const BuilderTitleDescriptionCard: React.FC<
   BuilderTitleDescriptionCardProps
@@ -40,6 +41,42 @@ const BuilderTitleDescriptionCard: React.FC<
   const { isContentCollapsed } = useFormBuilderCollapse();
   const isItemBeingDragged = activeItem?.id === itemId;
   const isCollapsed = isContentCollapsed(itemId) || isItemBeingDragged;
+
+  // Awareness por campo (título vs. descrição) — feature nova da Fase 3.
+  // O card-base (BuilderContentItemBaseCard) já publica presença em nível
+  // de item via `isSelected`; aqui só enriquecemos com o campo específico
+  // enquanto o usuário está de fato editando texto, revertendo pro nível
+  // de item (ou limpando, se não mais selecionado) ao sair do campo.
+  const { entriesByObject: awarenessEntries, setFocusedItem } = useFormBuilderYjs();
+  const presenceEntries = awarenessEntries.get(itemId) ?? [];
+  const titleEditors = presenceEntries.filter((entry) => entry.field === "title");
+  const descriptionEditors = presenceEntries.filter(
+    (entry) => entry.field === "description",
+  );
+  const handleTitleFocusChange = useCallback(
+    (isFocused: boolean) => {
+      setFocusedItem(
+        isFocused
+          ? { type: "title-description", id: itemId, field: "title" }
+          : isSelected
+            ? { type: "title-description", id: itemId }
+            : undefined,
+      );
+    },
+    [itemId, isSelected, setFocusedItem],
+  );
+  const handleDescriptionFocusChange = useCallback(
+    (isFocused: boolean) => {
+      setFocusedItem(
+        isFocused
+          ? { type: "title-description", id: itemId, field: "description" }
+          : isSelected
+            ? { type: "title-description", id: itemId }
+            : undefined,
+      );
+    },
+    [itemId, isSelected, setFocusedItem],
+  );
 
   // Features
   const {
@@ -111,6 +148,12 @@ const BuilderTitleDescriptionCard: React.FC<
         onDescriptionChange={
           showDescription ? handleDescriptionChange : undefined
         }
+        onTitleFocusChange={handleTitleFocusChange}
+        onDescriptionFocusChange={
+          showDescription ? handleDescriptionFocusChange : undefined
+        }
+        titleEditors={titleEditors}
+        descriptionEditors={showDescription ? descriptionEditors : []}
         titlePlaceholder="Título"
         descriptionPlaceholder="Descrição"
         isSelected={isSelected}

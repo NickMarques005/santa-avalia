@@ -1,10 +1,10 @@
-import { CardActionItem } from "@/features/form/components/FormOverviewGridCard/types";
-import { ProjectFormItem } from "@/features/form/types/form.item.types";
+import { CardActionItem } from "@/features/form/components/_cards/FormOverviewGridCard/types";
+import { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
 
 export interface ProjectFormsGridCardProps {
-  form: ProjectFormItem;
+  form: EditFormItem;
   className?: string;
-  onOpen?: (form: ProjectFormItem) => void;
+  onOpen?: (form: EditFormItem) => void;
   actions?: CardActionItem[];
   onSelectAction?: (value: string) => void;
 }

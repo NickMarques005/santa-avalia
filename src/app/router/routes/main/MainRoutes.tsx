@@ -6,6 +6,7 @@ import DefaultStructure from "@/features/app/components/DefaultStructure";
 import SupportStructure from "@/features/app/components/SupportStructure";
 import PublicEventRoutes from "./PublicEventRoutes";
 import PublicProjectRoutes from "./PublicProjectRoutes";
+import PublicReportRoutes from "./PublicReportRoutes";
 import ProfileRoutes from "./ProfileRoutes";
 import DocumentationRoutes from "./DocumentationRoutes";
 import HelpRoutes from "./HelpRoutes";
@@ -42,6 +43,7 @@ const MainRoutes: RouteObject[] = [
           },
           ...PublicEventRoutes,
           ...PublicProjectRoutes,
+          ...PublicReportRoutes,
           ...ProfileRoutes,
         ],
       },

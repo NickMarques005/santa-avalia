@@ -1,0 +1,26 @@
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+    width: 100%;
+    max-width: $min-screen-width;
+    margin-inline: auto;
+}
+
+.editLayout {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+
+    @include is-laptop-down {
+        flex-direction: column;
+    }
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    max-width: $min-screen-width;
+}

@@ -15,4 +15,5 @@ export interface SingleFormContentPopoverProps {
   responsesCount?: number;
   status: FormStatus;
   placement?: Placement;
+  onEdit?: () => void;
 }

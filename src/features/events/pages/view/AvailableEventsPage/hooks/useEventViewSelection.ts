@@ -3,12 +3,12 @@ import { useResourceSelection } from "@/shared/hooks/resource/useResourceSelecti
 import { AcademicEvent } from "@/features/events/types/event.types";
 
 export const useEventViewSelection = () => {
-  const { hardNavigateToEventView } = useEventNavigation();
+  const { navigateToEventView } = useEventNavigation();
   const { handleSelectResourceBySlug } = useResourceSelection();
 
   const handleSelectEvent = (event: AcademicEvent) => {
     const slug = event.slug;
-    handleSelectResourceBySlug({ slug, onNavigate: hardNavigateToEventView });
+    handleSelectResourceBySlug({ slug, onNavigate: navigateToEventView });
   };
 
   

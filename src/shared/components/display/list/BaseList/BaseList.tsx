@@ -43,6 +43,7 @@ const BaseList = <T extends object>({
   paginationVariant = "primary",
   leftSidebarRenderer,
   leftSidebarWidth = 24,
+  scrollable = false,
 }: BaseListProps<T>) => {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const lastCallRef = useRef<number>(0);
@@ -243,7 +244,11 @@ const BaseList = <T extends object>({
     return (
       <div
         ref={wrapperRef}
-        className={clsx(styles.listContainer, containerClassName)}
+        className={clsx(
+          styles.listContainer,
+          scrollable && styles.scrollable,
+          containerClassName,
+        )}
       >
         {initialLoadingComponent ?? (
           <SkeletonCardList cardHeight={skeletonCardHeight} />
@@ -257,7 +262,11 @@ const BaseList = <T extends object>({
   return (
     <div
       ref={wrapperRef}
-      className={clsx(styles.listContainer, containerClassName)}
+      className={clsx(
+        styles.listContainer,
+        scrollable && styles.scrollable,
+        containerClassName,
+      )}
       style={{
         ["--card-aspect-ratio" as string]: cardAspectRatio,
         ["--card-max-width" as string]: cardMaxWidth

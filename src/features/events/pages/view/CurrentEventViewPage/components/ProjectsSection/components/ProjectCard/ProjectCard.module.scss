@@ -1,0 +1,221 @@
+.projectCard {
+    position: relative;
+    box-shadow: 0 1px 2px rgba(122, 18, 32, 0.08);
+    height: var(--carousel-card-h);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 16px;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(122, 18, 32, 0.16);
+    }
+}
+
+// Paleta restrita a vermelho / vinho (sem preto, cinza ou multicolor)
+.gradientBrand {
+    --card-from: #e0505f;
+    --card-to: #7a1220;
+    --icon-tint: #ffffff;
+}
+
+.gradientCrimson {
+    --card-from: #dc4256;
+    --card-to: #a8132a;
+    --icon-tint: #fff0f2;
+}
+
+.gradientWine {
+    --card-from: #a01d33;
+    --card-to: #5e1120;
+    --icon-tint: #ffe1e5;
+}
+
+.gradientRose {
+    --card-from: #fde6e9;
+    --card-to: #f3bcc4;
+    --icon-tint: #b3122c;
+}
+
+.gradientBlush {
+    --card-from: #f9d3da;
+    --card-to: #e99aa8;
+    --icon-tint: #9b1226;
+}
+
+.cardBackground {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, var(--card-from), var(--card-to));
+}
+
+.cardWave {
+    position: absolute;
+    bottom: -70%;
+    right: -85%;
+    width: 160%;
+    height: 120%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.4) 60%);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+}
+
+.watermarkWrap {
+    position: absolute;
+    left: 15px;
+    top: 18px;
+    width: 96px;
+    height: 96px;
+    transform: rotate(-10deg);
+    pointer-events: none;
+}
+
+.leading .watermarkWrap {
+    width: 112px;
+    height: 112px;
+}
+
+.watermarkIcon {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.85;
+
+    -webkit-mask-image:
+        linear-gradient(15deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 35%, #000 65%),
+        var(--watermark-image);
+    mask-image:
+        linear-gradient(15deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 35%, #000 65%),
+        var(--watermark-image);
+    -webkit-mask-size: 100% 100%, contain;
+    mask-size: 100% 100%, contain;
+    -webkit-mask-repeat: no-repeat, no-repeat;
+    mask-repeat: no-repeat, no-repeat;
+    -webkit-mask-position: center, center;
+    mask-position: center, center;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+
+    background-image: var(--watermark-image);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: var(--icon-tint);
+    background-blend-mode: luminosity;
+}
+
+.cardTop {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0.85rem 0.85rem 0;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    max-width: 100%;
+    border-radius: 999px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.cardBody {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0.85rem;
+    gap: 0.4rem;
+}
+
+.projectName {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    text-shadow: 0 1px 3px rgba(94, 17, 32, 0.35);
+}
+
+.leading .projectName {
+    font-size: 1.05rem;
+}
+
+.projectDescription {
+    margin: 0;
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.4;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.projectFooter {
+    margin-top: 0.3rem;
+    display: flex;
+    align-items: center;
+}
+
+.toneLight {
+    .projectName {
+        color: #4a0f1a;
+        text-shadow: none;
+    }
+
+    .projectDescription {
+        color: rgba(74, 15, 26, 0.75);
+    }
+
+    .badge {
+        color: #9b1226;
+        background: rgba(255, 255, 255, 0.78);
+        border-color: rgba(200, 16, 46, 0.22);
+    }
+
+    .watermarkIcon {
+        opacity: 0.75;
+    }
+
+    .watermarkTint {
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projectCard {
+        transition: none;
+
+        &:hover {
+            transform: none;
+        }
+    }
+}

@@ -3,12 +3,14 @@ import { Menu, MenuItem } from "react-pro-sidebar";
 import clsx from "clsx";
 import styles from "./AppSidebarMenu.module.scss";
 import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
+import { useIsOnLiveEventRoute } from "@/shared/hooks/navigation/useIsOnLiveEventRoute";
 import { AppSidebarMenuProps } from "./types";
 import SidebarIconWrapper from "@/shared/components/navigation/sidebar/sub-components/SidebarIconWrapper";
 
 
 const AppSidebarMenu: React.FC<AppSidebarMenuProps> = ({ menuItems = [], appLocation, userRole }) => {
   const { navigateTo } = useNavigationHelper();
+  const isOnLiveEventRoute = useIsOnLiveEventRoute();
 
   const currentPath = decodeURIComponent(appLocation.pathname).replace(/\/$/, "");
 
@@ -37,6 +39,7 @@ const AppSidebarMenu: React.FC<AppSidebarMenuProps> = ({ menuItems = [], appLoca
                   size={22}
                   color="rgba(250, 250, 250, 0.6)"
                   activeColor="#fff"
+                  variant={isActive && isOnLiveEventRoute ? "live" : "default"}
                 />
               ) : undefined
             }

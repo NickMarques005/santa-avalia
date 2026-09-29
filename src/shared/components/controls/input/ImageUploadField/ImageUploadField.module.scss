@@ -1,0 +1,154 @@
+.wrapper {
+  flex-shrink: 0;
+}
+
+// Cada variante só define as 3 custom properties abaixo — todo o resto
+// (border, hover, drag, botões) lê delas, então acrescentar uma variante
+// nova no futuro é só adicionar mais um bloco desses.
+.variant-red {
+  --upload-accent: #{$btn-primary-outline-color};
+  --upload-border-idle: rgba(224, 48, 48, 0.35);
+  --upload-bg-hover: #{$btn-primary-glass-bg};
+}
+
+.variant-blue {
+  --upload-accent: #{$btn-admin-outline-color};
+  --upload-border-idle: rgba(72, 62, 214, 0.32);
+  --upload-bg-hover: #{$btn-admin-glass-bg};
+}
+
+.variant-black {
+  --upload-accent: #{$btn-neutral-filled-bg};
+  --upload-border-idle: rgba(17, 24, 39, 0.28);
+  --upload-bg-hover: #{$btn-neutral-glass-bg};
+}
+
+.box {
+  width: 100%;
+  height: 100%;
+  background: #f3f4f6;
+  border-radius: 12px;
+  border: 1.5px dashed var(--upload-border-idle);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 10px rgba(16, 24, 40, 0.1);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(16, 24, 40, 0.08);
+    border-color: var(--upload-accent);
+    background: var(--upload-bg-hover);
+  }
+}
+
+.boxDragging {
+  border-style: solid;
+  border-color: var(--upload-accent);
+  background: var(--upload-bg-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(16, 24, 40, 0.08);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.placeholderOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0px, calc(var(--upload-size) * 0.05), 8px);
+  cursor: pointer;
+  background: linear-gradient(to bottom, rgba(243, 244, 246, 0.6), rgba(243, 244, 246, 0.8));
+}
+
+.iconContainer {
+  // proporcional ao tamanho do campo (--upload-size, setado inline a partir
+  // da prop `size`) — sem isso ficava fixo em 48px e não cabia em boxes
+  // pequenos (ex: avatar de responsável acadêmico, size 56).
+  width: clamp(22px, calc(var(--upload-size) * 0.4), 48px);
+  height: clamp(22px, calc(var(--upload-size) * 0.4), 48px);
+  border-radius: 999px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(16, 24, 40, 0.08);
+  border: 1.5px solid transparent;
+  transition: border-color 0.18s ease;
+}
+
+.box:hover .iconContainer {
+  border-color: var(--upload-accent);
+}
+
+.placeholderText {
+  font-size: clamp(10px, calc(var(--upload-size) * 0.078), 13px);
+  color: #9ca3af;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.2;
+  padding: 0 0.5rem;
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  opacity: 0;
+  transition: background 0.18s ease, opacity 0.18s ease;
+  pointer-events: none;
+}
+
+.box:hover .imageOverlay {
+  background: rgba(0, 0, 0, 0.25);
+  opacity: 1;
+}
+
+.imageActionsContainer {
+  position: absolute;
+  bottom: clamp(2px, calc(var(--upload-size) * 0.04), 8px);
+  left: clamp(2px, calc(var(--upload-size) * 0.04), 8px);
+  display: flex;
+  gap: clamp(2px, calc(var(--upload-size) * 0.03), 6.4px);
+  z-index: 2;
+}
+
+.circleButton {
+  // mesma lógica proporcional do iconContainer — em boxes pequenos, dois
+  // botões de 30px fixos não cabiam lado a lado.
+  width: clamp(18px, calc(var(--upload-size) * 0.27), 30px);
+  height: clamp(18px, calc(var(--upload-size) * 0.27), 30px);
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+
+  &:hover {
+    background: var(--upload-accent);
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.hiddenFileInput {
+  display: none;
+}

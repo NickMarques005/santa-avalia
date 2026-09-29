@@ -6,6 +6,7 @@ export type UploadContext =
   | "profile" // avatar de usuário
   | "event" // imagem de capa do evento
   | "discipline" // avatar de disciplina
+  | "academic-responsible" // avatar de responsável acadêmico (snapshot, sem conta de usuário por trás)
   | "project" // imagem de capa do projeto
   | "project-group-member" // avatar de membro do grupo do projeto (aluno)
   | "form-banner" // banner de topo do formulário

@@ -15,11 +15,15 @@ const BaseToast: React.FC<BaseToastProps> = ({
   children,
   progressColor = "#ef4444",
   borderColor,
+  containerClassName,
   dismissOnClick = false,
+  width,
+  maxWidth,
+  persistent = false,
 }) => {
   const { progress, pause, resume } = useProgressBarToast({
     toastId,
-    duration: TOAST_DURATION,
+    duration: persistent ? Infinity : TOAST_DURATION,
   });
 
   const handleDismiss = () => {
@@ -33,7 +37,7 @@ const BaseToast: React.FC<BaseToastProps> = ({
 
   return (
     <motion.div
-      className={clsx(styles.toastContainer, { [styles.hide]: !visible })}
+      className={clsx(styles.toastContainer, containerClassName, { [styles.hide]: !visible })}
       onMouseEnter={pause}
       onMouseLeave={resume}
       role="alert"
@@ -44,6 +48,13 @@ const BaseToast: React.FC<BaseToastProps> = ({
       transition={{ type: "spring", stiffness: 380, damping: 28 }}
       style={{
         borderColor: borderColor ?? undefined,
+        ...(width ? { width } : {}),
+        ...(maxWidth !== undefined
+          ? ({
+              "--toast-max-width":
+                typeof maxWidth === "number" ? `${maxWidth}px` : maxWidth,
+            } as React.CSSProperties)
+          : {}),
       }}
     >
       <div
@@ -54,15 +65,17 @@ const BaseToast: React.FC<BaseToastProps> = ({
         {children}
       </div>
 
-      <div className={styles.progressBarTrack}>
-        <div
-          className={styles.progressBar}
-          style={{
-            width: `${progress}%`,
-            background: progressColor,
-          }}
-        />
-      </div>
+      {!persistent && (
+        <div className={styles.progressBarTrack}>
+          <div
+            className={styles.progressBar}
+            style={{
+              width: `${progress}%`,
+              background: progressColor,
+            }}
+          />
+        </div>
+      )}
     </motion.div>
   );
 };

@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
+import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import { FiEye, FiShare2, FiEdit2 } from "react-icons/fi";
 import { HiArrowLeft } from "react-icons/hi2";
 import { FaClock, FaLocationDot, FaUsers } from "react-icons/fa6";
@@ -7,14 +8,19 @@ import {
   LuCalendar,
   LuTimer,
   LuFolderOpen,
-  LuFilePenLine,
+  LuArchive,
+  LuGlobe,
+  LuGlobeLock,
 } from "react-icons/lu";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import Button from "@/shared/components/controls/toggle/button/Button/Button";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import styles from "./CurrentEventEditHeaderContent.module.scss";
 import type { CurrentEventEditHeaderContentProps } from "./types";
 import type { EventCompactMember } from "@/features/events/types/event.view.types";
+import { useEventPresence } from "@/features/events/contexts/edit/EditEventSocketContext";
+import OnlineMembersPopover from "@/features/events/components/OnlineMembersPopover";
 import {
   calcPeriodDuration,
   formatDateCompactLabel,
@@ -30,8 +36,18 @@ import {
 } from "../../constants/headerContent.animations";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import clsx from "clsx";
-import { EVENT_EDIT_HEADER_MORE_ACTIONS, EventEditHeaderMoreActionValue } from "@/features/events/constants/eventEditHeaderContent.actions";
+import {
+  getEventEditHeaderMoreActions,
+  EventEditHeaderMoreActionValue,
+} from "@/features/events/constants/eventEditHeaderContent.actions";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
+import { useEditEventPublication } from "@/features/events/contexts/edit/EditEventPublicationContext";
+import { useEditEventLifecycle } from "@/features/events/contexts/edit/EditEventLifecycleContext";
+import { useEditEventInfo } from "@/features/events/contexts/edit/EditEventInfoContext";
+import { useEventManagementPermissions } from "@/features/events/hooks/useEventManagementPermissions";
+import EventPermissionGate from "@/features/events/components/EventPermissionGate";
+import { useEventProjectCount } from "@/features/events/hooks/useEventProjectCount";
+import EventSetupPopover from "./components/EventSetupPopover";
 
 const STATUS_LABELS: Record<string, string> = {
   draft: "Rascunho",
@@ -45,6 +61,13 @@ const StatusBadge = ({ status }: { status: string }) => (
   <span className={styles.statusBadge} data-status={status}>
     <span className={styles.statusDot} />
     {STATUS_LABELS[status] ?? status}
+  </span>
+);
+
+const ArchivedBadge = () => (
+  <span className={styles.archivedBadge}>
+    <LuArchive size={12} color="currentColor" />
+    Arquivado
   </span>
 );
 
@@ -63,56 +86,51 @@ const Chip = ({ icon: Icon, label }: ChipProps) => (
 interface PresenceRowProps {
   onlineCount: number;
   projectCount: number;
-  formsInEditCount: number;
-  onlineMembers?: EventCompactMember[];
+  onlineMembers: EventCompactMember[];
+  onOpenPresence: () => void;
+  presenceTriggerRef: React.RefObject<HTMLButtonElement | null>;
 }
 
 const PresenceRow = ({
   onlineCount,
   projectCount,
-  formsInEditCount,
-  onlineMembers = [],
+  onlineMembers,
+  onOpenPresence,
+  presenceTriggerRef,
 }: PresenceRowProps) => (
   <div className={styles.presenceRow}>
-    <div className={styles.presenceOnline}>
+    <button
+      type="button"
+      ref={presenceTriggerRef}
+      className={styles.presenceOnline}
+      onClick={onOpenPresence}
+    >
       <div className={styles.onlineDot} />
-      <div className={styles.avatarStack}>
-        {onlineMembers
-          .slice(0, 3)
-          .map((m) =>
-            m.avatar ? (
-              <img
-                key={m.id}
-                src={m.avatar}
-                alt={m.name}
-                className={styles.avatar}
-              />
-            ) : (
-              <div
-                key={m.id}
-                className={styles.avatarFallback}
-                title={m.name}
-              />
-            ),
-          )}
-      </div>
+      <AvatarGroup
+        members={onlineMembers}
+        count={onlineCount}
+        maxVisible={3}
+        hasLabel={false}
+        size={24}
+      />
       <span className={styles.presenceLabel}>{onlineCount} online agora</span>
-    </div>
+    </button>
     <span className={styles.presenceSep}>|</span>
     <div className={styles.presenceItem}>
       <LuFolderOpen size={13} color="currentColor" />
-      <span>{projectCount} em projetos</span>
-    </div>
-    <span className={styles.presenceSep}>|</span>
-    <div className={styles.presenceItem}>
-      <LuFilePenLine size={13} color="currentColor" />
-      <span>{formsInEditCount} formulários em edição</span>
+      <span>{projectCount} projetos</span>
     </div>
   </div>
 );
 
-const SetupProgress = ({ percent }: { percent: number }) => (
-  <div className={styles.setupRow}>
+interface SetupProgressProps {
+  percent: number;
+  onOpen: () => void;
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
+}
+
+const SetupProgress = ({ percent, onOpen, triggerRef }: SetupProgressProps) => (
+  <button type="button" ref={triggerRef} className={styles.setupRow} onClick={onOpen}>
     <span className={styles.setupLabel}>Setup do evento</span>
     <span className={styles.setupPercent}>{percent}% completo</span>
     <div className={styles.progressBar}>
@@ -123,22 +141,40 @@ const SetupProgress = ({ percent }: { percent: number }) => (
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
       />
     </div>
-  </div>
+  </button>
 );
 
 const CurrentEventEditHeaderContent = ({
   currentEvent,
   backTo = CompleteDesktopPaths.WORKSPACE_MY_EVENTS,
   onVisualize,
-  onEdit,
   onShare,
   onMoreAction,
 }: CurrentEventEditHeaderContentProps) => {
   const { isTabletLargeDown, isLaptopLargeDown } = useResponsive();
+  const {
+    requestPublish,
+    requestUnpublish,
+    isPublishing,
+    isUnpublishing,
+    publishReadiness,
+  } = useEditEventPublication();
+  const { requestDuplicate, requestLeaveEvent } = useEditEventLifecycle();
+  const { open: openEditInfoPanel } = useEditEventInfo();
+  const { canPublish, canDuplicate, canExportData } = useEventManagementPermissions(
+    currentEvent?.event,
+  );
+  const moreActions = getEventEditHeaderMoreActions({ canDuplicate, canExportData });
+  const { onlineCount, onlineMembers, isPresenceReady } = useEventPresence();
+  const [isPresenceOpen, setIsPresenceOpen] = useState(false);
+  const presenceTriggerRef = useRef<HTMLButtonElement>(null);
+  const [isSetupOpen, setIsSetupOpen] = useState(false);
+  const setupTriggerRef = useRef<HTMLButtonElement>(null);
+  const { count: projectCount } = useEventProjectCount(currentEvent?.event?.id);
 
   if (!currentEvent) return null;
 
-  const { event, presence } = currentEvent;
+  const { event } = currentEvent;
   const {
     name,
     shortDescription,
@@ -146,18 +182,11 @@ const CurrentEventEditHeaderContent = ({
     location,
     period,
     memberIds,
-    members,
-    setup,
+    isArchived,
+    isPublished,
   } = event;
 
   const memberCount = memberIds?.length ?? 0;
-
-  const avatarMembers: EventCompactMember[] =
-    presence?.onlineMembers ??
-    members
-      ?.slice(0, 5)
-      ?.map((m) => ({ id: m.id, name: m.name, avatar: m.avatar })) ??
-    [];
 
   const dateLabel =
     formatDateCompactLabel(period?.startDate) || "Data não informada";
@@ -188,6 +217,26 @@ const CurrentEventEditHeaderContent = ({
         initial="hidden"
         animate="visible"
       >
+        <MuiTooltip
+          title={canPublish ? "" : "Você não tem permissão para publicar este evento"}
+          placement="bottom"
+          arrow
+          wrapperStyle={{ width: "100%" }}
+        >
+          <Button
+            variant={"filled"}
+            scheme={"white"}
+            size="sm"
+            leftIcon={isPublished ? LuGlobeLock : LuGlobe}
+            onClick={isPublished ? requestUnpublish : requestPublish}
+            loading={isPublished ? isUnpublishing : isPublishing}
+            disabled={!canPublish}
+            width="100%"
+            iconOnly={isTabletLargeDown}
+          >
+            {isPublished ? "Despublicar" : "Publicar"}
+          </Button>
+        </MuiTooltip>
         <Button
           variant="outline"
           scheme="white"
@@ -199,17 +248,19 @@ const CurrentEventEditHeaderContent = ({
         >
           Visualizar
         </Button>
-        <Button
-          variant="outline"
-          scheme="white"
-          size="sm"
-          leftIcon={FiEdit2}
-          onClick={onEdit}
-          width="100%"
-          iconOnly={isTabletLargeDown}
-        >
-          Editar evento
-        </Button>
+        <EventPermissionGate require="canEditEvent">
+          <Button
+            variant="outline"
+            scheme="white"
+            size="sm"
+            leftIcon={FiEdit2}
+            onClick={openEditInfoPanel}
+            width="100%"
+            iconOnly={isTabletLargeDown}
+          >
+            Editar evento
+          </Button>
+        </EventPermissionGate>
         <Button
           variant="outline"
           scheme="white"
@@ -226,8 +277,18 @@ const CurrentEventEditHeaderContent = ({
           buttonVariant="outline"
           buttonScheme="white"
           dropdownVariant="light"
-          actions={EVENT_EDIT_HEADER_MORE_ACTIONS}
-          onSelect={(v) => onMoreAction?.(v)}
+          actions={moreActions}
+          onSelect={(v) => {
+            if (v === "duplicate") {
+              requestDuplicate();
+              return;
+            }
+            if (v === "leave_event") {
+              requestLeaveEvent();
+              return;
+            }
+            onMoreAction?.(v);
+          }}
           dropdownMaxWidth={220}
           containerDropdownStyle={{ width: "100%" }}
           iconOnly={isLaptopLargeDown}
@@ -250,7 +311,10 @@ const CurrentEventEditHeaderContent = ({
         initial="hidden"
         animate="visible"
       >
-        <motion.div className={styles.headerActionsContainer} variants={itemVariants}>
+        <motion.div
+          className={styles.headerActionsContainer}
+          variants={itemVariants}
+        >
           <ButtonLink
             to={backTo}
             variant="ghost"
@@ -269,6 +333,7 @@ const CurrentEventEditHeaderContent = ({
         <motion.div className={styles.titleRow} variants={itemVariants}>
           <h1 className={styles.title}>{name}</h1>
           {status && <StatusBadge status={status} />}
+          {isArchived && <ArchivedBadge />}
         </motion.div>
 
         {shortDescription && (
@@ -285,20 +350,48 @@ const CurrentEventEditHeaderContent = ({
 
         <motion.div variants={itemVariants}>
           <PresenceRow
-            onlineCount={presence?.onlineCount ?? 0}
-            projectCount={presence?.projectCount ?? 0}
-            formsInEditCount={presence?.formsInEditCount ?? 0}
-            onlineMembers={avatarMembers}
+            onlineCount={onlineCount}
+            projectCount={projectCount}
+            onlineMembers={onlineMembers}
+            onOpenPresence={() => setIsPresenceOpen(true)}
+            presenceTriggerRef={presenceTriggerRef}
           />
         </motion.div>
 
         <motion.div variants={itemVariants}>
-          <SetupProgress percent={setup?.percent ?? 0} />
+          <SetupProgress
+            percent={isPublished ? 100 : publishReadiness.percent}
+            onOpen={() => setIsSetupOpen(true)}
+            triggerRef={setupTriggerRef}
+          />
         </motion.div>
       </motion.div>
 
       {/* ACTIONS */}
       {!isLaptopLargeDown && renderActionsColumn()}
+
+      <OnlineMembersPopover
+        isOpen={isPresenceOpen}
+        onClose={() => setIsPresenceOpen(false)}
+        triggerRef={presenceTriggerRef}
+        members={onlineMembers}
+        onlineCount={onlineCount}
+        isLoading={!isPresenceReady}
+      />
+
+      <EventSetupPopover
+        isOpen={isSetupOpen}
+        onClose={() => setIsSetupOpen(false)}
+        triggerRef={setupTriggerRef}
+        eventId={event.id}
+        eventName={name}
+        imageUrl={event.image?.url ?? undefined}
+        percent={publishReadiness.percent}
+        checks={publishReadiness.checks}
+        canPublish={publishReadiness.canPublish}
+        isPublished={Boolean(isPublished)}
+        isLoading={publishReadiness.isLoading}
+      />
     </div>
   );
 };

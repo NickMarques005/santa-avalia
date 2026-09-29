@@ -74,11 +74,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.emptyText {
-  font-size: 0.8125rem;
-  color: #9ca3af;
-}
-
 @container composition-card (max-width: 300px) {
   .chartContainer {
     flex-direction: column;

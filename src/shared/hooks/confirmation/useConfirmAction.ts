@@ -8,11 +8,26 @@ export interface ConfirmActionOptions {
   confirmText?: string;
   cancelText?: string;
   danger?: boolean;
+  // Texto exibido no botão de confirmar durante a execução — só aparece
+  // quando `showLoadingText` é true. Default: spinner (BaseLoader).
+  loadingText?: string;
+  showLoadingText?: boolean;
   icon?: IconType;
   iconSize?: number;
+  // Substitui o círculo de ícone padrão por um conteúdo customizado (ex:
+  // imagem do evento com fallback). Quando presente, `icon`/`iconSize`/
+  // `danger` deixam de afetar essa área — ver ConfirmationFloatingPanel.
+  visual?: React.ReactNode;
   // Mantém o painel de confirmação aberto (com loading) durante a execução
   // da ação, em vez de fechar imediatamente ao confirmar. Default false.
   keepOpenWhileRunning?: boolean;
+  // Exige digitar `validationValue` (ex: nome do evento) para habilitar a
+  // confirmação — mesmo padrão do GitHub ao excluir um repositório.
+  requireValidation?: boolean;
+  validationValue?: string;
+  validationInputTitle?: string;
+  validationInputPlaceholder?: string;
+  validationErrorMessage?: string;
 }
 
 interface PendingConfirmation {
@@ -95,8 +110,16 @@ export function useConfirmAction() {
       confirmText: pending?.options.confirmText,
       cancelText: pending?.options.cancelText,
       danger: pending?.options.danger,
+      loadingText: pending?.options.loadingText,
+      showLoadingText: pending?.options.showLoadingText,
       icon: pending?.options.icon,
       iconSize: pending?.options.iconSize,
+      visual: pending?.options.visual,
+      requireValidation: pending?.options.requireValidation,
+      validationValue: pending?.options.validationValue,
+      validationInputTitle: pending?.options.validationInputTitle,
+      validationInputPlaceholder: pending?.options.validationInputPlaceholder,
+      validationErrorMessage: pending?.options.validationErrorMessage,
     },
   };
 }

@@ -17,7 +17,6 @@ import {
 } from "../types/edit/resource/resource-overview.types";
 import { EditProjectItem } from "../types/edit/project/edit-project.types";
 import { EditDisciplineItem } from "../types/edit/discipline/discipline.types";
-import { EventActivity } from "@/features/activities/types/activity.types";
 
 const EVENT_ID = "ev-feira-ciencias-2025";
 const EVENT_NAME = "Feira de Ciências 2025";
@@ -311,8 +310,9 @@ export const mockEditDisciplines: EditDisciplineItem[] = [
     isTemplate: false,
     avatarUrl: "https://picsum.photos/seed/disc-engenharia/300/300",
     projectsCount: 3, // proj-1, proj-4, proj-7
-    academicResponsibleName: "Juliana Costa",
-    academicResponsibleAvatarUrl: "https://i.pravatar.cc/150?img=44",
+    academicResponsibles: [
+      { id: "u-juliana", name: "Juliana Costa", avatarUrl: "https://i.pravatar.cc/150?img=44", username: "juliana.costa" },
+    ],
     createdAt: iso(90),
     updatedAt: iso(0, 8),
   },
@@ -322,7 +322,7 @@ export const mockEditDisciplines: EditDisciplineItem[] = [
     description: "Desenvolvimento de aplicações para dispositivos móveis",
     isTemplate: false,
     projectsCount: 1, // proj-2
-    // sem academicResponsibleName — testa o caso "não informado"
+    academicResponsibles: [], // testa o caso "não informado"
     createdAt: iso(85),
     updatedAt: iso(2),
   },
@@ -332,7 +332,7 @@ export const mockEditDisciplines: EditDisciplineItem[] = [
     description: "Análise de dados e métricas de desempenho",
     isTemplate: false,
     projectsCount: 1, // proj-3
-    // sem academicResponsibleName — testa o caso "não informado"
+    academicResponsibles: [], // testa o caso "não informado"
     createdAt: iso(80),
     updatedAt: iso(6),
   },
@@ -342,7 +342,7 @@ export const mockEditDisciplines: EditDisciplineItem[] = [
     description: "Internet das Coisas e sistemas embarcados",
     isTemplate: true,
     projectsCount: 1, // proj-5
-    // sem academicResponsibleName — testa o caso "não informado"
+    academicResponsibles: [], // testa o caso "não informado"
     createdAt: iso(75),
     updatedAt: iso(1, 11),
   },
@@ -353,8 +353,9 @@ export const mockEditDisciplines: EditDisciplineItem[] = [
     isTemplate: true,
     avatarUrl: "https://picsum.photos/seed/disc-bancodados/300/300",
     projectsCount: 2, // proj-4, proj-8
-    academicResponsibleName: "Carlos Mendes",
-    academicResponsibleAvatarUrl: "https://i.pravatar.cc/150?img=51",
+    academicResponsibles: [
+      { id: "u-carlos", name: "Carlos Mendes", avatarUrl: "https://i.pravatar.cc/150?img=51", username: "carlos.mendes" },
+    ],
     createdAt: iso(88),
     updatedAt: iso(1, 6),
   },
@@ -364,7 +365,7 @@ export const mockEditDisciplines: EditDisciplineItem[] = [
     description: "Fundamentos de aprendizado de máquina aplicado",
     isTemplate: false,
     projectsCount: 2, // proj-1, proj-6
-    // sem academicResponsibleName — testa o caso "não informado" (disciplina sem dono definido)
+    academicResponsibles: [], // testa o caso "não informado" (disciplina sem dono definido)
     createdAt: iso(70),
     updatedAt: iso(4),
   },
@@ -375,8 +376,9 @@ export const mockEditDisciplines: EditDisciplineItem[] = [
     isTemplate: true,
     avatarUrl: "https://picsum.photos/seed/disc-web/300/300",
     projectsCount: 2, // proj-4, proj-6
-    academicResponsibleName: "Fernanda Lima",
-    academicResponsibleAvatarUrl: "https://i.pravatar.cc/150?img=45",
+    academicResponsibles: [
+      { id: "u-fernanda", name: "Fernanda Lima", avatarUrl: "https://i.pravatar.cc/150?img=45", username: "fernanda.lima" },
+    ],
     createdAt: iso(65),
     updatedAt: iso(0, 6),
   },
@@ -386,7 +388,7 @@ export const mockEditDisciplines: EditDisciplineItem[] = [
     description: "Design de interfaces e experiência do usuário",
     isTemplate: false,
     projectsCount: 0, // nenhum projeto vinculado — testa "sem vínculo"
-    // sem academicResponsibleName — testa o caso "não informado"
+    academicResponsibles: [], // testa o caso "não informado"
     createdAt: iso(20),
     updatedAt: iso(15),
   },
@@ -406,6 +408,7 @@ export const mockEditForms: EditFormItem[] = [
     projectId: "proj-1",
     projectName: "Sistema de Gestão Acadêmica",
     isPublished: true,
+    visibility: "private",
     status: "published",
     sectionsCount: 4,
     fieldCount: 15,
@@ -437,6 +440,7 @@ export const mockEditForms: EditFormItem[] = [
     projectId: "proj-2",
     projectName: "App Mobile para Delivery",
     isPublished: true,
+    visibility: "private",
     status: "published",
     sectionsCount: 5,
     fieldCount: 18,
@@ -461,6 +465,7 @@ export const mockEditForms: EditFormItem[] = [
     projectId: "proj-3",
     projectName: "Dashboard de Analytics",
     isPublished: false,
+    visibility: "private",
     status: "draft",
     sectionsCount: 5,
     fieldCount: 14,
@@ -498,6 +503,7 @@ export const mockEditForms: EditFormItem[] = [
     projectId: "proj-4",
     projectName: "E-commerce Platform",
     isPublished: true,
+    visibility: "private",
     status: "published",
     sectionsCount: 4,
     fieldCount: 16,
@@ -529,6 +535,7 @@ export const mockEditForms: EditFormItem[] = [
     projectId: "proj-6",
     projectName: "Portal de Eventos",
     isPublished: false,
+    visibility: "private",
     status: "draft",
     sectionsCount: 2,
     fieldCount: 8,
@@ -553,6 +560,7 @@ export const mockEditForms: EditFormItem[] = [
     projectId: "proj-7",
     projectName: "Sistema de Reservas Online",
     isPublished: false,
+    visibility: "private",
     status: "archived",
     sectionsCount: 2,
     fieldCount: 6,
@@ -575,10 +583,13 @@ export const mockEditForms: EditFormItem[] = [
 export const mockEditEvaluations: EditEvaluationItem[] = [
   {
     id: "eval-1",
+    contextType: "event",
     formId: "form-1",
     projectId: "proj-7",
+    formAssignmentId: "fa-eval-1",
     evaluatorId: "u-bruno",
     eventId: EVENT_ID,
+    round: 1,
     answers: [],
     status: "completed",
     title: "Avaliação — Sistema de Reservas Online",
@@ -782,7 +793,7 @@ export const mockResourceStats: ResourceOverviewStats = {
 function computeResourceReadiness(): ResourceReadinessEntry[] {
   const projectReady = mockEditProjects.filter((p) => p.isPublished).length;
   const disciplineReady = mockEditDisciplines.filter(
-    (d) => !!d.academicResponsibleName,
+    (d) => d.academicResponsibles.length > 0,
   ).length;
   const formReady = mockEditForms.filter(
     (f) => f.status === "published",
@@ -886,8 +897,7 @@ function computeTeamWorkload(): TeamWorkloadEntry[] {
   };
 
   mockEditDisciplines.forEach((d) => {
-    if (d.academicResponsibleName)
-      bump(d.academicResponsibleName, d.academicResponsibleAvatarUrl);
+    d.academicResponsibles.forEach((r) => bump(r.name, r.avatarUrl));
   });
   mockEditForms.forEach((f) => {
     if (f.createdBy?.name) bump(f.createdBy.name, f.createdBy.avatar);
@@ -989,7 +999,7 @@ function disciplineToOverviewItem(d: EditDisciplineItem): ResourceOverviewItem {
     description: d.description,
     avatarUrl: d.avatarUrl,
     typeLabel: "Disciplina",
-    infoText: `${d.projectsCount} projetos vinculados${d.academicResponsibleName ? ` • ${d.academicResponsibleName}` : ""}`,
+    infoText: `${d.projectsCount} projetos vinculados${d.academicResponsibles[0] ? ` • ${d.academicResponsibles[0].name}` : ""}`,
     updatedAt: d.updatedAt ?? d.createdAt ?? new Date().toISOString(),
     primaryActionLabel: "Ver projetos",
   };
@@ -1091,61 +1101,3 @@ export const mockFormAttentionItems: ResourceAttentionItem[] = [
   },
 ];
 
-export const mockFormActivities: EventActivity[] = [
-  {
-    id: "factivity-1",
-    activityType: "event",
-    kind: "form-created",
-    scope: "form",
-    eventId: EVENT_ID,
-    message: "criou o formulário",
-    actorName: "Ana Silva",
-    actorAvatarUrl: "https://i.pravatar.cc/150?img=9",
-    isRead: false,
-    createdAt: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(),
-    resources: { formId: "form-1" },
-    entity: { type: "form", label: "Cadastro de Voluntários" },
-  },
-  {
-    id: "factivity-2",
-    activityType: "event",
-    kind: "form-updated",
-    scope: "form",
-    eventId: EVENT_ID,
-    message: "editou o formulário",
-    actorName: "Carlos Mendes",
-    actorAvatarUrl: "https://i.pravatar.cc/150?img=51",
-    isRead: false,
-    createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
-    resources: { formId: "form-3" },
-    entity: { type: "form", label: "Feedback do Participante" },
-  },
-  {
-    id: "factivity-3",
-    activityType: "event",
-    kind: "form-created",
-    scope: "form",
-    eventId: EVENT_ID,
-    message: "publicou o formulário",
-    actorName: "Juliana Costa",
-    actorAvatarUrl: "https://i.pravatar.cc/150?img=44",
-    isRead: true,
-    createdAt: new Date(Date.now() - 45 * 60 * 1000).toISOString(),
-    resources: { formId: "form-1" },
-    entity: { type: "form", label: "Inscrição COBRIC 2026" },
-  },
-  {
-    id: "factivity-4",
-    activityType: "event",
-    kind: "form-attached-to-project",
-    scope: "project",
-    eventId: EVENT_ID,
-    message: "adicionou template em",
-    actorName: "Lucas Ferreira",
-    actorAvatarUrl: "https://i.pravatar.cc/150?img=13",
-    isRead: true,
-    createdAt: new Date(Date.now() - 30 * 60 * 60 * 1000).toISOString(),
-    resources: { formId: "form-6", projectId: "proj-7" },
-    entity: { type: "form", label: "Controle de Acesso" },
-  },
-];

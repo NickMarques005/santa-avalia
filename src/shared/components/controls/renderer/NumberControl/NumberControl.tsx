@@ -36,7 +36,6 @@ const NumberControl: React.FC<NumberControlProps> = ({
         variant="default"
         theme="form"
         wrapperClassName={themeClassName}
-        className={styles.fieldInput}
       />
       {helpText && <p className={styles.fieldHelp}>{helpText}</p>}
     </div>

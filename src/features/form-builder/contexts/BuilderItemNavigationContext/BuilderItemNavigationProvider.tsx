@@ -8,6 +8,7 @@ import {
 } from "./types";
 import { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
 import { isNonSelectableBuilderItemType, MappedBuilderItem } from "../../types/builder-drag.types";
+import { scrollBuilderItemIntoView } from "../../helpers/builder/builderDataAttributes.helper";
 
 // Provider do contexto de navegação entre itens do construtor de formulários
 const BuilderItemNavigationProvider: React.FC<BuilderItemNavigationProviderProps> = ({ children }) => {
@@ -161,7 +162,14 @@ const BuilderItemNavigationProvider: React.FC<BuilderItemNavigationProviderProps
     const first = findFirstSelectableItem();
     if (first) {
       const selectedItem = mapToSelectedItem(first);
-      if (selectedItem) selectItem(selectedItem);
+      if (selectedItem) {
+        selectItem(selectedItem);
+        requestAnimationFrame(() =>
+          scrollBuilderItemIntoView(selectedItem.id, selectedItem.type, {
+            block: "start",
+          })
+        );
+      }
     }
   }, [findFirstSelectableItem, selectItem, mapToSelectedItem]);
 
@@ -169,7 +177,14 @@ const BuilderItemNavigationProvider: React.FC<BuilderItemNavigationProviderProps
     const last = findLastSelectableItem();
     if (last) {
       const selectedItem = mapToSelectedItem(last);
-      if (selectedItem) selectItem(selectedItem);
+      if (selectedItem) {
+        selectItem(selectedItem);
+        requestAnimationFrame(() =>
+          scrollBuilderItemIntoView(selectedItem.id, selectedItem.type, {
+            block: "end",
+          })
+        );
+      }
     }
   }, [findLastSelectableItem, selectItem, mapToSelectedItem]);
 

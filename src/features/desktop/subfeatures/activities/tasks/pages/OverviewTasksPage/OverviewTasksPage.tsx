@@ -1,92 +1,106 @@
-import React from "react";
+import React, { useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import styles from "./OverviewTasksPage.module.scss";
 import OverviewTasksDashboardSection from "./components/OverviewTasksDashboardSection/OverviewTasksDashboardSection";
 import UrgentTasksSection from "./components/UrgentTasksSection/UrgentTasksSection";
 import EventsWithPendingTasksCard from "./components/EventsWithPendingTasksCard/EventsWithPendingTasksCard";
 import RecentTaskActivityCard from "./components/RecentTaskActivityCard/RecentTaskActivityCard";
 import SectionSidebar from "@/shared/components/composition/section/SectionSidebar";
+import CreatePersonalTaskFloatingPanel from "@/features/tasks/components/CreatePersonalTaskFloatingPanel";
+import EditTaskSidebar from "@/features/tasks/components/EditTaskSidebar";
+import { CreatePersonalTaskProvider, useCreatePersonalTask } from "@/features/tasks/contexts/CreatePersonalTaskContext";
+import { EditTaskProvider, useEditTask } from "@/features/tasks/contexts/EditTaskContext";
+import { useTasksOverviewFeed } from "./hooks/useTasksOverviewFeed";
+import { useUpdateTaskStatus } from "@/features/tasks/services/useUpdateTaskStatus.api";
+import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
+import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import type { ManualTask } from "@/features/tasks/types/task.types";
-import type {
-  EventActivity,
-  EventActivityKind,
-} from "@/features/activities/types/activity.types";
-import {
-  mockOverviewSummary,
-  mockOverviewUrgentTasks,
-} from "./mocks/overviewTasksMockData";
-import { mockEventsWithPendingTasks } from "./mocks/overviewEventsMockData";
-import { mockRecentTaskActivities } from "./mocks/overviewTaskActivitiesMockData";
-import { TasksOverviewSummary } from "./types/task-overview-summary.types";
-import { EventWithPendingTasks } from "@/features/tasks/types/event-pending-task.types";
+import type { EventWithPendingTasks } from "@/features/tasks/types/event-pending-task.types";
+import { TasksOverviewSummary } from "@/features/tasks/types/task-overview-summary.types";
 
-type TaskActivityKind = Extract<
-  EventActivityKind,
-  | "task-created"
-  | "task-completed"
-  | "task-updated"
-  | "task-blocked"
-  | "task-deleted"
->;
+const EMPTY_SUMMARY: TasksOverviewSummary = {
+  pendingCount: 0,
+  criticalCount: 0,
+  dueTodayCount: 0,
+  newTasksCount: 0,
+  upcomingDueCount: 0,
+  overdueCount: 0,
+  completionRate: 0,
+  completionDeltaPct: 0,
+  completionHistory: [],
+};
 
-type TaskActivity = EventActivity & { kind: TaskActivityKind };
+const OverviewTasksPageContent: React.FC = () => {
+  const navigate = useNavigate();
+  const { error } = useRequestToast();
+  const { summary, urgentTasks, eventsWithPendingTasks, recentTaskActivities, isLoading } = useTasksOverviewFeed();
+  const statusMutation = useUpdateTaskStatus();
 
-interface OverviewTasksPageProps {
-  summary?: TasksOverviewSummary;
-  urgentTasks?: ManualTask[];
-  eventsWithPendingTasks?: EventWithPendingTasks[];
-  recentTaskActivities?: TaskActivity[];
-  onNavigateToMyTasks?: () => void;
-  onNavigateToEvents?: () => void;
-  onNavigateToActivityFeed?: () => void;
-  onEventClick?: (event: EventWithPendingTasks) => void;
-  onTaskClick?: (task: ManualTask) => void;
-  onMarkDone?: (task: ManualTask) => void;
-  onCreateTask?: () => void;
-}
+  const { open: openCreate } = useCreatePersonalTask();
+  const { open: openEdit } = useEditTask();
 
-const OverviewTasksPage: React.FC<OverviewTasksPageProps> = ({
-  summary = mockOverviewSummary,
-  urgentTasks = mockOverviewUrgentTasks,
-  eventsWithPendingTasks = mockEventsWithPendingTasks,
-  recentTaskActivities = mockRecentTaskActivities,
-  onNavigateToMyTasks,
-  onNavigateToEvents,
-  onNavigateToActivityFeed,
-  onEventClick,
-  onTaskClick,
-  onMarkDone,
-  onCreateTask,
-}) => {
+  const handleMarkDone = useCallback(
+    async (task: ManualTask) => {
+      try {
+        await statusMutation.mutateAsync({ taskId: task.id, scope: task.scope, status: "done" });
+      } catch (e) {
+        error(e instanceof Error ? e.message : "Não foi possível concluir a tarefa.");
+      }
+    },
+    [statusMutation, error],
+  );
+
+  const handleEventClick = useCallback(
+    (event: EventWithPendingTasks) => {
+      navigate(`${CompleteDesktopPaths.ACTIVITIES_TASKS}/eventos?eventId=${event.id}`);
+    },
+    [navigate],
+  );
+
   return (
     <div className={styles.page}>
       <OverviewTasksDashboardSection
-        summary={summary}
-        onNavigateToMyTasks={onNavigateToMyTasks}
-        onCreateTask={onCreateTask}
+        summary={summary ?? EMPTY_SUMMARY}
+        onNavigateToMyTasks={() => navigate(`${CompleteDesktopPaths.ACTIVITIES_TASKS}/meus`)}
+        onCreateTask={openCreate}
       />
 
       <div className={styles.belowDashboard}>
         <SectionSidebar gap="md" sticky={false} className={styles.sidebar}>
           <EventsWithPendingTasksCard
             events={eventsWithPendingTasks}
-            onEventClick={onEventClick}
-            onViewAll={onNavigateToEvents}
+            onEventClick={handleEventClick}
+            onViewAll={() => navigate(`${CompleteDesktopPaths.ACTIVITIES_TASKS}/eventos`)}
+            initialLoading={isLoading}
           />
           <RecentTaskActivityCard
             activities={recentTaskActivities}
-            onViewAll={onNavigateToActivityFeed}
+            onViewAll={() => navigate(CompleteDesktopPaths.ACTIVITIES_MY_ACTIVITIES)}
+            initialLoading={isLoading}
           />
         </SectionSidebar>
 
         <UrgentTasksSection
           tasks={urgentTasks}
-          onViewAll={onNavigateToMyTasks}
-          onTaskClick={onTaskClick}
-          onMarkDone={onMarkDone}
+          onViewAll={() => navigate(`${CompleteDesktopPaths.ACTIVITIES_TASKS}/meus`)}
+          onTaskClick={openEdit}
+          onMarkDone={handleMarkDone}
+          initialLoading={isLoading}
         />
       </div>
+
+      <CreatePersonalTaskFloatingPanel />
+      <EditTaskSidebar />
     </div>
   );
 };
+
+const OverviewTasksPage: React.FC = () => (
+  <CreatePersonalTaskProvider>
+    <EditTaskProvider>
+      <OverviewTasksPageContent />
+    </EditTaskProvider>
+  </CreatePersonalTaskProvider>
+);
 
 export default OverviewTasksPage;

@@ -1,0 +1,71 @@
+
+.stack {
+    display: flex;
+    align-items: center;
+}
+
+.chip {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 3px;
+    box-shadow:
+        0 6px 16px rgba(15, 23, 42, 0.16),
+        0 0 0 1px rgba(15, 23, 42, 0.05);
+    transition: margin-left 0.25s ease, box-shadow 0.2s ease;
+
+    & + & {
+        margin-left: -11px;
+    }
+}
+
+.stack:hover .chip + .chip {
+    margin-left: 0.3rem !important;
+}
+
+.avatar {
+    display: block;
+}
+
+.avatarPulse {
+    position: relative;
+    display: inline-flex;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px currentColor;
+
+    &::after {
+        content: "";
+        position: absolute;
+        right: -1px;
+        bottom: -1px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        border: 1.5px solid #fff;
+        animation: presence-blink 1.3s ease-in-out infinite;
+    }
+}
+
+.chipLabel {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #1e293b;
+    transition: max-width 0.25s ease, opacity 0.2s ease, margin 0.25s ease;
+}
+
+.stack:hover .chipLabel {
+    max-width: 220px;
+    opacity: 1;
+    margin: 0 0.5rem 0 0.6rem;
+}
+
+@keyframes presence-blink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+}

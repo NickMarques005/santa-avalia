@@ -4,4 +4,5 @@ export type SingleFormPopoverHeaderProps = {
   logoSrc?: string;
   title?: string;
   status?: FormStatus;
+  onEdit?: () => void;
 };

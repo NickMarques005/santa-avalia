@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import styles from "./MobileMainNavigationLinks.module.scss";
 import { NavigationLinkStructure } from "@/shared/types/components/link.types";
 import { MobileMainNavigationLinksProps } from "./types";
@@ -33,6 +34,21 @@ const MobileMainNavigationLinks: React.FC<MobileMainNavigationLinksProps> = ({
                 const isExternal = typeof href === "string" && /^(https?:)?\/\//.test(href);
                 const target = isExternal ? "_blank" : undefined;
                 const rel = isExternal ? "noopener noreferrer" : undefined;
+
+                // rota interna do app — navegação client-side via router
+                if (!link.href && link.to) {
+                    return (
+                        <Link
+                            key={key}
+                            to={link.to}
+                            className={styles.navButton}
+                            onClick={handle}
+                            aria-label={ariaLabel}
+                        >
+                            <span className={styles.navButtonLabel}>{link.label}</span>
+                        </Link>
+                    );
+                }
 
                 return (
                     <a

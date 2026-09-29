@@ -1,20 +1,3 @@
-.viewContainer {
-  flex-grow: 1;
-  overflow-y: auto;
-  position: relative;
-  @include app-scrollbar;
-  display: flex;
-  flex-direction: column;
-}
-
-.wrapper {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 1rem;
-  gap: $spacing-lg;
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -33,19 +16,8 @@
 
 // Mobile large — coluna única
 @include is-mobile-large-down {
-  .wrapper {
-    padding: 0.75rem;
-  }
-
   .grid {
     grid-template-columns: 1fr;
     gap: 0.65rem;
-  }
-}
-
-@include is-mobile-down {
-  .wrapper {
-    padding: 0.5rem;
-    gap: $spacing-md;
   }
 }

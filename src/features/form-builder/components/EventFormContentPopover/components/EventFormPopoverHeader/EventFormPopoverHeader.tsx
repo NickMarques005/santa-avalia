@@ -3,11 +3,14 @@ import styles from "./EventFormPopoverHeader.module.scss";
 import clsx from "clsx";
 import { EventFormPopoverHeaderProps } from "./types";
 import { FaFileLines } from "react-icons/fa6";
-import { LuCircle, LuCircleCheck, LuClock } from "react-icons/lu";
+import { LuCircle, LuCircleCheck, LuClock, LuPencil } from "react-icons/lu";
+import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+
 const EventFormPopoverHeader: React.FC<EventFormPopoverHeaderProps> = ({
   logoSrc,
   title,
   status,
+  onEdit,
 }) => {
   const statusLabel =
     status === "published"
@@ -25,6 +28,18 @@ const EventFormPopoverHeader: React.FC<EventFormPopoverHeaderProps> = ({
 
   return (
     <header className={clsx(styles.header)}>
+      {onEdit && (
+        <IconToggleButton
+          icon={LuPencil}
+          ariaLabel="Editar informações do formulário"
+          className={styles.editButton}
+          size="sm"
+          variant="glass"
+          scheme="white"
+          onClick={onEdit}
+        />
+      )}
+
       <div className={styles.logoWrap}>
         {logoSrc ? (
           <img src={logoSrc} alt="logo do formulário" className={styles.logo} />

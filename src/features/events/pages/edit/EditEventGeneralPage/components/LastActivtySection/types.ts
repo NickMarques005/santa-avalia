@@ -5,7 +5,7 @@ export interface LastActivitySectionProps {
   activities: EventActivity[];
   activityLastSeen: ActivityLastSeen | null;
   eventName?: string;
-  eventSlug?: string;
+  eventId?: string;
   onViewAllActivities?: () => void;
   onActivityClick?: (activity: EventActivity) => void;
   showEventName?: boolean;

@@ -16,6 +16,7 @@ export function useAvailableEventsPageBehavior() {
     statusFilterControls,
     periodFilterControls,
     updatedFilterControls,
+    savedOnlyControls,
     sorterControls,
     paginationControls,
   } = controls;
@@ -27,6 +28,7 @@ export function useAvailableEventsPageBehavior() {
     statusFilter: statusFilterControls.selected,
     periodFilter: periodFilterControls.selected,
     updatedFilter: updatedFilterControls.selected,
+    savedOnly: savedOnlyControls.selected === "saved",
     page: paginationControls.currentPage,
     limit: PAGE_SIZE,
   });
@@ -72,6 +74,7 @@ export function useAvailableEventsPageBehavior() {
     statusFilterControls.selected,
     periodFilterControls.selected,
     updatedFilterControls.selected,
+    savedOnlyControls.selected,
     sorterControls.selected,
   ]);
 

@@ -3,7 +3,7 @@ import type { SelectDropdownOption } from "@/shared/types/components/dropdown.ty
 
 export type AvailableEventSorterValue = Extract<
   keyof typeof GLOBAL_SORTER_MAP,
-  "dateDesc" | "dateAsc" | "nameAsc" | "nameDesc"
+  "dateDesc" | "dateAsc" | "nameAsc" | "nameDesc" | "mostSaved"
 >;
 
 const AVAILABLE_EVENT_SORTER_KEYS: AvailableEventSorterValue[] = [
@@ -11,6 +11,7 @@ const AVAILABLE_EVENT_SORTER_KEYS: AvailableEventSorterValue[] = [
   "dateAsc",
   "nameAsc",
   "nameDesc",
+  "mostSaved",
 ];
 
 export const availableEventSorterOptions: SelectDropdownOption<AvailableEventSorterValue>[] =

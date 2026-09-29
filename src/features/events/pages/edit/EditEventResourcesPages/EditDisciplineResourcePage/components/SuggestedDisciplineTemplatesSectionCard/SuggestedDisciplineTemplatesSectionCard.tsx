@@ -1,10 +1,14 @@
 import React from "react";
-import { LuArrowRight } from "react-icons/lu";
+import { LuArrowRight, LuLayoutTemplate } from "react-icons/lu";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback/EmptyStateFallback";
 import styles from "./SuggestedDisciplineTemplatesSectionCard.module.scss";
 import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
 import DisciplineTemplateCard from "@/features/disciplines/components/_cards/DisciplineTemplateCard";
+import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
+
+const DISCIPLINE_TEMPLATES_ROUTE = `${CompleteDesktopPaths.LIBRARY_TEMPLATES}/disciplinas`;
 
 interface SuggestedDisciplineTemplatesSectionCardProps {
   templates: TemplateDiscipline[];
@@ -31,13 +35,18 @@ const SuggestedDisciplineTemplatesSectionCard: React.FC<
         ))}
 
         {templates.length === 0 && (
-          <p className={styles.emptyText}>Nenhum template disponível.</p>
+          <EmptyStateFallback
+            size="compact"
+            icon={<LuLayoutTemplate aria-hidden="true" />}
+            title="Nenhum template"
+            description="Nenhum template disponível."
+          />
         )}
       </div>
 
       {(hasMore || templates.length > 0) && (
         <ButtonLink
-          href="#"
+          to={DISCIPLINE_TEMPLATES_ROUTE}
           variant="outline"
           scheme="primary"
           rightIcon={LuArrowRight}

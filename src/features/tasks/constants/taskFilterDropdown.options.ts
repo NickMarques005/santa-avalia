@@ -1,5 +1,5 @@
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
-import { AppTaskType } from "@/features/tasks/types/task.types";
+import { TaskRelatedType } from "@/features/tasks/types/task.types";
 import {
   FaBox,
   FaCalendar,
@@ -10,7 +10,7 @@ import {
 } from "react-icons/fa6";
 import { IoIosConstruct } from "react-icons/io";
 
-export type MyTaskFilterType = AppTaskType | "all";
+export type MyTaskFilterType = TaskRelatedType | "all";
 
 export const myTaskFilterDropdownOptions: SelectDropdownOption<MyTaskFilterType>[] =
   [

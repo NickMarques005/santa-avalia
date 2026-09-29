@@ -6,6 +6,9 @@ import { useFormContentFeature } from "@/features/form-builder/contexts/FormCont
 import { FormQuestionFeature } from "@/features/form/types/form-feature.types";
 import BuilderContentItemBaseCard from "../BuilderContentItemBaseCard";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
+import { useFormGlobalSettings } from "@/app/contexts/global/app/form/FormGlobalSettingsContext";
+import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
+import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
 
 const BuilderQuestionCard: React.FC<BuilderQuestionCardProps> = ({
   id,
@@ -34,6 +37,9 @@ const BuilderQuestionCard: React.FC<BuilderQuestionCardProps> = ({
   const { toggleQuestionRequired, duplicateQuestion, removeQuestion } =
     useBuilderFormActions();
 
+  const { settings: globalSettings } = useFormGlobalSettings();
+  const { confirmAndRun, confirmationProps } = useConfirmAction();
+
   const {
     getAvailableQuestionFeatures,
     toggleQuestionFeature,
@@ -57,8 +63,17 @@ const BuilderQuestionCard: React.FC<BuilderQuestionCardProps> = ({
   }, [sectionId, questionId, duplicateQuestion]);
 
   const handleDelete = useCallback(() => {
+    if (globalSettings?.confirmBeforeDeleteQuestion) {
+      confirmAndRun(() => removeQuestion(sectionId, questionId), {
+        title: "Excluir pergunta?",
+        description: "Essa ação não pode ser desfeita.",
+        danger: true,
+        confirmText: "Excluir",
+      });
+      return;
+    }
     removeQuestion(sectionId, questionId);
-  }, [sectionId, questionId, removeQuestion]);
+  }, [sectionId, questionId, removeQuestion, globalSettings, confirmAndRun]);
 
   const handleToggleFeature = useCallback(
     (feature: FormQuestionFeature) => {
@@ -70,32 +85,35 @@ const BuilderQuestionCard: React.FC<BuilderQuestionCardProps> = ({
   if (!question) return null;
 
   return (
-    <BuilderContentItemBaseCard<FormQuestionFeature>
-      id={id}
-      itemId={questionId}
-      sectionId={sectionId}
-      itemType="question"
-      questionType={questionType}
-      isSelected={isSelected}
-      isEditSelected={isEditSelected}
-      onSelect={onSelect}
-      onEditSelect={onEditSelect}
-      onClearSelection={onClearSelection}
-      onDuplicate={handleDuplicate}
-      onDelete={handleDelete}
-      availableFeatures={availableFeatures}
-      activeFeatures={activeFeatures}
-      onToggleFeature={handleToggleFeature}
-      showRequiredButton={true}
-      isRequired={isRequired}
-      onToggleRequired={handleToggleRequired}
-      themeColor={themeColor}
-      className={className}
-      isDragOverlayComponent={isDragOverlayComponent}
-      {...dataAttributes}
-    >
-      {children}
-    </BuilderContentItemBaseCard>
+    <>
+      <BuilderContentItemBaseCard<FormQuestionFeature>
+        id={id}
+        itemId={questionId}
+        sectionId={sectionId}
+        itemType="question"
+        questionType={questionType}
+        isSelected={isSelected}
+        isEditSelected={isEditSelected}
+        onSelect={onSelect}
+        onEditSelect={onEditSelect}
+        onClearSelection={onClearSelection}
+        onDuplicate={handleDuplicate}
+        onDelete={handleDelete}
+        availableFeatures={availableFeatures}
+        activeFeatures={activeFeatures}
+        onToggleFeature={handleToggleFeature}
+        showRequiredButton={true}
+        isRequired={isRequired}
+        onToggleRequired={handleToggleRequired}
+        themeColor={themeColor}
+        className={className}
+        isDragOverlayComponent={isDragOverlayComponent}
+        {...dataAttributes}
+      >
+        {children}
+      </BuilderContentItemBaseCard>
+      <ConfirmationFloatingPanel {...confirmationProps} />
+    </>
   );
 };
 

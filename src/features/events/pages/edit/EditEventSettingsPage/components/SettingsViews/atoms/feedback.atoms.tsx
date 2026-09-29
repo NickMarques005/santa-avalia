@@ -2,10 +2,10 @@ import React from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
-import { FullEventSettingsSchemaType } from "@/features/events/constants/editEventSchema";
+import { EventSettings } from "@/features/events/types/event.settings.types";
 
 export const SettingFeedbackEnabled: React.FC = () => {
-  const { control } = useFormContext<FullEventSettingsSchemaType>();
+  const { control } = useFormContext<EventSettings>();
   return (
     <Controller
       control={control}
@@ -35,7 +35,7 @@ export const SettingFeedbackEnabled: React.FC = () => {
 };
 
 export const SettingFeedbackAnonymous: React.FC = () => {
-  const { control, watch } = useFormContext<FullEventSettingsSchemaType>();
+  const { control, watch } = useFormContext<EventSettings>();
   const feedbackEnabled = watch("feedback.enabled") || false;
   return (
     <Controller
@@ -67,7 +67,7 @@ export const SettingFeedbackAnonymous: React.FC = () => {
 };
 
 export const SettingFeedbackPublicComments: React.FC = () => {
-  const { control, watch } = useFormContext<FullEventSettingsSchemaType>();
+  const { control, watch } = useFormContext<EventSettings>();
   const feedbackEnabled = watch("feedback.enabled") || false;
   return (
     <Controller
@@ -99,7 +99,7 @@ export const SettingFeedbackPublicComments: React.FC = () => {
 };
 
 export const SettingFeedbackResultsVisibleToEvaluators: React.FC = () => {
-  const { control, watch } = useFormContext<FullEventSettingsSchemaType>();
+  const { control, watch } = useFormContext<EventSettings>();
   const feedbackEnabled = watch("feedback.enabled") || false;
   return (
     <Controller

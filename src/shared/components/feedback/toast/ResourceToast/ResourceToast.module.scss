@@ -1,3 +1,18 @@
+
+.gradientContainer {
+  border: 1.5px solid transparent;
+  background-image:
+    radial-gradient(120% 140% at 8% 10%, rgba(224, 48, 48, 0.14), transparent 58%),
+    radial-gradient(120% 140% at 92% 92%, rgba(37, 99, 235, 0.14), transparent 58%),
+    linear-gradient(#fdfdfe, #fdfdfe),
+    linear-gradient(135deg, #e03030 0%, #2563eb 100%);
+  background-origin: padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, border-box;
+  box-shadow:
+    0 8px 22px rgba(37, 99, 235, 0.10),
+    0 4px 14px rgba(224, 48, 48, 0.12);
+}
+
 .content {
   display: flex;
   align-items: center;
@@ -7,6 +22,7 @@
 }
 
 .seahorse {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -14,6 +30,20 @@
   height: 52px;
   min-width: 52px;
   flex-shrink: 0;
+
+  &.gradientGlow::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(224, 48, 48, 0.20) 0%,
+      rgba(235, 37, 146, 0.125) 68%,
+      transparent 100%
+    );
+    z-index: -1;
+  }
 }
 
 .text {

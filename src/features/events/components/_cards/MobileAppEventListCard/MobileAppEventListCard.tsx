@@ -1,6 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import styles from "./MobileAppEventListCard.module.scss";
+import overlay from "../styles/EventCardOverlay.module.scss";
 import images from "@/shared/utils/ui/images/images";
 import AppEventCardDropdown from "../shared/AppEventCardDropdown";
 import { TbCalendarEvent, TbEdit, TbHistory } from "react-icons/tb";
@@ -12,20 +13,25 @@ import CardLink from "@/shared/components/controls/toggle/link/CardLink";
 import AppEventStatusBadge from "@/shared/components/primitives/badge/AppEventStatusBadge";
 import { getEventViewPath } from "@/shared/constants/paths/app/event/eventPaths";
 import { MobileAppEventListCardProps } from "./types";
+import { useAppEventCardActions } from "@/features/events/hooks/useAppEventCardActions";
+import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
+import SaveEventButton from "@/features/events/components/SaveEventButton";
 
 const MobileAppEventListCard: React.FC<MobileAppEventListCardProps> = ({
   event,
   currentUser,
 }) => {
   const { hasValidImage, isSketch } = getAppEventCardDisplayData(event);
+  const { handleEventCardAction, confirmationProps } = useAppEventCardActions();
   const formattedDateRange = formatEventDateRange(
     event.startDate,
     event.endDate,
   );
 
   return (
+    <>
     <CardLink
-      to={event.slug ? getEventViewPath(event.slug) : "#"}
+      to={event.id ? getEventViewPath(event.id) : "#"}
       linkLabel={`Ver evento ${event.name}`}
       className={clsx(styles.cardArticle, isSketch && styles.sketch)}
       cardBodyClassName={styles.card}
@@ -34,11 +40,12 @@ const MobileAppEventListCard: React.FC<MobileAppEventListCardProps> = ({
           className={styles.actionsGroup}
           onClick={(e) => e.stopPropagation()}
         >
+          <SaveEventButton id={event.id} isSaved={event.isSaved} size="xs" />
           <AppEventCardDropdown
             event={event}
             iconSize={18}
             currentUser={currentUser}
-            onAction={(a) => console.log("action", a)}
+            onAction={handleEventCardAction}
             buttonScheme={"neutral"}
             icon={LuEllipsisVertical}
             buttonSize="xs"
@@ -63,7 +70,7 @@ const MobileAppEventListCard: React.FC<MobileAppEventListCardProps> = ({
             <div
               className={clsx(
                 styles.placeholderIconContainer,
-                hasValidImage && styles.overlayIconContainer,
+                hasValidImage && overlay.overlayGlass,
               )}
             >
               {event.isPublished ? (
@@ -121,6 +128,8 @@ const MobileAppEventListCard: React.FC<MobileAppEventListCardProps> = ({
         )}
       </div>
     </CardLink>
+    <ConfirmationFloatingPanel {...confirmationProps} />
+    </>
   );
 };
 

@@ -17,35 +17,35 @@ import {
 const CompactHorizontalReportCard: React.FC<
   CompactHorizontalReportCardProps
 > = ({ report, className, onClick, onView, onEdit, onDelete, onDownload }) => {
-  const lastRun = report.lastRunAt
-    ? `Executado ${formatRelativeTimeFromNow(report.lastRunAt)}`
-    : "Nunca executado";
+  const lastRun = report.updatedAt
+    ? `Atualizado ${formatRelativeTimeFromNow(report.updatedAt)}`
+    : "—";
   const menuOptions: MuiMenuOption[] = [];
   if (onView) {
     menuOptions.push({
       label: "Visualizar",
-      icon: <FaEye color="currentColor" />,
+      icon: FaEye,
       onClick: onView,
     });
   }
   if (onDownload) {
     menuOptions.push({
       label: "Baixar",
-      icon: <FaDownload color="currentColor" />,
+      icon: FaDownload,
       onClick: onDownload,
     });
   }
   if (onEdit) {
     menuOptions.push({
       label: "Editar",
-      icon: <FaPencil color="currentColor" />,
+      icon: FaPencil,
       onClick: onEdit,
     });
   }
   if (onDelete) {
     menuOptions.push({
       label: "Excluir",
-      icon: <FaTrash color="currentColor" />,
+      icon: FaTrash,
       onClick: onDelete,
       variant: "danger",
     });

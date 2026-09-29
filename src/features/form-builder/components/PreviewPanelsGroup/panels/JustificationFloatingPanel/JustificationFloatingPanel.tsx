@@ -8,6 +8,7 @@ import FloatingPanelHeader from "@/shared/components/overlay/floating-panel/Floa
 import FloatingPanelContent from "@/shared/components/overlay/floating-panel/FloatingPanelContent";
 import FloatingPanelFooter from "@/shared/components/overlay/floating-panel/FloatingPanelFooter";
 import CustomTextAreaField from "@/shared/components/controls/textarea/CustomTextAreaField";
+import { formatPoints } from "@/shared/utils/points/formatPoints";
 import { GrSend } from "react-icons/gr";
 import { TbMessage } from "react-icons/tb";
 
@@ -77,7 +78,7 @@ const JustificationFloatingPanel: React.FC<JustificationFloatingPanelProps> = ({
           onClose={handleClose}
           badge={{
             label: "Diferença:",
-            value: `${difference.toFixed(2)} pontos`,
+            value: `${formatPoints(difference)} pontos`,
           }}
           actionsDisabled={isLoading}
         />
@@ -87,13 +88,15 @@ const JustificationFloatingPanel: React.FC<JustificationFloatingPanelProps> = ({
           <div className={styles.scoreRow}>
             <span className={styles.scoreLabel}>Sua nota:</span>
             <span className={styles.scoreValue}>
-              {scoreResult?.finalScore.toFixed(2) ?? "-"}
+              {scoreResult ? formatPoints(scoreResult.finalScore) : "-"}
             </span>
           </div>
           <div className={styles.scoreRow}>
             <span className={styles.scoreLabel}>Média esperada:</span>
             <span className={styles.scoreValue}>
-              {scoreResult?.averageScore?.toFixed(2) ?? "-"}
+              {scoreResult?.averageScore !== undefined
+                ? formatPoints(scoreResult.averageScore)
+                : "-"}
             </span>
           </div>
         </div>

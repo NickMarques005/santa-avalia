@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { EVENT_PERMISSION_PRESETS } from "@/features/events/types/event.permissions.types";
 
 const eventRoleSchema = z.enum([
   "organizador",
@@ -7,7 +8,7 @@ const eventRoleSchema = z.enum([
   "gerente",
 ]);
 
-const permissionPresetSchema = z.enum(["default", "open", "strict", "custom"]);
+const permissionPresetSchema = z.enum(EVENT_PERMISSION_PRESETS);
 
 export const simpleSettingsSchema = z.object({
   // visibilidade do evento
@@ -36,8 +37,8 @@ export const simpleSettingsSchema = z.object({
     .object({
       // email para notifyRoles quando um novo membro entra no evento
       emailOnMemberJoined: z.boolean().optional(),
-      // email para notifyRoles quando um projeto é submetido/validado
-      emailOnProjectSubmission: z.boolean().optional(),
+      // email para notifyRoles quando um projeto é finalizado (todas as avaliações concluídas)
+      emailOnProjectFinalized: z.boolean().optional(),
       // papéis que recebem os emails operacionais acima
       notifyRoles: z.array(eventRoleSchema).optional(),
     })
@@ -45,4 +46,3 @@ export const simpleSettingsSchema = z.object({
 });
 
 export type SimpleSettingsCreate = z.infer<typeof simpleSettingsSchema>;
-export type EventPermissionPreset = z.infer<typeof permissionPresetSchema>;

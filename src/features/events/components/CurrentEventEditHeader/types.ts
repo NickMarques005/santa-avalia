@@ -11,7 +11,6 @@ export interface CurrentEventEditHeaderProps {
   currentEvent?: CurrentEventEditData | null;
   notFound?: boolean;
   onVisualize?: () => void;
-  onEdit?: () => void;
   onShare?: () => void;
   onMoreAction?: (value: string) => void;
 }

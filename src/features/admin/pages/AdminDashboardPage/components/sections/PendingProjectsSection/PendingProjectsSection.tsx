@@ -74,7 +74,7 @@ const PendingProjectsSection: React.FC = () => {
 
       <div className={styles.cta}>
         <ButtonLink
-          href={CompleteAdminManageEventPaths.ROOT}
+          to={CompleteAdminManageEventPaths.ROOT}
           variant="ghost"
           scheme="white"
           size="sm"

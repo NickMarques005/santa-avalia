@@ -12,6 +12,7 @@ import PillFilterGroup from "@/shared/components/filter/PillFilterGroup/PillFilt
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useNotificationAutoRead } from "@/features/notifications/hooks/useNotificationAutoRead";
+import { useNotificationCardActions } from "@/features/notifications/hooks/useNotificationCardActions";
 import { TbSettings2 } from "react-icons/tb";
 import { LuX } from "react-icons/lu";
 import VirtualizedList from "@/shared/components/display/list/VirtualizedList";
@@ -46,15 +47,19 @@ const BaseNotificationsContent = ({
     onMarkBatchAsRead,
   });
 
+  const { getCardActionProps } = useNotificationCardActions({ onMarkAsRead });
+
   const renderNotification = useCallback(
     (notification: NotificationData, index: number) => (
       <NotificationCard
         notification={notification}
         isLastItem={index === notifications.length - 1}
         onMarkAsRead={onMarkAsRead}
+        onNavigate={onClose}
+        {...getCardActionProps(notification)}
       />
     ),
-    [notifications.length, onMarkAsRead],
+    [notifications.length, onMarkAsRead, onClose, getCardActionProps],
   );
 
   const readOptionsWithCount = notificationReadOptions.map((opt) =>

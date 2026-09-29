@@ -1,11 +1,26 @@
 // formSettings.config.ts
 import { FormSettings, SettingOption, SettingSection } from "@/features/form/types/form-settings.types";
+import { formVisibilityOptions } from "@/features/form/constants/formVisibility.constants";
 
 /**
  * Configuração completa de todas as seções do formulário
  */
-import { RiFileChartLine, RiNotificationLine, RiSendPlaneLine, RiStarLine, RiUserLine } from "react-icons/ri";
+import { RiFileChartLine, RiGlobalLine, RiNotificationLine, RiSendPlaneLine, RiStarLine, RiUserLine } from "react-icons/ri";
 export const FORM_SETTINGS_CONFIG: SettingSection[] = [{
+  id: "visibility",
+  title: "Visibilidade",
+  description: "Controle quem pode acessar este formulário",
+  icon: RiGlobalLine,
+  options: [{
+    id: "visibility",
+    title: "Visibilidade",
+    description: "Define quem pode visualizar e localizar este formulário",
+    settingKey: "visibility",
+    defaultValue: "private",
+    controlType: "select",
+    selectOptions: formVisibilityOptions
+  }]
+}, {
   id: "experience",
   title: "Experiência do Avaliador",
   description: "Configure como o formulário será apresentado durante a avaliação",
@@ -67,10 +82,12 @@ export const FORM_SETTINGS_CONFIG: SettingSection[] = [{
     controlType: "select",
     selectOptions: [{
       value: "none",
-      label: "Sem pontuação (apenas coleta de dados)"
+      label: "Sem pontuação",
+      description: "Apenas coleta de dados"
     }, {
       value: "enabled",
-      label: "Ativado (pontuação automática)"
+      label: "Ativado",
+      description: "Pontuação automática"
     }]
   }, {
     id: "max-score",
@@ -140,13 +157,16 @@ export const FORM_SETTINGS_CONFIG: SettingSection[] = [{
     controlType: "select",
     selectOptions: [{
       value: "single",
-      label: "Única (não pode editar depois)"
+      label: "Única",
+      description: "Não pode editar depois"
     }, {
       value: "singleWithRevision",
-      label: "Única com revisão (pode editar até o fim do evento)"
+      label: "Única com revisão",
+      description: "Pode editar até o fim do evento"
     }, {
       value: "multiple",
-      label: "Múltiplas (permite reavaliações)"
+      label: "Múltiplas",
+      description: "Permite reavaliações"
     }]
   }, {
     id: "allow-submission-after-event",
@@ -184,16 +204,20 @@ export const FORM_SETTINGS_CONFIG: SettingSection[] = [{
     controlType: "select",
     selectOptions: [{
       value: "mean",
-      label: "Média aritmética (soma / quantidade)"
+      label: "Média aritmética",
+      description: "Soma dividida pela quantidade"
     }, {
       value: "median",
-      label: "Mediana (valor do meio, ignora extremos)"
+      label: "Mediana",
+      description: "Valor do meio, ignora extremos"
     }, {
       value: "trimmedMean",
-      label: "Média aparada (remove 10% maior/menor)"
+      label: "Média aparada",
+      description: "Remove 10% maior/menor"
     }, {
       value: "weightedMean",
-      label: "Média ponderada (avaliadores com pesos diferentes)"
+      label: "Média ponderada",
+      description: "Avaliadores com pesos diferentes"
     }]
   }, {
     id: "show-score-breakdown",

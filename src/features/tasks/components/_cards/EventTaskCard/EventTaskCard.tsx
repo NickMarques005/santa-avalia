@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./EventTaskCard.module.scss";
 import { FaCheck } from "react-icons/fa6";
-import { LuRotateCcw, LuCircleX, LuTrash2, LuCalendar } from "react-icons/lu";
+import { LuCalendar } from "react-icons/lu";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import { taskPriorityMap } from "@/features/tasks/constants/task-priority.map";
 import {
@@ -9,9 +9,11 @@ import {
   taskDoneStatusInfo,
 } from "@/features/tasks/constants/task-status.map";
 import CustomBadge from "@/shared/components/primitives/badge/CustomBadge";
+import ChecklistProgressBadge from "../shared/ChecklistProgressBadge";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
-import { MdOutlineTaskAlt } from "react-icons/md";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { useTaskCardActions } from "@/features/tasks/hooks/useTaskCardActions";
+import type { TaskCardActionValue } from "@/features/tasks/hooks/useTaskCardActions";
 import type {
   AssignedTaskUser,
   ManualTask,
@@ -20,8 +22,6 @@ import type {
 import type { AvatarGroupMember } from "@/shared/types/components/avatar.types";
 import { getEventColorTint } from "../../../constants/eventTaskColorPalette.constants";
 import { getDueInfo, isTaskOverdue } from "../../../helpers/taskDue.helpers";
-
-type ActionValue = "mark_done" | "mark_todo" | "cancel" | "remove";
 
 const toAvatarGroupMember = (user: AssignedTaskUser): AvatarGroupMember => ({
   id: user.id,
@@ -39,6 +39,7 @@ export interface EventTaskCardProps {
   task: ManualTask;
   variant?: "list" | "grid";
   onClick?: (task: ManualTask) => void;
+  onEdit?: (task: ManualTask) => void;
   onMarkDone?: (task: ManualTask) => void;
   onMarkTodo?: (task: ManualTask) => void;
   onCancel?: (task: ManualTask) => void;
@@ -49,6 +50,7 @@ const EventTaskCard: React.FC<EventTaskCardProps> = ({
   task,
   variant = "list",
   onClick,
+  onEdit,
   onMarkDone,
   onMarkTodo,
   onCancel,
@@ -80,49 +82,14 @@ const EventTaskCard: React.FC<EventTaskCardProps> = ({
   const assigneeMembers = task.assignees?.map(toAvatarGroupMember);
 
   const handleCardClick = () => onClick?.(task);
-  const handleSelect = (value: ActionValue) => {
-    if (value === "mark_done") onMarkDone?.(task);
-    if (value === "mark_todo") onMarkTodo?.(task);
-    if (value === "cancel") onCancel?.(task);
-    if (value === "remove") onRemove?.(task);
-  };
-
-  const actions = [
-    ...(task.status !== "done"
-      ? [
-          {
-            label: "Marcar como concluída",
-            value: "mark_done" as const,
-            icon: MdOutlineTaskAlt,
-          },
-        ]
-      : [
-          {
-            label: "Reabrir tarefa",
-            value: "mark_todo" as const,
-            icon: LuRotateCcw,
-          },
-        ]),
-    ...(task.status !== "cancelled"
-      ? [
-          {
-            label: "Cancelar tarefa",
-            value: "cancel" as const,
-            icon: LuCircleX,
-          },
-        ]
-      : []),
-    ...(onRemove
-      ? [
-          {
-            label: "Excluir tarefa",
-            value: "remove" as const,
-            icon: LuTrash2,
-            variant: "danger" as const,
-          },
-        ]
-      : []),
-  ];
+  const { actions, handleSelect } = useTaskCardActions({
+    task,
+    onEdit,
+    onMarkDone,
+    onMarkTodo,
+    onCancel,
+    onRemove,
+  });
 
   const CheckIcon = () =>
     isDone ? (
@@ -171,12 +138,13 @@ const EventTaskCard: React.FC<EventTaskCardProps> = ({
           size={badgeSize}
         />
       )}
+      <ChecklistProgressBadge task={task} size={badgeSize} />
     </div>
   );
 
   const ActionsMenu = () => (
     <div onClick={(e) => e.stopPropagation()}>
-      <ActionDropdown<ActionValue>
+      <ActionDropdown<TaskCardActionValue>
         iconOnly
         ariaLabel="Mais ações"
         buttonVariant="outline"

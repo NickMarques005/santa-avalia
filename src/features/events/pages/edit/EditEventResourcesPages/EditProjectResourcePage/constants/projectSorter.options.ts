@@ -5,6 +5,6 @@ export const projectSorterOptions: {
   label: string;
 }[] = [
   { value: "recent", label: "Mais recentes" },
-  { value: "name_asc", label: "Nome (A-Z)" },
-  { value: "progress", label: "Progresso" },
+  { value: "nameAsc", label: "Nome (A-Z)" },
+  { value: "grade", label: "Nota" },
 ];

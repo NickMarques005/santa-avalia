@@ -32,6 +32,22 @@
     animation: fadeInUp 160ms ease both;
 }
 
+.loadMoreFormsWrap {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 8px;
+}
+
+.loadMoreSentinel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 1rem;
+    min-height: 1px;
+}
+
 .loadingState,
 .emptyState {
     display: flex;

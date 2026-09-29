@@ -1,17 +1,35 @@
-.controlsPanel {
-  position: relative;
-  width: 100%;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  margin-bottom: 1.5rem;
+.customBackdrop {
+  padding: 0;
 }
 
-.tabsRow {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 48px;
+// Faixa das abas, colada no header: fundo full-bleed. --tabs-gutter espelha o
+// padding lateral do corpo do ScreenFrame (muda por breakpoint, abaixo).
+.tabsBar {
+  --tabs-gutter: 2rem;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 0.35rem;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+// tabbarWrapperClassName — o wrapper do BaseTabsBar (o que tem a borda
+// inferior) ocupa 100% da largura. min-width: max-content mantém o scroll
+// horizontal do slider quando as abas não cabem.
+.tabsWrapper {
+  width: 100%;
+  min-width: max-content;
+}
+
+// tabbarClassName — só a barra de abas é limitada a $mid-screen-width e
+// centralizada; somar o gutter ao limite faz a primeira aba alinhar com o
+// conteúdo das páginas (que respeita o padding do corpo).
+.customTabbar {
+  box-sizing: border-box;
+  width: min(100%, calc(#{$mid-screen-width} + 2 * var(--tabs-gutter)));
+  min-width: max-content;
+  margin: 0 auto;
+  padding-inline: var(--tabs-gutter);
 }
 
 .contentArea {
@@ -28,10 +46,21 @@
   width: 100%;
 }
 
+@include is-tablet-large-down {
+  .tabsBar {
+    --tabs-gutter: 1.5rem;
+  }
+}
+
 @include is-tablet-down {
-  .controlsPanel {
-    padding-bottom: 1rem;
-    margin-bottom: 1rem;
+  .tabsBar {
+    --tabs-gutter: 1rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .tabsBar {
+    --tabs-gutter: 0.75rem;
   }
 }
 

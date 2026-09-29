@@ -3,6 +3,7 @@ import clsx from "clsx";
 import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox";
 import styles from "./ResponseCheckboxesField.module.scss";
 import { ResponseCheckboxesFieldProps } from "./types";
+import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 
 const ResponseCheckboxesField: React.FC<ResponseCheckboxesFieldProps> = ({
   questionId,
@@ -13,8 +14,10 @@ const ResponseCheckboxesField: React.FC<ResponseCheckboxesFieldProps> = ({
   //showValidation = false,
   //validationError,
   className,
+  themeColor = "blue",
 }) => {
   const selectedValues = (value as string[]) || [];
+  const controlColor = getThemeColor(themeColor);
 
   const handleOptionToggle = (optionId: string) => {
     if (readOnly) return;
@@ -38,7 +41,9 @@ const ResponseCheckboxesField: React.FC<ResponseCheckboxesFieldProps> = ({
                 key={option.id}
                 className={clsx(
                   styles.optionLabel,
+                  "theme-choice-container",
                   isChecked && styles.selected,
+                  isChecked && "theme-choice-selected",
                   readOnly && styles.readOnly,
                 )}
               >
@@ -49,6 +54,7 @@ const ResponseCheckboxesField: React.FC<ResponseCheckboxesFieldProps> = ({
                   onChange={() => handleOptionToggle(option.id)}
                   disabled={readOnly}
                   size={20}
+                  color={controlColor}
                 />
                 <span className={styles.optionText}>{option.label}</span>
               </label>

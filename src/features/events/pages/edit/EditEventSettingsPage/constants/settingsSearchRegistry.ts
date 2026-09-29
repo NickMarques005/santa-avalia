@@ -5,10 +5,11 @@ import {
   SettingRegistrationApproval,
   SettingRegistrationMaxParticipants,
   SettingRegistrationDeadline,
+  SettingRegistrationAllowDirectAdd,
 } from "../components/SettingsViews/atoms/registration.atoms";
 import {
-  SettingNotificationEmailRegistration,
-  SettingNotificationEmailProjectSubmission,
+  SettingNotificationEmailMemberJoined,
+  SettingNotificationEmailProjectFinalized,
   SettingNotificationPush,
   SettingNotificationDigestFrequency,
 } from "../components/SettingsViews/atoms/notification.atoms";
@@ -17,7 +18,10 @@ import {
   SettingEvaluationFeedbackPublic,
   SettingEvaluationMultipleRounds,
 } from "../components/SettingsViews/atoms/evaluation.atoms";
-import { SettingSubmissionsEditsAfterDeadline } from "../components/SettingsViews/atoms/submissions.atoms";
+import {
+  SettingSubmissionsDeadline,
+  SettingSubmissionsEditsAfterDeadline,
+} from "../components/SettingsViews/atoms/submissions.atoms";
 import {
   SettingFormBuilderEditsAfterSubmit,
   SettingFormBuilderMaxCollaborators,
@@ -34,17 +38,21 @@ import {
   SettingCollaborationShowCursors,
 } from "../components/SettingsViews/atoms/collaboration.atoms";
 import {
+  SettingReportsAllowEvaluatorSelfReports,
+  SettingReportsPrimaryColor,
+  SettingReportsLogoUrl,
+} from "../components/SettingsViews/atoms/reports.atoms";
+import {
   SETTINGS_VIEWS,
   SettingsViewType,
 } from "@/features/events/types/edit/settings.view.types";
-import {
-  SettingAdvancedArchiveEvent,
-  SettingAdvancedDeleteEvent,
-  SettingAdvancedDuplicateEvent,
-  SettingAdvancedExportData,
-  SettingAdvancedFreezeEvent,
-} from "../components/SettingsViews/atoms/advanced.atoms";
+import { SettingAdvancedExportData } from "../components/SettingsViews/atoms/advanced.atoms";
 import { SettingRolesPermissions } from "../components/SettingsViews/atoms/roles.atoms";
+import {
+  SettingDisplayShowProjects,
+  SettingDisplayShowDisciplines,
+  SettingDisplayShowMembers,
+} from "../components/SettingsViews/atoms/display.atoms";
 
 export interface SettingSearchEntry {
   id: string;
@@ -74,6 +82,30 @@ export const SETTINGS_SEARCH_REGISTRY: SettingSearchEntry[] = [
       "administrador", "gerente", "avaliador", "acesso",
     ],
     component: SettingRolesPermissions,
+  },
+  {
+    id: "display.showProjects",
+    label: "Exibir projetos",
+    section: "Exibição Pública",
+    view: SETTINGS_VIEWS.DISPLAY,
+    keywords: ["projetos", "exibir", "página pública", "vitrine"],
+    component: SettingDisplayShowProjects,
+  },
+  {
+    id: "display.showDisciplines",
+    label: "Exibir disciplinas",
+    section: "Exibição Pública",
+    view: SETTINGS_VIEWS.DISPLAY,
+    keywords: ["disciplinas", "exibir", "página pública"],
+    component: SettingDisplayShowDisciplines,
+  },
+  {
+    id: "display.showMembers",
+    label: "Exibir membros",
+    section: "Exibição Pública",
+    view: SETTINGS_VIEWS.DISPLAY,
+    keywords: ["membros", "exibir", "página pública", "participantes"],
+    component: SettingDisplayShowMembers,
   },
   {
     id: "registration.enabled",
@@ -108,20 +140,28 @@ export const SETTINGS_SEARCH_REGISTRY: SettingSearchEntry[] = [
     component: SettingRegistrationDeadline,
   },
   {
-    id: "notifications.emailOnRegistration",
-    label: "Email em nova inscrição",
-    section: "Notificações",
-    view: SETTINGS_VIEWS.NOTIFICATIONS,
-    keywords: ["email", "alerta", "nova inscrição"],
-    component: SettingNotificationEmailRegistration,
+    id: "registration.allowDirectAdd",
+    label: "Adicionar membros diretamente",
+    section: "Inscrições / Participantes",
+    view: SETTINGS_VIEWS.REGISTRATION,
+    keywords: ["adicionar", "direto", "membro", "convite", "sem aceite"],
+    component: SettingRegistrationAllowDirectAdd,
   },
   {
-    id: "notifications.emailOnProjectSubmission",
-    label: "Email em submissão de projeto",
+    id: "notifications.emailOnMemberJoined",
+    label: "Email em nova entrada",
     section: "Notificações",
     view: SETTINGS_VIEWS.NOTIFICATIONS,
-    keywords: ["email", "projeto", "submissão"],
-    component: SettingNotificationEmailProjectSubmission,
+    keywords: ["email", "alerta", "nova entrada", "membro"],
+    component: SettingNotificationEmailMemberJoined,
+  },
+  {
+    id: "notifications.emailOnProjectFinalized",
+    label: "Email ao finalizar projeto",
+    section: "Notificações",
+    view: SETTINGS_VIEWS.NOTIFICATIONS,
+    keywords: ["email", "projeto", "finalizado", "avaliação concluída"],
+    component: SettingNotificationEmailProjectFinalized,
   },
   {
     id: "notifications.pushEnabled",
@@ -164,11 +204,19 @@ export const SETTINGS_SEARCH_REGISTRY: SettingSearchEntry[] = [
     component: SettingEvaluationMultipleRounds,
   },
   {
-    id: "submissions.allowEditsAfterDeadline",
-    label: "Edições após prazo",
-    section: "Submissões / Projetos",
+    id: "submissions.deadline",
+    label: "Prazo de avaliação do projeto",
+    section: "Projetos e Prazo de Avaliação",
     view: SETTINGS_VIEWS.SUBMISSIONS,
-    keywords: ["edição", "prazo", "deadline", "projeto", "alterar"],
+    keywords: ["prazo", "data", "deadline", "avaliação", "projeto"],
+    component: SettingSubmissionsDeadline,
+  },
+  {
+    id: "submissions.allowEditsAfterDeadline",
+    label: "Editar projeto após o prazo",
+    section: "Projetos e Prazo de Avaliação",
+    view: SETTINGS_VIEWS.SUBMISSIONS,
+    keywords: ["edição", "prazo", "deadline", "projeto", "alterar", "dados do projeto"],
     component: SettingSubmissionsEditsAfterDeadline,
   },
   {
@@ -176,7 +224,7 @@ export const SETTINGS_SEARCH_REGISTRY: SettingSearchEntry[] = [
     label: "Editar após submissão",
     section: "Formulários Personalizados",
     view: SETTINGS_VIEWS.FORM_BUILDER,
-    keywords: ["formulário", "edição", "submissão", "alterar"],
+    keywords: ["formulário", "edição", "avaliação", "avaliador", "reabrir", "nota"],
     component: SettingFormBuilderEditsAfterSubmit,
   },
   {
@@ -244,22 +292,6 @@ export const SETTINGS_SEARCH_REGISTRY: SettingSearchEntry[] = [
     component: SettingCollaborationShowCursors,
   },
   {
-    id: "advanced.frozen",
-    label: "Congelar evento",
-    section: "Configurações Avançadas",
-    view: SETTINGS_VIEWS.ADVANCED,
-    keywords: ["congelar", "bloquear", "edição", "somente leitura"],
-    component: SettingAdvancedFreezeEvent,
-  },
-  {
-    id: "advanced.duplicate",
-    label: "Duplicar evento",
-    section: "Configurações Avançadas",
-    view: SETTINGS_VIEWS.ADVANCED,
-    keywords: ["duplicar", "clonar", "copiar", "template"],
-    component: SettingAdvancedDuplicateEvent,
-  },
-  {
     id: "advanced.exportData",
     label: "Exportar dados do evento",
     section: "Configurações Avançadas",
@@ -268,19 +300,27 @@ export const SETTINGS_SEARCH_REGISTRY: SettingSearchEntry[] = [
     component: SettingAdvancedExportData,
   },
   {
-    id: "advanced.archive",
-    label: "Arquivar evento",
-    section: "Configurações Avançadas",
-    view: SETTINGS_VIEWS.ADVANCED,
-    keywords: ["arquivar", "desativar", "somente leitura", "inativo"],
-    component: SettingAdvancedArchiveEvent,
+    id: "reports.allowEvaluatorSelfReports",
+    label: "Avaliadores podem gerar o próprio relatório",
+    section: "Relatórios",
+    view: SETTINGS_VIEWS.REPORTS,
+    keywords: ["relatório", "avaliador", "efêmero", "geração restrita"],
+    component: SettingReportsAllowEvaluatorSelfReports,
   },
   {
-    id: "advanced.delete",
-    label: "Excluir evento",
-    section: "Configurações Avançadas",
-    view: SETTINGS_VIEWS.ADVANCED,
-    keywords: ["excluir", "deletar", "remover", "apagar", "permanente"],
-    component: SettingAdvancedDeleteEvent,
+    id: "reports.appearance.primaryColor",
+    label: "Cor principal dos relatórios",
+    section: "Relatórios",
+    view: SETTINGS_VIEWS.REPORTS,
+    keywords: ["relatório", "cor", "tema", "aparência"],
+    component: SettingReportsPrimaryColor,
+  },
+  {
+    id: "reports.appearance.logoUrl",
+    label: "Logo dos relatórios",
+    section: "Relatórios",
+    view: SETTINGS_VIEWS.REPORTS,
+    keywords: ["relatório", "logo", "marca", "aparência"],
+    component: SettingReportsLogoUrl,
   },
 ];

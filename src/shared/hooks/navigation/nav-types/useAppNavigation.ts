@@ -1,4 +1,4 @@
-import AppPaths, { CompleteAppPaths } from "@/shared/constants/paths/app/appPaths";
+import { CompleteAppPaths } from "@/shared/constants/paths/app/appPaths";
 import { useNavigationHelper } from "../helper/useNavigationHelper";
 
 /**
@@ -8,25 +8,25 @@ export const useAppNavigation = () => {
   const { navigateTo, hardNavigateTo } = useNavigationHelper();
 
   return {
-    navigateToAppRoot: () => navigateTo(AppPaths.ROOT),
+    navigateToAppRoot: () => navigateTo(CompleteAppPaths.ROOT),
     hardNavigateToAppRoot: () => hardNavigateTo(CompleteAppPaths.ROOT),
 
-    navigateToDesktop: () => navigateTo(AppPaths.DESKTOP),
+    navigateToDesktop: () => navigateTo(CompleteAppPaths.DESKTOP),
     hardNavigateToDesktop: () => hardNavigateTo(CompleteAppPaths.DESKTOP),
 
-    navigateToHome: () => navigateTo(AppPaths.HOME),
+    navigateToHome: () => navigateTo(CompleteAppPaths.HOME),
     hardNavigateToHome: () => hardNavigateTo(CompleteAppPaths.HOME),
 
-    navigateToEvents: () => navigateTo(AppPaths.EVENTS),
-    hardNavigateToEvents: () => hardNavigateTo(AppPaths.EVENTS),
+    navigateToEvents: () => navigateTo(CompleteAppPaths.EVENTS),
+    hardNavigateToEvents: () => hardNavigateTo(CompleteAppPaths.EVENTS),
 
-    navigateToFormBuilder: () => navigateTo(AppPaths.FORM_BUILDER),
+    navigateToFormBuilder: () => navigateTo(CompleteAppPaths.FORM_BUILDER),
     hardNavigateToFormBuilder: () => hardNavigateTo(CompleteAppPaths.FORM_BUILDER),
 
-    navigateToEvaluations: () => navigateTo(AppPaths.EVALUATIONS),
+    navigateToEvaluations: () => navigateTo(CompleteAppPaths.EVALUATIONS),
     hardNavigateToEvaluations: () => hardNavigateTo(CompleteAppPaths.EVALUATIONS),
 
-    navigateToSettings: () => navigateTo(AppPaths.SETTINGS),
+    navigateToSettings: () => navigateTo(CompleteAppPaths.SETTINGS),
     hardNavigateToSettings: () => hardNavigateTo(CompleteAppPaths.SETTINGS),
   };
 };

@@ -1,4 +1,5 @@
 import React from "react";
+import { LuLink } from "react-icons/lu";
 import ResourceIssueListCard from "@/features/events/components/EditEventResourcesStructure/components/ResourceIssueListCard/ResourceIssueListCard";
 import {
   LinkageGapItem,
@@ -25,6 +26,8 @@ const LinkageGapsSectionCard: React.FC<LinkageGapsSectionCardProps> = ({ items }
       items={issueItems}
       maxVisible={MAX_VISIBLE}
       emptyText="Nenhum vínculo pendente — tudo conectado corretamente."
+      emptyTitle="Tudo conectado"
+      emptyIcon={<LuLink aria-hidden="true" />}
     />
   );
 };

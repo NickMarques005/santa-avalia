@@ -1,24 +1,31 @@
 import { EventPaths, CompleteEventPaths } from "./eventPaths";
 
 const LIVE_ROUTE = EventPaths.LIVE_PREFIX;
-const SLUG_LIVE_ROOT = `${LIVE_ROUTE}/:slug`;
+const ID_LIVE_ROOT = `${LIVE_ROUTE}/:id`;
 
+// ROOT ("em-andamento/:id") só redireciona para DASHBOARD ("geral").
+// Os paths com parâmetro (*_DETAIL) são templates: :id é preenchido pelo
+// useEventNavigation; :sessionId/:projectId ficam a cargo de quem navega.
 export const CurrentEventLiveSubPaths = {
-  DASHBOARD: "", // root
+  DASHBOARD: "geral",
+  SESSIONS: "sessoes",
   PROJECTS: "projetos",
+  PROJECT_DETAIL: "projetos/:projectId",
   EVALUATIONS: "avaliacoes",
-  REPORTS: "relatorios",
+  EVALUATIONS_MINE: "avaliacoes/minhas",
+  SETTINGS: "configuracoes",
+  REPORTS: "relatorios", // ainda sem rota registrada — fora do escopo desta rodada
 } as const;
 
 export const CurrentEventLivePaths = {
   LIVE_ROUTE,
-  ROOT: SLUG_LIVE_ROOT,
+  ROOT: ID_LIVE_ROOT,
   ...CurrentEventLiveSubPaths,
 } as const;
 
 type Key = keyof typeof CurrentEventLivePaths;
 
-const BASE_WITH_SLASH = `${CompleteEventPaths.LIVE_PREFIX}/:slug`;
+const BASE_WITH_SLASH = `${CompleteEventPaths.LIVE_PREFIX}/:id`;
 
 export const CompleteCurrentEventLivePaths: Record<Key, string> = Object.fromEntries(
   Object.entries(CurrentEventLivePaths).map(([k, v]) => {
@@ -28,3 +35,9 @@ export const CompleteCurrentEventLivePaths: Record<Key, string> = Object.fromEnt
     return [k, `${BASE_WITH_SLASH}/${v}`];
   })
 ) as Record<Key, string>;
+
+// Path completo de uma sub-rota do evento ao vivo com :id já preenchido — pra
+// <Link to>/<ButtonLink to>, que precisam da string (navigateToEventLiveSub só
+// serve pra navegação imperativa).
+export const buildCurrentEventLivePath = (subKey: keyof typeof CompleteCurrentEventLivePaths, id: string) =>
+  CompleteCurrentEventLivePaths[subKey].replace(/:id/g, encodeURIComponent(id));

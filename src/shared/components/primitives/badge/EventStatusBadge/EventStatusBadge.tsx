@@ -3,7 +3,7 @@ import clsx from "clsx";
 import styles from "./EventStatusBadge.module.scss";
 import { EventStatus } from "@/features/events/types/event.structure.types";
 import { EventStatusBadgeProps, CompleteEventStatusConfig } from "./types";
-import { LuClock } from "react-icons/lu";
+import { LuClock, LuArchive } from "react-icons/lu";
 import { FaPlay } from "react-icons/fa6";
 import { MdCheckCircle } from "react-icons/md";
 import { TbCancel, TbEdit } from "react-icons/tb";
@@ -41,6 +41,16 @@ const STATUS_MAP: Record<EventStatus, CompleteEventStatusConfig> = {
   },
 };
 
+const ARCHIVED_CONFIG: CompleteEventStatusConfig = {
+  label: "Este evento está arquivado.",
+  icon: LuArchive,
+  variant: "archived",
+  color: "#5c4423",
+};
+
+const ARCHIVED_PHRASE =
+  "O evento está somente leitura e fora das listagens ativas. Desarquive para retomar a edição normal.";
+
 const STATUS_PHRASES: Record<EventStatus, string> = {
   upcoming:
     "O evento está programado para iniciar em breve. Preparativos em andamento para receber os participantes.",
@@ -59,12 +69,15 @@ const SHIMMER_STATES: EventStatus[] = ["upcoming", "completed", "draft"];
 
 const EventStatusBadge: React.FC<EventStatusBadgeProps> = ({
   status,
+  isArchived = false,
   className,
   fullWidth = true,
 }) => {
-  const info = STATUS_MAP[status] ?? STATUS_MAP.draft;
-  const phrase = STATUS_PHRASES[status];
-  const hasShimmer = SHIMMER_STATES.includes(status);
+  const info = isArchived ? ARCHIVED_CONFIG : (STATUS_MAP[status] ?? STATUS_MAP.draft);
+  const phrase = isArchived ? ARCHIVED_PHRASE : STATUS_PHRASES[status];
+  // arquivado é um estado "dormente" — sem shimmer/animação, diferente dos
+  // outros (que pulsam/balançam pra passar a sensação de evento ativo).
+  const hasShimmer = !isArchived && SHIMMER_STATES.includes(status);
 
   return (
     <div
@@ -80,8 +93,8 @@ const EventStatusBadge: React.FC<EventStatusBadgeProps> = ({
     >
       {/* Ícone com gradiente — animação específica por estado via CSS */}
       <div className={clsx(styles.iconWrap, styles[`icon-${info.variant}`])}>
-        {/* Live dot apenas para in_progress */}
-        {status === "in_progress" && (
+        {/* Live dot apenas para in_progress (nunca junto do arquivado) */}
+        {!isArchived && status === "in_progress" && (
           <span className={styles.liveDot} aria-hidden="true" />
         )}
         {info.icon && <info.icon size={20} color="#fff" />}

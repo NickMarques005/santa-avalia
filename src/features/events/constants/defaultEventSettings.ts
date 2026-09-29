@@ -7,18 +7,27 @@ import { DefaultEventRolePermissions } from "./defaultEventRolePermissions";
 export const DefaultEventSettings: EventSettings = {
   visibility: "private",
 
+  permissionPreset: "default",
+
   roles: DefaultEventRolePermissions,
+
+  display: {
+    showProjects: true,
+    showDisciplines: true,
+    showMembers: true,
+  },
 
   registration: {
     enabled: false,
     requireApproval: false,
     maxParticipants: null,
     registrationDeadline: null,
+    allowDirectAdd: false,
   },
 
   notifications: {
     emailOnMemberJoined: false,
-    emailOnProjectSubmission: true,
+    emailOnProjectFinalized: true,
     notifyRoles: [],
     pushEnabled: false,
     digestFrequency: "daily",
@@ -31,6 +40,7 @@ export const DefaultEventSettings: EventSettings = {
   },
 
   submissions: {
+    deadline: null,
     allowEditsAfterDeadline: false,
   },
 
@@ -50,5 +60,10 @@ export const DefaultEventSettings: EventSettings = {
   collaboration: {
     presenceEnabled: true,
     showCursors: false,
+  },
+
+  reports: {
+    allowEvaluatorSelfReports: false,
+    appearance: {},
   },
 };

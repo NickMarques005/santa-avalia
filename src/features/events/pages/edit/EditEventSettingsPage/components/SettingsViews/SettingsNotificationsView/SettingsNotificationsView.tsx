@@ -1,16 +1,16 @@
 import React from "react";
 import {
-  SettingNotificationEmailRegistration,
-  SettingNotificationEmailProjectSubmission,
+  SettingNotificationEmailMemberJoined,
+  SettingNotificationEmailProjectFinalized,
   SettingNotificationPush,
   SettingNotificationDigestFrequency,
 } from "../atoms/notification.atoms";
 import styles from "../SettingsViews.module.scss";
- 
+
 const SettingsNotificationsView: React.FC = () => (
   <div className={styles.viewContent}>
-    <SettingNotificationEmailRegistration />
-    <SettingNotificationEmailProjectSubmission />
+    <SettingNotificationEmailMemberJoined />
+    <SettingNotificationEmailProjectFinalized />
     <SettingNotificationPush />
     <SettingNotificationDigestFrequency />
   </div>

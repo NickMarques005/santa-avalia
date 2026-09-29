@@ -14,7 +14,7 @@
   background-color: transparent;
   border: none;
   cursor: pointer;
-  font-size: $font-size-sm;
+  font-size: $font-size-md;
   color: #858585;
   border-bottom: 3px solid transparent;
   transition: all 0.2s ease;
@@ -53,5 +53,11 @@
   .active & {
     background: rgba(255, 87, 87, 0.14);
     color: rgb(220, 60, 60);
+  }
+}
+
+@include is-mobile-large-down {
+  .filterButton {
+    font-size: $font-size-sm;
   }
 }

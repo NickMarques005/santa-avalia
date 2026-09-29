@@ -60,7 +60,7 @@ const AdminEventsAttentionSection: React.FC<
         subtitle: "Ordenados por urgência operacional",
         actionSlot: (
           <ButtonLink
-            href={CompleteAdminManageEventPaths.ROOT}
+            to={CompleteAdminManageEventPaths.ROOT}
             variant="outline"
             scheme="admin"
             size="sm"
@@ -78,7 +78,7 @@ const AdminEventsAttentionSection: React.FC<
           renderItem={(event) => (
             <AdminEventSliderCard
               event={event}
-              to={getEventViewPath(event.slug)}
+              to={getEventViewPath(event.id)}
             />
           )}
           loading={isLoading}

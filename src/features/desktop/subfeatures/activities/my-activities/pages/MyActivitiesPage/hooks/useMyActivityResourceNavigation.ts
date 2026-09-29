@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useCallback } from "react";
 import { Activity } from "@/features/activities/types/activity.types";
+import { resolveEventActivityResourcePath } from "@/features/activities/helpers/eventActivityResourcePath.helpers";
 
 export function useMyActivityResourceNavigation() {
   const navigate = useNavigate();
@@ -8,9 +9,8 @@ export function useMyActivityResourceNavigation() {
   const openActivityResource = useCallback(
     (activity: Activity) => {
       if (activity.activityType === "event") {
-        // TODO: resolver slug do evento a partir de activity.eventId
-        // (reaproveitar o resolver que useEventActivityResourceNavigation já usa)
-        navigate(`/eventos/${activity.eventId}`);
+        const path = resolveEventActivityResourcePath(activity.eventId, activity);
+        if (path) navigate(path);
         return;
       }
 

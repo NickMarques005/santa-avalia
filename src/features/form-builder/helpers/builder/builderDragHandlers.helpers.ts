@@ -15,7 +15,7 @@ import {
 import { parseBuilderDragId } from "./builderDnd.helpers";
 import { isOverCanvas } from "./builderDndCollisionDetection.helpers";
 
-const DEBUG = false;
+const DEBUG = true;
 
 const dbg = (...args: unknown[]) => {
   if (DEBUG) console.log("[DragHandlers]", ...args);
@@ -111,7 +111,14 @@ export const handleDragStartEvent = (
 
 export const handleDragOverEvent = (event: DragOverEvent): DragOverResult => {
   const overId = event.over?.id ? String(event.over.id) : null;
-  const overData = (event.over?.data?.current as OverData) ?? null;
+
+  // IMPORTANTE: `over.data.current` vem dos dados ESTÁTICOS registrados no
+  // droppable (via useDroppable/useSortable) — nunca do `data` retornado
+  // dinamicamente pela função de collisionDetection. Por isso flags como
+  // `appendAfter`, calculadas em tempo real conforme a posição do pointer,
+  // precisam ser lidas de `event.collisions[0].data`, que é o array bruto
+  // retornado pela collisionDetection naquele frame.
+  const overData = (event.collisions?.[0]?.data as OverData) ?? null;
 
   return { overId, overData };
 };
@@ -237,6 +244,7 @@ export const handleToolboxDrop = ({
 export const handleContentDrop = ({
   activeParsed,
   overIdLocal,
+  overDataCurrent,
   sections,
   moveContent,
   moveContentToSection,
@@ -264,20 +272,53 @@ export const handleContentDrop = ({
     const targetSection = sections.find((s) => s.id === overParsed.sectionId);
     if (!targetSection) return;
 
-    const targetIndex = targetSection.content.findIndex(
+    const overIndex = targetSection.content.findIndex(
       (c) => c.id === overParsed.contentId,
     );
-    if (targetIndex === -1) return;
+    if (overIndex === -1) return;
 
-    dbg("Content - Before content:", {
-      contentId: activeParsed.contentId,
-      targetSectionId: overParsed.sectionId,
-      targetIndex,
-    });
+    const isAppendAfter = overDataCurrent?.appendAfter === true;
+    const isSameSection = activeParsed.sectionId === overParsed.sectionId;
 
-    if (activeParsed.sectionId === overParsed.sectionId) {
+    if (isSameSection) {
+      // moveContent remove o item ativo do array ANTES de reinseri-lo, então
+      // o índice "cru" do alvo (medido no array ainda com o item ativo) já
+      // aponta para a posição "depois dele" quando o item ativo está sendo
+      // arrastado para BAIXO (activeIndex < overIndex) — a remoção desloca
+      // tudo que vem depois um índice pra trás. Ao arrastar para CIMA
+      // (activeIndex > overIndex) o índice cru aponta para "antes dele", daí
+      // precisamos +1 para expressar "depois". Sem essa distinção, mover um
+      // item para cima e soltar na zona de "final da seção" o colocava ANTES
+      // do último item em vez de depois.
+      const activeIndex = targetSection.content.findIndex(
+        (c) => c.id === activeParsed.contentId,
+      );
+      const targetIndex = isAppendAfter
+        ? activeIndex !== -1 && activeIndex < overIndex
+          ? overIndex
+          : overIndex + 1
+        : overIndex;
+
+      dbg("Content - Same section:", {
+        contentId: activeParsed.contentId,
+        targetSectionId: overParsed.sectionId,
+        targetIndex,
+        isAppendAfter,
+      });
+
       moveContent(overParsed.sectionId, activeParsed.contentId, targetIndex);
     } else {
+      // targetSection.content aqui NÃO contém o item ativo (ele está em
+      // outra seção), então "depois do item alvo" é sempre overIndex + 1.
+      const targetIndex = isAppendAfter ? overIndex + 1 : overIndex;
+
+      dbg("Content - Cross section:", {
+        contentId: activeParsed.contentId,
+        targetSectionId: overParsed.sectionId,
+        targetIndex,
+        isAppendAfter,
+      });
+
       moveContentToSection(
         activeParsed.contentId,
         overParsed.sectionId,

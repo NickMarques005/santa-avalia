@@ -9,17 +9,17 @@ import { RecentlyUsedTemplatesSliderProps } from "./types";
 
 const RecentlyUsedTemplatesSlider: React.FC<
   RecentlyUsedTemplatesSliderProps
-> = ({ items, loading, onOpen }) => {
+> = ({ items, loading, onOpen, onUseInEvent }) => {
+  if (items.length === 0) {
+    return null;
+  }
+
   return (
-    <ContentSection
-      title="Usados recentemente"
-      groupIcon={LuHistory}
-      compact
-    >
+    <ContentSection title="Usados recentemente" groupIcon={LuHistory}>
       <CustomAnimatedSlider<BaseTemplateItem>
         items={items}
         loading={loading}
-        itemWidth={220}
+        itemWidth={260}
         gap={16}
         showArrows
         theme="light"
@@ -32,7 +32,11 @@ const RecentlyUsedTemplatesSlider: React.FC<
           />
         }
         renderItem={(item) => (
-          <RecentlyUsedTemplateCard item={item} onOpen={onOpen} />
+          <RecentlyUsedTemplateCard
+            item={item}
+            onOpen={onOpen}
+            onUseInEvent={onUseInEvent}
+          />
         )}
       />
     </ContentSection>

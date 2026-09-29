@@ -2,17 +2,28 @@ import React, { useState } from "react";
 import styles from "./EventFormsView.module.scss";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import images from "@/shared/utils/ui/images/images";
-import BuilderEventFolderCard from "./components/BuilderEventFolderCard";
-import FormSimpleItemCard from "@/features/form/components/_cards/FormSimpleItemCard";
+import EventFolderSection from "./components/EventFolderSection";
 import { BuilderEventFolder } from "@/features/form-builder/types/form-builder-import.types";
-import CardSelectWrapper from "@/shared/components/controls/select/CardSelectWrapper";
 import { useBuilderFormSelection } from "@/features/form-builder/contexts/BuilderFormSelectionContext/useBuilderFormSelection";
 import BaseLoaderBox from "@/shared/components/feedback/loader/BaseLoaderBox";
+import { useLoadMoreSentinel } from "@/shared/hooks/ui/scroll/useLoadMoreSentinel";
 
 const EventFormsView: React.FC = () => {
-  const { state } = useBuilderFormSelection();
-  const { eventFolders, selection, isLoadingForms } = state;
+  const { state, actions } = useBuilderFormSelection();
+  const {
+    eventFolders,
+    selection,
+    isLoadingForms,
+    hasMoreEventFolders,
+    isLoadingMoreEventFolders,
+    currentFormId,
+  } = state;
   const [expandedEventId, setExpandedEventId] = useState<string | null>(null);
+
+  const sentinelRef = useLoadMoreSentinel(
+    hasMoreEventFolders,
+    actions.fetchNextEventFoldersPage,
+  );
 
   const toggleEvent = (eventId: string) => {
     setExpandedEventId((prev) => (prev === eventId ? null : eventId));
@@ -48,47 +59,30 @@ const EventFormsView: React.FC = () => {
   return (
     <div className={styles.container}>
       <div className={styles.eventList}>
-        {eventFolders.map((event: BuilderEventFolder) => {
-          const isExpanded = expandedEventId === event.eventId;
-
-          return (
-            <div key={event.eventId} className={styles.eventSection}>
-              <BuilderEventFolderCard
-                eventId={event.eventId}
-                eventName={event.eventName}
-                eventImage={event.eventImage}
-                formsCount={event.formsCount}
-                isExpanded={isExpanded}
-                onToggle={() => toggleEvent(event.eventId)}
-              />
-
-              {isExpanded && (
-                <div className={styles.formsGrid}>
-                  {event.forms.map((form) => (
-                    <CardSelectWrapper
-                      key={form.id}
-                      id={form.id}
-                      isSelected={selection.isSelected(form.id)}
-                      onToggle={selection.toggleForm}
-                      accentColor="red"
-                      checkboxPosition="top-right"
-                      ariaLabel={`Selecionar ${form.title}`}
-                    >
-                      <FormSimpleItemCard
-                        key={form.id}
-                        id={form.id}
-                        title={form.title}
-                        formSnapshotUrl={form.formSnapshotUrl}
-                        questionsCount={form.questionsCount}
-                      />
-                    </CardSelectWrapper>
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
+        {eventFolders.map((event: BuilderEventFolder) => (
+          <EventFolderSection
+            key={event.eventId}
+            event={event}
+            isExpanded={expandedEventId === event.eventId}
+            onToggle={() => toggleEvent(event.eventId)}
+            selection={selection}
+            excludeFormId={currentFormId}
+          />
+        ))}
       </div>
+
+      {hasMoreEventFolders && (
+        <div ref={sentinelRef} className={styles.loadMoreSentinel}>
+          {isLoadingMoreEventFolders && (
+            <BaseLoaderBox
+              showLabel={false}
+              color={"#999"}
+              labelFontSize={14}
+              size={24}
+            />
+          )}
+        </div>
+      )}
     </div>
   );
 };

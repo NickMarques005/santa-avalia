@@ -79,6 +79,14 @@
   }
 }
 
+.visualWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  align-self: center;
+}
+
 @keyframes iconPulse {
   0%, 100% {
     transform: scale(1);
@@ -97,6 +105,10 @@
   max-width: 320px;
   line-height: 1.6;
   margin: 0;
+}
+
+.validationBlock {
+  width: 100%;
 }
 
 .actions {

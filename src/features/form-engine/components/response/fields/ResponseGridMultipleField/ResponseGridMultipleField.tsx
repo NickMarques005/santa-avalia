@@ -3,6 +3,7 @@ import clsx from "clsx";
 import DefaultRadioButton from "@/shared/components/controls/input/DefaultRadioButton";
 import styles from "./ResponseGridMultipleField.module.scss";
 import { ResponseGridMultipleFieldProps } from "./types";
+import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 
 const ResponseGridMultipleField: React.FC<ResponseGridMultipleFieldProps> = ({
   questionId,
@@ -11,9 +12,11 @@ const ResponseGridMultipleField: React.FC<ResponseGridMultipleFieldProps> = ({
   onChange,
   readOnly = false,
   className,
+  themeColor = "blue",
 }) => {
   const gridValue = (value as Record<string, string>) || {};
   const grid = config.grid || { rows: [], cols: [] };
+  const controlColor = getThemeColor(themeColor);
 
   const handleCellChange = (rowIndex: number, colId: string) => {
     if (readOnly) return;
@@ -55,6 +58,7 @@ const ResponseGridMultipleField: React.FC<ResponseGridMultipleFieldProps> = ({
                       onChange={() => handleCellChange(rowIndex, cellId)}
                       disabled={readOnly}
                       size={18}
+                      color={controlColor}
                     />
                   </div>
                 );

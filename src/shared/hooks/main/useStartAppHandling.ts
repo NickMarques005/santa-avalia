@@ -4,7 +4,7 @@ import { useAuthAppNavigation } from "../navigation/nav-types/useAuthAppNavigati
 
 export const useStartAppHandling = () => {
   const { user, verifySessionUser } = useUser();
-  const { hardNavigateToDesktop } = useAppNavigation();
+  const { navigateToDesktop } = useAppNavigation();
   const { hardNavigateToSignUp } = useAuthAppNavigation();
 
   const handleStartApp = async () => {
@@ -17,7 +17,7 @@ export const useStartAppHandling = () => {
       }
 
       await verifySessionUser();
-      hardNavigateToDesktop(); // Navegar para área de Desktop do usuário
+      navigateToDesktop(); // Navegar para área de Desktop do usuário
     } catch (err) {
       console.error("Erro ao logar (inicializar app): ", err);
     }

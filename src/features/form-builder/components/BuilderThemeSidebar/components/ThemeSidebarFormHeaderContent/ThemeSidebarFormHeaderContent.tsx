@@ -5,6 +5,7 @@ import ImagePreviewWrapper from "@/shared/components/primitives/image/ImagePrevi
 import { useUploadFormHeaderImagesBehavior } from "../../hooks/useUploadHeaderImagesBehavior";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import UploadButton from "@/shared/components/controls/toggle/button/UploadButton";
+import BaseLoaderBox from "@/shared/components/feedback/loader/BaseLoaderBox";
 import { LuImage, LuImagePlus, LuTrash2 } from "react-icons/lu";
 
 const ThemeSidebarFormHeaderContent: React.FC = () => {
@@ -12,6 +13,8 @@ const ThemeSidebarFormHeaderContent: React.FC = () => {
     header,
     bannerInputRef,
     imageRefInputRef,
+    bannerUploading,
+    imageRefUploading,
     handleBannerClick,
     handleImageRefClick,
     handleBannerUpload,
@@ -48,20 +51,27 @@ const ThemeSidebarFormHeaderContent: React.FC = () => {
           )}
         </div>
 
-        {header?.bannerUrl ? (
-          <ImagePreviewWrapper
-            src={header.bannerUrl}
-            alt="Banner do formulário"
-            overlayText="Alterar banner"
-            onClick={handleBannerClick}
-          />
-        ) : (
-          <UploadButton
-            text="Escolher banner"
-            hint="Recomendado: 1200x300px"
-            onClick={handleBannerClick}
-          />
-        )}
+        <div className={styles.uploadWrap}>
+          {header?.bannerUrl ? (
+            <ImagePreviewWrapper
+              src={header.bannerUrl}
+              alt="Banner do formulário"
+              overlayText="Alterar banner"
+              onClick={handleBannerClick}
+            />
+          ) : (
+            <UploadButton
+              text="Escolher banner"
+              hint="Recomendado: 1200x300px"
+              onClick={handleBannerClick}
+            />
+          )}
+          {bannerUploading && (
+            <div className={styles.uploadLoaderOverlay}>
+              <BaseLoaderBox size={26} showLabel={false} variant="white" />
+            </div>
+          )}
+        </div>
 
         <input
           ref={bannerInputRef}
@@ -91,22 +101,29 @@ const ThemeSidebarFormHeaderContent: React.FC = () => {
           )}
         </div>
 
-        {header?.imageReferenceUrl ? (
-          <ImagePreviewWrapper
-            src={header.imageReferenceUrl}
-            alt="Imagem de referência"
-            overlayText="Alterar imagem"
-            square
-            onClick={handleImageRefClick}
-          />
-        ) : (
-          <UploadButton
-            text="Escolher imagem"
-            hint="Recomendado: 400x400px"
-            square
-            onClick={handleImageRefClick}
-          />
-        )}
+        <div className={styles.uploadWrap}>
+          {header?.imageReferenceUrl ? (
+            <ImagePreviewWrapper
+              src={header.imageReferenceUrl}
+              alt="Imagem de referência"
+              overlayText="Alterar imagem"
+              square
+              onClick={handleImageRefClick}
+            />
+          ) : (
+            <UploadButton
+              text="Escolher imagem"
+              hint="Recomendado: 400x400px"
+              square
+              onClick={handleImageRefClick}
+            />
+          )}
+          {imageRefUploading && (
+            <div className={styles.uploadLoaderOverlay}>
+              <BaseLoaderBox size={26} showLabel={false} variant="white" />
+            </div>
+          )}
+        </div>
 
         <input
           ref={imageRefInputRef}

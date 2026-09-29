@@ -6,6 +6,7 @@ import { AppSidebarProps } from "./types";
 import AppSidebarMenu from "./AppSidebarMenu";
 import AppSidebarHeader from "./AppSidebarHeader";
 import AppSidebarToolsMenu from "./AppSidebarTools/AppSidebarTools";
+import LiveEventsSidebarWidget from "@/features/events/components/LiveEventsSidebarWidget";
 
 const AppSidebar: React.FC<AppSidebarProps> = ({
   appLocation,
@@ -30,6 +31,8 @@ const AppSidebar: React.FC<AppSidebarProps> = ({
         <AppSidebarHeader />
 
         <div className={styles.sidebarDivider} />
+
+        <LiveEventsSidebarWidget mode="compact" />
 
         <div className={styles.menuWrapper}>
           <AppSidebarMenu

@@ -1,0 +1,53 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow-y: auto;
+    @include thin-scrollbar;
+}
+
+.eventList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.loadMoreSentinel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 1rem;
+    min-height: 1px;
+}
+
+.loadingState,
+.emptyState {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 40px 24px;
+    box-sizing: border-box;
+    color: #666;
+}
+
+.loadingState {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+@include is-tablet-small-down {
+    .container {
+        gap: 24px;
+    }
+}
+
+@include is-mobile-small-down {
+    .container {
+        gap: 18px;
+    }
+}

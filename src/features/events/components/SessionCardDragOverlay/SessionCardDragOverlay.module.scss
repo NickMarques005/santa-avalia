@@ -1,0 +1,26 @@
+.wrapper {
+    box-shadow: 0 12px 28px rgba(16, 24, 40, 0.18);
+    border-radius: 12px;
+    cursor: grabbing;
+}
+
+.projectBadge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #ffffff;
+    border: 1px solid #eef2f6;
+    border-radius: 12px;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.countPill {
+    background: rgba(99, 102, 241, 0.12);
+    color: #6366f1;
+    border-radius: 999px;
+    padding: 0.05rem 0.5rem;
+    font-size: 0.74rem;
+}

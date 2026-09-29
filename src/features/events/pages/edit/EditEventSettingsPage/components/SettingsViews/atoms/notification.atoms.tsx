@@ -3,7 +3,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
-import { FullEventSettingsSchemaType } from "@/features/events/constants/editEventSchema";
+import { EventSettings } from "@/features/events/types/event.settings.types";
 import { LuClock } from "react-icons/lu";
 
 const digestFrequencyOptions = [
@@ -12,18 +12,18 @@ const digestFrequencyOptions = [
   { value: "weekly", label: "Semanal" },
 ];
 
-export const SettingNotificationEmailRegistration: React.FC = () => {
-  const { control } = useFormContext<FullEventSettingsSchemaType>();
+export const SettingNotificationEmailMemberJoined: React.FC = () => {
+  const { control } = useFormContext<EventSettings>();
   return (
     <Controller
       control={control}
-      name="notifications.emailOnRegistration"
+      name="notifications.emailOnMemberJoined"
       defaultValue={false}
       render={({ field }) => (
         <FormControlRow
-          id="notifications.emailOnRegistration"
-          label="Email em nova inscrição"
-          description="Enviar email quando um novo usuário se inscrever no evento."
+          id="notifications.emailOnMemberJoined"
+          label="Email em nova entrada"
+          description="Enviar email quando um novo membro entrar no evento."
           control={
             <MuiSwitchButton
               id={field.name}
@@ -31,7 +31,7 @@ export const SettingNotificationEmailRegistration: React.FC = () => {
               checked={!!field.value}
               onChange={(_, checked) => field.onChange(checked)}
               size="small"
-              aria-label="Email em nova inscrição"
+              aria-label="Email em nova entrada de membro"
             />
           }
           compact
@@ -42,18 +42,18 @@ export const SettingNotificationEmailRegistration: React.FC = () => {
   );
 };
 
-export const SettingNotificationEmailProjectSubmission: React.FC = () => {
-  const { control } = useFormContext<FullEventSettingsSchemaType>();
+export const SettingNotificationEmailProjectFinalized: React.FC = () => {
+  const { control } = useFormContext<EventSettings>();
   return (
     <Controller
       control={control}
-      name="notifications.emailOnProjectSubmission"
+      name="notifications.emailOnProjectFinalized"
       defaultValue={false}
       render={({ field }) => (
         <FormControlRow
-          id="notifications.emailOnProjectSubmission"
-          label="Email em submissão de projeto"
-          description="Enviar email quando um projeto for submetido."
+          id="notifications.emailOnProjectFinalized"
+          label="Email ao finalizar projeto"
+          description="Enviar email quando um projeto for totalmente avaliado (todas as avaliações concluídas)."
           control={
             <MuiSwitchButton
               id={field.name}
@@ -61,7 +61,7 @@ export const SettingNotificationEmailProjectSubmission: React.FC = () => {
               checked={!!field.value}
               onChange={(_, checked) => field.onChange(checked)}
               size="small"
-              aria-label="Email em submissão de projeto"
+              aria-label="Email ao finalizar projeto"
             />
           }
           compact
@@ -73,7 +73,7 @@ export const SettingNotificationEmailProjectSubmission: React.FC = () => {
 };
 
 export const SettingNotificationPush: React.FC = () => {
-  const { control } = useFormContext<FullEventSettingsSchemaType>();
+  const { control } = useFormContext<EventSettings>();
   return (
     <Controller
       control={control}
@@ -103,7 +103,7 @@ export const SettingNotificationPush: React.FC = () => {
 };
 
 export const SettingNotificationDigestFrequency: React.FC = () => {
-  const { control } = useFormContext<FullEventSettingsSchemaType>();
+  const { control } = useFormContext<EventSettings>();
   return (
     <Controller
       control={control}

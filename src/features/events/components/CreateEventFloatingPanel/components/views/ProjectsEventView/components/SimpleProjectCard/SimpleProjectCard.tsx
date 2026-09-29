@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import Tooltip from "@mui/material/Tooltip";
+import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import styles from "./SimpleProjectCard.module.scss";
 import { SimpleProjectCardProps } from "./types";
 import { FaFolderOpen } from "react-icons/fa6";
@@ -167,7 +167,7 @@ const SimpleProjectCard: React.FC<SimpleProjectCardProps> = ({
         </div>
       </div>
 
-      <Tooltip
+      <MuiTooltip
         title={name || "—"}
         placement="top"
         arrow
@@ -186,7 +186,7 @@ const SimpleProjectCard: React.FC<SimpleProjectCardProps> = ({
           role="textbox"
           aria-label={`Nome do projeto ${name}`}
         />
-      </Tooltip>
+      </MuiTooltip>
 
       <div className={styles.controls}>
         {editing && (

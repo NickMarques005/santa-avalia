@@ -3,16 +3,29 @@
 }
 
 .sectionTitle {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   color: #374151;
-  margin: 0 0 8px 0;
+  margin: 0 0 0.25rem 0;
 }
 
 .eventCard {
+  display: block;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid #e5e5e5;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  &:active {
+    transform: scale(0.99);
+  }
 }
 
 .eventImageContainer {
@@ -64,11 +77,25 @@
   );
   display: flex;
   align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
   padding: 12px;
 }
 
+.chevron {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
 .eventInfo {
-  width: 100%;
+  min-width: 0;
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 6px;

@@ -1,4 +1,14 @@
+import React from "react";
+import { IconType } from "react-icons";
 import { DefaultBadgeProps, DefaultMetaInfoProps } from "@/shared/types/ui/base.types";
+import { CloseButtonVariant } from "@/shared/components/controls/toggle/button/CloseButton";
+
+// "md" é o padrão (title/subtitle/icon em destaque). "sm" é usado em painéis
+// aninhados/secundários (ex: EditDisciplinePanelSidebar dentro de um
+// FloatingPanel maior) pra dar menos ênfase que o header do painel pai —
+// componentes que compõem um header hierarquicamente devem repassar esse
+// mesmo size adiante.
+export type FloatingPanelHeaderSize = "sm" | "md";
 
 export interface FloatingPanelHeaderProps {
   title: string;
@@ -9,4 +19,15 @@ export interface FloatingPanelHeaderProps {
   badge?: DefaultBadgeProps;
   className?: string;
   actionsDisabled?: boolean;
+  // substitui o botão de fechar padrão (IconToggleButton com LuX) por um
+  // elemento customizado — o onClose informado continua sendo o do painel,
+  // fica a cargo de quem renderiza o closeComponent chamá-lo.
+  closeComponent?: React.ReactNode;
+  // ícone ao lado do título — mesmo padrão usado nos headers customizados de
+  // EventInfoEditFloatingPanel (LuPencilLine) e CreateEventFloatingPanel (HiOutlineSparkles).
+  icon?: IconType;
+  iconSize?: number;
+  iconColor?: string;
+  closeButtonVariant?: CloseButtonVariant;
+  size?: FloatingPanelHeaderSize;
 }

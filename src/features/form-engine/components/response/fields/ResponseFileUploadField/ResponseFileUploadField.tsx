@@ -9,6 +9,7 @@ const ResponseFileUploadField: React.FC<ResponseFileUploadFieldProps> = ({
   onChange,
   readOnly = false,
   className,
+  themeColor = "blue",
 }) => {
   const fileConfig = config.fileConfig || {
     maxFiles: 1,
@@ -27,6 +28,7 @@ const ResponseFileUploadField: React.FC<ResponseFileUploadFieldProps> = ({
       onFilesChange={onChange}
       disabled={readOnly}
       className={className}
+      themeColor={themeColor}
       showGrid={true}
       gridColumns={6}
       uploadText="Clique para fazer upload"

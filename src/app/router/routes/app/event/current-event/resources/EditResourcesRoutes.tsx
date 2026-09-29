@@ -1,10 +1,18 @@
 import { Navigate, RouteObject } from "react-router-dom";
-import { CurrentEventResourceSubPaths } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
+import {
+  CurrentEventResourceSubPaths,
+  CurrentEventResourceDetailSubPaths,
+} from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 import EditOverviewResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditOverviewResourcePage";
 import EditProjectResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectResourcePage";
+import EditProjectFormLinksPage from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectFormLinksPage";
+import EditProjectFormLinkDetailPage from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectFormLinkDetailPage";
 import EditDisciplineResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditDisciplineResourcePage";
 import EditEventResourcesStructure from "@/features/events/components/EditEventResourcesStructure/EditEventResourcesStructure";
 import EditFormResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditFormResourcePage";
+import EditProjectDetailPage from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectDetailPage";
+import EditDisciplineDetailPage from "@/features/events/pages/edit/EditEventResourcesPages/EditDisciplineDetailPage";
+import EditFormDetailPage from "@/features/events/pages/edit/EditEventResourcesPages/EditFormDetailPage";
 
 const EditResourcesRoutes: RouteObject = {
   element: <EditEventResourcesStructure />,
@@ -22,12 +30,32 @@ const EditResourcesRoutes: RouteObject = {
       element: <EditProjectResourcePage />,
     },
     {
+      path: CurrentEventResourceDetailSubPaths.PROJECT_FORM_LINKS,
+      element: <EditProjectFormLinksPage />,
+    },
+    {
+      path: CurrentEventResourceDetailSubPaths.PROJECT_FORM_LINK_DETAIL,
+      element: <EditProjectFormLinkDetailPage />,
+    },
+    {
+      path: CurrentEventResourceDetailSubPaths.PROJECT_DETAIL,
+      element: <EditProjectDetailPage />,
+    },
+    {
       path: CurrentEventResourceSubPaths.DISCIPLINES,
       element: <EditDisciplineResourcePage />,
     },
     {
+      path: CurrentEventResourceDetailSubPaths.DISCIPLINE_DETAIL,
+      element: <EditDisciplineDetailPage />,
+    },
+    {
       path: CurrentEventResourceSubPaths.FORMS,
       element: <EditFormResourcePage />,
+    },
+    {
+      path: CurrentEventResourceDetailSubPaths.FORM_DETAIL,
+      element: <EditFormDetailPage />,
     },
     {
       path: CurrentEventResourceSubPaths.EVALUATIONS,

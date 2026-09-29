@@ -12,36 +12,27 @@ import StatusEventBalloon from "../StatusEventBalloon";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { FaCalendarDays, FaClock, FaLocationDot } from "react-icons/fa6";
 import {
-  LuPencilLine,
   LuFolderOpen,
   LuFilePlus2,
   LuUserPlus,
   LuClipboardList,
-  LuCopy,
-  LuDownload,
-  LuArchive,
-  LuRefreshCw,
-  LuTrash2,
   LuChartBar,
 } from "react-icons/lu";
-import Button from "@/shared/components/controls/toggle/button/Button";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 
+// Ações desse dropdown ficam só as de criação de conteúdo (recursos) — editar
+// evento, compartilhar e duplicar já têm lugar certo no CurrentEventEditHeader
+// (persistente em todas as abas) e no dropdown "Mais ações"/Gestão, então não
+// fazem sentido duplicados aqui.
 type BannerAction =
-  | "edit"
   | "add_resource"
   | "create_form"
   | "invite_member"
   | "create_task"
-  | "generate_report"
-  | "duplicate"
-  | "archive"
-  | "export"
-  | "reactivate"
-  | "delete";
+  | "generate_report";
 
 const HeaderEventBanner: React.FC<HeaderEventBannerProps> = ({ event }) => {
-  const { isTabletSmallDown, isMobileDown } = useResponsive();
+  const { isTabletSmallDown } = useResponsive();
 
   const getFirstEventTime = (): string | null => {
     if (!event.period?.slots || event.period.slots.length === 0) return null;
@@ -58,17 +49,10 @@ const HeaderEventBanner: React.FC<HeaderEventBannerProps> = ({ event }) => {
     return event.location.name;
   };
 
-  const handlePublish = () => {
-    console.log("Publicar evento");
-  };
-
   const handleAction = (value: BannerAction) => {
     console.log("Ação:", value);
     // TODO: implementar navegação/ações reais
   };
-
-  const isCancelledOrCompleted =
-    event.status === "cancelled" || event.status === "completed";
 
   const resourceActions = [
     {
@@ -98,87 +82,26 @@ const HeaderEventBanner: React.FC<HeaderEventBannerProps> = ({ event }) => {
     },
   ];
 
-  const moreActions = [
-    {
-      label: "Duplicar evento",
-      value: "duplicate" as BannerAction,
-      icon: LuCopy,
-    },
-    {
-      label: "Exportar dados",
-      value: "export" as BannerAction,
-      icon: LuDownload,
-    },
-    {
-      label: "Arquivar evento",
-      value: "archive" as BannerAction,
-      icon: LuArchive,
-      hasBottomDivider: true,
-    },
-    ...(isCancelledOrCompleted
-      ? [
-          {
-            label: "Reativar evento",
-            value: "reactivate" as BannerAction,
-            icon: LuRefreshCw,
-            hasBottomDivider: true,
-          },
-        ]
-      : []),
-    {
-      label: "Excluir evento",
-      value: "delete" as BannerAction,
-      icon: LuTrash2,
-      variant: "danger" as const,
-    },
-  ];
-
   const firstEventTime = getFirstEventTime();
 
   const showDesktopActionRow = !isTabletSmallDown;
 
   const actionRow = (
     <div className={styles.actionRow}>
-      <div className={styles.leftActions}>
-        <Button
-          leftIcon={LuPencilLine}
-          variant="filled"
-          scheme="white"
-          onClick={() => handleAction("edit")}
-          iconOnly={isMobileDown}
-        >
-          Editar evento
-        </Button>
-
-        <ActionDropdown<BannerAction>
-          label={isTabletSmallDown ? undefined : "Recursos"}
-          icon={LuFolderOpen}
-          iconOnly={isTabletSmallDown}
-          actions={resourceActions}
-          onSelect={handleAction}
-          buttonVariant={!isTabletSmallDown ? "outline" : "filled"}
-          buttonScheme={"white"}
-          dropdownVariant="light"
-          radius={"pill"}
-          iconStyle="flat"
-          showChevron={true}
-          dropdownMaxWidth={220}
-          ariaLabel="Recursos"
-        />
-      </div>
-
       <ActionDropdown<BannerAction>
-        iconOnly
-        actions={moreActions}
+        label={isTabletSmallDown ? undefined : "Recursos"}
+        icon={LuFolderOpen}
+        iconOnly={isTabletSmallDown}
+        actions={resourceActions}
         onSelect={handleAction}
         buttonVariant={!isTabletSmallDown ? "outline" : "filled"}
         buttonScheme={"white"}
         dropdownVariant="light"
-        radius="pill"
-        showChevron={false}
-        ariaLabel="Mais ações"
+        radius={"pill"}
         iconStyle="flat"
-        dropdownMaxWidth={200}
+        showChevron={true}
+        dropdownMaxWidth={220}
+        ariaLabel="Recursos"
       />
     </div>
   );
@@ -252,7 +175,6 @@ const HeaderEventBanner: React.FC<HeaderEventBannerProps> = ({ event }) => {
               <StatusEventBalloon
                 isReady={false}
                 status={event.status}
-                onPublish={handlePublish}
                 variant="dark"
                 placement="bottom-end"
               />
@@ -260,7 +182,6 @@ const HeaderEventBanner: React.FC<HeaderEventBannerProps> = ({ event }) => {
               <StatusEventContainer
                 isReady={false}
                 status={event.status}
-                onPublish={handlePublish}
               />
             )}
           </div>

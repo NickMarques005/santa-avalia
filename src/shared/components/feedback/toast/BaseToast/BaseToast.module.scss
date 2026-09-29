@@ -15,7 +15,10 @@
   flex-direction: column;
   border-radius: 12px;
   width: 100%;
-  max-width: 420px;
+  // min() garante que um --toast-max-width customizado (ou o default de
+  // 420px) nunca estoure a viewport em telas pequenas — 32px = margem de
+  // 16px de cada lado.
+  max-width: min(var(--toast-max-width, 420px), calc(100vw - 32px));
   position: relative;
   overflow: hidden;
   background: #ffffff;

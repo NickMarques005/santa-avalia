@@ -10,11 +10,13 @@ import {
 import { FormQuestion } from "@/features/form/types/form-content.types";
 import { BuilderItemType } from "@/features/form-builder/types/form-builder-selection.types";
 import { FormSection, SectionEndAction } from "@/features/form/types/form.types";
+import { infoToastService } from "@/resources/toast/infoToastService";
 
 const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ children }) => {
   // Store selectors
   const sections = useFormBuilderStore((s) => s.sections.sections);
   const selectedItem = useFormBuilderStore((s) => s.ui.selectedItem);
+  const editSelectedItems = useFormBuilderStore((s) => s.editSelection.selectedItems);
 
   // Store actions - Questions
   const storeAddQuestion = useFormBuilderStore((s) => s.addQuestion);
@@ -46,6 +48,8 @@ const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ c
   // Store actions - Generic
   const storeDuplicateContent = useFormBuilderStore((s) => s.duplicateContent);
   const storeRemoveContent = useFormBuilderStore((s) => s.removeContent);
+  const storeDuplicateSelected = useFormBuilderStore((s) => s.duplicate);
+  const storeDeleteSelected = useFormBuilderStore((s) => s.deleteSelected);
 
   // AÇÕES DE QUESTÕES
 
@@ -371,7 +375,15 @@ const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ c
       return;
     }
 
-    // Fallback: usa selectedItem
+    // Há seleção múltipla (marquee/shift/ctrl-click): duplica todos os
+    // itens selecionados de uma vez — mesmo caminho usado pelo menu de
+    // contexto (BuilderClipboardMenuContext).
+    if (editSelectedItems.length > 0) {
+      storeDuplicateSelected();
+      return;
+    }
+
+    // Fallback: usa selectedItem (seleção simples de um único clique)
     if (!selectedItem) {
       console.warn("Nenhum item selecionado para duplicar");
       return;
@@ -385,7 +397,7 @@ const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ c
     if (selectedItem.sectionId) {
       storeDuplicateContent(selectedItem.sectionId, selectedItem.id);
     }
-  }, [selectedItem, sections, storeDuplicateContent, storeDuplicateSection]);
+  }, [selectedItem, editSelectedItems, sections, storeDuplicateContent, storeDuplicateSection, storeDuplicateSelected]);
 
   /// Deleta item selecionado (ou por ID específico)
   const deleteSelectedItem = useCallback((itemId?: string, itemType?: BuilderItemType) => {
@@ -393,6 +405,7 @@ const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ c
     if (itemId && itemType) {
       if (itemType === "section") {
         storeRemoveSection(itemId);
+        infoToastService.show("1 item excluído");
         return;
       }
 
@@ -403,11 +416,21 @@ const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ c
 
       if (parentSection) {
         storeRemoveContent(parentSection.id, itemId);
+        infoToastService.show("1 item excluído");
       }
       return;
     }
 
-    // Fallback: usa selectedItem
+    // Há seleção múltipla (marquee/shift/ctrl-click): exclui todos os
+    // itens selecionados de uma vez — mesmo caminho usado pelo menu de
+    // contexto (BuilderClipboardMenuContext), que já mostra a contagem
+    // correta no toast.
+    if (editSelectedItems.length > 0) {
+      storeDeleteSelected();
+      return;
+    }
+
+    // Fallback: usa selectedItem (seleção simples de um único clique)
     if (!selectedItem) {
       console.warn("Nenhum item selecionado para excluir");
       return;
@@ -415,13 +438,15 @@ const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ c
 
     if (selectedItem.type === "section") {
       storeRemoveSection(selectedItem.id);
+      infoToastService.show("1 item excluído");
       return;
     }
 
     if (selectedItem.sectionId) {
       storeRemoveContent(selectedItem.sectionId, selectedItem.id);
+      infoToastService.show("1 item excluído");
     }
-  }, [selectedItem, sections, storeRemoveContent, storeRemoveSection]);
+  }, [selectedItem, editSelectedItems, sections, storeRemoveContent, storeRemoveSection, storeDeleteSelected]);
 
   const value: BuilderFormActionContextValue = useMemo(
     () => ({

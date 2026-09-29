@@ -12,13 +12,17 @@ import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptySt
 interface SettingsSearchViewProps {
   query: string;
   onNavigate: (view: SettingsViewType) => void;
+  allowedViews?: SettingsViewType[];
+  allowedEntryIds?: string[];
 }
 
 const SettingsSearchView: React.FC<SettingsSearchViewProps> = ({
   query,
   onNavigate,
+  allowedViews,
+  allowedEntryIds,
 }) => {
-  const groups = useSettingsSearch(query);
+  const groups = useSettingsSearch(query, allowedViews, allowedEntryIds);
 
   if (!groups.length) {
     return (

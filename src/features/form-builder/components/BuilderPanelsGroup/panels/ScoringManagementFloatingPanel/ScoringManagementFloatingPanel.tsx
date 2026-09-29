@@ -1,5 +1,5 @@
 import Button from "@/shared/components/controls/toggle/button/Button";
-import React, { useMemo, useCallback } from "react";
+import React, { useMemo, useCallback, useEffect } from "react";
 import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
@@ -17,16 +17,40 @@ import { useScoringManagementState } from "@/features/form-builder/hooks/scoring
 import PendingActionsPreview from "./components/PendingActionsPreview/PendingActionsPreview";
 import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 import { useScoringManagementSave } from "@/features/form-builder/hooks/saving/useScoringManagementSave";
+import { useCollaboration } from "@/shared/hooks/collaboration/useCollaboration";
+import CollaboratorStack from "@/shared/components/collaboration/CollaboratorStack";
+import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenceBadge";
+import { formatPoints } from "@/shared/utils/points/formatPoints";
 import { TbWeight } from "react-icons/tb";
 import { LuX } from "react-icons/lu";
+
+const SCORING_PRESENCE_OBJECT_ID = "scoring-panel";
 
 const ScoringManagementFloatingPanel: React.FC<
   ScoringManagementFloatingPanelProps
 > = ({ isOpen, onClose, themeColor = "blue" }) => {
   const { calculateFormTotalPoints, validateScoring } = useBuilderScoring();
   const sections = useFormBuilderStore((state) => state.sections.sections);
+  const formData = useFormBuilderStore((state) => state.formData);
   const gradient = getThemeGradient(themeColor);
   const checkboxColor = getThemeColor(themeColor);
+
+  // Presence genérico (Socket.io, mesmo padrão de Settings/Theme) — quem
+  // mais tem este painel aberto agora. Especialmente útil aqui: diferente
+  // de Settings, Scoring usa rascunho local + "Salvar" explícito (ver
+  // `useScoringManagementState`), então duas pessoas salvando concorrente
+  // pode sobrescrever uma à outra — o aviso de presença é o sinal que evita
+  // isso, já que não há CRDT resolvendo automaticamente aqui.
+  const collaborationEventId =
+    formData?.type === "event" ? (formData.eventId ?? null) : null;
+  const { entriesByObject, otherActiveActors, isSelfActive, announceStart, announceStop } =
+    useCollaboration(collaborationEventId, "form-scoring");
+
+  useEffect(() => {
+    if (!isOpen) return;
+    announceStart("scoring-panel", SCORING_PRESENCE_OBJECT_ID);
+    return () => announceStop(SCORING_PRESENCE_OBJECT_ID);
+  }, [isOpen, announceStart, announceStop]);
 
   // Estado local do painel (agora com ações pendentes)
   const {
@@ -199,11 +223,20 @@ const ScoringManagementFloatingPanel: React.FC<
               <div className={clsx(styles.maxScoreInfo, "theme-badge-soft")}>
                 <span className={styles.maxScoreLabel}>Nota máxima:</span>
                 <span className={styles.maxScoreValue}>
-                  {localState.maxScore.toFixed(2)} pontos
+                  {formatPoints(localState.maxScore)} pontos
                 </span>
               </div>
             )}
           </div>
+
+          {otherActiveActors.length > 0 && (
+            <CollaboratorStack
+              otherActors={otherActiveActors}
+              isSelfActive={isSelfActive}
+              verb="também mexendo em Critérios e Pesos"
+              className={styles.presenceStack}
+            />
+          )}
         </header>
 
         {/* Content */}
@@ -211,21 +244,34 @@ const ScoringManagementFloatingPanel: React.FC<
           {SCORING_MANAGEMENT_CONFIG.filter(shouldShowSection).map(
             (section, sectionIndex, visibleSections) => (
               <React.Fragment key={section.id}>
-                <DefaultSection
-                  title={section.title}
-                  icon={section.icon}
-                  iconColor={section.iconColor}
-                  iconSize={section.iconSize}
+                <div
+                  onFocus={() => announceStart("scoring-section", section.id)}
+                  onBlur={() => announceStop(section.id)}
                 >
-                  {section.controls.map((control) => (
-                    <ScoringControlRenderer
-                      key={control.id}
-                      control={control}
-                      state={renderState}
-                      handlers={handlers}
+                  {(entriesByObject.get(section.id) ?? []).length > 0 && (
+                    <ObjectPresenceBadge
+                      entries={entriesByObject.get(section.id) ?? []}
+                      labelRenderer={(entry) =>
+                        `${entry.actor.name} está em ${section.title}`
+                      }
                     />
-                  ))}
-                </DefaultSection>
+                  )}
+                  <DefaultSection
+                    title={section.title}
+                    icon={section.icon}
+                    iconColor={section.iconColor}
+                    iconSize={section.iconSize}
+                  >
+                    {section.controls.map((control) => (
+                      <ScoringControlRenderer
+                        key={control.id}
+                        control={control}
+                        state={renderState}
+                        handlers={handlers}
+                      />
+                    ))}
+                  </DefaultSection>
+                </div>
 
                 {sectionIndex < visibleSections.length - 1 && (
                   <BaseDivider margin="4px 0" />

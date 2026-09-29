@@ -8,6 +8,10 @@ import { useRegisterShortcuts } from "./useRegisterBuilderShortcuts";
 import { useBuilderTabNavigation } from "../../contexts/BuilderTabNavigationContext";
 import { useBuilderHistory } from "../../contexts/BuilderHistoryContext";
 import { useBuilderItemDisplacement } from "../../contexts/BuilderItemDisplacementContext";
+import { useFormBuilderClipboard } from "../../contexts/FormBuilderClipboardContext";
+import { useFormBuilderEditSelection } from "../../contexts/FormBuilderEditSelectionContext";
+import { useBuilderClipboardMenu } from "../../contexts/BuilderClipboardMenuContext";
+import { useFormBuilderSelection } from "../../contexts/FormBuilderSelectionContext";
 
 export const useInitializeBuilderShortcuts = () => {
   // Contexts
@@ -18,6 +22,16 @@ export const useInitializeBuilderShortcuts = () => {
   const media = useBuilderMediaAlignment();
   const displacement = useBuilderItemDisplacement();
   const history = useBuilderHistory();
+  const clipboard = useFormBuilderClipboard();
+  const editSelection = useFormBuilderEditSelection();
+  const clipboardMenu = useBuilderClipboardMenu();
+  const { selectedItem: uiSelectedItem } = useFormBuilderSelection();
+  // Copiar/Recortar devem funcionar tanto com a edit selection (shift/ctrl
+  // click ou seleção via menu de contexto) quanto com a seleção simples de
+  // um único clique esquerdo (UI selection) — mesmo fallback usado por
+  // duplicar/excluir.
+  const hasEditSelection =
+    editSelection.selectedItems.length > 0 || uiSelectedItem !== null;
 
   // Definição de todos os shortcuts
   const allShortcuts = useMemo<BuilderShortcutHandler[]>(
@@ -242,6 +256,27 @@ export const useInitializeBuilderShortcuts = () => {
         enabled: displacement.canMoveOptionDown,
         preventDefault: true,
       },
+      {
+        keys: ["Ctrl", "c"],
+        handler: () => clipboard.copy(),
+        category: "editing",
+        actionLabel: "Copiar",
+        enabled: hasEditSelection,
+      },
+      {
+        keys: ["Ctrl", "x"],
+        handler: () => clipboard.cut(),
+        category: "editing",
+        actionLabel: "Recortar",
+        enabled: hasEditSelection,
+      },
+      {
+        keys: ["Ctrl", "v"],
+        handler: () => clipboardMenu.pasteBelowSelection(),
+        category: "editing",
+        actionLabel: "Colar Abaixo",
+        enabled: clipboard.canPaste,
+      },
     ],
     [
       itemNavigation,
@@ -251,6 +286,9 @@ export const useInitializeBuilderShortcuts = () => {
       media,
       displacement,
       history,
+      clipboard,
+      clipboardMenu,
+      hasEditSelection,
     ]
   );
 

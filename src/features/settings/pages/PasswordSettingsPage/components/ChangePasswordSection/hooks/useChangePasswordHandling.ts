@@ -49,7 +49,7 @@ export const useChangePasswordHandling = () => {
         newPassword: values.newPassword,
       });
 
-      success("Sua senha foi alterada. Por segurança, você será desconectado.");
+      success("Por segurança, você será desconectado.", "Senha alterada com sucesso");
       // Etapa 3: Reinicia sessão
       await checkCurrentUserSession();
       resetForm();

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { CollisionDetection, closestCenter, Modifier } from "@dnd-kit/core";
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import { parseBuilderDragId } from "../../helpers/builder/builderDnd.helpers";
@@ -7,6 +7,7 @@ import {
   sectionCollisionDetection,
   toolboxCollisionDetection,
   isOverCanvas,
+  DropZoneHysteresis,
 } from "../../helpers/builder/builderDndCollisionDetection.helpers";
 import { BuilderCanvasRef } from "../../types/builder-drag.types";
 
@@ -48,6 +49,55 @@ export const useBuilderDragHandling = (
 
   // COLLISION DETECTION
 
+  // Guarda a última zona de drop detectada (id + appendAfter) para dar
+  // histerese aos limiares geométricos em builderDndCollisionDetection —
+  // sem isso, o pointer parado bem em cima da linha de 50%/30% de um card
+  // (que é justamente onde ele fica quando o usuário segura perto da borda
+  // pra pedir auto-scroll) faz a decisão "antes"/"depois" alternar a cada
+  // frame, travando o placeholder num tremor entre as duas posições.
+  const lastZoneRef = useRef<DropZoneHysteresis | null>(null);
+
+  // Zera a histerese sempre que um novo drag começa (ou o anterior termina)
+  // para não herdar viés de uma posição de um drag anterior sem relação.
+  useEffect(() => {
+    lastZoneRef.current = null;
+  }, [currentActiveId]);
+
+  const rememberZone = (result: ReturnType<CollisionDetection>) => {
+    if (result && result.length > 0) {
+      lastZoneRef.current = {
+        id: String(result[0].id),
+        appendAfter: (result[0].data as { appendAfter?: boolean } | undefined)
+          ?.appendAfter,
+      };
+    } else {
+      lastZoneRef.current = null;
+    }
+  };
+
+  // Log padronizado da zona detectada — antes só existia para o drag de
+  // toolbox, então o drag de CONTENT (reordenar itens já existentes) não
+  // aparecia no console de jeito nenhum, dificultando diagnosticar posição
+  // errada/colisão estranha nesse caso especificamente.
+  const logZone = (
+    label: string,
+    result: ReturnType<CollisionDetection>,
+  ) => {
+    if (!result || result.length === 0) {
+      dbg(`${label}: sem collision`);
+      return;
+    }
+
+    const detectedId = String(result[0].id);
+    const parsed = parseBuilderDragId(detectedId);
+
+    dbg(`${label}:`, {
+      id: detectedId,
+      type: parsed?.type,
+      data: result[0].data,
+    });
+  };
+
   // Collision detection inteligente baseado no tipo de elemento sendo arrastado
   const collisionDetection: CollisionDetection = useMemo(() => {
     return (args) => {
@@ -69,38 +119,35 @@ export const useBuilderDragHandling = (
         // Se NÃO está sobre o canvas, retorna array vazio (sem collision)
         if (!overCanvas) {
           dbg("Toolbox drag FORA do canvas - sem collision");
+          lastZoneRef.current = null;
           return [];
         }
 
         // Se ESTÁ sobre o canvas, usa a detecção normal
         dbg("Toolbox drag DENTRO do canvas");
-        const result = toolboxCollisionDetection(args);
-
-        // Log da drop zone detectada
-        if (result && result.length > 0) {
-          const detectedId = String(result[0].id);
-          const parsed = parseBuilderDragId(detectedId);
-
-          if (parsed) {
-            dbg("Collision Detectada:", {
-              id: detectedId,
-              type: parsed.type,
-              data: result[0].data,
-            });
-          }
-        }
-
+        const result = toolboxCollisionDetection(args, lastZoneRef.current);
+        logZone("Collision Detectada (toolbox)", result);
+        rememberZone(result);
         return result;
       }
 
       // SECTION: Aceita apenas outras seções
       if (activeParsed.type === "section") {
-        return sectionCollisionDetection(args, activeParsed);
+        const result = sectionCollisionDetection(args, activeParsed);
+        logZone("Collision Detectada (section)", result);
+        return result;
       }
 
       // CONTENT: Aceita outros conteúdos ou seções vazias
       if (activeParsed.type === "content") {
-        return contentCollisionDetection(args, activeParsed);
+        const result = contentCollisionDetection(
+          args,
+          activeParsed,
+          lastZoneRef.current,
+        );
+        logZone("Collision Detectada (content)", result);
+        rememberZone(result);
+        return result;
       }
 
       // Fallback para detecção padrão

@@ -30,7 +30,6 @@ export function useUserCreateActions({
           email: data.email,
           role: data.role,
           username: data.username,
-          skipVerification: data.skipVerification,
         });
         createPanel.close();
         toast.success("Usuário criado com sucesso.");

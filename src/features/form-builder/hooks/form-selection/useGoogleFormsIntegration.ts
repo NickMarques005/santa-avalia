@@ -1,154 +1,82 @@
-import { useState, useCallback, useRef } from "react";
-import { MOCK_GOOGLE_FORMS } from "@/shared/mocks/googleFormsMockData";
+import { useCallback, useState } from "react";
+import { useGoogleFormsAuthentication } from "@/shared/hooks/google/useGoogleFormsAuthentication";
+import { useGoogleFormsPicker } from "@/shared/hooks/google/useGoogleFormsPicker";
+import { extractGoogleFormId } from "@/features/google-forms/utils/extractGoogleFormId";
+import { PickedGoogleForm } from "@/features/google-forms/types/google-picker.types";
 import { GoogleAuthState } from "@/features/google-forms/types/google-auth.types";
+import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 
-// Hook para gerenciar integração com Google Forms
-// Centraliza autenticação OAuth e busca de formulários do Google
 export const useGoogleFormsIntegration = () => {
-  const [isAuthenticating, setIsAuthenticating] = useState(false);
-  const [loadingGoogleForms, setLoadingGoogleForms] = useState(false);
-  const [googleAuth, setGoogleAuth] = useState<GoogleAuthState>({
-    isAuthenticated: false,
-    googleForms: [],
-    hasMore: false,
-    nextPageToken: null,
-  });
+  const auth = useGoogleFormsAuthentication();
+  const picker = useGoogleFormsPicker();
+  const [pickedForms, setPickedForms] = useState<PickedGoogleForm[]>([]);
+  const { error: toastError } = useRequestToast();
 
-  // Ref para controlar se já buscou forms após autenticação
-  const hasFetchedInitialForms = useRef(false);
+  const mergeUnique = (prev: PickedGoogleForm[], added: PickedGoogleForm[]) => {
+    if (added.length === 0) return prev;
+    const ids = new Set(prev.map((f) => f.id));
+    const newly = added.filter((f) => !ids.has(f.id));
+    return newly.length ? [...prev, ...newly] : prev;
+  };
 
-  /**
-   * AUTENTICAÇÃO
-   * Fluxo real: abre popup OAuth, obtém código, troca por token no backend
-   * Simulação: timeout + retorna sucesso + busca inicial de forms
-   */
-  const authenticateWithGoogle = useCallback(async (): Promise<boolean> => {
-    setIsAuthenticating(true);
+  const ensureConnected = useCallback(async (): Promise<string> => {
+    return auth.accessToken ?? (await auth.connect());
+  }, [auth]);
+
+  const connectAndPick = useCallback(async (): Promise<PickedGoogleForm[]> => {
     try {
-      console.log("[GoogleForms] Iniciando autenticação Google OAuth");
-
-      // Simula popup OAuth + troca de tokens no backend
-      // Real: window.open(oauthUrl) → callback → POST /auth/google/callback
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-
-      console.log("[GoogleForms] Autenticação concluída com sucesso");
-
-      // IMPORTANTE: Busca primeira página de forms automaticamente
-      // Isso evita o problema de state assíncrono
-      await fetchInitialGoogleForms();
-
-      return true;
-    } catch (error) {
-      console.error("[GoogleForms] Erro na autenticação:", error);
-      setGoogleAuth({
-        isAuthenticated: false,
-        googleForms: [],
-        hasMore: false,
-        nextPageToken: null,
-      });
-      return false;
-    } finally {
-      setIsAuthenticating(false);
+      const token = await ensureConnected();
+      const picked = await picker.openPicker(token);
+      setPickedForms((prev) => mergeUnique(prev, picked));
+      return picked;
+    } catch {
+      toastError("Não foi possível conectar/selecionar no Google Forms.");
+      return [];
     }
+  }, [ensureConnected, picker, toastError]);
+
+  const pasteLink = useCallback(
+    async (urlOrId: string): Promise<PickedGoogleForm[]> => {
+      const formId = extractGoogleFormId(urlOrId);
+      if (!formId) {
+        toastError("Link ou ID do Google Forms inválido.");
+        return [];
+      }
+      try {
+        const token = await ensureConnected();
+        const picked = await picker.openPickerForFileId(token, formId);
+        setPickedForms((prev) => mergeUnique(prev, picked));
+        return picked;
+      } catch {
+        toastError("Não foi possível abrir o formulário informado.");
+        return [];
+      }
+    },
+    [ensureConnected, picker, toastError]
+  );
+
+  const removePicked = useCallback((id: string) => {
+    setPickedForms((prev) => prev.filter((f) => f.id !== id));
   }, []);
 
-  // BUSCA INICIAL DE FORMS
-  // Carrega primeira página de formulários
-  const fetchInitialGoogleForms = useCallback(async () => {
-    if (hasFetchedInitialForms.current) return;
-
-    setLoadingGoogleForms(true);
-    try {
-      console.log("[GoogleForms] Buscando formulários iniciais");
-
-      // Simula: GET /api/google-forms?pageSize=6
-      // Real: backend usa access_token para chamar Google Forms API
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-
-      const pageSize = 6;
-      const firstPageForms = MOCK_GOOGLE_FORMS.slice(0, pageSize);
-      const hasMore = MOCK_GOOGLE_FORMS.length > pageSize;
-
-      setGoogleAuth({
-        isAuthenticated: true,
-        googleForms: firstPageForms,
-        hasMore,
-        nextPageToken: hasMore ? "page_2" : null,
-      });
-
-      hasFetchedInitialForms.current = true;
-      console.log(`[GoogleForms] ${firstPageForms.length} formulários carregados`);
-    } catch (error) {
-      console.error("[GoogleForms] Erro ao buscar formulários:", error);
-      // Mantém autenticado mas sem forms
-      setGoogleAuth({
-        isAuthenticated: true,
-        googleForms: [],
-        hasMore: false,
-        nextPageToken: null,
-      });
-    } finally {
-      setLoadingGoogleForms(false);
-    }
-  }, []);
-
-  // BUSCA MAIS FORMULÁRIOS (Paginação)
-  const fetchMoreGoogleForms = useCallback(async () => {
-    if (!googleAuth.isAuthenticated || !googleAuth.hasMore || loadingGoogleForms) {
-      return;
-    }
-
-    setLoadingGoogleForms(true);
-    try {
-      console.log("[GoogleForms] Carregando mais formulários...");
-
-      // Simula: GET /api/google-forms?pageToken=page_2&pageSize=6
-      await new Promise((resolve) => setTimeout(resolve, 800));
-
-      const currentCount = googleAuth.googleForms.length;
-      const pageSize = 6;
-      const nextPageForms = MOCK_GOOGLE_FORMS.slice(
-        currentCount,
-        currentCount + pageSize
-      );
-      const hasMore = currentCount + nextPageForms.length < MOCK_GOOGLE_FORMS.length;
-
-      setGoogleAuth((prev) => ({
-        ...prev,
-        googleForms: [...prev.googleForms, ...nextPageForms],
-        hasMore,
-        nextPageToken: hasMore ? `page_${Math.ceil((currentCount + pageSize) / pageSize) + 1}` : null,
-      }));
-
-      console.log(`[GoogleForms] +${nextPageForms.length} formulários carregados`);
-    } catch (error) {
-      console.error("[GoogleForms] Erro ao carregar mais formulários:", error);
-    } finally {
-      setLoadingGoogleForms(false);
-    }
-  }, [googleAuth.isAuthenticated, googleAuth.hasMore, googleAuth.googleForms.length, loadingGoogleForms]);
-
-  // DESCONECTAR
-  // Limpa autenticação e dados
   const disconnectGoogle = useCallback(() => {
-    console.log("[GoogleForms] Desconectando do Google");
-    setGoogleAuth({
-      isAuthenticated: false,
-      googleForms: [],
-      hasMore: false,
-      nextPageToken: null,
-    });
-    hasFetchedInitialForms.current = false;
-    setIsAuthenticating(false);
-    setLoadingGoogleForms(false);
-  }, []);
+    auth.disconnect();
+    setPickedForms([]);
+  }, [auth]);
+
+  const googleAuth: GoogleAuthState = {
+    isAuthenticated: auth.isAuthenticated,
+    accessToken: auth.accessToken,
+  };
 
   return {
     googleAuth,
-    isAuthenticating,
-    loadingGoogleForms,
-    authenticateWithGoogle,
-    fetchMoreGoogleForms,
+    isAuthenticating: auth.isAuthenticating,
+    isGooglePickerBusy: auth.isAuthenticating || picker.isPickerLoading,
+    pickedForms,
+    connectAndPick,
+    pasteLink,
+    removePicked,
     disconnectGoogle,
   };
 };

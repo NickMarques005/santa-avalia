@@ -41,4 +41,4 @@ export const PROJECT_ACTIVITY_KIND_CONFIG: Record<
   "resource-uploaded": { icon: LuUpload, iconColor: "#f59e0b" },
 };
 
-export const PROJECT_ACTIVITY_MAX_VISIBLE = 4;
+export { RESOURCE_PAGE_ACTIVITY_MAX_VISIBLE as PROJECT_ACTIVITY_MAX_VISIBLE } from "@/features/events/constants/resourceActivityVisibility.constants";

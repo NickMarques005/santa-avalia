@@ -1,0 +1,350 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useSocket } from "@/app/contexts/global/app/realtime/SocketContext";
+import { useUser } from "@/app/contexts/global/user/UserContext";
+import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
+import { useRouteToast } from "@/shared/hooks/toast/useRouteToast";
+import { useTaskToast } from "@/shared/hooks/toast/useTaskToast";
+import {
+  EVENT_SETUP_TASKS,
+  PHASE_CARD_BLURBS,
+  PHASE_LABELS,
+} from "@/features/events/constants/eventMainTasks.constants";
+import type { EventMainTaskKey, EventTaskPhase } from "@/features/events/types/event-task.types";
+import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
+import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
+import {
+  mergeEventInfoEnvelope,
+  mergeEventLifecycleEnvelope,
+  mergeEventSettingsEnvelope,
+  type EventDetailQueryData,
+} from "@/features/events/helpers/mergeEventInfoIntoCache";
+import type { EventSocketUpdatePayload } from "@/features/events/types/event.update.types";
+import type { EventPresenceUpdatePayload } from "@/features/events/types/event.presence.types";
+import type { EventCompactMember } from "@/features/events/types/event.view.types";
+import { EditEventSocketContext } from "./EditEventSocketContext";
+import { EditEventSocketProviderProps } from "./types";
+
+const EMPTY_PRESENCE = { onlineCount: 0, onlineMembers: [] as EventCompactMember[] };
+
+// Assina a room event:{id} (kind:"info"/"lifecycle"/"settings"/"member"/
+// "resource"/"task" — só "activity" do contrato ainda não tem emissor),
+// mantém o cache de detalhe do evento em dia sem depender de refetch, e
+// expõe a presença online (quem está na room agora) via presence:update.
+// Contexto mais alto do EditEventProviderGroup.
+export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = ({
+  children,
+}) => {
+  const { socket } = useSocket();
+  const { user } = useUser();
+  const { success } = useRequestToast();
+  const { success: routeSuccess } = useRouteToast();
+  const { mainTaskCompleted, phaseCompleted } = useTaskToast();
+  const queryClient = useQueryClient();
+  const { currentEvent } = useCurrentEditEvent();
+  const { navigateToEventsRoot } = useEventNavigation();
+  const eventId = currentEvent?.event?.id;
+  const [presence, setPresence] = useState(EMPTY_PRESENCE);
+  const [isPresenceReady, setIsPresenceReady] = useState(false);
+
+  // success/navigateToEventsRoot são recriados a cada render (não são
+  // memoizados nos hooks de origem) — mantê-los fora das deps do efeito
+  // abaixo evita re-inscrever no socket (e zerar a presença) a cada render.
+  const latestRef = useRef({ success, routeSuccess, navigateToEventsRoot, mainTaskCompleted, phaseCompleted });
+  useEffect(() => {
+    latestRef.current = { success, routeSuccess, navigateToEventsRoot, mainTaskCompleted, phaseCompleted };
+  });
+
+  useEffect(() => {
+    if (!socket || !eventId) return;
+
+    // reseta ao trocar de evento — evita vazar presença do evento anterior
+    // enquanto o primeiro snapshot do novo ainda não chegou
+    setPresence(EMPTY_PRESENCE);
+    setIsPresenceReady(false);
+
+    const subscribe = () => socket.emit("subscribeEvent", eventId);
+    // rooms não sobrevivem a reconexão — reinscreve sempre que o socket reconectar
+    subscribe();
+    socket.on("connect", subscribe);
+
+    const handlePresence = (payload: EventPresenceUpdatePayload) => {
+      if (payload.eventId !== eventId) return;
+      setPresence({
+        onlineCount: payload.onlineCount,
+        onlineMembers: payload.onlineMembers,
+      });
+      setIsPresenceReady(true);
+    };
+    socket.on("presence:update", handlePresence);
+
+    const handleUpdate = (payload: EventSocketUpdatePayload) => {
+      if (payload.eventId !== eventId) return;
+
+      const { success, routeSuccess, navigateToEventsRoot, mainTaskCompleted, phaseCompleted } = latestRef.current;
+
+      const cachedById = queryClient.getQueryData<EventDetailQueryData>([
+        "current-my-event",
+        eventId,
+      ]);
+      const cachedUpdatedAt = cachedById?.data?.updatedAt;
+
+      // idempotência — descarta updates atrasados/duplicados, nunca filtra por updatedById
+      if (cachedUpdatedAt && payload.updatedAt <= cachedUpdatedAt) return;
+
+      switch (payload.kind) {
+        case "info": {
+          queryClient.setQueryData<EventDetailQueryData>(
+            ["current-my-event", eventId],
+            (old) => mergeEventInfoEnvelope(old, payload.event),
+          );
+          // autor já tem confirmação via resposta HTTP — evita toast duplicado
+          if (payload.updatedById !== user?.id) {
+            success("As informações do evento foram atualizadas por outro membro.");
+          }
+          break;
+        }
+        case "lifecycle": {
+          if (payload.subType === "deleted") {
+            // event ausente de propósito nesse subType — não há o que exibir,
+            // só sair da página (mesma ação de quando EU excluo o evento).
+            queryClient.removeQueries({ queryKey: ["current-my-event", eventId] });
+            if (payload.updatedById !== user?.id) {
+              routeSuccess("Este evento foi excluído por outro membro.");
+            }
+            navigateToEventsRoot();
+            break;
+          }
+
+          const eventPatch = payload.event;
+          if (!eventPatch) break;
+
+          queryClient.setQueryData<EventDetailQueryData>(
+            ["current-my-event", eventId],
+            (old) => mergeEventLifecycleEnvelope(old, eventPatch),
+          );
+          if (payload.updatedById !== user?.id) {
+            success(
+              payload.subType === "archived"
+                ? "O evento foi arquivado por outro membro."
+                : "O evento foi desarquivado por outro membro.",
+            );
+          }
+          break;
+        }
+        case "settings": {
+          queryClient.setQueryData<EventDetailQueryData>(
+            ["current-my-event", eventId],
+            (old) => mergeEventSettingsEnvelope(old, payload.event),
+          );
+          if (payload.updatedById !== user?.id) {
+            success("As configurações do evento foram atualizadas por outro membro.");
+          }
+          break;
+        }
+        case "member": {
+          // Sem merge de cache aqui — lista de membros/convites é paginada,
+          // então a forma correta de atualizar é invalidar e deixar o
+          // useGetEventMembers/useListEventInvitations refazer a busca.
+          queryClient.invalidateQueries({ queryKey: ["events", eventId, "members"] });
+          queryClient.invalidateQueries({ queryKey: ["events", eventId, "invitations"] });
+
+          // Sem toast pra terceiros aqui de propósito — o autor já recebe
+          // confirmação direto no onSuccess da própria mutation (ResourceToast),
+          // e o aviso pra colaboradores vira registro no Activity Feed, não
+          // interrupção (ver progress/rdns/RDN - TOASTS DE COLABORACAO E
+          // ATIVIDADES DE EVENTO.md).
+          break;
+        }
+        case "resource": {
+          // Recursos são listas paginadas — mesmo padrão do "member": sem
+          // merge de cache, só invalidação (o hook de lista refaz a busca).
+          // "discipline" (Fase A), "form" (Fase B) e "project"/
+          // "form_assignment" (Fase C) têm consumidor no frontend.
+          switch (payload.resourceType) {
+            case "discipline":
+              queryClient.invalidateQueries({
+                queryKey: ["events", eventId, "disciplines"],
+              });
+              if (payload.resourceId) {
+                queryClient.invalidateQueries({
+                  queryKey: ["events", eventId, "disciplines", payload.resourceId],
+                });
+              }
+              break;
+            case "form":
+              queryClient.invalidateQueries({
+                queryKey: ["events", eventId, "forms"],
+              });
+              if (payload.resourceId) {
+                queryClient.invalidateQueries({
+                  queryKey: ["events", eventId, "forms", payload.resourceId],
+                });
+              }
+              if (payload.subType === "form_deleted") {
+                // Delete de form cascateia no backend pra
+                // FormAssignment/ProjectSessionAssignment — mesma invalidação
+                // ampla do case "session" abaixo, pra não deixar sessões,
+                // listagens de form-assignments e projects.formIds órfãos em
+                // outros clientes conectados.
+                queryClient.invalidateQueries({
+                  queryKey: ["events", eventId, "sessions"],
+                });
+                queryClient.invalidateQueries({
+                  queryKey: ["events", eventId, "form-assignments"],
+                });
+                queryClient.invalidateQueries({
+                  queryKey: ["events", eventId, "projects"],
+                });
+              }
+              break;
+            case "project":
+              queryClient.invalidateQueries({
+                queryKey: ["events", eventId, "projects"],
+              });
+              if (payload.resourceId) {
+                queryClient.invalidateQueries({
+                  queryKey: ["events", eventId, "projects", payload.resourceId],
+                });
+              }
+              if (payload.subType === "project_deleted") {
+                // Mesma razão do "form_deleted" acima — delete de projeto
+                // cascateia pra FormAssignment/ProjectSessionAssignment.
+                queryClient.invalidateQueries({
+                  queryKey: ["events", eventId, "sessions"],
+                });
+                queryClient.invalidateQueries({
+                  queryKey: ["events", eventId, "form-assignments"],
+                });
+              }
+              break;
+            case "form_assignment": {
+              // data (quando presente) é o FormAssignment criado/atualizado
+              // — tem projectId. form_assignment_deleted não manda data
+              // (mesmo padrão de discipline/form _deleted), então nesse
+              // caso invalidamos a árvore inteira de projects — mais amplo,
+              // mas correto (cascateia por prefixo pra
+              // ["events",eventId,"projects",projectId,"form-assignments"]
+              // também, já que a queryKey de form-assignments é aninhada
+              // sob "projects").
+              const assignmentData = payload.data as { projectId?: string } | undefined;
+              if (assignmentData?.projectId) {
+                queryClient.invalidateQueries({
+                  queryKey: [
+                    "events",
+                    eventId,
+                    "projects",
+                    assignmentData.projectId,
+                    "form-assignments",
+                  ],
+                });
+                queryClient.invalidateQueries({
+                  queryKey: ["events", eventId, "projects", assignmentData.projectId],
+                });
+              } else {
+                queryClient.invalidateQueries({
+                  queryKey: ["events", eventId, "projects"],
+                });
+              }
+              break;
+            }
+            case "task":
+              // Tasks são listas paginadas — mesmo padrão de invalidação
+              // acima, sem merge de cache. scope:"personal" nunca emite aqui
+              // (sem room por usuário, ver RDN Tasks §11) — só event/project.
+              queryClient.invalidateQueries({
+                queryKey: ["tasks", "events"],
+              });
+              queryClient.invalidateQueries({
+                queryKey: ["tasks", "events-pending"],
+              });
+              if (payload.resourceId) {
+                queryClient.invalidateQueries({
+                  queryKey: ["tasks", "detail", payload.resourceId],
+                });
+              }
+              break;
+            case "session":
+              // Mesmo padrão de invalidação ampla de form_assignment: os 3
+              // sub-tipos (session_updated/session_assignment_changed/
+              // sessions_regenerated) afetam tanto a lista de sessões
+              // quanto currentSessionId da listagem event-wide de
+              // FormAssignments — invalidar as duas árvores é mais simples
+              // e correto do que tentar granularidade por subType (RDN —
+              // ver progress/RDN-3H-event-sessions.md).
+              queryClient.invalidateQueries({
+                queryKey: ["events", eventId, "sessions"],
+              });
+              queryClient.invalidateQueries({
+                queryKey: ["events", eventId, "form-assignments", "all"],
+              });
+              break;
+            default:
+              break;
+          }
+
+          // Sem toast pra terceiros aqui de propósito — mesma decisão do
+          // "member" acima (ver comentário lá).
+          break;
+        }
+        case "task": {
+          // Conquistas do checklist automático de progresso do evento
+          // (EventMainTask) — família separada de resourceType:"task"
+          // (ManualTask) acima. Invalida a query de useGetEventProgress pra
+          // EventMainTasksSection refletir o novo estado sem refresh, e
+          // dispara toast pra todo mundo online no evento, inclusive quem
+          // disparou a ação (raro/significativo por evento, não CRUD de
+          // alta frequência — mesmo raciocínio de kind:"lifecycle").
+          queryClient.invalidateQueries({ queryKey: ["events", "progress", eventId] });
+
+          if (payload.subType === "main_task_completed") {
+            const key = (payload.data as { key: string }).key as EventMainTaskKey;
+            const task = EVENT_SETUP_TASKS.find((t) => t.key === key);
+            if (task) mainTaskCompleted(task.label);
+          } else if (payload.subType === "main_task_phase_completed") {
+            const { phase, nextPhase } = payload.data as {
+              phase: EventTaskPhase;
+              nextPhase: EventTaskPhase | null;
+            };
+            phaseCompleted({
+              phaseLabel: PHASE_LABELS[phase],
+              nextPhaseLabel: nextPhase ? PHASE_LABELS[nextPhase] : null,
+              nextPhaseBlurb: nextPhase ? PHASE_CARD_BLURBS[nextPhase] : null,
+            });
+          }
+          break;
+        }
+        default:
+          // kinds futuros (activity) — sem emissor no backend ainda, ignora
+          // sem quebrar
+          break;
+      }
+    };
+
+    socket.on("event:update", handleUpdate);
+
+    return () => {
+      socket.off("connect", subscribe);
+      socket.off("event:update", handleUpdate);
+      socket.off("presence:update", handlePresence);
+      socket.emit("unsubscribeEvent", eventId);
+    };
+  }, [socket, eventId, queryClient, user?.id]);
+
+  const value = useMemo(
+    () => ({
+      onlineCount: presence.onlineCount,
+      onlineMembers: presence.onlineMembers,
+      isPresenceReady,
+    }),
+    [presence, isPresenceReady],
+  );
+
+  return (
+    <EditEventSocketContext.Provider value={value}>
+      {children}
+    </EditEventSocketContext.Provider>
+  );
+};
+
+EditEventSocketProvider.displayName = "EditEventSocketProvider";

@@ -3,8 +3,7 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    justify-content: center;
+    gap: 0.425rem;
 }
 
 .avatarsContainer {
@@ -17,7 +16,6 @@
     border-radius: 50%;
     overflow: hidden;
     border: 2px solid white;
-    background-color: #bbb;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -31,10 +29,14 @@
 }
 
 .avatarPlaceholder {
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    background-color: #bbb;
+    color: #fff;
 }
 
 .extraAvatar {
@@ -52,4 +54,91 @@
     font-weight: 500;
     color: #333;
     white-space: nowrap;
+}
+
+// light: fundos claros/brancos (corpo de card, células de tabela) — a
+// borda branca do neutral não teria contraste nesses fundos.
+.variant-light {
+    .avatarWrapper {
+        border-color: #e4e6ea;
+    }
+
+    .avatarPlaceholder {
+        background-color: #ffffff;
+        color: #888;
+    }
+
+    .extraAvatar {
+        background-color: #eef0f3;
+        color: #55585f;
+    }
+
+    .membersText {
+        color: #666b74;
+    }
+}
+
+// dark: fundos/temas escuros (painéis, overlays dark).
+.variant-dark {
+    .avatarWrapper {
+        border-color: #2a2a2e;
+    }
+
+    .avatarPlaceholder {
+        background-color: #55585f;
+        color: #ffffff;
+    }
+
+    .extraAvatar {
+        background-color: #3a3b40;
+        color: #f1f2f4;
+    }
+
+    .membersText {
+        color: #d8dade;
+    }
+}
+
+// primary: mesmo scheme vermelho do Button (btn-primary-filled) — pensado
+// pra contextos com foco na ação principal/dono do evento.
+.variant-primary {
+    .avatarWrapper {
+        border-color: #ffdada;
+    }
+
+    .avatarPlaceholder {
+        background-color: #e03030;
+        color: #ffffff;
+    }
+
+    .extraAvatar {
+        background-color: #ffffff;
+        color: #e03030;
+    }
+
+    .membersText {
+        color: #b71c1c;
+    }
+}
+
+// admin: mesmo scheme azul do Button (btn-admin-filled) — pensado pra
+// contextos administrativos/staff.
+.variant-admin {
+    .avatarWrapper {
+        border-color: #d7e3ff;
+    }
+
+    .avatarPlaceholder {
+        background: linear-gradient(135deg, #483ed6 0%, #5184dd 100%);
+        color: #ffffff;
+    }
+
+    .extraAvatar {
+        background-color: #ffffff;
+        color: #483ed6;
+    }
+
+    .membersText {
+        color: #3c48a8;
+    }
 }

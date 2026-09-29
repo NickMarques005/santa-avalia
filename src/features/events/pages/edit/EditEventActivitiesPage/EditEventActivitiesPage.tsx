@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from "react";
+import React, { useMemo } from "react";
 import { useParams } from "react-router-dom";
 import styles from "./EditEventActivitiesPage.module.scss";
 import pageStyles from "../EditEventPages.module.scss";
@@ -6,10 +6,6 @@ import SectionHeader from "@/shared/components/composition/section/SectionHeader
 import ActivityFilterChips from "./components/ActivityFilterChips";
 import EventActivityFeed from "./components/EventActivityFeed";
 import { EventActivity } from "@/features/activities/types/activity.types";
-import {
-  generateMockEditEventActivities,
-  mockEditEventActivities,
-} from "@/shared/mocks/editEventActivitiesMockData";
 import { useEventActivityControls } from "./hooks/useEventActivityControls";
 import { useEventActivityActions } from "./hooks/useEventActivityActions";
 import { useEventActivityBehavior } from "./hooks/useEventActivityBehavior";
@@ -21,44 +17,14 @@ import { LuInbox, LuSearchX } from "react-icons/lu";
 import clsx from "clsx";
 import { formatActivitySummary } from "./helpers/event-activity.helpers";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import { useUser } from "@/app/contexts/global/user/UserContext";
-import { useCurrentEvent } from "@/features/events/contexts/CurrentEventContext";
+import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useActivityLastSeen } from "@/features/activities/hooks/useActivityLastSeen";
 import { useActivityProfileNavigation } from "@/features/activities/hooks/useActivityProfileNavigation";
 
 const EditEventActivitiesPage: React.FC = () => {
-  const { slug = "" } = useParams<{ slug: string }>();
-  const { currentEvent } = useCurrentEvent();
-  const { user } = useUser();
-
-  const allActivities = useMemo(
-    () => [...mockEditEventActivities, ...generateMockEditEventActivities(50)],
-    [],
-  );
-
-  const {
-    localActivities,
-    isRefreshing,
-    isLoadingMore,
-    visibleCount,
-    search,
-    debouncedSearch,
-    onSearchChange,
-    refreshActivities,
-    loadMore,
-    resetPagination,
-  } = useEventActivityBehavior(allActivities, { pageSize: 20 });
-
-  // Precisa vir antes do hook de controle — o toggle "Não lidas" do
-  // controls hook depende de lastSeen pra saber o que filtrar.
-  const { lastSeen, markSeenUpTo, markAllSeen } = useActivityLastSeen({
-    userId: user?.id ?? "",
-    scope: "event",
-    eventId: currentEvent?.event.id || "",
-  });
-
-  const { openActivityResource } = useEventActivityResourceNavigation({ slug });
-  const { openActorProfile } = useActivityProfileNavigation();
+  const { id = "" } = useParams<{ id: string }>();
+  const { currentEvent } = useCurrentEditEvent();
+  const eventId = currentEvent?.event.id || id;
 
   const {
     periodUnit,
@@ -76,52 +42,55 @@ const EditEventActivitiesPage: React.FC = () => {
     setSortOrder,
     scopeCounts,
     totalInTimeRange,
-    filteredActivities,
+    startDate,
+    endDate,
     view,
     setView,
-  } = useEventActivityControls(localActivities, debouncedSearch, {
-    initialScope: "all",
-    activityLastSeen: lastSeen,
-  });
+  } = useEventActivityControls(eventId);
 
-  useEffect(() => {
-    resetPagination();
-  }, [
-    periodUnit,
-    isRangeActive,
-    anchorDate,
-    scopeFilter,
-    showUnreadOnly,
+  const {
+    localActivities,
+    isRefreshing,
+    isLoadingMore,
+    hasMore,
+    search,
     debouncedSearch,
-    resetPagination,
-  ]);
-
-  const visibleActivities = useMemo(
-    () => filteredActivities.slice(0, visibleCount),
-    [filteredActivities, visibleCount],
+    onSearchChange,
+    refreshActivities,
+    loadMore,
+  } = useEventActivityBehavior(
+    eventId,
+    {
+      scope: scopeFilter === "all" ? undefined : scopeFilter,
+      unreadOnly: showUnreadOnly,
+      sort: sortOrder,
+      startDate,
+      endDate,
+    },
+    { pageSize: 20 },
   );
 
-  const hasMore = visibleCount < filteredActivities.length;
+  // Precisa vir antes das actions — o export/mark-as-read dependem de
+  // lastSeen pra saber o que é "não lida".
+  const { lastSeen, markRead, markAllSeen } = useActivityLastSeen({
+    scope: "event",
+    eventId,
+  });
+
+  const { openActivityResource } = useEventActivityResourceNavigation({ id });
+  const { openActorProfile } = useActivityProfileNavigation();
 
   const groupedActivities = useMemo(
-    () => groupActivitiesByPeriod(visibleActivities),
-    [visibleActivities],
+    () => groupActivitiesByPeriod(localActivities),
+    [localActivities],
   );
 
   const handleMarkAsReadRaw = (activity: EventActivity) => {
-    markSeenUpTo(activity.id, activity.createdAt);
+    markRead(activity.id);
   };
 
   const handleMarkAllAsReadRaw = () => {
-    if (filteredActivities.length === 0) return;
-    const latestCreatedAt = filteredActivities.reduce(
-      (latest, activity) =>
-        new Date(activity.createdAt) > new Date(latest)
-          ? activity.createdAt
-          : latest,
-      filteredActivities[0].createdAt,
-    );
-    markAllSeen(latestCreatedAt);
+    markAllSeen();
   };
 
   const {
@@ -132,7 +101,8 @@ const EditEventActivitiesPage: React.FC = () => {
     handleOpenActorProfile,
     confirmationProps,
   } = useEventActivityActions({
-    filteredActivities,
+    filteredActivities: localActivities,
+    lastSeen,
     unreadCount: unreadInScopeCount,
     scopeFilter,
     onMarkAsRead: handleMarkAsReadRaw,
@@ -156,7 +126,7 @@ const EditEventActivitiesPage: React.FC = () => {
       <SectionHeader
         title="Atividades do Evento"
         description={formatActivitySummary(
-          filteredActivities.length,
+          totalInTimeRange,
           unreadInScopeCount,
           scopeFilter,
         )}
@@ -185,7 +155,7 @@ const EditEventActivitiesPage: React.FC = () => {
       />
 
       <ActivityFilterChips
-        counts={scopeCounts}
+        counts={scopeCounts as Record<string, number>}
         total={totalInTimeRange}
         selected={scopeFilter}
         onSelect={setScopeFilter}
@@ -203,6 +173,7 @@ const EditEventActivitiesPage: React.FC = () => {
           hasMore={hasMore}
           isLoadingMore={isLoadingMore}
           onLoadMore={loadMore}
+          initialLoading={isRefreshing && localActivities.length === 0}
           emptyComponent={
             <EmptyStateFallback
               icon={

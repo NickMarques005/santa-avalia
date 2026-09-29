@@ -8,7 +8,9 @@ import {
   Cell,
   ResponsiveContainer,
 } from "recharts";
+import { LuBookOpen } from "react-icons/lu";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback/EmptyStateFallback";
 import { useDisciplineCoverage } from "../../hooks/useDisciplineCoverage";
 import { EditDisciplineItem } from "@/features/events/types/edit/discipline/discipline.types";
 import styles from "./DisciplineCoverageSectionCard.module.scss";
@@ -138,7 +140,12 @@ const DisciplineCoverageSectionCard: React.FC<
           <span className={styles.totalLabel}>Total: {total} disciplinas</span>
         </>
       ) : (
-        <p className={styles.emptyText}>Nenhuma disciplina cadastrada ainda.</p>
+        <EmptyStateFallback
+          size="compact"
+          icon={<LuBookOpen aria-hidden="true" />}
+          title="Nenhuma disciplina"
+          description="Nenhuma disciplina cadastrada ainda."
+        />
       )}
     </PageSectionCard>
   );

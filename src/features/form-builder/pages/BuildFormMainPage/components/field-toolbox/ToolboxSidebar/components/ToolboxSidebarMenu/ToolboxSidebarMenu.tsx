@@ -1,6 +1,6 @@
 import React from "react";
 import clsx from "clsx";
-import Tooltip from "@mui/material/Tooltip";
+import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import styles from "./ToolboxSidebarMenu.module.scss";
 import { BUILDER_TOOLBOX_CATEGORIES } from "@/features/form-builder/constants/toolbox.categories.options";
 import { BUILDER_TOOLBOX_FIELD_TOOLS } from "@/features/form-builder/constants/toolbox.field-tools.options";
@@ -26,7 +26,7 @@ const ToolboxSidebarMenu: React.FC<ToolboxSidebarMenuProps> = ({
           >
             {collapsed ? (
               <>
-                <Tooltip
+                <MuiTooltip
                   title={category.label}
                   placement="right"
                   arrow
@@ -38,7 +38,7 @@ const ToolboxSidebarMenu: React.FC<ToolboxSidebarMenuProps> = ({
                       <category.icon size={20} color={"currentColor"} />
                     )}
                   </div>
-                </Tooltip>
+                </MuiTooltip>
                 <BaseDivider margin={"0 0 0.75rem 0"} />
               </>
             ) : (

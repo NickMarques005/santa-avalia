@@ -76,9 +76,12 @@
 }
 
 .content {
+    display: flex;
+    flex-direction: column;
     overflow: auto;
     flex: 1 1 auto;
     background: white;
+    @include app-scrollbar;
 }
 
 @include is-tablet-down {

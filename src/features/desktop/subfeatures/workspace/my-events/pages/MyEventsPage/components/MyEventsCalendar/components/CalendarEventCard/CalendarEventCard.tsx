@@ -32,7 +32,6 @@ const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
   const {
     id,
     name,
-    slug,
     status,
     isPublished,
     period,
@@ -112,11 +111,11 @@ const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
         )}
       </div>
 
-      {slug && (
+      {id && (
         <div className={styles.footer}>
           {isLive ? (
             <ButtonLink
-              to={getEventLivePath(slug)}
+              to={getEventLivePath(id)}
               variant="outline"
               scheme="danger"
               size="xs"
@@ -126,7 +125,7 @@ const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
             </ButtonLink>
           ) : (
             <ButtonLink
-              to={getEventViewPath(slug)}
+              to={getEventViewPath(id)}
               variant="outline"
               scheme="neutral"
               size="xs"
@@ -135,7 +134,7 @@ const CalendarEventCard = ({ event }: CalendarEventCardProps) => {
             </ButtonLink>
           )}
           <ButtonLink
-            to={getEventEditPath(slug)}
+            to={getEventEditPath(id)}
             variant="glass"
             scheme="primary"
             size="xs"

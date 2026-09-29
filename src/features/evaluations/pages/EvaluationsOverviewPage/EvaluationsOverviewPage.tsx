@@ -16,6 +16,7 @@ import { useEvaluationsOverviewBehavior } from "./hooks/useEvaluationOverviewBeh
 import { mockEvaluationOverviewSummary } from "../../mocks/evaluationOverviewMockData";
 import { mockMyActiveEvaluations } from "../../mocks/activeEvaluationMockData";
 import ScreenContent from "@/shared/components/composition/screen/ScreenFrame/ScreenContent";
+import useEvaluationNavigation from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
 
 const EVALUATIONS_PAGE_SIZE = 20;
 
@@ -71,6 +72,8 @@ const EvaluationsOverviewPage: React.FC = () => {
   const { handleExportCSV, handleGenerateReport, handleViewStats } =
     useEvaluationsOverviewActions({ filteredEvaluations });
 
+  const { navigateToMakeEvaluation, navigateToViewEvaluation } = useEvaluationNavigation();
+
   const [page, setPage] = useState(0);
   useEffect(
     () => setPage(0),
@@ -109,7 +112,7 @@ const EvaluationsOverviewPage: React.FC = () => {
 
         <ContinueEvaluationsSection
           items={mockMyActiveEvaluations}
-          onResume={(item) => console.log("Retomar", item.id)}
+          onResume={(item) => navigateToMakeEvaluation(item.id)}
           onViewAll={() => setStatusFilter("paused")}
         />
 
@@ -144,7 +147,11 @@ const EvaluationsOverviewPage: React.FC = () => {
           currentPage={page + 1}
           totalPages={totalPages}
           onPageChange={(next) => setPage(next - 1)}
-          onEvaluationClick={(e) => console.log("Abrir avaliação", e.id)}
+          onEvaluationClick={(e) =>
+            e.status === "completed"
+              ? navigateToViewEvaluation(e.id)
+              : navigateToMakeEvaluation(e.id)
+          }
           onExportOne={(e) => console.log("Exportar avaliação", e.id)}
         />
       </ScreenContent>

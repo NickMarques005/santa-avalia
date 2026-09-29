@@ -1,49 +1,31 @@
 import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
+import MuiTableCellContent from "@/shared/mui/components/table/MuiTableCellContent/MuiTableCellContent";
 import styles from "./MembersTableColumns.module.scss";
-import { AppUser } from "@/features/user/types/user.types";
+import { EventMember } from "@/features/events/types/event.types";
+import { EventRolePermissionsMap } from "@/features/events/types/event.permissions.types";
 import { ROLE_LABELS_SHORT } from "@/shared/types/auth/userRole.types";
 import { getInitials } from "@/shared/utils/string/getInitials";
+import { formatDateCustom } from "@/shared/utils/date/formatDate";
 import { LuEllipsisVertical } from "react-icons/lu";
-import clsx from "clsx";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenceBadge";
+import HoverOverflowListWrap from "@/shared/components/overlay/popover/HoverOverflowListWrap";
+import { getEffectiveEventPermission } from "@/shared/utils/permissions/getEffectiveEventPermission";
+import { roleCanBeOrganizer } from "@/shared/utils/permissions/eventOrganizerPermissions";
+import type { EventRole } from "@/features/events/types/event.structure.types";
+import type { EventPermissionKey } from "@/features/events/types/event.permissions.types";
+import type { MembersCollaborationEntry } from "@/features/events/contexts/edit/MembersCollaborationContext";
 
-// Mock data — substituir por campos reais quando o backend retornar
-const MOCK_LAST_ACCESS: Record<number, string> = {
-  0: "Hoje, 10:24",
-  1: "Ontem, 18:15",
-  2: "Hoje, 09:42",
-  3: "Hoje, 08:31",
-  4: "Ontem, 16:05",
-  5: "Hoje, 07:50",
-  6: "—",
-};
-
-const MOCK_LINKED: Record<number, string> = {
-  0: "5 projetos",
-  1: "8 projetos",
-  2: "12 avaliações",
-  3: "7 avaliações",
-  4: "3 projetos",
-  5: "4 projetos",
-  6: "Sem vínculo",
-};
-
-const getStatusClass = (status?: string): string => {
-  const map: Record<string, string> = {
-    active: styles.statusActive,
-    inactive: styles.statusInactive,
-    awaiting_approval: styles.statusPending,
-  };
-  return map[status ?? "active"] ?? styles.statusActive;
-};
-
-const getStatusLabel = (status?: string): string => {
-  const map: Record<string, string> = {
-    active: "Ativo",
-    inactive: "Inativo",
-    awaiting_approval: "Pendente",
-  };
-  return map[status ?? "active"] ?? "Ativo";
+const PERMISSION_LABELS: Partial<Record<EventPermissionKey, string>> = {
+  canEditEvent: "Editar evento",
+  canManageMembers: "Gerenciar membros",
+  canPublish: "Publicar evento",
+  canManageSettings: "Configurações",
+  canGrade: "Avaliar",
+  canManageResources: "Gerenciar recursos",
+  canInviteGuests: "Convidar",
+  canViewActivities: "Ver atividades",
+  canExportData: "Exportar dados",
 };
 
 const getRoleStyle = (
@@ -57,40 +39,68 @@ const getRoleStyle = (
   return map[role ?? ""] ?? { bg: "#f1f5f9", color: "#475569", border: "#cbd5e1" };
 };
 
-const getPermissionsForRole = (role?: string | null): string[] => {
-  const map: Record<string, string[]> = {
-    administrador: ["Gerenciar evento", "Editar recursos"],
-    gerente: ["Gerenciar projetos", "Editar recursos"],
-    avaliador: ["Avaliar", "Ver relatórios"],
-  };
-  return map[role ?? ""] ?? ["Visualizar"];
+const getMemberPermissionLabels = (
+  member: EventMember,
+  eventRoleOverrides?: EventRolePermissionsMap | null,
+): string[] => {
+  if (member.isOrganizer) return ["Acesso total"];
+  if (!member.role) return [];
+
+  return (Object.entries(PERMISSION_LABELS) as [EventPermissionKey, string][])
+    .filter(([key]) =>
+      getEffectiveEventPermission(member.role as EventRole, key, {
+        eventRoleOverrides,
+      }),
+    )
+    .map(([, label]) => label);
+};
+
+const JOIN_METHOD_LABELS: Record<string, string> = {
+  entry_request: "Solicitou entrada",
+  entry_invite: "Convidado",
+  direct_add: "Adicionado na criação",
 };
 
 interface MembersTableColumnsParams {
-  filteredMembers: AppUser[];
   onViewProfile: (username: string) => void;
+  onRemoveMember: (member: EventMember) => void;
+  onPromoteToOrganizer: (member: EventMember) => void;
+  onRemoveOrganizer: (member: EventMember) => void;
+  onLeaveEvent: (member: EventMember) => void;
+  canManageMembers: boolean;
+  eventRoleOverrides?: EventRolePermissionsMap | null;
+  currentUserId?: string | null;
+  organizerCount: number;
+  // Presença de objeto (opcional) — quem mais está com o menu de ações desta
+  // linha aberto agora, indexado por memberId (ver RDN §4: indicador, nunca
+  // lock).
+  entriesByTarget?: Map<string, MembersCollaborationEntry[]>;
+  onActionsOpenChange?: (memberId: string, open: boolean) => void;
 }
 
 export const getMembersTableColumns = ({
-  filteredMembers,
   onViewProfile,
-}: MembersTableColumnsParams): GridColDef<AppUser>[] => {
-  const rowActionOptions = [
-    { label: "Ver perfil", value: "view_profile", variant: "default" as const },
-    { label: "Editar função", value: "edit_role", variant: "default" as const },
-    { label: "Remover", value: "remove", variant: "danger" as const },
-  ];
-
+  onRemoveMember,
+  onPromoteToOrganizer,
+  onRemoveOrganizer,
+  onLeaveEvent,
+  canManageMembers,
+  eventRoleOverrides,
+  currentUserId,
+  organizerCount,
+  entriesByTarget,
+  onActionsOpenChange,
+}: MembersTableColumnsParams): GridColDef<EventMember>[] => {
   return [
     {
       field: "name",
       headerName: "Membro",
       flex: 2,
       minWidth: 200,
-      renderCell: (params: GridRenderCellParams<AppUser>) => {
+      renderCell: (params: GridRenderCellParams<EventMember>) => {
         const row = params.row;
         return (
-          <div className={styles.cell}>
+          <MuiTableCellContent>
             <div className={styles.avatar}>
               {row.avatar ? (
                 <img src={row.avatar} alt={row.name} />
@@ -99,10 +109,19 @@ export const getMembersTableColumns = ({
               )}
             </div>
             <div className={styles.memberInfo}>
-              <span className={styles.memberName}>{row.name}</span>
-              <span className={styles.memberEmail}>{row.email}</span>
+              <span className={styles.memberName}>
+                {row.name}
+                {currentUserId && row.id === currentUserId && (
+                  <span className={styles.youBadge}>Você</span>
+                )}
+              </span>
+              {row.email && <span className={styles.memberEmail}>{row.email}</span>}
             </div>
-          </div>
+            <ObjectPresenceBadge
+              entries={entriesByTarget?.get(row.id) ?? []}
+              labelRenderer={(entry) => `${entry.actor.name} está com o menu aberto`}
+            />
+          </MuiTableCellContent>
         );
       },
     },
@@ -111,11 +130,11 @@ export const getMembersTableColumns = ({
       headerName: "Função",
       flex: 1,
       minWidth: 110,
-      renderCell: (params: GridRenderCellParams<AppUser>) => {
+      renderCell: (params: GridRenderCellParams<EventMember>) => {
         const role = params.value as string | null;
         const roleStyle = getRoleStyle(role);
         return (
-          <div className={styles.cell}>
+          <MuiTableCellContent>
             <span
               className={styles.roleChip}
               style={{
@@ -126,7 +145,10 @@ export const getMembersTableColumns = ({
             >
               {ROLE_LABELS_SHORT[role as keyof typeof ROLE_LABELS_SHORT] ?? role ?? "—"}
             </span>
-          </div>
+            {params.row.isOrganizer && (
+              <span className={styles.organizerBadge}>Organizador</span>
+            )}
+          </MuiTableCellContent>
         );
       },
     },
@@ -136,66 +158,55 @@ export const getMembersTableColumns = ({
       flex: 2,
       minWidth: 180,
       sortable: false,
-      renderCell: (params: GridRenderCellParams<AppUser>) => {
-        const perms = getPermissionsForRole(params.row.role);
+      renderCell: (params: GridRenderCellParams<EventMember>) => {
+        const perms = getMemberPermissionLabels(params.row, eventRoleOverrides);
         const visible = perms.slice(0, 2);
-        const extra = perms.length - visible.length;
+        const rest = perms.slice(visible.length);
         return (
-          <div className={styles.cell}>
+          <MuiTableCellContent>
             <div className={styles.permsInner}>
               {visible.map((p) => (
                 <span key={p} className={styles.permChip}>{p}</span>
               ))}
-              {extra > 0 && <span className={styles.permExtra}>+{extra}</span>}
+              {rest.length > 0 && (
+                <HoverOverflowListWrap
+                  items={rest}
+                  getKey={(p) => p}
+                  renderItem={(p) => <span className={styles.popoverPermRow}>{p}</span>}
+                  title="Permissões"
+                  className={styles.permExtra}
+                  ariaLabel={`Mais ${rest.length} permissões de ${params.row.name}`}
+                >
+                  +{rest.length}
+                </HoverOverflowListWrap>
+              )}
+              {perms.length === 0 && <span className={styles.cellText}>—</span>}
             </div>
-          </div>
+          </MuiTableCellContent>
         );
       },
     },
     {
-      field: "linked",
-      headerName: "Vinculado a",
+      field: "joinedAt",
+      headerName: "Entrou em",
       flex: 1,
-      minWidth: 120,
+      minWidth: 150,
       sortable: false,
-      renderCell: (params: GridRenderCellParams<AppUser>) => {
-        const idx = filteredMembers.findIndex((m) => m.id === params.row.id);
+      renderCell: (params: GridRenderCellParams<EventMember>) => {
+        const row = params.row;
         return (
-          <div className={styles.cell}>
-            <span className={styles.cellText}>{MOCK_LINKED[idx] ?? "—"}</span>
-          </div>
-        );
-      },
-    },
-    {
-      field: "status",
-      headerName: "Status",
-      flex: 1,
-      minWidth: 100,
-      renderCell: (params: GridRenderCellParams<AppUser>) => {
-        const status = params.row.status as string;
-        return (
-          <div className={styles.cell}>
-            <span className={clsx(styles.statusBadge, getStatusClass(status))}>
-              <span className={styles.statusDot} />
-              {getStatusLabel(status)}
-            </span>
-          </div>
-        );
-      },
-    },
-    {
-      field: "lastAccess",
-      headerName: "Último acesso",
-      flex: 1,
-      minWidth: 130,
-      sortable: false,
-      renderCell: (params: GridRenderCellParams<AppUser>) => {
-        const idx = filteredMembers.findIndex((m) => m.id === params.row.id);
-        return (
-          <div className={styles.cell}>
-            <span className={styles.cellText}>{MOCK_LAST_ACCESS[idx] ?? "—"}</span>
-          </div>
+          <MuiTableCellContent>
+            <div className={styles.memberInfo}>
+              <span className={styles.cellText}>
+                {row.joinedAt ? formatDateCustom(row.joinedAt) : "—"}
+              </span>
+              {row.joinMethod && (
+                <span className={styles.cellSubText}>
+                  {JOIN_METHOD_LABELS[row.joinMethod] ?? row.joinMethod}
+                </span>
+              )}
+            </div>
+          </MuiTableCellContent>
         );
       },
     },
@@ -206,26 +217,67 @@ export const getMembersTableColumns = ({
       width: 64,
       sortable: false,
       disableColumnMenu: true,
-      renderCell: (params: GridRenderCellParams<AppUser>) => {
+      renderCell: (params: GridRenderCellParams<EventMember>) => {
         const row = params.row;
+        const isSelf = !!currentUserId && row.id === currentUserId;
+
+        const rowActionOptions = [
+          ...(row.username
+            ? [{ label: "Ver perfil", value: "view_profile", variant: "default" as const }]
+            : []),
+          ...(canManageMembers
+            ? [
+                row.isOrganizer
+                  ? {
+                      label: "Remover organização",
+                      value: "remove_organizer",
+                      variant: "default" as const,
+                    }
+                  : {
+                      label: "Promover a organizador",
+                      value: "promote_organizer",
+                      variant: "default" as const,
+                      disabled: !roleCanBeOrganizer(row.role),
+                    },
+              ]
+            : []),
+          ...(isSelf
+            ? [
+                {
+                  label: "Sair do evento",
+                  value: "leave_event",
+                  variant: "danger" as const,
+                  disabled: row.isOrganizer && organizerCount <= 1,
+                },
+              ]
+            : canManageMembers
+              ? [{ label: "Remover do evento", value: "remove_member", variant: "danger" as const }]
+              : []),
+        ];
+
+        if (rowActionOptions.length === 0) return null;
+
         return (
-          <div className={styles.cellActions}>
+          <MuiTableCellContent className={styles.cellActions}>
             <ActionDropdown
               actions={rowActionOptions}
               onSelect={(value) => {
-                if (value === "view_profile" && row.username) {
-                  onViewProfile(row.username);
-                }
+                if (value === "view_profile" && row.username) onViewProfile(row.username);
+                if (value === "remove_member") onRemoveMember(row);
+                if (value === "promote_organizer") onPromoteToOrganizer(row);
+                if (value === "remove_organizer") onRemoveOrganizer(row);
+                if (value === "leave_event") onLeaveEvent(row);
               }}
               buttonVariant="outline"
               buttonScheme="neutral"
               icon={LuEllipsisVertical}
               iconSize={16}
               ariaLabel={`Ações de ${row.name}`}
-              dropdownMaxWidth={170}
+              dropdownMaxWidth={240}
               showChevron={false}
+              onOpenChange={(open) => onActionsOpenChange?.(row.id, open)}
             />
-          </div>
+          </MuiTableCellContent>
         );
       },
     },

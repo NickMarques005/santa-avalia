@@ -1,10 +1,14 @@
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 
 export function useTemplateSearch() {
-  const { search, handleSearch, onSearchChange } = useSearchInput();
+  const { search, debouncedSearch, handleSearch, onSearchChange } =
+    useSearchInput({ debounceMs: 300 });
 
   return {
     value: search,
+    // valor debounced — o que efetivamente deve alimentar a query da página
+    // (o input em si usa `value`, não isso, pra não travar a digitação).
+    debouncedValue: debouncedSearch,
     onSearch: handleSearch,
     onSearchChange,
   } as const;

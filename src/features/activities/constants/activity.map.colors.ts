@@ -24,3 +24,27 @@ export const activityDefaultColorTint: ActivityColorTint = {
   bg: "#f3f4f6",
   text: "#4b5563",
 };
+
+// Cor de destaque (borda + dot) de cards de EventActivity não lidos —
+// alterna entre vermelho (puxando pro roxo) e azul por card, em vez de usar
+// sempre a mesma cor fixa (ver getActivityUnreadAccent).
+export type ActivityUnreadAccent = "rose" | "blue";
+
+export const ACTIVITY_UNREAD_ACCENT_COLOR: Record<ActivityUnreadAccent, string> = {
+  // Mesmo vermelho já usado pelo unread de MyActivityGridCard/ListCard —
+  // mantém consistência entre os dois conjuntos de cards de atividade.
+  rose: "#ef4444",
+  blue: "#2563eb",
+};
+
+/**
+ * Hash estável por `id` (não por posição na lista) — a mesma activity sempre
+ * cai na mesma cor, independente de reordenar/paginar/filtrar a listagem.
+ */
+export function getActivityUnreadAccent(id: string): ActivityUnreadAccent {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) {
+    hash = (hash * 31 + id.charCodeAt(i)) | 0;
+  }
+  return Math.abs(hash) % 2 === 0 ? "rose" : "blue";
+}

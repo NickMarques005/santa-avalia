@@ -9,8 +9,10 @@ import EventProjectTable from "../EventProjectTable/EventProjectTable";
 import EventProjectGrid from "../EventProjectGrid/EventProjectGrid";
 import EventProjectControls from "../EventProjectControls/EventProjectControls";
 import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
-import { ProjectStatusFilterValue } from "../../constants/projectStatusFilter.options";
+import { ProjectPublishFilterValue } from "../../constants/projectPublishFilter.options";
+import { ProjectScheduleFilterValue } from "../../constants/projectScheduleFilter.options";
 import {
+  ProjectAttentionFilterValue,
   ProjectSortValue,
   ProjectViewType,
 } from "../../hooks/useEventProjectControls";
@@ -19,14 +21,18 @@ import styles from "./EventProjectsSection.module.scss";
 
 interface EventProjectsSectionProps extends ProjectItemActionHandlers {
   items: EditProjectItem[];
+  total: number;
   totalCount: number;
   isFilterActive: boolean;
+  isLoading?: boolean;
   searchControls: SearchInputControls;
-  statusFilterControls: FilterControls<ProjectStatusFilterValue>;
+  publishFilterControls: FilterControls<ProjectPublishFilterValue>;
+  scheduleFilterControls: FilterControls<ProjectScheduleFilterValue>;
   disciplineFilterControls: FilterControls<string>;
   disciplineOptions: { label: string; value: string }[];
   sorterControls: FilterControls<ProjectSortValue>;
   viewToggleControls: ViewToggleControls<ProjectViewType>;
+  attentionFilterControls: FilterControls<ProjectAttentionFilterValue>;
   columns: GridColDef<EditProjectItem>[];
   paginationModel: GridPaginationModel;
   onPaginationModelChange: (model: GridPaginationModel) => void;
@@ -34,21 +40,28 @@ interface EventProjectsSectionProps extends ProjectItemActionHandlers {
   selectedIds?: Set<string>;
   onToggleSelect?: (id: string) => void;
   onClearSelection: () => void;
+  onArchiveSelected?: () => void;
+  onDeleteSelected?: () => void;
   onOpenItem?: (item: EditProjectItem) => void;
+  canManageResources?: boolean;
 }
 
 const EventProjectsSection: React.FC<
   EventProjectsSectionProps
 > = ({
   items,
+  total,
   totalCount,
   isFilterActive,
+  isLoading,
   searchControls,
-  statusFilterControls,
+  publishFilterControls,
+  scheduleFilterControls,
   disciplineFilterControls,
   disciplineOptions,
   sorterControls,
   viewToggleControls,
+  attentionFilterControls,
   columns,
   paginationModel,
   onPaginationModelChange,
@@ -56,55 +69,55 @@ const EventProjectsSection: React.FC<
   selectedIds,
   onToggleSelect,
   onClearSelection,
+  onArchiveSelected,
+  onDeleteSelected,
   onOpenItem,
+  canManageResources,
   ...actionHandlers
 }) => {
   const viewMode = viewToggleControls.selected ?? "grid";
-
-  const gridCurrentPage = paginationModel.page + 1;
-  const gridTotalPages = Math.max(
-    1,
-    Math.ceil(items.length / paginationModel.pageSize),
-  );
-  const gridPageItems = items.slice(
-    paginationModel.page * paginationModel.pageSize,
-    paginationModel.page * paginationModel.pageSize + paginationModel.pageSize,
-  );
 
   return (
     <div className={styles.section}>
       <EventProjectControls
         totalCount={totalCount}
         searchControls={searchControls}
-        statusFilterControls={statusFilterControls}
+        publishFilterControls={publishFilterControls}
+        scheduleFilterControls={scheduleFilterControls}
         disciplineFilterControls={disciplineFilterControls}
         disciplineOptions={disciplineOptions}
         sorterControls={sorterControls}
         viewToggleControls={viewToggleControls}
+        attentionFilterControls={attentionFilterControls}
         selectedCount={selectedCount}
         onClearSelection={onClearSelection}
+        onArchiveSelected={onArchiveSelected}
+        onDeleteSelected={onDeleteSelected}
       />
 
       {viewMode === "list" ? (
         <EventProjectTable
           columns={columns}
           items={items}
+          total={total}
           isFilterActive={isFilterActive}
+          isLoading={isLoading}
           paginationModel={paginationModel}
           onPaginationModelChange={onPaginationModelChange}
+          onRowClick={onOpenItem}
         />
       ) : (
         <EventProjectGrid
-          items={gridPageItems}
+          items={items}
+          total={total}
           isFilterActive={isFilterActive}
+          isLoading={isLoading}
           onOpenItem={onOpenItem}
-          currentPage={gridCurrentPage}
-          totalPages={gridTotalPages}
-          onPageChange={(page) =>
-            onPaginationModelChange({ ...paginationModel, page: page - 1 })
-          }
+          paginationModel={paginationModel}
+          onPaginationModelChange={onPaginationModelChange}
           selectedIds={selectedIds}
           onToggleSelect={onToggleSelect}
+          canManageResources={canManageResources}
           {...actionHandlers}
         />
       )}

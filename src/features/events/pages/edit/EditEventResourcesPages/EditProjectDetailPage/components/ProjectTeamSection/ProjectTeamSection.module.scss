@@ -1,0 +1,17 @@
+.headerSmall {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.count {
+  font-size: 0.8125rem;
+  color: #848891;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}

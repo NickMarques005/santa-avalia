@@ -1,0 +1,64 @@
+.projectsWrapper {
+    --carousel-gap: 14px;
+    --carousel-card-h: 236px;
+
+    // Superfície (fundo, sombra, raio, padding) vem do CustomWrapper
+    width: 100%;
+}
+
+.carouselTrack {
+    position: relative;
+    display: flex;
+    gap: var(--carousel-gap);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    user-select: none;
+    cursor: grab;
+    padding: 2px 2px 6px;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    &.dragging {
+        cursor: grabbing;
+        scroll-behavior: auto;
+
+        .carouselItem {
+            pointer-events: none;
+        }
+    }
+}
+
+.carouselItem {
+    flex: 0 0 calc(
+        (100% - var(--carousel-gap) * (var(--items-per-view) - 1)) / var(--items-per-view)
+    );
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+@include is-tablet-large-down {
+    .projectsWrapper {
+        --carousel-card-h: 220px;
+    }
+}
+
+@include is-tablet-small-down {
+    .projectsWrapper {
+        --carousel-card-h: 228px;
+        --carousel-gap: 12px;
+    }
+}
+
+@include is-mobile-down {
+    .projectsWrapper {
+        --carousel-card-h: 220px;
+        --carousel-gap: 10px;
+    }
+}

@@ -4,11 +4,13 @@ import EventsTypeFilter from "../EventsTypeFilter";
 import EventsSearchInput from "../../../../../components/EventsSearchInput";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import Button from "@/shared/components/controls/toggle/button/Button";
 import {
   LuFilter,
   LuCalendarRange,
   LuArrowUpDown,
   LuHistory,
+  LuBookmark,
 } from "react-icons/lu";
 import { TbCalendarUser } from "react-icons/tb";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
@@ -41,8 +43,11 @@ const AvailableEventsControls: React.FC<AvailableEventsControlsProps> = ({
   setPeriodFilter,
   updatedFilter,
   setUpdatedFilter,
+  savedOnly,
+  setSavedOnly,
   className = "",
 }) => {
+  const isSavedOnly = savedOnly === "saved";
   return (
     <ControlsStack className={className}>
       {/* Linha 1: busca + dropdowns */}
@@ -92,21 +97,36 @@ const AvailableEventsControls: React.FC<AvailableEventsControlsProps> = ({
 
       {/* Linha 2: filtros de categoria + link */}
       <ControlsRow justify="between" align="center" className={styles.customActionRow}>
-        <EventsTypeFilter
-          categories={categories}
-          selected={selectedCategory}
-          onSelect={setSelectedCategory}
-        />
+        <ControlsGroup wrap gap="sm">
+          <EventsTypeFilter
+            categories={categories}
+            selected={selectedCategory}
+            onSelect={setSelectedCategory}
+          />
+        </ControlsGroup>
 
-        <ButtonLink
-          to={CompleteDesktopPaths.WORKSPACE_MY_EVENTS}
-          variant="glass"
-          scheme="primary"
-          radius="pill"
-          leftIcon={TbCalendarUser}
-        >
-          Meus eventos
-        </ButtonLink>
+        <ControlsGroup wrap gap="sm">
+          <Button
+            type="button"
+            leftIcon={LuBookmark}
+            variant={isSavedOnly ? "filled" : "outline"}
+            scheme={isSavedOnly ? "primary" : "neutral"}
+            radius="pill"
+            onClick={() => setSavedOnly(isSavedOnly ? "all" : "saved")}
+          >
+            Salvos
+          </Button>
+
+          <ButtonLink
+            to={CompleteDesktopPaths.WORKSPACE_MY_EVENTS}
+            variant="glass"
+            scheme="primary"
+            radius="pill"
+            leftIcon={TbCalendarUser}
+          >
+            Meus eventos
+          </ButtonLink>
+        </ControlsGroup>
       </ControlsRow>
     </ControlsStack>
   );

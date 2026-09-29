@@ -1,0 +1,136 @@
+.wrapper {
+    width: 100%;
+}
+
+.countBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.75rem 0.2rem 0.25rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.05);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.countInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.countIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d73e92, #d8415a);
+    color: #fff;
+    font-size: 0.85rem;
+}
+
+.countValue {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.countLabel {
+    font-size: 0.85rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.summaryBar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    padding: 0.65rem 0 0.85rem;
+}
+
+.roleChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.clearButton {
+    padding: 0.2rem 0.4rem;
+    border: none;
+    background: none;
+    color: #6b7280;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+
+    &:hover {
+        color: #111827;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #9ca3af;
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+}
+
+// Cores por categoria — consumidas pelo ToggleChip via CSS vars
+.gerente {
+    --chip-bg: #fef2f2;
+    --chip-border: #fca5a5;
+    --chip-color: #dc2626;
+    --chip-dot: #ef4444;
+}
+
+.avaliador {
+    --chip-bg: #fffbeb;
+    --chip-border: #fcd34d;
+    --chip-color: #b45309;
+    --chip-dot: #f59e0b;
+}
+
+.administrador {
+    --chip-bg: #f5f3ff;
+    --chip-border: #c4b5fd;
+    --chip-color: #7c3aed;
+    --chip-dot: #8b5cf6;
+}
+
+.organizador {
+    --chip-bg: #fff1f5;
+    --chip-border: #f9a8d4;
+    --chip-color: #be185d;
+    --chip-dot: #d73e92;
+
+    // selecionado: borda em gradiente, como o card de organizador
+    &[aria-pressed="true"] {
+        border-color: transparent;
+        background: linear-gradient(#fff1f5, #fff1f5) padding-box,
+            linear-gradient(135deg, #d73e92, #d8415a) border-box;
+    }
+}
+
+// Troca de página/filtro: mantém os cards anteriores até a nova busca chegar
+.reloading {
+    opacity: 0.55;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+@include is-mobile-down {
+    .summaryBar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.45rem;
+    }
+}

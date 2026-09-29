@@ -1,11 +1,14 @@
 import { ReactNode } from "react";
 import { MyEventsProvider } from "./MyEventsContext";
 import { CreateEventPanelProvider } from "./CreateEventPanelContext";
+import { LiveEventsProvider } from "./LiveEventsContext";
 
 export const EventProviderGroup = ({ children }: { children: ReactNode }) => (
   <MyEventsProvider>
-    <CreateEventPanelProvider>
-        {children}
-    </CreateEventPanelProvider>
+    <LiveEventsProvider>
+      <CreateEventPanelProvider>
+          {children}
+      </CreateEventPanelProvider>
+    </LiveEventsProvider>
   </MyEventsProvider>
 );

@@ -3,6 +3,7 @@ import clsx from "clsx";
 import DefaultRadioButton from "@/shared/components/controls/input/DefaultRadioButton";
 import styles from "./ResponseMultipleChoiceField.module.scss";
 import { ResponseMultipleChoiceFieldProps } from "./types";
+import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 
 const ResponseMultipleChoiceField: React.FC<
   ResponseMultipleChoiceFieldProps
@@ -15,8 +16,10 @@ const ResponseMultipleChoiceField: React.FC<
   //showValidation = false,
   //validationError,
   className,
+  themeColor = "blue",
 }) => {
   const selectedValue = value as string | undefined;
+  const controlColor = getThemeColor(themeColor);
 
   const handleOptionChange = (optionId: string) => {
     if (readOnly) return;
@@ -35,7 +38,9 @@ const ResponseMultipleChoiceField: React.FC<
                 key={option.id}
                 className={clsx(
                   styles.optionLabel,
+                  "theme-choice-container",
                   isSelected && styles.selected,
+                  isSelected && "theme-choice-selected",
                   readOnly && styles.readOnly,
                 )}
               >
@@ -46,6 +51,7 @@ const ResponseMultipleChoiceField: React.FC<
                   onChange={() => handleOptionChange(option.id)}
                   disabled={readOnly}
                   size={20}
+                  color={controlColor}
                 />
                 <span className={styles.optionText}>{option.label}</span>
               </label>

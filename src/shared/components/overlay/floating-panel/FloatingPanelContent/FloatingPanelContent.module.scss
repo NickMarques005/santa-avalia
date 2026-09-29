@@ -1,10 +1,13 @@
 .content {
+  position: relative;
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 16px 24px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  @include app-scrollbar;
 }
 
 @include is-tablet-small-down {

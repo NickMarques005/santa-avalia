@@ -29,6 +29,7 @@ export interface UseGetAvailableEventsParams {
   isPublished?: boolean;
   period?: GlobalPeriodFilterValue;
   updatedPeriod?: GlobalPeriodFilterValue;
+  savedOnly?: boolean;
   enabled?: boolean;
 }
 
@@ -41,6 +42,7 @@ export function useGetAvailableEvents({
   isPublished,
   period,
   updatedPeriod,
+  savedOnly,
   enabled = true,
 }: UseGetAvailableEventsParams = {}): UseQueryResult<
   PaginatedResult<AppEventItem, AvailableEventsMeta>,
@@ -58,6 +60,7 @@ export function useGetAvailableEvents({
       isPublished: isPublished ?? null,
       period: period ?? null,
       updatedPeriod: updatedPeriod ?? null,
+      savedOnly: savedOnly ?? null,
     },
   ] as const;
 
@@ -75,6 +78,7 @@ export function useGetAvailableEvents({
           isPublished: isPublished ?? undefined,
           period: period ?? undefined,
           updatedPeriod: updatedPeriod ?? undefined,
+          savedOnly: savedOnly ?? undefined,
         },
       }),
     placeholderData: keepPreviousData,

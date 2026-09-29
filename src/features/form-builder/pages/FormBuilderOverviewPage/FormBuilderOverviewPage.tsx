@@ -1,41 +1,55 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { LuFileX2 } from "react-icons/lu";
+import { TbCubeSpark } from "react-icons/tb";
 import GoogleFormsImportBanner from "./components/GoogleFormsImportBanner/GoogleFormsImportBanner";
-import { useFormBuilderOverview } from "./hooks/useFormBuilderOverview";
+import { useFormBuilderOverviewBehavior } from "./hooks/useFormBuilderOverviewBehavior";
+import { useFormBuilderOverviewActions } from "./hooks/useFormBuilderOverviewActions";
 import styles from "./FormBuilderOverviewPage.module.scss";
-import { FormBuilderDraftItem } from "./types/form-builder-overview.types";
-import { EditFormTemplateItem } from "@/features/templates/types/template-form.types";
 import FormBuilderOverviewHeader from "./components/FormBuilderOverviewHeader";
 import FormBuilderOverviewBanner from "./components/FormBuilderOverviewBanner";
 import FormBuilderTemplateSlider from "./components/FormBuilderTemplateSlider";
 import FormBuilderDraftSlider from "./components/FormBuilderDraftSlider";
+import { FormExportSelectionProvider } from "@/features/form-builder/contexts/FormExportSelectionContext";
+import { useFormExportSelection } from "@/features/form-builder/contexts/FormExportSelectionContext/useFormExportSelection";
+import FormExportSelectionFloatingPanel from "@/features/form-builder/components/BuilderPanelsGroup/panels/FormExportSelectionFloatingPanel";
+import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 
-const FormBuilderOverviewPage: React.FC = () => {
-  const { stats, drafts, templates, isLoading } = useFormBuilderOverview();
+const FormBuilderOverviewPage: React.FC = () => (
+  // Provider próprio pra exportação em lote — precisa envolver tanto o
+  // header (botão "Exportar formulários" chama `actions.openPanel`) quanto
+  // o painel flutuante (controlado por `state.panel.isOpen`).
+  <FormExportSelectionProvider>
+    <FormBuilderOverviewPageContent />
+  </FormExportSelectionProvider>
+);
 
-  const goToEditor = (id: string) => {
-    // TODO: navigate(`/form-builder/criar/${id}`)
-    console.log("abrir editor", id);
-  };
+const FormBuilderOverviewPageContent: React.FC = () => {
+  const { stats, drafts, templates, isLoading, removeDraftFromCache } =
+    useFormBuilderOverviewBehavior();
 
-  const handleCreateFromScratch = () => {
-    // TODO: criar formulário vazio no backend e navegar pro id retornado
-    console.log("criar do zero");
-  };
+  const {
+    handleCreateFromScratch,
+    handleContinueDraft,
+    handleUseTemplate,
+  } = useFormBuilderOverviewActions({ onDraftRemoved: removeDraftFromCache });
+
+  const { state: exportState, actions: exportActions } = useFormExportSelection();
+  const navigate = useNavigate();
 
   const handleImport = () => {
     console.log("abrir fluxo de importação");
   };
 
-  const handleContinueDraft = (draft: FormBuilderDraftItem) =>
-    goToEditor(draft.id);
+  const handleManageTemplates = () => {
+    navigate(`${CompleteDesktopPaths.LIBRARY_TEMPLATES}/formularios`);
+  };
 
-  const handleUseTemplate = (template: EditFormTemplateItem) => {
-    // TODO: criar formulário a partir do template e navegar direto pro editor
-    console.log("usar template", template.id);
+  const handleOpenTemplatePreview = (template: { id: string }) => {
+    navigate(`${CompleteDesktopPaths.LIBRARY_TEMPLATES}/formularios/${template.id}`);
   };
 
   return (
@@ -43,8 +57,13 @@ const FormBuilderOverviewPage: React.FC = () => {
       <FormBuilderOverviewHeader
         onCreateFromScratch={handleCreateFromScratch}
         onImport={handleImport}
-        onExport={() => console.log("exportar formulários")}
-        onManageTemplates={() => console.log("gerenciar templates")}
+        onExport={exportActions.openPanel}
+        onManageTemplates={handleManageTemplates}
+      />
+
+      <FormExportSelectionFloatingPanel
+        isOpen={exportState.panel.isOpen}
+        onClose={exportActions.closePanel}
       />
 
       <FormBuilderOverviewBanner stats={stats} />
@@ -53,7 +72,7 @@ const FormBuilderOverviewPage: React.FC = () => {
         title="Continuando de onde você parou"
         className={styles.section}
       >
-        {drafts.length === 0 ? (
+        {!isLoading && drafts.length === 0 ? (
           <EmptyStateFallback
             title="Nenhum rascunho em aberto"
             description="Comece um formulário do zero ou a partir de um template abaixo."
@@ -71,12 +90,22 @@ const FormBuilderOverviewPage: React.FC = () => {
       </ContentSection>
 
       <ContentSection title="Comece por um template" className={styles.section}>
-        <FormBuilderTemplateSlider
-          templates={templates}
-          loading={isLoading}
-          onUse={handleUseTemplate}
-          onOpenPreview={(template) => console.log("preview", template.id)}
-        />
+        {!isLoading && templates.length === 0 ? (
+          <EmptyStateFallback
+            title="Nenhum template feito até o momento"
+            description="Crie um template para reaproveitar em formulários futuros."
+            icon={<TbCubeSpark size={36} color="#999" />}
+            size="small"
+            variant="minimal"
+          />
+        ) : (
+          <FormBuilderTemplateSlider
+            templates={templates}
+            loading={isLoading}
+            onUse={handleUseTemplate}
+            onOpenPreview={handleOpenTemplatePreview}
+          />
+        )}
       </ContentSection>
 
       <div className={styles.section}>

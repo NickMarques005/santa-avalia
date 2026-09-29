@@ -1,6 +1,8 @@
 import React from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Cell, ResponsiveContainer } from "recharts";
+import { LuClipboardCheck } from "react-icons/lu";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback/EmptyStateFallback";
 import { usePublicationChecklist } from "../../hooks/usePublicationChecklist";
 import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
 import styles from "./PublicationChecklistSectionCard.module.scss";
@@ -127,7 +129,12 @@ const PublicationChecklistSectionCard: React.FC<
           <span className={styles.totalLabel}>Total: {total} projetos</span>
         </>
       ) : (
-        <p className={styles.emptyText}>Nenhum projeto cadastrado ainda.</p>
+        <EmptyStateFallback
+          icon={<LuClipboardCheck aria-hidden="true" />}
+          title="Nenhum projeto"
+          size="small"
+          description="Nenhum projeto cadastrado ainda."
+        />
       )}
     </PageSectionCard>
   );

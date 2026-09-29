@@ -1,0 +1,437 @@
+// Paleta: vermelho / vinho / cinza / branco (sem multicolor)
+$red-600: #c8102e;
+$wine-700: #9b1226;
+$wine-800: #7a1220;
+$rose-50: #fff7f8;
+$rose-100: #fbe4e7;
+$rose-200: #f6cdd3;
+$gray-900: #1a1517;
+$gray-600: #4b5563;
+$gray-500: #6b7280;
+$gray-400: #9ca3af;
+$gray-100: #f3f4f6;
+
+.wrapper {
+  width: 100%;
+}
+
+// Contador no slot de ações do SectionHeader (mesmo lugar do paginador de Projetos)
+.totalBadge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid $rose-200;
+  border-radius: 999px;
+  background: $rose-50;
+  color: $gray-500;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+
+  strong {
+    color: $wine-700;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr; // 4 cards com a mesma altura, independente do conteúdo
+  gap: 1rem;
+  width: 100%;
+}
+
+// Card em grid: badge + contagem no topo, depois título/subtítulo/pills/ação.
+// Em telas pequenas as mesmas áreas são reorganizadas (ver media queries).
+.card {
+  --card-pad: 1.25rem;
+  --badge-size: 40px;
+  --count-size: 1.6rem;
+  --title-size: 1.05rem;
+  --subtitle-size: 0.82rem;
+  --pill-icon-size: 22px;
+  --pill-font-size: 0.78rem;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-areas:
+    "badge count"
+    "title title"
+    "subtitle subtitle"
+    "body body"
+    "action action";
+  column-gap: 0.85rem;
+  min-width: 0;
+  min-height: 16rem;
+  padding: var(--card-pad);
+  // lavagem rosada suave no topo, sumindo para o branco
+  background: linear-gradient(180deg, $rose-50 0%, #fff 60%);
+  border: 1px solid rgba(26, 21, 23, 0.08);
+  border-radius: 16px;
+  transition: transform 200ms ease, border-color 160ms ease,
+    box-shadow 160ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(200, 16, 46, 0.28);
+    box-shadow: 0 8px 24px rgba(122, 18, 32, 0.1);
+  }
+}
+
+.cardBadge {
+  grid-area: badge;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--badge-size);
+  height: var(--badge-size);
+  margin-bottom: 0.9rem;
+  border-radius: 50%;
+  background: linear-gradient(145deg, $red-600, $wine-800);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(200, 16, 46, 0.28);
+
+  svg {
+    width: 52%;
+    height: 52%;
+  }
+}
+
+.cardCount {
+  grid-area: count;
+  align-self: center;
+  margin-bottom: 0.9rem;
+  font-size: var(--count-size);
+  font-weight: 700;
+  line-height: 1;
+  color: $red-600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardTitle {
+  grid-area: title;
+  margin: 0;
+  min-width: 0;
+  font-size: var(--title-size);
+  font-weight: 600;
+  line-height: 1.25;
+  color: $gray-900;
+  letter-spacing: -0.01em;
+}
+
+.cardSubtitle {
+  grid-area: subtitle;
+  margin: 0.2rem 0 0;
+  min-width: 0;
+  font-size: var(--subtitle-size);
+  line-height: 1.4;
+  color: $gray-500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardBody {
+  grid-area: body;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: 0.9rem;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.4rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.22rem 0.7rem 0.22rem 0.22rem;
+  border-radius: 999px;
+  background: $gray-100;
+  color: $gray-600;
+  font-size: var(--pill-font-size);
+  font-weight: 500;
+}
+
+// iconWrap único: mesma forma/tamanho com imagem ou ícone de fallback
+.pillIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pill-icon-size);
+  height: var(--pill-icon-size);
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: $rose-100;
+  color: $red-600;
+}
+
+.pillImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pillLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overflowPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.7rem;
+  border: 1px solid $rose-200;
+  border-radius: 999px;
+  background: #fff;
+  color: $wine-700;
+  font-size: var(--pill-font-size);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+// Vazio: sem moldura — "ainda não tem nada aqui", não "quebrou"
+.empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.emptyIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: $gray-100;
+  color: $gray-400;
+}
+
+.emptyText {
+  font-size: var(--subtitle-size);
+  color: $gray-500;
+}
+
+.viewAll {
+  grid-area: action;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  justify-self: start;
+  margin-top: 0.9rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: $red-600;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  svg {
+    transition: transform 160ms ease;
+  }
+
+  &:hover {
+    color: $wine-700;
+
+    svg {
+      transform: translateX(3px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $red-600;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .viewAll svg {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+@include is-tablet-large-down {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    --card-pad: 1.1rem;
+  }
+}
+
+// Tablet: tudo um degrau menor (cards não precisam mais de altura mínima)
+@include is-tablet-down {
+  .grid {
+    gap: 0.8rem;
+  }
+
+  .card {
+    --card-pad: 1rem;
+    --badge-size: 34px;
+    --count-size: 1.4rem;
+    --title-size: 0.95rem;
+    --subtitle-size: 0.78rem;
+    --pill-icon-size: 20px;
+    --pill-font-size: 0.74rem;
+
+    min-height: 0;
+    column-gap: 0.7rem;
+    border-radius: 14px;
+  }
+
+  .cardBadge,
+  .cardCount {
+    margin-bottom: 0.7rem;
+  }
+
+  .cardBody,
+  .viewAll {
+    margin-top: 0.7rem;
+  }
+
+  .pill {
+    gap: 0.35rem;
+    padding-right: 0.6rem;
+  }
+
+  .emptyIcon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .viewAll {
+    font-size: 0.8rem;
+  }
+
+  .totalBadge {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.74rem;
+
+    strong {
+      font-size: 0.82rem;
+    }
+  }
+}
+
+// Mobile grande: 1 coluna, cabeçalho compacto em linha (badge | título+subtítulo | contagem)
+@include is-mobile-large-down {
+  .grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    gap: 0.7rem;
+  }
+
+  .card {
+    --card-pad: 0.9rem;
+    --badge-size: 34px;
+    --count-size: 1.25rem;
+    --title-size: 0.92rem;
+    --subtitle-size: 0.76rem;
+    --pill-icon-size: 18px;
+    --pill-font-size: 0.72rem;
+
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "badge title count"
+      "badge subtitle count"
+      "body body body"
+      "action action action";
+    column-gap: 0.7rem;
+  }
+
+  .cardBadge {
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+  }
+
+  .cardCount {
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+    padding-left: 0.4rem;
+  }
+
+  .cardTitle {
+    align-self: end;
+  }
+
+  .cardSubtitle {
+    align-self: start;
+    margin-top: 0.1rem;
+  }
+
+  .cardBody {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(26, 21, 23, 0.06);
+  }
+
+  .pills {
+    gap: 0.3rem;
+  }
+
+  // vazio compacto em linha em vez de coluna centralizada
+  .empty {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    text-align: left;
+  }
+
+  .emptyIcon {
+    width: 28px;
+    height: 28px;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .viewAll {
+    margin-top: 0.6rem;
+    font-size: 0.78rem;
+  }
+}
+
+@include is-mobile-down {
+  .card {
+    --card-pad: 0.8rem;
+    --badge-size: 30px;
+    --title-size: 0.88rem;
+    --subtitle-size: 0.72rem;
+    --pill-font-size: 0.7rem;
+
+    column-gap: 0.6rem;
+  }
+}

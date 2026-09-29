@@ -1,0 +1,161 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.disabled {
+  .grid {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.caption {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background-color: #fff;
+}
+
+.controlText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.controlName {
+  overflow: hidden;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1f2937;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.controlValue {
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+.swatch {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1.5px #e5e7eb;
+  cursor: pointer;
+  transition: box-shadow 0.18s ease;
+
+  &:hover,
+  &:focus-within {
+    box-shadow: 0 0 0 2px #e03030;
+  }
+}
+
+.colorInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.logoBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #faf6f6;
+}
+
+.logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.linkButton {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #e03030;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+}
+
+.logoField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.textInput {
+  height: 40px;
+  padding: 0 0.85rem;
+  border: 1px solid #d9d9de;
+  border-radius: 10px;
+  background-color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  color: #1f2937;
+
+  &:focus {
+    outline: none;
+    border-color: #e03030;
+    box-shadow: 0 0 0 3px rgba(224, 48, 48, 0.12);
+  }
+}
+
+.fieldHint {
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+.resetRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -11,6 +11,7 @@ import {
   NotificationReadFilter,
   CATEGORY_FILTER_TYPE_MAP,
 } from "@/features/notifications/types/notification.types";
+import { normalizeNotification } from "@/features/notifications/helpers/normalizeNotification";
 
 export interface NotificationPaginationMeta extends PaginationMeta {
   unread: number;
@@ -63,7 +64,7 @@ export async function fetchNotificationsPage({
     );
   }
 
-  const data = payload.data ?? [];
+  const data = (payload.data ?? []).map(normalizeNotification);
   const meta = payload.meta ?? {
     page: pageParam,
     limit,

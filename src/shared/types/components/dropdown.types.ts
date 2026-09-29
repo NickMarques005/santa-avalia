@@ -8,6 +8,7 @@ export type DropdownOptionVariant =
   | "warning";
 export interface SelectDropdownOption<T = string> {
   label: string;
+  description?: string;
   value: T;
   icon?: IconType;
   hasBottomDivider?: boolean;

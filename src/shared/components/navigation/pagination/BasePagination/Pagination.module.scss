@@ -73,14 +73,14 @@
   font-variant-numeric: tabular-nums;
 
   &.active {
-    background: linear-gradient(135deg, #c31432 0%, #e174a7 100%);
+    background: linear-gradient(135deg, #dd2e4b 0%, #e17474 100%);
     border-color: #c31432;
     color: #fff;
-    font-weight: 700;
+    font-weight: 500;
     box-shadow: 0 2px 8px rgba(195, 20, 50, 0.25);
 
     &:hover {
-      background: linear-gradient(135deg, #a8112a 0%, #d06091 100%);
+      background: linear-gradient(135deg, #cb1e3b 0%, #e66c80 100%);
       border-color: #a8112a;
       color: #fff;
     }

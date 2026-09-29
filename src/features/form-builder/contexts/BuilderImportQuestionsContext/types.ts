@@ -1,4 +1,4 @@
-import { Form } from "@/features/form/types/form.types";
+import { FormWithSections } from "../../types/form-builder-import.types";
 import {
   FlatMappedForm,
   MappedFormImportableItem,
@@ -26,7 +26,7 @@ export interface BuilderImportQuestionsState {
   sidebar: ImportQuestionsSidebarState;
 
   // Formulários carregados
-  formsToImport: Form[];
+  formsToImport: FormWithSections[];
 
   // Mapeamento flat dos formulários
   flatMappedForms: FlatMappedForm[];

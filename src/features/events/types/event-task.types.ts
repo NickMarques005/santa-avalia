@@ -24,7 +24,7 @@ export interface EventMainTaskStatus extends EventMainTask {
 
 export interface EventProgressData {
   taskStatuses: Partial<Record<EventMainTaskKey, boolean>>;
-  progress: number; // 0-100, calculado por FASES completas
+  progress: number; // 0-100, calculado linearmente por task concluída (doneCount / 9), não por fase
 }
 
 export type EventTimelineStepKey =

@@ -25,9 +25,17 @@ const DefaultFormGridCard: React.FC<DefaultFormGridCardProps> = ({
       aria-roledescription="card"
     >
       <div className={styles.preview}>
-        <div className={styles.previewInner}>
-          <span className={styles.previewLabel}>Pré-visualização</span>
-        </div>
+        {form.formSnapshotUrl ? (
+          <img
+            src={form.formSnapshotUrl}
+            alt={form.title}
+            className={styles.previewImage}
+          />
+        ) : (
+          <div className={styles.previewInner}>
+            <span className={styles.previewLabel}>Pré-visualização</span>
+          </div>
+        )}
       </div>
 
       <div className={styles.content}>

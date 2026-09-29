@@ -37,7 +37,6 @@ const CalendarEventDrawer = ({
   const {
     id,
     name,
-    slug,
     status,
     isPublished,
     period,
@@ -125,11 +124,11 @@ const CalendarEventDrawer = ({
             )}
           </div>
 
-          {slug && (
+          {id && (
             <div className={styles.footer}>
               {isLive ? (
                 <ButtonLink
-                  to={getEventLivePath(slug)}
+                  to={getEventLivePath(id)}
                   variant="outline"
                   scheme="danger"
                   size="xs"
@@ -139,7 +138,7 @@ const CalendarEventDrawer = ({
                 </ButtonLink>
               ) : (
                 <ButtonLink
-                  to={getEventViewPath(slug)}
+                  to={getEventViewPath(id)}
                   variant="outline"
                   scheme="neutral"
                   size="xs"
@@ -148,7 +147,7 @@ const CalendarEventDrawer = ({
                 </ButtonLink>
               )}
               <ButtonLink
-                to={getEventEditPath(slug)}
+                to={getEventEditPath(id)}
                 variant="glass"
                 scheme="primary"
                 size="xs"

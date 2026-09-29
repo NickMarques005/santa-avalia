@@ -28,9 +28,11 @@ export interface FormBuilderStatCardData {
 }
  
 // Stats do banner — contagens globais, não listas. "Construindo agora" é
-// derivado de sessões Yjs ativas no momento (qualquer form, qualquer
-// usuário); os outros dois são contagens simples. Trends são opcionais —
-// nem toda métrica tem uma comparação temporal que faça sentido mostrar.
+// derivado de presença de socket (form:join/form:leave, ver
+// CurrentFormStructure/useFormBuilderStats) — forms distintos com o Builder
+// aberto agora, qualquer usuário; os outros dois são contagens simples.
+// Trends são opcionais — nem toda métrica tem uma comparação temporal que
+// faça sentido mostrar.
 export interface FormBuilderBannerStats {
   buildingNowCount: number;
   buildingNowTrend?: FormBuilderStatTrend;

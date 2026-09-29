@@ -21,6 +21,7 @@ export const AdminManageUserPaths = {
 
 export const AdminManageEventPaths = {
   ROOT: AdminPaths.MANAGE_EVENTS,
+  BIN: "lixeira",
 } as const;
 
 type AdminPathsKey = keyof typeof AdminPaths;

@@ -1,4 +1,5 @@
 export interface EventSectionProps {
+  eventId?: string;
   eventName?: string;
   eventDate?: Date | string;
   eventLocation?: string;

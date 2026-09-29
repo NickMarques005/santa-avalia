@@ -7,10 +7,24 @@ import ThemeSidebarColorContent from "./components/ThemeSidebarColorContent";
 import { formThemeSidebarAnimationVariants } from "./constants/form-theme-sidebar.animations";
 import ThemeSidebarFormHeaderContent from "./components/ThemeSidebarFormHeaderContent";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
+import CollaboratorStack from "@/shared/components/collaboration/CollaboratorStack";
+import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenceBadge";
+
+const THEME_HEADER_BLOCK_ID = "theme-header";
+const THEME_COLOR_BLOCK_ID = "theme-color";
 
 const BuilderThemeSidebar: React.FC = () => {
-  const { theme, isThemeSidebarOpen, setThemeColor, closeThemeSidebar } =
-    useFormBuilderTheme();
+  const {
+    theme,
+    isThemeSidebarOpen,
+    setThemeColor,
+    closeThemeSidebar,
+    otherActiveActors,
+    isSelfActive,
+    entriesByObject,
+    announceStart,
+    announceStop,
+  } = useFormBuilderTheme();
 
   return (
     <AnimatePresence>
@@ -23,13 +37,43 @@ const BuilderThemeSidebar: React.FC = () => {
           exit="hidden"
         >
           <ThemeSidebarHeader onClose={closeThemeSidebar} />
-          <div className={styles.scrollContent}>
-            <ThemeSidebarFormHeaderContent />
-            <BaseDivider margin="1.5rem 0" />
-            <ThemeSidebarColorContent
-              selectedColor={theme.color}
-              onColorSelect={setThemeColor}
+          {otherActiveActors.length > 0 && (
+            <CollaboratorStack
+              otherActors={otherActiveActors}
+              isSelfActive={isSelfActive}
+              verb="também personalizando o tema"
+              className={styles.presenceStack}
             />
+          )}
+          <div className={styles.scrollContent}>
+            <div
+              onFocus={() => announceStart("theme-block", THEME_HEADER_BLOCK_ID)}
+              onBlur={() => announceStop(THEME_HEADER_BLOCK_ID)}
+            >
+              {(entriesByObject.get(THEME_HEADER_BLOCK_ID) ?? []).length > 0 && (
+                <ObjectPresenceBadge
+                  entries={entriesByObject.get(THEME_HEADER_BLOCK_ID) ?? []}
+                  labelRenderer={(entry) => `${entry.actor.name} está no cabeçalho`}
+                />
+              )}
+              <ThemeSidebarFormHeaderContent />
+            </div>
+            <BaseDivider margin="1.5rem 0" />
+            <div
+              onFocus={() => announceStart("theme-block", THEME_COLOR_BLOCK_ID)}
+              onBlur={() => announceStop(THEME_COLOR_BLOCK_ID)}
+            >
+              {(entriesByObject.get(THEME_COLOR_BLOCK_ID) ?? []).length > 0 && (
+                <ObjectPresenceBadge
+                  entries={entriesByObject.get(THEME_COLOR_BLOCK_ID) ?? []}
+                  labelRenderer={(entry) => `${entry.actor.name} está mexendo na cor`}
+                />
+              )}
+              <ThemeSidebarColorContent
+                selectedColor={theme.color}
+                onColorSelect={setThemeColor}
+              />
+            </div>
           </div>
 
         </motion.aside>

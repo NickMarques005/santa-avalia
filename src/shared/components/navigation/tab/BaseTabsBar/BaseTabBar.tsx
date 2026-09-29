@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import styles from "./BaseTabsBar.module.scss";
 import { BaseTabsBarProps } from "./types";
 
@@ -6,6 +7,9 @@ export default function BaseTabsBar<T extends string>({
   activeTab,
   onTabChange,
   variant = "default",
+  compact = false,
+  tabbarWrapperClassName,
+  tabbarClassName,
 }: BaseTabsBarProps<T>) {
   // helpers de cores por variant (fallbacks)
   const iconColor = (isActive: boolean) => {
@@ -18,28 +22,37 @@ export default function BaseTabsBar<T extends string>({
     return isActive ? "#d62828" : "#7a7a7a";
   };
   return (
-    <div className={`${styles.tabsContainer} ${styles[variant] ?? ""}`}>
-      {tabs.map((tab) => {
-        const isActive = tab.value === activeTab;
-        return (
-          <button
-            key={tab.value}
-            className={`${styles.tabButton} ${isActive ? styles.active : ""} ${styles[`${variant}Button`] ?? ""}`}
-            onClick={() => onTabChange(tab.value)}
-            aria-current={isActive ? "true" : undefined}
-            type="button"
-          >
-            {tab.icon && (
-              <tab.icon
-                color={iconColor(isActive)}
-                size={18}
-                className={styles.icon}
-              />
-            )}
-            <span className={styles.label}>{tab.label}</span>
-          </button>
-        );
-      })}
+    <div
+      className={clsx(
+        styles.tabsWrapper,
+        styles[variant],
+        compact && styles.compact,
+        tabbarWrapperClassName,
+      )}
+    >
+      <div className={clsx(styles.tabsContainer, tabbarClassName)}>
+        {tabs.map((tab) => {
+          const isActive = tab.value === activeTab;
+          return (
+            <button
+              key={tab.value}
+              className={`${styles.tabButton} ${isActive ? styles.active : ""} ${styles[`${variant}Button`] ?? ""}`}
+              onClick={() => onTabChange(tab.value)}
+              aria-current={isActive ? "true" : undefined}
+              type="button"
+            >
+              {tab.icon && (
+                <tab.icon
+                  color={iconColor(isActive)}
+                  size={18}
+                  className={styles.icon}
+                />
+              )}
+              <span className={styles.label}>{tab.label}</span>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

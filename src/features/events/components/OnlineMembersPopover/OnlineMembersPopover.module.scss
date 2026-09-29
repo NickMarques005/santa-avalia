@@ -1,0 +1,70 @@
+.popover {
+  padding: 12px;
+  overflow: hidden;
+}
+
+.header {
+  padding: 0 4px 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.empty {
+  padding: 16px 4px;
+  font-size: 0.8rem;
+  color: #888;
+  text-align: center;
+}
+
+.searchRow {
+  padding: 8px 4px 4px;
+}
+
+.skeletonListContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px;
+  border-radius: 8px;
+
+  &:hover {
+    background: #f7f7f7;
+  }
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.name {
+  font-size: 0.8rem;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

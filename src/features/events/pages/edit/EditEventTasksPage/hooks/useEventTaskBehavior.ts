@@ -1,69 +1,80 @@
-import { useCallback, useState } from "react";
-import type {
-  AssignedTaskUser,
-  ManualTask,
-  ManualTaskStatus,
-} from "@/features/tasks/types/task.types";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
+import { useGetEventTasks } from "@/features/tasks/services/useGetEventTasks.api";
+import type { ManualTaskStatus, TaskPriority, TaskRelatedType } from "@/features/tasks/types/task.types";
+import type { TaskSortOrder } from "./useEventTaskControls";
 
-interface UseEventTaskBehaviorOptions {
-  pageSize?: number;
+const PAGE_LIMIT = 12;
+
+interface UseEventTaskBehaviorParams {
+  eventId: string | null;
+  statusFilter: ManualTaskStatus | "all";
+  priorityFilter: TaskPriority | "all";
+  relatedTypeFilter: TaskRelatedType | "all";
+  sortOrder: TaskSortOrder;
 }
 
-export function useEventTaskBehavior(
-  initialTasks: ManualTask[],
-  options: UseEventTaskBehaviorOptions = {},
-) {
-  const [localTasks, setLocalTasks] = useState<ManualTask[]>(initialTasks);
-  const [isRefreshing, setIsRefreshing] = useState(false);
+// GET /tasks/events não tem parâmetro de busca textual nem de relatedType
+// (RDN Tasks §6) — os dois só filtram a página já carregada (client-side),
+// mesma ressalva de useMyTaskBehavior/useEventTasksBehavior.
+export function useEventTaskBehavior({
+  eventId,
+  statusFilter,
+  priorityFilter,
+  relatedTypeFilter,
+  sortOrder,
+}: UseEventTaskBehaviorParams) {
+  const [page, setPage] = useState(1);
 
-  const { search, debouncedSearch, onSearchChange, clearSearch } =
-    useSearchInput({
-      debounceMs: 300,
-      minLength: 1,
-    });
+  const { search, debouncedSearch, onSearchChange, clearSearch } = useSearchInput({
+    debounceMs: 300,
+    minLength: 1,
+  });
 
-  const refreshTasks = useCallback(async () => {
-    setIsRefreshing(true);
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    setLocalTasks(initialTasks);
-    setIsRefreshing(false);
-  }, [initialTasks]);
+  useEffect(() => {
+    setPage(1);
+  }, [eventId, statusFilter, priorityFilter, relatedTypeFilter, sortOrder, debouncedSearch]);
 
-  const setTaskStatus = useCallback(
-    (taskId: string, status: ManualTaskStatus, confirmedBy?: AssignedTaskUser) => {
-      setLocalTasks((prev) =>
-        prev.map((task) =>
-          task.id === taskId
-            ? {
-                ...task,
-                status,
-                confirmedBy:
-                  status === "done"
-                    ? (confirmedBy ?? task.confirmedBy)
-                    : task.confirmedBy,
-                updatedAt: new Date().toISOString(),
-              }
-            : task,
-        ),
-      );
-    },
-    [],
-  );
+  const query = useGetEventTasks({
+    eventId,
+    page,
+    limit: PAGE_LIMIT,
+    status: statusFilter,
+    priority: priorityFilter,
+    sort: sortOrder,
+  });
 
-  const removeTask = useCallback((taskId: string) => {
-    setLocalTasks((prev) => prev.filter((task) => task.id !== taskId));
-  }, []);
+  const byRelated = useMemo(() => {
+    const pageTasks = query.data?.data ?? [];
+    if (relatedTypeFilter === "all") return pageTasks;
+    return pageTasks.filter((t) => t.related?.type === relatedTypeFilter);
+  }, [query.data, relatedTypeFilter]);
+
+  const tasks = useMemo(() => {
+    const term = debouncedSearch.trim().toLowerCase();
+    if (!term) return byRelated;
+    return byRelated.filter(
+      (t) =>
+        t.title.toLowerCase().includes(term) ||
+        t.description?.toLowerCase().includes(term) ||
+        t.assignees?.some((a) => a.name.toLowerCase().includes(term)),
+    );
+  }, [byRelated, debouncedSearch]);
+
+  const totalPages = Math.max(1, Math.ceil((query.data?.total ?? 0) / PAGE_LIMIT));
 
   return {
-    localTasks,
-    isRefreshing,
+    tasks,
+    page,
+    setPage,
+    totalPages,
+    total: query.data?.total ?? 0,
     search,
     debouncedSearch,
     onSearchChange,
     clearSearch,
-    refreshTasks,
-    setTaskStatus,
-    removeTask,
+    initialLoading: query.isLoading,
+    isRefreshing: query.isFetching && !query.isLoading,
+    refetch: query.refetch,
   };
 }

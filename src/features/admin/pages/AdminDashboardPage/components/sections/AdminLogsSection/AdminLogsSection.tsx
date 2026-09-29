@@ -21,7 +21,7 @@ const AdminLogsSection: React.FC<AdminLogsSectionProps> = ({ logs }) => {
         subtitle: "Trilha de auditoria do sistema",
         actionSlot: (
           <ButtonLink
-            href={CompleteAdminPaths.ACTIVITY_LOGS}
+            to={CompleteAdminPaths.ACTIVITY_LOGS}
             variant="outline"
             scheme="admin"
             size="sm"

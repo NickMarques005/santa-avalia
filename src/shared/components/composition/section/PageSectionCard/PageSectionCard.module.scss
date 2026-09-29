@@ -3,9 +3,7 @@
     border: 1px solid #e5e7eb;
     border-radius: 20px;
     padding: 1.5rem;
-    box-shadow:
-        0 1px 3px rgba(0, 0, 0, 0.05),
-        0 1px 2px rgba(0, 0, 0, 0.03);
+    box-shadow: $shadow-elevation-1;
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -15,18 +13,28 @@
         box-shadow 0.25s ease;
 }
 
+// Especificidade (.card.variant-plain) garante que isso vence o .card base
+// e os overrides de padding nos breakpoints abaixo, sem precisar repeti-los.
+.card.variant-plain {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
 .header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 0.75rem;
     flex-wrap: wrap;
-    padding-bottom: 1rem;
-    margin-bottom: 1rem;
+    padding-bottom: 1.15rem;
+
 }
 
 .headerDivider {
     border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 1.15rem;
 }
 
 .headerLeft {
@@ -46,8 +54,8 @@
 
 .title {
     margin: 0;
-    font-size: 1.125rem;
-    font-weight: 600;
+    font-size: 1.3rem;
+    font-weight: 500;
     color: #111827;
     display: flex;
     align-items: center;
@@ -88,13 +96,8 @@
         border-radius: 16px;
     }
 
-    .header {
-        padding-bottom: 0.875rem;
-        margin-bottom: 0.875rem;
-    }
-
     .title {
-        font-size: 1.05rem;
+        font-size: 1.15rem;
     }
 
     .iconWrapper {
@@ -107,11 +110,6 @@
 @include is-mobile-large-down {
     .card {
         padding: 1rem;
-    }
-
-    .header {
-        padding-bottom: 0.75rem;
-        margin-bottom: 0.75rem;
     }
 
     .headerRight {
@@ -131,7 +129,7 @@
     }
 
     .title {
-        font-size: 1rem;
+        font-size: 1.12rem;
     }
 
     .iconWrapper {

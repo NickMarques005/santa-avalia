@@ -6,8 +6,11 @@ import {
 
 /**
  * Defaults aplicados quando um evento é criado (valores globais iniciais).
+ * Espelha exatamente santa-avalia-api/.../defaultEventPermissions.ts
+ * (DefaultEventRolePermissions) — ajustar os dois juntos.
  * - administrador: tudo true
- * - gerente: apenas canEditEvent e canManageMembers (por padrão)
+ * - gerente: gerencia membros/evento/recursos, enxerga atividades e exporta
+ *   dados
  * - avaliador: somente permissão de avaliação
  */
 export const DefaultEventRolePermissions: EventRolePermissionsMap = {
@@ -17,8 +20,11 @@ export const DefaultEventRolePermissions: EventRolePermissionsMap = {
   gerente: {
     canEditEvent: true,
     canManageMembers: true,
+    canManageResources: true,
     canViewActivities: true,
-    canExportData: true
+    canExportData: true,
+    canManageSessions: true,
+    canGenerateReports: true
   },
   avaliador: {
     canGrade: true,

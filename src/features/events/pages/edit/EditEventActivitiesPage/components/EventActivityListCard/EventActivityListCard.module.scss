@@ -2,6 +2,7 @@
     position: relative;
     border-radius: 10px;
     transition: background 0.15s ease;
+    overflow: hidden;
 
     &:hover {
         background: #f7f8fa;
@@ -14,6 +15,17 @@
 
 .unread {
     background: #fafbff;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 3px;
+        background: var(--unread-accent, #{$color-primary});
+        border-radius: 10px 0 0 10px;
+    }
 }
 
 .mainRow {
@@ -126,7 +138,7 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #ef4444;
+    background: var(--unread-accent, #{$color-primary});
     flex-shrink: 0;
     margin-top: 0.4rem;
 }

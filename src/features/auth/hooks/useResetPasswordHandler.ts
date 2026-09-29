@@ -25,7 +25,7 @@ export const useResetPasswordHandler = (): UseResetPasswordLogic => {
       const response = await requestPasswordReset.mutateAsync({ email });
 
       if (response.success) {
-        success(response.message || "E-mail enviado com sucesso.");
+        success(response.message || "E-mail enviado com sucesso.", "E-mail de redefinição enviado");
         return true;
       } else {
         error(response.error || "Erro ao enviar e-mail.");
@@ -62,7 +62,7 @@ export const useResetPasswordHandler = (): UseResetPasswordLogic => {
       const response = await resetPassword.mutateAsync({ token, newPassword });
 
       if (response.success) {
-        success(response.message || "Senha alterada com sucesso.");
+        success(response.message || "Senha alterada com sucesso.", "Senha redefinida com sucesso");
         return true;
       } else {
         error(response.error || "Erro ao alterar senha.");

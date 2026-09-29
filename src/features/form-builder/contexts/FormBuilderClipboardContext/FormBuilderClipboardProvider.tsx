@@ -36,11 +36,21 @@ const FormBuilderClipboardProvider: React.FC<
     const isItemBeingCutStore = useFormBuilderStore((s) => s.isItemBeingCut);
     const getCutItemIdsStore = useFormBuilderStore((s) => s.getCutItemIds);
 
-    const hasContent = useMemo(() => hasClipboardContentStore(), [hasClipboardContentStore]);
-    const canPaste = useMemo(() => canPasteStore(), [canPasteStore]);
+    // `items`/`operation` entram nas deps porque as funções do store (refs
+    // estáveis do Zustand) nunca mudam de identidade — sem isso o useMemo
+    // congela no valor calculado no primeiro render (clipboard sempre vazio)
+    // e nunca mais recalcula, quebrando o Ctrl+V permanentemente.
+    const hasContent = useMemo(
+        () => hasClipboardContentStore(),
+        [hasClipboardContentStore, items]
+    );
+    const canPaste = useMemo(
+        () => canPasteStore(),
+        [canPasteStore, items]
+    );
     const canPasteAsNewSection = useMemo(
         () => canPasteAsNewSectionStore(),
-        [canPasteAsNewSectionStore]
+        [canPasteAsNewSectionStore, items]
     );
     const itemCount = items.length;
 

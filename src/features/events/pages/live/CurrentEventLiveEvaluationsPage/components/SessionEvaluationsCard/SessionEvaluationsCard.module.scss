@@ -1,0 +1,114 @@
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.03);
+
+  :global {
+    .container {
+      border: none;
+    }
+
+    .header {
+      padding: 1.125rem 1.375rem;
+    }
+  }
+}
+
+.titleBlock {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.headIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 46px;
+  height: 46px;
+
+  color: #e8fbff;
+
+  background:
+    linear-gradient(
+      145deg,
+      #0b3344 0%,
+      #266b81 52%,
+      #318eb6 100%
+    );
+
+  border: 1px solid rgba(143, 226, 235, 0.18);
+  border-radius: 999px;
+
+  box-shadow:
+    0 4px 10px rgba(5, 35, 48, 0.14),
+    0 1px 2px rgba(5, 35, 48, 0.12);
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.card:hover .headIcon {
+  transform: translateY(-1px);
+
+  border-color: rgba(143, 226, 235, 0.32);
+
+  box-shadow:
+    0 7px 16px rgba(5, 35, 48, 0.18),
+    0 0 0 3px rgba(49, 142, 182, 0.08),
+    0 2px 5px rgba(5, 35, 48, 0.12);
+}
+
+.titleText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.countBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  background: #eff6ff;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.projectsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0 1.375rem 1.375rem;
+}
+
+@include is-mobile-large-down {
+  .card :global(.header) {
+    padding: 0.9rem 1rem;
+  }
+
+  .projectsList {
+    padding: 0 1rem 1rem;
+  }
+}

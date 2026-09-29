@@ -55,16 +55,19 @@ export const useSwipeToClose = ({
     const buffer = 8;
 
     if (side === "bottom") {
+      // fecha arrastando pra baixo (offset positivo)
       constraintsRef.top = 0;
       constraintsRef.bottom = Math.round(rect.height + buffer);
     } else if (side === "left") {
-      constraintsRef.left = 0;
-      constraintsRef.right = Math.round(rect.width + buffer);
-    } else if (side === "right") {
+      // painel ancorado à esquerda fecha saindo pra esquerda (offset negativo)
       constraintsRef.left = -Math.round(rect.width + buffer);
       constraintsRef.right = 0;
+    } else if (side === "right") {
+      // painel ancorado à direita fecha saindo pra direita (offset positivo)
+      constraintsRef.left = 0;
+      constraintsRef.right = Math.round(rect.width + buffer);
     } else {
-      // top
+      // top fecha arrastando pra cima (offset negativo)
       constraintsRef.top = -Math.round(rect.height + buffer);
       constraintsRef.bottom = 0;
     }
@@ -76,10 +79,11 @@ export const useSwipeToClose = ({
       const offset = info?.offset ?? { x: 0, y: 0 };
       const val = drag === "x" ? offset.x : offset.y;
 
-      // bloqueia sinal contrário ao que faz sentido para o side
-      if ((side === "bottom" || side === "left") && val < 0) {
+      // bloqueia sinal contrário ao que faz sentido para o side — left/right
+      // fecham em direções opostas (left sai pela esquerda, right pela direita)
+      if ((side === "bottom" || side === "right") && val < 0) {
         mv.set(0);
-      } else if ((side === "right" || side === "top") && val > 0) {
+      } else if ((side === "left" || side === "top") && val > 0) {
         mv.set(0);
       }
     },
@@ -97,9 +101,9 @@ export const useSwipeToClose = ({
       let shouldClose = false;
 
       if (side === "left") {
-        shouldClose = ox > threshold || vx > velocityThreshold;
-      } else if (side === "right") {
         shouldClose = ox < -threshold || vx < -velocityThreshold;
+      } else if (side === "right") {
+        shouldClose = ox > threshold || vx > velocityThreshold;
       } else if (side === "bottom") {
         shouldClose = oy > threshold || vy > velocityThreshold;
       } else if (side === "top") {

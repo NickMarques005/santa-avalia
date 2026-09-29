@@ -1,0 +1,19 @@
+.controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+}
+
+.searchField {
+    min-width: 240px;
+    flex: 1;
+    max-width: 360px;
+}
+
+.resultCount {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #8a8a8a;
+    white-space: nowrap;
+}

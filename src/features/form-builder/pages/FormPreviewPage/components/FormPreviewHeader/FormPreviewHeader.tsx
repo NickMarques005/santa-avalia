@@ -13,7 +13,7 @@ import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { LuArrowLeft, LuCheck, LuX } from "react-icons/lu";
 
 const FormPreviewHeader: FC = () => {
-  const { hardNavigateToBuildFormRoot } = useFormBuilderNavigation();
+  const { navigateToBuildFormRoot } = useFormBuilderNavigation();
   const { currentForm } = useCurrentBuildForm();
   const autoSave = useAutoSave();
   const { isMobileLargeDown } = useResponsive();
@@ -22,7 +22,7 @@ const FormPreviewHeader: FC = () => {
 
   const handleBack = () => {
     if (!currentForm?.id) return;
-    hardNavigateToBuildFormRoot(currentForm.id);
+    navigateToBuildFormRoot(currentForm.id);
   };
 
   const renderAutoSaveIndicator = (

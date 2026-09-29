@@ -9,6 +9,8 @@
     display: flex;
     flex-direction: column;
     gap: 0.625rem;
+    position: relative;
+    z-index: $z-index-tooltip;
 }
 
 .header {

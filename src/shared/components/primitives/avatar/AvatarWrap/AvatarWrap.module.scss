@@ -1,0 +1,181 @@
+.wrap {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  background: #f3f4f6;
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+// border-radius real é calculado em AvatarWrap.tsx (proporcional ao `size`)
+// e aplicado inline; os valores abaixo são só um fallback caso o inline
+// style não seja aplicado por algum motivo.
+.rounded {
+  border-radius: 14px;
+}
+
+.banner {
+  border-radius: 14px;
+  width: 100%;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scheme-primary.variant-filled {
+  border: $btn-primary-filled-border;
+
+  .fallback {
+    background: $btn-primary-filled-bg;
+    color: $btn-primary-filled-color;
+  }
+}
+
+.scheme-primary.variant-glass {
+  border: $btn-primary-glass-border;
+  backdrop-filter: blur(6px);
+
+  .fallback {
+    background: $btn-primary-glass-bg;
+    color: $btn-primary-glass-color;
+  }
+}
+
+// Neutral
+.scheme-neutral.variant-filled {
+  border: $btn-neutral-filled-border;
+
+  .fallback {
+    background: $btn-neutral-filled-bg;
+    color: $btn-neutral-filled-color;
+  }
+}
+
+.scheme-neutral.variant-glass {
+  border: $btn-neutral-glass-border;
+  backdrop-filter: blur(6px);
+
+  .fallback {
+    background: $btn-neutral-glass-bg;
+    color: $btn-neutral-glass-color;
+  }
+}
+
+// White
+.scheme-white.variant-filled {
+  border: $btn-white-filled-border;
+
+  .fallback {
+    background: $btn-white-filled-bg;
+    color: $btn-white-filled-color;
+  }
+}
+
+.scheme-white.variant-glass {
+  border: $btn-white-glass-border;
+  backdrop-filter: blur(6px);
+
+  .fallback {
+    background: $btn-white-glass-bg;
+    color: $btn-white-glass-color;
+  }
+}
+
+// Admin
+.scheme-admin.variant-filled {
+  border: $btn-admin-filled-border;
+
+  .fallback {
+    background: $btn-admin-filled-bg;
+    color: $btn-admin-filled-color;
+  }
+}
+
+.scheme-admin.variant-glass {
+  border: $btn-admin-glass-border;
+  backdrop-filter: blur(6px);
+
+  .fallback {
+    background: $btn-admin-glass-bg;
+    color: $btn-admin-glass-color;
+  }
+}
+
+// Sunset e Berry usam os tokens $scheme-* (não $btn-*) — ver
+// shared/styles/tokens/_color-schemes.tokens.scss, seção "fora da paleta de
+// Button".
+
+// Sunset
+.scheme-sunset.variant-filled {
+  border: $scheme-sunset-filled-border;
+
+  .fallback {
+    background: $scheme-sunset-filled-bg;
+    color: $scheme-sunset-filled-color;
+  }
+}
+
+.scheme-sunset.variant-glass {
+  border: $scheme-sunset-glass-border;
+  backdrop-filter: blur(6px);
+
+  .fallback {
+    background: $scheme-sunset-glass-bg;
+    color: $scheme-sunset-glass-color;
+  }
+}
+
+// Berry
+.scheme-berry.variant-filled {
+  border: $scheme-berry-filled-border;
+
+  .fallback {
+    background: $scheme-berry-filled-bg;
+    color: $scheme-berry-filled-color;
+  }
+}
+
+.scheme-berry.variant-glass {
+  border: $scheme-berry-glass-border;
+  backdrop-filter: blur(6px);
+
+  .fallback {
+    background: $scheme-berry-glass-bg;
+    color: $scheme-berry-glass-color;
+  }
+}
+
+// Lagoon
+.scheme-lagoon.variant-filled {
+  border: $scheme-lagoon-filled-border;
+
+  .fallback {
+    background: $scheme-lagoon-filled-bg;
+    color: $scheme-lagoon-filled-color;
+  }
+}
+
+.scheme-lagoon.variant-glass {
+  border: $scheme-lagoon-glass-border;
+  backdrop-filter: blur(6px);
+
+  .fallback {
+    background: $scheme-lagoon-glass-bg;
+    color: $scheme-lagoon-glass-color;
+  }
+}

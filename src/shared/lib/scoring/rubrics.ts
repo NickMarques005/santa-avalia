@@ -16,7 +16,7 @@ export function generateDefaultRubric(maxPoints: number): QuestionRubric {
 }
 
 /**
- * Atualiza faixas de pontos de rubricas quando maxPoints muda
+ * Reescala a pontuação fixa de cada nível quando maxPoints muda.
  * Mantém as proporções dos níveis existentes
  * @param rubric - Rubrica atual
  * @param newMaxPoints - Novos pontos máximos
@@ -30,7 +30,7 @@ export function updateRubricPointsProportionally(
     return rubric;
   }
 
-  const oldMaxPoints = Math.max(...rubric.levels.map((l) => l.maxPoints));
+  const oldMaxPoints = Math.max(...rubric.levels.map((l) => l.points));
 
   if (oldMaxPoints === 0) {
     // Se não tinha pontos, gera nova rubrica
@@ -41,8 +41,7 @@ export function updateRubricPointsProportionally(
 
   const updatedLevels = rubric.levels.map((level) => ({
     ...level,
-    minPoints: Math.round(level.minPoints * ratio * 100) / 100,
-    maxPoints: Math.round(level.maxPoints * ratio * 100) / 100,
+    points: Math.round(level.points * ratio * 100) / 100,
   }));
 
   return {
@@ -52,65 +51,55 @@ export function updateRubricPointsProportionally(
 }
 
 /**
- * Valida se níveis de rubrica não têm overlaps e cobrem toda faixa
+ * Valida se os níveis de rubrica têm pontuações consistentes com a
+ * pontuação máxima da questão.
  * @param levels - Níveis da rubrica
  * @param maxPoints - Pontos máximos esperados
  * @returns Objeto com validação e erros
  */
 export function validateRubricLevels(
-  levels: RubricLevel[],
+  rawLevels: RubricLevel[],
   maxPoints: number,
 ): { isValid: boolean; errors: string[] } {
   const errors: string[] = [];
 
-  if (levels.length === 0) {
+  if (rawLevels.length === 0) {
     errors.push("Rubrica deve ter pelo menos um nível");
     return { isValid: false, errors };
   }
 
-  // Ordena por order
-  const sorted = [...levels].sort((a, b) => a.order - b.order);
+  const tolerance = 0.01;
 
-  // Verifica overlaps e gaps
-  for (let i = 0; i < sorted.length; i++) {
-    const level = sorted[i];
-
-    // Validações básicas
-    if (level.minPoints > level.maxPoints) {
+  rawLevels.forEach((level) => {
+    if (level.points < 0) {
       errors.push(
-        `Nível "${level.label}": minPoints (${level.minPoints}) maior que maxPoints (${level.maxPoints})`,
+        `Nível "${level.label}": a pontuação não pode ser negativa.`,
       );
     }
 
-    if (level.minPoints < 0) {
-      errors.push(`Nível "${level.label}": minPoints não pode ser negativo`);
+    if (level.points > maxPoints + tolerance) {
+      errors.push(
+        `Nível "${level.label}": a pontuação (${level.points}) não pode ultrapassar a pontuação máxima da questão (${maxPoints}). Reduza o valor desse nível.`,
+      );
     }
+  });
 
-    // Verifica se próximo nível conecta corretamente
-    if (i < sorted.length - 1) {
-      const nextLevel = sorted[i + 1];
-      if (level.maxPoints + 0.01 < nextLevel.minPoints) {
-        errors.push(
-          `Gap entre "${level.label}" e "${nextLevel.label}": ${level.maxPoints} → ${nextLevel.minPoints}`,
-        );
-      }
-      if (level.maxPoints > nextLevel.minPoints) {
-        errors.push(`Overlap entre "${level.label}" e "${nextLevel.label}"`);
-      }
+  // Alerta sobre níveis com a mesma pontuação: não impede salvar, mas indica
+  // que o avaliador não vai conseguir distinguir esses níveis na nota final.
+  const seen = new Map<number, string[]>();
+  rawLevels.forEach((level) => {
+    const labels = seen.get(level.points) ?? [];
+    labels.push(`"${level.label}"`);
+    seen.set(level.points, labels);
+  });
+
+  seen.forEach((labels, points) => {
+    if (labels.length > 1) {
+      errors.push(
+        `Níveis ${labels.join(", ")} valem a mesma pontuação (${points}). Atribua valores diferentes para que cada nível represente uma nota distinta.`,
+      );
     }
-  }
-
-  // Verifica cobertura total
-  const lowestMin = Math.min(...sorted.map((l) => l.minPoints));
-  const highestMax = Math.max(...sorted.map((l) => l.maxPoints));
-
-  if (lowestMin > 0) {
-    errors.push(`Rubrica não cobre pontos de 0 a ${lowestMin}`);
-  }
-
-  if (highestMax < maxPoints) {
-    errors.push(`Rubrica não cobre pontos de ${highestMax} a ${maxPoints}`);
-  }
+  });
 
   return {
     isValid: errors.length === 0,

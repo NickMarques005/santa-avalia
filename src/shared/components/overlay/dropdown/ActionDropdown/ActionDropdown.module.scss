@@ -290,6 +290,10 @@
     padding-right: 32px;
   }
 
+  &.hasSubmenuLeft {
+    padding-left: 32px;
+  }
+
   &.disabled {
     opacity: 0.4;
     cursor: not-allowed;
@@ -346,6 +350,12 @@
 .submenuIndicator {
   position: absolute;
   right: 10px;
+  opacity: 0.8;
+}
+
+.submenuIndicatorLeft {
+  position: absolute;
+  left: 10px;
   opacity: 0.8;
 }
 

@@ -1,0 +1,83 @@
+import React from "react";
+import { FaRegFolderOpen } from "react-icons/fa6";
+import { LuArrowRight } from "react-icons/lu";
+import styles from "./LiveProjectDetailHeader.module.scss";
+import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
+import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
+import GenericProgressBar from "@/shared/components/feedback/progress-bar/GenericProgressBar";
+import Button from "@/shared/components/controls/toggle/button/Button";
+import LiveProjectAssignedBadge from "@/features/events/components/_cards/LiveEventProjectCard/components/LiveProjectAssignedBadge/LiveProjectAssignedBadge";
+import { LIVE_PROJECT_STATE_CONFIG } from "@/features/events/constants/liveProjectControls.options";
+import type { LiveEventProjectItem } from "@/features/events/types/event.live.project.types";
+
+interface LiveProjectDetailHeaderProps {
+  project: LiveEventProjectItem;
+  onViewEvaluations: () => void;
+}
+
+const LiveProjectDetailHeader: React.FC<LiveProjectDetailHeaderProps> = ({ project, onViewEvaluations }) => {
+  const { label: stateLabel, color: stateColor } = LIVE_PROJECT_STATE_CONFIG[project.evaluationState];
+  const hasEvaluations = project.totalEvaluations > 0;
+  const progress = hasEvaluations ? (project.completedEvaluations / project.totalEvaluations) * 100 : 0;
+
+  return (
+    <div className={styles.wrap}>
+      <AvatarWrap
+        src={undefined}
+        alt={project.name}
+        icon={FaRegFolderOpen}
+        shape="rounded"
+        size={220}
+        fallbackIconSize={36}
+        aspectRatio={14 / 9}
+        scheme="lagoon"
+        variant="filled"
+      />
+
+      <div className={styles.info}>
+        <h1 className={styles.title}>{project.name}</h1>
+
+        <div className={styles.statusesRow}>
+          <span className={styles.stateBadge} style={{ "--state-color": stateColor } as React.CSSProperties}>
+            {stateLabel}
+          </span>
+          {project.isAssignedToMe && <LiveProjectAssignedBadge />}
+          {project.groupMembers.length > 0 && (
+            <AvatarGroup
+              members={project.groupMembers.map((member) => ({
+                id: member.id,
+                name: member.name,
+                avatar: member.avatar ?? undefined,
+              }))}
+              maxVisible={5}
+              size={30}
+              label={`${project.groupMembers.length} membro(s) do grupo`}
+            />
+          )}
+        </div>
+
+        {project.description && <p className={styles.description}>{project.description}</p>}
+
+        <div className={styles.progressBlock}>
+          <div className={styles.progressRow}>
+            <GenericProgressBar progress={progress} height={6} color={stateColor} className={styles.progressBar} />
+            <span className={styles.progressCount}>
+              {hasEvaluations ? `${project.completedEvaluations}/${project.totalEvaluations}` : "—"}
+            </span>
+          </div>
+          <span className={styles.progressCaption}>
+            {hasEvaluations ? "avaliações concluídas no evento" : "nenhum avaliador designado"}
+          </span>
+        </div>
+
+        <div className={styles.actionsRow}>
+          <Button scheme="primary" variant="outline" onClick={onViewEvaluations} rightIcon={LuArrowRight}>
+            Ver avaliações deste projeto
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default LiveProjectDetailHeader;

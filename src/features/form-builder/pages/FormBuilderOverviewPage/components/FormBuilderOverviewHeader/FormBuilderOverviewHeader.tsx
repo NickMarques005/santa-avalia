@@ -3,6 +3,7 @@ import React from "react";
 import { LuFilePenLine, LuFileText } from "react-icons/lu";
 import OverviewFormActions from "../OverviewFormActions";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink/ButtonLink";
+import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 
 interface FormBuilderOverviewHeaderProps {
   onCreateFromScratch: () => void;
@@ -23,7 +24,7 @@ const FormBuilderOverviewHeader: React.FC<FormBuilderOverviewHeaderProps> = ({
       title="Form Builder"
       subtitle="Crie e gerencie seus formulários"
     >
-      <ButtonLink href="#" variant="glass">
+      <ButtonLink to={CompleteDesktopPaths.WORKSPACE_MY_FORMS} variant="glass">
         <LuFileText />
         Meus Formulários
       </ButtonLink>

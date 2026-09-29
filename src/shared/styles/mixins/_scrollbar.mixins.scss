@@ -20,12 +20,20 @@
     overlay: false, // scrollbar overlay (não ocupa espaço)
     hide-track: false, // esconde a track completamente
     min-thumb-size: null, // tamanho mínimo do thumb
+    // Thumb fica transparente em repouso e só aparece (fade-in) enquanto o
+    // elemento está sendo hovered/focado — aproximação em CSS puro do padrão
+    // "scrollbar aparece durante o scroll e some depois" (não há pseudo-classe
+    // de "scrolling" em CSS, então hover/focus-within é o sinal disponível).
+    auto-hide: false,
   );
 
   // Merge das opções
   $config: map.merge($defaults, $options);
+  $auto-hide: map.get($config, auto-hide);
+  $idle-thumb-color: if($auto-hide, transparent, $thumb-color);
 
-  // FIREFOX
+  // FIREFOX (sem suporte a hover-only, mantém o thumb sempre visível quando
+  // auto-hide está ativo — degrada graciosamente em vez de sumir de vez)
   @if map.get($config, firefox-width) != none {
     scrollbar-width: map.get($config, firefox-width);
     scrollbar-color: $thumb-color $track-color;
@@ -56,7 +64,7 @@
 
   // Thumb (parte que se move)
   &::-webkit-scrollbar-thumb {
-    background-color: $thumb-color;
+    background-color: $idle-thumb-color;
     border-radius: map.get($config, border-radius);
 
     // Border do thumb
@@ -74,13 +82,21 @@
       min-width: map.get($config, min-thumb-size);
     }
 
-    // Transição suave
-    @if map.get($config, transition) {
+    // Transição suave (sempre ligada no auto-hide, senão vira um "pisca")
+    @if map.get($config, transition) or $auto-hide {
       transition: background-color map.get($config, transition-duration) ease;
     }
   }
 
-  // Hover state
+  // Auto-hide: revela o thumb enquanto o elemento é hovered/focado
+  @if $auto-hide {
+    &:hover::-webkit-scrollbar-thumb,
+    &:focus-within::-webkit-scrollbar-thumb {
+      background-color: $thumb-color;
+    }
+  }
+
+  // Hover state (escurece ainda mais ao passar o mouse sobre o thumb já visível)
   @if map.get($config, hover-thumb-color) {
     &::-webkit-scrollbar-thumb:hover {
       background-color: map.get($config, hover-thumb-color);
@@ -144,19 +160,23 @@
   );
 }
 
-// Scrollbar thin (fino e discreto)
-@mixin thin-scrollbar($color: rgba(0, 0, 0, 0.2)) {
+// Scrollbar thin (fino, discreto e auto-hide) — some em repouso e aparece
+// com um fade suave assim que o usuário passa o mouse ou foca o elemento
+// pra rolar, no estilo de scrollbars "profissionais" (macOS, VS Code, GitHub).
+@mixin thin-scrollbar($color: rgba(0, 0, 0, 0.25)) {
   @include custom-scrollbar(
     $color,
     transparent,
     6px,
     (
       firefox-width: thin,
-      border-radius: 3px,
+      border-radius: 4px,
       thumb-border: 0px,
-      hover-thumb-color: rgba(0, 0, 0, 0.4),
+      hover-thumb-color: rgba(0, 0, 0, 0.45),
       transition: true,
+      transition-duration: 220ms,
       hide-track: true,
+      auto-hide: true,
     )
   );
 }
@@ -201,14 +221,14 @@
 // Scrollbar para tabelas
 @mixin table-scrollbar {
   @include custom-scrollbar(
-    rgba(123, 38, 41, 0.35),
+    rgba(117, 102, 103, 0.35),
     rgba(240, 240, 240, 0.5),
     10px,
     (
       firefox-width: thin,
       border-radius: 5px,
       thumb-border: 1px,
-      hover-thumb-color: rgba(123, 38, 41, 0.55),
+      hover-thumb-color: rgba(117, 102, 103, 0.4),
       transition: true,
     )
   );
@@ -217,7 +237,7 @@
 // Scrollbar para modals/popovers
 @mixin modal-scrollbar {
   @include custom-scrollbar(
-    rgba(123, 38, 41, 0.4),
+    rgba(117, 102, 103, 0.4),
     rgba(255, 255, 255, 0.1),
     8px,
     (
@@ -225,7 +245,7 @@
       border-radius: 8px,
       thumb-border: 2px,
       thumb-border-color: rgba(255, 255, 255, 0.5),
-      hover-thumb-color: rgba(123, 38, 41, 0.6),
+      hover-thumb-color: rgba(117, 102, 103, 0.6),
       transition: true,
     )
   );

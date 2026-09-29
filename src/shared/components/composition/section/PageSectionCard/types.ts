@@ -1,6 +1,11 @@
 import { CSSProperties, ReactNode } from "react";
 import { IconType } from "react-icons";
 
+// "default" é o card branco com borda/sombra/padding de sempre. "plain" some
+// com background, borda e padding — pra seções que já têm seus próprios
+// cards internos e não devem ficar dentro de uma caixa extra.
+export type PageSectionCardVariant = "default" | "plain";
+
 export interface PageSectionCardProps {
   children: ReactNode;
   title?: string;
@@ -14,6 +19,7 @@ export interface PageSectionCardProps {
   headerRight?: ReactNode;
   // Divider entre header e conteúdo
   hasDivider?: boolean;
+  variant?: PageSectionCardVariant;
   className?: string;
   contentClassName?: string;
   headerClassName?: string;

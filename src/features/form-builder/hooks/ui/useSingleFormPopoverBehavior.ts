@@ -1,27 +1,8 @@
 import { useCallback } from "react";
 import { format, isValid, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { useAppNavigation } from "@/shared/hooks/navigation/nav-types/useAppNavigation";
 
-interface UseSingleFormPopoverBehaviorArgs {
-  onClose: () => void;
-}
-
-export const useSingleFormPopoverBehavior = ({
-  onClose,
-}: UseSingleFormPopoverBehaviorArgs) => {
-  const { hardNavigateToFormBuilder } = useAppNavigation();
-
-  const handleExitForm = useCallback(() => {
-    // Fechar o popover
-    onClose();
-
-    // Navegar para a lista de formulários
-    hardNavigateToFormBuilder();
-
-    //resourceToast.info({title: "Formulário", message: "Você saiu do formulário"});
-  }, [onClose]);
-
+export const useSingleFormPopoverBehavior = () => {
   const formatDate = useCallback((date: Date | string): string => {
     try {
       const dateObj = typeof date === "string" ? parseISO(date) : date;
@@ -40,7 +21,6 @@ export const useSingleFormPopoverBehavior = ({
   }, []);
 
   return {
-    handleExitForm,
     formatDate,
   };
 };

@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo } from "react";
+import React, { useMemo } from "react";
 import styles from "./MyActivitiesPage.module.scss";
 import { LuInbox, LuSearchX } from "react-icons/lu";
-import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useActivityLastSeen } from "@/features/activities/hooks/useActivityLastSeen";
 import { useMyActivityBehavior } from "./hooks/useMyActivityBehavior";
 import { useMyActivityControls } from "./hooks/useMyActivityControls";
@@ -15,69 +14,77 @@ import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-pane
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { Activity } from "@/features/activities/types/activity.types";
 import { useActivityProfileNavigation } from "@/features/activities/hooks/useActivityProfileNavigation";
-import { generateMockMyActivities } from "@/features/activities/mocks/myActivitiesMockData";
+import { useMarkUserActivityRead } from "@/features/activities/services/useMarkUserActivityRead.api";
 import { groupActivitiesByPeriod } from "@/features/activities/helpers/activityGrouping.helpers";
 
 const MyActivitiesPage: React.FC = () => {
-  const { user } = useUser();
-  const allActivities = useMemo(() => generateMockMyActivities(80), []);
-
-  const {
-    localActivities,
-    isRefreshing,
-    isLoadingMore,
-    visibleCount,
-    search,
-    debouncedSearch,
-    onSearchChange,
-    refreshActivities,
-    loadMore,
-    resetPagination,
-  } = useMyActivityBehavior(allActivities, { pageSize: 20 });
-
-  const { lastSeen, markSeenUpTo, markAllSeen } = useActivityLastSeen({
-    userId: user?.id ?? "",
-    scope: "global",
-  });
-
-  const { openActivityResource } = useMyActivityResourceNavigation();
-  const { openActorProfile } = useActivityProfileNavigation();
-
   const {
     entityFilter,
     setEntityFilter,
     showUnreadOnly,
     setShowUnreadOnly,
-    unreadCount,
-    unreadInFilterCount,
     sortOrder,
     setSortOrder,
     entityCounts,
     total,
-    filteredActivities,
+    unreadCount,
+    todayCount,
+    lastActivityAt,
     view,
     setView,
-  } = useMyActivityControls(localActivities, debouncedSearch, {
-    activityLastSeen: lastSeen,
-  });
+    periodUnit,
+    setPeriodUnit,
+    isRangeActive,
+    setIsRangeActive,
+    anchorDate,
+    setAnchorDate,
+    startDate,
+    endDate,
+  } = useMyActivityControls();
 
-  useEffect(() => {
-    resetPagination();
-  }, [entityFilter, showUnreadOnly, debouncedSearch, resetPagination]);
+  const {
+    localActivities,
+    isRefreshing,
+    isLoadingMore,
+    hasMore,
+    search,
+    debouncedSearch,
+    onSearchChange,
+    refreshActivities,
+    loadMore,
+  } = useMyActivityBehavior(
+    {
+      scope: entityFilter === "all" ? undefined : entityFilter,
+      unreadOnly: showUnreadOnly,
+      sort: sortOrder,
+      startDate,
+      endDate,
+    },
+    { pageSize: 20 },
+  );
 
-  const visibleActivities = filteredActivities.slice(0, visibleCount);
-  const hasMore = visibleCount < filteredActivities.length;
-  const groupedActivities = groupActivitiesByPeriod(visibleActivities);
+  const { lastSeen, markRead, markAllSeen } = useActivityLastSeen({ scope: "global" });
+  const markUserActivityRead = useMarkUserActivityRead();
 
-  const handleMarkAsReadRaw = (activity: Activity) =>
-    markSeenUpTo(activity.id, activity.createdAt);
+  const { openActivityResource } = useMyActivityResourceNavigation();
+  const { openActorProfile } = useActivityProfileNavigation();
+
+  const groupedActivities = useMemo(
+    () => groupActivitiesByPeriod(localActivities),
+    [localActivities],
+  );
+
+  const handleMarkAsReadRaw = (activity: Activity) => {
+    if (activity.activityType === "user") {
+      markUserActivityRead.mutate({ id: activity.id });
+      return;
+    }
+    markRead(activity.id);
+  };
+
   const handleMarkAllAsReadRaw = () => {
-    if (filteredActivities.length === 0) return;
-    const latest = filteredActivities.reduce(
-      (l, a) => (new Date(a.createdAt) > new Date(l) ? a.createdAt : l),
-      filteredActivities[0].createdAt,
-    );
-    markAllSeen(latest);
+    // scope:"global" já faz cascade pra UserActivity.isRead=true no backend.
+    markAllSeen();
   };
 
   const {
@@ -88,8 +95,8 @@ const MyActivitiesPage: React.FC = () => {
     handleOpenActorProfile,
     confirmationProps,
   } = useMyActivityActions({
-    filteredActivities,
-    unreadCount: unreadInFilterCount,
+    filteredActivities: localActivities,
+    unreadCount,
     onMarkAsRead: handleMarkAsReadRaw,
     onMarkAllAsRead: handleMarkAllAsReadRaw,
     onOpenResource: openActivityResource,
@@ -104,18 +111,12 @@ const MyActivitiesPage: React.FC = () => {
       <MyActivityHeaderStats
         total={total}
         unread={unreadCount}
-        today={
-          localActivities.filter((a) => {
-            const d = new Date();
-            d.setHours(0, 0, 0, 0);
-            return new Date(a.createdAt) >= d;
-          }).length
-        }
-        lastActivityAt={localActivities[0]?.createdAt ?? null}
+        today={todayCount}
+        lastActivityAt={lastActivityAt}
       />
 
       <MyActivityTypeFilterCards
-        counts={entityCounts}
+        counts={entityCounts as Record<string, number>}
         total={total}
         selected={entityFilter}
         onSelect={setEntityFilter}
@@ -126,7 +127,7 @@ const MyActivitiesPage: React.FC = () => {
         onSearchChange={onSearchChange}
         showUnreadOnly={showUnreadOnly}
         onShowUnreadOnlyChange={setShowUnreadOnly}
-        unreadCount={unreadInFilterCount}
+        unreadCount={unreadCount}
         sortOrder={sortOrder}
         onSortOrderChange={setSortOrder}
         onExport={handleExport}
@@ -135,6 +136,12 @@ const MyActivitiesPage: React.FC = () => {
         isRefreshing={isRefreshing}
         view={view}
         onViewChange={setView}
+        periodUnit={periodUnit}
+        onPeriodUnitChange={setPeriodUnit}
+        isRangeActive={isRangeActive}
+        onRangeActiveChange={setIsRangeActive}
+        anchorDate={anchorDate}
+        onAnchorDateChange={setAnchorDate}
       />
 
       <div className={styles.listContainer}>
@@ -149,6 +156,7 @@ const MyActivitiesPage: React.FC = () => {
           hasMore={hasMore}
           isLoadingMore={isLoadingMore}
           onLoadMore={loadMore}
+          initialLoading={isRefreshing && localActivities.length === 0}
           emptyComponent={
             <EmptyStateFallback
               icon={

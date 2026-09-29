@@ -11,14 +11,19 @@ import { CurrentEventEditPaths } from "@/shared/constants/paths/app/event/curren
 import AppPaths from "@/shared/constants/paths/app/appPaths";
 import { EventPaths } from "@/shared/constants/paths/app/event/eventPaths";
 import { EditResourceTabType } from "@/features/events/constants/editResourceTab.options";
-import ComponentFixedWrapper from "@/shared/components/composition/wrapper/ComponentFixedWrapper";
-import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import {
+  ResourceBreadcrumbLabelsProvider,
+  useResourceBreadcrumbLabels,
+} from "@/features/events/contexts/edit/ResourceBreadcrumbLabelsContext";
+import { useCollaborationPageView } from "@/shared/hooks/collaboration/useCollaborationPageView";
+import CollaboratorStack from "@/shared/components/collaboration/CollaboratorStack";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import { useCurrentEvent } from "../../contexts/CurrentEventContext";
+import { useCurrentEditEvent } from "../../contexts/edit/CurrentEditEventContext";
 import { useCreateEventResource } from "../../hooks/useCreateEventResource";
+import { useAddDisciplineTemplates } from "../../contexts/edit/AddDisciplineTemplatesContext";
 import EditEventResourceTabBar from "./components/EditEventResourceTabBar/EditEventResourceTabBar";
 import ResourceActionsRenderer from "./components/ResourceActionsRenderer/ResourceActionsRenderer";
-import { LuPlus } from "react-icons/lu";
+import { ResourceMobileActionsToolbar } from "./components/ResourceActionsRenderer";
 
 const RESOURCE_PAGE_META: Record<
   EditResourceTabType,
@@ -69,11 +74,32 @@ const BASE_BREADCRUMB_LABEL_MAP: Record<string, string> = {
   [RelativeResourcePaths.REPORTS]: "Relatórios",
 };
 
-const EditEventResourcesStructure: React.FC = () => {
+// Provider por fora — useResourceBreadcrumbLabels() (usado no conteúdo, pra
+// juntar os labels vindos das páginas de detalhe no breadcrumbLabelMap)
+// precisa estar numa descendente do Provider, não no mesmo componente que o
+// renderiza.
+const EditEventResourcesStructure: React.FC = () => (
+  <ResourceBreadcrumbLabelsProvider>
+    <EditEventResourcesStructureContent />
+  </ResourceBreadcrumbLabelsProvider>
+);
+
+const EditEventResourcesStructureContent: React.FC = () => {
   const location = useLocation();
-  const { currentEvent } = useCurrentEvent();
+  const { currentEvent } = useCurrentEditEvent();
+  const eventId = currentEvent?.event?.id ?? null;
   const {  handleCreateEventResource } = useCreateEventResource();
+  const { open: openAddDisciplineTemplates } = useAddDisciplineTemplates();
   const { isTabletSmallDown } = useResponsive();
+  const { labels: breadcrumbLabels } = useResourceBreadcrumbLabels();
+  // Presença de página (nível 1) — "quem está vendo/mexendo em Recursos
+  // agora", populando o CollaboratorStack do header. Se mescla naturalmente
+  // com as entries de object/field presence de ResourcesCollaborationProvider
+  // (dedupe por actor.id, ver useCollaborationPageView).
+  const { otherActiveActors, isSelfActive } = useCollaborationPageView(
+    eventId,
+    "resources",
+  );
 
   const activeTab = useMemo<EditResourceTabType>(() => {
     const path = location.pathname;
@@ -90,30 +116,35 @@ const EditEventResourcesStructure: React.FC = () => {
   const meta = RESOURCE_PAGE_META[activeTab];
 
   const breadcrumbLabelMap = useMemo(() => {
-    if (!currentEvent?.event.slug) return BASE_BREADCRUMB_LABEL_MAP;
-    return {
-      ...BASE_BREADCRUMB_LABEL_MAP,
-      [currentEvent.event.slug]: currentEvent.event.name,
-    };
-  }, [currentEvent?.event.slug, currentEvent?.event.name]);
+    // A rota de edição usa o id do evento na URL (":id"), não o slug — a
+    // chave precisa ser o id pra substituir o segmento cru no breadcrumb.
+    const base = !currentEvent?.event.id
+      ? BASE_BREADCRUMB_LABEL_MAP
+      : {
+          ...BASE_BREADCRUMB_LABEL_MAP,
+          [currentEvent.event.id]: currentEvent.event.name,
+        };
+    // labels registrados pelas páginas de detalhe (ex: nome da disciplina no
+    // lugar do id cru na URL) sempre por cima dos labels fixos/base.
+    return { ...base, ...breadcrumbLabels };
+  }, [currentEvent?.event.id, currentEvent?.event.name, breadcrumbLabels]);
 
   return (
     <>
       {isTabletSmallDown && (
-        <ComponentFixedWrapper position="bottom-right">
-          <IconToggleButton
-            icon={LuPlus}
-            ariaLabel={"Criar novo recurso"}
-            title={"Criar Recurso do evento"}
-            onClick={() => console.log("Acionar Drawer para escolher recurso")}
-            size="xl"
-            variant="filled"
-            scheme={"action"}
-            iconSize={22}
-          />
-        </ComponentFixedWrapper>
+        <ResourceMobileActionsToolbar
+          activeTab={activeTab}
+          onCreateResource={handleCreateEventResource}
+          onAddDisciplineTemplates={openAddDisciplineTemplates}
+        />
       )}
-      <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>
+      <div
+        className={clsx(
+          pageStyles.content,
+          pageStyles.maxWidthContainer,
+          isTabletSmallDown && styles.hasMobileActionsToolbar,
+        )}
+      >
         <AppRouteBreadcrumb
           size="sm"
           variant="red"
@@ -124,11 +155,21 @@ const EditEventResourcesStructure: React.FC = () => {
         <PageSectionHeader
           title={meta.title}
           description={meta.description}
+          presence={
+            !isTabletSmallDown ? (
+              <CollaboratorStack
+                otherActors={otherActiveActors}
+                isSelfActive={isSelfActive}
+                verb="por aqui"
+              />
+            ) : undefined
+          }
           rightContent={
             !isTabletSmallDown ? (
               <ResourceActionsRenderer
                 activeTab={activeTab}
                 onCreateResource={handleCreateEventResource}
+                onAddDisciplineTemplates={openAddDisciplineTemplates}
               />
             ) : undefined
           }

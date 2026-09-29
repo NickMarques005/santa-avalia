@@ -16,7 +16,7 @@ const InvalidRequestFallback: React.FC = () => {
       cta={
         <ButtonLink
           scheme={"admin"}
-          href={CompleteAdminManageUserPaths.REQUESTS}
+          to={CompleteAdminManageUserPaths.REQUESTS}
         >
           Voltar para convites
         </ButtonLink>

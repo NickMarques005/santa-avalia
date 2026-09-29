@@ -14,6 +14,7 @@ import type {
 export interface UseListAdminUsersParams {
   search?: string;
   status?: AdminUserStatus;
+  isEmailVerified?: boolean;
   page?: number;
   limit?: number;
   enabled?: boolean;
@@ -27,6 +28,7 @@ export interface UseListAdminUsersParams {
 export function useListAdminUsers({
   search,
   status,
+  isEmailVerified,
   page = 1,
   limit = 10,
   enabled = true,
@@ -38,7 +40,13 @@ export function useListAdminUsers({
     "admin",
     "users",
     "list",
-    { search: search ?? null, status: status ?? null, page, limit },
+    {
+      search: search ?? null,
+      status: status ?? null,
+      isEmailVerified: isEmailVerified ?? null,
+      page,
+      limit,
+    },
   ] as const;
 
   return useQuery<PaginatedResult<AdminUser>, Error>({
@@ -51,6 +59,7 @@ export function useListAdminUsers({
           limit,
           search: search ?? undefined,
           status: status ?? undefined,
+          isEmailVerified: isEmailVerified ?? undefined,
         },
       }),
     // Mantém o data da query anterior enquanto a nova página carrega.

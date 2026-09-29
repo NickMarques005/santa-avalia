@@ -1,0 +1,50 @@
+// _marquee-selection.scss
+// Estilos globais de tema para o MarqueeSelectionBox (seleção por arrasto de
+// retângulo) — mesma paleta de 10 cores e mesmo padrão BEM já usado em
+// _theme-color-config-card.scss, reaproveitando os hex já tabulados lá
+// (bloco theme-mini-header/theme-mini-button) pra manter consistência visual.
+
+@mixin marquee-selection-theme($color) {
+  border: 1px solid $color;
+  background-color: rgba($color, 0.12);
+}
+
+.marquee-selection-box--blue {
+  @include marquee-selection-theme(#3b82f6);
+}
+
+.marquee-selection-box--purple {
+  @include marquee-selection-theme(#a855f7);
+}
+
+.marquee-selection-box--wine {
+  @include marquee-selection-theme(#ec4899);
+}
+
+.marquee-selection-box--red {
+  @include marquee-selection-theme(#ef4444);
+}
+
+.marquee-selection-box--orange {
+  @include marquee-selection-theme(#ef9144);
+}
+
+.marquee-selection-box--white {
+  @include marquee-selection-theme(#64748b);
+}
+
+.marquee-selection-box--green {
+  @include marquee-selection-theme(#10b981);
+}
+
+.marquee-selection-box--teal {
+  @include marquee-selection-theme(#14b8a6);
+}
+
+.marquee-selection-box--indigo {
+  @include marquee-selection-theme(#6366f1);
+}
+
+.marquee-selection-box--yellow {
+  @include marquee-selection-theme(#f59e0b);
+}

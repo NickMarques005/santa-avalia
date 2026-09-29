@@ -1,0 +1,58 @@
+.card {
+  min-width: 0;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.longValue {
+  max-height: 160px;
+  padding-right: 0.5rem;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.address {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.4;
+}

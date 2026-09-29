@@ -4,7 +4,8 @@ import type { AcademicEvent } from "@/features/events/types/event.types";
 /**
  * Procura **sincronamente** um AcademicEvent em cache do react-query.
  * - queryClient: instância do QueryClient
- * - id: id do evento a procurar
+ * - id: id do evento a procurar (único chamador hoje é useCurrentMyEventService,
+ *   que resolve o evento atual pela rota /:id)
  * - keyPrefix: padrão "events" — procura em queries cujo key comece por esse prefixo (ex: ["events", "my", ...])
  *
  * Retorna AcademicEvent | undefined

@@ -1,0 +1,12 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+// mobile: chips agrupados no início da linha, sem esticar pela largura toda
+.size-sm {
+  gap: 0.375rem;
+}

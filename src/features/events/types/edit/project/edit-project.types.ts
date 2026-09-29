@@ -2,8 +2,10 @@ import {
   ProjectGroupMember,
   ProjectStatus,
 } from "@/features/projects/types/project.types";
-import { DisciplineItem } from "../discipline/discipline.types";
 import { WithAudit } from "@/shared/types/audit/audit.types";
+import { FormStatus } from "@/features/form/types/form.types";
+import { AcademicResponsible, DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import { AttentionMessage } from "@/shared/types/ui/attentionMessage.types";
 
 interface EditProjectItemBase {
   id: string;
@@ -11,10 +13,26 @@ interface EditProjectItemBase {
   description?: string | null;
   avatarUrl?: string;
   status?: ProjectStatus;
+  // Ver ProjectBase.isScheduled (project.types.ts) — real definição de
+  // "Agendado" hoje (publicado + sessão designada), computada no backend.
+  isScheduled?: boolean;
   isPublished: boolean;
   submissionDate?: string | null;
   groupMembers: ProjectGroupMember[];
   compactDisciplines?: DisciplineItem[];
+
+  // Derivado client-side (computeProjectAttentionMessages.helper.ts) — sem
+  // endpoint de "issue"/diagnóstico no backend ainda, ver
+  // progress/RDN-3C-projects-formassignment-backend-requests.md. Alimenta o
+  // HoverManyInfoIconWrap na tabela/grid e o filtro "Em atenção".
+  attentionMessages?: AttentionMessage[];
+
+  // Índices crus de id (não confundir com compactDisciplines/formCount,
+  // que são pra exibição) — necessários pros painéis de vínculo (anexar
+  // disciplina, vincular formulário) saberem o que já está vinculado sem
+  // precisar carregar o detalhe completo de cada projeto da lista.
+  disciplineIds?: string[];
+  formIds?: string[];
 
   // computed fields, resolvidos pelo backend — nunca arrays de ids crus
   avgGrade?: number | null;
@@ -71,3 +89,79 @@ interface EditProjectItemBase {
 }
 
 export type EditProjectItem = WithAudit<EditProjectItemBase>;
+
+// ─────────────────────────────────────────────────────────────────────
+// Tipos de detalhe — só carregados na página de visualização do projeto
+// (GET /events/:eventId/projects/:projectId), nunca numa listagem paginada.
+// ─────────────────────────────────────────────────────────────────────
+
+export interface ProjectDisciplineLink {
+  id: string;
+  name: string;
+  avatarUrl?: string;
+  isTemplate?: boolean;
+  academicResponsibles: AcademicResponsible[];
+}
+
+export interface ProjectAttachment {
+  id: string;
+  name: string;
+  url: string;
+  sizeLabel?: string;
+  uploadedAt?: string;
+}
+
+export interface ProjectActivityLogEntry {
+  id: string;
+  message: string;
+  actorName?: string;
+  actorAvatarUrl?: string;
+  createdAt: string;
+}
+
+// Formulário anexado ao projeto — resumo suficiente pra renderizar o card
+// de "Formulários anexados" sem precisar carregar o EditFormDetail inteiro.
+export interface ProjectFormAttachment {
+  id: string;
+  title: string;
+  status: FormStatus;
+  isPublished: boolean;
+  responsesCount?: number;
+  formSnapshotUrl?: string;
+}
+
+// Estende o item de lista com o que só faz sentido carregar sob demanda:
+// descrição completa, lista cheia de disciplinas vinculadas (não só o
+// preview compacto de EditProjectItem.compactDisciplines), formulários
+// anexados, anexos e atividade recente.
+export type EditProjectDetail = EditProjectItem & {
+  fullDescription?: string;
+  // Não confiar nesse campo vindo populado do GET de detalhe — não há
+  // confirmação de que o backend hidrata isso (ver
+  // progress/RDN-3D-linked-resources-compact-endpoints.md). EditProjectDetailPage
+  // resolve as disciplinas vinculadas por conta própria, buscando
+  // disciplineIds via useListEventDisciplines({ ids }).
+  disciplines?: ProjectDisciplineLink[];
+  forms?: ProjectFormAttachment[];
+  attachments?: ProjectAttachment[];
+  recentActivity?: ProjectActivityLogEntry[];
+};
+
+// Join client-side de FormAssignment (peso/modo de acesso/avaliadores) com
+// os campos de exibição do form (título/status/snapshot) — FormAssignment
+// só carrega formId, não tem esses campos embutidos, então
+// mapFormAssignmentsToProjectFormAssignmentView cruza com a listagem de
+// forms do evento (useListEventForms) por id. Substitui
+// ProjectFormAttachment em ProjectFormsSection (que não tinha noção de
+// FormAssignment nenhuma).
+export interface ProjectFormAssignmentView {
+  assignmentId: string;
+  formId: string;
+  formTitle: string;
+  formStatus: FormStatus;
+  formSnapshotUrl?: string;
+  accessMode: "restricted" | "open";
+  relativeWeight?: number | null;
+  gradedEvaluatorsCount: number;
+  gradedEvaluators: { userId: string; name: string; avatarUrl?: string }[];
+}

@@ -4,4 +4,5 @@ export interface RecentlyUsedTemplatesSliderProps {
   items: BaseTemplateItem[];
   loading?: boolean;
   onOpen?: (item: BaseTemplateItem) => void;
+  onUseInEvent?: (item: BaseTemplateItem) => void;
 }

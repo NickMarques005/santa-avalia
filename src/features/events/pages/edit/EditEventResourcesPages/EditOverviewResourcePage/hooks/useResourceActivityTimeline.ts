@@ -1,12 +1,11 @@
-import { useMemo, useState, useCallback } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   ResourceActivityChartPoint,
-  ResourceActivityEvent,
   ResourceActivityPeriodKey,
 } from "@/features/events/types/edit/resource/resource-activity.types";
-import { resourceActivityRecordsMock } from "@/features/events/mocks/resourceActivityMockData";
 import { RESOURCE_ACTIVITY_PERIOD_TOTAL_LABEL } from "@/features/events/constants/eventResourceActivity.options";
 import { groupResourceActivityByPeriod } from "@/features/events/helpers/groupResourceActivityByPeriod";
+import { useGetResourceActivityTimeline } from "@/features/activities/services/useGetResourceActivityTimeline.api";
 
 interface UseResourceActivityTimelineReturn {
   points: ResourceActivityChartPoint[];
@@ -17,47 +16,35 @@ interface UseResourceActivityTimelineReturn {
   isLoading: boolean;
 }
 
+// GET /events/:id/resource-activity?period=... — lista plana, o backend não
+// precisa mais de eventStartAt aproximado pro período "all" (RDN §6).
 export function useResourceActivityTimeline(
+  eventId: string,
   initialPeriod: ResourceActivityPeriodKey = "last7days",
-  // Data de início real do evento — usada só pelo período "all". Se omitida,
-  // cai pro registro de atividade mais antigo disponível (aproximação
-  // razoável enquanto não conectamos ao AcademicEvent.createdAt real).
-  eventStartAt?: string,
 ): UseResourceActivityTimelineReturn {
-  const [period, setPeriod] =
-    useState<ResourceActivityPeriodKey>(initialPeriod);
-  const [isLoading] = useState(false);
+  const [period, setPeriod] = useState<ResourceActivityPeriodKey>(initialPeriod);
 
-  const resolvedEventStartAt = useMemo(() => {
-    if (eventStartAt) return eventStartAt;
-    const earliest = resourceActivityRecordsMock.reduce<string | null>(
-      (min, r) => {
-        if (!min || r.occurredAt < min) return r.occurredAt;
-        return min;
-      },
-      null,
+  const { data, isLoading } = useGetResourceActivityTimeline({ eventId, period });
+  const records = useMemo(() => data?.records ?? [], [data]);
+
+  // groupResourceActivityByPeriod só usa eventStartAt pra saber onde começar
+  // os buckets de "all" — o backend não filtra mais por data nesse período
+  // (RDN §6), então basta o registro mais antigo já devolvido, sem precisar
+  // de nenhuma aproximação de data de criação do evento.
+  const eventStartAt = useMemo(() => {
+    if (period !== "all" || records.length === 0) return undefined;
+    return records.reduce(
+      (min, r) => (r.occurredAt < min ? r.occurredAt : min),
+      records[0].occurredAt,
     );
-    return earliest ?? new Date().toISOString();
-  }, [eventStartAt]);
-
-  // Substituir por: GET /events/:id/resource-activity?period=... quando
-  // o backend existir. Por ora a "requisição" é síncrona (mock em memória),
-  // então não há necessidade real de loading/cache — mantido como stub caso
-  // isso mude.
-  const records: ResourceActivityEvent[] = resourceActivityRecordsMock;
+  }, [records, period]);
 
   const points = useMemo(
-    () =>
-      groupResourceActivityByPeriod(records, period, {
-        eventStartAt: resolvedEventStartAt,
-      }),
-    [records, period, resolvedEventStartAt],
+    () => groupResourceActivityByPeriod(records, period, { eventStartAt }),
+    [records, period, eventStartAt],
   );
 
-  const total = useMemo(
-    () => points.reduce((sum, p) => sum + p.count, 0),
-    [points],
-  );
+  const total = useMemo(() => points.reduce((sum, p) => sum + p.count, 0), [points]);
 
   const handleSetPeriod = useCallback((next: ResourceActivityPeriodKey) => {
     setPeriod(next);

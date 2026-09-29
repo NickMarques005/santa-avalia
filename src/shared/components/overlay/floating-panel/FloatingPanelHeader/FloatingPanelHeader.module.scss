@@ -1,24 +1,50 @@
+$header-padding-x: 24px;
+$header-padding-x-tablet: 20px;
 
 .header {
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding: 24px 24px 20px 24px;
-  border-bottom: 1px solid #e5e7eb;
+  padding: 24px $header-padding-x 20px $header-padding-x;
   flex-shrink: 0;
   gap: 0.75rem;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: #e5e7eb;
+  }
 }
 
 .headerTop {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   margin-bottom: 0.5rem;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+  line-height: 1.1;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 0.35rem;
+  }
 }
 
 .headerTitleContainer {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  min-width: 0;
 }
 
 .title {
@@ -31,7 +57,20 @@
 .subtitle {
   margin: 0;
   font-size: 14px;
-  color: #5f6368;
+  color: #6b7280;
+}
+
+// tamanho reduzido pra headers secundários/aninhados (ex: sidebar de
+// configuração dentro de um FloatingPanel maior) — mantém o mesmo padding e
+// separador, só encolhe título/subtítulo pra dar menos ênfase visual.
+.size-sm {
+  .title {
+    font-size: 17px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
 }
 
 .metaInfo {
@@ -71,7 +110,7 @@
 
 @include is-tablet-small-down {
   .header {
-    padding: 20px 20px 16px 20px;
+    padding: 20px $header-padding-x-tablet 16px $header-padding-x-tablet;
   }
 
   .title {

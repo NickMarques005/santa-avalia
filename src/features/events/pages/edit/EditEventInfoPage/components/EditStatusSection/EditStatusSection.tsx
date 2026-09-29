@@ -19,6 +19,7 @@ import {
   MdWarning,
 } from "react-icons/md";
 import { FaFlag, FaStar } from "react-icons/fa6";
+import { LuArchive } from "react-icons/lu";
 
 interface EditStatusSectionProps {
   currentEvent: AcademicEvent;
@@ -34,6 +35,11 @@ const STATUS_CONFIG: Record<EventStatus, StatusConfig> = {
   draft: { label: "Em desenvolvimento", color: "#64748b" },
 };
 
+// Mesmo tom âmbar/sépia do EventStatusBadge — arquivado é ortogonal ao
+// EventStatus, mas sobrescreve o Card 2 enquanto ativo (mais relevante de
+// comunicar que o status "congelado" por baixo).
+const ARCHIVED_STATUS_CONFIG: StatusConfig = { label: "Arquivado", color: "#5c4423" };
+
 const VISIBILITY_CONFIG: Record<
   EventVisibility,
   { label: string; icon: React.ElementType; description: string }
@@ -42,6 +48,11 @@ const VISIBILITY_CONFIG: Record<
     label: "Público",
     icon: MdPublic,
     description: "Visível para todos",
+  },
+  internal: {
+    label: "Interno",
+    icon: MdPublic,
+    description: "Vísivel para todos que forem autenticados."
   },
   private: {
     label: "Privado",
@@ -59,6 +70,7 @@ const EditStatusSection: React.FC<EditStatusSectionProps> = ({
   currentEvent,
 }) => {
   const { isMobileLargeDown } = useResponsive();
+  const cardIconSize = isMobileLargeDown ? 16 : 20;
   const { mode, countdown } = useEventCountdown(
     currentEvent?.period?.startDate ?? null,
     currentEvent?.period?.endDate ?? null,
@@ -68,9 +80,13 @@ const EditStatusSection: React.FC<EditStatusSectionProps> = ({
     (isPublished ? "upcoming" : "draft")) as EventStatus;
   const visibilityKey = (currentEvent?.settings?.visibility ??
     "private") as EventVisibility;
-  const showCountdown = statusKey === "in_progress" || statusKey === "upcoming";
+  const isArchived = !!currentEvent?.isArchived;
+  const showCountdown =
+    !isArchived && (statusKey === "in_progress" || statusKey === "upcoming");
   const isCancelled = statusKey === "cancelled";
-  const statusInfo = STATUS_CONFIG[statusKey] ?? STATUS_CONFIG.draft;
+  const statusInfo = isArchived
+    ? ARCHIVED_STATUS_CONFIG
+    : (STATUS_CONFIG[statusKey] ?? STATUS_CONFIG.draft);
   const visibilityInfo =
     VISIBILITY_CONFIG[visibilityKey] ?? VISIBILITY_CONFIG.private;
   const VisibilityIcon = visibilityInfo.icon;
@@ -98,9 +114,9 @@ const EditStatusSection: React.FC<EditStatusSectionProps> = ({
           <div className={styles.card}>
             <div className={styles.cardIconBox}>
               {isPublished ? (
-                <FaFlag size={20} color="currentColor" />
+                <FaFlag size={cardIconSize} color="currentColor" />
               ) : (
-                <MdEditSquare size={20} color="currentColor" />
+                <MdEditSquare size={cardIconSize} color="currentColor" />
               )}
             </div>
             <div className={styles.cardBody}>
@@ -122,7 +138,11 @@ const EditStatusSection: React.FC<EditStatusSectionProps> = ({
           {/* Card 2 — Status do Evento */}
           <div className={styles.card}>
             <div className={styles.cardIconBox}>
-              <FaStar size={20} color="currentColor" />
+              {isArchived ? (
+                <LuArchive size={cardIconSize} color="currentColor" />
+              ) : (
+                <FaStar size={cardIconSize} color="currentColor" />
+              )}
             </div>
             <div className={styles.cardBody}>
               <span className={styles.cardLabel}>Status do Evento</span>
@@ -132,13 +152,16 @@ const EditStatusSection: React.FC<EditStatusSectionProps> = ({
               >
                 {statusInfo.label}
               </span>
+              {isArchived && (
+                <span className={styles.cardSub}>Somente leitura</span>
+              )}
             </div>
           </div>
 
           {/* Card 3 — Visibilidade */}
           <div className={styles.card}>
             <div className={styles.cardIconBox}>
-              <VisibilityIcon size={20} color="currentColor" />
+              <VisibilityIcon size={cardIconSize} color="currentColor" />
             </div>
             <div className={styles.cardBody}>
               <span className={styles.cardLabel}>Visibilidade</span>
@@ -154,7 +177,7 @@ const EditStatusSection: React.FC<EditStatusSectionProps> = ({
           {/* Card 4 — Última Publicação */}
           <div className={styles.card}>
             <div className={styles.cardIconBox}>
-              <MdSchedule size={20} color="currentColor" />
+              <MdSchedule size={cardIconSize} color="currentColor" />
             </div>
             <div className={styles.cardBody}>
               <span className={styles.cardLabel}>Última Publicação</span>

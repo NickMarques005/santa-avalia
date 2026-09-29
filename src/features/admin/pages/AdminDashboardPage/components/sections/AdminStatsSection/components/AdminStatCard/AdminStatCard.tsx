@@ -37,7 +37,7 @@ const AdminStatCard: React.FC<AdminStatCardItem> = ({
                 variant={isBlue ? "glass" : "outline"}
                 scheme={isBlue ? "white" : "neutral"}
                 style={{ width: "100%" }}
-                href={actionLink}
+                to={actionLink}
             >
                 {actionLabel}
                 <MdArrowOutward size={16} />

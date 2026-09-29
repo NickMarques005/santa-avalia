@@ -25,6 +25,7 @@ const FormBuilderEditSelectionProvider: React.FC<
     const selectEditRangeStore = useFormBuilderStore((s) => s.selectEditRange);
     const clearEditSelectionStore = useFormBuilderStore((s) => s.clearEditSelection);
     const selectAllForEditStore = useFormBuilderStore((s) => s.selectAllForEdit);
+    const setEditSelectionStore = useFormBuilderStore((s) => s.setEditSelection);
     const isEditSelectedStore = useFormBuilderStore((s) => s.isEditSelected);
     const getEditSelectedCountStore = useFormBuilderStore((s) => s.getEditSelectedCount);
     const getEditSelectedItemsStore = useFormBuilderStore((s) => s.getEditSelectedItems);
@@ -84,6 +85,13 @@ const FormBuilderEditSelectionProvider: React.FC<
         [selectAllForEditStore]
     );
 
+    const setEditSelection = useCallback(
+        (items: SelectedBuilderItem[]) => {
+            setEditSelectionStore(items);
+        },
+        [setEditSelectionStore]
+    );
+
     const isEditSelected = useCallback(
         (itemId: string) => {
             return isEditSelectedStore(itemId);
@@ -129,6 +137,7 @@ const FormBuilderEditSelectionProvider: React.FC<
             // Select all
             selectAllForEdit,
             selectAllInSection,
+            setEditSelection,
 
             // Queries
             isEditSelected,
@@ -152,6 +161,7 @@ const FormBuilderEditSelectionProvider: React.FC<
             clearEditSelection,
             selectAllForEdit,
             selectAllInSection,
+            setEditSelection,
             isEditSelected,
             getEditSelectedCount,
             getEditSelectedItems,

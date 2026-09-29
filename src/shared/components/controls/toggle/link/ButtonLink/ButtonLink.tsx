@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { Link as RouterLink } from "react-router-dom";
 import styles from "./ButtonLink.module.scss";
 import { ButtonLinkProps } from "@/shared/types/components/toggle.types";
+import { BUTTON_ICON_SIZE } from "@/shared/constants/controls/control-size.constants";
 
 const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
   (
@@ -15,8 +16,10 @@ const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
       iconOnly = false,
       leftIcon: LeftIcon,
       rightIcon: RightIcon,
+      iconSize,
       external = false,
       width,
+      height,
       style,
       className,
       "aria-label": ariaLabel,
@@ -26,9 +29,11 @@ const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
   ) => {
     const isIconOnly = iconOnly && (LeftIcon || RightIcon);
     const isBlock = variant === "block";
+    const resolvedIconSize = iconSize ?? BUTTON_ICON_SIZE[size];
 
     const cssVars = {
       ...(width && { width: typeof width === "number" ? `${width}px` : width }),
+      ...(height && { height: typeof height === "number" ? `${height}px` : height }),
       ...style,
     } as React.CSSProperties;
 
@@ -46,10 +51,7 @@ const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
       <span className={styles.content}>
         {LeftIcon && (
           <span className={styles.iconLeft} aria-hidden="true">
-            <LeftIcon
-              size={size === "sm" ? 18 : size === "md" ? 20 : 24}
-              color={"currentColor"}
-            />
+            <LeftIcon size={resolvedIconSize} color={"currentColor"} />
           </span>
         )}
         {!isIconOnly && children && (
@@ -57,10 +59,7 @@ const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
         )}
         {RightIcon && (
           <span className={styles.iconRight} aria-hidden="true">
-            <RightIcon
-              size={size === "sm" ? 18 : size === "md" ? 20 : 24}
-              color={"currentColor"}
-            />
+            <RightIcon size={resolvedIconSize} color={"currentColor"} />
           </span>
         )}
       </span>

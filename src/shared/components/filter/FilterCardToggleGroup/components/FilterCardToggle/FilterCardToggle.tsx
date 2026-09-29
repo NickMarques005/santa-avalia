@@ -11,6 +11,7 @@ function FilterCardToggle<T extends string>({
   theme = "dark",
 }: FilterCardToggleProps<T>) {
   const Icon = option.icon;
+  const hasIllustration = Boolean(option.illustration);
 
   return (
     <button
@@ -27,10 +28,20 @@ function FilterCardToggle<T extends string>({
         {count !== undefined && <h2 className={styles.count}>{count}</h2>}
       </div>
 
-      {Icon && (
-        <span className={styles.iconWrap}>
-          <Icon active={isActive} />
+      {hasIllustration ? (
+        <span className={styles.illustrationWrap}>
+          <img
+            src={option.illustration as string}
+            alt=""
+            className={styles.illustrationImg}
+          />
         </span>
+      ) : (
+        Icon && (
+          <span className={styles.iconWrap}>
+            <Icon active={isActive} />
+          </span>
+        )
       )}
     </button>
   );

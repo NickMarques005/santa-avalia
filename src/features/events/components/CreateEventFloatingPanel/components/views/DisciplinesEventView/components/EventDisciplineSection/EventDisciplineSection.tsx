@@ -3,7 +3,7 @@ import { generateFakeId } from "@/shared/utils/id/generateFakeId";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import { FcGraduationCap } from "react-icons/fc";
 import { EventDisciplineSectionProps } from "./types";
-import { Discipline } from "@/features/disciplines/types/discipline.types";
+import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
 import DisciplineInput from "./components/DisciplineInput";
 import styles from "./EventDisciplineSection.module.scss";
 import ContentGroup from "@/shared/components/composition/group/ContentGroup";
@@ -34,7 +34,7 @@ const EventDisciplineSection: React.FC<EventDisciplineSectionProps> = ({
     setStaged([]);
   };
 
-  const handleRemoveDiscipline = (d: Discipline) => {
+  const handleRemoveDiscipline = (d: DisciplineItem) => {
     if (typeof remove === "function") remove(d.id);
   };
 

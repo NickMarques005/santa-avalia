@@ -1,0 +1,205 @@
+import { AcademicEvent } from "./event.types";
+import { EventPeriod } from "@/shared/types/features/period/period.types";
+
+// Payload de PATCH /events/:id/info — nomes de location divergem de propósito do
+// tipo de domínio EventLocation (latitude/longitude): o backend espera lat/lng.
+// O rename acontece só na borda, em mapEditEventInfoFormToPayload.
+export interface UpdateEventLocationPayload {
+  name?: string;
+  address?: string;
+  latitude?: number;
+  longitude?: number;
+}
+
+// null limpa a referência da imagem no evento (e libera o asset no Cloudinary).
+export type UpdateEventImagePayload = { url: string; imageId: string | null } | null;
+
+// Mesmo shape de EventPeriod — todos os campos opcionais no PATCH parcial.
+export type UpdateEventPeriodPayload = Partial<EventPeriod>;
+
+export interface UpdateEventInfoPayload {
+  name?: string;
+  shortDescription?: string;
+  description?: string;
+  period?: UpdateEventPeriodPayload;
+  location?: UpdateEventLocationPayload;
+  image?: UpdateEventImagePayload;
+}
+
+// Kinds discriminados na room event:{id} — só "info" tem emissor no backend por
+// enquanto; os demais chegam nas próximas tarefas (1.2/1.3/1.4).
+export type EventSocketKind =
+  | "info"
+  | "member"
+  | "resource"
+  | "settings"
+  | "lifecycle"
+  | "activity"
+  | "task";
+
+export interface EventInfoSocketPayload {
+  kind: "info";
+  eventId: string;
+  updatedAt: string;
+  updatedById: string;
+  event: AcademicEvent;
+}
+
+export interface EventLifecycleSocketPayload {
+  kind: "lifecycle";
+  subType:
+    | "archived"
+    | "unarchived"
+    | "deleted"
+    // RDN Evento em Andamento §6 — subtipos do modo live (nomes a confirmar
+    // com backend, ver RDN §11.1).
+    | "event-started"
+    | "event-completed"
+    | "extended"
+    | "unpublished"
+    | "cancelled"
+    | "uncancelled";
+  eventId: string;
+  updatedAt: string;
+  updatedById: string;
+  // ausente quando subType === "deleted" — o front redireciona pra fora do
+  // evento nesse caso, não precisa do documento atualizado.
+  event?: AcademicEvent;
+}
+
+export interface EventSettingsSocketPayload {
+  kind: "settings";
+  // grupos de topo alterados nesse PATCH (RDN 1.3) — usado como base pra uma
+  // futura invalidação seletiva; por ora o merge no client é sempre "settings"
+  // inteiro, então groups fica disponível mas não é obrigatório consumir.
+  groups: string[];
+  eventId: string;
+  updatedAt: string;
+  updatedById: string;
+  event: AcademicEvent;
+}
+
+export type EventMemberSocketSubType =
+  | "entry_request_created"
+  | "entry_request_resolved"
+  | "entry_invite_sent"
+  | "entry_invite_resolved"
+  | "member_added"
+  | "member_removed"
+  | "organizer_assigned"
+  | "organizer_unassigned";
+
+export interface EventMemberSocketPayload {
+  kind: "member";
+  subType: EventMemberSocketSubType;
+  eventId: string;
+  updatedAt: string;
+  updatedById: string;
+  memberId?: string;
+  invitationId?: string;
+  // presente na maioria dos subtypes (traz organizerIds/memberIds atualizados);
+  // não depender dele pra invalidação — a lista de membros/convites é
+  // refeita via query invalidation, não merge de cache.
+  event?: AcademicEvent;
+}
+
+// RDN Tarefa 3 — cobre CRUD de projetos/disciplinas/forms/form-assignments
+// (e, futuramente, occurrence). "discipline" é o único resourceType com
+// emissor tratado no frontend por enquanto; os demais chegam nas próximas
+// fases (Forms/Projetos/FormAssignment).
+export type EventResourceType =
+  | "discipline"
+  | "form"
+  | "project"
+  | "form_assignment"
+  | "occurrence"
+  | "session"
+  | "evaluation"
+  | "task";
+
+export type EventResourceSubType =
+  | "discipline_created"
+  | "discipline_updated"
+  | "discipline_deleted"
+  | "form_created"
+  | "form_updated"
+  | "form_deleted"
+  | "form_published"
+  | "form_archived"
+  | "form_restored"
+  | "project_created"
+  | "project_updated"
+  | "project_deleted"
+  | "project_published"
+  | "project_unpublished"
+  | "project_status_changed"
+  | "form_assignment_created"
+  | "form_assignment_updated"
+  | "form_assignment_deleted"
+  | "occurrence_projects_assigned"
+  | "session_updated"
+  | "session_assignment_changed"
+  | "sessions_regenerated"
+  | "evaluation_status_changed"
+  | "task_created"
+  | "task_updated"
+  | "task_status_changed"
+  | "task_completed"
+  | "task_deleted"
+  | "task_assigned";
+
+export interface EventResourceSocketPayload {
+  kind: "resource";
+  subType: EventResourceSubType;
+  resourceType: EventResourceType;
+  resourceId: string;
+  eventId: string;
+  updatedAt: string;
+  updatedById: string;
+  // presente na maioria dos subtypes (ausente em "*_deleted") — não depender
+  // dele pra invalidação, listas em página são refeitas via query
+  // invalidation, não merge de cache (mesmo padrão do kind "member").
+  data?: unknown;
+}
+
+/**
+ * `kind: "task"` — conquistas do checklist automático de progresso do evento
+ * (EventMainTask, `useGetEventProgress`/`EventMainTasksSection`). Sem
+ * relação com `resourceType:"task"` acima, que é CRUD de tarefa manual
+ * (ManualTask) — famílias separadas, mesmo slot de `kind` reservado desde
+ * sempre (ver comentário de `EventSocketKind`).
+ */
+export type EventMainTaskSocketSubType = "main_task_completed" | "main_task_phase_completed";
+
+export type EventMainTaskSocketData =
+  | { key: string } // EventMainTaskKey — string aqui pra não acoplar a event-task.types
+  | { phase: number; nextPhase: number | null };
+
+export interface EventMainTaskSocketPayload {
+  kind: "task";
+  subType: EventMainTaskSocketSubType;
+  eventId: string;
+  updatedAt: string;
+  updatedById: string;
+  data: EventMainTaskSocketData;
+}
+
+// União solta para os kinds ainda não implementados — permite switch/default
+// sem quebrar em tipo desconhecido quando eles começarem a chegar.
+export type EventSocketUpdatePayload =
+  | EventInfoSocketPayload
+  | EventLifecycleSocketPayload
+  | EventSettingsSocketPayload
+  | EventMemberSocketPayload
+  | EventResourceSocketPayload
+  | EventMainTaskSocketPayload
+  | {
+      kind: Exclude<
+        EventSocketKind,
+        "info" | "lifecycle" | "settings" | "member" | "resource" | "task"
+      >;
+      eventId: string;
+      updatedAt: string;
+      updatedById: string;
+      [key: string]: unknown;
+    };

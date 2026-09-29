@@ -1,0 +1,388 @@
+
+$accent: #c9273e;
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.1fr;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.panel {
+  background-color: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 18px;
+  padding: 1.25rem 1.375rem;
+}
+
+.cardTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* --- Avaliações do evento --- */
+
+.evaluationsCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.evaluationsMain {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.evaluationsBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.evaluationsHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.evaluationsSubtitle {
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.completionCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.completionPct {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.completionLabel {
+  font-size: 0.66rem;
+  color: #6b7280;
+}
+
+.progressTrack {
+  height: 7px;
+  border-radius: 999px;
+  background-color: #f1f2f4;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: $accent;
+  transition: width 240ms ease;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.legendRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legendLabel {
+  flex: 1;
+}
+
+.legendValue {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.statusBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-height: 0;
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+}
+
+.statusBannerIconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.statusBannerBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.statusBannerTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.statusBannerDescription {
+  font-size: 0.76rem;
+  color: #6b7280;
+  line-height: 1.35;
+}
+
+/* --- Cobertura do evento --- */
+
+.coverageCard {
+  display: flex;
+  flex-direction: column;
+
+  > .cardTitle {
+    margin-bottom: 0.9rem;
+  }
+}
+
+.coverageRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.8rem 0;
+
+  &:first-of-type {
+    padding-top: 0;
+  }
+
+  &:last-of-type {
+    padding-bottom: 0;
+  }
+
+  &:not(:last-of-type) {
+    border-bottom: 1px solid #f1f2f4;
+  }
+}
+
+.coverageIconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+}
+
+.coverageBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.coverageLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.coverageValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.15;
+
+  small {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #9ca3af;
+    margin-left: 0.15rem;
+  }
+}
+
+.coverageSub {
+  font-size: 0.74rem;
+  color: #9ca3af;
+}
+
+.coverageProgressTrack {
+  margin-top: 0.4rem;
+  height: 5px;
+  border-radius: 999px;
+  background-color: #e6f4ea;
+  overflow: hidden;
+}
+
+.coverageProgressFill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: #16a34a;
+  transition: width 240ms ease;
+}
+
+/* --- Análises avançadas --- */
+
+.analysisCard {
+  display: flex;
+  flex-direction: column;
+
+  > .cardTitle {
+    margin-bottom: 0.6rem;
+  }
+}
+
+.analysisList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.analysisRow {
+  display: flex;
+  align-items: stretch;
+  gap: 0.7rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.6rem 0.5rem;
+  border: none;
+  border-radius: 12px;
+  background-color: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+
+  &:hover {
+    background-color: color-mix(in srgb, $accent 6%, #ffffff);
+
+    .analysisIconWrap {
+      background-color: $accent;
+      color: #fff;
+    }
+
+    .analysisLabel {
+      color: $accent;
+    }
+
+    .analysisArrow {
+      color: $accent;
+      transform: translateX(2px);
+    }
+  }
+}
+
+.analysisIconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  align-self: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: #f3f4f6;
+  color: #4b5563;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.analysisBody {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.analysisLabel {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #1f2937;
+  transition: color 200ms ease;
+}
+
+.analysisDescription {
+  font-size: 0.73rem;
+  color: #9ca3af;
+  line-height: 1.3;
+}
+
+.analysisArrow {
+  flex-shrink: 0;
+  align-self: center;
+  color: #c7ccd4;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+@media (max-width: 1224px){
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analysisCard {
+    grid-column: 1 / -1;
+  }
+
+  .analysisList {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .analysisRow {
+    flex: 1 1 calc(50% - 0.25rem);
+    height: auto;
+  }
+}
+
+@media (max-width: 715px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .analysisCard {
+    grid-column: auto;
+  }
+
+  .analysisList {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .analysisRow {
+    flex: initial;
+  }
+
+  .panel {
+    padding: 1rem 1.1rem;
+    border-radius: 16px;
+  }
+
+  .evaluationsMain {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .evaluationsBody {
+    width: 100%;
+  }
+}

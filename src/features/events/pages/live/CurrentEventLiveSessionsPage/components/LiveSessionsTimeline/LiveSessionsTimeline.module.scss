@@ -1,0 +1,207 @@
+.outer {
+  position: relative; // ancora .loadingOverlay (ver mais abaixo)
+  width: 100%;
+  overflow-x: auto;
+  padding: 1.25rem 0 0.5rem;
+  @include thin-scrollbar;
+}
+
+.mount {
+  width: 100%;
+  // Altura sempre explícita (ver `mountHeightPx` no componente, atualizada
+  // ao vivo a partir da altura real do `.vis-timeline`) — nunca "auto". É
+  // essa transition que transforma qualquer mudança de altura (troca de
+  // dia, card ganhando/perdendo linha etc) numa animação suave em vez de um
+  // salto ("tilt") de um valor pro outro.
+  transition: height 260ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// Cobre `.outer` durante a troca de dia (ver `isDayTransitioning` no
+// componente) — esconde o redesenho real do vis-timeline (remoção dos itens
+// do dia velho, adição dos novos, reempilhamento, incluindo a altura
+// intermediária enquanto ela ainda está se ajustando — ver `.mount` acima)
+// até o dia novo estar pronto. Sempre montado (ver o componente): só a
+// classe `.loadingOverlayVisible` entra/sai, pra poder fazer fade nos dois
+// sentidos em vez de aparecer/desaparecer num "pop" instantâneo.
+.loadingOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-surface;
+  border-radius: 10px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.loadingOverlayVisible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+// Entrada escalonada dos cards (ver `chronologicalOrder`/`--item-enter-delay`
+// no componente) — aplicada uma vez por item, na primeira vez que ele é
+// criado pelo vis-timeline (troca de dia ou sessão nova aparecendo).
+.itemEnter {
+  animation: liveSessionsTimelineItemEnter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--item-enter-delay, 0ms);
+}
+
+@keyframes liveSessionsTimelineItemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+:global(.vis-timeline) {
+  border: none;
+  overflow: visible !important;
+  font-family: inherit;
+  // O vis-timeline sempre registra um Hammer.js "pan" recognizer no elemento
+  // raiz (independente de `moveable`, que só desativa o HANDLER do pan, não
+  // o recognizer em si) e, a partir dele, seta inline `touch-action: pan-y`
+  // nesse elemento pra reservar o gesto horizontal pra si (ver TouchAction
+  // do Hammer). Como `moveable:false` faz esse handler não fazer nada, o
+  // resultado é um gesto de arrastar horizontal que não move nem o
+  // vis-timeline nem o scroll nativo do `.outer` — trava o touch. Um
+  // `!important` aqui vence esse inline style (author !important > inline
+  // normal, mesmo o Hammer resetando o inline a cada redraw) e devolve o
+  // gesto horizontal pro scroll nativo do `.outer`. Reforço via CSS — o
+  // desligamento de verdade dos reconhecedores pan/swipe/pinch é feito via
+  // JS logo após criar a instância (ver o componente).
+  touch-action: pan-x pan-y !important;
+}
+
+:global(.vis-panel) {
+  border: none;
+  // Reforço do mesmo problema tratado acima em `.vis-timeline`, mas pro
+  // painel de conteúdo (`.vis-panel.vis-center`) — o ItemSet interno do
+  // vis-timeline registra seu PRÓPRIO Hammer manager nesse painel (separado
+  // do hammer do root), e sendo ele ANCESTRAL direto dos cards, seu
+  // touch-action prevalece sobre o do `.vis-timeline` mesmo com este mais
+  // permissivo (touch-action efetivo = interseção de TODOS os ancestrais,
+  // não só o mais próximo). O desligamento de verdade dos reconhecedores
+  // desse segundo hammer é feito via JS (ver o componente); isso aqui é só
+  // reforço via CSS, igual ao de `.vis-timeline`.
+  touch-action: pan-x pan-y !important;
+}
+
+:global(.vis-panel.vis-center),
+:global(.vis-panel.vis-top),
+:global(.vis-panel.vis-bottom),
+:global(.vis-background) {
+  overflow: visible !important;
+}
+
+// O vis-timeline aplica um `transform: translateY(...)` inline no
+// `.vis-content` do centro (scroll vertical interno) — e esse elemento já é
+// `position: relative`, então o transform cria um stacking context novo ali.
+// Isso "prende" o z-index dos `.vis-item` (abaixo) dentro desse contexto: por
+// fora, o box inteiro do `.vis-content` passa a competir com o
+// `.vis-current-time` como se fosse z-index:auto, e o z-index:1 (positivo,
+// explícito) do current-time sempre vence, não importa o z-index do item.
+// Elevando o PAINEL (`.vis-panel.vis-center`, irmão do painel que contém o
+// current-time) resolve a comparação um nível acima, fora da armadilha.
+:global(.vis-panel.vis-center) {
+  z-index: 2;
+}
+
+// Linhas verticais de fundo (uma por hora, atravessando todas as sessões) —
+// não existiam no design original, então ficam desligadas.
+:global(.vis-panel.vis-background .vis-grid) {
+  display: none;
+}
+
+// Régua de horas (topo)
+:global(.vis-time-axis.vis-foreground) {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+:global(.vis-time-axis .vis-text) {
+  color: $color-muted;
+  font-size: 0.7rem;
+  padding: 0 0 4px;
+}
+
+:global(.vis-time-axis .vis-grid.vis-minor) {
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+:global(.vis-current-time) {
+  width: 0;
+  background: none;
+  border-left: 2px dashed $color-primary-light;
+  z-index: 1 !important;
+  pointer-events: none;
+
+  &::after {
+    content: "Agora";
+    position: absolute;
+    top: -4px;
+    left: 0;
+    transform: translate(-50%, -100%);
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: $color-primary-light;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
+
+:global(.vis-item) {
+  z-index: 2;
+}
+
+:global(.vis-item),
+:global(.vis-item.vis-range),
+:global(.vis-item.vis-box),
+:global(.vis-item.vis-readonly),
+:global(.vis-item.vis-editable),
+:global(.vis-item.vis-selected),
+:global(.vis-item.vis-range.vis-readonly) {
+  border: none !important;
+  border-width: 0 !important;
+  background: none !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+:global(.vis-item .vis-item-overflow) {
+  overflow: visible !important;
+}
+
+:global(.vis-item .vis-item-content),
+:global(.vis-item.vis-range .vis-item-content),
+:global(.vis-item.vis-box .vis-item-content) {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0;
+  white-space: normal;
+}

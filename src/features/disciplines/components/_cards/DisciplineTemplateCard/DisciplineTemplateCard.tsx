@@ -1,8 +1,9 @@
 import React from "react";
+import clsx from "clsx";
 import { TbCube } from "react-icons/tb";
 import { FaGraduationCap } from "react-icons/fa6";
 import { LuPlus } from "react-icons/lu";
-import Button from "@/shared/components/controls/toggle/button/Button";
+import HoverExpandButton from "@/shared/components/controls/toggle/button/HoverExpandButton";
 import styles from "./DisciplineTemplateCard.module.scss";
 import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
 
@@ -19,7 +20,7 @@ const DisciplineTemplateCard: React.FC<DisciplineTemplateCardProps> = ({
 }) => (
   <div className={styles.card}>
     <div className={styles.iconWrapper}>
-      <div className={styles.icon}>
+      <div className={clsx(styles.icon, !template.avatarUrl && styles.iconFallback)}>
         {template.avatarUrl ? (
           <img
             src={template.avatarUrl}
@@ -45,17 +46,16 @@ const DisciplineTemplateCard: React.FC<DisciplineTemplateCardProps> = ({
       )}
     </div>
 
-    <Button
+    <HoverExpandButton
+      icon={LuPlus}
+      label="Adicionar"
       variant="outline"
       scheme="primary"
-      size="sm"
-      leftIcon={LuPlus}
+      size="xs"
       onClick={() => onAdd?.(template)}
       disabled={isAdding}
       className={styles.addButton}
-    >
-      Adicionar
-    </Button>
+    />
   </div>
 );
 

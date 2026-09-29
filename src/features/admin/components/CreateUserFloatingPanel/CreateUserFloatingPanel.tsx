@@ -1,18 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import clsx from "clsx";
-import {
-  LuX,
-  LuShieldCheck,
-  LuUser,
-  LuMail,
-  LuAtSign,
-  LuLock,
-  LuEyeClosed,
-  LuEye,
-} from "react-icons/lu";
+import { LuX, LuShieldCheck, LuUser, LuMail, LuAtSign } from "react-icons/lu";
 import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { APP_ROLE_KEYS, ROLE_LABELS } from "@/shared/types/auth/userRole.types";
@@ -23,26 +13,7 @@ import FormField from "@/shared/components/form/FormField";
 import FormInputField from "@/shared/components/controls/input/FormInputField";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
-import CheckboxRow from "@/shared/components/controls/toggle/checkbox/CheckboxRow";
-
-const createUserSchema = z.object({
-  name: z
-    .string()
-    .min(2, "Nome deve ter ao menos 2 caracteres")
-    .max(80, "Nome muito longo"),
-  username: z
-    .string()
-    .min(3, "Username deve ter ao menos 3 caracteres")
-    .max(40, "Username muito longo")
-    .regex(/^[a-z0-9_.-]+$/, "Apenas letras minúsculas, números, _ . e -"),
-  email: z.string().email("Email inválido"),
-  password: z
-    .string()
-    .min(8, "Senha deve ter ao menos 8 caracteres")
-    .max(64, "Senha muito longa"),
-  role: z.enum(APP_ROLE_KEYS, { required_error: "Selecione um cargo" }),
-  skipVerification: z.boolean(),
-});
+import { createUserSchema } from "../../validations/createUserSchema.validation";
 
 const CreateUserFloatingPanel: React.FC<CreateUserFloatingPanelProps> = ({
   isOpen,
@@ -50,8 +21,6 @@ const CreateUserFloatingPanel: React.FC<CreateUserFloatingPanelProps> = ({
   onSave,
   isLoading = false,
 }) => {
-  const [showPassword, setShowPassword] = useState(false);
-
   const methods = useForm<CreateUserFormValues>({
     resolver: zodResolver(createUserSchema),
     mode: "onBlur",
@@ -59,9 +28,7 @@ const CreateUserFloatingPanel: React.FC<CreateUserFloatingPanelProps> = ({
       name: "",
       username: "",
       email: "",
-      password: "",
       role: "avaliador",
-      skipVerification: false,
     },
   });
 
@@ -79,7 +46,6 @@ const CreateUserFloatingPanel: React.FC<CreateUserFloatingPanelProps> = ({
   }, [isOpen, reset]);
 
   const selectedRole = watch("role");
-  const skipVerification = watch("skipVerification");
 
   const handleFormSubmit = async (values: CreateUserFormValues) => {
     try {
@@ -185,31 +151,6 @@ const CreateUserFloatingPanel: React.FC<CreateUserFloatingPanelProps> = ({
             </div>
 
             <div className={styles.fieldGroup}>
-              <label className={styles.fieldLabel} htmlFor="create-password">
-                <LuLock size={16} />
-                Senha temporária
-              </label>
-              <FormField<CreateUserFormValues> name="password" controller>
-                {({ field }) => (
-                  <FormInputField
-                    id="create-password"
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Mínimo 8 caracteres"
-                    value={(field?.value as string) ?? ""}
-                    onChange={field?.onChange}
-                    onBlur={field?.onBlur}
-                    errorMessage={errors.password?.message}
-                    theme="default"
-                    rightIcon={showPassword ? LuEyeClosed : LuEye}
-                    iconSize={18}
-                    onRightIconPress={() => setShowPassword((prev) => !prev)}
-                    showErrorBalloon={false}
-                  />
-                )}
-              </FormField>
-            </div>
-
-            <div className={styles.fieldGroup}>
               <label className={styles.fieldLabel}>
                 <LuShieldCheck size={16} />
                 Cargo na plataforma
@@ -239,19 +180,10 @@ const CreateUserFloatingPanel: React.FC<CreateUserFloatingPanelProps> = ({
               )}
             </div>
 
-            <div className={styles.fieldGroup}>
-              <CheckboxRow
-                id="create-skip-verification"
-                label="Ativar conta imediatamente"
-                hint="O usuário não precisará verificar o email para acessar o sistema"
-                checked={skipVerification}
-                onChange={(checked) =>
-                  setValue("skipVerification", checked, { shouldDirty: true })
-                }
-                variant="admin"
-                disabled={isLoading}
-              />
-            </div>
+            <p className={styles.infoNote}>
+              Um e-mail de ativação será enviado para que o usuário defina sua
+              senha e confirme o acesso.
+            </p>
           </div>
 
           <BaseDivider margin="0" />

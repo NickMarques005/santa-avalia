@@ -15,6 +15,7 @@ import {
   LuArrowUpNarrowWide,
   LuClock4,
   LuFlame,
+  LuPlus,
   LuRefreshCw,
 } from "react-icons/lu";
 import type { ManualTaskStatus } from "@/features/tasks/types/task.types";
@@ -27,19 +28,13 @@ import { IconType } from "react-icons";
 import MyTaskViewToggle from "../../../../../../../../tasks/components/TaskViewToggle";
 import { MyTaskSortOrder } from "@/features/tasks/types/task-controls.types";
 
-function buildStatusPillOptions(
-  statusCounts: Record<string, number>,
-  totalCount: number,
-): FilterOption<ManualTaskStatus | "all">[] {
-  return [
-    { value: "all", label: "Todas", count: totalCount },
-    ...taskStatusFilterOptions.map((opt) => ({
-      value: opt.value,
-      label: opt.label,
-      count: statusCounts[opt.value] ?? 0,
-    })),
-  ];
-}
+// Sem contagem por status aqui — GET /tasks/mine não devolve um breakdown
+// por status (só o total da página filtrada atual), então mostrar um número
+// por pill seria enganoso ao paginar/filtrar.
+const STATUS_PILL_OPTIONS: FilterOption<ManualTaskStatus | "all">[] = [
+  { value: "all", label: "Todas" },
+  ...taskStatusFilterOptions.map((opt) => ({ value: opt.value, label: opt.label })),
+];
 
 const sortIconMap: Record<
   MyTaskSortOrder,
@@ -56,14 +51,13 @@ interface MyTaskControlsProps {
   onSearchChange: (value: string) => void;
   statusFilter: ManualTaskStatus | "all";
   onStatusFilterChange: (value: ManualTaskStatus | "all") => void;
-  statusCounts: Record<string, number>;
-  totalCount: number;
   sortOrder: MyTaskSortOrder;
   onSortOrderChange: (value: MyTaskSortOrder) => void;
   view: RenderViewType;
   onViewChange: (view: RenderViewType) => void;
   onExport: () => void;
   onRefresh: () => void;
+  onCreateTask: () => void;
   isRefreshing?: boolean;
 }
 
@@ -72,18 +66,16 @@ const MyTaskControls: React.FC<MyTaskControlsProps> = ({
   onSearchChange,
   statusFilter,
   onStatusFilterChange,
-  statusCounts,
-  totalCount,
   sortOrder,
   onSortOrderChange,
   view,
   onViewChange,
   onExport,
   onRefresh,
+  onCreateTask,
   isRefreshing,
 }) => {
   const { isMobileLargeDown } = useResponsive();
-  const statusPillOptions = buildStatusPillOptions(statusCounts, totalCount);
 
   return (
     <BaseToolbar className={styles.toolbar}>
@@ -135,17 +127,25 @@ const MyTaskControls: React.FC<MyTaskControlsProps> = ({
               if (v === "export_csv") onExport();
             }}
           />
+
+          <Button
+            scheme="primary"
+            variant="filled"
+            leftIcon={LuPlus}
+            onClick={onCreateTask}
+          >
+            Nova Tarefa
+          </Button>
         </ToolbarGroup>
       </ToolbarRow>
 
       <ToolbarRow wrap>
         <PillFilterGroup<ManualTaskStatus | "all">
-          options={statusPillOptions}
+          options={STATUS_PILL_OPTIONS}
           selected={statusFilter}
           onChange={onStatusFilterChange}
           variant="outlined"
           size="sm"
-          showCount
         />
       </ToolbarRow>
     </BaseToolbar>

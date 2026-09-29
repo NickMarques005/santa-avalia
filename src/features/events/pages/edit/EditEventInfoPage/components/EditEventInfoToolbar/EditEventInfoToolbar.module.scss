@@ -1,3 +1,16 @@
+.wrapper {
+    position: relative;
+}
+
+// Fora do fluxo — ver comentário no .tsx. Poka acima do canto superior
+// direito do card, sem reservar espaço próprio.
+.presenceFloating {
+    position: absolute;
+    top: -14px;
+    right: 1rem;
+    z-index: 5;
+}
+
 .actionsRow {
     display: flex;
     align-items: center;
@@ -13,7 +26,6 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    flex-shrink: 0;
 }
 
 .infoRow {
@@ -65,9 +77,19 @@
 }
 
 .slugRow {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+
+    &:hover {
+        opacity: 0.75;
+    }
 }
 
 .slug {

@@ -1,6 +1,5 @@
 import { CSSProperties, MouseEvent, ReactNode } from "react";
 import { IconType } from "react-icons";
-import { ControlSize } from "../ui/control.types";
 import { DefaultRadius } from "../ui/radius.types";
 export interface ToggleOption<T = string | number | boolean> {
   value: T;
@@ -52,6 +51,8 @@ export type ButtonVariant = "filled" | "outline" | "ghost" | "glass" | "block";
  * - action   - gradiente rosa-roxo (CTAs de destaque)
  * - admin    - gradiente azul (área administrativa)
  * - danger   - vermelho intenso (ações destrutivas irreversíveis)
+ * - success  - verde (ações de confirmação/conclusão)
+ * - warning  - âmbar/laranja (ações que exigem atenção, mas não são destrutivas)
  * - google   - roxo Google Forms, com toques de vermelho em certas variantes
  */
 export type ButtonScheme =
@@ -62,9 +63,10 @@ export type ButtonScheme =
   | "admin"
   | "danger"
   | "success"
+  | "warning"
   | "google";
 
-export type ButtonSize = ControlSize;
+export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 /** Combinações válidas de scheme × variant */
 export type ButtonVariantCombo = {
@@ -83,12 +85,18 @@ interface ButtonSharedProps extends ButtonVariantCombo {
    * Requer que ao menos um ícone seja passado.
    */
   iconOnly?: boolean;
+  /**
+   * Tamanho fixo do ícone (px). Quando omitido, o ícone acompanha `size`
+   * do botão automaticamente (ver BUTTON_ICON_SIZE).
+   */
+  iconSize?: number;
   /** Tamanho do botão */
-  size?: "xs" | "sm" | "md" | "lg" | "xl";
+  size?: ButtonSize;
   /** Raio das bordas */
   radius?: DefaultRadius;
   /** Largura personalizada via CSS string ou número (px) */
   width?: string | number;
+  height?: string | number;
   /** Estilos inline adicionais */
   style?: CSSProperties;
   /** Classes adicionais */
@@ -104,9 +112,16 @@ export interface ButtonProps extends ButtonSharedProps {
   loading?: boolean;
   /**
    * Texto exibido no lugar do conteúdo durante loading.
-   * Se omitido, exibe um spinner.
+   * Só aparece quando `showLoadingText` é true E este texto é definido —
+   * caso contrário exibe o spinner padrão (BaseLoader).
    */
   loadingText?: string;
+  /**
+   * Escolhe o que mostrar durante loading: texto (`loadingText`) ou o
+   * spinner (BaseLoader). Default true (mantém o comportamento histórico:
+   * `loadingText` definido já mostrava o texto).
+   */
+  showLoadingText?: boolean;
 }
 interface ButtonLinkBase extends ButtonSharedProps {
   /** Abre o link em nova aba */

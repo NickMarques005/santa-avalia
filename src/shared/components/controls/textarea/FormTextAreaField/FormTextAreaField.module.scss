@@ -94,13 +94,10 @@ $theme-borders: (
     display: block;
 }
 
-// Padding extra no textarea quando o contador está visível
-// para o texto não sobrepor o label no canto inferior direito
 .withCharCount {
     padding-bottom: 1.6rem;
 }
 
-// Contador de caracteres
 .charCount {
     position: absolute;
     bottom: 0.4rem;

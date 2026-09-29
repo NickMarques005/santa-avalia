@@ -62,6 +62,17 @@
   display: none;
 }
 
+.uploadingOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 0.25rem;
+  z-index: $z-index-handle-bar-resize-image + 1;
+}
+
 .captionContainer {
   width: 100%;
   padding: 0 4px;

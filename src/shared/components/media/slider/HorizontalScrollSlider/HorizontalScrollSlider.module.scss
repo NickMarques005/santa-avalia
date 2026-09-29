@@ -13,6 +13,12 @@
   display: flex;
   align-items: center;
   overflow-x: auto;
+  // Sem isso, `overflow-y` (não setado = visible) é forçado pelo spec do
+  // CSS a computar como `auto` (par com overflow-x != visible), tornando
+  // o container verticalmente "scrollável" também — qualquer gesto de
+  // scroll vertical (wheel/trackpad) sobre a tab bar rola esse eixo Y
+  // silenciosamente (sem barra, por causa do scrollbar-width abaixo).
+  overflow-y: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
   white-space: nowrap;

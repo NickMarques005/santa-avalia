@@ -14,6 +14,7 @@ export interface OptionItem {
   id: string;
   label: string;
   imageUrl?: string;
+  imageId?: string | null;
 }
 
 export interface OptionsFieldProps extends BaseFieldProps {

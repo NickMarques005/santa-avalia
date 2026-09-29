@@ -1,12 +1,13 @@
-import MainPaths from "@/shared/constants/paths/mainPaths";
 import styles from "./AwaitingApprovalHeader.module.scss";
 import WrapperLogoApp from "@/shared/components/primitives/logo/WrapperLogoApp";
+import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 
 const AwaitingApprovalHeader = () => {
+  const { navigateToMainRoot } = useMainNavigation();
   return (
     <header className={styles.header}>
       <WrapperLogoApp
-        navigateTo={() => (window.location.href = MainPaths.ROOT)}
+        navigateTo={navigateToMainRoot}
         size="4rem"
         showLabel={false}
         variant={"filled-red"}

@@ -1,4 +1,4 @@
-import { EventRolePermissionsMap } from "./event.permissions.types";
+import { EventRolePermissionsMap, EventPermissionPreset } from "./event.permissions.types";
 import { EventRole, EventVisibility } from "./event.structure.types";
 
 // Configurações de notificações do evento
@@ -7,8 +7,10 @@ import { EventRole, EventVisibility } from "./event.structure.types";
 export interface EventNotificationSettings {
   // Envia email para os roles em notifyRoles quando um novo membro entra no evento
   emailOnMemberJoined?: boolean;
-  // Envia email para os roles em notifyRoles quando um projeto é submetido/validado
-  emailOnProjectSubmission?: boolean;
+  // Envia email para os roles em notifyRoles quando um projeto é finalizado
+  // (todas as avaliações concluídas) — depende do domínio Evaluation, que
+  // ainda não computa esse estado de verdade.
+  emailOnProjectFinalized?: boolean;
   // Papéis que recebem os emails operacionais acima
   notifyRoles?: EventRole[];
   // Habilita notificações push via web para membros do evento
@@ -28,6 +30,11 @@ export interface EventRegistrationSettings {
   maxParticipants?: number | null;
   // Data limite para entrada de membros no formato ISO (null = sem prazo)
   registrationDeadline?: string | null;
+  // Organizadores podem adicionar membros direto (sem convite/aceite).
+  // Distinto de requireApproval — esse campo é sobre a AÇÃO DO ORGANIZADOR
+  // de adicionar outra pessoa, requireApproval é sobre o AUTOSSERVIÇO de
+  // quem pede pra entrar (entry_request).
+  allowDirectAdd?: boolean;
 }
 
 // Configurações do processo de avaliação
@@ -39,11 +46,25 @@ export interface EventEvaluationSettings {
   multipleRounds?: number;
   // Se true, os feedbacks das avaliações ficam visíveis para o público do evento
   feedbackVisibleToPublic?: boolean;
+  // "assigned": avaliação de um FormAssignment só é liberada dentro da janela
+  // da EventSession designada a ele. "free" (default): designação de sessão
+  // é opcional/decorativa, avaliação liberada durante todo o EventPeriod.
+  // Só editável enquanto o evento está em draft (mesma trava do período) —
+  // ver progress/RDN-3H-event-sessions.md.
+  sessionMode?: "assigned" | "free";
 }
 
-// Configurações de submissão de projetos
+// Prazo de avaliação dos projetos do evento e o que acontece depois dele —
+// não existe "aluno" nesse app pra "submeter" nada; é sempre staff
+// (organizador/gerente/avaliador) editando dados do projeto.
 export interface EventSubmissionSettings {
-  // Se true, membros com canManageResources podem editar projetos mesmo após o prazo
+  // Prazo (ISO date) até quando o projeto precisa estar pronto pra avaliação.
+  // Referenciado por allowEditsAfterDeadline — sem trava real ainda (depende
+  // do domínio Evaluation, que não existe de verdade hoje).
+  deadline?: string | null;
+  // Se true, membros com canManageResources podem editar dados do PROJETO
+  // (nome, descrição, grupo, disciplinas — não a avaliação em si) mesmo
+  // depois de `deadline`, pra viabilizar que o projeto seja avaliado.
   allowEditsAfterDeadline?: boolean;
 }
 
@@ -51,8 +72,11 @@ export interface EventSubmissionSettings {
 export interface EventFormBuilderSettings {
   // Campos obrigatórios em todos os formulários do evento (ex: ["grade", "comment"])
   requiredFields?: string[];
-  // Se true, avaliadores podem reabrir e editar avaliações já submetidas
-  // enquanto a rodada estiver aberta e o evento in_progress (SubmissionMode: "singleWithRevision")
+  // Se true, avaliadores podem reabrir e editar a PRÓPRIA AVALIAÇÃO
+  // (nota/comentário) já enviada, enquanto a rodada estiver aberta e o
+  // evento in_progress (SubmissionMode: "singleWithRevision") — diferente de
+  // EventSubmissionSettings.allowEditsAfterDeadline, que é sobre editar os
+  // dados do projeto em si, não a avaliação.
   allowEditsAfterSubmit?: boolean;
   // Número máximo de colaboradores simultâneos editando um formulário via Yjs
   maxCollaboratorsPerBuild?: number;
@@ -89,10 +113,31 @@ export interface EventDisplaySettings {
   showMembers?: boolean;
 }
 
+// Configurações da funcionalidade de Relatórios para este evento
+// (progress/RDN-reports-postevento.md §5.1/§7).
+export interface EventReportsSettings {
+  // Se true, um avaliador sem `canGenerateReports` ainda pode gerar o
+  // próprio relatório "evaluation" (só das avaliações que ele fez) — sempre
+  // efêmero (`persist` forçado false), sem acesso a agendamento nem magic
+  // link.
+  allowEvaluatorSelfReports?: boolean;
+  // Tema mínimo aplicado por padrão a todos os relatórios gerados para este
+  // evento. Pode ser sobrescrito pontualmente no momento da geração — sem
+  // entidade `ReportTheme` própria, sem presets, sem compartilhamento.
+  appearance?: {
+    primaryColor?: string;
+    logoUrl?: string;
+  };
+}
+
 // Agrupamento de todas as configurações do evento
 export interface EventSettings {
   // Visibilidade do evento (public, private, unlisted)
   visibility?: EventVisibility;
+  // Quando != "custom", `roles` é derivado deste preset no servidor e a
+  // matriz de permissões fica travada (só leitura) na UI de edição. Ausente
+  // em eventos criados antes desta feature — tratado como "custom".
+  permissionPreset?: EventPermissionPreset;
   // Mapa de permissões por papel — sobrescreve os defaults do sistema
   roles?: EventRolePermissionsMap;
   display?: EventDisplaySettings;
@@ -103,4 +148,5 @@ export interface EventSettings {
   formBuilder?: EventFormBuilderSettings;
   feedback?: EventFeedbackSettings;
   collaboration?: EventCollaborationSettings;
+  reports?: EventReportsSettings;
 }

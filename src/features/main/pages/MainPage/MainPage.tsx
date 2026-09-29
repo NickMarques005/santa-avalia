@@ -28,9 +28,7 @@ const MainPage = () => {
             isMobileLargeDown ? "16rem" : isTabletLargeDown ? "24rem" : "20rem"
           }
         />
-
         {isMobileOrTablet && <ModelSection />}
-
         <div className={styles.initialContentGrid}>
           <div className={styles.initContainer}>
             <HeroSection goToEvents={navigateToEvents} />

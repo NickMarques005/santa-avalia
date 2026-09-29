@@ -1,0 +1,89 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.savedRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.savedRowCard {
+  flex: 1;
+  min-width: 0;
+}
+
+.savedRowActions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.editButton {
+  flex-shrink: 0;
+}
+
+.removeButton {
+  flex-shrink: 0;
+}
+
+.editRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  border: 1px dashed rgba(0, 0, 0, 0.15);
+}
+
+.editRowTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.editRowFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+
+  // Grid items têm min-width: auto por padrão — sem isso, o conteúdo
+  // do input força a track a crescer além do 1fr e extrapola a seção.
+  > * {
+    min-width: 0;
+  }
+}
+
+.editRowFieldFull {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.editRowFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.editRowFooterActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.addButton {
+  align-self: flex-start;
+}

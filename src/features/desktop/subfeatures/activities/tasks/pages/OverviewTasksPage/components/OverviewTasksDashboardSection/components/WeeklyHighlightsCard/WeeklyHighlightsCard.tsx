@@ -27,18 +27,20 @@ const WeeklyHighlightsCard: React.FC<WeeklyHighlightsCardProps> = ({
   onCreateTask,
   className,
 }) => {
+  const illustrationSrc =
+    images.task_images.illustrations.weekly_highlights_clipboard_illustration;
+
   return (
     <section className={classNames(styles.card, className)}>
-      <div className={styles.artworkArea}>
-        <img
-          className={styles.illustration}
-          src={
-            images.task_images.illustrations
-              .weekly_highlights_clipboard_illustration
-          }
-          alt=""
-        />
-      </div>
+      {illustrationSrc && (
+        <div className={styles.artworkArea}>
+          <img
+            className={styles.illustration}
+            src={illustrationSrc}
+            alt=""
+          />
+        </div>
+      )}
 
       <header className={styles.header}>
         <div className={styles.headerLeft}>

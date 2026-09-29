@@ -1,42 +1,43 @@
 import React, { useMemo } from "react";
 import styles from "./RoleDistributionCard.module.scss";
 import { EventMember } from "@/features/events/types/event.types";
-import { AcademicEvent } from "@/features/events/types/event.types";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 
 interface RoleDistributionCardProps {
   members: EventMember[];
-  currentEvent: AcademicEvent | null;
 }
 
 const ROLE_CONFIG = [
   { name: "Admins", key: "administrador", color: "#ef4444" },
   { name: "Gerentes", key: "gerente", color: "#3b82f6" },
   { name: "Avaliadores", key: "avaliador", color: "#8b5cf6" },
-  { name: "Organizadores", key: "organizer", color: "#f97316" },
 ] as const;
 
+// "Organizador" não é uma função (role) — é um atributo de acesso que um
+// membro carrega junto com sua função (isOrganizer, marcado sobre
+// administrador/gerente/avaliador). Não pode ser uma fatia própria do
+// gráfico somada às demais: isso conta o mesmo membro duas vezes. memberIds
+// é a fonte de verdade da quantidade de membros; organizerIds/isOrganizer é
+// só uma marcação de quem, entre esses membros, também é organizador — por
+// isso entra como informação à parte, não como categoria do total.
 const RoleDistributionCard: React.FC<RoleDistributionCardProps> = ({
   members,
-  currentEvent,
 }) => {
-  const data = useMemo(() => {
-    const organizersCount =
-      currentEvent?.organizers?.length ??
-      currentEvent?.organizerIds?.length ??
-      0;
+  const data = useMemo(
+    () =>
+      ROLE_CONFIG.map((cfg) => ({
+        ...cfg,
+        value: members.filter((m) => m.role === cfg.key).length,
+      })).filter((d) => d.value > 0),
+    [members],
+  );
 
-    return ROLE_CONFIG.map((cfg) => ({
-      ...cfg,
-      value:
-        cfg.key === "organizer"
-          ? organizersCount
-          : members.filter((m) => m.role === cfg.key).length,
-    })).filter((d) => d.value > 0);
-  }, [members, currentEvent]);
-
-  const total = data.reduce((sum, d) => sum + d.value, 0);
+  const total = members.length;
+  const organizerCount = useMemo(
+    () => members.filter((m) => m.isOrganizer).length,
+    [members],
+  );
 
   return (
     <PageSectionCard
@@ -96,7 +97,13 @@ const RoleDistributionCard: React.FC<RoleDistributionCardProps> = ({
       </div>
 
       <div className={styles.totalLine}>
-        Total: <strong>{total} membros</strong>
+        Total: <strong>{total} membro{total !== 1 ? "s" : ""}</strong>
+        {organizerCount > 0 && (
+          <>
+            {" "}
+            · <strong>{organizerCount}</strong> organizador{organizerCount !== 1 ? "es" : ""}
+          </>
+        )}
       </div>
     </PageSectionCard>
   );

@@ -1,6 +1,8 @@
 import React from "react";
 import clsx from "clsx";
-import { TbCube } from "react-icons/tb";
+import { TbCalendarPlus, TbCube } from "react-icons/tb";
+import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import styles from "./RecentlyUsedTemplateCard.module.scss";
 import { RecentlyUsedTemplateCardProps } from "./types";
 import {
@@ -9,9 +11,16 @@ import {
   resolveTemplateTitle,
 } from "../../helpers/resolveTemplateContent.helpers";
 
+type RecentTemplateCardAction = "use-in-event";
+
+const RECENT_TEMPLATE_CARD_ACTIONS: ActionDropdownOption<RecentTemplateCardAction>[] = [
+  { label: "Usar em um evento", value: "use-in-event", icon: TbCalendarPlus },
+];
+
 const RecentlyUsedTemplateCard: React.FC<RecentlyUsedTemplateCardProps> = ({
   item,
   onOpen,
+  onUseInEvent,
   className,
 }) => {
   const { imageUrl, FallbackIcon } = resolveTemplateAvatar(item);
@@ -20,7 +29,7 @@ const RecentlyUsedTemplateCard: React.FC<RecentlyUsedTemplateCardProps> = ({
 
   return (
     <div
-      className={clsx(styles.card, className)}
+      className={clsx(styles.card, onUseInEvent && styles.hasAction, className)}
       onClick={() => onOpen?.(item)}
       role="button"
       tabIndex={0}
@@ -46,6 +55,21 @@ const RecentlyUsedTemplateCard: React.FC<RecentlyUsedTemplateCardProps> = ({
         </h4>
         <p className={styles.meta}>{meta}</p>
       </div>
+
+      {onUseInEvent && (
+        <div className={styles.actionWrap} onClick={(e) => e.stopPropagation()}>
+          <ActionDropdown<RecentTemplateCardAction>
+            iconOnly
+            buttonVariant="ghost"
+            buttonSize="xs"
+            iconSize={16}
+            showChevron={false}
+            actions={RECENT_TEMPLATE_CARD_ACTIONS}
+            onSelect={() => onUseInEvent(item)}
+            ariaLabel={`Ações de ${title}`}
+          />
+        </div>
+      )}
     </div>
   );
 };

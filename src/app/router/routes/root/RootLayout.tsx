@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { useModalManager } from "@/app/contexts/global/ui/ModalManagerContext";
 import { Outlet } from "react-router-dom";
 import ModalRenderer from "@/shared/components/overlay/modal/ModalRenderer";
@@ -6,6 +7,8 @@ import PrintRenderer from "@/features/print/components/PrintRenderer";
 import ScrollToTop from "@/shared/components/layout/ScrollToTop";
 import AppPopupControllerGroup from "@/features/ui/popup/controllers/app";
 import AppPanelControllerGroup from "@/features/ui/panel/controllers";
+import RouteProgressBar from "../../route-components/RouteProgressBar";
+import RouteLoadingFallback from "../../route-components/RouteLoadingFallback";
 //import { resourceToastService } from "@/resources/toast/resourceToastService";
 //import { requestToastService } from "@/resources/toast/requestToastService";
 
@@ -25,8 +28,13 @@ const RootLayout = () => {
       {/* Listener global que processa toasts vindos por rota (sessionStorage) */}
       <RouteToastListener />
 
+      {/* Barra de progresso do topo — reflete navegação/carregamento real */}
+      <RouteProgressBar />
+
       {/* Área principal da aplicação (rotas) */}
-      <Outlet />
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <Outlet />
+      </Suspense>
 
       {/* Renderizador de modais globais */}
       <ModalRenderer modals={modals} />

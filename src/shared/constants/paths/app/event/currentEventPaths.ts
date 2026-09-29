@@ -1,6 +1,6 @@
 import { CompleteEventPaths } from "./eventPaths";
 
-const VIEW_ROUTE = ":slug";
+const VIEW_ROUTE = ":id";
 
 export const CurrentEventViewSubPaths = {
   GENERAL: "geral",
@@ -18,7 +18,7 @@ export const CurrentEventViewPaths = {
 
 type Key = keyof typeof CurrentEventViewPaths;
 
-const BASE_WITH_SLASH = CompleteEventPaths.SLUG_ROUTE; // "/app/eventos/:slug"
+const BASE_WITH_SLASH = CompleteEventPaths.ID_ROUTE; // "/app/eventos/:id"
 
 export const CompleteCurrentEventViewPaths: Record<Key, string> = Object.fromEntries(
   Object.entries(CurrentEventViewPaths).map(([k, v]) => {

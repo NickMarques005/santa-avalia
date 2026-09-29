@@ -36,6 +36,13 @@
     white-space: nowrap;
 }
 
+.activeFiltersRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
 .selectRow {
     display: flex;
     align-items: center;

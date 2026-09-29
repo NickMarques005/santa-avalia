@@ -1,8 +1,9 @@
 // CÁLCULO DE PONTOS
 
-import { FormQuestion, isFormQuestion } from "@/features/form/types/form-content.types";
-import { QuestionWeight, ScoringMode, SectionWeight } from "@/features/form/types/form-scoring.types";
+import { isFormQuestion } from "@/features/form/types/form-content.types";
+import { ScoringMode, SectionWeight } from "@/features/form/types/form-scoring.types";
 import { FormSection } from "@/features/form/types/form.types";
+import { applyQuestionMaxPoints } from "./rescale";
 
 /**
  * Calcula pontos máximos de uma questão com base no peso e escala
@@ -93,28 +94,6 @@ export function calculateFormTotalPoints(
 
 
 /**
- * Atualiza maxPoints de um QuestionWeight baseado em percentuais
- * @param questionWeight - Peso atual da questão
- * @param sectionWeight - Peso da seção pai
- * @param formMaxScore - Nota máxima do formulário
- * @returns QuestionWeight atualizado
- */
-export function recalculateQuestionWeight(
-  questionWeight: QuestionWeight,
-  sectionWeight: SectionWeight,
-  formMaxScore: number,
-): QuestionWeight {
-  return {
-    ...questionWeight,
-    maxPoints: calculateQuestionMaxPoints(
-      questionWeight.percentage,
-      sectionWeight.percentage,
-      formMaxScore,
-    ),
-  };
-}
-
-/**
  * Atualiza maxPoints de um SectionWeight
  * @param sectionWeight - Peso atual da seção
  * @param formMaxScore - Nota máxima do formulário
@@ -152,18 +131,17 @@ export function recalculateAllWeights(
       formMaxScore,
     );
 
-    // Recalcula pesos das questões
+    // Recalcula pesos das questões (preservando percentuais, reescalando dependentes)
     const updatedContent = section.content.map((item) => {
       if (!isFormQuestion(item) || !item.weight?.enabled) return item;
 
-      return {
-        ...item,
-        weight: recalculateQuestionWeight(
-          item.weight,
-          updatedSectionWeight,
-          formMaxScore,
-        ),
-      } as FormQuestion;
+      const newMaxPoints = calculateQuestionMaxPoints(
+        item.weight.percentage,
+        updatedSectionWeight.percentage,
+        formMaxScore,
+      );
+
+      return applyQuestionMaxPoints(item, newMaxPoints);
     });
 
     return {

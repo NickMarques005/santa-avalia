@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useRef } from "react";
 import clsx from "clsx";
 import DefaultRadioButton from "@/shared/components/controls/input/DefaultRadioButton";
 import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import styles from "./BuilderChoiceOption.module.scss";
 import { BuilderChoiceOptionProps } from "./types";
 import { useBuilderChoiceOption } from "../../../../hooks/useBuilderQuestionOption";
@@ -20,7 +21,10 @@ const BuilderChoiceOption: React.FC<BuilderChoiceOptionProps> = ({
   onSaveEdit,
   onCancelEdit,
   onRemove,
-  onAddImage,
+  imageUrl,
+  imageUploading = false,
+  onImageSelect,
+  onImageRemove,
   customActions,
   showImageButton = true,
   showRemoveButton = true,
@@ -29,6 +33,13 @@ const BuilderChoiceOption: React.FC<BuilderChoiceOptionProps> = ({
   questionId,
   optionType = "choice",
 }) => {
+  const imageInputRef = useRef<HTMLInputElement>(null);
+
+  const handleImageInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (file) onImageSelect?.(file);
+  };
   const {
     localValue,
     isSelected,
@@ -90,6 +101,9 @@ const BuilderChoiceOption: React.FC<BuilderChoiceOptionProps> = ({
     return (
       <div className={clsx(styles.optionPreview, className)}>
         {renderLeading()}
+        {imageUrl && (
+          <img src={imageUrl} alt="" className={styles.optionThumbnail} />
+        )}
         <span className={styles.optionLabel}>{label}</span>
       </div>
     );
@@ -113,6 +127,40 @@ const BuilderChoiceOption: React.FC<BuilderChoiceOptionProps> = ({
     >
       {renderLeading()}
 
+      {(imageUrl || imageUploading) && (
+        <div className={styles.optionThumbnailWrapper}>
+          {imageUrl && (
+            <img
+              src={imageUrl}
+              alt=""
+              className={styles.optionThumbnail}
+              onClick={(e) => {
+                e.stopPropagation();
+                imageInputRef.current?.click();
+              }}
+            />
+          )}
+          {imageUploading && (
+            <div className={styles.optionThumbnailLoading}>
+              <BaseLoader color="#1a73e8" size={14} />
+            </div>
+          )}
+          {imageUrl && !imageUploading && (
+            <button
+              type="button"
+              className={styles.optionThumbnailRemove}
+              aria-label="Remover imagem da opção"
+              onClick={(e) => {
+                e.stopPropagation();
+                onImageRemove?.();
+              }}
+            >
+              <LuX size={10} />
+            </button>
+          )}
+        </div>
+      )}
+
       {isEditing ? (
         <input
           ref={inputRef}
@@ -129,20 +177,32 @@ const BuilderChoiceOption: React.FC<BuilderChoiceOptionProps> = ({
       )}
 
       <div className={styles.optionActions}>
-        {showImageButton && !isEditing && (
+        {showImageButton && !isEditing && !imageUrl && (
           <IconToggleButton
             icon={LuImage}
             iconSize={16}
             ariaLabel="Adicionar imagem"
             onClick={(e) => {
               e.stopPropagation();
-              onAddImage?.();
+              imageInputRef.current?.click();
             }}
             variant="ghost"
             scheme={"neutral"}
             size="sm"
             radius="circle"
+            disabled={imageUploading}
             className={styles.imageOptionBtn}
+          />
+        )}
+
+        {showImageButton && (
+          <input
+            ref={imageInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onClick={(e) => e.stopPropagation()}
+            onChange={handleImageInputChange}
+            className={styles.hiddenInput}
           />
         )}
 

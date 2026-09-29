@@ -5,6 +5,7 @@ import { ResponseRubricSelectorCardProps } from "./types";
 import SelectableCard from "@/shared/components/controls/toggle/button/SelectableCard";
 import CustomTextAreaField from "@/shared/components/controls/textarea/CustomTextAreaField";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
+import { formatPoints } from "@/shared/utils/points/formatPoints";
 import {
   TbAlertCircle,
   TbClipboardCheck,
@@ -24,15 +25,15 @@ const ResponseRubricSelectorCard: React.FC<ResponseRubricSelectorCardProps> = ({
   if (!question.rubric?.enabled || !question.rubric.levels.length) {
     return null;
   }
-  const { levels, requireJustification } = question.rubric;
+  const levels = question.rubric.levels;
+  const { requireJustification } = question.rubric;
   const hasSelection = !!value?.selectedLevelId;
   const hasJustification = !!value?.justification?.trim();
 
   const handleLevelSelect = (
     levelId: string,
     levelLabel: string,
-    minPoints: number,
-    maxPoints: number,
+    points: number,
   ) => {
     if (value?.selectedLevelId === levelId) {
       onChange(null);
@@ -40,7 +41,7 @@ const ResponseRubricSelectorCard: React.FC<ResponseRubricSelectorCardProps> = ({
       onChange({
         selectedLevelId: levelId,
         levelLabel,
-        points: (minPoints + maxPoints) / 2,
+        points,
         justification: value?.justification || "",
       });
     }
@@ -115,7 +116,7 @@ const ResponseRubricSelectorCard: React.FC<ResponseRubricSelectorCardProps> = ({
                 )}
               </div>
               <div className={clsx(styles.readOnlyPointsBadge, "theme-badge")}>
-                <span>{value!.points.toFixed(1)}</span>
+                <span>{formatPoints(value!.points ?? 0)}</span>
                 <span className={styles.readOnlyPointsUnit}>pts</span>
               </div>
             </div>
@@ -190,22 +191,16 @@ const ResponseRubricSelectorCard: React.FC<ResponseRubricSelectorCardProps> = ({
           .sort((a, b) => a.order - b.order)
           .map((level) => {
             const isSelected = value?.selectedLevelId === level.id;
-            const pointsRange = `${level.minPoints} - ${level.maxPoints} pts`;
             return (
               <SelectableCard
                 key={level.id}
                 selected={isSelected}
                 onSelect={() =>
-                  handleLevelSelect(
-                    level.id,
-                    level.label,
-                    level.minPoints,
-                    level.maxPoints,
-                  )
+                  handleLevelSelect(level.id, level.label, level.points)
                 }
                 title={level.label}
                 description={level.description}
-                badge={pointsRange}
+                badge={`${formatPoints(level.points)} pts`}
                 disabled={false}
                 selectedClassName="theme-selectable-card selected"
                 selectedCheckboxClassName="theme-selectable-checkbox"

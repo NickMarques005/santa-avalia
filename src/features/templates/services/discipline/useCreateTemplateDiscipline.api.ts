@@ -9,11 +9,11 @@ export function useCreateTemplateDiscipline(options?: UseMutationOptions<Templat
     requestConfig: (body) => ({
       endpoint: TEMPLATE_DISCIPLINE_ENDPOINTS.CREATE,
       method: "POST",
-      body,
+      data: body,
     }),
-    onSuccess: (data, variables, context) => {
+    onSuccess: (data, variables, ...rest) => {
       queryClient.invalidateQueries({ queryKey: ["template-disciplines"]});
-      options?.onSuccess?.(data, variables, context);
+      (options?.onSuccess as (...args: unknown[]) => unknown)?.(data, variables, ...rest);
     },
     ...options,
   });

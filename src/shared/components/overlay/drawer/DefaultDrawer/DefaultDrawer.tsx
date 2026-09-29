@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence, Transition, MotionStyle } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  Transition,
+  MotionStyle,
+} from "framer-motion";
 import clsx from "clsx";
 import { createPortal } from "react-dom";
 import { DefaultDrawerProps, DrawerVariant } from "./types";
@@ -19,25 +24,44 @@ export default function DefaultDrawer({
   variant = "dark",
   rounded = false,
   roundedSize,
+  compensateScrollbar = true,
+  showDragHandle,
+  draggable = true,
 }: DefaultDrawerProps & { variant?: DrawerVariant }) {
   const { trapFocus, drawerVariants } = useDrawerAnimation();
   const { containerRef } = useDrawerBehavior({ trapFocus, open, onClose });
 
-  const { drag, dragConstraints, dragElastic, motionValue, handleDrag, handleDragEnd } = useSwipeToClose({
+  const {
+    drag,
+    dragConstraints,
+    dragElastic,
+    motionValue,
+    handleDrag,
+    handleDragEnd,
+  } = useSwipeToClose({
     side,
     containerRef,
     onClose,
-    enabled: true,
+    enabled: draggable,
     threshold: 120,
     velocityThreshold: 850,
     spring: { stiffness: 260, damping: 30 },
   });
 
-  const drawerTransition: Transition = { type: "spring", stiffness: 210, damping: 28 };
+  const drawerTransition: Transition = {
+    type: "spring",
+    stiffness: 210,
+    damping: 28,
+  };
 
   const computeRadiusStyle = () => {
     const res: React.CSSProperties = {};
-    const radiusVal = typeof rounded === "string" ? rounded : rounded ? (roundedSize ?? "1rem") : undefined;
+    const radiusVal =
+      typeof rounded === "string"
+        ? rounded
+        : rounded
+          ? (roundedSize ?? "1rem")
+          : undefined;
     if (!radiusVal) return res;
 
     if (side === "bottom") {
@@ -78,7 +102,9 @@ export default function DefaultDrawer({
   if (typeof document === "undefined") return null;
 
   const motionStyle: MotionStyle = bindMotion
-    ? (drag === "x" ? ({ x: motionValue } as MotionStyle) : ({ y: motionValue } as MotionStyle))
+    ? drag === "x"
+      ? ({ x: motionValue } as MotionStyle)
+      : ({ y: motionValue } as MotionStyle)
     : ({} as MotionStyle);
 
   const combinedStyle = {
@@ -87,8 +113,18 @@ export default function DefaultDrawer({
     top: side === "bottom" ? "auto" : 0,
     bottom: side === "bottom" ? 0 : "auto",
     left: side === "left" ? 0 : side === "right" ? "auto" : 0,
-    right: side === "right" ? 0 : side === "left" ? "auto" : 0,
-    width: side === "bottom" ? "100%" : width,
+    right:
+      side === "right"
+        ? compensateScrollbar
+          ? "var(--default-scrollbar-width, 0px)"
+          : 0
+        : side === "left"
+          ? "auto"
+          : 0,
+    // min() com 100% impede o drawer de estourar a largura disponível em
+    // telas menores — mesma regra que o FloatingPanel já aplica via
+    // width:100%/max-width (ver BaseFloatingPanel.module.scss).
+    width: side === "bottom" ? "100%" : `min(${width}, 100%)`,
     height: side === "bottom" ? "auto" : "100%",
     maxHeight: side === "bottom" ? "80vh" : undefined,
     overflow: "auto",
@@ -99,7 +135,10 @@ export default function DefaultDrawer({
       {open && (
         <>
           <motion.div
-            className={clsx(styles.drawerOverlay, variant ? styles[`${variant}Overlay`] : null)}
+            className={clsx(
+              styles.drawerOverlay,
+              variant ? styles[`${variant}Overlay`] : null,
+            )}
             initial="hidden"
             animate="visible"
             exit="hidden"
@@ -119,7 +158,7 @@ export default function DefaultDrawer({
             exit="exit"
             variants={drawerVariants(side)}
             transition={drawerTransition}
-            drag={drag}
+            drag={draggable ? drag : false}
             dragDirectionLock={true}
             dragConstraints={dragConstraints}
             dragElastic={dragElastic}
@@ -131,14 +170,17 @@ export default function DefaultDrawer({
               }
             }}
             style={combinedStyle}
-            className={clsx(styles.drawerContainer, variant ? styles[variant] : null)}
+            className={clsx(
+              styles.drawerContainer,
+              variant ? styles[variant] : null,
+            )}
           >
-            <DragHandle />
+            {showDragHandle && <DragHandle />}
             {children}
           </motion.aside>
         </>
       )}
     </AnimatePresence>,
-    document.body
+    document.body,
   );
 }

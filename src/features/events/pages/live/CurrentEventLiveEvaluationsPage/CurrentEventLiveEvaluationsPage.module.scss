@@ -1,0 +1,31 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: $mid-screen-width;
+  margin: 0 auto;
+}
+
+.contentRow {
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+@include is-tablet-large-down {
+  .contentRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@include is-mobile-large-down {
+
+  .mainColumn {
+    gap: 0.875rem;
+  }
+}

@@ -2,22 +2,36 @@ import React from "react";
 import styles from "./RecentFormsView.module.scss";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import images from "@/shared/utils/ui/images/images";
-import { useFormsSearch } from "../../../hooks/useFormsSearch";
 import { useRecentFormsGrouping } from "../../../hooks/useRecentFormsGrouping";
 import FormSimpleItemCard from "@/features/form/components/_cards/FormSimpleItemCard";
 import FormsSectionLabel from "./components/FormsSectionLabel";
 import CardSelectWrapper from "@/shared/components/controls/select/CardSelectWrapper";
 import { useBuilderFormSelection } from "@/features/form-builder/contexts/BuilderFormSelectionContext/useBuilderFormSelection";
 import BaseLoaderBox from "@/shared/components/feedback/loader/BaseLoaderBox";
+import { useLoadMoreSentinel } from "@/shared/hooks/ui/scroll/useLoadMoreSentinel";
 
 const RecentFormsView: React.FC = () => {
-  const { state } = useBuilderFormSelection();
-  const { recentForms, selection, panel, isLoadingForms } = state;
+  const { state, actions } = useBuilderFormSelection();
+  const {
+    recentForms,
+    selection,
+    panel,
+    isLoadingForms,
+    hasMoreRecentForms,
+    isLoadingMoreRecentForms,
+  } = state;
 
+  // Busca agora é server-side (ver BuilderFormSelectionProvider) — o
+  // agrupamento por período continua client-side, só sobre o que já foi
+  // carregado até aqui, o que é suficiente/barato mesmo com paginação real.
   const groupedForms = useRecentFormsGrouping(recentForms);
-  const filteredGroups = useFormsSearch(groupedForms, panel.searchQuery);
 
-  const isEmpty = filteredGroups.length === 0;
+  const sentinelRef = useLoadMoreSentinel(
+    hasMoreRecentForms,
+    actions.fetchNextRecentFormsPage,
+  );
+
+  const isEmpty = groupedForms.length === 0;
   const hasSearchQuery = panel.searchQuery.length > 0;
 
   if (isLoadingForms) {
@@ -53,7 +67,7 @@ const RecentFormsView: React.FC = () => {
 
   return (
     <div className={styles.container}>
-      {filteredGroups.map((group) => (
+      {groupedForms.map((group) => (
         <div key={group.group} className={styles.section}>
           <FormsSectionLabel label={group.label} count={group.forms.length} />
 
@@ -79,6 +93,19 @@ const RecentFormsView: React.FC = () => {
           </div>
         </div>
       ))}
+
+      {hasMoreRecentForms && (
+        <div ref={sentinelRef} className={styles.loadMoreSentinel}>
+          {isLoadingMoreRecentForms && (
+            <BaseLoaderBox
+              showLabel={false}
+              color={"#999"}
+              labelFontSize={14}
+              size={24}
+            />
+          )}
+        </div>
+      )}
     </div>
   );
 };

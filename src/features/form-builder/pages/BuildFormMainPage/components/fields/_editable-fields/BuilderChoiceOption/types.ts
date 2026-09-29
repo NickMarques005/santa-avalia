@@ -18,7 +18,10 @@ export interface BuilderChoiceOptionProps {
   onSaveEdit?: (newLabel: string) => void;
   onCancelEdit?: () => void;
   onRemove?: () => void;
-  onAddImage?: () => void;
+  imageUrl?: string;
+  imageUploading?: boolean;
+  onImageSelect?: (file: File) => void;
+  onImageRemove?: () => void;
   customActions?: ReactNode;
   showImageButton?: boolean;
   showRemoveButton?: boolean;

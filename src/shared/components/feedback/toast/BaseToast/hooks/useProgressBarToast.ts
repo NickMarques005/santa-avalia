@@ -17,6 +17,10 @@ export function useProgressBarToast({
   const elapsed = useRef(0);
 
   useEffect(() => {
+    // duration=Infinity (toasts persistentes, sem auto-dismiss) — sem barra
+    // de progresso pra rodar, então nem inicia o interval.
+    if (!Number.isFinite(duration)) return;
+
     const interval = setInterval(() => {
       if (isPaused.current) return;
 

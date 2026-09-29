@@ -2,6 +2,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import React, {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -11,6 +12,10 @@ import clsx from "clsx";
 import type { VirtualizedListProps, ManualLoadRenderer } from "./types";
 import styles from "./VirtualizedList.module.scss";
 import SkeletonCardList from "../../../feedback/skeleton/list/SkeletonCardList";
+import {
+  findScrollAncestor,
+  getVirtualizerScrollMargin,
+} from "@/shared/utils/ui/scroll/getScrollAncestor";
 
 export default function VirtualizedList<T>({
   items,
@@ -59,6 +64,35 @@ export default function VirtualizedList<T>({
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
 
+  // Modo "window" (sem `height`): o scroll real quase sempre acontece num
+  // ancestral com overflow-y:auto (ex: .desktopContent/.appContent do shell
+  // do app, que são height:100vh com scroll interno), não no document — por
+  // isso subimos a árvore (findScrollAncestor) em vez de assumir
+  // document.scrollingElement, senão o virtualizer nunca recebe evento de
+  // scroll real e trava no range calculado no mount. scrollMargin compensa
+  // a distância entre o topo desse scroll container e o topo deste
+  // componente (ou do document, no fallback).
+  const [scrollMargin, setScrollMargin] = useState(0);
+  const scrollAncestorRef = useRef<HTMLElement | null>(null);
+
+  const measureScrollMargin = useCallback(() => {
+    const container = parentRef.current;
+    if (!container) return;
+    if (height) {
+      setScrollMargin(container.offsetTop);
+      return;
+    }
+    const scrollAncestor = findScrollAncestor(container);
+    scrollAncestorRef.current = scrollAncestor;
+    setScrollMargin(getVirtualizerScrollMargin(container, scrollAncestor));
+  }, [height]);
+
+  useLayoutEffect(() => {
+    measureScrollMargin();
+    window.addEventListener("resize", measureScrollMargin);
+    return () => window.removeEventListener("resize", measureScrollMargin);
+  }, [measureScrollMargin]);
+
   const lastCallRef = useRef<number>(0);
   const autoLoadCountRef = useRef<number>(0);
   const prevItemsLengthRef = useRef<number>(items.length);
@@ -92,14 +126,18 @@ export default function VirtualizedList<T>({
   // paginatedSkeletonItem tem prioridade; skeletonItem cai como fallback
   const resolvedPaginatedSkeletonItem = paginatedSkeletonItem ?? skeletonItem;
 
+  const effectiveScrollMargin = height ? 0 : scrollMargin;
+
   const rowVirtualizer = useVirtualizer({
     count: totalRows,
     estimateSize: () => (itemHeight ?? estimatedItem) + gap,
     overscan,
     getScrollElement: () => {
       if (typeof document === "undefined") return null;
-      return height ? parentRef.current : document.scrollingElement;
+      if (height) return parentRef.current;
+      return scrollAncestorRef.current ?? document.scrollingElement;
     },
+    scrollMargin: effectiveScrollMargin,
     measureElement:
       typeof window !== "undefined"
         ? (el) => (el as HTMLElement).offsetHeight
@@ -164,13 +202,14 @@ export default function VirtualizedList<T>({
       parentRef.current = el;
       if (el) {
         setupVisibilityObserver(el);
+        measureScrollMargin();
       } else {
         visibilityObserverRef.current?.disconnect();
         visibilityObserverRef.current = null;
         visibleIndicesSetRef.current.clear();
       }
     },
-    [setupVisibilityObserver],
+    [setupVisibilityObserver, measureScrollMargin],
   );
 
   useEffect(() => {
@@ -451,7 +490,7 @@ export default function VirtualizedList<T>({
       <div style={{ height: totalSize, position: "relative" }}>
         {virtualItems.map((virtualRow) => {
           const index = virtualRow.index;
-          const top = virtualRow.start;
+          const top = virtualRow.start - effectiveScrollMargin;
 
           if (index >= items.length) {
             const footerHeight =

@@ -1,0 +1,47 @@
+.footer {
+    position: sticky;
+    bottom: 1rem;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.875rem 1.25rem;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    margin-top: auto;
+}
+
+.message {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+@include is-tablet-down {
+    .footer {
+        flex-direction: column;
+        align-items: stretch;
+        bottom: 0.5rem;
+    }
+
+    .message {
+        text-align: center;
+    }
+
+    .actions {
+        justify-content: stretch;
+
+        button {
+            flex: 1;
+        }
+    }
+}

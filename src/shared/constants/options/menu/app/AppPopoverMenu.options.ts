@@ -42,7 +42,7 @@ export const appMenuOptionSections: AppMenuSection[] = [
         label: "Eventos",
         icon: LuCalendarDays,
         path: CompleteAppPaths.EVENTS,
-        description: "Meus eventos e calendário",
+        description: "Explorar todos os eventos da plataforma",
         allowedRoles: ["avaliador", "administrador", "gerente"],
       },
       {

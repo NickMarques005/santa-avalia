@@ -1,11 +1,19 @@
+import React from "react";
+import { Link } from "react-router-dom";
 import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox";
 import MuiTableCellContent from "@/shared/mui/components/table/MuiTableCellContent/MuiTableCellContent";
-import { LuCalendar, LuFileText } from "react-icons/lu";
+import { LuCalendar, LuFileText, LuFolder, LuTriangleAlert, LuStar } from "react-icons/lu";
+import HoverManyInfoIconWrap from "@/shared/components/primitives/icon/HoverManyInfoIconWrap";
+import HoverOverflowListWrap from "@/shared/components/overlay/popover/HoverOverflowListWrap";
+import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
+import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenceBadge";
+import { useResourcesCollaboration } from "@/features/events/contexts/edit/ResourcesCollaborationContext";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
+import { buildProjectDetailPath } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 import {
   getFormItemActions,
   handleFormItemAction,
@@ -17,11 +25,25 @@ import {
 } from "../../constants/formBadge.config";
 import styles from "./EventFormTableColumns.module.scss";
 
+// Componente próprio (não função anônima dentro do factory) pra manter
+// identidade estável entre renders da tabela — ver comentário equivalente em
+// EventProjectTableColumns.
+const FormRowPresenceBadge: React.FC<{ formId: string }> = ({ formId }) => {
+  const { entriesByObject } = useResourcesCollaboration();
+  const entries = entriesByObject.get(formId) ?? [];
+  if (entries.length === 0) return null;
+  return <ObjectPresenceBadge entries={entries} className={styles.presenceStack} />;
+};
+
 interface EventFormColumnsHandlers extends FormItemActionHandlers {
   selectedIds?: Set<string>;
   onToggleSelect?: (id: string) => void;
   onTogglePageSelection?: () => void;
   isPageFullySelected?: boolean;
+  // gate de editar/duplicar/arquivar/excluir na linha (ver getFormItemActions)
+  canManageResources?: boolean;
+  // usado pra montar o link de cada projeto vinculado na coluna "Projeto"
+  eventId?: string | null;
 }
 
 export const getEventFormColumns = (
@@ -80,7 +102,7 @@ export const getEventFormColumns = (
           buttonScheme="neutral"
           buttonSize="md"
           showChevron={false}
-          actions={getFormItemActions(params.row)}
+          actions={getFormItemActions(!!handlers?.canManageResources, params.row.status)}
           onSelect={(value) =>
             handleFormItemAction(value, params.row, handlers)
           }
@@ -100,11 +122,32 @@ export const getEventFormColumns = (
       sortable: false,
       renderCell: (params) => (
         <MuiTableCellContent>
-          <div className={styles.resourceFallback}>
-            <LuFileText size={18} />
-          </div>
+          {params.row.formSnapshotUrl ? (
+            <img
+              src={params.row.formSnapshotUrl}
+              alt=""
+              className={styles.resourceImage}
+            />
+          ) : (
+            <div className={styles.resourceFallback}>
+              <LuFileText size={18} />
+            </div>
+          )}
           <div className={styles.resourceInfo}>
-            <span className={styles.resourceName}>{params.row.title}</span>
+            <div className={styles.resourceNameRow}>
+              <span className={styles.resourceName}>{params.row.title}</span>
+              {!!params.row.attentionMessages?.length && (
+                <HoverManyInfoIconWrap
+                  icon={LuTriangleAlert}
+                  scheme="warning"
+                  size="sm"
+                  title="Em atenção"
+                  messages={params.row.attentionMessages}
+                  ariaLabel={`${params.row.title} está em atenção`}
+                />
+              )}
+              <FormRowPresenceBadge formId={params.row.id} />
+            </div>
             {params.row.description && (
               <span className={styles.resourceDesc}>
                 {params.row.description}
@@ -117,16 +160,26 @@ export const getEventFormColumns = (
     {
       field: "status",
       headerName: "Status",
-      width: 140,
+      width: 250,
       sortable: false,
       renderCell: (params) => {
         const badge = getFormStatusBadge(params.row.status);
+        const hasScoring =
+          params.row.settings?.evaluation?.scoringMode === "enabled";
         return (
-          <MuiTableCellContent>
+          <MuiTableCellContent gap="sm">
             <EventResourceStatusBadge
               label={badge.label}
               variant={badge.variant}
+              icon={badge.icon}
             />
+            {hasScoring && (
+              <EventResourceStatusBadge
+                label="Com pontuação"
+                icon={LuStar}
+                customColor="#d58700"
+              />
+            )}
           </MuiTableCellContent>
         );
       },
@@ -145,17 +198,64 @@ export const getEventFormColumns = (
       ),
     },
     {
-      field: "projectName",
-      headerName: "Projeto",
-      width: 180,
+      field: "projects",
+      headerName: "Projetos",
+      width: 200,
       sortable: false,
-      renderCell: (params) => (
-        <MuiTableCellContent>
-          <span className={styles.projectText}>
-            {params.row.projectName ?? "—"}
-          </span>
-        </MuiTableCellContent>
-      ),
+      renderCell: (params) => {
+        const projects = params.row.projects ?? [];
+        if (projects.length === 0) {
+          return (
+            <MuiTableCellContent>
+              <span className={styles.projectText}>—</span>
+            </MuiTableCellContent>
+          );
+        }
+        const eventId = handlers?.eventId ?? "";
+        const projectAvatarMembers = projects.map((project) => ({
+          id: project.id,
+          name: project.name,
+          avatar: project.avatarUrl ?? undefined,
+        }));
+        return (
+          <MuiTableCellContent>
+            <HoverOverflowListWrap
+              items={projects}
+              getKey={(project) => project.id}
+              renderItem={(project) => (
+                <Link
+                  to={buildProjectDetailPath(eventId, project.id)}
+                  className={styles.popoverProjectRow}
+                >
+                  {project.avatarUrl ? (
+                    <img
+                      src={project.avatarUrl}
+                      alt=""
+                      className={styles.responsibleAvatar}
+                    />
+                  ) : (
+                    <div className={styles.responsibleAvatarFallback}>
+                      <LuFolder size={12} />
+                    </div>
+                  )}
+                  {project.name}
+                </Link>
+              )}
+              title="Projetos vinculados"
+              ariaLabel={`Projetos vinculados a ${params.row.title}`}
+            >
+              <AvatarGroup
+                members={projectAvatarMembers}
+                variant="light"
+                maxVisible={3}
+                size={26}
+                hasLabel={false}
+                fallbackIcon={LuFolder}
+              />
+            </HoverOverflowListWrap>
+          </MuiTableCellContent>
+        );
+      },
     },
     {
       field: "fieldCount",

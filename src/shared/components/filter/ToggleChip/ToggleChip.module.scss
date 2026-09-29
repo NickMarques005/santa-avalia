@@ -1,0 +1,120 @@
+.chip {
+    --_bg: var(--chip-bg, #f3f4f6);
+    --_border: var(--chip-border, #9ca3af);
+    --_color: var(--chip-color, #374151);
+    --_dot: var(--chip-dot, #9ca3af);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.4rem 0.28rem 0.65rem;
+    border-radius: 999px;
+    border: 1.5px solid #e5e7eb;
+    background: #fff;
+    color: #4b5563;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease, border-color 0.15s ease,
+        color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+
+    &:hover:not(:disabled):not(.selected) {
+        background: color-mix(in srgb, var(--_bg) 55%, #fff);
+        border-color: var(--_border);
+        color: var(--_color);
+    }
+
+    &:active:not(:disabled) {
+        transform: scale(0.97);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--_dot);
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+}
+
+.selected {
+    background: var(--_bg);
+    border-color: var(--_border);
+    color: var(--_color);
+    box-shadow: 0 1px 4px color-mix(in srgb, var(--_dot) 28%, transparent);
+}
+
+.indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 0.9rem;
+    height: 0.9rem;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--_dot);
+    opacity: 0.75;
+}
+
+.check {
+    animation: pop 0.16s ease-out;
+}
+
+.label {
+    padding-right: 0.05rem;
+}
+
+.count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: #f3f4f6;
+    color: #6b7280;
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.selected .count {
+    background: var(--_dot);
+    color: #fff;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chip,
+    .count {
+        transition: none;
+    }
+
+    .check {
+        animation: none;
+    }
+}

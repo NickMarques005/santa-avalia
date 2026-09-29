@@ -9,31 +9,38 @@ import styles from "./EventProjectTable.module.scss";
 interface EventProjectTableProps {
   columns: GridColDef<EditProjectItem>[];
   items: EditProjectItem[];
+  total: number;
   isFilterActive?: boolean;
   isLoading?: boolean;
   paginationModel: GridPaginationModel;
   onPaginationModelChange: (model: GridPaginationModel) => void;
   height?: number | string;
+  onRowClick?: (row: EditProjectItem) => void;
 }
 
+// paginationMode="server" — `items` já vem só com a página atual (busca real
+// via useListEventProjects), diferente de Disciplinas na Fase A (client-side).
 const EventProjectTable: React.FC<EventProjectTableProps> = ({
   columns,
   items,
+  total,
   isFilterActive = false,
   isLoading = false,
   paginationModel,
   onPaginationModelChange,
   height = "100%",
+  onRowClick,
 }) => (
   <MuiBaseTable<EditProjectItem>
     columns={columns}
     rows={items}
-    total={items.length}
-    paginationMode="client"
+    total={total}
+    paginationMode="server"
     paginationModel={paginationModel}
     onPaginationModelChange={onPaginationModelChange}
     pageSizeOptions={[10, 25, 50]}
     loading={isLoading}
+    onRowClick={onRowClick}
     className={styles.tableWrap}
     minHeight={480}
     height={height}

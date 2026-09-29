@@ -1,0 +1,85 @@
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--close-btn-size);
+  height: var(--close-btn-size);
+  min-width: var(--close-btn-size);
+  padding: 0;
+  border-radius: $radius-circle;
+  cursor: pointer;
+  appearance: none;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.15s;
+
+  &:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+.variant-glass {
+  @include btn-neutral-glass;
+}
+
+.variant-filled {
+  @include btn-neutral-filled;
+}
+
+.variant-outline {
+  @include btn-neutral-outline;
+}
+
+.variant-ghost {
+  @include btn-neutral-ghost;
+}
+
+.size-xs {
+  --close-btn-size: #{$size-xs-height};
+}
+
+.size-sm {
+  --close-btn-size: #{$size-sm-height};
+}
+
+.size-md {
+  --close-btn-size: #{$size-md-height};
+}
+
+// A partir daqui os tokens compartilhados ($size-lg-height=52px,
+// $size-xl-height=64px, ...) ficam grandes demais pra um botão circular só
+// de ícone — usados em botões com label/padding, não fazem sentido aqui.
+// Escala própria, mais compacta, só pro CloseButton.
+.size-lg {
+  --close-btn-size: 44px;
+}
+
+.size-xl {
+  --close-btn-size: 48px;
+}
+
+.size-xxl {
+  --close-btn-size: 52px;
+}

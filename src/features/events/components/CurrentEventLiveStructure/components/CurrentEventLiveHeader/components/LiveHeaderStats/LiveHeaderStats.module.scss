@@ -1,0 +1,145 @@
+.wrapper {
+  container-type: inline-size;
+  container-name: live-header-stats;
+  display: flex;
+  width: 100%;
+  max-width: 640px;
+}
+
+// flex: 1 — o strip acompanha a altura dos cards vizinhos (session/countdown)
+// no metricsRow do header
+.strip {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  align-items: center;
+  justify-content: start;
+  padding: 0.625rem 0.5rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 0 1rem;
+
+  & + & {
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
+
+.iconTile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.percent {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.68);
+  white-space: nowrap;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+  animation: livePulse 1.8s ease-in-out infinite;
+}
+
+.track {
+  display: block;
+  width: 100%;
+  min-width: 84px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #2dd4bf;
+  transition: width 0.4s ease;
+}
+
+@keyframes livePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liveDot {
+    animation: none;
+  }
+}
+
+// Sem espaço pra 4 blocos lado a lado: vira 2×2, sem divisores verticais
+@container live-header-stats (max-width: 560px) {
+  .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .stat {
+    padding: 0 0.25rem;
+
+    & + & {
+      border-left: 0;
+    }
+  }
+}
+
+@container live-header-stats (max-width: 340px) {
+  .strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

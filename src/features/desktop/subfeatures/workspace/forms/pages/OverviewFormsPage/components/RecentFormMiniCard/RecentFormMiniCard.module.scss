@@ -19,6 +19,22 @@
     border-color: #ff6161;
 }
 
+.cardViewOnly {
+    cursor: default;
+}
+
+.cardViewOnly:hover {
+    border-color: #d6d6de;
+    transform: none;
+}
+
+.actionWrap {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 2;
+}
+
 .coverWrap {
     position: relative;
     width: 100%;

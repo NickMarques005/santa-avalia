@@ -8,6 +8,7 @@
   box-shadow: $shadow-ambient-lg;
   padding: 1rem;
   height: 100%;
+  flex: 1;
   transition: box-shadow 0.22s ease, transform 0.22s ease;
 }
 

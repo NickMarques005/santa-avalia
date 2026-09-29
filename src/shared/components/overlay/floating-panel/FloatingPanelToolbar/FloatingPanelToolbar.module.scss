@@ -1,0 +1,14 @@
+$toolbar-padding-x: 24px;
+$toolbar-padding-x-tablet: 20px;
+
+.toolbar {
+  position: relative;
+  flex-shrink: 0;
+  padding: 4px $toolbar-padding-x;
+}
+
+@include is-tablet-small-down {
+  .toolbar {
+    padding: 4px $toolbar-padding-x-tablet;
+  }
+}

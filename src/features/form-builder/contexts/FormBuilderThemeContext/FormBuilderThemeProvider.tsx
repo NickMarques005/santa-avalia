@@ -3,6 +3,10 @@ import { FormBuilderThemeContext } from "./FormBuilderThemeContext";
 import { FormBuilderThemeProviderProps } from "./types";
 import { FormThemeColor } from "@/features/form/types/form-theme.types";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
+import { useCollaboration } from "@/shared/hooks/collaboration/useCollaboration";
+import type { FormBuilderThemeTargetType } from "./types";
+
+const THEME_PRESENCE_OBJECT_ID = "theme-sidebar";
 
 export const FormBuilderThemeProvider: React.FC<FormBuilderThemeProviderProps> = ({
   children,
@@ -15,6 +19,17 @@ export const FormBuilderThemeProvider: React.FC<FormBuilderThemeProviderProps> =
 
   // Estado UI local
   const [isThemeSidebarOpen, setIsThemeSidebarOpen] = useState(false);
+
+  const collaborationEventId =
+    formData?.type === "event" ? (formData.eventId ?? null) : null;
+  const { entriesByObject, otherActiveActors, isSelfActive, announceStart, announceStop } =
+    useCollaboration<FormBuilderThemeTargetType>(collaborationEventId, "form-theme");
+
+  useEffect(() => {
+    if (!isThemeSidebarOpen) return;
+    announceStart("theme-sidebar", THEME_PRESENCE_OBJECT_ID);
+    return () => announceStop(THEME_PRESENCE_OBJECT_ID);
+  }, [isThemeSidebarOpen, announceStart, announceStop]);
 
   /**
    * Sincroniza tema do formulário carregado
@@ -52,8 +67,25 @@ export const FormBuilderThemeProvider: React.FC<FormBuilderThemeProviderProps> =
       openThemeSidebar,
       closeThemeSidebar,
       toggleThemeSidebar,
+      otherActiveActors,
+      isSelfActive,
+      entriesByObject,
+      announceStart,
+      announceStop,
     }),
-    [theme, isThemeSidebarOpen, setThemeColor, openThemeSidebar, closeThemeSidebar, toggleThemeSidebar]
+    [
+      theme,
+      isThemeSidebarOpen,
+      setThemeColor,
+      openThemeSidebar,
+      closeThemeSidebar,
+      toggleThemeSidebar,
+      otherActiveActors,
+      isSelfActive,
+      entriesByObject,
+      announceStart,
+      announceStop,
+    ]
   );
 
   return (

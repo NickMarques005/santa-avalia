@@ -12,7 +12,6 @@ import type {
 } from "@/features/form/types/form-content.types";
 import type { CompactCollaborator } from "@/features/user/types/user.types";
 import type { AcademicEvent } from "@/features/events/types/event.types";
-import type { Project } from "@/features/projects/types/project.types";
 import type { SelectedBuilderItem, SelectedQuestionOption } from "@/features/form-builder/types/form-builder-selection.types";
 import { ChoiceOptionItem, FormQuestionType } from "@/features/form/types/form-question-config.types";
 import { ClipboardItem } from "@/features/form-builder/types/form-builder-clipboard.types";
@@ -28,6 +27,10 @@ import {
 import { FormThemeColor, FormThemeConfig } from "@/features/form/types/form-theme.types";
 import { FormSettings } from "@/features/form/types/form-settings.types";
 import { FormScoringConfig, GridWeightConfig, QuestionRubric, QuestionWeight, RubricLevel, SectionWeight } from "@/features/form/types/form-scoring.types";
+import type {
+  FormBuilderVersionEntry,
+  FormBuilderVersionTrigger,
+} from "@/features/form-builder/types/form-builder-version.types";
 
 // Slice de dados do formulário
 export type FormDataSlice = Form | null;
@@ -53,7 +56,6 @@ export interface UISlice {
 // Slice de dados relacionados
 export interface RelatedDataSlice {
   relatedEvent: AcademicEvent | null;
-  relatedProject: Project | null;
 }
 
 // Slice de colaboradores
@@ -88,13 +90,24 @@ export interface FormDataActions {
   updateTitle: (title: string) => void;
   updateDescription: (description: string) => void;
   updateMetadata: (
-    updates: Partial<Pick<Form, "type" | "eventId" | "projectId" | "status">>
+    updates: Partial<Pick<Form, "type" | "eventId" | "status">>
   ) => void;
+  // Sincroniza só `status` localmente após publish/unpublish confirmado
+  // pelo servidor — sem undo/redo, sem marcar dirty, sem autosave (ver
+  // form-data.slice.ts).
+  setFormStatus: (status: Form["status"]) => void;
   updateHeaderTitle: (title: string) => void;
   updateHeaderDescription: (description?: string) => void;
-  updateHeaderBanner: (bannerUrl?: string) => void;
-  updateHeaderImageReference: (imageReferenceUrl?: string) => void;
+  updateHeaderBanner: (bannerUrl?: string, bannerImageId?: string | null) => void;
+  updateHeaderImageReference: (
+    imageReferenceUrl?: string,
+    imageReferenceImageId?: string | null
+  ) => void;
   updateHeader: (header: Partial<FormHeader>) => void;
+  // Fonte gravável do `formSnapshotUrl` (thumbnail do form) — não passa por
+  // undo/redo (mesmo tratamento de `updateSetting`, é metadado derivado),
+  // mas dispara o autosave REST. Ver `checkpoint.helpers.ts` (`captureAndConfirmScreenshot`).
+  setFormSnapshot: (snapshot: { url: string; imageId: string | null; contentHash?: string | null } | null) => void;
 }
 
 // Actions de tema
@@ -109,6 +122,7 @@ export interface SectionsActions {
   addSection: (title?: string, order?: number, recordToHistory?: boolean) => string; // Retorna o ID da seção criada
   addSectionAfter: (afterSectionId: string, title?: string, recordToHistory?: boolean) => string; // Retorna o ID da seção criada
   setSections: (newSections: FormSection[]) => void;
+  setSectionsFromRemote: (newSections: FormSection[]) => void;
   updateSection: (sectionId: string, updates: Partial<FormSection>) => void;
   moveSection: (sectionId: string, newIndex: number) => void;
   removeSection: (sectionId: string) => void;
@@ -247,7 +261,6 @@ export interface UIActions {
 // Actions de dados relacionados
 export interface RelatedDataActions {
   setRelatedEvent: (event: AcademicEvent | null) => void;
-  setRelatedProject: (project: Project | null) => void;
   loadRelatedData: () => Promise<void>;
 }
 
@@ -450,6 +463,7 @@ export interface EditSelectionActions {
   removeFromEditSelection: (itemId: string) => void;
   toggleEditSelection: (item: SelectedBuilderItem) => void;
   selectAllForEdit: (sectionId?: string) => void;
+  setEditSelection: (items: SelectedBuilderItem[]) => void;
   selectEditRange: (targetItem: SelectedBuilderItem) => void;
   clearEditSelection: () => void;
   isEditSelected: (itemId: string) => boolean;
@@ -579,6 +593,19 @@ export interface FormBuilderState {
   scoring: ScoringSlice;
 }
 
+// Histórico de versões restauráveis — ver `versioning.actions.ts` e
+// `form-builder-version.types.ts`. Distinto de `BuilderHistoryActions`
+// (undo/redo de sessão) e do log de auditoria (planejado à parte).
+export interface VersioningActions {
+  captureVersionSnapshot: (
+    trigger: FormBuilderVersionTrigger,
+    options?: { force?: boolean },
+  ) => Promise<FormBuilderVersionEntry | null>;
+  restoreVersion: (versionId: string) => Promise<void>;
+  /** ISO da última vez que uma versão foi de fato CRIADA (não reaproveitada/pulada pelo throttle) — ver `SaveAndVersionStatus`. */
+  getLastVersionCreatedAt: () => string | null;
+}
+
 // Todas as actions do Form Builder
 export interface FormBuilderActions
   extends FormDataActions,
@@ -598,7 +625,8 @@ export interface FormBuilderActions
     EditActions,
     SettingsActions,
     ScoringActions,
-    BuilderHistoryActions {}
+    BuilderHistoryActions,
+    VersioningActions {}
 
 // Store completo (State + Actions)
 export type FormBuilderStore = FormBuilderState & FormBuilderActions;

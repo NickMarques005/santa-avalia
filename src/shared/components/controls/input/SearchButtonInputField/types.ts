@@ -13,4 +13,5 @@ export type SearchButtonInputFieldProps = {
   variant?: InputVariant;
   inputSize?: InputFontSize;
   className?: string;
+  buttonClassName?: string;
 } & SearchInputFieldProps & Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value">;

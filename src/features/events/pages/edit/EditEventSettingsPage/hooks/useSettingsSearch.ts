@@ -14,13 +14,24 @@ const normalize = (s: string) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
 
-export const useSettingsSearch = (query: string): SettingSearchGroup[] => {
+export const useSettingsSearch = (
+  query: string,
+  allowedViews?: SettingsViewType[],
+  // Curadoria por CAMPO (não só por view) — ex: Live Settings mostra o grupo
+  // Notificações, mas só 2 dos 4 campos registrados nele (ver
+  // LIVE_SETTINGS_ALLOWED_SEARCH_ENTRY_IDS). Ausente = todo campo das
+  // allowedViews é buscável, igual antes.
+  allowedEntryIds?: string[]
+): SettingSearchGroup[] => {
   return useMemo(() => {
     const q = normalize(query.trim());
 
     if (!q) return [];
 
     const matched = SETTINGS_SEARCH_REGISTRY.filter((entry) => {
+      if (allowedViews && !allowedViews.includes(entry.view)) return false;
+      if (allowedEntryIds && !allowedEntryIds.includes(entry.id)) return false;
+
       const haystack = [entry.label, entry.section, ...(entry.keywords ?? [])]
         .map(normalize)
         .join(" ");
@@ -44,5 +55,5 @@ export const useSettingsSearch = (query: string): SettingSearchGroup[] => {
     }
 
     return Array.from(groupMap.values());
-  }, [query]);
+  }, [query, allowedViews, allowedEntryIds]);
 };

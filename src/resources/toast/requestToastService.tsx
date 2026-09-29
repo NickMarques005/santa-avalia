@@ -3,12 +3,13 @@ import RequestSuccessToast from "@/shared/components/feedback/toast/RequestSucce
 import { toast } from "react-hot-toast";
 
 export const requestToastService = {
-    success(message: string) {
+    success(message: string, title?: string) {
         toast.custom((t) =>
             <RequestSuccessToast
                 toastId={t.id}
-                message={message} 
+                message={message}
                 visible={t.visible}
+                title={title}
                 />, {
             duration: 11500,
         });

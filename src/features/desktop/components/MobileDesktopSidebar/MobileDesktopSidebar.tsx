@@ -7,6 +7,7 @@ import AnimatedSidebarWrapper from "@/shared/components/navigation/sidebar/sub-c
 import MobileDesktopSidebarMenu from "./components/MobileDesktopSidebarMenu";
 import MobileDesktopSidebarHeader from "./components/MobileDesktopSidebarHeader";
 import { useOverlayWidth } from "@/shared/hooks/ui/useOverlayWidth";
+import LiveEventsSidebarWidget from "@/features/events/components/LiveEventsSidebarWidget";
 
 const MobileDesktopSidebar: React.FC<MobileDesktopSidebarProps> = ({
   isOpen,
@@ -50,6 +51,8 @@ const MobileDesktopSidebar: React.FC<MobileDesktopSidebarProps> = ({
         </div>
 
         <div className={styles.body}>
+          <LiveEventsSidebarWidget mode="full" isMobile />
+
           <div className={styles.menuSection}>
             <MobileDesktopSidebarMenu
               menuItems={menuItems}

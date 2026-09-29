@@ -67,6 +67,15 @@ export const getDateLabel = (isoString: string) => {
 };
 
 /**
+ * Formata uma string ISO para "12 de setembro de 2025" (sem dia da semana,
+ * mês por extenso — diferente de formatFullDateTime e formatDateCompactLabel).
+ */
+export const formatDateLongLabel = (isoString: string): string => {
+  const date = parseSafe(isoString);
+  return format(date, "dd 'de' MMMM 'de' yyyy", { locale: ptBR });
+};
+
+/**
  * Formata uma string ISO para Label compacta: "18 de mai. de 2025".
  * Seguro para date-only strings ("YYYY-MM-DD").
  */
@@ -355,6 +364,53 @@ export function formatPeriodLabel(
 
   return {
     main: `${startDM} de ${fmtYear(start)} à ${endDM} de ${fmtYear(end)}`,
+  };
+}
+
+/**
+ * Retorna as partes (data + horário já formatados) de um intervalo datetime
+ * completo (ex: effectiveStartAt/effectiveEndAt), pensado pra UI que separa
+ * visualmente início e fim (ex: com um ícone de seta entre as duas datas).
+ * Diferente de formatPeriodLabel (frase única "18 de maio à 20 de maio",
+ * pensada pra period.startDate/endDate date-only), aqui o horário é mantido
+ * mesmo em ranges de múltiplos dias, e dia único vira uma única data (sem
+ * duplicar a mesma data nas duas pontas).
+ *
+ * - Mesmo dia   -> { sameDay: true,  start: "28 de set. de 2026 · 09:00 - 15:00" }
+ * - Dias diferentes -> { sameDay: false, start: "28 de set. de 2026, 09:00", end: "30 de set. de 2026, 18:00" }
+ * Requer datetime completo (com T) para cálculo correto de horário.
+ */
+export function formatEffectiveDateRangeParts(
+  startIso?: string | null,
+  endIso?: string | null,
+): { sameDay: boolean; start: string; end?: string } | null {
+  if (!startIso) return null;
+  const start = parseISO(startIso);
+  if (!isValid(start)) return null;
+
+  const startDate = formatDateCompactLabel(startIso);
+  const startTime = format(start, "HH:mm");
+
+  const end = endIso ? parseISO(endIso) : null;
+  if (!end || !isValid(end)) {
+    return { sameDay: true, start: `${startDate} · ${startTime}` };
+  }
+
+  const sameDay =
+    start.getFullYear() === end.getFullYear() &&
+    start.getMonth() === end.getMonth() &&
+    start.getDate() === end.getDate();
+  const endTime = format(end, "HH:mm");
+
+  if (sameDay) {
+    return { sameDay: true, start: `${startDate} · ${startTime} - ${endTime}` };
+  }
+
+  const endDate = formatDateCompactLabel(endIso);
+  return {
+    sameDay: false,
+    start: `${startDate}, ${startTime}`,
+    end: `${endDate}, ${endTime}`,
   };
 }
 

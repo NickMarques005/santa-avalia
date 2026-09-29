@@ -18,7 +18,7 @@ export function useSettingsEventRolesForm(options: UseSettingsEventRolesFormOpti
     defaultValue: undefined,
   }) as EventRolePermissionsMap | undefined;
 
-  const { getDefaults, restoreDefaults } = useDefaultEventRoles();
+  const { getDefaults } = useDefaultEventRoles();
 
   // Aplicação de valores default no início da montagem
   useEffect(() => {
@@ -66,17 +66,9 @@ export function useSettingsEventRolesForm(options: UseSettingsEventRolesFormOpti
     [fieldPath, getValues, setValue]
   );
 
-  const restoreDefaultsToForm = useCallback(() => {
-    setValue(fieldPath, restoreDefaults(), {
-      shouldDirty: true,
-      shouldValidate: true,
-    });
-  }, [fieldPath, restoreDefaults, setValue]);
-
   return {
     rolesState,
     valueFor,
     togglePermission,
-    restoreDefaultsToForm,
   };
 }

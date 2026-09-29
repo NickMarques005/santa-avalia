@@ -1,8 +1,8 @@
 import clsx from "clsx";
 import { AvatarGroupProps, AvatarGroupItem } from "./types";
 import styles from "./AvatarGroup.module.scss";
-import { FaUserLarge } from "react-icons/fa6";
 import { AvatarGroupMember } from "@/shared/types/components/avatar.types";
+import { FaUser } from "react-icons/fa";
 
 const isMemberObject = (item: AvatarGroupItem): item is AvatarGroupMember =>
   typeof item !== "string";
@@ -30,6 +30,7 @@ const buildGenericMember = (index: number): AvatarGroupMember => ({
 const AvatarGroup: React.FC<AvatarGroupProps> = ({
   members,
   count,
+  variant = "neutral",
   maxVisible = 3,
   label,
   hasLabel = true,
@@ -39,7 +40,9 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
   noMembersLabel,
   style,
   labelClassName,
+  fallbackIcon: FallbackIcon = FaUser,
 }) => {
+  const variantClassName = styles[`variant-${variant}`];
   const hasRealMembers = !!members && members.length > 0;
 
   // total de membros considerado para label/"+N": count tem prioridade
@@ -77,7 +80,7 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
 
   if (totalCount === 0 && !hasRealMembers) {
     return hasLabel && finalLabel ? (
-      <div className={styles.membersWrapper} style={style}>
+      <div className={clsx(styles.membersWrapper, variantClassName)} style={style}>
         <span className={clsx(styles.membersText, labelClassName)}>
           {finalLabel}
         </span>
@@ -86,7 +89,7 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
   }
 
   return (
-    <div className={styles.membersWrapper} style={style}>
+    <div className={clsx(styles.membersWrapper, variantClassName)} style={style}>
       <div
         className={styles.avatarsContainer}
         style={{
@@ -114,13 +117,14 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
             ) : (
               <div
                 className={styles.avatarPlaceholder}
-                style={{
-                  backgroundColor: member.color || "#bbb",
-                  width: size,
-                  height: size,
-                }}
+                style={
+                  member.color ? { backgroundColor: member.color } : undefined
+                }
               >
-                <FaUserLarge size={size * 0.4} color="#fff" />
+                <FallbackIcon
+                  size={size * 0.4}
+                  color={member.color ? "#fff" : undefined}
+                />
               </div>
             )}
           </div>

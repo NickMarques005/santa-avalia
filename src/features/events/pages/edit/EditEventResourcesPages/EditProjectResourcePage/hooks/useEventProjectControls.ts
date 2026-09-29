@@ -3,16 +3,30 @@ import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 import { useFilter } from "@/shared/hooks/controls/useFilter";
 import { useSorter } from "@/shared/hooks/controls/useSorter";
 import { useViewToggle } from "@/shared/hooks/controls/useViewToggle";
-import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
-import { ProjectStatusFilterValue } from "../constants/projectStatusFilter.options";
+import { useListEventDisciplines } from "@/features/disciplines/services/useListEventDisciplines.api";
+import { ProjectPublishFilterValue } from "../constants/projectPublishFilter.options";
+import { ProjectScheduleFilterValue } from "../constants/projectScheduleFilter.options";
 
-export type ProjectSortValue = "recent" | "name_asc" | "grade";
+export type ProjectSortValue = "recent" | "nameAsc" | "grade";
 export type ProjectViewType = "grid" | "list";
+export type ProjectAttentionFilterValue = "all" | "attention";
 
-export function useEventProjectControls(projects: EditProjectItem[]) {
+// Diferente da Fase A (Disciplinas, client-side por decisão de escopo), a
+// listagem de Projetos é server-side de verdade (Fase C) — este hook só
+// gerencia o ESTADO dos controles de UI; busca/filtro/ordenação de fato
+// acontecem via useListEventProjects (query params), não aqui.
+// disciplineOptions, diferente de projectOptions em Forms (Fase B, sem
+// fonte real ainda), já tem fonte real desde a Fase A — busca a lista
+// completa de disciplinas do evento pra popular o dropdown.
+export function useEventProjectControls(eventId: string | null) {
   const searchControls = useSearchInput({ debounceMs: 300 });
 
-  const statusFilterControls = useFilter<ProjectStatusFilterValue>({
+  const publishFilterControls = useFilter<ProjectPublishFilterValue>({
+    allowUndefined: false,
+    initialValue: "all",
+  });
+
+  const scheduleFilterControls = useFilter<ProjectScheduleFilterValue>({
     allowUndefined: false,
     initialValue: "all",
   });
@@ -25,85 +39,55 @@ export function useEventProjectControls(projects: EditProjectItem[]) {
   const sorterControls = useSorter<ProjectSortValue>({
     allowUndefined: false,
     initialValue: "recent",
+    // "recent"/"nameAsc"/"grade" não existem em GLOBAL_SORTER_MAP — sem
+    // allowedValues, useSorter valida contra o mapa global e rejeita todo
+    // valor selecionado no dropdown (ficava travado em "recent"). "nameAsc"
+    // (não "name_asc") pra bater com mapProjectSortToDatabase no backend
+    // (ver src/domains/projects/repositories/project.repository.ts) — "grade"
+    // ainda não tem case lá (cai no sort default), depende da Tarefa 4
+    // (Avaliações/avgGrade), ver progress/RDN-3C.
+    allowedValues: ["recent", "nameAsc", "grade"],
   });
 
   const viewToggleControls = useViewToggle<ProjectViewType>({
     initialValue: "grid",
   });
 
+  // Não aparece no toolbar (sem dropdown próprio) — ativado só pelo botão
+  // "Ver todos"/"Ver mais N" de ResourceAttentionSectionCard, mostrado como
+  // BasePillCard removível em EventProjectControls (mesmo padrão de
+  // academicResponsibleFilterControls em Disciplinas).
+  const attentionFilterControls = useFilter<ProjectAttentionFilterValue>({
+    allowUndefined: false,
+    initialValue: "all",
+  });
+
+  const disciplinesQuery = useListEventDisciplines({ eventId, limit: 200 });
+
   const disciplineOptions = useMemo(() => {
-    const unique = new Map<string, string>();
-    projects.forEach((p) => {
-      p.compactDisciplines?.forEach((d) => unique.set(d.id, d.name));
-    });
+    const items = disciplinesQuery.data?.data ?? [];
     return [
       { label: "Todas as disciplinas", value: "all" },
-      ...Array.from(unique.entries()).map(([value, label]) => ({
-        label,
-        value,
-      })),
+      ...items.map((d) => ({ label: d.name, value: d.id })),
     ];
-  }, [projects]);
+  }, [disciplinesQuery.data]);
 
   const isFilterActive =
     !!searchControls.debouncedSearch ||
-    statusFilterControls.selected !== "all" ||
-    disciplineFilterControls.selected !== "all";
-
-  const filteredItems = useMemo(() => {
-    let result = [...projects];
-
-    if (searchControls.debouncedSearch) {
-      const q = searchControls.debouncedSearch.toLowerCase();
-      result = result.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          (p.description ?? "").toLowerCase().includes(q) ||
-          p.groupMembers.some((m) => m.name.toLowerCase().includes(q)),
-      );
-    }
-
-    if (statusFilterControls.selected !== "all") {
-      result = result.filter((p) => p.status === statusFilterControls.selected);
-    }
-
-    if (disciplineFilterControls.selected !== "all") {
-      result = result.filter((p) =>
-        p.compactDisciplines?.some(
-          (d) => d.id === disciplineFilterControls.selected,
-        ),
-      );
-    }
-
-    if (sorterControls.selected === "name_asc") {
-      result.sort((a, b) => a.name.localeCompare(b.name));
-    } else if (sorterControls.selected === "grade") {
-      result.sort((a, b) => (b.avgGrade ?? -1) - (a.avgGrade ?? -1));
-    } else {
-      result.sort(
-        (a, b) =>
-          new Date(b.updatedAt ?? b.createdAt ?? 0).getTime() -
-          new Date(a.updatedAt ?? a.createdAt ?? 0).getTime(),
-      );
-    }
-
-    return result;
-  }, [
-    projects,
-    searchControls.debouncedSearch,
-    statusFilterControls.selected,
-    disciplineFilterControls.selected,
-    sorterControls.selected,
-  ]);
+    publishFilterControls.selected !== "all" ||
+    scheduleFilterControls.selected !== "all" ||
+    disciplineFilterControls.selected !== "all" ||
+    attentionFilterControls.selected !== "all";
 
   return {
     searchControls,
-    statusFilterControls,
+    publishFilterControls,
+    scheduleFilterControls,
     disciplineFilterControls,
     disciplineOptions,
     sorterControls,
     viewToggleControls,
+    attentionFilterControls,
     isFilterActive,
-    filteredItems,
   };
 }

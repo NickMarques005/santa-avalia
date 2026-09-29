@@ -10,15 +10,22 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import clsx from "clsx";
 import type { VirtualizedGridProps, ManualLoadRenderer } from "./types";
 import styles from "./VirtualizedGrid.module.scss";
+import {
+  findScrollAncestor,
+  getVirtualizerScrollMargin,
+} from "@/shared/utils/ui/scroll/getScrollAncestor";
 
 export default function VirtualizedGrid<T extends object>({
   items,
   renderCard,
   height,
+  enableWindowScroll = false,
   rowHeight = 250,
   minCardWidth = 220,
   gap = 16,
   overscan = 2,
+  isFullWidthItem,
+  renderFullWidthItem,
   loadMore,
   hasMore = false,
   isLoadingMore = false,
@@ -65,6 +72,26 @@ export default function VirtualizedGrid<T extends object>({
     typeof window !== "undefined" ? window.innerWidth : 0,
   );
 
+  // Modo "window" (sem `height`, `enableWindowScroll`): o scroll real quase
+  // sempre acontece num ancestral com overflow-y:auto (ex:
+  // .desktopContent/.appContent do shell do app, height:100vh com scroll
+  // interno), não no document — por isso subimos a árvore
+  // (findScrollAncestor) em vez de assumir document.scrollingElement, senão
+  // o virtualizer nunca recebe evento de scroll real e trava no range
+  // calculado no mount. scrollMargin compensa a distância entre o topo
+  // desse scroll container e o topo deste componente (ou do document, no
+  // fallback).
+  const [scrollMargin, setScrollMargin] = useState(0);
+  const scrollAncestorRef = useRef<HTMLElement | null>(null);
+
+  const measureScrollMargin = useCallback(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const scrollAncestor = findScrollAncestor(container);
+    scrollAncestorRef.current = scrollAncestor;
+    setScrollMargin(getVirtualizerScrollMargin(container, scrollAncestor));
+  }, []);
+
   const updateColumns = useCallback(() => {
     if (!containerRef.current) return;
     const width = containerRef.current.clientWidth;
@@ -80,18 +107,47 @@ export default function VirtualizedGrid<T extends object>({
 
   useEffect(() => {
     updateColumns();
+    measureScrollMargin();
     if (!containerRef.current) return;
-    const ro = new ResizeObserver(() => updateColumns());
+    const ro = new ResizeObserver(() => {
+      updateColumns();
+      measureScrollMargin();
+    });
     ro.observe(containerRef.current);
-    return () => ro.disconnect();
-  }, [updateColumns, maxColumns]);
+    window.addEventListener("resize", measureScrollMargin);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measureScrollMargin);
+    };
+  }, [updateColumns, maxColumns, measureScrollMargin]);
 
   const rows = useMemo(() => {
+    if (!isFullWidthItem) {
+      const out: T[][] = [];
+      for (let i = 0; i < items.length; i += columns)
+        out.push(items.slice(i, i + columns));
+      return out;
+    }
     const out: T[][] = [];
-    for (let i = 0; i < items.length; i += columns)
-      out.push(items.slice(i, i + columns));
+    let current: T[] = [];
+    for (const item of items) {
+      if (isFullWidthItem(item)) {
+        if (current.length) {
+          out.push(current);
+          current = [];
+        }
+        out.push([item]); // linha solteira de largura total
+        continue;
+      }
+      current.push(item);
+      if (current.length === columns) {
+        out.push(current);
+        current = [];
+      }
+    }
+    if (current.length) out.push(current);
     return out;
-  }, [items, columns]);
+  }, [items, columns, isFullWidthItem]);
 
   // true quando o skeleton paginado está visível
   const isSkeletonLoading =
@@ -102,9 +158,14 @@ export default function VirtualizedGrid<T extends object>({
 
   // quando o último row real é incompleto, ele já conta como 1 linha skeleton (preenchida por fillers)
   // então precisamos de 1 row a menos de skeleton puro no footer
+  const lastRowIsFullWidth =
+    rows.length > 0 &&
+    rows[rows.length - 1]?.length === 1 &&
+    !!isFullWidthItem?.(rows[rows.length - 1]![0]);
   const lastRowIsIncomplete =
     isSkeletonLoading &&
     rows.length > 0 &&
+    !lastRowIsFullWidth &&
     (rows[rows.length - 1]?.length ?? 0) < columns;
   const skeletonExtraRows = isSkeletonLoading
     ? Math.max(1, paginatedSkeletonRows) - (lastRowIsIncomplete ? 1 : 0)
@@ -213,20 +274,38 @@ export default function VirtualizedGrid<T extends object>({
     prevItemsLengthRef.current = items.length;
   }, [items.length]);
 
+  // "container": height numérico, scroll interno virtualizado.
+  // "window": height omitido + enableWindowScroll, virtualiza contra o
+  // ancestral que realmente rola (findScrollAncestor, com fallback pra
+  // document.scrollingElement), sem container interno com overflow —
+  // mesmo padrão já usado em VirtualizedList.
+  // "none": não virtualiza (comportamento padrão inalterado).
+  const scrollMode: "container" | "window" | "none" =
+    typeof height === "number" ? "container" : enableWindowScroll ? "window" : "none";
+
+  const effectiveScrollMargin = scrollMode === "window" ? scrollMargin : 0;
+
   // measureElement: mede altura real de cada linha para manter o virtualizer sincronizado
   const virtualizer = useVirtualizer({
     count: totalRows,
-    getScrollElement: () =>
-      typeof height === "number" ? containerRef.current : null,
+    getScrollElement: () => {
+      if (scrollMode === "container") return containerRef.current;
+      if (scrollMode === "window") {
+        if (typeof document === "undefined") return null;
+        return scrollAncestorRef.current ?? document.scrollingElement;
+      }
+      return null;
+    },
     estimateSize: () => rowHeight + gap,
     overscan,
+    scrollMargin: effectiveScrollMargin,
     measureElement:
       typeof window !== "undefined"
         ? (el) => (el as HTMLElement).offsetHeight
         : undefined,
   });
 
-  const shouldVirtualize = typeof height === "number";
+  const shouldVirtualize = scrollMode !== "none";
 
   const attachSentinel = useCallback(
     (el: HTMLDivElement | null) => {
@@ -236,7 +315,9 @@ export default function VirtualizedGrid<T extends object>({
       }
       sentinelRef.current = el;
       if (!el || !hasMore) return;
-      const root = shouldVirtualize ? containerRef.current : null;
+      // root só é o container quando ele próprio tem overflow:auto (modo
+      // "container"); em modo "window"/"none" o observer usa a viewport.
+      const root = scrollMode === "container" ? containerRef.current : null;
       observerRef.current = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
@@ -252,7 +333,7 @@ export default function VirtualizedGrid<T extends object>({
       );
       observerRef.current.observe(el);
     },
-    [hasMore, shouldVirtualize, triggerLoadMore, autoLoadLimit],
+    [hasMore, scrollMode, triggerLoadMore, autoLoadLimit],
   );
 
   useEffect(() => {
@@ -289,10 +370,14 @@ export default function VirtualizedGrid<T extends object>({
     triggerLoadMore,
   ]);
 
-  // dispara load por scroll no container virtualizado
+  // dispara load por scroll no container virtualizado — só se aplica ao modo
+  // "container" (scrollTop/scrollHeight do próprio container fazem sentido
+  // só quando ele tem overflow:auto). No modo "window" o sentinel via
+  // IntersectionObserver (attachSentinel, root: null) já cobre o load-more,
+  // igual ao que VirtualizedList já faz nesse mesmo modo.
   useEffect(() => {
     if (
-      !shouldVirtualize ||
+      scrollMode !== "container" ||
       !hasMore ||
       !containerRef.current ||
       autoLoadCountRef.current >= autoLoadLimit
@@ -308,7 +393,7 @@ export default function VirtualizedGrid<T extends object>({
     container.addEventListener("scroll", handleScroll, { passive: true });
     return () => container.removeEventListener("scroll", handleScroll);
   }, [
-    shouldVirtualize,
+    scrollMode,
     hasMore,
     isLoadingMore,
     autoLoadLimit,
@@ -523,6 +608,19 @@ export default function VirtualizedGrid<T extends object>({
       const rowData = rows[rowIndex];
       if (!rowData) return null;
 
+      // linha solteira de largura total (ex: cabeçalho de grupo) — nunca
+      // recebe fillers de skeleton, renderiza via renderFullWidthItem
+      if (rowData.length === 1 && isFullWidthItem?.(rowData[0]!)) {
+        return (
+          <div
+            key={`row-${rowIndex}`}
+            style={{ paddingBottom: gap, boxSizing: "border-box" }}
+          >
+            {renderFullWidthItem?.(rowData[0]!, rowIndex)}
+          </div>
+        );
+      }
+
       // slots vazios no último row real preenchidos com skeleton quando carregando mais
       const isLastDataRow = rowIndex === rows.length - 1;
       const fillerCount =
@@ -580,6 +678,8 @@ export default function VirtualizedGrid<T extends object>({
       gap,
       rowHeight,
       renderCard,
+      isFullWidthItem,
+      renderFullWidthItem,
       isSkeletonLoading,
       paginatedSkeletonRows,
       resolvedSkeletonCard,
@@ -651,11 +751,16 @@ export default function VirtualizedGrid<T extends object>({
   }
 
   // path virtualizado: measureElement corrige posições quando rowHeight não bate com altura real
+  // modo "window": sem height/overflow próprios — o scroll é o da página,
+  // igual ao VirtualizedList quando `height` não é passado.
   return (
     <div
       ref={containerRef}
       className={className}
-      style={{ height, overflow: "auto", ...(containerStyle ?? {}) }}
+      style={{
+        ...(scrollMode === "container" ? { height, overflow: "auto" } : {}),
+        ...(containerStyle ?? {}),
+      }}
     >
       <div
         style={{
@@ -678,7 +783,7 @@ export default function VirtualizedGrid<T extends object>({
                 top: 0,
                 left: 0,
                 width: "100%",
-                transform: `translateY(${virtualRow.start}px)`,
+                transform: `translateY(${virtualRow.start - effectiveScrollMargin}px)`,
               }}
             >
               {isBeyondData && !isSkeletonLoading

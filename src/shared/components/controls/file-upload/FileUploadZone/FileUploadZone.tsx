@@ -5,6 +5,7 @@ import { FileUploadZoneProps } from "./types";
 import { useFileUpload } from "@/shared/hooks/file/useFileUpload";
 import { formatFileSize, getFileIcon } from "@/shared/utils/file/fileValidation";
 import { LuUpload, LuX } from "react-icons/lu";
+import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 
 const FileUploadZone: React.FC<FileUploadZoneProps> = ({
   id,
@@ -17,8 +18,10 @@ const FileUploadZone: React.FC<FileUploadZoneProps> = ({
   uploadHint,
   dragText = "Solte os arquivos aqui",
   emptyText = "Nenhum arquivo",
+  themeColor = "blue",
   ...uploadOptions
 }) => {
+  const themeColorHex = getThemeColor(themeColor);
   const {
     previews,
     isDragging,
@@ -40,7 +43,10 @@ const FileUploadZone: React.FC<FileUploadZoneProps> = ({
   const isDisabled = disabled || !canAddMore;
 
   return (
-    <div className={clsx(styles.container, className)}>
+    <div
+      className={clsx(styles.container, className)}
+      style={{ "--theme-color": themeColorHex } as React.CSSProperties}
+    >
       {/* Upload Zone */}
       <div
         className={clsx(
@@ -58,7 +64,7 @@ const FileUploadZone: React.FC<FileUploadZoneProps> = ({
       >
         <LuUpload
           size={32}
-          color={isDragging ? "#1a73e8" : previews.length > 0 ? "#1a73e8" : "#9aa0a6"}
+          color={isDragging || previews.length > 0 ? themeColorHex : "#9aa0a6"}
         />
 
         <span className={styles.uploadText}>

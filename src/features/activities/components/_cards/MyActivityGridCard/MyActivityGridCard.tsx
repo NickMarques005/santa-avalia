@@ -60,8 +60,6 @@ const MyActivityGridCard = ({
         <ActivityIconWrap type={entityType} size={36} />
 
         <div className={styles.headerRight}>
-          {isUnread && <span className={styles.unreadDot} />}
-
           {activity.severity && activity.severity !== "info" && (
             <span className={styles.severityIcon}>
               {activity.severity === "critical" ? (

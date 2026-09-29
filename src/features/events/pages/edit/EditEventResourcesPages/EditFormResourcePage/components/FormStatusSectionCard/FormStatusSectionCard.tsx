@@ -8,12 +8,14 @@ import {
   Cell,
   ResponsiveContainer,
 } from "recharts";
+import { LuFileText } from "react-icons/lu";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
-import { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback/EmptyStateFallback";
+import { FormStatusCounts } from "../../hooks/useFormStatusCounts";
 import styles from "./FormStatusSectionCard.module.scss";
 
 interface FormStatusSectionCardProps {
-  forms: EditFormItem[];
+  counts: FormStatusCounts;
 }
 
 const STATUS_CONFIG = {
@@ -46,15 +48,11 @@ const StatusTooltip: React.FC<StatusTooltipProps> = ({ active, payload }) => {
 // de Publicação e Cobertura de Disciplinas, mantendo consistência entre
 // as páginas de recursos.
 const FormStatusSectionCard: React.FC<FormStatusSectionCardProps> = ({
-  forms,
+  counts,
 }) => {
-  const total = forms.length;
+  const total = counts.total;
 
   const segments = useMemo(() => {
-    const counts = { published: 0, draft: 0, archived: 0 };
-    forms.forEach((f) => {
-      if (f.status in counts) counts[f.status as keyof typeof counts] += 1;
-    });
     return (Object.keys(STATUS_CONFIG) as (keyof typeof STATUS_CONFIG)[]).map(
       (key) => ({
         key,
@@ -64,7 +62,7 @@ const FormStatusSectionCard: React.FC<FormStatusSectionCardProps> = ({
         percentage: total > 0 ? Math.round((counts[key] / total) * 100) : 0,
       }),
     );
-  }, [forms, total]);
+  }, [counts, total]);
 
   const visibleSegments = segments.filter((s) => s.count > 0);
   const publishedPercentage =
@@ -148,7 +146,12 @@ const FormStatusSectionCard: React.FC<FormStatusSectionCardProps> = ({
           <span className={styles.totalLabel}>Total: {total} formulários</span>
         </>
       ) : (
-        <p className={styles.emptyText}>Nenhum formulário cadastrado ainda.</p>
+        <EmptyStateFallback
+          size="compact"
+          icon={<LuFileText aria-hidden="true" />}
+          title="Nenhum formulário"
+          description="Nenhum formulário cadastrado ainda."
+        />
       )}
     </PageSectionCard>
   );

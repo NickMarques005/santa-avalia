@@ -3,6 +3,7 @@ import clsx from "clsx";
 import styles from "./BuilderItemTitleHeader.module.scss";
 import { BuilderItemTitleHeaderProps } from "./types";
 import AutoExpandTextarea from "@/shared/components/controls/textarea/AutoExpandTextArea";
+import RemoteEditIndicator from "@/shared/components/collaboration/RemoteEditIndicator";
 
 const BuilderItemTitleHeader: React.FC<BuilderItemTitleHeaderProps> = ({
   title = "",
@@ -11,6 +12,10 @@ const BuilderItemTitleHeader: React.FC<BuilderItemTitleHeaderProps> = ({
   isCollapsed = false,
   onTitleChange,
   onDescriptionChange,
+  onTitleFocusChange,
+  onDescriptionFocusChange,
+  titleEditors = [],
+  descriptionEditors = [],
   titlePlaceholder = "Título",
   descriptionPlaceholder = "Descrição",
   className,
@@ -22,6 +27,7 @@ const BuilderItemTitleHeader: React.FC<BuilderItemTitleHeaderProps> = ({
 
   const applyTitle = () => {
     setEditingTitle(false);
+    onTitleFocusChange?.(false);
     if (localTitle.trim()) {
       onTitleChange?.(localTitle);
     } else {
@@ -36,11 +42,13 @@ const BuilderItemTitleHeader: React.FC<BuilderItemTitleHeaderProps> = ({
       e.preventDefault();
       e.stopPropagation();
       setEditingTitle(true);
+      onTitleFocusChange?.(true);
     }
   };
 
   const applyDescription = () => {
     setEditingDescription(false);
+    onDescriptionFocusChange?.(false);
     onDescriptionChange?.(localDescription);
   };
 
@@ -50,6 +58,7 @@ const BuilderItemTitleHeader: React.FC<BuilderItemTitleHeaderProps> = ({
     e.preventDefault();
     e.stopPropagation();
     setEditingDescription(true);
+    onDescriptionFocusChange?.(true);
   };
 
   const hasDescription = description !== undefined;
@@ -86,6 +95,12 @@ const BuilderItemTitleHeader: React.FC<BuilderItemTitleHeaderProps> = ({
             <span className={styles.titleText}>
               {title || titlePlaceholder}
             </span>
+            {titleEditors.length > 0 && (
+              <RemoteEditIndicator
+                entries={titleEditors}
+                className={styles.remoteEditIndicator}
+              />
+            )}
           </div>
         ) : (
           <div className={clsx(styles.titleInputWrapper, "theme-input-border")}>
@@ -101,6 +116,7 @@ const BuilderItemTitleHeader: React.FC<BuilderItemTitleHeaderProps> = ({
                 if (e.key === "Escape") {
                   setLocalTitle(title || "");
                   setEditingTitle(false);
+                  onTitleFocusChange?.(false);
                 }
               }}
               placeholder={titlePlaceholder}
@@ -132,7 +148,14 @@ const BuilderItemTitleHeader: React.FC<BuilderItemTitleHeaderProps> = ({
             >
               {localDescription || descriptionPlaceholder}
             </p>
-          ) : (
+          ) : null}
+          {descriptionEditors.length > 0 && (
+            <RemoteEditIndicator
+              entries={descriptionEditors}
+              className={styles.remoteEditIndicator}
+            />
+          )}
+          {editingDescription && (
             <div
               className={clsx(
                 styles.descriptionInputWrapper,
@@ -147,6 +170,7 @@ const BuilderItemTitleHeader: React.FC<BuilderItemTitleHeaderProps> = ({
                   if (e.key === "Escape") {
                     setLocalDescription(description || "");
                     setEditingDescription(false);
+                    onDescriptionFocusChange?.(false);
                   }
                 }}
                 placeholder={descriptionPlaceholder}

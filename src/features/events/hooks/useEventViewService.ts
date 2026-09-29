@@ -1,41 +1,30 @@
 import { useCallback } from "react";
-import { useGetEventViewBySlug } from "@/features/events/services/useGetEventViewBySlug.api";
-import { useGetEventMembers } from "@/features/events/services/useGetEventMembers.api";
-import type { EventMember } from "@/features/events/types/event.types";
+import { useGetEventViewById } from "@/features/events/services/useGetEventViewById.api";
 
 export interface UseEventViewServiceParams {
-  slug: string | null;
+  id: string | null;
   enabled?: boolean;
 }
 
+// Membros não são carregados aqui: a seção "Membros do Evento" busca a própria
+// página/filtro no servidor (useGetEventMembersList).
 export function useEventViewService({
-  slug,
+  id,
   enabled = true,
 }: UseEventViewServiceParams) {
-  const query = useGetEventViewBySlug({ slug, enabled });
+  const query = useGetEventViewById({ id, enabled });
 
   const eventView = query.data?.data ?? null;
 
-  // Membros carregados assim que o eventView.id estiver disponível
-  const membersQuery = useGetEventMembers({
-    eventId: eventView?.id ?? null,
-    enabled: !!eventView?.id,
-  });
-
-  const members: EventMember[] = membersQuery.data?.data ?? [];
-
   const refetch = useCallback(async () => {
-    await Promise.all([query.refetch(), membersQuery.refetch()]);
-  }, [query.refetch, membersQuery.refetch]);
+    await query.refetch();
+  }, [query.refetch]);
 
   return {
     eventView,
-    members,
     isLoading: query.isLoading,
-    isMembersLoading: membersQuery.isLoading,
     error: query.error,
     refetch,
     query,
-    membersQuery,
   };
 }

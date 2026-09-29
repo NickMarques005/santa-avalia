@@ -3,9 +3,12 @@ import { motion } from "framer-motion";
 import clsx from "clsx";
 import styles from "./BuilderSectionCard.module.scss";
 import { BuilderSectionCardProps } from "./types";
-import { useSortableItem } from "../../../../../hooks/ui/useSortableItem";
+import { useSortableItem } from "@/shared/hooks/ui/useSortableItem";
+import { useIsTouchMobileDevice } from "@/shared/hooks/ui/useIsTouchMobileDevice";
+import { useMobileEditSelectionGesture } from "@/features/form-builder/hooks/builder-selection/useMobileEditSelectionGesture";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import {
   builderSectionCardActionDropdownOptions,
@@ -20,6 +23,8 @@ import { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-
 import { useEditSelectionHandlers } from "@/features/form-builder/hooks/builder-selection/useEditSelectionHandlers";
 import { useBuilderClipboardMenu } from "@/features/form-builder/contexts/BuilderClipboardMenuContext";
 import { useFormBuilderClipboard } from "@/features/form-builder/contexts/FormBuilderClipboardContext";
+import { useFormBuilderYjs } from "@/features/form-builder/contexts/FormBuilderYjsContext";
+import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenceBadge";
 import {
   LuPen,
   LuCopyPlus,
@@ -48,6 +53,7 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
   isDragOverlayComponent = false,
 }) => {
   const { isMobileLargeDown } = useResponsive();
+  const updateSection = useFormBuilderStore((s) => s.updateSection);
   const { attributes, listeners, setNodeRef, style, isDragging } =
     useSortableItem({
       id,
@@ -67,6 +73,14 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
   const isBeingCut = isItemBeingCut(sectionId);
   const { isItemSelected, selectSection } = useFormBuilderSelection();
   const scrollDataAttributes = useSectionScrollDataAttributes(sectionId);
+  const { entriesByObject: awarenessEntries, setFocusedItem, remoteDragging } =
+    useFormBuilderYjs();
+  const presenceEntries = awarenessEntries.get(sectionId) ?? [];
+  // Dimming remoto: alguém mais está arrastando esta seção agora? (feature
+  // nova da Fase 3 — indicador visual, nunca lock).
+  const isBeingDraggedRemotely = remoteDragging.some(
+    (state) => state.dragging?.sectionId === sectionId,
+  );
   const isSelected = isItemSelected(sectionId, "section");
   const sectionCollapsedState = isSectionCollapsed(sectionId);
   const allContentCollapsed = useMemo(
@@ -86,11 +100,59 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
       item: sectionItem,
       onSelect: () => selectSection(sectionId),
     });
+
+  // Seleção múltipla via toque e segure - mesma lógica/hook usado pelos
+  // cards de conteúdo (BuilderContentItemBaseCard), pra que long press numa
+  // seção entre no modo de seleção múltipla igual a um item de conteúdo.
+  const isMobileDevice = useIsTouchMobileDevice();
+  const {
+    onTouchStart: onSectionTouchStart,
+    onTouchMove,
+    onTouchEnd,
+    onTouchCancel,
+    isTouchActive,
+    handleEditSelectionClick,
+  } = useMobileEditSelectionGesture({
+    item: sectionItem,
+    isMobileDevice,
+  });
+
+  // Nunca inicia o gesto de long press a partir dos botões da própria
+  // header (colapsar, editar, duplicar, remover, dropdown "...") - eles já
+  // têm as próprias ações de toque.
+  const onTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    if (target.closest("button") || target.closest('[role="button"]')) {
+      return;
+    }
+    onSectionTouchStart(e);
+  };
+
   useEffect(() => {
     setLocalTitle(title ?? "");
   }, [title]);
+  // Publica/limpa o foco no Awareness do Yjs sempre que o modo de edição do
+  // título muda — cobre todos os caminhos que ligam `editingTitle` (clique
+  // no título, botão de lápis, dropdown de ações) sem precisar duplicar a
+  // chamada em cada um.
+  useEffect(() => {
+    setFocusedItem(
+      editingTitle ? { type: "section", id: sectionId, field: "title" } : undefined,
+    );
+  }, [editingTitle, sectionId, setFocusedItem]);
   const applyTitle = () => {
     setEditingTitle(false);
+    const trimmedTitle = localTitle.trim();
+    if (trimmedTitle !== (title ?? "")) {
+      updateSection(sectionId, { title: trimmedTitle });
+    }
+  };
+  const toggleEditingTitle = () => {
+    if (editingTitle) {
+      applyTitle();
+    } else {
+      setEditingTitle(true);
+    }
   };
   const handleTitleEditClick = (e: React.MouseEvent<HTMLHeadingElement>) => {
     e.preventDefault();
@@ -111,6 +173,7 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
     ) {
       return;
     }
+    if (handleEditSelectionClick(e)) return;
     handleEditClick(e);
   };
 
@@ -120,7 +183,7 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
   const handleSectionActionSelect = (value: SectionActionValue) => {
     switch (value) {
       case "edit-section":
-        setEditingTitle((v) => !v);
+        toggleEditingTitle();
         break;
       case "duplicate-section":
         onDuplicate?.(sectionId);
@@ -171,7 +234,7 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
             y: -10,
           }}
           animate={{
-            opacity: isBeingCut ? 0.75 : 1,
+            opacity: isBeingCut ? 0.75 : isBeingDraggedRemotely ? 0.5 : 1,
             y: 0,
           }}
           exit={{
@@ -184,6 +247,7 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
           className={clsx(
             styles.sectionCard,
             isBeingCut && styles.itemCut,
+            isBeingDraggedRemotely && styles.remoteDragging,
             className,
           )}
         >
@@ -204,9 +268,22 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
               isBeingCut && styles.itemCut,
             )}
             onClick={handleHeaderClick}
-            onContextMenu={(e) =>
-              clipboardMenu.handleSectionContextMenu(e, sectionId)
-            }
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+            onTouchCancel={onTouchCancel}
+            onContextMenu={(e) => {
+              // Mesmo motivo do BuilderContentItemBaseCard: em touch, o menu
+              // de contexto flutuante funciona mal em telas pequenas - a
+              // BuilderMobileSelectionToolbar cuida das ações de seleção lá.
+              // isTouchActive() é a fonte síncrona (não depende de
+              // isMobileDevice já ter assentado).
+              if (isMobileDevice || isTouchActive()) {
+                e.preventDefault();
+                return;
+              }
+              clipboardMenu.handleSectionContextMenu(e, sectionId);
+            }}
             {...scrollDataAttributes}
           >
             <div
@@ -235,6 +312,12 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
 
             <div className={styles.headerContent}>
               <div className={styles.headerTitleContainer}>
+                {presenceEntries.length > 0 && (
+                  <ObjectPresenceBadge
+                    entries={presenceEntries}
+                    labelRenderer={(entry) => `${entry.actor.name} está editando`}
+                  />
+                )}
                 <div
                   className={clsx(
                     styles.titleWrapper,
@@ -330,7 +413,7 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
                       size="sm"
                       active={editingTitle}
                       disabled={isBeingCut}
-                      onClick={() => setEditingTitle((v) => !v)}
+                      onClick={toggleEditingTitle}
                     />
                     <IconToggleButton
                       icon={LuCopyPlus}

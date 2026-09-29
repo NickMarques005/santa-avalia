@@ -19,7 +19,7 @@
     transition: all 0.2s ease;
 
     &:hover:not(.disabled):not(.maxReached) {
-        border-color: #1a73e8;
+        border-color: var(--theme-color, #1a73e8);
         background-color: #f8f9fa;
     }
 
@@ -29,7 +29,7 @@
     }
 
     &.hasFiles {
-        border-color: #1a73e8;
+        border-color: var(--theme-color, #1a73e8);
         background-color: #f8f9fa;
     }
 
@@ -41,8 +41,8 @@
     }
 
     &.dragging {
-        border-color: #1a73e8;
-        background-color: #e8f0fe;
+        border-color: var(--theme-color, #1a73e8);
+        background-color: color-mix(in srgb, var(--theme-color, #1a73e8) 12%, #fff);
         border-style: solid;
         transform: scale(1.02);
     }
@@ -85,7 +85,7 @@
     transition: all 0.2s ease;
 
     &:hover {
-        border-color: #1a73e8;
+        border-color: var(--theme-color, #1a73e8);
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
         .removeButton {

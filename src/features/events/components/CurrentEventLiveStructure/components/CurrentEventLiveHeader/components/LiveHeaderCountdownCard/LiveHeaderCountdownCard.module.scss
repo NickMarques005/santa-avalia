@@ -1,0 +1,166 @@
+// Cores de destaque por urgência (--lc-*) — o resto do card é vidro neutro.
+.card {
+  --lc-accent: #38bdf8;
+  --lc-fill: linear-gradient(90deg, #38bdf8, #2563eb);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.625rem 0.875rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.warning {
+  --lc-accent: #fbbf24;
+  --lc-fill: linear-gradient(90deg, #fbbf24, #f59e0b);
+
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.critical {
+  --lc-accent: #fb7185;
+  --lc-fill: linear-gradient(90deg, #fb7185, #e11d48);
+
+  border-color: rgba(251, 113, 133, 0.45);
+  background: rgba(225, 29, 72, 0.14);
+
+  .digit {
+    animation: criticalPulse 1s ease-in-out infinite;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.68);
+  white-space: nowrap;
+
+  svg {
+    color: var(--lc-accent);
+  }
+}
+
+.segments {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.segment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 2.1rem;
+}
+
+// altura fixa + overflow: o número que sai/entra some sem empurrar o layout
+.digits {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  height: 1.55rem;
+  overflow: hidden;
+}
+
+.digit {
+  display: inline-block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.55rem;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.separator {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.55rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.unit {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.track {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lc-fill);
+  transition:
+    width 1s linear,
+    background 0.3s ease;
+}
+
+.caption {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+.finished {
+  --lc-accent: #4ade80;
+
+  justify-content: center;
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+.finishedText {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+@keyframes criticalPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .critical .digit {
+    animation: none;
+  }
+
+  .fill {
+    transition: none;
+  }
+}

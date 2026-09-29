@@ -1,0 +1,90 @@
+.customPanelContent {
+    overflow: hidden;
+}
+
+.customPanel {
+    border-radius: 2rem;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    min-width: 440px;
+}
+
+.header {
+    padding: 28px 24px 24px 24px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 400;
+    color: #202124;
+}
+
+.formContent {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px 24px 20px 24px;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #5f6368;
+    margin: 0;
+}
+
+.actionsRow {
+    padding: 16px 24px 24px 24px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.actionsContainer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+@include is-tablet-small-down {
+    .container {
+        min-width: unset;
+        width: 100%;
+    }
+
+    .header {
+        padding: 20px 20px 16px 20px;
+    }
+
+    .title {
+        font-size: 18px;
+    }
+
+    .formContent {
+        padding: 20px;
+    }
+
+    .actionsRow {
+        padding: 16px 20px 20px 20px;
+    }
+
+    .actionsContainer {
+        flex-direction: column-reverse;
+        width: 100%;
+
+        button {
+            width: 100%;
+        }
+    }
+}

@@ -7,6 +7,7 @@ import { FormBuilderDraftItem } from "../../types/form-builder-overview.types";
 import {
   FORM_STATUS_LABEL,
   FORM_STATUS_VARIANT,
+  FORM_STATUS_ICON,
 } from "@/features/form/constants/formOverview.constants";
 import FormPaperFallback from "../FormPaperFallback";
 
@@ -21,6 +22,7 @@ const FormBuilderDraftCard: React.FC<FormBuilderDraftCardProps> = ({
 }) => {
   const statusLabel = FORM_STATUS_LABEL[draft.status] ?? draft.status;
   const statusVariant = FORM_STATUS_VARIANT[draft.status] ?? "neutral";
+  const statusIcon = FORM_STATUS_ICON[draft.status];
 
   return (
     <button
@@ -43,7 +45,7 @@ const FormBuilderDraftCard: React.FC<FormBuilderDraftCardProps> = ({
       </div>
 
       <div className={styles.info}>
-        <EventResourceStatusBadge label={statusLabel} variant={statusVariant} />
+        <EventResourceStatusBadge label={statusLabel} variant={statusVariant} icon={statusIcon} />
         <h4
           className={styles.title}
           title={draft.title}

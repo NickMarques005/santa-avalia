@@ -34,27 +34,19 @@ import { eventTasksSortOptions } from "@/features/tasks/constants/eventTaskSort.
 import { EventTasksSortOrder } from "@/features/tasks/types/task-controls.types";
 import clsx from "clsx";
 
-function buildStatusPillOptions(
-  statusCounts: Record<string, number>,
-  totalCount: number,
-): FilterOption<ManualTaskStatus | "all">[] {
-  return [
-    { value: "all", label: "Todas", count: totalCount },
-    ...taskStatusFilterOptions.map((opt) => ({
-      value: opt.value,
-      label: opt.label,
-      count: statusCounts[opt.value] ?? 0,
-    })),
-  ];
-}
+// Sem contagem por status aqui — GET /tasks/events não devolve um breakdown
+// por status (só o total da página filtrada atual), então mostrar um número
+// por pill seria enganoso ao paginar/filtrar.
+const STATUS_PILL_OPTIONS: FilterOption<ManualTaskStatus | "all">[] = [
+  { value: "all", label: "Todas" },
+  ...taskStatusFilterOptions.map((opt) => ({ value: opt.value, label: opt.label })),
+];
 
 interface EventTasksControlsProps {
   search: string;
   onSearchChange: (value: string) => void;
   statusFilter: ManualTaskStatus | "all";
   onStatusFilterChange: (value: ManualTaskStatus | "all") => void;
-  statusCounts: Record<string, number>;
-  totalCount: number;
   priorityFilter: TaskPriority | "all";
   onPriorityFilterChange: (value: TaskPriority | "all") => void;
   eventOptions: { value: string; label: string }[];
@@ -78,8 +70,6 @@ const EventTasksControls: React.FC<EventTasksControlsProps> = ({
   onSearchChange,
   statusFilter,
   onStatusFilterChange,
-  statusCounts,
-  totalCount,
   priorityFilter,
   onPriorityFilterChange,
   eventOptions,
@@ -104,7 +94,6 @@ const EventTasksControls: React.FC<EventTasksControlsProps> = ({
       : sortOrder === "oldest"
         ? LuArrowUpNarrowWide
         : LuArrowDownWideNarrow;
-  const statusPillOptions = buildStatusPillOptions(statusCounts, totalCount);
 
   return (
     <BaseToolbar className={styles.toolbar}>
@@ -189,12 +178,11 @@ const EventTasksControls: React.FC<EventTasksControlsProps> = ({
 
       <ToolbarRow spacingContent wrap>
         <PillFilterGroup<ManualTaskStatus | "all">
-          options={statusPillOptions}
+          options={STATUS_PILL_OPTIONS}
           selected={statusFilter}
           onChange={onStatusFilterChange}
           variant="outlined"
           size="sm"
-          showCount
         />
 
         {/* Independente do grupo acima de propósito — atrasada combina com

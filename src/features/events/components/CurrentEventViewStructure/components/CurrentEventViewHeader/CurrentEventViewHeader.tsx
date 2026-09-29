@@ -7,10 +7,9 @@ import { CurrentEventViewHeaderProps } from "./types";
 const CurrentEventViewHeader: React.FC<CurrentEventViewHeaderProps> = ({
   eventView,
   isLoading,
-  onJoin,
-  onLike,
-  onShare,
-  onSave,
+  primaryAction,
+  onSecondaryAction,
+  isSaved,
 }) => {
   const eventImageUrl = eventView?.imageUrl;
 
@@ -40,15 +39,15 @@ const CurrentEventViewHeader: React.FC<CurrentEventViewHeaderProps> = ({
           <CurrentEventInfoSection
             eventView={eventView}
             isLoading={isLoading}
+            isSaved={isSaved}
           />
         </div>
         <div className={styles.actionsWrapper}>
           <CurrentEventActionSection
             isLoading={isLoading}
-            onJoin={onJoin}
-            onLike={onLike}
-            onShare={onShare}
-            onSave={onSave}
+            primaryAction={primaryAction}
+            onSecondaryAction={onSecondaryAction}
+            isSaved={isSaved}
           />
         </div>
       </div>

@@ -5,7 +5,16 @@
   position: relative;
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.2s ease;
+  // Escopado de propósito (NÃO `all`) — este é o mesmo elemento animado
+  // pelo Framer Motion (opacity/scale/layout, ver BuilderContentItemBaseCard.tsx).
+  // Com `transition: all`, toda atualização de estilo que o Framer Motion
+  // aplica quadro a quadro (inclusive `transform`, usado pelo `layout`)
+  // também disparava uma transição CSS por cima, somando um "atraso"
+  // amortecido próprio em cima da curva que o Framer Motion já calcula —
+  // resultado: um bounce/solavanco bem mais pronunciado do que a spring
+  // sozinha produziria. Aqui só cobrimos as propriedades que são
+  // exclusivamente CSS (nunca tocadas pelo Framer Motion neste componente).
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
   user-select: none;
 
   &:hover {
@@ -18,6 +27,12 @@
   }
 
   &.itemCut {
+    pointer-events: all;
+  }
+
+  // Item sendo arrastado por outro colaborador agora (Yjs awareness,
+  // Fase 3) — só sinalização visual, nunca bloqueia interação local.
+  &.remoteDragging {
     pointer-events: all;
   }
 
@@ -42,6 +57,13 @@
 
 .itemCard.editSelected .editSelectionOverlay {
   opacity: 1;
+}
+
+.presenceBadge {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  z-index: 6;
 }
 
 .dragHandleTop {

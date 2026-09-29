@@ -3,13 +3,16 @@ import clsx from "clsx";
 import TextBadge from "@/shared/components/primitives/badge/TextBadge";
 import styles from "./MobileReportTemplateListCard.module.scss";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
+import { REPORT_BLOCK_CATALOG } from "@/features/reports/constants/reportBlockCatalog";
 import { MobileReportTemplateListCardProps } from "./types";
 import { FaChartBar, FaEllipsisVertical } from "react-icons/fa6";
 
 const MobileReportTemplateListCard: React.FC<
   MobileReportTemplateListCardProps
 > = ({ reportTemplate, className, onToggleMenu }) => {
-  const metricsCount = reportTemplate.metrics?.length ?? 0;
+  const catalog = REPORT_BLOCK_CATALOG[reportTemplate.baseType];
+  const blockIds = reportTemplate.blocks ?? [];
+  const metricsCount = blockIds.length;
   const previewLabel = reportTemplate.groupBy
     ? `Agrupar por ${reportTemplate.groupBy}`
     : "Sem agrupamento";
@@ -19,9 +22,10 @@ const MobileReportTemplateListCard: React.FC<
     ? formatRelativeTimeFromNow(reportTemplate.updatedAt)
     : "—";
 
-  const firstMetrics = (reportTemplate.metrics ?? [])
+  const firstMetrics = blockIds
     .slice(0, 2)
-    .map((m) => m.label || m.metric);
+    .map((id) => catalog.find((b) => b.id === id)?.label)
+    .filter((label): label is string => !!label);
 
   const moreCount = Math.max(0, metricsCount - firstMetrics.length);
 
@@ -47,7 +51,7 @@ const MobileReportTemplateListCard: React.FC<
             <div className={styles.metaInline}>
               <TextBadge text="Template" className={styles.templateBadge} />
               <span className={styles.smallMeta}>
-                • {metricsCount} métrica{metricsCount !== 1 ? "s" : ""} •{" "}
+                • {metricsCount} peça{metricsCount !== 1 ? "s" : ""} •{" "}
                 {previewLabel}
               </span>
             </div>

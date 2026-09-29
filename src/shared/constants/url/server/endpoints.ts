@@ -43,6 +43,25 @@ export const ADMIN_ENDPOINTS = {
   APPROVE_MANY_REQUESTS: "admin/requests/batch/approve", // PATCH
   DELETE_MANY_REQUESTS: "admin/requests/batch", // DELETE
   GET_PENDING_REQUEST_COUNT: "admin/requests/pending-count",
+
+  // Event Management — /admin/events (pedido em progress/RDN-admin-manage-events.md)
+  LIST_EVENTS: "admin/events",
+  GET_EVENT_MANAGEMENT_STATS: "admin/events/stats",
+  ARCHIVE_EVENT: (id: string) => `admin/events/${id}/archive`, // PATCH
+  UNARCHIVE_EVENT: (id: string) => `admin/events/${id}/unarchive`, // PATCH
+  ARCHIVE_MANY_EVENTS: "admin/events/batch/archive", // PATCH
+  UNARCHIVE_MANY_EVENTS: "admin/events/batch/unarchive", // PATCH
+  REMOVE_EVENT_TO_TRASH: (id: string) => `admin/events/${id}`, // DELETE
+  REMOVE_MANY_EVENTS_TO_TRASH: "admin/events/batch", // DELETE
+
+  // Events Bin — /admin/events/bin
+  LIST_BIN_EVENTS: "admin/events/bin",
+  EMPTY_EVENTS_BIN: "admin/events/bin", // DELETE /
+  RESTORE_EVENT: (id: string) => `admin/events/bin/${id}/restore`,
+  PERMANENT_DELETE_EVENT: (id: string) => `admin/events/bin/${id}`,
+  RESTORE_MANY_BIN_EVENTS: "admin/events/bin/batch/restore", // PATCH
+  PERMANENT_DELETE_MANY_BIN_EVENTS: "admin/events/bin/batch", // DELETE
+  RESTORE_ALL_EVENTS: "admin/events/bin/restore-all", // PATCH
 };
 
 export const USER_ENDPOINTS = {
@@ -75,23 +94,295 @@ export const REQUEST_ENDPOINTS = {
 export const EVENT_ENDPOINTS = {
   GET_EVENTS: "events",
   GET_EVENT_BY_ID: (id: string) => `events/${id}`,
-  GET_EVENT_BY_SLUG: (slug: string) => `events/slug/${slug}`,
   CREATE_EVENT: "events",
   UPDATE_EVENT: (id: string) => `events/${id}`,
+  UPDATE_EVENT_INFO: (id: string) => `events/${id}/info`,
+  UPDATE_EVENT_SETTINGS: (id: string) => `events/${id}/settings`,
   DELETE_EVENT: (id: string) => `events/${id}`,
+  ARCHIVE_EVENT: (id: string) => `events/${id}/archive`,
+  UNARCHIVE_EVENT: (id: string) => `events/${id}/unarchive`,
+  DUPLICATE_EVENT: (id: string) => `events/${id}/duplicate`,
   FEATURED: "events/featured",
   GET_MY_EVENTS: "events/me",
   GET_MY_EVENTS_CALENDAR: "events/me/calendar",
   GET_MY_EVENTS_AWAITING_DATE: "events/me/awaiting-date",
   AVAILABLE: "events/available",
   AVAILABLE_HIGHLIGHTS: "events/available/highlights",
-  VIEW_BY_SLUG: (slug: string) => `events/view/${slug}`,
+  VIEW_BY_ID: (id: string) => `events/${id}/view`,
+  PROGRESS: (id: string) => `events/${id}/progress`,
   MEMBERS: (id: string) => `events/${id}/members`,
+  MEMBERS_ENGAGEMENT: (id: string) => `events/${id}/members/engagement`,
+  ADD_MEMBERS: (id: string) => `events/${id}/members`,
+  MEMBER: (id: string, memberId: string) => `events/${id}/members/${memberId}`,
+  SET_ORGANIZER: (id: string) => `events/${id}/organizers`,
+  REMOVE_ORGANIZER: (id: string, memberId: string) =>
+    `events/${id}/organizers/${memberId}`,
+  LEAVE: (id: string) => `events/${id}/leave`,
+  SAVE_EVENT: (id: string) => `events/${id}/save`,
+  GET_SAVED_EVENTS: "events/saved",
 };
 
-export const FORM_ENDPOINTS = {};
+// Convites/solicitações de entrada em evento — domínio próprio no backend
+// (event-invitations), não reaproveita o sistema genérico de requests/*.
+export const EVENT_INVITATION_ENDPOINTS = {
+  CREATE_ENTRY_REQUEST: (id: string) => `events/${id}/invitations/entry-request`,
+  CREATE_ENTRY_INVITE: (id: string) => `events/${id}/invitations/entry-invite`,
+  LIST: (id: string) => `events/${id}/invitations`,
+  ACCEPT: (id: string, invitationId: string) =>
+    `events/${id}/invitations/${invitationId}/accept`,
+  REJECT: (id: string, invitationId: string) =>
+    `events/${id}/invitations/${invitationId}/reject`,
+  CANCEL: (id: string, invitationId: string) =>
+    `events/${id}/invitations/${invitationId}`,
+  RESEND: (id: string, invitationId: string) =>
+    `events/${id}/invitations/${invitationId}/resend`,
+};
 
-export const EVALUATION_ENDPOINTS = {};
+// Disciplinas do evento — /events/:eventId/disciplines (RDN Tarefa 3.1)
+export const DISCIPLINE_ENDPOINTS = {
+  LIST: (eventId: string) => `events/${eventId}/disciplines`,
+  CREATE: (eventId: string) => `events/${eventId}/disciplines`,
+  CREATE_MANY: (eventId: string) => `events/${eventId}/disciplines/batch`,
+  GET_BY_ID: (eventId: string, id: string) =>
+    `events/${eventId}/disciplines/${id}`,
+  UPDATE: (eventId: string, id: string) =>
+    `events/${eventId}/disciplines/${id}`,
+  DELETE: (eventId: string, id: string) =>
+    `events/${eventId}/disciplines/${id}`, // ?hard=true suportado
+  APPLY_TEMPLATE: (eventId: string) =>
+    `events/${eventId}/disciplines/apply-template`, // POST { templateId }
+  SAVE_AS_TEMPLATE: (eventId: string, id: string) =>
+    `events/${eventId}/disciplines/${id}/save-as-template`, // POST
+  // Desvincula a disciplina de N projetos numa única chamada (1 updateMany
+  // no backend, $pull do disciplineId no array de cada projeto) — body
+  // { projectIds?: string[] }, omitido/vazio = desvincula de todos os
+  // projetos atualmente vinculados. Pedido em progress/RDN-3L, ainda não
+  // implementado no servidor — hoje o frontend cai pro fallback de 1 PATCH
+  // por projeto (ver useDisciplineDetailActions.ts).
+  UNLINK_PROJECTS_BULK: (eventId: string, id: string) =>
+    `events/${eventId}/disciplines/${id}/projects/unlink`, // POST
+};
+
+// Forms de evento — /events/:eventId/forms (RDN Tarefa 3.2 — Fase B)
+export const FORM_ENDPOINTS = {
+  LIST: (eventId: string) => `events/${eventId}/forms`,
+  CREATE: (eventId: string) => `events/${eventId}/forms`,
+  GET_BY_ID: (eventId: string, id: string) => `events/${eventId}/forms/${id}`,
+  UPDATE: (eventId: string, id: string) => `events/${eventId}/forms/${id}`,
+  DELETE: (eventId: string, id: string) => `events/${eventId}/forms/${id}`,
+  DUPLICATE: (eventId: string, id: string) =>
+    `events/${eventId}/forms/${id}/duplicate`, // POST
+  APPLY_TEMPLATE: (eventId: string) =>
+    `events/${eventId}/forms/apply-template`, // POST { templateId }
+  PUBLISH: (eventId: string, id: string) =>
+    `events/${eventId}/forms/${id}/publish`, // POST
+  UNPUBLISH: (eventId: string, id: string) =>
+    `events/${eventId}/forms/${id}/unpublish`, // POST
+  ARCHIVE: (eventId: string, id: string) =>
+    `events/${eventId}/forms/${id}/archive`, // POST
+  RESTORE: (eventId: string, id: string) =>
+    `events/${eventId}/forms/${id}/restore`, // POST — sempre volta pra "draft"
+  CREATE_FROM_OWN: (eventId: string) =>
+    `events/${eventId}/forms/from-own`, // POST { sourceFormId } — anexa form individual do usuário a este evento (RDN-3G)
+  // Histórico de versões restauráveis pra forms `type:"event"` — rota própria
+  // no backend (`formVersion.event.routes.ts`), com `requireEventPermission`.
+  // Sem RESTORE aqui: `event` restaura via Yjs, client-side (ver MY_FORM_ENDPOINTS.RESTORE_VERSION).
+  LIST_VERSIONS: (eventId: string, id: string) => `events/${eventId}/forms/${id}/versions`, // GET, paginado
+  CREATE_VERSION: (eventId: string, id: string) => `events/${eventId}/forms/${id}/versions`, // POST
+  GET_VERSION: (eventId: string, id: string, versionId: string) =>
+    `events/${eventId}/forms/${id}/versions/${versionId}`, // GET
+  DELETE_VERSION: (eventId: string, id: string, versionId: string) =>
+    `events/${eventId}/forms/${id}/versions/${versionId}`, // DELETE
+  CLEAR_VERSIONS: (eventId: string, id: string) => `events/${eventId}/forms/${id}/versions`, // DELETE — apaga todas
+};
+
+// Forms individuais/globais — /forms/... (RDN Tarefa 3 Fase G). Distinto de
+// FORM_ENDPOINTS (sempre aninhado sob events/:eventId/forms) — aqui é o
+// domínio top-level de forms avulsos (type:"single") e agregações
+// cross-evento consumidas por Meus Formulários/Form Builder overview.
+export const MY_FORM_ENDPOINTS = {
+  GET_MY_FORMS: "forms/me", // GET ?scope=all|individual|project&page=&limit=&search=&status=&sort=&visibility=&editedByMe= (editedByMe: só relevante com scope=project, ver RDN-3O)
+  GET_RECENT_FORMS: "forms/recent", // GET — global, não user-scoped, backend limita a N registros
+  IMPORTABLE_RECENT: "forms/importable-recent", // GET ?page=&limit=&search= — próprios + de eventos que o usuário participa, para o painel de importar questões (aba Recentes)
+  IMPORTABLE_EVENTS: "forms/importable-events", // GET ?page=&limit=&search= — eventos do usuário paginados, cada um com preview (top N) de forms + formsCount total, para o painel de importar questões (aba Eventos)
+  IMPORT_ITEMS: "forms/import-items", // GET ?ids=a,b,c — só {id,title,type,sections} dos forms (sem settings/theme/etc), para a sidebar de Importar Questões
+  GET_FORMS_STATS: "forms/stats", // GET — banner da FormsOverviewPage ("Meus Formulários"); escopado ao usuário autenticado, independente de aba selecionada
+  GET_BUILDER_STATS: "forms/builder-stats", // GET — banner do Form Builder overview; buildingNowCount vem de presença de socket (form:join/form:leave)
+  CREATE: "forms", // POST — cria type:"single"
+  USE_TEMPLATE: (templateId: string) => `forms/from-template/${templateId}`, // POST { title? } — já existe no backend (form.routes.ts)
+  APPLY_TEMPLATE: (id: string, templateId: string) => `forms/${id}/apply-template/${templateId}`, // POST — sobrescreve um form single já existente (em draft) com o template
+  GET_BY_ID: (id: string) => `forms/${id}`,
+  UPDATE: (id: string) => `forms/${id}`,
+  DELETE: (id: string) => `forms/${id}`,
+  PUBLISH: (id: string) => `forms/${id}/publish`, // POST
+  UNPUBLISH: (id: string) => `forms/${id}/unpublish`, // POST
+  ARCHIVE: (id: string) => `forms/${id}/archive`, // POST
+  RESTORE: (id: string) => `forms/${id}/restore`, // POST
+  DUPLICATE: (id: string) => `forms/${id}/duplicate`, // POST — duplicar form próprio
+  DUPLICATE_FROM: (id: string) => `forms/${id}/duplicate-into-mine`, // POST — duplicar form visível de outro dono pra biblioteca própria
+  SAVE_AS_TEMPLATE: (id: string) => `forms/${id}/save-as-template`, // POST — já confirmado existente (RDN-3B §4), reaproveitado aqui
+  ATTACH_TO_EVENTS: (id: string) => `forms/${id}/attach-to-events`, // POST { eventIds } — vínculo em lote a evento(s)
+  // Colaboradores ativos — pedido ao backend em
+  // progress/RDN-3M-form-builder-backend-requests.md (Tarefa 3, Fase 3 de
+  // colaboração), ainda não implementado no servidor.
+  COLLABORATORS: (id: string) => `forms/${id}/collaborators`, // GET
+  // Link de visualização somente-leitura (só `type:"single"`) — contrato
+  // fechado em RDN-3M §6, ainda não implementado no servidor.
+  CREATE_VIEW_LINK: (id: string) => `forms/${id}/view-link`, // POST — get-or-create
+  REGENERATE_VIEW_LINK: (id: string) => `forms/${id}/view-link/regenerate`, // POST
+  REVOKE_VIEW_LINK: (id: string) => `forms/${id}/view-link`, // DELETE
+  GET_BY_VIEW_TOKEN: (viewToken: string) => `forms/view/${viewToken}`, // GET — autenticado
+  // Histórico de versões restauráveis pra forms `type:"single"`. Forms
+  // `type:"event"` usam FORM_ENDPOINTS.*_VERSION acima (rota própria, com
+  // permissão de evento).
+  LIST_VERSIONS: (id: string) => `forms/${id}/versions`, // GET, paginado
+  CREATE_VERSION: (id: string) => `forms/${id}/versions`, // POST
+  GET_VERSION: (id: string, versionId: string) => `forms/${id}/versions/${versionId}`, // GET
+  RESTORE_VERSION: (id: string, versionId: string) =>
+    `forms/${id}/versions/${versionId}/restore`, // POST — só type:"single" (event restaura via Yjs, client-side)
+  DELETE_VERSION: (id: string, versionId: string) => `forms/${id}/versions/${versionId}`, // DELETE
+  CLEAR_VERSIONS: (id: string) => `forms/${id}/versions`, // DELETE — apaga todas
+};
+
+// Integração com Google Forms (import, Fase 1 — RDN "Importacao e
+// Exportacao Google Forms" §6-A). Único endpoint: detalhe de 1 form já
+// escolhido no Google Picker client-side (sem endpoint de listagem — o
+// Picker resolve a descoberta inteiramente no cliente, escopo drive.file).
+export const GOOGLE_FORMS_ENDPOINTS = {
+  GET_BY_ID: (formId: string) => `integrations/google-forms/${formId}`, // GET — header X-Google-Access-Token
+  // Exportação (Parte C) — POST body {formIds: string[]}, header
+  // X-Google-Access-Token com escopo de escrita (forms.body).
+  EXPORT: "integrations/google-forms/export",
+  // Mesmo contrato de EXPORT, pra Form_Template — POST body {templateIds: string[]}.
+  EXPORT_TEMPLATES: "integrations/google-forms/export-templates",
+};
+
+// Projetos do evento — /events/:eventId/projects (RDN Projetos — Fase C)
+export const PROJECT_ENDPOINTS = {
+  LIST: (eventId: string) => `events/${eventId}/projects`,
+  CREATE: (eventId: string) => `events/${eventId}/projects`,
+  GET_BY_ID: (eventId: string, id: string) => `events/${eventId}/projects/${id}`,
+  UPDATE: (eventId: string, id: string) => `events/${eventId}/projects/${id}`,
+  DELETE: (eventId: string, id: string) => `events/${eventId}/projects/${id}`,
+  PUBLISH: (eventId: string, id: string) => `events/${eventId}/projects/${id}/publish`, // POST
+  UNPUBLISH: (eventId: string, id: string) => `events/${eventId}/projects/${id}/unpublish`, // POST
+  // path real do backend, diverge do RDN (que pedia /emergency-unpublish) —
+  // ver progress/RDN-3C-projects-formassignment-backend-requests.md seção 4
+  UNPUBLISH_EMERGENCY: (eventId: string, id: string) =>
+    `events/${eventId}/projects/${id}/unpublish/emergency-override`, // POST
+  ARCHIVE: (eventId: string, id: string) => `events/${eventId}/projects/${id}/archive`, // PATCH
+  UNARCHIVE: (eventId: string, id: string) => `events/${eventId}/projects/${id}/unarchive`, // PATCH
+};
+
+// Vínculo form×projeto — LIST/CREATE aninhados sob o projeto,
+// UPDATE/DELETE por id direto sob o evento. Sem GET_BY_ID (gap conhecido,
+// ver RDN — deriva do array já carregado via useListProjectFormAssignments).
+export const FORM_ASSIGNMENT_ENDPOINTS = {
+  LIST: (eventId: string, projectId: string) =>
+    `events/${eventId}/projects/${projectId}/form-assignments`, // GET
+  // Direção inversa (form -> projetos vinculados).
+  LIST_BY_FORM: (eventId: string, formId: string) =>
+    `events/${eventId}/forms/${formId}/form-assignments`, // GET
+  // Listagem event-wide (não por projeto) — paginada, com search/projectId.
+  // Alimenta a sidebar de designação de sessões, os banners de alerta e a
+  // checagem de conflito de drag, além do card "Vínculos de formulário" e
+  // da página /vinculos (EditProjectFormLinksPage).
+  LIST_BY_EVENT: (eventId: string) => `events/${eventId}/form-assignments`, // GET
+  // Detalhe denormalizado de 1 vínculo — alimenta a página dedicada
+  // /projetos/vinculos/:id (mesmo shape de LIST_BY_EVENT, 1 item só).
+  GET_BY_ID: (eventId: string, id: string) => `events/${eventId}/form-assignments/${id}`, // GET
+  CREATE: (eventId: string, projectId: string) =>
+    `events/${eventId}/projects/${projectId}/form-assignments`, // POST
+  UPDATE: (eventId: string, id: string) => `events/${eventId}/form-assignments/${id}`, // PATCH
+  DELETE: (eventId: string, id: string) => `events/${eventId}/form-assignments/${id}`, // DELETE
+  // Remove N vínculos numa única chamada (1 deleteMany no backend) — body
+  // { assignmentIds: string[] }.
+  BULK_DELETE: (eventId: string) => `events/${eventId}/form-assignments/batch`, // DELETE
+  // Cria N vínculos numa única chamada — body { items: CreateFormAssignmentsBulkItemDto[] }.
+  // Usado pelo floating panel "Adicionar Vinculação" da página /vinculos.
+  BULK_CREATE: (eventId: string) => `events/${eventId}/form-assignments/batch`, // POST
+};
+
+// Sessões do evento (RDN — progress/RDN-3H-event-sessions.md). Nenhuma rota
+// existe no backend ainda — checklist completo no documento. EventSession
+// nunca é criada/deletada diretamente pelo frontend (nasce/regenera como
+// efeito colateral de salvar EventPeriod), exceto DELETE para órfãs.
+export const EVENT_SESSION_ENDPOINTS = {
+  LIST: (eventId: string) => `events/${eventId}/sessions`, // GET, paginado 20/página
+  GET_BY_ID: (eventId: string, id: string) => `events/${eventId}/sessions/${id}`, // GET
+  UPDATE: (eventId: string, id: string) => `events/${eventId}/sessions/${id}`, // PATCH
+  ASSIGN: (eventId: string, id: string) => `events/${eventId}/sessions/${id}/assign`, // POST
+  UNASSIGN: (eventId: string, id: string, formAssignmentId: string) =>
+    `events/${eventId}/sessions/${id}/assignments/${formAssignmentId}`, // DELETE
+  DELETE: (eventId: string, id: string) => `events/${eventId}/sessions/${id}`, // DELETE, só órfãs
+  LIST_BY_PROJECT: (eventId: string, projectId: string) =>
+    `events/${eventId}/projects/${projectId}/sessions`, // GET
+  GET_BY_FORM_ASSIGNMENT: (eventId: string, formAssignmentId: string) =>
+    `events/${eventId}/form-assignments/${formAssignmentId}/session`, // GET
+};
+
+// Tarefas manuais — /tasks (RDN Tasks: sincronização Backend <-> Frontend).
+// scope:"personal"|"event"|"project" decide o resto do body de POST/PATCH —
+// ver TASK_ENDPOINTS consumers em src/features/tasks/services/.
+export const TASK_ENDPOINTS = {
+  LIST_MINE: "tasks/mine", // GET ?page=&limit=&status=&priority=&overdue=&sort=
+  LIST_ASSIGNED: "tasks/assigned", // GET ?page=&limit=&status=
+  LIST_EVENTS: "tasks/events", // GET ?page=&limit=&status=&priority=&overdue=&sort=&eventId= (repetível ou CSV)
+  LIST_EVENTS_PENDING: "tasks/events-pending", // GET — rollup por evento
+  OVERVIEW_SUMMARY: "tasks/overview-summary", // GET
+  URGENT: "tasks/urgent", // GET ?limit= (default 7)
+  RECENT_ACTIVITY: "tasks/recent-activity", // GET ?limit= (default 10)
+  CREATE: "tasks", // POST
+  GET_BY_ID: (id: string) => `tasks/${id}`, // GET
+  UPDATE: (id: string) => `tasks/${id}`, // PATCH — metadados
+  UPDATE_STATUS: (id: string) => `tasks/${id}/status`, // PATCH { status }
+  UPDATE_CHECKLIST_ITEM: (id: string, itemId: string) => `tasks/${id}/checklist/${itemId}`, // PATCH { done }
+  DELETE: (id: string) => `tasks/${id}`, // DELETE — soft-delete no backend
+};
+
+// Feed de atividades — /activities, /events/:eventId/activities (RDN
+// Activities: sincronização Backend <-> Frontend). GET_MINE mescla
+// EventActivity+UserActivity+AppActivity (union Activity); EVENT_LIST é só
+// EventActivity de 1 evento. MARK_SEEN/MARK_ALL_SEEN/TOGGLE_UNMARKED
+// operam o watermark ActivityLastSeen (event+app); MARK_USER_READ é o único
+// mecanismo de leitura de UserActivity (isRead próprio).
+export const ACTIVITY_ENDPOINTS = {
+  MINE: "activities/mine", // GET ?page&limit&scope&search&sort&unreadOnly&startDate&endDate
+  MINE_STATS: "activities/mine/stats", // GET
+  MARK_USER_READ: (id: string) => `activities/mine/${id}/read`, // PATCH { read? }
+  EVENT_LIST: (eventId: string) => `events/${eventId}/activities`, // GET ?page&limit&scope&search&sort&unreadOnly&startDate&endDate
+  EVENT_STATS: (eventId: string) => `events/${eventId}/activities/stats`, // GET
+  RESOURCE_TIMELINE: (eventId: string) => `events/${eventId}/resource-activity`, // GET ?period=last7days|last30days|all
+  LAST_SEEN: "activities/last-seen", // GET ?scope=global|event&eventId=
+  MARK_SEEN: "activities/last-seen/mark-seen", // POST { scope, eventId?, activityId }
+  MARK_READ: "activities/last-seen/mark-read", // PATCH { scope, eventId?, activityId } — marca só essa atividade, sem mexer no watermark
+  MARK_ALL_SEEN: "activities/last-seen/mark-all-seen", // POST { scope, eventId? }
+  TOGGLE_UNMARKED: "activities/last-seen/toggle-unmarked", // PATCH { scope, eventId?, activityId }
+};
+
+// Visão Geral de recursos do evento (forms/projetos/disciplinas
+// unificados) — listagem paginada de verdade (server-side) + resumo
+// (stats/composição/vínculos incompletos/em atenção). Avaliação/relatório
+// ficam de fora por enquanto (fora de escopo).
+export const RESOURCE_OVERVIEW_ENDPOINTS = {
+  LIST: (eventId: string) => `events/${eventId}/resources`, // GET ?kind=all|project|discipline|form&search&status&sort=recent|nameAsc|nameDesc&page&limit (default limit=25)
+  SUMMARY: (eventId: string) => `events/${eventId}/resources/overview`, // GET
+};
+
+export const EVALUATION_ENDPOINTS = {
+  // GET ?eventId&status&round&page&limit(máx 100) — sempre escopado ao próprio
+  // avaliador. Itens trazem projectName/evaluatorName/formTitle já resolvidos.
+  LIST_MINE: "evaluations/mine",
+  // GET ?evaluatorId&projectId&status&round&page&limit(máx 100) — visão de
+  // gestão do evento (exige canManageEvaluations). Mesmos nomes resolvidos.
+  LIST_BY_EVENT: (eventId: string) => `events/${eventId}/evaluations`,
+};
+
+export const TEMPLATE_ENDPOINTS = {
+  // Combina FormTemplate + TemplateDiscipline num único feed por lastUsedAt
+  // (slider "Usados recentemente" da biblioteca) — GET ?limit= (default 25, teto 25)
+  RECENT: "templates/recent",
+};
 
 export const TEMPLATE_DISCIPLINE_ENDPOINTS = {
   BASE: "templates/disciplines",
@@ -99,16 +390,50 @@ export const TEMPLATE_DISCIPLINE_ENDPOINTS = {
   CREATE: "templates/disciplines", // POST
   GET_BY_ID: (id: string) => `templates/disciplines/${id}`, // GET
   UPDATE: (id: string) => `templates/disciplines/${id}`, // PATCH
+  SET_VISIBILITY: (id: string) => `templates/disciplines/${id}/visibility`, // PATCH { visibility: "shared"|"global" }
+  DUPLICATE: (id: string) => `templates/disciplines/${id}/duplicate`, // POST — sempre nasce personal de quem duplicou
   INCREMENT_USAGE: (id: string) =>
     `templates/disciplines/${id}/increment-usage`, // POST
   ARCHIVE: (id: string) => `templates/disciplines/${id}/archive`, // POST
   UNARCHIVE: (id: string) => `templates/disciplines/${id}/unarchive`, // POST
   DELETE: (id: string) => `templates/disciplines/${id}`, // DELETE (hard via ?hard=true)
+  BULK_ARCHIVE: "templates/disciplines/bulk-archive", // POST { ids }
+  BULK_DELETE: "templates/disciplines", // DELETE { ids } (hard via ?hard=true)
 };
 
-export const TEMPLATE_FORM_ENDPOINTS = {};
+export const TEMPLATE_FORM_ENDPOINTS = {
+  BASE: "templates/forms",
+  LIST: "templates/forms", // GET ?page=&limit=&search=&tags=&sort=&ownership=&includeArchived=&includeDeleted=
+  CREATE: "templates/forms", // POST
+  GET_BY_ID: (id: string) => `templates/forms/${id}`, // GET
+  UPDATE: (id: string) => `templates/forms/${id}`, // PATCH
+  SET_VISIBILITY: (id: string) => `templates/forms/${id}/visibility`, // PATCH { visibility: "shared"|"global" }
+  INCREMENT_USAGE: (id: string) => `templates/forms/${id}/increment-usage`, // POST
+  ARCHIVE: (id: string) => `templates/forms/${id}/archive`, // POST
+  UNARCHIVE: (id: string) => `templates/forms/${id}/unarchive`, // POST
+  DUPLICATE: (id: string) => `templates/forms/${id}/duplicate`, // POST
+  DELETE: (id: string) => `templates/forms/${id}`, // DELETE (hard via ?hard=true)
+  BULK_ARCHIVE: "templates/forms/bulk-archive", // POST { ids }
+  BULK_DELETE: "templates/forms", // DELETE { ids } (hard via ?hard=true)
+};
 
 export const TEMPLATE_REPORT_ENDPOINTS = {};
+
+// progress/RDN-reports-postevento.md §12 / RDN-reports-backend-requests.md §8
+export const REPORT_ENDPOINTS = {
+  GENERATE: "reports/generate", // POST
+  LIST: "reports", // GET (persistidos, paginado)
+  STATUS: (reportId: string) => `reports/${reportId}/status`, // GET
+  DOWNLOAD: (reportId: string) => `reports/${reportId}/download`, // GET -> signed URL
+  DELETE: (reportId: string) => `reports/${reportId}`, // DELETE
+  SHARE: (reportId: string) => `reports/${reportId}/share`, // POST
+  REVOKE_SHARE: (reportId: string, shareId: string) => `reports/${reportId}/share/${shareId}`, // DELETE
+  SCHEDULES: "reports/schedules", // GET, POST
+  SCHEDULE: (scheduleId: string) => `reports/schedules/${scheduleId}`, // PATCH, DELETE
+  // Público (sem auth) — resolve o token do magic link; `?format=json` devolve
+  // `{ downloadUrl }` em vez do 302.
+  PUBLIC_SHARE: (token: string) => `reports/public/${token}`, // GET
+};
 
 export const SETTINGS_ENDPOINTS = {
   // Perfil
@@ -127,6 +452,9 @@ export const SETTINGS_ENDPOINTS = {
   GET_USER_SESSIONS: "settings/sessions",
   REVOKE_USER_SESSION: "settings/sessions",
   REVOKE_ALL_EXCEPT_CURRENT_SESSION: "settings/sessions",
+  // Configurações Globais do Form Builder
+  GET_FORM_GLOBAL_SETTINGS: "settings/form-builder",
+  UPDATE_FORM_GLOBAL_SETTINGS: "settings/form-builder",
 };
 
 export const STORAGE_ENDPOINTS = {
@@ -136,9 +464,6 @@ export const STORAGE_ENDPOINTS = {
   DELETE_IMAGE: "storage/image",
 };
 
-// Endpoints futuros para relatórios (Cloudflare R2) — a implementar
-// export const REPORT_FILE_ENDPOINTS = {
-//   UPLOAD:   "reports/files/upload",
-//   DOWNLOAD: (reportId: string) => `reports/${reportId}/download`,
-//   DELETE:   (reportId: string) => `reports/${reportId}/file`,
-// };
+// (removido o stub REPORT_FILE_ENDPOINTS — não existe upload de relatório
+// pelo cliente: o worker gera e sobe pro R2 do lado do backend. Download já
+// é REPORT_ENDPOINTS.DOWNLOAD, acima.)

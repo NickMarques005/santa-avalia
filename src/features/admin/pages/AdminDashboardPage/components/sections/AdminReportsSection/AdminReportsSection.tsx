@@ -38,7 +38,7 @@ const AdminReportsSection: React.FC<AdminReportsSectionProps> = ({
         subtitle: "Últimos gerados no sistema",
         actionSlot: (
           <ButtonLink
-            href={CompleteAdminPaths.EVALUATION_REPORTS}
+            to={CompleteAdminPaths.EVALUATION_REPORTS}
             variant="outline"
             scheme="admin"
             size="sm"

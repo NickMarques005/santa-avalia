@@ -11,11 +11,13 @@ interface EventsWithPendingTasksCardProps {
   events: EventWithPendingTasks[];
   onEventClick?: (event: EventWithPendingTasks) => void;
   onViewAll?: () => void;
+  initialLoading?: boolean;
 }
 
 const EventsWithPendingTasksCard: React.FC<EventsWithPendingTasksCardProps> = ({
   events,
   onEventClick,
+  initialLoading = false,
 }) => {
   return (
     <PageSectionCard
@@ -29,6 +31,7 @@ const EventsWithPendingTasksCard: React.FC<EventsWithPendingTasksCardProps> = ({
           <EventPendingTasksItem event={event} onClick={onEventClick} />
         )}
         isEmpty={events.length === 0}
+        initialLoading={initialLoading}
         emptyComponent={
           <p className={styles.emptyText}>
             Nenhum evento com tarefas pendentes no momento.

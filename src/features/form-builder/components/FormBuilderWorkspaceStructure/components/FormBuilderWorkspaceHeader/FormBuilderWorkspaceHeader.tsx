@@ -1,11 +1,18 @@
 import Button from "@/shared/components/controls/toggle/button/Button";
-import { FC, useState, useEffect, useMemo } from "react";
+import { FC, useState, useEffect, useMemo, useRef } from "react";
 import styles from "./FormBuilderWorkspaceHeader.module.scss";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import {
   formBuilderActionDropdownOptions,
-  scoringActionOption, // NOVO
+  scoringActionOption,
+  weightsOverviewActionOption,
+  shareLinkActionOption,
+  versionsActionOption,
+  archiveActionOption,
+  trashActionOption,
+  themeActionOption,
+  previewActionOption,
 } from "@/features/form-builder/constants/formBuilderActionDropdown.options";
 import FormBuilderTabBar from "../FormBuilderTabBar";
 import TitleCustomInput from "@/shared/components/controls/input/TitleCustomInput";
@@ -18,15 +25,22 @@ import { useBuilderTabNavigation } from "@/features/form-builder/contexts/Builde
 import { useBuilderMainMenu } from "@/features/form-builder/contexts/BuilderMainMenuContext";
 import { useBuilderHistory } from "@/features/form-builder/contexts/BuilderHistoryContext";
 import { useBuilderSearchItem } from "@/features/form-builder/contexts/BuilderSearchItemContext";
-import { useBuilderScoring } from "@/features/form-builder/contexts/BuilderScoringContext"; // NOVO
-import { Tooltip } from "@mui/material";
+import { useBuilderScoring } from "@/features/form-builder/contexts/BuilderScoringContext";
+import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import BuilderSearchInputBar from "@/features/form-builder/components/BuilderSearchInputBar";
+import SaveAndVersionStatus from "@/features/form-builder/components/SaveAndVersionStatus";
+import { useFormBuilderSaveStatus } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
+import { useAppNavigation } from "@/shared/hooks/navigation/nav-types/useAppNavigation";
 import { MdSend } from "react-icons/md";
-import { LuUndo2, LuRedo2, LuPalette, LuEye } from "react-icons/lu";
+import { LuUndo2, LuRedo2, LuPalette, LuEye, LuArrowLeft, LuCheck } from "react-icons/lu";
 
 const FormBuilderWorkspaceHeader: FC = () => {
-  const { isMobileLargeDown } = useResponsive();
+  const { isMobileLargeDown, isLaptopDown } = useResponsive();
+  const { navigateToFormBuilder } = useAppNavigation();
+  const { status: saveStatus, lastSavedAt: lastSavedAtLabel } =
+    useFormBuilderSaveStatus();
   const { currentForm, updateFormTitle, isLoading } = useCurrentBuildForm();
+  const isPublished = currentForm?.status === "published";
   const { activeTab, onTabChange } = useBuilderTabNavigation();
   const { handleUndo, handleRedo, canUndo, canRedo } = useBuilderHistory();
   const { isSearchOpen } = useBuilderSearchItem();
@@ -34,6 +48,28 @@ const FormBuilderWorkspaceHeader: FC = () => {
   // Contexto de scoring
   const { isEnabled: scoringEnabled } = useBuilderScoring();
   const [formTitle, setFormTitle] = useState("Formulário sem título");
+
+  // Espaço disponível pro título crescer — TitleCustomInput mede o texto em
+  // px e cresce até esse limite. O ref é reaproveitado entre o slot desktop
+  // e o mobile (só um renderiza por vez), então o efeito depende de
+  // isMobileLargeDown pra reconectar o observer no nó certo quando o branch
+  // trocar (deps vazias perderiam o node antigo ao cruzar o breakpoint).
+  const titleSlotRef = useRef<HTMLDivElement>(null);
+  const [titleSlotWidth, setTitleSlotWidth] = useState(0);
+
+  useEffect(() => {
+    const el = titleSlotRef.current;
+    if (!el) return;
+
+    const updateWidth = () => setTitleSlotWidth(el.clientWidth);
+    updateWidth();
+
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isMobileLargeDown]);
+
+  const titleMaxWidth = titleSlotWidth > 0 ? titleSlotWidth : 500;
 
   const {
     // Ações de UI
@@ -69,46 +105,98 @@ const FormBuilderWorkspaceHeader: FC = () => {
     }
   };
 
-  // NOVO: Opções do dropdown com scoring condicional
+  // Opções do dropdown com scoring/link de visualização condicionais
   const dropdownOptions = useMemo(() => {
-    if (scoringEnabled) {
-      // Insere a opção de scoring antes de "shortcuts"
-      const options = [...formBuilderActionDropdownOptions];
-      const shortcutsIndex = options.findIndex((o) => o.value === "shortcuts");
-      options.splice(shortcutsIndex, 0, scoringActionOption);
-      return options;
+    const options = [...formBuilderActionDropdownOptions];
+
+    if (isMobileLargeDown) {
+      // Em telas is-mobile-large-down, tema e preview saem dos botões do
+      // header e entram no dropdown — abre espaço pras ações de
+      // undo/redo/publicar sem precisar quebrar o header em coluna.
+      options.unshift(themeActionOption, previewActionOption);
     }
 
-    return formBuilderActionDropdownOptions;
-  }, [scoringEnabled]);
+    const shortcutsIndex = options.findIndex((o) => o.value === "shortcuts");
+
+    if (scoringEnabled) {
+      // Insere as opções de scoring antes de "shortcuts" — gerenciar pesos
+      // por item só faz sentido com o scoring já habilitado.
+      options.splice(shortcutsIndex, 0, scoringActionOption, weightsOverviewActionOption);
+    }
+
+    if (currentForm?.type === "single") {
+      // Link de visualização só existe pra forms avulsos (dono compartilha
+      // sem precisar criar evento) — nunca pra type:"event", que já tem
+      // colaboração completa via Yjs.
+      const insertIndex = options.findIndex((o) => o.value === "shortcuts");
+      options.splice(insertIndex, 0, shareLinkActionOption);
+    }
+
+    // Histórico de versões — disponível pros dois tipos de form (dono).
+    const versionsInsertIndex = options.findIndex((o) => o.value === "shortcuts");
+    options.splice(versionsInsertIndex, 0, versionsActionOption);
+
+    if (currentForm?.type === "single") {
+      // Arquivar/Excluir — zona de risco, só pro dono de form avulso (form
+      // de projeto não tem dono individual, ver formBuilderActionDropdown
+      // .options.ts). Sempre por último, separado do resto por divisória.
+      const lastOption = options[options.length - 1];
+      options[options.length - 1] = { ...lastOption, hasBottomDivider: true };
+      options.push(archiveActionOption, trashActionOption);
+    }
+
+    return options;
+  }, [scoringEnabled, currentForm?.type, isMobileLargeDown]);
 
   return (
     <header className={styles.header}>
       <div className={styles.topSection}>
         <div className={styles.formTitleContainer}>
+          <IconToggleButton
+            icon={LuArrowLeft}
+            iconSize={20}
+            ariaLabel="Sair do formulário"
+            title="Sair do formulário"
+            onClick={navigateToFormBuilder}
+            variant={"ghost"}
+            scheme={"neutral"}
+            radius="circle"
+          />
+
           <FormLogoContainer />
 
           {!isMobileLargeDown && !isLoading && (
-            <Tooltip
-              title={formTitle}
-              placement={"auto"}
-              arrow
-              enterDelay={300}
-              leaveDelay={80}
-            >
-              <TitleCustomInput
-                value={formTitle}
-                onChange={onTitleChange}
-                onBlur={onTitleBlur}
-                placeholder="Nome do formulário"
-                minWidth={160}
-                maxWidth={500}
-              />
-            </Tooltip>
+            <div ref={titleSlotRef} className={styles.titleInputWrapper}>
+              <MuiTooltip
+                title={formTitle}
+                placement={"auto"}
+                arrow
+                enterDelay={300}
+                leaveDelay={80}
+              >
+                <TitleCustomInput
+                  value={formTitle}
+                  onChange={onTitleChange}
+                  onBlur={onTitleBlur}
+                  placeholder="Nome do formulário"
+                  minWidth={160}
+                  maxWidth={titleMaxWidth}
+                />
+              </MuiTooltip>
+            </div>
           )}
         </div>
 
         <div className={styles.rightContainer}>
+          {!isLaptopDown && (
+            <SaveAndVersionStatus
+              status={saveStatus}
+              lastSavedAt={lastSavedAtLabel}
+              compact
+              className={styles.saveBadge}
+            />
+          )}
+
           {/* Mobile: alterna entre search input e ações do formulário */}
           {isMobileLargeDown && isSearchOpen ? (
             <BuilderSearchInputBar isMobile={true} />
@@ -137,44 +225,48 @@ const FormBuilderWorkspaceHeader: FC = () => {
                 scheme={"neutral"}
                 radius="circle"
               />
-              <IconToggleButton
-                icon={LuPalette}
-                iconSize={24}
-                ariaLabel="Personalizar Tema"
-                active={isThemeSidebarOpen}
-                onClick={handleCustomizeTheme}
-                variant={isThemeSidebarOpen ? "glass" : "ghost"}
-                scheme={isThemeSidebarOpen ? "primary" : "neutral"}
-                radius="circle"
-              />
-              <IconToggleButton
-                icon={LuEye}
-                iconSize={24}
-                ariaLabel="Preview"
-                onClick={handlePreview}
-                variant={"ghost"}
-                scheme={"neutral"}
-                radius="circle"
-              />
+              {!isMobileLargeDown && (
+                <>
+                  <IconToggleButton
+                    icon={LuPalette}
+                    iconSize={24}
+                    ariaLabel="Personalizar Tema"
+                    active={isThemeSidebarOpen}
+                    onClick={handleCustomizeTheme}
+                    variant={isThemeSidebarOpen ? "glass" : "ghost"}
+                    scheme={isThemeSidebarOpen ? "primary" : "neutral"}
+                    radius="circle"
+                  />
+                  <IconToggleButton
+                    icon={LuEye}
+                    iconSize={24}
+                    ariaLabel="Preview"
+                    onClick={handlePreview}
+                    variant={"ghost"}
+                    scheme={"neutral"}
+                    radius="circle"
+                  />
+                </>
+              )}
               {!isMobileLargeDown ? (
                 <Button
-                  leftIcon={MdSend}
+                  leftIcon={isPublished ? LuCheck : MdSend}
                   onClick={handlePublish}
                   size="md"
                   radius="rounded"
-                  variant="filled"
-                  scheme="primary"
+                  variant={isPublished ? "glass" : "filled"}
+                  scheme={isPublished ? "success" : "primary"}
                 >
-                  Publicar
+                  {isPublished ? "Publicado" : "Publicar"}
                 </Button>
               ) : (
                 <IconToggleButton
-                  icon={MdSend}
+                  icon={isPublished ? LuCheck : MdSend}
                   iconSize={20}
-                  ariaLabel="Publicar"
+                  ariaLabel={isPublished ? "Publicado" : "Publicar"}
                   onClick={handlePublish}
-                  variant="filled"
-                  scheme="primary"
+                  variant={isPublished ? "ghost" : "filled"}
+                  scheme={isPublished ? "success" : "primary"}
                   radius="circle"
                 />
               )}
@@ -184,7 +276,8 @@ const FormBuilderWorkspaceHeader: FC = () => {
                 onSelect={handleActionSelect}
                 iconSize={20}
                 ariaLabel="Mais opções"
-                radius={"circle"}
+                showChevron={false}
+                buttonVariant={"ghost"}
               />
             </div>
           )}
@@ -193,14 +286,14 @@ const FormBuilderWorkspaceHeader: FC = () => {
 
       {isMobileLargeDown && !isLoading && !isSearchOpen && (
         <div className={styles.midSection}>
-          <div className={styles.titleInputWrapper}>
+          <div ref={titleSlotRef} className={styles.titleInputWrapper}>
             <TitleCustomInput
               value={formTitle}
               onChange={onTitleChange}
               onBlur={onTitleBlur}
               placeholder="Nome do formulário"
-              minWidth={"100%"}
-              maxWidth={"100%"}
+              minWidth={titleMaxWidth}
+              maxWidth={titleMaxWidth}
             />
           </div>
           <div className={styles.tabDropdownWrapper}>

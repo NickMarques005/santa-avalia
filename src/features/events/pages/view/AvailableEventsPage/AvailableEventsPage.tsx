@@ -8,11 +8,30 @@ import AllEventsSection from "./components/AllEventsSection";
 import FeaturedEventsSection from "./components/FeaturedEventsSection";
 import SectionGrid from "@/shared/components/composition/grid/SectionGrid";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
+import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
 import { useAvailableEventsPageBehavior } from "./hooks/useAvailableEventsPageBehavior";
+import { useEventJoinAction } from "@/features/events/hooks/useEventJoinAction";
+import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
+import type { FeaturedEventItem } from "@/features/events/types/event.item.types";
 
 const AvailableEventsPage: React.FC = () => {
   const { controls, categories, data, status } =
     useAvailableEventsPageBehavior();
+  const { navigateToEventView } = useEventNavigation();
+  const { requestJoin, confirmationProps } = useEventJoinAction();
+
+  const handleSelectFeaturedEvent = (item: FeaturedEventItem) => {
+    if (item.id) navigateToEventView(item.id);
+  };
+
+  const handleRequestJoinFeaturedEvent = (item: FeaturedEventItem) => {
+    requestJoin({
+      eventId: item.id,
+      eventName: item.name ?? "",
+      eventImageUrl: item.imageUrl,
+      isDirect: !!item.allowsDirectJoin,
+    });
+  };
 
   const {
     searchControls,
@@ -20,6 +39,7 @@ const AvailableEventsPage: React.FC = () => {
     statusFilterControls,
     periodFilterControls,
     updatedFilterControls,
+    savedOnlyControls,
     sorterControls,
     viewToggleControls,
     viewToggleOptions,
@@ -29,8 +49,7 @@ const AvailableEventsPage: React.FC = () => {
 
   const isLoading = status.isEventsLoading || status.isEventsFetching;
   const showFeatured =
-    (!isSearching && data.featuredEvents.length > 0) ||
-    status.isFeaturedLoading;
+    (!isSearching && data.featuredEvents.length > 0);
 
   return (
     <ScreenFrame bodyVariant="custom">
@@ -62,6 +81,8 @@ const AvailableEventsPage: React.FC = () => {
             setPeriodFilter={periodFilterControls.onChange}
             updatedFilter={updatedFilterControls.selected}
             setUpdatedFilter={updatedFilterControls.onChange}
+            savedOnly={savedOnlyControls.selected}
+            setSavedOnly={savedOnlyControls.onChange}
           />
 
           {showFeatured && (
@@ -69,6 +90,8 @@ const AvailableEventsPage: React.FC = () => {
               <FeaturedEventsSection
                 items={data.featuredEvents}
                 isLoading={status.isFeaturedLoading}
+                onSelectEvent={handleSelectFeaturedEvent}
+                onRequestJoin={handleRequestJoinFeaturedEvent}
               />
               <BaseDivider maxWidth="70%" style={{ alignSelf: "center" }} />
             </>
@@ -101,6 +124,8 @@ const AvailableEventsPage: React.FC = () => {
           </AllEventsSection>
         </div>
       </SectionGrid>
+
+      <ConfirmationFloatingPanel {...confirmationProps} />
     </ScreenFrame>
   );
 };

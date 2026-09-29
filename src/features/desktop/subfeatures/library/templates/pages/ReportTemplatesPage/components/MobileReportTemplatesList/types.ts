@@ -1,5 +1,5 @@
-import { ReportTemplate } from "@/features/reports/types/report.types";
+import { ReportTemplateItem } from "@/features/templates/types/template-report.types";
 
 export interface MobileReportTemplateListProps {
-    reportTemplates: ReportTemplate[];
+    reportTemplates: ReportTemplateItem[];
 }

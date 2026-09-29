@@ -1,5 +1,7 @@
 import React from "react";
+import { LuTriangleAlert } from "react-icons/lu";
 import Button from "@/shared/components/controls/toggle/button/Button";
+import BasePillCard from "@/shared/components/display/card/_base/BasePillCard";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown/SelectDropdown";
 import { formStatusFilterOptions } from "../../constants/formStatusFilter.options";
@@ -8,9 +10,15 @@ import { formSorterOptions } from "../../constants/formSorter.options";
 import EventFormViewToggle from "../EventFormViewToggle/EventFormViewToggle";
 import { withDefinedOnly } from "@/shared/utils/composition/withDefinedOnly";
 import { TiDelete } from "react-icons/ti";
+import { LuArchive, LuTrash2 } from "react-icons/lu";
 import { FilterControls, SearchInputControls, ViewToggleControls } from "@/shared/types/controls/control.types";
 import styles from "./EventFormControls.module.scss";
-import { EventFormSortValue, EventFormStatusFilterValue, EventFormViewType } from "../../types.ts/event-form.types";
+import {
+  EventFormAttentionFilterValue,
+  EventFormSortValue,
+  EventFormStatusFilterValue,
+  EventFormViewType,
+} from "../../types.ts/event-form.types";
 
 interface EventFormControlsProps {
   totalCount: number;
@@ -20,8 +28,11 @@ interface EventFormControlsProps {
   projectOptions: { label: string; value: string }[];
   sorterControls: FilterControls<EventFormSortValue>;
   viewToggleControls: ViewToggleControls<EventFormViewType>;
+  attentionFilterControls: FilterControls<EventFormAttentionFilterValue>;
   selectedCount: number;
   onClearSelection: () => void;
+  onArchiveSelected?: () => void;
+  onDeleteSelected?: () => void;
 }
 
 const EventFormControls: React.FC<EventFormControlsProps> = ({
@@ -32,8 +43,11 @@ const EventFormControls: React.FC<EventFormControlsProps> = ({
   projectOptions,
   sorterControls,
   viewToggleControls,
+  attentionFilterControls,
   selectedCount,
   onClearSelection,
+  onArchiveSelected,
+  onDeleteSelected,
 }) => (
   <div className={styles.controls}>
     <div className={styles.toolbar}>
@@ -86,12 +100,46 @@ const EventFormControls: React.FC<EventFormControlsProps> = ({
       </div>
     </div>
 
+    {attentionFilterControls.selected === "attention" && (
+      <div className={styles.activeFiltersRow}>
+        <BasePillCard
+          label="Em atenção"
+          icon={<LuTriangleAlert size={14} />}
+          background="#fef3c7"
+          color="#b45309"
+          onCancel={() => attentionFilterControls.onChange("all")}
+        />
+      </div>
+    )}
+
     {selectedCount > 0 && (
       <div className={styles.selectRow}>
         <div className={styles.selectionSummary}>
           <span className={styles.selectionCount}>
             {selectedCount} selecionado{selectedCount === 1 ? "" : "s"}
           </span>
+          {onArchiveSelected && (
+            <Button
+              variant="outline"
+              scheme="neutral"
+              size="sm"
+              leftIcon={LuArchive}
+              onClick={onArchiveSelected}
+            >
+              Arquivar
+            </Button>
+          )}
+          {onDeleteSelected && (
+            <Button
+              variant="outline"
+              scheme="danger"
+              size="sm"
+              leftIcon={LuTrash2}
+              onClick={onDeleteSelected}
+            >
+              Excluir
+            </Button>
+          )}
           <Button
             variant="glass"
             scheme="primary"

@@ -1,49 +1,82 @@
 // useOverviewFormBehavior.ts
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
-import { FormOverviewItem } from "@/features/form/types/form.item.types";
-import { mockOverviewForms } from "../../../mocks/overviewFormsMockData";
+import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
+import { useMyFormsService } from "@/features/form/hooks/useMyFormsService";
+import { useDeleteMyForm } from "@/features/form/services/useDeleteMyForm.api";
+import { useArchiveMyForm } from "@/features/form/services/useArchiveMyForm.api";
+import type { MyFormScope } from "@/features/form/types/form.item.types";
 
 interface UseOverviewFormBehaviorOptions {
-  initialItems?: FormOverviewItem[];
+  scope: MyFormScope;
+  sort: string;
 }
 
-export function useOverviewFormBehavior(options: UseOverviewFormBehaviorOptions = {}) {
-  const { initialItems = mockOverviewForms } = options;
+function extractErrorMessage(error: unknown, fallback: string): string {
+  return error instanceof Error && error.message ? error.message : fallback;
+}
 
-  const [items, setItems] = useState<FormOverviewItem[]>(initialItems);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-
+export function useOverviewFormBehavior({ scope, sort }: UseOverviewFormBehaviorOptions) {
+  const { success, error } = useRequestToast();
   const { search, debouncedSearch, onSearchChange, clearSearch } = useSearchInput();
 
-  const refresh = useCallback(async () => {
-    setIsRefreshing(true);
-    // TODO: chamada API — GET /forms/overview
-    await new Promise((resolve) => setTimeout(resolve, 400));
-    setIsRefreshing(false);
-  }, []);
+  const {
+    forms: items,
+    counts,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    refetch,
+    isLoading,
+    isFetching,
+  } = useMyFormsService({ scope, sort, search: debouncedSearch });
 
-  const removeItem = useCallback((id: string) => {
-    setItems((prev) => prev.filter((item) => item.id !== id));
-    // TODO: chamada API — DELETE /forms/:id
-  }, []);
+  const deleteMutation = useDeleteMyForm();
+  const archiveMutation = useArchiveMyForm();
 
-  const archiveItem = useCallback((id: string) => {
-    setItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, status: "archived" as const, isPublished: false } : item)),
-    );
-    // TODO: chamada API — PATCH /forms/:id { status: "archived" }
-  }, []);
+  const removeItem = useCallback(
+    async (id: string) => {
+      try {
+        await deleteMutation.mutateAsync({ formId: id });
+        success("O formulário foi removido da sua biblioteca", "Formulário excluído com sucesso");
+      } catch (e) {
+        error(extractErrorMessage(e, "Não foi possível excluir o formulário."));
+      }
+    },
+    [deleteMutation, success, error],
+  );
+
+  const archiveItem = useCallback(
+    async (id: string) => {
+      try {
+        await archiveMutation.mutateAsync({ formId: id });
+        success("O formulário saiu das listagens ativas", "Formulário arquivado com sucesso");
+      } catch (e) {
+        error(extractErrorMessage(e, "Não foi possível arquivar o formulário."));
+      }
+    },
+    [archiveMutation, success, error],
+  );
 
   return {
     items,
-    isRefreshing,
+    counts,
+    // `isLoading` = React Query "sem dado ainda" (primeira carga real);
+    // `isFetching` cobre também refetch em background (troca de filtro/aba
+    // com itens já na tela) — o renderer decide qual tratamento visual dar
+    // a cada caso (skeleton cheio vs. indicador de reload) a partir de
+    // `items.length`, mesmo padrão de MyEventsGrid/VirtualizedGrid.
+    isLoading,
+    isFetching,
     search,
     debouncedSearch,
     onSearchChange,
     clearSearch,
-    refresh,
+    refresh: refetch,
     removeItem,
     archiveItem,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
   };
 }

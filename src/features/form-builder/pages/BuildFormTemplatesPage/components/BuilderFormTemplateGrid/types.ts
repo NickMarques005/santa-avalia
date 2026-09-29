@@ -1,6 +1,7 @@
-import { FormTemplate } from "@/features/form/types/form.types";
+import { EditFormTemplateItem } from "@/features/templates/types/template-form.types";
 
 export interface BuilderFormTemplateGridProps {
-  formTemplates: FormTemplate[];
+  formTemplates: EditFormTemplateItem[];
   initialLoading: boolean;
+  onUseTemplate: (item: EditFormTemplateItem) => void;
 }

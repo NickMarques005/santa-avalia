@@ -10,12 +10,16 @@ export interface UseAdminUserFiltersReturn {
   setSelectedCategory: (v: string) => void;
   debouncedSearch: string;
   statusFilter: AdminUserStatus | undefined;
+  emailUnverifiedOnly: boolean;
+  toggleEmailUnverifiedOnly: () => void;
+  isEmailVerifiedFilter: boolean | undefined;
 }
 
 export function useAdminUserFilters(): UseAdminUserFiltersReturn {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [emailUnverifiedOnly, setEmailUnverifiedOnly] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(
@@ -30,6 +34,10 @@ export function useAdminUserFilters(): UseAdminUserFiltersReturn {
     [selectedCategory],
   );
 
+  const toggleEmailUnverifiedOnly = () => setEmailUnverifiedOnly((prev) => !prev);
+
+  const isEmailVerifiedFilter = emailUnverifiedOnly ? false : undefined;
+
   return {
     searchQuery,
     setSearchQuery,
@@ -37,5 +45,8 @@ export function useAdminUserFilters(): UseAdminUserFiltersReturn {
     setSelectedCategory,
     debouncedSearch,
     statusFilter,
+    emailUnverifiedOnly,
+    toggleEmailUnverifiedOnly,
+    isEmailVerifiedFilter,
   };
 }

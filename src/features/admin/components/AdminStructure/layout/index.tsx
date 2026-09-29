@@ -26,6 +26,7 @@ import {
 } from "@/shared/types/components/header.types";
 import useAdminSidebarOptionHandler from "@/shared/hooks/options/useAdminSidebarOptionHandler";
 import ContentLoader from "@/shared/components/feedback/loader/ContentLoader";
+import RouteLoadingFallback from "@/app/router/route-components/RouteLoadingFallback";
 import NotificationController from "@/features/notifications/controller/NotificationController";
 import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
 
@@ -145,7 +146,7 @@ const AdminLayout: React.FC = () => {
           />
         )}
 
-        <Suspense fallback={<ContentLoader />}>
+        <Suspense fallback={<RouteLoadingFallback><ContentLoader /></RouteLoadingFallback>}>
           <Outlet context={layoutContext} />
         </Suspense>
       </main>

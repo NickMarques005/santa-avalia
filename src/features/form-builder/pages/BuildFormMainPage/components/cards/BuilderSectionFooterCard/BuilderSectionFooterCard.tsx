@@ -3,7 +3,7 @@ import clsx from "clsx";
 import styles from "./BuilderSectionFooterCard.module.scss";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import { BuilderSectionFooterCardProps } from "./types";
-import { useSortableItem } from "../../../../../hooks/ui/useSortableItem";
+import { useSortableItem } from "@/shared/hooks/ui/useSortableItem";
 import { SectionEndAction } from "@/features/form/types/form.types";
 import { builderFooterSectionEndActionOptions } from "@/features/form-builder/constants/builder-footer-section-end-action.options";
 import SectionWeightFooter from "../../scoring/SectionWeightFooter";

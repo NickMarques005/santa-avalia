@@ -15,6 +15,7 @@ import type {
 export interface UseAdminUserManagementServiceParams {
   search?: string;
   status?: AdminUserStatus;
+  isEmailVerified?: boolean;
   page?: number;
   limit?: number;
   enabled?: boolean;
@@ -23,13 +24,21 @@ export interface UseAdminUserManagementServiceParams {
 export function useAdminUserManagementService({
   search,
   status,
+  isEmailVerified,
   page = 1,
   limit = 10,
   enabled = true,
 }: UseAdminUserManagementServiceParams = {}) {
   const qc = useQueryClient();
 
-  const listQuery = useListAdminUsers({ search, status, page, limit, enabled });
+  const listQuery = useListAdminUsers({
+    search,
+    status,
+    isEmailVerified,
+    page,
+    limit,
+    enabled,
+  });
   const statsQuery = useGetUserManagementStats({ enabled });
 
   const users = listQuery.data?.data ?? [];

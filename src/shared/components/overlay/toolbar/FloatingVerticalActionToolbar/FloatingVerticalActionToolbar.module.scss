@@ -1,0 +1,14 @@
+// column-reverse: o gatilho é o primeiro filho no DOM e fica ancorado no
+// canto (eixo principal começa embaixo nesse modo) — os itens de ação,
+// adicionados depois dele no DOM, empilham pra cima a partir daí conforme
+// entram/saem via AnimatePresence.
+.root {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.trigger {
+  box-shadow: $box-shadow-lg;
+}

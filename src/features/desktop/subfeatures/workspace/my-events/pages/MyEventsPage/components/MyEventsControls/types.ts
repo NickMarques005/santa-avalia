@@ -16,6 +16,7 @@ import type {
 export interface MyEventsControlsProps {
   filterControls: FilterControls<MyEventStatusFilterValue>;
   lifecycleFilterControls: FilterControls<PublicationStatusFilter>;
+  archiveFilterControls: FilterControls<"active" | "archived">;
   sorterControls: SorterControls<GlobalSorterValue>;
   viewToggleControls: ViewToggleControls<RenderViewType>;
   searchControls: SearchInputControls;

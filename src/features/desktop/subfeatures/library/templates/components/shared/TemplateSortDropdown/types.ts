@@ -1,6 +1,6 @@
-import { TemplateSortType } from "@/features/templates/constants/templateSortDropdown.options";
+import { LegacyTemplateSortType } from "@/features/templates/types/template-mock-sort.types";
 
 export interface TemplateSortDropdownProps {
-  selected: TemplateSortType;
-  onChange: (value: TemplateSortType) => void;
+  selected: LegacyTemplateSortType;
+  onChange: (value: LegacyTemplateSortType) => void;
 };

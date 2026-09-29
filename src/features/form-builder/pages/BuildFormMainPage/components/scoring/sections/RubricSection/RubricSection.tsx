@@ -3,6 +3,7 @@ import clsx from "clsx";
 import styles from "./RubricSection.module.scss";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import { RubricSectionProps } from "./types";
+import { formatPoints } from "@/shared/utils/points/formatPoints";
 import { TbEdit, TbListCheck, TbPlus } from "react-icons/tb";
 
 const RubricSection: React.FC<RubricSectionProps> = ({
@@ -53,7 +54,7 @@ const RubricSection: React.FC<RubricSectionProps> = ({
                 <span className={styles.levelLabel}>{level.label}</span>
               </div>
               <span className={styles.levelPoints}>
-                {level.minPoints.toFixed(1)} - {level.maxPoints.toFixed(1)} pts
+                {formatPoints(level.points)} pts
               </span>
             </div>
           ))}

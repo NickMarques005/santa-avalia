@@ -17,7 +17,7 @@ $btn-primary-ghost-color: #e03030;
 $btn-primary-ghost-border: none;
 $btn-primary-ghost-hover-bg: rgba(224, 48, 48, 0.06);
 
-$btn-primary-glass-bg: rgba(255, 27, 27, 0.1);
+$btn-primary-glass-bg: rgba(255, 187, 187, 0.25);
 $btn-primary-glass-color: #e03030;
 $btn-primary-glass-border: 1px solid rgba(224, 48, 48, 0.22);
 $btn-primary-glass-hover-bg: rgba(224, 48, 48, 0.17);
@@ -45,9 +45,9 @@ $btn-neutral-ghost-hover-color: #374151;
 
 $btn-neutral-glass-bg: rgba(17, 24, 39, 0.07);
 $btn-neutral-glass-color: #374151;
-$btn-neutral-glass-border: 1px solid rgba(17, 24, 39, 0.15);
+$btn-neutral-glass-border: 1px solid rgba(17, 24, 39, 0.02);
 $btn-neutral-glass-hover-bg: rgba(17, 24, 39, 0.12);
-$btn-neutral-glass-hover-border: 1px solid rgba(17, 24, 39, 0.28);
+$btn-neutral-glass-hover-border: 1px solid rgba(17, 24, 39, 0.15);
 
 // Scheme: white
 
@@ -150,6 +150,32 @@ $btn-danger-glass-border: 1px solid rgba(196, 26, 26, 0.28);
 $btn-danger-glass-hover-bg: rgba(196, 26, 26, 0.18);
 $btn-danger-glass-hover-border: 1px solid rgba(196, 26, 26, 0.55);
 
+// Scheme: warning
+
+$btn-warning-filled-bg: #d97706;
+$btn-warning-filled-color: #ffffff;
+$btn-warning-filled-border: none;
+$btn-warning-filled-hover-bg: #f59e0b;
+$btn-warning-filled-shadow: 0 4px 16px rgba(217, 119, 6, 0.35);
+
+$btn-warning-outline-bg: transparent;
+$btn-warning-outline-color: #d97706;
+$btn-warning-outline-border: 1.5px solid #d97706;
+$btn-warning-outline-hover-bg: #d97706;
+$btn-warning-outline-hover-color: #ffffff;
+$btn-warning-outline-shadow: 0 4px 14px rgba(217, 119, 6, 0.28);
+
+$btn-warning-ghost-bg: transparent;
+$btn-warning-ghost-color: #d97706;
+$btn-warning-ghost-border: none;
+$btn-warning-ghost-hover-bg: rgba(217, 119, 6, 0.08);
+
+$btn-warning-glass-bg: rgba(217, 119, 6, 0.10);
+$btn-warning-glass-color: #d97706;
+$btn-warning-glass-border: 1px solid rgba(217, 119, 6, 0.28);
+$btn-warning-glass-hover-bg: rgba(217, 119, 6, 0.18);
+$btn-warning-glass-hover-border: 1px solid rgba(217, 119, 6, 0.55);
+
 // Scheme: Success
 
 $btn-success-filled-bg: #16a34a;
@@ -199,3 +225,60 @@ $btn-google-glass-color: #673ab7;
 $btn-google-glass-border: 1px solid rgba(103, 58, 183, 0.22);
 $btn-google-glass-hover-bg: rgba(103, 58, 183, 0.16);
 $btn-google-glass-hover-border: 1px solid rgba(103, 58, 183, 0.48);
+
+// Scheme: sunset — não é prefixado "btn-" porque, diferente dos schemes
+// acima (só usados por Button até aqui), este nasceu direto pro AvatarWrap
+// (ver AvatarWrap/AvatarWrap.module.scss) e não tem por que ficar amarrado
+// ao Button. É o gradiente radial coral/vermelho com vinheta que era o
+// ÚNICO fundo do AvatarWrap antes deste ter scheme/variant — preservado
+// aqui pra quem já contava com esse visual (ProjectDetailHeader,
+// DisciplineDetailHeader, FormDetailHeader).
+
+$scheme-sunset-filled-bg:
+  radial-gradient(circle at bottom right, rgba(255, 184, 148, 0.65), rgba(255, 255, 255, 0) 55%),
+  radial-gradient(circle at center, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2)),
+  #eb4d5a;
+$scheme-sunset-filled-color: #ffffff;
+$scheme-sunset-filled-border: none;
+$scheme-sunset-filled-hover-bg:
+  radial-gradient(circle at bottom right, rgba(255, 184, 148, 0.78), rgba(255, 255, 255, 0) 55%),
+  radial-gradient(circle at center, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2)),
+  #ef5c68;
+
+$scheme-sunset-glass-bg: rgba(235, 77, 90, 0.14);
+$scheme-sunset-glass-color: #c8384a;
+$scheme-sunset-glass-border: 1px solid rgba(235, 77, 90, 0.30);
+$scheme-sunset-glass-hover-bg: rgba(235, 77, 90, 0.22);
+$scheme-sunset-glass-hover-border: 1px solid rgba(235, 77, 90, 0.55);
+
+// Scheme: berry — gradiente framboesa/vinho do bloco "conector" de
+// FormAssignmentDetailHeader (projeto ↔ formulário), ver
+// FormAssignmentDetailHeader.module.scss .connectorProject.
+
+$scheme-berry-filled-bg: linear-gradient(135deg, #c8264f, #8f1039);
+$scheme-berry-filled-color: #ffffff;
+$scheme-berry-filled-border: none;
+$scheme-berry-filled-shadow: 0 10px 22px rgba(143, 16, 57, 0.28);
+$scheme-berry-filled-hover-bg: linear-gradient(135deg, #d3376a, #9c1440);
+
+$scheme-berry-glass-bg: rgba(200, 38, 79, 0.12);
+$scheme-berry-glass-color: #c8264f;
+$scheme-berry-glass-border: 1px solid rgba(200, 38, 79, 0.30);
+$scheme-berry-glass-hover-bg: rgba(200, 38, 79, 0.20);
+$scheme-berry-glass-hover-border: 1px solid rgba(200, 38, 79, 0.55);
+
+// Scheme: lagoon — o gradiente teal/cyan que era exclusivo do fallback (sem
+// imagem) do LiveEventProjectCard (ver LiveEventProjectCard.module.scss
+// .coverFallback), agora disponível em qualquer AvatarWrap do tema do
+// evento em andamento (ex.: LiveProjectDetailHeader).
+
+$scheme-lagoon-filled-bg:
+  radial-gradient(circle at 20% 18%, rgba(94, 234, 212, 0.55), transparent 55%),
+  radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.35), transparent 55%),
+  linear-gradient(135deg, #0f766e 0%, #0e7490 55%, #155e75 100%);
+$scheme-lagoon-filled-color: #ffffff;
+$scheme-lagoon-filled-border: none;
+
+$scheme-lagoon-glass-bg: rgba(67, 236, 242, 0.1);
+$scheme-lagoon-glass-color: #167690;
+$scheme-lagoon-glass-border: 1px solid rgba(30, 131, 185, 0.26);

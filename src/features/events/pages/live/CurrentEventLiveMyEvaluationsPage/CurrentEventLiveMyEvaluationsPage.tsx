@@ -1,0 +1,53 @@
+import React, { useState } from "react";
+import styles from "./CurrentEventLiveMyEvaluationsPage.module.scss";
+import LiveEventHeader from "@/features/events/components/LiveEventHeader";
+import CheckboxRow from "@/shared/components/controls/toggle/checkbox/CheckboxRow/CheckboxRow";
+import OccurrenceEvaluationGroupList from "../CurrentEventLiveEvaluationsPage/components/OccurrenceEvaluationGroupList/OccurrenceEvaluationGroupList";
+import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
+import { useLiveEventEvaluationGroups } from "@/features/events/hooks/live";
+import { useUser } from "@/app/contexts/global/user/UserContext";
+
+// RDN Evento em Andamento §3.4.3 — dataset já filtrado no serviço (não
+// client-side sobre a lista completa), então nunca vaza a designação de
+// outros avaliadores mesmo que só a UI escondesse.
+const CurrentEventLiveMyEvaluationsPage: React.FC = () => {
+  const { event } = useCurrentEventLive();
+  const { user } = useUser();
+  const [hideEnded, setHideEnded] = useState(false);
+
+  const { groups, unassignedGroup, isLoading } = useLiveEventEvaluationGroups(event?.id, {
+    evaluatorId: user?.id,
+  });
+
+  // Bucket sem sessão primeiro — nunca "encerra" antes do fim do EventPeriod
+  // (sessionMode "free"), então é sempre a seção mais persistente da lista.
+  const allGroups = unassignedGroup?.projects.length ? [unassignedGroup, ...groups] : groups;
+
+  return (
+    <div className={styles.container}>
+      <LiveEventHeader
+        title="Minhas Avaliações"
+        description="Sessões e projetos que foram designados a você"
+      >
+        <CheckboxRow
+          id="hide-ended-sessions-mine"
+          label="Esconder sessões concluídas"
+          checked={hideEnded}
+          onChange={setHideEnded}
+        />
+      </LiveEventHeader>
+
+      {!isLoading && (
+        <OccurrenceEvaluationGroupList
+          groups={allGroups}
+          currentUserId={user?.id}
+          canGrade={!!event?.permissions.canGrade}
+          canManageResources={!!event?.permissions.canManageResources}
+          hideEnded={hideEnded}
+        />
+      )}
+    </div>
+  );
+};
+
+export default CurrentEventLiveMyEvaluationsPage;

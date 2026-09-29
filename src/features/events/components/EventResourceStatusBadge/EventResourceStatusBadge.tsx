@@ -1,5 +1,6 @@
 import React from "react";
 import clsx from "clsx";
+import { IconType } from "react-icons";
 import { LuCheck, LuX, LuTriangleAlert, LuMinus } from "react-icons/lu";
 import { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
 import styles from "./EventResourceStatusBadge.module.scss";
@@ -7,8 +8,12 @@ import styles from "./EventResourceStatusBadge.module.scss";
 interface EventResourceStatusBadgeProps {
   label?: string;
   variant?: ResourceBadgeVariant;
+  icon?: IconType;
   emptyLabel?: string;
   className?: string;
+  // Sobrepõe a cor da variante (texto/ícone/fundo) — útil quando o card que
+  // hospeda o badge não combina com as cores padrão de variante.
+  customColor?: string;
 }
 
 const VARIANT_ICON: Record<
@@ -24,8 +29,10 @@ const VARIANT_ICON: Record<
 const EventResourceStatusBadge: React.FC<EventResourceStatusBadgeProps> = ({
   label,
   variant = "neutral",
+  icon,
   emptyLabel = "—",
   className,
+  customColor,
 }) => {
   if (!label) {
     return (
@@ -33,7 +40,7 @@ const EventResourceStatusBadge: React.FC<EventResourceStatusBadgeProps> = ({
     );
   }
 
-  const Icon = VARIANT_ICON[variant];
+  const Icon = icon ?? VARIANT_ICON[variant];
 
   return (
     <span
@@ -42,8 +49,16 @@ const EventResourceStatusBadge: React.FC<EventResourceStatusBadgeProps> = ({
         styles[`statusVariant_${variant}`],
         className,
       )}
+      style={
+        customColor
+          ? {
+              color: customColor,
+              background: `color-mix(in srgb, ${customColor} 15%, white)`,
+            }
+          : undefined
+      }
     >
-      <Icon size={16} color="currentColor" />
+      <Icon size={14} color="currentColor" />
       {label}
     </span>
   );

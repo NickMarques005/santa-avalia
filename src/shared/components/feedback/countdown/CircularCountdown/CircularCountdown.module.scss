@@ -1,0 +1,134 @@
+.countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: var(--cc-bg);
+  border: 1px solid var(--cc-border);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ring {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ringSvg {
+  display: block;
+  overflow: visible;
+}
+
+.track {
+  stroke: var(--cc-track);
+}
+
+.progressArc {
+  transition: stroke-dashoffset 1s linear;
+}
+
+.ringCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.ringValue {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  font-size: 14px;
+  color: var(--cc-value);
+}
+
+.ringUnit {
+  font-size: 8px;
+  font-weight: 600;
+  text-transform: lowercase;
+  opacity: 0.75;
+}
+
+.finishedIcon {
+  color: var(--cc-finished-icon);
+}
+
+.textGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.textLabel {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--cc-label);
+}
+
+.textReadout {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--cc-value);
+}
+
+// ── Theme: dark (usado no CurrentEventLiveHeader, sobre vídeo/gradiente) ──
+.theme-dark {
+  --cc-bg: rgba(255, 255, 255, 0.12);
+  --cc-border: rgba(255, 255, 255, 0.2);
+  --cc-track: rgba(255, 255, 255, 0.22);
+  --cc-value: #fff;
+  --cc-label: rgba(255, 255, 255, 0.72);
+  --cc-finished-icon: #4ade80;
+}
+
+// ── Theme: light ──
+.theme-light {
+  --cc-bg: rgba(15, 23, 42, 0.045);
+  --cc-border: rgba(15, 23, 42, 0.08);
+  --cc-track: rgba(15, 23, 42, 0.12);
+  --cc-value: #0f172a;
+  --cc-label: #6b7280;
+  --cc-finished-icon: #16a34a;
+}
+
+// ── Scheme: default (vermelho, marca principal) ──
+.scheme-default {
+  .gradientStart {
+    stop-color: #fb7185;
+  }
+
+  .gradientEnd {
+    stop-color: #be123c;
+  }
+}
+
+// ── Scheme: blue (usado no header do evento ao vivo) ──
+.scheme-blue {
+  .gradientStart {
+    stop-color: #38bdf8;
+  }
+
+  .gradientEnd {
+    stop-color: #2563eb;
+  }
+}
+
+.finished {
+  --cc-track: var(--cc-finished-icon);
+
+  .track {
+    opacity: 0.25;
+  }
+}

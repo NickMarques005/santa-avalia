@@ -1,9 +1,7 @@
-import { useMemo } from "react";
 import useFilter from "@/shared/hooks/controls/useFilter";
 import useSorter from "@/shared/hooks/controls/useSorter";
 import { useViewToggle } from "@/shared/hooks/controls/useViewToggle";
 import type {
-  ManualTask,
   ManualTaskStatus,
   TaskPriority,
   TaskRelatedType,
@@ -38,15 +36,12 @@ interface UseEventTaskControlsOptions {
   storageKeyPrefix?: string | null;
 }
 
-// Mesma estrutura de useEventActivityControls — filtros via useFilter
-// (não useState cru), ordenação via useSorter, visualização via
-// useViewToggle. Este hook só decide O QUE mostrar; useEventTaskBehavior
-// cuida do estado local das tasks.
-export function useEventTaskControls(
-  tasks: ManualTask[],
-  searchTerm: string,
-  options: UseEventTaskControlsOptions = {},
-) {
+// Só o estado de filtro/ordenação/view — a listagem (GET /tasks/events) já
+// filtra/ordena/pagina status/priority/sort no backend (ver
+// useEventTaskBehavior). relatedType não é suportado como filtro server-side
+// pelo endpoint — segue filtrado client-side dentro da página carregada
+// (mesma ressalva de busca textual).
+export function useEventTaskControls(options: UseEventTaskControlsOptions = {}) {
   const {
     initialStatus = "all",
     initialPriority = "all",
@@ -83,67 +78,7 @@ export function useEventTaskControls(
     allowUndefined: false,
   });
 
-  const viewToggle = useViewToggle<RenderViewType>({
-    initialValue: initialView,
-  });
-
-  const statusCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    tasks.forEach((t) => {
-      counts[t.status] = (counts[t.status] ?? 0) + 1;
-    });
-    return counts;
-  }, [tasks]);
-
-  const byStatus = useMemo(() => {
-    if (statusFilterHook.selected === "all") return tasks;
-    return tasks.filter((t) => t.status === statusFilterHook.selected);
-  }, [tasks, statusFilterHook.selected]);
-
-  const byPriority = useMemo(() => {
-    if (priorityFilterHook.selected === "all") return byStatus;
-    return byStatus.filter((t) => t.priority === priorityFilterHook.selected);
-  }, [byStatus, priorityFilterHook.selected]);
-
-  const byRelated = useMemo(() => {
-    if (relatedTypeFilterHook.selected === "all") return byPriority;
-    return byPriority.filter(
-      (t) => t.related?.type === relatedTypeFilterHook.selected,
-    );
-  }, [byPriority, relatedTypeFilterHook.selected]);
-
-  const bySearch = useMemo(() => {
-    const term = searchTerm.trim().toLowerCase();
-    if (!term) return byRelated;
-    return byRelated.filter(
-      (t) =>
-        t.title.toLowerCase().includes(term) ||
-        t.description?.toLowerCase().includes(term) ||
-        t.assignees?.some((a) => a.name.toLowerCase().includes(term)),
-    );
-  }, [byRelated, searchTerm]);
-
-  const filteredTasks = useMemo(() => {
-    const sorted = [...bySearch];
-    if (sorterHook.selected === "recent") {
-      sorted.sort(
-        (a, b) =>
-          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-      );
-    } else if (sorterHook.selected === "oldest") {
-      sorted.sort(
-        (a, b) =>
-          new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
-      );
-    } else if (sorterHook.selected === "dueSoon") {
-      sorted.sort((a, b) => {
-        if (!a.dueDate) return 1;
-        if (!b.dueDate) return -1;
-        return new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
-      });
-    }
-    return sorted;
-  }, [bySearch, sorterHook.selected]);
+  const viewToggle = useViewToggle<RenderViewType>({ initialValue: initialView });
 
   return {
     statusFilter: statusFilterHook.selected,
@@ -156,7 +91,5 @@ export function useEventTaskControls(
     setSortOrder: sorterHook.onChange,
     view: viewToggle.selected ?? "list",
     setView: viewToggle.onChange,
-    statusCounts,
-    filteredTasks,
   };
 }

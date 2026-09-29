@@ -5,13 +5,24 @@ export interface NotificationAppUser {
   avatarUrl?: string;
 }
 
+export type TaskNotificationKind = "assigned" | "due_soon" | "overdue";
+
 export type NotificationType =
   | "form"
   | "event"
   | "solicitation"
   | "update"
   | "account"
-  | "event_invitation";
+  | "event_invitation"
+  | "event_entry_request"
+  | "task";
+
+// Estado de um convite/solicitação de entrada em evento (mesmo registro
+// EventInvitation no backend, resolvido por invitationId). "pending" é o
+// estado enquanto a ação ainda não foi tomada; os demais são terminais.
+// Notificações antigas sem esse campo (criadas antes dessa mudança) devem
+// ser tratadas como "pending" por padrão.
+export type InviteStatus = "pending" | "accepted" | "rejected" | "cancelled";
 
 export type FormNotificationAction =
   | "message"
@@ -80,6 +91,29 @@ export interface EventInvitationNotificationData extends BaseNotificationContent
   eventId: string;
   eventName: string;
   invitedBy: NotificationAppUser;
+  inviteStatus?: InviteStatus;
+}
+
+// Solicitação de entrada em evento (entry_request) — recebida pelos
+// organizadores quando alguém pede pra entrar num evento que exige
+// aprovação. Resolvida pelos mesmos endpoints accept/reject de
+// EventInvitationNotificationData (mesmo invitationId).
+export interface EventEntryRequestNotificationData extends BaseNotificationContent {
+  invitationId: string;
+  eventId: string;
+  eventName: string;
+  requestedBy: NotificationAppUser;
+  inviteStatus?: InviteStatus;
+}
+
+// Notificação de tarefa — assigned (designado à tarefa), due_soon (prazo hoje)
+// ou overdue (prazo já passou). eventId ausente = tarefa pessoal.
+export interface TaskNotificationData extends BaseNotificationContent {
+  taskId: string;
+  taskTitle: string;
+  eventId?: string;
+  kind: TaskNotificationKind;
+  assignedBy?: NotificationAppUser;
 }
 
 export type NotificationContentMap = {
@@ -89,6 +123,8 @@ export type NotificationContentMap = {
   update: UpdateNotificationData;
   account: AccountNotificationData;
   event_invitation: EventInvitationNotificationData;
+  event_entry_request: EventEntryRequestNotificationData;
+  task: TaskNotificationData;
 };
 
 /**
@@ -103,6 +139,8 @@ export const NOTIFICATION_REQUIRES_ACTION: Record<NotificationType, boolean> = {
   update: false,
   account: false,
   event_invitation: true,
+  event_entry_request: true,
+  task: false,
 };
 
 export interface NotificationProperties<
@@ -157,8 +195,10 @@ export const CATEGORY_FILTER_TYPE_MAP: Record<
   Exclude<NotificationCategoryFilter, "all">,
   NotificationType[]
 > = {
-  events: ["event", "event_invitation"],
-  requests: ["solicitation"],
+  events: ["event", "event_invitation", "event_entry_request"],
+  // Convites/solicitações de entrada em evento também são "solicitações" —
+  // aparecem tanto no filtro de eventos quanto no de solicitações.
+  requests: ["solicitation", "event_invitation", "event_entry_request"],
   forms: ["form"],
-  others: ["update", "account"],
+  others: ["update", "account", "task"],
 };

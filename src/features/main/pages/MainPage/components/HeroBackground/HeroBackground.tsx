@@ -62,14 +62,6 @@ const HeroBackground = () => {
         />
       ))}
 
-      {/* Linha horizontal de brilho — divide visualmente o hero */}
-      <motion.div
-        className={styles.horizGlow}
-        initial={{ scaleX: 0, opacity: 0 }}
-        animate={{ scaleX: 1, opacity: 1 }}
-        transition={{ duration: 2.2, delay: 0.4, ease: [0.22, 0.9, 0.3, 1] }}
-      />
-
       {/* Vinheta radial — escurece as bordas, foca o olhar no centro */}
       <div className={styles.vignette} />
     </div>

@@ -2,7 +2,6 @@ import React from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import styles from "./BuilderFormTemplateGrid.module.scss";
-import { useFormTemplateOptionsMenu } from "../../hooks/useFormTemplateOptionsMenu";
 import FormTemplateGridCard from "@/features/form/components/_cards/FormTemplateGridCard";
 import { BuilderFormTemplateGridProps } from "./types";
 import EmptyBuilderFormTemplateFallback from "../EmptyBuilderFormTemplateFallback";
@@ -10,10 +9,8 @@ import EmptyBuilderFormTemplateFallback from "../EmptyBuilderFormTemplateFallbac
 const BuilderFormTemplateGrid: React.FC<BuilderFormTemplateGridProps> = ({
   formTemplates,
   initialLoading,
+  onUseTemplate,
 }) => {
-  const { selectedId, isMenuOpen, handleToggleMenu } =
-    useFormTemplateOptionsMenu();
-
   return (
     <BaseGrid
       items={formTemplates}
@@ -22,8 +19,7 @@ const BuilderFormTemplateGrid: React.FC<BuilderFormTemplateGridProps> = ({
           key={template.id}
           formTemplate={template}
           className={styles.card}
-          onToggleMenu={() => handleToggleMenu(template.id)}
-          isMenuOpen={isMenuOpen && selectedId === template.id}
+          onOpen={() => onUseTemplate(template)}
         />
       )}
       isEmpty={formTemplates.length === 0}

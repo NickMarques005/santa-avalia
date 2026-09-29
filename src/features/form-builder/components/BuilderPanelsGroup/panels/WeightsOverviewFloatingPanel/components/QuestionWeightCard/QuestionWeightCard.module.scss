@@ -1,0 +1,111 @@
+.card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  padding: 0.625rem 0.75rem;
+  margin-left: 1.5rem;
+  border-radius: 10px;
+  background: #fbfbfb;
+  border: 1px solid #e3e5e8;
+  transition: opacity 0.15s ease;
+}
+
+.disabled {
+  opacity: 0.75;
+}
+
+.mainRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.controlsRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+
+  @include is-mobile-large-down {
+    flex-basis: 100%;
+    justify-content: space-between;
+    padding-left: calc(32px + 0.75rem);
+  }
+
+  @include is-mobile-down {
+    padding-left: 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+.iconWrap {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #fff;
+  border: 1px solid #d7d9dd;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.name {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #222222;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  font-size: 0.6875rem;
+  color: #6b7280;
+}
+
+.weightControl {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.percentInput {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.percentSign {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #9ca3af;
+}
+
+.points {
+  font-size: 0.75rem;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.disabledLabel {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-style: italic;
+  flex-shrink: 0;
+}

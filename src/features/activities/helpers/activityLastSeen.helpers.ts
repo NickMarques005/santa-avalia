@@ -13,10 +13,13 @@ export function isEventActivityUnread(
 ): boolean {
   if (!lastSeen) return true;
 
-  const isPastWatermark = new Date(activity.createdAt) > new Date(lastSeen.lastSeenAt);
   const isExplicitlyUnmarked = lastSeen.unmarkedActivityIds?.includes(activity.id) ?? false;
+  if (isExplicitlyUnmarked) return true;
 
-  return isPastWatermark || isExplicitlyUnmarked;
+  const isExplicitlyRead = lastSeen.readActivityIds?.includes(activity.id) ?? false;
+  if (isExplicitlyRead) return false;
+
+  return new Date(activity.createdAt) > new Date(lastSeen.lastSeenAt);
 }
 
 /**

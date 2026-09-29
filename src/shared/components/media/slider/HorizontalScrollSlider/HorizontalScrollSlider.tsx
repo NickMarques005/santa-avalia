@@ -1,7 +1,8 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import styles from "./HorizontalScrollSlider.module.scss";
 import { HorizontalScrollSliderProps } from "./types";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa6";
+import { useHorizontalScrollState } from "./useHorizontalScrollState";
 const SCROLL_AMOUNT = 150;
 
 type Props = HorizontalScrollSliderProps & {
@@ -15,60 +16,8 @@ const HorizontalScrollSlider = ({
   iconColor = "#252525ff",
 }: Props) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
-  const [hasOverflow, setHasOverflow] = useState(false);
-
-  const updateScrollState = () => {
-    const el = containerRef.current;
-    if (!el) return;
-    // left/right
-    setCanScrollLeft(el.scrollLeft > 0);
-    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
-    // overflow detection
-    setHasOverflow(el.scrollWidth > el.clientWidth + 1);
-  };
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    updateScrollState();
-
-    // scroll listener
-    el.addEventListener("scroll", updateScrollState, {
-      passive: true,
-    });
-    // window resize listener
-    window.addEventListener("resize", updateScrollState);
-
-    // ResizeObserver para content changes / layout shifts
-    let ro: ResizeObserver | null = null;
-    try {
-      ro = new ResizeObserver(() => updateScrollState());
-      ro.observe(el);
-      // também observe o scrollWidth changes: observar o elemento interno pode ser útil
-      Array.from(el.children).forEach((ch) => {
-        try {
-          ro?.observe(ch as Element);
-        } catch {
-          /* ignore */
-        }
-      });
-    } catch (err) {
-      console.error("Erro ao utilizar ResizeObserver: ", err);
-    }
-    return () => {
-      el.removeEventListener("scroll", updateScrollState);
-      window.removeEventListener("resize", updateScrollState);
-      if (ro) {
-        try {
-          ro.disconnect();
-        } catch (err) {
-          console.error("Erro ao desconectar ResizeObserver", err);
-        }
-        ro = null;
-      }
-    };
-  }, [children]); // re-run quando children mudarem
+  const { canScrollLeft, canScrollRight, hasOverflow } =
+    useHorizontalScrollState(containerRef, [children]);
 
   const handleScroll = (direction: "left" | "right") => {
     const el = containerRef.current;
@@ -121,7 +70,7 @@ const HorizontalScrollSlider = ({
           className={`${styles.iconContainer} ${buttonVariant === "filled" ? styles.iconFilled : styles.iconGhost}`}
           aria-hidden
         >
-          <FaChevronLeft size={16} color={iconColor} />
+          <FaChevronLeft size={14} color={iconColor} />
         </span>
       </button>
 
@@ -138,7 +87,7 @@ const HorizontalScrollSlider = ({
           className={`${styles.iconContainer} ${buttonVariant === "filled" ? styles.iconFilled : styles.iconGhost}`}
           aria-hidden
         >
-          <FaChevronRight size={16} color={iconColor} />
+          <FaChevronRight size={14} color={iconColor} />
         </span>
       </button>
     </div>

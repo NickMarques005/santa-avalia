@@ -3,6 +3,7 @@ import clsx from "clsx";
 import styles from "./Button.module.scss";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import { ButtonProps } from "@/shared/types/components/toggle.types";
+import { BUTTON_ICON_SIZE } from "@/shared/constants/controls/control-size.constants";
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
@@ -13,6 +14,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       disabled = false,
       loading = false,
       loadingText,
+      showLoadingText = true,
       variant = "filled",
       scheme = "primary",
       size = "md",
@@ -20,7 +22,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       iconOnly = false,
       leftIcon: LeftIcon,
       rightIcon: RightIcon,
+      iconSize,
       width,
+      height,
       style,
       className,
       "aria-label": ariaLabel,
@@ -32,9 +36,11 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const hasIcon = LeftIcon || RightIcon;
     const isIconOnly = iconOnly && hasIcon;
     const isBlock = variant === "block";
+    const resolvedIconSize = iconSize ?? BUTTON_ICON_SIZE[size];
 
     const cssVars = {
       ...(width && { width: typeof width === "number" ? `${width}px` : width }),
+      ...(height && { height: typeof height === "number" ? `${height}px` : height }),
       ...style,
     } as React.CSSProperties;
 
@@ -63,10 +69,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         <span className={styles.content} aria-hidden={loading}>
           {LeftIcon && (
             <span className={styles.iconLeft} aria-hidden="true">
-              <LeftIcon
-                size={size === "sm" ? 16 : size === "md" ? 20 : 24}
-                color={"currentColor"}
-              />
+              <LeftIcon size={resolvedIconSize} color={"currentColor"} />
             </span>
           )}
 
@@ -76,10 +79,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
           {RightIcon && (
             <span className={styles.iconRight} aria-hidden="true">
-              <RightIcon
-                size={size === "sm" ? 16 : size === "md" ? 20 : 24}
-                color={"currentColor"}
-              />
+              <RightIcon size={resolvedIconSize} color={"currentColor"} />
             </span>
           )}
         </span>
@@ -90,7 +90,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             role="status"
             aria-live="polite"
           >
-            {loadingText ? (
+            {showLoadingText && loadingText ? (
               <span className={styles.loadingText}>{loadingText}</span>
             ) : (
               <BaseLoader size={16} color="currentColor" />

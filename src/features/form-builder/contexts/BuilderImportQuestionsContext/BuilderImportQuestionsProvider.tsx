@@ -5,7 +5,7 @@ import {
   BuilderImportQuestionsState,
 } from "./types";
 import { BuilderImportQuestionsContext } from "./BuilderImportQuestionsContext";
-import { Form } from "@/features/form/types/form.types";
+import { FormWithSections } from "../../types/form-builder-import.types";
 import { useImportQuestionsSidebarBehavior } from "../../hooks/import-questions/useImportQuestionsSidebarBehavior";
 import { useFormFlatMapping } from "../../hooks/import-questions/useFormFlatMapping";
 import { useFormItemsSelection } from "../../hooks/import-questions/useFormItemsSelection";
@@ -23,7 +23,7 @@ const BuilderImportQuestionsProvider: React.FC<
   BuilderImportQuestionsProviderProps
 > = ({ children }) => {
   // Estado dos formulários carregados para importação
-  const [formsToImport, setFormsToImport] = useState<Form[]>([]);
+  const [formsToImport, setFormsToImport] = useState<FormWithSections[]>([]);
 
   // Comportamento do sidebar (abrir/fechar)
   const sidebarBehavior = useImportQuestionsSidebarBehavior();
@@ -41,7 +41,7 @@ const BuilderImportQuestionsProvider: React.FC<
 
   // Escuta evento de abertura do sidebar (disparado pelo painel de seleção)
   useEffect(() => {
-    const handleOpenSidebar = (event: CustomEvent<{ forms: Form[] }>) => {
+    const handleOpenSidebar = (event: CustomEvent<{ forms: FormWithSections[] }>) => {
       console.log(
         "[ImportQuestions] Recebendo formulários para importação:",
         event.detail.forms.length

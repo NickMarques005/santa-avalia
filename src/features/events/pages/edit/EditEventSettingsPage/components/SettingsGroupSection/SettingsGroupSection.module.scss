@@ -11,7 +11,20 @@
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 1rem;
   width: 100%;
-  grid-auto-rows: minmax(110px, auto);
+  grid-auto-rows: minmax(100px, auto);
+}
+
+.panelItem {
+  position: relative;
+  display: flex;
+}
+
+.presenceStack {
+  position: absolute;
+  top: 0;
+  right: 1.1rem;
+  transform: translateY(-52%);
+  z-index: 6;
 }
 
 @include is-tablet-small-down {
@@ -21,7 +34,7 @@
   }
 
   .panelGrid {
-    grid-auto-rows: minmax(100px, auto);
-
+    grid-auto-rows: minmax(90px, auto);
+    gap: 0.5rem;
   }
 }

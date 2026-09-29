@@ -1,4 +1,5 @@
 import { UseFileUploadOptions } from "@/shared/hooks/file/useFileUpload";
+import { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 export interface FileUploadZoneProps extends UseFileUploadOptions {
   id?: string;
@@ -11,4 +12,5 @@ export interface FileUploadZoneProps extends UseFileUploadOptions {
   uploadHint?: string;
   dragText?: string;
   emptyText?: string;
+  themeColor?: FormThemeColor;
 }

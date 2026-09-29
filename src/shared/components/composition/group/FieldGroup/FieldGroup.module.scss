@@ -1,0 +1,47 @@
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+}
+
+.spacingSm {
+    margin-top: $spacing-sm;
+}
+
+.spacingMd {
+    margin-top: $spacing-md;
+}
+
+.label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+}
+
+.hint {
+    font-size: 11.5px;
+    color: #9ca3af;
+    margin-top: $spacing-3xs;
+}
+
+@include is-tablet-down {
+    .group {
+        gap: 0.4rem;
+    }
+}
+
+@include is-mobile-large-down {
+    .group {
+        gap: 0.35rem;
+    }
+
+    .hint {
+        font-size: 12px;
+    }
+}

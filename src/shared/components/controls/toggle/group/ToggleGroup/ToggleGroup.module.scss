@@ -7,7 +7,6 @@
 
 .toggleButton {
   box-sizing: border-box;
-
   height: var(--btn-control-height);
   min-height: var(--btn-control-height);
   display: inline-flex;
@@ -20,7 +19,7 @@
   cursor: pointer;
   transition: background-color 160ms ease, transform 140ms ease, box-shadow 160ms ease;
   color: var(--toggle-color, #111);
-  font-weight: 600;
+  font-weight: 400;
   font-size: 0.9rem;
   line-height: 1;
   white-space: nowrap;

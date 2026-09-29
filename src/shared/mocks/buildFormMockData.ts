@@ -56,7 +56,7 @@ export const mockRelatedEvent: AcademicEvent = {
         endTime: "18:00",
         meta: {
           title: "Sessão de Abertura",
-          locationName: "Auditório Principal",
+          location: "Auditório Principal",
         },
       },
     ],
@@ -143,6 +143,7 @@ export const mockSingleForm: Form = {
   },
 
   settings: {
+    visibility: "private",
     experience: {
       showQuestionNumbers: false,
       oneQuestionPerPage: false,
@@ -595,6 +596,7 @@ export const mockSingleForm: Form = {
 
   // ========== SETTINGS ==========
   settings: {
+    visibility: "private",
     experience: {
       showQuestionNumbers: true,
       oneQuestionPerPage: false,
@@ -773,12 +775,12 @@ export const mockSingleForm: Form = {
           rubric: {
             enabled: true,
             requireJustification: false,
-            levels: generateDefaultRubricLevels(3, "q-scoring-003"), // Gera 4 níveis proporcionais
+            levels: generateDefaultRubricLevels(3, "q-scoring-003"), // Gera 4 níveis com pontuação fixa
             // Níveis gerados:
-            // - Excelente: 2.55 - 3 pts
-            // - Bom: 2.1 - 2.52 pts
-            // - Regular: 1.5 - 2.07 pts
-            // - Insuficiente: 0 - 1.47 pts
+            // - Excelente: 3 pts
+            // - Bom: 2.1 pts
+            // - Regular: 1.5 pts
+            // - Insuficiente: 0 pts
           },
         },
       ],

@@ -70,7 +70,7 @@ export const useLinkEmailPasswordModalLinker = () => {
       );
       if (modalIdRef.current) closeModal(modalIdRef.current);
 
-      success("Provedor de Email/Senha vinculado com sucesso!");
+      success("Provedor de Email/Senha vinculado com sucesso!", "Provedor vinculado com sucesso");
     } catch (error) {
       console.error("Erro ao vincular email/senha:", error);
       if (isFirebaseError(error)) {

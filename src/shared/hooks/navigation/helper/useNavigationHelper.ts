@@ -37,6 +37,20 @@ export const useNavigationHelper = () => {
       }
     };
 
+    // Sem `expectedPath`, `document.referrer` é o único sinal de que a
+    // entrada anterior do histórico pertence ao próprio app — sem ele,
+    // `history.length > 1` também é verdadeiro vindo de fora (link
+    // compartilhado aberto a partir de outro site), e `navigate(-1)`
+    // mandaria o usuário de volta pra fora do app em vez de ficar nele.
+    const isSameOriginReferrer = () => {
+      if (!document.referrer) return false;
+      try {
+        return new URL(document.referrer).origin === window.location.origin;
+      } catch {
+        return false;
+      }
+    };
+
     if (expectedPath) {
       if (fromPath === expectedPath) {
         navigate(-1);
@@ -55,7 +69,7 @@ export const useNavigationHelper = () => {
       return;
     }
 
-    if (window.history.length > 1) {
+    if (isSameOriginReferrer() && window.history.length > 1) {
       navigate(-1);
       return;
     }

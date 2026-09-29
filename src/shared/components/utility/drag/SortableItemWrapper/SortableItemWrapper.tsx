@@ -3,7 +3,7 @@ import React from "react";
 import clsx from "clsx";
 import styles from "./SortableItemWrapper.module.scss";
 import { SortableItemWrapperProps } from "./types";
-import { useSortableItem } from "@/features/form-builder/hooks/ui/useSortableItem";
+import { useSortableItem } from "@/shared/hooks/ui/useSortableItem";
 import { LuGripHorizontal, LuGripVertical } from "react-icons/lu";
 
 const SortableItemWrapper: React.FC<SortableItemWrapperProps> = ({

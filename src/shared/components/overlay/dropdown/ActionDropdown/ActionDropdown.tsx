@@ -10,9 +10,9 @@ import { ActionDropdownProps } from "./types";
 import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
 import ActionDropdownSubmenu from "./components/ActionDropdownSubmenu";
 import clsx from "clsx";
-import { LuChevronRight, LuEllipsisVertical } from "react-icons/lu";
+import { LuChevronLeft, LuChevronRight, LuEllipsisVertical } from "react-icons/lu";
 import { TbChevronDown } from "react-icons/tb";
-import { useDropdownLayer } from "@/app/contexts/local/ui/DropdownLayerContext";
+import { useOverlayLayer } from "@/app/contexts/local/ui/OverlayLayerContext";
 import {
   CONTROL_CIRCLE_SIZE_VAR,
   CONTROL_HEIGHT,
@@ -37,6 +37,7 @@ const ActionDropdown = <T extends string = string>({
   buttonScheme = "neutral",
   dropdownVariant = "light",
   ariaLabel,
+  title,
   showChevron = true,
   radius = "pill",
   disabled = false,
@@ -46,12 +47,17 @@ const ActionDropdown = <T extends string = string>({
   const { open, toggleOpen, close, containerRef } = useSelectDropdown();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [activeSubmenu, setActiveSubmenu] = useState<T | null>(null);
+  // Só conhecido depois que o submenu monta e mede o espaço disponível
+  // (`ActionDropdownSubmenu` -> `useSubmenuPosition`) — decide se o chevron
+  // indicador é renderizado à esquerda ou à direita da opção.
+  const [activeSubmenuOpenLeft, setActiveSubmenuOpenLeft] = useState(false);
   const [hoverTimeout, setHoverTimeout] = useState<ReturnType<
     typeof setTimeout
   > | null>(null);
-  const { zIndex: dropdownZIndex } = useDropdownLayer();
+  const { zIndex: dropdownZIndex } = useOverlayLayer();
 
   const submenuParentRefs = useRef<Map<T, HTMLDivElement>>(new Map());
+  const submenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     onOpenChange?.(open);
@@ -65,13 +71,19 @@ const ActionDropdown = <T extends string = string>({
     [containerRef],
   );
 
+  const closeActiveSubmenu = useCallback(() => {
+    setActiveSubmenu(null);
+    setActiveSubmenuOpenLeft(false);
+  }, []);
+
   useClickOutsideComponent({
     componentRef: dropdownRef,
     triggerRef: containerRef,
     onClickOutside: () => {
       close();
-      setActiveSubmenu(null);
+      closeActiveSubmenu();
     },
+    additionalRefs: [submenuRef],
     additionalRefsMap: submenuParentRefs,
   });
 
@@ -99,23 +111,26 @@ const ActionDropdown = <T extends string = string>({
   };
 
   const toggleStyle: React.CSSProperties = {
-    ...(toggleDropdownStyle || {}),
-    ...(radiusClass
-      ? {}
-      : {
-          borderRadius: radiusFallbackMap[radius] ?? radiusFallbackMap.rounded,
-        }),
-    [CONTROL_CIRCLE_SIZE_VAR]: CONTROL_HEIGHT[buttonSize],
-  };
+  ...(toggleDropdownStyle || {}),
+  ...(radiusClass
+    ? {}
+    : {
+        borderRadius: radiusFallbackMap[radius] ?? radiusFallbackMap.rounded,
+      }),
+  [CONTROL_CIRCLE_SIZE_VAR]: CONTROL_HEIGHT[buttonSize],
+};
 
   const handleMouseEnter = (value: T, hasSubmenu: boolean) => {
     if (!hasSubmenu) {
       if (hoverTimeout) clearTimeout(hoverTimeout);
-      setActiveSubmenu(null);
+      closeActiveSubmenu();
       return;
     }
     if (hoverTimeout) clearTimeout(hoverTimeout);
-    const timeout = setTimeout(() => setActiveSubmenu(value), 500);
+    const timeout = setTimeout(() => {
+      setActiveSubmenuOpenLeft(false);
+      setActiveSubmenu(value);
+    }, 500);
     setHoverTimeout(timeout);
   };
 
@@ -130,11 +145,16 @@ const ActionDropdown = <T extends string = string>({
     if (action.disabled) return;
     const hasSubmenu = action.submenu && action.submenu.length > 0;
     if (hasSubmenu) {
-      setActiveSubmenu(activeSubmenu === action.value ? null : action.value);
+      if (activeSubmenu === action.value) {
+        closeActiveSubmenu();
+      } else {
+        setActiveSubmenuOpenLeft(false);
+        setActiveSubmenu(action.value);
+      }
     } else {
       onSelect(action.value);
       close();
-      setActiveSubmenu(null);
+      closeActiveSubmenu();
     }
   };
 
@@ -184,7 +204,7 @@ const ActionDropdown = <T extends string = string>({
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={computedAriaLabel}
-        title={computedAriaLabel}
+        title={title ?? computedAriaLabel}
         disabled={disabled}
       >
         {Icon && <Icon size={resolvedIconSize} color="currentColor" />}
@@ -240,6 +260,10 @@ const ActionDropdown = <T extends string = string>({
                   const ActionIcon = action.icon;
                   const variantOptionClass =
                     styles[`option_${action.variant || "default"}`];
+                  const isActiveSubmenuOpenLeft =
+                    hasSubmenu &&
+                    activeSubmenu === action.value &&
+                    activeSubmenuOpenLeft;
 
                   return (
                     <div key={String(action.value)}>
@@ -253,7 +277,10 @@ const ActionDropdown = <T extends string = string>({
                           styles[size],
                           variantOptionClass,
                           action.disabled && styles.disabled,
-                          hasSubmenu && styles.hasSubmenu,
+                          hasSubmenu &&
+                            (isActiveSubmenuOpenLeft
+                              ? styles.hasSubmenuLeft
+                              : styles.hasSubmenu),
                         )}
                         onClick={() => handleClick(action)}
                         onMouseEnter={() =>
@@ -296,21 +323,29 @@ const ActionDropdown = <T extends string = string>({
                           )}
                         </div>
 
-                        {hasSubmenu && (
-                          <LuChevronRight
-                            size={16}
-                            color="currentColor"
-                            className={styles.submenuIndicator}
-                          />
-                        )}
+                        {hasSubmenu &&
+                          (isActiveSubmenuOpenLeft ? (
+                            <LuChevronLeft
+                              size={16}
+                              color="currentColor"
+                              className={styles.submenuIndicatorLeft}
+                            />
+                          ) : (
+                            <LuChevronRight
+                              size={16}
+                              color="currentColor"
+                              className={styles.submenuIndicator}
+                            />
+                          ))}
                       </div>
 
                       {hasSubmenu && activeSubmenu === action.value && (
                         <ActionDropdownSubmenu
+                          ref={submenuRef}
                           options={action.submenu!}
                           onSelect={(value) => {
                             onSelect(value);
-                            setActiveSubmenu(null);
+                            closeActiveSubmenu();
                             close();
                           }}
                           parentRef={{
@@ -319,9 +354,10 @@ const ActionDropdown = <T extends string = string>({
                               null,
                           }}
                           onClose={() => {
-                            setActiveSubmenu(null);
+                            closeActiveSubmenu();
                             close();
                           }}
+                          onPositionChange={setActiveSubmenuOpenLeft}
                         />
                       )}
 

@@ -10,11 +10,21 @@ export interface DisciplineItemActionHandlers {
 
 // Estrutura de ações espelha o padrão de getProjectItemActions — mesmo
 // shape de item (label/value/icon) consumido pelo ActionDropdown.
-export const getDisciplineItemActions = (discipline: EditDisciplineItem) => [
+// Editar/duplicar/excluir são ações de gerenciamento — só aparecem pra quem
+// tem canManageResources (organizador ou role com a permissão); "Ver
+// projetos" é leitura, fica disponível pra qualquer um com acesso à aba.
+export const getDisciplineItemActions = (
+  discipline: EditDisciplineItem,
+  canManageResources: boolean,
+) => [
   { label: "Ver projetos", value: "open", icon: LuFolderOpen },
-  { label: "Editar", value: "edit", icon: LuPencil },
-  { label: "Duplicar", value: "duplicate", icon: LuCopy },
-  { label: "Excluir", value: "delete", icon: LuTrash2, danger: true },
+  ...(canManageResources
+    ? [
+        { label: "Editar", value: "edit", icon: LuPencil },
+        { label: "Duplicar", value: "duplicate", icon: LuCopy },
+        { label: "Excluir", value: "delete", icon: LuTrash2, danger: true },
+      ]
+    : []),
 ];
 
 export const handleDisciplineItemAction = (

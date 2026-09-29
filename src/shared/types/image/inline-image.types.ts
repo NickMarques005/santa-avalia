@@ -16,4 +16,7 @@ export interface InlineImageData {
   caption?: string;
   dimensions?: ImageDimensions; // Dimensões originais
   alt?: string;
+  // publicId do Cloudinary — necessário pro backend mover de temp/ pra
+  // definitivo e limpar a imagem anterior ao substituir/remover.
+  imageId?: string | null;
 }

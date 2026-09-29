@@ -6,6 +6,17 @@ import { FormSettings } from "./form-settings.types";
 import { FormScoringConfig, SectionWeight } from "./form-scoring.types";
 
 // Status do formulário
+//
+// `published` é um gate de propósito, não um estado com significado único:
+// - `type:"event"` — libera `assignedEvaluatorIds` a responder e destrava o
+//   avanço do evento/apresentação para as próximas etapas.
+// - `type:"single"` — NÃO libera acesso de terceiros (isso nunca acontece
+//   pra single) e ainda não tem efeito funcional: o único propósito
+//   mapeado (habilitar o dono a iniciar preenchimentos avulsos, gerando
+//   `EvaluationRecord`s) depende de uma feature ainda não implementada.
+//   `published`/`draft`/`archived` já podem ser setados normalmente — só
+//   não há regra de negócio ativa reagindo a isso além do lock de estrutura.
+// Ver `progress/rdns/RDN - publicacao-formularios.md`.
 export type FormStatus = "draft" | "published" | "archived";
 
 // Tipo do formulário
@@ -19,7 +30,11 @@ export interface FormHeader {
   title: string;
   description?: string;
   bannerUrl?: string;
+  // publicId do Cloudinary — necessário pro backend mover de temp/ pra
+  // definitivo e limpar a imagem anterior ao substituir/remover.
+  bannerImageId?: string | null;
   imageReferenceUrl?: string;
+  imageReferenceImageId?: string | null;
 }
 
 // Tipo de ação após completar a seção
@@ -58,6 +73,11 @@ export interface FormStructure {
     color?: FormThemeColor;
   };
   formSnapshotUrl?: string;
+  // Fonte gravável do `formSnapshotUrl` (derivado só-leitura pelo backend a
+  // partir deste campo, mesmo padrão de `Project.image`/`avatarUrl`). Enviar
+  // no PATCH após capturar/subir a imagem — nunca ler `.url` para exibir,
+  // usar sempre `formSnapshotUrl`.
+  formSnapshot?: { url: string; imageId: string | null; contentHash?: string | null } | null;
   sections: FormSection[];
   collaborators?: FormUser[]; // usuários colaboradores que estão trabalhando (no momento) no formulário
   createdBy?: FormUser;
@@ -69,20 +89,23 @@ export interface Form extends FormStructure {
   id: string;
   type: FormType;
   eventId?: string;
-  projectId?: string;
+  // Projetos vinculados via FormAssignment (Form não guarda o vínculo
+  // diretamente — 1 form `type:"event"` pode estar em vários projetos).
+  // Computado na leitura pelo backend; só populado pra `type:"event"`.
+  projects?: { id: string; name: string; avatarUrl: string | null }[];
+  // Só presente em `type:"single"` — fonte de verdade de dono usada pelo
+  // backend (`assertSingleFormOwnership`); `createdBy` é só trilha de
+  // auditoria e não é confiável pra gate de propriedade (RDN-3G).
+  ownerId?: string | null;
   isPublished: boolean;
   publishedBy?: FormUser;
   createdAt: string;
   updatedAt?: string;
   status: FormStatus;
-}
-
-// Template de formulário
-export interface FormTemplate extends FormStructure {
-  id: string;
-  templateAddedBy?: FormUser;
-  createdAt?: string;
-  updatedAt?: string;
+  // Link de visualização somente-leitura — só usado quando `type:"single"`.
+  // Ver `progress/rdns/RDN - prompt-single-form-view-link.md` e
+  // `progress/RDN-3M-form-builder-backend-requests.md` §6.
+  viewToken?: string | null;
 }
 
 // Obtém todo o conteúdo de uma seção ordenado

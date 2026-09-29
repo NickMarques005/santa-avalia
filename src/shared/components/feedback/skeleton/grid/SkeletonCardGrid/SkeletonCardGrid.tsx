@@ -7,6 +7,8 @@ interface SkeletonCardGridProps {
   cardHeight?: string | number;
   cardMinWidth?: number;
   gridGap?: number;
+  /** Limita o número de colunas, espelhando o `maxColumns` de BaseGrid */
+  maxColumns?: number;
   /** Componente custom para cada célula */
   SkeletonRenderer?: React.ReactNode | ((index: number) => React.ReactNode);
   gridClassName?: string;
@@ -21,6 +23,7 @@ const SkeletonCardGrid: FC<SkeletonCardGridProps> = ({
   cardHeight = "180px",
   cardMinWidth = 250,
   gridGap = 16,
+  maxColumns,
   SkeletonRenderer,
   gridClassName,
   cardClassName,
@@ -32,11 +35,12 @@ const SkeletonCardGrid: FC<SkeletonCardGridProps> = ({
     if (!containerRef.current) return;
     const ro = new ResizeObserver(([entry]) => {
       const w = entry.contentRect.width;
-      setColumns(Math.max(1, Math.floor((w + gridGap) / (cardMinWidth + gridGap))));
+      const cols = Math.max(1, Math.floor((w + gridGap) / (cardMinWidth + gridGap)));
+      setColumns(maxColumns ? Math.min(cols, maxColumns) : cols);
     });
     ro.observe(containerRef.current);
     return () => ro.disconnect();
-  }, [cardMinWidth, gridGap]);
+  }, [cardMinWidth, gridGap, maxColumns]);
 
   const rows = Math.max(1, Math.ceil(items / Math.max(1, columns)));
   const totalCells = rows * Math.max(1, columns);

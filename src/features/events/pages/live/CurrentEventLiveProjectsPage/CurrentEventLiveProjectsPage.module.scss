@@ -4,55 +4,28 @@
   margin: 0 auto;
 }
 
-.header {
-  margin-bottom: 2rem;
-}
-
-.title {
-  margin: 0 0 0.5rem;
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: #111827;
-  line-height: 1.2;
-}
-
-.subtitle {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 500;
-  color: #6b7280;
-  line-height: 1.5;
+// só o wrapper do grid/lista — a rolagem é da própria página
+.gridWrapper {
+  width: 100%;
 }
 
 .projectsGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 12px;
+  gap: 16px;
 }
 
 .projectCard {
   height: 100%;
-  display: flex;
-  flex-direction: column;
 }
 
-@include is-tablet-down {
-  .header {
-    margin-bottom: 1.5rem;
-  }
-
-  .title {
-    font-size: 1.5rem;
-  }
-
-  .subtitle {
-    font-size: 0.9375rem;
-  }
+.sentinel {
+  height: 1px;
 }
 
 @include is-mobile-down {
   .projectsGrid {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 12px;
   }
 }

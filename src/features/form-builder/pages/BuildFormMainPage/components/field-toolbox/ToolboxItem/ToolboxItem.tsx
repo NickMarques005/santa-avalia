@@ -3,6 +3,7 @@ import { useDraggable } from "@dnd-kit/core";
 import styles from "./ToolboxItem.module.scss";
 import { ToolboxItemProps } from "./types";
 import { TbGripVertical, TbSquare } from "react-icons/tb";
+import { useFormBuilderYjs } from "@/features/form-builder/contexts/FormBuilderYjsContext";
 
 export default function ToolboxItem({
   type,
@@ -24,6 +25,15 @@ export default function ToolboxItem({
     },
   });
 
+  // Dimming remoto: outro colaborador está arrastando este mesmo tipo de
+  // campo da toolbox agora? (feature nova da Fase 3).
+  const { remoteDragging } = useFormBuilderYjs();
+  const isBeingDraggedRemotely = remoteDragging.some(
+    (state) =>
+      state.dragging?.source === "toolbox" &&
+      state.dragging.items.some((item) => item.id === type),
+  );
+
   const Icon = icon;
 
   const renderIcon = () => {
@@ -42,6 +52,7 @@ export default function ToolboxItem({
           styles.collapsed,
           className,
           isDragging && styles.dragging,
+          isBeingDraggedRemotely && styles.remoteDragging,
         )}
         {...attributes}
         {...listeners}
@@ -62,6 +73,7 @@ export default function ToolboxItem({
         styles.toolboxItem,
         className,
         isDragging && styles.dragging,
+        isBeingDraggedRemotely && styles.remoteDragging,
       )}
       {...attributes}
       {...listeners}

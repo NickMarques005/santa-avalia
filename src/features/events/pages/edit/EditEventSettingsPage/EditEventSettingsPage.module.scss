@@ -1,0 +1,7 @@
+.infoWrapper {
+    margin-bottom: 2rem;
+
+    @include is-mobile-large-down {
+        margin-bottom: 1rem;
+    }
+}

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { BuilderCanvasRef, DragState, PointerCoords } from "../../types/builder-drag.types";
 
 /**
@@ -65,11 +65,18 @@ export const useBuilderDragState = () => {
     };
   }, []);
 
-  const setCanvasRef = (ref: BuilderCanvasRef) => {
+  // IMPORTANTE: memoizados com useCallback — sem isso, cada um vira uma
+  // função NOVA a cada render deste hook. Como `setCanvasRef` é consumido
+  // como dependência de um useEffect em BuilderCanvas, uma identidade
+  // instável fazia esse efeito (e o setState dentro dele) rodar de novo a
+  // cada render do provider — inclusive a cada evento de drag-over —
+  // multiplicando renders desnecessários bem no momento (drag ativo) em que
+  // menos podemos correr risco de instabilidade.
+  const setCanvasRef = useCallback((ref: BuilderCanvasRef) => {
     setCanvasRefState(ref);
-  };
+  }, []);
 
-  const resetDragState = () => {
+  const resetDragState = useCallback(() => {
     setDragState({
       activeItem: null,
       activeToolboxItem: null,
@@ -78,11 +85,11 @@ export const useBuilderDragState = () => {
       dropOverlayHeight: null,
       currentActiveId: "",
     });
-  };
+  }, []);
 
-  const updateDragState = (updates: Partial<DragState>) => {
+  const updateDragState = useCallback((updates: Partial<DragState>) => {
     setDragState((prev) => ({ ...prev, ...updates }));
-  };
+  }, []);
 
   return {
     // Estado

@@ -1,6 +1,6 @@
 import { LuMapPin, LuFolder, LuUsers } from "react-icons/lu";
 import { FaStar } from "react-icons/fa";
-import Tooltip from "@mui/material/Tooltip";
+import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import styles from "./MiniFeaturedSliderCard.module.scss";
 import { formatDay, formatMonthShort } from "@/shared/utils/date/formatDate";
 import type { MiniFeaturedSliderCardProps } from "./types";
@@ -50,14 +50,14 @@ const MiniFeaturedSliderCard = ({ item }: MiniFeaturedSliderCardProps) => {
 
       <div className={styles.topRow}>
         <div className={styles.badges}>
-          <Tooltip title="Em destaque" enterTouchDelay={0}>
+          <MuiTooltip title="Em destaque" enterTouchDelay={0}>
             <span className={styles.featuredBadge}>
               <FaStar size={12} />
               <span className={styles.featuredBadgeText}>Em destaque</span>
             </span>
-          </Tooltip>
+          </MuiTooltip>
           {secondaryBadge && (
-            <Tooltip
+            <MuiTooltip
               title={SECONDARY_BADGE_LABEL[secondaryBadge]}
               enterTouchDelay={0}
             >
@@ -67,7 +67,7 @@ const MiniFeaturedSliderCard = ({ item }: MiniFeaturedSliderCardProps) => {
                   {SECONDARY_BADGE_LABEL[secondaryBadge]}
                 </span>
               </span>
-            </Tooltip>
+            </MuiTooltip>
           )}
         </div>
         {item.startDate && (

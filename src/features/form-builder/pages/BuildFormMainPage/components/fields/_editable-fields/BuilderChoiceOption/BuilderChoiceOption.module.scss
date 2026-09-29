@@ -83,3 +83,50 @@
     transition: opacity 0.2s;
   }
 }
+
+.optionThumbnailWrapper {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.optionThumbnail {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  object-fit: cover;
+  cursor: pointer;
+  display: block;
+}
+
+.optionThumbnailLoading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 4px;
+}
+
+.optionThumbnailRemove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  background: #5f6368;
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hiddenInput {
+  display: none;
+}

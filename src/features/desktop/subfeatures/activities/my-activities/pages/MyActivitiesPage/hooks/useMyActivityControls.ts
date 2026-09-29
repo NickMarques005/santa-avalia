@@ -1,81 +1,48 @@
-import { useMemo, useState } from "react";
-import {
-  Activity,
-  ActivityEntityType,
-} from "@/features/activities/types/activity.types";
-import type { ActivityLastSeen } from "@/features/activities/types/activity-last-seen.types";
+import { useEffect, useMemo, useState } from "react";
+import { ActivityEntityType } from "@/features/activities/types/activity.types";
 import { RenderViewType } from "@/shared/types/controls/view.types";
-import {
-  isMyActivityUnread,
-  countActivitiesByEntityType,
-} from "@/features/activities/helpers/myActivity.helpers";
-
-export type MyActivitySortOrder = "recent" | "oldest";
+import type { ActivitySortOrder } from "@/features/activities/services/activity.dto.types";
+import { useGetMyActivityStats } from "@/features/activities/services/useGetMyActivityStats.api";
+import { resolvePeriodUnitInterval } from "@/features/activities/helpers/activityPeriod.helpers";
+import type { ActivityPeriodUnit } from "@/features/activities/constants/activity-period-unit.options";
 
 interface UseMyActivityControlsOptions {
   initialEntityFilter?: ActivityEntityType | "all";
-  activityLastSeen: ActivityLastSeen | null;
 }
 
+// Dono do estado de UI (tipo/não-lidas/período/ordenação/view) + dos
+// contadores agregados (stats endpoint). Não filtra nada em memória — os
+// parâmetros resolvidos são o que a página passa a useGetMyActivities.
 export function useMyActivityControls(
-  activities: Activity[],
-  debouncedSearch: string,
-  {
-    initialEntityFilter = "all",
-    activityLastSeen,
-  }: UseMyActivityControlsOptions,
+  { initialEntityFilter = "all" }: UseMyActivityControlsOptions = {},
 ) {
   const [entityFilter, setEntityFilter] = useState<ActivityEntityType | "all">(
     initialEntityFilter,
   );
   const [showUnreadOnly, setShowUnreadOnly] = useState(false);
-  const [sortOrder, setSortOrder] = useState<MyActivitySortOrder>("recent");
+  const [sortOrder, setSortOrder] = useState<ActivitySortOrder>("recent");
   const [view, setView] = useState<RenderViewType>("list");
 
-  const searched = useMemo(() => {
-    if (!debouncedSearch) return activities;
-    const q = debouncedSearch.toLowerCase();
-    return activities.filter((a) => a.message.toLowerCase().includes(q));
-  }, [activities, debouncedSearch]);
+  const [periodUnit, setPeriodUnit] = useState<ActivityPeriodUnit>("day");
+  const [isRangeActive, setIsRangeActive] = useState(false);
+  const [anchorDate, setAnchorDate] = useState<Date>(new Date());
 
-  const entityCounts = useMemo(
-    () => countActivitiesByEntityType(searched),
-    [searched],
-  );
-  const total = searched.length;
+  useEffect(() => {
+    setAnchorDate(new Date());
+  }, [periodUnit, isRangeActive]);
 
-  const unreadCount = useMemo(
-    () =>
-      searched.filter((a) => isMyActivityUnread(a, activityLastSeen)).length,
-    [searched, activityLastSeen],
-  );
+  const { startDate, endDate } = useMemo(() => {
+    if (!isRangeActive) return { startDate: undefined, endDate: undefined };
+    const interval = resolvePeriodUnitInterval(periodUnit, anchorDate);
+    return { startDate: interval.start.toISOString(), endDate: interval.end.toISOString() };
+  }, [isRangeActive, periodUnit, anchorDate]);
 
-  const filteredActivities = useMemo(() => {
-    let result = searched;
-
-    if (entityFilter !== "all") {
-      result = result.filter(
-        (a) => (a.entity?.type ?? "default") === entityFilter,
-      );
-    }
-
-    if (showUnreadOnly) {
-      result = result.filter((a) => isMyActivityUnread(a, activityLastSeen));
-    }
-
-    return [...result].sort((a, b) => {
-      const ta = new Date(a.createdAt).getTime();
-      const tb = new Date(b.createdAt).getTime();
-      return sortOrder === "recent" ? tb - ta : ta - tb;
-    });
-  }, [searched, entityFilter, showUnreadOnly, sortOrder, activityLastSeen]);
-
-  const unreadInFilterCount = useMemo(
-    () =>
-      filteredActivities.filter((a) => isMyActivityUnread(a, activityLastSeen))
-        .length,
-    [filteredActivities, activityLastSeen],
-  );
+  const { data: stats } = useGetMyActivityStats();
+  const entityCounts = stats?.byEntityType ?? {};
+  const total = stats?.total ?? 0;
+  const unreadCount = stats?.unread ?? 0;
+  const todayCount = stats?.todayCount ?? 0;
+  const lastActivityAt = stats?.lastActivityAt ?? null;
 
   return {
     entityFilter,
@@ -87,9 +54,17 @@ export function useMyActivityControls(
     entityCounts,
     total,
     unreadCount,
-    unreadInFilterCount,
-    filteredActivities,
+    todayCount,
+    lastActivityAt,
     view,
     setView,
+    periodUnit,
+    setPeriodUnit,
+    isRangeActive,
+    setIsRangeActive,
+    anchorDate,
+    setAnchorDate,
+    startDate,
+    endDate,
   };
 }

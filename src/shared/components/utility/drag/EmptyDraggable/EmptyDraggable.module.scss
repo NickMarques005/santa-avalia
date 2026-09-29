@@ -1,0 +1,34 @@
+.hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.25rem;
+    text-align: center;
+    color: var(--drop-bg-color, #f1636f);
+}
+
+.iconWrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--drop-bg-color, #f1636f) 10%, #fff);
+    box-shadow: $shadow-ambient-md;
+    flex-shrink: 0;
+}
+
+.title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--drop-bg-color, #f1636f) 80%, #000);
+}
+
+.description {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    max-width: 280px;
+    opacity: 0.75;
+}

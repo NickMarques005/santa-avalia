@@ -1,0 +1,26 @@
+.navigationWrapper {
+  position: relative;
+  flex: 1;
+  width: 100%;
+}
+
+.searchInput {
+  width: 100%;
+  max-width: 420px;
+}
+
+@include is-mobile-large-down {
+  .searchInput {
+    max-width: 100%;
+  }
+}
+
+// Conteúdo de uma seção (campos/toggles) em modo somente leitura — `inert`
+// (aplicado no elemento) já bloqueia foco/clique/interação; o CSS só reforça
+// a leitura visual. Navegação (grupos, busca, back bar) fica fora deste
+// wrapper e continua interativa.
+.readOnlyViewContent {
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.65;
+}

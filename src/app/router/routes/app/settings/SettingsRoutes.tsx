@@ -28,6 +28,9 @@ const SessionsSettingsPage = lazy(
 const NotificationsSettingsPage = lazy(
   () => import("@/features/settings/pages/NotificationsSettingsPage"),
 );
+const FormBuilderGlobalSettingsPage = lazy(
+  () => import("@/features/settings/pages/FormBuilderGlobalSettingsPage"),
+);
 const MonitoringSettingsPage = lazy(
   () => import("@/features/settings/pages/MonitoringSettingsPage"),
 );
@@ -65,6 +68,10 @@ const SettingsRoutes: RouteObject[] = [
       {
         path: SettingsPaths.NOTIFICATIONS,
         element: <NotificationsSettingsPage />,
+      },
+      {
+        path: SettingsPaths.FORM_BUILDER,
+        element: <FormBuilderGlobalSettingsPage />,
       },
       { path: SettingsPaths.MONITORING, element: <MonitoringSettingsPage /> },
       { path: SettingsPaths.THEME, element: <div /> },

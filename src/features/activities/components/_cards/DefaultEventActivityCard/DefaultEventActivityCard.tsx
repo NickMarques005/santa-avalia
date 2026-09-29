@@ -11,8 +11,10 @@ import styles from "./DefaultEventActivityCard.module.scss";
 import { getActivityIconInfo } from "@/features/activities/constants/activity.map.icons";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { DefaultEventActivityCardProps } from "./types";
-import { activityKindLabelMap } from "@/features/activities/constants/activity-kind.map.labels";
 import { eventActivityScopeLabelMap } from "@/features/activities/constants/event-activity-scope.map.labels";
+import { resolveActivityAvatar } from "@/features/activities/constants/activity-avatar.helpers";
+import { getInitials } from "@/shared/utils/string/getInitials";
+import ActivityIconWrap from "@/features/activities/components/ActivityIconWrap";
 
 const SEVERITY_ICON_MAP: Record<string, IconType> = {
   critical: FaCircleExclamation,
@@ -30,10 +32,11 @@ const DefaultEventActivityCard: React.FC<DefaultEventActivityCardProps> = ({
 }) => {
   const entity = activity.entity;
   const iconInfo = getActivityIconInfo(entity?.type);
+  const avatarInfo = resolveActivityAvatar(activity);
 
-  const kindLabel = activity.kind
-    ? activityKindLabelMap[activity.kind]
-    : "Atividade";
+  // message é sempre presente no backend (ActivityBase.message obrigatório);
+  // este fallback só cobre o caso defensivo de um valor vazio.
+  const kindLabel = "Atividade";
   const scopeLabel = activity.scope
     ? eventActivityScopeLabelMap[activity.scope]
     : eventActivityScopeLabelMap["default"];
@@ -48,7 +51,7 @@ const DefaultEventActivityCard: React.FC<DefaultEventActivityCardProps> = ({
   return (
     <div
       className={clsx(
-        styles.card,
+        styles.cardContainer,
         { [styles.clickable]: !!onClick },
         { [styles.unread]: isUnread },
         { [styles.compact]: compact },
@@ -59,74 +62,99 @@ const DefaultEventActivityCard: React.FC<DefaultEventActivityCardProps> = ({
       tabIndex={onClick ? 0 : undefined}
       aria-pressed={onClick ? false : undefined}
     >
-      <div className={styles.leftSection}>
-        <div className={clsx(styles.iconContainer, styles[iconInfo.bgClass])}>
-          {ActivityIcon && (
-            <ActivityIcon size={compact ? 16 : 20} color="currentColor" />
-          )}
-        </div>
-
-        <div className={styles.mainContent}>
-          <div className={styles.titleRow}>
-            <span className={styles.title} title={activity.message}>
-              {activity.message || kindLabel}
-            </span>
-            <div className={styles.badges}>
-              {scopeLabel && (
-                <span
-                  className={clsx(
-                    styles.scopeBadge,
-                    styles[`scope-${activity.scope ?? "default"}`],
-                  )}
-                >
-                  {scopeLabel}
-                </span>
-              )}
-              {SeverityIcon && (
-                <div
-                  className={clsx(
-                    styles.severityBadge,
-                    styles[
-                      `severity${activity.severity!.charAt(0).toUpperCase()}${activity.severity!.slice(1)}`
-                    ],
-                  )}
-                >
-                  <SeverityIcon size={13} color="#fff" />
-                  <span>
-                    {activity.severity === "critical" ? "Crítico" : "Aviso"}
+      <div className={styles.card}>
+        <div className={styles.leftSection}>
+          {avatarInfo.kind === "actor" ? (
+            <div className={styles.avatarWrapper}>
+              {avatarInfo.avatarUrl ? (
+                <img
+                  src={avatarInfo.avatarUrl}
+                  alt=""
+                  className={styles.avatarImg}
+                />
+              ) : (
+                <div className={styles.avatarFallback}>
+                  <span className={styles.avatarInitials}>
+                    {getInitials(avatarInfo.name)}
                   </span>
                 </div>
               )}
+              <ActivityIconWrap
+                type={entity?.type}
+                size={compact ? 20 : 22}
+                className={styles.iconBadge}
+              />
             </div>
-          </div>
-
-          {!compact && (
-            <div className={styles.metaRow}>
-              {showEventName && eventName && (
-                <div className={styles.metaItem}>
-                  <FaCalendar size={12} color="#9ca3af" />
-                  <span className={styles.metaLabel}>{eventName}</span>
-                </div>
-              )}
-              {entity?.label && (
-                <div className={styles.metaItem}>
-                  <FaTag size={12} color="#9ca3af" />
-                  <span className={styles.metaLabel}>{entity.label}</span>
-                </div>
+          ) : (
+            <div className={clsx(styles.iconContainer, styles[iconInfo.bgClass])}>
+              {ActivityIcon && (
+                <ActivityIcon size={compact ? 16 : 20} color="currentColor" />
               )}
             </div>
           )}
+
+          <div className={styles.mainContent}>
+            <div className={styles.titleRow}>
+              <span className={styles.title} title={activity.message}>
+                {activity.message || kindLabel}
+              </span>
+              <div className={styles.badges}>
+                {scopeLabel && (
+                  <span
+                    className={clsx(
+                      styles.scopeBadge,
+                      styles[`scope-${activity.scope ?? "default"}`],
+                    )}
+                  >
+                    {scopeLabel}
+                  </span>
+                )}
+                {SeverityIcon && (
+                  <div
+                    className={clsx(
+                      styles.severityBadge,
+                      styles[
+                        `severity${activity.severity!.charAt(0).toUpperCase()}${activity.severity!.slice(1)}`
+                      ],
+                    )}
+                  >
+                    <SeverityIcon size={13} color="#fff" />
+                    <span>
+                      {activity.severity === "critical" ? "Crítico" : "Aviso"}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {!compact && (
+              <div className={styles.metaRow}>
+                {showEventName && eventName && (
+                  <div className={styles.metaItem}>
+                    <FaCalendar size={12} color="#9ca3af" />
+                    <span className={styles.metaLabel}>{eventName}</span>
+                  </div>
+                )}
+                {entity?.label && (
+                  <div className={styles.metaItem}>
+                    <FaTag size={12} color="#9ca3af" />
+                    <span className={styles.metaLabel}>{entity.label}</span>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
 
-      <div className={styles.rightSection}>
-        <div className={styles.dataContainer}>
-          <span className={styles.timeStamp}>
-            {formatRelativeTimeFromNow(activity.createdAt)}
-          </span>
+        <div className={styles.rightSection}>
+          <div className={styles.dataContainer}>
+            <span className={styles.timeStamp}>
+              {formatRelativeTimeFromNow(activity.createdAt)}
+            </span>
 
-          <div className={styles.statusContainer}>
-            {isUnread && <div className={styles.unreadIndicator} />}
+            <div className={styles.statusContainer}>
+              {isUnread && <div className={styles.unreadIndicator} />}
+            </div>
           </div>
         </div>
       </div>

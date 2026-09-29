@@ -25,7 +25,6 @@ const CurrentEventEditHeader: React.FC<CurrentEventEditHeaderProps> = ({
   isLoading = false,
   currentEvent,
   notFound = false,
-  onEdit,
   onVisualize,
   onMoreAction,
   onShare,
@@ -75,7 +74,9 @@ const CurrentEventEditHeader: React.FC<CurrentEventEditHeaderProps> = ({
       aria-hidden={false}
       aria-busy={isLoading}
     >
-      <div className={styles.gradientDecor} />
+      <div
+        className={clsx(styles.gradientDecor, currentEvent?.event?.isArchived && styles.archived)}
+      />
 
       <div className={clsx(styles.content, pageStyles.maxWidthContainer)}>
         <AnimatePresence initial={false} mode="wait">
@@ -158,7 +159,6 @@ const CurrentEventEditHeader: React.FC<CurrentEventEditHeaderProps> = ({
                   </div>
 
                   <CurrentEventEditHeaderContent
-                    onEdit={onEdit}
                     onMoreAction={onMoreAction}
                     currentEvent={currentEvent}
                     onShare={onShare}

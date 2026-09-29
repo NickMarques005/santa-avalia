@@ -4,11 +4,13 @@ import images from "@/shared/utils/ui/images/images";
 import { CurrentEventInfoSectionProps } from "./types";
 import { MdLocationOn, MdCalendarToday } from "react-icons/md";
 import { FaUsers } from "react-icons/fa6";
+import { IoBookmark } from "react-icons/io5";
 import { formatPeriodLabel } from "@/shared/utils/date/formatDate";
 
 const CurrentEventInfoSection: React.FC<CurrentEventInfoSectionProps> = ({
   eventView,
   isLoading,
+  isSaved,
 }) => {
   const eventImage = eventView?.imageUrl;
   const eventName = eventView?.name ?? "Evento";
@@ -50,6 +52,13 @@ const CurrentEventInfoSection: React.FC<CurrentEventInfoSectionProps> = ({
             <p className={styles.eventDescription}>{eventShortDescription}</p>
 
             <div className={styles.metadataRow}>
+              {isSaved && (
+                <span className={styles.metaBadge}>
+                  <IoBookmark size={13} />
+                  Salvo
+                </span>
+              )}
+
               {eventView?.isPublished && (
                 <span className={styles.metaBadge}>
                   <span className={`${styles.metaDot} ${styles.dotGreen}`} />

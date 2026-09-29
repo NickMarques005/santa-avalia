@@ -73,6 +73,13 @@ function toSafeNumber(value: unknown, fallback: number): number {
   return Number.isFinite(num) ? num : fallback;
 }
 
+const MAX_PHASE_DISTANCE = 3; // maior distância possível entre 4 fases (1..4)
+
+export function getExpansionRatioByDistance(distance: number): number {
+  const safeDistance = Math.max(0, toSafeNumber(distance, MAX_PHASE_DISTANCE));
+  return Math.max(0, 1 - safeDistance / MAX_PHASE_DISTANCE);
+}
+
 export function getPhaseTaskPanelHeight(taskCount: number): number {
   const safeCount = Math.max(0, Math.trunc(toSafeNumber(taskCount, 0)));
   if (safeCount === 0) return 0;

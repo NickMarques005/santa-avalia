@@ -11,6 +11,7 @@ import {
   LuDatabase,
   LuSettings,
   LuBell,
+  LuBookOpen,
 } from "react-icons/lu";
 
 export const activityFilterIconMap: Partial<Record<EventActivityScope, IconType>> = {
@@ -23,5 +24,6 @@ export const activityFilterIconMap: Partial<Record<EventActivityScope, IconType>
   task: LuCircleCheck,
   resource: LuDatabase,
   "event-settings": LuSettings,
+  discipline: LuBookOpen,
   default: LuBell,
 };

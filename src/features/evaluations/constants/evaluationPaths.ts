@@ -5,8 +5,11 @@ const ROOT = "avaliacoes";
 
 export const EvaluationsPaths = {
   ROOT,
-  MAKE_EVALUATION: "avaliar",
-  EVALUATION_RESULTS: "resultados",
+  MAKE_EVALUATION: "avaliar/:evaluationId",
+  EVALUATION_RESULTS: "resultados/:evaluationId",
+  // Avaliação individual, desacoplada do namespace do evento. Segmento de 1
+  // nível só — não colide com avaliar/:id nem resultados/:id (2 níveis).
+  EVALUATION_DETAIL: ":evaluationId",
 } as const;
 
 type EvaluationsPathKey = keyof typeof EvaluationsPaths;

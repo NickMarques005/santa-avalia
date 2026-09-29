@@ -23,11 +23,20 @@ export type VirtualizedGridProps<T extends object> = {
 
   // layout / virtualização
   height?: number;       // se definido, usa scroll interno + virtualização; se não, cresce dinamicamente
+  // quando height não é definido, habilita virtualização usando o scroll da
+  // window/document (document.scrollingElement) em vez de um container interno
+  enableWindowScroll?: boolean;
   rowHeight?: number;
   minCardWidth?: number;
   gap?: number;
   overscan?: number;
   maxColumns?: number;
+
+  // linhas de largura total (ex: cabeçalho de grupo) — quebram o chunking
+  // fixo de `columns` por linha, ocupando uma linha solteira e renderizando
+  // via renderFullWidthItem em vez de renderCard
+  isFullWidthItem?: (item: T) => boolean;
+  renderFullWidthItem?: (item: T, index: number) => ReactNode;
 
   // paginação / load
   loadMore?: () => void;

@@ -1,0 +1,139 @@
+.timerPill {
+    --timer-primary: #ef4444;
+    --timer-dark: #dc2626;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 20px 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: linear-gradient(135deg, var(--timer-primary), var(--timer-dark));
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.2);
+    color: #fff;
+    overflow: hidden;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 60%);
+        pointer-events: none;
+    }
+}
+
+.clockDial {
+    position: relative;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.clockHand {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 7px;
+    background: #fff;
+    border-radius: 1px;
+    transform-origin: 50% 100%;
+    transform: translate(-50%, -100%) rotate(0deg);
+    animation: evaluation-timer-clock-tick 60s linear infinite;
+}
+
+.textStack {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1;
+}
+
+.label {
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.82);
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.value {
+    font-family: var(--font-heading, "Poppins", "Inter", sans-serif);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+}
+
+.timerPillCritical {
+    --timer-primary: #dc2626;
+    --timer-dark: #b91c1c;
+    animation: evaluation-timer-glow 2.6s ease-in-out infinite;
+}
+
+.timerPillExpired {
+    --timer-primary: #b91c1c;
+    --timer-dark: #7f1d1d;
+    animation: evaluation-timer-glow 2s ease-in-out infinite;
+
+    .clockHand {
+        animation-play-state: paused;
+    }
+}
+
+.timerPillCompact {
+    gap: 7px;
+    padding: 6px 12px 6px 6px;
+
+    .clockDial {
+        width: 20px;
+        height: 20px;
+    }
+
+    .value {
+        font-size: 14px;
+    }
+}
+
+@keyframes evaluation-timer-clock-tick {
+    from {
+        transform: translate(-50%, -100%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -100%) rotate(360deg);
+    }
+}
+
+@keyframes evaluation-timer-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 6px 18px rgba(220, 38, 38, 0.22);
+    }
+
+    50% {
+        box-shadow: 0 6px 22px rgba(220, 38, 38, 0.42);
+    }
+}
+
+@include is-mobile-down {
+    .timerPill {
+        padding: 6px 14px 6px 10px;
+        gap: 8px;
+    }
+
+    .clockDial {
+        width: 20px;
+        height: 20px;
+    }
+
+    .value {
+        font-size: 16px;
+    }
+}

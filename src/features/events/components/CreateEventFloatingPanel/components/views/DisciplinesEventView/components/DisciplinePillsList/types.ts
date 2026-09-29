@@ -1,7 +1,7 @@
-import { Discipline } from "@/features/disciplines/types/discipline.types";
+import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
 
 export interface DisciplinePillsListProps {
-  disciplines: Discipline[];
+  disciplines: DisciplineItem[];
   className?: string;
-  onRemove?: (d: Discipline) => void;
+  onRemove?: (d: DisciplineItem) => void;
 }

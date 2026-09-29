@@ -8,6 +8,27 @@
   gap: var(--list-gap, 16px);
 }
 
+// `scrollable`: o container vira uma coluna que encolhe até caber no espaço
+// disponível (min-height: 0 é o que permite o encolhimento dentro de um pai
+// flex) e só `.list` rola — paginação/loaders/estado vazio ficam fixos.
+.listContainer.scrollable {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+
+  > .list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  > :not(.list) {
+    flex-shrink: 0;
+  }
+}
+
 .cardWrapper {
   width: 100%;
   max-width: var(--card-max-width, none);

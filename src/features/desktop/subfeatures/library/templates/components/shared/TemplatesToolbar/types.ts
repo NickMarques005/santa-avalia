@@ -10,6 +10,6 @@ interface SearchProps {
 export interface TemplatesToolbarProps {
   currentView: TemplatesTabType;
   search: SearchProps;
-  onCreateTemplate: () => void;
+  onCreateTemplateType: (type: TemplatesTabType) => void;
   onManageAction: (value: ManageTemplatesOption) => void;
 };

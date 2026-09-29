@@ -19,8 +19,31 @@
   line-height: 1.2;
 }
 
-.colorGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+.contentCompact {
   gap: 12px;
+}
+
+// grid-template-columns usa auto-fit + minmax(max(...)) para que itemsPerRow
+// seja um alvo, não um valor fixo: a largura "ideal" de cada coluna é
+// calculada para caber exatamente itemsPerRow colunas, mas nunca cai abaixo
+// de --min-item-width — nesse ponto o auto-fit reduz o número de colunas
+// em vez de espremer os itens.
+.colorGrid {
+  --grid-gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(
+      max(
+        var(--min-item-width, 0px),
+        calc((100% - (var(--items-per-row, 2) - 1) * var(--grid-gap)) / var(--items-per-row, 2))
+      ),
+      1fr
+    )
+  );
+  gap: var(--grid-gap);
+}
+
+.colorGridCompact {
+  --grid-gap: 8px;
 }

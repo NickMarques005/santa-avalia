@@ -1,18 +1,53 @@
-import { FormUser } from "@/features/form/types/form.types";
+import { GeneralTemplate } from "./template-base.types";
+import { FormSection, FormUser } from "@/features/form/types/form.types";
 
-// Item de listagem de template de formulári
-export interface EditFormTemplateItem {
-  id: string;
+// Tipo canônico de template de formulário — substitui o antigo FormTemplate
+// de features/form/types/form.types.ts (removido, ver comentário lá) e o
+// antigo EditFormTemplateItem que não tinha `sections`.
+export interface FormTemplate extends GeneralTemplate {
+  templateType: "form";
   title: string;
   description?: string;
+  sections: FormSection[];
   formSnapshotUrl?: string;
+}
 
+// Item reduzido de listagem (cards/sliders/tabelas) — não carrega o
+// `sections` completo, só o necessário pra exibição em lista.
+export interface EditFormTemplateItem
+  extends Pick<
+    FormTemplate,
+    | "id"
+    | "title"
+    | "description"
+    | "formSnapshotUrl"
+    | "usageCount"
+    | "lastUsedAt"
+    | "visibility"
+    | "createdAt"
+    | "updatedAt"
+    | "ownerId"
+    | "isEditableByOthers"
+  > {
   sectionsCount: number;
   fieldCount: number;
-
   templateAddedBy?: FormUser;
-  usageCount?: number;
+}
 
-  createdAt?: string;
-  updatedAt?: string;
+export interface CreateFormTemplateDto {
+  title: string;
+  description?: string;
+  sections: FormSection[];
+  tags?: string[];
+  visibility?: GeneralTemplate["visibility"];
+}
+
+export interface UpdateFormTemplateDto {
+  title?: string;
+  description?: string;
+  sections?: FormSection[];
+  tags?: string[];
+  visibility?: GeneralTemplate["visibility"];
+  isEditableByOthers?: boolean;
+  formSnapshotUrl?: string | null;
 }

@@ -19,7 +19,7 @@ const MobileAdminHeader: React.FC<MobileAdminHeaderProps> = ({
   headerBadges,
 }) => {
   const headerSizes = useHeaderComponentSize("mobile");
-  const { hardNavigateToMainRoot } = useMainNavigation();
+  const { navigateToMainRoot } = useMainNavigation();
 
   return (
     <div className={"header-fixed-wrapper"}>
@@ -42,7 +42,7 @@ const MobileAdminHeader: React.FC<MobileAdminHeaderProps> = ({
               />
             </button>
             <WrapperLogoApp
-              navigateTo={hardNavigateToMainRoot}
+              navigateTo={navigateToMainRoot}
               variant={"filled-admin"}
               showLabel={false}
               size={headerSizes.logo}

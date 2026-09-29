@@ -1,0 +1,102 @@
+import React, { useEffect, useRef, useState } from "react";
+import useBreakpointDown from "@/shared/hooks/ui/useBreakpointDown";
+import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
+import { useEventNavigation } from "@/shared/hooks/navigation/nav-types/useEventNavigation";
+import DefaultDrawer from "@/shared/components/overlay/drawer/DefaultDrawer";
+import LiveSessionCard, { LiveSessionCardVariant } from "../LiveSessionCard/LiveSessionCard";
+import LiveSessionDetailsPanel from "../LiveSessionDetailsPanel/LiveSessionDetailsPanel";
+import type { OccurrenceEvaluationGroup } from "@/features/events/types/event.live.evaluation.types";
+import styles from "./LiveSessionPreviewTrigger.module.scss";
+
+interface LiveSessionPreviewTriggerProps {
+  group: OccurrenceEvaluationGroup;
+  // Demais sessões do mesmo dia (exclui a própria) — vira "Sessões da mesma
+  // etapa" no painel de detalhes.
+  siblingGroups?: OccurrenceEvaluationGroup[];
+  variant?: LiveSessionCardVariant;
+  // Deep-link (?sessionId=X) — abre o painel de detalhes já na montagem.
+  isFocused?: boolean;
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+// Card de sessão + painel de detalhe sob demanda, só no clique (sem hover —
+// abrir sozinho ao passar o mouse incomodava mais do que ajudava). O painel
+// é um DefaultDrawer: lateral direita em telas normais, vira gaveta inferior
+// a partir de isMobileLargeDown.
+//
+// O botão que abre e o <DefaultDrawer> ficam como IRMÃOS aqui (não um dentro
+// do outro) de propósito: o DefaultDrawer é portalizado pro body, mas eventos
+// sintéticos do React continuam subindo pela ÁRVORE DE COMPONENTES, não pelo
+// DOM — se o onClick de abrir estivesse num ancestral comum do botão E do
+// drawer, um clique no backdrop borbulharia de volta pra esse onClick e
+// reabria o painel na hora (o fechar "não funcionava").
+const LiveSessionPreviewTrigger: React.FC<LiveSessionPreviewTriggerProps> = ({
+  group,
+  siblingGroups,
+  variant = "track",
+  isFocused = false,
+  className,
+  style,
+}) => {
+  const isMobileLargeDown = useBreakpointDown("mobileLarge");
+  const { eventId } = useCurrentEventLive();
+  const { navigateToEventLiveProjectDetail } = useEventNavigation();
+
+  const [isOpen, setIsOpen] = useState(false);
+  const hasAutoFocusedRef = useRef(false);
+
+  useEffect(() => {
+    if (!isFocused || hasAutoFocusedRef.current) return;
+    hasAutoFocusedRef.current = true;
+    setIsOpen(true);
+  }, [isFocused]);
+
+  const close = () => setIsOpen(false);
+
+  const handleProjectClick = (projectId: string) => {
+    if (!eventId) return;
+    close();
+    navigateToEventLiveProjectDetail(eventId, projectId);
+  };
+
+  return (
+    <div className={styles.wrapper} data-session-id={group.occurrence.id}>
+      <div
+        className={styles.trigger}
+        role="button"
+        tabIndex={0}
+        aria-expanded={isOpen}
+        aria-label="Ver detalhes da sessão"
+        onClick={() => setIsOpen((prev) => !prev)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setIsOpen((prev) => !prev);
+          }
+        }}
+      >
+        <LiveSessionCard group={group} variant={variant} isActive={isOpen} className={className} style={style} />
+      </div>
+
+      <DefaultDrawer
+        open={isOpen}
+        onClose={close}
+        side={isMobileLargeDown ? "bottom" : "right"}
+        width="420px"
+        variant="light"
+        rounded={isMobileLargeDown}
+        showDragHandle={isMobileLargeDown}
+      >
+        <LiveSessionDetailsPanel
+          group={group}
+          siblingGroups={siblingGroups}
+          onProjectClick={handleProjectClick}
+          onClose={close}
+        />
+      </DefaultDrawer>
+    </div>
+  );
+};
+
+export default LiveSessionPreviewTrigger;

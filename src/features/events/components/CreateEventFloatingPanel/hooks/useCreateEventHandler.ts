@@ -37,7 +37,7 @@ export const useCreateEventHandler = ({
 }: UseCreateEventHandlerArgs) => {
   const { handleSubmit, setError, clearErrors, reset } = methods;
   const { createEvent, isLoading: isMutating } = useEventCreationService();
-  const { hardNavigateToEventEditRoot } = useEventNavigation();
+  const { navigateToEventEditRoot } = useEventNavigation();
   const { error: toastError } = useRequestToast();
   const { setItem } = useSessionStorage();
   const { validate: validateBusinessRules } =
@@ -71,7 +71,7 @@ export const useCreateEventHandler = ({
       reset();
       onClose?.();
 
-      if (newEvent && newEvent.slug) {
+      if (newEvent && newEvent.id) {
         const routeToastPayload: RouteToastPayload = {
           type: "resource",
           variant: "success",
@@ -80,7 +80,7 @@ export const useCreateEventHandler = ({
         };
 
         setItem(SessionStorageKeys.ROUTE_TOAST, routeToastPayload);
-        hardNavigateToEventEditRoot(newEvent.slug);
+        navigateToEventEditRoot(newEvent.id);
       }
     } catch (err: unknown) {
       console.error("Erro ao criar evento:", err);

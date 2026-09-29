@@ -107,9 +107,17 @@ const EventTasksSection: React.FC<EventTasksSectionProps> = ({
             </thead>
             <tbody>
               {pendingTasks.map((task) => {
-                // assignedTo é string (nome ou ID) — tratado como nome até integração com backend
-                const assigneeName = task.assignedBy ?? "—";
-                const hasAssignee = !!task.assignedBy;
+                // Responsável = assignees (quem deve executar), não
+                // assignedBy (quem atribuiu) — são conceitos diferentes, ver
+                // RDN Tasks §4. Mostra o primeiro assignee + contagem dos
+                // demais quando há mais de um.
+                const [firstAssignee, ...otherAssignees] = task.assignees ?? [];
+                const hasAssignee = !!firstAssignee;
+                const assigneeName = firstAssignee
+                  ? otherAssignees.length > 0
+                    ? `${firstAssignee.name} +${otherAssignees.length}`
+                    : firstAssignee.name
+                  : "—";
 
                 return (
                   <tr key={task.id} className={styles.row}>
@@ -145,11 +153,11 @@ const EventTasksSection: React.FC<EventTasksSectionProps> = ({
                         <div className={styles.assigneeCell}>
                           <div
                             className={styles.assigneeInitials}
-                            style={{ background: avatarColor(assigneeName) }}
+                            style={{ background: avatarColor(firstAssignee.name) }}
                             title={assigneeName}
                             aria-label={assigneeName}
                           >
-                            {getInitials(assigneeName)}
+                            {getInitials(firstAssignee.name)}
                           </div>
                           <span className={styles.assigneeName}>
                             {assigneeName}

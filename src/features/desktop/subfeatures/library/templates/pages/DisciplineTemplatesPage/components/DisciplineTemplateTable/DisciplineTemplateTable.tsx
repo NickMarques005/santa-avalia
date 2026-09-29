@@ -9,6 +9,7 @@ import styles from "./DisciplineTemplateTable.module.scss";
 interface DisciplineTemplateTableProps {
   columns: GridColDef<TemplateDiscipline>[];
   items: TemplateDiscipline[];
+  total: number;
   isLoading?: boolean;
   paginationModel: GridPaginationModel;
   onPaginationModelChange: (model: GridPaginationModel) => void;
@@ -18,6 +19,7 @@ interface DisciplineTemplateTableProps {
 const DisciplineTemplateTable: React.FC<DisciplineTemplateTableProps> = ({
   columns,
   items,
+  total,
   isLoading = false,
   paginationModel,
   onPaginationModelChange,
@@ -26,8 +28,8 @@ const DisciplineTemplateTable: React.FC<DisciplineTemplateTableProps> = ({
   <MuiBaseTable<TemplateDiscipline>
     columns={columns}
     rows={items}
-    total={items.length}
-    paginationMode="client"
+    total={total}
+    paginationMode="server"
     paginationModel={paginationModel}
     onPaginationModelChange={onPaginationModelChange}
     pageSizeOptions={[10, 25, 50]}

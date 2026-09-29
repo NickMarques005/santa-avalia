@@ -1,7 +1,6 @@
 import Button from "@/shared/components/controls/toggle/button/Button";
 import WithRolePermission from "@/features/permission/components/WithRolePermission";
 import { CreateEventButtonProps } from "./types";
-import styles from "./CreateEventButton.module.scss";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import ComponentFixedWrapper from "@/shared/components/composition/wrapper/ComponentFixedWrapper";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
@@ -30,7 +29,6 @@ const CreateEventButton = ({ onClick, style }: CreateEventButtonProps) => {
           leftIcon={LuPlus}
           onClick={onClick}
           style={style}
-          className={styles.actionCreateEventButton}
         >
           Criar Evento
         </Button>

@@ -4,8 +4,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import clsx from "clsx";
 import styles from "./BaseFloatingPanel.module.scss";
 import { BaseFloatingPanelProps } from "./types";
-import { DropdownLayerProvider } from "@/app/contexts/local/ui/DropdownLayerContext";
+import { OverlayLayerProvider } from "@/app/contexts/local/ui/OverlayLayerContext";
 import { useEscapeKey } from "@/shared/hooks/ui/key/useEscapeKey";
+import { Z_INDEX } from "@/shared/styles/utils/z-index";
+
+// Dropdowns dentro do painel precisam ficar acima do próprio painel
+// ($z-index-floating-panel), sem entrar na camada de modais.
+const FLOATING_PANEL_DROPDOWN_Z_INDEX = Z_INDEX.floatingPanel + 10;
 
 const toCssValue = (v?: string | number) =>
   typeof v === "number" ? `${v}px` : v;
@@ -25,6 +30,7 @@ const BaseFloatingPanel: React.FC<BaseFloatingPanelProps> = ({
   height,
   maxHeight,
   minHeight,
+  overflow,
 }) => {
   useEscapeKey(isOpen && overlayDismissible, onClose);
 
@@ -35,6 +41,10 @@ const BaseFloatingPanel: React.FC<BaseFloatingPanelProps> = ({
     if (minHeight) s.minHeight = toCssValue(minHeight);
     return s;
   }, [height, maxHeight, minHeight]);
+
+  const contentStyle = useMemo<React.CSSProperties>(() => {
+    return overflow ? { overflow } : {};
+  }, [overflow]);
 
   const handleOverlayClick = () => {
     if (overlayDismissible && onClose) onClose();
@@ -85,10 +95,10 @@ const BaseFloatingPanel: React.FC<BaseFloatingPanelProps> = ({
               if (stopPropagation) e.stopPropagation();
             }}
           >
-            <div className={clsx(styles.content, contentClassName)}>
-              <DropdownLayerProvider zIndex={610}>
+            <div className={clsx(styles.content, contentClassName)} style={contentStyle}>
+              <OverlayLayerProvider zIndex={FLOATING_PANEL_DROPDOWN_Z_INDEX}>
                 {children}
-              </DropdownLayerProvider>
+              </OverlayLayerProvider>
             </div>
           </motion.div>
         </motion.div>

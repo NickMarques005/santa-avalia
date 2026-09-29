@@ -253,6 +253,23 @@
     @include btn-danger-glass;
 }
 
+// Warning
+.scheme-warning.variant-filled {
+    @include btn-warning-filled;
+}
+
+.scheme-warning.variant-outline {
+    @include btn-warning-outline;
+}
+
+.scheme-warning.variant-ghost {
+    @include btn-warning-ghost;
+}
+
+.scheme-warning.variant-glass {
+    @include btn-warning-glass;
+}
+
 // Success
 .scheme-success.variant-filled {
     @include btn-success-filled;

@@ -22,12 +22,18 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(1300px 1200px at 0% 10%, rgba(128, 145, 255, 0.45), transparent 30%),
+    radial-gradient(1300px 1200px at 0% 10%, rgba(255, 168, 128, 0.25), transparent 30%),
     radial-gradient(800px 700px at 90% 60%, rgba(172, 40, 43, 0.42), transparent 20%),
     linear-gradient(110deg, #de6767 0%, #af2f3a 50%, #9c2557 100%);
   filter: saturate(1.05) contrast(1.02);
   transform: translateZ(0);
   z-index: 0;
+
+  // Evento arquivado: vermelho como base, puxando pra laranja/âmbar nas
+  // pontas — sem roxo/vinho, "somente leitura" em vez de "ativo".
+  &.archived {
+    filter: saturate(0.7) contrast(0.85);
+  }
 }
 
 .content {

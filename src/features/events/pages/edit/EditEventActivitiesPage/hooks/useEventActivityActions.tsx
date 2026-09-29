@@ -3,12 +3,14 @@ import {
   EventActivity,
   EventActivityScope,
 } from "@/features/activities/types/activity.types";
+import type { ActivityLastSeen } from "@/features/activities/types/activity-last-seen.types";
 import { downloadActivitiesCSV } from "../helpers/event-activity.helpers";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { LuFileCheck2 } from "react-icons/lu";
 
 interface UseEventActivityActionsParams {
   filteredActivities: EventActivity[];
+  lastSeen: ActivityLastSeen | null;
   unreadCount: number;
   scopeFilter: EventActivityScope | "all";
   onMarkAsRead: (activity: EventActivity) => void;
@@ -19,6 +21,7 @@ interface UseEventActivityActionsParams {
 
 export function useEventActivityActions({
   filteredActivities,
+  lastSeen,
   unreadCount,
   scopeFilter,
   onMarkAsRead,
@@ -51,8 +54,8 @@ export function useEventActivityActions({
     const timestamp = new Date().toISOString().split("T")[0];
     const scopeText = scopeFilter !== "all" ? `-${scopeFilter}` : "";
     const filename = `atividades-evento${scopeText}-${timestamp}.csv`;
-    downloadActivitiesCSV(filteredActivities, filename);
-  }, [filteredActivities, scopeFilter]);
+    downloadActivitiesCSV(filteredActivities, lastSeen, filename);
+  }, [filteredActivities, lastSeen, scopeFilter]);
 
   const handleOpenResource = useCallback(
     (activity: EventActivity) => {

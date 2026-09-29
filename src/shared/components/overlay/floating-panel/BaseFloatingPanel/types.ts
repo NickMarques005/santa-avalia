@@ -16,4 +16,9 @@ export interface BaseFloatingPanelProps {
   maxHeight?: string | number;
   minHeight?: string | number;
   overlayDismissible?: boolean;
+  // overflow do wrapper de conteúdo (.content) — ex: "hidden" pra desligar o
+  // scroll nesse nível quando um FloatingPanelContent interno (ou wrapper
+  // próprio em flex column) já cuida do próprio scroll, mantendo header/footer
+  // fixos. Default do CSS é "auto".
+  overflow?: React.CSSProperties["overflow"];
 }

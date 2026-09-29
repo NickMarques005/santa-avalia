@@ -1,27 +1,43 @@
 .sliderWrapper {
   position: relative;
   width: 100%;
-  padding: 1rem 0;
+  max-width: 100%;
+  min-width: 0;
+  // overflow hidden nos dois eixos: o wrapper nunca gera scroll (nem x nem y).
+  overflow: hidden;
 
   --edge: 48px;
+  // Respiro vertical vive no padding do track (sem margin negativa),
+  // assim o conteudo nunca ultrapassa a caixa do wrapper.
+  --slider-pad-y: 1rem;
+  --slider-pad-x: 0px;
+
+  padding: 0 var(--slider-pad-x);
 
   @include is-tablet-down {
-    .sliderWrapper {
-      --edge: 36px;
-    }
+    --edge: 36px;
+    --slider-pad-y: 0.75rem;
+    --slider-pad-x: 0.75rem;
+  }
+
+  @include is-mobile-large-down {
+    --slider-pad-y: 0.5rem;
+    --slider-pad-x: 0.5rem;
   }
 }
 
 .sliderTrack {
   overflow-x: auto;
-  overflow-y: visible;
+  // overflow-y: visible seria computado como auto (por causa do overflow-x),
+  // gerando scroll vertical. hidden explicito evita isso.
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
   -ms-overflow-style: none;
   user-select: none;
   scroll-behavior: smooth;
   position: relative;
-  padding: 16px 0;
-  margin: -16px 0;
+  padding: var(--slider-pad-y) 0;
 
   &::-webkit-scrollbar {
     display: none;
@@ -187,11 +203,11 @@
   left: 8px;
 
   @include is-tablet-down {
-    left: -4px;
+    left: 4px;
   }
 
   @media (max-width: 640px) {
-    left: -2px;
+    left: 2px;
   }
 }
 
@@ -199,11 +215,11 @@
   right: 8px;
 
   @include is-tablet-down {
-    right: -4px;
+    right: 4px;
   }
 
   @media (max-width: 640px) {
-    right: -2px;
+    right: 2px;
   }
 }
 

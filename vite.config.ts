@@ -143,6 +143,19 @@ export default defineConfig({
             return "vendor-maps";
           }
 
+          // Timeline de sessões (Evento em Andamento)
+          if (
+            id.includes("node_modules/vis-timeline/") ||
+            id.includes("node_modules/vis-data/") ||
+            id.includes("node_modules/vis-util/") ||
+            id.includes("node_modules/component-emitter/") ||
+            id.includes("node_modules/keycharm/") ||
+            id.includes("node_modules/moment/") ||
+            id.includes("node_modules/@egjs/hammerjs/")
+          ) {
+            return "vendor-timeline";
+          }
+
           // Gráficos
           if (id.includes("node_modules/recharts/")) {
             return "vendor-charts";
@@ -251,6 +264,13 @@ export default defineConfig({
           // Signature Canvas
           if (id.includes("node_modules/react-signature-canvas/")) {
             return "vendor-signature";
+          }
+
+          // Captura de snapshot do Form Builder (html2canvas-pro) — só usada
+          // nos caminhos de publish/autosave do builder, nunca no bundle
+          // principal.
+          if (id.includes("node_modules/html2canvas-pro/")) {
+            return "vendor-snapshot";
           }
 
           // Utilitários leves

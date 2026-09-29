@@ -15,6 +15,7 @@ export const mockEventMembers: EventMember[] = [
     name: "João Doe",
     role: "gerente",
     avatar: undefined,
+    isOrganizer: false,
   },
   {
     id: "u-02",
@@ -23,6 +24,7 @@ export const mockEventMembers: EventMember[] = [
     name: "Maria Silva",
     role: "avaliador",
     avatar: undefined,
+    isOrganizer: false,
   },
   {
     id: "u-03",
@@ -31,6 +33,7 @@ export const mockEventMembers: EventMember[] = [
     name: "Pedro Almeida",
     role: "administrador",
     avatar: undefined,
+    isOrganizer: false,
   },
 ];
 
@@ -136,13 +139,13 @@ export const mockEventCompactResources: EventCompactResources = {
       {
         id: "form-101",
         title: "Formulário de Avaliação Técnica",
-        avatarUrl:
+        formSnapshotUrl:
           "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=500&q=80",
       },
       {
         id: "form-201",
         title: "Avaliação de Apresentação Oral",
-        avatarUrl:
+        formSnapshotUrl:
           "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=500&q=80",
       },
       {

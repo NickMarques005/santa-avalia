@@ -1,5 +1,4 @@
 import React, { ReactNode } from "react";
-import { Outlet } from "react-router-dom";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./TemplatesStructure.module.scss";
 import TemplatesHeader from "../TemplatesHeader";
@@ -8,11 +7,19 @@ import { useTemplateNavigation } from "../../hooks/useTemplateNavigation";
 import { useTemplateSearch } from "../../hooks/useTemplateSearch";
 import { useTemplateActions } from "../../hooks/useTemplateActions";
 import RecentlyUsedTemplatesSlider from "../RecentlyUsedTemplatesSlider";
-import { recentlyUsedTemplatesMock } from "@/features/templates/mocks/recentlyUsedMockData";
 import TemplatesNavigationCards from "@/features/templates/components/TemplatesNavigationCards";
+import CreateFormTemplateFloatingPanel from "@/features/templates/components/form/CreateFormTemplateFloatingPanel";
+import CreateDisciplineTemplateFloatingPanel from "@/features/templates/components/discipline/CreateDisciplineTemplateFloatingPanel";
+import DisciplineTemplateDetailsSidebar from "@/features/templates/components/discipline/DisciplineTemplateDetailsSidebar";
+import AddFormTemplateToEventsFloatingPanel from "@/features/templates/components/form/AddFormTemplateToEventsFloatingPanel";
+import AddTemplateToEventsFloatingPanel from "@/features/templates/components/AddTemplateToEventsFloatingPanel";
+
+export interface TemplatesStructureRenderProps {
+  search: string;
+}
 
 export interface TemplatesStructureProps {
-  children?: ReactNode;
+  children: (props: TemplatesStructureRenderProps) => ReactNode;
 }
 
 const TemplatesStructure: React.FC<TemplatesStructureProps> = ({
@@ -20,21 +27,39 @@ const TemplatesStructure: React.FC<TemplatesStructureProps> = ({
 }) => {
   const { currentTab, navigateTo } = useTemplateNavigation();
   const search = useTemplateSearch();
-  const { onCreateTemplate, onManageAction, onOpenRecentTemplate } =
-    useTemplateActions(currentTab);
+  const {
+    onCreateTemplateType,
+    isCreateFormTemplateOpen,
+    closeCreateFormTemplate,
+    isCreateDisciplineTemplateOpen,
+    closeCreateDisciplineTemplate,
+    onManageAction,
+    recentTemplates,
+    isLoadingRecentTemplates,
+    onOpenRecentTemplate,
+    isDisciplineViewOpen,
+    disciplineViewTemplate,
+    closeDisciplineView,
+    onUseRecentTemplateInEvent,
+    addFormTemplateTarget,
+    addDisciplineTemplateTarget,
+    closeUseInEvent,
+  } = useTemplateActions();
 
   return (
     <ScreenFrame header={<TemplatesHeader />}>
       <RecentlyUsedTemplatesSlider
-        items={recentlyUsedTemplatesMock}
+        items={recentTemplates}
+        loading={isLoadingRecentTemplates}
         onOpen={onOpenRecentTemplate}
+        onUseInEvent={onUseRecentTemplateInEvent}
       />
 
       <div className={styles.topRow}>
         <TemplatesToolbar
           currentView={currentTab}
           search={search}
-          onCreateTemplate={onCreateTemplate}
+          onCreateTemplateType={onCreateTemplateType}
           onManageAction={onManageAction}
         />
 
@@ -45,7 +70,21 @@ const TemplatesStructure: React.FC<TemplatesStructureProps> = ({
           />
         </div>
       </div>
-      {children ?? <Outlet />}
+      {children({ search: search.debouncedValue })}
+
+      <CreateFormTemplateFloatingPanel isOpen={isCreateFormTemplateOpen} onClose={closeCreateFormTemplate} />
+      <CreateDisciplineTemplateFloatingPanel
+        isOpen={isCreateDisciplineTemplateOpen}
+        onClose={closeCreateDisciplineTemplate}
+      />
+
+      <DisciplineTemplateDetailsSidebar
+        open={isDisciplineViewOpen}
+        onClose={closeDisciplineView}
+        template={disciplineViewTemplate}
+      />
+      <AddFormTemplateToEventsFloatingPanel template={addFormTemplateTarget} onClose={closeUseInEvent} />
+      <AddTemplateToEventsFloatingPanel template={addDisciplineTemplateTarget} onClose={closeUseInEvent} />
     </ScreenFrame>
   );
 };

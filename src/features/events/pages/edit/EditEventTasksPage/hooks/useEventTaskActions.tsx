@@ -1,15 +1,13 @@
 import { useCallback } from "react";
 import { LuRotateCcw, LuCircleX, LuTrash2 } from "react-icons/lu";
-import type {
-  ManualTask,
-  ManualTaskStatus,
-} from "@/features/tasks/types/task.types";
+import type { ManualTask } from "@/features/tasks/types/task.types";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
+import { useUpdateTaskStatus } from "@/features/tasks/services/useUpdateTaskStatus.api";
+import { useDeleteTask } from "@/features/tasks/services/useDeleteTask.api";
+import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 
-interface UseEventTaskActionsParams {
-  filteredTasks: ManualTask[];
-  onSetStatus: (taskId: string, status: ManualTaskStatus) => void;
-  onRemoveTask: (taskId: string) => void;
+function extractErrorMessage(error: unknown, fallback: string): string {
+  return error instanceof Error && error.message ? error.message : fallback;
 }
 
 function downloadTasksCSV(tasks: ManualTask[], filename: string) {
@@ -39,28 +37,39 @@ function downloadTasksCSV(tasks: ManualTask[], filename: string) {
   link.click();
 }
 
-export function useEventTaskActions({
-  filteredTasks,
-  onSetStatus,
-  onRemoveTask,
-}: UseEventTaskActionsParams) {
+interface UseEventTaskActionsParams {
+  tasks: ManualTask[];
+}
+
+export function useEventTaskActions({ tasks }: UseEventTaskActionsParams) {
   const { confirmAndRun, confirmationProps } = useConfirmAction();
+  const { error } = useRequestToast();
+  const statusMutation = useUpdateTaskStatus();
+  const deleteMutation = useDeleteTask();
+
+  const setStatus = useCallback(
+    async (task: ManualTask, status: ManualTask["status"]) => {
+      try {
+        await statusMutation.mutateAsync({ taskId: task.id, scope: task.scope, status });
+      } catch (e) {
+        error(extractErrorMessage(e, "Não foi possível atualizar o status."));
+      }
+    },
+    [statusMutation, error],
+  );
 
   const handleExport = useCallback(() => {
     const timestamp = new Date().toISOString().split("T")[0];
-    downloadTasksCSV(filteredTasks, `tarefas-evento-${timestamp}.csv`);
-  }, [filteredTasks]);
+    downloadTasksCSV(tasks, `tarefas-evento-${timestamp}.csv`);
+  }, [tasks]);
 
   // Marcar como concluída não pede confirmação — ação de baixo risco,
   // facilmente revertida via "Reabrir tarefa".
-  const handleMarkDone = useCallback(
-    (task: ManualTask) => onSetStatus(task.id, "done"),
-    [onSetStatus],
-  );
+  const handleMarkDone = useCallback((task: ManualTask) => setStatus(task, "done"), [setStatus]);
 
   const handleMarkTodo = useCallback(
     (task: ManualTask) => {
-      confirmAndRun(() => onSetStatus(task.id, "todo"), {
+      confirmAndRun(() => setStatus(task, "todo"), {
         title: "Reabrir tarefa",
         description: (
           <>
@@ -74,12 +83,12 @@ export function useEventTaskActions({
         icon: LuRotateCcw,
       });
     },
-    [confirmAndRun, onSetStatus],
+    [confirmAndRun, setStatus],
   );
 
   const handleCancel = useCallback(
     (task: ManualTask) => {
-      confirmAndRun(() => onSetStatus(task.id, "cancelled"), {
+      confirmAndRun(() => setStatus(task, "cancelled"), {
         title: "Cancelar tarefa",
         description: (
           <>
@@ -93,28 +102,38 @@ export function useEventTaskActions({
         icon: LuCircleX,
       });
     },
-    [confirmAndRun, onSetStatus],
+    [confirmAndRun, setStatus],
   );
 
   // Exclusão é irreversível — diferente de cancelar, que só muda status e
-  // preserva a task na lista (ver tasks-rules.txt).
+  // preserva a task na lista (soft-delete no backend, sem UI de
+  // restauração — ver RDN Tasks §7).
   const handleRemove = useCallback(
     (task: ManualTask) => {
-      confirmAndRun(() => onRemoveTask(task.id), {
-        title: "Excluir tarefa",
-        description: (
-          <>
-            Excluir a tarefa <strong>&quot;{task.title}&quot;</strong>? Essa ação
-            não pode ser desfeita.
-          </>
-        ),
-        confirmText: "Excluir",
-        cancelText: "Cancelar",
-        danger: true,
-        icon: LuTrash2,
-      });
+      confirmAndRun(
+        async () => {
+          try {
+            await deleteMutation.mutateAsync({ taskId: task.id, scope: task.scope });
+          } catch (e) {
+            error(extractErrorMessage(e, "Não foi possível excluir a tarefa."));
+          }
+        },
+        {
+          title: "Excluir tarefa",
+          description: (
+            <>
+              Excluir a tarefa <strong>&quot;{task.title}&quot;</strong>? Essa ação
+              não pode ser desfeita.
+            </>
+          ),
+          confirmText: "Excluir",
+          cancelText: "Cancelar",
+          danger: true,
+          icon: LuTrash2,
+        },
+      );
     },
-    [confirmAndRun, onRemoveTask],
+    [confirmAndRun, deleteMutation, error],
   );
 
   return {

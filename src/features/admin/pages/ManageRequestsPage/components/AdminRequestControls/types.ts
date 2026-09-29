@@ -1,6 +1,6 @@
-import { RequestStatusFilterType } from "@/features/admin/constants/requestStatusDropdown.constants";
+import { InvitationSortType } from "@/features/admin/types/adminRequest.filters.types";
 import { InvitationFilterType } from "@/features/invitation/constants/userInvitationFilterDropdown.options";
-import { InvitationSortType } from "@/features/invitation/constants/userInvitationSortDropdown.options";
+import { RequestStatusFilterType } from "@/features/request/types/request.types";
 
 export interface AdminRequestControlsProps {
   sortBy: InvitationSortType;

@@ -3,10 +3,10 @@ import { Controller, useFormContext } from "react-hook-form";
 import TextField from "@mui/material/TextField";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
-import { FullEventSettingsSchemaType } from "@/features/events/constants/editEventSchema";
+import { EventSettings } from "@/features/events/types/event.settings.types";
 
 export const SettingFormBuilderEditsAfterSubmit: React.FC = () => {
-  const { control } = useFormContext<FullEventSettingsSchemaType>();
+  const { control } = useFormContext<EventSettings>();
   return (
     <Controller
       control={control}
@@ -16,7 +16,7 @@ export const SettingFormBuilderEditsAfterSubmit: React.FC = () => {
         <FormControlRow
           id="formBuilder.allowEditsAfterSubmit"
           label="Editar após submissão"
-          description="Permitir que usuários editem formulários já submetidos."
+          description="Permite que o avaliador reabra e edite a própria avaliação (nota/comentário) já enviada — diferente de editar os dados do projeto em si."
           control={
             <MuiSwitchButton
               id={field.name}
@@ -36,12 +36,12 @@ export const SettingFormBuilderEditsAfterSubmit: React.FC = () => {
 };
 
 export const SettingFormBuilderMaxCollaborators: React.FC = () => {
-  const { control } = useFormContext<FullEventSettingsSchemaType>();
+  const { control } = useFormContext<EventSettings>();
   return (
     <Controller
       control={control}
       name="formBuilder.maxCollaboratorsPerBuild"
-      defaultValue={null}
+      defaultValue={undefined}
       render={({ field }) => (
         <FormControlRow
           id="formBuilder.maxCollaboratorsPerBuild"
@@ -51,7 +51,7 @@ export const SettingFormBuilderMaxCollaborators: React.FC = () => {
             <TextField
               value={field.value ?? ""}
               onChange={(e) =>
-                field.onChange(e.target.value ? Number(e.target.value) : null)
+                field.onChange(e.target.value ? Number(e.target.value) : undefined)
               }
               type="number"
               size="small"
@@ -70,7 +70,7 @@ export const SettingFormBuilderMaxCollaborators: React.FC = () => {
 };
 
 export const SettingFormBuilderRequiredFields: React.FC = () => {
-  const { control } = useFormContext<FullEventSettingsSchemaType>();
+  const { control } = useFormContext<EventSettings>();
   return (
     <Controller
       control={control}

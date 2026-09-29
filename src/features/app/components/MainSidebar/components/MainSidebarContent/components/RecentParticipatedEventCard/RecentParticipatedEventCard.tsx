@@ -4,7 +4,7 @@ import styles from "./RecentParticipatedEventCard.module.scss";
 import IconButton from "@mui/material/IconButton";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import Tooltip from "@mui/material/Tooltip";
+import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import {
   RecentParticipatedEventCardAction,
   RecentParticipatedEventCardProps,
@@ -51,8 +51,8 @@ const RecentParticipatedEventCard: React.FC<RecentParticipatedEventCardProps> = 
     </div>
   );
 
-  // Sem slug não dá para montar um link — renderiza sem navegação
-  const eventPath = event.slug ? getEventViewPath(event.slug) : null;
+  // Sem id não dá para montar um link — renderiza sem navegação
+  const eventPath = event.id ? getEventViewPath(event.id) : null;
 
   const cardContent = (
     <>
@@ -69,11 +69,15 @@ const RecentParticipatedEventCard: React.FC<RecentParticipatedEventCardProps> = 
       <div className={styles.content}>
         <div className={styles.titleRow}>
           {isTruncated ? (
-            <Tooltip title={event.name} placement="top-start" arrow enterDelay={150}>
-              <div style={{ display: "inline-block", maxWidth: "100%" }}>
-                {TitleContent}
-              </div>
-            </Tooltip>
+            <MuiTooltip
+              title={event.name}
+              placement="top-start"
+              arrow
+              enterDelay={150}
+              wrapperStyle={{ display: "inline-block", maxWidth: "100%" }}
+            >
+              {TitleContent}
+            </MuiTooltip>
           ) : (
             TitleContent
           )}
@@ -109,8 +113,8 @@ const RecentParticipatedEventCard: React.FC<RecentParticipatedEventCardProps> = 
             </Link>
           </MenuItem>
           <MenuItem onClick={() => handleSelect("settings")}>
-            {event.slug ? (
-              <Link to={getEventEditPath(event.slug)} className={styles.menuLink}>
+            {event.id ? (
+              <Link to={getEventEditPath(event.id)} className={styles.menuLink}>
                 Ver configurações
               </Link>
             ) : (

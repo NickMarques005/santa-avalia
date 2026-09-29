@@ -1,0 +1,39 @@
+.viewContainer {
+  width: 100%;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: $mid-screen-width;
+  margin: 0 auto;
+}
+
+.resourcesMembersGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@include is-tablet-large-down {
+  .wrapper {
+    gap: 1.1rem;
+  }
+
+  .resourcesMembersGrid {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .wrapper {
+    gap: 0.85rem;
+  }
+
+  .resourcesMembersGrid {
+    gap: 0.85rem;
+  }
+}

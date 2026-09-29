@@ -75,6 +75,9 @@ export type FormBuilderActionType =
   | "disable_question_weight"
   | "distribute_question_weights_equally"
 
+  // Pontuação - Painel de gerenciamento centralizado (aplicação em lote)
+  | "bulk_update_weights"
+
   // Pontuação - Rubricas
   | "enable_question_rubric"
   | "disable_question_rubric"
@@ -184,6 +187,9 @@ export const FORM_BUILDER_ACTION_DESCRIPTIONS: Record<
   enable_question_weight: "Ativar peso da questão",
   disable_question_weight: "Desativar peso da questão",
   distribute_question_weights_equally: "Distribuir pesos das questões",
+
+  // Scoring - Painel de gerenciamento centralizado
+  bulk_update_weights: "Atualizar pesos do formulário",
 
   // Scoring - Rubricas
   enable_question_rubric: "Ativar rubrica",

@@ -8,6 +8,7 @@ import {
 import { useDesktopSidebarOptionHandler } from "@/shared/hooks/options/useDesktopSidebarOptionHandler";
 import DesktopSidebar from "@/features/desktop/components/DesktopSidebar";
 import { useDesktopSidebar } from "@/features/desktop/contexts/DesktopSidebarContext";
+import { useDesktopContentScroll } from "@/features/desktop/contexts/DesktopContentScrollContext";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import AppMenuPopover from "@/shared/components/overlay/popover/AppMenuPopover";
@@ -23,13 +24,15 @@ import {
 } from "@/shared/types/components/header.types";
 import { TogglesMap } from "@/shared/types/components/toggle.types";
 import useDesktopToggleBehavior from "../hooks/useDesktopSidebarToggle";
-import ContentLoader from "@/shared/components/feedback/loader/ContentLoader";
+import SkeletonDesktopPage from "@/features/desktop/components/SkeletonDesktopPage";
+import RouteLoadingFallback from "@/app/router/route-components/RouteLoadingFallback";
 import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
 
 const DesktopLayout = () => {
   const { user } = useUser();
   const { unreadCount } = useNotifications();
   const { isTabletDown } = useResponsive();
+  const { ownsScroll } = useDesktopContentScroll();
   const layoutRef = useRef<HTMLDivElement | null>(null);
 
   useScrollbarWidth({
@@ -124,6 +127,7 @@ const DesktopLayout = () => {
         data-scroll="desktop-content"
         className={clsx(
           styles.desktopContent,
+          ownsScroll && styles.ownScroll,
           isTabletDown && styles.withHeader,
         )}
         ref={layoutRef}
@@ -137,7 +141,7 @@ const DesktopLayout = () => {
             headerBadges={headerBadges}
           />
         )}
-        <Suspense fallback={<ContentLoader />}>
+        <Suspense fallback={<RouteLoadingFallback><SkeletonDesktopPage /></RouteLoadingFallback>}>
           <Outlet />
         </Suspense>
       </main>

@@ -9,6 +9,7 @@ import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import { getThemeGradient } from "@/features/form-builder/constants/form.theme.map.gradient";
 import { useFormBuilderStore } from "@/app/stores/form-builder";
 import CustomCollapsibleSection from "@/shared/components/composition/collapsible/CustomCollapsibleSection";
+import { formatPoints } from "@/shared/utils/points/formatPoints";
 import {
   canQuestionHaveRubric,
   canQuestionHaveWeight,
@@ -149,7 +150,7 @@ const QuestionWeightFooter: React.FC<QuestionWeightFooterProps> = ({
         <TbPercentage size={12} color="currentColor" />
         {currentPercentage.toFixed(1)}%
       </span>
-      <span className={styles.statBadge}>{maxPoints.toFixed(2)} pts</span>
+      <span className={styles.statBadge}>{formatPoints(maxPoints)} pts</span>
     </div>
   ) : null;
 
@@ -194,6 +195,7 @@ const QuestionWeightFooter: React.FC<QuestionWeightFooterProps> = ({
           <ChoiceWeightsSection
             sectionId={sectionId}
             questionId={questionId}
+            questionType={question.questionType}
             options={question.options || []}
             maxPoints={maxPoints}
             onOpenEditor={handleOpenChoiceWeightsEditor}

@@ -10,28 +10,26 @@ import {
 } from "@/features/events/constants/createEventSchema";
 import { MdEdit, MdEditCalendar } from "react-icons/md";
 import { LuTrash } from "react-icons/lu";
-import { useImageHandling } from "@/shared/hooks/ui/image/useImageHandling";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import { useRequiredFields } from "@/shared/hooks/validation/useRequiredFields";
+import { useCreateEventForm } from "@/features/desktop/contexts/CreateEventContext";
 
 const BasicInfoSection: React.FC = () => {
-  const { control, setValue } = useFormContext<CreateEventFormValues>();
+  const { control } = useFormContext<CreateEventFormValues>();
   const required = useRequiredFields(createEventSchema, ["name"]);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
 
-  const { previewUrl, uploading, handleSelectImage, handleRemoveImage } =
-    useImageHandling({
-      context: "event",
-      onImageUpload: (url, imageId) => {
-        setValue("imageUrl", url, { shouldDirty: true, shouldValidate: true });
-        // imageId é repassado no payload do submit para o backend mover de temp/
-        setValue("imageId", imageId, { shouldDirty: true });
-      },
-      onImageRemove: () => {
-        setValue("imageUrl", null, { shouldDirty: true, shouldValidate: true });
-        setValue("imageId", null, { shouldDirty: true });
-      },
-    });
+  // Imagem vem do CreateEventFormProvider (não de um useImageHandling local)
+  // — essa seção desmonta/remonta a cada troca de aba (BaseViewNavigation usa
+  // key por view), então manter o estado da imagem aqui perdia o preview de
+  // um upload já feito ao voltar pra essa aba, mesmo com imageUrl/imageId
+  // corretos no form.
+  const {
+    imagePreviewUrl: previewUrl,
+    imageUploading: uploading,
+    handleSelectImage,
+    handleRemoveImage,
+  } = useCreateEventForm();
 
   const handlePickImage = () => imageInputRef.current?.click();
 

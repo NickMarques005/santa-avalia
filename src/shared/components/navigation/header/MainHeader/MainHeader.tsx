@@ -37,7 +37,7 @@ const MainHeader: React.FC<MainHeaderProps> = ({
   headerBadges,
   variant = "default",
 }) => {
-  const { hardNavigateToMainRoot } = useMainNavigation();
+  const { navigateToMainRoot } = useMainNavigation();
   const { isTabletSmallDown } = useResponsive();
 
   const headerSizes = useHeaderComponentSize("main");
@@ -73,7 +73,7 @@ const MainHeader: React.FC<MainHeaderProps> = ({
               )}
 
               <WrapperLogoApp
-                navigateTo={hardNavigateToMainRoot}
+                navigateTo={navigateToMainRoot}
                 variant={"default"}
                 showLabel
                 size={headerSizes.logo}

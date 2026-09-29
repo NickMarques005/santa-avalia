@@ -10,6 +10,12 @@
     min-width: 200px;
     text-align: left;
     transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:has(.illustrationWrap) {
+    min-height: 92px;
 }
 
 .card:hover {
@@ -24,6 +30,19 @@
     flex-shrink: 0;
     width: 48px;
     height: 44px;
+}
+
+.illustrationWrap {
+    position: absolute;
+    height: 72px;
+    bottom: -4px;
+    right: 4px;
+}
+
+.illustrationImg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .textBlock {
@@ -72,4 +91,108 @@
 
 .card[data-theme="light"].cardActive .count {
     color: color-mix(in srgb, var(--card-color) 55%, black);
+}
+
+@include is-tablet-down {
+    .card {
+        min-width: 160px;
+        padding: 14px 16px;
+        gap: 10px;
+    }
+
+    .card:has(.illustrationWrap) {
+        min-height: 80px;
+    }
+
+    .illustrationWrap {
+        height: 60px;
+    }
+
+    .label {
+        font-size: 0.95rem;
+    }
+
+    .count {
+        font-size: 1.05rem;
+    }
+}
+
+@include is-mobile-large-down {
+    .card {
+        min-width: 0;
+        width: auto;
+        flex: 1 1 0;
+        padding: 10px 8px;
+        gap: 6px;
+    }
+
+    .card:has(.illustrationWrap) {
+        min-height: 68px;
+    }
+
+    .illustrationWrap {
+        height: 48px;
+        right: 2px;
+    }
+
+    .iconWrap {
+        width: 40px;
+        height: 36px;
+    }
+
+    .label {
+        font-size: 0.875rem;
+        white-space: normal;
+    }
+
+    .count {
+        font-size: 0.95rem;
+    }
+}
+
+@container filter-card-group (max-width: 450px) {
+    .card {
+        min-width: 0;
+        width: 100%;
+        padding: 12px 14px;
+        gap: 8px;
+    }
+
+    .card:has(.illustrationWrap) {
+        min-height: 48px;
+    }
+
+    .illustrationWrap {
+        height: 40px;
+        right: 0;
+    }
+
+    .iconWrap {
+        width: 36px;
+        height: 32px;
+    }
+
+    .label {
+        font-size: 0.8rem;
+        white-space: normal;
+    }
+
+    .count {
+        font-size: 0.85rem;
+    }
+}
+
+@container filter-card-group (max-width: 400px) {
+    .card {
+        padding: 10px 12px;
+        align-items: flex-start;
+    }
+
+    .card:has(.illustrationWrap) {
+        min-height: 62px;
+    }
+
+    .illustrationWrap {
+        height: 36px;
+    }
 }

@@ -6,10 +6,12 @@ export const EVENT_ROLE_PERMISSIONS = [
   "canPublish",
   "canManageSettings",
   "canGrade",
-  "canSubmitProject",
+  "canManageResources",
   "canInviteGuests",
   "canViewActivities",
-  "canExportData"
+  "canExportData",
+  "canManageSessions",
+  "canGenerateReports"
 ] as const;
 
 export type EventPermissionKey = (typeof EVENT_ROLE_PERMISSIONS)[number];
@@ -26,14 +28,22 @@ export interface EventRolePermissions {
   canManageSettings: boolean;
   // Pode realizar e submeter avaliações de projetos
   canGrade?: boolean;
-  // Pode submeter projetos ao evento
-  canSubmitProject?: boolean;
+  // Pode criar, editar e remover projetos, formulários e disciplinas do evento
+  canManageResources?: boolean;
   // Pode enviar convites para novos usuários participarem
   canInviteGuests?: boolean;
   // Pode visualizar o log de atividades do evento
   canViewActivities?: boolean;
   // Pode exportar dados do evento (respostas, relatórios, etc.)
   canExportData?: boolean;
+  // Pode entrar no modo edição de Sessões (designar projetos/formulários
+  // por drag-and-drop, editar título/descrição/local de uma sessão)
+  canManageSessions?: boolean;
+  // Pode solicitar geração de relatórios (progress/RDN-reports-postevento.md
+  // §5.1) — acesso pleno a todos os tipos/ações. Sem isso, avaliador só gera
+  // se `EventSettings.reports.allowEvaluatorSelfReports` liberar a geração
+  // restrita (própria avaliação, sempre efêmera).
+  canGenerateReports?: boolean;
   // Permissões customizadas definidas pelo organizador do evento
   [customPermission: string]: boolean | undefined;
 }
@@ -44,9 +54,13 @@ export type EventRolePermissionsMap = Partial<
   Record<EventRole, Partial<EventRolePermissions>>
 >;
 
-// Preset de configuração de permissões
+// Preset de configuração de permissões.
 // default = permissões padrão do sistema
 // open    = permissões mais abertas (ex: avaliadores podem editar)
 // strict  = permissões restritas (ex: apenas organizador edita)
-// custom  = mapa de permissões totalmente customizado pelo organizador
-export type EventPermissionPreset = "default" | "open" | "strict" | "custom";
+// custom  = único preset onde `roles` é editável à mão — nos outros, o
+//           backend deriva `roles` a partir do preset e rejeita edição manual
+//           (ver eventPermissionPresets.ts pros mapas concretos de cada um).
+export const EVENT_PERMISSION_PRESETS = ["default", "open", "strict", "custom"] as const;
+
+export type EventPermissionPreset = (typeof EVENT_PERMISSION_PRESETS)[number];

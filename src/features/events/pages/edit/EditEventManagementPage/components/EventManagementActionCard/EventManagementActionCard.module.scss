@@ -1,0 +1,381 @@
+
+.cardWrapper {
+  container-type: inline-size;
+  container-name: actionCard;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  min-height: 160px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: $shadow-ambient-sm;
+  transition:
+    background 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background-image 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+
+  @include is-mobile-large-down {
+    padding: 1rem;
+  }
+}
+
+.iconWrap {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.04);
+  color: #4b5563;
+  transition:
+    background 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.textBlock {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  // Reabre interação aqui mesmo quando .cardDisabled zera pointer-events no
+  // .card inteiro — o ícone de pendências (titleAdornment) precisa
+  // continuar respondendo a hover mesmo com o card/botão desabilitados.
+  pointer-events: auto;
+}
+
+.title {
+  font-size: 1.14rem;
+  font-weight: 500;
+  color: #0f172a;
+  margin: 0;
+  transition: color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.description {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.5;
+  transition: color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  max-width: 60%;
+}
+
+.actionWrap {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  width: auto;
+}
+
+.customButton {
+  transition:
+    background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.raysLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 90% at 92% 0%, rgba(255, 255, 255, 0.4), transparent 60%);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover {
+  box-shadow: $shadow-key-md;
+
+  .raysLayer {
+    opacity: 1;
+  }
+
+  .iconWrap {
+    transform: scale(1.06);
+  }
+}
+
+// Neutral
+.variant-neutral {
+  &:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+
+    .iconWrap {
+      background: rgba(15, 23, 42, 0.08);
+      color: #1e293b;
+    }
+
+    .customButton {
+      background: transparent !important;
+      color: #334155 !important;
+      border: 1.5px solid rgba(51, 65, 85, 0.35) !important;
+
+      &:hover:not(:disabled) {
+        background: #eff3f8 !important;
+        color: #0f172a !important;
+        border: 1.5px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+    }
+  }
+}
+
+.variant-warning {
+  border-color: #fde047;
+  background: #fffef6;
+
+  .iconWrap {
+    background: rgba(234, 179, 8, 0.14);
+    color: #a16207;
+  }
+
+  &:hover {
+    background: radial-gradient(140% 120% at 100% 0%, #92400e 0%, #6b3410 45%, #1f1408 100%);
+    border-color: #d97706;
+    box-shadow: $shadow-key-md;
+
+    .iconWrap {
+      background: rgba(250, 204, 21, 0.18);
+      color: #fde047;
+    }
+
+    .title {
+      color: #fefce8;
+    }
+
+    .description {
+      color: #e2d5a8;
+    }
+
+    .customButton {
+      background: transparent !important;
+      color: #fde68a !important;
+      border: 1.5px solid rgba(253, 230, 138, 0.4) !important;
+
+      &:hover:not(:disabled) {
+        background: #d97706 !important;
+        color: #ffffff !important;
+        border: 1.5px solid #d97706 !important;
+        box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35) !important;
+      }
+    }
+  }
+}
+
+.variant-danger {
+  border-color: #ff3247;
+  background: #fff6f6;
+  box-shadow: $shadow-red-subtle;
+
+  .iconWrap {
+    background: rgba(255, 25, 25, 0.12);
+    color: #ff3247;
+  }
+
+  &:hover {
+    background: radial-gradient(140% 120% at 100% 0%, #831427 0%, #5f1b22 45%, #1c0a0c 100%);
+    border-color: #ff3247;
+    box-shadow: $shadow-red-elevated;
+
+    .iconWrap {
+      background: #ff3247;
+      color: #fff6f6;
+    }
+
+    .title {
+      color: #fff5f5;
+    }
+
+    .description {
+      color: #e5b8bc;
+    }
+
+    .customButton {
+      background: transparent !important;
+      color: #ffc5cb !important;
+      border: 1.5px solid #e67984 !important;
+
+      &:hover:not(:disabled) {
+        background: #ff3247 !important;
+        color: #ffffff !important;
+        border: 1.5px solid #ff3247 !important;
+        box-shadow: 0 4px 14px rgba(255, 50, 71, 0.35) !important;
+      }
+    }
+  }
+}
+
+// Action — reservado pra CTAs de destaque
+.variant-action {
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(#fff, #fff),
+    linear-gradient(135deg, #d76060 0%, #af2f3a 50%, #7c2148 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+
+  .iconWrap {
+    background: linear-gradient(135deg, #d76060, #af2f3a, #7c2148);
+    color: #fff;
+  }
+
+  &:hover {
+    background-image: linear-gradient(135deg, #4a0f22 0%, #7c2148 45%, #af2f3a 100%);
+    background-origin: border-box;
+    background-clip: border-box;
+    border-color: transparent;
+    box-shadow:
+      0 10px 34px rgba(175, 47, 58, 0.42),
+      0 0 46px rgba(224, 48, 48, 0.22);
+
+    .iconWrap {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+    }
+
+    .title {
+      color: #fff5f5;
+    }
+
+    .description {
+      color: #f3d4da;
+    }
+
+    .customButton {
+      background: transparent !important;
+      color: #ffd9de !important;
+      border: 1.5px solid rgba(255, 217, 222, 0.55) !important;
+
+      &:hover:not(:disabled) {
+        background: #fff !important;
+        color: #af2f3a !important;
+        border: 1.5px solid #fff !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+      }
+    }
+  }
+}
+
+// Card desabilitado
+.cardDisabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+@container actionCard (max-width: 550px) {
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .iconWrap {
+    align-self: center;
+  }
+
+  .actionWrap {
+    align-self: center;
+    height: auto;
+    width: 100%;
+  }
+
+  .customButton {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+$pulse-min-opacity: 0.55;
+
+@keyframes skPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: #{$pulse-min-opacity};
+  }
+}
+
+.skeleton {
+  border-color: rgba(0, 0, 0, 0.06);
+
+  .skeletonIcon,
+  .skeletonLine,
+  .skeletonButton {
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 999px;
+    animation: skPulse 1.2s ease-in-out infinite;
+  }
+
+  .skeletonIcon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+  }
+
+  .skeletonTextBlock {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .skeletonLine {
+    height: 12px;
+  }
+
+  .skeletonButton {
+    flex-shrink: 0;
+    width: 100px;
+    height: 38px;
+    border-radius: $control-radius-pill;
+  }
+}
+
+@include is-laptop-down {
+  .description {
+    max-width: 80%;
+  }
+}
+
+@include is-tablet-down {
+  .description {
+    max-width: 100%;
+  }
+}

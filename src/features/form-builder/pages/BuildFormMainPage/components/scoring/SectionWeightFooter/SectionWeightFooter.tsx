@@ -11,6 +11,7 @@ import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import { getThemeGradient } from "@/features/form-builder/constants/form.theme.map.gradient";
 import { useFormBuilderStore } from "@/app/stores/form-builder";
 import CustomCollapsibleSection from "@/shared/components/composition/collapsible/CustomCollapsibleSection";
+import { formatPoints } from "@/shared/utils/points/formatPoints";
 import { TbEqual, TbPercentage, TbWeight } from "react-icons/tb";
 
 const SectionWeightFooter: React.FC<SectionWeightFooterProps> = ({
@@ -86,7 +87,7 @@ const SectionWeightFooter: React.FC<SectionWeightFooterProps> = ({
         <TbPercentage size={12} color="currentColor" />
         {currentPercentage.toFixed(1)}%
       </span>
-      <span className={styles.statBadge}>{maxPoints.toFixed(2)} pts</span>
+      <span className={styles.statBadge}>{formatPoints(maxPoints)} pts</span>
     </div>
   ) : null;
 
@@ -116,7 +117,7 @@ const SectionWeightFooter: React.FC<SectionWeightFooterProps> = ({
         <div className={styles.previewItem}>
           <span className={styles.previewLabel}>Pontos máximos:</span>
           <span className={styles.previewValue}>
-            {maxPoints.toFixed(2)} / {config.maxScore}
+            {formatPoints(maxPoints)} / {formatPoints(config.maxScore ?? 0)}
           </span>
         </div>
         <div className={styles.previewItem}>
@@ -143,7 +144,7 @@ const SectionWeightFooter: React.FC<SectionWeightFooterProps> = ({
 
       {/* Mensagem informativa */}
       <InfoMessage
-        description={`Ajuste o peso percentual que esta seção representa no formulário. Os pontos são calculados automaticamente com base na nota máxima (${config.maxScore}).`}
+        description={`Ajuste o peso percentual que esta seção representa no formulário. Os pontos são calculados automaticamente com base na nota máxima (${formatPoints(config.maxScore ?? 0)}).`}
         variant="default"
         compact={true}
         hasIcon={true}

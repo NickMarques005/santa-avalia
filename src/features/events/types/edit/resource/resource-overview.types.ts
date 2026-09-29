@@ -2,21 +2,93 @@
 // Forms — item usado na gestão (Visão Geral / lista de forms)
 
 import { FormattedEvaluation } from "@/features/evaluations/types/evaluation.types";
-import { EventFormItemData } from "@/features/form/types/form.item.types";
+import { FormOverviewItem } from "@/features/form/types/form.item.types";
 import { FormUser } from "@/features/form/types/form.types";
+import { FormQuestionType } from "@/features/form/types/form-question-config.types";
 import { ReportItem } from "@/features/reports/types/report.types";
+import { DisciplineProjectLink } from "@/features/events/types/edit/discipline/discipline.types";
 
 // ---------------------------------------------------------------------
 export type EditFormItem = Omit<
-  EventFormItemData,
+  FormOverviewItem,
   "projectId" | "projectName"
 > & {
-  projectId?: string;
-  projectName?: string;
+  // Join em lote FormAssignment -> Project feito no backend (ver
+  // enrichWithProjects em form.services.ts) — um form pode estar vinculado a
+  // vários projetos ao mesmo tempo, por isso array em vez do antigo
+  // projectId/projectName singular (que nunca era populado de verdade).
+  projects?: { id: string; name: string; avatarUrl?: string }[];
   responsesCount?: number; // calculado no backend
   sectionsCount: number;
   fieldCount: number;
   activeUsers: FormUser[];
+};
+
+// ─────────────────────────────────────────────────────────────────────
+// Tipo de detalhe — só carregado na página de visualização do formulário
+// (GET /events/:eventId/forms/:formId), nunca numa listagem paginada.
+// ─────────────────────────────────────────────────────────────────────
+
+// Discriminante leve de conteúdo — mesmo tipo usado em FormContentType, mas
+// aqui só carrega o suficiente pra escolher o ícone do campo (ver
+// getFormFieldSummaryIcon.helper.ts), sem o QuestionStructure inteiro que
+// FormContent/FormQuestion carregam no builder.
+export interface FormFieldSummary {
+  id: string;
+  contentType: "question" | "title-description" | "image";
+  questionType?: FormQuestionType;
+  title: string;
+  isRequired: boolean;
+  hasScoring: boolean;
+}
+
+export interface FormSectionSummary {
+  id: string;
+  title: string;
+  fieldCount: number;
+  fields?: FormFieldSummary[];
+}
+
+// Join client-side de FormAssignment (peso/modo de acesso/avaliadores) com
+// os campos de exibição do projeto (nome/avatar/status/membros) —
+// FormAssignment só carrega projectId, não tem esses campos embutidos.
+// Espelha ProjectFormAssignmentView (edit-project.types.ts), na direção
+// inversa: lá é "quais forms este projeto usa", aqui é "quais projetos
+// usam este form". Ver mapFormAssignmentsToFormProjectAssignmentView.helper.ts.
+export interface FormProjectAssignmentView {
+  assignmentId: string;
+  projectId: string;
+  projectName: string;
+  projectAvatarUrl?: string;
+  projectIsScheduled?: DisciplineProjectLink["isScheduled"];
+  isPublished: boolean;
+  memberCount?: number;
+  accessMode: "restricted" | "open";
+  relativeWeight?: number | null;
+  gradedEvaluatorsCount: number;
+}
+
+// Entrada do feed de "Atividade recente" do formulário — mesmo shape usado
+// em ProjectActivityLogEntry/DisciplineActivityLogEntry.
+export interface FormActivityLogEntry {
+  id: string;
+  message: string;
+  actorName?: string;
+  actorAvatarUrl?: string;
+  createdAt: string;
+}
+
+// Estende o item de lista com descrição completa, resumo das seções do
+// formulário e atividade recente — formSnapshotUrl já vem de BaseFormItem
+// (via FormOverviewItem), usado como "quase avatar" no header da página.
+// Não confiar num eventual `linkedProject(s)` vindo populado do GET de
+// detalhe — não há confirmação de que o backend hidrata isso. Igual a
+// EditProjectDetail.disciplines, EditFormDetailPage resolve por conta
+// própria via useListFormProjectAssignments + useListEventProjects({ids}).
+export type EditFormDetail = EditFormItem & {
+  fullDescription?: string;
+  sections?: FormSectionSummary[];
+  recentActivity?: FormActivityLogEntry[];
 };
 
 // ---------------------------------------------------------------------
@@ -140,6 +212,21 @@ export interface ResourceCompositionEntry {
   count: number;
 }
 
+// ---------------------------------------------------------------------
+// Em atenção — cross-kind (project/form hoje; discipline não tem sinal
+// próprio de atenção). Movido pra cá (antes só existia no mock) porque
+// `ResourceAttentionSectionCard` (compartilhado) já consome dado real na
+// página de Projetos — o mock nunca devia ser a fonte do tipo.
+// ---------------------------------------------------------------------
+export interface ResourceAttentionItem {
+  id: string;
+  kind: ResourceKind;
+  title: string;
+  description: string;
+  severity: "danger" | "warning";
+  avatarUrl?: string | null;
+}
+
 export interface ResourceIssueItem {
   id: string;
   kind: ResourceKind;
@@ -149,4 +236,7 @@ export interface ResourceIssueItem {
   // Só relevante quando o card é renderizado com isAttention — controla a
   // cor do badge circular sobreposto na imagem/fallback.
   severity?: "danger" | "warning";
+  // Rota do recurso específico — quando presente, o item vira um LinkCard
+  // navegável em vez de só visualização (ResourceIssueListCard).
+  to?: string;
 }

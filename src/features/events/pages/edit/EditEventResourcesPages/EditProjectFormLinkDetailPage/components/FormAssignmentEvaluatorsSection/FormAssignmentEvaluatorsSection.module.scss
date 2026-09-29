@@ -1,0 +1,38 @@
+.evaluatorsCount {
+  font-size: 0.8125rem;
+  color: #848891;
+}
+
+.evaluatorRow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: var(--surface-muted, rgba(0, 0, 0, 0.03));
+}
+
+.evaluatorInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.evaluatorName {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.evaluatorSchedule {
+  font-size: 0.75rem;
+  color: #848891;
+}
+
+.noEvaluators {
+  font-size: 0.8125rem;
+  color: #9ca3af;
+}

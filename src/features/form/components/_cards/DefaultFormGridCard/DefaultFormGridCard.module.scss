@@ -27,6 +27,13 @@
   align-items: center;
   justify-content: center;
   border-bottom: 1px solid #eef2f6;
+  overflow: hidden;
+}
+
+.previewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .previewInner {

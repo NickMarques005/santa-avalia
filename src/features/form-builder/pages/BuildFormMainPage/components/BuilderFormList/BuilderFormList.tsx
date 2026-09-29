@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from "react";
+import React, { useCallback, useMemo, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import styles from "./BuilderFormList.module.scss";
 import BuilderSectionCard from "../cards/BuilderSectionCard";
@@ -39,6 +39,23 @@ const BuilderFormList: React.FC<BuilderFormListProps> = ({
   const { allMappedBuilderItems } = useBuilderFormMapping();
   const getSectionNumberPreview = useBuilderSectionPreview(sections);
 
+  // Detecta mudança ESTRUTURAL na lista de seções (seção adicionada,
+  // removida, duplicada ou reordenada) pra suprimir, só no render em que
+  // isso acontece, a animação `layout` dos cards de conteúdo abaixo (ver
+  // `renderItem`). Sem isso, remover/duplicar/reordenar uma seção early na
+  // lista desloca a posição de TODO conteúdo das seções seguintes — o
+  // Framer Motion detecta essa mudança de posição (mesmo sem nenhuma prop
+  // do próprio conteúdo ter mudado) e anima cada card individualmente via
+  // spring (~300-500ms), o que aparenta uma "travadinha" com o conteúdo
+  // "alcançando" a seção (que já está na posição certa, sem esse `layout`).
+  // Content reordenado DENTRO da mesma seção, ou um card que muda de altura
+  // (ex. seleção/footer), ainda anima normalmente nos renders seguintes.
+  const sectionsStructureKey = sections.map((s) => s.id).join("|");
+  const prevSectionsStructureKeyRef = useRef(sectionsStructureKey);
+  const sectionsStructureJustChanged =
+    prevSectionsStructureKeyRef.current !== sectionsStructureKey;
+  prevSectionsStructureKeyRef.current = sectionsStructureKey;
+
   // Context actions
   const {
     duplicateSection,
@@ -72,7 +89,20 @@ const BuilderFormList: React.FC<BuilderFormListProps> = ({
     [getSectionForItem],
   );
 
-  // Posição do placeholder de drop quando arrastando do toolbox
+  // Posição do placeholder de drop quando arrastando do toolbox.
+  //
+  // IMPORTANTE: esse box (BuilderFormList insere um <div> real no fluxo do
+  // documento) só pode ser usado para itens da toolbox, que NÃO fazem parte
+  // do SortableContext/allBuilderItemIds. Para content items já existentes
+  // no builder, o próprio card participa do SortableContext e já tem seu
+  // reposicionamento comunicado pelo deslocamento animado via transform (ver
+  // builderSortingStrategy.helpers.ts) — inserir esse box TAMBÉM nesse caso
+  // faz dois sistemas de layout tentarem abrir espaço para o mesmo drop ao
+  // mesmo tempo: o box altera a altura real do fluxo, o que muda os rects
+  // medidos pelo dnd-kit, o que pode mudar o `over` detectado, o que
+  // adiciona/remove o box de novo — um loop de re-render que já chegou a
+  // estourar "Maximum update depth exceeded". Por isso isDraggingContent NÃO
+  // participa aqui.
   const placeholderPosition = useMemo(() => {
     if (!isDraggingFromToolbox || !overId) return null;
 
@@ -219,13 +249,33 @@ const BuilderFormList: React.FC<BuilderFormListProps> = ({
                 )}
 
                 <motion.div
-                  layout
+                  // Durante um drag de CONTENT, o card ativo colapsa pra um
+                  // ghost de altura fixa (ver BuilderContentItemBaseCard),
+                  // o que causa um reflow REAL no documento — cada content
+                  // wrapper abaixo dele muda de posição de verdade, não só
+                  // visualmente. Com `layout` ativo, o Framer Motion detecta
+                  // essa mudança de posição e aplica SUA PRÓPRIA transform
+                  // compensatória (FLIP), competindo com a transform que o
+                  // dnd-kit já aplica via createBuilderSortingStrategy (que
+                  // já contabiliza esse mesmo reflow) — as duas transforms
+                  // somadas produziam a posição/colisão erradas ao arrastar
+                  // para outra seção. Desligamos o `layout` só durante o
+                  // drag de content; o dnd-kit sozinho já cuida de tudo
+                  // nesse momento.
+                  //
+                  // Também desligado no render em que a lista de SEÇÕES muda
+                  // de estrutura (add/remove/duplicate/reorder) — ver
+                  // `sectionsStructureJustChanged` acima.
+                  layout={!isDraggingContent && !sectionsStructureJustChanged}
                   initial={false}
+                  // Damping ratio ~1.15 (levemente superamortecido) — assenta
+                  // suave na posição nova, sem o bounce perceptível de uma
+                  // spring subamortecida (era ratio ~0.84).
                   transition={{
                     layout: {
                       type: "spring",
-                      stiffness: 400,
-                      damping: 30,
+                      stiffness: 300,
+                      damping: 35,
                       mass: 0.8,
                     },
                     duration: 0.3,
@@ -280,6 +330,7 @@ const BuilderFormList: React.FC<BuilderFormListProps> = ({
       isDraggingAnySection,
       isDraggingFromToolbox,
       isDraggingContent,
+      sectionsStructureJustChanged,
       dropOverlayHeight,
       getSectionForItem,
       getContentForItem,

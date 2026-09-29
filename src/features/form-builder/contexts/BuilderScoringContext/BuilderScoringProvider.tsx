@@ -28,6 +28,8 @@ export const BuilderScoringProvider: React.FC<BuilderScoringProviderProps> = ({
   );
   const [scoringManagementPanelOpen, setScoringManagementPanelOpen] =
     useState(false);
+  const [weightsOverviewPanelOpen, setWeightsOverviewPanelOpen] =
+    useState(false);
 
   // Estados dos editores de pesos
   const [choiceWeightsEditorState, setChoiceWeightsEditorState] =
@@ -207,6 +209,15 @@ export const BuilderScoringProvider: React.FC<BuilderScoringProviderProps> = ({
     setScoringManagementPanelOpen(false);
   }, []);
 
+  // Weights Overview Panel
+  const openWeightsOverviewPanel = useCallback(() => {
+    setWeightsOverviewPanelOpen(true);
+  }, []);
+
+  const closeWeightsOverviewPanel = useCallback(() => {
+    setWeightsOverviewPanelOpen(false);
+  }, []);
+
   const distributeWeightsEqually = useCallback(() => {
     distributeWeightsEquallyBetweenSections();
   }, [distributeWeightsEquallyBetweenSections]);
@@ -260,6 +271,11 @@ export const BuilderScoringProvider: React.FC<BuilderScoringProviderProps> = ({
       openScoringManagementPanel,
       closeScoringManagementPanel,
 
+      // Weights Overview Panel
+      weightsOverviewPanelOpen,
+      openWeightsOverviewPanel,
+      closeWeightsOverviewPanel,
+
       // Helpers
       calculateFormTotalPoints,
       validateScoring,
@@ -296,6 +312,9 @@ export const BuilderScoringProvider: React.FC<BuilderScoringProviderProps> = ({
       scoringManagementPanelOpen,
       openScoringManagementPanel,
       closeScoringManagementPanel,
+      weightsOverviewPanelOpen,
+      openWeightsOverviewPanel,
+      closeWeightsOverviewPanel,
       calculateFormTotalPoints,
       validateScoring,
     ]

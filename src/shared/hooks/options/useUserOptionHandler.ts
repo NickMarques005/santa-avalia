@@ -18,33 +18,33 @@ export const useUserOptionHandler = ({
   onUserModalClose,
 }: UseUserOptionsParams) => {
   const {
-    hardNavigateToWorkspaceMyEvaluations,
-    hardNavigateToWorkspaceMyEvents,
+    navigateToWorkspaceMyEvaluations,
+    navigateToWorkspaceMyEvents,
   } = useDesktopNavigation();
-  const { hardNavigateToSettingsRoot } = useSettingsNavigation();
-  const { hardNavigateToViewProfile } = useProfileNavigation();
-  const { hardNavigateToHome } = useAppNavigation();
-  const { hardNavigateToAdminRoot } = useAdminNavigation();
+  const { navigateToSettingsRoot } = useSettingsNavigation();
+  const { navigateToViewProfile } = useProfileNavigation();
+  const { navigateToHome } = useAppNavigation();
+  const { navigateToAdminRoot } = useAdminNavigation();
 
   const handleOptionClick = (key: UserMainOptionKey) => {
     switch (key) {
       case "profile":
-        hardNavigateToViewProfile(user?.username);
+        navigateToViewProfile(user?.username);
         break;
       case "home":
-        hardNavigateToHome();
+        navigateToHome();
         break;
       case "my-events":
-        hardNavigateToWorkspaceMyEvents();
+        navigateToWorkspaceMyEvents();
         break;
       case "my-evaluations":
-        hardNavigateToWorkspaceMyEvaluations();
+        navigateToWorkspaceMyEvaluations();
         break;
       case "admin":
-        hardNavigateToAdminRoot();
+        navigateToAdminRoot();
         break;
       case "settings":
-        hardNavigateToSettingsRoot();
+        navigateToSettingsRoot();
         break;
       case "logout":
         logout();

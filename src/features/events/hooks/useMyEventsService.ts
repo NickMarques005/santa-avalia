@@ -21,6 +21,7 @@ interface UseMyEventsServiceOpts {
   statusFilter?: MyEventStatusFilterValue;
   search?: string;
   updatedFilter?: string;
+  lifecycle?: "active" | "archived";
 }
 
 function flattenPages(
@@ -43,6 +44,7 @@ export function useMyEventsService({
   statusFilter,
   search,
   updatedFilter,
+  lifecycle,
 }: UseMyEventsServiceOpts = {}) {
   const status = mapMyEventStatusToStatus(statusFilter);
   const isPublished = mapMyEventStatusToIsPublished(statusFilter);
@@ -56,6 +58,7 @@ export function useMyEventsService({
     isPublished,
     search,
     updatedFilter,
+    lifecycle,
   });
 
   const rawCounts = extractCounts(eventsQuery.data);

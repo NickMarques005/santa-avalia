@@ -1,8 +1,9 @@
 import { DropdownSize } from "@/shared/types/components/dropdown.types";
-import { ButtonScheme, ButtonSize, ButtonVariant } from "@/shared/types/components/toggle.types";
+import { ButtonScheme, ButtonVariant } from "@/shared/types/components/toggle.types";
 import { AppEventItem } from "@/features/events/types/event.item.types";
 import { UserData } from "@/features/user/types/user.types";
 import { IconType } from "react-icons";
+import { ControlSize } from "@/shared/types/ui/control.types";
 
 export type EventMenuAction =
   | "view"
@@ -12,7 +13,8 @@ export type EventMenuAction =
   | "edit"
   | "manage_resources"
   | "manage_members"
-  | "settings";
+  | "settings"
+  | "unarchive";
 
 export type AppEventCardDropdownProps = {
   event: AppEventItem;
@@ -22,7 +24,7 @@ export type AppEventCardDropdownProps = {
   buttonScheme?: ButtonScheme;
   icon?: IconType;
   size?: DropdownSize;
-  buttonSize?: ButtonSize;
+  buttonSize?: ControlSize;
   buttonVariant?: ButtonVariant;
   iconSize?: number;
   buttonClassName?: string;

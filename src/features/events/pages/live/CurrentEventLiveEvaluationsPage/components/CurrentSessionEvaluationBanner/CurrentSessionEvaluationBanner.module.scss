@@ -1,0 +1,316 @@
+.banner {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 1.5rem;
+  min-height: 168px;
+  padding: 1.5rem 1.75rem;
+  overflow: hidden;
+  border-radius: 20px;
+  color: #ffffff;
+  background:
+    var(--banner-image, none),
+    radial-gradient(circle at 15% 20%, #0f4c66 0%, transparent 55%),
+    linear-gradient(120deg, #062a3d 0%, #0b3b52 45%, #08283a 100%);
+  background-size: cover, auto, auto;
+  background-position: center;
+  box-shadow: 0 12px 30px rgba(6, 42, 61, 0.35);
+}
+
+.wave {
+  position: absolute;
+  bottom: -60%;
+  right: -18%;
+  width: 65%;
+  height: 160%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.22), rgba(94, 234, 212, 0) 65%);
+  pointer-events: none;
+}
+
+.mainCol {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.625rem;
+}
+
+.liveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: rgba(239, 68, 68, 0.95);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.topLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.sessionTitle {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.progressBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+  max-width: 420px;
+}
+
+.progressCaption {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.sideCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  width: 220px;
+  padding: 1.125rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.sideRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sideIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.sideLabel {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.sideValue {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sideFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+.sideFooterLabel {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.emptyState {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.emptyIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  color: #5eead4;
+  background: rgba(94, 234, 212, 0.15);
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.emptyText {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.5;
+}
+
+.skeletonLine,
+.skeletonBar {
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.skeletonLine {
+  height: 1rem;
+}
+
+.skeletonBar {
+  height: 8px;
+  margin-top: 1.5rem;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@include is-tablet-down {
+  .banner {
+    flex-direction: column;
+    min-height: unset;
+  }
+
+  .sideCard {
+    width: 100%;
+  }
+}
+
+// Faixa intermediária: mesma faixa em que .banner empilha e .sideCard passa
+// a ocupar 100% da largura (is-tablet-down) — aproveita esse espaço num
+// layout em linha em vez de desperdiçar com tudo empilhado.
+@include is-between("mobile-large", "tablet") {
+  .sideCard {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .sideRow {
+    flex-shrink: 0;
+  }
+
+  .sideFooter {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.625rem;
+    margin-top: 0;
+  }
+}
+
+@include is-mobile-large-down {
+  .banner {
+    padding: 1.125rem;
+    border-radius: 16px;
+    gap: 1rem;
+  }
+
+  .sessionTitle {
+    font-size: 1.15rem;
+  }
+
+  .sideCard {
+    padding: 1rem;
+  }
+
+  .sideValue {
+    font-size: 1.6rem;
+  }
+}
+
+@include is-mobile-down {
+  .banner {
+    padding: 1rem;
+  }
+
+  .metaRow {
+    gap: 0.35rem 0.85rem;
+  }
+
+  .progressBlock {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liveDot {
+    animation: none;
+  }
+}

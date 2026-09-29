@@ -55,6 +55,18 @@ const home_images = {
   },
 };
 
+const forms_images = {
+  forms_page_all_card_illustration: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/forms-page-all-card-illustration.webp",
+  forms_page_individual_card_illustration: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/forms-page-individual-card-illustration.webp",
+  forms_page_project_card_illustration: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/forms-page-project-card-illustration.webp"
+}
+
+const template_images = {
+  templates_page_discipline_card_illustration: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/templates-page-discipline-card-illustration.webp?updatedAt=1787337418330",
+  templates_page_form_card_illustration: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/templates-page-form-card-illustration.webp?updatedAt=1787337418276",
+  templates_page_report_card_illustration: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/templates-page-report-card-illustration.webp?updatedAt=1787337418312"
+}
+
 const popup_images = {
   onboarding: {
     book: "/images/popup/onboarding/onboarding-modal-feature-book-icon.png",
@@ -132,9 +144,11 @@ const state_images = {
 };
 
 const desktop_images = {
-  my_events_banner: "/images/desktop/desktop-my-events-banner.png",
-  my_evaluations_banner: "/images/desktop/desktop-my-evaluations-banner.png",
-  my_forms_banner: "/images/desktop/desktop-my-forms-banner.png",
+  my_events_banner: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-my-events-banner.avif?updatedAt=1787424961823",
+  my_evaluations_banner: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-my-evaluations-banner.avif?updatedAt=1787424961660",
+  my_forms_banner: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-my-forms-banner.avif?updatedAt=1787424961983",
+  my_activities_banner: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-my-activities-banner.avif?updatedAt=1787424961880",
+  tasks_banner: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-tasks-banner.avif?updatedAt=1787424961920"
 };
 
 const form_images = {
@@ -166,6 +180,10 @@ const event_images = {
     event_task_card_background:
       "/images/events/background/event-task-card-background.png",
   },
+  illustrations: {
+    event_project_folder_illustration:
+      "/images/events/illustrations/event-project-folder-illustration.png",
+  }
 };
 
 const main_images = {
@@ -216,8 +234,18 @@ const authentication_images = {
 
 const task_images = {
   illustrations: {
+    tasks_pending_checklist_dashboard_illustration: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/tasks-pending-checklist-dashboard-illustration.avif",
     tasks_summary_clipboard_illustration: "",
     weekly_highlights_clipboard_illustration: "",
+  },
+};
+
+const evaluation_images = {
+  illustrations: {
+    // TODO: ilustração final do card de resultados consolidados
+    // (EvaluationResultsPage) — cavalo-marinho + prancheta, mesmo estilo do
+    // restante do app. Enquanto vazio, o card usa um glyph de fallback.
+    results_consolidated_illustration: "",
   },
 };
 
@@ -232,4 +260,7 @@ export default {
   popup_images,
   desktop_images,
   task_images,
+  forms_images,
+  template_images,
+  evaluation_images
 };

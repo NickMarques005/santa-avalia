@@ -1,4 +1,4 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useEffect } from "react";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { isFormImage } from "@/features/form/types/form-content.types";
 import { BuilderImageCardProps } from "./types";
@@ -9,6 +9,7 @@ import BuilderContentItemBaseCard from "../BuilderContentItemBaseCard";
 import BuilderQuestionFieldInlineImage from "../_pieces/BuilderQuestionInlineImage";
 import { FormImageFeature } from "@/features/form/types/form-feature.types";
 import { useBuilderDnd } from "@/features/form-builder/contexts/BuilderDndContext";
+import { useImageHandling } from "@/shared/hooks/ui/image/useImageHandling";
 
 const BuilderImageCard: React.FC<BuilderImageCardProps> = ({
   id,
@@ -63,22 +64,36 @@ const BuilderImageCard: React.FC<BuilderImageCardProps> = ({
     [sectionId, itemId, updateImage],
   );
 
-  const handleImageChange = useCallback(
-    (imageDataUrl: string) => {
+  const image = useImageHandling({
+    context: "form-inline",
+    initialUrl: item?.image?.url ?? null,
+    initialImageId: item?.image?.imageId ?? null,
+    onImageUpload: (url, imageId) => {
       updateImage(sectionId, itemId, {
         image: {
-          url: imageDataUrl,
+          ...item?.image,
+          url,
+          imageId,
           alignment: item?.image?.alignment || "start",
           width: item?.image?.width || 500,
         },
       });
     },
-    [sectionId, itemId, item, updateImage],
-  );
+    onImageRemove: () => updateImage(sectionId, itemId, { image: undefined }),
+  });
 
-  const handleImageRemove = useCallback(() => {
-    updateImage(sectionId, itemId, { image: undefined });
-  }, [sectionId, itemId, updateImage]);
+  // O card é montado uma vez por item (não remonta a cada edição) — sem
+  // isto, o hook não reflete uma imagem vinda de fora (undo/redo). Compara
+  // contra o próprio estado do hook pra não entrar em loop com o
+  // onImageUpload/onImageRemove acima.
+  useEffect(() => {
+    const url = item?.image?.url ?? null;
+    const imageId = item?.image?.imageId ?? null;
+    if (url !== image.previewUrl || imageId !== image.imageId) {
+      image.reset(url, imageId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [item?.image?.url, item?.image?.imageId]);
 
   const handleAlignmentChange = useCallback(
     (alignment: "start" | "center" | "end") => {
@@ -164,15 +179,16 @@ const BuilderImageCard: React.FC<BuilderImageCardProps> = ({
 
       {!isCollapsed && (
         <BuilderQuestionFieldInlineImage
-          imageUrl={item.image?.url}
+          imageUrl={image.previewUrl ?? undefined}
           alignment={item.image?.alignment}
           width={item.image?.width}
           caption={showCaption ? item.caption : undefined}
-          onImageChange={handleImageChange}
-          onImageRemove={handleImageRemove}
+          onImageChange={image.handleUploadFile}
+          onImageRemove={image.handleRemoveImage}
           onAlignmentChange={handleAlignmentChange}
           onWidthChange={handleWidthChange}
           onCaptionChange={showCaption ? handleCaptionChange : undefined}
+          uploading={image.uploading}
         />
       )}
     </BuilderContentItemBaseCard>

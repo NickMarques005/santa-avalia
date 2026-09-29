@@ -1,0 +1,114 @@
+import React, { useMemo } from "react";
+import { LuBookOpen, LuCalendarDays, LuClipboardCheck, LuFolderOpen } from "react-icons/lu";
+import type { IconType } from "react-icons";
+import styles from "./ReportOriginSelect.module.scss";
+import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
+import type { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
+import type {
+  ReportOriginConfig,
+  ReportOriginKind,
+} from "@/features/reports/constants/reportTypeVisuals";
+
+interface ReportOriginSelectProps {
+  origin: ReportOriginConfig;
+  eventName: string;
+  options: SelectDropdownOption<string>[];
+  value: string | undefined;
+  onChange: (value: string | undefined) => void;
+  isLoading: boolean;
+  isError: boolean;
+}
+
+const ORIGIN_ICON: Record<ReportOriginKind, IconType> = {
+  evaluation: LuClipboardCheck,
+  project: LuFolderOpen,
+  event: LuCalendarDays,
+  discipline: LuBookOpen,
+};
+
+// Sentinela do "sem filtro" do comparativo — SelectDropdown não aceita
+// `undefined` como valor de uma opção.
+const ALL_OPTION_VALUE = "__all__";
+
+const ORIGIN_EMPTY_MESSAGE: Record<ReportOriginKind, string> = {
+  evaluation: "Nenhuma avaliação disponível neste evento.",
+  project: "Nenhum projeto disponível neste evento.",
+  event: "",
+  discipline: "Nenhuma disciplina cadastrada neste evento.",
+};
+
+const ReportOriginSelect: React.FC<ReportOriginSelectProps> = ({
+  origin,
+  eventName,
+  options,
+  value,
+  onChange,
+  isLoading,
+  isError,
+}) => {
+  const Icon = ORIGIN_ICON[origin.kind];
+  const isOptional = !origin.required;
+
+  const dropdownOptions = useMemo<SelectDropdownOption<string>[]>(
+    () =>
+      isOptional
+        ? [
+            {
+              value: ALL_OPTION_VALUE,
+              label: origin.placeholder,
+              icon: Icon,
+              hasBottomDivider: options.length > 0,
+            },
+            ...options,
+          ]
+        : options,
+    [isOptional, origin.placeholder, Icon, options],
+  );
+
+  // `event` não tem o que escolher: mostra o evento coberto, sem interação.
+  if (origin.kind === "event") {
+    return (
+      <div className={styles.staticField}>
+        <span className={styles.staticIcon}>
+          <Icon size={18} />
+        </span>
+        <span className={styles.staticText}>
+          <span className={styles.caption}>{origin.label}</span>
+          <span className={styles.staticValue}>{eventName}</span>
+        </span>
+      </div>
+    );
+  }
+
+  const noOptions = !isLoading && !isError && options.length === 0;
+  const helper = isError
+    ? "Não foi possível carregar as opções. Feche e abra o painel para tentar de novo."
+    : noOptions && origin.required
+      ? ORIGIN_EMPTY_MESSAGE[origin.kind]
+      : null;
+
+  return (
+    <div className={styles.field}>
+      <span className={styles.caption}>{origin.label}</span>
+      <SelectDropdown<string>
+        options={dropdownOptions}
+        selected={value ?? (isOptional ? ALL_OPTION_VALUE : undefined)}
+        onChange={(next) =>
+          onChange(next === undefined || next === ALL_OPTION_VALUE ? undefined : next)
+        }
+        placeholder={isLoading ? "Carregando..." : origin.placeholder}
+        icon={Icon}
+        size="lg"
+        radius="rounded"
+        variant="red"
+        dropdownMaxWidth={560}
+        disabled={isLoading || isError || (origin.required && noOptions)}
+        toggleDropdownStyle={{ width: "100%" }}
+        containerDropdownStyle={{ width: "100%" }}
+      />
+      {helper && <p className={styles.helper}>{helper}</p>}
+    </div>
+  );
+};
+
+export default ReportOriginSelect;

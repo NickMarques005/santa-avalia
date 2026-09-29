@@ -10,6 +10,8 @@ import { formatMessageTime } from "@/shared/utils/date/formatDate";
 import { ProviderId } from "@/shared/types/auth/authProvider.types";
 import clsx from "clsx";
 import { LuRotateCcw, LuTrash2, LuEllipsisVertical } from "react-icons/lu";
+import { TbMailExclamation } from "react-icons/tb";
+import HoverInfoIconWrap from "@/shared/components/primitives/icon/HoverInfoIconWrap";
 import ProviderBadge from "@/shared/components/primitives/badge/ProviderBadge";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton/IconToggleButton";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
@@ -22,6 +24,7 @@ import {
 } from "@/features/admin/constants/selectionDropdown.options";
 import { PiSelectionBold } from "react-icons/pi";
 import { getInitials } from "@/shared/utils/string/getInitials";
+import { BinUser } from "@/features/admin/types/adminUser.types";
 
 type BinUserActionType = "restore" | "delete" | "select";
 
@@ -334,7 +337,9 @@ export const getBinUsersColumns = (
       flex: 2,
       minWidth: 150,
       renderCell: (params: GridRenderCellParams<AppUser, string>) => {
-        const isBusy = isRowBusy(params.row.id);
+        const row = params.row as BinUser;
+        const isBusy = isRowBusy(row.id);
+        const isEmailUnverified = row.isEmailVerified === false;
         return (
           <div
             className={clsx(
@@ -342,9 +347,21 @@ export const getBinUsersColumns = (
               isBusy && styles.rowBusy,
               isTabletDown && styles.mobileRow,
             )}
-            title={params.value}
           >
-            {params.value}
+            <span className={styles.emailText} title={params.value}>
+              {params.value}
+            </span>
+            {isEmailUnverified && (
+              <HoverInfoIconWrap
+                icon={TbMailExclamation}
+                scheme="warning"
+                size="sm"
+                title="Email não verificado"
+                description={`${row.name} ainda não confirmou o endereço de email cadastrado.`}
+                ariaLabel={`Email de ${row.name} não verificado`}
+                className={styles.emailVerifiedIcon}
+              />
+            )}
           </div>
         );
       },

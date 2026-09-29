@@ -1,5 +1,5 @@
 import type { AvailableEventSorterValue } from "@/features/events/pages/view/AvailableEventsPage/constants/availableEventsSorter.options";
-import type { AvailableEventCategory } from "@/features/events/pages/view/AvailableEventsPage/hooks/useAvailableEventsFilters";
+import type { AvailableEventCategory } from "@/features/events/pages/view/AvailableEventsPage/hooks/useAvailableEventControls";
 import {
   useGetAvailableEvents,
   type AvailableEventsCounts,
@@ -19,6 +19,7 @@ export interface UseAvailableEventsServiceParams {
   statusFilter?: EventLifecycleFilterValue;
   periodFilter?: GlobalPeriodFilterValue;
   updatedFilter?: GlobalPeriodFilterValue;
+  savedOnly?: boolean;
   page?: number;
   limit?: number;
   featuredPage?: number;
@@ -33,6 +34,7 @@ export function useAvailableEventsService({
   statusFilter,
   periodFilter,
   updatedFilter,
+  savedOnly,
   page = 1,
   limit = 20,
   featuredPage = 1,
@@ -51,6 +53,7 @@ export function useAvailableEventsService({
     isPublished,
     period: periodFilter,
     updatedPeriod: updatedFilter,
+    savedOnly,
     enabled,
   });
 

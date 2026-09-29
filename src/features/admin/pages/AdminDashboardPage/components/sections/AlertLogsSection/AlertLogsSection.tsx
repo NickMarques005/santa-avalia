@@ -54,7 +54,7 @@ const AlertLogsSection: React.FC<AlertLogsSectionProps> = ({ logs }) => {
         subtitle: `${counts.byLevel.error} erros · ${counts.byLevel.warn} avisos`,
         actionSlot: (
           <ButtonLink
-            href={CompleteAdminPaths.ACTIVITY_LOGS}
+            to={CompleteAdminPaths.ACTIVITY_LOGS}
             variant="outline"
             scheme="admin"
             size="sm"

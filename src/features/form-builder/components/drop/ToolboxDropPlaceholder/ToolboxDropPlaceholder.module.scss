@@ -3,8 +3,8 @@
     margin: 0.5rem 0;
     border-radius: 8px;
     overflow: hidden;
-    background: #f8f9fa;
-    border: 2px dashed #e0e0e0;
+    background: rgba(255, 255, 255, 0.5);
+    border: 2px dashed;
     transition: all 0.2s ease;
 
     .border {
@@ -13,7 +13,7 @@
         border-radius: 6px;
         background: linear-gradient(90deg,
                 transparent,
-                #4285f4 50%,
+                currentColor 50%,
                 transparent);
         opacity: 0.1;
         animation: shimmer 2s infinite;
@@ -37,7 +37,6 @@
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        background: #4285f4;
         color: white;
         font-size: 1.25rem;
         font-weight: 600;
@@ -47,7 +46,7 @@
     .label {
         font-size: 0.875rem;
         font-weight: 500;
-        color: #5f6368;
+        color: inherit;
     }
 }
 

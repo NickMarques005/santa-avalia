@@ -18,11 +18,13 @@ import {
   recalculateAllWeights,
 } from "@/shared/lib/scoring/calculations";
 import { validateFormScoring } from "@/shared/lib/scoring/validation";
+import { withEffectiveScoring } from "@/shared/lib/scoring/sync";
 import { isFormQuestion } from "@/features/form/types/form-content.types";
 import type { FormQuestion } from "@/features/form/types/form-content.types";
 import {
   distributeEnabledSectionWeights,
   distributeSectionQuestionWeights,
+  recalculateSectionQuestionsMaxPoints,
   normalizeWeights,
   distributeWeightsEqually as distributeWeightsEquallyArray,
 } from "@/shared/lib/scoring/distribution";
@@ -31,7 +33,9 @@ import {
   fixRoundingErrors,
 } from "@/shared/lib/scoring/normalization";
 import { generateDefaultRubric } from "@/shared/lib/scoring/rubrics";
+import { applyQuestionMaxPoints } from "@/shared/lib/scoring/rescale";
 import { recordHistory } from "../middlewares/history.middleware";
+import { syncSectionsWeightUpdatedToYDoc } from "../middlewares/yjsSync.middleware";
 import { getFormSettingsMaxScore } from "../helpers/form-query.helpers";
 import { getQuestionScoringType } from "@/shared/lib/scoring/compability";
 import {
@@ -101,6 +105,7 @@ export const createScoringSlice: StateCreator<
       id: s.id,
       percentage: s.weight?.percentage ?? 0,
       enabled: s.weight?.enabled ?? false,
+      manuallySetAt: s.weight?.manuallySetAt,
     }));
 
     const normalizedWeights = normalizeWeightsAfterChange(
@@ -109,7 +114,7 @@ export const createScoringSlice: StateCreator<
       percentage
     );
 
-    // 2. Aplica pesos normalizados
+    // 2. Aplica pesos normalizados (percentage + trava manual)
     const updatedSections = sections.map((s) => {
       const normalized = normalizedWeights.find((w) => w.id === s.id);
       if (!normalized || !s.weight?.enabled) return s;
@@ -120,14 +125,17 @@ export const createScoringSlice: StateCreator<
       const updatedSection = {
         ...s,
         weight: {
-          ...s.weight,
+          ...omitObject(s.weight, "manuallySetAt"),
           percentage: newPercentage,
           maxPoints,
+          ...(normalized.manuallySetAt !== undefined
+            ? { manuallySetAt: normalized.manuallySetAt }
+            : {}),
         },
       };
 
-      // Recalcula questões dessa seção
-      return distributeSectionQuestionWeights(updatedSection);
+      // Recalcula maxPoints das questões dessa seção, preservando seus percentuais
+      return recalculateSectionQuestionsMaxPoints(updatedSection, formMaxScore);
     });
 
     // 3. Fix rounding errors
@@ -143,7 +151,7 @@ export const createScoringSlice: StateCreator<
       const fixedWeight = fixed.find((w) => w.id === s.id);
       if (!fixedWeight || !s.weight?.enabled) return s;
 
-      return {
+      const finalSection = {
         ...s,
         weight: {
           ...s.weight,
@@ -151,9 +159,12 @@ export const createScoringSlice: StateCreator<
           maxPoints: calculateSectionMaxPoints(fixedWeight.percentage, formMaxScore),
         },
       };
+
+      return recalculateSectionQuestionsMaxPoints(finalSection, formMaxScore);
     });
 
     get().setSections(finalSections);
+    syncSectionsWeightUpdatedToYDoc(get(), finalSections.map((s) => s.id));
 
     recordHistory(get(), "setSectionWeight", [sectionId, percentage], undefined);
   },
@@ -201,16 +212,17 @@ export const createScoringSlice: StateCreator<
       const updatedSection = {
         ...s,
         weight: {
-          ...s.weight,
+          ...omitObject(s.weight, "manuallySetAt"),
           percentage: newPercentage,
           maxPoints: calculateSectionMaxPoints(newPercentage, formMaxScore),
         },
       };
 
-      return distributeSectionQuestionWeights(updatedSection);
+      return recalculateSectionQuestionsMaxPoints(updatedSection, formMaxScore);
     });
 
     get().setSections(finalSections);
+    syncSectionsWeightUpdatedToYDoc(get(), finalSections.map((s) => s.id));
 
     recordHistory(get(), "enableSectionWeight", [sectionId], undefined);
   },
@@ -240,6 +252,7 @@ export const createScoringSlice: StateCreator<
     const enabledCount = sectionsAsWeightItems.filter(w => w.enabled).length;
     if (enabledCount === 0) {
       get().setSections(withDisabled);
+      syncSectionsWeightUpdatedToYDoc(get(), withDisabled.map((s) => s.id));
       recordHistory(get(), "disableSectionWeight", [sectionId], undefined);
       return;
     }
@@ -254,16 +267,17 @@ export const createScoringSlice: StateCreator<
       const updatedSection = {
         ...s,
         weight: {
-          ...s.weight,
+          ...omitObject(s.weight, "manuallySetAt"),
           percentage: newPercentage,
           maxPoints: calculateSectionMaxPoints(newPercentage, formMaxScore),
         },
       };
 
-      return distributeSectionQuestionWeights(updatedSection);
+      return recalculateSectionQuestionsMaxPoints(updatedSection, formMaxScore);
     });
 
     get().setSections(finalSections);
+    syncSectionsWeightUpdatedToYDoc(get(), finalSections.map((s) => s.id));
 
     recordHistory(get(), "disableSectionWeight", [sectionId], undefined);
   },
@@ -277,6 +291,7 @@ export const createScoringSlice: StateCreator<
     const recalculated = recalculateAllWeights(updated, formMaxScore);
 
     get().setSections(recalculated);
+    syncSectionsWeightUpdatedToYDoc(get(), recalculated.map((s) => s.id));
 
     recordHistory(get(), "distributeWeightsEquallyBetweenSections", [], undefined);
   },
@@ -302,7 +317,7 @@ export const createScoringSlice: StateCreator<
       return {
         ...section,
         weight: {
-          ...section.weight,
+          ...omitObject(section.weight, "manuallySetAt"),
           percentage: newPercentage,
           maxPoints: calculateSectionMaxPoints(newPercentage, formMaxScore),
         },
@@ -311,6 +326,7 @@ export const createScoringSlice: StateCreator<
 
     const recalculated = recalculateAllWeights(updatedSections, formMaxScore);
     get().setSections(recalculated);
+    syncSectionsWeightUpdatedToYDoc(get(), recalculated.map((s) => s.id));
 
     recordHistory(get(), "normalizeSectionWeights", [], undefined);
   },
@@ -336,6 +352,7 @@ export const createScoringSlice: StateCreator<
       id: q.id,
       percentage: q.weight?.percentage ?? 0,
       enabled: q.weight?.enabled ?? false,
+      manuallySetAt: q.weight?.manuallySetAt,
     }));
 
     const normalizedWeights = normalizeWeightsAfterChange(
@@ -344,7 +361,7 @@ export const createScoringSlice: StateCreator<
       percentage
     );
 
-    // 2. Aplica pesos normalizados
+    // 2. Aplica pesos normalizados (percentage + trava manual)
     const updatedContent = section.content.map((item) => {
       if (!isFormQuestion(item)) return item;
 
@@ -360,15 +377,20 @@ export const createScoringSlice: StateCreator<
 
       const scoringType = getQuestionScoringType(item.questionType);
 
-      return {
+      const withPercentage: FormQuestion = {
         ...item,
         weight: {
+          ...omitObject(item.weight, "manuallySetAt"),
           enabled: true,
           percentage: newPercentage,
-          maxPoints,
           scoringType,
+          ...(normalized.manuallySetAt !== undefined
+            ? { manuallySetAt: normalized.manuallySetAt }
+            : {}),
         },
-      } as FormQuestion;
+      };
+
+      return applyQuestionMaxPoints(withPercentage, maxPoints);
     });
 
     // 3. Fix rounding errors
@@ -388,18 +410,21 @@ export const createScoringSlice: StateCreator<
       const fixedWeight = fixed.find((w) => w.id === item.id);
       if (!fixedWeight || !item.weight?.enabled) return item;
 
-      return {
+      const withPercentage: FormQuestion = {
         ...item,
         weight: {
           ...item.weight,
           percentage: fixedWeight.percentage,
-          maxPoints: calculateQuestionMaxPoints(
-            fixedWeight.percentage,
-            sectionPercentage,
-            formMaxScore
-          ),
         },
-      } as FormQuestion;
+      };
+
+      const maxPoints = calculateQuestionMaxPoints(
+        fixedWeight.percentage,
+        sectionPercentage,
+        formMaxScore
+      );
+
+      return applyQuestionMaxPoints(withPercentage, maxPoints);
     });
 
     get().updateSection(sectionId, { content: finalContent });
@@ -428,23 +453,29 @@ export const createScoringSlice: StateCreator<
     const scoringType = getQuestionScoringType(question.questionType);
 
     // Habilita peso na questão
-    const withNewWeight = section.content.map((item) =>
-      item.id === questionId && isFormQuestion(item)
-        ? {
-            ...item,
-            weight: {
-              enabled: true,
-              percentage: defaultPercentage,
-              maxPoints: calculateQuestionMaxPoints(
-                defaultPercentage,
-                sectionPercentage,
-                formMaxScore
-              ),
-              scoringType,
-            },
-          }
-        : item
-    );
+    const withNewWeight = section.content.map((item) => {
+      if (item.id !== questionId || !isFormQuestion(item)) return item;
+
+      const baseWeight = item.weight
+        ? omitObject(item.weight, "manuallySetAt")
+        : {};
+
+      const withPercentage: FormQuestion = {
+        ...item,
+        weight: {
+          maxPoints: item.weight?.maxPoints ?? 0,
+          ...baseWeight,
+          enabled: true,
+          percentage: defaultPercentage,
+          scoringType,
+        },
+      };
+
+      return applyQuestionMaxPoints(
+        withPercentage,
+        calculateQuestionMaxPoints(defaultPercentage, sectionPercentage, formMaxScore),
+      );
+    });
 
     // Distribui igualmente
     const questionsAsWeightItems: WeightItem[] = withNewWeight
@@ -463,18 +494,18 @@ export const createScoringSlice: StateCreator<
       if (!isFormQuestion(item) || !item.weight?.enabled) return item;
 
       const newPercentage = equalWeights[weightIndex++];
-      return {
+      const withPercentage: FormQuestion = {
         ...item,
         weight: {
-          ...item.weight,
+          ...omitObject(item.weight, "manuallySetAt"),
           percentage: newPercentage,
-          maxPoints: calculateQuestionMaxPoints(
-            newPercentage,
-            sectionPercentage,
-            formMaxScore
-          ),
         },
-      } as FormQuestion;
+      };
+
+      return applyQuestionMaxPoints(
+        withPercentage,
+        calculateQuestionMaxPoints(newPercentage, sectionPercentage, formMaxScore),
+      );
     });
 
     get().updateSection(sectionId, { content: finalContent });
@@ -534,18 +565,18 @@ export const createScoringSlice: StateCreator<
       if (!isFormQuestion(item) || !item.weight?.enabled) return item;
 
       const newPercentage = equalWeights[weightIndex++];
-      return {
+      const withPercentage: FormQuestion = {
         ...item,
         weight: {
-          ...item.weight,
+          ...omitObject(item.weight, "manuallySetAt"),
           percentage: newPercentage,
-          maxPoints: calculateQuestionMaxPoints(
-            newPercentage,
-            sectionPercentage,
-            formMaxScore,
-          ),
         },
-      } as FormQuestion;
+      };
+
+      return applyQuestionMaxPoints(
+        withPercentage,
+        calculateQuestionMaxPoints(newPercentage, sectionPercentage, formMaxScore),
+      );
     });
 
     get().updateSection(sectionId, { content: finalContent });
@@ -557,7 +588,10 @@ export const createScoringSlice: StateCreator<
     const section = get().getSectionById(sectionId);
     if (!section) return;
 
-    const recalculated = distributeSectionQuestionWeights(section);
+    const formSettings = get().settings.settings;
+    const formMaxScore = getFormSettingsMaxScore(formSettings);
+
+    const recalculated = distributeSectionQuestionWeights(section, formMaxScore);
     get().updateSection(sectionId, recalculated);
 
     recordHistory(get(), "distributeSectionQuestionWeightsEqually", [sectionId], undefined);
@@ -744,7 +778,8 @@ export const createScoringSlice: StateCreator<
   },
 
   validateScoring: () => {
-    const formData = get().formData;
+    const state = get();
+    const formData = state.formData;
     if (!formData) {
       return {
         isValid: false,
@@ -753,7 +788,13 @@ export const createScoringSlice: StateCreator<
       };
     }
 
-    return validateFormScoring(formData);
+    const effectiveForm = withEffectiveScoring(
+      formData,
+      state.settings.settings,
+      state.scoring.config,
+    );
+
+    return validateFormScoring(effectiveForm);
   },
 
   // ========== CHOICE OPTION WEIGHTS ==========

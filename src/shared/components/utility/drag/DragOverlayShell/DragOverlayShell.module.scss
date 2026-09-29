@@ -1,0 +1,6 @@
+.shell {
+  cursor: grabbing !important;
+  pointer-events: none;
+  z-index: $z-index-drag-item;
+  opacity: 0.7;
+}

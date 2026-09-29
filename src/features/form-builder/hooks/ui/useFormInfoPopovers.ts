@@ -1,12 +1,20 @@
 // src/features/form-builder/hooks/useFormInfoPopovers.ts
 import { useMemo } from "react";
 import { FormStatus } from "@/features/form/types/form.types";
-import { CompactCollaborator } from "@/features/user/types/user.types";
 import { useFormPopovers } from "../../contexts/FormPopoversContext";
 import { useCurrentBuildForm } from "../../contexts/CurrentBuildFormContext";
+import { useFormBuilderYjs } from "../../contexts/FormBuilderYjsContext";
+import type { CollaborationActor } from "@/shared/types/collaboration/collaboration.types";
+
+export interface FormPopoverProjectItem {
+  id: string;
+  name: string;
+  avatarUrl: string | null;
+}
 
 interface FormPopoverData {
   type: "single" | "event";
+  formId: string;
   formImage?: string;
   title: string;
   description?: string;
@@ -15,19 +23,19 @@ interface FormPopoverData {
   questionsCount: number;
   responsesCount: number;
   status: FormStatus;
+  eventId?: string;
   eventName?: string;
   eventDate?: string;
   eventImage?: string;
   eventLocation?: string;
-  projectName?: string;
-  projectImage?: string;
-  activeCollaborators?: CompactCollaborator[];
+  projects?: FormPopoverProjectItem[];
+  activeActors?: CollaborationActor[];
 }
 
 export const useFormInfoPopovers = () => {
-  const { singleFormPopover, eventFormPopover } = useFormPopovers();
-  const { currentForm, relatedEvent, relatedProject, activeCollaborators, isLoading } =
-    useCurrentBuildForm();
+  const { singleFormPopover, eventFormPopover, editFormInfoPanel } = useFormPopovers();
+  const { currentForm, relatedEvent, isLoading } = useCurrentBuildForm();
+  const { activeActors } = useFormBuilderYjs();
 
   // Calcula a quantidade de itens na seção
   const questionsCount = useMemo(() => {
@@ -46,6 +54,7 @@ export const useFormInfoPopovers = () => {
 
     const baseData: FormPopoverData = {
       type: currentForm.type,
+      formId: currentForm.id,
       formImage: (currentForm)?.formSnapshotUrl ?? undefined, // adapta se seu formData tem image.url
       title: currentForm.title,
       description: currentForm.description,
@@ -59,22 +68,23 @@ export const useFormInfoPopovers = () => {
     if (currentForm.type === "event") {
       return {
         ...baseData,
+        eventId: currentForm.eventId,
         eventName: relatedEvent?.name,
         eventDate: relatedEvent?.period?.startDate,
         eventImage: relatedEvent?.image?.url,
         eventLocation: relatedEvent?.location?.name,
-        projectName: relatedProject?.name,
-        projectImage: relatedProject?.image?.url,
-        activeCollaborators: activeCollaborators ?? [],
+        projects: currentForm.projects ?? [],
+        activeActors,
       };
     }
 
     return baseData;
-  }, [currentForm, relatedEvent, relatedProject, activeCollaborators, questionsCount, responsesCount]);
+  }, [currentForm, relatedEvent, activeActors, questionsCount, responsesCount]);
 
   return {
     singleFormPopover,
     eventFormPopover,
+    editFormInfoPanel,
     formData,
     isLoading,
   };

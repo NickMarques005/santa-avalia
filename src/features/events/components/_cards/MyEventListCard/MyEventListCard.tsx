@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import clsx from "clsx";
 import styles from "./MyEventListCard.module.scss";
 import { MyEventListCardProps } from "./types";
 import images from "@/shared/utils/ui/images/images";
 import MyEventCardDropdown from "../shared/MyEventCardDropdown";
+import ManageMyEventInlineFloatingPanel from "@/features/events/components/ManageMyEventInlineFloatingPanel";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import CardLink from "@/shared/components/controls/toggle/link/CardLink";
 import AppEventStatusBadge from "@/shared/components/primitives/badge/AppEventStatusBadge";
@@ -22,6 +23,8 @@ import {
 } from "@/features/events/helpers/eventData.helpers";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { getEventEditPath } from "@/shared/constants/paths/app/event/eventPaths";
+import { useAppEventCardActions } from "@/features/events/hooks/useAppEventCardActions";
+import SaveEventButton from "@/features/events/components/SaveEventButton";
 
 const MyEventListCard: React.FC<MyEventListCardProps> = ({
   event,
@@ -38,10 +41,14 @@ const MyEventListCard: React.FC<MyEventListCardProps> = ({
   );
   const hasPending = !!event.pendingEvaluations && event.pendingEvaluations > 0;
   const hasAlerts = !!event.alertCount && event.alertCount > 0;
+  const canEditEvent = event.isUserOrganizer || event.canEditEvent || false;
+  const { handleEventCardAction } = useAppEventCardActions();
+  const [isManagePanelOpen, setIsManagePanelOpen] = useState(false);
 
   return (
+    <>
     <CardLink
-      to={event.slug ? getEventEditPath(event.slug) : "#"}
+      to={event.id ? getEventEditPath(event.id) : "#"}
       linkLabel={`Gerenciar evento ${event.name}`}
       className={clsx(styles.cardArticle, isSketch && styles.sketch)}
       cardBodyClassName={styles.card}
@@ -51,29 +58,38 @@ const MyEventListCard: React.FC<MyEventListCardProps> = ({
           className={styles.actionsGroup}
           onClick={(e) => e.stopPropagation()}
         >
-          <div
-            className={clsx(
-              styles.actionIcon,
-              event.isPublished
-                ? styles.actionIconClickable
-                : styles.actionIconStatic,
-            )}
-          >
-            {event.isPublished ? (
+          <div className={clsx(styles.actionIcon, styles.actionIconClickable)}>
+            <SaveEventButton id={event.id} isSaved={event.isSaved} />
+          </div>
+          {event.isPublished ? (
+            <div
+              className={clsx(styles.actionIcon, styles.actionIconStatic)}
+            >
               <LuCalendar
                 size={18}
                 color="currentColor"
                 aria-label="Ver evento público"
               />
-            ) : (
-              <LuPencil size={18} color="currentColor" aria-label="Rascunho" />
-            )}
-          </div>
+            </div>
+          ) : (
+            canEditEvent && (
+              <button
+                type="button"
+                className={clsx(styles.actionIcon, styles.actionIconClickable)}
+                aria-label="Editar evento"
+                onClick={() => setIsManagePanelOpen(true)}
+                style={{ padding: 0, font: "inherit" }}
+              >
+                <LuPencil size={18} color="currentColor" />
+              </button>
+            )
+          )}
           <div className={clsx(styles.actionIcon, styles.actionIconClickable)}>
             <MyEventCardDropdown
               event={event}
               currentUser={currentUser}
               buttonScheme={"neutral"}
+              onAction={handleEventCardAction}
             />
           </div>
         </div>
@@ -104,6 +120,7 @@ const MyEventListCard: React.FC<MyEventListCardProps> = ({
 
           <AppEventStatusBadge
             status={event.status}
+            isArchived={event.isArchived}
             className={styles.statusBadgePosition}
           />
 
@@ -192,6 +209,13 @@ const MyEventListCard: React.FC<MyEventListCardProps> = ({
         )}
       </div>
     </CardLink>
+
+    <ManageMyEventInlineFloatingPanel
+      event={event}
+      isOpen={isManagePanelOpen}
+      onClose={() => setIsManagePanelOpen(false)}
+    />
+    </>
   );
 };
 

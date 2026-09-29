@@ -8,6 +8,7 @@
   border: 1px solid #e5e7eb;
   border-radius: 10px;
   cursor: pointer;
+  overflow: hidden;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 
   &:hover {
@@ -22,6 +23,16 @@
 
 .unread {
   background: #fafbff;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--unread-accent, #{$color-primary});
+  }
 }
 
 .header {
@@ -42,7 +53,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #ef4444;
+  background: var(--unread-accent, #{$color-primary});
   flex-shrink: 0;
 }
 

@@ -8,6 +8,17 @@
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     min-height: 7rem;
     gap: 1rem;
+
+    @include is-tablet-large-down {
+        padding: 1.2rem 1rem;
+    }
+
+    @include is-tablet-down {
+        border-radius: 0px;
+        padding: 1.75rem 1rem;
+        min-height: 5.8rem;
+        align-items: flex-end;
+    }
 }
 
 .infoContainer {
@@ -26,7 +37,7 @@
     }
 
     @include is-tablet-large-down {
-        font-size: 22px;
+        font-size: 20px;
     }
 }
 

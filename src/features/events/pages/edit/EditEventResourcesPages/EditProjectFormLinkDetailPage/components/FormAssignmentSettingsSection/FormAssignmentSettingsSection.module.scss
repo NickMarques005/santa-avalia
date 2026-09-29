@@ -1,0 +1,21 @@
+.settingsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.settingItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.settingLabel {
+  font-size: 0.75rem;
+  color: #848891;
+}
+
+.settingValue {
+  font-size: 0.875rem;
+  font-weight: 500;
+}

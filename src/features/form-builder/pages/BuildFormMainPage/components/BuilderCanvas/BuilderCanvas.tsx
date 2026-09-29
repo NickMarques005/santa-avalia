@@ -14,12 +14,19 @@ import AddSectionButton from "../AddSectionButton";
 import BuilderFormList from "../BuilderFormList";
 import useScrollToTop from "@/shared/hooks/ui/scroll/useScrollToTop";
 import DropTrashCan from "../../../../components/drop/DropTrashCan";
+import { useBuilderMarqueeSelection } from "@/features/form-builder/hooks/builder-selection/useBuilderMarqueeSelection";
+import { useIsTouchMobileDevice } from "@/shared/hooks/ui/useIsTouchMobileDevice";
+import MarqueeSelectionBox from "@/shared/components/utility/selection/MarqueeSelectionBox";
+import BuilderFloatingSaveBadge from "../BuilderFloatingSaveBadge";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import RemoteDragStackOverlay from "../../../../components/collaboration/RemoteDragStackOverlay";
 
 const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
   themeColor = "blue",
 }) => {
   // Ref para o container de scroll
   const canvasRef = useRef<HTMLDivElement>(null);
+  const { isLaptopDown } = useResponsive();
 
   // Store
   const header = useFormBuilderStore((s) => s.formData?.header);
@@ -35,6 +42,13 @@ const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
   const { cleanupContent, cleanupSections } = useFormBuilderCollapse();
   const clipboardMenu = useBuilderClipboardMenu();
   const { setCanvasRef, isDraggingFromToolbox } = useBuilderDnd();
+  // Em touch, o marquee selection (arrastar pra selecionar por retângulo)
+  // confunde com o gesto de scroll - fica desativado, e a seleção múltipla
+  // mobile passa só pelo long press (ver useMobileEditSelectionGesture).
+  const isMobileDevice = useIsTouchMobileDevice();
+  const { rect: marqueeRect } = useBuilderMarqueeSelection(canvasRef, {
+    disabled: isMobileDevice,
+  });
 
   const scrollContainerAttrs = createBuilderScrollContainerAttributes();
 
@@ -69,7 +83,16 @@ const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
       <div
         ref={canvasRef}
         className={clsx(styles.canvas, "theme-canvas-bg")}
-        onContextMenu={clipboardMenu.handleCanvasContextMenu}
+        onContextMenu={(e) => {
+          // Mesmo motivo dos cards (BuilderContentItemBaseCard/
+          // BuilderSectionCard): em touch, o menu de contexto flutuante
+          // (área vazia do canvas) funciona mal em telas pequenas.
+          if (isMobileDevice) {
+            e.preventDefault();
+            return;
+          }
+          clipboardMenu.handleCanvasContextMenu(e);
+        }}
         {...scrollContainerAttrs}
       >
         {sections.length === 0 ? (
@@ -95,10 +118,24 @@ const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
             <AddSectionButton onClick={addNewSectionToEnd} />
           </div>
         )}
+
+        <MarqueeSelectionBox rect={marqueeRect} themeColor={themeColor} />
+
+        {/* Stack de drag remoto (Fase 3) — indicador de "outro usuário está
+            arrastando isto agora", perto do cursor de quem arrasta. Montado
+            AQUI DENTRO (não no nível da página) de propósito: precisa ser
+            filho deste mesmo container com scroll pra ficar preso/recortado
+            nos limites do canvas (`overflow-y: auto`), em vez de sobrepor
+            header/toolbar/toolbox como um portal fixed faria. */}
+        <RemoteDragStackOverlay />
       </div>
 
       {/* Lixeira para cancelar drag de toolbox */}
       <DropTrashCan isVisible={isDraggingFromToolbox} themeColor={themeColor} />
+
+      {/* Badge flutuante de status de salvamento — telas <= laptop, onde não
+      há espaço no header para o badge inline (ver FormBuilderWorkspaceHeader) */}
+      {isLaptopDown && <BuilderFloatingSaveBadge />}
     </>
   );
 };

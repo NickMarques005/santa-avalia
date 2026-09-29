@@ -1,8 +1,34 @@
-import type { FormBuilderStore } from "../types";
+import type { FormBuilderStore, UISlice } from "../types";
 import type {
   Form,
   FormSection,
 } from "@/features/form/types/form.types";
+
+/**
+ * HELPER: Flags de dirty para mutações de sections/content.
+ *
+ * Em forms `type:"event"` essa estrutura já sincroniza pro Y.Doc a cada
+ * mutação (`yjsSync.middleware.ts`) e persiste via WebSocket + IndexedDB
+ * (RDN Completo §4/§7) — nunca entra no PATCH REST (`persistence.actions.ts`
+ * exclui `sections` do payload pra `event`, e `triggerFormBuilderAutoSave`
+ * pula o autosave REST pra mudança estrutural em form `event`). Forçar
+ * `isDirty`/`hasUnsavedChanges` pra `true` nesse caso deixava o aviso de
+ * "dados não salvos" (`UnsavedDataProvider`) preso pra sempre: nada nunca
+ * dispara o PATCH que resetaria essas flags. Por isso aqui simplesmente
+ * preserva o valor atual (uma mudança já não-REST não pode "sujar" nem
+ * "limpar" esse estado) — se já havia uma edição REST pendente (título,
+ * settings, etc.), continua true até o autosave dela resolver; se não havia
+ * nenhuma, permanece false, refletindo a realidade (Yjs já cobriu).
+ *
+ * Em `type:"single"` mantém o comportamento de sempre: força `true`, já que
+ * é o único jeito de persistir a estrutura (não tem Yjs cobrindo nada).
+ */
+export const structuralDirtyFlags = (
+  state: FormBuilderStore
+): Pick<UISlice, "isDirty" | "hasUnsavedChanges"> =>
+  state.formData?.type === "event"
+    ? { isDirty: state.ui.isDirty, hasUnsavedChanges: state.ui.hasUnsavedChanges }
+    : { isDirty: true, hasUnsavedChanges: true };
 
 /**
  * HELPER CENTRALIZADO: Sincroniza sections com formData
@@ -47,8 +73,7 @@ export const updateStateWithSections = (
     },
     ui: {
       ...state.ui,
-      isDirty: true,
-      hasUnsavedChanges: true,
+      ...structuralDirtyFlags(state),
     },
     ...additionalUpdates,
   };

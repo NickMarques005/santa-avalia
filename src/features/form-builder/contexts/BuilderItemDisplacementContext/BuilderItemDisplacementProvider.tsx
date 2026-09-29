@@ -2,6 +2,7 @@ import React, { useCallback, useMemo } from "react";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { BuilderItemDisplacementContext } from "./BuilderItemDisplacementContext";
 import { BuilderItemDisplacementContextValue, BuilderItemDisplacementProviderProps } from "./types";
+import { scrollBuilderItemIntoView } from "../../helpers/builder/builderDataAttributes.helper";
 
 const BuilderItemDisplacementProvider: React.FC<BuilderItemDisplacementProviderProps> = ({ children }) => {
 
@@ -13,6 +14,7 @@ const BuilderItemDisplacementProvider: React.FC<BuilderItemDisplacementProviderP
 
   const selectedQuestionOption = useFormBuilderStore((s) => s.ui.selectedQuestionOption);
   const hasOptionSelected = selectedQuestionOption !== null;
+  const selectedItem = useFormBuilderStore((s) => s.ui.selectedItem);
 
   const canMoveItemUp = useFormBuilderStore((s) =>
     s.ui.selectedQuestionOption !== null
@@ -35,15 +37,29 @@ const BuilderItemDisplacementProvider: React.FC<BuilderItemDisplacementProviderP
     if (hasOptionSelected) {
       return moveSelectedQuestionOptionUp();
     }
-    return moveSelectedItemUp();
-  }, [hasOptionSelected, moveSelectedQuestionOptionUp, moveSelectedItemUp]);
+    moveSelectedItemUp();
+    if (selectedItem) {
+      requestAnimationFrame(() =>
+        scrollBuilderItemIntoView(selectedItem.id, selectedItem.type, {
+          block: "nearest",
+        })
+      );
+    }
+  }, [hasOptionSelected, moveSelectedQuestionOptionUp, moveSelectedItemUp, selectedItem]);
 
   const moveItemDown = useCallback(() => {
     if (hasOptionSelected) {
       return moveSelectedQuestionOptionDown();
     }
-    return moveSelectedItemDown();
-  }, [hasOptionSelected, moveSelectedQuestionOptionDown, moveSelectedItemDown]);
+    moveSelectedItemDown();
+    if (selectedItem) {
+      requestAnimationFrame(() =>
+        scrollBuilderItemIntoView(selectedItem.id, selectedItem.type, {
+          block: "nearest",
+        })
+      );
+    }
+  }, [hasOptionSelected, moveSelectedQuestionOptionDown, moveSelectedItemDown, selectedItem]);
 
   const moveOptionUp = useCallback(() => {
     return moveSelectedQuestionOptionUp();

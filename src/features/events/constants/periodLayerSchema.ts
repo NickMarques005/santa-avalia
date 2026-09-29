@@ -1,10 +1,32 @@
 import { z } from "zod";
 
+// Espelha SlotMeta (src/shared/types/features/period/period.types.ts) — mesmo
+// schema usado no fluxo de edição (editPeriodLayerSchema.ts), replicado aqui
+// porque o fluxo de criação descartava esses campos silenciosamente (bug
+// pré-existente, corrigido junto com o ajuste de effectiveStartDate/
+// effectiveEndDate).
+const slotMetaSchema = z
+  .object({
+    title: z.string().nullable().optional(),
+    description: z.string().nullable().optional(),
+    location: z.string().nullable().optional(),
+    isVirtual: z.boolean().nullable().optional(),
+  })
+  .nullable()
+  .optional();
+
 // Single / Daily / Weekly slots
 const baseSlot = z.object({
   id: z.string(),
   startTime: z.string(), // "HH:mm"
   endTime: z.string(),
+  timezone: z.string().nullable().optional(),
+  effectiveStartDate: z.string().nullable().optional(),
+  effectiveEndDate: z.string().nullable().optional(),
+  interval: z.number().nullable().optional(),
+  excludedDates: z.array(z.string()).nullable().optional(),
+  includedDates: z.array(z.string()).nullable().optional(),
+  meta: slotMetaSchema,
 });
 
 const singleSlot = baseSlot.extend({
@@ -49,6 +71,38 @@ export const periodSchema = periodSchemaBase.superRefine((data, ctx) => {
       message: "Data de fim deve ser igual ou posterior à data de início",
     });
   }
+
+  data.slots.forEach((slot, idx) => {
+    if (slot.recurrence !== "daily") return;
+    const effStart = slot.effectiveStartDate
+      ? Date.parse(slot.effectiveStartDate)
+      : NaN;
+    const effEnd = slot.effectiveEndDate
+      ? Date.parse(slot.effectiveEndDate)
+      : NaN;
+
+    if (!isNaN(effStart) && !isNaN(effEnd) && effStart > effEnd) {
+      ctx.addIssue({
+        path: ["slots", idx, "effectiveEndDate"],
+        code: z.ZodIssueCode.custom,
+        message: "Vigência final deve ser igual ou posterior à vigência inicial",
+      });
+    }
+    if (!isNaN(effStart) && !isNaN(s) && effStart < s) {
+      ctx.addIssue({
+        path: ["slots", idx, "effectiveStartDate"],
+        code: z.ZodIssueCode.custom,
+        message: "Vigência inicial não pode ser anterior ao início do período",
+      });
+    }
+    if (!isNaN(effEnd) && !isNaN(e) && effEnd > e) {
+      ctx.addIssue({
+        path: ["slots", idx, "effectiveEndDate"],
+        code: z.ZodIssueCode.custom,
+        message: "Vigência final não pode ser posterior ao fim do período",
+      });
+    }
+  });
 });
 
 export type PeriodSchemaBase = z.infer<typeof periodSchemaBase>;

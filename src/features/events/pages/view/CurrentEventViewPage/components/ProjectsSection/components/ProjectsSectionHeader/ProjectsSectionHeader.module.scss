@@ -1,0 +1,59 @@
+$red-600: #c8102e;
+$wine-700: #9b1226;
+
+.pageCounter {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6b7280;
+    margin-right: 0.2rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.navButton {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 1px solid rgba(26, 21, 23, 0.12);
+    background: #ffffff;
+    color: #4b5563;
+    transition: opacity 150ms ease, transform 150ms ease, color 150ms ease,
+        border-color 150ms ease, background-color 150ms ease;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-1px);
+        color: $red-600;
+        border-color: rgba(200, 16, 46, 0.4);
+        background: #fff7f8;
+    }
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $red-600;
+        outline-offset: 2px;
+    }
+}
+
+// "Próximos": ação principal do par, em vinho
+.navButtonPrimary {
+    color: $wine-700;
+    border-color: rgba(155, 18, 38, 0.28);
+}
+
+@include is-mobile-down {
+    .navButton {
+        width: 30px;
+        height: 30px;
+    }
+
+    .pageCounter {
+        font-size: 0.76rem;
+    }
+}

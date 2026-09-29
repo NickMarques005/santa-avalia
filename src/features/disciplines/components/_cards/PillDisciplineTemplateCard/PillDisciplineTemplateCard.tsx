@@ -36,7 +36,7 @@ const PillDisciplineTemplateCard: React.FC<PillDisciplineTemplateCardProps> = ({
     >
       <div className={styles.left}>
         <div className={styles.iconWrapper}>
-          <div className={styles.icon}>
+          <div className={clsx(styles.icon, !avatarUrl && styles.iconFallback)}>
             {avatarUrl ? (
               <img src={avatarUrl} alt={name} className={styles.avatar} />
             ) : (

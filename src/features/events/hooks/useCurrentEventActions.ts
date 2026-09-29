@@ -1,39 +1,34 @@
 import { useCallback } from "react";
 import { useEventNavigation } from "@/shared/hooks/navigation/nav-types/useEventNavigation";
+import { useEventShare } from "@/features/events/hooks/useEventShare";
 
 interface UseCurrentEventActionsParams {
-  eventSlug?: string | null;
   eventId?: string | null;
+  eventName?: string | null;
+  eventShortDescription?: string | null;
 }
 
 export function useCurrentEventActions({
-  eventSlug,
   eventId,
+  eventName,
+  eventShortDescription,
 }: UseCurrentEventActionsParams) {
-  const { navigateToEventView, navigateToEventEditSub } = useEventNavigation();
+  const { navigateToEventView } = useEventNavigation();
+  const { shareEvent } = useEventShare();
 
   const handleVisualize = useCallback(() => {
-    if (!eventSlug) return;
-    navigateToEventView(eventSlug);
-  }, [navigateToEventView, eventSlug]);
-
-  const handleEdit = useCallback(() => {
-    if (!eventSlug) return;
-    // Navega para a sub-rota de informações do evento
-    navigateToEventEditSub(eventSlug, "INFO");
-  }, [navigateToEventEditSub, eventSlug]);
+    if (!eventId) return;
+    navigateToEventView(eventId);
+  }, [navigateToEventView, eventId]);
 
   const handleShare = useCallback(() => {
-    if (!eventSlug) return;
-    // TODO: abrir modal de compartilhamento
-    console.log("[useCurrentEventActions] share", { eventSlug });
-  }, [eventSlug]);
-
-  const handleDuplicate = useCallback(() => {
-    if (!eventId) return;
-    // TODO: chamar serviço de duplicação e redirecionar para o novo evento
-    console.log("[useCurrentEventActions] duplicate", { eventId });
-  }, [eventId]);
+    if (!eventId || !eventName) return;
+    void shareEvent({
+      id: eventId,
+      name: eventName,
+      shortDescription: eventShortDescription,
+    });
+  }, [eventId, eventName, eventShortDescription, shareEvent]);
 
   const handleExport = useCallback(() => {
     if (!eventId) return;
@@ -41,26 +36,15 @@ export function useCurrentEventActions({
     console.log("[useCurrentEventActions] export", { eventId });
   }, [eventId]);
 
-  // Ações destrutivas — disponíveis apenas na página de Informações, não no header
-  const handleArchive = useCallback(() => {
-    if (!eventId) return;
-    // TODO: abrir modal de confirmação antes de arquivar
-    console.log("[useCurrentEventActions] archive", { eventId });
-  }, [eventId]);
-
-  const handleDelete = useCallback(() => {
-    if (!eventId) return;
-    // TODO: abrir modal de confirmação com digitação do nome antes de excluir
-    console.log("[useCurrentEventActions] delete", { eventId });
-  }, [eventId]);
-
-  // Handler para o ActionDropdown do header (sem ações destrutivas)
+  // Handler para o ActionDropdown do header — duplicate é interceptado antes
+  // de chegar aqui (CurrentEventEditHeaderContent/MobileCurrentEventEditHeader
+  // chamam useEditEventLifecycle().requestDuplicate diretamente, já que esse
+  // contexto só existe dentro da árvore de providers da rota de edição, não
+  // aqui em CurrentEventEditStructure — mesma razão de publish/unpublish já
+  // serem consumidos direto nesses componentes via useEditEventPublication()).
   const handleHeaderMoreAction = useCallback(
     (value: string) => {
       switch (value) {
-        case "duplicate":
-          handleDuplicate();
-          break;
         case "export":
           handleExport();
           break;
@@ -68,41 +52,13 @@ export function useCurrentEventActions({
           console.warn("[useCurrentEventActions] ação desconhecida:", value);
       }
     },
-    [handleDuplicate, handleExport],
-  );
-
-  // Handler completo para a página de Informações (inclui ações destrutivas)
-  const handleInfoPageMoreAction = useCallback(
-    (value: string) => {
-      switch (value) {
-        case "duplicate":
-          handleDuplicate();
-          break;
-        case "export":
-          handleExport();
-          break;
-        case "archive":
-          handleArchive();
-          break;
-        case "delete":
-          handleDelete();
-          break;
-        default:
-          console.warn("[useCurrentEventActions] ação desconhecida:", value);
-      }
-    },
-    [handleDuplicate, handleExport, handleArchive, handleDelete],
+    [handleExport],
   );
 
   return {
     handleVisualize,
-    handleEdit,
     handleShare,
-    handleDuplicate,
     handleExport,
-    handleArchive,
-    handleDelete,
     handleHeaderMoreAction,
-    handleInfoPageMoreAction,
   };
 }

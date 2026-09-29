@@ -3,10 +3,10 @@ import { Controller, useFormContext } from "react-hook-form";
 import TextField from "@mui/material/TextField";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
-import { FullEventSettingsSchemaType } from "@/features/events/constants/editEventSchema";
+import { EventSettings } from "@/features/events/types/event.settings.types";
 
 export const SettingEvaluationAnonymous: React.FC = () => {
-  const { control } = useFormContext<FullEventSettingsSchemaType>();
+  const { control } = useFormContext<EventSettings>();
   return (
     <Controller
       control={control}
@@ -36,7 +36,7 @@ export const SettingEvaluationAnonymous: React.FC = () => {
 };
 
 export const SettingEvaluationFeedbackPublic: React.FC = () => {
-  const { control } = useFormContext<FullEventSettingsSchemaType>();
+  const { control } = useFormContext<EventSettings>();
   return (
     <Controller
       control={control}
@@ -66,7 +66,7 @@ export const SettingEvaluationFeedbackPublic: React.FC = () => {
 };
 
 export const SettingEvaluationMultipleRounds: React.FC = () => {
-  const { control } = useFormContext<FullEventSettingsSchemaType>();
+  const { control } = useFormContext<EventSettings>();
   return (
     <Controller
       control={control}

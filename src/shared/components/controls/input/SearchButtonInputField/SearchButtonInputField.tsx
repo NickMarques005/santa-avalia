@@ -23,6 +23,7 @@ const SearchButtonInputField: React.FC<SearchButtonInputFieldProps> = (
     variant = "filled",
     inputSize = "md",
     className,
+    buttonClassName,
     ...inputRest
   } = props;
   const appliedSize = inputSize;
@@ -76,9 +77,11 @@ const SearchButtonInputField: React.FC<SearchButtonInputFieldProps> = (
 
       <button
         type={buttonType}
-        className={clsx(styles.searchButton, {
-          [styles.disabled]: disabled,
-        })}
+        className={clsx(
+          styles.searchButton,
+          { [styles.disabled]: disabled },
+          buttonClassName,
+        )}
         onClick={() => !disabled && onSearch?.()}
         aria-label={buttonAriaLabel}
         disabled={disabled}

@@ -1,0 +1,26 @@
+// Fica fora do fluxo/viewport — nunca deve ser visível nem afetar o layout
+// do workspace. Largura fixa pra thumbnail sempre sair com as mesmas
+// proporções, independente do viewport de quem está editando.
+.offscreenTarget {
+  position: fixed;
+  top: 0;
+  left: -99999px;
+  width: 900px;
+  pointer-events: none;
+
+  // Congela qualquer animação de entrada (framer-motion) no estado final —
+  // sem isso a captura poderia pegar um frame intermediário (opacity/transform
+  // em transição). framer-motion aplica esses valores via inline style, então
+  // só uma regra com !important consegue sobrepor.
+  //
+  // Zera também box-shadow: em elementos com border-radius + overflow:hidden
+  // (titleCard, headerTitleCard etc.), o html2canvas-pro renderiza a sombra
+  // como uma linha cinza sólida colada na borda do card inteiro em vez do
+  // dropshadow suave visto no navegador — artefato do motor de captura, não
+  // do CSS em si.
+  :global(*) {
+    opacity: 1 !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}

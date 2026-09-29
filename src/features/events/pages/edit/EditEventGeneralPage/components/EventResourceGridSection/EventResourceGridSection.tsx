@@ -24,7 +24,7 @@ interface StatCardConfig {
   trend: string;
   icon: IconType;
   variant: DefaultStatVariant;
-  buildTo: (slug: string) => string;
+  buildTo: (id: string) => string;
 }
 
 // TODO: substituir por dados reais via React Query quando backend estiver pronto
@@ -36,7 +36,7 @@ const CARD_CONFIGS: StatCardConfig[] = [
     trend: "+3 esta semana",
     icon: RiFolderOpenFill,
     variant: "red",
-    buildTo: (slug) => getCompleteResourcePath(slug, "PROJECTS"),
+    buildTo: (id) => getCompleteResourcePath(id, "PROJECTS"),
   },
   {
     title: "Formulários",
@@ -45,8 +45,8 @@ const CARD_CONFIGS: StatCardConfig[] = [
     trend: "+12 hoje",
     icon: FaFileLines,
     variant: "blue",
-    buildTo: (slug) =>
-      CompleteCurrentEventEditPaths.RESOURCES.replace(":slug", slug),
+    buildTo: (id) =>
+      CompleteCurrentEventEditPaths.RESOURCES.replace(":id", id),
   },
   {
     title: "Disciplinas",
@@ -55,7 +55,7 @@ const CARD_CONFIGS: StatCardConfig[] = [
     trend: "Sem alterações",
     icon: FaBookBookmark,
     variant: "wine",
-    buildTo: (slug) => getCompleteResourcePath(slug, "DISCIPLINES"),
+    buildTo: (id) => getCompleteResourcePath(id, "DISCIPLINES"),
   },
   {
     title: "Avaliações",
@@ -64,7 +64,7 @@ const CARD_CONFIGS: StatCardConfig[] = [
     trend: "+1 este mês",
     icon: FaStar,
     variant: "orange",
-    buildTo: (slug) => getCompleteResourcePath(slug, "EVALUATIONS"),
+    buildTo: (id) => getCompleteResourcePath(id, "EVALUATIONS"),
   },
   {
     title: "Membros",
@@ -73,8 +73,8 @@ const CARD_CONFIGS: StatCardConfig[] = [
     trend: "+2 esta semana",
     icon: HiUserGroup,
     variant: "teal",
-    buildTo: (slug) =>
-      CompleteCurrentEventEditPaths.MEMBERS.replace(":slug", slug),
+    buildTo: (id) =>
+      CompleteCurrentEventEditPaths.MEMBERS.replace(":id", id),
   },
   {
     title: "Tarefas",
@@ -83,13 +83,13 @@ const CARD_CONFIGS: StatCardConfig[] = [
     trend: "+2 hoje",
     icon: FaListCheck,
     variant: "purple",
-    buildTo: (slug) =>
-      CompleteCurrentEventEditPaths.TASKS.replace(":slug", slug),
+    buildTo: (id) =>
+      CompleteCurrentEventEditPaths.TASKS.replace(":id", id),
   },
 ];
 
 const EventResourceGridSection: React.FC<EventResourceGridSectionProps> = ({
-  eventSlug,
+  eventId,
 }) => {
   const { isMobileLargeDown } = useResponsive();
 
@@ -105,7 +105,7 @@ const EventResourceGridSection: React.FC<EventResourceGridSectionProps> = ({
             trend={card.trend}
             icon={card.icon}
             variant={card.variant}
-            to={card.buildTo(eventSlug)}
+            to={card.buildTo(eventId)}
           />
         ))}
       </div>
@@ -124,7 +124,7 @@ const EventResourceGridSection: React.FC<EventResourceGridSectionProps> = ({
             trend={card.trend}
             icon={card.icon}
             variant={card.variant}
-            to={card.buildTo(eventSlug)}
+            to={card.buildTo(eventId)}
           />
         ))}
       </div>

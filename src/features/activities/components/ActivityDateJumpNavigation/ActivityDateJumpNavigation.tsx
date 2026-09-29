@@ -11,7 +11,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import { useSelectDropdown } from "@/shared/components/overlay/dropdown/SelectDropdown/hooks/useSelectDropdown";
 import { useClickOutsideComponent } from "@/shared/hooks/ui/useClickOutsideComponent";
 import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
-import { useDropdownLayer } from "@/app/contexts/local/ui/DropdownLayerContext";
+import { useOverlayLayer } from "@/app/contexts/local/ui/OverlayLayerContext";
 import {
   activityPeriodUnitOptions,
   type ActivityPeriodUnit,
@@ -63,7 +63,7 @@ const ActivityDateJumpNavigation = ({
 }: ActivityDateJumpNavigationProps) => {
   const { open, toggleOpen, close, containerRef } = useSelectDropdown();
   const panelRef = useRef<HTMLDivElement>(null);
-  const { zIndex } = useDropdownLayer();
+  const { zIndex } = useOverlayLayer();
 
   const setTriggerRef = useCallback(
     (node: HTMLButtonElement | null) => {

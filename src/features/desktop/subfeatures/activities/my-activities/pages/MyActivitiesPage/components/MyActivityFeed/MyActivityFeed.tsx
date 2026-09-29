@@ -7,12 +7,20 @@ import { isMyActivityUnread } from "@/features/activities/helpers/myActivity.hel
 import TimelineDot from "@/shared/components/composition/timeline/TimelineDot";
 import ActivityIconWrap from "@/features/activities/components/ActivityIconWrap";
 import { RenderViewType } from "@/shared/types/controls/view.types";
-import GroupedGrid from "@/shared/components/display/grid/GroupedGrid";
-import GroupedList from "@/shared/components/display/list/GroupedList";
+import VirtualizedGrid from "@/shared/components/display/grid/VirtualizedGrid";
+import VirtualizedList from "@/shared/components/display/list/VirtualizedList";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { ActivityGroup } from "@/features/activities/helpers/activityGrouping.helpers";
 import MyActivityGridCard from "@/features/activities/components/_cards/MyActivityGridCard";
 import MyActivityListCard from "@/features/activities/components/_cards/MyActivityListCard";
+import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
+import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
+import ActivityGroupHeaderLabel from "@/features/activities/components/ActivityGroupHeaderLabel";
+import ActivityGroupSidebarRow from "@/features/activities/components/ActivityGroupSidebarRow";
+import {
+  flattenGroupsToRows,
+  GroupedRow,
+} from "@/shared/helpers/grouping/flattenGroupsToRows.helper";
 
 interface MyActivityFeedProps {
   view: RenderViewType;
@@ -26,6 +34,7 @@ interface MyActivityFeedProps {
   isLoadingMore: boolean;
   onLoadMore: () => void;
   emptyComponent?: React.ReactNode;
+  initialLoading?: boolean;
 }
 
 const MyActivityFeed = ({
@@ -40,6 +49,7 @@ const MyActivityFeed = ({
   isLoadingMore,
   onLoadMore,
   emptyComponent,
+  initialLoading = false,
 }: MyActivityFeedProps) => {
   const { isTabletDown, isMobileLargeDown, isMobileDown } = useResponsive();
   const timelineDotSize = isMobileLargeDown ? 28 : isTabletDown ? 32 : 36;
@@ -66,48 +76,78 @@ const MyActivityFeed = ({
     items: g.activities,
   }));
   const isEmpty = groups.every((g) => g.activities.length === 0);
+  const rows = flattenGroupsToRows(mappedGroups);
+  const isHeaderRow = (row: GroupedRow<Activity>) => row.kind === "header";
 
   if (view === "grid") {
     return (
-      <GroupedGrid
-        groups={mappedGroups}
-        renderCard={(activity) => (
-          <MyActivityGridCard {...cardProps(activity)} />
-        )}
+      <VirtualizedGrid<GroupedRow<Activity>>
+        items={rows}
+        renderCard={(row) =>
+          row.kind === "item" ? (
+            <MyActivityGridCard {...cardProps(row.data)} />
+          ) : null
+        }
+        isFullWidthItem={isHeaderRow}
+        renderFullWidthItem={(row) =>
+          row.kind === "header" ? (
+            <ActivityGroupHeaderLabel label={row.label} />
+          ) : null
+        }
+        enableWindowScroll
         minCardWidth={280}
         gap={16}
         hasMore={hasMore}
         isLoadingMore={isLoadingMore}
-        onLoadMore={onLoadMore}
+        loadMore={onLoadMore}
         isEmpty={isEmpty}
         emptyComponent={emptyComponent}
+        initialLoading={initialLoading}
+        initialLoadingComponent={
+          <SkeletonCardGrid cardMinWidth={280} gridGap={16} cardHeight="140px" />
+        }
       />
     );
   }
 
   return (
-    <GroupedList
-      groups={mappedGroups}
-      renderItem={(activity) => <MyActivityListCard {...cardProps(activity)} />}
-      leftSidebarRenderer={(activity) => (
-        <TimelineDot
-          tone={activity.severity ?? "neutral"}
-          size={timelineDotSize}
-          align="start"
-          offsetTop={dotOffsetTop}
-        >
-          <ActivityIconWrap
-            type={activity.entity?.type ?? "default"}
-            size={timelineDotSize}
-          />
-        </TimelineDot>
-      )}
-      leftSidebarWidth={timelineDotSize}
+    <VirtualizedList<GroupedRow<Activity>>
+      items={rows}
+      renderItem={(row) => {
+        if (row.kind === "header") {
+          return <ActivityGroupHeaderLabel label={row.label} />;
+        }
+        const activity = row.data;
+        return (
+          <ActivityGroupSidebarRow
+            sidebarWidth={timelineDotSize}
+            isLastInGroup={row.isLastInGroup}
+            sidebar={
+              <TimelineDot
+                tone={activity.severity ?? "neutral"}
+                size={timelineDotSize}
+                align="start"
+                offsetTop={dotOffsetTop}
+              >
+                <ActivityIconWrap
+                  type={activity.entity?.type ?? "default"}
+                  size={timelineDotSize}
+                />
+              </TimelineDot>
+            }
+          >
+            <MyActivityListCard {...cardProps(activity)} />
+          </ActivityGroupSidebarRow>
+        );
+      }}
+      gap={8}
       hasMore={hasMore}
       isLoadingMore={isLoadingMore}
       onLoadMore={onLoadMore}
       isEmpty={isEmpty}
       emptyComponent={emptyComponent}
+      initialLoading={initialLoading}
+      initialLoadingComponent={<SkeletonCardList cardHeight="90px" gap={12} />}
     />
   );
 };

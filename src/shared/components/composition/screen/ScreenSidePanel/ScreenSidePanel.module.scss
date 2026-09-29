@@ -1,0 +1,17 @@
+// Só a mecânica estrutural (onde o painel fica preso na viewport) — fundo,
+// sombra, overflow e z-index ficam a cargo de quem compõe (ex: as classes
+// .slotPanel/.slotOverlay de RetractableSidebar), via `className`.
+.panel {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+}
+
+// `position: fixed` escapa do fluxo normal do documento, então não é
+// "espremido" pela scrollbar nativa como conteúdo em fluxo normal seria —
+// sem isso, o painel desenha por cima dela em vez de parar na borda visível
+// do conteúdo. Ver useScrollbarWidth (mede a barra real e escreve
+// --default-scrollbar-width na raiz).
+.compensateScrollbar {
+  right: var(--default-scrollbar-width, 0px);
+}

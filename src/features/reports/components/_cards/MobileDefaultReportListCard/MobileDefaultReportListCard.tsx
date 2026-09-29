@@ -3,23 +3,25 @@ import clsx from "clsx";
 import styles from "./MobileDefaultReportListCard.module.scss";
 import TextBadge from "@/shared/components/primitives/badge/TextBadge";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
+import { REPORT_BLOCK_CATALOG } from "@/features/reports/constants/reportBlockCatalog";
 import { MobileDefaultReportListCardProps } from "./types";
+import MuiMenuDropdown from "@/shared/mui/components/menu/MuiMenuDropdown";
 import { FaChartSimple } from "react-icons/fa6";
-import { LuEllipsisVertical } from "react-icons/lu";
 
 const MobileDefaultReportListCard: React.FC<
   MobileDefaultReportListCardProps
-> = ({ report, className, onToggleMenu, onClick, cardHeight }) => {
+> = ({ report, className, menuOptions, onClick, cardHeight }) => {
+  const blockCatalog = REPORT_BLOCK_CATALOG[report.type];
   const subtitle =
     report.description ??
-    report.metrics
-      .map((m) => m.label ?? m.metric)
+    (report.blocks ?? [])
+      .map((id) => blockCatalog.find((b) => b.id === id)?.label)
+      .filter((label): label is string => !!label)
       .slice(0, 2)
       .join(" • ");
-  const lastRun = report.lastRunAt
-    ? formatRelativeTimeFromNow(report.lastRunAt)
-    : "Nunca";
-  const hasPreview = !!report.previewSnapshot;
+  const updatedLabel = report.updatedAt
+    ? formatRelativeTimeFromNow(report.updatedAt)
+    : "—";
 
   const rootStyle: React.CSSProperties | undefined = cardHeight
     ? {
@@ -43,18 +45,9 @@ const MobileDefaultReportListCard: React.FC<
     >
       <div className={styles.left}>
         <div className={styles.previewWrap} style={previewInnerStyle}>
-          {!hasPreview ? (
-            <img
-              src={report.previewSnapshot as string}
-              alt={`Preview do relatório ${report.title}`}
-              className={styles.previewImage}
-              loading="lazy"
-            />
-          ) : (
-            <div className={styles.miniPlaceholder} aria-hidden>
-              <FaChartSimple size={18} color={"white"} />
-            </div>
-          )}
+          <div className={styles.miniPlaceholder} aria-hidden>
+            <FaChartSimple size={18} color={"white"} />
+          </div>
         </div>
       </div>
 
@@ -64,9 +57,7 @@ const MobileDefaultReportListCard: React.FC<
         </h4>
         <div className={styles.subtitle}>{subtitle}</div>
         <div className={styles.metaRow}>
-          <span className={styles.metaItem}>v{report.version ?? 1}</span>
-          <span className={styles.metaSeparator}>•</span>
-          <span className={styles.metaItem}>{lastRun}</span>
+          <span className={styles.metaItem}>{updatedLabel}</span>
         </div>
       </div>
 
@@ -75,16 +66,12 @@ const MobileDefaultReportListCard: React.FC<
           text={report.format?.toUpperCase() ?? "—"}
           className={styles.formatBadge}
         />
-        <button
-          className={styles.optionsButton}
-          onClick={(e) => {
-            e.stopPropagation();
-            onToggleMenu?.();
-          }}
-          aria-label="Opções do relatório"
-        >
-          <LuEllipsisVertical size={16} color="#6b7280" />
-        </button>
+        {menuOptions && menuOptions.length > 0 && (
+          // O menu abre num portal, mas o clique ainda borbulha pela árvore do React até o card.
+          <div className={styles.menuSlot} onClick={(event) => event.stopPropagation()}>
+            <MuiMenuDropdown options={menuOptions} />
+          </div>
+        )}
       </div>
     </article>
   );

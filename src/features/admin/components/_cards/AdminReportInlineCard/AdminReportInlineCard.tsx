@@ -78,7 +78,7 @@ const AdminReportInlineCard: React.FC<AdminReportInlineCardProps> = ({
   onAction,
 }) => {
   const fmt = report.format ?? "pdf";
-  const statusCfg = REPORT_STATUS_CONFIG[report.status ?? "generated"];
+  const statusCfg = REPORT_STATUS_CONFIG[report.status];
   const typeCfg = REPORT_TYPE_CONFIG[report.type];
   const TypeIcon = typeCfg.icon;
 

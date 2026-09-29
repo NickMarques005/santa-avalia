@@ -1,0 +1,98 @@
+.wrap {
+  // Absolute (não fixed) e montado DENTRO do container de scroll do canvas
+  // de propósito — ver comentário em RemoteDragStackOverlay.tsx. Isso é o
+  // que faz o `overflow-y: auto` do canvas recortar o indicador nas bordas
+  // dele, em vez de sobrepor header/toolbar/toolbox como um portal fixed
+  // faria.
+  position: absolute;
+  // NÃO usa $z-index-builder-drag-overlay (7000) aqui: `.canvas` não cria
+  // um novo stacking context (position:relative sem z-index), então esse
+  // valor "vazaria" e compararia direto contra elementos fixed FORA do
+  // canvas que visualmente flutuam por cima dele (ex. FormActionToolbar
+  // mobile, fixed no rodapé, z-index $z-index-toolbar-local = 50) — o
+  // overflow:hidden do canvas só recorta o indicador nos limites dele, não
+  // limita essa comparação de z-index. Um valor baixo, só acima do que
+  // existe DENTRO do canvas (badges/overlays de card ficam <= 6) e bem
+  // abaixo de qualquer chrome fixed da página, resolve os dois casos.
+  z-index: 20;
+  pointer-events: none;
+  transition: left 0.08s linear, top 0.08s linear;
+}
+
+.pointerGroup {
+  position: relative;
+  width: 26px;
+  height: 26px;
+}
+
+.pointerIcon {
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.3));
+}
+
+.avatarBadge {
+  position: absolute;
+  left: 13px;
+  top: 13px;
+  border-radius: 50%;
+  filter: drop-shadow(0 1px 3px rgba(15, 23, 42, 0.3));
+}
+
+.stack {
+  position: absolute;
+  left: 28px;
+  top: 24px;
+  height: 32px;
+}
+
+.card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--presence-color, #64748b);
+  box-shadow:
+    0 6px 14px rgba(15, 23, 42, 0.16),
+    0 1px 3px rgba(15, 23, 42, 0.1);
+  color: #1e293b;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 168px;
+  overflow: hidden;
+}
+
+.iconWrap {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--presence-color, #64748b) 16%, #ffffff);
+  color: var(--presence-color, #64748b);
+}
+
+.cardLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overflowCard {
+  background: var(--presence-color, #64748b);
+  border-color: var(--presence-color, #64748b);
+  color: #ffffff;
+
+  .iconWrap {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+}

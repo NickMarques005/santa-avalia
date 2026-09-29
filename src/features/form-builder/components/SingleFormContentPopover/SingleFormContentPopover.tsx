@@ -1,4 +1,3 @@
-import Button from "@/shared/components/controls/toggle/button/Button";
 import React from "react";
 import styles from "./SingleFormContentPopover.module.scss";
 import BasePopover from "@/shared/components/overlay/popover/BasePopover";
@@ -7,7 +6,6 @@ import { useSingleFormPopoverBehavior } from "../../hooks/ui/useSingleFormPopove
 import images from "@/shared/utils/ui/images/images";
 import SingleFormStatCard from "./components/SingleFormStatCard";
 import SingleFormPopoverHeader from "./components/SingleFormPopoverHeader";
-import { LuArrowLeft } from "react-icons/lu";
 import { FaListCheck, FaUsers } from "react-icons/fa6";
 
 const SingleFormContentPopover: React.FC<SingleFormContentPopoverProps> = ({
@@ -22,10 +20,9 @@ const SingleFormContentPopover: React.FC<SingleFormContentPopoverProps> = ({
   responsesCount,
   status,
   placement = "bottom-start",
+  onEdit,
 }) => {
-  const { handleExitForm, formatDate } = useSingleFormPopoverBehavior({
-    onClose,
-  });
+  const { formatDate } = useSingleFormPopoverBehavior();
   const formLogoImage = images.form_images?.logo?.santaavalia_form_icon_default;
 
   return (
@@ -43,6 +40,7 @@ const SingleFormContentPopover: React.FC<SingleFormContentPopoverProps> = ({
           logoSrc={formLogoImage}
           title={formTitle}
           status={status}
+          onEdit={onEdit}
         />
 
         <div className={styles.body}>
@@ -83,23 +81,6 @@ const SingleFormContentPopover: React.FC<SingleFormContentPopoverProps> = ({
               </div>
             </div>
           </section>
-
-          <div className={styles.actions}>
-            <Button
-              scheme="primary"
-              variant="outline"
-              leftIcon={LuArrowLeft}
-              onClick={handleExitForm}
-              size="md"
-              radius="rounded"
-              style={{
-                width: "100%",
-                maxWidth: "100%",
-              }}
-            >
-              Sair do formulário
-            </Button>
-          </div>
         </div>
       </div>
     </BasePopover>

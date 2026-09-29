@@ -1,0 +1,7 @@
+.placeholder {
+    border: 2px dashed var(--drop-placeholder-color, #f1636f);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--drop-placeholder-color, #f1636f) 6%, transparent);
+    min-height: 48px;
+    opacity: 0.7;
+}

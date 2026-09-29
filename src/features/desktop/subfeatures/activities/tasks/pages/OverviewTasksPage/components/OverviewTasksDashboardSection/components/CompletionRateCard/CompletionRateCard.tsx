@@ -3,7 +3,7 @@ import classNames from "classnames";
 import styles from "./CompletionRateCard.module.scss";
 import { LuTrendingUp, LuTrendingDown } from "react-icons/lu";
 import { AreaChart, Area, XAxis, ResponsiveContainer } from "recharts";
-import { CompletionHistoryPoint } from "../../../../types/task-overview-summary.types";
+import { CompletionHistoryPoint } from "@/features/tasks/types/task-overview-summary.types";
 
 interface CompletionRateCardProps {
   rate: number;

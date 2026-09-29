@@ -31,6 +31,9 @@ export interface ChoiceOptionItem {
   id: string;
   label: string;
   imageUrl?: string;
+  // publicId do Cloudinary — necessário pro backend mover de temp/ pra
+  // definitivo e limpar a imagem anterior ao substituir/remover.
+  imageId?: string | null;
   // Peso da opção (quando scoring está habilitado)
   weight?: QuestionChoiceOptionWeight;
 }

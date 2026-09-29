@@ -1,0 +1,27 @@
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  background: #fafafa;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.message {
+  font-size: 0.875rem;
+  color: #222222;
+  line-height: 1.4;
+}
+
+.meta {
+  font-size: 0.75rem;
+  color: #848891;
+}

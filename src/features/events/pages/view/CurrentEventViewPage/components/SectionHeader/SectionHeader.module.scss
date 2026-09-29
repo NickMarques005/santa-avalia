@@ -1,0 +1,141 @@
+$red-600: #c8102e;
+$wine-700: #9b1226;
+$rose-50: #fdf1f2;
+$rose-100: #fbe4e7;
+$rose-200: #f6cdd3;
+$gray-900: #1a1517;
+$gray-500: #6b7280;
+
+.sectionHeader {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.3rem;
+    flex-wrap: wrap;
+}
+
+.headerText {
+    min-width: 0;
+}
+
+// Eyebrow: pílula rosada com o ícone num disco levemente mais escuro
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 0.85rem;
+    padding: 0.25rem 0.85rem 0.25rem 0.25rem;
+    border: 1px solid $rose-200;
+    border-radius: 999px;
+    background: linear-gradient(135deg, $rose-50, $rose-100);
+    color: $wine-700;
+}
+
+.eyebrowIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: $red-600;
+    box-shadow: 0 1px 2px rgba(155, 18, 38, 0.18);
+
+    svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+.eyebrowLabel {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.sectionTitle {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: $gray-900;
+    margin: 0 0 0.35rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+}
+
+.sectionSubtitle {
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: $gray-500;
+    margin: 0;
+    line-height: 1.45;
+    max-width: 46ch;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+}
+
+@include is-tablet-small-down {
+    .sectionTitle {
+        font-size: 1.15rem;
+    }
+
+    .sectionSubtitle {
+        font-size: 0.78rem;
+    }
+}
+
+@include is-mobile-large-down {
+    .sectionHeader {
+        margin-bottom: 1rem;
+    }
+
+    .eyebrow {
+        margin-bottom: 0.7rem;
+    }
+
+    .eyebrowIcon {
+        width: 22px;
+        height: 22px;
+
+        svg {
+            width: 12px;
+            height: 12px;
+        }
+    }
+
+    .eyebrowLabel {
+        font-size: 0.64rem;
+    }
+}
+
+@include is-mobile-down {
+    .sectionHeader {
+        align-items: flex-start;
+    }
+
+    .sectionTitle {
+        font-size: 1.05rem;
+    }
+
+    .sectionSubtitle {
+        display: none;
+    }
+
+    .actions {
+        gap: 0.4rem;
+    }
+}

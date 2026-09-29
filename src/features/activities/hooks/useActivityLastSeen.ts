@@ -1,81 +1,59 @@
-import { useCallback, useState } from "react";
-import type {
-  ActivityLastSeen,
-  ActivityLastSeenScope,
-} from "@/features/activities/types/activity-last-seen.types";
+import { useCallback } from "react";
+import type { ActivityLastSeenScope } from "@/features/activities/types/activity-last-seen.types";
+import { useGetActivityLastSeen } from "@/features/activities/services/useGetActivityLastSeen.api";
+import { useMarkActivitySeen } from "@/features/activities/services/useMarkActivitySeen.api";
+import { useMarkActivityRead } from "@/features/activities/services/useMarkActivityRead.api";
+import { useMarkAllActivitySeen } from "@/features/activities/services/useMarkAllActivitySeen.api";
+import { useToggleActivityUnmarked } from "@/features/activities/services/useToggleActivityUnmarked.api";
 
 interface UseActivityLastSeenOptions {
-  userId: string;
   scope: ActivityLastSeenScope;
   eventId?: string; // obrigatório apenas quando scope === "event"
 }
 
 /**
- * Mock local de ActivityLastSeen — mesma lógica que o backend real precisa
- * implementar. Quando existir endpoint, troque o useState por
- * fetch + mutation, mantendo a mesma interface de retorno.
+ * ActivityLastSeen real — GET /activities/last-seen +
+ * POST mark-seen/mark-all-seen + PATCH toggle-unmarked. createdAt/
+ * latestCreatedAt nunca são calculados aqui: o backend busca a atividade
+ * (ou a mais recente do escopo) e deriva o watermark server-side.
  *
  * scope "event" -> feed da EditEventActivitiesPage (passa eventId)
  * scope "global" -> feed da MyActivitiesPage (sem eventId)
  */
-export function useActivityLastSeen({
-  userId,
-  scope,
-  eventId,
-}: UseActivityLastSeenOptions) {
-  const [lastSeen, setLastSeen] = useState<ActivityLastSeen | null>(null);
+export function useActivityLastSeen({ scope, eventId }: UseActivityLastSeenOptions) {
+  const { data: lastSeen = null } = useGetActivityLastSeen({ scope, eventId });
+
+  const markSeenMutation = useMarkActivitySeen();
+  const markReadMutation = useMarkActivityRead();
+  const markAllSeenMutation = useMarkAllActivitySeen();
+  const toggleUnmarkedMutation = useToggleActivityUnmarked();
 
   const markSeenUpTo = useCallback(
-    (activityId: string, createdAt: string) => {
-      setLastSeen((prev) => {
-        const prevWatermark = prev?.lastSeenAt
-          ? new Date(prev.lastSeenAt)
-          : null;
-        const candidateWatermark = new Date(createdAt);
-        const lastSeenAt =
-          prevWatermark && prevWatermark > candidateWatermark
-            ? prev!.lastSeenAt
-            : createdAt;
-
-        return {
-          userId,
-          scope,
-          eventId,
-          lastSeenAt,
-          lastSeenActivityId: activityId,
-          unmarkedActivityIds: (prev?.unmarkedActivityIds ?? []).filter(
-            (id) => id !== activityId,
-          ),
-        };
-      });
+    (activityId: string) => {
+      markSeenMutation.mutate({ scope, eventId, activityId });
     },
-    [userId, scope, eventId],
+    [scope, eventId, markSeenMutation],
   );
 
-  const markAllSeen = useCallback(
-    (latestCreatedAt: string) => {
-      setLastSeen({
-        userId,
-        scope,
-        eventId,
-        lastSeenAt: latestCreatedAt,
-        unmarkedActivityIds: [],
-      });
+  // Marca só essa atividade como lida (ao contrário de markSeenUpTo, não
+  // avança o watermark — não afeta nenhuma outra atividade da lista).
+  const markRead = useCallback(
+    (activityId: string) => {
+      markReadMutation.mutate({ scope, eventId, activityId });
     },
-    [userId, scope, eventId],
+    [scope, eventId, markReadMutation],
   );
 
-  const toggleUnmarked = useCallback((activityId: string) => {
-    setLastSeen((prev) => {
-      if (!prev) return prev;
-      const isUnmarked =
-        prev.unmarkedActivityIds?.includes(activityId) ?? false;
-      const unmarkedActivityIds = isUnmarked
-        ? (prev.unmarkedActivityIds ?? []).filter((id) => id !== activityId)
-        : [...(prev.unmarkedActivityIds ?? []), activityId];
-      return { ...prev, unmarkedActivityIds };
-    });
-  }, []);
+  const markAllSeen = useCallback(() => {
+    markAllSeenMutation.mutate({ scope, eventId });
+  }, [scope, eventId, markAllSeenMutation]);
 
-  return { lastSeen, markSeenUpTo, markAllSeen, toggleUnmarked };
+  const toggleUnmarked = useCallback(
+    (activityId: string) => {
+      toggleUnmarkedMutation.mutate({ scope, eventId, activityId });
+    },
+    [scope, eventId, toggleUnmarkedMutation],
+  );
+
+  return { lastSeen, markSeenUpTo, markRead, markAllSeen, toggleUnmarked };
 }

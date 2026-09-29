@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import { uploadImage } from "@/resources/cloudinary/storage/image/uploadImage";
 import { deleteImage } from "@/resources/cloudinary/storage/image/deleteImage";
 import { UploadContext } from "@/resources/cloudinary/types/cloudinary.types";
@@ -29,8 +29,15 @@ interface UseImageHandlingReturn {
   removing: boolean;
   // conectar ao onChange do input file
   handleSelectImage: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  // upload direto de um File — usado pelo drag-and-drop do ImageUploadField
+  handleUploadFile: (file: File) => void;
   // remove a imagem atual e deleta do Cloudinary se for temporária
   handleRemoveImage: () => Promise<void>;
+  // resincroniza pra uma nova imagem "original persistida" — use quando o
+  // hook é instanciado uma vez num componente/provider de vida longa (não
+  // remonta a cada troca de aba) e precisa refletir um novo valor inicial
+  // sem perder a distinção entre imagem já persistida vs. temporária
+  reset: (url: string | null, imageId: string | null) => void;
 }
 
 const DEFAULT_MAX_SIZE = 5 * 1024 * 1024; // 5MB
@@ -57,6 +64,12 @@ export const useImageHandling = ({
   // se cancelar, o frontend deleta o novo (ainda em temp/) via handleRemoveImage.
   const [previousImageId, setPreviousImageId] = useState<string | null>(null);
 
+  // ref (não state) pro valor "original persistido" atual — normalmente é só
+  // initialUrl/initialImageId dos props, mas reset() pode resincronizar sem
+  // perder a semântica de "essa imagem já está salva, não precisa limpar do
+  // Cloudinary" quando o hook vive num componente que não remonta (provider)
+  const originalRef = useRef({ url: initialUrl, imageId: initialImageId });
+
   const defaultValidate = useCallback(
     (file: File): string | null => {
       if (!DEFAULT_VALID_TYPES.includes(file.type))
@@ -70,14 +83,8 @@ export const useImageHandling = ({
 
   const handleUpload = useCallback(
     async (file: File) => {
-      console.log("[useImageHandling] handleUpload chamado", {
-        context,
-        fileName: file.name,
-      });
-
       const validationError = (validate ?? defaultValidate)(file);
       if (validationError) {
-        console.warn("[useImageHandling] validação falhou:", validationError);
         error(validationError);
         return;
       }
@@ -85,7 +92,6 @@ export const useImageHandling = ({
       // mostra preview local imediatamente via blob URL — UX responsiva
       // sem esperar o upload terminar para o usuário ver a imagem
       const localPreview = URL.createObjectURL(file);
-      console.log("[useImageHandling] preview local criado:", localPreview);
       setPreviewUrl(localPreview);
 
       try {
@@ -94,15 +100,8 @@ export const useImageHandling = ({
         // preserva imageId atual antes de trocar para limpeza posterior
         setPreviousImageId(imageId);
 
-        console.log("[useImageHandling] chamando uploadImage...");
-
         // backend faz o upload no Cloudinary e retorna url + imageId de temp/
         const { url, imageId: newImageId } = await uploadImage(file, context);
-
-        console.log(
-          "[useImageHandling] upload concluído, substituindo preview local pela url do Cloudinary",
-          { url, newImageId },
-        );
 
         // substitui o blob URL pelo URL definitivo do Cloudinary
         URL.revokeObjectURL(localPreview);
@@ -113,22 +112,13 @@ export const useImageHandling = ({
         console.error(`[useImageHandling] upload falhou (${context}):`, err);
         // reverte o preview se o upload falhar
         URL.revokeObjectURL(localPreview);
-        setPreviewUrl(initialUrl);
+        setPreviewUrl(originalRef.current.url);
         error("Erro ao fazer upload da imagem. Tente novamente.");
       } finally {
         setUploading(false);
       }
     },
-    [
-      context,
-      imageId,
-      initialUrl,
-      validate,
-      defaultValidate,
-      onImageUpload,
-      error,
-      setUploading,
-    ],
+    [context, imageId, validate, defaultValidate, onImageUpload, error, setUploading],
   );
 
   const handleSelectImage = useCallback(
@@ -137,38 +127,25 @@ export const useImageHandling = ({
       if (!file) return;
       // reseta o input para permitir selecionar o mesmo arquivo novamente
       e.target.value = "";
-      console.log("[useImageHandling] arquivo selecionado:", {
-        name: file.name,
-        size: file.size,
-        type: file.type,
-      });
       void handleUpload(file);
     },
     [handleUpload],
   );
 
   const handleRemoveImage = useCallback(async () => {
-    console.log("[useImageHandling] handleRemoveImage chamado", {
-      imageId,
-      previousImageId,
-      initialImageId,
-    });
     try {
       setRemoving(true);
 
+      const original = originalRef.current;
+
       // deleta do Cloudinary apenas se for imagem temporária (não salva ainda no banco)
-      // imagens já salvas (initialImageId) são deletadas pelo backend ao confirmar o save
-      if (imageId && imageId !== initialImageId) {
-        console.log("[useImageHandling] deletando imagem temporária:", imageId);
+      // imagens já salvas (original.imageId) são deletadas pelo backend ao confirmar o save
+      if (imageId && imageId !== original.imageId) {
         await deleteImage(imageId);
       }
 
       // se havia um imageId anterior temporário pendente, limpa também
-      if (previousImageId && previousImageId !== initialImageId) {
-        console.log(
-          "[useImageHandling] deletando imageId anterior temporário:",
-          previousImageId,
-        );
+      if (previousImageId && previousImageId !== original.imageId) {
         await deleteImage(previousImageId);
       }
 
@@ -176,22 +153,20 @@ export const useImageHandling = ({
       setImageId(null);
       setPreviousImageId(null);
       onImageRemove?.();
-      console.log("[useImageHandling] imagem removida com sucesso");
     } catch (err) {
       console.error(`[useImageHandling] remove falhou (${context}):`, err);
       error("Erro ao remover a imagem.");
     } finally {
       setRemoving(false);
     }
-  }, [
-    context,
-    imageId,
-    initialImageId,
-    previousImageId,
-    onImageRemove,
-    error,
-    setRemoving,
-  ]);
+  }, [context, imageId, previousImageId, onImageRemove, error, setRemoving]);
+
+  const reset = useCallback((url: string | null, newImageId: string | null) => {
+    originalRef.current = { url, imageId: newImageId };
+    setPreviewUrl(url);
+    setImageId(newImageId);
+    setPreviousImageId(null);
+  }, []);
 
   return {
     previewUrl,
@@ -199,6 +174,8 @@ export const useImageHandling = ({
     uploading,
     removing,
     handleSelectImage,
+    handleUploadFile: handleUpload,
     handleRemoveImage,
+    reset,
   };
 };

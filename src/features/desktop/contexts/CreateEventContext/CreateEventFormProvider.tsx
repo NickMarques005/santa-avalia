@@ -18,6 +18,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { DefaultEventForm } from "@/features/events/constants/defaultEventForm";
 import { useCancelEventCreationBehavior } from "../../subfeatures/workspace/my-events/hooks/useCancelCreationEventBehavior";
 import { useUser } from "@/app/contexts/global/user/UserContext";
+import { useImageHandling } from "@/shared/hooks/ui/image/useImageHandling";
 
 export type CreateEventProviderHandle = {
   // solicitação de fechamento — pode abrir modal de confirmação se houver alterações
@@ -81,6 +82,30 @@ export const CreateEventFormProvider = forwardRef<
     ) as unknown as Resolver<CreateEventFormValues>,
   });
 
+  // Imagem do evento — instanciado aqui (não em BasicInfoSection) porque o
+  // provider não desmonta ao trocar de aba (BasicInfoSection desmonta, via
+  // key por view do BaseViewNavigation); manter o estado aqui evita perder o
+  // preview de uma imagem já enviada ao navegar entre abas.
+  const {
+    previewUrl: imagePreviewUrl,
+    uploading: imageUploading,
+    handleSelectImage,
+    handleRemoveImage,
+    reset: resetImageHandling,
+  } = useImageHandling({
+    context: "event",
+    initialUrl: resolvedDefaults.imageUrl ?? null,
+    initialImageId: resolvedDefaults.imageId ?? null,
+    onImageUpload: (url, imageId) => {
+      methods.setValue("imageUrl", url, { shouldDirty: true, shouldValidate: true });
+      methods.setValue("imageId", imageId, { shouldDirty: true });
+    },
+    onImageRemove: () => {
+      methods.setValue("imageUrl", null, { shouldDirty: true, shouldValidate: true });
+      methods.setValue("imageId", null, { shouldDirty: true });
+    },
+  });
+
   const { isValid, isDirty } = useFormState({ control: methods.control });
 
   useEffect(() => {
@@ -125,7 +150,8 @@ export const CreateEventFormProvider = forwardRef<
       console.warn("[CreateEventFormProvider] resetForm falhou:", err);
     }
     setLocalMembersAdded([]);
-  }, [methods, resolvedDefaults]);
+    resetImageHandling(resolvedDefaults.imageUrl ?? null, resolvedDefaults.imageId ?? null);
+  }, [methods, resolvedDefaults, resetImageHandling]);
 
   // reseta e fecha — usado como callback de confirmação de descarte
   const performCloseAndReset = useCallback(() => {
@@ -168,6 +194,10 @@ export const CreateEventFormProvider = forwardRef<
       requestClose: handleRequestClose,
       performCloseDirectly,
       hasUnsavedChanges,
+      imagePreviewUrl,
+      imageUploading,
+      handleSelectImage,
+      handleRemoveImage,
     }),
     [
       methods,
@@ -179,6 +209,10 @@ export const CreateEventFormProvider = forwardRef<
       handleRequestClose,
       performCloseDirectly,
       hasUnsavedChanges,
+      imagePreviewUrl,
+      imageUploading,
+      handleSelectImage,
+      handleRemoveImage,
     ],
   );
 

@@ -33,6 +33,8 @@ const ManageUsersPage: React.FC = () => {
     setSearchQuery,
     selectedCategory,
     setSelectedCategory,
+    emailUnverifiedOnly,
+    toggleEmailUnverifiedOnly,
     isListLoading,
     isListFetching,
     paginationModel,
@@ -161,6 +163,8 @@ const ManageUsersPage: React.FC = () => {
               onEnterSelectionMode={userSelection.enterSelectionMode}
               onExitSelectionMode={userSelection.exitSelectionMode}
               onBulkDelete={handleOpenBulkDelete}
+              emailUnverifiedOnly={emailUnverifiedOnly}
+              onToggleEmailUnverifiedOnly={toggleEmailUnverifiedOnly}
             />
 
             <ManageUsersTable

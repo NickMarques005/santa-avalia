@@ -10,8 +10,13 @@ import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
 import { ReportItem, ReportFormatType } from "@/features/reports/types/report.types";
+import { formatFileSize } from "@/shared/utils/file/fileValidation";
 import styles from "./ReportsPendingQueueSection.module.scss";
 import clsx from "clsx";
+
+// "Pendente" = ainda no pipeline de geração (progress/RDN-reports-postevento.md §4) —
+// não existe um passo de aprovação humana na RDN; isso só reflete o estado do job.
+const PENDING_STATUSES: ReportItem["status"][] = ["requested", "generating"];
 
 interface ReportsPendingQueueSectionProps {
     reports: ReportItem[];
@@ -52,14 +57,14 @@ const ReportsPendingQueueSection: React.FC<ReportsPendingQueueSectionProps> = ({
 }) => {
     const pending = useMemo(() =>
         reports
-            .filter(r => r.status === "pending")
+            .filter(r => PENDING_STATUSES.includes(r.status))
             .sort((a, b) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime())
             .slice(0, 4),
         [reports],
     );
 
     const pendingCount = useMemo(() =>
-        reports.filter(r => r.status === "pending").length,
+        reports.filter(r => PENDING_STATUSES.includes(r.status)).length,
         [reports],
     );
 
@@ -70,7 +75,7 @@ const ReportsPendingQueueSection: React.FC<ReportsPendingQueueSectionProps> = ({
                 subtitle: pendingCount > 0 ? `${pendingCount} aguardando revisão` : "Nenhum pendente",
                 actionSlot: pendingCount > 0 ? (
                     <ButtonLink
-                        href={CompleteAdminPaths.EVALUATION_REPORTS}
+                        to={CompleteAdminPaths.EVALUATION_REPORTS}
                         variant="outline"
                         scheme="admin"
                         size="sm"
@@ -131,8 +136,8 @@ const ReportsPendingQueueSection: React.FC<ReportsPendingQueueSectionProps> = ({
                                                 {formatDate(report.createdAt)}
                                             </span>
                                         )}
-                                        {report.sizeLabel && (
-                                            <span className={styles.metaSize}>{report.sizeLabel}</span>
+                                        {report.fileSizeKb != null && (
+                                            <span className={styles.metaSize}>{formatFileSize(report.fileSizeKb)}</span>
                                         )}
                                     </div>
                                     <span className={styles.itemTime}>{relativeTime(report.createdAt)}</span>

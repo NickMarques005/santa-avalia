@@ -62,6 +62,15 @@ export interface AppEventStatusBadgeConfig {
   dot: string;
 }
 
+// Arquivado é um eixo ortogonal ao status (não é um EventStatus) — fica de
+// fora do Record acima, mesmo padrão do EventStatusBadge maior.
+export const ARCHIVED_APP_EVENT_STATUS_BADGE_CONFIG: AppEventStatusBadgeConfig = {
+  label: "Arquivado",
+  text: "#5c4423",
+  bg: "#fdf6e9",
+  dot: "#b8894a",
+};
+
 export const APP_EVENT_STATUS_BADGE_CONFIG: Record<
   EventStatus,
   AppEventStatusBadgeConfig

@@ -38,11 +38,6 @@ interface OverviewFormControlsProps {
   onCreateForm?: () => void;
 }
 
-// Mesma estrutura de EventTaskControls: BaseToolbar > ToolbarRow > ToolbarGroup,
-// não um componente de slots próprio. Linha 1 = busca + ordenação de um lado,
-// view toggle + criar do outro. Linha 2 (mobile) = criar em largura cheia.
-// Linha 3 = PillFilterGroup lá no task; aqui é o OverviewFormTypeToggle,
-// já que o filtro de tipo é o único filtro desta página.
 const OverviewFormControls: React.FC<OverviewFormControlsProps> = ({
   searchControls,
   typeFilterControls,

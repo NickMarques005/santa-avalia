@@ -26,6 +26,7 @@ const getSlotClassName = (slot: FeaturedSliderCardSlot): string => {
 const FeaturedEventsSlider = ({
   items,
   onSelectEvent,
+  onRequestJoin,
   autoPlayInterval,
 }: FeaturedEventsSliderProps) => {
   const total = items.length;
@@ -67,7 +68,11 @@ const FeaturedEventsSlider = ({
                 role={isClickable ? "button" : undefined}
               >
                 {slot === "active" ? (
-                  <MainFeaturedSliderCard item={item} onEnter={onSelectEvent} />
+                  <MainFeaturedSliderCard
+                    item={item}
+                    onEnter={onSelectEvent}
+                    onRequestJoin={onRequestJoin}
+                  />
                 ) : (
                   <MiniFeaturedSliderCard item={item} />
                 )}

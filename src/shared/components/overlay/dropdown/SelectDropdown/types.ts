@@ -6,11 +6,8 @@ import {
 } from "@/shared/types/components/dropdown.types";
 import { IconType } from "react-icons";
 
-export interface SelectDropdownProps<T = string> {
+interface SelectDropdownBaseProps<T> {
   options: SelectDropdownOption<T>[];
-  selected: T | undefined;
-  // Atualizado: aceita undefined para suportar showClearOption
-  onChange?: (value: T | undefined) => void;
   placeholder?: string;
   toggleDropdownStyle?: React.CSSProperties;
   containerDropdownStyle?: React.CSSProperties;
@@ -30,6 +27,24 @@ export interface SelectDropdownProps<T = string> {
   dropdownOptionClassName?: string;
   dropdownOptionActiveClassName?: string;
   disabled?: boolean;
-  showClearOption?: boolean;
-  clearOptionLabel?: string;
 }
+
+interface SelectDropdownWithClearProps<T> extends SelectDropdownBaseProps<T> {
+  showClearOption: true;
+  clearOptionLabel?: string;
+  selected?: T;
+  onChange?: (value: T | undefined) => void;
+}
+
+interface SelectDropdownWithoutClearProps<
+  T,
+> extends SelectDropdownBaseProps<T> {
+  showClearOption?: false;
+  clearOptionLabel?: string;
+  selected?: T;
+  onChange?: (value: T) => void;
+}
+
+export type SelectDropdownProps<T = string> =
+  | SelectDropdownWithClearProps<T>
+  | SelectDropdownWithoutClearProps<T>;

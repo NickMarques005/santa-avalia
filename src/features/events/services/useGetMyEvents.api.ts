@@ -18,6 +18,7 @@ interface UseGetMyEventsArgs {
   isPublished?: boolean;
   search?: string;
   updatedFilter?: string;
+  lifecycle?: "active" | "archived";
 }
 
 export function useGetMyEvents({
@@ -27,6 +28,7 @@ export function useGetMyEvents({
   isPublished,
   search,
   updatedFilter,
+  lifecycle,
   limit = DEFAULT_LIMIT,
   enabled = true,
 }: UseGetMyEventsArgs) {
@@ -40,6 +42,7 @@ export function useGetMyEvents({
     isPublished ?? null,
     search ?? null,
     updatedFilter ?? null,
+    lifecycle ?? null,
   ] as const;
 
   return useInfiniteQuery<PaginatedResult<MyEventItem, MyEventsMeta>, Error>({
@@ -57,6 +60,7 @@ export function useGetMyEvents({
         isPublished: isPublished ?? undefined,
         search: search || undefined,
         updatedFilter: updatedFilter ?? undefined,
+        lifecycle: lifecycle ?? undefined,
       };
 
       return fetchMyEventsPage({

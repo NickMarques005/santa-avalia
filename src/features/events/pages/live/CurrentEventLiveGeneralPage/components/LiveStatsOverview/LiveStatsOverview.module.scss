@@ -1,0 +1,38 @@
+.valueMuted {
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.donutLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.footerStack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+}
+
+.barPercent {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+
+.footerInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}

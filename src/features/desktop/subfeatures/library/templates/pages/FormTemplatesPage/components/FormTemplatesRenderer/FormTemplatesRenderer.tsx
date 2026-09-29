@@ -7,12 +7,24 @@ const FormTemplatesRenderer: React.FC<FormTemplatesRendererProps> = ({
   formTemplates,
   isTabletDown,
   onMenuAction,
+  isLoading,
+  currentUserId,
+  isAdmin,
+  currentPage,
+  totalPages,
+  onPageChange,
+  selectionMode,
+  selectedIds,
+  onToggleSelect,
 }) => {
   if (isTabletDown) {
     return (
       <MobileFormTemplateList
         formTemplates={formTemplates}
         onMenuAction={onMenuAction}
+        isLoading={isLoading}
+        currentUserId={currentUserId}
+        isAdmin={isAdmin}
       />
     );
   }
@@ -21,6 +33,15 @@ const FormTemplatesRenderer: React.FC<FormTemplatesRendererProps> = ({
     <FormTemplateGrid
       formTemplates={formTemplates}
       onMenuAction={onMenuAction}
+      isLoading={isLoading}
+      currentUserId={currentUserId}
+      isAdmin={isAdmin}
+      currentPage={currentPage}
+      totalPages={totalPages}
+      onPageChange={onPageChange}
+      selectionMode={selectionMode}
+      selectedIds={selectedIds}
+      onToggleSelect={onToggleSelect}
     />
   );
 };

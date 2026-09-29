@@ -1,5 +1,5 @@
 import React from "react";
-import { useSortableItem } from "@/features/form-builder/hooks/ui/useSortableItem";
+import { useSortableItem } from "@/shared/hooks/ui/useSortableItem";
 import EmptySectionFallback from "../../../pages/BuildFormMainPage/components/fallback/EmptySectionFallback";
 import BuilderDropBackground from "../BuilderDropBackground";
 import { EmptySectionDroppableProps } from "./types";

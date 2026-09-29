@@ -1,5 +1,6 @@
 import React from "react";
 import Button from "@/shared/components/controls/toggle/button/Button";
+import BasePillCard from "@/shared/components/display/card/_base/BasePillCard";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown/SelectDropdown";
 import {
@@ -8,12 +9,14 @@ import {
 } from "../../constants/resourceTypeFilter.options";
 import { resourcesSorterOptions } from "../../constants/resourcesSorter.options";
 import {
+  ResourcesAttentionFilterValue,
   ResourcesTableSortValue,
   ResourcesTableViewType,
 } from "../../hooks/useEventResourcesControls";
 import EventResourcesViewToggle from "../EventResourceViewToggle";
 import { withDefinedOnly } from "@/shared/utils/composition/withDefinedOnly";
 import { TiDelete } from "react-icons/ti";
+import { LuTrash2, LuTriangleAlert } from "react-icons/lu";
 import styles from "./EventResourceControls.module.scss";
 import { FilterControls, SearchInputControls, ViewToggleControls } from "@/shared/types/controls/control.types";
 
@@ -23,8 +26,10 @@ interface EventResourceControlsProps {
   typeFilterControls: FilterControls<ResourceTypeFilterValue>;
   sorterControls: FilterControls<ResourcesTableSortValue>;
   viewToggleControls: ViewToggleControls<ResourcesTableViewType>;
+  attentionFilterControls: FilterControls<ResourcesAttentionFilterValue>;
   selectedCount: number;
   onClearSelection: () => void;
+  onDeleteSelected?: () => void;
 }
 
 const EventResourceControls: React.FC<EventResourceControlsProps> = ({
@@ -33,8 +38,10 @@ const EventResourceControls: React.FC<EventResourceControlsProps> = ({
   typeFilterControls,
   sorterControls,
   viewToggleControls,
+  attentionFilterControls,
   selectedCount,
   onClearSelection,
+  onDeleteSelected,
 }) => (
   <div className={styles.controls}>
     <div className={styles.toolbar}>
@@ -76,12 +83,35 @@ const EventResourceControls: React.FC<EventResourceControlsProps> = ({
       </div>
     </div>
 
+    {attentionFilterControls.selected === "attention" && (
+      <div className={styles.activeFiltersRow}>
+        <BasePillCard
+          label="Em atenção"
+          icon={<LuTriangleAlert size={14} />}
+          background="#fef3c7"
+          color="#b45309"
+          onCancel={() => attentionFilterControls.onChange("all")}
+        />
+      </div>
+    )}
+
     {selectedCount > 0 && (
       <div className={styles.selectRow}>
         <div className={styles.selectionSummary}>
           <span className={styles.selectionCount}>
             {selectedCount} selecionado{selectedCount === 1 ? "" : "s"}
           </span>
+          {onDeleteSelected && (
+            <Button
+              variant="outline"
+              scheme="danger"
+              size="sm"
+              leftIcon={LuTrash2}
+              onClick={onDeleteSelected}
+            >
+              Excluir
+            </Button>
+          )}
           <Button
             variant="glass"
             scheme="primary"

@@ -10,10 +10,10 @@ export const CurrentBuildFormProvider: React.FC<{ children: React.ReactNode }> =
   const formId = routeId ?? null;
 
   const initialize = useFormBuilderStore((state) => state.initialize);
+  const captureVersionSnapshot = useFormBuilderStore((state) => state.captureVersionSnapshot);
 
   const formData = useFormBuilderStore((state) => state.formData);
   const relatedEvent = useFormBuilderStore((state) => state.relatedData.relatedEvent);
-  const relatedProject = useFormBuilderStore((state) => state.relatedData.relatedProject);
   const activeCollaborators = useFormBuilderStore((state) => state.collaborators.activeCollaborators);
   const isLoading = useFormBuilderStore((state) => state.ui.isLoading);
   const isLoadingRelated = useFormBuilderStore((state) => state.ui.isLoadingRelated);
@@ -27,7 +27,19 @@ export const CurrentBuildFormProvider: React.FC<{ children: React.ReactNode }> =
   // inicializa store quando formId muda
   useEffect(() => {
     initialize(formId);
-  }, [formId, initialize]);
+
+    // Ao trocar de form ou sair do builder (cleanup roda ANTES do próximo
+    // `initialize`, com `formData` ainda do form que está sendo deixado —
+    // `loadForm` só troca `formData`/`sections` depois do fetch resolver,
+    // nunca de forma síncrona), tenta um checkpoint de versão "leave":
+    // captureVersionSnapshot já decide sozinha (throttle de 2h + nº de
+    // seções/questões alteradas no backend) se vale a pena criar uma versão
+    // nova. Best-effort: já engole os próprios erros, nunca deve bloquear a
+    // navegação.
+    return () => {
+      void captureVersionSnapshot("leave");
+    };
+  }, [formId, initialize, captureVersionSnapshot]);
 
   const updateFormTitle = useCallback(
     async (title: string) => {
@@ -57,7 +69,6 @@ export const CurrentBuildFormProvider: React.FC<{ children: React.ReactNode }> =
       formId,
       currentForm: formData,
       relatedEvent,
-      relatedProject,
       activeCollaborators,
       isLoading,
       isLoadingRelated,
@@ -70,7 +81,6 @@ export const CurrentBuildFormProvider: React.FC<{ children: React.ReactNode }> =
       formId,
       formData,
       relatedEvent,
-      relatedProject,
       activeCollaborators,
       isLoading,
       isLoadingRelated,

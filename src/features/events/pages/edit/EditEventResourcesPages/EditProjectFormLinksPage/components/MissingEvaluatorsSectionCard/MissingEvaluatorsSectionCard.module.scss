@@ -1,0 +1,21 @@
+.countBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 22px;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+
+  &[data-variant="danger"] {
+    background: #ffe0e0;
+    color: #bb1919;
+  }
+
+  &[data-variant="warning"] {
+    background: #fff5e0;
+    color: #df7a08;
+  }
+}

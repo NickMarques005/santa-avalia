@@ -1,5 +1,6 @@
-import { ScoringMode } from "@/features/form/types/form-scoring.types";
+import { ScoringMode, FormScoringConfig } from "@/features/form/types/form-scoring.types";
 import { FormSettings } from "@/features/form/types/form-settings.types";
+import { Form } from "@/features/form/types/form.types";
 
 /**
  * Verifica se scoring está habilitado baseado no scoringMode
@@ -45,5 +46,32 @@ export const syncScoringWithSettings = (settings: FormSettings) => {
     maxScore,
     scoringMode,
     scale: syncScaleWithMaxScore(maxScore),
+  };
+};
+
+/**
+ * Mescla o scoring "vivo" (settings.evaluation.scoringMode + scoring.config,
+ * as duas fontes que o usuário realmente edita no builder) no snapshot de
+ * `Form` antes de validar. `form.scoring.enabled`/`maxScore` só é populado
+ * na carga inicial (`setFormData`) e nunca é reescrito pelas actions do
+ * builder — sem este merge, `validateFormScoring`/`validateFormForPublish`
+ * sempre leem o valor desatualizado e acusam "pontuação não está ativa"
+ * mesmo com `scoringMode:"enabled"` e critérios/pesos já configurados.
+ */
+export const withEffectiveScoring = (
+  form: Form,
+  settings: FormSettings,
+  scoringConfig: FormScoringConfig,
+): Form => {
+  const { enabled, maxScore, scale } = syncScoringWithSettings(settings);
+
+  return {
+    ...form,
+    scoring: {
+      ...scoringConfig,
+      enabled,
+      maxScore,
+      scale,
+    },
   };
 };

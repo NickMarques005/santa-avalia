@@ -30,7 +30,7 @@ const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({ users }) => {
         subtitle: "Últimos cadastros e acessos",
         actionSlot: (
           <ButtonLink
-            href={CompleteAdminManageUserPaths.ROOT}
+            to={CompleteAdminManageUserPaths.ROOT}
             variant="outline"
             scheme="admin"
             size="sm"

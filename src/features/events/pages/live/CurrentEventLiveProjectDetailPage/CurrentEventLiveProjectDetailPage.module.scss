@@ -1,0 +1,35 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: $mid-screen-width;
+  margin: 0 auto;
+
+
+  @include is-mobile-large-down {
+    gap: 0.75rem;
+  }
+}
+
+.loadingState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.headerWrapper {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  @include is-mobile-large-down {
+    gap: 0.75rem;
+  }
+}

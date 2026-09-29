@@ -1,79 +1,58 @@
-// src/features/desktop/sub-features/library/reports/components/toolbar/ReportsToolbar.tsx
-import React, { useState } from "react";
+import React from "react";
 import BaseToolbar from "@/shared/components/composition/toolbar/BaseToolbar";
 import ToolbarRow from "@/shared/components/composition/toolbar/ToolbarRow";
 import SearchButtonInputField from "@/shared/components/controls/input/SearchButtonInputField";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
+import type { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
 import styles from "./ReportsToolbar.module.scss";
-import SimpleGenerateReportButton from "../SimpleGenerateReportButton";
-import ScheduleShareButton from "../ScheduleShareButton";
-import SimpleExportReportButton from "../SimpleExportReportButton";
+import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
+import type { ReportListSort, ReportType } from "@/features/reports/types/report.types";
 import { FaFolderOpen, FaSort } from "react-icons/fa6";
 
-export type ReportSortValue =
-  | "date_desc"
-  | "date_asc"
-  | "name_asc"
-  | "name_desc"
-  | "relevance";
+export type ReportSortValue = ReportListSort;
 
-export type ReportTypeFilter = "all" | "quarterly" | "monthly" | "custom";
+export type ReportTypeFilter = "all" | ReportType;
 
 interface ReportsToolbarProps {
   search: string;
   onSearch: () => void;
   onSearchChange: (v: string) => void;
+  selectedType: ReportTypeFilter;
+  onTypeChange: (value: ReportTypeFilter) => void;
+  selectedSort: ReportSortValue;
+  onSortChange: (value: ReportSortValue) => void;
 }
 
-const sortOptions = [
-  {
-    value: "date_desc",
-    label: "Mais recentes",
-  },
-  {
-    value: "date_asc",
-    label: "Mais antigos",
-  },
-  {
-    value: "name_asc",
-    label: "Nome (A → Z)",
-  },
-  {
-    value: "name_desc",
-    label: "Nome (Z → A)",
-  },
-  {
-    value: "relevance",
-    label: "Relevância",
-  },
-];
-const typeOptions = [
-  {
-    value: "all",
-    label: "Todos",
-  },
-  {
-    value: "quarterly",
-    label: "Trimestrais",
-  },
-  {
-    value: "monthly",
-    label: "Mensais",
-  },
-  {
-    value: "custom",
-    label: "Personalizados",
-  },
+// Só o que o backend ordena de verdade (GET /reports?sort=) — a lista é
+// paginada, então ordenar só a página carregada no cliente daria resultado errado.
+const sortOptions: SelectDropdownOption<ReportSortValue>[] = [
+  { value: "date_desc", label: "Mais recentes" },
+  { value: "date_asc", label: "Mais antigos" },
+  { value: "name_asc", label: "Nome (A → Z)" },
+  { value: "name_desc", label: "Nome (Z → A)" },
 ];
 
+const typeOptions: SelectDropdownOption<ReportTypeFilter>[] = [
+  { value: "all", label: "Todos" },
+  ...(Object.keys(TYPE_CONFIG) as ReportType[]).map((type) => ({
+    value: type,
+    label: TYPE_CONFIG[type].label,
+  })),
+];
+
+// Geração, agendamento e compartilhamento saem daqui de propósito: gerar exige
+// um evento (a geração manual nasce na página de pós-evento — RDN Relatórios
+// §5.2) e compartilhar é por relatório (menu do card). Aqui só se busca, filtra
+// e ordena o que já foi salvo.
 const ReportsToolbar: React.FC<ReportsToolbarProps> = ({
   search,
   onSearch,
   onSearchChange,
+  selectedType,
+  onTypeChange,
+  selectedSort,
+  onSortChange,
 }) => {
-  const [selectedSort, setSelectedSort] =
-    useState<ReportSortValue>("date_desc");
-  const [selectedType, setSelectedType] = useState<ReportTypeFilter>("all");
   return (
     <BaseToolbar>
       <ToolbarRow spacingContent>
@@ -85,47 +64,29 @@ const ReportsToolbar: React.FC<ReportsToolbarProps> = ({
             onChange={onSearchChange}
           />
         </div>
-
-        <div className={styles.actionGroup}>
-          <SimpleGenerateReportButton
-            onClick={() => {
-              /* abrir modal builder */
-            }}
-          />
-          <SimpleExportReportButton
-            onClick={() => {
-              /* disparar export */
-            }}
-          />
-          <ScheduleShareButton
-            onClick={() => {
-              /* abrir modal agendar/compartilhar */
-            }}
-          />
-        </div>
       </ToolbarRow>
 
       <ToolbarRow>
         <SelectDropdown<ReportTypeFilter>
-          iconNode={<FaFolderOpen color="currentColor" />}
+          icon={FaFolderOpen}
           options={typeOptions}
           selected={selectedType}
-          onChange={setSelectedType}
+          onChange={onTypeChange}
           placeholder="Tipo de relatório"
           showHeader
           title="Tipo"
-          titleIconNode={<FaFolderOpen color="currentColor" />}
+          titleIcon={FaFolderOpen}
         />
 
         <SelectDropdown<ReportSortValue>
-          iconNode={<FaSort color="currentColor" />}
+          icon={FaSort}
           options={sortOptions}
           selected={selectedSort}
-          onChange={setSelectedSort}
+          onChange={onSortChange}
           placeholder="Ordenar por"
           showHeader
           title="Ordenar"
-          titleIconNode={<FaSort color="currentColor" />}
+          titleIcon={FaSort}
         />
       </ToolbarRow>
     </BaseToolbar>

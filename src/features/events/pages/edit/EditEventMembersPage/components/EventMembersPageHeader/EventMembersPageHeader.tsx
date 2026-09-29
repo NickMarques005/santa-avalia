@@ -1,55 +1,54 @@
 import React from "react";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { FaUserPlus } from "react-icons/fa6";
-import { LuFileInput, LuLink } from "react-icons/lu";
 import PageSectionHeader from "@/shared/components/composition/section/PageSectionHeader";
+import EventPermissionGate from "@/features/events/components/EventPermissionGate";
+import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
+import { useCollaborationPageView } from "@/shared/hooks/collaboration/useCollaborationPageView";
+import CollaboratorStack from "@/shared/components/collaboration/CollaboratorStack";
 
 interface EventMembersPageHeaderProps {
-  onImport: () => void;
-  onInviteByLink: () => void;
   onAddMember: () => void;
+  addMemberLabel?: string;
 }
 
 const EventMembersPageHeader: React.FC<EventMembersPageHeaderProps> = ({
-  onImport,
-  onInviteByLink,
   onAddMember,
+  addMemberLabel = "Adicionar membro",
 }) => {
+  const { currentEvent } = useCurrentEditEvent();
+  const eventId = currentEvent?.event?.id ?? null;
+
+  // Presença de página (nível 1, RDN de Colaboração §3.4) — domínio "members"
+  // é compartilhado com EditEventInvitationsPage (ver
+  // MembersCollaborationContext), então quem está vendo Convites Pendentes
+  // também aparece aqui.
+  const { otherActiveActors, isSelfActive } = useCollaborationPageView(eventId, "members");
+
   const actions = (
-    <>
-      <Button
-        variant="outline"
-        scheme="neutral"
-        leftIcon={LuFileInput}
-        onClick={onImport}
-      >
-        Importar
-      </Button>
-
-      <Button
-        variant="outline"
-        scheme="neutral"
-        leftIcon={LuLink}
-        onClick={onInviteByLink}
-      >
-        Convidar por link
-      </Button>
-
+    <EventPermissionGate anyOf={["canManageMembers", "canInviteGuests"]}>
       <Button
         variant="filled"
         scheme="primary"
         leftIcon={FaUserPlus}
         onClick={onAddMember}
       >
-        Adicionar membro
+        {addMemberLabel}
       </Button>
-    </>
+    </EventPermissionGate>
   );
 
   return (
     <PageSectionHeader
       title="Membros do Evento"
       description="Gerencie participantes, funções, permissões e convites deste evento."
+      presence={
+        <CollaboratorStack
+          otherActors={otherActiveActors}
+          isSelfActive={isSelfActive}
+          verb="nesta página"
+        />
+      }
       rightContent={actions}
     />
   );

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { AutoSaveContext } from "./AutoSaveContext";
 import { AutoSaveProviderProps } from "./types";
 import { AutoSaveStatus } from "@/features/form/types/form.response.types";
@@ -87,8 +87,13 @@ export const AutoSaveProvider: React.FC<AutoSaveProviderProps> = ({
     }
   }, [isEnabled, responses, scoringData, onSave]);
 
+  const value = useMemo(
+    () => ({ isEnabled, status, lastSavedAt, forceSave }),
+    [isEnabled, status, lastSavedAt, forceSave],
+  );
+
   return (
-    <AutoSaveContext.Provider value={{ isEnabled, status, lastSavedAt, forceSave }}>
+    <AutoSaveContext.Provider value={value}>
       {children}
     </AutoSaveContext.Provider>
   );

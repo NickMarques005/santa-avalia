@@ -1,0 +1,22 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: $mid-screen-width;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  width: 100%;
+}
+
+@include is-tablet-down {
+  .page {
+    padding: 1.5rem 0.5rem 2rem;
+    gap: 1.4rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .page {
+    padding: 0;
+  }
+}

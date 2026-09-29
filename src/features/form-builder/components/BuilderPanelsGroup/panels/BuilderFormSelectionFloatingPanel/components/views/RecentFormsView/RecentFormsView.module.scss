@@ -36,6 +36,14 @@
   gap: 0.5rem;
 }
 
+.loadMoreSentinel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 1rem;
+  min-height: 1px;
+}
+
 @include is-mobile-large-down {
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));

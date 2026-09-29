@@ -6,7 +6,6 @@ export interface CurrentEventEditHeaderContentProps {
   currentEvent?: CurrentEventEditData | null;
   backTo?: string;
   onVisualize?: () => void;
-  onEdit?: () => void;
   onShare?: () => void;
   onMoreAction?: (value: string) => void;
 }

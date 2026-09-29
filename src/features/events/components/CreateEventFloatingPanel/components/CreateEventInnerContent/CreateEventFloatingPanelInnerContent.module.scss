@@ -16,7 +16,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2rem 2rem 1rem 2rem;
+  padding: 1.5rem 2rem 1rem 2rem;
 }
 
 .tabBarWrapper {
@@ -33,26 +33,6 @@
 .title {
   font-size: 1.6rem;
   font-weight: 600;
-}
-
-.closeButton {
-  all: unset;
-  cursor: pointer;
-  padding: 0.4rem;
-  transition: background 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 32px;
-  width: 32px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.05);
-  -webkit-tap-highlight-color: transparent;
-
-  &:hover {
-    background: rgba(0, 0, 0, 0.1);
-  }
 }
 
 .content {

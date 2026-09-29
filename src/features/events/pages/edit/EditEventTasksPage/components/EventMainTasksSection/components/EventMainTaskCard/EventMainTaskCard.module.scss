@@ -76,6 +76,7 @@ $card-face-height-mobile: 190px;
 .header {
     display: flex;
     align-items: center;
+    justify-content: space-between;
 }
 
 .phaseNumber {
@@ -254,6 +255,8 @@ $card-face-height-mobile: 190px;
 }
 
 .taskLabel {
+    flex: 1;
+    min-width: 0;
     font-size: 0.8125rem;
     color: rgba(255, 255, 255, 0.92);
     overflow: hidden;

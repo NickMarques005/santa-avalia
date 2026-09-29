@@ -1,0 +1,142 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  background: #fbfbfc;
+  border: 1px solid #eeeeef;
+  border-radius: 10px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background: #f8f8f9;
+    border-color: #e5e7eb;
+  }
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.formIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  color: #5e5b6b;
+  background: #f2f2f2;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+.row:hover .formIcon {
+  color: #de5151;
+  background: #f8d3d9;
+}
+
+.row:hover .formName {
+  color: #de5151;
+}
+
+.formText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.formName {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #7b7b7d;
+  white-space: nowrap;
+}
+
+.evaluatorsInline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.evaluatorsCount {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #7d828b;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+  align-self: flex-end;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.time {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #7d828b;
+  white-space: nowrap;
+}
+
+.statusBadge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+@include is-mobile-large-down {
+  .row {
+    align-items: flex-start;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+.compact {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+
+  .info {
+    gap: 0.5rem;
+  }
+
+  .actions {
+    width: 100%;
+    flex: none;
+    align-self: stretch;
+    justify-content: space-between;
+  }
+
+  .formName {
+    font-size: 0.85rem;
+    white-space: normal;
+  }
+
+  .statusBadge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+  }
+}
+
+.formIconCompact {
+  width: 36px;
+  height: 36px;
+}

@@ -1,6 +1,7 @@
 import { ClipboardMenuActionType, ClipboardMenuPosition, ClipboardMenuState, ClipboardMenuTarget } from "@/features/form-builder/types/form-builder-clipboard.types";
 import { FormContentType } from "@/features/form/types/form-content.types";
 import { MoveToSectionHookReturn } from "../../hooks/builder-item/useMoveToSection";
+import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 
 export interface BuilderClipboardMenuContextValue {
   // Estado
@@ -27,6 +28,23 @@ export interface BuilderClipboardMenuContextValue {
     actionId: ClipboardMenuActionType,
     metadata?: Record<string, unknown>
   ) => void;
+
+  // Variante "pura" de openMenu/executeAction — calcula a lista de ações e
+  // executa uma ação para um target dado, sem nunca abrir/mexer no state do
+  // menu flutuante (BuilderClipboardMenu). Usado pela toolbar de seleção
+  // mobile, que mostra as mesmas ações num ActionDropdown ancorado a um
+  // botão próprio em vez de um menu de contexto posicionado no toque.
+  getActionsForTarget: (
+    target: ClipboardMenuTarget
+  ) => ActionDropdownOption<ClipboardMenuActionType>[];
+  executeActionForTarget: (
+    actionId: ClipboardMenuActionType,
+    target: ClipboardMenuTarget
+  ) => void;
+
+  // Colar abaixo do item atualmente selecionado (ui.selectedItem) — usado
+  // pelo atalho de teclado Ctrl+V, que não tem um target de menu de contexto
+  pasteBelowSelection: () => void;
 
   // Handlers auxiliares
   handleCanvasContextMenu: (e: React.MouseEvent) => void;

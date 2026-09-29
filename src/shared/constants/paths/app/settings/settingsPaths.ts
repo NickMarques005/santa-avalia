@@ -11,6 +11,7 @@ export const SettingsPaths = {
   AUTHENTICATION: "senha",
   SESSIONS: "sessoes",
   NOTIFICATIONS: "notificacoes",
+  FORM_BUILDER: "form-builder",
   MONITORING: "monitoramento",
   THEME: "tema",
   HELP: "ajuda",

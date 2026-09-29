@@ -1,8 +1,17 @@
 .tagBadge {
-  background: #fff7f8;
-  color: #9f1239;
-  font-weight: 700;
-  padding: 6px 8px;
-  border-radius: 999px;
-  font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.1875rem 0.625rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    width: fit-content;
+    background: #f0f0f0;
+    color: #676060;
+
+    svg {
+        flex-shrink: 0;
+    }
 }

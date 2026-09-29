@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import clsx from "clsx";
 import styles from "./BuilderQuestionFieldWrapper.module.scss";
 import QuestionFieldTitleHeader from "../BuilderQuestionFieldTitleHeader";
@@ -10,6 +10,7 @@ import { FormQuestionType } from "@/features/form/types/form-question-config.typ
 import { UIHorizontalAlignment } from "@/shared/types/ui/placement.types";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 import { useBuilderDnd } from "@/features/form-builder/contexts/BuilderDndContext";
+import { useImageHandling } from "@/shared/hooks/ui/image/useImageHandling";
 
 const BuilderQuestionFieldWrapper: React.FC<
   BuilderQuestionFieldWrapperProps
@@ -59,6 +60,45 @@ const BuilderQuestionFieldWrapper: React.FC<
     };
   }, [config.hasInlineImage, config.inlineImage]);
 
+  const inlineImage = useImageHandling({
+    context: "form-inline",
+    initialUrl: config.inlineImage?.url || null,
+    initialImageId: config.inlineImage?.imageId ?? null,
+    onImageUpload: (url, imageId) => {
+      updateQuestionInlineImage(sectionId, config.id, {
+        url,
+        imageId,
+        alignment: config.inlineImage?.alignment || "start",
+        width: config.inlineImage?.width,
+        height: config.inlineImage?.height,
+        caption: config.inlineImage?.caption,
+      });
+    },
+    onImageRemove: () => {
+      updateQuestionInlineImage(sectionId, config.id, {
+        url: "",
+        imageId: null,
+        alignment: config.inlineImage?.alignment || "start",
+        width: config.inlineImage?.width,
+        height: config.inlineImage?.height,
+        caption: config.inlineImage?.caption,
+      });
+    },
+  });
+
+  // O wrapper é montado uma vez por questão (não remonta a cada edição) —
+  // sem isto, o hook não reflete uma imagem vinda de fora (undo/redo).
+  // Compara contra o próprio estado do hook pra não entrar em loop com o
+  // onImageUpload/onImageRemove acima.
+  useEffect(() => {
+    const url = config.inlineImage?.url || null;
+    const imageId = config.inlineImage?.imageId ?? null;
+    if (url !== inlineImage.previewUrl || imageId !== inlineImage.imageId) {
+      inlineImage.reset(url, imageId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [config.inlineImage?.url, config.inlineImage?.imageId]);
+
   const handleTitleChange = (title: string) => {
     updateQuestionTitle(sectionId, config.id, title);
   };
@@ -94,26 +134,6 @@ const BuilderQuestionFieldWrapper: React.FC<
       handleInlineImageChange({
         ...effectiveInlineImage,
         caption,
-      });
-  };
-
-  const handleInlineImageUrlChange = (url: string) => {
-    if (effectiveInlineImage)
-      handleInlineImageChange({
-        url,
-        alignment: effectiveInlineImage.alignment || "start",
-        // Mantém width/height se existirem, caso contrário deixa undefined
-        width: effectiveInlineImage.width,
-        height: effectiveInlineImage.height,
-        caption: effectiveInlineImage.caption,
-      });
-  };
-
-  const handleInlineImageUrlClean = () => {
-    if (effectiveInlineImage)
-      handleInlineImageChange({
-        ...effectiveInlineImage,
-        url: "",
       });
   };
 
@@ -156,7 +176,7 @@ const BuilderQuestionFieldWrapper: React.FC<
         <>
           {config.hasInlineImage && effectiveInlineImage && (
             <BuilderQuestionFieldInlineImage
-              imageUrl={effectiveInlineImage.url}
+              imageUrl={inlineImage.previewUrl || undefined}
               alignment={effectiveInlineImage.alignment || "start"}
               width={effectiveInlineImage.width}
               height={effectiveInlineImage.height}
@@ -166,8 +186,9 @@ const BuilderQuestionFieldWrapper: React.FC<
               onAlignmentChange={handleInlineImageAligmentChange}
               onResizeComplete={handleResizeInlineImage}
               onCaptionChange={handleInlineImageCaptionChange}
-              onImageChange={handleInlineImageUrlChange}
-              onImageRemove={handleInlineImageUrlClean}
+              onImageChange={inlineImage.handleUploadFile}
+              onImageRemove={inlineImage.handleRemoveImage}
+              uploading={inlineImage.uploading}
             />
           )}
 

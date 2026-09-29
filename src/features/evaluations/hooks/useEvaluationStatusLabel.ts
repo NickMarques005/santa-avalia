@@ -2,6 +2,7 @@ import { EvaluationStatus } from "@/features/evaluations/types/evaluation.types"
 import { useMemo } from "react";
 
 const statusLabels: Record<EvaluationStatus, string> = {
+  scheduled: "Agendada",
   completed: "Completa",
   paused: "Pausada",
   available: "Disponível",

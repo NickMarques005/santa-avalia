@@ -37,6 +37,28 @@ export interface AcademicEventBase {
 
 export type AcademicEvent = WithAudit<WithLifecycle<AcademicEventBase>>; // auditoria (createdAt, updatedAt) e lifecycle (delete/archive)
 
+export type EventMemberJoinMethod = "entry_request" | "entry_invite" | "direct_add";
+
+// AppUser + isOrganizer (compatibilidade com o uso já espalhado pelo app —
+// criação de evento, view pública, etc., todos tratando EventMember como um
+// AppUser "marcado"). uid/joinedAt/joinMethod são os campos que GET
+// events/:id/members de fato adiciona; username/email não vêm desse endpoint
+// apesar de o tipo permitir (AppUser já os declara opcionais/obrigatórios) —
+// ficam undefined em dados reais, presentes em mocks legados.
 export type EventMember = AppUser & {
+  uid?: string;
   isOrganizer?: boolean;
+  joinedAt?: string | null;
+  joinMethod?: EventMemberJoinMethod | null;
 };
+
+// GET events/:id/members/engagement — métricas cruas da semana; a
+// interpretação em tier/mensagem (ex.: "Ótimo engajamento!") é 100% frontend
+// (ver resolveEngagementMessage), pensada pra não soar sem sentido em times
+// muito pequenos (1 membro ativo == 100%, mas isso não diz muito).
+export interface MemberEngagementSummary {
+  totalMembers: number;
+  activeMembers: number;
+  activePercentage: number;
+  periodDays: number;
+}

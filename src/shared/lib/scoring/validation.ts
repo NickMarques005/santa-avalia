@@ -5,6 +5,7 @@ import { isFormQuestion } from "@/features/form/types/form-content.types";
 import { validateRubricLevels } from "./rubrics";
 import { calculateFormTotalPoints } from "./calculations";
 import { canQuestionHaveWeight } from "./compability";
+import { formatPoints } from "@/shared/utils/points/formatPoints";
 
 // TIPOS DE VALIDAÇÃO
 
@@ -237,7 +238,7 @@ export function validateFormScoring(form: Form): ValidationResult {
   const tolerance = 0.1;
   if (Math.abs(totalPoints - form.scoring.maxScore) > tolerance) {
     warnings.push(
-      `Total de pontos calculado (${totalPoints.toFixed(2)}) difere da nota máxima (${form.scoring.maxScore})`,
+      `Total de pontos calculado (${formatPoints(totalPoints)}) difere da nota máxima (${formatPoints(form.scoring.maxScore)})`,
     );
   }
 

@@ -3,41 +3,57 @@
 
 // Tamanho extra extra small (xxs)
 @mixin size-xxs {
-  height: $size-xxs-height;
+  --component-size: #{$size-xxs-height};
+  height: var(--component-size);
+  min-height: var(--component-size);
   padding: 0 $size-xxs-padding;
 }
 
 // Tamanho extra small (xs)
 @mixin size-xs {
-  height: $size-xs-height;
+  --component-size: #{$size-xs-height};
+  height: var(--component-size);
+  min-height: var(--component-size);
   padding: 0 $size-xs-padding;
 }
 
+
 // Tamanho small (sm)
 @mixin size-sm {
-  height: $size-sm-height;
+  --component-size: #{$size-sm-height};
+  height: var(--component-size);
+  min-height: var(--component-size);
   padding: 0 $size-sm-padding;
 }
 
 // Tamanho medium (md) - padrão
 @mixin size-md {
-  height: $size-md-height;
+  --component-size: #{$size-md-height};
+  height: var(--component-size);
+  min-height: var(--component-size);
   padding: 0 $size-md-padding;
 }
 
 // Tamanho large (lg)
 @mixin size-lg {
-  height: $size-lg-height;
+  --component-size: #{$size-lg-height};
+  height: var(--component-size);
+  min-height: var(--component-size);
   padding: 0 $size-lg-padding;
 }
 
+// Tamanho Extra Large (xl)
 @mixin size-xl {
-  height: $size-xl-height;
+  --component-size: #{$size-xl-height};
+  height: var(--component-size);
+  min-height: var(--component-size);
   padding: 0 $size-xl-padding;
 }
 
 @mixin size-xxl {
-  height: $size-xxl-height;
+  --component-size: #{$size-xxl-height};
+  height: var(--component-size);
+  min-height: var(--component-size);
   padding: 0 $size-xxl-padding;
 }
 

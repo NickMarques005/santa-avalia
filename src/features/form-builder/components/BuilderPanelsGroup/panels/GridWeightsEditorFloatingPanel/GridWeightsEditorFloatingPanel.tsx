@@ -1,5 +1,5 @@
 import Button from "@/shared/components/controls/toggle/button/Button";
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback, useEffect, useMemo } from "react";
 import styles from "./GridWeightsEditorFloatingPanel.module.scss";
 import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
 import FloatingPanelHeader from "@/shared/components/overlay/floating-panel/FloatingPanelHeader";
@@ -8,9 +8,11 @@ import FloatingPanelFooter from "@/shared/components/overlay/floating-panel/Floa
 import { useFormBuilderStore } from "@/app/stores/form-builder";
 import { isFormQuestion } from "@/features/form/types/form-content.types";
 import FormInputField from "@/shared/components/controls/input/FormInputField";
+import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import { GridWeightsEditorFloatingPanelProps } from "./types";
 import clsx from "clsx";
 import { omitObject } from "@/shared/utils/object/omit";
+import { formatPoints } from "@/shared/utils/points/formatPoints";
 import { TbTrash, TbTable } from "react-icons/tb";
 
 const GridWeightsEditorFloatingPanel: React.FC<
@@ -43,8 +45,53 @@ const GridWeightsEditorFloatingPanel: React.FC<
   }, [isOpen, question]);
 
   const grid = question && isFormQuestion(question) ? question.grid : undefined;
+  const questionType =
+    question && isFormQuestion(question) ? question.questionType : null;
   const maxPoints =
     question && isFormQuestion(question) ? question.weight?.maxPoints || 0 : 0;
+
+  const isCheckboxGrid = questionType === "checkbox_grid";
+  const isMultipleChoiceGrid = questionType === "multiple_choice_grid";
+
+  const anyConfigured = useMemo(
+    () => Object.values(localWeights).some((value) => value !== ""),
+    [localWeights],
+  );
+
+  // checkbox_grid: soma de TODAS as células precisa bater com a nota da
+  // questão (cada célula selecionável soma). multiple_choice_grid: cada
+  // linha funciona como uma mini múltipla-escolha (uma coluna escolhida por
+  // linha), então é a soma dos MÁXIMOS de cada linha que precisa bater.
+  const totalPoints = useMemo(() => {
+    if (!grid) return 0;
+
+    const cellValue = (rowId: string, colId: string) => {
+      const raw = localWeights[`${rowId}-${colId}`];
+      const parsed = raw !== undefined ? parseFloat(raw) : NaN;
+      return isNaN(parsed) ? 0 : Math.max(0, parsed);
+    };
+
+    if (isMultipleChoiceGrid) {
+      return grid.rows.reduce((sum, row) => {
+        const rowMax = Math.max(0, ...grid.cols.map((col) => cellValue(row, col)));
+        return sum + rowMax;
+      }, 0);
+    }
+
+    return grid.rows.reduce((sum, row) => {
+      return (
+        sum + grid.cols.reduce((rowSum, col) => rowSum + cellValue(row, col), 0)
+      );
+    }, 0);
+  }, [grid, localWeights, isMultipleChoiceGrid]);
+
+  const tolerance = 0.01;
+  const sumMismatch =
+    (isCheckboxGrid || isMultipleChoiceGrid) &&
+    anyConfigured &&
+    Math.abs(totalPoints - maxPoints) > tolerance;
+  const exceedsMax = (isCheckboxGrid || isMultipleChoiceGrid) && totalPoints > maxPoints;
+  const canSave = !sumMismatch;
 
   // Handler para mudança de valor (aceita string vazia)
   const handleCellChange = useCallback((cellKey: string, value: string) => {
@@ -83,19 +130,23 @@ const GridWeightsEditorFloatingPanel: React.FC<
   }, []);
 
   const handleSave = useCallback(() => {
+    if (!canSave) return;
+
     // Primeiro, limpa todos os pesos
     clearAllGridWeights(sectionId, questionId);
 
-    // Depois, seta apenas os que têm valor válido
+    // Depois, seta apenas os que têm valor (0 é um valor configurado válido;
+    // só a célula vazia significa "sem peso definido")
     Object.entries(localWeights).forEach(([cellKey, value]) => {
       const points = parseFloat(value);
-      if (!isNaN(points) && points > 0) {
+      if (!isNaN(points) && points >= 0) {
         const [rowId, colId] = cellKey.split("-");
         setGridCellWeight(sectionId, questionId, rowId, colId, points);
       }
     });
     onClose();
   }, [
+    canSave,
     localWeights,
     sectionId,
     questionId,
@@ -128,7 +179,7 @@ const GridWeightsEditorFloatingPanel: React.FC<
           }}
           badge={{
             label: "Pontuação máxima:",
-            value: `${maxPoints.toFixed(2)} pontos`,
+            value: `${formatPoints(maxPoints)} pontos`,
           }}
         />
 
@@ -146,6 +197,19 @@ const GridWeightsEditorFloatingPanel: React.FC<
               Limpar Todos
             </Button>
           </div>
+
+          {/* Erro se a soma não bater com a nota da questão */}
+          {sumMismatch && (
+            <InfoMessage
+              description={
+                isMultipleChoiceGrid
+                  ? `A soma dos valores máximos de cada linha (${formatPoints(totalPoints)}) ${exceedsMax ? "ultrapassa" : "é menor que"} a nota da questão (${formatPoints(maxPoints)}). Cada linha soma seu maior valor à nota final — ajuste as células para que essa soma seja exatamente ${formatPoints(maxPoints)}.`
+                  : `A soma de todas as células (${formatPoints(totalPoints)}) ${exceedsMax ? "ultrapassa" : "é menor que"} a nota da questão (${formatPoints(maxPoints)}). Ajuste os valores para que a soma seja exatamente ${formatPoints(maxPoints)}.`
+              }
+              variant="error"
+              hasIcon
+            />
+          )}
 
           {/* Grid Table */}
           <div className={styles.gridTableWrapper}>
@@ -210,6 +274,7 @@ const GridWeightsEditorFloatingPanel: React.FC<
             scheme="neutral"
             variant="ghost"
             onClick={handleSave}
+            disabled={!canSave}
             size="md"
             radius="pill"
             className="theme-primary-btn"

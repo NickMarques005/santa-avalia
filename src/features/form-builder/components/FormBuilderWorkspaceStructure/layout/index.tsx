@@ -11,17 +11,26 @@ import images from "@/shared/utils/ui/images/images";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useAppNavigation } from "@/shared/hooks/navigation/nav-types/useAppNavigation";
 import { useFormInfoPopovers } from "@/features/form-builder/hooks/ui/useFormInfoPopovers";
+import FormSnapshotRenderTarget from "../../FormSnapshotRenderTarget";
 import BuilderPanelsGroup from "../../BuilderPanelsGroup";
 import BuilderThemeSidebar from "../../BuilderThemeSidebar";
 import BuilderImportQuestionsSidebar from "../../BuilderImportQuestionSidebar";
+import EditFormBasicInfoFloatingPanel from "../../BuilderPanelsGroup/panels/EditFormBasicInfoFloatingPanel";
 import { LuFiles } from "react-icons/lu";
 
 const FormBuilderWorkspaceLayout = () => {
-  const { singleFormPopover, eventFormPopover, formData } =
+  const { singleFormPopover, eventFormPopover, editFormInfoPanel, formData } =
     useFormInfoPopovers();
   const { isTabletLargeDown } = useResponsive();
-  const { hardNavigateToFormBuilder } = useAppNavigation();
+  const { navigateToFormBuilder } = useAppNavigation();
   const { isLoading, isLoadingRelated } = useCurrentBuildForm();
+
+  // Captura de screenshot (thumbnail) não depende mais de um hook React —
+  // o checkpoint automático (Padrão 3: debounce + teto máximo + guarda de
+  // diff) roda dentro da store (`scheduleCheckpoint`, persistence.actions.ts)
+  // e cobre screenshot + versão juntos. `FormSnapshotRenderTarget` abaixo
+  // continua sendo o alvo real da captura.
+
   if (isLoading || isLoadingRelated) {
     return (
       <FormBuilderLoaderBox
@@ -44,7 +53,7 @@ const FormBuilderWorkspaceLayout = () => {
           illustrationAlt={"Imagem de ilustração de formulário não encontrado"}
           size={"medium"}
           cta={
-            <Button leftIcon={LuFiles} onClick={hardNavigateToFormBuilder}>
+            <Button leftIcon={LuFiles} onClick={navigateToFormBuilder}>
               {"Voltar aos Formulários"}
             </Button>
           }
@@ -52,6 +61,7 @@ const FormBuilderWorkspaceLayout = () => {
       </div>
     );
   }
+
   return (
     <div className={styles.workspaceContainer}>
       <FormBuilderWorkspaceHeader />
@@ -63,6 +73,10 @@ const FormBuilderWorkspaceLayout = () => {
         <BuilderImportQuestionsSidebar />
         <Outlet />
       </main>
+
+      {/* Fora da viewport — só existe pra servir de alvo de captura do
+          snapshot (thumbnail). Ver `captureFormSnapshot.helper.ts`. */}
+      <FormSnapshotRenderTarget />
 
       {/* Popovers de Informação do Formulário */}
       {formData.type === "single" && (
@@ -78,6 +92,10 @@ const FormBuilderWorkspaceLayout = () => {
           questionsCount={formData.questionsCount}
           responsesCount={formData.responsesCount}
           status={formData.status}
+          onEdit={() => {
+            singleFormPopover.close();
+            editFormInfoPanel.open();
+          }}
         />
       )}
 
@@ -86,27 +104,38 @@ const FormBuilderWorkspaceLayout = () => {
           isOpen={eventFormPopover.isOpen}
           onClose={eventFormPopover.close}
           triggerRef={eventFormPopover.triggerRef}
+          formId={formData.formId}
           formImage={formData.formImage}
           formTitle={formData.title}
           formDescription={formData.description}
+          eventId={formData.eventId}
           eventName={formData.eventName}
           eventDate={formData.eventDate}
           eventLocation={formData.eventLocation}
           eventImage={formData.eventImage}
-          projectName={formData.projectName}
-          projectImage={formData.projectImage}
-          activeCollaborators={formData.activeCollaborators}
+          projects={formData.projects}
+          activeActors={formData.activeActors}
           questionsCount={formData.questionsCount}
           responsesCount={formData.responsesCount}
           status={formData.status}
           createdAt={formData.createdAt}
           updatedAt={formData.updatedAt}
+          onEdit={() => {
+            eventFormPopover.close();
+            editFormInfoPanel.open();
+          }}
         />
       )}
+
+      <EditFormBasicInfoFloatingPanel
+        isOpen={editFormInfoPanel.isOpen}
+        onClose={editFormInfoPanel.close}
+      />
 
       {/* Todos os painéis flutuantes do Builder */}
       <BuilderPanelsGroup />
     </div>
   );
 };
+
 export default FormBuilderWorkspaceLayout;

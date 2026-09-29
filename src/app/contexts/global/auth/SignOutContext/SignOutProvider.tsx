@@ -1,10 +1,9 @@
-// SignOutProvider.tsx
 import { ReactNode } from "react";
-import { FiLogOut } from "react-icons/fi";
 import { useAuth } from "@/app/contexts/global/auth/AuthContext";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useAuthAppNavigation } from "@/shared/hooks/navigation/nav-types/useAuthAppNavigation";
 import { SignOutContext } from "./SignOutContext";
+import { ImExit } from "react-icons/im";
 
 export const SignOutProvider = ({ children }: { children: ReactNode }) => {
   const { logoutUser } = useAuth();
@@ -28,7 +27,7 @@ export const SignOutProvider = ({ children }: { children: ReactNode }) => {
       confirmText: "Sair",
       cancelText: "Cancelar",
       danger: true,
-      icon: FiLogOut,
+      icon: ImExit,
     });
   };
 

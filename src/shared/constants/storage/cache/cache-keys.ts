@@ -2,7 +2,6 @@
 export const CacheKeys = {
   EVENTS: ["events"] as const,
   CURRENT_MY_EVENT: ["current-my-event"] as const,
-  CURRENT_EVENT_SLUG: (slug: string) => ["current-event-slug", slug] as const,
   PENDING: ["pending"] as const,
   AUTH: ["auth"] as const,
   SESSION: ["session"] as const,

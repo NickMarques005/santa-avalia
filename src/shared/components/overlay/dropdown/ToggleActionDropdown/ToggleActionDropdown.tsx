@@ -7,7 +7,7 @@ import { useClickOutsideComponent } from "@/shared/hooks/ui/useClickOutsideCompo
 import { useSelectDropdown } from "../SelectDropdown/hooks/useSelectDropdown";
 import { ToggleActionDropdownProps } from "./types";
 import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
-import { useDropdownLayer } from "@/app/contexts/local/ui/DropdownLayerContext";
+import { useOverlayLayer } from "@/app/contexts/local/ui/OverlayLayerContext";
 import clsx from "clsx";
 import { LuCheck, LuEllipsisVertical } from "react-icons/lu";
 
@@ -30,7 +30,7 @@ const ToggleActionDropdown = <T extends string = string>({
 }: ToggleActionDropdownProps<T>) => {
   const { open, toggleOpen, close, containerRef } = useSelectDropdown();
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const { zIndex: dropdownZIndex } = useDropdownLayer();
+  const { zIndex: dropdownZIndex } = useOverlayLayer();
 
   const refDropdownCallback = useCallback(
     (node: HTMLButtonElement | HTMLDivElement | null) => {

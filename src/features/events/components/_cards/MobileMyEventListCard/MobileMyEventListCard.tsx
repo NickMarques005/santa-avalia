@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import clsx from "clsx";
 import styles from "./MobileMyEventListCard.module.scss";
 import { MobileMyEventListCardProps } from "./types";
 import images from "@/shared/utils/ui/images/images";
 import MyEventCardDropdown from "../shared/MyEventCardDropdown";
+import ManageMyEventInlineFloatingPanel from "@/features/events/components/ManageMyEventInlineFloatingPanel";
 import CardLink from "@/shared/components/controls/toggle/link/CardLink";
 import AppEventStatusBadge from "@/shared/components/primitives/badge/AppEventStatusBadge";
 import {
@@ -21,6 +22,8 @@ import {
 } from "@/features/events/helpers/eventData.helpers";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { getEventEditPath } from "@/shared/constants/paths/app/event/eventPaths";
+import { useAppEventCardActions } from "@/features/events/hooks/useAppEventCardActions";
+import SaveEventButton from "@/features/events/components/SaveEventButton";
 
 const MobileMyEventListCard: React.FC<MobileMyEventListCardProps> = ({
   event,
@@ -36,10 +39,13 @@ const MobileMyEventListCard: React.FC<MobileMyEventListCardProps> = ({
   );
   const hasPending = !!event.pendingEvaluations && event.pendingEvaluations > 0;
   const hasAlerts = !!event.alertCount && event.alertCount > 0;
+  const { handleEventCardAction } = useAppEventCardActions();
+  const [isManagePanelOpen, setIsManagePanelOpen] = useState(false);
 
   return (
+    <>
     <CardLink
-      to={event.slug ? getEventEditPath(event.slug) : "#"}
+      to={event.id ? getEventEditPath(event.id) : "#"}
       linkLabel={`Gerenciar evento ${event.name}`}
       className={clsx(styles.cardArticle, isSketch && styles.sketch)}
       cardBodyClassName={styles.card}
@@ -48,29 +54,35 @@ const MobileMyEventListCard: React.FC<MobileMyEventListCardProps> = ({
           className={styles.actionsGroup}
           onClick={(e) => e.stopPropagation()}
         >
-          <div
-            className={clsx(
-              styles.actionIcon,
-              event.isPublished
-                ? styles.actionIconClickable
-                : styles.actionIconStatic,
-            )}
-          >
-            {event.isPublished ? (
+          {event.isPublished ? (
+            <div
+              className={clsx(styles.actionIcon, styles.actionIconStatic)}
+            >
               <LuCalendar
                 size={14}
                 color="currentColor"
                 aria-label="Ver evento público"
               />
-            ) : (
-              <LuPencil size={14} color="currentColor" aria-label="Rascunho" />
-            )}
+            </div>
+          ) : (
+            <button
+              type="button"
+              className={clsx(styles.actionIcon, styles.actionIconClickable)}
+              aria-label="Editar evento"
+              onClick={() => setIsManagePanelOpen(true)}
+              style={{ padding: 0, font: "inherit" }}
+            >
+              <LuPencil size={14} color="currentColor" />
+            </button>
+          )}
+          <div className={clsx(styles.actionIcon, styles.actionIconClickable)}>
+            <SaveEventButton id={event.id} isSaved={event.isSaved} size="xs" iconSize={14} />
           </div>
           <div className={clsx(styles.actionIcon, styles.actionIconClickable)}>
             <MyEventCardDropdown
               event={event}
               currentUser={currentUser}
-              onAction={(a) => console.log("action", a)}
+              onAction={handleEventCardAction}
               buttonScheme={"neutral"}
               buttonSize={"sm"}
               iconSize={18}
@@ -104,6 +116,7 @@ const MobileMyEventListCard: React.FC<MobileMyEventListCardProps> = ({
 
           <AppEventStatusBadge
             status={event.status}
+            isArchived={event.isArchived}
             className={styles.statusBadgePosition}
           />
 
@@ -169,6 +182,13 @@ const MobileMyEventListCard: React.FC<MobileMyEventListCardProps> = ({
         )}
       </div>
     </CardLink>
+
+    <ManageMyEventInlineFloatingPanel
+      event={event}
+      isOpen={isManagePanelOpen}
+      onClose={() => setIsManagePanelOpen(false)}
+    />
+    </>
   );
 };
 

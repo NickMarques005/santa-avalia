@@ -54,7 +54,7 @@ export const useAccountValidationRequest =
           message: message?.trim() || ACCOUNT_VALIDATION_BODY_DEFAULTS.message,
         });
 
-        success("Solicitação enviada com sucesso! Aguarde a aprovação.");
+        success("Aguarde a aprovação da sua solicitação.", "Solicitação enviada com sucesso");
         setSubmitStatus("sent");
 
         updateUserMeta({

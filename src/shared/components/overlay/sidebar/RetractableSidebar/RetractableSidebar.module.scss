@@ -1,0 +1,65 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+// Modo `contained` — preso ao pai relative (ex: FloatingPanelContent) em vez
+// de portal pro document.body, pra não "escapar" da borda do floating panel.
+.containedRoot {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.containedOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.32);
+  cursor: pointer;
+}
+
+.containedPanel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: -8px 0 24px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+}
+
+// Modo `mode` (push/overlay/default) — painel fixo na viewport (via
+// ScreenSidePanel), fora de qualquer container relative. `overlay` ganha um
+// backdrop; `push` não (o conteúdo só perde espaço, continua interativo).
+.slotOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.32);
+  cursor: pointer;
+  z-index: $z-index-sidebar-overlay;
+}
+
+.slotPanel {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: -8px 0 24px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+  z-index: $z-index-sidebar;
+}
+
+.slotPanelPush {
+  // sem backdrop escurecendo a página, só uma separação sutil — é "parte"
+  // do conteúdo, não algo flutuando por cima dele
+  box-shadow: -1px 0 0 rgba(15, 23, 42, 0.08);
+}

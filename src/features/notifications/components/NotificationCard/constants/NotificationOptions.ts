@@ -5,8 +5,10 @@ import {
   FaCalendarDay,
   FaCalendarPlus,
   FaUserPen,
+  FaUserPlus,
   FaFileLines,
-  FaEnvelope
+  FaEnvelope,
+  FaListCheck,
 } from "react-icons/fa6";
 
 export const notificationTypeOptions: Record<
@@ -16,11 +18,17 @@ export const notificationTypeOptions: Record<
   form: {
     icon: FaFileLines,
   },
+  task: {
+    icon: FaListCheck,
+  },
   event: {
     icon: FaCalendarDay,
   },
   event_invitation: {
     icon: FaCalendarPlus,
+  },
+  event_entry_request: {
+    icon: FaUserPlus,
   },
   solicitation: {
     icon: FaEnvelope,

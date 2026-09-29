@@ -4,6 +4,7 @@ import {
   SettingRegistrationApproval,
   SettingRegistrationMaxParticipants,
   SettingRegistrationDeadline,
+  SettingRegistrationAllowDirectAdd,
 } from "../atoms/registration.atoms";
 import styles from "../SettingsViews.module.scss";
 
@@ -13,6 +14,7 @@ const SettingsRegistrationView: React.FC = () => (
     <SettingRegistrationApproval />
     <SettingRegistrationMaxParticipants />
     <SettingRegistrationDeadline />
+    <SettingRegistrationAllowDirectAdd />
   </div>
 );
 

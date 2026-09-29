@@ -11,9 +11,10 @@ export interface BuilderQuestionFieldInlineImageProps {
   onWidthChange?: (width: number) => void;
   onHeightChange?: (height: number) => void;
   onCaptionChange?: (caption: string) => void;
-  onImageChange?: (imageDataUrl: string) => void;
+  onImageChange?: (file: File) => void;
   onImageRemove?: () => void;
   onResizeComplete?: (width: number, height: number) => void;
   maxContainerWidth?: number | string;
+  uploading?: boolean;
   className?: string;
 }

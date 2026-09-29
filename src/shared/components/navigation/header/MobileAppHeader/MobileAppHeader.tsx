@@ -20,7 +20,7 @@ const MobileAppHeader: React.FC<MobileAppHeaderProps> = ({
   headerBadges,
 }) => {
   const headerSizes = useHeaderComponentSize("mobile");
-  const { hardNavigateToMainRoot } = useMainNavigation();
+  const { navigateToMainRoot } = useMainNavigation();
 
   return (
     <div className={"header-fixed-wrapper"}>
@@ -43,7 +43,7 @@ const MobileAppHeader: React.FC<MobileAppHeaderProps> = ({
               }}
             />
             <WrapperLogoApp
-              navigateTo={hardNavigateToMainRoot}
+              navigateTo={navigateToMainRoot}
               variant={"filled-red"}
               showLabel={false}
               size={headerSizes.logo}

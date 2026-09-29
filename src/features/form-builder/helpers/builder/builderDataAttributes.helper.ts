@@ -133,3 +133,17 @@ export function findSectionContentElements(sectionId: string): HTMLElement[] {
 export function findBuilderScrollContainer(): HTMLElement | null {
   return findElementsByDataAttribute("builder-scroll-container", "true")[0] || null;
 }
+
+// Rola o container de scroll do builder até o item indicado ficar visível
+export function scrollBuilderItemIntoView(
+  id: string,
+  type: BuilderItemType,
+  options?: { block?: ScrollLogicalPosition; behavior?: ScrollBehavior }
+): void {
+  const element = findBuilderElement(id, type);
+  element?.scrollIntoView({
+    block: options?.block ?? "nearest",
+    inline: "nearest",
+    behavior: options?.behavior ?? "smooth",
+  });
+}

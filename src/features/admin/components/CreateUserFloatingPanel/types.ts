@@ -4,9 +4,7 @@ export interface CreateUserFormValues {
   name: string;
   username: string;
   email: string;
-  password: string;
   role: AppRoles;
-  skipVerification: boolean;
 }
 
 export interface CreateUserFloatingPanelProps {

@@ -22,7 +22,7 @@ import { useResponseFormValidation } from "@/app/contexts/local/response-form/Re
 const FormPreviewPage: React.FC = () => {
   const { theme } = useFormBuilderTheme();
   const { currentForm, isLoading } = useCurrentBuildForm();
-  const { hardNavigateToBuildFormRoot, navigateToFormPreviewResponse } =
+  const { navigateToBuildFormRoot, navigateToFormPreviewResponse } =
     useFormBuilderNavigation();
   const previewContentRef = useRef<HTMLDivElement>(null);
   const sectionsWrapperRef = useRef<HTMLDivElement>(null);
@@ -149,7 +149,7 @@ const FormPreviewPage: React.FC = () => {
               isSubmitSuccess={isSubmitSuccess}
               onResetSuccess={resetFormSuccess}
               onExitForm={() =>
-                currentForm?.id && hardNavigateToBuildFormRoot(currentForm.id)
+                currentForm?.id && navigateToBuildFormRoot(currentForm.id)
               }
               scoringEnabled={scoringEnabled}
               showWeightsToEvaluator={showWeightsToEvaluator}

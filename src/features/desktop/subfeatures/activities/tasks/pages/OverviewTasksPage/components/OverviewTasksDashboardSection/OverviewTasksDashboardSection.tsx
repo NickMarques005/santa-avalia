@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./OverviewTasksDashboardSection.module.scss";
 import WeeklyHighlightsCard from "./components/WeeklyHighlightsCard/WeeklyHighlightsCard";
-import { TasksOverviewSummary } from "../../types/task-overview-summary.types";
+import { TasksOverviewSummary } from "@/features/tasks/types/task-overview-summary.types";
 import PendingTasksCard from "./components/PendingTasksCard";
 import CompletionRateCard from "./components/CompletionRateCard";
 import DashboardGridItem from "@/shared/components/layout/dashboard/DashboardGridItem";

@@ -1,6 +1,6 @@
 import { SidebarStructure } from "@/shared/types/components/sidebar.types";
 import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
-import { FaBell, FaChartLine, FaCircleInfo, FaEnvelope, FaFileContract, FaLock, FaPalette, FaShieldHalved, FaUser, FaUserGear } from "react-icons/fa6";
+import { FaBell, FaChartLine, FaCircleInfo, FaEnvelope, FaFileContract, FaLock, FaPalette, FaShieldHalved, FaUser, FaUserGear, FaFileLines } from "react-icons/fa6";
 import { FaLaptopCode } from "react-icons/fa";
 
 export const settingsSidebarOptions: SidebarStructure[] = [{
@@ -39,6 +39,10 @@ export const settingsSidebarOptions: SidebarStructure[] = [{
     label: "Notificações",
     path: CompleteSettingsPaths.NOTIFICATIONS,
     icon: FaBell
+  }, {
+    label: "Form Builder",
+    path: CompleteSettingsPaths.FORM_BUILDER,
+    icon: FaFileLines
   }, {
     label: "Monitoramento",
     path: CompleteSettingsPaths.MONITORING,

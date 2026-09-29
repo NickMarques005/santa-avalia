@@ -8,29 +8,29 @@ import {
   FaUsers,
 } from "react-icons/fa6";
 import {
-  MdAnalytics,
   MdFeedback,
   MdGrade,
   MdGroups,
   MdNotifications,
-  MdSecurity,
+  MdSummarize,
   MdTune,
   MdUpload,
+  MdVisibility,
 } from "react-icons/md";
 
 export const SETTINGS_VIEWS = {
   GROUPS: "groups",
   VISIBILITY: "visibility",
   ROLES: "roles",
+  DISPLAY: "display",
   REGISTRATION: "registration",
   NOTIFICATIONS: "notifications",
-  ANALYTICS: "analytics",
   EVALUATION: "evaluation",
   SUBMISSIONS: "submissions",
   FORM_BUILDER: "formBuilder",
   FEEDBACK: "feedback",
   COLLABORATION: "collaboration",
-  SECURITY: "security",
+  REPORTS: "reports",
   ADVANCED: "advanced",
 } as const;
 
@@ -62,6 +62,12 @@ export const SETTINGS_VIEW_METADATA: Record<
     description: "Defina permissões específicas por papel.",
     icon: FaUserShield,
   },
+  [SETTINGS_VIEWS.DISPLAY]: {
+    id: SETTINGS_VIEWS.DISPLAY,
+    title: "Exibição Pública",
+    description: "Controla o que aparece na página pública do evento.",
+    icon: MdVisibility,
+  },
   [SETTINGS_VIEWS.REGISTRATION]: {
     id: SETTINGS_VIEWS.REGISTRATION,
     title: "Inscrições / Participantes",
@@ -75,12 +81,6 @@ export const SETTINGS_VIEW_METADATA: Record<
     description: "Configurações de notificações do evento.",
     icon: MdNotifications,
   },
-  [SETTINGS_VIEWS.ANALYTICS]: {
-    id: SETTINGS_VIEWS.ANALYTICS,
-    title: "Analytics",
-    description: "Ative para coletar métricas de uso e desempenho do evento.",
-    icon: MdAnalytics,
-  },
   [SETTINGS_VIEWS.EVALUATION]: {
     id: SETTINGS_VIEWS.EVALUATION,
     title: "Avaliação",
@@ -89,9 +89,9 @@ export const SETTINGS_VIEW_METADATA: Record<
   },
   [SETTINGS_VIEWS.SUBMISSIONS]: {
     id: SETTINGS_VIEWS.SUBMISSIONS,
-    title: "Submissões / Projetos",
+    title: "Projetos e Prazo de Avaliação",
     description:
-      "Opções relacionadas ao recebimento e comportamento das submissões.",
+      "Prazo pra avaliação dos projetos e permissão de editá-los depois desse prazo.",
     icon: MdUpload,
   },
   [SETTINGS_VIEWS.FORM_BUILDER]: {
@@ -113,16 +113,16 @@ export const SETTINGS_VIEW_METADATA: Record<
     description: "Opções para edição colaborativa.",
     icon: MdGroups,
   },
-  [SETTINGS_VIEWS.SECURITY]: {
-    id: SETTINGS_VIEWS.SECURITY,
-    title: "Segurança & Compliance",
-    description: "Configurações de auditoria e exportação de dados.",
-    icon: MdSecurity,
+  [SETTINGS_VIEWS.REPORTS]: {
+    id: SETTINGS_VIEWS.REPORTS,
+    title: "Relatórios",
+    description: "Quem pode gerar relatórios e a aparência padrão deles.",
+    icon: MdSummarize,
   },
   [SETTINGS_VIEWS.ADVANCED]: {
     id: SETTINGS_VIEWS.ADVANCED,
     title: "Configurações Avançadas",
-    description: "Congelar, duplicar, exportar e excluir o evento.",
+    description: "Exportar os dados do evento.",
     icon: MdTune,
   },
 };

@@ -115,32 +115,32 @@ const BinUsersControls: React.FC<BinUsersControlsProps> = ({
           <BinUsersSearchInput value={searchQuery} onChange={setSearchQuery} />
 
           {/* Botões de bulk — visíveis apenas no selectionMode com ao menos 1 item */}
-            {selectionMode && selectionCount > 0 && (
-              <div className={styles.bulkActions}>
-                <Button
-                  variant="filled"
-                  scheme="white"
-                  size="md"
-                  leftIcon={LuRotateCcw}
-                  onClick={onBulkRestore}
-                >
-                  {isMobileLargeDown
-                    ? `(${selectionCount})`
-                    : `Restaurar (${selectionCount})`}
-                </Button>
-                <Button
-                  variant="filled"
-                  scheme="danger"
-                  size="md"
-                  leftIcon={LuTrash2}
-                  onClick={onBulkDelete}
-                >
-                  {isMobileLargeDown
-                    ? `(${selectionCount})`
-                    : `Excluir (${selectionCount})`}
-                </Button>
-              </div>
-            )}
+          {selectionMode && selectionCount > 0 && (
+            <div className={styles.bulkActions}>
+              <Button
+                variant="filled"
+                scheme="white"
+                size="md"
+                leftIcon={LuRotateCcw}
+                onClick={onBulkRestore}
+              >
+                {isMobileLargeDown
+                  ? `(${selectionCount})`
+                  : `Restaurar (${selectionCount})`}
+              </Button>
+              <Button
+                variant="filled"
+                scheme="danger"
+                size="md"
+                leftIcon={LuTrash2}
+                onClick={onBulkDelete}
+              >
+                {isMobileLargeDown
+                  ? `(${selectionCount})`
+                  : `Excluir (${selectionCount})`}
+              </Button>
+            </div>
+          )}
 
           {isMobileLargeDown && (
             <ActionDropdown
@@ -158,9 +158,61 @@ const BinUsersControls: React.FC<BinUsersControlsProps> = ({
         </div>
 
         <div className={styles.rightSection}>
-            {isTabletDown && !isMobileLargeDown && (
+          {isTabletDown && !isMobileLargeDown && (
+            <ActionDropdown
+              actions={dropdownActions}
+              onSelect={handleDropdownSelect}
+              buttonVariant="outline"
+              buttonScheme={"neutral"}
+              icon={LuEllipsisVertical}
+              iconSize={18}
+              ariaLabel="Mais opções"
+              dropdownMaxWidth={220}
+              disabled={isBusy}
+            />
+          )}
+
+          {!isTabletDown && (
+            <div className={styles.toggleSection}>
+              <Button
+                variant="filled"
+                scheme="white"
+                size="md"
+                leftIcon={LuRotateCcw}
+                onClick={onRestoreAll}
+                loading={isRestoreAllLoading}
+                disabled={isBusy || !onRestoreAll}
+              >
+                Restaurar Todos
+              </Button>
+              <Button
+                variant="filled"
+                scheme="white"
+                size="md"
+                leftIcon={LuDownload}
+                onClick={onExport}
+                disabled={isBusy}
+                loading={isExporting}
+                loadingText="Exportando..."
+              >
+                Exportar
+              </Button>
+              <Button
+                variant="filled"
+                scheme="danger"
+                size="md"
+                leftIcon={LuTrash2}
+                onClick={onEmptyBin}
+                loading={isEmptyBinLoading}
+                disabled={isBusy || !onEmptyBin}
+              >
+                Esvaziar Lixeira
+              </Button>
               <ActionDropdown
-                actions={dropdownActions}
+                actions={dropdownActions.filter(
+                  (a) =>
+                    a.value === "select_users" || a.value === "exit_selection",
+                )}
                 onSelect={handleDropdownSelect}
                 buttonVariant="outline"
                 buttonScheme={"neutral"}
@@ -169,62 +221,10 @@ const BinUsersControls: React.FC<BinUsersControlsProps> = ({
                 ariaLabel="Mais opções"
                 dropdownMaxWidth={220}
                 disabled={isBusy}
+                showChevron={false}
               />
-            )}
-
-            {!isTabletDown && (
-              <div className={styles.toggleSection}>
-                <Button
-                  variant="filled"
-                  scheme="white"
-                  size="md"
-                  leftIcon={LuRotateCcw}
-                  onClick={onRestoreAll}
-                  loading={isRestoreAllLoading}
-                  disabled={isBusy || !onRestoreAll}
-                >
-                  Restaurar Todos
-                </Button>
-                <Button
-                  variant="filled"
-                  scheme="white"
-                  size="md"
-                  leftIcon={LuDownload}
-                  onClick={onExport}
-                  disabled={isBusy}
-                  loading={isExporting}
-                  loadingText="Exportando..."
-                >
-                  Exportar
-                </Button>
-                <Button
-                  variant="filled"
-                  scheme="danger"
-                  size="md"
-                  leftIcon={LuTrash2}
-                  onClick={onEmptyBin}
-                  loading={isEmptyBinLoading}
-                  disabled={isBusy || !onEmptyBin}
-                >
-                  Esvaziar Lixeira
-                </Button>
-                <ActionDropdown
-                  actions={dropdownActions.filter(
-                    (a) =>
-                      a.value === "select_users" ||
-                      a.value === "exit_selection",
-                  )}
-                  onSelect={handleDropdownSelect}
-                  buttonVariant="outline"
-                  buttonScheme={"neutral"}
-                  icon={LuEllipsisVertical}
-                  iconSize={18}
-                  ariaLabel="Mais opções"
-                  dropdownMaxWidth={220}
-                  disabled={isBusy}
-                />
-              </div>
-            )}
+            </div>
+          )}
         </div>
       </DefaultControlRow>
     </div>

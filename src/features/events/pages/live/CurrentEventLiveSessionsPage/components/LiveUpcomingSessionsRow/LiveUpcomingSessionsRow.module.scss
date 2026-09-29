@@ -1,0 +1,107 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: #fafafa;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 14px;
+  opacity: 0.92;
+}
+
+.headIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.06);
+  color: $color-muted;
+  flex-shrink: 0;
+}
+
+.viewAllButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: $color-primary-light;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.scrollWrapper {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.scrollButton {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  background: $color-surface;
+  color: $color-muted;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.03);
+    color: $color-text;
+  }
+}
+
+// Nada pra rolar nessa direção — visibility (não display:none) pra manter o
+// layout estável enquanto o scroll avança/retrai.
+.scrollButtonHidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+// Chegou no fim do preview: vira atalho "ir pra esse dia" — mesmo vermelho
+// do selo "Ao vivo" (ver LiveSessionCard), pra sinalizar que é uma ação
+// diferente de "rolar mais".
+.scrollButtonNext {
+  border-color: transparent;
+  background: $color-primary-light;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(255, 46, 46, 0.3);
+
+  &:hover {
+    background: $color-primary-light;
+    color: #fff;
+    opacity: 0.92;
+  }
+}
+
+.scrollArea {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 0.65rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  padding-block: 0.75rem;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.card {
+  flex: 0 0 220px;
+  scroll-snap-align: start;
+}

@@ -1,0 +1,23 @@
+// Estilo padrão para ícones sobrepostos a uma imagem de capa (badge de
+// status, ações do card) — sutil, tipo "glass", para não competir com a foto.
+.overlayGlass {
+  background: rgba(180, 0, 0, 0.56);
+  border: 1px solid rgba(255, 97, 97, 0.88);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+// Estado ativo — reservado para elementos que já refletem uma ação/seleção
+// aplicada ao card (ex.: SaveEventButton quando o evento está salvo). Usa
+// !important pois sobrepõe o scheme/variant padrão do botão.
+.overlayGlassActive {
+  background: linear-gradient(180deg, #b02074, #da2e42) !important;
+  border-color: rgba(243, 28, 53, 0.9) !important;
+  box-shadow: 0 6px 18px rgba(195, 20, 40, 0.25) !important;
+  color: #fff !important;
+
+  &:hover {
+    background: linear-gradient(180deg, #c53492, #e83f53) !important;
+  }
+}

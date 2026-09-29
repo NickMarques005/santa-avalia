@@ -41,7 +41,6 @@ const FormSubmitSuccess: React.FC<FormSubmitSuccessProps> = ({
       )}
     >
       <div className={styles.content}>
-        {/* Header: ícone + texto lado a lado */}
         <div className={styles.header}>
           <div className={clsx(styles.iconWrapper)}>
             <div className={styles.shimmerOverlay} />
@@ -59,7 +58,6 @@ const FormSubmitSuccess: React.FC<FormSubmitSuccessProps> = ({
           </div>
         </div>
 
-        {/* Animação Lottie + Badge de score */}
         <div className={styles.animationWrapper}>
           <LottieAnimation
             animationData={animationConfig.animationData}
@@ -88,6 +86,8 @@ const FormSubmitSuccess: React.FC<FormSubmitSuccessProps> = ({
           <div className={styles.actions}>
             {seeResults && (
               <Button
+                variant={"outline"}
+                scheme={"neutral"}
                 leftIcon={LuClipboardList}
                 onClick={onSeeResultsClick ?? (() => {})}
                 className={clsx(styles.seeResultsButton)}
@@ -108,6 +108,8 @@ const FormSubmitSuccess: React.FC<FormSubmitSuccessProps> = ({
           <div className={styles.actions}>
             {primaryButtonLabel && onPrimaryButtonClick && (
               <Button
+                scheme={"primary"}
+                variant={"outline"}
                 leftIcon={PrimaryButtonIcon}
                 onClick={onPrimaryButtonClick}
                 className={styles.primaryButton}
@@ -118,6 +120,8 @@ const FormSubmitSuccess: React.FC<FormSubmitSuccessProps> = ({
 
             {secondaryButtonLabel && onSecondaryButtonClick && (
               <Button
+                scheme={"neutral"}
+                variant={"outline"}
                 leftIcon={SecondaryButtonIcon}
                 onClick={onSecondaryButtonClick}
                 className={styles.secondaryButton}

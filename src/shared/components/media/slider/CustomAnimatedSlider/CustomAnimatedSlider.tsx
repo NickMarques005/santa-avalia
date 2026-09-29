@@ -4,8 +4,26 @@ import clsx from "clsx";
 import styles from "./CustomAnimatedSlider.module.scss";
 import type { CustomAnimatedSliderProps } from "./types";
 import { useSliderAnimation } from "./hooks/useSliderAnimation";
-import { FiUsers } from "react-icons/fi";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
+
+// Larguras do container (px) entre as quais o gap interpola de minGap até gap.
+const GAP_MIN_CONTAINER_WIDTH = 320;
+const GAP_MAX_CONTAINER_WIDTH = 900;
+
+function resolveGap(maxGap: number, minGap: number, containerWidth: number | null) {
+  if (containerWidth === null) return maxGap;
+  const low = Math.min(minGap, maxGap);
+  const t = Math.min(
+    1,
+    Math.max(
+      0,
+      (containerWidth - GAP_MIN_CONTAINER_WIDTH) /
+        (GAP_MAX_CONTAINER_WIDTH - GAP_MIN_CONTAINER_WIDTH),
+    ),
+  );
+  return Math.round(low + (maxGap - low) * t);
+}
 
 export default function CustomAnimatedSlider<T>({
   items,
@@ -15,13 +33,15 @@ export default function CustomAnimatedSlider<T>({
   loadThrottleMs = 500,
   emptyComponent,
   itemWidth = 240,
-  gap = 16,
+  gap = 8,
+  minGap,
   showArrows = true,
   autoPlay = false,
   autoPlayInterval = 5000,
   className,
   theme = "dark",
 }: CustomAnimatedSliderProps<T>) {
+  const safeItems = Array.isArray(items) ? items : [];
   const wrapperRef = React.useRef<HTMLDivElement | null>(null);
   const [trackWidth, setTrackWidth] = useState<number | null>(null);
 
@@ -43,6 +63,12 @@ export default function CustomAnimatedSlider<T>({
     ? Math.min(itemWidth, trackWidth)
     : itemWidth;
 
+  const effectiveGap = resolveGap(
+    gap,
+    minGap ?? Math.round(gap / 2),
+    trackWidth,
+  );
+
   const {
     sliderRef,
     canScrollLeft,
@@ -57,11 +83,11 @@ export default function CustomAnimatedSlider<T>({
     handlePointerUp,
   } = useSliderAnimation({
     itemWidth: effectiveItemWidth,
-    gap,
+    gap: effectiveGap,
     autoPlay,
     autoPlayInterval,
     loading,
-    itemsLength: items.length,
+    itemsLength: safeItems.length,
     loadThrottleMs,
   });
 
@@ -91,7 +117,7 @@ export default function CustomAnimatedSlider<T>({
       </div>
     );
   }
-  if (items.length === 0) {
+  if (safeItems.length === 0) {
     return (
       <div
         ref={wrapperRef}
@@ -111,10 +137,12 @@ export default function CustomAnimatedSlider<T>({
           }}
         >
           {emptyComponent || (
-            <div className={styles.emptyState}>
-              <FiUsers size={32} color="#999" />
-              <p>Nenhum colaborador recente</p>
-            </div>
+            <EmptyStateFallback
+              title="Nenhum item para exibir"
+              description="Ainda não há itens disponíveis aqui."
+              size="small"
+              variant="minimal"
+            />
           )}
         </motion.div>
       </div>
@@ -185,10 +213,10 @@ export default function CustomAnimatedSlider<T>({
         <div
           className={styles.sliderContent}
           style={{
-            gap: `${gap}px`,
+            gap: `${effectiveGap}px`,
           }}
         >
-          {items.map((item, index) => {
+          {safeItems.map((item, index) => {
             const isVisible = visibleIndices.has(index);
             return (
               <motion.div

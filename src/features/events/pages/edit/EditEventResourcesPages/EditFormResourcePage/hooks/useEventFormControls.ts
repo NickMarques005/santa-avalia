@@ -1,12 +1,22 @@
-import { useMemo } from "react";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 import { useFilter } from "@/shared/hooks/controls/useFilter";
 import { useSorter } from "@/shared/hooks/controls/useSorter";
 import { useViewToggle } from "@/shared/hooks/controls/useViewToggle";
-import { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
-import { EventFormSortValue, EventFormStatusFilterValue, EventFormViewType } from "../types.ts/event-form.types";
+import {
+  EventFormAttentionFilterValue,
+  EventFormSortValue,
+  EventFormStatusFilterValue,
+  EventFormViewType,
+} from "../types.ts/event-form.types";
 
-export function useEventFormControls(forms: EditFormItem[]) {
+// Diferente da Fase A (Disciplinas, client-side por decisão de escopo), a
+// listagem de Forms é server-side de verdade — este hook só gerencia o
+// ESTADO dos controles de UI; busca/filtro/ordenação de fato acontecem via
+// useListEventForms (query params), não aqui. `projectOptions` fica vazio
+// até Projetos/FormAssignment (Fase C) popularem projectId/projectName nos
+// itens reais — o filtro de projeto continua existente na UI, mas sem
+// opções úteis por enquanto.
+export function useEventFormControls() {
   const searchControls = useSearchInput({ debounceMs: 300 });
 
   const statusFilterControls = useFilter<EventFormStatusFilterValue>({
@@ -22,75 +32,32 @@ export function useEventFormControls(forms: EditFormItem[]) {
   const sorterControls = useSorter<EventFormSortValue>({
     allowUndefined: false,
     initialValue: "recent",
+    // "recent"/"mostFields" não existem em GLOBAL_SORTER_MAP — sem
+    // allowedValues, useSorter valida contra o mapa global e rejeita esses
+    // valores no dropdown (mesmo bug documentado em useEventProjectControls).
+    allowedValues: ["recent", "nameAsc", "nameDesc", "mostFields"],
   });
 
   const viewToggleControls = useViewToggle<EventFormViewType>({
     initialValue: "grid",
   });
 
-  const projectOptions = useMemo(() => {
-    const unique = new Map<string, string>();
-    forms.forEach((f) => {
-      if (f.projectId && f.projectName) unique.set(f.projectId, f.projectName);
-    });
-    return [
-      { label: "Todos os projetos", value: "all" },
-      ...Array.from(unique.entries()).map(([value, label]) => ({
-        label,
-        value,
-      })),
-    ];
-  }, [forms]);
+  // Não aparece no toolbar (sem dropdown próprio) — ativado só pelo botão
+  // "Ver todos"/"Ver mais N" de ResourceAttentionSectionCard, mostrado como
+  // BasePillCard removível em EventFormControls (mesmo padrão de
+  // academicResponsibleFilterControls em Disciplinas).
+  const attentionFilterControls = useFilter<EventFormAttentionFilterValue>({
+    allowUndefined: false,
+    initialValue: "all",
+  });
+
+  const projectOptions = [{ label: "Todos os projetos", value: "all" }];
 
   const isFilterActive =
     !!searchControls.debouncedSearch ||
     statusFilterControls.selected !== "all" ||
-    projectFilterControls.selected !== "all";
-
-  const filteredItems = useMemo(() => {
-    let result = [...forms];
-
-    if (searchControls.debouncedSearch) {
-      const q = searchControls.debouncedSearch.toLowerCase();
-      result = result.filter(
-        (f) =>
-          f.title.toLowerCase().includes(q) ||
-          (f.description ?? "").toLowerCase().includes(q),
-      );
-    }
-
-    if (statusFilterControls.selected !== "all") {
-      result = result.filter((f) => f.status === statusFilterControls.selected);
-    }
-
-    if (projectFilterControls.selected !== "all") {
-      result = result.filter(
-        (f) => f.projectId === projectFilterControls.selected,
-      );
-    }
-
-    if (sorterControls.selected === "nameAsc") {
-      result.sort((a, b) => a.title.localeCompare(b.title));
-    } else if (sorterControls.selected === "nameDesc") {
-      result.sort((a, b) => b.title.localeCompare(a.title));
-    } else if (sorterControls.selected === "mostFields") {
-      result.sort((a, b) => b.fieldCount - a.fieldCount);
-    } else {
-      result.sort(
-        (a, b) =>
-          new Date(b.updatedAt ?? b.createdAt ?? 0).getTime() -
-          new Date(a.updatedAt ?? a.createdAt ?? 0).getTime(),
-      );
-    }
-
-    return result;
-  }, [
-    forms,
-    searchControls.debouncedSearch,
-    statusFilterControls.selected,
-    projectFilterControls.selected,
-    sorterControls.selected,
-  ]);
+    projectFilterControls.selected !== "all" ||
+    attentionFilterControls.selected !== "all";
 
   return {
     searchControls,
@@ -99,7 +66,7 @@ export function useEventFormControls(forms: EditFormItem[]) {
     projectOptions,
     sorterControls,
     viewToggleControls,
+    attentionFilterControls,
     isFilterActive,
-    filteredItems,
   };
 }

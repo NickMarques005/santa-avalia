@@ -1,0 +1,27 @@
+.panelInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.toolbarWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 16px 24px 0;
+}
+
+.selectionCount {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+}
+
+@include is-tablet-small-down {
+  .toolbarWrapper {
+    gap: 0.5rem;
+    padding: 16px 20px 0;
+  }
+}

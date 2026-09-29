@@ -7,7 +7,6 @@ import type {
 
 const initialState: RelatedDataSlice = {
   relatedEvent: null,
-  relatedProject: null,
 };
 
 /**
@@ -26,15 +25,6 @@ export const createRelatedDataSlice: StateCreator<
       relatedData: {
         ...state.relatedData,
         relatedEvent: event,
-      },
-    }));
-  },
-
-  setRelatedProject: (project) => {
-    set((state) => ({
-      relatedData: {
-        ...state.relatedData,
-        relatedProject: project,
       },
     }));
   },

@@ -1,0 +1,11 @@
+.formList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.disabledNotice {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted, #71717a);
+}

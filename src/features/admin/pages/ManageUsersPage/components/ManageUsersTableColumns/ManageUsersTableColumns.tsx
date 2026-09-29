@@ -10,18 +10,17 @@ import { formatMessageTime } from "@/shared/utils/date/formatDate";
 import { ProviderId } from "@/shared/types/auth/authProvider.types";
 import clsx from "clsx";
 import { LuPencilLine, LuTrash2, LuEllipsisVertical } from "react-icons/lu";
+import { TbMailExclamation } from "react-icons/tb";
+import HoverInfoIconWrap from "@/shared/components/primitives/icon/HoverInfoIconWrap";
 import ProviderBadge from "@/shared/components/primitives/badge/ProviderBadge";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton/IconToggleButton";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox";
-import {
-  getSelectionOptions,
-  SelectionActionType,
-} from "@/features/admin/constants/selectionDropdown.options";
 import { PiSelectionBold } from "react-icons/pi";
 import { getInitials } from "@/shared/utils/string/getInitials";
+import { AdminUser } from "@/features/admin/types/adminUser.types";
 
 const getStatusLabel = (status?: AppUserStatus): string => {
   const labels: Record<AppUserStatus, string> = {
@@ -78,13 +77,12 @@ export const getManageUsersColumnVisibility = ({
 
 export const getManageUsersColumns = (
   actions?: ActionsHandlers,
-): GridColDef<AppUser>[] => {
+): GridColDef<AdminUser>[] => {
   const isTabletDown = actions?.isTabletDown ?? false;
   const selectionMode = actions?.selectionMode ?? false;
   const selectedIds = actions?.selectedIds ?? new Set<string>();
   const deletingIds = actions?.deletingIds ?? new Set<string>();
   const isPageFullySelected = actions?.isPageFullySelected ?? false;
-  const hasSelection = actions?.hasSelection ?? false;
 
   // Resolve se uma row está sendo removida — individual ou em massa
   const isRowDeleting = (id: string) =>
@@ -106,33 +104,19 @@ export const getManageUsersColumns = (
     { label: "Remover", value: "delete", icon: LuTrash2, variant: "danger" },
   ];
 
-  // Opções do header de seleção vindas das constantes globais
-  const selectionHeaderOptions = getSelectionOptions({
-    deselectAll: isPageFullySelected,
-    clearSelection: hasSelection,
-    includeExit: true,
-  });
-
-  const handleSelectionHeaderAction = (value: SelectionActionType) => {
-    if (value === "select_all" || value === "deselect_all")
-      actions?.onTogglePageSelection?.();
-    if (value === "clear_selection") actions?.onClearSelection?.();
-    if (value === "exit_selection") actions?.onExitSelectionMode?.();
-  };
-
   // Coluna de seleção — incluída no array somente quando selectionMode está ativo,
   // evitando que o MUI renderize header/células com width 0 quando inativa.
   const selectionColumn: GridColDef<AppUser> = {
     field: "selection",
     headerName: "",
-    minWidth: 58,
-    maxWidth: 80,
+    minWidth: 44,
+    maxWidth: 58,
     flex: 1,
     sortable: false,
     filterable: false,
     disableExport: true,
     disableColumnMenu: true,
-    // Header: checkbox de select-all da página + dropdown com opções globais de seleção
+    headerAlign: "center",
     renderHeader: () => (
       <div className={styles.selectionHeader}>
         <DefaultCheckbox
@@ -140,20 +124,6 @@ export const getManageUsersColumns = (
           onChange={() => actions?.onTogglePageSelection?.()}
           size={18}
           ariaLabel="Selecionar todos da página"
-        />
-        <ActionDropdown
-          actions={selectionHeaderOptions}
-          onSelect={handleSelectionHeaderAction}
-          buttonVariant="outline"
-          buttonScheme="neutral"
-          icon={LuEllipsisVertical}
-          iconSize={16}
-          ariaLabel="Opções de seleção"
-          dropdownMaxWidth={220}
-          toggleDropdownStyle={{
-            minWidth: 28,
-            minHeight: 28,
-          }}
         />
       </div>
     ),
@@ -336,8 +306,9 @@ export const getManageUsersColumns = (
       headerName: "Email",
       flex: 2,
       minWidth: 150,
-      renderCell: (params: GridRenderCellParams<AppUser, string>) => {
+      renderCell: (params: GridRenderCellParams<AdminUser, string>) => {
         const isDeleting = actions?.deletingId === params.row.id;
+        const isEmailUnverified = params.row.isEmailVerified === false;
         return (
           <div
             className={clsx(
@@ -345,9 +316,21 @@ export const getManageUsersColumns = (
               isDeleting && styles.rowDeleting,
               isTabletDown && styles.mobileRow,
             )}
-            title={params.value}
           >
-            {params.value}
+            <span className={styles.emailText} title={params.value}>
+              {params.value}
+            </span>
+            {isEmailUnverified && (
+              <HoverInfoIconWrap
+                icon={TbMailExclamation}
+                scheme="warning"
+                size="md"
+                title="Email não verificado"
+                description={`${params.row.name} ainda não confirmou o endereço de email cadastrado.`}
+                ariaLabel={`Email de ${params.row.name} não verificado`}
+                className={styles.emailVerifiedIcon}
+              />
+            )}
           </div>
         );
       },

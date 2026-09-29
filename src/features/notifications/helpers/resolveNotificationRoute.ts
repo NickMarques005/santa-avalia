@@ -1,0 +1,82 @@
+import {
+  NotificationData,
+  FormNotificationData,
+  EventNotificationData,
+  EventInvitationNotificationData,
+  EventEntryRequestNotificationData,
+  UpdateNotificationData,
+  TaskNotificationData,
+} from "@/features/notifications/types/notification.types";
+import { CompleteFormBuilderPaths } from "@/shared/constants/paths/app/form-builder/formBuilderPaths";
+import { getEventViewPath } from "@/shared/constants/paths/app/event/eventPaths";
+import { CompleteCurrentEventEditPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
+import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
+import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
+
+export type NotificationRoute =
+  | { type: "internal"; path: string }
+  | { type: "external"; url: string };
+
+const internal = (path: string): NotificationRoute => ({ type: "internal", path });
+
+/**
+ * Resolve, a partir dos IDs já presentes no `content` tipado de cada
+ * notificação, para onde o clique no card deve navegar. Mapa centralizado
+ * no frontend — nenhum ID novo depende do backend, e a rota pode mudar sem
+ * precisar de deploy do backend (ver plano/decisão em PROGRESS).
+ */
+export function resolveNotificationRoute(
+  notification: NotificationData,
+): NotificationRoute | null {
+  const { type, content } = notification.properties;
+
+  switch (type) {
+    case "form": {
+      const { formId } = content as FormNotificationData;
+      return internal(`${CompleteFormBuilderPaths.BUILD_FORM}/${formId}`);
+    }
+
+    case "event": {
+      const { eventId } = content as EventNotificationData;
+      return internal(getEventViewPath(eventId));
+    }
+
+    case "event_invitation": {
+      // Destinatário é quem recebeu o convite — pode ainda não ser membro,
+      // então a rota mais segura é a página de visualização do evento.
+      const { eventId } = content as EventInvitationNotificationData;
+      return internal(getEventViewPath(eventId));
+    }
+
+    case "event_entry_request": {
+      // Destinatário é sempre organizador do evento — pode acessar a área
+      // de edição/gestão de convites e solicitações.
+      const { eventId } = content as EventEntryRequestNotificationData;
+      return internal(
+        CompleteCurrentEventEditPaths.MEMBER_INVITATIONS.replace(":id", eventId),
+      );
+    }
+
+    case "solicitation":
+    case "account":
+      // Não existe página própria de "minhas solicitações" — é em
+      // Configurações > Conta que o usuário vê o reflexo do que mudou.
+      return internal(CompleteSettingsPaths.ACCOUNT_MANAGEMENT);
+
+    case "update": {
+      const { changelogUrl } = content as UpdateNotificationData;
+      return changelogUrl ? { type: "external", url: changelogUrl } : null;
+    }
+
+    case "task": {
+      const { taskId, eventId } = content as TaskNotificationData;
+      const base = eventId
+        ? `${CompleteDesktopPaths.ACTIVITIES_TASKS}/eventos`
+        : `${CompleteDesktopPaths.ACTIVITIES_TASKS}/meus`;
+      return internal(`${base}?taskId=${taskId}`);
+    }
+
+    default:
+      return null;
+  }
+}

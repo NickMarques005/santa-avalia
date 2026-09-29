@@ -22,6 +22,16 @@
   }
 }
 
+.cardCompact {
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+
+  &:hover {
+    transform: none;
+  }
+}
+
 .preview {
   border-radius: 8px;
   display: flex;
@@ -30,6 +40,10 @@
   padding: 16px;
   position: relative;
   overflow: hidden;
+}
+
+.previewCompact {
+  padding: 8px;
 }
 
 .miniForm {
@@ -108,5 +122,9 @@
 
   .selected & {
     color: #0f172a;
+  }
+
+  .cardCompact & {
+    font-size: 11px;
   }
 }

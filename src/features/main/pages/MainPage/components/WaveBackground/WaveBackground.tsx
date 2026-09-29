@@ -13,7 +13,7 @@ const WaveBackground = ({ topOffset }: WaveBackgroundProps) => {
     <MotionSection
       className={styles.waveBackground}
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
+      animate={{ opacity: 0.5 }}
       transition={{ duration: 2.5, ease: "easeOut" }}
       aria-hidden
     >

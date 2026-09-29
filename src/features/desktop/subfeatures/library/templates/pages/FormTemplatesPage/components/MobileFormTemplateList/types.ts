@@ -4,4 +4,7 @@ import { ManageFormTemplatesOption } from "@/features/templates/constants/manage
 export interface MobileFormTemplateListProps {
   formTemplates: EditFormTemplateItem[];
   onMenuAction: (value: ManageFormTemplatesOption, item: EditFormTemplateItem) => void;
+  isLoading?: boolean;
+  currentUserId?: string | null;
+  isAdmin?: boolean;
 }

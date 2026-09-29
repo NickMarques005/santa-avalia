@@ -55,7 +55,7 @@ const EventLocationSection: React.FC<EventLocationSectionProps> = ({
         </div>
 
         <div className={styles.mapWrap}>
-          {hasCoords ? <CustomMapPreview lat={location.latitude!} lng={location.longitude!} zoom={14} height="100%" className={styles.map} disableInteraction /> : <div className={styles.mapFallback}>
+          {hasCoords ? <CustomMapPreview lat={location.latitude!} lng={location.longitude!} zoom={14} height="100%" className={styles.map} /> : <div className={styles.mapFallback}>
               <div className={styles.mapFallbackIcon}>
                 <LuMapPinOff size={28} color="#6a6a70" />
               </div>

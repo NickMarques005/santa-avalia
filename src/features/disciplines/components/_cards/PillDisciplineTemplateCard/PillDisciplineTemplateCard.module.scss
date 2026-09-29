@@ -49,8 +49,32 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #be415c;
+  position: relative;
   color: #fff;
+  overflow: hidden;
+}
+
+// mesmo "glass vermelho" usado nos cards de templates da página de
+// templates (RecentlyUsedTemplateCard/DisciplineTemplateNameCell) — só
+// aplicado quando não há avatarUrl (senão a imagem cobriria o fundo mesmo).
+.iconFallback {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, rgba(239, 68, 68, 0.85), rgba(185, 28, 28, 0.9));
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    backdrop-filter: blur(6px);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  svg {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 .templateBadge {

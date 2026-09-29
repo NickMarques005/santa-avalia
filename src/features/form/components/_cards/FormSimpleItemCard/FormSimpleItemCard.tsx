@@ -3,25 +3,28 @@ import clsx from "clsx";
 import styles from "./FormSimpleItemCard.module.scss";
 import { FormSimpleItemCardProps } from "./types";
 import { LuFileQuestion, LuFileText } from "react-icons/lu";
+
 const FormSimpleItemCard: React.FC<FormSimpleItemCardProps> = ({
   title,
   formSnapshotUrl,
   questionsCount = 0,
   formIcon,
-  className
+  className,
 }) => {
-  const renderFormIcon = () => {
-    if (!formIcon) return null;
-    if (typeof formIcon === "string") {
-      return formIcon && <formIcon size={14} color="currentColor" />;
-    }
-    return formIcon;
-  };
-  return <div className={clsx(styles.card, className)}>
+  return (
+    <div className={clsx(styles.card, className)}>
       <div className={styles.snapshot}>
-        {formSnapshotUrl ? <img src={formSnapshotUrl} alt="" className={styles.snapshotImage} /> : <div className={styles.snapshotPlaceholder}>
+        {formSnapshotUrl ? (
+          <img
+            src={formSnapshotUrl}
+            alt="Snapshot do formulário"
+            className={styles.snapshotImage}
+          />
+        ) : (
+          <div className={styles.snapshotPlaceholder}>
             <LuFileText size={32} color="#999" />
-          </div>}
+          </div>
+        )}
       </div>
 
       <div className={styles.info}>
@@ -30,9 +33,9 @@ const FormSimpleItemCard: React.FC<FormSimpleItemCardProps> = ({
         </h3>
 
         <div className={styles.meta}>
-          {formIcon && <div className={styles.formIconWrapper}>
-              {renderFormIcon()}
-            </div>}
+          {formIcon && (
+            <div className={styles.formIconWrapper}>{formIcon}</div>
+          )}
 
           <span className={styles.questionsCount}>
             <LuFileQuestion size={14} color="currentColor" />
@@ -40,6 +43,8 @@ const FormSimpleItemCard: React.FC<FormSimpleItemCardProps> = ({
           </span>
         </div>
       </div>
-    </div>;
+    </div>
+  );
 };
+
 export default FormSimpleItemCard;

@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import clsx from "clsx";
 import { RiFileList3Line } from "react-icons/ri";
 import { LuLayers, LuListChecks, LuClock } from "react-icons/lu";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import HoverRevealWrapper from "@/shared/components/composition/wrapper/HoverRevealWrapper";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import CustomBadge from "@/shared/components/primitives/badge/CustomBadge";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
@@ -21,6 +22,8 @@ const FormTemplateGridCard: React.FC<FormTemplateGridCardProps> = ({
   const updatedLabel = formTemplate.updatedAt
     ? formatRelativeTimeFromNow(formTemplate.updatedAt)
     : "—";
+  const hasSnapshot = !!formTemplate.formSnapshotUrl;
+  const [actionsMenuOpen, setActionsMenuOpen] = useState(false);
 
   return (
     <div
@@ -29,25 +32,11 @@ const FormTemplateGridCard: React.FC<FormTemplateGridCardProps> = ({
       role="button"
       tabIndex={0}
     >
-      <div className={styles.coverWrap}>
-        <div className={clsx(styles.cover, styles.coverFallback)}>
-          {formTemplate.formSnapshotUrl ? (
-            <img
-              src={formTemplate.formSnapshotUrl}
-              alt={formTemplate.title}
-              className={styles.coverImage}
-            />
-          ) : (
-            <RiFileList3Line size={32} color="rgba(255,255,255,0.85)" />
-          )}
-          <TemplateBadge size="md" variant="solid" />
-        </div>
-
-        {actions.length > 0 && (
-          <div
-            className={styles.actionWrap}
-            onClick={(e) => e.stopPropagation()}
-          >
+      <HoverRevealWrapper
+        className={styles.coverWrap}
+        visible={actionsMenuOpen}
+        reveal={
+          actions.length > 0 && (
             <ActionDropdown
               iconOnly
               buttonVariant="filled"
@@ -57,11 +46,32 @@ const FormTemplateGridCard: React.FC<FormTemplateGridCardProps> = ({
               showChevron={false}
               actions={actions}
               onSelect={(value) => onSelectAction?.(value)}
+              onOpenChange={setActionsMenuOpen}
               ariaLabel={`Ações de ${formTemplate.title}`}
             />
-          </div>
-        )}
-      </div>
+          )
+        }
+      >
+        <div
+          className={clsx(
+            styles.cover,
+            styles.coverFallback,
+            !hasSnapshot && styles.coverDraft,
+            hasSnapshot && styles.coverDraftSnapshot,
+          )}
+        >
+          {formTemplate.formSnapshotUrl ? (
+            <img
+              src={formTemplate.formSnapshotUrl}
+              alt={formTemplate.title}
+              className={styles.coverImage}
+            />
+          ) : (
+            <RiFileList3Line size={32} />
+          )}
+          <TemplateBadge size="md" variant="solid" />
+        </div>
+      </HoverRevealWrapper>
 
       <div className={styles.body}>
         <div className={styles.contentWrap}>

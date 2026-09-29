@@ -174,3 +174,15 @@
 .mobileRow {
   gap: 0.5rem;
 }
+
+.emailText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.emailVerifiedIcon {
+  flex-shrink: 0;
+}

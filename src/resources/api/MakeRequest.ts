@@ -12,10 +12,12 @@ export interface MakeRequestOptions<TData = unknown> {
   queryParams?: Record<string, string | number | boolean | Array<string | number | boolean> | undefined>;
   pathParams?: string;
   arrayFormat?: "repeat" | "comma";
+  headers?: Record<string, string>;
 }
 
-const makeHeaders = (token?: Token): HeadersInit => {
+const makeHeaders = (token?: Token, extraHeaders?: Record<string, string>): HeadersInit => {
   const headers: HeadersInit = {
+    ...extraHeaders,
     "Content-Type": "application/json",
   };
   if (token) headers["Authorization"] = `Bearer ${token}`;
@@ -32,7 +34,8 @@ export const makeRequest = async <T = unknown>(
     token,
     queryParams,
     pathParams,
-    arrayFormat = "repeat"
+    arrayFormat = "repeat",
+    headers
   } = options;
 
   let url = pathParams
@@ -68,7 +71,7 @@ if (queryParams) {
 
   const res = await fetch(url, {
     method,
-    headers: makeHeaders(token),
+    headers: makeHeaders(token, headers),
     credentials: "include",
     body: method !== "GET" && data ? JSON.stringify(data) : undefined,
   });

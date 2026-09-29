@@ -1,0 +1,8 @@
+.skeletonRow {
+  display: flex;
+  gap: 16px;
+}
+
+.skeletonItem {
+  flex-shrink: 0;
+}

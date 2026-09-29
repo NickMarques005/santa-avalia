@@ -10,7 +10,12 @@ import type {
   SectionsActions,
 } from "../types";
 import { recordHistory } from "../middlewares/history.middleware";
-import { updateStateWithSections } from "../helpers/form-sync.helpers";
+import { syncFormToYDoc } from "../middlewares/yjsSync.middleware";
+import {
+  updateStateWithSections,
+  syncFormDataWithSections,
+  structuralDirtyFlags,
+} from "../helpers/form-sync.helpers";
 
 const initialState: SectionsSlice = {
   sections: [],
@@ -40,6 +45,7 @@ export const createSectionsSlice: StateCreator<
 
     set((state) => updateStateWithSections(state, updatedSections));
 
+    syncFormToYDoc(get(), "addSection", [title, order], newSection.id);
     if (recordToHistory) {
       recordHistory(get(), "addSection", [title, order], newSection.id);
     }
@@ -76,8 +82,7 @@ export const createSectionsSlice: StateCreator<
       updateStateWithSections(state, updatedSections, {
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
           selectedItem: {
             id: newSection.id,
             type: "section",
@@ -87,6 +92,7 @@ export const createSectionsSlice: StateCreator<
       }),
     );
 
+    syncFormToYDoc(get(), "addSectionAfter", [afterSectionId, title], newSection.id);
     if (recordToHistory) {
       recordHistory(
         get(),
@@ -103,14 +109,39 @@ export const createSectionsSlice: StateCreator<
     set((state) => updateStateWithSections(state, newSections));
   },
 
+  // Espelha o Y.Doc (fonte de verdade pra forms `type:"event"`) de volta no
+  // Zustand — chamado só por `FormBuilderYjsProvider` (sync inicial e
+  // `sectionsMap.observeDeep`). Ao contrário de `setSections`, NÃO marca
+  // `isDirty`/`hasUnsavedChanges`: essa estrutura já está persistida (é o
+  // próprio doc compartilhado, não uma edição local pendente), então não é
+  // "sujar" o form só de espelhar um estado que já veio de fora.
+  setSectionsFromRemote: (newSections) => {
+    set((state) => ({
+      ...state,
+      formData: syncFormDataWithSections(state.formData, newSections),
+      sections: { sections: newSections },
+    }));
+  },
+
   // Atualiza uma seção específica
   updateSection: function (sectionId, updates) {
-    const updatedSections = get().sections.sections.map((section) =>
-      section.id === sectionId ? { ...section, ...updates } : section,
-    );
+    // Lê `state.sections.sections` de DENTRO do updater (não via `get()`
+    // antes do `set()`) — mesmo padrão de `updateImage`/`updateQuestion` em
+    // `content.slice.ts`. Necessário pra forms `type:"event"`: um eco Yjs
+    // reentrante (`sectionsMap.observeDeep`, disparado sincronamente por
+    // outra sync que aconteceu bem antes desta chamada) pode já ter
+    // atualizado `sections.sections` entre o carregamento do módulo e esta
+    // chamada; ler fora do updater capturaria um snapshot potencialmente
+    // obsoleto e o `map()` sobre o array INTEIRO reverteria qualquer seção
+    // que não estivesse nesse snapshot.
+    set((state) => {
+      const updatedSections = state.sections.sections.map((section) =>
+        section.id === sectionId ? { ...section, ...updates } : section,
+      );
+      return updateStateWithSections(state, updatedSections);
+    });
 
-    set((state) => updateStateWithSections(state, updatedSections));
-
+    syncFormToYDoc(get(), "updateSection", [sectionId, updates], undefined);
     recordHistory(get(), "updateSection", [sectionId, updates], undefined);
   },
 
@@ -148,12 +179,12 @@ export const createSectionsSlice: StateCreator<
       updateStateWithSections(state, reordered, {
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
         },
       }),
     );
 
+    syncFormToYDoc(get(), "moveSection", [sectionId, newIndex], undefined);
     recordHistory(get(), "moveSection", [sectionId, newIndex], undefined);
   },
 
@@ -175,14 +206,14 @@ export const createSectionsSlice: StateCreator<
       updateStateWithSections(s, updatedSections, {
         ui: {
           ...s.ui,
+          ...structuralDirtyFlags(s),
           selectedItem:
             s.ui.selectedItem?.id === sectionId ? null : s.ui.selectedItem,
-          isDirty: true,
-          hasUnsavedChanges: true,
         },
       }),
     );
 
+    syncFormToYDoc(get(), "removeSection", [sectionId], undefined);
     recordHistory(get(), "removeSection", [sectionId], undefined);
   },
 
@@ -203,13 +234,13 @@ export const createSectionsSlice: StateCreator<
       updateStateWithSections(s, updatedSections, {
         ui: {
           ...s.ui,
+          ...structuralDirtyFlags(s),
           selectedItem: shouldClearSelection ? null : s.ui.selectedItem,
-          isDirty: true,
-          hasUnsavedChanges: true,
         },
       }),
     );
 
+    syncFormToYDoc(get(), "removeMultipleSections", [sectionIds], undefined);
     if (recordToHistory) {
       recordHistory(get(), "removeMultipleSections", [sectionIds], undefined);
       console.log(`Removidas ${sectionIds.length} section(s)`);
@@ -244,8 +275,7 @@ export const createSectionsSlice: StateCreator<
       updateStateWithSections(state, updatedSections, {
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
           selectedItem: {
             id: duplicated.id,
             type: "section",
@@ -255,6 +285,7 @@ export const createSectionsSlice: StateCreator<
       }),
     );
 
+    syncFormToYDoc(get(), "duplicateSection", [sectionId], duplicated.id);
     recordHistory(get(), "duplicateSection", [sectionId], duplicated.id);
 
     return duplicated.id;
@@ -314,14 +345,14 @@ export const createSectionsSlice: StateCreator<
       updateStateWithSections(state, updatedSections, {
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
         },
       }),
     );
 
     const newIds = duplicatedSections.map((s) => s.id);
 
+    syncFormToYDoc(get(), "duplicateMultipleSections", [sectionIds], newIds);
     // Registra no histórico somente se recordToHistory for true
     if (recordToHistory) {
       recordHistory(get(), "duplicateMultipleSections", [sectionIds], newIds);
@@ -343,12 +374,12 @@ export const createSectionsSlice: StateCreator<
       updateStateWithSections(state, updatedSections, {
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
         },
       }),
     );
 
+    syncFormToYDoc(get(), "updateSectionEndAction", [sectionId, endAction], undefined);
     recordHistory(
       get(),
       "updateSectionEndAction",
@@ -368,6 +399,7 @@ export const createSectionsSlice: StateCreator<
 
     set((state) => updateStateWithSections(state, updatedSections));
 
+    syncFormToYDoc(get(), "resetAllEndActions", [], undefined);
     recordHistory(get(), "resetAllEndActions", [], undefined);
   },
 
@@ -404,6 +436,7 @@ export const createSectionsSlice: StateCreator<
 
     set((state) => updateStateWithSections(state, reordered));
 
+    syncFormToYDoc(get(), "reorderSections", [sectionIds], undefined);
     recordHistory(get(), "reorderSections", [sectionIds], undefined);
   },
 

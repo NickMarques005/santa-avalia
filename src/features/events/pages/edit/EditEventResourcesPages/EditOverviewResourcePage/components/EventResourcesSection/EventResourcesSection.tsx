@@ -6,6 +6,7 @@ import EventResourceControls from "../EventResourceControls/EventResourceControl
 import { ResourceOverviewItem } from "@/features/events/types/edit/resource/resource-overview.types";
 import { ResourceTypeFilterValue } from "../../constants/resourceTypeFilter.options";
 import {
+  ResourcesAttentionFilterValue,
   ResourcesTableSortValue,
   ResourcesTableViewType,
 } from "../../hooks/useEventResourcesControls";
@@ -17,10 +18,12 @@ interface EventResourcesSectionProps extends ResourceItemActionHandlers {
   items: ResourceOverviewItem[];
   totalCount: number;
   isFilterActive: boolean;
+  isLoading?: boolean;
   searchControls: SearchInputControls;
   typeFilterControls: FilterControls<ResourceTypeFilterValue>;
   sorterControls: FilterControls<ResourcesTableSortValue>;
   viewToggleControls: ViewToggleControls<ResourcesTableViewType>;
+  attentionFilterControls: FilterControls<ResourcesAttentionFilterValue>;
   columns: GridColDef<ResourceOverviewItem>[];
   paginationModel: GridPaginationModel;
   onPaginationModelChange: (model: GridPaginationModel) => void;
@@ -28,17 +31,23 @@ interface EventResourcesSectionProps extends ResourceItemActionHandlers {
   selectedIds?: Set<string>;
   onToggleSelect?: (id: string) => void;
   onClearSelection: () => void;
+  onDeleteSelected?: () => void;
   onOpenItem?: (item: ResourceOverviewItem) => void;
 }
 
+// `items` já vem só com a página atual (busca real via useListEventResources,
+// paginação server-side) — nada de re-fatiar em memória aqui, diferente da
+// versão mockada anterior. Grid e tabela reaproveitam a mesma página/total.
 const EventResourcesSection: React.FC<EventResourcesSectionProps> = ({
   items,
   totalCount,
   isFilterActive,
+  isLoading = false,
   searchControls,
   typeFilterControls,
   sorterControls,
   viewToggleControls,
+  attentionFilterControls,
   columns,
   paginationModel,
   onPaginationModelChange,
@@ -46,20 +55,14 @@ const EventResourcesSection: React.FC<EventResourcesSectionProps> = ({
   selectedIds,
   onToggleSelect,
   onClearSelection,
+  onDeleteSelected,
   onOpenItem,
   ...actionHandlers
 }) => {
   const viewMode = viewToggleControls.selected ?? "list";
 
   const gridCurrentPage = paginationModel.page + 1;
-  const gridTotalPages = Math.max(
-    1,
-    Math.ceil(items.length / paginationModel.pageSize),
-  );
-  const gridPageItems = items.slice(
-    paginationModel.page * paginationModel.pageSize,
-    paginationModel.page * paginationModel.pageSize + paginationModel.pageSize,
-  );
+  const gridTotalPages = Math.max(1, Math.ceil(totalCount / paginationModel.pageSize));
 
   return (
     <div className={styles.section}>
@@ -69,21 +72,26 @@ const EventResourcesSection: React.FC<EventResourcesSectionProps> = ({
         typeFilterControls={typeFilterControls}
         sorterControls={sorterControls}
         viewToggleControls={viewToggleControls}
+        attentionFilterControls={attentionFilterControls}
         selectedCount={selectedCount}
         onClearSelection={onClearSelection}
+        onDeleteSelected={onDeleteSelected}
       />
 
       {viewMode === "list" ? (
         <EventResourcesTable
           columns={columns}
           items={items}
+          total={totalCount}
           isFilterActive={isFilterActive}
+          isLoading={isLoading}
           paginationModel={paginationModel}
           onPaginationModelChange={onPaginationModelChange}
+          onRowClick={onOpenItem}
         />
       ) : (
         <EventResourceGrid
-          items={gridPageItems}
+          items={items}
           isFilterActive={isFilterActive}
           onOpenItem={onOpenItem}
           currentPage={gridCurrentPage}

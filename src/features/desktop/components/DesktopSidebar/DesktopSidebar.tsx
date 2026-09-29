@@ -5,6 +5,7 @@ import styles from "./DesktopSidebar.module.scss";
 import { DesktopSidebarProps } from "./types";
 import DesktopSidebarHeader from "./components/DekstopSidebarHeader";
 import { useSidebarControlsBehavior } from "./hooks/useSidebarControlsBehavior";
+import LiveEventsSidebar from "@/features/events/components/LiveEventsSidebarWidget";
 
 const DesktopSidebar = ({
   collapsed,
@@ -43,6 +44,8 @@ const DesktopSidebar = ({
           showControls={showSidebarControls}
         />
         <div className={styles.sidebarDivider} />
+
+        <LiveEventsSidebar mode={collapsed ? "compact" : "full"} />
 
         <div className={styles.menuWrapper}>
           <DesktopSidebarMenu

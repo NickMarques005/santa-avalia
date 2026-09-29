@@ -1,10 +1,18 @@
 import { useState, useCallback } from "react";
 import { Form } from "@/features/form/types/form.types";
-import { getFormsToImportByIds } from "@/shared/mocks/formsToImportQuestionsMockData";
+import { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
+import { fetchFormItemsForImportApi } from "@/resources/api/services/forms/formBuilder.api";
+import { fetchGoogleFormByIdApi } from "@/resources/api/services/forms/googleForms.api";
+import { FormSelectionOrigin } from "@/features/form-builder/types/form-builder-import.types";
+import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 
-export const useFormInsertion = (selectedFormIds: Set<string>) => {
+export const useFormInsertion = (
+  selectedFormIds: Map<string, FormSelectionOrigin>,
+  googleAccessToken: string | null
+) => {
   const [isInserting, setIsInserting] = useState(false);
-  const [insertedForms, setInsertedForms] = useState<Form[]>([]);
+  const [insertedForms, setInsertedForms] = useState<FormWithSections[]>([]);
+  const { error: toastError } = useRequestToast();
 
   const insertSelectedForms = useCallback(async () => {
     if (selectedFormIds.size === 0) {
@@ -15,30 +23,84 @@ export const useFormInsertion = (selectedFormIds: Set<string>) => {
     setIsInserting(true);
 
     try {
-      console.log(
-        `[FormInsertion] Buscando dados completos de ${selectedFormIds.size} formulários...`
-      );
+      const ownIds: string[] = [];
+      const googleIds: string[] = [];
+      selectedFormIds.forEach((origin, id) => {
+        (origin === "google" ? googleIds : ownIds).push(id);
+      });
 
-      // Simula delay de busca de API
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      // "own" (recentes/eventos) via GET forms/import-items — só os itens
+      // (seções/conteúdo), nunca o form inteiro. Autorização (dono ou
+      // membro do evento) é enforced no backend, na própria query.
+      let ownForms: FormWithSections[] = [];
+      if (ownIds.length > 0) {
+        try {
+          ownForms = await fetchFormItemsForImportApi(ownIds);
+        } catch (error) {
+          console.error("[FormInsertion] Erro ao buscar itens dos formulários próprios:", error);
+          toastError(
+            "Não foi possível carregar os itens de um ou mais formulários selecionados."
+          );
+        }
+      }
 
-      // Busca dados completos dos formulários selecionados
-      const formIds = Array.from(selectedFormIds);
-      const completeForms = getFormsToImportByIds(formIds);
+      // "google" via endpoint real, um por um em paralelo. allSettled (não
+      // all): um Google Form que falhar não deve derrubar os outros
+      // selecionados, sejam google ou own.
+      let googleForms: Form[] = [];
+      if (googleIds.length > 0) {
+        if (!googleAccessToken) {
+          toastError("Conexão com o Google Forms expirou — reconecte e tente novamente.");
+        } else {
+          const results = await Promise.allSettled(
+            googleIds.map((id) => fetchGoogleFormByIdApi(id, googleAccessToken))
+          );
+          const failedCount = results.filter((r) => r.status === "rejected").length;
+          if (failedCount > 0) {
+            results.forEach((r, index) => {
+              if (r.status === "rejected") {
+                const reason = r.reason;
+                console.error("[FormInsertion] Falha ao importar Google Form", {
+                  formId: googleIds[index],
+                  message: reason instanceof Error ? reason.message : reason,
+                  status: reason?.status,
+                  code: reason?.code,
+                  data: reason?.data,
+                });
+              }
+            });
+            toastError(
+              failedCount === 1
+                ? "1 formulário do Google não pôde ser importado."
+                : `${failedCount} formulários do Google não puderam ser importados.`
+            );
+          }
+          googleForms = results
+            .filter((r): r is PromiseFulfilledResult<Form> => r.status === "fulfilled")
+            .map((r) => r.value);
+
+          const emptyGoogleForms = googleForms.filter(
+            (form) => !form.sections.some((section) => section.content.length > 0)
+          );
+          if (emptyGoogleForms.length > 0) {
+            console.warn("[FormInsertion] Google Form importado sem conteúdo", {
+              formIds: emptyGoogleForms.map((form) => form.id),
+            });
+          }
+        }
+      }
+
+      // Form (Google) satisfaz FormWithSections estruturalmente (id/title/
+      // type/sections + campos extras que o restante do fluxo ignora).
+      const completeForms: FormWithSections[] = [...ownForms, ...googleForms];
 
       if (completeForms.length === 0) {
         console.error("[FormInsertion] Nenhum formulário encontrado");
         return;
       }
 
-      console.log(
-        `[FormInsertion] ${completeForms.length} formulários carregados com sucesso`
-      );
-
-      // Armazena formulários completos
       setInsertedForms(completeForms);
 
-      // Dispara evento customizado para abrir sidebar de importação
       window.dispatchEvent(
         new CustomEvent("open-import-questions-sidebar", {
           detail: { forms: completeForms },
@@ -46,14 +108,12 @@ export const useFormInsertion = (selectedFormIds: Set<string>) => {
       );
     } catch (error) {
       console.error("[FormInsertion] Erro ao inserir formulários:", error);
+      toastError("Não foi possível importar os formulários selecionados.");
     } finally {
       setIsInserting(false);
     }
-  }, [selectedFormIds]);
+  }, [selectedFormIds, googleAccessToken, toastError]);
 
-  /**
-   * Limpa formulários inseridos
-   */
   const clearInsertedForms = useCallback(() => {
     setInsertedForms([]);
   }, []);

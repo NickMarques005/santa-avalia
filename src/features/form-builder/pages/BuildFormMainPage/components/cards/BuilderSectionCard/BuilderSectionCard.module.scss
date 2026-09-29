@@ -11,6 +11,10 @@
   &.itemCut {
     pointer-events: all;
   }
+
+  &.remoteDragging {
+    pointer-events: all;
+  }
 }
 
 .sectionCard.dragging {

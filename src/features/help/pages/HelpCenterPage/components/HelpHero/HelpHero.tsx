@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "./HelpHero.module.scss";
 import images from "@/shared/utils/ui/images/images";
 import BaseForm from "@/shared/components/form/BaseForm";
@@ -47,9 +48,9 @@ const HelpHero = () => {
         <div className={styles.quickLinks}>
           <span className={styles.quickLabel}>Tópicos frequentes:</span>
           {QUICK_TOPICS_OPTIONS.map((topic) => (
-            <a key={topic.label} href={topic.href} className={styles.quickChip}>
+            <Link key={topic.label} to={topic.href} className={styles.quickChip}>
               {topic.label}
-            </a>
+            </Link>
           ))}
         </div>
       </div>

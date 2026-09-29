@@ -1,3 +1,4 @@
+import { IconType } from "react-icons";
 import {
   ComboBoxOption,
   DropdownSize,
@@ -7,6 +8,8 @@ import { DefaultRadius } from "@/shared/types/ui/radius.types";
 export interface ComboBoxProps {
   options: ComboBoxOption[];
   placeholder?: string;
+  // Ícone exibido antes do texto/busca — default LuFilter.
+  icon?: IconType;
   onSearch?: (term: string) => void;
   initialSelected?: string[];
   allowMultiple?: boolean;

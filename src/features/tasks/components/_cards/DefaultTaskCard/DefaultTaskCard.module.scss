@@ -421,11 +421,6 @@
     -webkit-box-orient: vertical;
   }
 
-  .checkIconPending,
-  .checkIconDone {
-    --check-size: clamp(28px, 6vw, 36px);
-  }
-
   .checkWrap .checkIconDone,
   .checkWrap .checkIconPending {
     width: 36px;
@@ -488,11 +483,6 @@
 
   .rowTop {
     gap: 0.25rem;
-  }
-
-  .checkIconPending,
-  .checkIconDone {
-    --check-size: clamp(24px, 7vw, 32px);
   }
 
   .checkWrap .checkIconDone,

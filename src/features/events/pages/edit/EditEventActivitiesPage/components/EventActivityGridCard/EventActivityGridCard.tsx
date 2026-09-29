@@ -1,3 +1,4 @@
+import React from "react";
 import clsx from "clsx";
 import styles from "./EventActivityGridCard.module.scss";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
@@ -10,6 +11,8 @@ import type { EventActivityGridCardProps } from "./types";
 import {
   activityDefaultColorTint,
   activityEntityColorMap,
+  getActivityUnreadAccent,
+  ACTIVITY_UNREAD_ACCENT_COLOR,
 } from "@/features/activities/constants/activity.map.colors";
 import useIsTouchDevice from "@/shared/hooks/ui/useIsTouchDevice";
 
@@ -32,6 +35,8 @@ const EventActivityGridCard = ({
   const tint = activityEntityColorMap[entityType] ?? activityDefaultColorTint;
   const isTouch = useIsTouchDevice();
   const canOpenProfile = Boolean(activity.actor?.username);
+  const unreadAccentColor =
+    ACTIVITY_UNREAD_ACCENT_COLOR[getActivityUnreadAccent(activity.id)];
 
   const handleSelect = (value: ActionValue) => {
     if (value === "open_resource") onOpenResource();
@@ -46,6 +51,7 @@ const EventActivityGridCard = ({
         { [styles.unread]: isUnread },
         activity.severity && styles[severityClass[activity.severity]],
       )}
+      style={isUnread ? ({ "--unread-accent": unreadAccentColor } as React.CSSProperties) : undefined}
       onClick={onClick}
       role="button"
       tabIndex={0}

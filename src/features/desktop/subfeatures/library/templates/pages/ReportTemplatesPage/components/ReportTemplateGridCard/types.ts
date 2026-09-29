@@ -1,7 +1,7 @@
-import { ReportTemplate } from "@/features/reports/types/report.types";
+import { ReportTemplateItem } from "@/features/templates/types/template-report.types";
 
 export interface ReportTemplateGridCardProps {
-  reportTemplate: ReportTemplate;
+  reportTemplate: ReportTemplateItem;
   className?: string;
   onToggleMenu?: () => void;
   isMenuOpen?: boolean;

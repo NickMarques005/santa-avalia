@@ -143,14 +143,10 @@
   }
 }
 
-.overlayIconContainer {
-  background: linear-gradient(180deg, #e22b40, #da2e42);
-  border: 1px solid rgba(243, 28, 53, 0.9);
-  box-shadow: 0 6px 18px rgba(195, 20, 40, 0.25);
-}
-
 .actionsGroup {
   position: absolute;
+  display: flex;
+  gap: 0.35rem;
   top: 18px;
   right: 18px;
 }
@@ -182,22 +178,11 @@
 .overlayActionsGroup {
   padding: 4px;
   border-radius: 50px;
-  background: linear-gradient(180deg, rgba(150, 0, 0, 0.35), rgba(140, 0, 0, 0.25));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16));
   border: 1px solid rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.overlayAction {
-  background: linear-gradient(180deg, #e22b40, #da2e42) !important;
-  border-color: rgba(243, 28, 53, 0.9) !important;
-  box-shadow: 0 6px 18px rgba(195, 20, 40, 0.25) !important;
-  color: #fff !important;
-
-  &:hover {
-    background: linear-gradient(180deg, #e13d50, #e83f53) !important;
-  }
 }
 
 .statusBadgeContainer {

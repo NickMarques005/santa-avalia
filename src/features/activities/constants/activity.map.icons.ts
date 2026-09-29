@@ -17,6 +17,7 @@ import {
   TbPaperclip,
   TbChartBar,
   TbCpu,
+  TbBook2,
 } from "react-icons/tb";
 
 export interface ActivityIconInfo {
@@ -29,17 +30,30 @@ export const activityEntityIconMap: Partial<
   Record<ActivityEntityType, ActivityIconInfo>
 > = {
   project: { icon: TbFolder, bgClass: "bgProject", color: "#4f46e5" },
-  evaluation: { icon: TbClipboardCheck, bgClass: "bgEvaluation", color: "#d97706" },
+  evaluation: {
+    icon: TbClipboardCheck,
+    bgClass: "bgEvaluation",
+    color: "#d97706",
+  },
   report: { icon: TbChartBar, bgClass: "bgReport", color: "#0e7490" },
   form: { icon: TbFileText, bgClass: "bgForm", color: "#3b82f6" },
   "form-builder": { icon: FiEdit, bgClass: "bgFormBuilder", color: "#7c3aed" },
   "manage-user": { icon: TbUsers, bgClass: "bgManageUser", color: "#db2777" },
   task: { icon: TbCircleCheck, bgClass: "bgTask", color: "#22c55e" },
-  "event-settings": { icon: TbSettings, bgClass: "bgEventSettings", color: "#64748b" },
+  "event-settings": {
+    icon: TbSettings,
+    bgClass: "bgEventSettings",
+    color: "#64748b",
+  },
   resource: { icon: TbPaperclip, bgClass: "bgResource", color: "#0ea5e9" },
+  discipline: { icon: TbBook2, bgClass: "bgDiscipline", color: "#0891b2" },
   default: { icon: TbBell, bgClass: "bgDefault", color: "#9ca3af" },
   system: { icon: TbCpu, bgClass: "bgSystem", color: "#334155" },
-  notification: { icon: TbBellRinging, bgClass: "bgNotification", color: "#f43f5e" },
+  notification: {
+    icon: TbBellRinging,
+    bgClass: "bgNotification",
+    color: "#f43f5e",
+  },
   user: { icon: TbUser, bgClass: "bgUser", color: "#0d9488" },
 };
 
@@ -55,6 +69,7 @@ export const eventActivityScopeIconMap: Partial<
   resource: activityEntityIconMap.resource!,
   report: activityEntityIconMap.report!,
   task: activityEntityIconMap.task!,
+  discipline: activityEntityIconMap.discipline!,
   default: { icon: TbBell, bgClass: "bgDefault", color: "#9ca3af" },
 };
 

@@ -10,22 +10,49 @@ interface UseMobileCurrentEventHeaderAnimationReturn {
   titleTranslateY: MotionValue<number>;
 }
 
-export const MOBILE_HEADER_COLLAPSED_HEIGHT = 210;
-export  const MOBILE_HEADER_EXPANDED_HEIGHT = 296;
+// Tablet — usado quando isTabletDown mas não isMobileLargeDown. Collapsed
+// diminuído e expanded aumentado (imagem colapsada um pouco menor + o
+// painel expandido agora reserva espaço extra pro setup do evento, exibido
+// junto do título só quando expandido — ver titleShellVariants em
+// MobileCurrentEventEditHeader).
+export const TABLET_HEADER_COLLAPSED_HEIGHT = 180;
+export const TABLET_HEADER_EXPANDED_HEIGHT = 356;
 
-export  const MOBILE_HEADER_COLLAPSED_IMAGE_SIZE = 120;
-export  const MOBILE_HEADER_EXPANDED_IMAGE_SIZE = 150;
+export const TABLET_HEADER_COLLAPSED_IMAGE_SIZE = 106;
+export const TABLET_HEADER_EXPANDED_IMAGE_SIZE = 150;
+
+// Mobile (isMobileLargeDown) — mais compacto, mesma proporção collapsed/expanded.
+// Sem a faixa do tabbar (escondida nesse tier a favor do MobileEditEventSidebar
+// via burger), então ~52px a menos que o tier tablet equivalente reservaria.
+export const MOBILE_HEADER_COLLAPSED_HEIGHT = 100;
+export const MOBILE_HEADER_EXPANDED_HEIGHT = 240;
+
+export const MOBILE_HEADER_COLLAPSED_IMAGE_SIZE = 78;
+export const MOBILE_HEADER_EXPANDED_IMAGE_SIZE = 122;
 
 export const useMobileCurrentEventHeaderAnimation = (
-  progress: MotionValue<number>
+  progress: MotionValue<number>,
+  isMobileLarge: boolean,
 ): UseMobileCurrentEventHeaderAnimationReturn => {
+  const collapsedHeight = isMobileLarge
+    ? MOBILE_HEADER_COLLAPSED_HEIGHT
+    : TABLET_HEADER_COLLAPSED_HEIGHT;
+  const expandedHeight = isMobileLarge
+    ? MOBILE_HEADER_EXPANDED_HEIGHT
+    : TABLET_HEADER_EXPANDED_HEIGHT;
+  const collapsedImageSize = isMobileLarge
+    ? MOBILE_HEADER_COLLAPSED_IMAGE_SIZE
+    : TABLET_HEADER_COLLAPSED_IMAGE_SIZE;
+  const expandedImageSize = isMobileLarge
+    ? MOBILE_HEADER_EXPANDED_IMAGE_SIZE
+    : TABLET_HEADER_EXPANDED_IMAGE_SIZE;
 
-  const headerHeight = useTransform(progress, [0, 1], [MOBILE_HEADER_COLLAPSED_HEIGHT, MOBILE_HEADER_EXPANDED_HEIGHT]);
+  const headerHeight = useTransform(progress, [0, 1], [collapsedHeight, expandedHeight]);
 
   const imageSizeRaw = useTransform(
     progress,
     [0, 1],
-    [MOBILE_HEADER_COLLAPSED_IMAGE_SIZE, MOBILE_HEADER_EXPANDED_IMAGE_SIZE]
+    [collapsedImageSize, expandedImageSize]
   );
 
   const springConfig = useMemo(

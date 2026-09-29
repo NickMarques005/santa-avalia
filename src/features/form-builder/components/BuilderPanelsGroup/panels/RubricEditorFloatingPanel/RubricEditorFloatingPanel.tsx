@@ -5,6 +5,7 @@ import IconToggleButton from "@/shared/components/controls/toggle/button/IconTog
 import CustomCheckboxField from "@/shared/components/controls/input/CustomCheckboxField";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import UnsavedBadge from "@/shared/components/primitives/badge/UnsavedBadge";
+import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import RubricLevelItem from "./components/RubricLevelItem";
 import RubricDndContextWrapper from "./components/RubricDndContextWrapper";
 import { useBuilderScoring } from "@/features/form-builder/contexts/BuilderScoringContext";
@@ -21,6 +22,7 @@ import { useRubricDndHandling } from "@/features/form-builder/hooks/builder-drag
 import { useRubricDragOverlay } from "./hooks/useRubricDragOverlay";
 import { useRubricHandlers } from "./hooks/useRubricHandlers";
 import { useRestrictedDragContainer } from "@/shared/hooks/ui/drag/useRestrictedDragContainer";
+import { formatPoints } from "@/shared/utils/points/formatPoints";
 import { TbListCheck, TbPlus } from "react-icons/tb";
 import { LuChevronsDown, LuChevronsUp, LuX } from "react-icons/lu";
 
@@ -51,6 +53,7 @@ const RubricEditorFloatingPanel: React.FC<RubricEditorFloatingPanelProps> = ({
     hasChanges,
     canSave: canSaveChanges,
     canRemoveLevels,
+    validationErrors,
     setEnabled,
     setRequireJustification,
     updateLevel,
@@ -63,6 +66,7 @@ const RubricEditorFloatingPanel: React.FC<RubricEditorFloatingPanelProps> = ({
     initialEnabled: currentRubric?.enabled ?? false,
     initialLevels: currentRubric?.levels || [],
     initialRequireJustification: currentRubric?.requireJustification ?? false,
+    maxPoints,
   });
 
   // Hook de salvamento
@@ -167,7 +171,7 @@ const RubricEditorFloatingPanel: React.FC<RubricEditorFloatingPanelProps> = ({
               icon={LuX}
               iconSize={20}
               ariaLabel="Fechar"
-              variant="filled"
+              variant="glass"
               scheme="neutral"
               size="md"
               onClick={handleClose}
@@ -184,7 +188,7 @@ const RubricEditorFloatingPanel: React.FC<RubricEditorFloatingPanelProps> = ({
           <div className={clsx(styles.maxPointsInfo, "theme-badge-soft")}>
             <span className={styles.maxPointsLabel}>Pontuação máxima:</span>
             <span className={styles.maxPointsValue}>
-              {maxPoints.toFixed(2)} pontos
+              {formatPoints(maxPoints)} pontos
             </span>
           </div>
         </header>
@@ -212,6 +216,15 @@ const RubricEditorFloatingPanel: React.FC<RubricEditorFloatingPanelProps> = ({
             </div>
           ) : (
             <>
+              {/* Erros de consistência entre as faixas e a nota da questão */}
+              {validationErrors.length > 0 && (
+                <InfoMessage
+                  description={validationErrors.join(" ")}
+                  variant="error"
+                  hasIcon
+                />
+              )}
+
               {/* Botão colapsar/expandir todos */}
               {localState.levels.length > 1 && (
                 <div className={styles.collapseAllContainer}>

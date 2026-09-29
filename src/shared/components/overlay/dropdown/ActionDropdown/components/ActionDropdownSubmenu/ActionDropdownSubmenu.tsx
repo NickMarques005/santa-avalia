@@ -10,7 +10,8 @@ const ActionDropdownSubmenu = forwardRef<HTMLDivElement, ActionDropdownSubmenuPr
   options,
   onSelect,
   parentRef,
-  onClose
+  onClose,
+  onPositionChange
 }, ref) => {
   const [isMounted, setIsMounted] = useState(false);
   const {
@@ -29,6 +30,12 @@ const ActionDropdownSubmenu = forwardRef<HTMLDivElement, ActionDropdownSubmenuPr
     // Garante que o componente está montado antes de calcular posição
     setIsMounted(true);
   }, []);
+  useEffect(() => {
+    if (isReady) {
+      onPositionChange?.(openLeft);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isReady, openLeft]);
   const handleSelect = (value: any, metadata?: Record<string, unknown>) => {
     onSelect(value, metadata);
     onClose();

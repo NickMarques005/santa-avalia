@@ -52,6 +52,18 @@ export interface AdminEventItem {
    * - null: nenhum problema detectado
    */
   alertType?: "ending_soon" | "low_progress" | "stale_draft" | null;
+
+  // Campos de gestão administrativa (ManageEventsPage) — ver RDN-admin-manage-events.
+  // Opcionais aqui porque outros consumidores deste tipo (ex: widgets do
+  // dashboard admin) não precisam preenchê-los; a página de gestão sempre
+  // recebe esses campos populados pelo backend.
+  isPublished?: boolean;
+  isArchived?: boolean;
+  archivedAt?: string | null;
+  organizerName?: string;
+  organizerEmail?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface RecentlyEditedEventItem {
@@ -230,6 +242,13 @@ export interface AppEventItem {
   // Inscrição
   allowsDirectJoin?: boolean;
   isOpenForRegistration?: boolean;
+
+  // Arquivamento (aba "Arquivados" em Meus Eventos)
+  isArchived?: boolean;
+  archivedAt?: string | null;
+
+  // Salvar evento
+  isSaved?: boolean;
 }
 
 export interface CalendarEventItem {
@@ -263,6 +282,7 @@ export interface MyEventsCounts {
   completed: number;
   cancelled: number;
   draft: number;
+  archived: number;
 }
 
 export interface MyEventLifecycleCounts {

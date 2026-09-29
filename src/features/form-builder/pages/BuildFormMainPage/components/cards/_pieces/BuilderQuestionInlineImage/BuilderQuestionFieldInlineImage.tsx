@@ -3,6 +3,7 @@ import clsx from "clsx";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import ResizableImage from "@/shared/components/primitives/image/ResizableImage/ResizableImage";
 import ImagePlaceholder from "@/shared/components/feedback/placeholder/ImagePlaceholder/ImagePlaceholder";
+import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import styles from "./BuilderQuestionFieldInlineImage.module.scss";
 import { BuilderQuestionFieldInlineImageProps } from "./types";
 import {
@@ -24,6 +25,7 @@ const BuilderQuestionFieldInlineImage: React.FC<
   onImageChange,
   onImageRemove,
   maxContainerWidth,
+  uploading = false,
   className,
 }) => {
   const [showCaptionInput, setShowCaptionInput] = useState(!!caption);
@@ -72,16 +74,12 @@ const BuilderQuestionFieldInlineImage: React.FC<
     [onAlignmentChange, onImageRemove],
   );
 
-  // File input change
+  // File input change — upload real via Cloudinary (parent trata o arquivo)
   const handleFileChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
       if (file) {
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          onImageChange?.(reader.result as string);
-        };
-        reader.readAsDataURL(file);
+        onImageChange?.(file);
       }
       e.target.value = "";
     },
@@ -90,8 +88,8 @@ const BuilderQuestionFieldInlineImage: React.FC<
 
   // Placeholder image select
   const handleImageSelect = useCallback(
-    (dataUrl: string) => {
-      onImageChange?.(dataUrl);
+    (_dataUrl: string, file: File) => {
+      onImageChange?.(file);
     },
     [onImageChange],
   );
@@ -145,6 +143,7 @@ const BuilderQuestionFieldInlineImage: React.FC<
               onSelect={handleActionSelect}
               radius="circle"
               ariaLabel="Opções da imagem"
+              showChevron={false}
               dropdownMaxWidth={220}
               toggleDropdownStyle={{
                 width: 50,
@@ -176,6 +175,12 @@ const BuilderQuestionFieldInlineImage: React.FC<
             onChange={handleFileChange}
             className={styles.hiddenInput}
           />
+
+          {uploading && (
+            <div className={styles.uploadingOverlay}>
+              <BaseLoader color="#1a73e8" size={24} />
+            </div>
+          )}
         </div>
       )}
 

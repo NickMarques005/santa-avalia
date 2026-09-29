@@ -1,0 +1,189 @@
+$red-600: #c8102e;
+$red-700: #a30d26;
+$red-50: #fdf2f4;
+
+$green-700: #15803d;
+$green-50: #f0fdf4;
+
+$gray-900: #111827;
+$gray-500: #6b7280;
+$gray-400: #9ca3af;
+$gray-200: #e5e7eb;
+$gray-100: #f3f4f6;
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-top: 1rem;
+  border-top: 1px solid $gray-200;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.iconBox {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: $red-50;
+  color: $red-600;
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.78rem;
+  color: $gray-500;
+}
+
+.valueRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+}
+
+.days {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: $red-600;
+}
+
+.separator {
+  width: 1px;
+  height: 14px;
+  background: $gray-200;
+}
+
+.range {
+  font-size: 0.82rem;
+  color: $gray-500;
+}
+
+.status {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: $gray-100;
+  color: $gray-500;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-upcoming {
+  background: $red-50;
+  color: $red-700;
+}
+
+.status-ongoing {
+  background: $green-50;
+  color: $green-700;
+
+  .statusDot {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: $gray-100;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: inherit;
+  background: $red-600;
+  transition: width 300ms ease;
+}
+
+.progressLabel {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $gray-500;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.6rem 0.4rem;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid $gray-200;
+}
+
+.statValue {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: $gray-900;
+}
+
+.statLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: $gray-400;
+  text-align: center;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@include is-mobile-large-down {
+  .stats {
+    gap: 0.45rem;
+  }
+}

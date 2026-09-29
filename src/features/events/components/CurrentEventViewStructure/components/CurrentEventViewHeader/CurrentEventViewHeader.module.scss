@@ -60,24 +60,14 @@
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(ellipse at 18% 26%,
-      rgba(214, 92, 98, 0.42) 0%,
-      rgba(235, 77, 90, 0.26) 32%,
-      transparent 62%),
-    radial-gradient(ellipse at 82% 18%,
-      rgba(255, 114, 128, 0.28) 0%,
-      rgba(226, 43, 64, 0.2) 38%,
-      transparent 64%),
     radial-gradient(ellipse at 64% 92%,
       rgba(218, 46, 66, 0.34) 0%,
-      rgba(122, 20, 38, 0.18) 44%,
+      rgba(166, 44, 66, 0.18) 44%,
       transparent 72%),
     linear-gradient(135deg,
-      #d65a62 0%,
-      #d64450 24%,
-      #e22b5c 55%,
-      #b91f52 78%,
-      #681232 100%);
+      #d1575f 0%,
+      #9f264e 78%,
+      #96234d 100%);
 }
 
 .headerColorOverlay {

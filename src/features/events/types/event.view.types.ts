@@ -5,13 +5,6 @@ import { EventLocation } from "./event.structure.types";
 
 export type EventCompactMember = Pick<CompactAppUser, "id" | "name" | "avatar">;
 
-export interface EventViewPresence {
-  onlineCount: number;
-  projectCount: number;
-  formsInEditCount: number;
-  onlineMembers?: EventCompactMember[];
-}
-
 export type EventViewResources = EventCompactResources;
 
 export interface EventViewData {
@@ -31,6 +24,7 @@ export interface EventViewData {
   projectCount: number;
   isUserMember: boolean;
   isUserOrganizer: boolean;
+  isSaved: boolean;
   isOpenForRegistration: boolean;
   allowsDirectJoin: boolean;
   availableVacancies?: number | null;

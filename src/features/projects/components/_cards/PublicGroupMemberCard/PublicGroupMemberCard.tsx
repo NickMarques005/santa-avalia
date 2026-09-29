@@ -2,17 +2,29 @@ import React from "react";
 import styles from "./PublicGroupMemberCard.module.scss";
 import { PublicGroupMemberCardProps } from "./types";
 import { LuCrown, LuUser } from "react-icons/lu";
+
 const PublicGroupMemberCard: React.FC<PublicGroupMemberCardProps> = ({
-  member
+  member,
 }) => {
-  return <div className={styles.card}>
+  return (
+    <div className={styles.card}>
       <div className={styles.avatarWrapper}>
-        {member.avatar ? <img src={member.avatar} alt={member.name} className={styles.avatar} /> : <div className={styles.avatarFallback}>
+        {member.avatar ? (
+          <img
+            src={member.avatar}
+            alt={member.name}
+            className={styles.avatar}
+          />
+        ) : (
+          <div className={styles.avatarFallback}>
             <LuUser size={20} color="rgba(255,255,255,0.9)" />
-          </div>}
-        {member.isLeader && <div className={styles.leaderBadge} title="Líder do grupo">
+          </div>
+        )}
+        {member.isLeader && (
+          <div className={styles.leaderBadge} title="Líder do grupo">
             <LuCrown size={10} color="#fff" />
-          </div>}
+          </div>
+        )}
       </div>
 
       <div className={styles.info}>
@@ -25,6 +37,8 @@ const PublicGroupMemberCard: React.FC<PublicGroupMemberCardProps> = ({
 
         {member.email && <span className={styles.email}>{member.email}</span>}
       </div>
-    </div>;
+    </div>
+  );
 };
+
 export default PublicGroupMemberCard;

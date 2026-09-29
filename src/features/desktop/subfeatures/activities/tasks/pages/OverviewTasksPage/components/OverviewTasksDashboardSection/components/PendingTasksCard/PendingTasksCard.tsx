@@ -14,13 +14,16 @@ const PendingTasksCard: React.FC<PendingTasksCardProps> = ({
 }) => {
   return (
     <div className={classNames(styles.card, className)}>
-      <span className={styles.label}>Pendentes</span>
-      <span className={styles.value}>{count}</span>
-      <span className={styles.hint}>A fazer ou em andamento</span>
+      <div className={styles.content}>
+        <span className={styles.label}>Pendentes</span>
+        <span className={styles.value}>{count}</span>
+        <span className={styles.hint}>A fazer ou em andamento</span>
+      </div>
       <img
         className={styles.illustration}
         src={
-          images.task_images.illustrations.tasks_summary_clipboard_illustration
+          images.task_images.illustrations
+            .tasks_pending_checklist_dashboard_illustration
         }
         alt=""
       />

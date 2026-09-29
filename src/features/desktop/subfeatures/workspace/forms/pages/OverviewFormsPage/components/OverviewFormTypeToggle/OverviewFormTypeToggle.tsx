@@ -1,9 +1,8 @@
 import React from "react";
 import { formTypeFilterOptions, FormTypeFilterValue } from "@/features/form/constants/formOverview.constants";
-import FormIndividualIcon from "./FormIndividualIcon";
-import FormEventIcon from "./FormEventIcon";
 import { FilterCardOption } from "@/shared/types/components/filter.types";
 import FilterCardToggleGroup from "@/shared/components/filter/FilterCardToggleGroup";
+import images from "@/shared/utils/ui/images/images";
 
 interface OverviewFormTypeToggleProps {
   selected: FormTypeFilterValue;
@@ -11,9 +10,10 @@ interface OverviewFormTypeToggleProps {
   counts: Record<FormTypeFilterValue, number>;
 }
 
-const iconByValue: Partial<Record<FormTypeFilterValue, React.FC<{ active?: boolean }>>> = {
-  single: FormIndividualIcon,
-  event: FormEventIcon,
+const illustrationByValue: Partial<Record<FormTypeFilterValue, string>> = {
+  all: images.forms_images.forms_page_all_card_illustration,
+  single: images.forms_images.forms_page_individual_card_illustration,
+  event: images.forms_images.forms_page_project_card_illustration,
 };
 
 const OverviewFormTypeToggle: React.FC<OverviewFormTypeToggleProps> = ({
@@ -25,7 +25,7 @@ const OverviewFormTypeToggle: React.FC<OverviewFormTypeToggleProps> = ({
     value: opt.value,
     label: opt.label,
     color: "#e75656",
-    icon: iconByValue[opt.value],
+    illustration: illustrationByValue[opt.value],
   }));
 
   return (

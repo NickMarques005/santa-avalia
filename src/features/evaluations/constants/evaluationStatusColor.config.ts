@@ -4,6 +4,7 @@ export interface EvaluationStatusColor {
 }
 
 export const evaluationStatusColors: Record<string, EvaluationStatusColor> = {
+  scheduled: { text: "#4338ca", bg: "#e0e7ff" },
   available: { text: "#1d4ed8", bg: "#dbeafe" },
   in_progress: { text: "#92400e", bg: "#fef3c7" },
   paused: { text: "#6d28d9", bg: "#ede9fe" },

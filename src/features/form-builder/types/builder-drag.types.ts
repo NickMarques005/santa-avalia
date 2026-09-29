@@ -2,10 +2,30 @@
 import { FormSection } from "@/features/form/types/form.types";
 import { FormContent, FormContentType } from "@/features/form/types/form-content.types";
 import { FormQuestionType } from "@/features/form/types/form-question-config.types";
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 // Tipos de drag & drop para o form builder
 export type DragItemType = "section" | "content";
+
+// Altura fixa do "ghost" (BuilderDropBackground) de um content item durante o
+// drag — proposital: cards muito altos (ex. perguntas com grade/opções
+// longas) tornam o drag difícil de controlar em telas menores se o ghost
+// mantiver a altura real do card. Usado tanto pelo componente do ghost
+// (BuilderContentItemBaseCard) quanto pela estratégia de ordenação
+// (createBuilderSortingStrategy), que precisam concordar no MESMO valor —
+// senão o espaço aberto pelo ghost e o deslocamento aplicado aos vizinhos
+// ficam dessincronizados (ver histórico de bug em BuilderContentItemBaseCard).
+export const CONTENT_GHOST_HEIGHT = 120;
+
+// Altura fixa do "ghost" de uma SEÇÃO durante o drag — a seção inteira
+// (sectionBadge + headerTitleCard) colapsa para o BuilderDropIndicator
+// (`isSection`) enquanto arrastada (ver BuilderSectionCard), então esse
+// valor precisa bater com a altura real desse indicador
+// (BuilderDropIndicator.module.scss: `.dropIndicator.section` = 6px de
+// altura + 16px de margin em cada lado = 38px). Usado pela estratégia de
+// ordenação (createBuilderSortingStrategy) pro mesmo motivo do
+// CONTENT_GHOST_HEIGHT acima — precisa concordar com o que está
+// visualmente renderizado, não com a altura real (maior) da seção.
+export const SECTION_GHOST_HEIGHT = 38;
 
 // Representa uma seção sendo arrastada
 export interface DragActiveSection {
@@ -26,18 +46,6 @@ export interface DragActiveContent {
 
 // Item ativo durante o drag (pode ser seção ou conteúdo)
 export type DragActiveItem = DragActiveSection | DragActiveContent | null;
-export interface FormBuilderDndProviderProps {
-  sections: FormSection[];
-  onReorder: (newSections: FormSection[]) => void;
-  children: React.ReactNode;
-  theme?: FormThemeColor;
-}
-export interface FormBuilderDndContextValue {
-  activeItem: DragActiveItem | null;
-  overId: string | null;
-  dropOverlayHeight: number | null;
-  isDraggingAnySection: boolean;
-}
 
 // Representa um item da toolbox sendo arrastado
 export interface DragActiveToolboxItem {
@@ -130,6 +138,7 @@ export interface ToolboxDropParams {
 export interface ContentDropParams {
   activeParsed: BuilderDragParsedId;
   overIdLocal: string | null;
+  overDataCurrent: OverData | null;
   sections: FormSection[];
   moveContent: (sectionId: string, contentId: string, targetIndex: number) => void;
   moveContentToSection: (contentId: string, targetSectionId: string, targetIndex: number) => void;

@@ -71,6 +71,11 @@ export interface BuilderScoringContextValue {
   openScoringManagementPanel: () => void;
   closeScoringManagementPanel: () => void;
 
+  // Weights Overview Panel (visão linear de todos os pesos do form)
+  weightsOverviewPanelOpen: boolean;
+  openWeightsOverviewPanel: () => void;
+  closeWeightsOverviewPanel: () => void;
+
   calculateFormTotalPoints: () => number;
   validateScoring: () => {
     isValid: boolean;

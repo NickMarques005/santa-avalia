@@ -11,8 +11,14 @@ import MakeFormCopyFloatingPanel from "./panels/MakeFormCopyFloatingPanel";
 import BuilderFormSelectionFloatingPanel from "./panels/BuilderFormSelectionFloatingPanel";
 import RubricEditorFloatingPanel from "./panels/RubricEditorFloatingPanel";
 import ScoringManagementFloatingPanel from "./panels/ScoringManagementFloatingPanel";
+import WeightsOverviewFloatingPanel from "./panels/WeightsOverviewFloatingPanel";
 import ChoiceWeightsEditorFloatingPanel from "./panels/ChoiceWeightsEditorFloatingPanel";
 import GridWeightsEditorFloatingPanel from "./panels/GridWeightsEditorFloatingPanel";
+import ShareFormViewLinkFloatingPanel from "./panels/ShareFormViewLinkFloatingPanel";
+import PublishFormFloatingPanel from "./panels/PublishFormFloatingPanel";
+import PublishedFormFloatingPanel from "./panels/PublishedFormFloatingPanel";
+import VersionsFloatingPanel from "./panels/VersionsFloatingPanel";
+import SingleFormExportFloatingPanel from "./panels/SingleFormExportFloatingPanel";
 import { useBuilderScoring } from "../../contexts/BuilderScoringContext";
 
 // Componente que agrupa todos os painéis do Form Builder
@@ -26,14 +32,30 @@ const BuilderPanelsGroup: React.FC = () => {
   const { moveToSectionBehavior } = clipboardMenu;
 
   // Painéis do Menu Principal
-  const { shortcutsPanel, formCopyPanel, makeFormCopy, isCopying } =
-    useBuilderMainMenu();
+  const {
+    shortcutsPanel,
+    formCopyPanel,
+    makeFormCopy,
+    isCopying,
+    shareLinkPanel,
+    closeShareLinkPanel,
+    publishPanel,
+    closePublishFormPanel,
+    publishedFormPanel,
+    closePublishedFormPanel,
+    versionsPanel,
+    closeVersionsPanel,
+    exportPanel,
+    closeExportPanel,
+  } = useBuilderMainMenu();
 
   const {
     rubricEditorOpen,
     closeRubricEditor,
     scoringManagementPanelOpen,
     closeScoringManagementPanel,
+    weightsOverviewPanelOpen,
+    closeWeightsOverviewPanel,
     choiceWeightsEditorState,
     closeChoiceWeightsEditor,
     gridWeightsEditorState,
@@ -99,6 +121,44 @@ const BuilderPanelsGroup: React.FC = () => {
         onClose={closeScoringManagementPanel}
         themeColor={themeColor}
       />
+
+      {/* Painel de Gerenciamento de Pesos por Item (visão linear) */}
+      <WeightsOverviewFloatingPanel
+        isOpen={weightsOverviewPanelOpen}
+        onClose={closeWeightsOverviewPanel}
+        themeColor={themeColor}
+      />
+
+      {/* Painel de Link de Visualização (só type:"single") */}
+      <ShareFormViewLinkFloatingPanel
+        isOpen={shareLinkPanel.isOpen}
+        onClose={closeShareLinkPanel}
+        formId={currentForm?.id ?? null}
+      />
+
+      {/* Painel de Publicação */}
+      <PublishFormFloatingPanel
+        isOpen={publishPanel.isOpen}
+        onClose={closePublishFormPanel}
+        formId={currentForm?.id ?? null}
+      />
+
+      {/* Painel de Form Publicado (status + despublicar) */}
+      <PublishedFormFloatingPanel
+        isOpen={publishedFormPanel.isOpen}
+        onClose={closePublishedFormPanel}
+        formId={currentForm?.id ?? null}
+      />
+
+      {/* Painel de Histórico de Versões */}
+      <VersionsFloatingPanel
+        isOpen={versionsPanel.isOpen}
+        onClose={closeVersionsPanel}
+        formId={currentForm?.id ?? null}
+      />
+
+      {/* Painel de Exportação do form atual */}
+      <SingleFormExportFloatingPanel isOpen={exportPanel.isOpen} onClose={closeExportPanel} />
 
       {/* Painel de Edição de Choice Weights */}
       {choiceWeightsEditorState.isOpen &&

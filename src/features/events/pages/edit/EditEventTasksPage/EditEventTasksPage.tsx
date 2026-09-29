@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React from "react";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import styles from "./EditEventTasksPage.module.scss";
 import pageStyles from "../EditEventPages.module.scss";
@@ -6,32 +6,26 @@ import SectionHeader from "@/shared/components/composition/section/SectionHeader
 import EventTaskControls from "./components/EventTaskControls";
 import EventTaskRenderer from "./components/EventTaskRenderer";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
+import CreateEventTaskFloatingPanel from "@/features/tasks/components/CreateEventTaskFloatingPanel";
+import EditTaskSidebar from "@/features/tasks/components/EditTaskSidebar";
+import TaskDetailsSidebar from "@/features/tasks/components/TaskDetailsSidebar";
+import { CreateEventTaskProvider, useCreateEventTask } from "@/features/tasks/contexts/CreateEventTaskContext";
+import { EditTaskProvider, useEditTask } from "@/features/tasks/contexts/EditTaskContext";
+import { TaskDetailsProvider, useTaskDetails } from "@/features/tasks/contexts/TaskDetailsContext";
 import { useEventMainTasks } from "./hooks/useEventMainTasks";
 import { useEventTaskBehavior } from "./hooks/useEventTaskBehavior";
 import { useEventTaskControls } from "./hooks/useEventTaskControls";
 import { useEventTaskActions } from "./hooks/useEventTaskActions";
 import type { ManualTask } from "@/features/tasks/types/task.types";
 import { LuPlus } from "react-icons/lu";
-import { mockEventMainTaskStatuses } from "@/features/events/mocks/eventTaskStatMockData";
-import { mockEventTasks } from "@/features/events/mocks/eventTaskMockData";
 import EventMainTasksSection from "./components/EventMainTasksSection/EventMainTasksSection";
+import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
+import { useGetEventProgress } from "@/features/events/services/useGetEventProgress.api";
 import clsx from "clsx";
 
-const TASKS_PAGE_SIZE = 12;
-
-const EditEventTasksPage: React.FC = () => {
-  const { phases, progress } = useEventMainTasks(mockEventMainTaskStatuses);
-
-  const {
-    localTasks,
-    search,
-    debouncedSearch,
-    onSearchChange,
-    setTaskStatus,
-    removeTask,
-    refreshTasks,
-    isRefreshing,
-  } = useEventTaskBehavior(mockEventTasks);
+const EditEventTasksPageContent: React.FC<{ eventId: string | null }> = ({ eventId }) => {
+  const { data: progressData } = useGetEventProgress({ id: eventId });
+  const { phases, progress } = useEventMainTasks(progressData?.data.taskStatuses ?? {});
 
   const {
     statusFilter,
@@ -44,69 +38,43 @@ const EditEventTasksPage: React.FC = () => {
     setSortOrder,
     view,
     setView,
-    statusCounts,
-    filteredTasks,
-  } = useEventTaskControls(localTasks, debouncedSearch);
+  } = useEventTaskControls();
 
   const {
-    handleExport,
-    handleMarkDone,
-    handleMarkTodo,
-    handleCancel,
-    handleRemove,
-    confirmationProps,
-  } = useEventTaskActions({
-    filteredTasks,
-    onSetStatus: setTaskStatus,
-    onRemoveTask: removeTask,
-  });
-
-  const [page, setPage] = useState(0);
-
-  useEffect(() => {
-    setPage(0);
-  }, [
-    statusFilter,
-    priorityFilter,
-    relatedTypeFilter,
-    sortOrder,
+    tasks,
+    page,
+    setPage,
+    totalPages,
+    total,
+    search,
+    onSearchChange,
     debouncedSearch,
-  ]);
+    initialLoading,
+    isRefreshing,
+    refetch,
+  } = useEventTaskBehavior({ eventId, statusFilter, priorityFilter, relatedTypeFilter, sortOrder });
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredTasks.length / TASKS_PAGE_SIZE),
-  );
+  const { handleExport, handleMarkDone, handleMarkTodo, handleCancel, handleRemove, confirmationProps } =
+    useEventTaskActions({ tasks });
 
-  const pageTasks = useMemo(() => {
-    const start = page * TASKS_PAGE_SIZE;
-    return filteredTasks.slice(start, start + TASKS_PAGE_SIZE);
-  }, [filteredTasks, page]);
+  const { open: openCreate } = useCreateEventTask();
+  const { open: openEdit } = useEditTask();
+  const { open: openDetails, close: closeDetails } = useTaskDetails();
 
   const handleTaskClick = (task: ManualTask) => {
-    console.log("Task clicked:", task);
+    openDetails(task);
+  };
+
+  const handleEditRequested = (task: ManualTask) => {
+    closeDetails();
+    openEdit(task);
   };
 
   const handleCreateTask = () => {
-    console.log("Criar nova tarefa");
+    if (eventId) openCreate(eventId);
   };
 
-  const summary = useMemo(() => {
-    const doneCount = localTasks.filter((t) => t.status === "done").length;
-    const inProgressCount = localTasks.filter(
-      (t) => t.status === "in_progress",
-    ).length;
-    const pendingCount = localTasks.filter((t) => t.status === "todo").length;
-    const parts = [
-      `${localTasks.length} ${localTasks.length === 1 ? "tarefa" : "tarefas"}`,
-    ];
-    if (doneCount > 0)
-      parts.push(`${doneCount} concluída${doneCount !== 1 ? "s" : ""}`);
-    if (inProgressCount > 0) parts.push(`${inProgressCount} em andamento`);
-    if (pendingCount > 0)
-      parts.push(`${pendingCount} pendente${pendingCount !== 1 ? "s" : ""}`);
-    return parts.join(" • ");
-  }, [localTasks]);
+  const summary = `${total} ${total === 1 ? "tarefa" : "tarefas"}`;
 
   const hasActiveFilters =
     statusFilter !== "all" ||
@@ -125,6 +93,7 @@ const EditEventTasksPage: React.FC = () => {
             variant="filled"
             leftIcon={LuPlus}
             onClick={handleCreateTask}
+            disabled={!eventId}
           >
             Nova Tarefa
           </Button>
@@ -142,27 +111,27 @@ const EditEventTasksPage: React.FC = () => {
         onRelatedTypeFilterChange={setRelatedTypeFilter}
         statusFilter={statusFilter}
         onStatusFilterChange={setStatusFilter}
-        statusCounts={statusCounts}
-        totalCount={localTasks.length}
         sortOrder={sortOrder}
         onSortOrderChange={setSortOrder}
         view={view}
         onViewChange={setView}
         onExport={handleExport}
-        onRefresh={refreshTasks}
+        onRefresh={() => refetch()}
         isRefreshing={isRefreshing}
       />
 
       <div className={styles.tasksContainer}>
         <EventTaskRenderer
           view={view}
-          tasks={pageTasks}
+          tasks={tasks}
           hasActiveFilters={hasActiveFilters}
-          isLoading={isRefreshing}
-          currentPage={page + 1}
+          initialLoading={initialLoading}
+          isRefreshing={isRefreshing}
+          currentPage={page}
           totalPages={totalPages}
-          onPageChange={(nextPage) => setPage(nextPage - 1)}
+          onPageChange={setPage}
           onTaskClick={handleTaskClick}
+          onEdit={handleEditRequested}
           onMarkDone={handleMarkDone}
           onMarkTodo={handleMarkTodo}
           onCancel={handleCancel}
@@ -171,7 +140,31 @@ const EditEventTasksPage: React.FC = () => {
       </div>
 
       <ConfirmationFloatingPanel {...confirmationProps} />
+      <CreateEventTaskFloatingPanel />
+      <EditTaskSidebar />
+      <TaskDetailsSidebar
+        onEdit={handleEditRequested}
+        onMarkDone={handleMarkDone}
+        onMarkTodo={handleMarkTodo}
+        onCancel={handleCancel}
+        onRemove={handleRemove}
+      />
     </div>
+  );
+};
+
+const EditEventTasksPage: React.FC = () => {
+  const { currentEvent } = useCurrentEditEvent();
+  const eventId = currentEvent?.event?.id ?? null;
+
+  return (
+    <CreateEventTaskProvider>
+      <EditTaskProvider>
+        <TaskDetailsProvider>
+          <EditEventTasksPageContent eventId={eventId} />
+        </TaskDetailsProvider>
+      </EditTaskProvider>
+    </CreateEventTaskProvider>
   );
 };
 

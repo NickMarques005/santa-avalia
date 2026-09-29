@@ -1,4 +1,4 @@
-import { ManualTaskStatus } from "./task.types";
+import { ManualTaskStatus, TaskPriority } from "./task.types";
 
 /**
  * Projeção leve de AppTask para exibição no dashboard.

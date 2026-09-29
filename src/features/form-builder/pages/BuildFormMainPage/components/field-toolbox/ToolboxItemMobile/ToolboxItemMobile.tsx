@@ -11,13 +11,15 @@ const ToolboxItemMobile: React.FC<ToolboxItemMobileProps> = ({
 }) => {
   const [isPressed, setIsPressed] = useState(false);
 
+  // onTouchEnd só cuida do feedback visual - o próprio onAdd fica a cargo
+  // do onClick (o toque dispara um click sintético em seguida). Chamar
+  // onAdd() nos dois handlers duplicava a adição do campo em touch devices.
   const handleTouchStart = () => {
     setIsPressed(true);
   };
 
   const handleTouchEnd = () => {
     setIsPressed(false);
-    onAdd();
   };
 
   const handleClick = () => {

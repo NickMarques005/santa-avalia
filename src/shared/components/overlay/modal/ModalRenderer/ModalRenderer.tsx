@@ -4,6 +4,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import styles from "./ModalRenderer.module.scss";
 import { ModalInstance, OverlayConfig } from "@/shared/types/components/modal.types";
 import { ModalMap } from "./components/ModalMap";
+import { OverlayLayerProvider } from "@/app/contexts/local/ui/OverlayLayerContext";
+import { Z_INDEX } from "@/shared/styles/utils/z-index";
+
+// Dropdowns dentro de um modal precisam ficar acima do próprio modal
+// ($z-index-modal), mesmo tratamento aplicado em BaseFloatingPanel.
+const MODAL_DROPDOWN_Z_INDEX = Z_INDEX.modal + 10;
 
 interface Props {
   modals: ModalInstance[];
@@ -120,7 +126,9 @@ const ModalRenderer = ({ modals }: Props) => {
               transition={{ duration: 0.2 }}
             >
               <div className={styles.content}>
-                <ModalComponent {...props} />
+                <OverlayLayerProvider zIndex={MODAL_DROPDOWN_Z_INDEX}>
+                  <ModalComponent {...props} />
+                </OverlayLayerProvider>
               </div>
             </motion.div>
           );

@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useSelectDropdown } from "./hooks/useSelectDropdown";
 import { useClickOutsideComponent } from "@/shared/hooks/ui/useClickOutsideComponent";
 import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
-import { useDropdownLayer } from "@/app/contexts/local/ui/DropdownLayerContext";
+import { useOverlayLayer } from "@/app/contexts/local/ui/OverlayLayerContext";
 import BaseDivider from "../../../primitives/divider/BaseDivider";
 import { LuChevronDown } from "react-icons/lu";
 import { CONTROL_ICON_SIZE } from "@/shared/constants/controls/control-size.constants";
@@ -37,8 +37,10 @@ const SelectDropdown = <T extends string = string>({
   showClearOption = false,
   clearOptionLabel = "Limpar seleção",
 }: SelectDropdownProps<T>) => {
+  const handleChange = onChange as ((value: T | undefined) => void) | undefined;
+
   const { open, toggleOpen, close, containerRef } = useSelectDropdown();
-  const { zIndex: dropdownZIndex } = useDropdownLayer();
+  const { zIndex: dropdownZIndex } = useOverlayLayer();
 
   const refTriggerCallback = useCallback(
     (node: HTMLButtonElement | HTMLDivElement | null) => {
@@ -81,12 +83,12 @@ const SelectDropdown = <T extends string = string>({
   };
 
   const handleClear = () => {
-    onChange?.(undefined);
+    handleChange?.(undefined);
     close();
   };
 
   const handleSelect = (value: T) => {
-    onChange?.(value);
+    handleChange?.(value);
     close();
   };
 
@@ -214,7 +216,16 @@ const SelectDropdown = <T extends string = string>({
                           style={{ marginRight: 8 }}
                         />
                       )}
-                      {option.label}
+                      <div className={styles.optionContent}>
+                        <span className={styles.optionLabel}>
+                          {option.label}
+                        </span>
+                        {option.description && (
+                          <span className={styles.optionDescription}>
+                            {option.description}
+                          </span>
+                        )}
+                      </div>
                     </div>
 
                     {option.hasBottomDivider && index < options.length - 1 && (

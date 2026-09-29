@@ -5,6 +5,7 @@ import {
   EVENT_TASK_CARD_BACKGROUND,
   PHASE_CARD_BLURBS,
   PHASE_LABELS,
+  PHASE_OBJECTIVES,
 } from "@/features/events/constants/eventMainTasks.constants";
 import {
   EventPhaseSummary,
@@ -12,6 +13,8 @@ import {
 } from "@/features/events/helpers/eventMainTask.helpers";
 import { RiLockFill } from "react-icons/ri";
 import { PiCheckFatFill } from "react-icons/pi";
+import { LuCircleHelp, LuListChecks } from "react-icons/lu";
+import HoverInfoIconWrap from "@/shared/components/primitives/icon/HoverInfoIconWrap";
 
 interface EventMainTaskCardProps {
   summary: EventPhaseSummary;
@@ -84,6 +87,17 @@ const EventMainTaskCard = ({
       <div className={styles.contentPadding}>
         <div className={styles.header}>
           <span className={styles.phaseNumber}>Fase {phase}</span>
+          <HoverInfoIconWrap
+            icon={LuCircleHelp}
+            scheme="glass-white"
+            popoverScheme="danger"
+            size="sm"
+            placement="bottom"
+            maxWidth={300}
+            title={`Fase ${phase} — ${PHASE_LABELS[phase]}`}
+            description={PHASE_OBJECTIVES[phase]}
+            ariaLabel={`Sobre a fase ${PHASE_LABELS[phase]}`}
+          />
         </div>
 
         <div className={styles.body}>
@@ -151,6 +165,16 @@ const EventMainTaskCard = ({
                 {task.done && <PiCheckFatFill size={10} />}
               </span>
               <span className={styles.taskLabel}>{task.label}</span>
+              <HoverInfoIconWrap
+                icon={LuListChecks}
+                scheme="outline-white"
+                popoverScheme="danger"
+                size="xs"
+                placement="top"
+                title={task.label}
+                description={task.description ?? task.label}
+                ariaLabel={`O que é preciso para concluir "${task.label}"`}
+              />
             </div>
           ))}
         </div>

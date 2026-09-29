@@ -1,0 +1,49 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.searchRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+
+  > *:first-child {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.addressSyncRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.addressSyncText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.addressSyncLabel {
+  font-size: $font-size-xs;
+  font-weight: 600;
+  color: #374151;
+}
+
+.addressPreview {
+  font-size: $font-size-xs;
+  color: #888;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+

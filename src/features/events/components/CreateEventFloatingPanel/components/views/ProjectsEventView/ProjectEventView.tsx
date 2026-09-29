@@ -3,6 +3,7 @@ import { Controller, useFormContext, useFieldArray } from "react-hook-form";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import ContentGroup from "@/shared/components/composition/group/ContentGroup";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
+import FormViewContainer from "@/shared/components/composition/container/FormViewContainer";
 import styles from "./ProjectsEventView.module.scss";
 import SimpleProjectCard from "./components/SimpleProjectCard";
 import AddProjectCard from "./components/AddProjectCard";
@@ -41,43 +42,41 @@ const ProjectsEventView: React.FC = () => {
   };
 
   return (
-    <div className={styles.viewContainer}>
-      <div className={styles.wrapper}>
-        <CustomWrapper>
-          <ContentSection
-            title="Projetos"
-            description="Cadastre os projetos que serão avaliados neste evento. Os detalhes completos e vínculos podem ser configurados posteriormente."
+    <FormViewContainer stretch>
+      <CustomWrapper>
+        <ContentSection
+          title="Projetos"
+          description="Cadastre os projetos que serão avaliados neste evento. Os detalhes completos e vínculos podem ser configurados posteriormente."
+        >
+          <ContentGroup
+            htmlFor="projects"
+            label="Projetos do evento"
+            groupIcon={<FcIdea size={28} />}
           >
-            <ContentGroup
-              htmlFor="projects"
-              label="Projetos do evento"
-              groupIcon={<FcIdea size={28} />}
-            >
-              <div className={styles.grid}>
-                {fields.map((field, index) => (
-                  <Controller
-                    key={field.tempId}
-                    control={control}
-                    name={`projects.${index}.name`}
-                    defaultValue={field.name}
-                    render={({ field: f }) => (
-                      <SimpleProjectCard
-                        id={field.tempId}
-                        name={f.value}
-                        onChange={(val) => f.onChange(val)}
-                        onRemove={() => remove(index)}
-                      />
-                    )}
-                  />
-                ))}
+            <div className={styles.grid}>
+              {fields.map((field, index) => (
+                <Controller
+                  key={field.tempId}
+                  control={control}
+                  name={`projects.${index}.name`}
+                  defaultValue={field.name}
+                  render={({ field: f }) => (
+                    <SimpleProjectCard
+                      id={field.tempId}
+                      name={f.value}
+                      onChange={(val) => f.onChange(val)}
+                      onRemove={() => remove(index)}
+                    />
+                  )}
+                />
+              ))}
 
-                <AddProjectCard onAdd={handleAdd} />
-              </div>
-            </ContentGroup>
-          </ContentSection>
-        </CustomWrapper>
-      </div>
-    </div>
+              <AddProjectCard onAdd={handleAdd} />
+            </div>
+          </ContentGroup>
+        </ContentSection>
+      </CustomWrapper>
+    </FormViewContainer>
   );
 };
 

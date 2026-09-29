@@ -7,13 +7,21 @@
  */
 
 import { WeightItem } from "@/features/form/types/form-scoring.types";
+import { omitObject } from "@/shared/utils/object/omit";
 
 /**
  * Normaliza pesos para somar 100%
- * Distribui o excesso/falta proporcionalmente entre os outros items
+ * Distribui o excesso/falta proporcionalmente entre os outros items —
+ * mas nunca mexe em itens travados (`manuallySetAt` definido), que o
+ * usuário fixou manualmente num valor exato (ex: 50/30/20).
+ *
+ * Quando não sobra espaço suficiente entre os itens destravados para
+ * absorver a mudança (incluindo o caso "todos travados"), destrava o item
+ * manual mais antigo (menor `manuallySetAt`) e repete até sobrar espaço —
+ * mesma regra cobre os dois casos.
  *
  * @param items - Items com pesos (seções ou questões)
- * @param changedId - ID do item que foi alterado (não será ajustado)
+ * @param changedId - ID do item que foi alterado (sempre tratado como travado)
  * @param newPercentage - Novo percentual do item alterado
  * @returns Items com pesos normalizados
  */
@@ -28,12 +36,15 @@ export function normalizeWeightsAfterChange<T extends WeightItem>(
   if (enabledItems.length === 1) {
     // Só tem 1 item ativo, força 100%
     return items.map((item) =>
-      item.id === changedId ? { ...item, percentage: 100 } : item,
+      item.id === changedId
+        ? { ...item, percentage: 100, manuallySetAt: Date.now() }
+        : item,
     );
   }
 
   // Clamp new percentage entre 0-100
   const clampedNew = Math.max(0, Math.min(100, newPercentage));
+  const changedAt = Date.now();
 
   // Outros items (que serão ajustados)
   const otherItems = enabledItems.filter((item) => item.id !== changedId);
@@ -42,50 +53,85 @@ export function normalizeWeightsAfterChange<T extends WeightItem>(
   const remainingPercentage = 100 - clampedNew;
 
   if (remainingPercentage <= 0) {
-    // Se o novo item tomou 100% ou mais, zera os outros
+    // Se o novo item tomou 100% ou mais, zera os outros (e destrava — não
+    // há mais nada de "manual" pra preservar num item zerado)
     return items.map((item) => {
       if (!item.enabled) return item;
       if (item.id === changedId) {
-        return { ...item, percentage: 100 };
+        return { ...item, percentage: 100, manuallySetAt: changedAt };
       }
-      return { ...item, percentage: 0 };
+      return { ...omitObject(item, "manuallySetAt"), percentage: 0 } as T;
     });
   }
 
-  // Soma dos percentuais dos outros items (antes da mudança)
-  const otherItemsTotal = otherItems.reduce(
+  // Trava mais antiga primeiro (menor manuallySetAt) — candidatas a serem
+  // destravadas quando não sobra espaço suficiente entre os destravados.
+  const lockedByAge = [...otherItems]
+    .filter((item) => item.manuallySetAt !== undefined)
+    .sort((a, b) => (a.manuallySetAt ?? 0) - (b.manuallySetAt ?? 0));
+
+  const unlockedIds = new Set(
+    otherItems
+      .filter((item) => item.manuallySetAt === undefined)
+      .map((item) => item.id),
+  );
+
+  let lockedTotal = otherItems
+    .filter((item) => !unlockedIds.has(item.id))
+    .reduce((sum, item) => sum + item.percentage, 0);
+
+  let headroom = remainingPercentage - lockedTotal;
+
+  // Não cabe nos destravados (headroom negativo) — destrava o mais antigo
+  // até sobrar espaço, ou até não haver mais ninguém travado pra destravar.
+  let evictionIndex = 0;
+  while (headroom < 0 && evictionIndex < lockedByAge.length) {
+    const evicted = lockedByAge[evictionIndex];
+    unlockedIds.add(evicted.id);
+    lockedTotal -= evicted.percentage;
+    headroom = remainingPercentage - lockedTotal;
+    evictionIndex += 1;
+  }
+
+  const unlockedOthers = otherItems.filter((item) => unlockedIds.has(item.id));
+  // Headroom pode ainda ser negativo se até destravando todo mundo não
+  // couber (ex: travados que sobraram por não terem sido destravados por
+  // não existir candidato) — clamppa em 0 pra nunca gerar percentuais
+  // negativos.
+  const distributable = Math.max(0, headroom);
+
+  const unlockedTotal = unlockedOthers.reduce(
     (sum, item) => sum + item.percentage,
     0,
   );
 
-  // Se os outros items tinham 0%, distribui igualmente
-  if (otherItemsTotal === 0) {
-    const equalShare = remainingPercentage / otherItems.length;
-    return items.map((item) => {
-      if (!item.enabled) return item;
-      if (item.id === changedId) {
-        return { ...item, percentage: clampedNew };
-      }
-      return { ...item, percentage: equalShare };
-    });
-  }
-
-  // Distribui proporcionalmente baseado nos valores anteriores
   return items.map((item) => {
     if (!item.enabled) return item;
 
     if (item.id === changedId) {
-      return { ...item, percentage: clampedNew };
+      return { ...item, percentage: clampedNew, manuallySetAt: changedAt };
     }
 
-    // Calcula proporção deste item em relação aos outros
-    const proportion = item.percentage / otherItemsTotal;
+    if (!unlockedIds.has(item.id)) {
+      // Continua travado, valor preservado
+      return item;
+    }
 
-    // Aplica a proporção no percentual restante
-    const newValue = proportion * remainingPercentage;
+    const base = item.manuallySetAt !== undefined
+      ? (omitObject(item, "manuallySetAt") as T)
+      : item;
+
+    if (unlockedOthers.length === 0) {
+      return base;
+    }
+
+    const newValue =
+      unlockedTotal === 0
+        ? distributable / unlockedOthers.length
+        : (item.percentage / unlockedTotal) * distributable;
 
     return {
-      ...item,
+      ...base,
       percentage: Math.round(newValue * 100) / 100, // 2 decimais
     };
   });

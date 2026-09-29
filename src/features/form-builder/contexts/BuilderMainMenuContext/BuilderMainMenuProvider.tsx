@@ -7,7 +7,12 @@ import { FormBuilderActionType } from "@/features/form-builder/types/form-builde
 // Importar todos os hooks de funcionalidades
 import { useFormRemovalHandling } from "../../hooks/main-menu/useFormRemovalHandling";
 import { useFormRemovalModalBehavior } from "../../hooks/main-menu/useFormRemovalModalBehavior";
+import { useFormArchiveHandling } from "../../hooks/main-menu/useFormArchiveHandling";
+import { useFormArchiveModalBehavior } from "../../hooks/main-menu/useFormArchiveModalBehavior";
 import { useBuilderShortcutsPanelBehavior } from "../../hooks/main-menu/useBuilderShortcutsPanelBehavior";
+import { useShareFormViewLinkPanelBehavior } from "../../hooks/main-menu/useShareFormViewLinkPanelBehavior";
+import { useVersionsPanelBehavior } from "../../hooks/main-menu/useVersionsPanelBehavior";
+import { useExportPanelBehavior } from "../../hooks/main-menu/useExportPanelBehavior";
 import { useFormCopyPanelBehavior } from "../../hooks/main-menu/useFormCopyPanelBehavior";
 import { useFormPrintingHandling } from "../../hooks/main-menu/useFormPrintingHandling";
 import { useFormCopyCreationHandling } from "../../hooks/main-menu/useFormCopyCreationHandling";
@@ -33,7 +38,7 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
     const saveChanges = useFormBuilderStore((s) => s.saveChanges);
     const isSavingStore = useFormBuilderStore((s) => s.ui.isSaving);
     const { openFormPreviewInNewTab } = useFormBuilderNavigation();
-    const { openScoringManagementPanel } = useBuilderScoring();
+    const { openScoringManagementPanel, openWeightsOverviewPanel } = useBuilderScoring();
 
     // Lógica de Remoção
     const { executeFormRemoval, cancelFormRemoval } = useFormRemovalHandling();
@@ -45,9 +50,30 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
         onCancelRemoval: cancelFormRemoval,
     });
 
+    // Lógica de Arquivamento — só faz sentido pra forms `type:"single"`
+    // (form de projeto não tem "dono" individual pra arquivar sozinho, ver
+    // formBuilderActionDropdown.options.ts)
+    const { executeFormArchival, cancelFormArchival } = useFormArchiveHandling();
+
+    const { openConfirmArchivalModal, isModalOpen: isArchivalModalOpen } = useFormArchiveModalBehavior({
+        formId: currentForm?.id,
+        formTitle: currentForm?.title,
+        onConfirmArchival: executeFormArchival,
+        onCancelArchival: cancelFormArchival,
+    });
+
     // Lógica de Painéis
     const { shortcutsPanel, openShortcutsPanel, closeShortcutsPanel } =
         useBuilderShortcutsPanelBehavior();
+
+    const { shareLinkPanel, openShareLinkPanel, closeShareLinkPanel } =
+        useShareFormViewLinkPanelBehavior();
+
+    const { versionsPanel, openVersionsPanel, closeVersionsPanel } =
+        useVersionsPanelBehavior();
+
+    const { exportPanel, openExportPanel, closeExportPanel } =
+        useExportPanelBehavior();
 
     const { formCopyPanel, openConfigFormCopy, closeConfigFormCopy } =
         useFormCopyPanelBehavior();
@@ -56,8 +82,9 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
     const { prepareFormForPrint, canPrint, isPreparingPrint, isPrinting } =
         useFormPrintingHandling();
     const { makeFormCopy, validateCopyTitle, isCopying } = useFormCopyCreationHandling();
-    const { publishPanel, openPublishFormPanel, publishCurrentForm,
-        closePublishFormPanel, isPublishing } =
+    const { publishPanel, publishedFormPanel, openPublishFormPanel, publishCurrentForm,
+        closePublishFormPanel, openPublishedFormPanel, closePublishedFormPanel,
+        unpublishCurrentForm, isPublishing, isUnpublishing } =
         useFormPublishingHandling();
 
     // Ações
@@ -73,8 +100,12 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
     }, [currentForm?.id, openFormPreviewInNewTab]);
 
     const handlePublish = useCallback(() => {
-        openPublishFormPanel();
-    }, [openPublishFormPanel]);
+        if (currentForm?.status === "published") {
+            openPublishedFormPanel();
+        } else {
+            openPublishFormPanel();
+        }
+    }, [currentForm?.status, openPublishFormPanel, openPublishedFormPanel]);
 
     const handleMakeCopy = useCallback(() => {
         openConfigFormCopy();
@@ -83,6 +114,10 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
     const handleMoveToTrash = useCallback(() => {
         openConfirmRemovalModal();
     }, [openConfirmRemovalModal]);
+
+    const handleArchiveForm = useCallback(() => {
+        openConfirmArchivalModal();
+    }, [openConfirmArchivalModal]);
 
     const handlePrint = useCallback(() => {
         console.log("Iniciando processo de impressão");
@@ -119,14 +154,35 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
                 case "trash":
                     handleMoveToTrash();
                     break;
+                case "archive":
+                    handleArchiveForm();
+                    break;
                 case "print":
                     handlePrint();
                     break;
                 case "scoring":
                     openScoringManagementPanel();
                     break;
+                case "weights-overview":
+                    openWeightsOverviewPanel();
+                    break;
                 case "shortcuts":
                     handleKeyboardShortcuts();
+                    break;
+                case "share-link":
+                    openShareLinkPanel();
+                    break;
+                case "versions":
+                    openVersionsPanel();
+                    break;
+                case "export":
+                    openExportPanel();
+                    break;
+                case "theme":
+                    handleCustomizeTheme();
+                    break;
+                case "preview":
+                    handlePreview();
                     break;
                 default:
                     console.warn(`Ação não reconhecida: ${action}`);
@@ -135,9 +191,16 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
         [
             handleMakeCopy,
             handleMoveToTrash,
+            handleArchiveForm,
             handlePrint,
             handleKeyboardShortcuts,
-            openScoringManagementPanel
+            openScoringManagementPanel,
+            openWeightsOverviewPanel,
+            openShareLinkPanel,
+            openVersionsPanel,
+            openExportPanel,
+            handleCustomizeTheme,
+            handlePreview,
         ]
     );
 
@@ -149,6 +212,7 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
             handlePublish,
             handleMakeCopy,
             handleMoveToTrash,
+            handleArchiveForm,
             handlePrint,
             handleKeyboardShortcuts,
             handleSaveForm,
@@ -158,6 +222,10 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
             shortcutsPanel,
             formCopyPanel,
             publishPanel,
+            publishedFormPanel,
+            shareLinkPanel,
+            versionsPanel,
+            exportPanel,
 
             // Funções de controle de painéis
             openShortcutsPanel,
@@ -166,20 +234,32 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
             closeConfigFormCopy,
             openPublishFormPanel,
             closePublishFormPanel,
+            openPublishedFormPanel,
+            closePublishedFormPanel,
+            openShareLinkPanel,
+            closeShareLinkPanel,
+            openVersionsPanel,
+            closeVersionsPanel,
+            openExportPanel,
+            closeExportPanel,
 
             // Funções de API
             publishCurrentForm,
+            unpublishCurrentForm,
             makeFormCopy,
             prepareFormForPrint, // ATUALIZADO: nova função de preparação
             validateCopyTitle,
             executeFormRemoval,
+            executeFormArchival,
 
             // Estados
             isCopying,
             isPublishing,
+            isUnpublishing,
             isSaving: isSavingStore,
             isThemeSidebarOpen,
             isRemovalModalOpen,
+            isArchivalModalOpen,
             isPrintingForm: isPreparingPrint || isPrinting, // NOVO: estado de impressão
             canPrintForm: canPrint, // NOVO: pode imprimir?
         }),
@@ -189,6 +269,7 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
             handlePublish,
             handleMakeCopy,
             handleMoveToTrash,
+            handleArchiveForm,
             handlePrint,
             handleKeyboardShortcuts,
             handleSaveForm,
@@ -196,22 +277,38 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
             shortcutsPanel,
             formCopyPanel,
             publishPanel,
+            publishedFormPanel,
+            shareLinkPanel,
+            versionsPanel,
+            exportPanel,
             openShortcutsPanel,
             closeShortcutsPanel,
             openConfigFormCopy,
             closeConfigFormCopy,
             openPublishFormPanel,
             closePublishFormPanel,
+            openPublishedFormPanel,
+            closePublishedFormPanel,
+            openShareLinkPanel,
+            closeShareLinkPanel,
+            openVersionsPanel,
+            closeVersionsPanel,
+            openExportPanel,
+            closeExportPanel,
             publishCurrentForm,
+            unpublishCurrentForm,
             makeFormCopy,
             prepareFormForPrint,
             validateCopyTitle,
             executeFormRemoval,
+            executeFormArchival,
             isPublishing,
+            isUnpublishing,
             isCopying,
             isSavingStore,
             isThemeSidebarOpen,
             isRemovalModalOpen,
+            isArchivalModalOpen,
             isPreparingPrint,
             isPrinting,
             canPrint,

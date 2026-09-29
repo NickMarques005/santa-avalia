@@ -3,6 +3,7 @@ import React, { useMemo } from "react";
 import { ControlRendererProps } from "./types";
 import { StatsControl } from "@/shared/types/ui/control.types";
 import BaseControlRenderer from "@/shared/components/controls/renderer/BaseControlRenderer";
+import { formatPoints } from "@/shared/utils/points/formatPoints";
 
 const ScoringControlRenderer: React.FC<ControlRendererProps> = ({
   control,
@@ -47,7 +48,7 @@ const ScoringControlRenderer: React.FC<ControlRendererProps> = ({
               value = `${stateStats.questionsWithWeight} / ${stateStats.totalQuestions}`;
               break;
             case "totalPoints":
-              value = `${stateStats.totalPoints.toFixed(2)} / ${config.maxScore?.toFixed(2)}`;
+              value = `${formatPoints(stateStats.totalPoints)} / ${formatPoints(config.maxScore ?? 0)}`;
               break;
           }
 

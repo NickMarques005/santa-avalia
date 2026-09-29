@@ -1,23 +1,44 @@
 import { TabOption } from "@/shared/types/components/tab.types";
-import { FaHome } from "react-icons/fa";
-import { FaClipboardCheck, FaFolderOpen } from "react-icons/fa6";
-export type CurrentEventLiveTabType = "dashboard" | "projects" | "evaluations";
+import {
+  LuLayoutDashboard,
+  LuFolderOpen,
+  LuClipboardCheck,
+  LuCalendarClock,
+  LuSettings,
+} from "react-icons/lu";
+
+export type CurrentEventLiveTabType =
+  | "dashboard"
+  | "sessions"
+  | "projects"
+  | "evaluations"
+  | "settings";
 
 export const currentEventLiveTabOptions: TabOption<CurrentEventLiveTabType>[] =
   [
     {
       value: "dashboard",
       label: "Geral",
-      icon: FaHome,
+      icon: LuLayoutDashboard,
+    },
+    {
+      value: "sessions",
+      label: "Sessões",
+      icon: LuCalendarClock,
     },
     {
       value: "projects",
       label: "Projetos",
-      icon: FaFolderOpen,
+      icon: LuFolderOpen,
     },
     {
       value: "evaluations",
       label: "Avaliações",
-      icon: FaClipboardCheck,
+      icon: LuClipboardCheck,
+    },
+    {
+      value: "settings",
+      label: "Configurações",
+      icon: LuSettings,
     },
   ] as const;

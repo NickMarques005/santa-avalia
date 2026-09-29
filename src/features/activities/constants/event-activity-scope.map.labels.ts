@@ -10,5 +10,6 @@ export const eventActivityScopeLabelMap: Record<EventActivityScope, string> = {
   report: "Relatório",
   "manage-user": "Gerenciamento",
   task: "Tarefa",
+  discipline: "Disciplina",
   default: "Evento"
 };

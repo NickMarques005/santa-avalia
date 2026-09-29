@@ -13,7 +13,10 @@ import { topBarContainerAnimationVariants } from "./constants/topBarContainerAni
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import { TbX } from "react-icons/tb";
 
-const ToolboxTopBar: React.FC<ToolboxTopBarProps> = ({ onAddField }) => {
+const ToolboxTopBar: React.FC<ToolboxTopBarProps> = ({
+  onAddField,
+  onClose,
+}) => {
   const {
     activeCategory,
     selectCategory,
@@ -50,6 +53,18 @@ const ToolboxTopBar: React.FC<ToolboxTopBarProps> = ({ onAddField }) => {
         ease: [0.4, 0, 0.2, 1],
       }}
     >
+      {onClose && (
+        <button
+          type="button"
+          className={styles.dismissButton}
+          onClick={onClose}
+          aria-label="Fechar barra de campos"
+          title="Fechar barra de campos"
+        >
+          <TbX size={14} color="currentColor" />
+        </button>
+      )}
+
       <div ref={containerRef} className={styles.contentWrapper}>
         <AnimatePresence mode="wait">
           {!activeCategory ? (

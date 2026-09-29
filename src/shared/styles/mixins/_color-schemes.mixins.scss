@@ -318,6 +318,53 @@
   }
 }
 
+// Warning
+
+@mixin btn-warning-filled {
+  background: $btn-warning-filled-bg;
+  color: $btn-warning-filled-color;
+  border: $btn-warning-filled-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-warning-filled-hover-bg;
+    box-shadow: $btn-warning-filled-shadow;
+  }
+}
+
+@mixin btn-warning-outline {
+  background: $btn-warning-outline-bg;
+  color: $btn-warning-outline-color;
+  border: $btn-warning-outline-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-warning-outline-hover-bg;
+    color: $btn-warning-outline-hover-color;
+    box-shadow: $btn-warning-outline-shadow;
+  }
+}
+
+@mixin btn-warning-ghost {
+  background: $btn-warning-ghost-bg;
+  color: $btn-warning-ghost-color;
+  border: $btn-warning-ghost-border;
+
+  &:hover:not(:disabled) {
+    background: $btn-warning-ghost-hover-bg;
+  }
+}
+
+@mixin btn-warning-glass {
+  background: $btn-warning-glass-bg;
+  color: $btn-warning-glass-color;
+  border: $btn-warning-glass-border;
+  backdrop-filter: blur(6px);
+
+  &:hover:not(:disabled) {
+    background: $btn-warning-glass-hover-bg;
+    border: $btn-warning-glass-hover-border;
+  }
+}
+
 // Success
 
 @mixin btn-success-filled {
@@ -541,6 +588,24 @@
     }
   }
 
+  @else if $scheme =="warning" {
+    @if $variant =="filled" {
+      @include btn-warning-filled;
+    }
+
+    @if $variant =="outline" {
+      @include btn-warning-outline;
+    }
+
+    @if $variant =="ghost" {
+      @include btn-warning-ghost;
+    }
+
+    @if $variant =="glass" {
+      @include btn-warning-glass;
+    }
+  }
+
   @else if $scheme =="success" {
 
     @if $variant =="filled" {
@@ -577,5 +642,61 @@
     @if $variant =="glass" {
       @include btn-google-glass;
     }
+  }
+}
+
+//
+// Sunset / Berry — schemes fora da paleta de Button (ver
+// AvatarWrapScheme em shared/components/primitives/avatar/AvatarWrap/types.ts),
+// por isso não entram no dispatcher btn-variant acima nem têm
+// outline/ghost — só filled/glass, os únicos variants de AvatarWrap hoje.
+//
+
+// Sunset
+
+@mixin scheme-sunset-filled {
+  background: $scheme-sunset-filled-bg;
+  color: $scheme-sunset-filled-color;
+  border: $scheme-sunset-filled-border;
+
+  &:hover:not(:disabled) {
+    background: $scheme-sunset-filled-hover-bg;
+  }
+}
+
+@mixin scheme-sunset-glass {
+  background: $scheme-sunset-glass-bg;
+  color: $scheme-sunset-glass-color;
+  border: $scheme-sunset-glass-border;
+  backdrop-filter: blur(6px);
+
+  &:hover:not(:disabled) {
+    background: $scheme-sunset-glass-hover-bg;
+    border: $scheme-sunset-glass-hover-border;
+  }
+}
+
+// Berry
+
+@mixin scheme-berry-filled {
+  background: $scheme-berry-filled-bg;
+  color: $scheme-berry-filled-color;
+  border: $scheme-berry-filled-border;
+
+  &:hover:not(:disabled) {
+    background: $scheme-berry-filled-hover-bg;
+    box-shadow: $scheme-berry-filled-shadow;
+  }
+}
+
+@mixin scheme-berry-glass {
+  background: $scheme-berry-glass-bg;
+  color: $scheme-berry-glass-color;
+  border: $scheme-berry-glass-border;
+  backdrop-filter: blur(6px);
+
+  &:hover:not(:disabled) {
+    background: $scheme-berry-glass-hover-bg;
+    border: $scheme-berry-glass-hover-border;
   }
 }

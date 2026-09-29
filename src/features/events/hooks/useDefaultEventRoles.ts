@@ -7,12 +7,7 @@ export function useDefaultEventRoles() {
     return JSON.parse(JSON.stringify(DefaultEventRolePermissions)) as EventRolePermissionsMap;
   }, []);
 
-  const restoreDefaults = useCallback((): EventRolePermissionsMap => {
-    return getDefaults();
-  }, [getDefaults]);
-
   return {
     getDefaults,
-    restoreDefaults,
   };
 }

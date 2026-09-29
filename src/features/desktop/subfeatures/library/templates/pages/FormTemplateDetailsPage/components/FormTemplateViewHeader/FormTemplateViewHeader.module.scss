@@ -1,0 +1,112 @@
+.header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.topSection {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    gap: 1rem;
+
+    @include is-tablet-small-down {
+        padding: 0.875rem 1rem;
+    }
+}
+
+.infoContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.iconBlock {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.formTitleIcon {
+    display: block;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.templateBadge {
+    position: absolute !important;
+    right: -4px !important;
+    bottom: -4px !important;
+}
+
+.titleColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.title {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #374151;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.metaRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.statItem {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    color: #858585;
+    white-space: nowrap;
+}
+
+.actionsContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex-shrink: 0;
+}
+
+@include is-tablet-down {
+    .formTitleIcon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .title {
+        font-size: 1.05rem;
+    }
+}
+
+@include is-mobile-large-down {
+    .infoContainer {
+        gap: 0.5rem;
+    }
+
+    .formTitleIcon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .title {
+        font-size: 0.9375rem;
+    }
+
+    .statItem {
+        font-size: 0.75rem;
+    }
+}

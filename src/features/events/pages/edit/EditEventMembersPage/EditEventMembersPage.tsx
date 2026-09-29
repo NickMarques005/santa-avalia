@@ -1,14 +1,18 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./EditEventMembersPage.module.scss";
 import pageStyles from "../EditEventPages.module.scss";
-import { useCurrentEvent } from "@/features/events/contexts/CurrentEventContext";
-import { mockEventMembers } from "@/shared/mocks/eventMembersMockData";
+import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
+import { useUser } from "@/app/contexts/global/user/UserContext";
+import { useEditEventAddMembers } from "@/features/events/contexts/edit/EditEventAddMembersContext";
+import { MembersCollaborationProvider } from "@/features/events/contexts/edit/MembersCollaborationContext";
 import useProfileNavigation from "@/shared/hooks/navigation/nav-types/useProfileNavigation";
 import { useEventMemberActions } from "./hooks/useEventMemberActions";
+import { useGetEventMembers } from "@/features/events/services/useGetEventMembers.api";
+import { useEventManagementPermissions } from "@/features/events/hooks/useEventManagementPermissions";
 import CollaboratorsSection from "./components/CollaboratorsSection";
 import MembersTableSection from "./components/MembersTableSection";
 import PendingInvitesCard from "./components/PendingInvitesCard";
-import RolePermissionsCard from "./components/RolePermissionsCard";
+//import RolePermissionsCard from "./components/RolePermissionsCard";
 import RecentActivityCard from "./components/RecentActivityCard";
 import EventMembersPageHeader from "./components/EventMembersPageHeader";
 import SectionGridItem from "@/shared/components/composition/grid/SectionGridItem";
@@ -16,25 +20,61 @@ import SectionGrid from "@/shared/components/composition/grid/SectionGrid";
 import SectionSidebar from "@/shared/components/composition/section/SectionSidebar";
 import RoleDistributionCard from "./components/RoleDistributionCard";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
+import type { GridPaginationModel } from "@mui/x-data-grid";
+import type { UserRole } from "@/shared/types/auth/userRole.types";
 import clsx from "clsx";
 
 const EditEventMembersPage: React.FC = () => {
-  const { currentEvent } = useCurrentEvent();
-  const { hardNavigateToViewProfile } = useProfileNavigation();
-  const { handleAddMember } = useEventMemberActions();
+  const { currentEvent } = useCurrentEditEvent();
+  const event = currentEvent?.event ?? null;
+  const eventId = event?.id ?? null;
+
+  const { navigateToViewProfile } = useProfileNavigation();
+  const { canManageMembers } = useEventManagementPermissions(event);
+  const { user } = useUser();
   const { isLaptopDown, isTabletLargeDown } = useResponsive();
+  const { open: openAddMembers } = useEditEventAddMembers();
+  const allowDirectAdd = !!event?.settings?.registration?.allowDirectAdd;
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [roleFilter, setRoleFilter] = useState<string | undefined>(undefined);
-  const [statusFilter, setStatusFilter] = useState<string | undefined>(
-    undefined,
-  );
-  const [permissionFilter, setPermissionFilter] = useState<string | undefined>(
-    undefined,
-  );
-  const [orderFilter, setOrderFilter] = useState<string>("most_active");
+  const [roleFilter, setRoleFilter] = useState<UserRole | undefined>(undefined);
+  const [paginationModel, setPaginationModel] = useState<GridPaginationModel>({
+    page: 0,
+    pageSize: 10,
+  });
 
-  const allMembers = useMemo(() => mockEventMembers || [], []);
+  // Volta pra primeira página sempre que busca/filtro mudam
+  useEffect(() => {
+    setPaginationModel((prev) => ({ ...prev, page: 0 }));
+  }, [searchQuery, roleFilter]);
+
+  const membersQuery = useGetEventMembers({
+    eventId,
+    page: paginationModel.page + 1,
+    limit: paginationModel.pageSize,
+    search: searchQuery || undefined,
+    role: roleFilter,
+  });
+  const members = membersQuery.data?.data ?? [];
+  const total = membersQuery.data?.total ?? 0;
+
+  // Cards de resumo (distribuição por função, colaboradores) representam o
+  // evento inteiro, não a página/filtro atual da tabela — busca separada,
+  // sem search/role, limite alto (100, teto do backend).
+  const statsQuery = useGetEventMembers({ eventId, page: 1, limit: 100 });
+  const allMembers = statsQuery.data?.data ?? [];
+
+  const organizerCount =
+    event?.organizers?.length ?? event?.organizerIds?.length ?? 0;
+
+  const {
+    handleRemoveMember,
+    handlePromoteToOrganizer,
+    handleRemoveOrganizer,
+    handleLeaveEvent,
+    confirmationProps,
+  } = useEventMemberActions({ eventId, organizerCount });
 
   // Grid externo: lado a lado em laptop+, coluna única abaixo
   const outerColumns = isLaptopDown ? "1fr" : "1fr 380px";
@@ -46,65 +86,72 @@ const EditEventMembersPage: React.FC = () => {
       : "1fr";
 
   return (
-    <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>
-      <SectionGrid columns={outerColumns} gap="md">
-        {/* Coluna principal */}
-        <SectionGridItem>
-          <div className={styles.mainColumn}>
-            <EventMembersPageHeader
-              onImport={() => console.log("importar membros")}
-              onInviteByLink={() => console.log("convidar por link")}
-              onAddMember={() => handleAddMember()}
-            />
+    <MembersCollaborationProvider eventId={eventId}>
+      <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>
+        <SectionGrid columns={outerColumns} gap="md">
+          {/* Coluna principal */}
+          <SectionGridItem>
+            <div className={styles.mainColumn}>
+              <EventMembersPageHeader
+                onAddMember={openAddMembers}
+                addMemberLabel={
+                  allowDirectAdd ? "Adicionar membro" : "Convidar membro"
+                }
+              />
 
-            <CollaboratorsSection
-              members={mockEventMembers}
-              currentEvent={currentEvent}
-            />
+              <CollaboratorsSection members={allMembers} currentEvent={event} />
 
-            <MembersTableSection
-              members={allMembers}
-              searchQuery={searchQuery}
-              onSearchChange={setSearchQuery}
-              roleFilter={roleFilter}
-              onRoleFilterChange={setRoleFilter}
-              statusFilter={statusFilter}
-              onStatusFilterChange={setStatusFilter}
-              permissionFilter={permissionFilter}
-              onPermissionFilterChange={setPermissionFilter}
-              orderFilter={orderFilter}
-              onOrderFilterChange={setOrderFilter}
-              onViewProfile={(username) => hardNavigateToViewProfile(username)}
-            />
-          </div>
-        </SectionGridItem>
+              <MembersTableSection
+                members={members}
+                total={total}
+                isLoading={membersQuery.isLoading || membersQuery.isFetching}
+                paginationModel={paginationModel}
+                onPaginationModelChange={setPaginationModel}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                roleFilter={roleFilter}
+                onRoleFilterChange={setRoleFilter}
+                onViewProfile={(username) => navigateToViewProfile(username)}
+                onRemoveMember={handleRemoveMember}
+                onPromoteToOrganizer={handlePromoteToOrganizer}
+                onRemoveOrganizer={handleRemoveOrganizer}
+                onLeaveEvent={handleLeaveEvent}
+                canManageMembers={canManageMembers}
+                eventRoleOverrides={event?.settings?.roles}
+                currentUserId={user?.id ?? null}
+                organizerCount={organizerCount}
+              />
+            </div>
+          </SectionGridItem>
 
-        <SectionGridItem>
-          <SectionSidebar gap="md" stickyTop="1rem">
-            <SectionGrid columns={sidebarColumns} gap="md">
-              <SectionGridItem>
-                <RoleDistributionCard
-                  members={allMembers}
-                  currentEvent={currentEvent}
-                />
-              </SectionGridItem>
+          <SectionGridItem>
+            <SectionSidebar gap="md" stickyTop="1rem">
+              <SectionGrid columns={sidebarColumns} gap="md">
+                <SectionGridItem>
+                  <RoleDistributionCard members={allMembers} />
+                </SectionGridItem>
 
-              <SectionGridItem>
-                <PendingInvitesCard />
-              </SectionGridItem>
+                <SectionGridItem>
+                  <PendingInvitesCard />
+                </SectionGridItem>
 
-              <SectionGridItem>
+                {/*
+                <SectionGridItem>
                 <RolePermissionsCard />
               </SectionGridItem>
+              */}
 
-              <SectionGridItem>
-                <RecentActivityCard />
-              </SectionGridItem>
-            </SectionGrid>
-          </SectionSidebar>
-        </SectionGridItem>
-      </SectionGrid>
-    </div>
+                <SectionGridItem>
+                  <RecentActivityCard eventId={eventId ?? ""} />
+                </SectionGridItem>
+              </SectionGrid>
+            </SectionSidebar>
+          </SectionGridItem>
+        </SectionGrid>
+
+        <ConfirmationFloatingPanel {...confirmationProps} />
+      </div>
+    </MembersCollaborationProvider>
   );
 };
 

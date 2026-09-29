@@ -38,7 +38,7 @@ export const useGetSettingsRedirectSSOResult = ({
         // Atualizar a lista de provedores
         await getLoginProviders.refetch();
 
-        success(linkRes.message || "Provedor vinculado com sucesso!");
+        success(linkRes.message || "Provedor vinculado com sucesso!", "Provedor vinculado com sucesso");
       } catch (err) {
         console.error("❌ Erro ao processar resultado de redirect SSO:", err);
         error("Erro ao vincular o provedor após o redirecionamento.");

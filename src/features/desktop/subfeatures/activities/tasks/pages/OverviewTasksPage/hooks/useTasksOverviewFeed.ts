@@ -1,23 +1,27 @@
-import { useMemo } from "react";
-import type { ManualTask } from "@/features/tasks/types/task.types";
-import { getNextActions, getUrgentTasks } from "../helpers/taskOverview.helpers";
-import { TasksOverviewSummary } from "../types/task-overview-summary.types";
+import { useGetTasksOverviewSummary } from "@/features/tasks/services/useGetTasksOverviewSummary.api";
+import { useGetUrgentTasks } from "@/features/tasks/services/useGetUrgentTasks.api";
+import { useGetEventsPendingTasks } from "@/features/tasks/services/useGetEventsPendingTasks.api";
+import { useGetRecentTaskActivity } from "@/features/tasks/services/useGetRecentTaskActivity.api";
 
-interface UseTasksOverviewFeedParams {
-  summary: TasksOverviewSummary; // vem do backend — GET /tasks/overview-summary
-  nextActionsTasks: ManualTask[]; // idem — já filtrado/ordenado por urgência no servidor
-  urgentTasks: ManualTask[]; // idem
-}
+// Organiza o que os 4 endpoints de dashboard já entregam prontos —
+// GET /tasks/overview-summary, /tasks/urgent, /tasks/events-pending e
+// /tasks/recent-activity — sem nenhuma agregação client-side (RDN Tasks §9:
+// as heurísticas do summary são responsabilidade do backend).
+export function useTasksOverviewFeed() {
+  const summaryQuery = useGetTasksOverviewSummary();
+  const urgentQuery = useGetUrgentTasks({ limit: 7 });
+  const eventsPendingQuery = useGetEventsPendingTasks();
+  const recentActivityQuery = useGetRecentTaskActivity({ limit: 10 });
 
-// Este hook não calcula agregação nenhuma — só organiza o que o backend já
-// entregou pronto. Um eventual fallback client-side (ex: mock sem backend)
-// deve ficar isolado num helper de mock próprio, nunca aqui.
-export function useTasksOverviewFeed({
-  summary, nextActionsTasks, urgentTasks,
-}: UseTasksOverviewFeedParams) {
-  return useMemo(() => ({
-    ...summary,
-    nextActions: getNextActions(nextActionsTasks, 3),
-    urgentTasks: getUrgentTasks(urgentTasks, 0, 5),
-  }), [summary, nextActionsTasks, urgentTasks]);
+  return {
+    summary: summaryQuery.data,
+    urgentTasks: urgentQuery.data ?? [],
+    eventsWithPendingTasks: eventsPendingQuery.data ?? [],
+    recentTaskActivities: recentActivityQuery.data ?? [],
+    isLoading:
+      summaryQuery.isLoading ||
+      urgentQuery.isLoading ||
+      eventsPendingQuery.isLoading ||
+      recentActivityQuery.isLoading,
+  };
 }

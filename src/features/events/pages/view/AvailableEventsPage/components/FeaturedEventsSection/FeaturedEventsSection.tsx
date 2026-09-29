@@ -7,6 +7,7 @@ import SkeletonFeaturedSlider from "../SkeletonFeaturedSlider";
 const FeaturedEventsSection = ({
   items,
   onSelectEvent,
+  onRequestJoin,
   autoPlayInterval,
   isLoading,
 }: FeaturedEventsSectionProps) => {
@@ -27,6 +28,7 @@ const FeaturedEventsSection = ({
         <FeaturedEventsSlider
           items={items}
           onSelectEvent={onSelectEvent}
+          onRequestJoin={onRequestJoin}
           autoPlayInterval={autoPlayInterval}
         />
       )}

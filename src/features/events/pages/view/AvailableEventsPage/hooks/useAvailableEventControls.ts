@@ -42,6 +42,12 @@ export function useAvailableEventControls() {
     allowUndefined: true,
   });
 
+  // Aba "Salvos" — eixo independente de categoryControls (publicado/rascunho)
+  const savedOnlyControls = useFilter<"all" | "saved">({
+    allowUndefined: false,
+    initialValue: "all",
+  });
+
   const sorterControls = useSorter<AvailableEventSorterValue>({
     allowUndefined: false,
     initialValue: "dateDesc",
@@ -58,7 +64,8 @@ export function useAvailableEventControls() {
     !!searchControls.debouncedSearch ||
     statusFilterControls.selected !== undefined ||
     periodFilterControls.selected !== undefined ||
-    updatedFilterControls.selected !== undefined;
+    updatedFilterControls.selected !== undefined ||
+    savedOnlyControls.selected !== "all";
 
   const isSearching = searchControls.search.trim().length > 0;
 
@@ -68,6 +75,7 @@ export function useAvailableEventControls() {
     statusFilterControls,
     periodFilterControls,
     updatedFilterControls,
+    savedOnlyControls,
     sorterControls,
     viewToggleControls,
     viewToggleOptions: VIEW_TOGGLE_OPTIONS,

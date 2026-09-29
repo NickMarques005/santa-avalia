@@ -7,6 +7,14 @@ export interface FormAssignment {
   eventId: string;
   gradedEvaluators: FormAssignedEvaluator[]; // quem avalia ESSE vínculo específico, com horário individual
   accessMode: "restricted" | "open";         // acesso restrito para avaliadores selecionados ou aberto para qualquer um usar
+  // Se false, a sessão designada a este vínculo (se houver) é só
+  // informativa/visual — o horário do avaliador pode ser validado contra o
+  // período do evento inteiro, não só a janela da sessão. Default true.
+  restrictedToSessionPeriod: boolean;
+  // Peso relativo (0-100) deste form dentro do projeto — soma de todos os
+  // FormAssignment de um projeto deve ser 100 se algum estiver definido
+  // (validado no backend só na hora de publicar o projeto, Fase C).
+  relativeWeight?: number | null;
   createdAt: string;
   updatedAt?: string;
 }

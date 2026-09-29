@@ -9,6 +9,7 @@ const ThemeColorCard: React.FC<ThemeColorCardProps> = ({
   label,
   isSelected,
   onSelect,
+  compact = false,
 }) => {
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -23,6 +24,7 @@ const ThemeColorCard: React.FC<ThemeColorCardProps> = ({
       tabIndex={0}
       className={clsx(
         styles.card,
+        compact && styles.cardCompact,
         "theme-color-card", // Classe global base
         isSelected && `selected--${color}`, // Classe global de seleção
       )}
@@ -34,6 +36,7 @@ const ThemeColorCard: React.FC<ThemeColorCardProps> = ({
       <div
         className={clsx(
           styles.preview,
+          compact && styles.previewCompact,
           `theme-color-preview--${color}`, // Classe global de preview
         )}
       >
@@ -56,7 +59,7 @@ const ThemeColorCard: React.FC<ThemeColorCardProps> = ({
             onChange={(checked) => {
               if (checked) onSelect?.();
             }}
-            size={18}
+            size={compact ? 14 : 18}
             color="#999"
           />
           <span className={styles.label}>{label}</span>

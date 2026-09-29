@@ -55,7 +55,7 @@ export const useChangeUsernameHandling = ({ user }: Params) => {
       const res = await updateUsername.mutateAsync(values);
       if (res.data) {
         updateUserFields(res.data);
-        success(res.message || "Nome de usuário atualizado com sucesso.");
+        success(res.message || "Nome de usuário atualizado com sucesso.", "Nome de usuário atualizado com sucesso");
       }
     } catch (err) {
       console.error("Erro ao atualizar username:", err);

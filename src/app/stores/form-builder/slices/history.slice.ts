@@ -14,6 +14,34 @@ import {
   FormBuilderSelectionSnapshot,
   FormBuilderSnapshot,
 } from "@/features/form-builder/types/form-builder-history.types";
+import { getFormYjsConnection } from "../yjs/formYjsConnection";
+import { triggerFormBuilderAutoSave } from "../actions/persistence.actions";
+
+/**
+ * Undo/redo de formulários `type: "event"` não passa por aqui — RDN
+ * Completo §5: troca pra `Y.UndoManager`, escopado no `sectionsMap` do
+ * Y.Doc (ver `yjs/formYjsConnection.ts`), pra resolver nativamente "só
+ * desfazer as próprias ações sem conflitar com colaborador" via
+ * `trackedOrigins` por `userId`. `HistorySlice` (snapshot completo, abaixo)
+ * continua sendo o mecanismo real só pra `type: "single"`.
+ *
+ * `undo()`/`redo()` do Y.UndoManager só mutam o Y.Doc — quem reflete isso
+ * de volta no Zustand é o listener `observeDeep` registrado na conexão
+ * (ver o provider que chama `connectFormYjs`), o mesmo caminho usado pra
+ * updates remotos de outros colaboradores. Nenhum `restoreSnapshot` aqui.
+ *
+ * `getHistorySize()` abaixo já lê `undoStack.length`/`redoStack.length` do
+ * Y.UndoManager pra forms `event` (mesmo padrão de `canUndo`/`canRedo`) —
+ * `BuilderHistoryContext` precisa chamar `getHistorySize()` diretamente
+ * (não selecionar `history.past.length`/`history.future.length` via
+ * Zustand), senão volta a ficar parado em 0 pra `event`.
+ */
+function getEventFormUndoManager(state: FormBuilderStore) {
+  if (state.formData?.type !== "event") return null;
+  const connection = getFormYjsConnection();
+  if (!connection || connection.formId !== state.formData.id) return null;
+  return connection.undoManager;
+}
 
 // Estado inicial do histórico do form builder
 const initialState: BuilderHistorySlice = {
@@ -134,6 +162,12 @@ export const createHistorySlice: StateCreator<
   recordState: (action) => {
     const state = get();
 
+    // Forms "event" usam Y.UndoManager (ver getEventFormUndoManager acima)
+    // — gravar snapshots completos aqui seria trabalho e memória
+    // desperdiçados, já que undo()/redo() nunca leem `history.past/future`
+    // pra esse tipo de formulário.
+    if (state.formData?.type === "event") return;
+
     console.log("[recordState] 📝 Gravando estado:", {
       type: action.type,
       description: action.description,
@@ -220,6 +254,17 @@ export const createHistorySlice: StateCreator<
   // UNDO: Restaura o snapshot anterior ao último gravado
   undo: () => {
     const state = get();
+
+    const yjsUndoManager = getEventFormUndoManager(state);
+    if (yjsUndoManager) {
+      if (!yjsUndoManager.canUndo()) {
+        console.warn("[undo] Não há estados suficientes para desfazer (Y.UndoManager)");
+        return;
+      }
+      yjsUndoManager.undo();
+      return;
+    }
+
     const { past } = state.history;
 
     // Precisa ter pelo menos 2 snapshots para fazer undo
@@ -260,6 +305,12 @@ export const createHistorySlice: StateCreator<
     // Resume recording
     get().resumeRecording();
 
+    // undo() não passa por recordHistory (está em HISTORY_IGNORE_ACTIONS,
+    // de propósito, pra não empilhar um novo snapshot) — então precisa
+    // disparar o autosave REST diretamente, mesmo tratamento usado em
+    // settings.slice.ts (updateSetting/resetSettings).
+    triggerFormBuilderAutoSave(get(), false);
+
     console.log("[undo] Desfeito! Histórico:", {
       past: get().history.past.length,
       future: get().history.future.length,
@@ -271,6 +322,17 @@ export const createHistorySlice: StateCreator<
    */
   redo: () => {
     const state = get();
+
+    const yjsUndoManager = getEventFormUndoManager(state);
+    if (yjsUndoManager) {
+      if (!yjsUndoManager.canRedo()) {
+        console.warn("[redo] Não há estados para refazer (Y.UndoManager)");
+        return;
+      }
+      yjsUndoManager.redo();
+      return;
+    }
+
     const { future } = state.history;
 
     if (future.length === 0) {
@@ -306,6 +368,10 @@ export const createHistorySlice: StateCreator<
     // Resume recording
     get().resumeRecording();
 
+    // Mesmo motivo do undo() acima: redo() não passa por recordHistory,
+    // então precisa disparar o autosave REST diretamente.
+    triggerFormBuilderAutoSave(get(), false);
+
     console.log("[redo] Refeito! Histórico:", {
       past: get().history.past.length,
       future: get().history.future.length,
@@ -316,20 +382,35 @@ export const createHistorySlice: StateCreator<
    * Só pode fazer undo se tem snapshot inicial + pelo menos 1 ação
    */
   canUndo: () => {
-    const { past } = get().history;
+    const state = get();
+    const yjsUndoManager = getEventFormUndoManager(state);
+    if (yjsUndoManager) return yjsUndoManager.canUndo();
 
     // Precisa ter pelo menos 2 snapshots:
     // 1. Snapshot inicial
     // 2. Pelo menos uma ação do usuário
-    return past.length > 1;
+    return state.history.past.length > 1;
   },
 
   canRedo: () => {
-    return get().history.future.length > 0;
+    const state = get();
+    const yjsUndoManager = getEventFormUndoManager(state);
+    if (yjsUndoManager) return yjsUndoManager.canRedo();
+
+    return state.history.future.length > 0;
   },
 
   getHistorySize: () => {
-    const { past, future } = get().history;
+    const state = get();
+    const yjsUndoManager = getEventFormUndoManager(state);
+    if (yjsUndoManager) {
+      return {
+        past: yjsUndoManager.undoStack.length,
+        future: yjsUndoManager.redoStack.length,
+      };
+    }
+
+    const { past, future } = state.history;
     return { past: past.length, future: future.length };
   },
 

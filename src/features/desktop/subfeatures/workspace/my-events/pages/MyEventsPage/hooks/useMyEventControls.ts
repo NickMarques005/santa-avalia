@@ -29,6 +29,14 @@ export function useMyEventControls() {
     allowUndefined: true,
   });
 
+  // Arquivamento — eixo ortogonal ao status (um evento upcoming pode estar
+  // arquivado). Não reaproveita o nome "lifecycleFilterControls" acima, que
+  // já significa publicado/rascunho na view de calendário.
+  const archiveFilterControls = useFilter<"active" | "archived">({
+    allowUndefined: false,
+    initialValue: "active",
+  });
+
   const viewToggleControls = useViewToggle<RenderViewType>({
     initialValue: "grid",
   });
@@ -42,7 +50,8 @@ export function useMyEventControls() {
       !!searchControls.debouncedSearch
     : statusFilterControls.selected !== "all" ||
       !!searchControls.debouncedSearch ||
-      !!updatedFilterControls.selected;
+      !!updatedFilterControls.selected ||
+      archiveFilterControls.selected !== "active";
 
   // params prontos para passar ao service de listagem paginada
   const queryParams = {
@@ -50,12 +59,14 @@ export function useMyEventControls() {
     statusFilter: statusFilterControls.selected,
     search: searchControls.debouncedSearch || undefined,
     updatedFilter: updatedFilterControls.selected,
+    lifecycle: archiveFilterControls.selected,
   };
 
   return {
     sorterControls,
     statusFilterControls,
     lifecycleFilterControls,
+    archiveFilterControls,
     updatedFilterControls,
     viewToggleControls,
     searchControls,

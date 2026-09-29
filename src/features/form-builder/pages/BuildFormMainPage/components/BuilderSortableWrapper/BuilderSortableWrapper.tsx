@@ -1,7 +1,7 @@
 import React from "react";
 import BuilderDropIndicator from "../../../../components/drop/BuilderDropIndicator";
 import { BuilderSortableWrapperProps } from "./types";
-import { useSortableItem } from "@/features/form-builder/hooks/ui/useSortableItem";
+import { useSortableItem } from "@/shared/hooks/ui/useSortableItem";
 
 const BuilderSortableWrapper: React.FC<BuilderSortableWrapperProps> = ({
   id,

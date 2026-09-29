@@ -1,0 +1,276 @@
+.header {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.top {
+    padding: 20px 18px 14px;
+}
+
+.titleRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 10px;
+}
+
+.titleLeft {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.titleInfoTrigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 4px 6px;
+    margin: -4px -6px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: background 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+        background: #f3f4f6;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary, #dc2626);
+        outline-offset: 1px;
+    }
+}
+
+.illustrationWrap {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.formIllustration {
+    height: 40px;
+    width: auto;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.statusIconBadge {
+    position: absolute;
+    right: -8px;
+    bottom: -8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    color: #fff;
+}
+
+.statusIconBadgeIcon {
+    width: 18px;
+    height: 18px;
+}
+
+.titleTextBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.title {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #111827;
+    margin: 0;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.subtitle {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #6b7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.titleRight {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+.projectStrip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 22px;
+    border: none;
+    border-top: 1px solid #eef0f3;
+    background: #f9fafb;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease;
+
+    &:hover {
+        background: #f3f4f6;
+    }
+}
+
+.projectStripInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.projectStripName {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #111827;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.projectStripMeta {
+    font-size: 0.72rem;
+    color: #6b7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.projectStripAvatars {
+    flex-shrink: 0;
+}
+
+.projectStripChevron {
+    color: #848992;
+    flex-shrink: 0;
+}
+
+@include is-tablet-down {
+
+    .top {
+        padding: 9px 16px 7px;
+    }
+
+    .formIllustration {
+        height: 36px;
+    }
+
+    .statusIconBadge {
+        right: -7px;
+        bottom: -7px;
+        width: 18px;
+        height: 18px;
+        border-width: 2px;
+    }
+
+    .statusIconBadgeIcon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .title {
+        font-size: 1rem;
+    }
+
+    .projectStrip {
+        padding: 7px 16px;
+    }
+}
+
+@include is-mobile-large-down {
+
+    .top {
+        padding: 8px 14px 6px;
+    }
+
+    .formIllustration {
+        height: 32px;
+    }
+
+    .statusIconBadge {
+        right: -6px;
+        bottom: -6px;
+        width: 16px;
+        height: 16px;
+        border-width: 2px;
+    }
+
+    .statusIconBadgeIcon {
+        width: 12px;
+        height: 12px;
+    }
+
+    .title {
+        font-size: 0.95rem;
+    }
+
+    .projectStrip {
+        padding: 7px 14px;
+        gap: 8px;
+    }
+
+    .projectStripAvatars {
+        display: none;
+    }
+}
+
+@include is-mobile-down {
+    .top {
+        padding: 7px 12px 5px;
+    }
+
+    .formIllustration {
+        height: 28px;
+    }
+
+    .statusIconBadge {
+        right: -5px;
+        bottom: -5px;
+        width: 14px;
+        height: 14px;
+    }
+
+    .statusIconBadgeIcon {
+        width: 11px;
+        height: 11px;
+    }
+
+    .subtitle {
+        display: none;
+    }
+
+    .projectStrip {
+        padding: 6px 12px;
+    }
+
+    .projectStripMeta {
+        display: none;
+    }
+}

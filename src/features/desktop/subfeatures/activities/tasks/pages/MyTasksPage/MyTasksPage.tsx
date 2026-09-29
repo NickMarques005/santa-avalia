@@ -1,72 +1,57 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React from "react";
 import styles from "./MyTasksPage.module.scss";
 import MyTaskControls from "./components/MyTaskControls";
 import MyTasksRenderer from "./components/MyTasksRenderer";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
+import CreatePersonalTaskFloatingPanel from "@/features/tasks/components/CreatePersonalTaskFloatingPanel";
+import EditTaskSidebar from "@/features/tasks/components/EditTaskSidebar";
+import TaskDetailsSidebar from "@/features/tasks/components/TaskDetailsSidebar";
+import { CreatePersonalTaskProvider, useCreatePersonalTask } from "@/features/tasks/contexts/CreatePersonalTaskContext";
+import { EditTaskProvider, useEditTask } from "@/features/tasks/contexts/EditTaskContext";
+import { TaskDetailsProvider, useTaskDetails } from "@/features/tasks/contexts/TaskDetailsContext";
 import { useMyTaskBehavior } from "./hooks/useMyTaskBehavior";
 import { useMyTaskControls } from "./hooks/useMyTaskControls";
 import { useMyTaskActions } from "./hooks/useMyTaskActions";
+import { useOpenTaskFromQueryParam } from "@/features/tasks/hooks/useOpenTaskFromQueryParam";
 import type { ManualTask } from "@/features/tasks/types/task.types";
-import { mockMyTasks } from "@/shared/mocks/myTasksMockData";
 
-const TASKS_PAGE_SIZE = 20;
+const MyTasksPageContent: React.FC = () => {
+  const { statusFilter, setStatusFilter, sortOrder, setSortOrder, view, setView } =
+    useMyTaskControls();
 
-const MyTasksPage: React.FC = () => {
   const {
-    localTasks,
-    isRefreshing,
+    tasks,
+    page,
+    setPage,
+    totalPages,
     search,
-    debouncedSearch,
     onSearchChange,
-    refreshTasks,
-    setTaskStatus,
-    removeTask,
-  } = useMyTaskBehavior(mockMyTasks);
+    debouncedSearch,
+    initialLoading,
+    isRefreshing,
+    refetch,
+  } = useMyTaskBehavior({ statusFilter, sortOrder });
 
-  const {
-    statusFilter,
-    setStatusFilter,
-    sortOrder,
-    setSortOrder,
-    view,
-    setView,
-    statusCounts,
-    filteredTasks,
-  } = useMyTaskControls(localTasks, debouncedSearch);
+  const { handleExport, handleMarkDone, handleMarkTodo, handleCancel, handleRemove, confirmationProps } =
+    useMyTaskActions({ tasks });
 
-  const {
-    handleExport,
-    handleMarkDone,
-    handleMarkTodo,
-    handleCancel,
-    handleRemove,
-    confirmationProps,
-  } = useMyTaskActions({
-    filteredTasks,
-    onSetStatus: setTaskStatus,
-    onRemoveTask: removeTask,
-  });
+  const { open: openCreate } = useCreatePersonalTask();
+  const { open: openEdit } = useEditTask();
+  const { open: openDetails, close: closeDetails } = useTaskDetails();
 
-  const [page, setPage] = useState(0);
-  useEffect(() => setPage(0), [statusFilter, sortOrder, debouncedSearch]);
-
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredTasks.length / TASKS_PAGE_SIZE),
-  );
-  const pageTasks = useMemo(
-    () =>
-      filteredTasks.slice(
-        page * TASKS_PAGE_SIZE,
-        page * TASKS_PAGE_SIZE + TASKS_PAGE_SIZE,
-      ),
-    [filteredTasks, page],
-  );
+  // Abre a sidebar direto quando a página é acessada com `?taskId=`, ex.:
+  // clique numa notificação de tarefa pessoal.
+  useOpenTaskFromQueryParam(openDetails);
 
   const hasActiveFilters = statusFilter !== "all" || Boolean(debouncedSearch);
 
   const handleTaskClick = (task: ManualTask) => {
-    console.log("Task clicked:", task);
+    openDetails(task);
+  };
+
+  const handleEditRequested = (task: ManualTask) => {
+    closeDetails();
+    openEdit(task);
   };
 
   return (
@@ -76,27 +61,28 @@ const MyTasksPage: React.FC = () => {
         onSearchChange={onSearchChange}
         statusFilter={statusFilter}
         onStatusFilterChange={setStatusFilter}
-        statusCounts={statusCounts}
-        totalCount={localTasks.length}
         sortOrder={sortOrder}
         onSortOrderChange={setSortOrder}
         view={view}
         onViewChange={setView}
         onExport={handleExport}
-        onRefresh={refreshTasks}
+        onRefresh={() => refetch()}
+        onCreateTask={openCreate}
         isRefreshing={isRefreshing}
       />
 
       <div className={styles.tasksContainer}>
         <MyTasksRenderer
           view={view}
-          tasks={pageTasks}
+          tasks={tasks}
           hasActiveFilters={hasActiveFilters}
-          isLoading={isRefreshing}
-          currentPage={page + 1}
+          initialLoading={initialLoading}
+          isRefreshing={isRefreshing}
+          currentPage={page}
           totalPages={totalPages}
-          onPageChange={(next) => setPage(next - 1)}
+          onPageChange={setPage}
           onTaskClick={handleTaskClick}
+          onEdit={handleEditRequested}
           onMarkDone={handleMarkDone}
           onMarkTodo={handleMarkTodo}
           onCancel={handleCancel}
@@ -105,8 +91,27 @@ const MyTasksPage: React.FC = () => {
       </div>
 
       <ConfirmationFloatingPanel {...confirmationProps} />
+      <CreatePersonalTaskFloatingPanel />
+      <EditTaskSidebar />
+      <TaskDetailsSidebar
+        onEdit={handleEditRequested}
+        onMarkDone={handleMarkDone}
+        onMarkTodo={handleMarkTodo}
+        onCancel={handleCancel}
+        onRemove={handleRemove}
+      />
     </>
   );
 };
+
+const MyTasksPage: React.FC = () => (
+  <CreatePersonalTaskProvider>
+    <EditTaskProvider>
+      <TaskDetailsProvider>
+        <MyTasksPageContent />
+      </TaskDetailsProvider>
+    </EditTaskProvider>
+  </CreatePersonalTaskProvider>
+);
 
 export default MyTasksPage;

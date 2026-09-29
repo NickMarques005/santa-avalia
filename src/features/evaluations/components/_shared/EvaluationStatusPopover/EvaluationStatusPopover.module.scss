@@ -1,0 +1,278 @@
+.panel {
+    width: 380px;
+    max-width: 92vw;
+    gap: 0;
+    border-radius: 18px;
+    border: 1px solid #eef0f3;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+    overflow: hidden;
+    background: #fff;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 16px 16px 14px;
+    border-bottom: 1px solid #eef0f3;
+}
+
+.headerTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.iconWrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #cd3322 0%, #96056a 100%);
+    box-shadow:
+        0 6px 16px rgba(150, 5, 106, 0.28),
+        0 2px 6px rgba(205, 51, 34, 0.22);
+    overflow: hidden;
+
+    // Brilho superior sutil — mesma linguagem do EvaluationTimerBadge, pra
+    // não ficar um gradiente chapado/genérico.
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 55%);
+        pointer-events: none;
+    }
+}
+
+.iconWrapIcon {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    color: #fff;
+}
+
+.headerContent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.headerTitle {
+    margin: 0;
+    color: #111827;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.headerTitleInfo {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+}
+
+.headerRound {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    max-height: 60vh;
+    overflow-y: auto;
+    @include overlay-scrollbar;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sectionLabel {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #6b7280;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.routineCard {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f9fafb;
+    border: 1px solid #eef0f3;
+}
+
+.routineTitle {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #111827;
+}
+
+.routineMeta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.76rem;
+    color: #6b7280;
+}
+
+.routineTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    align-self: flex-start;
+    margin-top: 2px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #4f46e5;
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.emptyText {
+    font-size: 0.8rem;
+    color: #9ca3af;
+    font-style: italic;
+}
+
+.timerSection {
+    --timer-accent: #ef4444;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px 16px;
+    border-radius: 14px;
+    background: linear-gradient(160deg, #fef2f2 0%, #fff 65%);
+    border: 1px solid #fde3e3;
+}
+
+.timerSectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    .sectionLabel {
+        color: var(--timer-accent);
+    }
+}
+
+.timerDeadline {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #9ca3af;
+    white-space: nowrap;
+}
+
+.timerDigits {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 0 2px;
+}
+
+.timerSegment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 52px;
+}
+
+.timerSegmentValue {
+    font-family: var(--font-heading, "Poppins", "Inter", sans-serif);
+    font-size: 1.9rem;
+    font-weight: 500;
+    line-height: 1;
+    color: #111827;
+    font-variant-numeric: tabular-nums;
+}
+
+.timerSegmentLabel {
+    font-size: 0.62rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #9ca3af;
+}
+
+.timerColon {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #d1d5db;
+    transform: translateY(-3px);
+}
+
+.progressTrack {
+    position: relative;
+    height: 6px;
+    border-radius: 999px;
+    background: #f3d9d9;
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--timer-accent), #dc2626);
+    transition: width 0.4s ease;
+}
+
+.timerSectionCritical {
+    --timer-accent: #dc2626;
+    animation: evaluation-status-timer-pulse 2.4s ease-in-out infinite;
+}
+
+.timerSectionExpired {
+    --timer-accent: #7f1d1d;
+    background: linear-gradient(160deg, #fee2e2 0%, #fff 65%);
+}
+
+@keyframes evaluation-status-timer-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 rgba(220, 38, 38, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.08);
+    }
+}
+
+@include is-mobile-large-down {
+    .panel {
+        width: min(360px, 92vw);
+    }
+
+    .timerSegmentValue {
+        font-size: 1.6rem;
+    }
+
+    .timerSegment {
+        min-width: 46px;
+    }
+}

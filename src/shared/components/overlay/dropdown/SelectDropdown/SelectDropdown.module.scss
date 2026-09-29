@@ -118,8 +118,8 @@
 
 .option {
   display: flex;
-  align-items: center;
-  padding: 10px 14px;
+  align-items: flex-start;
+  padding: 8px 14px;
   cursor: pointer;
   font-size: 0.875rem;
   color: #374151;
@@ -135,6 +135,26 @@
   &:active {
     background-color: #f0e2e2;
   }
+}
+
+.optionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.optionLabel {
+  color: currentColor;
+  line-height: 1.3;
+}
+
+.optionDescription {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  line-height: 1.35;
+  white-space: normal;
 }
 
 .clearOption {

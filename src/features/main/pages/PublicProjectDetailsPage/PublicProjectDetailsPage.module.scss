@@ -50,7 +50,7 @@
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 0.875rem;
-  height: 340px;
+  max-height: 340px;
   border-radius: 20px;
   overflow: hidden;
 }
@@ -60,6 +60,7 @@
   overflow: hidden;
   border-radius: 1rem;
   background: #0a0205;
+  height: 100%;
 }
 
 .projectImage {
@@ -118,15 +119,6 @@
   border: 1px solid;
   backdrop-filter: blur(8px);
   letter-spacing: 0.2px;
-}
-
-.disciplinesWrapper {
-  background: linear-gradient(160deg, #1a0a12 0%, #2d0f1e 100%);
-  border-radius: 1rem;
-  padding: 0.875rem;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
 }
 
 .contentContainer {

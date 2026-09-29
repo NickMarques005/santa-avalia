@@ -87,7 +87,7 @@ export const useEditProfile = ({
 
         updateUserFields(res.data);
         setValues((prev) => ({ ...prev, ...res.data }));
-        success(res.message || "Seu perfil foi atualizado.");
+        success(res.message || "Seu perfil foi atualizado.", "Perfil atualizado com sucesso");
         onSuccess?.();
       }
     } catch (err) {

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import clsx from "clsx";
@@ -13,13 +13,7 @@ import {
   LuGripVertical,
   LuTrash2,
 } from "react-icons/lu";
-import {
-  TbAlignLeft,
-  TbArrowRight,
-  TbArrowsHorizontal,
-  TbHash,
-  TbTag,
-} from "react-icons/tb";
+import { TbAlignLeft, TbHash, TbTag, TbTarget } from "react-icons/tb";
 
 const RubricLevelItem: React.FC<RubricLevelItemProps> = ({
   level,
@@ -50,6 +44,30 @@ const RubricLevelItem: React.FC<RubricLevelItemProps> = ({
     transform: CSS.Transform.toString(transform),
     transition,
   };
+
+  // Estado local em string pro input de pontuação — evita que o campo
+  // vire "0" assim que o usuário apaga o valor (o que fazia o próximo
+  // dígito ser digitado DEPOIS do 0, ex: "01,7" em vez de "1,7"). O valor
+  // só é validado/arredondado/commitado no blur.
+  const [pointsInput, setPointsInput] = useState(level.points.toString());
+
+  useEffect(() => {
+    setPointsInput(level.points.toString());
+  }, [level.points]);
+
+  const commitPoints = useCallback(
+    (rawValue: string) => {
+      const parsed = parseFloat(rawValue);
+      const clamped = isNaN(parsed)
+        ? 0
+        : Math.min(maxPoints, Math.max(0, parsed));
+      const rounded = Math.round(clamped * 100) / 100;
+
+      setPointsInput(rounded.toString());
+      onUpdate(level.id, { points: rounded });
+    },
+    [level.id, maxPoints, onUpdate],
+  );
 
   // Se estiver dragging, mostra apenas o dropzone
   if (isDragging) {
@@ -101,7 +119,7 @@ const RubricLevelItem: React.FC<RubricLevelItemProps> = ({
             icon={isCollapsed ? LuChevronDown : LuChevronUp}
             iconSize={18}
             ariaLabel={isCollapsed ? "Expandir" : "Colapsar"}
-            variant="filled"
+            variant="outline"
             scheme="neutral"
             size="sm"
             onClick={() => onToggleCollapse(level.id)}
@@ -174,23 +192,21 @@ const RubricLevelItem: React.FC<RubricLevelItemProps> = ({
               />
             </div>
 
-            {/* Campo: Faixa de pontuação */}
+            {/* Campo: Pontuação do nível */}
             <div className={styles.fieldGroup}>
-              <label className={styles.fieldLabel}>
-                <TbArrowsHorizontal size={14} color="#6b7280" />
-                Faixa de pontuação
+              <label
+                htmlFor={`level-points-${level.id}`}
+                className={styles.fieldLabel}
+              >
+                <TbTarget size={14} color="#6b7280" />
+                Pontuação deste nível
               </label>
-              <div className={styles.pointsRange}>
-                <div className={styles.pointInput}>
                   <FormInputField
-                    id={`level-min-${level.id}`}
+                    id={`level-points-${level.id}`}
                     type="number"
-                    value={level.minPoints}
-                    onChange={(e) =>
-                      onUpdate(level.id, {
-                        minPoints: Math.max(0, Number(e.target.value)),
-                      })
-                    }
+                    value={pointsInput}
+                    onChange={(e) => setPointsInput(e.target.value)}
+                    onBlur={() => commitPoints(pointsInput)}
                     min={0}
                     max={maxPoints}
                     step={0.1}
@@ -198,33 +214,6 @@ const RubricLevelItem: React.FC<RubricLevelItemProps> = ({
                     theme="form"
                     wrapperClassName="theme-input-focus"
                   />
-                  <span className={styles.pointLabel}>mín</span>
-                </div>
-
-                <div className={styles.rangeSeparator}>
-                  <TbArrowRight size={16} color="#9ca3af" />
-                </div>
-
-                <div className={styles.pointInput}>
-                  <FormInputField
-                    id={`level-max-${level.id}`}
-                    type="number"
-                    value={level.maxPoints}
-                    onChange={(e) =>
-                      onUpdate(level.id, {
-                        maxPoints: Math.max(0, Number(e.target.value)),
-                      })
-                    }
-                    min={0}
-                    max={maxPoints}
-                    step={0.1}
-                    variant="default"
-                    theme="form"
-                    wrapperClassName="theme-input-focus"
-                  />
-                  <span className={styles.pointLabel}>máx</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>

@@ -7,12 +7,14 @@ import { toast } from "react-hot-toast";
 
 interface RequestSuccessToastProps extends SharedToastProps {
   progress?: number;
+  title?: string;
 }
 
 const RequestSuccessToast: React.FC<RequestSuccessToastProps> = ({
   toastId,
   message,
   visible,
+  title = "Sucesso",
 }) => {
   return (
     <BaseToast
@@ -27,7 +29,7 @@ const RequestSuccessToast: React.FC<RequestSuccessToastProps> = ({
         </div>
 
         <div className={styles.text}>
-          <strong className={styles.title}>Sucesso</strong>
+          <strong className={styles.title}>{title}</strong>
           <p className={styles.message}>{message}</p>
         </div>
 

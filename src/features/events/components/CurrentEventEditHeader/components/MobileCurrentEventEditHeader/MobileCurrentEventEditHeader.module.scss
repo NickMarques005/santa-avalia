@@ -45,6 +45,12 @@
   padding: 1rem;
 }
 
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .toolbarRight {
   display: flex;
   align-items: center;
@@ -218,6 +224,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .onlineDot {
@@ -238,10 +249,64 @@
 .titleShell {
   width: 90%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.4rem;
   text-align: center;
   overflow: hidden;
+}
+
+.setupWrapper {
+  // titleShell centraliza os filhos pelo conteúdo (align-items: center), o
+  // que deixa esse wrapper sem largura definida — sem isso o .progressBar
+  // (flex: 1) não tem em relação a quê crescer e renderiza com width 0.
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+}
+
+.setupRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 220px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.setupLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.setupPercent {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.progressBar {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: inherit;
+  background: #ffffff;
 }
 
 .title {
@@ -310,6 +375,10 @@
 }
 
 @include is-mobile-large-down {
+  :root {
+    --mobile-header-padding: 1rem;
+  }
+
   .imageContainer {
     border-radius: 12px;
   }
@@ -322,17 +391,33 @@
   }
 
   .header {
-    border-bottom-left-radius: 28px;
-    border-bottom-right-radius: 28px;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+  }
+
+  .content {
+    gap: 0.35rem;
+  }
+
+  .headerActionToolbar {
+    padding: 0.75rem;
+  }
+
+  .headerContent {
+    gap: 0.35rem;
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+
+  .statusBadge {
+    padding: 0.15rem 0.45rem;
   }
 }
 
 @include is-mobile-down {
-  :root {
-    --mobile-header-padding: 1rem;
-  }
-
   .title {
-    font-size: 1.05rem;
+    font-size: 0.95rem;
   }
 }

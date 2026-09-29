@@ -11,13 +11,10 @@ export type TimeHHMM = string; // formato esperado: "HH:mm" (validar em runtime)
 export type Timezone = string; // IANA timezone, ex: "America/Sao_Paulo"
 
 export interface SlotMeta {
-  id?: string; // id local do meta (opcional)
   title?: string; // ex: "Sessão de Avaliação A"
   description?: string; // descrição curta
-  locationId?: string | null; // referência a local
-  locationName?: string | null; // nome legível da sala/ambiente
+  location?: string; // texto livre - nome do local/sala/ambiente (não há entidade de Local no sistema)
   isVirtual?: boolean; // sessão remota
-  extra?: Record<string, any>; // campo para extensões
 }
 
 export type Recurrence = "single" | "daily" | "weekly";
@@ -80,8 +77,7 @@ export interface EventPeriod {
   meta?: {
     name?: string;
     description?: string;
-    defaultLocationId?: string | null;
-    extra?: Record<string, any>;
+    defaultLocation?: string; // texto livre - local padrão dos slots deste período
   };
 }
 

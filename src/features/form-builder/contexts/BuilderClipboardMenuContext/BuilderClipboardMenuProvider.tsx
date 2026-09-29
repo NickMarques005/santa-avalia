@@ -43,6 +43,9 @@ const BuilderClipboardMenuProvider: React.FC<
   const editSelectedItems = useFormBuilderStore(
     (s) => s.editSelection.selectedItems
   );
+  const editSelectionLastId = useFormBuilderStore(
+    (s) => s.editSelection.lastSelectedId
+  );
   const selectedItem = useFormBuilderStore((s) => s.ui.selectedItem);
 
   const getTotalItemsCount = useFormBuilderStore((s) => s.getTotalItemsCount);
@@ -101,9 +104,11 @@ const BuilderClipboardMenuProvider: React.FC<
     selectedItem,
   });
 
-  // Ação principal - abrir clipboard menu
-  const openMenu = useCallback(
-    (position: ClipboardMenuPosition, target: ClipboardMenuTarget) => {
+  // Calcula a lista de ações do clipboard menu pra um target - extraído de
+  // openMenu pra poder ser reaproveitado sem abrir o menu flutuante (ver
+  // getActionsForTarget, usado pela toolbar de seleção mobile).
+  const computeActionsForTarget = useCallback(
+    (target: ClipboardMenuTarget) => {
       const editSelectedCount = getEditSelectedCount();
       const allItemsCount = getTotalItemsCount();
       const sectionsCount = getSectionsCount();
@@ -118,7 +123,7 @@ const BuilderClipboardMenuProvider: React.FC<
         targetSectionContentCount = getSectionContentCount(target.item.sectionId);
       }
 
-      const actions = buildClipboardMenuActions({
+      return buildClipboardMenuActions({
         contextType: target.contextType,
         targetItem: target.item,
         hasClipboard,
@@ -133,13 +138,6 @@ const BuilderClipboardMenuProvider: React.FC<
         selectedItem,
         hasEditSectionSelected: moveToSectionBehavior.hasEditSectionSelected
       });
-
-      setState({
-        isOpen: true,
-        position,
-        target,
-        actions,
-      });
     },
     [
       clipboardItems,
@@ -153,15 +151,37 @@ const BuilderClipboardMenuProvider: React.FC<
     ]
   );
 
+  // Ação principal - abrir clipboard menu
+  const openMenu = useCallback(
+    (position: ClipboardMenuPosition, target: ClipboardMenuTarget) => {
+      const actions = computeActionsForTarget(target);
+
+      setState({
+        isOpen: true,
+        position,
+        target,
+        actions,
+      });
+    },
+    [computeActionsForTarget]
+  );
+
+  // Mesma lista de ações de openMenu, mas sem abrir o menu flutuante - usado
+  // pela toolbar de seleção mobile (ActionDropdown ancorado num botão
+  // próprio, não num menu de contexto posicionado no toque).
+  const getActionsForTarget = computeActionsForTarget;
+
   // Ação principal - fechar clipboard menu
   const closeMenu = useCallback(() => {
     setState(initialState);
   }, []);
 
-  // Execução de ações do menu
-  const executeAction = useCallback(
-    (actionId: ClipboardMenuActionType) => {
-      const { target } = state;
+  // Execução de ações do menu - recebe o target explicitamente (ao invés de
+  // ler state.target) pra poder ser reaproveitada tanto pelo menu flutuante
+  // (executeAction, abaixo) quanto pela toolbar de seleção mobile
+  // (executeActionForTarget), que nunca abre/mexe no state desse menu.
+  const runAction = useCallback(
+    (actionId: ClipboardMenuActionType, target: ClipboardMenuTarget | null) => {
       if (!target) return;
 
       const targetItem = target.item;
@@ -373,11 +393,8 @@ const BuilderClipboardMenuProvider: React.FC<
         default:
           console.warn(`Ação não implementada: ${actionId}`);
       }
-
-      closeMenu();
     },
     [
-      state,
       selectedItem,
       clipboardItems,
       clipboardOperation,
@@ -402,9 +419,118 @@ const BuilderClipboardMenuProvider: React.FC<
       addQuestion,
       addTitleDescription,
       addImage,
-      closeMenu,
     ]
   );
+
+  // Executa uma ação a partir do menu flutuante (usa o target salvo em
+  // state, aberto anteriormente via openMenu) e o fecha em seguida.
+  const executeAction = useCallback(
+    (actionId: ClipboardMenuActionType) => {
+      runAction(actionId, state.target);
+      closeMenu();
+    },
+    [runAction, state.target, closeMenu]
+  );
+
+  // Executa uma ação pra um target explícito, sem depender do menu flutuante
+  // ter sido aberto (nem fechá-lo depois) - usado pela toolbar de seleção
+  // mobile.
+  const executeActionForTarget = useCallback(
+    (actionId: ClipboardMenuActionType, target: ClipboardMenuTarget) => {
+      runAction(actionId, target);
+    },
+    [runAction]
+  );
+
+  // Colar abaixo da seleção atual (ui.selectedItem) — usado pelo atalho de
+  // teclado Ctrl+V, que não passa por um target de menu de contexto.
+  // Replica as branches "paste_below" (com seleção) e "paste_last_section"
+  // (sem seleção, cola no final do formulário) de executeAction acima.
+  const pasteBelowSelection = useCallback(() => {
+    if (clipboardItems.length === 0) return;
+
+    const clipboardItemType = getClipboardItemType(clipboardItems);
+
+    // Alvo do "colar abaixo": prioriza o último item da edit selection
+    // (usada por shift/ctrl-click e pela seleção via menu de contexto, que
+    // não atualiza a UI selection) e só cai para a UI selection (clique
+    // esquerdo simples) quando não há edit selection ativa.
+    const editTargetItem =
+      editSelectedItems.length > 0
+        ? editSelectedItems.find((i) => i.id === editSelectionLastId) ??
+          editSelectedItems[editSelectedItems.length - 1]
+        : null;
+    const targetItem = editTargetItem ?? selectedItem;
+
+    if (!targetItem) {
+      if (clipboardItemType === "section") {
+        pasteAction(undefined, "end");
+        return;
+      }
+
+      const lastSection = sections[sections.length - 1];
+      if (!lastSection) return;
+
+      pasteContentsAction(
+        clipboardItems,
+        lastSection.id,
+        clipboardOperation,
+        "end"
+      );
+
+      if (clipboardOperation === "cut") {
+        setTimeout(() => removeClipboardSourceItems(), 10);
+      }
+      setTimeout(() => clearClipboard(), 20);
+      return;
+    }
+
+    if (clipboardItemType === "section") {
+      if (targetItem.type === "section") {
+        pasteSectionsAfterAction(targetItem.id);
+      } else if (targetItem.sectionId) {
+        pasteSectionsAfterAction(targetItem.sectionId);
+      }
+      return;
+    }
+
+    if (clipboardItemType !== "content") return;
+
+    if (targetItem.sectionId && targetItem.type !== "section") {
+      pasteAfterItemAction(targetItem.id, targetItem.sectionId);
+      return;
+    }
+
+    // Seção selecionada + clipboard com conteúdo (não seção): não há um
+    // "item após o qual colar" dentro dela, então cola no início da seção
+    // — mesmo comportamento do "paste_section_start" do menu de contexto.
+    if (targetItem.type === "section") {
+      pasteContentsAction(
+        clipboardItems,
+        targetItem.id,
+        clipboardOperation,
+        "start"
+      );
+
+      if (clipboardOperation === "cut") {
+        setTimeout(() => removeClipboardSourceItems(), 10);
+      }
+      setTimeout(() => clearClipboard(), 20);
+    }
+  }, [
+    clipboardItems,
+    clipboardOperation,
+    editSelectedItems,
+    editSelectionLastId,
+    selectedItem,
+    sections,
+    pasteAction,
+    pasteContentsAction,
+    pasteSectionsAfterAction,
+    pasteAfterItemAction,
+    removeClipboardSourceItems,
+    clearClipboard,
+  ]);
 
   // Comportamento do menu no canvas
   const handleCanvasContextMenu = useCallback(
@@ -528,6 +654,9 @@ const BuilderClipboardMenuProvider: React.FC<
       openMenu,
       closeMenu,
       executeAction,
+      getActionsForTarget,
+      executeActionForTarget,
+      pasteBelowSelection,
       handleCanvasContextMenu,
       handleSectionContextMenu,
       handleContentContextMenu,
@@ -538,6 +667,9 @@ const BuilderClipboardMenuProvider: React.FC<
       openMenu,
       closeMenu,
       executeAction,
+      getActionsForTarget,
+      executeActionForTarget,
+      pasteBelowSelection,
       handleCanvasContextMenu,
       handleSectionContextMenu,
       handleContentContextMenu,

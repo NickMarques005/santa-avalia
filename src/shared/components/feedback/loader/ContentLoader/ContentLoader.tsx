@@ -1,4 +1,4 @@
-import GenericLoader from "../GenericLoader";
+import BaseLoader from "../BaseLoader";
 
 const ContentLoader = () => (
     <div style={{
@@ -9,7 +9,7 @@ const ContentLoader = () => (
         height: "100%",
         minHeight: 200,
     }}>
-        <GenericLoader />
+        <BaseLoader color={"#666"} size={28} />
     </div>
 );
 

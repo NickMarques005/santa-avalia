@@ -1,92 +1,142 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback } from "react";
 import styles from "./CurrentEventLiveProjectsPage.module.scss";
-import { mockFetchLiveEventProjects } from "@/shared/mocks/liveEventProjectsMockData";
-import type { Project } from "@/features/projects/types/project.types";
+import type { LiveEventProjectItem } from "@/features/events/types/event.live.project.types";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import DefaultProjectGridCard from "@/features/projects/components/_cards/DefaultProjectGridCard";
+import BaseList from "@/shared/components/display/list/BaseList";
+import LiveEventHeader from "@/features/events/components/LiveEventHeader";
+import LiveEventProjectCard from "@/features/events/components/_cards/LiveEventProjectCard";
+import MobileLiveEventProjectListCard from "@/features/events/components/_cards/MobileLiveEventProjectListCard";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
+import LiveEventProjectControls from "./components/LiveEventProjectControls";
+import { useLiveEventProjectControls } from "./hooks/useLiveEventProjectControls";
 import images from "@/shared/utils/ui/images/images";
-import { useCurrentEventLive } from "@/features/events/contexts/CurrentLiveEventContext/useCurrentEventLive";
+import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
+import { useLiveEventProjects } from "@/features/events/hooks/live";
+import { useLoadMoreSentinel } from "@/shared/hooks/ui/scroll/useLoadMoreSentinel";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { useEventNavigation } from "@/shared/hooks/navigation/nav-types/useEventNavigation";
 
 const CurrentEventLiveProjectsPage: React.FC = () => {
+  const { isMobileLargeDown } = useResponsive();
   const { event } = useCurrentEventLive();
-  const [projects, setProjects] = useState<Project[] | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const { navigateToEventLiveProjectDetail } = useEventNavigation();
+  const controls = useLiveEventProjectControls();
+  const {
+    projects,
+    summary,
+    facets,
+    isLoading,
+    isLoadingMore,
+    hasMore,
+    loadMore,
+  } = useLiveEventProjects(event?.id, controls.queryParams);
 
-  useEffect(() => {
-    if (!event) return;
+  const handleOpenProject = useCallback(
+    (project: LiveEventProjectItem) => {
+      if (!event) return;
+      navigateToEventLiveProjectDetail(event.id, project.id);
+    },
+    [event, navigateToEventLiveProjectDetail],
+  );
 
-    const fetchProjects = async () => {
-      setIsLoading(true);
-      try {
-        const result = await mockFetchLiveEventProjects(event.id, {
-          page: 1,
-          pageSize: 20,
-        });
-        setProjects(result.items);
-      } catch (error) {
-        console.error("Erro ao carregar projetos:", error);
-        setProjects([]);
-      } finally {
-        setIsLoading(false);
-      }
-    };
+  // A página já rola sozinha (ScreenFrame), então o "carregar mais" observa um
+  // sentinel no fim da lista em vez do scroll de um container próprio.
+  const handleLoadMore = useCallback(() => {
+    if (!isLoadingMore) void loadMore();
+  }, [isLoadingMore, loadMore]);
+  const sentinelRef = useLoadMoreSentinel(hasMore, handleLoadMore);
 
-    fetchProjects();
-  }, [event]);
-
-  const handleOpenProject = (projectId: string) => {
-    console.log("Abrir projeto:", projectId);
-  };
+  const isMineScope = controls.scopeControls.selected === "mine";
+  const emptyDescription = controls.isFilterActive
+    ? "Nenhum projeto corresponde à busca ou aos filtros aplicados."
+    : isMineScope
+      ? "Você ainda não foi designado para avaliar nenhum projeto — veja todos na aba Todos."
+      : "Ainda não há projetos cadastrados neste evento.";
+  const emptyComponent = (
+    <EmptyStateFallback
+      title="Nenhum projeto encontrado"
+      description={emptyDescription}
+      illustrationSrc={images.state_images.illustrations.small_calendar_empty}
+      size="small"
+      showCircularBackground={true}
+      centered={true}
+    />
+  );
 
   return (
     <div className={styles.container}>
-      <div className={styles.header}>
-        <h2 className={styles.title}>Projetos do Evento</h2>
-        <p className={styles.subtitle}>
-          Visualize e avalie os projetos participantes
-        </p>
-      </div>
+      <LiveEventHeader
+        title="Projetos do Evento"
+        description="Visualize os projetos participantes — a avaliação acontece na aba Avaliações"
+      />
 
-      <BaseGrid
-        items={projects || []}
-        renderCard={(proj) => (
-          <DefaultProjectGridCard
-            key={proj.id}
-            project={proj}
-            disciplines={proj.compactDisciplines || []}
-            evaluationsCount={proj.evaluationIds?.length || 0}
-            className={styles.projectCard}
-            onClick={() => handleOpenProject(proj.id)}
+      <LiveEventProjectControls
+        scopeControls={controls.scopeControls}
+        searchControls={controls.searchControls}
+        disciplineFilterControls={controls.disciplineFilterControls}
+        sessionFilterControls={controls.sessionFilterControls}
+        stateFilterControls={controls.stateFilterControls}
+        sorterControls={controls.sorterControls}
+        facets={facets}
+        summary={summary}
+        isFilterActive={controls.isFilterActive}
+        onClearFilters={controls.resetFilters}
+      />
+
+      <div className={styles.gridWrapper}>
+        {isMobileLargeDown ? (
+          <BaseList
+            items={projects}
+            renderItem={(project) => (
+              <MobileLiveEventProjectListCard
+                key={project.id}
+                project={project}
+                onClick={handleOpenProject}
+              />
+            )}
+            isEmpty={!isLoading && projects.length === 0}
+            emptyComponent={emptyComponent}
+            initialLoading={isLoading}
+            skeletonCardHeight="88px"
+            gap={8}
+            hasMore={hasMore}
+            isLoadingMore={isLoadingMore}
+            loadMore={loadMore}
+          />
+        ) : (
+          <BaseGrid
+            items={projects}
+            renderCard={(project) => (
+              <LiveEventProjectCard
+                key={project.id}
+                project={project}
+                className={styles.projectCard}
+                onClick={handleOpenProject}
+              />
+            )}
+            isEmpty={!isLoading && projects.length === 0}
+            emptyComponent={emptyComponent}
+            initialLoading={isLoading}
+            className={styles.projectsGrid}
+            minCardWidth={260}
+            gap={16}
+            initialLoadingComponent={
+              <SkeletonCardGrid
+                gridGap={16}
+                cardMinWidth={300}
+                cardHeight="300px"
+                gridClassName={styles.projectsGrid}
+              />
+            }
+            hasMore={hasMore}
+            isLoadingMore={isLoadingMore}
+            loadMore={loadMore}
           />
         )}
-        isEmpty={!projects || projects.length === 0}
-        emptyComponent={
-          <EmptyStateFallback
-            title="Nenhum projeto encontrado"
-            description="Ainda não há projetos cadastrados neste evento."
-            illustrationSrc={
-              images.state_images.illustrations.small_calendar_empty
-            }
-            size="small"
-            showCircularBackground={true}
-            centered={true}
-          />
-        }
-        initialLoading={isLoading}
-        className={styles.projectsGrid}
-        minCardWidth={300}
-        gap={12}
-        initialLoadingComponent={
-          <SkeletonCardGrid
-            gridGap={12}
-            cardMinWidth={300}
-            cardHeight="394px"
-            gridClassName={styles.projectsGrid}
-          />
-        }
-      />
+
+        <div ref={sentinelRef} className={styles.sentinel} aria-hidden="true" />
+      </div>
     </div>
   );
 };

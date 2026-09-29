@@ -1,6 +1,6 @@
 import React, { useCallback } from "react";
-import { IconType } from "react-icons";
 import {
+  LuArchiveRestore,
   LuEllipsisVertical,
   LuEye,
   LuFolderOpen,
@@ -9,18 +9,23 @@ import {
 } from "react-icons/lu";
 import { MyEventCardDropdownProps, MyEventMenuAction } from "./types";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 
-interface MenuOption {
-  key: MyEventMenuAction;
-  label: string;
-  icon: IconType;
-}
-
-const MENU_OPTIONS: MenuOption[] = [
-  { key: "view", label: "Visualizar Evento", icon: LuEye },
-  { key: "manage_resources", label: "Gerenciar Recursos", icon: LuFolderOpen },
-  { key: "manage_members", label: "Gerenciar Membros", icon: LuUsersRound },
-  { key: "settings", label: "Configurações", icon: LuSettings },
+const MENU_OPTIONS: ActionDropdownOption<MyEventMenuAction>[] = [
+  {
+    value: "view",
+    label: "Visualizar Evento",
+    icon: LuEye,
+    hasBottomDivider: true,
+  },
+  {
+    value: "manage_resources",
+    label: "Gerenciar Recursos",
+    icon: LuFolderOpen,
+  },
+  { value: "manage_members", label: "Gerenciar Membros", icon: LuUsersRound },
+  { value: "settings", label: "Configurações", icon: LuSettings },
+  { value: "unarchive", label: "Desarquivar", icon: LuArchiveRestore },
 ];
 
 const MyEventCardDropdown: React.FC<MyEventCardDropdownProps> = ({
@@ -28,25 +33,29 @@ const MyEventCardDropdown: React.FC<MyEventCardDropdownProps> = ({
   onAction,
   buttonScheme = "white",
   buttonSize,
-  iconSize = 20
+  iconSize = 20,
 }) => {
   // Permissões derivadas diretamente dos flags do MyEventItem
   const canManage = event.isUserOrganizer || event.canEditEvent || false;
 
   const handleAction = useCallback(
     (action: MyEventMenuAction) => {
-      console.log(`[MyEventCardDropdown] action=${action}`, { eventId: event.id });
+      console.log(`[MyEventCardDropdown] action=${action}`, {
+        eventId: event.id,
+      });
       onAction?.(action, { event });
     },
     [event, onAction],
   );
 
-  const visibleOptions = MENU_OPTIONS.filter(({ key }) => {
-    if (key === "manage_resources") return event.canEditEvent || canManage;
-    if (key === "manage_members") return event.canManageMembers || canManage;
-    if (key === "settings") return event.canManageSettings || event.isUserOrganizer;
+  const visibleOptions = MENU_OPTIONS.filter(({ value }) => {
+    if (value === "manage_resources") return event.canEditEvent || canManage;
+    if (value === "manage_members") return event.canManageMembers || canManage;
+    if (value === "settings")
+      return event.canManageSettings || event.isUserOrganizer;
+    if (value === "unarchive") return !!event.isArchived && canManage;
     return true; // "view" sempre visível
-  }).map(({ key, label, icon }) => ({ value: key, label, icon }));
+  });
 
   return (
     <span onClick={(e) => e.stopPropagation()}>
@@ -55,7 +64,7 @@ const MyEventCardDropdown: React.FC<MyEventCardDropdownProps> = ({
         iconSize={iconSize}
         ariaLabel="Opções do evento"
         actions={visibleOptions}
-        onSelect={(value) => handleAction(value as MyEventMenuAction)}
+        onSelect={(value) => handleAction(value)}
         buttonVariant="ghost"
         buttonScheme={buttonScheme}
         radius="circle"

@@ -192,6 +192,22 @@ export const createEditSelectionSlice: StateCreator<
     }));
   },
 
+  // Substitui a seleção inteira de uma vez (ex: Marquee Selection) — evita
+  // disparar N updates de store (1 por item) quando o chamador já sabe a
+  // lista completa
+  setEditSelection: (items) => {
+    set((state) => ({
+      editSelection: {
+        ...state.editSelection,
+        mode: items.length > 1 ? "multiple" : "single",
+        selectedItems: items,
+        lastSelectedId:
+          items.length > 0 ? items[items.length - 1].id : null,
+        anchorId: items.length > 0 ? items[0].id : null,
+      },
+    }));
+  },
+
   // Alcance de seleção (Shift + Click)
 
   selectEditRange: (targetItem) => {

@@ -1,0 +1,47 @@
+.container {
+  width: 100%;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: $mid-screen-width;
+  margin: 0 auto;
+}
+
+.sessionRow {
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+}
+
+.activityRow {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.infoRow {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.occurrenceCountBadge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  white-space: nowrap;
+}
+
+@include is-tablet-down {
+  .sessionRow,
+  .activityRow,
+  .infoRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@include is-mobile-large-down {
+  .wrapper {
+    gap: 0.875rem;
+  }
+}

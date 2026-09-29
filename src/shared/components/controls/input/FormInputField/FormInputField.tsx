@@ -5,6 +5,7 @@ import BaseInputField from "../BaseInputField";
 import clsx from "clsx";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import ErrorBalloon from "@/shared/components/display/error/ErrorBalloon";
+import FieldErrorMessage from "@/shared/components/display/error/FieldErrorMessage";
 import RequiredFieldLabel from "@/shared/components/composition/label/RequiredFieldLabel";
 
 const FormInputField = forwardRef<HTMLInputElement, FormInputFieldProps>(
@@ -106,11 +107,7 @@ const FormInputField = forwardRef<HTMLInputElement, FormInputFieldProps>(
         )}
 
         {showBasicError && (
-          <span
-            className={clsx(styles.errorMessage, styles[errorMessageColor])}
-          >
-            {errorMessage}
-          </span>
+          <FieldErrorMessage message={errorMessage} color={errorMessageColor} />
         )}
       </div>
     );

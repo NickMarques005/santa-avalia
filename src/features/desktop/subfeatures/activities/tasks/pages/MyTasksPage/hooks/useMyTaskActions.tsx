@@ -1,7 +1,14 @@
 import { useCallback } from "react";
 import { LuRotateCcw, LuCircleX, LuTrash2 } from "react-icons/lu";
-import type { ManualTask, ManualTaskStatus } from "@/features/tasks/types/task.types";
+import type { ManualTask } from "@/features/tasks/types/task.types";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
+import { useUpdateTaskStatus } from "@/features/tasks/services/useUpdateTaskStatus.api";
+import { useDeleteTask } from "@/features/tasks/services/useDeleteTask.api";
+import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
+
+function extractErrorMessage(error: unknown, fallback: string): string {
+  return error instanceof Error && error.message ? error.message : fallback;
+}
 
 function downloadMyTasksCSV(tasks: ManualTask[], filename: string) {
   const headers = ["ID", "Título", "Status", "Prioridade", "Prazo", "Criado em"];
@@ -22,31 +29,36 @@ function downloadMyTasksCSV(tasks: ManualTask[], filename: string) {
 }
 
 interface UseMyTaskActionsParams {
-  filteredTasks: ManualTask[];
-  onSetStatus: (taskId: string, status: ManualTaskStatus) => void;
-  onRemoveTask: (taskId: string) => void;
+  tasks: ManualTask[];
 }
 
-export function useMyTaskActions({
-  filteredTasks,
-  onSetStatus,
-  onRemoveTask,
-}: UseMyTaskActionsParams) {
+export function useMyTaskActions({ tasks }: UseMyTaskActionsParams) {
   const { confirmAndRun, confirmationProps } = useConfirmAction();
+  const { error } = useRequestToast();
+  const statusMutation = useUpdateTaskStatus();
+  const deleteMutation = useDeleteTask();
+
+  const setStatus = useCallback(
+    async (task: ManualTask, status: ManualTask["status"]) => {
+      try {
+        await statusMutation.mutateAsync({ taskId: task.id, scope: task.scope, status });
+      } catch (e) {
+        error(extractErrorMessage(e, "Não foi possível atualizar o status."));
+      }
+    },
+    [statusMutation, error],
+  );
 
   const handleExport = useCallback(() => {
     const timestamp = new Date().toISOString().split("T")[0];
-    downloadMyTasksCSV(filteredTasks, `minhas-tarefas-${timestamp}.csv`);
-  }, [filteredTasks]);
+    downloadMyTasksCSV(tasks, `minhas-tarefas-${timestamp}.csv`);
+  }, [tasks]);
 
-  const handleMarkDone = useCallback(
-    (task: ManualTask) => onSetStatus(task.id, "done"),
-    [onSetStatus],
-  );
+  const handleMarkDone = useCallback((task: ManualTask) => setStatus(task, "done"), [setStatus]);
 
   const handleMarkTodo = useCallback(
     (task: ManualTask) => {
-      confirmAndRun(() => onSetStatus(task.id, "todo"), {
+      confirmAndRun(() => setStatus(task, "todo"), {
         title: "Reabrir tarefa",
         description: (
           <>
@@ -60,12 +72,12 @@ export function useMyTaskActions({
         icon: LuRotateCcw,
       });
     },
-    [confirmAndRun, onSetStatus],
+    [confirmAndRun, setStatus],
   );
 
   const handleCancel = useCallback(
     (task: ManualTask) => {
-      confirmAndRun(() => onSetStatus(task.id, "cancelled"), {
+      confirmAndRun(() => setStatus(task, "cancelled"), {
         title: "Cancelar tarefa",
         description: (
           <>
@@ -79,26 +91,35 @@ export function useMyTaskActions({
         icon: LuCircleX,
       });
     },
-    [confirmAndRun, onSetStatus],
+    [confirmAndRun, setStatus],
   );
 
   const handleRemove = useCallback(
     (task: ManualTask) => {
-      confirmAndRun(() => onRemoveTask(task.id), {
-        title: "Excluir tarefa",
-        description: (
-          <>
-            Excluir a tarefa <strong>&quot;{task.title}&quot;</strong>? Essa ação
-            não pode ser desfeita.
-          </>
-        ),
-        confirmText: "Excluir",
-        cancelText: "Cancelar",
-        danger: true,
-        icon: LuTrash2,
-      });
+      confirmAndRun(
+        async () => {
+          try {
+            await deleteMutation.mutateAsync({ taskId: task.id, scope: task.scope });
+          } catch (e) {
+            error(extractErrorMessage(e, "Não foi possível excluir a tarefa."));
+          }
+        },
+        {
+          title: "Excluir tarefa",
+          description: (
+            <>
+              Excluir a tarefa <strong>&quot;{task.title}&quot;</strong>? Essa ação
+              não pode ser desfeita.
+            </>
+          ),
+          confirmText: "Excluir",
+          cancelText: "Cancelar",
+          danger: true,
+          icon: LuTrash2,
+        },
+      );
     },
-    [confirmAndRun, onRemoveTask],
+    [confirmAndRun, deleteMutation, error],
   );
 
   return {

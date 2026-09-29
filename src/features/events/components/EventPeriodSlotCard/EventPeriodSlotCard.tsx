@@ -94,7 +94,7 @@ const EventPeriodSlotCard: React.FC<EventPeriodSlotCardProps> = ({
       ? `A cada ${slot.interval} dias`
       : recConfig.label;
 
-  const hasLocation = !!slot.meta?.locationName;
+  const hasLocation = !!slot.meta?.location;
   const isVirtual = !!slot.meta?.isVirtual;
   const hasDateRange = !!(slot.effectiveStartDate || slot.effectiveEndDate);
 
@@ -182,7 +182,7 @@ const EventPeriodSlotCard: React.FC<EventPeriodSlotCardProps> = ({
               ) : (
                 <TbMapPin size={14} className={styles.metaIcon} />
               )}
-              <span>{slot.meta!.locationName}</span>
+              <span>{slot.meta!.location}</span>
             </div>
           )}
 

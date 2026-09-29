@@ -41,8 +41,7 @@ export function useRubricHandlers({
     addLevel({
       label: "",
       description: "",
-      minPoints: 0,
-      maxPoints: maxPoints,
+      points: maxPoints,
     });
   }, [addLevel, maxPoints]);
 
@@ -68,8 +67,7 @@ export function useRubricHandlers({
       addLevel({
         label: "",
         description: "",
-        minPoints: 0,
-        maxPoints: maxPoints,
+        points: maxPoints,
       });
     }
   }, [setEnabled, levelsLength, addLevel, maxPoints]);

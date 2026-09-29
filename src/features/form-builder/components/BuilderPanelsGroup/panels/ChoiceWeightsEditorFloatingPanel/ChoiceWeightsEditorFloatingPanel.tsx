@@ -14,6 +14,7 @@ import CustomCheckboxField from "@/shared/components/controls/input/CustomCheckb
 import { ChoiceWeightsEditorFloatingPanelProps } from "./types";
 import { ChoiceOptionItem } from "@/features/form/types/form-question-config.types";
 import { omitObject } from "@/shared/utils/object/omit";
+import { formatPoints } from "@/shared/utils/points/formatPoints";
 import { TbEqual, TbTrash, TbCheckbox } from "react-icons/tb";
 
 interface LocalChoiceOption extends ChoiceOptionItem {
@@ -58,7 +59,18 @@ const ChoiceWeightsEditorFloatingPanel: React.FC<
     }, 0);
   }, [localOptions]);
   const isCheckboxes = questionType === "checkboxes";
+  // Multiple_choice/dropdown: apenas UMA opção é premiada por vez — o valor
+  // de cada opção vale por si só, não soma com as outras. Um "total
+  // configurado" ali não representa nada real, então a soma só faz sentido
+  // (e só é validada) para checkboxes.
+  const anyConfigured = localOptions.some((opt) => opt.pointsInput !== "");
+  const tolerance = 0.01;
+  const sumMismatch =
+    isCheckboxes &&
+    anyConfigured &&
+    Math.abs(totalPoints - maxPoints) > tolerance;
   const exceedsMax = isCheckboxes && totalPoints > maxPoints;
+  const canSave = !sumMismatch;
 
   // Handler para mudança de pontos (aceita string vazia)
   const handlePointsChange = useCallback((optionId: string, value: string) => {
@@ -155,13 +167,16 @@ const ChoiceWeightsEditorFloatingPanel: React.FC<
   }, []);
 
   const handleSave = useCallback(() => {
+    if (!canSave) return;
+
     // Primeiro, limpa todos os pesos
     clearAllOptionWeights(sectionId, questionId);
 
-    // Depois, seta apenas os que têm valor
+    // Depois, seta apenas os que têm valor (0 é um valor configurado válido;
+    // só o input vazio significa "sem peso definido")
     localOptions.forEach((opt) => {
       const points = parseFloat(opt.pointsInput);
-      if (!isNaN(points) && points > 0) {
+      if (!isNaN(points) && points >= 0) {
         setOptionWeight(
           sectionId,
           questionId,
@@ -173,6 +188,7 @@ const ChoiceWeightsEditorFloatingPanel: React.FC<
     });
     onClose();
   }, [
+    canSave,
     localOptions,
     sectionId,
     questionId,
@@ -205,7 +221,7 @@ const ChoiceWeightsEditorFloatingPanel: React.FC<
           }}
           badge={{
             label: "Pontuação máxima:",
-            value: `${maxPoints.toFixed(2)} pontos`,
+            value: `${formatPoints(maxPoints)} pontos`,
           }}
         />
 
@@ -234,11 +250,15 @@ const ChoiceWeightsEditorFloatingPanel: React.FC<
             </Button>
           </div>
 
-          {/* Warning se ultrapassar */}
-          {exceedsMax && (
+          {/* Erro se a soma não bater com a nota da questão */}
+          {sumMismatch && (
             <InfoMessage
-              description={`Atenção: soma dos pontos (${totalPoints.toFixed(2)}) ultrapassa o máximo (${maxPoints.toFixed(2)})`}
-              variant="warning"
+              description={
+                exceedsMax
+                  ? `A soma dos pontos (${formatPoints(totalPoints)}) ultrapassa a nota da questão (${formatPoints(maxPoints)}). Ajuste os valores para que a soma de todas as opções seja exatamente ${formatPoints(maxPoints)}.`
+                  : `A soma dos pontos (${formatPoints(totalPoints)}) é menor que a nota da questão (${formatPoints(maxPoints)}). Ajuste os valores para que a soma de todas as opções seja exatamente ${formatPoints(maxPoints)}.`
+              }
+              variant="error"
               hasIcon
             />
           )}
@@ -288,18 +308,27 @@ const ChoiceWeightsEditorFloatingPanel: React.FC<
             ))}
           </div>
 
-          {/* Total */}
-          <div className={styles.totalRow}>
-            <span className={styles.totalLabel}>Total configurado:</span>
-            <span
-              className={clsx(
-                styles.totalValue,
-                exceedsMax && styles.totalExceeds,
-              )}
-            >
-              {totalPoints.toFixed(2)} / {maxPoints.toFixed(2)} pts
-            </span>
-          </div>
+          {/* Total: só faz sentido para checkboxes (soma das opções selecionáveis) */}
+          {isCheckboxes ? (
+            <div className={styles.totalRow}>
+              <span className={styles.totalLabel}>Total configurado:</span>
+              <span
+                className={clsx(
+                  styles.totalValue,
+                  sumMismatch && styles.totalExceeds,
+                )}
+              >
+                {formatPoints(totalPoints)} / {formatPoints(maxPoints)} pts
+              </span>
+            </div>
+          ) : (
+            <InfoMessage
+              description="Nesta questão apenas uma opção é escolhida por vez: o valor de cada opção é a nota atribuída diretamente (não soma com as outras). O valor máximo de uma opção é a própria nota da questão."
+              variant="default"
+              compact
+              hasIcon
+            />
+          )}
         </FloatingPanelContent>
 
         <FloatingPanelFooter alignment="between">
@@ -317,6 +346,7 @@ const ChoiceWeightsEditorFloatingPanel: React.FC<
             scheme="neutral"
             variant="ghost"
             onClick={handleSave}
+            disabled={!canSave}
             size="md"
             radius="pill"
             className="theme-primary-btn"

@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
 import { FormSection } from "@/features/form/types/form.types";
 import { AverageScoreValidation } from "@/features/form/types/form-scoring-response.types";
+import { submitEvaluationMock } from "@/features/evaluations/services/evaluationMutations.service";
 
 export interface OnSubmitResponseFormSuccessParams {
   responses: FormResponses;
@@ -41,6 +42,7 @@ export const useAppFormSubmission = (
 ): UseAppFormSubmissionReturn => {
   const {
     formId,
+    sections,
     responses,
     scoringData,
     isPreview = false,
@@ -69,15 +71,22 @@ export const useAppFormSubmission = (
 
   const handleRealSubmit = useCallback(
     async (generalComment?: string) => {
-      console.log("=== REAL SUBMIT ===");
-      console.log("FormId:", formId);
-      console.log("Respostas:", responses);
-      if (generalComment) console.log("Justificativa:", generalComment);
-      // TODO: await api.submitForm(formId, { responses, scoringData, generalComment });
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      console.log("Real: Formulário enviado ao backend!");
+      if (!formId) return;
+      // Único consumidor real (não-preview) hoje é a avaliação de projetos —
+      // `formId` aqui é o id da Evaluation (não do Form), ver
+      // MakeEvaluationPage/MakeEvaluationContent, que passa
+      // formId={evaluation.id} pro ResponseFormProviderGroup exatamente pra
+      // isso. Vira PATCH .../evaluations/:id/submit quando o backend existir
+      // (RDN-4 §3) — finalGrade nunca é calculado/enviado pelo cliente.
+      await submitEvaluationMock({
+        evaluationId: formId,
+        sections,
+        responses,
+        scoringData,
+        generalFeedback: generalComment,
+      });
     },
-    [formId, responses],
+    [formId, sections, responses, scoringData],
   );
 
   const resetFormSuccess = useCallback(() => {

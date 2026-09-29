@@ -5,6 +5,6 @@ export const resourcesSorterOptions: {
   label: string;
 }[] = [
   { value: "recent", label: "Mais recentes" },
-  { value: "name_asc", label: "Nome (A-Z)" },
-  { value: "type", label: "Tipo" },
+  { value: "nameAsc", label: "Nome (A-Z)" },
+  { value: "nameDesc", label: "Nome (Z-A)" },
 ];

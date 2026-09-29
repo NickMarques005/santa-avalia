@@ -1,6 +1,5 @@
 // @/shared/mocks/editEventGeneralMockData.ts
 
-import type { AppTask } from "@/features/tasks/types/task.types";
 import type {
   EventTimelineStep,
   EventMainTaskKey,
@@ -74,66 +73,3 @@ export const mockProjectDistribution: ProjectDistributionData = {
     totalProjects: 24,
   },
 };
-
-export const mockPendingTasks: AppTask[] = [
-  {
-    id: "task-1",
-    title: "Publicar evento piloto",
-    status: "todo",
-    priority: "high",
-    dueDate: "2026-02-20",
-    assignedTo: "Fernanda Alves",
-    createdAt: "2026-01-10T10:00:00Z",
-    scope: "event",
-  },
-  {
-    id: "task-2",
-    title: "Definir comissão avaliadora",
-    status: "todo",
-    priority: "high",
-    dueDate: "2026-02-25",
-    assignedTo: "Rafael Costa",
-    createdAt: "2026-01-10T10:00:00Z",
-    scope: "event",
-  },
-  {
-    id: "task-3",
-    title: "Revisar cronograma final",
-    status: "in_progress",
-    priority: "medium",
-    dueDate: "2026-03-05",
-    assignedTo: "Juliana Costa",
-    createdAt: "2026-01-12T09:00:00Z",
-    scope: "event",
-  },
-  {
-    id: "task-4",
-    title: "Gerar relatório consolidado",
-    status: "todo",
-    priority: "low",
-    dueDate: "2026-03-10",
-    assignedTo: "Carlos Mendes",
-    createdAt: "2026-01-15T11:00:00Z",
-    scope: "event",
-  },
-  {
-    id: "task-5",
-    title: "Configurar avaliações finais",
-    status: "done",
-    priority: "medium",
-    dueDate: "2026-01-15",
-    assignedTo: "André Souza",
-    createdAt: "2026-01-05T08:00:00Z",
-    scope: "event",
-  },
-  {
-    id: "task-6",
-    title: "Revisar formulários de inscrição",
-    status: "cancelled",
-    priority: "low",
-    dueDate: "2026-01-20",
-    assignedTo: "Fernanda Alves",
-    createdAt: "2026-01-05T08:30:00Z",
-    scope: "event",
-  },
-];

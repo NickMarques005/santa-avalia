@@ -6,6 +6,7 @@ import type {
   FormDataActions,
 } from "../types";
 import { recordHistory } from "../middlewares/history.middleware";
+import { triggerFormBuilderAutoSave } from "../actions/persistence.actions";
 
 const initialState: FormDataSlice = null;
 
@@ -198,7 +199,7 @@ export const createFormDataSlice: StateCreator<
   },
 
   // Atualiza banner do header
-  updateHeaderBanner: function (bannerUrl?: string) {
+  updateHeaderBanner: function (bannerUrl?: string, bannerImageId?: string | null) {
     const currentForm = get().formData;
 
     if (!currentForm) {
@@ -216,6 +217,7 @@ export const createFormDataSlice: StateCreator<
         header: {
           ...currentHeader,
           bannerUrl,
+          bannerImageId,
         },
         sections: state.sections.sections,
       },
@@ -227,11 +229,14 @@ export const createFormDataSlice: StateCreator<
     }));
 
     // Grava no histórico
-    recordHistory(get(), "updateHeaderBanner", [bannerUrl], undefined);
+    recordHistory(get(), "updateHeaderBanner", [bannerUrl, bannerImageId], undefined);
   },
 
   // Atualiza imagem de referência do header
-  updateHeaderImageReference: function (imageReferenceUrl?: string) {
+  updateHeaderImageReference: function (
+    imageReferenceUrl?: string,
+    imageReferenceImageId?: string | null
+  ) {
     const currentForm = get().formData;
 
     if (!currentForm) {
@@ -249,6 +254,7 @@ export const createFormDataSlice: StateCreator<
         header: {
           ...currentHeader,
           imageReferenceUrl,
+          imageReferenceImageId,
         },
         sections: state.sections.sections,
       },
@@ -260,7 +266,12 @@ export const createFormDataSlice: StateCreator<
     }));
 
     // Grava no histórico
-    recordHistory(get(), "updateHeaderImageReference", [imageReferenceUrl], undefined);
+    recordHistory(
+      get(),
+      "updateHeaderImageReference",
+      [imageReferenceUrl, imageReferenceImageId],
+      undefined
+    );
   },
 
   // Atualiza header completo
@@ -323,6 +334,59 @@ export const createFormDataSlice: StateCreator<
 
     // Grava no histórico
     recordHistory(get(), "updateMetadata", [updates], undefined);
+  },
+
+  // Fonte gravável de `formSnapshotUrl` — mesmo tratamento de
+  // `updateSetting` (settings.slice.ts): não entra no undo/redo (não é uma
+  // edição de conteúdo do usuário), mas marca dirty e dispara o autosave
+  // REST direto, já que não passa por `recordHistory`.
+  setFormSnapshot: function (
+    snapshot: { url: string; imageId: string | null; contentHash?: string | null } | null,
+  ) {
+    const currentForm = get().formData;
+
+    if (!currentForm) {
+      console.warn("Tentando definir snapshot sem formulário carregado");
+      return;
+    }
+
+    set((state) => ({
+      ...state,
+      formData: {
+        ...currentForm,
+        formSnapshot: snapshot,
+      },
+      ui: {
+        ...state.ui,
+        isDirty: true,
+        hasUnsavedChanges: true,
+      },
+    }));
+
+    triggerFormBuilderAutoSave(get(), false);
+  },
+
+  // Sincroniza `formData.status` localmente depois de um publish/unpublish
+  // JÁ confirmado pelo servidor (ver useFormPublishingHandling) — não é uma
+  // edição de conteúdo do usuário: não entra no undo/redo (`recordHistory`),
+  // não marca `isDirty`/`hasUnsavedChanges` e não dispara autosave. O
+  // servidor já é a fonte da verdade pra esse valor; isto só evita que a UI
+  // (botão Publicar) fique mostrando o estado antigo até o próximo reload.
+  setFormStatus: function (status) {
+    const currentForm = get().formData;
+
+    if (!currentForm) {
+      console.warn("Tentando definir status sem formulário carregado");
+      return;
+    }
+
+    set((state) => ({
+      ...state,
+      formData: {
+        ...currentForm,
+        status,
+      },
+    }));
   },
 });
 

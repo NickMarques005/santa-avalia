@@ -2,7 +2,7 @@ import React from "react";
 import { ReportTypeCount } from "@/features/reports/types/report-overview.types";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import styles from "./ReportTypeCard.module.scss";
-import { TYPE_CONFIG } from "@/features/admin/pages/AdminDashboardPage/constants/reportType.config";
+import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import MiniPieChart from "@/shared/components/display/chart/MiniPieChart";
 
 interface ReportTypeCardProps {

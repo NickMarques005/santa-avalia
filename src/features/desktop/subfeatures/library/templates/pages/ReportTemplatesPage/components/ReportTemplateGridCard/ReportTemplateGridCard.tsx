@@ -3,23 +3,24 @@ import clsx from "clsx";
 import TextBadge from "@/shared/components/primitives/badge/TextBadge";
 import styles from "./ReportTemplateGridCard.module.scss";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
+import { REPORT_BLOCK_CATALOG } from "@/features/reports/constants/reportBlockCatalog";
 import { ReportTemplateGridCardProps } from "./types";
 import {
-  FaCalculator,
+  FaPuzzlePiece,
   FaChartSimple,
   FaEllipsisVertical,
 } from "react-icons/fa6";
-
-const metricLabel = (m: { metric: string; label?: string }) =>
-  m.label ? `${m.label}` : `${m.metric}`;
 
 const ReportTemplateGridCard: React.FC<ReportTemplateGridCardProps> = ({
   reportTemplate,
   className,
   onToggleMenu,
 }) => {
-  const metrics = reportTemplate.metrics || [];
-  const previewMetrics = metrics.slice(0, 3); // mostra até 3 métricas na preview
+  const catalog = REPORT_BLOCK_CATALOG[reportTemplate.baseType];
+  const blocks = (reportTemplate.blocks ?? [])
+    .map((id) => catalog.find((b) => b.id === id))
+    .filter((b): b is (typeof catalog)[number] => !!b);
+  const previewMetrics = blocks.slice(0, 3); // mostra até 3 peças na preview
 
   const updatedLabel = reportTemplate.updatedAt
     ? formatRelativeTimeFromNow(reportTemplate.updatedAt)
@@ -75,23 +76,23 @@ const ReportTemplateGridCard: React.FC<ReportTemplateGridCardProps> = ({
           </div>
         </div>
 
-        {/* linhas de métricas */}
+        {/* linhas de peças (blocos) */}
         <div className={styles.metricsSection}>
           {previewMetrics.length === 0 ? (
-            <div className={styles.noMetrics}>Nenhuma métrica configurada</div>
+            <div className={styles.noMetrics}>Nenhuma peça configurada</div>
           ) : (
-            previewMetrics.map((m) => (
-              <div key={m.id} className={styles.metricRow}>
-                <FaCalculator size={14} color="currentColor" />
-                <span className={styles.metricLabel}>{metricLabel(m)}</span>
+            previewMetrics.map((b) => (
+              <div key={b.id} className={styles.metricRow}>
+                <FaPuzzlePiece size={14} color="currentColor" />
+                <span className={styles.metricLabel}>{b.label}</span>
               </div>
             ))
           )}
 
-          {metrics.length > previewMetrics.length && (
+          {blocks.length > previewMetrics.length && (
             <div className={styles.moreMetrics}>
-              +{metrics.length - previewMetrics.length} métric
-              {metrics.length - previewMetrics.length > 1 ? "as" : "a"}
+              +{blocks.length - previewMetrics.length} peça
+              {blocks.length - previewMetrics.length > 1 ? "s" : ""}
             </div>
           )}
         </div>
@@ -107,12 +108,6 @@ const ReportTemplateGridCard: React.FC<ReportTemplateGridCardProps> = ({
               <span className={styles.metaLabel}>Última edição</span>
               <span className={styles.metaValue}>{updatedLabel}</span>
             </div>
-          </div>
-
-          <div className={styles.version}>
-            <span className={styles.versionLabel}>
-              v{reportTemplate.version ?? 1}
-            </span>
           </div>
         </div>
       </div>

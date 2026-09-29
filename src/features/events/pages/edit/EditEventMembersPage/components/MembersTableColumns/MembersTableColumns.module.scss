@@ -1,18 +1,3 @@
-.cell {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.5rem 0;
-    width: 100%;
-    line-height: normal;
-    font-size: 0.85rem;
-    color: #4a5568;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    height: 100%;
-}
-
 .avatar {
     flex-shrink: 0;
     width: 36px;
@@ -105,42 +90,43 @@
     border: 1px solid #e2e8f0;
 }
 
-// Status badge com dot colorido
-.statusBadge {
+.popoverPermRow {
+    display: block;
+    font-size: 0.8125rem;
+    color: #1f1f1f;
+    padding: 0.25rem 0.15rem;
+}
+
+// Badge "Você" ao lado do nome, na linha do próprio usuário logado
+.youBadge {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.3rem 0.75rem;
-    font-size: 0.75rem;
+    margin-left: 0.4rem;
+    padding: 0.1rem 0.4rem;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.65rem;
     font-weight: 600;
-    border-radius: 20px;
+    border-radius: 6px;
+    border: 1px solid #bfdbfe;
+    vertical-align: middle;
+}
+
+// Badge "Organizador" ao lado do chip de função
+.organizerBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.5rem;
+    background: #fff7ed;
+    color: #c2410c;
+    font-size: 0.68rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: 1px solid #fed7aa;
     white-space: nowrap;
 }
 
-.statusDot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    flex-shrink: 0;
-}
-
-.statusActive {
-    background: #d1fae5;
-    color: #065f46;
-}
-
-.statusInactive {
-    background: #fee2e2;
-    color: #991b1b;
-}
-
-.statusPending {
-    background: #fef3c7;
-    color: #92400e;
-}
-
-// Texto genérico cinza (Vinculado a / Último acesso)
+// Texto genérico cinza (Entrou em / etc)
 .cellText {
     font-size: 0.8rem;
     color: #6b7280;
@@ -149,11 +135,15 @@
     text-overflow: ellipsis;
 }
 
+.cellSubText {
+    font-size: 0.7rem;
+    color: #9ca3af;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 // Célula de ações centralizada
 .cellActions {
-    display: flex;
-    align-items: center;
     justify-content: center;
-    height: 100%;
-    width: 100%;
 }

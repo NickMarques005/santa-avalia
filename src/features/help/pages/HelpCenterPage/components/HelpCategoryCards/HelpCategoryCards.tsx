@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "./HelpCategoryCards.module.scss";
 import { HELP_CENTER_CATEGORIES } from "@/features/help/constants/helpCenterCategories";
 import { LuChevronRight } from "react-icons/lu";
@@ -14,9 +15,9 @@ const HelpCategoryCards = () => {
 
       <div className={styles.grid}>
         {HELP_CENTER_CATEGORIES.map((category) => (
-          <a
+          <Link
             key={category.title}
-            href={category.href}
+            to={category.href}
             className={styles.card}
             style={
               {
@@ -40,7 +41,7 @@ const HelpCategoryCards = () => {
             <span className={styles.arrow}>
               <LuChevronRight size={20} color="currentColor" />
             </span>
-          </a>
+          </Link>
         ))}
       </div>
     </section>

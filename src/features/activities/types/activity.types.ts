@@ -33,7 +33,7 @@ export interface AppActivity extends ActivityBase {
   activityType: "app";
   kind: AppActivityKind;
   entity: AppActivityEntity;
-  isRead: boolean; // válido apenas se o backend persiste 1 registro por usuário
+  // sem isRead — leitura via ActivityLastSeen(scope:"global"), mesmo watermark de EventActivity
 }
 
 export type UserActivityKind =
@@ -91,7 +91,8 @@ export type EventActivityScope =
   | "resource"
   | "report"
   | "default"
-  | "task";
+  | "task"
+  | "discipline";
 
 export interface EventActivityResources {
   projectId?: string;

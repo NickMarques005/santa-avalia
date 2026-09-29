@@ -13,6 +13,7 @@ export interface FilterCardOption<T extends string = string> {
   label: string;
   color: string;
   icon?: React.FC<{ active?: boolean }> | IconType;
+  illustration?: string;
 }
 
 export interface FilterControls<T = string> {

@@ -37,6 +37,17 @@ export function validateEventPeriod(
 ): PeriodValidationIssue[] {
   const issues: PeriodValidationIssue[] = [];
 
+  // Período é opcional (pode ser definido depois) — se nada foi preenchido
+  // (sem startDate, sem endDate, sem slots), não há o que validar. Só passa a
+  // validar de verdade a partir do momento em que o usuário começa a
+  // preencher algo (ex: slots sem startDate continua sendo erro real).
+  const hasStartDate = !!(startDate && String(startDate).trim());
+  const hasEndDate = !!(endDate && String(endDate).trim());
+  const hasSlots = Array.isArray(slots) && slots.length > 0;
+  if (!hasStartDate && !hasEndDate && !hasSlots) {
+    return issues;
+  }
+
   const start = parseDateLocal(startDate ?? undefined);
   const end = parseDateLocal(
     endDate && String(endDate).trim() ? endDate : (startDate ?? undefined),
@@ -83,6 +94,23 @@ export function validateEventPeriod(
   const isDateInRange = (d: Date, from: Date, to: Date) =>
     d.getTime() >= from.getTime() && d.getTime() <= to.getTime();
 
+  // Interseção da janela do período com a vigência própria do slot
+  // (effectiveStartDate/effectiveEndDate) — sem isso, um slot daily/weekly
+  // cuja vigência termina antes do fim do período seria contado como
+  // "cobrindo" o último dia do evento, gerando falso-negativo no warning
+  // de coversLast.
+  const effectiveWindow = (slot: EventPeriodSlot, from: Date, to: Date) => {
+    const effStart = slot.effectiveStartDate
+      ? parseDateLocal(slot.effectiveStartDate)
+      : null;
+    const effEnd = slot.effectiveEndDate
+      ? parseDateLocal(slot.effectiveEndDate)
+      : null;
+    const windowStart = effStart && effStart > from ? effStart : from;
+    const windowEnd = effEnd && effEnd < to ? effEnd : to;
+    return { windowStart, windowEnd };
+  };
+
   const slotOccursOnDate = (
     slot: EventPeriodSlot,
     dateToCheck: Date,
@@ -93,7 +121,10 @@ export function validateEventPeriod(
     }
 
     if (slot.recurrence === "daily") {
-      if (end) return isDateInRange(dateToCheck, start, end);
+      if (end) {
+        const { windowStart, windowEnd } = effectiveWindow(slot, start, end);
+        return isDateInRange(dateToCheck, windowStart, windowEnd);
+      }
       return isSameCalendarDay(dateToCheck, start);
     }
 
@@ -101,7 +132,8 @@ export function validateEventPeriod(
       const weekdays = (slot as WeeklySlot).weekdays ?? [];
       if (!Array.isArray(weekdays) || weekdays.length === 0) return false;
       if (end) {
-        if (!isDateInRange(dateToCheck, start, end)) return false;
+        const { windowStart, windowEnd } = effectiveWindow(slot, start, end);
+        if (!isDateInRange(dateToCheck, windowStart, windowEnd)) return false;
         return weekdays.includes(dateToCheck.getDay());
       }
       return (

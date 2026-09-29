@@ -1,0 +1,162 @@
+.card {
+  min-width: 0;
+  container-type: inline-size;
+  container-name: live-journey;
+}
+
+.steps {
+  display: flex;
+  margin: 0;
+  padding: 0.5rem 0 0;
+}
+
+.step {
+  --node-size: 34px;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 0.25rem;
+}
+
+.line {
+  flex: 1;
+  height: 2px;
+  background: #e2e8f0;
+}
+
+.lineDone {
+  background: #14b8a6;
+}
+
+.lineHidden {
+  visibility: hidden;
+}
+
+.node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--node-size);
+  height: var(--node-size);
+  border-radius: 50%;
+  color: #ffffff;
+  background: #cbd5e1;
+}
+
+.nodeDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.state-done .node {
+  background: #14b8a6;
+}
+
+.state-current .node {
+  background: #ffffff;
+  border: 3px solid #14b8a6;
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.16);
+
+  .nodeDot {
+    background: #14b8a6;
+  }
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.date {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.state-done .label,
+.state-current .label {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.state-done .date,
+.state-current .date {
+  color: #64748b;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.125rem;
+  background: #f1f7f9;
+  border: 1px solid #dbe8ed;
+  border-radius: 14px;
+}
+
+.mascot {
+  flex-shrink: 0;
+  width: 44px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.noteText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.noteTitle {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.noteBody {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+@container live-journey (max-width: 380px) {
+  .step {
+    --node-size: 28px;
+  }
+
+  .label {
+    font-size: 0.78rem;
+  }
+
+  .date {
+    font-size: 0.68rem;
+  }
+
+  .note {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+}

@@ -10,10 +10,7 @@ function NavigationCardToggle<T extends string>({
   theme = "light",
 }: NavigationCardToggleProps<T>) {
   const Icon = option.icon;
-
-  const visual = option.illustration
-    ? option.illustration(isActive)
-    : Icon && <Icon size={20} />;
+  const hasIllustration = Boolean(option.illustration);
 
   return (
     <button
@@ -29,7 +26,21 @@ function NavigationCardToggle<T extends string>({
         <span className={styles.label}>{option.label}</span>
       </div>
 
-      {visual && <span className={styles.iconWrap}>{visual}</span>}
+      {hasIllustration ? (
+        <span className={styles.illustrationWrap}>
+          <img
+            src={option.illustration as string}
+            alt=""
+            className={styles.illustrationImg}
+          />
+        </span>
+      ) : (
+        Icon && (
+          <span className={styles.iconWrap}>
+            <Icon size={20} />
+          </span>
+        )
+      )}
     </button>
   );
 }

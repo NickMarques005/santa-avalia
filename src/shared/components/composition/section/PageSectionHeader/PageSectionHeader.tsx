@@ -18,6 +18,7 @@ const PageSectionHeader: React.FC<PageSectionHeaderProps> = ({
   rightContent,
   bottomContent,
   className,
+  presence,
 }) => {
   const renderIcon = () => {
     if (!icon) return null;
@@ -32,6 +33,8 @@ const PageSectionHeader: React.FC<PageSectionHeaderProps> = ({
 
   return (
     <header className={clsx(styles.header, className)}>
+      {presence && <div className={styles.presenceSlot}>{presence}</div>}
+
       {topContent && <div className={styles.topContent}>{topContent}</div>}
 
       <div className={styles.headerWrapper}>

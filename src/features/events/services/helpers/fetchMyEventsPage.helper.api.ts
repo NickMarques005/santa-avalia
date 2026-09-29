@@ -17,6 +17,7 @@ interface FetchMyEventsPageArgs {
     isPublished?: boolean;
     search?: string;
     updatedFilter?: string;
+    lifecycle?: "active" | "archived";
   };
 }
 

@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { Form } from "@/features/form/types/form.types";
+import { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
 import { FormContent } from "@/features/form/types/form-content.types";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import {
@@ -71,7 +71,7 @@ export const useFormQuestionsImportExecution = (options?: ImportOptions) => {
   const createImportPlan = useCallback(
     (
       selectedItems: MappedFormImportableItem[],
-      sourceForms: Form[]
+      sourceForms: FormWithSections[]
     ): ImportPlan[] => {
       const plansByForm = new Map<string, ImportPlan>();
 
@@ -236,7 +236,7 @@ export const useFormQuestionsImportExecution = (options?: ImportOptions) => {
    * Executa a importação dos itens selecionados
    */
   const executeImport = useCallback(
-    async (selectedItems: MappedFormImportableItem[], sourceForms: Form[]) => {
+    async (selectedItems: MappedFormImportableItem[], sourceForms: FormWithSections[]) => {
       if (selectedItems.length === 0) {
         console.warn("[ImportExecution] Nenhum item selecionado para importar");
         return;

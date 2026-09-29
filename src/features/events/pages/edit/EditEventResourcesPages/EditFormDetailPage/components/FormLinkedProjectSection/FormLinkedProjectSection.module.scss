@@ -1,0 +1,13 @@
+.selectRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.selectionCount {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #e02121;
+  white-space: nowrap;
+}

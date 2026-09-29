@@ -79,7 +79,6 @@ const MyActivityListCard = ({
         <div className={styles.content}>
           <div className={styles.topLine}>
             <p className={styles.message}>{activity.message}</p>
-            {isUnread && <span className={styles.unreadDot} />}
           </div>
 
           <div className={styles.bottomLine}>

@@ -33,19 +33,13 @@ import { eventTaskRelatedTypeOptions } from "../../constants/eventTaskRelated.op
 import { eventTaskSortOptions } from "../../constants/eventTaskSort.options";
 import PillFilterGroup from "@/shared/components/filter/PillFilterGroup";
 
-function buildStatusPillOptions(
-  statusCounts: Record<string, number>,
-  totalCount: number,
-): FilterOption<ManualTaskStatus | "all">[] {
-  return [
-    { value: "all", label: "Todos", count: totalCount },
-    ...taskStatusFilterOptions.map((opt) => ({
-      value: opt.value,
-      label: opt.label,
-      count: statusCounts[opt.value] ?? 0,
-    })),
-  ];
-}
+// Sem contagem por status aqui — GET /tasks/events não devolve um breakdown
+// por status (só o total da página filtrada atual), então mostrar um número
+// por pill seria enganoso ao paginar/filtrar.
+const STATUS_PILL_OPTIONS: FilterOption<ManualTaskStatus | "all">[] = [
+  { value: "all", label: "Todos" },
+  ...taskStatusFilterOptions.map((opt) => ({ value: opt.value, label: opt.label })),
+];
 
 interface EventTaskControlsProps {
   search: string;
@@ -56,8 +50,6 @@ interface EventTaskControlsProps {
   onRelatedTypeFilterChange: (value: TaskRelatedType | "all") => void;
   statusFilter: ManualTaskStatus | "all";
   onStatusFilterChange: (value: ManualTaskStatus | "all") => void;
-  statusCounts: Record<string, number>;
-  totalCount: number;
   sortOrder: TaskSortOrder;
   onSortOrderChange: (value: TaskSortOrder) => void;
   view: RenderViewType;
@@ -76,8 +68,6 @@ const EventTaskControls: React.FC<EventTaskControlsProps> = ({
   onRelatedTypeFilterChange,
   statusFilter,
   onStatusFilterChange,
-  statusCounts,
-  totalCount,
   sortOrder,
   onSortOrderChange,
   view,
@@ -89,7 +79,6 @@ const EventTaskControls: React.FC<EventTaskControlsProps> = ({
   const { isMobileLargeDown } = useResponsive();
   const sortIcon =
     sortOrder === "oldest" ? LuArrowUpNarrowWide : LuArrowDownWideNarrow;
-  const statusPillOptions = buildStatusPillOptions(statusCounts, totalCount);
 
   return (
     <BaseToolbar className={styles.toolbar}>
@@ -104,6 +93,7 @@ const EventTaskControls: React.FC<EventTaskControlsProps> = ({
               onChange={onSearchChange}
               placeholder="Pesquisar tarefas..."
               inputSize="sm"
+              variant={"filled"}
             />
           </SearchWrap>
 
@@ -169,12 +159,11 @@ const EventTaskControls: React.FC<EventTaskControlsProps> = ({
 
       <ToolbarRow wrap>
         <PillFilterGroup<ManualTaskStatus | "all">
-          options={statusPillOptions}
+          options={STATUS_PILL_OPTIONS}
           selected={statusFilter}
           onChange={onStatusFilterChange}
           variant="outlined"
           size="sm"
-          showCount
         />
       </ToolbarRow>
     </BaseToolbar>

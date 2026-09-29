@@ -19,7 +19,7 @@ const LastActivitySection: React.FC<LastActivitySectionProps> = ({
   activities,
   activityLastSeen,
   eventName,
-  eventSlug,
+  eventId,
   onViewAllActivities,
   onActivityClick,
   showEventName = false,
@@ -29,8 +29,8 @@ const LastActivitySection: React.FC<LastActivitySectionProps> = ({
   const totalActivities = activities.length;
   const unreadCount = countUnreadEventActivities(activities, activityLastSeen);
 
-  const activitiesPath = eventSlug
-    ? CompleteCurrentEventEditPaths.ACTIVITIES.replace(":slug", eventSlug)
+  const activitiesPath = eventId
+    ? CompleteCurrentEventEditPaths.ACTIVITIES.replace(":id", eventId)
     : undefined;
 
   const headerRight = (

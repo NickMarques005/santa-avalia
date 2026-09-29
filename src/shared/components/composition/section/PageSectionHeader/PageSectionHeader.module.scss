@@ -1,8 +1,19 @@
 .header {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   width: 100%;
+}
+
+// Fora do fluxo de layout de propósito — ver PageSectionHeaderProps.presence.
+// Ancorado no canto superior direito, "flutuando" logo acima do header, pra
+// entrar/sair sem deslocar título/descrição quando alguém entra/sai da página.
+.presenceSlot {
+  position: absolute;
+  top: -14px;
+  right: 0;
+  z-index: 5;
 }
 
 .topContent {

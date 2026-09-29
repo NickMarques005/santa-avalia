@@ -1,6 +1,8 @@
 import { AuditFields } from "../../../shared/types/audit/audit.types";
 import { ProjectGroupMember, ProjectStatus } from "./project.types";
 
+export type { ProjectGroupMember };
+
 export interface PublicProjectRankingItemData {
   id: string;
   name: string;
@@ -16,7 +18,13 @@ export interface CompactProjectViewItemData {
   id: string;
   avatarUrl?: string;
   name: string;
+  description?: string | null;
   status?: ProjectStatus;
+  // Campo opcional usado na vitrine de destaque (ProjectsSection do
+  // CurrentEventViewPage) — ausente/undefined até o backend expor.
+  featured?: boolean;
+  groupMembers?: ProjectGroupMember[];
+  membersCount?: number;
 }
 
 export type PublicProjectItemData = {

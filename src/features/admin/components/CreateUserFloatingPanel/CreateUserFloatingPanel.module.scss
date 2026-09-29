@@ -154,6 +154,13 @@
     padding: 1.5rem;
 }
 
+.infoNote {
+    font-size: 0.75rem;
+    color: #888;
+    margin: 0;
+    line-height: 1.4;
+}
+
 @include is-mobile-small-down {
     .fieldRow {
         grid-template-columns: 1fr;

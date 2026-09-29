@@ -5,7 +5,7 @@ export interface ContentGroupProps {
   label?: string;
   htmlFor?: string;
   title?: string;
-  description?: string;
+  description?: ReactNode;
   children?: ReactNode;
   className?: string;
   groupIcon?: ReactNode | IconType;

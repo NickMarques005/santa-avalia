@@ -1,0 +1,115 @@
+.pageWrap {
+  position: relative;
+}
+
+// Fora do fluxo — ver comentário no .tsx.
+.presenceFloating {
+  position: absolute;
+  top: -14px;
+  right: 0;
+  z-index: 5;
+}
+
+.sectionsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  padding-block: 0.5rem;
+}
+
+.sectionIcon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(107, 114, 128, 0.12);
+  color: #6b7280;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.sectionTitle {
+  margin: 0;
+  min-width: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.dangerHeader {
+  .sectionIcon {
+    background: rgba(255, 50, 71, 0.12);
+    color: #ff3247;
+  }
+}
+
+.dangerTitle {
+  color: #ff3247;
+}
+
+.cardsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@include is-mobile-large-down {
+  .sectionHeader {
+    padding-block: 0.25rem;
+  }
+
+  .sectionIcon {
+    width: 28px;
+    height: 28px;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .sectionTitle {
+    font-size: 1.1rem;
+  }
+}
+
+@include is-mobile-down {
+  .sectionHeader {
+    gap: 0.5rem;
+  }
+
+  .sectionIcon {
+    width: 26px;
+    height: 26px;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .sectionTitle {
+    font-size: 1rem;
+  }
+}

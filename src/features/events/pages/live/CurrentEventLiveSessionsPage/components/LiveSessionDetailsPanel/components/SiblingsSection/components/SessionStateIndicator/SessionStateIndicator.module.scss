@@ -1,0 +1,26 @@
+.indicator {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding-left: 7px;
+  border-left: 3px solid transparent;
+  border-radius: 2px;
+  font-size: 18px;
+
+  &.active {
+    border-color: $color-primary-light;
+    color: $color-primary-light;
+  }
+
+  &.future {
+    border-color: #3e90e2;
+    color: #3e90e2;
+  }
+
+  &.ended {
+    border-color: #94a3b8;
+    color: #94a3b8;
+  }
+}

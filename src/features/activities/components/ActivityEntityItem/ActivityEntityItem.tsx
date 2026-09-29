@@ -19,7 +19,7 @@ function ActivityEntityItem<TKind extends string>({
 }: ActivityEntityItemProps<TKind>) {
   const config = kindConfig[activity.kind];
   const Icon = config?.icon;
-  const hasAvatar = Boolean(activity.entity.avatarUrl);
+  const hasAvatar = Boolean(activity.entity?.avatarUrl);
 
   return (
     <div className={styles.item}>
@@ -27,7 +27,7 @@ function ActivityEntityItem<TKind extends string>({
         {hasAvatar ? (
           <>
             <img
-              src={activity.entity.avatarUrl}
+              src={activity.entity?.avatarUrl}
               alt=""
               className={styles.avatar}
             />

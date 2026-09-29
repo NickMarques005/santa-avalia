@@ -1,0 +1,30 @@
+.sectionCollaboration {
+  background: #fff;
+}
+
+.title {
+  display: block;
+  font-size: 13px;
+  color: #374151;
+  margin: 0 0 0.25rem 0;
+}
+
+.presenceRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.summaryText {
+  font-size: 13px;
+  color: #374151;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.emptyText {
+  font-size: 13px;
+  color: #9ca3af;
+}

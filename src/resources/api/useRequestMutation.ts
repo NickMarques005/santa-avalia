@@ -28,20 +28,36 @@ export function useRequestMutation<
 ): UseMutationResult<TData, TError, TVariables>;
 
 /**
+ * Overload 3 — com TContext explícito, pra mutations que usam onMutate/
+ * onError com contexto tipado (ex: rollback de update otimista).
+ */
+export function useRequestMutation<
+  TData = unknown,
+  TError = Error,
+  TVariables = void,
+  TContext = unknown
+>(
+  config: {
+    requestConfig: (args: TVariables) => MakeRequestOptions;
+  } & Omit<UseMutationOptions<TData, TError, TVariables, TContext>, 'mutationFn'>
+): UseMutationResult<TData, TError, TVariables, TContext>;
+
+/**
  * Mutation completo
  */
 export function useRequestMutation<
   TData = unknown,
   TError = Error,
-  TVariables = void
+  TVariables = void,
+  TContext = unknown
 >(
   config: {
     requestConfig: (args: TVariables) => MakeRequestOptions;
-  } & Omit<UseMutationOptions<TData, TError, TVariables>, 'mutationFn'>
-): UseMutationResult<TData, TError, TVariables> {
+  } & Omit<UseMutationOptions<TData, TError, TVariables, TContext>, 'mutationFn'>
+): UseMutationResult<TData, TError, TVariables, TContext> {
   const { requestConfig, ...options } = config;
 
-  return useMutation<TData, TError, TVariables>({
+  return useMutation<TData, TError, TVariables, TContext>({
     mutationFn: (args) => makeRequest<TData>(requestConfig(args)),
     retry: 1,
     ...options,

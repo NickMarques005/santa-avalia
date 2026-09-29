@@ -1,0 +1,94 @@
+// Mixin de fundo "oceano com caustics"
+
+@use "sass:math";
+
+@mixin surface($radius: 12px) {
+  position: relative;
+  overflow: hidden;
+  border-radius: $radius;
+  background: linear-gradient(155deg, #071c33 0%, #0f3d5c 38%, #268b8b 72%, #3aaca6 100%);
+  isolation: isolate;
+  transition: background 0.5s ease;
+}
+
+// Camadas de caustics (::before / ::after). Todos os parametros sao opcionais.
+// - $size: tamanho do tile; o offset da 2a camada e o movimento da animacao escalam com ele.
+// - $drift-x / $drift-y: amplitude do movimento (default proporcional a $size).
+// - $opacity / $opacity-secondary: opacidade da 1a (::before) e 2a (::after) camada.
+// - $filter, $blend-mode, $inset: ajustes visuais das camadas.
+// - $duration-x / $duration-y: duracao da animacao de cada camada.
+// Ex.: @include caustics-layers($size: 200px, $opacity: 0.3);
+@mixin caustics-layers(
+  $image: url("https://www.dualheights.se/caustics/Caustics1_small.png"),
+  $size: 140px,
+  $opacity: 0.22,
+  $opacity-secondary: 0.14,
+  $filter: blur(0.5px) brightness(2.4) saturate(1.6),
+  $blend-mode: screen,
+  $inset: -20%,
+  $duration-x: 14s,
+  $duration-y: 11s,
+  $drift-x: math.div($size * 45, 140),
+  $drift-y: math.div($size * 25, 140)
+) {
+  --caustics-offset: #{math.div($size, 2)};
+  --caustics-drift-x: #{$drift-x};
+  --caustics-drift-y: #{$drift-y};
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: $inset;
+    background-image: $image;
+    background-repeat: repeat;
+    background-size: $size $size;
+    filter: $filter;
+    mix-blend-mode: $blend-mode;
+    opacity: $opacity;
+    pointer-events: none;
+  }
+
+  &::before {
+    animation: oceanCausticsX $duration-x ease-in-out infinite;
+  }
+
+  &::after {
+    animation: oceanCausticsY $duration-y ease-in-out infinite;
+    opacity: $opacity-secondary;
+    background-position: var(--caustics-offset) var(--caustics-offset);
+  }
+}
+
+@mixin vignette() {
+  .causticsVignette {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.12), transparent 55%),
+      radial-gradient(ellipse at 100% 100%, rgba(4, 12, 22, 0.55), transparent 60%);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+@keyframes oceanCausticsX {
+  0%,
+  100% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: var(--caustics-drift-x) var(--caustics-drift-y);
+  }
+}
+
+@keyframes oceanCausticsY {
+  0%,
+  100% {
+    background-position: var(--caustics-offset) var(--caustics-offset);
+  }
+  50% {
+    background-position: var(--caustics-offset) calc(var(--caustics-offset) - var(--caustics-drift-y));
+  }
+}

@@ -1,6 +1,8 @@
 import React from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence, MotionProps, Variants } from "framer-motion";
+import { Z_INDEX } from "@/shared/styles/utils/z-index";
+import { useOverlayLayer } from "@/app/contexts/local/ui/OverlayLayerContext";
 import styles from "./BasePopover.module.scss";
 import { BasePopoverProps, DEFAULT_POPOVER_PLACEMENT } from "./types";
 import { useBasePopoverBehavior } from "./hooks/useBasePopoverBehavior";
@@ -21,6 +23,8 @@ const BasePopover: React.FC<Props> = ({
   maxWidth,
   maxHeight,
   overflowEnabled = true,
+  onMouseEnter,
+  onMouseLeave,
   ...motionProps
 }) => {
   const { setFloatingRef, floatingStyle, dimensions } = useBasePopoverBehavior({
@@ -33,11 +37,18 @@ const BasePopover: React.FC<Props> = ({
     maxHeight,
   });
 
+  // Fora de um FloatingPanel/Modal, o context devolve o default ambiente
+  // (Z_INDEX.dropdown), que é menor que o baseline do próprio popover — por
+  // isso usamos o maior dos dois, garantindo que o popover só sobe de z-index
+  // quando está dentro de um container que realmente precisa disso.
+  const { zIndex: overlayZIndex } = useOverlayLayer();
+
   if (typeof document === "undefined") return null;
 
   const merged: React.CSSProperties = {
     ...floatingStyle,
     overflow: "hidden",
+    zIndex: Math.max(overlayZIndex, Z_INDEX.popover),
   };
 
   const handleOverflow = (overflow: boolean) => {
@@ -114,6 +125,8 @@ const BasePopover: React.FC<Props> = ({
           animate="visible"
           exit="exit"
           variants={animation as Variants}
+          onMouseEnter={onMouseEnter}
+          onMouseLeave={onMouseLeave}
           {...(motionProps as MotionProps)}
         >
           {children}

@@ -1,0 +1,261 @@
+.card {
+  min-width: 0;
+}
+
+.viewAllButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4f46e5;
+  cursor: pointer;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: #4338ca;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 0.5rem;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background-color 0.15s ease;
+
+  li + li & {
+    margin-top: 0.15rem;
+  }
+
+  li + li &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0.5rem;
+    right: 0.5rem;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  &:hover {
+    background-color: #f8fafc;
+  }
+
+  &:hover .chevron {
+    color: #94a3b8;
+    transform: translateX(2px);
+  }
+}
+
+// Barra de destaque à esquerda — só a sessão "ao vivo" ganha esse realce
+// forte; sessões futuras/encerradas ficam neutras (o círculo de ícone já
+// carrega a diferenciação de estado).
+.timelineBar {
+  flex-shrink: 0;
+  width: 3px;
+  align-self: stretch;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.timelineBarActive {
+  background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%);
+}
+
+.iconCircle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.icon-active {
+  color: #e11d48;
+  background: #fce7ec;
+}
+
+.icon-future,
+.icon-ended {
+  color: #64748b;
+  background: #eef1f6;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.badge {
+  font-size: 0.66rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.temporal-active {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  background: #e11d48;
+}
+
+.temporal-inactive {
+  font-weight: 600;
+  color: #64748b;
+  background: #eef1f6;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.metaDivider {
+  color: #d1d5db;
+}
+
+.countText {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.chevron {
+  align-self: center;
+  flex-shrink: 0;
+  color: #cbd5e1;
+  transition:
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.empty {
+  padding: 1.5rem 0;
+  text-align: center;
+
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #94a3b8;
+  }
+}
+
+.skeletonRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+}
+
+.skeletonIconCircle,
+.skeletonLine {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e8edf3 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.skeletonIconCircle {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.skeletonLines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.skeletonLine {
+  display: block;
+  height: 0.7rem;
+  border-radius: 6px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@include is-tablet-large-down {
+  .row {
+    padding: 0.75rem 0.6rem;
+  }
+}
+
+@include is-tablet-down {
+  .title {
+    font-size: 0.9rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .row {
+    gap: 0.625rem;
+    padding: 0.65rem 0.4rem;
+  }
+
+  .iconCircle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .content {
+    gap: 0.3rem;
+  }
+
+  .chevron {
+    display: none;
+  }
+}

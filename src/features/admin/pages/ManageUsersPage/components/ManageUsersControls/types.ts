@@ -21,4 +21,7 @@ export interface ManageUsersControlsProps {
   onEnterSelectionMode?: () => void;
   onExitSelectionMode?: () => void;
   onBulkDelete?: () => void;
+  // Filtro de emails não verificados
+  emailUnverifiedOnly?: boolean;
+  onToggleEmailUnverifiedOnly?: () => void;
 }

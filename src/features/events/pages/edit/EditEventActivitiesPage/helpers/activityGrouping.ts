@@ -109,13 +109,3 @@ export function groupActivitiesByPeriod(
 
   return groups;
 }
-
-export function countActivitiesByScope(
-  activities: EventActivity[],
-): Record<string, number> {
-  const counts: Record<string, number> = {};
-  activities.forEach((a) => {
-    counts[a.scope] = (counts[a.scope] || 0) + 1;
-  });
-  return counts;
-}

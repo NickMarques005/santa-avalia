@@ -1,6 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import styles from "./AppEventGridCard.module.scss";
+import overlay from "../styles/EventCardOverlay.module.scss";
 import images from "@/shared/utils/ui/images/images";
 import AppEventCardDropdown from "../shared/AppEventCardDropdown";
 import { AppEventGridCardProps } from "./types";
@@ -12,6 +13,9 @@ import { getEventViewPath } from "@/shared/constants/paths/app/event/eventPaths"
 import CardLink from "@/shared/components/controls/toggle/link/CardLink";
 import AppEventStatusBadge from "@/shared/components/primitives/badge/AppEventStatusBadge";
 import { getAppEventCardDisplayData } from "@/features/events/helpers/appEventDisplay";
+import { useAppEventCardActions } from "@/features/events/hooks/useAppEventCardActions";
+import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
+import SaveEventButton from "@/features/events/components/SaveEventButton";
 
 const AppEventGridCard: React.FC<AppEventGridCardProps> = ({
   event,
@@ -19,10 +23,12 @@ const AppEventGridCard: React.FC<AppEventGridCardProps> = ({
 }) => {
   const { hasValidImage, isSketch, dateRange, startDayMonth, locationLabel } =
     getAppEventCardDisplayData(event);
+  const { handleEventCardAction, confirmationProps } = useAppEventCardActions();
 
   return (
+    <>
     <CardLink
-      to={event.slug ? getEventViewPath(event.slug) : "#"}
+      to={event.id ? getEventViewPath(event.id) : "#"}
       linkLabel={`Ver evento ${event.name}`}
       className={clsx(styles.cardArticle, isSketch && styles.sketch)}
       cardBodyClassName={styles.card}
@@ -37,7 +43,21 @@ const AppEventGridCard: React.FC<AppEventGridCardProps> = ({
           <div
             className={clsx(
               styles.actionIcon,
-              hasValidImage && styles.overlayAction,
+              hasValidImage && overlay.overlayGlass,
+            )}
+          >
+            <SaveEventButton
+              id={event.id}
+              isSaved={event.isSaved}
+              className={
+                hasValidImage && event.isSaved ? overlay.overlayGlassActive : undefined
+              }
+            />
+          </div>
+          <div
+            className={clsx(
+              styles.actionIcon,
+              hasValidImage && overlay.overlayGlass,
             )}
           >
             <AppEventCardDropdown
@@ -45,6 +65,7 @@ const AppEventGridCard: React.FC<AppEventGridCardProps> = ({
               currentUser={currentUser}
               icon={LuEllipsis}
               buttonVariant={"ghost"}
+              onAction={handleEventCardAction}
             />
           </div>
         </div>
@@ -63,7 +84,7 @@ const AppEventGridCard: React.FC<AppEventGridCardProps> = ({
             <div
               className={clsx(
                 styles.placeholderIconContainer,
-                hasValidImage && styles.overlayIconContainer,
+                hasValidImage && overlay.overlayGlass,
               )}
             >
               {event.isPublished ? (
@@ -170,6 +191,8 @@ const AppEventGridCard: React.FC<AppEventGridCardProps> = ({
         )}
       </div>
     </CardLink>
+    <ConfirmationFloatingPanel {...confirmationProps} />
+    </>
   );
 };
 

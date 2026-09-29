@@ -1,3 +1,3 @@
 export interface EventResourceGridSectionProps {
-  eventSlug: string;
+  eventId: string;
 }

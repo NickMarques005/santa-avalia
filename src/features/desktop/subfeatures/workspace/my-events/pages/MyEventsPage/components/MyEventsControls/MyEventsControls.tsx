@@ -4,7 +4,8 @@ import CreateEventButton from "../CreateEventButton";
 import VerticalDivider from "@/shared/components/primitives/divider/VerticalDivider";
 import EventsSearchInput from "@/features/events/components/EventsSearchInput";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
-import { LuHistory } from "react-icons/lu";
+import Button from "@/shared/components/controls/toggle/button/Button";
+import { LuHistory, LuArchive } from "react-icons/lu";
 import { useRoleHasPermission } from "@/shared/hooks/role/useRoleHasPermission";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useCreateEventPanel } from "@/app/contexts/global/app/event/CreateEventPanelContext";
@@ -21,6 +22,7 @@ import MyEventsFilters from "./components/MyEventsFilters";
 const MyEventsControls = ({
   filterControls,
   lifecycleFilterControls,
+  archiveFilterControls,
   sorterControls,
   viewToggleControls,
   searchControls,
@@ -32,6 +34,7 @@ const MyEventsControls = ({
   const { isMobileLargeDown } = useResponsive();
   const isCalendarView = viewToggleControls.selected === "calendar";
   const canAddEvent = useRoleHasPermission("CREATE_EVENT");
+  const isArchived = archiveFilterControls.selected === "archived";
 
   return (
     <ControlsStack>
@@ -65,6 +68,22 @@ const MyEventsControls = ({
 
         <ActionsGroup pushRight gap="md">
           <MyEventsViewToggle {...viewToggleControls} />
+          {!isCalendarView && (
+            <Button
+              type="button"
+              leftIcon={LuArchive}
+              variant={isArchived ? "filled" : "outline"}
+              scheme={isArchived ? "primary" : "neutral"}
+              radius="pill"
+              onClick={() =>
+                archiveFilterControls.onChange(
+                  isArchived ? "active" : "archived",
+                )
+              }
+            >
+              Arquivados{counts ? ` (${counts.archived})` : ""}
+            </Button>
+          )}
           {canAddEvent && !isMobileLargeDown && (
             <>
               <VerticalDivider />

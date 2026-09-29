@@ -1,20 +1,54 @@
+import React, { useEffect, useMemo, useState } from "react";
 import Button from "@/shared/components/controls/toggle/button/Button";
-import React from "react";
+import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import SearchButtonInputField from "@/shared/components/controls/input/SearchButtonInputField";
+import BaseGrid from "@/shared/components/display/grid/BaseGrid";
+import GoogleFormPickedCard from "./components/GoogleFormPickedCard";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import styles from "./GoogleFormsView.module.scss";
 import GoogleFormsPlaceholderContent from "./components/GoogleFormsPlaceholderContent";
-import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import images from "@/shared/utils/ui/images/images";
-import FormSimpleItemCard from "@/features/form/components/_cards/FormSimpleItemCard";
-import CardSelectWrapper from "@/shared/components/controls/select/CardSelectWrapper";
 import { useBuilderFormSelection } from "@/features/form-builder/contexts/BuilderFormSelectionContext/useBuilderFormSelection";
-import { LuChevronDown, LuLoaderCircle, LuLogOut } from "react-icons/lu";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { LuLogOut, LuSearch } from "react-icons/lu";
+import { SiGoogleforms } from "react-icons/si";
+import ControlsRow from "@/shared/components/composition/control/ControlsRow/ControlsRow";
+
+// Seleção inteira já vive em memória (vem do Picker) — paginação é só
+// cosmética/client-side, sem busca ao backend.
+const PICKED_GOOGLE_FORMS_PAGE_SIZE = 8;
 
 const GoogleFormsView: React.FC = () => {
   const { state, actions } = useBuilderFormSelection();
-  const { googleAuth, isAuthenticating, loadingGoogleForms, selection } = state;
+  const {
+    googleAuth,
+    isAuthenticating,
+    isGooglePickerBusy,
+    pickedGoogleForms,
+  } = state;
+  const [linkValue, setLinkValue] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const { isMobileLargeDown } = useResponsive();
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(pickedGoogleForms.length / PICKED_GOOGLE_FORMS_PAGE_SIZE)
+  );
+
+  useEffect(() => {
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [currentPage, totalPages]);
+
+  const paginatedGoogleForms = useMemo(
+    () =>
+      pickedGoogleForms.slice(
+        (currentPage - 1) * PICKED_GOOGLE_FORMS_PAGE_SIZE,
+        currentPage * PICKED_GOOGLE_FORMS_PAGE_SIZE
+      ),
+    [pickedGoogleForms, currentPage]
+  );
 
   const handleConnect = async () => {
-    await actions.authenticateWithGoogle();
+    await actions.openGooglePicker();
   };
 
   if (!googleAuth.isAuthenticated) {
@@ -28,137 +62,105 @@ const GoogleFormsView: React.FC = () => {
     );
   }
 
-  if (loadingGoogleForms && googleAuth.googleForms.length === 0) {
-    return (
-      <div className={styles.container}>
-        <div className={styles.loadingState}>
-          <div className={styles.loadingSpinner}>
-            <LuLoaderCircle
-              size={32}
-              className={styles.spinIcon}
-              color="currentColor"
-            />
-          </div>
-          <p className={styles.loadingText}>
-            Carregando seus formulários do Google...
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  if (googleAuth.googleForms.length === 0 && !loadingGoogleForms) {
-    return (
-      <div className={styles.container}>
-        <div className={styles.emptyState}>
-          <EmptyStateFallback
-            title="Nenhum formulário encontrado"
-            description="Não encontramos formulários do Google Forms na sua conta. Crie um formulário no Google Forms e tente novamente."
-            illustrationSrc={images.state_images.illustrations.large_not_found}
-            illustrationAlt="Sem formulários"
-            size="small"
-          />
-          <Button
-            scheme="neutral"
-            onClick={() => actions.fetchMoreGoogleForms()}
-            className={styles.retryButton}
-          >
-            Tentar Novamente
-          </Button>
-        </div>
-      </div>
-    );
-  }
+  const handlePasteLink = async () => {
+    if (!linkValue.trim()) return;
+    await actions.pasteGoogleFormLink(linkValue);
+    setLinkValue("");
+  };
 
   return (
     <div className={styles.authContainer}>
       <div className={styles.contentWrapper}>
         <div className={styles.header}>
           <div className={styles.headerLeft}>
-            <h3 className={styles.sectionTitle}>Seus Formulários do Google</h3>
+            <h3 className={styles.sectionTitle}>Google Forms</h3>
             <p className={styles.sectionDescription}>
-              {googleAuth.googleForms.length} formulário
-              {googleAuth.googleForms.length !== 1 ? "s" : ""} disponível
-              {googleAuth.googleForms.length !== 1 ? "eis" : ""}
+              {pickedGoogleForms.length} formulário
+              {pickedGoogleForms.length !== 1 ? "s" : ""} selecionado
+              {pickedGoogleForms.length !== 1 ? "s" : ""}
             </p>
           </div>
 
-          <Button
-            scheme="neutral"
-            variant="ghost"
-            leftIcon={LuLogOut}
-            onClick={actions.disconnectGoogle}
-            style={{
-              background: "#7248B6",
-              color: "#fff",
-              padding: "12px 24px",
-              fontSize: "15px",
-              fontWeight: 500,
-            }}
-            className={styles.disconnectButton}
-          >
-            Desconectar
-          </Button>
+          {isMobileLargeDown ? (
+            <IconToggleButton
+              icon={LuLogOut}
+              iconSize={16}
+              ariaLabel="Desconectar do Google"
+              title="Desconectar"
+              scheme="google"
+              variant="glass"
+              className={styles.disconnectButton}
+              onClick={actions.disconnectGoogle}
+            />
+          ) : (
+            <Button
+              scheme={"google"}
+              variant="glass"
+              leftIcon={LuLogOut}
+              onClick={actions.disconnectGoogle}
+              className={styles.disconnectButton}
+            >
+              Desconectar
+            </Button>
+          )}
         </div>
 
+        <ControlsRow wrap>
+          <SearchButtonInputField
+            value={linkValue}
+            onChange={setLinkValue}
+            onSearch={handlePasteLink}
+            buttonLabel="Abrir"
+            buttonIcon={LuSearch}
+            placeholder="Colar link ou ID do formulário"
+            disabled={isGooglePickerBusy}
+            className={styles.linkInputWrapper}
+            buttonClassName={styles.linkSearchButton}
+          />
+          <Button
+            scheme="google"
+            leftIcon={SiGoogleforms}
+            onClick={() => actions.openGooglePicker()}
+            disabled={isGooglePickerBusy}
+            loading={isGooglePickerBusy}
+            loadingText="Abrindo..."
+            width={"fit-content"}
+          >
+            Selecionar do Google Forms
+          </Button>
+        </ControlsRow>
+
         <div className={styles.gridWrapper}>
-          <div className={styles.formsGrid}>
-            {googleAuth.googleForms.map((form) => (
-              <CardSelectWrapper
+          <BaseGrid
+            items={paginatedGoogleForms}
+            renderCard={(form) => (
+              <GoogleFormPickedCard
                 key={form.id}
                 id={form.id}
-                isSelected={selection.isSelected(form.id)}
-                onToggle={selection.toggleForm}
-                accentColor="purple"
-                checkboxPosition="top-right"
-                ariaLabel={`Selecionar ${form.title}`}
-              >
-                <FormSimpleItemCard
-                  id={form.id}
-                  title={form.title}
-                  formSnapshotUrl={form.formSnapshotUrl}
-                  questionsCount={form.questionsCount}
-                  formIcon={
-                    <img
-                      alt={"Google Form Icon"}
-                      style={{
-                        width: "16px",
-                        height: "16px",
-                      }}
-                      src={
-                        images.form_images.illustrations
-                          .google_form_content_icon
-                      }
-                    />
-                  }
-                />
-              </CardSelectWrapper>
-            ))}
-          </div>
-
-          {googleAuth.hasMore && (
-            <div className={styles.loadMoreSection}>
-              <Button
-                scheme="neutral"
-                variant="ghost"
-                leftIcon={LuChevronDown}
-                onClick={actions.fetchMoreGoogleForms}
-                disabled={loadingGoogleForms}
-                loading={loadingGoogleForms}
-                loadingText={"Carregando..."}
-                style={{
-                  background: "#7248B6",
-                  color: "#fff",
-                  padding: "12px 24px",
-                  fontSize: "15px",
-                  fontWeight: 500,
-                }}
-                className={styles.loadMoreButton}
-              >
-                {"Carregar Mais Formulários"}
-              </Button>
-            </div>
-          )}
+                name={form.name}
+                thumbnailUrl={form.thumbnailUrl}
+                onRemove={() => actions.removePickedGoogleForm(form.id)}
+              />
+            )}
+            isEmpty={pickedGoogleForms.length === 0}
+            emptyComponent={
+              <EmptyStateFallback
+                title="Nenhum formulário selecionado ainda"
+                description='Clique em "Selecionar do Google Forms" ou cole um link/ID acima.'
+                icon={<SiGoogleforms size={42} color={"#b4b4b4"} />}
+                size="medium"
+              />
+            }
+            minCardWidth={150}
+            maxCardWidth={200}
+            maxColumns={4}
+            gap={12}
+            usePagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={setCurrentPage}
+            paginationSize="sm"
+          />
         </div>
       </div>
     </div>

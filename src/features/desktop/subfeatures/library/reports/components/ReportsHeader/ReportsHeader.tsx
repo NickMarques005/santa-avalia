@@ -5,7 +5,7 @@ const ReportsHeader: React.FC = () => {
   return (
     <DesktopTopicHeader
       title="Relatórios"
-      description="Visualize, gere e exporte relatórios — consulte relatórios gerados, baixe PDF/CSV e acesse detalhes."
+      description="Consulte os relatórios salvos, baixe PDF, CSV ou Excel, compartilhe por link e acesse os detalhes. Novos relatórios são gerados na página de pós-evento."
     />
   );
 };

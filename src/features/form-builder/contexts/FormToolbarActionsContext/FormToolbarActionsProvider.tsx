@@ -17,6 +17,7 @@ import {
   TbPhoto,
   TbPlus,
   TbSearch,
+  TbSearchOff,
 } from "react-icons/tb";
 import { MdTitle } from "react-icons/md";
 const FormToolbarActionsProvider: React.FC<FormToolbarActionsProviderProps> = ({
@@ -32,16 +33,20 @@ const FormToolbarActionsProvider: React.FC<FormToolbarActionsProviderProps> = ({
   const { openFormSelectionPanel } = useFormSelectionToImportPanel();
 
   // Hook para gerenciar a busca
-  const { toggleSearch } = useBuilderSearchItem();
+  const { toggleSearch, isSearchOpen } = useBuilderSearchItem();
 
   // Definição das ações disponíveis na toolbar
   const actions: FormToolbarAction[] = useMemo(
     () => [
       {
         id: "search",
-        label: "Buscar item",
-        icon: TbSearch,
-        description: "Buscar seções, perguntas e outros itens",
+        label: isSearchOpen ? "Fechar busca" : "Buscar item",
+        // Com a busca ativa, o botão fecha a busca ao ser clicado de novo —
+        // o ícone precisa refletir essa ação (desativar), não a de abrir.
+        icon: isSearchOpen ? TbSearchOff : TbSearch,
+        description: isSearchOpen
+          ? "Fechar a busca"
+          : "Buscar seções, perguntas e outros itens",
         disabled: sections.length === 0,
       },
       {
@@ -79,7 +84,7 @@ const FormToolbarActionsProvider: React.FC<FormToolbarActionsProviderProps> = ({
         disabled: false,
       },
     ],
-    [sections.length],
+    [sections.length, isSearchOpen],
   );
 
   const handleAction = useCallback(

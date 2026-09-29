@@ -1,24 +1,27 @@
 import React, { useMemo } from "react";
-import { LuArrowRight } from "react-icons/lu";
+import { LuArrowRight, LuActivity } from "react-icons/lu";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback/EmptyStateFallback";
 import { EventActivity } from "@/features/activities/types/activity.types";
+import { RESOURCE_PAGE_ACTIVITY_MAX_VISIBLE } from "@/features/events/constants/resourceActivityVisibility.constants";
+import { buildActivitiesLinkProps } from "@/features/events/helpers/buildActivitiesLinkProps.helper";
 import styles from "./RecentFormActivitySectionCard.module.scss";
 import RecentFormActivityItem from "./components/RecentFormActivityItem";
 
 interface RecentFormActivitySectionCardProps {
   activities: EventActivity[];
+  eventId?: string | null;
 }
-
-const MAX_VISIBLE = 4;
 
 const RecentFormActivitySectionCard: React.FC<
   RecentFormActivitySectionCardProps
-> = ({ activities }) => {
+> = ({ activities, eventId }) => {
   const visibleActivities = useMemo(
-    () => activities.slice(0, MAX_VISIBLE),
+    () => activities.slice(0, RESOURCE_PAGE_ACTIVITY_MAX_VISIBLE),
     [activities],
   );
+  const activitiesLinkProps = buildActivitiesLinkProps(eventId);
 
   return (
     <PageSectionCard title="Atividade Recente">
@@ -28,15 +31,18 @@ const RecentFormActivitySectionCard: React.FC<
         ))}
 
         {activities.length === 0 && (
-          <p className={styles.emptyText}>
-            Nenhuma atividade registrada ainda.
-          </p>
+          <EmptyStateFallback
+            size="compact"
+            icon={<LuActivity aria-hidden="true" />}
+            title="Sem atividade"
+            description="Nenhuma atividade registrada ainda."
+          />
         )}
       </div>
 
       {activities.length > 0 && (
         <ButtonLink
-          href="#"
+          {...activitiesLinkProps}
           variant="outline"
           scheme="primary"
           rightIcon={LuArrowRight}

@@ -1,7 +1,6 @@
 import BaseList from "@/shared/components/display/list/BaseList";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { LuInbox, LuSearchX } from "react-icons/lu";
 import styles from "./EventTasksRenderer.module.scss";
 import type { ManualTask } from "@/features/tasks/types/task.types";
@@ -12,11 +11,13 @@ interface EventTasksRendererProps {
   view: RenderViewType;
   tasks: ManualTask[];
   hasActiveFilters: boolean;
-  isLoading?: boolean;
+  initialLoading?: boolean;
+  isRefreshing?: boolean;
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
   onTaskClick?: (task: ManualTask) => void;
+  onEdit?: (task: ManualTask) => void;
   onMarkDone: (task: ManualTask) => void;
   onMarkTodo: (task: ManualTask) => void;
   onCancel: (task: ManualTask) => void;
@@ -27,22 +28,22 @@ const EventTasksRenderer = ({
   view,
   tasks,
   hasActiveFilters,
-  isLoading = false,
+  initialLoading = false,
+  isRefreshing = false,
   currentPage,
   totalPages,
   onPageChange,
   onTaskClick,
+  onEdit,
   onMarkDone,
   onMarkTodo,
   onCancel,
   onRemove,
 }: EventTasksRendererProps) => {
-  const { isTabletSmallDown } = useResponsive();
-  const effectiveView: RenderViewType = isTabletSmallDown ? "list" : view;
-
   const cardProps = (task: ManualTask) => ({
     task,
     onClick: onTaskClick,
+    onEdit,
     onMarkDone,
     onMarkTodo,
     onCancel,
@@ -69,14 +70,15 @@ const EventTasksRenderer = ({
     />
   );
 
-  if (effectiveView === "grid") {
+  if (view === "grid") {
     return (
       <BaseGrid<ManualTask>
         items={tasks}
         renderCard={(task) => (
           <EventTaskCard {...cardProps(task)} variant="grid" />
         )}
-        reloadLoading={isLoading}
+        initialLoading={initialLoading}
+        reloadLoading={isRefreshing}
         minCardWidth={280}
         gap={12}
         maxColumns={4}
@@ -96,7 +98,8 @@ const EventTasksRenderer = ({
       renderItem={(task) => (
         <EventTaskCard {...cardProps(task)} variant="list" />
       )}
-      reloadLoading={isLoading}
+      initialLoading={initialLoading}
+      reloadLoading={isRefreshing}
       gap={8}
       emptyComponent={emptyComponent}
       usePagination

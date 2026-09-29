@@ -1,5 +1,5 @@
 import { Menu, MenuItem } from "react-pro-sidebar";
-import Tooltip from "@mui/material/Tooltip";
+import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import { DesktopSidebarMenuProps } from "./types";
 import styles from "./DesktopSidebarMenu.module.scss";
 import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
@@ -61,7 +61,7 @@ const DesktopSidebarMenu = ({
 
               // Tooltip: só "ativa" o hover quando collapsed (se não, o tooltip fica desativado)
               return (
-                <Tooltip
+                <MuiTooltip
                   key={item.path ?? `${menu.title}-${index}`}
                   title={item.label}
                   placement={tooltipPlacement}
@@ -113,7 +113,7 @@ const DesktopSidebarMenu = ({
                       </div>
                     )}
                   </MenuItem>
-                </Tooltip>
+                </MuiTooltip>
               );
             })}
           </div>

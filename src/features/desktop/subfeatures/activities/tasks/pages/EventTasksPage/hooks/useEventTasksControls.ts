@@ -2,10 +2,11 @@ import { useMemo, useState } from "react";
 import useFilter from "@/shared/hooks/controls/useFilter";
 import useSorter from "@/shared/hooks/controls/useSorter";
 import { useViewToggle } from "@/shared/hooks/controls/useViewToggle";
-import type { ManualTask, ManualTaskStatus, TaskPriority } from "@/features/tasks/types/task.types";
+import type { ManualTaskStatus, TaskPriority } from "@/features/tasks/types/task.types";
 import type { RenderViewType } from "@/shared/types/controls/view.types";
-import { isTaskOverdue } from "@/features/tasks/helpers/taskDue.helpers"
 import { EventTasksSortOrder } from "@/features/tasks/types/task-controls.types";
+import { useGetMyEvents } from "@/features/events/services/useGetMyEvents.api";
+import { useGetEventTasks } from "@/features/tasks/services/useGetEventTasks.api";
 
 const STATUS_VALUES: ManualTaskStatus[] = ["todo", "in_progress", "blocked", "done", "cancelled"];
 const PRIORITY_VALUES: TaskPriority[] = ["low", "medium", "high", "critical"];
@@ -19,17 +20,15 @@ interface UseEventTasksControlsOptions {
   storageKeyPrefix?: string | null;
 }
 
-export function useEventTasksControls(
-  tasks: ManualTask[],
-  searchTerm: string,
-  {
-    initialStatus = "all",
-    initialPriority = "all",
-    initialSort = "recent",
-    initialView = "list",
-    storageKeyPrefix = "event-tasks",
-  }: UseEventTasksControlsOptions = {},
-) {
+// Só estado de filtro/ordenação/view — a listagem em si (GET /tasks/events)
+// já filtra/ordena/pagina no backend (ver useEventTasksBehavior).
+export function useEventTasksControls({
+  initialStatus = "all",
+  initialPriority = "all",
+  initialSort = "recent",
+  initialView = "list",
+  storageKeyPrefix = "event-tasks",
+}: UseEventTasksControlsOptions = {}) {
   const statusFilterHook = useFilter<ManualTaskStatus | "all">({
     initialValue: initialStatus,
     allowedValues: [...STATUS_VALUES, "all"],
@@ -53,77 +52,32 @@ export function useEventTasksControls(
 
   const viewToggle = useViewToggle<RenderViewType>({ initialValue: initialView });
 
-  // Multi-select de eventos — array simples, não passa por useFilter porque
-  // useFilter é modelado pra seleção única com whitelist fixa.
   const [eventFilter, setEventFilter] = useState<string[]>([]);
-
-  // Independente do grupo de status — atrasada não é um status real
-  // (dueDate < hoje && status ativo), então precisa combinar livremente com
-  // qualquer status, não ser um chip exclusivo dentro do mesmo grupo.
   const [overdueOnly, setOverdueOnly] = useState(false);
 
-  const eventOptions = useMemo(() => {
-    const seen = new Map<string, string>();
-    tasks.forEach((t) => {
-      if (t.event && !seen.has(t.event.id)) seen.set(t.event.id, t.event.label);
-    });
-    return Array.from(seen.entries()).map(([value, label]) => ({ value, label }));
-  }, [tasks]);
+  // Lista completa de eventos do usuário pro combobox de filtro (não deriva
+  // mais só dos eventos que já têm tarefa carregada na página atual).
+  const myEventsQuery = useGetMyEvents({ limit: 100 });
+  const eventOptions = useMemo(
+    () =>
+      (myEventsQuery.data?.pages.flatMap((p) => p.data) ?? []).map((e) => ({
+        value: e.id,
+        label: e.name,
+      })),
+    [myEventsQuery.data],
+  );
 
-  const statusCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    tasks.forEach((t) => { counts[t.status] = (counts[t.status] ?? 0) + 1; });
-    return counts;
-  }, [tasks]);
-
-  const overdueCount = useMemo(() => tasks.filter(isTaskOverdue).length, [tasks]);
-
-  const byStatus = useMemo(() => {
-    if (statusFilterHook.selected === "all") return tasks;
-    return tasks.filter((t) => t.status === statusFilterHook.selected);
-  }, [tasks, statusFilterHook.selected]);
-
-  const byPriority = useMemo(() => {
-    if (priorityFilterHook.selected === "all") return byStatus;
-    return byStatus.filter((t) => t.priority === priorityFilterHook.selected);
-  }, [byStatus, priorityFilterHook.selected]);
-
-  const byEvent = useMemo(() => {
-    if (eventFilter.length === 0) return byPriority;
-    return byPriority.filter((t) => t.event && eventFilter.includes(t.event.id));
-  }, [byPriority, eventFilter]);
-
-  const byOverdue = useMemo(() => {
-    if (!overdueOnly) return byEvent;
-    return byEvent.filter(isTaskOverdue);
-  }, [byEvent, overdueOnly]);
-
-  const bySearch = useMemo(() => {
-    const term = searchTerm.trim().toLowerCase();
-    if (!term) return byOverdue;
-    return byOverdue.filter(
-      (t) =>
-        t.title.toLowerCase().includes(term) ||
-        t.description?.toLowerCase().includes(term) ||
-        t.event?.label.toLowerCase().includes(term),
-    );
-  }, [byOverdue, searchTerm]);
-
-  const filteredTasks = useMemo(() => {
-    const sorted = [...bySearch];
-    if (sorterHook.selected === "recent") {
-      sorted.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-    } else if (sorterHook.selected === "oldest") {
-      sorted.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
-    } else if (sorterHook.selected === "dueSoon") {
-      sorted.sort((a, b) => {
-        if (!a.dueDate) return 1;
-        if (!b.dueDate) return -1;
-        return new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
-      });
-    }
-    return sorted;
-  }, [bySearch, sorterHook.selected]);
+  // Contagem de atrasadas pro badge do botão — 1 request leve (limit:1, só
+  // pra ler o `total` da meta) em vez de recalcular client-side sobre uma
+  // lista paginada.
+  const overdueCountQuery = useGetEventTasks({
+    eventId: eventFilter.length > 0 ? eventFilter : undefined,
+    status: statusFilterHook.selected,
+    priority: priorityFilterHook.selected,
+    overdue: true,
+    limit: 1,
+  });
+  const overdueCount = overdueCountQuery.data?.total ?? 0;
 
   return {
     statusFilter: statusFilterHook.selected,
@@ -134,13 +88,11 @@ export function useEventTasksControls(
     setEventFilter,
     overdueOnly,
     setOverdueOnly,
+    overdueCount,
     sortOrder: sorterHook.selected,
     setSortOrder: sorterHook.onChange,
     view: viewToggle.selected ?? "list",
     setView: viewToggle.onChange,
-    statusCounts,
-    overdueCount,
     eventOptions,
-    filteredTasks,
   };
 }

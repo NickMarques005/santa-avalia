@@ -1,0 +1,83 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: scale(1.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+.active {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 2px currentColor;
+}
+
+.size-xs {
+  width: 18px;
+  height: 18px;
+}
+
+.size-sm {
+  width: 22px;
+  height: 22px;
+}
+
+.size-md {
+  width: 26px;
+  height: 26px;
+}
+
+.size-lg {
+  width: 32px;
+  height: 32px;
+}
+
+.scheme-warning {
+  background: rgba(245, 158, 11, 0.14);
+  color: #f59e0b;
+}
+
+.scheme-info {
+  background: rgba(59, 130, 246, 0.14);
+  color: #3b82f6;
+}
+
+.scheme-success {
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+}
+
+.scheme-danger {
+  background: rgba(239, 68, 68, 0.14);
+  color: #ef4444;
+}
+
+.scheme-neutral {
+  background: rgba(107, 114, 128, 0.14);
+  color: #6b7280;
+}
+
+// Sobre superfícies escuras coloridas (ex: EventMainTaskCard) — reaproveita
+// os mixins de botão "white" do design system em vez de cores próprias.
+.scheme-outline-white {
+  @include btn-white-outline;
+}
+
+.scheme-glass-white {
+  @include btn-white-glass;
+}

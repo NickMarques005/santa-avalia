@@ -3,6 +3,7 @@ import clsx from "clsx";
 import styles from "./ResponseQuestionWeightCard.module.scss";
 import { ResponseQuestionWeightCardProps } from "./types";
 import GenericProgressBar from "@/shared/components/feedback/progress-bar/GenericProgressBar";
+import { formatPoints } from "@/shared/utils/points/formatPoints";
 import { LuZap } from "react-icons/lu";
 import { TbClipboardCheck, TbWeight } from "react-icons/tb";
 const SCORING_TYPE_LABEL: Record<string, string> = {
@@ -54,7 +55,7 @@ const ResponseQuestionWeightCard: React.FC<ResponseQuestionWeightCardProps> = ({
                 <span
                   className={clsx(styles.readOnlyEarned, "theme-text-primary")}
                 >
-                  {earnedPoints.toFixed(1)}
+                  {formatPoints(earnedPoints)}
                 </span>
                 <span
                   className={clsx(
@@ -67,7 +68,7 @@ const ResponseQuestionWeightCard: React.FC<ResponseQuestionWeightCardProps> = ({
                 <span
                   className={clsx(styles.readOnlyMax, "theme-text-secondary")}
                 >
-                  {maxPoints.toFixed(1)}
+                  {formatPoints(maxPoints)}
                 </span>
                 <span
                   className={clsx(styles.readOnlyUnit, "theme-text-secondary")}
@@ -88,7 +89,7 @@ const ResponseQuestionWeightCard: React.FC<ResponseQuestionWeightCardProps> = ({
                 <span
                   className={clsx(styles.readOnlyMax, "theme-text-secondary")}
                 >
-                  {maxPoints.toFixed(1)} pts
+                  {formatPoints(maxPoints)} pts
                 </span>
                 <span
                   className={clsx(
@@ -131,7 +132,7 @@ const ResponseQuestionWeightCard: React.FC<ResponseQuestionWeightCardProps> = ({
           <div className={styles.weightBadge}>
             <TbWeight size={16} color="currentColor" />
             <div className={styles.weightValueContainer}>
-              <span className={styles.maxPoints}>{maxPoints.toFixed(2)}</span>
+              <span className={styles.maxPoints}>{formatPoints(maxPoints)}</span>
               <span className={styles.pointsLabel}>pts</span>
             </div>
           </div>
@@ -144,7 +145,7 @@ const ResponseQuestionWeightCard: React.FC<ResponseQuestionWeightCardProps> = ({
                 <span
                   className={clsx(styles.earnedValue, "theme-text-primary")}
                 >
-                  {earnedPoints.toFixed(2)}
+                  {formatPoints(earnedPoints)}
                 </span>
                 <span
                   className={clsx(styles.earnedLabel, "theme-text-primary")}

@@ -3,6 +3,7 @@ import { Navigate, RouteObject } from "react-router-dom";
 import {
   AdminPaths,
   AdminManageUserPaths,
+  AdminManageEventPaths,
   CompleteAdminPaths,
 } from "@/shared/constants/paths/app/admin/adminPaths";
 import UserInvitationDetailsPage from "@/features/admin/pages/RequestDetailsPage";
@@ -21,6 +22,9 @@ const ManageRequestsPage = lazy(
 );
 const ManageEventsPage = lazy(
   () => import("@/features/admin/pages/ManageEventsPage"),
+);
+const ManageBinEventsPage = lazy(
+  () => import("@/features/admin/pages/ManageBinEventsPage"),
 );
 const AdminLogsPage = lazy(
   () => import("@/features/admin/pages/AdminLogsPage"),
@@ -55,6 +59,10 @@ export const AdminSubRoutes: RouteObject[] = [
   {
     path: AdminPaths.MANAGE_EVENTS,
     element: <ManageEventsPage />,
+  },
+  {
+    path: `${AdminPaths.MANAGE_EVENTS}/${AdminManageEventPaths.BIN}`,
+    element: <ManageBinEventsPage />,
   },
   {
     path: AdminPaths.ACTIVITY_LOGS,

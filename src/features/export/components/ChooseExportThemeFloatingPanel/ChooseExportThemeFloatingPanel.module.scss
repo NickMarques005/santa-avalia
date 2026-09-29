@@ -1,40 +1,7 @@
-.container {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.25rem 1.5rem;
-  background-color: #f9f9f9;
-  border-bottom: 1px solid #e5e5e5;
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
-}
-
-.headerTitle {
-  font-size: 1.125rem;
-  font-weight: 500;
-  color: #333;
-  margin: 0;
-}
-
 .body {
   display: flex;
   flex-direction: column;
   gap: 1.125rem;
-  padding: 1.5rem;
-}
-
-.label {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: #555;
-  margin: 0;
 }
 
 .themeGrid {
@@ -117,11 +84,4 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-}
-
-.actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  padding: 1rem 1.5rem;
 }

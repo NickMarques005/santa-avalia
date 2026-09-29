@@ -35,7 +35,11 @@ export interface UserData {
 export interface AppUser {
   id: string;
   username?: string;
-  email: string;
+  // Opcional de propósito — endpoints de busca de colaboradores (usados por
+  // SearchMemberOptionCard e afins) não devolvem email por padrão, pra não
+  // expor dado sensível de outros usuários numa lista de busca/seleção. Só
+  // vem populado em contextos onde faz sentido (perfil próprio, admin).
+  email?: string;
   name: string;
   avatar?: string;
   role: UserRole;

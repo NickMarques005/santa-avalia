@@ -17,6 +17,14 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-gutter: stable;
 
+    // Página atual controla seu próprio scroll interno (ver
+    // useDesktopContentOwnScroll) — sem isso, scrollbar-gutter:stable
+    // reserva uma faixa vazia no canto direito em páginas que nunca deixam
+    // o desktopContent transbordar de propósito.
+    &.ownScroll {
+        scrollbar-gutter: auto;
+    }
+
     &.withHeader {
         padding-top: calc(60px + env(safe-area-inset-top));
         overflow-y: initial;

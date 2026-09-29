@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
-import { ResourceAttentionItem } from "@/features/events/mocks/eventResourcesMockData";
+import { ResourceAttentionItem } from "@/features/events/types/edit/resource/resource-overview.types";
 import {
   PROJECT_STATS_CONFIG,
   ProjectStatKey,
@@ -15,9 +15,12 @@ export interface ProjectStatResult {
 }
 
 // "Publicados" usa isPublished (mesma fonte do checklist de publicação).
-// "Incompletos" usa ProjectStatus === "incomplete" (0 < avaliações completed < N),
-// que é dado real derivado das Evaluations — não progressPct, que foi
-// descartado por não ter denominador confiável para formulários/critérios.
+// "Agendados" usa Project.isScheduled (publicado + ao menos 1 FormAssignment
+// com sessão designada) — dado real, computado no backend a partir de
+// ProjectSessionAssignment. Não usa mais ProjectStatus (scheduled/
+// in_progress/incomplete/...): aquele campo é um stub que sempre retorna
+// "scheduled" até `Evaluation` existir de verdade (Tarefa 4), então
+// "incomplete" nunca batia pra nenhum projeto.
 export const useProjectStats = (
   projects: EditProjectItem[],
   attentionItems: ResourceAttentionItem[],
@@ -25,13 +28,13 @@ export const useProjectStats = (
   return useMemo(() => {
     const total = projects.length;
     const published = projects.filter((p) => p.isPublished).length;
-    const incomplete = projects.filter((p) => p.status === "incomplete").length;
+    const scheduled = projects.filter((p) => p.isScheduled).length;
     const attention = attentionItems.length;
 
     const valueByKey: Record<ProjectStatKey, number> = {
       total,
       published,
-      incomplete,
+      scheduled,
       attention,
     };
 

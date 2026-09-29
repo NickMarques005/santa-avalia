@@ -9,6 +9,7 @@ const GenericProgressBar: React.FC<GenericProgressBarProps> = ({
   showLabel = false,
   label,
   animated = false,
+  color = "#1a73e8",
   fillClassName,
   className,
   trackClassName,
@@ -20,7 +21,10 @@ const GenericProgressBar: React.FC<GenericProgressBarProps> = ({
   const displayLabel = label || `${Math.round(clampedProgress)}%`;
 
   return (
-    <div className={clsx(styles.progressBarWrapper, className)}>
+    <div
+      className={clsx(styles.progressBarWrapper, className)}
+      style={{ "--progress-color": color } as React.CSSProperties}
+    >
       {showLabel && (
         <div className={styles.labelWrapper}>
           <span className={styles.label}>{displayLabel}</span>

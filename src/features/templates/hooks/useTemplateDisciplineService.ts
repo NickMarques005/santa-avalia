@@ -3,11 +3,16 @@ import { useQueryClient } from "@tanstack/react-query";
 
 import {
   useArchiveTemplateDiscipline,
+  useBulkArchiveTemplateDisciplines,
+  useBulkDeleteTemplateDisciplines,
   useCreateTemplateDiscipline,
   useDeleteTemplateDiscipline,
+  useDuplicateTemplateDiscipline,
   useGetTemplateDisciplineById,
   useGetTemplateDisciplines,
   useIncrementTemplateUsage,
+  useListTemplateDisciplines,
+  useSetTemplateDisciplineVisibility,
   useUnarchiveTemplateDiscipline,
   useUpdateTemplateDiscipline,
 } from "@/features/templates/services/discipline";
@@ -29,6 +34,9 @@ export const useTemplateDisciplineService = () => {
 
   // hooks reativos (use no componente)
   const useList = useGetTemplateDisciplines;
+  // listagem paginada server-side (sort/ownership reais) — usada pela tabela
+  // de DisciplineTemplatesPage, ver useListTemplateDisciplines.api.ts
+  const useListPaged = useListTemplateDisciplines;
   const useGetById = useGetTemplateDisciplineById;
 
   // mutations (instâncias)
@@ -38,6 +46,10 @@ export const useTemplateDisciplineService = () => {
   const unarchiveMutation = useUnarchiveTemplateDiscipline();
   const incrementMutation = useIncrementTemplateUsage();
   const deleteMutation = useDeleteTemplateDiscipline();
+  const bulkArchiveMutation = useBulkArchiveTemplateDisciplines();
+  const bulkDeleteMutation = useBulkDeleteTemplateDisciplines();
+  const setVisibilityMutation = useSetTemplateDisciplineVisibility();
+  const duplicateMutation = useDuplicateTemplateDiscipline();
 
   const prefetchTemplates = useCallback(
   async (params?: {
@@ -129,9 +141,31 @@ export const useTemplateDisciplineService = () => {
     [deleteMutation]
   );
 
+  const bulkArchiveTemplates = useCallback(
+    (ids: string[]) => bulkArchiveMutation.mutateAsync({ ids }),
+    [bulkArchiveMutation]
+  );
+
+  const bulkDeleteTemplates = useCallback(
+    (ids: string[], hard = false) => bulkDeleteMutation.mutateAsync({ ids, hard }),
+    [bulkDeleteMutation]
+  );
+
+  const setVisibility = useCallback(
+    (id: string, visibility: "shared" | "global") =>
+      setVisibilityMutation.mutateAsync({ id, visibility }),
+    [setVisibilityMutation]
+  );
+
+  const duplicateTemplate = useCallback(
+    (id: string) => duplicateMutation.mutateAsync({ id }),
+    [duplicateMutation]
+  );
+
   return {
     // hooks reativos (use no componente)
     useList,
+    useListPaged,
     useGetById,
 
     // programático
@@ -145,6 +179,10 @@ export const useTemplateDisciplineService = () => {
     unarchiveTemplate,
     incrementUsage,
     deleteTemplate,
+    bulkArchiveTemplates,
+    bulkDeleteTemplates,
+    setVisibility,
+    duplicateTemplate,
 
     // exposição das mutation instances caso o consumidor queira status/loading
     _mutations: {
@@ -154,6 +192,10 @@ export const useTemplateDisciplineService = () => {
       unarchiveMutation,
       incrementMutation,
       deleteMutation,
+      bulkArchiveMutation,
+      bulkDeleteMutation,
+      setVisibilityMutation,
+      duplicateMutation,
     },
   };
 };

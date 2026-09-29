@@ -24,7 +24,7 @@ const mockNextEvents: AcademicEvent[] = [
           endTime: "20:00",
           meta: {
             title: "Sessão Principal",
-            locationName: "Auditório Central - Bloco A",
+            location: "Auditório Central - Bloco A",
           },
         },
       ],

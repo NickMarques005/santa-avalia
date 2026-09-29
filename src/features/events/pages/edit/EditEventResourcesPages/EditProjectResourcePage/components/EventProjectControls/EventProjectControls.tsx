@@ -1,19 +1,27 @@
 import React from "react";
+import { LuTriangleAlert } from "react-icons/lu";
 import Button from "@/shared/components/controls/toggle/button/Button";
+import BasePillCard from "@/shared/components/display/card/_base/BasePillCard";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown/SelectDropdown";
 import {
-  projectStatusFilterOptions,
-  ProjectStatusFilterValue,
-} from "../../constants/projectStatusFilter.options";
+  projectPublishFilterOptions,
+  ProjectPublishFilterValue,
+} from "../../constants/projectPublishFilter.options";
+import {
+  projectScheduleFilterOptions,
+  ProjectScheduleFilterValue,
+} from "../../constants/projectScheduleFilter.options";
 import { projectSorterOptions } from "../../constants/projectSorter.options";
 import {
+  ProjectAttentionFilterValue,
   ProjectSortValue,
   ProjectViewType,
 } from "../../hooks/useEventProjectControls";
 import EventProjectViewToggle from "../EventProjectViewToggle/EventProjectViewToggle";
 import { withDefinedOnly } from "@/shared/utils/composition/withDefinedOnly";
 import { TiDelete } from "react-icons/ti";
+import { LuArchive, LuTrash2 } from "react-icons/lu";
 import {
   FilterControls,
   SearchInputControls,
@@ -24,25 +32,33 @@ import styles from "./EventProjectControls.module.scss";
 interface EventProjectControlsProps {
   totalCount: number;
   searchControls: SearchInputControls;
-  statusFilterControls: FilterControls<ProjectStatusFilterValue>;
+  publishFilterControls: FilterControls<ProjectPublishFilterValue>;
+  scheduleFilterControls: FilterControls<ProjectScheduleFilterValue>;
   disciplineFilterControls: FilterControls<string>;
   disciplineOptions: { label: string; value: string }[];
   sorterControls: FilterControls<ProjectSortValue>;
   viewToggleControls: ViewToggleControls<ProjectViewType>;
+  attentionFilterControls: FilterControls<ProjectAttentionFilterValue>;
   selectedCount: number;
   onClearSelection: () => void;
+  onArchiveSelected?: () => void;
+  onDeleteSelected?: () => void;
 }
 
 const EventProjectControls: React.FC<EventProjectControlsProps> = ({
   totalCount,
   searchControls,
-  statusFilterControls,
+  publishFilterControls,
+  scheduleFilterControls,
   disciplineFilterControls,
   disciplineOptions,
   sorterControls,
   viewToggleControls,
+  attentionFilterControls,
   selectedCount,
   onClearSelection,
+  onArchiveSelected,
+  onDeleteSelected,
 }) => (
   <div className={styles.controls}>
     <div className={styles.toolbar}>
@@ -57,10 +73,19 @@ const EventProjectControls: React.FC<EventProjectControlsProps> = ({
         />
 
         <SelectDropdown
-          options={projectStatusFilterOptions}
-          selected={statusFilterControls.selected}
-          onChange={withDefinedOnly(statusFilterControls.onChange)}
-          placeholder="Status"
+          options={projectPublishFilterOptions}
+          selected={publishFilterControls.selected}
+          onChange={withDefinedOnly(publishFilterControls.onChange)}
+          placeholder="Publicação"
+          size="md"
+          variant="none"
+        />
+
+        <SelectDropdown
+          options={projectScheduleFilterOptions}
+          selected={scheduleFilterControls.selected}
+          onChange={withDefinedOnly(scheduleFilterControls.onChange)}
+          placeholder="Agendamento"
           size="md"
           variant="none"
         />
@@ -93,12 +118,46 @@ const EventProjectControls: React.FC<EventProjectControlsProps> = ({
       </div>
     </div>
 
+    {attentionFilterControls.selected === "attention" && (
+      <div className={styles.activeFiltersRow}>
+        <BasePillCard
+          label="Em atenção"
+          icon={<LuTriangleAlert size={14} />}
+          background="#fef3c7"
+          color="#b45309"
+          onCancel={() => attentionFilterControls.onChange("all")}
+        />
+      </div>
+    )}
+
     {selectedCount > 0 && (
       <div className={styles.selectRow}>
         <div className={styles.selectionSummary}>
           <span className={styles.selectionCount}>
             {selectedCount} selecionado{selectedCount === 1 ? "" : "s"}
           </span>
+          {onArchiveSelected && (
+            <Button
+              variant="outline"
+              scheme="neutral"
+              size="sm"
+              leftIcon={LuArchive}
+              onClick={onArchiveSelected}
+            >
+              Arquivar
+            </Button>
+          )}
+          {onDeleteSelected && (
+            <Button
+              variant="outline"
+              scheme="danger"
+              size="sm"
+              leftIcon={LuTrash2}
+              onClick={onDeleteSelected}
+            >
+              Excluir
+            </Button>
+          )}
           <Button
             variant="glass"
             scheme="primary"

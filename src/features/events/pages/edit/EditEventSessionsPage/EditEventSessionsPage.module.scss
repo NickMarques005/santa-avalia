@@ -1,0 +1,45 @@
+.loaderWrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 0;
+}
+
+.infoWrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.topContent {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.pagination {
+    margin-top: 1.5rem;
+    justify-content: center;
+}
+
+.listArea {
+    display: flex;
+    flex-direction: column;
+    padding-block: 1.5rem;
+    padding-inline: 0.5rem;
+    background: linear-gradient(90deg, #fff4f6 0%, #edfbff 100%);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+@include is-tablet-down {
+    .topContent {
+        gap: 1rem;
+    }
+}
+
+@include is-mobile-large-down {
+    .listArea {
+        padding-inline: 0;
+    }
+}

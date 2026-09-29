@@ -23,8 +23,13 @@ export interface ResourceItemActionHandlers {
   onDelete?: (item: ResourceOverviewItem) => void;
 }
 
+// Editar/duplicar/excluir são ações de gerenciamento — só aparecem pra quem
+// tem canManageResources (organizador ou role com a permissão); a ação
+// primary/secondary (abrir/ver) é leitura, disponível pra qualquer um com
+// acesso à aba.
 export function getResourceItemActions(
   row: ResourceOverviewItem,
+  canManageResources?: boolean,
 ): ActionDropdownOption<ResourceRowActionType>[] {
   const actions: ActionDropdownOption<ResourceRowActionType>[] = [
     { label: row.primaryActionLabel, value: "primary", icon: LuArrowUpRight },
@@ -38,16 +43,18 @@ export function getResourceItemActions(
     });
   }
 
-  actions[actions.length - 1] = {
-    ...actions[actions.length - 1],
-    hasBottomDivider: true,
-  };
+  if (canManageResources) {
+    actions[actions.length - 1] = {
+      ...actions[actions.length - 1],
+      hasBottomDivider: true,
+    };
 
-  actions.push(
-    { label: "Editar", value: "edit", icon: LuPencilLine, variant: "default" },
-    { label: "Duplicar", value: "duplicate", icon: LuCopy, variant: "default" },
-    { label: "Excluir", value: "delete", icon: LuTrash2, variant: "danger" },
-  );
+    actions.push(
+      { label: "Editar", value: "edit", icon: LuPencilLine, variant: "default" },
+      { label: "Duplicar", value: "duplicate", icon: LuCopy, variant: "default" },
+      { label: "Excluir", value: "delete", icon: LuTrash2, variant: "danger" },
+    );
+  }
 
   return actions;
 }

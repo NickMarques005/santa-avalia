@@ -35,7 +35,7 @@ const SystemOverviewSection: React.FC = () => {
         subtitle: "Resumo técnico e operacional",
         actionSlot: (
           <ButtonLink
-            href={CompleteAdminPaths.SYSTEM_LOGS}
+            to={CompleteAdminPaths.SYSTEM_LOGS}
             variant="outline"
             scheme="admin"
             size="sm"

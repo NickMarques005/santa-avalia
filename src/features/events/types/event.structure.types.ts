@@ -7,7 +7,7 @@ export type EventStatus =
   | "in_progress"
   | "completed"
   | "cancelled";
-export type EventVisibility = "public" | "authenticated" | "private" | "unlisted";
+export type EventVisibility = "public" | "internal" | "private" | "unlisted";
 
 /** papéis usados nas permissões do evento */
 export type EventRole = "organizador" | AppRoles;

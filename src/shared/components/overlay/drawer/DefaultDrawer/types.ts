@@ -12,4 +12,8 @@ export type DefaultDrawerProps = {
   variant?: DrawerVariant;
   rounded?: boolean | string;
   roundedSize?: string;
+  compensateScrollbar?: boolean;
+  showDragHandle?: boolean;
+  /** Permite fechar arrastando o drawer. @default true */
+  draggable?: boolean;
 };

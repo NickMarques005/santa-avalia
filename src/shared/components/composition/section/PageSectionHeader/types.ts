@@ -15,4 +15,8 @@ export interface PageSectionHeaderProps {
   rightContent?: React.ReactNode;
   bottomContent?: React.ReactNode;
   className?: string;
+  // Presença de colaboração (CollaboratorStack) — flutua ancorada no canto
+  // superior direito do header inteiro (position: absolute), fora do fluxo,
+  // pra aparecer/desaparecer sem empurrar título/descrição/rightContent.
+  presence?: React.ReactNode;
 }

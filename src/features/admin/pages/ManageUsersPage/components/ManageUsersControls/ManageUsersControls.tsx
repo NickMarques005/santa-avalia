@@ -6,7 +6,7 @@ import AppUsersSearchInput from "../AppUsersSearchInput";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import DefaultControlRow from "@/shared/components/composition/row/DefaultControlRow";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import { TbMail, TbTrash, TbUserPlus } from "react-icons/tb";
+import { TbMail, TbMailExclamation, TbTrash, TbUserPlus } from "react-icons/tb";
 import { LuDownload, LuEllipsisVertical } from "react-icons/lu";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteAdminManageUserPaths } from "@/shared/constants/paths/app/admin/adminPaths";
@@ -33,6 +33,8 @@ const ManageUsersControls: React.FC<ManageUsersControlsProps> = ({
   onEnterSelectionMode,
   onExitSelectionMode,
   onBulkDelete,
+  emailUnverifiedOnly = false,
+  onToggleEmailUnverifiedOnly,
 }) => {
   const { isTabletSmallDown } = useResponsive();
 
@@ -135,6 +137,8 @@ const ManageUsersControls: React.FC<ManageUsersControlsProps> = ({
             ariaLabel="Mais ações"
             dropdownMaxWidth={220}
             disabled={isExporting}
+            iconOnly
+            showChevron={false}
           />
         </div>
       </DefaultControlRow>
@@ -146,6 +150,16 @@ const ManageUsersControls: React.FC<ManageUsersControlsProps> = ({
             selected={selectedCategory}
             onSelect={setSelectedCategory}
           />
+
+          <Button
+            variant={emailUnverifiedOnly ? "glass" : "outline"}
+            scheme={emailUnverifiedOnly ? "admin" : "neutral"}
+            size="md"
+            leftIcon={TbMailExclamation}
+            onClick={onToggleEmailUnverifiedOnly}
+          >
+            Emails não verificados
+          </Button>
         </div>
       </DefaultControlRow>
     </div>

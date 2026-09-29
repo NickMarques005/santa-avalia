@@ -1,11 +1,15 @@
+import React from "react";
 import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox";
 import MuiTableCellContent from "@/shared/mui/components/table/MuiTableCellContent/MuiTableCellContent";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
-import { LuCalendar } from "react-icons/lu";
+import { LuCalendar, LuTriangleAlert } from "react-icons/lu";
+import HoverManyInfoIconWrap from "@/shared/components/primitives/icon/HoverManyInfoIconWrap";
 import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
+import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenceBadge";
+import { useResourcesCollaboration } from "@/features/events/contexts/edit/ResourcesCollaborationContext";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
 import {
   getProjectItemActions,
@@ -16,11 +20,23 @@ import styles from "./EventProjectTableColumns.module.scss";
 import { getProjectStatusBadge } from "../../constants/projectStatusBadge.config";
 import { FaRegFolderOpen } from "react-icons/fa6";
 
+// Componente próprio (não uma função anônima dentro do factory) pra manter
+// identidade estável entre renders da tabela — só assim os hooks (contexto
+// de colaboração) funcionam corretamente célula a célula.
+const ProjectRowPresenceBadge: React.FC<{ projectId: string }> = ({ projectId }) => {
+  const { entriesByObject } = useResourcesCollaboration();
+  const entries = entriesByObject.get(projectId) ?? [];
+  if (entries.length === 0) return null;
+  return <ObjectPresenceBadge entries={entries} className={styles.presenceStack} />;
+};
+
 interface EventProjectColumnsHandlers extends ProjectItemActionHandlers {
   selectedIds?: Set<string>;
   onToggleSelect?: (id: string) => void;
   onTogglePageSelection?: () => void;
   isPageFullySelected?: boolean;
+  // gate de editar/duplicar/publicar/excluir na linha (ver getProjectItemActions)
+  canManageResources?: boolean;
 }
 
 export const getEventProjectColumns = (
@@ -80,7 +96,10 @@ export const getEventProjectColumns = (
           buttonScheme="neutral"
           buttonSize="md"
           showChevron={false}
-          actions={getProjectItemActions(params.row)}
+          actions={getProjectItemActions(
+            params.row,
+            !!handlers?.canManageResources,
+          )}
           onSelect={(value) =>
             handleProjectItemAction(value, params.row, handlers)
           }
@@ -98,6 +117,7 @@ export const getEventProjectColumns = (
       flex: 1.6,
       minWidth: 220,
       sortable: false,
+      filterable: false,
       renderCell: (params) => (
         <MuiTableCellContent>
           {params.row.avatarUrl ? (
@@ -112,7 +132,20 @@ export const getEventProjectColumns = (
             </div>
           )}
           <div className={styles.resourceInfo}>
-            <span className={styles.resourceName}>{params.row.name}</span>
+            <div className={styles.resourceNameRow}>
+              <span className={styles.resourceName}>{params.row.name}</span>
+              {!!params.row.attentionMessages?.length && (
+                <HoverManyInfoIconWrap
+                  icon={LuTriangleAlert}
+                  scheme="warning"
+                  size="sm"
+                  title="Em atenção"
+                  messages={params.row.attentionMessages}
+                  ariaLabel={`${params.row.name} está em atenção`}
+                />
+              )}
+              <ProjectRowPresenceBadge projectId={params.row.id} />
+            </div>
             {params.row.description && (
               <span className={styles.resourceDesc}>
                 {params.row.description}
@@ -127,6 +160,7 @@ export const getEventProjectColumns = (
       headerName: "Status",
       width: 160,
       sortable: false,
+      filterable: false,
       renderCell: (params) => {
         const badge = getProjectStatusBadge(params.row);
         return (
@@ -134,6 +168,7 @@ export const getEventProjectColumns = (
             <EventResourceStatusBadge
               label={badge.label}
               variant={badge.variant}
+              icon={badge.icon}
             />
           </MuiTableCellContent>
         );
@@ -144,6 +179,7 @@ export const getEventProjectColumns = (
       headerName: "Equipe",
       width: 130,
       sortable: false,
+      filterable: false,
       renderCell: (params) => (
         <MuiTableCellContent>
           <AvatarGroup
@@ -164,6 +200,7 @@ export const getEventProjectColumns = (
       headerName: "Data",
       width: 130,
       sortable: false,
+      filterable: false,
       renderCell: (params) => (
         <MuiTableCellContent>
           {params.row.submissionDate ? (

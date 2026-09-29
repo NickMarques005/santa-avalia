@@ -11,6 +11,7 @@ import { MuiBaseTableProps, TypedSortModel } from "./types";
 import React from "react";
 import { defaultMuiTablePtBrLocaleText } from "@/shared/constants/component/mui-table.map.locale-text";
 import TablePagination from "@/shared/components/navigation/pagination/TablePagination";
+import styles from "./MuiBaseTable.module.scss";
 
 export type TableLoadingVariant = "both" | "skeleton" | "linear-progress";
 
@@ -301,6 +302,9 @@ const MuiBaseTable = <T extends { id?: string }>({
       ".MuiDataGrid-cell:focus, .MuiDataGrid-cell:focus-within": {
         outline: "none",
       },
+      ".MuiDataGrid-row": {
+        cursor: onRowClick ? "pointer" : "default",
+      },
       ".MuiDataGrid-row:hover": {
         backgroundColor: styleOverrides?.rowHoverBackground ?? "#f9fafb",
       },
@@ -326,7 +330,7 @@ const MuiBaseTable = <T extends { id?: string }>({
         ? { border: `1px solid ${styleOverrides.borderColor}` }
         : {}),
     }),
-    [styleOverrides, loadingScheme],
+    [styleOverrides, loadingScheme, onRowClick],
   );
 
   return (
@@ -342,7 +346,8 @@ const MuiBaseTable = <T extends { id?: string }>({
         paginationModel={resolvedPaginationModel}
         onPaginationModelChange={handlePaginationModelChange}
         pageSizeOptions={pageSizeOptions}
-        sortingMode={fetchRows ? "server" : "client"}
+        sortingMode={isServerMode || fetchRows ? "server" : "client"}
+        filterMode={isServerMode || fetchRows ? "server" : "client"}
         sortModel={sortModel as GridSortModel}
         onSortModelChange={(sm) => setSortModel(sm as TypedSortModel<T>)}
         loading={loading}
@@ -355,6 +360,7 @@ const MuiBaseTable = <T extends { id?: string }>({
         density="comfortable"
         sx={dataGridSx}
         disableRowSelectionOnClick
+        className={styles.tableScroll}
         style={dataGridStyle}
         localeText={finalLocale}
         slots={finalSlots as never}

@@ -1,10 +1,10 @@
 import React from "react";
 import clsx from "clsx";
 import styles from "./FloatingPanelHeader.module.scss";
-import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import CloseButton from "@/shared/components/controls/toggle/button/CloseButton";
 import UnsavedBadge from "@/shared/components/primitives/badge/UnsavedBadge";
 import { FloatingPanelHeaderProps } from "./types";
-import { LuX } from "react-icons/lu";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 
 const FloatingPanelHeader: React.FC<FloatingPanelHeaderProps> = ({
   title,
@@ -15,24 +15,36 @@ const FloatingPanelHeader: React.FC<FloatingPanelHeaderProps> = ({
   badge,
   className,
   actionsDisabled = false,
+  closeComponent,
+  icon: Icon,
+  iconSize,
+  iconColor = "#555",
+  closeButtonVariant = "glass",
+  size = "md",
 }) => {
+  const { isMobileLargeDown } = useResponsive();
+  const resolvedIconSize = iconSize ?? (size === "sm" ? 18 : 22);
+
   return (
-    <header className={clsx(styles.header, className)}>
+    <header className={clsx(styles.header, styles[`size-${size}`], className)}>
       <div className={styles.headerTop}>
-        <div className={styles.headerTitleContainer}>
-          <h2 className={styles.title}>{title}</h2>
-          {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+        <div className={styles.titleRow}>
+          {Icon && <Icon size={resolvedIconSize} color={iconColor} />}
+          <div className={styles.headerTitleContainer}>
+            <h2 className={styles.title}>{title}</h2>
+            {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+          </div>
         </div>
 
-        <IconToggleButton
-          icon={LuX}
-          iconSize={20}
-          ariaLabel="Fechar"
-          variant="filled"
-          size="md"
-          onClick={onClose}
-          disabled={actionsDisabled}
-        />
+        {closeComponent ?? (
+          <CloseButton
+            variant={closeButtonVariant}
+            size={isMobileLargeDown ? "md" : "lg"}
+            iconSize={24}
+            onClick={onClose}
+            disabled={actionsDisabled}
+          />
+        )}
       </div>
 
       {metaInfo && (

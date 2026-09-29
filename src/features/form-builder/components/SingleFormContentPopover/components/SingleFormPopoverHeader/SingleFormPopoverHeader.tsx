@@ -4,12 +4,14 @@ import clsx from "clsx";
 import { SingleFormPopoverHeaderProps } from "./types";
 import { FaFileLines } from "react-icons/fa6";
 import { IconType } from "react-icons";
-import { LuCircle, LuCircleCheck, LuClock } from "react-icons/lu";
+import { LuCircle, LuCircleCheck, LuClock, LuPencil } from "react-icons/lu";
+import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 
 const SingleFormPopoverHeader: React.FC<SingleFormPopoverHeaderProps> = ({
   logoSrc,
   title,
   status,
+  onEdit,
 }) => {
   const statusLabel =
     status === "published"
@@ -27,6 +29,18 @@ const SingleFormPopoverHeader: React.FC<SingleFormPopoverHeaderProps> = ({
 
   return (
     <header className={clsx(styles.header)}>
+      {onEdit && (
+        <IconToggleButton
+          icon={LuPencil}
+          ariaLabel="Editar informações do formulário"
+          className={styles.editButton}
+          size="sm"
+          variant="glass"
+          scheme="primary"
+          onClick={onEdit}
+        />
+      )}
+
       <div className={styles.logoWrap}>
         {logoSrc ? (
           <img src={logoSrc} alt="logo do formulário" className={styles.logo} />

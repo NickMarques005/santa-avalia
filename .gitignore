@@ -11,9 +11,12 @@ node_modules
 dist
 dist-ssr
 *.local
+progress
 
 # Environment Variables
 .env
+.env.development
+.env.production
 
 # Editor directories and files
 .vscode/*

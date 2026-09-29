@@ -5,4 +5,5 @@ export interface ThemeColorCardProps {
   label: string;
   isSelected: boolean;
   onSelect: () => void;
+  compact?: boolean;
 }

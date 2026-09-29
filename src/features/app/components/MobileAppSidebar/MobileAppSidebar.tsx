@@ -7,6 +7,7 @@ import MobileAppSidebarMenu from "./components/MobileAppSidebarMenu";
 import { appSidebarOptions } from "@/features/app/constants/AppSidebar.options";
 import AnimatedSidebarWrapper from "@/shared/components/navigation/sidebar/sub-components/AnimatedSidebarWrapper";
 import { useOverlayWidth } from "@/shared/hooks/ui/useOverlayWidth";
+import LiveEventsSidebarWidget from "@/features/events/components/LiveEventsSidebarWidget";
 
 
 const MobileAppSidebar: React.FC<MobileAppSidebarProps> = ({
@@ -53,6 +54,8 @@ const MobileAppSidebar: React.FC<MobileAppSidebarProps> = ({
         </div>
 
         <div className={styles.body}>
+          <LiveEventsSidebarWidget mode="full" isMobile />
+
           <div className={styles.menuSection}>
             <MobileAppSidebarMenu
               menuItems={flatMenuItems}

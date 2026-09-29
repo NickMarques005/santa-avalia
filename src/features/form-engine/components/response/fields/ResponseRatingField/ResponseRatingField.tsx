@@ -4,6 +4,7 @@ import styles from "./ResponseRatingField.module.scss";
 import { ResponseRatingFieldProps } from "./types";
 import { LuHeart, LuStar, LuThumbsUp } from "react-icons/lu";
 import { IconType } from "react-icons";
+import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 
 const ResponseRatingField: React.FC<ResponseRatingFieldProps> = ({
   config,
@@ -11,12 +12,14 @@ const ResponseRatingField: React.FC<ResponseRatingFieldProps> = ({
   onChange,
   readOnly = false,
   className,
+  themeColor = "blue",
 }) => {
   const selectedValue = (value as number) || 0;
   const scale = config.scale || {
     max: 5,
     icon: "star",
   };
+  const themeColorHex = getThemeColor(themeColor);
 
   const iconMap: Record<string, IconType> = {
     star: LuStar,
@@ -31,7 +34,10 @@ const ResponseRatingField: React.FC<ResponseRatingFieldProps> = ({
   };
 
   return (
-    <div className={clsx(styles.fieldWrapper, className)}>
+    <div
+      className={clsx(styles.fieldWrapper, className)}
+      style={{ "--theme-color": themeColorHex } as React.CSSProperties}
+    >
       <div className={styles.ratingIcons}>
         {Array.from(
           {
@@ -55,7 +61,6 @@ const ResponseRatingField: React.FC<ResponseRatingFieldProps> = ({
               >
                 {Icon && (
                   <Icon
-                    size={32}
                     color={isSelected ? "currentColor" : "none"}
                   />
                 )}

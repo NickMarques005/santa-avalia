@@ -60,6 +60,8 @@
 
 .dropdownTrigger {
     opacity: 0;
+    border: none !important;
+    background: transparent !important;
     transition: opacity 0.15s ease;
 }
 

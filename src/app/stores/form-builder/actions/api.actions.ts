@@ -1,11 +1,27 @@
 import type { StateCreator } from "zustand";
 import type { FormBuilderStore, ApiActions } from "../types";
 import {
-  fetchFormById,
-  fetchRelatedEvent,
-  fetchRelatedProject,
-  fetchActiveCollaborators,
-} from "@/shared/mocks/buildFormMockData";
+  fetchFormByIdApi,
+  fetchRelatedEventApi,
+} from "@/resources/api/services/forms/formBuilder.api";
+import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
+import { DEFAULT_FORM_SCORING_CONFIG } from "@/features/form/types/form-scoring.types";
+import {
+  syncFormSnapshotBaseline,
+  resetCheckpointState,
+} from "./persistence.actions";
+import { captureAndConfirmScreenshot } from "./checkpoint.helpers";
+
+// Dedup de chamadas concorrentes pro mesmo formId — o StrictMode do React
+// (dev) dispara o efeito de montagem duas vezes, e sem isso cada chamada
+// gravava seu próprio snapshot "form.load" no histórico (ver `recordState`
+// abaixo), inflando `history.past` pra 2+ entradas sem nenhuma edição real
+// do usuário: `canUndo()` (que exige `past.length > 1`, tratando a entrada
+// inicial como baseline não-desfazível) ficava `true` só de entrar na tela,
+// e um `undo()` nessas condições saltava pra um snapshot que não era
+// realmente "o início".
+let inFlightLoadFormId: string | null = null;
+let inFlightLoadPromise: Promise<void> | null = null;
 
 /**
  * Actions relacionadas a chamadas de API
@@ -20,6 +36,11 @@ export const createApiActions: StateCreator<
    * Carrega um formulário existente por ID
    */
   loadForm: async (formId: string) => {
+    if (inFlightLoadFormId === formId && inFlightLoadPromise) {
+      return inFlightLoadPromise;
+    }
+
+    const loadPromise = (async () => {
     try {
       set((state) => ({
         ...state,
@@ -31,21 +52,26 @@ export const createApiActions: StateCreator<
         },
       }));
 
-      const form = await fetchFormById(formId);
-
-      // Se form não existe, marca como não encontrado
-      if (!form) {
-        set((state) => ({
-          ...state,
-          formData: null,
-          sections: { sections: [] },
-          ui: {
-            ...state.ui,
-            isLoading: false,
-            formNotFound: true, //Marca que não foi encontrado
-          },
-        }));
-        return;
+      let form;
+      try {
+        form = await fetchFormByIdApi(formId);
+      } catch (error) {
+        // 404 é um resultado esperado (form não existe/foi removido) —
+        // não é um erro de carregamento, marca como não encontrado.
+        if (error instanceof DefaultRequestError && error.status === 404) {
+          set((state) => ({
+            ...state,
+            formData: null,
+            sections: { sections: [] },
+            ui: {
+              ...state.ui,
+              isLoading: false,
+              formNotFound: true,
+            },
+          }));
+          return;
+        }
+        throw error;
       }
 
       // Atualiza dados do formulário
@@ -56,6 +82,28 @@ export const createApiActions: StateCreator<
           sections: form.sections || [],
         },
       }));
+      // Rebaseia o snapshot recém-carregado — sem isto, o próximo autosave
+      // reenviaria `form.formSnapshot` pro backend achando que mudou.
+      syncFormSnapshotBaseline(form.formSnapshot ?? null);
+      // Reseta o estado do checkpoint automático (assinaturas completa e
+      // visual + timer) com a baseline do form recém-carregado — evita
+      // herdar o vencimento/assinatura do form anterior (troca de form no
+      // builder) e criar um checkpoint ou recaptura de imagem redundante na
+      // primeira edição deste.
+      resetCheckpointState(get());
+
+      // Form sem nenhum screenshot ainda (nunca publicado, ou nunca ficou
+      // tempo suficiente em edição pra disparar um checkpoint automático) —
+      // gera um best-effort assim que entra, em vez de deixar o form sem
+      // thumbnail até a próxima edição/publish. Fire-and-forget: não
+      // bloqueia o load, e só cria a imagem (sem versão) — a próxima edição
+      // real que gerar um checkpoint reaproveita este screenshot se o
+      // conteúdo visual não tiver mudado.
+      if (!form.formSnapshot && (form.sections || []).length > 0) {
+        // `captureAndConfirmScreenshot` já trata falhas internamente
+        // (nunca rejeita) — só dispara, sem aguardar.
+        void captureAndConfirmScreenshot(get);
+      }
 
       // Inicializa tema do formulário (ou usa padrão)
       const themeToSet = form.theme || { color: "blue" };
@@ -70,6 +118,20 @@ export const createApiActions: StateCreator<
         // Se não tem settings, usa settings default
         get().resetSettings();
       }
+
+      // Restaura o FormScoringConfig (scale/autoDistribute/showPointsPreview)
+      // persistido no formulário — sem isto, `scoring.config` ficava com o
+      // valor default (ou o do form anterior, já que o store é um singleton)
+      // até o usuário mexer manualmente num controle de scoring, fazendo o
+      // form parecer "sem scoring" ao entrar no builder mesmo com pesos e
+      // rubricas configurados no banco.
+      set((state) => ({
+        ...state,
+        scoring: {
+          ...state.scoring,
+          config: { ...DEFAULT_FORM_SCORING_CONFIG, ...(form.scoring ?? {}) },
+        },
+      }));
 
       // Busca dados relacionados se for event form
       if (form.type === "event") {
@@ -92,7 +154,13 @@ export const createApiActions: StateCreator<
         "[setFormData] Gravando snapshot inicial do formulário adicionado!"
       );
 
-      // Grava snapshot do estado inicial
+      // Grava o snapshot recém-carregado como baseline do histórico —
+      // `clearHistory()` antes garante que isto fique idempotente (sempre
+      // exatamente 1 entrada em `past` após o load, nunca 2+, mesmo se
+      // `loadForm` acabar rodando mais de uma vez pro mesmo form). Sem essa
+      // baseline, o primeiro `undo()` real (após a primeira edição) não
+      // teria pra onde voltar.
+      get().clearHistory();
       get().recordState({
         type: "form.load",
         timestamp: Date.now(),
@@ -111,6 +179,19 @@ export const createApiActions: StateCreator<
       }));
 
       throw error;
+    }
+    })();
+
+    inFlightLoadFormId = formId;
+    inFlightLoadPromise = loadPromise;
+
+    try {
+      await loadPromise;
+    } finally {
+      if (inFlightLoadFormId === formId) {
+        inFlightLoadFormId = null;
+        inFlightLoadPromise = null;
+      }
     }
   },
 
@@ -150,7 +231,7 @@ export const loadRelatedDataImpl = async (
     return;
   }
 
-  const { eventId, projectId } = formData;
+  const { eventId } = formData;
 
   try {
     set((state) => ({
@@ -161,25 +242,14 @@ export const loadRelatedDataImpl = async (
       },
     }));
 
-    const promises: Promise<void>[] = [];
-
+    // `projects` (form vinculado a vários projetos via FormAssignment) já
+    // vem embutido na resposta de `fetchFormByIdApi` — não precisa de fetch
+    // à parte aqui, só o evento.
     if (eventId) {
-      promises.push(
-        fetchRelatedEvent().then((event) => {
-          get().setRelatedEvent(event);
-        })
-      );
+      await fetchRelatedEventApi(eventId).then((event) => {
+        get().setRelatedEvent(event);
+      });
     }
-
-    if (projectId) {
-      promises.push(
-        fetchRelatedProject().then((project) => {
-          get().setRelatedProject(project);
-        })
-      );
-    }
-
-    await Promise.all(promises);
   } catch (error) {
     console.error("Erro ao buscar dados relacionados:", error);
     set((state) => ({
@@ -205,7 +275,7 @@ export const loadRelatedDataImpl = async (
  */
 export const loadCollaboratorsImpl = async (
   get: () => FormBuilderStore,
-  set: (fn: (state: FormBuilderStore) => Partial<FormBuilderStore>) => void
+  _set: (fn: (state: FormBuilderStore) => Partial<FormBuilderStore>) => void
 ) => {
   const formData = get().formData;
 
@@ -213,17 +283,14 @@ export const loadCollaboratorsImpl = async (
     return;
   }
 
-  try {
-    const collaborators = await fetchActiveCollaborators();
-    get().setCollaborators(collaborators);
-  } catch (error) {
-    console.error("Erro ao buscar colaboradores:", error);
-    set((state) => ({
-      ...state,
-      ui: {
-        ...state.ui,
-        error: error instanceof Error ? error : new Error(String(error)),
-      },
-    }));
-  }
+  // `GET /forms/:id/collaborators` ainda não existe no backend — proposta
+  // fechada em `progress/RDN-3M-form-builder-backend-requests.md`
+  // §Collaborators (2026-09-01): wrapper fino sobre `GET /events/:id/members`
+  // filtrando por `canManageResources`, ainda não implementado no servidor.
+  // Chamar aqui só gera um 404 (e ruído no console) em todo load de form de
+  // evento, sem nenhum consumidor de `collaborators.activeCollaborators` na
+  // UI hoje (nem `CurrentBuildFormProvider` nem nenhum componente leem esse
+  // campo — o indicador de presença ao vivo no builder, `CollaboratorStack`/
+  // `otherActiveActors`, vem do Yjs awareness via `useFormBuilderYjs`, não
+  // daqui). Reativar a chamada quando o endpoint existir no backend.
 };

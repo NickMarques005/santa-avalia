@@ -1,12 +1,12 @@
 import { IconType } from "react-icons";
 import {
   LuCircleCheck,
-  LuClock,
+  LuCalendarClock,
   LuTriangleAlert,
   LuFolders,
 } from "react-icons/lu";
 
-export type ProjectStatKey = "total" | "published" | "incomplete" | "attention";
+export type ProjectStatKey = "total" | "published" | "scheduled" | "attention";
 
 export interface ProjectStatConfig {
   key: ProjectStatKey;
@@ -30,10 +30,10 @@ export const PROJECT_STATS_CONFIG: ProjectStatConfig[] = [
     description: "Prontos para avaliação",
   },
   {
-    key: "incomplete",
-    icon: LuClock,
-    label: "Incompletos",
-    description: "Avaliações em andamento, faltam concluir",
+    key: "scheduled",
+    icon: LuCalendarClock,
+    label: "Agendados",
+    description: "Publicados com sessão designada",
   },
   {
     key: "attention",

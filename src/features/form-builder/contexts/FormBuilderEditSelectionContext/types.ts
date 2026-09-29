@@ -19,6 +19,9 @@ export interface FormBuilderEditSelectionContextValue {
   selectAllForEdit: (sectionId?: string) => void;
   selectAllInSection: (sectionId: string) => void;
 
+  // Substitui a seleção inteira de uma vez (ex: Marquee Selection)
+  setEditSelection: (items: SelectedBuilderItem[]) => void;
+
   // Queries
   isEditSelected: (itemId: string) => boolean;
   getEditSelectedCount: () => number;

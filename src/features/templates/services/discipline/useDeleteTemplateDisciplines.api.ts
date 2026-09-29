@@ -9,10 +9,10 @@ export function useDeleteTemplateDiscipline(options?: UseMutationOptions<void, E
       endpoint: hard ? `${TEMPLATE_DISCIPLINE_ENDPOINTS.DELETE(id)}?hard=true` : TEMPLATE_DISCIPLINE_ENDPOINTS.DELETE(id),
       method: "DELETE",
     }),
-    onSuccess: (data, variables, context) => {
+    onSuccess: (data, variables, ...rest) => {
       queryClient.invalidateQueries({ queryKey: ["template-disciplines"]});
       if (variables?.id) queryClient.invalidateQueries({ queryKey: ["template-discipline", variables.id]});
-      options?.onSuccess?.(data, variables, context);
+      (options?.onSuccess as (...args: unknown[]) => unknown)?.(data, variables, ...rest);
     },
     ...options,
   });

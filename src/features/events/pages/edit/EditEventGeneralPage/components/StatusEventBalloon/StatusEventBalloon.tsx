@@ -1,10 +1,8 @@
-import Button from "@/shared/components/controls/toggle/button/Button";
 import React from "react";
 import styles from "./StatusEventBalloon.module.scss";
 import { StatusEventBalloonProps } from "./types";
 import CustomBalloon from "@/shared/components/overlay/balloon/CustomBalloon";
 import {
-  FaRocket,
   FaBan,
   FaCircleCheck,
   FaClock,
@@ -17,7 +15,6 @@ import { IconType } from "react-icons";
 const StatusEventBalloon: React.FC<StatusEventBalloonProps> = ({
   isReady,
   status,
-  onPublish,
   variant = "dark",
   placement = "bottom-end",
 }) => {
@@ -36,7 +33,6 @@ const StatusEventBalloon: React.FC<StatusEventBalloonProps> = ({
     {
       label: string;
       icon: IconType;
-      showButton: boolean;
       iconBg: string;
       dotColor: string;
     }
@@ -44,42 +40,36 @@ const StatusEventBalloon: React.FC<StatusEventBalloonProps> = ({
     not_ready: {
       label: "Evento Incompleto",
       icon: FaTriangleExclamation,
-      showButton: false,
       iconBg: "linear-gradient(135deg, #f59e0b, #fbbf24)",
       dotColor: "#f59e0b",
     },
     ready: {
       label: "Pronto para Publicar",
       icon: FaCircleCheck,
-      showButton: true,
       iconBg: "linear-gradient(135deg, #22c55e, #4ade80)",
       dotColor: "#22c55e",
     },
     scheduled: {
       label: "Agendado",
       icon: FaClock,
-      showButton: false,
       iconBg: "linear-gradient(135deg, #3b82f6, #60a5fa)",
       dotColor: "#3b82f6",
     },
     in_progress: {
       label: "Em Andamento",
       icon: FaPlay,
-      showButton: false,
       iconBg: "linear-gradient(135deg, #9c27b0, #e91e63)",
       dotColor: "#e91e63",
     },
     completed: {
       label: "Encerrado",
       icon: FaFlag,
-      showButton: false,
       iconBg: "linear-gradient(135deg, #64748b, #94a3b8)",
       dotColor: "#94a3b8",
     },
     cancelled: {
       label: "Cancelado",
       icon: FaBan,
-      showButton: false,
       iconBg: "linear-gradient(135deg, #ef4444, #f97316)",
       dotColor: "#ef4444",
     },
@@ -123,14 +113,6 @@ const StatusEventBalloon: React.FC<StatusEventBalloonProps> = ({
             <span className={styles.statusText}>{config.label}</span>
           </div>
         </div>
-
-        {config.showButton && onPublish && (
-          <div className={styles.actionContainer}>
-            <Button leftIcon={FaRocket} onClick={onPublish} size="md">
-              Publicar Evento
-            </Button>
-          </div>
-        )}
       </div>
     </CustomBalloon>
   );

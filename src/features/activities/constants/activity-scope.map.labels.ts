@@ -10,6 +10,7 @@ export const activityScopeLabelMap: Record<EventActivityScope, string> = {
   task: "Tarefas",
   resource: "Recursos",
   "event-settings": "Configurações",
+  discipline: "Disciplinas",
   default: "Geral",
 };
 

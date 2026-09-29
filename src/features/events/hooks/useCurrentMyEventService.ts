@@ -3,15 +3,15 @@ import { useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { findEventInQueryCacheSync } from "@/features/events/services/helpers/findEventInQueryCacheSync.helper.api";
 import type { AcademicEvent } from "@/features/events/types/event.types";
-import useGetEventBySlug from "@/features/events/services/useGetMyEventBySlug.api";
+import { useGetEventById } from "@/features/events/services/useGetMyEventById.api";
 
 /**
- * Type guard: verifica se um objeto "parece" um AcademicEvent mínimo (id:string, slug?:string).
+ * Type guard: verifica se um objeto "parece" um AcademicEvent mínimo (id:string).
  */
 function isAcademicEvent(obj: unknown): obj is AcademicEvent {
   if (typeof obj !== "object" || obj === null) return false;
   const rec = obj as Record<string, unknown>;
-  return typeof rec.id === "string" && (rec.slug === undefined || typeof rec.slug === "string");
+  return typeof rec.id === "string";
 }
 
 /**
@@ -23,20 +23,20 @@ function isAcademicEventArray(obj: unknown): obj is AcademicEvent[] {
 }
 
 /**
- * Hook para obter o evento atual (por slug).
+ * Hook para obter o evento atual (por id).
  * - tenta primeiro buscar sincronamente no cache
  * - se não achar usa queryCache.findAll() + getQueryData para procurar por keys relacionadas a "events"
  * - passa initialData para a query de detalhe para UI instantânea
  */
-export function useCurrentMyEventService(slug?: string) {
+export function useCurrentMyEventService(id?: string) {
   const qc = useQueryClient();
 
   const cached = useMemo(() => {
-    if (!slug) return null;
+    if (!id) return null;
 
     // 1) tenta helper existente (se disponível)
     try {
-      const found = findEventInQueryCacheSync(qc, slug, ["events"]);
+      const found = findEventInQueryCacheSync(qc, id, ["events"]);
       if (found) return found;
     } catch {
       // seguir para fallback sem quebrar
@@ -61,12 +61,12 @@ export function useCurrentMyEventService(slug?: string) {
 
         // Caso seja lista de events
         if (isAcademicEventArray(data)) {
-          const hit = data.find((e) => e.slug === slug);
+          const hit = data.find((e) => e.id === id);
           if (hit) return hit;
         }
 
         // Caso seja objeto singular (detalhe armazenado assim)
-        if (isAcademicEvent(data) && data.slug === slug) {
+        if (isAcademicEvent(data) && data.id === id) {
           return data;
         }
       }
@@ -75,11 +75,11 @@ export function useCurrentMyEventService(slug?: string) {
     }
 
     return null;
-  }, [qc, slug]);
+  }, [qc, id]);
 
-  // Query por slug (initialData = cached quando houver)
-  const eventQuery = useGetEventBySlug(slug, {
-    enabled: Boolean(slug),
+  // Query por id (initialData = cached quando houver)
+  const eventQuery = useGetEventById(id, {
+    enabled: Boolean(id),
     initialData: cached ?? undefined,
   });
 

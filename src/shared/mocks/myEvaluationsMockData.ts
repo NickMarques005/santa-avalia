@@ -3,10 +3,13 @@ import { FormattedEvaluation } from "@/features/evaluations/types/evaluation.typ
 export const mockMyEvaluations: FormattedEvaluation[] = [
   {
     id: "68867204dddbad4223d8ff01",
+    contextType: "event",
     formId: "68867204dddbad4223d8fa10",
     projectId: "68867204dddbad4223d8fc01",
+    formAssignmentId: "68867204dddbad4223d8fd01",
     evaluatorId: "68867204dddbad4223d8fb79",
     eventId: "68867204dddbad4223d8fb01",
+    round: 1,
     answers: [
       {
         questionId: "q1",
@@ -40,10 +43,13 @@ export const mockMyEvaluations: FormattedEvaluation[] = [
   },
   {
     id: "68867204dddbad4223d8ff02",
+    contextType: "event",
     formId: "68867204dddbad4223d8fa11",
     projectId: "68867204dddbad4223d8fc02",
+    formAssignmentId: "68867204dddbad4223d8fd02",
     evaluatorId: "68867204dddbad4223d8fb79",
     eventId: "68867204dddbad4223d8fb01",
+    round: 1,
     answers: [],
     status: "paused",
     createdAt: "2025-05-22T14:00:00.000Z",
@@ -56,10 +62,13 @@ export const mockMyEvaluations: FormattedEvaluation[] = [
   },
   {
     id: "68867204dddbad4223d8ff03",
+    contextType: "event",
     formId: "68867204dddbad4223d8fa12",
     projectId: "68867204dddbad4223d8fc03",
+    formAssignmentId: "68867204dddbad4223d8fd03",
     evaluatorId: "68867204dddbad4223d8fb79",
     eventId: "68867204dddbad4223d8fb02",
+    round: 1,
     answers: [],
     status: "not_evaluated",
     createdAt: "2025-06-01T14:00:00.000Z",
@@ -72,10 +81,13 @@ export const mockMyEvaluations: FormattedEvaluation[] = [
   },
   {
     id: "68867204dddbad4223d8ff04",
+    contextType: "event",
     formId: "68867204dddbad4223d8fa13",
     projectId: "68867204dddbad4223d8fc04",
+    formAssignmentId: "68867204dddbad4223d8fd04",
     evaluatorId: "68867204dddbad4223d8fb79",
     eventId: "68867204dddbad4223d8fb02",
+    round: 1,
     answers: [
       {
         questionId: "q8",
@@ -102,10 +114,13 @@ export const mockMyEvaluations: FormattedEvaluation[] = [
   },
   {
     id: "68867204dddbad4223d8ff05",
+    contextType: "event",
     formId: "68867204dddbad4223d8fa14",
     projectId: "68867204dddbad4223d8fc04",
+    formAssignmentId: "68867204dddbad4223d8fd05",
     evaluatorId: "68867204dddbad4223d8fb79",
     eventId: "68867204dddbad4223d8fb02",
+    round: 1,
     answers: [],
     status: "paused",
     createdAt: "2025-06-22T09:00:00.000Z",
@@ -118,10 +133,13 @@ export const mockMyEvaluations: FormattedEvaluation[] = [
   },
   {
     id: "68867204dddbad4223d8ff06",
+    contextType: "event",
     formId: "68867204dddbad4223d8fa15",
     projectId: "68867204dddbad4223d8fc04",
+    formAssignmentId: "68867204dddbad4223d8fd06",
     evaluatorId: "68867204dddbad4223d8fb79",
     eventId: "68867204dddbad4223d8fb02",
+    round: 1,
     answers: [],
     status: "no_show",
     createdAt: "2025-06-25T09:00:00.000Z",
@@ -134,10 +152,13 @@ export const mockMyEvaluations: FormattedEvaluation[] = [
   },
   {
     id: "68867204dddbad4223d8ff07",
+    contextType: "event",
     formId: "68867204dddbad4223d8fa16",
     projectId: "68867204dddbad4223d8fc05",
+    formAssignmentId: "68867204dddbad4223d8fd07",
     evaluatorId: "68867204dddbad4223d8fb79",
     eventId: "68867204dddbad4223d8fb03",
+    round: 1,
     answers: [
       {
         questionId: "q1",

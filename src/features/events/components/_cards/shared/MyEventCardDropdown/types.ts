@@ -6,7 +6,8 @@ export type MyEventMenuAction =
   | "view"
   | "manage_resources"
   | "manage_members"
-  | "settings";
+  | "settings"
+  | "unarchive";
 
 export type MyEventCardDropdownProps = {
   event: MyEventItem;

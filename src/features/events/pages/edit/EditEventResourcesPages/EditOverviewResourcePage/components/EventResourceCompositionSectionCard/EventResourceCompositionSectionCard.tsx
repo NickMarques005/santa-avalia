@@ -1,6 +1,8 @@
 import React, { useMemo } from "react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
+import { LuChartPie } from "react-icons/lu";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback/EmptyStateFallback";
 import {
   ResourceCompositionEntry,
   ResourceKind,
@@ -35,7 +37,12 @@ const EventResourceCompositionSectionCard: React.FC<
   if (total === 0) {
     return (
       <PageSectionCard title="Composição dos recursos">
-        <p className={styles.emptyText}>Nenhum recurso cadastrado ainda.</p>
+        <EmptyStateFallback
+          size="small"
+          icon={<LuChartPie aria-hidden="true" />}
+          title="Nada para compor ainda"
+          description="Nenhum recurso cadastrado ainda."
+        />
       </PageSectionCard>
     );
   }

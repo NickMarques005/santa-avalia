@@ -1,8 +1,11 @@
 // shared/lib/scoring/distribution.ts
 // DISTRIBUIÇÃO IGUAL DE PESOS
 
-import { FormQuestion, isFormQuestion } from "@/features/form/types/form-content.types";
+import { isFormQuestion } from "@/features/form/types/form-content.types";
 import { FormSection } from "@/features/form/types/form.types";
+import { calculateQuestionMaxPoints } from "./calculations";
+import { applyQuestionMaxPoints } from "./rescale";
+import { omitObject } from "@/shared/utils/object/omit";
 
 /**
  * Distribui pesos igualmente entre N itens
@@ -76,7 +79,7 @@ export function distributeEnabledSectionWeights(
     return {
       ...section,
       weight: {
-        ...section.weight,
+        ...omitObject(section.weight, "manuallySetAt"),
         percentage: equalWeights[weightIndex++],
       },
     };
@@ -84,31 +87,80 @@ export function distributeEnabledSectionWeights(
 }
 
 /**
- * Distribui pesos igualmente entre questões de uma seção
+ * Distribui pesos igualmente entre questões de uma seção.
+ * Reseta os percentuais para uma divisão igual — usar apenas quando o
+ * usuário pede explicitamente essa redistribuição (botão "Distribuir
+ * igualmente"), nunca como efeito colateral de uma mudança de peso da seção.
  * @param section - Seção com questões
+ * @param formMaxScore - Nota máxima do formulário (para recalcular maxPoints)
  * @returns Seção atualizada com pesos das questões distribuídos
  */
 export function distributeSectionQuestionWeights(
   section: FormSection,
+  formMaxScore: number,
 ): FormSection {
   const questions = section.content.filter(isFormQuestion);
   const enabledQuestions = questions.filter((q) => q.weight?.enabled);
 
   if (enabledQuestions.length === 0) return section;
 
+  const sectionPercentage = section.weight?.percentage ?? 0;
   const equalWeights = distributeWeightsEqually(enabledQuestions.length);
   let weightIndex = 0;
 
   const updatedContent = section.content.map((item) => {
     if (!isFormQuestion(item) || !item.weight?.enabled) return item;
 
-    return {
-      ...item,
-      weight: {
-        ...item.weight,
-        percentage: equalWeights[weightIndex++],
+    const newPercentage = equalWeights[weightIndex++];
+    const newMaxPoints = calculateQuestionMaxPoints(
+      newPercentage,
+      sectionPercentage,
+      formMaxScore,
+    );
+
+    return applyQuestionMaxPoints(
+      {
+        ...item,
+        weight: {
+          ...omitObject(item.weight, "manuallySetAt"),
+          percentage: newPercentage,
+        },
       },
-    } as FormQuestion;
+      newMaxPoints,
+    );
+  });
+
+  return {
+    ...section,
+    content: updatedContent,
+  };
+}
+
+/**
+ * Recalcula o `maxPoints` das questões de uma seção PRESERVANDO os
+ * percentuais já configurados — usar quando apenas o peso/nota da seção
+ * mudou (ou a nota máxima do formulário), sem alterar quantas questões
+ * estão pontuáveis nem a proporção entre elas.
+ * @param section - Seção com questões (já com o weight.percentage atualizado)
+ * @param formMaxScore - Nota máxima do formulário
+ * @returns Seção com maxPoints das questões recalculados e dependentes reescalados
+ */
+export function recalculateSectionQuestionsMaxPoints(
+  section: FormSection,
+  formMaxScore: number,
+): FormSection {
+  const sectionPercentage = section.weight?.percentage ?? 0;
+
+  const updatedContent = section.content.map((item) => {
+    if (!isFormQuestion(item) || !item.weight?.enabled) return item;
+
+    const newMaxPoints = calculateQuestionMaxPoints(
+      item.weight.percentage,
+      sectionPercentage,
+      formMaxScore,
+    );
+
+    return applyQuestionMaxPoints(item, newMaxPoints);
   });
 
   return {

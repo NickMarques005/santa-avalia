@@ -18,8 +18,10 @@ export const GLOBAL_SORTER_MAP = {
   mostUsed: { label: "Mais usados", value: "mostUsed" },
   mostAnswered: { label: "Mais respondidos", value: "mostAnswered" },
   leastAnswered: { label: "Menos respondidos", value: "leastAnswered" },
+  mostProjects: { label: "Mais projetos", value: "mostProjects" },
   gradeDesc: { label: "Maior nota", value: "gradeDesc" },
   gradeAsc: { label: "Menor nota", value: "gradeAsc" },
+  mostSaved: { label: "Mais salvos", value: "mostSaved" },
 } as const;
 
 /**

@@ -1,0 +1,37 @@
+@use "@shared/components/feedback/skeleton/skeleton.tokens" as sk;
+
+.header {
+  // mesmo bloco base usado por todo o sistema de skeleton (pulse + gradiente
+  // neutro) — só a altura/raio replicam o DesktopTopicHeader.
+  @extend %sk-base;
+  height: 11.2rem;
+  border-radius: 18px;
+
+  @include is-desktop-large-up {
+    height: 13.6rem;
+  }
+
+  @include is-tablet-down {
+    border-radius: 0;
+    height: 7.6rem;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sectionsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.loaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 0;
+}

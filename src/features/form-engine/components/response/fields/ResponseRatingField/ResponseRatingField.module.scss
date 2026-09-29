@@ -16,14 +16,15 @@
   cursor: pointer;
   color: #dadce0;
   transition: all 0.2s ease;
+  font-size: 32px;
 
   &:hover:not(:disabled):not(.selected) {
-    color: #fbbf24;
+    color: var(--theme-color, #fbbf24);
     transform: scale(1.1);
   }
 
   &.selected {
-    color: #fbbf24;
+    color: var(--theme-color, #fbbf24);
   }
 
   &.readOnly,
@@ -34,5 +35,16 @@
     &:hover {
       transform: none;
     }
+  }
+}
+
+@include is-mobile-large-down {
+  .ratingIcons {
+    gap: 4px;
+  }
+
+  .ratingIcon {
+    font-size: 26px;
+    padding: 2px;
   }
 }

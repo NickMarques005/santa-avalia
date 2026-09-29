@@ -24,7 +24,7 @@ const AdminDashboardPage: React.FC = () => {
           totalUsers={mockAdminUsers.length}
           totalEvents={mockAdminEvents.length}
           exportedReports={
-            mockAdminReports.filter((r) => r.status === "exported").length
+            mockAdminReports.filter((r) => r.lastDownloadedAt != null).length
           }
           alertCount={
             mockAdminLogs.filter(

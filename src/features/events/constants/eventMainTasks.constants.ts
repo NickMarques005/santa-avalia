@@ -83,6 +83,13 @@ export const PHASE_CARD_BLURBS: Record<EventTaskPhase, string> = {
   4: "Finalize avaliações e gere relatórios para encerrar o evento.",
 };
 
+export const PHASE_OBJECTIVES: Record<EventTaskPhase, string> = {
+  1: "Reúna as informações e a equipe que vão sustentar o evento: nome, período, descrição e ao menos um membro além de quem criou. É a base sobre a qual as próximas fases são construídas.",
+  2: "Monte a estrutura de avaliação: cadastre os recursos (projetos, disciplinas etc), crie os formulários e vincule-os aos recursos certos. Sem isso, ninguém consegue avaliar nada.",
+  3: "Torne o evento visível para os participantes e acompanhe as primeiras avaliações chegando — é o momento em que o trabalho de configuração começa a virar resultado.",
+  4: "Encerre o período de avaliações e gere os relatórios finais. Fecha o ciclo do evento com os dados prontos para análise e divulgação.",
+};
+
 export const EVENT_TASK_CARD_BACKGROUND =
   images.event_images.background.event_task_card_background;
 

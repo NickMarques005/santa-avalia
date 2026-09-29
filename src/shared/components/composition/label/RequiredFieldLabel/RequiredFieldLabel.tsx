@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import styles from "./RequiredFieldLabel.module.scss";
 import { RequiredFieldLabelProps } from "./types";
+import RequiredBadge from "@/shared/components/composition/label/RequiredBadge";
 
 const RequiredFieldLabel = ({
   htmlFor,
@@ -14,15 +15,8 @@ const RequiredFieldLabel = ({
       {children}
       {required && (
         <>
-          <span
-            className={styles.asterisk}
-            style={requiredColor ? { color: requiredColor } : undefined}
-            aria-hidden="true"
-          >
-            {" "}
-            *
-          </span>
-          <span className={styles.srOnly}> (obrigatório)</span>
+          {" "}
+          <RequiredBadge color={requiredColor} />
         </>
       )}
     </label>

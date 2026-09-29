@@ -1,4 +1,4 @@
-import { FC, useCallback, useRef } from "react";
+import { FC, useRef } from "react";
 import ReactDOM from "react-dom";
 import styles from "./FormSelectField.module.scss";
 import clsx from "clsx";
@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { LuChevronDown } from "react-icons/lu";
 import { useClickOutsideComponent } from "@/shared/hooks/ui/useClickOutsideComponent";
 import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
-import { Z_INDEX } from "@/shared/styles/utils/z-index";
+import { useOverlayLayer } from "@/app/contexts/local/ui/OverlayLayerContext";
 import { useSelectDropdown } from "@/shared/components/overlay/dropdown/SelectDropdown/hooks/useSelectDropdown";
 
 const FormSelectField: FC<FormSelectFieldProps> = ({
@@ -28,14 +28,10 @@ const FormSelectField: FC<FormSelectFieldProps> = ({
   maxWidth,
 }) => {
   const { open, toggleOpen, close } = useSelectDropdown();
+  const { zIndex: dropdownZIndex } = useOverlayLayer();
 
   const triggerRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const refTriggerCallback = useCallback((node: HTMLDivElement | null) => {
-    (triggerRef as React.MutableRefObject<HTMLDivElement | null>).current =
-      node;
-  }, []);
 
   useClickOutsideComponent({
     componentRef: dropdownRef,
@@ -111,7 +107,7 @@ const FormSelectField: FC<FormSelectFieldProps> = ({
 
         {/* Custom trigger */}
         <div
-          ref={refTriggerCallback}
+          ref={triggerRef}
           className={clsx(
             styles.trigger,
             open && styles.triggerOpen,
@@ -155,7 +151,7 @@ const FormSelectField: FC<FormSelectFieldProps> = ({
                     width: position.width,
                     maxHeight: maxHeight ?? undefined,
                     position: "fixed",
-                    zIndex: Z_INDEX.dropdown,
+                    zIndex: dropdownZIndex,
                     overflow: maxHeight ? "auto" : undefined,
                   }}
                   initial={{ opacity: 0, y: -6 }}

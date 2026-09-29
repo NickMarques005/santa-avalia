@@ -108,9 +108,9 @@
 }
 
 @container (max-width: 1000px) {
-  .imageContainer {
-    width: 90%;
-  }
+    .imageContainer {
+        width: 90%;
+    }
 }
 
 .image {
@@ -119,4 +119,10 @@
     object-fit: cover;
     object-position: left center;
     display: block;
+    opacity: 0;
+    transition: opacity 0.4s ease-out;
+}
+
+.imageLoaded {
+    opacity: 1;
 }

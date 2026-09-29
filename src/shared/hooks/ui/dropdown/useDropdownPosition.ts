@@ -196,7 +196,13 @@ export function useDropdownPosition(
   useLayoutEffect(() => {
     if (!active) return;
 
-    rafRef.current = requestAnimationFrame(() => update());
+    // Chamado direto (sem rAF) — precisa rodar de forma síncrona dentro do
+    // próprio layout effect pra posicionar o dropdown antes do primeiro
+    // paint. Agendar via requestAnimationFrame adiava esse cálculo pro
+    // frame seguinte, então o navegador chegava a pintar um frame com o
+    // dropdown na posição inicial (top/left 0) no canto superior esquerdo
+    // antes de reposicionar.
+    update();
 
     let ro: ResizeObserver | null = null;
     let roTrigger: ResizeObserver | null = null;

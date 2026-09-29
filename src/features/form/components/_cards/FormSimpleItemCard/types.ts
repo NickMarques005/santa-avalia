@@ -6,5 +6,5 @@ export interface FormSimpleItemCardProps {
   formSnapshotUrl?: string;
   questionsCount?: number;
   className?: string;
-  formIcon?: string | ReactNode;
+  formIcon?: ReactNode;
 }

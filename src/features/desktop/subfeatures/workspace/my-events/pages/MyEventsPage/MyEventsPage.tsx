@@ -15,6 +15,7 @@ const MyEventsPage: React.FC = () => {
     sorterControls,
     statusFilterControls,
     lifecycleFilterControls,
+    archiveFilterControls,
     updatedFilterControls,
     viewToggleControls,
     searchControls,
@@ -63,6 +64,7 @@ const MyEventsPage: React.FC = () => {
         sorterControls={sorterControls}
         filterControls={statusFilterControls}
         lifecycleFilterControls={lifecycleFilterControls}
+        archiveFilterControls={archiveFilterControls}
         viewToggleControls={viewToggleControls}
         searchControls={searchControls}
         updatedFilterControls={updatedFilterControls}

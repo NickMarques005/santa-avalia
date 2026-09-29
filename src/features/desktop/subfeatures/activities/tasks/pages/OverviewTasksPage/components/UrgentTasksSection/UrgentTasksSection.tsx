@@ -12,12 +12,14 @@ interface UrgentTasksSectionProps {
   onViewAll?: () => void;
   onTaskClick?: (task: ManualTask) => void;
   onMarkDone?: (task: ManualTask) => void;
+  initialLoading?: boolean;
 }
 
 const UrgentTasksSection: React.FC<UrgentTasksSectionProps> = ({
   tasks,
   onTaskClick,
   onMarkDone,
+  initialLoading = false,
 }) => {
   return (
     <ContentSection
@@ -48,6 +50,7 @@ const UrgentTasksSection: React.FC<UrgentTasksSectionProps> = ({
           />
         )}
         isEmpty={tasks.length === 0}
+        initialLoading={initialLoading}
         emptyComponent={
           <p className={styles.emptyText}>Nenhuma tarefa urgente no momento.</p>
         }

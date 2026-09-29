@@ -36,13 +36,14 @@ const AnimatedChevronArrowIcon = ({
     >
       {/* Stem: nasce fixo em CX_BASE e cresce para a direita junto ao chevron */}
       <motion.line
+        x1={CX_BASE}
         y1={CY_MID}
         y2={CY_MID}
         strokeLinecap="round"
         stroke={stroke}
         strokeWidth={strokeWidth}
+        initial={{ x2: CX_BASE, opacity: 0 }}
         animate={{
-          x1: CX_BASE,
           x2: stemX2,
           opacity: hovered ? 1 : 0,
         }}
@@ -51,28 +52,30 @@ const AnimatedChevronArrowIcon = ({
 
       {/* Chevron superior */}
       <motion.line
+        y1={CY_TOP}
+        y2={CY_MID}
         strokeLinecap="round"
         stroke={stroke}
         strokeWidth={strokeWidth}
+        initial={{ x1: CX_BASE, x2: CX_TIP }}
         animate={{
           x1: CX_BASE + dx,
-          y1: CY_TOP,
           x2: CX_TIP + dx,
-          y2: CY_MID,
         }}
         transition={SPRING}
       />
 
       {/* Chevron inferior */}
       <motion.line
+        y1={CY_BOT}
+        y2={CY_MID}
         strokeLinecap="round"
         stroke={stroke}
         strokeWidth={strokeWidth}
+        initial={{ x1: CX_BASE, x2: CX_TIP }}
         animate={{
           x1: CX_BASE + dx,
-          y1: CY_BOT,
           x2: CX_TIP + dx,
-          y2: CY_MID,
         }}
         transition={SPRING}
       />

@@ -1,0 +1,5 @@
+.tableScroll {
+  :global(.MuiDataGrid-scrollbar) {
+    @include table-scrollbar;
+  }
+}

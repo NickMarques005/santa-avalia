@@ -9,7 +9,7 @@ export type ManualTaskStatus =
   | "done"
   | "cancelled";
 
-export type TaskScope = "personal" | "event";
+export type TaskScope = "personal" | "event" | "project";
 
 export type AssignedTaskUser = CompactDefaultUser;
 
@@ -44,6 +44,7 @@ export interface ManualTask {
   scope: TaskScope;
   event?: { id: string; label: string; avatarUrl?: string };
   eventId?: string; // presente quando scope !== "personal"
+  projectId?: string; // presente quando scope === "project"
   related?: TaskRelated | null;
   // assignedBy/assignees só fazem sentido quando scope !== "personal" — uma
   // tarefa pessoal não tem "quem atribuiu", é sempre do próprio dono.

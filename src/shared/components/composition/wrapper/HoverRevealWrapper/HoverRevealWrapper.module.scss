@@ -1,0 +1,47 @@
+.wrapper {
+  position: relative;
+}
+
+.revealSlot {
+  position: absolute;
+  z-index: 2;
+  opacity: 1;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.revealSlotHoverReveal {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+
+  .wrapper:hover &,
+  .wrapper:focus-within & {
+    opacity: 1;
+  }
+}
+
+.revealSlotVisible {
+  opacity: 1;
+}
+
+.position-top-right {
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.position-top-left {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.position-bottom-right {
+  bottom: 0.5rem;
+  right: 0.5rem;
+}
+
+.position-bottom-left {
+  bottom: 0.5rem;
+  left: 0.5rem;
+}

@@ -13,10 +13,9 @@ export async function findEventInQueryCache(queryClient: QueryClient, id?: strin
     queryClient,
     keyPrefix: ["events"], // busca em queries que tenham 'events' como prefixo
     match: (event: AcademicEvent) => {
-      // alguns documentos podem ter _id, id ou uid — verifique ambos
-      // convertendo ambos para string para evitar problemas de tipo
-      const maybeId = event.id;
-      return String(maybeId) === String(id);
+      // event.id já vem normalizado (_id/uid -> id) na borda de cada query
+      // hook de evento (ver useGetMyEventById.api.ts) — comparar direto.
+      return String(event.id) === String(id);
     },
   });
 }

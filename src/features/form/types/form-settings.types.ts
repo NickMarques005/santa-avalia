@@ -24,6 +24,7 @@ export interface SettingOption {
   selectOptions?: Array<{
     value: string | number;
     label: string;
+    description?: string;
   }>;
 
   /** Mínimo/máximo para number inputs */
@@ -144,12 +145,25 @@ export interface FormNotificationsSettings {
   channel: NotificationChannel;
 }
 
+// CONFIGURAÇÕES DE VISIBILIDADE
+
+/**
+ * Quem pode ver o formulário além do dono.
+ * - "private": só o dono acessa.
+ * - "unlisted": qualquer pessoa com o link acessa em modo visualização, mas
+ *   não aparece listado em "Todos".
+ * - "public": acessa em modo visualização e aparece listado em "Todos".
+ * Em todos os casos, editar continua restrito ao dono (RDN-3G).
+ */
+export type FormVisibility = "public" | "private" | "unlisted";
+
 // CONFIGURAÇÕES COMPLETAS DO FORMULÁRIO
 
 /**
  * Configurações completas do formulário
  */
 export interface FormSettings {
+  visibility: FormVisibility;
   experience: FormExperienceSettings;
   evaluation: FormEvaluationSettings;
   submission: FormSubmissionSettings;
@@ -160,6 +174,7 @@ export interface FormSettings {
 // VALORES PADRÃO
 
 export const DEFAULT_FORM_SETTINGS: FormSettings = {
+  visibility: "private",
   experience: {
     showQuestionNumbers: true,
     oneQuestionPerPage: false,

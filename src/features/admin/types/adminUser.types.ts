@@ -1,4 +1,7 @@
-import type { AppUser, FilterAppUserStatus } from "@/features/user/types/user.types";
+import type {
+  AppUser,
+  FilterAppUserStatus,
+} from "@/features/user/types/user.types";
 import type { UserRole } from "@/shared/types/auth/userRole.types";
 
 // Status
@@ -29,7 +32,6 @@ export interface CreateAdminUserPayload {
   email: string;
   role: UserRole;
   username?: string;
-  skipVerification?: boolean;
 }
 
 export interface UpdateAdminUserPayload {
@@ -43,6 +45,7 @@ export interface UpdateAdminUserPayload {
 export interface ListAdminUsersQuery {
   search?: string;
   status?: AdminUserStatus;
+  isEmailVerified?: boolean;
   page?: number;
   limit?: number;
 }

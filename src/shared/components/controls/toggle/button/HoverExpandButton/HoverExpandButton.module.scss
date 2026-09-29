@@ -1,0 +1,160 @@
+// Botão que nasce como um círculo (só ícone, do tamanho de --component-size)
+// e revela o label ao expandir — via max-width/padding, nunca `width`
+// (transição pra/de `auto` não anima suavemente). O label em si nunca some
+// do DOM: encolhe via flexbox (min-width:0 + overflow:hidden) e some
+// visualmente com opacity, então continua acessível a leitores de tela
+// mesmo colapsado.
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    box-sizing: border-box;
+    border-radius: $radius-pill;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    overflow: hidden;
+    appearance: none;
+    font-family: inherit;
+    height: var(--component-size);
+    max-width: var(--component-size);
+    padding: 0;
+    transition:
+        max-width 0.22s ease,
+        padding-inline 0.22s ease,
+        gap 0.22s ease,
+        background 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s,
+        transform 0.15s;
+
+    &:active:not(:disabled) {
+        transform: scale(0.96);
+    }
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+        opacity: 0.45;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+}
+
+// tamanho fixo (= --component-size, o mesmo lado usado pro height do
+// botão) pra garantir um círculo perfeito no estado colapsado — sem isso,
+// a largura do botão colapsado depende do conteúdo (ícone) em vez de
+// bater exatamente com a altura, e o radius-pill vira uma pílula estreita
+// em vez de círculo.
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--component-size);
+    height: var(--component-size);
+    line-height: 0;
+    transition: width 0.22s ease;
+}
+
+.label {
+    min-width: 0;
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-width 0.22s ease, opacity 0.15s ease;
+}
+
+// só o estado expandable ganha a regra de hover — sem essa classe (ex:
+// device sem hover real, ver useCanHover, ou expandOnHover=false) o botão
+// fica permanentemente colapsado.
+//
+// o max-width do .label precisa ser controlado explicitamente (não só
+// flex-shrink) porque, com dois flex items (icon flex-shrink:0 + label),
+// o algoritmo de shrink distribui o déficit proporcionalmente ao
+// flex-basis e para assim que a soma bate com o espaço disponível — ele
+// não zera o label, só reduz o suficiente pra caber, deixando um resíduo
+// de largura (invisível via opacity:0, mas ainda ocupando layout) que
+// descentraliza o ícone.
+.expandable:hover,
+.expandable:focus-visible,
+.expandable:focus-within {
+    max-width: 220px;
+    gap: 0.4rem;
+
+    .icon {
+        width: var(--icon-visual-size, var(--component-size));
+    }
+
+    .label {
+        max-width: 160px;
+        opacity: 1;
+    }
+}
+
+// tamanhos — usam os mesmos tokens de control-size do resto dos controles
+// (Button, inputs, etc), incluindo a var --component-size (mesmo nome
+// usado por radius-circle) pra manter o círculo colapsado consistente com
+// outros botões icon-only da aplicação.
+.size-xs {
+    @include size-xs;
+    max-width: var(--component-size);
+    padding: 0;
+    font-size: $font-size-xs;
+
+    &.expandable:hover,
+    &.expandable:focus-visible,
+    &.expandable:focus-within {
+        padding-inline: $size-xs-padding;
+    }
+}
+
+.size-sm {
+    @include size-sm;
+    max-width: var(--component-size);
+    padding: 0;
+    font-size: $font-size-sm;
+
+    &.expandable:hover,
+    &.expandable:focus-visible,
+    &.expandable:focus-within {
+        padding-inline: $size-sm-padding;
+    }
+}
+
+.size-md {
+    @include size-md;
+    max-width: var(--component-size);
+    padding: 0;
+    font-size: $font-size-md;
+
+    &.expandable:hover,
+    &.expandable:focus-visible,
+    &.expandable:focus-within {
+        padding-inline: $size-md-padding;
+    }
+}
+
+// esquemas de cor — mesma matriz scheme×variant do Button (ver
+// Button.module.scss), gerada via o dispatcher btn-variant($scheme,
+// $variant) pra não duplicar as ~30 regras manualmente.
+$hover-expand-schemes: primary neutral "white" action admin danger warning success google;
+$hover-expand-variants: filled outline ghost glass;
+
+@each $scheme in $hover-expand-schemes {
+    @each $variant in $hover-expand-variants {
+        .scheme-#{$scheme}.variant-#{$variant} {
+            @include btn-variant($scheme, $variant);
+        }
+    }
+}

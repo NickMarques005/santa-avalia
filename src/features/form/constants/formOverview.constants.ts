@@ -1,3 +1,5 @@
+import { IconType } from "react-icons";
+import { LuFilePen, LuGlobe, LuArchive, LuUser, LuFolderOpen } from "react-icons/lu";
 import { FormOverviewItem } from "@/features/form/types/form.item.types";
 
 
@@ -61,4 +63,27 @@ export const FORM_STATUS_VARIANT: Record<string, "success" | "warning" | "danger
   draft: "neutral",
   published: "success",
   archived: "danger",
+};
+
+export const FORM_STATUS_ICON: Record<string, IconType> = {
+  draft: LuFilePen,
+  published: LuGlobe,
+  archived: LuArchive,
+};
+
+// Tag de tipo (De Projeto / Individual) — reaproveitada pelo card e pela
+// coluna de tipo da tabela, mesmo esquema de lookup dos badges de status.
+export const FORM_TYPE_TAG_LABEL: Record<"event" | "single", string> = {
+  event: "De Projeto",
+  single: "Individual",
+};
+
+export const FORM_TYPE_TAG_ICON: Record<"event" | "single", IconType> = {
+  event: LuFolderOpen,
+  single: LuUser,
+};
+
+export const FORM_TYPE_TAG_COLOR: Record<"event" | "single", string> = {
+  event: "#2563eb",
+  single: "#f23131",
 };

@@ -9,4 +9,6 @@
   will-change: transform, top, left;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+
+  @include overlay-scrollbar;
 }

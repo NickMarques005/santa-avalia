@@ -1,0 +1,11 @@
+// O <form> de criação por nome precisa participar do chain de flex entre o
+// FloatingPanelWrapper externo (overlay = editar disciplina existente, fora
+// do form) e o FloatingPanelWrapper interno (overlay = sidebar de configurar
+// rascunho, dentro do form, via fieldPrefix) — sem isso ele não repassa
+// flex/min-height:0 e o scroll do FloatingPanelContent quebra.
+.form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}

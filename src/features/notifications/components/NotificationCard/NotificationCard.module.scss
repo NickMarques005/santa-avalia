@@ -48,6 +48,14 @@
     background: linear-gradient(135deg, #e08010, #e6b800);
   }
 
+  &.event_entry_request .notificationTypeBox {
+    background: linear-gradient(135deg, #34c9a3, #1f7a5c);
+  }
+
+  &.event_entry_request:hover .notificationTypeBox {
+    background: linear-gradient(135deg, #24ab88, #145c45);
+  }
+
   &.solicitation .notificationTypeBox {
     background: linear-gradient(135deg, #ff7591, #d13d3f);
   }
@@ -70,6 +78,30 @@
 
   &.update:hover .notificationTypeBox {
     background: linear-gradient(135deg, #ff7b4a, #e94040);
+  }
+
+  &.task_assigned .notificationTypeBox {
+    background: linear-gradient(135deg, #6f86ff, #3f51c7);
+  }
+
+  &.task_assigned:hover .notificationTypeBox {
+    background: linear-gradient(135deg, #5a72e6, #2f3ea8);
+  }
+
+  &.task_due_soon .notificationTypeBox {
+    background: linear-gradient(135deg, #ffb74d, #f57c00);
+  }
+
+  &.task_due_soon:hover .notificationTypeBox {
+    background: linear-gradient(135deg, #ffa726, #e06d00);
+  }
+
+  &.task_overdue .notificationTypeBox {
+    background: linear-gradient(135deg, #ff5f6d, #b0271e);
+  }
+
+  &.task_overdue:hover .notificationTypeBox {
+    background: linear-gradient(135deg, #e6444f, #93190f);
   }
 
   // Fallback para tipos desconhecidos
@@ -145,6 +177,7 @@
   justify-content: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   overflow: hidden;
+  align-self: flex-start;
 }
 
 .avatarImage {
@@ -192,4 +225,15 @@
 .dropdownContainer {
   flex-shrink: 0;
   margin-left: auto;
+}
+
+.actionsRow {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.statusBadge {
+  margin-top: 6px;
 }

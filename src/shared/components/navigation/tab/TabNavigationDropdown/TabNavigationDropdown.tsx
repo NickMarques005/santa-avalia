@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useSelectDropdown } from "@/shared/components/overlay/dropdown/SelectDropdown/hooks/useSelectDropdown";
 import { useClickOutsideComponent } from "@/shared/hooks/ui/useClickOutsideComponent";
 import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
-import { Z_INDEX } from "@/shared/styles/utils/z-index";
+import { useOverlayLayer } from "@/app/contexts/local/ui/OverlayLayerContext";
 import styles from "./TabNavigationDropdown.module.scss";
 import { TabNavigationDropdownProps } from "./types";
 import { FaCheck, FaChevronDown } from "react-icons/fa6";
@@ -24,6 +24,7 @@ const TabNavigationDropdown = <T extends string = string>({
   disabled = false,
 }: TabNavigationDropdownProps<T>) => {
   const { open, toggleOpen, close, containerRef } = useSelectDropdown();
+  const { zIndex: dropdownZIndex } = useOverlayLayer();
   const refTriggerCallback = useCallback(
     (node: HTMLDivElement | null) => {
       containerRef.current = node;
@@ -104,7 +105,7 @@ const TabNavigationDropdown = <T extends string = string>({
                   maxWidth: dropdownMaxWidth,
                   maxHeight: maxHeight ?? undefined,
                   position: "fixed",
-                  zIndex: Z_INDEX.dropdown,
+                  zIndex: dropdownZIndex,
                 }}
                 initial={{
                   opacity: 0,

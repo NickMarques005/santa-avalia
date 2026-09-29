@@ -1,0 +1,65 @@
+$red-600: #c8102e;
+$wine-700: #9b1226;
+
+.moreCard {
+    height: var(--carousel-card-h);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff7f8, #fff);
+    border: 1px dashed rgba(200, 16, 46, 0.28);
+}
+
+.moreIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0.6rem;
+    border-radius: 50%;
+    background: #fbe4e7;
+    color: $red-600;
+}
+
+.moreCount {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $wine-700;
+    line-height: 1;
+}
+
+.moreLabel {
+    margin-top: 0.25rem;
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: #6b7280;
+    line-height: 1.3;
+}
+
+.moreLink {
+    margin-top: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.26rem;
+    border: none;
+    background: transparent;
+    color: $red-600;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+        text-decoration: underline;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $red-600;
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+}

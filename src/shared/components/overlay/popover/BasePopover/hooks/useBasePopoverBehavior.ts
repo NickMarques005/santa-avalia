@@ -28,6 +28,7 @@ export const useBasePopoverBehavior = ({
     y,
     strategy,
     placement: resolvedPlacement,
+    availableSize,
     update,
     setFloatingRef,
     floatingRef,
@@ -38,12 +39,9 @@ export const useBasePopoverBehavior = ({
     autoPosition,
   });
 
-  const { maxHeight: calculatedMaxHeight, maxWidth: calculatedMaxWidth, contentWidth } = usePopoverDimensions({
-    x,
-    y,
-    placement: resolvedPlacement ?? placement,
+  const { maxHeight: calculatedMaxHeight, maxWidth: calculatedMaxWidth } = usePopoverDimensions({
+    availableSize,
     maxWidth,
-    floatingRef,
   });
 
   // Resolve o maxHeight final: se ambos existem, usa o menor
@@ -86,6 +84,6 @@ export const useBasePopoverBehavior = ({
     update,
     floatingRef,
     referenceRef,
-    dimensions: { maxHeight: resolvedMaxHeight, maxWidth: calculatedMaxWidth, contentWidth },
+    dimensions: { maxHeight: resolvedMaxHeight, maxWidth: calculatedMaxWidth },
   } as const;
 };

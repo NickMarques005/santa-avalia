@@ -4,20 +4,23 @@ import { getActivityEntityTypeLabel } from "../constants/activityEntityType.conf
 
 /**
  * Unicidade de leitura por tipo:
- * - app/user: têm isRead persistido por usuário
- * - event: usa o watermark (lastSeenAt) global, igual à página de evento
+ * - user: isRead persistido por usuário
+ * - event/app: usam o mesmo watermark global (lastSeenAt) — AppActivity não
+ *   tem isRead próprio, é lido via ActivityLastSeen(scope:"global") igual a
+ *   EventActivity (RDN Activities §3/§8).
  */
 export function isMyActivityUnread(
   activity: Activity,
   lastSeen: ActivityLastSeen | null,
 ): boolean {
-  if (activity.activityType === "app" || activity.activityType === "user") {
+  if (activity.activityType === "user") {
     return !activity.isRead;
   }
 
-  // event
+  // event / app
   if (!lastSeen) return true;
   if (lastSeen.unmarkedActivityIds?.includes(activity.id)) return true;
+  if (lastSeen.readActivityIds?.includes(activity.id)) return false;
   return new Date(activity.createdAt).getTime() > new Date(lastSeen.lastSeenAt).getTime();
 }
 
@@ -63,13 +66,4 @@ export function downloadMyActivitiesCSV(activities: Activity[], filename = "minh
     link.click();
     document.body.removeChild(link);
   }
-}
-
-export function countActivitiesByEntityType(activities: Activity[]): Record<string, number> {
-  const counts: Record<string, number> = {};
-  activities.forEach((a) => {
-    const type = a.entity?.type ?? "default";
-    counts[type] = (counts[type] || 0) + 1;
-  });
-  return counts;
 }

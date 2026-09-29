@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { FormQuestionType } from "@/features/form/types/form-question-config.types";
+import { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
 
 export interface UseFormDropFieldBehaviorReturn {
   /**
@@ -13,6 +14,16 @@ export interface UseFormDropFieldBehaviorReturn {
     fieldType: string,
     targetSectionId?: string,
     targetItemId?: string,
+  ) => void;
+  /**
+   * Adiciona um campo logo após o item atualmente selecionado (usado pela
+   * ToolboxTopBar mobile, que não tem drag & drop). Se a seleção for uma
+   * seção, adiciona no final dela; se for um item de conteúdo, adiciona
+   * logo depois dele; sem seleção, cai para o final da última seção.
+   */
+  handleAddFieldAfterSelection: (
+    fieldType: string,
+    selection: SelectedBuilderItem | null,
   ) => void;
 }
 
@@ -130,5 +141,70 @@ export const useFormDropFieldBehavior = (): UseFormDropFieldBehaviorReturn => {
     ],
   );
 
-  return { handleDropField };
+  /**
+   * Adiciona um campo logo após o item selecionado (fluxo mobile, sem
+   * drag & drop). Ver JSDoc em UseFormDropFieldBehaviorReturn.
+   */
+  const handleAddFieldAfterSelection = useCallback(
+    (fieldType: string, selection: SelectedBuilderItem | null) => {
+      let targetSectionId: string | undefined;
+      let afterItemId: string | undefined;
+
+      if (selection) {
+        if (selection.type === "section") {
+          targetSectionId = selection.id;
+        } else if (selection.sectionId) {
+          targetSectionId = selection.sectionId;
+          afterItemId = selection.id;
+        }
+      }
+
+      if (!targetSectionId) {
+        const lastSection = sections[sections.length - 1];
+        if (!lastSection) {
+          console.warn("[Add Field Mobile] No sections available");
+          return;
+        }
+        targetSectionId = lastSection.id;
+      }
+
+      const addContentAfterOrEnd = (
+        addFn: (sectionId: string, order?: number) => void,
+        addAfterFn: (sectionId: string, afterItemId: string) => void,
+      ) => {
+        if (afterItemId) {
+          addAfterFn(targetSectionId!, afterItemId);
+        } else {
+          addFn(targetSectionId!);
+        }
+      };
+
+      if (fieldType === "title-description") {
+        addContentAfterOrEnd(addTitleDescription, addTitleDescriptionAfter);
+        return;
+      }
+
+      if (fieldType === "image") {
+        addContentAfterOrEnd(addImage, addImageAfter);
+        return;
+      }
+
+      const questionType = fieldType as FormQuestionType;
+      addContentAfterOrEnd(
+        (sId, order) => addQuestion(sId, questionType, order),
+        (sId, afterId) => addQuestionAfter(sId, afterId, questionType),
+      );
+    },
+    [
+      sections,
+      addQuestion,
+      addQuestionAfter,
+      addTitleDescription,
+      addTitleDescriptionAfter,
+      addImage,
+      addImageAfter,
+    ],
+  );
+
+  return { handleDropField, handleAddFieldAfterSelection };
 };

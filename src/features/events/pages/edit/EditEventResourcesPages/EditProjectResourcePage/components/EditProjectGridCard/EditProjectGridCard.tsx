@@ -1,10 +1,20 @@
-import React from "react";
+import React, { useState } from "react";
 import clsx from "clsx";
-import { LuPaperclip, LuClock, LuGraduationCap, LuSend } from "react-icons/lu";
+import {
+  LuPaperclip,
+  LuClock,
+  LuGraduationCap,
+  LuSend,
+  LuTriangleAlert,
+} from "react-icons/lu";
+import HoverManyInfoIconWrap from "@/shared/components/primitives/icon/HoverManyInfoIconWrap";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import HoverRevealWrapper from "@/shared/components/composition/wrapper/HoverRevealWrapper";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
+import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenceBadge";
+import { useResourcesCollaboration } from "@/features/events/contexts/edit/ResourcesCollaborationContext";
 import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
 import { formatCompactRelativeTime } from "@/shared/utils/date/formatDate";
 import {
@@ -23,17 +33,21 @@ import { getProjectPresentationLabel } from "@/features/events/helpers/getProjec
 interface EditProjectGridCardProps extends ProjectItemActionHandlers {
   project: EditProjectItem;
   onOpen?: (project: EditProjectItem) => void;
+  canManageResources?: boolean;
 }
 
 const EditProjectGridCard: React.FC<EditProjectGridCardProps> = ({
   project,
   onOpen,
+  canManageResources,
   ...handlers
 }) => {
   const publishBadge = getProjectPublishBadge(project.isPublished);
   const phaseBadge = getProjectPhaseBadge(project);
   const tag = project.compactDisciplines?.[0]?.name;
   const presentationLabel = getProjectPresentationLabel(project);
+  const hasAvatar = project.avatarUrl;
+  const [actionsMenuOpen, setActionsMenuOpen] = useState(false);
 
   const avatarMembers = project.groupMembers.map((m) => ({
     id: m.id,
@@ -41,43 +55,57 @@ const EditProjectGridCard: React.FC<EditProjectGridCardProps> = ({
     avatar: m.avatar ?? undefined,
   }));
 
-  return (
-    <div
-      className={styles.card}
-      onClick={() => onOpen?.(project)}
-      role="button"
-      tabIndex={0}
-    >
-      <div className={styles.coverWrap}>
-        <div
-          className={clsx(
-            styles.cover,
-            !project.avatarUrl && styles.coverFallback,
-          )}
-        >
-          {project.avatarUrl ? (
-            <img src={project.avatarUrl} alt={project.name} />
-          ) : (
-            <FaRegFolderOpen size={32} color="rgba(255,255,255,0.85)" />
-          )}
-        </div>
+  const { entriesByObject } = useResourcesCollaboration();
+  const presenceEntries = entriesByObject.get(project.id) ?? [];
 
-        <div className={styles.actionWrap} onClick={(e) => e.stopPropagation()}>
+  return (
+    <div className={styles.presenceWrapper}>
+      {presenceEntries.length > 0 && (
+        <ObjectPresenceBadge
+          entries={presenceEntries}
+          className={styles.presenceStack}
+        />
+      )}
+      <div
+        className={styles.card}
+        onClick={() => onOpen?.(project)}
+        role="button"
+        tabIndex={0}
+      >
+      <HoverRevealWrapper
+        className={styles.coverWrap}
+        visible={actionsMenuOpen}
+        reveal={
           <ActionDropdown
             iconOnly
-            buttonVariant="filled"
-            buttonScheme="white"
+            buttonVariant={"filled"}
+            buttonScheme={"white"}
             buttonSize="sm"
             iconSize={18}
             showChevron={false}
-            actions={getProjectItemActions(project)}
+            actions={getProjectItemActions(project, !!canManageResources)}
             onSelect={(value) =>
               handleProjectItemAction(value, project, handlers)
             }
+            onOpenChange={setActionsMenuOpen}
+            dropdownMaxWidth={300}
             ariaLabel={`Ações de ${project.name}`}
           />
+        }
+      >
+        <div
+          className={clsx(
+            styles.cover,
+            !hasAvatar && styles.coverFallback,
+          )}
+        >
+          {hasAvatar ? (
+            <img src={project.avatarUrl} alt={project.name} />
+          ) : (
+            <FaRegFolderOpen size={32} />
+          )}
         </div>
-      </div>
+      </HoverRevealWrapper>
 
       <div className={styles.body}>
         <div className={styles.contentWrap}>
@@ -85,11 +113,13 @@ const EditProjectGridCard: React.FC<EditProjectGridCardProps> = ({
             <EventResourceStatusBadge
               label={publishBadge.label}
               variant={publishBadge.variant}
+              icon={publishBadge.icon}
             />
             {phaseBadge && (
               <EventResourceStatusBadge
                 label={phaseBadge.label}
                 variant={phaseBadge.variant}
+                icon={phaseBadge.icon}
               />
             )}
             {tag && <span className={styles.tagBadge}>{tag}</span>}
@@ -100,7 +130,21 @@ const EditProjectGridCard: React.FC<EditProjectGridCardProps> = ({
             )}
           </div>
 
-          <h3 className={styles.title}>{project.name}</h3>
+          <div className={styles.titleRow}>
+            <h3 className={styles.title}>{project.name}</h3>
+            {!!project.attentionMessages?.length && (
+              <div onClick={(e) => e.stopPropagation()}>
+                <HoverManyInfoIconWrap
+                  icon={LuTriangleAlert}
+                  scheme="warning"
+                  size="sm"
+                  title="Em atenção"
+                  messages={project.attentionMessages}
+                  ariaLabel={`${project.name} está em atenção`}
+                />
+              </div>
+            )}
+          </div>
           {project.description && (
             <p className={styles.description}>{project.description}</p>
           )}
@@ -144,6 +188,7 @@ const EditProjectGridCard: React.FC<EditProjectGridCardProps> = ({
             </div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

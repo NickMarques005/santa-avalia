@@ -1,3 +1,5 @@
+import { IconType } from "react-icons";
+
 export interface ImagePlaceholderProps {
   onImageSelect: (dataUrl: string, file: File) => void;
   accept?: string;
@@ -5,7 +7,7 @@ export interface ImagePlaceholderProps {
   dragText?: string;
   clickText?: string;
   hintText?: string;
-  icon?: ReactNode;
+  icon?: IconType;
   iconSize?: number;
   iconColor?: string;
   className?: string;

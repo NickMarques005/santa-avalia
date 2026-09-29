@@ -9,12 +9,17 @@ export const useAppUserBehavior = () => {
 
   const { paginationModel, handlePaginationModelChange } =
     useAdminUserPagination({
-      resetDeps: [filters.debouncedSearch, filters.selectedCategory],
+      resetDeps: [
+        filters.debouncedSearch,
+        filters.selectedCategory,
+        filters.emailUnverifiedOnly,
+      ],
     });
 
   const service = useAdminUserManagementService({
     search: filters.debouncedSearch || undefined,
     status: filters.statusFilter,
+    isEmailVerified: filters.isEmailVerifiedFilter,
     page: paginationModel.page + 1,
     limit: paginationModel.pageSize,
   });
@@ -42,6 +47,8 @@ export const useAppUserBehavior = () => {
     setSearchQuery: filters.setSearchQuery,
     selectedCategory: filters.selectedCategory,
     setSelectedCategory: filters.setSelectedCategory,
+    emailUnverifiedOnly: filters.emailUnverifiedOnly,
+    toggleEmailUnverifiedOnly: filters.toggleEmailUnverifiedOnly,
 
     // Paginação
     paginationModel,

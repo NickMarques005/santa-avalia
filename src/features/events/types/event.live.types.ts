@@ -1,0 +1,111 @@
+import { EventPeriod, Occurrence } from "@/shared/types/features/period/period.types";
+import { EventLocation, EventStatus } from "./event.structure.types";
+import type { EventCompactMember } from "./event.view.types";
+import {
+  EventCollaborationSettings,
+  EventEvaluationSettings,
+  EventNotificationSettings,
+  EventReportsSettings,
+  EventSubmissionSettings,
+} from "./event.settings.types";
+
+// Subconjunto de EventSettings relevante para a aba "Configurações" do evento
+// em andamento (RDN Evento em Andamento §5.2) — visibility/roles/registration/
+// formBuilder/feedback ficam fora do escopo dessa superfície (edição só faz
+// sentido antes do evento começar, ou o risco de alterar no meio é alto
+// demais — ver RDN §5.2 pra justificativa por grupo).
+export interface EventLiveSettings {
+  evaluation?: EventEvaluationSettings;
+  notifications?: EventNotificationSettings;
+  submissions?: EventSubmissionSettings;
+  collaboration?: EventCollaborationSettings;
+  // Painel de pós-evento: `allowEvaluatorSelfReports` decide se o avaliador
+  // comum vê a geração restrita (RDN Relatórios §5.1) e `appearance` é o
+  // default de cor/logo do painel de geração (§7).
+  reports?: EventReportsSettings;
+}
+
+// Flags de permissão já resolvidas pro usuário logado — vêm prontas do
+// backend (RDN: "um fetch só"), nunca recalculadas no client a partir de
+// EventRolePermissionsMap (esse cálculo pertence ao contexto de Edit).
+export interface EventLivePermissions {
+  isOrganizer: boolean;
+  isUserMember: boolean;
+  canManageSettings: boolean;
+  canManageResources: boolean;
+  canGrade: boolean;
+  canExportData: boolean;
+  // Espelha EventRolePermissionsMap.canGenerateReports (RDN Relatórios §5.1),
+  // já resolvido pro usuário logado — controla a seção de relatórios do
+  // painel de pós-evento.
+  canGenerateReports: boolean;
+}
+
+export interface EventLiveDashboardStats {
+  totalScheduledEvaluations: number;
+  completedCount: number;
+  pendingCount: number;
+  inProgressCount: number;
+  notEvaluatedCount: number;
+  noShowCount: number;
+  // Projetos do evento cujas avaliações (todos os vínculos form×projeto, em
+  // todas as sessões) estão 100% concluídas — o total de projetos vem de
+  // EventLiveData.projectCount.
+  evaluatedProjectCount: number;
+  // Avaliadores únicos com pelo menos uma avaliação no evento — alimenta o
+  // card "Total de avaliadores" do painel de pós-evento.
+  evaluatorCount: number;
+}
+
+// Estatísticas do usuário logado — alimenta o painel de encerramento (RDN
+// §4.3) sem precisar de um fetch adicional no momento da transição.
+export interface EventLiveUserStats {
+  evaluationsCompletedByUser: number;
+  projectsEvaluatedByUser: number;
+}
+
+// Espelha EventViewData (event.view.types.ts), mas para o modo "ao vivo":
+// tudo que o header + as abas Geral/Projetos/Avaliações/Configurações
+// precisam, resolvido num único fetch — nada aqui deveria exigir uma
+// segunda chamada só para renderizar a casca da página.
+export interface EventLiveData {
+  id: string;
+  name: string;
+  slug: string;
+  shortDescription?: string | null;
+  description?: string | null;
+  status: EventStatus;
+  imageUrl?: string | null;
+  period?: EventPeriod | null;
+  location?: EventLocation | null;
+  effectiveStartAt?: string | null;
+  effectiveEndAt?: string | null;
+
+  memberCount: number;
+  projectCount: number;
+  // Prévia dos membros (não a lista completa — o total é memberCount), pra
+  // renderizar AvatarGroup sem um fetch extra.
+  members: EventCompactMember[];
+  // "Membros ativos agora" (RDN §3.1.1) — snapshot inicial da presença, mesmo
+  // shape de EventPresenceUpdatePayload (onlineCount/onlineMembers). Mocado
+  // por enquanto; no futuro alimentado pela room event:{id} do socket.
+  activeNowCount: number;
+  onlineMembers: EventCompactMember[];
+
+  occurrences: Occurrence[];
+
+  settings?: EventLiveSettings;
+  permissions: EventLivePermissions;
+  dashboard: EventLiveDashboardStats;
+  userStats: EventLiveUserStats;
+
+  // Marcos do ciclo de vida — alimentam a "Jornada do Evento" da aba Geral.
+  // startedAt/completedAt são o momento real da transição de status (não o
+  // horário planejado de effectiveStartAt/effectiveEndAt).
+  publishedAt?: string | null;
+  startedAt?: string | null;
+  completedAt?: string | null;
+
+  createdAt: string;
+  updatedAt: string;
+}

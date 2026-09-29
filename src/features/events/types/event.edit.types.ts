@@ -1,14 +1,9 @@
 import { AcademicEvent } from "./event.types";
-import { EventViewPresence } from "./event.view.types";
 
-// Agregado consumido pela página de edição do evento.
-//
-// Duas fontes:
-//   event:    GET /events/:slug   - entidade canônica + campos computados (setup, members)
-//   presence: socket / polling    - dados real-time (online, projetos, forms em edição)
-//
-
+// Agregado consumido pela página de edição do evento. Presença online (quem
+// está no evento agora) não faz parte disso — vem de useEventPresence()
+// (EditEventSocketContext), que já mantém sua própria assinatura em tempo
+// real na room event:{id}.
 export interface CurrentEventEditData {
   event: AcademicEvent;
-  presence?: EventViewPresence | null;
 }

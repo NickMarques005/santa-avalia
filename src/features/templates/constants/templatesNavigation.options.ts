@@ -4,7 +4,6 @@ import {
 } from "@/features/templates/constants/desktopTemplatesTab.options";
 import { NavigationCardOption } from "@/shared/types/components/navigation-card.types";
 
-// Cores por tab
 const templatesTabColors: Record<TemplatesTabType, string> = {
   forms: "#d62828",
   disciplines: "#7c3aed",
@@ -15,6 +14,6 @@ export const templatesNavigationOptions: NavigationCardOption<TemplatesTabType>[
   desktopTemplatesTabOptions.map((tab) => ({
     value: tab.value,
     label: tab.label,
-    icon: tab.icon,
+    illustration: tab.illustration,
     color: templatesTabColors[tab.value],
   }));

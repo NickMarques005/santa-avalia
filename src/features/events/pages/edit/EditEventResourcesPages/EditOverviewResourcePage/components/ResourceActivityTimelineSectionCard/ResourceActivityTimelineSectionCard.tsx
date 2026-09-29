@@ -18,14 +18,14 @@ import { LuActivity } from "react-icons/lu";
 import { withDefinedOnly } from "@/shared/utils/composition/withDefinedOnly";
 
 interface ResourceActivityTimelineSectionCardProps {
-  eventStartAt?: string;
+  eventId: string;
 }
 
 const ResourceActivityTimelineSectionCard: React.FC<
   ResourceActivityTimelineSectionCardProps
-> = ({ eventStartAt }) => {
+> = ({ eventId }) => {
   const { points, total, period, periodLabel, setPeriod } =
-    useResourceActivityTimeline("last7days", eventStartAt);
+    useResourceActivityTimeline(eventId, "last7days");
 
   return (
     <PageSectionCard
@@ -97,6 +97,7 @@ const ResourceActivityTimelineSectionCard: React.FC<
                     strokeWidth: 1,
                     strokeDasharray: "4 3",
                   }}
+                  wrapperStyle={{ zIndex: 1300 }}
                 />
                 <Area
                   type="monotone"

@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-import { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
 import {
   FORM_STATS_CONFIG,
   FormStatKey,
 } from "../constants/formStats.constants";
+import { FormStatusCounts } from "./useFormStatusCounts";
 
 export interface FormStatResult {
   key: FormStatKey;
@@ -12,23 +12,14 @@ export interface FormStatResult {
   value: number;
 }
 
-export const useFormStats = (forms: EditFormItem[]): FormStatResult[] => {
+// Recebe os totais já calculados (useFormStatusCounts, 3 buscas leves via
+// API) — não conta mais a partir de um array de forms em memória, já que a
+// listagem principal é paginada server-side.
+export const useFormStats = (counts: FormStatusCounts): FormStatResult[] => {
   return useMemo(() => {
-    const total = forms.length;
-    const published = forms.filter((f) => f.status === "published").length;
-    const draft = forms.filter((f) => f.status === "draft").length;
-    const archived = forms.filter((f) => f.status === "archived").length;
-
-    const valueByKey: Record<FormStatKey, number> = {
-      total,
-      published,
-      draft,
-      archived,
-    };
-
     return FORM_STATS_CONFIG.map((config) => ({
       ...config,
-      value: valueByKey[config.key],
+      value: counts[config.key],
     }));
-  }, [forms]);
+  }, [counts]);
 };

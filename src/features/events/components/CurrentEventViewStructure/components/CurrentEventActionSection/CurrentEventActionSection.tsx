@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import styles from "./CurrentEventActionSection.module.scss";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
@@ -9,37 +9,35 @@ import { TbChevronLeft } from "react-icons/tb";
 import { FaUserPlus } from "react-icons/fa6";
 import clsx from "clsx";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
-import { LuBookmark, LuHeart, LuShare2 } from "react-icons/lu";
-
-type SecondaryActionValue = "like" | "save" | "share";
-
-const SECONDARY_ACTIONS: ActionDropdownOption<SecondaryActionValue>[] = [
-  { value: "like", label: "Curtir evento", icon: LuHeart },
-  { value: "save", label: "Salvar evento", icon: LuBookmark },
-  { value: "share", label: "Compartilhar", icon: LuShare2 },
-];
+import { LuShare2 } from "react-icons/lu";
+import { IoBookmark, IoBookmarkOutline } from "react-icons/io5";
+import type { CurrentEventSecondaryAction } from "../../hooks/useCurrentEventViewActions";
 
 const CurrentEventActionSection: React.FC<CurrentEventActionSectionProps> = ({
   isLoading,
-  onJoin,
-  onLike,
-  onShare,
-  onSave,
+  primaryAction,
+  onSecondaryAction,
+  isSaved,
 }) => {
-  const { hardNavigateToEventsRoot } = useEventNavigation();
+  const { navigateToEventsRoot } = useEventNavigation();
   const { isTabletLargeDown } = useResponsive();
+
+  const secondaryActions = useMemo<
+    ActionDropdownOption<CurrentEventSecondaryAction>[]
+  >(
+    () => [
+      {
+        value: "save",
+        label: isSaved ? "Remover dos salvos" : "Salvar evento",
+        icon: isSaved ? IoBookmark : IoBookmarkOutline,
+      },
+      { value: "share", label: "Compartilhar", icon: LuShare2 },
+    ],
+    [isSaved],
+  );
 
   // no mobile vira row com ícones
   const isMobile = isTabletLargeDown;
-
-  const handleSecondary = (value: SecondaryActionValue) => {
-    const actions: Record<SecondaryActionValue, (() => void) | undefined> = {
-      like: onLike,
-      save: onSave,
-      share: onShare,
-    };
-    actions[value]?.();
-  };
 
   return (
     <div className={styles.actionsSection}>
@@ -50,7 +48,7 @@ const CurrentEventActionSection: React.FC<CurrentEventActionSectionProps> = ({
           variant="outline"
           scheme="white"
           leftIcon={TbChevronLeft}
-          onClick={hardNavigateToEventsRoot}
+          onClick={() => navigateToEventsRoot()}
           width={isMobile ? undefined : "100%"}
           iconOnly={isMobile}
         >
@@ -58,27 +56,29 @@ const CurrentEventActionSection: React.FC<CurrentEventActionSectionProps> = ({
         </Button>
 
         <div className={styles.mainActions}>
-          <Button
-            variant="filled"
-            scheme="white"
-            leftIcon={FaUserPlus}
-            onClick={onJoin}
-            disabled={isLoading}
-            loading={isLoading}
-            width={isMobile ? undefined : "100%"}
-            iconOnly={isMobile}
-          >
-            Participar
-          </Button>
+          {primaryAction.visible && (
+            <Button
+              variant="filled"
+              scheme="white"
+              leftIcon={FaUserPlus}
+              onClick={primaryAction.onClick}
+              disabled={isLoading}
+              loading={isLoading}
+              width={isMobile ? undefined : "100%"}
+              iconOnly={isMobile}
+            >
+              {primaryAction.label}
+            </Button>
+          )}
 
-          <ActionDropdown<SecondaryActionValue>
+          <ActionDropdown<CurrentEventSecondaryAction>
             label="Mais ações"
             buttonVariant="outline"
             buttonScheme="white"
             dropdownVariant="light"
-            actions={SECONDARY_ACTIONS}
-            onSelect={handleSecondary}
-            dropdownMaxWidth={200}
+            actions={secondaryActions}
+            onSelect={onSecondaryAction}
+            dropdownMaxWidth={280}
             iconOnly={isMobile}
             showChevron={!isMobile}
             containerDropdownStyle={isMobile ? undefined : { width: "100%" }}

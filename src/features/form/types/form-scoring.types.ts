@@ -17,6 +17,7 @@ export interface WeightItem {
   id: string;
   enabled: boolean;
   percentage: number; // 0-100
+  manuallySetAt?: number; // timestamp: presente quando o valor foi fixado manualmente pelo usuário (trava na redistribuição automática)
 }
 
 /**
@@ -27,6 +28,7 @@ export interface QuestionWeight {
   percentage: number; // 0-100 (% dentro da seção)
   maxPoints: number; // calculado automaticamente
   scoringType: QuestionScoringType;
+  manuallySetAt?: number; // timestamp: presente quando o valor foi fixado manualmente pelo usuário (trava na redistribuição automática)
 }
 
 /**
@@ -54,6 +56,7 @@ export interface SectionWeight {
   enabled: boolean;
   percentage: number; // 0-100 (% do formulário)
   maxPoints: number; // calculado automaticamente
+  manuallySetAt?: number; // timestamp: presente quando o valor foi fixado manualmente pelo usuário (trava na redistribuição automática)
 }
 
 // RUBRICAS
@@ -65,8 +68,7 @@ export interface RubricLevel {
   id: string;
   label: string; // Ex: "Excelente", "Bom", "Regular"
   description: string; // Descrição detalhada
-  minPoints: number; // Faixa mínima
-  maxPoints: number; // Faixa máxima
+  points: number; // Pontuação fixa atribuída ao selecionar este nível
   order: number;
 }
 
@@ -130,6 +132,10 @@ export const DEFAULT_QUESTION_RUBRIC: QuestionRubric = {
 /**
  * Gera template de rubrica acadêmica padrão (4 níveis).
  *
+ * Cada nível vale uma pontuação FIXA (não uma faixa): o nível mais alto
+ * sempre vale o `maxPoints` da questão (quem "gabarita" tira 100%) e o
+ * mais baixo sempre vale 0.
+ *
  * @param maxPoints - Pontuação máxima da questão
  * @param baseId - ID base para gerar ids estáveis (ex: questionId).
  *                 Se não fornecido, usa timestamp — adequado apenas para
@@ -146,32 +152,28 @@ export function generateDefaultRubricLevels(
       id: `${prefix}-level-0`,
       label: "Excelente",
       description: "Supera as expectativas",
-      minPoints: Math.round(maxPoints * 0.85 * 100) / 100,
-      maxPoints: maxPoints,
+      points: maxPoints,
       order: 0,
     },
     {
       id: `${prefix}-level-1`,
       label: "Bom",
       description: "Atende as expectativas",
-      minPoints: Math.round(maxPoints * 0.7 * 100) / 100,
-      maxPoints: Math.round(maxPoints * 0.84 * 100) / 100,
+      points: Math.round(maxPoints * 0.7 * 100) / 100,
       order: 1,
     },
     {
       id: `${prefix}-level-2`,
       label: "Regular",
       description: "Atende parcialmente",
-      minPoints: Math.round(maxPoints * 0.5 * 100) / 100,
-      maxPoints: Math.round(maxPoints * 0.69 * 100) / 100,
+      points: Math.round(maxPoints * 0.5 * 100) / 100,
       order: 2,
     },
     {
       id: `${prefix}-level-3`,
       label: "Insuficiente",
       description: "Não atende as expectativas",
-      minPoints: 0,
-      maxPoints: Math.round(maxPoints * 0.49 * 100) / 100,
+      points: 0,
       order: 3,
     },
   ];

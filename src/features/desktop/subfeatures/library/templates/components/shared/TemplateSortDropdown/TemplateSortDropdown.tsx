@@ -1,18 +1,16 @@
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import { TemplateSortDropdownProps } from "./types";
-import {
-  templateSortDropdownOptions,
-  TemplateSortType,
-} from "@/features/templates/constants/templateSortDropdown.options";
+import { LegacyTemplateSortType } from "@/features/templates/types/template-mock-sort.types";
+import { legacyTemplateSortOptions } from "@/features/templates/constants/legacyTemplateSort.options";
 
 const TemplateSortDropdown = ({
   selected,
   onChange,
 }: TemplateSortDropdownProps) => {
   return (
-    <SelectDropdown<TemplateSortType>
+    <SelectDropdown<LegacyTemplateSortType>
       labelText="Ordenar por"
-      options={templateSortDropdownOptions}
+      options={legacyTemplateSortOptions}
       selected={selected}
       onChange={onChange}
       placeholder="Ordenar"

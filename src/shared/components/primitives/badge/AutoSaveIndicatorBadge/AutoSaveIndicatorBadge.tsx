@@ -1,6 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import { motion, AnimatePresence } from "framer-motion";
+import { LuLoader, LuCheck, LuCircleAlert } from "react-icons/lu";
 import styles from "./AutoSaveIndicatorBadge.module.scss";
 import { AutoSaveIndicatorBadgeProps } from "./types";
 const AutoSaveIndicatorBadge: React.FC<AutoSaveIndicatorBadgeProps> = ({
@@ -18,21 +19,21 @@ const AutoSaveIndicatorBadge: React.FC<AutoSaveIndicatorBadgeProps> = ({
     switch (status) {
       case "saving":
         return {
-          icon: "LuLoader2" as const,
+          icon: LuLoader,
           text: "Salvando",
           color: "#6b7280",
           spinning: true
         };
       case "saved":
         return {
-          icon: "LuCheck" as const,
+          icon: LuCheck,
           text: "Salvo",
           color: "#22c55e",
           spinning: false
         };
       case "error":
         return {
-          icon: "LuAlertCircle" as const,
+          icon: LuCircleAlert,
           text: "Erro ao salvar",
           color: "#ef4444",
           spinning: false

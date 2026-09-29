@@ -18,6 +18,8 @@ interface EventResourcesColumnsHandlers extends ResourceItemActionHandlers {
   onToggleSelect?: (id: string) => void;
   onTogglePageSelection?: () => void;
   isPageFullySelected?: boolean;
+  // gate de editar/duplicar/excluir na linha (ver getResourceItemActions)
+  canManageResources?: boolean;
 }
 
 export const getEventResourcesColumns = (
@@ -77,7 +79,10 @@ export const getEventResourcesColumns = (
           buttonScheme="neutral"
           buttonSize="md"
           showChevron={false}
-          actions={getResourceItemActions(params.row)}
+          actions={getResourceItemActions(
+            params.row,
+            !!handlers?.canManageResources,
+          )}
           onSelect={(value) =>
             handleResourceItemAction(value, params.row, handlers)
           }

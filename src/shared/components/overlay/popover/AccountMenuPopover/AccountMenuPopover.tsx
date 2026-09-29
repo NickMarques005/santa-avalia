@@ -43,7 +43,9 @@ const AccountMenuPopover: React.FC<AccountMenuPopoverProps> = ({
           <span className={styles.email}>{email || "email@dominio.com"}</span>
         </div>
 
-        <div className={clsx(styles.iconContainer, isAdmin && styles.customAdmin)}>
+        <div
+          className={clsx(styles.iconContainer, isAdmin && styles.customAdmin)}
+        >
           {avatarUri ? (
             <img src={avatarUri} alt="Avatar" className={styles.avatar} />
           ) : (
@@ -57,63 +59,67 @@ const AccountMenuPopover: React.FC<AccountMenuPopoverProps> = ({
           <div className={styles.roleSection}>
             <span className={styles.roleLabel}>Cargo Atual</span>
             <div className={`${styles.roleTag} ${styles[userRole]}`}>
-              {userRole.charAt(0).toUpperCase() + userRole.slice(1)}
+              <h3>{userRole.charAt(0).toUpperCase() + userRole.slice(1)}</h3>
             </div>
           </div>
         )}
 
         <nav className={styles.optionsGroup} role="menu">
-          {accountPopoverOptions.map(({ key, name: label, icon: Icon, path, hasDivider }) => {
-            const content = (
-              <>
-                <div className={styles.optionIcon}>
-                  {Icon && <Icon size={22} color="#333" />}
-                </div>
-                <div className={styles.optionLabel}>{label}</div>
-              </>
-            );
+          {accountPopoverOptions.map(
+            ({ key, name: label, icon: Icon, path, hasDivider }) => {
+              const content = (
+                <>
+                  <div className={styles.optionIcon}>
+                    {Icon && <Icon size={22} color="#333" />}
+                  </div>
+                  <div className={styles.optionLabel}>{label}</div>
+                </>
+              );
 
-            const element = path ? (
-              key === "profile" && username ? (
-                <NavLink
-                  to={profileViewPath(username.startsWith("@") ? username.slice(1) : username)}
-                  className={styles.option}
-                  onClick={onClose}
-                  role="menuitem"
-                  aria-label={label}
-                >
-                  {content}
-                </NavLink>
+              const element = path ? (
+                key === "profile" && username ? (
+                  <NavLink
+                    to={profileViewPath(
+                      username.startsWith("@") ? username.slice(1) : username,
+                    )}
+                    className={styles.option}
+                    onClick={onClose}
+                    role="menuitem"
+                    aria-label={label}
+                  >
+                    {content}
+                  </NavLink>
+                ) : (
+                  <NavLink
+                    to={path}
+                    className={styles.option}
+                    onClick={onClose}
+                    role="menuitem"
+                    aria-label={label}
+                  >
+                    {content}
+                  </NavLink>
+                )
               ) : (
-                <NavLink
-                  to={path}
+                <button
+                  type="button"
                   className={styles.option}
-                  onClick={onClose}
+                  onClick={() => handlePopoverOptionClick(key)}
                   role="menuitem"
                   aria-label={label}
                 >
                   {content}
-                </NavLink>
-              )
-            ) : (
-              <button
-                type="button"
-                className={styles.option}
-                onClick={() => handlePopoverOptionClick(key)}
-                role="menuitem"
-                aria-label={label}
-              >
-                {content}
-              </button>
-            );
+                </button>
+              );
 
-            return (
-              <React.Fragment key={key}>
-                {hasDivider && <BaseDivider margin={"0.5rem 0"} />}
-                {element}
-              </React.Fragment>
-            );
-          })}
+              return (
+                <React.Fragment key={key}>
+                  {hasDivider && <BaseDivider margin={"0.5rem 0"} />}
+                  {element}
+                </React.Fragment>
+              );
+            },
+          )}
         </nav>
       </div>
     </BasePopover>

@@ -362,7 +362,6 @@ const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({
       className={clsx(
         styles.responseRenderer,
         `theme-${themeColor}`,
-        "theme-canvas-bg",
         className,
       )}
     >

@@ -1,0 +1,30 @@
+.membersRow {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.membersLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.variant-light {
+    color: rgba(74, 15, 26, 0.85);
+}
+
+.variant-dark {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.variant-neutral {
+    color: rgba(74, 15, 26, 0.85);
+}

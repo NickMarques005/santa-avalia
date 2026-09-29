@@ -34,6 +34,7 @@ import { createThemeSlice, resetThemeSlice } from "./slices/theme.slice";
 import { createSettingsSlice, resetSettingsSlice } from "./slices/settings.slice";
 import { createDisplacementSlice } from "./slices/displacement.slice";
 import { createScoringSlice, resetScoringSlice } from "./slices/scoring.slice";
+import { createVersioningActions } from "./actions/versioning.actions";
 
 // Factory para criação do Form Builder Store
 const createFormBuilderStore: StateCreator<FormBuilderStore, [], []> = (
@@ -61,6 +62,7 @@ const createFormBuilderStore: StateCreator<FormBuilderStore, [], []> = (
   const persistenceActions = createPersistenceActions(set, get, store);
   const validationActions = createValidationActions(set, get, store);
   const editActions = createEditActions(set, get, store);
+  const versioningActions = createVersioningActions(set, get, store);
 
   // Lifecycle actions
   const lifecycleActions: LifecycleActions = {
@@ -117,6 +119,7 @@ const createFormBuilderStore: StateCreator<FormBuilderStore, [], []> = (
     ...validationActions,
     ...lifecycleActions,
     ...editActions,
+    ...versioningActions,
   } as FormBuilderStore;
 };
 

@@ -1,23 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  EventActivity,
-  EventActivityScope,
-} from "@/features/activities/types/activity.types";
-import type { ActivityLastSeen } from "@/features/activities/types/activity-last-seen.types";
+import { EventActivityScope } from "@/features/activities/types/activity.types";
 import useFilter from "@/shared/hooks/controls/useFilter";
 import useSorter from "@/shared/hooks/controls/useSorter";
 import { useViewToggle } from "@/shared/hooks/controls/useViewToggle";
-import { countActivitiesByScope } from "../helpers/activityGrouping";
 import { RenderViewType } from "@/shared/types/controls/view.types";
-import {
-  filterActivitiesByDateRange,
-  sortActivitiesByDate,
-} from "../helpers/event-activity.helpers";
-import {
-  countUnreadEventActivities,
-  isEventActivityUnread,
-} from "@/features/activities/helpers/activityLastSeen.helpers";
+import { resolvePeriodUnitInterval } from "@/features/activities/helpers/activityPeriod.helpers";
 import type { ActivityPeriodUnit } from "@/features/activities/constants/activity-period-unit.options";
+import type { ActivitySortOrder } from "@/features/activities/services/activity.dto.types";
+import { useGetEventActivityStats } from "@/features/activities/services/useGetEventActivityStats.api";
 
 const PERIOD_UNIT_VALUES: ActivityPeriodUnit[] = [
   "day",
@@ -27,8 +17,6 @@ const PERIOD_UNIT_VALUES: ActivityPeriodUnit[] = [
   "year",
 ];
 
-type SortOrder = "recent" | "oldest";
-
 interface UseEventActivityControlsOptions {
   initialPeriodUnit?: ActivityPeriodUnit;
   initialIsRangeActive?: boolean;
@@ -36,12 +24,15 @@ interface UseEventActivityControlsOptions {
   initialShowUnreadOnly?: boolean;
   initialView?: RenderViewType;
   storageKeyPrefix?: string | null;
-  activityLastSeen?: ActivityLastSeen | null;
 }
 
+// Dono do estado de UI dos filtros (período/scope/não-lidas/ordenação/view)
+// + dos contadores agregados (stats endpoint, não mais contados sobre um
+// array carregado inteiro). Os parâmetros resolvidos (startDate/endDate/
+// scope/unreadOnly/sort) são o que a página passa a useGetEventActivities —
+// este hook não filtra nada em memória.
 export function useEventActivityControls(
-  activities: EventActivity[],
-  searchTerm: string,
+  eventId: string,
   options: UseEventActivityControlsOptions = {},
 ) {
   const {
@@ -51,7 +42,6 @@ export function useEventActivityControls(
     initialShowUnreadOnly = false,
     initialView = "list",
     storageKeyPrefix = null,
-    activityLastSeen = null,
   } = options;
 
   const periodUnitFilter = useFilter<ActivityPeriodUnit>({
@@ -61,15 +51,11 @@ export function useEventActivityControls(
     allowUndefined: false,
   });
 
-  const [isRangeActive, setIsRangeActive] =
-    useState<boolean>(initialIsRangeActive);
+  const [isRangeActive, setIsRangeActive] = useState<boolean>(initialIsRangeActive);
 
-  // "Não lidas" — eixo independente de scope/período, igual isRangeActive:
-  // não é uma opção dentro de outro filtro, é um toggle próprio que corta
-  // por cima de tudo o resto (aplicado por último, depois de scope+busca).
-  const [showUnreadOnly, setShowUnreadOnly] = useState<boolean>(
-    initialShowUnreadOnly,
-  );
+  // "Não lidas" — eixo independente de scope/período: um toggle próprio,
+  // não uma opção dentro de outro filtro.
+  const [showUnreadOnly, setShowUnreadOnly] = useState<boolean>(initialShowUnreadOnly);
 
   const scopeFilterHook = useFilter<EventActivityScope | "all">({
     initialValue: initialScope,
@@ -77,16 +63,14 @@ export function useEventActivityControls(
     allowUndefined: false,
   });
 
-  const sorterHook = useSorter<SortOrder>({
+  const sorterHook = useSorter<ActivitySortOrder>({
     initialValue: "recent",
     allowedValues: ["recent", "oldest"],
     storageKey: storageKeyPrefix ? `${storageKeyPrefix}:sort` : null,
     allowUndefined: false,
   });
 
-  const viewToggle = useViewToggle<RenderViewType>({
-    initialValue: initialView,
-  });
+  const viewToggle = useViewToggle<RenderViewType>({ initialValue: initialView });
 
   const [anchorDate, setAnchorDate] = useState<Date>(new Date());
 
@@ -94,60 +78,16 @@ export function useEventActivityControls(
     setAnchorDate(new Date());
   }, [periodUnitFilter.selected, isRangeActive]);
 
-  const byDateRange = useMemo(
-    () =>
-      filterActivitiesByDateRange(
-        activities,
-        periodUnitFilter.selected,
-        anchorDate,
-        isRangeActive,
-      ),
-    [activities, periodUnitFilter.selected, anchorDate, isRangeActive],
-  );
+  const { startDate, endDate } = useMemo(() => {
+    if (!isRangeActive) return { startDate: undefined, endDate: undefined };
+    const interval = resolvePeriodUnitInterval(periodUnitFilter.selected, anchorDate);
+    return { startDate: interval.start.toISOString(), endDate: interval.end.toISOString() };
+  }, [isRangeActive, periodUnitFilter.selected, anchorDate]);
 
-  const scopeCounts = useMemo(
-    () => countActivitiesByScope(byDateRange),
-    [byDateRange],
-  );
-
-  const byScope = useMemo(() => {
-    if (scopeFilterHook.selected === "all") return byDateRange;
-    return byDateRange.filter((a) => a.scope === scopeFilterHook.selected);
-  }, [byDateRange, scopeFilterHook.selected]);
-
-  const bySearch = useMemo(() => {
-    const term = searchTerm.trim().toLowerCase();
-    if (!term) return byScope;
-    return byScope.filter(
-      (a) =>
-        a.message.toLowerCase().includes(term) ||
-        a.actor?.name?.toLowerCase().includes(term) ||
-        a.entity?.label?.toLowerCase().includes(term),
-    );
-  }, [byScope, searchTerm]);
-
-  // Total de não lidas no recorte atual (período+scope+busca), ANTES de
-  // aplicar o próprio toggle — é o número que o botão "Não lidas" mostra,
-  // então precisa existir mesmo quando o toggle está desligado. Calculado
-  // via watermark (activityLastSeen), não mais via campo isRead.
-  const unreadInScopeCount = useMemo(
-    () => countUnreadEventActivities(bySearch, activityLastSeen),
-    [bySearch, activityLastSeen],
-  );
-
-  const byUnread = useMemo(() => {
-    if (!showUnreadOnly) return bySearch;
-    return bySearch.filter((a) => isEventActivityUnread(a, activityLastSeen));
-  }, [bySearch, showUnreadOnly, activityLastSeen]);
-
-  const filteredActivities = useMemo(
-    () =>
-      sortActivitiesByDate(
-        byUnread,
-        sorterHook.selected === "recent" ? "desc" : "asc",
-      ),
-    [byUnread, sorterHook.selected],
-  );
+  const { data: stats } = useGetEventActivityStats(eventId);
+  const scopeCounts = stats?.byScope ?? {};
+  const totalInTimeRange = stats?.total ?? 0;
+  const unreadInScopeCount = stats?.unread ?? 0;
 
   return {
     periodUnit: periodUnitFilter.selected,
@@ -166,7 +106,8 @@ export function useEventActivityControls(
     view: viewToggle.selected ?? "list",
     setView: viewToggle.onChange,
     scopeCounts,
-    totalInTimeRange: byDateRange.length,
-    filteredActivities,
+    totalInTimeRange,
+    startDate,
+    endDate,
   };
 }

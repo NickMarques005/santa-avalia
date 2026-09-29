@@ -3,19 +3,19 @@ import clsx from "clsx";
 import pageStyles from "../EditEventPages.module.scss";
 import styles from "./EditEventGeneralPage.module.scss";
 
-import { mockEditEventActivities } from "@/shared/mocks/editEventActivitiesMockData";
 import {
   mockEventTaskStatuses,
   mockEventTimeline,
-  mockPendingTasks,
   mockProjectDistribution,
 } from "@/shared/mocks/editEventMockData";
 import { EVENT_SETUP_TASKS } from "@/features/events/constants/eventMainTasks.constants";
 
-import { useCurrentEvent } from "@/features/events/contexts/CurrentEventContext";
-import { useUser } from "@/app/contexts/global/user/UserContext";
+import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useActivityLastSeen } from "@/features/activities/hooks/useActivityLastSeen";
-import { countUnreadEventActivities } from "@/features/activities/helpers/activityLastSeen.helpers";
+import { useGetEventActivities } from "@/features/activities/services/useGetEventActivities.api";
+import { useGetEventActivityStats } from "@/features/activities/services/useGetEventActivityStats.api";
+import { useGetEventTasks } from "@/features/tasks/services/useGetEventTasks.api";
+import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
 
 import HeaderEventBanner from "./components/HeaderEventBanner";
 import EventResourceGridSection from "./components/EventResourceGridSection";
@@ -32,21 +32,36 @@ import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 const PHASES = [1, 2, 3, 4] as const;
 
 const EditEventGeneralPage: React.FC = () => {
-  const { currentEvent } = useCurrentEvent();
-  const { user } = useUser();
+  const { currentEvent } = useCurrentEditEvent();
   const { isLaptopDown } = useResponsive();
+  const { navigateToEventEditSub } = useEventNavigation();
 
-  const { lastSeen } = useActivityLastSeen({
-    userId: user?.id ?? "",
-    eventId: currentEvent?.event.id ?? "",
+  const eventId = currentEvent?.event.id ?? "";
+
+  const { lastSeen } = useActivityLastSeen({ scope: "event", eventId });
+  const recentActivitiesQuery = useGetEventActivities({ eventId, limit: 5 });
+  const { data: activityStats } = useGetEventActivityStats(eventId);
+
+  // Sem breakdown "pendente" server-side (status só filtra 1 valor exato por
+  // vez) — busca um lote (sem filtro de status, ordenado por prazo) e filtra
+  // done/cancelled no cliente. Suficiente pro volume normal de tasks de um
+  // evento; ver mesma ressalva em useMyTaskBehavior/useEventTaskBehavior.
+  const eventTasksQuery = useGetEventTasks({
+    eventId: currentEvent?.event.id ?? null,
+    limit: 100,
+    sort: "dueSoon",
   });
 
   if (!currentEvent) return null;
 
   const currentEventData = currentEvent.event;
 
+  const pendingTasks = (eventTasksQuery.data?.data ?? []).filter(
+    (t) => t.status !== "done" && t.status !== "cancelled",
+  );
+
   const handleViewAllTasks = () => {
-    console.log("Navegando para a página de tarefas...");
+    navigateToEventEditSub(currentEventData.id, "TASKS");
   };
 
   const handleViewAllActivities = () => {
@@ -67,20 +82,16 @@ const EditEventGeneralPage: React.FC = () => {
   const totalPhases = PHASES.length;
   const eventProgress = Math.round((completedPhases / totalPhases) * 100);
 
-  const pendingTasksCount = mockPendingTasks.filter(
-    (t) => t.status !== "done" && t.status !== "cancelled",
-  ).length;
+  const pendingTasksCount = pendingTasks.length;
 
-  const unreadActivitiesCount = countUnreadEventActivities(
-    mockEditEventActivities,
-    lastSeen,
-  );
+  const unreadActivitiesCount = activityStats?.unread ?? 0;
+  const recentActivities = recentActivitiesQuery.data?.data ?? [];
 
   return (
     <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>
       <HeaderEventBanner event={currentEventData} />
 
-      <EventResourceGridSection eventSlug={currentEventData.slug ?? ""} />
+      <EventResourceGridSection eventId={currentEventData.id ?? ""} />
 
       {isLaptopDown && <EventTimelineSection steps={mockEventTimeline} />}
       {isLaptopDown && (
@@ -114,10 +125,10 @@ const EditEventGeneralPage: React.FC = () => {
 
           <SectionGridItem>
             <LastActivitySection
-              activities={mockEditEventActivities}
+              activities={recentActivities}
               activityLastSeen={lastSeen}
               eventName={currentEventData.name}
-              eventSlug={currentEventData.slug}
+              eventId={currentEventData.id}
               onViewAllActivities={handleViewAllActivities}
               onActivityClick={handleActivityClick}
               showEventName={false}
@@ -143,7 +154,7 @@ const EditEventGeneralPage: React.FC = () => {
 
           <SectionGridItem>
             <EventTasksSection
-              tasks={mockPendingTasks}
+              tasks={pendingTasks}
               totalTasksCount={pendingTasksCount}
               onViewAllTasks={handleViewAllTasks}
               maxItems={4}

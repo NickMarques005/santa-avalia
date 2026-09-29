@@ -8,10 +8,11 @@ const PageSectionCard: React.FC<PageSectionCardProps> = ({
   title,
   description,
   icon: Icon,
-  iconSize = 16,
+  iconSize = 18,
   showIconWrapper = true,
   headerRight,
   hasDivider = true,
+  variant = "default",
   className,
   contentClassName,
   headerClassName,
@@ -26,7 +27,7 @@ const PageSectionCard: React.FC<PageSectionCardProps> = ({
   };
 
   return (
-    <div className={clsx(styles.card, className)} style={inlineStyle}>
+    <div className={clsx(styles.card, styles[`variant-${variant}`], className)} style={inlineStyle}>
       {hasHeader && (
         <div className={clsx(styles.header, headerClassName, hasDivider && styles.headerDivider)}>
           <div className={styles.headerLeft}>

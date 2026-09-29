@@ -1,0 +1,157 @@
+import React, { useRef, useState } from "react";
+import { LuChevronLeft, LuChevronRight, LuFolderOpen } from "react-icons/lu";
+import styles from "./EvaluationPageHeader.module.scss";
+import { EvaluationPageHeaderProps } from "./types";
+import EvaluationTimerBadge from "./EvaluationTimerBadge";
+import EvaluationFormIllustration from "./EvaluationFormIllustration";
+import EvaluationStatusIconBadge from "./EvaluationStatusIconBadge";
+import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
+import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
+import { EvaluationInfoPopover } from "@/features/evaluations/components/_shared/EvaluationInfoPopover";
+import { EvaluationStatusPopover } from "@/features/evaluations/components/_shared/EvaluationStatusPopover";
+import { formatHourFromISOString } from "@/shared/utils/date/formatDate";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+
+const EvaluationPageHeader: React.FC<EvaluationPageHeaderProps> = ({
+  breadcrumbLabel,
+  pageTitle,
+  status,
+  onBack,
+  bundle,
+  showTimer = false,
+}) => {
+  const { isMobileLargeDown } = useResponsive();
+  const { project, event, occurrence, evaluation, assignedEvaluators } = bundle;
+
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+
+  const statusTriggerRef = useRef<HTMLButtonElement>(null);
+  const [isStatusPopoverOpen, setIsStatusPopoverOpen] = useState(false);
+
+  const evaluatorsCount = assignedEvaluators.length;
+  const stripMeta = [
+    event?.name,
+    evaluatorsCount > 0
+      ? `${evaluatorsCount} avaliador${evaluatorsCount > 1 ? "es" : ""}`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  const subtitle = [
+    `Rodada ${evaluation.round}`,
+    occurrence
+      ? `${formatHourFromISOString(occurrence.startsAt)} – ${formatHourFromISOString(occurrence.endsAt)}`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  return (
+    <header className={styles.header}>
+      <div className={styles.top}>
+        <div className={styles.titleRow}>
+          <div className={styles.titleLeft}>
+            <IconToggleButton
+              icon={LuChevronLeft}
+              iconSize={22}
+              ariaLabel={`Voltar para ${breadcrumbLabel}`}
+              title={`Voltar para ${breadcrumbLabel}`}
+              onClick={onBack}
+              variant="glass"
+              radius="circle"
+            />
+
+            <button
+              ref={statusTriggerRef}
+              type="button"
+              className={styles.titleInfoTrigger}
+              onClick={() => setIsStatusPopoverOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={isStatusPopoverOpen}
+            >
+              <span className={styles.illustrationWrap}>
+                <EvaluationFormIllustration />
+                <EvaluationStatusIconBadge status={status} />
+              </span>
+
+              <div className={styles.titleTextBlock}>
+                <h1 className={styles.title}>{pageTitle}</h1>
+                {subtitle && <span className={styles.subtitle}>{subtitle}</span>}
+              </div>
+            </button>
+          </div>
+
+          <div className={styles.titleRight}>
+            {showTimer && <EvaluationTimerBadge compact={isMobileLargeDown} />}
+          </div>
+        </div>
+      </div>
+
+      <button
+        ref={triggerRef}
+        type="button"
+        className={styles.projectStrip}
+        onClick={() => setIsPopoverOpen(true)}
+        aria-haspopup="dialog"
+        aria-expanded={isPopoverOpen}
+      >
+        <AvatarWrap
+          src={project.image?.url}
+          alt={project.name}
+          icon={LuFolderOpen}
+          shape="rounded"
+          size={30}
+          scheme="neutral"
+          variant="filled"
+        />
+
+        <div className={styles.projectStripInfo}>
+          <span className={styles.projectStripName}>{project.name}</span>
+          {stripMeta && (
+            <span className={styles.projectStripMeta}>{stripMeta}</span>
+          )}
+        </div>
+
+        {evaluatorsCount > 0 && (
+          <span className={styles.projectStripAvatars}>
+            <AvatarGroup
+              members={assignedEvaluators.map((evaluator) => ({
+                id: evaluator.userId,
+                name: evaluator.name,
+                avatar: evaluator.avatarUrl,
+              }))}
+              variant="light"
+              size={22}
+              maxVisible={4}
+              hasLabel={false}
+            />
+          </span>
+        )}
+
+        <LuChevronRight size={16} className={styles.projectStripChevron} />
+      </button>
+
+      <EvaluationInfoPopover
+        bundle={bundle}
+        isOpen={isPopoverOpen}
+        onClose={() => setIsPopoverOpen(false)}
+        triggerRef={triggerRef}
+      />
+
+      <EvaluationStatusPopover
+        status={status}
+        pageTitle={pageTitle}
+        bundle={bundle}
+        isOpen={isStatusPopoverOpen}
+        onClose={() => setIsStatusPopoverOpen(false)}
+        triggerRef={statusTriggerRef}
+        showTimer={showTimer}
+      />
+    </header>
+  );
+};
+
+export default EvaluationPageHeader;

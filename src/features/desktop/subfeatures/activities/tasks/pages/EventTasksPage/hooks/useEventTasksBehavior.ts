@@ -1,67 +1,75 @@
-import { useCallback, useState } from "react";
-import type {
-  AssignedTaskUser,
-  ManualTask,
-  ManualTaskStatus,
-} from "@/features/tasks/types/task.types";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
+import { useGetEventTasks } from "@/features/tasks/services/useGetEventTasks.api";
+import type { ManualTaskStatus, TaskPriority } from "@/features/tasks/types/task.types";
+import type { EventTasksSortOrder } from "@/features/tasks/types/task-controls.types";
 
-export function useEventTasksBehavior(initialTasks: ManualTask[]) {
-  const [localTasks, setLocalTasks] = useState<ManualTask[]>(initialTasks);
-  const [isRefreshing, setIsRefreshing] = useState(false);
+const PAGE_LIMIT = 20;
 
-  const { search, debouncedSearch, onSearchChange, clearSearch } =
-    useSearchInput({
-      debounceMs: 300,
-      minLength: 1,
-    });
+interface UseEventTasksBehaviorParams {
+  eventFilter: string[];
+  statusFilter: ManualTaskStatus | "all";
+  priorityFilter: TaskPriority | "all";
+  overdueOnly: boolean;
+  sortOrder: EventTasksSortOrder;
+}
 
-  const refreshTasks = useCallback(async () => {
-    setIsRefreshing(true);
-    // TODO: trocar por fetch real (GET /tasks/events?...)
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    setLocalTasks(initialTasks);
-    setIsRefreshing(false);
-  }, [initialTasks]);
+// GET /tasks/events não tem parâmetro de busca textual (RDN Tasks §6) — só
+// filtra a página já carregada (client-side), mesmo padrão/ressalva de
+// useMyTaskBehavior.
+export function useEventTasksBehavior({
+  eventFilter,
+  statusFilter,
+  priorityFilter,
+  overdueOnly,
+  sortOrder,
+}: UseEventTasksBehaviorParams) {
+  const [page, setPage] = useState(1);
 
-  const setTaskStatus = useCallback(
-    (
-      taskId: string,
-      status: ManualTaskStatus,
-      confirmedBy?: AssignedTaskUser,
-    ) => {
-      setLocalTasks((prev) =>
-        prev.map((task) =>
-          task.id === taskId
-            ? {
-                ...task,
-                status,
-                confirmedBy:
-                  status === "done"
-                    ? (confirmedBy ?? task.confirmedBy)
-                    : task.confirmedBy,
-                updatedAt: new Date().toISOString(),
-              }
-            : task,
-        ),
-      );
-    },
-    [],
-  );
+  const { search, debouncedSearch, onSearchChange, clearSearch } = useSearchInput({
+    debounceMs: 300,
+    minLength: 1,
+  });
 
-  const removeTask = useCallback((taskId: string) => {
-    setLocalTasks((prev) => prev.filter((task) => task.id !== taskId));
-  }, []);
+  useEffect(() => {
+    setPage(1);
+  }, [eventFilter, statusFilter, priorityFilter, overdueOnly, sortOrder, debouncedSearch]);
+
+  const query = useGetEventTasks({
+    eventId: eventFilter.length > 0 ? eventFilter : undefined,
+    page,
+    limit: PAGE_LIMIT,
+    status: statusFilter,
+    priority: priorityFilter,
+    overdue: overdueOnly,
+    sort: sortOrder,
+  });
+
+  const tasks = useMemo(() => {
+    const pageTasks = query.data?.data ?? [];
+    const term = debouncedSearch.trim().toLowerCase();
+    if (!term) return pageTasks;
+    return pageTasks.filter(
+      (t) =>
+        t.title.toLowerCase().includes(term) ||
+        t.description?.toLowerCase().includes(term) ||
+        t.event?.label.toLowerCase().includes(term),
+    );
+  }, [query.data, debouncedSearch]);
+
+  const totalPages = Math.max(1, Math.ceil((query.data?.total ?? 0) / PAGE_LIMIT));
 
   return {
-    localTasks,
-    isRefreshing,
+    tasks,
+    page,
+    setPage,
+    totalPages,
     search,
     debouncedSearch,
     onSearchChange,
     clearSearch,
-    refreshTasks,
-    setTaskStatus,
-    removeTask,
+    initialLoading: query.isLoading,
+    isRefreshing: query.isFetching && !query.isLoading,
+    refetch: query.refetch,
   };
 }

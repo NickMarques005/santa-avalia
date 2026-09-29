@@ -16,8 +16,10 @@ import {
   FormQuestionType,
 } from "@/features/form/types/form-question-config.types";
 import { recordHistory } from "../middlewares/history.middleware";
-import { syncFormDataWithSections, updateStateWithSections } from "../helpers/form-sync.helpers";
+import { syncFormToYDoc } from "../middlewares/yjsSync.middleware";
+import { syncFormDataWithSections, updateStateWithSections, structuralDirtyFlags } from "../helpers/form-sync.helpers";
 import { insertAfterItem, insertAtOrder, reorderContent } from "../helpers/form-content-order.helpers";
+import { getDefaultQuestionsRequiredCache } from "../helpers/formGlobalSettingsCache.helpers";
 
 // Templates de criação por tipo
 const createQuestionTemplate = (
@@ -29,7 +31,7 @@ const createQuestionTemplate = (
     type: "question",
     questionType,
     question: "Pergunta sem título",
-    isRequired: false,
+    isRequired: getDefaultQuestionsRequiredCache(),
     order,
     activeFeatures: [],
   };
@@ -244,8 +246,7 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
           selectedItem: {
             id: newQuestion.id,
             type: "question",
@@ -255,6 +256,7 @@ export const createContentSlice: StateCreator<
       };
     });
 
+    syncFormToYDoc(get(), "addQuestion", [sectionId, questionType, order], newQuestion.id);
     // Registra no histórico DEPOIS da execução
     recordHistory(
       get(),
@@ -297,8 +299,7 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
           selectedItem: {
             id: newQuestion.id,
             type: "question",
@@ -308,6 +309,12 @@ export const createContentSlice: StateCreator<
       };
     });
 
+    syncFormToYDoc(
+      get(),
+      "addQuestionAfter",
+      [sectionId, afterItemId, questionType],
+      newQuestion.id
+    );
     // Registra no histórico
     recordHistory(
       get(),
@@ -322,6 +329,7 @@ export const createContentSlice: StateCreator<
   addQuestionToSectionEnd: function (sectionId, questionType) {
     const result = get().addQuestion(sectionId, questionType);
 
+    // addQuestion() já sincronizou o Y.Doc — nenhuma chamada extra aqui.
     // Registra no histórico
     recordHistory(
       get(),
@@ -355,12 +363,12 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
         },
       };
     });
 
+    syncFormToYDoc(get(), "updateQuestion", [sectionId, questionId, updates], undefined);
     // Registra no histórico
     recordHistory(
       get(),
@@ -404,12 +412,12 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
         },
       };
     });
 
+    syncFormToYDoc(get(), "changeQuestionType", [sectionId, questionId, newType], undefined);
     // Registra no histórico
     recordHistory(
       get(),
@@ -448,12 +456,12 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
         },
       };
     });
 
+    syncFormToYDoc(get(), "toggleQuestionRequired", [sectionId, questionId], undefined);
     // Registra no histórico
     recordHistory(
       get(),
@@ -486,8 +494,7 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
           selectedItem: {
             id: newItem.id,
             type: "title-description",
@@ -497,6 +504,7 @@ export const createContentSlice: StateCreator<
       };
     });
 
+    syncFormToYDoc(get(), "addTitleDescription", [sectionId, order], newItem.id);
     // Registra no histórico
     recordHistory(get(), "addTitleDescription", [sectionId, order], newItem.id);
 
@@ -531,8 +539,7 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
           selectedItem: {
             id: newItem.id,
             type: "title-description",
@@ -542,6 +549,7 @@ export const createContentSlice: StateCreator<
       };
     });
 
+    syncFormToYDoc(get(), "addTitleDescriptionAfter", [sectionId, afterItemId], newItem.id);
     // Registra no histórico
     recordHistory(
       get(),
@@ -575,12 +583,12 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
         },
       };
     });
 
+    syncFormToYDoc(get(), "updateTitleDescription", [sectionId, itemId, updates], undefined);
     // Registra no histórico
     recordHistory(
       get(),
@@ -613,8 +621,7 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
           selectedItem: {
             id: newItem.id,
             type: "image",
@@ -624,6 +631,7 @@ export const createContentSlice: StateCreator<
       };
     });
 
+    syncFormToYDoc(get(), "addImage", [sectionId, order], newItem.id);
     // Registra no histórico
     recordHistory(get(), "addImage", [sectionId, order], newItem.id);
 
@@ -658,8 +666,7 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
           selectedItem: {
             id: newItem.id,
             type: "image",
@@ -669,6 +676,7 @@ export const createContentSlice: StateCreator<
       };
     });
 
+    syncFormToYDoc(get(), "addImageAfter", [sectionId, afterItemId], newItem.id);
     // Registra no histórico
     recordHistory(get(), "addImageAfter", [sectionId, afterItemId], newItem.id);
 
@@ -695,12 +703,12 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
         },
       };
     });
 
+    syncFormToYDoc(get(), "updateImage", [sectionId, itemId, updates], undefined);
     // Registra no histórico
     recordHistory(
       get(),
@@ -730,14 +738,14 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
+          ...structuralDirtyFlags(state),
           selectedItem:
             state.ui.selectedItem?.id === itemId ? null : state.ui.selectedItem,
-          isDirty: true,
-          hasUnsavedChanges: true,
         },
       };
     });
 
+    syncFormToYDoc(get(), "removeContent", [sectionId, itemId], undefined);
     // Registra no histórico
     recordHistory(get(), "removeContent", [sectionId, itemId], undefined);
   },
@@ -779,13 +787,13 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(s.formData, updatedSections),
         ui: {
           ...s.ui,
+          ...structuralDirtyFlags(s),
           selectedItem: shouldClearSelection ? null : s.ui.selectedItem,
-          isDirty: true,
-          hasUnsavedChanges: true,
         },
       };
     });
 
+    syncFormToYDoc(get(), "removeMultipleContents", [sectionId, itemIds], undefined);
     if (recordToHistory) {
       recordHistory(
         get(),
@@ -846,12 +854,12 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
         },
       };
     });
 
+    syncFormToYDoc(get(), "addContent", [sectionId, content, afterItemId], newContent.id);
     // Registra no histórico
     if (recordToHistory) {
       recordHistory(
@@ -917,14 +925,14 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
         },
       };
     });
 
     const contentIds = newContents.map((c) => c.id);
 
+    syncFormToYDoc(get(), "addMultipleContent", [sectionId, contents, afterItemId], contentIds);
     // Registra no histórico
     if (recordToHistory) {
       recordHistory(
@@ -973,8 +981,7 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
           selectedItem: {
             id: duplicated.id,
             type: duplicated.type,
@@ -984,6 +991,7 @@ export const createContentSlice: StateCreator<
       };
     });
 
+    syncFormToYDoc(get(), "duplicateContent", [sectionId, itemId], duplicated.id);
     // Registra no histórico
     recordHistory(
       get(),
@@ -1069,14 +1077,14 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
         },
       };
     });
 
     const newIds = duplicatedItems.map((item) => item.id);
 
+    syncFormToYDoc(get(), "duplicateMultipleContents", [sectionId, itemIds], newIds);
     // Registra no histórico somente se recordToHistory for true
     if (recordToHistory) {
       recordHistory(
@@ -1114,12 +1122,12 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
         },
       };
     });
 
+    syncFormToYDoc(get(), "reorderContent", [sectionId, itemIds], undefined);
     // Registra no histórico
     recordHistory(get(), "reorderContent", [sectionId, itemIds], undefined);
   },
@@ -1167,18 +1175,11 @@ export const createContentSlice: StateCreator<
       s.id === sectionId ? { ...s, content: reordered } : s
     );
 
-    set((state) =>
-      updateStateWithSections(state, updatedSections, {
-        ui: {
-          ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
-        },
-      })
-    );
+    set((state) => updateStateWithSections(state, updatedSections));
 
     get().clearEditSelection();
 
+    syncFormToYDoc(get(), "moveContent", [sectionId, itemId, newIndex], undefined);
     // Registra no histórico
     recordHistory(
       get(),
@@ -1257,8 +1258,7 @@ export const createContentSlice: StateCreator<
   set((state) => updateStateWithSections(state, updatedSections, {
     ui: {
       ...state.ui,
-      isDirty: true,
-      hasUnsavedChanges: true,
+      ...structuralDirtyFlags(state),
       selectedItem: {
         id: itemId,
         type: itemToMove!.type,
@@ -1269,6 +1269,7 @@ export const createContentSlice: StateCreator<
 
   get().clearEditSelection();
 
+  syncFormToYDoc(get(), "moveContentToSection", [itemId, targetSectionId, targetIndex], undefined);
   // Registra no histórico
   recordHistory(
     get(),
@@ -1352,8 +1353,7 @@ export const createContentSlice: StateCreator<
         formData: syncFormDataWithSections(state.formData, updatedSections),
         ui: {
           ...state.ui,
-          isDirty: true,
-          hasUnsavedChanges: true,
+          ...structuralDirtyFlags(state),
         },
       };
     });
@@ -1364,6 +1364,7 @@ export const createContentSlice: StateCreator<
 
     get().clearEditSelection();
 
+    syncFormToYDoc(get(), "moveMultipleContentsToSection", [itemIds, targetSectionId], undefined);
     // Registra no histórico
     recordHistory(
       get(),

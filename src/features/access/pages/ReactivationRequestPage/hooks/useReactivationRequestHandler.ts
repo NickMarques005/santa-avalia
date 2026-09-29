@@ -35,7 +35,7 @@ export const useReactivationRequestHandler = () => {
       await requestReactivationToken(identifier);
 
       // Backend sempre retorna sucesso por segurança — refletimos isso na UX
-      success("Se uma conta inativa for encontrada, você receberá um e-mail em breve.");
+      success("Se uma conta inativa for encontrada, você receberá um e-mail em breve.", "Solicitação enviada com sucesso");
       setRequestStatus("sent");
     } catch (err) {
       console.error("Erro ao solicitar reativação:", err);

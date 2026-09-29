@@ -5,6 +5,18 @@ import type { FormSection } from "@/features/form/types/form.types";
 import type { FormContent } from "@/features/form/types/form-content.types";
 import { createFormBuilderAction } from "@/features/form-builder/types/form-builder-history.types";
 import { recordHistory } from "../middlewares/history.middleware";
+import {
+  syncContentAddedToYDoc,
+  syncContentRemovedFromYDoc,
+  syncSectionsAddedToYDoc,
+  syncSectionsRemovedFromYDoc,
+} from "../middlewares/yjsSync.middleware";
+import { infoToastService } from "@/resources/toast/infoToastService";
+
+// Mensagens de feedback rápido (copiar/recortar/colar/excluir) — sempre no
+// formato "N <singular|plural>", refletindo a contagem real de itens afetados.
+const itemsCountLabel = (count: number, singular: string, plural: string) =>
+  `${count} ${count === 1 ? singular : plural}`;
 
 // Ações de edição de itens do formulário
 export const createEditActions: StateCreator<
@@ -16,8 +28,16 @@ export const createEditActions: StateCreator<
   // Copiar/Recortar
 
   copy: () => {
-    const { editSelection } = get();
-    const { selectedItems } = editSelection;
+    const { editSelection, ui } = get();
+    // Se não há edit selection (multi/right-click), cai para a UI selection
+    // (item selecionado com um único clique esquerdo) — mesmo fallback usado
+    // por duplicateSelectedItem/deleteSelectedItem.
+    const selectedItems =
+      editSelection.selectedItems.length > 0
+        ? editSelection.selectedItems
+        : ui.selectedItem
+          ? [ui.selectedItem]
+          : [];
 
     if (selectedItems.length === 0) {
       console.warn("Nenhum item selecionado para copiar");
@@ -41,12 +61,21 @@ export const createEditActions: StateCreator<
       }
     }
 
+    infoToastService.show(
+      itemsCountLabel(selectedItems.length, "item copiado", "itens copiados")
+    );
     console.log(`Copiado ${selectedItems.length} item(s)`);
   },
 
   cut: () => {
-    const { editSelection } = get();
-    const { selectedItems } = editSelection;
+    const { editSelection, ui } = get();
+    // Mesmo fallback de copy(): sem edit selection, usa a UI selection.
+    const selectedItems =
+      editSelection.selectedItems.length > 0
+        ? editSelection.selectedItems
+        : ui.selectedItem
+          ? [ui.selectedItem]
+          : [];
 
     if (selectedItems.length === 0) {
       console.warn("Nenhum item selecionado para recortar");
@@ -70,6 +99,9 @@ export const createEditActions: StateCreator<
       }
     }
 
+    infoToastService.show(
+      itemsCountLabel(selectedItems.length, "item recortado", "itens recortados")
+    );
     console.log(`Recortado ${selectedItems.length} item(s)`);
   },
 
@@ -140,6 +172,8 @@ export const createEditActions: StateCreator<
 
     get().setSections(updatedSections);
 
+    syncSectionsAddedToYDoc(get(), newSections.map((s) => s.id));
+
     get().recordState(
       createFormBuilderAction(
         "paste.sections",
@@ -148,6 +182,9 @@ export const createEditActions: StateCreator<
       )
     );
 
+    infoToastService.show(
+      itemsCountLabel(newSections.length, "seção colada", "seções coladas")
+    );
     console.log(`Colado ${newSections.length} seção(ões)`);
   },
 
@@ -185,6 +222,8 @@ export const createEditActions: StateCreator<
 
     get().setSections(updatedSections);
 
+    syncSectionsAddedToYDoc(get(), newSections.map((s) => s.id));
+
     if (operation === "cut") {
       get().removeClipboardSourceItems();
     }
@@ -197,6 +236,10 @@ export const createEditActions: StateCreator<
         { itemIds: newSections.map((s) => s.id) },
         "Colar seções após seção"
       )
+    );
+
+    infoToastService.show(
+      itemsCountLabel(newSections.length, "seção colada", "seções coladas")
     );
   },
 
@@ -234,6 +277,8 @@ export const createEditActions: StateCreator<
 
     get().setSections(updatedSections);
 
+    syncSectionsAddedToYDoc(get(), newSections.map((s) => s.id));
+
     if (operation === "cut") {
       get().removeClipboardSourceItems();
     }
@@ -246,6 +291,10 @@ export const createEditActions: StateCreator<
         { itemIds: newSections.map((s) => s.id) },
         "Colar seções antes de seção"
       )
+    );
+
+    infoToastService.show(
+      itemsCountLabel(newSections.length, "seção colada", "seções coladas")
     );
   },
 
@@ -290,6 +339,8 @@ export const createEditActions: StateCreator<
 
     get().setSections(updatedSections);
 
+    syncContentAddedToYDoc(get(), targetSectionId, newContents.map((c) => c.id));
+
     get().recordState(
       createFormBuilderAction(
         "paste.contents",
@@ -301,6 +352,9 @@ export const createEditActions: StateCreator<
       )
     );
 
+    infoToastService.show(
+      itemsCountLabel(newContents.length, "item colado", "itens colados")
+    );
     console.log(
       `Colado ${newContents.length} item(s) na seção ${targetSectionId}`
     );
@@ -346,6 +400,8 @@ export const createEditActions: StateCreator<
 
     get().setSections(updatedSections);
 
+    syncContentAddedToYDoc(get(), targetSectionId, newContents.map((c) => c.id));
+
     if (operation === "cut") {
       get().removeClipboardSourceItems();
     }
@@ -358,6 +414,10 @@ export const createEditActions: StateCreator<
         { sectionId: targetSectionId },
         "Colar após item"
       )
+    );
+
+    infoToastService.show(
+      itemsCountLabel(newContents.length, "item colado", "itens colados")
     );
   },
 
@@ -401,6 +461,8 @@ export const createEditActions: StateCreator<
 
     get().setSections(updatedSections);
 
+    syncContentAddedToYDoc(get(), targetSectionId, newContents.map((c) => c.id));
+
     if (operation === "cut") {
       get().removeClipboardSourceItems();
     }
@@ -413,6 +475,10 @@ export const createEditActions: StateCreator<
         { sectionId: targetSectionId },
         "Colar antes de item"
       )
+    );
+
+    infoToastService.show(
+      itemsCountLabel(newContents.length, "item colado", "itens colados")
     );
   },
 
@@ -432,6 +498,7 @@ export const createEditActions: StateCreator<
         (section) => !sectionIdsToRemove.includes(section.id)
       );
       get().setSections(updatedSections);
+      syncSectionsRemovedFromYDoc(get(), sectionIdsToRemove);
     } else if (sourceContext?.sectionId) {
       const contentIdsToRemove = items.map((item) => item.id);
       const updatedSections = get().sections.sections.map((section) =>
@@ -445,6 +512,7 @@ export const createEditActions: StateCreator<
           : section
       );
       get().setSections(updatedSections);
+      syncContentRemovedFromYDoc(get(), sourceContext.sectionId, contentIdsToRemove);
     }
 
     console.log(`Removido ${items.length} item(s) originais (cut)`);
@@ -579,6 +647,9 @@ export const createEditActions: StateCreator<
       contentIds: deletedContentIds,
     });
 
+    infoToastService.show(
+      itemsCountLabel(totalDeleted, "item excluído", "itens excluídos")
+    );
     console.log(
       `Deletado ${totalDeleted} item(s) - Registrado como ação única no histórico`
     );

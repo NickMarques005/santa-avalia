@@ -23,10 +23,12 @@ type TaskActivityKind = Extract<
 interface RecentTaskActivityCardProps {
   activities: (EventActivity & { kind: TaskActivityKind })[];
   onViewAll?: () => void;
+  initialLoading?: boolean;
 }
 
 const RecentTaskActivityCard: React.FC<RecentTaskActivityCardProps> = ({
   activities,
+  initialLoading = false,
 }) => {
   return (
     <PageSectionCard
@@ -43,6 +45,7 @@ const RecentTaskActivityCard: React.FC<RecentTaskActivityCardProps> = ({
           />
         )}
         isEmpty={activities.length === 0}
+        initialLoading={initialLoading}
         emptyComponent={
           <p className={styles.emptyText}>
             Nenhuma atividade recente sobre suas tarefas.

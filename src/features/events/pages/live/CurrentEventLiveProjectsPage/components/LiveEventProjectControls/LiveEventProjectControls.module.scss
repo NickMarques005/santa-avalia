@@ -1,0 +1,12 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+@include is-mobile-large-down {
+  .toolbar {
+    padding: 0.625rem 0.75rem;
+  }
+}

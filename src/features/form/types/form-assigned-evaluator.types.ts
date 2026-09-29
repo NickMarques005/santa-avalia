@@ -16,4 +16,10 @@ export interface FormAssignedEvaluator {
   // do evento é copiado como snapshot para Evaluation.scheduledAt (a partir
   // daí Evaluation é a fonte de verdade do que de fato foi agendado/ocorrido).
   scheduledAt?: string | null;
+
+  // Peso desse avaliador na consolidação de notas entre avaliadores
+  // (ConsolidationMethod "weightedMean"). Não confundir com
+  // FormAssignment.relativeWeight, que é o peso do vínculo form×projeto,
+  // não do avaliador dentro do vínculo (RDN-4 §2.2).
+  consolidationWeight?: number;
 }

@@ -47,6 +47,7 @@ const SettingsControl: React.FC<SettingsControlProps> = ({
       option.selectOptions?.map((opt) => ({
         value: String(opt.value),
         label: opt.label,
+        description: opt.description,
       })) || [];
 
     return (
@@ -63,7 +64,6 @@ const SettingsControl: React.FC<SettingsControlProps> = ({
         variant="none"
         containerClassName={styles.containerDropdownControl}
         containerDropdownStyle={{ flex: 1, maxWidth: "250px" }}
-        toggleDropdownStyle={{ minWidth: "200px" }}
         dropdownClassName={clsx(themeColor && `theme-${themeColor}`)}
         dropdownOptionActiveClassName="theme-dropdown-option-active"
         disabled={disabled}

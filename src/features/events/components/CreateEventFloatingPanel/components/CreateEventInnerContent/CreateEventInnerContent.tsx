@@ -1,4 +1,5 @@
 import Button from "@/shared/components/controls/toggle/button/Button";
+import CloseButton from "@/shared/components/controls/toggle/button/CloseButton";
 import React from "react";
 import styles from "./CreateEventFloatingPanelInnerContent.module.scss";
 import { useCreateEventForm } from "@/features/desktop/contexts/CreateEventContext";
@@ -9,7 +10,6 @@ import { CreateEventTabType } from "@/features/events/constants/createEventTab.o
 import { useTabNavigation } from "@/shared/hooks/internal-navigation/useTabNavigation";
 import { InternalNavigationProvider } from "@/app/contexts/navigation/InternalNavigationContext/InternalNavigationProvider";
 import { HiOutlineSparkles } from "react-icons/hi2";
-import { IoMdClose } from "react-icons/io";
 import { CreateEventInnerContentViewProps } from "./types";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
 
@@ -66,9 +66,7 @@ const CreateEventInnerContentView: React.FC<
             <h2 className={styles.title}>Criar Evento</h2>
           </div>
 
-          <button className={styles.closeButton} onClick={requestClose}>
-            <IoMdClose size={24} color={"#888"} />
-          </button>
+          <CloseButton variant="glass" onClick={requestClose} />
         </div>
 
         <div className={styles.tabBarWrapper}>

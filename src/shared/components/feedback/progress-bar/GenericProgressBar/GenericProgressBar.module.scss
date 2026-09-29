@@ -4,6 +4,8 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+
+  --progress-color: #1a73e8;
 }
 
 .labelWrapper {
@@ -28,16 +30,16 @@
 
 .progressFill {
   height: 100%;
-  background-color: #1a73e8;
+  background-color: var(--progress-color);
   border-radius: 999px;
   transition: width 0.3s ease;
 
   &.animated {
     background: linear-gradient(
       90deg,
-      #1a73e8 0%,
-      #4285f4 50%,
-      #1a73e8 100%
+      var(--progress-color) 0%,
+      color-mix(in srgb, var(--progress-color) 70%, white) 50%,
+      var(--progress-color) 100%
     );
     background-size: 200% 100%;
     animation: shimmer 2s infinite;

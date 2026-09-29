@@ -23,10 +23,10 @@ const SettingNotificationGroup: React.FC = () => {
   const emailOnMemberJoined = watch(
     "settings.notifications.emailOnMemberJoined",
   );
-  const emailOnSubmission = watch(
-    "settings.notifications.emailOnProjectSubmission",
+  const emailOnProjectFinalized = watch(
+    "settings.notifications.emailOnProjectFinalized",
   );
-  const notifyRolesActive = emailOnMemberJoined || emailOnSubmission;
+  const notifyRolesActive = emailOnMemberJoined || emailOnProjectFinalized;
 
   return (
     <ContentGroup
@@ -59,13 +59,13 @@ const SettingNotificationGroup: React.FC = () => {
 
       <Controller
         control={control}
-        name="settings.notifications.emailOnProjectSubmission"
+        name="settings.notifications.emailOnProjectFinalized"
         defaultValue={false}
         render={({ field }) => (
           <CustomControlRow
-            id="settings.notifications.emailOnProjectSubmission"
-            label="Alertar equipe ao submeter projeto"
-            description="Os papéis selecionados abaixo recebem email quando um projeto é submetido."
+            id="settings.notifications.emailOnProjectFinalized"
+            label="Alertar equipe ao finalizar projeto"
+            description="Os papéis selecionados abaixo recebem email quando um projeto é totalmente avaliado (todas as avaliações concluídas)."
             control={
               <MuiSwitchButton
                 id={field.name}
@@ -73,7 +73,7 @@ const SettingNotificationGroup: React.FC = () => {
                 checked={!!field.value}
                 onChange={(_, checked) => field.onChange(checked)}
                 size="small"
-                aria-label="Alertar equipe ao submeter projeto"
+                aria-label="Alertar equipe ao finalizar projeto"
               />
             }
             hasDivider

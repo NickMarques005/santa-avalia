@@ -1,0 +1,19 @@
+.handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    cursor: grab;
+    padding: 0.2rem;
+    touch-action: none;
+
+    // A opacidade do drag em si já é aplicada no card inteiro (ver
+    // DraggableProjectCard.module.scss) — aqui só troca o cursor.
+    &.dragging {
+        cursor: grabbing;
+    }
+
+    &:active {
+        cursor: grabbing;
+    }
+}

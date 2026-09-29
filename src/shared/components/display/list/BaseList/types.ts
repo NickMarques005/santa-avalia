@@ -40,4 +40,9 @@ export interface BaseListProps<T extends object> {
   skeletonCardHeight?: string;
   leftSidebarRenderer?: (item: T, index: number) => ReactNode;
   leftSidebarWidth?: number;
+  // Só a lista rola; a paginação (usePagination) fica fixa, fora do scroll.
+  // Precisa de altura limitada em algum ancestral (pai flex-column com
+  // max-height, ex: BasePopover com maxHeight) ou em `containerClassName`
+  // (max-height) — sem limite, a lista só cresce e nada rola.
+  scrollable?: boolean;
 }

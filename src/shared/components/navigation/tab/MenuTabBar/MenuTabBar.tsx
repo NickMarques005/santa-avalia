@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import clsx from "clsx";
-import Tooltip from "@mui/material/Tooltip";
+import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import styles from "./MenuTabBar.module.scss";
 import { MenuTabBarProps, MenuTabKey } from "./types";
 
@@ -119,14 +119,13 @@ export function MenuTabBar<Key extends MenuTabKey>({
         );
 
         return (
-          <Tooltip
+          <MuiTooltip
             key={String(opt.key)}
             title={opt.name ?? ""}
             placement="bottom"
           >
-            {/* Tooltip exige um único filho com ref — o inner já é o elemento correto */}
             {inner}
-          </Tooltip>
+          </MuiTooltip>
         );
       })}
 

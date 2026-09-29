@@ -40,7 +40,7 @@
 
 .title {
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   color: #333;
   margin: 0;
 }
@@ -90,6 +90,10 @@
   .searchContainer {
     justify-content: stretch;
   }
+
+  .topSection {
+    padding: 16px 20px;
+  }
 }
 
 @include is-mobile-large-down {
@@ -99,6 +103,18 @@
 
   .topSection {
     gap: 0.5rem;
+    padding: 12px 16px;
   }
 
+}
+
+@include is-mobile-down {
+  .topSection {
+    padding: 10px 12px;
+  }
+
+  .closeButton {
+    width: 32px;
+    height: 32px;
+  }
 }

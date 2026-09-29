@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { RubricLevel } from "@/features/form/types/form-scoring.types";
+import { validateRubricLevels } from "@/shared/lib/scoring/rubrics";
 
 /**
  * Estado local da rubrica para edição no painel flutuante.
@@ -17,6 +18,7 @@ export interface UseRubricEditorStateOptions {
   initialEnabled: boolean;
   initialLevels: RubricLevel[];
   initialRequireJustification: boolean;
+  maxPoints: number;
 }
 
 export interface UseRubricEditorStateReturn {
@@ -27,6 +29,7 @@ export interface UseRubricEditorStateReturn {
   hasChanges: boolean;
   canSave: boolean;
   canRemoveLevels: boolean;
+  validationErrors: string[];
 
   // Setters individuais
   setEnabled: (enabled: boolean) => void;
@@ -46,10 +49,15 @@ export interface UseRubricEditorStateReturn {
 export function useRubricEditorState(
   options: UseRubricEditorStateOptions,
 ): UseRubricEditorStateReturn {
-  const { isOpen, initialEnabled, initialLevels, initialRequireJustification } =
-    options;
+  const {
+    isOpen,
+    initialEnabled,
+    initialLevels,
+    initialRequireJustification,
+    maxPoints,
+  } = options;
 
-  // Estado local (cópia editável)
+  // Estado local (cópia editável).
   const [localState, setLocalState] = useState<RubricEditorLocalState>({
     enabled: initialEnabled,
     levels: initialLevels,
@@ -92,12 +100,18 @@ export function useRubricEditorState(
       return (
         localLevel.label !== initialLevel.label ||
         localLevel.description !== initialLevel.description ||
-        localLevel.minPoints !== initialLevel.minPoints ||
-        localLevel.maxPoints !== initialLevel.maxPoints ||
+        localLevel.points !== initialLevel.points ||
         localLevel.order !== initialLevel.order
       );
     });
   }, [localState, initialEnabled, initialLevels, initialRequireJustification]);
+
+  // Validação de cobertura/consistência das faixas de pontuação em relação
+  // ao maxPoints atual da questão (ver shared/lib/scoring/rubrics.ts)
+  const validationErrors = useMemo(() => {
+    if (!localState.enabled || localState.levels.length === 0) return [];
+    return validateRubricLevels(localState.levels, maxPoints).errors;
+  }, [localState.enabled, localState.levels, maxPoints]);
 
   // Validações
   const canSave = useMemo(() => {
@@ -108,18 +122,16 @@ export function useRubricEditorState(
     if (localState.enabled) {
       if (localState.levels.length === 0) return false;
 
-      // Valida cada nível
-      return localState.levels.every((level) => {
-        return (
-          level.label.trim() !== "" &&
-          level.minPoints >= 0 &&
-          level.maxPoints >= level.minPoints
-        );
+      // Valida campos básicos de cada nível
+      const levelsAreValid = localState.levels.every((level) => {
+        return level.label.trim() !== "" && level.points >= 0;
       });
+
+      return levelsAreValid && validationErrors.length === 0;
     }
 
     return true;
-  }, [hasChanges, localState]);
+  }, [hasChanges, localState, validationErrors]);
 
   const canRemoveLevels = localState.levels.length > 1;
 
@@ -216,6 +228,7 @@ export function useRubricEditorState(
     hasChanges,
     canSave,
     canRemoveLevels,
+    validationErrors,
     setEnabled,
     setRequireJustification,
     updateLevel,

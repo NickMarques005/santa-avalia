@@ -58,7 +58,7 @@ const EventRow = ({ event }: { event: CalendarEventItem }) => {
   const color = isDraft ? DRAFT_COLOR : getEventColor(event.id);
   const hasImage = !!event.imageUrl?.trim();
   const { dateLabel, durationLabel } = getPeriodDisplayData(event.period);
-  const slug = event.slug;
+  const id = event.id;
 
   // Meta sempre em uma única linha fixa: combina data+duração e local num
   // só texto truncado, em vez de dois <span> que podem quebrar linha entre
@@ -120,11 +120,11 @@ const EventRow = ({ event }: { event: CalendarEventItem }) => {
         </div>
       </div>
 
-      {slug && (
+      {id && (
         <div className={styles.eventRowActions}>
           {isLive ? (
             <ButtonLink
-              to={getEventLivePath(slug)}
+              to={getEventLivePath(id)}
               variant="outline"
               scheme="danger"
               size="xs"
@@ -134,7 +134,7 @@ const EventRow = ({ event }: { event: CalendarEventItem }) => {
             </ButtonLink>
           ) : (
             <ButtonLink
-              to={getEventViewPath(slug)}
+              to={getEventViewPath(id)}
               variant="outline"
               scheme="neutral"
               size="xs"
@@ -143,7 +143,7 @@ const EventRow = ({ event }: { event: CalendarEventItem }) => {
             </ButtonLink>
           )}
           <ButtonLink
-            to={getEventEditPath(slug)}
+            to={getEventEditPath(id)}
             variant="glass"
             scheme="primary"
             size="xs"

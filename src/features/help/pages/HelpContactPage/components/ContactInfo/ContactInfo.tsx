@@ -16,7 +16,7 @@ const ContactInfo = () => {
         <ul className={styles.linkList}>
           <li>
             <ButtonLink
-              href={CompleteDocumentationPaths.ROOT}
+              to={CompleteDocumentationPaths.ROOT}
               variant="outline"
               scheme="neutral"
               size="sm"

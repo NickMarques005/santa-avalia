@@ -1,4 +1,5 @@
 import type { RenderViewType } from "@/shared/types/controls/view.types";
+import type { ActivityPeriodUnit } from "@/features/activities/constants/activity-period-unit.options";
 
 export interface MyActivityControlsProps {
   search: string;
@@ -14,4 +15,10 @@ export interface MyActivityControlsProps {
   isRefreshing?: boolean;
   view: RenderViewType;
   onViewChange: (view: RenderViewType) => void;
+  periodUnit: ActivityPeriodUnit;
+  onPeriodUnitChange: (periodUnit: ActivityPeriodUnit) => void;
+  isRangeActive: boolean;
+  onRangeActiveChange: (active: boolean) => void;
+  anchorDate: Date;
+  onAnchorDateChange: (date: Date) => void;
 }

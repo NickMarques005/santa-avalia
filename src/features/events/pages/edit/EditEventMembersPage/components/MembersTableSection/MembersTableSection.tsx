@@ -1,30 +1,36 @@
-import React, { useMemo, useState } from "react";
+import React from "react";
 import styles from "./MembersTableSection.module.scss";
 import { EventMember } from "@/features/events/types/event.types";
+import { EventRolePermissionsMap } from "@/features/events/types/event.permissions.types";
 import MuiBaseTable from "@/shared/mui/components/table/MuiBaseTable";
-import Button from "@/shared/components/controls/toggle/button/Button";
 import { GridPaginationModel } from "@mui/x-data-grid";
-import { AppUser } from "@/features/user/types/user.types";
-import { LuDownload, LuSquareCheck } from "react-icons/lu";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { TbUsers } from "react-icons/tb";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown/SelectDropdown";
 import { getMembersTableColumns } from "../MembersTableColumns";
+import { useMembersCollaboration } from "@/features/events/contexts/edit/MembersCollaborationContext";
+import type { UserRole } from "@/shared/types/auth/userRole.types";
 
 interface MembersTableSectionProps {
   members: EventMember[];
+  total: number;
+  isLoading: boolean;
+  paginationModel: GridPaginationModel;
+  onPaginationModelChange: (model: GridPaginationModel) => void;
   searchQuery: string;
   onSearchChange: (v: string) => void;
-  roleFilter: string | undefined;
-  onRoleFilterChange: (v: string | undefined) => void;
-  statusFilter: string | undefined;
-  onStatusFilterChange: (v: string | undefined) => void;
-  permissionFilter: string | undefined;
-  onPermissionFilterChange: (v: string | undefined) => void;
-  orderFilter: string;
-  onOrderFilterChange: (v: string) => void;
+  roleFilter: UserRole | undefined;
+  onRoleFilterChange: (v: UserRole | undefined) => void;
   onViewProfile: (username: string) => void;
+  onRemoveMember: (member: EventMember) => void;
+  onPromoteToOrganizer: (member: EventMember) => void;
+  onRemoveOrganizer: (member: EventMember) => void;
+  onLeaveEvent: (member: EventMember) => void;
+  canManageMembers: boolean;
+  eventRoleOverrides?: EventRolePermissionsMap | null;
+  currentUserId?: string | null;
+  organizerCount: number;
 }
 
 const ROLE_OPTIONS = [
@@ -34,82 +40,65 @@ const ROLE_OPTIONS = [
   { label: "Avaliador", value: "avaliador" },
 ];
 
-const STATUS_OPTIONS = [
-  { label: "Todos os status", value: "all" },
-  { label: "Ativo", value: "active" },
-  { label: "Pendente", value: "awaiting_approval" },
-  { label: "Inativo", value: "inactive" },
-];
-
-const PERMISSION_OPTIONS = [
-  { label: "Todas permissões", value: "all" },
-  { label: "Acesso total", value: "full" },
-  { label: "Projetos e recursos", value: "projects" },
-  { label: "Avaliações e relatórios", value: "evaluations" },
-  { label: "Visualização limitada", value: "view" },
-];
-
-const ORDER_OPTIONS = [
-  { label: "Mais ativos", value: "most_active" },
-  { label: "Nome (A-Z)", value: "name_asc" },
-  { label: "Função", value: "role" },
-  { label: "Último acesso", value: "last_access" },
-];
-
 const MembersTableSection: React.FC<MembersTableSectionProps> = ({
   members,
+  total,
+  isLoading,
+  paginationModel,
+  onPaginationModelChange,
   searchQuery,
   onSearchChange,
   roleFilter,
   onRoleFilterChange,
-  statusFilter,
-  onStatusFilterChange,
-  permissionFilter,
-  onPermissionFilterChange,
-  orderFilter,
-  onOrderFilterChange,
   onViewProfile,
+  onRemoveMember,
+  onPromoteToOrganizer,
+  onRemoveOrganizer,
+  onLeaveEvent,
+  canManageMembers,
+  eventRoleOverrides,
+  currentUserId,
+  organizerCount,
 }) => {
-  const [selectionMode, setSelectionMode] = useState(false);
-  const [paginationModel, setPaginationModel] = useState<GridPaginationModel>({
-    page: 0,
-    pageSize: 10,
-  });
+  // Presença de objeto (opcional) — quem mais está com o menu de ações desta
+  // linha aberto agora (ver RDN §4: indicador, nunca lock).
+  const { entriesByTarget, announceStart, announceStop } = useMembersCollaboration();
 
-  const filteredMembers = useMemo(() => {
-    let result = [...members];
-    if (searchQuery) {
-      const q = searchQuery.toLowerCase();
-      result = result.filter(
-        (m) =>
-          m.name.toLowerCase().includes(q) ||
-          m.email?.toLowerCase().includes(q) ||
-          (m.role ?? "").toLowerCase().includes(q),
-      );
-    }
-    if (roleFilter && roleFilter !== "all") {
-      result = result.filter((m) => m.role === roleFilter);
-    }
-    if (statusFilter && statusFilter !== "all") {
-      result = result.filter((m) => m.status === statusFilter);
-    }
-    return result;
-  }, [members, searchQuery, roleFilter, statusFilter]);
-
-  const columns = useMemo(
+  const columns = React.useMemo(
     () =>
       getMembersTableColumns({
-        filteredMembers: filteredMembers as AppUser[],
         onViewProfile,
+        onRemoveMember,
+        onPromoteToOrganizer,
+        onRemoveOrganizer,
+        onLeaveEvent,
+        canManageMembers,
+        eventRoleOverrides,
+        currentUserId,
+        organizerCount,
+        entriesByTarget,
+        onActionsOpenChange: (memberId, open) => {
+          if (open) announceStart("member-action", memberId);
+          else announceStop(memberId);
+        },
       }),
-    [filteredMembers, onViewProfile],
+    [
+      onViewProfile,
+      onRemoveMember,
+      onPromoteToOrganizer,
+      onRemoveOrganizer,
+      onLeaveEvent,
+      canManageMembers,
+      eventRoleOverrides,
+      currentUserId,
+      organizerCount,
+      entriesByTarget,
+      announceStart,
+      announceStop,
+    ],
   );
 
-  const isFilterActive = !!(
-    searchQuery ||
-    (roleFilter && roleFilter !== "all") ||
-    (statusFilter && statusFilter !== "all")
-  );
+  const isFilterActive = !!(searchQuery || roleFilter);
 
   return (
     <div className={styles.section}>
@@ -119,7 +108,7 @@ const MembersTableSection: React.FC<MembersTableSectionProps> = ({
           <SearchDynamicInputField
             value={searchQuery}
             onChange={onSearchChange}
-            placeholder="Buscar por nome, e-mail ou função..."
+            placeholder="Buscar por nome, e-mail ou usuário..."
             inputSize="md"
             className={styles.searchField}
           />
@@ -127,72 +116,26 @@ const MembersTableSection: React.FC<MembersTableSectionProps> = ({
           <SelectDropdown
             options={ROLE_OPTIONS}
             selected={roleFilter ?? "all"}
-            onChange={(v) => onRoleFilterChange(v === "all" ? undefined : v)}
+            onChange={(v) =>
+              onRoleFilterChange(v === "all" ? undefined : (v as UserRole))
+            }
             placeholder="Função"
             size="md"
             variant="none"
           />
-
-          <SelectDropdown
-            options={STATUS_OPTIONS}
-            selected={statusFilter ?? "all"}
-            onChange={(v) => onStatusFilterChange(v === "all" ? undefined : v)}
-            placeholder="Status"
-            size="md"
-            variant="none"
-          />
-
-          <SelectDropdown
-            options={PERMISSION_OPTIONS}
-            selected={permissionFilter ?? "all"}
-            onChange={(v) =>
-              onPermissionFilterChange(v === "all" ? undefined : v)
-            }
-            placeholder="Permissão"
-            size="md"
-            variant="none"
-          />
-
-          <SelectDropdown
-            options={ORDER_OPTIONS}
-            selected={orderFilter}
-            onChange={onOrderFilterChange}
-            placeholder="Ordenar"
-            size="md"
-            variant="none"
-          />
-        </div>
-
-        <div className={styles.toolbarRight}>
-          <Button
-            variant="outline"
-            scheme="neutral"
-            leftIcon={LuSquareCheck}
-            onClick={() => setSelectionMode((p) => !p)}
-          >
-            Selecionar
-          </Button>
-          <Button
-            variant="outline"
-            scheme="neutral"
-            leftIcon={LuDownload}
-            onClick={() => console.log("exportar lista")}
-          >
-            Exportar lista
-          </Button>
         </div>
       </div>
 
       {/* Tabela */}
-      <MuiBaseTable<AppUser>
+      <MuiBaseTable<EventMember>
         columns={columns}
-        rows={filteredMembers as AppUser[]}
-        total={filteredMembers.length}
-        paginationMode="client"
+        rows={members}
+        total={total}
+        loading={isLoading}
+        paginationMode="server"
         paginationModel={paginationModel}
-        onPaginationModelChange={setPaginationModel}
+        onPaginationModelChange={onPaginationModelChange}
         pageSizeOptions={[10, 25, 50]}
-        checkboxSelection={selectionMode}
         className={styles.tableWrap}
         height={520}
         loadingScheme="primary"

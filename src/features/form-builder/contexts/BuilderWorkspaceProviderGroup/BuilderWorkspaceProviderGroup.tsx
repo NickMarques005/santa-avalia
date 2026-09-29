@@ -23,6 +23,7 @@ import BuilderSettingsProvider from "../BuilderSettingsContext";
 import { BuilderItemDisplacementProvider } from "../BuilderItemDisplacementContext";
 import { BuilderSearchItemProvider } from "../BuilderSearchItemContext";
 import { BuilderScoringProvider } from "../BuilderScoringContext";
+import { FormBuilderYjsProvider } from "../FormBuilderYjsContext";
 
 /**
  * Componente interno que inicializa os shortcuts
@@ -41,6 +42,7 @@ const BuilderWorkspaceProviderGroup: React.FC<BuilderWorkspaceProviderGroupProps
   children
 }) => {
   return (
+    <FormBuilderYjsProvider>
     <BuilderShortcutProvider enabled>
       {/* Configurações do formulário */}
       <BuilderSettingsProvider>
@@ -110,6 +112,7 @@ const BuilderWorkspaceProviderGroup: React.FC<BuilderWorkspaceProviderGroupProps
         </BuilderScoringProvider>
       </BuilderSettingsProvider>
     </BuilderShortcutProvider>
+    </FormBuilderYjsProvider>
   );
 };
 

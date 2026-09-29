@@ -1,5 +1,26 @@
 import { FormBuilderHistoryAction } from "@/features/form-builder/types/form-builder-history.types";
 import { FormBuilderStore } from "../types";
+import { triggerFormBuilderAutoSave } from "../actions/persistence.actions";
+
+// Ações estruturais (seções/conteúdo) — pra forms `type:"event"` não
+// disparam o autosave REST em `triggerFormBuilderAutoSave`, já sincronizam
+// via Y.Doc (RDN Completo §4/§7).
+const STRUCTURAL_TYPE_PREFIXES = ["section.", "content."];
+const STRUCTURAL_TYPES = new Set([
+  "batch",
+  "duplicate",
+  "deleteSelected",
+  "paste.sections",
+  "paste.contents",
+  "importFormQuestions",
+]);
+
+function isStructuralActionType(type: string): boolean {
+  return (
+    STRUCTURAL_TYPES.has(type) ||
+    STRUCTURAL_TYPE_PREFIXES.some((prefix) => type.startsWith(prefix))
+  );
+}
 
 type FormBuilderHistoryActionWithOperations = Omit<
   FormBuilderHistoryAction,
@@ -480,19 +501,22 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
   },
 
   updateHeaderBanner: (args) => {
-    const [bannerUrl] = args as [string | undefined];
+    const [bannerUrl, bannerImageId] = args as [string | undefined, string | null | undefined];
     return {
       type: "form.updateHeader",
-      payload: { field: "banner", bannerUrl },
+      payload: { field: "banner", bannerUrl, bannerImageId },
       description: bannerUrl ? "Adicionar banner" : "Remover banner",
     };
   },
 
   updateHeaderImageReference: (args) => {
-    const [imageReferenceUrl] = args as [string | undefined];
+    const [imageReferenceUrl, imageReferenceImageId] = args as [
+      string | undefined,
+      string | null | undefined
+    ];
     return {
       type: "form.updateHeader",
-      payload: { field: "imageReference", imageReferenceUrl },
+      payload: { field: "imageReference", imageReferenceUrl, imageReferenceImageId },
       description: imageReferenceUrl
         ? "Adicionar imagem de referência"
         : "Remover imagem de referência",
@@ -685,6 +709,16 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
     };
   },
 
+  // Aplicação em lote pelo painel de gerenciamento centralizado de pesos
+  bulkUpdateWeights: (args) => {
+    const [sectionIds] = args as [string[]];
+    return {
+      type: "bulk_update_weights",
+      payload: { itemIds: sectionIds },
+      description: "Atualizar pesos do formulário",
+    };
+  },
+
   // Rubricas
   enableQuestionRubric: (args) => {
     const [sectionId, questionId] = args as [string, string];
@@ -841,6 +875,7 @@ export const HISTORY_IGNORE_ACTIONS = new Set([
   "getLastSavedAt",
   "setFormData",
   "setSections",
+  "setSectionsFromRemote",
   "setRelatedEvent",
   "setRelatedProject",
   "loadRelatedData",
@@ -904,6 +939,8 @@ export function recordHistory(
 
     // Grava snapshot do estado APÓS a ação
     store.recordState(toRecord);
+
+    triggerFormBuilderAutoSave(store, isStructuralActionType(toRecord.type));
 
     console.log("[recordHistory] Snapshot gravado:", toRecord.description);
   } catch (err) {

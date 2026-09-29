@@ -3,6 +3,7 @@ import clsx from "clsx";
 import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox";
 import styles from "./ResponseGridCheckboxField.module.scss";
 import { ResponseGridCheckboxFieldProps } from "./types";
+import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 
 const ResponseGridCheckboxField: React.FC<ResponseGridCheckboxFieldProps> = ({
   questionId,
@@ -11,9 +12,11 @@ const ResponseGridCheckboxField: React.FC<ResponseGridCheckboxFieldProps> = ({
   onChange,
   readOnly = false,
   className,
+  themeColor = "blue",
 }) => {
   const gridValue = (value as Record<string, string[]>) || {};
   const grid = config.grid || { rows: [], cols: [] };
+  const controlColor = getThemeColor(themeColor);
 
   const handleCellToggle = (rowIndex: number, colId: string) => {
     if (readOnly) return;
@@ -60,6 +63,7 @@ const ResponseGridCheckboxField: React.FC<ResponseGridCheckboxFieldProps> = ({
                       onChange={() => handleCellToggle(rowIndex, cellId)}
                       disabled={readOnly}
                       size={18}
+                      color={controlColor}
                     />
                   </div>
                 );

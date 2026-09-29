@@ -18,6 +18,7 @@ import SearchWrap from "@/shared/components/composition/control/SearchWrap";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { MyActivityControlsProps } from "./types";
 import ActivityViewToggle from "@/features/activities/components/ActivityViewToggle";
+import ActivityDateJumpNavigation from "@/features/activities/components/ActivityDateJumpNavigation";
 import { MdSort } from "react-icons/md";
 
 const sortOptions: SelectDropdownOption<"recent" | "oldest">[] = [
@@ -39,6 +40,12 @@ const MyActivityControls: React.FC<MyActivityControlsProps> = ({
   isRefreshing,
   view,
   onViewChange,
+  periodUnit,
+  onPeriodUnitChange,
+  isRangeActive,
+  onRangeActiveChange,
+  anchorDate,
+  onAnchorDateChange,
 }) => {
   const { isMobileLargeDown } = useResponsive();
 
@@ -103,6 +110,16 @@ const MyActivityControls: React.FC<MyActivityControlsProps> = ({
       </ToolbarRow>
 
       <ToolbarRow wrap>
+        <ActivityDateJumpNavigation
+          periodUnit={periodUnit}
+          onPeriodUnitChange={onPeriodUnitChange}
+          isRangeActive={isRangeActive}
+          onRangeActiveChange={onRangeActiveChange}
+          anchorDate={anchorDate}
+          onAnchorDateChange={onAnchorDateChange}
+          size="sm"
+        />
+
         <Button
           type="button"
           scheme={showUnreadOnly ? "primary" : "neutral"}

@@ -4,16 +4,18 @@ import { useCurrentBuildForm } from "../../contexts/CurrentBuildFormContext";
 import { useFormLogoAction } from "../../hooks/ui/useFormLogoAction";
 import images from "@/shared/utils/ui/images/images";
 import clsx from "clsx";
-import { FaFileLines } from "react-icons/fa6";
-import { RiFolderOpenFill } from "react-icons/ri";
+import { FaFileLines, FaFolderOpen } from "react-icons/fa6";
 
 const FormLogoContainer: FC = () => {
-  const { currentForm, relatedProject } = useCurrentBuildForm();
+  const { currentForm } = useCurrentBuildForm();
   const { handleLogoClick, getLogoRef, toggleActive } = useFormLogoAction();
   const formType = currentForm?.type;
   const logoFormImage = images.form_images.logo.santaavalia_form_icon_default;
-  const projectImage = relatedProject?.image?.url;
-  const projectName = relatedProject?.name;
+  // Badge mostra só o primeiro projeto vinculado — lista completa fica no
+  // popover de informações (EventFormContentPopover/ProjectSection).
+  const firstProject = currentForm?.projects?.[0];
+  const projectImage = firstProject?.avatarUrl ?? undefined;
+  const projectName = firstProject?.name;
 
   return (
     <div
@@ -54,7 +56,7 @@ const FormLogoContainer: FC = () => {
             />
           ) : (
             <div className={styles.projectIcon}>
-              <RiFolderOpenFill size={12} color="#e94a4a" />
+              <FaFolderOpen size={16} color="#bb2f2f" />
             </div>
           )}
         </div>

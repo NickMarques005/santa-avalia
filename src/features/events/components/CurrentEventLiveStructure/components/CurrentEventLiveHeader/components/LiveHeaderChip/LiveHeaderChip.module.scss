@@ -1,0 +1,185 @@
+// Vidro claro sobre o fundo escuro do header — mesma linguagem do
+// LiveHeaderStats/SessionCard, em escala de "pílula" compacta.
+.chip {
+  --chip-accent: #38bdf8;
+  --chip-bar: linear-gradient(90deg, #38bdf8, #2563eb);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  height: 40px;
+  padding: 0 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+
+  &:hover,
+  &.active {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 2px;
+  }
+}
+
+.size-sm {
+  height: 36px;
+  gap: 0.4rem;
+  padding: 0 0.625rem;
+  border-radius: 10px;
+}
+
+.iconOnly {
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+
+  &.size-sm {
+    width: 36px;
+  }
+}
+
+.tone-warning {
+  --chip-accent: #fbbf24;
+  --chip-bar: linear-gradient(90deg, #fbbf24, #f59e0b);
+
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.tone-critical {
+  --chip-accent: #fb7185;
+  --chip-bar: linear-gradient(90deg, #fb7185, #e11d48);
+
+  border-color: rgba(251, 113, 133, 0.5);
+  background: rgba(225, 29, 72, 0.16);
+
+  .value {
+    animation: chipPulse 1s ease-in-out infinite;
+  }
+}
+
+.icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.tone-warning .icon,
+.tone-critical .icon {
+  color: var(--chip-accent);
+}
+
+.dot {
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid #0b2447;
+}
+
+.dot-live {
+  background: #4ade80;
+  animation: chipPulse 1.8s ease-in-out infinite;
+}
+
+.dot-idle {
+  background: #94a3b8;
+}
+
+.text {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.value {
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.size-sm {
+  .value {
+    font-size: 0.82rem;
+  }
+
+  // sem espaço pra rótulo nos chips do mobile — o ícone já diz o que é
+  .label {
+    display: none;
+  }
+}
+
+.bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--chip-bar);
+  transition: width 1s linear;
+}
+
+@keyframes chipPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-live,
+  .tone-critical .value {
+    animation: none;
+  }
+
+  .barFill {
+    transition: none;
+  }
+
+  .chip {
+    transition: none;
+  }
+}

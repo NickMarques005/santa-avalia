@@ -8,12 +8,21 @@ import {
   TbUserStar,
   TbClipboardCheck,
   TbShieldLock,
+  TbTrendingUp,
+  TbTrendingDown,
 } from "react-icons/tb";
 import { TiHeartFullOutline } from "react-icons/ti";
-import { LuMail, LuCircleDot } from "react-icons/lu";
+import { LuMail, LuCircleDot, LuInfo } from "react-icons/lu";
 import { EventMember } from "@/features/events/types/event.types";
 import MemberInlineStatCard from "../MemberInlineStatCard";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
+import { useEventPresence } from "@/features/events/contexts/edit/EditEventSocketContext";
+import { useListEventInvitations } from "@/features/events/services/useListEventInvitations.api";
+import { useGetEventMembersEngagement } from "@/features/events/services/useGetEventMembersEngagement.api";
+import {
+  resolveMemberEngagementMessage,
+  type MemberEngagementTone,
+} from "@/features/events/helpers/resolveMemberEngagementMessage.helper";
 
 interface StatConfig {
   key: string;
@@ -93,8 +102,29 @@ function generateColorFromName(name: string): string {
   return colors[Math.abs(hash) % colors.length];
 }
 
+const ENGAGEMENT_ICON_MAP: Record<MemberEngagementTone, React.ComponentType<{ size?: number; color?: string }>> = {
+  excellent: TiHeartFullOutline,
+  good: TbTrendingUp,
+  moderate: TbTrendingUp,
+  low: TbTrendingDown,
+  none: LuInfo,
+  "personal-active": TiHeartFullOutline,
+  "personal-idle": LuInfo,
+};
+
+const ENGAGEMENT_COLOR_MAP: Record<MemberEngagementTone, string> = {
+  excellent: "#e11d48",
+  good: "#16a34a",
+  moderate: "#d97706",
+  low: "#ea580c",
+  none: "#6b7280",
+  "personal-active": "#e11d48",
+  "personal-idle": "#6b7280",
+};
+
 const CollaboratorsSection: React.FC<CollaboratorsSectionProps> = ({
   members = [],
+  currentEvent,
 }) => {
   const { isMobileDown, isTabletLargeDown, isMobileLargeDown } =
     useResponsive();
@@ -102,30 +132,47 @@ const CollaboratorsSection: React.FC<CollaboratorsSectionProps> = ({
   const avatarMembers = members.map((member) => ({
     id: member.id,
     name: member.name,
-    avatar: member.avatar,
+    avatar: member.avatar ?? undefined,
     color: member.avatar ? undefined : generateColorFromName(member.name),
   }));
 
-  const PENDING_INVITES = 3;
-  // Mock: usuários online agora — substituir por dado real (ex: presença via socket)
-  const ONLINE_NOW = 4;
+  const { onlineCount } = useEventPresence();
+
+  // limit:1 — só precisamos do `total` da paginação, sem type filter (soma
+  // entry_request + entry_invite), mesma contagem exibida no header da
+  // EditEventInvitationsPage.
+  const pendingInvitesQuery = useListEventInvitations({
+    eventId: currentEvent?.id ?? null,
+    limit: 1,
+  });
+  const pendingInvitesCount = pendingInvitesQuery.data?.total ?? 0;
 
   const statCounts = useMemo(
     () => ({
       admins: members.filter((m) => m.role === "administrador").length,
       managers: members.filter((m) => m.role === "gerente").length,
       evaluators: members.filter((m) => m.role === "avaliador").length,
-      invites: PENDING_INVITES,
-      online: ONLINE_NOW,
+      invites: pendingInvitesCount,
+      online: onlineCount,
       advanced: members.filter(
         (m) => m.role === "administrador" || m.role === "gerente",
       ).length,
     }),
-    [members],
+    [members, onlineCount, pendingInvitesCount],
   );
 
+  const engagementQuery = useGetEventMembersEngagement({
+    eventId: currentEvent?.id ?? null,
+  });
+  const engagement = engagementQuery.data?.data;
+  const engagementInfo = engagement
+    ? resolveMemberEngagementMessage(engagement)
+    : null;
+  const EngagementIcon = engagementInfo
+    ? ENGAGEMENT_ICON_MAP[engagementInfo.tone]
+    : null;
+
   const totalActive = members.length;
-  const activeRecent = Math.floor(members.length * 0.8);
 
   const avatarMaxVisible = isMobileDown
     ? 8
@@ -159,9 +206,12 @@ const CollaboratorsSection: React.FC<CollaboratorsSectionProps> = ({
               <strong>{totalActive}</strong> colaboradores ativos
               <span className={styles.activeDot} />
             </span>
-            <span className={styles.activeSub}>
-              {activeRecent} ativos nos últimos 7 dias
-            </span>
+            {engagement && (
+              <span className={styles.activeSub}>
+                {engagement.activeMembers} ativos nos últimos{" "}
+                {engagement.periodDays} dias
+              </span>
+            )}
           </div>
         </div>
 
@@ -180,10 +230,15 @@ const CollaboratorsSection: React.FC<CollaboratorsSectionProps> = ({
         </div>
       </div>
 
-      <div className={styles.engagementBadge}>
-        <TiHeartFullOutline size={18} color="#e11d48" />
-        <span>Ótimo engajamento! 80% da equipe esteve ativa esta semana.</span>
-      </div>
+      {engagementInfo && EngagementIcon && (
+        <div className={styles.engagementBadge}>
+          <EngagementIcon
+            size={18}
+            color={ENGAGEMENT_COLOR_MAP[engagementInfo.tone]}
+          />
+          <span>{engagementInfo.message}</span>
+        </div>
+      )}
     </PageSectionCard>
   );
 };

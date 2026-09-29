@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Form } from "@/features/form/types/form.types";
+import { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
 import {
   FlatMappedForm,
   MappedFormImportableItem,
@@ -19,7 +19,7 @@ import {
  * - Seções e conteúdos são mapeados com IDs compostos
  * - Facilita renderização e seleção de itens
  */
-export const useFormFlatMapping = (forms: Form[]) => {
+export const useFormFlatMapping = (forms: FormWithSections[]) => {
   // Mapeia cada formulário para sua flat list
   const mappedForms = useMemo<FlatMappedForm[]>(() => {
     return forms.map((form) => {

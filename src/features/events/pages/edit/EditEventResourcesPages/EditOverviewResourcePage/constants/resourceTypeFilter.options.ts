@@ -1,6 +1,6 @@
-import { ResourceKind } from "@/features/events/types/edit/resource/resource-overview.types";
-
-export type ResourceTypeFilterValue = ResourceKind | "all";
+// Avaliação/relatório saíram do filtro — a Visão Geral ainda não busca esses
+// dois tipos de verdade (fora de escopo, ver EditOverviewResourcePage.tsx).
+export type ResourceTypeFilterValue = "all" | "project" | "discipline" | "form";
 
 export const resourceTypeFilterOptions: {
   value: ResourceTypeFilterValue;
@@ -10,6 +10,4 @@ export const resourceTypeFilterOptions: {
   { value: "project", label: "Projeto" },
   { value: "discipline", label: "Disciplina" },
   { value: "form", label: "Form" },
-  { value: "evaluation", label: "Avaliação" },
-  { value: "report", label: "Relatório" },
 ];

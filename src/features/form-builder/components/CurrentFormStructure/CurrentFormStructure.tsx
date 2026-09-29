@@ -1,13 +1,63 @@
+import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
-import { CurrentBuildFormProvider } from "@/features/form-builder/contexts/CurrentBuildFormContext";
+import {
+  CurrentBuildFormProvider,
+  useCurrentBuildForm,
+} from "@/features/form-builder/contexts/CurrentBuildFormContext";
 import { FormBuilderThemeProvider } from "@/features/form-builder/contexts/FormBuilderThemeContext";
+import { useUser } from "@/app/contexts/global/user/UserContext";
+import { useSocket } from "@/app/contexts/global/app/realtime/SocketContext";
+import ViewFormStructure from "@/features/form-builder/components/ViewFormStructure";
+
+// Só deixa o editor (BuilderWorkspaceRoutes) e o preview real
+// (FormPreviewRoutes) abrirem pro dono do form. Quem não é dono nunca edita
+// — vê sempre o modo de visualização (ViewFormStructure), independente de
+// qual sub-rota tentou acessar. Enquanto o form ainda está carregando,
+// mantém o <Outlet/> normal: o enforcement de verdade (404 pra rascunho/
+// privado de outro dono) é responsabilidade do backend
+// (`assertFormViewAccess`), isso aqui é só gating de UI (RDN-3G).
+//
+// Usa `ownerId` (fonte de verdade de dono pro backend, ver
+// `assertSingleFormOwnership`) — NUNCA `createdBy`: esse último é só
+// trilha de auditoria, frequentemente ausente/nulo em forms existentes, e
+// comparar contra ele fazia esse gate liberar o editor pra qualquer
+// visitante sempre que `createdBy` estivesse vazio (bug de segurança real).
+// Forms `type:"event"` não têm `ownerId` (dono é o evento/projeto,
+// permissão já resolvida pelo middleware de rota) — sempre liberado aqui.
+const CurrentFormAccessGate = () => {
+  const { currentForm, isLoading } = useCurrentBuildForm();
+  const { user } = useUser();
+  const { socket } = useSocket();
+
+  const isOwner =
+    isLoading || !currentForm || currentForm.type === "event" || !user
+      ? true
+      : currentForm.ownerId === user.id;
+
+  // Presença do banner "Sessões de Edição Ativas" (Form Builder overview) —
+  // conta esse form como "sendo editado agora" enquanto o dono está em
+  // qualquer sub-rota (editor, templates, settings, preview real) dentro
+  // dele. Quem só está em ViewFormStructure (não-dono) nunca anuncia: ver
+  // essa tela não é "construir".
+  const formId = currentForm?.id;
+  useEffect(() => {
+    if (!socket || !isOwner || !formId) return;
+
+    socket.emit("form:join", { formId });
+    return () => {
+      socket.emit("form:leave", { formId });
+    };
+  }, [socket, isOwner, formId]);
+
+  return isOwner ? <Outlet /> : <ViewFormStructure />;
+};
 
 // Estrutura base do formulário atual compartilhada entre Workspace e Preview
 const CurrentFormStructure = () => {
   return (
     <CurrentBuildFormProvider>
       <FormBuilderThemeProvider>
-        <Outlet />
+        <CurrentFormAccessGate />
       </FormBuilderThemeProvider>
     </CurrentBuildFormProvider>
   );

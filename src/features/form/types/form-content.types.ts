@@ -38,7 +38,6 @@ export interface FormImage extends FormContentBase {
 export type FormQuestion = FormContentBase & {
   type: "question";
   activeFeatures: FormQuestionFeature[];
-  
 } & QuestionStructure;
 
 // União de todos os tipos de conteúdo
@@ -52,7 +51,7 @@ export function isFormQuestion(content: FormContent): content is FormQuestion {
 }
 
 export function isFormTitleDescription(
-  content: FormContent
+  content: FormContent,
 ): content is FormTitleDescription {
   return content.type === "title-description";
 }

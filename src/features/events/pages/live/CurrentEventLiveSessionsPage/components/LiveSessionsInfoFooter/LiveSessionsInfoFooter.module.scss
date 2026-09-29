@@ -1,0 +1,47 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.1rem;
+  background: rgba(20, 184, 166, 0.06);
+  border: 1px solid rgba(20, 184, 166, 0.18);
+  border-radius: 14px;
+}
+
+.link {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: #0f766e;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(20, 184, 166, 0.14);
+  color: #0f766e;
+}
+
+.text {
+  margin: 0;
+  padding-left: calc(32px + 0.75rem);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: $color-muted;
+}
+
+@include is-mobile-large-down {
+  .text {
+    padding-left: 0;
+  }
+}

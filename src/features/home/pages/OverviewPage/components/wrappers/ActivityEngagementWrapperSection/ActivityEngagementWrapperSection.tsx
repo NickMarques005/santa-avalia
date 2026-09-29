@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import DashboardGrid from "@/shared/components/layout/dashboard/DashboardGrid";
 import DashboardGridItem from "@/shared/components/layout/dashboard/DashboardGridItem";
 import ActivityFeedSection from "../../sections/ActivityFeedSection";
@@ -6,17 +6,34 @@ import ChecklistSection from "../../sections/ChecklistSection";
 import TaskProgressSection from "../../sections/TaskProgressSection";
 import NotificationSection from "../../sections/NotificationSection";
 import { mockNotifications } from "@/shared/mocks/notificationMockData";
-import { mockActivityFeed } from "@/shared/mocks/activityFeedMockData";
 import { assignedTasksMock } from "@/shared/mocks/assignedTasksMockData";
+import { useGetMyActivities } from "@/features/activities/services/useGetMyActivities.api";
+import type { ActivityFeedItem } from "../../sections/ActivityFeedSection/components/ActivityFeedCard/ActivityFeedCard";
 import styles from "./ActivityEngagementWrapperSection.module.scss";
 
 const ActivityEngagementWrapperSection: React.FC = () => {
+    const { data } = useGetMyActivities({ limit: 5 });
+
+    // Teaser simples: sem resolver o alvo de navegação por tipo de recurso
+    // (já existe corretamente em useEventActivityResourceNavigation/
+    // useMyActivityResourceNavigation — duplicar isso aqui é escopo maior do
+    // que esse card precisa). entity fica omitido, item não clicável.
+    const feedItems: ActivityFeedItem[] = useMemo(
+        () =>
+            (data?.data ?? []).map((activity) => ({
+                id: activity.id,
+                message: activity.message,
+                createdAt: activity.createdAt,
+            })),
+        [data],
+    );
+
     return (
         <DashboardGrid columns="1fr 2fr" gap="md" className={styles.outerGrid}>
 
             {/* Coluna esquerda — feed de atividades */}
             <DashboardGridItem className={styles.feedCell}>
-                <ActivityFeedSection items={mockActivityFeed} />
+                <ActivityFeedSection items={feedItems} />
             </DashboardGridItem>
 
             {/* Coluna direita — tarefas + notificações */}

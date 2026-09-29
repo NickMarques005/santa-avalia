@@ -1,36 +1,47 @@
 import React from "react";
+import { GridPaginationModel } from "@mui/x-data-grid";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { TbFolderSearch } from "react-icons/tb";
 import SelectableWrapper from "@/shared/components/controls/toggle/selectable/SelectableWrapper";
+import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import EditProjectGridCard from "../EditProjectGridCard/EditProjectGridCard";
 import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
 import { ProjectItemActionHandlers } from "../../constants/projectItem.actions";
 
 interface EventProjectGridProps extends ProjectItemActionHandlers {
   items: EditProjectItem[];
+  total: number;
   isFilterActive?: boolean;
+  isLoading?: boolean;
   onOpenItem?: (project: EditProjectItem) => void;
-  currentPage: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
+  paginationModel: GridPaginationModel;
+  onPaginationModelChange: (model: GridPaginationModel) => void;
   selectedIds?: Set<string>;
   onToggleSelect?: (id: string) => void;
+  canManageResources?: boolean;
 }
 
 const EventProjectGrid: React.FC<EventProjectGridProps> = ({
   items,
+  total,
   isFilterActive,
+  isLoading = false,
   onOpenItem,
-  currentPage,
-  totalPages,
-  onPageChange,
+  paginationModel,
+  onPaginationModelChange,
   selectedIds,
   onToggleSelect,
+  canManageResources,
   ...actionHandlers
-}) => (
+}) => {
+  const totalPages = Math.max(1, Math.ceil(total / paginationModel.pageSize));
+
+  return (
   <BaseGrid<EditProjectItem>
     items={items}
+    initialLoading={isLoading}
+    initialLoadingComponent={<SkeletonCardGrid gridGap={16} cardMinWidth={260} cardHeight={285} />}
     renderCard={(project) => (
       <SelectableWrapper
         selected={!!selectedIds?.has(project.id)}
@@ -40,6 +51,7 @@ const EventProjectGrid: React.FC<EventProjectGridProps> = ({
         <EditProjectGridCard
           project={project}
           onOpen={onOpenItem}
+          canManageResources={canManageResources}
           {...actionHandlers}
         />
       </SelectableWrapper>
@@ -47,9 +59,11 @@ const EventProjectGrid: React.FC<EventProjectGridProps> = ({
     minCardWidth={260}
     gap={16}
     usePagination
-    currentPage={currentPage}
+    currentPage={paginationModel.page + 1}
     totalPages={totalPages}
-    onPageChange={onPageChange}
+    onPageChange={(page) =>
+      onPaginationModelChange({ ...paginationModel, page: page - 1 })
+    }
     isEmpty={items.length === 0}
     emptyComponent={
       <EmptyStateFallback
@@ -66,6 +80,7 @@ const EventProjectGrid: React.FC<EventProjectGridProps> = ({
       />
     }
   />
-);
+  );
+};
 
 export default EventProjectGrid;

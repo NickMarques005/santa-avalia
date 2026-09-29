@@ -13,16 +13,15 @@ const RecentProjectActivityItem: React.FC<RecentProjectActivityItemProps> = ({
 }) => {
   const config = PROJECT_ACTIVITY_KIND_CONFIG[activity.kind];
   const Icon = config?.icon;
+  // O avatar do item é de quem executou a ação (actor), não da entidade
+  // (o projeto raramente tem avatarUrl próprio).
+  const avatarUrl = activity.actor?.avatarUrl;
 
   return (
     <div className={styles.item}>
       <div className={styles.avatarWrapper}>
-        {activity.entity.avatarUrl ? (
-          <img
-            src={activity.entity.avatarUrl}
-            alt=""
-            className={styles.avatar}
-          />
+        {avatarUrl ? (
+          <img src={avatarUrl} alt="" className={styles.avatar} />
         ) : (
           <div className={styles.avatarFallback} />
         )}
@@ -31,7 +30,7 @@ const RecentProjectActivityItem: React.FC<RecentProjectActivityItemProps> = ({
             className={styles.actionBadge}
             style={{ backgroundColor: config.iconColor }}
           >
-            <Icon size={10} />
+            <Icon size={12} />
           </span>
         )}
       </div>

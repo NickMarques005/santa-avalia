@@ -1,10 +1,13 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
+import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import { FiAlertCircle, FiEye, FiShare2 } from "react-icons/fi";
-import { HiArrowLeft } from "react-icons/hi2";
+import { HiArrowLeft, HiBars3 } from "react-icons/hi2";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa6";
+import { LuGlobe, LuGlobeLock } from "react-icons/lu";
 import styles from "./MobileCurrentEventEditHeader.module.scss";
 import CurrentEventEditTabBar from "../../../CurrentEventEditTabBar";
+import MobileEditEventSidebar from "@/features/events/components/MobileEditEventSidebar";
 import type { MobileCurrentEventEditHeaderProps } from "./types";
 import images from "@/shared/utils/ui/images/images";
 import { useCurrentEventHeaderData } from "../../hooks/useCurrentEventHeaderData";
@@ -18,9 +21,15 @@ import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown"
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import {
-  EVENT_EDIT_HEADER_MORE_ACTIONS,
+  getEventEditHeaderMoreActions,
   EventEditHeaderMoreActionValue,
 } from "@/features/events/constants/eventEditHeaderContent.actions";
+import { useEditEventPublication } from "@/features/events/contexts/edit/EditEventPublicationContext";
+import { useEditEventLifecycle } from "@/features/events/contexts/edit/EditEventLifecycleContext";
+import { useEventManagementPermissions } from "@/features/events/hooks/useEventManagementPermissions";
+import { useEventPresence } from "@/features/events/contexts/edit/EditEventSocketContext";
+import EventSetupPopover from "../CurrentEventEditHeaderContent/components/EventSetupPopover";
+import OnlineMembersPopover from "@/features/events/components/OnlineMembersPopover";
 
 const STATUS_LABELS: Record<string, string> = {
   draft: "Rascunho",
@@ -35,6 +44,32 @@ const StatusBadge = ({ status }: { status: string }) => (
     <span className={styles.statusDot} />
     {STATUS_LABELS[status] ?? status}
   </span>
+);
+
+interface SetupProgressProps {
+  percent: number;
+  onOpen: () => void;
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
+}
+
+const SetupProgress = ({ percent, onOpen, triggerRef }: SetupProgressProps) => (
+  <button
+    type="button"
+    ref={triggerRef}
+    className={styles.setupRow}
+    onClick={onOpen}
+  >
+    <span className={styles.setupLabel}>Setup</span>
+    <div className={styles.progressBar}>
+      <motion.div
+        className={styles.progressFill}
+        initial={{ width: 0 }}
+        animate={{ width: `${percent}%` }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      />
+    </div>
+    <span className={styles.setupPercent}>{percent}%</span>
+  </button>
 );
 
 const MobileCurrentEventEditHeader: React.FC<
@@ -57,13 +92,32 @@ const MobileCurrentEventEditHeader: React.FC<
       collapseDelayMs: 200,
       externalProgress: progressMotion,
     });
-  const { headerHeight, imageSize } =
-    useMobileCurrentEventHeaderAnimation(progress);
-  const { isMobileDown } = useResponsive();
-  const shouldShowTabs = !isLoading && !notFound;
+  const { isMobileDown, isMobileLargeDown } = useResponsive();
+  const { headerHeight, imageSize } = useMobileCurrentEventHeaderAnimation(
+    progress,
+    isMobileLargeDown,
+  );
+  const shouldShowTabs = !isLoading && !notFound && !isMobileLargeDown;
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const status = currentEvent?.event?.status;
-  const onlineCount = currentEvent?.presence?.onlineCount ?? 0;
+  const isPublished = currentEvent?.event?.isPublished;
+  const { onlineCount, onlineMembers, isPresenceReady } = useEventPresence();
+  const [isPresenceOpen, setIsPresenceOpen] = useState(false);
+  const presenceTriggerRef = useRef<HTMLButtonElement>(null);
+
+  const {
+    requestPublish,
+    requestUnpublish,
+    isPublishing,
+    isUnpublishing,
+    publishReadiness,
+  } = useEditEventPublication();
+  const { requestDuplicate, requestLeaveEvent } = useEditEventLifecycle();
+  const { canPublish, canDuplicate, canExportData } =
+    useEventManagementPermissions(currentEvent?.event);
+  const [isSetupOpen, setIsSetupOpen] = useState(false);
+  const setupTriggerRef = useRef<HTMLButtonElement>(null);
 
   const dropdownActions = [
     ...(isMobileDown
@@ -81,14 +135,17 @@ const MobileCurrentEventEditHeader: React.FC<
           },
         ]
       : []),
-    ...EVENT_EDIT_HEADER_MORE_ACTIONS,
+    ...getEventEditHeaderMoreActions({ canDuplicate, canExportData }),
   ];
 
   const titleShellVariants: Variants = {
+    // maxHeight cobre título (até 2 linhas) + infoRow (status/online) + a
+    // linha de setup do evento — as três só aparecem juntas quando expandido,
+    // nessa ordem (ver conteúdo do shell abaixo).
     expanded: {
-      maxHeight: 48,
-      paddingTop: 12,
-      paddingBottom: 12,
+      maxHeight: 140,
+      paddingTop: 6,
+      paddingBottom: 6,
       opacity: 1,
       transition: { duration: 0.26, ease: [0.4, 0, 0.2, 1] },
     },
@@ -127,19 +184,57 @@ const MobileCurrentEventEditHeader: React.FC<
 
         <div className={styles.content}>
           <div className={styles.headerActionToolbar}>
-            <ButtonLink
-              to={backTo}
-              variant="outline"
-              scheme="white"
-              size="sm"
-              radius="pill"
-              leftIcon={HiArrowLeft}
-              iconOnly
-              aria-label="Voltar para eventos"
-            />
+            <div className={styles.toolbarLeft}>
+              <ButtonLink
+                to={backTo}
+                variant="outline"
+                scheme="white"
+                size="sm"
+                radius="pill"
+                leftIcon={HiArrowLeft}
+                iconOnly
+                aria-label="Voltar para eventos"
+              />
+
+              {isMobileLargeDown && !isLoading && !notFound && (
+                <Button
+                  variant="outline"
+                  scheme="white"
+                  size="sm"
+                  radius="pill"
+                  leftIcon={HiBars3}
+                  iconOnly
+                  onClick={() => setIsSidebarOpen(true)}
+                  aria-label="Abrir navegação de edição do evento"
+                />
+              )}
+            </div>
 
             {!isLoading && !notFound && (
               <div className={styles.toolbarRight}>
+                <MuiTooltip
+                  title={
+                    canPublish
+                      ? ""
+                      : "Você não tem permissão para publicar este evento"
+                  }
+                  placement="bottom"
+                  arrow
+                >
+                  <Button
+                    variant={isPublished ? "outline" : "filled"}
+                    scheme={isPublished ? "white" : "primary"}
+                    size="sm"
+                    leftIcon={isPublished ? LuGlobeLock : LuGlobe}
+                    onClick={isPublished ? requestUnpublish : requestPublish}
+                    loading={isPublished ? isUnpublishing : isPublishing}
+                    disabled={!canPublish}
+                    iconOnly
+                    aria-label={
+                      isPublished ? "Despublicar evento" : "Publicar evento"
+                    }
+                  />
+                </MuiTooltip>
                 {!isMobileDown && (
                   <>
                     <Button
@@ -170,9 +265,17 @@ const MobileCurrentEventEditHeader: React.FC<
                   onSelect={(v) => {
                     if (v === "visualize") {
                       onVisualize?.();
-                    } else {
-                      onMoreAction?.(v);
+                      return;
                     }
+                    if (v === "duplicate") {
+                      requestDuplicate();
+                      return;
+                    }
+                    if (v === "leave_event") {
+                      requestLeaveEvent();
+                      return;
+                    }
+                    onMoreAction?.(v);
                   }}
                   dropdownMaxWidth={220}
                   iconOnly
@@ -240,17 +343,6 @@ const MobileCurrentEventEditHeader: React.FC<
                 </div>
               </motion.div>
 
-              <div className={styles.infoRow}>
-                {status && <StatusBadge status={status} />}
-                {status && <span className={styles.infoSep}>·</span>}
-                <div className={styles.onlineInfo}>
-                  <span className={styles.onlineDot} />
-                  <span className={styles.onlineLabel}>
-                    {onlineCount} online agora
-                  </span>
-                </div>
-              </div>
-
               <AnimatePresence initial={false}>
                 {expanded && (
                   <motion.div
@@ -270,6 +362,42 @@ const MobileCurrentEventEditHeader: React.FC<
                     >
                       {title}
                     </motion.h1>
+
+                    <motion.div
+                      className={styles.infoRow}
+                      variants={titleContentVariants}
+                      initial="collapsed"
+                      animate="expanded"
+                      exit="collapsed"
+                    >
+                      {status && <StatusBadge status={status} />}
+                      {status && <span className={styles.infoSep}>·</span>}
+                      <button
+                        type="button"
+                        ref={presenceTriggerRef}
+                        className={styles.onlineInfo}
+                        onClick={() => setIsPresenceOpen(true)}
+                      >
+                        <span className={styles.onlineDot} />
+                        <span className={styles.onlineLabel}>
+                          {onlineCount} online agora
+                        </span>
+                      </button>
+                    </motion.div>
+
+                    <motion.div
+                      className={styles.setupWrapper}
+                      variants={titleContentVariants}
+                      initial="collapsed"
+                      animate="expanded"
+                      exit="collapsed"
+                    >
+                      <SetupProgress
+                        percent={isPublished ? 100 : publishReadiness.percent}
+                        onOpen={() => setIsSetupOpen(true)}
+                        triggerRef={setupTriggerRef}
+                      />
+                    </motion.div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -282,41 +410,75 @@ const MobileCurrentEventEditHeader: React.FC<
             </div>
           )}
 
-          <div
-            className={styles.tabsRow}
-            aria-hidden={!shouldShowTabs}
-            style={{ pointerEvents: shouldShowTabs ? undefined : "none" }}
-          >
-            {isLoading ? (
-              <SkeletonContainer
-                loading
-                variant="shimmer"
-                opacity={0.25}
-                borderRadius="8px"
-                display="block"
-                style={{ height: "48px", width: "100%" }}
-              >
-                <div style={{ height: "48px" }} />
-              </SkeletonContainer>
-            ) : notFound ? (
-              <div className={styles.tabsNotFoundFallback}>
-                <div className={styles.tabsNotFoundInner}>
-                  <FiAlertCircle
-                    aria-hidden
-                    className={styles.tabsNotFoundIcon}
-                    size={24}
-                  />
-                  <span className={styles.tabsNotFoundText}>
-                    Oops! Evento não encontrado.
-                  </span>
+          {!isMobileLargeDown && (
+            <div
+              className={styles.tabsRow}
+              aria-hidden={!shouldShowTabs}
+              style={{ pointerEvents: shouldShowTabs ? undefined : "none" }}
+            >
+              {isLoading ? (
+                <SkeletonContainer
+                  loading
+                  variant="shimmer"
+                  opacity={0.25}
+                  borderRadius="8px"
+                  display="block"
+                  style={{ height: "48px", width: "100%" }}
+                >
+                  <div style={{ height: "48px" }} />
+                </SkeletonContainer>
+              ) : notFound ? (
+                <div className={styles.tabsNotFoundFallback}>
+                  <div className={styles.tabsNotFoundInner}>
+                    <FiAlertCircle
+                      aria-hidden
+                      className={styles.tabsNotFoundIcon}
+                      size={24}
+                    />
+                    <span className={styles.tabsNotFoundText}>
+                      Oops! Evento não encontrado.
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <CurrentEventEditTabBar variant="light" />
-            )}
-          </div>
+              ) : (
+                <CurrentEventEditTabBar variant="light" />
+              )}
+            </div>
+          )}
         </div>
       </motion.header>
+
+      <MobileEditEventSidebar
+        open={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+      />
+
+      {!isLoading && !notFound && currentEvent?.event && (
+        <EventSetupPopover
+          isOpen={isSetupOpen}
+          onClose={() => setIsSetupOpen(false)}
+          triggerRef={setupTriggerRef}
+          eventId={currentEvent.event.id}
+          eventName={currentEvent.event.name}
+          imageUrl={currentEvent.event.image?.url ?? undefined}
+          percent={publishReadiness.percent}
+          checks={publishReadiness.checks}
+          canPublish={publishReadiness.canPublish}
+          isPublished={Boolean(isPublished)}
+          isLoading={publishReadiness.isLoading}
+        />
+      )}
+
+      {!isLoading && !notFound && (
+        <OnlineMembersPopover
+          isOpen={isPresenceOpen}
+          onClose={() => setIsPresenceOpen(false)}
+          triggerRef={presenceTriggerRef}
+          members={onlineMembers}
+          onlineCount={onlineCount}
+          isLoading={!isPresenceReady}
+        />
+      )}
     </div>
   );
 };

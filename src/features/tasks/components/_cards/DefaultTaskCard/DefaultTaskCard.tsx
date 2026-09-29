@@ -3,7 +3,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import styles from "./DefaultTaskCard.module.scss";
 import { FaCheck } from "react-icons/fa6";
-import { LuCalendar, LuRotateCcw, LuCircleX, LuTrash2 } from "react-icons/lu";
+import { LuCalendar } from "react-icons/lu";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import { taskPriorityMap } from "@/features/tasks/constants/task-priority.map";
 import {
@@ -18,8 +18,10 @@ import type {
 import type { AvatarGroupMember } from "@/shared/types/components/avatar.types";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import CustomBadge from "@/shared/components/primitives/badge/CustomBadge";
-import { MdOutlineTaskAlt } from "react-icons/md";
+import ChecklistProgressBadge from "../shared/ChecklistProgressBadge";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { useTaskCardActions } from "@/features/tasks/hooks/useTaskCardActions";
+import type { TaskCardActionValue } from "@/features/tasks/hooks/useTaskCardActions";
 
 const toAvatarGroupMember = (user: AssignedTaskUser): AvatarGroupMember => ({
   id: user.id,
@@ -27,12 +29,11 @@ const toAvatarGroupMember = (user: AssignedTaskUser): AvatarGroupMember => ({
   avatar: user.avatarUrl,
 });
 
-type ActionValue = "mark_done" | "mark_todo" | "cancel" | "remove";
-
 const DefaultTaskCard: React.FC<DefaultTaskCardProps> = ({
   task,
   variant = "grid",
   onClick,
+  onEdit,
   onMarkDone,
   onMarkTodo,
   onCancel,
@@ -64,50 +65,15 @@ const DefaultTaskCard: React.FC<DefaultTaskCardProps> = ({
 
   const handleCardClick = () => onClick?.(task);
 
-  const handleSelect = (value: ActionValue) => {
-    if (value === "mark_done") onMarkDone?.(task);
-    if (value === "mark_todo") onMarkTodo?.(task);
-    if (value === "cancel") onCancel?.(task);
-    if (value === "remove") onRemove?.(task);
-  };
-
-  const actions = [
-    ...(task.status !== "done"
-      ? [
-          {
-            label: "Marcar como concluída",
-            value: "mark_done" as const,
-            icon: MdOutlineTaskAlt,
-          },
-        ]
-      : [
-          {
-            label: "Reabrir tarefa",
-            value: "mark_todo" as const,
-            icon: LuRotateCcw,
-          },
-        ]),
-    ...(task.status !== "cancelled"
-      ? [
-          {
-            label: "Cancelar tarefa",
-            value: "cancel" as const,
-            icon: LuCircleX,
-          },
-        ]
-      : []),
-    ...(onRemove
-      ? [
-          {
-            label: "Excluir tarefa",
-            value: "remove" as const,
-            icon: LuTrash2,
-            variant: "danger" as const,
-            hasBottomDivider: task.status === "cancelled",
-          },
-        ]
-      : []),
-  ];
+  const { actions, handleSelect } = useTaskCardActions({
+    task,
+    onEdit,
+    onMarkDone,
+    onMarkTodo,
+    onCancel,
+    onRemove,
+    dividerBeforeRemoveWhenCancelled: true,
+  });
 
   const CheckIcon = () =>
     isDone ? (
@@ -150,6 +116,7 @@ const DefaultTaskCard: React.FC<DefaultTaskCardProps> = ({
           size={badgeSize}
         />
       )}
+      <ChecklistProgressBadge task={task} size={badgeSize} />
     </div>
   );
 
@@ -176,7 +143,7 @@ const DefaultTaskCard: React.FC<DefaultTaskCardProps> = ({
               className={styles.rightTop}
               onClick={(e) => e.stopPropagation()}
             >
-              <ActionDropdown<ActionValue>
+              <ActionDropdown<TaskCardActionValue>
                 iconOnly
                 ariaLabel="Mais ações"
                 buttonVariant="ghost"
@@ -228,7 +195,7 @@ const DefaultTaskCard: React.FC<DefaultTaskCardProps> = ({
         <CheckIcon />
 
         <div onClick={(e) => e.stopPropagation()}>
-          <ActionDropdown<ActionValue>
+          <ActionDropdown<TaskCardActionValue>
             iconOnly
             ariaLabel="Mais ações"
             buttonVariant="outline"

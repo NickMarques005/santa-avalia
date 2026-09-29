@@ -30,7 +30,7 @@ export const useLinkProviderHandler = () => {
     try {
       const message = await handleOAuthLinkProvider(providerId);
       await refreshProviders();
-      success(message || "Provedor vinculado com sucesso!");
+      success(message || "Provedor vinculado com sucesso!", "Provedor vinculado com sucesso");
     } catch (err) {
       console.error("Erro ao linkar provedor: ", err);
       error("Erro ao vincular provedor. Tente novamente.");
@@ -59,7 +59,7 @@ export const useLinkProviderHandler = () => {
       // Atualizar provedores linkados
       await refreshProviders();
 
-      success(unlinkRes.message || "Provedor desvinculado com sucesso.");
+      success(unlinkRes.message || "Provedor desvinculado com sucesso.", "Provedor desvinculado com sucesso");
     } catch (err) {
       console.error("Erro ao desvincular provedor:", err);
       error("Erro ao desvincular provedor. Tente novamente.");

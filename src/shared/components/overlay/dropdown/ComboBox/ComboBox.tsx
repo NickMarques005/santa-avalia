@@ -9,7 +9,7 @@ import styles from "./ComboBox.module.scss";
 import { useClickOutsideComponent } from "@/shared/hooks/ui/useClickOutsideComponent";
 import { ComboBoxProps } from "./types";
 import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
-import { useDropdownLayer } from "@/app/contexts/local/ui/DropdownLayerContext";
+import { useOverlayLayer } from "@/app/contexts/local/ui/OverlayLayerContext";
 import { useDefaultInfiniteScroll } from "@/shared/hooks/ui/scroll/useDefaultInfiniteScroll";
 import {
   LuChevronDown,
@@ -22,6 +22,7 @@ import { CONTROL_ICON_SIZE } from "@/shared/constants/controls/control-size.cons
 const ComboBox: React.FC<ComboBoxProps> = ({
   options,
   placeholder = "Buscar...",
+  icon: Icon = LuFilter,
   onSearch,
   onChange,
   initialSelected = [],
@@ -70,7 +71,7 @@ const ComboBox: React.FC<ComboBoxProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const triggerLabelRowRef = useRef<HTMLDivElement>(null);
-  const { zIndex: dropdownZIndex } = useDropdownLayer();
+  const { zIndex: dropdownZIndex } = useOverlayLayer();
   const iconSize = CONTROL_ICON_SIZE[size];
 
   const { position, maxHeight } = useDropdownPosition(
@@ -142,7 +143,7 @@ const ComboBox: React.FC<ComboBoxProps> = ({
           if (!isOpen) setIsOpen(true);
         }}
       >
-        <LuFilter size={iconSize} />
+        <Icon size={iconSize} />
 
         {/* Hidden measuring span: same text styles as .triggerLabel, used only to get real pixel width */}
         <span ref={measureRef} className={styles.measurer} aria-hidden="true" />

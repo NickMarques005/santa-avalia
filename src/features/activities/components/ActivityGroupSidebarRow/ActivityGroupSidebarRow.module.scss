@@ -1,0 +1,54 @@
+.sidebarRow {
+  display: flex;
+  width: 100%;
+  gap: 0.625rem;
+  // altura do "paddingBottom: gap" que o VirtualizedList aplica em cada
+  // linha (gap={8} passado no feed) — usado só para calibrar a linha
+  // conectora abaixo, não depende mais de uma cascata de container pai.
+  --item-gap: 8px;
+}
+
+.sidebarCol {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: calc(-1 * var(--item-gap));
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: linear-gradient(180deg, #e5e7eb 0%, #f3f4f6 100%);
+  }
+}
+
+.sidebarColLast::after {
+  display: none;
+}
+
+.sidebarContent {
+  flex: 1;
+  min-width: 0;
+}
+
+@include is-tablet-down {
+  .sidebarRow {
+    gap: 0.5rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .sidebarRow {
+    gap: 0.375rem;
+  }
+}
+
+@include is-mobile-down {
+  .sidebarRow {
+    gap: 0.3rem;
+  }
+}

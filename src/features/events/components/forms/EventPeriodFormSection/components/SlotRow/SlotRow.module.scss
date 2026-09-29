@@ -1,0 +1,287 @@
+.slotRow {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    background: #ffffff;
+    border: 1px solid #eef2f6;
+    border-left: 3px solid #e53e3e;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(16, 24, 40, 0.05);
+    transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+    width: 100%;
+    box-sizing: border-box;
+
+    &:hover {
+        transform: scale(1.004);
+        box-shadow: 0 10px 24px rgba(16, 24, 40, 0.07);
+    }
+
+    &.collapsed {
+        padding-bottom: 0.9rem;
+    }
+}
+
+.slotOuterRow {
+    display: flex;
+    gap: 0.75rem;
+    align-items: stretch;
+}
+
+.slotContent {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.slotActions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 1.875rem;
+}
+
+.slotTitleRow {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.6rem;
+
+    :global(.container) {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+.toggleButton {
+    flex-shrink: 0;
+}
+
+.deleteButton {
+    flex-shrink: 0;
+}
+
+.collapsedSummary {
+    font-size: 0.86rem;
+    color: #6b7280;
+    padding: 0.15rem 0.1rem 0;
+    white-space: wrap;
+}
+
+.slotBody {
+    display: flex;
+    gap: 1rem;
+    align-items: stretch;
+    padding-top: 0.65rem;
+    border-top: 1px dashed #eef2f6;
+}
+
+.slotFields {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.fieldLabel {
+    font-size: 0.82rem;
+    color: #9ca3af;
+    font-weight: 500;
+    margin-bottom: 0.15rem;
+}
+
+.singleDayLabel {
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    padding: 0.5rem 1rem;
+    gap: 0.25rem;
+    align-items: center;
+    border: 1px solid rgba(107, 114, 128, 0.18);
+    background: rgba(99, 102, 241, 0.03);
+    border-radius: 0.5rem;
+}
+
+.singleDayTitle {
+    font-size: 0.82rem;
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.singleDayDate {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.weekdaysField {
+    display: flex;
+    flex-direction: column;
+}
+
+.weekdays {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.weekdayBtn {
+    padding: 0.35rem 0.55rem;
+    border-radius: 8px;
+    border: 1px solid #eef2f6;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: #6b7280;
+    transition: background 0.12s ease, transform 0.1s ease;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+
+    &.active {
+        background: rgba(229, 62, 62, 0.484);
+        border-color: rgba(229, 62, 62, 0.18);
+        color: #7a1f1f;
+        font-weight: 700;
+    }
+}
+
+.effectiveRangeGroup {
+    display: flex;
+    flex-direction: column;
+}
+
+.effectiveRangeInputs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.dateTimeGroup {
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.timeRow {
+    display: flex;
+    flex-direction: column;
+}
+
+.timeInputsGroup {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.timeSeparator {
+    display: flex;
+    align-items: center;
+    opacity: 0.55;
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.slotSummaryCard {
+    flex-shrink: 0;
+    width: 200px;
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    background: rgba(229, 62, 62, 0.05);
+    border: 1px solid rgba(229, 62, 62, 0.1);
+    border-radius: 12px;
+    padding: 0.75rem;
+}
+
+.slotSummaryIcon {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: rgba(229, 62, 62, 0.12);
+    color: #e53e3e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slotSummaryText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.slotSummaryTitle {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #d52626;
+}
+
+.slotSummaryDate {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #ea2323;
+}
+
+.slotSummaryTime {
+    font-size: 0.82rem;
+    color: #a08d94;
+}
+
+@include is-tablet-down {
+    .slotBody {
+        flex-direction: column;
+    }
+
+    .slotSummaryCard {
+        width: 100%;
+    }
+}
+@include is-mobile-large-down {
+    .slotRow {
+        padding: 0.65rem;
+        border-radius: 12px;
+    }
+
+    .singleDayLabel {
+        width: 100%;
+    }
+
+    .slotOuterRow {
+        flex-direction: column;
+    }
+
+    .slotActions {
+        flex-direction: column;
+        gap: 0.5rem;
+        justify-content: flex-end;
+        padding-top: 0;
+    }
+
+    .deleteButton,
+    .toggleButtonMobile {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .timeInputsGroup {
+        justify-content: center;
+    }
+}
+
+@include is-mobile-down {
+    .dateTimeGroup {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

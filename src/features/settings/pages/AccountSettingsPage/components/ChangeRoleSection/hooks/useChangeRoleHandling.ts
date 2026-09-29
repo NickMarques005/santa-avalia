@@ -71,6 +71,7 @@ export const useChangeRoleHandling = () => {
         canChangeDirectly
           ? "Cargo alterado com sucesso."
           : "Solicitação enviada e aguardando análise.",
+        canChangeDirectly ? "Cargo atualizado com sucesso" : "Solicitação enviada com sucesso",
       );
     } catch (err) {
       console.error("Erro ao solicitar mudança de cargo:", err);

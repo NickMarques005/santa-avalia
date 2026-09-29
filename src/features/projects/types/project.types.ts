@@ -2,8 +2,14 @@ import { WithAudit } from "../../../shared/types/audit/audit.types";
 import { DisciplineItem } from "../../disciplines/types/discipline.types";
 import { DynamicImage } from "../../../shared/types/features/image/image.types";
 
-// Ciclo de vida do projeto no dia do evento — derivado a partir do
-// agregado das Evaluations vinculadas a ele, nunca setado manualmente:
+// Ciclo de vida do projeto no dia do evento — deveria ser derivado do
+// agregado das Evaluations vinculadas a ele, nunca setado manualmente. NA
+// PRÁTICA, HOJE, `Evaluation` não existe de verdade no backend: o campo é
+// persistido com `default: "scheduled"` e nunca recalculado (stub), então
+// todo projeto carrega "scheduled" pra sempre, publicado ou não. Não usar
+// pra badge/filtro de "Agendado" — isso é `isScheduled` agora (ver abaixo).
+// Mantido só como placeholder até a Tarefa 4 (Evaluations) implementar o
+// cálculo real.
 //
 //   scheduled     → nenhuma Evaluation iniciada, dentro do prazo
 //   in_progress   → ao menos 1 Evaluation com status "in_progress" agora
@@ -30,6 +36,9 @@ export interface ProjectGroupMember {
   email?: string | null;
   ra?: string | null; // registro acadêmico (caso necessário)
   avatar?: string | null;
+  // publicId do Cloudinary — necessário pro backend mover de temp/ pra
+  // definitivo e limpar o avatar anterior ao substituir/remover.
+  avatarImageId?: string | null;
   isLeader?: boolean;
 }
 
@@ -53,6 +62,12 @@ export interface ProjectBase {
   // emergência feito por organizador/admin.
   isPublished: boolean;
   publishedAt?: string | null;
+
+  // Definição real de "Agendado" hoje: publicado + ao menos 1
+  // FormAssignment com sessão designada (ProjectSessionAssignment),
+  // computado no backend (ver listProjectsService/getProjectByIdService).
+  // Independente de `status`, que continua fake até a Tarefa 4.
+  isScheduled?: boolean;
 
   status?: ProjectStatus;
   submissionDate?: string | null; // ISO string

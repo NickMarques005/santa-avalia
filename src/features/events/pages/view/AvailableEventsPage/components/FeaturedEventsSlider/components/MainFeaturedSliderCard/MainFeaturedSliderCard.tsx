@@ -6,7 +6,7 @@ import {
   LuUserPlus,
 } from "react-icons/lu";
 import { FaStar } from "react-icons/fa";
-import Tooltip from "@mui/material/Tooltip";
+import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import styles from "./MainFeaturedSliderCard.module.scss";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
@@ -58,29 +58,29 @@ const MainFeaturedSliderCard = ({
 
       <div className={styles.topRow}>
         <div className={styles.badges}>
-          <Tooltip title="Em destaque" enterTouchDelay={0}>
+          <MuiTooltip title="Em destaque" enterTouchDelay={0}>
             <span className={styles.featuredBadge}>
               <FaStar size={12} />
               <span className={styles.featuredBadgeText}>Em destaque</span>
             </span>
-          </Tooltip>
+          </MuiTooltip>
           {item.isOpenForRegistration && (
-            <Tooltip title="Inscrições abertas" enterTouchDelay={0}>
+            <MuiTooltip title="Inscrições abertas" enterTouchDelay={0}>
               <span className={styles.openBadge}>
                 <span className={styles.secondaryBadgeDot} />
                 <span className={styles.secondaryBadgeText}>
                   Inscrições abertas
                 </span>
               </span>
-            </Tooltip>
+            </MuiTooltip>
           )}
           {item.status === "in_progress" && (
-            <Tooltip title="Em andamento" enterTouchDelay={0}>
+            <MuiTooltip title="Em andamento" enterTouchDelay={0}>
               <span className={styles.progressBadge}>
                 <span className={styles.secondaryBadgeDot} />
                 <span className={styles.secondaryBadgeText}>Em andamento</span>
               </span>
-            </Tooltip>
+            </MuiTooltip>
           )}
         </div>
         {item.startDate && (
@@ -137,9 +137,11 @@ const MainFeaturedSliderCard = ({
               size="sm"
               radius="pill"
               onClick={() =>
-                primaryAction === "enter"
-                  ? onEnter?.(item.id)
-                  : onRequestJoin?.(item.id)
+                // "enter" cobre 2 casos: já é membro (só navega, onEnter) ou
+                // allowsDirectJoin (precisa de fato entrar — mesma mutation
+                // de "request", o backend decide se entra na hora ou cria
+                // solicitação; só o texto do botão já deixou isso claro).
+                item.isUserMember ? onEnter?.(item) : onRequestJoin?.(item)
               }
               className={styles.ctaButton}
             >

@@ -2,8 +2,10 @@
 
 import { IconType } from "react-icons";
 
-// ações "genéricas" do builder (o seu dropdown)
-export type FormBuilderActionType = "copy" | "trash" | "print" | "shortcuts" | "scoring";
+// ações "genéricas" do builder (o seu dropdown) — inclui tanto as ações de
+// dono quanto as ações de quem visualiza um form sem ser o dono
+// (ViewFormStructure), pois ambas vivem no mesmo ActionDropdown do header.
+export type FormBuilderActionType = "copy" | "trash" | "archive" | "print" | "export" | "shortcuts" | "scoring" | "weights-overview" | "share-link" | "versions" | "share" | "create-from-it" | "duplicate-form" | "create-template" | "theme" | "preview";
 
 // ações da toolbar
 export type FormToolbarActionType = "addQuestion" | "importQuestions" | "addTitleDescription" | "addImage" | "addSection" | "search";

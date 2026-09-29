@@ -8,6 +8,7 @@ import MainSidebarMenu from "./components/MainSidebarMenu";
 import AnimatedSidebarWrapper from "@/shared/components/navigation/sidebar/sub-components/AnimatedSidebarWrapper";
 import { useOverlayWidth } from "@/shared/hooks/ui/useOverlayWidth";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
+import LiveEventsSidebar from "@/features/events/components/LiveEventsSidebarWidget";
 
 const MainSidebar: React.FC<MainSidebarProps> = ({
   isOpen,
@@ -52,6 +53,8 @@ const MainSidebar: React.FC<MainSidebarProps> = ({
 
         {/* Body com scroll controlado */}
         <div className={styles.body}>
+          <LiveEventsSidebar mode="full" />
+
           {/* Menu sem scroll */}
           <div className={styles.menuSection}>
             <MainSidebarMenu menuItems={menuItems} userRole={userRole} />

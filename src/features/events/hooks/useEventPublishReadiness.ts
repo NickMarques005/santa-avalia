@@ -1,13 +1,16 @@
-import { useMemo } from "react";
-import { useListEventProjects } from "@/features/projects/services/useListEventProjects.api";
-import { useListAllEventFormAssignments } from "@/features/form/services/form-assignment/useListAllEventFormAssignments";
-import { useListEventForms } from "@/features/form/services/useListEventForms.api";
+import { useCallback, useEffect, useMemo } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import {
-  computeEventPublishReadiness,
-  EventPublishReadiness,
-  EventProjectPublishSummary,
-} from "@/features/events/helpers/computeEventPublishReadiness.helper";
-import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
+  eventPublishReadinessKey,
+  useGetEventPublishReadiness,
+} from "@/features/events/services/useGetEventPublishReadiness.api";
+import type {
+  EventPublishReadinessCheck,
+  EventPublishReadinessData,
+  EventPublishSchedule,
+  EventReadinessCode,
+  EventReadinessIssue,
+} from "@/features/events/types/event.readiness.types";
 
 export interface UseEventPublishReadinessParams {
   eventId: string | null;
@@ -15,53 +18,189 @@ export interface UseEventPublishReadinessParams {
   enabled?: boolean;
 }
 
-// Mesmo "cheat" de useProjectAttentionItems/useLinkProjectFormsBehavior:
-// limit alto o bastante pra cobrir a maioria dos eventos numa página só, em
-// vez de paginar de verdade — aceitável aqui porque é só um gate de UX
-// (client-side, nunca fonte de verdade), não uma listagem navegável.
-const PROJECTS_LIMIT = 500;
+export interface EventPublishReadiness {
+  canPublish: boolean;
+  /** Mensagens dos blockers (mesma ordem do backend). */
+  reasons: string[];
+  blockers: EventReadinessIssue[];
+  warnings: EventReadinessIssue[];
+  /** Checklist do popover de setup; `percent` = requisitos atendidos / total. */
+  checks: EventPublishReadinessCheck[];
+  percent: number;
+  schedule: EventPublishSchedule | null;
+  timezone: string | null;
+  isLoading: boolean;
+  /** O backend já respondeu — só então `checks`/`percent` refletem o estado real do evento. */
+  isReady: boolean;
+  /** Recalcula no backend e devolve o resultado fresco (ou null se a consulta falhar). */
+  refresh: () => Promise<EventPublishReadinessData | null>;
+}
 
+interface ChecklistGroup {
+  key: string;
+  label: string;
+  codes: readonly EventReadinessCode[];
+  /** Só entra no checklist quando o modo de sessão exige (mesma regra do backend). */
+  onlyWhenSessionAssigned?: boolean;
+  /** Depende de existir projeto — sem projeto não dá para dizer "atendido". */
+  dependsOnProjects?: boolean;
+}
+
+// Requisitos em ordem de setup. Os textos são os mesmos do checklist antigo (client-side) — a
+// diferença é que o "atendido" agora vem do backend (único lugar que decide se dá para publicar).
+const CHECKLIST: readonly ChecklistGroup[] = [
+  {
+    key: "period",
+    label: "Período do evento definido e no futuro",
+    codes: ["period_missing", "period_invalid", "period_ended"],
+  },
+  { key: "projects", label: "O evento tem ao menos um projeto", codes: ["no_projects"] },
+  {
+    key: "projects_have_forms",
+    label: "Todos os projetos têm ao menos um formulário vinculado",
+    codes: ["project_without_form"],
+    dependsOnProjects: true,
+  },
+  {
+    key: "forms_published",
+    label: "Todos os formulários vinculados estão publicados",
+    codes: ["form_not_published"],
+    dependsOnProjects: true,
+  },
+  {
+    key: "all_projects_published",
+    label: "Todos os projetos estão publicados",
+    codes: ["project_not_published"],
+    dependsOnProjects: true,
+  },
+  {
+    key: "weights_sum_100",
+    label: "Os pesos relativos de avaliação somam 100% em cada projeto",
+    codes: ["weights_not_100"],
+    dependsOnProjects: true,
+  },
+  {
+    key: "sessions_assigned",
+    label: "Todos os vínculos formulário×projeto estão designados a uma sessão",
+    codes: ["sessions_unassigned"],
+    onlyWhenSessionAssigned: true,
+    dependsOnProjects: true,
+  },
+  {
+    key: "evaluators",
+    label: "Há avaliadores atribuídos e nenhum vínculo restrito está sem avaliador",
+    codes: ["no_evaluators", "restricted_without_evaluator"],
+    dependsOnProjects: true,
+  },
+];
+
+const EMPTY: EventReadinessIssue[] = [];
+
+// Recursos cujas listas/vínculos alimentam os requisitos do checklist (projetos, formulários,
+// vínculos, sessões, membros). Período/info têm o próprio caminho (socket "info").
+const READINESS_RESOURCE_KEYS: ReadonlySet<unknown> = new Set([
+  "projects",
+  "forms",
+  "form-assignments",
+  "sessions",
+  "members",
+]);
+
+// Prontidão de publicação vinda do BACKEND (GET /events/:id/publish-readiness) — antes era uma cópia
+// client-side das regras, sujeita a divergir do que o publish realmente exigia. Aqui só se traduz o
+// resultado para o que o header, o popover e a página de Gestão já consomem.
 export function useEventPublishReadiness({
   eventId,
   sessionMode,
   enabled = true,
-}: UseEventPublishReadinessParams): EventPublishReadiness & { isLoading: boolean } {
-  const projectsQuery = useListEventProjects({
-    eventId,
-    limit: PROJECTS_LIMIT,
-    enabled: enabled && !!eventId,
-  });
-  const assignmentsQuery = useListAllEventFormAssignments(eventId, {
-    enabled: enabled && !!eventId,
-  });
-  const formsQuery = useListEventForms({ eventId, limit: 200, enabled: enabled && !!eventId });
+}: UseEventPublishReadinessParams): EventPublishReadiness {
+  const query = useGetEventPublishReadiness({ id: eventId, enabled });
+  const { refetch } = query;
+  const queryClient = useQueryClient();
 
-  const projects = useMemo<EventProjectPublishSummary[]>(() => {
-    const items = projectsQuery.data?.data ?? [];
-    return items.map((p) => ({
-      id: p.id,
-      name: p.name,
-      hasAnyAssignment: (p.formIds?.length ?? 0) > 0,
-      isPublished: p.isPublished,
-    }));
-  }, [projectsQuery.data]);
+  // A checklist precisa acompanhar QUALQUER mudança nos recursos do evento na hora — inclusive as
+  // feitas por mim, sem depender de o socket entregar o eco. Toda mutation/socket que mexe em
+  // projetos/forms/vínculos/sessões/membros invalida a lista correspondente; escutar essa invalidação
+  // aqui (em vez de cada mutation lembrar de invalidar a prontidão) cobre todos os caminhos. O
+  // debounce junta rajadas (publicação/vínculo em lote) em uma única consulta.
+  useEffect(() => {
+    if (!eventId || !enabled) return;
 
-  const assignments = useMemo(() => assignmentsQuery.data ?? [], [assignmentsQuery.data]);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const unsubscribe = queryClient.getQueryCache().subscribe((event) => {
+      if (event.type !== "updated" || event.action.type !== "invalidate") return;
+      const [scope, id, resource] = event.query.queryKey;
+      if (scope !== "events" || id !== eventId || !READINESS_RESOURCE_KEYS.has(resource)) return;
 
-  const formStatusById = useMemo(() => {
-    const map = new Map<string, EditFormItem["status"]>();
-    (formsQuery.data?.data ?? []).forEach((f) => map.set(f.id, f.status));
-    return map;
-  }, [formsQuery.data]);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        queryClient.invalidateQueries({ queryKey: eventPublishReadinessKey(eventId) });
+      }, 250);
+    });
 
-  const readiness = useMemo(
-    () => computeEventPublishReadiness(projects, assignments, formStatusById, sessionMode),
-    [projects, assignments, formStatusById, sessionMode],
-  );
+    return () => {
+      unsubscribe();
+      clearTimeout(timer);
+    };
+  }, [queryClient, eventId, enabled]);
+  const data = query.data?.data ?? null;
+
+  const { blockers, warnings } = useMemo(() => {
+    const issues = data?.issues ?? EMPTY;
+    return {
+      blockers: issues.filter((i) => i.severity === "blocker"),
+      warnings: issues.filter((i) => i.severity === "warning"),
+    };
+  }, [data]);
+
+  const errorMessage = query.error?.message ?? null;
+
+  const { checks, percent } = useMemo(() => {
+    const hasNoProjects = blockers.some((b) => b.code === "no_projects");
+    // Sem resposta do backend (erro na consulta) não dá para afirmar "atendido": sem blockers
+    // a lista inteira sairia como ok enquanto o percent ficava em 0.
+    const unknownDetail = data ? null : (errorMessage ?? "Não foi possível verificar agora.");
+    const list = CHECKLIST.filter((g) => !g.onlyWhenSessionAssigned || sessionMode === "assigned").map(
+      (group): EventPublishReadinessCheck => {
+        if (unknownDetail) return { key: group.key, label: group.label, satisfied: false, detail: unknownDetail };
+        const issue = blockers.find((b) => group.codes.includes(b.code));
+        if (issue) return { key: group.key, label: group.label, satisfied: false, detail: issue.message };
+        if (group.dependsOnProjects && hasNoProjects) {
+          return {
+            key: group.key,
+            label: group.label,
+            satisfied: false,
+            detail: "Adicione projetos ao evento primeiro.",
+          };
+        }
+        return { key: group.key, label: group.label, satisfied: true };
+      },
+    );
+    const satisfied = list.filter((c) => c.satisfied).length;
+    return {
+      checks: list,
+      percent: list.length === 0 ? 100 : Math.round((satisfied / list.length) * 100),
+    };
+  }, [blockers, sessionMode, data, errorMessage]);
+
+  const refresh = useCallback(async () => {
+    const result = await refetch();
+    return result.data?.data ?? null;
+  }, [refetch]);
 
   return {
-    ...readiness,
-    isLoading: projectsQuery.isLoading || assignmentsQuery.isLoading || formsQuery.isLoading,
+    // Sem dados ainda (carregando/erro) NÃO libera: o botão só fica "pronto" com confirmação do backend.
+    canPublish: data ? data.canPublish : false,
+    reasons: blockers.map((b) => b.message),
+    blockers,
+    warnings,
+    checks,
+    percent: data ? percent : 0,
+    schedule: data?.schedule ?? null,
+    timezone: data?.timezone ?? null,
+    isLoading: query.isLoading,
+    isReady: data !== null,
+    refresh,
   };
 }
 

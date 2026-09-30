@@ -17,6 +17,7 @@ const EventSetupPopover: React.FC<EventSetupPopoverProps> = ({
   imageUrl,
   percent,
   checks,
+  warnings = [],
   canPublish,
   isPublished,
   isLoading,
@@ -79,6 +80,19 @@ const EventSetupPopover: React.FC<EventSetupPopoverProps> = ({
               </li>
             ))}
           </ul>
+        )}
+
+        {!isLoading && !isPublished && warnings.length > 0 && (
+          <div className={styles.warnings}>
+            <span className={styles.warningsTitle}>Recomendações</span>
+            <ul className={styles.warningsList}>
+              {warnings.map((warning) => (
+                <li key={warning.code} className={styles.warningItem}>
+                  {warning.message}
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
 

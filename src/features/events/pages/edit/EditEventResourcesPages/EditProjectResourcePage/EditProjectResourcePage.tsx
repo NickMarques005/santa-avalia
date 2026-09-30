@@ -17,6 +17,11 @@ import { useEventProjectSelection } from "./hooks/useEventProjectSelection";
 import { useProjectStats } from "./hooks/useProjectStats";
 import { useProjectAttentionItems } from "./hooks/useProjectAttentionItems";
 import { useEventProjectActions } from "./hooks/useEventProjectActions";
+import { useEventProjectsPublishability } from "@/features/projects/hooks/useEventProjectsPublishability";
+import {
+  usePublishSelection,
+  type PublishSelectionEligibility,
+} from "@/features/events/hooks/usePublishSelection";
 import { useListEventProjects } from "@/features/projects/services/useListEventProjects.api";
 import { useListEventFormAssignments } from "@/features/form/services/form-assignment/useListEventFormAssignments.api";
 import { useEditEventProjectDetail } from "@/features/events/contexts/edit/EditEventProjectDetailContext";
@@ -30,6 +35,7 @@ import { useGetEventActivities } from "@/features/activities/services/useGetEven
 import { RESOURCE_PAGE_ACTIVITY_MAX_VISIBLE } from "@/features/events/constants/resourceActivityVisibility.constants";
 import { computeProjectAttentionMessages } from "./helpers/computeProjectAttentionMessages.helper";
 import { GRID_VIEW_MAX_PAGE_SIZE } from "@/features/events/constants/resourcePagination.constants";
+import { getProjectSelectionLockReason } from "@/features/events/helpers/resourceLockReasons.helper";
 import { buildProjectFormLinksPath } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 
 const EditProjectResourcePage: React.FC = () => {
@@ -125,13 +131,18 @@ const EditProjectResourcePage: React.FC = () => {
     disciplineId: disciplineFilterControls.selected,
     sort: sorterControls.selected,
   });
+  // "Pode publicar?" por projeto (vínculo, formulários publicados, pesos, avaliadores) — a linha e a
+  // publicação em lote usam o mesmo resultado. Antes só olhava `formCount` (nunca preenchido).
+  const { isReady: isPublishabilityReady, getReadiness } = useEventProjectsPublishability(eventId);
+
   const fetchedItems = useMemo(
     () =>
       (projectsQuery.data?.data ?? []).map((project) => ({
         ...project,
         attentionMessages: computeProjectAttentionMessages(project),
+        publishReadiness: getReadiness(project),
       })),
-    [projectsQuery.data],
+    [projectsQuery.data, getReadiness],
   );
 
   const attentionFilteredItems = useMemo(
@@ -180,8 +191,47 @@ const EditProjectResourcePage: React.FC = () => {
     handleDeleteProject,
     handleDeleteManyProjects,
     handleArchiveManyProjects,
+    handlePublishManyProjects,
     confirmationProps,
+    isMutating,
   } = useEventProjectActions({ eventId });
+
+  // Só projetos aptos entram na seleção de publicação (o backend revalida cada um ao publicar).
+  const getPublishEligibility = useCallback(
+    (project: EditProjectItem): PublishSelectionEligibility => {
+      if (project.isPublished) return { canPublish: false, reason: "Este projeto já está publicado." };
+      if (!isPublishabilityReady) {
+        return { canPublish: false, reason: "Verificando os requisitos de publicação…" };
+      }
+      return (
+        project.publishReadiness ?? { canPublish: false, reason: "Não foi possível verificar os requisitos." }
+      );
+    },
+    [isPublishabilityReady],
+  );
+  const publishSelection = usePublishSelection(items, getPublishEligibility);
+  const isPublishMode = canManageResources && publishSelection.isActive;
+
+  const handleEnterPublishMode = useCallback(() => {
+    clearSelection();
+    publishSelection.enter();
+  }, [clearSelection, publishSelection]);
+
+  const handlePublishSelected = useCallback(() => {
+    void handlePublishManyProjects(publishSelection.selectedItems)?.then((result) => {
+      // Tudo publicado → sai do modo; se algo falhou, fica no modo com os que falharam ainda
+      // selecionados (os publicados deixam de ser aptos e saem sozinhos da seleção).
+      if (result && result.failedCount === 0) publishSelection.exit();
+    });
+  }, [handlePublishManyProjects, publishSelection]);
+
+  const getPublishSelectionDisabledReason = useCallback(
+    (project: EditProjectItem) => {
+      const eligibility = getPublishEligibility(project);
+      return eligibility.canPublish ? undefined : (eligibility.reason ?? "Este projeto não pode ser publicado.");
+    },
+    [getPublishEligibility],
+  );
 
   const { open: openProjectDetail } = useEditEventProjectDetail();
 
@@ -196,9 +246,20 @@ const EditProjectResourcePage: React.FC = () => {
     [handlePublish, handleUnpublish],
   );
 
+  // Fora do modo de publicação a seleção é de arquivar/excluir. Projeto publicado não pode nem um nem
+  // outro (ver resourceLockReasons.helper.ts): fica não selecionável, com o motivo no checkbox.
+  const getSelectionLockReason = useCallback(
+    (project: EditProjectItem) => getProjectSelectionLockReason(project),
+    [],
+  );
+  const selectableProjects = useMemo(
+    () => items.filter((p) => !getSelectionLockReason(p)),
+    [items, getSelectionLockReason],
+  );
+
   const selectedProjects = useMemo(
-    () => items.filter((p) => selection.isSelected(p.id)),
-    [items, selection],
+    () => selectableProjects.filter((p) => selection.isSelected(p.id)),
+    [selectableProjects, selection],
   );
 
   const handleDeleteSelected = useCallback(() => {
@@ -236,19 +297,42 @@ const EditProjectResourcePage: React.FC = () => {
     () =>
       getEventProjectColumns({
         ...projectActionHandlers,
-        selectedIds: selection.selectedIds,
-        onToggleSelect: selection.toggle,
-        onTogglePageSelection: () => togglePageSelection(items),
-        isPageFullySelected: isPageFullySelected(items),
+        // No modo "publicar vários" a coluna de seleção usa a seleção DEDICADA (só itens aptos);
+        // fora dele, a seleção padrão de arquivar/excluir.
+        ...(isPublishMode
+          ? {
+              selectedIds: publishSelection.selectedIds,
+              onToggleSelect: publishSelection.toggle,
+              onTogglePageSelection: publishSelection.togglePage,
+              isPageFullySelected: publishSelection.isPageFullySelected,
+              isPageSelectionDisabled: publishSelection.selectableCount === 0,
+              getSelectionDisabledReason: getPublishSelectionDisabledReason,
+            }
+          : {
+              selectedIds: selection.selectedIds,
+              onToggleSelect: selection.toggle,
+              onTogglePageSelection: () => togglePageSelection(selectableProjects),
+              isPageFullySelected: isPageFullySelected(selectableProjects),
+              isPageSelectionDisabled: selectableProjects.length === 0,
+              getSelectionDisabledReason: getSelectionLockReason,
+            }),
         canManageResources,
       }),
     [
       projectActionHandlers,
+      isPublishMode,
+      publishSelection.selectedIds,
+      publishSelection.toggle,
+      publishSelection.togglePage,
+      publishSelection.isPageFullySelected,
+      publishSelection.selectableCount,
+      getPublishSelectionDisabledReason,
       selection.selectedIds,
       selection.toggle,
       togglePageSelection,
       isPageFullySelected,
-      items,
+      selectableProjects,
+      getSelectionLockReason,
       canManageResources,
     ],
   );
@@ -280,11 +364,25 @@ const EditProjectResourcePage: React.FC = () => {
             paginationModel={paginationModel}
             onPaginationModelChange={setPaginationModel}
             selectedCount={selection.count}
-            selectedIds={selection.selectedIds}
-            onToggleSelect={selection.toggle}
+            selectedIds={isPublishMode ? publishSelection.selectedIds : selection.selectedIds}
+            onToggleSelect={isPublishMode ? publishSelection.toggle : selection.toggle}
             onClearSelection={clearSelection}
             onArchiveSelected={selection.count > 0 ? handleArchiveSelected : undefined}
             onDeleteSelected={selection.count > 0 ? handleDeleteSelected : undefined}
+            publishMode={
+              canManageResources
+                ? {
+                    isActive: isPublishMode,
+                    selectedCount: publishSelection.selectedItems.length,
+                    selectableCount: publishSelection.selectableCount,
+                    isPublishing: isMutating,
+                    onEnter: handleEnterPublishMode,
+                    onConfirm: handlePublishSelected,
+                    onCancel: publishSelection.exit,
+                  }
+                : undefined
+            }
+            getSelectionDisabledReason={isPublishMode ? getPublishSelectionDisabledReason : getSelectionLockReason}
             onOpenItem={handleOpenProject}
             canManageResources={canManageResources}
             {...projectActionHandlers}

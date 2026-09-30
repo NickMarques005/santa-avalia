@@ -20,6 +20,12 @@ interface SelectableWrapperProps {
   checkboxSize?: number;
   position?: SelectableWrapperPosition;
   className?: string;
+  /** Item que não pode ser selecionado (ex.: não apto a publicar) — checkbox desabilitado. */
+  disabled?: boolean;
+  /** Dica nativa (title) explicando por que está desabilitado. */
+  disabledReason?: string;
+  /** Mantém o checkbox visível sem depender de hover (modos de seleção dedicados). */
+  alwaysVisible?: boolean;
 }
 
 const SelectableWrapper: React.FC<SelectableWrapperProps> = ({
@@ -31,11 +37,14 @@ const SelectableWrapper: React.FC<SelectableWrapperProps> = ({
   checkboxSize = 18,
   position = "top-left",
   className,
+  disabled = false,
+  disabledReason,
+  alwaysVisible = false,
 }) => {
   const canHover = useCanHover();
   const [isHovered, setIsHovered] = useState(false);
 
-  const isVisible = selected || !canHover || isHovered;
+  const isVisible = alwaysVisible || selected || !canHover || isHovered;
 
   return (
     <div
@@ -56,6 +65,7 @@ const SelectableWrapper: React.FC<SelectableWrapperProps> = ({
               styles[`position_${position}`],
             )}
             onClick={(e) => e.stopPropagation()}
+            title={disabled ? disabledReason : undefined}
             initial={{ opacity: 0, scale: 0.82 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.82 }}
@@ -63,6 +73,7 @@ const SelectableWrapper: React.FC<SelectableWrapperProps> = ({
           >
             <DefaultCheckbox
               checked={selected}
+              disabled={disabled}
               onChange={onToggle}
               size={checkboxSize}
               ariaLabel={ariaLabel}

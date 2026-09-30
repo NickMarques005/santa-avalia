@@ -12,6 +12,7 @@ import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import ControlTooltipWrapper from "@/shared/mui/components/tooltip/ControlTooltipWrapper";
+import AlertMessage from "@/shared/components/feedback/message/AlertMessage";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
 import { getFormStatusBadge } from "@/features/events/pages/edit/EditEventResourcesPages/EditFormResourcePage/constants/formBadge.config";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
@@ -36,6 +37,14 @@ interface FormDetailHeaderProps {
   isMutating?: boolean;
   onSelectMoreAction: (value: FormDetailActionValue) => void;
   hasLinkedProjects?: boolean;
+  // Formulário ligado a projeto publicado: despublicar/arquivar/excluir ficam desabilitados e o banner
+  // explica o porquê (o backend recusaria — ver resourceLockReasons.helper.ts).
+  lockReasons?: { unpublish?: string; archive?: string; delete?: string };
+  lockSummary?: string;
+  // "Desvincular todos os projetos": bloqueado quando todos os vínculos são de projeto publicado; a nota
+  // explica (ou avisa que os publicados ficam de fora).
+  unlinkAllBlocked?: boolean;
+  unlinkAllNote?: string;
 }
 
 // Botão principal muda com form.status: draft mostra "Publicar", published
@@ -53,6 +62,10 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
   isMutating = false,
   onSelectMoreAction,
   hasLinkedProjects = false,
+  lockReasons,
+  lockSummary,
+  unlinkAllBlocked = false,
+  unlinkAllNote,
 }) => {
   const { isMobileLargeDown } = useResponsive();
   const statusBadge = getFormStatusBadge(form.status);
@@ -60,6 +73,9 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
   const baseDropdownActions = getFormDetailActions({
     hasLinkedProjects,
     canArchive: form.status === "published",
+    archiveBlockedReason: lockReasons?.archive,
+    unlinkAllBlocked,
+    unlinkAllNote,
   });
   const dropdownActions: ActionDropdownOption<FormDetailDropdownValue>[] = [
     ...baseDropdownActions.map((action, index) =>
@@ -67,7 +83,14 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
         ? { ...action, hasBottomDivider: true }
         : action,
     ),
-    { label: "Excluir", value: "delete" as const, icon: LuTrash2, variant: "danger" as const },
+    {
+      label: "Excluir",
+      value: "delete" as const,
+      icon: LuTrash2,
+      variant: "danger" as const,
+      disabled: !!lockReasons?.delete,
+      description: lockReasons?.delete,
+    },
   ];
 
   const handleSelectAction = (value: FormDetailDropdownValue) => {
@@ -115,6 +138,16 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
           </p>
         )}
 
+        {lockSummary && (
+          <AlertMessage
+            variant="info"
+            title="Formulário em uso por projeto publicado"
+            description={lockSummary}
+            compact
+            className={styles.lockAlert}
+          />
+        )}
+
         <div className={styles.actionsRow}>
           <div className={styles.actionsLeft}>
             {form.status === "draft" && (
@@ -129,15 +162,18 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
               </Button>
             )}
             {form.status === "published" && (
-              <Button
-                leftIcon={LuEyeOff}
-                variant="filled"
-                scheme="primary"
-                onClick={onUnpublish}
-                loading={isMutating}
-              >
-                Despublicar
-              </Button>
+              <span title={lockReasons?.unpublish}>
+                <Button
+                  leftIcon={LuEyeOff}
+                  variant="filled"
+                  scheme="primary"
+                  onClick={onUnpublish}
+                  loading={isMutating}
+                  disabled={!!lockReasons?.unpublish}
+                >
+                  Despublicar
+                </Button>
+              </span>
             )}
             {form.status === "archived" && (
               <Button

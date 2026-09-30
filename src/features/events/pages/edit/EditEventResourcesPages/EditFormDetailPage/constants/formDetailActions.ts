@@ -18,11 +18,20 @@ export interface GetFormDetailActionsOptions {
   // useFormDetailActions/handleArchive) — desabilitado fora desse status em
   // vez de escondido, pra deixar claro que a ação existe mas não se aplica.
   canArchive: boolean;
+  // Form ligado a projeto publicado: "Arquivar" fica desabilitado com este motivo (o backend recusaria).
+  archiveBlockedReason?: string;
+  // Projetos publicados não podem ser desvinculados: bloqueia "Desvincular todos" se todos são publicados
+  // e a nota explica (ou avisa que os publicados ficam de fora da leva).
+  unlinkAllBlocked?: boolean;
+  unlinkAllNote?: string;
 }
 
 export function getFormDetailActions({
   hasLinkedProjects,
   canArchive,
+  archiveBlockedReason,
+  unlinkAllBlocked,
+  unlinkAllNote,
 }: GetFormDetailActionsOptions): ActionDropdownOption<FormDetailActionValue>[] {
   return [
     { label: "Duplicar", value: "duplicate", icon: LuCopy, hasBottomDivider: true },
@@ -31,7 +40,8 @@ export function getFormDetailActions({
       label: "Arquivar",
       value: "archive",
       icon: LuArchive,
-      disabled: !canArchive,
+      disabled: !canArchive || !!archiveBlockedReason,
+      description: archiveBlockedReason,
       hasBottomDivider: true,
     },
     {
@@ -39,7 +49,8 @@ export function getFormDetailActions({
       value: "unlinkAllProjects",
       icon: LuUnlink,
       variant: "danger",
-      disabled: !hasLinkedProjects,
+      disabled: !hasLinkedProjects || !!unlinkAllBlocked,
+      description: unlinkAllNote,
     },
   ];
 }

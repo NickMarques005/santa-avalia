@@ -9,6 +9,7 @@ import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuil
 import { useBuilderFormActions } from "../BuilderFormActionsContext";
 import { useFormSelectionToImportPanel } from "../../hooks/toolbar/useFormSelectionToImportPanel";
 import { useBuilderSearchItem } from "../BuilderSearchItemContext";
+import { useIsFormStructureLocked } from "../../hooks/useIsFormStructureLocked";
 
 // Provider que gerencia as ações disponíveis na toolbar
 import {
@@ -35,9 +36,12 @@ const FormToolbarActionsProvider: React.FC<FormToolbarActionsProviderProps> = ({
   // Hook para gerenciar a busca
   const { toggleSearch, isSearchOpen } = useBuilderSearchItem();
 
+  // Form publicado/arquivado: estrutura congelada — só a busca continua disponível.
+  const isLocked = useIsFormStructureLocked();
+
   // Definição das ações disponíveis na toolbar
-  const actions: FormToolbarAction[] = useMemo(
-    () => [
+  const actions: FormToolbarAction[] = useMemo(() => {
+    const baseActions: FormToolbarAction[] = [
       {
         id: "search",
         label: isSearchOpen ? "Fechar busca" : "Buscar item",
@@ -83,9 +87,19 @@ const FormToolbarActionsProvider: React.FC<FormToolbarActionsProviderProps> = ({
         description: "Adicionar nova seção ao formulário",
         disabled: false,
       },
-    ],
-    [sections.length, isSearchOpen],
-  );
+    ];
+
+    if (!isLocked) return baseActions;
+    return baseActions.map((action) =>
+      action.id === "search"
+        ? action
+        : {
+            ...action,
+            disabled: true,
+            description: "Estrutura congelada — despublique o formulário para editar.",
+          },
+    );
+  }, [sections.length, isSearchOpen, isLocked]);
 
   const handleAction = useCallback(
     (actionId: FormToolbarActionType) => {

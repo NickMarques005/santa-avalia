@@ -32,6 +32,54 @@ export const taskToastService = {
     );
   },
 
+  // Checklist de "Setup do evento" (requisitos de publicação, vindos do backend) — família diferente
+  // dos marcos acima (EventMainTask): aqui é o requisito de publicar que passou a ser atendido, então
+  // o texto é outro e o toast some sozinho (não é um marco raro que peça leitura persistente).
+  setupStepCompleted(label: string) {
+    toast.custom(
+      (t) => (
+        <ResourceToast
+          toastId={t.id}
+          title="Etapa do setup concluída"
+          message={`"${label}"`}
+          visible={t.visible}
+          variant="success"
+        />
+      ),
+      { toasterId: "feature", position: "bottom-right", duration: 9000 },
+    );
+  },
+
+  setupStepsCompleted(count: number) {
+    toast.custom(
+      (t) => (
+        <ResourceToast
+          toastId={t.id}
+          title="Etapas do setup concluídas"
+          message={`${count} requisitos do setup foram atendidos.`}
+          visible={t.visible}
+          variant="success"
+        />
+      ),
+      { toasterId: "feature", position: "bottom-right", duration: 9000 },
+    );
+  },
+
+  setupCompleted() {
+    toast.custom(
+      (t) => (
+        <ResourceToast
+          toastId={t.id}
+          title="Setup do evento completo"
+          message="Todos os requisitos foram atendidos — o evento está pronto para ser publicado."
+          visible={t.visible}
+          variant="success"
+        />
+      ),
+      { toasterId: "feature", position: "bottom-right", duration: 12000 },
+    );
+  },
+
   phaseCompleted(data: { phaseLabel: string; nextPhaseLabel: string | null; nextPhaseBlurb: string | null }) {
     toast.custom(
       (t) => (

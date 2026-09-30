@@ -7,6 +7,7 @@ import EventRoutes from "./event/EventRoutes";
 import FormBuilderRoutes from "./form-builder/FormBuilderRoutes";
 import EvaluationRoutes from "./evaluations/EvaluationsRoutes";
 import SettingsRoutes from "./settings/SettingsRoutes";
+import NotificationRoutes from "./notifications/NotificationRoutes";
 import AppAuthorizationShell from "@/features/app/components/AppAuthorizationShell";
 import AppPageStructure from "@/features/app/components/AppStructure";
 import { HomeRoutes } from "./home/HomeRoutes";
@@ -33,6 +34,7 @@ const AppRoutes: RouteObject[] = [
           ...EventRoutes,
           ...FormBuilderRoutes,
           ...EvaluationRoutes,
+          ...NotificationRoutes,
           ...SettingsRoutes,
         ],
       },

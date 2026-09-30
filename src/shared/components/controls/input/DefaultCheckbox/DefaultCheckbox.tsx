@@ -1,5 +1,6 @@
 import React from "react";
 import clsx from "clsx";
+import { ImCheckmark } from "react-icons/im";
 import styles from "./DefaultCheckbox.module.scss";
 import { DefaultCheckboxProps } from "./types";
 
@@ -8,7 +9,7 @@ const DefaultCheckbox: React.FC<DefaultCheckboxProps> = ({
   checked = false,
   disabled = false,
   color = "#1a73e8",
-  size = 20,
+  size = 24,
   onChange,
   className,
   name,
@@ -21,60 +22,38 @@ const DefaultCheckbox: React.FC<DefaultCheckboxProps> = ({
     }
   };
 
+  // O checkbox costuma ficar dentro de cards/linhas clicáveis: o clique nele não pode disparar o onClick do pai.
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
   };
 
   return (
     <label
-      className={clsx(
-        styles.checkboxContainer,
-        disabled && styles.disabled,
-        className
-      )}
+      className={clsx(styles.checkbox, disabled && styles.disabled, className)}
       style={
         {
-          width: size,
-          height: size,
+          '--checkbox-size': `${size}px`,
           '--checkbox-color': color,
+          '--checkbox-radius': `${Math.max(2, Math.round(size * 0.2))}px`,
         } as React.CSSProperties
       }
       onClick={handleClick}
     >
+      {/* O input nativo cobre a caixa inteira (invisível): teclado, foco e leitor de tela seguem nativos. */}
       <input
         aria-label={ariaLabel}
         id={id}
         type="checkbox"
-        className={styles.checkboxInput}
+        className={styles.input}
         checked={checked}
         disabled={disabled}
         onChange={handleChange}
         name={name}
         value={value}
       />
-      <span
-        className={clsx(styles.checkboxCustom, checked && styles.checked)}
-        style={{
-          width: size,
-          height: size,
-        }}
-      >
-        <svg
-          className={styles.checkIcon}
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          style={{
-            width: size * 0.7,
-            height: size * 0.7,
-          }}
-        >
-          <path
-            d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
-            fill="white"
-            className={styles.checkPath}
-          />
-        </svg>
+      {/* Estado visual vem do próprio `:checked` do input (CSS) — nunca dessincroniza do valor real. */}
+      <span className={styles.box} aria-hidden="true">
+        <ImCheckmark  className={styles.icon} />
       </span>
     </label>
   );

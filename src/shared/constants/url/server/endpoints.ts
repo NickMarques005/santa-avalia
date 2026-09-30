@@ -76,10 +76,16 @@ export const USER_ENDPOINTS = {
 // Notificações — /notifications
 export const NOTIFICATION_ENDPOINTS = {
   LIST: "notifications",
+  DETAIL: (id: string) => `notifications/${id}`,
   MARK_BATCH_READ: "notifications/read-batch",
   MARK_READ: (id: string) => `notifications/${id}/read`,
   MARK_ALL_READ: "notifications/read-all",
   UNREAD_COUNT: "notifications/unread-count",
+  // Web Push (FCM)
+  PUSH_DEVICES: "notifications/push/devices",
+  PUSH_DEVICE: (id: string) => `notifications/push/devices/${id}`,
+  PUSH_UNREGISTER: "notifications/push/devices/unregister",
+  PUSH_TEST: "notifications/push/test",
 } as const;
 
 // Solicitações — /requests
@@ -95,12 +101,15 @@ export const EVENT_ENDPOINTS = {
   GET_EVENTS: "events",
   GET_EVENT_BY_ID: (id: string) => `events/${id}`,
   CREATE_EVENT: "events",
-  UPDATE_EVENT: (id: string) => `events/${id}`,
   UPDATE_EVENT_INFO: (id: string) => `events/${id}/info`,
   UPDATE_EVENT_SETTINGS: (id: string) => `events/${id}/settings`,
   DELETE_EVENT: (id: string) => `events/${id}`,
   ARCHIVE_EVENT: (id: string) => `events/${id}/archive`,
   UNARCHIVE_EVENT: (id: string) => `events/${id}/unarchive`,
+  PUBLISH_READINESS: (id: string) => `events/${id}/publish-readiness`,
+  PUBLISH_EVENT: (id: string) => `events/${id}/publish`,
+  UNPUBLISH_EVENT: (id: string) => `events/${id}/unpublish`,
+  UNPUBLISH_EVENT_EMERGENCY: (id: string) => `events/${id}/unpublish/emergency-override`,
   DUPLICATE_EVENT: (id: string) => `events/${id}/duplicate`,
   FEATURED: "events/featured",
   GET_MY_EVENTS: "events/me",
@@ -176,6 +185,7 @@ export const FORM_ENDPOINTS = {
     `events/${eventId}/forms/apply-template`, // POST { templateId }
   PUBLISH: (eventId: string, id: string) =>
     `events/${eventId}/forms/${id}/publish`, // POST
+  PUBLISH_MANY: (eventId: string) => `events/${eventId}/forms/publish`, // POST { ids }
   UNPUBLISH: (eventId: string, id: string) =>
     `events/${eventId}/forms/${id}/unpublish`, // POST
   ARCHIVE: (eventId: string, id: string) =>
@@ -265,6 +275,7 @@ export const PROJECT_ENDPOINTS = {
   UPDATE: (eventId: string, id: string) => `events/${eventId}/projects/${id}`,
   DELETE: (eventId: string, id: string) => `events/${eventId}/projects/${id}`,
   PUBLISH: (eventId: string, id: string) => `events/${eventId}/projects/${id}/publish`, // POST
+  PUBLISH_MANY: (eventId: string) => `events/${eventId}/projects/publish`, // POST { ids }
   UNPUBLISH: (eventId: string, id: string) => `events/${eventId}/projects/${id}/unpublish`, // POST
   // path real do backend, diverge do RDN (que pedia /emergency-unpublish) —
   // ver progress/RDN-3C-projects-formassignment-backend-requests.md seção 4
@@ -455,6 +466,9 @@ export const SETTINGS_ENDPOINTS = {
   // Configurações Globais do Form Builder
   GET_FORM_GLOBAL_SETTINGS: "settings/form-builder",
   UPDATE_FORM_GLOBAL_SETTINGS: "settings/form-builder",
+  // Preferências de notificação (matriz categoria × canal + chave geral de push)
+  GET_NOTIFICATION_PREFERENCES: "settings/notifications",
+  UPDATE_NOTIFICATION_PREFERENCES: "settings/notifications",
 };
 
 export const STORAGE_ENDPOINTS = {

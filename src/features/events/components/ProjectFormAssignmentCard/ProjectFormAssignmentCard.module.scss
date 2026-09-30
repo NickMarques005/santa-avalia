@@ -7,6 +7,26 @@
   flex: 1;
 }
 
+// BaseCard (article + corpo interno) precisa preencher a altura do .card para o
+// rodapé continuar alinhado embaixo quando os cards do grid têm alturas diferentes.
+.clickable {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  // O .card tem overflow:hidden e cortaria o outline padrão do overlay (offset +2px).
+  > button:focus-visible {
+    outline-color: #dc2626;
+    outline-offset: -2px;
+  }
+}
+
+.clickableBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .cardMain {
   display: flex;
   flex-direction: column;
@@ -20,10 +40,7 @@
   align-items: flex-start;
   gap: 0.5rem;
   padding: 0.75rem;
-  background: none;
-  border: none;
   text-align: left;
-  cursor: pointer;
   width: 100%;
 }
 
@@ -90,8 +107,18 @@
   color: #848891;
 }
 
+// Fica acima do overlay do BaseCard (z-index 1) para o botão "Editar Vinculação"
+// receber o clique; o resto do rodapé é transparente a cliques e cai no overlay
+// (abre o formulário), igual ao resto do card.
 .cardFooter {
+  position: relative;
+  z-index: 2;
   display: flex;
   padding: 0.5rem 0.75rem;
   border-top: 1px solid #e5e7eb;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
 }

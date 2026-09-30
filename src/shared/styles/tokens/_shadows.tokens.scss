@@ -23,11 +23,6 @@ $shadow-red-prominent: #{$shadow-rim-prominent}, #{$shadow-key-lg};
 
 $shadow-red-inner-glow: 0 3px 10px rgba(195, 20, 40, 0.12) inset;
 
-// Elevação estilo Material (camada "key" rasa e nítida + camada "ambient"
-// um pouco mais larga e difusa) — RGB fixo em preto porque o projeto não
-// tem uma var de tema tipo --theme-color-elevation-shadow-rgb (ver
-// _theme.tokens.scss); se um dia existir, trocar aqui centraliza pra todo
-// mundo que usa o token.
 $shadow-elevation-1:
-    0px 1px 2px 0px rgba(0, 0, 0, 0.3),
-    0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+    0px 1px 2px 0px rgba(0, 0, 0, 0.18),
+    0px 1px 3px 1px rgba(0, 0, 0, 0.08);

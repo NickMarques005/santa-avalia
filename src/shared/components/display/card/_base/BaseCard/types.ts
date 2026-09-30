@@ -5,6 +5,8 @@ interface BaseCardCommon {
   children: React.ReactNode;
   id?: string;
   className?: string;
+  /** Classe do container interno dos filhos (ex.: para layout flex que precisa preencher a altura). */
+  bodyClassName?: string;
   ariaLabel?: string;
   selected?: boolean;
   disabled?: boolean;

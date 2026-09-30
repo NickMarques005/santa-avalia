@@ -13,8 +13,6 @@
         box-shadow 0.25s ease;
 }
 
-// Especificidade (.card.variant-plain) garante que isso vence o .card base
-// e os overrides de padding nos breakpoints abaixo, sem precisar repeti-los.
 .card.variant-plain {
     background: none;
     border: none;

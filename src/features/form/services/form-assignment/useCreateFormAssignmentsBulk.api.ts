@@ -40,6 +40,8 @@ export function useCreateFormAssignmentsBulk() {
         queryClient.invalidateQueries({ queryKey: ["events", eventId, "projects", projectId] });
       });
       queryClient.invalidateQueries({ queryKey: ["events", eventId, "projects"] });
+      // Listagem event-wide de vínculos — base do gate "pode publicar este projeto?".
+      queryClient.invalidateQueries({ queryKey: ["events", eventId, "form-assignments"] });
       // Seção "Projetos vinculados" das telas de detalhe de cada Form
       // atingido pelo lote (key real é aninhada em forms/:formId, não um
       // "form-assignments" solto no topo).

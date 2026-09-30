@@ -4,6 +4,7 @@ export * from "./useCreateEventProject.api";
 export * from "./useUpdateEventProject.api";
 export * from "./useDeleteEventProject.api";
 export * from "./usePublishEventProject.api";
+export * from "./usePublishManyEventProjects.api";
 export * from "./useUnpublishEventProject.api";
 export * from "./useEmergencyUnpublishEventProject.api";
 export * from "./useArchiveEventProject.api";

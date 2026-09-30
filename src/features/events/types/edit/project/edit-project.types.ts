@@ -6,6 +6,7 @@ import { WithAudit } from "@/shared/types/audit/audit.types";
 import { FormStatus } from "@/features/form/types/form.types";
 import { AcademicResponsible, DisciplineItem } from "@/features/disciplines/types/discipline.types";
 import { AttentionMessage } from "@/shared/types/ui/attentionMessage.types";
+import type { ProjectPublishReadiness } from "@/features/projects/helpers/computeProjectPublishReadiness.helper";
 
 interface EditProjectItemBase {
   id: string;
@@ -16,6 +17,9 @@ interface EditProjectItemBase {
   // Ver ProjectBase.isScheduled (project.types.ts) — real definição de
   // "Agendado" hoje (publicado + sessão designada), computada no backend.
   isScheduled?: boolean;
+  // Avaliação (não descartada) em andamento/pausada/concluída, computado no backend. Com isso o projeto
+  // não pode ser excluído (só arquivado) — ver events/helpers/resourceLockReasons.helper.ts.
+  hasStartedEvaluations?: boolean;
   isPublished: boolean;
   submissionDate?: string | null;
   groupMembers: ProjectGroupMember[];
@@ -26,6 +30,11 @@ interface EditProjectItemBase {
   // progress/RDN-3C-projects-formassignment-backend-requests.md. Alimenta o
   // HoverManyInfoIconWrap na tabela/grid e o filtro "Em atenção".
   attentionMessages?: AttentionMessage[];
+
+  // Derivado client-side (useEventProjectsPublishability) a partir dos vínculos do evento — decide se
+  // "Publicar" (linha e publicação em lote) fica liberado e o motivo quando não. Só UX; o backend
+  // revalida.
+  publishReadiness?: ProjectPublishReadiness;
 
   // Índices crus de id (não confundir com compactDisciplines/formCount,
   // que são pra exibição) — necessários pros painéis de vínculo (anexar

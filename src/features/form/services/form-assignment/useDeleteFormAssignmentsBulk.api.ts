@@ -7,6 +7,8 @@ export interface DeleteFormAssignmentsBulkResult {
   deletedCount: number;
   deletedIds: string[];
   notFoundIds?: string[];
+  // Vínculos de projeto publicado ou com avaliação iniciada/concluída — o backend não remove (mesma trava do delete singular).
+  blockedIds?: string[];
 }
 
 export interface DeleteFormAssignmentsBulkVars {
@@ -47,6 +49,8 @@ export function useDeleteFormAssignmentsBulk() {
         queryClient.invalidateQueries({ queryKey: ["events", eventId, "projects", projectId] });
       });
       queryClient.invalidateQueries({ queryKey: ["events", eventId, "projects"] });
+      // Listagem event-wide de vínculos — base do gate "pode publicar este projeto?".
+      queryClient.invalidateQueries({ queryKey: ["events", eventId, "form-assignments"] });
       if (affectedFormId) {
         queryClient.invalidateQueries({
           queryKey: ["events", eventId, "forms", affectedFormId, "form-assignments"],

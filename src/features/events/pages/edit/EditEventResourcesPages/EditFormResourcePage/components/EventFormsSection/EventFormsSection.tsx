@@ -6,6 +6,7 @@ import EventFormControls from "../EventFormControls/EventFormControls";
 import { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
 import { FilterControls, SearchInputControls, ViewToggleControls } from "@/shared/types/controls/control.types";
 import { FormItemActionHandlers } from "../../constants/formItem.actions";
+import type { ResourcePublishModeControls } from "@/features/events/components/ResourcePublishSelectionBar/types";
 import styles from "./EventFormsSection.module.scss";
 import {
   EventFormAttentionFilterValue,
@@ -34,6 +35,11 @@ interface EventFormsSectionProps extends FormItemActionHandlers {
   onClearSelection: () => void;
   onArchiveSelected?: () => void;
   onDeleteSelected?: () => void;
+  // Modo "publicar vários": controles da barra + regra de seleção do grid (a tabela recebe a mesma
+  // regra via `columns`). Ausente = comportamento padrão de seleção (arquivar/excluir).
+  publishMode?: ResourcePublishModeControls;
+  getSelectionDisabledReason?: (item: EditFormItem) => string | undefined;
+  selectionColor?: string;
   onOpenItem?: (item: EditFormItem) => void;
   selectedIds?: Set<string>;
   onToggleSelect?: (id: string) => void;
@@ -60,6 +66,9 @@ const EventFormsSection: React.FC<EventFormsSectionProps> = ({
   onClearSelection,
   onArchiveSelected,
   onDeleteSelected,
+  publishMode,
+  getSelectionDisabledReason,
+  selectionColor,
   onOpenItem,
   selectedIds,
   onToggleSelect,
@@ -83,6 +92,7 @@ const EventFormsSection: React.FC<EventFormsSectionProps> = ({
         onClearSelection={onClearSelection}
         onArchiveSelected={onArchiveSelected}
         onDeleteSelected={onDeleteSelected}
+        publishMode={publishMode}
       />
 
       {viewMode === "list" ? (
@@ -107,6 +117,9 @@ const EventFormsSection: React.FC<EventFormsSectionProps> = ({
           onPaginationModelChange={onPaginationModelChange}
           selectedIds={selectedIds}
           onToggleSelect={onToggleSelect}
+          getSelectionDisabledReason={getSelectionDisabledReason}
+          alwaysShowSelection={publishMode?.isActive}
+          selectionColor={selectionColor}
           canManageResources={canManageResources}
           {...actionHandlers}
         />

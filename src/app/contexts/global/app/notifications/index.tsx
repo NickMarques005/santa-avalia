@@ -1,8 +1,11 @@
 import { ReactNode } from "react";
 import { NotificationsProvider } from "./NotificationsContext";
+import { PushProvider } from "./PushContext";
 
 export const NotificationsProviderGroup = ({ children }: { children: ReactNode }) => (
     <NotificationsProvider>
-        {children}
+        <PushProvider>
+            {children}
+        </PushProvider>
     </NotificationsProvider>
 );

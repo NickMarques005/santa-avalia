@@ -29,6 +29,28 @@ export interface AcademicEventBase {
   status?: EventStatus;
   effectiveStartAt?: string;
   effectiveEndAt?: string;
+  // Ciclo de vida agendado (Fase 2): fim prorrogado (vale quando posterior a effectiveEndAt — ver
+  // getScheduledEndAt) e início/fim REAIS, nulos enquanto a transição não aconteceu.
+  extendedEndAt?: string | null;
+  actualStartAt?: string | null;
+  actualEndAt?: string | null;
+  lifecycle?: {
+    jobsSyncedAt?: string | null;
+    lastTransitionError?: {
+      kind: "start" | "complete";
+      message: string;
+      at: string;
+      attempts: number;
+    } | null;
+    cancelledAt?: string | null;
+    cancelReason?: string | null;
+    lastExtension?: {
+      previousEndAt: string;
+      newEndAt: string;
+      reason: string;
+      at: string;
+    } | null;
+  };
   // campos computados pelo backend (não são colunas do banco de dados)
   members?: EventMember[];
   organizers?: EventMember[];

@@ -20,7 +20,7 @@ export function getFormLinkItemActions(
   canManageResources: boolean,
 ): ActionDropdownOption<FormLinkRowActionType>[] {
   return [
-    { value: "view", label: "Ver detalhes", icon: LuEye },
+    { value: "view", label: "Ver vinculação", icon: LuEye },
     {
       value: "view-form",
       label: "Ver Formulário",

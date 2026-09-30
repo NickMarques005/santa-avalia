@@ -28,6 +28,8 @@ const DEFAULT_CREATE_PROJECT_VALUES: CreateProjectFormValues = {
 
 export interface UseCreateEventProjectBehaviorParams {
   eventId: string | null;
+  // evento já publicado: o projeto novo nasce como rascunho e só entra na avaliação quando for publicado
+  isEventPublished?: boolean;
   // fecha o painel (chamado após criar com sucesso, ou ao descartar)
   onClose: () => void;
 }
@@ -36,6 +38,7 @@ export interface UseCreateEventProjectBehaviorParams {
 // template").
 export function useCreateEventProjectBehavior({
   eventId,
+  isEventPublished = false,
   onClose,
 }: UseCreateEventProjectBehaviorParams) {
   const { success, error } = useRequestToast();
@@ -83,7 +86,12 @@ export function useCreateEventProjectBehavior({
           disciplineIds: values.disciplineIds?.length ? values.disciplineIds : undefined,
         },
       });
-      success(`O projeto ${values.name.trim()} foi adicionado ao evento`, "Projeto criado com sucesso");
+      success(
+        isEventPublished
+          ? `O projeto ${values.name.trim()} foi adicionado como rascunho. Vincule formulários e publique-o para que seja avaliado.`
+          : `O projeto ${values.name.trim()} foi adicionado ao evento`,
+        "Projeto criado com sucesso",
+      );
       performClose();
     } catch (e) {
       error(extractErrorMessage(e, "Não foi possível criar o projeto."));

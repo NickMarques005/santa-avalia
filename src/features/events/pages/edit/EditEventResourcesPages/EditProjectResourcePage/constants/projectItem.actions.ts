@@ -9,6 +9,7 @@ import {
 } from "react-icons/lu";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
+import { getProjectLockReason } from "@/features/events/helpers/resourceLockReasons.helper";
 
 export type ProjectRowActionType =
   | "open"
@@ -30,21 +31,31 @@ export interface ProjectItemActionHandlers {
 // Editar/duplicar/publicar/excluir são ações de gerenciamento — só aparecem
 // pra quem tem canManageResources (organizador ou role com a permissão);
 // "Abrir" é leitura, disponível pra qualquer um com acesso à aba.
-// Checagem leve pra habilitar "Publicar" na linha da listagem — só a regra
-// 1 (>= 1 formulário vinculado), via o computed formCount que já vem no
-// item da lista. A regra 2 (todos os formulários vinculados publicados)
-// exige os assignments completos do projeto (não presentes na listagem);
-// ver useProjectPublishReadiness para a validação completa, usada na
-// página de detalhe. "Despublicar" nunca é bloqueado por essa checagem.
-function canAttemptPublish(project: EditProjectItem): boolean {
-  return project.isPublished || (project.formCount ?? 0) > 0;
+// "Publicar" na linha usa `project.publishReadiness` (calculado na página a partir dos vínculos do
+// evento — vínculo, formulários publicados, pesos e avaliadores; ver useEventProjectsPublishability).
+// Antes só olhava `formCount`, que o backend não preenche, e bloqueava todo projeto. Sem esse dado
+// (listagem sem a página), cai na checagem leve por `formIds`. "Despublicar" nunca é bloqueado aqui.
+function resolvePublishReadiness(project: EditProjectItem): { allowed: boolean; reason?: string } {
+  if (project.isPublished) return { allowed: true };
+  if (project.publishReadiness) {
+    return { allowed: project.publishReadiness.canPublish, reason: project.publishReadiness.reason };
+  }
+  const hasLinkedForm = (project.formIds?.length ?? 0) > 0;
+  return {
+    allowed: hasLinkedForm,
+    reason: hasLinkedForm ? undefined : "Vincule ao menos um formulário para publicar.",
+  };
 }
 
 export function getProjectItemActions(
   project: EditProjectItem,
   canManageResources: boolean,
 ): ActionDropdownOption<ProjectRowActionType>[] {
-  const publishAllowed = canAttemptPublish(project);
+  const { allowed: publishAllowed, reason: publishBlockedReason } = resolvePublishReadiness(project);
+  // Publicado = congelado: arquivar/excluir exigem despublicar antes (e com avaliação iniciada, excluir
+  // nunca — só arquivar). Espelha project.service; o motivo aparece no próprio item do menu.
+  const archiveLockReason = getProjectLockReason(project, "archive");
+  const deleteLockReason = getProjectLockReason(project, "delete");
 
   return [
     {
@@ -68,12 +79,23 @@ export function getProjectItemActions(
             icon: project.isPublished ? LuEyeOff : LuEye,
             hasBottomDivider: true,
             disabled: !publishAllowed,
-            description: publishAllowed
-              ? undefined
-              : "Vincule ao menos um formulário para publicar.",
+            description: publishAllowed ? undefined : publishBlockedReason,
           },
-          { label: "Arquivar", value: "archive", icon: LuArchive },
-          { label: "Excluir", value: "delete", icon: LuTrash2, variant: "danger" },
+          {
+            label: "Arquivar",
+            value: "archive",
+            icon: LuArchive,
+            disabled: !!archiveLockReason,
+            description: archiveLockReason,
+          },
+          {
+            label: "Excluir",
+            value: "delete",
+            icon: LuTrash2,
+            variant: "danger",
+            disabled: !!deleteLockReason,
+            description: deleteLockReason,
+          },
         ] as ActionDropdownOption<ProjectRowActionType>[])
       : []),
   ];

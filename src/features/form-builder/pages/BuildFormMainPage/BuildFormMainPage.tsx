@@ -29,6 +29,7 @@ import {
 } from "react-icons/tb";
 import { LuPlus } from "react-icons/lu";
 import { useIsTouchMobileDevice } from "@/shared/hooks/ui/useIsTouchMobileDevice";
+import { useIsFormStructureLocked } from "../../hooks/useIsFormStructureLocked";
 
 // Animação de entrada/saída compartilhada pelas duas barras que ocupam o
 // mesmo espaço no topo em mobile (ToolboxTopBar / BuilderMobileSelectionToolbar)
@@ -47,8 +48,15 @@ const BuildFormMainPage: React.FC = () => {
     initialOpen: false,
   });
 
+  // Form publicado/arquivado: estrutura congelada — sem toolbox de campos (nada a arrastar/adicionar) nem
+  // menu de clipboard; o canvas fica somente leitura (ver BuilderCanvas / FormStructureLockedBanner).
+  const isLocked = useIsFormStructureLocked();
+
   // Comportamento adaptativo do toolbox
-  const { shouldShowSidebar, shouldShowTopBar } = useToolboxAdaptiveBehavior();
+  const { shouldShowSidebar: adaptiveShowSidebar, shouldShowTopBar: adaptiveShowTopBar } =
+    useToolboxAdaptiveBehavior();
+  const shouldShowSidebar = adaptiveShowSidebar && !isLocked;
+  const shouldShowTopBar = adaptiveShowTopBar && !isLocked;
 
   const { theme } = useFormBuilderTheme(); // Tema atual do form builder
   const { handleDropField, handleAddFieldAfterSelection } =
@@ -137,7 +145,7 @@ const BuildFormMainPage: React.FC = () => {
             clique/toque. Em touch devices ele nunca é montado: funciona mal
             em telas pequenas, e a BuilderMobileSelectionToolbar cobre as
             mesmas ações lá. */}
-        {!isTouchModeActive && <BuilderClipboardMenu />}
+        {!isTouchModeActive && !isLocked && <BuilderClipboardMenu />}
 
         <div
           className={styles.workspaceWrapper}

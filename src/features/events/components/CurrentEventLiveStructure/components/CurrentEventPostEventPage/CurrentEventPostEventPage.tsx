@@ -22,7 +22,7 @@ function formatEventDuration(startAt?: string | null, endAt?: string | null): st
 // Estrutura completa da Fase 2 de Pós-Evento: banner de encerramento, stats
 // pessoais, resultados gerais do evento e acesso a relatórios — dados
 // mockados por enquanto (EventLiveData), reagindo no futuro ao socket
-// kind:"lifecycle" subType:"event-completed".
+// kind:"lifecycle" subType:"completed".
 const CurrentEventPostEventPage: React.FC<CurrentEventPostEventPageProps> = ({ event }) => {
   const durationLabel = formatEventDuration(event.effectiveStartAt, event.effectiveEndAt);
 

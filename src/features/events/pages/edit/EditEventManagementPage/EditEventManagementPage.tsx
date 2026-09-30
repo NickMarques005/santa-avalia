@@ -19,13 +19,12 @@ import {
   LuTrash2,
   LuGlobe,
   LuGlobeLock,
-  LuSnowflake,
   LuSettings2,
   LuTriangleAlert,
 } from "react-icons/lu";
 import { BsShieldFillExclamation } from "react-icons/bs";
 
-// Todas as ações desta página (publicar/despublicar/duplicar/congelar/
+// Todas as ações desta página (publicar/despublicar/duplicar/
 // arquivar/excluir) vêm de EditEventPublicationContext + EditEventLifecycleContext
 // já com confirmação e toasts embutidos — esta página só monta a UI, sem
 // lógica própria de fluxo.
@@ -39,7 +38,6 @@ const EditEventManagementPage: React.FC = () => {
     unarchiveEvent,
     requestDelete,
     requestDuplicate,
-    requestFreeze,
     isArchiving,
     isUnarchiving,
     isDeleting,
@@ -115,17 +113,6 @@ const EditEventManagementPage: React.FC = () => {
                 />
               </EventPermissionGate>
 
-              <EventPermissionGate require="canDuplicate">
-                <EventManagementActionCard
-                  variant="neutral"
-                  icon={LuSnowflake}
-                  title="Congelar evento"
-                  description="Impede qualquer edição no evento (formulários, projetos, configurações) sem arquivá-lo. Útil durante a execução do evento."
-                  actionLabel="Congelar"
-                  onAction={requestFreeze}
-                />
-              </EventPermissionGate>
-
               <EventManagementActionCard
                 variant="action"
                 icon={event.isPublished ? LuGlobeLock : LuGlobe}
@@ -144,8 +131,8 @@ const EditEventManagementPage: React.FC = () => {
                 }
                 description={
                   event.isPublished
-                    ? "Remove a visibilidade pública do evento até que ele seja publicado novamente. Dados preenchidos e acessos de membros não são afetados."
-                    : "Torna o evento visível publicamente para quem tem o link ou encontra pela busca. Você pode despublicar a qualquer momento."
+                    ? "Volta o evento para rascunho e cancela o início e o encerramento automáticos até que ele seja publicado novamente. Dados preenchidos e acessos de membros não são afetados. Bloqueado se já houver avaliações em andamento ou concluídas."
+                    : "Verifica se o evento está pronto e o publica: o início e o encerramento passam a ser automáticos no período configurado (horário de Brasília), e os membros são notificados."
                 }
                 actionLabel={event.isPublished ? "Despublicar" : "Publicar"}
                 onAction={event.isPublished ? requestUnpublish : requestPublish}

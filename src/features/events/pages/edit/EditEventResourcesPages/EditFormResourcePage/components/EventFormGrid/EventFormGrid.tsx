@@ -23,6 +23,11 @@ interface EventFormGridProps extends FormItemActionHandlers {
   onPaginationModelChange: (model: GridPaginationModel) => void;
   selectedIds?: Set<string>;
   onToggleSelect?: (id: string) => void;
+  // Modo "publicar vários": motivo quando o formulário NÃO pode ser selecionado (undefined = pode).
+  getSelectionDisabledReason?: (form: EditFormItem) => string | undefined;
+  // Mantém os checkboxes visíveis (sem depender de hover) — usado no modo de publicação em lote.
+  alwaysShowSelection?: boolean;
+  selectionColor?: string;
   canManageResources?: boolean;
 }
 
@@ -38,6 +43,9 @@ const EventFormGrid: React.FC<EventFormGridProps> = ({
   onPaginationModelChange,
   selectedIds,
   onToggleSelect,
+  getSelectionDisabledReason,
+  alwaysShowSelection,
+  selectionColor,
   canManageResources = false,
   ...handlers
 }) => {
@@ -74,22 +82,33 @@ const EventFormGrid: React.FC<EventFormGridProps> = ({
           centered
         />
       }
-      renderCard={(form) => (
-        <SelectableWrapper
-          selected={!!selectedIds?.has(form.id)}
-          onToggle={() => onToggleSelect?.(form.id)}
-          ariaLabel={`Selecionar ${form.title}`}
-        >
-          <ProjectFormsGridCard
-            form={form}
-            onOpen={onOpenItem}
-            actions={getFormItemActions(canManageResources, form.status)}
-            onSelectAction={(value) =>
-              handleFormItemAction(value, form, handlers)
+      renderCard={(form) => {
+        const disabledReason = getSelectionDisabledReason?.(form);
+        return (
+          <SelectableWrapper
+            selected={!!selectedIds?.has(form.id)}
+            onToggle={() => onToggleSelect?.(form.id)}
+            ariaLabel={
+              disabledReason
+                ? `${form.title} não pode ser selecionado: ${disabledReason}`
+                : `Selecionar ${form.title}`
             }
-          />
-        </SelectableWrapper>
-      )}
+            disabled={!!disabledReason}
+            disabledReason={disabledReason}
+            alwaysVisible={alwaysShowSelection}
+            checkboxColor={selectionColor}
+          >
+            <ProjectFormsGridCard
+              form={form}
+              onOpen={onOpenItem}
+              actions={getFormItemActions(canManageResources, form.status, form.sectionsCount, form)}
+              onSelectAction={(value) =>
+                handleFormItemAction(value, form, handlers)
+              }
+            />
+          </SelectableWrapper>
+        );
+      }}
     />
   );
 };

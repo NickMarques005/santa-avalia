@@ -19,13 +19,48 @@ import {
   mergeEventSettingsEnvelope,
   type EventDetailQueryData,
 } from "@/features/events/helpers/mergeEventInfoIntoCache";
-import type { EventSocketUpdatePayload } from "@/features/events/types/event.update.types";
+import type {
+  EventLifecycleSubType,
+  EventSocketUpdatePayload,
+} from "@/features/events/types/event.update.types";
+import { eventPublishReadinessKey } from "@/features/events/services/useGetEventPublishReadiness.api";
 import type { EventPresenceUpdatePayload } from "@/features/events/types/event.presence.types";
 import type { EventCompactMember } from "@/features/events/types/event.view.types";
 import { EditEventSocketContext } from "./EditEventSocketContext";
 import { EditEventSocketProviderProps } from "./types";
 
 const EMPTY_PRESENCE = { onlineCount: 0, onlineMembers: [] as EventCompactMember[] };
+
+// Toast por subtype de ciclo de vida (Fase 1.B) — antes qualquer subtype ≠ "archived" virava
+// "desarquivado por outro membro", o que estava errado para publish/unpublish/started/…
+// `deleted` é tratado à parte (redireciona) e nunca chega aqui.
+function getLifecycleToastMessage(
+  subType: EventLifecycleSubType,
+  isSystem: boolean,
+): string | null {
+  switch (subType) {
+    case "archived":
+      return "O evento foi arquivado por outro membro.";
+    case "unarchived":
+      return "O evento foi desarquivado por outro membro.";
+    case "published":
+      return "O evento foi publicado por outro membro.";
+    case "unpublished":
+      return "O evento foi despublicado por outro membro.";
+    case "started":
+      return isSystem ? "O evento começou." : "O evento foi iniciado por outro membro.";
+    case "completed":
+      return isSystem ? "O evento foi encerrado." : "O evento foi encerrado por outro membro.";
+    case "cancelled":
+      return "O evento foi cancelado por outro membro.";
+    case "extended":
+      return "O prazo do evento foi estendido por outro membro.";
+    case "rescheduled":
+      return "O período do evento foi reagendado por outro membro.";
+    default:
+      return null;
+  }
+}
 
 // Assina a room event:{id} (kind:"info"/"lifecycle"/"settings"/"member"/
 // "resource"/"task" — só "activity" do contrato ainda não tem emissor),
@@ -83,6 +118,20 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
 
       const { success, routeSuccess, navigateToEventsRoot, mainTaskCompleted, phaseCompleted } = latestRef.current;
 
+      // A prontidão de publicação (blockers/warnings, calculada no backend) depende do período/info,
+      // membros, settings e dos recursos (projetos/forms/vínculos/sessões) — qualquer mudança feita
+      // por qualquer membro, inclusive por mim, invalida a checagem. Antes do descarte por
+      // `updatedAt` abaixo de propósito: é só um refetch barato e nunca deve ficar defasado.
+      // (Tarefas manuais — resourceType "task" — não influenciam a prontidão.)
+      const affectsReadiness =
+        payload.kind === "info" ||
+        payload.kind === "member" ||
+        payload.kind === "settings" ||
+        (payload.kind === "resource" && payload.resourceType !== "task");
+      if (affectsReadiness) {
+        queryClient.invalidateQueries({ queryKey: eventPublishReadinessKey(eventId) });
+      }
+
       const cachedById = queryClient.getQueryData<EventDetailQueryData>([
         "current-my-event",
         eventId,
@@ -123,12 +172,16 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
             ["current-my-event", eventId],
             (old) => mergeEventLifecycleEnvelope(old, eventPatch),
           );
-          if (payload.updatedById !== user?.id) {
-            success(
-              payload.subType === "archived"
-                ? "O evento foi arquivado por outro membro."
-                : "O evento foi desarquivado por outro membro.",
-            );
+          // Prontidão de publicação/agenda mudam com publish/unpublish/start — refaz a checagem.
+          queryClient.invalidateQueries({ queryKey: eventPublishReadinessKey(eventId) });
+
+          // started/completed vêm do agendador ("system") e valem para TODOS, inclusive quem estava
+          // com a página aberta; as demais são ações de um membro — o autor já tem a confirmação da
+          // própria resposta HTTP, então só os outros recebem o toast.
+          const isSystem = payload.updatedById === "system";
+          if (isSystem || payload.updatedById !== user?.id) {
+            const message = getLifecycleToastMessage(payload.subType, isSystem);
+            if (message) success(message);
           }
           break;
         }
@@ -181,6 +234,12 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
                   queryKey: ["events", eventId, "forms", payload.resourceId],
                 });
               }
+              // formStatus/formTitle vêm embutidos na listagem de vínculos (form-assignments) — sem
+              // isso "todos os formulários vinculados estão publicados" (gate de publicar projeto)
+              // ficava defasado depois de publicar/despublicar/arquivar um form.
+              queryClient.invalidateQueries({
+                queryKey: ["events", eventId, "form-assignments"],
+              });
               if (payload.subType === "form_deleted") {
                 // Delete de form cascateia no backend pra
                 // FormAssignment/ProjectSessionAssignment — mesma invalidação
@@ -228,6 +287,11 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
               // também, já que a queryKey de form-assignments é aninhada
               // sob "projects").
               const assignmentData = payload.data as { projectId?: string } | undefined;
+              // Listagem event-wide de vínculos (form-assignments/all) — base do gate "pode publicar
+              // este projeto?" (vínculos, pesos, avaliadores) da lista de projetos.
+              queryClient.invalidateQueries({
+                queryKey: ["events", eventId, "form-assignments"],
+              });
               if (assignmentData?.projectId) {
                 queryClient.invalidateQueries({
                   queryKey: [

@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from "react";
-import { LuArchive, LuTrash2, LuCopy, LuSnowflake, LuLogOut } from "react-icons/lu";
+import { LuArchive, LuTrash2, LuCopy, LuLogOut } from "react-icons/lu";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useEventLifecycleService } from "@/features/events/hooks/useEventLifecycleService";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
@@ -83,25 +83,6 @@ export const EditEventLifecycleProvider: React.FC<
       },
     );
   }, [confirmAndRun, duplicateEvent, openEventEditRootInNewTab, success, toastError]);
-
-  // Congelar ainda não tem campo persistido no evento — o fluxo de confirmação já fica
-  // pronto; trocar só o corpo do try por uma chamada real quando esse
-  // domínio existir no backend.
-  const requestFreeze = useCallback(() => {
-    void confirmAndRun(
-      () => {
-        showInfo("Congelar evento estará disponível em breve.");
-      },
-      {
-        title: "Congelar evento?",
-        description:
-          "Impede qualquer edição no evento (formulários, projetos, configurações) sem arquivá-lo. Útil durante a execução do evento.",
-        confirmText: "Congelar",
-        cancelText: "Cancelar",
-        icon: LuSnowflake,
-      },
-    );
-  }, [confirmAndRun, showInfo]);
 
   const requestArchive = useCallback(() => {
     void confirmAndRun(
@@ -238,7 +219,6 @@ export const EditEventLifecycleProvider: React.FC<
     () => ({
       requestDuplicate,
       isDuplicating,
-      requestFreeze,
       requestArchive,
       isArchiving,
       unarchiveEvent: unarchive,
@@ -251,7 +231,6 @@ export const EditEventLifecycleProvider: React.FC<
     [
       requestDuplicate,
       isDuplicating,
-      requestFreeze,
       requestArchive,
       isArchiving,
       unarchive,

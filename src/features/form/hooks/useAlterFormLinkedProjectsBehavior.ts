@@ -49,8 +49,7 @@ export function useAlterFormLinkedProjectsBehavior({
   const reset = () => setNewlySelectedIds(new Set());
 
   // Gate client-side (RDN FormAssignment: criar exige Project.isPublished
-  // === false) — o backend ainda não impõe isso de verdade, ver RDN de
-  // backend seção 2. Só é uma dica de UX; erro real vem por toast em 4xx.
+  // === false) — o backend também recusa (409); aqui evita a chamada e explica.
   const hasPublishedSelected = useMemo(
     () =>
       projects.some((p) => newlySelectedIds.has(p.id) && p.isPublished),

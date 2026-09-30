@@ -8,6 +8,7 @@ const BaseCard: React.FC<BaseCardProps> = ({
   children,
   id,
   className,
+  bodyClassName,
   ariaLabel,
   disabled,
   ...rest
@@ -37,7 +38,7 @@ const BaseCard: React.FC<BaseCardProps> = ({
   return (
     <article id={id} role={"card"} className={clsx(styles.baseCard, className)}>
       {trigger}
-      <div className={styles.cardBody}>{children}</div>
+      <div className={clsx(styles.cardBody, bodyClassName)}>{children}</div>
     </article>
   );
 };

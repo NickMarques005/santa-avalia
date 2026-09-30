@@ -92,7 +92,9 @@ export interface Form extends FormStructure {
   // Projetos vinculados via FormAssignment (Form não guarda o vínculo
   // diretamente — 1 form `type:"event"` pode estar em vários projetos).
   // Computado na leitura pelo backend; só populado pra `type:"event"`.
-  projects?: { id: string; name: string; avatarUrl: string | null }[];
+  // `isPublished` alimenta a trava: form ligado a projeto publicado não pode ser
+  // excluído/arquivado/despublicado (ver events/helpers/resourceLockReasons.helper.ts).
+  projects?: { id: string; name: string; avatarUrl: string | null; isPublished?: boolean }[];
   // Só presente em `type:"single"` — fonte de verdade de dono usada pelo
   // backend (`assertSingleFormOwnership`); `createdBy` é só trilha de
   // auditoria e não é confiável pra gate de propriedade (RDN-3G).

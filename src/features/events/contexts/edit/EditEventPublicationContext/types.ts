@@ -1,4 +1,4 @@
-import type { EventPublishReadiness } from "@/features/events/helpers/computeEventPublishReadiness.helper";
+import type { EventPublishReadiness } from "@/features/events/hooks/useEventPublishReadiness";
 
 export interface EditEventPublicationContextValue {
   isPublished: boolean;
@@ -11,11 +11,11 @@ export interface EditEventPublicationContextValue {
   // novo acabar pulando a confirmação sem querer.
   requestPublish: () => void;
   requestUnpublish: () => void;
-  // Mesma instância de useEventPublishReadiness já calculada aqui pro gate
-  // do botão Publicar — reexposta pra quem precisar mostrar o detalhe (ex.:
-  // popover de "setup do evento" no header), em vez de cada consumidor
-  // disparar seu próprio fetch de projects/forms/assignments do evento.
-  publishReadiness: EventPublishReadiness & { isLoading: boolean };
+  // Mesma instância de useEventPublishReadiness (prontidão vinda do backend)
+  // já calculada aqui pro gate do botão Publicar — reexposta pra quem
+  // precisar mostrar o detalhe (ex.: popover de "setup do evento" no
+  // header), em vez de cada consumidor disparar seu próprio fetch.
+  publishReadiness: EventPublishReadiness;
 }
 
 export interface EditEventPublicationProviderProps {

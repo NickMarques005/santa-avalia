@@ -12,6 +12,13 @@ import { useFormBuilderClipboard } from "../../contexts/FormBuilderClipboardCont
 import { useFormBuilderEditSelection } from "../../contexts/FormBuilderEditSelectionContext";
 import { useBuilderClipboardMenu } from "../../contexts/BuilderClipboardMenuContext";
 import { useFormBuilderSelection } from "../../contexts/FormBuilderSelectionContext";
+import { useIsFormStructureLocked } from "../useIsFormStructureLocked";
+
+const STRUCTURE_MUTATING_SHORTCUT_CATEGORIES = new Set<string>([
+  "form-actions",
+  "media-alignment",
+  "editing",
+]);
 
 export const useInitializeBuilderShortcuts = () => {
   // Contexts
@@ -292,6 +299,18 @@ export const useInitializeBuilderShortcuts = () => {
     ]
   );
 
+  // Form publicado/arquivado: estrutura congelada — os atalhos que alteram o form (adicionar/duplicar/
+  // excluir/mover, alinhar mídia, desfazer/refazer/recortar/colar) não são registrados; navegação,
+  // menus e comandos de arquivo continuam.
+  const isLocked = useIsFormStructureLocked();
+  const activeShortcuts = useMemo(
+    () =>
+      isLocked
+        ? allShortcuts.filter((shortcut) => !STRUCTURE_MUTATING_SHORTCUT_CATEGORIES.has(shortcut.category))
+        : allShortcuts,
+    [allShortcuts, isLocked],
+  );
+
   // Registra todos os shortcuts
-  useRegisterShortcuts(allShortcuts);
+  useRegisterShortcuts(activeShortcuts);
 };

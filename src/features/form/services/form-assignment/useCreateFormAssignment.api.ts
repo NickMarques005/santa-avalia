@@ -36,6 +36,8 @@ export function useCreateFormAssignment() {
       // listagem também, usada por outros painéis pra saber o que já
       // está vinculado (AlterFormLinkedProjectsFloatingPanel).
       queryClient.invalidateQueries({ queryKey: ["events", eventId, "projects"] });
+      // Listagem event-wide de vínculos — base do gate "pode publicar este projeto?".
+      queryClient.invalidateQueries({ queryKey: ["events", eventId, "form-assignments"] });
       // Seção "Projetos vinculados" da tela de detalhe do Form.
       if (formId) {
         queryClient.invalidateQueries({

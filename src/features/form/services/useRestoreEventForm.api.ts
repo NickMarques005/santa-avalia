@@ -21,6 +21,8 @@ export function useRestoreEventForm() {
     onSuccess: (_data, { eventId, formId }) => {
       queryClient.invalidateQueries({ queryKey: ["events", eventId, "forms"] });
       queryClient.invalidateQueries({ queryKey: ["events", eventId, "forms", formId] });
+      // formStatus vem embutido na listagem de vínculos (gate "pode publicar este projeto?").
+      queryClient.invalidateQueries({ queryKey: ["events", eventId, "form-assignments"] });
     },
   });
 }

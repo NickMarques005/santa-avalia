@@ -3,10 +3,12 @@ import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useDuplicateEventForm } from "@/features/form/services/useDuplicateEventForm.api";
 import { usePublishEventForm } from "@/features/form/services/usePublishEventForm.api";
+import { usePublishManyEventForms } from "@/features/form/services/usePublishManyEventForms.api";
 import { useArchiveEventForm } from "@/features/form/services/useArchiveEventForm.api";
 import { useRestoreEventForm } from "@/features/form/services/useRestoreEventForm.api";
 import { useDeleteEventForm } from "@/features/form/services/useDeleteEventForm.api";
 import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
+import { getFormLockReason } from "@/features/events/helpers/resourceLockReasons.helper";
 
 export interface UseEventFormActionsParams {
   eventId: string | null;
@@ -24,6 +26,7 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
   const { confirmAndRun, confirmationProps } = useConfirmAction();
   const duplicateMutation = useDuplicateEventForm();
   const publishMutation = usePublishEventForm();
+  const publishManyMutation = usePublishManyEventForms();
   const archiveMutation = useArchiveEventForm();
   const restoreMutation = useRestoreEventForm();
   const deleteMutation = useDeleteEventForm();
@@ -74,6 +77,8 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
 
   const handleArchiveForm = (form: EditFormItem) => {
     if (!eventId) return;
+    const lockReason = getFormLockReason(form, "archive");
+    if (lockReason) return error(lockReason);
 
     confirmAndRun(
       async () => {
@@ -120,6 +125,8 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
 
   const handleDeleteForm = (form: EditFormItem) => {
     if (!eventId) return;
+    const lockReason = getFormLockReason(form, "delete");
+    if (lockReason) return error(lockReason);
 
     confirmAndRun(
       async () => {
@@ -242,9 +249,64 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
     );
   };
 
+  // Publicação em lote: 1 chamada ao endpoint de bulk-publish. O chamador só manda formulários aptos
+  // (usePublishSelection), mas o backend revalida cada um — os que falharem voltam em `failed` e
+  // seguem selecionados na lista. Resolve com o resumo, ou undefined se o diálogo for cancelado.
+  const handlePublishManyForms = (forms: EditFormItem[]) => {
+    if (!eventId || forms.length === 0) return Promise.resolve(undefined);
+
+    return confirmAndRun(
+      async () => {
+        try {
+          const response = await publishManyMutation.mutateAsync({
+            eventId,
+            formIds: forms.map((f) => f.id),
+          });
+          const published = response.data?.published ?? [];
+          const failed = response.data?.failed ?? [];
+
+          if (published.length > 0) {
+            success(
+              published.length === 1
+                ? "1 formulário já está aceitando respostas"
+                : `${published.length} formulários já estão aceitando respostas`,
+              "Formulários publicados com sucesso",
+            );
+          }
+          if (failed.length > 0) {
+            const titleById = new Map(forms.map((f) => [f.id, f.title]));
+            const first = failed[0];
+            const firstTitle = titleById.get(first.id) ?? "Formulário";
+            error(
+              failed.length === 1
+                ? `"${firstTitle}" não pôde ser publicado: ${first.reason}`
+                : `${failed.length} formulários não puderam ser publicados (ex.: "${firstTitle}": ${first.reason})`,
+            );
+          }
+
+          return { publishedCount: published.length, failedCount: failed.length };
+        } catch (e) {
+          error(extractErrorMessage(e, "Não foi possível publicar os formulários selecionados."));
+          return { publishedCount: 0, failedCount: forms.length };
+        }
+      },
+      {
+        title: "Publicar formulários selecionados?",
+        description: `${forms.length} formulário${forms.length === 1 ? "" : "s"} ${
+          forms.length === 1 ? "passará" : "passarão"
+        } a aceitar respostas de quem tiver acesso.`,
+        confirmText: "Publicar",
+        cancelText: "Cancelar",
+        keepOpenWhileRunning: true,
+        icon: LuGlobe,
+      },
+    );
+  };
+
   return {
     handleDuplicateForm,
     handlePublishForm,
+    handlePublishManyForms,
     handleArchiveForm,
     handleRestoreForm,
     handleDeleteForm,
@@ -254,6 +316,7 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
     isMutating:
       duplicateMutation.isPending ||
       publishMutation.isPending ||
+      publishManyMutation.isPending ||
       archiveMutation.isPending ||
       restoreMutation.isPending ||
       deleteMutation.isPending,

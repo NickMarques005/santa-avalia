@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import useEventCountdown, { EventCountdownResult } from "@/features/events/hooks/useEventCountdown";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
+import { getScheduledEndAt } from "@/features/events/helpers/getScheduledEndAt.helper";
 
 export interface LiveEventCountdownResult extends EventCountdownResult {
   // Fração de tempo decorrido entre effectiveStartAt e effectiveEndAt (0 no
@@ -17,10 +18,12 @@ export interface LiveEventCountdownResult extends EventCountdownResult {
 // até o fim" (mode: "untilEnd"), nunca "até começar" (esse é o preview de
 // upcoming, fora do escopo do modo live).
 export function useLiveEventCountdown(event: EventLiveData | null): LiveEventCountdownResult {
-  const result = useEventCountdown(null, event?.effectiveEndAt ?? null);
+  // O fim que vale considera a prorrogação (Fase 2): estender o evento reinicia o "tempo restante".
+  const scheduledEndAt = getScheduledEndAt(event);
+  const result = useEventCountdown(null, scheduledEndAt);
 
   const startMs = event?.effectiveStartAt ? Date.parse(event.effectiveStartAt) : null;
-  const endMs = event?.effectiveEndAt ? Date.parse(event.effectiveEndAt) : null;
+  const endMs = scheduledEndAt ? Date.parse(scheduledEndAt) : null;
   const remainingMs = result.countdown?.totalMs;
 
   const progress = useMemo(() => {

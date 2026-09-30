@@ -6,12 +6,19 @@ export interface ProjectPublishReadiness {
   reason?: string;
 }
 
+// Só os campos que a checagem lê — FormAssignment (detalhe do projeto) e SessionFormAssignmentItem
+// (listagem event-wide, usada pela lista de projetos) satisfazem o mesmo contrato.
+export type ProjectPublishAssignment = Pick<
+  FormAssignment,
+  "formId" | "relativeWeight" | "accessMode" | "gradedEvaluators"
+>;
+
 // Replica client-side as 3 regras reais de publishProjectService no
 // backend (ver RDN de Projetos seção 2) — só pra UX (tooltip/desabilitar
 // botão), nunca fonte de verdade: o servidor valida de novo e o erro real
 // sempre aparece via toast em caso de 4xx.
 export function computeProjectPublishReadiness(
-  assignments: FormAssignment[],
+  assignments: ProjectPublishAssignment[],
   formStatusById: Map<string, FormStatus>,
 ): ProjectPublishReadiness {
   if (assignments.length === 0) {

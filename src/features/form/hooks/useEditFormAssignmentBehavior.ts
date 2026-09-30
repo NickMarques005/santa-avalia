@@ -48,7 +48,7 @@ export interface UseEditFormAssignmentBehaviorParams {
 // gradedEvaluators (com scheduledAt individual por avaliador). Bloqueado
 // (form inteiro desabilitado) se o projeto já está publicado — RDN
 // FormAssignment: editar exige Project.isPublished === false pelo fluxo
-// normal (backend ainda não impõe isso de verdade, gate só client-side).
+// normal (o backend também recusa com 409; o gate aqui só evita a chamada).
 export function useEditFormAssignmentBehavior({
   eventId,
   projectId,

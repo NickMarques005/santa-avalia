@@ -17,7 +17,7 @@ export type EditFormItem = Omit<
   // enrichWithProjects em form.services.ts) — um form pode estar vinculado a
   // vários projetos ao mesmo tempo, por isso array em vez do antigo
   // projectId/projectName singular (que nunca era populado de verdade).
-  projects?: { id: string; name: string; avatarUrl?: string }[];
+  projects?: { id: string; name: string; avatarUrl?: string; isPublished?: boolean }[];
   responsesCount?: number; // calculado no backend
   sectionsCount: number;
   fieldCount: number;
@@ -139,6 +139,9 @@ export interface ResourceOverviewItem {
   updatedAt: string;
   primaryActionLabel: string; // "Abrir" | "Ver projetos" | "Editar" | "Visualizar"
   secondaryActionLabel?: string; // "Baixar", quando aplicável
+  // Presente quando o recurso NÃO pode ser excluído (projeto publicado/com avaliação iniciada, formulário
+  // ligado a projeto publicado) — "Excluir" fica desabilitado com este motivo. Ver resourceLockReasons.helper.ts.
+  deleteBlockedReason?: string;
 }
 
 export interface ResourceOverviewStats {

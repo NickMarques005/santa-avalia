@@ -80,6 +80,8 @@ export interface EventLiveData {
   location?: EventLocation | null;
   effectiveStartAt?: string | null;
   effectiveEndAt?: string | null;
+  // Fim prorrogado (Fase 2) — o fim que vale é getScheduledEndAt(event).
+  extendedEndAt?: string | null;
 
   memberCount: number;
   projectCount: number;

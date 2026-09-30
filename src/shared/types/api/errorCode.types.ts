@@ -5,4 +5,9 @@ export type ErrorCode =
   | "USER_NOT_FOUND"
   | "NOT_ORGANIZER"
   | "INSUFFICIENT_EVENT_PERMISSION"
-  | "ACCOUNT_INACTIVE";
+  | "ACCOUNT_INACTIVE"
+  // Fluxo de publicação do evento (Fase 1)
+  | "EVENT_NOT_READY"
+  | "EVENT_HAS_EVALUATIONS"
+  | "EVENT_ARCHIVED"
+  | "EVENT_SCHEDULE_FAILED";

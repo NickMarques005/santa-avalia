@@ -21,6 +21,8 @@ export function usePublishEventForm() {
     onSuccess: (_data, { eventId, formId }) => {
       queryClient.invalidateQueries({ queryKey: ["events", eventId, "forms"] });
       queryClient.invalidateQueries({ queryKey: ["events", eventId, "forms", formId] });
+      // formStatus vem embutido na listagem de vínculos (usada p/ liberar "Publicar" dos projetos).
+      queryClient.invalidateQueries({ queryKey: ["events", eventId, "form-assignments"] });
     },
   });
 }

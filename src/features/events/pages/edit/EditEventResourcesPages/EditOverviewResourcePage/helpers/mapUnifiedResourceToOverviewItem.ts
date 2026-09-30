@@ -4,6 +4,7 @@ import {
   ResourceOverviewItem,
 } from "@/features/events/types/edit/resource/resource-overview.types";
 import { UnifiedResourceEntry } from "../services/useListEventResources.api";
+import { getFormLockReason, getProjectLockReason } from "@/features/events/helpers/resourceLockReasons.helper";
 
 // Label/variant do status de FASE do projeto (só se aplica a publicados —
 // rascunho não tem "fase"). Mesmo mapa que existia em eventResourcesMockData
@@ -59,6 +60,7 @@ export function mapUnifiedResourceToOverviewItem(entry: UnifiedResourceEntry): R
       infoText: `Equipe ${leaderFirstName} • ${disciplinesCount} disciplina${disciplinesCount === 1 ? "" : "s"}`,
       updatedAt: resolveUpdatedAt(p.updatedAt, p.createdAt),
       primaryActionLabel: "Abrir",
+      deleteBlockedReason: getProjectLockReason(p, "delete"),
     };
   }
 
@@ -92,6 +94,7 @@ export function mapUnifiedResourceToOverviewItem(entry: UnifiedResourceEntry): R
     infoText: `${f.responsesCount ?? 0} respostas`,
     updatedAt: resolveUpdatedAt(f.updatedAt, f.createdAt),
     primaryActionLabel: f.status === "published" ? "Abrir" : "Editar",
+    deleteBlockedReason: getFormLockReason(f, "delete"),
   };
 }
 

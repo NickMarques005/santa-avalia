@@ -45,26 +45,33 @@ export interface EventInfoSocketPayload {
   event: AcademicEvent;
 }
 
+// Contrato ÚNICO de subtypes de ciclo de vida — espelha `EventLifecycleSubType` do backend
+// (event.socket.types.ts). `started`/`completed` já são emitidos pelo agendador; `cancelled`/
+// `extended`/`rescheduled` ficam declarados para os controles manuais das Fases 2–3.
+export type EventLifecycleSubType =
+  | "published"
+  | "unpublished"
+  | "started"
+  | "completed"
+  | "cancelled"
+  | "extended"
+  | "rescheduled"
+  | "archived"
+  | "unarchived"
+  | "deleted";
+
 export interface EventLifecycleSocketPayload {
   kind: "lifecycle";
-  subType:
-    | "archived"
-    | "unarchived"
-    | "deleted"
-    // RDN Evento em Andamento §6 — subtipos do modo live (nomes a confirmar
-    // com backend, ver RDN §11.1).
-    | "event-started"
-    | "event-completed"
-    | "extended"
-    | "unpublished"
-    | "cancelled"
-    | "uncancelled";
+  subType: EventLifecycleSubType;
   eventId: string;
   updatedAt: string;
+  // "system" quando a transição veio do agendador (started/completed), não de um usuário.
   updatedById: string;
   // ausente quando subType === "deleted" — o front redireciona pra fora do
   // evento nesse caso, não precisa do documento atualizado.
   event?: AcademicEvent;
+  // só em "published": agenda criada (início/fim), para outra aba/usuário mostrar sem refetch.
+  schedule?: import("./event.readiness.types").EventPublishSchedule;
 }
 
 export interface EventSettingsSocketPayload {

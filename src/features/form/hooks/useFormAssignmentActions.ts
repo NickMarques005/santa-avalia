@@ -14,10 +14,12 @@ function extractErrorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;
 }
 
-// Editar/remover 1 FormAssignment já existente — gate client-side por
-// isPublished em ambos (backend ainda não impõe essa trava de verdade pra
-// FormAssignment, ver progress/RDN-3C-projects-formassignment-backend-requests.md
-// seção 2 — gap crítico registrado).
+// Projeto publicado não permite alterar vínculos (criar/editar/remover — inclusive em lote). O backend
+// recusa (formAssignment.service.ts); aqui o gate por isPublished evita a chamada e AVISA o motivo em vez
+// de ficar em silêncio. As telas também desabilitam as ações com o mesmo motivo (ver resourceLockReasons.helper.ts).
+const PUBLISHED_PROJECT_BLOCKED_MESSAGE =
+  "Projeto publicado não permite alterar vínculos de formulário. Despublique o projeto primeiro.";
+
 export function useFormAssignmentActions({ eventId }: UseFormAssignmentActionsParams) {
   const { success, error } = useRequestToast();
   const { confirmAndRun, confirmationProps } = useConfirmAction();
@@ -26,7 +28,7 @@ export function useFormAssignmentActions({ eventId }: UseFormAssignmentActionsPa
   const { open: openEditAssignment } = useEditFormAssignment();
 
   const handleEdit = (assignment: FormAssignment, projectId: string, isPublished: boolean) => {
-    if (isPublished) return;
+    if (isPublished) return error(PUBLISHED_PROJECT_BLOCKED_MESSAGE);
     openEditAssignment(assignment, projectId, isPublished);
   };
 
@@ -39,7 +41,8 @@ export function useFormAssignmentActions({ eventId }: UseFormAssignmentActionsPa
     // remoção falhar ou for cancelada na confirmação.
     onSuccess?: () => void,
   ) => {
-    if (!eventId || isPublished) return;
+    if (!eventId) return;
+    if (isPublished) return error(PUBLISHED_PROJECT_BLOCKED_MESSAGE);
 
     confirmAndRun(
       async () => {
@@ -79,7 +82,12 @@ export function useFormAssignmentActions({ eventId }: UseFormAssignmentActionsPa
     formId?: string,
   ) => {
     const removable = items.filter((item) => !item.isPublished);
-    if (!eventId || removable.length === 0) return Promise.resolve(undefined);
+    const skippedCount = items.length - removable.length;
+    if (!eventId) return Promise.resolve(undefined);
+    if (removable.length === 0) {
+      if (skippedCount > 0) error(PUBLISHED_PROJECT_BLOCKED_MESSAGE);
+      return Promise.resolve(undefined);
+    }
 
     return confirmAndRun(
       async () => {
@@ -97,6 +105,13 @@ export function useFormAssignmentActions({ eventId }: UseFormAssignmentActionsPa
           const result = response?.data;
           const deletedCount = result?.deletedCount ?? removable.length;
           const failedCount = removable.length - deletedCount;
+          if (skippedCount > 0) {
+            error(
+              skippedCount === 1
+                ? "1 vínculo de projeto publicado não foi removido. Despublique o projeto primeiro."
+                : `${skippedCount} vínculos de projetos publicados não foram removidos. Despublique os projetos primeiro.`,
+            );
+          }
 
           success(
             deletedCount === 1

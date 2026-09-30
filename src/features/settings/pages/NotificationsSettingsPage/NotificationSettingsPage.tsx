@@ -1,12 +1,18 @@
 import SettingsMainContainer from "@/features/settings/components/SettingsMainContainer";
+import PushDeviceSection from "./components/PushDeviceSection/PushDeviceSection";
+import NotificationMatrixSection from "./components/NotificationMatrixSection/NotificationMatrixSection";
+import styles from "./NotificationsSettingsPage.module.scss";
 
 const NotificationSettingsPage = () => {
   return (
     <SettingsMainContainer
       title="Notificações"
-      description="Gerencie quais tipos de notificações você deseja receber."
+      description="Gerencie onde e quais avisos você deseja receber."
     >
-      <div></div>
+      <div className={styles.sectionsWrapper}>
+        <PushDeviceSection />
+        <NotificationMatrixSection />
+      </div>
     </SettingsMainContainer>
   );
 };

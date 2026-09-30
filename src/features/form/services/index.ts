@@ -6,6 +6,7 @@ export * from "./useUpdateEventForm.api";
 export * from "./useDeleteEventForm.api";
 export * from "./useDuplicateEventForm.api";
 export * from "./usePublishEventForm.api";
+export * from "./usePublishManyEventForms.api";
 export * from "./useArchiveEventForm.api";
 export * from "./useRestoreEventForm.api";
 export * from "./form-assignment";

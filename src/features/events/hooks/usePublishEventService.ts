@@ -1,58 +1,74 @@
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import type { EventDetailQueryData } from "@/features/events/helpers/mergeEventInfoIntoCache";
+import usePublishEvent, {
+  type PublishEventMeta,
+} from "@/features/events/services/usePublishEvent.api";
+import useUnpublishEvent from "@/features/events/services/useUnpublishEvent.api";
+import { eventPublishReadinessKey } from "@/features/events/services/useGetEventPublishReadiness.api";
+import {
+  mergeEventLifecycleEnvelope,
+  type EventDetailQueryData,
+} from "@/features/events/helpers/mergeEventInfoIntoCache";
 import type { AcademicEvent } from "@/features/events/types/event.types";
 
 export interface UsePublishEventServiceParams {
   id: string;
 }
 
-// STUB — ainda não existe endpoint de publish/unpublish no backend. Só
-// escreve isPublished/publishedAt direto no cache de detalhe (otimista, sem
-// chamada de rede), o suficiente pra header, badges e o card de Gestão
-// reagirem de verdade e ficarem em sincronia (todos leem o mesmo cache via
-// useCurrentEditEvent). Trocar o corpo de publishEvent/unpublishEvent por uma
-// mutation de verdade é a única mudança quando o endpoint existir.
+export interface PublishEventResult {
+  event: AcademicEvent | undefined;
+  meta: PublishEventMeta | undefined;
+}
+
+// Publicar/despublicar de verdade (POST /events/:id/publish|unpublish). Cada operação mescla os
+// campos de lifecycle da resposta no cache de detalhe (mesmo padrão de useEventLifecycleService
+// para archive/unarchive) — header, badges e o card de Gestão leem o mesmo cache via
+// useCurrentEditEvent. Erros NÃO são engolidos aqui: quem chama (EditEventPublicationProvider)
+// decide entre diálogo de pendências (422 EVENT_NOT_READY), override de emergência
+// (409 EVENT_HAS_EVALUATIONS) e toast.
 export function usePublishEventService({ id }: UsePublishEventServiceParams) {
   const qc = useQueryClient();
-  const [isPublishing, setIsPublishing] = useState(false);
-  const [isUnpublishing, setIsUnpublishing] = useState(false);
 
-  const applyPatch = useCallback(
-    (patch: Partial<AcademicEvent>) => {
-      const merge = (old?: EventDetailQueryData) =>
-        old?.data ? { ...old, data: { ...old.data, ...patch } } : old;
-
-      qc.setQueryData<EventDetailQueryData>(["current-my-event", id], merge);
+  const applyLifecyclePatch = useCallback(
+    async (patch: Partial<AcademicEvent> | undefined) => {
+      if (!patch) return;
+      await qc.cancelQueries({ queryKey: ["current-my-event", id] });
+      qc.setQueryData<EventDetailQueryData>(["current-my-event", id], (old) =>
+        mergeEventLifecycleEnvelope(old, patch),
+      );
+      qc.invalidateQueries({ queryKey: ["events"], exact: false });
+      // Publicar/despublicar muda o que "pronto para publicar" significa (e a agenda).
+      qc.invalidateQueries({ queryKey: eventPublishReadinessKey(id) });
     },
     [qc, id],
   );
 
-  const publishEvent = useCallback(async () => {
-    setIsPublishing(true);
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 400));
-      applyPatch({ isPublished: true, publishedAt: new Date().toISOString() });
-    } finally {
-      setIsPublishing(false);
-    }
-  }, [applyPatch]);
+  const publishMutation = usePublishEvent({
+    onSuccess: (response) => applyLifecyclePatch(response.data),
+  });
+  const unpublishMutation = useUnpublishEvent({
+    onSuccess: (response) => applyLifecyclePatch(response.data),
+  });
 
-  const unpublishEvent = useCallback(async () => {
-    setIsUnpublishing(true);
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 400));
-      applyPatch({ isPublished: false, publishedAt: undefined });
-    } finally {
-      setIsUnpublishing(false);
-    }
-  }, [applyPatch]);
+  const publishEvent = useCallback(
+    async (): Promise<PublishEventResult> => {
+      const response = await publishMutation.mutateAsync({ id });
+      return { event: response.data, meta: response.meta };
+    },
+    [publishMutation, id],
+  );
+
+  const unpublishEvent = useCallback(
+    (opts?: { emergency?: boolean }) =>
+      unpublishMutation.mutateAsync({ id, emergency: opts?.emergency }),
+    [unpublishMutation, id],
+  );
 
   return {
     publishEvent,
     unpublishEvent,
-    isPublishing,
-    isUnpublishing,
+    isPublishing: publishMutation.isPending,
+    isUnpublishing: unpublishMutation.isPending,
   };
 }
 

@@ -1,12 +1,14 @@
-import { LuCopy, LuArchive, LuArchiveRestore, LuTrash2 } from "react-icons/lu";
+import { LuCopy, LuArchive, LuArchiveRestore, LuGlobe, LuTrash2 } from "react-icons/lu";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useCreateEventProject } from "@/features/projects/services/useCreateEventProject.api";
 import { useArchiveEventProject } from "@/features/projects/services/useArchiveEventProject.api";
 import { useUnarchiveEventProject } from "@/features/projects/services/useUnarchiveEventProject.api";
 import { useDeleteEventProject } from "@/features/projects/services/useDeleteEventProject.api";
+import { usePublishManyEventProjects } from "@/features/projects/services/usePublishManyEventProjects.api";
 import { useProjectPublicationActions } from "@/features/projects/hooks/useProjectPublicationActions";
 import type { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
+import { getProjectLockReason } from "@/features/events/helpers/resourceLockReasons.helper";
 
 export interface UseEventProjectActionsParams {
   eventId: string | null;
@@ -30,6 +32,7 @@ export function useEventProjectActions({ eventId }: UseEventProjectActionsParams
   const archiveMutation = useArchiveEventProject();
   const unarchiveMutation = useUnarchiveEventProject();
   const deleteMutation = useDeleteEventProject();
+  const publishManyMutation = usePublishManyEventProjects();
 
   const publication = useProjectPublicationActions({ eventId, confirmAndRun });
 
@@ -66,6 +69,8 @@ export function useEventProjectActions({ eventId }: UseEventProjectActionsParams
 
   const handleArchiveProject = (project: EditProjectItem) => {
     if (!eventId) return;
+    const lockReason = getProjectLockReason(project, "archive");
+    if (lockReason) return error(lockReason);
 
     confirmAndRun(
       async () => {
@@ -112,6 +117,8 @@ export function useEventProjectActions({ eventId }: UseEventProjectActionsParams
 
   const handleDeleteProject = (project: EditProjectItem) => {
     if (!eventId) return;
+    const lockReason = getProjectLockReason(project, "delete");
+    if (lockReason) return error(lockReason);
 
     confirmAndRun(
       async () => {
@@ -232,8 +239,65 @@ export function useEventProjectActions({ eventId }: UseEventProjectActionsParams
     );
   };
 
+  // Publicação em lote: 1 chamada ao endpoint de bulk-publish. O chamador só manda projetos aptos
+  // (usePublishSelection), mas o backend revalida cada um — os que falharem voltam em `failed` e
+  // seguem selecionados na lista. Resolve com o resumo, ou undefined se o diálogo for cancelado.
+  const handlePublishManyProjects = (projects: EditProjectItem[]) => {
+    if (!eventId || projects.length === 0) return Promise.resolve(undefined);
+
+    return confirmAndRun(
+      async () => {
+        try {
+          const response = await publishManyMutation.mutateAsync({
+            eventId,
+            projectIds: projects.map((p) => p.id),
+          });
+          const published = response.data?.published ?? [];
+          const failed = response.data?.failed ?? [];
+
+          if (published.length > 0) {
+            success(
+              published.length === 1
+                ? "A configuração de 1 projeto virou um snapshot travado"
+                : `A configuração de ${published.length} projetos virou um snapshot travado`,
+              "Projetos publicados com sucesso",
+            );
+          }
+          if (failed.length > 0) {
+            const nameById = new Map(projects.map((p) => [p.id, p.name]));
+            const first = failed[0];
+            const firstName = nameById.get(first.id) ?? "Projeto";
+            error(
+              failed.length === 1
+                ? `"${firstName}" não pôde ser publicado: ${first.reason}`
+                : `${failed.length} projetos não puderam ser publicados (ex.: "${firstName}": ${first.reason})`,
+            );
+          }
+
+          return { publishedCount: published.length, failedCount: failed.length };
+        } catch (e) {
+          error(extractErrorMessage(e, "Não foi possível publicar os projetos selecionados."));
+          return { publishedCount: 0, failedCount: projects.length };
+        }
+      },
+      {
+        title: "Publicar projetos selecionados?",
+        description: `${projects.length} projeto${
+          projects.length === 1 ? "" : "s"
+        } ${
+          projects.length === 1 ? "será publicado" : "serão publicados"
+        }. A configuração de cada um (disciplinas, formulários e avaliadores vinculados) vira um snapshot travado.`,
+        confirmText: "Publicar",
+        cancelText: "Cancelar",
+        keepOpenWhileRunning: true,
+        icon: LuGlobe,
+      },
+    );
+  };
+
   return {
     ...publication,
+    handlePublishManyProjects,
     handleDuplicateProject,
     handleArchiveProject,
     handleUnarchiveProject,
@@ -246,6 +310,7 @@ export function useEventProjectActions({ eventId }: UseEventProjectActionsParams
       archiveMutation.isPending ||
       unarchiveMutation.isPending ||
       deleteMutation.isPending ||
+      publishManyMutation.isPending ||
       publication.isMutating,
   };
 }

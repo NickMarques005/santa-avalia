@@ -17,6 +17,7 @@ import {
   ProjectViewType,
 } from "../../hooks/useEventProjectControls";
 import { ProjectItemActionHandlers } from "../../constants/projectItem.actions";
+import type { ResourcePublishModeControls } from "@/features/events/components/ResourcePublishSelectionBar/types";
 import styles from "./EventProjectsSection.module.scss";
 
 interface EventProjectsSectionProps extends ProjectItemActionHandlers {
@@ -42,6 +43,11 @@ interface EventProjectsSectionProps extends ProjectItemActionHandlers {
   onClearSelection: () => void;
   onArchiveSelected?: () => void;
   onDeleteSelected?: () => void;
+  // Modo "publicar vários": controles da barra + regra de seleção do grid (a tabela recebe a mesma
+  // regra via `columns`). Ausente = comportamento padrão de seleção (arquivar/excluir).
+  publishMode?: ResourcePublishModeControls;
+  getSelectionDisabledReason?: (item: EditProjectItem) => string | undefined;
+  selectionColor?: string;
   onOpenItem?: (item: EditProjectItem) => void;
   canManageResources?: boolean;
 }
@@ -71,6 +77,9 @@ const EventProjectsSection: React.FC<
   onClearSelection,
   onArchiveSelected,
   onDeleteSelected,
+  publishMode,
+  getSelectionDisabledReason,
+  selectionColor,
   onOpenItem,
   canManageResources,
   ...actionHandlers
@@ -93,6 +102,7 @@ const EventProjectsSection: React.FC<
         onClearSelection={onClearSelection}
         onArchiveSelected={onArchiveSelected}
         onDeleteSelected={onDeleteSelected}
+        publishMode={publishMode}
       />
 
       {viewMode === "list" ? (
@@ -117,6 +127,9 @@ const EventProjectsSection: React.FC<
           onPaginationModelChange={onPaginationModelChange}
           selectedIds={selectedIds}
           onToggleSelect={onToggleSelect}
+          getSelectionDisabledReason={getSelectionDisabledReason}
+          alwaysShowSelection={publishMode?.isActive}
+          selectionColor={selectionColor}
           canManageResources={canManageResources}
           {...actionHandlers}
         />

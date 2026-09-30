@@ -25,6 +25,8 @@ export function useDeleteFormAssignment() {
       });
       queryClient.invalidateQueries({ queryKey: ["events", eventId, "projects", projectId] });
       queryClient.invalidateQueries({ queryKey: ["events", eventId, "projects"] });
+      // Listagem event-wide de vínculos — base do gate "pode publicar este projeto?".
+      queryClient.invalidateQueries({ queryKey: ["events", eventId, "form-assignments"] });
       if (formId) {
         queryClient.invalidateQueries({
           queryKey: ["events", eventId, "forms", formId, "form-assignments"],

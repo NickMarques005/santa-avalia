@@ -1,4 +1,4 @@
-import type { NotificationStructure } from "@/features/notifications/types/notification.types";
+import type { NotificationData } from "@/features/notifications/types/notification.types";
 import type { EventSocketUpdatePayload } from "@/features/events/types/event.update.types";
 import type { EventPresenceUpdatePayload } from "@/features/events/types/event.presence.types";
 import type { ReportStatus } from "@/features/reports/types/report.types";
@@ -11,7 +11,7 @@ import type {
 // Eventos que o servidor envia ao cliente
 export interface ServerToClientEvents {
   // Notificações
-  "notification:new": (notification: NotificationStructure) => void;
+  "notification:new": (notification: NotificationData) => void;
 
   // Form builder - awareness de colaboração
   "form:awareness": (data: FormAwarenessData) => void;
@@ -43,8 +43,8 @@ export interface ServerToClientEvents {
 
 // Eventos que o cliente envia ao servidor
 export interface ClientToServerEvents {
-  // Notificações
-  subscribeNotifications: (userId: string) => void;
+  // Notificações — sem `userId`: a sala vem da sessão autenticada do socket.
+  subscribeNotifications: () => void;
 
   // Form builder — presença de sessão de edição (banner "Sessões de Edição
   // Ativas"). Sem `userId`: o servidor resolve a identidade a partir do

@@ -6,6 +6,8 @@ import {
   useGetNotificationUnreadCount,
   NOTIFICATION_UNREAD_COUNT_QUERY_KEY,
 } from "@/features/notifications/services/useGetNotificationUnreadCount.api";
+import { NOTIFICATIONS_QUERY_KEY } from "@/features/notifications/services/useGetNotifications.api";
+import { notificationToastService } from "@/resources/toast/notificationToastService";
 import { useSocket } from "../../realtime/SocketContext";
 import { NotificationData } from "@/features/notifications/types/notification.types";
 import type { Response } from "@/shared/types/api/response.types";
@@ -27,9 +29,10 @@ export const NotificationsProvider = ({
   useEffect(() => {
     if (!socket || !user?.id) return;
 
-    socket.emit("subscribeNotifications", user.id);
+    // Sem userId: o servidor deriva a sala da sessão autenticada do socket.
+    socket.emit("subscribeNotifications");
 
-    const handleNewNotification = (_notification: NotificationData) => {
+    const handleNewNotification = (notification: NotificationData) => {
       // Nova notificação chega não lida — incrementa o count no cache sem refetch
       queryClient.setQueryData<Response<{ unread: number }>>(
         [...NOTIFICATION_UNREAD_COUNT_QUERY_KEY],
@@ -41,6 +44,14 @@ export const NotificationsProvider = ({
           };
         },
       );
+
+      // Lista: refetch no próximo uso (popover aberto atualiza na hora).
+      void queryClient.invalidateQueries({ queryKey: [...NOTIFICATIONS_QUERY_KEY] });
+
+      // Toast só com a aba visível — com a aba oculta, quem avisa é o push do SO (se ativo).
+      if (document.visibilityState === "visible") {
+        notificationToastService.notify(notification.title);
+      }
     };
 
     socket.on("notification:new", handleNewNotification);

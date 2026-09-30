@@ -21,6 +21,12 @@ export interface GetProjectDetailActionsOptions {
   // disciplina ou formulário vinculado pra fazer sentido (ver
   // handleUnlinkAllResources em useProjectDetailActions).
   hasLinkedResources?: boolean;
+  // Projeto publicado congela vínculos de formulário, arquivar e excluir (backend recusa): cada ação
+  // desabilitada mostra o motivo no próprio item do menu. Disciplinas seguem liberadas.
+  archiveBlockedReason?: string;
+  linkFormsBlockedReason?: string;
+  // Nota em "Desvincular todos os recursos" (não desabilita — as disciplinas ainda saem).
+  unlinkAllNote?: string;
 }
 
 export function getProjectDetailActions(
@@ -28,15 +34,30 @@ export function getProjectDetailActions(
 ): ActionDropdownOption<ProjectDetailActionValue>[] {
   const actions: ActionDropdownOption<ProjectDetailActionValue>[] = [
     { label: "Duplicar", value: "duplicate", icon: LuCopy },
-    { label: "Arquivar", value: "archive", icon: LuArchive, hasBottomDivider: true },
+    {
+      label: "Arquivar",
+      value: "archive",
+      icon: LuArchive,
+      hasBottomDivider: true,
+      disabled: !!options?.archiveBlockedReason,
+      description: options?.archiveBlockedReason,
+    },
     { label: "Anexar disciplinas", value: "attachDisciplines", icon: LuLibrary },
-    { label: "Vincular formulários", value: "linkForms", icon: LuFileText, hasBottomDivider: true },
+    {
+      label: "Vincular formulários",
+      value: "linkForms",
+      icon: LuFileText,
+      hasBottomDivider: true,
+      disabled: !!options?.linkFormsBlockedReason,
+      description: options?.linkFormsBlockedReason,
+    },
     {
       label: "Desvincular todos os recursos",
       value: "unlinkAllResources",
       icon: LuUnlink,
       variant: "danger",
       disabled: !options?.hasLinkedResources,
+      description: options?.unlinkAllNote,
       hasBottomDivider: !!options?.canEmergencyUnpublish,
     },
   ];

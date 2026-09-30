@@ -21,12 +21,14 @@ import {
 import EventProjectViewToggle from "../EventProjectViewToggle/EventProjectViewToggle";
 import { withDefinedOnly } from "@/shared/utils/composition/withDefinedOnly";
 import { TiDelete } from "react-icons/ti";
-import { LuArchive, LuTrash2 } from "react-icons/lu";
+import { LuArchive, LuGlobe, LuTrash2 } from "react-icons/lu";
 import {
   FilterControls,
   SearchInputControls,
   ViewToggleControls,
 } from "@/shared/types/controls/control.types";
+import ResourcePublishSelectionBar from "@/features/events/components/ResourcePublishSelectionBar";
+import type { ResourcePublishModeControls } from "@/features/events/components/ResourcePublishSelectionBar/types";
 import styles from "./EventProjectControls.module.scss";
 
 interface EventProjectControlsProps {
@@ -43,6 +45,8 @@ interface EventProjectControlsProps {
   onClearSelection: () => void;
   onArchiveSelected?: () => void;
   onDeleteSelected?: () => void;
+  // Modo "publicar vários" (só para quem pode gerenciar recursos) — ausente = sem o botão.
+  publishMode?: ResourcePublishModeControls;
 }
 
 const EventProjectControls: React.FC<EventProjectControlsProps> = ({
@@ -59,6 +63,7 @@ const EventProjectControls: React.FC<EventProjectControlsProps> = ({
   onClearSelection,
   onArchiveSelected,
   onDeleteSelected,
+  publishMode,
 }) => (
   <div className={styles.controls}>
     <div className={styles.toolbar}>
@@ -111,6 +116,17 @@ const EventProjectControls: React.FC<EventProjectControlsProps> = ({
 
       <div className={styles.toolbarRight}>
         <span className={styles.totalCount}>{totalCount} projetos</span>
+        {publishMode && !publishMode.isActive && (
+          <Button
+            variant="outline"
+            scheme="neutral"
+            size="sm"
+            leftIcon={LuGlobe}
+            onClick={publishMode.onEnter}
+          >
+            Publicar vários
+          </Button>
+        )}
         <EventProjectViewToggle
           selected={viewToggleControls.selected}
           onChange={viewToggleControls.onChange}
@@ -130,7 +146,19 @@ const EventProjectControls: React.FC<EventProjectControlsProps> = ({
       </div>
     )}
 
-    {selectedCount > 0 && (
+    {publishMode?.isActive && (
+      <ResourcePublishSelectionBar
+        singularLabel="projeto"
+        pluralLabel="projetos"
+        selectedCount={publishMode.selectedCount}
+        selectableCount={publishMode.selectableCount}
+        isPublishing={publishMode.isPublishing}
+        onConfirm={publishMode.onConfirm}
+        onCancel={publishMode.onCancel}
+      />
+    )}
+
+    {!publishMode?.isActive && selectedCount > 0 && (
       <div className={styles.selectRow}>
         <div className={styles.selectionSummary}>
           <span className={styles.selectionCount}>

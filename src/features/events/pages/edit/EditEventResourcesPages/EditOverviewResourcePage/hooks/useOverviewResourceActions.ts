@@ -49,6 +49,7 @@ export function useOverviewResourceActions({ eventId, resolveEntry }: UseOvervie
 
   const handleDeleteItem = (item: ResourceOverviewItem) => {
     if (!eventId) return;
+    if (item.deleteBlockedReason) return error(item.deleteBlockedReason);
 
     confirmAndRun(
       async () => {
@@ -76,11 +77,26 @@ export function useOverviewResourceActions({ eventId, resolveEntry }: UseOvervie
   // 1 chamada por item via Promise.allSettled, mesmo padrão de
   // handleDeleteManyProjects/handleDeleteManyDisciplines, agora misturando
   // os 3 tipos numa seleção só.
-  const handleDeleteMany = (items: ResourceOverviewItem[]) => {
-    if (!eventId || items.length === 0) return Promise.resolve(undefined);
+  const handleDeleteMany = (allItems: ResourceOverviewItem[]) => {
+    if (!eventId || allItems.length === 0) return Promise.resolve(undefined);
+
+    // Projeto publicado/com avaliação iniciada e formulário ligado a projeto publicado não podem ser
+    // excluídos (backend recusa): ficam de fora da leva, e o aviso diz quais e por quê.
+    const blocked = allItems.filter((item) => item.deleteBlockedReason);
+    const items = allItems.filter((item) => !item.deleteBlockedReason);
+    const blockedMessage =
+      blocked.length === 1
+        ? `${blocked[0].name} não foi excluído. ${blocked[0].deleteBlockedReason}`
+        : `${blocked.length} recursos protegidos não foram excluídos: ${blocked.map((item) => item.name).join(", ")}. Veja o motivo no menu de cada um.`;
+    if (items.length === 0) {
+      error(blockedMessage);
+      return Promise.resolve(undefined);
+    }
 
     return confirmAndRun(
       async () => {
+        if (blocked.length > 0) error(blockedMessage);
+
         const results = await Promise.allSettled(
           items.map((item) => deleteOne(item).then(() => item.id)),
         );

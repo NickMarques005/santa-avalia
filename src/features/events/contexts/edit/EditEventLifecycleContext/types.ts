@@ -6,11 +6,6 @@ export interface EditEventLifecycleContextValue {
   requestDuplicate: () => void;
   isDuplicating: boolean;
 
-  // Congelar — ainda sem persistência no backend (RDN futura); o fluxo de
-  // confirmação já fica pronto, a ação em si só avisa "em breve" até o
-  // campo existir no domínio — trocar só o corpo interno quando a API existir.
-  requestFreeze: () => void;
-
   // Arquivar — reversível, mas tira o evento das listagens ativas e trava
   // edição; sempre com confirmação.
   requestArchive: () => void;

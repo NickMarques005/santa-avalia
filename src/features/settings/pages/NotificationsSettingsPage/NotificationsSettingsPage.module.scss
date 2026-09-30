@@ -1,0 +1,9 @@
+.sectionsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @include is-mobile-large-down {
+    gap: 16px;
+  }
+}

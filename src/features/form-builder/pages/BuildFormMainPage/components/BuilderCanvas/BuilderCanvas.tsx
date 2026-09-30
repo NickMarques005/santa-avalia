@@ -20,6 +20,8 @@ import MarqueeSelectionBox from "@/shared/components/utility/selection/MarqueeSe
 import BuilderFloatingSaveBadge from "../BuilderFloatingSaveBadge";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import RemoteDragStackOverlay from "../../../../components/collaboration/RemoteDragStackOverlay";
+import FormStructureLockedBanner from "../../../../components/FormStructureLockedBanner";
+import { useIsFormStructureLocked } from "../../../../hooks/useIsFormStructureLocked";
 
 const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
   themeColor = "blue",
@@ -46,8 +48,11 @@ const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
   // confunde com o gesto de scroll - fica desativado, e a seleção múltipla
   // mobile passa só pelo long press (ver useMobileEditSelectionGesture).
   const isMobileDevice = useIsTouchMobileDevice();
+  // Form publicado/arquivado: estrutura congelada (só leitura) — sem seleção por retângulo nem menu de
+  // clipboard, e o conteúdo fica `inert` (abaixo).
+  const isLocked = useIsFormStructureLocked();
   const { rect: marqueeRect } = useBuilderMarqueeSelection(canvasRef, {
-    disabled: isMobileDevice,
+    disabled: isMobileDevice || isLocked,
   });
 
   const scrollContainerAttrs = createBuilderScrollContainerAttributes();
@@ -78,6 +83,25 @@ const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
     cleanupSections(allSectionIds);
   }, [sections, cleanupContent, cleanupSections]);
 
+  const formContent = (
+    <>
+      <FormTitleCard
+        title={header?.title}
+        description={header?.description}
+        bannerUrl={header?.bannerUrl}
+        imageReferenceUrl={header?.imageReferenceUrl}
+        onTitleChange={updateHeaderTitle}
+        onDescriptionChange={updateHeaderDescription}
+        theme={themeColor}
+      />
+
+      {/* Lista completa de seções e conteúdos do construtor*/}
+      <BuilderFormList themeColor={themeColor} />
+
+      <AddSectionButton onClick={addNewSectionToEnd} />
+    </>
+  );
+
   return (
     <>
       <div
@@ -91,6 +115,7 @@ const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
             e.preventDefault();
             return;
           }
+          if (isLocked) return;
           clipboardMenu.handleCanvasContextMenu(e);
         }}
         {...scrollContainerAttrs}
@@ -102,20 +127,18 @@ const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
           />
         ) : (
           <div className={styles.sectionListWrapper}>
-            <FormTitleCard
-              title={header?.title}
-              description={header?.description}
-              bannerUrl={header?.bannerUrl}
-              imageReferenceUrl={header?.imageReferenceUrl}
-              onTitleChange={updateHeaderTitle}
-              onDescriptionChange={updateHeaderDescription}
-              theme={themeColor}
-            />
-
-            {/* Lista completa de seções e conteúdos do construtor*/}
-            <BuilderFormList themeColor={themeColor} />
-
-            <AddSectionButton onClick={addNewSectionToEnd} />
+            {isLocked ? (
+              <>
+                <FormStructureLockedBanner />
+                {/* `inert` no conteúdo (não no `.canvas`, que é o container de scroll): bloqueia clique,
+                    foco e teclado, mas a rolagem do canvas continua funcionando. */}
+                <div className={styles.lockedContent} inert>
+                  {formContent}
+                </div>
+              </>
+            ) : (
+              formContent
+            )}
           </div>
         )}
 

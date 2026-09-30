@@ -388,6 +388,7 @@ const CurrentEventEditHeaderContent = ({
         imageUrl={event.image?.url ?? undefined}
         percent={publishReadiness.percent}
         checks={publishReadiness.checks}
+        warnings={publishReadiness.warnings}
         canPublish={publishReadiness.canPublish}
         isPublished={Boolean(isPublished)}
         isLoading={publishReadiness.isLoading}

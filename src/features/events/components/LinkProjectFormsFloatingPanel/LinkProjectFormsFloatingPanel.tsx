@@ -21,8 +21,7 @@ import styles from "./LinkProjectFormsFloatingPanel.module.scss";
 // draft ou published (busca server-side), travando quem já está vinculado
 // a este projeto — um form pode estar vinculado a vários projetos ao mesmo
 // tempo, só não pode se repetir no mesmo projeto. Desabilitado inteiro se
-// o projeto já está publicado (gate client-side, backend ainda não impõe
-// isso de verdade).
+// o projeto já está publicado (o backend também recusa; o gate aqui só evita a chamada e explica).
 const LinkProjectFormsFloatingPanel: React.FC = () => {
   const { isOpen, project, close } = useLinkProjectForms();
   const { currentEvent } = useCurrentEditEvent();

@@ -9,6 +9,7 @@ import { MdAccessTime } from "react-icons/md";
 import { TbClock } from "react-icons/tb";
 import { LuCalendarCheck, LuCalendarFold } from "react-icons/lu";
 import EventPeriodCalendar from "@/features/events/components/EventPeriodCalendar";
+import { getEventTimezoneLabel } from "@/features/events/helpers/formatEventSchedule.helper";
 import {
   formatDateCompactLabel,
   calcPeriodDuration,
@@ -102,6 +103,10 @@ const EditPeriodSection: React.FC<EditPeriodSectionProps> = ({ period }) => {
               <TbClock size={17} color="#6b7280" />
               <span>Horários Programados</span>
             </div>
+            {/* Início/fim automáticos do evento usam este fuso (não o do navegador). */}
+            <span className={styles.slotsTimezone}>
+              Fuso: {getEventTimezoneLabel(period.timezone)}
+            </span>
           </div>
 
           {hasSlots ? (

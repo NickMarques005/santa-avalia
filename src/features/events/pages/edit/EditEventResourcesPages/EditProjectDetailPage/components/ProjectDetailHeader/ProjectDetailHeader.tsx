@@ -12,6 +12,7 @@ import {
   getProjectPublishBadge,
   getProjectPhaseBadge,
 } from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectResourcePage/constants/projectStatusBadge.config";
+import { getProjectLockReason, getProjectLockSummary } from "@/features/events/helpers/resourceLockReasons.helper";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useListProjectSessions } from "@/features/events/services/session/useListProjectSessions.api";
@@ -106,9 +107,22 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
     };
   }, [isScheduled, sessions, period]);
 
+  // Publicado = congelado (ver resourceLockReasons.helper.ts): os motivos aparecem nos itens do menu e
+  // no banner abaixo da descrição; o backend recusa as mesmas ações.
+  const archiveLockReason = getProjectLockReason(project, "archive");
+  const deleteLockReason = getProjectLockReason(project, "delete");
+  const lockSummary = getProjectLockSummary(project);
+
   const baseDropdownActions = getProjectDetailActions({
     canEmergencyUnpublish: canEmergencyUnpublish && project.isPublished,
     hasLinkedResources,
+    archiveBlockedReason: archiveLockReason,
+    linkFormsBlockedReason: project.isPublished
+      ? "Projeto publicado não permite novos vínculos. Despublique-o primeiro."
+      : undefined,
+    unlinkAllNote: project.isPublished
+      ? "Os formulários vinculados não serão desvinculados — despublique o projeto para isso."
+      : undefined,
   });
   const dropdownActions: ActionDropdownOption<ProjectDetailDropdownValue>[] = [
     ...baseDropdownActions.map((action, index) =>
@@ -116,7 +130,14 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
         ? { ...action, hasBottomDivider: true }
         : action,
     ),
-    { label: "Excluir", value: "delete" as const, icon: LuTrash2, variant: "danger" as const },
+    {
+      label: "Excluir",
+      value: "delete" as const,
+      icon: LuTrash2,
+      variant: "danger" as const,
+      disabled: !!deleteLockReason,
+      description: deleteLockReason,
+    },
   ];
 
   const handleSelectAction = (value: ProjectDetailDropdownValue) => {
@@ -184,6 +205,16 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
             description={publishBlockedReason}
             compact
             className={styles.publishAlert}
+          />
+        )}
+
+        {lockSummary && (
+          <AlertMessage
+            variant="info"
+            title="Projeto publicado — configuração congelada"
+            description={lockSummary}
+            compact
+            className={styles.lockAlert}
           />
         )}
 

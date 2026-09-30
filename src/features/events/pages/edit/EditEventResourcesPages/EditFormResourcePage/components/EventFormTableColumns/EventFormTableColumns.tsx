@@ -40,6 +40,12 @@ interface EventFormColumnsHandlers extends FormItemActionHandlers {
   onToggleSelect?: (id: string) => void;
   onTogglePageSelection?: () => void;
   isPageFullySelected?: boolean;
+  // Modo "publicar vários": devolve o motivo quando o formulário NÃO pode ser selecionado (checkbox
+  // desabilitado + dica); undefined = selecionável. Sem essa função, toda linha é selecionável.
+  getSelectionDisabledReason?: (form: EditFormItem) => string | undefined;
+  // Nada selecionável na página — desabilita o "selecionar todos" do cabeçalho.
+  isPageSelectionDisabled?: boolean;
+  selectionColor?: string;
   // gate de editar/duplicar/arquivar/excluir na linha (ver getFormItemActions)
   canManageResources?: boolean;
   // usado pra montar o link de cada projeto vinculado na coluna "Projeto"
@@ -67,23 +73,33 @@ export const getEventFormColumns = (
       <div className={styles.selectionHeader}>
         <DefaultCheckbox
           checked={isPageFullySelected}
+          disabled={handlers?.isPageSelectionDisabled}
           onChange={() => handlers?.onTogglePageSelection?.()}
           size={18}
           ariaLabel="Selecionar todos da página"
-          color={"#e81a1a"}
+          color={handlers?.selectionColor ?? "#e81a1a"}
         />
       </div>
     ),
-    renderCell: (params: GridRenderCellParams<EditFormItem>) => (
-      <div className={styles.selectionCell}>
-        <DefaultCheckbox
-          checked={selectedIds.has(params.row.id)}
-          onChange={() => handlers?.onToggleSelect?.(params.row.id)}
-          size={18}
-          ariaLabel={`Selecionar ${params.row.title}`}
-        />
-      </div>
-    ),
+    renderCell: (params: GridRenderCellParams<EditFormItem>) => {
+      const disabledReason = handlers?.getSelectionDisabledReason?.(params.row);
+      return (
+        <div className={styles.selectionCell} title={disabledReason}>
+          <DefaultCheckbox
+            checked={selectedIds.has(params.row.id)}
+            disabled={!!disabledReason}
+            onChange={() => handlers?.onToggleSelect?.(params.row.id)}
+            size={18}
+            ariaLabel={
+              disabledReason
+                ? `${params.row.title} não pode ser selecionado: ${disabledReason}`
+                : `Selecionar ${params.row.title}`
+            }
+            color={handlers?.selectionColor}
+          />
+        </div>
+      );
+    },
   };
 
   const actionsColumn: GridColDef<EditFormItem> = {
@@ -102,7 +118,12 @@ export const getEventFormColumns = (
           buttonScheme="neutral"
           buttonSize="md"
           showChevron={false}
-          actions={getFormItemActions(!!handlers?.canManageResources, params.row.status)}
+          actions={getFormItemActions(
+            !!handlers?.canManageResources,
+            params.row.status,
+            params.row.sectionsCount,
+            params.row,
+          )}
           onSelect={(value) =>
             handleFormItemAction(value, params.row, handlers)
           }

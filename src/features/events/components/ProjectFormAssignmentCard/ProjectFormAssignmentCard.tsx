@@ -13,6 +13,7 @@ import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown"
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
 import HoverRevealWrapper from "@/shared/components/composition/wrapper/HoverRevealWrapper";
+import BaseCard from "@/shared/components/display/card/_base/BaseCard";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
 import { getFormStatusBadge } from "@/features/events/pages/edit/EditEventResourcesPages/EditFormResourcePage/constants/formBadge.config";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
@@ -61,7 +62,7 @@ const ProjectFormAssignmentCard: React.FC<ProjectFormAssignmentCardProps> = ({
   const { navigateToBuildFormRoot } = useFormBuilderNavigation();
 
   const actions: ActionDropdownOption<CardActionValue>[] = [
-    { value: "view", label: "Ver detalhes", icon: LuEye },
+    { value: "view", label: "Ver vinculação", icon: LuEye },
     ...(onViewProject
       ? [
           {
@@ -122,86 +123,87 @@ const ProjectFormAssignmentCard: React.FC<ProjectFormAssignmentCardProps> = ({
         />
       }
     >
-      <div className={styles.coverWrap}>
-        {view.formSnapshotUrl ? (
-          <img src={view.formSnapshotUrl} alt="" className={styles.snapshot} />
-        ) : (
-          <div className={styles.snapshotFallback}>
-            <LuFileText size={20} />
-          </div>
-        )}
-      </div>
-      <div className={styles.cardMain}>
-        <div
-          className={styles.infoWrapper}
-          onClick={() => onOpen(view.formId)}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              onOpen(view.formId);
-            }
-          }}
-        >
-          {projectName && (
-            <div className={styles.projectHeader}>
-              <AvatarWrap
-                src={projectAvatarUrl}
-                alt={projectName}
-                icon={FaRegFolderOpen}
-                shape="rounded"
-                size={20}
-                fallbackIconSize={11}
-              />
-              <span className={styles.projectHeaderName}>{projectName}</span>
+      {/* BaseCard renderiza um botão-overlay sobre o card inteiro (capa, info e
+          espaços vazios) que abre o formulário. O dropdown (HoverRevealWrapper,
+          z-index 2) e o rodapé (.cardFooter) ficam acima dele, então continuam
+          clicáveis sem disparar a navegação. */}
+      <BaseCard
+        as="button"
+        ariaLabel={`Abrir formulário ${view.formTitle}`}
+        onClick={() => onOpen(view.formId)}
+        className={styles.clickable}
+        bodyClassName={styles.clickableBody}
+      >
+        <div className={styles.coverWrap}>
+          {view.formSnapshotUrl ? (
+            <img src={view.formSnapshotUrl} alt="" className={styles.snapshot} />
+          ) : (
+            <div className={styles.snapshotFallback}>
+              <LuFileText size={20} />
             </div>
           )}
-          <h2 className={styles.title}>{view.formTitle}</h2>
-          <div className={styles.badgesRow}>
-            <EventResourceStatusBadge
-              label={badge.label}
-              variant={badge.variant}
-              icon={badge.icon}
-            />
-            <span className={styles.metaItem}>
-              {view.relativeWeight != null
-                ? `Peso ${view.relativeWeight}`
-                : "Sem peso definido"}
-            </span>
-            <span className={styles.metaItem}>
-              {view.accessMode === "open" ? "Acesso aberto" : "Acesso restrito"}
-            </span>
-            {view.gradedEvaluatorsCount > 0 && (
-              <AvatarGroup
-                members={view.gradedEvaluators.map((evaluator) => ({
-                  id: evaluator.userId,
-                  name: evaluator.name,
-                  avatar: evaluator.avatarUrl,
-                }))}
-                count={view.gradedEvaluatorsCount}
-                maxVisible={3}
-                size={20}
-                hasLabel={false}
-              />
+        </div>
+        <div className={styles.cardMain}>
+          <div className={styles.infoWrapper}>
+            {projectName && (
+              <div className={styles.projectHeader}>
+                <AvatarWrap
+                  src={projectAvatarUrl}
+                  alt={projectName}
+                  icon={FaRegFolderOpen}
+                  shape="rounded"
+                  size={20}
+                  fallbackIconSize={11}
+                />
+                <span className={styles.projectHeaderName}>{projectName}</span>
+              </div>
             )}
+            <h2 className={styles.title}>{view.formTitle}</h2>
+            <div className={styles.badgesRow}>
+              <EventResourceStatusBadge
+                label={badge.label}
+                variant={badge.variant}
+                icon={badge.icon}
+              />
+              <span className={styles.metaItem}>
+                {view.relativeWeight != null
+                  ? `Peso ${view.relativeWeight}`
+                  : "Sem peso definido"}
+              </span>
+              <span className={styles.metaItem}>
+                {view.accessMode === "open" ? "Acesso aberto" : "Acesso restrito"}
+              </span>
+              {view.gradedEvaluatorsCount > 0 && (
+                <AvatarGroup
+                  members={view.gradedEvaluators.map((evaluator) => ({
+                    id: evaluator.userId,
+                    name: evaluator.name,
+                    avatar: evaluator.avatarUrl,
+                  }))}
+                  count={view.gradedEvaluatorsCount}
+                  maxVisible={3}
+                  size={20}
+                  hasLabel={false}
+                />
+              )}
+            </div>
+          </div>
+
+          <div className={styles.cardFooter}>
+            <Button
+              variant="ghost"
+              scheme="neutral"
+              size="sm"
+              leftIcon={LuPencilLine}
+              onClick={onEdit}
+              disabled={actionsDisabled}
+              width="100%"
+            >
+              Editar Vinculação
+            </Button>
           </div>
         </div>
-
-        <div className={styles.cardFooter}>
-          <Button
-            variant="ghost"
-            scheme="neutral"
-            size="sm"
-            leftIcon={LuPencilLine}
-            onClick={onEdit}
-            disabled={actionsDisabled}
-            width="100%"
-          >
-            Editar Vinculação
-          </Button>
-        </div>
-      </div>
+      </BaseCard>
     </HoverRevealWrapper>
   );
 };

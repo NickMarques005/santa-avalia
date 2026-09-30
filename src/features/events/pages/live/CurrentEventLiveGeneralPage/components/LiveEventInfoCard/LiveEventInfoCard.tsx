@@ -2,6 +2,7 @@ import React from "react";
 import { TbInfoCircle } from "react-icons/tb";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
+import { getScheduledEndAt, isEventEndExtended } from "@/features/events/helpers/getScheduledEndAt.helper";
 import styles from "./LiveEventInfoCard.module.scss";
 
 interface LiveEventInfoCardProps {
@@ -40,10 +41,12 @@ const LiveEventInfoCard: React.FC<LiveEventInfoCardProps> = ({ event }) => (
           </div>
         )}
 
-        {event.effectiveEndAt && (
+        {getScheduledEndAt(event) && (
           <div className={styles.item}>
-            <span className={styles.label}>Término previsto</span>
-            <span className={styles.value}>{formatDateTime(event.effectiveEndAt)}</span>
+            <span className={styles.label}>
+              {isEventEndExtended(event) ? "Término (prorrogado)" : "Término previsto"}
+            </span>
+            <span className={styles.value}>{formatDateTime(getScheduledEndAt(event)!)}</span>
           </div>
         )}
       </div>

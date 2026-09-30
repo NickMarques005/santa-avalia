@@ -6,6 +6,7 @@ export const AppPaths = {
   ADMIN: "admin",
   FORM_BUILDER: "form-builder",
   EVALUATIONS: "avaliacoes",
+  NOTIFICATIONS: "notificacoes",
   SETTINGS: "configuracoes",
 } as const;
 

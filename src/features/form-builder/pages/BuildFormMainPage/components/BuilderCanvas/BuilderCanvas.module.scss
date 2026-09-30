@@ -6,6 +6,12 @@
   transition: background 0.3s ease;
 }
 
+.lockedContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 .sectionListWrapper {
   padding-block: 32px;
   max-width: $max-custom-card-builder-width;

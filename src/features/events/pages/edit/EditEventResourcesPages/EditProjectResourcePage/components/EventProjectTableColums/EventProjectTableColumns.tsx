@@ -35,6 +35,12 @@ interface EventProjectColumnsHandlers extends ProjectItemActionHandlers {
   onToggleSelect?: (id: string) => void;
   onTogglePageSelection?: () => void;
   isPageFullySelected?: boolean;
+  // Modo "publicar vários": devolve o motivo quando o projeto NÃO pode ser selecionado (checkbox
+  // desabilitado + dica); undefined = selecionável. Sem essa função, toda linha é selecionável.
+  getSelectionDisabledReason?: (project: EditProjectItem) => string | undefined;
+  // Nada selecionável na página — desabilita o "selecionar todos" do cabeçalho.
+  isPageSelectionDisabled?: boolean;
+  selectionColor?: string;
   // gate de editar/duplicar/publicar/excluir na linha (ver getProjectItemActions)
   canManageResources?: boolean;
 }
@@ -44,6 +50,7 @@ export const getEventProjectColumns = (
 ): GridColDef<EditProjectItem>[] => {
   const selectedIds = handlers?.selectedIds ?? new Set<string>();
   const isPageFullySelected = handlers?.isPageFullySelected ?? false;
+  const selectionColor = handlers?.selectionColor ?? "#e81a1a";
 
   const selectionColumn: GridColDef<EditProjectItem> = {
     field: "selection",
@@ -60,24 +67,33 @@ export const getEventProjectColumns = (
       <div className={styles.selectionHeader}>
         <DefaultCheckbox
           checked={isPageFullySelected}
+          disabled={handlers?.isPageSelectionDisabled}
           onChange={() => handlers?.onTogglePageSelection?.()}
           size={18}
           ariaLabel="Selecionar todos da página"
-          color={"#e81a1a"}
+          color={selectionColor}
         />
       </div>
     ),
-    renderCell: (params: GridRenderCellParams<EditProjectItem>) => (
-      <div className={styles.selectionCell}>
-        <DefaultCheckbox
-          checked={selectedIds.has(params.row.id)}
-          onChange={() => handlers?.onToggleSelect?.(params.row.id)}
-          size={18}
-          ariaLabel={`Selecionar ${params.row.name}`}
-          color={"#e81a1a"}
-        />
-      </div>
-    ),
+    renderCell: (params: GridRenderCellParams<EditProjectItem>) => {
+      const disabledReason = handlers?.getSelectionDisabledReason?.(params.row);
+      return (
+        <div className={styles.selectionCell} title={disabledReason}>
+          <DefaultCheckbox
+            checked={selectedIds.has(params.row.id)}
+            disabled={!!disabledReason}
+            onChange={() => handlers?.onToggleSelect?.(params.row.id)}
+            size={18}
+            ariaLabel={
+              disabledReason
+                ? `${params.row.name} não pode ser selecionado: ${disabledReason}`
+                : `Selecionar ${params.row.name}`
+            }
+            color={selectionColor}
+          />
+        </div>
+      );
+    },
   };
 
   const actionsColumn: GridColDef<EditProjectItem> = {

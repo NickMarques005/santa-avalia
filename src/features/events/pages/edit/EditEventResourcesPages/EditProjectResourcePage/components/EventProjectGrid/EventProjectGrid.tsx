@@ -19,6 +19,11 @@ interface EventProjectGridProps extends ProjectItemActionHandlers {
   onPaginationModelChange: (model: GridPaginationModel) => void;
   selectedIds?: Set<string>;
   onToggleSelect?: (id: string) => void;
+  // Modo "publicar vários": motivo quando o projeto NÃO pode ser selecionado (undefined = pode).
+  getSelectionDisabledReason?: (project: EditProjectItem) => string | undefined;
+  // Mantém os checkboxes visíveis (sem depender de hover) — usado no modo de publicação em lote.
+  alwaysShowSelection?: boolean;
+  selectionColor?: string;
   canManageResources?: boolean;
 }
 
@@ -32,6 +37,9 @@ const EventProjectGrid: React.FC<EventProjectGridProps> = ({
   onPaginationModelChange,
   selectedIds,
   onToggleSelect,
+  getSelectionDisabledReason,
+  alwaysShowSelection,
+  selectionColor,
   canManageResources,
   ...actionHandlers
 }) => {
@@ -42,20 +50,31 @@ const EventProjectGrid: React.FC<EventProjectGridProps> = ({
     items={items}
     initialLoading={isLoading}
     initialLoadingComponent={<SkeletonCardGrid gridGap={16} cardMinWidth={260} cardHeight={285} />}
-    renderCard={(project) => (
-      <SelectableWrapper
-        selected={!!selectedIds?.has(project.id)}
-        onToggle={() => onToggleSelect?.(project.id)}
-        ariaLabel={`Selecionar ${project.name}`}
-      >
-        <EditProjectGridCard
-          project={project}
-          onOpen={onOpenItem}
-          canManageResources={canManageResources}
-          {...actionHandlers}
-        />
-      </SelectableWrapper>
-    )}
+    renderCard={(project) => {
+      const disabledReason = getSelectionDisabledReason?.(project);
+      return (
+        <SelectableWrapper
+          selected={!!selectedIds?.has(project.id)}
+          onToggle={() => onToggleSelect?.(project.id)}
+          ariaLabel={
+            disabledReason
+              ? `${project.name} não pode ser selecionado: ${disabledReason}`
+              : `Selecionar ${project.name}`
+          }
+          disabled={!!disabledReason}
+          disabledReason={disabledReason}
+          alwaysVisible={alwaysShowSelection}
+          checkboxColor={selectionColor}
+        >
+          <EditProjectGridCard
+            project={project}
+            onOpen={onOpenItem}
+            canManageResources={canManageResources}
+            {...actionHandlers}
+          />
+        </SelectableWrapper>
+      );
+    }}
     minCardWidth={260}
     gap={16}
     usePagination

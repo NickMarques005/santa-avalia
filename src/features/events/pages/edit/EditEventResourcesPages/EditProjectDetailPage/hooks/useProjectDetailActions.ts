@@ -12,6 +12,7 @@ import { useLinkProjectDisciplines } from "@/features/events/contexts/edit/LinkP
 import { useLinkProjectForms } from "@/features/events/contexts/edit/LinkProjectFormsContext";
 import { useDeleteFormAssignmentsBulk } from "@/features/form/services/form-assignment/useDeleteFormAssignmentsBulk.api";
 import type { EditProjectDetail, EditProjectItem, ProjectDisciplineLink } from "@/features/events/types/edit/project/edit-project.types";
+import { getProjectLockReason } from "@/features/events/helpers/resourceLockReasons.helper";
 
 export interface UseProjectDetailActionsParams {
   eventId: string | null;
@@ -83,6 +84,8 @@ export function useProjectDetailActions({ eventId, onDeleted }: UseProjectDetail
 
   const handleArchive = (project: EditProjectDetail) => {
     if (!eventId) return;
+    const lockReason = getProjectLockReason(project, "archive");
+    if (lockReason) return error(lockReason);
 
     confirmAndRun(
       async () => {
@@ -171,8 +174,8 @@ export function useProjectDetailActions({ eventId, onDeleted }: UseProjectDetail
   // entidades FormAssignment próprias — 1 DELETE em lote (ver
   // useDeleteFormAssignmentsBulk.api.ts / progress/RDN-3L-bulk-unlink-endpoints.md).
   // Só entram na leva os assignments que o projeto não publicado permite
-  // remover (mesmo gate client-side de handleRemove/handleRemoveMany —
-  // backend ainda não impõe essa trava de verdade pra FormAssignment).
+  // remover (mesmo gate de handleRemove/handleRemoveMany — o backend também
+  // recusa remover vínculo de projeto publicado, inclusive em lote).
   const handleUnlinkAllResources = (
     project: EditProjectDetail,
     formAssignmentIds: string[],
@@ -262,6 +265,8 @@ export function useProjectDetailActions({ eventId, onDeleted }: UseProjectDetail
 
   const handleDelete = (project: EditProjectDetail) => {
     if (!eventId) return;
+    const lockReason = getProjectLockReason(project, "delete");
+    if (lockReason) return error(lockReason);
 
     confirmAndRun(
       async () => {

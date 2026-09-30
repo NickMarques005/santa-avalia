@@ -85,15 +85,25 @@ export function mergeEventInfoEnvelope<T extends EventDetailQueryData | null | u
   return { ...old, data: mergeEventInfoIntoCache(old.data ?? null, patch, payload) };
 }
 
-// Campos que a resposta de archive/unarchive (e o socket kind:"lifecycle")
-// realmente devolvem — mesmo raciocínio de SAFE_INFO_FIELDS: restringe o
-// merge só ao que essa operação de fato muda, pra não sobrescrever
+// Campos que a resposta de archive/unarchive/publish/unpublish (e o socket
+// kind:"lifecycle") realmente devolvem — mesmo raciocínio de SAFE_INFO_FIELDS:
+// restringe o merge só ao que essa operação de fato muda, pra não sobrescrever
 // members/organizers computados com uma resposta que pode não os enriquecer.
+// `isPublished`/`publishedAt`/`status` mudam em publish/unpublish e nas
+// transições do agendador (upcoming → in_progress → completed).
 const LIFECYCLE_FIELDS = [
+  "isPublished",
+  "publishedAt",
+  "status",
   "isArchived",
   "archivedAt",
   "archivedBy",
   "archiveReason",
+  // Fase 2: prorrogação, horários reais e estado operacional mudam nas transições do agendador/manuais.
+  "extendedEndAt",
+  "actualStartAt",
+  "actualEndAt",
+  "lifecycle",
   "updatedAt",
 ] as const satisfies readonly (keyof AcademicEvent)[];
 

@@ -52,7 +52,14 @@ export function getResourceItemActions(
     actions.push(
       { label: "Editar", value: "edit", icon: LuPencilLine, variant: "default" },
       { label: "Duplicar", value: "duplicate", icon: LuCopy, variant: "default" },
-      { label: "Excluir", value: "delete", icon: LuTrash2, variant: "danger" },
+      {
+        label: "Excluir",
+        value: "delete",
+        icon: LuTrash2,
+        variant: "danger",
+        disabled: !!row.deleteBlockedReason,
+        description: row.deleteBlockedReason,
+      },
     );
   }
 

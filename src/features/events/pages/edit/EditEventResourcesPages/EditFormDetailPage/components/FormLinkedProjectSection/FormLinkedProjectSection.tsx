@@ -16,11 +16,17 @@ import styles from "./FormLinkedProjectSection.module.scss";
 
 const PAGE_SIZE = 10;
 
+// Backend recusa criar/editar/remover vínculo de projeto publicado (formAssignment.service) — aqui só
+// desabilitamos e explicamos. O caminho é despublicar o projeto antes.
+const PUBLISHED_PROJECT_CHANGE_BLOCKED =
+  "Projeto publicado não permite alterar vínculos. Despublique-o primeiro.";
+
 interface FormLinkedProjectSectionProps {
   linkedProjects: FormProjectAssignmentView[];
   isLoading?: boolean;
   onOpenProject: (projectId: string) => void;
   onAlterLinkedProjects: () => void;
+  onViewAssignment?: (project: FormProjectAssignmentView) => void;
   onLinkOtherForms?: (project: FormProjectAssignmentView) => void;
   onUnlinkProject?: (project: FormProjectAssignmentView) => void;
   // Mesmo par SelectableWrapper + useSelection usado em
@@ -39,6 +45,7 @@ const FormLinkedProjectSection: React.FC<FormLinkedProjectSectionProps> = ({
   isLoading = false,
   onOpenProject,
   onAlterLinkedProjects,
+  onViewAssignment,
   onLinkOtherForms,
   onUnlinkProject,
   selection,
@@ -51,6 +58,8 @@ const FormLinkedProjectSection: React.FC<FormLinkedProjectSectionProps> = ({
     linkedProjects,
     PAGE_SIZE,
   );
+
+  const hasUnlinkableProject = linkedProjects.some((project) => !project.isPublished);
 
   return (
     <ContentSection
@@ -92,6 +101,10 @@ const FormLinkedProjectSection: React.FC<FormLinkedProjectSectionProps> = ({
                 icon: LuUnlink,
                 scheme: "danger",
                 hidden: !(linkedProjects.length > 0 && onStartSelecting),
+                disabled: !hasUnlinkableProject,
+                tooltip: hasUnlinkableProject
+                  ? undefined
+                  : "Todos os projetos vinculados estão publicados. Despublique-os para desvincular.",
                 onClick: onStartSelecting,
               },
               {
@@ -123,12 +136,16 @@ const FormLinkedProjectSection: React.FC<FormLinkedProjectSectionProps> = ({
         }
         renderCard={(project) => {
           const actions = buildFormLinkedProjectActions({
+            onViewAssignment: onViewAssignment
+              ? () => onViewAssignment(project)
+              : undefined,
             onLinkOtherForms: onLinkOtherForms
               ? () => onLinkOtherForms(project)
               : undefined,
             onUnlink: onUnlinkProject
               ? () => onUnlinkProject(project)
               : undefined,
+            changeBlockedReason: project.isPublished ? PUBLISHED_PROJECT_CHANGE_BLOCKED : undefined,
           });
 
           const card = (
@@ -141,6 +158,7 @@ const FormLinkedProjectSection: React.FC<FormLinkedProjectSectionProps> = ({
               onClick={() => onOpenProject(project.projectId)}
               actions={actions}
               onSelectAction={(value) => {
+                if (value === "viewAssignment") onViewAssignment?.(project);
                 if (value === "linkOtherForms") onLinkOtherForms?.(project);
                 if (value === "unlink") onUnlinkProject?.(project);
               }}
@@ -154,7 +172,14 @@ const FormLinkedProjectSection: React.FC<FormLinkedProjectSectionProps> = ({
               key={project.assignmentId}
               selected={selection.isSelected(project.assignmentId)}
               onToggle={() => selection.toggle(project.assignmentId)}
-              ariaLabel={`Selecionar ${project.projectName}`}
+              ariaLabel={
+                project.isPublished
+                  ? `${project.projectName} não pode ser desvinculado: ${PUBLISHED_PROJECT_CHANGE_BLOCKED}`
+                  : `Selecionar ${project.projectName}`
+              }
+              disabled={project.isPublished}
+              disabledReason={project.isPublished ? PUBLISHED_PROJECT_CHANGE_BLOCKED : undefined}
+              alwaysVisible
             >
               {card}
             </SelectableWrapper>

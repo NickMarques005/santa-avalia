@@ -20,12 +20,14 @@ import { useRegisterResourceBreadcrumbLabel } from "@/features/events/contexts/e
 import {
   getCompleteResourcePath,
   buildProjectDetailPath,
+  buildProjectFormLinkDetailPath,
   buildFormDetailPath,
 } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 import { CompleteBuildFormPaths } from "@/shared/constants/paths/app/form-builder/buildFormSubPaths";
 import { useListFormProjectAssignments } from "@/features/form/services/form-assignment/useListFormProjectAssignments.api";
 import { useListEventProjects } from "@/features/projects/services/useListEventProjects.api";
 import { mapFormAssignmentsToFormProjectAssignmentView } from "@/features/form/helpers/mapFormAssignmentsToFormProjectAssignmentView.helper";
+import { getFormLockReason, getFormLockSummary } from "@/features/events/helpers/resourceLockReasons.helper";
 import { useFormAssignmentActions } from "@/features/form/hooks/useFormAssignmentActions";
 import { useLinkProjectForms } from "@/features/events/contexts/edit/LinkProjectFormsContext";
 import type { FormProjectAssignmentView } from "@/features/events/types/edit/resource/resource-overview.types";
@@ -83,6 +85,35 @@ const EditFormDetailPage: React.FC = () => {
     () => mapFormAssignmentsToFormProjectAssignmentView(assignments, projectsById),
     [assignments, projectsById],
   );
+
+  // Formulário ligado a projeto publicado: despublicar/arquivar/excluir bloqueados (o backend recusa
+  // também). Calculado dos vínculos que a página já carrega, então acompanha o estado dos projetos.
+  const lockSource = useMemo(
+    () => ({
+      projects: linkedProjects.map((p) => ({ name: p.projectName, isPublished: p.isPublished })),
+    }),
+    [linkedProjects],
+  );
+  const lockReasons = useMemo(
+    () => ({
+      unpublish: getFormLockReason(lockSource, "unpublish"),
+      archive: getFormLockReason(lockSource, "archive"),
+      delete: getFormLockReason(lockSource, "delete"),
+    }),
+    [lockSource],
+  );
+  const lockSummary = useMemo(() => getFormLockSummary(lockSource), [lockSource]);
+
+  // "Desvincular todos": projeto publicado não pode ser desvinculado (backend recusa) — some da leva;
+  // se TODOS estão publicados a ação fica desabilitada, senão só avisa que os publicados ficam de fora.
+  const publishedLinkedCount = linkedProjects.filter((p) => p.isPublished).length;
+  const unlinkAllBlocked = linkedProjects.length > 0 && publishedLinkedCount === linkedProjects.length;
+  const unlinkAllNote =
+    publishedLinkedCount === 0
+      ? undefined
+      : unlinkAllBlocked
+        ? "Todos os projetos vinculados estão publicados. Despublique-os para desvincular."
+        : `${publishedLinkedCount} projeto${publishedLinkedCount === 1 ? "" : "s"} publicado${publishedLinkedCount === 1 ? "" : "s"} não ${publishedLinkedCount === 1 ? "será desvinculado" : "serão desvinculados"} — despublique primeiro.`;
 
   const backPath = eventId
     ? getCompleteResourcePath(eventId, "FORMS")
@@ -194,6 +225,11 @@ const EditFormDetailPage: React.FC = () => {
     navigate(buildProjectDetailPath(eventId, projectId));
   };
 
+  const handleViewAssignment = (view: FormProjectAssignmentView) => {
+    if (!eventId) return;
+    navigate(buildProjectFormLinkDetailPath(eventId, view.assignmentId));
+  };
+
   const handleLinkOtherForms = (view: FormProjectAssignmentView) => {
     const project = projectsById.get(view.projectId);
     if (project) openLinkProjectForms(project);
@@ -244,6 +280,10 @@ const EditFormDetailPage: React.FC = () => {
           isMutating={isMutating}
           onSelectMoreAction={handleMoreAction}
           hasLinkedProjects={linkedProjects.length > 0}
+          lockReasons={lockReasons}
+          lockSummary={lockSummary}
+          unlinkAllBlocked={unlinkAllBlocked}
+          unlinkAllNote={unlinkAllNote}
         />
       </CustomWrapper>
 
@@ -255,6 +295,7 @@ const EditFormDetailPage: React.FC = () => {
               isLoading={assignmentsQuery.isLoading || projectsQuery.isLoading}
               onOpenProject={handleOpenProject}
               onAlterLinkedProjects={() => openAlterLinkedProjects(form)}
+              onViewAssignment={handleViewAssignment}
               onLinkOtherForms={handleLinkOtherForms}
               onUnlinkProject={handleUnlinkProject}
               selection={projectSelection}

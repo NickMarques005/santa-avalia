@@ -2,6 +2,7 @@ import React from "react";
 import clsx from "clsx";
 import { useLiveEventPresence } from "@/features/events/hooks/live";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
+import { getScheduledEndAt } from "@/features/events/helpers/getScheduledEndAt.helper";
 import type { LiveHeaderMetrics } from "../../types";
 import type { LiveHeaderChipSize } from "../LiveHeaderChip/LiveHeaderChip";
 import LiveHeaderOnlineChip from "../LiveHeaderOnlineChip/LiveHeaderOnlineChip";
@@ -37,7 +38,7 @@ const LiveHeaderCompactMetrics: React.FC<LiveHeaderCompactMetricsProps> = ({
       <LiveHeaderCountdownChip
         metrics={metrics}
         startsAt={event.effectiveStartAt}
-        endsAt={event.effectiveEndAt}
+        endsAt={getScheduledEndAt(event)}
         size={size}
       />
       {isLive && (

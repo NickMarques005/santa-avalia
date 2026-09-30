@@ -27,6 +27,7 @@ import styles from "./CreateEventProjectFloatingPanel.module.scss";
 
 interface CreateProjectPanelBodyProps {
   eventId: string | null;
+  isEventPublished: boolean;
   onClose: () => void;
 }
 
@@ -39,10 +40,11 @@ export type CreateProjectPanelBodyHandle = {
 const CreateProjectPanelBody = forwardRef<
   CreateProjectPanelBodyHandle,
   CreateProjectPanelBodyProps
->(({ eventId, onClose }, ref) => {
+>(({ eventId, isEventPublished, onClose }, ref) => {
   const { methods, submit, onInvalid, isSubmitting, disciplines, requestClose } =
     useCreateEventProjectBehavior({
       eventId,
+      isEventPublished,
       onClose,
     });
 
@@ -184,7 +186,12 @@ const CreateEventProjectFloatingPanel: React.FC = () => {
       height="100%"
       overflow="hidden"
     >
-      <CreateProjectPanelBody ref={bodyRef} eventId={eventId} onClose={close} />
+      <CreateProjectPanelBody
+        ref={bodyRef}
+        eventId={eventId}
+        isEventPublished={currentEvent?.event?.isPublished ?? false}
+        onClose={close}
+      />
     </BaseFloatingPanel>
   );
 };

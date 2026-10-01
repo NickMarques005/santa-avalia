@@ -6,6 +6,7 @@ import type {
   EventProgressSocketPayload,
 } from "@/features/events/types/event.live.progress.types";
 import type { OccurrenceEvaluationGroup } from "@/features/events/types/event.live.evaluation.types";
+import type { EventLiveDashboardStats } from "@/features/events/types/event.live.types";
 import type { LiveActiveEvaluation } from "@/features/events/types/event.live.overview.types";
 import type { LiveEvaluationGroupsData } from "@/features/events/services/live/useGetLiveEvaluationGroups.api";
 import type { LiveEventQueryData } from "@/features/events/services/live/useGetLiveEvent.api";
@@ -91,6 +92,26 @@ export function mergeLiveProgress(
         : lifecycle,
     },
   };
+}
+
+/**
+ * O snapshot de `event:progress` mudou algum contador de andamento? (evaluatedProjectCount/evaluatorCount não
+ * mexem nos alertas.) Quem reage a "algo mudou de verdade" — como a recarga dos alertas — usa isto para não
+ * refazer trabalho a cada snapshot idêntico.
+ */
+export function hasLiveProgressChanged(
+  previous: EventLiveDashboardStats | undefined,
+  next: EventLiveDashboardStats,
+): boolean {
+  if (!previous) return false;
+  return (
+    previous.totalScheduledEvaluations !== next.totalScheduledEvaluations ||
+    previous.completedCount !== next.completedCount ||
+    previous.pendingCount !== next.pendingCount ||
+    previous.inProgressCount !== next.inProgressCount ||
+    previous.notEvaluatedCount !== next.notEvaluatedCount ||
+    previous.noShowCount !== next.noShowCount
+  );
 }
 
 // ─── Listagens de avaliação (grupos por sessão / sessões do projeto) ────────────────────────────────────

@@ -42,6 +42,9 @@ export interface EventLivePermissions {
   canGenerateReports: boolean;
   // Iniciar antes / encerrar / estender / cancelar — o mesmo `canPublish` que as rotas do backend exigem.
   canManageLifecycle: boolean;
+  // Vê o andamento de TODOS os avaliadores (alertas do painel): organizador, canManageEvaluations ou
+  // canManageResources — sem isso o backend responde 403 em /live/alerts.
+  canViewAlerts: boolean;
 }
 
 export interface EventLiveDashboardStats {

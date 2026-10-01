@@ -4,7 +4,6 @@ import styles from "./CurrentEventLiveGeneralPage.module.scss";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import SectionGrid from "@/shared/components/composition/grid/SectionGrid";
 import SectionGridItem from "@/shared/components/composition/grid/SectionGridItem";
-import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
 import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
 import {
   useLiveCurrentSession,
@@ -18,7 +17,7 @@ import LiveEventOccurrenceCalendar from "./components/LiveEventOccurrenceCalenda
 import LiveStatsOverview from "./components/LiveStatsOverview/LiveStatsOverview";
 import LiveCurrentSessionCard from "./components/LiveCurrentSessionCard/LiveCurrentSessionCard";
 import LiveActiveEvaluatorsCard from "./components/LiveActiveEvaluatorsCard/LiveActiveEvaluatorsCard";
-import LiveUnassignedAlert from "./components/LiveUnassignedAlert/LiveUnassignedAlert";
+import LiveAlertsPanel from "./components/LiveAlertsPanel/LiveAlertsPanel";
 import LiveRecentActivityCard from "./components/LiveRecentActivityCard/LiveRecentActivityCard";
 import LiveEventJourneyCard from "./components/LiveEventJourneyCard/LiveEventJourneyCard";
 import LiveEventInfoCard from "./components/LiveEventInfoCard/LiveEventInfoCard";
@@ -26,7 +25,6 @@ import LiveEventLocationCard from "./components/LiveEventLocationCard/LiveEventL
 
 const CurrentEventLiveGeneralPage: React.FC = () => {
   const { event } = useCurrentEventLive();
-  const { navigateToEventLiveSub } = useEventNavigation();
   const { onlineIds } = useLiveEventPresence(event);
   const {
     currentSession,
@@ -51,15 +49,6 @@ const CurrentEventLiveGeneralPage: React.FC = () => {
   const hasLocation =
     typeof latitude === "number" && typeof longitude === "number";
 
-  const unassignedProjectNames =
-    currentSession?.projects
-      .filter((project) => project.unassignedFormAssignmentCount > 0)
-      .map((p) => p.projectName) ?? [];
-
-  const resolveUnassigned = event.permissions.canManageResources
-    ? () => navigateToEventLiveSub(event.id, "SESSIONS")
-    : undefined;
-
   return (
     <div className={styles.container}>
       <div className={styles.wrapper}>
@@ -82,10 +71,7 @@ const CurrentEventLiveGeneralPage: React.FC = () => {
           </SectionGridItem>
         </SectionGrid>
 
-        <LiveUnassignedAlert
-          projectNames={unassignedProjectNames}
-          onResolve={resolveUnassigned}
-        />
+        <LiveAlertsPanel />
 
         <SectionGrid className={styles.infoRow} fullHeight={false} gap="md">
           <SectionGridItem fullRow={!hasLocation}>

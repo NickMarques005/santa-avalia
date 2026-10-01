@@ -9,6 +9,7 @@ import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLive
 import { getLifecycleToastMessage } from "@/features/events/helpers/eventLifecycleToast.helper";
 import {
   applyEvaluationSummariesToGroups,
+  hasLiveProgressChanged,
   mergeLiveLifecycle,
   mergeLivePresence,
   mergeLiveProgress,
@@ -16,6 +17,7 @@ import {
   touchActiveEvaluations,
 } from "@/features/events/helpers/live/liveCache.helper";
 import {
+  liveAlertsKey,
   liveEventKey,
   type LiveActiveEvaluationsQueryData,
   type LiveEvaluationGroupsQueryData,
@@ -30,6 +32,10 @@ import type { CurrentEventLiveSocketProviderProps } from "./types";
 // Janela de coalescência das recargas disparadas pelo socket: a 1ª chamada agenda, as seguintes dentro da
 // janela só acumulam — a latência é limitada (diferente de um debounce, que pode nunca disparar).
 const REFRESH_WINDOW_MS = 2000;
+
+// Os alertas custam uma leitura de grupos + presença; mudam bem menos que o andamento. Quando o painel agregado
+// muda, são relidos no máximo a cada 10 s (além da releitura periódica da própria query).
+const ALERTS_REFRESH_WINDOW_MS = 10_000;
 
 // Segmentos (posição 3 da queryKey sob `liveEventKey`) das listagens que dependem do andamento das avaliações.
 const LIVE_LIST_SEGMENTS = new Set(["evaluation-groups", "projects", "active-evaluations", "alerts"]);
@@ -73,6 +79,7 @@ export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProv
   const pendingRef = useRef<PendingRefresh>(NO_REFRESH);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastProgressAtRef = useRef<string | null>(null);
+  const alertsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const flushRefresh = useCallback(() => {
     timerRef.current = null;
@@ -105,6 +112,15 @@ export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProv
     [flushRefresh],
   );
 
+  const scheduleAlertsRefresh = useCallback(() => {
+    if (!cacheEventId || alertsTimerRef.current) return;
+    alertsTimerRef.current = setTimeout(() => {
+      alertsTimerRef.current = null;
+      // só refaz se o painel de alertas estiver montado (query ativa)
+      queryClient.invalidateQueries({ queryKey: [...liveAlertsKey(cacheEventId)] });
+    }, ALERTS_REFRESH_WINDOW_MS);
+  }, [cacheEventId, queryClient]);
+
   useEffect(() => {
     if (!socket || !cacheEventId || !roomEventId) return;
 
@@ -131,7 +147,10 @@ export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProv
       // snapshot: um payload mais antigo que o já aplicado (chegou fora de ordem) é descartado
       if (lastProgressAtRef.current && payload.at <= lastProgressAtRef.current) return;
       lastProgressAtRef.current = payload.at;
+      const previous = queryClient.getQueryData<LiveEventQueryData>([...baseKey])?.data?.dashboard;
       queryClient.setQueryData<LiveEventQueryData>([...baseKey], (old) => mergeLiveProgress(old, payload));
+      // contador mudou de verdade (avaliação concluída/iniciada/não compareceu): alertas podem ter mudado
+      if (hasLiveProgressChanged(previous, payload.dashboard)) scheduleAlertsRefresh();
     };
     socket.on("event:progress", handleProgress);
 
@@ -252,9 +271,13 @@ export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProv
         clearTimeout(timerRef.current);
         timerRef.current = null;
       }
+      if (alertsTimerRef.current) {
+        clearTimeout(alertsTimerRef.current);
+        alertsTimerRef.current = null;
+      }
       pendingRef.current = NO_REFRESH;
     };
-  }, [socket, cacheEventId, roomEventId, queryClient, scheduleRefresh]);
+  }, [socket, cacheEventId, roomEventId, queryClient, scheduleRefresh, scheduleAlertsRefresh]);
 
   const value = useMemo(() => ({ onlineCount: event?.activeNowCount ?? 0 }), [event?.activeNowCount]);
 

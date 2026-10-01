@@ -8,3 +8,4 @@ export { default as useExtendEvent, type ExtendEventVars } from "./useExtendEven
 export { default as useCancelEvent, type CancelEventVars } from "./useCancelEvent.api";
 export * from "./useGetLiveProjects.api";
 export * from "./useGetLiveProject.api";
+export * from "./useGetLiveAlerts.api";

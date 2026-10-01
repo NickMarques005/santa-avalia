@@ -1,5 +1,5 @@
 import React from "react";
-import { TbChevronLeft, TbBell } from "react-icons/tb";
+import { TbChevronLeft } from "react-icons/tb";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
@@ -7,6 +7,7 @@ import { useLiveHeaderActions } from "../../hooks/useLiveHeaderActions";
 import { useLiveHeaderMenu } from "../../hooks/useLiveHeaderMenu";
 import HeaderIconAction from "../HeaderIconAction/HeaderIconAction";
 import HeaderActionDropdown from "../HeaderActionDropdown/HeaderActionDropdown";
+import LiveHeaderNotificationsBell from "../LiveHeaderNotificationsBell/LiveHeaderNotificationsBell";
 import styles from "./LiveHeaderActions.module.scss";
 
 interface LiveHeaderActionsProps {
@@ -34,7 +35,7 @@ const LiveHeaderActions: React.FC<LiveHeaderActionsProps> = ({ event, className 
         </Button>
       )}
 
-      <HeaderIconAction icon={TbBell} ariaLabel="Notificações" />
+      <LiveHeaderNotificationsBell />
 
       {actions.length > 0 && <HeaderActionDropdown actions={actions} onSelect={handleAction} />}
     </div>

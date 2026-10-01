@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { TbBell, TbChevronLeft } from "react-icons/tb";
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
+import NotificationController from "@/features/notifications/controller/NotificationController";
+import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
 import { useLiveHeaderMetrics } from "../../hooks/useLiveHeaderMetrics";
 import { useLiveHeaderActions } from "../../hooks/useLiveHeaderActions";
 import { useLiveHeaderMenu, type LiveHeaderMenuAction } from "../../hooks/useLiveHeaderMenu";
@@ -27,16 +29,27 @@ const MobileCurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
   const { goBack } = useLiveHeaderActions(event);
   const { actions: menuActions, handleAction: handleMenuAction } = useLiveHeaderMenu(event);
 
+  // O "Notificações" do menu abre o popover da plataforma ancorado na linha do topo; o contador de não lidas vai
+  // no próprio rótulo (o menu não tem selo).
+  const { unreadCount } = useNotifications();
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const topRowRef = useRef<HTMLDivElement>(null);
+
   const eventName = event?.name ?? "Evento ao Vivo";
   const isLive = event?.status === "in_progress";
 
   const actions: ActionDropdownOption<LiveHeaderMobileAction>[] = [
-    { label: "Notificações", value: "notifications", icon: TbBell },
+    {
+      label: unreadCount > 0 ? `Notificações (${unreadCount})` : "Notificações",
+      value: "notifications",
+      icon: TbBell,
+    },
     ...menuActions,
   ];
 
   const handleAction = (action: LiveHeaderMobileAction) => {
-    if (action !== "notifications") handleMenuAction(action);
+    if (action === "notifications") setIsNotificationsOpen(true);
+    else handleMenuAction(action);
   };
 
   return (
@@ -44,7 +57,7 @@ const MobileCurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
       <LiveHeaderBackground videoSrc={videoSrc} />
 
       <div className={styles.content}>
-        <div className={styles.topRow}>
+        <div className={styles.topRow} ref={topRowRef}>
           <HeaderIconAction icon={TbChevronLeft} ariaLabel="Voltar" onClick={goBack} iconSize={22} />
 
           <div className={styles.titleBlock}>
@@ -74,6 +87,12 @@ const MobileCurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
           <LiveHeaderCompactMetrics event={event} metrics={metrics} isLive={isLive} size="sm" />
         )}
       </div>
+
+      <NotificationController
+        isOpen={isNotificationsOpen}
+        onClose={() => setIsNotificationsOpen(false)}
+        triggerRef={topRowRef}
+      />
     </header>
   );
 };

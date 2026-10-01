@@ -8,3 +8,4 @@ export { useLiveEventActivities } from "./useLiveEventActivities";
 export { useLiveCurrentSession } from "./useLiveCurrentSession";
 export { useLiveEventActiveEvaluations } from "./useLiveEventActiveEvaluations";
 export { useLiveEventPresence } from "./useLiveEventPresence";
+export { useLiveEventAlerts } from "./useLiveEventAlerts";

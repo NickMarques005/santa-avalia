@@ -13,6 +13,7 @@ import EditFormResourcePage from "@/features/events/pages/edit/EditEventResource
 import EditProjectDetailPage from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectDetailPage";
 import EditDisciplineDetailPage from "@/features/events/pages/edit/EditEventResourcesPages/EditDisciplineDetailPage";
 import EditFormDetailPage from "@/features/events/pages/edit/EditEventResourcesPages/EditFormDetailPage";
+import EditReportResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage";
 
 const EditResourcesRoutes: RouteObject = {
   element: <EditEventResourcesStructure />,
@@ -63,7 +64,7 @@ const EditResourcesRoutes: RouteObject = {
     },
     {
       path: CurrentEventResourceSubPaths.REPORTS,
-      element: <></>,
+      element: <EditReportResourcePage />,
     },
   ],
 };

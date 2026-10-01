@@ -3,7 +3,9 @@ import { EventPaths, CompleteEventPaths } from "./eventPaths";
 const LIVE_ROUTE = EventPaths.LIVE_PREFIX;
 const ID_LIVE_ROOT = `${LIVE_ROUTE}/:id`;
 
-// ROOT ("em-andamento/:id") só redireciona para DASHBOARD ("geral").
+// ROOT ("em-andamento/:id") só redireciona para DASHBOARD ("geral"). Não há sub-rota de relatórios: com o evento
+// encerrado a página de pós-evento substitui o live por inteiro (e é lá que se geram relatórios), e a lista de
+// relatórios do evento mora em Recursos → Relatórios (modo edição).
 // Os paths com parâmetro (*_DETAIL) são templates: :id é preenchido pelo
 // useEventNavigation; :sessionId/:projectId ficam a cargo de quem navega.
 export const CurrentEventLiveSubPaths = {
@@ -14,7 +16,6 @@ export const CurrentEventLiveSubPaths = {
   EVALUATIONS: "avaliacoes",
   EVALUATIONS_MINE: "avaliacoes/minhas",
   SETTINGS: "configuracoes",
-  REPORTS: "relatorios", // ainda sem rota registrada — fora do escopo desta rodada
 } as const;
 
 export const CurrentEventLivePaths = {

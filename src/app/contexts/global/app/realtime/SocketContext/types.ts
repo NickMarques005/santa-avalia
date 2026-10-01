@@ -1,6 +1,7 @@
 import type { NotificationData } from "@/features/notifications/types/notification.types";
 import type { EventSocketUpdatePayload } from "@/features/events/types/event.update.types";
 import type { EventPresenceUpdatePayload } from "@/features/events/types/event.presence.types";
+import type { EventProgressSocketPayload } from "@/features/events/types/event.live.progress.types";
 import type { ReportStatus } from "@/features/reports/types/report.types";
 import type {
   CollabAnnouncePayload,
@@ -30,6 +31,10 @@ export interface ServerToClientEvents {
 
   // Evento — snapshot completo de presença (quem está online) na room event:{id}
   "presence:update": (payload: EventPresenceUpdatePayload) => void;
+
+  // Evento em andamento (Fase 3) — snapshot agregado do andamento das avaliações, coalescido pelo backend
+  // (no máx. 1 a cada 2 s por evento) na room event:{id}.
+  "event:progress": (payload: EventProgressSocketPayload) => void;
 
   // Colaboração — snapshot de quem está mexendo em quê agora, genérico por
   // domínio (sessions, resources, members, settings...), na mesma room

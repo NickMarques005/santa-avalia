@@ -66,6 +66,6 @@ export interface OccurrenceEvaluationGroup {
   // true = bucket sintético (não é uma EventSession real) agregando vínculos
   // form×projeto sem sessão designada — só existe pra sessionMode "free"
   // (designação opcional). occurrence dele cobre o EventPeriod inteiro, não
-  // um slot real — ver buildUnassignedEvaluationGroup.helper.ts.
+  // um slot real. Montado pelo backend (eventLiveEvaluations.helper).
   isUnassigned: boolean;
 }

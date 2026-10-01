@@ -1,15 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
-import { fetchLiveEventProjectById } from "@/features/events/mocks/live";
+import { useGetLiveProject } from "@/features/events/services/live";
 
 export function useLiveEventProjectDetail(eventId?: string, projectId?: string) {
-  const query = useQuery({
-    queryKey: ["events", "live", eventId, "projects", projectId],
-    queryFn: () => fetchLiveEventProjectById(eventId as string, projectId as string),
-    enabled: !!eventId && !!projectId,
-  });
+  const query = useGetLiveProject({ eventId, projectId });
 
   return {
-    project: query.data ?? null,
+    project: query.data?.data ?? null,
     isLoading: query.isLoading,
     isError: query.isError,
   };

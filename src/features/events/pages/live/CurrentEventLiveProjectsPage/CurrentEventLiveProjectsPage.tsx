@@ -26,6 +26,7 @@ const CurrentEventLiveProjectsPage: React.FC = () => {
     projects,
     summary,
     facets,
+    canViewAll,
     isLoading,
     isLoadingMore,
     hasMore,
@@ -51,7 +52,9 @@ const CurrentEventLiveProjectsPage: React.FC = () => {
   const emptyDescription = controls.isFilterActive
     ? "Nenhum projeto corresponde à busca ou aos filtros aplicados."
     : isMineScope
-      ? "Você ainda não foi designado para avaliar nenhum projeto — veja todos na aba Todos."
+      ? canViewAll
+        ? "Você ainda não foi designado para avaliar nenhum projeto — veja todos na aba Todos."
+        : "Você ainda não foi designado para avaliar nenhum projeto."
       : "Ainda não há projetos cadastrados neste evento.";
   const emptyComponent = (
     <EmptyStateFallback
@@ -80,6 +83,7 @@ const CurrentEventLiveProjectsPage: React.FC = () => {
         sorterControls={controls.sorterControls}
         facets={facets}
         summary={summary}
+        canViewAll={canViewAll}
         isFilterActive={controls.isFilterActive}
         onClearFilters={controls.resetFilters}
       />

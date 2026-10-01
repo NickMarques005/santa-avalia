@@ -72,6 +72,9 @@ export interface LiveEventProjectsQuery {
 export interface LiveEventProjectsPage {
   items: LiveEventProjectItem[];
   total: number;
+  // false = o usuário não gerencia o evento e só enxerga os projetos que avalia (o backend trata "all" como
+  // "mine") — a tela esconde o seletor Meus/Todos.
+  canViewAll: boolean;
   // summary/facets descrevem o escopo (Meus/Todos), não os filtros
   // refinados — assim o resumo não "encolhe" enquanto o usuário filtra.
   summary: LiveEventProjectSummary;

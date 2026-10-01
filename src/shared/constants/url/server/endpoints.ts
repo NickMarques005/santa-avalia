@@ -122,6 +122,8 @@ export const EVENT_ENDPOINTS = {
   // Evento em andamento (Fase 3) — casca do live + listagens de avaliação + alertas.
   LIVE: (id: string) => `events/${id}/live`,
   LIVE_EVALUATION_GROUPS: (id: string) => `events/${id}/live/evaluation-groups`, // GET ?evaluatorId
+  LIVE_PROJECTS: (id: string) => `events/${id}/live/projects`, // GET ?scope&sort&search&disciplineId&sessionId&state&page&pageSize
+  LIVE_PROJECT: (id: string, projectId: string) => `events/${id}/live/projects/${projectId}`,
   LIVE_PROJECT_SESSIONS: (id: string, projectId: string) =>
     `events/${id}/live/projects/${projectId}/sessions`,
   LIVE_ACTIVE_EVALUATIONS: (id: string) => `events/${id}/live/active-evaluations`, // GET ?limit

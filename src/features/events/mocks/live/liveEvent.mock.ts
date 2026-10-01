@@ -121,29 +121,3 @@ function buildEventLiveData(
 export function buildMockLiveEvent(slug?: string): EventLiveData {
   return buildEventLiveData(slug || MOCK_LIVE_EVENT_SLUG, "in_progress");
 }
-
-export function buildMockCompletedLiveEvent(slug?: string): EventLiveData {
-  return buildEventLiveData(slug || MOCK_LIVE_EVENT_SLUG, "completed");
-}
-
-// `?mockStatus=completed` na URL da rota /em-andamento/:slug permite testar
-// manualmente o painel de encerramento (RDN §4.3) sem depender de uma
-// transição real de evento — ver plano, seção 2.1.
-export async function fetchLiveEventBySlug(
-  slug: string,
-): Promise<EventLiveData> {
-  await new Promise((resolve) => setTimeout(resolve, 600));
-
-  if (slug !== MOCK_LIVE_EVENT_SLUG) {
-    throw new Error("Evento não encontrado");
-  }
-
-  const forceCompleted =
-    typeof window !== "undefined" &&
-    new URLSearchParams(window.location.search).get("mockStatus") ===
-      "completed";
-
-  return forceCompleted
-    ? buildMockCompletedLiveEvent(slug)
-    : buildMockLiveEvent(slug);
-}

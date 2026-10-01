@@ -17,6 +17,8 @@ export interface LiveEventProjectControlsProps {
   // opções dos dropdowns de disciplina/sessão — chegam com a listagem
   facets?: LiveEventProjectFacets;
   summary?: LiveEventProjectSummary;
+  // false = o usuário só enxerga os projetos que avalia: o seletor Meus/Todos não faz sentido.
+  canViewAll?: boolean;
   isFilterActive: boolean;
   onClearFilters: () => void;
 }

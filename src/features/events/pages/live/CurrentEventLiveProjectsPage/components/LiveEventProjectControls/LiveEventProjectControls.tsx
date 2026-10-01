@@ -36,6 +36,7 @@ const LiveEventProjectControls: React.FC<LiveEventProjectControlsProps> = ({
   sorterControls,
   facets,
   summary,
+  canViewAll = true,
   isFilterActive,
   onClearFilters,
 }) => {
@@ -79,11 +80,13 @@ const LiveEventProjectControls: React.FC<LiveEventProjectControlsProps> = ({
             />
           </SearchWrap>
 
-          <ToggleGroup
-            options={liveProjectScopeOptions}
-            value={scopeControls.selected ?? "mine"}
-            onChange={scopeControls.onChange}
-          />
+          {canViewAll && (
+            <ToggleGroup
+              options={liveProjectScopeOptions}
+              value={scopeControls.selected ?? "mine"}
+              onChange={scopeControls.onChange}
+            />
+          )}
         </ToolbarGroup>
 
         <ControlsGroup wrap gap="sm">

@@ -2,7 +2,7 @@ import { useGetLiveEvaluationGroups, useGetLiveEvent } from "@/features/events/s
 import { useOccurrenceGrouping } from "./useOccurrenceGrouping";
 
 // unassignedGroup fica FORA de `groups` de propósito (sessionMode "free" —
-// ver buildUnassignedEvaluationGroup.helper.ts): ele não é uma sessão real,
+// ver `isUnassigned` em event.live.evaluation.types.ts): ele não é uma sessão real,
 // então não deve entrar na resolução de "sessão ativa agora" que
 // useLiveCurrentSession faz sobre `groups`. Cada tela decide, à parte, se
 // renderiza esse bucket.

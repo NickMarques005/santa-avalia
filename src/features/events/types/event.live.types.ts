@@ -1,6 +1,7 @@
 import { EventPeriod, Occurrence } from "@/shared/types/features/period/period.types";
 import { EventLocation, EventStatus } from "./event.structure.types";
 import type { EventCompactMember } from "./event.view.types";
+import type { EventLifecycleInfo } from "./event.lifecycle.types";
 import {
   EventCollaborationSettings,
   EventEvaluationSettings,
@@ -39,6 +40,8 @@ export interface EventLivePermissions {
   // já resolvido pro usuário logado — controla a seção de relatórios do
   // painel de pós-evento.
   canGenerateReports: boolean;
+  // Iniciar antes / encerrar / estender / cancelar — o mesmo `canPublish` que as rotas do backend exigem.
+  canManageLifecycle: boolean;
 }
 
 export interface EventLiveDashboardStats {
@@ -107,6 +110,10 @@ export interface EventLiveData {
   publishedAt?: string | null;
   startedAt?: string | null;
   completedAt?: string | null;
+
+  // Estado operacional + ações possíveis + pendências. Só vem para quem pode gerenciar o ciclo de vida
+  // (`permissions.canManageLifecycle`); `null` para os demais.
+  lifecycle?: EventLifecycleInfo | null;
 
   createdAt: string;
   updatedAt: string;

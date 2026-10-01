@@ -14,9 +14,29 @@ import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
 
 export type OccurrenceTemporalState = "ended" | "active" | "future";
 
+// Avaliação no live é RESUMO: andamento (status/lock/datas), nunca respostas, comentário ou nota — nem para o
+// organizador (privacidade do autosave, Fase 3a-1). O tipo `Evaluation` completo só existe na tela do avaliador.
+export interface LiveEvaluationSummary {
+  id: string;
+  contextType: Evaluation["contextType"];
+  eventId?: string | null;
+  formId: string;
+  projectId: string;
+  formAssignmentId: string;
+  evaluatorId: string;
+  round: number;
+  status: EvaluationStatus;
+  scheduledAt?: string | null;
+  lockedAt?: string | null;
+  lockedById?: string | null;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+}
+
 export interface OccurrenceEvaluatorRow {
   evaluator: FormAssignedEvaluator;
-  evaluation: Evaluation | null;
+  // Avaliação da rodada mais recente; null = ainda não criada (evento não começou).
+  evaluation: LiveEvaluationSummary | null;
 }
 
 export interface OccurrenceFormAssignmentGroup {

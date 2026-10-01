@@ -10,4 +10,8 @@ export type ErrorCode =
   | "EVENT_NOT_READY"
   | "EVENT_HAS_EVALUATIONS"
   | "EVENT_ARCHIVED"
-  | "EVENT_SCHEDULE_FAILED";
+  | "EVENT_SCHEDULE_FAILED"
+  // Evento em andamento (Fase 2/3) — encerrar com avaliações abertas exige confirmação (resumo em `error.data`);
+  // autosave/submit de avaliação depois que o evento acabou (encerrado/cancelado).
+  | "EVENT_HAS_PENDING_EVALUATIONS"
+  | "EVENT_ALREADY_FINISHED";

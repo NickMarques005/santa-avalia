@@ -119,6 +119,19 @@ export const EVENT_ENDPOINTS = {
   AVAILABLE_HIGHLIGHTS: "events/available/highlights",
   VIEW_BY_ID: (id: string) => `events/${id}/view`,
   PROGRESS: (id: string) => `events/${id}/progress`,
+  // Evento em andamento (Fase 3) — casca do live + listagens de avaliação + alertas.
+  LIVE: (id: string) => `events/${id}/live`,
+  LIVE_EVALUATION_GROUPS: (id: string) => `events/${id}/live/evaluation-groups`, // GET ?evaluatorId
+  LIVE_PROJECT_SESSIONS: (id: string, projectId: string) =>
+    `events/${id}/live/projects/${projectId}/sessions`,
+  LIVE_ACTIVE_EVALUATIONS: (id: string) => `events/${id}/live/active-evaluations`, // GET ?limit
+  LIVE_ALERTS: (id: string) => `events/${id}/live/alerts`, // GET (só gestor)
+  // Ciclo de vida manual (Fase 2) — a permissão é canPublish (live: permissions.canManageLifecycle). O estado
+  // (`GET events/:id/lifecycle`) já vem na casca do live (`EventLiveData.lifecycle`), sem endpoint próprio aqui.
+  START_EVENT: (id: string) => `events/${id}/start`,
+  COMPLETE_EVENT: (id: string) => `events/${id}/complete`, // POST { acknowledgePending? }
+  EXTEND_EVENT: (id: string) => `events/${id}/extend`, // POST { newEndAt, reason }
+  CANCEL_EVENT: (id: string) => `events/${id}/cancel`, // POST { reason }
   MEMBERS: (id: string) => `events/${id}/members`,
   MEMBERS_ENGAGEMENT: (id: string) => `events/${id}/members/engagement`,
   ADD_MEMBERS: (id: string) => `events/${id}/members`,

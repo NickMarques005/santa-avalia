@@ -148,6 +148,14 @@ export type EventResourceSubType =
   | "session_assignment_changed"
   | "sessions_regenerated"
   | "evaluation_status_changed"
+  // Fase 3a-1 — emitidos pelo backend para resourceType "evaluation"; `data` = resumo de andamento
+  // (sem respostas/nota). A avaliação completa só vai ao avaliador (`evaluation:updated`, room pessoal).
+  | "evaluation_answers_saved"
+  | "evaluation_submitted"
+  | "evaluation_locked"
+  | "evaluation_unlocked"
+  | "evaluation_no_show"
+  | "evaluation_round_opened"
   | "task_created"
   | "task_updated"
   | "task_status_changed"

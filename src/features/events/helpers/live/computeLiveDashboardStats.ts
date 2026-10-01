@@ -1,9 +1,12 @@
-import type { Evaluation } from "@/features/evaluations/types/evaluation.types";
+import type { LiveEvaluationSummary } from "@/features/events/types/event.live.evaluation.types";
 import type { EventLiveDashboardStats, EventLiveUserStats } from "@/features/events/types/event.live.types";
 
-export function computeLiveDashboardStats(evaluations: Evaluation[]): EventLiveDashboardStats {
+// Só precisa do andamento — aceita tanto a `Evaluation` completa quanto o resumo do live.
+type DashboardEvaluation = Pick<LiveEvaluationSummary, "projectId" | "status" | "evaluatorId">;
+
+export function computeLiveDashboardStats(evaluations: DashboardEvaluation[]): EventLiveDashboardStats {
   // projeto "avaliado" = todas as avaliações dele (em qualquer sessão) concluídas
-  const evaluationsByProject = new Map<string, Evaluation[]>();
+  const evaluationsByProject = new Map<string, DashboardEvaluation[]>();
   for (const evaluation of evaluations) {
     const list = evaluationsByProject.get(evaluation.projectId) ?? [];
     list.push(evaluation);
@@ -25,7 +28,7 @@ export function computeLiveDashboardStats(evaluations: Evaluation[]): EventLiveD
   };
 }
 
-export function computeLiveUserStats(evaluations: Evaluation[], evaluatorId: string): EventLiveUserStats {
+export function computeLiveUserStats(evaluations: DashboardEvaluation[], evaluatorId: string): EventLiveUserStats {
   const userEvaluations = evaluations.filter((e) => e.evaluatorId === evaluatorId);
   const completed = userEvaluations.filter((e) => e.status === "completed");
   return {

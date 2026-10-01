@@ -29,6 +29,7 @@ function buildMockPermissions(): EventLiveData["permissions"] {
     canGrade: true,
     canExportData: true,
     canGenerateReports: true,
+    canManageLifecycle: true,
   };
 }
 

@@ -1,17 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
-import { fetchLiveEventActiveEvaluations } from "@/features/events/mocks/live";
+import { useGetLiveActiveEvaluations } from "@/features/events/services/live";
 
 export function useLiveEventActiveEvaluations(eventId?: string, opts?: { limit?: number }) {
-  const limit = opts?.limit;
-
-  const query = useQuery({
-    queryKey: ["events", "live", eventId, "active-evaluations", limit ?? "all"],
-    queryFn: () => fetchLiveEventActiveEvaluations(eventId as string, { limit }),
-    enabled: !!eventId,
-  });
+  const query = useGetLiveActiveEvaluations({ eventId, limit: opts?.limit });
 
   return {
-    activeEvaluations: query.data ?? [],
+    activeEvaluations: query.data?.data ?? [],
     isLoading: query.isLoading,
   };
 }

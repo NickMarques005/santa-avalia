@@ -1,12 +1,15 @@
 import { CurrentEventLiveProvider } from "../../contexts/live/CurrentLiveEventContext/CurrentEventLiveProvider";
 import { CurrentEventLiveSocketProvider } from "../../contexts/live/CurrentEventLiveSocketContext";
+import { LiveLifecycleProvider } from "../../contexts/live/LiveLifecycleContext";
 import CurrentEventLiveLayout from "./layout/CurrentEventLiveLayout";
 
 const CurrentEventLivePageStructure = () => {
   return (
     <CurrentEventLiveProvider>
       <CurrentEventLiveSocketProvider>
-        <CurrentEventLiveLayout />
+        <LiveLifecycleProvider>
+          <CurrentEventLiveLayout />
+        </LiveLifecycleProvider>
       </CurrentEventLiveSocketProvider>
     </CurrentEventLiveProvider>
   );

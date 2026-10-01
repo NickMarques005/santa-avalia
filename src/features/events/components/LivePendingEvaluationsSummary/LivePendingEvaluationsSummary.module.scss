@@ -1,0 +1,38 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background-color: #fffbeb;
+  border: 1px solid #fde68a;
+}
+
+.headline,
+.breakdown,
+.consequence,
+.empty {
+  margin: 0;
+  font-size: $font-size-sm;
+  line-height: 1.5;
+}
+
+.headline {
+  color: #78350f;
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+.breakdown {
+  color: #92400e;
+}
+
+.consequence {
+  color: #78350f;
+}
+
+.empty {
+  color: #6b7280;
+}

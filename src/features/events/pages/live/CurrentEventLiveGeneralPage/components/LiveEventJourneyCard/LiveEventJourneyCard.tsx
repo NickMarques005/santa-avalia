@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { TbCheck, TbFlag } from "react-icons/tb";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import images from "@/shared/utils/ui/images/images";
+import { DEFAULT_EVENT_TIMEZONE } from "@/features/events/helpers/formatEventSchedule.helper";
 import type { EventStatus } from "@/features/events/types/event.structure.types";
 import type { EventJourneyStep } from "@/features/events/types/event.live.overview.types";
 import styles from "./LiveEventJourneyCard.module.scss";
@@ -12,8 +13,16 @@ interface LiveEventJourneyCardProps {
   status: EventStatus;
 }
 
+// Dia no fuso do EVENTO (não no do navegador) — perto da meia-noite os dois divergem.
 const formatStepDate = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" }) : "—";
+  iso
+    ? new Date(iso).toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        timeZone: DEFAULT_EVENT_TIMEZONE,
+      })
+    : "—";
 
 const NOTE_BY_STATUS: Partial<Record<EventStatus, { title: string; text: string }>> = {
   in_progress: {

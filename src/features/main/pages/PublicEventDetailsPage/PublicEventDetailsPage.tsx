@@ -4,13 +4,14 @@ import EventDescriptionSection from "./components/EventDescriptionSection/EventD
 import EventScheduleSection from "./components/EventScheduleSection/EventScheduleSection";
 import EventLocationSection from "./components/EventLocationSection/EventLocationSection";
 import { usePublicEventDetails } from "../../contexts/PublicEventDetailsContext";
+import images from "@/shared/utils/ui/images/images";
 
 const PublicEventDetailsPage: React.FC = () => {
   const { eventDetails } = usePublicEventDetails();
 
   if (!eventDetails) return null;
 
-  const { description, imageUrl, name, period, location } = eventDetails;
+  const { description, imageUrl, name, period, extension, location } = eventDetails;
 
   return (
     <div className={pageStyles.pageSectionWrapper}>
@@ -18,9 +19,10 @@ const PublicEventDetailsPage: React.FC = () => {
         description={description ?? null}
         imageUrl={imageUrl ?? null}
         name={name}
+        fallbackIllustrationSrc={images.event_images.illustrations.public_event_illustration}
       />
 
-      {period && <EventScheduleSection period={period} />}
+      {period && <EventScheduleSection period={period} extension={extension} />}
 
       {location && <EventLocationSection location={location} />}
     </div>

@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { DefaultEvaluationGridCardProps } from "./types";
 import TextBadge from "@/shared/components/primitives/badge/TextBadge";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
+import { NO_GRADE_LABEL, formatFinalGrade, hasFinalGrade } from "@/shared/utils/points/formatFinalGrade";
 import { useEvaluationStatusLabel } from "@/features/evaluations/hooks/useEvaluationStatusLabel";
 import { TbPencilStar } from "react-icons/tb";
 import { FaEllipsisVertical } from "react-icons/fa6";
@@ -54,13 +55,13 @@ const DefaultEvaluationGridCard: React.FC<DefaultEvaluationGridCardProps> = ({
           <span className={styles.value}>{evaluation.eventName}</span>
         </div>
 
-        <div className={clsx(styles.finalGradeContainer, evaluation.status === "paused" && styles.pendingFinalGrade)}>
-          {evaluation.status === "paused" ? <span className={styles.labelFinalGrade}>
-                {"Em avaliação"}
+        <div className={clsx(styles.finalGradeContainer, evaluation.status !== "completed" && styles.pendingFinalGrade)}>
+          {evaluation.status !== "completed" ? <span className={styles.labelFinalGrade}>
+                {evaluation.status === "in_progress" ? "Em avaliação" : "Sem nota ainda"}
               </span> : <>
                 <span className={styles.labelFinalGrade}>Nota final</span>
                 <span className={styles.finalGrade}>
-                  {evaluation.finalGrade.toFixed(1)}
+                  {hasFinalGrade(evaluation.finalGrade) ? formatFinalGrade(evaluation.finalGrade) : NO_GRADE_LABEL}
                 </span>
               </>}
         </div>
@@ -68,7 +69,7 @@ const DefaultEvaluationGridCard: React.FC<DefaultEvaluationGridCardProps> = ({
 
       {/* Footer - Data avaliação */}
       <div className={styles.footer}>
-        {evaluation.status === "paused" ? "Iniciado" : "Avaliado"} {formatRelativeTimeFromNow(evaluation.updatedAt)}
+        {evaluation.status === "completed" ? "Avaliado" : "Iniciado"} {formatRelativeTimeFromNow(evaluation.updatedAt)}
       </div>
     </div>;
 };

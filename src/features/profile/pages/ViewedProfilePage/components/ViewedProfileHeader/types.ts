@@ -1,13 +1,8 @@
-import { AppUser } from "@/features/user/types/user.types";
+import type { PublicProfile } from "@/features/profile/types/profile.types";
 
 export interface ViewedProfileHeaderProps {
-  user: AppUser;
-  evaluationsCount?: number;
-  eventsCount?: number;
-  reportsCount?: number;
-  projectsCount?: number;
-  onInvite?: (userId: string) => void;
-  onContact?: (email?: string) => void;
+  profile: PublicProfile;
   className?: string;
-  isAuthenticated?: boolean;
+  /** Presente só quando o visitante pode adicionar este perfil a um evento. */
+  onAddToEvent?: () => void;
 }

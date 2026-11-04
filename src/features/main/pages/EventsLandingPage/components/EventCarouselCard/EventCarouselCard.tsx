@@ -2,13 +2,13 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import styles from "./EventCarouselCard.module.scss";
-import { UpcomingPublicEventItem } from "@/features/events/types/event.item.types";
+import type { PublicEventItem } from "@/features/events/types/event.public.types";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
 import { EventCarouselCardProps } from "./types";
 import { LuClock, LuMapPin } from "react-icons/lu";
 import images from "@/shared/utils/ui/images/images";
 
-const STATUS_LABEL: Partial<Record<UpcomingPublicEventItem["status"], string>> = {
+const STATUS_LABEL: Partial<Record<PublicEventItem["status"], string>> = {
   upcoming: "Em breve",
 };
 

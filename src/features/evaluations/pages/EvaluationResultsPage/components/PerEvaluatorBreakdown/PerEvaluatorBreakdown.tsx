@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React from "react";
 import clsx from "clsx";
 import {
   LuChevronRight,
@@ -14,32 +14,25 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import { formatDeviationLabel } from "@/features/evaluations/helpers/evaluationConsolidation.helpers";
 import { getInitials } from "@/shared/utils/string/getInitials";
+import { formatFinalGrade } from "@/shared/utils/points/formatFinalGrade";
 
 const STAR_COUNT = 5;
 
-function starsFromGrade(grade: number | undefined, maxScore: number): number {
-  if (!grade || maxScore <= 0) return 0;
-  return Math.max(
-    0,
-    Math.min(STAR_COUNT, Math.round((grade / maxScore) * STAR_COUNT)),
-  );
+// Estrelas pelo PERCENTUAL (escala-independente), arredondado.
+function starsFromPercentage(percentage: number | null | undefined): number {
+  if (percentage == null || percentage <= 0) return 0;
+  return Math.max(0, Math.min(STAR_COUNT, Math.round((percentage / 100) * STAR_COUNT)));
 }
 
 const PerEvaluatorBreakdown: React.FC<PerEvaluatorBreakdownProps> = ({
-  evaluations,
-  outliers,
+  entries,
   maxScore,
-  evaluatorName,
-  evaluatorAvatar,
-  evaluatorRole,
+  hasGrade = true,
+  canToggleDiscard = true,
   onToggleDiscard,
   onViewDetails,
   pendingEvaluationId,
 }) => {
-  const outlierMap = useMemo(
-    () => new Map(outliers.map((o) => [o.evaluationId, o])),
-    [outliers],
-  );
 
   return (
     <div className={styles.card}>
@@ -50,80 +43,77 @@ const PerEvaluatorBreakdown: React.FC<PerEvaluatorBreakdownProps> = ({
         <div className={styles.headerText}>
           <h2 className={styles.headerTitle}>Avaliadores que avaliaram</h2>
           <span className={styles.headerSubtitle}>
-            Veja as notas e o feedback de cada avaliador
+            {hasGrade ? "Veja as notas e o feedback de cada avaliador" : "Veja quem avaliou e o feedback de cada avaliador"}
           </span>
         </div>
       </div>
 
-      {evaluations.length === 0 ? (
+      {entries.length === 0 ? (
         <div className={styles.empty}>
           Nenhuma avaliação concluída para este vínculo ainda.
         </div>
       ) : (
         <div className={styles.list}>
-          {evaluations.map((evaluation) => {
-            const outlier = outlierMap.get(evaluation.id);
-            const isDiscarded = outlier?.discarded ?? false;
-            const name = evaluatorName(evaluation.evaluatorId);
-            const avatar = evaluatorAvatar(evaluation.evaluatorId);
-            const role = evaluatorRole(evaluation.evaluatorId);
-            const filledStars = starsFromGrade(evaluation.finalGrade, maxScore);
+          {entries.map((entry) => {
+            const isDiscarded = entry.discarded;
+            const name = entry.evaluatorName ?? "Avaliador";
+            const filledStars = starsFromPercentage(entry.percentage);
 
             return (
               <div
-                key={evaluation.id}
+                key={entry.evaluationId}
                 className={clsx(styles.row, isDiscarded && styles.rowDiscarded)}
               >
                 <div className={styles.identity}>
                   <div className={styles.avatar}>
-                    {avatar ? (
-                      <img src={avatar} alt={name} />
-                    ) : (
-                      <span>{getInitials(name)}</span>
-                    )}
+                    <span>{getInitials(name)}</span>
                   </div>
 
                   <div className={styles.identityText}>
                     <span className={styles.name}>{name}</span>
-                    {role && <span className={styles.role}>{role}</span>}
+                    {entry.weight !== 1 && <span className={styles.role}>Peso {entry.weight}</span>}
 
-                    <span className={styles.ratingRow}>
-                      <span className={styles.stars} aria-hidden="true">
-                        {Array.from({ length: STAR_COUNT }, (_, i) => (
-                          <LuStar
-                            key={i}
-                            size={13}
-                            className={clsx(
-                              styles.star,
-                              i < filledStars && styles.starFilled,
-                            )}
-                            color={i < filledStars ? "currentColor" : "none"}
-                          />
-                        ))}
+                    {entry.grade !== null && (
+                      <span className={styles.ratingRow}>
+                        <span className={styles.stars} aria-hidden="true">
+                          {Array.from({ length: STAR_COUNT }, (_, i) => (
+                            <LuStar
+                              key={i}
+                              size={13}
+                              className={clsx(
+                                styles.star,
+                                i < filledStars && styles.starFilled,
+                              )}
+                              color={i < filledStars ? "currentColor" : "none"}
+                            />
+                          ))}
+                        </span>
+                        <span className={styles.grade}>
+                          {formatFinalGrade(entry.grade)}
+                          <span className={styles.gradeMax}> / {maxScore}</span>
+                        </span>
                       </span>
-                      <span className={styles.grade}>
-                        {evaluation.finalGrade?.toFixed(1) ?? "—"}
-                        <span className={styles.gradeMax}> / {maxScore}</span>
-                      </span>
-                    </span>
+                    )}
 
-                    {outlier && !isDiscarded && (
+                    {entry.outlier && entry.deviation !== null && !isDiscarded && (
                       <span className={styles.outlierBadge}>
                         <LuTriangleAlert size={11} />
-                        {formatDeviationLabel(outlier.deviation)} em relação à
+                        {formatDeviationLabel(entry.deviation)} em relação à
                         média
                       </span>
                     )}
                     {isDiscarded && (
-                      <span className={styles.discardedBadge}>Descartada</span>
+                      <span className={styles.discardedBadge} title={entry.discardReason ?? undefined}>
+                        Descartada{entry.discardReason ? `: ${entry.discardReason}` : ""}
+                      </span>
                     )}
                   </div>
                 </div>
 
                 <div className={styles.feedback}>
-                  {evaluation.generalFeedback ? (
+                  {entry.generalFeedback ? (
                     <p className={styles.feedbackText}>
-                      “{evaluation.generalFeedback}”
+                      “{entry.generalFeedback}”
                     </p>
                   ) : (
                     <p className={styles.feedbackEmpty}>
@@ -138,11 +128,11 @@ const PerEvaluatorBreakdown: React.FC<PerEvaluatorBreakdownProps> = ({
                     scheme="neutral"
                     size="xs"
                     rightIcon={LuChevronRight}
-                    onClick={() => onViewDetails(evaluation.id)}
+                    onClick={() => onViewDetails(entry.evaluationId)}
                   >
                     Ver detalhes
                   </Button>
-                  <IconToggleButton
+                  {canToggleDiscard && <IconToggleButton
                     icon={isDiscarded ? LuRotateCcw : LuX}
                     ariaLabel={
                       isDiscarded
@@ -157,9 +147,9 @@ const PerEvaluatorBreakdown: React.FC<PerEvaluatorBreakdownProps> = ({
                     scheme={"neutral"}
                     variant="outline"
                     size="xs"
-                    isLoading={pendingEvaluationId === evaluation.id}
-                    onClick={() => onToggleDiscard(evaluation.id, !isDiscarded)}
-                  />
+                    isLoading={pendingEvaluationId === entry.evaluationId}
+                    onClick={() => onToggleDiscard(entry, !isDiscarded)}
+                  />}
                 </div>
               </div>
             );

@@ -63,7 +63,7 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
     });
 
     // Lógica de Painéis
-    const { shortcutsPanel, openShortcutsPanel, closeShortcutsPanel } =
+    const { shortcutsPanel, shortcutsTutorial, openShortcutsPanel, closeShortcutsPanel } =
         useBuilderShortcutsPanelBehavior();
 
     const { shareLinkPanel, openShareLinkPanel, closeShareLinkPanel } =
@@ -220,6 +220,7 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
 
             // Painéis
             shortcutsPanel,
+            shortcutsTutorial,
             formCopyPanel,
             publishPanel,
             publishedFormPanel,
@@ -275,6 +276,7 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
             handleSaveForm,
             handleActionSelect,
             shortcutsPanel,
+            shortcutsTutorial,
             formCopyPanel,
             publishPanel,
             publishedFormPanel,

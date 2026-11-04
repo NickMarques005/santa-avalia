@@ -11,8 +11,7 @@ import {
   useLiveEventActivities,
   useLiveEventPresence,
 } from "@/features/events/hooks/live";
-import { computeOccurrenceCounts } from "@/features/events/helpers/live/computeOccurrenceCounts";
-import { buildEventJourney } from "@/features/events/helpers/live/buildEventJourney";
+import { getScheduledEndAt, isEventEndExtended } from "@/features/events/helpers/getScheduledEndAt.helper";
 import LiveEventOccurrenceCalendar from "./components/LiveEventOccurrenceCalendar/LiveEventOccurrenceCalendar";
 import LiveStatsOverview from "./components/LiveStatsOverview/LiveStatsOverview";
 import LiveCurrentSessionCard from "./components/LiveCurrentSessionCard/LiveCurrentSessionCard";
@@ -28,7 +27,7 @@ const CurrentEventLiveGeneralPage: React.FC = () => {
   const { onlineIds } = useLiveEventPresence(event);
   const {
     currentSession,
-    nextOccurrence,
+    groups: sessionGroups,
     isLoading: isSessionLoading,
   } = useLiveCurrentSession(event?.id);
   const { activeEvaluations, isLoading: isEvaluatorsLoading } =
@@ -40,25 +39,26 @@ const CurrentEventLiveGeneralPage: React.FC = () => {
 
   if (!event) return null;
 
-  const occurrenceCounts = computeOccurrenceCounts(
-    event.occurrences,
-    new Date(),
+  const location = event.location;
+  const hasLocation = !!(
+    location &&
+    (location.name ||
+      location.address ||
+      (typeof location.latitude === "number" &&
+        typeof location.longitude === "number"))
   );
-  const latitude = event.location?.latitude;
-  const longitude = event.location?.longitude;
-  const hasLocation =
-    typeof latitude === "number" && typeof longitude === "number";
 
   return (
     <div className={styles.container}>
       <div className={styles.wrapper}>
-        <LiveStatsOverview event={event} currentSession={currentSession} />
+        <LiveStatsOverview event={event} />
 
         <SectionGrid className={styles.sessionRow} fullHeight={false} gap="md">
           <SectionGridItem>
             <LiveCurrentSessionCard
+              eventId={event.id}
               session={currentSession}
-              nextOccurrence={nextOccurrence}
+              groups={sessionGroups}
               isLoading={isSessionLoading}
             />
           </SectionGridItem>
@@ -79,10 +79,7 @@ const CurrentEventLiveGeneralPage: React.FC = () => {
           </SectionGridItem>
           {hasLocation && (
             <SectionGridItem>
-              <LiveEventLocationCard
-                latitude={latitude}
-                longitude={longitude}
-              />
+              <LiveEventLocationCard location={location} />
             </SectionGridItem>
           )}
         </SectionGrid>
@@ -95,10 +92,7 @@ const CurrentEventLiveGeneralPage: React.FC = () => {
             />
           </SectionGridItem>
           <SectionGridItem>
-            <LiveEventJourneyCard
-              steps={buildEventJourney(event)}
-              status={event.status}
-            />
+            <LiveEventJourneyCard event={event} />
           </SectionGridItem>
         </SectionGrid>
 
@@ -107,15 +101,15 @@ const CurrentEventLiveGeneralPage: React.FC = () => {
             title="Calendário do Evento"
             icon={TbCalendarEvent}
             iconSize={18}
-            headerRight={
-              <span className={styles.occurrenceCountBadge}>
-                {occurrenceCounts.remaining} sessões restantes
-              </span>
-            }
           >
             <LiveEventOccurrenceCalendar
+              eventId={event.id}
+              eventName={event.name}
               occurrences={event.occurrences}
+              period={event.period}
+              extendedEndAt={isEventEndExtended(event) ? getScheduledEndAt(event) : null}
               initialDate={event.effectiveStartAt}
+              canManageResources={event.permissions.canManageResources === true}
             />
           </PageSectionCard>
         )}

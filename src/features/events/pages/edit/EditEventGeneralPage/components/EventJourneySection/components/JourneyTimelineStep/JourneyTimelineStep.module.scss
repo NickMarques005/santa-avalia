@@ -1,0 +1,142 @@
+// Passo da timeline. Horizontal por padrão (marcador em cima, texto embaixo); quando
+// o container da timeline estreita vira vertical (marcador à esquerda). O conector
+// até o próximo passo é o ::after, colorido pelo status deste passo (concluído = verde).
+.step {
+  --marker: 46px;
+  --line: #e4dde1;
+
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  text-align: center;
+
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--marker) / 2 - 1px);
+    left: calc(50% + var(--marker) / 2 + 8px);
+    right: calc(-50% + var(--marker) / 2 + 8px);
+    height: 2px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+}
+
+.status-completed {
+  --line: #16a06f;
+}
+
+.marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--marker);
+  height: var(--marker);
+  border-radius: 50%;
+  border: 2px solid #e4dde1;
+  background: #f7f4f6;
+  color: #8b8490;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.status-completed .marker {
+  border-color: #16a06f;
+  background: #16a06f;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(22, 160, 111, 0.28);
+}
+
+.status-current .marker {
+  border-color: #d01c55;
+  background: #ffffff;
+  box-shadow: 0 0 0 5px rgba(208, 28, 85, 0.14);
+}
+
+.currentDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e8316f, #c4124a);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #3b0f1f;
+}
+
+.status-current .label {
+  color: #d01c55;
+}
+
+.status-pending .label {
+  color: #6b6068;
+  font-weight: 500;
+}
+
+.date {
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: #8b8490;
+}
+
+.statusLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.status-completed .statusLabel {
+  color: #16a06f;
+}
+
+.status-current .statusLabel {
+  color: #d01c55;
+}
+
+// Container da timeline estreito: lista vertical com a linha descendo pelo marcador
+@container (max-width: 380px) {
+  .step {
+    --marker: 40px;
+
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding-bottom: 1.25rem;
+    text-align: left;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &:not(:last-child)::after {
+      top: calc(var(--marker) + 4px);
+      bottom: 4px;
+      left: calc(var(--marker) / 2 - 1px);
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+  }
+
+  .info {
+    align-items: flex-start;
+    padding-top: 0.15rem;
+  }
+}

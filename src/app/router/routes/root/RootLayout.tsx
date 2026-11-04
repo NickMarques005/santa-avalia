@@ -7,6 +7,8 @@ import PrintRenderer from "@/features/print/components/PrintRenderer";
 import ScrollToTop from "@/shared/components/layout/ScrollToTop";
 import AppPopupControllerGroup from "@/features/ui/popup/controllers/app";
 import AppPanelControllerGroup from "@/features/ui/panel/controllers";
+import CookieNotice from "@/features/legal/components/CookieNotice";
+import EventProgressToastController from "@/features/notifications/components/EventProgressToastController";
 import RouteProgressBar from "../../route-components/RouteProgressBar";
 import RouteLoadingFallback from "../../route-components/RouteLoadingFallback";
 //import { resourceToastService } from "@/resources/toast/resourceToastService";
@@ -28,6 +30,9 @@ const RootLayout = () => {
       {/* Listener global que processa toasts vindos por rota (sessionStorage) */}
       <RouteToastListener />
 
+      {/* Toasts de marco/fase do evento (catch-up + ao vivo) — precisa do router para navegar */}
+      <EventProgressToastController />
+
       {/* Barra de progresso do topo — reflete navegação/carregamento real */}
       <RouteProgressBar />
 
@@ -47,6 +52,9 @@ const RootLayout = () => {
 
       {/* Controlador de paineis globais */}
       <AppPanelControllerGroup />
+
+      {/* Aviso e preferências de cookies */}
+      <CookieNotice />
 
       {
         /*

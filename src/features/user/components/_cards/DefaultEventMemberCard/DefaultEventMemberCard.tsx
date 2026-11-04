@@ -2,13 +2,16 @@ import React from "react";
 import clsx from "clsx";
 import styles from "./DefaultEventMemberCard.module.scss";
 import { UserRole } from "@/shared/types/auth/userRole.types";
-import IconButton from "@mui/material/IconButton";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import ListItemText from "@mui/material/ListItemText";
+import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { DefaultEventMemberCardProps } from "./types";
-import { FaEllipsisVertical, FaStar, FaUser } from "react-icons/fa6";
+import { FaStar } from "react-icons/fa6";
+import { LuUser } from "react-icons/lu";
+
+// Fora do componente para não recriar a cada render
+const memberActions: ActionDropdownOption[] = [
+  { label: "Ver Perfil", value: "view", icon: LuUser },
+];
 
 const DefaultEventMemberCard: React.FC<DefaultEventMemberCardProps> = ({
   user,
@@ -32,17 +35,7 @@ const DefaultEventMemberCard: React.FC<DefaultEventMemberCardProps> = ({
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }, [user?.name]);
 
-  // Menu state
-  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const menuOpen = Boolean(anchorEl);
-  const handleMenuOpen = (e: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(e.currentTarget);
-  };
-  const handleMenuClose = () => {
-    setAnchorEl(null);
-  };
   const handleViewProfile = () => {
-    handleMenuClose();
     onViewProfile?.(user.id);
   };
 
@@ -98,38 +91,17 @@ const DefaultEventMemberCard: React.FC<DefaultEventMemberCardProps> = ({
 
       {/* Menu de ações */}
       <div className={styles.actions}>
-        <IconButton
-          aria-label="Mais opções"
-          aria-controls={menuOpen ? `member-menu-${user.id}` : undefined}
-          aria-haspopup="true"
-          aria-expanded={menuOpen ? "true" : undefined}
-          onClick={handleMenuOpen}
-          size="small"
-        >
-          <FaEllipsisVertical size={18} color="#666" />
-        </IconButton>
-
-        <Menu
-          id={`member-menu-${user.id}`}
-          anchorEl={anchorEl}
-          open={menuOpen}
-          onClose={handleMenuClose}
-          anchorOrigin={{
-            vertical: "bottom",
-            horizontal: "right",
-          }}
-          transformOrigin={{
-            vertical: "top",
-            horizontal: "right",
-          }}
-        >
-          <MenuItem onClick={handleViewProfile}>
-            <ListItemIcon>
-              <FaUser size={16} color="currentColor" />
-            </ListItemIcon>
-            <ListItemText>Ver Perfil</ListItemText>
-          </MenuItem>
-        </Menu>
+        <ActionDropdown
+          iconOnly
+          showChevron={false}
+          buttonVariant="ghost"
+          buttonScheme="neutral"
+          buttonSize="sm"
+          radius="circle"
+          actions={memberActions}
+          onSelect={handleViewProfile}
+          ariaLabel="Mais opções"
+        />
       </div>
     </div>
   );

@@ -22,7 +22,7 @@ export type SimpleEventSettings_CreateEvent_Payload = Partial<
   // registration
   registration?: Partial<EventRegistrationSettings>;
   // notifications
-  notifications?: Partial<Pick<EventNotificationSettings, "notifyRoles">>;
+  notifications?: Partial<EventNotificationSettings>;
   // analytics
   analytics?: Partial<Pick<EventAnalyticSettings, "enabled">>;
 };

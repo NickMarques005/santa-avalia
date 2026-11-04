@@ -1,5 +1,4 @@
 import { useCallback } from "react";
-import { PublicEventItem } from "@/features/events/types/event.item.types";
 import { useSetSearchParams } from "@/shared/hooks/params/useSearchParam";
 import { stringParam } from "@/shared/lib/params/search-params.serializers";
 import { useSearchParams } from "react-router-dom";
@@ -9,29 +8,29 @@ import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 const queryParam = stringParam("");
 
 export interface UseAllEventsSearchReturn {
+  /** Valor do input (imediato). */
   searchQuery: string;
+  /**
+   * Busca aplicada = `?q=` da URL (já debounced) — é o que vai para a API (`search`; a busca sem acento é do
+   * backend). Vem da URL, e não do valor debounced direto, porque o `q` e o reset de `page` mudam na MESMA
+   * navegação: a query muda uma vez só, em vez de buscar (busca nova + página velha) e logo depois a página 1.
+   */
+  appliedSearch: string;
   handleSearchChange: (value: string) => void;
-  applySearch: (events: PublicEventItem[]) => PublicEventItem[];
 }
-
-const normalize = (str: string) =>
-  str
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
 
 export function useAllEventsSearch(): UseAllEventsSearchReturn {
   const setParams = useSetSearchParams();
   const [searchParams] = useSearchParams();
 
-  const initialValue = queryParam.parse(searchParams.get("q"));
+  const appliedSearch = queryParam.parse(searchParams.get("q"));
 
   const {
     search: searchQuery,
     onSearchChange,
     debouncedSearch,
   } = useSearchInput({
-    initialValue,
+    initialValue: appliedSearch,
     debounceMs: 400,
   });
 
@@ -48,20 +47,5 @@ export function useAllEventsSearch(): UseAllEventsSearchReturn {
     [onSearchChange],
   );
 
-  const applySearch = useCallback(
-    (events: PublicEventItem[]): PublicEventItem[] => {
-      const q = normalize(debouncedSearch.trim());
-      if (!q) return events;
-      return events.filter((e) => {
-        const inName = normalize(e.name).includes(q);
-        const inLocation = e.locationName
-          ? normalize(e.locationName).includes(q)
-          : false;
-        return inName || inLocation;
-      });
-    },
-    [debouncedSearch],
-  );
-
-  return { searchQuery, handleSearchChange, applySearch };
+  return { searchQuery, appliedSearch, handleSearchChange };
 }

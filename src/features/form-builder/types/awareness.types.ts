@@ -12,6 +12,7 @@ export type FormBuilderTargetType =
   | "section"
   | "question"
   | "image"
+  | "video"
   | "title-description";
 export type FormBuilderField = "title" | "description" | "options" | "config";
 
@@ -36,6 +37,7 @@ export type FormBuilderDragPreviewKind =
   | "section"
   | "question"
   | "image"
+  | "video"
   | "title-description"
   | "toolbox-field";
 

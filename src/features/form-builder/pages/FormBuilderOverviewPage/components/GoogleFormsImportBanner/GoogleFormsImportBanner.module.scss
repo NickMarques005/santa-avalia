@@ -5,7 +5,9 @@
     justify-content: space-between;
     gap: 1.5rem;
     width: 100%;
-    padding: 2rem 2.25rem;
+    --banner-px: 2.25rem;
+    --banner-py: 2rem;
+    padding: var(--banner-py) var(--banner-px);
     border-radius: 20px;
     min-height: 280px;
     overflow: hidden;
@@ -20,13 +22,15 @@
         #fffbfb;
 }
 
-.illustrationLayer {
+.illustration {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
     z-index: 0;
-    background-size: cover;
-    background-position: center right;
-    background-repeat: no-repeat;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: right center;
     opacity: 0.9;
     pointer-events: none;
 
@@ -102,11 +106,8 @@
 @include is-tablet-down {
     .banner {
         flex-wrap: wrap;
-        padding: 1.5rem 1.75rem;
-    }
-
-    .illustrationLayer {
-        display: none;
+        --banner-px: 1.75rem;
+        --banner-py: 1.5rem;
     }
 
     .title {
@@ -116,5 +117,51 @@
     .actions {
         width: 100%;
         align-items: flex-start;
+    }
+}
+
+@include is-mobile-large-down {
+    .banner {
+        --banner-px: 1.25rem;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .header {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 110px;
+        margin: calc(var(--banner-py) * -1) calc(var(--banner-px) * -1) 0;
+        padding: 1rem var(--banner-px);
+        isolation: isolate;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            width: 70%;
+            background-image: var(--illustration);
+            background-size: cover;
+            background-position: center right;
+            background-repeat: no-repeat;
+            opacity: 0.9;
+            pointer-events: none;
+            mask-image: linear-gradient(to left, black 85%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to left, black 85%, transparent 100%);
+        }
+    }
+}
+
+@include is-mobile-small-down {
+    .header {
+        &::before {
+            width: 100%;
+            mask-image: linear-gradient(to left, black 100%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to left, black 100%, transparent 100%);
+        }
     }
 }

@@ -1,4 +1,5 @@
 import React from "react";
+import { QuestionValidationSlot } from "../_features/AnswerValidationFeature";
 import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
 import { TimeBuilderFieldProps } from "./types";
 import BuilderEditableTime from "../_editable-fields/BuilderEditableTime";
@@ -34,6 +35,12 @@ const TimeBuilderField: React.FC<TimeBuilderFieldProps> = ({
         onPlaceholderChange={handlePlaceholderChange}
         disabled={false}
         theme={themeColor}
+      />
+      <QuestionValidationSlot
+        sectionId={sectionId}
+        fieldConfig={fieldConfig}
+        isSelected={isSelected}
+        themeColor={themeColor}
       />
     </BuilderQuestionFieldWrapper>
   );

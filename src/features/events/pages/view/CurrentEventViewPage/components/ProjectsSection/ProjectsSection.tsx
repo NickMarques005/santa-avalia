@@ -1,5 +1,6 @@
 import React from "react";
 import clsx from "clsx";
+import { motion } from "framer-motion";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
 import styles from "./ProjectsSection.module.scss";
 import { useProjectsCarousel } from "./hooks/useProjectsCarousel";
@@ -19,6 +20,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   projects = [],
   total,
   onViewAll,
+  onOpenProject,
 }) => {
   const resolvedTotal = total ?? projects.length;
   const extraCount = Math.max(0, resolvedTotal - projects.length);
@@ -26,19 +28,22 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
   const {
     trackRef,
+    x,
     setItemRef,
     itemsPerView,
+    maxOffset,
+    canDrag,
     canScrollLeft,
     canScrollRight,
     isDragging,
     activePage,
     pageCount,
     scrollByDirection,
-    handlePointerDown,
-    handlePointerMove,
-    handlePointerUp,
-    handleItemClickCapture,
-  } = useProjectsCarousel({ itemsLength });
+    handleDragStart,
+    handleDragEnd,
+    handleClickCapture,
+    handleFocusCapture,
+  } =useProjectsCarousel({ itemsLength });
 
   if (resolvedTotal === 0) return null;
 
@@ -58,42 +63,52 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         />
 
         <div
-          ref={trackRef}
-          className={clsx(styles.carouselTrack, {
-            [styles.dragging]: isDragging,
-          })}
+          className={styles.carouselViewport}
           style={{ "--items-per-view": itemsPerView } as React.CSSProperties}
-          onPointerDown={handlePointerDown}
-          onPointerMove={isDragging ? handlePointerMove : undefined}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          onClickCapture={handleItemClickCapture}
-          role="list"
         >
-          {projects.map((project, index) => (
-            <div
-              key={project.id}
-              ref={setItemRef(index)}
-              className={styles.carouselItem}
-              role="listitem"
-            >
-              <ProjectCard
-                project={project}
-                index={index}
-                leading={index === 0}
-              />
-            </div>
-          ))}
+          <motion.div
+            ref={trackRef}
+            className={clsx(styles.carouselTrack, {
+              [styles.draggable]: canDrag,
+              [styles.dragging]: isDragging,
+            })}
+            style={{ x }}
+            drag={canDrag ? "x" : false}
+            dragConstraints={{ left: -maxOffset, right: 0 }}
+            dragElastic={0.12}
+            dragMomentum={false}
+            onDragStart={handleDragStart}
+            onDragEnd={handleDragEnd}
+            onClickCapture={handleClickCapture}
+            onFocusCapture={handleFocusCapture}
+            role="list"
+          >
+            {projects.map((project, index) => (
+              <div
+                key={project.id}
+                ref={setItemRef(index)}
+                className={styles.carouselItem}
+                role="listitem"
+              >
+                <ProjectCard
+                  project={project}
+                  index={index}
+                  leading={index === 0}
+                  onOpen={onOpenProject}
+                />
+              </div>
+            ))}
 
-          {extraCount > 0 && (
-            <div
-              ref={setItemRef(projects.length)}
-              className={styles.carouselItem}
-              role="listitem"
-            >
-              <MoreProjectsCard extraCount={extraCount} onOpen={onViewAll} />
-            </div>
-          )}
+            {extraCount > 0 && (
+              <div
+                ref={setItemRef(projects.length)}
+                className={styles.carouselItem}
+                role="listitem"
+              >
+                <MoreProjectsCard extraCount={extraCount} onOpen={onViewAll} />
+              </div>
+            )}
+          </motion.div>
         </div>
       </section>
     </CustomWrapper>

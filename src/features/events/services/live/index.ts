@@ -6,6 +6,10 @@ export { default as useStartEvent, type StartEventVars } from "./useStartEvent.a
 export { default as useCompleteEvent, type CompleteEventVars } from "./useCompleteEvent.api";
 export { default as useExtendEvent, type ExtendEventVars } from "./useExtendEvent.api";
 export { default as useCancelEvent, type CancelEventVars } from "./useCancelEvent.api";
+export { default as usePublishEventResults, type PublishEventResultsVars } from "./usePublishEventResults.api";
+export { default as useUnpublishEventResults, type UnpublishEventResultsVars } from "./useUnpublishEventResults.api";
+export * from "./useGetLiveEvaluations.api";
 export * from "./useGetLiveProjects.api";
 export * from "./useGetLiveProject.api";
 export * from "./useGetLiveAlerts.api";
+export * from "./useGetEventClosePreview.api";

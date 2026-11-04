@@ -7,6 +7,7 @@ import { useBuilderFormSelection } from "@/features/form-builder/contexts/Builde
 import { useCurrentBuildForm } from "@/features/form-builder/contexts/CurrentBuildFormContext";
 import MoveToSectionFloatingPanel from "./panels/MoveToSectionFloatingPanel";
 import BuilderShortcutsFloatingPanel from "./panels/BuilderShortcutsFloatingPanel";
+import BuilderShortcutsTutorialBar from "../BuilderShortcutsTutorialBar";
 import MakeFormCopyFloatingPanel from "./panels/MakeFormCopyFloatingPanel";
 import BuilderFormSelectionFloatingPanel from "./panels/BuilderFormSelectionFloatingPanel";
 import RubricEditorFloatingPanel from "./panels/RubricEditorFloatingPanel";
@@ -34,6 +35,7 @@ const BuilderPanelsGroup: React.FC = () => {
   // Painéis do Menu Principal
   const {
     shortcutsPanel,
+    shortcutsTutorial,
     formCopyPanel,
     makeFormCopy,
     isCopying,
@@ -90,7 +92,16 @@ const BuilderPanelsGroup: React.FC = () => {
       <BuilderShortcutsFloatingPanel
         isOpen={shortcutsPanel.isOpen}
         onClose={shortcutsPanel.close}
+        onStartTutorial={() => {
+          shortcutsPanel.close();
+          shortcutsTutorial.open();
+        }}
       />
+
+      {/* Barra do modo tutorial de atalhos */}
+      {shortcutsTutorial.isOpen && (
+        <BuilderShortcutsTutorialBar onExit={shortcutsTutorial.close} />
+      )}
 
       {/* Painel de Cópia de Formulário */}
       <MakeFormCopyFloatingPanel

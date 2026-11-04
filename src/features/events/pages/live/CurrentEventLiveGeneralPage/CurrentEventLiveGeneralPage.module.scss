@@ -22,16 +22,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.occurrenceCountBadge {
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #64748b;
-  background: #f1f5f9;
-  white-space: nowrap;
-}
-
 @include is-tablet-down {
   .sessionRow,
   .activityRow,

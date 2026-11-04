@@ -1,5 +1,6 @@
 import { IconType } from "react-icons";
 import { ControlSize } from "../ui/control.types";
+import type { ResourceStatusEntry } from "@/shared/constants/component/resource-status-tone.config";
 
 export type DropdownOptionVariant =
   | "default"
@@ -9,6 +10,8 @@ export type DropdownOptionVariant =
 export interface SelectDropdownOption<T = string> {
   label: string;
   description?: string;
+  // Selo de status ao lado do rótulo (só na lista, não no toggle).
+  badge?: ResourceStatusEntry;
   value: T;
   icon?: IconType;
   hasBottomDivider?: boolean;
@@ -22,6 +25,8 @@ export interface ActionDropdownOption<T = string> {
   hasBottomDivider?: boolean;
   submenu?: ActionDropdownOption<T>[];
   disabled?: boolean;
+  // Handler da própria ação — alternativa ao `onSelect` do dropdown.
+  onClick?: () => void;
 }
 
 export interface ComboBoxOption {

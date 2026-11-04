@@ -1,39 +1,37 @@
 # Como Avaliar um Projeto
 
-Este guia é voltado ao **Avaliador** — o usuário responsável por preencher as avaliações dos projetos delegados a ele.
+Este guia é voltado ao **Avaliador**, responsável por preencher as avaliações dos projetos vinculados a ele. Cada avaliação segue o formulário configurado pelo organizador (notas, textos, seleções, anexos de imagem ou PDF e, às vezes, um vídeo). Algumas perguntas podem aparecer ou levar a outras seções conforme as respostas: veja [Lógica Condicional](/documentacao/form-builder/logica-condicional).
 
-## Acessando seus projetos
+## Rascunho e envio
 
-Ao entrar no Santa Avalia, acesse **Avaliações** no menu principal. Você verá a lista de todos os eventos em que está participando e, dentro de cada um, os projetos sob sua responsabilidade.
+As respostas são **salvas automaticamente** como rascunho; ao sair e voltar, você retoma de onde parou. Rascunho não conta como avaliação concluída. Apagar uma resposta também a remove do que está salvo.
 
-## Iniciando uma avaliação
+Ao enviar, a avaliação é registrada definitivamente e **não pode ser editada**. Se algo precisar mudar, peça ao organizador para **reabri-la**.
 
-Clique em um projeto para abrir sua página. Em seguida, clique em **Avaliar**. O formulário de avaliação do evento será exibido.
+## A nota da avaliação
 
-## Preenchendo o formulário
+Depende de como o formulário foi configurado:
 
-O formulário é composto por campos configurados pelo Gerente do evento. Para cada campo:
+- **Pontuação automática:** a nota é calculada a partir das respostas e das rubricas selecionadas. Se uma questão de pontuação manual foi respondida, informe o nível ou a nota da rubrica antes de enviar; senão o envio é bloqueado, para a nota não sair menor do que deveria.
+- **Nota final informada por você:** quando o organizador exige, é preciso informar uma nota entre 0 e a nota máxima do formulário (até 2 casas decimais). Sem ela, não há envio.
+- **Sem nota** (padrão): o formulário só coleta respostas. A avaliação conclui normalmente como **Sem nota** e não entra em médias nem rankings.
 
-- **Campos de Nota** — insira um valor numérico dentro do intervalo indicado
-- **Campos de Texto** — escreva sua observação ou comentário
-- **Campos de Seleção** — escolha a opção que melhor representa sua avaliação
+## Quando a avaliação fica somente leitura
 
-Leia a descrição de cada campo com atenção — ela traz orientações do Gerente sobre como pontuar.
+A edição é bloqueada quando você já enviou a avaliação; o organizador a **bloqueou** ou **descartou**; a sessão do projeto ainda não começou (para quem não havia iniciado); o evento não começou ou já foi encerrado; ou você deixou de ser membro do evento. Se o organizador desbloquear ou reabrir com a página aberta, ela volta a ser editável sozinha.
 
-## Salvar como rascunho
+Integrantes do grupo de um projeto não podem avaliá-lo (conflito de interesse).
 
-Se precisar pausar a avaliação, clique em **Salvar Rascunho**. O preenchimento é mantido e você pode retomar de onde parou. Rascunhos não são visíveis ao Gerente e não contam como avaliação concluída.
+## Prazos e lembretes
 
-## Enviando a avaliação
+Você recebe lembretes 24 horas e 1 hora antes do início, aviso quando a sessão de um projeto abre, aviso cerca de 30 minutos antes do fim do evento (se houver avaliação pendente) e um lembrete diário de pendências. O organizador pode desligar alguns desses avisos.
 
-Quando terminar, clique em **Enviar Avaliação**. Após o envio:
+Avaliações não enviadas quando o evento é encerrado viram **Não avaliadas** e não podem mais ser respondidas; os rascunhos ficam guardados.
 
-- A avaliação é registrada definitivamente
-- O projeto aparece como **Avaliado** na sua lista
-- O Gerente recebe a confirmação no painel de acompanhamento
+### Avaliação atrasada
 
-> **Atenção:** Após enviar, a avaliação não pode ser editada. Revise todas as respostas antes de confirmar o envio.
+Se a sessão do projeto termina e você ainda não iniciou a avaliação, ela passa a **Atrasada**, mas **você ainda pode responder**: o prazo final é o fim do evento. Quem começa depois da sessão tem a avaliação registrada como iniciada com atraso, e a nota entra normalmente na média do projeto. Depois de enviada, aparece como **Enviada com atraso** para você, **Concluída com atraso** para a organização, e os relatórios indicam o atraso. Vínculos não restritos ao horário da sessão nunca ficam atrasados.
 
-## Prazo
+## Resultados
 
-Você receberá notificações sobre o prazo de encerramento das avaliações. Avaliações não enviadas até o prazo são descartadas.
+Depois do evento, a nota e a posição dos projetos que você avaliou só aparecem para você se o organizador ativar **Resultado visível aos avaliadores** (padrão: desligado). As notas dos outros avaliadores ficam sempre restritas à organização.

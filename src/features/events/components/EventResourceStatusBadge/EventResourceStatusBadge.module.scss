@@ -1,10 +1,11 @@
 .statusItem {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    font-size: 0.825rem;
+    // Mesmo tamanho do TagBadge — tamanho padrão de badge no app.
+    gap: 0.3rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    padding: 0.25rem 0.75rem;
+    padding: 0.1875rem 0.625rem;
     border-radius: 999px;
     white-space: nowrap;
     width: fit-content;
@@ -27,6 +28,22 @@
 .statusVariant_danger {
     color: #ff0505;
     background: #ffdada;
+}
+
+.statusVariant_info {
+    color: #1a64d1;
+    background: #d8e7fb;
+}
+
+.statusVariant_purple {
+    // Mesmo roxo do evento encerrado (tone-closed em EventStatusIndicator).
+    color: #7c5cf0;
+    background: #ece7fd;
+}
+
+.statusVariant_archived {
+    color: #c2410c;
+    background: #ffedd5;
 }
 
 .statusVariant_neutral {

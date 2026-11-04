@@ -22,7 +22,6 @@ const AppEventStatusBadge = ({ status, isArchived, className }: AppEventStatusBa
       className={`${styles.badge} ${className ?? ""}`}
       style={{ background: config.bg, color: config.text }}
     >
-      <span className={styles.dot} style={{ background: config.dot }} />
       {config.label}
     </span>
   );

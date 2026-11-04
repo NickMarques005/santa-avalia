@@ -29,6 +29,7 @@ export const useTemplateDisciplineHandling = ({
           name: template.name,
           description: template.description,
           isTemplate: true,
+          templateId: template.id,
         };
         append(newDiscipline);
       }

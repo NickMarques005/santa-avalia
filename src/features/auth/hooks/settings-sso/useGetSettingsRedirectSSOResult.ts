@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { firebaseProviderService } from "@/resources/firebase/services/FirebaseProviderService";
 import { useSettingsLoginMethodsService } from "@/features/settings/hooks/useSettingsLoginMethodsService";
+import { ProviderId } from "@/shared/types/auth/authProvider.types";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 
 interface Props {
@@ -33,7 +34,7 @@ export const useGetSettingsRedirectSSOResult = ({
         const idToken = await result.user.getIdToken();
 
         // Validar link do provedor no servidor
-        const linkRes = await linkUserProvider.mutateAsync({ idToken });
+        const linkRes = await linkUserProvider.mutateAsync({ idToken, providerId: result.providerId as ProviderId });
 
         // Atualizar a lista de provedores
         await getLoginProviders.refetch();

@@ -1,44 +1,44 @@
-import { useEffect, useState, useCallback } from "react";
-import { CompactAppUser } from "@/features/user/types/user.types";
-import { mockFetchCollaboratorsByEvent } from "@/shared/mocks/publicEventCollaboratorsMockData";
+import { useCallback } from "react";
+import type { PublicPerson } from "@/features/events/types/event.public.types";
+import { usePublicEventCollaborators } from "@/features/events/services/public";
+import { getPublicErrorKind } from "@/shared/utils/server/publicRequestError";
+
+export const COLLABORATORS_PER_PAGE = 50;
 
 export interface UseEventCollaboratorsReturn {
-  collaborators: CompactAppUser[];
+  collaborators: PublicPerson[];
+  /** Total no servidor (pode ser maior que `collaborators.length` quando passa de uma página). */
+  total: number;
   isLoading: boolean;
   isError: boolean;
   errorMessage: string | null;
   refetch: () => void;
 }
 
-export function useEventCollaboratorsBehavior(
-  eventId: string | undefined
-): UseEventCollaboratorsReturn {
-  const [collaborators, setCollaborators] = useState<CompactAppUser[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isError, setIsError] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+/**
+ * Colaboradores públicos de um evento (`GET /public/events/:slug/collaborators`), organizadores primeiro. Fetch lazy:
+ * o hook só existe na sub-rota "Colaboradores". A API devolve `[]` quando o organizador escondeu os membros (a aba
+ * nem aparece nesse caso).
+ */
+export function useEventCollaboratorsBehavior(slug: string | undefined, enabled = true): UseEventCollaboratorsReturn {
+  const query = usePublicEventCollaborators({ slug, page: 1, limit: COLLABORATORS_PER_PAGE, enabled });
 
-  const fetchCollaborators = useCallback(async () => {
-    if (!eventId) return;
-    setIsLoading(true);
-    setIsError(false);
-    setErrorMessage(null);
-    try {
-      const data = await mockFetchCollaboratorsByEvent(eventId);
-      setCollaborators(data);
-    } catch (err) {
-      setIsError(true);
-      setErrorMessage(
-        err instanceof Error ? err.message : "Erro ao carregar colaboradores."
-      );
-    } finally {
-      setIsLoading(false);
-    }
-  }, [eventId]);
+  const { refetch: queryRefetch } = query;
+  const refetch = useCallback(() => {
+    void queryRefetch();
+  }, [queryRefetch]);
 
-  useEffect(() => {
-    fetchCollaborators();
-  }, [fetchCollaborators]);
-
-  return { collaborators, isLoading, isError, errorMessage, refetch: fetchCollaborators };
+  const collaborators = query.data?.data ?? [];
+  return {
+    collaborators,
+    total: query.data?.total ?? collaborators.length,
+    isLoading: query.isPending,
+    isError: query.isError,
+    errorMessage: query.isError
+      ? getPublicErrorKind(query.error) === "rate_limited"
+        ? "Muitas requisições em pouco tempo. Aguarde alguns instantes."
+        : "Não foi possível carregar os colaboradores."
+      : null,
+    refetch,
+  };
 }

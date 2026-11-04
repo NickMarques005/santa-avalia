@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { SingleFormPopoverHeaderProps } from "./types";
 import { FaFileLines } from "react-icons/fa6";
 import { IconType } from "react-icons";
-import { LuCircle, LuCircleCheck, LuClock, LuPencil } from "react-icons/lu";
+import { LuArchive, LuCircle, LuCircleCheck, LuPencil } from "react-icons/lu";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 
 const SingleFormPopoverHeader: React.FC<SingleFormPopoverHeaderProps> = ({
@@ -25,7 +25,7 @@ const SingleFormPopoverHeader: React.FC<SingleFormPopoverHeaderProps> = ({
       ? LuCircleCheck
       : status === "draft"
         ? LuCircle
-        : LuClock;
+        : LuArchive;
 
   return (
     <header className={clsx(styles.header)}>

@@ -25,6 +25,7 @@ import { useIsFormStructureLocked } from "../../../../hooks/useIsFormStructureLo
 
 const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
   themeColor = "blue",
+  hasTools = true,
 }) => {
   // Ref para o container de scroll
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -106,7 +107,7 @@ const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
     <>
       <div
         ref={canvasRef}
-        className={clsx(styles.canvas, "theme-canvas-bg")}
+        className={clsx(styles.canvas, hasTools && styles.withTools, "theme-canvas-bg")}
         onContextMenu={(e) => {
           // Mesmo motivo dos cards (BuilderContentItemBaseCard/
           // BuilderSectionCard): em touch, o menu de contexto flutuante
@@ -126,7 +127,12 @@ const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
             onAddSection={addNewSection}
           />
         ) : (
-          <div className={styles.sectionListWrapper}>
+          <div
+            className={clsx(
+              styles.sectionListWrapper,
+              hasTools && styles.withTools,
+            )}
+          >
             {isLocked ? (
               <>
                 <FormStructureLockedBanner />

@@ -4,10 +4,9 @@ import { PublicEventDetailsHeaderProps } from "./types";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup/AvatarGroup";
 import AppRouteBreadcrumb from "@/shared/components/navigation/breadcrumb/AppRouteBreadcrumb";
 import { formatEventPeriodLabel } from "@/features/events/helpers/eventPeriodFormat";
-import { buildSlug } from "@/shared/utils/string/slugHandler";
+import { publicEventUrl } from "@/features/main/constants/publicEventPaths";
 import images from "@/shared/utils/ui/images/images";
-import { BREADCRUMB_HIDDEN } from "@/shared/constants/component/breadcrumb.values";
-import { LuCalendarDays, LuMapPin, LuShare2, LuUsers } from "react-icons/lu";
+import { LuCalendarDays, LuMapPin, LuShare2, LuTrophy, LuUsers } from "react-icons/lu";
 const PublicEventDetailsHeader: React.FC<PublicEventDetailsHeaderProps> = ({
   eventDetails,
   isLoading
@@ -16,7 +15,7 @@ const PublicEventDetailsHeader: React.FC<PublicEventDetailsHeaderProps> = ({
     return <div className={styles.headerSkeleton} aria-hidden="true" />;
   }
   const {
-    id,
+    canonicalSlug,
     name,
     imageUrl,
     period,
@@ -24,32 +23,29 @@ const PublicEventDetailsHeader: React.FC<PublicEventDetailsHeaderProps> = ({
     shortDescription,
     members = [],
     memberCount = 0,
-    tags = []
+    tags = [],
+    results
   } = eventDetails;
   const periodLabel = formatEventPeriodLabel(period);
   const locationLabel = location?.name ? location.address ? `${location.name} — ${location.address}` : location.name : null;
+  // Sempre a URL canônica (slug vigente), mesmo que a pessoa tenha chegado por um slug antigo.
+  const shareUrl = publicEventUrl(canonicalSlug);
   const handleShare = async () => {
     if (navigator.share) {
       await navigator.share({
         title: name,
-        url: window.location.href
+        url: shareUrl
       });
     } else {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(shareUrl);
     }
   };
 
-  // Monta o labelMap dinamicamente com o ID e slug do evento
-  // URL: /eventos/ver/:id/:slug
-  // Resultado: Home / Eventos / <nome do evento>
-  const eventSlug = buildSlug(name);
+  // URL: /eventos/:slug/<aba> → Home / Eventos / <nome do evento>
   const breadcrumbLabelMap: Record<string, string> = {
     eventos: "Eventos",
-    ver: BREADCRUMB_HIDDEN,
-    // oculta o segmento "ver"
-    [id]: BREADCRUMB_HIDDEN,
-    // oculta o ID
-    [eventSlug]: name // substitui o slug pelo nome legível
+    // substitui o slug pelo nome legível
+    [canonicalSlug]: name
   };
   return <header className={styles.header}>
       {/* Background */}
@@ -86,8 +82,12 @@ const PublicEventDetailsHeader: React.FC<PublicEventDetailsHeaderProps> = ({
               {memberCount > 0 && <div className={styles.metaItem}>
                   <LuUsers size={15} color="rgba(255,255,255,0.72)" />
                   <span>
-                    {memberCount} participante{memberCount !== 1 ? "s" : ""}
+                    {memberCount} {memberCount !== 1 ? "membros" : "membro"} na equipe
                   </span>
+                </div>}
+              {results?.published && <div className={styles.metaItem}>
+                  <LuTrophy size={15} color="rgba(255,255,255,0.72)" />
+                  <span>Resultados publicados</span>
                 </div>}
             </div>
 
@@ -98,7 +98,11 @@ const PublicEventDetailsHeader: React.FC<PublicEventDetailsHeaderProps> = ({
               </div>}
 
             {members.length > 0 && <div className={styles.avatarRow}>
-                <AvatarGroup members={members.slice(0, 5)} maxVisible={5} size={34} hasLabel={false} />
+                <AvatarGroup members={members.slice(0, 5).map(person => ({
+          id: person.id,
+          name: person.name,
+          avatar: person.avatarUrl ?? undefined
+        }))} maxVisible={5} size={34} hasLabel={false} />
               </div>}
           </div>
 

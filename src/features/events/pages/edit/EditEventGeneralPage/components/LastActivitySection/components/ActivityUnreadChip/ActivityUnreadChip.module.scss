@@ -1,0 +1,47 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.3rem 0.2rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid #f7d3de;
+  background: #fdeef2;
+  color: #a3123f;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover {
+    background: #fbdce6;
+    border-color: #f1b9ca;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(208, 28, 85, 0.45);
+    outline-offset: 2px;
+  }
+
+  // Sem contador, o chip perde o respiro da bolinha
+  &:not(:has(.count)) {
+    padding-right: 0.7rem;
+  }
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: #d01c55;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}

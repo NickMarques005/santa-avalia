@@ -1,0 +1,112 @@
+// As cores (--ev-*) vêm do .card que envolve o gauge.
+.gauge {
+  position: relative;
+  flex-shrink: 0;
+  --u: calc(var(--gauge-size, 170px) / 170);
+
+  width: var(--gauge-size, 170px);
+  aspect-ratio: 1;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.track,
+.segment {
+  fill: none;
+  stroke-width: 13;
+}
+
+.track {
+  stroke: var(--ev-track);
+}
+
+.segment {
+  stroke-dasharray: 1;
+  animation: draw 600ms ease-out both;
+}
+
+.completed {
+  stroke: var(--ev-teal);
+}
+
+.inProgress {
+  stroke: var(--ev-amber);
+}
+
+.pending {
+  stroke: var(--ev-slate);
+}
+
+.late {
+  stroke: var(--ev-red);
+}
+
+.notEvaluated {
+  stroke: var(--ev-gray);
+}
+
+.noShow {
+  stroke: var(--ev-violet);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segment {
+    animation: none;
+  }
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.value {
+  color: var(--ev-navy);
+  font-size: calc(38 * var(--u) * var(--value-scale, 1));
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+color: var(--ev-muted);
+  font-size: calc(22 * var(--u) * var(--value-scale, 1));
+  font-weight: 600;
+}
+
+.caption,
+.percent {
+  font-size: max(10px, calc(12 * var(--u)));
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.caption {
+  max-width: calc(90 * var(--u));
+  color: var(--ev-caption);
+}
+
+.percent {
+  color: var(--ev-muted);
+}

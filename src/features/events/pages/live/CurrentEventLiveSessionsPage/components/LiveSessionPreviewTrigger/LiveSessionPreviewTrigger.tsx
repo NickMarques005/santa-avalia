@@ -87,6 +87,7 @@ const LiveSessionPreviewTrigger: React.FC<LiveSessionPreviewTriggerProps> = ({
         variant="light"
         rounded={isMobileLargeDown}
         showDragHandle={isMobileLargeDown}
+        draggable={false}
       >
         <LiveSessionDetailsPanel
           group={group}

@@ -10,13 +10,15 @@ export function formatLiveClock(countdown?: CountdownResult): string {
   return `${pad(hours)}:${pad(countdown.minutes)}:${pad(countdown.seconds)}`;
 }
 
+// "08h00" — hora local do navegador.
+export function formatLiveClockTime(iso: string): string {
+  const date = new Date(iso);
+  return `${pad(date.getHours())}h${pad(date.getMinutes())}`;
+}
+
 // "08h00 - 10h00" — janela de uma sessão, no fuso local do navegador.
 export function formatLiveTimeRange(startsAt: string, endsAt: string): string {
-  const toClock = (iso: string) => {
-    const date = new Date(iso);
-    return `${pad(date.getHours())}h${pad(date.getMinutes())}`;
-  };
-  return `${toClock(startsAt)} - ${toClock(endsAt)}`;
+  return `${formatLiveClockTime(startsAt)} - ${formatLiveClockTime(endsAt)}`;
 }
 
 // "03h59m" — versão compacta pro "Termina em" do header (sem segundos).

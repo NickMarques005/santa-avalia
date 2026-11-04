@@ -13,12 +13,21 @@ export type EventReadinessCode =
   | "project_not_published"
   | "weights_not_100"
   | "sessions_unassigned"
+  | "sessions_orphaned_assigned"
+  | "evaluator_schedule_outside_session"
+  | "evaluator_schedule_outside_period"
   | "no_evaluators"
   | "restricted_without_evaluator"
+  | "evaluator_is_project_member"
+  | "sessions_orphaned"
   | "no_members"
   | "missing_description"
   | "missing_banner"
-  | "registration_without_deadline";
+  | "registration_without_deadline"
+  | "registration_deadline_after_event"
+  | "registration_capacity_below_members"
+  // Formulário vinculado que não gera nota: não entra no resultado/ranking — só informa (Fase 4b-6).
+  | "forms_without_grade";
 
 export type EventReadinessFixTarget =
   | "info"
@@ -53,8 +62,16 @@ export interface EventPublishSchedule {
   startsImmediately: boolean;
 }
 
+// Contagens que dizem se um requisito já pode ser avaliado (ver EventReadinessFacts no backend).
+export interface EventReadinessFacts {
+  projectCount: number;
+  assignmentCount: number;
+  sessionCount: number;
+}
+
 export interface EventPublishReadinessData {
   canPublish: boolean;
+  facts: EventReadinessFacts;
   issues: EventReadinessIssue[];
   schedule: EventPublishSchedule | null;
   timezone: string;

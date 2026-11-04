@@ -4,7 +4,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 1rem;
   padding: 3rem 1.5rem;
   text-align: center;
 }
@@ -24,7 +24,6 @@
   color: #6b7280;
 }
 
-.iconSuccess,
 .iconError {
   display: flex;
   align-items: center;
@@ -32,11 +31,6 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-}
-
-.iconSuccess {
-  background-color: #dafce0;
-  color: #0ca172;
 }
 
 .iconError {
@@ -51,4 +45,21 @@
   justify-content: center;
   gap: 0.6rem;
   margin-top: 0.75rem;
+}
+
+.loadingColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+@include is-mobile-down {
+  .actions {
+    button {
+      width: 100%;
+    }
+  }
 }

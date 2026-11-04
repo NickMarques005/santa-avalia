@@ -2,11 +2,15 @@ import { EventResourceActionType } from "@/features/events/constants/eventResour
 import { useEditEventCreateDiscipline } from "@/features/events/contexts/edit/EditEventCreateDisciplineContext";
 import { useEditEventCreateForm } from "@/features/events/contexts/edit/EditEventCreateFormContext";
 import { useEditEventCreateProject } from "@/features/events/contexts/edit/EditEventCreateProjectContext";
+import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
+import { useOpenGenerateReport } from "@/features/reports/hooks/useOpenGenerateReport";
 
 export const useCreateEventResource = () => {
   const { open: openCreateDiscipline } = useEditEventCreateDiscipline();
   const { open: openCreateForm } = useEditEventCreateForm();
   const { open: openCreateProject } = useEditEventCreateProject();
+  const { currentEvent } = useCurrentEditEvent();
+  const openGenerateReport = useOpenGenerateReport();
 
   const handleCreateEventResource = (resourceType: EventResourceActionType) => {
     switch (resourceType) {
@@ -19,9 +23,12 @@ export const useCreateEventResource = () => {
       case "form":
         openCreateForm();
         break;
-      case "report":
-        console.log("Relatórios");
+      case "report": {
+        const event = currentEvent?.event;
+        // Evento cancelado não gera nem agenda (mesma regra de useGenerateReportAction).
+        if (event && event.status !== "cancelled") openGenerateReport(event);
         break;
+      }
       default:
         return;
     }

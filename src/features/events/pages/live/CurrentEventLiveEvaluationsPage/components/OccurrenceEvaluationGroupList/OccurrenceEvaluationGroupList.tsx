@@ -8,7 +8,6 @@ import type { OccurrenceEvaluationGroup } from "@/features/events/types/event.li
 interface OccurrenceEvaluationGroupListProps {
   groups: OccurrenceEvaluationGroup[];
   canGrade: boolean;
-  canManageResources: boolean;
   currentUserId?: string;
   hideEnded?: boolean;
 }
@@ -23,7 +22,6 @@ interface OccurrenceEvaluationGroupListProps {
 const OccurrenceEvaluationGroupList: React.FC<OccurrenceEvaluationGroupListProps> = ({
   groups,
   canGrade,
-  canManageResources,
   currentUserId,
   hideEnded = false,
 }) => {
@@ -52,7 +50,6 @@ const OccurrenceEvaluationGroupList: React.FC<OccurrenceEvaluationGroupListProps
           key={group.occurrence.id}
           group={group}
           canGrade={canGrade}
-          canManageResources={canManageResources}
           currentUserId={currentUserId}
         />
       ))}

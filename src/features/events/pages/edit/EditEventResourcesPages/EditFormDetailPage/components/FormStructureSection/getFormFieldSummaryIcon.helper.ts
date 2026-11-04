@@ -1,5 +1,5 @@
 import { IconType } from "react-icons";
-import { LuCircleHelp, LuImage } from "react-icons/lu";
+import { LuCircleHelp, LuImage, LuVideo } from "react-icons/lu";
 import { MdOutlineTitle } from "react-icons/md";
 import { BUILDER_TOOLBOX_FIELD_TOOLS } from "@form-builder-feature/constants/toolbox.field-tools.options";
 import { FormFieldSummary } from "@/features/events/types/edit/resource/resource-overview.types";
@@ -17,6 +17,7 @@ export function getFormFieldSummaryIcon(field: FormFieldSummary): IconType {
   }
   if (field.contentType === "title-description") return MdOutlineTitle;
   if (field.contentType === "image") return LuImage;
+  if (field.contentType === "video") return LuVideo;
   return LuCircleHelp;
 }
 
@@ -29,6 +30,7 @@ function getFormFieldSummaryTypeLabel(field: FormFieldSummary): string {
   }
   if (field.contentType === "title-description") return "Título e descrição";
   if (field.contentType === "image") return "Imagem";
+  if (field.contentType === "video") return "Vídeo";
   return "Campo";
 }
 

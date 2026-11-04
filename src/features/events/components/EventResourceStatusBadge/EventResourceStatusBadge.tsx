@@ -1,7 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import { IconType } from "react-icons";
-import { LuCheck, LuX, LuTriangleAlert, LuMinus } from "react-icons/lu";
+import { LuArchive, LuCheck, LuX, LuTriangleAlert, LuMinus, LuInfo, LuFlag } from "react-icons/lu";
 import { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
 import styles from "./EventResourceStatusBadge.module.scss";
 
@@ -23,6 +23,9 @@ const VARIANT_ICON: Record<
   success: LuCheck,
   warning: LuTriangleAlert,
   danger: LuX,
+  info: LuInfo,
+  purple: LuFlag,
+  archived: LuArchive,
   neutral: LuMinus,
 };
 
@@ -58,7 +61,7 @@ const EventResourceStatusBadge: React.FC<EventResourceStatusBadgeProps> = ({
           : undefined
       }
     >
-      <Icon size={14} color="currentColor" />
+      <Icon size={12} color="currentColor" />
       {label}
     </span>
   );

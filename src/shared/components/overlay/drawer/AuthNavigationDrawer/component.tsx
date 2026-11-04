@@ -5,6 +5,8 @@ import styles from "./AuthNavigationDrawer.module.scss";
 import DefaultDrawer from "../DefaultDrawer";
 import { AuthNavigationDrawerProps } from "./types";
 import { FaUser } from "react-icons/fa6";
+import { Link } from "react-router-dom";
+import { LEGAL_DOCUMENTS } from "@/legal/legalDocuments.constants";
 const AuthNavigationDrawer: React.FC<AuthNavigationDrawerProps> = ({
   open,
   onClose,
@@ -33,8 +35,11 @@ const AuthNavigationDrawer: React.FC<AuthNavigationDrawerProps> = ({
             <AuthNavigationLinks mode={linkMode} mobile />
           </div>
 
-          <div className={styles.footer} aria-hidden>
-            <small className={styles.footerText}>Ao continuar você aceita os termos e políticas.</small>
+          <div className={styles.footer}>
+            <small className={styles.footerText}>
+              Ao continuar você aceita os <Link to={LEGAL_DOCUMENTS.terms.path}>Termos de Uso</Link> e a{" "}
+              <Link to={LEGAL_DOCUMENTS.privacy.path}>Política de Privacidade</Link>.
+            </small>
           </div>
         </div>
       </div>

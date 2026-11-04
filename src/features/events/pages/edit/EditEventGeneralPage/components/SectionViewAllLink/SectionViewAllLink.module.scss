@@ -1,0 +1,39 @@
+.link {
+  @include button-reset;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--egp-brand, #d01c55);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--egp-brand-dark, #a3123f);
+
+    .arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(208, 28, 85, 0.45);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+.arrow {
+  transition: transform 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+}

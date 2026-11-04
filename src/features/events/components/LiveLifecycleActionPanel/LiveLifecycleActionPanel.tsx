@@ -85,7 +85,7 @@ const LiveLifecycleActionPanel: React.FC<LiveLifecycleActionPanelProps> = ({
             rows={4}
             maxLength={LIFECYCLE_REASON_MAX_LENGTH}
             errorMessage={reasonError}
-            theme="admin"
+            theme="form"
           />
 
           <div className={styles.actions}>

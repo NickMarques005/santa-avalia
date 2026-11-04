@@ -29,37 +29,42 @@ import { useEditEventLifecycle } from "@/features/events/contexts/edit/EditEvent
 import { useEventManagementPermissions } from "@/features/events/hooks/useEventManagementPermissions";
 import { useEventPresence } from "@/features/events/contexts/edit/EditEventSocketContext";
 import EventSetupPopover from "../CurrentEventEditHeaderContent/components/EventSetupPopover";
+import { useEventChecklistProgress } from "@/features/events/pages/edit/EditEventGeneralPage/hooks/useEventChecklistProgress";
 import OnlineMembersPopover from "@/features/events/components/OnlineMembersPopover";
+import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
+import { getUnpublishLockReason } from "@/features/events/helpers/eventStatusHandler";
+import type { EventStatus } from "@/features/events/types/event.structure.types";
 
-const STATUS_LABELS: Record<string, string> = {
-  draft: "Rascunho",
-  upcoming: "Em breve",
-  in_progress: "Em andamento",
-  completed: "Concluído",
-  cancelled: "Cancelado",
+// Mesmo rótulo/tom do header desktop (helper único), em pill sem dot
+const StatusBadge = ({ status }: { status: EventStatus }) => {
+  const { label, tone } = getEventStatusDisplay(status);
+  return (
+    <span className={styles.statusBadge} data-tone={tone}>
+      {label}
+    </span>
+  );
 };
 
-const StatusBadge = ({ status }: { status: string }) => (
-  <span className={styles.statusBadge} data-status={status}>
-    <span className={styles.statusDot} />
-    {STATUS_LABELS[status] ?? status}
-  </span>
-);
-
 interface SetupProgressProps {
+  label: string;
   percent: number;
   onOpen: () => void;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
 }
 
-const SetupProgress = ({ percent, onOpen, triggerRef }: SetupProgressProps) => (
+const SetupProgress = ({
+  label,
+  percent,
+  onOpen,
+  triggerRef,
+}: SetupProgressProps) => (
   <button
     type="button"
     ref={triggerRef}
     className={styles.setupRow}
     onClick={onOpen}
   >
-    <span className={styles.setupLabel}>Setup</span>
+    <span className={styles.setupLabel}>{label}</span>
     <div className={styles.progressBar}>
       <motion.div
         className={styles.progressFill}
@@ -102,7 +107,8 @@ const MobileCurrentEventEditHeader: React.FC<
 
   const status = currentEvent?.event?.status;
   const isPublished = currentEvent?.event?.isPublished;
-  const { onlineCount, onlineMembers, isPresenceReady } = useEventPresence();
+  const unpublishLock = isPublished ? getUnpublishLockReason(status) : undefined;
+  const { onlineCount, onlineMembers, isPresenceReady, isEnabled: isPresenceOn } = useEventPresence();
   const [isPresenceOpen, setIsPresenceOpen] = useState(false);
   const presenceTriggerRef = useRef<HTMLButtonElement>(null);
 
@@ -114,10 +120,12 @@ const MobileCurrentEventEditHeader: React.FC<
     publishReadiness,
   } = useEditEventPublication();
   const { requestDuplicate, requestLeaveEvent } = useEditEventLifecycle();
-  const { canPublish, canDuplicate, canExportData } =
+  const { canPublish, canDuplicate } =
     useEventManagementPermissions(currentEvent?.event);
   const [isSetupOpen, setIsSetupOpen] = useState(false);
   const setupTriggerRef = useRef<HTMLButtonElement>(null);
+  // Depois de publicado, o setup é substituído pelo progresso do evento (execução e conclusão)
+  const eventProgress = useEventChecklistProgress(currentEvent?.event?.id ?? "");
 
   const dropdownActions = [
     ...(isMobileDown
@@ -135,7 +143,7 @@ const MobileCurrentEventEditHeader: React.FC<
           },
         ]
       : []),
-    ...getEventEditHeaderMoreActions({ canDuplicate, canExportData }),
+    ...getEventEditHeaderMoreActions({ canDuplicate }),
   ];
 
   const titleShellVariants: Variants = {
@@ -215,7 +223,7 @@ const MobileCurrentEventEditHeader: React.FC<
                 <MuiTooltip
                   title={
                     canPublish
-                      ? ""
+                      ? (unpublishLock ?? "")
                       : "Você não tem permissão para publicar este evento"
                   }
                   placement="bottom"
@@ -228,7 +236,7 @@ const MobileCurrentEventEditHeader: React.FC<
                     leftIcon={isPublished ? LuGlobeLock : LuGlobe}
                     onClick={isPublished ? requestUnpublish : requestPublish}
                     loading={isPublished ? isUnpublishing : isPublishing}
-                    disabled={!canPublish}
+                    disabled={!canPublish || !!unpublishLock}
                     iconOnly
                     aria-label={
                       isPublished ? "Despublicar evento" : "Publicar evento"
@@ -371,18 +379,22 @@ const MobileCurrentEventEditHeader: React.FC<
                       exit="collapsed"
                     >
                       {status && <StatusBadge status={status} />}
-                      {status && <span className={styles.infoSep}>·</span>}
-                      <button
-                        type="button"
-                        ref={presenceTriggerRef}
-                        className={styles.onlineInfo}
-                        onClick={() => setIsPresenceOpen(true)}
-                      >
-                        <span className={styles.onlineDot} />
-                        <span className={styles.onlineLabel}>
-                          {onlineCount} online agora
-                        </span>
-                      </button>
+                      {isPresenceOn && (
+                        <>
+                          {status && <span className={styles.infoSep}>·</span>}
+                          <button
+                            type="button"
+                            ref={presenceTriggerRef}
+                            className={styles.onlineInfo}
+                            onClick={() => setIsPresenceOpen(true)}
+                          >
+                            <span className={styles.onlineDot} />
+                            <span className={styles.onlineLabel}>
+                              {onlineCount} online agora
+                            </span>
+                          </button>
+                        </>
+                      )}
                     </motion.div>
 
                     <motion.div
@@ -393,7 +405,12 @@ const MobileCurrentEventEditHeader: React.FC<
                       exit="collapsed"
                     >
                       <SetupProgress
-                        percent={isPublished ? 100 : publishReadiness.percent}
+                        label={isPublished ? "Progresso" : "Setup"}
+                        percent={
+                          isPublished
+                            ? (eventProgress.progress ?? 0)
+                            : publishReadiness.percent
+                        }
                         onOpen={() => setIsSetupOpen(true)}
                         triggerRef={setupTriggerRef}
                       />
@@ -466,7 +483,13 @@ const MobileCurrentEventEditHeader: React.FC<
           warnings={publishReadiness.warnings}
           canPublish={publishReadiness.canPublish}
           isPublished={Boolean(isPublished)}
-          isLoading={publishReadiness.isLoading}
+          isLoading={
+            isPublished
+              ? eventProgress.loadState.isLoading
+              : publishReadiness.isLoading
+          }
+          progressPercent={eventProgress.progress}
+          progressPhases={eventProgress.phases}
         />
       )}
 

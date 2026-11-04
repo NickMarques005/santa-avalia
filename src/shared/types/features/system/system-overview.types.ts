@@ -22,18 +22,3 @@ export interface SystemMetricItem {
   /** Pontos para mini sparkline (valores numéricos brutos, ordem cronológica) */
   sparkPoints?: number[];
 }
-
-export interface SystemOverviewData {
-  /** Status geral do sistema */
-  status: SystemHealthStatus;
-  /** Texto descritivo do status */
-  statusLabel: string;
-  /** Métricas resumidas exibidas no card */
-  metrics: SystemMetricItem[];
-  /** Taxa de erro atual em % */
-  errorRate: number;
-  /** Uptime em % */
-  uptime: number;
-  /** Última atualização (ISO string) */
-  lastUpdated: string;
-}

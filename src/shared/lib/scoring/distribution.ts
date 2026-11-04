@@ -6,6 +6,7 @@ import { FormSection } from "@/features/form/types/form.types";
 import { calculateQuestionMaxPoints } from "./calculations";
 import { applyQuestionMaxPoints } from "./rescale";
 import { omitObject } from "@/shared/utils/object/omit";
+import { allocateProportionally } from "./allocation";
 
 /**
  * Distribui pesos igualmente entre N itens
@@ -43,19 +44,8 @@ export function normalizeWeights(weights: number[]): number[] {
   // Se soma é zero, distribui igualmente
   if (sum === 0) return distributeWeightsEqually(weights.length);
 
-  // Normaliza proporcionalmente
-  const normalized = weights.map((w) => (w / sum) * 100);
-
-  // Arredonda para 2 casas decimais
-  const rounded = normalized.map((w) => Math.round(w * 100) / 100);
-
-  // Ajusta último item para garantir soma exata de 100%
-  const roundedSum = rounded.reduce((acc, w) => acc + w, 0);
-  const difference = Math.round((100 - roundedSum) * 100) / 100;
-  rounded[rounded.length - 1] =
-    Math.round((rounded[rounded.length - 1] + difference) * 100) / 100;
-
-  return rounded;
+  // Normaliza proporcionalmente (inteiros quando possível, soma exata)
+  return allocateProportionally(100, weights);
 }
 
 /**

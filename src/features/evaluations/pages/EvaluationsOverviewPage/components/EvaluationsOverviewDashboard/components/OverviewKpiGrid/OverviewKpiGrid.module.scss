@@ -1,0 +1,77 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.delta {
+  font-weight: 600;
+}
+
+.delta_up {
+  color: #059669;
+}
+
+.delta_down {
+  color: #dc2626;
+}
+
+.delta_flat {
+  color: #6b7280;
+}
+
+.deltaSuffix {
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.attention {
+  border-color: #f6d48b;
+}
+
+.coverageBar {
+  display: block;
+  height: 6px;
+  margin: 4px 0;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+
+  > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #c8102e;
+  }
+}
+
+.coverageWarn {
+  color: #b45309;
+  font-weight: 500;
+}
+
+.error {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.85rem;
+  color: #b91c1c;
+}
+
+// Mantém 2x2 em qualquer largura (como os KPIs de formulários); só encolhe o espaçamento.
+@include is-tablet-down {
+  .grid {
+    gap: 10px;
+  }
+}
+
+@include is-mobile-large-down {
+  .grid {
+    gap: 8px;
+  }
+
+  .coverageBar {
+    height: 5px;
+    margin: 2px 0;
+  }
+}

@@ -58,6 +58,11 @@ const BuildFormMainPage: React.FC = () => {
   const shouldShowSidebar = adaptiveShowSidebar && !isLocked;
   const shouldShowTopBar = adaptiveShowTopBar && !isLocked;
 
+  // O toolsContainer só existe quando há algo nele: toggles do toolbox (somem com a estrutura congelada) ou a
+  // barra de ações desktop (em tablet pequeno/mobile ela vai para o rodapé). O canvas só reserva espaço no topo
+  // para ele quando existe.
+  const hasTools = shouldShowSidebar || shouldShowTopBar || !isTabletSmallDown;
+
   const { theme } = useFormBuilderTheme(); // Tema atual do form builder
   const { handleDropField, handleAddFieldAfterSelection } =
     useFormDropFieldBehavior(); // Comportamento de drop/adição de campo na área de trabalho
@@ -195,6 +200,7 @@ const BuildFormMainPage: React.FC = () => {
           )}
 
           {/* Barra de ferramentas */}
+          {hasTools && (
           <div className={styles.toolsContainer}>
             {shouldShowSidebar && (
               <div className={styles.toolboxToggleContainer}>
@@ -246,12 +252,13 @@ const BuildFormMainPage: React.FC = () => {
             {/* Barra de ações Desktop*/}
             {!isTabletSmallDown && <FormActionToolbar isMobile={false} />}
           </div>
+          )}
 
           {/* Barra de busca - apenas desktop */}
           {!isMobileLargeDown && <BuilderSearchInputBar isMobile={false} />}
 
           {/* Canvas do construtor */}
-          <BuilderCanvas themeColor={theme.color} />
+          <BuilderCanvas themeColor={theme.color} hasTools={hasTools} />
 
           {/* Barra de ações Mobile*/}
           {isTabletSmallDown && <FormActionToolbar isMobile={true} />}

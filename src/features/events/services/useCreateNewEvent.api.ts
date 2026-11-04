@@ -15,6 +15,8 @@ export interface CreateEventResponse {
   id: string;
   name: string;
   slug: string;
+  // membros/disciplinas/projetos do painel que o backend não conseguiu criar
+  warnings?: string[];
 }
 
 type Vars = CreateEventFormValues;

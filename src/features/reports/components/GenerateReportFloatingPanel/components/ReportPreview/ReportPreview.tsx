@@ -1,13 +1,14 @@
 import React, { useState } from "react";
 import { LuFlag, LuInfo, LuQuote } from "react-icons/lu";
 import styles from "./ReportPreview.module.scss";
-import images from "@/shared/utils/ui/images/images";
+import { DEFAULT_REPORT_LOGO } from "@/features/reports/constants/reportBrand.constants";
+import type { XlsxThemeId } from "@/shared/lib/export/types";
+import ReportTablePreview from "../ReportTablePreview";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import {
   PREVIEW_BLOCK_KIND,
   PREVIEW_CHIPS,
   PREVIEW_CRITERIA_BARS,
-  PREVIEW_CSV_ROWS,
   PREVIEW_HISTOGRAM_COLUMNS,
   PREVIEW_HISTOGRAM_LABELS,
   PREVIEW_LISTS,
@@ -32,12 +33,14 @@ interface ReportPreviewProps {
   eventName: string;
   primaryColor: string;
   logoUrl?: string;
+  // false = relatório sem logo (some o quadro do cabeçalho).
+  showLogo?: boolean;
+  // Tema da tabela do XLSX (ausente = cor principal)
+  tableTheme?: XlsxThemeId;
   blocks: ReportBlockDefinition[];
   selectedBlockIds: string[];
   topN: number;
 }
-
-const FALLBACK_LOGO = images.main_images.illustration.public_events_seahorse_illustration;
 
 const Bars: React.FC<{ items: PreviewBar[] }> = ({ items }) => (
   <div className={styles.bars}>
@@ -206,13 +209,15 @@ const ReportPreview: React.FC<ReportPreviewProps> = ({
   eventName,
   primaryColor,
   logoUrl,
+  showLogo = true,
+  tableTheme,
   blocks,
   selectedBlockIds,
   topN,
 }) => {
   const [failedLogoUrl, setFailedLogoUrl] = useState<string | null>(null);
-  const resolvedLogo = logoUrl?.trim() || FALLBACK_LOGO;
-  const logoSrc = failedLogoUrl === resolvedLogo ? FALLBACK_LOGO : resolvedLogo;
+  const resolvedLogo = logoUrl?.trim() || DEFAULT_REPORT_LOGO;
+  const logoSrc = failedLogoUrl === resolvedLogo ? DEFAULT_REPORT_LOGO : resolvedLogo;
   const isCsv = format === "csv";
   const selectedBlocks = blocks.filter(
     (block) => selectedBlockIds.includes(block.id) && !(isCsv && block.chart),
@@ -226,34 +231,28 @@ const ReportPreview: React.FC<ReportPreviewProps> = ({
       </header>
 
       <div className={styles.doc} style={{ "--accent": primaryColor } as React.CSSProperties}>
-        {isCsv ? (
-          <div className={styles.csv}>
-            <table className={styles.csvTable}>
-              <tbody>
-                {PREVIEW_CSV_ROWS.map((row, rowIndex) => (
-                  <tr key={row.join("|")} className={rowIndex === 0 ? styles.csvHead : undefined}>
-                    {row.map((cell, cellIndex) => (
-                      <td key={`${rowIndex}-${cellIndex}`}>{cell}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className={styles.csvNote}>
-              CSV exporta os dados brutos em tabela — sem gráficos, cor ou logo.
-            </p>
-          </div>
+        {format === "csv" || format === "xlsx" ? (
+          <ReportTablePreview
+            format={format}
+            eventName={eventName}
+            reportLabel={TYPE_CONFIG[type].label}
+            primaryColor={primaryColor}
+            tableTheme={tableTheme}
+            sectionLabels={selectedBlocks.map((block) => block.label)}
+          />
         ) : (
           <>
             <div className={styles.band}>
-              <span className={styles.logoBox}>
-                <img
-                  src={logoSrc}
-                  alt=""
-                  className={styles.logo}
-                  onError={() => setFailedLogoUrl(resolvedLogo)}
-                />
-              </span>
+              {showLogo && (
+                <span className={styles.logoBox}>
+                  <img
+                    src={logoSrc}
+                    alt=""
+                    className={styles.logo}
+                    onError={() => setFailedLogoUrl(resolvedLogo)}
+                  />
+                </span>
+              )}
               <div className={styles.bandText}>
                 <span className={styles.bandTitle}>{eventName}</span>
                 <span className={styles.bandSubtitle}>Relatório de {TYPE_CONFIG[type].label}</span>

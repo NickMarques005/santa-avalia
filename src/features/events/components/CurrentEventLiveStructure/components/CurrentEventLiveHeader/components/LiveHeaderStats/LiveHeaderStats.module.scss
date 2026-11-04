@@ -1,6 +1,9 @@
+// O layout (4 colunas / 2×2) é escolhido por media query da viewport, nunca pela
+// largura do próprio bloco: durante a animação de expandir o header essa largura
+// varia (as ações à direita encolhem) e o strip reflowaria a cada frame. As
+// colunas também não encolhem abaixo do conteúdo — se faltar espaço no meio da
+// animação, o strip é cortado pelo header em vez de espremido.
 .wrapper {
-  container-type: inline-size;
-  container-name: live-header-stats;
   display: flex;
   width: 100%;
   max-width: 640px;
@@ -21,11 +24,16 @@
   backdrop-filter: blur(12px);
 }
 
+// Presença social desligada: sobram 3 blocos
+.stripWithoutOnline {
+  grid-template-columns: repeat(3, auto);
+}
+
 .stat {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  min-width: 0;
+  min-width: max-content;
   padding: 0 1rem;
 
   & + & {
@@ -49,7 +57,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  min-width: 0;
   line-height: 1.15;
 }
 
@@ -121,12 +128,17 @@
   }
 }
 
-// Sem espaço pra 4 blocos lado a lado: vira 2×2, sem divisores verticais
-@container live-header-stats (max-width: 560px) {
+// Sem espaço pra 4 blocos lado a lado: 2×2 compacto, sem divisores e sem esticar
+// na altura dos cards vizinhos
+@include is-laptop-down {
+  .wrapper {
+    align-self: flex-start;
+  }
+
   .strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem 0.5rem;
-    padding: 0.75rem;
+    grid-template-columns: repeat(2, minmax(max-content, 1fr));
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
   }
 
   .stat {
@@ -138,8 +150,13 @@
   }
 }
 
-@container live-header-stats (max-width: 340px) {
+// Telas muito estreitas: aí sim as colunas podem ceder
+@include is-mobile-down {
   .strip {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stat {
+    min-width: 0;
   }
 }

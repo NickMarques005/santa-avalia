@@ -1,36 +1,25 @@
-# Relatório de Avaliações
+# Relatório de Avaliação
 
-O Relatório de Avaliações apresenta o detalhamento de cada avaliação registrada no evento, campo a campo.
+Detalha **uma avaliação**: o que o avaliador respondeu em cada pergunta e quantos pontos cada resposta rendeu.
 
-## O que está incluído
+## Resumo (sempre incluído)
 
-Para cada avaliação registrada, o relatório mostra:
+Projeto, evento, avaliador, formulário, rodada, situação (concluída, descartada...), **nota** e percentual, **origem da nota** (calculada pelo formulário ou informada pelo avaliador) e data de envio.
 
-- **Projeto** avaliado
-- **Avaliador** responsável
-- **Data e hora** do envio
-- **Respostas campo a campo** — todas as notas, textos e seleções preenchidas
-- **Nota calculada** — total ou média dos campos numéricos
+## Peças de conteúdo
 
-## Utilidade
+- **Respostas por questão:** cada resposta com seção, se era obrigatória, nota, máximo e observação. Cada seção fecha com um subtotal, e o fim traz o total de pontos e a nota final da avaliação.
+- **Breakdown por seção:** pontos, máximo e aproveitamento de cada seção.
+- **Comparação com a média do formulário:** a nota desta avaliação contra a média das avaliações válidas do mesmo formulário e rodada. Só aparece com 2 ou mais avaliações.
+- **Feedback do avaliador:** o comentário geral deixado ao enviar.
 
-Este relatório é especialmente útil para:
+Em formulários com **nota informada manualmente**, a nota por questão e o breakdown por seção não se aplicam; a nota final está no resumo.
 
-- Auditar avaliações específicas quando há questionamento de resultado
-- Identificar padrões de pontuação entre avaliadores diferentes
-- Comparar como um mesmo projeto foi avaliado por múltiplos avaliadores (quando aplicável)
+## Quem pode gerar
 
-## Gerando o relatório
+- Quem tem a permissão de **gerar relatórios** no evento.
+- O **próprio avaliador**, quando o evento permite. Nesse caso o relatório é só da avaliação dele, apenas para baixar: não fica na biblioteca nem pode ser compartilhado.
 
-**Evento → Relatórios → Relatório de Avaliações**
+## Anonimato
 
-## Filtros disponíveis
-
-- Por projeto
-- Por avaliador
-- Por disciplina
-- Por período
-
-## Anonimização
-
-Em eventos configurados com avaliação anônima, o nome do avaliador é ocultado no relatório exportado. A identificação fica disponível apenas para Administradores.
+Em eventos com avaliação anônima, o avaliador aparece como "Avaliador 1" e o horário de envio é omitido.

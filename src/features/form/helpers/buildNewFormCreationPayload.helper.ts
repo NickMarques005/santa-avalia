@@ -2,6 +2,8 @@ import { DEFAULT_FORM_SETTINGS, FormSettings } from "@/features/form/types/form-
 import { FormThemeColor } from "@/features/form/types/form-theme.types";
 import { EventFormBasicFieldsValues } from "@/features/form/constants/eventFormFieldsSchema";
 import { FormGlobalSettings } from "@/features/settings/types/formGlobalSettings.types";
+import type { EventFormBuilderSettings } from "@/features/events/types/event.settings.types";
+import { resolveFormBuilderPrefs } from "@/features/form/helpers/resolveFormBuilderPrefs.helper";
 
 /**
  * Monta `theme`/`settings` pro payload de criação de formulário novo
@@ -14,9 +16,16 @@ import { FormGlobalSettings } from "@/features/settings/types/formGlobalSettings
  * carregadas ainda, cai pros defaults estáticos de sempre.
  */
 export function buildNewFormCreationPayload(
-  globalSettings: FormGlobalSettings | null,
+  personalSettings: FormGlobalSettings | null,
   values: EventFormBasicFieldsValues,
+  // Só em formulário de evento: o que o evento definiu vence a preferência pessoal.
+  eventFormBuilder?: EventFormBuilderSettings | null,
 ): { theme: { color: FormThemeColor }; settings: Partial<FormSettings> } {
+  const globalSettings = resolveFormBuilderPrefs(personalSettings, eventFormBuilder);
+  const maxScore = globalSettings?.defaultMaxScore ?? DEFAULT_FORM_SETTINGS.evaluation.maxScore;
+  const requireJustification = eventFormBuilder?.requireJustificationBelowAverage;
+  const showWeights = eventFormBuilder?.showWeightsToEvaluator;
+  const allowComment = eventFormBuilder?.allowGeneralComment;
   return {
     theme: { color: values.themeColor },
     settings: {
@@ -30,7 +39,18 @@ export function buildNewFormCreationPayload(
       evaluation: {
         ...DEFAULT_FORM_SETTINGS.evaluation,
         scoringMode: values.scoringMode,
-        maxScore: globalSettings?.defaultMaxScore ?? DEFAULT_FORM_SETTINGS.evaluation.maxScore,
+        requireManualFinalGrade: values.scoringMode === "none" && values.requireManualFinalGrade,
+        maxScore,
+        // Sementes do evento sem preferência pessoal equivalente (ausente/null = padrão do formulário).
+        ...(requireJustification != null && {
+          requireJustificationBelowAverage: requireJustification,
+          ...(requireJustification && {
+            setAverageScore: true,
+            averageScore: Math.min(eventFormBuilder?.defaultAverageScore ?? maxScore / 2, maxScore),
+          }),
+        }),
+        ...(showWeights != null && { showWeightsToEvaluator: showWeights }),
+        ...(allowComment != null && { allowGeneralComment: allowComment }),
       },
       submission: {
         ...DEFAULT_FORM_SETTINGS.submission,

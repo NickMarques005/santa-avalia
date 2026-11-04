@@ -1,0 +1,16 @@
+import { FormThemeColor } from "@/features/form/types/form-theme.types";
+
+export interface BuilderVideoCardProps {
+  id: string; // DnD ID
+  sectionId: string;
+  itemId: string;
+  isSelected: boolean;
+  isEditSelected: boolean;
+  onSelect: () => void;
+  onEditSelect: (e: React.MouseEvent<Element, MouseEvent>) => void;
+  onClearSelection: () => void;
+  themeColor?: FormThemeColor;
+  isDragOverlayComponent?: boolean;
+  "data-builder-item-id"?: string;
+  "data-builder-item-type"?: string;
+}

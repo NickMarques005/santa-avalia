@@ -1,3 +1,4 @@
+import type { XlsxThemeId } from "@/shared/lib/export/types";
 // report.types.ts
 //
 // Ver progress/RDN-reports-postevento.md — catálogo completo de blocos por
@@ -15,17 +16,44 @@ export interface ReportBlockDefinition {
   param?: { key: string; type: "int"; default: number; min: number; max: number };
 }
 
+// Default do evento (EventSettings.reports.appearance): `null` = sem valor (o PATCH das configs usa null para limpar).
+export interface EventReportAppearance {
+  primaryColor?: string | null;
+  // Logo própria = asset `report-logo` (`logoImageId`); `logoUrl` é a URL de entrega calculada no servidor.
+  logoImageId?: string | null;
+  logoUrl?: string | null;
+  // false = relatórios do evento saem sem logo; null/ausente = a padrão da Santa Avalia.
+  showLogo?: boolean | null;
+}
+
 export interface ReportAppearance {
   primaryColor?: string;
-  logoUrl?: string;
+  logoImageId?: string | null;
+  logoUrl?: string | null;
+  // false = sem logo; ausente herda (evento → padrão).
+  showLogo?: boolean;
+  // Tema da tabela do XLSX — mesma paleta da exportação de listas (ausente = cor principal)
+  tableTheme?: XlsxThemeId;
 }
 
 export type ReportType = "evaluation" | "project" | "event" | "comparative";
 
-export type ReportFormatType = "pdf" | "csv" | "xlsx";
+export type ReportFormatType = "pdf" | "csv" | "xlsx" | "docx";
 
 // Ordenação server-side de GET /reports (paginado — não dá pra ordenar só no cliente).
-export type ReportListSort = "date_desc" | "date_asc" | "name_asc" | "name_desc";
+export type ReportListSort = "date_desc" | "date_asc" | "name_asc" | "name_desc" | "size_desc" | "size_asc";
+
+// Como o relatório nasceu: ao encerrar o evento (auto), por agendamento ou sob demanda.
+export type ReportListOrigin = "manual" | "scheduled" | "auto";
+
+// GET /reports/counts — totais dos persistidos do escopo (evento ou dono).
+export interface ReportCounts {
+  total: number;
+  byType: Partial<Record<ReportType, number>>;
+  byFormat: Partial<Record<ReportFormatType, number>>;
+  byOrigin: Record<ReportListOrigin, number>;
+  totalSizeKb: number;
+}
 
 export type ReportStatus =
   | "requested" // job enfileirado, aguardando worker
@@ -62,6 +90,8 @@ export interface ReportItem {
   downloadUrlExpiresAt?: string | null;
   eventId?: string;
   eventName?: string;
+  // Projeto / "formulário · projeto" / disciplina do comparativo — gravado na geração (ausente em relatórios antigos).
+  subjectName?: string | null;
   // se foi gerado por agendamento
   scheduleId?: string | null;
   // se gerado automaticamente ao encerrar evento
@@ -75,6 +105,8 @@ export interface ReportItem {
   updatedAt?: string;
   lastDownloadedAt?: string | null;
   expiresAt?: string | null; // para relatórios efêmeros
+  // Só no GET /reports/:id/status (detalhe) — a listagem não resolve o nome do dono.
+  createdByName?: string | null;
 }
 
 export interface CompactReportView {
@@ -99,6 +131,8 @@ export interface ReportGenerateRequest {
   groupBy?: GroupByType;
   appearance?: ReportAppearance;
   persist: boolean;
+  // Template de relatório de onde a configuração veio — só o servidor contar o uso.
+  templateId?: string;
 }
 
 export interface ReportGenerateResponse {
@@ -136,7 +170,7 @@ export interface ReportSchedule {
 }
 
 // Magic link
-export type ReportShareStatus = "active" | "expired" | "revoked";
+export type ReportShareStatus = "active" | "used" | "expired" | "revoked";
 
 export interface ReportShareLink {
   id: string;
@@ -147,6 +181,7 @@ export interface ReportShareLink {
   maxAccesses?: number | null;
   createdBy: string;
   createdAt: string;
+  usedAt?: string | null;
   revokedAt?: string | null;
   revokedById?: string | null;
 }

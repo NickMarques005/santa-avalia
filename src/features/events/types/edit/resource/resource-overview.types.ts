@@ -7,6 +7,7 @@ import { FormUser } from "@/features/form/types/form.types";
 import { FormQuestionType } from "@/features/form/types/form-question-config.types";
 import { ReportItem } from "@/features/reports/types/report.types";
 import { DisciplineProjectLink } from "@/features/events/types/edit/discipline/discipline.types";
+import type { IconType } from "react-icons";
 
 // ---------------------------------------------------------------------
 export type EditFormItem = Omit<
@@ -35,7 +36,7 @@ export type EditFormItem = Omit<
 // FormContent/FormQuestion carregam no builder.
 export interface FormFieldSummary {
   id: string;
-  contentType: "question" | "title-description" | "image";
+  contentType: "question" | "title-description" | "image" | "video";
   questionType?: FormQuestionType;
   title: string;
   isRequired: boolean;
@@ -61,6 +62,7 @@ export interface FormProjectAssignmentView {
   projectName: string;
   projectAvatarUrl?: string;
   projectIsScheduled?: DisciplineProjectLink["isScheduled"];
+  projectStatus?: DisciplineProjectLink["status"];
   isPublished: boolean;
   memberCount?: number;
   accessMode: "restricted" | "open";
@@ -116,11 +118,18 @@ export type ResourceKind =
   | "evaluation"
   | "report";
 
-// Só 4 variantes — são as únicas que algum mapper de fato atribui
-// (project/form/evaluation). "info"/"purple" nunca foram usados, tirados
-// daqui de propósito: classe/variante sem consumidor real é dívida, não
-// flexibilidade.
-export type ResourceBadgeVariant = "success" | "warning" | "danger" | "neutral";
+// Só as variantes que algum mapper de fato atribui — variante sem consumidor
+// real é dívida, não flexibilidade. "purple" é o roxo do "Encerrado" (evento e
+// form), para manter a mesma cor nos dois. "info" (azul) voltou porque "Agendado" precisa de uma cor
+// própria: verde já é "Publicado/Ativo" e cinza lia como "sem estado".
+export type ResourceBadgeVariant =
+  | "success"
+  | "warning"
+  | "danger"
+  | "info"
+  | "purple"
+  | "archived"
+  | "neutral";
 
 export interface ResourceOverviewItem {
   id: string;
@@ -129,8 +138,9 @@ export interface ResourceOverviewItem {
   description?: string;
   avatarUrl?: string;
   typeLabel: string; // "Projeto" | "Disciplina" | "Form" | "Avaliação" | "Relatório"
-  statusLabel?: string; // vazio para disciplinas (sem badge de status no design)
+  statusLabel?: string; // projeto: fase de publicação; form: ciclo de vida; disciplina: com/sem vínculo
   statusVariant?: ResourceBadgeVariant;
+  statusIcon?: IconType; // opcional — sem ele o badge usa o ícone padrão da variante
   infoText: string; // ex: "Equipe Alpha • 2 disciplinas"
   // OBRIGATÓRIO — cada mapper (projectToOverviewItem, formToOverviewItem etc.)
   // é responsável por garantir um fallback (?? createdAt / new Date().toISOString())
@@ -142,6 +152,8 @@ export interface ResourceOverviewItem {
   // Presente quando o recurso NÃO pode ser excluído (projeto publicado/com avaliação iniciada, formulário
   // ligado a projeto publicado) — "Excluir" fica desabilitado com este motivo. Ver resourceLockReasons.helper.ts.
   deleteBlockedReason?: string;
+  // false = só leitura aqui (avaliação/relatório): editar/duplicar/excluir vivem na página do próprio recurso.
+  manageable?: boolean;
 }
 
 export interface ResourceOverviewStats {

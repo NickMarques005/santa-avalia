@@ -41,6 +41,8 @@ export interface ChoiceOptionItem {
 export interface QuestionOptionsConfig {
   allowOther?: boolean;
   otherLabel?: string;
+  // Peso da opção "Outro" (id virtual `__other__` na pontuação; ver question-answer-validation).
+  otherWeight?: QuestionChoiceOptionWeight;
 }
 
 // Validações
@@ -139,13 +141,27 @@ export type ConditionOperator =
   | "contains"
   | "not_contains"
   | "gt"
-  | "lt";
+  | "gte"
+  | "lt"
+  | "lte"
+  | "is_answered"
+  | "is_empty";
 
-export interface VisibilityCondition {
+// Questões de escolha comparam pelo id da opção (nunca pelo rótulo).
+// `is_answered`/`is_empty` não usam `value`.
+export interface FormCondition {
   questionId: string;
   operator: ConditionOperator;
-  value: string | number | boolean;
+  value?: string | number | boolean;
 }
+
+export interface ConditionGroup {
+  match: "all" | "any";
+  conditions: FormCondition[];
+}
+
+// Legado: um array puro de condições equivale a `{ match: "all" }`.
+export type VisibilityRule = ConditionGroup | FormCondition[];
 
 // Estrutura principal da questão
 export interface QuestionStructure {
@@ -178,7 +194,7 @@ export interface QuestionStructure {
 
   /* lógica condicional */
   conditional?: {
-    visibleIf?: VisibilityCondition[];
+    visibleIf?: VisibilityRule;
   };
 
   weight?: QuestionWeight; // Nível de peso da questão para nota

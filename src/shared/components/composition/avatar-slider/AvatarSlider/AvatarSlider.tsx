@@ -16,6 +16,8 @@ const AvatarSlider: React.FC<AvatarSliderProps> = ({
   seeMoreLabel = "Ver mais",
   onSeeMore,
   className,
+  avatarScheme = "white",
+  avatarVariant = "filled",
 }) => {
   const visible = items.slice(0, maxVisible);
   const extraCount = items.length - visible.length;
@@ -31,8 +33,8 @@ const AvatarSlider: React.FC<AvatarSliderProps> = ({
               icon={FaUser}
               shape="circle"
               size={avatarSize}
-              scheme="neutral"
-              variant="filled"
+              scheme={avatarScheme}
+              variant={avatarVariant}
             />
             {item.status && (
               <span

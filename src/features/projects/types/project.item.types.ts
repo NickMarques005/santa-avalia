@@ -1,18 +1,6 @@
-import { AuditFields } from "../../../shared/types/audit/audit.types";
 import { ProjectGroupMember, ProjectStatus } from "./project.types";
 
 export type { ProjectGroupMember };
-
-export interface PublicProjectRankingItemData {
-  id: string;
-  name: string;
-  avatarUrl?: string;
-  groupMembers?: ProjectGroupMember[];
-  description?: string|null;
-  avgGrade?: number|null;
-  evaluationsCount?: number;
-  score?: number;
-}
 
 export interface CompactProjectViewItemData {
   id: string;
@@ -26,20 +14,6 @@ export interface CompactProjectViewItemData {
   groupMembers?: ProjectGroupMember[];
   membersCount?: number;
 }
-
-export type PublicProjectItemData = {
-  id: string;
-  name: string;
-  description?: string | null;
-  avatarUrl?: string | null;
-  eventId?: string;
-  eventName?: string | null;
-  avgGrade?: number | null;
-  status?: ProjectStatus;
-  groupMembers?: ProjectGroupMember[];
-  evaluationIds?: string[];
-  evaluationsCount?: number;
-} & AuditFields;
 
 /**
  * DTO de projeto atribuído para avaliação.

@@ -22,12 +22,18 @@ const ResponseTimeField: React.FC<ResponseTimeFieldProps> = ({
   };
 
   return (
-    <div className={clsx(styles.fieldWrapper, className)}>
+    <div
+      className={clsx(
+        styles.fieldWrapper,
+        readOnly && styles.readOnly,
+        className,
+      )}
+    >
       <StandaloneMuiTimePicker
         value={timeValue}
         onChange={handleChange}
         placeholder={config.placeholder || "HH:mm"}
-        disabled={readOnly}
+        readOnly={readOnly}
         minutesStep={15}
         textFieldSx={{
           // Estilos customizados do MUI
@@ -49,8 +55,11 @@ const ResponseTimeField: React.FC<ResponseTimeFieldProps> = ({
             },
 
             "&.Mui-focused fieldset": {
-              borderColor:
-                showValidation && validationError ? "#d93025" : "#1976d2",
+              borderColor: readOnly
+                ? "#e0e0e0"
+                : showValidation && validationError
+                  ? "#d93025"
+                  : "#1976d2",
               borderWidth: "1px",
             },
 
@@ -66,7 +75,7 @@ const ResponseTimeField: React.FC<ResponseTimeFieldProps> = ({
           "& .MuiInputBase-input": {
             padding: "10px 12px",
             fontSize: "14px",
-            color: readOnly ? "#5f6368" : "#202124",
+            color: "#202124",
 
             "&::placeholder": {
               color: "#9aa0a6",

@@ -6,6 +6,8 @@ import SkeletonCircle from "@/shared/components/feedback/skeleton/circle/Skeleto
 import SkeletonSection from "@/shared/components/feedback/skeleton/section/SkeletonSection";
 import SkeletonTextBlock from "@/shared/components/feedback/skeleton/text/SkeletonTextBlock";
 import EditProfileForm from "./components/EditProfileForm";
+import ProfileAboutForm from "./components/ProfileAboutForm";
+import ProfilePrivacySection from "./components/ProfilePrivacySection";
 
 // Skeleton que espelha: foto de perfil + botões enviar/remover + nome completo + botão salvar
 const ProfileSettingsSkeleton: React.FC = () => (
@@ -87,7 +89,15 @@ const ProfileSettingsPage = () => {
       title="Perfil público"
       description="Essas informações podem ser exibidas publicamente na plataforma."
     >
-      {user ? <EditProfileForm user={user} /> : <ProfileSettingsSkeleton />}
+      {user ? (
+        <>
+          <EditProfileForm user={user} />
+          <ProfileAboutForm username={user.username} />
+          <ProfilePrivacySection />
+        </>
+      ) : (
+        <ProfileSettingsSkeleton />
+      )}
     </SettingsMainContainer>
   );
 };

@@ -23,6 +23,13 @@ export interface BuilderMainMenuContextValue {
     toggle: () => void;
   };
 
+  shortcutsTutorial: {
+    isOpen: boolean;
+    open: () => void;
+    close: () => void;
+    toggle: () => void;
+  };
+
   formCopyPanel: {
     isOpen: boolean;
     open: () => void;

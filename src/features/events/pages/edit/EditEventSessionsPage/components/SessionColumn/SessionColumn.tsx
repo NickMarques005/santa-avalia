@@ -1,23 +1,32 @@
 import React, { useMemo, useState } from "react";
 import clsx from "clsx";
-import { LuCalendarClock, LuTrash2 } from "react-icons/lu";
+import {
+  LuCalendarClock,
+  LuClipboardCopy,
+  LuClipboardPaste,
+  LuRefreshCw,
+  LuTrash2,
+} from "react-icons/lu";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import EmptyDraggable from "@/shared/components/utility/drag/EmptyDraggable";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import AutoExpandTextarea from "@/shared/components/controls/textarea/AutoExpandTextArea";
 import useInlineEditableText from "@/shared/hooks/ui/useInlineEditableText";
 import { useSessionsEditingPresence } from "@/features/events/contexts/edit/SessionsEditingPresenceContext";
+import { useSessionTransfer } from "@/features/events/contexts/edit/SessionTransferContext";
 import ProjectAssignableGroupCard from "../cards/ProjectAssignableGroupCard";
 import EditSessionInfoPopover from "../EditSessionInfoPopover";
-import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenceBadge";
+import PresenceFloatingWrapper from "@/shared/components/collaboration/PresenceFloatingWrapper";
 import RemoteEditIndicator from "@/shared/components/collaboration/RemoteEditIndicator";
+import { isEventStartedStatus } from "@/features/events/helpers/eventStatusHandler";
 import { groupAssignmentsByProject } from "../../helpers/groupAssignmentsByProject.helper";
 import { resolveSessionDisplayFields } from "../../helpers/resolveSessionDisplayFields.helper";
 import { formatPeriodLabel } from "@/shared/utils/date/formatDate";
 import {
   getSessionStatus,
-  SESSION_STATUS_LABELS,
+  getSessionStatusLabel,
 } from "../../helpers/getSessionStatus.helper";
 import styles from "./SessionColumn.module.scss";
 import { SessionColumnProps } from "./types";
@@ -25,13 +34,14 @@ import { TbCalendarEvent } from "react-icons/tb";
 import SearchWrap from "@/shared/components/composition/control/SearchWrap";
 import { VscFolderLibrary } from "react-icons/vsc";
 
-type ColumnActionValue = "remove-all";
+type ColumnActionValue = "remove-all" | "copy" | "sync" | "paste" | "delete-outdated";
 
 const SessionColumn: React.FC<SessionColumnProps> = ({
   session,
   assignments,
   renderAssignment,
   now,
+  eventStatus,
   onRemoveAll,
   isRemovingAll = false,
   onRemoveProject,
@@ -40,6 +50,7 @@ const SessionColumn: React.FC<SessionColumnProps> = ({
   period,
   onUpdateSession,
   isUpdatingSession = false,
+  isEditMode: isEditModeProp,
   className,
 }) => {
   const [search, setSearch] = useState("");
@@ -47,7 +58,10 @@ const SessionColumn: React.FC<SessionColumnProps> = ({
     () => resolveSessionDisplayFields(session, period),
     [session, period],
   );
-  const status = useMemo(() => getSessionStatus(session, now), [session, now]);
+  const status = useMemo(
+    () => getSessionStatus(session, now, eventStatus),
+    [session, now, eventStatus],
+  );
 
   const { entriesByTarget, announceStart, announceStop } =
     useSessionsEditingPresence();
@@ -113,19 +127,96 @@ const SessionColumn: React.FC<SessionColumnProps> = ({
     [session.startsAt, session.endsAt],
   );
 
+  const { clipboard, canManageSessions, openCopy, openSync, requestPaste, requestDelete } =
+    useSessionTransfer();
+
+  // Sessão desatualizada: copiar / sincronizar / remover. Sessão atual: colar
+  // (só com algo no clipboard e nunca na própria origem). Tudo atrás de
+  // canManageSessions — quem só visualiza vê apenas "remover todos os itens".
+  const columnActions = useMemo<ActionDropdownOption<ColumnActionValue>[]>(() => {
+    const removeAll: ActionDropdownOption<ColumnActionValue> = {
+      value: "remove-all",
+      label: "Remover todos os itens designados",
+      icon: LuTrash2,
+      variant: "danger",
+      disabled: assignments.length === 0 || isRemovingAll,
+    };
+    // Evento já começou: os vínculos da sessão não mudam mais (nem "remover todos").
+    if (isEventStartedStatus(eventStatus)) return [];
+    if (!canManageSessions) return [removeAll];
+
+    if (session.orphaned) {
+      return [
+        {
+          value: "copy",
+          label: "Copiar informações…",
+          description: "Escolha o que levar para outra sessão",
+          icon: LuClipboardCopy,
+        },
+        {
+          value: "sync",
+          label: "Sincronizar com uma sessão atual…",
+          description: "Leva tudo para a sessão escolhida e remove esta",
+          icon: LuRefreshCw,
+          hasBottomDivider: true,
+        },
+        removeAll,
+        {
+          value: "delete-outdated",
+          label: "Remover sessão desatualizada",
+          icon: LuTrash2,
+          variant: "danger",
+        },
+      ];
+    }
+
+    if (clipboard) {
+      return [
+        {
+          value: "paste",
+          label: "Colar informações copiadas",
+          description: `De ${clipboard.label} · ${clipboard.dateLabel}`,
+          icon: LuClipboardPaste,
+          disabled: clipboard.sourceSessionId === session.id,
+          hasBottomDivider: true,
+        },
+        removeAll,
+      ];
+    }
+
+    return [removeAll];
+  }, [assignments.length, isRemovingAll, canManageSessions, eventStatus, session.orphaned, session.id, clipboard]);
+
   const handleSelectAction = (value: ColumnActionValue) => {
-    if (value === "remove-all") onRemoveAll?.();
+    switch (value) {
+      case "remove-all":
+        onRemoveAll?.();
+        break;
+      case "copy":
+        openCopy(session);
+        break;
+      case "sync":
+        openSync(session);
+        break;
+      case "paste":
+        requestPaste(session);
+        break;
+      case "delete-outdated":
+        requestDelete(session);
+        break;
+    }
   };
 
   // Conteúdo "cru" (sem o div estilizado .body) — bodyWrapper (modo board)
   // é quem aplica .body + .isOver juntos no mesmo elemento
   // (DroppableSessionBody); sem bodyWrapper (modo lista), SessionColumn
   // aplica .body sozinho aqui embaixo.
-  const isEditMode = Boolean(bodyWrapper);
+  const canRearrange = Boolean(bodyWrapper);
+  const isEditMode = isEditModeProp ?? canRearrange;
 
   const bodyContent =
     groups.length === 0 ? (
-      assignments.length === 0 && isEditMode ? (
+      assignments.length === 0 && canRearrange ? (
         <EmptyDraggable
           size="default"
           title="Arraste projetos ou formulários aqui"
@@ -147,7 +238,7 @@ const SessionColumn: React.FC<SessionColumnProps> = ({
           key={group.projectId}
           group={group}
           renderAssignment={renderAssignment}
-          isEditMode={isEditMode}
+          isEditMode={canRearrange}
           onRemoveAllInSession={
             onRemoveProject ? () => onRemoveProject(group.projectId) : undefined
           }
@@ -163,14 +254,12 @@ const SessionColumn: React.FC<SessionColumnProps> = ({
   );
 
   return (
-    <div className={clsx(styles.wrapper, className)}>
-      {editingEntries.length > 0 && (
-        <ObjectPresenceBadge
-          entries={editingEntries}
-          className={styles.presenceStack}
-        />
-      )}
-
+    <PresenceFloatingWrapper
+      entries={editingEntries}
+      fill={false}
+      right="1.1rem"
+      className={clsx(styles.wrapper, className)}
+    >
       <div className={clsx(styles.column, session.orphaned && styles.orphaned)}>
         <div className={styles.header}>
           <div className={styles.headerMain}>
@@ -274,8 +363,7 @@ const SessionColumn: React.FC<SessionColumnProps> = ({
             <span
               className={clsx(styles.statusBadge, styles[`status-${status}`])}
             >
-              <span className={styles.statusDot} aria-hidden />
-              {SESSION_STATUS_LABELS[status]}
+              {getSessionStatusLabel(status, eventStatus)}
             </span>
 
             {isEditMode && onUpdateSession && (
@@ -291,25 +379,19 @@ const SessionColumn: React.FC<SessionColumnProps> = ({
                 toggleClassName={styles.kebabTrigger}
               />
             )}
-            <ActionDropdown<ColumnActionValue>
-              iconOnly
-              buttonVariant="ghost"
-              buttonScheme="neutral"
-              showChevron={false}
-              toggleDropdownClassName={styles.kebabTrigger}
-              dropdownMaxWidth={320}
-              actions={[
-                {
-                  value: "remove-all",
-                  label: "Remover todos os itens designados",
-                  icon: LuTrash2,
-                  variant: "danger",
-                  disabled: assignments.length === 0 || isRemovingAll,
-                },
-              ]}
-              onSelect={handleSelectAction}
-              ariaLabel={`Ações da sessão ${session.title ?? ""}`}
-            />
+            {columnActions.length > 0 && (
+              <ActionDropdown<ColumnActionValue>
+                iconOnly
+                buttonVariant="ghost"
+                buttonScheme="neutral"
+                showChevron={false}
+                toggleDropdownClassName={styles.kebabTrigger}
+                dropdownMaxWidth={320}
+                actions={columnActions}
+                onSelect={handleSelectAction}
+                ariaLabel={`Ações da sessão ${session.title ?? ""}`}
+              />
+            )}
           </div>
         </div>
 
@@ -324,7 +406,7 @@ const SessionColumn: React.FC<SessionColumnProps> = ({
 
         {body}
       </div>
-    </div>
+    </PresenceFloatingWrapper>
   );
 };
 

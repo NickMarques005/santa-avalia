@@ -22,6 +22,16 @@ export const docConfig: DocSection[] = [
     ],
   },
 
+  // Conta e Acesso
+  {
+    title: "Conta e Acesso",
+    items: [
+      { title: "Cadastro e Acesso", slug: "conta/acesso", file: "conta/acesso" },
+      { title: "Configurações da Conta", slug: "conta/configuracoes", file: "conta/configuracoes" },
+      { title: "Perfil Público", slug: "conta/perfil-publico", file: "conta/perfil-publico" },
+    ],
+  },
+
   // Eventos
   {
     title: "Eventos",
@@ -37,7 +47,7 @@ export const docConfig: DocSection[] = [
             file: "eventos/introducao/hierarquia",
           },
           {
-            title: "Colaboradores e Comunicação",
+            title: "Membros e Convites",
             slug: "eventos/introducao/colaboradores",
             file: "eventos/introducao/colaboradores",
           },
@@ -50,6 +60,11 @@ export const docConfig: DocSection[] = [
             title: "Atividades do Evento",
             slug: "eventos/introducao/atividades",
             file: "eventos/introducao/atividades",
+          },
+          {
+            title: "Checklist e Marcos",
+            slug: "eventos/introducao/progresso",
+            file: "eventos/introducao/progresso",
           },
         ],
       },
@@ -77,6 +92,24 @@ export const docConfig: DocSection[] = [
         title: "Agendamento",
         slug: "eventos/agendamento",
         file: "eventos/agendamento",
+      },
+
+      {
+        title: "Configurações do Evento",
+        slug: "eventos/configuracoes",
+        file: "eventos/configuracoes",
+      },
+
+      {
+        title: "Publicação e Gestão do Evento",
+        slug: "eventos/gestao",
+        file: "eventos/gestao",
+      },
+
+      {
+        title: "Acompanhamento ao Vivo",
+        slug: "eventos/ao-vivo",
+        file: "eventos/ao-vivo",
       },
 
       {
@@ -151,6 +184,13 @@ export const docConfig: DocSection[] = [
         file: "form-builder/construindo",
       },
 
+      { title: "Lógica Condicional", slug: "form-builder/logica-condicional", file: "form-builder/logica-condicional" },
+      { title: "Validação de Respostas", slug: "form-builder/validacao", file: "form-builder/validacao" },
+      { title: "Pontuação e Pesos", slug: "form-builder/pontuacao", file: "form-builder/pontuacao" },
+      { title: "Configurações do Formulário", slug: "form-builder/configuracoes", file: "form-builder/configuracoes" },
+      { title: "Anexos e Vídeo", slug: "form-builder/anexos", file: "form-builder/anexos" },
+      { title: "Publicação e Ciclo de Vida", slug: "form-builder/publicacao", file: "form-builder/publicacao" },
+
       {
         title: "Tema e Aparência",
         slug: "form-builder/tema",
@@ -167,6 +207,18 @@ export const docConfig: DocSection[] = [
         title: "Google Forms",
         slug: "form-builder/google-forms",
         file: "form-builder/google-forms",
+        children: [
+          {
+            title: "Importar do Google Forms",
+            slug: "form-builder/google-forms/importacao",
+            file: "form-builder/google-forms/importacao",
+          },
+          {
+            title: "Exportar para o Google Forms",
+            slug: "form-builder/google-forms/exportacao",
+            file: "form-builder/google-forms/exportacao",
+          },
+        ],
       },
 
       {
@@ -194,9 +246,9 @@ export const docConfig: DocSection[] = [
       },
 
       {
-        title: "Delegação de Avaliadores",
-        slug: "avaliacoes/delegacao",
-        file: "avaliacoes/delegacao",
+        title: "Vínculos de Avaliação",
+        slug: "avaliacoes/vinculos",
+        file: "avaliacoes/vinculos",
       },
 
       {
@@ -218,18 +270,18 @@ export const docConfig: DocSection[] = [
       },
 
       {
-        title: "Relatório de Projetos",
+        title: "Relatório de Projeto",
         slug: "relatorios/projetos",
         file: "relatorios/projetos",
       },
       {
-        title: "Relatório de Avaliações",
+        title: "Relatório de Avaliação",
         slug: "relatorios/avaliacoes",
         file: "relatorios/avaliacoes",
       },
 
       {
-        title: "Relatório de Desempenho",
+        title: "Relatório do Evento e Comparativo",
         slug: "relatorios/desempenho",
         file: "relatorios/desempenho",
       },
@@ -244,6 +296,11 @@ export const docConfig: DocSection[] = [
         title: "Personalização",
         slug: "relatorios/personalizacao",
         file: "relatorios/personalizacao",
+      },
+      {
+        title: "Templates",
+        slug: "relatorios/templates",
+        file: "relatorios/templates",
       },
     ],
   },
@@ -275,16 +332,24 @@ export const docConfig: DocSection[] = [
         slug: "perfis-permissoes/administrador",
         file: "perfis-permissoes/administrador",
       },
+
+      { title: "Permissões do Evento", slug: "perfis-permissoes/permissoes-evento", file: "perfis-permissoes/permissoes-evento" },
+    ],
+  },
+
+  // Biblioteca e Área Pública
+  {
+    title: "Biblioteca e Área Pública",
+    items: [
+      { title: "Biblioteca", slug: "biblioteca/introducao", file: "biblioteca/introducao" },
+      { title: "Área Pública", slug: "publico/introducao", file: "publico/introducao" },
     ],
   },
 
   // Outros
   {
     title: "Outros",
-    items: [
-      { title: "Notificações", slug: "notificacoes", file: "notificacoes" },
-      { title: "Perguntas Frequentes", slug: "faq", file: "faq" },
-    ],
+    items: [{ title: "Notificações", slug: "notificacoes", file: "notificacoes" }],
   },
 ];
 

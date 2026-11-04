@@ -21,6 +21,8 @@ import { LinkProjectFormsProvider } from "@/features/events/contexts/edit/LinkPr
 import { EditFormAssignmentProvider } from "@/features/events/contexts/edit/EditFormAssignmentContext";
 import { LinkDisciplineProjectsProvider } from "@/features/events/contexts/edit/LinkDisciplineProjectsContext";
 import { EditEventSessionSettingsProvider } from "@/features/events/contexts/edit/EditEventSessionSettingsContext";
+import { CollaborationEnabledProvider } from "@/shared/hooks/collaboration/CollaborationEnabledContext";
+import { isPresenceEnabled } from "@/features/events/helpers/presenceSetting.helper";
 import { EditEventProviderGroupProps } from "./types";
 
 // Grupo de providers escopado à rota de edição do evento — reúne os contextos de edição
@@ -75,8 +77,10 @@ export const EditEventProviderGroup: React.FC<EditEventProviderGroupProps> = ({
 }) => {
   const { currentEvent } = useCurrentEditEvent();
   const eventId = currentEvent?.event?.id ?? null;
+  const presenceEnabled = isPresenceEnabled(currentEvent?.event?.settings, "edit");
 
   return (
+    <CollaborationEnabledProvider value={presenceEnabled}>
     <EditEventSocketProvider>
       <EditEventSettingsProvider>
         <EditEventInfoProvider>
@@ -120,6 +124,7 @@ export const EditEventProviderGroup: React.FC<EditEventProviderGroupProps> = ({
         </EditEventInfoProvider>
       </EditEventSettingsProvider>
     </EditEventSocketProvider>
+    </CollaborationEnabledProvider>
   );
 };
 

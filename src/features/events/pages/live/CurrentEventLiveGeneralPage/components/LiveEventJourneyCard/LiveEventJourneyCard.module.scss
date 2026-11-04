@@ -1,7 +1,5 @@
 .card {
   min-width: 0;
-  container-type: inline-size;
-  container-name: live-journey;
 }
 
 .steps {
@@ -101,47 +99,7 @@
   color: #64748b;
 }
 
-.note {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  padding: 1rem 1.125rem;
-  background: #f1f7f9;
-  border: 1px solid #dbe8ed;
-  border-radius: 14px;
-}
-
-.mascot {
-  flex-shrink: 0;
-  width: 44px;
-  height: 56px;
-  object-fit: contain;
-}
-
-.noteText {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
-}
-
-.noteTitle {
-  margin: 0;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #0f172a;
-}
-
-.noteBody {
-  margin: 0;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #64748b;
-  line-height: 1.45;
-}
-
-@container live-journey (max-width: 380px) {
+@include is-mobile-large-down {
   .step {
     --node-size: 28px;
   }
@@ -152,11 +110,5 @@
 
   .date {
     font-size: 0.68rem;
-  }
-
-  .note {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.625rem;
   }
 }

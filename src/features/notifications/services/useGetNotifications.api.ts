@@ -15,6 +15,7 @@ interface UseGetNotificationsParams {
   enabled?: boolean;
   categoryFilter?: NotificationCategoryFilter;
   readFilter?: NotificationReadFilter;
+  eventId?: string;
 }
 
 export const NOTIFICATIONS_QUERY_KEY = ["notifications", "list"] as const;
@@ -24,12 +25,13 @@ export const useGetNotifications = ({
   enabled = true,
   categoryFilter = "all",
   readFilter = "all",
+  eventId,
 }: UseGetNotificationsParams = {}) => {
   return useInfiniteQuery<NotificationPaginatedResult, Error>({
     // Filtros fazem parte da cache key — mudar filtro = nova query separada
     queryKey: [
       ...NOTIFICATIONS_QUERY_KEY,
-      { limit, categoryFilter, readFilter },
+      { limit, categoryFilter, readFilter, eventId },
     ],
     queryFn: async ({ pageParam }) => {
       const page = typeof pageParam === "number" ? pageParam : 1;
@@ -38,6 +40,7 @@ export const useGetNotifications = ({
         limit,
         categoryFilter,
         readFilter,
+        eventId,
       });
     },
     getNextPageParam: (lastPage) => lastPage.nextPage,

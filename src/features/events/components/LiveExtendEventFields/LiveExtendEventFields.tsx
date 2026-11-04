@@ -84,7 +84,7 @@ const LiveExtendEventFields: React.FC<LiveExtendEventFieldsProps> = ({
           value={parts?.time ?? ""}
           onChange={handleTimeChange}
           placeholder="Hora"
-          minutesStep={5}
+          minutesStep={1}
           disabled={disabled}
         />
       </div>

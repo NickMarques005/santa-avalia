@@ -9,6 +9,10 @@ import VirtualizedGrid from "@/shared/components/display/grid/VirtualizedGrid";
 import SkeletonProfileCard from "@/shared/components/feedback/skeleton/card/SkeletonProfileCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { FiSearch, FiUsers } from "react-icons/fi";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+
+// Corpo do UserProfileCard (grid) sem o avatar: borda + padding + textos + badge
+const CARD_BODY_HEIGHT = 88;
 
 const UserProfileGrid: React.FC<UserProfileGridProps> = ({
   users = [],
@@ -21,6 +25,18 @@ const UserProfileGrid: React.FC<UserProfileGridProps> = ({
   columnWidth = 220,
   searchInput,
 }) => {
+  const { isTabletDown } = useResponsive();
+  const avatarHeight = isTabletDown ? 160 : 180;
+  const cardHeight = avatarHeight + CARD_BODY_HEIGHT;
+
+  const skeletonCard = (
+    <SkeletonProfileCard
+      variant="vertical"
+      avatarSize={`${avatarHeight}px`}
+      cardHeight={`${cardHeight}px`}
+    />
+  );
+
   const noResultsFallback = (
     <EmptyStateFallback
       size="medium"
@@ -58,7 +74,12 @@ const UserProfileGrid: React.FC<UserProfileGridProps> = ({
     return (
       <div className={styles.gridContainer}>
         {loading && users.length === 0 ? (
-          <SkeletonCardGrid items={3} cardHeight={"344px"} />
+          <SkeletonCardGrid
+            items={3}
+            cardMinWidth={columnWidth}
+            cardHeight={`${cardHeight}px`}
+            SkeletonRenderer={skeletonCard}
+          />
         ) : users.length === 0 ? (
           chooseEmptyFallback()
         ) : (
@@ -68,7 +89,7 @@ const UserProfileGrid: React.FC<UserProfileGridProps> = ({
               display: "grid",
               gridTemplateColumns: `repeat(auto-fill, minmax(${columnWidth}px, 1fr))`,
               gap: 16,
-              marginTop: 8
+              marginTop: 8,
             }}
           >
             {users.map((user) => (
@@ -77,7 +98,7 @@ const UserProfileGrid: React.FC<UserProfileGridProps> = ({
                 user={user}
                 variant="grid"
                 onView={() => actions.onView?.(user.id, user.username)}
-                onAddToEvent={() => actions.onAddToEvent?.(user.id)}
+                onAddToEvent={() => actions.onAddToEvent?.(user)}
               />
             ))}
           </div>
@@ -95,11 +116,11 @@ const UserProfileGrid: React.FC<UserProfileGridProps> = ({
           user={user}
           variant="grid"
           onView={() => actions.onView?.(user.id, user.username)}
-          onAddToEvent={() => actions.onAddToEvent?.(user.id)}
+          onAddToEvent={() => actions.onAddToEvent?.(user)}
         />
       )}
       minCardWidth={columnWidth}
-      rowHeight={345}
+      rowHeight={cardHeight}
       gap={8}
       overscan={2}
       loadMore={loadMore}
@@ -111,27 +132,19 @@ const UserProfileGrid: React.FC<UserProfileGridProps> = ({
         <SkeletonCardGrid
           gridClassName={styles.gridCustom}
           cardMinWidth={columnWidth}
-          SkeletonComponent={
-            <SkeletonProfileCard
-              avatarSize={`${columnWidth}px`}
-              variant="vertical"
-              cardHeight="360px"
-            />
-          }
+          SkeletonRenderer={skeletonCard}
+          gridGap={8}
+          maxColumns={4}
           items={8}
-          cardHeight={"360px"}
         />
       }
       paginatedLoadingMode="skeleton"
       paginatedSkeletonRows={1}
-      paginatedSkeletonItem={() => (
-        <SkeletonProfileCard variant="vertical" avatarSize={`${columnWidth}px`} cardHeight="360px" />
-      )}
+      paginatedSkeletonItem={() => skeletonCard}
       autoLoadLimit={2}
       className={styles.gridWrapper}
       containerStyle={{ width: "100%" }}
       loadMoreThrottleMs={2110}
-
       isEmpty={users.length === 0}
       emptyComponent={chooseEmptyFallback()}
     />

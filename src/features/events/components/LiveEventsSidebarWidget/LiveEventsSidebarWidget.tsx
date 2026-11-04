@@ -1,18 +1,44 @@
 import React from "react";
 import clsx from "clsx";
-import { LuChevronUp, LuChevronDown } from "react-icons/lu";
+import { motion, useReducedMotion, Variants } from "framer-motion";
+import { LuChevronUp, LuChevronDown, LuCalendar } from "react-icons/lu";
+import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import { useLiveEvents } from "@/app/contexts/global/app/event/LiveEventsContext";
 import { useGenericToggle } from "@/shared/hooks/toggle/useGenericToggle";
 import BackgroundSideRays from "@/shared/components/primitives/background/BackgroundSideRays";
-import SpecularBorder from "@/shared/components/primitives/border/SpecularBorder";
 import { LiveEventsSidebarWidgetProps } from "./types";
 import styles from "./LiveEventsSidebarWidget.module.scss";
 import LiveEventsSidebarWidgetPopover from "../LiveEventsSidebarWidgetPopover";
 import LiveEventsSidebarWidgetDrawer from "../LiveEventsSidebarWidgetDrawer";
 import videos from "@/shared/utils/ui/videos/videos";
+import images from "@/shared/utils/ui/images/images";
+
+const CALENDAR_IMAGE_SRC =
+  images.event_images.illustrations.live_event_calendar_sidebar_widget;
 
 const BACKGROUND_VIDEO_SRC =
   videos.liveEvent.live_event_side_banner_background_animation;
+
+// Ao abrir o popover o calendário sai pela direita (1s, com um recuo antes de
+// disparar) e, ao fechar, volta com bounce. A ilustração do popover entra com o
+// movimento inverso, 1s depois (ver LiveEventsCompactContent).
+const CALENDAR_EXIT_DISTANCE = 160;
+
+const CALENDAR_VARIANTS: Variants = {
+  idle: {
+    x: 0,
+    transition: { type: "spring", duration: 0.7, bounce: 0.45, delay: 0.15 },
+  },
+  away: {
+    x: [0, -10, CALENDAR_EXIT_DISTANCE],
+    transition: { duration: 1, times: [0, 0.2, 1], ease: ["easeOut", "easeIn"] },
+  },
+};
+
+const CALENDAR_VARIANTS_REDUCED: Variants = {
+  idle: { x: 0, transition: { duration: 0 } },
+  away: { x: CALENDAR_EXIT_DISTANCE, transition: { duration: 0 } },
+};
 
 const SIDE_RAYS_RED = "#c6f7fd";
 const SIDE_RAYS_BLUE = "#97d6f5";
@@ -48,10 +74,12 @@ const LiveEventsSidebarWidget: React.FC<LiveEventsSidebarWidgetProps> = ({
     "live-events-sidebar-widget",
   );
   const [isContentCollapsed, setIsContentCollapsed] = React.useState(false);
+  const reduceMotion = useReducedMotion();
 
   if (isLoading || liveEvents.length === 0) return null;
 
   const eventCount = liveEvents.length;
+  const hasNotifications = notificationCount > 0;
   const isCompact = mode === "compact";
   const isFullCollapsed = !isCompact && isContentCollapsed;
 
@@ -63,10 +91,12 @@ const LiveEventsSidebarWidget: React.FC<LiveEventsSidebarWidgetProps> = ({
         className,
       )}
     >
-      {notificationCount > 0 && (
-        <span className={clsx(styles.badge, isCompact && styles.badgeCompact)}>
-          {notificationCount}
-        </span>
+      {hasNotifications && (
+        <span
+          className={styles.dot}
+          role="img"
+          aria-label={`${notificationCount} ${notificationCount === 1 ? "notificação" : "notificações"}`}
+        />
       )}
       <div
         ref={ref}
@@ -75,6 +105,7 @@ const LiveEventsSidebarWidget: React.FC<LiveEventsSidebarWidgetProps> = ({
         className={clsx(
           styles.card,
           isCompact && styles.cardCompact,
+          hasNotifications && styles.cardNotched,
           isOpen && styles.cardOpen,
           isFullCollapsed && styles.cardContentCollapsed,
         )}
@@ -101,12 +132,27 @@ const LiveEventsSidebarWidget: React.FC<LiveEventsSidebarWidgetProps> = ({
             <video
               className={styles.backgroundVideo}
               src={BACKGROUND_VIDEO_SRC}
+              preload="auto"
               autoPlay
               loop
               muted
               playsInline
             />
           )}
+          <motion.img
+            variants={reduceMotion ? CALENDAR_VARIANTS_REDUCED : CALENDAR_VARIANTS}
+            initial={false}
+            animate={isOpen ? "away" : "idle"}
+            className={clsx(
+              styles.calendarImage,
+              isCompact && styles.calendarImageCompact,
+              isFullCollapsed && styles.calendarImageCollapsed,
+            )}
+            src={CALENDAR_IMAGE_SRC}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+          />
           {!BACKGROUND_VIDEO_SRC && (
             <div
               className={clsx(
@@ -117,61 +163,60 @@ const LiveEventsSidebarWidget: React.FC<LiveEventsSidebarWidgetProps> = ({
           )}
         </div>
 
-        {!isCompact && (
-          <div
-            className={clsx(
-              styles.contentContainer,
-              isFullCollapsed && styles.contentContainerCollapsed,
-            )}
-          >
-            {!isFullCollapsed && (
-              <h1 className={clsx(styles.title)}>Eventos em andamento</h1>
-            )}
-            <span
-              className={clsx(
-                styles.subtitle,
-                isFullCollapsed && styles.subtitleCollapsed,
-              )}
-            >
+        {!isCompact && !isFullCollapsed && (
+          <div className={styles.contentContainer}>
+            <h1 className={styles.title}>Eventos em andamento</h1>
+            <span className={styles.subtitle}>
               {eventCount}{" "}
               {eventCount === 1 ? "evento ativo" : "eventos ativos"} agora
             </span>
-            {!isCompact && (
-              <button
-                type="button"
-                className={styles.collapseToggle}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsContentCollapsed((prev) => !prev);
-                }}
-                aria-label={
-                  isContentCollapsed ? "Expandir detalhes" : "Recolher detalhes"
-                }
-                aria-expanded={!isContentCollapsed}
-              >
-                {isContentCollapsed ? (
-                  <LuChevronDown size={13} />
-                ) : (
-                  <LuChevronUp size={13} />
-                )}
-              </button>
-            )}
           </div>
         )}
 
-        <SpecularBorder
-          radius={isCompact ? 12 : 14}
-          lineColor="#ffffff"
-          baseColor="#1c1150"
-          intensity={1}
-          shineSize={12}
-          shineFade={45}
-          thickness={1.2}
-          speed={0.3}
-          followMouse
-          proximity={220}
-          autoAnimate
-        />
+        {isFullCollapsed && (
+          <div
+            className={styles.eventsBadge}
+            role="img"
+            aria-label={`${eventCount} ${eventCount === 1 ? "evento ativo" : "eventos ativos"} agora`}
+          >
+            <AvatarGroup
+              members={liveEvents.map((event) => ({
+                id: event.id,
+                name: event.name,
+                avatar: event.image,
+              }))}
+              count={eventCount}
+              maxVisible={4}
+              size={26}
+              variant="ocean"
+              hasLabel={false}
+              fallbackIcon={LuCalendar}
+            />
+          </div>
+        )}
+
+        {!isCompact && (
+          <button
+            type="button"
+            className={styles.collapseToggle}
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsContentCollapsed((prev) => !prev);
+            }}
+            aria-label={
+              isContentCollapsed ? "Expandir detalhes" : "Recolher detalhes"
+            }
+            aria-expanded={!isContentCollapsed}
+          >
+            {isContentCollapsed ? (
+              <LuChevronDown size={13} />
+            ) : (
+              <LuChevronUp size={13} />
+            )}
+          </button>
+        )}
+
+        <span className={styles.runningBorder} aria-hidden="true" />
       </div>
 
       {isMobile ? (

@@ -14,6 +14,7 @@ import useIsTouchDevice from "@/shared/hooks/ui/useIsTouchDevice";
 import { MyActivityListCardProps } from "../activity-card.types";
 import images from "@/shared/utils/ui/images/images";
 import { resolveActivityAvatar } from "@/features/activities/constants/activity-avatar.helpers";
+import ActivityMessage from "@/features/activities/components/ActivityMessage";
 
 type ActionValue = "open_resource" | "mark_read" | "open_profile";
 
@@ -78,7 +79,7 @@ const MyActivityListCard = ({
 
         <div className={styles.content}>
           <div className={styles.topLine}>
-            <p className={styles.message}>{activity.message}</p>
+            <p className={styles.message}><ActivityMessage message={activity.message} /></p>
           </div>
 
           <div className={styles.bottomLine}>

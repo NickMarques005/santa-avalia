@@ -181,43 +181,41 @@
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.18);
 
-  &[data-status="cancelled"] {
-    background: rgba(239, 68, 68, 0.22);
-    border-color: rgba(239, 68, 68, 0.35);
-    color: #fca5a5;
-  }
-
-  &[data-status="in_progress"] {
-    background: rgba(34, 197, 94, 0.2);
-    border-color: rgba(34, 197, 94, 0.35);
-    color: #86efac;
-  }
-
-  &[data-status="completed"] {
-    background: rgba(99, 102, 241, 0.22);
-    border-color: rgba(99, 102, 241, 0.35);
-    color: #c7d2fe;
-  }
-
-  &[data-status="draft"] {
+  &[data-tone="draft"] {
     background: rgba(255, 255, 255, 0.1);
     border-color: rgba(255, 255, 255, 0.2);
     color: rgba(255, 255, 255, 0.7);
   }
 
-  &[data-status="upcoming"] {
-    background: rgba(251, 191, 36, 0.2);
-    border-color: rgba(251, 191, 36, 0.35);
-    color: #fde68a;
+  &[data-tone="scheduled"] {
+    background: rgba(79, 124, 245, 0.24);
+    border-color: rgba(79, 124, 245, 0.4);
+    color: #c3d3ff;
   }
-}
 
-.statusDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  flex-shrink: 0;
+  &[data-tone="live"] {
+    background: rgba(249, 115, 22, 0.24);
+    border-color: rgba(249, 115, 22, 0.4);
+    color: #fdba74;
+  }
+
+  &[data-tone="closed"] {
+    background: rgba(124, 92, 240, 0.26);
+    border-color: rgba(124, 92, 240, 0.45);
+    color: #cfc3ff;
+  }
+
+  &[data-tone="completed"] {
+    background: rgba(22, 160, 111, 0.24);
+    border-color: rgba(22, 160, 111, 0.4);
+    color: #86efac;
+  }
+
+  &[data-tone="cancelled"] {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: rgba(239, 68, 68, 0.35);
+    color: #fca5a5;
+  }
 }
 
 .onlineInfo {

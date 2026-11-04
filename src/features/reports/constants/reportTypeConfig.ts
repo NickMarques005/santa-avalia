@@ -1,5 +1,5 @@
 import {
-  LuClipboardCheck,
+  LuClipboardList,
   LuFolderOpen,
   LuCalendarDays,
   LuChartBarBig,
@@ -7,10 +7,6 @@ import {
 import { IconType } from "react-icons";
 import { ReportType } from "../types/report.types";
 
-// Movido de src/features/admin/pages/AdminDashboardPage/constants/
-// reportType.config.ts — passou a ser consumido também pelo painel de
-// pós-evento (src/features/events), então virou constante compartilhada da
-// feature, mesmo padrão de reportBlockCatalog.ts.
 export interface ReportTypeConfig {
   label: string;
   sublabel: string;
@@ -26,7 +22,7 @@ export const TYPE_CONFIG: Record<ReportType, ReportTypeConfig> = {
   evaluation: {
     label: "Avaliação",
     sublabel: "Por avaliador",
-    icon: LuClipboardCheck,
+    icon: LuClipboardList,
     accent: "#2563eb",
     accentLight: "#93c5fd",
     accentGlow: "rgba(37,99,235,0.18)",

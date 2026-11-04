@@ -4,8 +4,8 @@ import styles from "./CompactHorizontalReportCard.module.scss";
 import TextBadge from "@/shared/components/primitives/badge/TextBadge";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { CompactHorizontalReportCardProps } from "./types";
-import { MuiMenuOption } from "@/shared/mui/components/menu/MuiMenuDropdown/types";
-import MuiMenuDropdown from "@/shared/mui/components/menu/MuiMenuDropdown";
+import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
+import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import {
   FaChartSimple,
   FaDownload,
@@ -20,9 +20,10 @@ const CompactHorizontalReportCard: React.FC<
   const lastRun = report.updatedAt
     ? `Atualizado ${formatRelativeTimeFromNow(report.updatedAt)}`
     : "—";
-  const menuOptions: MuiMenuOption[] = [];
+  const menuOptions: ActionDropdownOption[] = [];
   if (onView) {
     menuOptions.push({
+      value: "view",
       label: "Visualizar",
       icon: FaEye,
       onClick: onView,
@@ -30,6 +31,7 @@ const CompactHorizontalReportCard: React.FC<
   }
   if (onDownload) {
     menuOptions.push({
+      value: "download",
       label: "Baixar",
       icon: FaDownload,
       onClick: onDownload,
@@ -37,6 +39,7 @@ const CompactHorizontalReportCard: React.FC<
   }
   if (onEdit) {
     menuOptions.push({
+      value: "edit",
       label: "Editar",
       icon: FaPencil,
       onClick: onEdit,
@@ -44,6 +47,7 @@ const CompactHorizontalReportCard: React.FC<
   }
   if (onDelete) {
     menuOptions.push({
+      value: "delete",
       label: "Excluir",
       icon: FaTrash,
       onClick: onDelete,
@@ -80,7 +84,16 @@ const CompactHorizontalReportCard: React.FC<
 
       {menuOptions.length > 0 && (
         <div className={styles.rightSection}>
-          <MuiMenuDropdown options={menuOptions} />
+          <ActionDropdown
+              iconOnly
+              buttonVariant="ghost"
+              buttonScheme="neutral"
+              buttonSize="sm"
+              radius="circle"
+              showChevron={false}
+              actions={menuOptions}
+              ariaLabel="Menu de opções"
+            />
         </div>
       )}
     </div>

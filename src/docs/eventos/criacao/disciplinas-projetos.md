@@ -1,37 +1,26 @@
-# Hierarquia do Evento
+# Disciplinas e Projetos do Evento
 
-Dentro de um evento, os usuários atuam com responsabilidades distintas. Entender essa hierarquia é fundamental para organizar bem a equipe e garantir que cada pessoa tenha acesso ao que precisa.
+Disciplinas e projetos são cadastrados nos recursos do evento. Quem cria e edita precisa da permissão **Gerenciar recursos**.
 
-## Papéis dentro de um evento
+## Disciplinas
 
-### Administrador do Sistema
+Uma disciplina agrupa projetos por área do conhecimento. É opcional.
 
-Possui visibilidade e controle total sobre todos os eventos. Pode intervir em qualquer configuração, remover membros e encerrar eventos independentemente do status.
+- Tem nome (até 100 caracteres), descrição (até 500) e imagem.
+- Pode ter **responsáveis acadêmicos** (professores ou orientadores): membros do evento ou nomes digitados.
+- Pode ser criada em branco (vários nomes de uma vez) ou a partir de templates da biblioteca, que já trazem nome, descrição e responsáveis. Tudo pode ser editado depois; a disciplina mantém o selo **Baseado em template** enquanto continuar igual ao modelo.
+- O vínculo com projetos pode ser feito tanto pela disciplina quanto pelo projeto, e desfeito pelos dois lados.
 
-### Gerente do Evento
+## Projetos
 
-É o responsável principal pelo evento. O Gerente:
+Os projetos são criados por quem gerencia o evento. Os participantes não enviam projetos por conta própria, e a página pública é somente leitura.
 
-- Configura todas as etapas do evento
-- Adiciona e remove colaboradores
-- Delega projetos aos avaliadores
-- Controla a transição entre as fases do evento
-- Acessa todos os relatórios
+- Têm informações básicas (nome, imagem, descrição), equipe e, opcionalmente, uma ou mais disciplinas.
+- Têm status de **publicação** (Rascunho ou Publicado) e, se publicados, de **avaliação**: Agendado, Em avaliação, Avaliado, Incompleto ou Não avaliado.
+- Projetos em rascunho não entram nas avaliações. Podem ser publicados em lote.
 
-Um evento pode ter mais de um Gerente. O usuário que cria o evento torna-se automaticamente seu Gerente principal.
+Para publicar o evento, todos os projetos precisam estar publicados e cada um precisa de ao menos um formulário vinculado. Veja [Formulários do Evento](/documentacao/eventos/criacao/formularios).
 
-### Avaliador
+A organização define, nas configurações do evento, até quando nome, descrição, equipe e disciplinas podem mudar. Veja [Configurações do Evento](/documentacao/eventos/configuracoes).
 
-É adicionado ao evento pelo Gerente e tem acesso restrito aos projetos delegados a ele. O Avaliador:
-
-- Visualiza apenas os projetos sob sua responsabilidade
-- Preenche os formulários de avaliação
-- Não tem acesso às configurações do evento nem às avaliações de outros avaliadores
-
-## Como adicionar colaboradores
-
-Acesse **Evento → Colaboradores → Adicionar Colaborador**. Você pode buscar por nome ou e-mail de usuários já cadastrados no sistema e definir o papel de cada um (Gerente ou Avaliador).
-
-## Visibilidade entre avaliadores
-
-Por padrão, avaliadores não veem as notas uns dos outros para evitar influência mútua. Essa configuração pode ser ajustada pelo Gerente nas configurações avançadas do evento.
+Para o ponto de vista do projeto, veja [Projetos](/documentacao/projetos/introducao) e [Disciplinas](/documentacao/projetos/disciplinas).

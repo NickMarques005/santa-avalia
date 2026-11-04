@@ -17,16 +17,11 @@ export const useSettingsNavigation = () => {
       navigateTo(CompleteSettingsPaths.ACCOUNT_MANAGEMENT),
     navigateToLoginMethods: () =>
       navigateTo(CompleteSettingsPaths.LOGIN_METHODS),
-    navigateToSecuritySettings: () =>
-      navigateTo(CompleteSettingsPaths.SECURITY),
     navigateToAuthenticationSettings: () =>
       navigateTo(CompleteSettingsPaths.AUTHENTICATION),
     navigateToSessionSettings: () => navigateTo(CompleteSettingsPaths.SESSIONS),
     navigateToNotificationsSettings: () =>
       navigateTo(CompleteSettingsPaths.NOTIFICATIONS),
-    navigateToMonitoringSettings: () =>
-      navigateTo(CompleteSettingsPaths.MONITORING),
-    navigateToThemeSettings: () => navigateTo(CompleteSettingsPaths.THEME),
     navigateToHelpSettings: () => navigateTo(CompleteSettingsPaths.HELP),
     navigateToLegalSettings: () => navigateTo(CompleteSettingsPaths.LEGAL),
   };

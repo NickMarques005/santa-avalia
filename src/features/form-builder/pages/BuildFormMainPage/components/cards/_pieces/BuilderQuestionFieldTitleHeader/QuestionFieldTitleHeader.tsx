@@ -11,6 +11,8 @@ import { useFormContentFeature } from "@/features/form-builder/contexts/FormCont
 import { FormQuestionType } from "@/features/form/types/form-question-config.types";
 import { useInlineEditableField } from "@/shared/hooks/controls/useInlineEditableField";
 import { LuListTree, LuImage } from "react-icons/lu";
+import { useQuestionHasScoring } from "@/features/form-builder/hooks/scoring/useItemHasScoring";
+import ScoringIndicator from "../ScoringIndicator";
 
 const QuestionFieldTitleHeader: React.FC<QuestionFieldTitleHeaderProps> = ({
   questionId,
@@ -81,6 +83,10 @@ const QuestionFieldTitleHeader: React.FC<QuestionFieldTitleHeaderProps> = ({
   // getRequiredIcon retorna IconType — usamos como componente
   const RequiredIcon = isRequired ? getRequiredIcon(questionType) : null;
 
+  // Selecionado já mostra o footer de peso; sem ele, o indicador sinaliza a pontuação.
+  const hasScoring = useQuestionHasScoring(questionId);
+  const showScoring = hasScoring && !isSelected;
+
   // Renderização colapsada
   if (isCollapsed) {
     return (
@@ -99,6 +105,7 @@ const QuestionFieldTitleHeader: React.FC<QuestionFieldTitleHeaderProps> = ({
                 color="currentColor"
               />
             )}
+            {showScoring && <ScoringIndicator />}
           </div>
 
           <div className={styles.actionsSection}>
@@ -171,6 +178,7 @@ const QuestionFieldTitleHeader: React.FC<QuestionFieldTitleHeaderProps> = ({
                   color="currentColor"
                 />
               )}
+              {showScoring && <ScoringIndicator />}
             </div>
           ) : (
             <div

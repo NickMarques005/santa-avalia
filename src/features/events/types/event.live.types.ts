@@ -2,6 +2,9 @@ import { EventPeriod, Occurrence } from "@/shared/types/features/period/period.t
 import { EventLocation, EventStatus } from "./event.structure.types";
 import type { EventCompactMember } from "./event.view.types";
 import type { EventLifecycleInfo } from "./event.lifecycle.types";
+import type { EventCompactResourceBucket } from "./event.compact.resources.types";
+import type { DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import type { CompactProjectViewItemData } from "@/features/projects/types/project.item.types";
 import {
   EventCollaborationSettings,
   EventEvaluationSettings,
@@ -45,12 +48,19 @@ export interface EventLivePermissions {
   // Vê o andamento de TODOS os avaliadores (alertas do painel): organizador, canManageEvaluations ou
   // canManageResources — sem isso o backend responde 403 em /live/alerts.
   canViewAlerts: boolean;
+  // Vê o resultado consolidado (nota, ranking) do evento — o mesmo `canManageEvaluations` de `GET /events/:id/results`.
+  canViewResults: boolean;
+  // Bloquear/desbloquear, marcar não compareceu e abrir a avaliação de terceiros — o `canManageEvaluations` que o
+  // backend exige nessas rotas (`canManageResources` sozinho não basta).
+  canManageEvaluations: boolean;
 }
 
 export interface EventLiveDashboardStats {
   totalScheduledEvaluations: number;
   completedCount: number;
   pendingCount: number;
+  // Não iniciadas cuja sessão já terminou (atrasadas) — fora de pendingCount.
+  overdueCount: number;
   inProgressCount: number;
   notEvaluatedCount: number;
   noShowCount: number;
@@ -74,6 +84,12 @@ export interface EventLiveUserStats {
 // tudo que o header + as abas Geral/Projetos/Avaliações/Configurações
 // precisam, resolvido num único fetch — nada aqui deveria exigir uma
 // segunda chamada só para renderizar a casca da página.
+// Prévia de disciplinas e projetos da aba Geral (até 6 projetos / 30 disciplinas) — `total` traz a contagem real.
+export interface EventLiveResources {
+  projects: EventCompactResourceBucket<CompactProjectViewItemData>;
+  disciplines: EventCompactResourceBucket<DisciplineItem>;
+}
+
 export interface EventLiveData {
   id: string;
   name: string;
@@ -102,6 +118,8 @@ export interface EventLiveData {
 
   occurrences: Occurrence[];
 
+  resources: EventLiveResources;
+
   settings?: EventLiveSettings;
   permissions: EventLivePermissions;
   dashboard: EventLiveDashboardStats;
@@ -113,6 +131,8 @@ export interface EventLiveData {
   publishedAt?: string | null;
   startedAt?: string | null;
   completedAt?: string | null;
+  // Resultados liberados ao público/participantes (Fase 6) — vem para todos os membros; `null` = não publicados.
+  resultsPublishedAt?: string | null;
 
   // Estado operacional + ações possíveis + pendências. Só vem para quem pode gerenciar o ciclo de vida
   // (`permissions.canManageLifecycle`); `null` para os demais.

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import clsx from "clsx";
 import styles from "./PostEventReportsSection.module.scss";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
@@ -11,7 +11,7 @@ import {
   REPORT_TYPE_DESCRIPTIONS,
   REPORT_TYPE_FILLED_ICON,
 } from "@/features/reports/constants/reportTypeVisuals";
-import GenerateReportFloatingPanel from "@/features/reports/components/GenerateReportFloatingPanel";
+import { useOpenGenerateReport } from "@/features/reports/hooks/useOpenGenerateReport";
 import type { ReportType } from "@/features/reports/types/report.types";
 import { LuArrowRight, LuFilePlus } from "react-icons/lu";
 import { FaRegFileLines } from "react-icons/fa6";
@@ -37,20 +37,15 @@ const PostEventReportsSection: React.FC<PostEventReportsSectionProps> = ({
   restricted = false,
 }) => {
   const { navigateTo } = useNavigationHelper();
-  const [isPanelOpen, setIsPanelOpen] = useState(false);
-  // Atalho de tipo abre o painel já com o tipo pré-selecionado; o botão
-  // "Gerar relatório" abre sem pré-seleção.
-  const [initialType, setInitialType] = useState<ReportType | undefined>(undefined);
+  const openGenerateReport = useOpenGenerateReport();
 
   const visibleTypes = restricted ? REPORT_TYPES.filter((type) => type === "evaluation") : REPORT_TYPES;
 
   const handleViewSavedReports = () =>
     navigateTo(CompleteDesktopPaths.LIBRARY_REPORTS);
 
-  const openPanel = (type?: ReportType) => {
-    setInitialType(type);
-    setIsPanelOpen(true);
-  };
+  // Atalho de tipo abre o painel já com o tipo pré-selecionado; o botão "Gerar relatório" abre sem pré-seleção.
+  const openPanel = (type?: ReportType) => openGenerateReport(event, { type, restricted });
 
   return (
     <>
@@ -118,17 +113,6 @@ const PostEventReportsSection: React.FC<PostEventReportsSectionProps> = ({
           })}
         </div>
       </PageSectionCard>
-
-      <GenerateReportFloatingPanel
-        isOpen={isPanelOpen}
-        onClose={() => setIsPanelOpen(false)}
-        eventId={event.id}
-        eventName={event.name}
-        eventStatus={event.status}
-        initialType={initialType}
-        restricted={restricted}
-        defaultAppearance={event.settings?.reports?.appearance}
-      />
     </>
   );
 };

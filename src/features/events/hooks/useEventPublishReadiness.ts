@@ -42,9 +42,14 @@ interface ChecklistGroup {
   codes: readonly EventReadinessCode[];
   /** Só entra no checklist quando o modo de sessão exige (mesma regra do backend). */
   onlyWhenSessionAssigned?: boolean;
-  /** Depende de existir projeto — sem projeto não dá para dizer "atendido". */
-  dependsOnProjects?: boolean;
+  /**
+   * Pré-requisito para o requisito poder ser avaliado. "Nenhum blocker" só significa "atendido" se
+   * existe o que checar — sem isso a lista inteira aparece OK num evento vazio.
+   */
+  needs?: ChecklistNeed;
 }
+
+type ChecklistNeed = "projects" | "assignments" | "sessions" | "linkage";
 
 // Requisitos em ordem de setup. Os textos são os mesmos do checklist antigo (client-side) — a
 // diferença é que o "atendido" agora vem do backend (único lugar que decide se dá para publicar).
@@ -59,40 +64,59 @@ const CHECKLIST: readonly ChecklistGroup[] = [
     key: "projects_have_forms",
     label: "Todos os projetos têm ao menos um formulário vinculado",
     codes: ["project_without_form"],
-    dependsOnProjects: true,
+    needs: "projects",
   },
   {
     key: "forms_published",
     label: "Todos os formulários vinculados estão publicados",
     codes: ["form_not_published"],
-    dependsOnProjects: true,
+    needs: "linkage",
   },
   {
     key: "all_projects_published",
     label: "Todos os projetos estão publicados",
     codes: ["project_not_published"],
-    dependsOnProjects: true,
+    needs: "projects",
   },
   {
     key: "weights_sum_100",
     label: "Os pesos relativos de avaliação somam 100% em cada projeto",
     codes: ["weights_not_100"],
-    dependsOnProjects: true,
+    needs: "linkage",
   },
   {
     key: "sessions_assigned",
-    label: "Todos os vínculos formulário×projeto estão designados a uma sessão",
+    label: "Todos os vínculos restritos ao período da sessão estão designados a uma sessão",
     codes: ["sessions_unassigned"],
     onlyWhenSessionAssigned: true,
-    dependsOnProjects: true,
+    needs: "linkage",
+  },
+  {
+    key: "sessions_up_to_date",
+    label: "Nenhuma sessão desatualizada com formulários designados",
+    codes: ["sessions_orphaned_assigned"],
+    needs: "sessions",
   },
   {
     key: "evaluators",
-    label: "Há avaliadores atribuídos e nenhum vínculo restrito está sem avaliador",
-    codes: ["no_evaluators", "restricted_without_evaluator"],
-    dependsOnProjects: true,
+    label: "Há avaliadores atribuídos, nenhum vínculo restrito está sem avaliador e ninguém avalia o próprio grupo",
+    codes: ["no_evaluators", "restricted_without_evaluator", "evaluator_is_project_member"],
+    needs: "linkage",
+  },
+  {
+    key: "evaluator_schedules",
+    label: "Horários dos avaliadores dentro do período da sessão (ou do evento)",
+    codes: ["evaluator_schedule_outside_session", "evaluator_schedule_outside_period"],
+    needs: "linkage",
   },
 ];
+
+const NEED_DETAIL: Record<ChecklistNeed, string> = {
+  projects: "Adicione projetos ao evento primeiro.",
+  assignments: "Vincule formulários aos projetos primeiro.",
+  sessions: "O evento ainda não tem sessões — defina o período primeiro.",
+  linkage: "Há projetos sem formulário vinculado — não dá para conferir isto antes de vincular formulários a todos os projetos.",
+};
 
 const EMPTY: EventReadinessIssue[] = [];
 
@@ -156,7 +180,21 @@ export function useEventPublishReadiness({
   const errorMessage = query.error?.message ?? null;
 
   const { checks, percent } = useMemo(() => {
-    const hasNoProjects = blockers.some((b) => b.code === "no_projects");
+    const facts = data?.facts;
+    const hasUnlinkedProject = blockers.some((b) => b.code === "project_without_form");
+    const isNeedMet = (need: ChecklistNeed): boolean => {
+      if (!facts) return false;
+      switch (need) {
+        case "projects":
+          return facts.projectCount > 0;
+        case "assignments":
+          return facts.assignmentCount > 0;
+        case "sessions":
+          return facts.sessionCount > 0;
+        case "linkage":
+          return facts.assignmentCount > 0 && !hasUnlinkedProject;
+      }
+    };
     // Sem resposta do backend (erro na consulta) não dá para afirmar "atendido": sem blockers
     // a lista inteira sairia como ok enquanto o percent ficava em 0.
     const unknownDetail = data ? null : (errorMessage ?? "Não foi possível verificar agora.");
@@ -165,13 +203,8 @@ export function useEventPublishReadiness({
         if (unknownDetail) return { key: group.key, label: group.label, satisfied: false, detail: unknownDetail };
         const issue = blockers.find((b) => group.codes.includes(b.code));
         if (issue) return { key: group.key, label: group.label, satisfied: false, detail: issue.message };
-        if (group.dependsOnProjects && hasNoProjects) {
-          return {
-            key: group.key,
-            label: group.label,
-            satisfied: false,
-            detail: "Adicione projetos ao evento primeiro.",
-          };
+        if (group.needs && !isNeedMet(group.needs)) {
+          return { key: group.key, label: group.label, satisfied: false, detail: NEED_DETAIL[group.needs] };
         }
         return { key: group.key, label: group.label, satisfied: true };
       },

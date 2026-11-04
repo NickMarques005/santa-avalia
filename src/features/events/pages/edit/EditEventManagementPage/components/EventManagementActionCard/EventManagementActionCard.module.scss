@@ -85,6 +85,23 @@
   max-width: 60%;
 }
 
+.lockedReason {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4b5563;
+  margin: 0.5rem 0 0;
+  line-height: 1.4;
+  max-width: 60%;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+}
+
 .actionWrap {
   position: relative;
   z-index: 1;

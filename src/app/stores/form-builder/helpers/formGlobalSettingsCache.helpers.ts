@@ -9,9 +9,15 @@
  * da UI que não têm acesso direto ao contexto de settings).
  */
 let defaultQuestionsRequired = false;
+// Padrão do evento (settings.formBuilder.defaultQuestionsRequired) enquanto um form de evento está aberto; vence o pessoal.
+let eventDefaultQuestionsRequired: boolean | null = null;
 
 export const setDefaultQuestionsRequiredCache = (value: boolean): void => {
   defaultQuestionsRequired = value;
 };
 
-export const getDefaultQuestionsRequiredCache = (): boolean => defaultQuestionsRequired;
+export const setEventDefaultQuestionsRequiredOverride = (value: boolean | null): void => {
+  eventDefaultQuestionsRequired = value;
+};
+
+export const getDefaultQuestionsRequiredCache = (): boolean => eventDefaultQuestionsRequired ?? defaultQuestionsRequired;

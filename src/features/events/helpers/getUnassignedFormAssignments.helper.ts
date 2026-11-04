@@ -8,7 +8,8 @@ import type { SessionFormAssignmentItem } from "@/features/events/types/edit/ses
 export function getUnassignedFormAssignments(
   assignments: SessionFormAssignmentItem[],
 ): SessionFormAssignmentItem[] {
-  return assignments.filter((a) => !a.currentSessionId);
+  // Vínculo sem restrição ao período da sessão avalia durante o período do evento: a sessão é só informativa.
+  return assignments.filter((a) => !a.currentSessionId && a.restrictedToSessionPeriod !== false);
 }
 
 export default getUnassignedFormAssignments;

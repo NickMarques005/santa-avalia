@@ -1,4 +1,4 @@
-import React, { useId, useState } from "react";
+import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import styles from "./CurrentEventLiveHeader.module.scss";
 import images from "@/shared/utils/ui/images/images";
@@ -14,8 +14,6 @@ import LiveHeaderSessionCard from "./components/LiveHeaderSessionCard/LiveHeader
 import LiveHeaderCountdownCard from "./components/LiveHeaderCountdownCard/LiveHeaderCountdownCard";
 import type { CurrentEventLiveHeaderProps } from "./types";
 
-// Miniatura (compacto) → imagem de capa (expandido). A altura do compacto
-// acompanha a do bloco título + chips ao lado.
 const IMAGE_SIZE = {
   compact: { width: 126, height: 80 },
   expanded: { width: 264, height: 140 },
@@ -24,16 +22,31 @@ const IMAGE_SIZE = {
 
 const TITLE_SIZE = {
   compact: "1.45rem",
-  expanded: "2rem",
+  expanded: "1.85rem",
   expandedTablet: "1.55rem",
 } as const;
+
+// padding do .content (top/right/bottom, rem) por breakpoint; animado junto com o
+// resto no mesmo tween, não por transition de CSS
+const CONTENT_PADDING = {
+  desktop: { compact: [1.2, 2, 2.25], expanded: [1.75, 2.5, 2.5] },
+  laptop: { compact: [0.875, 1.5, 1.75], expanded: [1.5, 2, 2.25] },
+  tablet: { compact: [0.75, 1.25, 1.75], expanded: [1.25, 1.5, 2.25] },
+} as const;
+
+// espelhado em .infoSection (flex-basis): abaixo de INFO_BASIS + largura das ações,
+// o flex-wrap manda as ações pra linha de baixo
+const INFO_BASIS = 520;
+
+const TOGGLE_DURATION = 0.45;
+const TOGGLE_EASE = [0.4, 0, 0.2, 1] as const;
 
 const CurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
   event,
   isLoading,
   videoSrc,
 }) => {
-  const { isTabletDown } = useResponsive();
+  const { isTabletDown, isLaptopDown } = useResponsive();
   const reduceMotion = useReducedMotion();
   const metrics = useLiveHeaderMetrics(event);
   const [expanded, setExpanded] = useState(false);
@@ -50,12 +63,50 @@ const CurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
       ? "expandedTablet"
       : "expanded";
   const imageSize = IMAGE_SIZE[sizeKey];
+  const [padTop, padSide, padBottom] =
+    CONTENT_PADDING[isTabletDown ? "tablet" : isLaptopDown ? "laptop" : "desktop"][
+      expanded ? "expanded" : "compact"
+    ];
+  // tudo (imagem, título, ações, painéis) usa o mesmo tween: um único movimento
   const spring = reduceMotion
     ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 260, damping: 30 };
-  const fade = { duration: reduceMotion ? 0 : 0.18, ease: "easeOut" as const };
-  // colapso das ações: largura/altura em spring, opacidade em fade
+    : { duration: TOGGLE_DURATION, ease: TOGGLE_EASE };
+  const fade = { duration: reduceMotion ? 0 : TOGGLE_DURATION / 2, ease: "easeOut" as const };
   const collapseTransition = { default: spring, opacity: fade };
+
+  // altura do detailsBody segue o painel atual (medida), em vez de cada painel animar a sua
+  const [panelHeight, setPanelHeight] = useState<number>();
+  const [toggling, setToggling] = useState(false);
+
+  // As ações animam a própria largura; com flex-wrap, essa largura cruzaria o limite
+  // de quebra no meio da animação e elas pulariam de linha. Então a quebra é medida
+  // em repouso (ações montadas, nada animando) e travada via data-wrapped.
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [wrapped, setWrapped] = useState(false);
+  const measureWrapped = useCallback(() => {
+    const inner = innerRef.current;
+    const actions = inner?.lastElementChild;
+    if (!inner || inner.children.length < 2 || !(actions instanceof HTMLElement)) return;
+    setWrapped(inner.clientWidth < INFO_BASIS + actions.offsetWidth);
+  }, []);
+  const canMeasure = !expanded && !toggling;
+  useEffect(() => {
+    const inner = innerRef.current;
+    if (!canMeasure || !inner) return;
+    measureWrapped();
+    const observer = new ResizeObserver(measureWrapped);
+    observer.observe(inner);
+    return () => observer.disconnect();
+  }, [canMeasure, measureWrapped]);
+  const panelObserver = useRef<ResizeObserver | null>(null);
+  const measurePanel = useCallback((node: HTMLDivElement | null) => {
+    panelObserver.current?.disconnect();
+    if (!node) return;
+    panelObserver.current = new ResizeObserver(([entry]) =>
+      setPanelHeight(entry.target.getBoundingClientRect().height),
+    );
+    panelObserver.current.observe(node);
+  }, []);
 
   return (
     <header
@@ -65,8 +116,18 @@ const CurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
     >
       <LiveHeaderBackground videoSrc={videoSrc} />
 
-      <div className={styles.content}>
-        <div className={styles.inner}>
+      <motion.div
+        className={styles.content}
+        initial={false}
+        animate={{
+          paddingTop: `${padTop}rem`,
+          paddingBottom: `${padBottom}rem`,
+          paddingLeft: `${padSide}rem`,
+          paddingRight: `${padSide}rem`,
+        }}
+        transition={spring}
+      >
+        <div ref={innerRef} className={styles.inner} data-wrapped={wrapped}>
           <div className={styles.infoSection}>
             <motion.div
               className={styles.mediaColumn}
@@ -105,10 +166,16 @@ const CurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
                 transition={collapseTransition}
                 className={styles.actionsBelow}
               >
-                <LiveHeaderActions
-                  event={event}
-                  className={styles.actionsBelowCapsule}
-                />
+                {/* largura final fixa: o wrap do capsule não muda enquanto a coluna cresce */}
+                <div
+                  className={styles.actionsBelowInset}
+                  style={{ width: imageSize.width }}
+                >
+                  <LiveHeaderActions
+                    event={event}
+                    className={styles.actionsBelowCapsule}
+                  />
+                </div>
               </LiveHeaderCollapse>
             </motion.div>
 
@@ -140,16 +207,24 @@ const CurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
                   </div>
 
                   {event && (
-                    <div id={detailsId} className={styles.detailsBody}>
-                      <AnimatePresence initial={false} mode="wait">
+                    <motion.div
+                      id={detailsId}
+                      className={styles.detailsBody}
+                      initial={false}
+                      animate={{ height: panelHeight ?? "auto" }}
+                      transition={toggling ? spring : { duration: 0 }}
+                      style={{ overflow: toggling ? "hidden" : "visible" }}
+                      onAnimationComplete={() => setToggling(false)}
+                    >
+                      <div ref={measurePanel}>
+                      <AnimatePresence initial={false} mode="popLayout">
                         {expanded ? (
                           <motion.div
                             key="expanded"
-                            className={styles.expandedPanel}
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ height: spring, opacity: fade }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={fade}
                           >
                             <div className={styles.expandedInner}>
                               {eventDescription && (
@@ -188,9 +263,9 @@ const CurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
                           <motion.div
                             key="compact"
                             className={styles.compactPanel}
-                            initial={{ opacity: 0, y: 4 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -4 }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
                             transition={fade}
                           >
                             <LiveHeaderCompactMetrics
@@ -201,7 +276,8 @@ const CurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
                           </motion.div>
                         )}
                       </AnimatePresence>
-                    </div>
+                      </div>
+                    </motion.div>
                   )}
                 </>
               )}
@@ -210,19 +286,26 @@ const CurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
 
           <LiveHeaderCollapse
             show={!expanded}
-            axis="width"
+            // na linha própria, colapsar só a largura deixaria a altura (e o gap) da
+            // linha até o fim da saída e ela sumiria de uma vez, travando o final
+            axis={wrapped ? "both" : "width"}
             transition={collapseTransition}
             className={styles.actionsSection}
           >
-            <LiveHeaderActions event={event} />
+            <div className={styles.actionsInset}>
+              <LiveHeaderActions event={event} />
+            </div>
           </LiveHeaderCollapse>
         </div>
-      </div>
+      </motion.div>
 
       {!isLoading && event && (
         <LiveHeaderExpandToggle
           expanded={expanded}
-          onToggle={() => setExpanded((prev) => !prev)}
+          onToggle={() => {
+            setToggling(true);
+            setExpanded((prev) => !prev);
+          }}
           controlsId={detailsId}
         />
       )}

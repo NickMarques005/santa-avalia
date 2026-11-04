@@ -68,6 +68,8 @@ interface MembersTableColumnsParams {
   onRemoveOrganizer: (member: EventMember) => void;
   onLeaveEvent: (member: EventMember) => void;
   canManageMembers: boolean;
+  // Evento terminado: remover membro fica de fora (o backend também recusa); organização e sair seguem.
+  membersLocked?: boolean;
   eventRoleOverrides?: EventRolePermissionsMap | null;
   currentUserId?: string | null;
   organizerCount: number;
@@ -85,6 +87,7 @@ export const getMembersTableColumns = ({
   onRemoveOrganizer,
   onLeaveEvent,
   canManageMembers,
+  membersLocked = false,
   eventRoleOverrides,
   currentUserId,
   organizerCount,
@@ -221,10 +224,7 @@ export const getMembersTableColumns = ({
         const row = params.row;
         const isSelf = !!currentUserId && row.id === currentUserId;
 
-        const rowActionOptions = [
-          ...(row.username
-            ? [{ label: "Ver perfil", value: "view_profile", variant: "default" as const }]
-            : []),
+        const managementOptions = [
           ...(canManageMembers
             ? [
                 row.isOrganizer
@@ -250,9 +250,23 @@ export const getMembersTableColumns = ({
                   disabled: row.isOrganizer && organizerCount <= 1,
                 },
               ]
-            : canManageMembers
+            : canManageMembers && !membersLocked
               ? [{ label: "Remover do evento", value: "remove_member", variant: "danger" as const }]
               : []),
+        ];
+
+        const rowActionOptions = [
+          ...(row.username
+            ? [
+                {
+                  label: "Ver perfil",
+                  value: "view_profile",
+                  variant: "default" as const,
+                  hasBottomDivider: managementOptions.length > 0,
+                },
+              ]
+            : []),
+          ...managementOptions,
         ];
 
         if (rowActionOptions.length === 0) return null;

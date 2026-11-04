@@ -5,6 +5,7 @@ import { ProfileProviderGroup } from "./profile";
 import { NotificationsProviderGroup } from "./notifications";
 import { EvaluationProviderGroup } from "./evaluation";
 import { RealtimeProviderGroup } from "./realtime";
+import { ReportProviderGroup } from "./report";
 
 export const AppProviderGroup = ({ children }: { children: ReactNode }) => (
   <RealtimeProviderGroup>
@@ -12,7 +13,9 @@ export const AppProviderGroup = ({ children }: { children: ReactNode }) => (
       <FormProviderGroup>
         <EvaluationProviderGroup>
           <ProfileProviderGroup>
-            <NotificationsProviderGroup>{children}</NotificationsProviderGroup>
+            <NotificationsProviderGroup>
+              <ReportProviderGroup>{children}</ReportProviderGroup>
+            </NotificationsProviderGroup>
           </ProfileProviderGroup>
         </EvaluationProviderGroup>
       </FormProviderGroup>

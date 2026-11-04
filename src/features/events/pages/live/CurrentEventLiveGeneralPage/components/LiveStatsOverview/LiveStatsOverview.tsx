@@ -1,27 +1,23 @@
 import React from "react";
-import { TbClipboardCheck, TbClock, TbFolderOpen, TbUsers } from "react-icons/tb";
+import { TbCalendarEvent, TbClipboardCheck, TbFolderOpen, TbUsers } from "react-icons/tb";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import CircularProgressChart from "@/shared/components/display/chart/CircularProgressChart";
 import GenericProgressBar from "@/shared/components/feedback/progress-bar/GenericProgressBar";
-import useEventCountdown from "@/features/events/hooks/useEventCountdown";
-import { useLiveEventPresence } from "@/features/events/hooks/live";
-import { formatLiveClock } from "@/features/events/helpers/live/formatLiveClock";
+import { useLiveEventPresence, useLiveEventSessionsProgress } from "@/features/events/hooks/live";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
-import type { LiveSessionOverview } from "@/features/events/types/event.live.overview.types";
 import LiveStatCard from "../LiveStatCard/LiveStatCard";
 import LiveStatCardGrid from "../LiveStatCard/LiveStatCardGrid";
 import styles from "./LiveStatsOverview.module.scss";
 
 interface LiveStatsOverviewProps {
   event: EventLiveData;
-  currentSession: LiveSessionOverview | null;
 }
 
 const percent = (part: number, total: number) => (total > 0 ? Math.round((part / total) * 100) : 0);
 
-const LiveStatsOverview: React.FC<LiveStatsOverviewProps> = ({ event, currentSession }) => {
+const LiveStatsOverview: React.FC<LiveStatsOverviewProps> = ({ event }) => {
   const { onlineCount, onlineMembers } = useLiveEventPresence(event);
-  const { countdown } = useEventCountdown(null, currentSession?.occurrence.endsAt ?? null);
+  const sessions = useLiveEventSessionsProgress(event);
 
   const { completedCount, totalScheduledEvaluations, evaluatedProjectCount } = event.dashboard;
   const evaluationsPercent = percent(completedCount, totalScheduledEvaluations);
@@ -94,15 +90,30 @@ const LiveStatsOverview: React.FC<LiveStatsOverviewProps> = ({ event, currentSes
       />
 
       <LiveStatCard
-        icon={TbClock}
+        icon={TbCalendarEvent}
         tone="mint"
-        label="Tempo da sessão atual"
-        value={formatLiveClock(currentSession ? countdown : undefined)}
+        label="Sessões do evento"
+        value={
+          <>
+            {sessions.completed}
+            <span className={styles.valueMuted}>/{sessions.total}</span>
+          </>
+        }
         footer={
-          <span className={styles.footerInline}>
-            <TbClock size={15} aria-hidden="true" />
-            {currentSession ? "Tempo restante da sessão" : "Nenhuma sessão em andamento"}
-          </span>
+          sessions.total > 0 ? (
+            <div className={styles.footerStack}>
+              <div className={styles.barRow}>
+                <GenericProgressBar progress={sessions.percent} height={7} color="#059669" animated />
+                <span className={styles.barPercent}>{sessions.percent}%</span>
+              </div>
+              <span>
+                {sessions.completed} {sessions.completed === 1 ? "concluída" : "concluídas"} ·{" "}
+                {sessions.remaining} {sessions.remaining === 1 ? "restante" : "restantes"}
+              </span>
+            </div>
+          ) : (
+            "Nenhuma sessão programada"
+          )
         }
       />
     </LiveStatCardGrid>

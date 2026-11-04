@@ -1,24 +1,20 @@
 # Preview do Formulário
 
-O Preview simula o formulário exatamente como o avaliador vai vê-lo, antes de ser utilizado de verdade.
+O Preview mostra o formulário como o avaliador vai preenchê-lo, antes de ele ser usado de verdade.
 
-## O que o Preview oferece
+## Usando o Preview
 
-- Navegação pelo formulário como se fosse um avaliador
-- Preenchimento dos campos para verificar configurações
-- Visualização de validações (campos obrigatórios, limites de nota)
-- Teste da aparência do tema configurado
+Você preenche o formulário como um avaliador, com as configurações aplicadas: numeração, uma pergunta por página, embaralhamento, [lógica condicional](/documentacao/form-builder/logica-condicional) e [validações](/documentacao/form-builder/validacao). Ao enviar, o resultado mostra suas respostas e, com pontuação ativa, a nota calculada.
 
-As respostas preenchidas no preview **não são salvas**.
+As respostas do preview **não são salvas** nem contam como avaliação.
 
-## Como acessar
+## Link de visualização
 
-No Form Builder, clique em **Preview** no canto superior direito.
+Para mostrar um formulário **próprio** a outra pessoa, gere um link de visualização. Ele não existe para formulários de evento.
 
-## Dispositivos
-
-Simule a visualização em **Desktop**, **Tablet** ou **Mobile** — útil para eventos onde avaliadores usam celular.
-
-## Compartilhando o Preview
-
-Gere um **link de preview** para compartilhar com a equipe. O link permite que outros membros testem o formulário sem acessar o Form Builder. O link expira em 7 dias.
+- **Somente leitura**: quem abre vê a estrutura, mas não edita nem responde
+- **Exige login** no Santa Avalia
+- **Não dá acesso de colaborador**: abrir o link não adiciona ninguém ao formulário
+- **Sem validade**: vale até você mudá-lo
+- **Gerar novo link** invalida o anterior imediatamente
+- **Desativar link** bloqueia qualquer acesso até você gerar um novo

@@ -6,6 +6,9 @@ export interface NavigationCardOption<T extends string = string> {
   color: string;
   icon?: IconType;
   illustration?: string;
+  count?: number;
 }
 
 export type NavigationCardTheme = "light" | "dark";
+
+export type NavigationCardSize = "default" | "compact";

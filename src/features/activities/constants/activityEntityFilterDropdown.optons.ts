@@ -3,6 +3,7 @@ import { ActivityEntityType } from "@/features/activities/types/activity.types";
 
 export const activityEntityFilterDropdownOptions: SelectDropdownOption<ActivityEntityType | "all">[] = [
   { value: "all", label: "Todos" },
+  { value: "event-info", label: "Evento" },
   { value: "project", label: "Projeto" },
   { value: "manage-user", label: "Usuários" },
   { value: "evaluation", label: "Avaliação" },

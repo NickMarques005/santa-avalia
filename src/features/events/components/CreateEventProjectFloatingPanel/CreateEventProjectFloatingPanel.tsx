@@ -8,6 +8,8 @@ import FloatingPanelFooter from "@/shared/components/overlay/floating-panel/Floa
 import FloatingPanelWrapper from "@/shared/components/overlay/floating-panel/FloatingPanelWrapper";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import BaseForm from "@/shared/components/form/BaseForm";
+import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
+import { useProjectEditLock } from "@/features/events/hooks/useProjectEditLock";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import RequiredBadge from "@/shared/components/composition/label/RequiredBadge";
@@ -49,6 +51,7 @@ const CreateProjectPanelBody = forwardRef<
     });
 
   useImperativeHandle(ref, () => ({ requestClose }), [requestClose]);
+  const { lockReason } = useProjectEditLock();
 
   const membersFieldRef = useRef<ProjectGroupMembersFieldHandle>(null);
   const [editingMember, setEditingMember] = useState<{
@@ -85,6 +88,7 @@ const CreateProjectPanelBody = forwardRef<
         }
       >
         <FloatingPanelContent>
+          {lockReason && <InfoMessage variant="warning" title="Edição de projetos travada" description={lockReason} />}
           <CustomWrapper fullHeight={false}>
             <ContentSection
               title="Informações básicas"
@@ -160,6 +164,7 @@ const CreateProjectPanelBody = forwardRef<
           leftIcon={LuPlus}
           onClick={methods.handleSubmit(submit, onInvalid)}
           loading={isSubmitting}
+          disabled={!!lockReason}
         >
           Criar projeto
         </Button>

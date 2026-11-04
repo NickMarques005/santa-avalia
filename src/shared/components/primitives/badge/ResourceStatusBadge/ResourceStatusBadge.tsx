@@ -4,7 +4,7 @@ import styles from "./ResourceStatusBadge.module.scss";
 import { ResourceStatusBadgeProps } from "./types";
 import { resourceStatusToneColors } from "@/shared/constants/component/resource-status-tone.config";
 
-// Badge de status genérico pra qualquer recurso — recebe o tom já resolvido pelo domínio (ver resource-status-tone.config.ts).
+// Badge de status genérico pra qualquer recurso — recebe o tom já resolvido pelo domínio
 const ResourceStatusBadge: React.FC<ResourceStatusBadgeProps> = ({
   label,
   tone,

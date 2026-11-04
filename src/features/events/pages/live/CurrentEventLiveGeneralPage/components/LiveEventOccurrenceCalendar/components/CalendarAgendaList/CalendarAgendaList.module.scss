@@ -1,0 +1,29 @@
+@use "../../styles/status.tokens" as *;
+
+.agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.75rem 0.25rem 1rem;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dayTitle {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: $cal-text-muted;
+}
+
+.empty {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  font-size: 0.85rem;
+  text-align: center;
+  color: $cal-text-muted;
+}

@@ -1,4 +1,4 @@
-export type SearchBuilderItemType = "section" | "question" | "title-description" | "image";
+export type SearchBuilderItemType = "section" | "question" | "title-description" | "image" | "video";
 
 export interface BuilderSearchResultItem {
   id: string;

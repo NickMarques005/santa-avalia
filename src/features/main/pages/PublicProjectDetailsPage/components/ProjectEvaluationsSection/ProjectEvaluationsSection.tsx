@@ -1,14 +1,17 @@
 import React from "react";
 import styles from "./ProjectEvaluationsSection.module.scss";
 import MidSection from "@/shared/components/composition/section/MidSection";
-import { ProjectCompactEvaluation } from "@/features/projects/types/public-project.types";
+import type { PublicProjectEvaluation } from "@/features/projects/types/project.public.types";
 import ProjectEvaluationCard from "@/features/evaluations/components/_cards/ProjectEvaluationCard";
 import { LuClipboardList } from "react-icons/lu";
 interface ProjectEvaluationsSectionProps {
-  evaluations: ProjectCompactEvaluation[];
+  evaluations: PublicProjectEvaluation[];
+  /** Escala das notas (a do `avgGrade` do projeto). */
+  maxScore?: number | null;
 }
 const ProjectEvaluationsSection: React.FC<ProjectEvaluationsSectionProps> = ({
   evaluations,
+  maxScore,
 }) => {
   const hasEvaluations = evaluations && evaluations.length > 0;
   const completedCount =
@@ -35,7 +38,7 @@ const ProjectEvaluationsSection: React.FC<ProjectEvaluationsSectionProps> = ({
         ) : (
           <div className={styles.list}>
             {evaluations.map((ev) => (
-              <ProjectEvaluationCard key={ev.id} evaluation={ev} />
+              <ProjectEvaluationCard key={ev.id} evaluation={ev} maxScore={maxScore} />
             ))}
           </div>
         )}

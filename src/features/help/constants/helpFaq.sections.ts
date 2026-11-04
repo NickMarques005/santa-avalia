@@ -14,9 +14,10 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
   {
     id: "faq-2",
     category: "Eventos",
-    question: "Posso ter múltiplos avaliadores em um evento?",
+    question:
+      "Posso ter vários avaliadores em um evento?",
     answer:
-      "Sim. Ao criar ou editar um evento, você pode convidar outros professores como co-avaliadores. Cada avaliador preenche o formulário de forma independente, e o sistema consolida as notas automaticamente com base nas configurações de peso definidas.",
+      "Sim. Adicione pessoas à equipe em Evento > Membros, por convite, pedido de entrada ou adição direta, e vincule os avaliadores a cada projeto. Cada avaliador preenche o formulário de forma independente, e as notas são consolidadas conforme o método do evento: média simples ou média ponderada pelo peso de cada avaliador.",
     docLink: CompleteDocumentationPaths.EVENTS_COLLABORATORS,
   },
   {
@@ -24,7 +25,7 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
     category: "Eventos",
     question: "O que acontece após encerrar um evento?",
     answer:
-      "Após encerrar o evento, o sistema consolida todas as avaliações dos múltiplos avaliadores e gera relatórios com médias, desvios e rankings. Você pode exportar os resultados em PDF, XLSX ou compartilhar o relatório diretamente com alunos.",
+      "Ao encerrar o evento, as avaliações são consolidadas e os relatórios passam a refletir o resultado final. Você pode gerar relatórios e exportá-los em PDF, Word, XLSX ou CSV, e publicar os resultados para o público, se o evento permitir.",
     docLink: CompleteDocumentationPaths.EVENTS_CLOSING,
   },
   {
@@ -40,7 +41,7 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
     category: "Eventos",
     question: "É possível vincular disciplinas a um evento?",
     answer:
-      "Sim. Ao configurar o evento, você pode associá-lo a uma ou mais disciplinas da instituição. Isso facilita a organização dos projetos por área e permite gerar relatórios segmentados por disciplina.",
+      "Sim. As disciplinas ficam no evento e os projetos podem ser associados a elas, o que facilita organizar por área e gerar relatórios por disciplina.",
     docLink: CompleteDocumentationPaths.EVENTS_DISCIPLINES,
   },
 
@@ -58,23 +59,25 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
     category: "Formulários",
     question: "Como configurar pesos e critérios de avaliação?",
     answer:
-      "Dentro do construtor de formulários, você pode definir peso para cada seção e cada questão. O sistema calcula automaticamente a nota final ponderada. Você também pode usar o tipo 'Rubrica' para definir níveis de desempenho com descrições detalhadas.",
-    docLink: CompleteDocumentationPaths.FORM_BUILDER_FIELDS,
+      "Com a pontuação ativada, você define o peso de cada seção e de cada questão, e o peso das opções nas questões de escolha. O sistema calcula a nota final ponderada. Quando o evento tem vários avaliadores, o método de consolidação é definido nas configurações do evento.",
+    docLink: CompleteDocumentationPaths.FORM_BUILDER_SCORING,
   },
   {
     id: "faq-8",
     category: "Formulários",
-    question: "Como usar templates de formulários?",
+    question:
+      "Como reaproveitar formulários, disciplinas e relatórios?",
     answer:
-      "Na tela de criação de formulários, selecione 'Usar template'. Você pode escolher templates pré-definidos (TCC, Feira de Ciências, Projeto Integrador) ou templates criados por você anteriormente. Todos os campos ficam editáveis após a importação.",
+      "Em Biblioteca > Templates você salva formulários, disciplinas e relatórios como templates próprios e os reaplica quando quiser. Depois de aplicado, tudo continua editável.",
     docLink: CompleteDocumentationPaths.FORM_BUILDER_BUILDING,
   },
   {
     id: "faq-9",
     category: "Formulários",
-    question: "Os formulários funcionam offline?",
+    question:
+      "Minhas respostas são salvas automaticamente?",
     answer:
-      "Sim. As avaliações podem ser preenchidas offline durante o evento. O sistema armazena as respostas localmente e sincroniza automaticamente quando a conexão é restabelecida. Uma indicação visual mostra o status de sincronização.",
+      "Sim. Enquanto você preenche uma avaliação, as respostas são salvas como rascunho automaticamente, e você pode retomar depois. É preciso estar conectado à internet; o app não funciona offline.",
     docLink: CompleteDocumentationPaths.EVALUATIONS_HOW,
   },
   {
@@ -82,7 +85,7 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
     category: "Formulários",
     question: "Quais tipos de questão estão disponíveis no construtor?",
     answer:
-      "O construtor oferece: escala linear, múltipla escolha, caixas de seleção, texto curto, texto longo, rubrica por níveis de desempenho, upload de arquivo, data, hora, e-mail, número, grade de múltipla escolha e grade de caixas de seleção.",
+      "O construtor oferece: resposta curta, parágrafo, e-mail, número, múltipla escolha, caixas de seleção, lista suspensa, escala linear, avaliação por estrelas, grade de múltipla escolha, grade de caixas de seleção, data, hora, upload de arquivo e assinatura. Também há blocos de conteúdo, como vídeo.",
     docLink: CompleteDocumentationPaths.FORM_BUILDER_FIELDS,
   },
   {
@@ -108,16 +111,17 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
     category: "Projetos",
     question: "Como cadastrar projetos em um evento?",
     answer:
-      "Dentro do evento, acesse a aba 'Projetos' e clique em 'Adicionar Projeto'. Preencha o nome, equipe responsável, descrição e área de conhecimento. Você pode importar projetos em lote via arquivo CSV.",
+      "Dentro do evento, abra Recursos > Projetos e adicione o projeto, informando nome, descrição e os integrantes da equipe. Vincule cada projeto a um formulário e a avaliadores para que ele possa ser avaliado.",
     docLink: CompleteDocumentationPaths.PROJECTS_SUBMISSION,
   },
   {
     id: "faq-14",
     category: "Projetos",
-    question: "Alunos conseguem ver suas avaliações?",
+    question:
+      "Os participantes dos projetos conseguem ver as avaliações?",
     answer:
-      "Alunos e visitantes têm acesso apenas à visualização de eventos e projetos públicos. As notas e feedbacks são compartilhados somente após o encerramento do evento, conforme as configurações de visibilidade definidas pelo organizador.",
-    docLink: CompleteDocumentationPaths.PROJECTS_TRACKING,
+      "Não há perfil de aluno. O público visita apenas eventos e projetos públicos, sem login. Notas e ranking só aparecem se o organizador publicar os resultados depois do encerramento, conforme as configurações do evento.",
+    docLink: CompleteDocumentationPaths.PUBLIC_AREA,
   },
   {
     id: "faq-15",
@@ -132,7 +136,7 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
     category: "Projetos",
     question: "Como acompanhar o progresso das avaliações por projeto?",
     answer:
-      "Na aba 'Projetos' do evento, cada projeto exibe um indicador de progresso mostrando quantos avaliadores já preencheram o formulário. Você pode ver o status em tempo real e identificar projetos pendentes de avaliação.",
+      "No acompanhamento do evento, a aba Projetos mostra o progresso de cada projeto e a aba Avaliações lista o andamento por avaliador. Assim você identifica o que ainda está pendente em tempo real.",
     docLink: CompleteDocumentationPaths.PROJECTS_TRACKING,
   },
 
@@ -142,23 +146,24 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
     category: "Avaliações",
     question: "Como avaliar um projeto durante o evento?",
     answer:
-      "Acesse o evento ativo, selecione o projeto que deseja avaliar e clique em 'Avaliar'. Preencha o formulário de avaliação e clique em 'Salvar'. Você pode salvar parcialmente e retomar depois, mesmo sem conexão.",
+      "Acesse o evento ativo, abra o projeto que deseja avaliar e inicie a avaliação. Preencha o formulário: as respostas são salvas como rascunho automaticamente e você pode retomar depois. Ao terminar, envie a avaliação.",
     docLink: CompleteDocumentationPaths.EVALUATIONS_HOW,
   },
   {
     id: "faq-18",
     category: "Avaliações",
-    question: "Como delegar a avaliação de projetos para outros professores?",
+    question:
+      "Como definir quem avalia cada projeto?",
     answer:
-      "No painel do evento, acesse 'Avaliadores' e atribua projetos específicos a cada avaliador. Você pode distribuir os projetos manualmente ou usar a distribuição automática por sorteio. Cada avaliador recebe notificação com os projetos sob sua responsabilidade.",
-    docLink: CompleteDocumentationPaths.EVALUATIONS_DELEGATION,
+      "Os avaliadores são vinculados aos projetos junto com o formulário, nas sessões do evento. Cada avaliador recebe uma notificação com os projetos sob sua responsabilidade.",
+    docLink: CompleteDocumentationPaths.EVALUATIONS_LINKS,
   },
   {
     id: "faq-19",
     category: "Avaliações",
     question: "É possível editar uma avaliação já enviada?",
     answer:
-      "Sim, enquanto o evento estiver em andamento. Acesse o projeto avaliado e clique em 'Editar avaliação'. Após o encerramento do evento, as avaliações ficam bloqueadas para garantir a integridade dos relatórios.",
+      "Depois de enviada, a avaliação fica registrada. Para refazê-la, quem gerencia as avaliações do evento precisa reabri-la ou abrir uma nova rodada. Com o evento encerrado, as avaliações ficam bloqueadas para garantir a integridade dos relatórios.",
     docLink: CompleteDocumentationPaths.EVALUATIONS_TRACKING,
   },
 
@@ -168,7 +173,7 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
     category: "Relatórios",
     question: "Como exportar o relatório final do evento?",
     answer:
-      "Após encerrar o evento, acesse 'Relatórios' e selecione o evento desejado. Você pode exportar em PDF com formatação completa, XLSX para análise em planilha, ou gerar um link compartilhável com visualização online.",
+      "Com o evento encerrado, crie o relatório em Recursos > Relatórios do evento ou em Biblioteca > Relatórios. Você pode exportar em PDF, Word, XLSX ou CSV, e compartilhar o relatório por link.",
     docLink: CompleteDocumentationPaths.REPORTS_EXPORT,
   },
   {
@@ -176,7 +181,7 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
     category: "Relatórios",
     question: "O que é consolidação de avaliações?",
     answer:
-      "Consolidação é o processo de combinar as notas de múltiplos avaliadores em uma nota final. O sistema suporta diferentes métodos: média simples, média ponderada por avaliador, e exclusão de outliers. A configuração é feita por evento.",
+      "Consolidação é a combinação das notas de vários avaliadores em uma nota final. O sistema oferece média simples e média ponderada pelo peso de cada avaliador, configuradas por evento. Notas fora do padrão são apenas sinalizadas; nenhuma é excluída automaticamente.",
     docLink: CompleteDocumentationPaths.REPORTS_EVALUATIONS,
   },
   {
@@ -184,7 +189,7 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
     category: "Relatórios",
     question: "Como personalizar o relatório antes de exportar?",
     answer:
-      "Na tela de relatórios, você pode escolher quais seções incluir (resumo executivo, notas por critério, comentários, ranking), configurar o logo da instituição e selecionar o nível de detalhamento. As preferências são salvas para o próximo export.",
+      "Ao criar o relatório, você escolhe quais seções incluir (como resumo, notas por critério, comentários e ranking) e se o logo aparece. Configurações salvas podem ser reaproveitadas como template.",
     docLink: CompleteDocumentationPaths.REPORTS_CUSTOMIZATION,
   },
   {
@@ -200,33 +205,34 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
   {
     id: "faq-24",
     category: "Conta",
-    question: "Como convidar outros professores para a plataforma?",
+    question:
+      "Como adicionar pessoas a um evento?",
     answer:
-      "Acesse 'Configurações > Instituição' e clique em 'Convidar membro'. Digite o e-mail institucional do professor. Ele receberá um convite por e-mail com instruções para criar a conta.",
-    docLink: CompleteDocumentationPaths.SETTINGS_INSTITUTION,
+      "Em Evento > Membros, quem tem permissão envia um convite (válido por 7 dias) ou adiciona a pessoa diretamente, quando o evento permite. Eventos com inscrições abertas também recebem pedidos de entrada. A pessoa precisa ter uma conta no Santa Avalia.",
+    docLink: CompleteDocumentationPaths.ROLES_EVENT_PERMISSIONS,
   },
   {
     id: "faq-25",
     category: "Conta",
     question: "Como redefinir minha senha?",
     answer:
-      "Na tela de login, clique em 'Esqueci minha senha' e informe seu e-mail. Você receberá um link de redefinição. Caso sua instituição use login via Google/provedor externo, a redefinição deve ser feita diretamente no provedor.",
-    docLink: CompleteDocumentationPaths.SETTINGS_ACCOUNT,
+      "Na tela de login, clique em Esqueci minha senha e informe seu e-mail para receber o link de redefinição. Se você entra só por Google ou Microsoft, não há senha no Santa Avalia: a redefinição é feita no provedor. Já logado, troque a senha em Configurações > Senha e Segurança.",
+    docLink: CompleteDocumentationPaths.ACCOUNT_ACCESS,
   },
   {
     id: "faq-26",
     category: "Conta",
     question: "Como configurar as notificações do sistema?",
     answer:
-      "Em 'Configurações > Notificações' você controla quais alertas receber: novos projetos cadastrados, avaliações pendentes, encerramento de eventos e relatórios prontos. As notificações chegam pelo app e opcionalmente por e-mail.",
-    docLink: CompleteDocumentationPaths.SETTINGS_NOTIFICATIONS,
+      "Em Configurações > Notificações você liga ou desliga cada categoria por canal: Eventos, Convites e participação, Avaliações, Resultados e relatórios, Tarefas, e Conta e solicitações. Os canais são No app, Push (por dispositivo) e E-mail; avaliações e tarefas não têm e-mail.",
+    docLink: CompleteDocumentationPaths.SETTINGS,
   },
   {
     id: "faq-27",
     category: "Conta",
     question: "Qual a diferença entre os perfis de acesso?",
     answer:
-      "Existem três perfis: Avaliador (preenche formulários e visualiza seus próprios resultados), Gerente (cria eventos, gerencia projetos e avaliadores) e Administrador (acesso total incluindo configurações da instituição e convite de membros).",
+      "Há três papéis. Avaliador avalia os projetos vinculados a ele. Gerente cria e gerencia eventos, formulários e relatórios. Administrador gerencia usuários, eventos, relatórios e o sistema. Dentro de cada evento, o que cada papel pode fazer depende das permissões do evento.",
     docLink: CompleteDocumentationPaths.ROLES,
   },
 ];

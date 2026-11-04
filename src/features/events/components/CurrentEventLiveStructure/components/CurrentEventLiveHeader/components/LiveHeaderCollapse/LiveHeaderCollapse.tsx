@@ -3,7 +3,7 @@ import { AnimatePresence, motion, type Transition } from "framer-motion";
 
 interface LiveHeaderCollapseProps {
   show: boolean;
-  axis: "width" | "height";
+  axis: "width" | "height" | "both";
   transition: Transition;
   className?: string;
   children: React.ReactNode;
@@ -20,8 +20,9 @@ const LiveHeaderCollapse: React.FC<LiveHeaderCollapseProps> = ({
   children,
 }) => {
   const [clip, setClip] = useState(false);
-  const collapsed = { [axis]: 0, opacity: 0 };
-  const open = { [axis]: "auto", opacity: 1 };
+  const axes = axis === "both" ? (["width", "height"] as const) : [axis];
+  const collapsed = { ...Object.fromEntries(axes.map((a) => [a, 0])), opacity: 0 };
+  const open = { ...Object.fromEntries(axes.map((a) => [a, "auto"])), opacity: 1 };
 
   return (
     <AnimatePresence initial={false}>

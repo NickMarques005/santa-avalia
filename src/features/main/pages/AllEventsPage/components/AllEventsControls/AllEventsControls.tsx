@@ -41,14 +41,19 @@ const STATUS_TABS: TabOption<PublicEventStatusFilter>[] = [
   },
 ];
 
+// `eventDate` = em andamento → próximos (o mais perto primeiro) → encerrados; `dateAsc/dateDesc` são cronológicas puras.
 const SORT_OPTIONS = [
   {
-    label: "Data: mais próximo",
-    value: "dateAsc" as EventSortType,
+    label: "Mais próximos",
+    value: "eventDate" as EventSortType,
   },
   {
-    label: "Data: mais recente",
+    label: "Mais recentes",
     value: "dateDesc" as EventSortType,
+  },
+  {
+    label: "Mais antigos",
+    value: "dateAsc" as EventSortType,
   },
   {
     label: "Nome: A → Z",
@@ -59,7 +64,7 @@ const SORT_OPTIONS = [
     value: "nameDesc" as EventSortType,
   },
   {
-    label: "Mais participantes",
+    label: "Mais membros",
     value: "members" as EventSortType,
   },
 ];
@@ -90,7 +95,7 @@ const AllEventsControls: React.FC<AllEventsControlsProps> = ({
             options={SORT_OPTIONS}
             selected={sortBy}
             onChange={onSortChange}
-            iconNode={<FaArrowDownWideShort color="currentColor" />}
+            icon={FaArrowDownWideShort}
             labelText="Ordenar:"
             dropdownMaxWidth={220}
           />

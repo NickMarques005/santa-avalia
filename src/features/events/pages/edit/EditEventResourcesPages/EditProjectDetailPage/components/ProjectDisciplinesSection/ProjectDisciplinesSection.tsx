@@ -62,7 +62,7 @@ const ProjectDisciplinesSection: React.FC<ProjectDisciplinesSectionProps> = ({
         emptyComponent={
           <EmptyStateFallback
             title="Nenhuma disciplina vinculada"
-            description="Anexe disciplinas em Mais ações para relacionar esse projeto a uma área de avaliação."
+            description="Anexe disciplinas para relacionar esse projeto a uma área de avaliação."
             icon={<RiBookShelfLine />}
           />
         }

@@ -4,7 +4,7 @@ import { fetchEventActivitiesPage } from "@/features/activities/services/helpers
 import { liveEventKey } from "@/features/events/services/live";
 
 // Últimas atividades do evento para o painel do live — reaproveita o feed paginado do evento
-// (`GET events/:id/activities`), só a 1ª página. Fica sob `liveEventKey` para um `event:update` do
+// (`GET events/:id/activities?feed=live`: só ciclo de vida, sessões e avaliações), só a 1ª página. Fica sob `liveEventKey` para um `event:update` do
 // socket poder invalidar junto com o resto do live.
 export function useLiveEventActivities(eventId?: string, opts?: { scope?: EventActivityScope; limit?: number }) {
   const { scope, limit = 5 } = opts ?? {};
@@ -12,8 +12,10 @@ export function useLiveEventActivities(eventId?: string, opts?: { scope?: EventA
   const query = useQuery({
     queryKey: [...liveEventKey(eventId ?? ""), "activities", scope ?? "all", limit],
     queryFn: () =>
-      fetchEventActivitiesPage({ eventId: eventId as string, pageParam: 1, limit, extraQuery: { scope } }),
+      fetchEventActivitiesPage({ eventId: eventId as string, pageParam: 1, limit, extraQuery: { scope, feed: "live" } }),
     enabled: !!eventId,
+    // As sessões começam/terminam pelo relógio (sem socket): relê a cada minuto, só com a aba visível.
+    refetchInterval: 60_000,
   });
 
   return {

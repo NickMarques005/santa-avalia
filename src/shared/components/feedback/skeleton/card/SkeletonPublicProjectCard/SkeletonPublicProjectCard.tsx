@@ -1,71 +1,42 @@
 import React from "react";
 import clsx from "clsx";
+import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
+import cardStyles from "@/features/projects/components/_cards/PublicProjectCard/PublicProjectCard.module.scss";
 import styles from "./SkeletonPublicProjectCard.module.scss";
 import { SkeletonPublicProjectCardProps } from "./types";
 
+// Mesma árvore e mesmas classes do PublicProjectCard; só o conteúdo vira texto "fantasma".
+// O height sai da tipografia/espaçamento reais, então acompanha o card em qualquer breakpoint.
 const SkeletonPublicProjectCard: React.FC<SkeletonPublicProjectCardProps> = ({
+  showEventName = true,
   className,
 }) => {
   return (
-    <div className={clsx(styles.card, className)}>
-      {/* Image Skeleton */}
-      <div className={styles.imageSkeleton}>
-        <div className={styles.shimmer} />
-      </div>
+    <div className={clsx(cardStyles.card, styles.card, className)} aria-hidden="true">
+      <div className={clsx(cardStyles.cover, styles.pulse)} />
 
-      {/* Content Skeleton */}
-      <div className={styles.contentSection}>
-        {/* Title & Description */}
-        <div className={styles.header}>
-          <div className={clsx(styles.skeletonLine, styles.titleLine)}>
-            <div className={styles.shimmer} />
-          </div>
-          <div className={clsx(styles.skeletonLine, styles.descLine)}>
-            <div className={styles.shimmer} />
-          </div>
-          <div className={clsx(styles.skeletonLine, styles.descLineShort)}>
-            <div className={styles.shimmer} />
-          </div>
+      <div className={cardStyles.body}>
+        <div className={cardStyles.contentWrap}>
+          <h3 className={clsx(cardStyles.title, styles.ghost, styles.pulse)}>
+            Título do projeto de exemplo que ocupa duas linhas no card
+          </h3>
+          <p className={clsx(cardStyles.description, styles.ghost, styles.pulse)}>
+            Descrição do projeto de exemplo que ocupa duas linhas no card para reservar o espaço
+          </p>
         </div>
 
-        {/* Stats Row */}
-        <div className={styles.statsRow}>
-          <div className={styles.statItem}>
-            <div className={styles.iconSkeleton}>
-              <div className={styles.shimmer} />
-            </div>
-            <div className={styles.statText}>
-              <div className={clsx(styles.skeletonLine, styles.statValueLine)}>
-                <div className={styles.shimmer} />
-              </div>
-              <div className={clsx(styles.skeletonLine, styles.statLabelLine)}>
-                <div className={styles.shimmer} />
-              </div>
+        {showEventName && (
+          <div className={cardStyles.footerWrap}>
+            <BaseDivider margin="0" />
+            <div className={cardStyles.footer}>
+              <span className={clsx(cardStyles.metaItem, cardStyles.eventName)}>
+                <span className={clsx(cardStyles.metaText, styles.ghost, styles.pulse)}>
+                  Nome do evento
+                </span>
+              </span>
             </div>
           </div>
-
-          <div className={styles.divider} />
-
-          <div className={styles.statItem}>
-            <div className={clsx(styles.skeletonLine, styles.gradeLine)}>
-              <div className={styles.shimmer} />
-            </div>
-          </div>
-        </div>
-
-        {/* Members Section */}
-        <div className={styles.membersSection}>
-          <div className={clsx(styles.skeletonLine, styles.membersLabel)}>
-            <div className={styles.shimmer} />
-          </div>
-          <div className={styles.avatars}>
-            {[1, 2, 3].map((i) => (
-              <div key={i} className={styles.avatarSkeleton}>
-                <div className={styles.shimmer} />
-              </div>
-            ))}
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );

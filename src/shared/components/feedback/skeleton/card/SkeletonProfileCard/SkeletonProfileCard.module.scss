@@ -97,6 +97,13 @@
 
 .cardVertical .skeletonBadge {
   align-self: flex-start;
+  height: 22px;
+}
+
+// Espelha o corpo do UserProfileCard (grid): padding 10/12/12, badge 22
+.cardVertical .details {
+  padding: 10px 12px 12px;
+  gap: 6px;
 }
 
 @include is-tablet-down {
@@ -109,8 +116,4 @@
     gap: 10px;
   }
 
-  .details {
-    padding: 14px;
-    gap: 8px;
-  }
 }

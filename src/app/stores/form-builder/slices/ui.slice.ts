@@ -141,6 +141,21 @@ export const createUISlice: StateCreator<
     }));
   },
 
+  selectVideo: (sectionId, itemId) => {
+    set((state) => ({
+      ...state,
+      ui: {
+        ...state.ui,
+        selectedItem: {
+          id: itemId,
+          type: "video",
+          sectionId,
+        },
+        selectedQuestionOption: null,
+      },
+    }));
+  },
+
   selectImage: (sectionId, itemId) => {
     set((state) => ({
       ...state,

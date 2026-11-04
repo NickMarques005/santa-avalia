@@ -1,3 +1,4 @@
+import { isEventFinished } from "@/features/events/types/event.structure.types";
 import React from "react";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./CurrentEventLiveLayout.module.scss";
@@ -34,7 +35,7 @@ const CurrentEventLiveLayout: React.FC = () => {
       />
     );
 
-  if (!isLoading && !error && event?.status === "completed") {
+  if (!isLoading && !error && event && isEventFinished(event.status)) {
     // RDN Evento em Andamento §4.2/4.3 + progress/RDN-reports-postevento.md —
     // página de pós-evento substitui por completo a experiência ao vivo (sem
     // abas, sem Outlet, sem o hero de vídeo do CurrentEventLiveHeader — a

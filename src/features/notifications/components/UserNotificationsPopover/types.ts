@@ -13,6 +13,9 @@ export interface UserNotificationsPopoverProps {
   triggerRef?: RefObject<HTMLElement | null>;
   style?: CSSProperties;
   placement?: Placement;
+  // Painel de um evento (live)
+  title?: string;
+  showCategoryFilter?: boolean;
   // Dados
   notifications: NotificationData<NotificationType>[];
   isLoading: boolean;

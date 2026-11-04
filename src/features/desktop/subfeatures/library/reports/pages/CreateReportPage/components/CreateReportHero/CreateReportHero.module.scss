@@ -1,0 +1,105 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+  min-height: 150px;
+  padding: 1.25rem 1.5rem 1.25rem 1.75rem;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #ece7e8;
+  border-radius: 20px;
+  container-type: inline-size;
+
+  @include is-tablet-down {
+    min-height: 0;
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #1f2937;
+  overflow-wrap: anywhere;
+
+  @include is-laptop-large-down {
+    font-size: 1.5rem;
+  }
+
+  @include is-tablet-large-down {
+    font-size: 1.25rem;
+  }
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: #6b7280;
+
+  @include is-laptop-large-down {
+    font-size: 0.85rem;
+  }
+
+  @include is-tablet-large-down {
+    font-size: 0.8rem;
+  }
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding: 0.35rem 0.8rem;
+  font: inherit;
+  font-size: 0.78rem;
+  color: #4b5563;
+  background: #f6f4f5;
+  border: 1px solid #e7e2e3;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: rgba(226, 40, 40, 0.45);
+  }
+
+  @include is-tablet-down {
+    margin-top: 0.4rem;
+  }
+}
+
+.illustration {
+  flex-shrink: 0;
+  width: 300px;
+  height: auto;
+  object-fit: contain;
+}
+
+// Ilustração acompanha a largura do próprio header, não a da tela.
+@container (max-width: 900px) {
+  .illustration {
+    width: 220px;
+  }
+}
+
+@container (max-width: 640px) {
+  .illustration {
+    display: none;
+  }
+}

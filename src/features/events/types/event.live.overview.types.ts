@@ -1,5 +1,6 @@
 import type { Occurrence } from "@/shared/types/features/period/period.types";
 import type { CompactDefaultUser } from "@/features/user/types/user.types";
+import type { ProjectGroupMember } from "@/features/projects/types/project.types";
 
 // Tipos da aba "Geral" do evento em andamento. Tudo aqui é derivável dos
 // dados que o backend já entrega pra aba Avaliações (OccurrenceEvaluationGroup
@@ -18,6 +19,9 @@ export type LiveSessionProjectState = "completed" | "in_progress" | "pending" | 
 export interface LiveSessionProjectProgress {
   projectId: string;
   projectName: string;
+  imageUrl?: string | null;
+  description?: string | null;
+  groupMembers?: ProjectGroupMember[];
   // vínculos form×projeto deste projeto designados à sessão
   formAssignmentIds: string[];
   // cada avaliador de cada vínculo conta como 1 avaliação (X/X avaliações)

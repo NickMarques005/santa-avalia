@@ -3,8 +3,8 @@
   display: flex;
   align-items: stretch;
   gap: 1.5rem;
-  min-height: 168px;
-  padding: 1.5rem 1.75rem;
+  min-height: 128px;
+  padding: 1.125rem 1.5rem;
   overflow: hidden;
   border-radius: 20px;
   color: #ffffff;
@@ -86,7 +86,7 @@
 
 .sessionTitle {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -176,41 +176,32 @@
   color: rgba(255, 255, 255, 0.65);
 }
 
-.emptyState {
-  position: relative;
+// Estado vazio: faixa clara e discreta (é o estado mais comum da página)
+.emptyStrip {
   display: flex;
-  flex: 1;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 1.5rem;
-  text-align: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.625rem;
+  padding: 0.75rem 1rem;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
 }
 
-.emptyIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  color: #5eead4;
-  background: rgba(94, 234, 212, 0.15);
+.emptyStripIcon {
+  flex-shrink: 0;
+  color: #94a3b8;
 }
 
-.emptyTitle {
-  margin: 0;
-  font-size: 1rem;
+.emptyStripTitle {
+  font-size: 0.88rem;
   font-weight: 600;
+  color: #475569;
 }
 
-.emptyText {
-  margin: 0;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.75);
-  line-height: 1.5;
+.emptyStripText {
+  font-size: 0.82rem;
+  color: #94a3b8;
 }
 
 .skeletonLine,

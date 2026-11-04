@@ -53,7 +53,7 @@ export function useReportActions() {
         async () => {
           try {
             await deleteReport(report.id);
-            success("Relatório excluído.");
+            success("Relatório movido para a lixeira.");
             onDeleted?.();
           } catch (err) {
             error(err instanceof Error ? err.message : "Não foi possível excluir o relatório.");
@@ -61,7 +61,7 @@ export function useReportActions() {
         },
         {
           title: "Excluir relatório",
-          description: `"${report.title}" será removido da biblioteca e o arquivo apagado. Links de compartilhamento deixarão de funcionar. Essa ação não pode ser desfeita.`,
+          description: `"${report.title}" será removido da biblioteca e os links de compartilhamento deixarão de funcionar. Um administrador ainda pode restaurá-lo da lixeira por até 30 dias.`,
           confirmText: "Excluir",
           icon: LuTrash2,
           danger: true,

@@ -24,6 +24,8 @@ export default function VirtualizedList<T>({
   gap = 12,
   overscan = 5,
   renderItem,
+  getItemKey,
+  scrollToIndex,
   onLoadMore,
   hasMore = false,
   isLoadingMore = false,
@@ -138,6 +140,7 @@ export default function VirtualizedList<T>({
       return scrollAncestorRef.current ?? document.scrollingElement;
     },
     scrollMargin: effectiveScrollMargin,
+    getItemKey: (index) => (getItemKey && index < items.length ? getItemKey(items[index], index) : index),
     measureElement:
       typeof window !== "undefined"
         ? (el) => (el as HTMLElement).offsetHeight
@@ -146,6 +149,12 @@ export default function VirtualizedList<T>({
 
   const virtualItems = rowVirtualizer.getVirtualItems();
   const totalSize = rowVirtualizer.getTotalSize();
+
+  useEffect(() => {
+    if (scrollToIndex) rowVirtualizer.scrollToIndex(scrollToIndex.index, { align: "start" });
+    // só quando o pedido de rolagem muda — o virtualizer é estável
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scrollToIndex]);
 
   const setupVisibilityObserver = useCallback(
     (container: HTMLDivElement) => {
@@ -603,7 +612,7 @@ export default function VirtualizedList<T>({
 
           return (
             <div
-              key={index}
+              key={getItemKey ? getItemKey(item, index) : index}
               ref={getItemRef(index)}
               data-index={index}
               style={{

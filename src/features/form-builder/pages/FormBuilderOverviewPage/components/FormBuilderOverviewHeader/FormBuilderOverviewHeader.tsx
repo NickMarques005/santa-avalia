@@ -24,9 +24,9 @@ const FormBuilderOverviewHeader: React.FC<FormBuilderOverviewHeaderProps> = ({
       title="Form Builder"
       subtitle="Crie e gerencie seus formulários"
     >
-      <ButtonLink to={CompleteDesktopPaths.WORKSPACE_MY_FORMS} variant="glass">
+      <ButtonLink to={CompleteDesktopPaths.LIBRARY_FORMS} variant="glass">
         <LuFileText />
-        Meus Formulários
+        Formulários
       </ButtonLink>
       <OverviewFormActions
         onCreateFromScratch={onCreateFromScratch}

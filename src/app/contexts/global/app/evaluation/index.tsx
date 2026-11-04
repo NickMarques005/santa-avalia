@@ -1,11 +1,10 @@
 import { ReactNode } from "react";
-import { MyEvaluationsProvider } from "./MyEvaluationsContext";
 import { CurrentEvaluationProvider } from "./CurrentEvaluationContext";
+import { EvaluationRealtimeSync } from "./EvaluationRealtimeSync";
 
 export const EvaluationProviderGroup = ({ children }: { children: ReactNode }) => (
-    <MyEvaluationsProvider>
-        <CurrentEvaluationProvider>
-            {children}
-        </CurrentEvaluationProvider>
-    </MyEvaluationsProvider>
+    <CurrentEvaluationProvider>
+        <EvaluationRealtimeSync />
+        {children}
+    </CurrentEvaluationProvider>
 );

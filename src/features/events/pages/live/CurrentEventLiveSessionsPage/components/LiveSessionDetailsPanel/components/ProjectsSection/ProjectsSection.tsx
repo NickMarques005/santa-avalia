@@ -17,7 +17,6 @@ interface ProjectsSectionProps {
   projectRows: ProjectRow[];
   onProjectClick?: (projectId: string) => void;
   canGrade: boolean;
-  canManageResources: boolean;
   currentUserId?: string;
 }
 
@@ -25,7 +24,6 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   projectRows,
   onProjectClick,
   canGrade,
-  canManageResources,
   currentUserId,
 }) => {
   const [expandedProjectId, setExpandedProjectId] = useState<string | null>(
@@ -84,7 +82,6 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 }
                 onProjectClick={onProjectClick}
                 canGrade={canGrade}
-                canManageResources={canManageResources}
                 currentUserId={currentUserId}
               />
             ),

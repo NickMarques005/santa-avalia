@@ -1,0 +1,23 @@
+.topSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+
+  @include is-tablet-down {
+    gap: 12px;
+  }
+
+  @include is-mobile-large-down {
+    gap: 8px;
+  }
+}
+
+.gridSection {
+  margin-top: 1.25rem;
+  width: 100%;
+}
+
+.customSection {
+  margin-top: 1rem;
+}

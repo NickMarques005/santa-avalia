@@ -27,7 +27,7 @@ const TemplatesRoutes: RouteObject[] = [
       // as abas/toolbar/busca da biblioteca, só a visualização do template.
       { path: "formularios/:id", element: <FormTemplateDetailsPage /> },
       { path: "disciplinas",  element: <TemplatesStructure>{({ search }) => <DisciplineTemplatesPage search={search} />}</TemplatesStructure> },
-      { path: "relatorios",   element: <TemplatesStructure>{() => <ReportTemplatesPage />}</TemplatesStructure> },
+      { path: "relatorios",   element: <TemplatesStructure>{({ search }) => <ReportTemplatesPage search={search} />}</TemplatesStructure> },
     ],
   },
 ];

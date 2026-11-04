@@ -2,6 +2,7 @@ import React, { useCallback, useMemo } from "react";
 import styles from "./CollaboratorsPage.module.scss";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
+import { useGetRecentCollaborators } from "@/features/user/services/useGetRecentCollaborators.api";
 import { useCollaboratorService } from "@/features/user/hooks/useCollaboratorsService";
 import useUserProfileHandling from "./hooks/useUserProfileHandling";
 import UserProfileGrid from "./components/UserProfileGrid";
@@ -20,54 +21,7 @@ import SkeletonSliderCard from "@/shared/components/feedback/skeleton/card/Skele
 import ContentContainer from "@/shared/components/layout/ContentContainer";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import UserProfileList from "./components/UserProfileList";
-
-// Mock de colaboradores recentes
-const mockRecentCollaborators: AppUser[] = [
-  {
-    id: "1",
-    username: "joaosilva",
-    email: "joao.silva@example.com",
-    name: "João Silva",
-    avatar: "https://i.pravatar.cc/300?img=12",
-    role: "administrador",
-    recentEvents: ["Tech Summit 2024", "Workshop React"],
-  },
-  {
-    id: "2",
-    username: "mariacosta",
-    email: "maria.costa@example.com",
-    name: "Maria Costa",
-    avatar: "https://i.pravatar.cc/300?img=5",
-    role: "gerente",
-    recentEvents: ["Design Sprint", "UX Conference"],
-  },
-  {
-    id: "3",
-    username: "pedrosantos",
-    email: "pedro.santos@example.com",
-    name: "Pedro Santos",
-    role: "avaliador",
-    recentEvents: ["Code Review Session"],
-  },
-  {
-    id: "4",
-    username: "anaoliveira",
-    email: "ana.oliveira@example.com",
-    name: "Ana Oliveira",
-    avatar: "https://i.pravatar.cc/300?img=9",
-    role: "administrador",
-    recentEvents: ["DevOps Meetup", "Cloud Workshop"],
-  },
-  {
-    id: "5",
-    username: "carlosferreira",
-    email: "carlos.ferreira@example.com",
-    name: "Carlos Ferreira",
-    avatar: "https://i.pravatar.cc/300?img=33",
-    role: "gerente",
-    recentEvents: ["Agile Training"],
-  },
-];
+import AddUserToEventFloatingPanel from "@/features/events/components/AddUserToEventFloatingPanel";
 
 const CollaboratorsPage: React.FC = () => {
   const { isMobileDown } = useResponsive();
@@ -94,15 +48,10 @@ const CollaboratorsPage: React.FC = () => {
     suggestedEnabled: true,
   });
 
-  const { handleAddToEvent, handleViewProfile } = useUserProfileHandling();
+  const { handleAddToEvent, addToEventTarget, closeAddToEvent, handleViewProfile } =
+    useUserProfileHandling();
 
-  // Simula loading inicial para o slider
-  const [isLoadingRecent, setIsLoadingRecent] = React.useState(true);
-
-  React.useEffect(() => {
-    const timer = setTimeout(() => setIsLoadingRecent(false), 500);
-    return () => clearTimeout(timer);
-  }, []);
+  const recentQuery = useGetRecentCollaborators();
 
   // Fallbacks para o balloon de busca
   const renderEmptyState = useCallback(() => {
@@ -131,7 +80,7 @@ const CollaboratorsPage: React.FC = () => {
       <SkeletonCardList
         rowSpacing="8px"
         items={3}
-        SkeletonComponent={
+        SkeletonRenderer={
           <SkeletonProfileCard
             variant="horizontal"
             avatarSize="54px"
@@ -150,7 +99,7 @@ const CollaboratorsPage: React.FC = () => {
         user={user}
         variant="list"
         onView={() => handleViewProfile(user.id, user.username)}
-        onAddToEvent={() => handleAddToEvent(user.id)}
+        onAddToEvent={handleAddToEvent}
       />
     ),
     [handleViewProfile, handleAddToEvent]
@@ -195,7 +144,7 @@ const CollaboratorsPage: React.FC = () => {
       <EmptyStateFallback
         size="medium"
         title="Nenhum colaborador recente"
-        description="Você ainda não interagiu com nenhum colaborador."
+        description="Quem entrar em eventos públicos aparece aqui."
         icon={<FiUsers />}
       />
     ),
@@ -238,9 +187,13 @@ const CollaboratorsPage: React.FC = () => {
           }
         />
 
-        <MidSection title="Colaboradores recentes" variant="default">
+        <MidSection
+          title="Colaboradores recentes"
+          description="Pessoas que entraram há pouco em eventos públicos"
+          variant="default"
+        >
           <CustomAnimatedSlider
-            items={mockRecentCollaborators}
+            items={recentQuery.data ?? []}
             renderItem={(user: AppUser) => (
               <UserProfileSliderCard
                 user={user}
@@ -248,7 +201,7 @@ const CollaboratorsPage: React.FC = () => {
                 onAddToEvent={handleAddToEvent}
               />
             )}
-            loading={isLoadingRecent}
+            loading={recentQuery.isPending}
             loadingComponent={sliderLoadingComponent}
             emptyComponent={sliderEmptyComponent}
             itemWidth={240}
@@ -294,6 +247,8 @@ const CollaboratorsPage: React.FC = () => {
               />
           }
         </MidSection>
+
+        <AddUserToEventFloatingPanel user={addToEventTarget} onClose={closeAddToEvent} />
     </ContentContainer>
   );
 };

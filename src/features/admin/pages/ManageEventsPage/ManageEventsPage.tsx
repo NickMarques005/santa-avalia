@@ -1,7 +1,8 @@
 import React, { useMemo } from "react";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./ManageEventsPage.module.scss";
-import ManageEventsHeader from "./components/ManageEventsHeader";
+import AdminManageHeader from "@/features/admin/components/AdminManageHeader";
+import { FaCalendarDays } from "react-icons/fa6";
 import ManageEventsControls from "./components/ManageEventsControls";
 import AdminEventsViewRenderer from "@/features/admin/components/AdminEventsViewRenderer";
 import useAdminEventBehavior from "./hooks/useAdminEventBehavior";
@@ -9,7 +10,7 @@ import useAdminEventSelection from "./hooks/useAdminEventSelection";
 import useAdminEventManagementActions from "./hooks/useAdminEventManagementActions";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
 import { textHighlight } from "@/shared/utils/string/textHighlight";
-import { LuTrash2 } from "react-icons/lu";
+import { LuCirclePlay, LuFileText, LuTrash2 } from "react-icons/lu";
 import {
   ADMIN_EVENT_LIFECYCLE_CATEGORIES,
   ADMIN_EVENT_STATUS_CATEGORIES,
@@ -79,10 +80,14 @@ const ManageEventsPage: React.FC = () => {
     <>
       <ScreenFrame withBody={false}>
         <div className={styles.eventsContainer}>
-          <ManageEventsHeader
-            totalEvents={stats.total}
-            activeEvents={stats.active}
-            archivedEvents={stats.archived}
+          <AdminManageHeader
+            title="Gerenciar Eventos"
+            subtitle="Gerencie e monitore todos os eventos da plataforma"
+            icon={FaCalendarDays}
+            stats={[
+              { key: "in_progress", icon: LuCirclePlay, value: stats.inProgress, label: "Em andamento", tone: "indigo" },
+              { key: "draft", icon: LuFileText, value: stats.drafts, label: "Rascunhos", tone: "amber" },
+            ]}
           />
 
           <div className={styles.contentBox}>

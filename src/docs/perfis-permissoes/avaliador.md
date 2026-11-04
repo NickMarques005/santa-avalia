@@ -1,29 +1,27 @@
 # Avaliador
 
-O Avaliador é o usuário responsável por analisar e pontuar os projetos durante um evento. É o perfil com o escopo mais restrito — focado exclusivamente na tarefa de avaliação.
+O Avaliador analisa e pontua os projetos vinculados a ele nos eventos de que participa. É o papel de menor alcance no sistema.
 
-## O que o Avaliador pode fazer
+## O que o Avaliador acessa
 
-- Visualizar os eventos em que está participando
-- Acessar os projetos delegados a ele dentro de cada evento
-- Preencher e enviar avaliações
-- Salvar avaliações como rascunho
-- Visualizar o formulário de avaliação do evento
-- Marcar tarefas atribuídas a ele como concluídas
+Os eventos em que participa e suas avaliações (a fazer, em andamento ou concluídas), as atividades e tarefas atribuídas a ele, as notificações, os eventos disponíveis para pedir entrada (conforme a visibilidade e as inscrições de cada um) e os relatórios que ele mesmo gerou.
 
-## O que o Avaliador não pode fazer
+## O que faz em um evento
 
-- Criar ou editar eventos
-- Visualizar projetos que não foram delegados a ele
-- Ver as avaliações de outros avaliadores
-- Alterar configurações do evento
-- Acessar os relatórios consolidados do evento
-- Adicionar ou remover outros colaboradores
+Com a permissão **Avaliar projetos**, presente em todos os presets, ele vê o formulário dos projetos vinculados a ele e preenche e envia avaliações, salvando rascunho enquanto preenche.
 
-## Acesso após o encerramento
+Por padrão, também **vê as atividades do evento**. Os demais acessos dependem do preset: em **Aberto**, por exemplo, ele ganha recursos, sessões e convites; em **Restrito**, só avalia. Veja [Permissões do Evento](/documentacao/perfis-permissoes/permissoes-evento).
 
-Após o encerramento do evento, o Avaliador continua tendo acesso de leitura aos projetos que avaliou, mas não pode mais editar ou enviar novas avaliações.
+## O que o Avaliador não faz
 
-## Recebendo o convite
+- Criar formulários ou templates na Biblioteca.
+- Editar o evento, publicar ou mudar configurações: esses acessos nunca são concedidos ao papel Avaliador.
+- Ver as avaliações de outros avaliadores nem o resultado consolidado: por padrão, os resultados ficam **ocultos aos avaliadores**, o que o evento pode mudar nas configurações de avaliação.
 
-O Avaliador é adicionado ao evento pelo Gerente. Ao ser incluído, recebe uma notificação com os detalhes do evento e a lista de projetos delegados a ele.
+## Relatórios
+
+Sem a permissão de gerar relatórios, o Avaliador só gera o relatório das próprias avaliações, e apenas se o evento ativar **Avaliadores podem gerar o próprio relatório**. Esse relatório é temporário e não pode ser agendado nem compartilhado.
+
+## Como entra em um evento
+
+Por convite de quem gerencia a equipe (vale por 7 dias), por pedido de entrada ou por adição direta, sempre com notificação. Veja [Colaboradores](/documentacao/eventos/introducao/colaboradores).

@@ -44,10 +44,6 @@ const AdminEventInlineCard: React.FC<AdminEventInlineCardProps> = ({
               borderColor: statusCfg.border,
             }}
           >
-            <span
-              className={styles.statusDot}
-              style={{ background: statusCfg.dot }}
-            />
             {statusCfg.label}
           </span>
         </div>

@@ -10,6 +10,7 @@ import RecentlyUsedTemplatesSlider from "../RecentlyUsedTemplatesSlider";
 import TemplatesNavigationCards from "@/features/templates/components/TemplatesNavigationCards";
 import CreateFormTemplateFloatingPanel from "@/features/templates/components/form/CreateFormTemplateFloatingPanel";
 import CreateDisciplineTemplateFloatingPanel from "@/features/templates/components/discipline/CreateDisciplineTemplateFloatingPanel";
+import ReportTemplateFloatingPanel from "@/features/templates/components/report/ReportTemplateFloatingPanel";
 import DisciplineTemplateDetailsSidebar from "@/features/templates/components/discipline/DisciplineTemplateDetailsSidebar";
 import AddFormTemplateToEventsFloatingPanel from "@/features/templates/components/form/AddFormTemplateToEventsFloatingPanel";
 import AddTemplateToEventsFloatingPanel from "@/features/templates/components/AddTemplateToEventsFloatingPanel";
@@ -33,6 +34,8 @@ const TemplatesStructure: React.FC<TemplatesStructureProps> = ({
     closeCreateFormTemplate,
     isCreateDisciplineTemplateOpen,
     closeCreateDisciplineTemplate,
+    isCreateReportTemplateOpen,
+    closeCreateReportTemplate,
     onManageAction,
     recentTemplates,
     isLoadingRecentTemplates,
@@ -77,6 +80,7 @@ const TemplatesStructure: React.FC<TemplatesStructureProps> = ({
         isOpen={isCreateDisciplineTemplateOpen}
         onClose={closeCreateDisciplineTemplate}
       />
+      <ReportTemplateFloatingPanel isOpen={isCreateReportTemplateOpen} onClose={closeCreateReportTemplate} />
 
       <DisciplineTemplateDetailsSidebar
         open={isDisciplineViewOpen}

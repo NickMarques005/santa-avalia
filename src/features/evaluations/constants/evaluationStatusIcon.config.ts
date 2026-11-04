@@ -2,8 +2,8 @@ import { IconType } from "react-icons";
 import {
   LuCalendarClock,
   LuCircleDot,
+  LuClockAlert,
   LuPencilLine,
-  LuPause,
   LuCircleCheck,
   LuTriangleAlert,
   LuUserX,
@@ -15,8 +15,8 @@ import { EvaluationStatus } from "@/features/evaluations/types/evaluation.types"
 export const EVALUATION_STATUS_ICON: Record<EvaluationStatus, IconType> = {
   scheduled: LuCalendarClock,
   available: LuCircleDot,
+  overdue: LuClockAlert,
   in_progress: LuPencilLine,
-  paused: LuPause,
   completed: LuCircleCheck,
   not_evaluated: LuTriangleAlert,
   no_show: LuUserX,

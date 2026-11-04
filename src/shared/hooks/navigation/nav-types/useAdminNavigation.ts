@@ -3,6 +3,8 @@ import {
   CompleteAdminPaths,
   AdminManageUserPaths,
   CompleteAdminManageUserPaths,
+  AdminManageReportPaths,
+  CompleteAdminManageReportPaths,
 } from "@/shared/constants/paths/app/admin/adminPaths";
 import { useNavigationHelper } from "../helper/useNavigationHelper";
 
@@ -36,12 +38,11 @@ export const useAdminNavigation = () => {
     hardNavigateToManageEvents: () => hardNavigateTo(CompleteAdminPaths.MANAGE_EVENTS),
 
     // RELATÓRIOS
-    navigateToEvaluationReports: () => navigateTo(AdminPaths.EVALUATION_REPORTS),
-    hardNavigateToEvaluationReports: () => hardNavigateTo(CompleteAdminPaths.EVALUATION_REPORTS),
+    navigateToManageReports: () => navigateTo(AdminPaths.MANAGE_REPORTS),
+    hardNavigateToManageReports: () => hardNavigateTo(CompleteAdminPaths.MANAGE_REPORTS),
 
-    // LOGS DE ATIVIDADE
-    navigateToActivityLogs: () => navigateTo(AdminPaths.ACTIVITY_LOGS),
-    hardNavigateToActivityLogs: () => hardNavigateTo(CompleteAdminPaths.ACTIVITY_LOGS),
+    navigateToManageReportsBin: () => navigateTo(AdminManageReportPaths.BIN),
+    hardNavigateToManageReportsBin: () => hardNavigateTo(CompleteAdminManageReportPaths.BIN),
   };
 };
 

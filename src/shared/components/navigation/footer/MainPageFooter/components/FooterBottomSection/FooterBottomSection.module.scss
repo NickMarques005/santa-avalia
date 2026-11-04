@@ -7,7 +7,8 @@
   color: #ccc;
   text-align: center;
 
-  a {
+  a,
+  button {
     color: #ccc;
     text-decoration: underline;
     transition: color 0.3s;
@@ -15,5 +16,13 @@
     &:hover {
       color: #e88b8b;
     }
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
   }
 }

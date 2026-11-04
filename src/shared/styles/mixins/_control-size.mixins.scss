@@ -4,24 +4,29 @@
 @mixin control-size-xs {
   @include size-xs;
   font-size: $font-size-xs;
+  gap: 0.25rem;
 }
 
 @mixin control-size-sm {
   @include size-sm;
   font-size: $font-size-sm;
+  gap: 0.5rem;
 }
 
 @mixin control-size-md {
   @include size-md;
   font-size: $font-size-md;
+  gap: 0.75rem;
 }
 
 @mixin control-size-lg {
   @include size-lg;
   font-size: $font-size-lg;
+  gap: 1rem;
 }
 
 @mixin control-size-xl {
   @include size-xl;
   font-size: $font-size-xl;
+  gap: 1.05rem;
 }

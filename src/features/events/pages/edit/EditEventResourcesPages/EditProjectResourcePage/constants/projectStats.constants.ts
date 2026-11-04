@@ -1,12 +1,13 @@
 import { IconType } from "react-icons";
 import {
   LuCircleCheck,
+  LuClipboardCheck,
   LuCalendarClock,
   LuTriangleAlert,
   LuFolders,
 } from "react-icons/lu";
 
-export type ProjectStatKey = "total" | "published" | "scheduled" | "attention";
+export type ProjectStatKey = "total" | "published" | "scheduled" | "evaluated" | "attention";
 
 export interface ProjectStatConfig {
   key: ProjectStatKey;
@@ -14,6 +15,14 @@ export interface ProjectStatConfig {
   label: string;
   description: string;
 }
+
+// Com o evento encerrado "Agendados" perde o sentido: o card passa a contar os projetos avaliados
+export const PROJECT_EVALUATED_STAT_CONFIG: ProjectStatConfig = {
+  key: "evaluated",
+  icon: LuClipboardCheck,
+  label: "Avaliados",
+  description: "Com todas as avaliações concluídas",
+};
 
 // Ordem de exibição dos 4 stat cards no topo da página
 export const PROJECT_STATS_CONFIG: ProjectStatConfig[] = [

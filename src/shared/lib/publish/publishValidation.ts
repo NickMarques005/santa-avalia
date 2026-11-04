@@ -1,6 +1,8 @@
 // publishValidation.ts
 import { Form } from "@/features/form/types/form.types";
 import { isFormQuestion } from "@/features/form/types/form-content.types";
+import { collectQuestionConfigIssues } from "@/shared/lib/validation/question-config-issues";
+import { collectFormFlowIssues } from "@/shared/lib/form-flow/formFlowIssues";
 import {
   ValidationResult,
   validateFormScoring,
@@ -35,6 +37,16 @@ export function validateFormForPublish(form: Form): ValidationResult {
   if (!hasAnyQuestion) {
     errors.push("O formulário precisa de pelo menos uma pergunta.");
   }
+
+  // Regras de resposta incoerentes (min > max, regex inválida...) — o servidor também rejeita na publicação.
+  errors.push(
+    ...collectQuestionConfigIssues(
+      sections.flatMap((section) => section.content.filter(isFormQuestion)),
+    ),
+  );
+
+  // Lógica condicional que aponta para pergunta/seção inexistente ou que volta no fluxo — o servidor também rejeita.
+  errors.push(...collectFormFlowIssues(sections));
 
   // Validação de consistência de pesos/rubricas já implementada — reaproveita
   // como está (erros dali já são bloqueantes: soma de pesos incorreta,

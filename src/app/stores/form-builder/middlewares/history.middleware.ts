@@ -114,6 +114,15 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
     };
   },
 
+  updateSectionFlow: (args) => {
+    const [sectionId] = args as [string];
+    return {
+      type: "section.update",
+      payload: { sectionId },
+      description: "Alterar o fluxo após a seção",
+    };
+  },
+
   updateSectionEndAction: (args) => {
     const [sectionId, endAction] = args as [string, string];
     const actionLabel =
@@ -239,6 +248,35 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
       type: "content.update",
       payload: { sectionId, contentId: itemId },
       description: "Atualizar imagem",
+    };
+  },
+
+  addVideo: (args, result) => {
+    const [sectionId] = args as [string];
+    const contentId = result as string;
+    return {
+      type: "content.add",
+      payload: { sectionId, contentId: contentId || "" },
+      description: "Adicionar vídeo",
+    };
+  },
+
+  addVideoAfter: (args, result) => {
+    const [sectionId] = args as [string, string];
+    const contentId = result as string;
+    return {
+      type: "content.add",
+      payload: { sectionId, contentId: contentId || "" },
+      description: "Adicionar vídeo após item",
+    };
+  },
+
+  updateVideo: (args) => {
+    const [sectionId, itemId] = args as [string, string];
+    return {
+      type: "content.update",
+      payload: { sectionId, contentId: itemId },
+      description: "Atualizar vídeo",
     };
   },
 
@@ -809,6 +847,7 @@ export const HISTORY_IGNORE_ACTIONS = new Set([
   "selectQuestion",
   "selectTitleDescription",
   "selectImage",
+  "selectVideo",
   "clearSelection",
   "setEditSelectionMode",
   "selectEditItem",

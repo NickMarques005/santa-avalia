@@ -154,6 +154,7 @@ export const mockSingleForm: Form = {
     },
     evaluation: {
       scoringMode: "none",
+      requireManualFinalGrade: false,
       maxScore: 10,
       setAverageScore: true,
       averageScore: 5,
@@ -607,6 +608,7 @@ export const mockSingleForm: Form = {
     },
     evaluation: {
       scoringMode: "enabled", // Scoring ativo
+      requireManualFinalGrade: false,
       maxScore: 10,
       setAverageScore: true,
       averageScore: 5, // Média = 5

@@ -16,9 +16,6 @@ const AccountSettingsPage = lazy(
 const LoginMethodsSettingsPage = lazy(
   () => import("@/features/settings/pages/LoginMethodsSettingsPage"),
 );
-const SecurityAccessSettingsPage = lazy(
-  () => import("@/features/settings/pages/SecurityAccessSettingsPage"),
-);
 const PasswordSettingsPage = lazy(
   () => import("@/features/settings/pages/PasswordSettingsPage"),
 );
@@ -31,11 +28,11 @@ const NotificationsSettingsPage = lazy(
 const FormBuilderGlobalSettingsPage = lazy(
   () => import("@/features/settings/pages/FormBuilderGlobalSettingsPage"),
 );
-const MonitoringSettingsPage = lazy(
-  () => import("@/features/settings/pages/MonitoringSettingsPage"),
-);
 const HelpSettingsPage = lazy(
   () => import("@/features/settings/pages/HelpSettingsPage"),
+);
+const LegalSettingsPage = lazy(
+  () => import("@/features/settings/pages/LegalSettingsPage"),
 );
 
 const SettingsRoutes: RouteObject[] = [
@@ -60,7 +57,6 @@ const SettingsRoutes: RouteObject[] = [
       },
 
       // Autenticação
-      { path: SettingsPaths.SECURITY, element: <SecurityAccessSettingsPage /> },
       { path: SettingsPaths.AUTHENTICATION, element: <PasswordSettingsPage /> },
       { path: SettingsPaths.SESSIONS, element: <SessionsSettingsPage /> },
 
@@ -73,12 +69,10 @@ const SettingsRoutes: RouteObject[] = [
         path: SettingsPaths.FORM_BUILDER,
         element: <FormBuilderGlobalSettingsPage />,
       },
-      { path: SettingsPaths.MONITORING, element: <MonitoringSettingsPage /> },
-      { path: SettingsPaths.THEME, element: <div /> },
 
       // Suporte
       { path: SettingsPaths.HELP, element: <HelpSettingsPage /> },
-      { path: SettingsPaths.LEGAL, element: <div /> },
+      { path: SettingsPaths.LEGAL, element: <LegalSettingsPage /> },
     ],
   },
 ];

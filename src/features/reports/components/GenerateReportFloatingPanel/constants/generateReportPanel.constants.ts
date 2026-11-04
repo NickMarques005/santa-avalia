@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { FaFileCsv, FaFilePdf } from "react-icons/fa";
+import { FaFileCsv, FaFilePdf, FaFileWord } from "react-icons/fa";
 import { FaFileExcel } from "react-icons/fa6";
 import {
   LuActivity,
@@ -10,6 +10,7 @@ import {
   LuChartScatter,
   LuFlag,
   LuLayers,
+  LuClipboardList,
   LuListChecks,
   LuMedal,
   LuMessageSquareText,
@@ -36,13 +37,15 @@ export interface ReportFormatOption {
 
 export const REPORT_FORMAT_OPTIONS: ReportFormatOption[] = [
   { value: "pdf", label: "PDF", icon: FaFilePdf, iconColor: "#c62828" },
+  { value: "docx", label: "Word", icon: FaFileWord, iconColor: "#2b579a" },
   { value: "xlsx", label: "XLSX", icon: FaFileExcel, iconColor: "#1e8e3e" },
   { value: "csv", label: "CSV", icon: FaFileCsv, iconColor: "#1a73e8" },
 ];
 
 export const REPORT_FORMAT_DESCRIPTIONS: Record<ReportFormatType, string> = {
   pdf: "Ideal para imprimir, arquivar e compartilhar formalmente.",
-  xlsx: "Ideal para analisar as notas no Excel.",
+  xlsx: "Ideal para analisar as notas no Excel — os números vêm como números, prontos para filtrar e somar.",
+  docx: "Ideal para editar no Word, montar atas e anexar a documentos formais.",
   csv: "Dado bruto para integrar com outros sistemas — sem gráficos nem aparência.",
 };
 
@@ -55,6 +58,9 @@ export const REPORT_BLOCK_ICON: Record<string, IconType> = {
   form_average_comparison: LuScale,
   evaluator_feedback: LuMessageSquareText,
   per_evaluator_grades: LuUsers,
+  evaluations_detail: LuClipboardList,
+  evaluations_list: LuClipboardList,
+  criteria_comparison: LuLayers,
   std_deviation: LuActivity,
   outliers: LuTriangleAlert,
   event_average_comparison: LuArrowLeftRight,

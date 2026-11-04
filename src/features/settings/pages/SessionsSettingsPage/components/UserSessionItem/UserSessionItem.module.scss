@@ -1,122 +1,96 @@
-.container {
+.row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 16px;
-  background-color: rgb(246, 246, 246);
-  border-bottom: 1px solid #b7b7b7;
-  border-radius: 6px;
-  min-height: 128px;
+  gap: 14px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: #fafafa;
+  }
 }
 
-.deviceIcon {
-  margin-right: 16px;
-  color: #858484;
-  flex-shrink: 0;
+.disabled {
+  opacity: 0.6;
 }
 
-.sessionInfo {
-  flex-grow: 1;
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
   min-width: 0;
 }
 
-.location {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 4px;
-  font-size: $font-size-md;
+.titleLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
 
-  span {
-    font-weight: normal;
-    margin-left: 8px;
-    color: rgb(143, 143, 143);
+.title {
+  overflow: hidden;
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: #1f2937;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  font-size: $font-size-sm;
+  color: #6b7280;
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  > span + span::before {
+    content: "·";
+    margin-right: 8px;
   }
 }
 
-.details {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: $font-size-sm;
-}
-
-.statusDot {
+.dot {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
-  display: inline-block;
-  margin-right: 6px;
-  vertical-align: middle;
-
-  &.active {
-    background-color: #28a745;
-  }
-
-  &.revoked {
-    background-color: #d73a49;
-  }
-}
-
-.lastSeen {
-  color: var(--gray-500);
-}
-
-.country {
-  color: var(--gray-500);
+  flex-shrink: 0;
+  border-radius: $radius-circle;
+  background-color: var(--color-success);
 }
 
 .actions {
-  margin-left: 16px;
+  display: flex;
+  align-items: center;
   flex-shrink: 0;
-}
-
-@include is-tablet-down {
-  .container {
-    padding: 14px;
-    min-height: 112px;
-  }
-
-  .deviceIcon {
-    margin-right: 12px;
-  }
-
-  .location {
-    font-size: $font-size-sm;
-    margin-bottom: 3px;
-
-    span {
-      margin-left: 6px;
-    }
-  }
-
-  .details {
-    font-size: $font-size-xs;
-    gap: 3px;
-  }
-
-  .actions {
-    margin-left: 12px;
-  }
+  gap: 4px;
 }
 
 @include is-mobile-large-down {
-  .container {
-    padding: 12px;
-    min-height: 0;
-  }
-
-  .deviceIcon {
-    margin-right: 10px;
+  // Linha vira coluna: ícone + dados em cima, ação embaixo. "Encerrar" fica só nos detalhes.
+  .row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    padding: 14px 12px;
   }
 
   .actions {
-    margin-left: 0;
-    width: 100%;
+    grid-column: 1 / -1;
+
+    button {
+      width: 100%;
+    }
   }
 
-  .actions>button {
-    width: 100% !important;
+  .revoke {
+    display: none;
   }
 }

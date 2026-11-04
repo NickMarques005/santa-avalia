@@ -1,5 +1,5 @@
 import React from "react";
-import { IoBookmark, IoBookmarkOutline } from "react-icons/io5";
+import { FaBookmark, FaRegBookmark } from "react-icons/fa";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import { useEventSaveAction } from "@/features/events/hooks/useEventSaveAction";
 import type { ButtonScheme } from "@/shared/types/components/toggle.types";
@@ -26,7 +26,7 @@ const SaveEventButton: React.FC<SaveEventButtonProps> = ({
 
   return (
     <IconToggleButton
-      icon={active ? IoBookmark : IoBookmarkOutline}
+      icon={active ? FaBookmark : FaRegBookmark}
       iconSize={iconSize}
       ariaLabel={active ? "Remover dos salvos" : "Salvar evento"}
       active={active}

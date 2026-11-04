@@ -21,6 +21,6 @@ export function useLiveCurrentSession(eventId?: string) {
 
     const currentSession: LiveSessionOverview | null = activeGroup ? computeLiveSessionOverview(activeGroup) : null;
 
-    return { currentSession, nextOccurrence, isLoading };
+    return { currentSession, nextOccurrence, groups, isLoading };
   }, [groups, isLoading]);
 }

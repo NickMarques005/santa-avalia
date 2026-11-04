@@ -1,0 +1,50 @@
+// Tokens de status do calendario (contraste AA sobre branco).
+// accent = faixa/icone/barra, text = texto sobre o tint, tint = fundo de chip/pilula.
+$cal-finished-accent: #6b7280;
+$cal-finished-text: #4b5563;
+$cal-finished-tint: #f3f4f6;
+
+$cal-live-accent: #c62839;
+$cal-live-text: #a61e2e;
+$cal-live-tint: #fdecee;
+$cal-live-glow: rgba(198, 40, 57, 0.18);
+
+$cal-scheduled-accent: #2563eb;
+$cal-scheduled-text: #1d4ed8;
+$cal-scheduled-tint: #eff6ff;
+
+$cal-progress-done: #15803d;
+
+// Prorrogacao: dias alem do periodo original (fim estendido pelo organizador)
+$cal-extended-tint: #fffbeb;
+$cal-extended-text: #b45309;
+$cal-extended-from: #f59e0b;
+$cal-extended-to: #fcd34d;
+
+$cal-navy: #0b2540;
+$cal-event-tint: #eff6ff;
+$cal-today-bg: #fff5f6;
+$cal-today-badge: #c62839;
+
+$cal-border: #e5e7eb;
+$cal-border-soft: #f1f5f9;
+$cal-surface-muted: #f8fafc;
+$cal-text: #0f172a;
+$cal-text-muted: #64748b;
+
+// Expoe as cores do status como custom properties no seletor atual.
+@mixin status-theme($status) {
+  @if $status == "finished" {
+    --status-accent: #{$cal-finished-accent};
+    --status-text: #{$cal-finished-text};
+    --status-tint: #{$cal-finished-tint};
+  } @else if $status == "live" {
+    --status-accent: #{$cal-live-accent};
+    --status-text: #{$cal-live-text};
+    --status-tint: #{$cal-live-tint};
+  } @else {
+    --status-accent: #{$cal-scheduled-accent};
+    --status-text: #{$cal-scheduled-text};
+    --status-tint: #{$cal-scheduled-tint};
+  }
+}

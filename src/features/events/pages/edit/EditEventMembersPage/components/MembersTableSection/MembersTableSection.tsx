@@ -28,6 +28,7 @@ interface MembersTableSectionProps {
   onRemoveOrganizer: (member: EventMember) => void;
   onLeaveEvent: (member: EventMember) => void;
   canManageMembers: boolean;
+  membersLocked?: boolean;
   eventRoleOverrides?: EventRolePermissionsMap | null;
   currentUserId?: string | null;
   organizerCount: number;
@@ -56,6 +57,7 @@ const MembersTableSection: React.FC<MembersTableSectionProps> = ({
   onRemoveOrganizer,
   onLeaveEvent,
   canManageMembers,
+  membersLocked,
   eventRoleOverrides,
   currentUserId,
   organizerCount,
@@ -73,6 +75,7 @@ const MembersTableSection: React.FC<MembersTableSectionProps> = ({
         onRemoveOrganizer,
         onLeaveEvent,
         canManageMembers,
+        membersLocked,
         eventRoleOverrides,
         currentUserId,
         organizerCount,
@@ -89,6 +92,7 @@ const MembersTableSection: React.FC<MembersTableSectionProps> = ({
       onRemoveOrganizer,
       onLeaveEvent,
       canManageMembers,
+      membersLocked,
       eventRoleOverrides,
       currentUserId,
       organizerCount,

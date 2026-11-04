@@ -1,35 +1,38 @@
 # Tipos de Campo
 
-O Form Builder oferece diferentes tipos de campo para atender às mais variadas necessidades de avaliação.
+O Form Builder tem 15 tipos de pergunta e 3 blocos de conteúdo. O tipo escolhido define como a pergunta entra na nota.
 
-## Campos de texto
+## Perguntas
 
-| Tipo | Uso ideal |
-|---|---|
-| **Texto curto** | Respostas breves: nome, palavra-chave, instituição |
-| **Texto longo** | Comentários detalhados, justificativas, observações livres |
+| Tipo | Uso ideal | Pontuação |
+|---|---|---|
+| **Texto Curto** | Respostas breves | Manual (rubrica) |
+| **Texto Longo** | Comentários e justificativas | Manual (rubrica) |
+| **Múltipla Escolha** | Uma opção entre várias | Automática |
+| **Caixas de Seleção** | Várias opções | Automática |
+| **Lista Suspensa** | Uma opção, em formato compacto | Automática |
+| **Escala Linear** | Número em um intervalo, com rótulos nas pontas | Automática |
+| **Avaliação por Estrelas** | Nota em estrelas | Automática |
+| **Grade de Escolha** | Uma opção por linha | Automática |
+| **Grade de Caixas** | Várias opções por linha | Automática |
+| **Upload de Arquivo** | Imagens ou PDF — veja [Anexos e Vídeo](/documentacao/form-builder/anexos) | Manual (rubrica) |
+| **Data**, **Hora**, **E-mail**, **Número**, **Assinatura** | Dados complementares | Não pontua |
 
-## Campos de seleção
+Veja como cada modo entra no cálculo em [Pontuação e Pesos](/documentacao/form-builder/pontuacao).
 
-| Tipo | Uso ideal |
-|---|---|
-| **Seleção única** | Escolha de uma opção entre várias |
-| **Seleção múltipla** | Escolha de várias opções de uma lista |
-| **Lista suspensa** | Seleção única em formato compacto |
+## Blocos de conteúdo
 
-## Campos de avaliação numérica
+**Título e Descrição**, **Imagem** e **Vídeo** (MP4/MOV, veja [Anexos e Vídeo](/documentacao/form-builder/anexos)) servem de apoio ou instrução. Não coletam resposta e não entram na nota.
 
-| Tipo | Uso ideal |
-|---|---|
-| **Nota** | Valor numérico em um intervalo definido (ex: 0 a 10) |
-| **Escala** | Avaliação em escala visual (ex: 1 a 5 estrelas) |
+## Opção "Outro"
 
-Campos do tipo Nota e Escala alimentam automaticamente os cálculos dos relatórios.
+Em Múltipla Escolha, Caixas de Seleção e Lista Suspensa é possível incluir a opção **Outro**, em que o avaliador escreve a própria resposta. O rótulo é editável e a opção pode ter peso na pontuação.
 
-## Campo de divisor
+## Recursos de cada pergunta
 
-O **Divisor** separa visualmente as seções do formulário sem coletar dados.
+Qualquer pergunta pode ser **obrigatória** (precisa ser respondida antes do envio) e ter descrição de apoio. Conforme o tipo, também há:
 
-## Campos obrigatórios
-
-Qualquer campo pode ser marcado como **obrigatório**. Campos de Nota usados para cálculo de média devem sempre ser obrigatórios para garantir integridade dos relatórios.
+- [Validação da resposta](/documentacao/form-builder/validacao)
+- [Lógica condicional](/documentacao/form-builder/logica-condicional)
+- Ordem aleatória das opções, em perguntas de escolha e grades
+- Limite de uma resposta por coluna, em grades

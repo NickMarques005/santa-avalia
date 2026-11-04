@@ -1,71 +1,54 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import React, { useCallback, useEffect, useMemo } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { PublicProjectDetailsContext } from "./PublicProjectDetailsContext";
 import type {
   PublicProjectDetailsContextValue,
   PublicProjectDetailsProviderProps,
 } from "./types";
-import { PublicProjectDetails } from "@/features/projects/types/public-project.types";
-import { mockFetchPublicProjectById } from "@/shared/mocks/publicProjectDetailsMockData";
+import { useGetPublicProject } from "@/features/projects/services/public";
+import { PublicProjectPaths } from "@/features/main/constants/publicProjectPaths";
+import { replacePublicSlug } from "@/features/main/helpers/publicSlug.helper";
+import { getPublicErrorKind } from "@/shared/utils/server/publicRequestError";
+import { usePageTitle } from "@/shared/hooks/ui/usePageTitle";
 
 export const PublicProjectDetailsProvider: React.FC<PublicProjectDetailsProviderProps> = ({
   children,
 }) => {
-  const { id: projectId } = useParams<{ id?: string }>();
+  const { slug } = useParams<{ slug?: string }>();
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  const [projectDetails, setProjectDetails] = useState<PublicProjectDetails | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
+  const query = useGetPublicProject({ slug });
+  const projectDetails = query.data ?? null;
+  const canonicalSlug = projectDetails?.canonicalSlug ?? null;
 
-  const fetchCounterRef = useRef(0);
-
-  const fetchDetails = useCallback(async () => {
-    if (!projectId) {
-      setIsLoading(false);
-      setError(new Error("ID do projeto não encontrado na URL."));
-      return;
-    }
-
-    const currentId = ++fetchCounterRef.current;
-
-    setIsLoading(true);
-    setError(null);
-    setProjectDetails(null);
-
-    try {
-      // Substituir por: GET /api/projects/public/:id
-      const data = await mockFetchPublicProjectById(projectId);
-
-      if (fetchCounterRef.current !== currentId) return;
-      setProjectDetails(data);
-    } catch (err) {
-      if (fetchCounterRef.current !== currentId) return;
-      setError(err instanceof Error ? err : new Error(String(err)));
-      setProjectDetails(null);
-    } finally {
-      if (fetchCounterRef.current === currentId) {
-        setIsLoading(false);
-      }
-    }
-  }, [projectId]);
-
+  // Slug antigo: a API responde 200 com o slug vigente (SPA não segue 301). Troca a URL preservando a query.
   useEffect(() => {
-    fetchDetails();
-  }, [fetchDetails]);
+    if (!slug || !canonicalSlug || canonicalSlug === slug) return;
+    const pathname = replacePublicSlug(location.pathname, PublicProjectPaths.ROOT, slug, canonicalSlug);
+    if (pathname === location.pathname) return;
+    navigate({ pathname, search: location.search, hash: location.hash }, { replace: true });
+  }, [slug, canonicalSlug, location.pathname, location.search, location.hash, navigate]);
 
-  const refetch = useCallback(async () => {
-    await fetchDetails();
-  }, [fetchDetails]);
+  usePageTitle(projectDetails ? `${projectDetails.name} — ${projectDetails.event.name}` : null);
+
+  const { refetch: queryRefetch } = query;
+  const refetch = useCallback(() => {
+    void queryRefetch();
+  }, [queryRefetch]);
 
   const value = useMemo<PublicProjectDetailsContextValue>(
     () => ({
-      projectId: projectId ?? null,
+      slug: slug ?? null,
       projectDetails,
-      isLoading,
-      error,
+      isLoading: !!slug && query.isPending,
+      error: query.error ?? null,
+      // Sem slug na URL não há o que buscar: mesmo estado de "não encontrado".
+      notFound: !slug || (!projectDetails && getPublicErrorKind(query.error) === "not_found"),
+      isRefetching: query.isRefetching,
       refetch,
     }),
-    [projectId, projectDetails, isLoading, error, refetch]
+    [slug, projectDetails, query.isPending, query.error, query.isRefetching, refetch],
   );
 
   return (

@@ -6,6 +6,8 @@ import styles from "./ValidationFeature.module.scss";
 import { ValidationFeatureProps } from "./types";
 import { textValidationCategoryOptions, textValidationOperatorOptions, lengthValidationOperatorOptions, regexValidationOperatorOptions } from "@/features/form-builder/constants/featureValidationSelectDropdown.options";
 import { LuShieldCheck } from "react-icons/lu";
+import issueStyles from "../AnswerValidationFeature/AnswerValidationFeature.module.scss";
+import { getValidationConfigIssues } from "@/shared/lib/validation/question-config-issues";
 
 const ValidationFeature: React.FC<ValidationFeatureProps> = ({
   validation = {
@@ -111,6 +113,10 @@ const ValidationFeature: React.FC<ValidationFeatureProps> = ({
     setLocalValidation(updated);
     onValidationChange(updated);
   };
+  const issues = getValidationConfigIssues({
+    questionType: "short_text",
+    validation: localValidation
+  });
   const showTextOperator = localValidation.category === "text";
   const showTextValue = showTextOperator && localValidation.textOperator !== "is_url";
   const showLengthFields = localValidation.category === "length";
@@ -165,6 +171,10 @@ const ValidationFeature: React.FC<ValidationFeatureProps> = ({
           <label className={styles.label}>Texto de erro personalizado</label>
           <input type="text" value={localValidation.message ?? ""} onChange={e => handleMessageChange(e.target.value)} placeholder="Mensagem exibida quando a validação falhar" className={clsx(styles.input, styles.inputLabelValidation, "theme-input-focus")} />
         </div>
+
+        {issues.length > 0 && <ul className={issueStyles.issues} role="alert">
+            {issues.map(issue => <li key={issue}>{issue}</li>)}
+          </ul>}
       </div>
     </div>;
 };

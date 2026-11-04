@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSocket } from "@/app/contexts/global/app/realtime/SocketContext";
 import { useUser } from "@/app/contexts/global/user/UserContext";
+import { useCollaborationEnabled } from "./CollaborationEnabledContext";
 import type {
   CollabPresencePayload,
   CollaborationActor,
@@ -40,12 +41,13 @@ export function useCollaboration<
 } {
   const { socket } = useSocket();
   const { user } = useUser();
+  const enabled = useCollaborationEnabled();
   const [entries, setEntries] = useState<CollaborationEntry<TTargetType, TField>[]>([]);
 
   useEffect(() => {
-    if (!socket || !eventId) return;
-
+    // Desligada (configuração do evento): não escuta e zera o que já estava na tela.
     setEntries([]);
+    if (!socket || !eventId || !enabled) return;
 
     const handlePresence = (payload: CollabPresencePayload) => {
       if (payload.eventId !== eventId || payload.domain !== domain) return;
@@ -56,7 +58,7 @@ export function useCollaboration<
     return () => {
       socket.off("collab:presence", handlePresence);
     };
-  }, [socket, eventId, domain]);
+  }, [socket, eventId, domain, enabled]);
 
   const entriesByObject = useMemo(() => {
     const map = new Map<string, CollaborationEntry<TTargetType, TField>[]>();
@@ -85,10 +87,10 @@ export function useCollaboration<
 
   const announceStart = useCallback(
     (targetType: TTargetType, objectId: string, field?: TField) => {
-      if (!socket || !eventId) return;
+      if (!socket || !eventId || !enabled) return;
       socket.emit("collab:announce", { eventId, domain, targetType, objectId, field });
     },
-    [socket, eventId, domain],
+    [socket, eventId, domain, enabled],
   );
 
   const announceStop = useCallback(

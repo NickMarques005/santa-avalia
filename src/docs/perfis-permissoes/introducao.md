@@ -1,25 +1,26 @@
 # Tipos de Usuário
 
-O Santa Avalia possui três perfis de usuário autenticado, cada um com um conjunto específico de permissões. Entender esses perfis é fundamental para configurar corretamente os acessos dentro de cada evento.
+O Santa Avalia tem três papéis globais. O papel define o que você acessa no sistema; dentro de cada evento, as **permissões do evento** definem o que você pode fazer ali.
 
-## Os três perfis
+## Os três papéis
 
-| Perfil | Descrição resumida |
-|---|---|
-| **Avaliador** | Participa de eventos e avalia os projetos delegados a ele |
-| **Gerente** | Cria e gerencia eventos, coordena avaliadores |
-| **Administrador** | Controle total sobre o sistema Santa Avalia |
+| Papel | O que faz | Acessa |
+|---|---|---|
+| **Avaliador** | Participa de eventos e avalia o que for vinculado a ele | Seus eventos, avaliações, atividades, tarefas e notificações |
+| **Gerente** | Cria e gerencia eventos, formulários e relatórios; coordena a equipe | Tudo do Avaliador, mais a Biblioteca de formulários e templates |
+| **Administrador** | Gerencia usuários, eventos, relatórios e o sistema | Tudo do Gerente, mais o painel de administração |
 
-## Como os perfis são atribuídos
+## Como o papel é definido
 
-O perfil de um usuário é definido pelo Administrador do sistema no momento do cadastro ou posteriormente em **Administração → Usuários**. Gerentes podem adicionar usuários como Avaliadores dentro de eventos específicos, mas não podem alterar o perfil global de ninguém.
+- **No cadastro, você escolhe o papel.** Gerente e Administrador exigem e-mail institucional (por padrão `@unisanta.br`; a exigência é configurada no servidor).
+- Com e-mail externo, a conta fica **aguardando aprovação** e uma solicitação vai ao Administrador. Veja [Cadastro e Acesso](/documentacao/conta/acesso).
+- Quem tem e-mail institucional pode **pedir troca de papel**; o Administrador analisa.
+- O Administrador também altera o papel de qualquer usuário. Gerentes não alteram o papel global de ninguém.
 
-## Perfis dentro de um evento vs. perfil global
+## Papel global e papel no evento
 
-Um usuário com perfil global **Avaliador** pode ser adicionado a um evento específico como **Gerente** daquele evento. O perfil global define o que o usuário pode fazer no sistema como um todo; o papel dentro do evento define suas permissões naquele contexto específico.
+No evento, cada membro tem o mesmo papel que tem no sistema: não é possível ser Gerente de um evento sendo Avaliador no sistema.
 
-## Saiba mais sobre cada perfil
+O que cada papel pode fazer **dentro do evento** vem da matriz de permissões do evento. Há ainda a marca **Organizador**, que só Gerentes e Administradores podem receber. Detalhes em [Permissões do Evento](/documentacao/perfis-permissoes/permissoes-evento).
 
-- [Avaliador](/documentacao/perfis-permissoes/avaliador) — o que pode e não pode fazer
-- [Gerente](/documentacao/perfis-permissoes/gerente) — responsabilidades e permissões
-- [Administrador](/documentacao/perfis-permissoes/administrador) — controle total do sistema
+Veja também [Avaliador](/documentacao/perfis-permissoes/avaliador), [Gerente](/documentacao/perfis-permissoes/gerente) e [Administrador](/documentacao/perfis-permissoes/administrador).

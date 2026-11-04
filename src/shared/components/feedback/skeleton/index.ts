@@ -58,3 +58,14 @@ export { default as BaseSkeletonContainer } from "./container/BaseSkeletonContai
 
 
 export { default as SkeletonTabBar } from "./tab-bar/SkeletonTabBar";
+
+/**
+ * Grid de stat cards em skeleton (mesmo layout do StatCardGrid).
+ */
+export { default as SkeletonStatCardGrid } from "./stats/SkeletonStatCardGrid";
+
+/**
+ * Skeleton base de página (stats + blocos + lista/grid) para o carregamento
+ * inicial dos dados básicos. Usar com `useInitialLoading`.
+ */
+export { default as PageSkeleton } from "./page/PageSkeleton";

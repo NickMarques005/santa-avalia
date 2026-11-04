@@ -1,15 +1,13 @@
 import type { IconType } from "react-icons";
 import {
-  FaClipboardCheck,
+  FaClipboardList,
   FaFolderOpen,
   FaCalendarDays,
   FaRankingStar,
 } from "react-icons/fa6";
+import images from "@/shared/utils/ui/images/images";
 import type { ReportType } from "../types/report.types";
 
-// Apresentação por tipo de relatório usada pelos pontos de entrada (seção de
-// relatórios do pós-evento) e pelo painel de geração — compartilhada pra os
-// dois nunca divergirem de texto/ícone. Cor/label ficam em TYPE_CONFIG.
 export const REPORT_TYPE_DESCRIPTIONS: Record<ReportType, string> = {
   evaluation: "Relatório individual das avaliações realizadas.",
   project: "Relatório consolidado por projeto.",
@@ -18,10 +16,18 @@ export const REPORT_TYPE_DESCRIPTIONS: Record<ReportType, string> = {
 };
 
 export const REPORT_TYPE_FILLED_ICON: Record<ReportType, IconType> = {
-  evaluation: FaClipboardCheck,
+  evaluation: FaClipboardList,
   project: FaFolderOpen,
   event: FaCalendarDays,
   comparative: FaRankingStar,
+};
+
+// Ilustração do card da biblioteca por tipo (sem URL, o card cai no ícone do tipo).
+export const REPORT_TYPE_ILLUSTRATION: Record<ReportType, string | undefined> = {
+  evaluation: images.report_images.report_type_evaluation_illustration,
+  project: images.report_images.report_type_project_illustration,
+  event: images.report_images.report_type_event_illustration,
+  comparative: images.report_images.report_type_comparative_illustration,
 };
 
 // progress/RDN-reports-postevento.md §2 — conteúdo mandatório de cada tipo

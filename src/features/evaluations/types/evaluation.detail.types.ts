@@ -4,6 +4,7 @@ import { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evalu
 import { Project, ProjectGroupMember } from "@/features/projects/types/project.types";
 import { Occurrence } from "@/shared/types/features/period/period.types";
 import { Evaluation } from "./evaluation.types";
+import type { EventStatus } from "@/features/events/types/event.structure.types";
 
 // Resumo leve do evento — só o que o popover/timer da avaliação precisa,
 // não a EventLiveData inteira (evita acoplar o bundle de avaliação ao
@@ -12,6 +13,8 @@ export interface EvaluationEventSummary {
   id: string;
   name: string;
   slug?: string;
+  // Só um evento `in_progress` conta como "em andamento": é quando a tela de avaliação entra na room dele.
+  status?: EventStatus | null;
   // Usada como fundo do card de evento do EvaluationInfoPopover.
   imageUrl?: string | null;
   // Janela geral do evento (todas as sessões) — usada pelo card de evento do
@@ -31,9 +34,43 @@ export interface EvaluationAssignedEvaluatorSummary extends FormAssignedEvaluato
   hasCompleted: boolean;
 }
 
+// Janela da sessão do vínculo — informativa; quem decide se pode editar é `edit`.
+export type EvaluationAvailabilityReason = "before_session" | "after_session";
+
+export interface EvaluationAvailability {
+  open: boolean;
+  reason: EvaluationAvailabilityReason | null;
+  sessionStartsAt: string | null;
+  sessionEndsAt: string | null;
+}
+
+// "O avaliador pode editar/enviar AGORA?" — a MESMA decisão do autosave (servidor). `null` para quem só está
+// vendo a avaliação de outro avaliador (gestão). `code` é um `ErrorCode` de edição (EVALUATION_NOT_EDITABLE, …).
+export interface EvaluationEditState {
+  allowed: boolean;
+  code: string | null;
+  message: string | null;
+  details: Record<string, unknown> | null;
+}
+
+export interface EvaluationViewer {
+  // O usuário logado é o avaliador desta avaliação.
+  isEvaluator: boolean;
+  // Tem canManageEvaluations (vê motivo de descarte, pesos e todos os avaliadores).
+  canManage: boolean;
+  // Pode abrir o resultado consolidado do projeto: gestão, ou o avaliador que enviou a avaliação com o evento terminado
+  // e `evaluation.resultsVisibleToEvaluators` ligado.
+  canViewProjectResult: boolean;
+  // Por que o resultado do projeto está (ou não) aberto: `released` (gestão, ou avaliador liberado), `not_released`
+  // (o evento não compartilha com avaliadores), `after_event_end` (libera quando o evento terminar) e
+  // `needs_submission` (o avaliador ainda não enviou a própria avaliação).
+  projectResultAccess: ProjectResultAccess;
+}
+
+export type ProjectResultAccess = "released" | "not_released" | "after_event_end" | "needs_submission";
+
 // Bundle completo que MakeEvaluationPage/ViewEvaluationPage/EvaluationResultsPage
-// precisam pra renderizar — o formato que um GET .../evaluations/:id
-// "enriquecido" (joins já resolvidos) devolveria no backend real.
+// precisam pra renderizar — `GET /evaluations/:id/detail` (joins já resolvidos no servidor).
 export interface EvaluationDetailBundle {
   evaluation: Evaluation;
   form: Form;
@@ -43,4 +80,7 @@ export interface EvaluationDetailBundle {
   occurrence: Occurrence | null;
   teamMembers: ProjectGroupMember[];
   assignedEvaluators: EvaluationAssignedEvaluatorSummary[];
+  availability: EvaluationAvailability;
+  edit: EvaluationEditState | null;
+  viewer: EvaluationViewer;
 }

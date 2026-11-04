@@ -100,7 +100,12 @@ const SignaturePanel: React.FC<SignaturePanelProps> = ({
           </Button>
 
           <div className={styles.rightActions}>
-            <Button onClick={onClose} size="md">
+            <Button
+              onClick={onClose}
+              size="md"
+              variant={"outline"}
+              scheme={"neutral"}
+            >
               Cancelar
             </Button>
             <Button

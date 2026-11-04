@@ -8,6 +8,7 @@ function NavigationCardToggle<T extends string>({
   isActive,
   onClick,
   theme = "light",
+  size = "default",
 }: NavigationCardToggleProps<T>) {
   const Icon = option.icon;
   const hasIllustration = Boolean(option.illustration);
@@ -19,11 +20,13 @@ function NavigationCardToggle<T extends string>({
       aria-selected={isActive}
       className={clsx(styles.card, isActive && styles.cardActive)}
       data-theme={theme}
+      data-size={size}
       style={{ "--card-color": option.color } as React.CSSProperties}
       onClick={onClick}
     >
       <div className={styles.textBlock}>
         <span className={styles.label}>{option.label}</span>
+        {option.count !== undefined && <span className={styles.count}>{option.count}</span>}
       </div>
 
       {hasIllustration ? (

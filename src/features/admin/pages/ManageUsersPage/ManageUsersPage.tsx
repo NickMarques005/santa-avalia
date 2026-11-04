@@ -1,7 +1,8 @@
 import React, { useMemo } from "react";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./ManageUsersPage.module.scss";
-import ManageUsersHeader from "./components/ManageUsersHeader/ManageUsersHeader";
+import AdminManageHeader from "@/features/admin/components/AdminManageHeader";
+import { FaCircleCheck, FaClock, FaUsers, FaUsersGear } from "react-icons/fa6";
 import ManageUsersControls from "./components/ManageUsersControls/ManageUsersControls";
 import {
   getManageUsersColumns,
@@ -139,12 +140,15 @@ const ManageUsersPage: React.FC = () => {
     <>
       <ScreenFrame withBody={false}>
         <div className={styles.usersContainer}>
-          <ManageUsersHeader
+          <AdminManageHeader
             title="Gerenciar Usuários"
             subtitle="Gerencie e monitore todos os usuários da plataforma"
-            totalUsers={stats.total}
-            activeUsers={stats.active}
-            awaitingApprovalUsers={stats.awaitingApproval}
+            icon={FaUsersGear}
+            stats={[
+              { key: "total", icon: FaUsers, value: stats.total, label: "Total", tone: "indigo" },
+              { key: "active", icon: FaCircleCheck, value: stats.active, label: "Ativos", tone: "success" },
+              { key: "pending", icon: FaClock, value: stats.awaitingApproval, label: "Pendentes", tone: "amber" },
+            ]}
           />
 
           <div className={styles.contentBox}>

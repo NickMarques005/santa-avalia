@@ -2,7 +2,10 @@ import React from "react";
 import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
 import { MultipleChoiceBuilderFieldProps } from "./types";
 import BuilderEditableOptions from "../_editable-fields/BuilderEditableOptions";
-import { ChoiceOptionItem } from "@/features/form/types/form-question-config.types";
+import {
+  ChoiceOptionItem,
+  QuestionOptionsConfig,
+} from "@/features/form/types/form-question-config.types";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 
 const MultipleChoiceBuilderField: React.FC<MultipleChoiceBuilderFieldProps> = ({
@@ -15,6 +18,10 @@ const MultipleChoiceBuilderField: React.FC<MultipleChoiceBuilderFieldProps> = ({
   themeColor,
 }) => {
   const { updateQuestion } = useBuilderFormActions();
+
+  const handleOptionsConfigChange = (optionsConfig: QuestionOptionsConfig) => {
+    updateQuestion(sectionId, fieldConfig.id, { optionsConfig });
+  };
 
   const handleOptionsChange = (newOptions: ChoiceOptionItem[]) => {
     updateQuestion(sectionId, fieldConfig.id, { options: newOptions });
@@ -33,6 +40,8 @@ const MultipleChoiceBuilderField: React.FC<MultipleChoiceBuilderFieldProps> = ({
       <BuilderEditableOptions
         options={fieldConfig.options ?? []}
         onOptionsChange={handleOptionsChange}
+        optionsConfig={fieldConfig.optionsConfig}
+        onOptionsConfigChange={handleOptionsConfigChange}
         type="radio"
         disabled={false}
         themeColor={themeColor}

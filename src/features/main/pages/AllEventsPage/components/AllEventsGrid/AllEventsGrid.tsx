@@ -6,19 +6,39 @@ import BaseEventCard from "@/features/events/components/_cards/BaseEventCard/Bas
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { mapPublicEventToCardData } from "@/features/main/helpers/public-event-mappers";
+import PublicRequestErrorState from "@/features/main/components/PublicRequestErrorState";
 import images from "@/shared/utils/ui/images/images";
 import { eventViewPath } from "@/features/main/constants/publicEventPaths";
+import clsx from "clsx";
 
 const ROW_HEIGHT = 330;
 
 const AllEventsGrid: React.FC<AllEventsGridProps> = ({
   events,
   isLoading = false,
+  isFetching = false,
+  isError = false,
+  error,
+  onRetry,
   currentPage,
   totalPages,
   onPageChange,
   isSearchActive = false,
 }) => {
+  // Falha sem nada para mostrar (se a lista anterior segue na tela, ela continua visível).
+  if (isError && events.length === 0 && !isLoading) {
+    return (
+      <div className={styles.gridWrapper}>
+        <PublicRequestErrorState
+          error={error}
+          subject="os eventos"
+          onRetry={() => onRetry?.()}
+          isRetrying={isFetching}
+        />
+      </div>
+    );
+  }
+
   const emptyComponent = isSearchActive ? (
     <EmptyStateFallback
       title="Nenhum resultado encontrado"
@@ -42,7 +62,7 @@ const AllEventsGrid: React.FC<AllEventsGridProps> = ({
   );
 
   return (
-    <div className={styles.gridWrapper}>
+    <div className={clsx(styles.gridWrapper, isFetching && !isLoading && styles.fetching)}>
       <BaseGrid
         items={events}
         renderCard={(event, index) => (
@@ -50,10 +70,11 @@ const AllEventsGrid: React.FC<AllEventsGridProps> = ({
             key={event.id ?? index}
             event={mapPublicEventToCardData(event)}
             index={index}
-            to={eventViewPath(event.name, event.id)}
+            to={eventViewPath(event.slug)}
           />
         )}
         initialLoading={isLoading}
+        reloadLoading={isFetching && !isLoading}
         isEmpty={events.length === 0}
         emptyComponent={emptyComponent}
         minCardWidth={220}

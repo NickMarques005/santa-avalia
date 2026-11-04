@@ -25,6 +25,7 @@ const STATUS_LABELS: Partial<Record<string, string>> = {
   draft: "Rascunho",
   upcoming: "Em breve",
   in_progress: "Em andamento",
+  closed: "Encerrado",
   completed: "Concluído",
   cancelled: "Cancelado",
 };

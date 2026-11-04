@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import styles from "./CurrentEventLiveMyEvaluationsPage.module.scss";
 import LiveEventHeader from "@/features/events/components/LiveEventHeader";
 import CheckboxRow from "@/shared/components/controls/toggle/checkbox/CheckboxRow/CheckboxRow";
+import OpenAssignmentsSection from "./components/OpenAssignmentsSection";
 import OccurrenceEvaluationGroupList from "../CurrentEventLiveEvaluationsPage/components/OccurrenceEvaluationGroupList/OccurrenceEvaluationGroupList";
 import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
 import { useLiveEventEvaluationGroups } from "@/features/events/hooks/live";
@@ -27,7 +28,7 @@ const CurrentEventLiveMyEvaluationsPage: React.FC = () => {
     <div className={styles.container}>
       <LiveEventHeader
         title="Minhas Avaliações"
-        description="Sessões e projetos que foram designados a você"
+        description="Sessões e projetos designados a você, e os projetos abertos a qualquer avaliador"
       >
         <CheckboxRow
           id="hide-ended-sessions-mine"
@@ -37,12 +38,13 @@ const CurrentEventLiveMyEvaluationsPage: React.FC = () => {
         />
       </LiveEventHeader>
 
+      {event?.id && event.permissions.canGrade && <OpenAssignmentsSection eventId={event.id} />}
+
       {!isLoading && (
         <OccurrenceEvaluationGroupList
           groups={allGroups}
           currentUserId={user?.id}
           canGrade={!!event?.permissions.canGrade}
-          canManageResources={!!event?.permissions.canManageResources}
           hideEnded={hideEnded}
         />
       )}

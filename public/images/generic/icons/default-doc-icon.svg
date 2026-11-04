@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Documento Word">
+  <path d="M14 4h26l12 12v42a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#fff" stroke="#2b579a" stroke-width="2"/>
+  <path d="M40 4v12h12" fill="#dbe6f7" stroke="#2b579a" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="4" y="26" width="34" height="22" rx="3" fill="#2b579a"/>
+  <path d="M10 31l3.2 12 3.3-9 3.3 9L23 31" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 34h8M42 40h8M18 54h24" stroke="#9db5dc" stroke-width="2" stroke-linecap="round"/>
+</svg>

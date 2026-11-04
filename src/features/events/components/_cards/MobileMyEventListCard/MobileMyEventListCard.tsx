@@ -4,6 +4,7 @@ import styles from "./MobileMyEventListCard.module.scss";
 import { MobileMyEventListCardProps } from "./types";
 import images from "@/shared/utils/ui/images/images";
 import MyEventCardDropdown from "../shared/MyEventCardDropdown";
+import MyEventStatusAction from "../shared/MyEventStatusAction";
 import ManageMyEventInlineFloatingPanel from "@/features/events/components/ManageMyEventInlineFloatingPanel";
 import CardLink from "@/shared/components/controls/toggle/link/CardLink";
 import AppEventStatusBadge from "@/shared/components/primitives/badge/AppEventStatusBadge";
@@ -13,7 +14,6 @@ import {
   LuUsers,
   LuPencil,
   LuClipboardList,
-  LuCalendar,
 } from "react-icons/lu";
 import { TbAlertTriangleFilled, TbHistory } from "react-icons/tb";
 import {
@@ -55,15 +55,11 @@ const MobileMyEventListCard: React.FC<MobileMyEventListCardProps> = ({
           onClick={(e) => e.stopPropagation()}
         >
           {event.isPublished ? (
-            <div
-              className={clsx(styles.actionIcon, styles.actionIconStatic)}
-            >
-              <LuCalendar
-                size={14}
-                color="currentColor"
-                aria-label="Ver evento público"
-              />
-            </div>
+            <MyEventStatusAction
+              event={event}
+              iconSize={14}
+              className={clsx(styles.actionIcon, styles.actionIconClickable)}
+            />
           ) : (
             <button
               type="button"

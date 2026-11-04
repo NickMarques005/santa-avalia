@@ -1,26 +1,34 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import EvaluationsOverviewHeader from "./components/EvaluationsOverviewHeader";
-import EvaluationOverviewStats from "./components/EvaluationOverviewStats";
+import EvaluationsOverviewDashboard from "./components/EvaluationsOverviewDashboard";
 import ContinueEvaluationsSection from "./components/ContinueEvaluationsSection";
 import EvaluationsOverviewControls from "./components/EvaluationsOverviewControls";
 import EvaluationsRenderer from "./components/EvaluationsRenderer";
+import LiveEvaluationsBanner from "./components/LiveEvaluationsBanner";
 import { useEvaluationsOverviewControls } from "./hooks/useEvaluationsOverviewControls";
 import { useEvaluationsOverviewActions } from "./hooks/useEvaluationsOverviewActions";
-import {
-  useEvaluationsOverviewFeed,
-  type FetchEvaluationsOverviewSummary,
-} from "./hooks/useEvaluationsOverviewFeed";
-import { generateMockEvaluations } from "@/features/evaluations/mocks/evaluationListMockData";
 import { useEvaluationsOverviewBehavior } from "./hooks/useEvaluationOverviewBehavior";
-import { mockEvaluationOverviewSummary } from "../../mocks/evaluationOverviewMockData";
-import { mockMyActiveEvaluations } from "../../mocks/activeEvaluationMockData";
+import { useGetMyEvaluations } from "@/features/evaluations/services/useGetMyEvaluations.api";
+import { useGetEvaluationsOverviewBanner } from "@/features/evaluations/services/useGetEvaluationsOverview.api";
+import { toActiveEvaluationItem } from "@/features/evaluations/helpers/evaluationListMapper.helpers";
+import PageSkeleton from "@/shared/components/feedback/skeleton/page/PageSkeleton";
+import { useInitialLoading } from "@/shared/hooks/loading/useInitialLoading";
 import ScreenContent from "@/shared/components/composition/screen/ScreenFrame/ScreenContent";
 import useEvaluationNavigation from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
+import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
+import type { EvaluationOverviewBannerItem } from "@/features/evaluations/types/evaluation.overview.types";
+import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
 
 const EVALUATIONS_PAGE_SIZE = 20;
+// "Continue de onde parou": as mais recentes entre as em andamento.
+const CONTINUE_SECTION_LIMIT = 12;
 
 const EvaluationsOverviewPage: React.FC = () => {
+  // Fonte única da página: as avaliações do usuário (API real). Filtros, ordenação, contagens e o resumo do topo são
+  // calculados sobre essa mesma lista, no cliente.
+  const feed = useGetMyEvaluations();
+
   const {
     localEvaluations,
     isRefreshing,
@@ -28,9 +36,11 @@ const EvaluationsOverviewPage: React.FC = () => {
     debouncedSearch,
     onSearchChange,
     refresh,
-  } = useEvaluationsOverviewBehavior(
-    useMemo(() => generateMockEvaluations(), []),
-  );
+  } = useEvaluationsOverviewBehavior({
+    evaluations: feed.evaluations,
+    isRefreshing: feed.isFetching,
+    onRefresh: feed.refetch,
+  });
 
   const {
     statusFilter,
@@ -48,31 +58,50 @@ const EvaluationsOverviewPage: React.FC = () => {
     filteredEvaluations,
   } = useEvaluationsOverviewControls(localEvaluations, debouncedSearch);
 
-  // TODO: substituir por um service real (fetchEvaluationsOverviewSummary)
-  // quando estiver pronto — só troca essa função, o hook e o resto da
-  // página não mudam.
-  const fetchSummaryMock = useCallback<FetchEvaluationsOverviewSummary>(
-    async (filters) => {
-      await new Promise((resolve) => setTimeout(resolve, 400));
-      void filters; // mock ignora filtros por ora
-      return mockEvaluationOverviewSummary;
-    },
-    [],
+  const continueItems = useMemo(
+    () =>
+      localEvaluations
+        .filter(
+          (evaluation) =>
+            evaluation.status === "in_progress" && !evaluation.discarded,
+        )
+        .sort(
+          (a, b) =>
+            new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
+        )
+        .slice(0, CONTINUE_SECTION_LIMIT)
+        .map(toActiveEvaluationItem),
+    [localEvaluations],
   );
-
-  const {
-    summary,
-    isLoading: isSummaryLoading,
-    refetch: refetchSummary,
-  } = useEvaluationsOverviewFeed({
-    filters: { eventIds: eventFilter, period: periodFilter },
-    fetchSummary: fetchSummaryMock,
-  });
 
   const { handleExportCSV, handleGenerateReport, handleViewStats } =
     useEvaluationsOverviewActions({ filteredEvaluations });
 
-  const { navigateToMakeEvaluation, navigateToViewEvaluation } = useEvaluationNavigation();
+  const { navigateToMakeEvaluation, navigateToViewEvaluation } =
+    useEvaluationNavigation();
+  const { navigateToEventLiveRoot, navigateToEventView } = useEventNavigation();
+
+  // Banner: eventos em andamento / recém-encerrados / prestes a começar — agregado de todos os avaliadores (API).
+  const banner = useGetEvaluationsOverviewBanner();
+  const bannerItems = banner.data?.items;
+  // Só habilita o "Ver pendentes" onde o usuário tem avaliações abertas (o filtro age sobre a lista dele).
+  const pendingEventIds = useMemo(
+    () =>
+      new Set(
+        localEvaluations
+          .filter((e) => (e.status === "available" || e.status === "overdue" || e.status === "in_progress") && !e.discarded)
+          .map((e) => e.eventId),
+      ),
+    [localEvaluations],
+  );
+
+  // "Ver pendentes": isola o evento e mostra as abertas (as ainda não iniciadas primeiro, senão as em andamento).
+  const handleViewPending = (item: EvaluationOverviewBannerItem) => {
+    const hasStatus = (status: EvaluationStatus) =>
+      localEvaluations.some((e) => e.eventId === item.eventId && e.status === status && !e.discarded);
+    setEventFilter([item.eventId]);
+    setStatusFilter(hasStatus("overdue") ? "overdue" : hasStatus("available") ? "available" : "in_progress");
+  };
 
   const [page, setPage] = useState(0);
   useEffect(
@@ -93,27 +122,44 @@ const EvaluationsOverviewPage: React.FC = () => {
     [filteredEvaluations, page],
   );
 
+  const isInitialLoading = useInitialLoading(feed, banner);
+
   const hasActiveFilters =
     statusFilter !== "all" ||
     periodFilter !== "any" ||
     eventFilter.length > 0 ||
     Boolean(debouncedSearch);
 
-  const handleRefreshAll = () => {
-    refresh();
-    refetchSummary();
-  };
+  if (isInitialLoading) {
+    return (
+      <ScreenFrame bodyVariant="custom">
+        <EvaluationsOverviewHeader />
+        <ScreenContent>
+          <PageSkeleton sections={[96, 380, 48]} content="list" />
+        </ScreenContent>
+      </ScreenFrame>
+    );
+  }
 
   return (
     <ScreenFrame bodyVariant="custom">
       <EvaluationsOverviewHeader />
       <ScreenContent>
-        {summary && <EvaluationOverviewStats summary={summary} />}
+        <LiveEvaluationsBanner
+          items={bannerItems ?? []}
+          pendingEventIds={pendingEventIds}
+          onViewPending={handleViewPending}
+          onViewEvent={(item) =>
+            item.phase === "in_progress" ? navigateToEventLiveRoot(item.eventId) : navigateToEventView(item.eventId)
+          }
+        />
+
+        <EvaluationsOverviewDashboard />
 
         <ContinueEvaluationsSection
-          items={mockMyActiveEvaluations}
+          items={continueItems}
           onResume={(item) => navigateToMakeEvaluation(item.id)}
-          onViewAll={() => setStatusFilter("paused")}
+          onViewAll={() => setStatusFilter("in_progress")}
         />
 
         <EvaluationsOverviewControls
@@ -132,8 +178,8 @@ const EvaluationsOverviewPage: React.FC = () => {
           totalCount={localEvaluations.length}
           view={view}
           onViewChange={setView}
-          onRefresh={handleRefreshAll}
-          isRefreshing={isRefreshing || isSummaryLoading}
+          onRefresh={refresh}
+          isRefreshing={isRefreshing}
           onExportCSV={handleExportCSV}
           onGenerateReport={handleGenerateReport}
           onViewStats={handleViewStats}
@@ -143,7 +189,7 @@ const EvaluationsOverviewPage: React.FC = () => {
           view={view}
           evaluations={pageEvaluations}
           hasActiveFilters={hasActiveFilters}
-          isLoading={isRefreshing}
+          isLoading={feed.isLoading}
           currentPage={page + 1}
           totalPages={totalPages}
           onPageChange={(next) => setPage(next - 1)}

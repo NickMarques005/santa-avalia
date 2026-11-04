@@ -6,6 +6,7 @@ import { activityFilterIconMap } from "@/features/activities/constants/activity-
 import PillFilterGroup from "@/shared/components/filter/PillFilterGroup";
 
 const chipScopes: EventActivityScope[] = [
+  "event-info",
   "project",
   "evaluation",
   "report",

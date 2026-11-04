@@ -38,6 +38,7 @@ export function useCreateReportShareLink(
     }),
     onSuccess: (data, variables, ...rest) => {
       queryClient.invalidateQueries({ queryKey: ["reports", "status", variables.reportId] });
+      queryClient.invalidateQueries({ queryKey: ["reports", "shares", variables.reportId] });
       (options?.onSuccess as (...args: unknown[]) => unknown)?.(data, variables, ...rest);
     },
   });

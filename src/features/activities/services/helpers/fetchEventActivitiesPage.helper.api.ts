@@ -17,7 +17,7 @@ export async function fetchEventActivitiesPage({
   limit,
   extraQuery,
 }: FetchEventActivitiesPageArgs): Promise<PaginatedResult<EventActivity>> {
-  const { scope, search, sort, unreadOnly, startDate, endDate } = extraQuery ?? {};
+  const { scope, feed, search, sort, unreadOnly, startDate, endDate } = extraQuery ?? {};
 
   return fetchPagination<EventActivity>({
     endpoint: ACTIVITY_ENDPOINTS.EVENT_LIST(eventId),
@@ -25,6 +25,7 @@ export async function fetchEventActivitiesPage({
       page: pageParam,
       limit,
       scope: scope && scope !== "all" ? scope : undefined,
+      feed,
       search: search || undefined,
       sort,
       unreadOnly: unreadOnly || undefined,

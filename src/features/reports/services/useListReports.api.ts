@@ -2,13 +2,15 @@ import { useQuery, keepPreviousData, UseQueryResult } from "@tanstack/react-quer
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { REPORT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { PaginatedResult } from "@/shared/types/api/pagination.types";
-import type { ReportItem, ReportListSort, ReportType } from "@/features/reports/types/report.types";
+import type { ReportFormatType, ReportItem, ReportListOrigin, ReportListSort, ReportType } from "@/features/reports/types/report.types";
 
 export interface UseListReportsParams {
   page?: number;
   limit?: number;
   eventId?: string;
   type?: ReportType;
+  format?: ReportFormatType;
+  origin?: ReportListOrigin;
   search?: string;
   sort?: ReportListSort;
   enabled?: boolean;
@@ -27,6 +29,8 @@ export function useListReports({
   limit = 20,
   eventId,
   type,
+  format,
+  origin,
   search,
   sort,
   enabled = true,
@@ -39,6 +43,8 @@ export function useListReports({
       limit,
       eventId: eventId ?? null,
       type: type ?? null,
+      format: format ?? null,
+      origin: origin ?? null,
       search: search ?? null,
       sort: sort ?? null,
     },
@@ -49,7 +55,7 @@ export function useListReports({
     queryFn: () =>
       fetchPagination<ReportItem>({
         endpoint: REPORT_ENDPOINTS.LIST,
-        query: { page, limit, eventId, type, search: search || undefined, sort },
+        query: { page, limit, eventId, type, format, origin, search: search || undefined, sort },
       }),
     placeholderData: keepPreviousData,
     enabled,

@@ -22,6 +22,7 @@ const STATUS_CONFIG = {
   published: { label: "Publicados", color: "#22c55e" },
   draft: { label: "Rascunhos", color: "#f59e0b" },
   archived: { label: "Arquivados", color: "#d4d4d8" },
+  closed: { label: "Encerrados", color: "#64748b" },
 } as const;
 
 interface StatusTooltipProps {

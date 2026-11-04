@@ -1,6 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import Button from "@/shared/components/controls/toggle/button/Button";
+import { LuLock } from "react-icons/lu";
 import styles from "./EventManagementActionCard.module.scss";
 import { EventManagementActionCardProps } from "./types";
 
@@ -17,6 +18,7 @@ const EventManagementActionCard: React.FC<EventManagementActionCardProps> = ({
   title,
   titleAdornment,
   description,
+  lockedReason,
   actionLabel,
   onAction,
   loading = false,
@@ -37,6 +39,7 @@ const EventManagementActionCard: React.FC<EventManagementActionCardProps> = ({
   }
 
   const buttonProps = BUTTON_PROPS_BY_VARIANT[variant];
+  const isDisabled = disabled || !!lockedReason;
 
   return (
     <div className={styles.cardWrapper}>
@@ -44,7 +47,7 @@ const EventManagementActionCard: React.FC<EventManagementActionCardProps> = ({
         className={clsx(
           styles.card,
           styles[`variant-${variant}`],
-          disabled && styles.cardDisabled,
+          isDisabled && styles.cardDisabled,
         )}
       >
         {variant === "action" && <div className={styles.raysLayer} aria-hidden />}
@@ -59,6 +62,12 @@ const EventManagementActionCard: React.FC<EventManagementActionCardProps> = ({
             {titleAdornment}
           </div>
           <p className={styles.description}>{description}</p>
+          {lockedReason && (
+            <p className={styles.lockedReason}>
+              <LuLock size={14} aria-hidden />
+              {lockedReason}
+            </p>
+          )}
         </div>
 
         <div className={styles.actionWrap}>
@@ -67,7 +76,7 @@ const EventManagementActionCard: React.FC<EventManagementActionCardProps> = ({
             variant={buttonProps.variant}
             onClick={onAction}
             loading={loading}
-            disabled={disabled}
+            disabled={isDisabled}
             className={styles.customButton}
           >
             {actionLabel}

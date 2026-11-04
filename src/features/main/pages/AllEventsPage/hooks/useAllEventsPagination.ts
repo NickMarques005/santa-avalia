@@ -1,5 +1,4 @@
-import { useMemo } from "react";
-import { PublicEventItem } from "@/features/events/types/event.item.types";
+import { useEffect } from "react";
 import { useSearchParam } from "@/shared/hooks/params/useSearchParam";
 import { numberParam } from "@/shared/lib/params/search-params.serializers";
 import { MAIN_LAYOUT_SCROLL_ID } from "@/shared/constants/layout/scroll.constants";
@@ -8,38 +7,33 @@ export const ITEMS_PER_PAGE = 20;
 
 const pageParam = numberParam(1);
 
+/** Página atual (?page=N). Lida ANTES da query (vai como `page`); o total só chega depois, em `useAllEventsPagination`. */
+export const useAllEventsPageParam = (): number => useSearchParam("page", pageParam)[0];
+
 export interface UseAllEventsPaginationReturn {
+  /** Página atual (?page=N) — vai direto como `page` da API. */
   currentPage: number;
   totalPages: number;
-  paginatedEvents: PublicEventItem[];
   handlePageChange: (page: number) => void;
 }
 
 /**
- * Paginação derivada da URL (?page=N).
- * resetPage não é mais necessário — os outros hooks já limpam ?page ao mudar filtros.
- *
- * Para migrar para paginação via API: remover paginatedEvents e usar currentPage
- * diretamente como parâmetro da chamada ao backend.
+ * Paginação server-side derivada da URL (?page=N).
+ * `total` vem da API (`result.total`; `undefined` enquanto a 1ª página não chegou). Os outros hooks já
+ * limpam ?page ao mudar filtros, então não há resetPage aqui.
  */
 export function useAllEventsPagination(
-  events: PublicEventItem[],
+  total: number | undefined,
   itemsPerPage = ITEMS_PER_PAGE
 ): UseAllEventsPaginationReturn {
   const [currentPage, setPage] = useSearchParam("page", pageParam);
 
-  const totalPages = useMemo(
-    () => Math.max(1, Math.ceil(events.length / itemsPerPage)),
-    [events.length, itemsPerPage]
-  );
+  const totalPages = Math.max(1, Math.ceil((total ?? 0) / itemsPerPage));
 
-  // Garante que currentPage nunca ultrapasse totalPages
-  const safePage = Math.min(currentPage, totalPages);
-
-  const paginatedEvents = useMemo(() => {
-    const start = (safePage - 1) * itemsPerPage;
-    return events.slice(start, start + itemsPerPage);
-  }, [events, safePage, itemsPerPage]);
+  // ?page fora do intervalo (link antigo, lista que encolheu) ⇒ volta à primeira página.
+  useEffect(() => {
+    if (total !== undefined && currentPage > totalPages) setPage(1);
+  }, [total, currentPage, totalPages, setPage]);
 
   const handlePageChange = (page: number) => {
     setPage(page);
@@ -48,10 +42,5 @@ export function useAllEventsPagination(
       ?.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  return {
-    currentPage: safePage,
-    totalPages,
-    paginatedEvents,
-    handlePageChange,
-  };
+  return { currentPage, totalPages, handlePageChange };
 }

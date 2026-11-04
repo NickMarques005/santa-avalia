@@ -1,0 +1,91 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  min-width: 0;
+  padding: 0.9rem 1.1rem;
+  background: #fff;
+  border: 1px solid #e3eaf5;
+  border-radius: 16px;
+
+  @include is-mobile-down {
+    padding: 0.75rem;
+  }
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+// A trilha rola na horizontal quando a pasta é funda, em vez de quebrar o layout.
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  color: #94a3b8;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.crumb {
+  padding: 0.15rem 0.3rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: #64748b;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #eef2f8;
+    color: #1e293b;
+  }
+
+  // Pasta atual (e o "Início" quando já está nele): texto, não link.
+  &:disabled {
+    color: #1e293b;
+    font-weight: 600;
+    cursor: default;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  @include is-laptop-down {
+    width: 100%;
+  }
+}
+
+.search {
+  flex: 1 1 220px;
+  min-width: 0;
+
+  > div {
+    width: 100%;
+  }
+}
+
+.select {
+  min-width: 140px;
+
+  @include is-tablet-down {
+    flex: 1 1 140px;
+  }
+}

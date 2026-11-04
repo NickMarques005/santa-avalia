@@ -14,6 +14,13 @@ export interface UserStaticPopups {
   };
 }
 
+// Último aceite dos Termos de Uso e da Política de Privacidade
+export interface UserLegalAcceptance {
+  termsVersion: string | null;
+  privacyVersion: string | null;
+  acceptedAt: string | null; // ISO
+}
+
 export interface UserData {
   id: string;
   uid: string;
@@ -22,6 +29,8 @@ export interface UserData {
   email: string;
   role: UserRole;
   isEmailVerified?: boolean;
+  /** Perfil privado: terceiros só veem nome, @username e foto. */
+  isProfilePrivate?: boolean;
   status: AppUserStatus;
   provider?: ProviderId;
   avatar?: string;
@@ -30,6 +39,7 @@ export interface UserData {
   updatedAt?: string;
   deletedAt?: string;
   staticPopups?: UserStaticPopups;
+  legal?: UserLegalAcceptance;
 }
 
 export interface AppUser {

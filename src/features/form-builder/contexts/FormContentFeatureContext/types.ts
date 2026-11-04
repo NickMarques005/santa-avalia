@@ -63,6 +63,11 @@ export interface FormContentFeatureContextValue {
   isImageFeatureActive: (itemId: string, feature: FormImageFeature) => boolean;
   toggleImageFeature: (itemId: string, feature: FormImageFeature) => void;
   getAvailableImageFeatures: () => ActionDropdownOption<FormImageFeature>[];
+
+  // Vídeo (mesmas features do bloco de imagem)
+  getActiveVideoFeatures: (itemId: string) => FormImageFeature[];
+  toggleVideoFeature: (itemId: string, feature: FormImageFeature) => void;
+  getAvailableVideoFeatures: () => ActionDropdownOption<FormImageFeature>[];
 }
 
 export interface FormContentFeatureProviderProps {

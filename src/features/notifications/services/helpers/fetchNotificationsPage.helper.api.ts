@@ -26,6 +26,8 @@ interface FetchNotificationsPageArgs {
   limit: number;
   categoryFilter?: NotificationCategoryFilter;
   readFilter?: NotificationReadFilter;
+  // Painel de um evento: só os avisos daquele evento (inclui os do andamento).
+  eventId?: string;
 }
 
 export async function fetchNotificationsPage({
@@ -33,6 +35,7 @@ export async function fetchNotificationsPage({
   limit,
   categoryFilter,
   readFilter,
+  eventId,
 }: FetchNotificationsPageArgs): Promise<NotificationPaginatedResult> {
   // Constrói query params — backend recebe types[] e isRead
   const query: Record<string, string | number | boolean | undefined> = {
@@ -40,9 +43,9 @@ export async function fetchNotificationsPage({
     limit,
   };
 
-  console.log("Fetch notifications page with params:", { pageParam, limit, categoryFilter, readFilter });
+  if (eventId) query.eventId = eventId;
 
-  if (categoryFilter && categoryFilter !== "all") {
+  if (!eventId && categoryFilter && categoryFilter !== "all") {
     query.types = CATEGORY_FILTER_TYPE_MAP[categoryFilter].join(",");
   }
 

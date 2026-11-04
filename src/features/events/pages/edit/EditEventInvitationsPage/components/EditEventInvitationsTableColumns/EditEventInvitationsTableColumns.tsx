@@ -14,6 +14,8 @@ interface EditEventInvitationsTableColumnsParams {
   onReject: (invitation: EventInvitation) => void;
   onCancel: (invitation: EventInvitation) => void;
   onResend: (invitation: EventInvitation) => void;
+  // Evento terminado: aceitar e reenviar ficam de fora (o backend também recusa); recusar e cancelar seguem.
+  locked?: boolean;
   // Presença de objeto (opcional) — quem mais está com o menu de ações desta
   // linha aberto agora, indexado por invitationId (ver RDN §4: indicador,
   // nunca lock).
@@ -26,6 +28,7 @@ export const getEditEventInvitationsTableColumns = ({
   onReject,
   onCancel,
   onResend,
+  locked = false,
   entriesByTarget,
   onActionsOpenChange,
 }: EditEventInvitationsTableColumnsParams): GridColDef<EventInvitation>[] => {
@@ -113,11 +116,11 @@ export const getEditEventInvitationsTableColumns = ({
 
         const actions = isRequest
           ? [
-              { label: "Aceitar", value: "accept", variant: "default" as const },
+              ...(locked ? [] : [{ label: "Aceitar", value: "accept", variant: "default" as const }]),
               { label: "Recusar", value: "reject", variant: "danger" as const },
             ]
           : [
-              { label: "Reenviar", value: "resend", variant: "default" as const },
+              ...(locked ? [] : [{ label: "Reenviar", value: "resend", variant: "default" as const }]),
               { label: "Cancelar convite", value: "cancel", variant: "danger" as const },
             ];
 

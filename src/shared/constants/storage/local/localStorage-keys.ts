@@ -1,10 +1,8 @@
 export const LocalStorageKeys = {
-  PREFERRED_THEME: "preferred_theme",
   PERSISTED_FORMS: "persisted_forms",
   ONBOARDING_SEEN: "onboarding_seen",
   PREFERRED_LOCALE: "preferred_locale",
   USER_SETTINGS: "user_settings",
-  USER_THEME: 'user-theme',
   FORM_PREVIEW_DRAFT: 'form-preview-draft',
   FORM_PREVIEW_RESULT: 'form-preview-result',
 } as const;

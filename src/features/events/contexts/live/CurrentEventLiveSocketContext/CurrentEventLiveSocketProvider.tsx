@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQueryClient, type InfiniteData } from "@tanstack/react-query";
 import { useSocket } from "@/app/contexts/global/app/realtime/SocketContext";
+import { useEventRoom } from "@/app/contexts/global/app/realtime/EventRoomContext";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useRouteToast } from "@/shared/hooks/toast/useRouteToast";
@@ -8,6 +9,7 @@ import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavi
 import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
 import { getLifecycleToastMessage } from "@/features/events/helpers/eventLifecycleToast.helper";
 import {
+  applyEvaluationSummariesToBoardPages,
   applyEvaluationSummariesToGroups,
   hasLiveProgressChanged,
   mergeLiveLifecycle,
@@ -23,6 +25,7 @@ import {
   type LiveEvaluationGroupsQueryData,
   type LiveEventQueryData,
 } from "@/features/events/services/live";
+import type { LiveEvaluationsPage } from "@/features/events/types/event.live.evaluation.types";
 import type { EventSocketUpdatePayload } from "@/features/events/types/event.update.types";
 import type { EventPresenceUpdatePayload } from "@/features/events/types/event.presence.types";
 import type { EventProgressSocketPayload } from "@/features/events/types/event.live.progress.types";
@@ -38,15 +41,17 @@ const REFRESH_WINDOW_MS = 2000;
 const ALERTS_REFRESH_WINDOW_MS = 10_000;
 
 // Segmentos (posição 3 da queryKey sob `liveEventKey`) das listagens que dependem do andamento das avaliações.
-const LIVE_LIST_SEGMENTS = new Set(["evaluation-groups", "projects", "active-evaluations", "alerts"]);
+const LIVE_LIST_SEGMENTS = new Set(["evaluation-groups", "evaluations", "projects", "active-evaluations", "alerts", "activities"]);
 
 interface PendingRefresh {
   lists: boolean;
   active: boolean;
+  // só a aba Avaliações (paginada): os totais por sessão/projeto vêm do servidor e não são recalculados no cache
+  board: boolean;
   shell: boolean;
 }
 
-const NO_REFRESH: PendingRefresh = { lists: false, active: false, shell: false };
+const NO_REFRESH: PendingRefresh = { lists: false, active: false, board: false, shell: false };
 
 // Assina a room event:{id} do modo live e mantém o cache da casca (`useGetLiveEvent`) e das listagens em dia
 // sem depender de refetch:
@@ -58,6 +63,7 @@ const NO_REFRESH: PendingRefresh = { lists: false, active: false, shell: false }
 // Ao reconectar, tudo é recarregado — eventos perdidos na queda não deixam o live defasado.
 export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProviderProps> = ({ children }) => {
   const { socket } = useSocket();
+  const { joinEventRoom } = useEventRoom();
   const { user } = useUser();
   const queryClient = useQueryClient();
   const { success } = useRequestToast();
@@ -93,8 +99,9 @@ export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProv
         queryKey: baseKey,
         predicate: (query) => LIVE_LIST_SEGMENTS.has(String(query.queryKey[3])),
       });
-    } else if (pending.active) {
-      queryClient.invalidateQueries({ queryKey: [...baseKey, "active-evaluations"] });
+    } else {
+      if (pending.active) queryClient.invalidateQueries({ queryKey: [...baseKey, "active-evaluations"] });
+      if (pending.board) queryClient.invalidateQueries({ queryKey: [...baseKey, "evaluations"] });
     }
     if (pending.shell) queryClient.invalidateQueries({ queryKey: baseKey, exact: true });
   }, [cacheEventId, queryClient]);
@@ -105,6 +112,7 @@ export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProv
       pendingRef.current = {
         lists: current.lists || !!what.lists,
         active: current.active || !!what.active,
+        board: current.board || !!what.board,
         shell: current.shell || !!what.shell,
       };
       if (!timerRef.current) timerRef.current = setTimeout(flushRefresh, REFRESH_WINDOW_MS);
@@ -127,10 +135,8 @@ export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProv
     const baseKey = liveEventKey(cacheEventId);
     lastProgressAtRef.current = null;
 
-    const subscribe = () => socket.emit("subscribeEvent", roomEventId);
-    // rooms não sobrevivem a reconexão — reinscreve sempre que o socket reconectar
-    subscribe();
-    socket.on("connect", subscribe);
+    // a inscrição (e a reinscrição ao reconectar) é do EventRoomProvider, compartilhada com a tela de avaliação
+    const leaveRoom = joinEventRoom(roomEventId);
 
     // eventos emitidos durante a queda não voltam — recarrega tudo ao reconectar
     const handleReconnect = () => queryClient.invalidateQueries({ queryKey: baseKey });
@@ -182,6 +188,15 @@ export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProv
         },
         applyToGroups,
       );
+      queryClient.setQueriesData<InfiniteData<LiveEvaluationsPage>>(
+        { queryKey: [...baseKey, "evaluations"] },
+        (old) => {
+          if (!old) return old;
+          const result = applyEvaluationSummariesToBoardPages(old.pages, summaries);
+          becameInProgress = becameInProgress || result.becameInProgress;
+          return result.pages === old.pages ? old : { ...old, pages: result.pages };
+        },
+      );
       queryClient.setQueriesData<LiveActiveEvaluationsQueryData>(
         { queryKey: [...baseKey, "active-evaluations"] },
         (old) => {
@@ -193,7 +208,7 @@ export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProv
       // Autosave (~1,5 s por avaliador): as linhas já foram atualizadas acima; só uma avaliação que ACABOU de
       // ficar em andamento muda a lista "em andamento agora" e pede recarga.
       if (payload.subType === "evaluation_answers_saved") {
-        if (becameInProgress) scheduleRefresh({ active: true });
+        if (becameInProgress) scheduleRefresh({ active: true, board: true });
         return;
       }
 
@@ -261,12 +276,11 @@ export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProv
     socket.on("event:update", handleUpdate);
 
     return () => {
-      socket.off("connect", subscribe);
       socket.io?.off("reconnect", handleReconnect);
       socket.off("event:update", handleUpdate);
       socket.off("presence:update", handlePresence);
       socket.off("event:progress", handleProgress);
-      socket.emit("unsubscribeEvent", roomEventId);
+      leaveRoom();
       if (timerRef.current) {
         clearTimeout(timerRef.current);
         timerRef.current = null;
@@ -277,7 +291,7 @@ export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProv
       }
       pendingRef.current = NO_REFRESH;
     };
-  }, [socket, cacheEventId, roomEventId, queryClient, scheduleRefresh, scheduleAlertsRefresh]);
+  }, [socket, joinEventRoom, cacheEventId, roomEventId, queryClient, scheduleRefresh, scheduleAlertsRefresh]);
 
   const value = useMemo(() => ({ onlineCount: event?.activeNowCount ?? 0 }), [event?.activeNowCount]);
 

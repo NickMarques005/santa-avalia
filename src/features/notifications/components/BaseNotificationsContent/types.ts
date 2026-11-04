@@ -7,6 +7,9 @@ import {
 
 export interface BaseNotificationsContentProps {
   onClose?: () => void;
+  // Painel de um evento (live): título próprio e sem as categorias (todos os avisos são do evento).
+  title?: string;
+  showCategoryFilter?: boolean;
   // Dados
   notifications: NotificationData<NotificationType>[];
   isLoading: boolean;

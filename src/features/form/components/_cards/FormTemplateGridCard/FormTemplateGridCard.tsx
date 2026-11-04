@@ -28,6 +28,7 @@ const FormTemplateGridCard: React.FC<FormTemplateGridCardProps> = ({
   return (
     <div
       className={clsx(styles.card, className)}
+      data-hover-reveal-root
       onClick={() => onOpen?.(formTemplate)}
       role="button"
       tabIndex={0}

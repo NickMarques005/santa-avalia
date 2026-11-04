@@ -62,7 +62,7 @@ const LiveSessionsControlBar: React.FC<LiveSessionsControlBarProps> = ({
                     onClick={() => onSelectDay(index)}
                   >
                     <span className={styles.dayTabLabel}>
-                      {formatSessionsDayTabLabel(day, index, now)}
+                      {formatSessionsDayTabLabel(day, now)}
                     </span>
                     <span className={styles.dayTabDate}>
                       {formatSessionsDayTabDate(day)}

@@ -2,16 +2,26 @@ import React from "react";
 import clsx from "clsx";
 import styles from "./EvaluationCard.module.scss";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
-import CustomBadge from "@/shared/components/primitives/badge/CustomBadge";
+import Button from "@/shared/components/controls/toggle/button/Button/Button";
+import GenericProgressBar from "@/shared/components/feedback/progress-bar/GenericProgressBar";
 import {
   LuFolder,
+  LuTrophy,
+  LuClipboardList,
   LuCalendar,
+  LuCalendarClock,
+  LuClock,
   LuExternalLink,
   LuFileChartColumn,
-  LuUser,
+  LuPlay,
+  LuEye,
+  LuPencil,
+  LuClockAlert,
 } from "react-icons/lu";
-import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
-import { useEvaluationStatusLabel } from "@/features/evaluations/hooks/useEvaluationStatusLabel";
+import { TbStar } from "react-icons/tb";
+import type { IconType } from "react-icons";
+import { formatDateCustom, formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
+import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 import type { BaseEvaluationItem } from "@/features/evaluations/types/evaluation.item.types";
 import { getEvaluationDueInfo } from "../../../helpers/evaluationDue.helpers";
 import { getEventColorTint } from "@/features/tasks/constants/eventTaskColorPalette.constants";
@@ -19,10 +29,13 @@ import {
   getGradeTone,
   gradeToneColors,
 } from "../../../constants/evaluationGradeTone.config";
-import { TbStar } from "react-icons/tb";
-import { evaluationStatusColors } from "../../../constants/evaluationStatusColor.config";
+import {
+  NO_GRADE_LABEL,
+  formatFinalGrade,
+  hasFinalGrade,
+} from "@/shared/utils/points/formatFinalGrade";
 
-type ActionValue = "open" | "view_rubric" | "export_one";
+type ActionValue = "open" | "export_one";
 
 export interface EvaluationCardProps {
   evaluation: BaseEvaluationItem;
@@ -31,6 +44,8 @@ export interface EvaluationCardProps {
   onExportOne?: (evaluation: BaseEvaluationItem) => void;
 }
 
+const PROGRESS_COLOR = "#c8102e";
+
 const EvaluationCard: React.FC<EvaluationCardProps> = ({
   evaluation,
   variant = "grid",
@@ -38,65 +53,183 @@ const EvaluationCard: React.FC<EvaluationCardProps> = ({
   onExportOne,
 }) => {
   const status = evaluation.status ?? "not_evaluated";
-  const statusLabel = useEvaluationStatusLabel(status);
-  const statusColors = evaluationStatusColors[status];
   const eventTint = getEventColorTint(evaluation.eventId);
   const dueInfo = getEvaluationDueInfo(evaluation);
-  const gradeTone = getGradeTone(evaluation.finalGrade, status);
-  const gradeColors = gradeToneColors[gradeTone];
-  const isPending = status === "paused" || status === "in_progress";
-  const isUnscored =
-    status === "not_evaluated" ||
-    status === "no_show" ||
-    status === "available";
-  const gradeLabel = isPending
-    ? "Em avaliação"
-    : isUnscored
-      ? "Não avaliada"
-      : evaluation.finalGrade?.toFixed(1);
+  const isCompleted = status === "completed";
+  const isScheduled = status === "scheduled";
+  const hasGrade = isCompleted && hasFinalGrade(evaluation.finalGrade);
+  const gradeColors =
+    gradeToneColors[
+      getGradeTone(evaluation.finalGrade, status, evaluation.finalPercentage)
+    ];
+
+  const total = evaluation.questionsTotal ?? 0;
+  const answered = isCompleted
+    ? total
+    : Math.min(evaluation.answeredCount ?? 0, total);
+  const progressPct = total > 0 ? (answered / total) * 100 : 0;
+
+  // Só o que dá para fazer agora ganha o botão cheio; o resto é secundário para não virar um bloco vermelho na lista.
+  const cta: {
+    label: string;
+    icon: IconType;
+    variant: "filled" | "outline" | "ghost";
+    scheme?: "neutral";
+  } =
+    status === "in_progress"
+      ? { label: "Continuar avaliação", icon: LuPencil, variant: "filled" }
+      : status === "available" || status === "overdue"
+        ? { label: "Iniciar avaliação", icon: LuPlay, variant: "filled" }
+        : isScheduled
+          ? { label: "Ver detalhes", icon: LuEye, variant: "outline" }
+          : isCompleted
+            ? { label: "Ver avaliação", icon: LuEye, variant: "outline" }
+            : {
+                label: "Abrir avaliação",
+                icon: LuExternalLink,
+                variant: "ghost",
+                scheme: "neutral",
+              };
 
   const handleSelect = (value: ActionValue) => {
     if (value === "open") onClick?.(evaluation);
     if (value === "export_one") onExportOne?.(evaluation);
-    if (value === "view_rubric") console.log("Ver rubrica", evaluation.id);
   };
 
-  const actionsDropdown = (
+  const renderActions = (overMedia: boolean) => (
     <div onClick={(e) => e.stopPropagation()}>
       <ActionDropdown<ActionValue>
         iconOnly
         ariaLabel="Mais ações"
-        buttonVariant="outline"
-        buttonScheme="neutral"
+        buttonVariant="filled"
+        buttonScheme="white"
         radius="circle"
         buttonSize="sm"
         showChevron={false}
+        toggleDropdownClassName={overMedia ? styles.glassToggle : undefined}
         onSelect={handleSelect}
         actions={[
-          { label: "Abrir avaliação", value: "open", icon: LuExternalLink },
-          {
-            label: "Ver rubrica",
-            value: "view_rubric",
-            icon: LuFileChartColumn,
-          },
-          {
-            label: "Exportar esta avaliação",
-            value: "export_one",
-            icon: LuFileChartColumn,
-          },
+          { label: "Ver detalhes", value: "open", icon: LuExternalLink },
+          ...(onExportOne
+            ? [
+                {
+                  label: "Exportar esta avaliação",
+                  value: "export_one" as const,
+                  icon: LuFileChartColumn,
+                },
+              ]
+            : []),
         ]}
       />
     </div>
   );
 
-  const gradeBadge = (
-    <span
-      className={clsx(
-        styles.gradeBadge,
-        (isPending || isUnscored) && styles.gradeBadgeNeutral,
+  // Identidade do formulário: cor do tema + se pontua ou é só coleta de respostas.
+  const hasScoring = evaluation.hasScoring;
+  const formBadge =
+    evaluation.formThemeColor || hasScoring !== undefined ? (
+      <span
+        className={styles.formBadge}
+        title={`Formulário ${hasScoring ? "com pontuação" : "apenas para coleta de respostas"}`}
+      >
+        {evaluation.formThemeColor && (
+          <span
+            className={styles.formDot}
+            style={{ background: getThemeColor(evaluation.formThemeColor) }}
+            aria-hidden="true"
+          />
+        )}
+        {hasScoring !== undefined &&
+          (hasScoring ? (
+            <>
+              <LuTrophy size={12} aria-hidden="true" />
+              Pontuação
+            </>
+          ) : (
+            <>
+              <LuClipboardList size={12} aria-hidden="true" />
+              Coleta
+            </>
+          ))}
+      </span>
+    ) : null;
+
+  // Sem imagem do projeto: bloco vermelho com o ícone de projeto, em vez de um cinza liso.
+  const image = (
+    <div className={styles.imageWrapper}>
+      {evaluation.projectImageUrl ? (
+        <img
+          src={evaluation.projectImageUrl}
+          alt=""
+          loading="lazy"
+          className={styles.image}
+        />
+      ) : (
+        <div className={styles.fallback}>
+          <TbStar className={styles.fallbackStar1} aria-hidden="true" />
+          <TbStar className={styles.fallbackStar2} aria-hidden="true" />
+          <span className={styles.fallbackIconWrap}>
+            <LuFolder aria-hidden="true" />
+          </span>
+        </div>
       )}
+    </div>
+  );
+
+  const projectRow = (
+    <div className={styles.contextRow}>
+      <LuFolder size={14} className={styles.contextIcon} aria-hidden="true" />
+      <span
+        className={clsx(styles.contextText, styles.projectText)}
+        title={evaluation.projectName}
+      >
+        {evaluation.projectName}
+      </span>
+    </div>
+  );
+
+  const eventRow = evaluation.eventName ? (
+    <div className={styles.contextRow}>
+      <LuCalendar
+        size={14}
+        className={styles.contextIcon}
+        style={{ color: eventTint.text }}
+        aria-hidden="true"
+      />
+      <span
+        className={clsx(styles.contextText, styles.eventText)}
+        title={evaluation.eventName}
+      >
+        {evaluation.eventName}
+      </span>
+    </div>
+  ) : null;
+
+  const progress =
+    total > 0 && !isScheduled ? (
+      <div
+        className={styles.progressRow}
+        title={`${answered} de ${total} questões respondidas`}
+      >
+        <GenericProgressBar
+          progress={progressPct}
+          height={4}
+          color={PROGRESS_COLOR}
+          className={styles.progressBar}
+          trackClassName={styles.progressTrack}
+        />
+        <span className={styles.progressLabel}>
+          {answered}/{total}
+        </span>
+      </div>
+    ) : null;
+
+  // Concluída: nota (ou "sem nota"); agendada: quando abre; demais: prazo. A nota nasce do percentual, então o tom é independente da escala.
+  const gradePill = (
+    <span
+      className={clsx(styles.pill, !hasGrade && styles.pillNeutral)}
       style={
-        !isPending && !isUnscored
+        hasGrade
           ? {
               background: gradeColors.bg,
               color: gradeColors.text,
@@ -105,102 +238,108 @@ const EvaluationCard: React.FC<EvaluationCardProps> = ({
           : undefined
       }
     >
-      {gradeLabel}
+      <TbStar size={13} aria-hidden="true" />
+      {hasGrade
+        ? `Nota ${formatFinalGrade(evaluation.finalGrade)}`
+        : NO_GRADE_LABEL}
     </span>
   );
+
+  const indicator = isCompleted ? (
+    evaluation.startedLate ? (
+      <>
+        {gradePill}
+        <span className={clsx(styles.pill, styles.pillNeutral)}>
+          <LuClockAlert size={13} aria-hidden="true" />
+          Enviada com atraso
+        </span>
+      </>
+    ) : (
+      gradePill
+    )
+  ) : status === "overdue" ? (
+    <span className={clsx(styles.pill, styles.due_overdue)}>
+      <LuClockAlert size={13} aria-hidden="true" />
+      {dueInfo.tone === "none" ? "Atrasada" : `Atrasada · ${dueInfo.text}`}
+    </span>
+  ) : isScheduled ? (
+    <span className={clsx(styles.pill, styles.due_scheduled)}>
+      <LuCalendarClock size={13} aria-hidden="true" />
+      {evaluation.scheduledAt
+        ? `Abre em ${formatDateCustom(evaluation.scheduledAt, "dd/MM 'às' HH:mm")}`
+        : "Aguardando abertura"}
+    </span>
+  ) : (
+    <span className={clsx(styles.pill, styles[`due_${dueInfo.tone}`])}>
+      <LuClock size={13} aria-hidden="true" />
+      {dueInfo.text}
+    </span>
+  );
+
+  const updatedAt = (
+    <span className={styles.updatedAt}>
+      {status === "in_progress" ? "Iniciado" : "Atualizado"}{" "}
+      {formatRelativeTimeFromNow(evaluation.updatedAt)}
+    </span>
+  );
+
+  const ctaButton = (
+    <Button
+      variant={cta.variant}
+      scheme={cta.scheme}
+      size="md"
+      leftIcon={cta.icon}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick?.(evaluation);
+      }}
+    >
+      {cta.label}
+    </Button>
+  );
+
+  const open = () => onClick?.(evaluation);
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      open();
+    }
+  };
 
   if (variant === "list") {
     return (
       <div
         className={styles.listCard}
-        onClick={() => onClick?.(evaluation)}
+        onClick={open}
+        onKeyDown={handleKeyDown}
         role="button"
         tabIndex={0}
       >
-        <div className={styles.listIconWrap}>
-          <TbStar size={18} color="#fff" />
-        </div>
+        <div className={styles.listImage}>{image}</div>
 
         <div className={styles.listMain}>
           <div className={styles.listRowTop}>
             <h3 className={styles.listTitle} title={evaluation.title}>
               {evaluation.title}
             </h3>
-            <CustomBadge
-              label={statusLabel}
-              color={statusColors.text}
-              bgColor={statusColors.bg}
-              size="sm"
-              className={styles.listStatusBadge}
-            />
-            <div className={styles.listContextGroup}>
-              <div className={styles.contextRow}>
-                <LuFolder size={13} className={styles.contextIcon} />
-                <span className={styles.listContextText}>
-                  {evaluation.projectName}
-                </span>
-              </div>
-              <div className={styles.contextRow}>
-                <LuCalendar
-                  size={13}
-                  className={styles.contextIcon}
-                  style={{ color: eventTint.text }}
-                />
-                <span
-                  className={styles.listContextText}
-                  style={{ color: eventTint.text }}
-                >
-                  {evaluation.eventName}
-                </span>
-              </div>
-            </div>
+            {formBadge}
           </div>
 
-          <div className={styles.listRowBottom}>
-            <div className={styles.listEvaluator}>
-              <div className={styles.evaluatorAvatar}>
-                {evaluation.evaluator.avatarUrl ? (
-                  <img
-                    src={evaluation.evaluator.avatarUrl}
-                    alt=""
-                    className={styles.evaluatorAvatarImg}
-                  />
-                ) : (
-                  <span className={styles.evaluatorAvatarFallback}>
-                    <LuUser size={12} />
-                  </span>
-                )}
-              </div>
-              <span className={styles.evaluatorName}>
-                {evaluation.evaluator.name}
-              </span>
-            </div>
-
-            <div className={styles.listInlineMeta}>
-              <span className={styles.metaLabel}>Nota</span>
-              {gradeBadge}
-            </div>
-
-            <div className={styles.listInlineMeta}>
-              <span className={styles.metaLabel}>Prazo</span>
-              <span
-                className={clsx(
-                  styles.dueBadge,
-                  styles[`due_${dueInfo.tone}`],
-                )}
-              >
-                {dueInfo.text}
-              </span>
-            </div>
-
-            <span className={styles.listUpdatedAt}>
-              {isPending ? "Iniciado" : "Avaliado"}{" "}
-              {formatRelativeTimeFromNow(evaluation.updatedAt)}
-            </span>
+          <div className={styles.listContext}>
+            {projectRow}
+            {eventRow}
           </div>
+
+          {progress}
         </div>
 
-        {actionsDropdown}
+        <div className={styles.listSide}>
+          {indicator}
+          {updatedAt}
+        </div>
+
+        <div className={styles.listCta}>{ctaButton}</div>
+        {renderActions(false)}
       </div>
     );
   }
@@ -208,92 +347,31 @@ const EvaluationCard: React.FC<EvaluationCardProps> = ({
   return (
     <div
       className={styles.card}
-      onClick={() => onClick?.(evaluation)}
+      onClick={open}
+      onKeyDown={handleKeyDown}
       role="button"
       tabIndex={0}
     >
-      <div className={styles.header}>
-        <div className={styles.iconWrap}>
-          <TbStar size={26} color="#fff" />
-        </div>
-
-        <div className={styles.titleBlock}>
-          <h3 className={styles.title} title={evaluation.title}>
-            {evaluation.title}
-          </h3>
-          <CustomBadge
-            label={statusLabel}
-            color={statusColors.text}
-            bgColor={statusColors.bg}
-            size="sm"
-            className={styles.statusBadge}
-          />
-        </div>
-
-        {actionsDropdown}
+      <div className={styles.media}>
+        {image}
+        {formBadge && <div className={styles.mediaBadge}>{formBadge}</div>}
+        <div className={styles.mediaActions}>{renderActions(true)}</div>
       </div>
 
-      <hr className={styles.divider} />
+      <h3 className={styles.title} title={evaluation.title}>
+        {evaluation.title}
+      </h3>
+
+      {indicator}
 
       <div className={styles.body}>
-        <div className={styles.contextRow}>
-          <LuFolder size={13} className={styles.contextIcon} />
-          <span className={styles.contextText}>{evaluation.projectName}</span>
-        </div>
-        <div className={styles.contextRow}>
-          <LuCalendar
-            size={13}
-            className={styles.contextIcon}
-            style={{ color: eventTint.text }}
-          />
-          <span
-            className={styles.contextText}
-            style={{ color: eventTint.text }}
-          >
-            {evaluation.eventName}
-          </span>
-        </div>
-
-        <div className={styles.evaluatorRow}>
-          <div className={styles.evaluatorAvatar}>
-            {evaluation.evaluator.avatarUrl ? (
-              <img
-                src={evaluation.evaluator.avatarUrl}
-                alt=""
-                className={styles.evaluatorAvatarImg}
-              />
-            ) : (
-              <span className={styles.evaluatorAvatarFallback}>
-                <LuUser size={12} />
-              </span>
-            )}
-          </div>
-          <span className={styles.evaluatorName}>
-            {evaluation.evaluator.name}
-          </span>
-        </div>
-
-        <div className={styles.metaRow}>
-          <div className={styles.metaCell}>
-            <span className={styles.metaLabel}>Nota final</span>
-            {gradeBadge}
-          </div>
-
-          <div className={styles.metaCell}>
-            <span className={styles.metaLabel}>Prazo</span>
-            <span
-              className={clsx(styles.dueBadge, styles[`due_${dueInfo.tone}`])}
-            >
-              {dueInfo.text}
-            </span>
-          </div>
-        </div>
+        {projectRow}
+        {eventRow}
+        {progress}
+        {isCompleted && updatedAt}
       </div>
 
-      <div className={styles.footer}>
-        {isPending ? "Iniciado" : "Avaliado"}{" "}
-        {formatRelativeTimeFromNow(evaluation.updatedAt)}
-      </div>
+      {ctaButton}
     </div>
   );
 };

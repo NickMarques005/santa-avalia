@@ -72,6 +72,7 @@ export function useMyFormsService({
   return {
     forms: flattenPages(formsQuery.data),
     counts,
+    statusCounts: formsQuery.data?.pages[0]?.meta?.statusCounts,
     total,
     fetchNextPage: formsQuery.fetchNextPage,
     hasNextPage: Boolean(formsQuery.hasNextPage),

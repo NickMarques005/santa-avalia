@@ -113,7 +113,7 @@ export const useFormFlatMapping = (forms: FormWithSections[]) => {
   // Helper: contar itens por tipo de conteúdo
   const countContentByType = (
     formId: string,
-    contentType: "question" | "title-description" | "image"
+    contentType: "question" | "title-description" | "image" | "video"
   ): number => {
     return allMappedItems.filter(
       (item) =>

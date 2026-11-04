@@ -1,0 +1,67 @@
+.panelInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.selectionCount {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.footerError {
+  margin: 0;
+  font-size: 13px;
+  color: #b91c1c;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 24px;
+}
+
+.resultItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.03);
+  font-size: 13px;
+}
+
+.resultItemError {
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+}
+
+.resultHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.resultTitle {
+  font-weight: 600;
+  color: #333;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultWarning {
+  color: #7a5b00;
+}
+
+@include is-tablet-small-down {
+  .results {
+    padding: 16px 20px;
+  }
+}

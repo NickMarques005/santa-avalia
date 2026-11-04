@@ -7,6 +7,7 @@ import type { FormAssignedEvaluator } from "@/features/form/types/form-assigned-
 import type { EventMember } from "@/features/events/types/event.types";
 import type { EventSession } from "@/features/events/types/edit/session/event-session.types";
 import type { EventPeriod } from "@/shared/types/features/period/period.types";
+import { DEFAULT_OPEN_EVALUATORS_LIMIT } from "@/features/form/constants/openEvaluatorsLimit.constants";
 import { getEvaluatorsOutsideWindow } from "@/features/events/helpers/session/evaluatorScheduleConsistency.helper";
 
 function extractErrorMessage(error: unknown, fallback: string): string {
@@ -36,6 +37,8 @@ export interface UseEditFormAssignmentBehaviorParams {
   projectId: string | null;
   assignment: FormAssignment | null;
   isPublished: boolean;
+  // Evento encerrado/cancelado: o backend recusa qualquer edição de vínculo de projeto publicado.
+  isEventClosed?: boolean;
   onDone: () => void;
   // Sessão à qual este vínculo já está designado (se houver) e período do
   // evento — usados só pra validar o scheduledAt de cada avaliador (ver
@@ -45,15 +48,16 @@ export interface UseEditFormAssignmentBehaviorParams {
 }
 
 // Edição de 1 FormAssignment já existente — accessMode/relativeWeight/
-// gradedEvaluators (com scheduledAt individual por avaliador). Bloqueado
-// (form inteiro desabilitado) se o projeto já está publicado — RDN
-// FormAssignment: editar exige Project.isPublished === false pelo fluxo
-// normal (o backend também recusa com 409; o gate aqui só evita a chamada).
+// gradedEvaluators (com scheduledAt individual por avaliador). Com o projeto
+// publicado só o peso relativo fica travado (estrutura da nota); horário,
+// avaliadores e modo seguem editáveis enquanto o evento não encerrou. O
+// backend decide de verdade (409/400); os gates daqui só evitam a chamada.
 export function useEditFormAssignmentBehavior({
   eventId,
   projectId,
   assignment,
   isPublished,
+  isEventClosed = false,
   onDone,
   session = null,
   period = null,
@@ -62,6 +66,9 @@ export function useEditFormAssignmentBehavior({
 
   const [accessMode, setAccessMode] = useState<"restricted" | "open">(
     assignment?.accessMode ?? "restricted",
+  );
+  const [openEvaluatorsLimit, setOpenEvaluatorsLimit] = useState<string>(
+    String(assignment?.openEvaluatorsLimit ?? DEFAULT_OPEN_EVALUATORS_LIMIT),
   );
   const [restrictedToSessionPeriod, setRestrictedToSessionPeriod] = useState<boolean>(
     assignment?.restrictedToSessionPeriod ?? true,
@@ -79,6 +86,7 @@ export function useEditFormAssignmentBehavior({
   // nenhuma outra validação bloqueando o botão.
   const [initialSnapshot, setInitialSnapshot] = useState(() => ({
     accessMode: assignment?.accessMode ?? "restricted",
+    openEvaluatorsLimit: String(assignment?.openEvaluatorsLimit ?? DEFAULT_OPEN_EVALUATORS_LIMIT),
     restrictedToSessionPeriod: assignment?.restrictedToSessionPeriod ?? true,
     relativeWeight: assignment?.relativeWeight != null ? String(assignment.relativeWeight) : "",
     evaluators: new Map((assignment?.gradedEvaluators ?? []).map((e) => [e.userId, e])),
@@ -89,6 +97,7 @@ export function useEditFormAssignmentBehavior({
   useEffect(() => {
     const nextAccessMode = assignment?.accessMode ?? "restricted";
     const nextRestrictedToSessionPeriod = assignment?.restrictedToSessionPeriod ?? true;
+    const nextOpenEvaluatorsLimit = String(assignment?.openEvaluatorsLimit ?? DEFAULT_OPEN_EVALUATORS_LIMIT);
     const nextRelativeWeight =
       assignment?.relativeWeight != null ? String(assignment.relativeWeight) : "";
     const nextEvaluators = new Map(
@@ -96,11 +105,13 @@ export function useEditFormAssignmentBehavior({
     );
 
     setAccessMode(nextAccessMode);
+    setOpenEvaluatorsLimit(nextOpenEvaluatorsLimit);
     setRestrictedToSessionPeriod(nextRestrictedToSessionPeriod);
     setRelativeWeight(nextRelativeWeight);
     setEvaluators(nextEvaluators);
     setInitialSnapshot({
       accessMode: nextAccessMode,
+      openEvaluatorsLimit: nextOpenEvaluatorsLimit,
       restrictedToSessionPeriod: nextRestrictedToSessionPeriod,
       relativeWeight: nextRelativeWeight,
       evaluators: nextEvaluators,
@@ -158,8 +169,15 @@ export function useEditFormAssignmentBehavior({
   );
   const isScheduleInconsistent = scheduleIssues.length > 0;
 
+  // Limite só vale no modo aberto: inteiro de 1 a 100, e nunca abaixo de quem já está no vínculo.
+  const limitNumber = Number(openEvaluatorsLimit);
+  const isOpenLimitInvalid =
+    accessMode === "open" &&
+    (!Number.isInteger(limitNumber) || limitNumber < 1 || limitNumber > 100 || limitNumber < evaluators.size);
+
   const isDirty =
     accessMode !== initialSnapshot.accessMode ||
+    (accessMode === "open" && openEvaluatorsLimit !== initialSnapshot.openEvaluatorsLimit) ||
     restrictedToSessionPeriod !== initialSnapshot.restrictedToSessionPeriod ||
     relativeWeight !== initialSnapshot.relativeWeight ||
     evaluators.size !== initialSnapshot.evaluators.size ||
@@ -169,9 +187,17 @@ export function useEditFormAssignmentBehavior({
     });
 
   const submit = async () => {
-    if (!eventId || !projectId || !assignment || isPublished) return;
+    if (!eventId || !projectId || !assignment || isEventClosed) return;
     if (isRestrictedWithoutEvaluators) {
       error("Modo restrito exige ao menos um avaliador designado.");
+      return;
+    }
+    if (isOpenLimitInvalid) {
+      error(
+        evaluators.size > 0 && limitNumber < evaluators.size
+          ? `O limite não pode ser menor que os ${evaluators.size} avaliadores já no vínculo.`
+          : "Informe um limite de avaliadores entre 1 e 100.",
+      );
       return;
     }
     if (isScheduleInconsistent) {
@@ -191,8 +217,10 @@ export function useEditFormAssignmentBehavior({
         assignmentId: assignment.id,
         payload: {
           accessMode,
+          ...(accessMode === "open" ? { openEvaluatorsLimit: limitNumber } : {}),
           restrictedToSessionPeriod,
-          relativeWeight: relativeWeight.trim() === "" ? null : Number(relativeWeight),
+          // Publicado: o peso relativo nem vai no payload (o backend recusa mudança).
+          ...(isPublished ? {} : { relativeWeight: relativeWeight.trim() === "" ? null : Number(relativeWeight) }),
           gradedEvaluators: Array.from(evaluators.values()).map((e) => ({
             userId: e.userId,
             scheduledAt: e.scheduledAt,
@@ -209,6 +237,9 @@ export function useEditFormAssignmentBehavior({
   return {
     accessMode,
     setAccessMode,
+    openEvaluatorsLimit,
+    setOpenEvaluatorsLimit,
+    isOpenLimitInvalid,
     restrictedToSessionPeriod,
     setRestrictedToSessionPeriod,
     relativeWeight,

@@ -14,6 +14,8 @@ export interface CreateFormAssignmentDto {
   formId: string;
   gradedEvaluators?: GradedEvaluatorDto[];
   accessMode?: "restricted" | "open";
+  // Teto de avaliadores num vínculo aberto (1–100; o servidor assume 10 se omitido).
+  openEvaluatorsLimit?: number;
   restrictedToSessionPeriod?: boolean;
   relativeWeight?: number | null;
 }

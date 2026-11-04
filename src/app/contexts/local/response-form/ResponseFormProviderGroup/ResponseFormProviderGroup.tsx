@@ -18,6 +18,8 @@ import { FormProgressBarProvider } from "../FormProgressBarContext";
 import { AutoSaveProvider } from "../AutoSaveContext";
 import { SubmitConfirmationProvider } from "../SubmitConfirmationContext";
 import { ResponseFormResultProvider } from "../ResponseFormResultContext";
+import { ActiveSectionsGate } from "./ActiveSectionsGate";
+import { resolveGradeMode, resolveMaxScore } from "@/shared/lib/scoring/gradeMode";
 
 /**
  * ResponseFormProviderGroup
@@ -34,6 +36,7 @@ export const ResponseFormProviderGroup: React.FC<ResponseFormProviderGroupProps>
   isPreview = false,
   initialResponses,
   initialScoringData,
+  initialGeneralComment,
   onAutoSave,
   autoSaveDebounceMs = 1500,
   clearAutoSave,
@@ -54,14 +57,18 @@ export const ResponseFormProviderGroup: React.FC<ResponseFormProviderGroupProps>
         <ResponseScoringDataProvider
           initialScoringData={initialScoringData}
         >
-          {/* 4. Embaralhamento determinístico de questões */}
+          {/* 3.1 Lógica condicional: daqui para baixo só existe o que o respondente vê (seções percorridas, perguntas visíveis) */}
+          <ActiveSectionsGate sections={sections}>
+          {(activeSections) => (
+          /* 4. Embaralhamento determinístico de questões */
           <QuestionShuffleProvider
-            sections={sections}
+            sections={activeSections}
+            logicSections={sections}
             isEnabled={features.shuffleQuestions}
             seed={shuffleSeed}
           >
             {/* 5. Ação ao fim de seção */}
-            <FormSectionEndActionProvider sections={sections}>
+            <FormSectionEndActionProvider sections={activeSections}>
               {/* 6. Cálculos de scoring derivados — consome contexts 1 e 2 */}
               <ResponseScoringCalculationsProvider
                 formId={formId}
@@ -77,21 +84,21 @@ export const ResponseFormProviderGroup: React.FC<ResponseFormProviderGroupProps>
                   isPreview={isPreview}
                 >
                   {/* 8. Validação de campos obrigatórios */}
-                  <ResponseFormValidationProvider sections={sections}>
+                  <ResponseFormValidationProvider sections={activeSections}>
 
                     {/* 9. Numeração de questões */}
                     <QuestionNumberingProvider
-                      sections={sections}
+                      sections={activeSections}
                       isEnabled={features.showQuestionNumbers}
                     >
                       {/* 10. Paginação one-question-per-page */}
                       <QuestionPaginationProvider
-                        sections={sections}
+                        sections={activeSections}
                         isEnabled={features.oneQuestionPerPage}
                       >
                         {/* 11. Barra de progresso de seção */}
                         <FormProgressBarProvider
-                          sections={sections}
+                          sections={activeSections}
                           isEnabled={features.showSectionProgress}
                         >
                           {/* 12. Auto-save com debounce — consome responses via context */}
@@ -109,6 +116,10 @@ export const ResponseFormProviderGroup: React.FC<ResponseFormProviderGroupProps>
                                 formId={formId}
                                 sections={sections}
                                 isPreview={isPreview}
+                                gradeMode={resolveGradeMode(formSettings)}
+                                maxScore={resolveMaxScore(formSettings)}
+                                generalCommentEnabled={formSettings.evaluation?.allowGeneralComment !== false}
+                                initialGeneralComment={initialGeneralComment}
                                 clearAutoSave={clearAutoSave}
                                 markAsSaved={markAsSaved}
                               >
@@ -124,6 +135,8 @@ export const ResponseFormProviderGroup: React.FC<ResponseFormProviderGroupProps>
               </ResponseScoringCalculationsProvider>
             </FormSectionEndActionProvider>
           </QuestionShuffleProvider>
+          )}
+          </ActiveSectionsGate>
         </ResponseScoringDataProvider>
       </ResponseFormDataProvider >
     </ResponseFormResultProvider>

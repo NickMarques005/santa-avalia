@@ -2,6 +2,7 @@ import React from "react";
 import { LuCheck, LuPencil, LuSearch, LuSettings2 } from "react-icons/lu";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import EventPermissionGate from "@/features/events/components/EventPermissionGate";
+import SessionClipboardChip from "../SessionClipboardChip";
 import styles from "./SessionsToolbar.module.scss";
 import { SessionsToolbarProps } from "./types";
 
@@ -10,6 +11,7 @@ import { SessionsToolbarProps } from "./types";
 // toolbar não a renderiza mais.
 const SessionsToolbar: React.FC<SessionsToolbarProps> = ({
   isEditMode,
+  structureLocked = false,
   onToggleEditMode,
   onOpenSidebar,
   onOpenSettings,
@@ -30,7 +32,8 @@ const SessionsToolbar: React.FC<SessionsToolbarProps> = ({
       </div>
 
       <div className={styles.actions}>
-        {isEditMode && (
+        <SessionClipboardChip />
+        {isEditMode && !structureLocked && (
           <Button
             leftIcon={LuSearch}
             variant="outline"

@@ -1,64 +1,135 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import { useParams } from "react-router-dom";
 import clsx from "clsx";
+import { LuX } from "react-icons/lu";
 import styles from "./EvaluationResultsPage.module.scss";
-import { useGetEvaluationDetail } from "@/features/evaluations/services/evaluationDetail.service";
-import {
-  useGetConsolidatedResult,
-  useGetFormAssignmentEvaluations,
-  useDiscardEvaluation,
-} from "@/features/evaluations/services/evaluationConsolidation.service";
-import { LIVE_EVALUATORS } from "@/features/events/mocks/live/liveEventFixtures";
+import { useGetEvaluationDetail } from "@/features/evaluations/services/useGetEvaluationDetail.api";
+import { useGetConsolidatedResult } from "@/features/evaluations/services/useGetConsolidatedResult.api";
+import { useGetProjectResult } from "@/features/evaluations/services/useGetEventResults.api";
+import { useManageEvaluation } from "@/features/evaluations/services/useManageEvaluation.api";
 import FormBuilderLoaderBox from "@/shared/components/feedback/loader/FormBuilderLoaderBox";
-import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import images from "@/shared/utils/ui/images/images";
+import { SkeletonBox } from "@/shared/components/feedback/skeleton";
+import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
+import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
+import FormInputField from "@/shared/components/controls/input/FormInputField";
 import { EvaluationPageHeader } from "@/features/evaluations/components/_shared/EvaluationPageHeader";
+import { EvaluationStateNotice } from "@/features/evaluations/components/_shared/EvaluationStateNotice";
+import {
+  RESULTS_LOAD_ERROR_VIEW,
+  resolveEvaluationLoadError,
+  resolveEvaluatorResultsState,
+  resolveNoCompletedEvaluationsState,
+} from "@/features/evaluations/helpers/evaluationStateView";
 import ConsolidatedScoreSummary from "./components/ConsolidatedScoreSummary";
 import PerEvaluatorBreakdown from "./components/PerEvaluatorBreakdown";
+import FormResultsFallback from "./components/FormResultsFallback";
+import EvaluatorProjectResultCard from "./components/EvaluatorProjectResultCard";
 import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
-import { DEFAULT_FORM_SETTINGS } from "@/features/form/types/form-settings.types";
 import useEvaluationNavigation from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
-
-const EVALUATOR_ROLE_LABELS: Record<string, string> = {
-  avaliador: "Avaliador",
-  organizador: "Organizador",
-};
+import { requestToastService } from "@/resources/toast/requestToastService";
+import getRequestErrorMessage from "@/shared/utils/server/getServerResponseErrorMessage";
+import stripApiErrorPrefix from "@/shared/utils/server/stripApiErrorPrefix";
+import type { ConsolidatedEntry, EvaluatorProjectResult } from "@/features/evaluations/types/evaluation.consolidation.types";
 
 const EvaluationResultsPage: React.FC = () => {
   const { evaluationId } = useParams<{ evaluationId: string }>();
-  const { data: bundle, isLoading: isBundleLoading } =
-    useGetEvaluationDetail(evaluationId);
+  const {
+    data: bundle,
+    isLoading: isBundleLoading,
+    error: bundleError,
+    refetch: refetchBundle,
+  } = useGetEvaluationDetail(evaluationId);
+  const { navigateToViewEvaluation } = useEvaluationNavigation();
+  const { run: manageEvaluation, pendingVars } = useManageEvaluation();
 
-  const formAssignmentId = bundle?.formAssignment.id;
-  const round = bundle?.evaluation.round ?? 1;
+  // Round exibido: o desta avaliação até a pessoa escolher outro.
+  const [selectedRound, setSelectedRound] = useState<number | undefined>(
+    undefined,
+  );
+  const [discardTarget, setDiscardTarget] = useState<ConsolidatedEntry | null>(
+    null,
+  );
+  const [discardReason, setDiscardReason] = useState("");
+
+  const canManage = bundle?.viewer.canManage ?? false;
+  const eventId = bundle?.evaluation.eventId ?? undefined;
+  const round = selectedRound ?? bundle?.evaluation.round;
 
   const {
-    data: consolidatedResult,
+    data: consolidated,
     isLoading: isConsolidatedLoading,
+    error: consolidatedError,
     refetch: refetchConsolidated,
-  } = useGetConsolidatedResult(formAssignmentId, round);
-  const { data: evaluations, isLoading: isEvaluationsLoading } =
-    useGetFormAssignmentEvaluations(formAssignmentId, round);
-  const { setDiscarded, isPending } = useDiscardEvaluation();
-  const { navigateToViewEvaluation } = useEvaluationNavigation();
-  const [pendingEvaluationId, setPendingEvaluationId] = React.useState<
-    string | null
-  >(null);
+  } = useGetConsolidatedResult({
+    eventId,
+    projectId: bundle?.project.id,
+    formAssignmentId: bundle?.formAssignment.id,
+    round,
+    enabled: canManage,
+  });
 
-  const handleToggleDiscard = useCallback(
-    async (targetEvaluationId: string, discarded: boolean) => {
-      setPendingEvaluationId(targetEvaluationId);
-      await setDiscarded(targetEvaluationId, discarded);
-      await refetchConsolidated();
-      setPendingEvaluationId(null);
+  // Avaliador (não gestão): resumo do projeto, quando o evento liberou (evaluation.resultsVisibleToEvaluators).
+  const canViewProjectResult = !canManage && (bundle?.viewer.canViewProjectResult ?? false);
+  const {
+    data: projectResult,
+    isLoading: isProjectResultLoading,
+    refetch: refetchProjectResult,
+  } = useGetProjectResult<EvaluatorProjectResult>(eventId, bundle?.project.id, {
+    enabled: canViewProjectResult,
+  });
+
+  const runAction = useCallback(
+    async (
+      entry: ConsolidatedEntry,
+      action: "discard" | "restore",
+      reason?: string,
+    ) => {
+      try {
+        await manageEvaluation({
+          action,
+          evaluationId: entry.evaluationId,
+          eventId,
+          projectId: bundle?.project.id,
+          reason,
+        });
+        requestToastService.success(
+          action === "discard"
+            ? "A avaliação saiu da nota consolidada."
+            : "A avaliação voltou para a nota consolidada.",
+        );
+      } catch (error) {
+        requestToastService.error(
+          stripApiErrorPrefix(getRequestErrorMessage(error)) ||
+            "Não foi possível concluir a ação.",
+        );
+      }
     },
-    [setDiscarded, refetchConsolidated],
+    [manageEvaluation, eventId, bundle?.project.id],
   );
 
-  const isLoading =
-    isBundleLoading || isConsolidatedLoading || isEvaluationsLoading;
+  const handleToggleDiscard = useCallback(
+    (entry: ConsolidatedEntry, discarded: boolean) => {
+      if (discarded) {
+        setDiscardReason("");
+        setDiscardTarget(entry);
+        return;
+      }
+      void runAction(entry, "restore");
+    },
+    [runAction],
+  );
 
-  if (isLoading && !bundle) {
+  const handleConfirmDiscard = useCallback(async () => {
+    if (!discardTarget) return;
+    const target = discardTarget;
+    setDiscardTarget(null);
+    await runAction(target, "discard", discardReason);
+  }, [discardTarget, discardReason, runAction]);
+
+  if (
+    isBundleLoading ||
+    (canManage && isConsolidatedLoading && !consolidated)
+  ) {
     return (
       <FormBuilderLoaderBox
         size={120}
@@ -69,23 +140,13 @@ const EvaluationResultsPage: React.FC = () => {
     );
   }
 
-  if (!bundle || !consolidatedResult) {
-    return (
-      <EmptyStateFallback
-        title="Resultados não encontrados"
-        description="Ainda não há resultados consolidados para esta avaliação."
-        illustrationSrc={
-          images.state_images.illustrations.large_not_found
-        }
-        illustrationAlt="Resultados não encontrados"
-        size="medium"
-      />
-    );
+  if (!bundle) {
+    return <EvaluationStateNotice layout="page" view={resolveEvaluationLoadError(bundleError)} onRetry={refetchBundle} />;
   }
 
   const { evaluation, form } = bundle;
+  const evaluatorResultsState = resolveEvaluatorResultsState(bundle);
   const themeColorHex = getThemeColor(form.theme?.color ?? "blue");
-  const maxScore = (form.settings ?? DEFAULT_FORM_SETTINGS).evaluation.maxScore;
 
   return (
     <div
@@ -104,27 +165,79 @@ const EvaluationResultsPage: React.FC = () => {
 
       <div className={styles.content}>
         <div className={styles.columns}>
-          <ConsolidatedScoreSummary
-            result={consolidatedResult}
-            maxScore={maxScore}
-          />
+          {!canManage ? (
+            // As notas dos outros avaliadores são da organização; o avaliador vê a PRÓPRIA e, se o evento liberou
+            // e já terminou, o resultado (nota e posição) do projeto.
+            <>
+              {evaluatorResultsState ? (
+                <EvaluationStateNotice view={evaluatorResultsState} evaluationId={evaluation.id} />
+              ) : projectResult ? (
+                <EvaluatorProjectResultCard result={projectResult} />
+              ) : isProjectResultLoading ? (
+                <SkeletonBox height={180} radius={16} />
+              ) : (
+                <EvaluationStateNotice view={RESULTS_LOAD_ERROR_VIEW} onRetry={refetchProjectResult} />
+              )}
+              <FormResultsFallback bundle={bundle} />
+            </>
+          ) : !consolidated ? (
+            <EvaluationStateNotice
+              view={consolidatedError ? RESULTS_LOAD_ERROR_VIEW : resolveNoCompletedEvaluationsState()}
+              onRetry={refetchConsolidated}
+            />
+          ) : consolidated.entries.length + consolidated.ungradedEntries.length === 0 ? (
+            <EvaluationStateNotice view={resolveNoCompletedEvaluationsState(consolidated.expectedEvaluators)} />
+          ) : (
+            <>
+              {consolidated.rounds.length > 1 && (
+                <SelectDropdown<string>
+                  options={consolidated.rounds.map((item) => ({
+                    value: String(item.round),
+                    label: `Rodada ${item.round}${item.round === consolidated.effectiveRound ? " (vale para o projeto)" : ""}`,
+                  }))}
+                  selected={String(consolidated.round)}
+                  onChange={(value) => setSelectedRound(Number(value))}
+                  placeholder="Rodada"
+                />
+              )}
 
-          <PerEvaluatorBreakdown
-            evaluations={evaluations}
-            outliers={consolidatedResult.outliers}
-            maxScore={maxScore}
-            evaluatorName={(id) => LIVE_EVALUATORS[id]?.name ?? id}
-            evaluatorAvatar={(id) => LIVE_EVALUATORS[id]?.avatarUrl}
-            evaluatorRole={(id) => {
-              const role = LIVE_EVALUATORS[id]?.role;
-              return role ? (EVALUATOR_ROLE_LABELS[role] ?? role) : undefined;
-            }}
-            onToggleDiscard={handleToggleDiscard}
-            onViewDetails={(id) => navigateToViewEvaluation(id)}
-            pendingEvaluationId={isPending ? pendingEvaluationId : null}
-          />
+              <ConsolidatedScoreSummary result={consolidated} />
+
+              <PerEvaluatorBreakdown
+                entries={[...consolidated.entries, ...consolidated.ungradedEntries]}
+                maxScore={consolidated.maxScore}
+                hasGrade={consolidated.gradeMode !== "none"}
+                canToggleDiscard={consolidated.gradeMode !== "none"}
+                onToggleDiscard={handleToggleDiscard}
+                onViewDetails={(id) => navigateToViewEvaluation(id)}
+                pendingEvaluationId={pendingVars?.evaluationId ?? null}
+              />
+            </>
+          )}
         </div>
       </div>
+
+      <ConfirmationFloatingPanel
+        isOpen={discardTarget !== null}
+        onClose={() => setDiscardTarget(null)}
+        onConfirm={handleConfirmDiscard}
+        title="Descartar avaliação?"
+        description={`A avaliação de ${discardTarget?.evaluatorName ?? "este avaliador"} sai da média, do ranking e dos destaques. Você pode restaurá-la depois.`}
+        confirmText="Descartar"
+        cancelText="Cancelar"
+        icon={LuX}
+        danger
+      >
+        <FormInputField
+          id="discard-reason"
+          value={discardReason}
+          onChange={(event) => setDiscardReason(event.target.value)}
+          maxLength={500}
+          placeholder="Motivo (opcional, só a organização vê)"
+          showTitle
+          title="Motivo"
+        />
+      </ConfirmationFloatingPanel>
     </div>
   );
 };

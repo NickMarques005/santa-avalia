@@ -53,7 +53,7 @@ const ToolboxTopBar: React.FC<ToolboxTopBarProps> = ({
         ease: [0.4, 0, 0.2, 1],
       }}
     >
-      {onClose && (
+      {onClose && !activeCategory && (
         <button
           type="button"
           className={styles.dismissButton}

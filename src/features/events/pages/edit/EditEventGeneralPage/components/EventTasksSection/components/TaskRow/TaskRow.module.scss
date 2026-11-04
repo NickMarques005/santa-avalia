@@ -1,0 +1,94 @@
+// <li> cresce com a lista (flex: 1); o link ocupa a altura toda e centraliza o conteúdo.
+.item {
+  flex: 1 1 auto;
+  display: flex;
+  border-bottom: 1px solid #f1eaed;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 11.5rem);
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 56px;
+  padding: 0.5rem 1rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: #fdf8fa;
+
+    .marker {
+      border-color: #12875f;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(208, 28, 85, 0.45);
+    outline-offset: -2px;
+  }
+}
+
+.marker {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1.5px solid #cfc7cb;
+  background: #ffffff;
+  transition: border-color 0.15s ease;
+}
+
+.overdue .marker {
+  border-color: #e5195a;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #3b0f1f;
+}
+
+.meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: #8b8490;
+}
+
+.overdueTag {
+  font-weight: 600;
+  color: #e5195a;
+}
+
+// Container estreito: o progresso desce pra baixo do título em vez de espremê-lo
+@container (max-width: 440px) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 0.4rem;
+    padding-block: 0.65rem;
+
+    > :last-child {
+      grid-column: 2;
+    }
+  }
+}

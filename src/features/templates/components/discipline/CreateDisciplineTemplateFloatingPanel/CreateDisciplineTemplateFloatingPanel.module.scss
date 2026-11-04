@@ -30,6 +30,14 @@
     padding: 0.25rem;
 }
 
+@include is-mobile-large-down {
+    .disciplinesGrid {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        max-height: 240px;
+    }
+}
+
 .stateWrapper {
     display: flex;
     align-items: center;

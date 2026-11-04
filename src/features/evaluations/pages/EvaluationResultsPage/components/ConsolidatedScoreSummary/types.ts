@@ -2,5 +2,4 @@ import { ConsolidatedResult } from "@/features/evaluations/types/evaluation.cons
 
 export interface ConsolidatedScoreSummaryProps {
   result: ConsolidatedResult;
-  maxScore: number;
 }

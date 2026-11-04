@@ -11,12 +11,18 @@ export const NOTIFICATION_UNREAD_COUNT_QUERY_KEY = [
   "unread-count",
 ] as const;
 
-export function useGetNotificationUnreadCount(opts?: { enabled?: boolean }) {
+// Sem `eventId` = contador global; com ele, o do painel "Notificações do Evento" daquele evento.
+export const eventNotificationUnreadKey = (eventId: string) =>
+  [...NOTIFICATION_UNREAD_COUNT_QUERY_KEY, { eventId }] as const;
+
+export function useGetNotificationUnreadCount(opts?: { enabled?: boolean; eventId?: string }) {
+  const eventId = opts?.eventId;
   return useRequestQuery<Response<NotificationUnreadCountData>>(
-    [...NOTIFICATION_UNREAD_COUNT_QUERY_KEY],
+    eventId ? [...eventNotificationUnreadKey(eventId)] : [...NOTIFICATION_UNREAD_COUNT_QUERY_KEY],
     {
       endpoint: NOTIFICATION_ENDPOINTS.UNREAD_COUNT,
       method: "GET",
+      queryParams: eventId ? { eventId } : undefined,
     },
     {
       enabled: opts?.enabled ?? true,

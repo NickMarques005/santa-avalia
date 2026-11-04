@@ -22,6 +22,10 @@
   gap: 0.75rem;
 }
 
+.statusSelect {
+  margin-left: auto;
+}
+
 @include is-tablet-down {
   .toggleSection {
     justify-content: stretch;

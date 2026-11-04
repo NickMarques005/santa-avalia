@@ -6,12 +6,14 @@ export const DesktopPaths = {
   // WORKSPACE
   WORKSPACE_MY_EVENTS: "workspace/meus-eventos",
   WORKSPACE_MY_EVALUATIONS: "workspace/minhas-avaliacoes",
-  WORKSPACE_MY_FORMS: "workspace/meus-formularios",
+  // Rota antiga dos formulários (hoje na biblioteca) — só para redirecionar links salvos.
+  WORKSPACE_MY_FORMS_LEGACY: "workspace/meus-formularios",
 
   // BIBLIOTECA
+  LIBRARY_FORMS: "biblioteca/formularios",
   LIBRARY_TEMPLATES: "biblioteca/templates",
   LIBRARY_REPORTS: "biblioteca/relatorios",
-  LIBRARY_FILES: "biblioteca/arquivos", // Central de Arquivos
+  LIBRARY_REPORTS_CREATE: "biblioteca/relatorios/criar",
 
   // ATIVIDADES
   ACTIVITIES_MY_ACTIVITIES: "atividades/minhas-atividades",

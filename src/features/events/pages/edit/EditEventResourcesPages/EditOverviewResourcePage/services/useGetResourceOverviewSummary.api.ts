@@ -32,7 +32,7 @@ export function useGetResourceOverviewSummary(eventId: string | null) {
   const query = useRequestQuery<
     Response<{
       stats: ResourceOverviewStats;
-      composition: { project: number; discipline: number; form: number };
+      composition: { project: number; discipline: number; form: number; evaluation?: number; report?: number };
       linkageGaps: LinkageGapItem[];
       attentionItems: ResourceAttentionItem[];
     }>
@@ -51,6 +51,8 @@ export function useGetResourceOverviewSummary(eventId: string | null) {
             { kind: "project" as const, count: raw.composition.project },
             { kind: "discipline" as const, count: raw.composition.discipline },
             { kind: "form" as const, count: raw.composition.form },
+            { kind: "evaluation" as const, count: raw.composition.evaluation ?? 0 },
+            { kind: "report" as const, count: raw.composition.report ?? 0 },
           ]
         ).filter((entry) => entry.count > 0),
         linkageGaps: raw.linkageGaps,

@@ -18,6 +18,7 @@ export const ADMIN_EVENT_STATUS_CATEGORIES: CategoryItem<AdminEventStatusFilterV
     { label: EVENT_STATUS_CONFIG.draft.label, value: "draft" },
     { label: EVENT_STATUS_CONFIG.upcoming.label, value: "upcoming" },
     { label: EVENT_STATUS_CONFIG.in_progress.label, value: "in_progress" },
+    { label: EVENT_STATUS_CONFIG.closed.label, value: "closed" },
     { label: EVENT_STATUS_CONFIG.completed.label, value: "completed" },
     { label: EVENT_STATUS_CONFIG.cancelled.label, value: "cancelled" },
   ];

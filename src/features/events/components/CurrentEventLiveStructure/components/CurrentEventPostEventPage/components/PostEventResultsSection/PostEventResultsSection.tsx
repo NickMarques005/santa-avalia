@@ -1,9 +1,20 @@
-import React from "react";
+import React, { useMemo } from "react";
 import clsx from "clsx";
 import styles from "./PostEventResultsSection.module.scss";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import CircularProgressChart from "@/shared/components/display/chart/CircularProgressChart";
+import TextBadge from "@/shared/components/primitives/badge/TextBadge";
 import { resourceStatusToneColors } from "@/shared/constants/component/resource-status-tone.config";
+import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
+import { getCompleteResourcePath } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
+import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
+import { useGetEventResults } from "@/features/evaluations/services/useGetEventResults.api";
+import { formatEventScheduleDateTime } from "@/features/events/helpers/formatEventSchedule.helper";
+import {
+  buildOutcomeRows,
+  summarizeEventResults,
+  type OutcomeRow,
+} from "@/features/events/helpers/postEventResults.helper";
 import {
   FaChartColumn,
   FaChampagneGlasses,
@@ -12,7 +23,7 @@ import {
   FaCircleXmark,
   FaInbox,
 } from "react-icons/fa6";
-import { LuChevronRight, LuClipboardList, LuLayers, LuCircleCheck, LuStar, LuTrophy, LuChartBar, LuSigma } from "react-icons/lu";
+import { LuChevronRight, LuClipboardList, LuLayers, LuCircleCheck, LuStar, LuTrophy, LuChartBar, LuRefreshCw } from "react-icons/lu";
 import type { IconType } from "react-icons";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
 
@@ -28,12 +39,6 @@ function buildCompletionLegend(dashboard: EventLiveData["dashboard"]) {
     { label: "Não avaliadas", value: dashboard.notEvaluatedCount, color: resourceStatusToneColors.neutral.dot },
     { label: "No-show", value: dashboard.noShowCount, color: resourceStatusToneColors.danger.dot },
   ];
-}
-
-interface AdvancedAnalysisItem {
-  icon: IconType;
-  label: string;
-  description: string;
 }
 
 interface EvaluationStatusBanner {
@@ -97,15 +102,13 @@ function buildStatusBanner(
   };
 }
 
-// Apresentadas como funcionalidades prontas (não "Em breve") por pedido
-// explícito do usuário — só o clique ainda não navega pra lugar nenhum,
-// mesma convenção de stub já usada em handleAnalysisClick abaixo.
-const ADVANCED_ANALYSES: AdvancedAnalysisItem[] = [
-  { icon: LuStar, label: "Nota média do evento", description: "Média geral das avaliações concluídas." },
-  { icon: LuTrophy, label: "Ranking de projetos", description: "Classificação dos projetos por desempenho." },
-  { icon: LuChartBar, label: "Distribuição de notas", description: "Como as notas se distribuem entre os projetos." },
-  { icon: LuSigma, label: "Desvio padrão entre avaliadores", description: "Consistência das notas entre avaliadores." },
-];
+// Ícone de cada linha do painel "Resultado do evento" (as frases vêm de buildOutcomeRows).
+const OUTCOME_ICONS: Record<OutcomeRow["key"], IconType> = {
+  average: LuStar,
+  ranking: LuTrophy,
+  coverage: LuChartBar,
+  revisions: LuRefreshCw,
+};
 
 const PostEventResultsSection: React.FC<PostEventResultsSectionProps> = ({ event }) => {
   const { dashboard } = event;
@@ -119,12 +122,30 @@ const PostEventResultsSection: React.FC<PostEventResultsSectionProps> = ({ event
   const statusBanner = buildStatusBanner(dashboard, completionPct);
   const statusBannerTone = resourceStatusToneColors[statusBanner.tone];
 
-  // Fase 2.1 (fora do escopo desta rodada) — mesma convenção de stub já
-  // usada em PostEventReportsSection/handleGenerateReport enquanto as telas
-  // de análise não existem.
-  const handleAnalysisClick = (label: string) => {
-    console.log(`[pós-evento] abrir análise "${label}" (eventId=${event.id}) — Fase 2.1, fora do escopo desta rodada`);
-  };
+  // Resultado consolidado (nota por projeto, ranking): só quem gerencia as avaliações o vê (o mesmo `canManageEvaluations`
+  // da rota). Os demais acompanham pelo aviso de publicação.
+  const { eventId } = useCurrentEventLive();
+  const { navigateTo } = useNavigationHelper();
+  const canViewResults = event.permissions.canViewResults;
+  const resultsQuery = useGetEventResults(eventId ?? event.id, { enabled: canViewResults });
+  const digest = useMemo(
+    () => (resultsQuery.data ? summarizeEventResults(resultsQuery.data) : null),
+    [resultsQuery.data],
+  );
+  const outcomeRows = digest ? buildOutcomeRows(digest) : [];
+  const publishedAt = event.resultsPublishedAt ?? null;
+
+  const openResults = () => navigateTo(getCompleteResourcePath(event.id, "EVALUATIONS"));
+
+  const outcomeNote = canViewResults
+    ? resultsQuery.isLoading
+      ? "Carregando o resultado do evento…"
+      : resultsQuery.error
+        ? "Não foi possível carregar o resultado do evento agora."
+        : "Nenhum resultado disponível."
+    : publishedAt
+      ? `Os resultados foram publicados em ${formatEventScheduleDateTime(publishedAt)}.`
+      : "Os resultados ainda não foram divulgados pelos organizadores.";
 
   return (
     <PageSectionCard
@@ -224,26 +245,31 @@ const PostEventResultsSection: React.FC<PostEventResultsSectionProps> = ({ event
         </div>
 
         <div className={clsx(styles.panel, styles.analysisCard)}>
-          <span className={styles.cardTitle}>Análises avançadas</span>
+          <div className={styles.analysisHeader}>
+            <span className={styles.cardTitle}>Resultado do evento</span>
+            {publishedAt && <TextBadge text="Publicado" className={styles.publishedChip} />}
+          </div>
 
           <div className={styles.analysisList}>
-            {ADVANCED_ANALYSES.map((item) => (
-              <button
-                key={item.label}
-                type="button"
-                className={styles.analysisRow}
-                onClick={() => handleAnalysisClick(item.label)}
-              >
-                <div className={styles.analysisIconWrap}>
-                  <item.icon size={17} />
-                </div>
-                <div className={styles.analysisBody}>
-                  <span className={styles.analysisLabel}>{item.label}</span>
-                  <span className={styles.analysisDescription}>{item.description}</span>
-                </div>
-                <LuChevronRight size={15} className={styles.analysisArrow} aria-hidden="true" />
-              </button>
-            ))}
+            {digest ? (
+              outcomeRows.map((row) => {
+                const Icon = OUTCOME_ICONS[row.key];
+                return (
+                  <button key={row.key} type="button" className={styles.analysisRow} onClick={openResults}>
+                    <div className={styles.analysisIconWrap}>
+                      <Icon size={17} />
+                    </div>
+                    <div className={styles.analysisBody}>
+                      <span className={styles.analysisLabel}>{row.label}</span>
+                      <span className={styles.analysisDescription}>{row.description}</span>
+                    </div>
+                    <LuChevronRight size={15} className={styles.analysisArrow} aria-hidden="true" />
+                  </button>
+                );
+              })
+            ) : (
+              <p className={styles.outcomeNote}>{outcomeNote}</p>
+            )}
           </div>
         </div>
       </div>

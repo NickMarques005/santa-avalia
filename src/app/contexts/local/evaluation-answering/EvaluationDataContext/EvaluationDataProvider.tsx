@@ -1,7 +1,10 @@
 import React, { useEffect, useMemo } from "react";
 import { EvaluationDataContext } from "./EvaluationDataContext";
 import { EvaluationDataProviderProps } from "./types";
-import { useGetEvaluationDetail } from "@/features/evaluations/services";
+import { useQueryClient } from "@tanstack/react-query";
+import { useGetEvaluationDetail } from "@/features/evaluations/services/useGetEvaluationDetail.api";
+import { evaluationDetailKey } from "@/features/evaluations/services/evaluationQueryKeys";
+import { forgetEvaluationAnswers } from "@/features/evaluations/services/evaluationAnswerSync";
 import { useCurrentEvaluation } from "@/app/contexts/global/app/evaluation/CurrentEvaluationContext";
 
 /**
@@ -14,13 +17,20 @@ export const EvaluationDataProvider: React.FC<EvaluationDataProviderProps> = ({
   evaluationId,
   children,
 }) => {
+  const queryClient = useQueryClient();
   const { data, isLoading, error, refetch } = useGetEvaluationDetail(evaluationId);
   const { setCurrentEvaluation, clearCurrentEvaluation } = useCurrentEvaluation();
 
   useEffect(() => {
     setCurrentEvaluation(evaluationId);
-    return () => clearCurrentEvaluation();
-  }, [evaluationId, setCurrentEvaluation, clearCurrentEvaluation]);
+    return () => {
+      clearCurrentEvaluation();
+      // As respostas do cache não acompanham os autosaves — ao sair, descarta o bundle (e o que se sabe do servidor)
+      // para a próxima abertura buscar o estado real em vez de mostrar respostas antigas.
+      forgetEvaluationAnswers(evaluationId);
+      queryClient.removeQueries({ queryKey: [...evaluationDetailKey(evaluationId)] });
+    };
+  }, [evaluationId, setCurrentEvaluation, clearCurrentEvaluation, queryClient]);
 
   // Memoizado pra não recriar o value a cada render deste provider — sem
   // isso, todo consumidor (inclusive MakeEvaluationContent, que monta o

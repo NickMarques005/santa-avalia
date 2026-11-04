@@ -3,7 +3,7 @@ import clsx from "clsx";
 import styles from "./EventStatusBadge.module.scss";
 import { EventStatus } from "@/features/events/types/event.structure.types";
 import { EventStatusBadgeProps, CompleteEventStatusConfig } from "./types";
-import { LuClock, LuArchive } from "react-icons/lu";
+import { LuClock, LuArchive, LuFlag } from "react-icons/lu";
 import { FaPlay } from "react-icons/fa6";
 import { MdCheckCircle } from "react-icons/md";
 import { TbCancel, TbEdit } from "react-icons/tb";
@@ -20,6 +20,12 @@ const STATUS_MAP: Record<EventStatus, CompleteEventStatusConfig> = {
     icon: FaPlay,
     variant: "inProgress",
     color: "#92400e",
+  },
+  closed: {
+    label: "Este evento foi encerrado.",
+    icon: LuFlag,
+    variant: "closed",
+    color: "#4c2fb3",
   },
   completed: {
     label: "Este evento já foi concluído.",
@@ -45,7 +51,7 @@ const ARCHIVED_CONFIG: CompleteEventStatusConfig = {
   label: "Este evento está arquivado.",
   icon: LuArchive,
   variant: "archived",
-  color: "#5c4423",
+  color: "#9a3412",
 };
 
 const ARCHIVED_PHRASE =
@@ -56,8 +62,10 @@ const STATUS_PHRASES: Record<EventStatus, string> = {
     "O evento está programado para iniciar em breve. Preparativos em andamento para receber os participantes.",
   in_progress:
     "O evento está acontecendo agora. Acompanhe as atividades e submissões em tempo real.",
+  closed:
+    "O evento terminou. Revise os resultados, publique-os e gere os relatórios para concluir todas as tarefas do evento.",
   completed:
-    "O evento foi finalizado com sucesso. Revise os resultados e exporte relatórios quando necessário.",
+    "O evento foi concluído: todas as tarefas principais foram cumpridas. Os resultados ficam disponíveis para consulta.",
   cancelled:
     "Este evento foi cancelado e não ocorrerá. Certifique-se de que todos os participantes foram notificados.",
   draft:

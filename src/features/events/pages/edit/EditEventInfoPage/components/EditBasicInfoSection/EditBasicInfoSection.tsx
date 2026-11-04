@@ -11,9 +11,9 @@ import {
   TbSend,
   TbRefreshAlert,
   TbCircleCheck,
-  TbArchive,
   TbTrash,
 } from "react-icons/tb";
+import { LuArchive } from "react-icons/lu";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
 
 interface EditBasicInfoSectionProps {
@@ -49,9 +49,9 @@ const LIFECYCLE_STYLE: Record<
     iconColor: "#16a34a",
   },
   archived: {
-    icon: TbArchive,
-    iconBg: "rgba(107,114,128,0.09)",
-    iconColor: "#6b7280",
+    icon: LuArchive,
+    iconBg: "rgba(234,88,12,0.09)",
+    iconColor: "#c2410c",
   },
   deleted: {
     icon: TbTrash,

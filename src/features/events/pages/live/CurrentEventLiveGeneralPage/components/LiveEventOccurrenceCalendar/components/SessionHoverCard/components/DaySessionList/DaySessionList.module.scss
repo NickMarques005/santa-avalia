@@ -1,0 +1,71 @@
+@use "../../../../styles/status.tokens" as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 300px;
+  max-width: 100%;
+  min-height: 0;
+  padding: 0.75rem;
+  outline: none;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: $cal-text;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  @include overlay-scrollbar;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid $cal-border;
+  border-radius: 8px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: $cal-surface-muted;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $cal-navy;
+    outline-offset: 1px;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: $cal-text;
+}
+
+.time {
+  font-size: 0.68rem;
+  color: $cal-text-muted;
+}

@@ -1,8 +1,23 @@
+// O card em si não tem padding: ele vai pro header e pro conteúdo (via --psc-pad-*).
+// Assim o divider (border-bottom do header) vai de borda a borda do card em vez
+// de ficar "preso" dentro do padding. Pra mudar o respiro do card, mude --psc-pad
+// (ou as quatro --psc-pad-<lado>), nunca o `padding` do .card.
+//
+// Ganchos de tema (opcionais — quem usa o card sobrescreve na própria className, que
+// vai no elemento raiz e herda pros filhos): --psc-title-size / --psc-title-size-compact,
+// --psc-title-weight, --psc-title-color, --psc-radius / --psc-radius-compact e
+// --psc-header-gap.
 .card {
+    --psc-pad: 1.5rem;
+    --psc-pad-top: var(--psc-pad);
+    --psc-pad-right: var(--psc-pad);
+    --psc-pad-bottom: var(--psc-pad);
+    --psc-pad-left: var(--psc-pad);
+
     background: #ffffff;
     border: 1px solid #e5e7eb;
-    border-radius: 20px;
-    padding: 1.5rem;
+    border-radius: var(--psc-radius, 20px);
+    padding: 0;
     box-shadow: $shadow-elevation-1;
     display: flex;
     flex-direction: column;
@@ -14,10 +29,11 @@
 }
 
 .card.variant-plain {
+    --psc-pad: 0;
+
     background: none;
     border: none;
     box-shadow: none;
-    padding: 0;
 }
 
 .header {
@@ -26,13 +42,12 @@
     justify-content: space-between;
     gap: 0.75rem;
     flex-wrap: wrap;
-    padding-bottom: 1.15rem;
-
+    padding: var(--psc-pad-top) var(--psc-pad-right) var(--psc-header-gap, 1.15rem) var(--psc-pad-left);
 }
 
 .headerDivider {
     border-bottom: 1px solid #e5e7eb;
-    margin-bottom: 1.15rem;
+    margin-bottom: var(--psc-header-gap, 1.15rem);
 }
 
 .headerLeft {
@@ -52,9 +67,9 @@
 
 .title {
     margin: 0;
-    font-size: 1.3rem;
-    font-weight: 500;
-    color: #111827;
+    font-size: var(--psc-title-size, 1.3rem);
+    font-weight: var(--psc-title-weight, 500);
+    color: var(--psc-title-color, #111827);
     display: flex;
     align-items: center;
     gap: 0.625rem;
@@ -75,6 +90,13 @@
     flex-shrink: 0;
 }
 
+.flatIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
 .description {
     margin: 0;
     font-size: 0.85rem;
@@ -82,20 +104,31 @@
     line-height: 1.5;
 }
 
+.descriptionAligned {
+    padding-left: var(--psc-description-indent, 0);
+}
+
 .content {
     display: flex;
     flex-direction: column;
     flex: 1;
+    padding: var(--psc-pad-top) var(--psc-pad-right) var(--psc-pad-bottom) var(--psc-pad-left);
+}
+
+// Com header, o espaço acima do conteúdo já vem do header (padding-bottom + margem do divider)
+.header + .content {
+    padding-top: 0;
 }
 
 @include is-tablet-small-down {
     .card {
-        padding: 1.125rem;
-        border-radius: 16px;
+        --psc-pad: 1.125rem;
+
+        border-radius: var(--psc-radius-compact, 16px);
     }
 
     .title {
-        font-size: 1.15rem;
+        font-size: var(--psc-title-size-compact, 1.15rem);
     }
 
     .iconWrapper {
@@ -107,7 +140,7 @@
 
 @include is-mobile-large-down {
     .card {
-        padding: 1rem;
+        --psc-pad: 1rem;
     }
 
     .headerRight {
@@ -122,12 +155,13 @@
 
 @include is-mobile-down {
     .card {
-        padding: 0.875rem;
-        border-radius: 12px;
+        --psc-pad: 0.875rem;
+
+        border-radius: var(--psc-radius-compact, 12px);
     }
 
     .title {
-        font-size: 1.12rem;
+        font-size: var(--psc-title-size-compact, 1.12rem);
     }
 
     .iconWrapper {

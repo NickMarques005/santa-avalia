@@ -14,6 +14,9 @@ const ReportsGrid: React.FC<ReportsGridProps> = ({
   onPageChange,
   onOpenReport,
   getMenuOptions,
+  onDownload,
+  onShare,
+  isMobile = false,
 }) => {
   return (
     <BaseGrid
@@ -25,6 +28,9 @@ const ReportsGrid: React.FC<ReportsGridProps> = ({
           className={styles.reportCard}
           onClick={onOpenReport ? () => onOpenReport(report) : undefined}
           menuOptions={getMenuOptions?.(report)}
+          onDownload={onDownload}
+          onShare={onShare}
+          compact={isMobile}
         />
       )}
       isEmpty={reports.length === 0}
@@ -32,16 +38,16 @@ const ReportsGrid: React.FC<ReportsGridProps> = ({
       initialLoading={isLoading}
       initialLoadingComponent={
         <SkeletonCardGrid
-          gridGap={18}
-          cardMinWidth={280}
-          cardHeight="260px"
-          gridClassName={styles.reportsGrid}
+          gridGap={isMobile ? 12 : 18}
+          cardMinWidth={isMobile ? 160 : 280}
+          cardHeight={isMobile ? "230px" : "260px"}
+          gridClassName={isMobile ? styles.reportsGridMobile : styles.reportsGrid}
         />
       }
       wrapperClassName={styles.reportsGridWrapper}
-      className={styles.reportsGrid}
-      minCardWidth={280}
-      gap={16}
+      className={isMobile ? styles.reportsGridMobile : styles.reportsGrid}
+      minCardWidth={isMobile ? 160 : 280}
+      gap={isMobile ? 12 : 16}
       usePagination
       currentPage={currentPage}
       totalPages={totalPages}

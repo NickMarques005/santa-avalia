@@ -4,6 +4,7 @@ export interface ActivityColorTint {
 }
 
 export const activityEntityColorMap: Record<string, ActivityColorTint> = {
+  "event-info": { bg: "#fee2e2", text: "#b91c1c" },
   project: { bg: "#fce7f3", text: "#db2777" },
   evaluation: { bg: "#fef3c7", text: "#b45309" },
   form: { bg: "#ede9fe", text: "#7c3aed" },

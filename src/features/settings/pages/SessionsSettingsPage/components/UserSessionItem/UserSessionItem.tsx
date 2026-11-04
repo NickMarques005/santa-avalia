@@ -1,65 +1,49 @@
-import Button from "@/shared/components/controls/toggle/button/Button";
 import { FC } from "react";
-import { FaDesktop, FaMobileAlt } from "react-icons/fa";
+import clsx from "clsx";
+import Button from "@/shared/components/controls/toggle/button/Button";
+import CurrentSessionBadge from "../CurrentSessionBadge";
+import UserSessionIcon from "../UserSessionIcon";
 import styles from "./UserSessionItem.module.scss";
 import { UserSessionItemProps } from "./types";
-import { formatFullDateTime } from "@/shared/utils/date/formatDate";
 
-const UserSessionItem: FC<UserSessionItemProps> = ({ session, onDetails, isMobile }) => {
-  const {
-    sessionId,
-    deviceType,
-    deviceLocation,
-    ipAddress,
-    isCurrent,
-    lastAccess,
-    isRevoked,
-  } = session;
-
-  const location = deviceLocation || "Local não informado";
+const UserSessionItem: FC<UserSessionItemProps> = ({ session, onDetails, onRevoke, disabled = false }) => {
+  const { sessionId, isCurrent, title, deviceType, locationLabel, ipLabel, isActiveNow, statusLabel } = session;
 
   return (
-    <div className={styles.container}>
-      <div className={styles.deviceIcon}>
-        {deviceType === "desktop" ? (
-          <FaDesktop size={28} />
-        ) : (
-          <FaMobileAlt size={28} />
-        )}
-      </div>
+    <div className={clsx(styles.row, disabled && styles.disabled)} onClick={() => onDetails(sessionId)}>
+      <UserSessionIcon deviceType={deviceType} highlighted={isCurrent} />
 
-      <div className={styles.sessionInfo}>
-        <strong className={styles.location}>
-          {location} <span>{ipAddress}</span>
-        </strong>
-
-        <div className={styles.details}>
-          <small>
-            <span
-              className={`${styles.statusDot} ${
-                !isRevoked ? styles.active : styles.revoked
-              }`}
-            />
-            {!isRevoked ? "Ativa" : "Revogada"}
-            {isCurrent ? " • Sessão atual" : ""}
-          </small>
-          {lastAccess && (
-            <small className={styles.lastSeen}>
-              Último acesso: {formatFullDateTime(lastAccess)}
-            </small>
-          )}
+      <div className={styles.info}>
+        <div className={styles.titleLine}>
+          <strong className={styles.title}>{title}</strong>
+          {isCurrent && <CurrentSessionBadge />}
         </div>
+        <p className={styles.meta}>
+          <span>{locationLabel}</span>
+          <span>{ipLabel}</span>
+          <span>
+            {isActiveNow && <span className={styles.dot} aria-hidden />}
+            {statusLabel}
+          </span>
+        </p>
       </div>
 
-      <div className={styles.actions}>
-        <Button
-          onClick={() => onDetails?.(sessionId)}
-          width="100px"
-          variant={"glass"}
-          size={isMobile ? "sm" : "md"}
-        >
+      <div className={styles.actions} onClick={(e) => e.stopPropagation()}>
+        <Button variant="ghost" scheme="neutral" size="sm" onClick={() => onDetails(sessionId)}>
           Detalhes
         </Button>
+        {!isCurrent && (
+          <Button
+            className={styles.revoke}
+            variant="ghost"
+            scheme="danger"
+            size="sm"
+            disabled={disabled}
+            onClick={() => onRevoke(session)}
+          >
+            Encerrar
+          </Button>
+        )}
       </div>
     </div>
   );

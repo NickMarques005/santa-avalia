@@ -1,0 +1,32 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.bordered {
+  border: 1px solid transparent;
+}
+
+.neutral {
+  color: #475569;
+  background: #f1f5f9;
+  font-weight: 500;
+}
+
+.spin {
+  animation: reportBadgeSpin 1.1s linear infinite;
+}
+
+@keyframes reportBadgeSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

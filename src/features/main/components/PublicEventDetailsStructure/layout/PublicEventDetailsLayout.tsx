@@ -6,9 +6,10 @@ import PublicEventDetailsNotFoundFallback from "../components/PublicEventDetails
 import PublicEventDetailsTabBar from "../components/PublicEventDetailsTabBar";
 import PublicEventDetailsHeader from "../components/PublicEventDetailsHeader";
 import SkeletonPublicEventDetailsLayout from "../components/SkeletonPublicEventDetailsLayout/SkeletonPublicEventDetailsLayout";
+import PublicRequestErrorState from "@/features/main/components/PublicRequestErrorState";
 
 const PublicEventDetailsLayout: React.FC = () => {
-  const { eventDetails, isLoading, error } = usePublicEventDetails();
+  const { eventDetails, isLoading, error, notFound, refetch, isRefetching } = usePublicEventDetails();
 
   if (isLoading) {
     return <SkeletonPublicEventDetailsLayout />;
@@ -16,14 +17,9 @@ const PublicEventDetailsLayout: React.FC = () => {
 
   return (
     <>
-      {!error && (
-        <PublicEventDetailsHeader
-          eventDetails={eventDetails}
-          isLoading={false}
-        />
-      )}
+      {eventDetails && <PublicEventDetailsHeader eventDetails={eventDetails} isLoading={false} />}
 
-      {!error && eventDetails && (
+      {eventDetails && (
         <div className={styles.tabBarWrapper}>
           <div className={styles.tabBarInner}>
             <PublicEventDetailsTabBar />
@@ -33,12 +29,22 @@ const PublicEventDetailsLayout: React.FC = () => {
 
       <div className={styles.contentWrapper}>
         <div className={styles.content}>
-          {error || !eventDetails ? (
-            <div className={styles.fallbackWrapper}>
-              <PublicEventDetailsNotFoundFallback />
-            </div>
-          ) : (
+          {eventDetails ? (
             <Outlet />
+          ) : (
+            <div className={styles.fallbackWrapper}>
+              {/* 404 e falha de rede/429 são coisas diferentes: só o 1º é "não encontrado". */}
+              {notFound ? (
+                <PublicEventDetailsNotFoundFallback />
+              ) : (
+                <PublicRequestErrorState
+                  error={error}
+                  subject="o evento"
+                  onRetry={refetch}
+                  isRetrying={isRefetching}
+                />
+              )}
+            </div>
           )}
         </div>
       </div>

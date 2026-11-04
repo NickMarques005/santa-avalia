@@ -1,6 +1,7 @@
 import { EventActivityScope } from "@/features/activities/types/activity.types";
 
 export const activityScopeLabelMap: Record<EventActivityScope, string> = {
+  "event-info": "Evento",
   project: "Projetos",
   evaluation: "Avaliações",
   report: "Relatórios",

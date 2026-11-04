@@ -1,9 +1,11 @@
 import React, { useMemo } from "react";
-import { LuBookOpen, LuCalendarDays, LuClipboardCheck, LuFolderOpen } from "react-icons/lu";
+import { LuBookOpen, LuCalendarDays, LuClipboardCheck, LuFolderOpen, LuTriangleAlert } from "react-icons/lu";
 import type { IconType } from "react-icons";
 import styles from "./ReportOriginSelect.module.scss";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
+import HintMessage from "@/shared/components/feedback/message/HintMessage";
 import type { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
+import type { ReportOriginOption } from "../../hooks/useReportOriginOptions";
 import type {
   ReportOriginConfig,
   ReportOriginKind,
@@ -12,7 +14,7 @@ import type {
 interface ReportOriginSelectProps {
   origin: ReportOriginConfig;
   eventName: string;
-  options: SelectDropdownOption<string>[];
+  options: ReportOriginOption[];
   value: string | undefined;
   onChange: (value: string | undefined) => void;
   isLoading: boolean;
@@ -80,6 +82,7 @@ const ReportOriginSelect: React.FC<ReportOriginSelectProps> = ({
     );
   }
 
+  const warning = options.find((option) => option.value === value)?.warning;
   const noOptions = !isLoading && !isError && options.length === 0;
   const helper = isError
     ? "Não foi possível carregar as opções. Feche e abra o painel para tentar de novo."
@@ -107,6 +110,13 @@ const ReportOriginSelect: React.FC<ReportOriginSelectProps> = ({
         containerDropdownStyle={{ width: "100%" }}
       />
       {helper && <p className={styles.helper}>{helper}</p>}
+      {warning && (
+        <div role="status">
+          <HintMessage variant="warning" icon={LuTriangleAlert}>
+            {warning}
+          </HintMessage>
+        </div>
+      )}
     </div>
   );
 };

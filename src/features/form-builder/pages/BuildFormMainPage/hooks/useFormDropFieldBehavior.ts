@@ -44,6 +44,8 @@ export const useFormDropFieldBehavior = (): UseFormDropFieldBehaviorReturn => {
   );
   const addImage = useFormBuilderStore((s) => s.addImage);
   const addImageAfter = useFormBuilderStore((s) => s.addImageAfter);
+  const addVideo = useFormBuilderStore((s) => s.addVideo);
+  const addVideoAfter = useFormBuilderStore((s) => s.addVideoAfter);
 
   const sections = useFormBuilderStore((s) => s.sections.sections);
 
@@ -122,6 +124,12 @@ export const useFormDropFieldBehavior = (): UseFormDropFieldBehaviorReturn => {
         return;
       }
 
+      // Bloco de vídeo
+      if (fieldType === "video") {
+        addContentHelper(addVideo, addVideoAfter);
+        return;
+      }
+
       // ========== Questão ==========
       // Qualquer outro tipo é tratado como questão
       const questionType = fieldType as FormQuestionType;
@@ -138,6 +146,8 @@ export const useFormDropFieldBehavior = (): UseFormDropFieldBehaviorReturn => {
       addTitleDescriptionAfter,
       addImage,
       addImageAfter,
+      addVideo,
+      addVideoAfter,
     ],
   );
 
@@ -189,6 +199,11 @@ export const useFormDropFieldBehavior = (): UseFormDropFieldBehaviorReturn => {
         return;
       }
 
+      if (fieldType === "video") {
+        addContentAfterOrEnd(addVideo, addVideoAfter);
+        return;
+      }
+
       const questionType = fieldType as FormQuestionType;
       addContentAfterOrEnd(
         (sId, order) => addQuestion(sId, questionType, order),
@@ -203,6 +218,8 @@ export const useFormDropFieldBehavior = (): UseFormDropFieldBehaviorReturn => {
       addTitleDescriptionAfter,
       addImage,
       addImageAfter,
+      addVideo,
+      addVideoAfter,
     ],
   );
 

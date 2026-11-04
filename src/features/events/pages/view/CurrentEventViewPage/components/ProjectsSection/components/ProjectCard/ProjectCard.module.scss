@@ -9,6 +9,10 @@
     border-radius: 16px;
     transition: transform 200ms ease, box-shadow 200ms ease;
 
+    &.clickable {
+        cursor: pointer;
+    }
+
     &:hover {
         transform: translateY(-2px);
         box-shadow: 0 10px 24px rgba(122, 18, 32, 0.16);

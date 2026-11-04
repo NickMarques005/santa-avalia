@@ -14,7 +14,6 @@ interface LiveProjectCompactCardProps {
   onToggleExpand: () => void;
   onProjectClick?: (projectId: string) => void;
   canGrade: boolean;
-  canManageResources: boolean;
   currentUserId?: string;
 }
 
@@ -26,7 +25,6 @@ const LiveProjectCompactCard: React.FC<LiveProjectCompactCardProps> = ({
   onToggleExpand,
   onProjectClick,
   canGrade,
-  canManageResources,
   currentUserId,
 }) => {
   const disciplineLabel = project.disciplines?.map((d) => d.name).join(" · ");
@@ -105,7 +103,6 @@ const LiveProjectCompactCard: React.FC<LiveProjectCompactCardProps> = ({
               key={fa.formAssignment.id}
               formAssignmentGroup={fa}
               canGrade={canGrade}
-              canManageResources={canManageResources}
               currentUserId={currentUserId}
               compact
             />

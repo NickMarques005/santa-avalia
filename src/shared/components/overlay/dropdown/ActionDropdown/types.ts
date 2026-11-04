@@ -19,7 +19,7 @@ export interface ActionDropdownProps<T extends string = string> {
   size?: DropdownSize;
   buttonSize?: ControlSize;
   actions: ActionDropdownOption<T>[];
-  onSelect: (value: T) => void;
+  onSelect?: (value: T) => void;
   toggleDropdownStyle?: React.CSSProperties;
   toggleDropdownClassName?: string;
   containerDropdownStyle?: React.CSSProperties;

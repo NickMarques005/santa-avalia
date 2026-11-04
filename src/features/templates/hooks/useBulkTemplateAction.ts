@@ -12,9 +12,8 @@ const INTENT_LABEL: Record<"archive" | "delete", { verb: string; done: string }>
 /**
  * Executa o pendingIntent (archive/delete) do TemplateSelectionContext
  * contra todos os tipos com seleção não-vazia E serviço registrado (ver
- * useTemplateBulkServiceRegistry) — hoje só "disciplines". Tipos sem
- * serviço registrado são ignorados silenciosamente (form/report ainda não
- * têm backend, não é um erro do usuário).
+ * useTemplateBulkServiceRegistry) — disciplinas, formulários e relatórios.
+ * Tipos sem serviço registrado são ignorados silenciosamente.
  */
 export function useBulkTemplateAction() {
   const { pendingIntent, cancelBulkIntent, getSelection, countsByType } =

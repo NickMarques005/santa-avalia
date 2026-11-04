@@ -10,7 +10,9 @@ const MAX_LENGTH = 100;
 const SimpleProjectCard: React.FC<SimpleProjectCardProps> = ({
   id,
   name,
+  leaderName,
   onChange,
+  onLeaderChange,
   onRemove,
 }) => {
   const [editing, setEditing] = useState(false);
@@ -167,6 +169,7 @@ const SimpleProjectCard: React.FC<SimpleProjectCardProps> = ({
         </div>
       </div>
 
+      <div className={styles.body}>
       <MuiTooltip
         title={name || "—"}
         placement="top"
@@ -187,6 +190,17 @@ const SimpleProjectCard: React.FC<SimpleProjectCardProps> = ({
           aria-label={`Nome do projeto ${name}`}
         />
       </MuiTooltip>
+
+      <input
+        type="text"
+        className={styles.leaderInput}
+        value={leaderName ?? ""}
+        maxLength={MAX_LENGTH}
+        placeholder="Líder do projeto (opcional)"
+        aria-label={`Líder do projeto ${name}`}
+        onChange={(e) => onLeaderChange(e.target.value)}
+      />
+      </div>
 
       <div className={styles.controls}>
         {editing && (

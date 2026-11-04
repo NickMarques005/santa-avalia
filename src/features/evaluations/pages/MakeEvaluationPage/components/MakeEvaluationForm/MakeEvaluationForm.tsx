@@ -1,11 +1,10 @@
-import React, { useRef } from "react";
+import React, { useMemo, useRef } from "react";
 import clsx from "clsx";
 import styles from "./MakeEvaluationForm.module.scss";
 import { EvaluationDetailBundle } from "@/features/evaluations/types/evaluation.detail.types";
 import FormResponseRenderer from "@/features/form-engine/components/response/FormResponseRenderer";
 import { EvaluationPageHeader } from "@/features/evaluations/components/_shared/EvaluationPageHeader";
 import { EvaluationFooterBar } from "@/features/evaluations/components/_shared/EvaluationFooterBar";
-import { EvaluationAutoSaveBadge } from "@/features/evaluations/components/_shared/EvaluationAutoSaveBadge";
 import { useEvaluationLock } from "@/app/contexts/local/evaluation-answering/EvaluationLockContext";
 import { useResponseFormData } from "@/app/contexts/local/response-form/ResponseFormDataContext";
 import { useResponseScoringData } from "@/app/contexts/local/response-form/ResponseScoringDataContext";
@@ -18,15 +17,19 @@ import { useResponseFormValidation } from "@/app/contexts/local/response-form/Re
 import { useResponseFormCleaning } from "@/app/contexts/local/response-form/ResponseFormCleaningContext";
 import { useSubmitWithScoring } from "@/app/contexts/local/response-form/SubmitWithScoringContext";
 import { useSubmitConfirmation } from "@/app/contexts/local/response-form/SubmitConfirmationContext";
-import { useAutoSave } from "@/app/contexts/local/response-form/AutoSaveContext";
+import { countQuestionProgress } from "@/shared/lib/validation/response-form-validation";
+import { FinalGradeField } from "@/features/evaluations/components/_shared/FinalGradeField";
 import { useResponseAppFormNavigation } from "@/shared/hooks/app-form/useResponseAppFormNavigation";
 import useEvaluationNavigation from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
+import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
 import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
+import { GeneralCommentField } from "@/features/evaluations/components/_shared/GeneralCommentField";
 import JustificationFloatingPanel from "@/features/form-builder/components/PreviewPanelsGroup/panels/JustificationFloatingPanel";
 import { GrSend } from "react-icons/gr";
-import { LuTrash2 } from "react-icons/lu";
+import { LuChartColumn, LuTrash2 } from "react-icons/lu";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 
 interface MakeEvaluationFormProps {
   bundle: EvaluationDetailBundle;
@@ -39,7 +42,7 @@ const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
   const { navigateToViewEvaluation, navigateToEvaluationResults } =
     useEvaluationNavigation();
 
-  const { isLocked, lockReason } = useEvaluationLock();
+  const { isLocked, lockReason, lockTitle } = useEvaluationLock();
 
   const { responses, updateResponse } = useResponseFormData();
   const { scoringData, updateScoringData } = useResponseScoringData();
@@ -55,7 +58,10 @@ const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
   const { validationErrors, validationErrorMap, hasValidationErrors } =
     useResponseFormValidation();
   const formClear = useResponseFormCleaning();
-  const autoSave = useAutoSave();
+  const progress = useMemo(
+    () => countQuestionProgress(shuffledSections, responses),
+    [shuffledSections, responses],
+  );
 
   const {
     isSubmitting,
@@ -66,17 +72,14 @@ const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
     submitWithoutJustification,
     submitWithJustification,
     cancelSubmitJustification,
-    resetFormSuccess: baseResetFormSuccess,
     handleStartFormSubmission,
+    gradeMode,
+    validateManualFinalGrade,
   } = useSubmitWithScoring();
 
   const submitConfirmation = useSubmitConfirmation();
 
-  const {
-    sectionNavigation,
-    questionNavigation,
-    reset: resetNavigation,
-  } = useResponseAppFormNavigation({
+  const { sectionNavigation, questionNavigation } = useResponseAppFormNavigation({
     sections: shuffledSections,
     mode: form.settings?.experience.oneQuestionPerPage
       ? "pagination"
@@ -84,14 +87,11 @@ const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
     formEndInfo,
   });
 
-  const resetFormSuccess = () => {
-    baseResetFormSuccess();
-    resetNavigation();
-  };
-
   const themeColorHex = getThemeColor(form.theme?.color ?? "blue");
 
   const handleConfirmSubmit = async () => {
+    // Modo de nota manual: nota inválida mantém o painel aberto e mostra o erro no campo (antes de fechar).
+    if (!validateManualFinalGrade()) return;
     submitConfirmation.closeConfirmation();
     const needsJustification = await checkScoring();
     if (!needsJustification) {
@@ -130,15 +130,28 @@ const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
         ref={pageContentRef}
         className={clsx(styles.content, "theme-canvas-bg")}
       >
-        <EvaluationAutoSaveBadge />
-
-        {isLocked && lockReason && (
+        {isLocked && lockReason && !isSubmitSuccess && (
           <div className={styles.lockBanner}>
             <InfoMessage
               variant="warning"
-              title="Avaliação bloqueada"
+              title={lockTitle ?? "Avaliação bloqueada"}
               description={lockReason}
+              compact
             />
+            {evaluation.status === "completed" && (
+              <ButtonLink
+                to={CompleteEvaluationsPaths.EVALUATION_RESULTS.replace(
+                  ":evaluationId",
+                  encodeURIComponent(evaluation.id),
+                )}
+                variant="outline"
+                scheme="neutral"
+                size={"sm"}
+                leftIcon={LuChartColumn}
+              >
+                Ver resultados
+              </ButtonLink>
+            )}
           </div>
         )}
         <FormResponseRenderer
@@ -152,11 +165,14 @@ const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
           themeColor={form.theme?.color}
           readOnly={isLocked}
           showProgressBar={formProgressBar.isEnabled}
+          showSubmitButton={false}
           questionNumbering={questionNumberingConfig}
           questionNavigation={finalQuestionNavigation}
           sectionNavigation={finalSectionNavigation}
           isSubmitSuccess={isSubmitSuccess}
-          onResetSuccess={resetFormSuccess}
+          successTitle="Avaliação enviada com sucesso!"
+          successDescription="Sua avaliação foi registrada e não pode mais ser editada. Enviou algo errado? Peça à organização do evento para reabri-la."
+          exitFormLabel="Sair da Avaliação"
           onExitForm={() => navigateToViewEvaluation(evaluation.id)}
           scoringEnabled={scoringEnabled}
           showWeightsToEvaluator={showWeightsToEvaluator}
@@ -184,9 +200,8 @@ const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
             )?.avatarUrl
           }
           evaluatorRoleLabel="Avaliador"
-          onSave={() => autoSave.forceSave()}
           onFinalize={handleStartFormSubmission}
-          isSaving={autoSave.status === "saving"}
+          progress={formProgressBar.isEnabled ? progress : undefined}
           isSubmitting={isSubmitting}
         />
       )}
@@ -196,12 +211,15 @@ const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
         onClose={submitConfirmation.closeConfirmation}
         onConfirm={handleConfirmSubmit}
         isLoading={false}
-        title="Finalizar avaliação"
+        title="Concluir avaliação"
         description="Depois de finalizada, a avaliação não poderá mais ser editada."
-        confirmText="Finalizar"
+        confirmText="Concluir"
         cancelText="Cancelar"
         icon={GrSend}
-      />
+      >
+        {gradeMode === "manual" && <FinalGradeField />}
+        <GeneralCommentField />
+      </ConfirmationFloatingPanel>
 
       <JustificationFloatingPanel
         isOpen={requiresJustification}

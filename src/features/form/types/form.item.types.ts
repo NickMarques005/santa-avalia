@@ -119,32 +119,53 @@ export interface RecentFormItemData {
   createdBy: FormUser;
 }
 
-// Stats do banner da FormsOverviewPage ("Meus Formulários") — escopadas ao
-// usuário autenticado, cobrindo `single` (ownerId = ele) e `event` (dos
-// eventos em que ele é membro), sem relação com a aba selecionada
-// (Todos/Individuais/De Projeto). Retornado por GET /forms/stats.
-// `archivedCount` substitui o antigo `projectFormsCount`: esse número já
-// aparece no toggle de tipo da própria página (contagem "De Projeto").
-export interface FormsStats {
-  publishedCount: number;
-  draftsCount: number;
-  archivedCount: number;
-  totalResponsesCount: number;
+// Painel da FormsOverviewPage ("Meus Formulários") — escopado ao usuário autenticado, cobrindo `single`
+// (ownerId = ele) e `event` (dos eventos em que ele é membro), sem relação com a aba selecionada
+// (Todos/Individuais/De Projeto). Retornado por GET /forms/overview.
+// "Respostas" = avaliações concluídas dos forms `event`; `percent`/`deltaPoints` são `null` sem base de cálculo.
+export interface FormsOverview {
+  forms: {
+    published: number;
+    drafts: number;
+    archived: number;
+    closed: number;
+    total: number;
+    publishedThisWeek: number;
+  };
+  responses: {
+    total: number;
+    periodDays: number;
+    currentPeriod: number;
+    previousPeriod: number;
+    /** Concluídas por dia, do mais antigo ao mais recente (`periodDays` posições). */
+    daily: number[];
+  };
+  responseRate: { percent: number | null; deltaPoints: number | null };
+  attention: {
+    total: number;
+    withoutResponses: number;
+    staleDrafts: number;
+    staleDraftDays: number;
+  };
 }
 
-// Escopo de listagem de GET forms/me — mesmo papel de "scope":"my" em
-// EVENT_ENDPOINTS.GET_MY_EVENTS, mas aqui os 3 valores viram abas na UI
-// (Todos/Individuais/De Projeto) em vez de um único "my" fixo (RDN-3G)
-export type MyFormScope = "all" | "individual" | "project";
+// Escopo de listagem de GET forms/me — mesmo papel de "scope":"my" em EVENT_ENDPOINTS.GET_MY_EVENTS, mas aqui os valores
+// viram os filtros da Biblioteca (Todos/Meus/De Projetos/Públicos) em vez de um único "my" fixo (RDN-3G).
+// `individual` (só os avulsos meus) não é filtro da página — é o que o seletor de form do evento usa.
+export type MyFormScope = "all" | "mine" | "project" | "public" | "individual";
 
 export interface MyFormsCounts {
   all: number;
-  individual: number;
+  mine: number;
   project: number;
+  public: number;
+  individual: number;
 }
 
 export interface MyFormsMeta {
   counts?: MyFormsCounts;
+  /** Total por status do escopo (aba) ativo, ignorando busca e filtro de status. */
+  statusCounts?: Record<FormStatus, number>;
 }
 
 export interface CompactFormView {

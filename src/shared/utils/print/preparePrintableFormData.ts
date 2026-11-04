@@ -4,6 +4,7 @@ import type {
   FormQuestion,
   FormTitleDescription,
   FormImage,
+  FormVideo,
 } from "@/features/form/types/form-content.types";
 import {
   FormPrintOptions,
@@ -94,6 +95,8 @@ function preparePrintableContent(
       );
     case "image":
       return preparePrintableImage(content as FormImage, options);
+    case "video":
+      return preparePrintableVideo(content as FormVideo, options);
     default:
       return null;
   }
@@ -183,6 +186,21 @@ function preparePrintableTitleDescription(
     type: "title-description",
     title: item.title,
     description: options.includeDescriptions ? item.description : undefined,
+    order: item.order,
+  };
+}
+
+// Vídeo não imprime: sai como um bloco de texto avisando que ele só toca no formulário online
+function preparePrintableVideo(
+  item: FormVideo,
+  options: FormPrintOptions
+): PrintableTitleDescription {
+  const note = "Vídeo disponível apenas no formulário online.";
+  return {
+    id: item.id,
+    type: "title-description",
+    title: item.title || "Vídeo",
+    description: options.includeDescriptions && item.description ? `${item.description}\n${note}` : note,
     order: item.order,
   };
 }

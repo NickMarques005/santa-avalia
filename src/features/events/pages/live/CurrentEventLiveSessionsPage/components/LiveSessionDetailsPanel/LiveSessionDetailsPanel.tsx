@@ -1,11 +1,14 @@
-import React, { useMemo } from "react";
+import React, { useId, useMemo } from "react";
 import clsx from "clsx";
 import { useSearchParams } from "react-router-dom";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
 import { splitSessionTitle } from "../../helpers/splitSessionTitle.helper";
+import { useLiveSessionsNow } from "../../hooks/useLiveSessionsNow";
+import { computeOccurrenceTemporalState } from "@/features/events/helpers/live/occurrenceTemporalState";
+import { DEFAULT_EVENT_TIMEZONE } from "@/features/events/helpers/formatEventSchedule.helper";
 import type { OccurrenceEvaluationGroup } from "@/features/events/types/event.live.evaluation.types";
-import SessionHero from "./components/SessionHero";
+import SessionDrawerHeader from "./components/SessionDrawerHeader";
 import ProjectsSection from "./components/ProjectsSection";
 import SiblingsSection from "./components/SiblingsSection";
 import styles from "./LiveSessionDetailsPanel.module.scss";
@@ -17,9 +20,6 @@ interface LiveSessionDetailsPanelProps {
   onProjectClick?: (projectId: string) => void;
   onClose?: () => void;
   className?: string;
-  // Reservado pra quando a ilustração (mascote) for adicionada — sem imagem,
-  // o cabeçalho renderiza normalmente, só sem o desenho no canto.
-  illustrationSrc?: string;
 }
 
 const LiveSessionDetailsPanel: React.FC<LiveSessionDetailsPanelProps> = ({
@@ -28,17 +28,20 @@ const LiveSessionDetailsPanel: React.FC<LiveSessionDetailsPanelProps> = ({
   onProjectClick,
   onClose,
   className,
-  illustrationSrc,
 }) => {
   const { user } = useUser();
   const { event } = useCurrentEventLive();
   const [, setSearchParams] = useSearchParams();
+  const now = useLiveSessionsNow();
+  const titleId = useId();
 
   const { main, sub } = useMemo(
     () => splitSessionTitle(group.occurrence.meta?.title),
     [group],
   );
-  const { temporalState, occurrence, projects } = group;
+  const { occurrence, projects } = group;
+  // Derivado de "agora" (timer compartilhado de 30s), nunca persistido.
+  const status = computeOccurrenceTemporalState(occurrence, now);
 
   const projectRows = useMemo(
     () =>
@@ -61,12 +64,15 @@ const LiveSessionDetailsPanel: React.FC<LiveSessionDetailsPanelProps> = ({
     (sum, p) => sum + p.completedEvaluations,
     0,
   );
-  const progress =
-    totalEvaluations > 0 ? (completedEvaluations / totalEvaluations) * 100 : 0;
-  const isEmpty = projectRows.length === 0;
+
+  // Atrasadas (sessão terminou, ainda respondíveis) x encerradas sem resposta (não avaliada / ausente).
+  const evaluationStatuses = projects.flatMap((p) =>
+    p.formAssignments.flatMap((fa) => fa.evaluators.map((row) => row.evaluation?.status)),
+  );
+  const overdueCount = evaluationStatuses.filter((s) => s === "overdue").length;
+  const notEvaluatedCount = evaluationStatuses.filter((s) => s === "not_evaluated" || s === "no_show").length;
 
   const canGrade = !!event?.permissions.canGrade;
-  const canManageResources = !!event?.permissions.canManageResources;
 
   const goToSibling = (sessionId: string) => {
     onClose?.();
@@ -78,18 +84,26 @@ const LiveSessionDetailsPanel: React.FC<LiveSessionDetailsPanelProps> = ({
   };
 
   return (
-    <div className={clsx(styles.panel, className)}>
-      <SessionHero
-        temporalState={temporalState}
-        occurrence={occurrence}
-        main={main}
-        sub={sub}
-        isEmpty={isEmpty}
-        progress={progress}
-        completedEvaluations={completedEvaluations}
-        totalEvaluations={totalEvaluations}
+    <section
+      className={clsx(styles.panel, className)}
+      aria-labelledby={titleId}
+    >
+      <SessionDrawerHeader
+        status={status}
+        eyebrow={sub ? main : undefined}
+        title={sub ?? main}
+        titleId={titleId}
+        startsAt={occurrence.startsAt}
+        endsAt={occurrence.endsAt}
+        now={now}
+        timezone={event?.lifecycle?.timezone ?? DEFAULT_EVENT_TIMEZONE}
+        location={occurrence.meta?.location}
+        projectsCount={projectRows.length}
+        evaluationsDone={completedEvaluations}
+        evaluationsTotal={totalEvaluations}
+        overdueCount={overdueCount}
+        notEvaluatedCount={notEvaluatedCount}
         onClose={onClose}
-        illustrationSrc={illustrationSrc}
       />
 
       {/* Corpo rolável*/}
@@ -98,7 +112,6 @@ const LiveSessionDetailsPanel: React.FC<LiveSessionDetailsPanelProps> = ({
           projectRows={projectRows}
           onProjectClick={onProjectClick}
           canGrade={canGrade}
-          canManageResources={canManageResources}
           currentUserId={user?.id}
         />
 
@@ -107,7 +120,7 @@ const LiveSessionDetailsPanel: React.FC<LiveSessionDetailsPanelProps> = ({
           onSelect={goToSibling}
         />
       </div>
-    </div>
+    </section>
   );
 };
 

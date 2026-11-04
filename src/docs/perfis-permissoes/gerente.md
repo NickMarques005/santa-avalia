@@ -1,38 +1,34 @@
 # Gerente
 
-O Gerente é o responsável pela criação, configuração e execução de eventos. É o perfil mais ativo operacionalmente — coordena toda a estrutura do evento e a equipe de avaliadores.
+O Gerente cria e conduz eventos: monta a estrutura, a equipe e os formulários e acompanha as avaliações. Pode atuar como **Organizador** dos eventos que cria.
 
-## O que o Gerente pode fazer
+## O que o Gerente acessa
 
-### Gestão de eventos
-- Criar novos eventos
-- Configurar todas as etapas do evento (datas, disciplinas, formulário)
-- Controlar a transição entre as fases do evento
-- Encerrar eventos
+Tudo o que o Avaliador acessa, mais a Biblioteca (formulários, templates e relatórios), a criação de eventos e o construtor de formulários.
 
-### Gestão de colaboradores
-- Adicionar e remover avaliadores e outros gerentes do evento
-- Delegar projetos aos avaliadores
-- Reatribuir delegações durante o período de avaliação
+## Criador do evento
 
-### Acompanhamento
-- Visualizar o painel de progresso das avaliações em tempo real
-- Ver o histórico de atividades do evento
-- Acessar todos os relatórios do evento
+Quem cria um evento vira **Organizador** dele. O Organizador tem todas as permissões do evento, independentemente do preset, e é o único que pode excluir o evento (enviá-lo à lixeira) e promover ou remover outros Organizadores. Um evento nunca fica sem Organizador, e só Gerentes e Administradores podem ser promovidos.
 
-### Relatórios e dados
-- Gerar e exportar todos os tipos de relatório
-- Configurar exportações agendadas
+## O que o Gerente pode fazer em um evento
 
-### Comunicação
-- Criar tarefas e atribuí-las à equipe
+Depende das permissões do evento. Com o preset **Padrão**, o Gerente que **não** é Organizador pode:
+
+- editar as informações do evento, arquivá-lo e duplicá-lo;
+- gerenciar membros (convidar, remover e, quando o evento permite, adicionar diretamente);
+- gerenciar projetos, disciplinas, formulários, vínculos e sessões;
+- ver as atividades e exportar dados;
+- gerenciar avaliações de terceiros (bloquear, marcar não compareceu, abrir nova rodada, descartar) e ver o resultado consolidado;
+- gerar relatórios.
+
+Nesse preset ele **não** pode publicar, iniciar, encerrar, estender ou cancelar o evento, nem publicar resultados (permissão **Publicar**), nem alterar as configurações do evento (**Gerenciar configurações**). Esses acessos são do Organizador, ou do Gerente quando o preset ou a matriz personalizada os concede. Veja [Permissões do Evento](/documentacao/perfis-permissoes/permissoes-evento).
 
 ## O que o Gerente não pode fazer
 
-- Alterar o perfil global de outros usuários
-- Acessar eventos de outros Gerentes sem ser adicionado
-- Modificar configurações globais do sistema
+- Alterar o papel global de outros usuários.
+- Acessar o painel de administração.
+- Atuar em eventos aos quais não pertence: é preciso ser membro.
 
-## Múltiplos gerentes por evento
+## Eventos de outras pessoas
 
-Um evento pode ter mais de um Gerente. O criador do evento é automaticamente o Gerente principal, mas pode adicionar outros com as mesmas permissões.
+O Gerente enxerga eventos conforme a **visibilidade** de cada um. Eventos públicos ou internos aparecem entre os disponíveis e na área pública; para entrar na equipe, é preciso convite, pedido de entrada ou adição direta.

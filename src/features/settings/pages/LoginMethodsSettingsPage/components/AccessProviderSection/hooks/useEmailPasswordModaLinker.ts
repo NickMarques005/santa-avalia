@@ -6,12 +6,17 @@ import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthS
 import { useAuthService } from "@/features/auth/hooks/useAuthService";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { firebaseProviderService } from "@/resources/firebase/services/FirebaseProviderService";
+import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
+import { useSettingsLoginMethodsService } from "@/features/settings/hooks/useSettingsLoginMethodsService";
+import { useLoginMethods } from "@/app/contexts/global/user/LoginMethodsContext";
 import { ShowPasswordState } from "@/shared/types/auth/authForm.types";
 
 export const useLinkEmailPasswordModalLinker = () => {
   const { user } = useUser();
   const { openModal, closeModal, updateModal } = useModalManager();
   const { getCustomToken } = useAuthService();
+  const { linkUserProvider } = useSettingsLoginMethodsService();
+  const { refreshProviders } = useLoginMethods();
   const { error, success } = useRequestToast();
   const modalIdRef = useRef<string | null>(null);
 
@@ -68,12 +73,20 @@ export const useLinkEmailPasswordModalLinker = () => {
         formValues.email,
         formValues.password
       );
+
+      // 3. O servidor confirma que o e-mail continua o mesmo da conta (senão desfaz o vínculo)
+      const idToken = await userAuth.getIdToken(true);
+      await linkUserProvider.mutateAsync({ idToken, providerId: "password" });
+      await refreshProviders();
+
       if (modalIdRef.current) closeModal(modalIdRef.current);
 
       success("Provedor de Email/Senha vinculado com sucesso!", "Provedor vinculado com sucesso");
     } catch (error) {
       console.error("Erro ao vincular email/senha:", error);
-      if (isFirebaseError(error)) {
+      if (error instanceof DefaultRequestError) {
+        setFormErrors((prev) => ({ ...prev, email: error.message }));
+      } else if (isFirebaseError(error)) {
         if (error.code === "auth/email-already-in-use") {
           setFormErrors((prev) => ({
             ...prev,

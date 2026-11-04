@@ -15,6 +15,7 @@ const SETTINGS_GROUP_KEYS = [
   "formBuilder",
   "feedback",
   "collaboration",
+  "reports",
 ] as const satisfies readonly (keyof EventSettings)[];
 
 // O PATCH do backend faz deep-merge por grupo de topo — não precisa de diff

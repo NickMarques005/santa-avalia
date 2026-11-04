@@ -1,4 +1,6 @@
 .card {
+  --accent: #64748b;
+
   background: #ffffff;
   border-radius: 16px;
   overflow: hidden;
@@ -10,140 +12,174 @@
   cursor: default;
   height: 100%;
 
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.04);
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 20, 0.06);
     border-color: #e2e8f0;
+    outline: none;
+  }
+
+  &:hover .quickActions,
+  &:focus-within .quickActions {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
+
+.failed {
+  border-color: #fdba74;
+
+  &:hover,
+  &:focus-visible {
+    border-color: #fb923c;
+  }
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+// ---------- Preview (ilustração) ----------
 
 .preview {
   position: relative;
-  padding: 0;
-  border-bottom: 1px solid #f1f5f9;
-  background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%);
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-  height: 108px;
+  align-items: center;
+  justify-content: center;
+  height: 132px;
+  margin: 10px 10px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f1f1f3;
 }
 
-.previewWithImage {
-  padding: 12px 16px;
+.illustration {
+  max-width: 70%;
+  max-height: 82%;
+  object-fit: contain;
+  user-select: none;
 }
 
-.previewHeader {
+.illustrationFallback {
+  color: var(--accent);
+  opacity: 0.45;
+}
+
+.formatChip,
+.statusChip {
   position: absolute;
   top: 8px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 1px solid transparent;
+}
+
+.formatChip {
   left: 8px;
+  background: #ffffff;
+  letter-spacing: 0.02em;
 }
 
-.previewBadges {
-  display: flex;
-  gap: 6px;
-  align-items: center;
+.pdf {
+  color: #dc2626;
+  border-color: #fecaca;
 }
 
-.formatBadge {
-  background-color: #eff6ff !important;
-  color: #1e40af !important;
-  font-size: 0.75rem;
+.docx {
+  color: #2563eb;
+  border-color: #bfdbfe;
+}
+
+.xlsx {
+  color: #059669;
+  border-color: #a7f3d0;
+}
+
+.csv {
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+.statusChip {
+  right: 8px;
   font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 6px;
+  backdrop-filter: blur(4px);
 }
 
-.statusBadge {
-  background-color: #fef3f7 !important;
-  color: #7f1d2a !important;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 6px;
-}
-
-.previewImageWrap {
+// Aparece no hover/foco do card; escondida mantém o preview limpo.
+.quickActions {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 80px;
-  padding: 6px 0 12px 0;
-}
-
-.previewImage {
-  width: 100%;
-  max-width: 340px;
-  height: 80px;
-  object-fit: cover;
-  border-radius: 12px;
-  display: block;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-}
-
-.chartPlaceholder {
-  position: relative;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  padding: 16px;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #cb4768 0%, #b05a72 100%);
-  border-radius: 0;
-  box-shadow: 0 4px 14px rgba(190, 18, 60, 0.2);
-  width: 100%;
-  max-width: none;
-  position: relative;
   overflow: hidden;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
 
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 100%);
+.quickAction {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border: none;
+  background: transparent;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  & + & {
+    border-left: 1px solid #f1f5f9;
+  }
+
+  &:hover {
+    background: #f8fafc;
   }
 }
 
-.placeholderHeader {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-}
-
-.placeholderCenter {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 48px;
-}
+// ---------- Conteúdo ----------
 
 .content {
-  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
   flex: 1;
+  padding: 12px 14px 12px;
 }
 
-.titleRow {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
+.type {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .title {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 600;
   color: #0f172a;
   line-height: 1.3;
-  max-height: calc(1.3em * 2);
+  min-height: calc(1.3em * 2);
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -151,113 +187,134 @@
   -webkit-box-orient: vertical;
 }
 
-.optionsButton {
-  background: transparent;
-  border: none;
-  padding: 6px;
-  cursor: pointer;
-  color: #94a3b8;
-  border-radius: 8px;
-  transition: all 0.15s ease;
-  flex-shrink: 0;
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 500;
 
-  &:hover {
-    background: #f1f5f9;
-    color: #64748b;
+  svg {
+    flex-shrink: 0;
   }
+}
+
+.detailName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.errorMessage {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .description {
-  color: #64748b;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  min-height: 42px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.metrics {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.metric {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  font-weight: 600;
-  font-size: 0.8rem;
-  background: #f8fafc;
-  padding: 6px 10px;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  color: #475569;
-  transition: all 0.15s ease;
-
-  &:hover {
-    background: #f1f5f9;
-    border-color: #cbd5e1;
-  }
-}
-
-.metricLabel {
-  color: #334155;
-}
-
-.more {
   color: #94a3b8;
-  font-size: 0.8rem;
-  font-weight: 500;
-  padding: 6px 10px;
 }
+
+.errorMessage {
+  color: #c2410c;
+}
+
+// ---------- Rodapé ----------
 
 .footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   margin-top: auto;
-  padding-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid #f1f5f9;
 }
 
-.meta {
+.origin {
   display: flex;
-  gap: 8px;
   align-items: center;
-  color: #94a3b8;
-  font-size: 0.8rem;
-  flex-wrap: wrap;
-}
-
-.metaLabel {
+  gap: 6px;
+  min-width: 0;
   color: #64748b;
-  font-weight: 500;
+  font-size: 0.78rem;
+
+  svg {
+    flex-shrink: 0;
+  }
 }
 
-.metaSeparator {
-  opacity: 0.4;
+.originLabel {
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-.version {
-  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
-  color: #9f1239;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  border: 1px solid #fce7f3;
-  flex-shrink: 0;
-}
-.clickable {
-  cursor: pointer;
+.footerInfo {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #94a3b8;
 }
 
 .menuSlot {
   flex-shrink: 0;
+}
+
+// ---------- Compacto (mobile, 2 por linha) ----------
+
+.compact {
+  border-radius: 14px;
+
+  &:hover {
+    transform: none;
+  }
+
+  .preview {
+    height: 96px;
+    margin: 8px 8px 0;
+    border-radius: 10px;
+  }
+
+  .formatChip,
+  .statusChip {
+    top: 6px;
+    padding: 2px 6px;
+    font-size: 0.64rem;
+  }
+
+  .formatChip {
+    left: 6px;
+  }
+
+  .statusChip {
+    right: 6px;
+  }
+
+  .content {
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .type {
+    font-size: 0.72rem;
+  }
+
+  .title {
+    font-size: 0.84rem;
+  }
+
+  .detail {
+    font-size: 0.74rem;
+  }
+
+  .footer {
+    padding-top: 8px;
+  }
 }

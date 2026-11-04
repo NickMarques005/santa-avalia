@@ -10,10 +10,13 @@ export default function DefaultBottomSheet({
   ariaLabel = "Painel",
   variant = "light",
   title,
+  titleIcon: TitleIcon,
+  headerExtra,
   maxHeightVh = 80,
   roundedSize = "1.25rem",
   headerClassName,
   contentClassName,
+  footer,
 }: DefaultBottomSheetProps) {
   return (
     <DefaultDrawer
@@ -31,10 +34,15 @@ export default function DefaultBottomSheet({
       >
         {title && (
           <div className={clsx(styles.header, headerClassName)}>
-            <h2 className={styles.title}>{title}</h2>
+            <h2 className={styles.title}>
+              {TitleIcon && <TitleIcon size={18} aria-hidden="true" />}
+              {title}
+            </h2>
+            {headerExtra}
           </div>
         )}
         <div className={clsx(styles.content, contentClassName)}>{children}</div>
+        {footer && <div className={styles.footer}>{footer}</div>}
       </div>
     </DefaultDrawer>
   );

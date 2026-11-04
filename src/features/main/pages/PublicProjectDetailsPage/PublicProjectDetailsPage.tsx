@@ -4,92 +4,82 @@ import styles from "./PublicProjectDetailsPage.module.scss";
 import { usePublicProjectDetails } from "../../contexts/PublicProjectDetailsContext";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import PublicRequestErrorState from "@/features/main/components/PublicRequestErrorState";
 import ProjectDisciplinesSection from "./components/ProjectDisciplinesSection";
 import ProjectDescriptionSection from "./components/ProjectDescriptionSection";
 import ProjectEvaluationsSection from "./components/ProjectEvaluationsSection";
 import ProjectTeamSection from "./components/ProjectTeamSection";
 import { CompletePublicProjectPaths } from "@/features/main/constants/publicProjectPaths";
+import { eventViewPath } from "@/features/main/constants/publicEventPaths";
 import images from "@/shared/utils/ui/images/images";
 import SkeletonPublicProjectDetailsLayout from "./components/SkeletonPublicProjectDetailsLayout";
-import { LuArrowLeft, LuCalendarDays, LuFolder } from "react-icons/lu";
+import { LuArrowLeft, LuCalendarDays } from "react-icons/lu";
+import { FaFolderOpen } from "react-icons/fa6";
 
-const STATUS_LABEL: Record<
-  string,
-  {
-    label: string;
-    color: string;
-    backgroundColor: string;
-  }
-> = {
-  draft: {
-    label: "Rascunho",
-    color: "#e4e5e8",
-    backgroundColor: "#d2d3d69f",
-  },
-  submitted: {
-    label: "Submetido",
-    color: "#b4c2ff",
-    backgroundColor: "#1b357b9f",
-  },
-  presented: {
-    label: "Apresentado",
-    color: "#b4ffb4",
-    backgroundColor: "#1b7b3f9f",
-  },
-  not_presented: {
-    label: "Não Apresentado",
-    color: "#ffb4b7",
-    backgroundColor: "#7b1b1b9f",
-  },
-};
+const HERO_BACKGROUND_ILLUSTRATION = images.main_images.illustration.public_project_background_illustration;
+
+const formatGrade =(value: number) =>
+  value.toLocaleString("pt-BR", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 2,
+  });
 
 const PublicProjectDetailsPage: React.FC = () => {
-  const { projectDetails, isLoading, error } = usePublicProjectDetails();
+  const { projectDetails, isLoading, error, notFound, refetch, isRefetching } =
+    usePublicProjectDetails();
   if (isLoading) {
     return <SkeletonPublicProjectDetailsLayout />;
   }
-  if (error || !projectDetails) {
+  if (!projectDetails) {
+    // 404 e falha de rede/429 são coisas diferentes: só o 1º é "não encontrado".
     return (
       <div className={styles.fallbackWrapper}>
-        <EmptyStateFallback
-          title="Projeto não encontrado"
-          description="O projeto que você está procurando não existe ou não está disponível."
-          illustrationSrc={
-            images.state_images.illustrations.small_calendar_empty
-          }
-          size="small"
-          showCircularBackground
-          centered
-          cta={
-            <ButtonLink
-              variant="filled"
-              scheme={"primary"}
-              radius="pill"
-              to={CompletePublicProjectPaths.ROOT}
-            >
-              Ver Projetos
-            </ButtonLink>
-          }
-        />
+        {notFound ? (
+          <EmptyStateFallback
+            title="Projeto não encontrado"
+            description="O projeto que você está procurando não existe ou não está disponível."
+            illustrationSrc={
+              images.state_images.illustrations.small_calendar_empty
+            }
+            size="small"
+            showCircularBackground
+            centered
+            cta={
+              <ButtonLink
+                variant="filled"
+                scheme={"primary"}
+                radius="pill"
+                to={CompletePublicProjectPaths.ROOT}
+              >
+                Ver Projetos
+              </ButtonLink>
+            }
+          />
+        ) : (
+          <PublicRequestErrorState
+            error={error}
+            subject="o projeto"
+            onRetry={refetch}
+            isRetrying={isRefetching}
+            size="small"
+          />
+        )}
       </div>
     );
   }
   const {
     name,
     description,
-    longDescription,
     avatarUrl,
     avgGrade,
     evaluationsCount,
-    eventName,
-    eventAvatarUrl,
-    status,
-    groupMembers = [],
-    disciplines = [],
-    evaluations = [],
+    maxScore,
+    event,
+    groupMembers,
+    disciplines,
+    evaluations,
   } = projectDetails;
 
-  const statusInfo = status ? STATUS_LABEL[status] : null;
   return (
     <div className={styles.page}>
       <div className={styles.topBar}>
@@ -99,73 +89,60 @@ const PublicProjectDetailsPage: React.FC = () => {
         </Link>
       </div>
 
-      <div className={styles.mediaContainer}>
-        <div className={styles.projectImageWrapper}>
-          {avatarUrl ? (
-            <>
-              <img src={avatarUrl} alt={name} className={styles.projectImage} />
-              <div className={styles.projectImageOverlay} />
-            </>
-          ) : (
-            <div className={styles.projectImageFallback}>
-              <div className={styles.fallbackSpot1} />
-              <div className={styles.fallbackSpot2} />
-              <LuFolder size={52} color="rgba(255,255,255,0.6)" />
-            </div>
-          )}
-
-          {statusInfo && (
-            <div
-              className={styles.statusBadge}
-              style={{
-                backgroundColor: statusInfo.backgroundColor,
-                borderColor: `${statusInfo.color}40`,
-                color: statusInfo.color,
-              }}
-            >
-              {statusInfo.label}
-            </div>
-          )}
-        </div>
-
-        {disciplines.length > 0 && (
-          <div className={styles.disciplinesWrapper}>
-            <ProjectDisciplinesSection disciplines={disciplines} />
-          </div>
-        )}
-      </div>
-
       <div className={styles.contentContainer}>
         <div className={styles.mainColumn}>
+          <div className={styles.hero}>
+            {avatarUrl ? (
+              <img src={avatarUrl} alt={name} className={styles.heroImage} />
+            ) : (
+              <div
+                className={styles.heroFallback}
+                style={
+                  HERO_BACKGROUND_ILLUSTRATION
+                    ? ({ "--hero-bg-image": `url(${HERO_BACKGROUND_ILLUSTRATION})` } as React.CSSProperties)
+                    : undefined
+                }
+              >
+                <div className={styles.heroIconWrap}>
+                  <FaFolderOpen size={48} />
+                </div>
+              </div>
+            )}
+          </div>
+
           <div className={styles.titleBlock}>
             <div className={styles.titleLeft}>
               <h1 className={styles.title}>{name}</h1>
 
-              {eventName && (
-                <div className={styles.eventBadge}>
-                  <div className={styles.eventIconWrapper}>
-                    {eventAvatarUrl ? (
-                      <img
-                        src={eventAvatarUrl}
-                        alt={eventName}
-                        className={styles.eventIcon}
-                      />
-                    ) : (
-                      <LuCalendarDays size={14} color="#c31432" />
-                    )}
-                  </div>
-                  <span className={styles.eventName}>{eventName}</span>
+              <Link
+                to={eventViewPath(event.slug)}
+                className={styles.eventBadge}
+              >
+                <div className={styles.eventIconWrapper}>
+                  {event.avatarUrl ? (
+                    <img
+                      src={event.avatarUrl}
+                      alt={event.name}
+                      className={styles.eventIcon}
+                    />
+                  ) : (
+                    <LuCalendarDays size={14} color="#7a1f36" />
+                  )}
                 </div>
-              )}
+                <span className={styles.eventName}>{event.name}</span>
+              </Link>
             </div>
 
+            {/* Nota só existe depois que o organizador publica os resultados (e o projeto tem nota). */}
             {avgGrade != null && (
               <div className={styles.gradeContainer}>
                 <div className={styles.gradeCircle}>
                   <span className={styles.gradeValue}>
-                    {avgGrade.toFixed(1)}
+                    {formatGrade(avgGrade)}
                   </span>
-                  <span className={styles.gradeLabel}>nota</span>
+                  <span className={styles.gradeLabel}>
+                    {maxScore != null ? `de ${maxScore}` : "nota"}
+                  </span>
                 </div>
                 {evaluationsCount != null && evaluationsCount > 0 && (
                   <span className={styles.gradeSubtext}>
@@ -177,17 +154,23 @@ const PublicProjectDetailsPage: React.FC = () => {
             )}
           </div>
 
-          <ProjectDescriptionSection
-            description={description ?? null}
-            longDescription={longDescription}
-          />
+          <ProjectDescriptionSection description={description} />
 
-          <ProjectEvaluationsSection evaluations={evaluations} />
+          {/* Só aparece quando o visitante pode ver as avaliações (resultados publicados + feedback público/autor). */}
+          {evaluations.length > 0 && (
+            <ProjectEvaluationsSection
+              evaluations={evaluations}
+              maxScore={maxScore}
+            />
+          )}
         </div>
 
-        {groupMembers.length > 0 && (
+        {(disciplines.length > 0 || groupMembers.length > 0) && (
           <div className={styles.sideColumn}>
-            <ProjectTeamSection members={groupMembers} />
+            <ProjectDisciplinesSection disciplines={disciplines} />
+            {groupMembers.length > 0 && (
+              <ProjectTeamSection members={groupMembers} />
+            )}
           </div>
         )}
       </div>

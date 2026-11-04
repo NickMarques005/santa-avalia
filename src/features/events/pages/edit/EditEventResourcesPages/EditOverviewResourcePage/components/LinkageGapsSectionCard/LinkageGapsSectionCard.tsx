@@ -8,11 +8,13 @@ import {
 
 interface LinkageGapsSectionCardProps {
   items: LinkageGapItem[];
+  // sem nenhum recurso no evento não existe vínculo a cobrar — "tudo conectado" seria enganoso
+  hasResources: boolean;
 }
 
 const MAX_VISIBLE = 4;
 
-const LinkageGapsSectionCard: React.FC<LinkageGapsSectionCardProps> = ({ items }) => {
+const LinkageGapsSectionCard: React.FC<LinkageGapsSectionCardProps> = ({ items, hasResources }) => {
   const issueItems: ResourceIssueItem[] = items.map((item) => ({
     id: item.id,
     kind: item.kind,
@@ -25,8 +27,12 @@ const LinkageGapsSectionCard: React.FC<LinkageGapsSectionCardProps> = ({ items }
       title="Vínculos incompletos"
       items={issueItems}
       maxVisible={MAX_VISIBLE}
-      emptyText="Nenhum vínculo pendente — tudo conectado corretamente."
-      emptyTitle="Tudo conectado"
+      emptyText={
+        hasResources
+          ? "Nenhum vínculo pendente — tudo conectado corretamente."
+          : "Não há recursos para vincular ainda — crie projetos e disciplinas primeiro."
+      }
+      emptyTitle={hasResources ? "Tudo conectado" : "Nada para vincular"}
       emptyIcon={<LuLink aria-hidden="true" />}
     />
   );

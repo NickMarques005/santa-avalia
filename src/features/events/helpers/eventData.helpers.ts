@@ -23,6 +23,18 @@ export function getEventLocation(
   );
 }
 
+const DATE_ONLY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/**
+ * `new Date("YYYY-MM-DD")` é interpretado como meia-noite UTC, o que no Brasil
+ * (UTC-3) cai no dia anterior. Datas sem horário são tratadas como data local;
+ * ISO completo segue o parse padrão.
+ */
+function parseEventDate(value: string): Date {
+  const m = DATE_ONLY_RE.exec(value);
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(value);
+}
+
 export function formatDateRange(
   start?: string | null,
   end?: string | null,
@@ -30,12 +42,12 @@ export function formatDateRange(
   if (!start && !end) return null;
   try {
     if (start && end) {
-      const s = new Date(start).toLocaleDateString();
-      const e = new Date(end).toLocaleDateString();
+      const s = parseEventDate(start).toLocaleDateString();
+      const e = parseEventDate(end).toLocaleDateString();
       return `${s} - ${e}`;
     }
-    if (start) return new Date(start).toLocaleDateString();
-    if (end) return new Date(end).toLocaleDateString();
+    if (start) return parseEventDate(start).toLocaleDateString();
+    if (end) return parseEventDate(end).toLocaleDateString();
   } catch {
     return null;
   }
@@ -45,7 +57,7 @@ export function formatDateRange(
 export function formatStartDate(start?: string | null): string | null {
   if (!start) return null;
   try {
-    const d = new Date(start);
+    const d = parseEventDate(start);
     if (Number.isNaN(d.getTime())) return null;
     return d.toLocaleDateString("pt-BR", {
       day: "2-digit",
@@ -62,7 +74,7 @@ export function getStartDayAndMonth(
 ): { day: number; month: string } | null {
   if (!start) return null;
   try {
-    const d = new Date(start);
+    const d = parseEventDate(start);
     if (Number.isNaN(d.getTime())) return null;
     const day = d.getDate();
     let monthRaw = d.toLocaleString("pt-BR", { month: "short" }); // "jun."
@@ -95,8 +107,8 @@ export function formatEventDateRange(
   if (!start && !end) return null;
 
   try {
-    const s = start ? new Date(start) : null;
-    const e = end ? new Date(end) : null;
+    const s = start ? parseEventDate(start) : null;
+    const e = end ? parseEventDate(end) : null;
 
     if (s && Number.isNaN(s.getTime())) return null;
     if (e && Number.isNaN(e.getTime())) return null;

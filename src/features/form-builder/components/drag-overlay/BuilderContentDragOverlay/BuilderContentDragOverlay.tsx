@@ -7,6 +7,7 @@ import styles from "./BuilderContentDragOverlay.module.scss";
 import { BuilderContentDragOverlayProps } from "./types";
 import clsx from "clsx";
 import BuilderImageCard from "@/features/form-builder/pages/BuildFormMainPage/components/cards/BuilderImageCard/BuilderImageCard";
+import BuilderVideoCard from "@/features/form-builder/pages/BuildFormMainPage/components/cards/BuilderVideoCard";
 
 const BuilderContentDragOverlay = React.forwardRef<
   HTMLDivElement,
@@ -94,6 +95,31 @@ const BuilderContentDragOverlay = React.forwardRef<
           themeColor={themeColor}
           data-builder-item-id={content.id}
           data-builder-item-type="image"
+          isDragOverlayComponent
+        />
+      </div>
+    );
+  }
+
+  // Video type
+  if (content.type === "video") {
+    return (
+      <div
+        ref={ref}
+        className={clsx(styles.overlay, themeColor && `theme-${themeColor}`)}
+      >
+        <BuilderVideoCard
+          id={compositeId}
+          sectionId={sectionId}
+          itemId={content.id}
+          isSelected={isSelected}
+          isEditSelected={false}
+          onSelect={() => {}}
+          onEditSelect={() => {}}
+          onClearSelection={() => {}}
+          themeColor={themeColor}
+          data-builder-item-id={content.id}
+          data-builder-item-type="video"
           isDragOverlayComponent
         />
       </div>

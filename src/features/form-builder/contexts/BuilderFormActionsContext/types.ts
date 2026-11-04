@@ -4,7 +4,7 @@ import type { InlineImageData } from "@/shared/types/image/inline-image.types";
 import type { FormQuestion } from "@/features/form/types/form-content.types";
 import type { QuestionValidationConfig } from "@/features/form/types/form-question-config.types";
 import { BuilderItemType } from "@/features/form-builder/types/form-builder-selection.types";
-import { FormSection, SectionEndAction } from "@/features/form/types/form.types";
+import { FormSection, SectionEndAction, SectionFlow } from "@/features/form/types/form.types";
 
 export interface BuilderFormActionContextValue {
   // Ações de questão
@@ -61,6 +61,10 @@ export interface BuilderFormActionContextValue {
   addNewImage: () => void;
   addImageToSection: (sectionId: string) => void;
 
+  // Ações de vídeo
+  addNewVideo: () => void;
+  addVideoToSection: (sectionId: string) => void;
+
   // Ações de seção
   addNewSection: () => void;
   addNewSectionToEnd: () => void;
@@ -70,6 +74,7 @@ export interface BuilderFormActionContextValue {
   reorderSections: (newSections: FormSection[]) => void;
   // Ações de endAction
   updateSectionEndAction: (sectionId: string, endAction: SectionEndAction) => void;
+  updateSectionFlow: (sectionId: string, flow: SectionFlow | undefined) => void;
   getSectionEndAction: (sectionId: string) => SectionEndAction;
 
 

@@ -42,6 +42,7 @@ export function toFormAssignment(
     eventId,
     gradedEvaluators: item.gradedEvaluators,
     accessMode: item.accessMode,
+    openEvaluatorsLimit: item.openEvaluatorsLimit,
     restrictedToSessionPeriod: item.restrictedToSessionPeriod,
     relativeWeight: item.relativeWeight,
     createdAt: "",

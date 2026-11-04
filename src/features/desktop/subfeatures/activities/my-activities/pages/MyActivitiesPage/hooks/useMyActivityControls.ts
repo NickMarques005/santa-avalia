@@ -37,7 +37,8 @@ export function useMyActivityControls(
     return { startDate: interval.start.toISOString(), endDate: interval.end.toISOString() };
   }, [isRangeActive, periodUnit, anchorDate]);
 
-  const { data: stats } = useGetMyActivityStats();
+  const statsQuery = useGetMyActivityStats();
+  const stats = statsQuery.data;
   const entityCounts = stats?.byEntityType ?? {};
   const total = stats?.total ?? 0;
   const unreadCount = stats?.unread ?? 0;
@@ -66,5 +67,6 @@ export function useMyActivityControls(
     setAnchorDate,
     startDate,
     endDate,
+    isLoadingStats: statsQuery.isLoading,
   };
 }

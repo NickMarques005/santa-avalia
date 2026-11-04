@@ -1,0 +1,92 @@
+@use "../../styles/status.tokens" as *;
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: $cal-text;
+  text-align: center;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: $cal-text-muted;
+}
+
+.legendExtended {
+  color: $cal-extended-text;
+}
+
+.summary {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid $cal-border;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: $cal-text;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .toolbar {
+    padding: 0;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "title title"
+      "nav right";
+  }
+
+  .title {
+    grid-area: title;
+    text-align: left;
+  }
+
+  .nav {
+    grid-area: nav;
+  }
+
+  .right {
+    grid-area: right;
+  }
+}
+
+@media (max-width: 600px) {
+  .legend {
+    display: none;
+  }
+}

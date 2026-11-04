@@ -8,6 +8,7 @@
 
 import { WeightItem } from "@/features/form/types/form-scoring.types";
 import { omitObject } from "@/shared/utils/object/omit";
+import { allocateProportionally } from "./allocation";
 
 /**
  * Normaliza pesos para somar 100%
@@ -100,9 +101,12 @@ export function normalizeWeightsAfterChange<T extends WeightItem>(
   // negativos.
   const distributable = Math.max(0, headroom);
 
-  const unlockedTotal = unlockedOthers.reduce(
-    (sum, item) => sum + item.percentage,
-    0,
+  // Inteiros sempre que possível; soma exata sem centavos soltos (29,99/30,01).
+  const allocated = new Map(
+    allocateProportionally(
+      distributable,
+      unlockedOthers.map((item) => item.percentage),
+    ).map((value, index) => [unlockedOthers[index].id, value]),
   );
 
   return items.map((item) => {
@@ -125,15 +129,7 @@ export function normalizeWeightsAfterChange<T extends WeightItem>(
       return base;
     }
 
-    const newValue =
-      unlockedTotal === 0
-        ? distributable / unlockedOthers.length
-        : (item.percentage / unlockedTotal) * distributable;
-
-    return {
-      ...base,
-      percentage: Math.round(newValue * 100) / 100, // 2 decimais
-    };
+    return { ...base, percentage: allocated.get(item.id) ?? 0 };
   });
 }
 

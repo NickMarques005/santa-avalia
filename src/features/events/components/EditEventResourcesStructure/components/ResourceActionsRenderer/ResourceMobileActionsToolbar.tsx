@@ -6,6 +6,7 @@ import {
   LuLayers,
   LuFilePlus,
   LuFolderPlus,
+  LuFileText,
 } from "react-icons/lu";
 import { TbCube } from "react-icons/tb";
 import FloatingVerticalActionToolbar from "@/shared/components/overlay/toolbar/FloatingVerticalActionToolbar";
@@ -16,6 +17,7 @@ import { eventResourceActionDropdownOptions } from "@/features/events/constants/
 import { EditResourceTabType } from "@/features/events/constants/editResourceTab.options";
 import { useEditEventCreateForm } from "@/features/events/contexts/edit/EditEventCreateFormContext";
 import type { CreateEventFormInitialMode } from "@/features/events/contexts/edit/EditEventCreateFormContext";
+import { useGenerateReportAction } from "@/features/events/hooks/useGenerateReportAction";
 import type { ResourceActionsRendererProps } from "./types";
 
 // Resolve as mesmas ações de ResourceActionsRenderer, só que como dados
@@ -36,12 +38,14 @@ const ResourceMobileActionsToolbar: React.FC<ResourceActionsRendererProps> = ({
     currentEvent?.event,
   );
   const { open: openCreateForm } = useEditEventCreateForm();
+  const generateReportAction = useGenerateReportAction();
 
   const actions = getMobileResourceActions(activeTab, {
     canManageResources,
     onCreateResource,
     onAddDisciplineTemplates,
     openCreateForm,
+    generateReportAction,
   });
 
   return (
@@ -61,6 +65,7 @@ function getMobileResourceActions(
     onCreateResource: ResourceActionsRendererProps["onCreateResource"];
     onAddDisciplineTemplates?: () => void;
     openCreateForm: (mode: CreateEventFormInitialMode) => void;
+    generateReportAction: { label: string; onClick: () => void } | null;
   },
 ): FloatingToolbarAction[] {
   const {
@@ -68,6 +73,7 @@ function getMobileResourceActions(
     onCreateResource,
     onAddDisciplineTemplates,
     openCreateForm,
+    generateReportAction,
   } = handlers;
 
   if (activeTab === "overview") {
@@ -177,7 +183,20 @@ function getMobileResourceActions(
     ];
   }
 
-  // Avaliações / Relatórios ainda sem página própria.
+  if (activeTab === "reports") {
+    if (!generateReportAction) return [];
+    return [
+      {
+        value: "generate-report",
+        label: generateReportAction.label,
+        icon: LuFileText,
+        onClick: generateReportAction.onClick,
+        scheme: "primary" as const,
+      },
+    ];
+  }
+
+  // Avaliações ainda sem página própria.
   return [];
 }
 

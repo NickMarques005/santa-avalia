@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { FormGlobalSettings } from "@/features/settings/types/formGlobalSettings.types";
+import type { EventFormBuilderSettings } from "@/features/events/types/event.settings.types";
+import { resolveFormBuilderPrefs } from "@/features/form/helpers/resolveFormBuilderPrefs.helper";
 
 // Campos "básicos" de um form de evento — os únicos editáveis fora do Form
 // Builder (título/descrição/tema/visibilidade/3 configs, todos já
@@ -24,6 +26,7 @@ export const eventFormBasicFieldsSchema = z.object({
   visibility: z.enum(["public", "private", "unlisted"]),
   oneQuestionPerPage: z.boolean(),
   scoringMode: z.enum(["none", "enabled"]),
+  requireManualFinalGrade: z.boolean(),
   submissionMode: z.enum(["single", "singleWithRevision", "multiple"]),
 });
 
@@ -36,6 +39,7 @@ export const DEFAULT_EVENT_FORM_BASIC_FIELDS: EventFormBasicFieldsValues = {
   visibility: "private",
   oneQuestionPerPage: false,
   scoringMode: "none",
+  requireManualFinalGrade: false,
   submissionMode: "singleWithRevision",
 };
 
@@ -43,8 +47,11 @@ export const DEFAULT_EVENT_FORM_BASIC_FIELDS: EventFormBasicFieldsValues = {
  * submissão) como default dos campos do painel "Novo formulário" — o
  * usuário ainda pode trocar por formulário, só muda o valor inicial. */
 export function buildDefaultEventFormBasicFields(
-  globalSettings: FormGlobalSettings | null,
+  personalSettings: FormGlobalSettings | null,
+  eventFormBuilder?: EventFormBuilderSettings | null,
 ): EventFormBasicFieldsValues {
+  // Formulário de evento: o que o evento definiu vence a preferência pessoal.
+  const globalSettings = resolveFormBuilderPrefs(personalSettings, eventFormBuilder);
   if (!globalSettings) return DEFAULT_EVENT_FORM_BASIC_FIELDS;
   return {
     ...DEFAULT_EVENT_FORM_BASIC_FIELDS,

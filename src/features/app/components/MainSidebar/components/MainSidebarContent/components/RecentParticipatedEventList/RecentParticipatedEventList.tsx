@@ -26,7 +26,7 @@ const RecentParticipatedEventList: React.FC<RecentParticipatedEventListProps> = 
                     />
                 )}
                 initialLoading={isLoading}
-                initialLoadingComponent={<SkeletonCardList SkeletonComponent={<SkeletonMiniHorizontalCard/>} />}
+                initialLoadingComponent={<SkeletonCardList SkeletonRenderer={<SkeletonMiniHorizontalCard/>} />}
                 className={styles.listWrap}
                 hasMore={false}
             />

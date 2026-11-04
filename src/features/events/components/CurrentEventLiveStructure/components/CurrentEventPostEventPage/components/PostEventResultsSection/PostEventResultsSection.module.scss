@@ -243,10 +243,27 @@ $accent: #c9273e;
 .analysisCard {
   display: flex;
   flex-direction: column;
+}
 
-  > .cardTitle {
-    margin-bottom: 0.6rem;
-  }
+.analysisHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.publishedChip {
+  background-color: #dcf5e3;
+  color: #15803d;
+}
+
+.outcomeNote {
+  margin: 0;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: #6b7280;
 }
 
 .analysisList {

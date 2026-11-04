@@ -1,18 +1,38 @@
-import { ReportType, GroupByType, ReportFilters } from "@/features/reports/types/report.types";
+import { GeneralTemplate } from "./template-base.types";
+import type {
+  GroupByType,
+  ReportAppearance,
+  ReportFormatType,
+  ReportType,
+} from "@/features/reports/types/report.types";
 
-// Shell inerte — "UserReportTemplate" (RDN v1) está fora de escopo em
-// progress/RDN-reports-postevento.md §17 ("Fora de escopo"). Este tipo
-// existe só para o shell de UI já construído em ReportTemplatesPage
-// continuar compilando; não há service/endpoint por trás disso ainda.
-export interface ReportTemplateItem {
-  id: string;
+// Receita reutilizável de relatório (GET templates/reports): tipo, formato padrão, peças,
+// agrupamento e aparência. Nada de evento/origem — isso o usuário escolhe ao aplicar.
+export interface ReportTemplate extends GeneralTemplate {
+  templateType: "report";
   title: string;
   description?: string;
-  baseType: ReportType;
+  reportType: ReportType;
+  format: ReportFormatType;
+  // Ausente = todas as peças; `[]` = só o conteúdo mandatório (mesma semântica do generate).
   blocks?: string[];
+  blockParams?: Record<string, number>;
   groupBy?: GroupByType;
-  filters?: ReportFilters;
-  createdBy?: string;
-  createdAt?: string;
-  updatedAt?: string;
+  appearance?: ReportAppearance | null;
+}
+
+export interface CreateReportTemplateDto {
+  title: string;
+  description?: string;
+  tags?: string[];
+  reportType: ReportType;
+  format: ReportFormatType;
+  blocks?: string[];
+  blockParams?: Record<string, number>;
+  groupBy?: GroupByType;
+  appearance?: ReportAppearance | null;
+}
+
+export interface UpdateReportTemplateDto extends Partial<CreateReportTemplateDto> {
+  isEditableByOthers?: boolean;
 }

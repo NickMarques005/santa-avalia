@@ -1,5 +1,26 @@
 import type { FormQuestionType } from "@/features/form/types/form-question-config.types";
 import type { QuestionWeight } from "@/features/form/types/form-scoring.types";
+import {
+  OTHER_OPTION_ID,
+  toOptionId,
+} from "@/shared/lib/validation/question-answer-validation";
+
+type ScorableOption = {
+  id: string;
+  weight?: { enabled: boolean; points: number; isCorrect?: boolean };
+};
+
+/**
+ * Opções pontuáveis da questão: as reais + a virtual "Outro" (id reservado) quando habilitada e com peso. A resposta
+ * "Outro" deve ser convertida com `toOptionId` antes de casar com estas opções.
+ */
+export function withOtherOption(
+  options: ScorableOption[],
+  optionsConfig?: { allowOther?: boolean; otherWeight?: ScorableOption["weight"] },
+): ScorableOption[] {
+  if (!optionsConfig?.allowOther || !optionsConfig.otherWeight) return options;
+  return [...options, { id: OTHER_OPTION_ID, weight: optionsConfig.otherWeight }];
+}
 
 /**
  * Calcula pontuação automática para questões do tipo Linear Scale
@@ -260,12 +281,15 @@ export function calculateQuestionResponsePoints(
 
     case "multiple_choice":
     case "dropdown":
-      return calculateMultipleChoicePoints(response, questionConfig.options);
+      return calculateMultipleChoicePoints(
+        toOptionId(response),
+        withOtherOption(questionConfig.options, questionConfig.optionsConfig),
+      );
 
     case "checkboxes":
       return calculateCheckboxesPoints(
-        response,
-        questionConfig.options,
+        (response as string[]).map(toOptionId),
+        withOtherOption(questionConfig.options, questionConfig.optionsConfig),
         weight.maxPoints,
         "capped", // estratégia padrão
       );

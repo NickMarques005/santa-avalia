@@ -28,13 +28,6 @@ interface LiveSessionCardProps {
   style?: React.CSSProperties;
 }
 
-// Card de sessão reutilizado tanto na track principal (variant="track") quanto
-// na prévia "Próximas sessões" (variant="compact", só a identificação
-// essencial) — é só o "trigger" visual; detalhes (lista de projetos) vivem no
-// LiveSessionPreviewTrigger (hover popover / drawer), não aqui dentro. O
-// estado visual (ao vivo/futura/encerrada/sem projetos) é sempre derivado do
-// mesmo OccurrenceEvaluationGroup que alimenta a aba Avaliações — nunca uma
-// cópia própria de regra de negócio.
 const LiveSessionCard: React.FC<LiveSessionCardProps> = ({
   group,
   variant = "track",

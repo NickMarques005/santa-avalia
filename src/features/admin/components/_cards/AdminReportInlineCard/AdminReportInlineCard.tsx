@@ -1,13 +1,5 @@
 import React, { useMemo } from "react";
-import {
-  LuDownload,
-  LuTrash2,
-  LuExternalLink,
-  LuClipboardCheck,
-  LuFolderOpen,
-  LuCalendarDays,
-  LuChartBarBig,
-} from "react-icons/lu";
+import { LuDownload, LuTrash2, LuExternalLink } from "react-icons/lu";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import CardLink from "@/shared/components/controls/toggle/link/CardLink";
 import ProfileAvatar from "@/shared/components/primitives/avatar/ProfileAvatar";
@@ -24,7 +16,7 @@ import {
   ReportType,
 } from "@/features/reports/types/report.types";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
-import { IconType } from "react-icons";
+import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import styles from "./AdminReportInlineCard.module.scss";
 import images from "@/shared/utils/ui/images/images";
 
@@ -32,36 +24,13 @@ const FORMAT_IMAGES: Record<ReportFormatType, string> = {
   pdf: images.generic_images.icons.files.pdf.default,
   csv: images.generic_images.icons.files.csv.default,
   xlsx: images.generic_images.icons.files.xls.default,
+  docx: images.generic_images.icons.files.doc.default,
 };
 
-const REPORT_TYPE_CONFIG: Record<
-  ReportType,
-  { label: string; icon: IconType; color: string; bg: string }
-> = {
-  evaluation: {
-    label: "Avaliação",
-    icon: LuClipboardCheck,
-    color: "#3b82f6",
-    bg: "rgba(59,130,246,0.1)",
-  },
-  project: {
-    label: "Projeto",
-    icon: LuFolderOpen,
-    color: "#8b5cf6",
-    bg: "rgba(139,92,246,0.1)",
-  },
-  event: {
-    label: "Evento",
-    icon: LuCalendarDays,
-    color: "#06b6d4",
-    bg: "rgba(6,182,212,0.1)",
-  },
-  comparative: {
-    label: "Comparativo",
-    icon: LuChartBarBig,
-    color: "#f59e0b",
-    bg: "rgba(245, 120, 11, 0.1)",
-  },
+// Cor/ícone/rótulo do tipo vêm do TYPE_CONFIG (fonte única, a mesma dos badges da página de gerenciamento).
+const getTypeVisual = (type: ReportType) => {
+  const { label, icon, accent, accentRgb } = TYPE_CONFIG[type];
+  return { label, icon, color: accent, bg: `rgba(${accentRgb},0.1)` };
 };
 
 type ReportAction = "view" | "download" | "delete";
@@ -79,7 +48,7 @@ const AdminReportInlineCard: React.FC<AdminReportInlineCardProps> = ({
 }) => {
   const fmt = report.format ?? "pdf";
   const statusCfg = REPORT_STATUS_CONFIG[report.status];
-  const typeCfg = REPORT_TYPE_CONFIG[report.type];
+  const typeCfg = getTypeVisual(report.type);
   const TypeIcon = typeCfg.icon;
 
   const formatImage =
@@ -195,10 +164,6 @@ const AdminReportInlineCard: React.FC<AdminReportInlineCardProps> = ({
               borderColor: statusCfg.border,
             }}
           >
-            <span
-              className={styles.statusDot}
-              style={{ background: statusCfg.color }}
-            />
             {statusCfg.label}
           </span>
 

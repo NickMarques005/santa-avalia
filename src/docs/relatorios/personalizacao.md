@@ -1,29 +1,29 @@
 # Personalização de Relatórios
 
-Os relatórios do Santa Avalia podem ser personalizados para exibir exatamente as informações que você precisa, na ordem e formato que preferir.
+Ao gerar, você escolhe o que entra no relatório e como ele aparece.
 
-## Colunas visíveis
+## Peças de conteúdo
 
-Em qualquer relatório, clique em **Colunas** para escolher quais campos aparecem na tabela. Campos desmarcados não aparecem na tela nem na exportação.
+Cada tipo tem um **resumo** (sempre presente) e peças opcionais, exibidas sempre na mesma ordem. Sem nenhuma peça marcada, sai apenas o resumo (e, no Comparativo, o ranking). Em **CSV**, as peças de gráfico ficam de fora.
 
-Isso é útil para criar versões simplificadas do relatório — por exemplo, uma versão para divulgação pública com apenas título, disciplina e nota final, sem expor dados dos avaliadores.
+Isso permite versões diferentes do mesmo relatório. Para entregar a um grupo de alunos, por exemplo, gere o Relatório de Projeto sem notas por avaliador, desvio padrão, outliers e sinalização de atenção: sobram a nota final, os critérios e os comentários.
 
-## Ordenação e agrupamento
+## Agrupar e filtrar por disciplina
 
-- **Ordenação** — clique no cabeçalho de qualquer coluna para ordenar
-- **Agrupamento** — agrupe os resultados por disciplina, avaliador ou faixa de nota
+- **Agrupar:** nos relatórios do Evento e Comparativo, o ranking pode sair em uma tabela por disciplina, com a posição calculada dentro dela. Um projeto de mais de uma disciplina aparece em todas; quem não tem disciplina vai para "Sem disciplina".
+- **Filtrar:** no Comparativo, escolher uma disciplina restringe o relatório a ela, e o resumo e as posições passam a valer só para ela.
 
-## Salvando configurações
+Não há filtro por **período**: o relatório usa sempre o resultado consolidado do evento inteiro, para os números baterem com a tela de resultados.
 
-As configurações de colunas, filtros e ordenação podem ser salvas como um **modelo de relatório** para reutilização. Acesse **Relatórios → Modelos Salvos** para gerenciá-los.
+## Aparência
 
-## Cabeçalho personalizado no PDF
+- **Cor principal:** usada em títulos e tabelas (PDF, Word e Excel).
+- **Logo** (só PDF e Word): *herdar* usa a logo do evento ou, se não houver, a da Santa Avalia; *própria* aceita PNG ou JPG de até **2 MB**; *sem logo* tira a logo do cabeçalho. Se a imagem não puder ser embutida, o arquivo sai com a logo padrão: a geração nunca falha por causa dela.
+- **Tema da tabela** (só Excel): o mesmo catálogo de temas da exportação de listas. Sem tema, usa a cor principal.
 
-Na exportação em PDF, o Gerente pode adicionar:
+O padrão de cor e logo vem das configurações do evento. O que você escolhe ao gerar vale só para aquele relatório, campo a campo: mudar só a cor mantém a logo do evento.
 
-- Logo da instituição
-- Título personalizado do relatório
-- Subtítulo e data de geração
-- Rodapé com informações institucionais
+## O que o relatório nunca mostra
 
-Acesse **Exportar → PDF → Configurações de Cabeçalho** antes de gerar o arquivo.
+- O **motivo** com que um organizador descartou uma avaliação, que é nota interna. A avaliação descartada aparece como "Descartada", fora de médias, desvio e ranking, e seu comentário não entra.
+- O nome de quem avaliou, em eventos com avaliação anônima.

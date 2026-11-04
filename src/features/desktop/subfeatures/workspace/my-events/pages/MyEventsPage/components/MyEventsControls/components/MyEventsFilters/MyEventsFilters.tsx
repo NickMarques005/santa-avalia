@@ -28,6 +28,7 @@ function buildStatusOptionsWithCounts(
     all: counts.all,
     in_progress: counts.in_progress,
     upcoming: counts.upcoming,
+    closed: counts.closed,
     completed: counts.completed,
     cancelled: counts.cancelled,
     draft: counts.draft,

@@ -7,9 +7,9 @@ export const AdminPaths = {
   DASHBOARD: "painel",
   MANAGE_USERS: "gerenciar-usuarios",
   MANAGE_EVENTS: "gerenciar-eventos",
-  EVALUATION_REPORTS: "relatorios-avaliacoes",
-  ACTIVITY_LOGS: "logs-atividades",
-  SYSTEM_LOGS: "sistema"
+  MANAGE_REPORTS: "gerenciar-relatorios",
+  SYSTEM: "sistema",
+  FILES: "arquivos",
 } as const;
 
 export const AdminManageUserPaths = {
@@ -24,6 +24,11 @@ export const AdminManageEventPaths = {
   BIN: "lixeira",
 } as const;
 
+export const AdminManageReportPaths = {
+  ROOT: AdminPaths.MANAGE_REPORTS,
+  BIN: "lixeira",
+} as const;
+
 type AdminPathsKey = keyof typeof AdminPaths;
 export const CompleteAdminPaths: Record<AdminPathsKey, string> = Object.fromEntries(
   Object.entries(AdminPaths).map(([key, value]) => {
@@ -31,6 +36,9 @@ export const CompleteAdminPaths: Record<AdminPathsKey, string> = Object.fromEntr
     return [key, `${BASE_APP_PATH}/${ROOT}/${value}`];
   })
 ) as Record<AdminPathsKey, string>;
+
+// Logs viraram uma aba da página Sistema.
+export const ADMIN_SYSTEM_LOGS_PATH = `${CompleteAdminPaths.SYSTEM}?aba=logs`;
 
 type ManageUserSubKey = keyof typeof AdminManageUserPaths;
 const baseManageUsers = `${BASE_APP_PATH}/${ROOT}/${AdminPaths.MANAGE_USERS}`;
@@ -52,3 +60,12 @@ export const CompleteAdminManageEventPaths: Record<ManageEventSubKey, string> = 
     return [key, `${baseManageEvents}/${value}`];
   })
 ) as Record<ManageEventSubKey, string>;
+
+type ManageReportSubKey = keyof typeof AdminManageReportPaths;
+const baseManageReports = `${BASE_APP_PATH}/${ROOT}/${AdminPaths.MANAGE_REPORTS}`;
+export const CompleteAdminManageReportPaths: Record<ManageReportSubKey, string> = Object.fromEntries(
+  Object.entries(AdminManageReportPaths).map(([key, value]) => {
+    if (key === "ROOT") return [key, baseManageReports];
+    return [key, `${baseManageReports}/${value}`];
+  })
+) as Record<ManageReportSubKey, string>;

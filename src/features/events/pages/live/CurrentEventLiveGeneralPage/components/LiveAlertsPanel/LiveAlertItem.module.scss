@@ -1,0 +1,109 @@
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+  border-left-width: 4px;
+  border-radius: 12px;
+}
+
+.warning {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  border-left-color: #f97316;
+
+  .icon {
+    color: #ea580c;
+  }
+
+  .message {
+    color: #9a3412;
+  }
+}
+
+.critical {
+  background: #fef2f2;
+  border-color: #fecaca;
+  border-left-color: #dc2626;
+
+  .icon {
+    color: #dc2626;
+  }
+
+  .message {
+    color: #991b1b;
+  }
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.message {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.detail {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #78716c;
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.5rem;
+}
+
+.full {
+  flex-wrap: wrap;
+  align-items: flex-start;
+
+  .text {
+    flex-basis: calc(100% - 2.5rem);
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@include is-mobile-large-down {
+  .compact {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+
+    .icon {
+      margin-top: 0.1rem;
+    }
+
+    .text {
+      flex-basis: calc(100% - 2.5rem);
+    }
+
+    .actions {
+      width: 100%;
+      justify-content: flex-end;
+    }
+  }
+}

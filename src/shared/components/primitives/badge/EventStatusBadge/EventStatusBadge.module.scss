@@ -280,6 +280,24 @@
   }
 }
 
+.closed {
+  background: #f7f4ff;
+  border-color: #ddd3fc;
+  border-left-color: #7c5cf0;
+
+  &::before {
+    background: #7c5cf0;
+  }
+
+  .statusLabel {
+    color: #4c2fb3;
+  }
+
+  .statusPhrase {
+    color: #5b3fc9;
+  }
+}
+
 .cancelled {
   background: #fdf4f4;
   border-color: #fecaca;
@@ -316,24 +334,23 @@
   }
 }
 
-// Arquivado — tom âmbar/sépia "empoeirado", deliberadamente distinto dos
-// outros 5 estados (nenhum usa esse bronze/marrom) e sem animação, pra
+// Arquivado — laranja (padrão de "arquivado" no app), sem animação, pra
 // reforçar a ideia de "guardado", não "ativo".
 .archived {
-  background: #faf6f0;
-  border-color: #e7d4b5;
-  border-left-color: #8b6b3d;
+  background: #fff4ec;
+  border-color: #fed7aa;
+  border-left-color: #ea580c;
 
   &::before {
-    background: #8b6b3d;
+    background: #ea580c;
   }
 
   .statusLabel {
-    color: #5c4423;
+    color: #9a3412;
   }
 
   .statusPhrase {
-    color: #7a5c33;
+    color: #c2410c;
   }
 }
 
@@ -363,6 +380,13 @@
   animation: check-pop 3s ease-in-out infinite;
 }
 
+.icon-closed {
+  background: linear-gradient(135deg, #a78bfa 0%, #5b3fc9 100%);
+  box-shadow:
+    0 6px 18px rgba(124, 92, 240, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
 .icon-cancelled {
   background: linear-gradient(135deg, #f87171 0%, #7f1d1d 100%);
   box-shadow:
@@ -380,9 +404,9 @@
 }
 
 .icon-archived {
-  background: linear-gradient(135deg, #b08d57 0%, #5c4423 100%);
+  background: linear-gradient(135deg, #fb923c 0%, #c2410c 100%);
   box-shadow:
-    0 6px 16px rgba(92, 68, 35, 0.32),
+    0 6px 16px rgba(234, 88, 12, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.16);
   // sem animação de propósito — dormente
 }

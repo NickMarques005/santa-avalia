@@ -1,9 +1,13 @@
 import React from "react";
 import { Controller, useFormContext } from "react-hook-form";
-import TextField from "@mui/material/TextField";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
+import Button from "@/shared/components/controls/toggle/button/Button";
 import { EventSettings } from "@/features/events/types/event.settings.types";
+import ReportLogoField from "@/features/reports/components/ReportLogoField/ReportLogoField";
+import { appearancePatchFromLogoValue, logoValueFromAppearance } from "@/features/reports/helpers/reportLogo.helpers";
+import { DEFAULT_REPORT_PRIMARY_COLOR } from "@/features/reports/components/GenerateReportFloatingPanel/constants/generateReportPanel.constants";
+import styles from "../SettingsAtoms.module.scss";
 
 // progress/RDN-reports-postevento.md §5.1 — geração restrita: avaliador sem
 // `canGenerateReports` ainda pode gerar seu próprio relatório "evaluation".
@@ -37,64 +41,75 @@ export const SettingReportsAllowEvaluatorSelfReports: React.FC = () => {
   );
 };
 
-// progress/RDN-reports-postevento.md §7 — tema mínimo aplicado por padrão.
+// progress/RDN-reports-postevento.md §7 — tema mínimo aplicado por padrão. `null` = voltar ao padrão (o PATCH do
+// backend faz merge: omitir a chave não limparia o valor salvo).
 export const SettingReportsPrimaryColor: React.FC = () => {
   const { control } = useFormContext<EventSettings>();
   return (
     <Controller
       control={control}
       name="reports.appearance.primaryColor"
-      defaultValue=""
-      render={({ field }) => (
-        <FormControlRow
-          id="reports.appearance.primaryColor"
-          label="Cor principal"
-          description="Aplicada em cabeçalhos e destaques dos relatórios gerados (PDF integral, XLSX só cabeçalhos)."
-          control={
-            <TextField
-              value={field.value ?? ""}
-              onChange={(e) => field.onChange(e.target.value)}
-              type="text"
-              size="small"
-              placeholder="#E22948"
-              style={{ width: 140 }}
-              aria-label="Cor principal dos relatórios"
-            />
-          }
-          compact
-          hasDivider
-        />
-      )}
+      render={({ field }) => {
+        const color = field.value || DEFAULT_REPORT_PRIMARY_COLOR;
+        return (
+          <FormControlRow
+            id="reports.appearance.primaryColor"
+            label="Cor principal"
+            description="Cor do cabeçalho e dos destaques dos relatórios (PDF, Word e planilha). Pode ser trocada em cada relatório gerado."
+            control={
+              <div className={styles.colorControl}>
+                <input
+                  type="color"
+                  className={styles.colorInput}
+                  value={color}
+                  onChange={(event) => field.onChange(event.target.value)}
+                  aria-label="Cor principal dos relatórios"
+                />
+                <span>{color.toUpperCase()}</span>
+                {field.value && (
+                  <Button type="button" variant="ghost" scheme="neutral" size="sm" onClick={() => field.onChange(null)}>
+                    Usar padrão
+                  </Button>
+                )}
+              </div>
+            }
+            compact
+            hasDivider
+          />
+        );
+      }}
     />
   );
 };
 
-export const SettingReportsLogoUrl: React.FC = () => {
-  const { control } = useFormContext<EventSettings>();
+export const SettingReportsLogo: React.FC = () => {
+  const { control, setValue, watch } = useFormContext<EventSettings>();
+  const appearance = watch("reports.appearance");
   return (
     <Controller
       control={control}
-      name="reports.appearance.logoUrl"
-      defaultValue=""
-      render={({ field }) => (
-        <FormControlRow
-          id="reports.appearance.logoUrl"
-          label="Logo"
-          description="URL da imagem usada no cabeçalho dos relatórios em PDF."
-          control={
-            <TextField
-              value={field.value ?? ""}
-              onChange={(e) => field.onChange(e.target.value)}
-              type="text"
-              size="small"
-              placeholder="https://..."
-              style={{ width: 260 }}
-              aria-label="URL do logo dos relatórios"
-            />
-          }
-          compact
-        />
-      )}
+      name="reports.appearance.logoImageId"
+      render={({ field }) => {
+        return (
+          <FormControlRow
+            id="reports.appearance.logoImageId"
+            label="Logo"
+            description="Imagem no cabeçalho dos relatórios em PDF e Word. Envie um PNG ou JPG, ou desligue a logo. Sem escolha, vale a logo da Santa Avalia."
+            control={
+              <ReportLogoField
+                value={logoValueFromAppearance({ ...appearance, logoImageId: field.value })}
+                inheritLabel="Logo da Santa Avalia"
+                onChange={(logo) => {
+                  const patch = appearancePatchFromLogoValue(logo, null);
+                  field.onChange(patch.logoImageId);
+                  setValue("reports.appearance.logoUrl", patch.logoUrl, { shouldDirty: true });
+                  setValue("reports.appearance.showLogo", patch.showLogo, { shouldDirty: true });
+                }}
+              />
+            }
+          />
+        );
+      }}
     />
   );
 };

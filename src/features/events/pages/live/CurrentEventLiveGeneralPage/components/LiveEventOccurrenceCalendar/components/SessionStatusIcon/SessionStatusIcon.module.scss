@@ -1,0 +1,51 @@
+@use "../../styles/status.tokens" as *;
+
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.finished {
+  @include status-theme("finished");
+  color: var(--status-accent);
+}
+
+.live {
+  @include status-theme("live");
+  border: 2px solid var(--status-tint);
+  background: var(--status-tint);
+}
+
+.scheduled {
+  @include status-theme("scheduled");
+  color: var(--status-accent);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--status-accent);
+  animation: pulse 1.6s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(198, 40, 57, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(198, 40, 57, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(198, 40, 57, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+  }
+}

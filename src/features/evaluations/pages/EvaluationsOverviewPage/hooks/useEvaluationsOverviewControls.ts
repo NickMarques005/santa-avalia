@@ -11,8 +11,8 @@ export type EvaluationPeriod = "any" | "7d" | "30d" | "90d";
 
 const STATUS_VALUES: EvaluationStatus[] = [
   "available",
+  "overdue",
   "in_progress",
-  "paused",
   "completed",
   "not_evaluated",
   "no_show",

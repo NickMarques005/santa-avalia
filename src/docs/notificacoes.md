@@ -1,40 +1,30 @@
 # Notificações
 
-O Santa Avalia envia notificações automáticas para manter todos os envolvidos em um evento informados sobre prazos, atualizações e ações que requerem atenção.
+O Santa Avalia avisa sobre convites, prazos, avaliações, resultados e mudanças nos eventos de que você participa, por até três canais: **no app**, **push** e **e-mail**.
 
-## Tipos de notificação
+## O que gera notificação
 
-### Para Avaliadores
+- **Eventos**: publicação, lembretes de início, início, "falta pouco para acabar", encerramento, mudança de horário, prazo estendido, cancelamento ou despublicação, marcos e fases concluídos, saída de membro e falha no início ou encerramento automático.
+- **Convites e participação**: convite, pedido de entrada, resposta a convite e inclusão em um evento.
+- **Avaliações**: nova avaliação designada ou disponível, lembrete de pendências, avaliação reaberta, horário alterado e remoção de um projeto.
+- **Resultados e relatórios**: resultados publicados, relatório pronto e feedback disponível.
+- **Tarefas**: atribuída, com prazo hoje e atrasada.
+- **Conta e solicitações**: mudanças na conta ou no papel e respostas às suas solicitações.
 
-| Evento | Quando é enviado |
-|---|---|
-| Adicionado a um evento | Ao ser incluído como colaborador |
-| Projeto delegado | Ao receber um novo projeto para avaliar |
-| Lembrete de prazo | 48h e 24h antes do encerramento das avaliações |
-| Tarefa atribuída | Ao receber uma nova tarefa |
+Não geram notificação: projeto novo no evento, avaliação enviada por outro avaliador (o andamento está no [acompanhamento ao vivo](/documentacao/eventos/ao-vivo)) e tarefa concluída por outra pessoa (fica nas [atividades](/documentacao/eventos/introducao/atividades)). Horários e destinatários dos lembretes estão em [Agendamento](/documentacao/eventos/agendamento).
 
-### Para Gerentes
+## Leitura
 
-| Evento | Quando é enviado |
-|---|---|
-| Novo projeto submetido | Quando um participante submete um projeto |
-| Avaliação concluída | Quando um avaliador envia uma avaliação |
-| Tarefa concluída | Quando um colaborador marca uma tarefa como feita |
-| Evento avançado de fase | Quando a transição automática ocorre |
+Avisos informativos são marcados como lidos ao aparecerem. Os que pedem resposta, como convites e pedidos de entrada, ficam não lidos até você aceitar ou recusar. Outros avisos que pedem ação podem ser marcados como lidos manualmente. Marcos e fases do checklist concluídos também aparecem como aviso rápido na tela (veja [Checklist e Marcos](/documentacao/eventos/introducao/progresso)).
 
-## Canais de notificação
+## Preferências
 
-As notificações são entregues por:
+Você escolhe os canais de cada uma das seis categorias, dentro do que cada tipo permite:
 
-- **Central de notificações do app** — ícone de sino no header, visível em qualquer página
-- **E-mail** — para notificações de alta prioridade (prazos, convites)
+- Avaliações e Tarefas não têm e-mail.
+- Em Conta e solicitações, o aviso no app não pode ser desligado.
+- Por padrão tudo vem ligado, exceto o e-mail de Avaliações e Tarefas.
 
-## Configurando suas preferências
+O **push** é por dispositivo: você ativa em cada aparelho e pode remover os que não usa mais. Se o navegador bloqueou a permissão, é preciso liberá-la nas configurações do site. No iPhone e no iPad, só funciona com o Santa Avalia na Tela de Início.
 
-Acesse **Configurações → Notificações** para definir quais tipos de notificação você deseja receber e por quais canais.
-
-Dentro de cada evento, o Gerente também pode configurar as notificações globais do evento em **Evento → Configurações → Notificações**.
-
-## Limpando notificações
-
-Notificações lidas são automaticamente arquivadas após 30 dias. Você pode marcar todas como lidas de uma vez na central de notificações.
+Quem gerencia o evento decide quais avisos automáticos ele envia e quais cargos recebem os de gestão (veja [Configurações do Evento](/documentacao/eventos/configuracoes)), mas nunca força um canal que você desligou.

@@ -1,0 +1,45 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 10px;
+  border: 1.5px solid #e5e7eb;
+  background-color: #f9f9f9;
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  color: #666;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.title {
+  font-size: $font-size-md;
+  font-weight: 500;
+  color: #374151;
+}
+
+.description {
+  font-size: $font-size-sm;
+  color: #6b7280;
+}
+
+@include is-mobile-large-down {
+  .item {
+    flex-wrap: wrap;
+    padding: 0.75rem;
+  }
+
+  .text {
+    flex-basis: calc(100% - 2.5rem);
+  }
+}

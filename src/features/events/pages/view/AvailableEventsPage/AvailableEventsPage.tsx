@@ -93,7 +93,7 @@ const AvailableEventsPage: React.FC = () => {
                 onSelectEvent={handleSelectFeaturedEvent}
                 onRequestJoin={handleRequestJoinFeaturedEvent}
               />
-              <BaseDivider maxWidth="70%" style={{ alignSelf: "center" }} />
+              <BaseDivider maxWidth="70%" style={{ alignSelf: "center" }} className={styles.featuredDivider} />
             </>
           )}
 

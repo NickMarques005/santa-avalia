@@ -10,5 +10,7 @@ export interface ActivityDateJumpNavigationProps {
   isRangeActive: boolean;
   onRangeActiveChange: (active: boolean) => void;
   size?: ActivityDateJumpNavigationSize;
+  /** Família de cor dos botões "Hoje"/"Todas" e do seletor de unidade: primary (vermelho) ou admin (azul). */
+  scheme?: "primary" | "admin";
   className?: string;
 }

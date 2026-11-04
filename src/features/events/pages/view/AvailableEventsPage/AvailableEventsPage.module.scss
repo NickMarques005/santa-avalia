@@ -51,6 +51,10 @@
   .resultCount {
     font-size: 0.82rem;
   }
+
+  .featuredDivider {
+    margin: 0;
+  }
 }
 
 @include is-mobile-down {

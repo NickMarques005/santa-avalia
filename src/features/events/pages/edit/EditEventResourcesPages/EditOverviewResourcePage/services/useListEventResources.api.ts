@@ -5,6 +5,8 @@ import type { PaginatedResult } from "@/shared/types/api/pagination.types";
 import type { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
 import type { EditDisciplineItem } from "@/features/events/types/edit/discipline/discipline.types";
 import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
+import type { EvaluationApiListItem } from "@/features/evaluations/types/evaluation.item.types";
+import type { ReportItem } from "@/features/reports/types/report.types";
 import type { ResourceTypeFilterValue } from "../constants/resourceTypeFilter.options";
 import type { ResourcesTableSortValue } from "../hooks/useEventResourcesControls";
 
@@ -16,7 +18,10 @@ import type { ResourcesTableSortValue } from "../hooks/useEventResourcesControls
 export type UnifiedResourceEntry =
   | { kind: "project"; item: EditProjectItem }
   | { kind: "discipline"; item: EditDisciplineItem }
-  | { kind: "form"; item: EditFormItem };
+  | { kind: "form"; item: EditFormItem }
+  // Só vêm para quem pode geri-los (canManageEvaluations / canGenerateReports) — o backend omite os demais.
+  | { kind: "evaluation"; item: EvaluationApiListItem }
+  | { kind: "report"; item: ReportItem };
 
 export interface UseListEventResourcesParams {
   eventId: string | null;
@@ -32,8 +37,8 @@ export interface UseListEventResourcesParams {
 // Listagem paginada unificada da Visão Geral — server-side de verdade
 // (busca/tipo/status/ordenação + paginação), default de 25/página (ver
 // RESOURCE_OVERVIEW_ENDPOINTS.LIST). `kind: "all"` faz o backend mesclar
-// projeto/disciplina/formulário numa janela combinada — avaliação/relatório
-// não são aceitos aqui (fora de escopo, ver EditOverviewResourcePage).
+// projeto/disciplina/formulário (e avaliação/relatório, quando o usuário pode geri-los)
+// numa janela combinada.
 export function useListEventResources({
   eventId,
   page = 1,

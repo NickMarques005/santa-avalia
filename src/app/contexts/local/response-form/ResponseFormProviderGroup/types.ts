@@ -20,6 +20,7 @@ export interface ResponseFormProviderGroupProps {
   // Dados iniciais de respostas e pontuações (ex: restaurar rascunho)
   initialResponses?: FormResponses;
   initialScoringData?: FormScoringData;
+  initialGeneralComment?: string;   // Comentário geral já gravado (avaliação reaberta)
 
   // Auto-save — implementação fornecida externamente por contexto (preview vs real)
   onAutoSave: (responses: FormResponses) => Promise<void>;

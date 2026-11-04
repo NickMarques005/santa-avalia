@@ -31,7 +31,6 @@ const BuilderConfigDropdown = <T extends string = string>({
         dropdownMaxWidth={dropdownMaxWidth}
         variant="none"
         containerDropdownStyle={{
-          flex: 1,
           maxWidth: "250px",
         }}
         toggleDropdownStyle={{

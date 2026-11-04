@@ -11,6 +11,7 @@ import { notificationToastService } from "@/resources/toast/notificationToastSer
 import { useSocket } from "../../realtime/SocketContext";
 import { NotificationData } from "@/features/notifications/types/notification.types";
 import type { Response } from "@/shared/types/api/response.types";
+import { toEventProgressNotification } from "@/features/events/helpers/eventProgressToast.helper";
 
 interface NotificationsProviderProps {
   children: React.ReactNode;
@@ -33,6 +34,26 @@ export const NotificationsProvider = ({
     socket.emit("subscribeNotifications");
 
     const handleNewNotification = (notification: NotificationData) => {
+      // Painel "Notificações do Evento" do live: lista e contador daquele evento se atualizam na hora.
+      const eventId = (notification.properties.content as { eventId?: string }).eventId;
+      if (eventId) {
+        const isOfEvent = (key: readonly unknown[]) => (key[2] as { eventId?: string } | undefined)?.eventId === eventId;
+        void queryClient.invalidateQueries({ queryKey: [...NOTIFICATIONS_QUERY_KEY], predicate: (query) => isOfEvent(query.queryKey) });
+        void queryClient.invalidateQueries({
+          queryKey: [...NOTIFICATION_UNREAD_COUNT_QUERY_KEY],
+          predicate: (query) => isOfEvent(query.queryKey),
+        });
+      }
+      // Aviso do andamento do evento: só no painel do evento — nada na lista, no contador nem no toast globais.
+      if (notification.liveOnly) return;
+
+      const progress = toEventProgressNotification(notification);
+      const visible = document.visibilityState === "visible";
+
+      // Marco/fase do evento com a aba visível: o EventProgressToastController mostra o toast e já marca como
+      // visto, então nem conta como não lido aqui. Com a aba oculta segue não lido (o catch-up mostra ao voltar).
+      if (progress && visible) return;
+
       // Nova notificação chega não lida — incrementa o count no cache sem refetch
       queryClient.setQueryData<Response<{ unread: number }>>(
         [...NOTIFICATION_UNREAD_COUNT_QUERY_KEY],
@@ -49,7 +70,7 @@ export const NotificationsProvider = ({
       void queryClient.invalidateQueries({ queryKey: [...NOTIFICATIONS_QUERY_KEY] });
 
       // Toast só com a aba visível — com a aba oculta, quem avisa é o push do SO (se ativo).
-      if (document.visibilityState === "visible") {
+      if (!progress && visible) {
         notificationToastService.notify(notification.title);
       }
     };

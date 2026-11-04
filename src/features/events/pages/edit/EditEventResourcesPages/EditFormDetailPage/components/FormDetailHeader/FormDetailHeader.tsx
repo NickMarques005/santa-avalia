@@ -19,6 +19,11 @@ import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { EditFormDetail } from "@/features/events/types/edit/resource/resource-overview.types";
 import {
+  AttentionMessage,
+  getAttentionMessageKey,
+  getAttentionMessageText,
+} from "@/shared/types/ui/attentionMessage.types";
+import {
   FormDetailActionValue,
   getFormDetailActions,
 } from "../../constants/formDetailActions";
@@ -45,6 +50,10 @@ interface FormDetailHeaderProps {
   // explica (ou avisa que os publicados ficam de fora).
   unlinkAllBlocked?: boolean;
   unlinkAllNote?: string;
+  // Mesmos sinais de "Em atenção" da listagem (computeFormAttentionMessages) + motivo de não poder
+  // publicar um rascunho — espelha os alertas de ProjectDetailHeader.
+  attentionMessages?: AttentionMessage[];
+  publishBlockedReason?: string;
 }
 
 // Botão principal muda com form.status: draft mostra "Publicar", published
@@ -66,6 +75,8 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
   lockSummary,
   unlinkAllBlocked = false,
   unlinkAllNote,
+  attentionMessages = [],
+  publishBlockedReason,
 }) => {
   const { isMobileLargeDown } = useResponsive();
   const statusBadge = getFormStatusBadge(form.status);
@@ -137,6 +148,27 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
             {form.fullDescription ?? form.description}
           </p>
         )}
+
+        {publishBlockedReason && (
+          <AlertMessage
+            variant="warning"
+            title="Não é possível publicar este formulário"
+            description={publishBlockedReason}
+            compact
+            className={styles.attentionAlert}
+          />
+        )}
+
+        {attentionMessages.map((item, index) => (
+          <AlertMessage
+            key={getAttentionMessageKey(item, index)}
+            variant="warning"
+            title="Atenção"
+            description={getAttentionMessageText(item)}
+            compact
+            className={styles.attentionAlert}
+          />
+        ))}
 
         {lockSummary && (
           <AlertMessage

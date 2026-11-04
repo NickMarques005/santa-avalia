@@ -15,6 +15,8 @@ import { eventActivityScopeLabelMap } from "@/features/activities/constants/even
 import { resolveActivityAvatar } from "@/features/activities/constants/activity-avatar.helpers";
 import { getInitials } from "@/shared/utils/string/getInitials";
 import ActivityIconWrap from "@/features/activities/components/ActivityIconWrap";
+import ActivityMessage from "@/features/activities/components/ActivityMessage";
+import { stripActivityMarkup } from "@/features/activities/helpers/activityMarkup.helpers";
 
 const SEVERITY_ICON_MAP: Record<string, IconType> = {
   critical: FaCircleExclamation,
@@ -95,35 +97,47 @@ const DefaultEventActivityCard: React.FC<DefaultEventActivityCardProps> = ({
 
           <div className={styles.mainContent}>
             <div className={styles.titleRow}>
-              <span className={styles.title} title={activity.message}>
-                {activity.message || kindLabel}
+              <span className={styles.title} title={stripActivityMarkup(activity.message)}>
+                {activity.message ? <ActivityMessage message={activity.message} /> : kindLabel}
               </span>
-              <div className={styles.badges}>
-                {scopeLabel && (
-                  <span
-                    className={clsx(
-                      styles.scopeBadge,
-                      styles[`scope-${activity.scope ?? "default"}`],
-                    )}
-                  >
-                    {scopeLabel}
-                  </span>
-                )}
-                {SeverityIcon && (
-                  <div
-                    className={clsx(
-                      styles.severityBadge,
-                      styles[
-                        `severity${activity.severity!.charAt(0).toUpperCase()}${activity.severity!.slice(1)}`
-                      ],
-                    )}
-                  >
-                    <SeverityIcon size={13} color="#fff" />
-                    <span>
-                      {activity.severity === "critical" ? "Crítico" : "Aviso"}
+              <div className={styles.badgesDataRow}>
+                <div className={styles.badges}>
+                  {scopeLabel && (
+                    <span
+                      className={clsx(
+                        styles.scopeBadge,
+                        styles[`scope-${activity.scope ?? "default"}`],
+                      )}
+                    >
+                      {scopeLabel}
                     </span>
+                  )}
+                  {SeverityIcon && (
+                    <div
+                      className={clsx(
+                        styles.severityBadge,
+                        styles[
+                          `severity${activity.severity!.charAt(0).toUpperCase()}${activity.severity!.slice(1)}`
+                        ],
+                      )}
+                    >
+                      <SeverityIcon size={13} color="#fff" />
+                      <span>
+                        {activity.severity === "critical" ? "Crítico" : "Aviso"}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <div className={styles.dataContainer}>
+                  <span className={styles.timeStamp}>
+                    {formatRelativeTimeFromNow(activity.createdAt)}
+                  </span>
+
+                  <div className={styles.statusContainer}>
+                    {isUnread && <div className={styles.unreadIndicator} />}
                   </div>
-                )}
+                </div>
               </div>
             </div>
 
@@ -143,18 +157,6 @@ const DefaultEventActivityCard: React.FC<DefaultEventActivityCardProps> = ({
                 )}
               </div>
             )}
-          </div>
-        </div>
-
-        <div className={styles.rightSection}>
-          <div className={styles.dataContainer}>
-            <span className={styles.timeStamp}>
-              {formatRelativeTimeFromNow(activity.createdAt)}
-            </span>
-
-            <div className={styles.statusContainer}>
-              {isUnread && <div className={styles.unreadIndicator} />}
-            </div>
           </div>
         </div>
       </div>

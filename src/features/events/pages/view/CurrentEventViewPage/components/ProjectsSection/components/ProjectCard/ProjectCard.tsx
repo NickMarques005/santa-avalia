@@ -9,10 +9,10 @@ import { FaRegCalendar } from "react-icons/fa";
 
 const STATUS_CONFIG: Record<ProjectStatus, { label: string }> = {
   scheduled: { label: "Agendado" },
-  in_progress: { label: "Em andamento" },
+  in_progress: { label: "Em avaliação" },
   incomplete: { label: "Incompleto" },
-  presented: { label: "Apresentado" },
-  not_presented: { label: "Não apresentado" },
+  evaluated: { label: "Avaliado" },
+  not_evaluated: { label: "Não avaliado" },
 };
 
 // Alterna escuro/claro dentro da família vermelho-vinho
@@ -28,12 +28,14 @@ export interface ProjectCardProps {
   project: CompactProjectViewItemData;
   index: number;
   leading?: boolean;
+  onOpen?: (project: CompactProjectViewItemData) => void;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
   project,
   index,
   leading = false,
+  onOpen,
 }) => {
   const statusConfig = project.status
     ? STATUS_CONFIG[project.status]
@@ -48,6 +50,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       className={clsx(styles.projectCard, gradient.className, {
         [styles.leading]: leading,
         [styles.toneLight]: isGradientLight,
+        [styles.clickable]: !!onOpen,
+      })}
+      {...(onOpen && {
+        role: "button",
+        tabIndex: 0,
+        onClick: () => onOpen(project),
+        onKeyDown: (e: React.KeyboardEvent) => e.key === "Enter" && onOpen(project),
       })}
     >
       <div className={styles.cardBackground} aria-hidden="true" />

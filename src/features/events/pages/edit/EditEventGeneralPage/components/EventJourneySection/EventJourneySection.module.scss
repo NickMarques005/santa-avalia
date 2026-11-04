@@ -1,0 +1,67 @@
+.section {
+  width: 100%;
+}
+
+// Container-query: o layout reage à largura do card (que depende de sidebar etc.),
+// não à da janela.
+.body {
+  flex: 1;
+  display: flex;
+  container-type: inline-size;
+}
+
+// [painel da jornada | próxima ação]. As duas colunas esticam pra mesma altura
+// (align-items: stretch) e cada uma preenche a sua célula.
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  align-items: stretch;
+  gap: 1rem;
+  width: 100%;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(170px, 220px) 1px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1.5rem;
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid #efe7ea;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #fdfafb 100%);
+}
+
+.divider {
+  background: #efe7ea;
+}
+
+.aside {
+  display: flex;
+  min-width: 0;
+
+  // A "Próxima ação" preenche a coluna inteira
+  > * {
+    flex: 1;
+  }
+}
+
+// Abaixo disso o painel não teria folga pra timeline horizontal ao lado da próxima
+// ação — a "Próxima ação" desce pra baixo do painel, em largura total.
+@container (max-width: 1060px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 560px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.125rem;
+  }
+
+  .divider {
+    height: 1px;
+  }
+}

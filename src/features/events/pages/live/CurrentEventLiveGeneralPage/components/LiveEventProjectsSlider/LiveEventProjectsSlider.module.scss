@@ -1,0 +1,156 @@
+.slider {
+  position: relative;
+  min-width: 0;
+}
+
+.track {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 2px 2px 6px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.item {
+  flex: 0 0 13rem;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.card,
+.moreCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.avatar,
+.avatarFallback {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.avatar {
+  object-fit: cover;
+  background: #e2e8f0;
+}
+
+.avatarFallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #e22948;
+  background: #fde8ec;
+}
+
+.name {
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #0f172a;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.description {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #64748b;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.moreCard {
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  text-align: center;
+  text-decoration: none;
+  background: #f8fafc;
+  border-style: dashed;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover {
+    color: #e22948;
+    border-color: #e22948;
+  }
+}
+
+.moreTitle {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.moreCount {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: #334155;
+  cursor: pointer;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+  transform: translateY(-50%);
+
+  &:hover {
+    background: #f1f5f9;
+  }
+}
+
+.arrowPrev {
+  left: -8px;
+}
+
+.arrowNext {
+  right: -8px;
+}
+
+@include is-mobile-large-down {
+  .item {
+    flex-basis: min(80%, 13rem);
+  }
+
+  .arrow {
+    display: none;
+  }
+}

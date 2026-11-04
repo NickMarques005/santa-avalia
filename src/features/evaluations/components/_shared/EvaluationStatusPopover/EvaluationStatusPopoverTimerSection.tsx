@@ -47,7 +47,7 @@ const EvaluationStatusPopoverTimerSection: React.FC<EvaluationStatusPopoverTimer
   windowStart,
   isOpen,
 }) => {
-  const { deadline, isExpired, isCritical } = useEvaluationTimer();
+  const { deadline, isExpired, isLate, isCritical } = useEvaluationTimer();
   const { hours, minutes, seconds, now } = useDetailedCountdown(deadline, isOpen);
 
   const progressPct = useMemo(() => {
@@ -69,7 +69,7 @@ const EvaluationStatusPopoverTimerSection: React.FC<EvaluationStatusPopoverTimer
       <div className={styles.timerSectionHeader}>
         <span className={styles.sectionLabel}>
           <LuHourglass size={13} />
-          {isExpired ? "Tempo esgotado" : "Horário até término"}
+          {isExpired ? "Tempo esgotado" : isLate ? "Atrasada · prazo final" : "Horário até término"}
         </span>
         {deadline && (
           <span className={styles.timerDeadline}>

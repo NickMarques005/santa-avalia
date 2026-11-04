@@ -6,10 +6,12 @@ import GenericProgressBar from "@/shared/components/feedback/progress-bar/Generi
 import { formatPoints } from "@/shared/utils/points/formatPoints";
 import { LuZap } from "react-icons/lu";
 import { TbClipboardCheck, TbWeight } from "react-icons/tb";
+
 const SCORING_TYPE_LABEL: Record<string, string> = {
   auto: "Auto",
   manual: "Rubrica",
 };
+
 const ResponseQuestionWeightCard: React.FC<ResponseQuestionWeightCardProps> = ({
   questionScore,
   showEarnedPoints = true,
@@ -21,7 +23,6 @@ const ResponseQuestionWeightCard: React.FC<ResponseQuestionWeightCardProps> = ({
     questionScore;
   const shouldShowEarned = showEarnedPoints && isAnswered;
   const typeLabel = SCORING_TYPE_LABEL[scoringType] ?? scoringType;
-  console.log("IS ANSWERING: ", isAnswered, questionScore);
   if (readOnly) {
     return (
       <div
@@ -132,7 +133,9 @@ const ResponseQuestionWeightCard: React.FC<ResponseQuestionWeightCardProps> = ({
           <div className={styles.weightBadge}>
             <TbWeight size={16} color="currentColor" />
             <div className={styles.weightValueContainer}>
-              <span className={styles.maxPoints}>{formatPoints(maxPoints)}</span>
+              <span className={styles.maxPoints}>
+                {formatPoints(maxPoints)}
+              </span>
               <span className={styles.pointsLabel}>pts</span>
             </div>
           </div>

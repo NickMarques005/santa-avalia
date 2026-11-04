@@ -4,11 +4,11 @@ function isSameLocalDay(a: Date, b: Date): boolean {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
 
-// "Dia 1 (hoje)" / "Dia 2" — numeração é a posição do dia na lista já
-// ordenada (não o dia da semana/mês), como no design de referência.
-export function formatSessionsDayTabLabel(day: SessionsDayBucket, index: number, now: Date): string {
+// "Dia 3 (hoje)" — numeração é o dia do EVENTO (day.dayNumber), não a posição
+// na lista: quem só participa do 3º e 4º dia vê "Dia 3" e "Dia 4".
+export function formatSessionsDayTabLabel(day: SessionsDayBucket, now: Date): string {
   const isToday = isSameLocalDay(day.date, now);
-  return `Dia ${index + 1}${isToday ? " (hoje)" : ""}`;
+  return `Dia ${day.dayNumber}${isToday ? " (hoje)" : ""}`;
 }
 
 // "12/08/2025" — subtítulo da aba, sempre a data cheia.

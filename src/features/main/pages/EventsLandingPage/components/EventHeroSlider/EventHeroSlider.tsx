@@ -23,7 +23,7 @@ const EventHeroSlider: React.FC<EventHeroSliderProps> = ({
         <EventHeroSliderCard
           event={events[index]}
           position={position}
-          to={eventViewPath(events[index].name, events[index].id)}
+          to={eventViewPath(events[index].slug)}
         />
       )}
       autoPlayInterval={8000}

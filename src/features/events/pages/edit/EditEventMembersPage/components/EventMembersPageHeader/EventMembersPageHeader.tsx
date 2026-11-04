@@ -8,11 +8,14 @@ import { useCollaborationPageView } from "@/shared/hooks/collaboration/useCollab
 import CollaboratorStack from "@/shared/components/collaboration/CollaboratorStack";
 
 interface EventMembersPageHeaderProps {
+  // Evento terminado: não se adiciona nem convida mais (a página explica o motivo).
+  locked?: boolean;
   onAddMember: () => void;
   addMemberLabel?: string;
 }
 
 const EventMembersPageHeader: React.FC<EventMembersPageHeaderProps> = ({
+  locked = false,
   onAddMember,
   addMemberLabel = "Adicionar membro",
 }) => {
@@ -49,7 +52,7 @@ const EventMembersPageHeader: React.FC<EventMembersPageHeaderProps> = ({
           verb="nesta página"
         />
       }
-      rightContent={actions}
+      rightContent={locked ? undefined : actions}
     />
   );
 };

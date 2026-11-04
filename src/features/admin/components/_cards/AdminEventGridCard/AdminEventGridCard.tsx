@@ -10,10 +10,10 @@ import {
   LuCalendarDays,
   LuFolderOpen,
   LuUsersRound,
-  LuUser,
   LuClipboardCheck,
+  LuArchive,
 } from "react-icons/lu";
-import { TbArchive, TbHistory, TbTrash } from "react-icons/tb";
+import { TbHistory, TbTrash } from "react-icons/tb";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { getEventEditPath } from "@/shared/constants/paths/app/event/eventPaths";
 import AppEventStatusBadge from "@/shared/components/primitives/badge/AppEventStatusBadge";
@@ -69,12 +69,12 @@ const AdminEventGridCard: React.FC<AdminEventGridCardProps> = ({
 
           {event.isArchived && (
             <div className={styles.archivedBadge} title="Evento arquivado">
-              <TbArchive size={13} />
+              <LuArchive size={13} />
               <span>Arquivado</span>
             </div>
           )}
 
-          {selectionMode ? (
+          {selectionMode && (
             <div
               className={styles.selectionCheckbox}
               onClick={(e) => e.stopPropagation()}
@@ -83,17 +83,6 @@ const AdminEventGridCard: React.FC<AdminEventGridCardProps> = ({
                 checked={isSelected}
                 onChange={() => onToggleSelect?.(event.id)}
                 ariaLabel={`Selecionar evento ${event.name}`}
-              />
-            </div>
-          ) : (
-            <div
-              className={styles.actionsGroup}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <AdminEventCardDropdown
-                event={event}
-                mode={mode}
-                onAction={onAction}
               />
             </div>
           )}
@@ -109,13 +98,6 @@ const AdminEventGridCard: React.FC<AdminEventGridCardProps> = ({
           <LuCalendarDays size={16} />
           <span>{event.periodLabel || "Sem data definida"}</span>
         </div>
-
-        {event.organizerName && (
-          <div className={styles.infoRow}>
-            <LuUser size={16} />
-            <span>{event.organizerName}</span>
-          </div>
-        )}
 
         <div className={styles.statsRow}>
           <div className={styles.statItem}>
@@ -182,6 +164,25 @@ const AdminEventGridCard: React.FC<AdminEventGridCardProps> = ({
       linkLabel={`Gerenciar evento ${event.name}`}
       className={clsx(styles.cardArticle, isPending && styles.pending)}
       cardBodyClassName={styles.card}
+      actions={
+        <div
+          className={styles.actionsGroup}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div
+            className={clsx(
+              styles.actionIcon,
+              hasValidImage && styles.actionIconGlass,
+            )}
+          >
+            <AdminEventCardDropdown
+              event={event}
+              mode={mode}
+              onAction={onAction}
+            />
+          </div>
+        </div>
+      }
     >
       {cardBody}
     </CardLink>

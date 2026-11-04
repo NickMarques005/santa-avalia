@@ -1,6 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import clsx from "clsx";
+import { projectViewPath } from "@/features/main/constants/publicProjectPaths";
 import styles from "./RankingProjectCard.module.scss";
 import { RankingProjectCardProps } from "./types";
 import { FaAward, FaMedal, FaTrophy } from "react-icons/fa6";
@@ -37,12 +39,17 @@ const RankingProjectCard: React.FC<RankingProjectCardProps> = ({
             </div>
 
             <div className={styles.content}>
-                <h3 className={styles.title}>{project.name}</h3>
+                <h3 className={styles.title}>
+                    <Link to={projectViewPath(project.slug)} className={styles.titleLink}>
+                        {project.name}
+                    </Link>
+                </h3>
 
                 <div className={styles.stats}>
                     <div className={styles.stat}>
                         <FiStar size={18} color="#f59e0b" />
-                        <span className={styles.grade}>{project.avgGrade?.toFixed(1) || "—"}</span>
+                        <span className={styles.grade}>{project.avgGrade != null ? project.avgGrade.toFixed(1) : "—"}</span>
+                        {project.maxScore != null && <span className={styles.label}>/ {project.maxScore}</span>}
                     </div>
 
                     <div className={styles.statDivider} />

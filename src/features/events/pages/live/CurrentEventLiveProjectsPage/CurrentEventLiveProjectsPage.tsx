@@ -17,6 +17,10 @@ import { useLoadMoreSentinel } from "@/shared/hooks/ui/scroll/useLoadMoreSentine
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useEventNavigation } from "@/shared/hooks/navigation/nav-types/useEventNavigation";
 
+// Mesmos valores na grid real e no skeleton, para o número de colunas por linha bater.
+const PROJECT_CARD_MIN_WIDTH = 260;
+const PROJECT_GRID_GAP = 16;
+
 const CurrentEventLiveProjectsPage: React.FC = () => {
   const { isMobileLargeDown } = useResponsive();
   const { event } = useCurrentEventLive();
@@ -122,15 +126,13 @@ const CurrentEventLiveProjectsPage: React.FC = () => {
             isEmpty={!isLoading && projects.length === 0}
             emptyComponent={emptyComponent}
             initialLoading={isLoading}
-            className={styles.projectsGrid}
-            minCardWidth={260}
-            gap={16}
+            minCardWidth={PROJECT_CARD_MIN_WIDTH}
+            gap={PROJECT_GRID_GAP}
             initialLoadingComponent={
               <SkeletonCardGrid
-                gridGap={16}
-                cardMinWidth={300}
+                gridGap={PROJECT_GRID_GAP}
+                cardMinWidth={PROJECT_CARD_MIN_WIDTH}
                 cardHeight="300px"
-                gridClassName={styles.projectsGrid}
               />
             }
             hasMore={hasMore}

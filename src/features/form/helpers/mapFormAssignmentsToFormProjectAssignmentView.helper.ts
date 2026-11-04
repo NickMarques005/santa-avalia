@@ -23,6 +23,7 @@ export function mapFormAssignmentsToFormProjectAssignmentView(
       projectName: project.name,
       projectAvatarUrl: project.avatarUrl,
       projectIsScheduled: project.isScheduled,
+      projectStatus: project.status,
       isPublished: project.isPublished,
       memberCount: project.groupMembers?.length,
       accessMode: assignment.accessMode,

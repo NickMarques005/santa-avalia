@@ -181,3 +181,43 @@
         height: 36px;
     }
 }
+
+.count {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #8a8a93;
+    font-variant-numeric: tabular-nums;
+}
+
+.card[data-theme="light"].cardActive .count {
+    color: color-mix(in srgb, var(--card-color) 75%, black);
+}
+
+.card[data-theme="dark"].cardActive .count {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+// Versão compacta (filtros de página): metade da altura, mantendo a ilustração.
+.card:where([data-size="compact"]) {
+    padding: 8px 14px;
+    gap: 10px;
+}
+
+.card:where([data-size="compact"]):has(.illustrationWrap) {
+    min-height: 52px;
+}
+
+.card:where([data-size="compact"]) .illustrationWrap {
+    height: 44px;
+    bottom: -2px;
+}
+
+.card:where([data-size="compact"]) .label {
+    font-size: $font-size-md;
+}
+
+.card:where([data-size="compact"]) .textBlock {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+}

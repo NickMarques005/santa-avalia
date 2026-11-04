@@ -3,6 +3,8 @@ import { LuFolderPen } from "react-icons/lu";
 import RetractableSidebar from "@/shared/components/overlay/sidebar/RetractableSidebar";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import BaseForm from "@/shared/components/form/BaseForm";
+import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
+import { useProjectEditLock } from "@/features/events/hooks/useProjectEditLock";
 import FieldGroup from "@/shared/components/composition/group/FieldGroup";
 import ProjectBasicFieldsForm from "@/features/projects/components/ProjectBasicFieldsForm";
 import ProjectGroupMembersField from "@/features/projects/components/ProjectGroupMembersField";
@@ -26,6 +28,7 @@ const EditCurrentEventProjectSidebarPanelContent: React.FC<
   EditCurrentEventProjectSidebarPanelContentProps
 > = ({ eventId, project, isOpen, onClose, onExited }) => {
   const { topOffset } = useScreenSidePanel();
+  const { lockReason } = useProjectEditLock();
   const { methods, submit, isSubmitting } = useEditEventProjectBehavior({
     eventId,
     project,
@@ -58,12 +61,13 @@ const EditCurrentEventProjectSidebarPanelContent: React.FC<
       icon={LuFolderPen}
       panelClassName={styles.customPanel}
       footer={
-        <Button type="button" onClick={methods.handleSubmit(submit)} loading={isSubmitting}>
+        <Button type="button" onClick={methods.handleSubmit(submit)} loading={isSubmitting} disabled={!!lockReason}>
           Salvar
         </Button>
       }
     >
       <BaseForm methods={methods} onSubmit={submit}>
+        {lockReason && <InfoMessage variant="warning" title="Edição de projetos travada" description={lockReason} />}
         <ProjectBasicFieldsForm
           projectId={project.id}
           initialAvatarUrl={project.avatarUrl ?? null}

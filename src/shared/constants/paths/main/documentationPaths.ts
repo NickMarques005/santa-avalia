@@ -13,7 +13,7 @@ export const CompleteDocumentationPaths = {
   GETTING_STARTED: `/${ROOT}/primeiros-passos`,
 
   // Eventos
-  EVENTS: `/${ROOT}/eventos`,
+  EVENTS: `/${ROOT}/eventos/introducao`,
   EVENTS_HIERARCHY: `/${ROOT}/eventos/introducao/hierarquia`,
   EVENTS_COLLABORATORS: `/${ROOT}/eventos/introducao/colaboradores`,
   EVENTS_TASKS: `/${ROOT}/eventos/introducao/tarefas`,
@@ -26,51 +26,54 @@ export const CompleteDocumentationPaths = {
   EVENTS_CLOSING: `/${ROOT}/eventos/encerramento`,
 
   // Projetos
-  PROJECTS: `/${ROOT}/projetos`,
+  PROJECTS: `/${ROOT}/projetos/introducao`,
   PROJECTS_SUBMISSION: `/${ROOT}/projetos/submissao`,
   PROJECTS_TEAM: `/${ROOT}/projetos/equipe`,
   PROJECTS_DISCIPLINES: `/${ROOT}/projetos/disciplinas`,
   PROJECTS_TRACKING: `/${ROOT}/projetos/acompanhamento`,
 
   // Form Builder
-  FORM_BUILDER: `/${ROOT}/form-builder`,
+  FORM_BUILDER: `/${ROOT}/form-builder/introducao`,
   FORM_BUILDER_FIELDS: `/${ROOT}/form-builder/tipos-campo`,
   FORM_BUILDER_BUILDING: `/${ROOT}/form-builder/construindo`,
+  FORM_BUILDER_SCORING: `/${ROOT}/form-builder/pontuacao`,
   FORM_BUILDER_THEME: `/${ROOT}/form-builder/tema`,
   FORM_BUILDER_PREVIEW: `/${ROOT}/form-builder/preview`,
   FORM_BUILDER_GOOGLE: `/${ROOT}/form-builder/google-forms`,
+  FORM_BUILDER_GOOGLE_IMPORT: `/${ROOT}/form-builder/google-forms/importacao`,
+  FORM_BUILDER_GOOGLE_EXPORT: `/${ROOT}/form-builder/google-forms/exportacao`,
   FORM_BUILDER_HISTORY: `/${ROOT}/form-builder/historico`,
 
   // Avaliações
-  EVALUATIONS: `/${ROOT}/avaliacoes`,
+  EVALUATIONS: `/${ROOT}/avaliacoes/introducao`,
   EVALUATIONS_HOW: `/${ROOT}/avaliacoes/como-avaliar`,
-  EVALUATIONS_DELEGATION: `/${ROOT}/avaliacoes/delegacao`,
+  EVALUATIONS_LINKS: `/${ROOT}/avaliacoes/vinculos`,
   EVALUATIONS_TRACKING: `/${ROOT}/avaliacoes/acompanhamento`,
 
   // Relatórios
-  REPORTS: `/${ROOT}/relatorios`,
+  REPORTS: `/${ROOT}/relatorios/introducao`,
   REPORTS_PROJECTS: `/${ROOT}/relatorios/projetos`,
   REPORTS_EVALUATIONS: `/${ROOT}/relatorios/avaliacoes`,
   REPORTS_PERFORMANCE: `/${ROOT}/relatorios/desempenho`,
   REPORTS_EXPORT: `/${ROOT}/relatorios/exportacao`,
   REPORTS_CUSTOMIZATION: `/${ROOT}/relatorios/personalizacao`,
+  REPORTS_TEMPLATES: `/${ROOT}/relatorios/templates`,
 
   // Perfis e Permissões
-  ROLES: `/${ROOT}/perfis-permissoes`,
+  ROLES: `/${ROOT}/perfis-permissoes/introducao`,
   ROLES_EVALUATOR: `/${ROOT}/perfis-permissoes/avaliador`,
   ROLES_MANAGER: `/${ROOT}/perfis-permissoes/gerente`,
   ROLES_ADMIN: `/${ROOT}/perfis-permissoes/administrador`,
+  ROLES_EVENT_PERMISSIONS: `/${ROOT}/perfis-permissoes/permissoes-evento`,
 
-  // Configurações
-  SETTINGS: `/${ROOT}/configuracoes`,
-  SETTINGS_ACCOUNT: `/${ROOT}/configuracoes/conta`,
-  SETTINGS_INSTITUTION: `/${ROOT}/configuracoes/instituicao`,
-  SETTINGS_PREFERENCES: `/${ROOT}/configuracoes/preferencias`,
-  SETTINGS_NOTIFICATIONS: `/${ROOT}/configuracoes/notificacoes`,
+  // Conta
+  ACCOUNT_ACCESS: `/${ROOT}/conta/acesso`,
+  SETTINGS: `/${ROOT}/conta/configuracoes`,
+  PUBLIC_PROFILE: `/${ROOT}/conta/perfil-publico`,
 
   // Outros
+  PUBLIC_AREA: `/${ROOT}/publico/introducao`,
   NOTIFICATIONS: `/${ROOT}/notificacoes`,
-  FAQ: `/${ROOT}/faq`,
 } as const;
 
 export const docPath = (slug: string) => `/${ROOT}/${slug}`;
@@ -108,14 +111,12 @@ export const docHelpPath = {
   roles: () => CompleteDocumentationPaths.ROLES,
   roleEvaluator: () => CompleteDocumentationPaths.ROLES_EVALUATOR,
   roleManager: () => CompleteDocumentationPaths.ROLES_MANAGER,
+  roleEventPermissions: () => CompleteDocumentationPaths.ROLES_EVENT_PERMISSIONS,
 
-  // Configurações
+  // Conta
+  accountAccess: () => CompleteDocumentationPaths.ACCOUNT_ACCESS,
   settings: () => CompleteDocumentationPaths.SETTINGS,
-  settingsAccount: () => CompleteDocumentationPaths.SETTINGS_ACCOUNT,
-  settingsInstitution: () => CompleteDocumentationPaths.SETTINGS_INSTITUTION,
-  settingsPreferences: () => CompleteDocumentationPaths.SETTINGS_PREFERENCES,
-  settingsNotifications: () =>
-    CompleteDocumentationPaths.SETTINGS_NOTIFICATIONS,
+  publicProfile: () => CompleteDocumentationPaths.PUBLIC_PROFILE,
 };
 
 export default {

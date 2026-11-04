@@ -40,7 +40,7 @@ const EventCompactItemCard: React.FC<EventCompactItemCardProps> = ({
           {avatarUrl ? (
             <img src={avatarUrl} alt={name} className={styles.avatar} />
           ) : (
-            <BiCalendarStar size={18} color="#fff" />
+            <BiCalendarStar size={24} color="#fff" />
           )}
         </div>
 

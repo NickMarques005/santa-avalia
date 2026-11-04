@@ -3,7 +3,7 @@ import styles from "./EventFormPopoverHeader.module.scss";
 import clsx from "clsx";
 import { EventFormPopoverHeaderProps } from "./types";
 import { FaFileLines } from "react-icons/fa6";
-import { LuCircle, LuCircleCheck, LuClock, LuPencil } from "react-icons/lu";
+import { LuArchive, LuCircle, LuCircleCheck, LuPencil } from "react-icons/lu";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 
 const EventFormPopoverHeader: React.FC<EventFormPopoverHeaderProps> = ({
@@ -24,7 +24,7 @@ const EventFormPopoverHeader: React.FC<EventFormPopoverHeaderProps> = ({
       ? LuCircleCheck
       : status === "draft"
         ? LuCircle
-        : LuClock;
+        : LuArchive;
 
   return (
     <header className={clsx(styles.header)}>

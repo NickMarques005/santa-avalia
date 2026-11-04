@@ -1,0 +1,124 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  outline: none;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.summaryText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.summaryTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: $font-size-xl;
+  color: #1f2937;
+  font-weight: 300;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $font-size-sm;
+  color: #6b7280;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: $radius-circle;
+  background-color: var(--color-success);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: $font-size-md;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  dt {
+    flex-shrink: 0;
+    color: #6b7280;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 400;
+    text-align: right;
+    color: #1f2937;
+    overflow-wrap: anywhere;
+  }
+}
+
+.note {
+  margin: 0;
+  font-size: $font-size-xs;
+  color: #9ca3af;
+}
+
+// Item terciário: útil para suporte, sem competir com o resto.
+.sessionId {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: $font-size-xs;
+  color: #9ca3af;
+
+  code {
+    font-family: monospace;
+    color: #6b7280;
+  }
+}
+
+@include is-mobile-large-down {
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+
+    dd {
+      text-align: left;
+    }
+  }
+}

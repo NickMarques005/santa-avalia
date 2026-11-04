@@ -1,4 +1,4 @@
-import { PublicEventDetails } from "@/features/events/types/public-event.types";
+import type { PublicEventDetails } from "@/features/events/types/event.public.types";
 
 export interface PublicEventDetailsHeaderProps {
     eventDetails: PublicEventDetails | null;

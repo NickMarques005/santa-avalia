@@ -36,6 +36,7 @@ export function useDisciplineDetail(disciplineId?: string): UseDisciplineDetailR
         name: p.name,
         avatarUrl: p.avatarUrl,
         isScheduled: p.isScheduled,
+        status: p.status,
         isPublished: p.isPublished,
         memberCount: p.groupMembers?.length,
         groupMembers: p.groupMembers,

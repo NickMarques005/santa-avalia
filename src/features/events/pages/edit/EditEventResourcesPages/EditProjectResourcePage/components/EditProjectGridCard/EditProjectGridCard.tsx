@@ -13,7 +13,7 @@ import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown"
 import HoverRevealWrapper from "@/shared/components/composition/wrapper/HoverRevealWrapper";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
-import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenceBadge";
+import PresenceFloatingWrapper from "@/shared/components/collaboration/PresenceFloatingWrapper";
 import { useResourcesCollaboration } from "@/features/events/contexts/edit/ResourcesCollaborationContext";
 import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
 import { formatCompactRelativeTime } from "@/shared/utils/date/formatDate";
@@ -59,15 +59,10 @@ const EditProjectGridCard: React.FC<EditProjectGridCardProps> = ({
   const presenceEntries = entriesByObject.get(project.id) ?? [];
 
   return (
-    <div className={styles.presenceWrapper}>
-      {presenceEntries.length > 0 && (
-        <ObjectPresenceBadge
-          entries={presenceEntries}
-          className={styles.presenceStack}
-        />
-      )}
+    <PresenceFloatingWrapper entries={presenceEntries}>
       <div
         className={styles.card}
+        data-hover-reveal-root
         onClick={() => onOpen?.(project)}
         role="button"
         tabIndex={0}
@@ -190,7 +185,7 @@ const EditProjectGridCard: React.FC<EditProjectGridCardProps> = ({
         </div>
       </div>
       </div>
-    </div>
+    </PresenceFloatingWrapper>
   );
 };
 

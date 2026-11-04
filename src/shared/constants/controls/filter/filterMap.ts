@@ -32,6 +32,7 @@ export const GLOBAL_PERIOD_FILTER_VALUES = Object.keys(
 export const EVENT_LIFECYCLE_FILTER_MAP = {
   upcoming: { label: "Próximos", value: "upcoming" },
   inProgress: { label: "Em andamento", value: "inProgress" },
+  closed: { label: "Encerrados", value: "closed" },
   completed: { label: "Concluídos", value: "completed" },
   cancelled: { label: "Cancelados", value: "cancelled" },
 } as const satisfies Record<

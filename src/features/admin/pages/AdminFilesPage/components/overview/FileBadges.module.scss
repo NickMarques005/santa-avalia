@@ -1,0 +1,32 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.inUse {
+  background: #e8f7ee;
+  color: #15803d;
+}
+
+.unused {
+  background: #fff1e0;
+  color: #c2570c;
+}
+
+.kind {
+  background: #efeafe;
+  color: #6d3fd1;
+}

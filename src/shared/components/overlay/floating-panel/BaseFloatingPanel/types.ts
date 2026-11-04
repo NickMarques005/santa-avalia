@@ -16,6 +16,8 @@ export interface BaseFloatingPanelProps {
   maxHeight?: string | number;
   minHeight?: string | number;
   overlayDismissible?: boolean;
+  // id do título do painel (ex: o `titleId` do FloatingPanelHeader) — vira o aria-labelledby do dialog.
+  ariaLabelledBy?: string;
   // overflow do wrapper de conteúdo (.content) — ex: "hidden" pra desligar o
   // scroll nesse nível quando um FloatingPanelContent interno (ou wrapper
   // próprio em flex column) já cuida do próprio scroll, mantendo header/footer

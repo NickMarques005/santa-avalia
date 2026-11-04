@@ -10,6 +10,8 @@ export interface BaseGridProps<T extends object> {
   paginatedSkeletonCount?: number;
   paginatedSkeletonRows?: number;
   paginatedSkeletonItem?: ReactNode | ((index: number) => ReactNode);
+  /** Skeleton com o formato do card: usado nos carregamentos inicial/reload/paginado no lugar da caixa de altura fixa. */
+  skeletonCard?: ReactNode | ((index: number) => ReactNode);
   emptyComponent?: ReactNode;
   isEmpty?: boolean;
   minCardWidth?: number;

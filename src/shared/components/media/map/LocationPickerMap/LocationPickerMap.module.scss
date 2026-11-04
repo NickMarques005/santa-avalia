@@ -3,6 +3,7 @@
   width: 100%;
   border-radius: 12px;
   overflow: hidden;
+  isolation: isolate; // contém os z-index internos do Leaflet (ver CustomMapPreview)
   border: 1px solid rgba(17, 24, 39, 0.08);
 }
 

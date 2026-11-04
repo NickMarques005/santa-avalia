@@ -1,10 +1,17 @@
 import { FormScoreResult } from "@/features/form/types/form-scoring-response.types";
 import { FormSection } from "@/features/form/types/form.types";
+import type { GradeMode } from "@/shared/lib/scoring/gradeMode";
 
 export interface SubmitWithScoringProviderProps {
   formId: string | null;
   sections: FormSection[];
   isPreview?: boolean;
+  // Como a nota final nasce neste formulário e a escala dela (derivados das settings pelo ResponseFormProviderGroup).
+  gradeMode?: GradeMode;
+  maxScore?: number;
+  // Campo opcional de comentário geral no painel de conclusão (derivado das settings) e o texto inicial (avaliação reaberta).
+  generalCommentEnabled?: boolean;
+  initialGeneralComment?: string;
   // Callbacks de lifecycle
   clearAutoSave?: () => void;
   markAsSaved?: () => void;
@@ -17,6 +24,20 @@ export interface SubmitWithScoringContextValue {
   isSubmitSuccess: boolean;
   requiresJustification: boolean;
   scoreResult: FormScoreResult | null;
+
+  // Nota final: `manual` = o avaliador digita ao finalizar (opt-in do organizador); nos demais modos não há campo.
+  gradeMode: GradeMode;
+  maxScore: number;
+  manualFinalGrade: string;
+  setManualFinalGrade: (raw: string) => void;
+  manualFinalGradeError: string | null;
+  // Valida a nota digitada (mostra o erro no campo); `true` quando o modo não é manual ou a nota é válida.
+  validateManualFinalGrade: () => boolean;
+
+  // Comentário geral opcional ao concluir; nunca bloqueia o envio.
+  generalCommentEnabled: boolean;
+  generalComment: string;
+  setGeneralComment: (text: string) => void;
 
   // Funções separadas por etapa
   handleStartFormSubmission: () => Promise<void>;

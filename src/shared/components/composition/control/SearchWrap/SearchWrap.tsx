@@ -21,6 +21,7 @@ const SearchWrap: React.FC<SearchWrapProps> = ({
 }) => (
   <div
     className={clsx(styles.searchWrap, !grow && styles.noGrow, className)}
+    data-fill={maxWidth === "100%" || undefined}
     style={{
       ...(maxWidth !== undefined && { maxWidth }),
       ...(minWidth !== undefined && { minWidth }),

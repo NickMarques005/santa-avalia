@@ -30,11 +30,11 @@ const LiveHeaderCompactMetrics: React.FC<LiveHeaderCompactMetricsProps> = ({
   size = "md",
   className,
 }) => {
-  const { onlineCount, onlineMembers } = useLiveEventPresence(event);
+  const { onlineCount, onlineMembers, isSocialEnabled } = useLiveEventPresence(event);
 
   return (
     <div className={clsx(styles.row, styles[`size-${size}`], className)}>
-      <LiveHeaderOnlineChip members={onlineMembers} count={onlineCount} size={size} />
+      {isSocialEnabled && <LiveHeaderOnlineChip members={onlineMembers} count={onlineCount} size={size} />}
       <LiveHeaderCountdownChip
         metrics={metrics}
         startsAt={event.effectiveStartAt}

@@ -1,6 +1,6 @@
 import React from "react";
 import clsx from "clsx";
-import { LuChevronRight } from "react-icons/lu";
+import { LuCheck, LuChevronRight } from "react-icons/lu";
 import { TbCalendarEvent } from "react-icons/tb";
 import { resolveSessionDisplayFields } from "../../../helpers/resolveSessionDisplayFields.helper";
 import { formatSessionTimeLabel } from "../../../helpers/formatSessionTimeLabel.helper";
@@ -13,11 +13,20 @@ const SessionRowCard: React.FC<SessionRowCardProps> = ({
   period,
   onClick,
   className,
+  // Sem default: só vira botão "alternável" (aria-pressed) quando quem usa
+  // passa `selected` — o picker de AssignToSessionFloatingPanel não passa.
+  selected,
+  badges,
 }) => {
   const resolved = resolveSessionDisplayFields(session, period);
 
   return (
-    <button type="button" className={clsx(styles.row, className)} onClick={onClick}>
+    <button
+      type="button"
+      className={clsx(styles.row, selected && styles.selected, className)}
+      onClick={onClick}
+      aria-pressed={selected}
+    >
       <span className={styles.iconWrap} aria-hidden>
         <TbCalendarEvent />
       </span>
@@ -28,9 +37,25 @@ const SessionRowCard: React.FC<SessionRowCardProps> = ({
           {formatSessionTimeLabel(session)}
           {resolved.location && ` · ${resolved.location}`}
         </span>
+        {badges && badges.length > 0 && (
+          <span className={styles.badges}>
+            {badges.map((badge) => (
+              <span
+                key={badge.label}
+                className={clsx(styles.badge, styles[`badge-${badge.tone ?? "neutral"}`])}
+              >
+                {badge.label}
+              </span>
+            ))}
+          </span>
+        )}
       </span>
 
-      <LuChevronRight size={16} className={styles.chevron} aria-hidden />
+      {selected ? (
+        <LuCheck size={18} className={styles.check} aria-hidden />
+      ) : (
+        <LuChevronRight size={16} className={styles.chevron} aria-hidden />
+      )}
     </button>
   );
 };

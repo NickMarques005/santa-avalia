@@ -32,6 +32,7 @@ const FORMAT_CONFIG: Record<ReportFormatType, {
     pdf:  { label: "PDF",  color: "#dc2626", bg: "#fff1f2", border: "#fecaca", icon: LuChartBarBig },
     xlsx: { label: "XLSX", color: "#059669", bg: "#f0fdf4", border: "#6ee7b7", icon: LuFileSpreadsheet },
     csv:  { label: "CSV",  color: "#2563eb", bg: "#eff6ff", border: "#bfdbfe", icon: LuFileText },
+    docx: { label: "Word", color: "#2b579a", bg: "#eef3fb", border: "#c3d3ee", icon: LuFileText },
 };
 
 function relativeTime(iso?: string): string {
@@ -75,7 +76,7 @@ const ReportsPendingQueueSection: React.FC<ReportsPendingQueueSectionProps> = ({
                 subtitle: pendingCount > 0 ? `${pendingCount} aguardando revisão` : "Nenhum pendente",
                 actionSlot: pendingCount > 0 ? (
                     <ButtonLink
-                        to={CompleteAdminPaths.EVALUATION_REPORTS}
+                        to={CompleteAdminPaths.MANAGE_REPORTS}
                         variant="outline"
                         scheme="admin"
                         size="sm"

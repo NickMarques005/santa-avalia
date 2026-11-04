@@ -10,7 +10,6 @@ import {
   LuUpload,
   LuFileText,
   LuImage,
-  LuTable,
   LuFiles,
   LuHardDrive,
 } from "react-icons/lu";
@@ -32,16 +31,6 @@ const BuilderEditableFileUpload: React.FC<BuilderEditableFileUploadProps> = ({
       value: "application/pdf",
       label: "PDF",
       icon: LuFileText,
-    },
-    {
-      value: "application/msword",
-      label: "Word",
-      icon: LuFileText,
-    },
-    {
-      value: "application/vnd.ms-excel",
-      label: "Excel",
-      icon: LuTable,
     },
   ];
 
@@ -71,18 +60,6 @@ const BuilderEditableFileUpload: React.FC<BuilderEditableFileUploadProps> = ({
     {
       value: "10",
       label: "10 MB",
-    },
-    {
-      value: "25",
-      label: "25 MB",
-    },
-    {
-      value: "50",
-      label: "50 MB",
-    },
-    {
-      value: "100",
-      label: "100 MB",
     },
   ];
 

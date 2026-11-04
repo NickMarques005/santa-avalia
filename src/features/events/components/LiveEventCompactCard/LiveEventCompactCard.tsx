@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { LuUsers, LuActivity } from "react-icons/lu";
+import { LuUsers, LuActivity, LuFolder } from "react-icons/lu";
+import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import AppEventStatusBadge from "@/shared/components/primitives/badge/AppEventStatusBadge";
@@ -21,7 +22,7 @@ const LiveEventCompactCard: React.FC<LiveEventCompactCardProps> = ({
 
   const handleView = () => {
     onNavigate?.();
-    navigate(getEventViewPath(event.id));
+    navigate(event.viewPath ?? getEventViewPath(event.id));
   };
 
   return (
@@ -82,19 +83,36 @@ const LiveEventCompactCard: React.FC<LiveEventCompactCardProps> = ({
           )}
         </div>
 
+        {!!event.projects?.length && (
+          <AvatarGroup
+            members={event.projects}
+            count={event.projectCount}
+            variant="light"
+            size={26}
+            maxVisible={4}
+            fallbackIcon={LuFolder}
+            singleMemberLabel="projeto"
+            multipleMembersLabel="projetos"
+            labelClassName={styles.projectsLabel}
+          />
+        )}
+
         <div className={styles.footer}>
           {/* ButtonLink não repassa onClick (só to/href) — o wrapper pega o
           clique na fase de bubble pra fechar o popover antes de navegar. */}
-          <span className={styles.footerButton} onClick={onNavigate}>
-            <ButtonLink
-              to={getEventLivePath(event.id)}
-              scheme="primary"
-              size="sm"
-              width="100%"
-            >
-              Participar
-            </ButtonLink>
-          </span>
+          {event.canParticipate !== false && (
+            <span className={styles.footerButton} onClick={onNavigate}>
+              <ButtonLink
+                to={getEventLivePath(event.id)}
+                scheme="action"
+                variant="caustics"
+                size="sm"
+                width="100%"
+              >
+                Participar
+              </ButtonLink>
+            </span>
+          )}
           <Button
             variant="outline"
             scheme="neutral"

@@ -16,6 +16,9 @@ export const PREVIEW_BLOCK_KIND: Record<string, PreviewWidgetKind> = {
   form_average_comparison: "chip",
   evaluator_feedback: "quote",
   per_evaluator_grades: "table",
+  evaluations_detail: "list",
+  evaluations_list: "list",
+  criteria_comparison: "table",
   std_deviation: "chip",
   outliers: "chip",
   event_average_comparison: "chip",
@@ -84,6 +87,11 @@ export const PREVIEW_TABLES: Record<string, PreviewRow[]> = {
     { label: "Física", value: "8,4" },
     { label: "Química", value: "8,1" },
   ],
+  criteria_comparison: [
+    { label: "Projeto Exemplo A · Metodologia", value: "92%" },
+    { label: "Projeto Exemplo B · Metodologia", value: "85%" },
+    { label: "Projeto Exemplo C · Metodologia", value: "78%" },
+  ],
   top_n_highlight: [
     { label: "1º Projeto Exemplo A", value: "9,1" },
     { label: "2º Projeto Exemplo B", value: "8,7" },
@@ -97,6 +105,16 @@ export const PREVIEW_LISTS: Record<string, PreviewRow[]> = {
     { label: "Q1 · Relevância do tema", value: "9,0" },
     { label: "Q2 · Metodologia", value: "8,5" },
     { label: "Q3 · Clareza da apresentação", value: "8,0" },
+  ],
+  evaluations_list: [
+    { label: "Projeto Exemplo A · Avaliador A", value: "8,8" },
+    { label: "Projeto Exemplo A · Avaliador B", value: "8,4" },
+    { label: "Projeto Exemplo B · Avaliador A", value: "8,7" },
+  ],
+  evaluations_detail: [
+    { label: "Avaliação 1 · Avaliador A", value: "8,8" },
+    { label: "Avaliação 2 · Avaliador B", value: "8,4" },
+    { label: "Avaliação 3 · Avaliador C", value: "8,7" },
   ],
   unevaluated_projects: [
     { label: "Projeto Exemplo D", value: "Sem avaliação" },
@@ -124,10 +142,18 @@ export const PREVIEW_RANKED_TABLE = [
   { name: "Projeto Exemplo C", grade: "8,2", deviation: "0,4", count: "4" },
 ];
 
-export const PREVIEW_CSV_ROWS = [
-  ["projeto", "avaliador", "criterio", "nota"],
-  ["Projeto Exemplo A", "Maria Silva", "Inovação", "9,2"],
-  ["Projeto Exemplo A", "Maria Silva", "Viabilidade", "8,7"],
-  ["Projeto Exemplo B", "João Pereira", "Inovação", "8,4"],
-  ["Projeto Exemplo B", "João Pereira", "Impacto", "8,0"],
+// Planilha de exemplo (XLSX/CSV): aba/seção "Resumo" (campo/valor) + uma tabela. Mesmos rótulos dos arquivos reais.
+export const PREVIEW_SHEET_SUMMARY = [
+  ["Evento", "Semana da Engenharia 2026"],
+  ["Projetos", "10"],
+  ["Avaliadores", "5"],
+  ["Avaliações concluídas", "100%"],
+];
+
+export const PREVIEW_SHEET_TABLE_COLUMNS = ["Projeto", "Nota", "Percentual", "Avaliações"];
+
+export const PREVIEW_SHEET_TABLE_ROWS = [
+  ["Projeto Exemplo A", "9,10", "91%", "5"],
+  ["Projeto Exemplo B", "8,70", "87%", "5"],
+  ["Projeto Exemplo C", "8,20", "82%", "4"],
 ];

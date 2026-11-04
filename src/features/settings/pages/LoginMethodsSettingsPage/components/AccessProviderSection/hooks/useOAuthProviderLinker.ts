@@ -20,7 +20,7 @@ export const useOAuthProviderLinker = () => {
       const result = await firebaseProviderService.linkProvider(user, providerId);
       const idToken = await result.user.getIdToken();
 
-      const linkRes = await linkUserProvider.mutateAsync({ idToken });
+      const linkRes = await linkUserProvider.mutateAsync({ idToken, providerId });
 
       return linkRes.message || "Provedor vinculado com sucesso!";
     } catch (err) {

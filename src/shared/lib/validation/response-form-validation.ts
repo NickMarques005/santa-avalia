@@ -2,8 +2,11 @@
 import { FormContent } from "@/features/form/types/form-content.types";
 import { FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
 import { FormSection } from "@/features/form/types/form.types";
+import { getAnswerValidationError, isEmptyAnswer } from "./question-answer-validation";
 
 type QuestionContent = Extract<FormContent, { type: "question" }>;
+
+const isEmptyResponse = (response: unknown) => response === undefined || response === null || response === "";
 
 /**
  * Verifica se uma questão obrigatória tem resposta preenchida.
@@ -15,8 +18,8 @@ export function getResponseError(
 ): string | null {
   if (!content.isRequired) return null;
 
-  const response = responses[content.id];
-  if (response === undefined || response === null || response === "") {
+  // Obrigatória é mais estrita que "tem valor": checkboxes sem opção e grid sem linha respondida não contam.
+  if (isEmptyAnswer(responses[content.id])) {
     const label = content.question || "Questão sem título";
     return `"${label}" é obrigatória`;
   }
@@ -25,15 +28,36 @@ export function getResponseError(
 }
 
 /**
+ * Verifica se a resposta preenchida respeita a configuração da questão (limites, formato, opções, grids).
+ * Resposta vazia não é validada aqui — obrigatoriedade é `getResponseError`. O servidor aplica a mesma regra no submit.
+ */
+export function getAnswerError(content: QuestionContent, responses: FormResponses): string | null {
+  const message = getAnswerValidationError(content, responses[content.id]);
+  if (!message) return null;
+
+  const label = content.question || "Questão sem título";
+  return `"${label}": ${message}`;
+}
+
+/**
  * Verifica se uma questão com scoring manual tem avaliação pendente.
  * Retorna a mensagem de erro ou null se estiver ok.
+ *
+ * Só bloqueia questão RESPONDIDA (mesma regra do servidor): a resposta existe mas falta o nível da rubrica/a nota
+ * manual — a nota sairia subestimada. Questão opcional NÃO respondida conta 0, como as automáticas, e não bloqueia
+ * (a obrigatoriedade é checada à parte em `getResponseError`). Sem `responses`, mantém o comportamento antigo.
  */
 export function getScoringError(
   content: QuestionContent,
-  scoringData: FormScoringData
+  scoringData: FormScoringData,
+  responses?: FormResponses
 ): string | null {
   const weight = content.weight;
   if (!weight?.enabled || weight.scoringType !== "manual") return null;
+
+  if (responses) {
+    if (isEmptyResponse(responses[content.id])) return null;
+  }
 
   const label = content.question || "Questão sem título";
   const data = scoringData[content.id];
@@ -53,6 +77,56 @@ export function getScoringError(
 }
 
 /**
+ * Andamento do preenchimento: quantas questões OBRIGATÓRIAS já têm resposta (mesma regra de `getResponseError`).
+ * Sem nenhuma obrigatória, conta todas as questões — `onlyRequired` diz qual dos dois foi usado.
+ */
+export function countQuestionProgress(
+  sections: FormSection[],
+  responses: FormResponses
+): { answered: number; total: number; onlyRequired: boolean } {
+  const questions = sections.flatMap((section) =>
+    section.content.filter((content): content is QuestionContent => content.type === "question")
+  );
+  const required = questions.filter((question) => question.isRequired);
+  const counted = required.length > 0 ? required : questions;
+
+  return {
+    answered: counted.filter((question) => !isEmptyResponse(responses[question.id])).length,
+    total: counted.length,
+    onlyRequired: required.length > 0,
+  };
+}
+
+export interface ResponseFormIssue {
+  questionId: string;
+  message: string;
+}
+
+/**
+ * Coleta os erros de resposta e scoring de uma lista de conteúdos, já com o id da questão de cada um.
+ */
+export function collectResponseFormIssues(
+  contents: FormContent[],
+  responses: FormResponses,
+  scoringData: FormScoringData
+): ResponseFormIssue[] {
+  const issues: ResponseFormIssue[] = [];
+
+  for (const content of contents) {
+    if (content.type !== "question") continue;
+
+    // Uma mensagem por questão: "obrigatória" e "resposta inválida" nunca coexistem (inválida pressupõe preenchida).
+    const responseError = getResponseError(content, responses) ?? getAnswerError(content, responses);
+    if (responseError) issues.push({ questionId: content.id, message: responseError });
+
+    const scoringError = getScoringError(content, scoringData, responses);
+    if (scoringError) issues.push({ questionId: content.id, message: scoringError });
+  }
+
+  return issues;
+}
+
+/**
  * Coleta todos os erros de resposta e scoring de uma lista de conteúdos.
  */
 export function collectResponseFormErrors(
@@ -60,52 +134,18 @@ export function collectResponseFormErrors(
   responses: FormResponses,
   scoringData: FormScoringData
 ): string[] {
-  const errors: string[] = [];
-
-  for (const content of contents) {
-    if (content.type !== "question") continue;
-
-    const responseError = getResponseError(content, responses);
-    if (responseError) errors.push(responseError);
-
-    const scoringError = getScoringError(content, scoringData);
-    if (scoringError) errors.push(scoringError);
-  }
-
-  return errors;
+  return collectResponseFormIssues(contents, responses, scoringData).map((issue) => issue.message);
 }
 
 /**
- * Constrói um mapa de { questionId → mensagem de erro } a partir da lista
- * plana de erros e das seções do formulário.
- *
- * As mensagens geradas pelos helpers têm o formato:
- *   `"${questionText}" é obrigatória`
- *   `"${questionText}" aguarda pontuação manual`
- *   `"${questionText}" aguarda seleção de nível na rubrica`
- *
- * O match é feito por `questionId` diretamente, já que os erros são gerados
- * a partir do mesmo objeto de questão — sem risco de colisão por título duplicado.
+ * Constrói um mapa { questionId → mensagem de erro } (a primeira de cada questão).
+ * Casa por `questionId`, nunca pelo título: questões novas nascem todas como "Pergunta sem título".
  */
-export function buildResponseFormErrorMap(
-  errors: string[],
-  sections: FormSection[]
-): Record<string, string> {
-  if (errors.length === 0) return {};
-
+export function buildResponseFormErrorMap(issues: ResponseFormIssue[]): Record<string, string> {
   const map: Record<string, string> = {};
 
-  for (const section of sections) {
-    for (const content of section.content) {
-      if (content.type !== "question") continue;
-
-      const label = content.question || "Questão sem título";
-      const matched = errors.find((err) => err.startsWith(`"${label}"`));
-
-      if (matched) {
-        map[content.id] = matched;
-      }
-    }
+  for (const { questionId, message } of issues) {
+    map[questionId] ??= message;
   }
 
   return map;

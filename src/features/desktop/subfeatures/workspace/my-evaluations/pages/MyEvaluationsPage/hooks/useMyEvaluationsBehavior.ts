@@ -1,34 +1,31 @@
-import { useCallback, useState } from "react";
 import type { BaseEvaluationItem } from "@/features/evaluations/types/evaluation.item.types";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 
-export function useMyEvaluationsBehavior(
-  initialEvaluations: BaseEvaluationItem[],
-) {
-  const [localEvaluations, setLocalEvaluations] = useState(initialEvaluations);
-  const [isRefreshing, setIsRefreshing] = useState(false);
+interface UseMyEvaluationsBehaviorParams {
+  // Lista real do usuário (GET /evaluations/mine) — a página só filtra/ordena em cima dela.
+  evaluations: BaseEvaluationItem[];
+  isRefreshing: boolean;
+  onRefresh: () => void;
+}
 
+export function useMyEvaluationsBehavior({
+  evaluations,
+  isRefreshing,
+  onRefresh,
+}: UseMyEvaluationsBehaviorParams) {
   const { search, debouncedSearch, onSearchChange, clearSearch } =
     useSearchInput({
       debounceMs: 300,
       minLength: 1,
     });
 
-  const refresh = useCallback(async () => {
-    setIsRefreshing(true);
-    // TODO: trocar por fetch real (GET /evaluations/mine?...)
-    await new Promise((r) => setTimeout(r, 600));
-    setLocalEvaluations(initialEvaluations);
-    setIsRefreshing(false);
-  }, [initialEvaluations]);
-
   return {
-    localEvaluations,
+    localEvaluations: evaluations,
     isRefreshing,
     search,
     debouncedSearch,
     onSearchChange,
     clearSearch,
-    refresh,
+    refresh: onRefresh,
   };
 }

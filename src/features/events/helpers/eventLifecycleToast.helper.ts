@@ -16,15 +16,22 @@ export function getLifecycleToastMessage(subType: EventLifecycleSubType, isSyste
     case "unpublished":
       return "O evento foi despublicado por outro membro.";
     case "started":
-      return isSystem ? "O evento começou." : "O evento foi iniciado por outro membro.";
-    case "completed":
+      // Sem toast: o início aparece como popup (EventStartedPopup), disparado pelo aviso persistente do evento.
+      return null;
+    case "closed":
       return isSystem ? "O evento foi encerrado." : "O evento foi encerrado por outro membro.";
+    case "completed":
+      return "O evento foi concluído: todas as tarefas principais foram cumpridas.";
     case "cancelled":
       return "O evento foi cancelado por outro membro.";
     case "extended":
       return "O prazo do evento foi estendido por outro membro.";
     case "rescheduled":
       return "O período do evento foi reagendado por outro membro.";
+    case "results_published":
+      return "Os resultados do evento foram publicados por outro membro.";
+    case "results_unpublished":
+      return "A publicação dos resultados foi retirada por outro membro.";
     default:
       return null;
   }

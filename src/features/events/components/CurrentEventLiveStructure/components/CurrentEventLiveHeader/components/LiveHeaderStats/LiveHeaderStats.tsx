@@ -17,13 +17,13 @@ const percent = (part: number, total: number) => (total > 0 ? Math.min(100, Math
 // avaliações) em vez de pílulas soltas. Em larguras estreitas vira grade 2×2
 // (container query no próprio bloco, não na viewport).
 const LiveHeaderStats: React.FC<LiveHeaderStatsProps> = ({ event, className }) => {
-  const { onlineCount, onlineMembers } = useLiveEventPresence(event);
+  const { onlineCount, onlineMembers, isSocialEnabled } = useLiveEventPresence(event);
   const { completedCount, totalScheduledEvaluations, evaluatedProjectCount } = event.dashboard;
   const evaluationsPercent = percent(completedCount, totalScheduledEvaluations);
 
   return (
     <div className={clsx(styles.wrapper, className)}>
-      <div className={styles.strip}>
+      <div className={clsx(styles.strip, !isSocialEnabled && styles.stripWithoutOnline)}>
         <div className={styles.stat}>
           <AvatarGroup
             members={event.members}
@@ -39,23 +39,25 @@ const LiveHeaderStats: React.FC<LiveHeaderStatsProps> = ({ event, className }) =
           </div>
         </div>
 
-        <div className={clsx(styles.stat, styles.online)}>
-          <AvatarGroup
-            members={onlineMembers}
-            count={onlineCount}
-            variant="neutral"
-            size={28}
-            maxVisible={3}
-            hasLabel={false}
-          />
-          <div className={styles.text}>
-            <span className={styles.value}>
-              <span className={styles.liveDot} aria-hidden="true" />
-              {onlineCount}
-            </span>
-            <span className={styles.label}>online agora</span>
+        {isSocialEnabled && (
+          <div className={clsx(styles.stat, styles.online)}>
+            <AvatarGroup
+              members={onlineMembers}
+              count={onlineCount}
+              variant="neutral"
+              size={28}
+              maxVisible={3}
+              hasLabel={false}
+            />
+            <div className={styles.text}>
+              <span className={styles.value}>
+                <span className={styles.liveDot} aria-hidden="true" />
+                {onlineCount}
+              </span>
+              <span className={styles.label}>online agora</span>
+            </div>
           </div>
-        </div>
+        )}
 
         <div className={styles.stat}>
           <span className={styles.iconTile} aria-hidden="true">

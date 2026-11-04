@@ -1,6 +1,6 @@
 import { SidebarStructure } from "@/shared/types/components/sidebar.types";
 import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
-import { FaBell, FaChartLine, FaCircleInfo, FaEnvelope, FaFileContract, FaLock, FaPalette, FaShieldHalved, FaUser, FaUserGear, FaFileLines } from "react-icons/fa6";
+import { FaBell, FaCircleInfo, FaEnvelope, FaFileContract, FaLock, FaUser, FaUserGear, FaFileLines } from "react-icons/fa6";
 import { FaLaptopCode } from "react-icons/fa";
 
 export const settingsSidebarOptions: SidebarStructure[] = [{
@@ -21,11 +21,7 @@ export const settingsSidebarOptions: SidebarStructure[] = [{
 }, {
   title: "Autenticação",
   items: [{
-    label: "Segurança de Acesso",
-    path: CompleteSettingsPaths.SECURITY,
-    icon: FaShieldHalved
-  }, {
-    label: "Senha",
+    label: "Senha e Segurança",
     path: CompleteSettingsPaths.AUTHENTICATION,
     icon: FaLock
   }, {
@@ -43,14 +39,6 @@ export const settingsSidebarOptions: SidebarStructure[] = [{
     label: "Form Builder",
     path: CompleteSettingsPaths.FORM_BUILDER,
     icon: FaFileLines
-  }, {
-    label: "Monitoramento",
-    path: CompleteSettingsPaths.MONITORING,
-    icon: FaChartLine
-  }, {
-    label: "Tema",
-    path: CompleteSettingsPaths.THEME,
-    icon: FaPalette
   }]
 }, {
   title: "Suporte",

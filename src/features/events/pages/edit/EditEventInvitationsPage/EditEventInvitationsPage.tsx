@@ -4,6 +4,8 @@ import pageStyles from "../EditEventPages.module.scss";
 import clsx from "clsx";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useEditEventAddMembers } from "@/features/events/contexts/edit/EditEventAddMembersContext";
+import { useCurrentEventPhase } from "@/features/events/hooks/useCurrentEventPhase";
+import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import {
   MembersCollaborationProvider,
   useMembersCollaboration,
@@ -34,6 +36,7 @@ const EditEventInvitationsPageContent: React.FC = () => {
   const event = currentEvent?.event ?? null;
   const eventId = event?.id ?? null;
   const { open: openAddMembers } = useEditEventAddMembers();
+  const { isClosed, endedLabel } = useCurrentEventPhase();
 
   // Presença de página (nível 1) — "Você e mais N estão nesta página".
   const { otherActiveActors: pageOtherActors, isSelfActive: isPageSelfActive } =
@@ -72,13 +75,14 @@ const EditEventInvitationsPageContent: React.FC = () => {
         onReject: handleReject,
         onCancel: handleCancel,
         onResend: handleResend,
+        locked: isClosed,
         entriesByTarget,
         onActionsOpenChange: (invitationId, open) => {
           if (open) announceStart("invitation-action", invitationId);
           else announceStop(invitationId);
         },
       }),
-    [handleAccept, handleReject, handleCancel, handleResend, entriesByTarget, announceStart, announceStop],
+    [handleAccept, handleReject, handleCancel, handleResend, isClosed, entriesByTarget, announceStart, announceStop],
   );
 
   const isFilterActive = !!(search || typeFilter !== "all");
@@ -102,13 +106,22 @@ const EditEventInvitationsPageContent: React.FC = () => {
           />
         }
         rightContent={
-          <EventPermissionGate anyOf={["canManageMembers", "canInviteGuests"]}>
-            <Button variant="filled" scheme="primary" leftIcon={LuUserPlus} onClick={openAddMembers}>
-              Convidar membro
-            </Button>
-          </EventPermissionGate>
+          isClosed ? undefined : (
+            <EventPermissionGate anyOf={["canManageMembers", "canInviteGuests"]}>
+              <Button variant="filled" scheme="primary" leftIcon={LuUserPlus} onClick={openAddMembers}>
+                Convidar membro
+              </Button>
+            </EventPermissionGate>
+          )
         }
       />
+
+      {isClosed && (
+        <InfoMessage
+          title={`Evento ${endedLabel}`}
+          description="Convites e solicitações pendentes não podem mais ser aceitos nem reenviados. Ainda é possível recusar solicitações e cancelar convites."
+        />
+      )}
 
       <div className={styles.section}>
         <EditEventInvitationsControls

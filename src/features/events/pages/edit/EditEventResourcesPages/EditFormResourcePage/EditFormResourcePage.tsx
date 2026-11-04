@@ -27,9 +27,7 @@ import {
 } from "@/features/events/hooks/usePublishSelection";
 import { computeFormPublishReadiness } from "@/features/form/helpers/computeFormPublishReadiness.helper";
 import { useTemplateFormService } from "@/features/templates/hooks/useTemplateFormService";
-import { useCreateEventFormFromTemplate } from "@/features/form/services/useCreateEventFormFromTemplate.api";
 import { mapFormTemplateToEditFormTemplateItem } from "@/features/templates/helpers/mapFormTemplateToEditFormTemplateItem.helper";
-import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import { useEditEventFormDetail } from "@/features/events/contexts/edit/EditEventFormDetailContext";
 import ResourceAttentionSectionCard from "@/features/events/components/EditEventResourcesStructure/components/ResourceAttentionSectionCard";
@@ -53,7 +51,6 @@ const EditFormResourcePage: React.FC = () => {
   const { canManageResources } = useEventManagementPermissions(
     currentEvent?.event,
   );
-  const { success, error } = useRequestToast();
 
   const outerColumns = isLaptopDown ? "1fr" : "1fr 380px";
 
@@ -73,6 +70,11 @@ const EditFormResourcePage: React.FC = () => {
       navigate(buildFormDetailPath(eventId, form.id));
     },
     [navigate, eventId],
+  );
+
+  const handleOpenFormBuilder = useCallback(
+    (form: EditFormItem) => navigate(CompleteBuildFormPaths.ROOT.replace(":id", form.id)),
+    [navigate],
   );
 
   const {
@@ -178,6 +180,7 @@ const EditFormResourcePage: React.FC = () => {
 
   const {
     handleDuplicateForm,
+    handleCreateFromTemplate,
     handlePublishForm,
     handleArchiveForm,
     handleRestoreForm,
@@ -257,6 +260,7 @@ const EditFormResourcePage: React.FC = () => {
   const formActionHandlers = useMemo(
     () => ({
       onOpenForm: handleOpenForm,
+      onOpenFormBuilder: handleOpenFormBuilder,
       onEditForm: handleEditForm,
       onDuplicateForm: handleDuplicateForm,
       onPublishForm: handlePublishForm,
@@ -266,6 +270,7 @@ const EditFormResourcePage: React.FC = () => {
     }),
     [
       handleOpenForm,
+      handleOpenFormBuilder,
       handleEditForm,
       handleDuplicateForm,
       handlePublishForm,
@@ -333,35 +338,12 @@ const EditFormResourcePage: React.FC = () => {
       ),
     [templatesQuery.data],
   );
-  const createFromTemplateMutation = useCreateEventFormFromTemplate();
 
-  const handleSelectSuggestedTemplate = useCallback(
-    async (template: EditFormTemplateItem) => {
-      if (!eventId) return;
-      try {
-        const res = await createFromTemplateMutation.mutateAsync({
-          eventId,
-          payload: { templateId: template.id },
-        });
-        if (!res.data)
-          throw new Error(
-            res.error || res.message || "Falha ao criar formulário",
-          );
-        success(
-          `O formulário foi criado a partir do template "${template.title}"`,
-          "Formulário criado com sucesso",
-        );
-        navigate(CompleteBuildFormPaths.ROOT.replace(":id", res.data.id));
-      } catch (e) {
-        error(
-          e instanceof Error && e.message
-            ? e.message
-            : "Não foi possível criar o formulário a partir do template.",
-        );
-      }
-    },
-    [eventId, createFromTemplateMutation, success, error, navigate],
-  );
+  const handleSelectSuggestedTemplate = (template: EditFormTemplateItem) => {
+    void handleCreateFromTemplate(template).then((created) => {
+      if (created) navigate(CompleteBuildFormPaths.ROOT.replace(":id", created.id));
+    });
+  };
 
   const handleViewTemplateLibrary = useCallback(() => {
     navigate(`${CompleteDesktopPaths.LIBRARY_TEMPLATES}/formularios`);

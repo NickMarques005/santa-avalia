@@ -9,6 +9,8 @@ import useProfileNavigation from "@/shared/hooks/navigation/nav-types/useProfile
 import { useEventMemberActions } from "./hooks/useEventMemberActions";
 import { useGetEventMembers } from "@/features/events/services/useGetEventMembers.api";
 import { useEventManagementPermissions } from "@/features/events/hooks/useEventManagementPermissions";
+import { useCurrentEventPhase } from "@/features/events/hooks/useCurrentEventPhase";
+import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import CollaboratorsSection from "./components/CollaboratorsSection";
 import MembersTableSection from "./components/MembersTableSection";
 import PendingInvitesCard from "./components/PendingInvitesCard";
@@ -32,6 +34,7 @@ const EditEventMembersPage: React.FC = () => {
 
   const { navigateToViewProfile } = useProfileNavigation();
   const { canManageMembers } = useEventManagementPermissions(event);
+  const { isClosed, endedLabel } = useCurrentEventPhase();
   const { user } = useUser();
   const { isLaptopDown, isTabletLargeDown } = useResponsive();
   const { open: openAddMembers } = useEditEventAddMembers();
@@ -92,7 +95,15 @@ const EditEventMembersPage: React.FC = () => {
           {/* Coluna principal */}
           <SectionGridItem>
             <div className={styles.mainColumn}>
+              {isClosed && (
+                <InfoMessage
+                  title={`Evento ${endedLabel}`}
+                  description="Depois do fim do evento não é possível convidar, adicionar nem remover membros — a equipe e os avaliadores ficam como estavam, para preservar as avaliações. Papéis de organização e sair do evento continuam disponíveis."
+                />
+              )}
+
               <EventMembersPageHeader
+                locked={isClosed}
                 onAddMember={openAddMembers}
                 addMemberLabel={
                   allowDirectAdd ? "Adicionar membro" : "Convidar membro"
@@ -117,6 +128,7 @@ const EditEventMembersPage: React.FC = () => {
                 onRemoveOrganizer={handleRemoveOrganizer}
                 onLeaveEvent={handleLeaveEvent}
                 canManageMembers={canManageMembers}
+                membersLocked={isClosed}
                 eventRoleOverrides={event?.settings?.roles}
                 currentUserId={user?.id ?? null}
                 organizerCount={organizerCount}

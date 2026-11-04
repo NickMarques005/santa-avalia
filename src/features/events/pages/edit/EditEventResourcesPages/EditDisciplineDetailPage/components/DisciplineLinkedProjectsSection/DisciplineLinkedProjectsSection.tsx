@@ -142,6 +142,7 @@ const DisciplineLinkedProjectsSection: React.FC<DisciplineLinkedProjectsSectionP
               name={project.name}
               avatarUrl={project.avatarUrl}
               isScheduled={project.isScheduled}
+              status={project.status}
               isPublished={project.isPublished}
               groupMembers={project.groupMembers}
               memberCount={project.memberCount}

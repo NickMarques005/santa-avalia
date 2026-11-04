@@ -45,6 +45,36 @@
   border-color: rgba(195, 20, 40, 0.3);
 }
 
+.dayChipExtended:not(.dayChipSelected) {
+  border-style: dashed;
+  border-color: rgba(217, 119, 6, 0.45);
+  background: #fffbeb;
+
+  .chipDay {
+    color: #b45309;
+  }
+}
+
+.dayChipExtended.dayChipSelected {
+  background: #d97706;
+  border-color: #d97706;
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.28);
+}
+
+.chipTag {
+  margin-top: 0.15rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #b45309;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  line-height: 1;
+
+  .dayChipSelected & {
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
 .chipWeekday {
   font-size: 0.7rem;
   font-weight: 600;

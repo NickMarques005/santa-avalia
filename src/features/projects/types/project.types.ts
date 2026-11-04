@@ -2,30 +2,25 @@ import { WithAudit } from "../../../shared/types/audit/audit.types";
 import { DisciplineItem } from "../../disciplines/types/discipline.types";
 import { DynamicImage } from "../../../shared/types/features/image/image.types";
 
-// Ciclo de vida do projeto no dia do evento — deveria ser derivado do
-// agregado das Evaluations vinculadas a ele, nunca setado manualmente. NA
-// PRÁTICA, HOJE, `Evaluation` não existe de verdade no backend: o campo é
-// persistido com `default: "scheduled"` e nunca recalculado (stub), então
-// todo projeto carrega "scheduled" pra sempre, publicado ou não. Não usar
-// pra badge/filtro de "Agendado" — isso é `isScheduled` agora (ver abaixo).
-// Mantido só como placeholder até a Tarefa 4 (Evaluations) implementar o
-// cálculo real.
+// Situação do projeto frente às avaliações — calculada pelo backend a partir
+// das avaliações vinculadas a ele (cada avaliador de cada vínculo conta como 1).
+// Só vem preenchida nas listagens/detalhe de projeto de um evento.
 //
-//   scheduled     → nenhuma Evaluation iniciada, dentro do prazo
-//   in_progress   → ao menos 1 Evaluation com status "in_progress" agora
-//   incomplete    → 0 < completed < N (algumas avaliações feitas, faltam outras)
-//   presented     → completed === N (todas as avaliações esperadas concluídas)
-//   not_presented → prazo passou e nenhuma Evaluation foi iniciada
+//   scheduled     - nenhuma avaliação iniciada (evento ainda aberto)
+//   in_progress   - alguma avaliação iniciada ou concluída, faltam outras (evento aberto)
+//   evaluated     - todas as avaliações esperadas foram concluídas
+//   incomplete    - evento encerrado com só parte das avaliações concluída
+//   not_evaluated - evento encerrado sem nenhuma avaliação concluída
 //
-// "draft" NÃO existe mais aqui — ele virou o campo `isPublished` (ver abaixo),
-// que controla se o projeto ainda pode ser editado livremente ou se a
+// "draft" não existe aqui — ele é o campo `isPublished` (ver abaixo), que
+// controla se o projeto ainda pode ser editado livremente ou se a
 // configuração (disciplinas/formulários/avaliadores) já está travada.
 export type ProjectStatus =
   | "scheduled"
   | "in_progress"
+  | "evaluated"
   | "incomplete"
-  | "presented"
-  | "not_presented";
+  | "not_evaluated";
 
 export type ProjectImage = DynamicImage;
 
@@ -63,10 +58,10 @@ export interface ProjectBase {
   isPublished: boolean;
   publishedAt?: string | null;
 
-  // Definição real de "Agendado" hoje: publicado + ao menos 1
-  // FormAssignment com sessão designada (ProjectSessionAssignment),
-  // computado no backend (ver listProjectsService/getProjectByIdService).
-  // Independente de `status`, que continua fake até a Tarefa 4.
+  // "Agendado": publicado + ao menos 1 FormAssignment com sessão designada
+  // (ProjectSessionAssignment), computado no backend (ver
+  // listProjectsService/getProjectByIdService). Independente de `status`, que
+  // acompanha o andamento das avaliações.
   isScheduled?: boolean;
 
   status?: ProjectStatus;

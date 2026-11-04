@@ -1,11 +1,10 @@
-import { buildSlug } from "@/shared/utils/string/slugHandler";
-
 const ROOT = "projetos";
 
 export const PublicProjectPaths = {
   ROOT,
   ALL: "todos",
-  VIEW: ":id/:slug",
+  /** O `slug` do servidor (`{nome}-{hash8}`) é a identidade pública do projeto. */
+  VIEW: ":slug",
 } as const;
 
 type PublicProjectPathsKey = keyof typeof PublicProjectPaths;
@@ -20,16 +19,18 @@ export const CompletePublicProjectPaths: Record<PublicProjectPathsKey, string> =
 
 export const allProjectsPath = () => CompletePublicProjectPaths.ALL;
 
+/** "Todos os projetos" filtrado por uma disciplina (`?discipline=<id>`). */
+export const allProjectsByDisciplinePath = (disciplineId: string) =>
+  `${CompletePublicProjectPaths.ALL}?discipline=${disciplineId}`;
+
 /**
- * URL para o detalhe de um projeto.
- * O ID garante o lookup, o slug é decorativo para SEO e legibilidade.
+ * URL para o detalhe de um projeto, pelo slug do servidor.
  *
  * @example
- * projectViewPath("Sistema de IA", "5253255a")
- * → "/projetos/5253255a/sistema-de-ia"
+ * projectViewPath("sistema-de-ia-5253255a")
+ * → "/projetos/sistema-de-ia-5253255a"
  */
-export const projectViewPath = (name: string, id: string) =>
-  `/${ROOT}/${id}/${buildSlug(name)}`;
+export const projectViewPath = (slug: string) => `/${ROOT}/${slug}`;
 
 export default {
   PublicProjectPaths,

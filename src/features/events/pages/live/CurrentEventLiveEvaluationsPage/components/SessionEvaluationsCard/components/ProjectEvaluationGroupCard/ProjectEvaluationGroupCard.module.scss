@@ -77,8 +77,8 @@
 }
 
 .projectName {
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 400;
   color: #111827;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -111,5 +111,9 @@
 .evaluationsList {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  padding: 0 0.85rem;
+
+  > * + * {
+    border-top: 1px solid #f1f2f4;
+  }
 }

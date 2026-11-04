@@ -87,8 +87,8 @@ const EventPublishBlockersPanel: React.FC<EventPublishBlockersPanelProps> = ({
                     <Button
                       type="button"
                       size="sm"
-                      variant="outline"
-                      scheme="neutral"
+                      variant="glass"
+                      scheme="danger"
                       rightIcon={LuArrowRight}
                       onClick={() => goToFix(getReadinessFixPath(eventId, issue.meta.fixTarget))}
                     >

@@ -1,12 +1,19 @@
-import React, { useState } from "react";
+import React from "react";
 import clsx from "clsx";
 import { LuRotateCcw } from "react-icons/lu";
 import styles from "./ReportAppearanceFields.module.scss";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import HintMessage from "@/shared/components/feedback/message/HintMessage";
-import images from "@/shared/utils/ui/images/images";
+import ReportLogoField from "@/features/reports/components/ReportLogoField/ReportLogoField";
+import { appearancePatchFromLogoValue, logoValueFromAppearance } from "@/features/reports/helpers/reportLogo.helpers";
+import ExportThemeSelector from "@/features/export/components/ExportThemeSelector";
+import {
+  PREVIEW_SHEET_TABLE_COLUMNS,
+  PREVIEW_SHEET_TABLE_ROWS,
+} from "../../constants/reportPreview.constants";
 import { DEFAULT_REPORT_PRIMARY_COLOR } from "../../constants/generateReportPanel.constants";
 import type {
+  EventReportAppearance,
   ReportAppearance,
   ReportFormatType,
 } from "@/features/reports/types/report.types";
@@ -14,7 +21,7 @@ import type {
 interface ReportAppearanceFieldsProps {
   format: ReportFormatType;
   // Default do evento (EventSettings.reports.appearance) — sem override.
-  eventAppearance?: ReportAppearance;
+  eventAppearance?: EventReportAppearance;
   // Só o que o usuário sobrescreveu neste relatório.
   override: ReportAppearance;
   resolved: ReportAppearance;
@@ -22,8 +29,6 @@ interface ReportAppearanceFieldsProps {
   onChange: (patch: ReportAppearance) => void;
   onReset: () => void;
 }
-
-const FALLBACK_LOGO = images.main_images.illustration.public_events_seahorse_illustration;
 
 // Passo 5 — tema mínimo (RDN §7): cor principal + logo, herdando do evento e
 // sobrescrevendo só o que o usuário mexer. CSV é dado bruto: não se aplica.
@@ -36,35 +41,23 @@ const ReportAppearanceFields: React.FC<ReportAppearanceFieldsProps> = ({
   onChange,
   onReset,
 }) => {
-  const [isEditingLogo, setIsEditingLogo] = useState(false);
-  const [failedLogoUrl, setFailedLogoUrl] = useState<string | null>(null);
-
   const isCsv = format === "csv";
   const color = resolved.primaryColor || DEFAULT_REPORT_PRIMARY_COLOR;
-  const logoUrl = resolved.logoUrl?.trim() || FALLBACK_LOGO;
-  const logoSrc = failedLogoUrl === logoUrl ? FALLBACK_LOGO : logoUrl;
 
   const colorName = override.primaryColor
     ? "Personalizada"
     : eventAppearance?.primaryColor
       ? "Padrão do evento"
       : "Vermelho (padrão)";
-  const logoName = override.logoUrl?.trim()
-    ? "Personalizado"
-    : eventAppearance?.logoUrl
-      ? "Logo do evento"
-      : "Santa Avalia";
 
-  const handleReset = () => {
-    setIsEditingLogo(false);
-    onReset();
-  };
+  const isXlsx = format === "xlsx";
 
   return (
     <div className={clsx(styles.wrapper, isCsv && styles.disabled)}>
       {isCsv && (
         <HintMessage variant="neutral">
-          CSV é dado bruto — cor e logo não se aplicam a este formato.
+          CSV é uma tabela simples, sem cor nem logo. Usa ponto e vírgula e
+          UTF-8 para abrir direto no Excel.
         </HintMessage>
       )}
 
@@ -88,47 +81,40 @@ const ReportAppearanceFields: React.FC<ReportAppearanceFieldsProps> = ({
             </span>
           </div>
         </div>
-
-        <div className={styles.cell}>
-          <span className={styles.caption}>Logo do relatório</span>
-          <div className={styles.control}>
-            <span className={styles.logoBox}>
-              <img
-                src={logoSrc}
-                alt=""
-                className={styles.logo}
-                onError={() => setFailedLogoUrl(logoUrl)}
-              />
-            </span>
-            <span className={styles.controlText}>
-              <span className={styles.controlName}>{logoName}</span>
-              <button
-                type="button"
-                className={styles.linkButton}
-                disabled={isCsv}
-                onClick={() => setIsEditingLogo((current) => !current)}
-              >
-                {isEditingLogo ? "Concluir" : "Alterar"}
-              </button>
-            </span>
-          </div>
-        </div>
       </div>
 
-      {isEditingLogo && !isCsv && (
-        <label className={styles.logoField}>
-          <span className={styles.caption}>URL da imagem</span>
-          <input
-            type="url"
-            className={styles.textInput}
-            placeholder="https://..."
-            value={override.logoUrl ?? ""}
-            onChange={(e) => onChange({ logoUrl: e.target.value })}
+      {!isCsv && !isXlsx && (
+        <div className={styles.cell}>
+          <span className={styles.caption}>Logo do relatório</span>
+          <ReportLogoField
+            value={logoValueFromAppearance(override)}
+            onChange={(logo) => onChange(appearancePatchFromLogoValue(logo, undefined))}
+            inheritLabel={eventAppearance?.showLogo === false ? "Sem logo (padrão do evento)" : eventAppearance?.logoImageId ? "Logo do evento" : "Logo da Santa Avalia"}
+            inheritUrl={eventAppearance?.logoUrl}
+            inheritIsNone={eventAppearance?.showLogo === false}
           />
-          <span className={styles.fieldHint}>
-            Aparece no cabeçalho do PDF. Deixe em branco para usar o logo padrão.
-          </span>
-        </label>
+        </div>
+      )}
+
+      {isXlsx && (
+        <section className={styles.tableTheme}>
+          <div className={styles.tableThemeHead}>
+            <span className={styles.caption}>Tema da tabela</span>
+            <span className={styles.fieldHint}>
+              Mesmo tema visual da exportação de listas. Sem tema, a tabela usa
+              a cor principal.
+            </span>
+          </div>
+          <ExportThemeSelector
+            value={override.tableTheme ?? null}
+            onChange={(theme) => onChange({ tableTheme: theme ?? undefined })}
+            defaultOption={{ label: "Cor principal", color }}
+            sample={{
+              columns: PREVIEW_SHEET_TABLE_COLUMNS,
+              rows: PREVIEW_SHEET_TABLE_ROWS,
+            }}
+          />
+        </section>
       )}
 
       {hasOverride && !isCsv && (
@@ -138,7 +124,7 @@ const ReportAppearanceFields: React.FC<ReportAppearanceFieldsProps> = ({
             variant="ghost"
             size="xs"
             leftIcon={LuRotateCcw}
-            onClick={handleReset}
+            onClick={onReset}
           >
             Restaurar padrão do evento
           </Button>

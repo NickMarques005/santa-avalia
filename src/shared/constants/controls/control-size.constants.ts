@@ -10,9 +10,9 @@ export const CONTROL_HEIGHT: Record<ControlSize, string> = {
 
 export const CONTROL_ICON_SIZE: Record<ControlSize, number> = {
   xs: 16,
-  sm: 18,
-  md: 20,
-  lg: 24,
+  sm: 16,
+  md: 18,
+  lg: 20,
 };
 
 export const CONTROL_CIRCLE_SIZE_VAR: string = "--component-size";

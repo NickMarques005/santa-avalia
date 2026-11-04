@@ -44,6 +44,9 @@ export interface AcademicEventBase {
     } | null;
     cancelledAt?: string | null;
     cancelReason?: string | null;
+    rankFrozenAt?: string | null;
+    // Resultados liberados ao público/participantes (Fase 6); ausente/`null` = não publicados.
+    resultsPublishedAt?: string | null;
     lastExtension?: {
       previousEndAt: string;
       newEndAt: string;
@@ -63,10 +66,10 @@ export type EventMemberJoinMethod = "entry_request" | "entry_invite" | "direct_a
 
 // AppUser + isOrganizer (compatibilidade com o uso já espalhado pelo app —
 // criação de evento, view pública, etc., todos tratando EventMember como um
-// AppUser "marcado"). uid/joinedAt/joinMethod são os campos que GET
-// events/:id/members de fato adiciona; username/email não vêm desse endpoint
-// apesar de o tipo permitir (AppUser já os declara opcionais/obrigatórios) —
-// ficam undefined em dados reais, presentes em mocks legados.
+// AppUser "marcado"). uid/username/joinedAt/joinMethod são os campos que GET
+// events/:id/members de fato adiciona; email não vem desse endpoint apesar de
+// o tipo permitir (AppUser já o declara) — fica undefined em dados reais,
+// presente em mocks legados.
 export type EventMember = AppUser & {
   uid?: string;
   isOrganizer?: boolean;

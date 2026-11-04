@@ -32,6 +32,8 @@ const ResponseFormNavigationRow: React.FC<ResponseFormNavigationRowProps> = (
     className,
     isSubmitting = false,
     showProgressBar = true,
+    showSubmitButton = true,
+    submitHint,
   } = props;
 
   const { isMobileLargeDown } = useResponsive();
@@ -94,18 +96,22 @@ const ResponseFormNavigationRow: React.FC<ResponseFormNavigationRowProps> = (
         )}
 
         {isLastPage ? (
-          <Button
-            scheme="neutral"
-            variant="ghost"
-            rightIcon={LuSend}
-            onClick={onSubmit}
-            loading={isSubmitting}
-            loadingText="Enviando..."
-            size="md"
-            className="theme-primary-btn"
-          >
-            Enviar
-          </Button>
+          showSubmitButton ? (
+            <Button
+              scheme="neutral"
+              variant="ghost"
+              rightIcon={LuSend}
+              onClick={onSubmit}
+              loading={isSubmitting}
+              loadingText="Enviando..."
+              size="md"
+              className="theme-primary-btn"
+            >
+              Enviar
+            </Button>
+          ) : (
+            submitHint && <span className={styles.submitHint}>{submitHint}</span>
+          )
         ) : (
           canGoForward && (
             <Button

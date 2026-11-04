@@ -1,53 +1,70 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
+import SelectableWrapper from "@/shared/components/controls/toggle/selectable/SelectableWrapper";
+import ReportTemplateCard from "@/features/templates/components/report/ReportTemplateCard";
+import { getReportTemplateMenuOptions } from "@/features/templates/helpers/getReportTemplateMenuOptions.helper";
 import styles from "./ReportTemplateGrid.module.scss";
 import { ReportTemplateGridProps } from "./types";
-import { useReportTemplateOptionsMenu } from "../../hooks/useReportTemplateOptionsMenu";
-import ReportTemplateGridCard from "../ReportTemplateGridCard";
 import EmptyReportTemplateFallback from "../EmptyReportTemplateFallback";
 
+// Grade única pra todos os breakpoints: o minCardWidth já vira 1 coluna no mobile.
 const ReportTemplateGrid: React.FC<ReportTemplateGridProps> = ({
-  reportTemplates,
-}) => {
-  const [isLoading, setIsLoading] = useState(true);
-  const { selectedId, isMenuOpen, handleToggleMenu } =
-    useReportTemplateOptionsMenu();
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 700);
-    return () => clearTimeout(timer);
-  }, [reportTemplates]);
-
-  return (
-    <BaseGrid
-      items={reportTemplates}
-      renderCard={(template) => (
-        <ReportTemplateGridCard
+  templates,
+  onMenuAction,
+  isLoading = false,
+  currentUserId,
+  isAdmin = false,
+  currentPage,
+  totalPages,
+  onPageChange,
+  selectionMode = false,
+  selectedIds,
+  onToggleSelect,
+  isFiltered = false,
+  onClearFilters,
+}) => (
+  <BaseGrid
+    items={templates}
+    renderCard={(template) => {
+      const card = (
+        <ReportTemplateCard
           key={template.id}
-          reportTemplate={template}
+          template={template}
           className={styles.card}
-          onToggleMenu={() => handleToggleMenu(template.id)}
-          isMenuOpen={isMenuOpen && selectedId === template.id}
+          onOpen={() => onMenuAction("use", template)}
+          actions={getReportTemplateMenuOptions(template, currentUserId, isAdmin)}
+          onSelectAction={(value) => onMenuAction(value as never, template)}
         />
-      )}
-      isEmpty={reportTemplates.length === 0}
-      emptyComponent={<EmptyReportTemplateFallback />}
-      initialLoading={isLoading}
-      wrapperClassName={styles.wrapper}
-      className={styles.grid}
-      minCardWidth={320}
-      gap={20}
-      initialLoadingComponent={
-        <SkeletonCardGrid
-          gridGap={20}
-          cardMinWidth={320}
-          cardHeight="380px"
-          gridClassName={styles.grid}
-        />
-      }
-    />
-  );
-};
+      );
+
+      if (!selectionMode) return card;
+
+      return (
+        <SelectableWrapper
+          selected={!!selectedIds?.has(template.id)}
+          onToggle={() => onToggleSelect?.(template.id)}
+          ariaLabel={`Selecionar ${template.title}`}
+        >
+          {card}
+        </SelectableWrapper>
+      );
+    }}
+    isEmpty={templates.length === 0}
+    emptyComponent={<EmptyReportTemplateFallback filtered={isFiltered} onClearFilters={onClearFilters} />}
+    initialLoading={isLoading}
+    wrapperClassName={styles.wrapper}
+    className={styles.grid}
+    minCardWidth={260}
+    gap={16}
+    usePagination
+    currentPage={currentPage}
+    totalPages={totalPages}
+    onPageChange={onPageChange}
+    initialLoadingComponent={
+      <SkeletonCardGrid gridGap={16} cardMinWidth={260} cardHeight="320px" gridClassName={styles.grid} />
+    }
+  />
+);
 
 export default ReportTemplateGrid;

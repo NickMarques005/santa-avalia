@@ -9,9 +9,9 @@ const CurrentEventViewNotFoundFallback: React.FC = () => {
     <EmptyStateFallback
       title="Evento não encontrado"
       description="O ID do evento não corresponde a um evento válido. Verifique a URL ou selecione outro evento."
-      illustrationSrc={images.state_images.illustrations.small_calendar_empty}
-      size="small"
-      showCircularBackground={true}
+      illustrationSrc={images.state_images.illustrations.large_no_event}
+      size="medium"
+      showCircularBackground={false}
       centered={true}
       cta={
         <ButtonLink

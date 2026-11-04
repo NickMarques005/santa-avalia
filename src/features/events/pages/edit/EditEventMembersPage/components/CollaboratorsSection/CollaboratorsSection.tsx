@@ -136,7 +136,7 @@ const CollaboratorsSection: React.FC<CollaboratorsSectionProps> = ({
     color: member.avatar ? undefined : generateColorFromName(member.name),
   }));
 
-  const { onlineCount } = useEventPresence();
+  const { onlineCount, isEnabled: isPresenceOn } = useEventPresence();
 
   // limit:1 — só precisamos do `total` da paginação, sem type filter (soma
   // entry_request + entry_invite), mesma contagem exibida no header da
@@ -216,7 +216,7 @@ const CollaboratorsSection: React.FC<CollaboratorsSectionProps> = ({
         </div>
 
         <div className={styles.inlineStats}>
-          {STAT_CONFIGS.map((config) => (
+          {STAT_CONFIGS.filter((config) => config.key !== "online" || isPresenceOn).map((config) => (
             <MemberInlineStatCard
               key={config.key}
               icon={config.icon}

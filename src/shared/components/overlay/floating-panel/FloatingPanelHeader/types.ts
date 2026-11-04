@@ -12,6 +12,8 @@ export type FloatingPanelHeaderSize = "sm" | "md";
 
 export interface FloatingPanelHeaderProps {
   title: string;
+  // id do <h2> do título, para o aria-labelledby do painel (ver BaseFloatingPanel).
+  titleId?: string;
   subtitle?: string;
   onClose: () => void;
   hasUnsavedChanges?: boolean;

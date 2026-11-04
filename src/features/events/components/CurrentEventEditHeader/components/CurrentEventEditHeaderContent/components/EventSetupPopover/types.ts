@@ -3,6 +3,7 @@ import type {
   EventPublishReadinessCheck,
   EventReadinessIssue,
 } from "@/features/events/types/event.readiness.types";
+import type { EventPhaseSummary } from "@/features/events/helpers/eventMainTask.helpers";
 
 export interface EventSetupPopoverProps {
   isOpen: boolean;
@@ -18,4 +19,8 @@ export interface EventSetupPopoverProps {
   canPublish: boolean;
   isPublished: boolean;
   isLoading: boolean;
+  // Depois de publicado o setup deixa de valer: o popover passa a mostrar o progresso do evento
+  // (execução e conclusão incluídas) em fases, vindo do checklist de tarefas principais.
+  progressPercent?: number | null;
+  progressPhases?: EventPhaseSummary[];
 }

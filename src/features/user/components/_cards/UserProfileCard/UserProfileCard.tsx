@@ -5,24 +5,18 @@ import styles from "./UserProfileCard.module.scss";
 import { UserProfileCardProps } from "./types";
 import RoleBadge from "@/shared/components/primitives/badge/RoleBadge";
 import { FaUser } from "react-icons/fa6";
-import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
-import { LuUser, LuCalendarPlus, LuMessageSquare } from "react-icons/lu";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
-
-type UserCardAction = "view" | "add_to_event" | "message";
+import { profileViewPath } from "@/shared/constants/paths/main/profilePaths";
+import {
+  useUserCardActions,
+  type UserCardAction,
+} from "@/features/user/hooks/useUserCardActions";
 
 const roleMap: Record<string, { label: string }> = {
   administrador: { label: "Administrador" },
   gerente: { label: "Gerente" },
   avaliador: { label: "Avaliador" },
 };
-
-// Fora do componente para evitar recriar a cada render
-const cardActions: ActionDropdownOption<UserCardAction>[] = [
-  { label: "Ver Perfil", value: "view", icon: LuUser },
-  { label: "Adicionar a Evento", value: "add_to_event", icon: LuCalendarPlus },
-  { label: "Enviar Mensagem", value: "message", icon: LuMessageSquare },
-];
 
 const UserProfileCard: React.FC<UserProfileCardProps> = ({
   user,
@@ -34,7 +28,8 @@ const UserProfileCard: React.FC<UserProfileCardProps> = ({
 }) => {
   const isGrid = variant === "grid";
   const fallbackIconSize = isGrid ? 32 : 20;
-  const profilePath = to ?? (user.username ? `/users/${user.username}` : "#");
+  const profilePath = to ?? (user.username ? profileViewPath(user.username) : undefined);
+  const cardActions = useUserCardActions(user);
 
   const roleKey = (user.role ?? "").toString().toLowerCase();
   const roleInfo = roleMap[roleKey] ?? { label: user.role ?? "Membro" };
@@ -43,7 +38,7 @@ const UserProfileCard: React.FC<UserProfileCardProps> = ({
     if (value === "view" && user.username) {
       onView?.(user.id, user.username);
     } else if (value === "add_to_event") {
-      onAddToEvent?.(user.id);
+      onAddToEvent?.(user);
     }
   };
 
@@ -53,11 +48,13 @@ const UserProfileCard: React.FC<UserProfileCardProps> = ({
       aria-label={`Perfil de ${user.name}`}
     >
       {/* Stretch link: cobre o card inteiro, z-index 0 */}
-      <Link
-        to={profilePath}
-        className={styles.stretchLink}
-        aria-label={`Ver perfil de ${user.name}`}
-      />
+      {profilePath && (
+        <Link
+          to={profilePath}
+          className={styles.stretchLink}
+          aria-label={`Ver perfil de ${user.name}`}
+        />
+      )}
 
       <div
         className={clsx(styles.avatarContainer, styles[variant], {
@@ -90,7 +87,7 @@ const UserProfileCard: React.FC<UserProfileCardProps> = ({
 
           {!!user.recentEvents?.length && (
             <span className={styles.meta}>
-              {user.recentEvents.slice(0, 2).join(" · ")}
+              {user.recentEvents.slice(0, 2).map((e) => e.name).join(" · ")}
             </span>
           )}
 

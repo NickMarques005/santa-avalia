@@ -54,12 +54,22 @@
   &:hover {
     background: #f8f9fa;
   }
+
+  @include is-mobile-large-down {
+    padding: 1rem;
+  }
 }
 
 .question {
+  min-width: 0;
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.45;
+  overflow-wrap: anywhere;
+
+  @include is-mobile-large-down {
+    font-size: 0.875rem;
+  }
 }
 
 .chevron {
@@ -72,6 +82,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.875rem;
+
+  @include is-mobile-large-down {
+    padding: 1rem;
+  }
 }
 
 .answer {
@@ -79,6 +93,11 @@
   color: #6b7280;
   line-height: 1.65;
   margin: 0;
+  overflow-wrap: anywhere;
+
+  @include is-mobile-large-down {
+    font-size: 0.85rem;
+  }
 }
 
 .docLink {

@@ -1,3 +1,246 @@
+$card-hover-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 20, 0.06);
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e9ebef;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    transition: box-shadow 0.35s ease;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: 0;
+        box-shadow:
+            inset 0 0 0 2px rgba(239, 68, 68, 0.9),
+            inset 0 0 14px 2px rgba(239, 68, 68, 0.22);
+        transition: opacity 0.35s ease;
+    }
+}
+
+.image,
+.fallback {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.fallbackStar1,
+.fallbackStar2 {
+    filter: brightness(0) invert(1);
+    opacity: 0.22;
+    transition: opacity 0.35s ease;
+}
+
+.fallbackStar2 {
+    opacity: 0.32;
+}
+
+.card:hover,
+.listCard:hover {
+    .imageWrapper {
+        box-shadow: 0 0 14px 3px rgba(239, 68, 68, 0.22);
+
+        &::after {
+            opacity: 1;
+        }
+    }
+
+    .fallbackStar1 {
+        opacity: 0.34;
+    }
+
+    .fallbackStar2 {
+        opacity: 0.48;
+    }
+}
+
+.image {
+    object-fit: cover;
+}
+
+.fallback {
+    background:
+        radial-gradient(circle at bottom right, rgba(255, 184, 148, 0.65), rgba(255, 255, 255, 0) 55%),
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2)),
+        #eb4d5a;
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    filter: grayscale(15%);
+}
+
+.card:hover .fallback {
+    filter: grayscale(0%);
+}
+
+.fallbackStar1 {
+    position: absolute;
+    right: 42px;
+    bottom: -2px;
+    width: 96px;
+    height: 96px;
+    transform: rotate(-12deg);
+}
+
+.fallbackStar2 {
+    position: absolute;
+    right: 6px;
+    bottom: 4px;
+    width: 64px;
+    height: 64px;
+    transform: rotate(4deg);
+}
+
+.fallbackIconWrap {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 1.7rem;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 4px 14px rgba(120, 0, 20, 0.25);
+    backdrop-filter: blur(4px);
+}
+
+.formBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 4px 10px 4px 8px;
+    border-radius: 50px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #374151;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.formDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+.media .formBadge {
+    border-color: transparent;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+.contextRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+}
+
+.contextIcon {
+    color: #6b7280;
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.contextText {
+    font-size: 0.85rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.projectText {
+    color: #374151;
+}
+
+.eventText {
+    color: #6b7280;
+}
+
+.progressRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.progressBar {
+    flex: 1;
+    min-width: 0;
+}
+
+.progressTrack.progressTrack {
+    background-color: #f1f2f4;
+}
+
+.progressLabel {
+    font-size: 0.75rem;
+    color: #6b7280;
+    font-weight: 500;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 4px 11px;
+    border-radius: 50px;
+    border: 1px solid transparent;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pillNeutral,
+.due_none,
+.due_normal {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.due_scheduled {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+.due_today,
+.due_soon {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #fcd34d;
+}
+
+.due_overdue {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fca5a5;
+}
+
+.updatedAt {
+    font-size: 0.75rem;
+    color: #6b7280;
+    white-space: nowrap;
+}
 
 .card {
     background: #fdfdfd;
@@ -5,334 +248,196 @@
     box-shadow: $shadow-ambient-lg;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 14px;
+    gap: 12px;
+    padding: 8px 8px 14px;
     cursor: pointer;
     height: 100%;
     transition: box-shadow 0.22s ease, transform 0.22s ease;
 
     &:hover {
-        box-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 20, 0.06);
+        box-shadow: $card-hover-shadow;
+
+        .image {
+            transform: scale(1.03);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid #c8102e;
+        outline-offset: 2px;
+    }
+
+    > :not(.media) {
+        margin-inline: 6px;
     }
 }
 
-.header {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-}
-
-.iconWrap {
-    width: 46px;
-    height: 46px;
-    border-radius: 10px;
+.media {
+    position: relative;
+    height: 140px;
     flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    background: radial-gradient(circle at bottom right, rgba(255, 184, 148, 0.55), rgba(255, 255, 255, 0) 55%),
-        radial-gradient(circle at center, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2)), #eb4d5a;
 }
 
-.titleBlock {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    flex: 1;
-    min-width: 0;
+.mediaBadge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+.mediaActions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+}
+
+.glassToggle {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(6px);
+    border-color: transparent;
 }
 
 .title {
-    font-size: 1.02rem;
-    font-weight: 600;
-    color: #222;
-    line-height: 1.25;
     margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1f2937;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.statusBadge {
-    align-self: flex-start;
-}
-
-.divider {
-    border: none;
-    height: 1px;
-    background: #e5e7eb;
-    margin: 0;
 }
 
 .body {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-}
-
-.contextRow {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-}
-
-.contextIcon {
-    color: #6b7280;
-    flex-shrink: 0;
-}
-
-.contextText {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: #555;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.evaluatorRow {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 2px;
-}
-
-.evaluatorAvatar {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    overflow: hidden;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    background: #eef0f3;
-}
-
-.evaluatorAvatarImg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.evaluatorAvatarFallback {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #6b7280;
-}
-
-.evaluatorName {
-    font-size: 0.78rem;
-    color: #6b7280;
-    font-weight: 500;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.metaRow {
-    display: flex;
-    gap: 12px;
-    margin-top: 4px;
-}
-
-.metaCell {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    gap: 8px;
     flex: 1;
-}
-
-.metaLabel {
-    font-size: 0.72rem;
-    color: #9ca3af;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-}
-
-.footer {
-    font-size: 0.78rem;
-    color: #9ca3af;
-    text-align: right;
-    margin-top: auto;
-    padding-top: 6px;
-}
-
-.gradeBadge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 12px;
-    border-radius: 50px;
-    font-weight: 700;
-    font-size: 1.2rem;
-    letter-spacing: -0.01em;
-    border: 1.5px solid transparent;
-    width: fit-content;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-
-.gradeBadgeNeutral {
-    background: #f3f4f6 !important;
-    color: #6b7280 !important;
-    border-color: transparent !important;
-    font-weight: 600;
-    font-size: 0.92rem;
-    box-shadow: none;
-}
-
-.dueBadge {
-    font-size: 0.8rem;
-    font-weight: 600;
-    width: fit-content;
-    white-space: nowrap;
-}
-
-.due_overdue {
-    color: #dc2626;
-}
-
-.due_today {
-    color: #ea580c;
-}
-
-.due_soon {
-    color: #d97706;
-}
-
-.due_normal {
-    color: #d97706;
-}
-
-.due_none {
-    color: #9ca3af;
 }
 
 .listCard {
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
+    align-items: center;
+    gap: 14px;
     background: #fdfdfd;
-    border-radius: 10px;
+    border-radius: 12px;
     box-shadow: $shadow-ambient-lg;
-    padding: 12px 14px;
+    padding: 10px 14px 10px 10px;
     cursor: pointer;
-    transition: box-shadow 0.22s ease;
+    transition: box-shadow 0.22s ease, transform 0.22s ease;
 
     &:hover {
-        box-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 20, 0.06);
+        box-shadow: $card-hover-shadow;
+
+        .image,
+        .fallback {
+            transform: scale(1.03);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid #c8102e;
+        outline-offset: 2px;
     }
 }
 
-.listIconWrap {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
+.listImage {
+    .fallbackIconWrap {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        font-size: 1.15rem;
+    }
+
+    .fallbackStar1,
+    .fallbackStar2 {
+        display: none;
+    }
+
+    width: 112px;
+    height: 80px;
     flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    background: radial-gradient(circle at bottom right, rgba(255, 184, 148, 0.55), rgba(255, 255, 255, 0) 55%),
-        radial-gradient(circle at center, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2)), #eb4d5a;
 }
 
 .listMain {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     flex: 1;
     min-width: 0;
 }
 
 .listRowTop {
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    column-gap: 10px;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
 }
 
 .listTitle {
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: #222;
     margin: 0;
-    max-width: 300px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #1f2937;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.listStatusBadge {
+.listContext {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 18px;
+    row-gap: 2px;
+
+    .contextText {
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+        max-width: 280px;
+    }
+}
+
+.listMain .progressRow {
+    max-width: 280px;
+}
+
+.listSide {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
     flex-shrink: 0;
 }
 
-.listContextGroup {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 2px;
-    column-gap: 14px;
-    min-width: 0;
+.listCta {
+    width: 190px;
+    flex-shrink: 0;
 }
 
-.listContextText {
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: #555;
-    max-width: 200px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.listRowBottom {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 6px;
-    column-gap: 20px;
-}
-
-.listEvaluator {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-}
-
-.listInlineMeta {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.listUpdatedAt {
-    font-size: 0.75rem;
-    color: #9ca3af;
-    margin-left: auto;
-    white-space: nowrap;
+@include is-laptop-down {
+    .listCta {
+        display: none;
+    }
 }
 
 @include is-tablet-down {
+    .listContext .contextText {
+        max-width: 200px;
+    }
 
-    .listContextGroup {
+    .listSide .updatedAt {
         display: none;
     }
 }
 
 @include is-mobile-large-down {
-    .listUpdatedAt {
-        display: none;
+    .listImage {
+        width: 72px;
+        height: 64px;
     }
 
-    .listEvaluator {
+    .listSide {
         display: none;
     }
 }

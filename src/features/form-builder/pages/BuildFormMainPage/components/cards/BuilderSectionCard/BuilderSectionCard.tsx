@@ -36,6 +36,8 @@ import {
   LuGripHorizontal,
 } from "react-icons/lu";
 import { BiCollapseVertical, BiExpandVertical } from "react-icons/bi";
+import { useSectionHasScoring } from "@/features/form-builder/hooks/scoring/useItemHasScoring";
+import ScoringIndicator from "../_pieces/ScoringIndicator";
 
 const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
   id,
@@ -82,6 +84,7 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
     (state) => state.dragging?.sectionId === sectionId,
   );
   const isSelected = isItemSelected(sectionId, "section");
+  const hasScoring = useSectionHasScoring(sectionId);
   const sectionCollapsedState = isSectionCollapsed(sectionId);
   const allContentCollapsed = useMemo(
     () => areAllContentCollapsedInSection(contentIds),
@@ -365,6 +368,7 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
                 className={styles.actions}
                 onClick={(e) => e.stopPropagation()}
               >
+                {hasScoring && <ScoringIndicator />}
                 <IconToggleButton
                   icon={
                     actuallyCollapsed ? BiExpandVertical : BiCollapseVertical

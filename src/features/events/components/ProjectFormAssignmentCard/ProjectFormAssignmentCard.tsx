@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import {
-  LuEye,
   LuExternalLink,
   LuFileText,
   LuFolderOpen,
@@ -23,7 +22,7 @@ import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { ProjectFormAssignmentView } from "@/features/events/types/edit/project/edit-project.types";
 import styles from "./ProjectFormAssignmentCard.module.scss";
 
-type CardActionValue = "view" | "view-project" | "view-form" | "open-builder" | "remove";
+type CardActionValue = "view-project" | "view-form" | "open-builder" | "remove";
 
 interface ProjectFormAssignmentCardProps {
   view: ProjectFormAssignmentView;
@@ -62,7 +61,6 @@ const ProjectFormAssignmentCard: React.FC<ProjectFormAssignmentCardProps> = ({
   const { navigateToBuildFormRoot } = useFormBuilderNavigation();
 
   const actions: ActionDropdownOption<CardActionValue>[] = [
-    { value: "view", label: "Ver vinculação", icon: LuEye },
     ...(onViewProject
       ? [
           {
@@ -98,7 +96,6 @@ const ProjectFormAssignmentCard: React.FC<ProjectFormAssignmentCardProps> = ({
   ];
 
   const handleSelectAction = (value: CardActionValue) => {
-    if (value === "view") onViewDetails();
     if (value === "view-project") onViewProject?.();
     if (value === "view-form") onOpen(view.formId);
     if (value === "open-builder") navigateToBuildFormRoot(view.formId);
@@ -124,13 +121,13 @@ const ProjectFormAssignmentCard: React.FC<ProjectFormAssignmentCardProps> = ({
       }
     >
       {/* BaseCard renderiza um botão-overlay sobre o card inteiro (capa, info e
-          espaços vazios) que abre o formulário. O dropdown (HoverRevealWrapper,
+          espaços vazios) que abre o detalhe do vínculo. O dropdown (HoverRevealWrapper,
           z-index 2) e o rodapé (.cardFooter) ficam acima dele, então continuam
           clicáveis sem disparar a navegação. */}
       <BaseCard
         as="button"
-        ariaLabel={`Abrir formulário ${view.formTitle}`}
-        onClick={() => onOpen(view.formId)}
+        ariaLabel={`Abrir vínculo ${view.formTitle}`}
+        onClick={onViewDetails}
         className={styles.clickable}
         bodyClassName={styles.clickableBody}
       >
@@ -196,7 +193,6 @@ const ProjectFormAssignmentCard: React.FC<ProjectFormAssignmentCardProps> = ({
               size="sm"
               leftIcon={LuPencilLine}
               onClick={onEdit}
-              disabled={actionsDisabled}
               width="100%"
             >
               Editar Vinculação

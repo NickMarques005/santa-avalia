@@ -1,47 +1,32 @@
 # Criação de Evento
 
-A criação de um evento no Santa Avalia é feita por meio de um assistente passo a passo que orienta o Gerente ou Administrador por todas as configurações necessárias.
+Criar um evento é permitido a quem tem perfil **Gerente** ou **Administrador**.
 
-## Quem pode criar eventos
+## O que se define na criação
 
-Apenas usuários com perfil **Gerente** ou **Administrador** podem criar novos eventos.
+O nome (mínimo 3 caracteres) é o único campo obrigatório; o resto pode ser feito depois. Na criação é possível definir:
 
-## Como criar um evento
+- **Informações gerais** — descrição curta (até 160 caracteres), imagem, local e o [período do evento](/documentacao/eventos/agendamento)
+- **Projetos iniciais**, com nome e, se quiser, o líder
+- **Disciplinas**, por nome ou a partir de templates da biblioteca
+- **Membros iniciais**, incluindo organizadores
+- **Configurações**: visibilidade, preset de permissões, inscrições e avisos automáticos
 
-Acesse **Eventos → Novo Evento** no menu principal. O assistente de criação é dividido em etapas:
+O evento nasce como **Rascunho**, e quem criou vira organizador.
 
-### Etapa 1 — Informações Básicas
+## Depois de criar
 
-Preencha os dados principais do evento:
+O evento continua em rascunho até ser publicado. Antes disso, monte o que falta:
 
-- **Nome** — título público do evento
-- **Descrição** — apresentação do evento para os participantes
-- **Imagem de capa** — usada na listagem pública e na página do evento
-- **Instituição** — vínculo institucional do evento
+1. [Disciplinas e projetos](/documentacao/eventos/criacao/disciplinas-projetos)
+2. [Formulários](/documentacao/eventos/criacao/formularios) e o vínculo deles com os projetos
+3. Avaliadores, em [Membros](/documentacao/eventos/introducao/colaboradores)
+4. Horários e [sessões](/documentacao/eventos/agendamento)
+5. [Configurações](/documentacao/eventos/configuracoes)
+6. [Publicação](/documentacao/eventos/gestao), liberada só se a checagem de prontidão passar
 
-### Etapa 2 — Configuração de Datas
+O progresso aparece em [Checklist e Marcos](/documentacao/eventos/introducao/progresso).
 
-Defina o calendário do evento:
+Para repetir um evento de um ciclo para o outro, existe a duplicação: a cópia leva configurações, disciplinas e estrutura, mas não período, membros nem projetos.
 
-- **Data de início das inscrições** — quando os projetos podem ser submetidos
-- **Data de encerramento das inscrições** — prazo final para submissão
-- **Data de início das avaliações** — quando os avaliadores podem começar a avaliar
-- **Data de encerramento** — fim oficial do evento
-
-### Etapa 3 — Disciplinas
-
-Cadastre as disciplinas que organizarão os projetos. Cada disciplina pode ter um número máximo de projetos e uma descrição própria. Você pode adicionar, editar e remover disciplinas a qualquer momento enquanto o evento estiver em rascunho.
-
-### Etapa 4 — Formulário de Avaliação
-
-Associe um formulário de avaliação ao evento. Você pode criar um novo formulário diretamente pelo [Form Builder](/documentacao/form-builder) ou reutilizar um formulário já existente.
-
-### Etapa 5 — Revisão e Publicação
-
-Revise todas as configurações antes de publicar. Ao publicar, o evento passa de **Rascunho** para **Aberto** e fica visível para os participantes.
-
-> **Atenção:** Algumas configurações, como o formulário de avaliação, ficam bloqueadas para edição após o recebimento das primeiras inscrições. Configure com cuidado antes de publicar.
-
-## Editando um evento
-
-Após a criação, todas as configurações podem ser editadas em **Eventos → Meus Eventos → [Nome do Evento] → Editar**, respeitando as restrições de cada fase.
+Tudo pode ser editado depois, respeitando as travas de cada momento. O que muda depois de publicado, iniciado ou encerrado está em [Configurações](/documentacao/eventos/configuracoes) e em [Encerramento](/documentacao/eventos/encerramento).

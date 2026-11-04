@@ -16,6 +16,7 @@ const BaseGrid = <T extends object>({
   paginatedLoadingComponent,
   paginatedSkeletonCount,
   paginatedSkeletonItem,
+  skeletonCard,
   paginatedSkeletonRows = 2,
   emptyComponent,
   isEmpty,
@@ -227,16 +228,18 @@ const BaseGrid = <T extends object>({
               gridGap={gap}
               maxColumns={skeletonMaxColumns}
               cardHeight={skeletonCardHeight ? `${skeletonCardHeight}px` : undefined}
+              SkeletonRenderer={skeletonCard}
             />
           )}
         </div>
       );
     }
     if ("__isSkeleton" in item) {
-      const skeletonContent = paginatedSkeletonItem
-        ? typeof paginatedSkeletonItem === "function"
-          ? paginatedSkeletonItem(item.__skeletonId)
-          : paginatedSkeletonItem
+      const skeletonItem = paginatedSkeletonItem ?? skeletonCard;
+      const skeletonContent = skeletonItem
+        ? typeof skeletonItem === "function"
+          ? skeletonItem(item.__skeletonId)
+          : skeletonItem
         : (
             <SkeletonBox
               height={skeletonCardHeight ? `${skeletonCardHeight}px` : "180px"}
@@ -302,6 +305,7 @@ const BaseGrid = <T extends object>({
             gridGap={gap}
             maxColumns={skeletonMaxColumns}
             cardHeight={skeletonCardHeight ? `${skeletonCardHeight}px` : undefined}
+            SkeletonRenderer={skeletonCard}
           />
         )}
       </div>

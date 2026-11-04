@@ -1,0 +1,33 @@
+// A timeline preenche a altura do painel: os passos ficam centralizados na área
+// livre e o chip de contagem assenta no pé — sem sobra "morta" dentro do painel.
+.timeline {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-width: 0;
+  height: 100%;
+}
+
+.stepsContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.steps {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (max-width: 380px) {
+  .steps {
+    flex-direction: column;
+  }
+}

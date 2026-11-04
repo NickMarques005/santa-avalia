@@ -1,18 +1,21 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import {
   LuPlus,
   LuDownload,
   LuUpload,
   LuLayers,
   LuFilePlus,
+  LuFileText,
 } from "react-icons/lu";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import EventPermissionGate from "@/features/events/components/EventPermissionGate";
-import { eventResourceActionDropdownOptions } from "@/features/events/constants/eventResourceActionDropdown.options";
+import type { EventResourceActionType } from "@/features/events/constants/eventResourceActionDropdown.options";
 import { useEditEventCreateForm } from "@/features/events/contexts/edit/EditEventCreateFormContext";
 import type { CreateEventFormInitialMode } from "@/features/events/contexts/edit/EditEventCreateFormContext";
+import { useGenerateReportAction } from "@/features/events/hooks/useGenerateReportAction";
 import { TbCube } from "react-icons/tb";
+import CreateResourceTypePopover from "../CreateResourceTypePopover";
 import type { ResourceActionsRendererProps } from "./types";
 
 const newFormOptions = [
@@ -34,20 +37,36 @@ const ResourceActionsRenderer: React.FC<ResourceActionsRendererProps> = ({
   onAddDisciplineTemplates,
 }) => {
   const { open: openCreateForm } = useEditEventCreateForm();
+  const [isCreatePopoverOpen, setIsCreatePopoverOpen] = useState(false);
+  const createTriggerRef = useRef<HTMLButtonElement>(null);
+  const generateReportAction = useGenerateReportAction();
+
+  const handleSelectResourceType = (type: EventResourceActionType) => {
+    setIsCreatePopoverOpen(false);
+    onCreateResource(type);
+  };
 
   if (activeTab === "overview") {
     return (
       <>
         <EventPermissionGate require="canManageResources">
-          <ActionDropdown
-            label="Criar Recurso"
-            icon={LuPlus}
-            iconSize={18}
-            buttonVariant="filled"
-            buttonScheme="action"
-            actions={eventResourceActionDropdownOptions}
-            onSelect={onCreateResource}
-            ariaLabel="Criar novo recurso do evento"
+          <Button
+            ref={createTriggerRef}
+            variant="filled"
+            scheme="action"
+            leftIcon={LuPlus}
+            aria-label="Criar novo recurso do evento"
+            aria-haspopup="dialog"
+            aria-expanded={isCreatePopoverOpen}
+            onClick={() => setIsCreatePopoverOpen((prev) => !prev)}
+          >
+            Criar Recurso
+          </Button>
+          <CreateResourceTypePopover
+            isOpen={isCreatePopoverOpen}
+            onClose={() => setIsCreatePopoverOpen(false)}
+            triggerRef={createTriggerRef}
+            onSelect={handleSelectResourceType}
           />
           <Button
             variant="outline"
@@ -153,7 +172,21 @@ const ResourceActionsRenderer: React.FC<ResourceActionsRendererProps> = ({
     );
   }
 
-  // Avaliações / Relatórios ainda sem página própria.
+  if (activeTab === "reports") {
+    if (!generateReportAction) return null;
+    return (
+      <Button
+        variant="filled"
+        scheme="primary"
+        leftIcon={LuFileText}
+        onClick={generateReportAction.onClick}
+      >
+        {generateReportAction.label}
+      </Button>
+    );
+  }
+
+  // Avaliações ainda sem página própria.
   return null;
 };
 

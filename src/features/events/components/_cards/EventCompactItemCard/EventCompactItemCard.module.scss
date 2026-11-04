@@ -35,6 +35,7 @@
   gap: 12px;
   align-items: center;
   min-width: 0;
+  flex: 1;
 }
 
 .icon {
@@ -50,9 +51,6 @@
   overflow: hidden;
 }
 
-// mesmo "glass vermelho" usado nos cards de templates (RecentlyUsedTemplateCard/
-// DisciplineTemplateNameCell/PillDisciplineTemplateCard etc) — mesmo tema do
-// app aplicado aqui pro picker de eventos.
 .iconFallback {
   background:
     radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 55%),
@@ -83,6 +81,7 @@
 
 .textWrapper {
   min-width: 0;
+  text-align: left;
 }
 
 .desc {
@@ -103,6 +102,30 @@
   flex-shrink: 0;
   padding-top: 0.25rem;
   justify-content: flex-end;
+}
+
+// Mobile grande para baixo: deixa de ser pill e vira linha de largura total
+@include is-mobile-large-down {
+  .pill {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding: 8px 10px;
+    gap: 10px;
+
+    &.selected {
+      transform: none;
+    }
+  }
+
+  .left {
+    gap: 10px;
+  }
+
+  .icon {
+    width: 36px;
+    height: 36px;
+  }
 }
 
 .already {

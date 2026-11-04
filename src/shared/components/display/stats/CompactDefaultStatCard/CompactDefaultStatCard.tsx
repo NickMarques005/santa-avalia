@@ -3,18 +3,29 @@ import { Link } from "react-router-dom";
 import styles from "./CompactDefaultStatCard.module.scss";
 import clsx from "clsx";
 import { CompactDefaultStatCardProps } from "./types";
-import { FaArrowTrendUp } from "react-icons/fa6";
-import { LuArrowUpRight } from "react-icons/lu";
+import SkeletonBox from "@/shared/components/feedback/skeleton/box/SkeletonBox";
+import { LuArrowDown, LuArrowUp, LuArrowUpRight } from "react-icons/lu";
+
+type TrendTone = "positive" | "negative" | "neutral";
+
+const getTrendTone = (trend: string): TrendTone => {
+  if (trend.startsWith("+")) return "positive";
+  if (trend.startsWith("-")) return "negative";
+  return "neutral";
+};
 
 const CompactDefaultStatCard: React.FC<CompactDefaultStatCardProps> = ({
   title,
   totalCount,
   completedLabel,
   trend,
+  trendLabel,
   icon: Icon,
-  variant,
   to,
+  isLoading,
 }) => {
+  const trendTone = trend ? getTrendTone(trend) : null;
+
   const content = (
     <>
       {/* Header: ícone + seta de link */}
@@ -31,36 +42,34 @@ const CompactDefaultStatCard: React.FC<CompactDefaultStatCardProps> = ({
 
       {/* Conteúdo: count + título */}
       <div className={styles.textGroup}>
-        <span className={styles.totalCount}>{totalCount}</span>
+        <span className={styles.totalCount}>
+          {isLoading ? <SkeletonBox width="2.5em" height="1.1em" radius="8px" /> : totalCount}
+        </span>
         <span className={styles.title}>{title}</span>
       </div>
 
-      {/* Linha secundária: completedLabel + trend */}
-      {completedLabel && (
-        <>
-          <div className={styles.metaRow}>
-            {completedLabel && (
-              <span className={styles.completedLabel}>{completedLabel}</span>
-            )}
-          </div>
-        </>
+      {completedLabel && !isLoading && (
+        <div className={styles.metaRow}>
+          <span className={styles.completedLabel}>{completedLabel}</span>
+        </div>
       )}
-      {trend && (
+
+      {(trend || trendLabel) && !isLoading && (
         <div className={styles.cardFooter}>
-          {trend && (
-            <div className={styles.trend}>
-              {trend.startsWith("+") && (
-                <FaArrowTrendUp size={11} color="currentColor" />
-              )}
+          {trend && trendTone && (
+            <span className={clsx(styles.trend, styles[`trend-${trendTone}`])}>
+              {trendTone === "positive" && <LuArrowUp size={12} />}
+              {trendTone === "negative" && <LuArrowDown size={12} />}
               <span className={styles.trendText}>{trend}</span>
-            </div>
+            </span>
           )}
+          {trendLabel && <span className={styles.trendLabel}>{trendLabel}</span>}
         </div>
       )}
     </>
   );
 
-  const className = clsx(styles.card, styles[variant], to && styles.cardLink);
+  const className = clsx(styles.card, to && styles.cardLink);
 
   if (to) {
     return (

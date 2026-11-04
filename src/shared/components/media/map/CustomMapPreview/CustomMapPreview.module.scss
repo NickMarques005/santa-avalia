@@ -4,14 +4,10 @@
   position: relative;
   border-radius: 8px;
   overflow: hidden;
- 
-  :global(.leaflet-map-pane)      { z-index: 1; }
-  :global(.leaflet-tile-pane)     { z-index: 2; }
-  :global(.leaflet-overlay-pane)  { z-index: 4; }
-  :global(.leaflet-shadow-pane)   { z-index: 5; }
-  :global(.leaflet-marker-pane)   { z-index: 6; }
-  :global(.leaflet-tooltip-pane)  { z-index: 7; }
-  :global(.leaflet-popup-pane)    { z-index: 8; }
+  // Cria um stacking context próprio: os z-index internos do Leaflet (panes 200–700,
+  // controles 800/1000) e os do .recenter/.notice só competem entre si e nunca
+  // sobem acima de header, floating panel etc.
+  isolation: isolate;
 }
 
 .mapFrame {

@@ -46,16 +46,19 @@ export interface EventInfoSocketPayload {
 }
 
 // Contrato ÚNICO de subtypes de ciclo de vida — espelha `EventLifecycleSubType` do backend
-// (event.socket.types.ts). `started`/`completed` já são emitidos pelo agendador; `cancelled`/
+// (event.socket.types.ts). `started`/`closed` já são emitidos pelo agendador (`completed` = promoção automática a concluído); `cancelled`/
 // `extended`/`rescheduled` ficam declarados para os controles manuais das Fases 2–3.
 export type EventLifecycleSubType =
   | "published"
   | "unpublished"
   | "started"
+  | "closed"
   | "completed"
   | "cancelled"
   | "extended"
   | "rescheduled"
+  | "results_published"
+  | "results_unpublished"
   | "archived"
   | "unarchived"
   | "deleted";
@@ -156,6 +159,10 @@ export type EventResourceSubType =
   | "evaluation_unlocked"
   | "evaluation_no_show"
   | "evaluation_round_opened"
+  // Fase 4a — reabrir (unlock de avaliação enviada/ausente) e descartar/restaurar da consolidação.
+  | "evaluation_reopened"
+  | "evaluation_discarded"
+  | "evaluation_discard_restored"
   | "task_created"
   | "task_updated"
   | "task_status_changed"

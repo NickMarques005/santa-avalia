@@ -15,6 +15,7 @@ import useIsTouchDevice from "@/shared/hooks/ui/useIsTouchDevice";
 import { MyActivityGridCardProps } from "../activity-card.types";
 import images from "@/shared/utils/ui/images/images";
 import { resolveActivityAvatar } from "@/features/activities/constants/activity-avatar.helpers";
+import ActivityMessage from "@/features/activities/components/ActivityMessage";
 
 type ActionValue = "open_resource" | "mark_read" | "open_profile";
 
@@ -123,7 +124,7 @@ const MyActivityGridCard = ({
         </div>
       </div>
 
-      <p className={styles.message}>{activity.message}</p>
+      <p className={styles.message}><ActivityMessage message={activity.message} /></p>
 
       {activity.entity?.label && (
         <div className={styles.entityRow}>

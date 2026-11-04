@@ -1,13 +1,16 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import clsx from "clsx";
 import styles from "./UserProfileSliderCard.module.scss";
-import IconButton from "@mui/material/IconButton";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
+import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import {
+  useUserCardActions,
+  type UserCardAction,
+} from "@/features/user/hooks/useUserCardActions";
 import RoleBadge from "@/shared/components/primitives/badge/RoleBadge";
 import { UserProfileSliderCardProps } from "./types";
-import { FaEllipsisVertical, FaUser } from "react-icons/fa6";
+import { FaUser } from "react-icons/fa6";
 import { FiCalendar } from "react-icons/fi";
+
 const roleMap: Record<string, {
   label: string;
   cls: string;
@@ -31,8 +34,7 @@ const UserProfileSliderCard: React.FC<UserProfileSliderCardProps> = ({
   onAddToEvent,
   isEventOrganizer = false
 }) => {
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const open = Boolean(anchorEl);
+  const cardActions = useUserCardActions(user);
   const justClosedRef = useRef(false);
   const closeTimeoutRef = useRef<number | null>(null);
   useEffect(() => {
@@ -42,28 +44,19 @@ const UserProfileSliderCard: React.FC<UserProfileSliderCardProps> = ({
       }
     };
   }, []);
-  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
-    event.stopPropagation();
-    setAnchorEl(event.currentTarget);
-  };
-  const handleMenuClose = () => {
-    setAnchorEl(null);
+  // O clique que fecha o menu (fora dele) pode cair no card; ignora por um instante.
+  const handleMenuOpenChange = useCallback((open: boolean) => {
+    if (open) return;
     justClosedRef.current = true;
     if (closeTimeoutRef.current) window.clearTimeout(closeTimeoutRef.current);
     closeTimeoutRef.current = window.setTimeout(() => {
       justClosedRef.current = false;
       closeTimeoutRef.current = null;
     }, 200);
-  };
-  const handleViewProfile = (ev?: React.MouseEvent<HTMLElement>) => {
-    ev?.stopPropagation();
-    handleMenuClose();
-    onView?.(user.id, user.username);
-  };
-  const handleAddToEvent = (ev?: React.MouseEvent<HTMLElement>) => {
-    ev?.stopPropagation();
-    handleMenuClose();
-    onAddToEvent?.(user.id);
+  }, []);
+  const handleSelect = (action: UserCardAction) => {
+    if (action === "view") onView?.(user.id, user.username);
+    else if (action === "add_to_event") onAddToEvent?.(user);
   };
   const handleCardClick = () => {
     if (justClosedRef.current) return;
@@ -93,17 +86,12 @@ const UserProfileSliderCard: React.FC<UserProfileSliderCardProps> = ({
             {user.username && <div className={styles.username}>@{user.username}</div>}
           </div>
 
-          <IconButton aria-label="Ações de usuário" onClick={e => {
-          e.stopPropagation();
-          handleMenuOpen(e);
-        }} size="small" className={styles.menuButton}>
-            <FaEllipsisVertical size={16} color={"#666"} />
-          </IconButton>
+          <ActionDropdown<UserCardAction> iconOnly showChevron={false} buttonVariant="ghost" buttonScheme="neutral" buttonSize="sm" radius="circle" toggleDropdownClassName={styles.menuButton} actions={cardActions} onSelect={handleSelect} onOpenChange={handleMenuOpenChange} ariaLabel="Ações de usuário" />
         </div>
 
         {user.recentEvents && user.recentEvents.length > 0 && <div className={styles.recentEvents}>
             <FiCalendar size={14} color="#999" />
-            <span>{user.recentEvents[0]}</span>
+            <span>{user.recentEvents[0].name}</span>
           </div>}
 
         <div className={styles.footer}>
@@ -114,38 +102,6 @@ const UserProfileSliderCard: React.FC<UserProfileSliderCardProps> = ({
         </div>
       </div>
 
-      <Menu anchorEl={anchorEl} open={open} onClose={() => handleMenuClose()} anchorOrigin={{
-      vertical: "bottom",
-      horizontal: "right"
-    }} transformOrigin={{
-      vertical: "top",
-      horizontal: "right"
-    }} slotProps={{
-      list: {
-        onClick: (e: React.MouseEvent) => e.stopPropagation()
-      }
-    }}>
-        <MenuItem onClick={e => {
-        e.stopPropagation();
-        handleViewProfile(e);
-      }}>
-          Ver Perfil
-        </MenuItem>
-
-        <MenuItem onClick={e => {
-        e.stopPropagation();
-        handleAddToEvent(e);
-      }}>
-          Adicionar a Evento
-        </MenuItem>
-
-        <MenuItem onClick={e => {
-        e.stopPropagation();
-        handleMenuClose();
-      }}>
-          Enviar Mensagem
-        </MenuItem>
-      </Menu>
     </article>;
 };
 export default UserProfileSliderCard;

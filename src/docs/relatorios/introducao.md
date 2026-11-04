@@ -1,24 +1,19 @@
 # Introdução aos Relatórios
 
-Os relatórios do Santa Avalia transformam os dados coletados durante o evento em informações organizadas e prontas para análise. São a ferramenta principal para que professores e coordenadores entendam o desempenho dos participantes e tomem decisões baseadas em dados.
+Os relatórios transformam as avaliações do evento em documentos prontos para ler, arquivar e compartilhar, em PDF, Word, Excel ou CSV. Todos usam **o mesmo resultado consolidado** da tela de resultados: a nota e a posição de um projeto no relatório são sempre as do ranking do evento.
 
-## O que os relatórios oferecem
+## Quando gerar
 
-- Notas e classificações de todos os projetos avaliados
-- Desempenho por disciplina, avaliador e critério
-- Comparativos entre projetos e entre eventos
-- Dados tabelados e customizáveis para exportação
-
-## Quando os relatórios ficam disponíveis
-
-Os relatórios são gerados a partir do momento em que há avaliações registradas. O relatório completo com todos os dados consolidados fica disponível após o encerramento do evento.
+A geração manual só fica disponível **depois que o evento é encerrado**, quando o resultado já está congelado. Antes disso é possível **agendar** a geração, inclusive "ao encerrar o evento".
 
 ## Tipos de relatório
 
-| Relatório | O que apresenta |
-|---|---|
-| [Relatório de Projetos](/documentacao/relatorios/projetos) | Lista completa de projetos com notas e dados |
-| [Relatório de Avaliações](/documentacao/relatorios/avaliacoes) | Detalhamento das avaliações por projeto e avaliador |
-| [Relatório de Desempenho](/documentacao/relatorios/desempenho) | Análise de desempenho por disciplina e critério |
-| [Exportação de Dados](/documentacao/relatorios/exportacao) | Como exportar em Excel, PDF ou Word |
-| [Personalização](/documentacao/relatorios/personalizacao) | Como customizar colunas, filtros e layout |
+- [Relatório de Avaliação](/documentacao/relatorios/avaliacoes): uma avaliação, pergunta por pergunta, com os pontos de cada resposta.
+- [Relatório de Projeto](/documentacao/relatorios/projetos): tudo o que um projeto recebeu, com nota final, notas por avaliador, critérios, divergências e comentários.
+- [Relatório do Evento e Comparativo](/documentacao/relatorios/desempenho): ranking, distribuição das notas, participação dos avaliadores, disciplinas e pontos de atenção.
+
+## Como o relatório é montado
+
+Cada relatório começa por um **resumo** e traz depois as **peças de conteúdo** escolhidas, sempre na mesma ordem. Uma peça que não se aplica aparece como "Não se aplica" com o motivo (por exemplo, formulário sem nota); uma peça sem dados aparece como "Sem dados". Nada fica pendente.
+
+Formatos, agendamento e compartilhamento estão em [Exportação de Dados](/documentacao/relatorios/exportacao); a escolha das peças e da aparência, em [Personalização](/documentacao/relatorios/personalizacao).

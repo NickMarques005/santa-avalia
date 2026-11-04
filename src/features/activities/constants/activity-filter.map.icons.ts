@@ -12,9 +12,11 @@ import {
   LuSettings,
   LuBell,
   LuBookOpen,
+  LuCalendarDays,
 } from "react-icons/lu";
 
 export const activityFilterIconMap: Partial<Record<EventActivityScope, IconType>> = {
+  "event-info": LuCalendarDays,
   project: LuFolder,
   evaluation: LuClipboardList,
   report: LuChartColumn,

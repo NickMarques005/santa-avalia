@@ -31,6 +31,7 @@ const BaseFloatingPanel: React.FC<BaseFloatingPanelProps> = ({
   maxHeight,
   minHeight,
   overflow,
+  ariaLabelledBy,
 }) => {
   useEscapeKey(isOpen && overlayDismissible, onClose);
 
@@ -91,6 +92,7 @@ const BaseFloatingPanel: React.FC<BaseFloatingPanelProps> = ({
             transition={{ duration: 0.18 }}
             role="dialog"
             aria-modal="true"
+            aria-labelledby={ariaLabelledBy}
             onClick={(e) => {
               if (stopPropagation) e.stopPropagation();
             }}

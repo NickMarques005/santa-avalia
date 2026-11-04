@@ -16,6 +16,8 @@ import { SettingsCollaborationProvider } from "@/features/events/contexts/edit/S
 import { useSettingsNavigationGuard } from "@/features/events/pages/edit/EditEventSettingsPage/hooks/useSettingsNavigationGuard";
 import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
+import { CollaborationEnabledProvider } from "@/shared/hooks/collaboration/CollaborationEnabledContext";
+import { isPresenceEnabled } from "@/features/events/helpers/presenceSetting.helper";
 import EventLiveSettingsInnerContent from "./components/EventLiveSettingsInnerContent";
 import styles from "./CurrentEventLiveSettingsPage.module.scss";
 
@@ -29,7 +31,9 @@ const CurrentEventLiveSettingsContent: React.FC = () => {
   const { currentEvent } = useCurrentEditEvent();
   const eventId = currentEvent?.event?.id ?? null;
 
+  // Esta página é do evento em andamento: a presença de "quem está nas configurações" segue a flag do live.
   return (
+    <CollaborationEnabledProvider value={isPresenceEnabled(currentEvent?.event?.settings, "live")}>
     <SettingsCollaborationProvider eventId={eventId}>
       <FormProvider {...methods}>
         <InternalNavigationProvider<SettingsViewType>
@@ -53,6 +57,7 @@ const CurrentEventLiveSettingsContent: React.FC = () => {
       </FormProvider>
       <ConfirmationFloatingPanel {...confirmationProps} />
     </SettingsCollaborationProvider>
+    </CollaborationEnabledProvider>
   );
 };
 

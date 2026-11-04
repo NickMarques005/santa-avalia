@@ -5,6 +5,7 @@ import { useMyCalendarEventsService } from "@/features/events/hooks/useMyCalenda
 import styles from "./MyEventsPage.module.scss";
 import { MyEventsHeader } from "./components/MyEventsHeader";
 import MyEventsControls from "./components/MyEventsControls";
+import LiveEventsBanner from "./components/LiveEventsBanner";
 import MyEventsViewRenderer from "./components/MyEventsViewRenderer";
 import { useMyEventControls } from "./hooks/useMyEventControls";
 
@@ -35,7 +36,7 @@ const MyEventsPage: React.FC = () => {
   } = useMyEventsService({
     limit: DEFAULT_PAGE_LIMIT,
     ...queryParams,
-    enabled: !isCalendarView, // pausa a listagem paginada enquanto o calendário está ativo
+    enabled: !isCalendarView,
   });
 
   const calendarLifecycleStatus =
@@ -58,19 +59,27 @@ const MyEventsPage: React.FC = () => {
     enabled: isCalendarView,
   });
 
+  const showInProgress = () => {
+    viewToggleControls.onChange("grid");
+    statusFilterControls.setSelected("in_progress");
+  };
+
   return (
     <ScreenFrame header={<MyEventsHeader />}>
-      <MyEventsControls
-        sorterControls={sorterControls}
-        filterControls={statusFilterControls}
-        lifecycleFilterControls={lifecycleFilterControls}
-        archiveFilterControls={archiveFilterControls}
-        viewToggleControls={viewToggleControls}
-        searchControls={searchControls}
-        updatedFilterControls={updatedFilterControls}
-        counts={counts}
-        lifecycleCounts={lifecycleCounts}
-      />
+      <div>
+        <LiveEventsBanner onViewAll={showInProgress} />
+        <MyEventsControls
+          sorterControls={sorterControls}
+          filterControls={statusFilterControls}
+          lifecycleFilterControls={lifecycleFilterControls}
+          archiveFilterControls={archiveFilterControls}
+          viewToggleControls={viewToggleControls}
+          searchControls={searchControls}
+          updatedFilterControls={updatedFilterControls}
+          counts={counts}
+          lifecycleCounts={lifecycleCounts}
+        />
+      </div>
       <div className={styles.content}>
         <MyEventsViewRenderer
           viewType={viewToggleControls.selected}

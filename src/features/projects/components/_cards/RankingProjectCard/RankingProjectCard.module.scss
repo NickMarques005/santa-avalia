@@ -59,6 +59,15 @@
 }
 
 // Rank Badge (outside card)
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
 .rankBadge {
   position: absolute;
   top: -5px;

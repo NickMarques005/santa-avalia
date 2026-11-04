@@ -13,6 +13,7 @@ import {
 } from "@/shared/types/features/period/period.types";
 import { usePeriodSlotsBehavior } from "./hooks/usePeriodSlotsBehavior";
 import { useSlotControls } from "./hooks/useSlotControls";
+import { useSyncSlotsWithPeriodDates } from "./hooks/useSyncSlotsWithPeriodDates";
 import { MdAddCircle } from "react-icons/md";
 import SortableContainer from "@/shared/components/utility/drag/SortableContainer";
 import SortableItemWrapper from "@/shared/components/utility/drag/SortableItemWrapper";
@@ -27,6 +28,9 @@ const EventPeriodFormSection: React.FC = () => {
     hasStart,
     period,
   } = usePeriodSlotsBehavior();
+
+  // Trocar início/término do período leva junto os horários de data única
+  useSyncSlotsWithPeriodDates(periodSlotsArray as never);
 
   const { isSlotExpanded, toggleSlotExpanded, handleRemove, handleUpdate } =
     useSlotControls({ removeSlot, updateSlot });

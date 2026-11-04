@@ -1,13 +1,19 @@
+// Versão compacta (mobile) do DefaultStatCard — mesma linguagem: ícone neutro (sem cor)
+// por padrão e estilo premium (gradiente vermelho) no hover/foco.
 .card {
     position: relative;
     background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
+    border: 1px solid #ececf0;
+    border-radius: 14px;
     padding: 0.75rem 0.875rem;
     display: flex;
     flex-direction: column;
     gap: 0.375rem;
-    transition: all 0.2s ease;
+    min-width: 0;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
     overflow: hidden;
     text-decoration: none;
     color: inherit;
@@ -19,6 +25,7 @@
         left: 0;
         width: 3px;
         height: 100%;
+        background: linear-gradient(180deg, #d01c55, #ff5f8f);
         opacity: 0;
         transition: opacity 0.2s ease;
     }
@@ -26,10 +33,11 @@
     &.cardLink {
         cursor: pointer;
 
-        &:hover {
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        &:hover,
+        &:focus-visible {
+            box-shadow: 0 6px 16px rgba(208, 28, 85, 0.14);
             transform: translateY(-1px);
-            border-color: #d1d5db;
+            border-color: #f5c6d4;
 
             &::before {
                 opacity: 1;
@@ -39,74 +47,23 @@
                 opacity: 1;
                 transform: translate(1px, -1px);
             }
+
+            .iconWrapper {
+                background: linear-gradient(145deg, #f0457c 0%, #d01c55 48%, #98113e 100%);
+                border-color: transparent;
+                color: #ffffff;
+                box-shadow: 0 6px 14px rgba(208, 28, 85, 0.38);
+                transform: scale(1.06) rotate(-4deg);
+            }
+
+            .totalCount {
+                color: #d01c55;
+            }
         }
 
         &:active {
             transform: translateY(0);
         }
-    }
-
-    &.red {
-        &::before { background: linear-gradient(180deg, #d32f2f, #ef5350); }
-        .iconWrapper { background: #fef2f2; color: #d32f2f; }
-        .totalCount { color: #d32f2f; }
-        .completedLabel { color: #d96f7b; }
-        .trend { color: #d32f2f; }
-        .linkIndicator { color: #d32f2f; }
-    }
-
-    &.wine {
-        &::before { background: linear-gradient(180deg, #ed3aab, #fa8bed); }
-        .iconWrapper { background: #fff0f2; color: #d32f91; }
-        .totalCount { color: #d32f91; }
-        .completedLabel { color: #d96f96; }
-        .trend { color: #d32f91; }
-        .linkIndicator { color: #d32f91; }
-    }
-
-    &.purple {
-        &::before { background: linear-gradient(180deg, #7c3aed, #a78bfa); }
-        .iconWrapper { background: #f5f3ff; color: #7c3aed; }
-        .totalCount { color: #7c3aed; }
-        .completedLabel { color: #ab6fd9; }
-        .trend { color: #7c3aed; }
-        .linkIndicator { color: #7c3aed; }
-    }
-
-    &.blue {
-        &::before { background: linear-gradient(180deg, #4f3aed, #3b5af6); }
-        .iconWrapper { background: #eef8ff; color: #3b5af6; }
-        .totalCount { color: #3b5af6; }
-        .completedLabel { color: #6f7ad9; }
-        .trend { color: #3b5af6; }
-        .linkIndicator { color: #3b5af6; }
-    }
-
-    &.orange {
-        &::before { background: linear-gradient(180deg, #d97706, #fbbf24); }
-        .iconWrapper { background: #fef3c7; color: #d97706; }
-        .totalCount { color: #d97706; }
-        .completedLabel { color: #d9a96f; }
-        .trend { color: #d97706; }
-        .linkIndicator { color: #d97706; }
-    }
-
-    &.green {
-        &::before { background: linear-gradient(180deg, #059669, #34d399); }
-        .iconWrapper { background: #ecfdf5; color: #059669; }
-        .totalCount { color: #059669; }
-        .completedLabel { color: #7fd96f; }
-        .trend { color: #059669; }
-        .linkIndicator { color: #059669; }
-    }
-
-    &.teal {
-        &::before { background: linear-gradient(180deg, #0d9488, #2dd4bf); }
-        .iconWrapper { background: #f0fdfa; color: #0d9488; }
-        .totalCount { color: #0d9488; }
-        .completedLabel { color: #6fbfba; }
-        .trend { color: #0d9488; }
-        .linkIndicator { color: #0d9488; }
     }
 
     .cardHeader {
@@ -119,19 +76,31 @@
         width: 34px;
         height: 34px;
         min-width: 34px;
-        border-radius: 8px;
+        border-radius: 10px;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+        background: #f5f5f7;
+        border: 1px solid #ececf0;
+        color: #6b7280;
+        transition:
+            background 0.25s ease,
+            color 0.25s ease,
+            border-color 0.25s ease,
+            box-shadow 0.25s ease,
+            transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .linkIndicator {
         display: flex;
         align-items: center;
         justify-content: center;
+        color: #d01c55;
         opacity: 0;
-        transition: opacity 0.18s ease, transform 0.18s ease;
+        transition:
+            opacity 0.18s ease,
+            transform 0.18s ease;
         flex-shrink: 0;
 
         @include is-mobile-down {
@@ -146,14 +115,16 @@
     }
 
     .totalCount {
-        font-size: 1.375rem;
+        font-size: 1.5rem;
         font-weight: 700;
         line-height: 1.1;
+        color: #3b0f1f;
+        transition: color 0.2s ease;
     }
 
     .title {
         font-size: 0.8125rem;
-        color: #6b7280;
+        color: #4b3b42;
         font-weight: 500;
         line-height: 1.2;
     }
@@ -163,24 +134,42 @@
         align-items: center;
         justify-content: space-between;
         gap: 0.5rem;
-        padding-top: 0.25rem;
-        border-top: 1px solid #f3f4f6;
-        margin-top: 0.125rem;
     }
 
     .completedLabel {
         font-size: 0.75rem;
         font-weight: 500;
         line-height: 1.2;
+        color: #9ca3af;
+    }
+
+    // Variação fixada no pé do card — células da mesma linha ficam alinhadas e cheias.
+    .cardFooter {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+        margin-top: auto;
     }
 
     .trend {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 0.25rem;
-        font-size: 0.725rem;
-        font-weight: 500;
-        margin-left: auto;
+        gap: 0.2rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .trend-positive {
+        color: #16a06f;
+    }
+
+    .trend-negative {
+        color: #dc2626;
+    }
+
+    .trend-neutral {
+        color: #6b7280;
     }
 
     .trendText {
@@ -188,11 +177,16 @@
         white-space: nowrap;
     }
 
-    .cardFooter {
-        display: flex;
-        align-items: center;
-        margin-top: auto;
-        padding-top: 0.5rem;
-        border-top: 1px solid #e3e5ea;
+    .trendLabel {
+        font-size: 0.68rem;
+        line-height: 1.25;
+        color: #8b8490;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        .iconWrapper {
+            transition: none;
+        }
     }
 }

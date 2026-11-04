@@ -4,12 +4,12 @@ import { ManageTemplatesOption } from "@/features/templates/constants/manageTemp
 import { TemplatesTabType } from "@/features/templates/constants/desktopTemplatesTab.options";
 import { BaseTemplateItem } from "@/features/templates/types/template-base.types";
 import { useTemplateSelection } from "@/features/templates/contexts/TemplateSelectionContext";
-import { useInfoToast } from "@/shared/hooks/toast/useInfoToast";
 import { useListRecentTemplates } from "@/features/templates/services/useListRecentTemplates.api";
 import { mapRecentTemplateToBaseItem } from "@/features/templates/helpers/mapRecentTemplateToBaseItem.helper";
 import { useGetFormTemplateById } from "@/features/templates/services/form";
 import { useGetTemplateDisciplineById } from "@/features/templates/services/discipline";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
+import { buildUseReportTemplatePath } from "@/features/templates/hooks/useReportTemplateActions";
 
 // Não recebe mais `currentTab` — o tipo de recurso a criar agora vem do
 // CreateTemplateTypePopover (escolha explícita do usuário), não da aba
@@ -17,12 +17,10 @@ import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/deskt
 export function useTemplateActions() {
   const navigate = useNavigate();
   const { startBulkIntent } = useTemplateSelection();
-  const { show: showInfo } = useInfoToast();
 
-  // "reports" segue como placeholder até ganhar o seu próprio floating panel
-  // de criação (escopo desta rodada é só forms/disciplines).
   const [isCreateFormTemplateOpen, setIsCreateFormTemplateOpen] = useState(false);
   const [isCreateDisciplineTemplateOpen, setIsCreateDisciplineTemplateOpen] = useState(false);
+  const [isCreateReportTemplateOpen, setIsCreateReportTemplateOpen] = useState(false);
 
   const onCreateTemplateType = useCallback(
     (type: TemplatesTabType) => {
@@ -34,9 +32,9 @@ export function useTemplateActions() {
         setIsCreateDisciplineTemplateOpen(true);
         return;
       }
-      showInfo("Criar template desse tipo estará disponível em breve.");
+      setIsCreateReportTemplateOpen(true);
     },
-    [showInfo],
+    [],
   );
 
   const closeCreateFormTemplate = useCallback(() => {
@@ -45,6 +43,10 @@ export function useTemplateActions() {
 
   const closeCreateDisciplineTemplate = useCallback(() => {
     setIsCreateDisciplineTemplateOpen(false);
+  }, []);
+
+  const closeCreateReportTemplate = useCallback(() => {
+    setIsCreateReportTemplateOpen(false);
   }, []);
 
   const onManageAction = useCallback(
@@ -60,7 +62,8 @@ export function useTemplateActions() {
     [recentTemplatesQuery.data],
   );
 
-  // "Ver detalhes" do card: form já tem rota própria (F7), navega direto.
+  // "Ver detalhes" do card: form já tem rota própria (F7), navega direto; template de relatório abre a
+  // geração com ele aplicado.
   // Discipline não tem rota — abre o mesmo DisciplineTemplateDetailsSidebar
   // de DisciplineTemplatesPage, mas precisa da entidade completa (o preview
   // do slider não carrega o bastante), buscada sob demanda pelo id.
@@ -71,6 +74,10 @@ export function useTemplateActions() {
     (item: BaseTemplateItem) => {
       if (item.type === "form") {
         navigate(`${CompleteDesktopPaths.LIBRARY_TEMPLATES}/formularios/${item.data.id}`);
+        return;
+      }
+      if (item.type === "report") {
+        navigate(buildUseReportTemplatePath(item.data.id));
         return;
       }
       setDisciplineViewId(item.data.id);
@@ -93,9 +100,17 @@ export function useTemplateActions() {
     useInEventTarget?.type === "discipline",
   );
 
-  const onUseRecentTemplateInEvent = useCallback((item: BaseTemplateItem) => {
-    setUseInEventTarget(item);
-  }, []);
+  const onUseRecentTemplateInEvent = useCallback(
+    (item: BaseTemplateItem) => {
+      // Template de relatório não tem painel "adicionar ao evento": o evento é escolhido na própria geração.
+      if (item.type === "report") {
+        navigate(buildUseReportTemplatePath(item.data.id));
+        return;
+      }
+      setUseInEventTarget(item);
+    },
+    [navigate],
+  );
   const closeUseInEvent = useCallback(() => setUseInEventTarget(null), []);
 
   return {
@@ -104,6 +119,8 @@ export function useTemplateActions() {
     closeCreateFormTemplate,
     isCreateDisciplineTemplateOpen,
     closeCreateDisciplineTemplate,
+    isCreateReportTemplateOpen,
+    closeCreateReportTemplate,
     onManageAction,
     recentTemplates,
     isLoadingRecentTemplates: recentTemplatesQuery.isLoading,

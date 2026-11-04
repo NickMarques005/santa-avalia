@@ -9,16 +9,18 @@ import {
 import type { SystemMetricItem } from "@/shared/types/features/system/system-overview.types";
 import type { SystemHealthStatus } from "@/shared/types/features/system/system-overview.types";
 import styles from "../../SystemOverviewSection.module.scss";
-import { LOG_SPARK_DATA, LOG_STATUS_COLOR } from "@/features/admin/pages/AdminDashboardPage/constants/systemMetrics.config";
+import { LOG_STATUS_COLOR } from "@/features/admin/pages/AdminDashboardPage/constants/systemMetrics.config";
 import TrendBadge from "../TrendBadge";
 import SparkTooltip from "../SparkTooltip";
 
 interface LogsCardProps {
   metric: SystemMetricItem;
   status: SystemHealthStatus;
+  // Alertas (erros + avisos) por dia, do mais antigo ao mais novo.
+  sparkData: { day: string; value: number }[];
 }
 
-const LogsCard: React.FC<LogsCardProps> = ({ metric, status }) => {
+const LogsCard: React.FC<LogsCardProps> = ({ metric, status, sparkData }) => {
   const lc = LOG_STATUS_COLOR[status];
   const gradId = `logsSparkGrad-${status}`;
 
@@ -55,7 +57,7 @@ const LogsCard: React.FC<LogsCardProps> = ({ metric, status }) => {
       <div className={styles.logsChart}>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart
-            data={LOG_SPARK_DATA}
+            data={sparkData}
             margin={{ top: 4, right: 2, left: 0, bottom: 0 }}
           >
             <defs>

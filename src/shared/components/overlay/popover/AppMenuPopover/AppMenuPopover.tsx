@@ -41,7 +41,7 @@ const AppMenuPopover: React.FC<AppMenuPopoverProps> = ({
         role="menu"
         aria-label="Menu do aplicativo"
       >
-        {sections.map((section, sectionIndex) => {
+        {sections.map((section) => {
           const visibleItems = section.items.filter((it) =>
             it.allowedRoles
               ? it.allowedRoles.includes(effectiveRole as string)
@@ -51,8 +51,6 @@ const AppMenuPopover: React.FC<AppMenuPopoverProps> = ({
 
           return (
             <React.Fragment key={section.id}>
-              {sectionIndex !== 0 && <BaseDivider margin="0.25rem 0" />}
-
               {section.title && (
                 <div className={styles.sectionTitle}>{section.title}</div>
               )}

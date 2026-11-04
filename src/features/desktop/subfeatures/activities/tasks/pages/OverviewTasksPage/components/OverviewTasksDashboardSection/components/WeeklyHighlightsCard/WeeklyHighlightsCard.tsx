@@ -8,9 +8,9 @@ import {
   LuPlus,
   LuChevronRight,
 } from "react-icons/lu";
-import images from "@/shared/utils/ui/images/images";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import HighlightStatRow from "../HighlightStatRow";
+import HighlightBackgroundIllustration from "../HighlightBackgroundIllustration";
 
 interface WeeklyHighlightsCardProps {
   newTasksCount: number;
@@ -27,20 +27,9 @@ const WeeklyHighlightsCard: React.FC<WeeklyHighlightsCardProps> = ({
   onCreateTask,
   className,
 }) => {
-  const illustrationSrc =
-    images.task_images.illustrations.weekly_highlights_clipboard_illustration;
-
   return (
     <section className={classNames(styles.card, className)}>
-      {illustrationSrc && (
-        <div className={styles.artworkArea}>
-          <img
-            className={styles.illustration}
-            src={illustrationSrc}
-            alt=""
-          />
-        </div>
-      )}
+      <HighlightBackgroundIllustration />
 
       <header className={styles.header}>
         <div className={styles.headerLeft}>

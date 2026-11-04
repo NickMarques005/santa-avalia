@@ -15,6 +15,8 @@ function contentPreviewLabel(content: FormContent): string {
       return content.title || "Título e descrição";
     case "image":
       return content.title || content.caption || "Imagem";
+    case "video":
+      return content.title || content.video?.caption || "Vídeo";
     default:
       return "Item";
   }

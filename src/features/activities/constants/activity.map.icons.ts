@@ -18,6 +18,7 @@ import {
   TbChartBar,
   TbCpu,
   TbBook2,
+  TbCalendarEvent,
 } from "react-icons/tb";
 
 export interface ActivityIconInfo {
@@ -29,6 +30,7 @@ export interface ActivityIconInfo {
 export const activityEntityIconMap: Partial<
   Record<ActivityEntityType, ActivityIconInfo>
 > = {
+  "event-info": { icon: TbCalendarEvent, bgClass: "bgEventInfo", color: "#dc2626" },
   project: { icon: TbFolder, bgClass: "bgProject", color: "#4f46e5" },
   evaluation: {
     icon: TbClipboardCheck,
@@ -60,6 +62,7 @@ export const activityEntityIconMap: Partial<
 export const eventActivityScopeIconMap: Partial<
   Record<EventActivityScope, ActivityIconInfo>
 > = {
+  "event-info": activityEntityIconMap["event-info"]!,
   project: activityEntityIconMap.project!,
   evaluation: activityEntityIconMap.evaluation!,
   "manage-user": activityEntityIconMap["manage-user"]!,

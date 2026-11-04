@@ -16,8 +16,12 @@
   opacity: 0;
   transition: opacity 0.15s ease;
 
+  // Card que envolve só uma parte (ex.: a capa) marca a raiz com `data-hover-reveal-root`: o slot aparece no hover do
+  // card inteiro, não só da área do wrapper.
   .wrapper:hover &,
-  .wrapper:focus-within & {
+  .wrapper:focus-within &,
+  :global([data-hover-reveal-root]:hover) &,
+  :global([data-hover-reveal-root]:focus-within) & {
     opacity: 1;
   }
 }

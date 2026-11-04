@@ -30,18 +30,15 @@ export const useDesktopNavigation = () => {
     hardNavigateToWorkspaceMyEvaluations: () =>
       hardNavigateTo(CompleteDesktopPaths.WORKSPACE_MY_EVALUATIONS),
 
-    navigateToWorkspaceMyForms: (params?: NavigateParams) =>
-      navigateTo(CompleteDesktopPaths.WORKSPACE_MY_FORMS, params),
-
     // library
+    navigateToLibraryForms: (params?: NavigateParams) =>
+      navigateTo(CompleteDesktopPaths.LIBRARY_FORMS, params),
+
     navigateToLibraryTemplates: (params?: NavigateParams) =>
       navigateTo(CompleteDesktopPaths.LIBRARY_TEMPLATES, params),
 
     navigateToLibraryReports: (params?: NavigateParams) =>
       navigateTo(CompleteDesktopPaths.LIBRARY_REPORTS, params),
-
-    navigateToLibraryFiles: (params?: NavigateParams) =>
-      navigateTo(CompleteDesktopPaths.LIBRARY_FILES, params),
 
     // activities
     navigateToActivitiesMyActivities: (params?: NavigateParams) =>

@@ -19,11 +19,11 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.85rem 1rem;
+  padding: 0.85rem 1rem 0.85rem 1.6rem;
   border: 1px solid #f3d2d2;
-  border-left: 3px solid #dc2626;
   border-radius: 10px;
   background: #fffafa;
+  @include accent-bar(#dc2626, $inset: 0.65rem, $edge: 0.6rem);
 
   @media (max-width: 520px) {
     flex-direction: column;
@@ -41,7 +41,7 @@
 .issueMessage {
   font-size: $font-size-sm;
   font-weight: 600;
-  color: #333;
+  color: #dc2626;
   line-height: 1.35;
 }
 
@@ -84,9 +84,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: $font-size-xs;
-  font-weight: 600;
-  color: #b45309;
+  font-size: $font-size-md;
+  font-weight: 500;
+  color: #ca661a;
 }
 
 .warningsList {

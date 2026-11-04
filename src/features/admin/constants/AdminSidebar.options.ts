@@ -9,10 +9,10 @@ import {
   FaFileWaveform,
   FaRegFile,
 } from "react-icons/fa6";
-import { BiHistory } from "react-icons/bi";
 import { RiCalendarScheduleFill, RiCalendarScheduleLine } from "react-icons/ri";
 import { TbBell, TbBellRingingFilled } from "react-icons/tb";
 import { IoLayers, IoLayersOutline } from "react-icons/io5";
+import { LuHardDrive, LuServer } from "react-icons/lu";
 
 export const adminSidebarOptions: SidebarStructure[] = [
   {
@@ -42,18 +42,26 @@ export const adminSidebarOptions: SidebarStructure[] = [
       },
       {
         label: "Relatórios",
-        path: CompleteAdminPaths.EVALUATION_REPORTS,
+        path: CompleteAdminPaths.MANAGE_REPORTS,
         icon: FaRegFile,
         iconActive: FaFileWaveform,
         allowedRoles: ["administrador"],
       },
       {
-        label: "Logs",
-        path: CompleteAdminPaths.ACTIVITY_LOGS,
-        icon: BiHistory,
-        iconActive: BiHistory,
+        label: "Arquivos",
+        path: CompleteAdminPaths.FILES,
+        icon: LuHardDrive,
+        iconActive: LuHardDrive,
         allowedRoles: ["administrador"],
-        iconSize: 24
+        iconSize: 22
+      },
+      {
+        label: "Sistema",
+        path: CompleteAdminPaths.SYSTEM,
+        icon: LuServer,
+        iconActive: LuServer,
+        allowedRoles: ["administrador"],
+        iconSize: 22
       },
     ],
   },

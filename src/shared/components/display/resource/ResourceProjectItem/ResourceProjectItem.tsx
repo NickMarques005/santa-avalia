@@ -12,7 +12,7 @@ import { ResourceProjectItemProps } from "./types";
 
 const getStatusVisual = (status?: string) => {
   switch (status) {
-    case "presented":
+    case "evaluated":
       return {
         icon: FaCircleCheck,
         bg: "linear-gradient(135deg,#dff7e8,#bff0d0)",
@@ -30,7 +30,7 @@ const getStatusVisual = (status?: string) => {
         bg: "linear-gradient(135deg,#f3f4f6,#e9ebee)",
         iconColor: "#6b7280",
       };
-    case "not_presented":
+    case "not_evaluated":
       return {
         icon: FaCircleXmark,
         bg: "linear-gradient(135deg,#ffecec,#ffd6d6)",

@@ -22,19 +22,19 @@ const CurrentEventLiveSessionsPage: React.FC = () => {
     selectedDayIndex,
     setSelectedDayIndex,
     selectedDay,
-    nextDay,
     range,
     isLoading,
     focusSessionId,
   } = useLiveSessionsPageData();
   const { navigateToEventLiveSub } = useEventNavigation();
-  // Mesma query key de useLiveEventEvaluationGroups na aba Avaliações — o
   // React Query deduplica, então isso não gera um fetch extra quando as duas
   // abas já foram visitadas na sessão.
   const { unassignedGroup } = useLiveEventEvaluationGroups(event?.id);
   const unassignedEvaluationCount =
     unassignedGroup?.projects.reduce(
-      (acc, p) => acc + p.formAssignments.reduce((sum, fa) => sum + fa.evaluators.length, 0),
+      (acc, p) =>
+        acc +
+        p.formAssignments.reduce((sum, fa) => sum + fa.evaluators.length, 0),
       0,
     ) ?? 0;
 
@@ -67,13 +67,19 @@ const CurrentEventLiveSessionsPage: React.FC = () => {
 
           {!hasDays ? (
             <EmptyStateFallback
-              title={scope === "mine" ? "Nenhuma sessão atribuída a você" : "Nenhuma sessão cadastrada"}
+              title={
+                scope === "mine"
+                  ? "Nenhuma sessão atribuída a você"
+                  : "Nenhuma sessão cadastrada"
+              }
               description={
                 scope === "mine"
-                  ? "Você não está designado como avaliador em nenhuma sessão. Troque para \"Todas\" acima pra ver a agenda completa do evento."
+                  ? 'Você não está designado como avaliador em nenhuma sessão. Troque para "Todas" acima pra ver a agenda completa do evento.'
                   : "Sessões são geradas automaticamente a partir do período do evento configurado pelos organizadores."
               }
-              illustrationSrc={images.state_images.illustrations.small_calendar_empty}
+              illustrationSrc={
+                images.state_images.illustrations.small_calendar_empty
+              }
               size="small"
               showCircularBackground
               centered
@@ -89,17 +95,20 @@ const CurrentEventLiveSessionsPage: React.FC = () => {
                 />
               )}
 
-              {nextDay && nextDay.groups.length > 0 && (
+              {days.length > 1 && (
                 <LiveUpcomingSessionsRow
-                  day={nextDay}
-                  dayIndex={selectedDayIndex + 1}
+                  key={selectedDayIndex}
+                  days={days}
+                  selectedDayIndex={selectedDayIndex}
                   onSelectDay={setSelectedDayIndex}
                 />
               )}
 
               <LiveSessionsInfoFooter
                 unassignedCount={unassignedEvaluationCount}
-                onViewUnassigned={() => navigateToEventLiveSub(event.id, "EVALUATIONS")}
+                onViewUnassigned={() =>
+                  navigateToEventLiveSub(event.id, "EVALUATIONS")
+                }
               />
             </>
           )}

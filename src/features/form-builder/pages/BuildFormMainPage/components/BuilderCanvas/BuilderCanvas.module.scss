@@ -12,13 +12,19 @@
   gap: 0.5rem;
 }
 
+// Respiro do topo só existe junto da barra de ferramentas (.withTools); sem ela (estrutura congelada em telas
+// pequenas) o conteúdo começa com um respiro mínimo.
 .sectionListWrapper {
-  padding-block: 32px;
+  padding-block: 12px 32px;
   max-width: $max-custom-card-builder-width;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+
+  &.withTools {
+    padding-top: 32px;
+  }
 }
 
 .section {
@@ -94,7 +100,11 @@
   }
 
   .sectionListWrapper {
-    padding-block: 24px;
+    padding-bottom: 24px;
+
+    &.withTools {
+      padding-top: 24px;
+    }
   }
 
   .questionCard {
@@ -103,7 +113,7 @@
 }
 
 @include is-tablet-large-down {
-  .canvas {
+  .canvas.withTools {
     padding-top: $control-xxl-height;
   }
 }
@@ -111,6 +121,9 @@
 @include is-tablet-small-down {
   .canvas {
     padding-bottom: $control-xxl-height + 12px;
-    padding-top: 0;
+  }
+
+  .canvas.withTools {
+    padding-top: 42px;
   }
 }

@@ -1,0 +1,407 @@
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  min-width: 0;
+
+  @include is-mobile-large-down {
+    gap: $spacing-sm;
+  }
+}
+
+// Seções — chips (a lista pode ser longa: o HorizontalScrollSlider rola na horizontal em vez de quebrar em várias linhas)
+.chips {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chip {
+  all: unset;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background-color: #fff;
+  font-size: 0.8rem;
+  color: #4b5563;
+  cursor: pointer;
+
+  @include is-mobile-large-down {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+
+  &:hover {
+    border-color: #d1d5db;
+    background-color: #f9fafb;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #e03030;
+    outline-offset: 2px;
+  }
+}
+
+.chipActive {
+  border-color: #e03030;
+  background-color: #fdecec;
+  color: #c62828;
+  font-weight: 600;
+
+  &:hover {
+    border-color: #e03030;
+    background-color: #fdecec;
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  min-width: 0;
+
+  @include is-mobile-large-down {
+    gap: $spacing-sm;
+  }
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+
+  @include is-mobile-large-down {
+    font-size: 0.9375rem;
+  }
+}
+
+.sectionDescription {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+
+  @include is-mobile-large-down {
+    font-size: 0.75rem;
+  }
+}
+
+.heading {
+  margin: 0.25rem 0 -0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+// Tabela
+.tableBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.tableScroll {
+  overflow-x: auto;
+  @include thin-scrollbar;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+
+  th,
+  td {
+    padding: 0.7rem 1rem;
+    white-space: nowrap;
+
+    @include is-mobile-large-down {
+      padding: 0.5rem 0.75rem;
+    }
+  }
+
+  @include is-mobile-large-down {
+    font-size: 0.75rem;
+  }
+
+  th {
+    border-bottom: 1px solid #ececec;
+    background-color: #f9fafb;
+    font-weight: 600;
+    color: #4b5563;
+  }
+
+  td {
+    border-bottom: 1px solid #f3f4f6;
+    color: #1f2937;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.left {
+  text-align: left;
+}
+
+.right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.center {
+  text-align: center;
+}
+
+.rowHighlight td {
+  background-color: #fff7ed;
+}
+
+.rowTotal td {
+  background-color: #fdecec;
+  font-weight: 600;
+  color: #c62828;
+}
+
+.tableFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+
+  @include is-mobile-large-down {
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+}
+
+.rowCount {
+  font-size: 0.75rem;
+  color: #6b7280;
+
+  @include is-mobile-large-down {
+    font-size: 0.7rem;
+  }
+}
+
+// Resumo (chave/valor)
+.keyValue {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: $spacing-sm;
+  margin: 0;
+
+  @include is-mobile-large-down {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: $spacing-xs;
+  }
+}
+
+.keyValueItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  background-color: #fafafa;
+
+  @include is-mobile-large-down {
+    padding: $spacing-xs $spacing-sm;
+  }
+
+  dt {
+    font-size: 0.72rem;
+    color: #6b7280;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1f2937;
+    overflow-wrap: anywhere;
+
+    @include is-mobile-large-down {
+      font-size: 0.875rem;
+    }
+  }
+}
+
+.paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  p {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid #e5e7eb;
+    border-radius: 0 8px 8px 0;
+    background-color: #fafafa;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #374151;
+    overflow-wrap: anywhere;
+
+    @include is-mobile-large-down {
+      padding: $spacing-xs $spacing-sm;
+      font-size: 0.78rem;
+    }
+  }
+}
+
+.note {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background-color: #f3f4f6;
+  font-size: 0.8rem;
+  color: #6b7280;
+
+  @include is-mobile-large-down {
+    padding: $spacing-xs $spacing-sm;
+    font-size: 0.75rem;
+  }
+}
+
+.noteInfo {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+// Gráficos
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: $spacing-md;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+
+  @include is-mobile-large-down {
+    padding: $spacing-sm;
+  }
+
+  figcaption {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #374151;
+  }
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(80px, 200px) 1fr auto;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: 0.78rem;
+
+  @include is-mobile-large-down {
+    grid-template-columns: minmax(64px, 110px) 1fr auto;
+    gap: $spacing-xs;
+    font-size: 0.72rem;
+  }
+}
+
+.barLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #374151;
+}
+
+.barTrack {
+  height: 8px;
+  border-radius: 999px;
+  background-color: #f3f4f6;
+  overflow: hidden;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: #e03030;
+}
+
+.barValue {
+  min-width: 3rem;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #1f2937;
+}
+
+.columns {
+  display: flex;
+  align-items: flex-end;
+  gap: $spacing-xs;
+  height: 160px;
+
+  @include is-mobile-large-down {
+    gap: $spacing-2xs;
+    height: 130px;
+  }
+}
+
+.column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  height: 100%;
+  min-width: 0;
+}
+
+.columnBar {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background-color: #e03030;
+}
+
+.columnValue,
+.columnLabel,
+.axisCaption {
+  font-size: 0.68rem;
+  color: #6b7280;
+}
+
+.axisCaption {
+  text-align: center;
+}
+
+.scatter {
+  width: 100%;
+  max-width: 520px;
+  align-self: center;
+}
+
+.axis {
+  stroke: #d1d5db;
+  stroke-width: 1;
+}
+
+.axisLabel {
+  font-size: 9px;
+  fill: #6b7280;
+}
+
+.dot {
+  fill: #e03030;
+  fill-opacity: 0.75;
+}

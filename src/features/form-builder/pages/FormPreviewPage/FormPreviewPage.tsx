@@ -7,6 +7,7 @@ import { useCurrentBuildForm } from "@/features/form-builder/contexts/CurrentBui
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import images from "@/shared/utils/ui/images/images";
 import FormPreviewHeader from "./components/FormPreviewHeader";
+import BuilderVideoPlaybackProvider from "@/features/form-builder/components/BuilderVideoPlaybackProvider";
 import FormResponseRenderer from "@/features/form-engine/components/response/FormResponseRenderer";
 import { useQuestionNumbering } from "@/app/contexts/local/response-form/QuestionNumberingContext";
 import { useFormPreviewContext } from "../../components/FormPreviewStructure/usePreviewContext";
@@ -132,6 +133,7 @@ const FormPreviewPage: React.FC = () => {
               />
             </div>
           ) : (
+            <BuilderVideoPlaybackProvider>
             <FormResponseRenderer
               pageContentRef={sectionsWrapperRef}
               header={header}
@@ -162,6 +164,7 @@ const FormPreviewPage: React.FC = () => {
               onSeeResultsClick={handleNavigateToResponses}
               scoreResult={scoreResult}
             />
+            </BuilderVideoPlaybackProvider>
           )}
         </div>
       </div>

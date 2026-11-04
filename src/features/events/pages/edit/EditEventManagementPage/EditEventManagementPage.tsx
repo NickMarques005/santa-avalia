@@ -6,6 +6,8 @@ import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEdit
 import { useEditEventPublication } from "@/features/events/contexts/edit/EditEventPublicationContext";
 import { useEditEventLifecycle } from "@/features/events/contexts/edit/EditEventLifecycleContext";
 import { useEventManagementPermissions } from "@/features/events/hooks/useEventManagementPermissions";
+import { useCurrentEventPhase } from "@/features/events/hooks/useCurrentEventPhase";
+import { getUnpublishLockReason } from "@/features/events/helpers/eventStatusHandler";
 import { useCollaborationPageView } from "@/shared/hooks/collaboration/useCollaborationPageView";
 import CollaboratorStack from "@/shared/components/collaboration/CollaboratorStack";
 import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
@@ -32,6 +34,7 @@ const EditEventManagementPage: React.FC = () => {
   const { currentEvent } = useCurrentEditEvent();
   const permissions = useEventManagementPermissions(currentEvent?.event);
   const event = currentEvent?.event;
+  const { isClosed } = useCurrentEventPhase();
 
   const {
     requestArchive,
@@ -69,6 +72,16 @@ const EditEventManagementPage: React.FC = () => {
   );
 
   if (!currentEvent || !event) return null;
+
+  // Travas por fase (o backend recusa as mesmas ações): despublicar só antes de começar; excluir não com o evento
+  // em andamento nem com resultados publicados. Arquivar segue livre — é reversível e preserva tudo.
+  const unpublishLockedReason = event.isPublished ? getUnpublishLockReason(event.status) : undefined;
+  const deleteLockedReason =
+    event.status === "in_progress"
+      ? "O evento está em andamento — encerre ou cancele o evento antes de excluí-lo."
+      : isClosed && event.lifecycle?.resultsPublishedAt
+        ? "Os resultados deste evento estão publicados — despublique os resultados antes de excluir o evento."
+        : undefined;
 
   return (
     <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer, styles.pageWrap)}>
@@ -131,9 +144,10 @@ const EditEventManagementPage: React.FC = () => {
                 }
                 description={
                   event.isPublished
-                    ? "Volta o evento para rascunho e cancela o início e o encerramento automáticos até que ele seja publicado novamente. Dados preenchidos e acessos de membros não são afetados. Bloqueado se já houver avaliações em andamento ou concluídas."
+                    ? "Volta o evento para rascunho e cancela o início e o encerramento automáticos até que ele seja publicado novamente. Dados preenchidos e acessos de membros não são afetados. Só é possível antes de o evento começar."
                     : "Verifica se o evento está pronto e o publica: o início e o encerramento passam a ser automáticos no período configurado (horário de Brasília), e os membros são notificados."
                 }
+                lockedReason={unpublishLockedReason}
                 actionLabel={event.isPublished ? "Despublicar" : "Publicar"}
                 onAction={event.isPublished ? requestUnpublish : requestPublish}
                 loading={event.isPublished ? isUnpublishing : isPublishing}
@@ -179,6 +193,7 @@ const EditEventManagementPage: React.FC = () => {
                     icon={LuTrash2}
                     title="Excluir evento"
                     description="Remove o evento da visão de todos os membros imediatamente. A exclusão é reversível por 30 dias — depois disso, apenas um admin da plataforma pode restaurar ou apagar em definitivo."
+                    lockedReason={deleteLockedReason}
                     actionLabel="Excluir"
                     onAction={requestDelete}
                     loading={isDeleting}

@@ -5,10 +5,12 @@ import BuilderTitleDescriptionCard from "../BuilderTitleDescriptionCard";
 import { isFormQuestion } from "@/features/form/types/form-content.types";
 import { useRenderContentItem } from "../../../hooks/useRenderContentItem";
 import BuilderImageCard from "../BuilderImageCard/BuilderImageCard";
+import BuilderVideoCard from "../BuilderVideoCard";
 import {
   useImageScrollDataAttributes,
   useQuestionScrollDataAttributes,
   useTitleDescriptionScrollDataAttributes,
+  useVideoScrollDataAttributes,
 } from "../../../hooks/useBuilderScrollDataAttributes";
 import { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
 import { useEditSelectionHandlers } from "@/features/form-builder/hooks/builder-selection/useEditSelectionHandlers";
@@ -57,6 +59,7 @@ const BuilderContentCard: React.FC<BuilderContentCardProps> = ({
     sectionId,
   );
   const imageDataAttrs = useImageScrollDataAttributes(content.id, sectionId);
+  const videoDataAttrs = useVideoScrollDataAttributes(content.id, sectionId);
 
   // Renderiza o conteúdo específico do tipo
   const { questionFieldContent } = useRenderContentItem({
@@ -127,6 +130,22 @@ const BuilderContentCard: React.FC<BuilderContentCardProps> = ({
           onClearSelection={onClearSelection}
           themeColor={themeColor}
           {...imageDataAttrs}
+        />
+      );
+
+    case "video":
+      return (
+        <BuilderVideoCard
+          id={dndId}
+          sectionId={sectionId}
+          itemId={content.id}
+          isSelected={isSelected}
+          isEditSelected={shouldShowEditSelection}
+          onSelect={onSelect}
+          onEditSelect={handleEditClick}
+          onClearSelection={onClearSelection}
+          themeColor={themeColor}
+          {...videoDataAttrs}
         />
       );
 

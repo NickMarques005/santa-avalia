@@ -1,0 +1,92 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.1rem 1.25rem;
+  background: #fff;
+  border: 1px solid #e3eaf5;
+  border-radius: 16px;
+
+  @include is-mobile-down {
+    padding: 0.875rem;
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid #eef2f8;
+
+  &:first-child {
+    border-top: none;
+  }
+
+  // Mobile: o selo desce para baixo do nome para o caminho não ficar espremido.
+  @include is-mobile-down {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "thumb info menu"
+      "thumb status menu";
+    row-gap: 0.25rem;
+
+    > :first-child {
+      grid-area: thumb;
+    }
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+
+  @include is-mobile-down {
+    grid-area: info;
+  }
+}
+
+.status {
+  @include is-mobile-down {
+    grid-area: status;
+  }
+}
+
+.menu {
+  @include is-mobile-down {
+    grid-area: menu;
+  }
+}
+
+.path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.meta {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}

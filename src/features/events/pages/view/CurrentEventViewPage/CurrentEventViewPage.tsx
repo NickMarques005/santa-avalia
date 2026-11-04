@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import styles from "./CurrentEventViewPage.module.scss";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
 import BasicInfoSection from "./components/GeneralSections/BasicInfoSection";
@@ -12,10 +12,21 @@ import EventMembersSection from "./components/EventMembersSection";
 import SectionGrid from "@/shared/components/composition/grid/SectionGrid";
 import SectionGridItem from "@/shared/components/composition/grid/SectionGridItem";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import AddUserToEventFloatingPanel from "@/features/events/components/AddUserToEventFloatingPanel";
+import type { AppUser } from "@/features/user/types/user.types";
+import { useNavigate } from "react-router-dom";
+import {
+  buildProjectDetailPath,
+  getCompleteResourcePath,
+} from "@/shared/constants/paths/app/event/currentEventResourcePaths";
+import useProfileNavigation from "@/shared/hooks/navigation/nav-types/useProfileNavigation";
 
 const CurrentEventViewPage: React.FC = () => {
   const { eventView } = useCurrentEventView();
   const { isTabletLargeDown } = useResponsive();
+  const [addToEventTarget, setAddToEventTarget] = useState<AppUser | null>(null);
+  const { navigateToViewProfile } = useProfileNavigation();
+  const navigate = useNavigate();
 
   if (!eventView) return null;
 
@@ -58,36 +69,33 @@ const CurrentEventViewPage: React.FC = () => {
         <ProjectsSection
           projects={eventView.resources?.projects.items}
           total={eventView.resources?.projects.total}
-          onViewAll={() => {
-            console.log("view all projects");
-          }}
-          onOpenProject={(project) => {
-            console.log("open project", project.id);
-          }}
+          onViewAll={() => navigate(getCompleteResourcePath(eventView.id, "PROJECTS"))}
+          onOpenProject={(project) =>
+            navigate(buildProjectDetailPath(eventView.id, project.id))
+          }
         />
 
         <div className={styles.resourcesMembersGrid}>
           <CustomWrapper>
             <EventResourcesSummarySection
+              eventId={eventView.id}
               resources={eventView.resources}
-              onViewAll={(type) => {
-                console.log("view all resources:", type);
-              }}
             />
           </CustomWrapper>
           <CustomWrapper>
             <EventMembersSection
               eventId={eventView.id}
-              onView={(id, username) => {
-                console.log("view", id, username);
-              }}
-              onAddToEvent={(id) => {
-                console.log("add to event", id);
-              }}
+              onView={(_id, username) => navigateToViewProfile(username)}
+              onAddToEvent={setAddToEventTarget}
             />
           </CustomWrapper>
         </div>
       </div>
+
+      <AddUserToEventFloatingPanel
+        user={addToEventTarget}
+        onClose={() => setAddToEventTarget(null)}
+      />
     </div>
   );
 };

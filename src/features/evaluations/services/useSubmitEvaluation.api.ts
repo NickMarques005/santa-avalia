@@ -1,0 +1,89 @@
+import { useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRequestMutation } from "@/resources/api/useRequestMutation";
+import { EVALUATION_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
+import type { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
+import type { Response } from "@/shared/types/api/response.types";
+import type { FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
+import type { FormSection } from "@/features/form/types/form.types";
+import type { Evaluation } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationDetailBundle } from "@/features/evaluations/types/evaluation.detail.types";
+import { formResponsesToEvaluationAnswers } from "@/features/evaluations/helpers/evaluationAnswers.helpers";
+import { applyEditBlockFromError, patchEditStateInCache } from "@/features/evaluations/helpers/evaluationEditBlock.helpers";
+import { EVALUATIONS_OVERVIEW_KEY, MY_EVALUATIONS_KEY, evaluationDetailKey } from "./evaluationQueryKeys";
+import { getKnownAnsweredIds, rememberSavedAnswers } from "./evaluationAnswerSync";
+
+export interface SubmitEvaluationParams {
+  evaluationId: string;
+  sections: FormSection[];
+  responses: FormResponses;
+  scoringData?: FormScoringData;
+  generalFeedback?: string;
+  // Só vale no modo de nota manual (opt-in do organizador); nos demais o servidor ignora.
+  finalGrade?: number;
+}
+
+interface SubmitVars {
+  evaluationId: string;
+  answers: ReturnType<typeof formResponsesToEvaluationAnswers>;
+  generalFeedback?: string;
+  finalGrade?: number;
+}
+
+type DetailCache = Response<EvaluationDetailBundle> | undefined;
+
+// PATCH /evaluations/:id/submit — envia o snapshot completo. A nota nasce SEMPRE no servidor, por modo (calculada /
+// manual / sem nota): o cliente só manda `finalGrade` no modo manual. Sucesso ⇒ a avaliação vira `completed` no cache
+// (a página passa a somente-leitura) e as listas são invalidadas. Erro de edição bloqueada fecha a página em
+// somente-leitura; os demais (400: nota ausente/fora da faixa, rubrica pendente) voltam para quem chamou.
+export function useSubmitEvaluation() {
+  const queryClient = useQueryClient();
+  const mutation = useRequestMutation<Response<Evaluation>, DefaultRequestError, SubmitVars>({
+    requestConfig: ({ evaluationId, answers, generalFeedback, finalGrade }) => ({
+      endpoint: EVALUATION_ENDPOINTS.SUBMIT(evaluationId),
+      method: "PATCH",
+      data: { answers, generalFeedback, finalGrade },
+    }),
+    retry: false,
+  });
+
+  const { mutateAsync: mutate } = mutation;
+
+  const mutateAsync = useCallback(
+    async ({ evaluationId, sections, responses, scoringData, generalFeedback, finalGrade }: SubmitEvaluationParams) => {
+      const cached = queryClient.getQueryData<DetailCache>([...evaluationDetailKey(evaluationId)]);
+      const known = getKnownAnsweredIds(evaluationId, cached?.data?.evaluation.answers);
+      const answers = formResponsesToEvaluationAnswers(sections, responses, scoringData, known);
+
+      let response: Response<Evaluation>;
+      try {
+        response = await mutate({ evaluationId, answers, generalFeedback, finalGrade });
+      } catch (error) {
+        applyEditBlockFromError(queryClient, evaluationId, error);
+        throw error;
+      }
+
+      rememberSavedAnswers(evaluationId, answers);
+      const submitted = response.data;
+      patchEditStateInCache(
+        queryClient,
+        evaluationId,
+        {
+          allowed: false,
+          code: "EVALUATION_NOT_EDITABLE",
+          message: "Esta avaliação já foi finalizada e não pode mais ser editada.",
+          details: { status: "completed" },
+        },
+        submitted
+          ? { status: submitted.status, finalGrade: submitted.finalGrade, finalPercentage: submitted.finalPercentage, gradeSource: submitted.gradeSource, updatedAt: submitted.updatedAt }
+          : { status: "completed" },
+      );
+      void queryClient.invalidateQueries({ queryKey: [...MY_EVALUATIONS_KEY] });
+      void queryClient.invalidateQueries({ queryKey: [...EVALUATIONS_OVERVIEW_KEY] });
+      return response;
+    },
+    [mutate, queryClient],
+  );
+
+  return { mutateAsync, isPending: mutation.isPending };
+}

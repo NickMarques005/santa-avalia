@@ -15,20 +15,20 @@ import SettingsDisplayView from "../SettingsViews/SettingsDisplayView";
 import SettingsRegistrationView from "../SettingsViews/SettingsRegistrationView";
 import SettingsNotificationsView from "../SettingsViews/SettingsNotificationsView";
 import SettingsCollaborationView from "../SettingsViews/SettingsCollaborationView";
-import SettingsFeedbackView from "../SettingsViews/SettingsFeedbackView";
 import SettingsFormBuilderView from "../SettingsViews/SettingsFormBuilderView";
 import SettingsEvaluationView from "../SettingsViews/SettingsEvaluationView";
 import SettingsSubmissionsView from "../SettingsViews/SettingsSubmissionsView";
 import SettingsReportsView from "../SettingsViews/SettingsReportsView";
 import SettingsViewNavigation from "../SettingsViewNavigation";
 import PageSectionHeader from "@/shared/components/composition/section/PageSectionHeader";
+import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
+import { useCurrentEventPhase } from "@/features/events/hooks/useCurrentEventPhase";
 import styles from "./EventEditSettingsInnerContent.module.scss";
 import pageStyles from "../../../EditEventPages.module.scss";
 import clsx from "clsx";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import SettingsSearchView from "../SettingsViews/SettingsSearchView";
-import SettingsAdvancedView from "../SettingsViews/SettingsAdvancedView";
 import SettingsSaveFooter from "../SettingsSaveFooter";
 
 interface EventEditSettingsInnerContentProps {
@@ -87,16 +87,34 @@ const EventEditSettingsInnerContent: React.FC<EventEditSettingsInnerContentProps
   // leitura — nunca a navegação (SettingsGroupSection, busca, back bar),
   // que fica fora daqui (ver GROUPS abaixo e SettingsSearchView/BackBar em
   // BaseViewNavigation).
+  // `frozen` = seção congelada com o evento encerrado/cancelado (inscrição, prazos, formulário): mesmo visual de
+  // leitura, mas com o motivo explicado. O backend recusa a mudança de qualquer forma.
+  const { isClosed, endedLabel } = useCurrentEventPhase();
   const guardReadOnly = useCallback(
-    (node: React.ReactElement): React.ReactElement =>
-      readOnly ? (
-        <div className={styles.readOnlyViewContent} inert>
-          {node}
-        </div>
-      ) : (
-        node
-      ),
-    [readOnly],
+    (node: React.ReactElement, frozen = false): React.ReactElement => {
+      if (readOnly) {
+        return (
+          <div className={styles.readOnlyViewContent} inert>
+            {node}
+          </div>
+        );
+      }
+      if (frozen && isClosed) {
+        return (
+          <>
+            <InfoMessage
+              title={`Configuração congelada — evento ${endedLabel}`}
+              description="Estas opções valem só enquanto o evento acontece e não podem mais ser alteradas. Visibilidade, permissões, exibição pública e notificações continuam editáveis."
+            />
+            <div className={styles.readOnlyViewContent} inert>
+              {node}
+            </div>
+          </>
+        );
+      }
+      return node;
+    },
+    [readOnly, isClosed, endedLabel],
   );
 
   const renderView = useCallback(
@@ -111,7 +129,7 @@ const EventEditSettingsInnerContent: React.FC<EventEditSettingsInnerContentProps
         case SETTINGS_VIEWS.DISPLAY:
           return guardReadOnly(<SettingsDisplayView />);
         case SETTINGS_VIEWS.REGISTRATION:
-          return guardReadOnly(<SettingsRegistrationView />);
+          return guardReadOnly(<SettingsRegistrationView />, true);
         case SETTINGS_VIEWS.NOTIFICATIONS:
           return guardReadOnly(<SettingsNotificationsView />);
         case SETTINGS_VIEWS.EVALUATION:
@@ -119,15 +137,11 @@ const EventEditSettingsInnerContent: React.FC<EventEditSettingsInnerContentProps
         case SETTINGS_VIEWS.SUBMISSIONS:
           return guardReadOnly(<SettingsSubmissionsView />);
         case SETTINGS_VIEWS.FORM_BUILDER:
-          return guardReadOnly(<SettingsFormBuilderView />);
-        case SETTINGS_VIEWS.FEEDBACK:
-          return guardReadOnly(<SettingsFeedbackView />);
+          return guardReadOnly(<SettingsFormBuilderView />, true);
         case SETTINGS_VIEWS.COLLABORATION:
           return guardReadOnly(<SettingsCollaborationView />);
         case SETTINGS_VIEWS.REPORTS:
           return guardReadOnly(<SettingsReportsView />);
-        case SETTINGS_VIEWS.ADVANCED:
-          return guardReadOnly(<SettingsAdvancedView />);
         default:
           return <SettingsGroupSection onNavigate={navigateTo} />;
       }

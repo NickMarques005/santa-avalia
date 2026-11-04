@@ -1,0 +1,283 @@
+@use "sass:map";
+
+$hdr-text-strong: #0f172a;
+$hdr-text-body: #475569;
+$hdr-text-muted: #64748b;
+$hdr-surface-top: #ffffff;
+$hdr-surface-bottom: #fafbfd;
+$hdr-neutral-bg: #f8fafc;
+$hdr-neutral-hover: #f1f5f9;
+$hdr-neutral-border: #e2e8f0;
+$hdr-dot-grid: rgba(148, 163, 184, 0.45);
+$hdr-bar-complete: #16a34a;
+$hdr-warning-fg: #b45309;
+$hdr-warning-bg: #fffbeb;
+
+$hdr-status-tokens: (
+  active: (
+    accent: #c62839,
+    chip-bg: #fef2f3,
+    chip-fg: #a31f2e,
+    chip-border: #fbd5da,
+    glow: rgba(198, 40, 57, 0.07),
+  ),
+  future: (
+    accent: #2563eb,
+    chip-bg: #eff6ff,
+    chip-fg: #1d4ed8,
+    chip-border: #bfdbfe,
+    glow: rgba(37, 99, 235, 0.06),
+  ),
+  ended: (
+    accent: #64748b,
+    chip-bg: #f1f5f9,
+    chip-fg: #475569,
+    chip-border: #e2e8f0,
+    glow: transparent,
+  ),
+);
+
+@each $state, $tokens in $hdr-status-tokens {
+  .#{$state} {
+    --status-accent: #{map.get($tokens, accent)};
+    --status-bar: #{map.get($tokens, accent)};
+    --status-chip-bg: #{map.get($tokens, chip-bg)};
+    --status-chip-fg: #{map.get($tokens, chip-fg)};
+    --status-chip-border: #{map.get($tokens, chip-border)};
+    --status-glow: #{map.get($tokens, glow)};
+  }
+}
+
+// Sessão encerrada com 100% concluído: a barra vira verde.
+.complete {
+  --status-bar: #{$hdr-bar-complete};
+}
+
+.header {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, $hdr-surface-top 0%, $hdr-surface-bottom 100%);
+  border-bottom: 1px solid $hdr-neutral-border;
+
+  // Grid de pontos, mais visível no canto superior direito.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, $hdr-dot-grid 1px, transparent 1.2px);
+    background-size: 16px 16px;
+    mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 65%);
+  }
+
+  // Brilho sutil na cor do status.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 100% 0%, var(--status-glow) 0%, transparent 55%);
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.topRow {
+  align-self: stretch;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: $hdr-text-muted;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+
+  &:hover {
+    background: $hdr-neutral-hover;
+    color: $hdr-text-strong;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--status-accent);
+    outline-offset: 2px;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--status-chip-border);
+  border-radius: 999px;
+  background: var(--status-chip-bg);
+  color: var(--status-chip-fg);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-accent);
+  animation: live-pulse 1.6s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: $hdr-text-muted;
+}
+
+.eyebrowIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: $hdr-neutral-hover;
+  color: $hdr-text-body;
+}
+
+.title {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: $hdr-text-strong;
+
+  @media (max-width: 480px) {
+    font-size: 20px;
+  }
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.metaChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid $hdr-neutral-border;
+  border-radius: 8px;
+  background: $hdr-neutral-bg;
+  color: $hdr-text-body;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.timeLine {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: $hdr-text-body;
+}
+
+.progress {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .track {
+    background-color: $hdr-neutral-border;
+  }
+}
+
+.progressLabels {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 400;
+  color: $hdr-text-body;
+}
+
+.percent {
+  color: $hdr-text-muted;
+}
+
+.emptyProgress {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: $hdr-text-muted;
+}
+
+.warning {
+  margin: 4px 0 0;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: $hdr-warning-bg;
+  color: $hdr-warning-fg;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(1.6);
+  }
+}

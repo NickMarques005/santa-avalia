@@ -5,7 +5,12 @@ import type {
   EvaluationProgressSocketSummary,
   EventProgressSocketPayload,
 } from "@/features/events/types/event.live.progress.types";
-import type { OccurrenceEvaluationGroup } from "@/features/events/types/event.live.evaluation.types";
+import type {
+  LiveBoardGroup,
+  LiveEvaluationCounts,
+  LiveEvaluationsPage,
+  OccurrenceEvaluationGroup,
+} from "@/features/events/types/event.live.evaluation.types";
 import type { EventLiveDashboardStats } from "@/features/events/types/event.live.types";
 import type { LiveActiveEvaluation } from "@/features/events/types/event.live.overview.types";
 import type { LiveEvaluationGroupsData } from "@/features/events/services/live/useGetLiveEvaluationGroups.api";
@@ -18,8 +23,8 @@ import type { LiveEventQueryData } from "@/features/events/services/live/useGetL
 // Prioridade de "mais precisa de atenção" → "menos" (espelha pickAggregateStatus do backend).
 const STATUS_PRIORITY: EvaluationStatus[] = [
   "in_progress",
-  "paused",
   "available",
+  "overdue",
   "scheduled",
   "not_evaluated",
   "no_show",
@@ -54,6 +59,9 @@ export function mergeLiveLifecycle(
   if ("extendedEndAt" in patch) next.extendedEndAt = patch.extendedEndAt ?? null;
   if ("actualStartAt" in patch) next.startedAt = patch.actualStartAt ?? null;
   if ("actualEndAt" in patch) next.completedAt = patch.actualEndAt ?? null;
+  if (patch.lifecycle && "resultsPublishedAt" in patch.lifecycle) {
+    next.resultsPublishedAt = patch.lifecycle.resultsPublishedAt ?? null;
+  }
   if (patch.updatedAt) next.updatedAt = patch.updatedAt;
 
   return { ...old, data: next };
@@ -108,6 +116,7 @@ export function hasLiveProgressChanged(
     previous.totalScheduledEvaluations !== next.totalScheduledEvaluations ||
     previous.completedCount !== next.completedCount ||
     previous.pendingCount !== next.pendingCount ||
+    previous.overdueCount !== next.overdueCount ||
     previous.inProgressCount !== next.inProgressCount ||
     previous.notEvaluatedCount !== next.notEvaluatedCount ||
     previous.noShowCount !== next.noShowCount
@@ -159,6 +168,7 @@ function patchGroup(
           current.status === summary.status &&
           current.round === summary.round &&
           (current.lockedAt ?? null) === lockedAt &&
+          (summary.startedLate === undefined || current.startedLate === summary.startedLate) &&
           (!summary.updatedAt || current.updatedAt === summary.updatedAt);
         if (unchanged) return row;
 
@@ -170,6 +180,7 @@ function patchGroup(
             status: summary.status,
             round: summary.round,
             lockedAt,
+            startedLate: summary.startedLate ?? current.startedLate,
             updatedAt: summary.updatedAt ?? current.updatedAt,
           },
         };
@@ -212,6 +223,127 @@ export function applyEvaluationSummariesToGroups(
 
   const changed = unassigned !== data.unassigned || groups.some((group, index) => group !== data.groups[index]);
   return { data: changed ? { groups, unassigned } : data, becameInProgress: result.becameInProgress };
+}
+
+type CountsDelta = Pick<LiveEvaluationCounts, "completed" | "overdue" | "inProgress">;
+
+const statusDelta = (from?: EvaluationStatus, to?: EvaluationStatus): CountsDelta => ({
+  completed: Number(to === "completed") - Number(from === "completed"),
+  overdue: Number(to === "overdue") - Number(from === "overdue"),
+  inProgress: Number(to === "in_progress") - Number(from === "in_progress"),
+});
+
+const addDelta = (target: Map<string, CountsDelta>, key: string, delta: CountsDelta) => {
+  const current = target.get(key) ?? { completed: 0, overdue: 0, inProgress: 0 };
+  target.set(key, {
+    completed: current.completed + delta.completed,
+    overdue: current.overdue + delta.overdue,
+    inProgress: current.inProgress + delta.inProgress,
+  });
+};
+
+const applyDelta = <T extends { summary?: LiveEvaluationCounts }>(node: T, delta?: CountsDelta): T =>
+  delta && node.summary && (delta.completed || delta.overdue || delta.inProgress)
+    ? {
+        ...node,
+        summary: {
+          ...node.summary,
+          completed: node.summary.completed + delta.completed,
+          overdue: node.summary.overdue + delta.overdue,
+          inProgress: node.summary.inProgress + delta.inProgress,
+        },
+      }
+    : node;
+
+/**
+ * Mesmo patch, para as páginas da aba Avaliações (`GET .../live/evaluations`, paginada). Atualiza as linhas já
+ * carregadas e ajusta (por diferença) os `summary` de vínculo, projeto e sessão — que são do conjunto INTEIRO, não só
+ * das linhas carregadas —, em TODAS as páginas onde o nó aparece. Assim os selos ("2 atrasadas", "5/12") acompanham o
+ * socket sem esperar o refetch (que ainda é pedido para o que o cache não sabe: nova linha, mudança de filtro).
+ */
+export function applyEvaluationSummariesToBoardPages(
+  pages: LiveEvaluationsPage[],
+  summaries: EvaluationProgressSocketSummary[],
+): { pages: LiveEvaluationsPage[]; becameInProgress: boolean } {
+  let becameInProgress = false;
+  let changed = false;
+
+  const patched = pages.map((page) => {
+    const result = applyEvaluationSummariesToGroups({ groups: page.groups, unassigned: null }, summaries);
+    becameInProgress = becameInProgress || result.becameInProgress;
+    const groups = result.data.groups as LiveBoardGroup[];
+    if (groups.every((group, index) => group === page.groups[index])) return page;
+    changed = true;
+    return { ...page, groups };
+  });
+  if (!changed) return { pages, becameInProgress };
+
+  // Diferença de status por linha (antes × depois), somada por vínculo, projeto e sessão.
+  const assignmentDeltas = new Map<string, CountsDelta>();
+  const projectDeltas = new Map<string, CountsDelta>();
+  const groupDeltas = new Map<string, CountsDelta>();
+  pages.forEach((page, pageIndex) => {
+    page.groups.forEach((group, groupIndex) => {
+      const nextGroup = patched[pageIndex].groups[groupIndex];
+      if (nextGroup === group) return;
+      group.projects.forEach((project, projectIndex) => {
+        project.formAssignments.forEach((assignment, assignmentIndex) => {
+          const nextAssignment = nextGroup.projects[projectIndex].formAssignments[assignmentIndex];
+          assignment.evaluators.forEach((row, rowIndex) => {
+            const delta = statusDelta(row.evaluation?.status, nextAssignment.evaluators[rowIndex].evaluation?.status);
+            addDelta(assignmentDeltas, assignment.formAssignment.id, delta);
+            addDelta(projectDeltas, `${group.occurrence.id}:${project.projectId}`, delta);
+            addDelta(groupDeltas, group.occurrence.id, delta);
+          });
+        });
+      });
+    });
+  });
+
+  // Vínculo com linhas em outras páginas: o status agregado recalculado só com as linhas carregadas seria
+  // enganoso — mantém o do servidor (o refetch que sempre acompanha uma mudança de status o atualiza).
+  const serverAggregate = new Map(
+    pages.flatMap((page) =>
+      page.groups.flatMap((group) =>
+        group.projects.flatMap((project) =>
+          project.formAssignments.map((assignment) => [assignment.formAssignment.id, assignment.aggregateStatus] as const),
+        ),
+      ),
+    ),
+  );
+
+  const next = patched.map((page) => ({
+    ...page,
+    groups: page.groups.map((group) =>
+      applyDelta(
+        {
+          ...group,
+          projects: group.projects.map((project) =>
+            applyDelta(
+              {
+                ...project,
+                formAssignments: project.formAssignments.map((assignment) =>
+                  applyDelta(
+                    assignment.summary && assignment.summary.total > assignment.evaluators.length
+                      ? {
+                          ...assignment,
+                          aggregateStatus: serverAggregate.get(assignment.formAssignment.id) ?? assignment.aggregateStatus,
+                        }
+                      : assignment,
+                    assignmentDeltas.get(assignment.formAssignment.id),
+                  ),
+                ),
+              },
+              projectDeltas.get(`${group.occurrence.id}:${project.projectId}`),
+            ),
+          ),
+        },
+        groupDeltas.get(group.occurrence.id),
+      ),
+    ),
+  }));
+
+  return { pages: next, becameInProgress };
 }
 
 // ─── "Em andamento agora" ────────────────────────────────────────────────────────────────────────────────

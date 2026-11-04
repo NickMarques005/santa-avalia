@@ -12,6 +12,35 @@
 import { FormQuestion, isFormQuestion } from "@/features/form/types/form-content.types";
 import { ChoiceOptionItem } from "@/features/form/types/form-question-config.types";
 import { GridWeightConfig } from "@/features/form/types/form-scoring.types";
+import { OTHER_OPTION_ID } from "@/shared/lib/validation/question-answer-validation";
+
+/**
+ * Opções + a opção "Outro" (quando habilitada e com peso) como mais uma opção: ela dispõe do mesmo orçamento de
+ * pontos da questão, então entra em todo rescale/reconcile junto das demais. `splitOtherOption` desfaz a união.
+ */
+export function withOtherAsOption(question: FormQuestion): ChoiceOptionItem[] {
+  const options = question.options ?? [];
+  const otherWeight = question.optionsConfig?.allowOther
+    ? question.optionsConfig.otherWeight
+    : undefined;
+  return otherWeight
+    ? [...options, { id: OTHER_OPTION_ID, label: "", weight: otherWeight }]
+    : options;
+}
+
+function splitOtherOption(
+  question: FormQuestion,
+  merged: ChoiceOptionItem[],
+): FormQuestion {
+  const other = merged.find((opt) => opt.id === OTHER_OPTION_ID);
+  return {
+    ...question,
+    options: merged.filter((opt) => opt.id !== OTHER_OPTION_ID),
+    ...(other?.weight && {
+      optionsConfig: { ...question.optionsConfig, otherWeight: other.weight },
+    }),
+  };
+}
 import { FormSection } from "@/features/form/types/form.types";
 import { updateRubricPointsProportionally } from "./rubrics";
 
@@ -134,10 +163,14 @@ export function rescaleQuestionScoringDependents(
   let updated: FormQuestion = question;
 
   if (updated.options && updated.options.length > 0) {
-    updated = {
-      ...updated,
-      options: rescaleOptionWeights(updated.options, oldMaxPoints, newMaxPoints),
-    };
+    updated = splitOtherOption(
+      updated,
+      rescaleOptionWeights(
+        withOtherAsOption(updated),
+        oldMaxPoints,
+        newMaxPoints,
+      ),
+    );
   }
 
   if (updated.gridWeights) {
@@ -221,20 +254,21 @@ export function reconcileQuestionScoringDependents(
   }
 
   if (updated.options && updated.options.length > 0) {
-    const weighted = updated.options.filter((opt) => opt.weight?.enabled);
+    const merged = withOtherAsOption(updated);
+    const weighted = merged.filter((opt) => opt.weight?.enabled);
 
     if (weighted.length > 0) {
       if (updated.questionType === "checkboxes") {
-        // Soma de todas as opções precisa bater com a nota da questão
+        // Soma de todas as opções (inclusive "Outro") precisa bater com a nota da questão
         const currentSum = weighted.reduce(
           (sum, opt) => sum + (opt.weight?.points ?? 0),
           0,
         );
         if (Math.abs(currentSum - maxPoints) > ROUNDING_TOLERANCE) {
-          updated = {
-            ...updated,
-            options: rescaleOptionWeights(updated.options, currentSum, maxPoints),
-          };
+          updated = splitOtherOption(
+            updated,
+            rescaleOptionWeights(merged, currentSum, maxPoints),
+          );
         }
       } else {
         // Múltipla escolha/dropdown: nenhuma opção pode valer mais que a nota
@@ -242,14 +276,14 @@ export function reconcileQuestionScoringDependents(
           (opt) => (opt.weight?.points ?? 0) > maxPoints + ROUNDING_TOLERANCE,
         );
         if (needsClamp) {
-          updated = {
-            ...updated,
-            options: updated.options.map((opt) =>
+          updated = splitOtherOption(
+            updated,
+            merged.map((opt) =>
               opt.weight?.enabled && opt.weight.points > maxPoints
                 ? { ...opt, weight: { ...opt.weight, points: maxPoints } }
                 : opt,
             ),
-          };
+          );
         }
       }
     }

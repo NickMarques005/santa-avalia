@@ -276,7 +276,6 @@ const FormAssignmentDetailHeader: React.FC<FormAssignmentDetailHeaderProps> = ({
         <Button
           leftIcon={LuPencilLine}
           onClick={onEdit}
-          disabled={actionsDisabled}
           scheme={"neutral"}
           variant={"outline"}
         >

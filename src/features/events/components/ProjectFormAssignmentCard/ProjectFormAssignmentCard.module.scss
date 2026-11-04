@@ -7,14 +7,11 @@
   flex: 1;
 }
 
-// BaseCard (article + corpo interno) precisa preencher a altura do .card para o
-// rodapé continuar alinhado embaixo quando os cards do grid têm alturas diferentes.
 .clickable {
   display: flex;
   flex-direction: column;
   flex: 1;
 
-  // O .card tem overflow:hidden e cortaria o outline padrão do overlay (offset +2px).
   > button:focus-visible {
     outline-color: #dc2626;
     outline-offset: -2px;
@@ -48,6 +45,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  width: 100%;
 }
 
 .projectHeaderName {

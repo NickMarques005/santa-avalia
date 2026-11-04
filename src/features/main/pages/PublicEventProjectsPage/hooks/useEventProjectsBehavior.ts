@@ -1,20 +1,30 @@
-import { useEffect, useState, useCallback, useMemo } from "react";
-import { PublicProjectItemData } from "@/features/projects/types/project.item.types";
+import { useCallback, useEffect, useRef } from "react";
+import { usePublicEventProjects } from "@/features/projects/services/public";
+import type { PublicProjectItem } from "@/features/projects/types/project.public.types";
+import type { ProjectSortType } from "@/features/projects/types/project-controls.types";
 import { useSearchParam } from "@/shared/hooks/params/useSearchParam";
 import { numberParam } from "@/shared/lib/params/search-params.serializers";
 import { MAIN_LAYOUT_SCROLL_ID } from "@/shared/constants/layout/scroll.constants";
-import { mockFetchProjectsByEvent } from "@/shared/mocks/publicEventProjectsMockData";
+import { getPublicErrorKind } from "@/shared/utils/server/publicRequestError";
 
 export const PROJECTS_PER_PAGE = 12;
 
 const pageParam = numberParam(1);
 
+export interface UseEventProjectsOptions {
+  /** Resultados do evento publicados: a lista passa a vir ordenada por nota (ranking). */
+  resultsPublished?: boolean;
+  /** Só busca quando a aba está liberada (`display.showProjects`). */
+  enabled?: boolean;
+}
+
 export interface UseEventProjectsReturn {
-  /** Todos os projetos carregados */
-  projects: PublicProjectItemData[];
   /** Projetos da página atual */
-  paginatedProjects: PublicProjectItemData[];
+  projects: PublicProjectItem[];
+  /** Total no servidor (badge "N projetos") */
+  total: number;
   isLoading: boolean;
+  isFetching: boolean;
   isError: boolean;
   errorMessage: string | null;
   refetch: () => void;
@@ -25,86 +35,66 @@ export interface UseEventProjectsReturn {
 }
 
 /**
- * Busca os projetos de um evento e expõe paginação derivada da URL (?page=N).
+ * Projetos públicos de um evento (`GET /public/events/:slug/projects`) com paginação no servidor derivada da URL
+ * (?page=N). Fetch lazy: o hook só existe na sub-rota "Projetos".
  *
- * Estratégia: fetch lazy ao montar a sub-rota de projetos.
- * O contexto do evento só carrega metadados; projetos são buscados apenas
- * quando o usuário navega para essa aba — mantendo o carregamento inicial leve.
- *
- * Migração para API real: substituir `mockFetchProjectsByEvent` pela chamada
- * ao endpoint `GET /events/:eventId/projects?page=N&limit=PROJECTS_PER_PAGE`.
- * Com React Query: `useQuery(['event-projects', eventId, page], ...)`.
- * Com paginação server-side: usar `currentPage` diretamente como param da query.
+ * Ordenação: com os resultados publicados a lista vem por NOTA (melhor primeiro — o ranking do evento); sem
+ * resultados, do mais recente. A ordenação por nota só é aceita pela API para evento publicado, então o `sort`
+ * nunca revela posição de evento fechado.
  */
-export function useEventProjectsBehavior (
-  eventId: string | undefined,
+export function useEventProjectsBehavior(
+  slug: string | undefined,
+  { resultsPublished = false, enabled = true }: UseEventProjectsOptions = {},
   itemsPerPage = PROJECTS_PER_PAGE
 ): UseEventProjectsReturn {
-  const [projects, setProjects] = useState<PublicProjectItemData[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isError, setIsError] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [page, setPage] = useSearchParam("page", pageParam);
+  const sort: ProjectSortType = resultsPublished ? "gradeDesc" : "dateDesc";
 
-  // Paginação via URL — ?page=N
-  const [currentPage, setPage] = useSearchParam("page", pageParam);
+  const query = usePublicEventProjects({ slug, page, limit: itemsPerPage, sort, enabled });
 
-  const fetchProjects = useCallback(async () => {
-    if (!eventId) return;
+  const total = query.data?.total ?? 0;
+  const totalPages = Math.max(1, Math.ceil(total / itemsPerPage));
 
-    setIsLoading(true);
-    setIsError(false);
-    setErrorMessage(null);
-
-    try {
-      const data = await mockFetchProjectsByEvent(eventId);
-      setProjects(data);
-    } catch (err) {
-      setIsError(true);
-      setErrorMessage(
-        err instanceof Error ? err.message : "Erro ao carregar projetos."
-      );
-    } finally {
-      setIsLoading(false);
-    }
-  }, [eventId]);
-
+  // Trocou de evento: volta à página 1 (o ?page= é da URL e sobrevive à navegação entre eventos).
+  const lastSlugRef = useRef(slug);
   useEffect(() => {
-    fetchProjects();
-  }, [fetchProjects]);
-
-  // Reset para página 1 quando o eventId mudar
-  useEffect(() => {
+    if (lastSlugRef.current === slug) return;
+    lastSlugRef.current = slug;
     setPage(1);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [eventId]);
+  }, [slug, setPage]);
 
-  const totalPages = useMemo(
-    () => Math.max(1, Math.ceil(projects.length / itemsPerPage)),
-    [projects.length, itemsPerPage]
-  );
+  // ?page fora do intervalo (link antigo, lista que encolheu) ⇒ volta à primeira página.
+  useEffect(() => {
+    if (query.data && page > totalPages) setPage(1);
+  }, [query.data, page, totalPages, setPage]);
 
-  const safePage = Math.min(currentPage, totalPages);
-
-  const paginatedProjects = useMemo(() => {
-    const start = (safePage - 1) * itemsPerPage;
-    return projects.slice(start, start + itemsPerPage);
-  }, [projects, safePage, itemsPerPage]);
-
-  const handlePageChange = (page: number) => {
-    setPage(page);
+  const handlePageChange = (nextPage: number) => {
+    setPage(nextPage);
     document
       .getElementById(MAIN_LAYOUT_SCROLL_ID)
       ?.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const { refetch: queryRefetch } = query;
+  const refetch = useCallback(() => {
+    void queryRefetch();
+  }, [queryRefetch]);
+
+  const isError = query.isError;
+
   return {
-    projects,
-    paginatedProjects,
-    isLoading,
+    projects: query.data?.data ?? [],
+    total,
+    isLoading: query.isPending,
+    isFetching: query.isFetching,
     isError,
-    errorMessage,
-    refetch: fetchProjects,
-    currentPage: safePage,
+    errorMessage: isError
+      ? getPublicErrorKind(query.error) === "rate_limited"
+        ? "Muitas requisições em pouco tempo. Aguarde alguns instantes."
+        : "Não foi possível carregar os projetos."
+      : null,
+    refetch,
+    currentPage: Math.min(page, totalPages),
     totalPages,
     handlePageChange,
   };

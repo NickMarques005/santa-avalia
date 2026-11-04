@@ -10,8 +10,10 @@ import {
 import { CompleteFormBuilderPaths } from "@/shared/constants/paths/app/form-builder/formBuilderPaths";
 import { getEventViewPath } from "@/shared/constants/paths/app/event/eventPaths";
 import { CompleteCurrentEventEditPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
+import { CompleteCurrentEventLivePaths } from "@/shared/constants/paths/app/event/currentEventLivePaths";
 import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
+import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
 
 export type NotificationRoute =
   | { type: "internal"; path: string }
@@ -37,7 +39,20 @@ export function resolveNotificationRoute(
     }
 
     case "event": {
-      const { eventId } = content as EventNotificationData;
+      const { eventId, metadata } = content as EventNotificationData;
+      // Andamento do evento (avaliador começou, não compareceu, sessão…): leva às avaliações do live.
+      if (notification.liveOnly) return internal(CompleteCurrentEventLivePaths.EVALUATIONS.replace(":id", eventId));
+      // Avisos de avaliação (designação, sessão abriu, lembrete, reabertura) trazem a(s) avaliação(ões) no metadata:
+      // o clique leva direto a ela (ou à lista, quando são várias) em vez de à página do evento.
+      const evaluationId = typeof metadata?.evaluationId === "string" ? metadata.evaluationId : null;
+      const evaluationIds = Array.isArray(metadata?.evaluationIds)
+        ? metadata.evaluationIds.filter((id): id is string => typeof id === "string")
+        : [];
+      const singleEvaluationId = evaluationId ?? (evaluationIds.length === 1 ? evaluationIds[0] : null);
+      if (singleEvaluationId) {
+        return internal(CompleteEvaluationsPaths.MAKE_EVALUATION.replace(":evaluationId", singleEvaluationId));
+      }
+      if (evaluationIds.length > 1) return internal(CompleteEvaluationsPaths.ROOT);
       return internal(getEventViewPath(eventId));
     }
 

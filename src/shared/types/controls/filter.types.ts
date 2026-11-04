@@ -18,6 +18,7 @@ export type RelativePeriodFilterValue =
 export type EventLifecycleFilterValue =
   | "upcoming"
   | "inProgress"
+  | "closed"
   | "completed"
   | "cancelled";
 

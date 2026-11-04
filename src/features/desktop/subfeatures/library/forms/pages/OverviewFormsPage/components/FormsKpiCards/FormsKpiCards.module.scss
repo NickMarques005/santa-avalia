@@ -1,0 +1,246 @@
+.root {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  transition: opacity 0.2s ease;
+
+  @container (max-width: 840px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include is-tablet-down {
+    gap: 12px;
+  }
+
+  @include is-mobile-large-down {
+    gap: 8px;
+  }
+}
+
+.loading {
+  opacity: 0.55;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "head head"
+    "value visual"
+    "footer footer";
+  align-content: space-between;
+  gap: 12px 10px;
+  min-width: 0;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid #eef0f2;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  @include is-tablet-down {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+
+  @include is-mobile-large-down {
+    padding: 10px 12px;
+    gap: 6px 6px;
+    border-radius: 12px;
+  }
+}
+
+.highlighted {
+  background: linear-gradient(180deg, #fffbf2 0%, #fff7e6 100%);
+  border-color: #fde3b0;
+}
+
+.head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+
+  @include is-mobile-large-down {
+    gap: 8px;
+  }
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+
+  @include is-mobile-large-down {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+  }
+}
+
+.tone_red {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.tone_amber {
+  background: #fef0d2;
+  color: #d97706;
+}
+
+.tone_green {
+  background: #ecfdf3;
+  color: #16a34a;
+}
+
+.title {
+  margin: 0;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #4b5563;
+
+  @include is-tablet-down {
+    font-size: 0.8125rem;
+  }
+
+  @include is-mobile-large-down {
+    font-size: 0.72rem;
+    // até 2 linhas, sem estourar o card no grid 2x2
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+.valueRow {
+  grid-area: value;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  align-self: flex-start;
+}
+
+.value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1b1b2f;
+  font-variant-numeric: tabular-nums;
+
+  @include is-tablet-down {
+    font-size: 1.65rem;
+  }
+
+  @include is-mobile-large-down {
+    font-size: 1.35rem;
+  }
+}
+
+.caption {
+  font-size: 0.8125rem;
+  color: #6b7280;
+
+  @include is-mobile-large-down {
+    font-size: 0.68rem;
+  }
+}
+
+.visual {
+  grid-area: visual;
+  align-self: center;
+  width: 130px;
+  height: 52px;
+
+  @include is-tablet-down {
+    width: 96px;
+    height: 44px;
+  }
+
+  @include is-mobile-large-down {
+    width: 56px;
+    height: 32px;
+  }
+
+  // Telas bem pequenas: valor e rodapé ficam com o espaço todo.
+  @include is-mobile-down {
+    display: none;
+  }
+}
+
+.ring {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin-left: auto;
+
+  @include is-tablet-down {
+    width: 46px;
+    height: 46px;
+  }
+
+  @include is-mobile-large-down {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.ringTrack,
+.ringValue {
+  fill: none;
+  stroke-width: 4;
+}
+
+.ringTrack {
+  stroke: #f3d6d6;
+}
+
+.ringValue {
+  stroke: #b91c1c;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.4s ease;
+}
+
+.footer {
+  grid-area: footer;
+  min-width: 0;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: #6b7280;
+
+  @include is-tablet-down {
+    font-size: 0.75rem;
+  }
+
+  @include is-mobile-large-down {
+    font-size: 0.66rem;
+  }
+}
+
+.up {
+  color: #16a34a;
+  font-weight: 500;
+}
+
+.down {
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.neutral {
+  color: #6b7280;
+}

@@ -1,6 +1,6 @@
-// Avaliação/relatório saíram do filtro — a Visão Geral ainda não busca esses
-// dois tipos de verdade (fora de escopo, ver EditOverviewResourcePage.tsx).
-export type ResourceTypeFilterValue = "all" | "project" | "discipline" | "form";
+import type { ResourceKind } from "@/features/events/types/edit/resource/resource-overview.types";
+
+export type ResourceTypeFilterValue = "all" | ResourceKind;
 
 export const resourceTypeFilterOptions: {
   value: ResourceTypeFilterValue;
@@ -10,4 +10,14 @@ export const resourceTypeFilterOptions: {
   { value: "project", label: "Projeto" },
   { value: "discipline", label: "Disciplina" },
   { value: "form", label: "Form" },
+  { value: "evaluation", label: "Avaliação" },
+  { value: "report", label: "Relatório" },
 ];
+
+// Avaliações e relatórios só existem na Visão Geral de quem pode geri-los (o backend nem os devolve aos demais) —
+// a opção só aparece quando o resumo do evento traz algum deles.
+export const getResourceTypeFilterOptions = (presentKinds: ResourceKind[]) =>
+  resourceTypeFilterOptions.filter(
+    (option) =>
+      (option.value !== "evaluation" && option.value !== "report") || presentKinds.includes(option.value),
+  );

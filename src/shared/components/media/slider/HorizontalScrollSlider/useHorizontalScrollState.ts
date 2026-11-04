@@ -27,7 +27,7 @@ export function useHorizontalScrollState(
 
     const update = () => {
       setState({
-        canScrollLeft: el.scrollLeft > 0,
+        canScrollLeft: el.scrollLeft > 1,
         canScrollRight: el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
         hasOverflow: el.scrollWidth > el.clientWidth + 1,
       });

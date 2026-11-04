@@ -1,30 +1,30 @@
 # Formulários do Evento
 
-Cada evento no Santa Avalia pode ter um formulário de avaliação personalizado, que define os critérios e campos pelos quais os projetos serão julgados pelos avaliadores.
+O formulário é o instrumento da avaliação: define os critérios e campos pelos quais os avaliadores julgam cada projeto.
 
-## O papel do formulário no evento
+## Vários formulários por evento
 
-O formulário é o instrumento central da avaliação. É por meio dele que os avaliadores registram suas notas, observações e respostas estruturadas sobre cada projeto que lhes foi delegado.
+Um evento pode ter vários formulários, e cada projeto pode usar mais de um. Isso permite, por exemplo, um formulário geral para todos e outro específico para uma categoria. Quem usa o quê é decidido pelos **vínculos** entre formulários e projetos.
 
-Um evento possui um único formulário de avaliação, aplicado igualmente a todos os projetos. Isso garante consistência nos dados coletados e facilita a geração de relatórios comparativos ao final.
+Um formulário pode ser criado em branco, a partir de um template, a partir dos seus formulários ou importado do Google Forms ([importação](/documentacao/form-builder/google-forms/importacao)). Depois, é montado no [Form Builder](/documentacao/form-builder/introducao). As [Configurações do Evento](/documentacao/eventos/configuracoes) podem definir valores iniciais (pontuação, nota máxima, perguntas obrigatórias etc.) para os formulários novos.
 
-## Como o formulário é criado
+## Vínculos entre formulários e projetos
 
-Os formulários são construídos no **Form Builder** — a ferramenta visual do Santa Avalia para criação de formulários sem necessidade de código. A partir dele, o Gerente define campos de texto, notas numéricas, seleções e outros tipos de resposta.
+Cada vínculo define:
 
-Para aprender a criar e configurar formulários, consulte a documentação do [Form Builder](/documentacao/form-builder).
+- **Modo de acesso** — restrito (só os avaliadores designados) ou aberto (qualquer avaliador do evento)
+- **Avaliadores designados**
+- **Peso** do formulário na nota do projeto. Os pesos dos vínculos de cada projeto precisam somar 100% para o evento ser publicado
+- **Sessão** e janela de avaliação, conforme o [modo de sessões](/documentacao/eventos/agendamento)
 
-## Vinculando um formulário ao evento
+Vários vínculos podem ser criados de uma vez, combinando projetos e formulários.
 
-Durante a criação do evento, na etapa **Formulário de Avaliação**, você pode:
+## Quando o formulário trava
 
-- **Criar um novo formulário** — abre o Form Builder para configurar do zero
-- **Reutilizar um formulário existente** — seleciona um formulário criado anteriormente em outro evento
+A estrutura (seções, perguntas e pontuação) só pode ser editada enquanto o formulário é rascunho. Fica travada quando ele é:
 
-O mesmo formulário pode ser reaproveitado em múltiplos eventos, o que é útil para organizações que repetem o mesmo modelo de avaliação anualmente.
+- **Publicado** — para mexer, despublique-o antes;
+- **Arquivado** — restaure-o antes;
+- **Encerrado** — estado final, assumido quando o evento termina. Nada mais muda, nem pode ser arquivado ou excluído.
 
-## Quando o formulário fica bloqueado
-
-Após o recebimento das primeiras respostas de avaliação, o formulário entra em modo somente leitura. Isso evita inconsistências nos dados caso campos sejam alterados ou removidos depois que avaliações já tiverem sido registradas.
-
-> Se precisar ajustar o formulário após o início das avaliações, consulte o Administrador do sistema para verificar as opções disponíveis.
+Título, descrição e tema continuam editáveis, exceto em formulário encerrado. Todo formulário vinculado precisa estar publicado para o evento ser publicado. Veja [Publicação do formulário](/documentacao/form-builder/publicacao).

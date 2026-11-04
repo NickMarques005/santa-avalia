@@ -20,6 +20,7 @@ const SessionsList: React.FC<SessionsListProps> = ({
   projectGroups,
   period,
   now,
+  eventStatus,
   onMove,
   onUnassign,
   onRemoveAll,
@@ -29,9 +30,11 @@ const SessionsList: React.FC<SessionsListProps> = ({
   isRemovingProjectFromSession,
   isUpdatingSession,
   isEditMode,
+  structureLocked = false,
   sidebarOpen,
   onCloseSidebar,
 }) => {
+  const canRearrange = isEditMode && !structureLocked;
   const columns = (
     <div className={styles.list}>
       {sessions.map((session) => {
@@ -42,6 +45,7 @@ const SessionsList: React.FC<SessionsListProps> = ({
             session={session}
             assignments={sessionAssignments}
             now={now}
+            eventStatus={eventStatus}
             onRemoveAll={() => onRemoveAll(session.id)}
             isRemovingAll={isRemovingAll}
             onRemoveProject={
@@ -53,8 +57,9 @@ const SessionsList: React.FC<SessionsListProps> = ({
             period={period}
             onUpdateSession={onUpdateSession}
             isUpdatingSession={isUpdatingSession}
+            isEditMode={isEditMode}
             bodyWrapper={
-              isEditMode
+              canRearrange
                 ? (children) => (
                     <DroppableSessionBody sessionId={session.id}>
                       {children}
@@ -65,7 +70,7 @@ const SessionsList: React.FC<SessionsListProps> = ({
             renderAssignment={(item) => {
               const hasScheduleConflict =
                 getEvaluatorsOutsideWindow(item.gradedEvaluators, session).length > 0;
-              return isEditMode ? (
+              return canRearrange ? (
                 <DraggableAssignmentCard
                   key={item.assignmentId}
                   item={item}
@@ -93,7 +98,7 @@ const SessionsList: React.FC<SessionsListProps> = ({
   // Presença de colaboração (SessionsEditingPresenceProvider) agora é
   // montada 1 nível acima, em EditEventSessionsPage — cobre também a
   // SessionsToolbar (CollaboratorStack), que fica fora desta árvore.
-  if (!isEditMode) {
+  if (!canRearrange) {
     return columns;
   }
 

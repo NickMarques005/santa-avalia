@@ -6,7 +6,9 @@ export interface StandaloneMuiDatePickerProps {
   label?: string;
   placeholder?: string;
   disabled?: boolean;
+  readOnly?: boolean;
   disablePast?: boolean;
+  clearable?: boolean;
   minDate?: string;
   maxDate?: string;
   textFieldSx?: SxProps<Theme>;

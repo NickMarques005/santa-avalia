@@ -13,6 +13,13 @@ export function useGetTemplateDisciplineById(id?: string, enabled = true) {
     {
       enabled: !!id && enabled,
       retry: 1,
+      // A API retorna { success, message, data } — extrai só o `data`.
+      select: (raw) => {
+        if (raw && typeof raw === "object" && "data" in raw) {
+          return (raw as unknown as { data: TemplateDiscipline }).data;
+        }
+        return raw as TemplateDiscipline;
+      },
     }
   );
 }

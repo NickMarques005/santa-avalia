@@ -3,10 +3,11 @@ import { useSearchParam, useSetSearchParams } from "@/shared/hooks/params/useSea
 import { enumParam } from "@/shared/lib/params/search-params.serializers";
 
 const STATUS_VALUES = ["all", "in_progress", "upcoming", "completed"] as const;
-const SORT_VALUES = ["dateAsc", "dateDesc", "nameAsc", "nameDesc", "members"] as const;
+const SORT_VALUES = ["eventDate", "dateAsc", "dateDesc", "nameAsc", "nameDesc", "members"] as const;
 
 const statusParam = enumParam<PublicEventStatusFilter>(STATUS_VALUES, "all");
-const sortParam = enumParam<EventSortType>(SORT_VALUES, "dateAsc");
+// `eventDate` (padrão da API): em andamento → próximos → encerrados. É o "Mais próximos" da tela.
+const sortParam = enumParam<EventSortType>(SORT_VALUES, "eventDate");
 
 export interface UseAllEventsFiltersReturn {
   statusFilter: PublicEventStatusFilter;

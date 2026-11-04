@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
+import { isPresenceEnabled } from "@/features/events/helpers/presenceSetting.helper";
 
 // Presença do evento (quem está online agora). Hoje vem do snapshot inicial em
 // EventLiveData; quando o socket da room event:{id} for ligado
@@ -11,6 +12,9 @@ export function useLiveEventPresence(event: EventLiveData | null) {
   const onlineIds = useMemo(() => new Set(onlineMembers.map((member) => member.id)), [onlineMembers]);
 
   return {
+    // `collaboration.presence.live`: só a presença SOCIAL (chip/bloco "online" do header). `onlineIds`/`onlineCount` seguem
+    // valendo para o acompanhamento dos avaliadores (LiveActiveEvaluatorsCard, "ativos agora").
+    isSocialEnabled: isPresenceEnabled(event?.settings, "live"),
     onlineCount: event?.activeNowCount ?? onlineMembers.length,
     onlineMembers,
     onlineIds,

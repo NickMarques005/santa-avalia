@@ -4,6 +4,7 @@ import { GridPaginationModel } from "@mui/x-data-grid";
 import styles from "./EditProjectResourcePage.module.scss";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useEventManagementPermissions } from "@/features/events/hooks/useEventManagementPermissions";
+import { isEventClosedStatus } from "@/features/events/helpers/eventStatusHandler";
 import { buildProjectDetailPath } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
 import SectionGrid from "@/shared/components/composition/grid/SectionGrid";
@@ -338,7 +339,7 @@ const EditProjectResourcePage: React.FC = () => {
   );
 
   const { items: attentionItems } = useProjectAttentionItems(eventId);
-  const stats = useProjectStats(statsItems, attentionItems);
+  const stats = useProjectStats(statsItems, attentionItems, isEventClosedStatus(currentEvent?.event?.status));
 
   return (
     <SectionGrid columns={outerColumns} gap="md">

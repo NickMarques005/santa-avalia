@@ -25,6 +25,7 @@ import LiveLifecycleActionPanel from "@/features/events/components/LiveLifecycle
 import { LIFECYCLE_REASON_MIN_LENGTH } from "@/features/events/constants/liveLifecycle.constants";
 import LiveExtendEventFields from "@/features/events/components/LiveExtendEventFields";
 import LivePendingEvaluationsSummary from "@/features/events/components/LivePendingEvaluationsSummary";
+import LiveCloseEventPreview from "@/features/events/components/LiveCloseEventPreview";
 import type { AcademicEvent } from "@/features/events/types/event.types";
 import type {
   EventLifecycleActions,
@@ -197,9 +198,8 @@ export const LiveLifecycleProvider: React.FC<LiveLifecycleProviderProps> = ({ ch
             {currentEndAt ? ` (${formatEventScheduleDateTime(currentEndAt, timezone)} — ${tzLabel})` : ""}. Essa ação
             não pode ser desfeita por aqui.
           </p>
-          {pending && hasPending && (
-            <LivePendingEvaluationsSummary summary={pending} consequence="Encerrar agora as marca como não avaliadas." />
-          )}
+          {/* Busca o `close-preview` ao abrir (pendências frescas, projetos sem nota, formulários, relatórios). */}
+          <LiveCloseEventPreview eventId={id} fallbackPending={pending} />
         </>
       ),
       confirmText: "Encerrar evento",
@@ -208,7 +208,7 @@ export const LiveLifecycleProvider: React.FC<LiveLifecycleProviderProps> = ({ ch
       danger: true,
       keepOpenWhileRunning: true,
     });
-  }, [confirmAndRun, runComplete, pending, currentEndAt, timezone, tzLabel]);
+  }, [confirmAndRun, runComplete, id, pending, currentEndAt, timezone, tzLabel]);
 
   // ─── Estender o prazo ────────────────────────────────────────────────────────────────────────────────
   const closeExtend = useCallback(() => {

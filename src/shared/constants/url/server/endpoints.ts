@@ -62,6 +62,41 @@ export const ADMIN_ENDPOINTS = {
   RESTORE_MANY_BIN_EVENTS: "admin/events/bin/batch/restore", // PATCH
   PERMANENT_DELETE_MANY_BIN_EVENTS: "admin/events/bin/batch", // DELETE
   RESTORE_ALL_EVENTS: "admin/events/bin/restore-all", // PATCH
+
+  // Report Management — /admin/reports
+  LIST_REPORTS: "admin/reports",
+  GET_REPORT_MANAGEMENT_STATS: "admin/reports/stats",
+  GET_REPORT_FILTER_OPTIONS: "admin/reports/filter-options",
+  REMOVE_REPORT_TO_TRASH: (id: string) => `admin/reports/${id}`, // DELETE
+  REMOVE_MANY_REPORTS_TO_TRASH: "admin/reports/batch", // DELETE
+  REVOKE_MANY_REPORT_SHARES: "admin/reports/batch/revoke-shares", // POST
+  RETRY_REPORT: (id: string) => `admin/reports/${id}/retry`, // POST
+
+  // Logs — /admin/logs
+  LIST_LOGS: "admin/logs",
+  GET_LOG_SUMMARY: "admin/logs/summary",
+
+  // Sistema — /admin/system
+  GET_SYSTEM_HEALTH: "admin/system/health",
+
+  // Armazenamento — /admin/storage
+  GET_STORAGE_OVERVIEW: "admin/storage/overview",
+  BROWSE_STORAGE: "admin/storage/browse",
+  GET_STORAGE_SIGNED_URL: "admin/storage/signed-url",
+  GET_STORAGE_FILE_USAGES: "admin/storage/usages",
+  SCAN_STORAGE_ORPHANS: "admin/storage/orphans",
+  LIST_STORAGE_FILES: "admin/storage/files", // GET
+  DELETE_STORAGE_FILES: "admin/storage/files", // DELETE
+
+  // Reports Bin — /admin/reports/bin
+  LIST_BIN_REPORTS: "admin/reports/bin",
+  GET_BIN_REPORTS_STATS: "admin/reports/bin/stats",
+  EMPTY_REPORTS_BIN: "admin/reports/bin", // DELETE /
+  RESTORE_REPORT: (id: string) => `admin/reports/bin/${id}/restore`, // PATCH
+  PERMANENT_DELETE_REPORT: (id: string) => `admin/reports/bin/${id}`, // DELETE
+  RESTORE_MANY_BIN_REPORTS: "admin/reports/bin/batch/restore", // PATCH
+  PERMANENT_DELETE_MANY_BIN_REPORTS: "admin/reports/bin/batch", // DELETE
+  RESTORE_ALL_REPORTS: "admin/reports/bin/restore-all", // PATCH
 };
 
 export const USER_ENDPOINTS = {
@@ -69,8 +104,14 @@ export const USER_ENDPOINTS = {
   CHECK_CURRENT_SESSION: "user/check",
   GET_COLLABORATORS: "user/collaborators",
   GET_SUGGESTED_COLLABORATORS: "user/collaborators/suggested",
+  GET_RECENT_COLLABORATORS: "user/collaborators/recent",
   GET_PROFILE: "user/profile",
+  GET_PROFILE_STATS: (username: string) => `user/profile/${encodeURIComponent(username)}/stats`,
+  GET_PROFILE_EVENTS: (username: string) => `user/profile/${encodeURIComponent(username)}/events`,
+  GET_PROFILE_DISCIPLINES: (username: string) => `user/profile/${encodeURIComponent(username)}/disciplines`,
+  GET_PROFILE_MILESTONES: (username: string) => `user/profile/${encodeURIComponent(username)}/milestones`,
   COMPLETE_WELCOME_POPUP: "user/me/static-popups/welcome",
+  ACCEPT_LEGAL: "user/me/legal/accept",
 };
 
 // Notificações — /notifications
@@ -81,6 +122,8 @@ export const NOTIFICATION_ENDPOINTS = {
   MARK_READ: (id: string) => `notifications/${id}/read`,
   MARK_ALL_READ: "notifications/read-all",
   UNREAD_COUNT: "notifications/unread-count",
+  EVENT_PROGRESS_UNSEEN: "notifications/event-progress/unseen",
+  EVENT_PROGRESS_SEEN: "notifications/event-progress/seen",
   // Web Push (FCM)
   PUSH_DEVICES: "notifications/push/devices",
   PUSH_DEVICE: (id: string) => `notifications/push/devices/${id}`,
@@ -113,15 +156,24 @@ export const EVENT_ENDPOINTS = {
   DUPLICATE_EVENT: (id: string) => `events/${id}/duplicate`,
   FEATURED: "events/featured",
   GET_MY_EVENTS: "events/me",
+  GET_MY_RECENT_EVENTS: "events/me/recent", // GET ?limit — eventos que o usuário editou/em que entrou há pouco (widget da sidebar)
+  GET_MY_LIVE_EVENTS: "events/me/live", // GET — eventos em andamento do usuário (widget global das sidebars)
   GET_MY_EVENTS_CALENDAR: "events/me/calendar",
   GET_MY_EVENTS_AWAITING_DATE: "events/me/awaiting-date",
+  GET_ADDABLE_EVENTS: "events/me/addable", // GET ?targetUserId&search&page&limit — eventos onde o usuário atual pode adicionar/convidar o alvo
   AVAILABLE: "events/available",
   AVAILABLE_HIGHLIGHTS: "events/available/highlights",
   VIEW_BY_ID: (id: string) => `events/${id}/view`,
+  // "Ver todos" de um recurso do resumo da view (paginado; mesma régua de acesso do /view)
+  VIEW_RESOURCES: (id: string, type: string) =>
+    `events/${id}/view/resources/${type}`,
   PROGRESS: (id: string) => `events/${id}/progress`,
+  // Aba "Geral" da edição: contagens/variação dos recursos, distribuição de projetos e resumo de tarefas
+  GENERAL: (id: string) => `events/${id}/general`,
   // Evento em andamento (Fase 3) — casca do live + listagens de avaliação + alertas.
   LIVE: (id: string) => `events/${id}/live`,
   LIVE_EVALUATION_GROUPS: (id: string) => `events/${id}/live/evaluation-groups`, // GET ?evaluatorId
+  LIVE_EVALUATIONS: (id: string) => `events/${id}/live/evaluations`, // GET ?scope&search&status&disciplineId&sessionId&page&pageSize&asOf
   LIVE_PROJECTS: (id: string) => `events/${id}/live/projects`, // GET ?scope&sort&search&disciplineId&sessionId&state&page&pageSize
   LIVE_PROJECT: (id: string, projectId: string) => `events/${id}/live/projects/${projectId}`,
   LIVE_PROJECT_SESSIONS: (id: string, projectId: string) =>
@@ -131,9 +183,13 @@ export const EVENT_ENDPOINTS = {
   // Ciclo de vida manual (Fase 2) — a permissão é canPublish (live: permissions.canManageLifecycle). O estado
   // (`GET events/:id/lifecycle`) já vem na casca do live (`EventLiveData.lifecycle`), sem endpoint próprio aqui.
   START_EVENT: (id: string) => `events/${id}/start`,
+  CLOSE_PREVIEW: (id: string) => `events/${id}/close-preview`, // GET — o que o encerramento faz agora (Fase 5)
   COMPLETE_EVENT: (id: string) => `events/${id}/complete`, // POST { acknowledgePending? }
   EXTEND_EVENT: (id: string) => `events/${id}/extend`, // POST { newEndAt, reason }
   CANCEL_EVENT: (id: string) => `events/${id}/cancel`, // POST { reason }
+  // Pós-evento (Fase 6): liberar/retirar os resultados do público — mesma permissão do ciclo de vida (canPublish).
+  PUBLISH_RESULTS: (id: string) => `events/${id}/results/publish`, // POST
+  UNPUBLISH_RESULTS: (id: string) => `events/${id}/results/unpublish`, // POST
   MEMBERS: (id: string) => `events/${id}/members`,
   MEMBERS_ENGAGEMENT: (id: string) => `events/${id}/members/engagement`,
   ADD_MEMBERS: (id: string) => `events/${id}/members`,
@@ -192,6 +248,8 @@ export const FORM_ENDPOINTS = {
   LIST: (eventId: string) => `events/${eventId}/forms`,
   CREATE: (eventId: string) => `events/${eventId}/forms`,
   GET_BY_ID: (eventId: string, id: string) => `events/${eventId}/forms/${id}`,
+  // GET — URL assinada de reprodução de um vídeo (definitivo) do form; `videoFile` = "<uuid>.mp4|mov"
+  VIDEO_URL: (eventId: string, id: string, videoFile: string) => `events/${eventId}/forms/${id}/videos/${videoFile}/url`,
   UPDATE: (eventId: string, id: string) => `events/${eventId}/forms/${id}`,
   DELETE: (eventId: string, id: string) => `events/${eventId}/forms/${id}`,
   DUPLICATE: (eventId: string, id: string) =>
@@ -226,12 +284,13 @@ export const FORM_ENDPOINTS = {
 // domínio top-level de forms avulsos (type:"single") e agregações
 // cross-evento consumidas por Meus Formulários/Form Builder overview.
 export const MY_FORM_ENDPOINTS = {
+  VIDEO_URL: (id: string, videoFile: string) => `forms/${id}/videos/${videoFile}/url`, // GET — idem, form single
   GET_MY_FORMS: "forms/me", // GET ?scope=all|individual|project&page=&limit=&search=&status=&sort=&visibility=&editedByMe= (editedByMe: só relevante com scope=project, ver RDN-3O)
   GET_RECENT_FORMS: "forms/recent", // GET — global, não user-scoped, backend limita a N registros
   IMPORTABLE_RECENT: "forms/importable-recent", // GET ?page=&limit=&search= — próprios + de eventos que o usuário participa, para o painel de importar questões (aba Recentes)
   IMPORTABLE_EVENTS: "forms/importable-events", // GET ?page=&limit=&search= — eventos do usuário paginados, cada um com preview (top N) de forms + formsCount total, para o painel de importar questões (aba Eventos)
   IMPORT_ITEMS: "forms/import-items", // GET ?ids=a,b,c — só {id,title,type,sections} dos forms (sem settings/theme/etc), para a sidebar de Importar Questões
-  GET_FORMS_STATS: "forms/stats", // GET — banner da FormsOverviewPage ("Meus Formulários"); escopado ao usuário autenticado, independente de aba selecionada
+  GET_FORMS_OVERVIEW: "forms/overview", // GET — painel da FormsOverviewPage ("Meus Formulários"): KPIs, barra de status e atenção; escopado ao usuário autenticado, independente de aba selecionada
   GET_BUILDER_STATS: "forms/builder-stats", // GET — banner do Form Builder overview; buildingNowCount vem de presença de socket (form:join/form:leave)
   CREATE: "forms", // POST — cria type:"single"
   USE_TEMPLATE: (templateId: string) => `forms/from-template/${templateId}`, // POST { title? } — já existe no backend (form.routes.ts)
@@ -275,6 +334,9 @@ export const MY_FORM_ENDPOINTS = {
 // Picker resolve a descoberta inteiramente no cliente, escopo drive.file).
 export const GOOGLE_FORMS_ENDPOINTS = {
   GET_BY_ID: (formId: string) => `integrations/google-forms/${formId}`, // GET — header X-Google-Access-Token
+  // Importação em lote como rascunhos — POST body {formIds: string[]} (ids do
+  // Google, máx. 10), header X-Google-Access-Token (leitura, drive.file).
+  IMPORT: "integrations/google-forms/import",
   // Exportação (Parte C) — POST body {formIds: string[]}, header
   // X-Google-Access-Token com escopo de escrita (forms.body).
   EXPORT: "integrations/google-forms/export",
@@ -340,7 +402,8 @@ export const EVENT_SESSION_ENDPOINTS = {
   ASSIGN: (eventId: string, id: string) => `events/${eventId}/sessions/${id}/assign`, // POST
   UNASSIGN: (eventId: string, id: string, formAssignmentId: string) =>
     `events/${eventId}/sessions/${id}/assignments/${formAssignmentId}`, // DELETE
-  DELETE: (eventId: string, id: string) => `events/${eventId}/sessions/${id}`, // DELETE, só órfãs
+  DELETE: (eventId: string, id: string) => `events/${eventId}/sessions/${id}`, // DELETE, só órfãs (?discardAssignments=true p/ desvincular itens)
+  PASTE: (eventId: string, id: string) => `events/${eventId}/sessions/${id}/paste`, // POST, :id = destino
   LIST_BY_PROJECT: (eventId: string, projectId: string) =>
     `events/${eventId}/projects/${projectId}/sessions`, // GET
   GET_BY_FORM_ASSIGNMENT: (eventId: string, formAssignmentId: string) =>
@@ -396,16 +459,48 @@ export const RESOURCE_OVERVIEW_ENDPOINTS = {
 };
 
 export const EVALUATION_ENDPOINTS = {
-  // GET ?eventId&status&round&page&limit(máx 100) — sempre escopado ao próprio
-  // avaliador. Itens trazem projectName/evaluatorName/formTitle já resolvidos.
+  // GET — vínculos abertos que o usuário (canGrade) pode avaliar por conta própria, agrupados por projeto.
+  OPEN_ASSIGNMENTS: (eventId: string) => `events/${eventId}/open-assignments`,
+  // POST — cria a própria avaliação do vínculo aberto (idempotente: 201 nova / 200 já existente). Erros 403/409 com `code`.
+  CLAIM_OPEN_ASSIGNMENT: (eventId: string, formAssignmentId: string) => `events/${eventId}/open-assignments/${formAssignmentId}/claim`,
+  // GET ?eventId&status&statuses(lista, vence status)&round&page&limit(máx 100) — sempre escopado ao próprio
+  // avaliador. Itens trazem nomes/extras já resolvidos (eventName, eventEndAt, projectImageUrl, evaluatorAvatarUrl,
+  // answeredCount/questionsTotal) e NUNCA as respostas.
   LIST_MINE: "evaluations/mine",
-  // GET ?evaluatorId&projectId&status&round&page&limit(máx 100) — visão de
-  // gestão do evento (exige canManageEvaluations). Mesmos nomes resolvidos.
+  // GET — estado + conteúdo do topo de "Minhas Avaliações" (live/upcoming/done/empty), calculado ao vivo no servidor.
+  LIST_MINE_SECTION: "evaluations/mine/section",
+  // Visão geral agregada dos eventos do usuário (todos os avaliadores; quem não gerencia o evento só entra com as próprias).
+  OVERVIEW_BANNER: "evaluations/overview/banner", // GET — eventos em andamento / recém-encerrados / prestes a começar
+  OVERVIEW_STATS: "evaluations/overview/stats", // GET ?period=7d|30d|semester|all — KPIs
+  OVERVIEW_CHART: "evaluations/overview/chart", // GET ?period — séries (atividade/por evento/notas) + insights
+  // GET ?evaluatorId&projectId&formAssignmentId&status&round&page&limit(máx 100) — visão de
+  // gestão do evento (exige canManageEvaluations). Mesmos itens da lista acima.
   LIST_BY_EVENT: (eventId: string) => `events/${eventId}/evaluations`,
+  // GET — bundle da tela de avaliar (avaliação + formulário + evento + projeto + vínculo + sessão + equipe + `edit`).
+  DETAIL: (id: string) => `evaluations/${id}/detail`,
+  UPDATE: (id: string) => `evaluations/${id}`, // PATCH — autosave incremental { answers?, generalFeedback? }
+  // Anexos das questões file_upload (só imagem JPG/PNG/WebP e PDF, até 10 MB): POST multipart { file, questionId } → anexo;
+  // DELETE; GET .../url?inline=1 → { url (assinada, 60 s), name, mimeType, inline } — só imagem abre inline.
+  // GET — URL assinada de reprodução de um vídeo do formulário desta avaliação (dono ou gestão do evento)
+  FORM_VIDEO_URL: (id: string, videoFile: string) => `evaluations/${id}/form-videos/${videoFile}/url`,
+  ATTACHMENTS: (id: string) => `evaluations/${id}/attachments`,
+  ATTACHMENT: (id: string, attachmentId: string) => `evaluations/${id}/attachments/${attachmentId}`,
+  ATTACHMENT_URL: (id: string, attachmentId: string) => `evaluations/${id}/attachments/${attachmentId}/url`,
+  SUBMIT: (id: string) => `evaluations/${id}/submit`, // PATCH { answers, generalFeedback?, finalGrade? (só modo manual) }
+  NO_SHOW: (id: string) => `evaluations/${id}/no-show`, // PATCH (gestão)
+  LOCK: (id: string) => `evaluations/${id}/lock`, // PATCH (gestão)
+  UNLOCK: (id: string) => `evaluations/${id}/unlock`, // PATCH (gestão) — reabre avaliação enviada/ausente
+  DISCARD: (id: string) => `evaluations/${id}/discard`, // PATCH { reason? } (gestão)
+  RESTORE_DISCARDED: (id: string) => `evaluations/${id}/restore-discarded`, // PATCH (gestão)
+  // Consolidação (gestão): nota consolidada de 1 vínculo, resultado de 1 projeto e ranking do evento.
+  CONSOLIDATED: (eventId: string, projectId: string, formAssignmentId: string) =>
+    `events/${eventId}/projects/${projectId}/form-assignments/${formAssignmentId}/consolidated`, // GET ?round
+  PROJECT_RESULT: (eventId: string, projectId: string) => `events/${eventId}/projects/${projectId}/result`,
+  EVENT_RESULTS: (eventId: string) => `events/${eventId}/results`,
 };
 
 export const TEMPLATE_ENDPOINTS = {
-  // Combina FormTemplate + TemplateDiscipline num único feed por lastUsedAt
+  // Combina FormTemplate + TemplateDiscipline + ReportTemplate num único feed por lastUsedAt
   // (slider "Usados recentemente" da biblioteca) — GET ?limit= (default 25, teto 25)
   RECENT: "templates/recent",
 };
@@ -443,16 +538,31 @@ export const TEMPLATE_FORM_ENDPOINTS = {
   BULK_DELETE: "templates/forms", // DELETE { ids } (hard via ?hard=true)
 };
 
-export const TEMPLATE_REPORT_ENDPOINTS = {};
+export const TEMPLATE_REPORT_ENDPOINTS = {
+  BASE: "templates/reports",
+  LIST: "templates/reports", // GET ?page=&limit=&search=&sort=&ownership=&reportType=&format=&tags=&includeArchived=
+  CREATE: "templates/reports", // POST
+  GET_BY_ID: (id: string) => `templates/reports/${id}`, // GET
+  UPDATE: (id: string) => `templates/reports/${id}`, // PATCH
+  SET_VISIBILITY: (id: string) => `templates/reports/${id}/visibility`, // PATCH { visibility: "shared"|"global" }
+  ARCHIVE: (id: string) => `templates/reports/${id}/archive`, // POST
+  UNARCHIVE: (id: string) => `templates/reports/${id}/unarchive`, // POST
+  DUPLICATE: (id: string) => `templates/reports/${id}/duplicate`, // POST
+  DELETE: (id: string) => `templates/reports/${id}`, // DELETE (hard via ?hard=true)
+  BULK_ARCHIVE: "templates/reports/bulk-archive", // POST { ids }
+  BULK_DELETE: "templates/reports", // DELETE { ids } (hard via ?hard=true)
+};
 
 // progress/RDN-reports-postevento.md §12 / RDN-reports-backend-requests.md §8
 export const REPORT_ENDPOINTS = {
   GENERATE: "reports/generate", // POST
   LIST: "reports", // GET (persistidos, paginado)
+  COUNTS: "reports/counts", // GET (totais por tipo/formato/origem do mesmo escopo da lista)
   STATUS: (reportId: string) => `reports/${reportId}/status`, // GET
+  PREVIEW: (reportId: string) => `reports/${reportId}/preview`, // GET -> { content } (conteúdo que originou o arquivo; null em relatórios antigos)
   DOWNLOAD: (reportId: string) => `reports/${reportId}/download`, // GET -> signed URL
   DELETE: (reportId: string) => `reports/${reportId}`, // DELETE
-  SHARE: (reportId: string) => `reports/${reportId}/share`, // POST
+  SHARE: (reportId: string) => `reports/${reportId}/share`, // POST (criar) · GET (listar, sem o token)
   REVOKE_SHARE: (reportId: string, shareId: string) => `reports/${reportId}/share/${shareId}`, // DELETE
   SCHEDULES: "reports/schedules", // GET, POST
   SCHEDULE: (scheduleId: string) => `reports/schedules/${scheduleId}`, // PATCH, DELETE
@@ -491,8 +601,35 @@ export const STORAGE_ENDPOINTS = {
   UPLOAD_IMAGE: "storage/upload",
   // DELETE /storage/image?imageId= — remove imagem pelo publicId
   DELETE_IMAGE: "storage/image",
+  // Vídeo do formulário (admin/gerente): envio direto ao R2 por URL pré-assinada.
+  VIDEO_INIT: "storage/video/init", // POST { mimeType, size } → { videoId, uploadUrl, headers, expiresIn }
+  VIDEO_COMPLETE: "storage/video/complete", // POST { videoId } → { videoId, mimeType, size, durationSec, codecWarning } (reprova e apaga se inválido)
+  VIDEO_PREVIEW_URL: "storage/video/preview-url", // GET ?videoId= — toca um vídeo recém-enviado (ainda em temp/)
 };
 
 // (removido o stub REPORT_FILE_ENDPOINTS — não existe upload de relatório
 // pelo cliente: o worker gera e sobe pro R2 do lado do backend. Download já
 // é REPORT_ENDPOINTS.DOWNLOAD, acima.)
+
+// Área pública (sem login) — /api/public. A resposta varia com a sessão (eventos `internal` só p/ logado),
+// mas a API pública NUNCA responde 401. `slug` vai codificado: vem da URL e pode trazer qualquer caractere.
+export const PUBLIC_EVENT_ENDPOINTS = {
+  LIST: "public/events", // GET ?page&limit&search&status&sort
+  LANDING: "public/events/landing", // GET — hero + próximos + recentes numa chamada
+  LIVE: "public/events/live", // GET — eventos em andamento + prévia de projetos (botão do header)
+  OPTIONS: "public/events/options", // GET ?page&limit&search — combobox de /projetos/todos
+  GET_BY_SLUG: (slug: string) => `public/events/${encodeURIComponent(slug)}`, // GET — detalhe + canonicalSlug + display
+  DISCIPLINES: (slug: string) => `public/events/${encodeURIComponent(slug)}/disciplines`, // GET ?page&limit
+  COLLABORATORS: (slug: string) => `public/events/${encodeURIComponent(slug)}/collaborators`, // GET ?page&limit — [] se o evento escondeu os membros
+  PROJECTS: (slug: string) => `public/events/${encodeURIComponent(slug)}/projects`, // GET ?page&limit&search&sort
+};
+
+export const PUBLIC_PROJECT_ENDPOINTS = {
+  LIST: "public/projects", // GET ?page&limit&search&events(CSV de slugs)&sort
+  RANKING: "public/projects/ranking", // GET ?limit — vazio até a Fase 6 (resultados)
+  GET_BY_SLUG: (slug: string) => `public/projects/${encodeURIComponent(slug)}`, // GET — detalhe + canonicalSlug
+};
+
+export const PUBLIC_SEARCH_ENDPOINTS = {
+  SEARCH: "public/search", // GET ?q&limit — eventos e projetos públicos (q >= 2 caracteres)
+};

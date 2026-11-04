@@ -50,6 +50,8 @@ export interface SettingOption {
   showWhen?: {
     settingKey: string;
     value: any;
+    /** Alternativas: a opção também aparece se QUALQUER destas condições valer (OU com a principal). */
+    anyOf?: { settingKey: string; value: unknown }[];
   };
 }
 
@@ -84,11 +86,15 @@ export interface FormExperienceSettings {
 export interface FormEvaluationSettings {
   scoringMode: ScoringMode; // Define se haverá pontuação
   maxScore: number; // Nota máxima da escala (ex: 10, 100)
+  // Opt-in do organizador: com `scoringMode: "none"`, o avaliador informa uma nota (0..maxScore) ao finalizar.
+  // Só vale sem pontuação automática — com `enabled` a nota é calculada e a flag é ignorada.
+  requireManualFinalGrade: boolean;
 
   setAverageScore: boolean; // Se define nota média de referência
   averageScore?: number; // Nota considerada média (se setAverageScore = true)
   requireJustificationBelowAverage: boolean; // Se exige justificativa para notas abaixo da média
   showWeightsToEvaluator: boolean; // Se mostra pesos das questões ao avaliador
+  allowGeneralComment?: boolean; // Campo opcional de comentário geral ao concluir (ausente = ligado)
 }
 
 // CONFIGURAÇÕES DE SUBMISSÃO
@@ -186,12 +192,14 @@ export const DEFAULT_FORM_SETTINGS: FormSettings = {
   evaluation: {
     scoringMode: "none",
     // Padrão: sem pontuação
+    requireManualFinalGrade: false,
     maxScore: 10,
     // Escala padrão 0-10
     setAverageScore: false,
     averageScore: undefined,
     requireJustificationBelowAverage: false,
-    showWeightsToEvaluator: true
+    showWeightsToEvaluator: true,
+    allowGeneralComment: true
   },
   submission: {
     mode: "singleWithRevision",

@@ -1,0 +1,78 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  width: 100%;
+}
+
+.stepperColumn,
+.previewColumn {
+  display: none;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.eventStep {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem 1.15rem 1.15rem;
+  background: #fff;
+  border: 1px solid #ece7e8;
+  border-radius: 14px;
+}
+
+.eventStepTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.actionBar {
+  position: sticky;
+  bottom: 0.75rem;
+  z-index: 2;
+  box-shadow: 0 8px 24px rgba(31, 41, 55, 0.08);
+  border-radius: 14px;
+}
+
+// Formulário + prévia fixa à direita.
+@media (min-width: 1281px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  .previewColumn {
+    display: block;
+    position: sticky;
+    top: 0.75rem;
+    max-height: calc(100vh - 1.5rem);
+    overflow-y: auto;
+    @include app-scrollbar;
+  }
+}
+
+// Com espaço sobrando, entra o stepper na esquerda.
+@media (min-width: 1500px) {
+  .layout {
+    grid-template-columns: 210px minmax(0, 1fr) 340px;
+  }
+
+  .stepperColumn {
+    display: block;
+    position: sticky;
+    top: 0.75rem;
+  }
+}
+
+.stepActions {
+  display: flex;
+  justify-content: flex-end;
+}

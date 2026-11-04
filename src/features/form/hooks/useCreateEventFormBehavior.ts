@@ -13,6 +13,7 @@ import { useMyFormsService } from "@/features/form/hooks/useMyFormsService";
 import { useTemplateFormService } from "@/features/templates/hooks/useTemplateFormService";
 import { mapFormTemplateToEditFormTemplateItem } from "@/features/templates/helpers/mapFormTemplateToEditFormTemplateItem.helper";
 import { useFormGlobalSettings } from "@/app/contexts/global/app/form/FormGlobalSettingsContext";
+import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { buildNewFormCreationPayload } from "@/features/form/helpers/buildNewFormCreationPayload.helper";
 import { CompleteBuildFormPaths } from "@/shared/constants/paths/app/form-builder/buildFormSubPaths";
 import type { EditFormTemplateItem } from "@/features/templates/types/template-form.types";
@@ -53,6 +54,9 @@ export function useCreateEventFormBehavior({
 
   // ---- modo "Em branco" ----
   const { settings: globalSettings } = useFormGlobalSettings();
+  // Padrões do evento (settings.formBuilder) valem sobre a preferência pessoal nos formulários novos dele.
+  const { currentEvent } = useCurrentEditEvent();
+  const eventFormBuilder = currentEvent?.event?.settings?.formBuilder;
   const methods = useForm<EventFormBasicFieldsValues>({
     resolver: zodResolver(eventFormBasicFieldsSchema),
     mode: "onBlur",
@@ -62,8 +66,8 @@ export function useCreateEventFormBehavior({
   // — na prática já carregado quando o painel abre, esse reset só cobre a
   // primeira sessão/cold start.
   useEffect(() => {
-    if (globalSettings) methods.reset(buildDefaultEventFormBasicFields(globalSettings));
-  }, [globalSettings, methods]);
+    if (globalSettings) methods.reset(buildDefaultEventFormBasicFields(globalSettings, eventFormBuilder));
+  }, [globalSettings, eventFormBuilder, methods]);
   const createBlankMutation = useCreateEventForm();
 
   const goToBuilder = (formId: string) => {
@@ -79,12 +83,12 @@ export function useCreateEventFormBehavior({
         payload: {
           title: values.title.trim(),
           description: values.description?.trim() || undefined,
-          ...buildNewFormCreationPayload(globalSettings, values),
+          ...buildNewFormCreationPayload(globalSettings, values, eventFormBuilder),
         },
       });
       if (!res.data) throw new Error(res.error || res.message || "Falha ao criar formulário");
       success(`O formulário ${values.title.trim()} foi adicionado ao evento`, "Formulário criado com sucesso");
-      methods.reset(buildDefaultEventFormBasicFields(globalSettings));
+      methods.reset(buildDefaultEventFormBasicFields(globalSettings, eventFormBuilder));
       goToBuilder(res.data.id);
     } catch (e) {
       error(extractErrorMessage(e, "Não foi possível criar o formulário."));

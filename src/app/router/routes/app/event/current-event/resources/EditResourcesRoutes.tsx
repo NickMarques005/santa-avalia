@@ -14,6 +14,7 @@ import EditProjectDetailPage from "@/features/events/pages/edit/EditEventResourc
 import EditDisciplineDetailPage from "@/features/events/pages/edit/EditEventResourcesPages/EditDisciplineDetailPage";
 import EditFormDetailPage from "@/features/events/pages/edit/EditEventResourcesPages/EditFormDetailPage";
 import EditReportResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage";
+import EditEvaluationResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage/EditEvaluationResourcePage";
 
 const EditResourcesRoutes: RouteObject = {
   element: <EditEventResourcesStructure />,
@@ -60,7 +61,7 @@ const EditResourcesRoutes: RouteObject = {
     },
     {
       path: CurrentEventResourceSubPaths.EVALUATIONS,
-      element: <></>,
+      element: <EditEvaluationResourcePage />,
     },
     {
       path: CurrentEventResourceSubPaths.REPORTS,

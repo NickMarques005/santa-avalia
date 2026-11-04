@@ -1,8 +1,11 @@
 import Button from "@/shared/components/controls/toggle/button/Button";
 import React, { useEffect, useState } from "react";
-import { LuX } from "react-icons/lu";
+import clsx from "clsx";
 import { FiAlertCircle } from "react-icons/fi";
 import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
+import FloatingPanelHeader from "@/shared/components/overlay/floating-panel/FloatingPanelHeader";
+import FloatingPanelContent from "@/shared/components/overlay/floating-panel/FloatingPanelContent";
+import FloatingPanelFooter from "@/shared/components/overlay/floating-panel/FloatingPanelFooter";
 import styles from "./ConfirmationFloatingPanel.module.scss";
 import { ConfirmationFloatingPanelProps } from "./types";
 import ConfirmationValidationInput from "./ConfirmationValidationInput";
@@ -29,6 +32,7 @@ const ConfirmationFloatingPanel: React.FC<ConfirmationFloatingPanelProps> = ({
   validationInputTitle,
   validationInputPlaceholder,
   validationErrorMessage,
+  children,
 }) => {
   const [validationInput, setValidationInput] = useState("");
 
@@ -63,85 +67,78 @@ const ConfirmationFloatingPanel: React.FC<ConfirmationFloatingPanelProps> = ({
       size="xs"
       hasOverlay
       overlayDismissible={!isLoading}
-      className={`${styles.panel} ${className ?? ""}`}
+      overflow="hidden"
+      className={clsx(styles.panel, className)}
     >
-      <div className={styles.container}>
-        {/* Header */}
-        <div className={styles.header}>
-          <h3 className={styles.title}>{title}</h3>
-          <button
-            onClick={onClose}
-            className={styles.closeButton}
-            aria-label="Fechar"
+      <FloatingPanelHeader
+        title={title}
+        onClose={onClose}
+        actionsDisabled={isLoading}
+      />
+
+      <FloatingPanelContent className={styles.content}>
+        {visual ? (
+          <div className={styles.visualWrap}>{visual}</div>
+        ) : (
+          Icon && (
+            <div className={clsx(styles.iconWrapper, danger && styles.customDanger)}>
+              <Icon size={iconSize} />
+            </div>
+          )
+        )}
+
+        {/*
+         * description é ReactNode — pode ser string, fragment com <strong>,
+         * ícones inline, ou qualquer JSX. O <p> envolve apenas quando é
+         * string simples para manter o estilo de texto centralizado.
+         * Para JSX complexo, o caller controla o markup completamente.
+         */}
+        {typeof description === "string" ? (
+          <p className={styles.message}>{description}</p>
+        ) : (
+          <div className={styles.message}>{description}</div>
+        )}
+
+        {requireValidation && (
+          <ConfirmationValidationInput
+            value={validationInput}
+            onChange={setValidationInput}
+            expectedValue={validationValue}
+            title={validationInputTitle}
+            placeholder={validationInputPlaceholder}
+            errorMessage={validationErrorMessage}
             disabled={isLoading}
-          >
-            <LuX size={20} />
-          </button>
-        </div>
+          />
+        )}
 
-        {/* Content */}
-        <div className={styles.content}>
-          {visual ? (
-            <div className={styles.visualWrap}>{visual}</div>
-          ) : (
-            Icon && (
-              <div className={`${styles.iconWrapper} ${danger ? styles.customDanger : ""}`}>
-                <Icon size={iconSize} />
-              </div>
-            )
-          )}
+        {children && <div className={styles.extra}>{children}</div>}
+      </FloatingPanelContent>
 
-          {/*
-           * description é ReactNode — pode ser string, fragment com <strong>,
-           * ícones inline, ou qualquer JSX. O <p> envolve apenas quando é
-           * string simples para manter o estilo de texto centralizado.
-           * Para JSX complexo, o caller controla o markup completamente.
-           */}
-          {typeof description === "string" ? (
-            <p className={styles.message}>{description}</p>
-          ) : (
-            <div className={styles.message}>{description}</div>
-          )}
-
-          {requireValidation && (
-            <ConfirmationValidationInput
-              value={validationInput}
-              onChange={setValidationInput}
-              expectedValue={validationValue}
-              title={validationInputTitle}
-              placeholder={validationInputPlaceholder}
-              errorMessage={validationErrorMessage}
-              disabled={isLoading}
-            />
-          )}
-
-          <div className={styles.actions}>
-            <Button
-              onClick={onClose}
-              disabled={isLoading}
-              size="md"
-              radius="pill"
-              scheme="neutral"
-              variant="outline"
-            >
-              {cancelText}
-            </Button>
-            <Button
-              onClick={handleConfirm}
-              disabled={isLoading || !isValidationSatisfied}
-              loading={isLoading}
-              loadingText={loadingText ?? "Aguarde..."}
-              showLoadingText={showLoadingText}
-              size="md"
-              radius="pill"
-              scheme={danger ? "danger" : scheme}
-              variant={danger ? "outline" : "filled"}
-            >
-              {confirmText}
-            </Button>
-          </div>
-        </div>
-      </div>
+      <FloatingPanelFooter>
+        <Button
+          onClick={onClose}
+          disabled={isLoading}
+          size="md"
+          radius="pill"
+          scheme="neutral"
+          variant="outline"
+        >
+          {cancelText}
+        </Button>
+        <Button
+          onClick={handleConfirm}
+          disabled={isLoading || !isValidationSatisfied}
+          loading={isLoading}
+          loadingText={loadingText ?? "Aguarde..."}
+          showLoadingText={showLoadingText}
+          size="md"
+          radius="pill"
+          scheme={danger ? "danger" : scheme}
+          variant={danger ? "outline" : "filled"}
+        >
+          {confirmText}
+        </Button>
+      </FloatingPanelFooter>
     </BaseFloatingPanel>
   );
 };

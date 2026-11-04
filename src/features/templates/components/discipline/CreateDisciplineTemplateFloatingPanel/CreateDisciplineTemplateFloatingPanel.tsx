@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import { FaGraduationCap } from "react-icons/fa6";
-import { LuX } from "react-icons/lu";
+import { LuGraduationCap, LuX } from "react-icons/lu";
 import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
 import FloatingPanelHeader from "@/shared/components/overlay/floating-panel/FloatingPanelHeader";
 import FloatingPanelContent from "@/shared/components/overlay/floating-panel/FloatingPanelContent";
@@ -33,9 +32,7 @@ const VISIBILITY_LABELS: Record<TemplateVisibility, string> = {
 };
 
 // Cria um TemplateDiscipline a partir de uma disciplina já existente de um
-// evento do usuário — POST events/:eventId/disciplines/:id/save-as-template
-// (sempre personal) seguido de PATCH com os metadados escolhidos aqui e, se
-// aplicável, promoção de visibilidade (ver useCreateDisciplineTemplateBehavior).
+// evento do usuário
 const CreateDisciplineTemplateFloatingPanel: React.FC<CreateDisciplineTemplateFloatingPanelProps> = ({
   isOpen,
   onClose,
@@ -92,7 +89,7 @@ const CreateDisciplineTemplateFloatingPanel: React.FC<CreateDisciplineTemplateFl
       <FloatingPanelHeader
         title="Criar Template de Disciplina"
         subtitle="Transforme uma disciplina de um dos seus eventos em um template reutilizável."
-        icon={FaGraduationCap}
+        icon={LuGraduationCap}
         onClose={handleClose}
       />
 

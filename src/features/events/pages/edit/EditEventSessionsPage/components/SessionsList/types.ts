@@ -1,4 +1,5 @@
 import type { EventPeriod } from "@/shared/types/features/period/period.types";
+import type { EventStatus } from "@/features/events/types/event.structure.types";
 import type {
   EventSession,
   UpdateEventSessionPayload,
@@ -17,6 +18,8 @@ export interface SessionsListProps {
   // Instante compartilhado da página (ver useSessionsNow.ts) — repassado a
   // cada SessionColumn pro cálculo do badge de status.
   now: Date;
+  // Status do evento — o badge de cada sessão só segue o horário com o evento em andamento.
+  eventStatus?: EventStatus;
   onMove: (formAssignmentIds: string[], targetSessionId: string) => void;
   onUnassign: (sessionId: string, formAssignmentId: string) => void;
   onRemoveAll: (sessionId: string) => void;
@@ -31,6 +34,8 @@ export interface SessionsListProps {
   // Só relevante em modo edição — em modo visualização a sidebar de
   // designação não é renderizada (ver progress/RDN-3I-sessions-live-collab-dnd.md §3).
   isEditMode: boolean;
+  // Evento já começou: o modo edição só altera dados básicos — sem arrastar nem designar.
+  structureLocked?: boolean;
   sidebarOpen: boolean;
   onCloseSidebar: () => void;
 }

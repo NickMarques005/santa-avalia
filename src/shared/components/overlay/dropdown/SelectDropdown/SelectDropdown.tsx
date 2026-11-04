@@ -9,6 +9,7 @@ import { useClickOutsideComponent } from "@/shared/hooks/ui/useClickOutsideCompo
 import { useDropdownPosition } from "@/shared/hooks/ui/dropdown/useDropdownPosition";
 import { useOverlayLayer } from "@/app/contexts/local/ui/OverlayLayerContext";
 import BaseDivider from "../../../primitives/divider/BaseDivider";
+import ResourceStatusBadge from "../../../primitives/badge/ResourceStatusBadge";
 import { LuChevronDown } from "react-icons/lu";
 import { CONTROL_ICON_SIZE } from "@/shared/constants/controls/control-size.constants";
 
@@ -217,8 +218,18 @@ const SelectDropdown = <T extends string = string>({
                         />
                       )}
                       <div className={styles.optionContent}>
-                        <span className={styles.optionLabel}>
-                          {option.label}
+                        <span className={styles.optionLabelRow}>
+                          <span className={styles.optionLabel}>
+                            {option.label}
+                          </span>
+                          {option.badge && (
+                            <ResourceStatusBadge
+                              label={option.badge.label}
+                              tone={option.badge.tone}
+                              size="sm"
+                              className={styles.optionBadge}
+                            />
+                          )}
                         </span>
                         {option.description && (
                           <span className={styles.optionDescription}>

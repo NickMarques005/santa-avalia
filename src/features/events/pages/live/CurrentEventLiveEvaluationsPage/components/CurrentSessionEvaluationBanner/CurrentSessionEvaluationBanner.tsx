@@ -34,22 +34,14 @@ const CurrentSessionEvaluationBanner: React.FC<CurrentSessionEvaluationBannerPro
   if (!session) {
     const nextTitle = nextOccurrence?.meta?.title;
     return (
-      <div className={styles.banner}>
-        <div className={styles.wave} aria-hidden="true" />
-        <div className={styles.emptyState}>
-          <span className={styles.emptyIcon}>
-            <TbPresentation size={26} />
-          </span>
-          <p className={styles.emptyTitle}>Nenhuma sessão em andamento</p>
-          <p className={styles.emptyText}>
-            {nextOccurrence
-              ? `Próxima sessão${nextTitle ? `: ${nextTitle}` : ""} às ${formatLiveTimeRange(
-                  nextOccurrence.startsAt,
-                  nextOccurrence.endsAt
-                )}.`
-              : "Não há mais sessões programadas para hoje."}
-          </p>
-        </div>
+      <div className={styles.emptyStrip}>
+        <TbPresentation size={18} className={styles.emptyStripIcon} aria-hidden="true" />
+        <span className={styles.emptyStripTitle}>Nenhuma sessão em andamento</span>
+        <span className={styles.emptyStripText}>
+          {nextOccurrence
+            ? `Próxima${nextTitle ? `: ${nextTitle}` : ""} · ${formatLiveTimeRange(nextOccurrence.startsAt, nextOccurrence.endsAt)}`
+            : "Não há mais sessões programadas."}
+        </span>
       </div>
     );
   }

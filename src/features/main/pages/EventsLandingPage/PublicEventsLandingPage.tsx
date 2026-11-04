@@ -1,45 +1,159 @@
 import React from "react";
 import styles from "./PublicEventsLandingPage.module.scss";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import {
-  mockInProgressEvents,
-  mockUpcomingEvents,
-  mockCompletedPublicEvents,
-} from "@/shared/mocks/publicEventsMockData";
 import AppRouteBreadcrumb from "@/shared/components/navigation/breadcrumb/AppRouteBreadcrumb";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import MidSection from "@/shared/components/composition/section/MidSection";
 import SnapCarousel from "@/shared/components/media/carousel/SnapCarousel/SnapCarousel";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
+import SkeletonBox from "@/shared/components/feedback/skeleton/box/SkeletonBox";
+import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import BaseEventCard from "@/features/events/components/_cards/BaseEventCard/BaseEventCard";
+import { usePublicEventsLanding } from "@/features/events/services/public";
+import PublicRequestErrorState from "@/features/main/components/PublicRequestErrorState";
 import EventHeroSlider from "./components/EventHeroSlider/EventHeroSlider";
 import EventCarouselCard from "./components/EventCarouselCard/EventCarouselCard";
 import {
   allEventsPath,
   eventViewPath,
 } from "@/features/main/constants/publicEventPaths";
-import { mapCompletedToCardData } from "../../helpers/public-event-mappers";
+import { mapPublicEventToCardData } from "../../helpers/public-event-mappers";
+import { usePageTitle } from "@/shared/hooks/ui/usePageTitle";
 import images from "@/shared/utils/ui/images/images";
-
-// Número máximo de eventos recentes exibidos no grid da landing
 import { LuChevronRight } from "react-icons/lu";
-
-const RECENT_EVENTS_LIMIT = 16;
 
 const PublicEventsLandingPage: React.FC = () => {
   const { isMobileLargeDown } = useResponsive();
   const EVENT_HERO_SLIDER_IMAGE_URL =
     images.main_images.illustration.public_events_seahorse_illustration;
-  const recentEvents = mockCompletedPublicEvents.slice(0, RECENT_EVENTS_LIMIT);
+
+  usePageTitle("Eventos");
+
+  // Um request só: hero (em andamento), carrossel (próximos) e grid (recentes) já vêm recortados pela API.
+  // `isPending` (e não `isLoading`): a query só dispara depois da sessão global resolver (`usePublicQueryScope`),
+  // e até lá `isLoading` é false — o skeleton precisa cobrir essa espera para não piscar o estado vazio.
+  const { data: landing, isPending, isFetching, isError, error, refetch } =
+    usePublicEventsLanding();
+
+  const inProgressEvents = landing?.inProgress ?? [];
+  const upcomingEvents = landing?.upcoming ?? [];
+  const recentEvents = landing?.recent ?? [];
+  const hasNoEvents =
+    !!landing &&
+    inProgressEvents.length + upcomingEvents.length + recentEvents.length === 0;
+
+  const renderContent = () => {
+    if (isPending) {
+      return (
+        <>
+          <SkeletonBox width={220} height={28} />
+          <SkeletonCardGrid items={4} cardMinWidth={220} cardHeight="290px" gridGap={12} />
+          <SkeletonBox width={220} height={28} />
+          <SkeletonCardGrid items={8} cardMinWidth={220} cardHeight="290px" gridGap={12} />
+        </>
+      );
+    }
+
+    if (isError && !landing) {
+      return (
+        <PublicRequestErrorState
+          error={error}
+          subject="os eventos"
+          onRetry={() => refetch()}
+          isRetrying={isFetching}
+        />
+      );
+    }
+
+    if (hasNoEvents) {
+      return (
+        <EmptyStateFallback
+          title="Nenhum evento disponível no momento"
+          description="Volte em breve para conferir os próximos eventos."
+          illustrationSrc={images.state_images.illustrations.small_calendar_empty}
+          illustrationAlt="Ilustração de nenhum evento disponível"
+          size="medium"
+          showCircularBackground
+          centered
+        />
+      );
+    }
+
+    return (
+      <>
+        {/* Carrossel de próximos eventos */}
+        {upcomingEvents.length > 0 && (
+          <MidSection title="Próximos eventos" variant="default">
+            <SnapCarousel
+              items={upcomingEvents}
+              itemWidth={280}
+              gap={16}
+              renderItem={(event, i) => (
+                <EventCarouselCard
+                  event={event}
+                  index={i}
+                  to={eventViewPath(event.slug)}
+                />
+              )}
+            />
+          </MidSection>
+        )}
+
+        {/* Grid de eventos recentes */}
+        {recentEvents.length > 0 && (
+          <MidSection
+            title="Eventos recentes"
+            variant="default"
+            rightContent={
+              <ButtonLink
+                to={allEventsPath()}
+                variant="outline"
+                scheme={"neutral"}
+                radius="rounded"
+                rightIcon={LuChevronRight}
+              >
+                Ver todos
+              </ButtonLink>
+            }
+          >
+            <BaseGrid
+              items={recentEvents}
+              renderCard={(event, index) => (
+                <BaseEventCard
+                  event={mapPublicEventToCardData(event)}
+                  key={event.id ?? index}
+                  to={eventViewPath(event.slug)}
+                />
+              )}
+              minCardWidth={isMobileLargeDown ? 160 : 220}
+              gap={12}
+              maxColumns={4}
+              isEmpty={recentEvents.length === 0}
+            />
+          </MidSection>
+        )}
+      </>
+    );
+  };
+
   return (
     <div className={styles.page}>
-      {/* Hero: eventos em andamento */}
-      <section className={styles.heroSection}>
-        <EventHeroSlider
-          events={mockInProgressEvents}
-          mascotImageUrl={EVENT_HERO_SLIDER_IMAGE_URL}
-        />
-      </section>
+      {/* Hero: eventos em andamento (some quando não há nenhum) */}
+      {isPending && (
+        <section className={styles.heroSection}>
+          {/* Mesma altura do HeroSlider: a página não "pula" quando o hero carrega */}
+          <SkeletonBox height="clamp(500px, 56vh, 600px)" radius={0} />
+        </section>
+      )}
+      {inProgressEvents.length > 0 && (
+        <section className={styles.heroSection}>
+          <EventHeroSlider
+            events={inProgressEvents}
+            mascotImageUrl={EVENT_HERO_SLIDER_IMAGE_URL}
+          />
+        </section>
+      )}
 
       <div className={styles.contentWrapper}>
         <div className={styles.content}>
@@ -57,57 +171,7 @@ const PublicEventsLandingPage: React.FC = () => {
             />
           </div>
 
-          {/* Carrossel de próximos eventos */}
-          {mockUpcomingEvents.length > 0 && (
-            <MidSection title="Próximos eventos" variant="default">
-              <SnapCarousel
-                items={mockUpcomingEvents}
-                itemWidth={280}
-                gap={16}
-                renderItem={(event, i) => (
-                  <EventCarouselCard
-                    event={event}
-                    index={i}
-                    to={eventViewPath(event.name, event.id)}
-                  />
-                )}
-              />
-            </MidSection>
-          )}
-
-          {/* Grid de eventos recentes */}
-          {recentEvents.length > 0 && (
-            <MidSection
-              title="Eventos recentes"
-              variant="default"
-              rightContent={
-                <ButtonLink
-                  to={allEventsPath()}
-                  variant="outline"
-                  scheme={"neutral"}
-                  radius="rounded"
-                  rightIcon={LuChevronRight}
-                >
-                  Ver todos
-                </ButtonLink>
-              }
-            >
-              <BaseGrid
-                items={recentEvents}
-                renderCard={(event, index) => (
-                  <BaseEventCard
-                    event={mapCompletedToCardData(event)}
-                    key={event.id ?? index}
-                    to={eventViewPath(event.name, event.id)}
-                  />
-                )}
-                minCardWidth={isMobileLargeDown ? 160 : 220}
-                gap={12}
-                maxColumns={4}
-                isEmpty={recentEvents.length === 0}
-              />
-            </MidSection>
-          )}
+          {renderContent()}
         </div>
       </div>
     </div>

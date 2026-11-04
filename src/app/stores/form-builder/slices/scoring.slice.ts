@@ -972,7 +972,13 @@ export const createScoringSlice: StateCreator<
 
     const updatedOptions = options.map((opt) => omitObject(opt, "weight"));
 
-    get().updateQuestion(sectionId, questionId, { options: updatedOptions });
+    get().updateQuestion(sectionId, questionId, {
+      options: updatedOptions,
+      // O peso da opção "Outro" é parte do mesmo conjunto de pesos.
+      ...(question.optionsConfig?.otherWeight && {
+        optionsConfig: omitObject(question.optionsConfig, "otherWeight"),
+      }),
+    });
 
     recordHistory(get(), "clearAllOptionWeights", [sectionId, questionId], undefined);
   },

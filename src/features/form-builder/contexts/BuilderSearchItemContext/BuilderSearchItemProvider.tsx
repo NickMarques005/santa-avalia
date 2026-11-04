@@ -35,6 +35,9 @@ const BuilderSearchItemProvider: React.FC<BuilderSearchItemProviderProps> = ({ c
     if (content.type === "image") {
       return content.title || content.description || "Imagem";
     }
+    if (content.type === "video") {
+      return content.title || content.description || "Vídeo";
+    }
     return "";
   }, []);
 

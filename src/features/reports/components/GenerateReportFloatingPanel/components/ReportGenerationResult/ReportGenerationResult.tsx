@@ -1,15 +1,24 @@
 import React from "react";
-import { LuCheck, LuCircleAlert, LuDownload, LuLibrary, LuRotateCcw } from "react-icons/lu";
+import {
+  LuCircleAlert,
+  LuDownload,
+  LuLibrary,
+  LuRotateCcw,
+} from "react-icons/lu";
 import styles from "./ReportGenerationResult.module.scss";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
+import SuccessCheck from "@/shared/components/feedback/animated/SuccessCheck";
 import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import { requestToastService } from "@/resources/toast/requestToastService";
 import useGetReportStatus from "@/features/reports/services/useGetReportStatus.api";
 import useDownloadReport from "@/features/reports/services/useDownloadReport.api";
 import { useReportSocketStatus } from "@/features/reports/hooks/useReportSocketStatus";
-import type { ReportFormatType, ReportStatus } from "@/features/reports/types/report.types";
+import type {
+  ReportFormatType,
+  ReportStatus,
+} from "@/features/reports/types/report.types";
 
 interface ReportGenerationResultProps {
   reportId: string;
@@ -22,9 +31,6 @@ const POLLING_INTERVAL_MS = 2500;
 const isInFlight = (status?: ReportStatus) =>
   status === undefined || status === "requested" || status === "generating";
 
-// Depois do POST /reports/generate (RDN §8 passos 6–9): acompanha o job pelo
-// socket (com polling de fallback) e libera o download quando ficar pronto.
-// O arquivo efêmero só é obtido por aqui — por isso o painel não fecha sozinho.
 const ReportGenerationResult: React.FC<ReportGenerationResultProps> = ({
   reportId,
   format,
@@ -52,13 +58,17 @@ const ReportGenerationResult: React.FC<ReportGenerationResultProps> = ({
     onSuccess: (response) => {
       const downloadUrl = response.data?.downloadUrl;
       if (!downloadUrl) {
-        requestToastService.error("Link de download indisponível. Tente novamente.");
+        requestToastService.error(
+          "Link de download indisponível. Tente novamente.",
+        );
         return;
       }
       window.open(downloadUrl, "_blank", "noopener,noreferrer");
     },
     onError: (error) => {
-      requestToastService.error(error.message || "Não foi possível baixar o relatório.");
+      requestToastService.error(
+        error.message || "Não foi possível baixar o relatório.",
+      );
     },
   });
 
@@ -75,7 +85,9 @@ const ReportGenerationResult: React.FC<ReportGenerationResultProps> = ({
         <span className={styles.iconError}>
           <LuCircleAlert size={30} />
         </span>
-        <h3 className={styles.title}>Não foi possível acompanhar o relatório</h3>
+        <h3 className={styles.title}>
+          Não foi possível acompanhar o relatório
+        </h3>
         <p className={styles.text}>
           {statusQuery.error?.message ||
             "Perdemos a conexão com o servidor. O relatório pode ter sido gerado — tente novamente."}
@@ -101,12 +113,16 @@ const ReportGenerationResult: React.FC<ReportGenerationResultProps> = ({
   if (isInFlight(status)) {
     return (
       <div className={styles.wrapper} role="status" aria-live="polite">
-        <BaseLoader size={44} color="#e03030" />
-        <h3 className={styles.title}>Gerando seu relatório…</h3>
-        <p className={styles.text}>
-          Isso costuma levar alguns instantes. Mantenha esta janela aberta — é aqui que o
-          arquivo fica disponível para download.
-        </p>
+        <div>
+          <BaseLoader size={44} color="#999" />
+        </div>
+        <div className={styles.loadingColumn}>
+          <h3 className={styles.title}>Gerando seu relatório…</h3>
+          <p className={styles.text}>
+            Isso costuma levar alguns instantes. Mantenha esta janela aberta — é
+            aqui que o arquivo fica disponível para download.
+          </p>
+        </div>
       </div>
     );
   }
@@ -118,7 +134,9 @@ const ReportGenerationResult: React.FC<ReportGenerationResultProps> = ({
           <LuCircleAlert size={30} />
         </span>
         <h3 className={styles.title}>
-          {status === "expired" ? "O link deste relatório expirou" : "Não foi possível gerar o relatório"}
+          {status === "expired"
+            ? "O link deste relatório expirou"
+            : "Não foi possível gerar o relatório"}
         </h3>
         <p className={styles.text}>
           {status === "failed" && report?.errorMessage
@@ -126,7 +144,12 @@ const ReportGenerationResult: React.FC<ReportGenerationResultProps> = ({
             : "Volte ao formulário e gere o relatório novamente."}
         </p>
         <div className={styles.actions}>
-          <Button scheme="primary" variant="filled" leftIcon={LuRotateCcw} onClick={onBack}>
+          <Button
+            scheme="primary"
+            variant="filled"
+            leftIcon={LuRotateCcw}
+            onClick={onBack}
+          >
             Voltar ao formulário
           </Button>
           <Button scheme="neutral" variant="ghost" onClick={onClose}>
@@ -139,9 +162,7 @@ const ReportGenerationResult: React.FC<ReportGenerationResultProps> = ({
 
   return (
     <div className={styles.wrapper} role="status" aria-live="polite">
-      <span className={styles.iconSuccess}>
-        <LuCheck size={30} strokeWidth={2.5} />
-      </span>
+      <SuccessCheck size={88} />
       <h3 className={styles.title}>Relatório pronto</h3>
       <p className={styles.text}>
         {status === "persisted"
@@ -159,11 +180,16 @@ const ReportGenerationResult: React.FC<ReportGenerationResultProps> = ({
           Baixar {format.toUpperCase()}
         </Button>
         {status === "persisted" && (
-          <Button scheme="neutral" variant="outline" leftIcon={LuLibrary} onClick={handleOpenLibrary}>
+          <Button
+            scheme="neutral"
+            variant="outline"
+            leftIcon={LuLibrary}
+            onClick={handleOpenLibrary}
+          >
             Ver na biblioteca
           </Button>
         )}
-        <Button scheme="neutral" variant="ghost" onClick={onBack}>
+        <Button scheme="neutral" variant="outline" onClick={onBack}>
           Gerar outro
         </Button>
       </div>

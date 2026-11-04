@@ -98,6 +98,7 @@ export function useFormBuilderOverviewBehavior() {
     stats,
     drafts,
     templates,
+    isLoadingStats: statsQuery.isLoading,
     isLoading:
       individualDraftsService.isLoading ||
       projectDraftsService.isLoading ||

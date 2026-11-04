@@ -1,20 +1,26 @@
-import { PublicProjectDetails } from "@/features/projects/types/public-project.types";
+import type { PublicProjectDetails } from "@/features/projects/types/project.public.types";
 
 export interface PublicProjectDetailsContextValue {
-  /** Id do projeto lido da URL */
-  projectId: string | null;
+  /** Slug lido da URL (pode ser um slug antigo por instantes, até o `canonicalSlug` trocar a URL). */
+  slug: string | null;
 
   /** Dados completos do projeto — null enquanto carregando ou em erro */
   projectDetails: PublicProjectDetails | null;
 
-  /** Carregamento inicial */
+  /** Carregamento inicial (inclui aguardar a sessão global — a resposta varia com ela) */
   isLoading: boolean;
 
-  /** Erro ocorrido durante o fetch */
+  /** Erro do fetch (sem dados em cache) */
   error: Error | null;
 
+  /** 404 genérico: inexistente, não publicado, evento escondido ou slug inválido (indistinguíveis de propósito) */
+  notFound: boolean;
+
+  /** Há um refetch em andamento (botão "Tentar novamente") */
+  isRefetching: boolean;
+
   /** Força novo fetch do projeto */
-  refetch: () => Promise<void>;
+  refetch: () => void;
 }
 
 export type PublicProjectDetailsProviderProps = {

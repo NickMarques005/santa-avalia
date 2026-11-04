@@ -14,6 +14,7 @@ import {
 } from "@/features/activities/constants/activity.map.colors";
 import { getInitials } from "@/shared/utils/string/getInitials";
 import useIsTouchDevice from "@/shared/hooks/ui/useIsTouchDevice";
+import ActivityMessage from "@/features/activities/components/ActivityMessage";
 
 type ActionValue = "open_resource" | "mark_read" | "open_profile";
 
@@ -68,7 +69,7 @@ const EventActivityListCard = ({
 
         <div className={styles.content}>
           <div className={styles.topLine}>
-            <p className={styles.message}>{activity.message}</p>
+            <p className={styles.message}><ActivityMessage message={activity.message} /></p>
 
             {isUnread && <span className={styles.unreadDot} />}
           </div>

@@ -14,9 +14,8 @@ export interface UpdateFormAssignmentVars {
   payload: UpdateFormAssignmentDto;
 }
 
-// PATCH events/:eventId/form-assignments/:id — accessMode/relativeWeight/
-// gradedEvaluators. Backend deveria bloquear se Project.isPublished (gap
-// registrado no RDN) — gate real hoje é só client-side.
+// PATCH events/:eventId/form-assignments/:id — accessMode/relativeWeight/gradedEvaluators. Com o projeto
+// publicado o backend só aceita horário, avaliadores e modo (409 em peso relativo ou evento encerrado).
 export function useUpdateFormAssignment() {
   const queryClient = useQueryClient();
 

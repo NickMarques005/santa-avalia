@@ -1,20 +1,34 @@
 # Introdução a Eventos
 
-Eventos são o núcleo do Santa Avalia. Um evento representa uma competição, feira, mostra ou qualquer iniciativa que envolva submissão de projetos e avaliação.
+Eventos são o núcleo do Santa Avalia. Um evento representa uma feira, mostra, hackathon ou qualquer iniciativa em que projetos são apresentados e avaliados.
 
-## Ciclo de vida de um evento
+## Status do evento
 
-Um evento passa por quatro fases principais:
+- **Rascunho** — em configuração; ainda não foi publicado (ou foi despublicado).
+- **Agendado** — publicado, aguardando o início do período.
+- **Em andamento** — o período começou e as avaliações acontecem.
+- **Encerrado** — o período terminou (ou a organização encerrou). O resultado fica congelado.
+- **Concluído** — encerrado e com os 9 marcos do [checklist](/documentacao/eventos/introducao/progresso) cumpridos.
+- **Cancelado** — cancelado pela organização, com motivo.
 
-| Fase | Descrição |
-|---|---|
-| **Rascunho** | Evento em configuração, não visível ao público |
-| **Aberto** | Inscrições abertas, projetos podem ser submetidos |
-| **Em andamento** | Avaliações acontecendo |
-| **Encerrado** | Evento finalizado, relatórios disponíveis |
+Duas coisas andam à parte do status:
+
+- **Publicado ou não** — publicar é uma ação própria. Veja [Publicação e Gestão](/documentacao/eventos/gestao).
+- **Arquivado** — deixa o evento somente leitura e fora das listagens ativas. É reversível.
+
+Depois de publicado, o evento avança sozinho no horário: de Agendado para Em andamento no início do período e para Encerrado no fim. A organização também pode iniciar antes, estender o prazo, encerrar ou cancelar pelo [acompanhamento ao vivo](/documentacao/eventos/ao-vivo).
+
+## Onde encontrar eventos
+
+- **Meus Eventos** reúne os eventos de que você participa, inclusive os arquivados. Quem tem permissão cria novos eventos ali ([Criação de Evento](/documentacao/eventos/criacao)).
+- **Eventos Disponíveis** (em Explorar) mostra os eventos publicados da plataforma e permite guardar favoritos. Dali você entra no evento ou pede para participar, conforme as [configurações de inscrição](/documentacao/eventos/configuracoes).
+
+## Dentro de um evento
+
+A equipe acessa, conforme suas permissões: visão geral (checklist, jornada e próxima ação), recursos (projetos, disciplinas, formulários, vínculos de avaliação e relatórios), informações, sessões, membros, tarefas, atividades, configurações e gestão (publicar, duplicar, arquivar e excluir). Com o evento em andamento, o painel principal é o acompanhamento ao vivo.
 
 ## Próximos passos
 
-- [Como criar um evento](/documentacao/eventos/criacao)
-- [Como configurar o formulário de inscrição](/documentacao/eventos/formularios)
-- [Como funciona o processo de avaliação](/documentacao/eventos/avaliacoes)
+- [Hierarquia do Evento](/documentacao/eventos/introducao/hierarquia)
+- [Checklist e Marcos](/documentacao/eventos/introducao/progresso)
+- [Criação de Evento](/documentacao/eventos/criacao)

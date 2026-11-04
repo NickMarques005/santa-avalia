@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
 import { FormSection } from "@/features/form/types/form.types";
 import { AverageScoreValidation } from "@/features/form/types/form-scoring-response.types";
-import { submitEvaluationMock } from "@/features/evaluations/services/evaluationMutations.service";
+import { useSubmitEvaluation } from "@/features/evaluations/services/useSubmitEvaluation.api";
 
 export interface OnSubmitResponseFormSuccessParams {
   responses: FormResponses;
@@ -19,6 +19,7 @@ interface UseAppFormSubmissionOptions {
   onError?: (error: Error) => void; // Callback para tratar erros
   onReset?: () => void; // Callback para resetar estado de sucesso após um submit bem-sucedido
   validateAverageScore?: () => AverageScoreValidation; // Valida se a nota está abaixo da média e requer justificativa.
+  getFinalGrade?: () => number | undefined; // Nota digitada pelo avaliador (só no modo de nota manual).
 }
 
 interface UseAppFormSubmissionReturn {
@@ -50,7 +51,10 @@ export const useAppFormSubmission = (
     onError,
     onReset,
     validateAverageScore,
+    getFinalGrade,
   } = options;
+
+  const submitEvaluation = useSubmitEvaluation();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitSuccess, setIsSubmitSuccess] = useState(false);
@@ -72,21 +76,20 @@ export const useAppFormSubmission = (
   const handleRealSubmit = useCallback(
     async (generalComment?: string) => {
       if (!formId) return;
-      // Único consumidor real (não-preview) hoje é a avaliação de projetos —
-      // `formId` aqui é o id da Evaluation (não do Form), ver
-      // MakeEvaluationPage/MakeEvaluationContent, que passa
-      // formId={evaluation.id} pro ResponseFormProviderGroup exatamente pra
-      // isso. Vira PATCH .../evaluations/:id/submit quando o backend existir
-      // (RDN-4 §3) — finalGrade nunca é calculado/enviado pelo cliente.
-      await submitEvaluationMock({
+      // Único consumidor real (não-preview) é a avaliação de projetos — `formId` aqui é o id da Evaluation
+      // (não do Form), ver MakeEvaluationContent, que passa formId={evaluation.id} pro ResponseFormProviderGroup
+      // exatamente pra isso. PATCH /evaluations/:id/submit: a nota nasce no servidor; o cliente só manda
+      // `finalGrade` no modo de nota manual.
+      await submitEvaluation.mutateAsync({
         evaluationId: formId,
         sections,
         responses,
         scoringData,
         generalFeedback: generalComment,
+        finalGrade: getFinalGrade?.(),
       });
     },
-    [formId, sections, responses, scoringData],
+    [formId, sections, responses, scoringData, submitEvaluation, getFinalGrade],
   );
 
   const resetFormSuccess = useCallback(() => {

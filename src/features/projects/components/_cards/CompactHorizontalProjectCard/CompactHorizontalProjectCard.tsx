@@ -2,23 +2,23 @@ import React from "react";
 import clsx from "clsx";
 import styles from "./CompactHorizontalProjectCard.module.scss";
 import { CompactHorizontalProjectCardProps } from "./types";
-import { MuiMenuOption } from "@/shared/mui/components/menu/MuiMenuDropdown/types";
-import MuiMenuDropdown from "@/shared/mui/components/menu/MuiMenuDropdown";
+import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
+import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import { RiFolderOpenFill } from "react-icons/ri";
 import { LuEye, LuPencil, LuTrash2 } from "react-icons/lu";
 
 const statusLabels: Record<string, string> = {
   draft: "Rascunho",
   submitted: "Submetido",
-  presented: "Apresentado",
-  not_presented: "Não Apresentado"
+  evaluated: "Avaliado",
+  not_evaluated: "Não avaliado"
 };
 
 const statusColors: Record<string, string> = {
   draft: styles.statusDraft,
   submitted: styles.statusSubmitted,
-  presented: styles.statusPresented,
-  not_presented: styles.statusNotPresented
+  evaluated: styles.statusPresented,
+  not_evaluated: styles.statusNotPresented
 };
 
 const CompactHorizontalProjectCard: React.FC<CompactHorizontalProjectCardProps> = ({
@@ -32,9 +32,10 @@ const CompactHorizontalProjectCard: React.FC<CompactHorizontalProjectCardProps> 
   const hasImage = !!project.image?.url;
   const statusLabel = project.status ? statusLabels[project.status] : "—";
   const statusClass = project.status ? statusColors[project.status] : "";
-  const menuOptions: MuiMenuOption[] = [];
+  const menuOptions: ActionDropdownOption[] = [];
   if (onView) {
     menuOptions.push({
+      value: "view",
       label: "Visualizar",
       icon: LuEye,
       onClick: onView
@@ -42,6 +43,7 @@ const CompactHorizontalProjectCard: React.FC<CompactHorizontalProjectCardProps> 
   }
   if (onEdit) {
     menuOptions.push({
+      value: "edit",
       label: "Editar",
       icon: LuPencil,
       onClick: onEdit
@@ -49,6 +51,7 @@ const CompactHorizontalProjectCard: React.FC<CompactHorizontalProjectCardProps> 
   }
   if (onDelete) {
     menuOptions.push({
+      value: "delete",
       label: "Excluir",
       icon: LuTrash2,
       onClick: onDelete,
@@ -81,7 +84,16 @@ const CompactHorizontalProjectCard: React.FC<CompactHorizontalProjectCardProps> 
       </div>
 
       {menuOptions.length > 0 && <div className={styles.rightSection}>
-          <MuiMenuDropdown options={menuOptions} />
+          <ActionDropdown
+            iconOnly
+            buttonVariant="ghost"
+            buttonScheme="neutral"
+            buttonSize="sm"
+            radius="circle"
+            showChevron={false}
+            actions={menuOptions}
+            ariaLabel="Menu de opções"
+          />
         </div>}
     </div>;
 };

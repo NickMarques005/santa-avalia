@@ -2,6 +2,10 @@
   display: flex;
   flex-direction: column;
   gap: 2rem;
+
+  @include is-mobile-large-down {
+    gap: 1.25rem;
+  }
 }
 
 .header {
@@ -17,8 +21,12 @@
   margin: 0;
   letter-spacing: -0.02em;
 
-  @include is-mobile-large-down {
+  @include is-tablet-down {
     font-size: 1.5rem;
+  }
+
+  @include is-mobile-large-down {
+    font-size: 1.3rem;
   }
 }
 
@@ -26,6 +34,10 @@
   font-size: 0.9375rem;
   color: #6b7280;
   margin: 0;
+
+  @include is-mobile-large-down {
+    font-size: 0.875rem;
+  }
 }
 
 .grid {

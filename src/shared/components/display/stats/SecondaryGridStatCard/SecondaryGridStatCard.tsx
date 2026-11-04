@@ -3,6 +3,7 @@ import classNames from "classnames";
 import { FiArrowUpRight, FiArrowDownRight } from "react-icons/fi";
 import styles from "./SecondaryGridStatCard.module.scss";
 import { SecondaryGridStatCardProps } from "./types";
+import SkeletonBox from "@/shared/components/feedback/skeleton/box/SkeletonBox";
 
 const toneClassMap: Record<
   NonNullable<SecondaryGridStatCardProps["tone"]>,
@@ -25,6 +26,7 @@ const SecondaryGridStatCard: React.FC<SecondaryGridStatCardProps> = ({
   trendLabel,
   variant = "default",
   tone,
+  isLoading,
   onClick,
 }) => {
   const variantClass =
@@ -60,8 +62,10 @@ const SecondaryGridStatCard: React.FC<SecondaryGridStatCardProps> = ({
       </div>
 
       <div className={styles.valueRow}>
-        <span className={styles.value}>{value}</span>
-        {trend && trendLabel && (
+        <span className={styles.value}>
+          {isLoading ? <SkeletonBox width="2.5em" height="1em" radius="8px" /> : value}
+        </span>
+        {trend && trendLabel && !isLoading && (
           <span
             className={classNames(
               styles.trendBadge,

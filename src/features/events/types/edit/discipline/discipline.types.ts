@@ -1,5 +1,5 @@
 import { Discipline, DisciplineComputedFields } from "@/features/disciplines/types/discipline.types";
-import { ProjectGroupMember } from "@/features/projects/types/project.types";
+import { ProjectGroupMember, ProjectStatus } from "@/features/projects/types/project.types";
 
 // Item usado na gestão/edição de disciplinas
 export type EditDisciplineItem = Discipline & DisciplineComputedFields;
@@ -15,6 +15,8 @@ export interface DisciplineProjectLink {
   avatarUrl?: string;
   // Ver ProjectBase.isScheduled — real definição de "Agendado" hoje.
   isScheduled?: boolean;
+  // Situação frente às avaliações (avaliado/incompleto/…) — tem prioridade sobre "Agendado" no badge.
+  status?: ProjectStatus;
   isPublished: boolean;
   // sub-dado exibido no pill card, abaixo do nome — evita o card ficar vazio
   memberCount?: number;

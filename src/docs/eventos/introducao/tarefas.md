@@ -1,42 +1,29 @@
 # Tarefas
 
-As tarefas permitem que a equipe organizadora de um evento distribua e acompanhe responsabilidades internas de forma estruturada.
+As tarefas organizam o trabalho da equipe: o que precisa ser feito, por quem e até quando.
 
-## O que são tarefas
+> **Não confunda** com o [checklist de marcos](/documentacao/eventos/introducao/progresso) do evento, que é calculado automaticamente. Tarefas são criadas e concluídas por pessoas.
 
-Tarefas são itens de trabalho criados dentro de um evento e atribuídos a membros da equipe (Gerentes ou Avaliadores). Elas ajudam a organizar tudo o que precisa ser feito antes, durante e após o evento.
+## Escopo
 
-Exemplos de uso:
+- **Pessoal** — só você vê; é um lembrete seu.
+- **Evento** — visível à equipe do evento.
+- **Projeto** — ligada a um projeto do evento.
 
-- "Revisar formulário de avaliação" → atribuída ao Gerente de conteúdo
-- "Confirmar presença dos avaliadores" → atribuída ao Gerente de comunicação
-- "Exportar relatório final" → atribuída ao Gerente responsável pelo fechamento
+## Campos
 
-## Criando uma tarefa
+- Título, descrição e prazo
+- **Prioridade** — Baixa, Média, Alta ou Crítica
+- **Responsáveis** — uma ou mais pessoas da equipe. A tarefa é coletiva: qualquer responsável pode concluí-la por todos
+- **Checklist** — itens menores dentro da tarefa
+- **Item relacionado** — evento, projeto, formulário, construtor, avaliação ou relatório
 
-Acesse **Evento → Tarefas → Nova Tarefa** e preencha:
+## Status
 
-- **Título** — descrição breve do que precisa ser feito
-- **Descrição** — detalhes, instruções ou contexto adicional
-- **Responsável** — membro da equipe do evento a quem a tarefa será atribuída
-- **Prazo** — data limite para conclusão
-- **Prioridade** — baixa, média ou alta
+**A fazer**, **Em andamento**, **Bloqueada** (parada por um impedimento), **Concluída** (o sistema guarda quem concluiu) e **Cancelada**.
 
-## Status das tarefas
+Tarefas nunca são travadas pelo status do evento: seguem editáveis mesmo depois do encerramento.
 
-| Status | Significado |
-|---|---|
-| **A fazer** | Tarefa criada, ainda não iniciada |
-| **Em andamento** | Responsável começou a trabalhar |
-| **Concluída** | Tarefa finalizada |
-| **Cancelada** | Tarefa descartada |
+## Notificações
 
-O responsável pela tarefa atualiza o status à medida que avança. O Gerente acompanha o progresso pelo painel de tarefas do evento.
-
-## Notificações de tarefas
-
-O responsável por uma tarefa recebe notificações quando:
-
-- Uma tarefa é atribuída a ele
-- O prazo está se aproximando (48h antes)
-- Um comentário é adicionado à tarefa
+O responsável é avisado quando a tarefa é atribuída a ele e quando o prazo chega (um único aviso, **Tarefa com prazo hoje**, ou **Tarefa atrasada** se o prazo já passou). O canal (no app ou push) é definido nas configurações de notificações. Veja [Notificações](/documentacao/notificacoes).

@@ -90,6 +90,17 @@ export const FORM_SETTINGS_CONFIG: SettingSection[] = [{
       description: "Pontuação automática"
     }]
   }, {
+    id: "require-manual-final-grade",
+    title: "Exigir nota final do avaliador",
+    description: "O avaliador informa uma nota ao finalizar. Use quando o formulário não tem pontuação automática, mas você quer uma nota por avaliação.",
+    settingKey: "evaluation.requireManualFinalGrade",
+    defaultValue: false,
+    controlType: "toggle",
+    showWhen: {
+      settingKey: "evaluation.scoringMode",
+      value: ["none"]
+    }
+  }, {
     id: "max-score",
     title: "Nota máxima",
     description: "Escala de pontuação do formulário (ex: 10, 100)",
@@ -101,7 +112,8 @@ export const FORM_SETTINGS_CONFIG: SettingSection[] = [{
     step: 1,
     showWhen: {
       settingKey: "evaluation.scoringMode",
-      value: ["enabled"]
+      value: ["enabled"],
+      anyOf: [{ settingKey: "evaluation.requireManualFinalGrade", value: true }]
     }
   }, {
     id: "set-average-score",
@@ -142,6 +154,13 @@ export const FORM_SETTINGS_CONFIG: SettingSection[] = [{
       settingKey: "evaluation.scoringMode",
       value: ["enabled"]
     }
+  }, {
+    id: "allow-general-comment",
+    title: "Permitir comentário geral",
+    description: "Mostra ao avaliador, ao concluir, um campo opcional para comentar o projeto",
+    settingKey: "evaluation.allowGeneralComment",
+    defaultValue: true,
+    controlType: "toggle"
   }]
 }, {
   id: "submission",
@@ -296,10 +315,10 @@ export function setNestedValue(obj: any, path: string, value: any): void {
 // Validar se configurações atendem às dependências
 export function shouldShowOption(option: SettingOption, currentSettings: FormSettings): boolean {
   if (!option.showWhen) return true;
-  const actualValue = getNestedValue(currentSettings, option.showWhen.settingKey);
-  const expectedValue = option.showWhen.value;
-  if (Array.isArray(expectedValue)) {
-    return expectedValue.includes(actualValue);
-  }
-  return actualValue === expectedValue;
+  const matches = (settingKey: string, expectedValue: unknown) => {
+    const actualValue = getNestedValue(currentSettings, settingKey);
+    return Array.isArray(expectedValue) ? expectedValue.includes(actualValue) : actualValue === expectedValue;
+  };
+  if (matches(option.showWhen.settingKey, option.showWhen.value)) return true;
+  return (option.showWhen.anyOf ?? []).some((condition) => matches(condition.settingKey, condition.value));
 }

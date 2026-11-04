@@ -1,5 +1,3 @@
-import { buildSlug } from "@/shared/utils/string/slugHandler";
-
 const ROOT = "eventos";
 
 // Sub-rotas das tabs
@@ -17,8 +15,8 @@ type SubValue = typeof PublicEventDetailSubPaths[SubKey];
 export const PublicEventPaths = {
   ROOT,
   EXPLORE: "explorar",
-  /** Segmento de rota do detalhe — :id para lookup, :slug para SEO */
-  VIEW: ":id/:slug",
+  /** Segmento de rota do detalhe — o `slug` do servidor (`{nome}-{hash8}`) é a identidade pública. */
+  VIEW: ":slug",
   ...PublicEventDetailSubPaths,
 } as const;
 
@@ -30,38 +28,38 @@ export const CompletePublicEventPaths = {
 
 // Helpers de URL
 
-/** Base de um evento: /eventos/:id/:slug */
-const eventBase = (name: string, id: string) =>
-  `/${ROOT}/${id}/${buildSlug(name)}`;
+/** Base de um evento: /eventos/:slug */
+const eventBase = (slug: string) => `/${ROOT}/${slug}`;
 
 /**
  * URL raiz do detalhe de um evento — redireciona para /detalhes.
- * @example eventViewPath("Semana de TI", "a1b2c3d4")
- * → "/eventos/a1b2c3d4/semana-de-ti"
+ * @example eventViewPath("semana-de-ti-a1b2c3d4")
+ * → "/eventos/semana-de-ti-a1b2c3d4"
  */
-export const eventViewPath = (name: string, id: string) =>
-  eventBase(name, id);
+export const eventViewPath = (slug: string) => eventBase(slug);
 
 /**
  * URL de uma sub-rota específica do detalhe.
- * @example eventSubPath("Semana de TI", "a1b2c3d4", "projetos")
- * → "/eventos/a1b2c3d4/semana-de-ti/projetos"
+ * @example eventSubPath("semana-de-ti-a1b2c3d4", "projetos")
+ * → "/eventos/semana-de-ti-a1b2c3d4/projetos"
  */
-export const eventSubPath = (name: string, id: string, sub: SubValue) =>
-  `${eventBase(name, id)}/${sub}`;
+export const eventSubPath = (slug: string, sub: SubValue) => `${eventBase(slug)}/${sub}`;
 
 /** Helpers nomeados por tab — preferir estes no código */
 export const eventTabPath = {
-  details:       (name: string, id: string) => eventSubPath(name, id, PublicEventDetailSubPaths.DETAILS),
-  disciplines:   (name: string, id: string) => eventSubPath(name, id, PublicEventDetailSubPaths.DISCIPLINES),
-  projects:      (name: string, id: string) => eventSubPath(name, id, PublicEventDetailSubPaths.PROJECTS),
-  collaborators: (name: string, id: string) => eventSubPath(name, id, PublicEventDetailSubPaths.COLLABORATORS),
+  details:       (slug: string) => eventSubPath(slug, PublicEventDetailSubPaths.DETAILS),
+  disciplines:   (slug: string) => eventSubPath(slug, PublicEventDetailSubPaths.DISCIPLINES),
+  projects:      (slug: string) => eventSubPath(slug, PublicEventDetailSubPaths.PROJECTS),
+  collaborators: (slug: string) => eventSubPath(slug, PublicEventDetailSubPaths.COLLABORATORS),
 };
 
 export const exploreEventsPath = (status?: string) =>
   status ? `${CompletePublicEventPaths.EXPLORE}?status=${status}` : CompletePublicEventPaths.EXPLORE;
 
 export const allEventsPath = () => CompletePublicEventPaths.EXPLORE;
+
+/** URL absoluta (com origin) da página pública do evento pelo slug do servidor — copiar/compartilhar. */
+export const publicEventUrl = (slug: string) => `${window.location.origin}${eventViewPath(slug)}`;
 
 export default {
   PublicEventPaths,

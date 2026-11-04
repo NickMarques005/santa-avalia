@@ -105,7 +105,7 @@ export const mockEventCompactResources: EventCompactResources = {
       {
         id: "proj-2",
         name: "App de Monitoramento Ambiental",
-        status: "presented",
+        status: "evaluated",
         avatarUrl:
           "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&q=80",
       },
@@ -126,7 +126,7 @@ export const mockEventCompactResources: EventCompactResources = {
       {
         id: "proj-5",
         name: "Aplicativo de Saúde Mental",
-        status: "presented",
+        status: "evaluated",
         avatarUrl:
           "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&q=80",
       },
@@ -325,7 +325,7 @@ export async function fetchEventProjects(
       eventId: eventId ?? "evt-mock-001",
       disciplineIds: ["disc-3"],
       totalGrade: 92.1,
-      status: "presented",
+      status: "evaluated",
       submissionDate: new Date(
         baseDate - 1000 * 60 * 60 * 24 * 10,
       ).toISOString(),
@@ -391,7 +391,7 @@ export async function fetchEventProjects(
       eventId: eventId ?? "evt-mock-001",
       disciplineIds: ["disc-6"],
       totalGrade: 88.0,
-      status: "presented",
+      status: "evaluated",
       submissionDate: new Date(
         baseDate - 1000 * 60 * 60 * 24 * 20,
       ).toISOString(),

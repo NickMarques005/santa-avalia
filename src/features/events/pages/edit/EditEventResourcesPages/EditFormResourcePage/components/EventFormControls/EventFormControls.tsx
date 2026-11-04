@@ -14,6 +14,14 @@ import { LuArchive, LuGlobe, LuTrash2 } from "react-icons/lu";
 import { FilterControls, SearchInputControls, ViewToggleControls } from "@/shared/types/controls/control.types";
 import ResourcePublishSelectionBar from "@/features/events/components/ResourcePublishSelectionBar";
 import type { ResourcePublishModeControls } from "@/features/events/components/ResourcePublishSelectionBar/types";
+import FilterSheet, {
+  FilterSheetSection,
+  FilterSheetSelect,
+  FilterSheetTrigger,
+} from "@/shared/components/composition/control/FilterSheet";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { useSimpleToggle } from "@/shared/hooks/toggle/useSimpleToggle";
+import FormLinksButtonLink from "@/features/events/components/FormLinksButtonLink";
 import styles from "./EventFormControls.module.scss";
 import {
   EventFormAttentionFilterValue,
@@ -53,134 +61,224 @@ const EventFormControls: React.FC<EventFormControlsProps> = ({
   onArchiveSelected,
   onDeleteSelected,
   publishMode,
-}) => (
-  <div className={styles.controls}>
-    <div className={styles.toolbar}>
-      <div className={styles.toolbarLeft}>
+}) => {
+  const { isMobileLargeDown } = useResponsive();
+  const filterSheet = useSimpleToggle(false);
+
+  const extras = (
+    <>
+      {attentionFilterControls.selected === "attention" && (
+        <div className={styles.activeFiltersRow}>
+          <BasePillCard
+            label="Em atenção"
+            icon={<LuTriangleAlert size={14} />}
+            background="#fef3c7"
+            color="#b45309"
+            onCancel={() => attentionFilterControls.onChange("all")}
+          />
+        </div>
+      )}
+
+      {publishMode?.isActive && (
+        <ResourcePublishSelectionBar
+          singularLabel="formulário"
+          pluralLabel="formulários"
+          selectedCount={publishMode.selectedCount}
+          selectableCount={publishMode.selectableCount}
+          isPublishing={publishMode.isPublishing}
+          onConfirm={publishMode.onConfirm}
+          onCancel={publishMode.onCancel}
+        />
+      )}
+
+      {!publishMode?.isActive && selectedCount > 0 && (
+        <div className={styles.selectRow}>
+          <div className={styles.selectionSummary}>
+            <span className={styles.selectionCount}>
+              {selectedCount} selecionado{selectedCount === 1 ? "" : "s"}
+            </span>
+            {onArchiveSelected && (
+              <Button
+                variant="outline"
+                scheme="neutral"
+                size="sm"
+                leftIcon={LuArchive}
+                onClick={onArchiveSelected}
+              >
+                Arquivar
+              </Button>
+            )}
+            {onDeleteSelected && (
+              <Button
+                variant="outline"
+                scheme="danger"
+                size="sm"
+                leftIcon={LuTrash2}
+                onClick={onDeleteSelected}
+              >
+                Excluir
+              </Button>
+            )}
+            <Button
+              variant="glass"
+              scheme="primary"
+              size="sm"
+              rightIcon={TiDelete}
+              onClick={onClearSelection}
+            >
+              Cancelar
+            </Button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+
+  if (isMobileLargeDown) {
+    // Só busca, contagem e visualização ficam à mostra; filtros e ordenação vão para o sheet
+    const filters = [statusFilterControls, projectFilterControls];
+    const activeFilterCount = filters.filter((c) => c.selected !== "all").length;
+
+    return (
+      <div className={styles.controls}>
         <SearchDynamicInputField
           value={searchControls.search}
           onChange={searchControls.onSearchChange}
           placeholder="Buscar por título, descrição ou código..."
           inputSize="md"
           variant="filled"
-          className={styles.searchField}
+          className={styles.searchFieldMobile}
         />
 
-        <SelectDropdown
-          options={formStatusFilterOptions}
-          selected={statusFilterControls.selected}
-          onChange={withDefinedOnly(statusFilterControls.onChange)}
-          placeholder="Status"
-          size="md"
-          variant="none"
-        />
-
-        <SelectDropdown
-          options={projectOptions}
-          selected={projectFilterControls.selected}
-          onChange={withDefinedOnly(projectFilterControls.onChange)}
-          placeholder="Projeto"
-          size="md"
-          variant="none"
-        />
-
-        <SelectDropdown
-          options={formSorterOptions}
-          selected={sorterControls.selected}
-          onChange={withDefinedOnly(sorterControls.onChange)}
-          placeholder="Ordenar"
-          size="md"
-          variant="none"
-        />
-      </div>
-
-      <div className={styles.toolbarRight}>
-        <span className={styles.totalCount}>
-          {totalCount} formulário{totalCount === 1 ? "" : "s"}
-        </span>
-        {publishMode && !publishMode.isActive && (
-          <Button
-            variant="outline"
-            scheme="neutral"
-            size="sm"
-            leftIcon={LuGlobe}
-            onClick={publishMode.onEnter}
-          >
-            Publicar vários
-          </Button>
-        )}
-        <EventFormViewToggle
-          selected={viewToggleControls.selected}
-          onChange={viewToggleControls.onChange}
-        />
-      </div>
-    </div>
-
-    {attentionFilterControls.selected === "attention" && (
-      <div className={styles.activeFiltersRow}>
-        <BasePillCard
-          label="Em atenção"
-          icon={<LuTriangleAlert size={14} />}
-          background="#fef3c7"
-          color="#b45309"
-          onCancel={() => attentionFilterControls.onChange("all")}
-        />
-      </div>
-    )}
-
-    {publishMode?.isActive && (
-      <ResourcePublishSelectionBar
-        singularLabel="formulário"
-        pluralLabel="formulários"
-        selectedCount={publishMode.selectedCount}
-        selectableCount={publishMode.selectableCount}
-        isPublishing={publishMode.isPublishing}
-        onConfirm={publishMode.onConfirm}
-        onCancel={publishMode.onCancel}
-      />
-    )}
-
-    {!publishMode?.isActive && selectedCount > 0 && (
-      <div className={styles.selectRow}>
-        <div className={styles.selectionSummary}>
-          <span className={styles.selectionCount}>
-            {selectedCount} selecionado{selectedCount === 1 ? "" : "s"}
+        <div className={styles.mobileActions}>
+          <FilterSheetTrigger
+            onOpen={filterSheet.open}
+            activeCount={activeFilterCount}
+          />
+          <span className={styles.totalCount}>
+            {totalCount} formulário{totalCount === 1 ? "" : "s"}
           </span>
-          {onArchiveSelected && (
+          <div className={styles.mobileActionsRight}>
+            <FormLinksButtonLink iconOnly />
+            {publishMode && !publishMode.isActive && (
+              <Button
+                variant="outline"
+                scheme="neutral"
+                iconOnly
+                leftIcon={LuGlobe}
+                aria-label="Publicar vários"
+                onClick={publishMode.onEnter}
+              />
+            )}
+            <EventFormViewToggle
+              selected={viewToggleControls.selected}
+              onChange={viewToggleControls.onChange}
+            />
+          </div>
+        </div>
+
+        <FilterSheet
+          subject="Formulários"
+          open={filterSheet.isOpen}
+          onClose={filterSheet.close}
+          onReset={() => filters.forEach((c) => c.reset?.())}
+          resetDisabled={activeFilterCount === 0}
+        >
+          <FilterSheetSection title="Status">
+            <FilterSheetSelect
+              options={formStatusFilterOptions}
+              selected={statusFilterControls.selected}
+              onChange={withDefinedOnly(statusFilterControls.onChange)}
+            />
+          </FilterSheetSection>
+          <FilterSheetSection title="Projeto">
+            <FilterSheetSelect
+              options={projectOptions}
+              selected={projectFilterControls.selected}
+              onChange={withDefinedOnly(projectFilterControls.onChange)}
+            />
+          </FilterSheetSection>
+          <FilterSheetSection title="Ordenar por">
+            <FilterSheetSelect
+              options={formSorterOptions}
+              selected={sorterControls.selected}
+              onChange={withDefinedOnly(sorterControls.onChange)}
+            />
+          </FilterSheetSection>
+        </FilterSheet>
+
+        {extras}
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.controls}>
+      <div className={styles.toolbar}>
+        <div className={styles.toolbarLeft}>
+          <SearchDynamicInputField
+            value={searchControls.search}
+            onChange={searchControls.onSearchChange}
+            placeholder="Buscar por título, descrição ou código..."
+            inputSize="md"
+            variant="filled"
+            className={styles.searchField}
+          />
+
+          <SelectDropdown
+            options={formStatusFilterOptions}
+            selected={statusFilterControls.selected}
+            onChange={withDefinedOnly(statusFilterControls.onChange)}
+            placeholder="Status"
+            size="md"
+            variant="none"
+          />
+
+          <SelectDropdown
+            options={projectOptions}
+            selected={projectFilterControls.selected}
+            onChange={withDefinedOnly(projectFilterControls.onChange)}
+            placeholder="Projeto"
+            size="md"
+            variant="none"
+          />
+
+          <SelectDropdown
+            options={formSorterOptions}
+            selected={sorterControls.selected}
+            onChange={withDefinedOnly(sorterControls.onChange)}
+            placeholder="Ordenar"
+            size="md"
+            variant="none"
+          />
+        </div>
+
+        <div className={styles.toolbarRight}>
+          <span className={styles.totalCount}>
+            {totalCount} formulário{totalCount === 1 ? "" : "s"}
+          </span>
+          <FormLinksButtonLink />
+          {publishMode && !publishMode.isActive && (
             <Button
               variant="outline"
               scheme="neutral"
               size="sm"
-              leftIcon={LuArchive}
-              onClick={onArchiveSelected}
+              leftIcon={LuGlobe}
+              onClick={publishMode.onEnter}
             >
-              Arquivar
+              Publicar vários
             </Button>
           )}
-          {onDeleteSelected && (
-            <Button
-              variant="outline"
-              scheme="danger"
-              size="sm"
-              leftIcon={LuTrash2}
-              onClick={onDeleteSelected}
-            >
-              Excluir
-            </Button>
-          )}
-          <Button
-            variant="glass"
-            scheme="primary"
-            size="sm"
-            rightIcon={TiDelete}
-            onClick={onClearSelection}
-          >
-            Cancelar
-          </Button>
+          <EventFormViewToggle
+            selected={viewToggleControls.selected}
+            onChange={viewToggleControls.onChange}
+          />
         </div>
       </div>
-    )}
-  </div>
-);
+
+      {extras}
+    </div>
+  );
+};
 
 export default EventFormControls;

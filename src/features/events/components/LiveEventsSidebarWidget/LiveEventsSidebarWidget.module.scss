@@ -1,4 +1,9 @@
 .wrapper {
+  --dot-size: 10px;
+  --dot-gap: 3px;
+  --dot-x: 14px;
+  --dot-y: 2px;
+
   position: relative;
   width: 100%;
   padding: 0 0.15rem;
@@ -6,6 +11,9 @@
 }
 
 .wrapperCompact {
+  --dot-size: 9px;
+  --dot-x: 10px;
+
   margin-block: 0.75rem;
   padding: 0 0.15rem;
   display: flex;
@@ -49,11 +57,77 @@
   box-shadow: 0 10px 26px rgba(10, 20, 60, 0.34), 0 0 0 1.5px rgba(224, 48, 48, 0.55);
 }
 
+.cardNotched {
+  --notch-r: calc(var(--dot-size) / 2 + var(--dot-gap));
+  --notch-bleed: 48px;
+
+  mask-image: radial-gradient(
+    circle at calc(100% - var(--notch-bleed) - var(--dot-x)) calc(var(--notch-bleed) + var(--dot-y)),
+    transparent calc(var(--notch-r) - 0.5px),
+    #000 calc(var(--notch-r) + 0.5px)
+  );
+  mask-size: calc(100% + var(--notch-bleed) * 2) calc(100% + var(--notch-bleed) * 2);
+  mask-position: calc(var(--notch-bleed) * -1) calc(var(--notch-bleed) * -1);
+  mask-repeat: no-repeat;
+  mask-clip: no-clip;
+}
+
+.runningBorder {
+  --ring-width: 1.2px;
+
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border: var(--ring-width) solid transparent;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0) border-box;
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0) border-box;
+  mask-composite: exclude;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -100%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 240deg,
+      rgba(255, 255, 255, 0.95) 320deg,
+      transparent 360deg
+    );
+    animation: runningBorderSpin 3.5s linear infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes runningBorderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runningBorder::before {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 .background {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  // Fallback enquanto o vídeo carrega: gradiente de oceano (superfície → fundo).
+  background:
+    radial-gradient(90% 70% at 15% 0%, rgba(94, 214, 220, 0.55) 0%, transparent 60%),
+    linear-gradient(160deg, #1fa5b8 0%, #12709c 38%, #0b4276 72%, #07244f 100%);
 }
 
 .backgroundVideo {
@@ -62,6 +136,33 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.calendarImage {
+  position: absolute;
+  right: -10px;
+  bottom: 22px;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 6px 10px rgba(4, 8, 24, 0.35));
+  transition: width 0.25s ease, height 0.25s ease, right 0.25s ease, bottom 0.25s ease;
+}
+
+.calendarImageCollapsed {
+  right: -6px;
+  bottom: -10px;
+  width: 72px;
+  height: 72px;
+}
+
+.calendarImageCompact {
+  right: -8px;
+  bottom: -10px;
+  width: 60px;
+  height: 60px;
 }
 
 .backgroundGradient {
@@ -84,32 +185,16 @@
   z-index: 3;
 }
 
-.badge {
+.dot {
   position: absolute;
-  top: -2px;
-  right: 8px;
-  z-index: 3;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 999px;
+  top: calc(var(--dot-y) - var(--dot-size) / 2);
+  right: calc(0.15rem + var(--dot-x) - var(--dot-size) / 2);
+  z-index: 6;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
   background: #ff3b52;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 0 2px #fff;
-}
-
-.badgeCompact {
-  top: -4px;
-  right: 4px;
-  min-width: 15px;
-  height: 15px;
-  padding: 0 3px;
-  font-size: 11px;
+  pointer-events: none;
 }
 
 .contentContainer {
@@ -127,12 +212,19 @@
   transition: padding 0.25s ease;
 }
 
-.contentContainerCollapsed {
-  flex-direction: row;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 8px 12px;
+.eventsBadge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  padding: 4px 5px;
+  border-radius: 999px;
+  background: rgba(7, 36, 79, 0.45);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(160, 225, 240, 0.25), 0 2px 8px rgba(4, 8, 24, 0.3);
+  pointer-events: none;
 }
 
 .title {
@@ -154,10 +246,6 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.subtitleCollapsed {
-  flex-shrink: 0;
 }
 
 .collapseToggle {

@@ -12,7 +12,15 @@ export type AvatarGroupItem = AvatarGroupMember | string;
 // fundos/temas escuros (painéis, overlays dark).
 // primary: mesmo scheme vermelho do Button — foco na ação/dono principal.
 // admin: mesmo scheme azul do Button — contextos administrativos/staff.
-export type AvatarGroupVariant = "neutral" | "light" | "dark" | "primary" | "admin";
+// ocean: dark glass azul-oceano — pensado pro fundo de oceano do
+// LiveEventsSidebarWidget (e similares).
+export type AvatarGroupVariant =
+  | "neutral"
+  | "light"
+  | "dark"
+  | "ocean"
+  | "primary"
+  | "admin";
 
 export interface AvatarGroupProps {
   members?: AvatarGroupItem[];

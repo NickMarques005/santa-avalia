@@ -4,6 +4,13 @@ import DefaultRadioButton from "@/shared/components/controls/input/DefaultRadioB
 import styles from "./ResponseMultipleChoiceField.module.scss";
 import { ResponseMultipleChoiceFieldProps } from "./types";
 import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
+import ResponseOtherInput from "../ResponseOtherInput";
+import { OTHER_DEFAULT_LABEL } from "@/features/form/constants/otherOption.constants";
+import {
+  getOtherText,
+  isOtherValue,
+  makeOtherValue,
+} from "@/shared/lib/validation/question-answer-validation";
 
 const ResponseMultipleChoiceField: React.FC<
   ResponseMultipleChoiceFieldProps
@@ -20,6 +27,8 @@ const ResponseMultipleChoiceField: React.FC<
 }) => {
   const selectedValue = value as string | undefined;
   const controlColor = getThemeColor(themeColor);
+  const allowOther = !!config.optionsConfig?.allowOther;
+  const isOtherSelected = isOtherValue(selectedValue);
 
   const handleOptionChange = (optionId: string) => {
     if (readOnly) return;
@@ -59,6 +68,40 @@ const ResponseMultipleChoiceField: React.FC<
           })
         ) : (
           <p className={styles.noOptions}>Sem opções disponíveis</p>
+        )}
+        {allowOther && (
+          <>
+            <label
+              className={clsx(
+                styles.optionLabel,
+                "theme-choice-container",
+                isOtherSelected && styles.selected,
+                isOtherSelected && "theme-choice-selected",
+                readOnly && styles.readOnly,
+              )}
+            >
+              <DefaultRadioButton
+                id={`${questionId}-other`}
+                name={questionId}
+                checked={isOtherSelected}
+                onChange={() => !readOnly && onChange?.(makeOtherValue(""))}
+                disabled={readOnly}
+                size={20}
+                color={controlColor}
+              />
+              <span className={styles.optionText}>
+                {config.optionsConfig?.otherLabel || OTHER_DEFAULT_LABEL}
+              </span>
+            </label>
+            {isOtherSelected && (
+              <ResponseOtherInput
+                id={`${questionId}-other-text`}
+                value={getOtherText(selectedValue as string)}
+                onChange={(text) => onChange?.(makeOtherValue(text))}
+                readOnly={readOnly}
+              />
+            )}
+          </>
         )}
       </div>
     </div>

@@ -28,7 +28,14 @@ export function useLiveSessionsPageData() {
 
   const { groups, isLoading } = useLiveEventEvaluationGroups(event?.id, { evaluatorId });
 
-  const days = useMemo(() => groupOccurrenceGroupsByDay(groups), [groups]);
+  // "Dia N" é contado a partir do primeiro dia do evento (não do primeiro dia
+  // com sessões do escopo atual).
+  const eventStartKey = event?.period?.startDate ?? event?.effectiveStartAt?.slice(0, 10) ?? null;
+  const excludedDates = event?.period?.excludedDates;
+  const days = useMemo(
+    () => groupOccurrenceGroupsByDay(groups, { startKey: eventStartKey, excludedDateKeys: excludedDates ?? [] }),
+    [groups, eventStartKey, excludedDates],
+  );
 
   const [selectedDayIndex, setSelectedDayIndex] = useState(0);
   // Só reaplica a seleção automática de dia uma vez por carregamento de
@@ -70,7 +77,6 @@ export function useLiveSessionsPageData() {
   }, [days, focusSessionId]);
 
   const selectedDay = days[selectedDayIndex] ?? null;
-  const nextDay = days[selectedDayIndex + 1] ?? null;
 
   const range = useMemo(
     () => buildSessionsTimelineRange(selectedDay?.groups.map((g) => g.occurrence) ?? [], now),
@@ -86,7 +92,6 @@ export function useLiveSessionsPageData() {
     selectedDayIndex,
     setSelectedDayIndex,
     selectedDay,
-    nextDay,
     range,
     isLoading,
     focusSessionId,

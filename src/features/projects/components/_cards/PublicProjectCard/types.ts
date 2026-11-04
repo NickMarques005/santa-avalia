@@ -1,8 +1,7 @@
-import { PublicProjectItemData } from "@/features/projects/types/project.item.types";
+import type { PublicProjectItem } from "@/features/projects/types/project.public.types";
 
 export interface PublicProjectCardProps {
-  project: PublicProjectItemData;
-  variant?: "vertical" | "horizontal";
+  project: PublicProjectItem;
   /** Rota de destino do card. Quando fornecido, renderiza um Link. */
   to?: string;
   /** Exibe o nome do evento no card. Default: true. */

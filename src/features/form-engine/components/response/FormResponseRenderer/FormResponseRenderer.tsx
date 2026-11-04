@@ -8,6 +8,7 @@ import ResponseTitleCard from "../cards/ResponseTitleCard";
 import { FormContent } from "@/features/form/types/form-content.types";
 import ResponseQuestionCard from "../cards/ResponseQuestionCard";
 import ResponseImageCard from "../cards/ResponseImageCard";
+import ResponseVideoCard from "../cards/ResponseVideoCard";
 import ResponseFormNavigationRow from "../ResponseFormNavigationRow";
 import ResponseTitleDescriptionCard from "../cards/ResponseTitleDescriptionCard";
 import {
@@ -41,10 +42,15 @@ const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({
   sectionNavigation,
   questionNavigation,
   showProgressBar = true,
+  showSubmitButton = true,
+  submitHint,
   pageContentRef,
   isSubmitSuccess = false,
   onResetSuccess,
   onExitForm,
+  successTitle = "Formulário enviado com sucesso!",
+  successDescription = "Suas respostas foram registradas. Obrigado por participar!",
+  exitFormLabel = "Sair do Formulário",
   scoringEnabled = false,
   showWeightsToEvaluator = false,
   getQuestionScore,
@@ -146,6 +152,15 @@ const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({
           />
         );
 
+      case "video":
+        return (
+          <ResponseVideoCard
+            key={contentKey}
+            content={content}
+            themeColor={themeColor}
+          />
+        );
+
       default:
         console.warn(`Tipo de conteúdo não suportado: ${content}`);
         return null;
@@ -200,6 +215,8 @@ const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({
             onClear={onClear}
             themeColor={themeColor}
             showProgressBar={showProgressBar}
+            showSubmitButton={showSubmitButton}
+            submitHint={submitHint}
             questionInfo={{
               currentQuestion: config.currentQuestionIndex + 1,
               totalQuestions: config.totalQuestions,
@@ -279,6 +296,8 @@ const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({
               onClear={onClear}
               themeColor={themeColor}
               showProgressBar={showProgressBar}
+              showSubmitButton={showSubmitButton}
+              submitHint={submitHint}
               sectionInfo={{
                 currentSection: config.currentSectionIndex + 1,
                 totalSections: config.totalSections,
@@ -368,15 +387,15 @@ const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({
       {isSubmitSuccess ? (
         <div className={styles.successWrapper}>
           <FormSubmitSuccess
-            title="Formulário enviado com sucesso!"
-            description="Suas respostas foram registradas. Obrigado por participar!"
+            title={successTitle}
+            description={successDescription}
             themeColor={themeColor}
             primaryButtonLabel={
               onResetSuccess ? "Refazer Formulário" : undefined
             }
             onPrimaryButtonClick={onResetSuccess}
             primaryButtonIcon={LuRefreshCw}
-            secondaryButtonLabel={onExitForm ? "Sair do Formulário" : undefined}
+            secondaryButtonLabel={onExitForm ? exitFormLabel : undefined}
             onSecondaryButtonClick={onExitForm}
             onSeeResultsClick={onSeeResultsClick}
             scoreData={scoreData}

@@ -8,6 +8,7 @@ function NavigationCardToggleGroup<T extends string>({
   onNavigate,
   className,
   theme = "light",
+  size = "default",
   ariaLabel = "Navegação",
 }: NavigationCardToggleGroupProps<T>) {
   return (
@@ -23,6 +24,7 @@ function NavigationCardToggleGroup<T extends string>({
           isActive={option.value === activeTab}
           onClick={() => onNavigate(option.value)}
           theme={theme}
+          size={size}
         />
       ))}
     </div>

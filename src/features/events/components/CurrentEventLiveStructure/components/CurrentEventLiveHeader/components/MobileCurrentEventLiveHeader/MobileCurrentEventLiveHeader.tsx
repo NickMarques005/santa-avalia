@@ -1,8 +1,9 @@
 import React, { useRef, useState } from "react";
 import { TbBell, TbChevronLeft } from "react-icons/tb";
+import images from "@/shared/utils/ui/images/images";
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
-import NotificationController from "@/features/notifications/controller/NotificationController";
-import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
+import EventNotificationsController from "@/features/notifications/controller/EventNotificationsController";
+import { useGetNotificationUnreadCount } from "@/features/notifications/services/useGetNotificationUnreadCount.api";
 import { useLiveHeaderMetrics } from "../../hooks/useLiveHeaderMetrics";
 import { useLiveHeaderActions } from "../../hooks/useLiveHeaderActions";
 import { useLiveHeaderMenu, type LiveHeaderMenuAction } from "../../hooks/useLiveHeaderMenu";
@@ -15,11 +16,6 @@ import styles from "./MobileCurrentEventLiveHeader.module.scss";
 
 type LiveHeaderMobileAction = "notifications" | LiveHeaderMenuAction;
 
-// Header do evento ao vivo pra isMobileLargeDown: só o essencial. Uma linha
-// com voltar, título (+ "ao vivo") e ações; abaixo, os chips compactos —
-// online, tempo restante, sessão (ícone) e progresso —, cada um abrindo o
-// próprio popover de detalhes. Sem capa, descrição nem modo expandido; o vídeo
-// de fundo fica (identidade da marca). As ações vão num único ActionDropdown.
 const MobileCurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
   event,
   isLoading,
@@ -29,13 +25,15 @@ const MobileCurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
   const { goBack } = useLiveHeaderActions(event);
   const { actions: menuActions, handleAction: handleMenuAction } = useLiveHeaderMenu(event);
 
-  // O "Notificações" do menu abre o popover da plataforma ancorado na linha do topo; o contador de não lidas vai
-  // no próprio rótulo (o menu não tem selo).
-  const { unreadCount } = useNotifications();
+  // O "Notificações" do menu abre o painel "Notificações do Evento" ancorado na linha do topo; o contador de não lidas
+  // (deste evento) vai no próprio rótulo (o menu não tem selo).
+  const { data: unreadData } = useGetNotificationUnreadCount({ eventId: event?.id, enabled: !!event?.id });
+  const unreadCount = unreadData?.data?.unread ?? 0;
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const topRowRef = useRef<HTMLDivElement>(null);
 
   const eventName = event?.name ?? "Evento ao Vivo";
+  const eventImage = event?.imageUrl;
   const isLive = event?.status === "in_progress";
 
   const actions: ActionDropdownOption<LiveHeaderMobileAction>[] = [
@@ -59,6 +57,20 @@ const MobileCurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
       <div className={styles.content}>
         <div className={styles.topRow} ref={topRowRef}>
           <HeaderIconAction icon={TbChevronLeft} ariaLabel="Voltar" onClick={goBack} iconSize={22} />
+
+          <div className={styles.avatar}>
+            {isLoading ? (
+              <div className={styles.avatarSkeleton} />
+            ) : eventImage ? (
+              <img src={eventImage} alt={eventName} className={styles.avatarImage} />
+            ) : (
+              <img
+                src={images.event_images.logo.santaavalia_event_vector_icon}
+                alt=""
+                className={styles.avatarPlaceholder}
+              />
+            )}
+          </div>
 
           <div className={styles.titleBlock}>
             {isLoading ? (
@@ -88,11 +100,14 @@ const MobileCurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
         )}
       </div>
 
-      <NotificationController
-        isOpen={isNotificationsOpen}
-        onClose={() => setIsNotificationsOpen(false)}
-        triggerRef={topRowRef}
-      />
+      {event?.id && (
+        <EventNotificationsController
+          eventId={event.id}
+          isOpen={isNotificationsOpen}
+          onClose={() => setIsNotificationsOpen(false)}
+          triggerRef={topRowRef}
+        />
+      )}
     </header>
   );
 };

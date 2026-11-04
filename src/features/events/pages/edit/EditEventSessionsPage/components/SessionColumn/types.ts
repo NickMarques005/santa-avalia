@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import type { EventPeriod } from "@/shared/types/features/period/period.types";
+import type { EventStatus } from "@/features/events/types/event.structure.types";
 import type {
   EventSession,
   UpdateEventSessionPayload,
@@ -13,6 +14,8 @@ export interface SessionColumnProps {
   // Instante compartilhado da página (ver useSessionsNow.ts) — usado pra
   // calcular o badge de status (Futura/Em andamento/Encerrada).
   now: Date;
+  // Status do evento — sem ele em andamento, o badge não segue o horário da sessão.
+  eventStatus?: EventStatus;
   onRemoveAll?: () => void;
   isRemovingAll?: boolean;
   // Remove só os itens de um projeto específico designados a ESTA sessão —
@@ -32,5 +35,7 @@ export interface SessionColumnProps {
   period?: EventPeriod | null;
   onUpdateSession?: (sessionId: string, patch: UpdateEventSessionPayload) => void;
   isUpdatingSession?: boolean;
+  // Modo edição de dados básicos (título/descrição/local). Ausente = segue `bodyWrapper` (edição completa).
+  isEditMode?: boolean;
   className?: string;
 }

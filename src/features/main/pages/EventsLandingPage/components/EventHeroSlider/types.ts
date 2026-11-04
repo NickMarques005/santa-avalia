@@ -1,7 +1,7 @@
-import { InProgressPublicEventItem } from "@/features/events/types/event.item.types";
+import type { PublicEventItem } from "@/features/events/types/event.public.types";
 
 export interface EventHeroSliderProps {
-  events: InProgressPublicEventItem[];
+  events: PublicEventItem[];
   /** Imagem do mascote decorativo — opcional */
   mascotImageUrl?: string;
   className?: string;

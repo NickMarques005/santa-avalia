@@ -10,35 +10,35 @@ import { PublicEventPaths } from "@/features/main/constants/publicEventPaths";
 
 
 const PublicEventDetailsRoutes: RouteObject = {
-  // "ver/:slug" — encaixa sob /eventos
+  // ":slug" (slug do servidor, {nome}-{hash8}) — encaixa sob /eventos
   path: PublicEventPaths.VIEW,
   element: <PublicEventDetailsPageStructure />,
   children: [
-    // /eventos/ver/:slug → redireciona para /detalhes
+    // /eventos/:slug → redireciona para /detalhes
     {
       index: true,
       element: <Navigate to={PublicEventPaths.DETAILS} replace />,
     },
 
-    // /eventos/ver/:slug/detalhes
+    // /eventos/:slug/detalhes
     {
       path: PublicEventPaths.DETAILS,
       element: <PublicEventDetailsPage />,
     },
 
-    // /eventos/ver/:slug/disciplinas
+    // /eventos/:slug/disciplinas
     {
       path: PublicEventPaths.DISCIPLINES,
       element: <PublicEventDisciplinesPage />,
     },
 
-    // /eventos/ver/:slug/projetos
+    // /eventos/:slug/projetos
     {
       path: PublicEventPaths.PROJECTS,
       element: <PublicEventProjectsPage />,
     },
 
-    // /eventos/ver/:slug/colaboradores
+    // /eventos/:slug/colaboradores
     {
       path: PublicEventPaths.COLLABORATORS,
       element: <PublicEventCollaboratorsPage />,

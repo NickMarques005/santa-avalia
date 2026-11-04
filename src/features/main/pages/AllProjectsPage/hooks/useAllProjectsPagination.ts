@@ -1,5 +1,4 @@
-import { useMemo } from "react";
-import { PublicProjectItemData } from "@/features/projects/types/project.item.types";
+import { useEffect } from "react";
 import { useSearchParam } from "@/shared/hooks/params/useSearchParam";
 import { numberParam } from "@/shared/lib/params/search-params.serializers";
 import { MAIN_LAYOUT_SCROLL_ID } from "@/shared/constants/layout/scroll.constants";
@@ -8,35 +7,33 @@ export const PROJECTS_PER_PAGE = 20;
 
 const pageParam = numberParam(1);
 
+/** Página atual (?page=N). Lida ANTES da query (vai como `page`); o total só chega depois, em `useAllProjectsPagination`. */
+export const useAllProjectsPageParam = (): number => useSearchParam("page", pageParam)[0];
+
 export interface UseAllProjectsPaginationReturn {
+  /** Página atual (?page=N) — vai direto como `page` da API. */
   currentPage: number;
   totalPages: number;
-  paginatedProjects: PublicProjectItemData[];
   handlePageChange: (page: number) => void;
 }
 
 /**
- * Paginação derivada da URL (?page=N).
- * Para migrar para API: remover paginatedProjects e usar currentPage
- * diretamente como parâmetro da chamada ao backend.
+ * Paginação server-side derivada da URL (?page=N).
+ * `total` vem da API (`result.total`; `undefined` enquanto a 1ª página não chegou). Os outros hooks já
+ * limpam ?page ao mudar filtros, então não há resetPage aqui.
  */
 export function useAllProjectsPagination(
-  projects: PublicProjectItemData[],
+  total: number | undefined,
   itemsPerPage = PROJECTS_PER_PAGE
 ): UseAllProjectsPaginationReturn {
   const [currentPage, setPage] = useSearchParam("page", pageParam);
 
-  const totalPages = useMemo(
-    () => Math.max(1, Math.ceil(projects.length / itemsPerPage)),
-    [projects.length, itemsPerPage]
-  );
+  const totalPages = Math.max(1, Math.ceil((total ?? 0) / itemsPerPage));
 
-  const safePage = Math.min(currentPage, totalPages);
-
-  const paginatedProjects = useMemo(() => {
-    const start = (safePage - 1) * itemsPerPage;
-    return projects.slice(start, start + itemsPerPage);
-  }, [projects, safePage, itemsPerPage]);
+  // ?page fora do intervalo (link antigo, lista que encolheu) ⇒ volta à primeira página.
+  useEffect(() => {
+    if (total !== undefined && currentPage > totalPages) setPage(1);
+  }, [total, currentPage, totalPages, setPage]);
 
   const handlePageChange = (page: number) => {
     setPage(page);
@@ -45,10 +42,5 @@ export function useAllProjectsPagination(
       ?.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  return {
-    currentPage: safePage,
-    totalPages,
-    paginatedProjects,
-    handlePageChange,
-  };
+  return { currentPage, totalPages, handlePageChange };
 }

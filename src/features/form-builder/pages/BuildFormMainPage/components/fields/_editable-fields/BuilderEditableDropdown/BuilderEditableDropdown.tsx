@@ -7,6 +7,8 @@ import customStyles from "../_editable-field.module.scss";
 import { BuilderEditableDropdownProps } from "./types";
 import AddChoiceOptionButton from "../AddChoiceOptionButton";
 import SortableChoiceOption from "../SortableChoiceOption";
+import BuilderOtherOption, { setAllowOther } from "../BuilderOtherOption";
+import { OTHER_DEFAULT_LABEL } from "@/features/form/constants/otherOption.constants";
 import SortableContainer from "@/shared/components/utility/drag/SortableContainer";
 import { useFormContentFeature } from "@/features/form-builder/contexts/FormContentFeatureContext";
 import RandomizeOptionsFeature from "../../_features/RandomizeOptionsFeature";
@@ -17,6 +19,8 @@ const BuilderEditableDropdown: React.FC<BuilderEditableDropdownProps> = ({
   placeholder = "Selecione uma opção",
   onOptionsChange,
   onPlaceholderChange,
+  optionsConfig = {},
+  onOptionsConfigChange,
   disabled = false,
   isSelected = false,
   className,
@@ -63,6 +67,7 @@ const BuilderEditableDropdown: React.FC<BuilderEditableDropdownProps> = ({
           {options.map(option => <option key={option.id} value={option.id}>
               {option.label}
             </option>)}
+          {optionsConfig.allowOther && <option value="__other__">{optionsConfig.otherLabel || OTHER_DEFAULT_LABEL}</option>}
         </select>
       </div>;
   }
@@ -92,7 +97,9 @@ const BuilderEditableDropdown: React.FC<BuilderEditableDropdownProps> = ({
             </SortableContainer>
           </div>
 
+          {optionsConfig.allowOther && onOptionsConfigChange && <BuilderOtherOption optionsConfig={optionsConfig} onOptionsConfigChange={onOptionsConfigChange} leadingType="number" index={options.length + 1} themeColor={themeColor} />}
           <AddChoiceOptionButton leadingType="icon" onClick={handleAddOption} themeColor={themeColor} hasDragging={true} />
+          {!optionsConfig.allowOther && onOptionsConfigChange && <AddChoiceOptionButton label={`Adicionar "${OTHER_DEFAULT_LABEL}"`} leadingType="icon" onClick={() => onOptionsConfigChange(setAllowOther(optionsConfig, true))} themeColor={themeColor} hasDragging={true} />}
         </div>
       </div>
 

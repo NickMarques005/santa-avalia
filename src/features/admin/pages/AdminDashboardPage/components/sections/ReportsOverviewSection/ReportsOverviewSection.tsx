@@ -18,7 +18,7 @@ const ReportsOverviewSection: React.FC = () => {
         subtitle: `${data.total} gerados · ${data.totalExported} exportados`,
         actionSlot: (
           <ButtonLink
-            to={CompleteAdminPaths.EVALUATION_REPORTS}
+            to={CompleteAdminPaths.MANAGE_REPORTS}
             variant="outline"
             scheme="admin"
             size="sm"

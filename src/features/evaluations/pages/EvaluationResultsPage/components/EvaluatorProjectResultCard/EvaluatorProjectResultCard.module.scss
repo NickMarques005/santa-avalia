@@ -1,0 +1,113 @@
+$theme: var(--evaluation-theme-color, #dc2626);
+
+.card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: $shadow-ambient-lg;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #1a1a1a;
+    line-height: 1.3;
+}
+
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+}
+
+.block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.grade {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: $theme;
+}
+
+.gradeMax {
+    margin-left: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #9ca3af;
+}
+
+.stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.forms {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #f1f1f1;
+}
+
+.formRow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f1f1;
+    font-size: 0.9rem;
+}
+
+.formTitle {
+    color: #374151;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.formScore {
+    flex-shrink: 0;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.note {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #6b7280;
+}

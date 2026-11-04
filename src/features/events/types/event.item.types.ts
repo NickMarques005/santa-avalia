@@ -34,6 +34,8 @@ export interface AdminEventItem {
   status: EventStatus;
   /** Período formatado como string legível (ex: "22 Mai – 26 Mai") */
   periodLabel: string;
+  /** Data de início (ISO yyyy-MM-dd) — usada no selo de data dos cards */
+  startDate?: string | null;
   imageUrl?: string | null;
   /** Quantidade de projetos vinculados */
   projectCount?: number;
@@ -75,63 +77,7 @@ export interface RecentlyEditedEventItem {
   imageUrl?: string | null;
 }
 
-/**
- * Dado bruto de evento em andamento retornado pelo backend.
- * Usado no hero slider da landing de eventos.
- */
-export interface InProgressPublicEventItem {
-  id: string;
-  name: string;
-  shortDescription?: string | null;
-  /** URL da imagem de capa do evento */
-  imageUrl?: string | null;
-  status: Extract<EventStatus, "in_progress">;
-  /** Data de início ISO 8601 */
-  startDate?: string | null;
-  /** Data de fim ISO 8601 */
-  endDate?: string | null;
-  locationName?: string | null;
-  memberCount?: number;
-}
-
-/**
- * Dado bruto de próximo evento retornado pelo backend.
- * Usado no carrossel de próximos eventos da landing.
- */
-export interface UpcomingPublicEventItem {
-  id: string;
-  name: string;
-  shortDescription?: string | null;
-  imageUrl?: string | null;
-  status: Extract<EventStatus, "upcoming">;
-  /** Data de início ISO 8601 */
-  startDate?: string | null;
-  /** Data de fim ISO 8601 */
-  endDate?: string | null;
-  locationName?: string | null;
-  memberCount?: number;
-}
-
-/**
- * Dado bruto de evento concluído retornado pelo backend.
- * Usado no grid de eventos recentes da landing e na página de concluídos.
- */
-export interface CompletedPublicEventItem {
-  id: string;
-  name: string;
-  shortDescription?: string | null;
-  imageUrl?: string | null;
-  status: Extract<EventStatus, "completed">;
-  /** Data de início ISO 8601 */
-  startDate?: string | null;
-  /** Data de fim ISO 8601 */
-  endDate?: string | null;
-  locationName?: string | null;
-  memberCount?: number;
-  projectCount?: number;
-}
-
-/** Status visíveis publicamente — draft e cancelled não aparecem para o usuário */
+/** Status visíveis publicamente — draft e cancelled não aparecem para o usuário (encerrado/concluído = "completed") */
 export type PublicEventStatus = Extract<
   EventStatus,
   "upcoming" | "in_progress" | "completed"
@@ -168,7 +114,7 @@ export interface CompactRecentEventItem {
 
 export type AvailableEventStatus = Extract<
   EventStatus,
-  "upcoming" | "in_progress" | "completed"
+  "upcoming" | "in_progress" | "closed" | "completed"
 >;
 
 export type AvailableEventAlertType =
@@ -279,6 +225,7 @@ export interface MyEventsCounts {
   all: number;
   in_progress: number;
   upcoming: number;
+  closed: number;
   completed: number;
   cancelled: number;
   draft: number;

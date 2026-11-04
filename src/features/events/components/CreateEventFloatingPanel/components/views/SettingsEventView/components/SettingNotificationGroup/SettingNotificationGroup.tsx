@@ -10,76 +10,69 @@ import { PillSelectOption } from "@/shared/components/controls/toggle/group/Pill
 import { EventRole } from "@/features/events/types/event.structure.types";
 import styles from "./SettingNotificationGroup.module.scss";
 
+// Organizadores sempre recebem; estes são os cargos adicionais.
 const NOTIFY_ROLE_OPTIONS: PillSelectOption<EventRole>[] = [
-  { value: "organizador", label: "Organizador" },
   { value: "administrador", label: "Administrador" },
   { value: "gerente", label: "Gerente" },
-  { value: "avaliador", label: "Avaliador" },
+];
+
+type ReminderName =
+  | "settings.notifications.reminders.beforeStart"
+  | "settings.notifications.reminders.endingSoon"
+  | "settings.notifications.reminders.pendingEvaluations";
+
+const REMINDERS: { name: ReminderName; label: string; description: string }[] = [
+  {
+    name: "settings.notifications.reminders.beforeStart",
+    label: "Lembretes antes do início",
+    description: "Avisa os envolvidos 24 horas antes e a organização e os avaliadores 1 hora antes do início.",
+  },
+  {
+    name: "settings.notifications.reminders.endingSoon",
+    label: "Aviso de que o evento está acabando",
+    description: "Avisa quem ainda tem avaliação pendente, e a organização, pouco antes do fim do evento.",
+  },
+  {
+    name: "settings.notifications.reminders.pendingEvaluations",
+    label: "Lembrete de avaliações pendentes",
+    description: "Lembra o avaliador, no máximo uma vez por dia, das avaliações que ainda não enviou.",
+  },
 ];
 
 const SettingNotificationGroup: React.FC = () => {
-  const { control, watch } = useFormContext<CreateEventFormValues>();
-
-  const emailOnMemberJoined = watch(
-    "settings.notifications.emailOnMemberJoined",
-  );
-  const emailOnProjectFinalized = watch(
-    "settings.notifications.emailOnProjectFinalized",
-  );
-  const notifyRolesActive = emailOnMemberJoined || emailOnProjectFinalized;
+  const { control } = useFormContext<CreateEventFormValues>();
 
   return (
     <ContentGroup
       title="Notificações"
       groupIcon={<MdNotifications size={20} />}
     >
-      <Controller
-        control={control}
-        name="settings.notifications.emailOnMemberJoined"
-        defaultValue={false}
-        render={({ field }) => (
-          <CustomControlRow
-            id="settings.notifications.emailOnMemberJoined"
-            label="Alertar equipe ao entrar novo membro"
-            description="Os papéis selecionados abaixo recebem email quando um usuário entra no evento."
-            control={
-              <MuiSwitchButton
-                id={field.name}
-                name={field.name}
-                checked={!!field.value}
-                onChange={(_, checked) => field.onChange(checked)}
-                size="small"
-                aria-label="Alertar equipe ao entrar novo membro"
-              />
-            }
-            hasDivider
-          />
-        )}
-      />
-
-      <Controller
-        control={control}
-        name="settings.notifications.emailOnProjectFinalized"
-        defaultValue={false}
-        render={({ field }) => (
-          <CustomControlRow
-            id="settings.notifications.emailOnProjectFinalized"
-            label="Alertar equipe ao finalizar projeto"
-            description="Os papéis selecionados abaixo recebem email quando um projeto é totalmente avaliado (todas as avaliações concluídas)."
-            control={
-              <MuiSwitchButton
-                id={field.name}
-                name={field.name}
-                checked={!!field.value}
-                onChange={(_, checked) => field.onChange(checked)}
-                size="small"
-                aria-label="Alertar equipe ao finalizar projeto"
-              />
-            }
-            hasDivider
-          />
-        )}
-      />
+      {REMINDERS.map(({ name, label, description }) => (
+        <Controller
+          key={name}
+          control={control}
+          name={name}
+          defaultValue
+          render={({ field }) => (
+            <CustomControlRow
+              id={name}
+              label={label}
+              description={description}
+              control={
+                <MuiSwitchButton
+                  id={field.name}
+                  name={field.name}
+                  checked={field.value !== false}
+                  onChange={(_, checked) => field.onChange(checked)}
+                  size="small"
+                  aria-label={label}
+                />
+              }
+              hasDivider
+            />
+          )}
+        />
+      ))}
 
       <Controller
         control={control}
@@ -88,8 +81,8 @@ const SettingNotificationGroup: React.FC = () => {
         render={({ field }) => (
           <CustomControlRow
             id="settings.notifications.notifyRoles"
-            label="Papéis que recebem alertas"
-            description="Selecione quais papéis devem receber os alertas operacionais configurados acima."
+            label="Cargos que recebem alertas"
+            description="Além dos organizadores, estes cargos recebem os avisos de gestão do evento (início, falta pouco para acabar e encerramento)."
             className={styles.notifyRolesControlRow}
             control={
               <PillSelectGroup<EventRole>
@@ -99,7 +92,6 @@ const SettingNotificationGroup: React.FC = () => {
                 onChangeMultiple={field.onChange}
                 variant="default"
                 size="md"
-                disabled={!notifyRolesActive}
               />
             }
           />

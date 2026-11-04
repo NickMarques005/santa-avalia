@@ -43,7 +43,7 @@ export function getResourceItemActions(
     });
   }
 
-  if (canManageResources) {
+  if (canManageResources && row.manageable !== false) {
     actions[actions.length - 1] = {
       ...actions[actions.length - 1],
       hasBottomDivider: true,

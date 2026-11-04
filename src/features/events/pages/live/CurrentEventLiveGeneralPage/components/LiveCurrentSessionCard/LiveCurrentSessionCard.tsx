@@ -1,117 +1,217 @@
 import React from "react";
-import { TbActivity, TbClock, TbMapPin, TbPresentation } from "react-icons/tb";
-import GenericProgressBar from "@/shared/components/feedback/progress-bar/GenericProgressBar";
-import { formatLiveTimeRange } from "@/features/events/helpers/live/formatLiveClock";
-import type { Occurrence } from "@/shared/types/features/period/period.types";
+import { TbArrowRight, TbClipboardCheck } from "react-icons/tb";
+import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
+import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
+import { computeLiveSessionOverview } from "@/features/events/helpers/live/computeLiveSessionOverview";
+import {
+  formatSessionDayLabel,
+  formatSessionTime,
+} from "@/features/events/helpers/live/formatSessionIdle";
+import {
+  getUpcomingSessions,
+  resolveSessionIdleState,
+} from "@/features/events/helpers/live/resolveSessionIdleState";
+import type { OccurrenceEvaluationGroup } from "@/features/events/types/event.live.evaluation.types";
 import type { LiveSessionOverview } from "@/features/events/types/event.live.overview.types";
+import HorizontalScrollSlider from "@/shared/components/media/slider/HorizontalScrollSlider/HorizontalScrollSlider";
+import LiveSessionHero from "../LiveSessionHero/LiveSessionHero";
 import LiveSessionProjectChip from "../LiveSessionProjectChip/LiveSessionProjectChip";
+import SessionIdleBanner from "../SessionIdleBanner/SessionIdleBanner";
 import styles from "./LiveCurrentSessionCard.module.scss";
 
+const MAX_UPCOMING_SESSIONS = 3;
+
 interface LiveCurrentSessionCardProps {
+  eventId: string;
   session: LiveSessionOverview | null;
-  nextOccurrence: Occurrence | null;
+  // sessões do evento (sem o bucket "sem sessão"); alimentam o estado sem sessão ao vivo
+  groups: OccurrenceEvaluationGroup[];
   isLoading: boolean;
 }
 
-// Feito do zero (não usa PageSectionCard) porque o header colorido e a
-// estrutura de corpo são próprios desta seção — tipografia e espaçamentos
-// seguem o PageSectionCard pra não destoar do restante da página.
-const LiveCurrentSessionCard: React.FC<LiveCurrentSessionCardProps> = ({ session, nextOccurrence, isLoading }) => {
-  const renderBody = () => {
-    if (isLoading) {
-      return (
-        <div className={styles.skeletonBody} aria-busy="true">
-          <div className={styles.skeletonLine} style={{ width: "45%" }} />
-          <div className={styles.skeletonLine} style={{ width: "30%" }} />
-          <div className={styles.skeletonBlock} />
-        </div>
-      );
-    }
+const LiveCurrentSessionCard: React.FC<LiveCurrentSessionCardProps> = ({
+  eventId,
+  session,
+  groups,
+  isLoading,
+}) => {
+  const { event } = useCurrentEventLive();
+  const { navigateToEventLiveSub, navigateToEventEditSub } =
+    useEventNavigation();
 
-    if (!session) {
-      const nextTitle = nextOccurrence?.meta?.title;
+  const renderIdleBody = () => {
+    const now = new Date();
+    const timezone = event?.period?.timezone;
+    const sessions = groups.map((group) => group.occurrence);
+    // Sem próxima sessão: recap das últimas realizadas (altura limitada, não cresce com o card ao lado).
+    const isRecap = resolveSessionIdleState(sessions, now) === "finished_all";
+    const upcoming = (
+      isRecap
+        ? sessions
+            .filter((s) => s.status !== "cancelled" && s.status !== "superseded")
+            .sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt))
+        : getUpcomingSessions(sessions, now)
+    ).slice(0, MAX_UPCOMING_SESSIONS);
+
+    if (upcoming.length === 0) {
       return (
-        <div className={styles.emptyState}>
-          <span className={styles.emptyIcon}>
-            <TbPresentation size={26} />
-          </span>
-          <p className={styles.emptyTitle}>Nenhuma sessão em andamento</p>
+        <div className={styles.body}>
           <p className={styles.emptyText}>
-            {nextOccurrence
-              ? `Próxima sessão${nextTitle ? `: ${nextTitle}` : ""} às ${formatLiveTimeRange(
-                  nextOccurrence.startsAt,
-                  nextOccurrence.endsAt,
-                )}.`
-              : "Não há mais sessões programadas para hoje."}
+            Nenhuma sessão foi cadastrada para este evento.
           </p>
         </div>
       );
     }
 
-    const { occurrence, projects, totalProjects, completedProjects, totalEvaluations, completedEvaluations } = session;
-    const meta = occurrence.meta;
-    const progress = totalProjects > 0 ? (completedProjects / totalProjects) * 100 : 0;
+    const groupByOccurrence = new Map(
+      groups.map((group) => [group.occurrence.id, group]),
+    );
 
     return (
       <div className={styles.body}>
-        <div className={styles.sessionInfo}>
-          <span className={styles.thumb} aria-hidden="true">
-            <TbPresentation size={30} />
-          </span>
-          <div className={styles.sessionText}>
-            <h4 className={styles.sessionTitle}>{meta?.title ?? "Sessão em andamento"}</h4>
-            <div className={styles.metaRow}>
-              <span className={styles.metaItem}>
-                <TbClock size={15} />
-                {formatLiveTimeRange(occurrence.startsAt, occurrence.endsAt)}
-              </span>
-              {(meta?.location || meta?.isVirtual) && (
-                <span className={styles.metaItem}>
-                  <TbMapPin size={15} />
-                  {meta.isVirtual ? "Online" : meta.location}
-                </span>
-              )}
-            </div>
-          </div>
+        <div className={styles.projectsBlock}>
+          <p className={styles.blockLabel}>
+            {isRecap ? "Sessões realizadas" : "Próximas sessões"}
+          </p>
+          <ul className={styles.upcomingList}>
+            {upcoming.map((occurrence) => {
+              const group = groupByOccurrence.get(occurrence.id);
+              const projectCount = group?.projects.length ?? 0;
+              const overview = group ? computeLiveSessionOverview(group) : null;
+              return (
+                <li key={occurrence.id} className={styles.upcomingItem}>
+                  <span className={styles.upcomingTime}>
+                    {formatSessionDayLabel(occurrence.startsAt, now, timezone)}{" "}
+                    · {formatSessionTime(occurrence.startsAt, timezone)}
+                  </span>
+                  <span className={styles.upcomingTitle}>
+                    {occurrence.meta?.title ?? "Sessão"}
+                  </span>
+                  <span className={styles.upcomingProjects}>
+                    {isRecap && overview
+                      ? `${overview.completedEvaluations}/${overview.totalEvaluations} avaliações`
+                      : `${projectCount} ${projectCount === 1 ? "projeto" : "projetos"}`}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
+        <footer className={styles.footer}>
+          <button
+            type="button"
+            className={styles.footerLink}
+            onClick={() => navigateToEventLiveSub(eventId, "SESSIONS")}
+          >
+            Ver todas as sessões
+            <TbArrowRight size={16} aria-hidden="true" />
+          </button>
+        </footer>
+      </div>
+    );
+  };
+
+  const renderIdleHero = () => {
+    const now = new Date();
+    const sessions = groups.map((group) => group.occurrence);
+    return (
+      <SessionIdleBanner
+        state={resolveSessionIdleState(sessions, now)}
+        nextSession={getUpcomingSessions(sessions, now)[0] ?? null}
+        stats={{
+          totalSessions: sessions.length,
+          completedEvaluations: groups.reduce(
+            (total, group) =>
+              total + computeLiveSessionOverview(group).completedEvaluations,
+            0,
+          ),
+        }}
+        canManageSessions={event?.permissions.canManageResources === true}
+        timezone={event?.period?.timezone}
+        onViewSession={() => navigateToEventLiveSub(eventId, "SESSIONS")}
+        onViewResults={() => navigateToEventLiveSub(eventId, "EVALUATIONS")}
+        onCreateSession={() => navigateToEventEditSub(eventId, "SESSIONS")}
+      />
+    );
+  };
+
+  const renderBody = () => {
+    if (isLoading) {
+      return (
+        <div className={styles.skeletonBody} aria-busy="true">
+          <div className={styles.skeletonLine} style={{ width: "40%" }} />
+          <div className={styles.skeletonBlock} />
+        </div>
+      );
+    }
+
+    if (!session) return renderIdleBody();
+
+    const {
+      projects,
+      totalProjects,
+      completedProjects,
+      totalEvaluations,
+      completedEvaluations,
+    } = session;
+
+    return (
+      <div className={styles.body}>
         <div className={styles.projectsBlock}>
           <p className={styles.blockLabel}>Projetos atribuídos a esta sessão</p>
           {projects.length > 0 ? (
-            <ul className={styles.projectGrid}>
-              {projects.map((project) => (
-                <LiveSessionProjectChip key={project.projectId} project={project} />
-              ))}
-            </ul>
+            <HorizontalScrollSlider>
+              <ul className={styles.projectTrack}>
+                {projects.map((project) => (
+                  <LiveSessionProjectChip
+                    key={project.projectId}
+                    project={project}
+                  />
+                ))}
+              </ul>
+            </HorizontalScrollSlider>
           ) : (
-            <p className={styles.emptyText}>Nenhum vínculo de avaliação foi designado a esta sessão.</p>
+            <p className={styles.emptyText}>
+              Nenhum vínculo de avaliação foi designado a esta sessão.
+            </p>
           )}
         </div>
 
-        <div className={styles.progressBlock}>
-          <GenericProgressBar progress={progress} height={8} color="#14b8a6" animated />
-          <div className={styles.progressCaption}>
-            <span>
-              {completedProjects} de {totalProjects} {totalProjects === 1 ? "projeto avaliado" : "projetos avaliados"}{" "}
-              nesta sessão
+        <footer className={styles.footer}>
+          <span className={styles.footerSummary}>
+            <span className={styles.footerIcon} aria-hidden="true">
+              <TbClipboardCheck size={18} />
             </span>
-            <span className={styles.progressEvaluations}>
-              {completedEvaluations}/{totalEvaluations} avaliações
-            </span>
-          </div>
-        </div>
+            {completedProjects} de {totalProjects}{" "}
+            {totalProjects === 1 ? "projeto avaliado" : "projetos avaliados"}{" "}
+            nesta sessão
+          </span>
+          <span className={styles.footerEvaluations}>
+            {completedEvaluations}/{totalEvaluations} avaliações
+          </span>
+          <button
+            type="button"
+            className={styles.footerLink}
+            onClick={() => navigateToEventLiveSub(eventId, "PROJECTS")}
+          >
+            Ver todos os projetos
+            <TbArrowRight size={16} aria-hidden="true" />
+          </button>
+        </footer>
       </div>
     );
   };
 
   return (
     <section className={styles.card}>
-      <header className={styles.head}>
-        <span className={styles.headIcon}>
-          <TbActivity size={22} />
-        </span>
-        <h3 className={styles.headTitle}>Sessão Atual</h3>
-      </header>
+      {isLoading ? (
+        <div className={styles.heroSkeleton} aria-hidden="true" />
+      ) : session ? (
+        <LiveSessionHero occurrence={session.occurrence} />
+      ) : (
+        renderIdleHero()
+      )}
       {renderBody()}
     </section>
   );

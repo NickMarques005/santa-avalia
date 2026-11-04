@@ -8,6 +8,9 @@ import { FormBuilderThemeProvider } from "@/features/form-builder/contexts/FormB
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useSocket } from "@/app/contexts/global/app/realtime/SocketContext";
 import ViewFormStructure from "@/features/form-builder/components/ViewFormStructure";
+import { CollaborationEnabledProvider } from "@/shared/hooks/collaboration/CollaborationEnabledContext";
+import { isPresenceEnabled } from "@/features/events/helpers/presenceSetting.helper";
+import { setEventDefaultQuestionsRequiredOverride } from "@/app/stores/form-builder/helpers/formGlobalSettingsCache.helpers";
 
 // Só deixa o editor (BuilderWorkspaceRoutes) e o preview real
 // (FormPreviewRoutes) abrirem pro dono do form. Quem não é dono nunca edita
@@ -52,13 +55,33 @@ const CurrentFormAccessGate = () => {
   return isOwner ? <Outlet /> : <ViewFormStructure />;
 };
 
+// Configurações do EVENTO que valem enquanto um formulário dele está aberto no builder (ausente = vale o pessoal/ligado;
+// form avulso nunca tem; enquanto o evento não carregou vale o padrão):
+// - `collaboration.presence.formBuilder`: presença de colaboração;
+// - `formBuilder.defaultQuestionsRequired`: padrão de "obrigatória" das perguntas novas.
+const BuilderEventSettingsGate = ({ children }: { children: React.ReactNode }) => {
+  const { currentForm, relatedEvent } = useCurrentBuildForm();
+  const isEventForm = currentForm?.type === "event";
+  const presenceEnabled = !isEventForm || isPresenceEnabled(relatedEvent?.settings, "formBuilder");
+  const questionsRequired = isEventForm ? relatedEvent?.settings?.formBuilder?.defaultQuestionsRequired : null;
+
+  useEffect(() => {
+    setEventDefaultQuestionsRequiredOverride(questionsRequired ?? null);
+    return () => setEventDefaultQuestionsRequiredOverride(null);
+  }, [questionsRequired]);
+
+  return <CollaborationEnabledProvider value={presenceEnabled}>{children}</CollaborationEnabledProvider>;
+};
+
 // Estrutura base do formulário atual compartilhada entre Workspace e Preview
 const CurrentFormStructure = () => {
   return (
     <CurrentBuildFormProvider>
-      <FormBuilderThemeProvider>
-        <CurrentFormAccessGate />
-      </FormBuilderThemeProvider>
+      <BuilderEventSettingsGate>
+        <FormBuilderThemeProvider>
+          <CurrentFormAccessGate />
+        </FormBuilderThemeProvider>
+      </BuilderEventSettingsGate>
     </CurrentBuildFormProvider>
   );
 };

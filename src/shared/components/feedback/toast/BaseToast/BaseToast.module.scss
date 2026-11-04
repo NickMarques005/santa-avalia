@@ -10,7 +10,23 @@
   }
 }
 
+// Entrada em CSS (e não em framer-motion): o framer anima opacity via Web
+// Animations API e y/scale em JS, e entre o fim da animação nativa e o commit do
+// valor final aparecia um frame com opacity:0 — a "piscada" no fim da entrada.
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .toastContainer {
+  animation: toastEnter 0.35s cubic-bezier(0.21, 1.02, 0.73, 1) backwards;
   display: flex;
   flex-direction: column;
   border-radius: 12px;

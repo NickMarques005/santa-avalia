@@ -282,7 +282,7 @@ const SlotRow: React.FC<SlotRowProps> = ({
                       <MuiTimePicker
                         value={slot.startTime}
                         onChange={handleStartTimeChange}
-                        minutesStep={15}
+                        minutesStep={1}
                         textFieldSx={
                           isMobileDown ? { width: "100%" } : { width: 120 }
                         }
@@ -293,7 +293,7 @@ const SlotRow: React.FC<SlotRowProps> = ({
                       <MuiTimePicker
                         value={slot.endTime}
                         onChange={handleEndTimeChange}
-                        minutesStep={15}
+                        minutesStep={1}
                         textFieldSx={
                           isMobileDown ? { width: "100%" } : { width: 120 }
                         }

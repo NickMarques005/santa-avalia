@@ -5,7 +5,7 @@ import FloatingPanelHeader from "@/shared/components/overlay/floating-panel/Floa
 import FloatingPanelContent from "@/shared/components/overlay/floating-panel/FloatingPanelContent";
 import FloatingPanelFooter from "@/shared/components/overlay/floating-panel/FloatingPanelFooter";
 import Button from "@/shared/components/controls/toggle/button/Button";
-import { XLSX_THEME_LIST } from "@/shared/lib/export/themes/xlsxThemes";
+import ExportThemeSelector from "../ExportThemeSelector";
 import type { ChooseExportThemeFloatingPanelProps } from "./types";
 import styles from "./ChooseExportThemeFloatingPanel.module.scss";
 import { XlsxThemeId } from "@/shared/lib/export/types";
@@ -43,64 +43,7 @@ const ChooseExportThemeFloatingPanel: React.FC<
 
       <FloatingPanelContent>
         <div className={styles.body}>
-          <div className={styles.themeGrid}>
-            {XLSX_THEME_LIST.map((theme) => (
-              <button
-                key={theme.id}
-                type="button"
-                style={{ "--theme-pill-color": theme.previewColor } as React.CSSProperties}
-                className={`${styles.themeOption} ${selected === theme.id ? styles.themeOptionActive : ""}`}
-                onClick={() => setSelected(theme.id)}
-                disabled={isExporting}
-                aria-pressed={selected === theme.id}
-              >
-                <span
-                  className={styles.themePreview}
-                  style={{ background: theme.previewColor }}
-                  aria-hidden
-                />
-                <span className={styles.themeLabel}>{theme.label}</span>
-              </button>
-            ))}
-          </div>
-
-          {/* Preview visual da linha de cabeçalho */}
-          <div className={styles.previewBlock}>
-            <div
-              className={styles.previewHeader}
-              style={{
-                background: `#${XLSX_THEME_LIST.find((t) => t.id === selected)?.headerBg ?? "374151"}`,
-                color: `#${XLSX_THEME_LIST.find((t) => t.id === selected)?.headerText ?? "FFFFFF"}`,
-              }}
-            >
-              <span>Nome</span>
-              <span>E-mail</span>
-              <span>Cargo</span>
-              <span>Status</span>
-            </div>
-            <div
-              className={styles.previewRow}
-              style={{
-                background: "#FFFFFF",
-              }}
-            >
-              <span>Usuário 1</span>
-              <span>usuario001@email.com</span>
-              <span>Avaliador</span>
-              <span>Ativo</span>
-            </div>
-            <div
-              className={styles.previewRow}
-              style={{
-                background: `#${XLSX_THEME_LIST.find((t) => t.id === selected)?.rowAltBg ?? "F9FAFB"}`,
-              }}
-            >
-              <span>Usuário 2</span>
-              <span>usuario002@email.com</span>
-              <span>Admin</span>
-              <span>Ativo</span>
-            </div>
-          </div>
+          <ExportThemeSelector value={selected} onChange={(theme) => setSelected(theme ?? "none")} disabled={isExporting} />
         </div>
       </FloatingPanelContent>
 

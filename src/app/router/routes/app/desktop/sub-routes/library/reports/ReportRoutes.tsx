@@ -5,6 +5,7 @@ import ProtectedUserRoleRouteWrapper from "@/app/router/routes/protected/Protect
 
 const ReportsStructure = lazy(() => import("@/features/desktop/subfeatures/library/reports/components/ReportsStructure/ReportsStructure"));
 const ReportsOverviewPage = lazy(() => import("@/features/desktop/subfeatures/library/reports/pages/ReportsOverviewPage"));
+const CreateReportPage = lazy(() => import("@/features/desktop/subfeatures/library/reports/pages/CreateReportPage"));
 const ReportDetailsPage = lazy(() => import("@/features/desktop/subfeatures/library/reports/pages/ReportDetailsPage"));
 
 const ReportsRoutes: RouteObject[] = [
@@ -17,6 +18,7 @@ const ReportsRoutes: RouteObject[] = [
     ),
     children: [
       { index: true, element: <ReportsOverviewPage /> },
+      { path: "criar", element: <CreateReportPage /> },
       { path: ":reportId", element: <ReportDetailsPage /> },
     ],
   },

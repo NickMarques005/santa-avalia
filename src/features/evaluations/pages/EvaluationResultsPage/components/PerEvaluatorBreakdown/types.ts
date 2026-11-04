@@ -1,14 +1,14 @@
-import { Evaluation } from "@/features/evaluations/types/evaluation.types";
-import { OutlierFlag } from "@/features/evaluations/types/evaluation.consolidation.types";
+import { ConsolidatedEntry } from "@/features/evaluations/types/evaluation.consolidation.types";
 
 export interface PerEvaluatorBreakdownProps {
-  evaluations: Evaluation[];
-  outliers: OutlierFlag[];
+  // Cada avaliação concluída do vínculo/round, já com nome, nota, desvio, peso, outlier e descarte (vem do servidor).
+  entries: ConsolidatedEntry[];
   maxScore: number;
-  evaluatorName: (evaluatorId: string) => string;
-  evaluatorAvatar: (evaluatorId: string) => string | undefined;
-  evaluatorRole: (evaluatorId: string) => string | undefined;
-  onToggleDiscard: (evaluationId: string, discarded: boolean) => void;
+  // false = formulário sem nota: a lista mostra só quem avaliou e o feedback.
+  hasGrade?: boolean;
+  // Descartar/restaurar só vale com o evento em andamento ou encerrado — fora disso o botão some.
+  canToggleDiscard?: boolean;
+  onToggleDiscard: (entry: ConsolidatedEntry, discarded: boolean) => void;
   onViewDetails: (evaluationId: string) => void;
   pendingEvaluationId?: string | null;
 }

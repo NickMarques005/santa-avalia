@@ -11,19 +11,23 @@ const MissionSection = () => {
           <div className={styles.missionText}>
             <div className={styles.titleContainer}>
               <h1 className={styles.sectionTitle}>Nossa Missão</h1>
-              {/* Gradient via CSS mask-image — IconType não suporta gradient, aplicamos via wrapper */}
-              <span
-                className={styles.gradientIcon}
-                style={{
-                  display: "inline-flex",
-                  background: "linear-gradient(135deg, #fd91a3ff 0%, #fba9e6ff 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
-                <TbTargetArrow size={30} color="currentColor" />
-              </span>
+              {/* IconType não suporta gradient em CSS; o gradiente (igual ao do título) entra via <linearGradient> no stroke */}
+              <svg width={0} height={0} aria-hidden focusable="false">
+                <defs>
+                  <linearGradient
+                    id="missionIconGradient"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="0"
+                    x2="24"
+                    y2="24"
+                  >
+                    <stop offset="0%" stopColor="#ff657f" />
+                    <stop offset="100%" stopColor="rgb(251, 140, 179)" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <TbTargetArrow size={30} stroke="url(#missionIconGradient)" />
             </div>
             <p className={styles.missionDescription}>
               Simplificar a gestão de eventos acadêmicos, conectando professores,

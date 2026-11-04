@@ -10,6 +10,9 @@ import type { SessionFormAssignmentItem } from "@/features/events/types/edit/ses
 export interface UseSessionsPageDataParams {
   page: number;
   limit: number;
+  // true = lista só as desatualizadas (filtro server-side, vale entre
+  // páginas); ausente = todas.
+  orphaned?: boolean;
 }
 
 // Ponto único de fetch + derivação da página de Sessões. Sessões são
@@ -20,17 +23,18 @@ export interface UseSessionsPageDataParams {
 // necessário completo para a checagem de conflito de drag/move e pros
 // agrupamentos por projeto (board/sidebar), ver
 // progress/RDN-3H-event-sessions.md §6.
-export function useSessionsPageData({ page, limit }: UseSessionsPageDataParams) {
+export function useSessionsPageData({ page, limit, orphaned }: UseSessionsPageDataParams) {
   const { currentEvent } = useCurrentEditEvent();
   const event = currentEvent?.event;
   const eventId = event?.id ?? null;
+  const eventStatus = event?.status;
   const sessionMode = event?.settings?.evaluation?.sessionMode ?? "free";
   // Já carregado junto do evento atual (mesmo objeto usado por sessionMode
   // acima) — sem fetch adicional. Usado pra resolver herança de
   // título/descrição/local/isVirtual (ver resolveSessionDisplayFields.helper.ts).
   const period = event?.period ?? null;
 
-  const sessionsQuery = useListEventSessions({ eventId, page, limit });
+  const sessionsQuery = useListEventSessions({ eventId, page, limit, orphaned });
   const assignmentsQuery = useListAllEventFormAssignments(eventId);
 
   // Identidade estável quando .data ainda é undefined (evita recalcular
@@ -40,6 +44,12 @@ export function useSessionsPageData({ page, limit }: UseSessionsPageDataParams) 
     [sessionsQuery.data],
   );
   const totalSessionsCount = sessionsQuery.data?.total ?? 0;
+  // Contagens do evento INTEIRO (meta.counts) — independem do filtro
+  // `orphaned` desta consulta, ao contrário de `total` acima (que é o total
+  // do que está sendo listado agora).
+  const counts = sessionsQuery.data?.meta?.counts;
+  const totalAllSessions = counts?.total ?? totalSessionsCount;
+  const outdatedCount = counts?.orphaned ?? 0;
   // Usa o limit realmente devolvido pelo backend (meta.limit), não o `limit`
   // pedido — se o backend ignorar/clampar o `limit` da query (ex: fixo em
   // 20/página), o total de páginas ainda fica correto em relação ao que ele
@@ -69,7 +79,8 @@ export function useSessionsPageData({ page, limit }: UseSessionsPageDataParams) 
   }, [assignments]);
 
   // Sessões sem nenhum item designado, calculado sem precisar da lista
-  // completa de sessões: total de sessões (meta da página atual) menos a
+  // completa de sessões: total de sessões do evento (meta.counts — não o total
+  // filtrado, senão ligar "só desatualizadas" mudaria este número) menos a
   // quantidade de sessões distintas que aparecem como currentSessionId em
   // algum FormAssignment (esse sim, buscado por inteiro). Aproximação
   // client-side — se um currentSessionId apontar para uma sessão órfã já
@@ -81,8 +92,8 @@ export function useSessionsPageData({ page, limit }: UseSessionsPageDataParams) 
         .map((a) => a.currentSessionId)
         .filter((id): id is string => !!id),
     );
-    return Math.max(0, totalSessionsCount - occupiedSessionIds.size);
-  }, [assignments, totalSessionsCount]);
+    return Math.max(0, totalAllSessions - occupiedSessionIds.size);
+  }, [assignments, totalAllSessions]);
 
   const unassignedAssignments = useMemo(
     () => getUnassignedFormAssignments(assignments),
@@ -91,6 +102,7 @@ export function useSessionsPageData({ page, limit }: UseSessionsPageDataParams) 
 
   return {
     eventId,
+    eventStatus,
     sessionMode,
     period,
     sessions,
@@ -99,6 +111,10 @@ export function useSessionsPageData({ page, limit }: UseSessionsPageDataParams) 
     assignmentsBySession,
     emptySessionsCount,
     unassignedAssignments,
+    // Evento inteiro (não só o que está listado) — ver `counts` acima.
+    totalSessions: totalAllSessions,
+    outdatedCount,
+    hasSessionCounts: counts !== undefined,
     sessionsPagination: {
       page,
       limit: effectiveLimit,

@@ -1,0 +1,139 @@
+import { useCallback, useMemo } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { TbEyeOff, TbSpeakerphone } from "react-icons/tb";
+import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
+import {
+  liveEventKey,
+  usePublishEventResults,
+  useUnpublishEventResults,
+  type LiveEventQueryData,
+} from "@/features/events/services/live";
+import { mergeLiveLifecycle } from "@/features/events/helpers/live/liveCache.helper";
+import { mergeEventLifecycleEnvelope, type EventDetailQueryData } from "@/features/events/helpers/mergeEventInfoIntoCache";
+import {
+  buildPublishNotes,
+  getPublishResultsBlock,
+  summarizeEventResults,
+} from "@/features/events/helpers/postEventResults.helper";
+import { useGetEventResults } from "@/features/evaluations/services/useGetEventResults.api";
+import { eventResultsKey } from "@/features/evaluations/services/evaluationQueryKeys";
+import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { EventLiveData } from "@/features/events/types/event.live.types";
+import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
+import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
+
+const getErrorMessage = (err: unknown, fallback: string) => (err instanceof Error && err.message ? err.message : fallback);
+
+// Publicar/retirar os resultados do evento encerrado (Fase 6) para quem gerencia o ciclo de vida
+// (`permissions.canManageLifecycle`). Centraliza diálogos, chamadas e atualização do cache; a seção de publicação
+// só renderiza `confirmationProps` (ConfirmationFloatingPanel) e chama `requestPublish`/`requestUnpublish`.
+export function usePostEventPublication(event: EventLiveData) {
+  const { eventId } = useCurrentEventLive();
+  const queryClient = useQueryClient();
+  const { success, error: toastError } = useRequestToast();
+  const publishMutation = usePublishEventResults();
+  const unpublishMutation = useUnpublishEventResults();
+  const { confirmAndRun, confirmationProps } = useConfirmAction();
+
+  const id = eventId ?? "";
+  const lifecycle = event.lifecycle ?? null;
+  const canManage = event.permissions.canManageLifecycle;
+  const publishedAt = event.resultsPublishedAt ?? lifecycle?.resultsPublishedAt ?? null;
+  const isPublished = !!publishedAt;
+
+  // O resumo (ranqueados/sem nota) alimenta o diálogo e a regra "nenhum projeto com nota"; só quem vê o resultado
+  // consolidado o carrega — para os demais o servidor valida (409 `NO_RESULTS_TO_PUBLISH`).
+  const resultsQuery = useGetEventResults(id, { enabled: !!id && canManage && event.permissions.canViewResults });
+  const digest = useMemo(() => (resultsQuery.data ? summarizeEventResults(resultsQuery.data) : null), [resultsQuery.data]);
+
+  const blockedReason = useMemo(
+    () => (canManage ? getPublishResultsBlock({ lifecycle, digest }) : null),
+    [canManage, lifecycle, digest],
+  );
+
+  // Mescla o evento devolvido no cache (UI imediata) e recarrega o resto: `lifecycle` (managers), resultados e listas.
+  const applyUpdate = useCallback(
+    async (updated: AcademicEvent | undefined) => {
+      if (!id) return;
+      await queryClient.cancelQueries({ queryKey: [...liveEventKey(id)], exact: true });
+      if (updated) {
+        queryClient.setQueryData<LiveEventQueryData>([...liveEventKey(id)], (old) => mergeLiveLifecycle(old, updated));
+        queryClient.setQueryData<EventDetailQueryData>(["current-my-event", id], (old) =>
+          mergeEventLifecycleEnvelope(old, updated),
+        );
+      }
+      void queryClient.invalidateQueries({ queryKey: [...liveEventKey(id)] });
+      void queryClient.invalidateQueries({ queryKey: [...eventResultsKey(id)] });
+    },
+    [id, queryClient],
+  );
+
+  const runPublish = useCallback(async () => {
+    try {
+      const response = await publishMutation.mutateAsync({ id });
+      await applyUpdate(response.data);
+      success(`Os resultados de ${event.name} agora estão publicados`, "Resultados publicados");
+    } catch (err) {
+      toastError(getErrorMessage(err, "Erro ao publicar os resultados."));
+    }
+  }, [publishMutation, id, applyUpdate, success, toastError, event.name]);
+
+  const runUnpublish = useCallback(async () => {
+    try {
+      const response = await unpublishMutation.mutateAsync({ id });
+      await applyUpdate(response.data);
+      success("Os resultados deixaram de ser públicos", "Publicação retirada");
+    } catch (err) {
+      toastError(getErrorMessage(err, "Erro ao retirar a publicação dos resultados."));
+    }
+  }, [unpublishMutation, id, applyUpdate, success, toastError]);
+
+  const requestPublish = useCallback(() => {
+    const notes = buildPublishNotes({
+      digest,
+      feedbackVisibleToPublic: event.settings?.evaluation?.feedbackVisibleToPublic === true,
+      anonymousEvaluators: event.settings?.evaluation?.anonymous === true,
+    });
+    void confirmAndRun(runPublish, {
+      title: "Publicar os resultados?",
+      description: (
+        <ul>
+          {notes.map((note) => (
+            <li key={note}>{note}</li>
+          ))}
+        </ul>
+      ),
+      confirmText: "Publicar resultados",
+      cancelText: "Cancelar",
+      icon: TbSpeakerphone,
+      danger: false,
+      keepOpenWhileRunning: true,
+    });
+  }, [digest, event.settings?.evaluation, confirmAndRun, runPublish]);
+
+  const requestUnpublish = useCallback(() => {
+    void confirmAndRun(runUnpublish, {
+      title: "Retirar a publicação dos resultados?",
+      description:
+        "A nota média, o ranking e as avaliações deixam de aparecer na página pública do evento. Quem já recebeu o aviso o mantém. Você pode publicar de novo quando quiser, e descartar ou restaurar avaliações volta a ser permitido.",
+      confirmText: "Retirar publicação",
+      cancelText: "Cancelar",
+      icon: TbEyeOff,
+      danger: true,
+      keepOpenWhileRunning: true,
+    });
+  }, [confirmAndRun, runUnpublish]);
+
+  return {
+    canManage,
+    isPublished,
+    publishedAt,
+    timezone: lifecycle?.timezone ?? null,
+    blockedReason,
+    digest,
+    isPending: publishMutation.isPending || unpublishMutation.isPending,
+    requestPublish,
+    requestUnpublish,
+    confirmationProps,
+  };
+}

@@ -16,15 +16,15 @@ const LatestEvaluationFallback: React.FC<LatestEvaluationFallbackProps> = ({
           title: "Nenhuma avaliação disponível",
           description: "Não há avaliações disponíveis para iniciar no momento.",
         };
+      case "overdue":
+        return {
+          title: "Nenhuma avaliação atrasada",
+          description: "Você não possui avaliações atrasadas.",
+        };
       case "in_progress":
         return {
           title: "Nenhuma avaliação em progresso",
           description: "Você não possui avaliações em andamento.",
-        };
-      case "paused":
-        return {
-          title: "Nenhuma avaliação pausada",
-          description: "Não há avaliações pausadas.",
         };
       case "completed":
         return {

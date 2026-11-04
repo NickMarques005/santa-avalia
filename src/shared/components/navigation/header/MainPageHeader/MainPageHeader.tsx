@@ -47,6 +47,7 @@ const MainPageHeader: React.FC<MainPageHeaderProps> = ({
   accountData,
   headerBadges,
   scrollContainerRef,
+  leadingActions,
 }) => {
   const { isVisible, handleInteraction, headerRef } = useMainPageHeader();
   const { navigateToMainRoot } = useMainNavigation();
@@ -205,6 +206,7 @@ const MainPageHeader: React.FC<MainPageHeaderProps> = ({
                   </div>
 
                   <div className={styles.right}>
+                    {leadingActions}
                     {accountData ? (
                       <UserNavigationContainer
                         variant={"glass"}

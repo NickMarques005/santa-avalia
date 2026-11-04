@@ -4,6 +4,7 @@ import { isUserOrganizerInEvent } from "@/shared/utils/permissions/eventOrganize
 import { getEffectiveEventPermission } from "@/shared/utils/permissions/getEffectiveEventPermission";
 import type { AcademicEvent } from "@/features/events/types/event.types";
 import type { EventRole } from "@/features/events/types/event.structure.types";
+import { isEventClosedStatus, isEventStartedStatus } from "@/features/events/helpers/eventStatusHandler";
 
 export interface UseEventManagementPermissionsResult {
   isOrganizer: boolean;
@@ -18,6 +19,7 @@ export interface UseEventManagementPermissionsResult {
   canInviteGuests: boolean;
   canExportData: boolean;
   canManageSessions: boolean;
+  canEditSessionStructure: boolean;
   canGenerateReports: boolean;
   hasAnyManagementAccess: boolean;
 }
@@ -63,10 +65,14 @@ export function useEventManagementPermissions(
       eventRoleOverrides: event?.settings?.roles,
     });
 
-    const canManageResources = getEffectiveEventPermission(role, "canManageResources", {
-      isOrganizer,
-      eventRoleOverrides: event?.settings?.roles,
-    });
+    // Evento encerrado/cancelado: criar, importar, editar ou excluir projetos, formulários e
+    // disciplinas deixa de ser possível pra todos (o backend também recusa) — só relatórios restam.
+    const canManageResources =
+      !isEventClosedStatus(event?.status) &&
+      getEffectiveEventPermission(role, "canManageResources", {
+        isOrganizer,
+        eventRoleOverrides: event?.settings?.roles,
+      });
 
     const canInviteGuests = getEffectiveEventPermission(role, "canInviteGuests", {
       isOrganizer,
@@ -78,10 +84,16 @@ export function useEventManagementPermissions(
       eventRoleOverrides: event?.settings?.roles,
     });
 
-    const canManageSessions = getEffectiveEventPermission(role, "canManageSessions", {
-      isOrganizer,
-      eventRoleOverrides: event?.settings?.roles,
-    });
+    // Evento encerrado/cancelado: sessões só pra consulta (o backend também recusa).
+    const canManageSessions =
+      !isEventClosedStatus(event?.status) &&
+      getEffectiveEventPermission(role, "canManageSessions", {
+        isOrganizer,
+        eventRoleOverrides: event?.settings?.roles,
+      });
+    // Vínculos entre sessões e formulários/projetos só mudam antes do evento começar — depois, mexer neles
+    // alteraria o que os avaliadores já estão fazendo. Nome, descrição e local seguem editáveis até o fim.
+    const canEditSessionStructure = canManageSessions && !isEventStartedStatus(event?.status);
 
     const canGenerateReports = getEffectiveEventPermission(role, "canGenerateReports", {
       isOrganizer,
@@ -101,6 +113,7 @@ export function useEventManagementPermissions(
       canInviteGuests,
       canExportData,
       canManageSessions,
+      canEditSessionStructure,
       canGenerateReports,
       hasAnyManagementAccess: canDuplicate || canArchive || canDelete,
     };

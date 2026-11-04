@@ -20,14 +20,27 @@ import {
   type EventDetailQueryData,
 } from "@/features/events/helpers/mergeEventInfoIntoCache";
 import { getLifecycleToastMessage } from "@/features/events/helpers/eventLifecycleToast.helper";
+import { claimEventProgressToast } from "@/features/events/helpers/eventProgressToast.helper";
 import type { EventSocketUpdatePayload } from "@/features/events/types/event.update.types";
 import { eventPublishReadinessKey } from "@/features/events/services/useGetEventPublishReadiness.api";
+import type { EventProgressApiResponse } from "@/features/events/services/useGetEventProgress.api";
+import { eventGeneralKey } from "@/features/events/services/useGetEventGeneral.api";
+import { eventEvaluationsKey } from "@/features/evaluations/services/evaluationQueryKeys";
 import type { EventPresenceUpdatePayload } from "@/features/events/types/event.presence.types";
 import type { EventCompactMember } from "@/features/events/types/event.view.types";
 import { EditEventSocketContext } from "./EditEventSocketContext";
 import { EditEventSocketProviderProps } from "./types";
 
 const EMPTY_PRESENCE = { onlineCount: 0, onlineMembers: [] as EventCompactMember[] };
+
+// Mudanças de avaliação que alteram a nota consolidada (ranking, nota do projeto, consolidação de um vínculo).
+const CONSOLIDATION_AFFECTING_SUBTYPES: ReadonlySet<string> = new Set([
+  "evaluation_submitted",
+  "evaluation_reopened",
+  "evaluation_discarded",
+  "evaluation_discard_restored",
+]);
+const EVALUATION_REFRESH_WINDOW_MS = 1500;
 
 // Assina a room event:{id} (kind:"info"/"lifecycle"/"settings"/"member"/
 // "resource"/"task" — só "activity" do contrato ainda não tem emissor),
@@ -44,7 +57,7 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
   const { mainTaskCompleted, phaseCompleted } = useTaskToast();
   const queryClient = useQueryClient();
   const { currentEvent } = useCurrentEditEvent();
-  const { navigateToEventsRoot } = useEventNavigation();
+  const { navigateToEventsRoot, navigateToEventEditRoot } = useEventNavigation();
   const eventId = currentEvent?.event?.id;
   const [presence, setPresence] = useState(EMPTY_PRESENCE);
   const [isPresenceReady, setIsPresenceReady] = useState(false);
@@ -52,9 +65,9 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
   // success/navigateToEventsRoot são recriados a cada render (não são
   // memoizados nos hooks de origem) — mantê-los fora das deps do efeito
   // abaixo evita re-inscrever no socket (e zerar a presença) a cada render.
-  const latestRef = useRef({ success, routeSuccess, navigateToEventsRoot, mainTaskCompleted, phaseCompleted });
+  const latestRef = useRef({ success, routeSuccess, navigateToEventsRoot, navigateToEventEditRoot, mainTaskCompleted, phaseCompleted });
   useEffect(() => {
-    latestRef.current = { success, routeSuccess, navigateToEventsRoot, mainTaskCompleted, phaseCompleted };
+    latestRef.current = { success, routeSuccess, navigateToEventsRoot, navigateToEventEditRoot, mainTaskCompleted, phaseCompleted };
   });
 
   useEffect(() => {
@@ -64,6 +77,29 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
     // enquanto o primeiro snapshot do novo ainda não chegou
     setPresence(EMPTY_PRESENCE);
     setIsPresenceReady(false);
+
+    // Avaliações mudam em rajada (autosave de vários avaliadores): junta tudo numa atualização só. Autosave NÃO mexe na
+    // nota consolidada — só envio/reabertura/descarte/restauração refazem ranking e consolidação.
+    let evaluationsTimer: ReturnType<typeof setTimeout> | null = null;
+    let evaluationsAffectResults = false;
+    const scheduleEvaluationsRefresh = (affectsResults: boolean) => {
+      evaluationsAffectResults = evaluationsAffectResults || affectsResults;
+      if (evaluationsTimer) return;
+      evaluationsTimer = setTimeout(() => {
+        evaluationsTimer = null;
+        queryClient.invalidateQueries({ queryKey: [...eventEvaluationsKey(eventId)] });
+        if (evaluationsAffectResults) {
+          queryClient.invalidateQueries({
+            predicate: ({ queryKey }) =>
+              queryKey[0] === "events" &&
+              queryKey[1] === eventId &&
+              (queryKey[2] === "results" ||
+                (queryKey[2] === "projects" && (queryKey[4] === "consolidated" || queryKey[4] === "result"))),
+          });
+        }
+        evaluationsAffectResults = false;
+      }, EVALUATION_REFRESH_WINDOW_MS);
+    };
 
     const subscribe = () => socket.emit("subscribeEvent", eventId);
     // rooms não sobrevivem a reconexão — reinscreve sempre que o socket reconectar
@@ -83,7 +119,7 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
     const handleUpdate = (payload: EventSocketUpdatePayload) => {
       if (payload.eventId !== eventId) return;
 
-      const { success, routeSuccess, navigateToEventsRoot, mainTaskCompleted, phaseCompleted } = latestRef.current;
+      const { success, routeSuccess, navigateToEventsRoot, navigateToEventEditRoot, mainTaskCompleted, phaseCompleted } = latestRef.current;
 
       // A prontidão de publicação (blockers/warnings, calculada no backend) depende do período/info,
       // membros, settings e dos recursos (projetos/forms/vínculos/sessões) — qualquer mudança feita
@@ -97,6 +133,13 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
         (payload.kind === "resource" && payload.resourceType !== "task");
       if (affectsReadiness) {
         queryClient.invalidateQueries({ queryKey: eventPublishReadinessKey(eventId) });
+      }
+
+      // A aba Geral (contagens/variação, distribuição de projetos, tarefas pendentes) depende de membros e de
+      // qualquer recurso — inclusive as tarefas manuais, que a prontidão ignora. Mesmo motivo de ficar antes do
+      // descarte por `updatedAt`: é um refetch barato e não pode ficar defasado.
+      if (payload.kind === "member" || payload.kind === "resource") {
+        queryClient.invalidateQueries({ queryKey: eventGeneralKey(eventId) });
       }
 
       const cachedById = queryClient.getQueryData<EventDetailQueryData>([
@@ -141,6 +184,13 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
           );
           // Prontidão de publicação/agenda mudam com publish/unpublish/start — refaz a checagem.
           queryClient.invalidateQueries({ queryKey: eventPublishReadinessKey(eventId) });
+          // Encerrar finaliza as avaliações abertas (`not_evaluated`) e congela o resultado (o servidor só emite
+          // `completed` depois de congelar): listas, ranking e consolidação são refeitos, com o debounce de sempre.
+          if (payload.subType === "closed") scheduleEvaluationsRefresh(true);
+          // Publicar/retirar os resultados (Fase 6) muda o selo do ranking e libera/bloqueia descartar avaliações.
+          if (payload.subType === "results_published" || payload.subType === "results_unpublished") {
+            scheduleEvaluationsRefresh(true);
+          }
 
           // started/completed vêm do agendador ("system") e valem para TODOS, inclusive quem estava
           // com a página aberta; as demais são ações de um membro — o autor já tem a confirmação da
@@ -295,6 +345,9 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
                 });
               }
               break;
+            case "evaluation":
+              scheduleEvaluationsRefresh(CONSOLIDATION_AFFECTING_SUBTYPES.has(payload.subType));
+              break;
             case "session":
               // Mesmo padrão de invalidação ampla de form_assignment: os 3
               // sub-tipos (session_updated/session_assignment_changed/
@@ -326,22 +379,45 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
           // dispara toast pra todo mundo online no evento, inclusive quem
           // disparou a ação (raro/significativo por evento, não CRUD de
           // alta frequência — mesmo raciocínio de kind:"lifecycle").
+          // Lido antes do invalidate: o cache ainda é o estado de antes da tarefa,
+          // então a contagem do toast soma a tarefa nova por cima.
+          const cachedStatuses = queryClient.getQueryData<EventProgressApiResponse>([
+            "events",
+            "progress",
+            eventId,
+          ])?.data.taskStatuses;
           queryClient.invalidateQueries({ queryKey: ["events", "progress", eventId] });
 
           if (payload.subType === "main_task_completed") {
             const key = (payload.data as { key: string }).key as EventMainTaskKey;
             const task = EVENT_SETUP_TASKS.find((t) => t.key === key);
-            if (task) mainTaskCompleted(task.label);
+            // O aviso persistente (NotificationsProvider) chega depois pelo sino: reivindicar a chave evita toast repetido.
+            if (task && claimEventProgressToast(eventId, `task:${key}`)) {
+              const statuses = { ...cachedStatuses, [key]: true };
+              const totalTasks = EVENT_SETUP_TASKS.length;
+              mainTaskCompleted({
+                label: task.label,
+                phaseLabel: PHASE_LABELS[task.phase],
+                completedTasks: EVENT_SETUP_TASKS.filter((t) => statuses[t.key]).length,
+                totalTasks,
+                progressDelta: Math.round(100 / totalTasks),
+              });
+            }
           } else if (payload.subType === "main_task_phase_completed") {
             const { phase, nextPhase } = payload.data as {
               phase: EventTaskPhase;
               nextPhase: EventTaskPhase | null;
             };
-            phaseCompleted({
-              phaseLabel: PHASE_LABELS[phase],
-              nextPhaseLabel: nextPhase ? PHASE_LABELS[nextPhase] : null,
-              nextPhaseBlurb: nextPhase ? PHASE_CARD_BLURBS[nextPhase] : null,
-            });
+            if (claimEventProgressToast(eventId, `phase:${phase}`)) {
+              phaseCompleted({
+                phaseLabel: PHASE_LABELS[phase],
+                phaseNumber: phase,
+                totalPhases: Object.keys(PHASE_LABELS).length,
+                onViewNextPhase: () => navigateToEventEditRoot(eventId),
+                nextPhaseLabel: nextPhase ? PHASE_LABELS[nextPhase] : null,
+                nextPhaseBlurb: nextPhase ? PHASE_CARD_BLURBS[nextPhase] : null,
+              });
+            }
           }
           break;
         }
@@ -355,6 +431,7 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
     socket.on("event:update", handleUpdate);
 
     return () => {
+      if (evaluationsTimer) clearTimeout(evaluationsTimer);
       socket.off("connect", subscribe);
       socket.off("event:update", handleUpdate);
       socket.off("presence:update", handlePresence);

@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { LuArrowDown, LuArrowUp } from "react-icons/lu";
 import { MdArrowOutward } from "react-icons/md";
 import styles from "./PrimaryGridStatCard.module.scss";
+import SkeletonBox from "@/shared/components/feedback/skeleton/box/SkeletonBox";
 import { PrimaryGridStatCardProps } from "./types";
 
 const toneClassMap: Record<string, string> = {
@@ -31,6 +32,7 @@ const PrimaryGridStatCard: React.FC<PrimaryGridStatCardProps> = ({
   buttonLabel,
   onButtonClick,
   onClick,
+  isLoading,
   className,
 }) => {
   const TrendIcon = trend?.direction === "down" ? LuArrowDown : LuArrowUp;
@@ -46,7 +48,8 @@ const PrimaryGridStatCard: React.FC<PrimaryGridStatCardProps> = ({
     : undefined;
 
   const renderTrend = () =>
-    trend && (
+    trend &&
+    !isLoading && (
       <span
         className={clsx(
           styles.trend,
@@ -69,7 +72,9 @@ const PrimaryGridStatCard: React.FC<PrimaryGridStatCardProps> = ({
               <Icon size={18} />
             </span>
           )}
-          <span className={styles.value}>{value}</span>
+          <span className={styles.value}>
+            {isLoading ? <SkeletonBox width="2.5em" height="1em" radius="8px" /> : value}
+          </span>
           {valueLabel && (
             <span className={styles.valueLabel}>{valueLabel}</span>
           )}
@@ -95,7 +100,9 @@ const PrimaryGridStatCard: React.FC<PrimaryGridStatCardProps> = ({
       </div>
 
       <div className={styles.valueRow}>
-        <span className={styles.value}>{value}</span>
+        <span className={styles.value}>
+          {isLoading ? <SkeletonBox width="2.5em" height="1em" radius="8px" /> : value}
+        </span>
         {valueLabel && <span className={styles.valueLabel}>{valueLabel}</span>}
       </div>
 

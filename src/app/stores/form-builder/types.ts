@@ -3,12 +3,14 @@ import type {
   FormSection,
   FormHeader,
   SectionEndAction,
+  SectionFlow,
 } from "@/features/form/types/form.types";
 import type {
   FormContent,
   FormQuestion,
   FormTitleDescription,
   FormImage,
+  FormVideo,
 } from "@/features/form/types/form-content.types";
 import type { CompactCollaborator } from "@/features/user/types/user.types";
 import type { AcademicEvent } from "@/features/events/types/event.types";
@@ -132,6 +134,8 @@ export interface SectionsActions {
   reorderSections: (sectionIds: string[]) => void;
   getSectionById: (sectionId: string) => FormSection | undefined;
   updateSectionEndAction: (sectionId: string, endAction: SectionEndAction) => void;
+  // Fluxo "Após a seção X" (ações + regras por resposta). `undefined` volta ao comportamento padrão.
+  updateSectionFlow: (sectionId: string, flow: SectionFlow | undefined) => void;
   resetAllEndActions: () => void;
   getSectionEndAction: (sectionId: string) => SectionEndAction;
 }
@@ -181,6 +185,15 @@ export interface ContentActions {
     sectionId: string,
     itemId: string,
     updates: Partial<FormImage>
+  ) => void;
+
+  // Vídeo
+  addVideo: (sectionId: string, order?: number) => void;
+  addVideoAfter: (sectionId: string, afterItemId: string) => void;
+  updateVideo: (
+    sectionId: string,
+    itemId: string,
+    updates: Partial<FormVideo>
   ) => void;
 
   // Mover itens
@@ -242,6 +255,7 @@ export interface UIActions {
   selectQuestion: (sectionId: string, questionId: string) => void;
   selectTitleDescription: (sectionId: string, itemId: string) => void;
   selectImage: (sectionId: string, itemId: string) => void;
+  selectVideo: (sectionId: string, itemId: string) => void;
   setDirty: (dirty: boolean) => void;
   setError: (error: Error | null) => void;
   clearSelection: () => void;

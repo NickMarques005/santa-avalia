@@ -57,11 +57,24 @@
 }
 
 .emptyNote,
-.publishedNote {
-  font-size: $font-size-sm;
-  color: #666;
-  margin: 0.25rem 0;
-  line-height: 1.4;
+.phases {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.phase {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.phaseTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8b8490;
 }
 
 .checklist {

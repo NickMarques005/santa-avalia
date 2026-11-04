@@ -8,7 +8,8 @@ import {
 import type { ReportFormatType } from "@/features/reports/types/report.types";
 
 interface ReportFormatSelectorProps {
-  value: ReportFormatType;
+  // `undefined` = ainda não escolhido (página `/criar`).
+  value?: ReportFormatType;
   onChange: (format: ReportFormatType) => void;
 }
 
@@ -32,7 +33,7 @@ const ReportFormatSelector: React.FC<ReportFormatSelectorProps> = ({ value, onCh
         );
       })}
     </div>
-    <p className={styles.hint}>{REPORT_FORMAT_DESCRIPTIONS[value]}</p>
+    {value && <p className={styles.hint}>{REPORT_FORMAT_DESCRIPTIONS[value]}</p>}
   </div>
 );
 

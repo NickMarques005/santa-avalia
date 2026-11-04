@@ -9,7 +9,7 @@ import {
 } from "@/features/form/types/form-question-config.types";
 import { FormQuestion } from "@/features/form/types/form-content.types";
 import { BuilderItemType } from "@/features/form-builder/types/form-builder-selection.types";
-import { FormSection, SectionEndAction } from "@/features/form/types/form.types";
+import { FormSection, SectionEndAction, SectionFlow } from "@/features/form/types/form.types";
 import { infoToastService } from "@/resources/toast/infoToastService";
 
 const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ children }) => {
@@ -33,6 +33,8 @@ const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ c
   // Store actions - Image
   const storeAddImage = useFormBuilderStore((s) => s.addImage);
   const storeAddImageAfter = useFormBuilderStore((s) => s.addImageAfter);
+  const storeAddVideo = useFormBuilderStore((s) => s.addVideo);
+  const storeAddVideoAfter = useFormBuilderStore((s) => s.addVideoAfter);
 
   // Store actions - Section
   const storeAddSection = useFormBuilderStore((s) => s.addSection);
@@ -43,6 +45,7 @@ const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ c
 
   // Store actions - Section EndAction
   const storeUpdateSectionEndAction = useFormBuilderStore((s) => s.updateSectionEndAction);
+  const storeUpdateSectionFlow = useFormBuilderStore((s) => s.updateSectionFlow);
   const storeGetSectionEndAction = useFormBuilderStore((s) => s.getSectionEndAction);
 
   // Store actions - Generic
@@ -282,6 +285,32 @@ const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ c
     [storeAddImageAfter]
   );
 
+  // AÇÕES DE VÍDEOS
+
+  /** Adiciona vídeo pelo mesmo critério de `addNewImage` (após o item selecionado / fim da seção / 1ª seção). */
+  const addNewVideo = useCallback(() => {
+    if (!selectedItem) {
+      const firstSection = sections[0];
+      if (firstSection) {
+        storeAddVideo(firstSection.id);
+      }
+      return;
+    }
+
+    if (selectedItem.type === "section") {
+      storeAddVideo(selectedItem.id);
+    } else if (selectedItem.sectionId) {
+      storeAddVideoAfter(selectedItem.sectionId, selectedItem.id);
+    }
+  }, [selectedItem, sections, storeAddVideo, storeAddVideoAfter]);
+
+  const addVideoToSection = useCallback(
+    (sectionId: string) => {
+      storeAddVideo(sectionId);
+    },
+    [storeAddVideo]
+  );
+
   // AÇÕES DE SEÇÕES
 
   /**
@@ -345,6 +374,13 @@ const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ c
       storeUpdateSectionEndAction(sectionId, endAction);
     },
     [storeUpdateSectionEndAction]
+  );
+
+  const updateSectionFlow = useCallback(
+    (sectionId: string, flow: SectionFlow | undefined) => {
+      storeUpdateSectionFlow(sectionId, flow);
+    },
+    [storeUpdateSectionFlow]
   );
 
   const getSectionEndAction = useCallback(
@@ -474,6 +510,9 @@ const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ c
       addNewImage,
       addImageToSection,
       addImageAfter,
+      // Video
+      addNewVideo,
+      addVideoToSection,
       // Section
       addNewSection,
       addNewSectionToEnd,
@@ -482,6 +521,7 @@ const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ c
       deleteSection,
       reorderSections,
       updateSectionEndAction,
+      updateSectionFlow,
       getSectionEndAction,
       // Generic
       duplicateSelectedItem,
@@ -509,6 +549,8 @@ const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ c
       addNewImage,
       addImageToSection,
       addImageAfter,
+      addNewVideo,
+      addVideoToSection,
       addNewSection,
       addNewSectionToEnd,
       addSectionAfter,
@@ -516,6 +558,7 @@ const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ c
       deleteSection,
       reorderSections,
       updateSectionEndAction,
+      updateSectionFlow,
       getSectionEndAction,
       duplicateSelectedItem,
       deleteSelectedItem,

@@ -1,4 +1,5 @@
 import React from "react";
+import { QuestionValidationSlot } from "../_features/AnswerValidationFeature";
 import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
 import { GridMultipleBuilderFieldProps } from "./types";
 import BuilderEditableGrid from "../_editable-fields/BuilderEditableOptionGrid";
@@ -43,6 +44,12 @@ const GridMultipleBuilderField: React.FC<GridMultipleBuilderFieldProps> = ({
         themeColor={themeColor}
         questionId={fieldConfig.id}
         isSelected={isSelected}
+      />
+      <QuestionValidationSlot
+        sectionId={sectionId}
+        fieldConfig={fieldConfig}
+        isSelected={isSelected}
+        themeColor={themeColor}
       />
     </BuilderQuestionFieldWrapper>
   );

@@ -1,0 +1,73 @@
+// `--theme-color` vem do themeColor do form (definida no `.body` pelo componente); vermelho é o padrão.
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 14px;
+  color: #5f6368;
+}
+
+.link {
+  padding: 0;
+  font-size: 14px;
+  color: var(--theme-color, #dc2626);
+  cursor: pointer;
+  background: none;
+  border: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.warning {
+  margin: 0;
+  font-size: 12px;
+  color: #b06000;
+  overflow-wrap: anywhere;
+}
+
+.caption {
+  width: 100%;
+  padding: 6px 2px;
+  font: inherit;
+  font-size: 13px;
+  color: #5f6368;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #dadce0;
+  outline: none;
+
+  &:focus {
+    border-bottom-color: var(--theme-color, #dc2626);
+  }
+}
+
+@include is-mobile-large-down {
+  .body {
+    gap: 8px;
+  }
+
+  .meta {
+    font-size: 13px;
+  }
+
+  // Alvo de toque maior para "Trocar"/"Remover" no celular.
+  .link {
+    padding: 6px 0;
+    font-size: 13px;
+  }
+
+  .caption {
+    font-size: 12px;
+  }
+}

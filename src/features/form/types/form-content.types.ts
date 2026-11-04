@@ -1,5 +1,6 @@
 // form-content.types.ts
 import { InlineImageData } from "@/shared/types/image/inline-image.types";
+import { VideoData } from "@/shared/types/media/video.types";
 import {
   FormImageFeature,
   FormQuestionFeature,
@@ -8,7 +9,7 @@ import {
 import { QuestionStructure } from "./form-question-config.types";
 
 // Tipos de conteúdo que podem existir em uma seção
-export type FormContentType = "question" | "title-description" | "image";
+export type FormContentType = "question" | "title-description" | "image" | "video";
 
 // Base para todos os items de conteúdo
 export interface FormContentBase {
@@ -34,6 +35,15 @@ export interface FormImage extends FormContentBase {
   activeFeatures: FormImageFeature[];
 }
 
+// Item de vídeo (arquivo privado no R2; `video` guarda só a referência — a reprodução usa URL assinada)
+export interface FormVideo extends FormContentBase {
+  type: "video";
+  title?: string;
+  description?: string;
+  video?: VideoData;
+  activeFeatures: FormImageFeature[];
+}
+
 // Item de questão
 export type FormQuestion = FormContentBase & {
   type: "question";
@@ -41,7 +51,7 @@ export type FormQuestion = FormContentBase & {
 } & QuestionStructure;
 
 // União de todos os tipos de conteúdo
-export type FormContent = FormQuestion | FormTitleDescription | FormImage;
+export type FormContent = FormQuestion | FormTitleDescription | FormImage | FormVideo;
 
 /**
  * Type guards
@@ -58,6 +68,10 @@ export function isFormTitleDescription(
 
 export function isFormImage(content: FormContent): content is FormImage {
   return content.type === "image";
+}
+
+export function isFormVideo(content: FormContent): content is FormVideo {
+  return content.type === "video";
 }
 
 // Helper para ordenar conteúdo

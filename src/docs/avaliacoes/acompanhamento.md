@@ -1,30 +1,38 @@
 # Acompanhamento em Tempo Real
 
-Durante o período de avaliação, o Gerente acompanha o progresso em tempo real pelo painel de avaliações do evento.
+Durante o evento, a organização acompanha as avaliações no painel ao vivo. Veja [Ao Vivo](/documentacao/eventos/ao-vivo).
 
-## Painel de avaliações
+## O que se acompanha
 
-Acesse **Evento → Avaliações** para visualizar:
+- **Andamento:** projetos avaliados (todas as avaliações concluídas) e avaliações concluídas, em andamento, pendentes e **atrasadas** (sessão terminou sem início).
+- **Não avaliadas:** avaliações sem envio quando o evento foi encerrado; e **grupos que não compareceram**.
+- **Quem está avaliando agora**, atividade recente e **alertas** (críticos e avisos) com atalhos para resolver, como ajustar o horário de um avaliador. Se uma sessão for sincronizada ou trocada e o horário de alguém ficar fora dela, aparece o alerta de **horário fora da sessão**.
+- A lista de avaliações é agrupada por sessão (em andamento, próximas, encerradas, sem sessão) e carregada aos poucos, 50 por vez. Quem gerencia o evento vê as de todos; os demais, só as suas.
 
-| Indicador | Descrição |
-|---|---|
-| **Projetos avaliados** | Quantidade e percentual de projetos com avaliação enviada |
-| **Projetos pendentes** | Projetos que ainda não receberam avaliação |
-| **Rascunhos em aberto** | Avaliações iniciadas mas não enviadas |
-| **Progresso por avaliador** | Quantos projetos cada avaliador já concluiu |
-| **Progresso por disciplina** | Porcentagem de conclusão por área temática |
+## Gerenciando cada avaliação
 
-## Identificando pendências
+Quem gerencia avaliações pode:
 
-O painel destaca avaliadores com pendências próximas ao prazo, permitindo ao Gerente identificar rapidamente quem precisa de acompanhamento.
+- **Bloquear ou desbloquear** a edição do avaliador;
+- **Reabrir** uma avaliação enviada: ela volta a ser editável e a **nota some até o novo envio**;
+- **Marcar como "não compareceu"** quando o grupo não se apresentou;
+- **Descartar da consolidação** (com motivo opcional, visível só à organização) ou **restaurar**: a avaliação descartada sai da média, do ranking e dos destaques, mas não é apagada.
 
-## Notificações automáticas
+Horário e avaliadores de um vínculo podem ser ajustados sem despublicar o projeto, com o evento aberto. Veja [Vínculos de Avaliação](/documentacao/avaliacoes/vinculos).
 
-O sistema envia lembretes automáticos aos avaliadores com pendências:
+## Nota consolidada e ranking
 
-- 48 horas antes do encerramento
-- 24 horas antes do encerramento
+A nota do projeto é calculada pelo servidor a partir das avaliações **enviadas, com nota e não descartadas**:
 
-## Forçando o encerramento antecipado
+- **Por formulário:** média simples (ou ponderada pelo peso de cada avaliador, se o evento usa média ponderada). Avaliações sem nota ficam de fora, nunca contam como zero. Em rodadas adicionais, vale a última com avaliação válida.
+- **Entre formulários:** cada formulário com nota entra com seu peso relativo, reajustado entre os que já têm nota (sem pesos, todos valem igual). O percentual permite comparar formulários de escalas diferentes.
+- **Destaques:** se o evento define um limite de destoante (em pontos), avaliações que se afastam da média além dele são sinalizadas; só sinalizadas, descartar é decisão do organizador. Com menos de 3 avaliações não há destaque.
+- **Ranking:** do maior para o menor; **empate divide a mesma posição** (1º, 1º, 3º). Projetos sem nota ficam fora. O resultado é **provisório** durante o evento e **final** após o encerramento.
 
-Se todos os projetos já foram avaliados antes do prazo, o Gerente pode encerrar o período de avaliações antecipadamente em **Evento → Avaliações → Encerrar Período**.
+Se nenhum formulário do evento gera nota, não há nota final nem ranking; a publicação avisa, sem bloquear.
+
+## Lembretes e encerramento
+
+O sistema envia lembretes 24 horas e 1 hora antes do início, aviso de evento acabando (cerca de 30 minutos antes do fim; a organização recebe um resumo) e lembrete diário de pendências. Quem gerencia o evento escolhe quais avisos são enviados. Veja [Notificações](/documentacao/notificacoes).
+
+Se todas as avaliações já foram enviadas antes do prazo, a organização pode encerrar o evento. Avaliações em aberto viram **não avaliadas** e o resultado é congelado. Veja [Encerramento](/documentacao/eventos/encerramento).

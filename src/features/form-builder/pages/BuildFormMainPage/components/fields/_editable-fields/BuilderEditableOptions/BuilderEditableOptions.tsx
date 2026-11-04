@@ -7,6 +7,8 @@ import { BuilderEditableOptionsProps } from "./types";
 import BuilderChoiceOption from "../BuilderChoiceOption";
 import AddChoiceOptionButton from "../AddChoiceOptionButton";
 import SortableChoiceOption from "../SortableChoiceOption";
+import BuilderOtherOption, { setAllowOther } from "../BuilderOtherOption";
+import { OTHER_DEFAULT_LABEL } from "@/features/form/constants/otherOption.constants";
 import SortableContainer from "@/shared/components/utility/drag/SortableContainer";
 import { useFormContentFeature } from "@/features/form-builder/contexts/FormContentFeatureContext";
 import RandomizeOptionsFeature from "../../_features/RandomizeOptionsFeature";
@@ -28,6 +30,8 @@ const BuilderEditableOptions: React.FC<BuilderEditableOptionsProps> = ({
   isSelected = false,
   className,
   themeColor = "blue",
+  optionsConfig = {},
+  onOptionsConfigChange,
 }) => {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [uploadingOptionId, setUploadingOptionId] = useState<string | null>(
@@ -172,6 +176,18 @@ const BuilderEditableOptions: React.FC<BuilderEditableOptionsProps> = ({
             questionId={questionId}
           />
         ))}
+        {optionsConfig.allowOther && (
+          <BuilderChoiceOption
+            id="other-option"
+            label={optionsConfig.otherLabel || OTHER_DEFAULT_LABEL}
+            leadingType={type}
+            isEditing={false}
+            disabled={true}
+            showImageButton={false}
+            showRemoveButton={false}
+            themeColor={themeColor}
+          />
+        )}
       </div>
     );
   }
@@ -223,11 +239,28 @@ const BuilderEditableOptions: React.FC<BuilderEditableOptionsProps> = ({
           </SortableContainer>
         </div>
 
+        {optionsConfig.allowOther && onOptionsConfigChange && (
+          <BuilderOtherOption
+            optionsConfig={optionsConfig}
+            onOptionsConfigChange={onOptionsConfigChange}
+            leadingType={type}
+            themeColor={themeColor}
+          />
+        )}
+
         <AddChoiceOptionButton
           leadingType={type}
           onClick={handleAddOption}
           themeColor={themeColor}
         />
+        {!optionsConfig.allowOther && onOptionsConfigChange && (
+          <AddChoiceOptionButton
+            label={`Adicionar "${OTHER_DEFAULT_LABEL}"`}
+            leadingType={type}
+            onClick={() => onOptionsConfigChange(setAllowOther(optionsConfig, true))}
+            themeColor={themeColor}
+          />
+        )}
       </div>
     </div>
   );

@@ -10,12 +10,7 @@ const DEFAULT_SIZE: Record<NonNullable<AvatarWrapProps["shape"]>, number> = {
   banner: 140,
 };
 
-// Radius proporcional ao tamanho do avatar (ratio calibrada para bater com o
-// antigo valor fixo de 14px em size=64), com clamps para não virar um
-// "círculo" em avatares pequenos nem um blob em avatares grandes.
-const ROUNDED_RADIUS_RATIO = 0.22;
-const ROUNDED_RADIUS_MIN = 4;
-const ROUNDED_RADIUS_MAX = 32;
+const ROUNDED_RADIUS_RATIO = 0.12;
 
 const AvatarWrap: React.FC<AvatarWrapProps> = ({
   src,
@@ -25,6 +20,7 @@ const AvatarWrap: React.FC<AvatarWrapProps> = ({
   fallbackIconSize,
   shape = "rounded",
   aspectRatio,
+  radius,
   variant = "filled",
   scheme = "primary",
   color,
@@ -41,7 +37,11 @@ const AvatarWrap: React.FC<AvatarWrapProps> = ({
   const roundedRadius =
     shape === "circle"
       ? undefined
-      : Math.min(ROUNDED_RADIUS_MAX, Math.max(ROUNDED_RADIUS_MIN, Math.round(baseForIcon * ROUNDED_RADIUS_RATIO)));
+      : radius !== undefined
+        ? typeof radius === "number"
+          ? `${radius}px`
+          : radius
+        : `${baseForIcon * ROUNDED_RADIUS_RATIO}px`;
 
   const sizeStyle: React.CSSProperties = {
     ...(shape === "banner"
@@ -49,7 +49,7 @@ const AvatarWrap: React.FC<AvatarWrapProps> = ({
       : hasCustomAspectRatio
         ? { width: cssSize, height: "auto", aspectRatio: String(aspectRatio) }
         : { width: cssSize, height: cssSize }),
-    ...(roundedRadius !== undefined ? { borderRadius: `${roundedRadius}px` } : {}),
+    ...(roundedRadius !== undefined ? { borderRadius: roundedRadius } : {}),
   };
 
   return (

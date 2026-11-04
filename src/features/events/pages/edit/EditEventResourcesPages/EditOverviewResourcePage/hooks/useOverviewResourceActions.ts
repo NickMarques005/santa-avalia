@@ -141,7 +141,7 @@ export function useOverviewResourceActions({ eventId, resolveEntry }: UseOvervie
   const handleDuplicateItem = (item: ResourceOverviewItem) => {
     if (!eventId) return;
     const entry = resolveEntry(item.id);
-    if (!entry) return;
+    if (!entry || entry.kind === "evaluation" || entry.kind === "report") return;
 
     confirmAndRun(
       async () => {

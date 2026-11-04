@@ -7,6 +7,7 @@ import { useCurrentBuildForm } from "@/features/form-builder/contexts/CurrentBui
 import FormBuilderLoaderBox from "@/shared/components/feedback/loader/FormBuilderLoaderBox";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import images from "@/shared/utils/ui/images/images";
+import BuilderVideoPlaybackProvider from "@/features/form-builder/components/BuilderVideoPlaybackProvider";
 import FormResponseRenderer from "@/features/form-engine/components/response/FormResponseRenderer";
 import useFormBuilderNavigation from "@/shared/hooks/navigation/nav-types/useFormBuilderNavigation";
 import PreviewResponseHeader from "./components/PreviewResponseHeader";
@@ -75,6 +76,7 @@ const PreviewResponsePage: React.FC = () => {
               />
             </div>
           ) : (
+            <BuilderVideoPlaybackProvider>
             <FormResponseRenderer
               pageContentRef={sectionsWrapperRef}
               header={header}
@@ -104,6 +106,7 @@ const PreviewResponsePage: React.FC = () => {
               validationErrorMap={{}}
               scoreResult={result.scoreResult}
             />
+            </BuilderVideoPlaybackProvider>
           )}
         </div>
       </div>

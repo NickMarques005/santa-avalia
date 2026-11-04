@@ -8,6 +8,7 @@ import {
   LuBook,
 } from "react-icons/lu";
 import styles from "./EvaluationInfoPopover.module.scss";
+import images from "@/shared/utils/ui/images/images";
 import { EvaluationInfoPopoverProps } from "./types";
 import BasePopover from "@/shared/components/overlay/popover/BasePopover";
 import Button from "@/shared/components/controls/toggle/button/Button";
@@ -23,11 +24,13 @@ import {
   formatDateLongLabel,
 } from "@/shared/utils/date/formatDate";
 import { ResourceStatusTone } from "@/shared/constants/component/resource-status-tone.config";
+import { isEventFinished } from "@/features/events/types/event.structure.types";
 import {
   ROLE_LABELS_SHORT,
   AppRoles,
 } from "@/shared/types/auth/userRole.types";
 import { BsFolderFill } from "react-icons/bs";
+import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 
 const MAX_VISIBLE_DISCIPLINES = 3;
 
@@ -44,17 +47,31 @@ const EvaluationInfoPopover: React.FC<EvaluationInfoPopoverProps> = ({
   const { event, project, occurrence, teamMembers, assignedEvaluators } =
     bundle;
 
+  const themeColorHex = getThemeColor(bundle.form.theme?.color ?? "blue");
   const completedCount = assignedEvaluators.filter(
     (e) => e.hasCompleted,
   ).length;
+  const pendingCount = assignedEvaluators.length - completedCount;
+  const canStillEvaluate =
+    !isEventFinished(event?.status) &&
+    bundle.evaluation.status !== "not_evaluated" &&
+    bundle.evaluation.status !== "no_show";
   const heroStatus: { label: string; tone: ResourceStatusTone } =
     assignedEvaluators.length === 0
-      ? { label: "Sem avaliadores", tone: "neutral" }
-      : completedCount === assignedEvaluators.length
+      ? { label: "Sem avaliadores", tone: "warning" }
+      : pendingCount === 0
         ? { label: "Avaliação concluída", tone: "success" }
-        : completedCount === 0
-          ? { label: "Aguardando avaliação", tone: "neutral" }
-          : { label: "Em avaliação", tone: "warning" };
+        : completedCount > 0
+          ? { label: "Incompleta", tone: "warning" }
+          : canStillEvaluate
+            ? { label: "Aguardando avaliação", tone: "warning" }
+            : { label: "Ninguém avaliou", tone: "danger" };
+  const pendingLabel =
+    completedCount > 0 && pendingCount > 0
+      ? pendingCount === 1
+        ? "Falta 1 avaliação"
+        : `Faltam ${pendingCount} avaliações`
+      : null;
 
   const isSessionLive =
     !!occurrence &&
@@ -78,9 +95,9 @@ const EvaluationInfoPopover: React.FC<EvaluationInfoPopoverProps> = ({
   };
 
   const handleSessionClick = () => {
-    if (!event) return;
+    if (!event || !occurrence) return;
     const path = buildCurrentEventLivePath("EVALUATIONS", event.id);
-    navigateTo(`${path}?projectId=${encodeURIComponent(project.id)}`);
+    navigateTo(`${path}?sessionId=${encodeURIComponent(occurrence.id)}`);
     onClose();
   };
 
@@ -90,39 +107,50 @@ const EvaluationInfoPopover: React.FC<EvaluationInfoPopoverProps> = ({
       onClose={onClose}
       triggerRef={triggerRef}
       placement="bottom-start"
-      maxWidth={420}
+      maxWidth={460}
       className={styles.panel}
     >
-      <div
-        className={styles.hero}
-        style={
-          project.image?.url
-            ? { backgroundImage: `url(${project.image.url})` }
-            : undefined
-        }
+      <header
+        className={styles.header}
+        style={{ "--popover-accent": themeColorHex } as React.CSSProperties}
       >
-        <div className={styles.heroOverlay} />
-        <ResourceStatusBadge
-          label={heroStatus.label}
-          tone={heroStatus.tone}
-          size="sm"
-          className={styles.heroBadge}
-        />
-        <IconToggleButton
-          icon={LuX}
-          ariaLabel="Fechar"
-          onClick={onClose}
-          variant="filled"
-          scheme="white"
-          size="sm"
-          radius="circle"
-          className={styles.heroClose}
-        />
-        <div className={styles.heroTitleWrapper}>
-          <BsFolderFill size={22}/>
-          <h2 className={styles.heroTitle}> {project.name}</h2>
+        <div className={styles.headerTop}>
+          <div className={styles.headerStatus}>
+            <ResourceStatusBadge
+              label={heroStatus.label}
+              tone={heroStatus.tone}
+              size="sm"
+            />
+            {pendingLabel && (
+              <span className={styles.headerPending}>{pendingLabel}</span>
+            )}
+          </div>
+          <IconToggleButton
+            icon={LuX}
+            ariaLabel="Fechar"
+            onClick={onClose}
+            variant="ghost"
+            scheme="neutral"
+            size="sm"
+            radius="circle"
+          />
         </div>
-      </div>
+        <div className={styles.headerMain}>
+          <div
+            className={styles.headerTile}
+            style={
+              project.image?.url
+                ? { backgroundImage: `url(${project.image.url})` }
+                : undefined
+            }
+          >
+            {!project.image?.url && <BsFolderFill size={22} />}
+          </div>
+          <h2 className={styles.headerTitle} title={project.name}>
+            {project.name}
+          </h2>
+        </div>
+      </header>
 
       <div className={styles.body}>
         {project.description && (
@@ -132,27 +160,22 @@ const EvaluationInfoPopover: React.FC<EvaluationInfoPopoverProps> = ({
         {event && (
           <button
             type="button"
-            className={`${styles.eventCard} ${!event.imageUrl ? styles.eventCardFallback : ""} ${
+            className={`${styles.eventCard} ${
               isSessionLive ? styles.eventCardActive : ""
             }`}
+            style={
+              { "--event-card-tint": themeColorHex } as React.CSSProperties
+            }
             onClick={handleGoToEvent}
           >
-            {event.imageUrl && (
-              <>
-                <div
-                  className={styles.eventCardBg}
-                  style={{ backgroundImage: `url(${event.imageUrl})` }}
-                />
-                <div className={styles.eventCardOverlay} />
-              </>
-            )}
+            <div
+              className={`${styles.eventCardBg} ${!event.imageUrl ? styles.eventCardBgFallback : ""}`}
+              style={{
+                backgroundImage: `url(${event.imageUrl ?? images.event_images.illustrations.live_event_popover_abstract_background_fallback_mid_banner})`,
+              }}
+            />
+            <div className={styles.eventCardOverlay} />
             <div className={styles.eventCardContent}>
-              {!event.imageUrl && (
-                <LuCalendarDays
-                  size={20}
-                  className={styles.eventCardFallbackIcon}
-                />
-              )}
               <span className={styles.eventCardName}>{event.name}</span>
               <span className={styles.eventCardMeta}>
                 <LuCalendarDays size={12} />
@@ -168,6 +191,11 @@ const EvaluationInfoPopover: React.FC<EvaluationInfoPopoverProps> = ({
           <button
             type="button"
             className={styles.sessionBanner}
+            style={
+              {
+                "--session-banner-image": `url(${images.event_images.illustrations.live_event_popover_session_mid_banner})`,
+              } as React.CSSProperties
+            }
             onClick={handleSessionClick}
           >
             <div className={styles.sessionContent}>

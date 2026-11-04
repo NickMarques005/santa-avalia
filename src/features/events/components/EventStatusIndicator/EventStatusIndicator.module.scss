@@ -1,0 +1,69 @@
+.indicator {
+  --tone: #8b95a8;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 0.5rem;
+  color: #ffffff;
+  background: var(--tone);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--tone) 45%, transparent);
+}
+
+.tone-draft {
+  --tone: rgba(255, 255, 255, 0.3);
+}
+
+.tone-scheduled {
+  --tone: #4f7cf5;
+}
+
+.tone-live {
+  --tone: #f97316;
+
+  .icon {
+    animation: livePulse 1.8s ease-in-out infinite;
+  }
+}
+
+.tone-closed {
+  --tone: #7c5cf0;
+}
+
+.tone-completed {
+  --tone: #16a06f;
+}
+
+.tone-cancelled {
+  --tone: #dc2626;
+}
+
+@keyframes livePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone) 55%, transparent);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--tone) 0%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tone-live .icon {
+    animation: none;
+  }
+}

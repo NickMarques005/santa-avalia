@@ -13,5 +13,8 @@ export interface StatCardProps {
     value: string;
     positive?: boolean;
   };
+
+  /** Troca o valor por um skeleton enquanto o dado não chegou (mantém título/ícone). */
+  isLoading?: boolean;
   className?: string;
 }

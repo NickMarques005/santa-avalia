@@ -45,6 +45,9 @@
     bottom: -8px;
     width: clamp(140px, 35cqi, 240px);
     height: auto;
+    max-height: calc(100% + 8px);
+    object-fit: contain;
+    object-position: right bottom;
     pointer-events: none;
 }
 

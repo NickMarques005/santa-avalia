@@ -42,14 +42,15 @@ const DayPickerSlider: React.FC<DayPickerSliderProps> = ({
                         <button
                             key={day.date}
                             type="button"
-                            className={`${styles.dayChip} ${isSelected ? styles.dayChipSelected : ""} ${today ? styles.dayChipToday : ""}`}
+                            className={`${styles.dayChip} ${isSelected ? styles.dayChipSelected : ""} ${today ? styles.dayChipToday : ""} ${day.isExtension ? styles.dayChipExtended : ""}`}
                             onClick={() => onSelect(i)}
                             aria-pressed={isSelected}
-                            aria-label={`${weekday}, ${dayNum} de ${month}${today ? " — hoje" : ""}`}
+                            aria-label={`${weekday}, ${dayNum} de ${month}${today ? " — hoje" : ""}${day.isExtension ? " — dia de prorrogação" : ""}`}
                         >
                             <span className={styles.chipWeekday}>{weekday}</span>
                             <span className={styles.chipDay}>{dayNum}</span>
                             <span className={styles.chipMonth}>{month}</span>
+                            {day.isExtension && <span className={styles.chipTag}>Prorrog.</span>}
                             {today && <span className={styles.todayDot} aria-hidden="true" />}
                         </button>
                     );

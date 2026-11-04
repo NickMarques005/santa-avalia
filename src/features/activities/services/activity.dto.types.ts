@@ -12,6 +12,8 @@ export interface EventActivityQuery {
   page?: number;
   limit?: number;
   scope?: EventActivityScope | "all";
+  // "live" = só o que acontece com o evento em andamento (ciclo de vida, sessões, avaliações) — sem a preparação.
+  feed?: "live";
   search?: string;
   sort?: ActivitySortOrder;
   unreadOnly?: boolean;

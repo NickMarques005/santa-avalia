@@ -7,6 +7,7 @@ import type {
   FormQuestion,
   FormTitleDescription,
   FormImage,
+  FormVideo,
 } from "@/features/form/types/form-content.types";
 import {
   LinearScaleConfig,
@@ -16,6 +17,7 @@ import {
   FormQuestionType,
 } from "@/features/form/types/form-question-config.types";
 import { recordHistory } from "../middlewares/history.middleware";
+import { pruneDanglingLogicInStore } from "../helpers/logic-prune.helpers";
 import { syncFormToYDoc } from "../middlewares/yjsSync.middleware";
 import { syncFormDataWithSections, updateStateWithSections, structuralDirtyFlags } from "../helpers/form-sync.helpers";
 import { insertAfterItem, insertAtOrder, reorderContent } from "../helpers/form-content-order.helpers";
@@ -115,6 +117,15 @@ const createTitleDescriptionTemplate = (
 const createImageTemplate = (order: number): FormImage => ({
   id: nanoid(),
   type: "image",
+  title: "",
+  description: "",
+  order,
+  activeFeatures: [],
+});
+
+const createVideoTemplate = (order: number): FormVideo => ({
+  id: nanoid(),
+  type: "video",
   title: "",
   description: "",
   order,
@@ -369,6 +380,8 @@ export const createContentSlice: StateCreator<
     });
 
     syncFormToYDoc(get(), "updateQuestion", [sectionId, questionId, updates], undefined);
+    // Apagar uma opção deixa solta a condição que a usava
+    if (updates.options || updates.optionsConfig || updates.questionType) pruneDanglingLogicInStore(set, get);
     // Registra no histórico
     recordHistory(
       get(),
@@ -417,6 +430,8 @@ export const createContentSlice: StateCreator<
       };
     });
 
+    // Trocar o tipo da origem pode deixar o operador/valor de uma condição sem sentido
+    pruneDanglingLogicInStore(set, get);
     syncFormToYDoc(get(), "changeQuestionType", [sectionId, questionId, newType], undefined);
     // Registra no histórico
     recordHistory(
@@ -718,6 +733,118 @@ export const createContentSlice: StateCreator<
     );
   },
 
+  // Operações de Content Video
+
+  addVideo: function (sectionId, order) {
+    const section = get().sections.sections.find((s) => s.id === sectionId);
+    if (!section) return "";
+
+    const newOrder = order ?? section.content.length;
+    const newItem = createVideoTemplate(newOrder);
+
+    set((state) => {
+      const updatedSections = state.sections.sections.map((s) =>
+        s.id === sectionId
+          ? { ...s, content: insertAtOrder(s.content, newItem) }
+          : s
+      );
+
+      return {
+        sections: {
+          sections: updatedSections,
+        },
+        formData: syncFormDataWithSections(state.formData, updatedSections),
+        ui: {
+          ...state.ui,
+          ...structuralDirtyFlags(state),
+          selectedItem: {
+            id: newItem.id,
+            type: "video",
+            sectionId,
+          },
+        },
+      };
+    });
+
+    syncFormToYDoc(get(), "addVideo", [sectionId, order], newItem.id);
+    recordHistory(get(), "addVideo", [sectionId, order], newItem.id);
+
+    return newItem.id;
+  },
+
+  addVideoAfter: function (sectionId, afterItemId) {
+    const section = get().sections.sections.find((s) => s.id === sectionId);
+    if (!section) return "";
+
+    const afterItem = section.content.find((c) => c.id === afterItemId);
+    if (!afterItem) {
+      return get().addVideo(sectionId);
+    }
+
+    const newItem = createVideoTemplate(afterItem.order + 1);
+    const updatedContent = insertAfterItem(
+      section.content,
+      afterItemId,
+      newItem
+    );
+
+    set((state) => {
+      const updatedSections = state.sections.sections.map((s) =>
+        s.id === sectionId ? { ...s, content: updatedContent } : s
+      );
+
+      return {
+        sections: {
+          sections: updatedSections,
+        },
+        formData: syncFormDataWithSections(state.formData, updatedSections),
+        ui: {
+          ...state.ui,
+          ...structuralDirtyFlags(state),
+          selectedItem: {
+            id: newItem.id,
+            type: "video",
+            sectionId,
+          },
+        },
+      };
+    });
+
+    syncFormToYDoc(get(), "addVideoAfter", [sectionId, afterItemId], newItem.id);
+    recordHistory(get(), "addVideoAfter", [sectionId, afterItemId], newItem.id);
+
+    return newItem.id;
+  },
+
+  updateVideo: function (sectionId, itemId, updates) {
+    set((state) => {
+      const updatedSections = state.sections.sections.map((s) =>
+        s.id === sectionId
+          ? {
+              ...s,
+              content: s.content.map((c) =>
+                c.id === itemId && c.type === "video" ? { ...c, ...updates } : c
+              ),
+            }
+          : s
+      );
+
+      return {
+        sections: {
+          sections: updatedSections,
+        },
+        formData: syncFormDataWithSections(state.formData, updatedSections),
+        ui: {
+          ...state.ui,
+          ...structuralDirtyFlags(state),
+        },
+      };
+    });
+
+    syncFormToYDoc(get(), "updateVideo", [sectionId, itemId, updates], undefined);
+    recordHistory(get(), "updateVideo", [sectionId, itemId, updates], undefined);
+  },
+
   // Operações Genéricas
 
   removeContent: function (sectionId, itemId) {
@@ -745,6 +872,7 @@ export const createContentSlice: StateCreator<
       };
     });
 
+    pruneDanglingLogicInStore(set, get);
     syncFormToYDoc(get(), "removeContent", [sectionId, itemId], undefined);
     // Registra no histórico
     recordHistory(get(), "removeContent", [sectionId, itemId], undefined);
@@ -793,6 +921,7 @@ export const createContentSlice: StateCreator<
       };
     });
 
+    pruneDanglingLogicInStore(set, get);
     syncFormToYDoc(get(), "removeMultipleContents", [sectionId, itemIds], undefined);
     if (recordToHistory) {
       recordHistory(

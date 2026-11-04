@@ -1,33 +1,26 @@
 # Avaliações durante o Evento
 
-Esta seção descreve como as avaliações funcionam do ponto de vista do gerenciamento do evento. Para o passo a passo de como um avaliador preenche uma avaliação, consulte [Como Avaliar um Projeto](/documentacao/avaliacoes/como-avaliar).
+Esta página trata das avaliações do ponto de vista de quem gerencia o evento. O passo a passo de quem avalia está em [Como Avaliar um Projeto](/documentacao/avaliacoes/como-avaliar).
+
+## Quem avalia o quê
+
+A atribuição vem dos **vínculos** entre formulários e projetos (em Recursos do evento). Cada vínculo define o peso do formulário na nota e quem pode avaliar: avaliadores específicos (**Restrito**) ou qualquer avaliador do evento (**Aberto**). Veja [Vínculos](/documentacao/avaliacoes/vinculos). O avaliador é notificado ao ser designado e quando a avaliação fica disponível; antes de publicar, a [checagem de prontidão](/documentacao/eventos/gestao) garante formulário e avaliadores em todo projeto.
 
 ## Quando as avaliações começam
 
-As avaliações só podem ser iniciadas quando o evento está na fase **Em andamento**. O Gerente controla essa transição manualmente ou por data automática.
+Só com o evento **Em andamento**, no horário do período ou antes, se a organização iniciar antes. O momento exato depende do [modo de sessões](/documentacao/eventos/agendamento): no modo Livre a sessão não trava a liberação; no Designada a avaliação só abre dentro da janela da sessão do vínculo.
 
-Antes de abrir as avaliações, certifique-se de que:
+Avaliação não iniciada de uma sessão que terminou fica **atrasada**: pode ser respondida até o fim do evento, e a nota conta normalmente.
 
-- Todos os projetos estão submetidos e revisados
-- Os avaliadores foram adicionados e os projetos delegados a cada um
-- O formulário de avaliação está finalizado
+## Respostas em andamento
 
-## Acompanhamento em tempo real
+São salvas automaticamente. O avaliador pode continuar e editar até enviar, enquanto o evento estiver em andamento; quem já iniciou segue mesmo depois que a janela da sessão fecha. A organização acompanha tudo no [acompanhamento ao vivo](/documentacao/eventos/ao-vivo), e o avaliador recebe um lembrete diário enquanto tiver pendências.
 
-Durante o período de avaliação, o Gerente acessa **Evento → Avaliações** e visualiza:
+## Mudanças com o evento em andamento
 
-- Quantos projetos já foram avaliados
-- Quais avaliadores já concluíram e quais ainda têm avaliações pendentes
-- Porcentagem de conclusão por disciplina
-
-Esse painel permite identificar rapidamente avaliadores com pendências.
-
-## Avaliações parciais e rascunhos
-
-Os avaliadores podem salvar avaliações como **rascunho** antes de enviá-las definitivamente. Rascunhos não são contabilizados nas estatísticas do evento e podem ser editados a qualquer momento antes do encerramento.
+- Se a organização muda o horário de um avaliador ou o tira de um projeto, ele é avisado.
+- Se um avaliador sai ou é removido, as avaliações que ele não começou são apagadas, as em andamento ficam **não avaliadas** (respostas guardadas) e as enviadas continuam valendo para a nota.
 
 ## Encerramento antecipado
 
-Se necessário, o Gerente pode encerrar o período de avaliações antes da data programada, desde que todos os projetos tenham sido avaliados. Avaliações em rascunho são automaticamente descartadas ao encerrar o período.
-
-> Consulte também [Delegação de Avaliadores](/documentacao/avaliacoes/delegacao) para entender como atribuir projetos a cada avaliador.
+A organização pode encerrar antes do horário mesmo com avaliações em aberto: elas viram **não avaliadas**, com as respostas parciais guardadas. Antes disso, o prazo pode ser estendido. Veja [Encerramento](/documentacao/eventos/encerramento).

@@ -1,71 +1,55 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import React, { useCallback, useEffect, useMemo } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { PublicEventDetailsContext } from "./PublicEventDetailsContext";
 import type {
   PublicEventDetailsContextValue,
   PublicEventDetailsProviderProps,
 } from "./types";
-import { PublicEventDetails } from "@/features/events/types/public-event.types";
-import { mockFetchPublicEventById } from "@/shared/mocks/publicEventDetailsMockData";
+import { useGetPublicEvent } from "@/features/events/services/public";
+import { PublicEventPaths } from "@/features/main/constants/publicEventPaths";
+import { replacePublicSlug } from "@/features/main/helpers/publicSlug.helper";
+import { getPublicErrorKind } from "@/shared/utils/server/publicRequestError";
+import { usePageTitle } from "@/shared/hooks/ui/usePageTitle";
 
 export const PublicEventDetailsProvider: React.FC<PublicEventDetailsProviderProps> = ({
   children,
 }) => {
-  const { id: eventId } = useParams<{ id?: string }>();
+  const { slug } = useParams<{ slug?: string }>();
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  const [eventDetails, setEventDetails] = useState<PublicEventDetails | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
+  const query = useGetPublicEvent({ slug });
+  const eventDetails = query.data ?? null;
+  const canonicalSlug = eventDetails?.canonicalSlug ?? null;
 
-  const fetchCounterRef = useRef(0);
-
-  const fetchDetails = useCallback(async () => {
-    if (!eventId) {
-      setIsLoading(false);
-      setError(new Error("ID do evento não encontrado na URL."));
-      return;
-    }
-
-    const currentId = ++fetchCounterRef.current;
-
-    setIsLoading(true);
-    setError(null);
-    setEventDetails(null);
-
-    try {
-      // Substituir por: GET /api/events/public/:id
-      const data = await mockFetchPublicEventById(eventId);
-
-      if (fetchCounterRef.current !== currentId) return;
-      setEventDetails(data);
-    } catch (err) {
-      if (fetchCounterRef.current !== currentId) return;
-      setError(err instanceof Error ? err : new Error(String(err)));
-      setEventDetails(null);
-    } finally {
-      if (fetchCounterRef.current === currentId) {
-        setIsLoading(false);
-      }
-    }
-  }, [eventId]);
-
+  // Slug antigo: a API responde 200 com o slug vigente (SPA não segue 301). Troca a URL preservando a aba e a
+  // query — num lugar só, para todas as sub-rotas do detalhe.
   useEffect(() => {
-    fetchDetails();
-  }, [fetchDetails]);
+    if (!slug || !canonicalSlug || canonicalSlug === slug) return;
+    const pathname = replacePublicSlug(location.pathname, PublicEventPaths.ROOT, slug, canonicalSlug);
+    if (pathname === location.pathname) return;
+    navigate({ pathname, search: location.search, hash: location.hash }, { replace: true });
+  }, [slug, canonicalSlug, location.pathname, location.search, location.hash, navigate]);
 
-  const refetch = useCallback(async () => {
-    await fetchDetails();
-  }, [fetchDetails]);
+  usePageTitle(eventDetails?.name);
+
+  const { refetch: queryRefetch } = query;
+  const refetch = useCallback(() => {
+    void queryRefetch();
+  }, [queryRefetch]);
 
   const value = useMemo<PublicEventDetailsContextValue>(
     () => ({
-      eventId: eventId ?? null,
+      slug: slug ?? null,
       eventDetails,
-      isLoading,
-      error,
+      isLoading: !!slug && query.isPending,
+      error: query.error ?? null,
+      // Sem slug na URL não há o que buscar: mesmo estado de "não encontrado".
+      notFound: !slug || (!eventDetails && getPublicErrorKind(query.error) === "not_found"),
+      isRefetching: query.isRefetching,
       refetch,
     }),
-    [eventId, eventDetails, isLoading, error, refetch]
+    [slug, eventDetails, query.isPending, query.error, query.isRefetching, refetch],
   );
 
   return (

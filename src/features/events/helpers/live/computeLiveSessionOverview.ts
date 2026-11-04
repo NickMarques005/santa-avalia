@@ -15,15 +15,16 @@ function computeProjectProgress(project: OccurrenceProjectGroup): LiveSessionPro
   const rows = project.formAssignments.flatMap((fa) => fa.evaluators);
   const totalEvaluations = rows.length;
   const completedEvaluations = rows.filter((row) => row.evaluation?.status === "completed").length;
-  const hasOngoing = rows.some(
-    (row) => row.evaluation?.status === "in_progress" || row.evaluation?.status === "paused"
-  );
+  const hasOngoing = rows.some((row) => row.evaluation?.status === "in_progress");
 
   const state = resolveLiveProjectState({ totalEvaluations, completedEvaluations, hasOngoing });
 
   return {
     projectId: project.projectId,
     projectName: project.projectName,
+    imageUrl: project.projectImageUrl ?? null,
+    description: project.projectDescription ?? null,
+    groupMembers: project.groupMembers ?? [],
     formAssignmentIds: project.formAssignments.map((fa) => fa.formAssignment.id),
     totalEvaluations,
     completedEvaluations,

@@ -1,3 +1,4 @@
 export interface SessionExpiredModalProps {
-    onClose: () => void;
+    /** Fecha o aviso e mantém o usuário na página atual. */
+    onStay: () => void;
 }

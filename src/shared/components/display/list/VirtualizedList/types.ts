@@ -18,6 +18,16 @@ export type ManualLoadRenderer = (
 export type VirtualizedListProps<T> = {
   items: T[]; // array de itens a serem renderizados na lista
   renderItem: (item: T, index: number) => React.ReactNode; // função de renderização de cada item (recebe o item e seu índice)
+  /**
+   * Chave estável do item. Sem ela o índice é a chave — o que embaralha o estado/a medição das linhas quando itens são
+   * inseridos no meio ou removidos (lista agrupada, seções recolhíveis, páginas que se fundem).
+   */
+  getItemKey?: (item: T, index: number) => React.Key;
+  /**
+   * Rola até o item de índice `index` (alinhado ao topo). Cada novo objeto dispara uma rolagem — passe um objeto
+   * novo só quando quiser rolar de novo (ex.: foco vindo da URL, quando o item acabou de ser carregado).
+   */
+  scrollToIndex?: { index: number } | null;
 
   // layout
   height?: number; // altura do container da lista (obrigatória para virtualização)

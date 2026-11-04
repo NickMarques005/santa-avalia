@@ -15,6 +15,12 @@ export interface PageSectionCardProps {
   iconSize?: number;
   // Se false, omite o wrapper quadrado e renderiza o ícone inline
   showIconWrapper?: boolean;
+  // Cor do ícone (qualquer valor CSS, inclusive `var(--token)`). Sem ela o ícone
+  // herda o tom neutro padrão do card.
+  iconColor?: string;
+  // Alinha o `description` com o texto do título (recuado pela largura do ícone),
+  // em vez de começar na borda esquerda do card, debaixo do ícone.
+  alignDescriptionWithTitle?: boolean;
   // Conteúdo no lado direito do header (botão "Ver todos", etc.)
   headerRight?: ReactNode;
   // Divider entre header e conteúdo
@@ -24,6 +30,7 @@ export interface PageSectionCardProps {
   contentClassName?: string;
   headerClassName?: string;
   style?: CSSProperties;
-  // Passa padding customizado para o card
+  // Padding customizado do card (1 a 4 valores, como o shorthand do CSS). É
+  // aplicado ao header e ao conteúdo, não ao card — o divider segue de borda a borda.
   padding?: string;
 }

@@ -17,7 +17,9 @@ import {
   calculateLinearScalePoints,
   calculateMultipleChoicePoints,
   calculateRatingPoints,
+  withOtherOption,
 } from "@/shared/lib/scoring/auto-scoring-calculations";
+import { toOptionId } from "@/shared/lib/validation/question-answer-validation";
 import { LinearScaleConfig } from "@/features/form/types/form-question-config.types";
 import { FormSection } from "@/features/form/types/form.types";
 import {
@@ -28,6 +30,10 @@ import {
 } from "@/features/form/types/form.response.types";
 import { FormSettings } from "@/features/form/types/form-settings.types";
 import { FormScoringConfig } from "@/features/form/types/form-scoring.types";
+import {
+  resolveFormFlow,
+  toAnswersByQuestionId,
+} from "@/shared/lib/form-flow/formFlow";
 
 // Props para o hook de cálculos
 export interface UseAppFormScoringCalculationsProps {
@@ -50,6 +56,12 @@ export const useAppFormScoringCalculations = ({
   scoringConfig,
   isPreview = false,
 }: UseAppFormScoringCalculationsProps) => {
+  // Seções percorridas e questões visíveis: só elas entram na nota.
+  const { reachableSectionIds, activeQuestionIds } = useMemo(
+    () => resolveFormFlow(sections, toAnswersByQuestionId(responses)),
+    [sections, responses],
+  );
+
   /**
    * Calcula pontuação de uma questão específica
    * Agora considera scoringData para questões manuais
@@ -132,8 +144,8 @@ export const useAppFormScoringCalculations = ({
             case "multiple_choice":
               if (typeof response === "string" && question.options) {
                 earnedPoints = calculateMultipleChoicePoints(
-                  response,
-                  question.options,
+                  toOptionId(response),
+                  withOtherOption(question.options, question.optionsConfig),
                 );
               }
               break;
@@ -141,8 +153,8 @@ export const useAppFormScoringCalculations = ({
             case "checkboxes":
               if (Array.isArray(response) && question.options) {
                 earnedPoints = calculateCheckboxesPoints(
-                  response as string[],
-                  question.options,
+                  (response as string[]).map(toOptionId),
+                  withOtherOption(question.options, question.optionsConfig),
                   maxPoints,
                   "capped",
                 );
@@ -152,8 +164,8 @@ export const useAppFormScoringCalculations = ({
             case "dropdown":
               if (typeof response === "string" && question.options) {
                 earnedPoints = calculateDropdownPoints(
-                  response,
-                  question.options,
+                  toOptionId(response),
+                  withOtherOption(question.options, question.optionsConfig),
                 );
               }
               break;
@@ -256,6 +268,7 @@ export const useAppFormScoringCalculations = ({
 
       questions.forEach((question) => {
         if (!question.weight?.enabled) return;
+        if (!activeQuestionIds.has(question.id)) return;
 
         const response = responses[question.id];
         const questionScoringData = scoringData[question.id]; // ⭐ BUSCA SCORING DATA
@@ -272,18 +285,34 @@ export const useAppFormScoringCalculations = ({
         totalMax += score.maxPoints;
       });
 
+      // Os pontos ganhos são reescalados para o peso da seção: o peso de uma
+      // questão oculta é redistribuído proporcionalmente às visíveis, então
+      // nota máxima nas questões vistas = nota máxima da seção. Sem questão
+      // ativa pontuável a seção sai do cálculo (maxPoints 0).
       const percentage = totalMax > 0 ? (totalEarned / totalMax) * 100 : 0;
+      const maxPoints = totalMax > 0 ? section.weight.maxPoints : 0;
+
+      // Valor efetivo por questão (o que o respondente vê quando os pesos são exibidos): igual ao configurado
+      // enquanto nenhuma questão da seção está oculta; cresce proporcionalmente quando alguma está.
+      const factor = totalMax > 0 ? maxPoints / totalMax : 1;
 
       return {
         sectionId,
         sectionTitle: section.title,
-        earnedPoints: totalEarned,
-        maxPoints: section.weight.maxPoints,
+        earnedPoints: totalMax > 0 ? totalEarned * factor : 0,
+        maxPoints,
         percentage,
-        questionsScore,
+        questionsScore:
+          factor === 1
+            ? questionsScore
+            : questionsScore.map((score) => ({
+                ...score,
+                earnedPoints: score.earnedPoints * factor,
+                maxPoints: score.maxPoints * factor,
+              })),
       };
     },
-    [sections, responses, scoringData, calculateQuestionScore], // ⭐ ADICIONA scoringData
+    [sections, responses, scoringData, calculateQuestionScore, activeQuestionIds], // ⭐ ADICIONA scoringData
   );
 
   /**
@@ -298,7 +327,7 @@ export const useAppFormScoringCalculations = ({
     let needsReviewCount = 0;
 
     sections.forEach((section) => {
-      if (!section.weight?.enabled) return;
+      if (!section.weight?.enabled || !reachableSectionIds.has(section.id)) return;
 
       const sectionScore = calculateSectionScore(section.id);
       sectionsScore.push(sectionScore);
@@ -341,7 +370,14 @@ export const useAppFormScoringCalculations = ({
       isBelowAverage,
       requiresJustification,
     };
-  }, [sections, formId, scoringConfig, formSettings, calculateSectionScore]);
+  }, [
+    sections,
+    formId,
+    scoringConfig,
+    formSettings,
+    calculateSectionScore,
+    reachableSectionIds,
+  ]);
 
   /**
    * Valida se nota está abaixo da média

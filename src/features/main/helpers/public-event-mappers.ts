@@ -1,63 +1,8 @@
-import { BaseEventCardData } from "@/features/events/components/_cards/BaseEventCard/types";
-import {
-  CompletedPublicEventItem,
-  InProgressPublicEventItem,
-  PublicEventItem,
-  UpcomingPublicEventItem,
-} from "@/features/events/types/event.item.types";
+import type { BaseEventCardData } from "@/features/events/components/_cards/BaseEventCard/types";
+import type { PublicEventItem } from "@/features/events/types/event.public.types";
 
-/** Mapeia evento em andamento para BaseEventCardData */
-export function mapInProgressToCardData(
-  ev: InProgressPublicEventItem,
-): BaseEventCardData {
-  return {
-    id: ev.id,
-    name: ev.name,
-    slug: ev.slug,
-    status: ev.status,
-    imageUrl: ev.imageUrl,
-    shortDescription: ev.shortDescription,
-    locationName: ev.locationName,
-    // Usa startDate como referência de data relativa
-    dateIso: ev.startDate,
-  };
-}
-
-/** Mapeia próximo evento para BaseEventCardData */
-export function mapUpcomingToCardData(
-  ev: UpcomingPublicEventItem,
-): BaseEventCardData {
-  return {
-    id: ev.id,
-    name: ev.name,
-    slug: ev.slug,
-    status: ev.status,
-    imageUrl: ev.imageUrl,
-    shortDescription: ev.shortDescription,
-    locationName: ev.locationName,
-    dateIso: ev.startDate,
-  };
-}
-
-/** Mapeia evento concluído para BaseEventCardData */
-export function mapCompletedToCardData(
-  ev: CompletedPublicEventItem,
-): BaseEventCardData {
-  return {
-    id: ev.id,
-    name: ev.name,
-    slug: ev.slug,
-    status: ev.status,
-    imageUrl: ev.imageUrl,
-    shortDescription: ev.shortDescription,
-    locationName: ev.locationName,
-    dateIso: ev.startDate,
-  };
-}
-
-export function mapPublicEventToCardData(
-  ev: PublicEventItem,
-): BaseEventCardData {
+/** Mapeia um evento da API pública (lista/landing) para o BaseEventCardData. `startDate` é a referência da data relativa. */
+export function mapPublicEventToCardData(ev: PublicEventItem): BaseEventCardData {
   return {
     id: ev.id,
     name: ev.name,

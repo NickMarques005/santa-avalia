@@ -1,7 +1,7 @@
-import { PublicProjectRankingItemData } from "@/features/projects/types/project.item.types";
+import type { PublicProjectRankingItem } from "@/features/projects/types/project.public.types";
 
 export interface RankingProjectCardProps {
-    project: PublicProjectRankingItemData;
+    project: PublicProjectRankingItem;
     rank: number;
     isActive?: boolean;
 }

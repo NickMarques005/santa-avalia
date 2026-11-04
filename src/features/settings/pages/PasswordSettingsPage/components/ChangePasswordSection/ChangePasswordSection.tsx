@@ -86,6 +86,11 @@ const ChangePasswordSection: FC = () => {
                 />
               </SettingsFormGroup>
             ))}
+            <InfoMessage
+              variant="default"
+              compact
+              description="Ao atualizar a senha, você será desconectado de todos os dispositivos e receberá um e-mail de confirmação."
+            />
             <div className={styles.actions}>
               <Button
                 type="submit"

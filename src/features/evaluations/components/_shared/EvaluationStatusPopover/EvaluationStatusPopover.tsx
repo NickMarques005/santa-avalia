@@ -6,12 +6,16 @@ import {
   LuMapPin,
   LuVideo,
   LuClipboardList,
+  LuUser,
 } from "react-icons/lu";
 import styles from "./EvaluationStatusPopover.module.scss";
 import { EvaluationStatusPopoverProps } from "./types";
 import BasePopover from "@/shared/components/overlay/popover/BasePopover";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import ResourceStatusBadge from "@/shared/components/primitives/badge/ResourceStatusBadge";
+import RoleBadge from "@/shared/components/primitives/badge/RoleBadge";
+import ProfileAvatar from "@/shared/components/primitives/avatar/ProfileAvatar";
+import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 import { EVALUATION_RESOURCE_STATUS } from "@/features/evaluations/constants/evaluationResourceStatus.config";
 import EvaluationStatusPopoverTimerSection from "./EvaluationStatusPopoverTimerSection";
 import {
@@ -32,6 +36,10 @@ const EvaluationStatusPopover: React.FC<EvaluationStatusPopoverProps> = ({
   const { isTabletDown } = useResponsive();
   const { evaluation, occurrence, event } = bundle;
   const statusEntry = EVALUATION_RESOURCE_STATUS[status];
+  const badgeSize = isTabletDown ? "sm" : "md";
+  const evaluator = bundle.assignedEvaluators.find(
+    (item) => item.userId === evaluation.evaluatorId,
+  );
 
   const windowStart = occurrence?.startsAt ?? event?.startsAt ?? null;
 
@@ -62,11 +70,20 @@ const EvaluationStatusPopover: React.FC<EvaluationStatusPopoverProps> = ({
         <div className={styles.headerContent}>
           <h3 className={styles.headerTitle}>{pageTitle}</h3>
           <div className={styles.headerTitleInfo}>
-            <ResourceStatusBadge
-              label={statusEntry.label}
-              tone={statusEntry.tone}
-              size={isTabletDown ? "sm" : "md"}
-            />
+            <div className={styles.headerBadges}>
+              <ResourceStatusBadge
+                label={statusEntry.label}
+                tone={statusEntry.tone}
+                size={badgeSize}
+              />
+              {bundle.viewer.isEvaluator && (
+                <ResourceStatusBadge
+                  label="Minha avaliação"
+                  tone="info"
+                  size={badgeSize}
+                />
+              )}
+            </div>
             <span className={styles.headerRound}>
               Rodada {evaluation.round}
             </span>
@@ -75,6 +92,31 @@ const EvaluationStatusPopover: React.FC<EvaluationStatusPopoverProps> = ({
       </div>
 
       <div className={styles.body}>
+        {evaluator && (
+          <section className={styles.section}>
+            <span className={styles.sectionLabel}>
+              <LuUser size={13} /> Avaliador
+            </span>
+            <div className={styles.evaluatorCard}>
+              <ProfileAvatar
+                avatarImage={evaluator.avatarUrl}
+                size={40}
+                backgroundColor={getThemeColor(bundle.form.theme?.color ?? "blue")}
+              />
+              <div className={styles.evaluatorInfo}>
+                <span className={styles.evaluatorName} title={evaluator.name}>
+                  {evaluator.name}
+                </span>
+                <RoleBadge
+                  role={evaluator.role}
+                  isOrganizer={evaluator.role === "organizador"}
+                  variant="small"
+                />
+              </div>
+            </div>
+          </section>
+        )}
+
         <section className={styles.section}>
           <span className={styles.sectionLabel}>
             <LuRepeat size={13} /> Rotina

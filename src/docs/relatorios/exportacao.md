@@ -1,32 +1,40 @@
 # Exportação de Dados
 
-O Santa Avalia permite exportar qualquer relatório em múltiplos formatos para uso fora do sistema.
-
-## Formatos disponíveis
+Todo relatório pode ser gerado em quatro formatos:
 
 | Formato | Melhor para |
 |---|---|
-| **Excel (.xlsx)** | Análises adicionais, fórmulas, tabelas dinâmicas |
-| **CSV** | Integração com outros sistemas e ferramentas de dados |
-| **PDF** | Divulgação de resultados, impressão, arquivamento |
-| **Word (.docx)** | Relatórios editáveis para inclusão em documentos institucionais |
+| **PDF** | Imprimir, arquivar e divulgar, com gráficos e tabelas paginadas |
+| **Word (.docx)** | Editar o texto e anexar a documentos institucionais; gráficos viram tabelas com barras |
+| **Excel (.xlsx)** | Analisar as notas, com uma aba por seção e números reais para filtrar e somar |
+| **CSV** | Integrar com outros sistemas: dado bruto, sem gráficos nem cor |
 
-## Como exportar
+## Gerar
 
-1. Acesse o relatório desejado em **Evento → Relatórios**
-2. Configure os filtros e colunas que deseja incluir
-3. Clique em **Exportar**
-4. Escolha o formato
-5. O arquivo é gerado e baixado automaticamente
+Só é possível gerar relatório de um **evento encerrado**. Você escolhe o tipo, a origem (a avaliação ou o projeto, quando o tipo pede), o formato, as peças de conteúdo e a aparência (veja [Personalização](/documentacao/relatorios/personalizacao)). Uma prévia do conteúdo acompanha a montagem.
 
-## O que é exportado
+## Guardar ou só baixar
 
-Por padrão, a exportação inclui exatamente o que está visível na tela — com os filtros e ordenação aplicados. Para exportar todos os dados sem filtros, remova os filtros antes de exportar.
+- **Salvar na biblioteca:** o relatório fica guardado, pode ser baixado de novo e compartilhado.
+- **Só baixar:** o arquivo fica disponível por **1 hora** e depois é apagado.
 
-## Exportações agendadas
+## Agendar
 
-Administradores podem configurar exportações automáticas recorrentes — útil para eventos de longa duração que precisam de relatórios periódicos. Acesse **Configurações → Relatórios → Exportações Agendadas**.
+Pelos Recursos do evento, a geração pode ser agendada:
 
-## Limite de linhas
+- **Ao encerrar o evento:** o relatório sai assim que o evento termina, já com o resultado final, e você é avisado quando ficar pronto.
+- **Em data e hora:** gera uma vez, no horário escolhido.
 
-Exportações em PDF têm um limite de 500 projetos por arquivo. Para eventos maiores, use Excel ou CSV, que não têm limite de linhas.
+Agendamentos podem ser pausados ou removidos, e todo relatório agendado é salvo na biblioteca.
+
+## Compartilhar
+
+Relatórios guardados na biblioteca ganham um **link de compartilhamento** válido por **7, 14 ou 30 dias** (padrão: 7). Quem recebe o link baixa o arquivo sem precisar de conta. O link só é exibido uma vez, na criação, e pode ser **revogado** a qualquer momento. Links expirados, revogados ou inválidos mostram a mesma mensagem de "Link indisponível".
+
+## Excluir e lixeira
+
+Excluir um relatório o move para a lixeira e desativa seus links. Um administrador pode **restaurá-lo** por até **30 dias**; depois disso ele é apagado de vez. Veja [Biblioteca](/documentacao/biblioteca/introducao).
+
+## Privacidade
+
+Em eventos com **avaliação anônima**, o relatório não revela quem avaliou: os avaliadores aparecem como "Avaliador 1", "Avaliador 2"... e o horário de envio é omitido. Só a peça **Participação dos avaliadores** mostra nomes, pois serve para cobrar pendências e não revela nota de ninguém.

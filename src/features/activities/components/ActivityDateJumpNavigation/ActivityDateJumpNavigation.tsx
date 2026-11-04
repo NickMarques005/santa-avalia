@@ -59,6 +59,7 @@ const ActivityDateJumpNavigation = ({
   isRangeActive,
   onRangeActiveChange,
   size = "md",
+  scheme = "primary",
   className,
 }: ActivityDateJumpNavigationProps) => {
   const { open, toggleOpen, close, containerRef } = useSelectDropdown();
@@ -110,6 +111,7 @@ const ActivityDateJumpNavigation = ({
         icon={LuCalendarDays}
         disabled={!isRangeActive}
         size={size}
+        variant={scheme === "admin" ? "blue" : "red"}
       />
 
       <div className={styles.stepGroup}>
@@ -156,7 +158,7 @@ const ActivityDateJumpNavigation = ({
       {showTodayButton && (
         <Button
           type="button"
-          scheme="danger"
+          scheme={scheme === "admin" ? "admin" : "danger"}
           variant="ghost"
           size={size}
           radius="pill"
@@ -168,7 +170,7 @@ const ActivityDateJumpNavigation = ({
 
       <Button
         type="button"
-        scheme={isRangeActive ? "neutral" : "primary"}
+        scheme={isRangeActive ? "neutral" : scheme}
         variant={isRangeActive ? "outline" : "filled"}
         size={size}
         radius="pill"

@@ -4,13 +4,15 @@ import { TbCheck, TbFlag } from "react-icons/tb";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import images from "@/shared/utils/ui/images/images";
 import { DEFAULT_EVENT_TIMEZONE } from "@/features/events/helpers/formatEventSchedule.helper";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
-import type { EventJourneyStep } from "@/features/events/types/event.live.overview.types";
+import useNow from "@/shared/hooks/time/now/useNow";
+import { resolveJourneyMoment, type JourneyMoment } from "@/features/events/helpers/live/journeyMoment";
+import { buildEventJourney } from "@/features/events/helpers/live/buildEventJourney";
+import type { EventLiveData } from "@/features/events/types/event.live.types";
+import LiveEventJourneyNote from "../LiveEventJourneyNote/LiveEventJourneyNote";
 import styles from "./LiveEventJourneyCard.module.scss";
 
 interface LiveEventJourneyCardProps {
-  steps: EventJourneyStep[];
-  status: EventStatus;
+  event: EventLiveData;
 }
 
 // Dia no fuso do EVENTO (não no do navegador) — perto da meia-noite os dois divergem.
@@ -24,19 +26,17 @@ const formatStepDate = (iso: string | null) =>
       })
     : "—";
 
-const NOTE_BY_STATUS: Partial<Record<EventStatus, { title: string; text: string }>> = {
-  in_progress: {
-    title: "O evento está em andamento.",
-    text: "Acompanhe o progresso das atividades e mantenha-se atualizado sobre as próximas etapas.",
-  },
-  completed: {
-    title: "O evento foi encerrado.",
-    text: "Todas as sessões foram finalizadas. Consulte os relatórios para ver os resultados.",
-  },
+
+const RUNNING_ILLUSTRATION = images.event_images.illustrations.live_event_journey_section_illustration;
+const ILLUSTRATION_BY_MOMENT: Record<JourneyMoment, string | null> = {
+  running: RUNNING_ILLUSTRATION,
+  idle: RUNNING_ILLUSTRATION,
+  extended: RUNNING_ILLUSTRATION,
 };
 
-const LiveEventJourneyCard: React.FC<LiveEventJourneyCardProps> = ({ steps, status }) => {
-  const note = NOTE_BY_STATUS[status];
+const LiveEventJourneyCard: React.FC<LiveEventJourneyCardProps> = ({ event }) => {
+  const steps = buildEventJourney(event);
+  const moment = resolveJourneyMoment(event, new Date(useNow()));
 
   return (
     <PageSectionCard title="Jornada do Evento" icon={TbFlag} iconSize={18} className={styles.card}>
@@ -67,19 +67,8 @@ const LiveEventJourneyCard: React.FC<LiveEventJourneyCardProps> = ({ steps, stat
         })}
       </ol>
 
-      {note && (
-        <div className={styles.note}>
-          <img
-            src={images.home_images.illustrations.home_events_seahorse}
-            alt=""
-            aria-hidden="true"
-            className={styles.mascot}
-          />
-          <div className={styles.noteText}>
-            <p className={styles.noteTitle}>{note.title}</p>
-            <p className={styles.noteBody}>{note.text}</p>
-          </div>
-        </div>
+      {event.status === "in_progress" && (
+        <LiveEventJourneyNote event={event} moment={moment} illustration={ILLUSTRATION_BY_MOMENT[moment]} />
       )}
     </PageSectionCard>
   );

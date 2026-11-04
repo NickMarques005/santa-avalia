@@ -6,12 +6,12 @@ import CustomCollapsibleSection from "@/shared/components/composition/collapsibl
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import images from "@/shared/utils/ui/images/images";
 import ProjectEvaluationGroupCard from "./components/ProjectEvaluationGroupCard";
+import { countGroupStatuses } from "@/features/events/helpers/live/countGroupStatuses";
 import type { OccurrenceEvaluationGroup } from "@/features/events/types/event.live.evaluation.types";
 
 interface SessionEvaluationsCardProps {
   group: OccurrenceEvaluationGroup;
   canGrade: boolean;
-  canManageResources: boolean;
   currentUserId?: string;
   focusProjectId?: string | null;
 }
@@ -19,7 +19,6 @@ interface SessionEvaluationsCardProps {
 const SessionEvaluationsCard: React.FC<SessionEvaluationsCardProps> = ({
   group,
   canGrade,
-  canManageResources,
   currentUserId,
   focusProjectId,
 }) => {
@@ -31,24 +30,7 @@ const SessionEvaluationsCard: React.FC<SessionEvaluationsCardProps> = ({
     if (focusProjectId) setFocusVersion((v) => v + 1);
   }, [focusProjectId]);
 
-  const totalEvaluations = group.projects.reduce(
-    (acc, p) =>
-      acc +
-      p.formAssignments.reduce((sum, fa) => sum + fa.evaluators.length, 0),
-    0,
-  );
-  const completedEvaluations = group.projects.reduce(
-    (acc, p) =>
-      acc +
-      p.formAssignments.reduce(
-        (sum, fa) =>
-          sum +
-          fa.evaluators.filter((row) => row.evaluation?.status === "completed")
-            .length,
-        0,
-      ),
-    0,
-  );
+  const { total: totalEvaluations, completed: completedEvaluations } = countGroupStatuses(group);
 
   return (
     <div className={styles.card}>
@@ -81,9 +63,7 @@ const SessionEvaluationsCard: React.FC<SessionEvaluationsCardProps> = ({
             <EmptyStateFallback
               title="Nenhum projeto designado"
               description="Nenhum vínculo de avaliação foi designado a esta sessão ainda."
-              illustrationSrc={
-                images.state_images.illustrations.small_calendar_empty
-              }
+              illustrationSrc={images.state_images.illustrations.small_calendar_empty}
               size="small"
               showCircularBackground={true}
               centered={true}
@@ -95,20 +75,15 @@ const SessionEvaluationsCard: React.FC<SessionEvaluationsCardProps> = ({
                   key={`${project.projectId}-${focusVersion}`}
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.25,
-                    delay: index * 0.05,
-                    ease: "easeOut",
-                  }}
+                  transition={{ duration: 0.25, delay: index * 0.05, ease: "easeOut" }}
                 >
                   <ProjectEvaluationGroupCard
                     project={project}
                     canGrade={canGrade}
-                    canManageResources={canManageResources}
                     currentUserId={currentUserId}
+                    dueAt={group.occurrence.endsAt}
                     defaultExpanded={
-                      focusProjectId === project.projectId ||
-                      (!focusProjectId && index === 0)
+                      focusProjectId === project.projectId || (!focusProjectId && index === 0)
                     }
                   />
                 </motion.div>

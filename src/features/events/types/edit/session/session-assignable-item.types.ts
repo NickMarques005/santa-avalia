@@ -16,6 +16,7 @@ export interface SessionFormAssignmentItem {
   formThemeColor?: FormThemeColor;
   formStatus?: FormStatus;
   accessMode: "restricted" | "open";
+  openEvaluatorsLimit?: number | null;
   // Se false, a sessão designada (currentSessionId) é só informativa/visual
   // — validação de horário do avaliador cai pro período do evento inteiro.
   restrictedToSessionPeriod: boolean;
@@ -25,6 +26,8 @@ export interface SessionFormAssignmentItem {
   projectName: string;
   projectAvatarUrl?: string;
   currentSessionId?: string | null; // null = não designado a nenhuma sessão
+  // Só no detalhe de 1 vínculo: avaliadores com avaliação iniciada/concluída — não podem ser removidos dele.
+  startedEvaluatorIds?: string[];
   // UI-only: cópia local otimista exibida na sessão-alvo enquanto o
   // drag-and-drop ainda não foi confirmado (aguardando mutation ou o
   // diálogo de confirmação de conflito) — nunca vem da API. Ver

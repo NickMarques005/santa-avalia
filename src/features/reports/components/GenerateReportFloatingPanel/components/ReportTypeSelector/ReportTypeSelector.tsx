@@ -10,7 +10,8 @@ import {
 import type { ReportType } from "@/features/reports/types/report.types";
 
 interface ReportTypeSelectorProps {
-  value: ReportType;
+  // `undefined` = ainda não escolhido (página `/criar`, onde os passos começam em aberto).
+  value?: ReportType;
   onChange: (type: ReportType) => void;
   // Tipos que o usuário pode escolher — o modo restrito do avaliador (RDN
   // §5.1) só libera `evaluation`; os demais aparecem, mas travados.

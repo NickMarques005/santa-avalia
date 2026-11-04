@@ -14,9 +14,15 @@
     padding: 1.5rem;
     gap: 1.25rem;
   }
+
+  @include is-mobile-large-down {
+    align-items: stretch;
+    padding: 1.25rem 1rem;
+  }
 }
 
 .left {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 1.25rem;
@@ -66,21 +72,17 @@
   gap: 0.75rem;
   flex-shrink: 0;
 
+  @include is-tablet-down {
+    flex-wrap: wrap;
+  }
+
   @include is-mobile-large-down {
     width: 100%;
-    flex-wrap: wrap;
 
-    // Garante que os containers do BaseLink se expandam
-    > div {
-      flex: 1;
-      width: 100%;
-
-      a {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
+    // ButtonLink renderiza o <a> direto (sem container): cada botão ocupa a linha inteira quando não cabem lado a lado
+    > a {
+      flex: 1 1 11rem;
+      justify-content: center;
     }
   }
 }

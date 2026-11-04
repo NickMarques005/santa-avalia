@@ -139,7 +139,6 @@ const CurrentEventLiveProjectDetailPage: React.FC = () => {
           groups={evaluationGroups}
           isLoading={isLoadingSessions}
           canGrade={!!event?.permissions.canGrade}
-          canManageResources={!!event?.permissions.canManageResources}
           currentUserId={user?.id}
         />
       </div>

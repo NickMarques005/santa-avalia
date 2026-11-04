@@ -1,139 +1,93 @@
 import { useCallback, useMemo, useState } from "react";
-import { REPORT_BLOCK_CATALOG } from "@/features/reports/constants/reportBlockCatalog";
 import { REPORT_TYPE_ORIGIN } from "@/features/reports/constants/reportTypeVisuals";
+import { useReportConfigDraft } from "@/features/reports/hooks/useReportConfigDraft";
 import type {
-  ReportAppearance,
-  ReportBlockDefinition,
+  EventReportAppearance,
   ReportFilters,
-  ReportFormatType,
   ReportGenerateRequest,
   ReportType,
 } from "@/features/reports/types/report.types";
+import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
 
-const TOP_N_BLOCK_ID = "top_n_highlight";
-const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
+export const REPORT_TITLE_MAX_LENGTH = 120;
 
-const getAllBlockIds = (type: ReportType) =>
-  REPORT_BLOCK_CATALOG[type].map((block) => block.id);
-
-const getTopNParam = () =>
-  REPORT_BLOCK_CATALOG.comparative.find((block) => block.id === TOP_N_BLOCK_ID)
-    ?.param;
+// Espelha o título padrão do backend (generateReport.service) — só pra mostrar de placeholder.
+const TITLE_TYPE_LABEL: Record<ReportType, string> = {
+  evaluation: "avaliação",
+  project: "projeto",
+  event: "evento",
+  comparative: "comparativo",
+};
 
 export interface UseGenerateReportFormParams {
   eventId: string;
-  initialType?: ReportType;
+  eventName: string;
+  // Modelo aplicado (template salvo ou modelo pronto): pré-carrega tipo/formato/peças/agrupar/aparência.
+  // Template salvo também manda `templateId` no request (o servidor conta o uso).
+  preset?: ReportPreset;
   // RDN §5.1 — geração restrita do avaliador: só `evaluation`, sempre efêmera.
   restricted: boolean;
   // EventSettings.reports.appearance — default do evento (RDN §7).
-  defaultAppearance?: ReportAppearance;
+  defaultAppearance?: EventReportAppearance;
 }
 
 // Estado do formulário do painel de geração (RDN §8 passo 1: type, filters,
 // format, blocks, appearance, persist). Fica num hook pra a prévia, o rodapé e
-// o agendamento lerem exatamente a mesma configuração.
+// o agendamento lerem exatamente a mesma configuração. A parte que não depende
+// de evento (tipo/formato/peças/agrupar/aparência) vem de `useReportConfigDraft`,
+// compartilhada com o painel de templates.
 export function useGenerateReportForm({
   eventId,
-  initialType,
+  eventName,
+  preset,
   restricted,
   defaultAppearance,
 }: UseGenerateReportFormParams) {
-  const [type, setTypeState] = useState<ReportType>(
-    restricted ? "evaluation" : (initialType ?? "evaluation"),
-  );
-  const [originId, setOriginId] = useState<string | undefined>(undefined);
-  const [format, setFormat] = useState<ReportFormatType>("pdf");
-  // Peças vêm todas ligadas por padrão (RDN §2: opt-out).
-  const [selectedBlocks, setSelectedBlocks] = useState<string[]>(() =>
-    getAllBlockIds(restricted ? "evaluation" : (initialType ?? "evaluation")),
-  );
-  const [topN, setTopNState] = useState<number>(() => getTopNParam()?.default ?? 5);
-  const [persistChoice, setPersistChoice] = useState(true);
-  // Só o que o usuário sobrescreveu — o resto herda do evento (RDN §7).
-  const [appearanceOverride, setAppearanceOverride] = useState<ReportAppearance>({});
+  const draft = useReportConfigDraft({
+    initial: preset && {
+      type: preset.type,
+      format: preset.format,
+      blocks: preset.blocks,
+      topN: preset.topN,
+      groupBy: preset.groupBy,
+      appearance: preset.appearance,
+    },
+    lockedType: restricted ? "evaluation" : undefined,
+  });
 
+  const [originId, setOriginId] = useState<string | undefined>(undefined);
+  const [persistChoice, setPersistChoice] = useState(true);
+  // Vazio = o backend usa o título padrão; nome repetido no evento ganha " (2)", " (3)"…
+  const [title, setTitle] = useState("");
+
+  const { type, setType: setDraftType } = draft;
   const persist = restricted ? false : persistChoice;
   const origin = REPORT_TYPE_ORIGIN[type];
-  const blocks = REPORT_BLOCK_CATALOG[type];
+  const defaultTitle = `Relatório de ${TITLE_TYPE_LABEL[type]} — ${eventName}`;
 
-  // Blocos de gráfico não existem em CSV (RDN §2/§3) — ficam desabilitados.
-  const isBlockDisabled = useCallback(
-    (block: ReportBlockDefinition) => format === "csv" && block.chart,
-    [format],
-  );
-
-  const availableBlocks = useMemo(
-    () => blocks.filter((block) => !isBlockDisabled(block)),
-    [blocks, isBlockDisabled],
-  );
-
-  // Ordem sempre a do catálogo, nunca a de clique (RDN §2).
-  const effectiveBlockIds = useMemo(
-    () =>
-      availableBlocks
-        .filter((block) => selectedBlocks.includes(block.id))
-        .map((block) => block.id),
-    [availableBlocks, selectedBlocks],
-  );
-
+  // Trocar o tipo invalida a origem escolhida (era uma avaliação/projeto do tipo anterior).
   const setType = useCallback(
     (next: ReportType) => {
-      if (restricted || next === type) return;
-      setTypeState(next);
+      if (next === type) return;
+      setDraftType(next);
       setOriginId(undefined);
-      setSelectedBlocks(getAllBlockIds(next));
     },
-    [restricted, type],
+    [type, setDraftType],
   );
 
-  const toggleBlock = useCallback((blockId: string) => {
-    setSelectedBlocks((current) =>
-      current.includes(blockId)
-        ? current.filter((id) => id !== blockId)
-        : [...current, blockId],
-    );
-  }, []);
-
-  const areAllBlocksSelected = effectiveBlockIds.length === availableBlocks.length;
-
-  // Só mexe nas peças disponíveis (em CSV os gráficos ficam de fora) — a
-  // escolha delas é preservada pra quando voltar a um formato com gráfico.
-  const toggleAllBlocks = useCallback(() => {
-    const availableIds = availableBlocks.map((block) => block.id);
-    setSelectedBlocks((current) =>
-      areAllBlocksSelected
-        ? current.filter((id) => !availableIds.includes(id))
-        : Array.from(new Set([...current, ...availableIds])),
-    );
-  }, [areAllBlocksSelected, availableBlocks]);
-
-  const setTopN = useCallback((value: number) => {
-    const param = getTopNParam();
-    const min = param?.min ?? 1;
-    const max = param?.max ?? 20;
-    if (Number.isNaN(value)) return;
-    setTopNState(Math.min(max, Math.max(min, Math.round(value))));
-  }, []);
-
-  const updateAppearance = useCallback((patch: ReportAppearance) => {
-    setAppearanceOverride((current) => ({ ...current, ...patch }));
-  }, []);
-
-  const resetAppearance = useCallback(() => setAppearanceOverride({}), []);
-
-  const resolvedAppearance = useMemo<ReportAppearance>(
-    () => ({
-      primaryColor: appearanceOverride.primaryColor ?? defaultAppearance?.primaryColor,
-      logoUrl: appearanceOverride.logoUrl ?? defaultAppearance?.logoUrl,
-    }),
-    [appearanceOverride, defaultAppearance],
-  );
-
-  const hasAppearanceOverride = Boolean(
-    appearanceOverride.primaryColor || appearanceOverride.logoUrl,
-  );
-
-  const isTopNActive = type === "comparative" && effectiveBlockIds.includes(TOP_N_BLOCK_ID);
+  const resolvedAppearance = useMemo(() => {
+    const override = draft.appearanceOverride;
+    // Campo a campo, como o servidor: "sem logo" (da geração ou, na falta, do evento) vence; senão a própria > a do evento.
+    const showLogo = override.showLogo ?? defaultAppearance?.showLogo ?? true;
+    const logo = override.logoImageId ? override : defaultAppearance?.logoImageId ? defaultAppearance : null;
+    return {
+      // `||`: campo vazio no override volta ao default do evento.
+      primaryColor: override.primaryColor || defaultAppearance?.primaryColor || undefined,
+      showLogo,
+      logoUrl: showLogo ? (logo?.logoUrl ?? undefined) : undefined,
+      tableTheme: override.tableTheme,
+    };
+  }, [draft.appearanceOverride, defaultAppearance]);
 
   // Configuração pronta pra POST /reports/generate (menos `persist`) — também
   // é o `reportConfig` do agendamento (RDN §9).
@@ -143,69 +97,40 @@ export function useGenerateReportForm({
     if (type === "project") filters.projectId = originId;
     if (type === "comparative" && originId) filters.disciplineId = originId;
 
-    const appearance: ReportAppearance = {};
-    if (appearanceOverride.primaryColor && HEX_COLOR_REGEX.test(appearanceOverride.primaryColor)) {
-      appearance.primaryColor = appearanceOverride.primaryColor;
-    }
-    const logoUrl = appearanceOverride.logoUrl?.trim();
-    if (logoUrl) appearance.logoUrl = logoUrl;
-
-    return {
-      type,
-      format,
-      filters,
-      blocks: effectiveBlockIds,
-      ...(isTopNActive && { blockParams: { [TOP_N_BLOCK_ID]: topN } }),
-      // CSV é dado bruto: aparência não se aplica (RDN §7).
-      ...(format !== "csv" && Object.keys(appearance).length > 0 && { appearance }),
-    };
-  }, [eventId, type, format, originId, effectiveBlockIds, isTopNActive, topN, appearanceOverride]);
+    return { ...draft.config, filters };
+  }, [eventId, type, originId, draft.config]);
 
   const request = useMemo<ReportGenerateRequest>(
-    () => ({ ...reportConfig, persist }),
-    [reportConfig, persist],
+    () => ({
+      ...reportConfig,
+      persist,
+      ...(title.trim() && { title: title.trim() }),
+      ...(preset?.templateId && { templateId: preset.templateId }),
+    }),
+    [reportConfig, persist, title, preset?.templateId],
   );
 
-  // ⚠️ O backend interpreta `blocks: []` como "todas as peças"
-  // (reportBlockCatalog.service.ts), então "nenhuma peça opcional" não é
-  // expressável hoje — exigir ao menos uma evita gerar um relatório completo
-  // quando o usuário queria um enxuto. Ver TODO-reports-postevento-pendencias.md.
+  // `blocks: []` = só o conteúdo mandatório (resumo, e no comparativo o ranking) — o backend
+  // distingue `[]` de "todas" desde a Fase 7, então desmarcar todas as peças é um pedido válido.
   const validationMessage = useMemo<string | null>(() => {
     if (origin.required && !originId) {
-      return type === "evaluation"
-        ? "Selecione a avaliação de origem."
-        : "Selecione o projeto de origem.";
-    }
-    if (effectiveBlockIds.length === 0) {
-      return "Selecione ao menos uma peça de conteúdo.";
+      return type === "evaluation" ? "Selecione a avaliação de origem." : "Selecione o projeto de origem.";
     }
     return null;
-  }, [origin.required, originId, type, effectiveBlockIds.length]);
+  }, [origin.required, originId, type]);
 
   return {
-    type,
+    ...draft,
     setType,
     origin,
     originId,
     setOriginId,
-    format,
-    setFormat,
-    blocks,
-    isBlockDisabled,
-    availableBlocks,
-    selectedBlockIds: effectiveBlockIds,
-    toggleBlock,
-    toggleAllBlocks,
-    areAllBlocksSelected,
-    topN,
-    setTopN,
     persist,
     setPersist: setPersistChoice,
-    appearanceOverride,
+    title,
+    setTitle,
+    defaultTitle,
     resolvedAppearance,
-    hasAppearanceOverride,
-    updateAppearance,
-    resetAppearance,
     reportConfig,
     request,
     validationMessage,

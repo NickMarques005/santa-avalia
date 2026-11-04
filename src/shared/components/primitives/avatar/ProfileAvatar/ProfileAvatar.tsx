@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./ProfileAvatar.module.scss";
 import { ProfileAvatarProps } from "./types";
 import { normalizeSize } from "@/shared/utils/ui/size/componentSize";
-import { FaUser } from "react-icons/fa6";
+import { FaUser } from "react-icons/fa";
 
 const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   avatarImage,
@@ -10,6 +10,7 @@ const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   backgroundColor = "#880e39",
   iconColor = "#fff",
   boxShadow,
+  fallbackIcon: FallbackIcon = FaUser,
 }: ProfileAvatarProps) => {
   const normalized = normalizeSize(size);
   const cssSize = normalized.css;
@@ -55,12 +56,9 @@ const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
             justifyContent: "center",
           }}
         >
-          <FaUser
+          <FallbackIcon
             size={iconSize}
             color={iconColor}
-            style={{
-              borderRadius: "50%",
-            }}
           />
         </div>
       )}

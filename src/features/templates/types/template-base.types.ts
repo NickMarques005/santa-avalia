@@ -2,10 +2,9 @@ import { WithAudit } from "@/shared/types/audit/audit.types";
 import { WithLifecycle } from "@/shared/types/lifecycle/lifecycle.types";
 import { TemplateDiscipline } from "./template-discipline.types";
 import { EditFormTemplateItem } from "./template-form.types";
+import { ReportTemplate } from "./template-report.types";
 
-// "report" propositalmente fora — sem RDN de Templates de Relatório ainda
-// (ver ReportTemplatesPage, que fica intocada nesta rodada).
-export type TemplateType = "discipline" | "form";
+export type TemplateType = "discipline" | "form" | "report";
 
 // personal: só o dono vê/aplica. shared: qualquer usuário vê/aplica (dono
 // continua sendo quem criou). global: promovido por admin, destaque na
@@ -53,6 +52,11 @@ export type FormTemplatePreview = Pick<
   | "updatedAt"
 >;
 
+export type ReportTemplatePreview = Pick<
+  ReportTemplate,
+  "id" | "title" | "description" | "reportType" | "format" | "visibility" | "usageCount" | "lastUsedAt" | "updatedAt"
+>;
+
 export type DisciplineTemplatePreview = Pick<
   TemplateDiscipline,
   "id" | "name" | "description" | "avatarUrl" | "visibility" | "usageCount" | "lastUsedAt"
@@ -64,6 +68,7 @@ export type DisciplineTemplatePreview = Pick<
 // recebem o objeto tipado sem casts.
 export type BaseTemplateItem =
   | { type: "form"; data: FormTemplatePreview }
-  | { type: "discipline"; data: DisciplineTemplatePreview };
+  | { type: "discipline"; data: DisciplineTemplatePreview }
+  | { type: "report"; data: ReportTemplatePreview };
 
 export type BaseTemplateItemType = BaseTemplateItem["type"];

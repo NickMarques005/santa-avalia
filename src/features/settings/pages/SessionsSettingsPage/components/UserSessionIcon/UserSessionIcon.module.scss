@@ -1,0 +1,16 @@
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: $border-radius-md;
+  color: #6b7280;
+  background-color: #f3f4f6;
+}
+
+.highlighted {
+  color: #f82f2f;
+  background-color: color-mix(in srgb, #f82f2f 10%, white);
+}

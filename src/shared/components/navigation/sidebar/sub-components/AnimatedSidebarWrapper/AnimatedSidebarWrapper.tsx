@@ -4,6 +4,11 @@ import { createPortal } from "react-dom";
 import styles from "./AnimatedSidebarWrapper.module.scss";
 import { AnimatedSidebarWrapperProps } from "./types";
 import { useSidebarAnimations } from "./hooks/useSidebarAnimations";
+import { OverlayLayerProvider } from "@/app/contexts/local/ui/OverlayLayerContext";
+import { Z_INDEX } from "@/shared/styles/utils/z-index";
+
+// Dropdowns/popovers dentro do drawer precisam ficar acima dele (sidebar = 410)
+const SIDEBAR_DROPDOWN_Z_INDEX = Z_INDEX.sidebar + 10;
 
 const AnimatedSidebarWrapper: React.FC<AnimatedSidebarWrapperProps> = ({
   isOpen,
@@ -86,7 +91,9 @@ const AnimatedSidebarWrapper: React.FC<AnimatedSidebarWrapperProps> = ({
             exit="exit"
             variants={sidebarVariants}
           >
-            {children}
+            <OverlayLayerProvider zIndex={SIDEBAR_DROPDOWN_Z_INDEX}>
+              {children}
+            </OverlayLayerProvider>
           </motion.aside>
         </div>
       )}

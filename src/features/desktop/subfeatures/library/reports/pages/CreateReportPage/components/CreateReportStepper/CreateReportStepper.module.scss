@@ -1,0 +1,154 @@
+.stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+
+  // linha que liga um marcador ao próximo
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 38px;
+    bottom: -4px;
+    left: 15px;
+    width: 2px;
+    background: #e7e2e3;
+  }
+}
+
+.done:not(:last-child)::after {
+  background: #e22828;
+}
+
+.stepButton {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.3rem 0 0.9rem;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b7280;
+  background: #fff;
+  border: 2px solid #d6d0d1;
+  border-radius: 50%;
+}
+
+.done .marker {
+  color: #fff;
+  background: #e22828;
+  border-color: #e22828;
+}
+
+.current .marker {
+  color: #e22828;
+  border-color: #e22828;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  padding-top: 0.2rem;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  color: #4b5563;
+}
+
+.current .label {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.tag {
+  padding: 0.05rem 0.45rem;
+  font-size: 0.66rem;
+  color: #6b7280;
+  background: #eeeaea;
+  border-radius: 999px;
+}
+
+.subtitle {
+  overflow: hidden;
+  font-size: 0.74rem;
+  color: #6b7280;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.85rem 0.9rem;
+  background: #f4f1f2;
+  border-radius: 12px;
+}
+
+.summaryTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.summaryList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.summaryRow {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+
+  dt {
+    flex-shrink: 0;
+    width: 3.2rem;
+    color: #6b7280;
+  }
+
+  dd {
+    min-width: 0;
+    margin: 0;
+    color: #1f2937;
+    overflow-wrap: anywhere;
+  }
+}

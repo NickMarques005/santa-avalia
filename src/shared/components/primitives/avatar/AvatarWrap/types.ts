@@ -37,6 +37,8 @@ export interface AvatarWrapProps {
   shape?: AvatarWrapShape;
   // Proporção largura/altura customizada (ex: 16 / 9, ou "4 / 3") — só é aplicada quando shape="rounded", permitindo um avatar retangular em vez de quadrado. `size` passa a valer como a largura; a altura é derivada da proporção. Ignorada nas demais shapes.
   aspectRatio?: number | string;
+  // Raio dos cantos de shape="rounded"/"banner" (número = px, string = qualquer valor CSS). Padrão: proporcional ao `size` (22%), igual em qualquer tamanho. Ignorado em shape="circle".
+  radius?: number | string;
   // Estilo do preenchimento do fallback (sem src) e da borda do wrap — "filled" (padrão) é sólido/opaco, "glass" é translúcido com blur.
   variant?: AvatarWrapVariant;
   // Família de cor do fallback/borda — mesma paleta do Button. Padrão "primary".

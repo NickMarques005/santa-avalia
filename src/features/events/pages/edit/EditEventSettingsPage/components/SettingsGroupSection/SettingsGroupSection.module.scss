@@ -15,16 +15,7 @@
 }
 
 .panelItem {
-  position: relative;
   display: flex;
-}
-
-.presenceStack {
-  position: absolute;
-  top: 0;
-  right: 1.1rem;
-  transform: translateY(-52%);
-  z-index: 6;
 }
 
 @include is-tablet-small-down {

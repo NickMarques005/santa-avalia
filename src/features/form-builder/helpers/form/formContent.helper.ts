@@ -3,10 +3,11 @@ import {
   isFormQuestion,
   isFormTitleDescription,
   isFormImage,
+  isFormVideo,
 } from "@/features/form/types/form-content.types";
 import { BUILDER_TOOLBOX_FIELD_TOOLS } from "../../constants/toolbox.field-tools.options";
 import { IconType } from "react-icons";
-import { LuCircleHelp, LuFileQuestion, LuImage } from "react-icons/lu";
+import { LuCircleHelp, LuFileQuestion, LuImage, LuVideo } from "react-icons/lu";
 import { MdOutlineTitle } from "react-icons/md";
 
 // Retorna o título de um item de conteúdo
@@ -18,6 +19,9 @@ export function getContentTitle(content: FormContent): string | undefined {
     return content.title;
   }
   if (isFormImage(content)) {
+    return content.title;
+  }
+  if (isFormVideo(content)) {
     return content.title;
   }
   return undefined;
@@ -35,6 +39,9 @@ export function getContentDescription(
   }
   if (isFormImage(content)) {
     return content.description || content.caption;
+  }
+  if (isFormVideo(content)) {
+    return content.description || content.video?.caption;
   }
   return undefined;
 }
@@ -59,6 +66,11 @@ export function getContentIcon(content: FormContent): IconType {
     return LuImage;
   }
 
+  // Se for vídeo
+  if (isFormVideo(content)) {
+    return LuVideo;
+  }
+
   return LuFileQuestion;
 }
 
@@ -80,6 +92,11 @@ export function getContentLabel(content: FormContent): string {
   // Se for imagem
   if (isFormImage(content)) {
     return "Imagem";
+  }
+
+  // Se for vídeo
+  if (isFormVideo(content)) {
+    return "Vídeo";
   }
 
   return "Conteúdo";

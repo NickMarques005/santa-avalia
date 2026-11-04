@@ -34,7 +34,7 @@ const ROLE_ORDER: EventRole[] = [
 interface EventMembersSectionProps {
   eventId: string | null;
   onView?: (id: string, username: string) => void;
-  onAddToEvent?: (id: string) => void;
+  onAddToEvent?: (user: AppUser) => void;
 }
 
 const toAppUser = (m: EventMember): AppUser => m as unknown as AppUser;

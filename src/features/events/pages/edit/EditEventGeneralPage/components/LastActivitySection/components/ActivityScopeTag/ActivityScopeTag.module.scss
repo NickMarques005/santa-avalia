@@ -1,0 +1,18 @@
+.tag {
+  --tag-color: #9ca3af;
+
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--tag-color) 28%, #ffffff);
+  background: color-mix(in srgb, var(--tag-color) 11%, #ffffff);
+  color: color-mix(in srgb, var(--tag-color) 82%, #1f2937);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import React from "react";
 import { BaseToastProps } from "./types";
 import styles from "./BaseToast.module.scss";
@@ -36,16 +35,12 @@ const BaseToast: React.FC<BaseToastProps> = ({
   const handleContentClick = dismissOnClick ? handleDismiss : undefined;
 
   return (
-    <motion.div
+    <div
       className={clsx(styles.toastContainer, containerClassName, { [styles.hide]: !visible })}
       onMouseEnter={pause}
       onMouseLeave={resume}
       role="alert"
       aria-live="assertive"
-      initial={{ opacity: 0, y: 16, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 16, scale: 0.97 }}
-      transition={{ type: "spring", stiffness: 380, damping: 28 }}
       style={{
         borderColor: borderColor ?? undefined,
         ...(width ? { width } : {}),
@@ -76,7 +71,7 @@ const BaseToast: React.FC<BaseToastProps> = ({
           />
         </div>
       )}
-    </motion.div>
+    </div>
   );
 };
 

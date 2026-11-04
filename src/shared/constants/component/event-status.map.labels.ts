@@ -5,7 +5,6 @@ export interface EventStatusConfig {
   color: string;
   bg: string;
   border: string;
-  dot: string;
 }
 
 export const EVENT_STATUS_CONFIG: Record<EventStatus, EventStatusConfig> = {
@@ -14,35 +13,36 @@ export const EVENT_STATUS_CONFIG: Record<EventStatus, EventStatusConfig> = {
     color: "#059669",
     bg: "#ecfdf5",
     border: "#a7f3d0",
-    dot: "#10b981",
   },
   upcoming: {
     label: "Próximo",
     color: "#2563eb",
     bg: "#eff6ff",
     border: "#bfdbfe",
-    dot: "#3b82f6",
+  },
+  closed: {
+    label: "Encerrado",
+    color: "#6d4fe0",
+    bg: "#f1edff",
+    border: "#d9cffc",
   },
   completed: {
     label: "Concluído",
-    color: "#6b7280",
-    bg: "#f3f4f6",
-    border: "#e5e7eb",
-    dot: "#9ca3af",
+    color: "#15803d",
+    bg: "#dcfce7",
+    border: "#bbf7d0",
   },
   draft: {
     label: "Rascunho",
     color: "#d97706",
     bg: "#fffbeb",
     border: "#fde68a",
-    dot: "#f59e0b",
   },
   cancelled: {
     label: "Cancelado",
     color: "#dc2626",
     bg: "#fef2f2",
     border: "#fecaca",
-    dot: "#ef4444",
   },
 };
 
@@ -59,16 +59,14 @@ export interface AppEventStatusBadgeConfig {
   label: string;
   text: string;
   bg: string;
-  dot: string;
 }
 
 // Arquivado é um eixo ortogonal ao status (não é um EventStatus) — fica de
 // fora do Record acima, mesmo padrão do EventStatusBadge maior.
 export const ARCHIVED_APP_EVENT_STATUS_BADGE_CONFIG: AppEventStatusBadgeConfig = {
   label: "Arquivado",
-  text: "#5c4423",
-  bg: "#fdf6e9",
-  dot: "#b8894a",
+  text: "#c2410c",
+  bg: "#ffedd5",
 };
 
 export const APP_EVENT_STATUS_BADGE_CONFIG: Record<
@@ -79,30 +77,30 @@ export const APP_EVENT_STATUS_BADGE_CONFIG: Record<
     label: "Em andamento",
     text: "#059669",
     bg: "#ecfdf5",
-    dot: "#10b981",
   },
   upcoming: {
     label: "Próximo",
     text: "#2563eb",
     bg: "#eff6ff",
-    dot: "#3b82f6",
+  },
+  closed: {
+    label: "Encerrado",
+    text: "#6d4fe0",
+    bg: "#f1edff",
   },
   completed: {
     label: "Concluído",
-    text: "#6b7280",
-    bg: "#f3f4f6",
-    dot: "#9ca3af",
+    text: "#15803d",
+    bg: "#dcfce7",
   },
   draft: {
     label: "Rascunho",
     text: "#d97706",
     bg: "#fffbeb",
-    dot: "#f59e0b",
   },
   cancelled: {
     label: "Cancelado",
     text: "#dc2626",
     bg: "#fef2f2",
-    dot: "#ef4444",
   },
 };

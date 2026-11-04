@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./DaySlotList.module.scss";
 import type { DayOccurrences } from "@/features/events/helpers/expand-period-slots";
 import VerticalDivider from "@/shared/components/primitives/divider/VerticalDivider";
-import { LuClock } from "react-icons/lu";
+import { LuCalendarPlus, LuClock } from "react-icons/lu";
 const MONTHS_PT = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 const WEEKDAYS_FULL_PT = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
 function formatDayFull(iso: string): string {
@@ -21,7 +21,13 @@ const DaySlotList: React.FC<DaySlotListProps> = ({
         <span>{formatDayFull(day.date)}</span>
       </div>
 
+      {day.isExtension && <div className={styles.extensionNotice}>
+          <LuCalendarPlus size={14} />
+          <span>Dia de prorrogação — o evento foi estendido para esta data.</span>
+        </div>}
+
       <div className={styles.slotList}>
+        {day.slots.length === 0 && <span className={styles.slotTitleEmpty}>Sem sessões programadas para este dia.</span>}
         {day.slots.map((slot, i) => <div key={i} className={styles.slotRow}>
             <div className={styles.slotTimeWrap}>
               <span className={styles.slotTimeStart}>{slot.startTime}</span>

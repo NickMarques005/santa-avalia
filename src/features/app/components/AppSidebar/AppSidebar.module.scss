@@ -1,6 +1,6 @@
 .appSidebar {
   height: 100vh;
-  background: linear-gradient(130deg, #200817 0%, #651c25 100%);
+  background: linear-gradient(130deg, #370e27 0%, #781a25 100%);
   color: white;
   display: flex;
   flex-direction: column;
@@ -37,12 +37,16 @@
       flex-direction: column;
       height: auto !important;
       gap: 0.25rem;
+
+      .ps-menu-icon {
+        transition: background 0.3s ease;
+      }
     }
 
     .ps-menu-button:hover {
 
       .ps-menu-icon {
-        background: rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.18);
       }
     }
   }
@@ -55,7 +59,6 @@
   background-color: rgba(255, 255, 255, 0.226);
 }
 
-/* wrapper para scroll do menu */
 .menuWrapper {
   flex: 1 1 auto;
   overflow-y: auto;
@@ -64,7 +67,6 @@
   padding-top: 8px;
 }
 
-/* settings/footer area */
 .settingsWrapper {
   flex-shrink: 0;
   border-top: 1px solid rgba(255, 255, 255, 0.226);
@@ -72,12 +74,10 @@
   position: relative;
 }
 
-/* container externo para popovers posicionado ao lado direito do sidebar */
 .sidebarWrapper {
   position: relative;
 }
 
-/* popover layer (posicionado à direita do sidebar) */
 .popoverLayer {
   position: absolute;
   top: 0;
@@ -92,7 +92,6 @@
   padding-block: 8px;
 }
 
-/* pequena representação do header (logo) */
 .sidebarHeader {
   padding: 12px 8px;
   display: flex;
@@ -102,7 +101,6 @@
   overflow: visible;
 }
 
-/* icon wrapper e label (label pequeno sob o ícone) */
 .iconWrap {
   width: 36px;
   height: 36px;

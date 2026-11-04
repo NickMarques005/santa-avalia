@@ -150,3 +150,38 @@
         width: 100%;
     }
 }
+// Controles sobre o slide: setas coladas nas laterais, bolinhas embaixo, sem barra de progresso.
+.controlsOverlay {
+    position: relative;
+
+    .controls {
+        position: absolute;
+        inset: 0;
+        padding: 0;
+        pointer-events: none;
+    }
+
+    .arrowBtnsContainer {
+        position: absolute;
+        inset: 0;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 0.5rem;
+    }
+
+    .arrowBtn {
+        pointer-events: auto;
+    }
+
+    .dots {
+        position: absolute;
+        left: 50%;
+        bottom: 0.55rem;
+        transform: translateX(-50%);
+        pointer-events: auto;
+    }
+
+    .progressBar {
+        display: none;
+    }
+}

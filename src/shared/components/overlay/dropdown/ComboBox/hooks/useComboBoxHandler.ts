@@ -26,11 +26,14 @@ export const useComboBoxHandler = ({
   onChangeRef.current = onChange;
 
   const filteredOptions = useMemo(() => {
+    // Busca remota (`onSearch`): `options` já vem filtrada pela origem (ex.: sem distinção de acento). Filtrar de
+    // novo aqui esconderia "Ciências" para quem digitou "ciencias".
+    if (onSearch) return options;
     const term = searchTerm.toLowerCase();
     return options.filter((opt) =>
       opt.label.toLowerCase().includes(term)
     );
-  }, [searchTerm, options]);
+  }, [searchTerm, options, onSearch]);
 
   const toggleOption = useCallback((value: string) => {
     setSelected((prev) => {

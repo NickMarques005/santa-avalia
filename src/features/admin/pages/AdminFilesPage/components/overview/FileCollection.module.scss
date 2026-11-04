@@ -1,0 +1,226 @@
+$border: #e3eaf5;
+$divider: #eef2f8;
+
+// Colunas da tabela: seleção · arquivo · caminho · tamanho · data · status · tipo · ações.
+// Cada faixa de tela remove as colunas menos importantes; o resumo (tamanho · data) passa para dentro da célula do arquivo.
+$columns-full: 28px minmax(200px, 1.5fr) minmax(0, 1.4fr) 90px 90px 100px 120px 40px;
+$columns-laptop: 28px minmax(200px, 1.5fr) 90px 90px 100px 120px 40px;
+$columns-tablet-large: 28px minmax(180px, 1.5fr) 90px 90px 100px 40px;
+$columns-tablet: 28px minmax(0, 1fr) auto 40px;
+
+.busy {
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+
+// Região clicável (botão) que abre o painel de detalhes.
+.activator {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.highlight {
+  background: #eef4ff;
+
+  &.tile {
+    border-color: #2563eb;
+  }
+}
+
+// ── Lista ────────────────────────────────────────────────────────────────────
+
+.table {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid $border;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: $columns-full;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-top: 1px solid $divider;
+  font-size: 0.8125rem;
+  color: #334155;
+
+  &:first-child {
+    border-top: none;
+  }
+
+  @include is-laptop-down {
+    grid-template-columns: $columns-laptop;
+  }
+
+  @include is-tablet-large-down {
+    grid-template-columns: $columns-tablet-large;
+  }
+
+  @include is-tablet-down {
+    grid-template-columns: $columns-tablet;
+    padding: 0.55rem 0.65rem;
+  }
+}
+
+.head {
+  background: #f7f9fd;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #64748b;
+
+  @include is-tablet-down {
+    // No mobile o cabeçalho vira só a barra de "selecionar página".
+    > :not(:first-child) {
+      display: none;
+    }
+  }
+}
+
+.fileCell {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.fileText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.1rem;
+
+  strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+    color: #1e293b;
+  }
+
+  small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    color: #94a3b8;
+  }
+}
+
+.mobileMeta {
+  display: none;
+
+  @include is-tablet-down {
+    display: block;
+  }
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.path {
+  min-width: 0;
+  color: #64748b;
+
+  @include is-laptop-down {
+    display: none;
+  }
+}
+
+.num,
+.date {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  @include is-tablet-down {
+    display: none;
+  }
+}
+
+.num {
+  text-align: right;
+}
+
+.kind {
+  @include is-tablet-large-down {
+    display: none;
+  }
+}
+
+.actions,
+.actionsHead {
+  display: flex;
+  justify-content: flex-end;
+}
+
+// ── Grade ────────────────────────────────────────────────────────────────────
+
+.selectPage {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  font-size: 0.8125rem;
+  color: #64748b;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.75rem;
+
+  @include is-mobile-down {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.5rem;
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid $border;
+  border-radius: 12px;
+}
+
+.tileTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tileBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.tileThumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  font-size: 1rem;
+}
+
+.tileMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}

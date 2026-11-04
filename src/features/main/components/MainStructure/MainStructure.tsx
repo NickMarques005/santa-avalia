@@ -20,6 +20,8 @@ import {
 import { TogglesMap } from "@/shared/types/components/toggle.types";
 import clsx from "clsx";
 import { MAIN_LAYOUT_SCROLL_ID } from "@/shared/constants/layout/scroll.constants";
+import PublicLiveEventsButton from "../PublicLiveEventsButton";
+import PublicSearchButton from "../PublicSearchButton";
 import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
 
 const MainStructure = () => {
@@ -136,6 +138,12 @@ const MainStructure = () => {
               accountData={accountData}
               headerBadges={headerBadges}
               scrollContainerRef={layoutRef}
+              leadingActions={
+                <>
+                  <PublicSearchButton />
+                  <PublicLiveEventsButton />
+                </>
+              }
             />
 
             {user && (

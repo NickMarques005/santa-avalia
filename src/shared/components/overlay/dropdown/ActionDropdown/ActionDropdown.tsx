@@ -152,7 +152,8 @@ const ActionDropdown = <T extends string = string>({
         setActiveSubmenu(action.value);
       }
     } else {
-      onSelect(action.value);
+      action.onClick?.();
+      onSelect?.(action.value);
       close();
       closeActiveSubmenu();
     }
@@ -245,6 +246,8 @@ const ActionDropdown = <T extends string = string>({
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.14 }}
               role="menu"
+              // o painel é portal: sem isto o clique borbulha (React) até o card/link que envolve o gatilho
+              onClick={(e) => e.stopPropagation()}
             >
               {header && (
                 <>
@@ -344,7 +347,8 @@ const ActionDropdown = <T extends string = string>({
                           ref={submenuRef}
                           options={action.submenu!}
                           onSelect={(value) => {
-                            onSelect(value);
+                            action.submenu?.find((o) => o.value === value)?.onClick?.();
+                            onSelect?.(value);
                             closeActiveSubmenu();
                             close();
                           }}

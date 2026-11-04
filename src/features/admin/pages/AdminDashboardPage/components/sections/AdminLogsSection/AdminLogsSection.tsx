@@ -5,7 +5,7 @@ import DashboardCardSection from "@/shared/components/layout/dashboard/Dashboard
 import { AdminLogsSectionProps } from "./types";
 import styles from "./AdminLogsSection.module.scss";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
-import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
+import { ADMIN_SYSTEM_LOGS_PATH } from "@/shared/constants/paths/app/admin/adminPaths";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import AdminLogInlineCard from "@/features/admin/components/_cards/AdminLogInlineCard";
 
@@ -21,7 +21,7 @@ const AdminLogsSection: React.FC<AdminLogsSectionProps> = ({ logs }) => {
         subtitle: "Trilha de auditoria do sistema",
         actionSlot: (
           <ButtonLink
-            to={CompleteAdminPaths.ACTIVITY_LOGS}
+            to={ADMIN_SYSTEM_LOGS_PATH}
             variant="outline"
             scheme="admin"
             size="sm"

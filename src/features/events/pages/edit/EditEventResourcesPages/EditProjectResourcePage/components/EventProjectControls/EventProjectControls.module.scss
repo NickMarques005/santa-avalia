@@ -63,3 +63,20 @@
     color: #7a7a7a;
     white-space: nowrap;
 }
+
+.searchFieldMobile {
+    width: 100%;
+}
+
+.mobileActions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.mobileActionsRight {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+}

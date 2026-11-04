@@ -1,37 +1,27 @@
 # Acompanhamento de Projetos
 
-O painel de acompanhamento oferece ao Gerente uma visão consolidada do estado de todos os projetos do evento.
+A equipe do evento acompanha o estado de todos os projetos em Recursos do evento e, durante o evento, no painel ao vivo. Veja [Ao Vivo](/documentacao/eventos/ao-vivo).
 
-## Painel de projetos
+## O que se acompanha
 
-Acesse **Evento → Projetos** para visualizar a lista completa com os seguintes indicadores por projeto:
+- Totais de projetos, publicados, agendados (ou avaliados, com o evento encerrado) e projetos **em atenção**: rascunhos sem nenhum formulário vinculado.
+- O checklist de publicação, os vínculos de formulário e a atividade recente.
+- Projetos podem ser filtrados por publicação, agendamento e disciplina, e ordenados por data, nome ou nota.
 
-| Coluna | Descrição |
+## Status
+
+**Rascunho** ainda não foi publicado: não é avaliado nem aparece na área pública. **Publicado** está liberado para avaliação e visível na área pública.
+
+Entre os publicados, o andamento é:
+
+| Andamento | Significado |
 |---|---|
-| **Status** | Submetido, Em avaliação, Avaliado, Pendente |
-| **Disciplina** | Categoria temática do projeto |
-| **Avaliações** | Quantas avaliações foram registradas |
-| **Avaliador** | Quem está responsável pela avaliação |
-| **Nota média** | Média das notas recebidas (visível após avaliação) |
+| **Agendado** | Tem ao menos um vínculo com sessão designada e nada foi avaliado ainda |
+| **Em avaliação** | Alguma avaliação foi iniciada ou concluída, mas nem todas |
+| **Avaliado** | Todas as avaliações foram concluídas |
+| **Incompleto** | Evento encerrado com apenas parte das avaliações concluídas |
+| **Não avaliado** | Evento encerrado sem nenhuma avaliação concluída |
 
-## Filtros disponíveis
+## Notas e rankings
 
-O painel pode ser filtrado por:
-
-- Disciplina
-- Status da avaliação
-- Avaliador responsável
-- Período de submissão
-
-## Status dos projetos
-
-| Status | Significado |
-|---|---|
-| **Submetido** | Recebido, aguardando revisão do Gerente |
-| **Em avaliação** | Delegado a um avaliador, aguardando conclusão |
-| **Avaliado** | Avaliação concluída e enviada |
-| **Pendente** | Gerente sinalizou que o projeto precisa de ajustes |
-
-## Exportando a lista de projetos
-
-A lista de projetos pode ser exportada diretamente do painel em formato Excel ou CSV, incluindo todos os metadados visíveis na tela. Para relatórios mais completos com notas e análises, consulte [Relatório de Projetos](/documentacao/relatorios/projetos).
+Para notas, rankings e análises, gere um [Relatório de Projeto](/documentacao/relatorios/projetos).

@@ -1,162 +1,126 @@
-import React, { useState, useMemo } from "react";
-import styles from "../EditResourcePage.module.scss";
-import ContentGroup from "@/shared/components/composition/group/ContentGroup";
-import BaseList from "@/shared/components/display/list/BaseList";
-import CompactHorizontalEvaluationCard from "@/features/evaluations/components/_cards/CompactHorizontalEvaluationCard";
-import { mockMyEvaluations } from "@/shared/mocks/myEvaluationsMockData";
-import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
-import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
-import {
-  EvaluationStatusDropdownOption,
-  evaluationStatusDropdownOptions,
-} from "@/features/evaluations/constants/evaluationStatusDropdown.options";
-import {
-  evaluationResourceActionDropdownOptions,
-  EvaluationResourceActionType,
-} from "@/features/evaluations/constants/evaluationResourceActionDropdown.options";
-import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import React, { useCallback, useEffect, useState } from "react";
+import { GridPaginationModel } from "@mui/x-data-grid";
+import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
+import ResourceStatsBar from "@/features/events/components/EditEventResourcesStructure/components/ResourceStatsBar";
+import { GRID_VIEW_MAX_PAGE_SIZE } from "@/features/events/constants/resourcePagination.constants";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import InfoMessageBalloon from "@/shared/components/overlay/balloon/InfoMessageBalloon";
-import ResourceToolbar from "@/features/events/components/shared/ResourceToolbar";
-import { FaStar } from "react-icons/fa6";
-import { LuInfo } from "react-icons/lu";
+import Button from "@/shared/components/controls/toggle/button/Button";
+import { useGetEventEvaluations } from "@/features/evaluations/services/useGetEventEvaluations.api";
+import { downloadEvaluationsCSV } from "@/features/evaluations/helpers/evaluationExport.helpers";
+import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
+import EventResultsRanking from "./components/EventResultsRanking";
+import EventEvaluationsSection from "./components/EventEvaluationsSection";
+import DiscardEvaluationPanel from "./components/DiscardEvaluationPanel";
+import { useEventEvaluationControls } from "./hooks/useEventEvaluationControls";
+import { useEventEvaluationList } from "./hooks/useEventEvaluationList";
+import { useEventEvaluationStats } from "./hooks/useEventEvaluationStats";
+import { useEventEvaluationActions } from "./hooks/useEventEvaluationActions";
+import styles from "./EditEvaluationResourcePage.module.scss";
 
 const EditEvaluationResourcePage: React.FC = () => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] =
-    useState<EvaluationStatusDropdownOption>("all");
-  const { isTabletSmallDown } = useResponsive();
+  const { currentEvent } = useCurrentEditEvent();
+  const eventId = currentEvent?.event?.id ?? null;
 
-  const filteredEvaluations = useMemo(() => {
-    let filtered = mockMyEvaluations;
-    if (statusFilter !== "all") {
-      filtered = filtered.filter(
-        (evaluation) => evaluation.status === statusFilter,
-      );
+  const {
+    searchControls,
+    statusFilterControls,
+    flagFilterControls,
+    projectFilterControls,
+    evaluatorFilterControls,
+    sorterControls,
+    viewToggleControls,
+    isFilterActive,
+  } = useEventEvaluationControls();
+
+  const [paginationModel, setPaginationModel] = useState<GridPaginationModel>({ page: 0, pageSize: 10 });
+
+  // Volta pra primeira página sempre que busca/filtro/sort mudam — senão sobra uma página que deixou de existir.
+  useEffect(() => {
+    setPaginationModel((prev) => (prev.page === 0 ? prev : { ...prev, page: 0 }));
+  }, [
+    searchControls.debouncedSearch,
+    statusFilterControls.selected,
+    flagFilterControls.selected,
+    projectFilterControls.selected,
+    evaluatorFilterControls.selected,
+    sorterControls.selected,
+  ]);
+
+  // Grid usa cards maiores que a lista — trava o pageSize num teto menor (ver GRID_VIEW_MAX_PAGE_SIZE).
+  const viewMode = viewToggleControls.selected ?? "grid";
+  useEffect(() => {
+    if (viewMode === "grid" && paginationModel.pageSize > GRID_VIEW_MAX_PAGE_SIZE) {
+      setPaginationModel((prev) => ({ ...prev, pageSize: GRID_VIEW_MAX_PAGE_SIZE, page: 0 }));
     }
-    if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase();
-      filtered = filtered.filter(
-        (evaluation) =>
-          evaluation.title.toLowerCase().includes(query) ||
-          evaluation.projectName.toLowerCase().includes(query),
-      );
-    }
-    return filtered;
-  }, [searchQuery, statusFilter]);
+  }, [viewMode, paginationModel.pageSize]);
 
-  const handleView = (id: string) => {
-    console.log("Visualizar avaliação:", id);
-  };
+  const { evaluations, isLoading, isFetching, error, refetch } = useGetEventEvaluations({ eventId });
+  const isForbidden = error instanceof DefaultRequestError && error.status === 403;
 
-  const handleEdit = (id: string) => {
-    console.log("Editar avaliação:", id);
-  };
+  const { filtered, items, total, projectOptions, evaluatorOptions } = useEventEvaluationList({
+    evaluations,
+    search: searchControls.debouncedSearch,
+    status: statusFilterControls.selected ?? "all",
+    flag: flagFilterControls.selected ?? "all",
+    projectId: projectFilterControls.selected ?? "all",
+    evaluatorId: evaluatorFilterControls.selected ?? "all",
+    sort: sorterControls.selected ?? "recent",
+    paginationModel,
+  });
 
-  const handleDelete = (id: string) => {
-    console.log("Excluir avaliação:", id);
-  };
+  const stats = useEventEvaluationStats(evaluations);
+  const { actionHandlers, discardPanelProps } = useEventEvaluationActions(eventId);
 
-  const handleAction = (action: EvaluationResourceActionType) => {
-    console.log("Ação do recurso:", action);
-  };
-
-  const hasFilters = searchQuery || statusFilter !== "all";
-  const groupDescription =
-    "Acompanhe todas as avaliações realizadas nos projetos deste evento. Visualize o status, notas finais e informações de cada avaliação.";
+  const handleExport = useCallback(() => {
+    const timestamp = new Date().toISOString().split("T")[0];
+    downloadEvaluationsCSV(filtered, `avaliacoes-${timestamp}.csv`);
+  }, [filtered]);
 
   return (
-    <div className={styles.pageContainer}>
-      <ContentGroup
-        title="Avaliações"
-        description={!isTabletSmallDown ? groupDescription : undefined}
-        groupIcon={<FaStar color="currentColor" />}
-        groupIconSize={20}
-        hasDivider={false}
-        titleContent={
-          isTabletSmallDown && (
-            <InfoMessageBalloon
-              message={groupDescription}
-              icon={LuInfo}
-              buttonSize={32}
-              placement="bottom-start"
-              maxWidth={380}
-              variant="light"
-              ariaLabel="Informações sobre avaliações"
-            />
-          )
-        }
-      >
-        <div className={styles.contentWrapper}>
-          <ResourceToolbar
-            searchValue={searchQuery}
-            onSearchChange={setSearchQuery}
-            searchPlaceholder="Buscar avaliações..."
-            enableResponsiveControls
-            rightControls={
-              <ActionDropdown<EvaluationResourceActionType>
-                actions={evaluationResourceActionDropdownOptions}
-                onSelect={handleAction}
-                ariaLabel="Mais ações"
-                iconSize={20}
-              />
-            }
-            leftControls={
-              isTabletSmallDown && (
-                <SelectDropdown<EvaluationStatusDropdownOption>
-                  options={evaluationStatusDropdownOptions}
-                  selected={statusFilter}
-                  onChange={setStatusFilter}
-                  placeholder="Status"
-                />
-              )
-            }
-            bottomControls={
-              !isTabletSmallDown && (
-                <SelectDropdown<EvaluationStatusDropdownOption>
-                  options={evaluationStatusDropdownOptions}
-                  selected={statusFilter}
-                  onChange={setStatusFilter}
-                  placeholder="Status"
-                />
-              )
-            }
-          />
+    <div className={styles.mainColumn}>
+      <ResourceStatsBar items={stats} />
 
-          <BaseList
-            items={filteredEvaluations}
-            renderItem={(evaluation) => (
-              <CompactHorizontalEvaluationCard
-                evaluation={evaluation}
-                onClick={() => handleView(evaluation.id)}
-                onView={() => handleView(evaluation.id)}
-                onEdit={() => handleEdit(evaluation.id)}
-                onDelete={() => handleDelete(evaluation.id)}
-              />
-            )}
-            gap={8}
-            cardClassName={styles.listCard}
-            emptyWrapperClassName={styles.customEmptyWrapper}
-            emptyComponent={
-              <EmptyStateFallback
-                icon={"✏️"}
-                title={
-                  hasFilters
-                    ? "Nenhuma avaliação encontrada"
-                    : "Nenhuma avaliação cadastrada"
-                }
-                description={
-                  hasFilters
-                    ? "Tente ajustar seus filtros de busca."
-                    : "Este evento ainda não possui avaliações registradas."
-                }
-                size="medium"
-                variant={"boxed"}
-              />
+      <div className={styles.content}>
+        {eventId && !isForbidden && <EventResultsRanking eventId={eventId} />}
+
+        {error && !isForbidden ? (
+          <EmptyStateFallback
+            icon="⚠️"
+            title="Não foi possível carregar as avaliações."
+            description="Verifique sua conexão e tente de novo."
+            size="medium"
+            variant="boxed"
+            cta={
+              <Button scheme="primary" variant="outline" loading={isFetching} onClick={refetch}>
+                Tentar novamente
+              </Button>
             }
           />
-        </div>
-      </ContentGroup>
+        ) : (
+          <EventEvaluationsSection
+            items={items}
+            total={total}
+            isFilterActive={isFilterActive}
+            isLoading={isLoading}
+            isForbidden={isForbidden}
+            searchControls={searchControls}
+            statusFilterControls={statusFilterControls}
+            flagFilterControls={flagFilterControls}
+            projectFilterControls={projectFilterControls}
+            projectOptions={projectOptions}
+            evaluatorFilterControls={evaluatorFilterControls}
+            evaluatorOptions={evaluatorOptions}
+            sorterControls={sorterControls}
+            viewToggleControls={viewToggleControls}
+            paginationModel={paginationModel}
+            onPaginationModelChange={setPaginationModel}
+            onExport={filtered.length > 0 ? handleExport : undefined}
+            {...actionHandlers}
+          />
+        )}
+      </div>
+
+      <DiscardEvaluationPanel {...discardPanelProps} />
     </div>
   );
 };

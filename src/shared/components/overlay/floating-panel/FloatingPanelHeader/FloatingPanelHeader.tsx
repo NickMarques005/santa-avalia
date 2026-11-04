@@ -8,6 +8,7 @@ import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 
 const FloatingPanelHeader: React.FC<FloatingPanelHeaderProps> = ({
   title,
+  titleId,
   subtitle,
   onClose,
   hasUnsavedChanges = false,
@@ -31,7 +32,7 @@ const FloatingPanelHeader: React.FC<FloatingPanelHeaderProps> = ({
         <div className={styles.titleRow}>
           {Icon && <Icon size={resolvedIconSize} color={iconColor} />}
           <div className={styles.headerTitleContainer}>
-            <h2 className={styles.title}>{title}</h2>
+            <h2 id={titleId} className={styles.title}>{title}</h2>
             {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
           </div>
         </div>
@@ -39,8 +40,7 @@ const FloatingPanelHeader: React.FC<FloatingPanelHeaderProps> = ({
         {closeComponent ?? (
           <CloseButton
             variant={closeButtonVariant}
-            size={isMobileLargeDown ? "md" : "lg"}
-            iconSize={24}
+            size={isMobileLargeDown ? "sm" : "lg"}
             onClick={onClose}
             disabled={actionsDisabled}
           />

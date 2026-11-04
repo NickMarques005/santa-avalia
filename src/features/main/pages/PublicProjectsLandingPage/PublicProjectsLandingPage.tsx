@@ -3,8 +3,11 @@ import styles from "./PublicProjectsLandingPage.module.scss";
 import AppRouteBreadcrumb from "@/shared/components/navigation/breadcrumb/AppRouteBreadcrumb";
 import RankingProjectSection from "./components/RankingProjectSection";
 import RecentProjectsSection from "./components/RecentProjectsSection";
+import { usePageTitle } from "@/shared/hooks/ui/usePageTitle";
 
 const PublicProjectsLandingPage: React.FC = () => {
+  usePageTitle("Projetos");
+
   return (
     <div className={styles.page}>
       <div className={styles.contentWrapper}>

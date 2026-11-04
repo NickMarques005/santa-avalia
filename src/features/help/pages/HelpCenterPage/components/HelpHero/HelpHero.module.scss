@@ -4,11 +4,7 @@
   border-bottom: none;
   padding: 5.5rem 2rem 4.5rem;
   margin-bottom: 3rem;
-
-  background: linear-gradient(to bottom,
-      #270b0b 0%,
-      #1e0f30 100%,
-    );
+  background: #0e1b39;
 }
 
 .heroBgImage {
@@ -226,4 +222,73 @@
   opacity: 1;
   mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+}
+
+@include is-tablet-down {
+  .hero {
+    padding: 4.5rem 1.5rem 3.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .blob1 {
+    top: -60px;
+    right: -80px;
+    width: 300px;
+    height: 300px;
+  }
+
+  .blob2 {
+    width: 240px;
+    height: 240px;
+  }
+}
+
+@include is-mobile-large-down {
+  .hero {
+    padding: 3rem 1rem 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .inner {
+    gap: 0.75rem;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+
+  .searchForm {
+    max-width: 100%;
+  }
+
+  .quickLinks {
+    gap: 0.4rem;
+  }
+
+  .quickLabel {
+    width: 100%;
+    text-align: center;
+  }
+
+  .grid {
+    background-size: 28px 28px;
+  }
+}
+
+@include is-mobile-down {
+  .hero {
+    padding: 2.5rem 0.875rem 2rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+  }
 }

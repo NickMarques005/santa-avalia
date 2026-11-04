@@ -1,24 +1,26 @@
-# Colaboradores e Organização da Equipe
+# Membros e Convites
 
-O Santa Avalia oferece ferramentas para que os membros da equipe de um evento — Gerentes e Avaliadores — possam se organizar e colaborar durante todo o processo.
+A equipe do evento reúne organizadores, gerentes e avaliadores. Aqui estão as formas de entrar nela e as regras de gestão.
 
-## Adicionando colaboradores ao evento
+## Como alguém entra na equipe
 
-O Gerente adiciona colaboradores em **Evento → Colaboradores → Adicionar Colaborador**. Cada colaborador recebe o papel de **Avaliador** ou **Gerente** dentro do evento.
+- **Convite** — a organização convida; a pessoa recebe notificação e e-mail e aceita ou recusa. O convite vale por 7 dias e pode ser reenviado (o prazo volta a 7 dias) ou cancelado.
+- **Pedido de entrada** — a pessoa pede para participar. Se o evento exigir aprovação, o pedido fica pendente até a organização aprovar ou recusar.
+- **Adição direta** — com essa opção ligada, a organização inclui alguém sem convite.
 
-Colaboradores adicionados recebem uma notificação automática informando que foram incluídos no evento.
+As regras de inscrição (aprovação, vagas, prazo, adição direta) ficam nas configurações do evento. A entrada por conta própria só existe até a publicação; depois disso, só por convite. Veja [Configurações do Evento](/documentacao/eventos/configuracoes).
 
-## Divisão de tarefas
+## Gerenciando membros
 
-O Gerente pode criar **Tarefas** e atribuí-las a membros específicos da equipe. Isso organiza as responsabilidades de forma clara e rastreável. Consulte [Tarefas](/documentacao/eventos/tarefas) para mais detalhes.
+A organização pode promover alguém a organizador, retirar essa marca ou remover a pessoa do evento. Qualquer membro pode sair por conta própria, e a lista de membros pode ser exportada.
 
-## Delegação de projetos aos avaliadores
+Depois que o evento termina, não dá mais para convidar, adicionar nem remover membros; mudar organizadores e sair continuam possíveis.
 
-Uma das funções centrais da comunicação entre colaboradores é a delegação de quais projetos cada avaliador irá avaliar. O Gerente acessa **Evento → Avaliadores → Delegação** e define, para cada avaliador, a lista de projetos sob sua responsabilidade.
+Quando um avaliador sai ou é removido, as avaliações que ele ainda não começou são apagadas, as em andamento ficam como não avaliadas e as já enviadas continuam valendo para a nota.
 
-O avaliador é notificado automaticamente ao receber novos projetos delegados.
+## Dividindo o trabalho
 
-## Boas práticas de organização
+- [Tarefas](/documentacao/eventos/introducao/tarefas) distribuem responsabilidades entre a equipe.
+- A atribuição de projetos a avaliadores é feita nos vínculos entre formulários e projetos. Veja [Avaliações durante o Evento](/documentacao/eventos/avaliacoes-evento).
 
-- Defina as delegações antes de abrir o período de avaliação
-- Use as tarefas para distribuir responsabilidades de configuração do evento entre os Gerentes
+Defina os vínculos antes de publicar: a publicação exige que todo projeto tenha formulário e que haja avaliadores.

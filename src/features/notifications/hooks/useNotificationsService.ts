@@ -4,7 +4,10 @@ import {
   useGetNotifications,
 } from "@/features/notifications/services/useGetNotifications.api";
 import { NotificationPaginatedResult } from "@/features/notifications/services/helpers/fetchNotificationsPage.helper.api";
-import { NOTIFICATION_UNREAD_COUNT_QUERY_KEY } from "@/features/notifications/services/useGetNotificationUnreadCount.api";
+import {
+  NOTIFICATION_UNREAD_COUNT_QUERY_KEY,
+  eventNotificationUnreadKey,
+} from "@/features/notifications/services/useGetNotificationUnreadCount.api";
 import { useMarkNotificationRead } from "@/features/notifications/services/useMarkNotificationRead.api";
 import { useMarkAllNotificationsRead } from "@/features/notifications/services/useMarkAllNotificationsRead.api";
 import { useMarkBatchNotificationsRead } from "@/features/notifications/services/useMarkBatchNotificationsRead.api";
@@ -21,12 +24,14 @@ interface UseNotificationsServiceParams {
   enabled?: boolean;
   categoryFilter?: NotificationCategoryFilter;
   readFilter?: NotificationReadFilter;
+  // Painel de um evento (live): lista e contador próprios; marcar como lido ainda reflete no contador global.
+  eventId?: string;
 }
 
 export function useNotificationsService(
   params: UseNotificationsServiceParams = {},
 ) {
-  const { limit = 20, categoryFilter = "all", readFilter = "all" } = params;
+  const { limit = 20, categoryFilter = "all", readFilter = "all", eventId } = params;
   const queryClient = useQueryClient();
 
   const notificationsQuery = useGetNotifications({
@@ -47,8 +52,11 @@ export function useNotificationsService(
 
   const activeCacheKey = [
     ...NOTIFICATIONS_QUERY_KEY,
-    { limit, categoryFilter, readFilter },
+    { limit, categoryFilter, readFilter, eventId },
   ];
+  const unreadKey = eventId
+    ? [...eventNotificationUnreadKey(eventId)]
+    : [...NOTIFICATION_UNREAD_COUNT_QUERY_KEY];
 
   // Invalida tanto a lista quanto o unread count em caso de erro
   const invalidateAll = () => {
@@ -76,10 +84,10 @@ export function useNotificationsService(
   };
 
   // Decrementa o unread count na query dedicada — otimista
-  const decrementUnreadCount = (by: number) => {
+  const decrementUnreadCount = (by: number, key: readonly unknown[] = unreadKey) => {
     if (by <= 0) return;
     queryClient.setQueryData<{ data?: { unread: number } }>(
-      [...NOTIFICATION_UNREAD_COUNT_QUERY_KEY],
+      [...key],
       (old) => {
         if (!old?.data) return old;
         return {
@@ -90,32 +98,48 @@ export function useNotificationsService(
     );
   };
 
+  // No painel do evento, os avisos que também existem na lista global (não `liveOnly`) baixam o contador global junto.
+  const decrementGlobalToo = (count: number) => {
+    if (eventId) decrementUnreadCount(count, NOTIFICATION_UNREAD_COUNT_QUERY_KEY);
+  };
+
+  // Fora do painel do evento, o contador de cada evento pode ter ficado defasado: relê.
+  const syncEventCounts = () => {
+    if (eventId) return;
+    queryClient.invalidateQueries({
+      queryKey: [...NOTIFICATION_UNREAD_COUNT_QUERY_KEY],
+      predicate: (query) => query.queryKey.length > NOTIFICATION_UNREAD_COUNT_QUERY_KEY.length,
+    });
+  };
+
   const markAsRead = (id: string) => {
     const target = notifications.find((n) => n.id === id);
-    if (target && !target.read) decrementUnreadCount(1);
+    if (target && !target.read) {
+      decrementUnreadCount(1);
+      if (!target.liveOnly) decrementGlobalToo(1);
+    }
 
     applyOptimisticRead((n) =>
       n.id === id && !n.read
         ? { ...n, read: true, readAt: new Date().toISOString() }
         : n,
     );
-    markReadMutate(id, { onError: invalidateAll });
+    markReadMutate(id, { onError: invalidateAll, onSuccess: syncEventCounts });
   };
 
   const markBatchAsRead = (ids: string[]) => {
     if (ids.length === 0) return;
     const idSet = new Set(ids);
-    const unreadCount = notifications.filter(
-      (n) => idSet.has(n.id) && !n.read,
-    ).length;
-    decrementUnreadCount(unreadCount);
+    const unreadTargets = notifications.filter((n) => idSet.has(n.id) && !n.read);
+    decrementUnreadCount(unreadTargets.length);
+    decrementGlobalToo(unreadTargets.filter((n) => !n.liveOnly).length);
 
     applyOptimisticRead((n) =>
       idSet.has(n.id) && !n.read
         ? { ...n, read: true, readAt: new Date().toISOString() }
         : n,
     );
-    markBatchReadMutate({ ids }, { onError: invalidateAll });
+    markBatchReadMutate({ ids }, { onError: invalidateAll, onSuccess: syncEventCounts });
   };
 
   const markAllAsRead = () => {
@@ -123,7 +147,7 @@ export function useNotificationsService(
     applyOptimisticRead((n) =>
       !n.read ? { ...n, read: true, readAt: new Date().toISOString() } : n,
     );
-    markAllReadMutate(undefined, {
+    markAllReadMutate(eventId ? { eventId } : undefined, {
       onSuccess: () => {
         queryClient.invalidateQueries({
           queryKey: [...NOTIFICATION_UNREAD_COUNT_QUERY_KEY],

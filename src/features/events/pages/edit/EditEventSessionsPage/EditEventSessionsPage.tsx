@@ -6,10 +6,13 @@ import styles from "./EditEventSessionsPage.module.scss";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import AlertMessage from "@/shared/components/feedback/message/AlertMessage";
+import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
+import { useCurrentEventPhase } from "@/features/events/hooks/useCurrentEventPhase";
 import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
 import { AssignToSessionPanelProvider } from "@/features/events/contexts/edit/AssignToSessionPanelContext";
 import { SessionsEditingPresenceProvider } from "@/features/events/contexts/edit/SessionsEditingPresenceContext";
+import { SessionTransferProvider } from "@/features/events/contexts/edit/SessionTransferContext";
 import Pagination from "@/shared/components/navigation/pagination/BasePagination/Pagination";
 import StatCard from "@/shared/components/composition/stat-card/StatCard";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
@@ -41,9 +44,13 @@ const SESSIONS_PAGE_SIZE = 12;
 // Página de Sessões do evento
 const EditEventSessionsPage: React.FC = () => {
   const [page, setPage] = useState(1);
+  // Filtro "só desatualizadas" — server-side (entre páginas), diferente da
+  // busca/status da página, que filtram só a página atual.
+  const [onlyOutdated, setOnlyOutdated] = useState(false);
 
   const {
     eventId,
+    eventStatus,
     sessionMode,
     period,
     sessions,
@@ -52,18 +59,26 @@ const EditEventSessionsPage: React.FC = () => {
     assignmentsBySession,
     emptySessionsCount,
     unassignedAssignments,
+    totalSessions,
+    outdatedCount,
+    hasSessionCounts,
     sessionsPagination,
     isLoading,
     error,
-  } = useSessionsPageData({ page, limit: SESSIONS_PAGE_SIZE });
+  } = useSessionsPageData({
+    page,
+    limit: SESSIONS_PAGE_SIZE,
+    orphaned: onlyOutdated ? true : undefined,
+  });
 
+  const { isClosed, isStarted, endedLabel } = useCurrentEventPhase();
   const [isEditMode, setIsEditMode] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const { open: openSettings } = useEditEventSessionSettings();
 
   const now = useSessionsNow();
-  const sessionsWithStatus = useSessionsWithStatus(sessions, now);
+  const sessionsWithStatus = useSessionsWithStatus(sessions, now, eventStatus);
   const { searchControls, statusFilterControls, isFilterActive } =
     useSessionsFilterControls();
 
@@ -114,7 +129,13 @@ const EditEventSessionsPage: React.FC = () => {
   // meio da paginação seria confusa (ver hooks/useSessionsFilterControls.ts).
   useEffect(() => {
     setPage(1);
-  }, [searchControls.debouncedSearch, statusFilterControls.selected]);
+  }, [searchControls.debouncedSearch, statusFilterControls.selected, onlyOutdated]);
+
+  // Resolveu a última desatualizada (sincronizou/removeu) com o filtro ligado:
+  // volta para a lista completa em vez de deixar uma tela vazia.
+  useEffect(() => {
+    if (onlyOutdated && hasSessionCounts && outdatedCount === 0) setOnlyOutdated(false);
+  }, [onlyOutdated, hasSessionCounts, outdatedCount]);
 
   useEffect(() => {
     if (sessionsPagination.total > 0 && page > sessionsPagination.totalPages) {
@@ -263,6 +284,11 @@ const EditEventSessionsPage: React.FC = () => {
       period={period}
       onAssign={moveFormAssignmentsToSession}
     >
+    <SessionTransferProvider
+      eventId={eventId}
+      period={period}
+      assignmentsBySession={assignmentsBySession}
+    >
       <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>
         <div className={styles.infoWrapper}>
           <div className={styles.topContent}>
@@ -272,7 +298,7 @@ const EditEventSessionsPage: React.FC = () => {
             <StatCardGrid>
               <StatCard
                 icon={LuCalendarDays}
-                value={sessionsPagination.total}
+                value={totalSessions}
                 label="Total de sessões"
                 accentColor="#ef2828"
               />
@@ -299,10 +325,27 @@ const EditEventSessionsPage: React.FC = () => {
               />
             </StatCardGrid>
 
+            {isClosed ? (
+              <InfoMessage
+                title={`Evento ${endedLabel}`}
+                description="As sessões ficam somente para consulta depois do fim do evento: nome, vínculos e horários não podem mais ser alterados, e o status de cada sessão é Encerrada."
+              />
+            ) : (
+              isStarted && (
+                <InfoMessage
+                  title="Evento em andamento"
+                  description="Os vínculos entre sessões, projetos e formulários estão travados desde o início do evento. Nome, descrição e local de cada sessão ainda podem ser editados."
+                />
+              )
+            )}
+
             <SessionsAlertBanners
               emptySessionsCount={emptySessionsCount}
               unassignedCount={unassignedAssignments.length}
               sessionMode={sessionMode}
+              outdatedCount={outdatedCount}
+              isShowingOutdatedOnly={onlyOutdated}
+              onToggleOutdatedOnly={() => setOnlyOutdated((prev) => !prev)}
             />
 
             <EditEventSessionControls
@@ -315,6 +358,7 @@ const EditEventSessionsPage: React.FC = () => {
 
             <SessionsToolbar
               isEditMode={isEditMode}
+              structureLocked={isStarted}
               onToggleEditMode={handleToggleEditMode}
               onOpenSidebar={() => setSidebarOpen(true)}
               onOpenSettings={openSettings}
@@ -324,10 +368,10 @@ const EditEventSessionsPage: React.FC = () => {
           </div>
 
           <div className={styles.listArea}>
-            {sessionsPagination.total === 0 ? (
+            {totalSessions === 0 ? (
               <EmptyStateFallback
-                iconImgBackground={
-                  images.state_images.illustrations.large_no_event
+                illustrationSrc={
+                  images.state_images.illustrations.large_no_event_secondary
                 }
                 title="Nenhuma sessão ainda"
                 description="Sessões são geradas automaticamente a partir do período do evento. Use “Editar Horários do Evento” para configurar os horários e gerar as sessões aqui."
@@ -349,6 +393,7 @@ const EditEventSessionsPage: React.FC = () => {
                   projectGroups={projectGroups}
                   period={period}
                   now={now}
+                  eventStatus={eventStatus}
                   onMove={moveFormAssignmentsToSession}
                   onUnassign={unassignFormAssignment}
                   onRemoveAll={handleRemoveAllFromSession}
@@ -358,6 +403,7 @@ const EditEventSessionsPage: React.FC = () => {
                   isRemovingProjectFromSession={isUnassigning}
                   isUpdatingSession={isUpdatingSession}
                   isEditMode={isEditMode}
+                  structureLocked={isStarted}
                   sidebarOpen={sidebarOpen}
                   onCloseSidebar={() => setSidebarOpen(false)}
                 />
@@ -380,6 +426,7 @@ const EditEventSessionsPage: React.FC = () => {
           onClose={() => setScheduleOpen(false)}
         />
       </div>
+    </SessionTransferProvider>
     </AssignToSessionPanelProvider>
     </SessionsEditingPresenceProvider>
   );

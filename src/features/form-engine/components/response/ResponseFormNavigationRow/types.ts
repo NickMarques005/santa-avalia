@@ -17,6 +17,10 @@ interface BaseNavigationProps {
   className?: string;
   isSubmitting?: boolean;
   showProgressBar?: boolean;
+  // false: a tela entrega o envio por outro caminho (ex.: rodapé da avaliação) — na última página o botão some e
+  // `submitHint` ocupa o lugar dele.
+  showSubmitButton?: boolean;
+  submitHint?: string;
 }
 
 /**

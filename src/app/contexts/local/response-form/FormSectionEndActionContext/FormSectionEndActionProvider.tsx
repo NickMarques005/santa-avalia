@@ -11,21 +11,11 @@ export const FormSectionEndActionProvider: React.FC<
   FormSectionEndActionProviderProps
 > = ({ sections, children }) => {
   /**
-   * Calcula onde o formulário realmente termina
+   * Calcula onde o formulário realmente termina. `sections` já chega só com as seções percorridas
+   * (ActiveSectionsGate aplica o fluxo "Após a seção X": enviar/ir para/regras por resposta), então a final é a última.
    */
   const formEndInfo: FormEndInfo = useMemo(() => {
-    // Procura primeira seção com endAction: "submit"
-    const submitSectionIndex = sections.findIndex(
-      (section) => section.endAction === "submit"
-    );
-
-    const hasEarlyTermination = submitSectionIndex !== -1;
-
-    // Se encontrou submit antes do fim, usa esse índice
-    // Senão, usa última seção
-    const finalSectionIndex = hasEarlyTermination
-      ? submitSectionIndex
-      : sections.length - 1;
+    const finalSectionIndex = sections.length - 1;
 
     const finalSection = sections[finalSectionIndex];
 
@@ -36,7 +26,6 @@ export const FormSectionEndActionProvider: React.FC<
         finalSectionId: "",
         finalSection: {} as FormSection,
         effectiveSectionsCount: 0,
-        hasEarlyTermination: false,
       };
     }
 
@@ -45,7 +34,6 @@ export const FormSectionEndActionProvider: React.FC<
       finalSectionId: finalSection.id,
       finalSection,
       effectiveSectionsCount: finalSectionIndex + 1,
-      hasEarlyTermination,
     };
   }, [sections]);
 

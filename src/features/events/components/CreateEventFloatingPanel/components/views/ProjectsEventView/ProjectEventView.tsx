@@ -61,11 +61,20 @@ const ProjectsEventView: React.FC = () => {
                   name={`projects.${index}.name`}
                   defaultValue={field.name}
                   render={({ field: f }) => (
-                    <SimpleProjectCard
-                      id={field.tempId}
-                      name={f.value}
-                      onChange={(val) => f.onChange(val)}
-                      onRemove={() => remove(index)}
+                    <Controller
+                      control={control}
+                      name={`projects.${index}.leaderName`}
+                      defaultValue={field.leaderName ?? ""}
+                      render={({ field: leader }) => (
+                        <SimpleProjectCard
+                          id={field.tempId}
+                          name={f.value}
+                          leaderName={leader.value}
+                          onChange={(val) => f.onChange(val)}
+                          onLeaderChange={(val) => leader.onChange(val)}
+                          onRemove={() => remove(index)}
+                        />
+                      )}
                     />
                   )}
                 />

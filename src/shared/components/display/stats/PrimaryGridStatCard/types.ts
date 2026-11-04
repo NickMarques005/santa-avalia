@@ -8,7 +8,7 @@ export type PrimaryGridStatTone =
   | "blue"
   | "slate";
 export type PrimaryGridStatTheme = "light" | "dark";
-export type PrimaryGridStatVariant = "default" | "hero" | "outline";
+export type PrimaryGridStatVariant = "default" | "hero" | "outline" | "glass";
 export type PrimaryGridStatLayout = "stacked" | "inline";
 
 export interface PrimaryGridStatTrend {
@@ -37,5 +37,7 @@ export interface PrimaryGridStatCardProps {
   buttonLabel?: string;
   onButtonClick?: () => void;
   onClick?: () => void;
+  /** Troca o valor por um skeleton enquanto o dado não chegou (mantém título/ícone). */
+  isLoading?: boolean;
   className?: string;
 }

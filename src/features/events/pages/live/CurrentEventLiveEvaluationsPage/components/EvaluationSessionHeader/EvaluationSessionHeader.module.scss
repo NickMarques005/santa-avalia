@@ -1,0 +1,61 @@
+// Secundário: texto mais claro, sem moldura
+.titleBlock {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.titleText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.subtitle {
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+
+.count {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.stateIcon {
+  flex-shrink: 0;
+}
+
+.stateActive {
+  color: #16a34a;
+}
+
+.stateFuture {
+  color: #6366f1;
+}
+
+.stateEnded {
+  color: #94a3b8;
+}
+
+.stateUnassigned {
+  color: #d97706;
+}
+
+.overdueBadge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #9a3412;
+  background: #ffedd5;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}

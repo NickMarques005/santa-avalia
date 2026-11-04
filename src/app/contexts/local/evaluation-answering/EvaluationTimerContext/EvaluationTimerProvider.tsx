@@ -2,8 +2,12 @@ import React, { useEffect, useMemo, useState } from "react";
 import { EvaluationTimerContext } from "./EvaluationTimerContext";
 import { EvaluationTimerProviderProps } from "./types";
 import { useEvaluationData } from "../EvaluationDataContext";
+import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
 
 const CRITICAL_THRESHOLD_MS = 5 * 60 * 1000;
+
+// Avaliação encerrada (enviada, anulada ou ausente): não há mais prazo correndo.
+const CLOSED_STATUSES: ReadonlySet<EvaluationStatus> = new Set(["completed", "not_evaluated", "no_show"]);
 
 function formatDuration(ms: number): string {
   const totalSeconds = Math.max(0, Math.floor(ms / 1000));
@@ -19,16 +23,22 @@ function formatDuration(ms: number): string {
  * FormAssignment da avaliação; se não há sessão vinculada (vínculo livre),
  * cai pro fim efetivo do evento em andamento. Decisão confirmada com o
  * usuário — ver plano da feature.
+ *
+ * Passada a sessão, a avaliação continua respondível até o fim do evento (atrasada, `isLate`): o prazo passa a
+ * ser o fim do evento e o "esgotado" só vale quando ele acaba de verdade.
  */
 export const EvaluationTimerProvider: React.FC<EvaluationTimerProviderProps> = ({ children }) => {
   const { bundle } = useEvaluationData();
 
-  const deadline = useMemo(() => {
-    if (!bundle) return null;
-    return bundle.occurrence?.endsAt ?? bundle.event?.effectiveEndAt ?? null;
+  const { sessionEnd, eventEnd } = useMemo(() => {
+    if (!bundle || CLOSED_STATUSES.has(bundle.evaluation.status)) return { sessionEnd: null, eventEnd: null };
+    return { sessionEnd: bundle.occurrence?.endsAt ?? null, eventEnd: bundle.event?.effectiveEndAt ?? null };
   }, [bundle]);
 
   const [now, setNow] = useState(() => Date.now());
+
+  const isLate = !!sessionEnd && !!eventEnd && now >= Date.parse(sessionEnd) && now < Date.parse(eventEnd);
+  const deadline = isLate ? eventEnd : (sessionEnd ?? eventEnd);
 
   useEffect(() => {
     if (!deadline) return;
@@ -51,7 +61,7 @@ export const EvaluationTimerProvider: React.FC<EvaluationTimerProviderProps> = (
   }, [deadline, now]);
 
   return (
-    <EvaluationTimerContext.Provider value={{ deadline, timeRemainingLabel, isExpired, isCritical }}>
+    <EvaluationTimerContext.Provider value={{ deadline, timeRemainingLabel, isExpired, isLate, isCritical }}>
       {children}
     </EvaluationTimerContext.Provider>
   );

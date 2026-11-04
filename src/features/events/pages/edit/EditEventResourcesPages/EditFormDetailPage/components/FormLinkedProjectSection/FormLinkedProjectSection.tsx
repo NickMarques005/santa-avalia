@@ -153,6 +153,7 @@ const FormLinkedProjectSection: React.FC<FormLinkedProjectSectionProps> = ({
               name={project.projectName}
               avatarUrl={project.projectAvatarUrl}
               isScheduled={project.projectIsScheduled}
+              status={project.projectStatus}
               isPublished={project.isPublished}
               memberCount={project.memberCount}
               onClick={() => onOpenProject(project.projectId)}

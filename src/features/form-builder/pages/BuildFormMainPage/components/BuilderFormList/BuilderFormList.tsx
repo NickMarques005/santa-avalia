@@ -60,8 +60,6 @@ const BuilderFormList: React.FC<BuilderFormListProps> = ({
   const {
     duplicateSection,
     deleteSection,
-    updateSectionEndAction,
-    getSectionEndAction,
   } = useBuilderFormActions();
 
   // section sofrendo dragging
@@ -190,8 +188,6 @@ const BuilderFormList: React.FC<BuilderFormListProps> = ({
               sectionId={section.id}
               sectionNumber={sectionIndex + 1}
               isLastSection={isLastSection}
-              endAction={getSectionEndAction(section.id)}
-              onEndActionChange={updateSectionEndAction}
               themeColor={themeColor}
             />
           </React.Fragment>
@@ -339,8 +335,6 @@ const BuilderFormList: React.FC<BuilderFormListProps> = ({
       placeholderPosition,
       duplicateSection,
       deleteSection,
-      getSectionEndAction,
-      updateSectionEndAction,
     ],
   );
 

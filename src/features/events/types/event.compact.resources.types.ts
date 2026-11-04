@@ -4,25 +4,28 @@ import { CompactReportView } from "../../reports/types/report.types";
 import { CompactProjectViewItemData } from "../../projects/types/project.item.types";
 import { CompactFormView } from "../../form/types/form.item.types";
 
+// `restricted`: o backend não devolveu o recurso porque o usuário não tem
+// permissão (ex.: visitante de evento público) — diferente de "ainda não há nenhum".
+export interface EventCompactResourceBucket<T> {
+  items: T[];
+  total: number;
+  restricted?: boolean;
+}
+
+// Recursos do resumo que têm listagem completa paginada (GET events/:id/view/resources/:type).
+export interface EventCompactResourceItemMap {
+  disciplines: DisciplineItem;
+  forms: CompactFormView;
+  evaluations: CompactEvaluationView;
+  reports: CompactReportView;
+}
+
+export type EventCompactResourceType = keyof EventCompactResourceItemMap;
+
 export interface EventCompactResources {
-  projects: {
-    items: CompactProjectViewItemData[];
-    total: number;
-  };
-  evaluations: {
-    items: CompactEvaluationView[];
-    total: number;
-  };
-  forms: {
-    items: CompactFormView[];
-    total: number;
-  };
-  disciplines: {
-    items: DisciplineItem[];
-    total: number;
-  };
-  reports: {
-    items: CompactReportView[];
-    total: number;
-  };
+  projects: EventCompactResourceBucket<CompactProjectViewItemData>;
+  evaluations: EventCompactResourceBucket<CompactEvaluationView>;
+  forms: EventCompactResourceBucket<CompactFormView>;
+  disciplines: EventCompactResourceBucket<DisciplineItem>;
+  reports: EventCompactResourceBucket<CompactReportView>;
 }

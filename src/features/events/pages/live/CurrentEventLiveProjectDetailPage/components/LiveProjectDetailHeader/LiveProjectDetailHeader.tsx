@@ -9,6 +9,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import LiveProjectAssignedBadge from "@/features/events/components/_cards/LiveEventProjectCard/components/LiveProjectAssignedBadge/LiveProjectAssignedBadge";
 import { LIVE_PROJECT_STATE_CONFIG } from "@/features/events/constants/liveProjectControls.options";
 import type { LiveEventProjectItem } from "@/features/events/types/event.live.project.types";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 
 interface LiveProjectDetailHeaderProps {
   project: LiveEventProjectItem;
@@ -16,9 +17,12 @@ interface LiveProjectDetailHeaderProps {
 }
 
 const LiveProjectDetailHeader: React.FC<LiveProjectDetailHeaderProps> = ({ project, onViewEvaluations }) => {
+  const { isMobileLargeDown } = useResponsive();
   const { label: stateLabel, color: stateColor } = LIVE_PROJECT_STATE_CONFIG[project.evaluationState];
   const hasEvaluations = project.totalEvaluations > 0;
   const progress = hasEvaluations ? (project.completedEvaluations / project.totalEvaluations) * 100 : 0;
+  const avatarSize = isMobileLargeDown ? 160 : 220;
+  const fallbackIconSize = isMobileLargeDown ? 28 : 36;
 
   return (
     <div className={styles.wrap}>
@@ -27,8 +31,8 @@ const LiveProjectDetailHeader: React.FC<LiveProjectDetailHeaderProps> = ({ proje
         alt={project.name}
         icon={FaRegFolderOpen}
         shape="rounded"
-        size={220}
-        fallbackIconSize={36}
+        size={avatarSize}
+        fallbackIconSize={fallbackIconSize}
         aspectRatio={14 / 9}
         scheme="lagoon"
         variant="filled"

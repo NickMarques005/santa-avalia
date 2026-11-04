@@ -1,0 +1,58 @@
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.track {
+  flex: 1;
+  min-width: 56px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ebeef0;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #12875f 0%, #1fb583 100%);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.percent {
+  min-width: 2.4rem;
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #8b8490;
+}
+
+.status {
+  justify-self: end;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.status-in_progress {
+  background: #e8efff;
+  color: #3556c9;
+}
+
+.status-blocked {
+  background: #fdecec;
+  color: #c0272d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}

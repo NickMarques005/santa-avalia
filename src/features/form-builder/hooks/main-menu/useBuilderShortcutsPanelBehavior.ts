@@ -3,6 +3,7 @@ import { useGenericToggle } from "@/shared/hooks/toggle/useGenericToggle";
 
 export const useBuilderShortcutsPanelBehavior = () => {
   const shortcutsPanel = useGenericToggle(false, "shortcuts-panel");
+  const shortcutsTutorial = useGenericToggle(false, "shortcuts-tutorial");
 
   const openShortcutsPanel = useCallback(() => {
     console.log("Abrindo painel de atalhos");
@@ -21,6 +22,7 @@ export const useBuilderShortcutsPanelBehavior = () => {
 
   return {
     shortcutsPanel,
+    shortcutsTutorial,
     openShortcutsPanel,
     closeShortcutsPanel,
     toggleShortcutsPanel,

@@ -1,0 +1,39 @@
+.board {
+  transition: opacity 150ms ease;
+}
+
+.refreshing {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.sectionCount {
+  padding: 0.05rem 0.45rem;
+  font-size: 0.7rem;
+  color: #475569;
+  background: #f1f5f9;
+  border-radius: 999px;
+}
+
+// Projetos ficam recuados sob o cabeçalho da sessão (a hierarquia sessão → projeto é só visual: são linhas irmãs)
+.projectRow {
+  padding-left: 1.5rem;
+}
+
+@include is-mobile-large-down {
+  .projectRow {
+    padding-left: 0.5rem;
+  }
+}

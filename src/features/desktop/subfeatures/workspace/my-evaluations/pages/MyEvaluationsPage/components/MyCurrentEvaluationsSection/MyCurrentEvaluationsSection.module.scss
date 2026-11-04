@@ -1,0 +1,771 @@
+$ink: #1b1b2f;
+$body: #4b5563;
+$muted: #6b7280;
+$line: #eceef2;
+$brand: #c8203c;
+$brand-dark: #a81830;
+
+.root {
+  width: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.cardBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+
+  @include is-tablet-down {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.mainZone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+  padding: 24px;
+
+  @include is-tablet-down {
+    padding: 20px;
+  }
+
+  @include is-mobile-down {
+    padding: 16px;
+  }
+}
+
+.mainContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  align-self: stretch;
+  min-width: 0;
+
+  @include is-mobile-down {
+    gap: 16px;
+  }
+}
+
+.illustrationWrap {
+  position: relative;
+  flex-shrink: 0;
+
+  @include is-mobile-large-down {
+    display: none;
+  }
+}
+
+.illustration {
+  display: block;
+  width: 190px;
+  max-height: 170px;
+  object-fit: contain;
+}
+
+// Selo circular do projeto sobre o canto inferior direito da ilustração.
+.illustrationBadge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+.projectBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #f4f5f7;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+  color: $body;
+  font-size: 1.5rem;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.sideZone {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 20px 24px;
+  border-left: 1px solid $line;
+
+  @include is-tablet-down {
+    padding: 16px 20px;
+    border-top: 1px solid $line;
+    border-left: 0;
+  }
+
+  @include is-mobile-down {
+    padding: 12px 16px;
+  }
+}
+
+// Lead (data / avatar / selo) à esquerda; no desktop o texto inteiro fica ao lado dele. Em telas pequenas o lead
+// encolhe para 56px ao lado de eyebrow + título e o contexto desce para a largura toda.
+.mainRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "lead head"
+    "lead body";
+  column-gap: 20px;
+  row-gap: 8px;
+  align-items: start;
+
+  @include is-mobile-large-down {
+    grid-template-areas:
+      "lead head"
+      "body body";
+    column-gap: 14px;
+    row-gap: 14px;
+  }
+}
+
+.mainRowNoLead {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "body";
+
+  @include is-mobile-large-down {
+    grid-template-areas:
+      "head"
+      "body";
+  }
+}
+
+.mainLead {
+  grid-area: lead;
+}
+
+.mainHead,
+.mainBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mainHead {
+  grid-area: head;
+}
+
+.mainBody {
+  grid-area: body;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  svg {
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+}
+
+.eyebrow_neutral {
+  color: $muted;
+}
+
+.eyebrow_amber {
+  color: #b45309;
+}
+
+.eyebrow_green {
+  color: #1f7a4d;
+}
+
+.title {
+  margin: 0;
+  color: $ink;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+
+  @include is-mobile-down {
+    font-size: 1.1rem;
+  }
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  color: $body;
+  font-size: 0.9rem;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #9ca3af;
+    font-size: 1.05rem;
+  }
+
+  span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @include is-mobile-down {
+    font-size: 0.85rem;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  > button {
+    margin-left: auto;
+  }
+
+  // Chip e botão na mesma linha se couberem; senão o botão cresce e ocupa a linha de baixo.
+  @include is-mobile-down {
+    > button {
+      flex: 1 1 auto;
+      margin-left: 0;
+    }
+  }
+}
+
+// ── Bloco de data / avatar / selo ────────────────────────────────────────────
+
+.dateBlock,
+.avatar {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+
+  @include is-mobile-large-down {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+  }
+}
+
+.dateBlock {
+  gap: 2px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.dateTop {
+  color: $muted;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+
+  @include is-mobile-large-down {
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+}
+
+.dateDay {
+  color: $ink;
+  font-size: 2rem;
+  font-weight: 600;
+
+  @include is-mobile-large-down {
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+}
+
+// Evento hoje: o mês vira "HOJE" e o dia ganha a cor de marca.
+.dateToday {
+  color: $brand;
+}
+
+.dateTime {
+  margin-top: 2px;
+  color: $muted;
+  font-size: 0.85rem;
+
+  // Em telas pequenas a hora vive só no chip.
+  @include is-mobile-large-down {
+    display: none;
+  }
+}
+
+.dateBlockSm {
+  width: 44px;
+  height: 52px;
+  gap: 1px;
+  border-radius: 10px;
+
+  .dateTop {
+    font-size: 0.6rem;
+  }
+
+  .dateDay {
+    font-size: 1.05rem;
+  }
+
+  @include is-mobile-down {
+    width: 40px;
+    height: 48px;
+    border-radius: 10px;
+  }
+}
+
+.avatar {
+  position: relative;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Overlay sutil sobre a imagem, para ela não "gritar" em cima do card branco.
+  &:has(img)::after {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.06);
+    content: "";
+  }
+}
+
+// Fallback sem imagem: tile cinza com ícone.
+.avatarIcon {
+  background: #f4f5f7;
+  color: $body;
+  font-size: 2rem;
+
+  @include is-mobile-large-down {
+    font-size: 1.5rem;
+  }
+}
+
+.leadSm {
+  width: 44px;
+  height: 52px;
+  border-radius: 10px;
+  font-size: 1.25rem;
+
+  @include is-mobile-down {
+    width: 40px;
+    height: 48px;
+  }
+}
+
+// ── Chips, progresso, botões ─────────────────────────────────────────────────
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+
+  svg {
+    font-size: 1rem;
+  }
+
+  @include is-mobile-down {
+    align-self: flex-start;
+  }
+}
+
+.chip_neutral,
+.chip_green {
+  background: #f1f2f5;
+  color: $body;
+}
+
+.chip_amber {
+  background: #fef0d2;
+  color: #b45309;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  margin-top: 2px;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: $line;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #e0951a;
+    transition: width 0.4s ease;
+  }
+}
+
+.progress_green span {
+  background: #22a05a;
+}
+
+.progressLabel {
+  color: $muted;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.ctaPrimary,
+.ctaOutlined {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1px solid $brand;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.ctaPrimary {
+  background: $brand;
+  color: #fff;
+
+  &:hover {
+    background: $brand-dark;
+    box-shadow: 0 4px 12px rgba(200, 32, 60, 0.28);
+  }
+}
+
+.ctaOutlined {
+  background: #fff;
+  color: $brand;
+
+  &:hover {
+    background: #fff1f3;
+  }
+}
+
+// ── Lista da direita ─────────────────────────────────────────────────────────
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: $ink;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.panelCount {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f1f2f5;
+  color: $muted;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.panelList {
+  display: flex;
+  flex-direction: column;
+}
+
+.panelEmpty {
+  margin: 0;
+  color: $muted;
+  font-size: 0.875rem;
+}
+
+.panelLink {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: 6px;
+  margin-top: auto;
+  padding: 8px 2px 0;
+  border: 0;
+  background: none;
+  color: $brand;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #f7f7f9;
+  }
+
+  & + & {
+    position: relative;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      right: 8px;
+      left: 8px;
+      height: 1px;
+      background: #f1f2f5;
+      content: "";
+    }
+  }
+
+  @include is-mobile-down {
+    gap: 10px;
+    padding: 8px;
+  }
+}
+
+.rowText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rowTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  color: $ink;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+}
+
+.rowSub {
+  overflow: hidden;
+  color: $muted;
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowChevron {
+  flex-shrink: 0;
+  color: #c4c8d0;
+}
+
+// ── Faixa de métricas ────────────────────────────────────────────────────────
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-top: 1px solid $line;
+
+  @include is-tablet-down {
+    padding: 12px 20px;
+  }
+
+  @include is-mobile-down {
+    gap: 6px;
+    padding: 12px 16px;
+  }
+}
+
+.statPlain {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: $body;
+  font-size: 0.85rem;
+
+  strong {
+    color: $ink;
+    font-weight: 600;
+  }
+
+  svg {
+    flex-shrink: 0;
+    color: #9ca3af;
+    font-size: 1rem;
+  }
+}
+
+.statPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 6px 14px;
+  border: 1px solid #f8d3d9;
+  border-radius: 999px;
+  background: #fdeef0;
+  color: $brand-dark;
+  font-size: 0.8125rem;
+
+  strong {
+    font-weight: 600;
+  }
+
+  svg {
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+
+  @include is-mobile-down {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+  }
+}
+
+// ── Empty (horizontal) ───────────────────────────────────────────────────────
+
+.empty {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 28px;
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  @include is-tablet-down {
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  @include is-mobile-down {
+    padding: 16px;
+  }
+}
+
+.emptyImage {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+
+  @include is-mobile-down {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+.emptyText {
+  flex: 1;
+  min-width: 0;
+
+  h2 {
+    margin: 0 0 6px;
+    color: $ink;
+    font-size: 1.25rem;
+    font-weight: 600;
+
+    @include is-mobile-down {
+      font-size: 1.05rem;
+    }
+  }
+
+  p {
+    margin: 0;
+    color: $muted;
+    font-size: 0.95rem;
+
+    @include is-mobile-down {
+      font-size: 0.875rem;
+    }
+  }
+}
+
+.emptyActions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+
+  @include is-mobile-down {
+    flex-direction: column;
+    align-self: stretch;
+  }
+}

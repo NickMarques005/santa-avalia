@@ -9,9 +9,9 @@ const CurrentEventLiveNotFoundFallback: React.FC = () => {
     <EmptyStateFallback
       title="Evento ao vivo não encontrado"
       description="O evento solicitado não está disponível ou você não tem permissão para acessá-lo."
-      illustrationSrc={images.state_images.illustrations.small_calendar_empty}
-      size="small"
-      showCircularBackground={true}
+      illustrationSrc={images.state_images.illustrations.large_no_event}
+      size="medium"
+      showCircularBackground={false}
       centered={true}
       cta={
         <ButtonLink

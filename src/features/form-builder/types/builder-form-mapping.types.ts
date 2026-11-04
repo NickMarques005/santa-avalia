@@ -21,7 +21,7 @@ export interface MappedFormSection extends MappedFormImportableItemBase {
 // Item de conteúdo (question, title-description, image)
 export interface MappedFormContent extends MappedFormImportableItemBase {
   type: "content";
-  contentType: FormContentType; // 'question' | 'title-description' | 'image'
+  contentType: FormContentType; // 'question' | 'title-description' | 'image' | 'video'
   sectionId: string;
   contentId: string;
   data: FormContent;

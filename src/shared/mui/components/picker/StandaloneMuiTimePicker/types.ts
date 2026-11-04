@@ -6,6 +6,7 @@ export interface StandaloneMuiTimePickerProps {
   label?: string;
   placeholder?: string;
   disabled?: boolean;
+  readOnly?: boolean;
   minutesStep?: number;
   textFieldSx?: SxProps<Theme>;
   className?: string;

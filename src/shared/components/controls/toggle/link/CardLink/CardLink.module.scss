@@ -18,6 +18,8 @@
 
 .cardBody {
   position: relative;
+  // stacking context: z-index dos filhos não pode passar por cima do stretchLink
+  z-index: 0;
   height: 100%;
 }
 

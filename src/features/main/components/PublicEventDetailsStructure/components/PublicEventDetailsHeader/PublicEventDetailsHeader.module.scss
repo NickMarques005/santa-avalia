@@ -25,15 +25,15 @@
 .bgFallback {
   position: absolute;
   inset: 0;
-  background: #0a0205;
+  background: #4f0f26;
 
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 130% 120% at 50% 50%, rgba(180, 20, 50, 0.72) 0%, rgba(120, 10, 30, 0.3) 45%, transparent 70%),
-      radial-gradient(ellipse 60% 95% at 92% 95%, rgba(140, 15, 40, 0.38) 0%, transparent 55%),
+      radial-gradient(ellipse 100% 130% at 70% 80%, rgba(180, 20, 50, 0.72) 0%, rgba(120, 10, 30, 0.4) 45%, transparent 100%),
+      radial-gradient(ellipse 90% 95% at 92% 95%, rgba(140, 15, 40, 0.38) 0%, transparent 55%),
       radial-gradient(ellipse 120% 120% at 50% 100%, rgba(244, 142, 160, 0.72) 0%, rgba(167, 42, 65, 0.3) 65%, transparent 90%);
   }
 
@@ -195,14 +195,14 @@
   position: relative;
   overflow: hidden;
 
-  background: linear-gradient(145deg, #601e33 0%, #460b1a 100%);
+  background: rgba(255, 255, 255, 0.3);
 
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 90% 120% at 50% 25%, rgba(195, 30, 60, 0.65) 0%, transparent 62%),
+      radial-gradient(ellipse 90% 120% at 20% 25%, rgba(195, 30, 60, 0.15) 0%, transparent 82%),
   }
 
   &::after {

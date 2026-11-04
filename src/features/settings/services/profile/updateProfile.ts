@@ -7,7 +7,7 @@ import { EditProfileValues } from "@/features/settings/types/settingsProfile.typ
 export const useUpdateProfile = () => {
   return useRequestMutation<
     Response<Partial<EditProfileValues>>,
-    EditProfileValues
+    Partial<EditProfileValues>
   >({
     requestConfig: (values) => ({
       endpoint: SETTINGS_ENDPOINTS.UPDATE_PROFILE,

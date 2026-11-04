@@ -42,6 +42,8 @@ export function useEditMyFormBehavior({ item, onDone }: UseEditMyFormBehaviorPar
       f.settings?.experience?.oneQuestionPerPage ??
       DEFAULT_EVENT_FORM_BASIC_FIELDS.oneQuestionPerPage,
     scoringMode: f.settings?.evaluation?.scoringMode ?? DEFAULT_EVENT_FORM_BASIC_FIELDS.scoringMode,
+    requireManualFinalGrade:
+      f.settings?.evaluation?.requireManualFinalGrade ?? DEFAULT_EVENT_FORM_BASIC_FIELDS.requireManualFinalGrade,
     submissionMode:
       f.settings?.submission?.mode ?? DEFAULT_EVENT_FORM_BASIC_FIELDS.submissionMode,
   });
@@ -64,14 +66,25 @@ export function useEditMyFormBehavior({ item, onDone }: UseEditMyFormBehaviorPar
       title: values.title.trim(),
       description: values.description?.trim() || undefined,
       theme: { color: values.themeColor },
-      // Partial<FormSettings> ainda exige cada sub-objeto presente
-      // completo (Partial é raso) — parte do default e sobrescreve só os
-      // 4 campos editáveis no painel.
+      // Partial<FormSettings> ainda exige cada sub-objeto presente completo (Partial é raso) — parte do que o
+      // formulário JÁ TEM (e só na falta dele, do default) e sobrescreve só os campos editáveis no painel; partir
+      // sempre do default devolvia nota máxima, nota manual e demais ajustes ao padrão a cada edição.
       settings: {
         visibility: values.visibility,
-        experience: { ...DEFAULT_FORM_SETTINGS.experience, oneQuestionPerPage: values.oneQuestionPerPage },
-        evaluation: { ...DEFAULT_FORM_SETTINGS.evaluation, scoringMode: values.scoringMode },
-        submission: { ...DEFAULT_FORM_SETTINGS.submission, mode: values.submissionMode },
+        experience: {
+          ...(item.settings?.experience ?? DEFAULT_FORM_SETTINGS.experience),
+          oneQuestionPerPage: values.oneQuestionPerPage,
+        },
+        evaluation: {
+          ...(item.settings?.evaluation ?? DEFAULT_FORM_SETTINGS.evaluation),
+          scoringMode: values.scoringMode,
+          // A nota manual só existe sem pontuação automática.
+          requireManualFinalGrade: values.scoringMode === "none" && values.requireManualFinalGrade,
+        },
+        submission: {
+          ...(item.settings?.submission ?? DEFAULT_FORM_SETTINGS.submission),
+          mode: values.submissionMode,
+        },
       },
     };
 

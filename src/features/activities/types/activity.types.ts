@@ -44,7 +44,7 @@ export type UserActivityKind =
   | "user-message-received";
 
 export interface UserActivityEntity extends ActivityEntityBase {
-  type: "user" | "task" | "notification";
+  type: "user" | "notification" | EventActivityScope;
 }
 
 export interface UserActivity extends ActivityBase {
@@ -56,6 +56,20 @@ export interface UserActivity extends ActivityBase {
 }
 
 export type EventActivityKind =
+  | "event-info-updated"
+  | "event-archived"
+  | "event-unarchived"
+  | "event-deleted"
+  | "event-published"
+  | "event-unpublished"
+  | "event-emergency-unpublished"
+  | "event-started"
+  | "event-completed"
+  | "event-cancelled"
+  | "event-extended"
+  | "event-results-published"
+  | "event-results-unpublished"
+  | "event-lifecycle-failed"
   | "project-created"
   | "project-updated"
   | "project-deleted"
@@ -82,6 +96,7 @@ export type EventActivityKind =
   | "task-deleted";
 
 export type EventActivityScope =
+  | "event-info"
   | "project"
   | "evaluation"
   | "manage-user"

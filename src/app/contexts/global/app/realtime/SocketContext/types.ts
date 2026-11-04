@@ -1,6 +1,7 @@
 import type { NotificationData } from "@/features/notifications/types/notification.types";
 import type { EventSocketUpdatePayload } from "@/features/events/types/event.update.types";
 import type { EventPresenceUpdatePayload } from "@/features/events/types/event.presence.types";
+import type { EvaluationRealtimePayload } from "@/features/evaluations/helpers/evaluationRealtime.helpers";
 import type { EventProgressSocketPayload } from "@/features/events/types/event.live.progress.types";
 import type { ReportStatus } from "@/features/reports/types/report.types";
 import type {
@@ -23,8 +24,9 @@ export interface ServerToClientEvents {
   // do Form Builder overview pra atualizar sem esperar refetch.
   "form-builder:stats:update": (payload: FormBuilderStatsUpdatePayload) => void;
 
-  // Avaliação - scores consolidados em tempo real
-  "evaluation:update": (data: EvaluationUpdateData) => void;
+  // Avaliação — a avaliação do próprio avaliador mudou (autosave, envio, bloqueio, reabertura, descarte, nota).
+  // Room pessoal (a mesma de `notification:new`); o payload completo só chega ao dono.
+  "evaluation:updated": (payload: EvaluationRealtimePayload) => void;
 
   // Evento — broadcast de mutações na room event:{id}, discriminado por payload.kind
   "event:update": (payload: EventSocketUpdatePayload) => void;
@@ -44,6 +46,10 @@ export interface ServerToClientEvents {
   // Relatórios — status de geração na room report:{reportId}
   // (progress/RDN-reports-backend-requests.md §7).
   "report:update": (payload: ReportSocketUpdatePayload) => void;
+
+  // Eventos em andamento do usuário — aviso (sem dados) de que a lista de "ao vivo" mudou; o cliente
+  // refaz GET /events/me/live. Chega na sala pessoal `live-events_{userId}` (subscribeLiveEvents).
+  "live-events:changed": (payload: LiveEventsChangedPayload) => void;
 }
 
 // Eventos que o cliente envia ao servidor
@@ -75,6 +81,9 @@ export interface ClientToServerEvents {
   // Relatórios — entra/sai da room report:{reportId}
   subscribeReport: (reportId: string) => void;
   unsubscribeReport: (reportId: string) => void;
+
+  // Eventos em andamento — entra na sala pessoal; sem `userId`: a sala vem da sessão autenticada do socket.
+  subscribeLiveEvents: () => void;
 }
 
 export interface AwarenessUser {
@@ -92,12 +101,6 @@ export interface FormBuilderStatsUpdatePayload {
   buildingNowCount: number;
 }
 
-export interface EvaluationUpdateData {
-  projectId: string;
-  scores: Record<string, number>;
-  updatedBy: string;
-}
-
 // Confirmado contra a implementação real do backend (auditoria em
 // progress/PROGRESS.md §24): nunca carrega downloadUrl — nem null. O
 // cliente sempre busca o link em GET /reports/:id/download depois de ver
@@ -107,4 +110,9 @@ export interface ReportSocketUpdatePayload {
   status: ReportStatus;
   errorMessage?: string | null;
   updatedAt: string;
+}
+
+export interface LiveEventsChangedPayload {
+  eventId: string;
+  subType: "started" | "closed" | "completed" | "cancelled" | "unpublished" | "archived" | "unarchived" | "deleted";
 }

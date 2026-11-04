@@ -1,25 +1,22 @@
 # Histórico de Versões
 
-O Form Builder registra todas as alterações feitas em um formulário publicado.
+O Form Builder guarda versões do formulário para você poder voltar a um estado anterior. Cada versão guarda título, seções, tema, configurações e pontuação.
 
-## Como funciona
+## Quando uma versão é criada
 
-Cada vez que um formulário publicado é salvo após edições, uma nova versão é criada automaticamente. Formulários em rascunho não geram histórico.
+| Origem | Quando |
+|---|---|
+| **Publicação** | Ao publicar o formulário |
+| **Automático** | Durante a edição, no máximo a cada 2 horas |
+| **Ao sair** | Ao sair do editor, se ao menos 3 seções ou perguntas foram alteradas desde a última versão |
+| **Manual** | Quando você salva a versão atual |
 
-## Acessando o histórico
+As duas origens automáticas podem ser desligadas na preferência **Versionamento automático**, em [Configurações da conta](/documentacao/conta/configuracoes). O histórico guarda até **50 versões**; as mais antigas saem para abrir espaço.
 
-**Form Builder → [Formulário] → Histórico** exibe todas as versões com:
+## Ações sobre uma versão
 
-- Data e hora da alteração
-- Usuário responsável
-- Resumo das mudanças
+- **Restaurar**: substitui o conteúdo atual pelo da versão; as demais versões continuam no histórico
+- **Criar novo**: cria um formulário separado com o conteúdo da versão, sem alterar o atual
+- **Excluir versão** e **Limpar histórico**: remoção permanente
 
-## Comparando versões
-
-Clique em qualquer versão para comparar com a versão atual. As diferenças são exibidas lado a lado, com campos novos, removidos e modificados destacados.
-
-## Restaurando uma versão
-
-Selecione a versão desejada e clique em **Restaurar esta versão**. A versão atual é salva no histórico antes da restauração.
-
-> A restauração só é possível se o formulário ainda não recebeu respostas. Após o início das avaliações, o formulário é bloqueado para edição.
+> Restaurar altera a estrutura, então só é possível com o formulário em **rascunho**: publicado, arquivado ou encerrado ficam travados (veja [Publicação e Ciclo de Vida](/documentacao/form-builder/publicacao)). Criar novo funciona em qualquer estado.

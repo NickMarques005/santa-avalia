@@ -7,6 +7,7 @@ import { LuArrowRight, LuMailCheck } from "react-icons/lu";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
+import { useCurrentEventPhase } from "@/features/events/hooks/useCurrentEventPhase";
 import { useListEventInvitations } from "@/features/events/services/useListEventInvitations.api";
 import { useResendInvitation } from "@/features/events/services/useResendInvitation.api";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
@@ -38,6 +39,7 @@ const isExpiringSoon = (expiresAt: string): boolean => {
 const PendingInvitesCard: React.FC = () => {
   const { currentEvent } = useCurrentEditEvent();
   const eventId = currentEvent?.event?.id ?? null;
+  const { isClosed } = useCurrentEventPhase();
   const invitationsPath = eventId
     ? CompleteCurrentEventEditPaths.MEMBER_INVITATIONS.replace(
         ":id",
@@ -118,15 +120,17 @@ const PendingInvitesCard: React.FC = () => {
                   </span>
                 </div>
 
-                <Button
-                  variant="outline"
-                  scheme="neutral"
-                  size="xs"
-                  loading={resendInvitation.isPending}
-                  onClick={() => handleResend(invite.id)}
-                >
-                  Reenviar
-                </Button>
+                {!isClosed && (
+                  <Button
+                    variant="outline"
+                    scheme="neutral"
+                    size="xs"
+                    loading={resendInvitation.isPending}
+                    onClick={() => handleResend(invite.id)}
+                  >
+                    Reenviar
+                  </Button>
+                )}
               </div>
             );
           })}

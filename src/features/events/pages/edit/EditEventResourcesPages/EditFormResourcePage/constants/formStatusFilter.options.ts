@@ -6,4 +6,5 @@ export const formStatusFilterOptions: SelectDropdownOption<EventFormStatusFilter
   { label: "Publicado", value: "published" },
   { label: "Rascunho", value: "draft" },
   { label: "Arquivado", value: "archived" },
+  { label: "Encerrado", value: "closed" },
 ];

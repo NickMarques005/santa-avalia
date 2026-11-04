@@ -10,6 +10,7 @@ import type {
   SectionsActions,
 } from "../types";
 import { recordHistory } from "../middlewares/history.middleware";
+import { pruneDanglingLogicInStore } from "../helpers/logic-prune.helpers";
 import { syncFormToYDoc } from "../middlewares/yjsSync.middleware";
 import {
   updateStateWithSections,
@@ -213,6 +214,7 @@ export const createSectionsSlice: StateCreator<
       }),
     );
 
+    pruneDanglingLogicInStore(set, get);
     syncFormToYDoc(get(), "removeSection", [sectionId], undefined);
     recordHistory(get(), "removeSection", [sectionId], undefined);
   },
@@ -240,6 +242,7 @@ export const createSectionsSlice: StateCreator<
       }),
     );
 
+    pruneDanglingLogicInStore(set, get);
     syncFormToYDoc(get(), "removeMultipleSections", [sectionIds], undefined);
     if (recordToHistory) {
       recordHistory(get(), "removeMultipleSections", [sectionIds], undefined);
@@ -386,6 +389,29 @@ export const createSectionsSlice: StateCreator<
       [sectionId, endAction],
       undefined,
     );
+  },
+
+  // Fluxo da seção: `endAction` legado acompanha o padrão (continuar/enviar) para quem ainda lê só ele.
+  updateSectionFlow: function (sectionId, flow) {
+    const { sections } = get().sections;
+
+    const updatedSections = sections.map((section) => {
+      if (section.id !== sectionId) return section;
+      const legacy = flow?.default.type === "submit" ? "submit" : "continue";
+      return { ...section, flow, ...(flow ? { endAction: legacy as FormSection["endAction"] } : {}) };
+    });
+
+    set((state) =>
+      updateStateWithSections(state, updatedSections, {
+        ui: {
+          ...state.ui,
+          ...structuralDirtyFlags(state),
+        },
+      }),
+    );
+
+    syncFormToYDoc(get(), "updateSectionFlow", [sectionId, flow], undefined);
+    recordHistory(get(), "updateSectionFlow", [sectionId, flow], undefined);
   },
 
   // Reseta todas endActions baseado na posição

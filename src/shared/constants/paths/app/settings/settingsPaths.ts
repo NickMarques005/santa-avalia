@@ -7,13 +7,10 @@ export const SettingsPaths = {
   PROFILE: "perfil",
   ACCOUNT_MANAGEMENT: "conta",
   LOGIN_METHODS: "metodos-de-login",
-  SECURITY: "seguranca",
   AUTHENTICATION: "senha",
   SESSIONS: "sessoes",
   NOTIFICATIONS: "notificacoes",
   FORM_BUILDER: "form-builder",
-  MONITORING: "monitoramento",
-  THEME: "tema",
   HELP: "ajuda",
   LEGAL: "termos",
 } as const;

@@ -16,6 +16,18 @@
   }
 }
 
+// Linha achatada: sem fundo/borda — o divisor vem do container (ProjectEvaluationGroupCard).
+.flat {
+  padding: 0.7rem 0.25rem;
+  background: none;
+  border: none;
+  border-radius: 0;
+
+  &:hover {
+    background: none;
+  }
+}
+
 .info {
   display: flex;
   align-items: center;
@@ -65,11 +77,65 @@
   gap: 0.5rem;
 }
 
-.evaluatorsCount {
+.evaluatorsToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
   font-size: 0.75rem;
   font-weight: 500;
   color: #7d828b;
   white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    color: #de5151;
+  }
+}
+
+.toggleChevron {
+  transition: transform 0.2s ease;
+}
+
+.toggleChevronOpen {
+  transform: rotate(180deg);
+}
+
+.evaluatorList {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.5rem 0 0;
+  list-style: none;
+  border-top: 1px dashed #e5e7eb;
+}
+
+.evaluatorRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.5rem;
+}
+
+.evaluatorName {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #5e5b6b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lockedIcon {
+  color: #7d828b;
+  flex-shrink: 0;
 }
 
 .actions {
@@ -139,4 +205,13 @@
 .formIconCompact {
   width: 36px;
   height: 36px;
+}
+
+.compact .evaluatorRow {
+  gap: 0.4rem;
+  padding: 0.15rem 0;
+}
+
+.compact .evaluatorName {
+  font-size: 0.75rem;
 }

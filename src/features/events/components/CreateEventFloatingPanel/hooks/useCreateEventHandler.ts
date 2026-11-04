@@ -72,11 +72,15 @@ export const useCreateEventHandler = ({
       onClose?.();
 
       if (newEvent && newEvent.id) {
+        const warnings = newEvent.warnings ?? [];
         const routeToastPayload: RouteToastPayload = {
           type: "resource",
-          variant: "success",
+          variant: warnings.length > 0 ? "info" : "success",
           title: "Evento criado com sucesso",
-          message: `O evento "${newEvent.name}" já está disponível em sua lista.`,
+          message: [
+            `O evento "${newEvent.name}" já está disponível em sua lista.`,
+            ...warnings,
+          ].join(" "),
         };
 
         setItem(SessionStorageKeys.ROUTE_TOAST, routeToastPayload);

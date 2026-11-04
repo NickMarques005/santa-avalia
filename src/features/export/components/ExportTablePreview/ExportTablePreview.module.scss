@@ -1,0 +1,32 @@
+.table {
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+  overflow: hidden;
+  font-size: 0.75rem;
+}
+
+.header,
+.row {
+  display: grid;
+  padding: 0.4rem 0.875rem;
+
+  span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.header {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.row {
+  border-top: 1px solid #e5e7eb;
+  color: #374151;
+  transition: background 0.2s ease;
+}

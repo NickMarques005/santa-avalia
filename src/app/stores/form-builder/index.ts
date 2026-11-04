@@ -225,12 +225,14 @@ export const selectFormStats = (state: FormBuilderStore) => {
   let totalQuestions = 0;
   let totalTitleDescriptions = 0;
   let totalImages = 0;
+  let totalVideos = 0;
 
   sections.forEach((section) => {
     section.content.forEach((item) => {
       if (item.type === "question") totalQuestions++;
       else if (item.type === "title-description") totalTitleDescriptions++;
       else if (item.type === "image") totalImages++;
+      else if (item.type === "video") totalVideos++;
     });
   });
 
@@ -239,6 +241,7 @@ export const selectFormStats = (state: FormBuilderStore) => {
     totalQuestions,
     totalTitleDescriptions,
     totalImages,
-    totalContent: totalQuestions + totalTitleDescriptions + totalImages,
+    totalVideos,
+    totalContent: totalQuestions + totalTitleDescriptions + totalImages + totalVideos,
   };
 };

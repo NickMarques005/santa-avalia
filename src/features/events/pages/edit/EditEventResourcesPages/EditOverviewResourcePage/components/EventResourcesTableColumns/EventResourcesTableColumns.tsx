@@ -148,6 +148,7 @@ export const getEventResourcesColumns = (
           <EventResourceStatusBadge
             label={params.row.statusLabel}
             variant={params.row.statusVariant}
+            icon={params.row.statusIcon}
           />
         </MuiTableCellContent>
       ),

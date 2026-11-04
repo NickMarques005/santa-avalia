@@ -3,6 +3,7 @@ import CreateEventPanelController from "./CreateEventPanelController";
 import CreateFormPanelController from "./CreateFormPanelController";
 import LinkFormToEventsPanelController from "./LinkFormToEventsPanelController";
 import SignOutConfirmationPanelController from "./SignOutPanelController";
+import GenerateReportPanelController from "./GenerateReportPanelController";
 
 const AppPanelControllerGroup: React.FC = () => {
   return (
@@ -10,6 +11,7 @@ const AppPanelControllerGroup: React.FC = () => {
       <CreateEventPanelController />
       <CreateFormPanelController />
       <LinkFormToEventsPanelController />
+      <GenerateReportPanelController />
       <SignOutConfirmationPanelController />
     </>
   );

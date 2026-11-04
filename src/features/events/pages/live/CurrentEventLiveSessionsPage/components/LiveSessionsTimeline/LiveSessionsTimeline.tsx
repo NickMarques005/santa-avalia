@@ -60,7 +60,7 @@ const ITEM_VERTICAL_MARGIN_PX = 18;
 // antigo pro novo quando o loading sai.
 const STANDARD_TIMELINE_HEIGHT_PX = 260;
 
-// Timeline profissional (vis-timeline) da aba Sessões: a janela de tempo
+// Timeline (vis-timeline) da aba Sessões: a janela de tempo
 // (min/max = range do dia selecionado), o eixo de horas e o empilhamento de
 // sessões sobrepostas ficam por conta do vis-timeline — o motor só cuida do
 // layout/posicionamento. O CONTEÚDO de cada item é o LiveSessionPreviewTrigger

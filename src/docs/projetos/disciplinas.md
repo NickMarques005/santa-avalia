@@ -1,19 +1,13 @@
 # Disciplinas do Projeto
 
-Todo projeto precisa ser associado a uma disciplina no momento da submissão. Essa associação organiza os projetos em categorias temáticas e é usada para filtrar delegações e relatórios.
+Disciplinas são as áreas temáticas do evento. Um projeto pode pertencer a **uma ou várias** disciplinas, ou a nenhuma: o vínculo é opcional.
 
-## Como a disciplina é escolhida
+## Como associar
 
-Durante a submissão, o participante seleciona a disciplina que melhor representa o trabalho. A lista exibida é a das disciplinas criadas pelo Gerente para aquele evento.
+Quem escolhe as disciplinas é a equipe do evento, não o participante, ao criar o projeto ou depois, na página dele. Só podem ser usadas as disciplinas criadas para aquele evento. Veja [Disciplinas e Projetos](/documentacao/eventos/criacao/disciplinas-projetos).
 
-## Alterando a disciplina de um projeto
+## Onde a disciplina é usada
 
-O Gerente pode mover um projeto para outra disciplina manualmente em **Evento → Projetos → [Nome do Projeto] → Editar → Disciplina**.
-
-Isso é útil quando um participante escolhe uma disciplina incorreta ou quando o evento reestrutura suas categorias após o início das inscrições.
-
-## Impacto nas delegações
-
-A disciplina de um projeto influencia diretamente a delegação de avaliadores. O Gerente costuma delegar avaliadores por disciplina — ou seja, cada avaliador fica responsável pelos projetos de uma ou mais áreas específicas.
-
-Se um projeto trocar de disciplina após a delegação já ter sido feita, o Gerente precisará revisar as delegações manualmente.
+- Como filtro nas listas de projetos do evento e do painel ao vivo.
+- Nas páginas públicas do projeto e do evento, se o evento exibir disciplinas.
+- Nos relatórios, no detalhamento e no agrupamento do ranking por disciplina. Um projeto em várias disciplinas aparece em todas. Veja [Personalização](/documentacao/relatorios/personalizacao).

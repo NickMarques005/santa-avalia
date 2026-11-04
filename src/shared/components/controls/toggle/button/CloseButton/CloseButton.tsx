@@ -5,8 +5,8 @@ import styles from "./CloseButton.module.scss";
 import { CloseButtonProps, CloseButtonSize } from "./types";
 
 const DEFAULT_ICON_SIZE: Record<CloseButtonSize, number> = {
-  xs: 14,
-  sm: 16,
+  xs: 16,
+  sm: 18,
   md: 20,
   lg: 24,
   xl: 26,

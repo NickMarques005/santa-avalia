@@ -3,6 +3,7 @@ import { useEvaluationData } from "@/app/contexts/local/evaluation-answering/Eva
 import { ResponseFormProviderGroup } from "@/app/contexts/local/response-form/ResponseFormProviderGroup/ResponseFormProviderGroup";
 import { useResponseFormFeatures } from "@/shared/hooks/app-form/useResponseFormFeatures";
 import { syncScoringWithSettings } from "@/shared/lib/scoring/sync";
+import { resolveGradeMode } from "@/shared/lib/scoring/gradeMode";
 import { DEFAULT_FORM_SETTINGS } from "@/features/form/types/form-settings.types";
 import { DEFAULT_FORM_SCORING_CONFIG } from "@/features/form/types/form-scoring.types";
 import {
@@ -10,21 +11,39 @@ import {
   evaluationAnswersToScoringData,
 } from "@/features/evaluations/helpers/evaluationAnswers.helpers";
 import { FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
-import { useAutoSaveEvaluation } from "@/features/evaluations/services";
-import { clearEvaluationDraft } from "@/features/evaluations/services/evaluationDraftStore";
+import { useQueryClient } from "@tanstack/react-query";
+import { useAutoSaveEvaluation } from "@/features/evaluations/services/useAutoSaveEvaluation.api";
+import { evaluationDetailKey } from "@/features/evaluations/services/evaluationQueryKeys";
+import { useEvaluationLock } from "@/app/contexts/local/evaluation-answering/EvaluationLockContext";
+import type { EvaluationDetailResponse } from "@/features/evaluations/services/useGetEvaluationDetail.api";
 import FormBuilderLoaderBox from "@/shared/components/feedback/loader/FormBuilderLoaderBox";
-import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import images from "@/shared/utils/ui/images/images";
 import MakeEvaluationForm from "../MakeEvaluationForm";
-import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
-import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
-import { LuArrowLeft } from "react-icons/lu";
+import { ResponseAttachmentsProvider } from "@/app/contexts/local/response-form/ResponseAttachmentsContext";
+import { EvaluationVideoPlaybackProvider } from "@/app/contexts/local/response-form/ResponseVideoPlaybackContext";
+import type { EvaluationAttachment } from "@/features/evaluations/types/evaluation.types";
+import { EvaluationStateNotice } from "@/features/evaluations/components/_shared/EvaluationStateNotice";
+import { resolveEvaluationLoadError } from "@/features/evaluations/helpers/evaluationStateView";
+
+// Identidade estável: um `[]` novo a cada render refaria o valor do contexto de anexos.
+const NO_ATTACHMENTS: EvaluationAttachment[] = [];
 
 const MakeEvaluationContent: React.FC = () => {
+  const queryClient = useQueryClient();
   const { bundle, isLoading, error } = useEvaluationData();
+  const { isLocked } = useEvaluationLock();
   const { mutateAsync: autoSaveEvaluation } = useAutoSaveEvaluation();
 
-  const { features } = useResponseFormFeatures({ settings: bundle?.form.settings });
+  const { features: baseFeatures } = useResponseFormFeatures({ settings: bundle?.form.settings });
+  // Bloqueada (finalizada, descartada, fora da sessão, evento encerrado…): nada a salvar — o servidor recusaria.
+  const features = useMemo(
+    () => ({
+      ...baseFeatures,
+      autoSaveDraft: baseFeatures.autoSaveDraft && !isLocked,
+      // Nota manual: o campo da nota mora no painel de confirmação — sem ele não há onde digitá-la.
+      confirmBeforeSubmit: baseFeatures.confirmBeforeSubmit || resolveGradeMode(bundle?.form.settings) === "manual",
+    }),
+    [baseFeatures, isLocked, bundle?.form.settings],
+  );
 
   const scoringConfig = useMemo(() => {
     const settings = bundle?.form.settings ?? DEFAULT_FORM_SETTINGS;
@@ -41,22 +60,26 @@ const MakeEvaluationContent: React.FC = () => {
     [bundle],
   );
 
-  // Identidade estável — igual usePreviewAutoSaveManager (form-builder):
-  // AutoSaveProvider reagenda o debounce sempre que `onSave` muda de
-  // referência, então uma arrow inline aqui reiniciaria o timer a cada
-  // render (não só quando responses/scoringData mudam de verdade).
+  // Identidade estável — igual usePreviewAutoSaveManager (form-builder): só depende do id e das seções, NUNCA do
+  // bundle inteiro (o cache do detalhe muda com socket/status/409 e isso não pode reagendar salvamentos).
+  const evaluationId = bundle?.evaluation.id;
+  const sections = bundle?.form.sections;
   const handleAutoSave = useCallback(
     (responses: FormResponses, scoringData?: FormScoringData) => {
-      if (!bundle) return Promise.resolve();
-      return autoSaveEvaluation({
-        evaluationId: bundle.evaluation.id,
-        sections: bundle.form.sections,
-        responses,
-        scoringData,
-      });
+      if (!evaluationId || !sections) return Promise.resolve();
+      return autoSaveEvaluation({ evaluationId, sections, responses, scoringData });
     },
-    [bundle, autoSaveEvaluation],
+    [evaluationId, sections, autoSaveEvaluation],
   );
+
+  // "Limpar respostas" apaga também no servidor (`answer: null` nas já salvas). Depois do ENVIO não se limpa nada —
+  // o mesmo callback é chamado no sucesso do envio e a avaliação já está fechada.
+  const handleClearDraft = useCallback(() => {
+    if (!evaluationId) return;
+    const cached = queryClient.getQueryData<EvaluationDetailResponse>([...evaluationDetailKey(evaluationId)]);
+    if (cached?.data?.edit && !cached.data.edit.allowed) return;
+    void handleAutoSave({}, {}).catch(() => undefined);
+  }, [evaluationId, queryClient, handleAutoSave]);
 
   if (isLoading) {
     return (
@@ -70,25 +93,7 @@ const MakeEvaluationContent: React.FC = () => {
   }
 
   if (error || !bundle) {
-    return (
-      <EmptyStateFallback
-        title="Avaliação não encontrada"
-        description="Essa avaliação não existe ou você não tem acesso a ela."
-        illustrationSrc={images.state_images.illustrations.medium_no_results_found}
-        illustrationAlt="Avaliação não encontrada"
-        size="medium"
-        cta={
-          <ButtonLink
-            to={CompleteEvaluationsPaths.ROOT}
-            variant="outline"
-            scheme="neutral"
-            leftIcon={LuArrowLeft}
-          >
-            Voltar para avaliações
-          </ButtonLink>
-        }
-      />
-    );
+    return <EvaluationStateNotice layout="page" view={resolveEvaluationLoadError(error)} />;
   }
 
   const { evaluation, form } = bundle;
@@ -107,11 +112,16 @@ const MakeEvaluationContent: React.FC = () => {
       isPreview={false}
       initialResponses={initialResponses}
       initialScoringData={initialScoringData}
+      initialGeneralComment={evaluation.generalFeedback}
       onAutoSave={handleAutoSave}
-      clearAutoSave={() => clearEvaluationDraft(evaluation.id)}
+      clearAutoSave={handleClearDraft}
       shuffleSeed={evaluation.id}
     >
-      <MakeEvaluationForm bundle={bundle} />
+      <ResponseAttachmentsProvider evaluationId={evaluation.id} attachments={evaluation.attachments ?? NO_ATTACHMENTS}>
+        <EvaluationVideoPlaybackProvider evaluationId={evaluation.id}>
+          <MakeEvaluationForm bundle={bundle} />
+        </EvaluationVideoPlaybackProvider>
+      </ResponseAttachmentsProvider>
     </ResponseFormProviderGroup>
   );
 };

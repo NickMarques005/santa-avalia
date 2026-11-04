@@ -31,4 +31,10 @@ export interface ConfirmationFloatingPanelProps {
   validationInputTitle?: string;
   validationInputPlaceholder?: string;
   validationErrorMessage?: string;
+  // Conteúdo extra renderizado acima dos botões (depois da descrição e do
+  // campo de validação) — ex: um checkbox de opção da ação. Se tiver estado,
+  // o filho deve ser um componente com estado próprio: passar um ReactNode
+  // via useConfirmAction captura um snapshot que não re-renderiza com o
+  // estado novo (por isso useConfirmAction não expõe este campo).
+  children?: React.ReactNode;
 }

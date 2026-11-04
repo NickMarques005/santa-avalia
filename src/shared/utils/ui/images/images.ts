@@ -32,6 +32,9 @@ const generic_images = {
       xls: {
         default: "/images/generic/icons/default-xls-icon.webp",
       },
+      doc: {
+        default: "/images/generic/icons/default-doc-icon.svg",
+      },
     },
   },
   illustration: {
@@ -40,7 +43,7 @@ const generic_images = {
     background_map_illustration:
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/background-map-illustration.webp?updatedAt=1780424500411",
     featured_event_background:
-      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/featured-event-background.webp?updatedAt=1781632513430",
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/featured_event_background.webp?updatedAt=1793544633990",
   },
 };
 
@@ -56,16 +59,26 @@ const home_images = {
 };
 
 const forms_images = {
-  forms_page_all_card_illustration: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/forms-page-all-card-illustration.webp",
-  forms_page_individual_card_illustration: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/forms-page-individual-card-illustration.webp",
-  forms_page_project_card_illustration: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/forms-page-project-card-illustration.webp"
-}
+  forms_page_public_card_illustration:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/forms-page-all-card-illustration.webp",
+  forms_page_individual_card_illustration:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/forms-page-individual-card-illustration.webp",
+  forms_page_project_card_illustration:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/forms-page-project-card-illustration.webp",
+  form_builder_overview_banner_illustration:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/form-builder-overview-banner-illustration.avif?updatedAt=1791225696884",
+  form_builder_import_forms_background_illustration:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/form-builder-import-forms-background-illustration.avif?updatedAt=1791227791279",
+};
 
 const template_images = {
-  templates_page_discipline_card_illustration: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/templates-page-discipline-card-illustration.webp?updatedAt=1787337418330",
-  templates_page_form_card_illustration: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/templates-page-form-card-illustration.webp?updatedAt=1787337418276",
-  templates_page_report_card_illustration: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/templates-page-report-card-illustration.webp?updatedAt=1787337418312"
-}
+  templates_page_discipline_card_illustration:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/templates-page-discipline-card-illustration.webp?updatedAt=1787337418330",
+  templates_page_form_card_illustration:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/templates-page-form-card-illustration.webp?updatedAt=1787337418276",
+  templates_page_report_card_illustration:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/templates-page-report-card-illustration.webp?updatedAt=1787337418312",
+};
 
 const popup_images = {
   onboarding: {
@@ -104,6 +117,8 @@ const state_images = {
       "/images/state/illustrations/large-no-notification-illustration.webp",
     large_no_event:
       "/images/state/illustrations/large-no-event-illustration.webp",
+    large_no_event_secondary:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/large-no-event-secondary-illustration.webp?updatedAt=1792011313869",
     large_not_found:
       "/images/state/illustrations/large-not-found-illustration.webp",
 
@@ -144,11 +159,18 @@ const state_images = {
 };
 
 const desktop_images = {
-  my_events_banner: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-my-events-banner.avif?updatedAt=1787424961823",
-  my_evaluations_banner: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-my-evaluations-banner.avif?updatedAt=1787424961660",
-  my_forms_banner: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-my-forms-banner.avif?updatedAt=1787424961983",
-  my_activities_banner: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-my-activities-banner.avif?updatedAt=1787424961880",
-  tasks_banner: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-tasks-banner.avif?updatedAt=1787424961920"
+  my_events_banner:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-my-events-banner.avif?updatedAt=1787424961823",
+  my_evaluations_banner:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-my-evaluations-banner.avif?updatedAt=1787424961660",
+  my_forms_banner:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-my-forms-banner.avif?updatedAt=1787424961983",
+  my_activities_banner:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-my-activities-banner.avif?updatedAt=1787424961880",
+  tasks_banner:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-tasks-banner.avif?updatedAt=1787424961920",
+  reports_banner:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/desktop-reports-banner.avif?updatedAt=1792615590678",
 };
 
 const form_images = {
@@ -183,7 +205,31 @@ const event_images = {
   illustrations: {
     event_project_folder_illustration:
       "/images/events/illustrations/event-project-folder-illustration.png",
-  }
+    live_event_side_widget_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/live-event-side-widget-illustration.webp?updatedAt=1793494534762",
+    live_event_calendar_sidebar_widget:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/live-event-calendar-sidebar-widget.webp?updatedAt=1793481852355",
+    current_live_event_banner_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/current-live-event-banner-illustration.webp?updatedAt=1793474526862",
+    live_event_current_session_background_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/live-event-current-session-background-illustration.webp?updatedAt=1791555191817",
+    live_event_evaluations_summary_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/live-event-evaluations-summary-illustration.webp?updatedAt=1791898499425",
+    live_event_popover_session_mid_banner:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/live-event-popover-session-mid-banner.webp?updatedAt=1791900367272",
+    live_event_popover_abstract_background_fallback_mid_banner:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/live-event-popover-abstract-background-fallback-mid-banner.avif?updatedAt=1793726142857",
+    live_event_journey_section_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/live-event-journey-section-illustration.webp?updatedAt=1793628364538",
+    public_event_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/public-event-illustration.webp?updatedAt=1792515142309",
+    edit_event_icon_banner_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/edit-event-icon-banner-illustration.webp?updatedAt=1793195436142",
+    edit_event_general_banner_mascot_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/edit-event-general-banner-illustration.avif?updatedAt=1793141094278",
+    edit_event_general_banner_background_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/edit-event-general-banner-background-illustration.avif?updatedAt=1793198292330",
+  },
 };
 
 const main_images = {
@@ -202,8 +248,10 @@ const main_images = {
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/academic-event-santa-illustration.avif?updatedAt=1761870582137",
     about_page_hero_background_illustration:
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/about-page-hero-background-illustration.avif?updatedAt=1773767503124",
-    profile_page_background_illustration:
-      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/profile-page-background-illustration.webp?updatedAt=1773767502544",
+    profile_page_banner_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/profile-banner-illustration.avif?updatedAt=1792435956726",
+    profile_private_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/large-profile-private-illustration.webp?updatedAt=1792523431655",
     public_next_event_background_illustration:
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/unisanta-front-illustration.avif?updatedAt=1761870536870",
     form_builder_compatibility_illustration:
@@ -212,6 +260,8 @@ const main_images = {
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/public-events-seahorse-illustration.avif?updatedAt=1773801888056",
     help_center_hero_background_illustration:
       "/images/main/illustrations/help-center-hero-background-illustration.png",
+    public_project_background_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/public-project-background-illustration.webp?updatedAt=1792603577944",
   },
   icons: {
     main_page_event_icon:
@@ -234,19 +284,72 @@ const authentication_images = {
 
 const task_images = {
   illustrations: {
-    tasks_pending_checklist_dashboard_illustration: "https://ik.imagekit.io/ogsugi6fx/santa-avalia/tasks-pending-checklist-dashboard-illustration.avif",
+    tasks_pending_checklist_dashboard_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/tasks-pending-checklist-dashboard-illustration.avif",
     tasks_summary_clipboard_illustration: "",
-    weekly_highlights_clipboard_illustration: "",
+    highlight_tasks_background_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/highlight-tasks-background-illustration.webp?updatedAt=1792686108631",
+  },
+};
+
+const help_center_images = {
+  illustrations: {
+    help_center_hero_background_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/help-center-background-illustration.webp?updatedAt=1793308544477",
+  },
+};
+
+const toast_images = {
+  illustrations: {
+    phase_completed_badge_3d:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/event-phase-completed-badge-icon.webp?updatedAt=1793227125271",
+    phase_completed_header_banner_background:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/event-phase-completed-banner-illustration.webp?updatedAt=1793236891250",
+    milestone_completed_icon_3d:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/milestone-event-completed-illustration.webp?updatedAt=1793227125621",
+  },
+};
+
+const modal_images = {
+  illustrations: {
+    session_expired_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/session-expired-illustration.webp?updatedAt=1793300961814",
   },
 };
 
 const evaluation_images = {
   illustrations: {
-    // TODO: ilustração final do card de resultados consolidados
-    // (EvaluationResultsPage) — cavalo-marinho + prancheta, mesmo estilo do
-    // restante do app. Enquanto vazio, o card usa um glyph de fallback.
-    results_consolidated_illustration: "",
+    evaluation_results_summary_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/evaluation-results-summary-illustration.webp?updatedAt=1793740759950",
+    my_evaluations_live_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/my-evaluations-available-section-illustration.avif?updatedAt=1793645749094",
+    my_evaluations_upcoming_illustration: "",
+    my_evaluations_done_illustration: "",
+    my_evaluations_empty_illustration: "",
+    evaluation_results_fallback_hourglass_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/evaluation-results-fallback-hourglass-illustration.webp?updatedAt=1793730026590",
+    live_evaluations_banner_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/live-evaluations-banner-illustration.webp?updatedAt=1791401317903",
   },
+};
+
+const admin_images = {
+  // Ilustrações das páginas do admin — os links entram aqui quando os arquivos forem enviados.
+  files_overview_storage_illustration: "",
+  files_browse_empty_illustration: "",
+};
+
+const report_images = {
+  create_report_banner_illustration:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/create-report-banner-illustration.webp?updatedAt=1792339137094",
+  report_type_evaluation_illustration:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/report--type-evaluation-illustration.webp?updatedAt=1792250141879",
+  report_type_project_illustration:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/report-type-project-illustration.webp?updatedAt=1792250141839",
+  report_type_event_illustration:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/report-type-event-illustration.webp?updatedAt=1792250141908",
+  report_type_comparative_illustration:
+    "https://ik.imagekit.io/ogsugi6fx/santa-avalia/report-type-comparative-illustration.webp?updatedAt=1792250141877",
 };
 
 export default {
@@ -262,5 +365,10 @@ export default {
   task_images,
   forms_images,
   template_images,
-  evaluation_images
+  evaluation_images,
+  report_images,
+  toast_images,
+  modal_images,
+  help_center_images,
+  admin_images,
 };

@@ -1,0 +1,19 @@
+.wrapper {
+  position: relative;
+}
+
+// Preenche a célula do grid/flex pai — o card interno usa `height: 100%`, que só
+// resolve se este wrapper tiver altura definida.
+.fill {
+  height: 100%;
+  flex: 1;
+  min-width: 0;
+}
+
+.stack {
+  position: absolute;
+  top: 0;
+  right: var(--presence-right, 0.75rem);
+  transform: translateY(-52%);
+  z-index: 6;
+}

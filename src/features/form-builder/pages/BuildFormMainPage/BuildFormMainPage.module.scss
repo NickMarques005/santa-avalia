@@ -84,6 +84,15 @@
 }
 
 @include is-tablet-small-down {
+  .toolsContainer {
+    flex-direction: row;
+    top: 6px;
+    left: 6px;
+  }
+
+  .toolboxToggleContainer {
+    padding: 0.3rem;
+  }
 
   .workspaceWrapper {
     padding-left: 0 !important;

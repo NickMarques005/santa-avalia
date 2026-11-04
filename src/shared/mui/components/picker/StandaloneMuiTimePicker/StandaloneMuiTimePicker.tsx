@@ -28,6 +28,7 @@ const StandaloneMuiTimePicker: React.FC<StandaloneMuiTimePickerProps> = ({
   onChange,
   placeholder,
   disabled = false,
+  readOnly = false,
   minutesStep = 15,
   textFieldSx,
   className,
@@ -52,6 +53,7 @@ const StandaloneMuiTimePicker: React.FC<StandaloneMuiTimePickerProps> = ({
       value={valueDate}
       onChange={handleChange}
       disabled={disabled}
+      readOnly={readOnly}
       minutesStep={minutesStep}
       slotProps={{
         textField: {

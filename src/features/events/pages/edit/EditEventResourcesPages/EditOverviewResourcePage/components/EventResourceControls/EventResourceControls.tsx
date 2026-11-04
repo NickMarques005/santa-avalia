@@ -24,6 +24,7 @@ interface EventResourceControlsProps {
   totalCount: number;
   searchControls: SearchInputControls;
   typeFilterControls: FilterControls<ResourceTypeFilterValue>;
+  typeOptions?: typeof resourceTypeFilterOptions;
   sorterControls: FilterControls<ResourcesTableSortValue>;
   viewToggleControls: ViewToggleControls<ResourcesTableViewType>;
   attentionFilterControls: FilterControls<ResourcesAttentionFilterValue>;
@@ -36,6 +37,7 @@ const EventResourceControls: React.FC<EventResourceControlsProps> = ({
   totalCount,
   searchControls,
   typeFilterControls,
+  typeOptions = resourceTypeFilterOptions,
   sorterControls,
   viewToggleControls,
   attentionFilterControls,
@@ -56,7 +58,7 @@ const EventResourceControls: React.FC<EventResourceControlsProps> = ({
         />
 
         <SelectDropdown
-          options={resourceTypeFilterOptions}
+          options={typeOptions}
           selected={typeFilterControls.selected}
           onChange={withDefinedOnly(typeFilterControls.onChange)}
           placeholder="Tipo"

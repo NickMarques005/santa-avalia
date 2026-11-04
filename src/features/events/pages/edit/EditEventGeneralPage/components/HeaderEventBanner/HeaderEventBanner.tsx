@@ -1,209 +1,62 @@
 import React from "react";
 import styles from "./HeaderEventBanner.module.scss";
 import { HeaderEventBannerProps } from "./types";
-import images from "@/shared/utils/ui/images/images";
-import {
-  formatFullDateTime,
-  formatHourFromISOString,
-} from "@/shared/utils/date/formatDate";
-import StatusEventContainer from "../StatusEventContainer";
-import EventInfoBalloon from "../EventInfoBalloon";
-import StatusEventBalloon from "../StatusEventBalloon";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import { FaCalendarDays, FaClock, FaLocationDot } from "react-icons/fa6";
-import {
-  LuFolderOpen,
-  LuFilePlus2,
-  LuUserPlus,
-  LuClipboardList,
-  LuChartBar,
-} from "react-icons/lu";
-import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import { useBannerActions } from "./hooks/useBannerActions";
+import BannerBackground from "./components/BannerBackground";
+import EventStatusIndicator from "@/features/events/components/EventStatusIndicator";
+import BannerInfoPills from "./components/BannerInfoPills";
+import BannerActions from "./components/BannerActions";
+import { BiCalendarStar } from "react-icons/bi";
+import images from "@/shared/utils/ui/images/images";
 
-// Ações desse dropdown ficam só as de criação de conteúdo (recursos) — editar
-// evento, compartilhar e duplicar já têm lugar certo no CurrentEventEditHeader
-// (persistente em todas as abas) e no dropdown "Mais ações"/Gestão, então não
-// fazem sentido duplicados aqui.
-type BannerAction =
-  | "add_resource"
-  | "create_form"
-  | "invite_member"
-  | "create_task"
-  | "generate_report";
+const ICON_ILLUSTRATION =
+  images.event_images.illustrations.edit_event_icon_banner_illustration;
 
 const HeaderEventBanner: React.FC<HeaderEventBannerProps> = ({ event }) => {
-  const { isTabletSmallDown } = useResponsive();
-
-  const getFirstEventTime = (): string | null => {
-    if (!event.period?.slots || event.period.slots.length === 0) return null;
-    const firstSlot = event.period.slots[0];
-    if (!firstSlot.startTime) return null;
-    const dateBase =
-      event.period.startDate || new Date().toISOString().split("T")[0];
-    const isoString = `${dateBase}T${firstSlot.startTime}:00`;
-    return formatHourFromISOString(isoString);
-  };
-
-  const getLocation = () => {
-    if (!event.location?.name) return "Local não definido";
-    return event.location.name;
-  };
-
-  const handleAction = (value: BannerAction) => {
-    console.log("Ação:", value);
-    // TODO: implementar navegação/ações reais
-  };
-
-  const resourceActions = [
-    {
-      label: "Adicionar recurso",
-      value: "add_resource" as BannerAction,
-      icon: LuFolderOpen,
-    },
-    {
-      label: "Criar formulário",
-      value: "create_form" as BannerAction,
-      icon: LuFilePlus2,
-    },
-    {
-      label: "Convidar membro",
-      value: "invite_member" as BannerAction,
-      icon: LuUserPlus,
-    },
-    {
-      label: "Criar tarefa",
-      value: "create_task" as BannerAction,
-      icon: LuClipboardList,
-    },
-    {
-      label: "Gerar relatório",
-      value: "generate_report" as BannerAction,
-      icon: LuChartBar,
-    },
-  ];
-
-  const firstEventTime = getFirstEventTime();
-
-  const showDesktopActionRow = !isTabletSmallDown;
-
-  const actionRow = (
-    <div className={styles.actionRow}>
-      <ActionDropdown<BannerAction>
-        label={isTabletSmallDown ? undefined : "Recursos"}
-        icon={LuFolderOpen}
-        iconOnly={isTabletSmallDown}
-        actions={resourceActions}
-        onSelect={handleAction}
-        buttonVariant={!isTabletSmallDown ? "outline" : "filled"}
-        buttonScheme={"white"}
-        dropdownVariant="light"
-        radius={"pill"}
-        iconStyle="flat"
-        showChevron={true}
-        dropdownMaxWidth={220}
-        ariaLabel="Recursos"
-      />
-    </div>
-  );
+  const { isMobileLargeDown } = useResponsive();
+  const { handleShare, handleResourceAction } = useBannerActions(event);
 
   return (
-    <div className={styles.banner}>
-      <div className={styles.background}>
-        <div className={styles.gradient} />
-        {event.image?.url ? (
-          <div className={styles.imgContainer}>
-            <div className={styles.eventImageWrapper}>
-              <img
-                src={event.image.url}
-                alt={event.name}
-                className={styles.eventImage}
-              />
-            </div>
-          </div>
-        ) : (
-          <div className={styles.imgContainer}>
-            <div className={styles.eventImageWrapper}>
-              <div className={styles.placeholderIllustration}>
-                <img
-                  src={
-                    images.main_images.illustration
-                      .main_page_highlights_illustration
-                  }
-                  alt="Ilustração do evento"
-                  className={styles.placeholderIllustrationImage}
-                />
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
+    <header className={styles.banner}>
+      <BannerBackground imageUrl={event.image?.url} eventName={event.name} />
 
       <div className={styles.content}>
-        <div className={styles.infoContainer}>
-          {/* Topo: info pills + status */}
-          <div className={styles.topSection}>
-            {isTabletSmallDown ? (
-              <EventInfoBalloon
-                event={event}
-                variant="dark"
-                placement="bottom-start"
-              />
-            ) : (
-              <div className={styles.infoEventContainer}>
-                <div className={styles.infoPill}>
-                  <FaCalendarDays size={12} color="rgba(255, 255, 255, 0.85)" />
-                  <span className={styles.infoText}>
-                    {event.period?.startDate
-                      ? formatFullDateTime(event.period.startDate)
-                      : "Data não definida"}
-                  </span>
-                </div>
-                <div className={styles.infoPill}>
-                  <FaClock size={12} color="rgba(255, 255, 255, 0.85)" />
-                  <span className={styles.infoText}>
-                    {firstEventTime || "Horário não configurado"}
-                  </span>
-                </div>
-                <div className={styles.infoPill}>
-                  <FaLocationDot size={12} color="rgba(255, 255, 255, 0.85)" />
-                  <span className={styles.infoText}>{getLocation()}</span>
-                </div>
-              </div>
-            )}
-
-            {isTabletSmallDown ? (
-              <StatusEventBalloon
-                isReady={false}
-                status={event.status}
-                variant="dark"
-                placement="bottom-end"
-              />
-            ) : (
-              <StatusEventContainer
-                isReady={false}
-                status={event.status}
-              />
-            )}
-          </div>
-
-          {/* Base: título + descrição + actions */}
-          <div className={styles.bottomSection}>
-            <div className={styles.infoContent}>
-              <h1 className={styles.eventTitle}>{event.name}</h1>
-              <p className={styles.eventDescription}>
-                {event.shortDescription}
-              </p>
+        <div className={styles.identity}>
+          {ICON_ILLUSTRATION ? (
+            <img
+              src={ICON_ILLUSTRATION}
+              alt=""
+              aria-hidden="true"
+              className={styles.eventIllustration}
+            />
+          ) : (
+            <div className={styles.eventIcon} aria-hidden="true">
+              <BiCalendarStar size={isMobileLargeDown ? 24 : 28} />
             </div>
+          )}
 
-            {showDesktopActionRow && actionRow}
+          <div className={styles.titleBlock}>
+            <div className={styles.titleLine}>
+              <h1 className={styles.eventTitle}>{event.name}</h1>
+              <EventStatusIndicator status={event.status} />
+            </div>
+            {event.shortDescription && (
+              <p className={styles.eventDescription}>{event.shortDescription}</p>
+            )}
           </div>
         </div>
 
-        {showDesktopActionRow ? null : (
-          <div className={styles.mobileActionContainer}>{actionRow}</div>
-        )}
+        <div className={styles.footer}>
+          <BannerInfoPills event={event} compact={isMobileLargeDown} />
+          <BannerActions
+            iconOnly={isMobileLargeDown}
+            onShare={handleShare}
+            onResourceAction={handleResourceAction}
+          />
+        </div>
       </div>
-    </div>
+    </header>
   );
 };
 

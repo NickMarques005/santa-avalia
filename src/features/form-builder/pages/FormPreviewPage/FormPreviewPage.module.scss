@@ -12,6 +12,7 @@
   overflow-x: hidden;
   display: flex;
   justify-content: center;
+  align-items: flex-start; // sem isso (stretch) o filho fica com a altura do scroll e o conteúdo transborda dele
 }
 
 .responseWrapper {

@@ -1,7 +1,7 @@
 export type RecentEvent = {
   id: string;
   name: string;
-  slug?: string;
+  slug?: string | null;
   imageUrl?: string | null;
   updatedAt?: string;
 };

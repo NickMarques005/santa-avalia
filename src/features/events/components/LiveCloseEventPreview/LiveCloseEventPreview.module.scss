@@ -1,0 +1,27 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+  font-size: $font-size-sm;
+  line-height: 1.5;
+  color: #374151;
+
+  // A última frase (congelamento) é aviso fixo: um tom mais discreto separa do que muda com os dados.
+  li:last-child {
+    color: #6b7280;
+  }
+}
+
+.loading {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: #6b7280;
+}

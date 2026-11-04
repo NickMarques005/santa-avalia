@@ -4,13 +4,13 @@ import { StatusConfigEntry } from "@/features/admin/pages/AdminDashboardPage/con
 
 interface StatusCardProps {
   cfg: StatusConfigEntry;
-  uptime: number;
+  uptimeLabel: string;
   lastUpdatedLabel: string;
 }
 
 const StatusCard: React.FC<StatusCardProps> = ({
   cfg,
-  uptime,
+  uptimeLabel,
   lastUpdatedLabel,
 }) => {
   const StatusIcon = cfg.icon;
@@ -35,8 +35,8 @@ const StatusCard: React.FC<StatusCardProps> = ({
 
       <div className={styles.statusText}>
         <div className={styles.statusUptimeRow}>
-          <span className={styles.statusUptimeValue}>{uptime}%</span>
-          <span className={styles.statusUptimeSuffix}>uptime</span>
+          <span className={styles.statusUptimeValue}>{uptimeLabel}</span>
+          <span className={styles.statusUptimeSuffix}>no ar</span>
         </div>
         <span className={styles.statusDesc}>
           {cfg.label} · {lastUpdatedLabel}

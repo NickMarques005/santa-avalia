@@ -8,12 +8,10 @@ import {
   FaUsers,
 } from "react-icons/fa6";
 import {
-  MdFeedback,
   MdGrade,
   MdGroups,
   MdNotifications,
   MdSummarize,
-  MdTune,
   MdUpload,
   MdVisibility,
 } from "react-icons/md";
@@ -28,10 +26,8 @@ export const SETTINGS_VIEWS = {
   EVALUATION: "evaluation",
   SUBMISSIONS: "submissions",
   FORM_BUILDER: "formBuilder",
-  FEEDBACK: "feedback",
   COLLABORATION: "collaboration",
   REPORTS: "reports",
-  ADVANCED: "advanced",
 } as const;
 
 export type SettingsViewType =
@@ -78,7 +74,7 @@ export const SETTINGS_VIEW_METADATA: Record<
   [SETTINGS_VIEWS.NOTIFICATIONS]: {
     id: SETTINGS_VIEWS.NOTIFICATIONS,
     title: "Notificações",
-    description: "Configurações de notificações do evento.",
+    description: "Quem da organização recebe os avisos e quais lembretes automáticos o evento envia.",
     icon: MdNotifications,
   },
   [SETTINGS_VIEWS.EVALUATION]: {
@@ -89,9 +85,9 @@ export const SETTINGS_VIEW_METADATA: Record<
   },
   [SETTINGS_VIEWS.SUBMISSIONS]: {
     id: SETTINGS_VIEWS.SUBMISSIONS,
-    title: "Projetos e Prazo de Avaliação",
+    title: "Projetos e Prazo de Edição",
     description:
-      "Prazo pra avaliação dos projetos e permissão de editá-los depois desse prazo.",
+      "Até quando os dados dos projetos podem ser editados e se a edição continua liberada depois do prazo.",
     icon: MdUpload,
   },
   [SETTINGS_VIEWS.FORM_BUILDER]: {
@@ -100,12 +96,6 @@ export const SETTINGS_VIEW_METADATA: Record<
     description:
       "Configurações para o form builder e comportamento dos formulários.",
     icon: FaFilePen,
-  },
-  [SETTINGS_VIEWS.FEEDBACK]: {
-    id: SETTINGS_VIEWS.FEEDBACK,
-    title: "Feedback & Transparência",
-    description: "Opções para coleta, anonimato e visibilidade de feedbacks.",
-    icon: MdFeedback,
   },
   [SETTINGS_VIEWS.COLLABORATION]: {
     id: SETTINGS_VIEWS.COLLABORATION,
@@ -118,11 +108,5 @@ export const SETTINGS_VIEW_METADATA: Record<
     title: "Relatórios",
     description: "Quem pode gerar relatórios e a aparência padrão deles.",
     icon: MdSummarize,
-  },
-  [SETTINGS_VIEWS.ADVANCED]: {
-    id: SETTINGS_VIEWS.ADVANCED,
-    title: "Configurações Avançadas",
-    description: "Exportar os dados do evento.",
-    icon: MdTune,
   },
 };

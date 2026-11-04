@@ -22,10 +22,6 @@ export function getEvaluationDueInfo(
     };
   }
   if (diffDays === 0) return { text: "Vence hoje", tone: "today" };
-  if (diffDays <= 3)
-    return {
-      text: `Vence em ${diffDays} dia${diffDays !== 1 ? "s" : ""}`,
-      tone: "soon",
-    };
+  if (diffDays === 1) return { text: "Vence em 1 dia", tone: "soon" };
   return { text: `Vence em ${diffDays} dias`, tone: "normal" };
 }

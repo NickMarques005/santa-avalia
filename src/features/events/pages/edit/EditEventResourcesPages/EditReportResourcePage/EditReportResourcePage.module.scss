@@ -1,0 +1,15 @@
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+
+  @include is-mobile-large-down {
+    gap: 1.5rem;
+  }
+}

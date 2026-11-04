@@ -32,17 +32,22 @@ import { useListEventResources, UnifiedResourceEntry } from "./services/useListE
 import { useGetResourceOverviewSummary } from "./services/useGetResourceOverviewSummary.api";
 import { mapUnifiedResourceToOverviewItem } from "./helpers/mapUnifiedResourceToOverviewItem";
 import { GRID_VIEW_MAX_PAGE_SIZE } from "@/features/events/constants/resourcePagination.constants";
+import { getResourceTypeFilterOptions } from "./constants/resourceTypeFilter.options";
+import useEvaluationNavigation from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
+import useReportActions from "@/features/reports/hooks/useReportActions";
+import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 
 const EditOverviewResourcePage: React.FC = () => {
   const { isLaptopDown } = useResponsive();
   const navigate = useNavigate();
+  const { navigateToViewEvaluation } = useEvaluationNavigation();
+  const { handleDownload: downloadReport } = useReportActions();
   const { currentEvent } = useCurrentEditEvent();
   const eventId = currentEvent?.event?.id ?? null;
   const { canManageResources } = useEventManagementPermissions(currentEvent?.event);
 
   const outerColumns = isLaptopDown ? "1fr" : "1fr 380px";
 
-  // "evaluation"/"report" ainda não têm rota de detalhe própria — sem-op até existirem.
   const handleOpenItem = useCallback(
     (item: ResourceOverviewItem) => {
       if (!eventId) return;
@@ -56,11 +61,17 @@ const EditOverviewResourcePage: React.FC = () => {
         case "form":
           navigate(buildFormDetailPath(eventId, item.id));
           break;
+        case "evaluation":
+          navigateToViewEvaluation(item.id);
+          break;
+        case "report":
+          navigate(`${CompleteDesktopPaths.LIBRARY_REPORTS}/${item.id}`);
+          break;
         default:
           break;
       }
     },
-    [navigate, eventId],
+    [navigate, navigateToViewEvaluation, eventId],
   );
 
   const {
@@ -177,9 +188,18 @@ const EditOverviewResourcePage: React.FC = () => {
     });
   }, [handleDeleteMany, selectedPageItems, clearSelection]);
 
+  const handleSecondaryAction = useCallback(
+    (item: ResourceOverviewItem) => {
+      const entry = entriesById.get(item.id);
+      if (entry?.kind === "report") downloadReport(entry.item);
+    },
+    [entriesById, downloadReport],
+  );
+
   const resourceActionHandlers = useMemo(
     () => ({
       onPrimaryAction: handleOpenItem,
+      onSecondaryAction: handleSecondaryAction,
       // "Editar" reaproveita a mesma navegação de "Abrir" — cada recurso já
       // tem sua própria edição completa na página de detalhe; não faz
       // sentido duplicar 3 superfícies de edição bespoke dentro da tabela
@@ -188,7 +208,7 @@ const EditOverviewResourcePage: React.FC = () => {
       onDuplicate: handleDuplicateItem,
       onDelete: handleDeleteItem,
     }),
-    [handleOpenItem, handleDuplicateItem, handleDeleteItem],
+    [handleOpenItem, handleSecondaryAction, handleDuplicateItem, handleDeleteItem],
   );
 
   const columns = useMemo(
@@ -210,6 +230,11 @@ const EditOverviewResourcePage: React.FC = () => {
       pageItems,
       canManageResources,
     ],
+  );
+
+  const typeOptions = useMemo(
+    () => getResourceTypeFilterOptions(composition.map((entry) => entry.kind)),
+    [composition],
   );
 
   const statCards = useMemo(
@@ -240,6 +265,7 @@ const EditOverviewResourcePage: React.FC = () => {
             isFilterActive={isFilterActive}
             searchControls={searchControls}
             typeFilterControls={typeFilterControls}
+            typeOptions={typeOptions}
             sorterControls={sorterControls}
             viewToggleControls={viewToggleControls}
             attentionFilterControls={attentionFilterControls}
@@ -265,7 +291,7 @@ const EditOverviewResourcePage: React.FC = () => {
             eventId={eventId}
             onViewAll={() => attentionFilterControls.onChange("attention")}
           />
-          <LinkageGapsCard items={linkageGaps} />
+          <LinkageGapsCard items={linkageGaps} hasResources={stats.totalResources > 0} />
           <EventResourceCompositionCard data={composition} />
         </SectionSidebar>
       </SectionGridItem>

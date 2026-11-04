@@ -5,7 +5,7 @@ import {
   LuShieldAlert,
 } from "react-icons/lu";
 import { IconType } from "react-icons";
-import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
+import { ADMIN_SYSTEM_LOGS_PATH, CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
 
 export interface AdminStatCard {
   id: string;
@@ -51,7 +51,7 @@ export const ADMIN_STAT_CARDS: AdminStatCard[] = [
     icon: LuFileText,
     variant: "default",
     actionLabel: "Revisar relatórios",
-    actionLink: CompleteAdminPaths.EVALUATION_REPORTS,
+    actionLink: CompleteAdminPaths.MANAGE_REPORTS,
   },
   {
     id: "logs",
@@ -62,7 +62,7 @@ export const ADMIN_STAT_CARDS: AdminStatCard[] = [
     icon: LuShieldAlert,
     variant: "default",
     actionLabel: "Ver logs",
-    actionLink: CompleteAdminPaths.ACTIVITY_LOGS,
+    actionLink: ADMIN_SYSTEM_LOGS_PATH,
   },
 ];
 

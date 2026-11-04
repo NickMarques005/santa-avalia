@@ -5,7 +5,8 @@ export const myEventFilterOptions: FilterOption<MyEventStatusFilterValue>[] = [
     { label: "Todos", value: "all" },
     { label: "Em andamento", value: "in_progress" },
     { label: "Pendentes", value: "upcoming" },
-    { label: "Encerrados", value: "completed" },
+    { label: "Encerrados", value: "closed" },
+    { label: "Concluídos", value: "completed" },
     { label: "Cancelados", value: "cancelled" },
     { label: "Rascunhos", value: "draft" },
 ];

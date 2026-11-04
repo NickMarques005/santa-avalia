@@ -15,6 +15,7 @@ import {
   ACTIVITY_UNREAD_ACCENT_COLOR,
 } from "@/features/activities/constants/activity.map.colors";
 import useIsTouchDevice from "@/shared/hooks/ui/useIsTouchDevice";
+import ActivityMessage from "@/features/activities/components/ActivityMessage";
 
 type ActionValue = "open_resource" | "mark_read" | "open_profile";
 
@@ -120,7 +121,7 @@ const EventActivityGridCard = ({
         </div>
       </div>
 
-      <p className={styles.message}>{activity.message}</p>
+      <p className={styles.message}><ActivityMessage message={activity.message} /></p>
 
       {activity.entity?.label && (
         <div className={styles.entityRow}>

@@ -1,5 +1,5 @@
-import { ProjectGroupMember } from "@/features/projects/types/project.types";
+import type { PublicGroupMember } from "@/features/projects/types/project.public.types";
 
 export interface PublicGroupMemberCardProps {
-  member: ProjectGroupMember;
+  member: PublicGroupMember;
 }

@@ -1,4 +1,7 @@
 import React, { useCallback } from "react";
+import { LuGitBranch } from "react-icons/lu";
+import styles from "./BuilderQuestionCard.module.scss";
+import ConditionalLogicFeature from "../../logic/ConditionalLogicFeature";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { isFormQuestion } from "@/features/form/types/form-content.types";
 import { BuilderQuestionCardProps } from "./types";
@@ -48,6 +51,7 @@ const BuilderQuestionCard: React.FC<BuilderQuestionCardProps> = ({
 
   const activeFeatures = getActiveQuestionFeatures(questionId);
   const availableFeatures = getAvailableQuestionFeatures(questionType);
+  const hasLogic = activeFeatures.includes("conditionalLogic");
 
   // Handlers
   const handleToggleRequired = useCallback(
@@ -111,6 +115,19 @@ const BuilderQuestionCard: React.FC<BuilderQuestionCardProps> = ({
         {...dataAttributes}
       >
         {children}
+        {hasLogic && !isSelected && (
+          <div className={styles.logicBadge}>
+            <LuGitBranch size={13} />
+            Lógica condicional
+          </div>
+        )}
+        {hasLogic && isSelected && !isDragOverlayComponent && (
+          <ConditionalLogicFeature
+            sectionId={sectionId}
+            questionId={questionId}
+            themeColor={themeColor}
+          />
+        )}
       </BuilderContentItemBaseCard>
       <ConfirmationFloatingPanel {...confirmationProps} />
     </>

@@ -9,6 +9,7 @@ export type FormQuestionFeature =
   | "validation"
   | "randomizeOptions"
   | "limitOneResponsePerColumn"
+  | "conditionalLogic"
   | "includeTime"
   | "includeYear";
 

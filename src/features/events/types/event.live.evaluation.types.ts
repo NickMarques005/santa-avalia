@@ -2,6 +2,8 @@ import { Occurrence } from "@/shared/types/features/period/period.types";
 import { FormAssignment } from "@/features/form/types/form-assignment.types";
 import { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
 import { Evaluation, EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import type { ProjectGroupMember } from "@/features/projects/types/project.types";
+import type { LiveEventProjectFacets } from "@/features/events/types/event.live.project.types";
 import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
 
 // A sessão NÃO possui projetos: quem é designado a ela é o FormAssignment
@@ -29,6 +31,8 @@ export interface LiveEvaluationSummary {
   scheduledAt?: string | null;
   lockedAt?: string | null;
   lockedById?: string | null;
+  // Iniciada depois do fim da sessão do vínculo (respondida com atraso).
+  startedLate?: boolean;
   createdAt?: string | null;
   updatedAt?: string | null;
 }
@@ -39,6 +43,15 @@ export interface OccurrenceEvaluatorRow {
   evaluation: LiveEvaluationSummary | null;
 }
 
+// Contagem de avaliações (avaliador × vínculo) de um nó. Só vem da aba Avaliações paginada, onde as linhas de um
+// nó podem estar espalhadas por várias páginas — sem ela o cabeçalho mostraria só o que já foi carregado.
+export interface LiveEvaluationCounts {
+  total: number;
+  completed: number;
+  overdue: number;
+  inProgress: number;
+}
+
 export interface OccurrenceFormAssignmentGroup {
   formAssignment: FormAssignment;
   formName: string;
@@ -46,6 +59,7 @@ export interface OccurrenceFormAssignmentGroup {
   // pior status entre os avaliadores desse vínculo (prioridade definida no
   // helper que monta o grupo — ver useOccurrenceGrouping/mock de avaliações).
   aggregateStatus: EvaluationStatus;
+  summary?: LiveEvaluationCounts;
 }
 
 export interface OccurrenceProjectGroup {
@@ -55,8 +69,14 @@ export interface OccurrenceProjectGroup {
   // + chip de disciplina) sem precisar de um fetch extra em Project — mesmos
   // dados que os cards de Projetos já exibem, só populados aqui também.
   projectImageUrl?: string | null;
+  projectDescription?: string | null;
+  // Equipe do projeto (sem e-mail/RA) — AvatarGroup do card da sessão.
+  groupMembers?: ProjectGroupMember[];
   disciplines?: DisciplineItem[];
   formAssignments: OccurrenceFormAssignmentGroup[];
+  summary?: LiveEvaluationCounts;
+  // Vínculos do projeto no conjunto filtrado inteiro (aba paginada: `formAssignments` traz só os já carregados).
+  formAssignmentCount?: number;
 }
 
 export interface OccurrenceEvaluationGroup {
@@ -68,4 +88,48 @@ export interface OccurrenceEvaluationGroup {
   // (designação opcional). occurrence dele cobre o EventPeriod inteiro, não
   // um slot real. Montado pelo backend (eventLiveEvaluations.helper).
   isUnassigned: boolean;
+}
+
+// ─── Aba Avaliações (paginada): GET events/:id/live/evaluations ──────────────────────────────────────────
+
+// Seção da tela, na ordem de foco: em andamento → próximas → encerradas → sem sessão.
+export type LiveBoardSection = "active" | "future" | "ended" | "unassigned";
+
+// "mine" = só as avaliações do próprio usuário.
+export type LiveEvaluationsScope = "mine" | "all";
+
+// open = ainda respondíveis; notDone = o evento encerrou sem resposta (não avaliada / grupo não compareceu).
+export type LiveEvaluationStatusFilter = "all" | "open" | "overdue" | "completed" | "notDone";
+
+// Params prontos pra query de listagem (ver useLiveEvaluationControls).
+export interface LiveEvaluationsQuery {
+  scope: LiveEvaluationsScope;
+  search?: string;
+  status?: Exclude<LiveEvaluationStatusFilter, "all">;
+  disciplineId?: string;
+  sessionId?: string;
+  projectId?: string;
+  evaluationId?: string;
+}
+
+// Sessão da página: só com as linhas (avaliações) desta página, mas com `summary` do conjunto inteiro.
+export interface LiveBoardGroup extends OccurrenceEvaluationGroup {
+  section: LiveBoardSection;
+  summary: LiveEvaluationCounts;
+}
+
+export interface LiveEvaluationsPage {
+  groups: LiveBoardGroup[];
+  // Avaliações do conjunto já filtrado — base da paginação.
+  total: number;
+  page: number;
+  pageSize: number;
+  // Instante que o servidor usou pra classificar sessões/status; reenviado nas páginas seguintes pra manter a ordem estável.
+  asOf: string;
+  // Sessões por seção, já com os filtros.
+  sectionCounts: Record<LiveBoardSection, number>;
+  // Descrevem o escopo (Minhas/Todas), não os filtros refinados.
+  facets: LiveEventProjectFacets;
+  // false = só enxerga as próprias avaliações — a tela esconde o seletor Minhas/Todas.
+  canViewAll: boolean;
 }

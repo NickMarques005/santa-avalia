@@ -65,18 +65,18 @@ const MEMBER_POOL: Record<string, ProjectGroupMember> = {
 // ver ProjectStatus em project.types.ts). Projeto em rascunho não tem fase.
 const PROJECT_STATUS_LABEL: Record<ProjectStatus, string> = {
   scheduled: "Agendado",
-  in_progress: "Em andamento",
+  in_progress: "Em avaliação",
   incomplete: "Incompleto",
-  presented: "Apresentado",
-  not_presented: "Não apresentado",
+  evaluated: "Avaliado",
+  not_evaluated: "Não avaliado",
 };
 
 const PROJECT_STATUS_VARIANT: Record<ProjectStatus, ResourceBadgeVariant> = {
   scheduled: "neutral",
   in_progress: "warning",
   incomplete: "warning",
-  presented: "success",
-  not_presented: "danger",
+  evaluated: "success",
+  not_evaluated: "danger",
 };
 
 // ---------------------------------------------------------------------
@@ -111,7 +111,7 @@ export const mockEditProjects: EditProjectItem[] = [
     disciplineCount: 2,
     formCount: 1,
     isPublished: true,
-    status: "presented",
+    status: "evaluated",
     submissionDate: iso(53),
     avgGrade: 9.2,
     evaluationsCount: 4,
@@ -192,7 +192,7 @@ export const mockEditProjects: EditProjectItem[] = [
     disciplineCount: 3,
     formCount: 1,
     isPublished: true,
-    status: "presented",
+    status: "evaluated",
     submissionDate: iso(60),
     avgGrade: 9.8,
     evaluationsCount: 5,
@@ -214,7 +214,7 @@ export const mockEditProjects: EditProjectItem[] = [
     disciplineCount: 1,
     formCount: 0,
     isPublished: true,
-    status: "not_presented",
+    status: "not_evaluated",
     submissionDate: null,
     avgGrade: null,
     evaluationsCount: 0,
@@ -261,7 +261,7 @@ export const mockEditProjects: EditProjectItem[] = [
     disciplineCount: 1,
     formCount: 1,
     isPublished: true,
-    status: "presented",
+    status: "evaluated",
     submissionDate: iso(1),
     avgGrade: 9.5,
     evaluationsCount: 3,
@@ -1023,7 +1023,7 @@ function formToOverviewItem(f: EditFormItem): ResourceOverviewItem {
         ? "success"
         : f.status === "draft"
           ? "neutral"
-          : "danger",
+          : "archived",
     infoText: `${f.responsesCount ?? 0} respostas`,
     updatedAt: f.updatedAt ?? new Date().toISOString(),
     primaryActionLabel: f.status === "published" ? "Abrir" : "Editar",

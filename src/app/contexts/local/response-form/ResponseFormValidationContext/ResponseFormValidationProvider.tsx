@@ -8,7 +8,12 @@ import { useFormSectionEndAction } from "../FormSectionEndActionContext";
 import { BaseValidationResult } from "@/shared/types/validation/base-validation.types";
 import { useResponseFormData } from "../ResponseFormDataContext";
 import { useResponseScoringData } from "../ResponseScoringDataContext";
-import { buildResponseFormErrorMap, collectResponseFormErrors } from "@/shared/lib/validation/response-form-validation";
+import {
+  buildResponseFormErrorMap,
+  collectResponseFormErrors,
+  collectResponseFormIssues,
+  ResponseFormIssue,
+} from "@/shared/lib/validation/response-form-validation";
 
 export const ResponseFormValidationProvider: React.FC<
   ResponseFormValidationProviderProps
@@ -18,15 +23,13 @@ export const ResponseFormValidationProvider: React.FC<
   const { scoringData } = useResponseScoringData();
 
   // Estado centralizado de erros de validação
-  const [validationErrors, setValidationErrors] = useState<string[]>([]);
+  const [issues, setIssues] = useState<ResponseFormIssue[]>([]);
 
-  // Mapa derivado — recalculado apenas quando os erros ou seções mudam
-  const validationErrorMap = useMemo(
-    () => buildResponseFormErrorMap(validationErrors, sections),
-    [validationErrors, sections]
-  );
+  // Derivados — recalculados apenas quando os erros mudam
+  const validationErrors = useMemo(() => issues.map((issue) => issue.message), [issues]);
+  const validationErrorMap = useMemo(() => buildResponseFormErrorMap(issues), [issues]);
 
-  const hasValidationErrors = validationErrors.length > 0;
+  const hasValidationErrors = issues.length > 0;
 
    /**
    * Revalidação reativa: roda sempre que responses ou scoringData mudam,
@@ -37,9 +40,7 @@ export const ResponseFormValidationProvider: React.FC<
 
     const validSections = getValidSections();
     const allContents = validSections.flatMap((s) => s.content);
-    const errors = collectResponseFormErrors(allContents, responses, scoringData);
-
-    setValidationErrors(errors);
+    setIssues(collectResponseFormIssues(allContents, responses, scoringData));
   }, [responses, scoringData]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /**
@@ -48,7 +49,7 @@ export const ResponseFormValidationProvider: React.FC<
    * ou pode ser exposto para limpeza manual.
    */
   const clearValidationErrors = useCallback(() => {
-    setValidationErrors([]);
+    setIssues([]);
   }, []);
 
   /**
@@ -58,13 +59,11 @@ export const ResponseFormValidationProvider: React.FC<
   const validateResponses = useCallback(async (): Promise<BaseValidationResult> => {
     const validSections = getValidSections();
     const allContents = validSections.flatMap((s) => s.content);
-    const errors = collectResponseFormErrors(allContents, responses, scoringData);
+    const found = collectResponseFormIssues(allContents, responses, scoringData);
 
-    setValidationErrors(errors);
+    setIssues(found);
 
-    const isValid = errors.length === 0;
-
-    return { isValid, errors };
+    return { isValid: found.length === 0, errors: found.map((issue) => issue.message) };
   }, [responses, scoringData, getValidSections]);
 
   /**

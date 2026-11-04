@@ -1,10 +1,11 @@
+import { isEventFinished } from "@/features/events/types/event.structure.types";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
 import type { EventJourneyStep, EventJourneyStepState } from "@/features/events/types/event.live.overview.types";
 
 // Posição do evento na jornada, a partir do status — o passo "atual" é o
 // destacado (anel); os anteriores ficam concluídos e os seguintes pendentes.
 function currentStepIndex(status: EventLiveData["status"]): number {
-  if (status === "completed") return 3;
+  if (isEventFinished(status)) return 3;
   if (status === "in_progress") return 2;
   if (status === "upcoming") return 1;
   return 0;

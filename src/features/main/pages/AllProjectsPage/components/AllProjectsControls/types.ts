@@ -5,6 +5,10 @@ export interface AllProjectsControlsProps {
   onSortChange: (value: ProjectSortType) => void;
   searchQuery: string;
   onSearchChange: (value: string) => void;
-  selectedEventIds: string[];
-  onEventFilterChange: (eventIds: string[]) => void;
+  /** Slugs dos eventos filtrados (vão como `events` da API). */
+  selectedEventSlugs: string[];
+  onEventFilterChange: (eventSlugs: string[]) => void;
+  /** Nome da disciplina filtrada (ausente = sem filtro de disciplina). */
+  disciplineLabel?: string;
+  onDisciplineClear: () => void;
 }

@@ -3,6 +3,7 @@ import { QuestionShuffleContext } from "./QuestionShuffleContext";
 import { QuestionShuffleProviderProps } from "./types";
 import { FormSection } from "@/features/form/types/form.types";
 import { FormContent } from "@/features/form/types/form-content.types";
+import { collectLogicQuestionIds } from "@/shared/lib/form-flow/formFlow";
 
 class SeededRandom {
   private seed: number;
@@ -43,6 +44,7 @@ function shuffleArray<T>(array: T[], random: SeededRandom): T[] {
 
 export const QuestionShuffleProvider: React.FC<QuestionShuffleProviderProps> = ({
   sections,
+  logicSections = sections,
   isEnabled,
   seed,
   children,
@@ -56,6 +58,9 @@ export const QuestionShuffleProvider: React.FC<QuestionShuffleProviderProps> = (
     if (!isEnabled) return sections;
 
     const random = new SeededRandom(finalSeed);
+    // Perguntas com lógica condicional (ou usadas por ela) ficam onde estão: a dependente nunca sobe acima da origem.
+    // Calculado no formulário inteiro, não só no que está visível, para a ordem não pular quando uma pergunta aparece.
+    const pinned = collectLogicQuestionIds(logicSections);
 
     return sections.map((section) => {
       // Separa questões de outros conteúdos
@@ -70,8 +75,15 @@ export const QuestionShuffleProvider: React.FC<QuestionShuffleProviderProps> = (
         }
       });
 
-      // Embaralha apenas as questões
-      const shuffledQuestions = shuffleArray(questions, random);
+      // Embaralha só as questões livres, que ocupam as posições das livres
+      const shuffledFree = shuffleArray(
+        questions.filter((question) => !pinned.has(question.id)),
+        random,
+      );
+      let nextFree = 0;
+      const shuffledQuestions = questions.map((question) =>
+        pinned.has(question.id) ? question : shuffledFree[nextFree++],
+      );
 
       // Reconstrói content mantendo outros itens no início
       const newContent = [...otherContent, ...shuffledQuestions];
@@ -81,7 +93,7 @@ export const QuestionShuffleProvider: React.FC<QuestionShuffleProviderProps> = (
         content: newContent,
       };
     });
-  }, [sections, isEnabled, finalSeed]);
+  }, [sections, logicSections, isEnabled, finalSeed]);
 
   const value = {
     isEnabled,

@@ -3,6 +3,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import ContentGroup from "@/shared/components/composition/group/ContentGroup";
 import TextField from "@mui/material/TextField";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
+import StandaloneMuiDatePicker from "@/shared/mui/components/picker/StandaloneMuiDatePicker";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import { FaUsers } from "react-icons/fa6";
 import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
@@ -45,7 +46,7 @@ const SettingRegistrationGroup: React.FC = () => {
       <Controller
         control={control}
         name="settings.registration.requireApproval"
-        defaultValue={true}
+        defaultValue={false}
         render={({ field }) => (
           <FormControlRow
             id="settings.registration.requireApproval"
@@ -81,7 +82,7 @@ const SettingRegistrationGroup: React.FC = () => {
               <TextField
                 value={field.value ?? ""}
                 onChange={(e) =>
-                  field.onChange(e.target.value ? Number(e.target.value) : null)
+                  field.onChange(e.target.value ? Math.max(1, Math.trunc(Number(e.target.value))) : null)
                 }
                 type="number"
                 size="small"
@@ -110,17 +111,13 @@ const SettingRegistrationGroup: React.FC = () => {
             label="Prazo de inscrição"
             description="Data limite para submissão de solicitações. Deixe em branco para sem prazo."
             control={
-              <TextField
-                value={field.value ?? ""}
-                onChange={(e) => field.onChange(e.target.value || null)}
-                type="date"
-                size="small"
+              <StandaloneMuiDatePicker
+                value={field.value}
+                onChange={(date) => field.onChange(date || null)}
+                placeholder="Sem prazo"
                 disabled={!reg.enabled}
-                slotProps={{
-                  inputLabel: { shrink: true },
-                }}
-                style={{ width: 200 }}
-                aria-label="Prazo de inscrição"
+                textFieldSx={{ width: 200 }}
+                clearable
               />
             }
             compact

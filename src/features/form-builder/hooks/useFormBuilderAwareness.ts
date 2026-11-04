@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { WebsocketProvider } from "y-websocket";
 import { useUser } from "@/app/contexts/global/user/UserContext";
+import { useCollaborationEnabled } from "@/shared/hooks/collaboration/CollaborationEnabledContext";
 import { getPresenceAvatarColor } from "@/shared/utils/ui/colors/getPresenceAvatarColor";
 import type { CollaborationEntry } from "@/shared/types/collaboration/collaboration.types";
 import type {
@@ -33,12 +34,18 @@ export function useFormBuilderAwareness(provider: WebsocketProvider | null): {
   setDraggingState: (dragging: FormBuilderDraggingState | null) => void;
 } {
   const { user } = useUser();
+  // `collaboration.presence.formBuilder` do evento (ver BuilderPresenceGate): desligada, não publica nem lê awareness.
+  const enabled = useCollaborationEnabled();
   const [states, setStates] = useState<Map<number, FormBuilderAwarenessState>>(new Map());
 
   useEffect(() => {
     if (!provider || !user) return;
 
     const awareness = provider.awareness;
+    if (!enabled) {
+      setStates(new Map());
+      return;
+    }
     awareness.setLocalState({
       actor: { id: user.id, name: user.name, avatar: user.avatar },
       color: getPresenceAvatarColor(user.id),
@@ -61,7 +68,7 @@ export function useFormBuilderAwareness(provider: WebsocketProvider | null): {
       awareness.off("change", handleChange);
       awareness.setLocalState(null);
     };
-  }, [provider, user]);
+  }, [provider, user, enabled]);
 
   const entriesByObject = useMemo(() => {
     const map = new Map<string, CollaborationEntry<FormBuilderTargetType, FormBuilderField>[]>();
@@ -112,7 +119,7 @@ export function useFormBuilderAwareness(provider: WebsocketProvider | null): {
 
   const setFocusedItem = useCallback(
     (item: FormBuilderAwarenessState["focusedItem"]) => {
-      if (!provider || !user) return;
+      if (!provider || !user || !enabled) return;
       const awareness = provider.awareness;
       const current = awareness.getLocalState() as FormBuilderAwarenessState | null;
       awareness.setLocalState({
@@ -122,12 +129,12 @@ export function useFormBuilderAwareness(provider: WebsocketProvider | null): {
         dragging: current?.dragging,
       } satisfies FormBuilderAwarenessState);
     },
-    [provider, user],
+    [provider, user, enabled],
   );
 
   const setDraggingState = useCallback(
     (dragging: FormBuilderDraggingState | null) => {
-      if (!provider || !user) return;
+      if (!provider || !user || !enabled) return;
       const awareness = provider.awareness;
       const current = awareness.getLocalState() as FormBuilderAwarenessState | null;
       awareness.setLocalState({
@@ -137,7 +144,7 @@ export function useFormBuilderAwareness(provider: WebsocketProvider | null): {
         dragging: dragging ?? undefined,
       } satisfies FormBuilderAwarenessState);
     },
-    [provider, user],
+    [provider, user, enabled],
   );
 
   return { entriesByObject, activeActors, remoteDragging, setFocusedItem, setDraggingState };

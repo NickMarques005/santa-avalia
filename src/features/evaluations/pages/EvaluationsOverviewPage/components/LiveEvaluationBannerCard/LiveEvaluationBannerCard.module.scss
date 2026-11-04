@@ -1,0 +1,396 @@
+.card {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 24px;
+  padding: 18px 24px 18px 16px;
+  border-radius: 1.5rem;
+  border: 1.5px solid rgba(200, 16, 46, 0.3);
+  background:
+    radial-gradient(120% 140% at -12% -10%, rgba(225, 29, 72, 0.2) 0%, rgba(225, 29, 72, 0) 62%),
+    linear-gradient(100deg, #ffe9ee 0%, #fff4f6 40%, #fffafb 100%);
+  box-shadow: $shadow-ambient-lg;
+}
+
+.art {
+  position: relative;
+  width: 170px;
+  height: 140px;
+  display: grid;
+  place-items: center;
+}
+
+.illustration {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(200, 16, 46, 0.25));
+}
+
+.photo {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.eyebrow {
+  max-width: 100%;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #1b1b2f;
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  max-width: 520px;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e5e7eb;
+
+  > span {
+    min-width: 4px;
+    flex-basis: 0;
+  }
+}
+
+.segCompleted {
+  background: #c8102e;
+}
+
+.segInProgress {
+  background: #f5a524;
+}
+
+.segNotStarted {
+  background: #a5a3f5;
+}
+
+.segClosed {
+  background: #d1d5db;
+}
+
+.subtitle {
+  font-size: 0.88rem;
+  color: #6b7280;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip,
+.chipRisk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.chip {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #e5e7eb;
+  color: #4b5563;
+}
+
+.chipRisk {
+  background: #fdecc8;
+  border: 1px solid #f6d48b;
+  color: #b45309;
+  font-weight: 600;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 0.84rem;
+  color: #6b7280;
+}
+
+.phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+
+  &::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+.phase_in_progress {
+  color: #059669;
+}
+
+.phase_upcoming {
+  color: #4f46e5;
+}
+
+.phase_ended {
+  color: #6b7280;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.ring {
+  flex-shrink: 0;
+}
+
+.ringValue {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1b1b2f;
+  line-height: 1.1;
+}
+
+.ringLabel {
+  font-size: 0.74rem;
+  color: #6b7280;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-end;
+}
+
+// Até 1440px: mantém as 3 colunas, só reduz a escala (nada de quebrar o lado direito para outra linha).
+@include is-laptop-large-down {
+  .card {
+    grid-template-columns: 140px minmax(0, 1fr) auto;
+    column-gap: 20px;
+    padding: 16px 20px 16px 12px;
+  }
+
+  .art {
+    width: 140px;
+    height: 120px;
+  }
+
+  .illustration {
+    width: 120px;
+    height: 120px;
+  }
+
+  .photo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .title {
+    font-size: 1.45rem;
+  }
+}
+
+@include is-tablet-down {
+  .card {
+    grid-template-columns: 110px minmax(0, 1fr) auto;
+    column-gap: 16px;
+    padding: 14px 16px 14px 10px;
+  }
+
+  .art {
+    width: 110px;
+    height: 100px;
+  }
+
+  .illustration {
+    width: 100px;
+    height: 100px;
+  }
+
+  .photo {
+    width: 42px;
+    height: 42px;
+    border-width: 2px;
+  }
+
+  .title {
+    font-size: 1.3rem;
+  }
+
+  .bar {
+    max-width: none;
+  }
+
+  .side {
+    gap: 8px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-self: center;
+    width: 100%;
+
+    button {
+      width: 100%;
+    }
+  }
+}
+
+@include is-tablet-small-down {
+  .card {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "art main"
+      "ring main"
+      "actions actions";
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 6px;
+    padding: 12px 14px;
+  }
+
+  .noRing {
+    grid-template-areas:
+      "art main"
+      "actions actions";
+  }
+
+  .art {
+    grid-area: art;
+    width: 88px;
+    height: 80px;
+  }
+
+  .illustration {
+    width: 80px;
+    height: 80px;
+  }
+
+  .photo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .main {
+    grid-area: main;
+  }
+
+  .side {
+    display: contents;
+  }
+
+  .ring {
+    grid-area: ring;
+    justify-self: center;
+  }
+
+  .ringValue {
+    font-size: 1.1rem;
+  }
+
+  .ringLabel {
+    font-size: 0.72rem;
+  }
+
+  .actions {
+    grid-area: actions;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-self: auto;
+    width: auto;
+
+    button {
+      width: auto;
+    }
+  }
+}
+
+@include is-mobile-large-down {
+  .card {
+    column-gap: 12px;
+    padding: 10px 12px;
+  }
+
+  .art {
+    width: 72px;
+    height: 68px;
+  }
+
+  .illustration {
+    width: 68px;
+    height: 68px;
+  }
+
+  .photo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .title {
+    font-size: 1.15rem;
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+  }
+
+  .chip,
+  .chipRisk {
+    padding: 3px 8px;
+    font-size: 0.76rem;
+  }
+
+  .meta {
+    font-size: 0.78rem;
+  }
+
+  .ringValue {
+    font-size: 1.05rem;
+  }
+
+  .ringLabel {
+    display: none;
+  }
+
+  .actions {
+    justify-content: stretch;
+
+    button {
+      flex: 1;
+    }
+  }
+}

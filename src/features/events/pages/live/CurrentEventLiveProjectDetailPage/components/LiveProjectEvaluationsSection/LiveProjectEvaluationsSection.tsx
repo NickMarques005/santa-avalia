@@ -10,7 +10,6 @@ import type { OccurrenceEvaluationGroup } from "@/features/events/types/event.li
 interface LiveProjectEvaluationsSectionProps {
   groups: OccurrenceEvaluationGroup[];
   canGrade: boolean;
-  canManageResources: boolean;
   currentUserId?: string;
   isLoading?: boolean;
 }
@@ -18,7 +17,6 @@ interface LiveProjectEvaluationsSectionProps {
 const LiveProjectEvaluationsSection: React.FC<LiveProjectEvaluationsSectionProps> = ({
   groups,
   canGrade,
-  canManageResources,
   currentUserId,
   isLoading = false,
 }) => {
@@ -52,7 +50,6 @@ const LiveProjectEvaluationsSection: React.FC<LiveProjectEvaluationsSectionProps
               key={group.occurrence.id}
               group={group}
               canGrade={canGrade}
-              canManageResources={canManageResources}
               currentUserId={currentUserId}
               defaultExpanded={group.temporalState === "active" || index === 0}
             />

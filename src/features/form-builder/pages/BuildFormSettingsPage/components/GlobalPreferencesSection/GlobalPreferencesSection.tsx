@@ -5,6 +5,8 @@ import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import GlobalSettingRow from "@/features/settings/components/GlobalSettingRow";
 import SettingsSectionComponent from "../SettingsSectionComponent";
 import { useFormGlobalSettings } from "@/app/contexts/global/app/form/FormGlobalSettingsContext";
+import { useCurrentBuildForm } from "@/features/form-builder/contexts/CurrentBuildFormContext";
+import { isCoveredByEvent, resolveFormBuilderPrefs } from "@/features/form/helpers/resolveFormBuilderPrefs.helper";
 import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
 import { findGlobalSettingOption } from "@/features/settings/constants/formGlobalSettings.config";
 import { FormThemeColor } from "@/features/form/types/form-theme.types";
@@ -27,6 +29,10 @@ interface GlobalPreferencesSectionProps {
 
 const GlobalPreferencesSection: React.FC<GlobalPreferencesSectionProps> = ({ themeColor }) => {
   const { settings, isLoading, isUpdating, updateSettings } = useFormGlobalSettings();
+  // Formulário de evento: o que o evento definiu vale para todos os editores e não é alterável aqui.
+  const { currentForm, relatedEvent } = useCurrentBuildForm();
+  const eventFormBuilder = currentForm?.type === "event" ? relatedEvent?.settings?.formBuilder : null;
+  const effectiveSettings = resolveFormBuilderPrefs(settings, eventFormBuilder);
 
   return (
     <SettingsSectionComponent
@@ -54,13 +60,18 @@ const GlobalPreferencesSection: React.FC<GlobalPreferencesSectionProps> = ({ the
         RELEVANT_SETTING_KEYS.map((settingKey) => {
           const option = findGlobalSettingOption(settingKey);
           if (!option) return null;
+          const coveredByEvent = isCoveredByEvent(eventFormBuilder, settingKey);
           return (
             <GlobalSettingRow
               key={option.id}
-              option={option}
-              value={settings[settingKey]}
+              option={
+                coveredByEvent
+                  ? { ...option, description: "Definido pelo evento — vale para todos os formulários dele e não pode ser alterado aqui." }
+                  : option
+              }
+              value={(effectiveSettings ?? settings)[settingKey]}
               onChange={(value) => updateSettings({ [settingKey]: value })}
-              disabled={isUpdating}
+              disabled={isUpdating || coveredByEvent}
               themeColor={themeColor}
             />
           );

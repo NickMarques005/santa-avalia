@@ -16,6 +16,7 @@ import {
   LuFolderCheck,
   LuFolderSearch,
   LuImage,
+  LuVideo,
   LuMessageCircleQuestion,
   LuMove,
   LuScissors,
@@ -50,6 +51,7 @@ export const CLIPBOARD_MENU_ICONS: Record<ClipboardMenuActionType, IconType> = {
   add_question: LuMessageCircleQuestion,
   add_title_description: TbTextSize,
   add_image: LuImage,
+  add_video: LuVideo,
   select_all: LuSquareCheck,
   deselect_all: LuSquareX,
   move_to_selected_section: LuFolderCheck,
@@ -262,6 +264,11 @@ export const buildClipboardMenuActions = (
         label: "Adicionar Imagem",
         value: "add_image",
         icon: CLIPBOARD_MENU_ICONS.add_image,
+      },
+      {
+        label: "Adicionar Vídeo",
+        value: "add_video",
+        icon: CLIPBOARD_MENU_ICONS.add_video,
         hasBottomDivider: true,
       },
     );
@@ -450,7 +457,9 @@ export const buildClipboardMenuActions = (
             ? "Questão"
             : targetItem?.type === "title-description"
               ? "Título/Descrição"
-              : "Imagem"
+              : targetItem?.type === "video"
+                ? "Vídeo"
+                : "Imagem"
           : `${editSelectedCount} ${getItemCountLabel(editSelectedCount, "Item", "Itens")}`;
       actions.push({
         label: `Deletar ${itemLabel}`,

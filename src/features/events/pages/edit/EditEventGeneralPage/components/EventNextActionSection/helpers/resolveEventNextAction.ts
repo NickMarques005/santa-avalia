@@ -1,0 +1,249 @@
+import {
+  LuActivity,
+  LuBan,
+  LuChartBar,
+  LuCopy,
+  LuFileText,
+  LuFlag,
+  LuFolderOpen,
+  LuGlobe,
+  LuPlay,
+  LuRocket,
+} from "react-icons/lu";
+import type {
+  EventReadinessIssue,
+} from "@/features/events/types/event.readiness.types";
+import { DAY_MS, formatTimeSpan } from "../../../helpers/formatTimeSpan";
+import { resolveEventSchedule } from "../../../helpers/eventSchedule";
+import type {
+  EventNextAction,
+  NextActionHandlers,
+  NextActionInput,
+  NextActionPending,
+} from "../types";
+
+// Faltando menos que isso pro fim, "Encerrar evento" passa na frente de "Acompanhar".
+const CLOSE_WINDOW_MS = DAY_MS;
+
+const toMs = (iso: string | null): number | null => {
+  if (!iso) return null;
+  const ms = Date.parse(iso);
+  return Number.isNaN(ms) ? null : ms;
+};
+
+const pluralize = (count: number, singular: string, plural: string) =>
+  count === 1 ? singular : plural;
+
+const toPendings = (
+  issues: EventReadinessIssue[],
+  severity: NextActionPending["severity"],
+  handlers: NextActionHandlers,
+): NextActionPending[] =>
+  issues.map((issue) => ({
+    id: `${issue.code}-${issue.meta.fixTarget}`,
+    label: issue.message,
+    severity,
+    onResolve: () => handlers.goToReadinessFix(issue.meta.fixTarget),
+  }));
+
+// Rascunho → "Publicar evento", com as pendências do backend (bloqueios) ou as
+// sugestões (avisos) quando já está tudo liberado.
+function resolvePublishAction(
+  input: NextActionInput,
+  handlers: NextActionHandlers,
+): EventNextAction {
+  const { permissions, publication } = input;
+  const { blockers, warnings, isReadinessLoaded } = publication;
+  const hasBlockers = blockers.length > 0;
+
+  const disabledReason = !permissions.canPublish
+    ? "Você não tem permissão para publicar este evento"
+    : hasBlockers
+      ? "Resolva as pendências para publicar"
+      : undefined;
+
+  const base: Pick<EventNextAction, "key" | "tone" | "icon" | "title"> = {
+    key: "publish",
+    tone: "brand",
+    icon: LuRocket,
+    title: "Publicar evento",
+  };
+
+  const cta: EventNextAction["cta"] = {
+    label: "Publicar evento",
+    icon: LuGlobe,
+    onClick: handlers.publish,
+    loading: publication.isPublishing,
+    disabled: !isReadinessLoaded || hasBlockers || !permissions.canPublish,
+    disabledReason,
+  };
+
+  if (hasBlockers) {
+    return {
+      ...base,
+      description:
+        "O evento precisa ser publicado para ficar visível para os participantes.",
+      cta,
+      pendingsTitle: `${blockers.length} ${pluralize(blockers.length, "pendência", "pendências")} para resolver:`,
+      pendings: toPendings(blockers, "blocker", handlers),
+    };
+  }
+
+  const hasWarnings = isReadinessLoaded && warnings.length > 0;
+
+  return {
+    ...base,
+    description: isReadinessLoaded
+      ? "Está tudo pronto. Publique o evento para torná-lo visível para os participantes."
+      : "O evento precisa ser publicado para ficar visível para os participantes.",
+    cta,
+    pendingsTitle: hasWarnings
+      ? `${warnings.length} ${pluralize(warnings.length, "sugestão", "sugestões")} antes de publicar:`
+      : null,
+    pendings: hasWarnings ? toPendings(warnings, "warning", handlers) : [],
+  };
+}
+
+// Publicado e ainda não começou → preparar os recursos.
+function resolveScheduledAction(
+  input: NextActionInput,
+  handlers: NextActionHandlers,
+): EventNextAction {
+  const { startAt } = resolveEventSchedule(input.event);
+  const startMs = toMs(startAt);
+  const remaining = startMs !== null ? startMs - input.now : null;
+
+  return {
+    key: "manage_resources",
+    tone: "brand",
+    icon: LuFolderOpen,
+    title: "Gerenciar recursos",
+    description:
+      remaining !== null && remaining > 0
+        ? `O evento está publicado e começa em ${formatTimeSpan(remaining)}. Revise projetos, formulários e avaliadores antes do início.`
+        : "O evento está publicado e vai começar em instantes. Confira os recursos antes dos participantes chegarem.",
+    cta: {
+      label: "Gerenciar recursos",
+      icon: LuFolderOpen,
+      onClick: handlers.goToResources,
+      disabled: !input.permissions.canManageResources,
+      disabledReason: "Você não tem permissão para gerenciar os recursos",
+    },
+    pendingsTitle: null,
+    pendings: [],
+  };
+}
+
+// Em andamento → acompanhar; na reta final (ou prazo vencido) → encerrar.
+function resolveLiveAction(
+  input: NextActionInput,
+  handlers: NextActionHandlers,
+): EventNextAction {
+  const { endAt } = resolveEventSchedule(input.event);
+  const endMs = toMs(endAt);
+  const remaining = endMs !== null ? endMs - input.now : null;
+
+  if (remaining !== null && remaining <= CLOSE_WINDOW_MS) {
+    return {
+      key: "close_event",
+      tone: "warning",
+      icon: LuFlag,
+      title: "Encerrar evento",
+      description:
+        remaining <= 0
+          ? "O prazo de encerramento foi atingido. Revise as avaliações em andamento e encerre o evento."
+          : `O evento termina em ${formatTimeSpan(remaining)}. Revise as avaliações em andamento antes de encerrar.`,
+      cta: {
+        label: "Ir para o encerramento",
+        icon: LuFlag,
+        onClick: handlers.goToLive,
+      },
+      pendingsTitle: null,
+      pendings: [],
+    };
+  }
+
+  return {
+    key: "follow_evaluations",
+    tone: "brand",
+    icon: LuActivity,
+    title: "Acompanhar avaliações",
+    description:
+      "O evento está em andamento. Acompanhe avaliações, participantes e alertas em tempo real.",
+    cta: { label: "Abrir evento ao vivo", icon: LuPlay, onClick: handlers.goToLive },
+    pendingsTitle: null,
+    pendings: [],
+  };
+}
+
+function resolveCompletedAction(
+  input: NextActionInput,
+  handlers: NextActionHandlers,
+): EventNextAction {
+  return {
+    key: "generate_reports",
+    tone: "success",
+    icon: LuChartBar,
+    title: "Gerar relatórios",
+    description:
+      "O evento foi encerrado. Gere os relatórios com os resultados e o desempenho das avaliações.",
+    cta: {
+      label: "Gerar relatórios",
+      icon: LuFileText,
+      onClick: handlers.goToReports,
+      disabled: !input.permissions.canGenerateReports,
+      disabledReason: "Você não tem permissão para gerar relatórios",
+    },
+    pendingsTitle: null,
+    pendings: [],
+  };
+}
+
+function resolveCancelledAction(
+  input: NextActionInput,
+  handlers: NextActionHandlers,
+): EventNextAction {
+  return {
+    key: "duplicate_event",
+    tone: "neutral",
+    icon: LuBan,
+    title: "Evento cancelado",
+    description:
+      "Este evento foi cancelado. Duplique-o para reaproveitar a estrutura em um novo evento.",
+    cta: {
+      label: "Duplicar evento",
+      icon: LuCopy,
+      onClick: handlers.duplicate,
+      loading: input.lifecycle.isDuplicating,
+      disabled: !input.permissions.canDuplicate,
+      disabledReason: "Você não tem permissão para duplicar este evento",
+    },
+    pendingsTitle: null,
+    pendings: [],
+  };
+}
+
+/**
+ * Decide qual é a "Próxima ação" do evento. Função pura: o mesmo estado sempre
+ * produz a mesma forma. Para criar uma forma nova, adicione um `resolve*Action` e
+ * um `case` aqui — a seção renderiza qualquer `EventNextAction` sem mudar.
+ */
+export function resolveEventNextAction(
+  input: NextActionInput,
+  handlers: NextActionHandlers,
+): EventNextAction {
+  switch (input.event.status ?? "draft") {
+    case "cancelled":
+      return resolveCancelledAction(input, handlers);
+    case "closed":
+    case "completed":
+      return resolveCompletedAction(input, handlers);
+    case "in_progress":
+      return resolveLiveAction(input, handlers);
+    case "upcoming":
+      return resolveScheduledAction(input, handlers);
+    case "draft":
+    default:
+      return resolvePublishAction(input, handlers);
+  }
+}

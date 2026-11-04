@@ -25,5 +25,6 @@ export interface EvaluationProgressSocketSummary {
   // Quantas perguntas já têm resposta (o total vem do formulário).
   answeredCount: number;
   locked: boolean;
+  startedLate?: boolean;
   updatedAt: string | null;
 }

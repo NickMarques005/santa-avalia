@@ -219,6 +219,11 @@
     @include btn-action-outline;
 }
 
+// Também usada pelo IconToggleButton (importa estes estilos)
+.scheme-action.variant-caustics {
+    @include btn-action-caustics;
+}
+
 // Admin
 .scheme-admin.variant-filled {
     @include btn-admin-filled;

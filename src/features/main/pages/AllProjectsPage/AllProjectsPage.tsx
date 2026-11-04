@@ -1,69 +1,56 @@
-import React, { useMemo } from "react";
+import React from "react";
 import styles from "./AllProjectsPage.module.scss";
 import AppRouteBreadcrumb from "@/shared/components/navigation/breadcrumb/AppRouteBreadcrumb";
-import { PublicProjectItemData } from "@/features/projects/types/project.item.types";
-import { PUBLIC_PROJECTS_MOCK } from "@/shared/mocks/publicProjectsMockData";
 import { LuFolder } from "react-icons/lu";
 import { useAllProjectsSearch } from "./hooks/useAllProjectsSearch";
 import { useAllProjectsFilters } from "./hooks/useAllProjectsFilters";
-import { useAllProjectsPagination } from "./hooks/useAllProjectsPagination";
+import {
+  PROJECTS_PER_PAGE,
+  useAllProjectsPageParam,
+  useAllProjectsPagination,
+} from "./hooks/useAllProjectsPagination";
 import AllProjectsControls from "./components/AllProjectsControls";
 import AllProjectsGrid from "./components/AllProjectsGrid";
-
-// ─── Dataset local (substituir por chamada de API futuramente) ────────────────
-const ALL_PUBLIC_PROJECTS: PublicProjectItemData[] = PUBLIC_PROJECTS_MOCK;
+import { usePublicProjectsList } from "@/features/projects/services/public";
+import type { ProjectSortType } from "@/features/projects/types/project-controls.types";
+import { usePageTitle } from "@/shared/hooks/ui/usePageTitle";
 
 const AllProjectsPage: React.FC = () => {
-  const { sortBy, selectedEventIds, handleSortChange, handleEventFilterChange } =
-    useAllProjectsFilters();
+  // Todos os hooks lêem/escrevem diretamente na URL — sem estado local
+  const {
+    sortBy,
+    selectedEventSlugs,
+    disciplineId,
+    handleSortChange,
+    handleEventFilterChange,
+    handleDisciplineClear,
+  } = useAllProjectsFilters();
 
-  const { searchQuery, handleSearchChange, applySearch } = useAllProjectsSearch();
+  const { searchQuery, appliedSearch, handleSearchChange } = useAllProjectsSearch();
 
-  // Pipeline local: filtro por evento → busca → ordenação
-  // Quando migrar para API, este useMemo some e os params vão direto para o fetch
-  const processedProjects = useMemo(() => {
-    let projects = [...ALL_PUBLIC_PROJECTS];
+  const page = useAllProjectsPageParam();
 
-    // Filtro por evento (multi-select)
-    if (selectedEventIds.length > 0) {
-      projects = projects.filter(
-        (p) => p.eventId && selectedEventIds.includes(p.eventId)
-      );
-    }
+  const { data, isPending, isFetching, isError, error, refetch } = usePublicProjectsList({
+    page,
+    limit: PROJECTS_PER_PAGE,
+    search: appliedSearch,
+    eventSlugs: selectedEventSlugs,
+    disciplineId: disciplineId || undefined,
+    sort: sortBy,
+  });
 
-    // Busca textual
-    projects = applySearch(projects);
+  const projects = data?.data ?? [];
+  const total = data?.total;
 
-    // Ordenação
-    switch (sortBy) {
-      case "dateDesc":
-        projects.sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""));
-        break;
-      case "dateAsc":
-        projects.sort((a, b) => (a.createdAt ?? "").localeCompare(b.createdAt ?? ""));
-        break;
-      case "nameAsc":
-        projects.sort((a, b) => a.name.localeCompare(b.name));
-        break;
-      case "nameDesc":
-        projects.sort((a, b) => b.name.localeCompare(a.name));
-        break;
-      case "gradeDesc":
-        projects.sort((a, b) => (b.avgGrade ?? 0) - (a.avgGrade ?? 0));
-        break;
-      case "gradeAsc":
-        projects.sort((a, b) => (a.avgGrade ?? 0) - (b.avgGrade ?? 0));
-        break;
-    }
+  // Ordenação realmente aplicada (link antigo com ?sort=gradeDesc cai em dateDesc na lista geral): o select a mostra.
+  const appliedSort = (data?.meta?.sort as ProjectSortType | undefined) ?? sortBy;
 
-    return projects;
-  }, [sortBy, selectedEventIds, applySearch]);
-
-  const { currentPage, totalPages, paginatedProjects, handlePageChange } =
-    useAllProjectsPagination(processedProjects);
+  const { currentPage, totalPages, handlePageChange } = useAllProjectsPagination(total);
 
   const isSearchActive =
-    searchQuery.trim().length > 0 || selectedEventIds.length > 0;
+    appliedSearch.trim().length > 0 || selectedEventSlugs.length > 0 || disciplineId.length > 0;
+
+  usePageTitle("Explorar Projetos");
 
   return (
     <div className={styles.mainContainer}>
@@ -85,22 +72,25 @@ const AllProjectsPage: React.FC = () => {
                 Encontre projetos acadêmicos de todos os eventos.
               </p>
             </div>
-            <span className={styles.projectCount}>
-              <LuFolder className={styles.icon} />
-              {processedProjects.length} projeto
-              {processedProjects.length !== 1 ? "s" : ""} encontrado
-              {processedProjects.length !== 1 ? "s" : ""}
-            </span>
+            {total !== undefined && (
+              <span className={styles.projectCount}>
+                <LuFolder className={styles.icon} />
+                {total} projeto{total !== 1 ? "s" : ""} encontrado
+                {total !== 1 ? "s" : ""}
+              </span>
+            )}
           </div>
 
           <div className={styles.controlsBox}>
             <AllProjectsControls
-              sortBy={sortBy}
+              sortBy={appliedSort}
               onSortChange={handleSortChange}
               searchQuery={searchQuery}
               onSearchChange={handleSearchChange}
-              selectedEventIds={selectedEventIds}
+              selectedEventSlugs={selectedEventSlugs}
               onEventFilterChange={handleEventFilterChange}
+              disciplineLabel={disciplineId ? data?.meta?.discipline?.name : undefined}
+              onDisciplineClear={handleDisciplineClear}
             />
           </div>
         </div>
@@ -109,7 +99,12 @@ const AllProjectsPage: React.FC = () => {
       <div className={styles.content}>
         <div className={styles.contentGridBox}>
           <AllProjectsGrid
-            projects={paginatedProjects}
+            projects={projects}
+            isLoading={isPending}
+            isFetching={isFetching}
+            isError={isError}
+            error={error}
+            onRetry={() => void refetch()}
             currentPage={currentPage}
             totalPages={totalPages}
             onPageChange={handlePageChange}

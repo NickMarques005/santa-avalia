@@ -7,6 +7,7 @@ import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import { CompleteCurrentEventEditPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
 import styles from "./EventSetupPopover.module.scss";
 import { EventSetupPopoverProps } from "./types";
+import { PHASE_LABELS } from "@/features/events/constants/eventMainTasks.constants";
 
 const EventSetupPopover: React.FC<EventSetupPopoverProps> = ({
   isOpen,
@@ -21,8 +22,12 @@ const EventSetupPopover: React.FC<EventSetupPopoverProps> = ({
   canPublish,
   isPublished,
   isLoading,
+  progressPercent,
+  progressPhases = [],
 }) => {
   const ready = isPublished || canPublish;
+  const pendingTasks = progressPhases.reduce((sum, phase) => sum + phase.totalCount - phase.doneCount, 0);
+  const displayPercent = isPublished ? (progressPercent ?? 0) : percent;
 
   return (
     <BasePopover
@@ -40,8 +45,10 @@ const EventSetupPopover: React.FC<EventSetupPopoverProps> = ({
       >
         <div className={styles.headerOverlay} />
         <div className={styles.headerContent}>
-          <h2 className={styles.headerTitle}>Setup do evento</h2>
-          <span className={styles.headerPercent}>{isPublished ? 100 : percent}%</span>
+          <h2 className={styles.headerTitle}>
+            {isPublished ? "Progresso do evento" : "Setup do evento"}
+          </h2>
+          <span className={styles.headerPercent}>{displayPercent}%</span>
         </div>
       </div>
 
@@ -51,10 +58,25 @@ const EventSetupPopover: React.FC<EventSetupPopoverProps> = ({
             <BaseLoader size={20} color="#999" />
           </div>
         ) : isPublished ? (
-          <p className={styles.publishedNote}>
-            Este evento já está publicado. Os requisitos abaixo não são mais
-            verificados.
-          </p>
+          <div className={styles.phases}>
+            {progressPhases.map((phase) => (
+              <section key={phase.phase} className={styles.phase}>
+                <span className={styles.phaseTitle}>
+                  {PHASE_LABELS[phase.phase]} · {phase.doneCount}/{phase.totalCount}
+                </span>
+                <ul className={styles.checklist}>
+                  {phase.tasks.map((task) => (
+                    <li key={task.key} className={styles.checkRow}>
+                      <span className={styles.checkIcon} data-satisfied={task.done} aria-hidden>
+                        {task.done ? <LuCheck size={13} /> : <FiCircle size={13} />}
+                      </span>
+                      <span className={styles.checkLabel}>{task.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         ) : checks.length === 0 ? (
           <p className={styles.emptyNote}>
             Ainda não há requisitos para checar — comece criando os projetos
@@ -97,8 +119,14 @@ const EventSetupPopover: React.FC<EventSetupPopoverProps> = ({
       </div>
 
       <div className={styles.footer}>
-        <span className={styles.statusBadge} data-ready={ready}>
-          {ready ? "Pronto para publicar" : "Incompleto"}
+        <span className={styles.statusBadge} data-ready={isPublished ? pendingTasks === 0 : ready}>
+          {isPublished
+            ? pendingTasks === 0
+              ? "Tudo concluído"
+              : `${pendingTasks} ${pendingTasks === 1 ? "tarefa pendente" : "tarefas pendentes"}`
+            : ready
+              ? "Pronto para publicar"
+              : "Incompleto"}
         </span>
         <ButtonLink
           to={CompleteCurrentEventEditPaths.TASKS.replace(":id", eventId)}

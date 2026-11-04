@@ -16,6 +16,7 @@ const AutoPlaySlider: React.FC<AutoPlaySliderProps> = ({
     renderSlide,
     autoPlayInterval = 16000,
     variant = "default",
+    controlsPlacement = "below",
     className,
     prevAriaLabel = "Previous slide",
     nextAriaLabel = "Next slide",
@@ -35,7 +36,7 @@ const AutoPlaySlider: React.FC<AutoPlaySliderProps> = ({
 
     return (
         <div
-            className={`${styles.wrapper} ${variantClass[variant]} ${className ?? ""}`}
+            className={`${styles.wrapper} ${variantClass[variant]} ${controlsPlacement === "overlay" ? styles.controlsOverlay : ""} ${className ?? ""}`}
             style={cssVars}
         >
             {/* Viewport */}

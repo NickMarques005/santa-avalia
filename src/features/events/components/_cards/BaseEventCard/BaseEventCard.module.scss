@@ -108,16 +108,46 @@
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+// Sem imagem: no hover do card surge o tema vermelho (fade + leve zoom-out da camada).
 .imagePlaceholder {
+  position: relative;
   width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   background: #e2e8f0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.22), transparent 55%),
+      linear-gradient(135deg, #b4182c 0%, #e63946 60%, #ff006e 130%);
+    opacity: 0;
+    transform: scale(1.12);
+    transition:
+      opacity 0.45s ease,
+      transform 0.7s cubic-bezier(0.22, 0.8, 0.2, 1);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.15));
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
 }
 
 .iconWrapper {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -126,6 +156,29 @@
   background: #fff;
   color: #9ca3af;
   box-shadow: $shadow-ambient-md;
+  transition:
+    color 0.4s ease,
+    background 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.card:is(:hover, :focus-visible) {
+  .imagePlaceholder::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .imagePlaceholder::after {
+    opacity: 1;
+  }
+
+  .iconWrapper {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.26);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    transform: scale(1.08);
+  }
 }
 
 .statusOverlay {

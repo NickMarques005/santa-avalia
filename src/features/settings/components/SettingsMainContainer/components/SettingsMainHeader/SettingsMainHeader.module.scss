@@ -1,5 +1,21 @@
 .header {
 
+  .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+
+  .heading {
+    min-width: 0;
+  }
+
+  .actions {
+    flex-shrink: 0;
+  }
+
   h2 {
     font-size: $font-size-2xl;
     font-weight: 600;
@@ -28,6 +44,10 @@
 
 @include is-mobile-large-down {
   .header {
+    .actions {
+      width: 100%;
+    }
+
     h2 {
       font-size: 1.25rem;
     }

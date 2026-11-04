@@ -1,26 +1,15 @@
 # Equipe do Projeto
 
-Cada projeto pode ter um ou mais integrantes. A equipe é definida durante a submissão e pode ser editada pelo Gerente após a inscrição.
+Cada projeto tem um ou mais integrantes, definidos ao cadastrar o projeto e editáveis por quem gerencia os recursos do evento.
 
-## Estrutura da equipe
+## Integrantes
 
-| Papel | Descrição |
-|---|---|
-| **Líder** | Integrante principal, responsável pelas comunicações do projeto |
-| **Integrante** | Demais membros da equipe |
+Cada integrante tem **nome** e, opcionalmente, **e-mail** e **RA**. Um deles pode ser marcado como **líder do grupo**. Projetos individuais têm um único integrante. Integrantes não precisam ter conta no Santa Avalia.
 
-Todo projeto tem exatamente um Líder. Os demais integrantes são opcionais — projetos individuais são formados apenas pelo Líder.
+## Conflito de interesse
 
-## Adicionando e removendo integrantes
-
-O Gerente pode editar a equipe de qualquer projeto em **Evento → Projetos → [Nome do Projeto] → Editar → Equipe**.
-
-Integrantes não precisam ter conta no Santa Avalia — o cadastro deles é feito com nome e, opcionalmente, e-mail.
+O e-mail do integrante impede conflito de interesse: quem integra um projeto não pode ser vinculado como avaliador dele. Preencha o e-mail dos integrantes para que essa checagem funcione. Veja [Vínculos de Avaliação](/documentacao/avaliacoes/vinculos).
 
 ## Exibição pública
 
-Os nomes dos integrantes aparecem na página pública do projeto, visível para visitantes do evento. O Gerente pode optar por ocultar os nomes durante o período de avaliação para garantir anonimato.
-
-## Limite de integrantes
-
-O Gerente pode configurar um número máximo de integrantes por projeto nas configurações do evento, em **Evento → Configurações → Projetos**.
+Na página pública do projeto aparecem apenas **nome, foto e selo de líder**. E-mail e RA ficam restritos à equipe do evento. Não há opção para ocultar os nomes dos integrantes durante a avaliação.

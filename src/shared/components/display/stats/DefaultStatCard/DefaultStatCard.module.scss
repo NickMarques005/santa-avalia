@@ -1,17 +1,23 @@
+
 .card {
   position: relative;
   background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 1.5rem;
+  border: 1px solid #dbdbe1;
+  border-radius: 16px;
+  padding: 1.25rem 1.25rem 1.125rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  transition: all 0.22s ease;
+  gap: 0.875rem;
+  min-width: 0;
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
   overflow: hidden;
   text-decoration: none;
   color: inherit;
 
+  // Filete de acento no topo, só no hover
   &::before {
     content: "";
     position: absolute;
@@ -19,6 +25,7 @@
     left: 0;
     width: 100%;
     height: 3px;
+    background: linear-gradient(90deg, #d01c55 0%, #ff5f8f 100%);
     opacity: 0;
     transition: opacity 0.22s ease;
   }
@@ -26,10 +33,11 @@
   &.cardLink {
     cursor: pointer;
 
-    &:hover {
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+    &:hover,
+    &:focus-visible {
+      border-color: #f5c6d4;
+      box-shadow: 0 10px 26px rgba(208, 28, 85, 0.14);
       transform: translateY(-2px);
-      border-color: #d1d5db;
 
       &::before {
         opacity: 1;
@@ -39,202 +47,29 @@
         opacity: 1;
         transform: translate(1px, -1px);
       }
+
+      .iconWrapper {
+        background: linear-gradient(145deg, #f0457c 0%, #d01c55 48%, #98113e 100%);
+        border-color: transparent;
+        color: #ffffff;
+        box-shadow:
+          0 10px 22px rgba(208, 28, 85, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        transform: translateY(-2px) scale(1.07) rotate(-4deg);
+
+        &::after {
+          transform: translateX(130%);
+        }
+      }
+
+      .totalCount {
+        color: #d01c55;
+      }
     }
 
     &:active {
       transform: translateY(0);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    }
-  }
-
-  // Variantes de cor
-
-  &.red {
-    &::before {
-      background: linear-gradient(90deg, #d32f2f 0%, #ef5350 100%);
-    }
-
-    .iconWrapper {
-      background: #fef2f2;
-      color: #d32f2f;
-    }
-
-    .totalCount {
-      color: #d32f2f;
-    }
-
-    .completedLabel {
-      color: #d96f7b;
-    }
-
-    .trend {
-      color: #d32f2f;
-    }
-
-    .linkIndicator {
-      color: #d32f2f;
-    }
-  }
-
-  &.wine {
-    &::before {
-      background: linear-gradient(90deg, #ed3aab 0%, #fa8bed 100%);
-    }
-
-    .iconWrapper {
-      background: linear-gradient(180deg, #fff5f6 0%, #fff0f2 100%);
-      color: #d32f91;
-    }
-
-    .totalCount {
-      color: #d32f91;
-    }
-
-    .completedLabel {
-      color: #d96f96;
-    }
-
-    .trend {
-      color: #d32f91;
-    }
-
-    .linkIndicator {
-      color: #d32f91;
-    }
-  }
-
-  &.purple {
-    &::before {
-      background: linear-gradient(90deg, #7c3aed 0%, #a78bfa 100%);
-    }
-
-    .iconWrapper {
-      background: #f5f3ff;
-      color: #7c3aed;
-    }
-
-    .totalCount {
-      color: #7c3aed;
-    }
-
-    .completedLabel {
-      color: #ab6fd9;
-    }
-
-    .trend {
-      color: #7c3aed;
-    }
-
-    .linkIndicator {
-      color: #7c3aed;
-    }
-  }
-
-  &.blue {
-    &::before {
-      background: linear-gradient(90deg, #4f3aed 0%, #3b5af6 100%);
-    }
-
-    .iconWrapper {
-      background: linear-gradient(180deg, #eef8ff 0%, #f0f9ff 100%);
-      color: #3b5af6;
-    }
-
-    .totalCount {
-      color: #3b5af6;
-    }
-
-    .completedLabel {
-      color: #6f7ad9;
-    }
-
-    .trend {
-      color: #3b5af6;
-    }
-
-    .linkIndicator {
-      color: #3b5af6;
-    }
-  }
-
-  &.orange {
-    &::before {
-      background: linear-gradient(90deg, #d97706 0%, #fbbf24 100%);
-    }
-
-    .iconWrapper {
-      background: #fef3c7;
-      color: #d97706;
-    }
-
-    .totalCount {
-      color: #d97706;
-    }
-
-    .completedLabel {
-      color: #d9a96f;
-    }
-
-    .trend {
-      color: #d97706;
-    }
-
-    .linkIndicator {
-      color: #d97706;
-    }
-  }
-
-  &.green {
-    &::before {
-      background: linear-gradient(90deg, #059669 0%, #34d399 100%);
-    }
-
-    .iconWrapper {
-      background: #ecfdf5;
-      color: #059669;
-    }
-
-    .totalCount {
-      color: #059669;
-    }
-
-    .completedLabel {
-      color: #7fd96f;
-    }
-
-    .trend {
-      color: #059669;
-    }
-
-    .linkIndicator {
-      color: #059669;
-    }
-  }
-
-  &.teal {
-    &::before {
-      background: linear-gradient(90deg, #0d9488 0%, #2dd4bf 100%);
-    }
-
-    .iconWrapper {
-      background: #f0fdfa;
-      color: #0d9488;
-    }
-
-    .totalCount {
-      color: #0d9488;
-    }
-
-    .completedLabel {
-      color: #6fbfba;
-    }
-
-    .trend {
-      color: #0d9488;
-    }
-
-    .linkIndicator {
-      color: #0d9488;
+      box-shadow: 0 3px 8px rgba(208, 28, 85, 0.1);
     }
   }
 
@@ -245,14 +80,41 @@
   }
 
   .iconWrapper {
-    width: 48px;
-    height: 48px;
-    border-radius: 10px;
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: all 0.22s ease;
+    overflow: hidden;
+    background: #f5f5f7;
+    border: 1px solid #ececf0;
+    color: #6b7280;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition:
+      background 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    // Brilho que varre o ícone no hover
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.6) 50%,
+        transparent 70%
+      );
+      transform: translateX(-130%);
+      transition: transform 0.65s ease;
+      pointer-events: none;
+    }
   }
 
   .linkIndicator {
@@ -262,27 +124,33 @@
     align-items: center;
     justify-content: center;
     border-radius: 6px;
+    color: #d01c55;
     opacity: 0;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
     flex-shrink: 0;
   }
 
   .cardContent {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.2rem;
   }
 
   .title {
-    font-size: 0.875rem;
-    color: #6b7280;
+    font-size: 0.9rem;
+    color: #4b3b42;
     font-weight: 500;
+    line-height: 1.3;
   }
 
   .totalCount {
-    font-size: 2rem;
+    font-size: 2.25rem;
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #3b0f1f;
     transition: color 0.22s ease;
   }
 
@@ -290,37 +158,54 @@
     font-size: 0.8125rem;
     font-weight: 500;
     line-height: 1.3;
+    color: #9ca3af;
   }
 
+  // Empurra a variação pro pé do card: com cards de alturas diferentes na mesma
+  // linha do grid, o rodapé fica alinhado e o card preenche a célula.
   .cardFooter {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: 0.15rem;
     margin-top: auto;
-    padding-top: 0.5rem;
-    border-top: 1px solid #e3e5ea;
   }
 
   .trend {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 0.375rem;
-    font-size: 0.8rem;
-    font-weight: 500;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .trend-positive {
+    color: #16a06f;
+  }
+
+  .trend-negative {
+    color: #dc2626;
+  }
+
+  .trend-neutral {
+    color: #6b7280;
   }
 
   .trendText {
     line-height: 1;
   }
 
+  .trendLabel {
+    font-size: 0.72rem;
+    line-height: 1.3;
+    color: #8b8490;
+  }
+
   @include is-tablet-down {
-    padding: 1.25rem;
+    padding: 1.125rem 1rem 1rem;
 
     .totalCount {
-      font-size: 1.75rem;
-    }
-
-    .title {
-      font-size: 0.875rem;
+      font-size: 2rem;
     }
   }
 
@@ -330,14 +215,23 @@
     .iconWrapper {
       width: 40px;
       height: 40px;
+      border-radius: 11px;
     }
 
     .totalCount {
-      font-size: 1.5rem;
+      font-size: 1.75rem;
     }
 
     .linkIndicator {
       opacity: 0.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    .iconWrapper,
+    .iconWrapper::after {
+      transition: none;
     }
   }
 }

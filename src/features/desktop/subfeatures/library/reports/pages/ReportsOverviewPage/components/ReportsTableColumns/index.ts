@@ -1,0 +1,1 @@
+export { getReportsTableColumns } from "./ReportsTableColumns";

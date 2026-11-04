@@ -2,7 +2,10 @@ import React from "react";
 import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
 import { DropdownBuilderFieldProps } from "./types";
 import BuilderEditableDropdown from "../_editable-fields/BuilderEditableDropdown";
-import { ChoiceOptionItem } from "@/features/form/types/form-question-config.types";
+import {
+  ChoiceOptionItem,
+  QuestionOptionsConfig,
+} from "@/features/form/types/form-question-config.types";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 
 const DropdownBuilderField: React.FC<DropdownBuilderFieldProps> = ({
@@ -15,6 +18,10 @@ const DropdownBuilderField: React.FC<DropdownBuilderFieldProps> = ({
   themeColor,
 }) => {
   const { updateQuestion } = useBuilderFormActions();
+
+  const handleOptionsConfigChange = (optionsConfig: QuestionOptionsConfig) => {
+    updateQuestion(sectionId, fieldConfig.id, { optionsConfig });
+  };
 
   const handleOptionsChange = (newOptions: ChoiceOptionItem[]) => {
     updateQuestion(sectionId, fieldConfig.id, { options: newOptions });
@@ -38,6 +45,8 @@ const DropdownBuilderField: React.FC<DropdownBuilderFieldProps> = ({
         options={fieldConfig.options ?? []}
         placeholder={fieldConfig.placeholder || "Selecione uma opção"}
         onOptionsChange={handleOptionsChange}
+        optionsConfig={fieldConfig.optionsConfig}
+        onOptionsConfigChange={handleOptionsConfigChange}
         onPlaceholderChange={handlePlaceholderChange}
         disabled={false}
         themeColor={themeColor}

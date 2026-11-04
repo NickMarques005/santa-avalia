@@ -1,3 +1,4 @@
+import { isEventFinished } from "@/features/events/types/event.structure.types";
 import { LuMapPin, LuFolder, LuUsers } from "react-icons/lu";
 import { FaStar } from "react-icons/fa";
 import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
@@ -27,7 +28,7 @@ const SECONDARY_BADGE_CLASS: Record<Exclude<SecondaryBadge, null>, string> = {
 const getSecondaryBadge = (item: FeaturedEventItem): SecondaryBadge => {
   if (item.isOpenForRegistration) return "open";
   if (item.status === "in_progress") return "in_progress";
-  if (item.status === "completed") return "completed";
+  if (isEventFinished(item.status)) return "completed";
   if (item.isPublished) return "published";
   return null;
 };

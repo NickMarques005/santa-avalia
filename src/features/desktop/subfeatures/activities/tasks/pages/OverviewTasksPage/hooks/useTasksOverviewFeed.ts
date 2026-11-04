@@ -18,6 +18,7 @@ export function useTasksOverviewFeed() {
     urgentTasks: urgentQuery.data ?? [],
     eventsWithPendingTasks: eventsPendingQuery.data ?? [],
     recentTaskActivities: recentActivityQuery.data ?? [],
+    isLoadingSummary: summaryQuery.isLoading,
     isLoading:
       summaryQuery.isLoading ||
       urgentQuery.isLoading ||

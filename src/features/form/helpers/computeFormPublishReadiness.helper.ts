@@ -22,6 +22,9 @@ export function computeFormPublishReadiness(
       reason: "Formulário arquivado — restaure para rascunho antes de publicar.",
     };
   }
+  if (form.status === "closed") {
+    return { canPublish: false, reason: "Formulário de evento encerrado não pode mais ser publicado." };
+  }
   if ((form.sectionsCount ?? 0) === 0) {
     return { canPublish: false, reason: "Adicione ao menos uma seção para publicar." };
   }

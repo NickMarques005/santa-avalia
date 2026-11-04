@@ -8,7 +8,7 @@ import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown"
 import HoverRevealWrapper from "@/shared/components/composition/wrapper/HoverRevealWrapper";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
-import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenceBadge";
+import PresenceFloatingWrapper from "@/shared/components/collaboration/PresenceFloatingWrapper";
 import { useResourcesCollaboration } from "@/features/events/contexts/edit/ResourcesCollaborationContext";
 import { getFormStatusBadge } from "@/features/events/pages/edit/EditEventResourcesPages/EditFormResourcePage/constants/formBadge.config";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
@@ -46,15 +46,10 @@ const ProjectFormsGridCard: React.FC<ProjectFormsGridCardProps> = ({
   const presenceEntries = entriesByObject.get(form.id) ?? [];
 
   return (
-    <div className={styles.presenceWrapper}>
-      {presenceEntries.length > 0 && (
-        <ObjectPresenceBadge
-          entries={presenceEntries}
-          className={styles.presenceStack}
-        />
-      )}
+    <PresenceFloatingWrapper entries={presenceEntries}>
       <div
         className={clsx(styles.card, className)}
+        data-hover-reveal-root
         onClick={() => onOpen?.(form)}
         role="button"
         tabIndex={0}
@@ -183,7 +178,7 @@ const ProjectFormsGridCard: React.FC<ProjectFormsGridCardProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </PresenceFloatingWrapper>
   );
 };
 

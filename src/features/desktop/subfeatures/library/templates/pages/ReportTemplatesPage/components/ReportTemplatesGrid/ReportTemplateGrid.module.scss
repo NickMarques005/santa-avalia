@@ -17,7 +17,7 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  @include is-desktop-large-up {
+  @include is-desktop-up {
     grid-template-columns: repeat(4, 1fr);
   }
 }

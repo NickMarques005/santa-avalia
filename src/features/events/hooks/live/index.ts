@@ -1,4 +1,5 @@
 export { useLiveEventCountdown } from "./useLiveEventCountdown";
+export { useLiveEvaluations } from "./useLiveEvaluations";
 export { useLiveEventProjects } from "./useLiveEventProjects";
 export { useLiveEventProjectDetail } from "./useLiveEventProjectDetail";
 export { useLiveEventProjectSessions } from "./useLiveEventProjectSessions";
@@ -9,3 +10,5 @@ export { useLiveCurrentSession } from "./useLiveCurrentSession";
 export { useLiveEventActiveEvaluations } from "./useLiveEventActiveEvaluations";
 export { useLiveEventPresence } from "./useLiveEventPresence";
 export { useLiveEventAlerts } from "./useLiveEventAlerts";
+export { useLiveSessionClock } from "./useLiveSessionClock";
+export { useLiveEventSessionsProgress } from "./useLiveEventSessionsProgress";

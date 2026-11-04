@@ -30,11 +30,16 @@ const NameWithTooltip: React.FC<NameWithTooltipProps> = ({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    setIsTruncated(
-      lines === 1
-        ? el.scrollWidth > el.clientWidth
-        : el.scrollHeight > el.clientHeight,
-    );
+    const measure = () =>
+      setIsTruncated(
+        lines === 1
+          ? el.scrollWidth > el.clientWidth
+          : el.scrollHeight > el.clientHeight,
+      );
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
   }, [text, lines]);
 
   const inlineStyle: CSSProperties = {
@@ -58,12 +63,11 @@ const NameWithTooltip: React.FC<NameWithTooltipProps> = ({
     </div>
   );
 
-  return isTruncated ? (
-    <Tooltip title={text} arrow placement={placement}>
+  // Sempre dentro do Tooltip (título vazio = sem tooltip) para o elemento medido não ser remontado.
+  return (
+    <Tooltip title={isTruncated ? text : ""} arrow placement={placement}>
       {content}
     </Tooltip>
-  ) : (
-    content
   );
 };
 

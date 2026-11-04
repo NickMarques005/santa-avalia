@@ -1,8 +1,8 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { FaChartSimple } from "react-icons/fa6";
+import { LuFilePlus } from "react-icons/lu";
 import styles from "./ReportsOverviewPage.module.scss";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import Button from "@/shared/components/controls/toggle/button/Button";
@@ -10,41 +10,43 @@ import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptySt
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
 import useListReports from "@/features/reports/services/useListReports.api";
 import useReportActions from "@/features/reports/hooks/useReportActions";
+import { useReportListControls } from "@/features/reports/hooks/useReportListControls";
+import { useFinishedEvents } from "@/features/reports/hooks/useFinishedEvents";
 import { buildReportMenuOptions } from "@/features/reports/helpers/buildReportMenuOptions";
+import ReportListControls from "@/features/reports/components/ReportListControls";
 import ReportShareLinkFloatingPanel from "@/features/reports/components/ReportShareLinkFloatingPanel";
 import type { ReportItem } from "@/features/reports/types/report.types";
-import ReportsToolbar, { type ReportSortValue, type ReportTypeFilter } from "./components/ReportsToolbar";
-import MobileReportsList from "./components/MobileReportsList";
-import ReportsGrid from "./components/ReportsGrid";
+import ReportsRenderer from "./components/ReportsRenderer";
 
 const PAGE_SIZE = 12;
 
 const ReportsOverviewPage: React.FC = () => {
-  const { handleSearch, onSearchChange, search, debouncedSearch } = useSearchInput();
   const { isMobileLargeDown } = useResponsive();
   const { navigateTo } = useNavigationHelper();
-  const [selectedType, setSelectedType] = useState<ReportTypeFilter>("all");
-  const [selectedSort, setSelectedSort] = useState<ReportSortValue>("date_desc");
+  const controls = useReportListControls();
+  const { viewToggleControls, isFilterActive, resetFilters, listParams } = controls;
   const [page, setPage] = useState(1);
-
-  const searchTerm = debouncedSearch.trim();
 
   // Qualquer mudança de filtro volta pra primeira página — senão sobra uma
   // página que deixou de existir.
   useEffect(() => {
     setPage(1);
-  }, [selectedType, selectedSort, searchTerm]);
+  }, [listParams]);
 
   const { data, isLoading, isError, refetch, isFetching } = useListReports({
+    ...listParams,
     page,
     limit: PAGE_SIZE,
-    type: selectedType === "all" ? undefined : selectedType,
-    search: searchTerm || undefined,
-    sort: selectedSort,
   });
 
-  const { handleDownload, handleShare, handleDelete, confirmationProps, sharePanelProps } =
-    useReportActions();
+  // Filtro por evento: os eventos em que um relatório pode ter sido gerado (encerrados/concluídos).
+  const finishedEvents = useFinishedEvents();
+  const eventOptions = useMemo(
+    () => finishedEvents.events.map((event) => ({ value: event.id, label: event.name })),
+    [finishedEvents.events],
+  );
+
+  const { handleDownload, handleShare, handleDelete, confirmationProps, sharePanelProps } = useReportActions();
 
   const openReport = useCallback(
     (report: ReportItem) => navigateTo(`${CompleteDesktopPaths.LIBRARY_REPORTS}/${report.id}`),
@@ -83,29 +85,60 @@ const ReportsOverviewPage: React.FC = () => {
       );
     }
 
-    const listProps = {
-      reports,
-      isLoading,
-      currentPage: page,
-      totalPages,
-      onPageChange: setPage,
-      onOpenReport: openReport,
-      getMenuOptions,
-    };
+    if (!isLoading && reports.length === 0 && isFilterActive) {
+      return (
+        <EmptyStateFallback
+          icon={<FaChartSimple />}
+          title="Nenhum relatório encontrado com esses filtros."
+          description="Ajuste a busca ou limpe os filtros para ver todos."
+          size="small"
+          variant="minimal"
+          cta={
+            <Button scheme="primary" variant="outline" onClick={resetFilters}>
+              Limpar filtros
+            </Button>
+          }
+        />
+      );
+    }
 
-    return isMobileLargeDown ? <MobileReportsList {...listProps} /> : <ReportsGrid {...listProps} />;
+    return (
+      <ReportsRenderer
+        view={viewToggleControls.selected ?? "grid"}
+        isMobile={isMobileLargeDown}
+        reports={reports}
+        total={data?.total ?? 0}
+        pageSize={PAGE_SIZE}
+        isLoading={isLoading}
+        currentPage={page}
+        totalPages={totalPages}
+        onPageChange={setPage}
+        onOpenReport={openReport}
+        getMenuOptions={getMenuOptions}
+        onDownload={handleDownload}
+        onShare={handleShare}
+      />
+    );
   };
 
+  // Aqui se busca, filtra e ordena o que já foi salvo. Gerar um relatório novo abre a página
+  // dedicada (`/criar`), onde se escolhe o evento encerrado; compartilhar é por relatório (menu do card/linha).
   return (
     <div className={styles.view}>
-      <ReportsToolbar
-        search={search}
-        onSearch={handleSearch}
-        onSearchChange={onSearchChange}
-        selectedType={selectedType}
-        onTypeChange={setSelectedType}
-        selectedSort={selectedSort}
-        onSortChange={setSelectedSort}
+      <ReportListControls
+        controls={controls}
+        totalCount={data?.total ?? 0}
+        eventOptions={eventOptions}
+        actions={
+          <Button
+            leftIcon={LuFilePlus}
+            scheme="primary"
+            radius="pill"
+            onClick={() => navigateTo(CompleteDesktopPaths.LIBRARY_REPORTS_CREATE)}
+          >
+            Criar relatório
+          </Button>
+        }
       />
       {renderContent()}
 

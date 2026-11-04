@@ -20,6 +20,9 @@ export function resolveEventActivityResourcePath(
   const { scope, resources } = activity;
 
   switch (scope) {
+    case "event-info":
+      return fillId(CompleteCurrentEventEditPaths.GENERAL, eventId);
+
     case "project":
       if (!resources?.projectId) return null;
       return `${getCompleteResourcePath(eventId, "PROJECTS")}?projectId=${resources.projectId}`;

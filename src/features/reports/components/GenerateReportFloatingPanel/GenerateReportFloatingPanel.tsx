@@ -1,3 +1,4 @@
+import { isEventFinished } from "@/features/events/types/event.structure.types";
 import React, { useEffect, useState } from "react";
 import { LuFileText, LuX } from "react-icons/lu";
 import styles from "./GenerateReportFloatingPanel.module.scss";
@@ -7,6 +8,7 @@ import { requestToastService } from "@/resources/toast/requestToastService";
 import useGenerateReport from "@/features/reports/services/useGenerateReport.api";
 import { REPORT_TYPE_MANDATORY_CONTENT } from "@/features/reports/constants/reportTypeVisuals";
 import type { ReportType } from "@/features/reports/types/report.types";
+import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
 import { DEFAULT_REPORT_PRIMARY_COLOR } from "./constants/generateReportPanel.constants";
 import { useGenerateReportForm } from "./hooks/useGenerateReportForm";
 import { useReportOriginOptions } from "./hooks/useReportOriginOptions";
@@ -16,10 +18,14 @@ import ReportOriginSelect from "./components/ReportOriginSelect";
 import ReportFormatSelector from "./components/ReportFormatSelector";
 import ReportBlocksChecklist, { BlocksSelectionToggle } from "./components/ReportBlocksChecklist";
 import ReportAppearanceFields from "./components/ReportAppearanceFields";
+import ReportGroupByField from "./components/ReportGroupByField";
 import ReportPreview from "./components/ReportPreview";
 import ReportPanelFooter from "./components/ReportPanelFooter";
 import ReportScheduleFloatingPanel from "./components/ReportScheduleFloatingPanel";
 import ReportGenerationResult from "./components/ReportGenerationResult";
+import { ReportTemplatePickerButton } from "@/features/reports/components/ReportTemplatePicker";
+import ReportTemplateFloatingPanel from "@/features/templates/components/report/ReportTemplateFloatingPanel";
+import { initialFromConfig } from "@/features/reports/helpers/reportPreset.helpers";
 import type { GenerateReportFloatingPanelProps } from "./types";
 
 const ALL_REPORT_TYPES: ReportType[] = ["evaluation", "project", "event", "comparative"];
@@ -28,6 +34,8 @@ interface PanelBodyProps extends GenerateReportFloatingPanelProps {
   // Avisa o painel-pai que há um agendamento aberto ou uma requisição em voo,
   // pra ele não fechar por Esc/clique no overlay no meio disso.
   onLockChange: (locked: boolean) => void;
+  // Troca de modelo no meio da criação: o pai remonta o corpo com o preset novo.
+  onApplyPreset: (preset: ReportPreset) => void;
 }
 
 // Fica dentro do BaseFloatingPanel, então monta do zero a cada abertura —
@@ -37,15 +45,17 @@ const PanelBody: React.FC<PanelBodyProps> = ({
   eventId,
   eventName,
   eventStatus,
-  initialType,
+  preset,
   restricted = false,
   defaultAppearance,
   onLockChange,
+  onApplyPreset,
 }) => {
-  const form = useGenerateReportForm({ eventId, initialType, restricted, defaultAppearance });
+  const form = useGenerateReportForm({ eventId, eventName, preset, restricted, defaultAppearance });
   const originOptions = useReportOriginOptions({ eventId, type: form.type, restricted });
 
   const [isScheduleOpen, setIsScheduleOpen] = useState(false);
+  const [isSaveTemplateOpen, setIsSaveTemplateOpen] = useState(false);
   const [generatedReportId, setGeneratedReportId] = useState<string | null>(null);
 
   const { mutate: generate, isPending } = useGenerateReport({
@@ -69,7 +79,7 @@ const PanelBody: React.FC<PanelBodyProps> = ({
   // Ao desmontar (painel fechou), libera o bloqueio do pai.
   useEffect(() => () => onLockChange(false), [onLockChange]);
 
-  const canGenerateNow = eventStatus === "completed";
+  const canGenerateNow = isEventFinished(eventStatus);
   const generateBlockedReason = canGenerateNow
     ? null
     : "A geração manual só fica disponível depois que o evento for encerrado — você ainda pode agendar.";
@@ -88,6 +98,7 @@ const PanelBody: React.FC<PanelBodyProps> = ({
             Configure as opções abaixo para gerar o relatório do evento.
           </p>
         </div>
+        {!restricted && !generatedReportId && <ReportTemplatePickerButton label="Usar modelo" onSelect={onApplyPreset} disabled={isPending} />}
         <IconToggleButton
           icon={LuX}
           iconSize={20}
@@ -167,6 +178,12 @@ const PanelBody: React.FC<PanelBodyProps> = ({
                   onTopNChange={form.setTopN}
                   mandatoryContent={REPORT_TYPE_MANDATORY_CONTENT[form.type]}
                 />
+                {form.canGroupBy && (
+                  <ReportGroupByField
+                    checked={form.groupBy === "discipline"}
+                    onChange={(checked) => form.setGroupBy(checked ? "discipline" : null)}
+                  />
+                )}
               </ReportPanelStep>
 
               <ReportPanelStep step={5} title="Aparência" optional collapsible>
@@ -183,10 +200,14 @@ const PanelBody: React.FC<PanelBodyProps> = ({
             </div>
 
             <ReportPanelFooter
+              title={form.title}
+              onTitleChange={form.setTitle}
+              titlePlaceholder={form.defaultTitle}
               persist={form.persist}
               onPersistChange={form.setPersist}
               restricted={restricted}
               onSchedule={() => setIsScheduleOpen(true)}
+              onSaveAsTemplate={() => setIsSaveTemplateOpen(true)}
               onGenerate={() => generate(form.request)}
               isGenerating={isPending}
               validationMessage={form.validationMessage}
@@ -201,6 +222,8 @@ const PanelBody: React.FC<PanelBodyProps> = ({
               eventName={eventName}
               primaryColor={form.resolvedAppearance.primaryColor || DEFAULT_REPORT_PRIMARY_COLOR}
               logoUrl={form.resolvedAppearance.logoUrl}
+              showLogo={form.resolvedAppearance.showLogo}
+              tableTheme={form.resolvedAppearance.tableTheme}
               blocks={form.blocks}
               selectedBlockIds={form.selectedBlockIds}
               topN={form.topN}
@@ -209,10 +232,17 @@ const PanelBody: React.FC<PanelBodyProps> = ({
         </div>
       )}
 
+      <ReportTemplateFloatingPanel
+        isOpen={isSaveTemplateOpen}
+        onClose={() => setIsSaveTemplateOpen(false)}
+        prefill={{ config: initialFromConfig(form.reportConfig) }}
+      />
+
       <ReportScheduleFloatingPanel
         isOpen={isScheduleOpen}
         onClose={() => setIsScheduleOpen(false)}
         eventId={eventId}
+        eventStatus={eventStatus}
         reportConfig={form.reportConfig}
         onScheduled={() => {
           setIsScheduleOpen(false);
@@ -223,12 +253,16 @@ const PanelBody: React.FC<PanelBodyProps> = ({
   );
 };
 
-// Painel de geração de relatório (RDN Relatórios §8). Floating panel `lg` e
-// não sidebar: o formulário de 5 passos + prévia lado a lado pede ~1000px, e
-// é o padrão do app pra fluxos de criação/configuração (CreateEvent,
-// PublishForm...), com Esc/overlay/bottom-sheet no mobile já resolvidos.
 const GenerateReportFloatingPanel: React.FC<GenerateReportFloatingPanelProps> = (props) => {
   const [isLocked, setIsLocked] = useState(false);
+  // Modelo escolhido dentro do painel; trocar remonta o corpo (o formulário só lê o preset na montagem).
+  const [applied, setApplied] = useState<{ preset?: ReportPreset; version: number }>({ version: 0 });
+  const { isOpen } = props;
+
+  // Cada abertura volta ao preset de quem abriu.
+  useEffect(() => {
+    if (!isOpen) setApplied((current) => (current.preset ? { version: current.version + 1 } : current));
+  }, [isOpen]);
 
   return (
     <BaseFloatingPanel
@@ -239,7 +273,13 @@ const GenerateReportFloatingPanel: React.FC<GenerateReportFloatingPanelProps> = 
       overflow="hidden"
       overlayDismissible={!isLocked}
     >
-      <PanelBody {...props} onLockChange={setIsLocked} />
+      <PanelBody
+        key={applied.version}
+        {...props}
+        preset={applied.preset ?? props.preset}
+        onLockChange={setIsLocked}
+        onApplyPreset={(preset) => setApplied((current) => ({ preset, version: current.version + 1 }))}
+      />
     </BaseFloatingPanel>
   );
 };

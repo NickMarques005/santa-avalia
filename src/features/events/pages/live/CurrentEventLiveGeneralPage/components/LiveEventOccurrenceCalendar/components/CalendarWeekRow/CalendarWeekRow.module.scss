@@ -1,0 +1,147 @@
+@use "../../styles/status.tokens" as *;
+
+.week {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid $cal-border-soft;
+}
+
+.tall .cell {
+  min-height: 140px;
+}
+
+.compact .cell {
+  min-height: 56px;
+}
+
+.compact .dayNumber {
+  color: #94a3b8;
+}
+
+.cell {
+  // permite ao SessionCalendarCard adaptar o layout a largura real da celula (@container cal-cell)
+  container: cal-cell / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.5rem 0.4rem 0.4rem;
+}
+
+.cell + .cell {
+  border-left: 1px solid $cal-border-soft;
+}
+
+.outside .dayNumber {
+  color: #cbd5e1;
+}
+
+.inEvent {
+  background: $cal-event-tint;
+}
+
+.inExtension {
+  background: $cal-extended-tint;
+}
+
+// reserva o espaco da barra (8px + 24px + folga) acima do numero do dia
+.underBar {
+  padding-top: 36px;
+}
+
+.today {
+  background: $cal-today-bg;
+}
+
+.dayNumber {
+  align-self: flex-start;
+  min-width: 1.4rem;
+  padding: 0 0.25rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: $cal-text;
+}
+
+.dayNumber.todayBadge {
+  background: $cal-today-badge;
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+}
+
+.bar {
+  @include surface(0);
+  @include caustics-layers($size: 120px, $opacity: 0.2, $opacity-secondary: 0.12);
+  position: absolute;
+  top: 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  background: linear-gradient(90deg, $cal-navy 0%, #1d6595 55%, #2b92d7 100%);
+  color: #fff;
+  pointer-events: auto;
+}
+
+.barExtension {
+  background: linear-gradient(90deg, $cal-extended-from 0%, $cal-extended-to 100%);
+}
+
+.barStart {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.barEnd {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.barLabel {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  padding: 0 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.barText {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.more {
+  align-self: flex-start;
+  padding: 0.1rem 0.35rem;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: $cal-scheduled-text;
+  cursor: pointer;
+
+  &:hover {
+    background: $cal-scheduled-tint;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $cal-navy;
+    outline-offset: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar::before,
+  .bar::after {
+    animation: none;
+  }
+}

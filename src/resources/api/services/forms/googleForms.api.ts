@@ -4,6 +4,7 @@ import { GOOGLE_ACCESS_TOKEN_HEADER } from "@/resources/google/GoogleFormsConfig
 import { Response } from "@/shared/types/api/response.types";
 import type { Form } from "@/features/form/types/form.types";
 import type { GoogleFormExportResult } from "@/features/google-forms/types/google-export.types";
+import type { GoogleFormImportDraftResult } from "@/features/google-forms/types/google-import.types";
 
 // Função assíncrona pura (não hook) — chamada de dentro de
 // useFormInsertion, que roda fora da árvore de queries do React Query, num
@@ -23,6 +24,24 @@ export async function fetchGoogleFormByIdApi(
   if (!res.data) {
     console.error("[GoogleForms] Resposta sem dados para o form", { formId, res });
     throw new Error(res.error || res.message || "Formulário do Google não encontrado");
+  }
+  return res.data;
+}
+
+// Importa N Google Forms como rascunhos próprios (1 rascunho por form). Tolerante
+// por form, igual à exportação: só rejeita se a requisição inteira falhar.
+export async function importGoogleFormsAsDraftsApi(
+  googleFormIds: string[],
+  googleAccessToken: string
+): Promise<GoogleFormImportDraftResult[]> {
+  const res = await makeRequest<Response<GoogleFormImportDraftResult[]>>({
+    endpoint: GOOGLE_FORMS_ENDPOINTS.IMPORT,
+    method: "POST",
+    data: { formIds: googleFormIds },
+    headers: { [GOOGLE_ACCESS_TOKEN_HEADER]: googleAccessToken },
+  });
+  if (!res.data) {
+    throw new Error(res.error || res.message || "Falha ao importar formulários do Google");
   }
   return res.data;
 }

@@ -6,6 +6,7 @@ import { useMyActivityBehavior } from "./hooks/useMyActivityBehavior";
 import { useMyActivityControls } from "./hooks/useMyActivityControls";
 import { useMyActivityActions } from "./hooks/useMyActivityActions";
 import { useMyActivityResourceNavigation } from "./hooks/useMyActivityResourceNavigation";
+import PageSkeleton from "@/shared/components/feedback/skeleton/page/PageSkeleton";
 import MyActivityHeaderStats from "./components/MyActivityHeaderStats";
 import MyActivityTypeFilterCards from "./components/MyActivityTypeFilterCards";
 import MyActivityControls from "./components/MyActivityControls";
@@ -40,6 +41,7 @@ const MyActivitiesPage: React.FC = () => {
     setAnchorDate,
     startDate,
     endDate,
+    isLoadingStats,
   } = useMyActivityControls();
 
   const {
@@ -105,6 +107,10 @@ const MyActivitiesPage: React.FC = () => {
 
   const hasActiveFilters =
     entityFilter !== "all" || showUnreadOnly || Boolean(debouncedSearch);
+
+  if (isLoadingStats) {
+    return <PageSkeleton stats={4} sections={[72, 48]} content="list" />;
+  }
 
   return (
     <>

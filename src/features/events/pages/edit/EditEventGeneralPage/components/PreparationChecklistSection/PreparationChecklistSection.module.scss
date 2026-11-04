@@ -1,0 +1,27 @@
+.section {
+  width: 100%;
+}
+
+// O grid ocupa toda a altura útil do card e as linhas dividem o espaço igualmente
+// (grid-auto-rows: 1fr) — os cards se esticam em vez de deixar vazio embaixo.
+.body {
+  flex: 1;
+  display: flex;
+  container-type: inline-size;
+}
+
+.grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 0.875rem;
+}
+
+@container (max-width: 520px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+}

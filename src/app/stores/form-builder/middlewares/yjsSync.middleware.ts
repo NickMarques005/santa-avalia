@@ -207,6 +207,8 @@ const YJS_SYNC_ACTION_MAP: Record<string, SyncHandler> = {
   reorderSections: (doc, store) => syncAllSectionOrders(doc, store),
   updateSectionEndAction: (doc, store, args) =>
     syncSectionFields(doc, store, (args as [string])[0]),
+  updateSectionFlow: (doc, store, args) =>
+    syncSectionFields(doc, store, (args as [string])[0]),
   resetAllEndActions: (doc, store) => {
     for (const section of store.sections.sections) {
       syncSectionFields(doc, store, section.id);
@@ -245,6 +247,14 @@ const YJS_SYNC_ACTION_MAP: Record<string, SyncHandler> = {
   addImageAfter: (doc, store, args, result) =>
     syncContent(doc, store, (args as [string])[0], result as string),
   updateImage: (doc, store, args) => {
+    const [sectionId, itemId] = args as [string, string];
+    syncContentFields(doc, store, sectionId, itemId);
+  },
+  addVideo: (doc, store, args, result) =>
+    syncContent(doc, store, (args as [string])[0], result as string),
+  addVideoAfter: (doc, store, args, result) =>
+    syncContent(doc, store, (args as [string])[0], result as string),
+  updateVideo: (doc, store, args) => {
     const [sectionId, itemId] = args as [string, string];
     syncContentFields(doc, store, sectionId, itemId);
   },

@@ -26,7 +26,6 @@ const LivePendingEvaluationsSummary: React.FC<LivePendingEvaluationsSummaryProps
   const parts = [
     notStarted > 0 ? plural(notStarted, "não iniciada", "não iniciadas") : null,
     summary.byStatus.in_progress > 0 ? `${summary.byStatus.in_progress} em andamento` : null,
-    summary.byStatus.paused > 0 ? plural(summary.byStatus.paused, "pausada", "pausadas") : null,
   ].filter((part): part is string => part !== null);
 
   return (

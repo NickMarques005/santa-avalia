@@ -1,0 +1,148 @@
+$banner-blue-dark: #06182c;
+$banner-blue-light: #14628f;
+
+.banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-height: 240px;
+  color: #ffffff;
+  background: linear-gradient(135deg, $banner-blue-dark 0%, $banner-blue-light 100%);
+
+  // garante contraste do texto sobre a ilustração
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, $banner-blue-dark 0%, rgba(6, 24, 44, 0) 60%);
+    pointer-events: none;
+  }
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  max-width: 65%;
+  padding: 1.5rem;
+}
+
+.chip {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 8px rgba(2, 6, 23, 0.4);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.875rem;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.countdownPill {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cta {
+  margin-top: 0.25rem;
+}
+
+@include is-tablet-large-down {
+  .content {
+    max-width: 75%;
+  }
+}
+
+@include is-tablet-small-down {
+  .banner {
+    min-height: 200px;
+  }
+
+  .art {
+    opacity: 0.35;
+  }
+
+  .content {
+    max-width: 100%;
+    padding: 1.125rem;
+  }
+
+  .title {
+    font-size: 1.3rem;
+  }
+
+  .metaItem {
+    font-size: 0.8rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .title {
+    font-size: 1.15rem;
+  }
+}
+
+@include is-mobile-down {
+  .content {
+    width: 100%;
+  }
+
+  .cta {
+    width: 100%;
+  }
+}

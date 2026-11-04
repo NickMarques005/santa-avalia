@@ -53,6 +53,7 @@ const DraggableProjectCard: React.FC<DraggableProjectCardProps> = ({
         headerTrailingSlot={isLaptopDown ? undefined : handle}
         topHandleSlot={isLaptopDown ? handle : undefined}
         isFullyAssigned={isFullyAssigned}
+        defaultExpanded={!isFullyAssigned}
         isEditMode
       />
     </div>

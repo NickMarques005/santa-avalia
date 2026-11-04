@@ -1,6 +1,4 @@
-
-
-.textBody {
+.body {
   display: flex;
   flex-direction: column;
   gap: 0.875rem;
@@ -9,29 +7,16 @@
 .paragraph {
   margin: 0;
   font-size: 0.9375rem;
-  color: #374151;
-  line-height: 1.75;
-  font-weight: 400;
-
-  &:first-child {
-    color: #1f2937;
-    font-weight: 500;
-    font-size: 1rem;
-  }
+  line-height: 1.7;
+  color: #4a4247;
+  overflow-wrap: anywhere;
 }
 
 .emptyState {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  color: #9ca3af;
-  font-size: 1rem;
+  color: #6b6166;
+  font-size: 0.9375rem;
   font-style: italic;
-  padding: 0.5rem 0;
-}
-
-@include is-tablet-small-down {
-  .body {
-    padding: 1rem;
-  }
 }

@@ -1,0 +1,24 @@
+// Todas as variações têm o mesmo tamanho (--activity-avatar-size, definido pela linha)
+.photo,
+.initials,
+.entityIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--activity-avatar-size, 40px);
+  height: var(--activity-avatar-size, 40px);
+  border-radius: 50%;
+}
+
+.photo {
+  object-fit: cover;
+  background: #f3f4f6;
+}
+
+.initials {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(145deg, #e8316f 0%, #a8123f 100%);
+}

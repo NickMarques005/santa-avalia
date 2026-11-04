@@ -16,6 +16,8 @@ export interface DayOccurrences {
   /** YYYY-MM-DD */
   date: string;
   slots: SlotOccurrence[];
+  /** Dia que só existe por causa da prorrogação do evento (não vem de `expandPeriodSlots`). */
+  isExtension?: boolean;
 }
 
 function parseDate(iso: string): Date {

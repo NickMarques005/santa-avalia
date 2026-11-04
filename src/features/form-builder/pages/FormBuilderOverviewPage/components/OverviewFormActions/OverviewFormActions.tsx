@@ -7,6 +7,7 @@ import {
   LuFileCog,
 } from "react-icons/lu";
 import Button from "@/shared/components/controls/toggle/button/Button";
+import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import styles from "./OverviewFormActions.module.scss";
@@ -24,7 +25,7 @@ const OverviewFormActions: React.FC<OverviewFormActionsProps> = ({
   onExport,
   onManageTemplates,
 }) => {
-  const { isMobileLargeDown } = useResponsive();
+  const { isMobileLargeDown, isMobileDown } = useResponsive();
 
   return (
     <div className={styles.actions}>
@@ -40,15 +41,27 @@ const OverviewFormActions: React.FC<OverviewFormActionsProps> = ({
         </Button>
       )}
 
-      <Button
-        variant="filled"
-        scheme="danger"
-        size="md"
-        leftIcon={LuPlus}
-        onClick={onCreateFromScratch}
-      >
-        Criar do Zero
-      </Button>
+      {isMobileDown ? (
+        <IconToggleButton
+          variant="filled"
+          scheme="danger"
+          size="md"
+          radius="pill"
+          icon={LuPlus}
+          ariaLabel="Criar do Zero"
+          onClick={onCreateFromScratch}
+        />
+      ) : (
+        <Button
+          variant="filled"
+          scheme="danger"
+          size="md"
+          leftIcon={LuPlus}
+          onClick={onCreateFromScratch}
+        >
+          Criar do Zero
+        </Button>
+      )}
 
       <ActionDropdown
         iconOnly

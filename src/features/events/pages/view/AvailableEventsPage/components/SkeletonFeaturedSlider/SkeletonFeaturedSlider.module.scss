@@ -21,7 +21,7 @@
 
 .track {
     position: relative;
-    height: clamp(230px, 27vw, 330px);
+    height: clamp(180px, 19vw, 240px);
     overflow: hidden;
     border-radius: 14px;
 }
@@ -152,7 +152,7 @@
 // Telas grandes
 @media (min-width: 1600px) {
     .track {
-        height: clamp(260px, 24vw, 380px);
+        height: clamp(200px, 15vw, 260px);
     }
 
     .cardActive {
@@ -178,7 +178,7 @@
 
 @include is-tablet-down {
     .track {
-        height: clamp(260px, 38vw, 380px);
+        height: clamp(190px, 28vw, 250px);
     }
 
     .cardActive {
@@ -212,7 +212,7 @@
 
 @include is-mobile-large-down {
     .track {
-        height: clamp(250px, 64vw, 360px);
+        height: clamp(200px, 50vw, 260px);
     }
 
     .cardActive {

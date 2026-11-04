@@ -53,6 +53,7 @@ const EventResourceGridCard: React.FC<EventResourceGridCardProps> = ({
         <EventResourceStatusBadge
           label={item.statusLabel}
           variant={item.statusVariant}
+          icon={item.statusIcon}
         />
       )}
 

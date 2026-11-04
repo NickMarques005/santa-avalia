@@ -1,45 +1,90 @@
-import { useCallback, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import styles from "./ReportTemplatesPage.module.scss";
-import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import { mockTemplateReports } from "@/shared/mocks/templateReportsMockData";
-import { LegacyTemplateSortType } from "@/features/templates/types/template-mock-sort.types";
+import { useUser } from "@/app/contexts/global/user/UserContext";
+import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
+import { useTemplateSelection } from "@/features/templates/contexts/TemplateSelectionContext";
+import { useTemplateReportService } from "@/features/templates/hooks/useTemplateReportService";
+import { useReportTemplateActions } from "@/features/templates/hooks/useReportTemplateActions";
+import { getTemplateOwnershipOptions } from "@/features/templates/constants/templateOwnership.options";
+import ReportTemplateFloatingPanel from "@/features/templates/components/report/ReportTemplateFloatingPanel";
 import ReportTemplatesToolbar from "./components/ReportTemplatesToolbar";
-import MobileReportTemplateList from "./components/MobileReportTemplatesList";
 import ReportTemplateGrid from "./components/ReportTemplatesGrid";
+import { useReportTemplateControls } from "./hooks/useReportTemplateControls";
 
-const ReportTemplatesPage = () => {
-  const { isTabletDown } = useResponsive();
-  const [selectedSort, setSelectedSort] =
-    useState<LegacyTemplateSortType>("createdAt");
-  const reportTemplates = mockTemplateReports;
+const PAGE_SIZE = 20;
 
-  const onCreateTemplate = useCallback(() => {
-    console.log("Criar template de relatório");
-  }, []);
+interface ReportTemplatesPageProps {
+  // valor de busca (já debounced) vindo de TemplatesStructure — mesmo padrão de FormTemplatesPage.
+  search?: string;
+}
 
-  const onManageAction = useCallback((value: string) => {
-    console.log("Gerenciar report templates:", value);
-  }, []);
+const ReportTemplatesPage: React.FC<ReportTemplatesPageProps> = ({ search = "" }) => {
+  const { user } = useUser();
+  const isAdmin = user?.role === "administrador";
+  const service = useTemplateReportService();
+  const { selectionMode, reports: reportSelection } = useTemplateSelection();
+  const { handleMenuAction, confirmationProps, editTarget, closeEdit } = useReportTemplateActions();
+
+  const [page, setPage] = useState(1);
+  const { sorter, ownership, reportType, format, isFilterActive, resetFilters } = useReportTemplateControls();
+
+  // Volta pra primeira página sempre que busca/filtro/sort mudam.
+  useEffect(() => {
+    setPage(1);
+  }, [search, sorter.selected, ownership.selected, reportType.selected, format.selected]);
+
+  const templatesQuery = service.useList({
+    page,
+    limit: PAGE_SIZE,
+    search,
+    sort: sorter.selected,
+    ownership: ownership.selected,
+    reportType: reportType.selected === "all" ? undefined : reportType.selected,
+    format: format.selected === "all" ? undefined : format.selected,
+  });
+
+  const templates = templatesQuery.data?.data ?? [];
+  const totalPages = Math.max(1, Math.ceil((templatesQuery.data?.total ?? 0) / PAGE_SIZE));
+  const countAll = templatesQuery.data?.meta?.counts?.all ?? 0;
+  const countMine = templatesQuery.data?.meta?.counts?.mine ?? 0;
+  const ownershipOptions = useMemo(
+    () => getTemplateOwnershipOptions({ all: countAll, mine: countMine }),
+    [countAll, countMine],
+  );
+
+  // O pill de dono tem contagem própria; os demais filtros entram no contador do sheet mobile.
+  const activeFilterCount = [ownership.selected, reportType.selected, format.selected].filter((v) => v !== "all").length;
 
   return (
     <div className={styles.reportTemplatesView}>
       <ReportTemplatesToolbar
-        sort={{
-          selected: selectedSort,
-          onChange: setSelectedSort,
-        }}
-        actions={{
-          onCreateTemplate,
-          onManageAction,
-        }}
+        sort={sorter}
+        ownership={{ ...ownership, options: ownershipOptions }}
+        reportType={reportType}
+        format={format}
+        activeFilterCount={activeFilterCount}
+        onResetFilters={resetFilters}
       />
-      <>
-        {isTabletDown ? (
-          <MobileReportTemplateList reportTemplates={reportTemplates} />
-        ) : (
-          <ReportTemplateGrid reportTemplates={reportTemplates} />
-        )}
-      </>
+
+      <ReportTemplateGrid
+        templates={templates}
+        onMenuAction={handleMenuAction}
+        isLoading={templatesQuery.isLoading || templatesQuery.isFetching}
+        currentUserId={user?.id}
+        isAdmin={isAdmin}
+        currentPage={page}
+        totalPages={totalPages}
+        onPageChange={setPage}
+        selectionMode={selectionMode}
+        selectedIds={reportSelection.selectedIds}
+        onToggleSelect={reportSelection.toggle}
+        isFiltered={isFilterActive || search.trim().length > 0}
+        onClearFilters={resetFilters}
+      />
+
+      <ConfirmationFloatingPanel {...confirmationProps} />
+
+      <ReportTemplateFloatingPanel isOpen={!!editTarget} onClose={closeEdit} template={editTarget} />
     </div>
   );
 };

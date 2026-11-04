@@ -82,6 +82,7 @@ const BuilderClipboardMenuProvider: React.FC<
     (s) => s.addTitleDescription
   );
   const addImage = useFormBuilderStore((s) => s.addImage);
+  const addVideo = useFormBuilderStore((s) => s.addVideo);
 
   const isEditSelected = useFormBuilderStore((s) => s.isEditSelected);
   const selectEditItem = useFormBuilderStore((s) => s.selectEditItem);
@@ -370,6 +371,12 @@ const BuilderClipboardMenuProvider: React.FC<
           }
           break;
 
+        case "add_video":
+          if (targetItem?.type === "section") {
+            addVideo(targetItem.id);
+          }
+          break;
+
         case "select_all":
           selectAllAction();
           break;
@@ -419,6 +426,7 @@ const BuilderClipboardMenuProvider: React.FC<
       addQuestion,
       addTitleDescription,
       addImage,
+      addVideo,
     ]
   );
 

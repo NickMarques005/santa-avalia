@@ -4,8 +4,13 @@ import {
   LuFolder,
   LuUsers,
   LuUserPlus,
+  LuStar,
+  LuDoorOpen,
+  LuRadio,
 } from "react-icons/lu";
-import { FaStar } from "react-icons/fa";
+import CustomBadge from "@/shared/components/primitives/badge/CustomBadge";
+import { APP_EVENT_STATUS_BADGE_CONFIG } from "@/shared/constants/component/event-status.map.labels";
+import clsx from "clsx";
 import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import styles from "./MainFeaturedSliderCard.module.scss";
 import Button from "@/shared/components/controls/toggle/button/Button";
@@ -18,6 +23,8 @@ import {
 } from "@/shared/utils/date/formatDate";
 import type { FeaturedEventItem } from "@/features/events/types/event.item.types";
 import images from "@/shared/utils/ui/images/images";
+import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
+import { isEventFinished } from "@/features/events/types/event.structure.types";
 
 const getDateRangeLabel = (startDate: string, endDate?: string | null) => {
   if (!endDate || endDate === startDate) return formatDateCustom(startDate);
@@ -38,6 +45,7 @@ const MainFeaturedSliderCard = ({
   onRequestJoin,
 }: MainFeaturedSliderCardProps) => {
   const primaryAction = getPrimaryAction(item);
+  const finishedDisplay = getEventStatusDisplay(item.status);
   const fallbackBackground =
     images.generic_images.illustration.featured_event_background;
   const backgroundImage = item.imageUrl || fallbackBackground;
@@ -58,27 +66,59 @@ const MainFeaturedSliderCard = ({
 
       <div className={styles.topRow}>
         <div className={styles.badges}>
+          {/* Mesma estrutura (ícone + rótulo, pílula) pra todos; os de foco
+              (destaque / em andamento) trocam pastel por cor sólida + brilho. */}
           <MuiTooltip title="Em destaque" enterTouchDelay={0}>
-            <span className={styles.featuredBadge}>
-              <FaStar size={12} />
-              <span className={styles.featuredBadgeText}>Em destaque</span>
+            <span className={styles.badgeHolder}>
+              <CustomBadge
+                size="sm"
+                icon={LuStar}
+                label="Em destaque"
+                color="#ffffff"
+                bgColor="linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)"
+                className={clsx(styles.badge, styles.badgeFocus, styles.badgeFeatured)}
+              />
             </span>
           </MuiTooltip>
           {item.isOpenForRegistration && (
             <MuiTooltip title="Inscrições abertas" enterTouchDelay={0}>
-              <span className={styles.openBadge}>
-                <span className={styles.secondaryBadgeDot} />
-                <span className={styles.secondaryBadgeText}>
-                  Inscrições abertas
-                </span>
+              <span className={styles.badgeHolder}>
+                <CustomBadge
+                  size="sm"
+                  icon={LuDoorOpen}
+                  label="Inscrições abertas"
+                  color="#047857"
+                  bgColor="#ecfdf5"
+                  className={styles.badge}
+                />
+              </span>
+            </MuiTooltip>
+          )}
+          {isEventFinished(item.status) && (
+            <MuiTooltip title={finishedDisplay.label} enterTouchDelay={0}>
+              <span className={styles.badgeHolder}>
+                <CustomBadge
+                  size="sm"
+                  icon={finishedDisplay.icon}
+                  label={finishedDisplay.label}
+                  color={APP_EVENT_STATUS_BADGE_CONFIG[item.status].text}
+                  bgColor={APP_EVENT_STATUS_BADGE_CONFIG[item.status].bg}
+                  className={styles.badge}
+                />
               </span>
             </MuiTooltip>
           )}
           {item.status === "in_progress" && (
             <MuiTooltip title="Em andamento" enterTouchDelay={0}>
-              <span className={styles.progressBadge}>
-                <span className={styles.secondaryBadgeDot} />
-                <span className={styles.secondaryBadgeText}>Em andamento</span>
+              <span className={styles.badgeHolder}>
+                <CustomBadge
+                  size="sm"
+                  icon={LuRadio}
+                  label="Em andamento"
+                  color="#ffffff"
+                  bgColor="linear-gradient(135deg, #f97316 0%, #dc2626 100%)"
+                  className={clsx(styles.badge, styles.badgeFocus, styles.badgeLive)}
+                />
               </span>
             </MuiTooltip>
           )}

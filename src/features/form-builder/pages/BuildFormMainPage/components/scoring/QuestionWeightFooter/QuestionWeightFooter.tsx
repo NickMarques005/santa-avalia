@@ -23,6 +23,7 @@ import {
 } from "@/features/form/types/form-question-config.types";
 import { isFormQuestion } from "@/features/form/types/form-content.types";
 import ChoiceWeightsSection from "../sections/ChoiceWeightsSection";
+import { withOtherAsOption } from "@/shared/lib/scoring/rescale";
 import RubricSection from "../sections/RubricSection";
 import GridWeightsSection from "../sections/GridWeightsSection";
 import ScaleScoringInfo from "../sections/ScaleScoringInfo";
@@ -196,7 +197,7 @@ const QuestionWeightFooter: React.FC<QuestionWeightFooterProps> = ({
             sectionId={sectionId}
             questionId={questionId}
             questionType={question.questionType}
-            options={question.options || []}
+            options={withOtherAsOption(question)}
             maxPoints={maxPoints}
             onOpenEditor={handleOpenChoiceWeightsEditor}
           />

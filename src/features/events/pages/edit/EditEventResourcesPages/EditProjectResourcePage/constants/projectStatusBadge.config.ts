@@ -1,6 +1,15 @@
 import { IconType } from "react-icons";
-import { LuCalendarClock, LuFilePen, LuGlobe } from "react-icons/lu";
+import {
+  LuCalendarClock,
+  LuCircleAlert,
+  LuCircleCheck,
+  LuCircleX,
+  LuClipboardList,
+  LuFilePen,
+  LuGlobe,
+} from "react-icons/lu";
 import { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
+import type { ProjectStatus } from "@/features/projects/types/project.types";
 
 interface ProjectStatusBadge {
   label: string;
@@ -14,23 +23,31 @@ export function getProjectPublishBadge(isPublished: boolean): ProjectStatusBadge
     : { label: "Rascunho", variant: "neutral", icon: LuFilePen };
 }
 
-// "Agendado" = publicado + ao menos 1 FormAssignment com sessão designada
-// (ver Project.isScheduled, calculado no backend a partir de
-// ProjectSessionAssignment). NÃO usa mais o antigo enum ProjectStatus
-// (scheduled/in_progress/incomplete/presented/not_presented) — aquele campo
-// é um stub que sempre retorna "scheduled" até `Evaluation` existir de
-// verdade (Tarefa 4); expor essas fases hoje só confundia, já que nenhum
-// projeto nunca cai nelas. Quando Evaluation for implementada, esta função
-// volta a crescer com as demais fases.
-export function getProjectPhaseBadge(
-  project: { isPublished: boolean; isScheduled?: boolean },
-): ProjectStatusBadge | null {
-  if (!project.isPublished || !project.isScheduled) return null;
-  return { label: "Agendado", variant: "neutral", icon: LuCalendarClock };
+// Fase do projeto publicado frente às avaliações (ver Project.status, calculado
+// no backend). Avaliado/incompleto/não avaliado são resultados definitivos e
+// têm prioridade; "Agendado" (Project.isScheduled = publicado + ao menos 1
+// FormAssignment com sessão designada) só aparece enquanto nada foi avaliado.
+const RESULT_BADGES: Partial<Record<ProjectStatus, ProjectStatusBadge>> = {
+  evaluated: { label: "Avaliado", variant: "success", icon: LuCircleCheck },
+  incomplete: { label: "Incompleto", variant: "warning", icon: LuCircleAlert },
+  not_evaluated: { label: "Não avaliado", variant: "danger", icon: LuCircleX },
+  in_progress: { label: "Em avaliação", variant: "info", icon: LuClipboardList },
+};
+
+interface ProjectPhaseSource {
+  isPublished: boolean;
+  isScheduled?: boolean;
+  status?: ProjectStatus;
 }
 
-export function getProjectStatusBadge(
-  project: { isPublished: boolean; isScheduled?: boolean },
-): ProjectStatusBadge {
+export function getProjectPhaseBadge(project: ProjectPhaseSource): ProjectStatusBadge | null {
+  if (!project.isPublished) return null;
+  const result = project.status ? RESULT_BADGES[project.status] : undefined;
+  if (result) return result;
+  if (!project.isScheduled) return null;
+  return { label: "Agendado", variant: "info", icon: LuCalendarClock };
+}
+
+export function getProjectStatusBadge(project: ProjectPhaseSource): ProjectStatusBadge {
   return getProjectPhaseBadge(project) ?? getProjectPublishBadge(project.isPublished);
 }

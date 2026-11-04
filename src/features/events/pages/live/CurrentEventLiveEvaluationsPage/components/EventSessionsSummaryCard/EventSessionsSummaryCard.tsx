@@ -1,10 +1,12 @@
 import React, { useMemo } from "react";
 import clsx from "clsx";
 import { useNavigate } from "react-router-dom";
-import { TbBroadcast, TbCalendarEvent, TbChevronRight, TbMapPin } from "react-icons/tb";
+import { TbCalendarEvent, TbChevronRight, TbMapPin } from "react-icons/tb";
+import { LuArrowRight } from "react-icons/lu";
+import { FaFire } from "react-icons/fa6";
 import styles from "./EventSessionsSummaryCard.module.scss";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
-import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteCurrentEventLivePaths } from "@/shared/constants/paths/app/event/currentEventLivePaths";
 import { occurrenceDistanceFromNow } from "@/features/events/helpers/live/occurrenceTemporalState";
 import { formatLiveTimeRange } from "@/features/events/helpers/live/formatLiveClock";
@@ -24,7 +26,7 @@ const TEMPORAL_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const TEMPORAL_ICON: Record<string, React.ComponentType<{ size?: number }>> = {
-  active: TbBroadcast,
+  active: FaFire,
   future: TbCalendarEvent,
   ended: TbCalendarEvent,
 };
@@ -45,7 +47,6 @@ const EventSessionsSummaryCard: React.FC<EventSessionsSummaryCardProps> = ({
   maxItems = 4,
 }) => {
   const navigate = useNavigate();
-  const { navigateToEventLiveSub } = useEventNavigation();
 
   const sortedGroups = useMemo(() => {
     const now = new Date();
@@ -60,16 +61,6 @@ const EventSessionsSummaryCard: React.FC<EventSessionsSummaryCardProps> = ({
       icon={TbCalendarEvent}
       iconSize={18}
       className={styles.card}
-      headerRight={
-        <button
-          type="button"
-          className={styles.viewAllButton}
-          onClick={() => navigateToEventLiveSub(eventId, "SESSIONS")}
-        >
-          Ver todas
-          <TbChevronRight size={14} />
-        </button>
-      }
     >
       {isLoading ? (
         <ul className={styles.list} aria-busy="true">
@@ -112,19 +103,11 @@ const EventSessionsSummaryCard: React.FC<EventSessionsSummaryCardProps> = ({
               <li key={group.occurrence.id}>
                 <button
                   type="button"
-                  className={styles.row}
+                  className={clsx(styles.row, isActive && styles.rowActive)}
                   onClick={() => navigate(buildSessionsPathWithFocus(eventId, group.occurrence.id))}
                 >
-                  <span
-                    className={clsx(styles.timelineBar, isActive && styles.timelineBarActive)}
-                    aria-hidden="true"
-                  />
-
-                  <span
-                    className={clsx(styles.iconCircle, styles[`icon-${group.temporalState}`])}
-                    aria-hidden="true"
-                  >
-                    <TemporalIcon size={18} />
+                  <span className={clsx(styles.iconWrap, styles[`icon-${group.temporalState}`])} aria-hidden="true">
+                    <TemporalIcon size={24} />
                   </span>
 
                   <div className={styles.content}>
@@ -138,7 +121,7 @@ const EventSessionsSummaryCard: React.FC<EventSessionsSummaryCardProps> = ({
                       {group.occurrence.meta?.location && (
                         <>
                           <span className={styles.metaDivider}>·</span>
-                          <TbMapPin size={12} />
+                          <TbMapPin size={14} />
                           {group.occurrence.meta.location}
                         </>
                       )}
@@ -149,12 +132,24 @@ const EventSessionsSummaryCard: React.FC<EventSessionsSummaryCardProps> = ({
                     </span>
                   </div>
 
-                  <TbChevronRight size={16} className={styles.chevron} aria-hidden="true" />
+                  <TbChevronRight size={18} className={styles.chevron} aria-hidden="true" />
                 </button>
               </li>
             );
           })}
         </ul>
+      )}
+
+      {!isLoading && sortedGroups.length > 0 && (
+        <ButtonLink
+          to={CompleteCurrentEventLivePaths.SESSIONS.replace(":id", encodeURIComponent(eventId))}
+          variant="outline"
+          scheme="primary"
+          rightIcon={LuArrowRight}
+          className={styles.viewAllLink}
+        >
+          Ver todas as sessões
+        </ButtonLink>
       )}
     </PageSectionCard>
   );

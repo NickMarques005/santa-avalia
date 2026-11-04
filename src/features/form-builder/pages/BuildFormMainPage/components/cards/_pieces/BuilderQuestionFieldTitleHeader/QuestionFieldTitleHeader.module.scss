@@ -74,6 +74,7 @@
   padding: 10px 0 !important;
   border-radius: 0 !important;
   min-height: $control-height;
+  line-height: 1.4;
 
   &::placeholder {
     color: #9aa0a6;
@@ -130,6 +131,7 @@
 }
 
 .descriptionInput {
+  line-height: 1.4;
   padding: 0 0 6px 0 !important;
   transition: border-color 0.12s ease, box-shadow 0.12s ease !important;
   border-radius: 0 !important;
@@ -190,8 +192,10 @@
     font-size: 15px;
   }
 
+  // !important: o AutoExpandTextarea aplica font-size inline (16px), que venceria o media query
+  // e deixaria o input maior que o .titleText.
   .titleInput {
-    font-size: 15px;
+    font-size: 15px !important;
   }
 }
 

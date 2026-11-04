@@ -1,0 +1,17 @@
+// Barra de destaque lateral (mensagens, avisos, callouts): pílula recuada da borda, no lugar do `border-left`.
+// O container precisa reservar o espaço no `padding-left` (≥ $edge + $width + respiro).
+@mixin accent-bar($color: currentColor, $width: 4px, $inset: 0.75rem, $edge: 0.7rem) {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: $inset;
+    bottom: $inset;
+    left: $edge;
+    width: $width;
+    border-radius: $width;
+    background: $color;
+    pointer-events: none;
+  }
+}

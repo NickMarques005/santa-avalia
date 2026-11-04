@@ -27,6 +27,13 @@ import {
   FilterControls,
   SearchInputControls,
 } from "@/shared/types/controls/control.types";
+import FilterSheet, {
+  FilterSheetSection,
+  FilterSheetSelect,
+  FilterSheetTrigger,
+} from "@/shared/components/composition/control/FilterSheet";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { useSimpleToggle } from "@/shared/hooks/toggle/useSimpleToggle";
 import styles from "./EventDisciplineControls.module.scss";
 
 interface EventDisciplineControlsProps {
@@ -53,96 +60,168 @@ const EventDisciplineControls: React.FC<EventDisciplineControlsProps> = ({
   onClearSelection,
   onBulkDelete,
   canDelete,
-}) => (
-  <div className={styles.controls}>
-    <div className={styles.toolbar}>
-      <div className={styles.toolbarLeft}>
+}) => {
+  const { isMobileLargeDown } = useResponsive();
+  const filterSheet = useSimpleToggle(false);
+
+  const extras = (
+    <>
+      {academicResponsibleFilterControls.selected === "missing" && (
+        <div className={styles.activeFiltersRow}>
+          <BasePillCard
+            label={DISCIPLINE_ACADEMIC_RESPONSIBLE_FILTER_LABEL.missing}
+            icon={<LuUserX size={14} />}
+            background="#ffe5e5"
+            color="#de1212"
+            onCancel={() => academicResponsibleFilterControls.onChange("all")}
+          />
+        </div>
+      )}
+
+      {selectedCount > 0 && (
+        <div className={styles.selectRow}>
+          <div className={styles.selectionSummary}>
+            <span className={styles.selectionCount}>
+              {selectedCount} selecionado{selectedCount === 1 ? "" : "s"}
+            </span>
+            {canDelete && (
+              <Button
+                variant="filled"
+                scheme="danger"
+                size="sm"
+                leftIcon={TbTrash}
+                onClick={onBulkDelete}
+              >
+                Excluir ({selectedCount})
+              </Button>
+            )}
+            <Button
+              variant="glass"
+              scheme="primary"
+              size="sm"
+              rightIcon={TiDelete}
+              onClick={onClearSelection}
+            >
+              Cancelar
+            </Button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+
+  if (isMobileLargeDown) {
+    // Só busca e contagem ficam à mostra; filtros e ordenação vão para o sheet
+    const filters = [typeFilterControls, linkageFilterControls];
+    const activeFilterCount = filters.filter((c) => c.selected !== "all").length;
+
+    return (
+      <div className={styles.controls}>
         <SearchDynamicInputField
           value={searchControls.search}
           onChange={searchControls.onSearchChange}
           placeholder="Buscar disciplinas..."
           inputSize="md"
           variant="filled"
-          className={styles.searchField}
+          className={styles.searchFieldMobile}
         />
 
-        <SelectDropdown
-          options={disciplineTypeFilterOptions}
-          selected={typeFilterControls.selected}
-          onChange={withDefinedOnly(typeFilterControls.onChange)}
-          placeholder="Tipo"
-          size="md"
-          variant="none"
-        />
-
-        <SelectDropdown
-          options={disciplineLinkageFilterOptions}
-          selected={linkageFilterControls.selected}
-          onChange={withDefinedOnly(linkageFilterControls.onChange)}
-          placeholder="Vinculação"
-          size="md"
-          variant="none"
-        />
-
-        <SelectDropdown
-          options={disciplineSorterOptions}
-          selected={sorterControls.selected}
-          onChange={withDefinedOnly(sorterControls.onChange)}
-          placeholder="Ordenar"
-          size="md"
-          variant="none"
-        />
-      </div>
-
-      <div className={styles.toolbarRight}>
-        <span className={styles.totalCount}>
-          {totalCount} disciplina{totalCount === 1 ? "" : "s"}
-        </span>
-      </div>
-    </div>
-
-    {academicResponsibleFilterControls.selected === "missing" && (
-      <div className={styles.activeFiltersRow}>
-        <BasePillCard
-          label={DISCIPLINE_ACADEMIC_RESPONSIBLE_FILTER_LABEL.missing}
-          icon={<LuUserX size={14} />}
-          background="#ffe5e5"
-          color="#de1212"
-          onCancel={() => academicResponsibleFilterControls.onChange("all")}
-        />
-      </div>
-    )}
-
-    {selectedCount > 0 && (
-      <div className={styles.selectRow}>
-        <div className={styles.selectionSummary}>
-          <span className={styles.selectionCount}>
-            {selectedCount} selecionado{selectedCount === 1 ? "" : "s"}
+        <div className={styles.mobileActions}>
+          <FilterSheetTrigger
+            onOpen={filterSheet.open}
+            activeCount={activeFilterCount}
+          />
+          <span className={styles.totalCount}>
+            {totalCount} disciplina{totalCount === 1 ? "" : "s"}
           </span>
-          {canDelete && (
-            <Button
-              variant="filled"
-              scheme="danger"
-              size="sm"
-              leftIcon={TbTrash}
-              onClick={onBulkDelete}
-            >
-              Excluir ({selectedCount})
-            </Button>
-          )}
-          <Button
-            variant="glass"
-            scheme="primary"
-            size="sm"
-            rightIcon={TiDelete}
-            onClick={onClearSelection}
-          >
-            Cancelar
-          </Button>
+        </div>
+
+        <FilterSheet
+          subject="Disciplinas"
+          open={filterSheet.isOpen}
+          onClose={filterSheet.close}
+          onReset={() => filters.forEach((c) => c.reset?.())}
+          resetDisabled={activeFilterCount === 0}
+        >
+          <FilterSheetSection title="Tipo">
+            <FilterSheetSelect
+              options={disciplineTypeFilterOptions}
+              selected={typeFilterControls.selected}
+              onChange={withDefinedOnly(typeFilterControls.onChange)}
+            />
+          </FilterSheetSection>
+          <FilterSheetSection title="Vinculação">
+            <FilterSheetSelect
+              options={disciplineLinkageFilterOptions}
+              selected={linkageFilterControls.selected}
+              onChange={withDefinedOnly(linkageFilterControls.onChange)}
+            />
+          </FilterSheetSection>
+          <FilterSheetSection title="Ordenar por">
+            <FilterSheetSelect
+              options={disciplineSorterOptions}
+              selected={sorterControls.selected}
+              onChange={withDefinedOnly(sorterControls.onChange)}
+            />
+          </FilterSheetSection>
+        </FilterSheet>
+
+        {extras}
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.controls}>
+      <div className={styles.toolbar}>
+        <div className={styles.toolbarLeft}>
+          <SearchDynamicInputField
+            value={searchControls.search}
+            onChange={searchControls.onSearchChange}
+            placeholder="Buscar disciplinas..."
+            inputSize="md"
+            variant="filled"
+            className={styles.searchField}
+          />
+
+          <SelectDropdown
+            options={disciplineTypeFilterOptions}
+            selected={typeFilterControls.selected}
+            onChange={withDefinedOnly(typeFilterControls.onChange)}
+            placeholder="Tipo"
+            size="md"
+            variant="none"
+          />
+
+          <SelectDropdown
+            options={disciplineLinkageFilterOptions}
+            selected={linkageFilterControls.selected}
+            onChange={withDefinedOnly(linkageFilterControls.onChange)}
+            placeholder="Vinculação"
+            size="md"
+            variant="none"
+          />
+
+          <SelectDropdown
+            options={disciplineSorterOptions}
+            selected={sorterControls.selected}
+            onChange={withDefinedOnly(sorterControls.onChange)}
+            placeholder="Ordenar"
+            size="md"
+            variant="none"
+          />
+        </div>
+
+        <div className={styles.toolbarRight}>
+          <span className={styles.totalCount}>
+            {totalCount} disciplina{totalCount === 1 ? "" : "s"}
+          </span>
         </div>
       </div>
-    )}
-  </div>
-);
+
+      {extras}
+    </div>
+  );
+};
 
 export default EventDisciplineControls;

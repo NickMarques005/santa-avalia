@@ -9,7 +9,8 @@ import styles from "./HoverRevealWrapper.module.scss";
 // revelado abre um portal (ex: ActionDropdown), já que o mouse pode sair
 // da área do wrapper enquanto o portal continua aberto, mas o trigger
 // segue focado (:focus-within permanece verdadeiro). Em telas sem hover
-// real (useCanHover) o slot fica sempre visível. `visible` força a
+// real (useCanHover) o slot fica sempre visível. Quando o wrapper cobre só parte do card (ex.: a capa), marque a raiz do
+// card com `data-hover-reveal-root` para o slot aparecer no hover do card inteiro. `visible` força a
 // exibição quando isso não for suficiente (ex: manter visível enquanto um
 // dropdown interno está aberto, via onOpenChange do dropdown).
 const HoverRevealWrapper: React.FC<HoverRevealWrapperProps> = ({

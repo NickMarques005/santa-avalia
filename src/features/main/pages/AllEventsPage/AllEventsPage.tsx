@@ -1,92 +1,62 @@
-import React, { useMemo } from "react";
+import React from "react";
 import styles from "./AllEventsPage.module.scss";
 import AppRouteBreadcrumb from "@/shared/components/navigation/breadcrumb/AppRouteBreadcrumb";
 import AllEventsControls from "./components/AllEventsControls/AllEventsControls";
 import AllEventsGrid from "./components/AllEventsGrid/AllEventsGrid";
 import { useAllEventsFilters } from "./hooks/useAllEventsFilters";
 import { useAllEventsSearch } from "./hooks/useAllEventsSearch";
-import { useAllEventsPagination } from "./hooks/useAllEventsPagination";
-import { PublicEventItem } from "@/features/events/types/event.item.types";
 import {
-  mockInProgressEvents,
-  mockUpcomingEvents,
-  mockCompletedPublicEvents,
-} from "@/shared/mocks/publicEventsMockData";
+  ITEMS_PER_PAGE,
+  useAllEventsPageParam,
+  useAllEventsPagination,
+} from "./hooks/useAllEventsPagination";
+import { usePublicEventsList } from "@/features/events/services/public";
+import type { PublicEventStatusFilter } from "@/features/events/types/event-controls.types";
+import { usePageTitle } from "@/shared/hooks/ui/usePageTitle";
 import { LuCalendarDays } from "react-icons/lu";
 
-const ALL_PUBLIC_EVENTS: PublicEventItem[] = [
-  ...mockInProgressEvents,
-  ...mockUpcomingEvents,
-  ...mockCompletedPublicEvents,
-];
+const PAGE_TITLE_MAP: Record<PublicEventStatusFilter, string> = {
+  all: "Explorar Eventos",
+  in_progress: "Eventos em Andamento",
+  upcoming: "Próximos Eventos",
+  completed: "Eventos Concluídos",
+};
 
-function getEventDate(event: PublicEventItem): Date {
-  if (event.startDate) {
-    const d = new Date(event.startDate);
-    if (!isNaN(d.getTime())) return d;
-  }
-  return new Date(0);
-}
+const PAGE_DESCRIPTION_MAP: Record<PublicEventStatusFilter, string> = {
+  all: "Encontre eventos acadêmicos, hackathons e muito mais.",
+  in_progress: "Eventos acontecendo agora.",
+  upcoming: "Confira o que está por vir.",
+  completed: "Veja os eventos que já aconteceram.",
+};
 
 const AllEventsPage: React.FC = () => {
   // Todos os hooks lêem/escrevem diretamente na URL — sem estado local
   const { statusFilter, sortBy, handleStatusChange, handleSortChange } =
     useAllEventsFilters();
 
-  const { searchQuery, handleSearchChange, applySearch } =
+  const { searchQuery, appliedSearch, handleSearchChange } =
     useAllEventsSearch();
 
-  // Pipeline local: filtro → busca → ordenação
-  // Quando migrar para API, este useMemo some e os params vão direto para o fetch
-  const processedEvents = useMemo(() => {
-    let events = [...ALL_PUBLIC_EVENTS];
+  const page = useAllEventsPageParam();
 
-    if (statusFilter !== "all") {
-      events = events.filter((e) => e.status === statusFilter);
-    }
+  // Filtro, busca (sem acento), ordenação e paginação são todos do backend (`GET public/events`).
+  // `isPending` (e não `isLoading`): a query só dispara depois da sessão global resolver (`usePublicQueryScope`).
+  const { data, isPending, isFetching, isError, error, refetch } = usePublicEventsList({
+    page,
+    limit: ITEMS_PER_PAGE,
+    search: appliedSearch,
+    status: statusFilter,
+    sort: sortBy,
+  });
 
-    events = applySearch(events);
+  const events = data?.data ?? [];
+  const total = data?.total;
 
-    switch (sortBy) {
-      case "dateAsc":
-        events.sort((a, b) => getEventDate(a).getTime() - getEventDate(b).getTime());
-        break;
-      case "dateDesc":
-        events.sort((a, b) => getEventDate(b).getTime() - getEventDate(a).getTime());
-        break;
-      case "nameAsc":
-        events.sort((a, b) => a.name.localeCompare(b.name));
-        break;
-      case "nameDesc":
-        events.sort((a, b) => b.name.localeCompare(a.name));
-        break;
-      case "members":
-        events.sort((a, b) => (b.memberCount ?? 0) - (a.memberCount ?? 0));
-        break;
-    }
+  const { currentPage, totalPages, handlePageChange } = useAllEventsPagination(total);
 
-    return events;
-  }, [statusFilter, sortBy, applySearch]);
+  const isSearchActive = appliedSearch.trim().length > 0;
 
-  // Paginação — currentPage vem da URL (?page=N), resetPage não existe mais
-  const { currentPage, totalPages, paginatedEvents, handlePageChange } =
-    useAllEventsPagination(processedEvents);
-
-  const isSearchActive = searchQuery.trim().length > 0;
-
-  const PAGE_TITLE_MAP: Record<typeof statusFilter, string> = {
-    all: "Explorar Eventos",
-    in_progress: "Eventos em Andamento",
-    upcoming: "Próximos Eventos",
-    completed: "Eventos Concluídos",
-  };
-
-  const PAGE_DESCRIPTION_MAP: Record<typeof statusFilter, string> = {
-    all: "Encontre eventos acadêmicos, hackathons e muito mais.",
-    in_progress: "Eventos acontecendo agora.",
-    upcoming: "Confira o que está por vir.",
-    completed: "Veja os eventos que já aconteceram.",
-  };
+  usePageTitle(PAGE_TITLE_MAP[statusFilter]);
 
   return (
     <div className={styles.mainContainer}>
@@ -105,10 +75,12 @@ const AllEventsPage: React.FC = () => {
               <h1 className={styles.title}>{PAGE_TITLE_MAP[statusFilter]}</h1>
               <p className={styles.description}>{PAGE_DESCRIPTION_MAP[statusFilter]}</p>
             </div>
-            <span className={styles.eventCount}>
-              <LuCalendarDays className={styles.icon} />
-              {processedEvents.length} evento{processedEvents.length !== 1 ? "s" : ""} encontrado{processedEvents.length !== 1 ? "s" : ""}
-            </span>
+            {total !== undefined && (
+              <span className={styles.eventCount}>
+                <LuCalendarDays className={styles.icon} />
+                {total} evento{total !== 1 ? "s" : ""} encontrado{total !== 1 ? "s" : ""}
+              </span>
+            )}
           </div>
 
           <div className={styles.controlsBox}>
@@ -127,7 +99,12 @@ const AllEventsPage: React.FC = () => {
       <div className={styles.content}>
         <div className={styles.contentGridBox}>
           <AllEventsGrid
-            events={paginatedEvents}
+            events={events}
+            isLoading={isPending}
+            isFetching={isFetching}
+            isError={isError}
+            error={error}
+            onRetry={() => refetch()}
             currentPage={currentPage}
             totalPages={totalPages}
             onPageChange={handlePageChange}

@@ -1,27 +1,24 @@
 # Introdução a Projetos
 
-Projetos são os trabalhos submetidos pelos participantes em um evento. Eles são o objeto central do processo de avaliação — tudo no Santa Avalia gira em torno de receber, organizar e avaliar projetos com qualidade.
+Projetos são os trabalhos avaliados em um evento. Tudo no Santa Avalia gira em torno de organizá-los, vinculá-los a formulários e avaliá-los.
 
 ## O que é um projeto
 
-Um projeto representa o trabalho de um participante ou equipe inscrito em um evento. Cada projeto:
+Cada projeto tem nome, descrição e imagem (os dois últimos opcionais), uma **equipe** de integrantes, zero, uma ou várias **disciplinas** do evento e **formulários de avaliação** vinculados, cada um com seus avaliadores e seu peso.
 
-- Pertence a uma disciplina do evento
-- Tem uma equipe de um ou mais integrantes
-- Pode ter imagens, documentos e links anexados
-- Recebe avaliações baseadas no formulário do evento
+## Quem cadastra
 
-## Como os projetos chegam ao sistema
+Quem cadastra os projetos é a **equipe do evento**. Não existe formulário de inscrição público: a área pública apenas **exibe** os projetos já publicados. Veja [Submissão de Projetos](/documentacao/projetos/submissao).
 
-Os projetos são submetidos pelos próprios participantes durante o período de inscrições do evento, por meio da página pública do evento. O Gerente também pode submeter projetos manualmente em nome de equipes, se necessário.
+## Estado do projeto
 
-## Visualizando os projetos do evento
+O estado combina dois eixos:
 
-O Gerente acessa todos os projetos em **Evento → Projetos**. A listagem pode ser filtrada por disciplina, status da avaliação e outros critérios.
+- **Publicação:** **Rascunho** ou **Publicado**. Só projetos publicados são avaliados e aparecem na área pública.
+- **Andamento** (só para publicados): **Agendado**, **Em avaliação**, **Avaliado**, **Incompleto** ou **Não avaliado**. Veja [Acompanhamento](/documentacao/projetos/acompanhamento).
 
 ## Próximos passos
 
-- [Submissão de Projetos](/documentacao/projetos/submissao) — como o processo de submissão funciona
-- [Equipe do Projeto](/documentacao/projetos/equipe) — como os integrantes são gerenciados
-- [Disciplinas do Projeto](/documentacao/projetos/disciplinas) — como projetos se relacionam com disciplinas
+- [Submissão de Projetos](/documentacao/projetos/submissao) — cadastro, publicação e demais ações
+- [Equipe do Projeto](/documentacao/projetos/equipe) — integrantes e conflito de interesse
 - [Acompanhamento](/documentacao/projetos/acompanhamento) — como monitorar o estado dos projetos

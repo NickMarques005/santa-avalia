@@ -22,12 +22,18 @@ const ResponseDateField: React.FC<ResponseDateFieldProps> = ({
   };
 
   return (
-    <div className={clsx(styles.fieldWrapper, className)}>
+    <div
+      className={clsx(
+        styles.fieldWrapper,
+        readOnly && styles.readOnly,
+        className,
+      )}
+    >
       <StandaloneMuiDatePicker
         value={dateValue}
         onChange={handleChange}
         placeholder={config.placeholder || "Selecione uma data"}
-        disabled={readOnly}
+        readOnly={readOnly}
         textFieldSx={{
           // Estilos customizados do MUI
           "& .MuiOutlinedInput-root": {
@@ -48,8 +54,11 @@ const ResponseDateField: React.FC<ResponseDateFieldProps> = ({
             },
 
             "&.Mui-focused fieldset": {
-              borderColor:
-                showValidation && validationError ? "#d93025" : "#1976d2",
+              borderColor: readOnly
+                ? "#e0e0e0"
+                : showValidation && validationError
+                  ? "#d93025"
+                  : "#1976d2",
               borderWidth: "1px",
             },
 
@@ -65,7 +74,7 @@ const ResponseDateField: React.FC<ResponseDateFieldProps> = ({
           "& .MuiInputBase-input": {
             padding: "10px 12px",
             fontSize: "14px",
-            color: readOnly ? "#5f6368" : "#202124",
+            color: "#202124",
 
             "&::placeholder": {
               color: "#9aa0a6",

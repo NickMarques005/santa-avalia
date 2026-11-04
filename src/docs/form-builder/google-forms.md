@@ -1,30 +1,8 @@
 # Google Forms
 
-Importe a estrutura de um formulário criado no Google Forms para o Form Builder.
+O Santa Avalia conversa com o Google Forms nos dois sentidos: você pode **trazer** formulários que já criou lá e **enviar** formulários criados aqui.
 
-## O que é importado
+- [Importar do Google Forms](/documentacao/form-builder/google-forms/importacao)
+- [Exportar para o Google Forms](/documentacao/form-builder/google-forms/exportacao)
 
-| Google Forms | Form Builder |
-|---|---|
-| Resposta curta | Texto curto |
-| Parágrafo | Texto longo |
-| Múltipla escolha | Seleção única |
-| Caixas de seleção | Seleção múltipla |
-| Lista suspensa | Lista suspensa |
-| Escala linear | Escala |
-
-## Como importar
-
-1. No Google Forms, exporte como **.xlsx** ou copie o link do formulário público
-2. No Form Builder, clique em **Importar → Google Forms**
-3. Cole o link ou faça upload do arquivo
-4. Revise os campos convertidos
-5. Salve o formulário
-
-## Limitações
-
-- Campos de upload de arquivo não são importados
-- Lógica condicional não é suportada
-- Imagens e vídeos não são transferidos
-
-O formulário importado chega como **rascunho** — revise e faça o preview antes de publicar.
+Nos dois casos é preciso **conectar sua conta Google**: o Santa Avalia só acessa o que você autorizar, e você pode desconectar quando quiser. Os formatos não são idênticos, então alguns recursos são convertidos ou simplificados; cada página lista o que muda.

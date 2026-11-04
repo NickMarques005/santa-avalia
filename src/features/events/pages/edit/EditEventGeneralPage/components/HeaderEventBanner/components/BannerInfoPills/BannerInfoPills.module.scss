@@ -1,0 +1,52 @@
+.pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.5rem 0.875rem;
+  border-radius: 10px;
+  background: rgba(60, 6, 28, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.text {
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@include is-tablet-small-down {
+  .pills {
+    gap: 0.5rem;
+  }
+
+  .pill {
+    padding: 0.4rem 0.7rem;
+  }
+
+  .text {
+    font-size: 0.8rem;
+  }
+}

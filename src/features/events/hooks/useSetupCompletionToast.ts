@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useTaskToast } from "@/shared/hooks/toast/useTaskToast";
+import { useResourceToast } from "@/shared/hooks/toast/useResourceToast";
 import type { EventPublishReadinessCheck } from "@/features/events/types/event.readiness.types";
 
 export interface UseSetupCompletionToastParams {
@@ -21,13 +21,13 @@ export function useSetupCompletionToast({
   isReady,
   enabled,
 }: UseSetupCompletionToastParams) {
-  const { setupStepCompleted, setupStepsCompleted, setupCompleted } = useTaskToast();
+  const { success } = useResourceToast();
 
-  // useTaskToast recria as funções a cada render — o efeito lê sempre as mais recentes sem
-  // depender delas (senão re-executaria a cada render).
-  const toastsRef = useRef({ setupStepCompleted, setupStepsCompleted, setupCompleted });
+  // useResourceToast recria as funções a cada render — o efeito lê sempre a mais recente sem
+  // depender dela (senão re-executaria a cada render).
+  const successRef = useRef(success);
   useEffect(() => {
-    toastsRef.current = { setupStepCompleted, setupStepsCompleted, setupCompleted };
+    successRef.current = success;
   });
 
   const baselineRef = useRef<{ eventId: string; satisfied: Map<string, boolean> } | null>(null);
@@ -49,10 +49,21 @@ export function useSetupCompletionToast({
     const newlyDone = checks.filter((c) => c.satisfied && previous.satisfied.get(c.key) === false);
     if (newlyDone.length === 0) return;
 
-    const toasts = toastsRef.current;
-    if (checks.every((c) => c.satisfied)) toasts.setupCompleted();
-    else if (newlyDone.length === 1) toasts.setupStepCompleted(newlyDone[0].label);
-    else toasts.setupStepsCompleted(newlyDone.length);
+    // Toast padrão (resourceToastService), não o das conquistas (marcos/fases do progresso).
+    const notify = successRef.current;
+    if (checks.every((c) => c.satisfied)) {
+      notify({
+        title: "Setup do evento completo",
+        message: "Todos os requisitos foram atendidos — o evento está pronto para ser publicado.",
+      });
+    } else if (newlyDone.length === 1) {
+      notify({ title: "Etapa do setup concluída", message: newlyDone[0].label });
+    } else {
+      notify({
+        title: "Etapas do setup concluídas",
+        message: `${newlyDone.length} requisitos do setup foram atendidos.`,
+      });
+    }
   }, [eventId, enabled, isReady, checks]);
 }
 

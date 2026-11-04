@@ -1,7 +1,7 @@
-import { FormattedEvaluation } from "@/features/evaluations/types/evaluation.types";
+import type { BaseEvaluationItem } from "@/features/evaluations/types/evaluation.item.types";
 
 export interface DefaultEvaluationGridCardProps {
-  evaluation: FormattedEvaluation;
+  evaluation: BaseEvaluationItem;
   className?: string;
   onToggleMenu: () => void;
   isMenuOpen: boolean;

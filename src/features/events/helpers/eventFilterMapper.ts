@@ -50,6 +50,7 @@ export const LIFECYCLE_TO_STATUSES: Record<
 > = {
   upcoming: ["upcoming"],
   inProgress: ["in_progress"],
+  closed: ["closed"],
   completed: ["completed"],
   cancelled: ["cancelled"],
 };

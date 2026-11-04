@@ -7,11 +7,17 @@ import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import DefaultControlRow from "@/shared/components/composition/row/DefaultControlRow";
 import ToggleGroup from "@/shared/components/controls/toggle/group/ToggleGroup";
 import PillFilterGroup from "@/shared/components/filter/PillFilterGroup";
+import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { CompleteAdminManageEventPaths } from "@/shared/constants/paths/app/admin/adminPaths";
-import { LuArchive, LuArchiveRestore, LuEllipsisVertical } from "react-icons/lu";
+import {
+  LuArchive,
+  LuArchiveRestore,
+  LuEllipsisVertical,
+  LuListFilter,
+} from "react-icons/lu";
 import { TbTrash } from "react-icons/tb";
 import { PiSelectionBold, PiSelectionSlashBold } from "react-icons/pi";
 
@@ -75,6 +81,7 @@ const ManageEventsControls: React.FC<ManageEventsControlsProps> = ({
             value={viewMode}
             onChange={onViewModeChange}
             variant="square"
+            scheme="admin"
           />
 
           {/* Ações de lote — visíveis apenas no selectionMode com ao menos 1 item */}
@@ -152,11 +159,14 @@ const ManageEventsControls: React.FC<ManageEventsControlsProps> = ({
             showIcons
             iconSize={16}
           />
-          <PillFilterGroup
+          <SelectDropdown
             options={statusCategories}
             selected={statusFilter}
             onChange={onStatusChange}
-            variant="default"
+            icon={LuListFilter}
+            variant="blue"
+            dropdownMaxWidth={220}
+            containerClassName={styles.statusSelect}
           />
         </div>
       </DefaultControlRow>

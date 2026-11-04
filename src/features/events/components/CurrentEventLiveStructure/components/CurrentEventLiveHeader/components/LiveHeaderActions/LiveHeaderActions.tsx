@@ -35,7 +35,7 @@ const LiveHeaderActions: React.FC<LiveHeaderActionsProps> = ({ event, className 
         </Button>
       )}
 
-      <LiveHeaderNotificationsBell />
+      <LiveHeaderNotificationsBell eventId={event?.id} />
 
       {actions.length > 0 && <HeaderActionDropdown actions={actions} onSelect={handleAction} />}
     </div>

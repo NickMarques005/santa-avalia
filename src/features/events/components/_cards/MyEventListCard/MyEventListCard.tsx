@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import clsx from "clsx";
 import styles from "./MyEventListCard.module.scss";
+import action from "../styles/EventCardAction.module.scss";
 import { MyEventListCardProps } from "./types";
 import images from "@/shared/utils/ui/images/images";
 import MyEventCardDropdown from "../shared/MyEventCardDropdown";
+import MyEventStatusAction from "../shared/MyEventStatusAction";
 import ManageMyEventInlineFloatingPanel from "@/features/events/components/ManageMyEventInlineFloatingPanel";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import CardLink from "@/shared/components/controls/toggle/link/CardLink";
@@ -14,7 +16,6 @@ import {
   LuPencil,
   LuMapPin,
   LuClipboardList,
-  LuCalendar,
 } from "react-icons/lu";
 import { TbAlertTriangleFilled, TbHistory } from "react-icons/tb";
 import {
@@ -58,33 +59,27 @@ const MyEventListCard: React.FC<MyEventListCardProps> = ({
           className={styles.actionsGroup}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className={clsx(styles.actionIcon, styles.actionIconClickable)}>
+          <div className={action.action}>
             <SaveEventButton id={event.id} isSaved={event.isSaved} />
           </div>
           {event.isPublished ? (
-            <div
-              className={clsx(styles.actionIcon, styles.actionIconStatic)}
-            >
-              <LuCalendar
-                size={18}
-                color="currentColor"
-                aria-label="Ver evento público"
-              />
-            </div>
+            <MyEventStatusAction
+              event={event}
+              className={action.action}
+            />
           ) : (
             canEditEvent && (
               <button
                 type="button"
-                className={clsx(styles.actionIcon, styles.actionIconClickable)}
+                className={action.action}
                 aria-label="Editar evento"
                 onClick={() => setIsManagePanelOpen(true)}
-                style={{ padding: 0, font: "inherit" }}
               >
                 <LuPencil size={18} color="currentColor" />
               </button>
             )
           )}
-          <div className={clsx(styles.actionIcon, styles.actionIconClickable)}>
+          <div className={action.action}>
             <MyEventCardDropdown
               event={event}
               currentUser={currentUser}

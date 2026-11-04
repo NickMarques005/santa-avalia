@@ -43,13 +43,24 @@ const MobileFormTemplateListCard: React.FC<MobileFormTemplateListCardProps> = ({
       </div>
 
       <div className={styles.body}>
-        <div className={styles.topRow}>
-          <h3 className={styles.title} title={formTemplate.title}>
-            {formTemplate.title}
-          </h3>
+        <div className={styles.mainRow}>
+          <div className={styles.infoRow}>
+            <h3 className={styles.title} title={formTemplate.title}>
+              {formTemplate.title}
+            </h3>
+
+            <div className={styles.statsRow}>
+              <span className={styles.statItem}>
+                <LuLayers size={13} /> {formTemplate.sectionsCount} seções
+              </span>
+              <span className={styles.statItem}>
+                <LuListChecks size={13} /> {formTemplate.fieldCount} perguntas
+              </span>
+            </div>
+          </div>
 
           <div
-            className={styles.actionWrap}
+            className={styles.actionSection}
             onClick={(e) => e.stopPropagation()}
           >
             <ActionDropdown
@@ -65,19 +76,10 @@ const MobileFormTemplateListCard: React.FC<MobileFormTemplateListCardProps> = ({
           </div>
         </div>
 
-        <div className={styles.statsRow}>
-          <span className={styles.statItem}>
-            <LuLayers size={12} /> {formTemplate.sectionsCount} seções
-          </span>
-          <span className={styles.statItem}>
-            <LuListChecks size={12} /> {formTemplate.fieldCount} perguntas
-          </span>
-        </div>
-
         <div className={styles.footer}>
           <span className={styles.authorText}>{authorName}</span>
           <span className={styles.metaItem}>
-            <LuClock size={12} /> {updatedLabel}
+            <LuClock size={13} /> {updatedLabel}
           </span>
         </div>
       </div>

@@ -8,16 +8,6 @@ export const METRIC_ICON: Record<string, IconType> = {
   storage: LuHardDrive,
 };
 
-export const LOG_SPARK_DATA = [
-  { day: "Seg", value: 42 },
-  { day: "Ter", value: 58 },
-  { day: "Qua", value: 37 },
-  { day: "Qui", value: 71 },
-  { day: "Sex", value: 65 },
-  { day: "Sáb", value: 29 },
-  { day: "Dom", value: 82 },
-];
-
 export interface LogStatusColors {
   stroke: string;
   iconBg: string;

@@ -12,7 +12,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 3px;
+  padding: 5px;
   background: conic-gradient(from var(--shimmer-angle),
       #7f1d1d 0%,
       #cd2222 12%,
@@ -95,55 +95,36 @@
   min-width: 0;
 }
 
-.featuredBadge {
+.badgeHolder {
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  background: #f59e0b;
-  color: #fff;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  white-space: nowrap;
+  max-width: 100%;
   cursor: default;
 }
 
-.openBadge,
-.progressBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  font-size: 0.68rem;
+.badge {
   font-weight: 600;
-  white-space: nowrap;
-  cursor: default;
+  letter-spacing: 0.1px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
 }
 
-.openBadge {
-  background: #16a34a;
-  color: #fff;
+.badgeFocus {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.28) inset,
+    0 3px 10px rgba(0, 0, 0, 0.32);
 }
 
-.progressBadge {
-  background: #2563eb;
-  color: #fff;
+.badgeFeatured {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.28) inset,
+    0 3px 12px rgba(245, 158, 11, 0.5);
 }
 
-.secondaryBadgeDot {
-  display: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.secondaryBadgeText {
-  display: inline;
+.badgeLive {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.28) inset,
+    0 3px 12px rgba(249, 115, 22, 0.5);
 }
 
 .dateBadge {
@@ -152,7 +133,7 @@
   align-items: center;
   background: #fff;
   border-radius: 8px;
-  padding: 6px 11px;
+  padding: 10px 11px;
   min-width: 46px;
   flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
@@ -160,7 +141,7 @@
 
 .dateDay {
   font-size: 1.55rem;
-  font-weight: 800;
+  font-weight: 700;
   color: #111;
   line-height: 1;
 }
@@ -169,10 +150,10 @@
   font-size: 0.62rem;
   font-weight: 700;
   color: #888;
+  text-transform: uppercase;
   letter-spacing: 0.5px;
   line-height: 1;
   margin-top: 2px;
-  text-transform: uppercase;
 }
 
 .content {
@@ -248,9 +229,6 @@
   }
 }
 
-// Queries de largura: cobrem o card ficando estreito (não costuma
-// disparar no mobile, onde o card é largo porém baixo - ver bloco
-// de altura abaixo para esse caso).
 @container featuredMainCard (max-width: 320px) {
   .content {
     padding: 1rem 1.125rem;
@@ -276,20 +254,14 @@
     right: 0.75rem;
   }
 
-  .featuredBadge,
-  .openBadge,
-  .progressBadge {
+  // só o ícone: esconde o rótulo (último span do CustomBadge)
+  .badgeHolder .badge {
     padding: 4px;
     gap: 0;
-  }
 
-  .featuredBadgeText,
-  .secondaryBadgeText {
-    display: none;
-  }
-
-  .secondaryBadgeDot {
-    display: block;
+    > span {
+      display: none;
+    }
   }
 
   .dateBadge {
@@ -345,5 +317,20 @@
 @container featuredMainCard (max-height: 220px) {
   .statsRow {
     display: none;
+  }
+}
+
+@include is-mobile-large-down {
+  .dateBadge {
+    padding: 6px 8px;
+    min-width: 32px;
+  }
+
+  .dateDay {
+    font-size: 1.25rem;
+  }
+
+  .dateMonth {
+    font-size: 0.8rem;
   }
 }

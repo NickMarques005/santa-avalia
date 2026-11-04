@@ -5,6 +5,7 @@ import OverviewTasksDashboardSection from "./components/OverviewTasksDashboardSe
 import UrgentTasksSection from "./components/UrgentTasksSection/UrgentTasksSection";
 import EventsWithPendingTasksCard from "./components/EventsWithPendingTasksCard/EventsWithPendingTasksCard";
 import RecentTaskActivityCard from "./components/RecentTaskActivityCard/RecentTaskActivityCard";
+import PageSkeleton from "@/shared/components/feedback/skeleton/page/PageSkeleton";
 import SectionSidebar from "@/shared/components/composition/section/SectionSidebar";
 import CreatePersonalTaskFloatingPanel from "@/features/tasks/components/CreatePersonalTaskFloatingPanel";
 import EditTaskSidebar from "@/features/tasks/components/EditTaskSidebar";
@@ -33,7 +34,7 @@ const EMPTY_SUMMARY: TasksOverviewSummary = {
 const OverviewTasksPageContent: React.FC = () => {
   const navigate = useNavigate();
   const { error } = useRequestToast();
-  const { summary, urgentTasks, eventsWithPendingTasks, recentTaskActivities, isLoading } = useTasksOverviewFeed();
+  const { summary, urgentTasks, eventsWithPendingTasks, recentTaskActivities, isLoading, isLoadingSummary } = useTasksOverviewFeed();
   const statusMutation = useUpdateTaskStatus();
 
   const { open: openCreate } = useCreatePersonalTask();
@@ -59,11 +60,15 @@ const OverviewTasksPageContent: React.FC = () => {
 
   return (
     <div className={styles.page}>
-      <OverviewTasksDashboardSection
-        summary={summary ?? EMPTY_SUMMARY}
-        onNavigateToMyTasks={() => navigate(`${CompleteDesktopPaths.ACTIVITIES_TASKS}/meus`)}
-        onCreateTask={openCreate}
-      />
+      {isLoadingSummary ? (
+        <PageSkeleton sections={[300]} content="none" />
+      ) : (
+        <OverviewTasksDashboardSection
+          summary={summary ?? EMPTY_SUMMARY}
+          onNavigateToMyTasks={() => navigate(`${CompleteDesktopPaths.ACTIVITIES_TASKS}/meus`)}
+          onCreateTask={openCreate}
+        />
+      )}
 
       <div className={styles.belowDashboard}>
         <SectionSidebar gap="md" sticky={false} className={styles.sidebar}>

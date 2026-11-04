@@ -345,70 +345,70 @@
 // Accent Bar - Tema Blue
 .theme-blue .theme-info-message {
   background: #e4eaff !important;
-  border-color: #3b82f6 !important;
+  --message-bar: #3b82f6;
   color: #2269db !important;
 }
 
 // Accent Bar - Tema Purple
 .theme-purple .theme-info-message {
   background: #f6e4ff !important;
-  border-color: #8b5cf6 !important;
+  --message-bar: #8b5cf6;
   color: #8222db !important;
 }
 
 // Accent Bar - Tema Wine
 .theme-wine .theme-info-message {
   background: #fee4ff !important;
-  border-color: #d857a0 !important;
+  --message-bar: #d857a0;
   color: #db22a7 !important;
 }
 
 // Accent Bar - Tema Red
 .theme-red .theme-info-message {
   background: #ffe4e4 !important;
-  border-color: #dc2626 !important;
+  --message-bar: #dc2626;
   color: #db2222 !important;
 }
 
 // Accent Bar - Tema Orange
 .theme-orange .theme-info-message {
   background: #fff0df !important;
-  border-color: #f19035 !important;
+  --message-bar: #f19035;
   color: #af6a1b !important;
 }
 
 // Accent Bar - Tema White
 .theme-white .theme-info-message {
   background: #fafafa !important;
-  border-color: #a0a0a0 !important;
+  --message-bar: #a0a0a0;
   color: #8f8f8f !important;
 }
 
 // Accent Bar - Tema Green
 .theme-green .theme-info-message {
   background: #f1ffe4 !important;
-  border-color: #10b981 !important;
+  --message-bar: #10b981;
   color: #1bab25 !important;
 }
 
 // Accent Bar - Tema Teal
 .theme-teal .theme-info-message {
   background: #e4ffec !important;
-  border-color: #14b8a6 !important;
+  --message-bar: #14b8a6;
   color: #1bad86 !important;
 }
 
 // Accent Bar - Tema Indigo
 .theme-indigo .theme-info-message {
   background: #e4e8ff !important;
-  border-color: #6366f1 !important;
+  --message-bar: #6366f1;
   color: #1b1eaa !important;
 }
 
 // Accent Bar - Tema Yellow
 .theme-yellow .theme-info-message {
   background: #fffee4 !important;
-  border-color: #f59e0b !important;
+  --message-bar: #f59e0b;
   color: #b88e1c !important;
 }
 

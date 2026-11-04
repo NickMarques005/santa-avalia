@@ -7,7 +7,7 @@ import HoverRevealWrapper from "@/shared/components/composition/wrapper/HoverRev
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
 import { getProjectStatusBadge } from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectResourcePage/constants/projectStatusBadge.config";
-import { ProjectGroupMember } from "@/features/projects/types/project.types";
+import { ProjectGroupMember, ProjectStatus } from "@/features/projects/types/project.types";
 import styles from "./ProjectPillCard.module.scss";
 
 // Vermelho da própria variante "danger" do badge — fixado aqui de propósito
@@ -19,6 +19,7 @@ export interface ProjectPillCardProps {
   name: string;
   avatarUrl?: string;
   isScheduled?: boolean;
+  status?: ProjectStatus;
   isPublished: boolean;
   groupMembers?: ProjectGroupMember[];
   memberCount?: number;
@@ -34,6 +35,7 @@ const ProjectPillCard: React.FC<ProjectPillCardProps> = ({
   name,
   avatarUrl,
   isScheduled,
+  status,
   isPublished,
   groupMembers,
   memberCount,
@@ -42,7 +44,7 @@ const ProjectPillCard: React.FC<ProjectPillCardProps> = ({
   onSelectAction,
 }) => {
   const [actionsMenuOpen, setActionsMenuOpen] = useState(false);
-  const badge = getProjectStatusBadge({ isPublished, isScheduled });
+  const badge = getProjectStatusBadge({ isPublished, isScheduled, status });
 
   const avatarMembers = groupMembers?.map((m) => ({
     id: m.id,

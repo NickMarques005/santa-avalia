@@ -39,8 +39,8 @@ export const HELP_CENTER_CATEGORIES: HelpCategory[] = [
   },
   {
     icon: LuFileText,
-    title: "Projetos e alunos",
-    description: "Cadastre projetos, vincule alunos e organize as avaliações.",
+    title: "Projetos",
+    description: "Cadastre projetos, monte a equipe e acompanhe as avaliações.",
     href: CompleteDocumentationPaths.PROJECTS,
     accent: "#b45309",
   },
@@ -48,7 +48,7 @@ export const HELP_CENTER_CATEGORIES: HelpCategory[] = [
     icon: LuUsers,
     title: "Avaliadores e colaboração",
     description:
-      "Convide professores, configure múltiplos avaliadores em tempo real.",
+      "Monte a equipe do evento e entenda papéis e permissões.",
     href: CompleteDocumentationPaths.EVENTS_COLLABORATORS,
     accent: "#059669",
   },
@@ -62,8 +62,8 @@ export const HELP_CENTER_CATEGORIES: HelpCategory[] = [
   },
   {
     icon: LuSlidersHorizontal,
-    title: "Configurações",
-    description: "Gerencie sua conta, instituição e preferências do sistema.",
+    title: "Conta e configurações",
+    description: "Gerencie seu perfil, acesso, sessões e notificações.",
     href: CompleteDocumentationPaths.SETTINGS,
     accent: "#6b7280",
   },

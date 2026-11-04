@@ -27,6 +27,8 @@
 
 @include is-mobile-large-down {
     .listWrapper {
+        flex-direction: column;
+        flex-wrap: nowrap;
         max-height: 240px;
         gap: 8px;
         padding: $spacing-2xs;

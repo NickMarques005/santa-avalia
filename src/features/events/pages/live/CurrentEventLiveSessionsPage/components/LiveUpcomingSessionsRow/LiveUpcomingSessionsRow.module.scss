@@ -62,28 +62,15 @@
   }
 }
 
-// Nada pra rolar nessa direção — visibility (não display:none) pra manter o
-// layout estável enquanto o scroll avança/retrai.
 .scrollButtonHidden {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
 }
 
-// Chegou no fim do preview: vira atalho "ir pra esse dia" — mesmo vermelho
-// do selo "Ao vivo" (ver LiveSessionCard), pra sinalizar que é uma ação
-// diferente de "rolar mais".
-.scrollButtonNext {
-  border-color: transparent;
-  background: $color-primary-light;
-  color: #fff;
-  box-shadow: 0 4px 10px rgba(255, 46, 46, 0.3);
-
-  &:hover {
-    background: $color-primary-light;
-    color: #fff;
-    opacity: 0.92;
-  }
+.scrollButtonSwitch {
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
 .scrollArea {
@@ -102,6 +89,27 @@
 }
 
 .card {
-  flex: 0 0 220px;
+  flex: 0 0 280px;
   scroll-snap-align: start;
+}
+
+@include is-mobile-large-down {
+  .wrapper {
+    padding: 0.75rem;
+  }
+
+  .scrollArea {
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+  }
+
+  .card {
+    flex: 0 0 240px;
+  }
+}
+
+@include is-mobile-down {
+  .card {
+    flex: 0 0 218px;
+  }
 }

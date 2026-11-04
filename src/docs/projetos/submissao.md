@@ -1,27 +1,33 @@
 # Submissão de Projetos
 
-A submissão é o processo pelo qual um participante inscreve seu projeto em um evento. Ela só é possível enquanto o evento está na fase **Aberto**.
+Quem cadastra os projetos é a **equipe do evento** (organizadores, gerentes e quem tem permissão para gerenciar recursos). Não existe inscrição pública: a página pública do evento apenas **exibe** os projetos publicados.
 
-## Como um projeto é submetido
+## Cadastro
 
-O participante acessa a página pública do evento e clica em **Submeter Projeto**. O formulário de inscrição solicita:
+Em Recursos do evento, o projeto é criado com nome, imagem e descrição (opcionais), **equipe** (nome e, opcionalmente, e-mail e RA de cada integrante, com um líder) e **disciplinas** (opcionais). Projeto e equipe podem ser editados depois.
 
-- **Título** do projeto
-- **Resumo** — descrição breve do trabalho
-- **Disciplina** — categoria temática à qual o projeto pertence
-- **Integrantes da equipe** — nome e dados dos participantes
-- **Materiais** — links, imagens ou documentos do projeto (conforme configurado pelo evento)
+Formulários, avaliadores e pesos não são definidos no cadastro: são vinculados depois. Veja [Vínculos de Avaliação](/documentacao/avaliacoes/vinculos).
 
-Após o envio, o projeto recebe o status **Submetido** e aparece na listagem do Gerente para revisão.
+## Publicação
 
-## Revisão pelo Gerente
+O projeto nasce como **rascunho**. Para publicar, é preciso que:
 
-O Gerente pode revisar cada projeto recebido e aprová-lo ou sinalizá-lo como pendente de ajustes. Projetos aprovados seguem para a fase de avaliação. Projetos com pendências recebem uma notificação com os ajustes solicitados.
+- haja ao menos um formulário vinculado, e todos estejam publicados;
+- se algum peso relativo foi definido, a soma dos pesos seja **100** (sem pesos, todos valem igual);
+- todo vínculo de acesso restrito tenha ao menos um avaliador designado.
 
-## Prazo e encerramento das inscrições
+Ao publicar, a configuração (disciplinas, formulários e avaliadores) vira um **retrato travado**. É possível publicar um projeto por vez ou vários de uma vez.
 
-Ao atingir a data de encerramento das inscrições configurada no evento, o sistema bloqueia automaticamente novas submissões. O Gerente pode prorrogar esse prazo manualmente se necessário.
+**Despublicar** devolve a edição, mas é bloqueado se já houver avaliação concluída. Organizador ou administrador pode **despublicar de emergência**, que ignora esse bloqueio e fica registrada no histórico do evento.
 
-## Submissão manual pelo Gerente
+## Duplicar, arquivar e excluir
 
-Em situações específicas, o Gerente pode submeter um projeto diretamente em **Evento → Projetos → Novo Projeto**, sem necessidade de o participante fazer isso pela página pública.
+- **Duplicar** cria uma cópia com os mesmos dados.
+- **Arquivar** tira o projeto das listagens ativas e exige projeto despublicado.
+- **Excluir** exige projeto despublicado e nunca é permitido depois que alguma avaliação foi iniciada (nesse caso, só arquivar).
+
+Arquivar e excluir também funcionam em lote.
+
+## O que o público vê
+
+Nome, descrição, imagem, disciplinas (se o evento as exibir) e integrantes (nome, foto e selo de líder; **e-mail e RA nunca aparecem**). Depois que o organizador **publica os resultados**, aparece também a nota média; avaliações e comentários só aparecem conforme as configurações do evento. Veja [Área Pública](/documentacao/publico/introducao).

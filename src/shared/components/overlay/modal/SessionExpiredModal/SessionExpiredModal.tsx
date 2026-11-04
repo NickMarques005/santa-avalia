@@ -1,45 +1,58 @@
+import { useEffect, useId, useRef } from "react";
 import Button from "@/shared/components/controls/toggle/button/Button";
-import { useEffect, useState } from "react";
-import { AiOutlineClockCircle } from "react-icons/ai";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import { buildAuthAppUrl } from "@/shared/hooks/navigation/nav-types/useAuthAppNavigation";
+import { AuthPaths } from "@/shared/constants/paths/authPaths";
+import images from "@/shared/utils/ui/images/images";
 import styles from "./SessionExpiredModal.module.scss";
 import BaseModal from "../BaseModal/BaseModal";
 import { SessionExpiredModalProps } from "./types";
 
-export default function SessionExpiredModal({ onClose }: SessionExpiredModalProps) {
-  const [seconds, setSeconds] = useState(5);
+const { session_expired_illustration } = images.modal_images.illustrations;
+
+export default function SessionExpiredModal({ onStay }: SessionExpiredModalProps) {
+  const titleId = useId();
+  const messageId = useId();
+  const signInRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setSeconds(s => s - 1);
-    }, 1000);
-    const timeout = setTimeout(onClose, 5000);
-
-    return () => {
-      clearInterval(interval);
-      clearTimeout(timeout);
-    };
-  }, [onClose]);
+    signInRef.current?.focus();
+  }, []);
 
   return (
     <BaseModal size="md">
-      <div className={styles.container}>
-        <div className={styles.content}>
-          <div className={styles.icon}>
-            <AiOutlineClockCircle size={48} color="#cc3333" />
-          </div>
-          <h2 className={styles.title}>
-            Sua sessão expirou.
-          </h2>
-          <p className={styles.message}>
-            Você será redirecionado para o login em{" "}
-            <strong>{seconds}</strong>s.
-          </p>
-          <div className={styles.actions}>
-            <Button onClick={onClose}>{'Ir para login agora'}</Button>
-          </div>
+      <div
+        className={styles.container}
+        role="alertdialog"
+        aria-labelledby={titleId}
+        aria-describedby={messageId}
+      >
+        <img className={styles.illustration} src={session_expired_illustration} alt="" />
+
+        <span className={styles.eyebrow}>Sessão encerrada</span>
+        <h2 id={titleId} className={styles.title}>
+          Sua sessão expirou
+        </h2>
+        <p id={messageId} className={styles.message}>
+          Por segurança, encerramos sua sessão após um período de inatividade. Tudo o que você já salvou
+          continua guardado.
+        </p>
+
+        <div className={styles.actions}>
+          <ButtonLink
+            ref={signInRef}
+            href={buildAuthAppUrl(AuthPaths.SIGNIN)}
+            size="lg"
+            radius="rounded"
+            width="100%"
+          >
+            Entrar novamente
+          </ButtonLink>
+          <Button size="lg" radius="rounded" width="100%" variant="outline" onClick={onStay}>
+            Ficar nesta página
+          </Button>
         </div>
       </div>
-
     </BaseModal>
   );
 }

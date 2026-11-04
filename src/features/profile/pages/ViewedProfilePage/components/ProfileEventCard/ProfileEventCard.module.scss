@@ -1,0 +1,165 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #ece7e8;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  }
+}
+
+// Em andamento: borda chamativa (o único card "quente" da trilha).
+.live {
+  border: 2px solid #e03131;
+  box-shadow: 0 4px 18px rgba(224, 49, 49, 0.16);
+}
+
+// Cancelado: discreto — sem sombra e esmaecido.
+.cancelled {
+  background: #fafafa;
+  box-shadow: none;
+
+  .image,
+  .imagePlaceholder {
+    filter: grayscale(1);
+    opacity: 0.6;
+  }
+
+  .title {
+    color: #6b7280;
+  }
+}
+
+.imageWrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 6px 6px 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f3f0f1;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.imagePlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #b7a9ac;
+}
+
+.status {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+}
+
+.tone-live {
+  color: #c92a2a;
+}
+
+.tone-scheduled {
+  color: #1c64c4;
+}
+
+.tone-closed {
+  color: #4b5563;
+}
+
+.tone-completed {
+  color: #1b7a3d;
+}
+
+.tone-cancelled,
+.tone-draft {
+  color: #6b7280;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem 0.85rem 0.85rem;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #111827;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.role {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+// Empurra progresso/CTA para o pé do card: os botões alinham mesmo com títulos/linhas diferentes.
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.progressText {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #374151;
+}

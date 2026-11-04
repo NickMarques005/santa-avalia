@@ -1,7 +1,8 @@
-import { UserSession } from "@/features/user/types/session.types";
+import { SessionViewModel } from "../../types";
 
 export interface UserSessionItemProps {
-  session: UserSession;
-  onDetails?: (sessionId: string) => void;
-  isMobile?: boolean;
+  session: SessionViewModel;
+  onDetails: (sessionId: string) => void;
+  onRevoke: (session: SessionViewModel) => void;
+  disabled?: boolean;
 }

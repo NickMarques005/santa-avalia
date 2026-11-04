@@ -29,7 +29,7 @@ const SettingVisibilityGroup: React.FC = () => {
       <Controller
         control={control}
         name="settings.visibility"
-        defaultValue="public"
+        defaultValue="private"
         render={({ field }) => (
           <FormControlRow
             id="settings.visibility"

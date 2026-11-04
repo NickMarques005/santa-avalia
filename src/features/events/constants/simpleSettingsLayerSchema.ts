@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { deadlineSchema } from "./eventSettingsSchema";
 import { EVENT_PERMISSION_PRESETS } from "@/features/events/types/event.permissions.types";
 
 const eventRoleSchema = z.enum([
@@ -26,21 +27,24 @@ export const simpleSettingsSchema = z.object({
       // organizador aprova cada solicitação manualmente
       requireApproval: z.boolean().optional(),
       // limite máximo de membros (null = sem limite)
-      maxParticipants: z.number().positive().nullable().optional(),
+      maxParticipants: z.number().int().min(1).nullable().optional(),
       // data limite para entrada de membros (null = sem prazo)
-      registrationDeadline: z.string().nullable().optional(),
+      registrationDeadline: deadlineSchema,
     })
     .optional(),
 
-  // notificações operacionais para a equipe organizadora
+  // avisos automáticos do evento (o canal é decidido por usuário)
   notifications: z
     .object({
-      // email para notifyRoles quando um novo membro entra no evento
-      emailOnMemberJoined: z.boolean().optional(),
-      // email para notifyRoles quando um projeto é finalizado (todas as avaliações concluídas)
-      emailOnProjectFinalized: z.boolean().optional(),
-      // papéis que recebem os emails operacionais acima
+      // cargos que, além dos organizadores, recebem os avisos de gestão
       notifyRoles: z.array(eventRoleSchema).optional(),
+      reminders: z
+        .object({
+          beforeStart: z.boolean().optional(),
+          endingSoon: z.boolean().optional(),
+          pendingEvaluations: z.boolean().optional(),
+        })
+        .optional(),
     })
     .optional(),
 });

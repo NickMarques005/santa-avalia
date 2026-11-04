@@ -1,3 +1,5 @@
+import { AvatarWrapScheme, AvatarWrapVariant } from "@/shared/components/primitives/avatar/AvatarWrap";
+
 export interface AvatarSliderItem {
   id: string;
   name: string;
@@ -13,4 +15,6 @@ export interface AvatarSliderProps {
   seeMoreLabel?: string;
   onSeeMore?: () => void;
   className?: string;
+  avatarScheme?: AvatarWrapScheme;
+  avatarVariant?: AvatarWrapVariant;
 }

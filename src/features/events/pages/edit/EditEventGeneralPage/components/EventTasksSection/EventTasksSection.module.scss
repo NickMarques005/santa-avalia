@@ -1,237 +1,26 @@
-.seeAllButton {
-  @include button-reset;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #ce2b5c;
-  font-weight: 500;
-  font-size: 0.875rem;
-  cursor: pointer;
-  transition: opacity 0.15s ease;
-
-  &:hover {
-    text-decoration: underline;
-    opacity: 0.85;
-  }
-
-  &:active {
-    transform: scale(0.98);
-  }
-}
-
-.seeAllBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  border-radius: 50%;
-  background: #ce2b5c;
-  font-weight: 600;
-  font-size: 0.8rem;
-  color: #fff;
-}
-
-.tableWrapper {
-  width: 100%;
-  overflow-x: auto;
-
-  &::-webkit-scrollbar {
-    height: 4px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: #e5e7eb;
-    border-radius: 4px;
-  }
-}
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: auto;
-}
-
-.table th {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #9ca3af;
-  text-align: left;
-  padding: 0 0.75rem 0.625rem 0;
-  border-bottom: 1px solid #f3f4f6;
-  white-space: nowrap;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-}
-
-.thTask {
+.section {
   width: 100%;
 }
 
-.thPriority {
-  text-align: center;
-}
-
-.row {
-  border-bottom: 1px solid #f9fafb;
-  transition: background 0.1s ease;
-
-  &:last-child {
-    border-bottom: none;
-  }
-
-  &:hover {
-    background: #fafafa;
-  }
-}
-
-.table td {
-  padding: 0.625rem 0.75rem 0.625rem 0;
-  vertical-align: middle;
-}
-
-.tdPriority {
-  text-align: center;
-}
-
-.taskCell {
+// A lista cresce (flex: 1) e as linhas dividem a altura; o banner de status fica
+// colado no pé. container-type: as linhas reorganizam pela largura do card.
+.body {
+  flex: 1;
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  flex-direction: column;
+  gap: 0.875rem;
+  container-type: inline-size;
 }
 
-.taskCircle {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 1.5px solid #d1d5db;
-  flex-shrink: 0;
-}
-
-.taskTitle {
-  font-size: 0.8375rem;
-  font-weight: 500;
-  color: #374151;
-  line-height: 1.3;
-  white-space: nowrap;
+.list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #efe7ea;
+  border-radius: 14px;
   overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 220px;
-}
-
-.dateCell {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.8rem;
-  color: #6b7280;
-  white-space: nowrap;
-}
-
-.dateIcon {
-  color: #9ca3af;
-  flex-shrink: 0;
-}
-
-.assigneeCell {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.assigneeAvatar {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.assigneeInitials {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.625rem;
-  font-weight: 700;
-  color: #fff;
-  flex-shrink: 0;
-  letter-spacing: 0.02em;
-}
-
-.assigneeName {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #374151;
-  white-space: nowrap;
-}
-
-.priorityBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.2rem 0.5rem;
-  border-radius: 6px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-
-.priorityHigh {
-  background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
-  border: 1px solid rgba(239, 68, 68, 0.2);
-}
-
-.priorityMedium {
-  background: rgba(245, 158, 11, 0.1);
-  color: #d97706;
-  border: 1px solid rgba(245, 158, 11, 0.2);
-}
-
-.priorityLow {
-  background: rgba(34, 197, 94, 0.1);
-  color: #16a34a;
-  border: 1px solid rgba(34, 197, 94, 0.2);
-}
-
-.priorityCritical {
-  background: rgba(127, 29, 29, 0.1);
-  color: #991b1b;
-  border: 1px solid rgba(127, 29, 29, 0.25);
-}
-
-.noDate,
-.noAssignee,
-.noPriority {
-  font-size: 0.8rem;
-  color: #d1d5db;
-}
-
-@include is-tablet-small-down {
-  .seeAllButton {
-    font-size: 0.8125rem;
-  }
-
-  .seeAllBadge {
-    min-width: 20px;
-    height: 20px;
-    font-size: 0.75rem;
-  }
-
-  .taskTitle {
-    max-width: 160px;
-  }
-
-  .assigneeName {
-    display: none;
-  }
+  background: #ffffff;
 }

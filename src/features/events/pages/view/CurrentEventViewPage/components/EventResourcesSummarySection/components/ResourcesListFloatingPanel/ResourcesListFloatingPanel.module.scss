@@ -1,0 +1,113 @@
+$red-600: #c8102e;
+$rose-50: #fff7f8;
+$rose-100: #fbe4e7;
+$gray-900: #1a1517;
+$gray-500: #6b7280;
+
+$row-height: 56px;
+
+// Altura fixa de PAGE_SIZE linhas: a última página (com menos itens) não faz o
+// painel encolher e "pular".
+.list {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(#{$row-height} * 5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: $row-height;
+  padding: 0 0.5rem;
+  border-bottom: 1px solid rgba(26, 21, 23, 0.06);
+  border-radius: 8px;
+  transition: background-color 160ms ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: $rose-50;
+  }
+}
+
+.rowIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: $rose-100;
+  color: $red-600;
+}
+
+.rowIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.rowImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rowLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: $gray-900;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.range {
+  margin: 0;
+  color: $gray-500;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+// Troca de página: mantém a página anterior à vista (esmaecida) até a nova chegar
+.listLoading {
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.skeletonRow {
+  align-items: center;
+  min-height: $row-height;
+}
+
+// Erro / sem acesso / vazio: ocupa a mesma altura da lista pra o painel não pular
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: calc(#{$row-height} * 5);
+  color: $gray-500;
+  text-align: center;
+}
+
+.stateText {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    transition: none;
+  }
+}

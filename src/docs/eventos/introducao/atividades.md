@@ -1,37 +1,20 @@
 # Atividades do Evento
 
-As atividades registram tudo o que acontece em um evento — uma linha do tempo automática que documenta ações relevantes realizadas pelos membros da equipe.
+As atividades são o histórico do evento: uma linha do tempo automática com as ações relevantes feitas pela equipe e pelo sistema. Ninguém as cria manualmente.
 
-## O que são atividades
+## O que é registrado
 
-O Santa Avalia registra automaticamente as principais ações realizadas dentro de um evento, formando um histórico cronológico. As atividades não precisam ser criadas manualmente — elas são geradas pelo sistema.
+- Informações, período e configurações do evento alteradas
+- Membros adicionados, removidos ou promovidos a organizador
+- Projetos, disciplinas e formulários criados, editados ou vinculados
+- Avaliações e relatórios gerados
+- Tarefas criadas e concluídas
+- Evento publicado, despublicado, iniciado, encerrado ou cancelado
 
-Exemplos de atividades registradas:
+## Para que servem
 
-- Novo colaborador adicionado ao evento
-- Projeto submetido por um participante
-- Formulário de avaliação atualizado
-- Avaliação concluída por um avaliador
-- Evento avançado para a próxima fase
-- Tarefa marcada como concluída
-- Relatório exportado
+- **Auditoria** — saber o que aconteceu, quando e quem fez
+- **Acompanhamento** — ver o que a equipe andou mexendo
+- **Resolução de problemas** — conferir se uma ação foi mesmo realizada
 
-## Para que servem as atividades
-
-O painel de atividades é útil para:
-
-- **Auditoria** — entender o que aconteceu e quando, especialmente em eventos com múltiplos gerentes
-- **Acompanhamento** — visualizar rapidamente o progresso geral do evento
-- **Resolução de problemas** — identificar se uma ação foi ou não realizada
-
-## Acessando as atividades
-
-Acesse **Evento → Atividades**. O histórico exibe as entradas mais recentes no topo, com data, hora e o usuário responsável pela ação.
-
-## Filtros
-
-O histórico pode ser filtrado por:
-
-- Tipo de ação (avaliações, tarefas, submissões, configurações)
-- Membro da equipe
-- Período de data
+Cada registro traz data, hora e autor, com os mais recentes primeiro. Ver o histórico exige a permissão de ver atividades. Dá para filtrar por tipo, período e não lidas, marcar como lidas e exportar em CSV. As últimas atividades também aparecem no resumo do evento e no painel ao vivo.

@@ -5,34 +5,106 @@ import sectionStyles from "../../../../styles/section-header.module.scss";
 import { expandPeriodSlots } from "@/features/events/helpers/expand-period-slots";
 import DayPickerSlider from "./components/DayPickerSlider/DayPickerSlider";
 import DaySlotList from "./components/DaySlotList/DaySlotList";
+import type { DayOccurrences } from "@/features/events/helpers/expand-period-slots";
+import type { PublicEventExtension } from "@/features/events/types/event.public.types";
 import type { EventPeriod } from "@/shared/types/features/period/period.types";
-import { LuArrowRight } from "react-icons/lu";
+import { LuArrowRight, LuCalendarPlus } from "react-icons/lu";
+
 interface EventScheduleSectionProps {
   period: EventPeriod;
+  extension: PublicEventExtension | null;
 }
-const MONTHS_PT = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+const MONTHS_PT = [
+  "Jan",
+  "Fev",
+  "Mar",
+  "Abr",
+  "Mai",
+  "Jun",
+  "Jul",
+  "Ago",
+  "Set",
+  "Out",
+  "Nov",
+  "Dez",
+];
+
 function formatDateLong(iso?: string | null): string {
   if (!iso) return "";
   const d = new Date(iso + "T00:00:00");
   if (isNaN(d.getTime())) return iso;
   return `${d.getDate()} de ${MONTHS_PT[d.getMonth()]} de ${d.getFullYear()}`;
 }
+
+/** Fim prorrogado com hora (no fuso do evento): o dia sozinho não diz se foram só algumas horas a mais. */
+function formatDateTimeLong(iso: string, timeZone?: string): string {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  const opts = timeZone ? { timeZone } : {};
+  const date = d
+    .toLocaleDateString("pt-BR", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      ...opts,
+    })
+    .replace(/./g, "");
+  const time = d.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+    ...opts,
+  });
+  return `${date} às ${time}`;
+}
+/** Dias do período + dias criados pela prorrogação (marcados com `isExtension`), em ordem. */
+function withExtensionDays(
+  days: DayOccurrences[],
+  extension: PublicEventExtension | null,
+): DayOccurrences[] {
+  if (!extension?.days.length) return days;
+  const extra = new Set(extension.days);
+  const merged = days.map((d) =>
+    extra.has(d.date) ? { ...d, isExtension: true } : d,
+  );
+  const known = new Set(days.map((d) => d.date));
+  extension.days.forEach((date) => {
+    if (!known.has(date)) merged.push({ date, slots: [], isExtension: true });
+  });
+  return merged.sort((a, b) => a.date.localeCompare(b.date));
+}
+
 function todayIndex(isoList: string[]): number {
   const today = new Date().toISOString().slice(0, 10);
   const i = isoList.indexOf(today);
   return i >= 0 ? i : 0;
 }
+
 const EventScheduleSection: React.FC<EventScheduleSectionProps> = ({
-  period
+  period,
+  extension,
 }) => {
-  const isDifferentDates = period.startDate !== period.endDate && !!period.endDate;
-  const days = useMemo(() => expandPeriodSlots(period), [period]);
-  const [selectedIndex, setSelectedIndex] = useState<number>(() => todayIndex(days.map(d => d.date)));
+  const isDifferentDates =
+    period.startDate !== period.endDate && !!period.endDate;
+  const days = useMemo(
+    () => withExtensionDays(expandPeriodSlots(period), extension),
+    [period, extension],
+  );
+  const [selectedIndex, setSelectedIndex] = useState<number>(() =>
+    todayIndex(days.map((d) => d.date)),
+  );
   const selectedDay = days[selectedIndex] ?? null;
-  return <MidSection title="Período e Horários" className={sectionStyles.customSection} headerClassName={sectionStyles.customHeader}>
+
+  return (
+    <MidSection
+      title="Período e Horários"
+      className={sectionStyles.customSection}
+      headerClassName={sectionStyles.customHeader}
+    >
       <div className={styles.body}>
         <div className={styles.dateRow}>
-          {period.startDate && <div className={styles.dateCard}>
+          {period.startDate && (
+            <div className={styles.dateCard}>
               <div className={styles.dateCardAccent} />
               <div className={styles.dateCardInner}>
                 <span className={styles.dateCardLabel}>
@@ -42,39 +114,72 @@ const EventScheduleSection: React.FC<EventScheduleSectionProps> = ({
                   {formatDateLong(period.startDate)}
                 </span>
               </div>
-            </div>}
+            </div>
+          )}
 
-          {isDifferentDates && <>
+          {isDifferentDates && (
+            <>
               <div className={styles.dateArrow} aria-hidden="true">
-                <LuArrowRight size={16} color="#d1d5db" />
+                <LuArrowRight size={18} color="#b5b9bf" />
               </div>
               <div className={styles.dateCard}>
                 <div className={styles.dateCardAccent} />
                 <div className={styles.dateCardInner}>
-                  <span className={styles.dateCardLabel}>Término</span>
+                  <span className={styles.dateCardLabel}>
+                    {extension ? "Término original" : "Término"}
+                  </span>
                   <span className={styles.dateCardValue}>
                     {formatDateLong(period.endDate)}
                   </span>
                 </div>
               </div>
-            </>}
+            </>
+          )}
+
+          {extension && (
+            <>
+              <div className={styles.dateArrow} aria-hidden="true">
+                <LuArrowRight size={18} color="#b5b9bf" />
+              </div>
+              <div className={`${styles.dateCard} ${styles.dateCardExtended}`}>
+                <div className={styles.dateCardAccent} />
+                <div className={styles.dateCardInner}>
+                  <span className={styles.dateCardLabel}>
+                    <LuCalendarPlus size={12} /> Prorrogado até
+                  </span>
+                  <span className={styles.dateCardValue}>
+                    {formatDateTimeLong(extension.newEndAt, period.timezone)}
+                  </span>
+                </div>
+              </div>
+            </>
+          )}
         </div>
 
-        {days.length > 0 && <div className={styles.scheduleBlock}>
+        {days.length > 0 && (
+          <div className={styles.scheduleBlock}>
             <div className={styles.scheduleHeader}>
-              <span className={styles.scheduleLabel}>
-                Programação
-              </span>
+              <span className={styles.scheduleLabel}>Programação</span>
               <span className={styles.scheduleCount}>
                 Duração de {days.length} {days.length === 1 ? "dia" : "dias"}
+                {extension?.days.length
+                  ? ` (${extension.days.length} de prorrogação)`
+                  : ""}
               </span>
             </div>
 
-            <DayPickerSlider days={days} selectedIndex={selectedIndex} onSelect={setSelectedIndex} />
+            <DayPickerSlider
+              days={days}
+              selectedIndex={selectedIndex}
+              onSelect={setSelectedIndex}
+            />
 
             {selectedDay && <DaySlotList day={selectedDay} />}
-          </div>}
+          </div>
+        )}
       </div>
-    </MidSection>;
+    </MidSection>
+  );
 };
+
 export default EventScheduleSection;

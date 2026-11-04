@@ -1,5 +1,6 @@
 import {
-  LuFolderOpen,
+  LuExternalLink,
+  LuFileText,
   LuPencil,
   LuCopy,
   LuArchive,
@@ -14,6 +15,7 @@ import { getFormLockReason } from "@/features/events/helpers/resourceLockReasons
 
 export type FormRowActionType =
   | "open"
+  | "open-builder"
   | "edit"
   | "duplicate"
   | "publish"
@@ -23,6 +25,7 @@ export type FormRowActionType =
 
 export interface FormItemActionHandlers {
   onOpenForm?: (form: EditFormItem) => void;
+  onOpenFormBuilder?: (form: EditFormItem) => void;
   onEditForm?: (form: EditFormItem) => void;
   onDuplicateForm?: (form: EditFormItem) => void;
   onPublishForm?: (form: EditFormItem) => void;
@@ -33,7 +36,7 @@ export interface FormItemActionHandlers {
 
 // Editar/duplicar/publicar/arquivar/restaurar/excluir são ações de
 // gerenciamento — só aparecem pra quem tem canManageResources; "Abrir" é
-// leitura, disponível pra qualquer um com acesso à aba. Publicar/Arquivar/
+// leitura, disponível pra qualquer um com acesso à aba; "Abrir no Construtor" edita o conteúdo, então exige canManageResources. Publicar/Arquivar/
 // Restaurar são mutuamente exclusivos por status (mesma regra da página de
 // detalhe — não existe endpoint de "despublicar" isolado). Com `sectionsCount`, "Publicar" fica
 // desabilitado (com o motivo) enquanto o backend recusaria — formulário sem nenhuma seção. Com `form`
@@ -53,7 +56,12 @@ export const getFormItemActions = (
   const deleteLockReason = form ? getFormLockReason(form, "delete") : undefined;
 
   return [
-  { label: "Abrir", value: "open", icon: LuFolderOpen, hasBottomDivider: true },
+  ...(canManageResources
+    ? ([
+        { label: "Abrir no Construtor", value: "open-builder", icon: LuExternalLink },
+      ] as ActionDropdownOption<FormRowActionType>[])
+    : []),
+  { label: "Ver", value: "open", icon: LuFileText, hasBottomDivider: true },
   ...(canManageResources
     ? ([
         { label: "Editar informações", value: "edit", icon: LuPencil },
@@ -113,6 +121,9 @@ export const handleFormItemAction = (
   switch (value) {
     case "open":
       handlers?.onOpenForm?.(form);
+      break;
+    case "open-builder":
+      handlers?.onOpenFormBuilder?.(form);
       break;
     case "edit":
       handlers?.onEditForm?.(form);

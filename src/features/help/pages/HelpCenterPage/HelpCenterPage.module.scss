@@ -12,6 +12,13 @@
   gap: 4rem;
 }
 
+@include is-tablet-down {
+  .content {
+    gap: 3rem;
+    padding: 0 1.5rem 4.5rem;
+  }
+}
+
 @include is-mobile-large-down {
   .content {
     gap: 2rem;

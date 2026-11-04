@@ -2,6 +2,7 @@
     display: inline-flex;
     align-items: center;
     width: fit-content;
+    max-width: 100%;
     font-weight: 500;
     border-radius: 999px;
     white-space: nowrap;
@@ -10,6 +11,12 @@
     svg {
         flex-shrink: 0;
     }
+}
+
+.label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .empty {

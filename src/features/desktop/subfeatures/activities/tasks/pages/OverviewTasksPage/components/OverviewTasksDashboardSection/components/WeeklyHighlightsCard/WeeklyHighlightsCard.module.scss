@@ -13,25 +13,6 @@
     linear-gradient(135deg, #eb4d5a 0%, #7a1a2b 100%);
 }
 
-.artworkArea {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 62%;
-  mask-image: linear-gradient(to left, black 55%, transparent 100%);
-  pointer-events: none;
-}
-
-.illustration {
-  position: absolute;
-  right: -12px;
-  bottom: -12px;
-  width: 100%;
-  max-width: 260px;
-  height: auto;
-}
-
 .header {
   position: relative;
   z-index: 1;
@@ -104,10 +85,6 @@
   .title {
     font-size: 1.05rem;
   }
-
-  .illustration {
-    max-width: 200px;
-  }
 }
 
 @include is-mobile-large-down {
@@ -123,11 +100,6 @@
 
   .title {
     font-size: 1rem;
-  }
-
-  .illustration {
-    max-width: 160px;
-    opacity: 0.85;
   }
 
   .createButton {

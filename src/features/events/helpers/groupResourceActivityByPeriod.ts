@@ -4,17 +4,16 @@ import {
   ResourceActivityPeriodKey,
 } from "@/features/events/types/edit/resource/resource-activity.types";
 
-// Trunca uma data pro início do dia (UTC), usado como chave de bucket.
-function startOfDayUTC(date: Date): Date {
-  return new Date(
-    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()),
-  );
+// Trunca uma data pro início do dia (fuso local — o mesmo do rótulo exibido),
+// usado como chave de bucket.
+function startOfDay(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
-function startOfWeekUTC(date: Date): Date {
-  const d = startOfDayUTC(date);
-  const day = d.getUTCDay(); // 0 = domingo
-  d.setUTCDate(d.getUTCDate() - day);
+function startOfWeek(date: Date): Date {
+  const d = startOfDay(date);
+  const day = d.getDay(); // 0 = domingo
+  d.setDate(d.getDate() - day);
   return d;
 }
 
@@ -50,16 +49,16 @@ export function groupResourceActivityByPeriod(
   let useWeekBuckets = false;
 
   if (period === "last7days") {
-    rangeStart = startOfDayUTC(now);
-    rangeStart.setUTCDate(rangeStart.getUTCDate() - 6);
+    rangeStart = startOfDay(now);
+    rangeStart.setDate(rangeStart.getDate() - 6);
   } else if (period === "last30days") {
-    rangeStart = startOfDayUTC(now);
-    rangeStart.setUTCDate(rangeStart.getUTCDate() - 29);
+    rangeStart = startOfDay(now);
+    rangeStart.setDate(rangeStart.getDate() - 29);
   } else {
     const eventStart = options.eventStartAt
       ? new Date(options.eventStartAt)
       : now;
-    rangeStart = startOfDayUTC(eventStart);
+    rangeStart = startOfDay(eventStart);
     const spanDays = Math.max(
       1,
       Math.round((now.getTime() - rangeStart.getTime()) / 86_400_000),
@@ -71,8 +70,8 @@ export function groupResourceActivityByPeriod(
   // mostra "zero atividade" nos dias sem nada, em vez de pular o dia.
   const buckets = new Map<string, ResourceActivityChartPoint>();
   const cursor = useWeekBuckets
-    ? startOfWeekUTC(rangeStart)
-    : startOfDayUTC(rangeStart);
+    ? startOfWeek(rangeStart)
+    : startOfDay(rangeStart);
   const step = useWeekBuckets ? 7 : 1;
 
   while (cursor.getTime() <= now.getTime()) {
@@ -83,7 +82,7 @@ export function groupResourceActivityByPeriod(
       count: 0,
       events: [],
     });
-    cursor.setUTCDate(cursor.getUTCDate() + step);
+    cursor.setDate(cursor.getDate() + step);
   }
 
   for (const record of records) {
@@ -91,7 +90,7 @@ export function groupResourceActivityByPeriod(
     if (occurredAt.getTime() < rangeStart.getTime()) continue;
 
     const bucketKey = (
-      useWeekBuckets ? startOfWeekUTC(occurredAt) : startOfDayUTC(occurredAt)
+      useWeekBuckets ? startOfWeek(occurredAt) : startOfDay(occurredAt)
     ).toISOString();
     const bucket = buckets.get(bucketKey);
     if (!bucket) continue; // fora do range visível (ex: bucket parcial na ponta)

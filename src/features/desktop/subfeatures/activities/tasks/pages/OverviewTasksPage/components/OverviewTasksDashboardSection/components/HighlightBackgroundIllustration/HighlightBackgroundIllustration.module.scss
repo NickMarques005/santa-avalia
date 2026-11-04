@@ -1,0 +1,44 @@
+.area {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 95%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  pointer-events: none;
+  user-select: none;
+  mask-image: linear-gradient(to left, black 60%, transparent 100%);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  max-height: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: 0.65;
+}
+
+@include is-tablet-down {
+  .area {
+    width: 90%;
+  }
+
+  .image {
+    max-width: 320px;
+  }
+}
+
+@include is-mobile-large-down {
+  .area {
+    width: 85%;
+  }
+
+  .image {
+    max-width: 450px;
+  }
+}

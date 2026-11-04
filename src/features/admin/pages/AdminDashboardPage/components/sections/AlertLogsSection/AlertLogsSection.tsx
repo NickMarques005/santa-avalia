@@ -5,7 +5,7 @@ import { MdArrowOutward } from "react-icons/md";
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
+import { ADMIN_SYSTEM_LOGS_PATH } from "@/shared/constants/paths/app/admin/adminPaths";
 import { SystemLog } from "@/features/log/types/log.types";
 import {
   useAlertLogsFilter,
@@ -54,7 +54,7 @@ const AlertLogsSection: React.FC<AlertLogsSectionProps> = ({ logs }) => {
         subtitle: `${counts.byLevel.error} erros · ${counts.byLevel.warn} avisos`,
         actionSlot: (
           <ButtonLink
-            to={CompleteAdminPaths.ACTIVITY_LOGS}
+            to={ADMIN_SYSTEM_LOGS_PATH}
             variant="outline"
             scheme="admin"
             size="sm"

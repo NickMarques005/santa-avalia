@@ -8,6 +8,14 @@
   min-height: 600px;
 }
 
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  padding-bottom: 2rem;
+}
+
 .notFound {
   display: flex;
   width: 100%;
@@ -29,6 +37,10 @@
 
   .customContainer {
     --container-padding: 0;
+  }
+
+  .sections {
+    padding-inline: 0.75rem;
   }
 
   .content {

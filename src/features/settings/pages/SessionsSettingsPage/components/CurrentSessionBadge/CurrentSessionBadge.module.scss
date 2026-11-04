@@ -1,0 +1,10 @@
+.badge {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: $radius-pill;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #f82f2f;
+  background-color: color-mix(in srgb, #e43d3d 10%, white);
+}

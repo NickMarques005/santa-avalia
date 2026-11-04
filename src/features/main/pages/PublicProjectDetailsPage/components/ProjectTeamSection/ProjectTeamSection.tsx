@@ -1,43 +1,26 @@
 import React from "react";
 import styles from "./ProjectTeamSection.module.scss";
-import MidSection from "@/shared/components/composition/section/MidSection";
-import BaseList from "@/shared/components/display/list/BaseList";
-import { ProjectGroupMember } from "@/features/projects/types/project.types";
-import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
+import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
+import SectionCountChip from "../SectionCountChip";
+import type { PublicGroupMember } from "@/features/projects/types/project.public.types";
 import PublicGroupMemberCard from "@/features/projects/components/_cards/PublicGroupMemberCard";
-import { LuUsers } from "react-icons/lu";
+
 interface ProjectTeamSectionProps {
-  members: ProjectGroupMember[];
+  members: PublicGroupMember[];
 }
-const ProjectTeamSection: React.FC<ProjectTeamSectionProps> = ({ members }) => {
-  return (
-    <MidSection
-      title="Equipe"
-      rightContent={
-        members.length > 0 ? (
-          <span className={styles.countBadge}>
-            {members.length} membro{members.length !== 1 ? "s" : ""}
-          </span>
-        ) : undefined
-      }
-    >
-      <div className={styles.body}>
-        <BaseList
-          items={members}
-          renderItem={(member) => <PublicGroupMemberCard member={member} />}
-          isEmpty={members.length === 0}
-          gap={8}
-          emptyComponent={
-            <EmptyStateFallback
-              title="Nenhum membro cadastrado"
-              icon={<LuUsers size={32} color="#d1d5db" />}
-              showCircularBackground
-            />
-          }
-          listClassName={styles.memberList}
-        />
-      </div>
-    </MidSection>
-  );
-};
+
+const ProjectTeamSection: React.FC<ProjectTeamSectionProps> = ({ members }) => (
+  <PageSectionCard
+    title="Equipe"
+    headerRight={<SectionCountChip count={members.length} />}
+  >
+    <ul className={styles.list}>
+      {members.map((member) => (
+        <li key={member.id} className={styles.item}>
+          <PublicGroupMemberCard member={member} />
+        </li>
+      ))}
+    </ul>
+  </PageSectionCard>
+);
 export default ProjectTeamSection;

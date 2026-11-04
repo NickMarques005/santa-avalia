@@ -1,10 +1,13 @@
+@use "../../../../events/components/_cards/styles/EventCardText.module.scss" as text;
+
 .cardArticle {
   display: block;
   height: 100%;
 
-  &:hover .card {
-    border-color: #bfdbfe;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+  &:hover {
+    .card {
+      box-shadow: 0 8px 28px rgba(37, 99, 235, 0.18), 0 2px 8px rgba(37, 99, 235, 0.08);
+    }
   }
 
   &.selectable {
@@ -12,8 +15,7 @@
   }
 
   &.selected .card {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
   }
 
   &.pending {
@@ -26,35 +28,75 @@
 }
 
 .card {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.6rem 0.85rem;
+  position: relative;
+  background-color: #fdfdfd;
   border-radius: 12px;
-  border: 1px solid #f0f2f5;
-  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  overflow: hidden;
+  transition: box-shadow 0.22s ease, transform 0.22s ease;
+  cursor: pointer;
+  min-height: 120px;
   height: 100%;
-  transition: border-color 0.14s, box-shadow 0.14s;
+
+  @include is-mobile-large-down {
+    flex-direction: column;
+  }
 }
 
 .cardHeaderWrapper {
+  position: relative;
+  width: 34%;
+  min-width: 180px;
+  max-width: 320px;
   flex-shrink: 0;
+  border-radius: 10px 0 0 10px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+
+    box-shadow:
+      0 0 0 2px rgba(59, 130, 246, 0.95),
+      0 0 16px 4px rgba(59, 130, 246, 0.28),
+      0 0 30px 8px rgba(37, 99, 235, 0.1);
+
+    transition: opacity 0.35s ease;
+  }
+
+  @include is-mobile-large-down {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    border-radius: 10px 10px 0 0;
+    aspect-ratio: 16 / 7;
+  }
+}
+
+.cardArticle:hover .cardHeaderWrapper::after {
+  opacity: 1;
 }
 
 .imageSection {
   position: relative;
-  width: 64px;
-  height: 64px;
-  border-radius: 10px;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
   overflow: hidden;
   background:
-    radial-gradient(circle at bottom right, rgba(191, 219, 254, 0.65), rgba(255, 255, 255, 0) 55%),
+    radial-gradient(circle at bottom right,
+      rgba(191, 219, 254, 0.65),
+      rgba(255, 255, 255, 0) 55%),
+    radial-gradient(circle at center,
+      rgba(255, 255, 255, .05),
+      rgba(0, 0, 0, .16)),
     #3b82f6;
-}
-
-.draftImage {
-  filter: grayscale(45%);
-  opacity: 0.9;
+  background-size: cover;
+  background-position: center;
 }
 
 .eventImage {
@@ -63,6 +105,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  z-index: 0;
 }
 
 .placeholderImageContainer {
@@ -71,6 +114,7 @@
   width: 45%;
   height: 45%;
   margin: auto;
+  z-index: 0;
 }
 
 .eventImagePlaceholder {
@@ -81,103 +125,196 @@
   opacity: 0.65;
 }
 
+// Igual ao draftHeader do AdminEventGridCard
+.draftImageSection {
+  filter: grayscale(45%);
+  opacity: 0.9;
+}
+
 .statusBadgePosition {
   position: absolute;
-  bottom: 4px;
-  left: 4px;
-  transform: scale(0.85);
-  transform-origin: bottom left;
+  top: 8px;
+  left: 8px;
+  z-index: 6;
+}
+
+.archivedBadge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dateBadgeContainer {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 5;
+}
+
+.dateBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  width: 48px;
+  height: 46px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  text-align: center;
+}
+
+.dateDay {
+  font-size: 17px;
+  line-height: 1;
+  color: #1f1f1f;
+  font-weight: 700;
+}
+
+.dateMonth {
+  font-size: 0.7rem;
+  line-height: 1;
+  color: #888;
+  margin-top: 2px;
+}
+
+.dateBadgePlaceholder {
+  width: 48px;
+  height: 46px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #aaa;
+  font-size: 16px;
+}
+
+.actionsGroup {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.selectionCheckbox {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 6;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.actionIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  color: #555;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition: background 0.15s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.actionIconClickable:hover {
+  background: #efefef;
 }
 
 .cardContent {
   flex: 1;
   min-width: 0;
+  padding: 0.75rem 56px 0.75rem 0.875rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-}
-
-.titleRow {
-  display: flex;
-  align-items: center;
+  justify-content: center;
   gap: 8px;
 }
 
 .nameTitle {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #0f172a;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  margin: 0;
-  min-width: 0;
-}
-
-.archivedTag {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 0.65rem;
-  font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: #eff6ff;
-  color: #2563eb;
-  border: 1px solid #bfdbfe;
+  @extend %title;
+  font-size: 1.05rem;
 }
 
 .infoRow {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.78rem;
-  color: #64748b;
-
-  span {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
+  @extend %infoRow;
+  font-size: 0.85rem;
 }
 
 .statsRow {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 2px;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fff, #fafbfc);
+  box-shadow: 0 2px 8px rgba(8, 12, 20, 0.03);
+  width: fit-content;
 }
 
 .statItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: #64748b;
+  @extend %statItem;
+  font-size: 0.78rem;
 }
 
 .statDot {
-  width: 3px;
-  height: 3px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
-  background: #cbd5e1;
+  background: rgba(203, 213, 225, 1);
   flex-shrink: 0;
+}
+
+.progressRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 4px 10px;
+  border-radius: 8px;
+  width: fit-content;
 }
 
 .updatedAtRow {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.74rem;
-  color: #64748b;
-  margin-top: 1px;
+  font-size: 0.76rem;
+  color: #999;
 }
 
-.actionsGroup {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+@include is-mobile-large-down {
+  .cardContent {
+    padding: 0.75rem;
+  }
 }

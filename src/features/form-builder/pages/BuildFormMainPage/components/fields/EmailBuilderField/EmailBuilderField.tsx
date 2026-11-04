@@ -1,4 +1,5 @@
 import React from "react";
+import { QuestionValidationSlot } from "../_features/AnswerValidationFeature";
 import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
 import { EmailBuilderFieldProps } from "./types";
 import BuilderEditableEmail from "../_editable-fields/BuilderEditableEmail";
@@ -33,6 +34,12 @@ const EmailBuilderField: React.FC<EmailBuilderFieldProps> = ({
         placeholder={fieldConfig.placeholder || "email@exemplo.com"}
         onPlaceholderChange={handlePlaceholderChange}
         disabled={false}
+        themeColor={themeColor}
+      />
+      <QuestionValidationSlot
+        sectionId={sectionId}
+        fieldConfig={fieldConfig}
+        isSelected={isSelected}
         themeColor={themeColor}
       />
     </BuilderQuestionFieldWrapper>

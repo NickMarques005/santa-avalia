@@ -1,8 +1,8 @@
 import { SlidePosition } from "@/shared/components/media/slider/HeroSlider/types";
-import { InProgressPublicEventItem } from "@/features/events/types/event.item.types";
+import type { PublicEventItem } from "@/features/events/types/event.public.types";
 
 export interface EventHeroSliderCardProps {
-  event: InProgressPublicEventItem;
+  event: PublicEventItem;
   position: SlidePosition;
   to: string;
 }

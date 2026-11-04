@@ -3,165 +3,106 @@ import clsx from "clsx";
 import pageStyles from "../EditEventPages.module.scss";
 import styles from "./EditEventGeneralPage.module.scss";
 
-import {
-  mockEventTaskStatuses,
-  mockEventTimeline,
-  mockProjectDistribution,
-} from "@/shared/mocks/editEventMockData";
-import { EVENT_SETUP_TASKS } from "@/features/events/constants/eventMainTasks.constants";
-
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
-import { useActivityLastSeen } from "@/features/activities/hooks/useActivityLastSeen";
+import { useGetActivityLastSeen } from "@/features/activities/services/useGetActivityLastSeen.api";
 import { useGetEventActivities } from "@/features/activities/services/useGetEventActivities.api";
 import { useGetEventActivityStats } from "@/features/activities/services/useGetEventActivityStats.api";
-import { useGetEventTasks } from "@/features/tasks/services/useGetEventTasks.api";
-import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
+import { useGetEventGeneral } from "@/features/events/services/useGetEventGeneral.api";
+import { useEventChecklistProgress } from "./hooks/useEventChecklistProgress";
+import { isEventClosedStatus } from "@/features/events/helpers/eventStatusHandler";
+import { toAsyncSectionState } from "./helpers/toAsyncSectionState";
 
 import HeaderEventBanner from "./components/HeaderEventBanner";
 import EventResourceGridSection from "./components/EventResourceGridSection";
-import OperationalSummarySection from "./components/OperationalSummarySection";
-import LastActivitySection from "./components/LastActivtySection";
+import EventJourneySection from "./components/EventJourneySection";
+import EventNextActionSection from "./components/EventNextActionSection";
+import PreparationChecklistSection from "./components/PreparationChecklistSection";
+import LastActivitySection from "./components/LastActivitySection";
 import ProjectDistributionSection from "./components/ProjectDistributionSection";
-import EventTimelineSection from "./components/EventTimelineSection";
-import EventProgressSection from "./components/EventProgressSection";
 import EventTasksSection from "./components/EventTasksSection";
-import SectionGrid from "@/shared/components/composition/grid/SectionGrid";
-import SectionGridItem from "@/shared/components/composition/grid/SectionGridItem";
-import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 
-const PHASES = [1, 2, 3, 4] as const;
+const RECENT_ACTIVITIES_LIMIT = 5;
+const PENDING_TASKS_LIMIT = 4;
 
 const EditEventGeneralPage: React.FC = () => {
   const { currentEvent } = useCurrentEditEvent();
-  const { isLaptopDown } = useResponsive();
-  const { navigateToEventEditSub } = useEventNavigation();
 
   const eventId = currentEvent?.event.id ?? "";
 
-  const { lastSeen } = useActivityLastSeen({ scope: "event", eventId });
-  const recentActivitiesQuery = useGetEventActivities({ eventId, limit: 5 });
-  const { data: activityStats } = useGetEventActivityStats(eventId);
+  // Checklist de preparação (GET /events/:id/progress) — alimenta a jornada e o checklist
+  const checklist = useEventChecklistProgress(eventId);
 
-  // Sem breakdown "pendente" server-side (status só filtra 1 valor exato por
-  // vez) — busca um lote (sem filtro de status, ordenado por prazo) e filtra
-  // done/cancelled no cliente. Suficiente pro volume normal de tasks de um
-  // evento; ver mesma ressalva em useMyTaskBehavior/useEventTaskBehavior.
-  const eventTasksQuery = useGetEventTasks({
-    eventId: currentEvent?.event.id ?? null,
-    limit: 100,
-    sort: "dueSoon",
+  // Contagens/variação dos recursos, distribuição de projetos e tarefas pendentes num fetch só
+  // (GET /events/:id/general). Revalidado pelo socket da edição quando membros/recursos mudam.
+  const generalQuery = useGetEventGeneral({ id: eventId || null, tasksLimit: PENDING_TASKS_LIMIT });
+  const general = generalQuery.data?.data;
+  const generalLoadState = toAsyncSectionState(generalQuery);
+
+  // Atividades: só leitura aqui (a marcação de lidas é da aba Atividades). Enquanto o
+  // last-seen não chega, "não lida" não é conhecido — a seção espera os dois.
+  const activitiesQuery = useGetEventActivities({ eventId, limit: RECENT_ACTIVITIES_LIMIT });
+  const lastSeenQuery = useGetActivityLastSeen({ scope: "event", eventId });
+  const { data: activityStats } = useGetEventActivityStats(eventId);
+  const activitiesLoadState = toAsyncSectionState(activitiesQuery, {
+    isLoading: lastSeenQuery.isLoading,
+    // Falha no last-seen não derruba a lista: sem watermark tudo conta como não lido
+    isError: false,
+    data: lastSeenQuery.data,
+    refetch: lastSeenQuery.refetch,
   });
 
   if (!currentEvent) return null;
 
-  const currentEventData = currentEvent.event;
-
-  const pendingTasks = (eventTasksQuery.data?.data ?? []).filter(
-    (t) => t.status !== "done" && t.status !== "cancelled",
-  );
-
-  const handleViewAllTasks = () => {
-    navigateToEventEditSub(currentEventData.id, "TASKS");
-  };
-
-  const handleViewAllActivities = () => {
-    console.log("Navegando para a página de atividades...");
-  };
-
-  const handleActivityClick = (activity: unknown) => {
-    console.log("Clicou na atividade:", activity);
-  };
-
-  // Fase = concluída quando TODAS as suas tasks estão done → 2/4 = 50%
-  const completedPhases = PHASES.filter((phase) =>
-    EVENT_SETUP_TASKS.filter((t) => t.phase === phase).every(
-      (t) => !!mockEventTaskStatuses[t.key],
-    ),
-  ).length;
-
-  const totalPhases = PHASES.length;
-  const eventProgress = Math.round((completedPhases / totalPhases) * 100);
-
-  const pendingTasksCount = pendingTasks.length;
-
-  const unreadActivitiesCount = activityStats?.unread ?? 0;
-  const recentActivities = recentActivitiesQuery.data?.data ?? [];
+  const event = currentEvent.event;
 
   return (
-    <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>
-      <HeaderEventBanner event={currentEventData} />
+    <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer, styles.page)}>
+      <HeaderEventBanner event={event} />
 
-      <EventResourceGridSection eventId={currentEventData.id ?? ""} />
+      <EventResourceGridSection eventId={event.id} resources={general?.resources} />
 
-      {isLaptopDown && <EventTimelineSection steps={mockEventTimeline} />}
-      {isLaptopDown && (
-        <OperationalSummarySection
-          event={currentEventData}
-          pendingTasksCount={pendingTasksCount}
-          unreadActivitiesCount={unreadActivitiesCount}
-          progress={eventProgress}
-          completedTaskCount={completedPhases}
-          totalTaskCount={totalPhases}
-        />
-      )}
+      <EventJourneySection
+        event={event}
+        progress={checklist.progress}
+        completedTasks={checklist.completedTasks}
+        pendingTaskLabels={checklist.pendingTaskLabels}
+        totalTasks={checklist.totalTasks}
+        aside={<EventNextActionSection event={event} />}
+      />
 
-      {/* Grid principal — colunas controladas por CSS (não inline style) para
-          permitir override responsivo sem !important */}
-      <SectionGrid gap="sm" className={styles.mainGrid}>
-        {/* Coluna esquerda */}
-        <SectionGrid columns="1fr" gap="sm" fullHeight>
-          {!isLaptopDown && (
-            <SectionGridItem>
-              <OperationalSummarySection
-                event={currentEventData}
-                pendingTasksCount={pendingTasksCount}
-                unreadActivitiesCount={unreadActivitiesCount}
-                progress={eventProgress}
-                completedTaskCount={completedPhases}
-                totalTaskCount={totalPhases}
-              />
-            </SectionGridItem>
-          )}
+      {/* Duas colunas que esticam até a mesma altura: cada coluna é um flex-column cujas
+          seções crescem (flex: 1) pra dividir o que sobrar — ver .column no scss */}
+      <div className={styles.mainGrid}>
+        <div className={styles.column}>
+          <PreparationChecklistSection
+            eventId={event.id}
+            phases={checklist.phases}
+            loadState={checklist.loadState}
+          />
+          <LastActivitySection
+            eventId={event.id}
+            activities={activitiesQuery.data?.data ?? []}
+            activityLastSeen={lastSeenQuery.data ?? null}
+            unreadCount={activityStats?.unread}
+            maxItems={RECENT_ACTIVITIES_LIMIT}
+            loadState={activitiesLoadState}
+          />
+        </div>
 
-          <SectionGridItem>
-            <LastActivitySection
-              activities={recentActivities}
-              activityLastSeen={lastSeen}
-              eventName={currentEventData.name}
-              eventId={currentEventData.id}
-              onViewAllActivities={handleViewAllActivities}
-              onActivityClick={handleActivityClick}
-              showEventName={false}
-              maxItems={5}
-            />
-          </SectionGridItem>
-
-          <SectionGridItem>
-            <ProjectDistributionSection data={mockProjectDistribution} />
-          </SectionGridItem>
-        </SectionGrid>
-
-        {/* Coluna direita — responsiva 1→2→1 colunas via .rightColumn */}
-        <SectionGrid gap="sm" className={styles.rightColumn}>
-          {!isLaptopDown && (
-            <SectionGridItem>
-              <EventTimelineSection steps={mockEventTimeline} />
-            </SectionGridItem>
-          )}
-          <SectionGridItem>
-            <EventProgressSection taskStatuses={mockEventTaskStatuses} />
-          </SectionGridItem>
-
-          <SectionGridItem>
-            <EventTasksSection
-              tasks={pendingTasks}
-              totalTasksCount={pendingTasksCount}
-              onViewAllTasks={handleViewAllTasks}
-              maxItems={4}
-            />
-          </SectionGridItem>
-        </SectionGrid>
-      </SectionGrid>
+        <div className={styles.column}>
+          <ProjectDistributionSection
+            eventId={event.id}
+            isEventClosed={isEventClosedStatus(event.status)}
+            projects={general?.projects}
+            loadState={generalLoadState}
+          />
+          <EventTasksSection
+            eventId={event.id}
+            tasks={general?.tasks}
+            loadState={generalLoadState}
+          />
+        </div>
+      </div>
     </div>
   );
 };

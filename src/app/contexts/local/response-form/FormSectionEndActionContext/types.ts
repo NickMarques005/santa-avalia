@@ -6,7 +6,6 @@ export interface FormEndInfo {
   finalSectionId: string;
   finalSection: FormSection;
   effectiveSectionsCount: number;
-  hasEarlyTermination: boolean;
 }
 
 // Props do provider

@@ -4,6 +4,7 @@ import {
   isFormImage,
   isFormQuestion,
   isFormTitleDescription,
+  isFormVideo,
   type FormContent,
 } from "@/features/form/types/form-content.types";
 import {
@@ -33,6 +34,7 @@ const CONTENT_TYPE_LABELS: Record<FormContent["type"], string> = {
   question: "Pergunta",
   "title-description": "Título e Descrição",
   image: "Imagem",
+  video: "Vídeo",
 };
 
 const FORM_COLUMNS: ExportColumn[] = [
@@ -113,6 +115,14 @@ const buildContentRow = (
       ...base,
       text: content.title ?? "—",
       description: content.description ?? content.caption ?? "—",
+    };
+  }
+
+  if (isFormVideo(content)) {
+    return {
+      ...base,
+      text: content.title ?? "—",
+      description: content.description ?? content.video?.caption ?? "—",
     };
   }
 

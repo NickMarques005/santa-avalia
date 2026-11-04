@@ -6,7 +6,7 @@ import {
 } from "../../../../../types/edit/settings.view.types";
 import { SettingsGroupSectionProps } from "./types";
 import ActionPanel from "@/shared/components/composition/action-bar/ActionPanel";
-import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenceBadge";
+import PresenceFloatingWrapper from "@/shared/components/collaboration/PresenceFloatingWrapper";
 import { useSettingsCollaboration } from "@/features/events/contexts/edit/SettingsCollaborationContext";
 
 const SettingsGroupSection: React.FC<SettingsGroupSectionProps> = ({
@@ -24,10 +24,8 @@ const SettingsGroupSection: React.FC<SettingsGroupSectionProps> = ({
     SETTINGS_VIEW_METADATA[SETTINGS_VIEWS.EVALUATION],
     SETTINGS_VIEW_METADATA[SETTINGS_VIEWS.SUBMISSIONS],
     SETTINGS_VIEW_METADATA[SETTINGS_VIEWS.FORM_BUILDER],
-    SETTINGS_VIEW_METADATA[SETTINGS_VIEWS.FEEDBACK],
     SETTINGS_VIEW_METADATA[SETTINGS_VIEWS.COLLABORATION],
     SETTINGS_VIEW_METADATA[SETTINGS_VIEWS.REPORTS],
-    SETTINGS_VIEW_METADATA[SETTINGS_VIEWS.ADVANCED],
   ];
 
   const settingsGroups = visibleGroups
@@ -40,14 +38,14 @@ const SettingsGroupSection: React.FC<SettingsGroupSectionProps> = ({
         {settingsGroups.map((group) => {
           const sectionEntries = entriesBySection.get(group.id) ?? [];
           return (
-            <div key={group.id} className={styles.panelItem}>
-              {sectionEntries.length > 0 && (
-                <ObjectPresenceBadge
-                  entries={sectionEntries}
-                  className={styles.presenceStack}
-                  labelRenderer={(entry) => `${entry.actor.name} está em ${group.title}`}
-                />
-              )}
+            <PresenceFloatingWrapper
+              key={group.id}
+              entries={sectionEntries}
+              fill={false}
+              right="1.1rem"
+              className={styles.panelItem}
+              labelRenderer={(entry) => `${entry.actor.name} está em ${group.title}`}
+            >
               <ActionPanel
                 title={group.title}
                 description={group.description}
@@ -55,7 +53,7 @@ const SettingsGroupSection: React.FC<SettingsGroupSectionProps> = ({
                 variant={"red"}
                 onClick={() => onNavigate(group.id)}
               />
-            </div>
+            </PresenceFloatingWrapper>
           );
         })}
       </div>

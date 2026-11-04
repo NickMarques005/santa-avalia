@@ -6,17 +6,11 @@
   border-bottom: 1px solid #e5e7eb;
 }
 
-.iconWrap {
+.illustration {
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  color: #fff;
-  background: linear-gradient(0deg, #6a1d2b 0%, #b8354d 20%, #e0303a 100%);
-  box-shadow: 0 4px 12px rgba(224, 48, 48, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  width: 50px;
+  height: 58px;
+  object-fit: contain;
 }
 
 .title {

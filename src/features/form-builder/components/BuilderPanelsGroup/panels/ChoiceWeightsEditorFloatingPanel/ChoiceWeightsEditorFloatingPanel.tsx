@@ -7,13 +7,17 @@ import FloatingPanelHeader from "@/shared/components/overlay/floating-panel/Floa
 import FloatingPanelContent from "@/shared/components/overlay/floating-panel/FloatingPanelContent";
 import FloatingPanelFooter from "@/shared/components/overlay/floating-panel/FloatingPanelFooter";
 import { useFormBuilderStore } from "@/app/stores/form-builder";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
+import {
+  FormQuestion,
+  isFormQuestion,
+} from "@/features/form/types/form-content.types";
 import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import FormInputField from "@/shared/components/controls/input/FormInputField";
 import CustomCheckboxField from "@/shared/components/controls/input/CustomCheckboxField";
 import { ChoiceWeightsEditorFloatingPanelProps } from "./types";
 import { ChoiceOptionItem } from "@/features/form/types/form-question-config.types";
 import { omitObject } from "@/shared/utils/object/omit";
+import { OTHER_OPTION_ID } from "@/shared/lib/validation/question-answer-validation";
 import { formatPoints } from "@/shared/utils/points/formatPoints";
 import { TbEqual, TbTrash, TbCheckbox } from "react-icons/tb";
 
@@ -29,6 +33,7 @@ const ChoiceWeightsEditorFloatingPanel: React.FC<
   const clearAllOptionWeights = useFormBuilderStore(
     (state) => state.clearAllOptionWeights,
   );
+  const updateQuestion = useFormBuilderStore((state) => state.updateQuestion);
   const section = sections.find((s) => s.id === sectionId);
   const question = section?.content.find((c) => c.id === questionId);
 
@@ -38,8 +43,18 @@ const ChoiceWeightsEditorFloatingPanel: React.FC<
   // Inicializa options quando o panel abre
   useEffect(() => {
     if (isOpen && question && isFormQuestion(question)) {
+      // "Outro" entra na lista como mais uma opção (id reservado): mesmos
+      // campos, mesma soma, e o salvar grava o peso dele em optionsConfig.
+      const options: ChoiceOptionItem[] = [...(question.options || [])];
+      if (question.optionsConfig?.allowOther) {
+        options.push({
+          id: OTHER_OPTION_ID,
+          label: question.optionsConfig.otherLabel || "Outro",
+          weight: question.optionsConfig.otherWeight,
+        });
+      }
       setLocalOptions(
-        (question.options || []).map((opt) => ({
+        options.map((opt) => ({
           ...opt,
           pointsInput: opt.weight?.points?.toString() || "",
         })),
@@ -176,20 +191,36 @@ const ChoiceWeightsEditorFloatingPanel: React.FC<
     // só o input vazio significa "sem peso definido")
     localOptions.forEach((opt) => {
       const points = parseFloat(opt.pointsInput);
-      if (!isNaN(points) && points >= 0) {
-        setOptionWeight(
-          sectionId,
-          questionId,
-          opt.id,
-          points,
-          opt.weight?.isCorrect,
-        );
+      if (isNaN(points) || points < 0) return;
+      if (opt.id === OTHER_OPTION_ID) {
+        updateQuestion(sectionId, questionId, {
+          optionsConfig: {
+            ...(question as FormQuestion).optionsConfig,
+            otherWeight: {
+              enabled: true,
+              points,
+              ...(opt.weight?.isCorrect !== undefined && {
+                isCorrect: opt.weight.isCorrect,
+              }),
+            },
+          },
+        });
+        return;
       }
+      setOptionWeight(
+        sectionId,
+        questionId,
+        opt.id,
+        points,
+        opt.weight?.isCorrect,
+      );
     });
     onClose();
   }, [
     canSave,
     localOptions,
+    question,
+    updateQuestion,
     sectionId,
     questionId,
     setOptionWeight,

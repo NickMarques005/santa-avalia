@@ -1,26 +1,71 @@
 import { IconType } from "react-icons";
-import { LuFilePen, LuGlobe, LuArchive, LuUser, LuFolderOpen } from "react-icons/lu";
-import { FormOverviewItem } from "@/features/form/types/form.item.types";
+import {
+  LuFilePen,
+  LuGlobe,
+  LuArchive,
+  LuFlag,
+  LuUser,
+  LuFolderOpen,
+} from "react-icons/lu";
+import { FormOverviewItem, MyFormScope } from "@/features/form/types/form.item.types";
+import { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
+import { FormStatus } from "../types/form.types";
 
+// Abas da Biblioteca de formulários — cada uma é uma rota/coleção própria (não um filtro), como em Templates:
+// público (publicados com visibilidade pública, de qualquer dono — nunca rascunho), meus (formulários avulsos que sou dono)
+// e projetos (formulários dos eventos de que participo).
+export type FormsTabType = "public" | "mine" | "project";
 
-// Filtro por tipo de formulário — "all" cobre single + event
-export type FormTypeFilterValue = "all" | "single" | "event";
+export const FORMS_TAB_TYPES: FormsTabType[] = ["public", "mine", "project"];
 
-export interface FormTypeFilterOption {
-  value: FormTypeFilterValue;
-  label: string;
-}
+export const FORMS_TAB_LABEL: Record<FormsTabType, string> = {
+  public: "Público",
+  mine: "Meus",
+  project: "Projetos",
+};
 
-export const formTypeFilterOptions: FormTypeFilterOption[] = [
-  { value: "all", label: "Todos" },
-  { value: "single", label: "Individuais" },
-  { value: "event", label: "De Projeto" },
-];
+// Segmento da URL (biblioteca/formularios/:tab)
+export const FORMS_TAB_SLUG: Record<FormsTabType, string> = {
+  public: "publicos",
+  mine: "meus",
+  project: "projetos",
+};
 
-export const FORM_TYPE_FILTER_VALUES: FormTypeFilterValue[] = ["all", "single", "event"];
+// Texto do estado vazio (sem busca ativa) de cada aba.
+export const FORMS_TAB_EMPTY_DESCRIPTION: Record<FormsTabType, string> = {
+  public: "Ainda não há formulários públicos publicados.",
+  mine: "Você ainda não criou nenhum formulário.",
+  project: "Nenhum formulário dos seus projetos por enquanto.",
+};
+
+export const FORMS_DEFAULT_TAB: FormsTabType = "mine";
+
+// `scope` de GET forms/me que cada aba consome ("mine" do back inclui os de evento; aqui "meus" são só os avulsos).
+export const FORMS_TAB_SCOPE: Record<FormsTabType, MyFormScope> = {
+  public: "public",
+  mine: "individual",
+  project: "project",
+};
+
+// Filtro de status dentro de cada aba (chips abaixo dos cards). "all" = sem filtro.
+export type FormStatusFilterValue = "all" | FormStatus;
+
+export const FORM_STATUS_FILTER_VALUES: FormStatusFilterValue[] = ["all", "published", "draft", "archived", "closed"];
+
+export const FORM_STATUS_FILTER_LABEL: Record<FormStatusFilterValue, string> = {
+  all: "Todos",
+  published: "Publicados",
+  draft: "Rascunhos",
+  archived: "Arquivados",
+  closed: "Encerrados",
+};
 
 // Ordenação da listagem
-export type FormOverviewSortValue = "recent" | "oldest" | "most_responses" | "alphabetical";
+export type FormOverviewSortValue =
+  | "recent"
+  | "oldest"
+  | "most_responses"
+  | "alphabetical";
 
 export interface FormOverviewSortOption {
   value: FormOverviewSortValue;
@@ -46,29 +91,35 @@ export const FORM_SORT_COMPARATORS: Record<
   FormOverviewSortValue,
   (a: FormOverviewItem, b: FormOverviewItem) => number
 > = {
-  recent: (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
-  oldest: (a, b) => new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime(),
+  recent: (a, b) =>
+    new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
+  oldest: (a, b) =>
+    new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime(),
   most_responses: (a, b) => (b.responsesCount ?? 0) - (a.responsesCount ?? 0),
   alphabetical: (a, b) => a.title.localeCompare(b.title, "pt-BR"),
 };
 
 // Status label/variant — reaproveitado pelo card e pelos badges
-export const FORM_STATUS_LABEL: Record<string, string> = {
+export const FORM_STATUS_LABEL: Record<FormStatus, string> = {
   draft: "Rascunho",
   published: "Publicado",
   archived: "Arquivado",
+  closed: "Encerrado",
 };
 
-export const FORM_STATUS_VARIANT: Record<string, "success" | "warning" | "danger" | "neutral"> = {
+export const FORM_STATUS_VARIANT: Record<FormStatus, ResourceBadgeVariant> = {
   draft: "neutral",
   published: "success",
-  archived: "danger",
+  archived: "archived",
+  closed: "purple",
 };
 
-export const FORM_STATUS_ICON: Record<string, IconType> = {
+export const FORM_STATUS_ICON: Record<FormStatus, IconType> = {
   draft: LuFilePen,
   published: LuGlobe,
   archived: LuArchive,
+  // Mesmo ícone do evento encerrado (eventStatusDisplay).
+  closed: LuFlag,
 };
 
 // Tag de tipo (De Projeto / Individual) — reaproveitada pelo card e pela

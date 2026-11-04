@@ -4,7 +4,7 @@ import EventResourcesTable from "../EventResourcesTable/EventResourcesTable";
 import EventResourceGrid from "../EventResourceGrid/EventResourceGrid";
 import EventResourceControls from "../EventResourceControls/EventResourceControls";
 import { ResourceOverviewItem } from "@/features/events/types/edit/resource/resource-overview.types";
-import { ResourceTypeFilterValue } from "../../constants/resourceTypeFilter.options";
+import { ResourceTypeFilterValue, resourceTypeFilterOptions } from "../../constants/resourceTypeFilter.options";
 import {
   ResourcesAttentionFilterValue,
   ResourcesTableSortValue,
@@ -21,6 +21,7 @@ interface EventResourcesSectionProps extends ResourceItemActionHandlers {
   isLoading?: boolean;
   searchControls: SearchInputControls;
   typeFilterControls: FilterControls<ResourceTypeFilterValue>;
+  typeOptions?: typeof resourceTypeFilterOptions;
   sorterControls: FilterControls<ResourcesTableSortValue>;
   viewToggleControls: ViewToggleControls<ResourcesTableViewType>;
   attentionFilterControls: FilterControls<ResourcesAttentionFilterValue>;
@@ -45,6 +46,7 @@ const EventResourcesSection: React.FC<EventResourcesSectionProps> = ({
   isLoading = false,
   searchControls,
   typeFilterControls,
+  typeOptions,
   sorterControls,
   viewToggleControls,
   attentionFilterControls,
@@ -70,6 +72,7 @@ const EventResourcesSection: React.FC<EventResourcesSectionProps> = ({
         totalCount={totalCount}
         searchControls={searchControls}
         typeFilterControls={typeFilterControls}
+        typeOptions={typeOptions}
         sorterControls={sorterControls}
         viewToggleControls={viewToggleControls}
         attentionFilterControls={attentionFilterControls}

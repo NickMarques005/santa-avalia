@@ -1,10 +1,11 @@
 import { BaseTemplateItem } from "@/features/templates/types/template-base.types";
 import { FormTemplate } from "@/features/templates/types/template-form.types";
 import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
+import { ReportTemplate } from "@/features/templates/types/template-report.types";
 
 export interface RawRecentTemplateItem {
-  templateType: "form" | "discipline";
-  template: FormTemplate | TemplateDiscipline;
+  templateType: "form" | "discipline" | "report";
+  template: FormTemplate | TemplateDiscipline | ReportTemplate;
 }
 
 // Mesma leitura defensiva de mapFormTemplateToEditFormTemplateItem.helper.ts
@@ -38,6 +39,24 @@ export function mapRecentTemplateToBaseItem(raw: RawRecentTemplateItem): BaseTem
         fieldCount: countFormFields(template),
         templateAddedBy: undefined,
         usageCount: template.usageCount,
+        updatedAt: template.updatedAt,
+      },
+    };
+  }
+
+  if (raw.templateType === "report") {
+    const template = raw.template as ReportTemplate;
+    return {
+      type: "report",
+      data: {
+        id: template.id,
+        title: template.title,
+        description: template.description,
+        reportType: template.reportType,
+        format: template.format,
+        visibility: template.visibility,
+        usageCount: template.usageCount,
+        lastUsedAt: template.lastUsedAt,
         updatedAt: template.updatedAt,
       },
     };

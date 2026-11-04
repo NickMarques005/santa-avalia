@@ -58,7 +58,7 @@ const UserProfileList: React.FC<UserProfileListProps> = ({
     <SkeletonCardList
       rowSpacing="8px"
       items={3}
-      SkeletonComponent={
+      SkeletonRenderer={
         <SkeletonProfileCard
           variant="horizontal"
           avatarSize="54px"
@@ -73,7 +73,7 @@ const UserProfileList: React.FC<UserProfileListProps> = ({
       user={user}
       variant="list"
       onView={() => actions.onView?.(user.id, user.username)}
-      onAddToEvent={() => actions.onAddToEvent?.(user.id)}
+      onAddToEvent={() => actions.onAddToEvent?.(user)}
     />
   );
 

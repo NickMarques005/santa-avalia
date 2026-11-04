@@ -8,7 +8,9 @@ const StandaloneMuiDatePicker: React.FC<StandaloneMuiDatePickerProps> = ({
   onChange,
   placeholder,
   disabled = false,
+  readOnly = false,
   disablePast = false,
+  clearable = false,
   minDate,
   maxDate,
   textFieldSx,
@@ -41,10 +43,12 @@ const StandaloneMuiDatePicker: React.FC<StandaloneMuiDatePickerProps> = ({
       value={valueDate}
       onChange={handleChange}
       disabled={disabled}
+      readOnly={readOnly}
       disablePast={disablePast}
       minDate={minDate ? parseISO(minDate) : undefined}
       maxDate={maxDate ? parseISO(maxDate) : undefined}
       slotProps={{
+        field: { clearable },
         textField: {
           placeholder,
           size: "small",

@@ -1,3 +1,4 @@
+import { isEventFinished } from "@/features/events/types/event.structure.types";
 import React from "react";
 import styles from "./EventStatsSection.module.scss";
 import type { EventViewData } from "@/features/events/types/event.view.types";
@@ -19,14 +20,18 @@ interface EventStatsSectionProps {
 const SCHEDULE_LABEL: Record<string, string> = {
   in_progress: "Em andamento",
   upcoming: "Evento agendado",
-  finished: "Encerrado",
+  closed: "Encerrado",
+  completed: "Concluído",
+  cancelled: "Cancelado",
   draft: "Não agendado",
 };
 
 const SCHEDULE_SUB: Record<string, string> = {
   in_progress: "Evento em progresso agora.",
   upcoming: "Programado e confirmado no sistema.",
-  finished: "Evento já encerrado.",
+  closed: "Evento já encerrado.",
+  completed: "Evento encerrado e concluído.",
+  cancelled: "Evento cancelado.",
   draft: "Evento ainda sem data definida.",
 };
 
@@ -152,11 +157,17 @@ const EventStatsSection: React.FC<EventStatsSectionProps> = ({ eventView }) => {
                 className={`${styles.dot} ${isScheduled ? styles.dotFilled : styles.dotEmpty}`}
               />
               <span
-                className={`${styles.dot} ${isActive || status === "completed" ? styles.dotFilled : styles.dotEmpty}`}
+                className={`${styles.dot} ${isActive || isEventFinished(status) ? styles.dotFilled : styles.dotEmpty}`}
               />
             </div>
             <span className={styles.footerText}>
-              {isScheduled ? "Confirmado" : "Pendente"}
+              {status === "cancelled"
+                ? "Cancelado"
+                : isEventFinished(status)
+                  ? "Finalizado"
+                  : isScheduled
+                    ? "Confirmado"
+                    : "Pendente"}
             </span>
           </div>
         </article>

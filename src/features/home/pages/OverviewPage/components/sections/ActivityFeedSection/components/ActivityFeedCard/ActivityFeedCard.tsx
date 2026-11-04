@@ -3,6 +3,7 @@ import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { useActivityFeedRedirect } from "@/shared/hooks/navigation/redirects/useActivityFeedRedirect";
 import styles from "./ActivityFeedCard.module.scss";
 import { getActivityFeedIcon } from "@/features/home/helpers/getActivityFeedIcon";
+import ActivityMessage from "@/features/activities/components/ActivityMessage";
 
 export interface ActivityFeedItem {
     id: string | number;
@@ -42,10 +43,10 @@ const ActivityFeedCard: React.FC<ActivityFeedCardProps> = ({ item, isLast }) => 
                         className={styles.messageLink}
                         onClick={() => redirectToActivity(item.entity!.type, item.entity!.id)}
                     >
-                        {item.message}
+                        <ActivityMessage message={item.message} />
                     </span>
                 ) : (
-                    <span className={styles.message}>{item.message}</span>
+                    <span className={styles.message}><ActivityMessage message={item.message} /></span>
                 )}
             </div>
         </li>

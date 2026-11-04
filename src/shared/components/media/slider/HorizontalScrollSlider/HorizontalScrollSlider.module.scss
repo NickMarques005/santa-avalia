@@ -6,18 +6,12 @@
   --btn-offset: 4px;
   --btn-zone: calc(var(--btn-size) + var(--btn-offset) * 2);
   --fade-width: 60px;
-  --mask-edge: calc(var(--fade-width));
 }
 
 .scrollContainer {
   display: flex;
   align-items: center;
   overflow-x: auto;
-  // Sem isso, `overflow-y` (não setado = visible) é forçado pelo spec do
-  // CSS a computar como `auto` (par com overflow-x != visible), tornando
-  // o container verticalmente "scrollável" também — qualquer gesto de
-  // scroll vertical (wheel/trackpad) sobre a tab bar rola esse eixo Y
-  // silenciosamente (sem barra, por causa do scrollbar-width abaixo).
   overflow-y: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -32,59 +26,69 @@
   min-width: 0;
 }
 
-.scrollContainer.maskedBoth {
+// Fade das bordas: UMA máscara só, e cada lado liga/desliga pela largura do seu degradê (--fade-left/--fade-right).
+// Largura 0 colapsa as paradas na borda (sem fade). Cada degradê usa paradas de smoothstep (0 → .16 → .5 → .84 → 1),
+// que fica suave nas duas pontas — com poucas paradas lineares a borda do fade aparece como um "degrau".
+// O @property permite animar a largura: o fade cresce/some em vez de pular quando o scroll chega numa ponta.
+@property --fade-left {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-right {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.scrollContainer {
+  --fade-left: 0px;
+  --fade-right: 0px;
   -webkit-mask-image: linear-gradient(
     to right,
-    rgba(0,0,0,0) 0%,
-    rgba(0,0,0,0.5) calc(var(--mask-edge) * 0.95),
-    rgba(0,0,0,1) var(--mask-edge),
-    rgba(0,0,0,1) calc(100% - var(--mask-edge)),
-    rgba(0,0,0,0.5) calc(100% - calc(var(--mask-edge) * 0.95)),
-    rgba(0,0,0,0) 100%
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0.16) calc(var(--fade-left) * 0.25),
+    rgba(0, 0, 0, 0.5) calc(var(--fade-left) * 0.5),
+    rgba(0, 0, 0, 0.84) calc(var(--fade-left) * 0.75),
+    rgba(0, 0, 0, 1) var(--fade-left),
+    rgba(0, 0, 0, 1) calc(100% - var(--fade-right)),
+    rgba(0, 0, 0, 0.84) calc(100% - var(--fade-right) * 0.75),
+    rgba(0, 0, 0, 0.5) calc(100% - var(--fade-right) * 0.5),
+    rgba(0, 0, 0, 0.16) calc(100% - var(--fade-right) * 0.25),
+    rgba(0, 0, 0, 0) 100%
   );
   mask-image: linear-gradient(
     to right,
-    rgba(0,0,0,0) 0%,
-    rgba(0,0,0,0.5) calc(var(--mask-edge) * 0.95),
-    rgba(0,0,0,1) var(--mask-edge),
-    rgba(0,0,0,1) calc(100% - var(--mask-edge)),
-    rgba(0,0,0,0.5) calc(100% - calc(var(--mask-edge) * 0.95)),
-    rgba(0,0,0,0) 100%
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0.16) calc(var(--fade-left) * 0.25),
+    rgba(0, 0, 0, 0.5) calc(var(--fade-left) * 0.5),
+    rgba(0, 0, 0, 0.84) calc(var(--fade-left) * 0.75),
+    rgba(0, 0, 0, 1) var(--fade-left),
+    rgba(0, 0, 0, 1) calc(100% - var(--fade-right)),
+    rgba(0, 0, 0, 0.84) calc(100% - var(--fade-right) * 0.75),
+    rgba(0, 0, 0, 0.5) calc(100% - var(--fade-right) * 0.5),
+    rgba(0, 0, 0, 0.16) calc(100% - var(--fade-right) * 0.25),
+    rgba(0, 0, 0, 0) 100%
   );
+  transition:
+    --fade-left 0.2s ease,
+    --fade-right 0.2s ease;
 }
 
-.scrollContainer.maskedRight {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    rgba(0,0,0,1) 0%,
-    rgba(0,0,0,1) calc(100% - var(--mask-edge)),
-    rgba(0,0,0,0.5) calc(100% - calc(var(--mask-edge) * 0.95)),
-    rgba(0,0,0,0) 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    rgba(0,0,0,1) 0%,
-    rgba(0,0,0,1) calc(100% - var(--mask-edge)),
-    rgba(0,0,0,0.5) calc(100% - calc(var(--mask-edge) * 0.95)),
-    rgba(0,0,0,0) 100%
-  );
-}
-
+// Já rolou pra direita: some o conteúdo cortado à ESQUERDA (transparente na borda → opaco para dentro).
 .scrollContainer.maskedLeft {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    rgba(0,0,0,0) 0%,
-    rgba(0,0,0,0.5) calc(var(--mask-edge) * 0.95),
-    rgba(0,0,0,1) var(--mask-edge),
-    rgba(0,0,0,1) 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    rgba(0,0,0,0) 0%,
-    rgba(0,0,0,0.5) calc(var(--mask-edge) * 0.95),
-    rgba(0,0,0,1) var(--mask-edge),
-    rgba(0,0,0,1) 100%
-  );
+  --fade-left: var(--fade-width);
+}
+
+// Ainda há conteúdo à direita: some o conteúdo cortado à DIREITA (opaco → transparente na borda).
+.scrollContainer.maskedRight {
+  --fade-right: var(--fade-width);
+}
+
+.scrollContainer.maskedBoth {
+  --fade-left: var(--fade-width);
+  --fade-right: var(--fade-width);
 }
 
 .scrollContainer::-webkit-scrollbar {

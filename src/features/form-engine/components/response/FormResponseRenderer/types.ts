@@ -29,10 +29,17 @@ export interface FormResponseRendererProps {
   isSubmitSuccess?: boolean;
   onResetSuccess?: () => void;
   onExitForm?: () => void;
+  // Textos da tela de sucesso (default = formulário/prévia); a avaliação real sobrescreve.
+  successTitle?: string;
+  successDescription?: string;
+  exitFormLabel?: string;
 
   // Features
   questionNumbering?: QuestionNumberingConfig;
   showProgressBar?: boolean;
+  // false esconde o "Enviar" da última página (a tela envia por outro caminho); `submitHint` ocupa o lugar dele.
+  showSubmitButton?: boolean;
+  submitHint?: string;
   // Navegação dos itens do formulário (ATENÇÃO: utilizado apenas um por vez)
   questionNavigation?: QuestionNavigationConfig;  // Ou é navegação de questões
   sectionNavigation?: SectionNavigationConfig;    // Ou é navegação de seções

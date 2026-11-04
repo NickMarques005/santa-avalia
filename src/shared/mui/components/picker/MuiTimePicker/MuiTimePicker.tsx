@@ -36,6 +36,7 @@ function MuiTimePicker<TFieldValues extends FieldValues = FieldValues>(
               }}
               disabled={disabled}
               minutesStep={minutesStep}
+              timeSteps={{ hours: 1, minutes: minutesStep }}
               slotProps={{
                 textField: {
                   label,
@@ -67,6 +68,7 @@ function MuiTimePicker<TFieldValues extends FieldValues = FieldValues>(
       }}
       disabled={disabled}
       minutesStep={minutesStep}
+      timeSteps={{ hours: 1, minutes: minutesStep }}
       slotProps={{
         textField: {
           label,

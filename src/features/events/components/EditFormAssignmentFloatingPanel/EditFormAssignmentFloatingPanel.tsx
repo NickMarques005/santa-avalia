@@ -1,3 +1,4 @@
+import { isEventClosedStatus } from "@/features/events/helpers/eventStatusHandler";
 import React, { useEffect, useState } from "react";
 import {
   LuLink,
@@ -46,7 +47,10 @@ import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.
 import { formStatusLabelMap } from "@/features/form/constants/form-status.map.labels";
 import styles from "./EditFormAssignmentFloatingPanel.module.scss";
 
-const FORM_STATUS_BADGE_COLORS: Record<string, { color: string; bgColor: string }> = {
+const FORM_STATUS_BADGE_COLORS: Record<
+  string,
+  { color: string; bgColor: string }
+> = {
   draft: { color: "#4b5563", bgColor: "#f3f4f6" },
   published: { color: "#16a34a", bgColor: "rgba(22, 163, 74, 0.12)" },
   archived: { color: "#b91c1c", bgColor: "rgba(185, 28, 28, 0.12)" },
@@ -54,7 +58,7 @@ const FORM_STATUS_BADGE_COLORS: Record<string, { color: string; bgColor: string 
 
 const ACCESS_MODE_OPTIONS = [
   { value: "restricted", label: "Restrito — só os avaliadores selecionados" },
-  { value: "open", label: "Aberto — qualquer avaliador do evento" },
+  { value: "open", label: "Aberto — qualquer avaliador do evento pode se adicionar" },
 ];
 
 const EVALUATORS_PAGE_SIZE = 6;
@@ -64,21 +68,32 @@ const EditFormAssignmentFloatingPanel: React.FC = () => {
     useEditFormAssignment();
   const { currentEvent } = useCurrentEditEvent();
   const eventId = currentEvent?.event?.id ?? null;
+  const eventStatus = currentEvent?.event?.status;
+  const isEventClosed = isEventClosedStatus(eventStatus);
   const period = currentEvent?.event?.period ?? null;
 
   const sessionQuery = useGetFormAssignmentSession(eventId, assignment?.id, {
     enabled: isOpen,
   });
-  const linkDetailQuery = useGetFormAssignmentDetail(eventId, isOpen ? assignment?.id : null);
+  const linkDetailQuery = useGetFormAssignmentDetail(
+    eventId,
+    isOpen ? assignment?.id : null,
+  );
   const linkDetail = linkDetailQuery.data;
   const resolvedSession = sessionQuery.data
     ? resolveSessionDisplayFields(sessionQuery.data, period)
     : null;
-  const isLinkDetailLoading = linkDetailQuery.isLoading || sessionQuery.isLoading;
+  const isLinkDetailLoading =
+    linkDetailQuery.isLoading || sessionQuery.isLoading;
+  // Quem já iniciou/concluiu a avaliação não sai do vínculo (apagaria o trabalho dele).
+  const startedEvaluatorIds = new Set(linkDetail?.startedEvaluatorIds ?? []);
 
   const {
     accessMode,
     setAccessMode,
+    openEvaluatorsLimit,
+    setOpenEvaluatorsLimit,
+    isOpenLimitInvalid,
     restrictedToSessionPeriod,
     setRestrictedToSessionPeriod,
     relativeWeight,
@@ -99,6 +114,7 @@ const EditFormAssignmentFloatingPanel: React.FC = () => {
     projectId,
     assignment,
     isPublished,
+    isEventClosed,
     onDone: close,
     session: sessionQuery.data ?? null,
     period,
@@ -138,14 +154,21 @@ const EditFormAssignmentFloatingPanel: React.FC = () => {
       />
 
       <FloatingPanelContent>
-        {isPublished && (
+        {isEventClosed ? (
           <p className={styles.disabledNotice}>
-            Este projeto já está publicado — despublique-o para editar esta
-            vinculação.
+            O evento foi encerrado — esta vinculação não pode mais ser alterada.
           </p>
+        ) : (
+          isPublished && (
+            <p className={styles.disabledNotice}>
+              Este projeto já está publicado — horários, avaliadores e modo de
+              acesso ainda podem ser ajustados. O peso relativo só muda com o
+              projeto despublicado.
+            </p>
+          )
         )}
 
-        <CustomWrapper padding={"1rem"} variant="outlined">
+        <CustomWrapper fullHeight={false} padding={"1rem"} variant="outlined">
           <ContentSection title="Detalhes do vínculo" groupIcon={LuIdCard}>
             {isLinkDetailLoading ? (
               <BaseLoader color="#666" />
@@ -192,14 +215,22 @@ const EditFormAssignmentFloatingPanel: React.FC = () => {
                       {linkDetail?.formTitle ?? "—"}
                     </span>
                     {linkDetail?.formStatus && (
-                    <CustomBadge
-                      label={formStatusLabelMap[linkDetail.formStatus] ?? linkDetail.formStatus}
-                      color={FORM_STATUS_BADGE_COLORS[linkDetail.formStatus]?.color}
-                      bgColor={FORM_STATUS_BADGE_COLORS[linkDetail.formStatus]?.bgColor}
-                      size="sm"
-                      className={styles.linkDetailStatusBadge}
-                    />
-                  )}
+                      <CustomBadge
+                        label={
+                          formStatusLabelMap[linkDetail.formStatus] ??
+                          linkDetail.formStatus
+                        }
+                        color={
+                          FORM_STATUS_BADGE_COLORS[linkDetail.formStatus]?.color
+                        }
+                        bgColor={
+                          FORM_STATUS_BADGE_COLORS[linkDetail.formStatus]
+                            ?.bgColor
+                        }
+                        size="sm"
+                        className={styles.linkDetailStatusBadge}
+                      />
+                    )}
                   </div>
                 </div>
 
@@ -240,7 +271,7 @@ const EditFormAssignmentFloatingPanel: React.FC = () => {
           </ContentSection>
         </CustomWrapper>
 
-        <CustomWrapper padding={"1rem"}  variant="outlined">
+        <CustomWrapper fullHeight={false} padding={"1rem"} variant="outlined">
           <ContentSection
             title="Configurações do vínculo"
             groupIcon={LuSettings2}
@@ -254,9 +285,36 @@ const EditFormAssignmentFloatingPanel: React.FC = () => {
                   setAccessMode(e.target.value as "restricted" | "open")
                 }
                 options={ACCESS_MODE_OPTIONS}
-                disabled={isPublished}
+                disabled={isEventClosed}
               />
             </div>
+
+            {accessMode === "open" && (
+              <div className={styles.field}>
+                <span className={styles.fieldLabelRow}>
+                  <span className={styles.fieldLabel}>Limite de avaliadores</span>
+                  <HoverInfoIconWrap
+                    icon={LuInfo}
+                    scheme="info"
+                    size="sm"
+                    title="Como funciona o modo aberto?"
+                    description="Quem tem o cargo habilitado para avaliar pode iniciar a própria avaliação deste formulário, sem ser designado antes. Os avaliadores selecionados abaixo já recebem a avaliação; os demais entram sozinhos até o limite (que conta os designados também)."
+                    placement="top"
+                    ariaLabel="Como funciona o modo aberto?"
+                  />
+                </span>
+                <FormInputField
+                  id="edit-form-assignment-open-limit"
+                  type="number"
+                  min={1}
+                  max={100}
+                  placeholder="Ex: 10"
+                  value={openEvaluatorsLimit}
+                  onChange={(e) => setOpenEvaluatorsLimit(e.target.value)}
+                  disabled={isEventClosed}
+                />
+              </div>
+            )}
 
             <div className={styles.field}>
               <CheckboxRow
@@ -269,7 +327,7 @@ const EditFormAssignmentFloatingPanel: React.FC = () => {
                 }
                 checked={restrictedToSessionPeriod}
                 onChange={setRestrictedToSessionPeriod}
-                disabled={isPublished}
+                disabled={isEventClosed}
               />
             </div>
 
@@ -296,18 +354,15 @@ const EditFormAssignmentFloatingPanel: React.FC = () => {
                 placeholder="Ex: 40"
                 value={relativeWeight}
                 onChange={(e) => setRelativeWeight(e.target.value)}
-                disabled={isPublished}
+                disabled={isPublished || isEventClosed}
               />
             </div>
           </ContentSection>
         </CustomWrapper>
 
-        {!isPublished && (
-          <CustomWrapper padding={"1rem"} variant="outlined">
-            <ContentSection
-              title="Adicionar avaliador"
-              groupIcon={LuUserPlus}
-            >
+        {!isEventClosed && (
+          <CustomWrapper fullHeight={false} padding={"1rem"} variant="outlined">
+            <ContentSection title="Adicionar avaliador" groupIcon={LuUserPlus}>
               <EventMemberSearchField
                 eventId={eventId}
                 excludedIds={evaluatorIds}
@@ -382,12 +437,19 @@ const EditFormAssignmentFloatingPanel: React.FC = () => {
                       </span>
                       <IconToggleButton
                         icon={LuX}
-                        ariaLabel={`Remover ${evaluator.name}`}
+                        ariaLabel={
+                          startedEvaluatorIds.has(evaluator.userId)
+                            ? `${evaluator.name} já iniciou a avaliação e não pode ser removido`
+                            : `Remover ${evaluator.name}`
+                        }
                         variant="ghost"
                         scheme="neutral"
                         size="xs"
                         radius="circle"
-                        disabled={isPublished}
+                        disabled={
+                          isEventClosed ||
+                          startedEvaluatorIds.has(evaluator.userId)
+                        }
                         onClick={() => removeEvaluator(evaluator.userId)}
                       />
                     </div>
@@ -406,7 +468,7 @@ const EditFormAssignmentFloatingPanel: React.FC = () => {
                             )
                           }
                           placeholder="Data"
-                          disabled={isPublished}
+                          disabled={isEventClosed}
                         />
                       </div>
                       <div className={styles.pickerField}>
@@ -423,7 +485,8 @@ const EditFormAssignmentFloatingPanel: React.FC = () => {
                             )
                           }
                           placeholder="Horário"
-                          disabled={isPublished}
+                          minutesStep={1}
+                          disabled={isEventClosed}
                         />
                       </div>
                     </div>
@@ -449,8 +512,9 @@ const EditFormAssignmentFloatingPanel: React.FC = () => {
           onClick={submit}
           loading={isSubmitting}
           disabled={
-            isPublished ||
+            isEventClosed ||
             isRestrictedWithoutEvaluators ||
+            isOpenLimitInvalid ||
             isScheduleInconsistent ||
             !isDirty
           }

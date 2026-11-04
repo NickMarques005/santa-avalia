@@ -3,13 +3,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 1rem 1.25rem;
+  padding: 1rem 1.25rem 1rem 1.65rem;
   border-radius: 10px;
   font-size: $font-size-md;
   background-color: #f9f9f9;
-  border-left: 4px solid #ccc;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
   transition: all 0.2s ease;
+  @include accent-bar(var(--message-bar, #ccc));
 }
 
 .content {
@@ -48,7 +48,7 @@
 
 .success {
   background-color: #e6f8ec;
-  border-left-color: #28a745;
+  --message-bar: #28a745;
   color: #28a745;
 
   .title {
@@ -62,7 +62,7 @@
 
 .warning {
   background-color: #fff8e6;
-  border-left-color: #f0ad4e;
+  --message-bar: #f0ad4e;
   color: #d38c00;
 
   .title {
@@ -76,7 +76,7 @@
 
 .error {
   background-color: #fcebea;
-  border-left-color: #e3342f;
+  --message-bar: #e3342f;
   color: #cc1f1a;
 
   .title {
@@ -90,7 +90,7 @@
 
 .default {
   background-color: #f4f4f4;
-  border-left-color: #999;
+  --message-bar: #999;
   color: #666;
 
   .title {
@@ -103,10 +103,11 @@
 }
 
 .compact {
-  padding: 0.75rem;
+  padding: 0.75rem 0.75rem 0.75rem 1.4rem;
   font-size: $font-size-sm;
   border-radius: 8px;
   gap: 0.5rem;
+  @include accent-bar(var(--message-bar, #ccc), $inset: 0.55rem, $edge: 0.55rem);
 
   .icon {
     font-size: $font-size-xl;
@@ -163,7 +164,13 @@
   .container {
     gap: 0.3rem;
     font-size: $font-size-sm;
-    padding: 0.75rem;
+    padding: 0.75rem 0.75rem 0.75rem 1.4rem;
+
+    &::before {
+      top: 0.55rem;
+      bottom: 0.55rem;
+      left: 0.55rem;
+    }
   }
 
   .content {

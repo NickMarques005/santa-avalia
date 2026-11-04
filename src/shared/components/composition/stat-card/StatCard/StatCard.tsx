@@ -2,6 +2,7 @@ import React from "react";
 import clsx from "clsx";
 import styles from "./StatCard.module.scss";
 import { StatCardProps } from "./types";
+import SkeletonBox from "@/shared/components/feedback/skeleton/box/SkeletonBox";
 
 // Card de estatística genérico (accent bar + icon wrap + valor) — movido de
 // EditEventMembersPage/components/MemberStatCard pra shared, já que
@@ -15,6 +16,7 @@ const StatCard: React.FC<StatCardProps> = ({
   subLabel,
   accentColor,
   trend,
+  isLoading,
   className,
 }) => {
   return (
@@ -30,8 +32,10 @@ const StatCard: React.FC<StatCardProps> = ({
 
       <div className={styles.body}>
         <div className={styles.valueRow}>
-          <span className={styles.value}>{value}</span>
-          {trend && (
+          <span className={styles.value}>
+            {isLoading ? <SkeletonBox width="2.5em" height="1em" radius="8px" /> : value}
+          </span>
+          {trend && !isLoading && (
             <span
               className={clsx(
                 styles.trend,
@@ -43,7 +47,7 @@ const StatCard: React.FC<StatCardProps> = ({
           )}
         </div>
         <span className={styles.label}>{label}</span>
-        {subLabel && <span className={styles.sub}>{subLabel}</span>}
+        {subLabel && !isLoading && <span className={styles.sub}>{subLabel}</span>}
       </div>
     </div>
   );

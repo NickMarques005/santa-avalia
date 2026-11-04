@@ -1,0 +1,35 @@
+@use "../../../../styles/status.tokens" as *;
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: $cal-text-muted;
+}
+
+.value {
+  color: $cal-text;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  height: 6px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+// --status-accent vem do tema de status aplicado no card
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--status-accent);
+  transition: width 0.3s ease;
+}

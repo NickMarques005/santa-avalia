@@ -8,7 +8,6 @@ import React, {
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import styles from "./AddMembersSection.module.scss";
 import { AppUser } from "@/features/user/types/user.types";
-import { UserRole } from "@/shared/types/auth/userRole.types";
 import SearchMemberOptionCard from "@/features/user/components/_cards/SearchMemberOptionCard";
 import MuiAutoCompleteInput from "@/shared/mui/components/input/MuiAutoCompleteInput";
 
@@ -60,22 +59,6 @@ const AddMembersSection: React.FC<Props> = ({
     () => controllerIsLoading,
     [controllerIsLoading],
   );
-
-  const defaultRole = "avaliador" as unknown as UserRole;
-
-  const buildTempUserFromFreeText = useCallback((value: string): AppUser => {
-    const normalized = value.trim();
-    const username = normalized.toLowerCase().replace(/\s+/g, ".");
-    const tempId = `temp-${Date.now()}`;
-    return {
-      id: tempId,
-      name: normalized,
-      username,
-      email: `${username}@local.test`,
-      role: defaultRole,
-      avatar: undefined,
-    } as AppUser;
-  }, []);
 
   const handleAddAndClose = useCallback(
     (user: AppUser) => {
@@ -155,13 +138,9 @@ const AddMembersSection: React.FC<Props> = ({
         o.name.toLowerCase() === v.toLowerCase() ||
         (o.username || "").toLowerCase() === v.toLowerCase(),
     );
-    if (exact) {
-      e.preventDefault();
-      handleAddAndClose(exact);
-      return;
-    }
+    // Enter só seleciona um usuário já encontrado na busca — nunca cria um novo
     e.preventDefault();
-    handleAddAndClose(buildTempUserFromFreeText(v));
+    if (exact) handleAddAndClose(exact);
   };
 
   const loading = isControllerMode ? controllerLoading : loadingLocal;
@@ -195,7 +174,10 @@ const AddMembersSection: React.FC<Props> = ({
           </li>
         )}
         onChange={(user) => {
-          if (user && !excludedIds.has(user.id)) handleAddAndClose(user);
+          // freeSolo pode entregar o texto digitado (string) — só aceita usuário da busca
+          if (user && typeof user === "object" && !excludedIds.has(user.id)) {
+            handleAddAndClose(user);
+          }
         }}
         onKeyDown={handleKeyDown}
         inputRef={inputRef}

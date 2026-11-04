@@ -41,9 +41,8 @@
   justify-content: center;
   flex-shrink: 0;
   overflow: hidden;
-  background: #f8fafc;
+  background: #f2f4f6;
   position: relative;
-  // Eventos passam pelo avatar até o stretchLink
   pointer-events: none;
 
   &.list {

@@ -1,21 +1,25 @@
 # Introdução às Avaliações
 
-As avaliações são o momento central do Santa Avalia — é quando os avaliadores analisam cada projeto e registram suas notas e observações com base no formulário configurado para o evento.
+As avaliações são o momento central do Santa Avalia: os avaliadores analisam cada projeto e registram notas e observações nos formulários vinculados a ele.
 
 ## Como funciona o processo
 
-1. O Gerente delega projetos aos avaliadores antes do período de avaliação
-2. O evento avança para a fase **Em andamento**
-3. Cada avaliador acessa os projetos sob sua responsabilidade e preenche o formulário
-4. O Gerente acompanha o progresso em tempo real
-5. Ao encerrar o período, os dados são consolidados nos relatórios
+1. A organização cria os [vínculos](/documentacao/avaliacoes/vinculos) entre formulários, projetos e avaliadores e publica os projetos.
+2. O evento avança para a fase **Em andamento**.
+3. Cada avaliador abre suas avaliações e preenche o formulário.
+4. A organização acompanha o progresso em tempo real.
+5. Ao encerrar o evento, o resultado é consolidado e congelado, e fica disponível nos relatórios.
 
 ## Quem pode avaliar
 
-Apenas usuários com perfil **Avaliador** ou **Gerente** dentro de um evento podem registrar avaliações. Um avaliador só vê os projetos que foram delegados a ele.
+Avalia quem é membro do evento com permissão de avaliar (perfil **Avaliador** ou **Gerente**). Em vínculos **restritos**, só os avaliadores designados avaliam; em vínculos **abertos**, qualquer avaliador do evento pode avaliar. Integrantes do grupo de um projeto não podem avaliá-lo.
+
+## Resultados
+
+Nota e posição dos projetos são calculadas pelo servidor. Por padrão, os avaliadores **não** veem os resultados; o organizador pode liberá-los nas configurações do evento. A divulgação ao público é uma etapa separada: veja [Encerramento](/documentacao/eventos/encerramento).
 
 ## Próximos passos
 
-- [Como Avaliar um Projeto](/documentacao/avaliacoes/como-avaliar) — passo a passo do avaliador
-- [Delegação de Avaliadores](/documentacao/avaliacoes/delegacao) — como o Gerente distribui os projetos
-- [Acompanhamento em Tempo Real](/documentacao/avaliacoes/acompanhamento) — como monitorar o progresso
+- [Como Avaliar um Projeto](/documentacao/avaliacoes/como-avaliar)
+- [Vínculos de Avaliação](/documentacao/avaliacoes/vinculos)
+- [Acompanhamento em Tempo Real](/documentacao/avaliacoes/acompanhamento)

@@ -9,4 +9,6 @@ export interface ToggleGroupProps<T extends string | number | boolean> {
   containerClassName?: string;
   toggleClassName?: string;
   variant?: "default" | "square" | "circle";
+  /** Família de cor do estado ativo: primary (vermelho, padrão) ou admin (azul). */
+  scheme?: "primary" | "admin";
 }

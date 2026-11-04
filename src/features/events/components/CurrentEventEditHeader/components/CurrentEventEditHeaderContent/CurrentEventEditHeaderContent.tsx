@@ -48,21 +48,20 @@ import { useEventManagementPermissions } from "@/features/events/hooks/useEventM
 import EventPermissionGate from "@/features/events/components/EventPermissionGate";
 import { useEventProjectCount } from "@/features/events/hooks/useEventProjectCount";
 import EventSetupPopover from "./components/EventSetupPopover";
+import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
+import { useEventChecklistProgress } from "@/features/events/pages/edit/EditEventGeneralPage/hooks/useEventChecklistProgress";
+import type { EventStatus } from "@/features/events/types/event.structure.types";
+import { getUnpublishLockReason } from "@/features/events/helpers/eventStatusHandler";
 
-const STATUS_LABELS: Record<string, string> = {
-  draft: "Rascunho",
-  upcoming: "Em breve",
-  in_progress: "Em andamento",
-  completed: "Concluído",
-  cancelled: "Cancelado",
+// Rótulo e tom vêm do mesmo helper do banner, só o formato muda (pill, sem dot)
+const StatusBadge = ({ status }: { status: EventStatus }) => {
+  const { label, tone } = getEventStatusDisplay(status);
+  return (
+    <span className={styles.statusBadge} data-tone={tone}>
+      {label}
+    </span>
+  );
 };
-
-const StatusBadge = ({ status }: { status: string }) => (
-  <span className={styles.statusBadge} data-status={status}>
-    <span className={styles.statusDot} />
-    {STATUS_LABELS[status] ?? status}
-  </span>
-);
 
 const ArchivedBadge = () => (
   <span className={styles.archivedBadge}>
@@ -84,6 +83,7 @@ const Chip = ({ icon: Icon, label }: ChipProps) => (
 );
 
 interface PresenceRowProps {
+  showOnline: boolean;
   onlineCount: number;
   projectCount: number;
   onlineMembers: EventCompactMember[];
@@ -92,6 +92,7 @@ interface PresenceRowProps {
 }
 
 const PresenceRow = ({
+  showOnline,
   onlineCount,
   projectCount,
   onlineMembers,
@@ -99,23 +100,27 @@ const PresenceRow = ({
   presenceTriggerRef,
 }: PresenceRowProps) => (
   <div className={styles.presenceRow}>
-    <button
-      type="button"
-      ref={presenceTriggerRef}
-      className={styles.presenceOnline}
-      onClick={onOpenPresence}
-    >
-      <div className={styles.onlineDot} />
-      <AvatarGroup
-        members={onlineMembers}
-        count={onlineCount}
-        maxVisible={3}
-        hasLabel={false}
-        size={24}
-      />
-      <span className={styles.presenceLabel}>{onlineCount} online agora</span>
-    </button>
-    <span className={styles.presenceSep}>|</span>
+    {showOnline && (
+      <>
+        <button
+          type="button"
+          ref={presenceTriggerRef}
+          className={styles.presenceOnline}
+          onClick={onOpenPresence}
+        >
+          <div className={styles.onlineDot} />
+          <AvatarGroup
+            members={onlineMembers}
+            count={onlineCount}
+            maxVisible={3}
+            hasLabel={false}
+            size={24}
+          />
+          <span className={styles.presenceLabel}>{onlineCount} online agora</span>
+        </button>
+        <span className={styles.presenceSep}>|</span>
+      </>
+    )}
     <div className={styles.presenceItem}>
       <LuFolderOpen size={13} color="currentColor" />
       <span>{projectCount} projetos</span>
@@ -124,14 +129,15 @@ const PresenceRow = ({
 );
 
 interface SetupProgressProps {
+  label: string;
   percent: number;
   onOpen: () => void;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
 }
 
-const SetupProgress = ({ percent, onOpen, triggerRef }: SetupProgressProps) => (
+const SetupProgress = ({ label, percent, onOpen, triggerRef }: SetupProgressProps) => (
   <button type="button" ref={triggerRef} className={styles.setupRow} onClick={onOpen}>
-    <span className={styles.setupLabel}>Setup do evento</span>
+    <span className={styles.setupLabel}>{label}</span>
     <span className={styles.setupPercent}>{percent}% completo</span>
     <div className={styles.progressBar}>
       <motion.div
@@ -161,20 +167,23 @@ const CurrentEventEditHeaderContent = ({
   } = useEditEventPublication();
   const { requestDuplicate, requestLeaveEvent } = useEditEventLifecycle();
   const { open: openEditInfoPanel } = useEditEventInfo();
-  const { canPublish, canDuplicate, canExportData } = useEventManagementPermissions(
+  const { canPublish, canDuplicate } = useEventManagementPermissions(
     currentEvent?.event,
   );
-  const moreActions = getEventEditHeaderMoreActions({ canDuplicate, canExportData });
-  const { onlineCount, onlineMembers, isPresenceReady } = useEventPresence();
+  const moreActions = getEventEditHeaderMoreActions({ canDuplicate });
+  const { onlineCount, onlineMembers, isPresenceReady, isEnabled: isPresenceOn } = useEventPresence();
   const [isPresenceOpen, setIsPresenceOpen] = useState(false);
   const presenceTriggerRef = useRef<HTMLButtonElement>(null);
   const [isSetupOpen, setIsSetupOpen] = useState(false);
   const setupTriggerRef = useRef<HTMLButtonElement>(null);
   const { count: projectCount } = useEventProjectCount(currentEvent?.event?.id);
+  // Depois de publicado, o setup é substituído pelo progresso do evento (execução e conclusão)
+  const eventProgress = useEventChecklistProgress(currentEvent?.event?.id ?? "");
 
   if (!currentEvent) return null;
 
   const { event } = currentEvent;
+  const unpublishLock = event.isPublished ? getUnpublishLockReason(event.status) : undefined;
   const {
     name,
     shortDescription,
@@ -218,7 +227,7 @@ const CurrentEventEditHeaderContent = ({
         animate="visible"
       >
         <MuiTooltip
-          title={canPublish ? "" : "Você não tem permissão para publicar este evento"}
+          title={canPublish ? (unpublishLock ?? "") : "Você não tem permissão para publicar este evento"}
           placement="bottom"
           arrow
           wrapperStyle={{ width: "100%" }}
@@ -230,7 +239,7 @@ const CurrentEventEditHeaderContent = ({
             leftIcon={isPublished ? LuGlobeLock : LuGlobe}
             onClick={isPublished ? requestUnpublish : requestPublish}
             loading={isPublished ? isUnpublishing : isPublishing}
-            disabled={!canPublish}
+            disabled={!canPublish || !!unpublishLock}
             width="100%"
             iconOnly={isTabletLargeDown}
           >
@@ -348,19 +357,19 @@ const CurrentEventEditHeaderContent = ({
           ))}
         </motion.div>
 
-        <motion.div variants={itemVariants}>
+        <motion.div className={styles.statusRow} variants={itemVariants}>
           <PresenceRow
+            showOnline={isPresenceOn}
             onlineCount={onlineCount}
             projectCount={projectCount}
             onlineMembers={onlineMembers}
             onOpenPresence={() => setIsPresenceOpen(true)}
             presenceTriggerRef={presenceTriggerRef}
           />
-        </motion.div>
 
-        <motion.div variants={itemVariants}>
           <SetupProgress
-            percent={isPublished ? 100 : publishReadiness.percent}
+            label={isPublished ? "Progresso do evento" : "Setup do evento"}
+            percent={isPublished ? (eventProgress.progress ?? 0) : publishReadiness.percent}
             onOpen={() => setIsSetupOpen(true)}
             triggerRef={setupTriggerRef}
           />
@@ -391,7 +400,9 @@ const CurrentEventEditHeaderContent = ({
         warnings={publishReadiness.warnings}
         canPublish={publishReadiness.canPublish}
         isPublished={Boolean(isPublished)}
-        isLoading={publishReadiness.isLoading}
+        isLoading={isPublished ? eventProgress.loadState.isLoading : publishReadiness.isLoading}
+        progressPercent={eventProgress.progress}
+        progressPhases={eventProgress.phases}
       />
     </div>
   );

@@ -1,14 +1,5 @@
 .wrapper {
-    position: relative;
     min-width: 280px;
-}
-
-.presenceStack {
-    position: absolute;
-    top: 0;
-    right: 1.1rem;
-    transform: translateY(-52%);
-    z-index: 6;
 }
 
 .column {
@@ -214,14 +205,6 @@
     white-space: nowrap;
     background: rgba(30, 41, 59, 0.07);
     color: #1e293b;
-}
-
-.statusDot {
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background: currentColor;
-    flex-shrink: 0;
 }
 
 .status-ongoing {

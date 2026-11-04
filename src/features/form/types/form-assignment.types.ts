@@ -7,6 +7,8 @@ export interface FormAssignment {
   eventId: string;
   gradedEvaluators: FormAssignedEvaluator[]; // quem avalia ESSE vínculo específico, com horário individual
   accessMode: "restricted" | "open";         // acesso restrito para avaliadores selecionados ou aberto para qualquer um usar
+  // Teto de avaliadores (designados + os que se adicionam) quando aberto. Ausente = padrão do servidor (10).
+  openEvaluatorsLimit?: number | null;
   // Se false, a sessão designada a este vínculo (se houver) é só
   // informativa/visual — o horário do avaliador pode ser validado contra o
   // período do evento inteiro, não só a janela da sessão. Default true.

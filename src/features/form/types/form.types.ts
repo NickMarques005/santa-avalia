@@ -4,6 +4,7 @@ import { FormThemeColor } from "./form-theme.types";
 import { FormContent } from "./form-content.types";
 import { FormSettings } from "./form-settings.types";
 import { FormScoringConfig, SectionWeight } from "./form-scoring.types";
+import { ConditionGroup } from "./form-question-config.types";
 
 // Status do formulário
 //
@@ -17,7 +18,7 @@ import { FormScoringConfig, SectionWeight } from "./form-scoring.types";
 //   `published`/`draft`/`archived` já podem ser setados normalmente — só
 //   não há regra de negócio ativa reagindo a isso além do lock de estrutura.
 // Ver `progress/rdns/RDN - publicacao-formularios.md`.
-export type FormStatus = "draft" | "published" | "archived";
+export type FormStatus = "draft" | "published" | "archived" | "closed";
 
 // Tipo do formulário
 export type FormType = "single" | "event";
@@ -40,6 +41,18 @@ export interface FormHeader {
 // Tipo de ação após completar a seção
 export type SectionEndAction = "continue" | "submit";
 
+// O que acontece ao terminar a seção. `goto` só aponta para uma seção posterior.
+export type SectionAction =
+  | { type: "continue" }
+  | { type: "goto"; sectionId: string }
+  | { type: "submit" };
+
+export interface SectionFlow {
+  // Avaliadas em ordem; a primeira cuja condição vale decide.
+  rules?: { when: ConditionGroup; then: SectionAction }[];
+  default: SectionAction;
+}
+
 // Seção do formulário
 export interface FormSection {
   id: string;
@@ -59,7 +72,8 @@ export interface FormSection {
   };
 
   // Define o que acontece após preencher esta seção
-  endAction?: SectionEndAction; // Padrão: "continue"
+  endAction?: SectionEndAction; // Padrão: "continue". Legado: lido como `flow.default` quando não há `flow`
+  flow?: SectionFlow;
 }
 
 // Estrutura base do formulário (usada para templates e forms)

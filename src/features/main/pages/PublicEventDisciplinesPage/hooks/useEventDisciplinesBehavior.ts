@@ -1,9 +1,14 @@
-import { useEffect, useState, useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
-import { mockFetchDisciplinesByEvent } from "@/shared/mocks/publicEventDisciplinesMockData";
+import { usePublicEventDisciplines } from "@/features/events/services/public";
+import { getPublicErrorKind } from "@/shared/utils/server/publicRequestError";
+
+export const DISCIPLINES_PER_PAGE = 50;
 
 export interface UseEventDisciplinesReturn {
   disciplines: DisciplineItem[];
+  /** Total no servidor (pode ser maior que `disciplines.length` quando passa de uma página). */
+  total: number;
   isLoading: boolean;
   isError: boolean;
   errorMessage: string | null;
@@ -11,53 +16,41 @@ export interface UseEventDisciplinesReturn {
 }
 
 /**
- * Busca as disciplinas de um evento específico.
- *
- * Estratégia: fetch lazy ao montar a sub-rota — os dados não existem no
- * contexto do evento (que carrega apenas os metadados) e são buscados
- * somente quando o usuário navega para a aba de disciplinas.
- *
- * Em produção: substituir `mockFetchDisciplinesByEvent` pela chamada real
- * ao endpoint `GET /events/:eventId/disciplines`.
- * Com React Query bastaria `useQuery(['event-disciplines', eventId], ...)`.
+ * Disciplinas públicas de um evento (`GET /public/events/:slug/disciplines`). Fetch lazy: o hook só existe na
+ * sub-rota "Disciplinas", então nada é buscado até o usuário abrir a aba. A API devolve `[]` quando o organizador
+ * escondeu as disciplinas (a aba nem aparece nesse caso).
  */
-export function useEventDisciplinesBehavior(
-  eventId: string | undefined
-): UseEventDisciplinesReturn {
-  const [disciplines, setDisciplines] = useState<DisciplineItem[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isError, setIsError] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+export function useEventDisciplinesBehavior(slug: string | undefined, enabled = true): UseEventDisciplinesReturn {
+  const query = usePublicEventDisciplines({ slug, page: 1, limit: DISCIPLINES_PER_PAGE, enabled });
 
-  const fetchDisciplines = useCallback(async () => {
-    if (!eventId) return;
+  const disciplines = useMemo<DisciplineItem[]>(
+    () =>
+      (query.data?.data ?? []).map((discipline) => ({
+        id: discipline.id,
+        name: discipline.name,
+        description: discipline.description ?? undefined,
+        avatarUrl: discipline.avatarUrl ?? undefined,
+      })),
+    [query.data],
+  );
 
-    setIsLoading(true);
-    setIsError(false);
-    setErrorMessage(null);
+  const { refetch: queryRefetch } = query;
+  const refetch = useCallback(() => {
+    void queryRefetch();
+  }, [queryRefetch]);
 
-    try {
-      const data = await mockFetchDisciplinesByEvent(eventId);
-      setDisciplines(data);
-    } catch (err) {
-      setIsError(true);
-      setErrorMessage(
-        err instanceof Error ? err.message : "Erro ao carregar disciplinas."
-      );
-    } finally {
-      setIsLoading(false);
-    }
-  }, [eventId]);
-
-  useEffect(() => {
-    fetchDisciplines();
-  }, [fetchDisciplines]);
+  const isError = query.isError;
 
   return {
     disciplines,
-    isLoading,
+    total: query.data?.total ?? disciplines.length,
+    isLoading: query.isPending,
     isError,
-    errorMessage,
-    refetch: fetchDisciplines,
+    errorMessage: isError
+      ? getPublicErrorKind(query.error) === "rate_limited"
+        ? "Muitas requisições em pouco tempo. Aguarde alguns instantes."
+        : "Não foi possível carregar as disciplinas."
+      : null,
+    refetch,
   };
 }

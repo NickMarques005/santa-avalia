@@ -1,0 +1,168 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.25rem 1.35rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+// `pre-line` preserva as quebras de linha digitadas na bio; o texto é sempre texto (React escapa).
+.bio {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #374151;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  color: #6b7280;
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+// Fallback de campo vazio: mesmo lugar do conteúdo, mas esmaecido e em itálico para não parecer informação.
+.empty {
+  margin: 0;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: #9ca3af;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.disciplines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #f1eeee;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #374151;
+  background: #f3f0f1;
+  border-radius: 999px;
+}
+
+.chipCount {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+.invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.inviteText {
+  flex: 1 1 280px;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+@include is-mobile-large-down {
+  .card {
+    gap: 0.7rem;
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .title {
+    font-size: 1.05rem;
+  }
+
+  .bio {
+    font-size: 0.9rem;
+  }
+
+  .meta {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .links {
+    gap: 0.4rem;
+  }
+
+  .invite {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .inviteText {
+    flex: 0 1 auto;
+  }
+
+  .disciplines {
+    padding-top: 0.7rem;
+  }
+}

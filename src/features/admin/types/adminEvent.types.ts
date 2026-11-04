@@ -37,6 +37,8 @@ export interface AdminEventManagementStats {
   totalEvents: number;
   activeEvents: number;
   archivedEvents: number;
+  inProgressEvents: number;
+  draftEvents: number;
 }
 
 // Resultado de operações em lote

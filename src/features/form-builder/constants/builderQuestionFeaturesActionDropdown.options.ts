@@ -5,6 +5,7 @@ import {
   LuCalendar,
   LuClock,
   LuFileText,
+  LuGitBranch,
   LuShieldCheck,
   LuShuffle,
 } from "react-icons/lu";
@@ -22,8 +23,16 @@ const DESCRIPTION_OPTION: QuestionFeatureOption = {
   variant: "default",
 };
 
+// Lógica condicional - disponível para todos os tipos (a origem da condição é sempre uma pergunta anterior)
+const CONDITIONAL_LOGIC_OPTION: QuestionFeatureOption = {
+  label: "Lógica condicional",
+  value: "conditionalLogic",
+  icon: LuGitBranch,
+  variant: "default",
+};
+
 // Mapeamento de funcionalidades por tipo de questão
-export const QUESTION_FEATURES_MAP: Record<
+const TYPE_QUESTION_FEATURES: Record<
   FormQuestionType,
   QuestionFeatureOption[]
 > = {
@@ -59,6 +68,12 @@ export const QUESTION_FEATURES_MAP: Record<
   checkboxes: [
     DESCRIPTION_OPTION,
     {
+      label: "Validação da resposta",
+      value: "validation",
+      icon: LuShieldCheck,
+      variant: "default",
+    },
+    {
       label: "Ordenar as opções aleatoriamente",
       value: "randomizeOptions",
       icon: LuShuffle,
@@ -79,6 +94,12 @@ export const QUESTION_FEATURES_MAP: Record<
   date: [
     DESCRIPTION_OPTION,
     {
+      label: "Validação da resposta",
+      value: "validation",
+      icon: LuShieldCheck,
+      variant: "default",
+    },
+    {
       label: "Incluir hora",
       value: "includeTime",
       icon: LuClock,
@@ -92,16 +113,22 @@ export const QUESTION_FEATURES_MAP: Record<
     },
   ],
   // apenas descrição
-  time: [DESCRIPTION_OPTION],
+  time: [DESCRIPTION_OPTION, { label: "Validação da resposta", value: "validation", icon: LuShieldCheck, variant: "default", },],
   linear_scale: [DESCRIPTION_OPTION],
   number: [DESCRIPTION_OPTION],
   rating: [DESCRIPTION_OPTION],
   file_upload: [DESCRIPTION_OPTION],
   signature: [DESCRIPTION_OPTION],
-  email: [DESCRIPTION_OPTION],
+  email: [DESCRIPTION_OPTION, { label: "Validação da resposta", value: "validation", icon: LuShieldCheck, variant: "default", },],
   // Multiple Choice Grid - Ordenar aleatoriamente + Limitar resposta
   multiple_choice_grid: [
     DESCRIPTION_OPTION,
+    {
+      label: "Validação da resposta",
+      value: "validation",
+      icon: LuShieldCheck,
+      variant: "default",
+    },
     {
       label: "Ordenar as opções aleatoriamente",
       value: "randomizeOptions",
@@ -119,6 +146,12 @@ export const QUESTION_FEATURES_MAP: Record<
   checkbox_grid: [
     DESCRIPTION_OPTION,
     {
+      label: "Validação da resposta",
+      value: "validation",
+      icon: LuShieldCheck,
+      variant: "default",
+    },
+    {
       label: "Ordenar as opções aleatoriamente",
       value: "randomizeOptions",
       icon: LuShuffle,
@@ -132,6 +165,13 @@ export const QUESTION_FEATURES_MAP: Record<
     },
   ],
 };
+
+export const QUESTION_FEATURES_MAP = Object.fromEntries(
+  Object.entries(TYPE_QUESTION_FEATURES).map(([type, options]) => [
+    type,
+    [...options, CONDITIONAL_LOGIC_OPTION],
+  ]),
+) as Record<FormQuestionType, QuestionFeatureOption[]>;
 
 //Retorna as opções de funcionalidades disponíveis para um tipo de questão
 export function getQuestionFeatures(

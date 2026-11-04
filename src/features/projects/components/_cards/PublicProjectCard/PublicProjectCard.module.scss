@@ -3,25 +3,30 @@
 }
 
 .card {
-  display: block;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   text-decoration: none;
   color: inherit;
   background: #fff;
+  border: 1px solid #e2e8f0;
   border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(2, 6, 23, 0.04), 0 2px 8px rgba(2, 6, 23, 0.02);
   overflow: hidden;
-  border: 1px solid transparent;
   cursor: pointer;
-  transition:
-    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
 
   &:hover {
-    box-shadow: 0 10px 20px rgba(195, 20, 50, 0.1);
     border-color: #fca5a5;
+    box-shadow: 0 8px 28px rgba(182, 73, 73, 0.18), 0 2px 8px rgba(200, 20, 20, 0.06);
 
-    .image {
+    .coverImage {
       transform: scale(1.05);
+    }
+
+    .cover::after {
+      opacity: 1;
     }
   }
 
@@ -31,75 +36,27 @@
   }
 }
 
-.vertical {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-
-  .imageSection {
-    height: 148px;
-    flex-shrink: 0;
-  }
-
-  .content {
-    padding: 0.875rem;
-    flex: 1;
-    gap: 0.5rem;
-  }
-
-  .title {
-    font-size: 0.9375rem;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-  }
-}
-
-.horizontal {
-  display: flex;
-  flex-direction: row;
-  align-items: stretch;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
-
-  &:hover {
-    transform: none;
-    box-shadow: 0 4px 14px rgba(195, 20, 50, 0.09);
-  }
-
-  .imageSection {
-    width: 86px;
-    flex-shrink: 0;
-    height: auto;
-    min-height: 80px;
-  }
-
-  .content {
-    padding: 0.625rem 0.875rem;
-    flex: 1;
-    gap: 0.3rem;
-    min-width: 0;
-  }
-
-  .title {
-    font-size: 0.84rem;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-  }
-
-  .presentedBadge {
-    width: 22px;
-    height: 22px;
-  }
-}
-
-.imageSection {
+.cover {
   position: relative;
-  width: 100%;
+  height: 140px;
+  flex-shrink: 0;
   overflow: hidden;
-  background: linear-gradient(135deg, #f0f3f7 0%, #f3f4f6 100%);
+  background: #f3f4f6;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #c31428, #e63946, #ff006e);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
 }
 
-.image {
+.coverImage {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -107,94 +64,159 @@
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.imagePlaceholder {
-  width: 100%;
-  height: 100%;
+// Capa sem imagem: no hover do card surge o tema vermelho (fade + leve zoom-out da camada).
+.coverFallback {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #c31432 0%, #e174a7 100%);
-  color: #fff;
+  background: #f2f2f2;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.22), transparent 55%),
+      linear-gradient(135deg, #b4182c 0%, #e63946 60%, #ff006e 130%);
+    opacity: 0;
+    transform: scale(1.12);
+    transition:
+      opacity 0.45s ease,
+      transform 0.7s cubic-bezier(0.22, 0.8, 0.2, 1);
+  }
+
+  // sobre o fundo vermelho a barra vira clara
+  &::after {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.15));
+  }
 }
 
-.iconWrapper {
-  display: flex;
+.card:is(:hover, :focus-visible) .coverFallback::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.coverIcon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 64px;
+  aspect-ratio: 1 / 1;
   border-radius: 999px;
-  padding: 0.65rem;
-  background: #fff;
-  color: #c31432;
-  box-shadow: 0 2px 8px rgba(195, 20, 50, 0.12);
+  color: #c5b4b6;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  transition:
+    color 0.4s ease,
+    background 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1);
+
+  .card:is(:hover, :focus-visible) & {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.26);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: scale(1.08);
+  }
 }
 
-.statusOverlay {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-}
-
-.presentedBadge {
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.75);
-  border: 2px solid rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  color: transparent;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.presentedBadgeActive {
-  background: #ff0730;
-  border-color: #fff;
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(195, 20, 50, 0.35);
-}
-
-.presentedBadgeActivePlaceholder {
-  background: #faeaea;
-  border-color: #fff;
-  color: #c31432;
-  box-shadow: 0 2px 8px rgba(195, 20, 50, 0.2);
-}
-
-.content {
+.body {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.contentWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.875rem 1rem;
+}
+
+.gradeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #fffbeb;
+  color: #92400e;
+
+  svg {
+    color: #f59e0b;
+  }
 }
 
 .title {
-  font-weight: 600;
-  color: #111827;
-  line-height: 1.35;
   margin: 0;
+  max-width: 100%;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #222222;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
   -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
-.meta {
+.description {
+  margin: 0;
+  max-width: 100%;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #555555;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.footerWrap {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  padding-top: 0.1rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
 }
 
 .metaItem {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-  font-size: 0.775rem;
-  color: #969aa3;
+  gap: 0.3rem;
+  font-size: 0.82rem;
   font-weight: 500;
+  color: #848891;
   min-width: 0;
-  overflow: hidden;
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.eventName {
+  flex: 1;
+}
+
+.evaluations {
+  flex-shrink: 0;
 }
 
 .metaText {
@@ -203,64 +225,34 @@
   white-space: nowrap;
 }
 
-.memberCount {
-  font-size: 0.775rem;
-  color: #969aa3;
-  font-weight: 500;
-}
+@include is-tablet-down {
+  .cover {
+    height: 120px;
+  }
 
-.gradeChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  margin-top: 0.15rem;
-  padding: 0.2rem 0.55rem;
-  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-  border: 1px solid #fde68a;
-  border-radius: 999px;
-  width: max-content;
-}
+  .contentWrap {
+    padding: 0.75rem 0.75rem;
+  }
 
-.gradeValue {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #92400e;
-  line-height: 1;
-}
+  .title {
+    font-size: 0.95rem;
+  }
 
-@include is-tablet-small-down {
-  .vertical {
-    .imageSection {
-      height: 130px;
-    }
-
-    .content {
-      padding: 0.75rem;
-    }
-
-    .title {
-      font-size: 0.875rem;
-    }
+  .footer {
+    padding: 0.625rem 0.75rem;
   }
 }
 
 @include is-mobile-down {
-  .horizontal {
-    .imageSection {
-      width: 72px;
-      min-height: 72px;
-    }
+  .cover {
+    height: 112px;
+  }
 
-    .title {
-      font-size: 0.8rem;
-    }
+  .contentWrap {
+    padding: 0.75rem 0.75rem;
+  }
 
-    .metaItem {
-      font-size: 0.7rem;
-    }
-
-    .memberCount {
-      font-size: 0.7rem;
-    }
+  .footer {
+    padding: 0.625rem 0.75rem;
   }
 }

@@ -15,26 +15,53 @@ $gray-100: #f3f4f6;
   width: 100%;
 }
 
-// Contador no slot de ações do SectionHeader (mesmo lugar do paginador de Projetos)
+// Mesma estrutura/medidas do countBadge de EventMembersSection (ícone em círculo
+// + valor + rótulo), na versão sólida: vinho escuro, texto claro. O círculo do
+// ícone é branco translúcido porque o degradê rosa do original some no fundo escuro.
 .totalBadge {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.3rem;
-  padding: 0.4rem 0.85rem;
-  border: 1px solid $rose-200;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.75rem 0.2rem 0.25rem;
+  border: 1px solid $wine-800;
   border-radius: 999px;
-  background: $rose-50;
-  color: $gray-500;
-  font-size: 0.8rem;
-  font-weight: 500;
+  background: $wine-700;
+  box-shadow: 0 1px 2px rgba(122, 18, 32, 0.25);
   white-space: nowrap;
+  flex-shrink: 0;
+}
 
-  strong {
-    color: $wine-700;
-    font-size: 0.9rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
+.totalInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.totalIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.totalValue {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.totalLabel {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: $rose-100;
 }
 
 .grid {
@@ -159,20 +186,29 @@ $gray-100: #f3f4f6;
   max-width: 100%;
   min-width: 0;
   padding: 0.22rem 0.7rem 0.22rem 0.22rem;
+  border: 1px solid rgba(26, 21, 23, 0.08);
   border-radius: 999px;
-  background: $gray-100;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(26, 21, 23, 0.04);
   color: $gray-600;
   font-size: var(--pill-font-size);
   font-weight: 500;
 }
 
-// iconWrap único: mesma forma/tamanho com imagem ou ícone de fallback
+// Dentro do popover do "+X" o pill perde o contorno: a lista já é o cartão
+.pillPlain {
+  padding-left: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
 .pillIcon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--pill-icon-size);
-  height: var(--pill-icon-size);
+  width: var(--pill-icon-size, 22px);
+  height: var(--pill-icon-size, 22px);
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 50%;
@@ -193,20 +229,38 @@ $gray-100: #f3f4f6;
   white-space: nowrap;
 }
 
-.overflowPill {
+// O "+X" é um botão do HoverOverflowListWrap, cujo reset (.trigger) tem a
+// mesma especificidade de uma classe só — por isso o seletor aninhado.
+.overflowWrap {
   display: inline-flex;
-  align-items: center;
-  padding: 0.22rem 0.7rem;
-  border: 1px solid $rose-200;
-  border-radius: 999px;
-  background: #fff;
-  color: $wine-700;
-  font-size: var(--pill-font-size);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+
+  .overflowPill {
+    justify-content: center;
+    padding: 0.22rem 0.7rem;
+    border: 1px solid $rose-200;
+    border-radius: 999px;
+    background: $rose-50;
+    color: $wine-700;
+    font-size: var(--pill-font-size);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: background 160ms ease, border-color 160ms ease;
+
+    &:hover {
+      border-color: $red-600;
+      background: $rose-100;
+    }
+  }
 }
 
-// Vazio: sem moldura — "ainda não tem nada aqui", não "quebrou"
+// Última linha do popover quando o total passa do que o backend trouxe na prévia
+.overflowRemaining {
+  padding: 0.2rem 0 0.1rem;
+  color: $gray-500;
+  font-size: var(--pill-font-size);
+  font-style: italic;
+}
+
 .empty {
   display: flex;
   flex: 1;
@@ -333,13 +387,18 @@ $gray-100: #f3f4f6;
     font-size: 0.8rem;
   }
 
-  .totalBadge {
-    padding: 0.3rem 0.7rem;
-    font-size: 0.74rem;
+  .totalIcon {
+    width: 1.6rem;
+    height: 1.6rem;
+    font-size: 0.78rem;
+  }
 
-    strong {
-      font-size: 0.82rem;
-    }
+  .totalValue {
+    font-size: 0.9rem;
+  }
+
+  .totalLabel {
+    font-size: 0.78rem;
   }
 }
 

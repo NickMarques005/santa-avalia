@@ -12,6 +12,8 @@ export interface EventManagementActionCardProps {
   // disabled=true (ver .titleRow no module.scss).
   titleAdornment?: ReactNode;
   description: string;
+  // Motivo pelo qual a ação está bloqueada agora (estado do evento) — desabilita o card e explica o porquê.
+  lockedReason?: string;
   actionLabel: string;
   onAction: () => void;
   loading?: boolean;

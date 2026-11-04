@@ -2,9 +2,131 @@
   min-width: 0;
 }
 
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  height: 100%;
+}
+
 .map {
+  position: relative;
   flex: 1;
+  min-height: 260px;
   min-width: 0;
   overflow: hidden;
   border-radius: 12px;
+}
+
+.mapPreview {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.address {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.addressIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: #e22948;
+  color: #ffffff;
+  border: 1px solid #f3c6d3;
+  border-radius: 10px;
+}
+
+.addressText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.addressName {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+.addressLine {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #64748b;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: 0.625rem;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.625rem 0.75rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #334155;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #e22948;
+    outline-offset: 2px;
+  }
+}
+
+@include is-tablet-down {
+  .map {
+    flex: none;
+    min-height: 0;
+    height: 280px;
+  }
+}
+
+@include is-mobile-large-down {
+  .map {
+    height: 220px;
+  }
+
+  .actions {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .addressIcon {
+    width: 36px;
+    height: 36px;
+    align-self: flex-start;
+  }
 }

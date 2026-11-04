@@ -7,7 +7,7 @@ import HighlightedSearchInput from "@/shared/components/controls/input/Highlight
 import useHelpSearch from "../../hooks/useHelpSearch";
 
 const HERO_BG_IMAGE =
-  images.main_images.illustration.help_center_hero_background_illustration;
+  images.help_center_images.illustrations.help_center_hero_background_illustration;
 
 const HelpHero = () => {
   const { query, setQuery, handleSearch } = useHelpSearch();
@@ -48,7 +48,11 @@ const HelpHero = () => {
         <div className={styles.quickLinks}>
           <span className={styles.quickLabel}>Tópicos frequentes:</span>
           {QUICK_TOPICS_OPTIONS.map((topic) => (
-            <Link key={topic.label} to={topic.href} className={styles.quickChip}>
+            <Link
+              key={topic.label}
+              to={topic.href}
+              className={styles.quickChip}
+            >
               {topic.label}
             </Link>
           ))}

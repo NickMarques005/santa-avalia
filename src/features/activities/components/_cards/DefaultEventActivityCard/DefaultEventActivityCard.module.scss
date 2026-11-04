@@ -217,6 +217,17 @@
     font-size: 0.8375rem;
 }
 
+// badges + dataContainer (timestamp/não lida) no mesmo wrapper: badges à
+// esquerda, dados à direita, quebrando de linha quando não couberem juntos.
+.badgesDataRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.375rem 0.5rem;
+    width: 100%;
+}
+
 .badges {
     display: flex;
     flex-wrap: wrap;
@@ -308,18 +319,11 @@
     white-space: nowrap;
 }
 
-.rightSection {
-    display: flex;
-    gap: 0.5rem;
-    align-self: stretch;
-    flex-shrink: 0;
-}
-
 .dataContainer {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.375rem;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
 }
 
 .timeStamp {
@@ -331,9 +335,8 @@
 
 .statusContainer {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.375rem;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .severityBadge {
@@ -392,38 +395,15 @@
     .leftSection {
         width: 100%;
     }
-
-    .dataContainer {
-        gap: 0.5rem;
-    }
-
-    .statusContainer {
-        flex-direction: row;
-        align-items: center;
-        gap: 0.5rem;
-    }
 }
 
 @container default-event-activity-card (max-width: 340px) {
     .card {
-        flex-direction: column !important;
         padding: 0.625rem 0;
-        gap: 0.5rem;
-    }
-
-    .rightSection {
-        width: 100%;
-        justify-content: flex-end;
     }
 }
 
 @include is-mobile-large-down {
-    .dataContainer {
-        flex-direction: row;
-        align-items: center;
-        gap: 0.5rem;
-    }
-
     .iconContainer {
         width: 2.25rem;
         height: 2.25rem;

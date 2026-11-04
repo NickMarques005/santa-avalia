@@ -38,6 +38,8 @@ import FormLinkedProjectSection from "./components/FormLinkedProjectSection";
 import FormStructureSection from "./components/FormStructureSection";
 import FormActivitySection from "./components/FormActivitySection";
 import { FormDetailActionValue } from "./constants/formDetailActions";
+import { computeFormAttentionMessages } from "../EditFormResourcePage/helpers/computeFormAttentionMessages.helper";
+import { computeFormPublishReadiness } from "@/features/form/helpers/computeFormPublishReadiness.helper";
 import type { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
 
 const EditFormDetailPage: React.FC = () => {
@@ -114,6 +116,24 @@ const EditFormDetailPage: React.FC = () => {
       : unlinkAllBlocked
         ? "Todos os projetos vinculados estão publicados. Despublique-os para desvincular."
         : `${publishedLinkedCount} projeto${publishedLinkedCount === 1 ? "" : "s"} publicado${publishedLinkedCount === 1 ? "" : "s"} não ${publishedLinkedCount === 1 ? "será desvinculado" : "serão desvinculados"} — despublique primeiro.`;
+
+  // Atenção: mesma regra da listagem (computeFormAttentionMessages), com os vínculos já carregados aqui.
+  // Espera os vínculos chegarem pra não piscar "sem projeto" enquanto carrega.
+  const isLinksLoading = assignmentsQuery.isLoading || projectsQuery.isLoading;
+  const attentionMessages = useMemo(
+    () =>
+      form && !isLinksLoading
+        ? computeFormAttentionMessages({
+            status: form.status,
+            sectionsCount: form.sectionsCount,
+            projects: linkedProjects.map((p) => ({ id: p.projectId, name: p.projectName })),
+          })
+        : [],
+    [form, isLinksLoading, linkedProjects],
+  );
+  const publishReadiness = form ? computeFormPublishReadiness(form) : undefined;
+  const publishBlockedReason =
+    form?.status === "draft" && !publishReadiness?.canPublish ? publishReadiness?.reason : undefined;
 
   const backPath = eventId
     ? getCompleteResourcePath(eventId, "FORMS")
@@ -284,6 +304,8 @@ const EditFormDetailPage: React.FC = () => {
           lockSummary={lockSummary}
           unlinkAllBlocked={unlinkAllBlocked}
           unlinkAllNote={unlinkAllNote}
+          attentionMessages={attentionMessages}
+          publishBlockedReason={publishBlockedReason}
         />
       </CustomWrapper>
 

@@ -1,0 +1,33 @@
+.section {
+  width: 100%;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+// A lista ocupa toda a altura do card: o <ul> é um flex-column e cada linha cresce
+// (flex: 1) pra dividir o espaço — sem faixa vazia embaixo quando a coluna ao lado é
+// mais alta. container-type: as linhas se reorganizam pela largura do card.
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+}
+
+.list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #efe7ea;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+}

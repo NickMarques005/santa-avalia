@@ -1,5 +1,6 @@
 import type { EvaluatorInfo } from "./evaluator.types";
 import type { EvaluationStatus } from "./evaluation.types";
+import type { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 // Item de avaliação de modo geral — usado em qualquer lista/grid/card que
 // precise exibir uma avaliação sem carregar o peso de Evaluation completo
@@ -12,10 +13,63 @@ export interface BaseEvaluationItem {
   projectId: string;
   projectName: string;
   status: EvaluationStatus;
-  finalGrade?: number;
-  startedAt?: string; // presente quando in_progress/paused
+  finalGrade?: number | null; // null = avaliação sem nota (formulário sem nota)
+  finalPercentage?: number | null; // escala-independente — base do tom da nota
+  lockedAt?: string | null; // bloqueada manualmente pelo organizador
+  scheduledAt?: string | null; // abertura da avaliação (status scheduled)
+  startedAt?: string; // presente quando in_progress
   updatedAt: string;
   evaluator: EvaluatorInfo;
+  // Avaliação descartada da consolidação pelo organizador — só a gestão enxerga.
+  discarded?: boolean;
+  // Iniciada depois do fim da sessão do vínculo (respondida com atraso).
+  startedLate?: boolean;
+  // Perguntas respondidas / total do formulário (a lista nunca carrega as respostas).
+  answeredCount?: number;
+  questionsTotal?: number;
+  round?: number;
+  projectImageUrl?: string | null;
+  formAssignmentId?: string;
+  formThemeColor?: FormThemeColor | null; // cor de tema do formulário
+  formSnapshotUrl?: string | null; // miniatura do formulário
+  hasScoring?: boolean; // false = formulário só de coleta de respostas
+}
+
+// Item cru de `GET /evaluations/mine` e `GET /events/:id/evaluations` — a avaliação (sem respostas) + nomes resolvidos.
+export interface EvaluationApiListItem {
+  id: string;
+  contextType: "event" | "presentation";
+  eventId?: string | null;
+  formId: string;
+  projectId: string;
+  formAssignmentId: string;
+  evaluatorId: string;
+  round: number;
+  status: EvaluationStatus;
+  scheduledAt?: string | null;
+  lockedAt?: string | null;
+  discarded?: boolean;
+  startedLate?: boolean;
+  discardedAt?: string | null;
+  discardReason?: string | null;
+  finalGrade?: number | null;
+  finalPercentage?: number | null;
+  gradeSource?: "calculated" | "manual" | null;
+  submittedAt?: string | null; // envio; legadas sem o campo caem em updatedAt
+  createdAt?: string;
+  updatedAt?: string;
+  projectName: string | null;
+  projectImageUrl: string | null;
+  evaluatorName: string | null;
+  evaluatorAvatarUrl: string | null;
+  formTitle: string | null;
+  formThemeColor?: FormThemeColor | null;
+  formSnapshotUrl?: string | null;
+  hasScoring?: boolean;
+  eventName: string | null;
+  eventEndAt: string | null;
+  answeredCount: number;
+  questionsTotal: number;
 }
 
 export interface EvaluatorRankingItem {
@@ -28,7 +82,7 @@ export interface EvaluatorRankingItem {
 }
 
 // Recorte específico de sessão ativa — nasce de um BaseEvaluationItem em
-// progresso/pausado, mas carrega dados que só existem nesse estado
+// progresso, mas carrega dados que só existem nesse estado
 // (percentual preenchido, contagem de critérios).
 export interface ActiveEvaluationItem {
   id: string;

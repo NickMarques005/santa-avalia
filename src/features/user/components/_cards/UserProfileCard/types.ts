@@ -6,5 +6,5 @@ export type UserProfileCardProps = {
   isEventOrganizer?: boolean;
   to?: string;
   onView?: (id: string, username: string) => void;
-  onAddToEvent?: (id: string) => void;
+  onAddToEvent?: (user: AppUser) => void;
 };

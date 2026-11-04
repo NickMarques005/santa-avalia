@@ -4,6 +4,7 @@ import { TbHistory, TbInbox } from "react-icons/tb";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import InfoSideRow from "@/shared/components/composition/row/InfoSideRow";
 import ActivityIconWrap from "@/features/activities/components/ActivityIconWrap";
+import ActivityMessage from "@/features/activities/components/ActivityMessage";
 import { eventActivityScopeLabelMap } from "@/features/activities/constants/event-activity-scope.map.labels";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import type { ActivitySeverity, EventActivity } from "@/features/activities/types/activity.types";
@@ -67,7 +68,7 @@ const LiveRecentActivityCard: React.FC<LiveRecentActivityCardProps> = ({ activit
                 className={styles.itemBody}
                 info={
                   <div className={styles.text}>
-                    <p className={styles.message}>{activity.message}</p>
+                    <p className={styles.message}><ActivityMessage message={activity.message} /></p>
                     <span className={styles.detail}>
                       {eventActivityScopeLabelMap[activity.scope]}
                       {activity.actor && <> · {activity.actor.name}</>}

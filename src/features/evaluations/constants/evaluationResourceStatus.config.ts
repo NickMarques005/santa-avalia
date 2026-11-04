@@ -8,8 +8,8 @@ export const EVALUATION_RESOURCE_STATUS: Record<
 > = {
   scheduled: { label: "Agendada", tone: "info" },
   available: { label: "Disponível", tone: "neutral" },
+  overdue: { label: "Atrasada", tone: "danger" },
   in_progress: { label: "Pendente", tone: "warning" },
-  paused: { label: "Pausada", tone: "warning" },
   completed: { label: "Completa", tone: "success" },
   not_evaluated: { label: "Não avaliada", tone: "danger" },
   no_show: { label: "Grupo não compareceu", tone: "danger" },

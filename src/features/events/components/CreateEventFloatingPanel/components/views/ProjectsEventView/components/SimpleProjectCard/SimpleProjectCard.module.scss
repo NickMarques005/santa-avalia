@@ -38,6 +38,29 @@
   color: #fff;
 }
 
+.body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3xs;
+}
+
+.leaderInput {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: $font-size-md;
+  color: #666;
+
+  &::placeholder {
+    color: #aaa;
+  }
+}
+
 .cardInput {
   flex: 1 1 auto;
   min-width: 0;

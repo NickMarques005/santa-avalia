@@ -8,13 +8,11 @@
   overflow: hidden;
 }
 
-// Botão pequeno pra fechar a barra inteira - diferente do closeButton da
-// fields-view, que só volta pra lista de categorias.
 .dismissButton {
   position: absolute;
   top: 6px;
   right: 6px;
-  z-index: 1;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: center;

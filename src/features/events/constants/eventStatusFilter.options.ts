@@ -3,6 +3,7 @@ import { buildEventLifecycleFilterOptions } from "@/shared/constants/controls/fi
 export const eventStatusFilterOptions = buildEventLifecycleFilterOptions([
   "upcoming",
   "inProgress",
+  "closed",
   "completed",
   "cancelled",
 ]);

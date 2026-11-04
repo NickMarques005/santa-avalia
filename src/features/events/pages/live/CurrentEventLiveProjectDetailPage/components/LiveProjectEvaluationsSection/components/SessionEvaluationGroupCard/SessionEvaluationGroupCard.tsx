@@ -12,7 +12,6 @@ import type { OccurrenceEvaluationGroup } from "@/features/events/types/event.li
 interface SessionEvaluationGroupCardProps {
   group: OccurrenceEvaluationGroup;
   canGrade: boolean;
-  canManageResources: boolean;
   currentUserId?: string;
   defaultExpanded?: boolean;
 }
@@ -20,7 +19,6 @@ interface SessionEvaluationGroupCardProps {
 const SessionEvaluationGroupCard: React.FC<SessionEvaluationGroupCardProps> = ({
   group,
   canGrade,
-  canManageResources,
   currentUserId,
   defaultExpanded = false,
 }) => {
@@ -77,7 +75,6 @@ const SessionEvaluationGroupCard: React.FC<SessionEvaluationGroupCardProps> = ({
                 key={fa.formAssignment.id}
                 formAssignmentGroup={fa}
                 canGrade={canGrade}
-                canManageResources={canManageResources}
                 currentUserId={currentUserId}
               />
             ))}

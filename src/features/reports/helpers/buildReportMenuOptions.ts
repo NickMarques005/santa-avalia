@@ -1,5 +1,5 @@
 import { LuDownload, LuEye, LuShare2, LuTrash2 } from "react-icons/lu";
-import type { MuiMenuOption } from "@/shared/mui/components/menu/MuiMenuDropdown/types";
+import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import type { ReportItem } from "@/features/reports/types/report.types";
 import { canDownloadReport, canShareReport } from "@/features/reports/hooks/useReportActions";
 
@@ -16,20 +16,20 @@ interface ReportMenuActions {
 export function buildReportMenuOptions(
   report: ReportItem,
   { onView, onDownload, onShare, onDelete }: ReportMenuActions,
-): MuiMenuOption[] {
-  const options: MuiMenuOption[] = [];
+): ActionDropdownOption[] {
+  const options: ActionDropdownOption[] = [];
 
   if (onView) {
-    options.push({ label: "Ver detalhes", icon: LuEye, onClick: () => onView(report) });
+    options.push({ value: "view", label: "Ver detalhes", icon: LuEye, onClick: () => onView(report) });
   }
   if (onDownload && canDownloadReport(report)) {
-    options.push({ label: "Baixar", icon: LuDownload, onClick: () => onDownload(report) });
+    options.push({ value: "download", label: "Baixar", icon: LuDownload, onClick: () => onDownload(report) });
   }
   if (onShare && canShareReport(report)) {
-    options.push({ label: "Compartilhar", icon: LuShare2, onClick: () => onShare(report) });
+    options.push({ value: "share", label: "Compartilhar", icon: LuShare2, onClick: () => onShare(report) });
   }
   if (onDelete) {
-    options.push({ label: "Excluir", icon: LuTrash2, onClick: () => onDelete(report), variant: "danger" });
+    options.push({ value: "delete", label: "Excluir", icon: LuTrash2, onClick: () => onDelete(report), variant: "danger" });
   }
 
   return options;

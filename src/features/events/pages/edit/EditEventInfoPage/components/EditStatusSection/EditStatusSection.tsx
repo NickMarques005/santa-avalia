@@ -30,15 +30,16 @@ type StatusConfig = { label: string; color: string };
 const STATUS_CONFIG: Record<EventStatus, StatusConfig> = {
   upcoming: { label: "Pendente", color: "#c31432" },
   in_progress: { label: "Em Andamento", color: "#d97706" },
+  closed: { label: "Encerrado", color: "#7c5cf0" },
   completed: { label: "Concluído", color: "#16a34a" },
   cancelled: { label: "Cancelado", color: "#7f1d1d" },
   draft: { label: "Em desenvolvimento", color: "#64748b" },
 };
 
-// Mesmo tom âmbar/sépia do EventStatusBadge — arquivado é ortogonal ao
+// Mesmo laranja do EventStatusBadge — arquivado é ortogonal ao
 // EventStatus, mas sobrescreve o Card 2 enquanto ativo (mais relevante de
 // comunicar que o status "congelado" por baixo).
-const ARCHIVED_STATUS_CONFIG: StatusConfig = { label: "Arquivado", color: "#5c4423" };
+const ARCHIVED_STATUS_CONFIG: StatusConfig = { label: "Arquivado", color: "#c2410c" };
 
 const VISIBILITY_CONFIG: Record<
   EventVisibility,

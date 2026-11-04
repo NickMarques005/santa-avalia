@@ -10,10 +10,15 @@ const ToggleGroup = <T extends string | number | boolean>({
   containerClassName,
   toggleClassName,
   variant = "default",
+  scheme = "primary",
 }: ToggleGroupProps<T>) => {
   return (
     <div
-      className={clsx(styles.container, containerClassName)}
+      className={clsx(
+        styles.container,
+        scheme === "admin" && styles.schemeAdmin,
+        containerClassName,
+      )}
       role="tablist"
       aria-label="Toggle group"
     >

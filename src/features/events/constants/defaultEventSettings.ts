@@ -26,17 +26,19 @@ export const DefaultEventSettings: EventSettings = {
   },
 
   notifications: {
-    emailOnMemberJoined: false,
-    emailOnProjectFinalized: true,
-    notifyRoles: [],
-    pushEnabled: false,
-    digestFrequency: "daily",
+    notifyRoles: ["administrador", "gerente"],
+    reminders: {
+      beforeStart: true,
+      endingSoon: true,
+      pendingEvaluations: true,
+    },
   },
 
   evaluation: {
     anonymous: false,
     multipleRounds: 1,
     feedbackVisibleToPublic: false,
+    resultsVisibleToEvaluators: false,
   },
 
   submissions: {
@@ -44,22 +46,17 @@ export const DefaultEventSettings: EventSettings = {
     allowEditsAfterDeadline: false,
   },
 
-  formBuilder: {
-    requiredFields: [],
-    allowEditsAfterSubmit: false,
-    maxCollaboratorsPerBuild: 3,
-  },
+  // Sem padrão do evento: cada campo ausente = preferência pessoal de quem edita
+  formBuilder: {},
 
   feedback: {
     enabled: false,
-    resultsVisibleToAllEvaluators: false,
     allowPublicComments: false,
     anonymousFeedback: false,
   },
 
   collaboration: {
-    presenceEnabled: true,
-    showCursors: false,
+    presence: { live: true, edit: true, formBuilder: true },
   },
 
   reports: {

@@ -1,5 +1,6 @@
 import React from "react";
 import WelcomePopupController from "./WelcomePopupController";
+import LegalAcceptanceController from "@/features/legal/components/LegalAcceptanceController";
 import { useAppReady } from "@/shared/hooks/app/useAppReady";
 
 const AppPopupControllerGroup: React.FC = () => {
@@ -10,6 +11,7 @@ const AppPopupControllerGroup: React.FC = () => {
 
   return (
     <>
+      <LegalAcceptanceController />
       <WelcomePopupController />
     </>
   );

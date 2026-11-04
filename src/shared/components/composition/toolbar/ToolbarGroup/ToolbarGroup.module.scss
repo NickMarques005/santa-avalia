@@ -7,6 +7,11 @@
     flex-shrink: 1;
 }
 
+// Filho com [data-fill] (ex: SearchWrap maxWidth="100%") faz o grupo ocupar a linha toda
+.groupWrap:has(> .content > [data-fill]) {
+    flex: 1 1 100%;
+}
+
 .content {
     display: flex;
     align-items: flex-end;

@@ -9,6 +9,9 @@ import type { ReportPanelStepProps } from "./types";
 // um cabeçalho recolhível.
 const ReportPanelStep: React.FC<ReportPanelStepProps> = ({
   step,
+  id,
+  active = false,
+  locked = false,
   title,
   description,
   optional = false,
@@ -18,7 +21,7 @@ const ReportPanelStep: React.FC<ReportPanelStepProps> = ({
   children,
 }) => {
   const [expanded, setExpanded] = useState(defaultExpanded);
-  const isOpen = !collapsible || expanded;
+  const isOpen = !locked && (!collapsible || expanded);
 
   const headings = (
     <div className={styles.headings}>
@@ -31,7 +34,7 @@ const ReportPanelStep: React.FC<ReportPanelStepProps> = ({
   );
 
   return (
-    <section className={styles.step}>
+    <section id={id} className={clsx(styles.step, active && styles.stepActive, locked && styles.stepLocked)}>
       {collapsible ? (
         <button
           type="button"

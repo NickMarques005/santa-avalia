@@ -10,6 +10,7 @@ import PublicReportRoutes from "./PublicReportRoutes";
 import ProfileRoutes from "./ProfileRoutes";
 import DocumentationRoutes from "./DocumentationRoutes";
 import HelpRoutes from "./HelpRoutes";
+import LegalRoutes from "./LegalRoutes";
 import { lazy } from "react";
 
 const MainPage = lazy(() => import("@/features/main/pages/MainPage"));
@@ -48,11 +49,11 @@ const MainRoutes: RouteObject[] = [
         ],
       },
 
-      // Layout de suporte — documentação + ajuda
+      // Layout de suporte — documentação + ajuda + documentos legais
       {
         element: <SupportStructure />,
         errorElement: <NotFoundErrorPage />,
-        children: [...DocumentationRoutes, ...HelpRoutes],
+        children: [...DocumentationRoutes, ...HelpRoutes, ...LegalRoutes],
       },
     ],
   },

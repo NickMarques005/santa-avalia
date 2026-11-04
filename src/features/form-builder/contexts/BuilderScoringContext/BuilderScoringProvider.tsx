@@ -80,6 +80,8 @@ export const BuilderScoringProvider: React.FC<BuilderScoringProviderProps> = ({
   const enableScoring = useCallback(
     (newMaxScore: number) => {
       updateFormSetting("evaluation.scoringMode", "enabled");
+      // Com pontuação a nota é calculada: a nota manual deixa de existir (não deixa valor órfão nas settings).
+      updateFormSetting("evaluation.requireManualFinalGrade", false);
       updateFormSetting("evaluation.maxScore", newMaxScore);
       // useScoringSync vai pegar a mudança e recalcular automaticamente
     },

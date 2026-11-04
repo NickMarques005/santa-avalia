@@ -1,0 +1,74 @@
+.empty {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+
+  // Linha que liga os eventos da timeline
+  &:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 32px;
+    bottom: 2px;
+    left: 15px;
+    width: 1px;
+    background: #e5e7eb;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 0.1rem;
+}
+
+.title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1f2937;
+
+  @include is-mobile-large-down {
+    font-size: 0.78rem;
+  }
+}
+
+.meta {
+  font-size: 0.72rem;
+  color: #6b7280;
+
+  @include is-mobile-large-down {
+    font-size: 0.7rem;
+  }
+}

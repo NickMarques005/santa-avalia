@@ -1,0 +1,60 @@
+.donut {
+  position: relative;
+  width: var(--donut-size, 168px);
+  max-width: 100%;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+}
+
+// Evento sem projetos: anel neutro no lugar do gráfico (mesma espessura do donut: 64% de raio interno)
+.emptyRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 63%, #f3edf0 64%);
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  pointer-events: none;
+}
+
+.total {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #3b0f1f;
+}
+
+.totalLabel {
+  font-size: 0.78rem;
+  color: #8b8490;
+}
+
+.tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: #2b0f1a;
+  box-shadow: 0 8px 20px rgba(43, 15, 26, 0.3);
+}
+
+.tooltipLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.tooltipValue {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.78);
+}

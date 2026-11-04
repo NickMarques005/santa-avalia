@@ -14,9 +14,9 @@ function extractErrorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;
 }
 
-// Projeto publicado não permite alterar vínculos (criar/editar/remover — inclusive em lote). O backend
-// recusa (formAssignment.service.ts); aqui o gate por isPublished evita a chamada e AVISA o motivo em vez
-// de ficar em silêncio. As telas também desabilitam as ações com o mesmo motivo (ver resourceLockReasons.helper.ts).
+// Projeto publicado não permite criar/remover vínculos (inclusive em lote); editar horário, avaliadores e modo de
+// acesso continua liberado (o painel de edição trava só o peso relativo). O backend recusa (formAssignment.service.ts);
+// aqui o gate por isPublished evita a chamada e AVISA o motivo em vez de ficar em silêncio. As telas também desabilitam as ações com o mesmo motivo (ver resourceLockReasons.helper.ts).
 const PUBLISHED_PROJECT_BLOCKED_MESSAGE =
   "Projeto publicado não permite alterar vínculos de formulário. Despublique o projeto primeiro.";
 
@@ -28,7 +28,6 @@ export function useFormAssignmentActions({ eventId }: UseFormAssignmentActionsPa
   const { open: openEditAssignment } = useEditFormAssignment();
 
   const handleEdit = (assignment: FormAssignment, projectId: string, isPublished: boolean) => {
-    if (isPublished) return error(PUBLISHED_PROJECT_BLOCKED_MESSAGE);
     openEditAssignment(assignment, projectId, isPublished);
   };
 

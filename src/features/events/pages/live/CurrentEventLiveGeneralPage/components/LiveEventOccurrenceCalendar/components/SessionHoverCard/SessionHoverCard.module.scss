@@ -1,0 +1,107 @@
+@use "../../styles/status.tokens" as *;
+
+// Card = content (rola) + footer (fixo). O popover nao rola: a altura maxima dele limita o card e o content cede.
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  max-width: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+  color: $cal-text;
+  outline: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 0.75rem;
+  min-height: 0;
+  padding: 0.9rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  @include overlay-scrollbar;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem 0.9rem;
+  border-top: 1px solid $cal-border-soft;
+}
+
+// Bottom sheet: o proprio sheet rola, o card nao limita altura
+.embedded {
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+
+  .content {
+    overflow: visible;
+    padding: 0.25rem;
+  }
+
+  .footer {
+    padding: 0.6rem 0.25rem 0.5rem;
+  }
+}
+
+.finished {
+  @include status-theme("finished");
+}
+
+.live {
+  @include status-theme("live");
+}
+
+.scheduled {
+  @include status-theme("scheduled");
+}
+
+.statusChip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--status-tint);
+  color: var(--status-text);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-accent);
+}
+
+.title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.infoRows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $cal-text-muted;
+}

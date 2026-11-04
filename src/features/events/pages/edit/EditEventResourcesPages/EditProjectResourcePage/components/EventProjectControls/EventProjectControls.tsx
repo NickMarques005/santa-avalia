@@ -29,6 +29,14 @@ import {
 } from "@/shared/types/controls/control.types";
 import ResourcePublishSelectionBar from "@/features/events/components/ResourcePublishSelectionBar";
 import type { ResourcePublishModeControls } from "@/features/events/components/ResourcePublishSelectionBar/types";
+import FilterSheet, {
+  FilterSheetSection,
+  FilterSheetSelect,
+  FilterSheetTrigger,
+} from "@/shared/components/composition/control/FilterSheet";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { useSimpleToggle } from "@/shared/hooks/toggle/useSimpleToggle";
+import FormLinksButtonLink from "@/features/events/components/FormLinksButtonLink";
 import styles from "./EventProjectControls.module.scss";
 
 interface EventProjectControlsProps {
@@ -49,6 +57,11 @@ interface EventProjectControlsProps {
   publishMode?: ResourcePublishModeControls;
 }
 
+// as opções trazem o rótulo "Publicação: todos" (pensado para o dropdown); no sheet a seção já dá o contexto
+const withAllLabel = <T extends string>(
+  options: { value: T; label: string }[],
+) => options.map((o) => (o.value === "all" ? { ...o, label: "Todos" } : o));
+
 const EventProjectControls: React.FC<EventProjectControlsProps> = ({
   totalCount,
   searchControls,
@@ -64,141 +77,242 @@ const EventProjectControls: React.FC<EventProjectControlsProps> = ({
   onArchiveSelected,
   onDeleteSelected,
   publishMode,
-}) => (
-  <div className={styles.controls}>
-    <div className={styles.toolbar}>
-      <div className={styles.toolbarLeft}>
+}) => {
+  const { isMobileLargeDown } = useResponsive();
+  const filterSheet = useSimpleToggle(false);
+
+  const extras = (
+    <>
+      {attentionFilterControls.selected === "attention" && (
+        <div className={styles.activeFiltersRow}>
+          <BasePillCard
+            label="Em atenção"
+            icon={<LuTriangleAlert size={14} />}
+            background="#fef3c7"
+            color="#b45309"
+            onCancel={() => attentionFilterControls.onChange("all")}
+          />
+        </div>
+      )}
+
+      {publishMode?.isActive && (
+        <ResourcePublishSelectionBar
+          singularLabel="projeto"
+          pluralLabel="projetos"
+          selectedCount={publishMode.selectedCount}
+          selectableCount={publishMode.selectableCount}
+          isPublishing={publishMode.isPublishing}
+          onConfirm={publishMode.onConfirm}
+          onCancel={publishMode.onCancel}
+        />
+      )}
+
+      {!publishMode?.isActive && selectedCount > 0 && (
+        <div className={styles.selectRow}>
+          <div className={styles.selectionSummary}>
+            <span className={styles.selectionCount}>
+              {selectedCount} selecionado{selectedCount === 1 ? "" : "s"}
+            </span>
+            {onArchiveSelected && (
+              <Button
+                variant="outline"
+                scheme="neutral"
+                size="sm"
+                leftIcon={LuArchive}
+                onClick={onArchiveSelected}
+              >
+                Arquivar
+              </Button>
+            )}
+            {onDeleteSelected && (
+              <Button
+                variant="outline"
+                scheme="danger"
+                size="sm"
+                leftIcon={LuTrash2}
+                onClick={onDeleteSelected}
+              >
+                Excluir
+              </Button>
+            )}
+            <Button
+              variant="glass"
+              scheme="primary"
+              size="sm"
+              rightIcon={TiDelete}
+              onClick={onClearSelection}
+            >
+              Cancelar
+            </Button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+
+  if (isMobileLargeDown) {
+    // Só busca, contagem e visualização ficam à mostra; filtros e ordenação vão para o sheet
+    const filters = [
+      publishFilterControls,
+      scheduleFilterControls,
+      disciplineFilterControls,
+    ];
+    const activeFilterCount = filters.filter(
+      (c) => c.selected !== "all",
+    ).length;
+
+    return (
+      <div className={styles.controls}>
         <SearchDynamicInputField
           value={searchControls.search}
           onChange={searchControls.onSearchChange}
           placeholder="Buscar por nome, equipe ou descrição..."
           inputSize="md"
           variant="filled"
-          className={styles.searchField}
+          className={styles.searchFieldMobile}
         />
 
-        <SelectDropdown
-          options={projectPublishFilterOptions}
-          selected={publishFilterControls.selected}
-          onChange={withDefinedOnly(publishFilterControls.onChange)}
-          placeholder="Publicação"
-          size="md"
-          variant="none"
-        />
+        <div className={styles.mobileActions}>
+          <FilterSheetTrigger
+            onOpen={filterSheet.open}
+            activeCount={activeFilterCount}
+          />
+          <span className={styles.totalCount}>{totalCount} projetos</span>
+          <div className={styles.mobileActionsRight}>
+            <FormLinksButtonLink iconOnly />
+            {publishMode && !publishMode.isActive && (
+              <Button
+                variant="outline"
+                scheme="neutral"
+                iconOnly
+                leftIcon={LuGlobe}
+                aria-label="Publicar vários"
+                onClick={publishMode.onEnter}
+              />
+            )}
+            <EventProjectViewToggle
+              selected={viewToggleControls.selected}
+              onChange={viewToggleControls.onChange}
+            />
+          </div>
+        </div>
 
-        <SelectDropdown
-          options={projectScheduleFilterOptions}
-          selected={scheduleFilterControls.selected}
-          onChange={withDefinedOnly(scheduleFilterControls.onChange)}
-          placeholder="Agendamento"
-          size="md"
-          variant="none"
-        />
+        <FilterSheet
+          subject="Projetos"
+          open={filterSheet.isOpen}
+          onClose={filterSheet.close}
+          onReset={() => filters.forEach((c) => c.reset?.())}
+          resetDisabled={activeFilterCount === 0}
+        >
+          <FilterSheetSection title="Publicação">
+            <FilterSheetSelect
+              options={withAllLabel(projectPublishFilterOptions)}
+              selected={publishFilterControls.selected}
+              onChange={withDefinedOnly(publishFilterControls.onChange)}
+            />
+          </FilterSheetSection>
+          <FilterSheetSection title="Agendamento">
+            <FilterSheetSelect
+              options={withAllLabel(projectScheduleFilterOptions)}
+              selected={scheduleFilterControls.selected}
+              onChange={withDefinedOnly(scheduleFilterControls.onChange)}
+            />
+          </FilterSheetSection>
+          <FilterSheetSection title="Disciplina">
+            <FilterSheetSelect
+              options={disciplineOptions}
+              selected={disciplineFilterControls.selected}
+              onChange={withDefinedOnly(disciplineFilterControls.onChange)}
+            />
+          </FilterSheetSection>
+          <FilterSheetSection title="Ordenar por">
+            <FilterSheetSelect
+              options={projectSorterOptions}
+              selected={sorterControls.selected}
+              onChange={withDefinedOnly(sorterControls.onChange)}
+            />
+          </FilterSheetSection>
+        </FilterSheet>
 
-        <SelectDropdown
-          options={disciplineOptions}
-          selected={disciplineFilterControls.selected}
-          onChange={withDefinedOnly(disciplineFilterControls.onChange)}
-          placeholder="Disciplina"
-          size="md"
-          variant="none"
-        />
-
-        <SelectDropdown
-          options={projectSorterOptions}
-          selected={sorterControls.selected}
-          onChange={withDefinedOnly(sorterControls.onChange)}
-          placeholder="Ordenar"
-          size="md"
-          variant="none"
-        />
+        {extras}
       </div>
+    );
+  }
 
-      <div className={styles.toolbarRight}>
-        <span className={styles.totalCount}>{totalCount} projetos</span>
-        {publishMode && !publishMode.isActive && (
-          <Button
-            variant="outline"
-            scheme="neutral"
-            size="sm"
-            leftIcon={LuGlobe}
-            onClick={publishMode.onEnter}
-          >
-            Publicar vários
-          </Button>
-        )}
-        <EventProjectViewToggle
-          selected={viewToggleControls.selected}
-          onChange={viewToggleControls.onChange}
-        />
-      </div>
-    </div>
+  return (
+    <div className={styles.controls}>
+      <div className={styles.toolbar}>
+        <div className={styles.toolbarLeft}>
+          <SearchDynamicInputField
+            value={searchControls.search}
+            onChange={searchControls.onSearchChange}
+            placeholder="Buscar por nome, equipe ou descrição..."
+            inputSize="md"
+            variant="filled"
+            className={styles.searchField}
+          />
 
-    {attentionFilterControls.selected === "attention" && (
-      <div className={styles.activeFiltersRow}>
-        <BasePillCard
-          label="Em atenção"
-          icon={<LuTriangleAlert size={14} />}
-          background="#fef3c7"
-          color="#b45309"
-          onCancel={() => attentionFilterControls.onChange("all")}
-        />
-      </div>
-    )}
+          <SelectDropdown
+            options={projectPublishFilterOptions}
+            selected={publishFilterControls.selected}
+            onChange={withDefinedOnly(publishFilterControls.onChange)}
+            placeholder="Publicação"
+            size="md"
+            variant="none"
+          />
 
-    {publishMode?.isActive && (
-      <ResourcePublishSelectionBar
-        singularLabel="projeto"
-        pluralLabel="projetos"
-        selectedCount={publishMode.selectedCount}
-        selectableCount={publishMode.selectableCount}
-        isPublishing={publishMode.isPublishing}
-        onConfirm={publishMode.onConfirm}
-        onCancel={publishMode.onCancel}
-      />
-    )}
+          <SelectDropdown
+            options={projectScheduleFilterOptions}
+            selected={scheduleFilterControls.selected}
+            onChange={withDefinedOnly(scheduleFilterControls.onChange)}
+            placeholder="Agendamento"
+            size="md"
+            variant="none"
+          />
 
-    {!publishMode?.isActive && selectedCount > 0 && (
-      <div className={styles.selectRow}>
-        <div className={styles.selectionSummary}>
-          <span className={styles.selectionCount}>
-            {selectedCount} selecionado{selectedCount === 1 ? "" : "s"}
-          </span>
-          {onArchiveSelected && (
+          <SelectDropdown
+            options={disciplineOptions}
+            selected={disciplineFilterControls.selected}
+            onChange={withDefinedOnly(disciplineFilterControls.onChange)}
+            placeholder="Disciplina"
+            size="md"
+            variant="none"
+          />
+
+          <SelectDropdown
+            options={projectSorterOptions}
+            selected={sorterControls.selected}
+            onChange={withDefinedOnly(sorterControls.onChange)}
+            placeholder="Ordenar"
+            size="md"
+            variant="none"
+          />
+        </div>
+
+        <div className={styles.toolbarRight}>
+          <span className={styles.totalCount}>{totalCount} projetos</span>
+          <FormLinksButtonLink />
+          {publishMode && !publishMode.isActive && (
             <Button
               variant="outline"
               scheme="neutral"
               size="sm"
-              leftIcon={LuArchive}
-              onClick={onArchiveSelected}
+              leftIcon={LuGlobe}
+              onClick={publishMode.onEnter}
             >
-              Arquivar
+              Publicar vários
             </Button>
           )}
-          {onDeleteSelected && (
-            <Button
-              variant="outline"
-              scheme="danger"
-              size="sm"
-              leftIcon={LuTrash2}
-              onClick={onDeleteSelected}
-            >
-              Excluir
-            </Button>
-          )}
-          <Button
-            variant="glass"
-            scheme="primary"
-            size="sm"
-            rightIcon={TiDelete}
-            onClick={onClearSelection}
-          >
-            Cancelar
-          </Button>
+          <EventProjectViewToggle
+            selected={viewToggleControls.selected}
+            onChange={viewToggleControls.onChange}
+          />
         </div>
       </div>
-    )}
-  </div>
-);
+
+      {extras}
+    </div>
+  );
+};
 
 export default EventProjectControls;

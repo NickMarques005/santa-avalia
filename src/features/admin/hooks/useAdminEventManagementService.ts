@@ -47,6 +47,8 @@ export function useAdminEventManagementService({
     total: statsQuery.data?.data?.totalEvents ?? 0,
     active: statsQuery.data?.data?.activeEvents ?? 0,
     archived: statsQuery.data?.data?.archivedEvents ?? 0,
+    inProgress: statsQuery.data?.data?.inProgressEvents ?? 0,
+    drafts: statsQuery.data?.data?.draftEvents ?? 0,
   };
 
   const invalidateAll = () => {

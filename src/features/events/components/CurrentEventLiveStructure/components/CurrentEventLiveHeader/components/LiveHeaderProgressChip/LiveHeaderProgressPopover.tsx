@@ -27,7 +27,7 @@ const LiveHeaderProgressPopover: React.FC<LiveHeaderProgressPopoverProps> = ({
   triggerRef,
   event,
 }) => {
-  const { completedCount, totalScheduledEvaluations, evaluatedProjectCount, inProgressCount, pendingCount, noShowCount } =
+  const { completedCount, totalScheduledEvaluations, evaluatedProjectCount, inProgressCount, pendingCount, overdueCount, noShowCount } =
     event.dashboard;
 
   const remainingEvaluations = Math.max(0, totalScheduledEvaluations - completedCount);
@@ -37,6 +37,7 @@ const LiveHeaderProgressPopover: React.FC<LiveHeaderProgressPopoverProps> = ({
   const breakdown = [
     { label: "Em andamento", value: inProgressCount },
     { label: "Pendentes", value: pendingCount },
+    ...(overdueCount > 0 ? [{ label: "Atrasadas", value: overdueCount }] : []),
     { label: "Ausências", value: noShowCount },
   ];
 

@@ -10,12 +10,14 @@ import { useBuilderFormActions } from "../BuilderFormActionsContext";
 import { useFormSelectionToImportPanel } from "../../hooks/toolbar/useFormSelectionToImportPanel";
 import { useBuilderSearchItem } from "../BuilderSearchItemContext";
 import { useIsFormStructureLocked } from "../../hooks/useIsFormStructureLocked";
+import { MAX_VIDEOS_PER_FORM } from "@/shared/types/media/video.types";
 
 // Provider que gerencia as ações disponíveis na toolbar
 import {
   TbFileImport,
   TbLayoutList,
   TbPhoto,
+  TbVideo,
   TbPlus,
   TbSearch,
   TbSearchOff,
@@ -27,8 +29,14 @@ const FormToolbarActionsProvider: React.FC<FormToolbarActionsProviderProps> = ({
   const sections = useFormBuilderStore((s) => s.sections.sections);
 
   // Importa as ações do BuilderFormActionProvider
-  const { addNewQuestion, addNewTitleDescription, addNewImage, addNewSection } =
+  const { addNewQuestion, addNewTitleDescription, addNewImage, addNewVideo, addNewSection } =
     useBuilderFormActions();
+
+  // Limite de vídeos por formulário (armazenamento): a ação some do alcance quando atinge.
+  const videoCount = useFormBuilderStore((s) =>
+    s.sections.sections.reduce((total, section) => total + section.content.filter((item) => item.type === "video").length, 0),
+  );
+  const videoLimitReached = videoCount >= MAX_VIDEOS_PER_FORM;
 
   // Hook para gerenciar o painel de importação
   const { openFormSelectionPanel } = useFormSelectionToImportPanel();
@@ -81,6 +89,15 @@ const FormToolbarActionsProvider: React.FC<FormToolbarActionsProviderProps> = ({
         disabled: sections.length === 0,
       },
       {
+        id: "addVideo",
+        label: "Adicionar vídeo",
+        icon: TbVideo,
+        description: videoLimitReached
+          ? `Limite de ${MAX_VIDEOS_PER_FORM} vídeos por formulário`
+          : "Adicionar um vídeo (até 3 minutos) ao formulário",
+        disabled: sections.length === 0 || videoLimitReached,
+      },
+      {
         id: "addSection",
         label: "Adicionar seção",
         icon: TbLayoutList,
@@ -99,7 +116,7 @@ const FormToolbarActionsProvider: React.FC<FormToolbarActionsProviderProps> = ({
             description: "Estrutura congelada — despublique o formulário para editar.",
           },
     );
-  }, [sections.length, isSearchOpen, isLocked]);
+  }, [sections.length, isSearchOpen, isLocked, videoLimitReached]);
 
   const handleAction = useCallback(
     (actionId: FormToolbarActionType) => {
@@ -125,6 +142,10 @@ const FormToolbarActionsProvider: React.FC<FormToolbarActionsProviderProps> = ({
           // Adiciona imagem baseada no contexto
           addNewImage();
           break;
+        case "addVideo":
+          // Adiciona vídeo baseado no contexto
+          addNewVideo();
+          break;
         case "addSection":
           // Adiciona seção baseada no contexto
           addNewSection();
@@ -137,6 +158,7 @@ const FormToolbarActionsProvider: React.FC<FormToolbarActionsProviderProps> = ({
       addNewQuestion,
       addNewTitleDescription,
       addNewImage,
+      addNewVideo,
       addNewSection,
       openFormSelectionPanel,
       toggleSearch,

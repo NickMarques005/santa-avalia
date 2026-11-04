@@ -2,6 +2,7 @@ import React from "react";
 import { LuArrowRight, LuCheck } from "react-icons/lu";
 import { FaGoogle } from "react-icons/fa6";
 import Button from "@/shared/components/controls/toggle/button/Button";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import styles from "./GoogleFormsImportBanner.module.scss";
 
 interface GoogleFormsImportBannerProps {
@@ -21,22 +22,37 @@ const GoogleFormsImportBanner: React.FC<GoogleFormsImportBannerProps> = ({
   onLearnMore,
   illustrationUrl,
 }) => {
+  const { isMobileLargeDown } = useResponsive();
+
+  const title = (
+    <h3 className={styles.title}>Importe seus formulários do Google Forms</h3>
+  );
+
   return (
     <div className={styles.banner}>
-      <div
-        className={styles.illustrationLayer}
-        style={
-          illustrationUrl
-            ? { backgroundImage: `url(${illustrationUrl})` }
-            : undefined
-        }
-        aria-hidden="true"
-      />
+      {isMobileLargeDown ? (
+        <header
+          className={styles.header}
+          style={
+            illustrationUrl
+              ? ({ "--illustration": `url(${illustrationUrl})` } as React.CSSProperties)
+              : undefined
+          }
+        >
+        </header>
+      ) : (
+        illustrationUrl && (
+        <img
+          className={styles.illustration}
+          src={illustrationUrl}
+          alt=""
+          aria-hidden="true"
+        />
+        )
+      )}
 
       <div className={styles.content}>
-        <h3 className={styles.title}>
-          Importe seus formulários do Google Forms
-        </h3>
+        {title}
         <p className={styles.description}>
           Traga seus formulários do Google Forms pro Santa Avalia com apenas
           alguns cliques. Preserve suas perguntas, respostas e configuração.

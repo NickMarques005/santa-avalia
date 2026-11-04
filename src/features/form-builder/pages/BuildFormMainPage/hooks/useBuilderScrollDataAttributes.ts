@@ -80,6 +80,18 @@ export function useTitleDescriptionScrollDataAttributes(
   });
 }
 
+// Data Attributes para vídeo
+export function useVideoScrollDataAttributes(
+  itemId: string,
+  sectionId: string
+) {
+  return useBuilderScrollDataAttributes({
+    id: itemId,
+    type: "video",
+    sectionId,
+  });
+}
+
 // Data Attributes para imagem
 export function useImageScrollDataAttributes(
   itemId: string,

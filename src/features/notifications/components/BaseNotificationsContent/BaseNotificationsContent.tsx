@@ -6,7 +6,7 @@ import NotificationCard from "../NotificationCard";
 import { BaseNotificationsContentProps } from "./types";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
-import NewNotificationBadge from "../NewNotificationBadge";
+import CounterBadge from "@/shared/components/primitives/badge/CounterBadge";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import PillFilterGroup from "@/shared/components/filter/PillFilterGroup/PillFilterGroup";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
@@ -25,6 +25,8 @@ const LIST_HEIGHT = 580;
 
 const BaseNotificationsContent = ({
   onClose,
+  title = "Minhas Notificações",
+  showCategoryFilter = true,
   notifications,
   isLoading,
   isFetching,
@@ -74,8 +76,8 @@ const BaseNotificationsContent = ({
         <div className={styles.headerInfo}>
           <div className={styles.titleFilterContainer}>
             <div className={styles.titleContainer}>
-              <h2 className={styles.title}>Minhas Notificações</h2>
-              <NewNotificationBadge />
+              <h2 className={styles.title}>{title}</h2>
+              {unreadCount > 0 && <CounterBadge count={unreadCount} />}
             </div>
 
             <div className={styles.readFilterInline}>
@@ -121,10 +123,12 @@ const BaseNotificationsContent = ({
           </div>
         </div>
 
-        <NotificationFilters
-          selected={categoryFilter}
-          onChange={onCategoryFilterChange}
-        />
+        {showCategoryFilter && (
+          <NotificationFilters
+            selected={categoryFilter}
+            onChange={onCategoryFilterChange}
+          />
+        )}
       </div>
 
       <div className={styles.content}>

@@ -15,6 +15,7 @@ interface MyActivityTypeFilterCardsProps {
 }
 
 const ORDER: ActivityEntityType[] = [
+  "event-info",
   "form",
   "form-builder",
   "project",

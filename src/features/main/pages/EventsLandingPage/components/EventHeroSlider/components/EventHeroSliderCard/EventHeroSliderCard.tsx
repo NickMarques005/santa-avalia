@@ -105,12 +105,12 @@ const EventHeroSliderCard: React.FC<EventHeroSliderCardProps> = ({
               <span className={styles.chipText}>{event.locationName}</span>
             </span>
           )}
-          {event.memberCount != null && event.memberCount > 0 && (
+          {event.memberCount > 0 && (
             <span className={styles.chip}>
               <FiUsers size={14} />
               <span className={styles.chipText}>
-                {event.memberCount} colaborador
-                {event.memberCount !== 1 ? "es" : ""}
+                {event.memberCount} membro
+                {event.memberCount !== 1 ? "s" : ""}
               </span>
             </span>
           )}

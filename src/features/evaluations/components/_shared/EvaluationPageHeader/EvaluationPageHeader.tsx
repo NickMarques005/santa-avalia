@@ -1,8 +1,8 @@
 import React, { useRef, useState } from "react";
-import { LuChevronLeft, LuChevronRight, LuFolderOpen } from "react-icons/lu";
+import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import styles from "./EvaluationPageHeader.module.scss";
 import { EvaluationPageHeaderProps } from "./types";
-import EvaluationTimerBadge from "./EvaluationTimerBadge";
+import EvaluationDeadlineBadge from "./EvaluationDeadlineBadge";
 import EvaluationFormIllustration from "./EvaluationFormIllustration";
 import EvaluationStatusIconBadge from "./EvaluationStatusIconBadge";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
@@ -12,6 +12,7 @@ import { EvaluationInfoPopover } from "@/features/evaluations/components/_shared
 import { EvaluationStatusPopover } from "@/features/evaluations/components/_shared/EvaluationStatusPopover";
 import { formatHourFromISOString } from "@/shared/utils/date/formatDate";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { BsFolder2Open } from "react-icons/bs";
 
 const EvaluationPageHeader: React.FC<EvaluationPageHeaderProps> = ({
   breadcrumbLabel,
@@ -85,7 +86,7 @@ const EvaluationPageHeader: React.FC<EvaluationPageHeaderProps> = ({
           </div>
 
           <div className={styles.titleRight}>
-            {showTimer && <EvaluationTimerBadge compact={isMobileLargeDown} />}
+            {showTimer && <EvaluationDeadlineBadge compact={isMobileLargeDown} />}
           </div>
         </div>
       </div>
@@ -101,11 +102,11 @@ const EvaluationPageHeader: React.FC<EvaluationPageHeaderProps> = ({
         <AvatarWrap
           src={project.image?.url}
           alt={project.name}
-          icon={LuFolderOpen}
+          icon={BsFolder2Open}
           shape="rounded"
           size={30}
           scheme="neutral"
-          variant="filled"
+          variant="glass"
         />
 
         <div className={styles.projectStripInfo}>

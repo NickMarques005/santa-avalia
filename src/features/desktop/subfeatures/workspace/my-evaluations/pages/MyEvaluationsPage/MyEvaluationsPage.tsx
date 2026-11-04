@@ -1,16 +1,25 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useGetMyEvaluations } from "@/features/evaluations/services/useGetMyEvaluations.api";
+import useEvaluationNavigation from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import MyEvaluationsControls from "./components/MyEvaluationsControls";
 import { useMyEvaluationsBehavior } from "./hooks/useMyEvaluationsBehavior";
 import { useMyEvaluationsControls } from "./hooks/useMyEvaluationsControls";
-import { generateMockMyEvaluations } from "./mocks/myEvaluationsMockData";
 import { useMyEvaluationsActions } from "./hooks/useMyEvaluationsActions";
 import MyEvaluationsRenderer from "./components/MyEvaluationsRenderer/MyEvaluationsRenderer";
+import PageSkeleton from "@/shared/components/feedback/skeleton/page/PageSkeleton";
 import MyEvaluationsHeader from "./components/MyEvaluationsHeader";
+import MyCurrentEvaluationsSection from "./components/MyCurrentEvaluationsSection";
+import { useGetMyEvaluationsSection } from "@/features/evaluations/services/useGetMyEvaluationsSection.api";
 
 const MY_EVALUATIONS_PAGE_SIZE = 20;
 
 const MyEvaluationsPage: React.FC = () => {
+  const feed = useGetMyEvaluations();
+  const { section, isLoading: isLoadingSection } = useGetMyEvaluationsSection();
+  const { navigateToMakeEvaluation, navigateToViewEvaluation } =
+    useEvaluationNavigation();
+
   const {
     localEvaluations,
     isRefreshing,
@@ -18,7 +27,11 @@ const MyEvaluationsPage: React.FC = () => {
     debouncedSearch,
     onSearchChange,
     refresh,
-  } = useMyEvaluationsBehavior(useMemo(() => generateMockMyEvaluations(), []));
+  } = useMyEvaluationsBehavior({
+    evaluations: feed.evaluations,
+    isRefreshing: feed.isFetching,
+    onRefresh: feed.refetch,
+  });
 
   const {
     statusFilter,
@@ -64,8 +77,21 @@ const MyEvaluationsPage: React.FC = () => {
     eventFilter.length > 0 ||
     Boolean(debouncedSearch);
 
+  if (isLoadingSection) {
+    return (
+      <ScreenFrame header={<MyEvaluationsHeader />}>
+        <PageSkeleton sections={[200, 48]} content="list" />
+      </ScreenFrame>
+    );
+  }
+
   return (
     <ScreenFrame header={<MyEvaluationsHeader />}>
+      <MyCurrentEvaluationsSection
+        section={section}
+        onShowStatus={setStatusFilter}
+      />
+
       <MyEvaluationsControls
         search={search}
         onSearchChange={onSearchChange}
@@ -93,11 +119,15 @@ const MyEvaluationsPage: React.FC = () => {
         view={view}
         evaluations={pageEvaluations}
         hasActiveFilters={hasActiveFilters}
-        isLoading={isRefreshing}
+        isLoading={feed.isLoading}
         currentPage={page + 1}
         totalPages={totalPages}
         onPageChange={(next) => setPage(next - 1)}
-        onEvaluationClick={(e) => console.log("Abrir avaliação", e.id)}
+        onEvaluationClick={(e) =>
+          e.status === "completed"
+            ? navigateToViewEvaluation(e.id)
+            : navigateToMakeEvaluation(e.id)
+        }
         onExportOne={(e) => console.log("Exportar avaliação", e.id)}
       />
     </ScreenFrame>

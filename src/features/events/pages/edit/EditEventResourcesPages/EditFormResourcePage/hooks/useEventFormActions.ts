@@ -1,4 +1,4 @@
-import { LuCopy, LuGlobe, LuArchive, LuRotateCcw, LuTrash2 } from "react-icons/lu";
+import { LuCopy, LuFilePlus2, LuGlobe, LuArchive, LuRotateCcw, LuTrash2 } from "react-icons/lu";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useDuplicateEventForm } from "@/features/form/services/useDuplicateEventForm.api";
@@ -7,7 +7,9 @@ import { usePublishManyEventForms } from "@/features/form/services/usePublishMan
 import { useArchiveEventForm } from "@/features/form/services/useArchiveEventForm.api";
 import { useRestoreEventForm } from "@/features/form/services/useRestoreEventForm.api";
 import { useDeleteEventForm } from "@/features/form/services/useDeleteEventForm.api";
+import { useCreateEventFormFromTemplate } from "@/features/form/services/useCreateEventFormFromTemplate.api";
 import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
+import type { EditFormTemplateItem } from "@/features/templates/types/template-form.types";
 import { getFormLockReason } from "@/features/events/helpers/resourceLockReasons.helper";
 
 export interface UseEventFormActionsParams {
@@ -30,6 +32,7 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
   const archiveMutation = useArchiveEventForm();
   const restoreMutation = useRestoreEventForm();
   const deleteMutation = useDeleteEventForm();
+  const createFromTemplateMutation = useCreateEventFormFromTemplate();
 
   const handleDuplicateForm = (form: EditFormItem) => {
     if (!eventId) return;
@@ -303,8 +306,45 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
     );
   };
 
+  // Resolve com o formulário criado (undefined se cancelou ou falhou) — a página navega pra ele.
+  // O painel fica aberto com loading enquanto o formulário é criado.
+  const handleCreateFromTemplate = (template: EditFormTemplateItem) => {
+    if (!eventId) return Promise.resolve(undefined);
+
+    return confirmAndRun(
+      async () => {
+        try {
+          const res = await createFromTemplateMutation.mutateAsync({
+            eventId,
+            payload: { templateId: template.id },
+          });
+          if (!res.data) throw new Error(res.error || res.message || "Falha ao criar formulário");
+          success(
+            `O formulário foi criado a partir do template "${template.title}"`,
+            "Formulário criado com sucesso",
+          );
+          return res.data;
+        } catch (e) {
+          error(extractErrorMessage(e, "Não foi possível criar o formulário a partir do template."));
+          return undefined;
+        }
+      },
+      {
+        title: "Criar formulário a partir do template?",
+        description: `Um novo formulário será criado a partir do template "${template.title}" e você será levado para ele.`,
+        confirmText: "Criar formulário",
+        cancelText: "Cancelar",
+        loadingText: "Criando formulário...",
+        showLoadingText: true,
+        keepOpenWhileRunning: true,
+        icon: LuFilePlus2,
+      },
+    );
+  };
+
   return {
     handleDuplicateForm,
+    handleCreateFromTemplate,
     handlePublishForm,
     handlePublishManyForms,
     handleArchiveForm,

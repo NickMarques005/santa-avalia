@@ -1,45 +1,31 @@
 # Primeiros Passos
 
-Este guia é para quem acabou de criar sua conta no Santa Avalia e quer colocar o sistema em funcionamento rapidamente.
+Este guia é para quem acabou de criar sua conta no Santa Avalia e quer começar rapidamente.
 
 ## 1. Entenda seu perfil
 
-O Santa Avalia possui três tipos de usuário com responsabilidades distintas. Antes de começar, identifique qual é o seu:
+O Santa Avalia tem três perfis:
 
-| Perfil | O que pode fazer |
-|---|---|
-| **Avaliador** | Acessa eventos e avalia projetos delegados a ele |
-| **Gerente** | Cria e configura eventos, gerencia colaboradores e delegações |
-| **Administrador** | Controle total sobre o sistema |
+- **Avaliador** — acessa eventos e avalia os projetos atribuídos a ele.
+- **Gerente** — cria e configura eventos, gerencia membros e atribuições.
+- **Administrador** — controle total sobre o sistema.
 
-Saiba mais em [Perfis e Permissões](/documentacao/perfis-permissoes).
+Saiba mais em [Perfis e Permissões](/documentacao/perfis-permissoes/introducao).
 
 ## 2. Complete seu perfil
 
-Após o primeiro acesso, acesse **Configurações → Perfil** e preencha:
+Após o primeiro acesso, complete suas informações. Veja [Configurações da Conta](/documentacao/conta/configuracoes) e [Perfil Público](/documentacao/conta/perfil-publico).
 
-- Nome completo
-- Foto de perfil
-- Informações institucionais
+## 3. Gerente ou Administrador: crie um evento
 
-Um perfil completo facilita a identificação por outros colaboradores e aparece nas listagens de avaliadores.
+O próximo passo é criar seu primeiro evento. Veja [Criação de Evento](/documentacao/eventos/criacao).
 
-## 3. Se você é Gerente ou Administrador: crie um evento
+## 4. Avaliador: aguarde o convite
 
-Com o perfil configurado, o próximo passo é criar seu primeiro evento. Acesse **Eventos → Novo Evento** e siga o assistente de criação.
-
-Consulte o guia completo em [Criação de Evento](/documentacao/eventos/criacao).
-
-## 4. Se você é Avaliador: aguarde o convite
-
-Avaliadores são adicionados a eventos pelos Gerentes responsáveis. Você receberá uma notificação assim que for incluído em um evento e os projetos forem delegados a você.
-
-Enquanto isso, familiarize-se com o processo em [Como Avaliar um Projeto](/documentacao/avaliacoes/como-avaliar).
+Avaliadores entram nos eventos por convite da organização ou pedindo para participar de um evento aberto a inscrições. Você é notificado ao ser incluído em um evento e ao receber projetos para avaliar. Enquanto isso, conheça o processo em [Como Avaliar um Projeto](/documentacao/avaliacoes/como-avaliar).
 
 ## 5. Explore o sistema
 
-Algumas áreas úteis para explorar desde o início:
-
-- [Notificações](/documentacao/notificacoes) — como o sistema vai te avisar sobre prazos e atualizações
-- [Perguntas Frequentes](/documentacao/faq) — respostas para as dúvidas mais comuns
-- [Centro de Ajuda](/ajuda) — se precisar de suporte direto
+- [Introdução a Eventos](/documentacao/eventos/introducao)
+- [Notificações](/documentacao/notificacoes)
+- [Perguntas Frequentes](/ajuda/faq) e [Centro de Ajuda](/ajuda)

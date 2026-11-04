@@ -23,6 +23,24 @@ const SessionAssignableSidebar: React.FC<SessionAssignableSidebarProps> = ({
   // dele
   const { topOffset } = useScreenSidePanel();
 
+  // Calculado sobre os grupos COMPLETOS (não os filtrados pela busca): a busca
+  // por formulário reduz group.assignments, e um projeto com 1 item designado
+  // e 3 pendentes apareceria como "Tudo designado" se só o item designado
+  // casasse com o termo.
+  const fullyAssignedProjectIds = useMemo(
+    () =>
+      new Set(
+        projectGroups
+          .filter(
+            (group) =>
+              group.assignments.length > 0 &&
+              group.assignments.every((a) => a.currentSessionId != null),
+          )
+          .map((group) => group.projectId),
+      ),
+    [projectGroups],
+  );
+
   const filteredGroups = useMemo(() => {
     const term = search.trim().toLowerCase();
     if (!term) return projectGroups;
@@ -63,19 +81,14 @@ const SessionAssignableSidebar: React.FC<SessionAssignableSidebarProps> = ({
             title="Nenhum projeto ou formulário encontrado"
           />
         ) : (
-          filteredGroups.map((group) => {
-            const isFullyAssigned =
-              group.assignments.length > 0 &&
-              group.assignments.every((a) => a.currentSessionId != null);
-            return (
-              <DraggableProjectCard
-                key={group.projectId}
-                group={group}
-                renderAssignment={renderAssignment}
-                isFullyAssigned={isFullyAssigned}
-              />
-            );
-          })
+          filteredGroups.map((group) => (
+            <DraggableProjectCard
+              key={group.projectId}
+              group={group}
+              renderAssignment={renderAssignment}
+              isFullyAssigned={fullyAssignedProjectIds.has(group.projectId)}
+            />
+          ))
         )}
       </div>
     </DnDPanelWrapper>

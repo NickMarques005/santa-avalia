@@ -4,7 +4,7 @@ import { FormSection } from "../../form/types/form.types";
 import { SelectedBuilderItem } from "./form-builder-selection.types";
 export interface ClipboardItem {
   id: string;
-  type: "section" | "question" | "title-description" | "image";
+  type: "section" | "question" | "title-description" | "image" | "video";
   data: FormSection | FormContent;
   originalSectionId?: string;
 }
@@ -29,6 +29,7 @@ export type ClipboardMenuActionType = "copy" // Copiar
 | "add_question" // Adicionar questão
 | "add_title_description" // Adicionar título/descrição
 | "add_image" // Adicionar imagem
+| "add_video" // Adicionar vídeo
 | "select_all" // Selecionar tudo
 | "deselect_all" // Desselecionar tudo
 | "select_section_to_move_item" // Selecionar seção para mover item

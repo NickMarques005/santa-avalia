@@ -1,22 +1,15 @@
 # Tema e Aparência
 
-Personalize a aparência do formulário para refletir a identidade do evento ou instituição.
+O tema personaliza o formulário com uma cor de destaque e imagens de cabeçalho.
 
-## Opções de personalização
+## O que se personaliza
 
-Acesse **Form Builder → [Formulário] → Tema**:
+- **Cor do tema**: 10 cores predefinidas (Azul, Roxo, Vinho, Vermelho, Laranja, Neutro, Verde, Azul Turquesa, Índigo e Amarelo). Muda o destaque do editor e do formulário
+- **Banner**: imagem no topo do formulário (recomendado 1200x300 px)
+- **Imagem de Referência**: ajuda a identificar projetos ou eventos específicos
 
-- **Cor primária** — cabeçalho, botões e destaques
-- **Cor de fundo** — fundo da página do formulário
-- **Fonte** — família tipográfica dos textos
-- **Imagem de capa** — exibida no topo do formulário
-- **Logo** — aparece ao lado do título
-- **Título e subtítulo** — textos do cabeçalho
+As imagens podem ser removidas a qualquer momento.
 
-## Temas prontos
+## Quando pode ser alterado
 
-A galeria de temas prontos aplica um conjunto coerente de cores e tipografia com um clique. Após aplicar, você pode ajustar qualquer elemento individualmente.
-
-## Preview em tempo real
-
-Todas as alterações de tema são refletidas instantaneamente no painel de preview ao lado.
+O tema pode ser alterado mesmo com o formulário publicado, mas não em formulário **encerrado**.

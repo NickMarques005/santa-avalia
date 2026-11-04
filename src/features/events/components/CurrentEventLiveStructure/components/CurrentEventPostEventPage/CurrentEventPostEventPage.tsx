@@ -5,6 +5,7 @@ import styles from "./CurrentEventPostEventPage.module.scss";
 import PostEventBanner from "./components/PostEventBanner";
 import PostEventPersonalStatsSection from "./components/PostEventPersonalStatsSection";
 import PostEventResultsSection from "./components/PostEventResultsSection";
+import PostEventPublicationSection from "./components/PostEventPublicationSection";
 import PostEventReportsSection from "./components/PostEventReportsSection";
 import PostEventFooterActions from "./components/PostEventFooterActions";
 import type { CurrentEventPostEventPageProps } from "./types";
@@ -19,10 +20,10 @@ function formatEventDuration(startAt?: string | null, endAt?: string | null): st
 // RDN Evento em Andamento §4.2/4.3 + progress/RDN-reports-postevento.md —
 // substitui por completo a experiência ao vivo quando o evento vira
 // "completed" (CurrentEventLiveLayout renderiza isto sem abas/Outlet).
-// Estrutura completa da Fase 2 de Pós-Evento: banner de encerramento, stats
-// pessoais, resultados gerais do evento e acesso a relatórios — dados
-// mockados por enquanto (EventLiveData), reagindo no futuro ao socket
-// kind:"lifecycle" subType:"completed".
+// Banner de encerramento, stats pessoais, resultados do evento, publicação dos
+// resultados (Fase 6, só quem gerencia o ciclo de vida) e acesso a relatórios.
+// Os dados vêm da casca do live (EventLiveData) + resultado consolidado; o socket
+// lifecycle (completed / results_published) recarrega o live.
 const CurrentEventPostEventPage: React.FC<CurrentEventPostEventPageProps> = ({ event }) => {
   const durationLabel = formatEventDuration(event.effectiveStartAt, event.effectiveEndAt);
 
@@ -40,6 +41,7 @@ const CurrentEventPostEventPage: React.FC<CurrentEventPostEventPageProps> = ({ e
       <PostEventBanner event={event} durationLabel={durationLabel} />
       <PostEventPersonalStatsSection event={event} durationLabel={durationLabel} />
       <PostEventResultsSection event={event} />
+      <PostEventPublicationSection event={event} />
 
       {(canGenerateReports || canSelfServeReports) && (
         <PostEventReportsSection event={event} restricted={canSelfServeReports} />

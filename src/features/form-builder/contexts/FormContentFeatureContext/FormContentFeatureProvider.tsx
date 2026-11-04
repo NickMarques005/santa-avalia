@@ -23,6 +23,7 @@ const FormContentFeatureProvider: React.FC<FormContentFeatureProviderProps> = ({
   const updateQuestion = useFormBuilderStore((s) => s.updateQuestion);
   const updateTitleDescription = useFormBuilderStore((s) => s.updateTitleDescription);
   const updateImage = useFormBuilderStore((s) => s.updateImage);
+  const updateVideo = useFormBuilderStore((s) => s.updateVideo);
 
   // Helper para encontrar conteúdo
   const findContent = useCallback(
@@ -82,7 +83,7 @@ const FormContentFeatureProvider: React.FC<FormContentFeatureProviderProps> = ({
         return getTitleDescriptionFeatures();
       }
       
-      if (contentType === 'image') {
+      if (contentType === 'image' || contentType === 'video') {
         return getImageFeatures();
       }
       
@@ -115,9 +116,11 @@ const FormContentFeatureProvider: React.FC<FormContentFeatureProviderProps> = ({
         updateTitleDescription(sectionId, itemId, { activeFeatures: newFeatures as FormTitleDescriptionFeature[] });
       } else if (content.type === 'image') {
         updateImage(sectionId, itemId, { activeFeatures: newFeatures as FormImageFeature[] });
+      } else if (content.type === 'video') {
+        updateVideo(sectionId, itemId, { activeFeatures: newFeatures as FormImageFeature[] });
       }
     },
-    [findContent, updateQuestion, updateTitleDescription, updateImage]
+    [findContent, updateQuestion, updateTitleDescription, updateImage, updateVideo]
   );
 
   // Questão
@@ -174,7 +177,11 @@ const FormContentFeatureProvider: React.FC<FormContentFeatureProviderProps> = ({
         ? currentFeatures.filter((f) => f !== feature)
         : [...currentFeatures, feature];
 
-      updateQuestion(sectionId, questionId, { activeFeatures: newFeatures });
+      // Desligar a lógica condicional também apaga a regra (senão ela continuaria valendo sem aparecer no builder).
+      updateQuestion(sectionId, questionId, {
+        activeFeatures: newFeatures,
+        ...(isActive && feature === "conditionalLogic" ? { conditional: undefined } : {}),
+      });
     },
     [isQuestionFeatureAvailable, findContent, updateQuestion]
   );
@@ -279,6 +286,39 @@ const FormContentFeatureProvider: React.FC<FormContentFeatureProviderProps> = ({
     return getImageFeatures();
   }, []);
 
+  // Vídeo (mesmas features do bloco de imagem: descrição e legenda)
+  const getActiveVideoFeatures = useCallback(
+    (itemId: string): FormImageFeature[] => {
+      const result = findContent(itemId);
+      if (!result || result.content.type !== 'video') return [];
+      return result.content.activeFeatures || [];
+    },
+    [findContent]
+  );
+
+  const toggleVideoFeature = useCallback(
+    (itemId: string, feature: FormImageFeature) => {
+      const result = findContent(itemId);
+      if (!result || result.content.type !== 'video') {
+        console.warn(`Vídeo ${itemId} não encontrado`);
+        return;
+      }
+
+      const { sectionId, content } = result;
+      const currentFeatures = content.activeFeatures || [];
+      const newFeatures = currentFeatures.includes(feature)
+        ? currentFeatures.filter((f) => f !== feature)
+        : [...currentFeatures, feature];
+
+      updateVideo(sectionId, itemId, { activeFeatures: newFeatures });
+    },
+    [findContent, updateVideo]
+  );
+
+  const getAvailableVideoFeatures = useCallback(() => {
+    return getImageFeatures();
+  }, []);
+
   const value: FormContentFeatureContextValue = useMemo(
     () => ({
       // Genérico
@@ -304,6 +344,10 @@ const FormContentFeatureProvider: React.FC<FormContentFeatureProviderProps> = ({
       isImageFeatureActive,
       toggleImageFeature,
       getAvailableImageFeatures,
+      // Vídeo
+      getActiveVideoFeatures,
+      toggleVideoFeature,
+      getAvailableVideoFeatures,
     }),
     [
       getContentType,
@@ -325,6 +369,9 @@ const FormContentFeatureProvider: React.FC<FormContentFeatureProviderProps> = ({
       isImageFeatureActive,
       toggleImageFeature,
       getAvailableImageFeatures,
+      getActiveVideoFeatures,
+      toggleVideoFeature,
+      getAvailableVideoFeatures,
     ]
   );
 

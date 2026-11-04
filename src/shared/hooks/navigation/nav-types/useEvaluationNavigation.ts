@@ -15,7 +15,9 @@ function fillEvaluationId(template: string, evaluationId: string) {
 export const useEvaluationNavigation = () => {
   const { navigateTo, hardNavigateTo, openInNewTab } = useNavigationHelper();
 
-  const navigateToMakeEvaluation = (evaluationId: string, params?: NavigateParams) => {
+  const navigateToEvaluationsRoot = (params?: NavigateParams) => navigateTo(CompleteEvaluationsPaths.ROOT, params);
+
+  const navigateToMakeEvaluation =(evaluationId: string, params?: NavigateParams) => {
     const path = fillEvaluationId(CompleteEvaluationsPaths.MAKE_EVALUATION, evaluationId);
     return navigateTo(path, params);
   };
@@ -41,6 +43,7 @@ export const useEvaluationNavigation = () => {
   };
 
   return {
+    navigateToEvaluationsRoot,
     navigateToMakeEvaluation,
     hardNavigateToMakeEvaluation,
     navigateToViewEvaluation,

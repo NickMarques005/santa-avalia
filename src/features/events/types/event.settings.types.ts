@@ -1,22 +1,19 @@
 import { EventRolePermissionsMap, EventPermissionPreset } from "./event.permissions.types";
 import { EventRole, EventVisibility } from "./event.structure.types";
+import type { ScoringMode } from "@/features/form/types/form-scoring.types";
+import type { SubmissionMode } from "@/features/form/types/form-settings.types";
 
-// Configurações de notificações do evento
-// Emails são exclusivamente operacionais para a equipe organizadora
-// Confirmações individuais para membros não existem — fluxo é via WebSocket
+// Avisos automáticos do evento. O CANAL (in-app/push/e-mail) é decisão de cada usuário
+// (notificationPreferences); aqui o evento só decide se o aviso existe e quem da organização o recebe.
 export interface EventNotificationSettings {
-  // Envia email para os roles em notifyRoles quando um novo membro entra no evento
-  emailOnMemberJoined?: boolean;
-  // Envia email para os roles em notifyRoles quando um projeto é finalizado
-  // (todas as avaliações concluídas) — depende do domínio Evaluation, que
-  // ainda não computa esse estado de verdade.
-  emailOnProjectFinalized?: boolean;
-  // Papéis que recebem os emails operacionais acima
+  // Cargos (da conta) de membros que, além dos organizadores, recebem os avisos de gestão
+  // (início, lembrete de 1h, "falta pouco" e encerramento)
   notifyRoles?: EventRole[];
-  // Habilita notificações push via web para membros do evento
-  pushEnabled?: boolean;
-  // Frequência do digest de notificações (immediate = em tempo real)
-  digestFrequency?: "immediate" | "daily" | "weekly";
+  reminders?: {
+    beforeStart?: boolean; // lembretes de 24h e 1h antes do início
+    endingSoon?: boolean; // "falta pouco para acabar"
+    pendingEvaluations?: boolean; // cobrança diária de avaliações pendentes
+  };
 }
 
 // Configurações de entrada de membros no evento
@@ -52,6 +49,13 @@ export interface EventEvaluationSettings {
   // Só editável enquanto o evento está em draft (mesma trava do período) —
   // ver progress/RDN-3H-event-sessions.md.
   sessionMode?: "assigned" | "free";
+  // Como as notas dos avaliadores viram a nota do projeto (ausente = média simples). Travado após publicar o evento.
+  consolidationMethod?: "simpleMean" | "weightedMean";
+  // Diferença (em pontos da escala do formulário) a partir da qual uma avaliação é sinalizada como outlier.
+  // null/ausente = detecção desligada. Travado após publicar o evento.
+  outlierThresholdPoints?: number | null;
+  // Depois que o evento termina, o avaliador vê a nota e a posição dos projetos que avaliou.
+  resultsVisibleToEvaluators?: boolean;
 }
 
 // Prazo de avaliação dos projetos do evento e o que acontece depois dele —
@@ -68,26 +72,29 @@ export interface EventSubmissionSettings {
   allowEditsAfterDeadline?: boolean;
 }
 
-// Configurações do form builder dentro do evento
+// Padrões do evento para os formulários dele. Ausente/null = vale a preferência pessoal de quem edita
+// (FormGlobalSettings); definido = o evento vence. Só `autoVersioningEnabled` é política em tempo de execução
+// (servidor); `defaultQuestionsRequired` vale no builder para perguntas novas e os demais são sementes na CRIAÇÃO do
+// formulário (não reescrevem os existentes). `null` = "voltar à preferência pessoal" (o PATCH faz merge: omitir a
+// chave não limparia o valor salvo).
 export interface EventFormBuilderSettings {
-  // Campos obrigatórios em todos os formulários do evento (ex: ["grade", "comment"])
-  requiredFields?: string[];
-  // Se true, avaliadores podem reabrir e editar a PRÓPRIA AVALIAÇÃO
-  // (nota/comentário) já enviada, enquanto a rodada estiver aberta e o
-  // evento in_progress (SubmissionMode: "singleWithRevision") — diferente de
-  // EventSubmissionSettings.allowEditsAfterDeadline, que é sobre editar os
-  // dados do projeto em si, não a avaliação.
-  allowEditsAfterSubmit?: boolean;
-  // Número máximo de colaboradores simultâneos editando um formulário via Yjs
-  maxCollaboratorsPerBuild?: number;
+  autoVersioningEnabled?: boolean | null;
+  defaultQuestionsRequired?: boolean | null;
+  defaultScoringMode?: ScoringMode | null;
+  defaultMaxScore?: number | null;
+  defaultSubmissionMode?: SubmissionMode | null;
+  defaultConfirmationMessage?: string | null;
+  requireJustificationBelowAverage?: boolean | null;
+  // Nota média de referência da justificativa (em branco = metade da nota máxima)
+  defaultAverageScore?: number | null;
+  showWeightsToEvaluator?: boolean | null;
+  allowGeneralComment?: boolean | null;
 }
 
 // Configurações de feedback e transparência dos resultados
 export interface EventFeedbackSettings {
   // Habilita o módulo de feedback geral do evento
   enabled?: boolean;
-  // Se true, todos os avaliadores podem ver os resultados consolidados dos demais
-  resultsVisibleToAllEvaluators?: boolean;
   // Se true, participantes externos podem deixar comentários públicos
   allowPublicComments?: boolean;
   // Se true, feedbacks ficam anônimos
@@ -96,10 +103,13 @@ export interface EventFeedbackSettings {
 
 // Configurações de colaboração em tempo real (Yjs/CRDT)
 export interface EventCollaborationSettings {
-  // Exibe quem está online no evento (awareness via Redis + Socket.IO)
-  presenceEnabled?: boolean;
-  // Mostra os cursores dos outros usuários durante a edição colaborativa de formulários
-  showCursors?: boolean;
+  // Onde mostrar a presença social (quem está online / editando). Ausente = ligado. Só afeta a exibição:
+  // o acompanhamento dos avaliadores no evento em andamento (online/ausente) não depende disto.
+  presence?: {
+    live?: boolean; // evento em andamento
+    edit?: boolean; // edição do evento
+    formBuilder?: boolean; // form builder dos formulários do evento
+  };
 }
 
 // Configurações do que é exibido na página pública do evento
@@ -125,8 +135,10 @@ export interface EventReportsSettings {
   // evento. Pode ser sobrescrito pontualmente no momento da geração — sem
   // entidade `ReportTheme` própria, sem presets, sem compartilhamento.
   appearance?: {
-    primaryColor?: string;
-    logoUrl?: string;
+    primaryColor?: string | null;
+    logoImageId?: string | null;
+    logoUrl?: string | null;
+    showLogo?: boolean | null;
   };
 }
 

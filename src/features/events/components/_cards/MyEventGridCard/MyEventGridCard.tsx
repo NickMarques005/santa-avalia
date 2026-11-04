@@ -2,9 +2,11 @@ import React, { useState } from "react";
 import clsx from "clsx";
 import styles from "./MyEventGridCard.module.scss";
 import overlay from "../styles/EventCardOverlay.module.scss";
+import action from "../styles/EventCardAction.module.scss";
 import { MyEventGridCardProps } from "./types";
 import images from "@/shared/utils/ui/images/images";
 import MyEventCardDropdown from "../shared/MyEventCardDropdown";
+import MyEventStatusAction from "../shared/MyEventStatusAction";
 import ManageMyEventInlineFloatingPanel from "@/features/events/components/ManageMyEventInlineFloatingPanel";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import CardLink from "@/shared/components/controls/toggle/link/CardLink";
@@ -13,7 +15,6 @@ import {
   LuFolderOpen,
   LuPencil,
   LuClipboardList,
-  LuCalendar,
 } from "react-icons/lu";
 import { TbAlertTriangleFilled, TbHistory } from "react-icons/tb";
 import {
@@ -43,6 +44,9 @@ const MyEventGridCard: React.FC<MyEventGridCardProps> = ({
   const canEditEvent = event.isUserOrganizer || event.canEditEvent || false;
   const { handleEventCardAction } = useAppEventCardActions();
   const [isManagePanelOpen, setIsManagePanelOpen] = useState(false);
+  const shell = hasValidImage
+    ? clsx(overlay.overlayGlass, action.onImage)
+    : action.onColor;
 
   return (
     <>
@@ -58,51 +62,30 @@ const MyEventGridCard: React.FC<MyEventGridCardProps> = ({
           >
             <div
               className={clsx(
-                styles.actionIcon,
-                hasValidImage && overlay.overlayGlass,
+                action.action,
+                shell,
+                event.isSaved && overlay.overlayGlassActive,
               )}
             >
-              <SaveEventButton
-                id={event.id}
-                isSaved={event.isSaved}
-                className={
-                  hasValidImage && event.isSaved
-                    ? overlay.overlayGlassActive
-                    : undefined
-                }
-                size={"xs"}
-              />
+              <SaveEventButton id={event.id} isSaved={event.isSaved} size="xs" />
             </div>
             {!event.isPublished && canEditEvent && (
               <button
                 type="button"
-                className={clsx(
-                  styles.actionIcon,
-                  hasValidImage && overlay.overlayGlass,
-                )}
+                className={clsx(action.action, shell)}
                 aria-label="Editar evento"
                 onClick={() => setIsManagePanelOpen(true)}
-                style={{ padding: 0, font: "inherit" }}
               >
                 <LuPencil size={18} color="currentColor" />
               </button>
             )}
             {event.isPublished && (
-              <div
-                className={clsx(
-                  styles.actionIcon,
-                  hasValidImage && overlay.overlayGlass,
-                )}
-              >
-                <LuCalendar size={18} color="currentColor" />
-              </div>
+              <MyEventStatusAction
+                event={event}
+                className={clsx(action.action, shell)}
+              />
             )}
-            <div
-              className={clsx(
-                styles.actionIcon,
-                hasValidImage && overlay.overlayGlass,
-              )}
-            >
+            <div className={clsx(action.action, shell)}>
               <MyEventCardDropdown
                 event={event}
                 currentUser={currentUser}

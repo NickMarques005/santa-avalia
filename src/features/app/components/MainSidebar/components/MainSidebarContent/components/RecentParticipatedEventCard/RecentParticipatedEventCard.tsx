@@ -1,9 +1,8 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React from "react";
+import { Link, useNavigate } from "react-router-dom";
 import styles from "./RecentParticipatedEventCard.module.scss";
-import IconButton from "@mui/material/IconButton";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
+import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import {
   RecentParticipatedEventCardAction,
@@ -11,28 +10,27 @@ import {
 } from "./types";
 import { useIsTruncated } from "@/shared/hooks/ui/useIsTruncated";
 import { BiSolidCalendarEvent } from "react-icons/bi";
-import { FaEllipsisVertical } from "react-icons/fa6";
+import { LuCalendarCheck, LuEye, LuSettings } from "react-icons/lu";
 import { getEventEditPath, getEventViewPath } from "@/shared/constants/paths/app/event/eventPaths";
+
+// Fora do componente para não recriar a cada render
+const cardActions: ActionDropdownOption<RecentParticipatedEventCardAction>[] = [
+  { label: "Visualizar evento", value: "view", icon: LuEye },
+  { label: "Participar", value: "join", icon: LuCalendarCheck },
+  { label: "Ver configurações", value: "settings", icon: LuSettings },
+];
 
 const RecentParticipatedEventCard: React.FC<RecentParticipatedEventCardProps> = ({
   event,
   onAction,
   tabIndex = 0,
 }) => {
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const open = Boolean(anchorEl);
-
-  const handleOpenMenu = (e: React.MouseEvent<HTMLElement>) => {
-    e.preventDefault(); // evita que o Link pai navegue ao clicar no menu
-    e.stopPropagation();
-    setAnchorEl(e.currentTarget);
-  };
-
-  const handleCloseMenu = () => setAnchorEl(null);
+  const navigate = useNavigate();
 
   const handleSelect = (action: RecentParticipatedEventCardAction) => {
-    handleCloseMenu();
     onAction?.(action, event);
+    if (!event.id) return;
+    navigate(action === "settings" ? getEventEditPath(event.id) : getEventViewPath(event.id));
   };
 
   const updated = event.updatedAt ? new Date(event.updatedAt) : null;
@@ -85,43 +83,19 @@ const RecentParticipatedEventCard: React.FC<RecentParticipatedEventCardProps> = 
         </div>
       </div>
 
-      <div className={styles.actions}>
-        <IconButton
-          size="small"
-          aria-label={`Abrir menu do evento ${event.name}`}
-          onClick={handleOpenMenu}
-        >
-          <FaEllipsisVertical size={16} color="#999" />
-        </IconButton>
-
-        <Menu
-          anchorEl={anchorEl}
-          open={open}
-          onClose={handleCloseMenu}
-          anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-          transformOrigin={{ vertical: "top", horizontal: "right" }}
-          disableScrollLock
-        >
-          <MenuItem onClick={() => handleSelect("view")}>
-            <Link to={eventPath ?? "#"} className={styles.menuLink}>
-              Visualizar evento
-            </Link>
-          </MenuItem>
-          <MenuItem onClick={() => handleSelect("join")}>
-            <Link to={eventPath ?? "#"} className={styles.menuLink}>
-              Participar
-            </Link>
-          </MenuItem>
-          <MenuItem onClick={() => handleSelect("settings")}>
-            {event.id ? (
-              <Link to={getEventEditPath(event.id)} className={styles.menuLink}>
-                Ver configurações
-              </Link>
-            ) : (
-              "Ver configurações"
-            )}
-          </MenuItem>
-        </Menu>
+      {/* O card é um <Link>: o clique no menu não pode navegar por conta própria */}
+      <div className={styles.actions} onClickCapture={(e) => e.preventDefault()}>
+        <ActionDropdown<RecentParticipatedEventCardAction>
+          iconOnly
+          showChevron={false}
+          buttonVariant="ghost"
+          buttonScheme="neutral"
+          buttonSize="sm"
+          radius="circle"
+          actions={cardActions}
+          onSelect={handleSelect}
+          ariaLabel={`Abrir menu do evento ${event.name}`}
+        />
       </div>
     </>
   );

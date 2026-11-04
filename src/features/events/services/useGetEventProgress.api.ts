@@ -3,7 +3,7 @@ import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import { EventProgressData } from "@/features/events/types/event-task.types";
 import type { UseQueryResult } from "@tanstack/react-query";
 
-interface EventProgressApiResponse {
+export interface EventProgressApiResponse {
   success: boolean;
   data: EventProgressData;
   message: string;

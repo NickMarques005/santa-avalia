@@ -28,6 +28,7 @@ interface AttachmentUrl {
 export const ResponseAttachmentsProvider: React.FC<ResponseAttachmentsProviderProps> = ({
   evaluationId,
   attachments,
+  keepOnRemove = false,
   children,
 }) => {
   const queryClient = useQueryClient();
@@ -82,10 +83,12 @@ export const ResponseAttachmentsProvider: React.FC<ResponseAttachmentsProviderPr
 
   const remove = useCallback<ResponseAttachmentsContextValue["remove"]>(
     async (attachmentId) => {
+      // Revisão: a resposta só deixa de apontar para o arquivo; o novo envio poda o que ficou sem referência.
+      if (keepOnRemove) return;
       await removeAsync(attachmentId);
       patchAttachments((current) => current.filter((item) => item.id !== attachmentId));
     },
-    [removeAsync, patchAttachments],
+    [removeAsync, patchAttachments, keepOnRemove],
   );
 
   const open = useCallback<ResponseAttachmentsContextValue["open"]>(

@@ -41,6 +41,7 @@ export const ResponseFormProviderGroup: React.FC<ResponseFormProviderGroupProps>
   autoSaveDebounceMs = 1500,
   clearAutoSave,
   markAsSaved,
+  onSubmit,
   shuffleSeed,
   onResponseChange,
   children,
@@ -122,6 +123,7 @@ export const ResponseFormProviderGroup: React.FC<ResponseFormProviderGroupProps>
                                 initialGeneralComment={initialGeneralComment}
                                 clearAutoSave={clearAutoSave}
                                 markAsSaved={markAsSaved}
+                                onSubmit={onSubmit}
                               >
                                 {children}
                               </SubmitWithScoringProvider>

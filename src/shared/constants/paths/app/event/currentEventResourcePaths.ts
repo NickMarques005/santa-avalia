@@ -87,3 +87,9 @@ export const buildDisciplineDetailPath = (id: string, disciplineId: string): str
 
 export const buildFormDetailPath = (id: string, formId: string): string =>
   `${getCompleteResourcePath(id, "FORMS")}/${formId}`;
+
+// ?minhas=1 em Recursos → Avaliações: lista só as avaliações do usuário (a página lê o param e mostra a pill).
+export const ONLY_MINE_EVALUATIONS_PARAM = "minhas";
+
+export const buildResourceEvaluationsPath = (id: string, onlyMine = false): string =>
+  `${getCompleteResourcePath(id, "EVALUATIONS")}${onlyMine ? `?${ONLY_MINE_EVALUATIONS_PARAM}=1` : ""}`;

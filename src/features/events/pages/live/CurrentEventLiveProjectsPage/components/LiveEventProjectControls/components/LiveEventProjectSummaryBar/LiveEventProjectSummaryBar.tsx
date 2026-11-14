@@ -20,7 +20,7 @@ const LiveEventProjectSummaryBar: React.FC<LiveEventProjectSummaryBarProps> = ({
     {
       key: "total",
       label: `${summary.total} ${plural(summary.total, "projeto", "projetos")}`,
-      color: "#0f766e",
+      color: "#1e4e9a", // $live-navy-500
     },
     {
       key: "completed",

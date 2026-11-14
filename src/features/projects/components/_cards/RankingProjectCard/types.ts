@@ -2,6 +2,4 @@ import type { PublicProjectRankingItem } from "@/features/projects/types/project
 
 export interface RankingProjectCardProps {
     project: PublicProjectRankingItem;
-    rank: number;
-    isActive?: boolean;
 }

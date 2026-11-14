@@ -47,6 +47,7 @@ const MobileMainPageHeader: React.FC<MobileMainPageHeaderProps> = ({
   headerBadges,
   onMenuToggle,
   menuToggleKey = "menu",
+  leadingActions,
 }) => {
   const { isMobileSmallDown } = useResponsive();
   const { user, isVisible, handleInteraction, headerRef } = useMainPageHeader();
@@ -138,6 +139,7 @@ const MobileMainPageHeader: React.FC<MobileMainPageHeaderProps> = ({
               </div>
 
               <div className={styles.right}>
+                {leadingActions}
                 {user ? (
                   <UserNavigationContainer
                     variant="glass"

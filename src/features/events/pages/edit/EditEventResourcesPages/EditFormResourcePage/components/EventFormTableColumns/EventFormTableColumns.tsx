@@ -267,7 +267,7 @@ export const getEventFormColumns = (
             >
               <AvatarGroup
                 members={projectAvatarMembers}
-                variant="light"
+                scheme="light"
                 maxVisible={3}
                 size={26}
                 hasLabel={false}

@@ -1,5 +1,6 @@
 import { GridColDef } from "@mui/x-data-grid";
-import { LuCalendar, LuFileText, LuFolder, LuTriangleAlert, LuUser } from "react-icons/lu";
+import { LuCalendar, LuFileText, LuFolder, LuTriangleAlert } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import MuiTableCellContent from "@/shared/mui/components/table/MuiTableCellContent/MuiTableCellContent";
 import HoverManyInfoIconWrap from "@/shared/components/primitives/icon/HoverManyInfoIconWrap";
@@ -127,7 +128,7 @@ export const getFormsOverviewColumns = (
               />
             ) : (
               <span className={styles.ownerAvatarFallback}>
-                <LuUser size={12} />
+                <FaRegUser size={12} />
               </span>
             )}
             <span className={styles.ownerName}>

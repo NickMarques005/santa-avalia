@@ -7,6 +7,7 @@ export const EventPaths = {
   ID_ROUTE: `${ROOT}/:id`,
   EDIT_PREFIX: "editor",
   LIVE_PREFIX: "em-andamento",
+  POST_EVENT_PREFIX: "pos-evento",
 } as const;
 
 export type EventPathKey = keyof typeof EventPaths;
@@ -43,3 +44,7 @@ export const getEventEditPath = (id: string): string =>
 
 export const getEventLivePath = (id: string): string =>
   `${CompleteEventPaths.LIVE_PREFIX}/${id}`;
+
+// Evento encerrado/concluído: o live redireciona para cá.
+export const getEventPostEventPath = (id: string): string =>
+  `${CompleteEventPaths.POST_EVENT_PREFIX}/${id}`;

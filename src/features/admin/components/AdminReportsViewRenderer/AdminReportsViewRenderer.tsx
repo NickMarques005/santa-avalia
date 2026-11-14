@@ -1,4 +1,4 @@
-import React from "react";
+import React, { type ReactNode } from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import BaseList from "@/shared/components/display/list/BaseList";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
@@ -29,6 +29,7 @@ interface AdminReportsViewRendererProps {
   pendingIds?: Set<string>;
   onToggleSelect?: (id: string) => void;
   onAction: AdminReportCardActionHandler;
+  emptyComponent?: ReactNode;
 }
 
 const AdminReportsViewRenderer: React.FC<AdminReportsViewRendererProps> = ({
@@ -43,6 +44,7 @@ const AdminReportsViewRenderer: React.FC<AdminReportsViewRendererProps> = ({
   pendingIds,
   onToggleSelect,
   onAction,
+  emptyComponent,
 }) => {
   const { isMobileLargeDown } = useResponsive();
   const layoutGap = isMobileLargeDown ? 4 : 8;
@@ -66,6 +68,7 @@ const AdminReportsViewRenderer: React.FC<AdminReportsViewRendererProps> = ({
         initialLoading={isLoading}
         initialLoadingComponent={<SkeletonCardList cardHeight="112px" />}
         isEmpty={isEmpty}
+        emptyComponent={emptyComponent}
         usePagination
         currentPage={currentPage}
         totalPages={totalPages}
@@ -90,6 +93,7 @@ const AdminReportsViewRenderer: React.FC<AdminReportsViewRendererProps> = ({
         />
       }
       isEmpty={isEmpty}
+      emptyComponent={emptyComponent}
       usePagination
       currentPage={currentPage}
       totalPages={totalPages}

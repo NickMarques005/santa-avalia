@@ -1,6 +1,6 @@
 import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { makeRequest } from "@/resources/api/MakeRequest";
-import { EVALUATION_ENDPOINTS, FORM_ENDPOINTS, MY_FORM_ENDPOINTS, STORAGE_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
+import { EVALUATION_ENDPOINTS, FORM_ENDPOINTS, MY_FORM_ENDPOINTS, PUBLIC_EVALUATION_ENDPOINTS, STORAGE_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import type { Response } from "@/shared/types/api/response.types";
 import type { VideoPlayback, VideoUploadInit, VideoUploadResult } from "@/shared/types/media/video.types";
@@ -22,7 +22,8 @@ export type VideoPlaybackSource =
   | { kind: "temp" } // recém-enviado no builder, ainda em santaavalia/temp/videos/
   | { kind: "event-form"; eventId: string; formId: string }
   | { kind: "single-form"; formId: string }
-  | { kind: "evaluation"; evaluationId: string };
+  | { kind: "evaluation"; evaluationId: string }
+  | { kind: "external"; token: string; projectId: string; formId: string }; // avaliador externo (magic link)
 
 const videoFileName = (videoId: string) => videoId.split("/").pop() ?? videoId;
 
@@ -38,6 +39,8 @@ export const fetchVideoPlayback = async (source: VideoPlaybackSource, videoId: s
         return { endpoint: MY_FORM_ENDPOINTS.VIDEO_URL(source.formId, file) };
       case "evaluation":
         return { endpoint: EVALUATION_ENDPOINTS.FORM_VIDEO_URL(source.evaluationId, file) };
+      case "external":
+        return { endpoint: PUBLIC_EVALUATION_ENDPOINTS.FORM_VIDEO_URL(source.token, source.projectId, source.formId, file) };
     }
   })();
   const response = await makeRequest<Response<VideoPlayback>>({ ...request, method: "GET" });

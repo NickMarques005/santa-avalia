@@ -1,5 +1,6 @@
 import React from "react";
-import { LuBookmarkPlus, LuCalendarDays, LuDownload, LuEllipsisVertical, LuHardDrive, LuShare2, LuTrash2, LuUser } from "react-icons/lu";
+import { LuBookmarkPlus, LuCalendarDays, LuDownload, LuEllipsisVertical, LuHardDrive, LuShare2, LuTrash2 } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import styles from "./ReportDetailsHeader.module.scss";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
@@ -82,7 +83,7 @@ const ReportDetailsHeader: React.FC<ReportDetailsHeaderProps> = ({ report, isDow
               )}
               {report.createdByName && (
                 <span className={styles.metaItem}>
-                  <LuUser size={14} />
+                  <FaRegUser size={14} />
                   {report.createdByName}
                 </span>
               )}

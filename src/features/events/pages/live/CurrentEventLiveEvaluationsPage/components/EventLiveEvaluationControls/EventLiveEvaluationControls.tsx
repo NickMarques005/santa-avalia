@@ -5,14 +5,11 @@ import {
   LuChevronsUpDown,
   LuFilter,
   LuFilterX,
+  LuFolder,
   LuGraduationCap,
-  LuX,
 } from "react-icons/lu";
-import ToggleGroup from "@/shared/components/controls/toggle/group/ToggleGroup/index";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
-import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import Button from "@/shared/components/controls/toggle/button/Button";
-import ControlsGroup from "@/shared/components/composition/control/ControlsGroup";
 import ActionsGroup from "@/shared/components/composition/control/ActionsGroup";
 import SearchWrap from "@/shared/components/composition/control/SearchWrap";
 import ToolbarRow from "@/shared/components/composition/toolbar/ToolbarRow";
@@ -22,27 +19,24 @@ import FilterSheet, {
   FilterSheetSelect,
   FilterSheetTrigger,
 } from "@/shared/components/composition/control/FilterSheet";
+import ActiveFilterPills from "@/shared/components/filter/ActiveFilterPills";
+import type { ActiveFilterPill } from "@/shared/components/filter/ActiveFilterPills/types";
 import { useSimpleToggle } from "@/shared/hooks/toggle/useSimpleToggle";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import {
-  liveEvaluationScopeOptions,
-  liveEvaluationStatusFilterOptions,
-} from "@/features/events/constants/liveEvaluationControls.options";
+import { liveEvaluationStatusFilterOptions } from "@/features/events/constants/liveEvaluationControls.options";
 import type { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
-import type { LiveEvaluationStatusFilter } from "@/features/events/types/event.live.evaluation.types";
 import type { EventLiveEvaluationControlsProps } from "./types";
 import styles from "./EventLiveEvaluationControls.module.scss";
 
-const EventLiveEvaluationControls: React.FC<
-  EventLiveEvaluationControlsProps
-> = ({
-  scopeControls,
+// Busca e expandir ficam à mostra; status/sessão/disciplina vão para o painel "Filtros" (o mesmo no desktop e no
+// mobile) e, quando ativos, viram pills removíveis — junto dos atalhos vindos da URL (projeto/avaliação). Sem seletor
+// Minhas/Todas: as próprias avaliações têm rota dedicada (Minhas avaliações).
+const EventLiveEvaluationControls: React.FC<EventLiveEvaluationControlsProps> = ({
   searchControls,
   statusFilterControls,
   disciplineFilterControls,
   sessionFilterControls,
   facets,
-  canViewAll = true,
   urlFilters,
   isFilterActive,
   onClearFilters,
@@ -53,24 +47,46 @@ const EventLiveEvaluationControls: React.FC<
   const filterSheet = useSimpleToggle(false);
 
   const disciplineOptions = useMemo<SelectDropdownOption<string>[]>(
-    () =>
-      (facets?.disciplines ?? []).map((d) => ({
-        value: d.id,
-        label: d.name,
-        icon: LuGraduationCap,
-      })),
+    () => (facets?.disciplines ?? []).map((d) => ({ value: d.id, label: d.name, icon: LuGraduationCap })),
     [facets?.disciplines],
   );
 
   const sessionOptions = useMemo<SelectDropdownOption<string>[]>(
-    () =>
-      (facets?.sessions ?? []).map((s) => ({
-        value: s.id,
-        label: s.title,
-        icon: LuCalendarClock,
-      })),
+    () => (facets?.sessions ?? []).map((s) => ({ value: s.id, label: s.title, icon: LuCalendarClock })),
     [facets?.sessions],
   );
+
+  const labelOf = (options: SelectDropdownOption<string>[], value?: string) =>
+    options.find((option) => option.value === value)?.label;
+
+  const statusLabel =
+    statusFilterControls.selected && statusFilterControls.selected !== "all"
+      ? labelOf(liveEvaluationStatusFilterOptions, statusFilterControls.selected)
+      : undefined;
+  const sessionLabel = labelOf(sessionOptions, sessionFilterControls.selected);
+  const disciplineLabel = labelOf(disciplineOptions, disciplineFilterControls.selected);
+
+  // Contador do botão "Filtros" = só o que se escolhe dentro do painel; os atalhos da URL entram só como pills.
+  const sheetFilters: ActiveFilterPill[] = [
+    ...(statusLabel
+      ? [{ id: "status", label: `Status: ${statusLabel}`, icon: <LuFilter size={14} />, onCancel: () => statusFilterControls.onChange("all") }]
+      : []),
+    ...(sessionLabel
+      ? [{ id: "session", label: `Sessão: ${sessionLabel}`, icon: <LuCalendarClock size={14} />, onCancel: () => sessionFilterControls.onChange(undefined) }]
+      : []),
+    ...(disciplineLabel
+      ? [{ id: "discipline", label: `Disciplina: ${disciplineLabel}`, icon: <LuGraduationCap size={14} />, onCancel: () => disciplineFilterControls.onChange(undefined) }]
+      : []),
+  ];
+  const activeFilters: ActiveFilterPill[] = [
+    ...(urlFilters ?? []).map((filter) => ({
+      id: `url-${filter.label}`,
+      label: filter.label,
+      icon: <LuFolder size={14} />,
+      onCancel: filter.onClear,
+    })),
+    ...sheetFilters,
+  ];
 
   const searchField = (
     <SearchDynamicInputField
@@ -83,48 +99,19 @@ const EventLiveEvaluationControls: React.FC<
     />
   );
 
-  const urlFilterButtons = urlFilters?.map((filter) => (
-    <Button
-      key={filter.label}
-      type="button"
-      rightIcon={LuX}
-      variant="outline"
-      scheme="neutral"
-      onClick={filter.onClear}
-    >
-      {filter.label}
-    </Button>
-  ));
+  const filterTrigger = <FilterSheetTrigger onOpen={filterSheet.open} activeCount={sheetFilters.length} />;
 
-  if (isMobileLargeDown) {
-    // Só busca, escopo (2 opções) e expandir ficam à mostra; status/sessão/disciplina vão para o sheet
-    const activeFilterCount = [
-      statusFilterControls.selected !== "all",
-      !!sessionFilterControls.selected,
-      !!disciplineFilterControls.selected,
-    ].filter(Boolean).length;
-
-    return (
-      <div className={styles.wrapper}>
+  return (
+    <div className={styles.wrapper}>
+      {isMobileLargeDown ? (
         <ToolbarRow wrap>
           <ToolbarGroup wrap>
             <SearchWrap maxWidth="100%" minWidth="0">
               {searchField}
             </SearchWrap>
           </ToolbarGroup>
-
-          {canViewAll && (
-            <ToolbarGroup wrap>
-              <ToggleGroup
-                options={liveEvaluationScopeOptions}
-                value={scopeControls.selected ?? "all"}
-                onChange={scopeControls.onChange}
-              />
-            </ToolbarGroup>
-          )}
-
           <ActionsGroup pushRight gap="sm">
-            <FilterSheetTrigger onOpen={filterSheet.open} activeCount={activeFilterCount} />
+            {filterTrigger}
             <Button
               type="button"
               iconOnly
@@ -135,123 +122,76 @@ const EventLiveEvaluationControls: React.FC<
               onClick={onToggleExpandAll}
             />
           </ActionsGroup>
-
-          {!!urlFilters?.length && (
-            <ToolbarGroup wrap>{urlFilterButtons}</ToolbarGroup>
-          )}
         </ToolbarRow>
+      ) : (
+        <ToolbarRow spacingContent wrap>
+          <ToolbarGroup wrap grow>
+            <SearchWrap maxWidth="340px" minWidth="220px">
+              {searchField}
+            </SearchWrap>
+          </ToolbarGroup>
 
-        <FilterSheet
-          subject="Avaliações"
-          open={filterSheet.isOpen}
-          onClose={filterSheet.close}
-          onReset={onClearFilters}
-          resetDisabled={!isFilterActive}
-        >
-          <FilterSheetSection title="Status">
-            <FilterSheetSelect
-              options={liveEvaluationStatusFilterOptions}
-              selected={statusFilterControls.selected}
-              onChange={statusFilterControls.onChange}
-            />
-          </FilterSheetSection>
-          {sessionOptions.length > 0 && (
-            <FilterSheetSection title="Sessão">
-              <FilterSheetSelect
-                options={sessionOptions}
-                selected={sessionFilterControls.selected}
-                onChange={sessionFilterControls.onChange}
-                allLabel="Todas as sessões"
-              />
-            </FilterSheetSection>
-          )}
-          {disciplineOptions.length > 0 && (
-            <FilterSheetSection title="Disciplina">
-              <FilterSheetSelect
-                options={disciplineOptions}
-                selected={disciplineFilterControls.selected}
-                onChange={disciplineFilterControls.onChange}
-                allLabel="Todas as disciplinas"
-              />
-            </FilterSheetSection>
-          )}
-        </FilterSheet>
-      </div>
-    );
-  }
-
-  return (
-    <div className={styles.wrapper}>
-      <ToolbarRow spacingContent wrap>
-        <ToolbarGroup wrap grow>
-          <SearchWrap maxWidth="340px" minWidth="220px">
-            {searchField}
-          </SearchWrap>
-
-          {canViewAll && (
-            <ToggleGroup
-              options={liveEvaluationScopeOptions}
-              value={scopeControls.selected ?? "all"}
-              onChange={scopeControls.onChange}
-            />
-          )}
-        </ToolbarGroup>
-
-        <ControlsGroup wrap gap="sm">
-          <SelectDropdown<LiveEvaluationStatusFilter>
-            options={liveEvaluationStatusFilterOptions}
-            selected={statusFilterControls.selected}
-            onChange={statusFilterControls.onChange}
-            placeholder="Status"
-            icon={LuFilter}
-            dropdownMaxWidth={220}
-          />
-          <SelectDropdown<string>
-            options={sessionOptions}
-            selected={sessionFilterControls.selected}
-            onChange={sessionFilterControls.onChange}
-            placeholder="Sessão"
-            icon={LuCalendarClock}
-            dropdownMaxWidth={260}
-            showClearOption
-            clearOptionLabel="Todas as sessões"
-          />
-          <SelectDropdown<string>
-            options={disciplineOptions}
-            selected={disciplineFilterControls.selected}
-            onChange={disciplineFilterControls.onChange}
-            placeholder="Disciplina"
-            icon={LuGraduationCap}
-            dropdownMaxWidth={260}
-            showClearOption
-            clearOptionLabel="Todas as disciplinas"
-          />
-        </ControlsGroup>
-
-        <ActionsGroup pushRight gap="md">
-          {urlFilterButtons}
-          {isFilterActive && (
+          <ActionsGroup pushRight gap="sm">
+            {filterTrigger}
             <Button
               type="button"
-              leftIcon={LuFilterX}
+              leftIcon={allExpanded ? LuChevronsDownUp : LuChevronsUpDown}
               variant="ghost"
               scheme="neutral"
-              onClick={onClearFilters}
+              onClick={onToggleExpandAll}
             >
+              {allExpanded ? "Recolher tudo" : "Expandir tudo"}
+            </Button>
+          </ActionsGroup>
+        </ToolbarRow>
+      )}
+
+      {activeFilters.length > 0 && (
+        <div className={styles.activeFiltersRow}>
+          <ActiveFilterPills filters={activeFilters} />
+          {isFilterActive && (
+            <Button type="button" leftIcon={LuFilterX} variant="ghost" scheme="neutral" size="sm" onClick={onClearFilters}>
               Limpar filtros
             </Button>
           )}
-          <Button
-            type="button"
-            leftIcon={allExpanded ? LuChevronsDownUp : LuChevronsUpDown}
-            variant="ghost"
-            scheme="neutral"
-            onClick={onToggleExpandAll}
-          >
-            {allExpanded ? "Recolher tudo" : "Expandir tudo"}
-          </Button>
-        </ActionsGroup>
-      </ToolbarRow>
+        </div>
+      )}
+
+      <FilterSheet
+        subject="Avaliações"
+        open={filterSheet.isOpen}
+        onClose={filterSheet.close}
+        onReset={onClearFilters}
+        resetDisabled={!isFilterActive}
+      >
+        <FilterSheetSection title="Status">
+          <FilterSheetSelect
+            options={liveEvaluationStatusFilterOptions}
+            selected={statusFilterControls.selected}
+            onChange={statusFilterControls.onChange}
+          />
+        </FilterSheetSection>
+        {sessionOptions.length > 0 && (
+          <FilterSheetSection title="Sessão">
+            <FilterSheetSelect
+              options={sessionOptions}
+              selected={sessionFilterControls.selected}
+              onChange={sessionFilterControls.onChange}
+              allLabel="Todas as sessões"
+            />
+          </FilterSheetSection>
+        )}
+        {disciplineOptions.length > 0 && (
+          <FilterSheetSection title="Disciplina">
+            <FilterSheetSelect
+              options={disciplineOptions}
+              selected={disciplineFilterControls.selected}
+              onChange={disciplineFilterControls.onChange}
+              allLabel="Todas as disciplinas"
+            />
+          </FilterSheetSection>
+        )}
+      </FilterSheet>
     </div>
   );
 };

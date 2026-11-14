@@ -2,6 +2,7 @@ import React from "react";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { parseISO, format, isValid } from "date-fns";
 import { StandaloneMuiDatePickerProps } from "./types";
+import PickerAccentTheme from "../PickerAccentTheme";
 
 const StandaloneMuiDatePicker: React.FC<StandaloneMuiDatePickerProps> = ({
   value,
@@ -15,6 +16,7 @@ const StandaloneMuiDatePicker: React.FC<StandaloneMuiDatePickerProps> = ({
   maxDate,
   textFieldSx,
   className,
+  accentColor,
 }) => {
   // Converte string ISO para Date (ou null)
   const valueDate = React.useMemo(() => {
@@ -39,25 +41,27 @@ const StandaloneMuiDatePicker: React.FC<StandaloneMuiDatePickerProps> = ({
   };
 
   return (
-    <DatePicker
-      value={valueDate}
-      onChange={handleChange}
-      disabled={disabled}
-      readOnly={readOnly}
-      disablePast={disablePast}
-      minDate={minDate ? parseISO(minDate) : undefined}
-      maxDate={maxDate ? parseISO(maxDate) : undefined}
-      slotProps={{
-        field: { clearable },
-        textField: {
-          placeholder,
-          size: "small",
-          fullWidth: true,
-          sx: textFieldSx,
-          className,
-        },
-      }}
-    />
+    <PickerAccentTheme accentColor={accentColor}>
+      <DatePicker
+        value={valueDate}
+        onChange={handleChange}
+        disabled={disabled}
+        readOnly={readOnly}
+        disablePast={disablePast}
+        minDate={minDate ? parseISO(minDate) : undefined}
+        maxDate={maxDate ? parseISO(maxDate) : undefined}
+        slotProps={{
+          field: { clearable },
+          textField: {
+            placeholder,
+            size: "small",
+            fullWidth: true,
+            sx: textFieldSx,
+            className,
+          },
+        }}
+      />
+    </PickerAccentTheme>
   );
 };
 

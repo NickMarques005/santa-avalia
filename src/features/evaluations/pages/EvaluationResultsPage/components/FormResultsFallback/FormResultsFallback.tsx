@@ -5,7 +5,6 @@ import {
   LuCalendarDays,
   LuClock,
   LuFolderOpen,
-  LuRepeat,
 } from "react-icons/lu";
 import styles from "./FormResultsFallback.module.scss";
 import { FormResultsFallbackProps } from "./types";
@@ -46,7 +45,6 @@ const FormResultsFallback: React.FC<FormResultsFallbackProps> = ({
   const details = [
     { icon: LuFolderOpen, label: "Projeto", value: project.name },
     event ? { icon: LuCalendarDays, label: "Evento", value: event.name } : null,
-    { icon: LuRepeat, label: "Rodada", value: String(evaluation.round) },
     sentAt
       ? { icon: LuCalendarCheck, label: "Enviada em", value: sentAt }
       : null,

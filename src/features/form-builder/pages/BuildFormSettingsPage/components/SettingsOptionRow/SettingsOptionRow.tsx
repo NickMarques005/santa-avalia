@@ -2,6 +2,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import React, { useState } from "react";
 import styles from "./SettingsOptionRow.module.scss";
 import { useBuilderSettings } from "@/features/form-builder/contexts/BuilderSettingsContext/useBuilderSettings";
+import { useSettingOptionValues } from "./hooks/useSettingOptionValues";
 import { SettingsOptionRowProps } from "./types";
 import { shouldShowOption } from "@/features/form-builder/constants/formSettings.config";
 import FormInputField from "@/shared/components/controls/input/FormInputField";
@@ -13,8 +14,18 @@ const SettingsOptionRow: React.FC<SettingsOptionRowProps> = ({
   themeColor = "blue",
   disabled = false,
 }) => {
-  const { getFormSetting, updateFormSetting, formSettings } =
-    useBuilderSettings();
+  const { formSettings } = useBuilderSettings();
+  const {
+    value,
+    metaValue,
+    metaInput,
+    metaError,
+    metaMin,
+    metaMax,
+    metaStep,
+    handleChange,
+    handleMetaInput,
+  } = useSettingOptionValues(option, disabled);
 
   // Estado local para controlar expansão do metaRow (tipo message)
   const [isMessageExpanded, setIsMessageExpanded] = useState(false);
@@ -26,23 +37,6 @@ const SettingsOptionRow: React.FC<SettingsOptionRowProps> = ({
   if (!shouldShow) {
     return null;
   }
-
-  const value = getFormSetting(option.settingKey);
-
-  // Valor meta para toggle-with-meta
-  const metaValue = option.metaSettingKey
-    ? getFormSetting(option.metaSettingKey)
-    : undefined;
-
-  const handleChange = (newValue: any) => {
-    if (disabled) return;
-    updateFormSetting(option.settingKey, newValue);
-  };
-
-  const handleMetaChange = (newMetaValue: any) => {
-    if (disabled || !option.metaSettingKey) return;
-    updateFormSetting(option.metaSettingKey, newMetaValue);
-  };
 
   // Handlers para tipo message
   const handleEditClick = () => {
@@ -84,7 +78,7 @@ const SettingsOptionRow: React.FC<SettingsOptionRowProps> = ({
               disabled={disabled}
               onEditClick={handleEditClick}
               metaValue={metaValue}
-              onMetaChange={handleMetaChange}
+              onMetaChange={(next: unknown) => handleMetaInput(String(next ?? ""))}
             />
           </div>
         </div>
@@ -147,13 +141,12 @@ const SettingsOptionRow: React.FC<SettingsOptionRowProps> = ({
                       <FormInputField
                         id={`${option.id}-meta`}
                         type="number"
-                        value={metaValue ?? option.metaDefaultValue}
-                        onChange={(e) =>
-                          handleMetaChange(Number(e.target.value))
-                        }
-                        min={option.metaMin}
-                        max={option.metaMax}
-                        step={option.metaStep}
+                        value={metaInput}
+                        onChange={(e) => handleMetaInput(e.target.value)}
+                        min={metaMin}
+                        max={metaMax}
+                        step={metaStep}
+                        errorMessage={metaError ?? undefined}
                         disabled={disabled}
                         variant="default"
                         theme="form"

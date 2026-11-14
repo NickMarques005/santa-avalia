@@ -1,8 +1,8 @@
 import { FC, useState } from "react";
 import classNames from "classnames";
-import { LuTriangleAlert, LuCircleAlert, LuInfo, LuX } from "react-icons/lu";
+import { LuTriangleAlert, LuCircleAlert, LuInfo } from "react-icons/lu";
 import { IconType } from "react-icons";
-import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import MessageDismissButton from "../MessageDismissButton";
 import { AlertMessageProps } from "./types";
 import styles from "./AlertMessage.module.scss";
 
@@ -21,17 +21,20 @@ const AlertMessage: FC<AlertMessageProps> = ({
   hasIcon = true,
   icon,
   iconSize = 18,
-  dismissible = false,
+  actions,
+  dismissible = true,
   onDismiss,
 }) => {
-  const [dismissed, setDismissed] = useState(false);
+  // Fechar vale para ESTE conteúdo (título + descrição em texto): mudou a mensagem, ela volta a aparecer.
+  const contentKey = `${title ?? ""}|${typeof description === "string" ? description : ""}`;
+  const [dismissedKey, setDismissedKey] = useState<string | null>(null);
 
-  if (dismissed) return null;
+  if (dismissible && dismissedKey === contentKey) return null;
 
   const IconComponent = icon || iconMap[variant] || LuCircleAlert;
 
   const handleDismiss = () => {
-    setDismissed(true);
+    setDismissedKey(contentKey);
     onDismiss?.();
   };
 
@@ -54,20 +57,12 @@ const AlertMessage: FC<AlertMessageProps> = ({
         <div className={styles.texts}>
           {title && <strong className={styles.title}>{title}</strong>}
           {description && <p className={styles.description}>{description}</p>}
+          {actions && <div className={styles.actions}>{actions}</div>}
         </div>
       </div>
 
       {dismissible && (
-        <IconToggleButton
-          icon={LuX}
-          iconSize={14}
-          ariaLabel="Fechar mensagem"
-          scheme="neutral"
-          variant="ghost"
-          size={compact ? "xs" : "sm"}
-          radius="circle"
-          onClick={handleDismiss}
-        />
+        <MessageDismissButton compact={compact} onClick={handleDismiss} />
       )}
     </div>
   );

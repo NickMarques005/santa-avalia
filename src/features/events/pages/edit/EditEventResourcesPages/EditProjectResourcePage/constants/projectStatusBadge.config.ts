@@ -11,7 +11,7 @@ import {
 import { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
 import type { ProjectStatus } from "@/features/projects/types/project.types";
 
-interface ProjectStatusBadge {
+export interface ProjectStatusBadge {
   label: string;
   variant: ResourceBadgeVariant;
   icon: IconType;
@@ -27,7 +27,7 @@ export function getProjectPublishBadge(isPublished: boolean): ProjectStatusBadge
 // no backend). Avaliado/incompleto/não avaliado são resultados definitivos e
 // têm prioridade; "Agendado" (Project.isScheduled = publicado + ao menos 1
 // FormAssignment com sessão designada) só aparece enquanto nada foi avaliado.
-const RESULT_BADGES: Partial<Record<ProjectStatus, ProjectStatusBadge>> = {
+export const RESULT_BADGES: Partial<Record<ProjectStatus, ProjectStatusBadge>> = {
   evaluated: { label: "Avaliado", variant: "success", icon: LuCircleCheck },
   incomplete: { label: "Incompleto", variant: "warning", icon: LuCircleAlert },
   not_evaluated: { label: "Não avaliado", variant: "danger", icon: LuCircleX },

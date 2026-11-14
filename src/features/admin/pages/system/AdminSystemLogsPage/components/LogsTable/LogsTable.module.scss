@@ -1,0 +1,31 @@
+.tableWrapper {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+// Mesmas cores de `bar` em LOG_LEVEL_CONFIG.
+.level_error {
+  box-shadow: inset 4px 0 0 #f87171;
+}
+
+.level_warn {
+  box-shadow: inset 4px 0 0 #fbbf24;
+}
+
+.level_info {
+  box-shadow: inset 4px 0 0 #3b82f6;
+}
+
+.rowHighlighted,
+.rowHighlighted:hover {
+  background-color: #eff6ff !important;
+}
+
+.sheetContent {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}

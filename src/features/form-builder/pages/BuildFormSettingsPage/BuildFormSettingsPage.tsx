@@ -3,6 +3,7 @@ import SectionHeader from "@/shared/components/composition/section/SectionHeader
 import SettingsSectionComponent from "./components/SettingsSectionComponent";
 import SettingsOptionRow from "./components/SettingsOptionRow";
 import GlobalPreferencesSection from "./components/GlobalPreferencesSection";
+import PresentationGradesNotice from "./components/PresentationGradesNotice";
 import styles from "./BuildFormSettingsPage.module.scss";
 import { FORM_SETTINGS_CONFIG } from "@/features/form-builder/constants/formSettings.config";
 import { useFormBuilderTheme } from "../../contexts/FormBuilderThemeContext";
@@ -36,6 +37,7 @@ const BuildFormSettingsPage: FC = () => {
                 }
                 onBlurSection={() => announceStop(section.id)}
               >
+                {section.id === "evaluation" && <PresentationGradesNotice />}
                 {section.options.map((option) => (
                   <SettingsOptionRow
                     key={option.id}

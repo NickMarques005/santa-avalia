@@ -24,6 +24,12 @@
   gap: 0.4rem;
 }
 
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .mainActions {
   display: flex;
   flex-direction: column;

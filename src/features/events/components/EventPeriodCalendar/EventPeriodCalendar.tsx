@@ -1,63 +1,62 @@
 import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
-  useCallback,
-  useEffect,
 } from "react";
+import { createPortal } from "react-dom";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import {
   DatesSetArg,
-  EventInput,
-  EventHoveringArg,
+  EventClickArg,
   EventContentArg,
+  EventHoveringArg,
+  EventInput,
 } from "@fullcalendar/core";
-import { eachDayOfInterval, parseISO, getDay, format } from "date-fns";
+import { eachDayOfInterval, format, getDay, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import styles from "./EventPeriodCalendar.module.scss";
-import { TbCalendarEvent, TbClock, TbRepeat } from "react-icons/tb";
+import {
+  TbCalendarEvent,
+  TbClock,
+  TbMapPin,
+  TbRepeat,
+  TbVideo,
+} from "react-icons/tb";
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
+import styles from "./EventPeriodCalendar.module.scss";
 import {
   EventPeriod,
   EventPeriodSlot,
-  SingleSlot,
-  WeeklySlot,
 } from "@/shared/types/features/period/period.types";
+import {
+  getPeriodSlotColor,
+  getPeriodSlotDurationLabel,
+  getPeriodSlotRecurrenceLabel,
+  periodSlotColorVars,
+} from "@/features/events/helpers/periodSlotDisplay";
 
 interface EventPeriodCalendarProps {
   period: EventPeriod;
 }
 
-const SLOT_COLORS = [
-  { solid: "#e22948", tint: "rgba(226,41,72,0.11)", tintText: "#b91c3a" },
-  { solid: "#4f46e5", tint: "rgba(79,70,229,0.11)", tintText: "#3730a3" },
-  { solid: "#0284c7", tint: "rgba(2,132,199,0.11)", tintText: "#0369a1" },
-  { solid: "#d97706", tint: "rgba(217,119,6,0.11)", tintText: "#b45309" },
-  { solid: "#16a34a", tint: "rgba(22,163,74,0.11)", tintText: "#15803d" },
-  { solid: "#9333ea", tint: "rgba(147,51,234,0.11)", tintText: "#7e22ce" },
-  { solid: "#0891b2", tint: "rgba(8,145,178,0.11)", tintText: "#0e7490" },
-  { solid: "#dc2626", tint: "rgba(220,38,38,0.11)", tintText: "#b91c1c" },
-];
-
-interface TooltipState {
-  visible: boolean;
-  x: number;
-  y: number;
-  title: string;
-  startTime: string;
-  endTime: string;
-  recurrence: string;
+// Horário em foco no painel: qual slot, em qual dia, ancorado em qual elemento
+interface PopoverState {
+  slotIdx: number;
   date: string;
-  color: (typeof SLOT_COLORS)[0];
+  anchor: DOMRect;
 }
 
-const RECURRENCE_LABEL: Record<string, string> = {
-  single: "Único",
-  daily: "Diário",
-  weekly: "Semanal",
-};
+const POPOVER_GAP = 8;
+const VIEWPORT_MARGIN = 12;
+
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+const formatMonthLabel = (date: Date) =>
+  capitalize(format(date, "MMMM 'de' yyyy", { locale: ptBR }));
 
 const expandSlotToDates = (
   slot: EventPeriodSlot,
@@ -70,67 +69,50 @@ const expandSlotToDates = (
   const excluded = new Set(excludedDates);
 
   if (slot.recurrence === "single") {
-    const s = slot as SingleSlot;
-    if (!s.date) return [];
-    return excluded.has(s.date) ? [] : [s.date];
+    if (!slot.date) return [];
+    return excluded.has(slot.date) ? [] : [slot.date];
   }
 
-  const effectiveStart = slot.effectiveStartDate
-    ? parseISO(slot.effectiveStartDate) > pStart
-      ? parseISO(slot.effectiveStartDate)
-      : pStart
-    : pStart;
+  const slotStart = slot.effectiveStartDate
+    ? parseISO(slot.effectiveStartDate)
+    : null;
+  const slotEnd = slot.effectiveEndDate
+    ? parseISO(slot.effectiveEndDate)
+    : null;
+  const start = slotStart && slotStart > pStart ? slotStart : pStart;
+  const end = slotEnd && slotEnd < pEnd ? slotEnd : pEnd;
+  if (start > end) return [];
 
-  const effectiveEnd = slot.effectiveEndDate
-    ? parseISO(slot.effectiveEndDate) < pEnd
-      ? parseISO(slot.effectiveEndDate)
-      : pEnd
-    : pEnd;
+  const allDays = eachDayOfInterval({ start, end });
 
-  const allDays = eachDayOfInterval({
-    start: effectiveStart,
-    end: effectiveEnd,
-  });
+  const days =
+    slot.recurrence === "daily"
+      ? allDays.filter((_, i) => i % (slot.interval ?? 1) === 0)
+      : allDays.filter((d) => new Set(slot.weekdays ?? []).has(getDay(d)));
 
-  if (slot.recurrence === "daily") {
-    const interval = slot.interval ?? 1;
-    return allDays
-      .filter((_, i) => i % interval === 0)
-      .map((d) => format(d, "yyyy-MM-dd"))
-      .filter((d) => !excluded.has(d));
-  }
-
-  if (slot.recurrence === "weekly") {
-    const ws = slot as WeeklySlot;
-    const weekdaySet = new Set(ws.weekdays ?? []);
-    return allDays
-      .filter((d) => weekdaySet.has(getDay(d)))
-      .map((d) => format(d, "yyyy-MM-dd"))
-      .filter((d) => !excluded.has(d));
-  }
-
-  return [];
+  return days
+    .map((d) => format(d, "yyyy-MM-dd"))
+    .filter((d) => !excluded.has(d));
 };
 
 const buildCalendarEvents = (period: EventPeriod): EventInput[] => {
   if (!period.startDate) return [];
   const periodEnd = period.endDate ?? period.startDate;
-  const events: EventInput[] = [];
-
-  // Background do período
-  events.push({
-    id: "period-bg",
-    start: period.startDate,
-    end: format(
-      new Date(parseISO(periodEnd).getTime() + 86400000),
-      "yyyy-MM-dd",
-    ),
-    display: "background",
-    backgroundColor: "rgba(226,41,72,0.05)",
-  });
+  const events: EventInput[] = [
+    // Faixa de fundo marcando os dias do período
+    {
+      id: "period-bg",
+      start: period.startDate,
+      end: format(
+        new Date(parseISO(periodEnd).getTime() + 86400000),
+        "yyyy-MM-dd",
+      ),
+      display: "background",
+      backgroundColor: "rgba(195,20,50,0.045)",
+    },
+  ];
 
   period.slots.forEach((slot, idx) => {
-    const color = SLOT_COLORS[idx % SLOT_COLORS.length];
     const dates = expandSlotToDates(slot, period.startDate!, periodEnd, [
       ...(period.excludedDates ?? []),
       ...(slot.excludedDates ?? []),
@@ -144,19 +126,7 @@ const buildCalendarEvents = (period: EventPeriod): EventInput[] => {
         end: `${date}T${slot.endTime}`,
         backgroundColor: "transparent",
         borderColor: "transparent",
-        extendedProps: {
-          slotId: slot.id,
-          slotIdx: idx,
-          startTime: slot.startTime,
-          endTime: slot.endTime,
-          recurrence: slot.recurrence,
-          interval: (slot as EventPeriodSlot & { interval?: number }).interval,
-          solidColor: color.solid,
-          tintColor: color.solid,
-          tintText: color.tintText,
-          slotTitle: slot.meta?.title ?? "",
-          date,
-        },
+        extendedProps: { slotIdx: idx, date },
       });
     });
   });
@@ -164,193 +134,171 @@ const buildCalendarEvents = (period: EventPeriod): EventInput[] => {
   return events;
 };
 
-const TOOLTIP_OFFSET = 14;
+// Posiciona o painel acima do horário (ou abaixo, se não couber), centralizado e
+// sempre dentro da viewport.
+function placePopover(anchor: DOMRect, width: number, height: number) {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const left = Math.min(
+    Math.max(anchor.left + anchor.width / 2 - width / 2, VIEWPORT_MARGIN),
+    vw - width - VIEWPORT_MARGIN,
+  );
+  const above = anchor.top - height - POPOVER_GAP;
+  const top =
+    above >= VIEWPORT_MARGIN || anchor.bottom + height + POPOVER_GAP > vh
+      ? Math.max(above, VIEWPORT_MARGIN)
+      : anchor.bottom + POPOVER_GAP;
+  return { left, top };
+}
 
 const EventPeriodCalendar: React.FC<EventPeriodCalendarProps> = ({
   period,
 }) => {
   const calendarRef = useRef<FullCalendar>(null);
-  const tooltipRef = useRef<HTMLDivElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
 
-  const [monthLabel, setMonthLabel] = useState<string>(() => {
-    const d = period.startDate ? parseISO(period.startDate) : new Date();
-    const label = format(d, "MMMM 'de' yyyy", { locale: ptBR });
-    return label.charAt(0).toUpperCase() + label.slice(1);
-  });
-
-  const [tooltip, setTooltip] = useState<TooltipState>({
-    visible: false,
-    x: 0,
-    y: 0,
-    title: "",
-    startTime: "",
-    endTime: "",
-    recurrence: "",
-    date: "",
-    color: SLOT_COLORS[0],
-  });
+  const [monthLabel, setMonthLabel] = useState(() =>
+    formatMonthLabel(
+      period.startDate ? parseISO(period.startDate) : new Date(),
+    ),
+  );
+  const [popover, setPopover] = useState<PopoverState | null>(null);
+  const [position, setPosition] = useState<{
+    left: number;
+    top: number;
+  } | null>(null);
 
   const events = useMemo(() => buildCalendarEvents(period), [period]);
 
   const handleDatesSet = useCallback((arg: DatesSetArg) => {
-    const mid = new Date((arg.start.getTime() + arg.end.getTime()) / 2);
-    const label = format(mid, "MMMM 'de' yyyy", { locale: ptBR });
-    setMonthLabel(label.charAt(0).toUpperCase() + label.slice(1));
+    setMonthLabel(
+      formatMonthLabel(new Date((arg.start.getTime() + arg.end.getTime()) / 2)),
+    );
   }, []);
 
-  const calcTooltipPos = useCallback(
-    (mouseX: number, mouseY: number): { x: number; y: number } => {
-      const tw = tooltipRef.current?.offsetWidth ?? 230;
-      const th = tooltipRef.current?.offsetHeight ?? 140;
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-
-      let x = mouseX + TOOLTIP_OFFSET;
-      let y = mouseY + TOOLTIP_OFFSET;
-
-      if (x + tw > vw - 8) x = mouseX - tw - TOOLTIP_OFFSET;
-      if (y + th > vh - 8) y = mouseY - th - TOOLTIP_OFFSET;
-
-      return { x, y };
+  const openPopover = useCallback(
+    (el: HTMLElement, props: Record<string, unknown>) => {
+      if (typeof props.slotIdx !== "number") return; // evento de fundo
+      setPopover({
+        slotIdx: props.slotIdx,
+        date: props.date as string,
+        anchor: el.getBoundingClientRect(),
+      });
     },
     [],
   );
 
-  const handleEventMouseEnter = useCallback(
-    (arg: EventHoveringArg) => {
-      const ep = arg.event.extendedProps;
-      if (!ep.startTime) return;
-
-      const rect = (arg.el as HTMLElement).getBoundingClientRect();
-      const colorIdx = (ep.slotIdx as number) % SLOT_COLORS.length;
-      const color = SLOT_COLORS[colorIdx];
-
-      const recLabel =
-        ep.recurrence === "daily" && ep.interval && ep.interval > 1
-          ? `A cada ${ep.interval as number} dias`
-          : (RECURRENCE_LABEL[ep.recurrence as string] ??
-            String(ep.recurrence));
-
-      const dateLabel = ep.date
-        ? format(parseISO(ep.date as string), "dd 'de' MMMM", { locale: ptBR })
-        : "";
-
-      const pos = calcTooltipPos(rect.left + rect.width / 2, rect.top);
-
-      setTooltip({
-        visible: true,
-        x: pos.x,
-        y: pos.y,
-        title:
-          (ep.slotTitle as string) ||
-          `${ep.startTime as string} – ${ep.endTime as string}`,
-        startTime: ep.startTime as string,
-        endTime: ep.endTime as string,
-        recurrence: recLabel,
-        date: dateLabel,
-        color,
-      });
-    },
-    [calcTooltipPos],
+  const handleMouseEnter = useCallback(
+    (arg: EventHoveringArg) => openPopover(arg.el, arg.event.extendedProps),
+    [openPopover],
   );
 
-  const handleEventMouseLeave = useCallback(() => {
-    setTooltip((prev) => ({ ...prev, visible: false }));
-  }, []);
+  // Toque/teclado: no celular não existe hover, então o clique abre/fecha o painel
+  const handleEventClick = useCallback(
+    (arg: EventClickArg) => {
+      arg.jsEvent.preventDefault();
+      openPopover(arg.el, arg.event.extendedProps);
+    },
+    [openPopover],
+  );
+
+  const closePopover = useCallback(() => setPopover(null), []);
+
+  // Mede o painel antes da pintura e só então posiciona (sem "pulo")
+  useLayoutEffect(() => {
+    if (!popover || !popoverRef.current) {
+      setPosition(null);
+      return;
+    }
+    const { offsetWidth, offsetHeight } = popoverRef.current;
+    setPosition(placePopover(popover.anchor, offsetWidth, offsetHeight));
+  }, [popover]);
 
   useEffect(() => {
-    const hide = () => setTooltip((prev) => ({ ...prev, visible: false }));
-    window.addEventListener("scroll", hide, true);
-    return () => window.removeEventListener("scroll", hide, true);
-  }, []);
+    if (!popover) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closePopover();
+    window.addEventListener("scroll", closePopover, true);
+    window.addEventListener("resize", closePopover);
+    window.addEventListener("keydown", onKey);
+    // Toque fora fecha (no celular não há mouseleave)
+    window.addEventListener("pointerdown", closePopover);
+    return () => {
+      window.removeEventListener("pointerdown", closePopover);
+      window.removeEventListener("scroll", closePopover, true);
+      window.removeEventListener("resize", closePopover);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [popover, closePopover]);
 
-  // Renderização customizada do evento — dot + hora + título truncado
-  const renderEventContent = useCallback((arg: EventContentArg) => {
-    const ep = arg.event.extendedProps;
-    if (!ep.startTime) return null; // background event
+  const renderEventContent = useCallback(
+    (arg: EventContentArg) => {
+      const { slotIdx } = arg.event.extendedProps;
+      if (typeof slotIdx !== "number") return null;
+      const slot = period.slots[slotIdx];
+      if (!slot) return null;
 
-    const solid = ep.solidColor as string;
-    const tint = ep.tintColor as string;
-    const tintText = ep.tintText as string;
-    const startTime = ep.startTime as string;
-    const title = ep.slotTitle as string;
+      return (
+        <div
+          className={styles.eventPill}
+          style={periodSlotColorVars(getPeriodSlotColor(slotIdx))}
+        >
+          <span className={styles.eventTime}>{slot.startTime}</span>
+          {slot.meta?.title && (
+            <span className={styles.eventLabel}>{slot.meta.title}</span>
+          )}
+        </div>
+      );
+    },
+    [period.slots],
+  );
 
-    return (
-      <div className={styles.eventPill} style={{ backgroundColor: tint }}>
-        <span className={styles.eventDot} style={{ backgroundColor: solid }} />
-        <span className={styles.eventTime} style={{ color: tintText }}>
-          {startTime}
-        </span>
-        {title && (
-          <span className={styles.eventLabel} style={{ color: tintText }}>
-            {title}
-          </span>
-        )}
-      </div>
-    );
-  }, []);
+  const api = () => calendarRef.current?.getApi();
 
-  const handlePrev = () => calendarRef.current?.getApi().prev();
-  const handleNext = () => calendarRef.current?.getApi().next();
-  const handleToday = () => calendarRef.current?.getApi().today();
-
-  const legendItems = period.slots.map((slot, idx) => {
-    const color = SLOT_COLORS[idx % SLOT_COLORS.length];
-    const recLabel =
-      slot.recurrence === "single"
-        ? "Único"
-        : slot.recurrence === "daily"
-          ? slot.interval && slot.interval > 1
-            ? `A cada ${slot.interval} dias`
-            : "Diário"
-          : "Semanal";
-
-    const effectiveStart = slot.effectiveStartDate ?? period.startDate ?? "";
-    const effectiveEnd =
-      slot.effectiveEndDate ?? period.endDate ?? period.startDate ?? "";
-    const dateRange =
-      effectiveStart && effectiveEnd && effectiveStart !== effectiveEnd
-        ? `${format(parseISO(effectiveStart), "dd/MM")} – ${format(parseISO(effectiveEnd), "dd/MM")}`
-        : effectiveStart
-          ? format(parseISO(effectiveStart), "dd/MM/yyyy")
-          : "";
-
-    return { slot, color, recLabel, dateRange };
-  });
+  const popoverSlot = popover ? period.slots[popover.slotIdx] : null;
+  const popoverDuration = popoverSlot
+    ? getPeriodSlotDurationLabel(popoverSlot.startTime, popoverSlot.endTime)
+    : null;
 
   return (
-    <>
-      <div className={styles.calendarWrapper}>
-        {/* Toolbar */}
-        <div className={styles.toolbar}>
-          <button
-            className={styles.navBtn}
-            onClick={handlePrev}
-            type="button"
-            aria-label="Mês anterior"
-          >
-            <MdChevronLeft size={18} />
-          </button>
-          <button
-            className={styles.navBtn}
-            onClick={handleNext}
-            type="button"
-            aria-label="Próximo mês"
-          >
-            <MdChevronRight size={18} />
-          </button>
-          <span className={styles.monthLabel}>{monthLabel}</span>
-          <button
-            className={styles.todayBtn}
-            onClick={handleToday}
-            type="button"
-          >
-            Hoje
-          </button>
-        </div>
+    <div className={styles.root}>
+      <div className={styles.layout}>
+        <div className={styles.calendarCol}>
+          <div className={styles.toolbar}>
+            <span className={styles.monthLabel}>{monthLabel}</span>
+            <div className={styles.navGroup}>
+              <button
+                className={styles.todayBtn}
+                onClick={() => api()?.gotoDate(period.startDate ?? new Date())}
+                type="button"
+              >
+                Início do evento
+              </button>
+              <button
+                className={styles.todayBtn}
+                onClick={() => api()?.today()}
+                type="button"
+              >
+                Hoje
+              </button>
+              <button
+                className={styles.navBtn}
+                onClick={() => api()?.prev()}
+                type="button"
+                aria-label="Mês anterior"
+              >
+                <MdChevronLeft size={18} />
+              </button>
+              <button
+                className={styles.navBtn}
+                onClick={() => api()?.next()}
+                type="button"
+                aria-label="Próximo mês"
+              >
+                <MdChevronRight size={18} />
+              </button>
+            </div>
+          </div>
 
-        {/* Grid: calendário + legenda */}
-        <div className={styles.calendarGrid}>
           <div className={styles.calendarInner}>
             <FullCalendar
               ref={calendarRef}
@@ -361,91 +309,126 @@ const EventPeriodCalendar: React.FC<EventPeriodCalendarProps> = ({
               locale="pt-br"
               headerToolbar={false}
               height="auto"
-              dayMaxEvents={3}
+              fixedWeekCount={false}
+              dayMaxEvents={2}
+              moreLinkContent={(arg) => `+${arg.num}`}
               eventContent={renderEventContent}
               datesSet={handleDatesSet}
-              eventMouseEnter={handleEventMouseEnter}
-              eventMouseLeave={handleEventMouseLeave}
+              eventMouseEnter={handleMouseEnter}
+              eventMouseLeave={closePopover}
+              eventClick={handleEventClick}
             />
           </div>
+        </div>
 
-          {legendItems.length > 0 && (
-            <div className={styles.legend}>
-              <div className={styles.legendHeader}>
-                <TbCalendarEvent size={13} className={styles.legendIcon} />
-                <span className={styles.legendTitle}>Horários</span>
-              </div>
-
-              {legendItems.map(({ slot, color, recLabel, dateRange }) => (
-                <div key={slot.id} className={styles.legendItem}>
-                  <span
-                    className={styles.legendColorBar}
-                    style={{ background: color.solid }}
-                  />
-                  <div className={styles.legendText}>
+        {period.slots.length > 0 && (
+          <aside className={styles.legend} aria-label="Horários do calendário">
+            <div className={styles.legendTitle}>
+              <TbCalendarEvent size={16} aria-hidden="true" />
+              <span>Horários</span>
+            </div>
+            <ul className={styles.legendList}>
+              {period.slots.map((slot, idx) => (
+                <li
+                  key={slot.id}
+                  className={styles.legendItem}
+                  style={periodSlotColorVars(getPeriodSlotColor(idx))}
+                >
+                  <span className={styles.legendSwatch} aria-hidden="true">
+                    <TbClock size={14} />
+                  </span>
+                  <div className={styles.legendBody}>
                     <span className={styles.legendName}>
                       {slot.meta?.title || "Horário"}
                     </span>
                     <span className={styles.legendTime}>
                       {slot.startTime} – {slot.endTime}
                     </span>
-                    <span className={styles.legendSub}>
-                      {recLabel}
-                      {dateRange ? ` · ${dateRange}` : ""}
+                    <span className={styles.legendRecurrence}>
+                      <TbRepeat size={11} aria-hidden="true" />
+                      {getPeriodSlotRecurrenceLabel(slot)}
                     </span>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
-          )}
-        </div>
+            </ul>
+          </aside>
+        )}
       </div>
 
-      {tooltip.visible && (
-        <div
-          ref={tooltipRef}
-          className={styles.tooltip}
-          style={{ left: tooltip.x, top: tooltip.y }}
-        >
-          <div className={styles.tooltipCard}>
-            <div
-              className={styles.tooltipAccent}
-              style={{ background: tooltip.color.solid }}
-            />
-            <div className={styles.tooltipBody}>
-              <div className={styles.tooltipTitle}>
-                {tooltip.title || "Horário"}
-              </div>
-              <div className={styles.tooltipRow}>
-                <TbClock size={13} className={styles.tooltipRowIcon} />
-                <span className={styles.tooltipRowText}>
-                  {tooltip.startTime} – {tooltip.endTime}
+      {popover &&
+        popoverSlot &&
+        createPortal(
+          <div
+            ref={popoverRef}
+            role="tooltip"
+            className={styles.popover}
+            style={{
+              ...periodSlotColorVars(getPeriodSlotColor(popover.slotIdx)),
+              left: position?.left ?? -9999,
+              top: position?.top ?? -9999,
+              visibility: position ? "visible" : "hidden",
+            }}
+          >
+            <div className={styles.popoverHeader}>
+              <span className={styles.popoverDate}>
+                {capitalize(
+                  format(parseISO(popover.date), "EEEE, d 'de' MMMM", {
+                    locale: ptBR,
+                  }),
+                )}
+              </span>
+              <span className={styles.popoverTitle}>
+                {popoverSlot.meta?.title || "Horário sem título"}
+              </span>
+            </div>
+
+            <div className={styles.popoverBody}>
+              <div className={styles.popoverRow}>
+                <span className={styles.popoverIcon}>
+                  <TbClock size={14} />
+                </span>
+                <span>
+                  <strong>
+                    {popoverSlot.startTime} – {popoverSlot.endTime}
+                  </strong>
+                  {popoverDuration && ` · ${popoverDuration}`}
                 </span>
               </div>
-              {tooltip.date && (
-                <div className={styles.tooltipRow}>
-                  <TbCalendarEvent
-                    size={13}
-                    className={styles.tooltipRowIcon}
-                  />
-                  <span className={styles.tooltipRowText}>{tooltip.date}</span>
+
+              <div className={styles.popoverRow}>
+                <span className={styles.popoverIcon}>
+                  <TbRepeat size={14} />
+                </span>
+                <span>{getPeriodSlotRecurrenceLabel(popoverSlot)}</span>
+              </div>
+
+              {popoverSlot.meta?.location && (
+                <div className={styles.popoverRow}>
+                  <span className={styles.popoverIcon}>
+                    {popoverSlot.meta.isVirtual ? (
+                      <TbVideo size={14} />
+                    ) : (
+                      <TbMapPin size={14} />
+                    )}
+                  </span>
+                  <span>
+                    {popoverSlot.meta.location}
+                    {popoverSlot.meta.isVirtual && " (online)"}
+                  </span>
                 </div>
               )}
-              <div
-                className={styles.tooltipBadge}
-                style={{
-                  background: tooltip.color.tint,
-                  color: tooltip.color.tintText,
-                }}
-              >
-                <TbRepeat size={10} />
-                {tooltip.recurrence}
-              </div>
+
+              {popoverSlot.meta?.description && (
+                <p className={styles.popoverDescription}>
+                  {popoverSlot.meta.description}
+                </p>
+              )}
             </div>
-          </div>
-        </div>
-      )}
-    </>
+          </div>,
+          document.body,
+        )}
+    </div>
   );
 };
 

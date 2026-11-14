@@ -58,7 +58,7 @@ const ResponseMultipleChoiceField: React.FC<
                   name={questionId}
                   checked={isSelected}
                   onChange={() => handleOptionChange(option.id)}
-                  disabled={readOnly}
+                  readOnly={readOnly}
                   size={20}
                   color={controlColor}
                 />
@@ -85,7 +85,7 @@ const ResponseMultipleChoiceField: React.FC<
                 name={questionId}
                 checked={isOtherSelected}
                 onChange={() => !readOnly && onChange?.(makeOtherValue(""))}
-                disabled={readOnly}
+                readOnly={readOnly}
                 size={20}
                 color={controlColor}
               />

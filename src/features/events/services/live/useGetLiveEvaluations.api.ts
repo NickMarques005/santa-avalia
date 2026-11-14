@@ -26,7 +26,6 @@ export async function fetchLiveEvaluationsPage(
   const response = await makeRequest<Response<LiveEvaluationsPage>>({
     endpoint: EVENT_ENDPOINTS.LIVE_EVALUATIONS(eventId),
     queryParams: {
-      scope: query.scope,
       search: query.search || undefined,
       status: query.status,
       disciplineId: query.disciplineId,

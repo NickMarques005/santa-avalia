@@ -3,11 +3,13 @@ export type RecentEvent = {
   name: string;
   slug?: string | null;
   imageUrl?: string | null;
+  isLive?: boolean;
   updatedAt?: string;
 };
 
 export type RecentParticipatedEventCardAction =
   | "view"
+  | "live"
   | "join"
   | "settings";
 

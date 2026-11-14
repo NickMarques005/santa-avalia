@@ -9,7 +9,7 @@ import type { FormSection } from "@/features/form/types/form.types";
 import type { Evaluation } from "@/features/evaluations/types/evaluation.types";
 import type { EvaluationDetailBundle } from "@/features/evaluations/types/evaluation.detail.types";
 import { formResponsesToEvaluationAnswers } from "@/features/evaluations/helpers/evaluationAnswers.helpers";
-import { applyEditBlockFromError, patchEditStateInCache } from "@/features/evaluations/helpers/evaluationEditBlock.helpers";
+import { applyEditBlockFromError, isFormRevisionChanged, patchEditStateInCache } from "@/features/evaluations/helpers/evaluationEditBlock.helpers";
 import { EVALUATIONS_OVERVIEW_KEY, MY_EVALUATIONS_KEY, evaluationDetailKey } from "./evaluationQueryKeys";
 import { getKnownAnsweredIds, rememberSavedAnswers } from "./evaluationAnswerSync";
 
@@ -28,6 +28,7 @@ interface SubmitVars {
   answers: ReturnType<typeof formResponsesToEvaluationAnswers>;
   generalFeedback?: string;
   finalGrade?: number;
+  formRevision?: number;
 }
 
 type DetailCache = Response<EvaluationDetailBundle> | undefined;
@@ -39,10 +40,10 @@ type DetailCache = Response<EvaluationDetailBundle> | undefined;
 export function useSubmitEvaluation() {
   const queryClient = useQueryClient();
   const mutation = useRequestMutation<Response<Evaluation>, DefaultRequestError, SubmitVars>({
-    requestConfig: ({ evaluationId, answers, generalFeedback, finalGrade }) => ({
+    requestConfig: ({ evaluationId, answers, generalFeedback, finalGrade, formRevision }) => ({
       endpoint: EVALUATION_ENDPOINTS.SUBMIT(evaluationId),
       method: "PATCH",
-      data: { answers, generalFeedback, finalGrade },
+      data: { answers, generalFeedback, finalGrade, formRevision },
     }),
     retry: false,
   });
@@ -57,8 +58,14 @@ export function useSubmitEvaluation() {
 
       let response: Response<Evaluation>;
       try {
-        response = await mutate({ evaluationId, answers, generalFeedback, finalGrade });
+        response = await mutate({ evaluationId, answers, generalFeedback, finalGrade, formRevision: cached?.data?.form.revision ?? 0 });
       } catch (error) {
+        // Form revisado desde que a tela abriu: nunca envia contra uma versão que o avaliador não viu — refaz o bundle
+        // (as perguntas novas aparecem, as respostas locais ficam) e devolve o erro para ele revisar e enviar de novo.
+        if (isFormRevisionChanged(error)) {
+          await queryClient.refetchQueries({ queryKey: [...evaluationDetailKey(evaluationId)], exact: true });
+          throw error;
+        }
         applyEditBlockFromError(queryClient, evaluationId, error);
         throw error;
       }

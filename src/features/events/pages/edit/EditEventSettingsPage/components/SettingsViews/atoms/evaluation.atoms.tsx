@@ -6,7 +6,6 @@ import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { EventSettings } from "@/features/events/types/event.settings.types";
-import { useCurrentEventPhase } from "@/features/events/hooks/useCurrentEventPhase";
 
 export const SettingEvaluationAnonymous: React.FC = () => {
   const { control } = useFormContext<EventSettings>();
@@ -48,8 +47,8 @@ export const SettingEvaluationFeedbackPublic: React.FC = () => {
       render={({ field }) => (
         <FormControlRow
           id="evaluation.feedbackVisibleToPublic"
-          label="Feedback público"
-          description="Permitir que todos os usuários vejam feedbacks das avaliações."
+          label="Avaliações públicas"
+          description="Notas individuais, comentários gerais e quem avaliou (se não for anônimo) ficam visíveis a qualquer visitante depois de publicar os resultados. Desligado: só os autores do projeto e a organização."
           control={
             <MuiSwitchButton
               id={field.name}
@@ -58,47 +57,6 @@ export const SettingEvaluationFeedbackPublic: React.FC = () => {
               onChange={(_, checked) => field.onChange(checked)}
               size="small"
               aria-label="Feedback visível ao público"
-            />
-          }
-          compact
-          hasDivider
-        />
-      )}
-    />
-  );
-};
-
-export const SettingEvaluationMultipleRounds: React.FC = () => {
-  const { control } = useFormContext<EventSettings>();
-  // Quantas rodadas cada projeto teve é histórico depois do fim do evento — o backend também recusa a mudança.
-  const { isClosed } = useCurrentEventPhase();
-  return (
-    <Controller
-      control={control}
-      name="evaluation.multipleRounds"
-      defaultValue={1}
-      render={({ field }) => (
-        <FormControlRow
-          id="evaluation.multipleRounds"
-          label="Rodadas de avaliação"
-          description={
-            isClosed
-              ? "Bloqueado: o evento terminou, então o número de rodadas não pode mais ser alterado."
-              : "Número de rodadas de avaliação permitidas para cada projeto."
-          }
-          control={
-            <TextField
-              value={field.value ?? 1}
-              onChange={(e) =>
-                field.onChange(e.target.value ? Number(e.target.value) : 1)
-              }
-              type="number"
-              size="small"
-              placeholder="Ex.: 2"
-              disabled={isClosed}
-              inputProps={{ min: 1, max: 10 }}
-              style={{ width: 140 }}
-              aria-label="Rodadas de avaliação"
             />
           }
           compact
@@ -129,6 +87,41 @@ export const SettingEvaluationResultsVisible: React.FC = () => {
               onChange={(_, checked) => field.onChange(checked)}
               size="small"
               aria-label="Resultado visível aos avaliadores"
+            />
+          }
+          compact
+          hasDivider
+        />
+      )}
+    />
+  );
+};
+
+const RESULT_SCALE_OPTIONS = [
+  { value: "auto", label: "Automática" },
+  { value: "10", label: "0 a 10" },
+  { value: "100", label: "0 a 100" },
+];
+
+// Só exibição: o ranking é sempre pelo percentual. Livre a qualquer momento — os resultados passam para a escala nova.
+export const SettingEvaluationResultScale: React.FC = () => {
+  const { control } = useFormContext<EventSettings>();
+  return (
+    <Controller
+      control={control}
+      name="evaluation.resultMaxScore"
+      render={({ field }) => (
+        <FormControlRow
+          id="evaluation.resultMaxScore"
+          label="Escala da nota final"
+          description="Em que escala a nota dos projetos aparece no ranking, no pós-evento, na área pública e nos relatórios. A classificação é sempre pelo percentual, então formulários com notas máximas diferentes pesam igual. Automática: a escala dos formulários, quando todos usam a mesma; se forem diferentes, 0 a 10."
+          control={
+            <SelectDropdown
+              options={RESULT_SCALE_OPTIONS}
+              selected={field.value ? String(field.value) : "auto"}
+              onChange={(selected) => field.onChange(selected === "auto" ? null : Number(selected))}
+              placeholder="Selecione"
+              context="floating-panel"
             />
           }
           compact

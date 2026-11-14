@@ -17,6 +17,15 @@
   min-width: 0;
 }
 
+// Controles + lista: alvo da rolagem do alerta de atenção; mesmo espaçamento da coluna.
+.listSection {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  min-width: 0;
+  scroll-margin-top: 1rem;
+}
+
 @include is-tablet-large-down {
   .contentRow {
     grid-template-columns: minmax(0, 1fr);
@@ -28,4 +37,15 @@
   .mainColumn {
     gap: 0.875rem;
   }
+}
+
+// Selo dentro do botão "Minhas avaliações": quantos projetos abertos o usuário pode pegar agora.
+.openCount {
+    margin-left: 4px;
+    padding: 1px 8px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
 }

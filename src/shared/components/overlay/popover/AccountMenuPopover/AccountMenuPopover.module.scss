@@ -160,3 +160,8 @@
     color: #222;
   }
 }
+
+.optionCount {
+  @include badge-inline;
+  margin-left: auto;
+}

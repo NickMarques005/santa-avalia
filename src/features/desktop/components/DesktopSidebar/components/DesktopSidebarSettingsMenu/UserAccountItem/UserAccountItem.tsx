@@ -27,7 +27,7 @@ const UserAccountItem = forwardRef<HTMLDivElement, Props>(
               {imageUri ? (
                 <img src={imageUri} alt="Avatar Usuário" />
               ) : (
-                <FaUser color="#fff" size={20} />
+                <FaUser color="#fff" size={16} />
               )}
             </div>
           }

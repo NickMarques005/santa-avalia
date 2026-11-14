@@ -46,6 +46,8 @@ interface FormDetailHeaderProps {
   // explica o porquê (o backend recusaria — ver resourceLockReasons.helper.ts).
   lockReasons?: { unpublish?: string; archive?: string; delete?: string };
   lockSummary?: string;
+  // Evento em andamento: esconde o "Despublicar" (o banner explica que a mudança é pela revisão).
+  isLiveLocked?: boolean;
   // "Desvincular todos os projetos": bloqueado quando todos os vínculos são de projeto publicado; a nota
   // explica (ou avisa que os publicados ficam de fora).
   unlinkAllBlocked?: boolean;
@@ -73,6 +75,7 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
   hasLinkedProjects = false,
   lockReasons,
   lockSummary,
+  isLiveLocked = false,
   unlinkAllBlocked = false,
   unlinkAllNote,
   attentionMessages = [],
@@ -150,7 +153,7 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
         )}
 
         {publishBlockedReason && (
-          <AlertMessage
+          <AlertMessage dismissible={false}
             variant="warning"
             title="Não é possível publicar este formulário"
             description={publishBlockedReason}
@@ -160,7 +163,7 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
         )}
 
         {attentionMessages.map((item, index) => (
-          <AlertMessage
+          <AlertMessage dismissible={false}
             key={getAttentionMessageKey(item, index)}
             variant="warning"
             title="Atenção"
@@ -171,9 +174,9 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
         ))}
 
         {lockSummary && (
-          <AlertMessage
+          <AlertMessage dismissible={false}
             variant="info"
-            title="Formulário em uso por projeto publicado"
+            title={isLiveLocked ? "Evento em andamento — formulário travado" : "Formulário em uso por projeto publicado"}
             description={lockSummary}
             compact
             className={styles.lockAlert}
@@ -193,7 +196,7 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
                 Publicar
               </Button>
             )}
-            {form.status === "published" && (
+            {form.status === "published" && !isLiveLocked && (
               <span title={lockReasons?.unpublish}>
                 <Button
                   leftIcon={LuEyeOff}

@@ -17,9 +17,10 @@ export const useAdminReportBehavior = () => {
     limit: PAGE_SIZE,
   });
 
+  const { setTotalItems } = paginationControls;
   useEffect(() => {
-    paginationControls.setTotalItems(service.total);
-  }, [service.total, paginationControls.setTotalItems]);
+    setTotalItems(service.total);
+  }, [service.total, setTotalItems]);
 
   // Qualquer mudança de busca/filtro/ordenação volta para a primeira página.
   useEffect(() => {
@@ -37,10 +38,8 @@ export const useAdminReportBehavior = () => {
     isListLoading: service.isListLoading,
     isListFetching: service.isListFetching,
     isStatsLoading: service.isStatsLoading,
-    removeReport: service.removeReport,
     removeManyReports: service.removeManyReports,
     revokeManyShares: service.revokeManyShares,
-    retryReport: service.retryReport,
   } as const;
 };
 

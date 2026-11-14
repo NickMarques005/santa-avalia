@@ -1,0 +1,8 @@
+.badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  pointer-events: auto;
+  flex-shrink: 0;
+}

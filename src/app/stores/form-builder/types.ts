@@ -53,6 +53,8 @@ export interface UISlice {
   isDirty: boolean;
   hasUnsavedChanges: boolean;
   error: Error | null;
+  /** Falso quando o servidor Yjs conectou este usuário só para ver (sem `canManageResources` no evento). */
+  canEditStructure: boolean;
 }
 
 // Slice de dados relacionados

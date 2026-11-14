@@ -1,6 +1,4 @@
 import React from "react";
-import { SystemLog } from "@/features/log/types/log.types";
-import { ReportItem } from "@/features/reports/types/report.types";
 import DashboardGrid from "@/shared/components/layout/dashboard/DashboardGrid";
 import DashboardGridItem from "@/shared/components/layout/dashboard/DashboardGridItem";
 import AdminReportsSection from "../../sections/AdminReportsSection";
@@ -9,22 +7,9 @@ import ReportsOverviewSection from "../../sections/ReportsOverviewSection";
 import SystemOverviewSection from "../../sections/SystemOverviewSection";
 import styles from "./AdminInsightsWrapperSection.module.scss";
 
-// ─── Types ───────────────────────────────────────────────────────────────────
-
-type ReportAction = "view" | "download" | "delete";
-
-interface AdminInsightsWrapperSectionProps {
-  logs: SystemLog[];
-  reports: ReportItem[];
-  onViewAllLogs?: () => void;
-  onReportAction?: (value: ReportAction, report: ReportItem) => void;
-}
-
 // ─── Component ───────────────────────────────────────────────────────────────
 
-const AdminInsightsWrapperSection: React.FC<
-  AdminInsightsWrapperSectionProps
-> = ({ logs, reports, onViewAllLogs, onReportAction }) => {
+const AdminInsightsWrapperSection: React.FC = () => {
   return (
     <DashboardGrid columns="1fr 0.8fr" gap="md" className={styles.outerGrid}>
       {/* Coluna esquerda: Relatórios */}
@@ -33,14 +18,14 @@ const AdminInsightsWrapperSection: React.FC<
           <ReportsOverviewSection />
         </DashboardGridItem>
         <DashboardGridItem className={styles.stretchItem}>
-          <AdminReportsSection reports={reports} onAction={onReportAction} />
+          <AdminReportsSection />
         </DashboardGridItem>
       </DashboardGrid>
 
       {/* Coluna direita: Alertas + Sistema */}
       <DashboardGrid rows="1fr auto" gap="sm" className={styles.col}>
         <DashboardGridItem className={styles.stretchItem}>
-          <AlertLogsSection logs={logs} onViewAll={onViewAllLogs} />
+          <AlertLogsSection />
         </DashboardGridItem>
         <DashboardGridItem>
           <SystemOverviewSection />

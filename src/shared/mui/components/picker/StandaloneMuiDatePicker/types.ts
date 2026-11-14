@@ -13,4 +13,6 @@ export interface StandaloneMuiDatePickerProps {
   maxDate?: string;
   textFieldSx?: SxProps<Theme>;
   className?: string;
+  // Cor de destaque (input focado + popup) no lugar do vermelho do app — ex.: themeColor do formulário.
+  accentColor?: string;
 }

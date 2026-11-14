@@ -4,6 +4,7 @@ import styles from "./ManageBinEventsPage.module.scss";
 import BinEventsHeader from "./components/BinEventsHeader";
 import BinEventsControls from "./components/BinEventsControls";
 import AdminEventsViewRenderer from "@/features/admin/components/AdminEventsViewRenderer";
+import NoAdminEventsFoundFallback from "@/features/admin/components/NoAdminEventsFoundFallback";
 import useBinEventBehavior from "./hooks/useBinEventBehavior";
 import useBinEventSelection from "./hooks/useBinEventSelection";
 import useAdminEventsBinManagementActions from "./hooks/useAdminEventsBinManagementActions";
@@ -74,6 +75,11 @@ const ManageBinEventsPage: React.FC = () => {
   const bulkCount = eventSelection.selection.count;
   const restoreTargetName = restorePanel.payload?.name ?? "este evento";
   const deleteTargetName = permanentDeletePanel.payload?.name ?? "este evento";
+  // Com busca ativa, totalEvents conta só o resultado da busca — a lixeira
+  // pode ter itens mesmo com 0 resultados, e "esvaziar" apaga tudo.
+  const binMayHaveItems = totalEvents > 0 || filters.isFilterActive;
+  const bulkPhrase = `excluir ${bulkCount} ${bulkCount === 1 ? "evento" : "eventos"}`;
+  const emptyBinPhrase = "excluir todos os eventos";
 
   return (
     <>
@@ -88,8 +94,8 @@ const ManageBinEventsPage: React.FC = () => {
               viewMode={viewMode}
               onViewModeChange={viewToggleControls.onChange}
               viewToggleOptions={viewToggleOptions}
-              onRestoreAll={totalEvents > 0 ? handleOpenRestoreAll : undefined}
-              onEmptyBin={totalEvents > 0 ? handleOpenEmptyBin : undefined}
+              onRestoreAll={binMayHaveItems ? handleOpenRestoreAll : undefined}
+              onEmptyBin={binMayHaveItems ? handleOpenEmptyBin : undefined}
               isRestoreAllLoading={isRestoringAll}
               isEmptyBinLoading={isEmptyingBin}
               selectionMode={eventSelection.selectionMode}
@@ -113,6 +119,13 @@ const ManageBinEventsPage: React.FC = () => {
               pendingIds={pendingIds}
               onToggleSelect={eventSelection.selection.toggle}
               onAction={handleCardAction}
+              emptyComponent={
+                <NoAdminEventsFoundFallback
+                  mode="bin"
+                  isFilterActive={filters.isFilterActive}
+                  onClearFilters={searchControls.clearSearch}
+                />
+              }
             />
           </div>
         </div>
@@ -197,7 +210,7 @@ const ManageBinEventsPage: React.FC = () => {
         }
         title="Excluir permanentemente selecionados"
         description={textHighlight(
-          `Excluir permanentemente ${bulkCount} ${bulkCount === 1 ? "evento selecionado" : "eventos selecionados"}? Esta ação não pode ser desfeita.`,
+          `Excluir permanentemente ${bulkCount} ${bulkCount === 1 ? "evento selecionado" : "eventos selecionados"}? Projetos, formulários e avaliações vinculados também serão perdidos. Esta ação não pode ser desfeita.`,
           [String(bulkCount)],
         )}
         confirmText={`Excluir ${bulkCount === 1 ? "1 evento" : `${bulkCount} eventos`}`}
@@ -206,8 +219,8 @@ const ManageBinEventsPage: React.FC = () => {
         icon={LuTrash2}
         iconSize={32}
         requireValidation
-        validationValue="excluir"
-        validationInputTitle='Digite "excluir" para confirmar'
+        validationValue={bulkPhrase}
+        validationInputTitle={`Digite "${bulkPhrase}" para confirmar`}
       />
 
       <ConfirmationFloatingPanel
@@ -216,8 +229,10 @@ const ManageBinEventsPage: React.FC = () => {
         onConfirm={handleConfirmEmptyBin}
         title="Esvaziar lixeira"
         description={textHighlight(
-          `Excluir permanentemente todos os ${totalEvents} evento${totalEvents !== 1 ? "s" : ""} da lixeira? Esta ação não pode ser desfeita.`,
-          [`todos os ${totalEvents}`],
+          filters.isFilterActive
+            ? "Excluir permanentemente todos os eventos da lixeira — não só os da busca atual? Projetos, formulários e avaliações vinculados também serão perdidos. Esta ação não pode ser desfeita."
+            : `Excluir permanentemente todos os ${totalEvents} evento${totalEvents !== 1 ? "s" : ""} da lixeira? Projetos, formulários e avaliações vinculados também serão perdidos. Esta ação não pode ser desfeita.`,
+          [filters.isFilterActive ? "todos os eventos da lixeira" : `todos os ${totalEvents}`],
         )}
         confirmText="Esvaziar lixeira"
         cancelText="Cancelar"
@@ -226,8 +241,8 @@ const ManageBinEventsPage: React.FC = () => {
         iconSize={32}
         isLoading={isEmptyingBin}
         requireValidation
-        validationValue="esvaziar"
-        validationInputTitle='Digite "esvaziar" para confirmar'
+        validationValue={emptyBinPhrase}
+        validationInputTitle={`Digite "${emptyBinPhrase}" para confirmar`}
       />
     </>
   );

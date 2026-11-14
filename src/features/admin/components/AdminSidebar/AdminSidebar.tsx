@@ -4,6 +4,7 @@ import { Sidebar } from "react-pro-sidebar";
 import styles from "./AdminSidebar.module.scss";
 import { AdminSidebarProps } from "./types";
 import AdminSidebarMenu from "./AdminSidebarMenu";
+import SidebarGlobalSearch from "@/features/search/components/SidebarGlobalSearch";
 import AdminSidebarHeader from "./AdminSidebarHeader";
 import AdminSidebarToolsMenu from "./AdminSidebarTools";
 
@@ -28,6 +29,8 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
         className={`${styles.adminSidebar} ${className}`}
       >
         <AdminSidebarHeader />
+
+        <SidebarGlobalSearch collapsed />
 
         <div className={styles.sidebarDivider} />
 

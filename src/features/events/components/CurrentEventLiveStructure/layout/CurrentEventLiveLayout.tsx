@@ -2,14 +2,14 @@ import { isEventFinished } from "@/features/events/types/event.structure.types";
 import React from "react";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./CurrentEventLiveLayout.module.scss";
-import { Outlet } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
+import { getEventPostEventPath } from "@/shared/constants/paths/app/event/eventPaths";
 import CurrentEventLiveHeader, { MobileCurrentEventLiveHeader } from "../components/CurrentEventLiveHeader";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext/useCurrentEventLive";
 import CurrentEventLiveTabBar from "../components/CurrentEventLiveTabBar";
 import CurrentEventLiveNotFoundFallback from "../components/CurrentEventLiveNotFoundFallback";
-import CurrentEventPostEventPage from "../components/CurrentEventPostEventPage";
 import videos from "@/shared/utils/ui/videos/videos";
 
 const CurrentEventLiveLayout: React.FC = () => {
@@ -36,15 +36,7 @@ const CurrentEventLiveLayout: React.FC = () => {
     );
 
   if (!isLoading && !error && event && isEventFinished(event.status)) {
-    // RDN Evento em Andamento §4.2/4.3 + progress/RDN-reports-postevento.md —
-    // página de pós-evento substitui por completo a experiência ao vivo (sem
-    // abas, sem Outlet, sem o hero de vídeo do CurrentEventLiveHeader — a
-    // página tem seu próprio banner de encerramento).
-    return (
-      <ScreenFrame backdropClassName={styles.customBackdrop}>
-        <CurrentEventPostEventPage event={event} />
-      </ScreenFrame>
-    );
+    return <Navigate to={getEventPostEventPath(event.id)} replace />;
   }
 
   const renderContent = () => {

@@ -6,6 +6,7 @@ import { AppSidebarProps } from "./types";
 import AppSidebarMenu from "./AppSidebarMenu";
 import AppSidebarHeader from "./AppSidebarHeader";
 import AppSidebarToolsMenu from "./AppSidebarTools/AppSidebarTools";
+import SidebarGlobalSearch from "@/features/search/components/SidebarGlobalSearch";
 import LiveEventsSidebarWidget from "@/features/events/components/LiveEventsSidebarWidget";
 
 const AppSidebar: React.FC<AppSidebarProps> = ({
@@ -29,6 +30,8 @@ const AppSidebar: React.FC<AppSidebarProps> = ({
         className={`${styles.appSidebar} ${className}`}
       >
         <AppSidebarHeader />
+
+        <SidebarGlobalSearch collapsed />
 
         <div className={styles.sidebarDivider} />
 

@@ -6,11 +6,17 @@
     flex-wrap: wrap;
 }
 
+// Ocupa o espaço livre; a ação só desce para a linha de baixo quando sobram menos de 14rem para o título.
 .left {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    flex: 1 1 14rem;
     min-width: 0;
+
+    @include is-mobile-large-down {
+        gap: 0.6rem;
+    }
 }
 
 .iconSlot {
@@ -33,6 +39,14 @@
     color: #111827;
     margin: 0;
     line-height: 1.3;
+
+    @include is-tablet-small-down {
+        font-size: 1.05rem;
+    }
+
+    @include is-mobile-large-down {
+        font-size: 1rem;
+    }
 }
 
 .subtitle {
@@ -44,6 +58,12 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+
+    // No celular a linha única cortaria quase todo o texto, então ele quebra.
+    @include is-mobile-large-down {
+        font-size: 0.75rem;
+        white-space: normal;
+    }
 }
 
 .actionSlot {

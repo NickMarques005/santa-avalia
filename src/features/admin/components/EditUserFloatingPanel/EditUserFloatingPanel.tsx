@@ -3,7 +3,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import clsx from "clsx";
-import { LuX, LuShieldCheck, LuUser, LuMail, LuAtSign } from "react-icons/lu";
+import { LuX, LuShieldCheck, LuMail, LuAtSign } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { APP_ROLE_KEYS, ROLE_LABELS } from "@/shared/types/auth/userRole.types";
@@ -149,7 +150,7 @@ const EditUserFloatingPanel: React.FC<EditUserFloatingPanelProps> = ({
         >
           <div className={styles.fieldGroup}>
             <label className={styles.fieldLabel} htmlFor="edit-name">
-              <LuUser size={16} />
+              <FaRegUser size={16} />
               Nome de exibição
             </label>
             <FormField<EditUserFormValues> name="name" controller>

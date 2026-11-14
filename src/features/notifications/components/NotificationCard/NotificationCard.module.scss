@@ -1,11 +1,16 @@
+// Linha neutra; o gradiente do tipo fica só no selo/círculo (--type-gradient).
 .card {
-  background-color: #fff;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+  --type-gradient: linear-gradient(135deg, #b0bec5, #78909c);
+
+  position: relative;
   display: flex;
-  flex-direction: row;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-  cursor: pointer;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: #fff;
   border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 
   &:last-child {
     border-bottom: none;
@@ -16,7 +21,12 @@
   }
 
   &:hover {
-    background-color: #f9f9f9;
+    background-color: #f7f7f8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #2f80ed;
+    outline-offset: -2px;
   }
 
   &.customSpacing {
@@ -24,167 +34,72 @@
   }
 
   // Gradientes por tipo
-  &.form .notificationTypeBox {
-    background: linear-gradient(135deg, #9a93fb, #4245e3);
-  }
-
-  &.form:hover .notificationTypeBox {
-    background: linear-gradient(135deg, #756bff, #2d2fa7);
-  }
-
-  &.event .notificationTypeBox {
-    background: linear-gradient(135deg, #e9437a, #a32121);
-  }
-
-  &.event:hover .notificationTypeBox {
-    background: linear-gradient(135deg, #c52b57, #781010);
-  }
-
-  &.event_invitation .notificationTypeBox {
-    background: linear-gradient(135deg, #f7971e, #ffd200);
-  }
-
-  &.event_invitation:hover .notificationTypeBox {
-    background: linear-gradient(135deg, #e08010, #e6b800);
-  }
-
-  &.event_entry_request .notificationTypeBox {
-    background: linear-gradient(135deg, #34c9a3, #1f7a5c);
-  }
-
-  &.event_entry_request:hover .notificationTypeBox {
-    background: linear-gradient(135deg, #24ab88, #145c45);
-  }
-
-  &.solicitation .notificationTypeBox {
-    background: linear-gradient(135deg, #ff7591, #d13d3f);
-  }
-
-  &.solicitation:hover .notificationTypeBox {
-    background: linear-gradient(135deg, #e64560, #b12d2f);
-  }
-
-  &.account .notificationTypeBox {
-    background: linear-gradient(135deg, #43cea2, #185a9d);
-  }
-
-  &.account:hover .notificationTypeBox {
-    background: linear-gradient(135deg, #2aaa84, #0f3f73);
-  }
-
-  &.update .notificationTypeBox {
-    background: linear-gradient(135deg, #ff9966, #ff5e62);
-  }
-
-  &.update:hover .notificationTypeBox {
-    background: linear-gradient(135deg, #ff7b4a, #e94040);
-  }
-
-  &.task_assigned .notificationTypeBox {
-    background: linear-gradient(135deg, #6f86ff, #3f51c7);
-  }
-
-  &.task_assigned:hover .notificationTypeBox {
-    background: linear-gradient(135deg, #5a72e6, #2f3ea8);
-  }
-
-  &.task_due_soon .notificationTypeBox {
-    background: linear-gradient(135deg, #ffb74d, #f57c00);
-  }
-
-  &.task_due_soon:hover .notificationTypeBox {
-    background: linear-gradient(135deg, #ffa726, #e06d00);
-  }
-
-  &.task_overdue .notificationTypeBox {
-    background: linear-gradient(135deg, #ff5f6d, #b0271e);
-  }
-
-  &.task_overdue:hover .notificationTypeBox {
-    background: linear-gradient(135deg, #e6444f, #93190f);
-  }
-
-  // Fallback para tipos desconhecidos
-  &.default .notificationTypeBox {
-    background: linear-gradient(135deg, #b0bec5, #78909c);
-  }
-
-  &.default:hover .notificationTypeBox {
-    background: linear-gradient(135deg, #90a4ae, #546e7a);
-  }
+  &.form { --type-gradient: linear-gradient(135deg, #9a93fb, #4245e3); }
+  &.event { --type-gradient: linear-gradient(135deg, #e9437a, #a32121); }
+  &.evaluation { --type-gradient: linear-gradient(135deg, #a46bf5, #5b2bb8); }
+  &.event_invitation { --type-gradient: linear-gradient(135deg, #f7971e, #f2b600); }
+  &.event_entry_request { --type-gradient: linear-gradient(135deg, #34c9a3, #1f7a5c); }
+  &.solicitation { --type-gradient: linear-gradient(135deg, #ff7591, #d13d3f); }
+  &.account { --type-gradient: linear-gradient(135deg, #43cea2, #185a9d); }
+  &.update { --type-gradient: linear-gradient(135deg, #ff9966, #ff5e62); }
+  &.task_assigned { --type-gradient: linear-gradient(135deg, #6f86ff, #3f51c7); }
+  &.task_due_soon,
+  &.warning { --type-gradient: linear-gradient(135deg, #ffb74d, #f57c00); }
+  &.task_overdue,
+  &.danger { --type-gradient: linear-gradient(135deg, #ff5f6d, #b0271e); }
+  &.success { --type-gradient: linear-gradient(135deg, #4ade80, #15803d); }
 }
 
-.notificationTypeBox {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1.15rem;
-  color: white;
+.lead {
   position: relative;
-  transition: background 0.3s ease;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
 }
 
-.typeIconContainer {
-  width: 48px;
-  height: 48px;
+.leadImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background-color: #f1f1f3;
+}
+
+.iconWrap {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.05);
+  background: var(--type-gradient);
 }
 
-.isNew {
+.typeBadge {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  width: 10px;
-  height: 10px;
-  background-color: white;
+  right: -3px;
+  bottom: -3px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-
-  &.visible {
-    opacity: 1;
-  }
+  background: var(--type-gradient);
+  border: 2px solid #fff;
 }
 
 .notificationInfoBox {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 12px;
   min-width: 0;
 }
 
 .header {
   display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.iconContainer {
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background-color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  overflow: hidden;
-  align-self: flex-start;
-}
-
-.avatarImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .headerText {
@@ -195,31 +110,59 @@
   flex: 1;
 }
 
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
 .title {
   font-size: 0.875rem;
   font-weight: 600;
-  color: rgb(100, 100, 100);
+  color: #3a3a3a;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .date {
-  margin-top: 0.25rem;
+  flex-shrink: 0;
   font-size: 0.75rem;
-  color: #888;
+  color: #9a9a9a;
 }
 
 .message {
-  font-size: 0.85rem;
-  color: #555;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #6b6b6b;
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   line-clamp: 3;
-  box-orient: vertical;
   overflow: hidden;
+}
+
+// Não lida: bolinha no canto + texto mais forte
+.unread {
+  .title {
+    color: #161616;
+  }
+
+  .message {
+    color: #4a4a4a;
+  }
+}
+
+.unreadDot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background-color: #2f80ed;
 }
 
 .dropdownContainer {
@@ -229,11 +172,11 @@
 
 .actionsRow {
   display: flex;
-  justify-content: flex-end;
   gap: 8px;
   margin-top: 10px;
 }
 
 .statusBadge {
   margin-top: 6px;
+  align-self: flex-start;
 }

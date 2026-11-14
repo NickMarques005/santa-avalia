@@ -3,6 +3,7 @@ import clsx from "clsx";
 import styles from "./ResponseDateField.module.scss";
 import { ResponseDateFieldProps } from "./types";
 import StandaloneMuiDatePicker from "@/shared/mui/components/picker/StandaloneMuiDatePicker";
+import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 
 const ResponseDateField: React.FC<ResponseDateFieldProps> = ({
   config,
@@ -14,6 +15,7 @@ const ResponseDateField: React.FC<ResponseDateFieldProps> = ({
   className,
   themeColor = "blue",
 }) => {
+  const accentColor = getThemeColor(themeColor);
   const dateValue = value as string | undefined;
 
   const handleChange = (newValue: string) => {
@@ -34,6 +36,7 @@ const ResponseDateField: React.FC<ResponseDateFieldProps> = ({
         onChange={handleChange}
         placeholder={config.placeholder || "Selecione uma data"}
         readOnly={readOnly}
+        accentColor={accentColor}
         textFieldSx={{
           // Estilos customizados do MUI
           "& .MuiOutlinedInput-root": {
@@ -58,7 +61,7 @@ const ResponseDateField: React.FC<ResponseDateFieldProps> = ({
                 ? "#e0e0e0"
                 : showValidation && validationError
                   ? "#d93025"
-                  : "#1976d2",
+                  : accentColor,
               borderWidth: "1px",
             },
 

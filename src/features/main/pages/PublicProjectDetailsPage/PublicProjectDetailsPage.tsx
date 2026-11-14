@@ -9,6 +9,7 @@ import ProjectDisciplinesSection from "./components/ProjectDisciplinesSection";
 import ProjectDescriptionSection from "./components/ProjectDescriptionSection";
 import ProjectEvaluationsSection from "./components/ProjectEvaluationsSection";
 import ProjectTeamSection from "./components/ProjectTeamSection";
+import StatusBadge from "@/shared/components/primitives/badge/StatusBadge";
 import { CompletePublicProjectPaths } from "@/features/main/constants/publicProjectPaths";
 import { eventViewPath } from "@/features/main/constants/publicEventPaths";
 import images from "@/shared/utils/ui/images/images";
@@ -16,9 +17,10 @@ import SkeletonPublicProjectDetailsLayout from "./components/SkeletonPublicProje
 import { LuArrowLeft, LuCalendarDays } from "react-icons/lu";
 import { FaFolderOpen } from "react-icons/fa6";
 
-const HERO_BACKGROUND_ILLUSTRATION = images.main_images.illustration.public_project_background_illustration;
+const HERO_BACKGROUND_ILLUSTRATION =
+  images.main_images.illustration.public_project_background_illustration;
 
-const formatGrade =(value: number) =>
+const formatGrade = (value: number) =>
   value.toLocaleString("pt-BR", {
     minimumFractionDigits: 1,
     maximumFractionDigits: 2,
@@ -78,6 +80,7 @@ const PublicProjectDetailsPage: React.FC = () => {
     groupMembers,
     disciplines,
     evaluations,
+    evaluationsAccess,
   } = projectDetails;
 
   return (
@@ -99,7 +102,9 @@ const PublicProjectDetailsPage: React.FC = () => {
                 className={styles.heroFallback}
                 style={
                   HERO_BACKGROUND_ILLUSTRATION
-                    ? ({ "--hero-bg-image": `url(${HERO_BACKGROUND_ILLUSTRATION})` } as React.CSSProperties)
+                    ? ({
+                        "--hero-bg-image": `url(${HERO_BACKGROUND_ILLUSTRATION})`,
+                      } as React.CSSProperties)
                     : undefined
                 }
               >
@@ -126,14 +131,14 @@ const PublicProjectDetailsPage: React.FC = () => {
                       className={styles.eventIcon}
                     />
                   ) : (
-                    <LuCalendarDays size={14} color="#7a1f36" />
+                    <LuCalendarDays size={14} color="#c31432" />
                   )}
                 </div>
                 <span className={styles.eventName}>{event.name}</span>
               </Link>
             </div>
 
-            {/* Nota só existe depois que o organizador publica os resultados (e o projeto tem nota). */}
+            {/* Nota: pública depois de publicar os resultados; antes disso só a gestão vê (prévia). */}
             {avgGrade != null && (
               <div className={styles.gradeContainer}>
                 <div className={styles.gradeCircle}>
@@ -150,19 +155,25 @@ const PublicProjectDetailsPage: React.FC = () => {
                     {evaluationsCount !== 1 ? "ões" : "ão"}
                   </span>
                 )}
+                {evaluationsAccess.preview && (
+                  <StatusBadge
+                    label="Prévia · não publicada"
+                    tone="danger"
+                    size="sm"
+                  />
+                )}
               </div>
             )}
           </div>
 
           <ProjectDescriptionSection description={description} />
 
-          {/* Só aparece quando o visitante pode ver as avaliações (resultados publicados + feedback público/autor). */}
-          {evaluations.length > 0 && (
-            <ProjectEvaluationsSection
-              evaluations={evaluations}
-              maxScore={maxScore}
-            />
-          )}
+          <ProjectEvaluationsSection
+            evaluations={evaluations}
+            access={evaluationsAccess}
+            maxScore={maxScore}
+            onAccessChanged={refetch}
+          />
         </div>
 
         {(disciplines.length > 0 || groupMembers.length > 0) && (

@@ -2,14 +2,11 @@ import { useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useListAdminUsers } from "@/features/admin/services/userManagement/useListAdminUsers.api";
 import { useCreateAdminUser } from "@/features/admin/services/userManagement/useCreateAdminUser.api";
-import { useUpdateAdminUser } from "@/features/admin/services/userManagement/useUpdateAdminUser.api";
-import { useRemoveUserToTrash } from "@/features/admin/services/userManagement/useRemoveUserToTrash.api";
 import { useRemoveManyUsersToTrash } from "@/features/admin/services/userManagement/useRemoveManyUsersToTrash.api";
 import { useGetUserManagementStats } from "@/features/admin/services/userManagement/useGetUserManagementStats.api";
 import type {
   AdminUserStatus,
   CreateAdminUserPayload,
-  UpdateAdminUserPayload,
 } from "@/features/admin/types/adminUser.types";
 
 export interface UseAdminUserManagementServiceParams {
@@ -62,23 +59,7 @@ export function useAdminUserManagementService({
     },
   });
 
-  const updateMutation = useUpdateAdminUser({
-    onSuccess(response, { id }) {
-      qc.invalidateQueries({ queryKey: ["admin", "users", "list"] });
-      qc.invalidateQueries({ queryKey: ["admin", "users", "stats"] });
-      if (response.data) qc.setQueryData(["admin", "users", id], response.data);
-    },
-  });
-
-  const removeMutation = useRemoveUserToTrash({
-    onSuccess(_data, id) {
-      qc.invalidateQueries({ queryKey: ["admin", "users", "list"] });
-      qc.invalidateQueries({ queryKey: ["admin", "users", "stats"] });
-      qc.invalidateQueries({ queryKey: ["admin", "users", "bin"] });
-      qc.removeQueries({ queryKey: ["admin", "users", id] });
-    },
-  });
-
+  // Editar/remover um usuário só ficam em useAdminUserEdit/useAdminUserTrash (compartilhados com o Painel).
   const removeManyMutation = useRemoveManyUsersToTrash({
     onSuccess(_data, ids) {
       qc.invalidateQueries({ queryKey: ["admin", "users", "list"] });
@@ -95,17 +76,6 @@ export function useAdminUserManagementService({
   const createUser = useCallback(
     (payload: CreateAdminUserPayload) => createMutation.mutateAsync(payload),
     [createMutation],
-  );
-
-  const updateUser = useCallback(
-    (id: string, payload: UpdateAdminUserPayload) =>
-      updateMutation.mutateAsync({ id, payload }),
-    [updateMutation],
-  );
-
-  const removeUser = useCallback(
-    (id: string) => removeMutation.mutateAsync(id),
-    [removeMutation],
   );
 
   const removeManyUsers = useCallback(
@@ -133,20 +103,14 @@ export function useAdminUserManagementService({
 
     // Mutations
     createUser,
-    updateUser,
-    removeUser,
     removeManyUsers,
     isCreating: createMutation.isPending,
-    isUpdating: updateMutation.isPending,
-    isRemoving: removeMutation.isPending,
     isRemovingMany: removeManyMutation.isPending,
 
     // Raw (acesso avançado)
     listQuery,
     statsQuery,
     createMutation,
-    updateMutation,
-    removeMutation,
     removeManyMutation,
   };
 }

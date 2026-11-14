@@ -16,6 +16,7 @@ interface UseGetEvaluationDetailResult {
 }
 
 const DRAFT_POLL_MS = 1000 * 15;
+const TURN_POLL_MS = 1000 * 10;
 
 // Erro de cliente (404/403…) não melhora tentando de novo — só falha de rede/5xx.
 const retryOnlyServerErrors = (failureCount: number, error: Error) =>
@@ -36,6 +37,8 @@ export function useGetEvaluationDetail(evaluationId: string | undefined): UseGet
       // rascunho de outra pessoa só o vê evoluir por polling (pausa sozinho com a aba em segundo plano).
       refetchInterval: (q) => {
         const bundle = q.state.data?.data;
+        // Apresentação "um projeto por vez": esperando a vez, a tela abre sozinha quando a gestão liberar.
+        if (bundle?.edit?.code === "PRESENTATION_PROJECT_NOT_RELEASED") return TURN_POLL_MS;
         return bundle && bundle.evaluation.status === "in_progress" && !bundle.viewer.isEvaluator ? DRAFT_POLL_MS : false;
       },
     },

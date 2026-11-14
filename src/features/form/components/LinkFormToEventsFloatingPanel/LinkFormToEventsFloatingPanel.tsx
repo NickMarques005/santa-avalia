@@ -6,7 +6,7 @@ import FloatingPanelContent from "@/shared/components/overlay/floating-panel/Flo
 import FloatingPanelFooter from "@/shared/components/overlay/floating-panel/FloatingPanelFooter";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
-import ResourceToolbar from "@/features/events/components/shared/ResourceToolbar";
+import ResourceToolbar from "@/shared/components/composition/toolbar/ResourceToolbar";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import CheckboxRow from "@/shared/components/controls/toggle/checkbox/CheckboxRow";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";

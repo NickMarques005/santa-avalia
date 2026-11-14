@@ -1,0 +1,168 @@
+// Card do projeto: mesmos tokens do ProjectEvaluationGroupCard (aba Avaliações do live).
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #eef0f3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+// Projeto é secundário aqui (o foco é o formulário): cabeçalho menor, fundo cinza claro.
+.projectHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.5rem 0.85rem;
+  background: #f9fafb;
+  border-bottom: 1px solid #e3e5e9;
+}
+
+.thumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #f4f5fa;
+  border: 1.5px solid #ced2d4;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.card:hover .thumb {
+  border-color: #de5151;
+  background: #fff8f9;
+}
+
+.thumbImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbFallback {
+  display: block;
+  width: 55%;
+  height: 55%;
+
+  -webkit-mask-image: var(--fallback-image);
+  mask-image: var(--fallback-image);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+
+  background-image: var(--fallback-image);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #9aa0ab;
+  background-blend-mode: luminosity;
+  transition: background-color 0.25s ease;
+}
+
+.card:hover .thumbFallback {
+  background-color: #de5151;
+}
+
+.projectName {
+  margin: 0;
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #4b5563;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Linhas de formulário: mesmo iconWrap/título da linha do vínculo (EvaluationListItem flat).
+.form {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0.85rem;
+  padding: 0.7rem 0;
+  flex-wrap: wrap;
+
+  & + & {
+    border-top: 1px solid #f1f2f4;
+  }
+
+  &:hover .formIcon {
+    color: #de5151;
+    background: #f8d3d9;
+  }
+
+  &:hover .formTitle {
+    color: #de5151;
+  }
+
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+// Aviso de bloqueio: linha inteira, logo abaixo do formulário.
+.lockWarning {
+  flex-basis: 100%;
+}
+
+@include is-mobile-large-down {
+  .actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+.formIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  color: #5e5b6b;
+  background: #f2f2f2;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+.formInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.formTitle {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #7b7b7d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.formMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: $color-muted;
+}

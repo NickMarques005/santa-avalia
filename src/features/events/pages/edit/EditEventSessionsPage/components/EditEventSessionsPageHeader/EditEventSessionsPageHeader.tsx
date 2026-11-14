@@ -1,5 +1,6 @@
 import React from "react";
 import { LuCalendarCog } from "react-icons/lu";
+import HelpButton from "@/features/documentation/components/HelpButton";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import PageSectionHeader from "@/shared/components/composition/section/PageSectionHeader";
 import EventPermissionGate from "@/features/events/components/EventPermissionGate";
@@ -37,7 +38,12 @@ const EditEventSessionsPageHeader: React.FC<EditEventSessionsPageHeaderProps> = 
       presence={
         <CollaboratorStack otherActors={otherActiveActors} isSelfActive={isSelfActive} />
       }
-      rightContent={actions}
+      rightContent={
+        <>
+          <HelpButton slug="eventos/agendamento" mobileSize="sm" ariaLabel="Ajuda sobre sessões" />
+          {actions}
+        </>
+      }
     />
   );
 };

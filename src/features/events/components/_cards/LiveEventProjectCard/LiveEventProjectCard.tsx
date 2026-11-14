@@ -14,8 +14,11 @@ const LiveEventProjectCard: React.FC<LiveEventProjectCardProps> = ({
   onClick,
   className,
 }) => {
-  const { label: stateLabel, color: stateColor } =
-    LIVE_PROJECT_STATE_CONFIG[project.evaluationState];
+  // null = quem consulta não gerencia nem avalia o projeto: o andamento não é exibido.
+  const stateConfig = project.evaluationState
+    ? LIVE_PROJECT_STATE_CONFIG[project.evaluationState]
+    : null;
+  const stateColor = stateConfig?.color ?? "#9ca3af";
   const hasEvaluations = project.totalEvaluations > 0;
   const progress = hasEvaluations
     ? (project.completedEvaluations / project.totalEvaluations) * 100
@@ -68,7 +71,7 @@ const LiveEventProjectCard: React.FC<LiveEventProjectCardProps> = ({
             <div className={styles.team}>
               <AvatarGroup
                 members={avatarMembers}
-                variant="light"
+                scheme="light"
                 maxVisible={3}
                 size={26}
                 hasLabel={false}
@@ -82,28 +85,34 @@ const LiveEventProjectCard: React.FC<LiveEventProjectCardProps> = ({
           />
         </div>
 
-        <div className={styles.progress}>
-          <div className={styles.progressRow}>
-            <GenericProgressBar
-              progress={progress}
-              height={6}
-              color={stateColor}
-              className={styles.progressBar}
-            />
-            <span className={styles.progressCount}>
-              {hasEvaluations
-                ? `${project.completedEvaluations}/${project.totalEvaluations}`
-                : "—"}
-            </span>
-          </div>
-          <span className={styles.progressCaption}>
-            {hasEvaluations
-              ? "avaliações concluídas"
-              : "nenhum avaliador designado"}
-          </span>
-        </div>
+        {stateConfig ? (
+          <>
+            <div className={styles.progress}>
+              <div className={styles.progressRow}>
+                <GenericProgressBar
+                  progress={progress}
+                  height={6}
+                  color={stateColor}
+                  className={styles.progressBar}
+                />
+                <span className={styles.progressCount}>
+                  {hasEvaluations
+                    ? `${project.completedEvaluations}/${project.totalEvaluations}`
+                    : "—"}
+                </span>
+              </div>
+              <span className={styles.progressCaption}>
+                {hasEvaluations
+                  ? "avaliações concluídas"
+                  : "nenhum avaliador designado"}
+              </span>
+            </div>
 
-        <span className={styles.state}>{stateLabel}</span>
+            <span className={styles.state}>{stateConfig.label}</span>
+          </>
+        ) : (
+          <span className={styles.progressCaption}>Você não avalia este projeto</span>
+        )}
       </div>
     </div>
   );

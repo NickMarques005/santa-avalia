@@ -1,4 +1,4 @@
-import type { Evaluation, EvaluationStatus } from "./evaluation.types";
+import type { Evaluation, EvaluationLockReason, EvaluationStatus } from "./evaluation.types";
 
 // Vínculos "abertos" que o usuário pode avaliar por conta própria (GET events/:id/open-assignments).
 // available = pode começar · scheduled = a sessão ainda não abriu · mine = já tem avaliação ("Continuar") · full = lotado.
@@ -13,6 +13,12 @@ export interface OpenAssignmentForm {
   slotsLeft: number | null;
   evaluationId: string | null;
   evaluationStatus: EvaluationStatus | null;
+  // Bloqueio da minha avaliação (pausa da gestão, revisão do form, projeto retirado) — desativa o "Continuar".
+  lockedAt: string | null;
+  lockReason: EvaluationLockReason | null;
+  // Começou depois do fim da sessão — "Concluída com atraso".
+  startedLate: boolean;
+  discarded: boolean;
   sessionStartsAt: string | null;
   sessionEndsAt: string | null;
 }

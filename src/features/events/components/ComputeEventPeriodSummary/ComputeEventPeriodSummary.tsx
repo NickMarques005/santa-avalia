@@ -40,7 +40,7 @@ const ComputeEventPeriodSummary: React.FC<ComputeEventPeriodSummaryProps> = ({
       {issues.length > 0 && (
         <div className={styles.issuesBox} role="alert" aria-live="polite">
           {issues.map((issue: PeriodValidationIssue, i) => (
-            <HintMessage
+            <HintMessage dismissible={false}
               key={i}
               variant={issue.level === "error" ? "error" : "warning"}
               icon={issue.level === "error" ? MdOutlineNearbyError : PiWarningFill}

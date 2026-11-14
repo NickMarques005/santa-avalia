@@ -36,7 +36,7 @@ const EditEventSettingsPage: React.FC = () => {
             <div
               className={styles.infoWrapper}
             >
-              <InfoMessage
+              <InfoMessage dismissible={false}
                 variant="warning"
                 title="Sem permissão"
                 description="Você não tem permissão para gerenciar as configurações deste evento. Veja abaixo como elas estão configuradas atualmente."

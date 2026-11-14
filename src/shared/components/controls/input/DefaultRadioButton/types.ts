@@ -2,6 +2,8 @@ export interface DefaultRadioButtonProps {
   id?: string;
   checked?: boolean;
   disabled?: boolean;
+  /** Bloqueia a edição sem esmaecer (visualização de respostas). */
+  readOnly?: boolean;
   color?: string;
   size?: number;
   onChange?: (checked: boolean) => void;

@@ -24,7 +24,7 @@ Ao publicar, **seções, perguntas e pontuação ficam travadas**, para não inv
 - **Arquivar** só vale a partir de publicado; encerra novos preenchimentos e preserva as respostas
 - **Restaurar** leva um arquivado de volta a rascunho (nunca direto a publicado)
 
-Despublicar e arquivar não são possíveis enquanto o formulário estiver vinculado a um **projeto publicado**. Arquivar e mover para a lixeira valem apenas para formulários **próprios**; formulários de evento são gerenciados pelo evento.
+Despublicar e arquivar não são possíveis enquanto o formulário estiver vinculado a um **projeto publicado**. Com o evento **em andamento**, formulário publicado não é despublicado: para corrigi-lo, abra uma revisão (veja [Imprevistos durante o Evento](/documentacao/eventos/imprevistos)). Arquivar e mover para a lixeira valem apenas para formulários **próprios**; formulários de evento são gerenciados pelo evento.
 
 ## Encerrado
 

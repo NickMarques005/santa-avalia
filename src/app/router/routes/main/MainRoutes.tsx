@@ -7,6 +7,7 @@ import SupportStructure from "@/features/app/components/SupportStructure";
 import PublicEventRoutes from "./PublicEventRoutes";
 import PublicProjectRoutes from "./PublicProjectRoutes";
 import PublicReportRoutes from "./PublicReportRoutes";
+import PublicEvaluationRoutes from "./PublicEvaluationRoutes";
 import ProfileRoutes from "./ProfileRoutes";
 import DocumentationRoutes from "./DocumentationRoutes";
 import HelpRoutes from "./HelpRoutes";
@@ -48,6 +49,9 @@ const MainRoutes: RouteObject[] = [
           ...ProfileRoutes,
         ],
       },
+
+      // Sem layout — avaliador externo (magic link): página cheia, sem header/menu do app
+      ...PublicEvaluationRoutes,
 
       // Layout de suporte — documentação + ajuda + documentos legais
       {

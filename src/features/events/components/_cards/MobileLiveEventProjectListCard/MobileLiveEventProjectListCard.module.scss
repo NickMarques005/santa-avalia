@@ -16,11 +16,11 @@
     box-shadow 0.2s ease;
 
   &:active {
-    border-color: #99d5cf;
+    border-color: $live-navy-200;
   }
 
   &:focus-visible {
-    outline: 2px solid #0f766e;
+    outline: 2px solid $live-navy-500;
     outline-offset: 2px;
   }
 }
@@ -41,15 +41,15 @@
   }
 }
 
-// mesmo fallback teal do card desktop
+// mesmo fallback azul-marinho do card desktop
 .coverFallback {
   display: flex;
   align-items: center;
   justify-content: center;
   color: rgba(255, 255, 255, 0.85);
   background:
-    radial-gradient(circle at 22% 18%, rgba(94, 234, 212, 0.35), transparent 55%),
-    linear-gradient(135deg, #0f766e 0%, #0e7490 55%, #155e75 100%);
+    radial-gradient(circle at 22% 18%, rgba($live-navy-300, 0.35), transparent 55%),
+    linear-gradient(135deg, $live-navy-400 0%, $live-navy-500 55%, $live-navy-700 100%);
 }
 
 .body {

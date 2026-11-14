@@ -38,10 +38,7 @@ export interface EventRegistrationSettings {
 export interface EventEvaluationSettings {
   // Se true, o nome do avaliador fica oculto para os avaliados e demais participantes
   anonymous?: boolean;
-  // Número total de rodadas de avaliação (padrão: 1)
-  // Cada rodada gera uma nova instância de Evaluation com round: N
-  multipleRounds?: number;
-  // Se true, os feedbacks das avaliações ficam visíveis para o público do evento
+  // "Avaliações públicas": notas individuais, comentários e avaliador (se não anônimo) visíveis ao público após publicar
   feedbackVisibleToPublic?: boolean;
   // "assigned": avaliação de um FormAssignment só é liberada dentro da janela
   // da EventSession designada a ele. "free" (default): designação de sessão
@@ -56,6 +53,8 @@ export interface EventEvaluationSettings {
   outlierThresholdPoints?: number | null;
   // Depois que o evento termina, o avaliador vê a nota e a posição dos projetos que avaliou.
   resultsVisibleToEvaluators?: boolean;
+  /** Escala da nota final no ranking/resultados. null = automática (a comum dos formulários; diferentes ⇒ 0 a 10). */
+  resultMaxScore?: 10 | 100 | null;
 }
 
 // Prazo de avaliação dos projetos do evento e o que acontece depois dele —
@@ -89,16 +88,6 @@ export interface EventFormBuilderSettings {
   defaultAverageScore?: number | null;
   showWeightsToEvaluator?: boolean | null;
   allowGeneralComment?: boolean | null;
-}
-
-// Configurações de feedback e transparência dos resultados
-export interface EventFeedbackSettings {
-  // Habilita o módulo de feedback geral do evento
-  enabled?: boolean;
-  // Se true, participantes externos podem deixar comentários públicos
-  allowPublicComments?: boolean;
-  // Se true, feedbacks ficam anônimos
-  anonymousFeedback?: boolean;
 }
 
 // Configurações de colaboração em tempo real (Yjs/CRDT)
@@ -158,7 +147,6 @@ export interface EventSettings {
   evaluation?: EventEvaluationSettings;
   submissions?: EventSubmissionSettings;
   formBuilder?: EventFormBuilderSettings;
-  feedback?: EventFeedbackSettings;
   collaboration?: EventCollaborationSettings;
   reports?: EventReportsSettings;
 }

@@ -5,6 +5,7 @@ import styles from "./DesktopSidebar.module.scss";
 import { DesktopSidebarProps } from "./types";
 import DesktopSidebarHeader from "./components/DekstopSidebarHeader";
 import { useSidebarControlsBehavior } from "./hooks/useSidebarControlsBehavior";
+import SidebarGlobalSearch from "@/features/search/components/SidebarGlobalSearch";
 import LiveEventsSidebar from "@/features/events/components/LiveEventsSidebarWidget";
 
 const DesktopSidebar = ({
@@ -43,6 +44,8 @@ const DesktopSidebar = ({
           handleToggleSidebarRtl={handleToggleSidebarRtl}
           showControls={showSidebarControls}
         />
+
+        <SidebarGlobalSearch collapsed={!!collapsed} />
         <div className={styles.sidebarDivider} />
 
         <LiveEventsSidebar mode={collapsed ? "compact" : "full"} />

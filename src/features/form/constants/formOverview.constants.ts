@@ -4,9 +4,9 @@ import {
   LuGlobe,
   LuArchive,
   LuFlag,
-  LuUser,
   LuFolderOpen,
 } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import { FormOverviewItem, MyFormScope } from "@/features/form/types/form.item.types";
 import { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
 import { FormStatus } from "../types/form.types";
@@ -131,7 +131,7 @@ export const FORM_TYPE_TAG_LABEL: Record<"event" | "single", string> = {
 
 export const FORM_TYPE_TAG_ICON: Record<"event" | "single", IconType> = {
   event: LuFolderOpen,
-  single: LuUser,
+  single: FaRegUser,
 };
 
 export const FORM_TYPE_TAG_COLOR: Record<"event" | "single", string> = {

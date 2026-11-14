@@ -14,13 +14,12 @@ export interface EventProgressSocketPayload {
 }
 
 // `data` do `event:update` com `resourceType: "evaluation"` (Fase 3a-1): só andamento — nunca respostas,
-// comentário ou nota. Em ações em lote (round_opened, no_show) pode vir uma lista.
+// comentário ou nota. Em ações em lote (no_show) pode vir uma lista.
 export interface EvaluationProgressSocketSummary {
   evaluationId: string;
   evaluatorId: string;
   projectId: string;
   formAssignmentId: string;
-  round: number;
   status: LiveEvaluationSummary["status"];
   // Quantas perguntas já têm resposta (o total vem do formulário).
   answeredCount: number;

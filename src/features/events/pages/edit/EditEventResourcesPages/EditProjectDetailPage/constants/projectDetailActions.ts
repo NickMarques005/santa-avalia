@@ -64,10 +64,11 @@ export function getProjectDetailActions(
 
   if (options?.canEmergencyUnpublish) {
     actions.push({
-      label: "Despublicar de emergência",
+      label: "Retirar do evento (emergência)",
       value: "emergencyUnpublish",
       icon: LuTriangleAlert,
       variant: "danger",
+      description: "Despublica mesmo com avaliações iniciadas. As enviadas continuam contando.",
     });
   }
 

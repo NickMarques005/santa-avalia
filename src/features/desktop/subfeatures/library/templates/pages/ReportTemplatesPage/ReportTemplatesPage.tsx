@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useTemplatesOutlet } from "@/features/desktop/subfeatures/library/templates/components/TemplatesStructure/templatesOutlet";
 import styles from "./ReportTemplatesPage.module.scss";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
@@ -13,12 +14,8 @@ import { useReportTemplateControls } from "./hooks/useReportTemplateControls";
 
 const PAGE_SIZE = 20;
 
-interface ReportTemplatesPageProps {
-  // valor de busca (já debounced) vindo de TemplatesStructure — mesmo padrão de FormTemplatesPage.
-  search?: string;
-}
-
-const ReportTemplatesPage: React.FC<ReportTemplatesPageProps> = ({ search = "" }) => {
+const ReportTemplatesPage: React.FC = () => {
+  const { search } = useTemplatesOutlet();
   const { user } = useUser();
   const isAdmin = user?.role === "administrador";
   const service = useTemplateReportService();

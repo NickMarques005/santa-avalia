@@ -1,7 +1,12 @@
 // scoring-validation.helpers.ts
 import { FormSection } from "@/features/form/types/form.types";
 import { Form } from "@/features/form/types/form.types";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
+import { FormQuestion, isFormQuestion } from "@/features/form/types/form-content.types";
+import {
+  questionHasChoiceWeights,
+  questionHasGridWeights,
+} from "@/features/form/types/form-question-config.types";
+import { withOtherAsOption } from "./rescale";
 import { validateRubricLevels } from "./rubrics";
 import { calculateFormTotalPoints } from "./calculations";
 import { canQuestionHaveWeight } from "./compability";
@@ -332,6 +337,38 @@ export function findManualQuestionsWithoutRubric(
   });
 
   return questionsWithoutRubric;
+}
+
+/**
+ * Questão automática de escolha/grade com peso, mas sem nenhuma opção/célula valendo mais que 0: qualquer resposta
+ * dá 0. O back aplica a mesma regra na publicação (`autoScoringIssues.helper.ts`).
+ */
+export function isAutoQuestionWithoutPoints(question: FormQuestion): boolean {
+  if (!question.weight?.enabled || question.weight.scoringType !== "auto") return false;
+  if (questionHasChoiceWeights(question)) {
+    return !withOtherAsOption(question).some((opt) => opt.weight?.enabled && opt.weight.points > 0);
+  }
+  if (questionHasGridWeights(question)) {
+    return !(question.gridWeights?.enabled && Object.values(question.gridWeights.weights).some((pts) => pts > 0));
+  }
+  return false;
+}
+
+/** Questões automáticas sem pontos (ver `isAutoQuestionWithoutPoints`) das seções com peso. */
+export function findAutoQuestionsWithoutPoints(sections: FormSection[]): QuestionReference[] {
+  return sections
+    .filter((section) => section.weight?.enabled)
+    .flatMap((section) =>
+      section.content
+        .filter(isFormQuestion)
+        .filter(isAutoQuestionWithoutPoints)
+        .map((question) => ({
+          sectionId: section.id,
+          questionId: question.id,
+          sectionTitle: section.title,
+          questionText: question.question,
+        })),
+    );
 }
 
 // VALIDAÇÕES ESPECÍFICAS

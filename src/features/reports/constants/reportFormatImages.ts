@@ -5,8 +5,8 @@ import type { ReportFormatType } from "@/features/reports/types/report.types";
 export const REPORT_FORMAT_IMAGES: Record<ReportFormatType, string> = {
   pdf: images.generic_images.icons.files.pdf.default,
   csv: images.generic_images.icons.files.csv.default,
-  xlsx: images.generic_images.icons.files.xls.default,
-  docx: images.generic_images.icons.files.doc.default,
+  xlsx: images.generic_images.icons.files.xlsx.default,
+  docx: images.generic_images.icons.files.docx.default,
 };
 
 export const REPORT_FORMAT_LABELS: Record<ReportFormatType, string> = {

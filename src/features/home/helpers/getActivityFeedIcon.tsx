@@ -3,10 +3,10 @@ import {
     LuCalendar,
     LuFolder,
     LuClipboardCheck,
-    LuUser,
     LuBell,
     LuActivity,
 } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 
 /**
  * Retorna o ícone correspondente ao tipo de entidade da atividade.
@@ -21,7 +21,7 @@ export function getActivityFeedIcon(entityType?: string): React.ReactNode {
         case "evaluation":
             return <LuClipboardCheck />;
         case "user":
-            return <LuUser />;
+            return <FaRegUser />;
         case "notification":
             return <LuBell />;
         default:

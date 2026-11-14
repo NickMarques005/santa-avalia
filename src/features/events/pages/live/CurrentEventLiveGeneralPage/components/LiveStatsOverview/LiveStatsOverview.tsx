@@ -77,7 +77,7 @@ const LiveStatsOverview: React.FC<LiveStatsOverviewProps> = ({ event }) => {
             <AvatarGroup
               members={onlineMembers.map((member) => ({ id: member.id, name: member.name, avatar: member.avatar }))}
               count={onlineCount}
-              variant="light"
+              scheme="light"
               size={30}
               maxVisible={5}
               hasLabel={false}

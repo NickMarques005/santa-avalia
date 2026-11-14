@@ -23,7 +23,7 @@ Você liga ou desliga cada combinação de categoria e canal.
 |---|---|
 | **Eventos** | Publicação, lembretes, início e encerramento, mudanças de data e status |
 | **Convites e participação** | Convites, pedidos de entrada, mudanças nos membros |
-| **Avaliações** | Atribuições, pendências, reabertura, novas rodadas |
+| **Avaliações** | Atribuições, pendências e reabertura |
 | **Resultados e relatórios** | Resultados publicados, relatórios prontos, feedback |
 | **Tarefas** | Tarefas atribuídas e prazos |
 | **Conta e solicitações** | Segurança, troca de papel, respostas às solicitações (o aviso no app não pode ser desligado) |

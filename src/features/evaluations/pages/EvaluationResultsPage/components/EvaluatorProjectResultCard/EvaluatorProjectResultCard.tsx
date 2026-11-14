@@ -51,7 +51,7 @@ const EvaluatorProjectResultCard: React.FC<EvaluatorProjectResultCardProps> = ({
       {result.perFormScores.length > 0 && (
         <ul className={styles.forms}>
           {result.perFormScores.map((form) => (
-            <li key={`${form.formAssignmentId}-${form.round}`} className={styles.formRow}>
+            <li key={form.formAssignmentId} className={styles.formRow}>
               <span className={styles.formTitle}>{form.formTitle ?? "Formulário"}</span>
               <span className={styles.formScore}>
                 {formatFinalGrade(form.score)} / {form.maxScore}

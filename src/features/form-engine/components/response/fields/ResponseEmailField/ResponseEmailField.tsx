@@ -21,6 +21,7 @@ const ResponseEmailField: React.FC<ResponseEmailFieldProps> = ({
     <div className={clsx(styles.fieldWrapper, className)}>
       <input
         type="email"
+        autoComplete="off"
         id={questionId}
         name={questionId}
         value={value as string}

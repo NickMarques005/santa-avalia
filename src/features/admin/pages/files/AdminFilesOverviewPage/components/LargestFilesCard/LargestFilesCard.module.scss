@@ -1,0 +1,94 @@
+// Lado a lado com a Distribuição, a altura da linha vem só dela: `height: 0` tira este card do
+// cálculo e `min-height: 100%` o estica até a linha. O excesso da lista rola por dentro.
+.frame {
+  display: flex;
+  height: 0;
+  min-height: 100%;
+
+  @include is-laptop-down {
+    height: auto;
+    min-height: 0;
+  }
+}
+
+.card {
+  flex: 1;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  @include thin-scrollbar;
+
+  // Empilhado não há linha para acompanhar, então a lista tem um teto próprio.
+  @include is-laptop-down {
+    max-height: 480px;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid #eef2f8;
+
+  &:first-child {
+    border-top: none;
+  }
+
+  // Mobile: o selo desce para baixo do nome para o caminho não ficar espremido.
+  @include is-mobile-down {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "thumb info menu"
+      "thumb status menu";
+    row-gap: 0.25rem;
+
+    > :first-child {
+      grid-area: thumb;
+    }
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+
+  @include is-mobile-down {
+    grid-area: info;
+  }
+}
+
+.status {
+  @include is-mobile-down {
+    grid-area: status;
+  }
+}
+
+.menu {
+  @include is-mobile-down {
+    grid-area: menu;
+  }
+}
+
+.path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.meta {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}

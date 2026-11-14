@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { LuEye, LuUser } from "react-icons/lu";
+import { LuEye } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import { FaStar } from "react-icons/fa6";
 import { RiFolderOpenFill } from "react-icons/ri";
 import RetractableSidebar from "@/shared/components/overlay/sidebar/RetractableSidebar";
@@ -68,7 +69,7 @@ const PublicProjectSidebar: React.FC<PublicProjectSidebarProps> = ({ project, on
               <div className={styles.memberList}>
                 {members.map((member) => (
                   <div key={member.id} className={styles.memberItem}>
-                    <AvatarWrap src={member.avatarUrl} alt={member.name} icon={LuUser} shape="circle" size={28} />
+                    <AvatarWrap src={member.avatarUrl} alt={member.name} icon={FaRegUser} shape="circle" size={28} />
                     <span>{member.name}</span>
                     {member.isLeader && <span className={styles.leaderTag}>Líder</span>}
                   </div>

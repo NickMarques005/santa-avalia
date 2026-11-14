@@ -3,6 +3,7 @@ import clsx from "clsx";
 import styles from "./ResponseTimeField.module.scss";
 import { ResponseTimeFieldProps } from "./types";
 import StandaloneMuiTimePicker from "@/shared/mui/components/picker/StandaloneMuiTimePicker";
+import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 
 const ResponseTimeField: React.FC<ResponseTimeFieldProps> = ({
   config,
@@ -14,6 +15,7 @@ const ResponseTimeField: React.FC<ResponseTimeFieldProps> = ({
   className,
   themeColor = "blue",
 }) => {
+  const accentColor = getThemeColor(themeColor);
   const timeValue = value as string | undefined;
 
   const handleChange = (newValue: string) => {
@@ -34,7 +36,7 @@ const ResponseTimeField: React.FC<ResponseTimeFieldProps> = ({
         onChange={handleChange}
         placeholder={config.placeholder || "HH:mm"}
         readOnly={readOnly}
-        minutesStep={15}
+        accentColor={accentColor}
         textFieldSx={{
           // Estilos customizados do MUI
           "& .MuiOutlinedInput-root": {
@@ -59,7 +61,7 @@ const ResponseTimeField: React.FC<ResponseTimeFieldProps> = ({
                 ? "#e0e0e0"
                 : showValidation && validationError
                   ? "#d93025"
-                  : "#1976d2",
+                  : accentColor,
               borderWidth: "1px",
             },
 

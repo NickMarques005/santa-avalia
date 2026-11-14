@@ -14,6 +14,7 @@ import {
   appSidebarToolsOptions,
 } from "@/features/app/constants/AppSidebar.options";
 import { useAppSidebar } from "@/features/app/contexts/AppSidebarContext";
+import { useFallbackAnchorRef } from "@/shared/hooks/ui/popover/useFallbackAnchorRef";
 import PublicMenuPopover from "@/shared/components/overlay/popover/PublicMenuPopover";
 import MobileAppHeader from "@/shared/components/navigation/header/MobileAppHeader";
 import useScrollbarWidth from "@/shared/hooks/ui/scroll/useScrollbarWidth";
@@ -62,6 +63,10 @@ const AppLayout: React.FC = () => {
   const accountToggle = toggles["account"];
   const notificationsToggle = toggles["notifications"];
   const publicToggle = toggles["public"];
+  const publicAnchorRef = useFallbackAnchorRef(
+    publicToggle?.triggerRef,
+    accountToggle?.triggerRef,
+  );
   const menuToggle = toggles["menu"];
 
   // Contadores
@@ -174,7 +179,7 @@ const AppLayout: React.FC = () => {
           <PublicMenuPopover
             isOpen={publicToggle.isOpen ?? false}
             onClose={publicToggle.close}
-            triggerRef={publicToggle.triggerRef}
+            triggerRef={publicAnchorRef}
             userRole={user?.role}
             placement={isTabletDown ? "bottom-end" : "right-start"}
           />
@@ -191,6 +196,9 @@ const AppLayout: React.FC = () => {
             avatarUri={user.avatar}
             userRole={user.role}
             username={user.username}
+            onOpenNotifications={notificationsToggle?.open}
+            unreadNotifications={unreadCount}
+            onOpenPublic={publicToggle?.open}
             placement={isTabletDown ? "bottom-end" : "right-start"}
           />
         )}
@@ -201,6 +209,7 @@ const AppLayout: React.FC = () => {
             isOpen={notificationsToggle.isOpen ?? false}
             onClose={notificationsToggle.close}
             triggerRef={notificationsToggle.triggerRef}
+            fallbackTriggerRef={accountToggle?.triggerRef}
             placement={isTabletDown ? "bottom-end" : "right-start"}
             style={{ height: "100vh" }}
           />

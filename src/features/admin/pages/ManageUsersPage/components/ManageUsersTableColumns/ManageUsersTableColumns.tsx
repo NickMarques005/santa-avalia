@@ -45,6 +45,8 @@ type UserActionType = "edit" | "delete" | "select";
 interface ActionsHandlers {
   onEdit?: (user: AppUser) => void;
   onDelete?: (user: AppUser) => void;
+  // Conta do admin logado: sem "Remover" e sem checkbox de seleção.
+  isSelf?: (user: AppUser) => boolean;
   deletingId?: string | null;
   // deletingIds — remoção em massa (loader inline nas rows afetadas)
   deletingIds?: Set<string>;
@@ -88,8 +90,10 @@ export const getManageUsersColumns = (
   const isRowDeleting = (id: string) =>
     actions?.deletingId === id || deletingIds.has(id);
 
+  const isSelf = (user: AppUser) => actions?.isSelf?.(user) ?? false;
+
   // Opções do dropdown de linha — inclui "Selecionar" somente fora do modo de seleção
-  const userRowActions: ActionDropdownOption<UserActionType>[] = [
+  const userRowActions = (user: AppUser): ActionDropdownOption<UserActionType>[] => [
     ...(!selectionMode
       ? [
           {
@@ -101,7 +105,9 @@ export const getManageUsersColumns = (
         ]
       : []),
     { label: "Editar", value: "edit", icon: LuPencilLine, variant: "default" },
-    { label: "Remover", value: "delete", icon: LuTrash2, variant: "danger" },
+    ...(isSelf(user)
+      ? []
+      : [{ label: "Remover", value: "delete" as UserActionType, icon: LuTrash2, variant: "danger" as const }]),
   ];
 
   // Coluna de seleção — incluída no array somente quando selectionMode está ativo,
@@ -136,6 +142,7 @@ export const getManageUsersColumns = (
           <DefaultCheckbox
             checked={isChecked}
             onChange={() => actions?.onToggleSelect?.(row.id)}
+            disabled={isSelf(row)}
             size={18}
             ariaLabel={`Selecionar ${row.name}`}
           />
@@ -172,7 +179,7 @@ export const getManageUsersColumns = (
               <BaseLoader color={"#515866"} size={18} />
             ) : (
               <ActionDropdown
-                actions={userRowActions}
+                actions={userRowActions(row)}
                 onSelect={(value) => {
                   if (value === "select") actions?.onEnterSelectionMode?.();
                   if (value === "edit") actions?.onEdit?.(row);
@@ -206,15 +213,17 @@ export const getManageUsersColumns = (
             disabled={isDeleting}
             onClick={() => actions?.onEdit?.(row)}
           />
-          <IconToggleButton
-            icon={LuTrash2}
-            iconSize={16}
-            ariaLabel={`Remover ${row.name}`}
-            variant="ghost"
-            scheme="neutral"
-            isLoading={isDeleting}
-            onClick={() => actions?.onDelete?.(row)}
-          />
+          {!isSelf(row) && (
+            <IconToggleButton
+              icon={LuTrash2}
+              iconSize={16}
+              ariaLabel={`Remover ${row.name}`}
+              variant="ghost"
+              scheme="neutral"
+              isLoading={isDeleting}
+              onClick={() => actions?.onDelete?.(row)}
+            />
+          )}
         </div>
       );
     },

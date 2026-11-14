@@ -16,8 +16,8 @@ import {
 import {
   SettingEvaluationAnonymous,
   SettingEvaluationFeedbackPublic,
-  SettingEvaluationMultipleRounds,
   SettingEvaluationResultsVisible,
+  SettingEvaluationResultScale,
   SettingEvaluationConsolidationMethod,
   SettingEvaluationOutlierThreshold,
 } from "../components/SettingsViews/atoms/evaluation.atoms";
@@ -189,10 +189,10 @@ export const SETTINGS_SEARCH_REGISTRY: SettingSearchEntry[] = [
   },
   {
     id: "evaluation.feedbackVisibleToPublic",
-    label: "Feedback público",
+    label: "Avaliações públicas",
     section: "Avaliação",
     view: SETTINGS_VIEWS.EVALUATION,
-    keywords: ["feedback", "público", "visível", "resultado"],
+    keywords: ["feedback", "comentário", "avaliações", "nota", "público", "visível", "resultado"],
     component: SettingEvaluationFeedbackPublic,
   },
   {
@@ -204,12 +204,12 @@ export const SETTINGS_SEARCH_REGISTRY: SettingSearchEntry[] = [
     component: SettingEvaluationResultsVisible,
   },
   {
-    id: "evaluation.multipleRounds",
-    label: "Rodadas de avaliação",
+    id: "evaluation.resultMaxScore",
+    label: "Escala da nota final",
     section: "Avaliação",
     view: SETTINGS_VIEWS.EVALUATION,
-    keywords: ["rodada", "round", "etapa", "ciclo"],
-    component: SettingEvaluationMultipleRounds,
+    keywords: ["escala", "nota máxima", "ranking", "resultado", "0 a 10", "0 a 100", "porcentagem"],
+    component: SettingEvaluationResultScale,
   },
   {
     id: "evaluation.consolidationMethod",

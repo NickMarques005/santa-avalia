@@ -2,7 +2,8 @@ import { InputHTMLAttributes } from "react";
 
 export type InputFontSize = "xs" | "sm" | "md" | "lg" | "xl";
 
-export type InputVariant = "default" | "outlined" | "filled";
+/** `dark`: fundo translúcido para superfícies escuras (ex.: sidebars). */
+export type InputVariant = "default" | "outlined" | "filled" | "dark";
 
 export type SearchInputFieldProps = {
   value: string;

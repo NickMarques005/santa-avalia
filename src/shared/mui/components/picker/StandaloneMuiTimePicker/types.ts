@@ -10,4 +10,6 @@ export interface StandaloneMuiTimePickerProps {
   minutesStep?: number;
   textFieldSx?: SxProps<Theme>;
   className?: string;
+  // Cor de destaque (input focado + popup) no lugar do vermelho do app — ex.: themeColor do formulário.
+  accentColor?: string;
 }

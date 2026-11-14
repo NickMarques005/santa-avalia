@@ -24,7 +24,7 @@ export interface GeneralTemplateBase {
   visibility: TemplateVisibility;
   // Independente de visibility — quando true, qualquer usuário com acesso de
   // visualização também pode editar o template original (modo colaborativo,
-  // desligado por padrão). Sem UI dedicada nesta rodada.
+  // desligado por padrão). Sem UI dedicada por enquanto.
   isEditableByOthers: boolean;
   tags?: string[];
   // Sempre calculado/incrementado no backend na aplicação do template, nunca

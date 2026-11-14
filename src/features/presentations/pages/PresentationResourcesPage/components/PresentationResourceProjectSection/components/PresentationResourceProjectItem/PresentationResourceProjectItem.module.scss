@@ -1,0 +1,163 @@
+// Container: as ações se reorganizam pela largura do card, não da tela.
+.project {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem 0.85rem;
+  background: #fff;
+  border: 1px solid #ece7e8;
+  border-radius: 12px;
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.name {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1f2937;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.warning {
+  flex-shrink: 0;
+}
+
+// Status + integrantes + aviso de "sem formulário": ficam aqui para o nome usar a largura toda.
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+  font-size: 0.76rem;
+  color: #6b7280;
+}
+
+.members {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.wideOnly {
+  display: inline-flex;
+}
+
+.narrowOnly {
+  display: none;
+}
+
+// Rodapé do card: formulários vinculados, separado dos dados do projeto.
+.forms {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed #ece7e8;
+}
+
+.formChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.78rem;
+  color: #374151;
+  background: #f4f1f2;
+  border-radius: 999px;
+}
+
+// Versão da biblioteca mudou depois do vínculo.
+.formChipOutdated {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.chipSync {
+  display: inline-flex;
+  padding: 0;
+  color: #b45309;
+  cursor: pointer;
+  background: none;
+  border: none;
+
+  &:hover:not(:disabled) {
+    color: #78350f;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+.chipRemove {
+  display: inline-flex;
+  padding: 0;
+  color: #6b7280;
+  cursor: pointer;
+  background: none;
+  border: none;
+
+  &:hover {
+    color: #b91c1c;
+  }
+}
+
+@include is-mobile-large-down {
+  .project {
+    gap: 0.55rem;
+    padding: 0.7rem 0.75rem;
+  }
+
+  // Menu no topo, alinhado à primeira linha do nome (que pode quebrar em duas).
+  .main {
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .name {
+    font-size: 0.88rem;
+  }
+
+  .forms {
+    padding-top: 0.5rem;
+  }
+}
+
+// Card estreito: Editar entra no menu de ações para sobrar espaço ao nome.
+@container (max-width: 479px) {
+  .wideOnly {
+    display: none;
+  }
+
+  .narrowOnly {
+    display: inline-flex;
+  }
+}

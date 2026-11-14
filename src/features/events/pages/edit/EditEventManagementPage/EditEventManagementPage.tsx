@@ -1,4 +1,5 @@
 import React from "react";
+import HelpButton from "@/features/documentation/components/HelpButton";
 import clsx from "clsx";
 import pageStyles from "../EditEventPages.module.scss";
 import styles from "./EditEventManagementPage.module.scss";
@@ -96,7 +97,7 @@ const EditEventManagementPage: React.FC = () => {
       <EventPermissionGate
         require="hasAnyManagementAccess"
         fallback={
-          <InfoMessage
+          <InfoMessage dismissible={false}
             variant="warning"
             title="Sem permissão"
             description="Você não tem permissão para executar ações de gestão neste evento."
@@ -110,6 +111,12 @@ const EditEventManagementPage: React.FC = () => {
                 <LuSettings2 size={18} />
               </span>
               <h2 className={styles.sectionTitle}>Ações Gerais</h2>
+              <HelpButton
+                slug="eventos/gestao"
+                size="sm"
+                className={styles.sectionHelp}
+                ariaLabel="Ajuda sobre a gestão do evento"
+              />
             </div>
 
             <div className={styles.cardsColumn}>

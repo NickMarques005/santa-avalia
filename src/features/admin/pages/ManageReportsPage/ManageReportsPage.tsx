@@ -2,10 +2,11 @@ import React, { useMemo } from "react";
 import { LuCircleCheck, LuFileText, LuTrash2, LuTriangleAlert, LuUnlink } from "react-icons/lu";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
-import ReportShareLinkFloatingPanel from "@/features/reports/components/ReportShareLinkFloatingPanel";
 import AdminManageHeader from "@/features/admin/components/AdminManageHeader";
 import AdminReportsViewRenderer from "@/features/admin/components/AdminReportsViewRenderer";
 import { useAdminReportSelection } from "@/features/admin/hooks/useAdminReportSelection";
+import { useAdminReportCardActions } from "@/features/admin/hooks/useAdminReportCardActions";
+import AdminReportActionPanels from "@/features/admin/components/AdminReportActionPanels";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { textHighlight } from "@/shared/utils/string/textHighlight";
 import useAdminReportBehavior, { PAGE_SIZE } from "./hooks/useAdminReportBehavior";
@@ -13,7 +14,7 @@ import useAdminReportManagementActions from "./hooks/useAdminReportManagementAct
 import ManageReportsControls from "./components/ManageReportsControls";
 import ManageReportsOverview from "./components/ManageReportsOverview";
 import ManageReportsTable from "./components/ManageReportsTable";
-import ReportDetailsFloatingPanel from "./components/ReportDetailsFloatingPanel";
+import NoReportsFoundFallback from "./components/NoReportsFoundFallback";
 import ReportsAttentionBanner from "./components/ReportsAttentionBanner";
 import {
   getManageReportsColumns,
@@ -35,30 +36,29 @@ const ManageReportsPage: React.FC = () => {
     isListLoading,
     isListFetching,
     isStatsLoading,
-    removeReport,
     removeManyReports,
     revokeManyShares,
-    retryReport,
   } = useAdminReportBehavior();
 
   const selection = useAdminReportSelection();
 
+  const cardActions = useAdminReportCardActions();
   const actions = useAdminReportManagementActions({
-    removeReport,
     removeManyReports,
     revokeManyShares,
-    retryReport,
     onTrashedMany: () => selection.clearSelection(),
   });
 
-  const { detailsPanel, trashPanel, bulkTrashPanel, bulkRevokePanel } = actions;
+  const { bulkTrashPanel, bulkRevokePanel } = actions;
+  const { handleCardAction } = cardActions;
+  const trashingId = cardActions.trash.trashingId;
 
   const pendingIds = useMemo(() => {
     const ids = new Set<string>(actions.trashingIds);
-    if (actions.trashingId) ids.add(actions.trashingId);
-    if (actions.retryingId) ids.add(actions.retryingId);
+    if (trashingId) ids.add(trashingId);
+    if (cardActions.retryingId) ids.add(cardActions.retryingId);
     return ids;
-  }, [actions.trashingIds, actions.trashingId, actions.retryingId]);
+  }, [actions.trashingIds, trashingId, cardActions.retryingId]);
 
   const viewMode = filters.viewToggleControls.selected ?? "table";
   const isTableView = viewMode === "table";
@@ -68,12 +68,12 @@ const ManageReportsPage: React.FC = () => {
   const selectedIds = Array.from(selection.selection.selectedIds);
   const isLoading = isListLoading || isListFetching;
 
-  const handleRowClick = (report: AdminReportCardReport) => actions.handleCardAction("view", report);
+  const handleRowClick = (report: AdminReportCardReport) => handleCardAction("view", report);
 
   const columns = useMemo(
     () =>
       getManageReportsColumns({
-        onAction: actions.handleCardAction,
+        onAction: handleCardAction,
         isTabletDown,
         selectionMode: isTableView,
         selectedIds: selection.selection.selectedIds,
@@ -83,10 +83,8 @@ const ManageReportsPage: React.FC = () => {
         pendingIds,
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [actions.handleCardAction, isTabletDown, isTableView, selection.selection.selectedIds, reports, pendingIds],
+    [handleCardAction, isTabletDown, isTableView, selection.selection.selectedIds, reports, pendingIds],
   );
-
-  const trashTargetTitle = trashPanel.payload?.title ?? "este relatório";
 
   return (
     <>
@@ -155,38 +153,17 @@ const ManageReportsPage: React.FC = () => {
                 selectedIds={selection.selection.selectedIds}
                 pendingIds={pendingIds}
                 onToggleSelect={selection.selection.toggle}
-                onAction={actions.handleCardAction}
+                onAction={handleCardAction}
+                emptyComponent={
+                  <NoReportsFoundFallback isFilterActive={filters.isFilterActive} onClearFilters={filters.resetFilters} />
+                }
               />
             )}
           </div>
         </div>
       </ScreenFrame>
 
-      <ReportDetailsFloatingPanel
-        isOpen={detailsPanel.isOpen}
-        onClose={detailsPanel.close}
-        report={detailsPanel.payload?.report}
-        initialTab={detailsPanel.payload?.tab}
-        onAction={actions.handleCardAction}
-      />
-
-      <ReportShareLinkFloatingPanel {...actions.sharePanelProps} />
-
-      <ConfirmationFloatingPanel
-        isOpen={trashPanel.isOpen}
-        onClose={trashPanel.close}
-        onConfirm={actions.handleConfirmTrash}
-        title="Mover relatório para a lixeira"
-        description={textHighlight(
-          `Mover "${trashTargetTitle}" para a lixeira? Os links de compartilhamento deixam de funcionar, e o relatório poderá ser restaurado em até 30 dias.`,
-          [trashTargetTitle],
-        )}
-        confirmText="Mover para lixeira"
-        cancelText="Cancelar"
-        danger
-        icon={LuTrash2}
-        iconSize={32}
-      />
+      <AdminReportActionPanels actions={cardActions} />
 
       <ConfirmationFloatingPanel
         isOpen={bulkTrashPanel.isOpen}

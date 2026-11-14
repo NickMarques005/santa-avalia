@@ -18,6 +18,7 @@ import { useResponseFormCleaning } from "@/app/contexts/local/response-form/Resp
 import { useSubmitWithScoring } from "@/app/contexts/local/response-form/SubmitWithScoringContext";
 import { useSubmitConfirmation } from "@/app/contexts/local/response-form/SubmitConfirmationContext";
 import { countQuestionProgress } from "@/shared/lib/validation/response-form-validation";
+import { parseManualFinalGrade } from "@/shared/lib/scoring/gradeMode";
 import { FinalGradeField } from "@/features/evaluations/components/_shared/FinalGradeField";
 import { useResponseAppFormNavigation } from "@/shared/hooks/app-form/useResponseAppFormNavigation";
 import useEvaluationNavigation from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
@@ -28,8 +29,14 @@ import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-pane
 import { GeneralCommentField } from "@/features/evaluations/components/_shared/GeneralCommentField";
 import JustificationFloatingPanel from "@/features/form-builder/components/PreviewPanelsGroup/panels/JustificationFloatingPanel";
 import { GrSend } from "react-icons/gr";
-import { LuChartColumn, LuTrash2 } from "react-icons/lu";
+import { LuArrowLeft, LuChartColumn, LuTrash2, LuUndo2, LuUserX } from "react-icons/lu";
+import Button from "@/shared/components/controls/toggle/button/Button";
+import { useSelfNoShow } from "@/features/evaluations/hooks/useSelfNoShow";
+import { buildEventEvaluationsPath } from "@/features/evaluations/helpers/eventEvaluationsPath.helper";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
+import { presentationPath } from "@/features/presentations/constants/presentationPaths";
+import PresentationRevisionBanner from "@/features/presentations/components/PresentationRevisionBanner/PresentationRevisionBanner";
 
 interface MakeEvaluationFormProps {
   bundle: EvaluationDetailBundle;
@@ -37,12 +44,22 @@ interface MakeEvaluationFormProps {
 
 const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
   const { evaluation, form } = bundle;
+  // Apresentação: sem resultado consolidado por enquanto e a saída volta para a página da apresentação.
+  const presentation = bundle.presentation ?? null;
+  const { navigateTo } = useNavigationHelper();
   const pageContentRef = useRef<HTMLDivElement>(null);
 
   const { navigateToViewEvaluation, navigateToEvaluationResults } =
     useEvaluationNavigation();
 
-  const { isLocked, lockReason, lockTitle } = useEvaluationLock();
+  const { isLocked, lockReason, lockTitle, canRevise } = useEvaluationLock();
+  // Apresentação com "revisar após enviar": a enviada não mostra o aviso de bloqueio, e sim o banner de revisão.
+  const revisionEnabled = !!presentation && !!bundle.revision?.enabled;
+  const selfNoShow = useSelfNoShow(bundle);
+  // Antes de começar a responder é a hora de perceber a ausência do grupo: o aviso fica no topo. Depois, a opção
+  // continua no menu do header (EvaluationManageMenu).
+  const showNoShowPrompt =
+    selfNoShow.canMark && (evaluation.status === "available" || evaluation.status === "overdue");
 
   const { responses, updateResponse } = useResponseFormData();
   const { scoringData, updateScoringData } = useResponseScoringData();
@@ -74,8 +91,17 @@ const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
     cancelSubmitJustification,
     handleStartFormSubmission,
     gradeMode,
+    maxScore,
+    manualFinalGrade,
     validateManualFinalGrade,
   } = useSubmitWithScoring();
+
+  // Nota digitada no painel de conclusão (modo manual) — vai pra tela de sucesso no lugar da pontuação calculada.
+  const parsedFinalGrade =
+    gradeMode === "manual" ? parseManualFinalGrade(manualFinalGrade, maxScore) : null;
+  const manualFinalGradeData = parsedFinalGrade?.ok
+    ? { value: parsedFinalGrade.value, max: maxScore }
+    : undefined;
 
   const submitConfirmation = useSubmitConfirmation();
 
@@ -97,6 +123,14 @@ const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
     if (!needsJustification) {
       await submitWithoutJustification();
     }
+  };
+
+  // Volta pra lista das minhas avaliações do evento (live ou Recursos, ver buildEventEvaluationsPath); apresentação
+  // volta pra página dela; sem evento (não deveria acontecer), cai na visualização da avaliação.
+  const handleBackToEvaluations = () => {
+    if (presentation) return navigateTo(presentationPath(presentation.id));
+    if (!bundle.event) return navigateToViewEvaluation(evaluation.id);
+    return navigateTo(buildEventEvaluationsPath(bundle.event, true));
   };
 
   const questionNumberingConfig = questionNumbering.isEnabled
@@ -130,15 +164,28 @@ const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
         ref={pageContentRef}
         className={clsx(styles.content, "theme-canvas-bg")}
       >
-        {isLocked && lockReason && !isSubmitSuccess && (
+        {!isSubmitSuccess && <PresentationRevisionBanner className={styles.lockBanner} />}
+        {isLocked && lockReason && !isSubmitSuccess && !canRevise && (
           <div className={styles.lockBanner}>
-            <InfoMessage
+            <InfoMessage dismissible={false}
               variant="warning"
               title={lockTitle ?? "Avaliação bloqueada"}
               description={lockReason}
               compact
             />
-            {evaluation.status === "completed" && (
+            {selfNoShow.canUndo && (
+              <Button
+                variant="outline"
+                scheme="neutral"
+                size="sm"
+                leftIcon={LuUndo2}
+                loading={selfNoShow.isPending}
+                onClick={() => void selfNoShow.undoNoShow()}
+              >
+                O grupo chegou? Voltar a avaliar
+              </Button>
+            )}
+            {evaluation.status === "completed" && !presentation && (
               <ButtonLink
                 to={CompleteEvaluationsPaths.EVALUATION_RESULTS.replace(
                   ":evaluationId",
@@ -152,6 +199,39 @@ const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
                 Ver resultados
               </ButtonLink>
             )}
+          </div>
+        )}
+        {showNoShowPrompt && !isSubmitSuccess && (
+          <div className={styles.lockBanner}>
+            <InfoMessage
+              variant="default"
+              title="O grupo não compareceu?"
+              description="Se o grupo do projeto não veio apresentar, marque aqui: sua avaliação é encerrada e a organização é avisada. Dá para desfazer até o fim da sessão."
+              compact
+            />
+            <Button
+              variant="outline"
+              scheme="danger"
+              size="sm"
+              leftIcon={LuUserX}
+              disabled={selfNoShow.isPending}
+              onClick={() => void selfNoShow.markNoShow()}
+            >
+              Marcar não compareceu
+            </Button>
+          </div>
+        )}
+        {/* Reaberta pela organização: as respostas ficaram; a nota só volta a contar depois do novo envio. */}
+        {!isLocked && evaluation.reopenedAt && evaluation.status === "in_progress" && !isSubmitSuccess && (
+          <div className={styles.lockBanner}>
+            <InfoMessage dismissible={false}
+              variant="default"
+              title="Avaliação reaberta pela organização"
+              description={`Suas respostas foram mantidas — revise e envie de novo para a nota voltar a contar.${
+                evaluation.reopenReason ? ` Motivo: ${evaluation.reopenReason}` : ""
+              }`}
+              compact
+            />
           </div>
         )}
         <FormResponseRenderer
@@ -171,9 +251,15 @@ const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
           sectionNavigation={finalSectionNavigation}
           isSubmitSuccess={isSubmitSuccess}
           successTitle="Avaliação enviada com sucesso!"
-          successDescription="Sua avaliação foi registrada e não pode mais ser editada. Enviou algo errado? Peça à organização do evento para reabri-la."
-          exitFormLabel="Sair da Avaliação"
-          onExitForm={() => navigateToViewEvaluation(evaluation.id)}
+          successDescription={
+            revisionEnabled
+              ? "Sua avaliação foi registrada. Você pode revisá-la e reenviar até a apresentação encerrar."
+              : `Sua avaliação foi registrada e não pode mais ser editada. Enviou algo errado? Peça à organização ${presentation ? "da apresentação" : "do evento"} para reabri-la.`
+          }
+          exitFormLabel={presentation ? "Voltar à apresentação" : "Voltar às avaliações"}
+          exitFormIcon={LuArrowLeft}
+          onExitForm={handleBackToEvaluations}
+          onViewResponse={() => navigateToViewEvaluation(evaluation.id)}
           scoringEnabled={scoringEnabled}
           showWeightsToEvaluator={showWeightsToEvaluator}
           getQuestionScore={getQuestionScore}
@@ -182,11 +268,13 @@ const MakeEvaluationForm: React.FC<MakeEvaluationFormProps> = ({ bundle }) => {
           showValidation={hasValidationErrors}
           validationErrors={validationErrors}
           validationErrorMap={validationErrorMap}
-          onSeeResultsClick={() => navigateToEvaluationResults(evaluation.id)}
+          onSeeResultsClick={presentation ? undefined : () => navigateToEvaluationResults(evaluation.id)}
           scoreResult={scoreResult}
+          manualFinalGrade={manualFinalGradeData}
         />
       </div>
 
+      {selfNoShow.dialogs}
       {!isLocked && (
         <EvaluationFooterBar
           evaluatorName={

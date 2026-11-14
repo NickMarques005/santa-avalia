@@ -48,7 +48,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #0f6076;
+  color: $live-navy-500;
   background: #ccdcfb;
 }
 
@@ -92,7 +92,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1;
-  color: #0f6076;
+  color: $live-navy-500;
   background: #dce6fb;
   border-radius: 999px;
   transition: background 0.15s ease;

@@ -13,4 +13,12 @@ export interface AccountMenuPopoverProps {
   username?: string;
   style?: React.CSSProperties | undefined;
   placement?: Placement;
+  /**
+   * Atalhos para o que o header mobile esconde (≤ mobileMedium). Cada item só
+   * aparece se o handler vier e nesse breakpoint.
+   */
+  onOpenNotifications?: () => void;
+  unreadNotifications?: number;
+  onOpenExplore?: () => void;
+  onOpenPublic?: () => void;
 }

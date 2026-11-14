@@ -17,6 +17,8 @@ export interface AlertMessageProps {
   // de agendamento, em vez do LuInfo genérico).
   icon?: IconType;
   iconSize?: number;
+  // Botões/links abaixo do texto (ex.: "Tornar públicas", "Abrir configurações").
+  actions?: ReactNode;
   dismissible?: boolean;
   onDismiss?: () => void;
 }

@@ -32,7 +32,7 @@ const getStatusClass = (status?: string) =>
 
 const MobileUserDetailsFloatingPanel: React.FC<
   MobileUserDetailsFloatingPanelProps
-> = ({ isOpen, onClose, user, onEdit, onDelete, deletingId }) => {
+> = ({ isOpen, onClose, user, onEdit, onDelete, deletingId, canDelete = true }) => {
   if (!user) return null;
 
   const isDeleting = deletingId === user.id;
@@ -138,22 +138,24 @@ const MobileUserDetailsFloatingPanel: React.FC<
           >
             Editar
           </Button>
-          <Button
-            type="button"
-            variant="filled"
-            scheme="danger"
-            size="md"
-            radius="pill"
-            leftIcon={LuTrash2}
-            loading={isDeleting}
-            loadingText="Removendo..."
-            onClick={() => {
-              onDelete(user);
-              onClose();
-            }}
-          >
-            Remover
-          </Button>
+          {canDelete && (
+            <Button
+              type="button"
+              variant="filled"
+              scheme="danger"
+              size="md"
+              radius="pill"
+              leftIcon={LuTrash2}
+              loading={isDeleting}
+              loadingText="Removendo..."
+              onClick={() => {
+                onDelete(user);
+                onClose();
+              }}
+            >
+              Remover
+            </Button>
+          )}
         </div>
       </div>
     </BaseFloatingPanel>

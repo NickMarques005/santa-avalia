@@ -11,8 +11,16 @@ const EventNextActionSection: React.FC<EventNextActionSectionProps> = ({
   event,
 }) => {
   const titleId = useId();
-  const { icon: Icon, tone, title, description, cta, pendingsTitle, pendings } =
-    useEventNextAction(event);
+  const {
+    icon: Icon,
+    tone,
+    title,
+    description,
+    highlights,
+    cta,
+    pendingsTitle,
+    pendings,
+  } = useEventNextAction(event);
 
   return (
     <section
@@ -34,6 +42,26 @@ const EventNextActionSection: React.FC<EventNextActionSectionProps> = ({
         <p className={styles.description}>{description}</p>
       </div>
 
+      {highlights.length > 0 && (
+        <ul className={styles.highlights}>
+          {highlights.map(({ id, icon: HighlightIcon, label, value }) => (
+            <li key={id} className={styles.highlight}>
+              <span className={styles.highlightIcon} aria-hidden="true">
+                <HighlightIcon size={16} />
+              </span>
+              <span className={styles.highlightLabel}>{label}</span>
+              <span className={styles.highlightValue} title={value}>
+                {value}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {pendings.length > 0 && (
+        <NextActionPendingList title={pendingsTitle} pendings={pendings} />
+      )}
+
       {cta && (
         <div className={styles.cta} title={cta.disabled ? cta.disabledReason : undefined}>
           <Button
@@ -48,12 +76,6 @@ const EventNextActionSection: React.FC<EventNextActionSectionProps> = ({
           >
             {cta.label}
           </Button>
-        </div>
-      )}
-
-      {pendings.length > 0 && (
-        <div className={styles.pendings}>
-          <NextActionPendingList title={pendingsTitle} pendings={pendings} />
         </div>
       )}
     </section>

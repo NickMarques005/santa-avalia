@@ -5,7 +5,7 @@ import {
   EventActivityKind,
 } from "@/features/activities/types/activity.types";
 import { getActivityIconInfo } from "@/features/activities/constants/activity.map.icons";
-import ActivityMessage from "@/features/activities/components/ActivityMessage";
+import MarkupText from "@shared/components/display/text/MarkupText";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import styles from "./RecentFormActivityItem.module.scss";
 
@@ -53,11 +53,11 @@ const RecentFormActivityItem: React.FC<RecentFormActivityItemProps> = ({
 
       <div className={styles.info}>
         <span className={styles.message}>
-          <strong>{activity.actor?.name}</strong> <ActivityMessage message={activity.message} />
-          <span className={styles.entityLabel}> {activity.entity.label}</span>
+          <MarkupText message={activity.message} />
         </span>
 
         <span className={styles.time}>
+          {activity.actor?.name && <>{activity.actor.name} · </>}
           {formatRelativeTimeFromNow(activity.createdAt)}
         </span>
       </div>

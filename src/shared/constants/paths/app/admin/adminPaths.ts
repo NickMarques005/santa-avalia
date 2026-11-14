@@ -37,8 +37,19 @@ export const CompleteAdminPaths: Record<AdminPathsKey, string> = Object.fromEntr
   })
 ) as Record<AdminPathsKey, string>;
 
-// Logs viraram uma aba da página Sistema.
-export const ADMIN_SYSTEM_LOGS_PATH = `${CompleteAdminPaths.SYSTEM}?aba=logs`;
+// Cada aba de Sistema e Arquivos é uma sub-rota; a raiz da página redireciona para a primeira.
+export const AdminSystemPaths = {
+  HEALTH: "saude",
+  LOGS: "logs",
+} as const;
+
+export const AdminFilesPaths = {
+  OVERVIEW: "visao-geral",
+  BROWSE: "navegar",
+  ORPHANS: "sem-uso",
+} as const;
+
+export const ADMIN_SYSTEM_LOGS_PATH = `${CompleteAdminPaths.SYSTEM}/${AdminSystemPaths.LOGS}`;
 
 type ManageUserSubKey = keyof typeof AdminManageUserPaths;
 const baseManageUsers = `${BASE_APP_PATH}/${ROOT}/${AdminPaths.MANAGE_USERS}`;
@@ -69,3 +80,4 @@ export const CompleteAdminManageReportPaths: Record<ManageReportSubKey, string> 
     return [key, `${baseManageReports}/${value}`];
   })
 ) as Record<ManageReportSubKey, string>;
+

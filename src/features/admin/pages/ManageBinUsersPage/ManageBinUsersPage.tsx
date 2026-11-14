@@ -79,18 +79,8 @@ const ManageBinUsersPage: React.FC = () => {
     permanentDelete,
     permanentDeleteMany,
     emptyBin,
-    onRestored: (id) => console.log("usuário restaurado:", id),
-    onRestoredMany: (ids) => {
-      binSelection.clearSelection();
-      console.log("usuários restaurados:", ids);
-    },
-    onRestoredAll: () => console.log("todos restaurados"),
-    onDeleted: (id) => console.log("excluído permanentemente:", id),
-    onDeletedMany: (ids) => {
-      binSelection.clearSelection();
-      console.log("excluídos permanentemente:", ids);
-    },
-    onEmptied: () => console.log("lixeira esvaziada"),
+    onRestoredMany: () => binSelection.clearSelection(),
+    onDeletedMany: () => binSelection.clearSelection(),
   });
 
   const columnVisibilityModel = useMemo(

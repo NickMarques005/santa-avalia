@@ -99,6 +99,13 @@ export interface FormStructure {
 }
 
 // Formulário completo (persisted)
+export interface FormRevisionState {
+  startedAt: string;
+  startedById?: string | null;
+  // As avaliações abertas do form foram pausadas (respostas bloqueadas) ao abrir a revisão.
+  pauseResponses: boolean;
+}
+
 export interface Form extends FormStructure {
   id: string;
   type: FormType;
@@ -118,6 +125,10 @@ export interface Form extends FormStructure {
   createdAt: string;
   updatedAt?: string;
   status: FormStatus;
+  // Revisão do form PUBLICADO (edição durante o evento): `revision` sobe a cada revisão publicada (0 = nunca
+  // revisado); `revisionState` = há uma revisão aberta (o rascunho em si vem de GET …/revision).
+  revision?: number;
+  revisionState?: FormRevisionState | null;
   // Link de visualização somente-leitura — só usado quando `type:"single"`.
   // Ver `progress/rdns/RDN - prompt-single-form-view-link.md` e
   // `progress/RDN-3M-form-builder-backend-requests.md` §6.

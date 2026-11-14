@@ -11,15 +11,21 @@ import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import EventResultsRanking from "./components/EventResultsRanking";
 import EventEvaluationsSection from "./components/EventEvaluationsSection";
 import DiscardEvaluationPanel from "./components/DiscardEvaluationPanel";
+import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
+import { ReopenEvaluationPanel } from "@/features/evaluations/components/_shared/ReopenEvaluationPanel";
 import { useEventEvaluationControls } from "./hooks/useEventEvaluationControls";
 import { useEventEvaluationList } from "./hooks/useEventEvaluationList";
 import { useEventEvaluationStats } from "./hooks/useEventEvaluationStats";
 import { useEventEvaluationActions } from "./hooks/useEventEvaluationActions";
+import { FaRegUser } from "react-icons/fa";
+import ExternalEvaluatorsSection from "@/features/external-evaluation/components/ExternalEvaluatorsSection";
+import { useCurrentEventPhase } from "@/features/events/hooks/useCurrentEventPhase";
 import styles from "./EditEvaluationResourcePage.module.scss";
 
 const EditEvaluationResourcePage: React.FC = () => {
   const { currentEvent } = useCurrentEditEvent();
   const eventId = currentEvent?.event?.id ?? null;
+  const { isClosed } = useCurrentEventPhase();
 
   const {
     searchControls,
@@ -30,6 +36,8 @@ const EditEvaluationResourcePage: React.FC = () => {
     sorterControls,
     viewToggleControls,
     isFilterActive,
+    onlyMine,
+    clearOnlyMine,
   } = useEventEvaluationControls();
 
   const [paginationModel, setPaginationModel] = useState<GridPaginationModel>({ page: 0, pageSize: 10 });
@@ -44,6 +52,7 @@ const EditEvaluationResourcePage: React.FC = () => {
     projectFilterControls.selected,
     evaluatorFilterControls.selected,
     sorterControls.selected,
+    onlyMine,
   ]);
 
   // Grid usa cards maiores que a lista — trava o pageSize num teto menor (ver GRID_VIEW_MAX_PAGE_SIZE).
@@ -54,7 +63,7 @@ const EditEvaluationResourcePage: React.FC = () => {
     }
   }, [viewMode, paginationModel.pageSize]);
 
-  const { evaluations, isLoading, isFetching, error, refetch } = useGetEventEvaluations({ eventId });
+  const { evaluations, isLoading, isFetching, error, refetch } = useGetEventEvaluations({ eventId, mine: onlyMine });
   const isForbidden = error instanceof DefaultRequestError && error.status === 403;
 
   const { filtered, items, total, projectOptions, evaluatorOptions } = useEventEvaluationList({
@@ -69,7 +78,7 @@ const EditEvaluationResourcePage: React.FC = () => {
   });
 
   const stats = useEventEvaluationStats(evaluations);
-  const { actionHandlers, discardPanelProps } = useEventEvaluationActions(eventId);
+  const { actionHandlers, discardPanelProps, reopenPanelProps, confirmationProps } = useEventEvaluationActions(eventId);
 
   const handleExport = useCallback(() => {
     const timestamp = new Date().toISOString().split("T")[0];
@@ -115,12 +124,20 @@ const EditEvaluationResourcePage: React.FC = () => {
             paginationModel={paginationModel}
             onPaginationModelChange={setPaginationModel}
             onExport={filtered.length > 0 ? handleExport : undefined}
+            activeFilters={onlyMine ? [{ id: "only-mine", label: "Minhas avaliações", icon: <FaRegUser size={14} />, onCancel: clearOnlyMine }] : []}
             {...actionHandlers}
+            // A lista "Minhas" vem de /evaluations/mine (sem exigir gestão); a completa só carrega pra quem gerencia.
+            canManage={!onlyMine}
           />
         )}
+
+        {/* Convite por link (avaliador externo) — também no live (aba Avaliações). Sem gestão: 403 e a seção some. */}
+        {eventId && !isForbidden && <ExternalEvaluatorsSection scope={{ kind: "event", eventId }} locked={isClosed} />}
       </div>
 
       <DiscardEvaluationPanel {...discardPanelProps} />
+      <ReopenEvaluationPanel {...reopenPanelProps} />
+      <ConfirmationFloatingPanel {...confirmationProps} />
     </div>
   );
 };

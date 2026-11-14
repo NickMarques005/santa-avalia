@@ -1,4 +1,4 @@
-import { SettingOption } from "@/features/form-builder/constants/formSettings.config";
+import type { SettingOption } from "@/features/form/types/form-settings.types";
 import { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 export interface SettingsOptionRowProps {

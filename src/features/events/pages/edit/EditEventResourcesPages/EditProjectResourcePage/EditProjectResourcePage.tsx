@@ -318,6 +318,7 @@ const EditProjectResourcePage: React.FC = () => {
               getSelectionDisabledReason: getSelectionLockReason,
             }),
         canManageResources,
+        eventStatus: currentEvent?.event?.status ?? null,
       }),
     [
       projectActionHandlers,
@@ -335,6 +336,7 @@ const EditProjectResourcePage: React.FC = () => {
       selectableProjects,
       getSelectionLockReason,
       canManageResources,
+      currentEvent?.event?.status,
     ],
   );
 
@@ -398,7 +400,11 @@ const EditProjectResourcePage: React.FC = () => {
             eventId={eventId}
             onViewAll={() => attentionFilterControls.onChange("attention")}
           />
-          <PublicationChecklistSectionCard projects={statsItems} />
+          <PublicationChecklistSectionCard
+            projects={statsItems}
+            isEventPublished={!!currentEvent?.event?.isPublished}
+            eventStatus={currentEvent?.event?.status}
+          />
           <FormLinkageSectionCard
             items={formLinks}
             totalCount={formLinksTotal}

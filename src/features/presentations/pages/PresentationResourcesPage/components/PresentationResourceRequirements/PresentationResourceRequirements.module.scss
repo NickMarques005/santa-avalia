@@ -1,0 +1,91 @@
+// Desktop: resumo | obrigatórios | complementares, separados por linhas verticais.
+// Até o laptop: resumo em cima; os dois grupos lado a lado. Até o tablet pequeno: tudo empilhado.
+.card {
+  display: grid;
+  grid-template-columns: minmax(230px, 300px) minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 1rem 1.25rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid #ece7e8;
+  border-radius: 16px;
+
+  @include is-laptop-down {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  @include is-tablet-small-down {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @include is-mobile-large-down {
+    gap: 0.875rem;
+    padding: 0.875rem;
+    border-radius: 14px;
+  }
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-width: 0;
+
+  @include is-laptop-down {
+    grid-column: 1 / -1;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f1eced;
+  }
+
+  @include is-mobile-large-down {
+    padding-bottom: 0.875rem;
+  }
+}
+
+.summaryText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+
+  &.ready {
+    color: #15803d;
+  }
+}
+
+.description {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.group {
+  padding-left: 1.25rem;
+  border-left: 1px solid #f1eced;
+
+  // Até o laptop o primeiro grupo começa a linha, sem divisor à esquerda.
+  @include is-laptop-down {
+    &:nth-child(2) {
+      padding-left: 0;
+      border-left: none;
+    }
+  }
+
+  @include is-tablet-small-down {
+    padding-left: 0;
+    border-left: none;
+
+    & + & {
+      padding-top: 0.875rem;
+      border-top: 1px solid #f1eced;
+    }
+  }
+}

@@ -21,6 +21,8 @@ import BuilderFloatingSaveBadge from "../BuilderFloatingSaveBadge";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import RemoteDragStackOverlay from "../../../../components/collaboration/RemoteDragStackOverlay";
 import FormStructureLockedBanner from "../../../../components/FormStructureLockedBanner";
+import PresentationFormSyncBanner from "../../../../components/PresentationFormSyncBanner";
+import { FormRevisionBanner } from "../../../../components/FormRevision";
 import { useIsFormStructureLocked } from "../../../../hooks/useIsFormStructureLocked";
 
 const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
@@ -133,6 +135,8 @@ const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
               hasTools && styles.withTools,
             )}
           >
+            {/* Form da biblioteca com cópias desatualizadas em apresentações (só type "single"). */}
+            <PresentationFormSyncBanner />
             {isLocked ? (
               <>
                 <FormStructureLockedBanner />
@@ -143,7 +147,11 @@ const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
                 </div>
               </>
             ) : (
-              formContent
+              <>
+                {/* Revisão aberta (form publicado editado durante o evento): avisa que é um rascunho + publicar/descartar. */}
+                <FormRevisionBanner />
+                {formContent}
+              </>
             )}
           </div>
         )}

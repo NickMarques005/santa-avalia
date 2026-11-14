@@ -5,6 +5,16 @@
 // Regra: publicado = congelado. Para mexer, despublique. A cadeia é
 //   editar/excluir/arquivar form  → o form não pode estar ligado a projeto publicado
 //   despublicar projeto           → sem avaliação iniciada (senão, override de emergência)
+// Evento em andamento: nada publicado é despublicado (PLANO_TRAVAS_RECURSOS_EVENTO) — o form muda pela revisão e o
+// projeto só sai pela retirada de emergência (organizador). Criar/vincular/publicar seguem livres.
+
+/** Evento em andamento — despublicar trava (o backend responde `EVENT_STARTED`). */
+export const isEventLiveStatus = (status: string | null | undefined): boolean => status === "in_progress";
+
+export const LIVE_PROJECT_UNPUBLISH_REASON =
+  "O evento está em andamento: projetos publicados não podem ser despublicados. Para tirar o projeto do evento, use “Retirar do evento” (organizador).";
+export const LIVE_FORM_UNPUBLISH_REASON =
+  "O evento está em andamento: formulários publicados não podem ser despublicados. Para alterar perguntas ou pontuação, abra uma revisão.";
 
 export type FormLockAction = "archive" | "delete" | "unpublish";
 export type ProjectLockAction = "archive" | "delete";
@@ -24,7 +34,12 @@ export function getPublishedLinkedProjects(form: FormLockSource) {
 }
 
 /** Motivo de o formulário não poder ser arquivado/excluído/despublicado (undefined = liberado). */
-export function getFormLockReason(form: FormLockSource, action: FormLockAction): string | undefined {
+export function getFormLockReason(
+  form: FormLockSource,
+  action: FormLockAction,
+  eventStatus?: string | null,
+): string | undefined {
+  if (action === "unpublish" && isEventLiveStatus(eventStatus)) return LIVE_FORM_UNPUBLISH_REASON;
   const published = getPublishedLinkedProjects(form);
   if (published.length === 0) return undefined;
 
@@ -49,7 +64,13 @@ export function getFormSelectionLockReason(form: FormLockSource): string | undef
 }
 
 /** Texto do banner da página de detalhe: por que o formulário está protegido (undefined = sem projeto publicado). */
-export function getFormLockSummary(form: FormLockSource): string | undefined {
+export function getFormLockSummary(
+  form: FormLockSource & { status?: string },
+  eventStatus?: string | null,
+): string | undefined {
+  if (form.status === "published" && isEventLiveStatus(eventStatus)) {
+    return "O evento está em andamento: o formulário não pode ser despublicado. Para alterar perguntas ou pontuação, abra uma revisão — as avaliações já enviadas são renotadas ao publicá-la.";
+  }
   const published = getPublishedLinkedProjects(form);
   if (published.length === 0) return undefined;
 
@@ -69,8 +90,11 @@ interface ProjectLockSource {
 }
 
 /** Texto do banner do detalhe do projeto: o que está congelado enquanto publicado (undefined = projeto não publicado). */
-export function getProjectLockSummary(project: ProjectLockSource): string | undefined {
+export function getProjectLockSummary(project: ProjectLockSource, eventStatus?: string | null): string | undefined {
   if (!project.isPublished) return undefined;
+  if (isEventLiveStatus(eventStatus)) {
+    return "O evento está em andamento: o projeto não pode ser despublicado, arquivado nem excluído, e os vínculos de formulário ficam travados (horário, avaliadores e modo seguem editáveis no vínculo). Para tirá-lo do evento, use “Retirar do evento” (organizador): as avaliações enviadas continuam contando e as em andamento ficam bloqueadas.";
+  }
   const base =
     "Enquanto publicado, o projeto não pode ter vínculos de formulário alterados, nem ser arquivado ou excluído. Nome, descrição, membros e disciplinas continuam editáveis. Despublique para liberar essas ações.";
   return project.hasStartedEvaluations

@@ -30,19 +30,20 @@ const NO_ATTACHMENTS: EvaluationAttachment[] = [];
 const MakeEvaluationContent: React.FC = () => {
   const queryClient = useQueryClient();
   const { bundle, isLoading, error } = useEvaluationData();
-  const { isLocked } = useEvaluationLock();
+  const { isLocked, isRevising } = useEvaluationLock();
   const { mutateAsync: autoSaveEvaluation } = useAutoSaveEvaluation();
 
   const { features: baseFeatures } = useResponseFormFeatures({ settings: bundle?.form.settings });
   // Bloqueada (finalizada, descartada, fora da sessão, evento encerrado…): nada a salvar — o servidor recusaria.
+  // Revisando uma enviada (apresentação): também sem autosave — desistir não pode mexer no que foi enviado.
   const features = useMemo(
     () => ({
       ...baseFeatures,
-      autoSaveDraft: baseFeatures.autoSaveDraft && !isLocked,
+      autoSaveDraft: baseFeatures.autoSaveDraft && !isLocked && !isRevising,
       // Nota manual: o campo da nota mora no painel de confirmação — sem ele não há onde digitá-la.
       confirmBeforeSubmit: baseFeatures.confirmBeforeSubmit || resolveGradeMode(bundle?.form.settings) === "manual",
     }),
-    [baseFeatures, isLocked, bundle?.form.settings],
+    [baseFeatures, isLocked, isRevising, bundle?.form.settings],
   );
 
   const scoringConfig = useMemo(() => {
@@ -100,6 +101,8 @@ const MakeEvaluationContent: React.FC = () => {
 
   return (
     <ResponseFormProviderGroup
+      // Entrar/sair da revisão remonta o formulário: cancelar volta às respostas enviadas.
+      key={isRevising ? "revising" : "default"}
       sections={form.sections}
       features={features}
       formSettings={form.settings ?? DEFAULT_FORM_SETTINGS}
@@ -117,7 +120,11 @@ const MakeEvaluationContent: React.FC = () => {
       clearAutoSave={handleClearDraft}
       shuffleSeed={evaluation.id}
     >
-      <ResponseAttachmentsProvider evaluationId={evaluation.id} attachments={evaluation.attachments ?? NO_ATTACHMENTS}>
+      <ResponseAttachmentsProvider
+        evaluationId={evaluation.id}
+        attachments={evaluation.attachments ?? NO_ATTACHMENTS}
+        keepOnRemove={isRevising}
+      >
         <EvaluationVideoPlaybackProvider evaluationId={evaluation.id}>
           <MakeEvaluationForm bundle={bundle} />
         </EvaluationVideoPlaybackProvider>

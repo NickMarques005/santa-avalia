@@ -22,11 +22,12 @@ const ResponseOtherInput: React.FC<ResponseOtherInputProps> = ({
   <input
     id={id}
     type="text"
+    autoComplete="off"
     className={clsx(styles.input, "theme-input-focus", className)}
     value={value}
     maxLength={OTHER_MAX_LENGTH}
     placeholder="Descreva sua resposta"
-    disabled={readOnly}
+    readOnly={readOnly}
     onChange={(event) => onChange(event.target.value)}
   />
 );

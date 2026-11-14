@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import EventEvaluationProgress from "@/features/events/components/_cards/shared/EventEvaluationProgress";
 import clsx from "clsx";
 import styles from "./MyEventListCard.module.scss";
 import action from "../styles/EventCardAction.module.scss";
@@ -184,6 +185,8 @@ const MyEventListCard: React.FC<MyEventListCardProps> = ({
             style={{ gap: "0.25rem" }}
           />
         </div>
+
+        <EventEvaluationProgress progress={event.evaluationProgress} size="md" />
 
         {hasPending && (
           <div className={styles.pendingRow}>

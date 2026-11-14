@@ -72,35 +72,56 @@
   }
 }
 
+// Ícone com destaque: tinta em degradê + aro interno na cor do tom, glifo maior e mais grosso
 .icon {
+  --tone: 225, 29, 72;
+
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  font-size: 1.05rem;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  font-size: 1.4rem;
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--tone), 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 14px -8px rgba(var(--tone), 0.45);
+
+  svg {
+    stroke-width: 2.25;
+  }
+
+  @include is-tablet-down {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+  }
 
   @include is-mobile-large-down {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    font-size: 0.8rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 1rem;
   }
 }
 
 .tone_red {
-  background: #fef2f2;
-  color: #b91c1c;
+  --tone: 225, 29, 72;
+  background: linear-gradient(145deg, #fff1f3 0%, #ffe0e6 100%);
+  color: #e11d48;
 }
 
 .tone_amber {
-  background: #fef0d2;
+  --tone: 217, 119, 6;
+  background: linear-gradient(145deg, #fff8e8 0%, #fdebc4 100%);
   color: #d97706;
 }
 
 .tone_green {
-  background: #ecfdf3;
+  --tone: 22, 163, 74;
+  background: linear-gradient(145deg, #f0fdf4 0%, #d9f7e3 100%);
   color: #16a34a;
 }
 

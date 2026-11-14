@@ -48,12 +48,18 @@ export interface AdminEventItem {
   };
   /**
    * Alerta calculado pelo backend com base no estado do evento.
-   * - no_form: evento upcoming/in_progress sem formulário criado
-   * - low_progress: in_progress com menos de 30% de avaliações concluídas
-   * - stale_draft: draft sem edição há mais de 7 dias
+   * - upcoming_soon: gestão de eventos — começa em até 7 dias
+   * - demais: Painel do admin (eventos que precisam de atenção), em ordem de urgência
    * - null: nenhum problema detectado
    */
-  alertType?: "ending_soon" | "low_progress" | "stale_draft" | null;
+  alertType?:
+    | "upcoming_soon"
+    | "late_start"
+    | "ending_soon"
+    | "low_progress"
+    | "overdue_evaluations"
+    | "results_pending"
+    | null;
 
   // Campos de gestão administrativa (ManageEventsPage) — ver RDN-admin-manage-events.
   // Opcionais aqui porque outros consumidores deste tipo (ex: widgets do
@@ -217,6 +223,8 @@ export interface MyEventsAwaitingDateMeta {
 
 export interface MyEventItem extends AppEventItem {
   pendingEvaluations?: number;
+  /** Avaliações do evento: concluídas / total (não descartadas). Ausente se o evento não tem avaliações. */
+  evaluationProgress?: { completed: number; total: number };
   alertType?: AvailableEventAlertType | null;
   alertCount?: number;
 }

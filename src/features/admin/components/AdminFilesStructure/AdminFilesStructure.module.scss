@@ -1,0 +1,39 @@
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #b45309;
+  font-size: 13px;
+}
+
+@include is-tablet-down {
+  .page {
+    padding: 1rem;
+  }
+
+  .content {
+    gap: 1rem;
+  }
+}
+
+@include is-mobile-down {
+  .page {
+    padding: 0.875rem;
+  }
+}

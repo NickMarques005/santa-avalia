@@ -19,6 +19,4 @@ export interface SystemMetricItem {
     total: number; // número bruto total
     unit: string; // ex: "MB", "GB"
   };
-  /** Pontos para mini sparkline (valores numéricos brutos, ordem cronológica) */
-  sparkPoints?: number[];
 }

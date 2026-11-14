@@ -4,6 +4,7 @@ import clsx from "clsx";
 import styles from "./EditEventResourcesStructure.module.scss";
 import pageStyles from "../../pages/edit/EditEventPages.module.scss";
 import PageSectionHeader from "@/shared/components/composition/section/PageSectionHeader";
+import HelpButton from "@/features/documentation/components/HelpButton";
 import AppRouteBreadcrumb from "@/shared/components/navigation/breadcrumb/AppRouteBreadcrumb";
 import { BREADCRUMB_HIDDEN } from "@/shared/constants/component/breadcrumb.values";
 import { RelativeResourcePaths } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
@@ -145,12 +146,21 @@ const EditEventResourcesStructureContent: React.FC = () => {
           isTabletSmallDown && styles.hasMobileActionsToolbar,
         )}
       >
-        <AppRouteBreadcrumb
-          size="sm"
-          variant="red"
-          labelMap={breadcrumbLabelMap}
-          className={styles.breadcrumb}
-        />
+        <div className={styles.breadcrumbRow}>
+          <AppRouteBreadcrumb
+            size="sm"
+            variant="red"
+            labelMap={breadcrumbLabelMap}
+            className={styles.breadcrumb}
+          />
+          <HelpButton
+            slug="eventos/recursos"
+            size="sm"
+            mobileSize="xs"
+            variant="ghost"
+            ariaLabel="Ajuda sobre os recursos do evento"
+          />
+        </div>
 
         <PageSectionHeader
           title={meta.title}

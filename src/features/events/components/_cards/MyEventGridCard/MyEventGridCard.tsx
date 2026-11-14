@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import EventEvaluationProgress from "@/features/events/components/_cards/shared/EventEvaluationProgress";
 import clsx from "clsx";
 import styles from "./MyEventGridCard.module.scss";
 import overlay from "../styles/EventCardOverlay.module.scss";
@@ -187,6 +188,8 @@ const MyEventGridCard: React.FC<MyEventGridCardProps> = ({
               style={{ gap: "0.25rem" }}
             />
           </div>
+
+          <EventEvaluationProgress progress={event.evaluationProgress} />
 
           {hasPending && (
             <div className={styles.pendingRow}>

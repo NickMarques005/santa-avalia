@@ -264,6 +264,10 @@
 }
 
 @include is-mobile-large-down {
+  .statCard {
+    justify-content: center;
+  }
+
   .statIconContainer {
     width: 36px;
     min-width: 36px;

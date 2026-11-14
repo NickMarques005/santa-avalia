@@ -8,10 +8,10 @@ import {
     LuClipboardList,
     LuCalendarDays,
     LuInbox,
-    LuUser,
     LuKeyRound,
     LuBell,
 } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import {
     SystemLog,
     LogLevel,
@@ -56,7 +56,7 @@ const CONTEXT_CONFIG: Record<
     evaluation:     { label: "Avaliação",    icon: LuClipboardList },
     event:          { label: "Evento",       icon: LuCalendarDays },
     solicitation:   { label: "Solicitação",  icon: LuInbox },
-    user:           { label: "Usuário",      icon: LuUser },
+    user:           { label: "Usuário",      icon: FaRegUser },
     authentication: { label: "Autenticação", icon: LuKeyRound },
     notification:   { label: "Notificação",  icon: LuBell },
 };

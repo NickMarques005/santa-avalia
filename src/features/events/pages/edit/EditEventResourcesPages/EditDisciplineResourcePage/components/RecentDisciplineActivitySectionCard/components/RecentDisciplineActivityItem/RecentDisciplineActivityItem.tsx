@@ -1,7 +1,7 @@
 import React from "react";
 import { TbBook2 } from "react-icons/tb";
 import { DisciplineActivityLogEntry } from "@/features/events/types/edit/discipline/discipline.types";
-import ActivityMessage from "@/features/activities/components/ActivityMessage";
+import MarkupText from "@shared/components/display/text/MarkupText";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import styles from "./RecentDisciplineActivityItem.module.scss";
 
@@ -41,10 +41,11 @@ const RecentDisciplineActivityItem: React.FC<RecentDisciplineActivityItemProps> 
 
       <div className={styles.info}>
         <span className={styles.message}>
-          <strong>{activity.actorName}</strong> <ActivityMessage message={activity.message} />
+          <MarkupText message={activity.message} />
         </span>
 
         <span className={styles.time}>
+          {activity.actorName && <>{activity.actorName} · </>}
           {formatRelativeTimeFromNow(activity.createdAt)}
         </span>
       </div>

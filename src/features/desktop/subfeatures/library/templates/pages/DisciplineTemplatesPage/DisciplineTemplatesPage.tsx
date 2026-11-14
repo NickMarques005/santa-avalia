@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useTemplatesOutlet } from "@/features/desktop/subfeatures/library/templates/components/TemplatesStructure/templatesOutlet";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import styles from "./DisciplineTemplatesPage.module.scss";
 import DisciplineTemplatesToolbar from "./components/DisciplineTemplatesToolbar";
@@ -15,16 +16,8 @@ import AddTemplateToEventsFloatingPanel from "@/features/templates/components/Ad
 import DisciplineTemplateDetailsSidebar from "@/features/templates/components/discipline/DisciplineTemplateDetailsSidebar";
 import EditDisciplineTemplateSidebar from "@/features/templates/components/discipline/EditDisciplineTemplateSidebar";
 
-interface DisciplineTemplatesPageProps {
-  // valor de busca (já debounced) vindo de TemplatesStructure — ver
-  // TemplatesStructure.tsx (render-prop, não useOutletContext, porque essa
-  // página é passada como children explícito, não renderizada via <Outlet/>).
-  search?: string;
-}
-
-const DisciplineTemplatesPage: React.FC<DisciplineTemplatesPageProps> = ({
-  search = "",
-}) => {
+const DisciplineTemplatesPage: React.FC = () => {
+  const { search } = useTemplatesOutlet();
   const templateDisciplineService = useTemplateDisciplineService();
   const { selectionMode, disciplines: disciplineSelection } = useTemplateSelection();
   const { user } = useUser();

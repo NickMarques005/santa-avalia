@@ -99,7 +99,7 @@ const PublishedFormFloatingPanel: React.FC<PublishedFormFloatingPanelProps> = ({
                 ? "O formulário volta a ficar em rascunho, editável, e os avaliadores deixam de conseguir enviar novas respostas. Respostas já recebidas são mantidas."
                 : "O formulário volta a ficar em rascunho, editável."}
               {isEventForm &&
-                " Bloqueado enquanto este formulário estiver vinculado a um projeto já publicado — despublique o projeto antes."}
+                " Bloqueado enquanto este formulário estiver vinculado a um projeto já publicado — despublique o projeto antes. Com o evento em andamento não é possível despublicar: para alterar perguntas ou pontuação, abra uma revisão."}
             </p>
             {submitError && <p className={styles.submitError}>{submitError}</p>}
           </DefaultSection>

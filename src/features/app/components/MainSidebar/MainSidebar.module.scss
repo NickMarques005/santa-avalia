@@ -55,7 +55,9 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  overflow: hidden;
+  // se o topo crescer demais, o body rola em vez de esmagar a lista
+  overflow-x: hidden;
+  overflow-y: auto;
   height: calc(100vh - var(--sidebar-header-height));
 }
 
@@ -68,7 +70,8 @@
 
 .contentSection {
   flex: 1;
-  min-height: 0;
+  // garante espaço para os eventos recentes mesmo com widget/menu grandes
+  min-height: 280px;
   display: flex;
   flex-direction: column;
   overflow: hidden;

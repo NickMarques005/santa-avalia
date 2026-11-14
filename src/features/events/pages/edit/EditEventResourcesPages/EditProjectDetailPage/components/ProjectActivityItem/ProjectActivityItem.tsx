@@ -3,6 +3,7 @@ import { FaUser } from "react-icons/fa6";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { ProjectActivityLogEntry } from "@/features/events/types/edit/project/edit-project.types";
+import MarkupText from "@shared/components/display/text/MarkupText";
 import styles from "./ProjectActivityItem.module.scss";
 
 interface ProjectActivityItemProps {
@@ -20,7 +21,7 @@ const ProjectActivityItem: React.FC<ProjectActivityItemProps> = ({ entry }) => {
         size={30}
       />
       <div className={styles.content}>
-        <span className={styles.message}>{entry.message}</span>
+        <span className={styles.message}><MarkupText message={entry.message} /></span>
         <span className={styles.meta}>
           {entry.actorName && <>{entry.actorName} · </>}
           {formatRelativeTimeFromNow(entry.createdAt)}

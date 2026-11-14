@@ -83,7 +83,7 @@ const EditResourceEvaluationListCard: React.FC<EditResourceEvaluationListCardPro
           buttonScheme="neutral"
           buttonSize="md"
           showChevron={false}
-          actions={getEvaluationItemActions(evaluation)}
+          actions={getEvaluationItemActions(evaluation, handlers.canManage)}
           onSelect={(value) => handleEvaluationItemAction(value, evaluation, handlers)}
           dropdownMaxWidth={300}
           ariaLabel={`Ações da avaliação de ${evaluation.projectName}`}

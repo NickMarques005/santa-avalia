@@ -11,6 +11,8 @@ import {
   resetCheckpointState,
 } from "./persistence.actions";
 import { captureAndConfirmScreenshot } from "./checkpoint.helpers";
+import { fetchFormRevisionApi } from "@/resources/api/services/forms/formRevision.api";
+import { markRevisionDraftSynced } from "../helpers/revisionDraftSync.helpers";
 
 // Dedup de chamadas concorrentes pro mesmo formId — o StrictMode do React
 // (dev) dispara o efeito de montagem duas vezes, e sem isso cada chamada
@@ -132,6 +134,27 @@ export const createApiActions: StateCreator<
           config: { ...DEFAULT_FORM_SCORING_CONFIG, ...(form.scoring ?? {}) },
         },
       }));
+
+      // Revisão aberta (form publicado sendo editado durante o evento): o builder trabalha no RASCUNHO — seções
+      // (o Y.Doc do servidor também hidrata dele), pontuação e configurações vêm de GET …/revision.
+      if (form.type === "event" && form.eventId && form.revisionState) {
+        const { draft } = await fetchFormRevisionApi(form.eventId, form.id);
+        set((state) => ({
+          ...state,
+          sections: { sections: draft.sections ?? [] },
+          scoring: {
+            ...state.scoring,
+            config: { ...DEFAULT_FORM_SCORING_CONFIG, ...(draft.scoring ?? {}) },
+          },
+        }));
+        if (draft.settings) get().setSettings(draft.settings);
+      }
+      // Base do diff dos PATCHes de pontuação/configurações do rascunho (ver revisionDraftSync.helpers).
+      markRevisionDraftSynced(
+        form.type === "event" && form.revisionState
+          ? { settings: get().settings.settings, scoring: get().scoring.config }
+          : null,
+      );
 
       // Busca dados relacionados se for event form
       if (form.type === "event") {

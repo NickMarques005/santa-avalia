@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { Outlet } from "react-router-dom";
 import styles from "./PublicEventDetailsLayout.module.scss";
 import { usePublicEventDetails } from "@/features/main/contexts/PublicEventDetailsContext";
@@ -7,6 +7,8 @@ import PublicEventDetailsTabBar from "../components/PublicEventDetailsTabBar";
 import PublicEventDetailsHeader from "../components/PublicEventDetailsHeader";
 import SkeletonPublicEventDetailsLayout from "../components/SkeletonPublicEventDetailsLayout/SkeletonPublicEventDetailsLayout";
 import PublicRequestErrorState from "@/features/main/components/PublicRequestErrorState";
+import ContentLoader from "@/shared/components/feedback/loader/ContentLoader";
+import RouteLoadingFallback from "@/app/router/route-components/RouteLoadingFallback";
 
 const PublicEventDetailsLayout: React.FC = () => {
   const { eventDetails, isLoading, error, notFound, refetch, isRefetching } = usePublicEventDetails();
@@ -30,7 +32,9 @@ const PublicEventDetailsLayout: React.FC = () => {
       <div className={styles.contentWrapper}>
         <div className={styles.content}>
           {eventDetails ? (
-            <Outlet />
+            <Suspense fallback={<RouteLoadingFallback><ContentLoader /></RouteLoadingFallback>}>
+              <Outlet />
+            </Suspense>
           ) : (
             <div className={styles.fallbackWrapper}>
               {/* 404 e falha de rede/429 são coisas diferentes: só o 1º é "não encontrado". */}

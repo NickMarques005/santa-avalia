@@ -18,7 +18,7 @@ O projeto nasce como **rascunho**. Para publicar, é preciso que:
 
 Ao publicar, a configuração (disciplinas, formulários e avaliadores) vira um **retrato travado**. É possível publicar um projeto por vez ou vários de uma vez.
 
-**Despublicar** devolve a edição, mas é bloqueado se já houver avaliação concluída. Organizador ou administrador pode **despublicar de emergência**, que ignora esse bloqueio e fica registrada no histórico do evento.
+**Despublicar** devolve a edição, mas é bloqueado se já houver avaliação iniciada e sempre que o evento estiver em andamento. Nesses casos, organizador ou administrador pode **retirar o projeto do evento** (emergência): as avaliações enviadas continuam contando, as em andamento ficam bloqueadas e a ação fica registrada no histórico. Veja [Imprevistos durante o Evento](/documentacao/eventos/imprevistos).
 
 ## Duplicar, arquivar e excluir
 

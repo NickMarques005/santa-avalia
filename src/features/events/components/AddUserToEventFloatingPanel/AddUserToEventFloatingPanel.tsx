@@ -9,7 +9,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import BaseList from "@/shared/components/display/list/BaseList";
-import ResourceToolbar from "@/features/events/components/shared/ResourceToolbar";
+import ResourceToolbar from "@/shared/components/composition/toolbar/ResourceToolbar";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import type { AppUser } from "@/features/user/types/user.types";
 import type { AddableEventItem } from "@/features/events/types/event.addable.types";

@@ -4,6 +4,7 @@ import { LuArrowLeft, LuCheck, LuPencilLine, LuRefreshCw } from "react-icons/lu"
 import styles from "./EvaluationStateNotice.module.scss";
 import type { EvaluationStateNoticeProps } from "./types";
 import Button from "@/shared/components/controls/toggle/button/Button";
+import IconTile from "@/shared/components/primitives/icon/IconTile";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import useEvaluationNavigation from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
 import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
@@ -28,7 +29,6 @@ const EvaluationStateNotice: React.FC<EvaluationStateNoticeProps> = ({
 }) => {
   const { navigateToMakeEvaluation } = useEvaluationNavigation();
   const colors = resourceStatusToneColors[view.tone];
-  const Icon = view.icon;
   const actions = (view.actions ?? []).filter(
     (action) => (action !== "retry" || onRetry) && (!["evaluate", "continue"].includes(action) || evaluationId),
   );
@@ -64,9 +64,13 @@ const EvaluationStateNotice: React.FC<EvaluationStateNoticeProps> = ({
         {view.fallbackIllustration ? (
           <img className={styles.illustration} src={view.fallbackIllustration} alt="" aria-hidden="true" />
         ) : (
-          <span className={styles.iconWrap} style={{ color: colors.text, background: colors.bg }} aria-hidden="true">
-            <Icon size={30} />
-          </span>
+          // Cor do tema da avaliação (definida na página); sem tema, o tom do estado.
+          <IconTile
+            icon={view.icon}
+            size="lg"
+            color={`var(--evaluation-theme-color, ${colors.text})`}
+            className={styles.iconTile}
+          />
         )}
 
         <h2 className={styles.title}>{view.title}</h2>

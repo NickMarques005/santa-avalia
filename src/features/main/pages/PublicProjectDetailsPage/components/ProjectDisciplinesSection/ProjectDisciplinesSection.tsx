@@ -4,7 +4,6 @@ import clsx from "clsx";
 import { AnimatePresence, motion } from "framer-motion";
 import styles from "./ProjectDisciplinesSection.module.scss";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
-import SectionCountChip from "../SectionCountChip";
 import type { PublicDisciplineItem } from "@/features/events/types/event.public.types";
 import { allProjectsByDisciplinePath } from "@/features/main/constants/publicProjectPaths";
 import { LuBookOpen, LuChevronLeft, LuChevronRight } from "react-icons/lu";
@@ -33,7 +32,6 @@ const ProjectDisciplinesSection: React.FC<ProjectDisciplinesSectionProps> = ({ d
   return (
     <PageSectionCard
       title="Disciplinas"
-      headerRight={<SectionCountChip count={disciplines.length} />}
     >
       <div className={clsx(styles.viewport, totalPages > 1 && styles.viewportPaged)}>
         <AnimatePresence mode="wait" initial={false} custom={direction}>

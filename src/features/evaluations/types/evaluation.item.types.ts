@@ -27,8 +27,8 @@ export interface BaseEvaluationItem {
   // Perguntas respondidas / total do formulário (a lista nunca carrega as respostas).
   answeredCount?: number;
   questionsTotal?: number;
-  round?: number;
   projectImageUrl?: string | null;
+  formId?: string;
   formAssignmentId?: string;
   formThemeColor?: FormThemeColor | null; // cor de tema do formulário
   formSnapshotUrl?: string | null; // miniatura do formulário
@@ -44,7 +44,6 @@ export interface EvaluationApiListItem {
   projectId: string;
   formAssignmentId: string;
   evaluatorId: string;
-  round: number;
   status: EvaluationStatus;
   scheduledAt?: string | null;
   lockedAt?: string | null;
@@ -62,6 +61,10 @@ export interface EvaluationApiListItem {
   projectImageUrl: string | null;
   evaluatorName: string | null;
   evaluatorAvatarUrl: string | null;
+  // Avaliador externo (magic link): sem perfil/avatar — selo "Externo".
+  isExternalEvaluator?: boolean;
+  // Avaliou por convite com a própria conta (fora dos designados). Quem não é membro do evento continua pelo link.
+  isInvitedEvaluator?: boolean;
   formTitle: string | null;
   formThemeColor?: FormThemeColor | null;
   formSnapshotUrl?: string | null;

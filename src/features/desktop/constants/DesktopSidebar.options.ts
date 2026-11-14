@@ -1,7 +1,7 @@
 import { SidebarSettingsStructure, SidebarStructure } from "@/shared/types/components/sidebar.types";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
-import { FaCalendarDay, FaChartSimple, FaCopy, FaListCheck, FaStar } from "react-icons/fa6";
+import { FaCalendarDay, FaChartSimple, FaCopy, FaListCheck, FaPersonChalkboard, FaStar } from "react-icons/fa6";
 import { HiDocumentText } from "react-icons/hi2";
 import { MdLayers, MdTaskAlt } from "react-icons/md";
 import { RiSettingsFill } from "react-icons/ri";
@@ -19,6 +19,11 @@ export const desktopSidebarOptions: SidebarStructure[] = [{
     label: "Minhas Avaliações",
     path: `${CompleteDesktopPaths.WORKSPACE_MY_EVALUATIONS}`,
     icon: FaStar,
+    allowedRoles: ["avaliador", "administrador", "gerente"]
+  }, {
+    label: "Minhas Apresentações",
+    path: `${CompleteDesktopPaths.WORKSPACE_MY_PRESENTATIONS}`,
+    icon: FaPersonChalkboard,
     allowedRoles: ["avaliador", "administrador", "gerente"]
   }]
 }, {

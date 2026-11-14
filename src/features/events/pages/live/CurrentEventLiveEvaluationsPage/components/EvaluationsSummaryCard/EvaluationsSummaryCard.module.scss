@@ -329,8 +329,9 @@
 @include is-mobile-large-down {
   .card {
     --head-height: 160px;
-    --gauge-size: 132px;
-    --gauge-lift: 48px;
+    --gauge-size: 160px;
+    --gauge-lift: 56px;
+    --gauge-halo: 14px;
   }
 
   .title {

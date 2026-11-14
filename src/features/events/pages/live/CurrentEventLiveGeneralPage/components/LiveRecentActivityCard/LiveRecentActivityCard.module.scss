@@ -46,8 +46,17 @@
 }
 
 .iconCell {
+  position: relative;
   display: inline-flex;
   flex-shrink: 0;
+}
+
+// Avatar de quem fez a ação, sobreposto no canto inferior direito do ícone.
+.actorAvatar {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  box-shadow: 0 0 0 2px #fff;
 }
 
 .itemBody {

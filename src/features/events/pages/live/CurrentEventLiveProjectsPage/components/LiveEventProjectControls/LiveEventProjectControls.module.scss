@@ -5,6 +5,13 @@
   margin-bottom: 1.25rem;
 }
 
+.activeFiltersRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 @include is-mobile-large-down {
   .toolbar {
     padding: 0.625rem 0.75rem;

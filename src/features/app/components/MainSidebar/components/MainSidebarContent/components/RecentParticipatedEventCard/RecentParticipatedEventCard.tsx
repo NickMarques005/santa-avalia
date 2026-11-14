@@ -10,15 +10,31 @@ import {
 } from "./types";
 import { useIsTruncated } from "@/shared/hooks/ui/useIsTruncated";
 import { BiSolidCalendarEvent } from "react-icons/bi";
-import { LuCalendarCheck, LuEye, LuSettings } from "react-icons/lu";
-import { getEventEditPath, getEventViewPath } from "@/shared/constants/paths/app/event/eventPaths";
+import { LuEye, LuPencilLine, LuRadio, LuSettings } from "react-icons/lu";
+import {
+  getEventEditPath,
+  getEventLivePath,
+  getEventViewPath,
+} from "@/shared/constants/paths/app/event/eventPaths";
+import { CurrentEventEditSubPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
 
 // Fora do componente para não recriar a cada render
-const cardActions: ActionDropdownOption<RecentParticipatedEventCardAction>[] = [
+const baseActions: ActionDropdownOption<RecentParticipatedEventCardAction>[] = [
   { label: "Visualizar evento", value: "view", icon: LuEye },
-  { label: "Participar", value: "join", icon: LuCalendarCheck },
+  { label: "Participar", value: "join", icon: LuPencilLine },
   { label: "Ver configurações", value: "settings", icon: LuSettings },
 ];
+const liveActions: ActionDropdownOption<RecentParticipatedEventCardAction>[] = [
+  { label: "Acompanhar", value: "live", icon: LuRadio },
+  ...baseActions,
+];
+
+const actionPaths: Record<RecentParticipatedEventCardAction, (id: string) => string> = {
+  view: getEventViewPath,
+  live: getEventLivePath,
+  join: getEventEditPath,
+  settings: (id) => `${getEventEditPath(id)}/${CurrentEventEditSubPaths.SETTINGS}`,
+};
 
 const RecentParticipatedEventCard: React.FC<RecentParticipatedEventCardProps> = ({
   event,
@@ -30,7 +46,7 @@ const RecentParticipatedEventCard: React.FC<RecentParticipatedEventCardProps> = 
   const handleSelect = (action: RecentParticipatedEventCardAction) => {
     onAction?.(action, event);
     if (!event.id) return;
-    navigate(action === "settings" ? getEventEditPath(event.id) : getEventViewPath(event.id));
+    navigate(actionPaths[action](event.id));
   };
 
   const updated = event.updatedAt ? new Date(event.updatedAt) : null;
@@ -54,13 +70,18 @@ const RecentParticipatedEventCard: React.FC<RecentParticipatedEventCardProps> = 
 
   const cardContent = (
     <>
-      <div className={styles.imageContainer} aria-hidden>
-        {event.imageUrl ? (
-          <img src={event.imageUrl} alt={event.name} className={styles.image} />
-        ) : (
-          <div className={styles.fallbackIcon}>
-            <BiSolidCalendarEvent size={18} color="#999" />
-          </div>
+      <div className={styles.imageWrapper}>
+        <div className={styles.imageContainer} aria-hidden>
+          {event.imageUrl ? (
+            <img src={event.imageUrl} alt={event.name} className={styles.image} />
+          ) : (
+            <div className={styles.fallbackIcon}>
+              <BiSolidCalendarEvent size={18} color="#999" />
+            </div>
+          )}
+        </div>
+        {event.isLive && (
+          <span className={styles.liveIndicator} role="img" aria-label="Em andamento" title="Em andamento" />
         )}
       </div>
 
@@ -92,7 +113,7 @@ const RecentParticipatedEventCard: React.FC<RecentParticipatedEventCardProps> = 
           buttonScheme="neutral"
           buttonSize="sm"
           radius="circle"
-          actions={cardActions}
+          actions={event.isLive ? liveActions : baseActions}
           onSelect={handleSelect}
           ariaLabel={`Abrir menu do evento ${event.name}`}
         />

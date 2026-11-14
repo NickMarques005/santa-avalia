@@ -1,4 +1,5 @@
 import React from "react";
+import HelpButton from "@/features/documentation/components/HelpButton";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import styles from "./EditEventTasksPage.module.scss";
 import pageStyles from "../EditEventPages.module.scss";
@@ -88,15 +89,22 @@ const EditEventTasksPageContent: React.FC<{ eventId: string | null }> = ({ event
         title="Tarefas do Evento"
         description={`${summary} • ${progress}% do fluxo do evento concluído`}
         rightContent={
-          <Button
-            scheme="primary"
-            variant="filled"
-            leftIcon={LuPlus}
-            onClick={handleCreateTask}
-            disabled={!eventId}
-          >
-            Nova Tarefa
-          </Button>
+          <>
+            <HelpButton
+              slug="eventos/introducao/tarefas"
+              mobileSize="sm"
+              ariaLabel="Ajuda sobre tarefas do evento"
+            />
+            <Button
+              scheme="primary"
+              variant="filled"
+              leftIcon={LuPlus}
+              onClick={handleCreateTask}
+              disabled={!eventId}
+            >
+              Nova Tarefa
+            </Button>
+          </>
         }
       />
 

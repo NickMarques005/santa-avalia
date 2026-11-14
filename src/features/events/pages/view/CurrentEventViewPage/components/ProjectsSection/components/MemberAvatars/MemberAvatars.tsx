@@ -9,7 +9,7 @@ export interface MemberAvatarsProps {
   project: CompactProjectViewItemData;
   size?: number;
   maxVisible?: number;
-  avatarVariant?: "light" | "dark" | "neutral";
+  avatarScheme?: "light" | "dark" | "gray";
   labelVariant?: "light" | "dark" | "neutral";
 }
 
@@ -17,7 +17,7 @@ const MemberAvatars: React.FC<MemberAvatarsProps> = ({
   project,
   size = 24,
   maxVisible = 3,
-  avatarVariant = "neutral",
+  avatarScheme = "gray",
   labelVariant = "dark",
 }) => {
   const members = project.groupMembers ?? [];
@@ -30,7 +30,7 @@ const MemberAvatars: React.FC<MemberAvatarsProps> = ({
       <AvatarGroup
         members={members.map((m) => ({ id: m.id, name: m.name, avatar: m.avatar ?? undefined }))}
         count={total}
-        variant={avatarVariant}
+        scheme={avatarScheme}
         size={size}
         maxVisible={maxVisible}
         hasLabel={false}

@@ -8,6 +8,7 @@ export interface AppMenuPopoverProps {
   triggerRef?: React.RefObject<HTMLElement | null>;
   sections?: AppMenuSection[];
   userRole?: string | null;
+  isAdminArea?: boolean;
   onOptionClick?: (optionKey: string) => void;
   style?: React.CSSProperties;
   children?: ReactNode;

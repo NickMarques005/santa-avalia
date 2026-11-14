@@ -115,7 +115,24 @@ export async function getStorageSignedUrl(key: string): Promise<string> {
   return data.url;
 }
 
-type DeleteVariables = { keys: string[]; force?: boolean };
+// Resolução real: carrega o original (a prévia do CDN é redimensionada). Só roda para a imagem aberta no painel.
+export function useStorageImageSize(key: string, enabled: boolean) {
+  return useQuery<{ width: number; height: number }, Error>({
+    queryKey: [...ADMIN_STORAGE_QUERY_KEY, "image-size", key],
+    queryFn: async () => {
+      const img = new Image();
+      img.src = await getStorageSignedUrl(key);
+      await img.decode();
+      return { width: img.naturalWidth, height: img.naturalHeight };
+    },
+    enabled,
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
+    retry: 0,
+  });
+}
+
+type DeleteVariables ={ keys: string[]; force?: boolean };
 
 export function useDeleteStorageFiles() {
   const queryClient = useQueryClient();

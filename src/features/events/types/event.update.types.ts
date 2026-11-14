@@ -137,6 +137,11 @@ export type EventResourceSubType =
   | "form_published"
   | "form_archived"
   | "form_restored"
+  // Revisão do form publicado (edição durante o evento).
+  | "form_revision_opened"
+  | "form_revision_draft_updated"
+  | "form_revision_discarded"
+  | "form_revised"
   | "project_created"
   | "project_updated"
   | "project_deleted"
@@ -158,11 +163,16 @@ export type EventResourceSubType =
   | "evaluation_locked"
   | "evaluation_unlocked"
   | "evaluation_no_show"
-  | "evaluation_round_opened"
+  | "evaluation_no_show_undone"
+  // Vínculo aberto: pegou / desistiu da vaga.
+  | "evaluation_claimed"
+  | "evaluation_released"
   // Fase 4a — reabrir (unlock de avaliação enviada/ausente) e descartar/restaurar da consolidação.
   | "evaluation_reopened"
   | "evaluation_discarded"
   | "evaluation_discard_restored"
+  // Nota recalculada por uma revisão do formulário.
+  | "evaluation_rescored"
   | "task_created"
   | "task_updated"
   | "task_status_changed"

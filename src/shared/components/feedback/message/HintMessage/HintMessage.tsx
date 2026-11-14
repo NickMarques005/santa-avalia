@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import clsx from "clsx";
 import styles from "./HintMessage.module.scss";
 import { HintMessageProps } from "./types";
 import { LuInfo } from "react-icons/lu";
+import MessageDismissButton from "../MessageDismissButton";
 
 const HintMessage: React.FC<HintMessageProps> = ({
   children,
@@ -11,7 +12,11 @@ const HintMessage: React.FC<HintMessageProps> = ({
   icon: Icon = LuInfo,
   iconSize = 14,
   className,
+  dismissible = true,
+  onDismiss,
 }) => {
+  const [dismissed, setDismissed] = useState(false);
+
   const variantClass = themeColor ? undefined : styles[`variant-${variant}`];
 
   // Gera as cores dinamicamente baseado no themeColor
@@ -23,6 +28,13 @@ const HintMessage: React.FC<HintMessageProps> = ({
         "--hint-icon": themeColor,
       } as React.CSSProperties)
     : undefined;
+  if (dismissible && dismissed) return null;
+
+  const handleDismiss = () => {
+    setDismissed(true);
+    onDismiss?.();
+  };
+
   return (
     <div
       className={clsx(styles.hintMessage, variantClass, className)}
@@ -32,6 +44,7 @@ const HintMessage: React.FC<HintMessageProps> = ({
         {Icon && <Icon size={iconSize} color="currentColor" />}
       </div>
       <div className={styles.content}>{children}</div>
+      {dismissible && <MessageDismissButton compact onClick={handleDismiss} />}
     </div>
   );
 };

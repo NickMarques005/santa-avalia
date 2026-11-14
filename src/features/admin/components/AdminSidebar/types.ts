@@ -5,7 +5,7 @@ import { UserRole } from "@/shared/types/auth/userRole.types";
 import { Location } from "react-router-dom";
 
 export interface AdminSidebarProps {
-    adminLocation: Location<any>;
+    adminLocation: Location;
     menuItems: SidebarStructure[];
     toolsItems: SidebarSettingsStructure[];
     user: UserData | null;

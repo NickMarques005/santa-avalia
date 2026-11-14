@@ -21,6 +21,7 @@ const ResponseShortTextField: React.FC<ResponseShortTextFieldProps> = ({
     <div className={clsx(styles.fieldWrapper, className)}>
       <input
         type="text"
+        autoComplete="off"
         id={questionId}
         name={questionId}
         value={value as string}

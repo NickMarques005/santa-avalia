@@ -1,15 +1,81 @@
 $card-hover-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 20, 0.06);
 
-.imageWrapper {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #e9ebef;
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
-    transition: box-shadow 0.35s ease;
+// ---------- Casca (grid e lista) ----------
 
+.card,
+.listCard {
+    background: #fdfdfd;
+    border-radius: 12px;
+    box-shadow: $shadow-ambient-lg;
+    cursor: pointer;
+    transition: box-shadow 0.22s ease;
+
+    &:hover,
+    &:focus-visible {
+        box-shadow: $card-hover-shadow;
+
+        .image {
+            transform: scale(1.05);
+        }
+
+        .imageWrapper::after {
+            opacity: 1;
+        }
+
+        // Sem foto: surge o tema vermelho (fade + leve zoom-out), como no card de projeto.
+        .fallback {
+            color: #fff;
+
+            &::before {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .fallbackStars {
+            transform: scale(1.06);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid #fca5a5;
+        outline-offset: 2px;
+    }
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 8px;
+}
+
+// Agendada: ainda fora da janela — capa esmaecida, igual ao rascunho dos cards de evento.
+.scheduled {
+    .image,
+    .fallback {
+        filter: grayscale(55%);
+        opacity: 0.85;
+    }
+
+    &:hover {
+        .image,
+        .fallback {
+            filter: grayscale(25%);
+            opacity: 0.95;
+        }
+    }
+}
+
+// ---------- Mídia ----------
+
+.media {
+    position: relative;
+    height: 150px;
+    flex-shrink: 0;
+    border-radius: 10px;
+
+    // Contorno luminoso no hover — mesmo do header de MyEventGridCard / capa dos forms.
     &::after {
         content: "";
         position: absolute;
@@ -18,9 +84,41 @@ $card-hover-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 2
         pointer-events: none;
         opacity: 0;
         box-shadow:
-            inset 0 0 0 2px rgba(239, 68, 68, 0.9),
-            inset 0 0 14px 2px rgba(239, 68, 68, 0.22);
+            0 0 0 2px rgba(239, 68, 68, 0.95),
+            0 0 16px 4px rgba(239, 68, 68, 0.28),
+            0 0 30px 8px rgba(220, 38, 38, 0.1);
         transition: opacity 0.35s ease;
+    }
+}
+
+.card:is(:hover, :focus-visible) .media::after {
+    opacity: 1;
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    overflow: hidden;
+    background: #f2f2f2;
+
+    // Barra de acento na base, como na capa do card de projeto.
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #c31428, #e63946, #ff006e);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+
+    &:has(.fallback)::after {
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.15));
     }
 }
 
@@ -29,271 +127,302 @@ $card-hover-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 2
     width: 100%;
     height: 100%;
     display: block;
-    transition: transform 0.35s ease, filter 0.35s ease;
-}
-
-.fallbackStar1,
-.fallbackStar2 {
-    filter: brightness(0) invert(1);
-    opacity: 0.22;
-    transition: opacity 0.35s ease;
-}
-
-.fallbackStar2 {
-    opacity: 0.32;
-}
-
-.card:hover,
-.listCard:hover {
-    .imageWrapper {
-        box-shadow: 0 0 14px 3px rgba(239, 68, 68, 0.22);
-
-        &::after {
-            opacity: 1;
-        }
-    }
-
-    .fallbackStar1 {
-        opacity: 0.34;
-    }
-
-    .fallbackStar2 {
-        opacity: 0.48;
-    }
+    transition:
+        transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        filter 0.25s ease,
+        opacity 0.25s ease,
+        color 0.4s ease;
 }
 
 .image {
     object-fit: cover;
 }
 
+// Fallback neutro dos recursos (Form/Projeto): cinza claro + ilustração apagada; vermelho só no hover.
 .fallback {
-    background:
-        radial-gradient(circle at bottom right, rgba(255, 184, 148, 0.65), rgba(255, 255, 255, 0) 55%),
-        radial-gradient(circle at center, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2)),
-        #eb4d5a;
     position: relative;
     display: grid;
     place-items: center;
     overflow: hidden;
-    filter: grayscale(15%);
+    background: #f2f2f2;
+    color: #c5b4b6;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.22), transparent 55%),
+            linear-gradient(135deg, #b4182c 0%, #e63946 60%, #ff006e 130%);
+        opacity: 0;
+        transform: scale(1.12);
+        transition:
+            opacity 0.45s ease,
+            transform 0.7s cubic-bezier(0.22, 0.8, 0.2, 1);
+    }
 }
 
-.card:hover .fallback {
-    filter: grayscale(0%);
-}
-
-.fallbackStar1 {
-    position: absolute;
-    right: 42px;
-    bottom: -2px;
-    width: 96px;
-    height: 96px;
-    transform: rotate(-12deg);
-}
-
-.fallbackStar2 {
-    position: absolute;
-    right: 6px;
-    bottom: 4px;
-    width: 64px;
-    height: 64px;
-    transform: rotate(4deg);
-}
-
-.fallbackIconWrap {
+// Três estrelas: a do meio maior e mais alta, as laterais inclinadas para fora.
+.fallbackStars {
     position: relative;
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-    display: grid;
-    place-items: center;
-    color: #fff;
-    font-size: 1.7rem;
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    box-shadow: 0 4px 14px rgba(120, 0, 20, 0.25);
-    backdrop-filter: blur(4px);
-}
-
-.formBadge {
-    display: inline-flex;
+    z-index: 1;
+    display: flex;
     align-items: center;
     gap: 6px;
-    flex-shrink: 0;
-    padding: 4px 10px 4px 8px;
-    border-radius: 50px;
-    border: 1px solid #e5e7eb;
-    background: #fff;
-    color: #374151;
-    font-size: 0.75rem;
-    font-weight: 600;
-    white-space: nowrap;
+    font-size: 16px;
+    transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1);
+
+    svg {
+        fill: currentColor;
+        fill-opacity: 0.35;
+        stroke-width: 1.5;
+        flex-shrink: 0;
+    }
 }
 
-.formDot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0, 0, 0, 0.08);
+.starCenter {
+    width: 4em;
+    height: 4em;
+    transform: translateY(-0.4em);
 }
 
-.media .formBadge {
-    border-color: transparent;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+.starSide {
+    width: 2.9em;
+    height: 2.9em;
+    transform: translateY(0.45em) rotate(-12deg);
+
+    &:last-child {
+        transform: translateY(0.45em) rotate(12deg);
+    }
 }
 
-.contextRow {
+.mediaStatus {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 56px;
+    z-index: 2;
+}
+
+.mediaActions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+}
+
+// Botão ⋮ do fallback: white filled em repouso; no hover do card (capa vermelha) vira vidro escuro com
+// contorno branco. `.x.x` sobe a especificidade para vencer o hover do Button.module.
+.fallbackToggle.fallbackToggle {
+    transition:
+        background 0.35s ease,
+        border-color 0.35s ease,
+        color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.card:is(:hover, :focus-visible) .fallbackToggle.fallbackToggle {
+    background: rgba(120, 0, 20, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    color: #fff;
+    box-shadow: none;
+    backdrop-filter: blur(6px);
+
+    &:hover {
+        background: rgba(120, 0, 20, 0.42);
+        border-color: #fff;
+        color: #fff;
+    }
+}
+
+.mediaRing {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+}
+
+// Bloco de prazo — mesmo formato do bloco de data dos cards de evento.
+.dateTile {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    z-index: 2;
+    min-width: 48px;
+    height: 46px;
+    padding: 0 6px;
     display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    min-width: 0;
-}
-
-.contextIcon {
-    color: #6b7280;
-    flex-shrink: 0;
-    margin-top: 3px;
-}
-
-.contextText {
-    font-size: 0.85rem;
-    line-height: 1.35;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.projectText {
-    color: #374151;
-}
-
-.eventText {
-    color: #6b7280;
-}
-
-.progressRow {
-    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 10px;
-    min-width: 0;
+    justify-content: center;
+    background: #fff;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
 }
 
-.progressBar {
-    flex: 1;
-    min-width: 0;
+.dateDay {
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 700;
+    color: #1f1f1f;
 }
 
-.progressTrack.progressTrack {
-    background-color: #f1f2f4;
-}
-
-.progressLabel {
+.dateMonth {
+    margin-top: 2px;
     font-size: 0.75rem;
-    color: #6b7280;
-    font-weight: 500;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    font-weight: 700;
+    color: #999;
 }
+
+.dateCaption {
+    margin-top: 1px;
+    font-size: 0.6rem;
+    line-height: 1;
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.dateTile_amber {
+    border-color: #fcd34d;
+
+    .dateDay {
+        color: #b45309;
+    }
+}
+
+.dateTile_red .dateDay {
+    color: #c8102e;
+}
+
+// ---------- Pill de status (sem dot: cor + ícone) ----------
 
 .pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    width: fit-content;
-    padding: 4px 11px;
+    max-width: 100%;
+    padding: 4px 11px 4px 9px;
     border-radius: 50px;
     border: 1px solid transparent;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
+    line-height: 1.2;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.pillNeutral,
-.due_none,
-.due_normal {
-    background: #f3f4f6;
-    color: #4b5563;
+.media .pill {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(6px);
 }
 
-.due_scheduled {
-    background: #e0e7ff;
-    color: #4338ca;
+.tone_green {
+    background: #dcfce7;
+    color: #15803d;
 }
 
-.due_today,
-.due_soon {
+.tone_blue {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.tone_amber {
     background: #fef3c7;
     color: #92400e;
     border-color: #fcd34d;
 }
 
-.due_overdue {
+.tone_red {
     background: #fee2e2;
     color: #b91c1c;
     border-color: #fca5a5;
 }
 
-.updatedAt {
-    font-size: 0.75rem;
-    color: #6b7280;
-    white-space: nowrap;
+.tone_indigo {
+    background: #e0e7ff;
+    color: #4338ca;
 }
 
-.card {
-    background: #fdfdfd;
-    border-radius: 12px;
-    box-shadow: $shadow-ambient-lg;
+.tone_neutral {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+// ---------- Anel de progresso / selo de nota ----------
+
+// Disco branco com respiro em volta do anel, para destacar sobre qualquer capa.
+.ring {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #1e3a8a;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+
+    .ringSvg {
+        position: absolute;
+        inset: 5px;
+    }
+}
+
+.ringTrack {
+    fill: none;
+    stroke: #e2e8f0;
+}
+
+.ringLabel {
+    position: relative;
+    display: inline-flex;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0f172a;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+.ringGrade .ringLabel {
+    font-size: 0.95rem;
+    color: inherit;
+}
+
+// ---------- Corpo ----------
+
+.body {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 8px 8px 14px;
-    cursor: pointer;
-    height: 100%;
-    transition: box-shadow 0.22s ease, transform 0.22s ease;
+    gap: 6px;
+    flex: 1;
+    padding: 12px 6px 12px;
+    min-width: 0;
+}
 
-    &:hover {
-        box-shadow: $card-hover-shadow;
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: #9ca3af;
 
-        .image {
-            transform: scale(1.03);
-        }
-    }
-
-    &:focus-visible {
-        outline: 2px solid #c8102e;
-        outline-offset: 2px;
-    }
-
-    > :not(.media) {
-        margin-inline: 6px;
+    svg {
+        flex-shrink: 0;
     }
 }
 
-.media {
-    position: relative;
-    height: 140px;
-    flex-shrink: 0;
-}
-
-.mediaBadge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-}
-
-.mediaActions {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-}
-
-.glassToggle {
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(6px);
-    border-color: transparent;
+.eyebrowText {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .title {
@@ -309,69 +438,137 @@ $card-hover-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 2
     overflow: hidden;
 }
 
-.body {
+.formRow {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
 }
+
+// Ícone do formulário num quadradinho com a cor do tema (cinza quando o form não tem tema).
+.formIconWrap {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: #9ca3af;
+    color: #fff;
+}
+
+.evaluatorRow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    font-size: 0.8rem;
+    color: #6b7280;
+
+    > :first-child {
+        flex-shrink: 0;
+    }
+}
+
+.evaluatorName {
+    min-width: 0;
+    color: #4b5563;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.evaluatorMe {
+    flex-shrink: 0;
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.formTitle {
+    min-width: 0;
+    font-size: 0.83rem;
+    color: #4b5563;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.formChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    padding: 2px 8px;
+    border-radius: 50px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #4b5563;
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+// ---------- Rodapé ----------
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 6px 2px;
+    border-top: 1px solid #f1f2f4;
+}
+
+.meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: 0.78rem;
+    color: #6b7280;
+
+    svg {
+        flex-shrink: 0;
+    }
+}
+
+.metaText {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+// ---------- Lista ----------
 
 .listCard {
     display: flex;
     align-items: center;
-    gap: 14px;
-    background: #fdfdfd;
-    border-radius: 12px;
-    box-shadow: $shadow-ambient-lg;
-    padding: 10px 14px 10px 10px;
-    cursor: pointer;
-    transition: box-shadow 0.22s ease, transform 0.22s ease;
-
-    &:hover {
-        box-shadow: $card-hover-shadow;
-
-        .image,
-        .fallback {
-            transform: scale(1.03);
-        }
-    }
-
-    &:focus-visible {
-        outline: 2px solid #c8102e;
-        outline-offset: 2px;
-    }
+    gap: 16px;
+    padding: 8px 12px 8px 8px;
+    min-height: 88px;
 }
 
-.listImage {
-    .fallbackIconWrap {
-        width: 38px;
-        height: 38px;
-        border-radius: 11px;
-        font-size: 1.15rem;
-    }
-
-    .fallbackStar1,
-    .fallbackStar2 {
-        display: none;
-    }
-
-    width: 112px;
-    height: 80px;
+.listThumb {
+    position: relative;
+    width: 120px;
+    height: 72px;
     flex-shrink: 0;
+    border-radius: 10px;
+    overflow: hidden;
+
+    .fallbackStars {
+        gap: 3px;
+        font-size: 7px;
+    }
 }
 
 .listMain {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    flex: 1;
-    min-width: 0;
-}
-
-.listRowTop {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    gap: 4px;
+    flex: 1 1 220px;
     min-width: 0;
 }
 
@@ -380,64 +577,79 @@ $card-hover-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 2
     font-size: 0.98rem;
     font-weight: 600;
     color: #1f2937;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
-.listContext {
+.listCol {
     display: flex;
-    flex-wrap: wrap;
-    column-gap: 18px;
-    row-gap: 2px;
+    align-self: stretch;
+    padding-left: 16px;
+    border-left: 1px solid #f1f2f4;
+    min-width: 0;
+}
 
-    .contextText {
-        -webkit-line-clamp: 1;
-        line-clamp: 1;
-        max-width: 280px;
+.listForm {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    flex: 1 1 220px;
+}
+
+.listStatus {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+    flex: 0 0 180px;
+
+    .meta {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        display: block;
     }
 }
 
-.listMain .progressRow {
-    max-width: 280px;
-}
-
-.listSide {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 6px;
+.listRing {
     flex-shrink: 0;
+
+    .ring {
+        box-shadow: 0 0 0 1px #eef0f3, 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
 }
 
 .listCta {
-    width: 190px;
-    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    flex: 0 0 120px;
 }
 
 @include is-laptop-down {
-    .listCta {
+    .listForm {
         display: none;
     }
 }
 
 @include is-tablet-down {
-    .listContext .contextText {
-        max-width: 200px;
-    }
-
-    .listSide .updatedAt {
+    .listCta {
         display: none;
     }
 }
 
 @include is-mobile-large-down {
-    .listImage {
+    .listCard {
+        gap: 12px;
+    }
+
+    .listThumb {
         width: 72px;
         height: 64px;
     }
 
-    .listSide {
+    .listStatus {
         display: none;
     }
 }

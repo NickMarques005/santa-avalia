@@ -177,6 +177,28 @@
   word-break: break-word;
 }
 
+.fullDescription {
+  max-height: 350px;
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  @include thin-scrollbar;
+
+  &:focus-visible {
+    outline: 2px solid rgba(195, 20, 50, 0.35);
+    outline-offset: 2px;
+  }
+}
+
 .fieldValueEmpty {
   font-size: 0.82rem;
   font-weight: 400;
@@ -284,17 +306,6 @@
   background: rgba(107, 114, 128, 0.08);
   color: #6b7280;
   border: 1px solid rgba(107, 114, 128, 0.15);
-
-  // ponto de status
-  &::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    opacity: 0.7;
-    flex-shrink: 0;
-  }
 
   &[data-active="true"] {
     background: rgba(22, 163, 74, 0.08);

@@ -15,7 +15,8 @@
     position: absolute;
     border-radius: 50%;
     overflow: hidden;
-    border: 2px solid white;
+    border: 2px solid var(--avatar-ring);
+    box-shadow: var(--avatar-ring-shadow);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -35,14 +36,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #bbb;
-    color: #fff;
+    background: var(--avatar-bg);
+    color: var(--avatar-color);
+    box-shadow: var(--avatar-shadow);
 }
 
 .extraAvatar {
-    background-color: #ffffff;
-    color: rgb(80, 24, 24);
-    font-weight: bold;
+    background: var(--avatar-extra-bg);
+    color: var(--avatar-extra-color);
+    font-weight: var(--avatar-extra-weight);
+    box-shadow: var(--avatar-extra-shadow);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -52,124 +55,9 @@
 .membersText {
     font-size: 14px;
     font-weight: 500;
-    color: #333;
+    color: var(--avatar-label);
     white-space: nowrap;
 }
 
-// light: fundos claros/brancos (corpo de card, células de tabela) — a
-// borda branca do neutral não teria contraste nesses fundos.
-.variant-light {
-    .avatarWrapper {
-        border-color: #e4e6ea;
-    }
-
-    .avatarPlaceholder {
-        background-color: #ffffff;
-        color: #888;
-    }
-
-    .extraAvatar {
-        background-color: #eef0f3;
-        color: #55585f;
-    }
-
-    .membersText {
-        color: #666b74;
-    }
-}
-
-// dark: fundos/temas escuros (painéis, overlays dark).
-.variant-dark {
-    .avatarWrapper {
-        border-color: #2a2a2e;
-    }
-
-    .avatarPlaceholder {
-        background-color: #55585f;
-        color: #ffffff;
-    }
-
-    .extraAvatar {
-        background-color: #3a3b40;
-        color: #f1f2f4;
-    }
-
-    .membersText {
-        color: #d8dade;
-    }
-}
-
-// ocean: dark "glass" azul-oceano — pensado pra avatares sobre o fundo
-// de oceano do LiveEventsSidebarWidget. Cores opacas (sem alpha) pra que a
-// sobreposição dos avatares não deixe um transparecer no outro.
-.variant-ocean {
-    .avatarWrapper {
-        border-color: #0c3d68;
-        box-shadow: 0 2px 6px rgba(4, 8, 24, 0.35);
-    }
-
-    .avatarPlaceholder {
-        background: linear-gradient(145deg, #2a8fb0 0%, #12507f 55%, #0a2f5c 100%);
-        color: #d9f6fb;
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.35),
-            inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-    }
-
-    .extraAvatar {
-        background: linear-gradient(145deg, #0f4a7a 0%, #07244f 100%);
-        color: #e6fbff;
-        font-weight: 600;
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.28),
-            inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-    }
-
-    .membersText {
-        color: #d9f6fb;
-    }
-}
-
-// primary: mesmo scheme vermelho do Button (btn-primary-filled) — pensado
-// pra contextos com foco na ação principal/dono do evento.
-.variant-primary {
-    .avatarWrapper {
-        border-color: #ffdada;
-    }
-
-    .avatarPlaceholder {
-        background-color: #e03030;
-        color: #ffffff;
-    }
-
-    .extraAvatar {
-        background-color: #ffffff;
-        color: #e03030;
-    }
-
-    .membersText {
-        color: #b71c1c;
-    }
-}
-
-// admin: mesmo scheme azul do Button (btn-admin-filled) — pensado pra
-// contextos administrativos/staff.
-.variant-admin {
-    .avatarWrapper {
-        border-color: #d7e3ff;
-    }
-
-    .avatarPlaceholder {
-        background: linear-gradient(135deg, #483ed6 0%, #5184dd 100%);
-        color: #ffffff;
-    }
-
-    .extraAvatar {
-        background-color: #ffffff;
-        color: #483ed6;
-    }
-
-    .membersText {
-        color: #3c48a8;
-    }
-}
+// Tema (scheme × variant) vem das variáveis --avatar-* geradas pelo mixin compartilhado com o AvatarWrap.
+@include avatar-scheme-classes;

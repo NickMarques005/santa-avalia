@@ -228,7 +228,7 @@ const SyncSessionFloatingPanel: React.FC<SyncSessionFloatingPanelProps> = ({
             </section>
 
             {selectedSession && overwriteRows.length > 0 && (
-              <AlertMessage
+              <AlertMessage dismissible={false}
                 variant="warning"
                 compact
                 title="Esta sessão já tem informações"

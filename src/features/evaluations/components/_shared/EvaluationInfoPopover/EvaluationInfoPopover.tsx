@@ -15,6 +15,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import ResourceStatusBadge from "@/shared/components/primitives/badge/ResourceStatusBadge";
 import AvatarSlider from "@/shared/components/composition/avatar-slider/AvatarSlider";
+import { AVATAR_BADGE_PRESETS } from "@/shared/components/primitives/avatar/AvatarCornerBadge";
 import DisciplinePill from "./DisciplinePill";
 import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
 import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
@@ -261,6 +262,7 @@ const EvaluationInfoPopover: React.FC<EvaluationInfoPopoverProps> = ({
                 name: member.name,
                 avatar: member.avatar,
                 caption: member.isLeader ? "Líder" : "Integrante",
+                badge: member.isLeader ? AVATAR_BADGE_PRESETS.leader : undefined,
               }))}
               onSeeMore={handleGoToProject}
             />

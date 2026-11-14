@@ -1,8 +1,13 @@
 import { useCurrentBuildForm } from "@/features/form-builder/contexts/CurrentBuildFormContext";
 import { isFormStructureLocked } from "@/features/form/helpers/isFormStructureLocked.helper";
+import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 
-// true quando o form aberto no construtor está publicado/arquivado — a estrutura fica somente leitura.
+// true quando o form aberto no construtor está publicado/arquivado — a estrutura fica somente leitura. Com uma
+// REVISÃO aberta (form publicado editado durante o evento) o builder edita o rascunho, então volta a ser editável.
+// Sem permissão de editar formulários no evento (o servidor Yjs avisa na conexão), fica sempre somente leitura.
 export const useIsFormStructureLocked = (): boolean => {
   const { currentForm } = useCurrentBuildForm();
-  return isFormStructureLocked(currentForm?.status);
+  const canEditStructure = useFormBuilderStore((state) => state.ui.canEditStructure);
+  if (!canEditStructure) return true;
+  return isFormStructureLocked(currentForm?.status) && !currentForm?.revisionState;
 };

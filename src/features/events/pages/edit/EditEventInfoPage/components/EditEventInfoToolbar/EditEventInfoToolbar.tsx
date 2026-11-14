@@ -2,8 +2,9 @@ import React from "react";
 import styles from "./EditEventInfoToolbar.module.scss";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
 import EventStatusBadge from "@/shared/components/primitives/badge/EventStatusBadge";
+import HelpButton from "@/features/documentation/components/HelpButton";
 import Button from "@/shared/components/controls/toggle/button/Button/Button";
-import { LuPencil, LuExternalLink, LuCheck } from "react-icons/lu";
+import { LuPencil, LuExternalLink, LuCheck, LuCalendar } from "react-icons/lu";
 import { MdLink, MdAccessTime } from "react-icons/md";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
 import { AcademicEvent } from "@/features/events/types/event.types";
@@ -26,11 +27,6 @@ const EditEventInfoToolbar: React.FC<EditEventInfoToolbarProps> = ({
 }) => {
   const { open: openEditInfoPanel } = useEditEventInfo();
   const { copied, copyEventLink } = useCopyEventLink();
-  // Presença de página (nível 1) do domínio "info" — inclui tanto quem só
-  // está vendo esta aba quanto quem tem o painel de edição aberto (mesmo
-  // domínio, ver InfoEditingPresenceProvider). Como esta página não tem
-  // edição inline de campo, usamos verb="nesta página" em vez do default
-  // "editando" pra não superestimar quem só está visualizando.
   const { otherActiveActors, isSelfActive } = useCollaborationPageView(
     currentEvent.id,
     "info",
@@ -53,8 +49,6 @@ const EditEventInfoToolbar: React.FC<EditEventInfoToolbarProps> = ({
 
   return (
     <CustomWrapper variant="outlined" className={styles.wrapper}>
-      {/* Fora do fluxo de propósito (ver .presenceFloating) — não deve
-          empurrar infoRow quando alguém entra/sai da página. */}
       <CollaboratorStack
         otherActors={otherActiveActors}
         isSelfActive={isSelfActive}
@@ -71,7 +65,11 @@ const EditEventInfoToolbar: React.FC<EditEventInfoToolbarProps> = ({
               className={styles.eventImg}
             />
           ) : (
-            <div className={styles.imgPlaceholder} aria-hidden="true" />
+            <div className={styles.imgPlaceholder} aria-hidden="true">
+              <span className={styles.placeholderIconWrap}>
+                <LuCalendar size={24} />
+              </span>
+            </div>
           )}
         </div>
 
@@ -127,7 +125,7 @@ const EditEventInfoToolbar: React.FC<EditEventInfoToolbarProps> = ({
                 <EventPermissionGate
                   require="canEditEvent"
                   fallback={
-                    <InfoMessage
+                    <InfoMessage dismissible={false}
                       variant="warning"
                       compact
                       description="Você não tem permissão para editar as informações deste evento."
@@ -147,6 +145,11 @@ const EditEventInfoToolbar: React.FC<EditEventInfoToolbarProps> = ({
               )}
             </div>
             <div className={styles.actionsRight}>
+              <HelpButton
+                slug="eventos/criacao"
+                size="sm"
+                ariaLabel="Ajuda sobre as informações do evento"
+              />
               <Button
                 leftIcon={LuExternalLink}
                 variant="outline"

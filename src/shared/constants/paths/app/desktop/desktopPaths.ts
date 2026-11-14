@@ -6,6 +6,8 @@ export const DesktopPaths = {
   // WORKSPACE
   WORKSPACE_MY_EVENTS: "workspace/meus-eventos",
   WORKSPACE_MY_EVALUATIONS: "workspace/minhas-avaliacoes",
+  // Lista + página de cada apresentação (abas geral/configuracoes) — sem rota global de apresentações.
+  WORKSPACE_MY_PRESENTATIONS: "workspace/minhas-apresentacoes",
   // Rota antiga dos formulários (hoje na biblioteca) — só para redirecionar links salvos.
   WORKSPACE_MY_FORMS_LEGACY: "workspace/meus-formularios",
 

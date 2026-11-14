@@ -49,6 +49,9 @@ export default function BaseTabsBar<T extends string>({
                 />
               )}
               <span className={styles.label}>{tab.label}</span>
+              {tab.count !== undefined && (
+                <span className={styles.count}>{tab.count}</span>
+              )}
             </button>
           );
         })}

@@ -15,6 +15,8 @@ export interface SubmitWithScoringProviderProps {
   // Callbacks de lifecycle
   clearAutoSave?: () => void;
   markAsSaved?: () => void;
+  /** Envio real substituível (avaliador externo); ausente = PATCH /evaluations/:id/submit. */
+  onSubmit?: import("@/shared/hooks/app-form/useAppFormSubmission").SubmitResponseFormHandler;
   children: React.ReactNode;
 }
 

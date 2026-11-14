@@ -1,0 +1,8 @@
+// Ocupa a altura do pai flex (ex: BaseFloatingPanel) e repassa o limite pros
+// filhos, pra que o FloatingPanelContent consiga rolar.
+.fill {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}

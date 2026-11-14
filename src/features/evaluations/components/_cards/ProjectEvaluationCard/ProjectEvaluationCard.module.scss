@@ -3,8 +3,8 @@
     display: flex;
     align-items: stretch;
     border-radius: 12px;
-    border: 1px solid rgba(0, 0, 0, 0.07);
-    background: #fafafa;
+    border: 1px solid #eee6e7;
+    background: #fff;
     overflow: hidden;
     transition: border-color 160ms ease, box-shadow 160ms ease;
 
@@ -15,54 +15,34 @@
 }
 
 .thumb {
-    width: 64px;
+    width: 112px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-right: 1px solid rgba(0, 0, 0, 0.06);
-    background: #fff;
+    border-right: 1px solid #f6dfe3;
+    background: linear-gradient(135deg, #fdecef 0%, #f9d9df 100%);
 }
 
-.thumbImg {
-    width: 40px;
-    height: 40px;
-    border-radius: 0.5rem;
-    object-fit: cover;
+.thumbImage {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
     display: block;
-    border: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.thumbIconWrap {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.thumbCompleted {
-    background: linear-gradient(135deg, #c31432 0%, #e05878 100%);
-}
-
-.thumbPending {
-    background: linear-gradient(135deg, #9ca3af 0%, #d1d5db 100%);
-}
-
-.thumbNoShow {
-    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+    filter: drop-shadow(0 4px 6px rgba(122, 31, 54, 0.15));
 }
 
 .body {
     flex: 1;
-    padding: 11px 13px;
+    padding: 0.875rem 1rem;
     display: flex;
-    gap: 7px;
+    gap: 0.75rem;
     min-width: 0;
     justify-content: space-between;
 }
 
 .leftContainer {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -70,8 +50,8 @@
 }
 
 .avatarImg {
-    width: 26px;
-    height: 26px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     object-fit: cover;
     display: block;
@@ -80,8 +60,8 @@
 }
 
 .avatarFallback {
-    width: 26px;
-    height: 26px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -95,7 +75,7 @@
 }
 
 .avatarInitials {
-    font-size: 9px;
+    font-size: 13px;
     font-weight: 700;
     color: rgba(255, 255, 255, 0.92);
     line-height: 1;
@@ -105,7 +85,8 @@
 .evaluatorArea {
     display: flex;
     flex-direction: row;
-    gap: 0.5rem;
+    gap: 0.625rem;
+    align-items: center;
     min-width: 0;
 }
 
@@ -118,9 +99,9 @@
 }
 
 .evaluatorName {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     font-weight: 600;
-    color: #111827;
+    color: #1c1417;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -128,59 +109,15 @@
 }
 
 .evaluatorSub {
-    font-size: 0.6875rem;
-    color: #9ca3af;
+    font-size: 0.75rem;
+    color: #8a8185;
     line-height: 1.25;
 }
 
-.badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 7px;
-    border-radius: 999px;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    white-space: nowrap;
-    flex-shrink: 0;
-    border: 1px solid transparent;
-}
-
-.badgeDot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.badgeCompleted {
-    background: #dcfce7;
-    color: #166534;
-    border-color: #bbf7d0;
-
-    .badgeDot {
-        background: #16a34a;
-    }
-}
-
-.badgePending {
-    background: #fef9c3;
-    color: #854d0e;
-    border-color: #fef08a;
-
-    .badgeDot {
-        background: #ca8a04;
-    }
-}
-
-.badgeNoShow {
-    background: #fee2e2;
-    color: #991b1b;
-    border-color: #fecaca;
-
-    .badgeDot {
-        background: #dc2626;
-    }
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
 }
 
 .rightContainer {
@@ -191,41 +128,86 @@
     gap: 0.75rem;
 }
 
-.contentArea {
-    flex: 1;
+.feedback,
+.feedbackEmpty {
+    margin: 0 0 0 calc(30px + 0.625rem);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    font-style: italic;
+}
+
+// <button> resetado: só vira clicável quando o texto transborda.
+.feedback {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.125rem;
+    padding: 0;
+    border: none;
+    background: none;
+    text-align: left;
+    font-family: inherit;
+    color: #4a4247;
+    cursor: default;
     min-width: 0;
 }
 
-.feedback {
-    margin: 0;
-    font-size: 0.75rem;
-    color: #4b5563;
-    line-height: 1.55;
-    font-style: italic;
-    border-left: 2px solid #e5e7eb;
-    border-radius: 0;
-    padding-left: 0.5rem;
+.feedbackToggleable {
+    cursor: pointer;
 
+    &:hover .feedbackToggle {
+        color: #9b1028;
+    }
+
+    &:focus-visible {
+        outline: 2px solid rgba(195, 20, 40, 0.35);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+}
+
+.feedbackText {
+    width: 100%;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.feedbackClamped {
     display: -webkit-box;
-    -webkit-line-clamp: 5;
-    line-clamp: 5;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
-.contextText {
-    margin: 0;
+.feedbackToggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
     font-size: 0.75rem;
-    color: #9ca3af;
-    font-style: italic;
-    line-height: 1.45;
+    font-style: normal;
+    font-weight: 600;
+    color: #c31432;
+    transition: color 0.15s ease;
+}
+
+.feedbackChevron {
+    transition: transform 0.2s ease;
+}
+
+.feedbackChevronUp {
+    transform: rotate(180deg);
+}
+
+.feedbackEmpty {
+    color: #9a9195;
 }
 
 .gradePill {
     display: inline-flex;
     align-items: baseline;
     gap: 2px;
-    padding: 4px 10px;
+    padding: 5px 12px;
     border-radius: 999px;
     border: 1.5px solid transparent;
     flex-shrink: 0;
@@ -233,26 +215,22 @@
 }
 
 .gradeValue {
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
     line-height: 1;
 }
 
-// Variantes de tamanho para N/A e —
+// "Sem nota"
 .gradeValueSm {
     font-size: 0.8125rem;
     font-weight: 600;
 }
 
-.gradeValueMd {
-    font-size: 0.875rem;
-    font-weight: 500;
-}
-
 .gradeMax {
-    font-size: 0.625rem;
+    font-size: 0.8rem;
     font-weight: 500;
-    color: #9ca3af;
+    color: #a0818b;
 }
 
 .gradeGreen {
@@ -278,7 +256,19 @@
 @include is-mobile-down {
     .thumb {
         width: 100%;
-        height: 60px;
+        height: 72px;
+        border-right: none;
+        border-bottom: 1px solid #f6dfe3;
+    }
+
+    .thumbImage {
+        width: 52px;
+        height: 52px;
+    }
+
+    .feedback,
+    .feedbackEmpty {
+        margin-left: 0;
     }
 
     .card {

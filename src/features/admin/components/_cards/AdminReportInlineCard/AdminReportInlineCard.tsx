@@ -1,7 +1,5 @@
 import React, { useMemo } from "react";
-import { LuDownload, LuTrash2, LuExternalLink } from "react-icons/lu";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
-import CardLink from "@/shared/components/controls/toggle/link/CardLink";
 import ProfileAvatar from "@/shared/components/primitives/avatar/ProfileAvatar";
 import { REPORT_STATUS_CONFIG } from "@/features/admin/constants/report-status.map.labels";
 import { formatFileSize } from "@/shared/utils/file/fileValidation";
@@ -10,22 +8,14 @@ import {
   getAvatarColor,
   getAvatarTextColor,
 } from "@/features/admin/constants/user-status.map.labels";
-import {
-  ReportItem,
-  ReportFormatType,
-  ReportType,
-} from "@/features/reports/types/report.types";
-import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
+import { ReportType } from "@/features/reports/types/report.types";
+import type { AdminReportItem } from "@/features/admin/types/adminReport.types";
+import type { AdminReportMenuAction } from "../adminReportCard.types";
+import { buildAdminReportMenuOptions } from "../shared/adminReportMenuOptions";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import styles from "./AdminReportInlineCard.module.scss";
 import images from "@/shared/utils/ui/images/images";
-
-const FORMAT_IMAGES: Record<ReportFormatType, string> = {
-  pdf: images.generic_images.icons.files.pdf.default,
-  csv: images.generic_images.icons.files.csv.default,
-  xlsx: images.generic_images.icons.files.xls.default,
-  docx: images.generic_images.icons.files.doc.default,
-};
+import { REPORT_FORMAT_IMAGES } from "@/features/reports/constants/reportFormatImages";
 
 // Cor/ícone/rótulo do tipo vêm do TYPE_CONFIG (fonte única, a mesma dos badges da página de gerenciamento).
 const getTypeVisual = (type: ReportType) => {
@@ -33,17 +23,15 @@ const getTypeVisual = (type: ReportType) => {
   return { label, icon, color: accent, bg: `rgba(${accentRgb},0.1)` };
 };
 
-type ReportAction = "view" | "download" | "delete";
-
 interface AdminReportInlineCardProps {
-  report: ReportItem;
-  detailPath: string;
-  onAction?: (value: ReportAction, report: ReportItem) => void;
+  // A listagem do admin já resolve o autor (nome + avatar); `createdBy` é só o id.
+  report: AdminReportItem;
+  /** Clicar no card = "Ver detalhes". */
+  onAction?: (value: AdminReportMenuAction, report: AdminReportItem) => void;
 }
 
 const AdminReportInlineCard: React.FC<AdminReportInlineCardProps> = ({
   report,
-  detailPath,
   onAction,
 }) => {
   const fmt = report.format ?? "pdf";
@@ -52,63 +40,40 @@ const AdminReportInlineCard: React.FC<AdminReportInlineCardProps> = ({
   const TypeIcon = typeCfg.icon;
 
   const formatImage =
-    FORMAT_IMAGES[fmt] ?? images.generic_images.icons.files.pdf.default;
+    REPORT_FORMAT_IMAGES[fmt] ?? images.generic_images.icons.files.pdf.default;
 
-  const avatarBg = report.createdBy
-    ? getAvatarColor(report.createdBy)
-    : "#64748b";
-  const avatarFg = report.createdBy
-    ? getAvatarTextColor(report.createdBy)
-    : "#fff";
+  const creatorName = report.createdByName ?? null;
+  const avatarBg = creatorName ? getAvatarColor(creatorName) : "#64748b";
+  const avatarFg = creatorName ? getAvatarTextColor(creatorName) : "#fff";
 
-  const dropdownHeader = report.createdBy ? (
+  const dropdownHeader = creatorName ? (
     <div className={styles.dropdownCreatedBy}>
       <span className={styles.dropdownCreatedByLabel}>Criado por</span>
       <div className={styles.dropdownCreatedByAuthor}>
         <ProfileAvatar
           size={26}
+          avatarImage={report.createdByAvatar ?? undefined}
           backgroundColor={avatarBg}
           iconColor={avatarFg}
         />
-        <span className={styles.dropdownCreatedByName}>{report.createdBy}</span>
+        <span className={styles.dropdownCreatedByName}>{creatorName}</span>
       </div>
     </div>
   ) : null;
 
-  const dropdownActions = useMemo<ActionDropdownOption<ReportAction>[]>(
-    () => [
-      {
-        label: "Ver detalhes",
-        value: "view",
-        icon: LuExternalLink,
-        variant: "default",
-      },
-      {
-        label: "Download",
-        value: "download",
-        icon: LuDownload,
-        variant: "default",
-        hasBottomDivider: true,
-      },
-      {
-        label: "Excluir",
-        value: "delete",
-        icon: LuTrash2,
-        variant: "danger",
-      },
-    ],
-    [],
-  );
+  // Mesmas opções (por status) da página de gerenciamento.
+  const dropdownActions = useMemo(() => buildAdminReportMenuOptions(report, "manage"), [report]);
 
-  const handleSelect = (value: ReportAction) => {
+  const handleSelect = (value: AdminReportMenuAction) => {
     onAction?.(value, report);
   };
 
   return (
     <div className={styles.row}>
-      <CardLink
-        to={detailPath}
-        linkLabel={`Ver detalhes do relatório ${report.title}`}
+      <button
+        type="button"
+        onClick={() => onAction?.("view", report)}
+        aria-label={`Ver detalhes do relatório ${report.title}`}
         className={styles.rowLink}
       >
         <div className={styles.content}>
@@ -180,16 +145,19 @@ const AdminReportInlineCard: React.FC<AdminReportInlineCardProps> = ({
             {<statusCfg.iconCompact size={14} />}
           </span>
         </div>
-      </CardLink>
+      </button>
 
       <div className={styles.dropdownCol}>
         <ActionDropdown
           actions={dropdownActions}
           onSelect={handleSelect}
           iconSize={17}
+          iconOnly
+          showChevron={false}
           ariaLabel={`Ações do relatório ${report.title}`}
           dropdownMaxWidth={220}
           header={dropdownHeader}
+          buttonVariant={"ghost"}
         />
       </div>
     </div>

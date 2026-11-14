@@ -1,10 +1,12 @@
 import React from "react";
 import clsx from "clsx";
 import { TbHistory, TbInbox } from "react-icons/tb";
+import { FaRegUser } from "react-icons/fa";
+import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import InfoSideRow from "@/shared/components/composition/row/InfoSideRow";
 import ActivityIconWrap from "@/features/activities/components/ActivityIconWrap";
-import ActivityMessage from "@/features/activities/components/ActivityMessage";
+import MarkupText from "@shared/components/display/text/MarkupText";
 import { eventActivityScopeLabelMap } from "@/features/activities/constants/event-activity-scope.map.labels";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import type { ActivitySeverity, EventActivity } from "@/features/activities/types/activity.types";
@@ -62,13 +64,27 @@ const LiveRecentActivityCard: React.FC<LiveRecentActivityCardProps> = ({ activit
             <li key={activity.id} className={clsx(styles.item, styles[`severity-${activity.severity}`])}>
               <span className={styles.iconCell}>
                 <ActivityIconWrap type={activity.scope} size={36} />
+                {/* Selo de quem fez: só em ação de pessoa (atividade do sistema não tem actor); sem foto, ícone de pessoa. */}
+                {activity.actor && (
+                  <AvatarWrap
+                    src={activity.actor.avatarUrl}
+                    alt={activity.actor.name}
+                    icon={FaRegUser}
+                    shape="circle"
+                    size={18}
+                    fallbackIconSize={10}
+                    scheme="neutral"
+                    variant="outline"
+                    className={styles.actorAvatar}
+                  />
+                )}
               </span>
 
               <InfoSideRow
                 className={styles.itemBody}
                 info={
                   <div className={styles.text}>
-                    <p className={styles.message}><ActivityMessage message={activity.message} /></p>
+                    <p className={styles.message}><MarkupText message={activity.message} /></p>
                     <span className={styles.detail}>
                       {eventActivityScopeLabelMap[activity.scope]}
                       {activity.actor && <> · {activity.actor.name}</>}

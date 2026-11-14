@@ -2,8 +2,6 @@
     position: relative;
 }
 
-// Fora do fluxo — ver comentário no .tsx. Poka acima do canto superior
-// direito do card, sem reservar espaço próprio.
 .presenceFloating {
     position: absolute;
     top: -14px;
@@ -53,9 +51,41 @@
 }
 
 .imgPlaceholder {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+    background:
+        radial-gradient(60% 70% at 50% 50%, rgba(100, 116, 139, 0.08) 0%, transparent 70%),
+        linear-gradient(135deg, #f9fafb, #f3f4f6);
+
+    // Grade de pontos discreta, esmaecendo nas bordas
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(17, 24, 39, 0.09) 1px, transparent 1px);
+        background-size: 14px 14px;
+        mask-image: radial-gradient(70% 80% at 50% 50%, #000 0%, transparent 100%);
+    }
+}
+
+.placeholderIconWrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid #dde2e8;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f4f7 100%);
+    color: #5b6676;
+    box-shadow:
+        0 0 0 6px rgba(255, 255, 255, 0.7),
+        0 0 0 7px rgba(100, 116, 139, 0.1);
 }
 
 .infoBlock {

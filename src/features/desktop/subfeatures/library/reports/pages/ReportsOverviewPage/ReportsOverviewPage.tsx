@@ -17,6 +17,7 @@ import ReportListControls from "@/features/reports/components/ReportListControls
 import ReportShareLinkFloatingPanel from "@/features/reports/components/ReportShareLinkFloatingPanel";
 import type { ReportItem } from "@/features/reports/types/report.types";
 import ReportsRenderer from "./components/ReportsRenderer";
+import HelpButton from "@/features/documentation/components/HelpButton";
 
 const PAGE_SIZE = 12;
 
@@ -130,14 +131,17 @@ const ReportsOverviewPage: React.FC = () => {
         totalCount={data?.total ?? 0}
         eventOptions={eventOptions}
         actions={
-          <Button
-            leftIcon={LuFilePlus}
-            scheme="primary"
-            radius="pill"
-            onClick={() => navigateTo(CompleteDesktopPaths.LIBRARY_REPORTS_CREATE)}
-          >
-            Criar relatório
-          </Button>
+          <>
+            <HelpButton slug="relatorios/introducao" mobileSize="sm" />
+            <Button
+              leftIcon={LuFilePlus}
+              scheme="primary"
+              radius="pill"
+              onClick={() => navigateTo(CompleteDesktopPaths.LIBRARY_REPORTS_CREATE)}
+            >
+              Criar relatório
+            </Button>
+          </>
         }
       />
       {renderContent()}

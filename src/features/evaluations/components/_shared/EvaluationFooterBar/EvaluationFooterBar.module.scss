@@ -3,7 +3,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     padding: 14px 24px;
     background: #fff;
     border-top: 1px solid #eef0f3;
@@ -17,6 +17,7 @@
     align-items: center;
     gap: 10px;
     min-width: 0;
+    flex: 0 1 auto;
 }
 
 .avatar {
@@ -69,6 +70,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-shrink: 0;
 }
 
 .actions button.finalizeButton {
@@ -95,6 +97,7 @@
     flex-direction: column;
     gap: 5px;
     min-width: 150px;
+    flex: 0 1 150px;
 }
 
 .progressText {
@@ -118,10 +121,48 @@
     transition: width 0.3s ease;
 }
 
-.saveIdle {
+.save {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 0.78rem;
     color: #9ca3af;
     white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.saveSaving {
+    color: #6b7280;
+}
+
+.saveError {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.spinning {
+    animation: footer-save-spin 0.9s linear infinite;
+}
+
+@keyframes footer-save-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// Faixa intermediária (até 900px): some o "Você está avaliando como" e o progresso encolhe para caber numa linha só.
+@include is-tablet-down {
+    .identityHint {
+        display: none;
+    }
+
+    .status {
+        gap: 14px;
+    }
+
+    .progress {
+        min-width: 96px;
+    }
 }
 
 @include is-mobile-large-down {

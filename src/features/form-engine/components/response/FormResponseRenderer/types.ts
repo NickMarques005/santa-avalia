@@ -1,4 +1,5 @@
 // FormResponseRenderer/types.ts
+import type { IconType } from "react-icons";
 import { FormThemeColor } from "@/features/form/types/form-theme.types";
 import { FormHeader, FormSection } from "@/features/form/types/form.types";
 import {
@@ -29,10 +30,13 @@ export interface FormResponseRendererProps {
   isSubmitSuccess?: boolean;
   onResetSuccess?: () => void;
   onExitForm?: () => void;
+  // Abre a resposta enviada (só leitura). Ocupa o botão principal quando não há onResetSuccess.
+  onViewResponse?: () => void;
   // Textos da tela de sucesso (default = formulário/prévia); a avaliação real sobrescreve.
   successTitle?: string;
   successDescription?: string;
   exitFormLabel?: string;
+  exitFormIcon?: IconType;
 
   // Features
   questionNumbering?: QuestionNumberingConfig;
@@ -51,6 +55,8 @@ export interface FormResponseRendererProps {
   scoringData?: FormScoringData;
   onScoringChange?: (questionId: string, data: QuestionScoringData | null) => void;
   scoreResult?: FormScoreResult | null; // Resultado final de pontuação calculado externamente
+  // Nota final digitada pelo avaliador (modo manual) — mostrada na tela de sucesso quando não há pontuação calculada.
+  manualFinalGrade?: { value: number; max: number };
 
   onSeeResultsClick?: () => void;
 

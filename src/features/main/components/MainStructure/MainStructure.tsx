@@ -23,6 +23,7 @@ import { MAIN_LAYOUT_SCROLL_ID } from "@/shared/constants/layout/scroll.constant
 import PublicLiveEventsButton from "../PublicLiveEventsButton";
 import PublicSearchButton from "../PublicSearchButton";
 import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
+import NotificationController from "@/features/notifications/controller/NotificationController";
 
 const MainStructure = () => {
   useScrollHandling();
@@ -79,6 +80,14 @@ const MainStructure = () => {
     [unreadCount],
   );
 
+  // Busca pública + eventos em andamento: os mesmos no header desktop e no mobile.
+  const leadingActions = (
+    <>
+      <PublicSearchButton />
+      <PublicLiveEventsButton />
+    </>
+  );
+
   useEffect(() => {
     if (!isMobileOrTablet) {
       headerBehavior.closeAll();
@@ -98,6 +107,7 @@ const MainStructure = () => {
               togglesState={togglesState}
               accountData={accountData}
               headerBadges={headerBadges}
+              leadingActions={leadingActions}
             />
 
             <MobileOverlays
@@ -110,7 +120,10 @@ const MainStructure = () => {
               username={user?.username || user?.email?.split("@")[0]}
               accountImageUri={user?.avatar}
               userRole={user?.role}
-              onNotificationsToggle={headerBehavior.notifications.toggle}
+              onNotificationsToggle={() => {
+                headerBehavior.account.close();
+                headerBehavior.notifications.open();
+              }}
               isNotificationsOpen={headerBehavior.notifications.isOpen}
               isAwaitingApproval={isAwaitingApproval}
               awaitingApprovalOpen={headerBehavior.awaitingApproval.isOpen}
@@ -121,6 +134,22 @@ const MainStructure = () => {
               }
               user={user}
             />
+
+            {isUserActive && (
+              <NotificationController
+                isOpen={headerBehavior.notifications.isOpen}
+                onClose={headerBehavior.notifications.close}
+                triggerRef={
+                  headerBehavior.notifications
+                    .triggerRef as React.RefObject<HTMLElement>
+                }
+                fallbackTriggerRef={
+                  headerBehavior.account
+                    .triggerRef as React.RefObject<HTMLElement>
+                }
+                placement="bottom-end"
+              />
+            )}
 
             {isMobileLargeDown && (
               <AuthNavigationDrawer
@@ -138,12 +167,7 @@ const MainStructure = () => {
               accountData={accountData}
               headerBadges={headerBadges}
               scrollContainerRef={layoutRef}
-              leadingActions={
-                <>
-                  <PublicSearchButton />
-                  <PublicLiveEventsButton />
-                </>
-              }
+              leadingActions={leadingActions}
             />
 
             {user && (

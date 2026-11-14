@@ -25,11 +25,15 @@ export function useHorizontalScrollState(
     const el = containerRef.current;
     if (!el) return;
 
+    // Folga de 2px: com escala de tela (125%/150%) o `scrollLeft` é fracionário e o fim real fica ~1,5px antes de
+    // `scrollWidth - clientWidth` (que vêm arredondados) — com 1px o botão da direita nunca sumia.
+    const EDGE = 2;
     const update = () => {
+      const maxScroll = el.scrollWidth - el.clientWidth;
       setState({
-        canScrollLeft: el.scrollLeft > 1,
-        canScrollRight: el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
-        hasOverflow: el.scrollWidth > el.clientWidth + 1,
+        canScrollLeft: el.scrollLeft > EDGE,
+        canScrollRight: maxScroll - el.scrollLeft > EDGE,
+        hasOverflow: maxScroll > EDGE,
       });
     };
     update();

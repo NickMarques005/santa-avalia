@@ -45,14 +45,14 @@ export const useInitializeBuilderShortcuts = () => {
     () => [
       // Atalhos para Navegação
       {
-        keys: ["Ctrl", "j"],
+        keys: ["Alt", "j"],
         handler: () => itemNavigation.goToNextItem(),
         category: "navigation",
         actionLabel: "Ir para a próxima questão",
         preventDefault: true,
       },
       {
-        keys: ["Ctrl", "k"],
+        keys: ["Alt", "k"],
         handler: () => itemNavigation.goToPreviousItem(),
         category: "navigation",
         actionLabel: "Ir para a questão anterior",

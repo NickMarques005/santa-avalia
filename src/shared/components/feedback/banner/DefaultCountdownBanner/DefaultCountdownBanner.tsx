@@ -1,62 +1,83 @@
-// src/components/DefaultCountdownBanner/DefaultCountdownBanner.tsx
 import React from "react";
 import clsx from "clsx";
 import styles from "./DefaultCountdownBanner.module.scss";
 import { DefaultCountdownBannerProps } from "./types";
-import { getCountdownParts, getCountdownMobileParts } from "@/shared/utils/countdown/computeCountdown";
-import { FaClock } from "react-icons/fa6";
-import { RiHourglassFill } from "react-icons/ri";
+
+const pad = (value: number) => String(value).padStart(2, "0");
+
 const DefaultCountdownBanner: React.FC<DefaultCountdownBannerProps> = ({
+  tone = "brand",
+  icon: Icon,
+  eyebrow,
+  title,
+  description,
   countdown,
-  mode = "none",
+  illustrationSrc,
   className,
-  isMobile = false
 }) => {
-  const parts = isMobile ? getCountdownMobileParts(countdown) : getCountdownParts(countdown);
-  if (!countdown || !parts || parts === "Encerrado") {
-    if (parts === "Encerrado") {
-      return <div className={clsx(styles.countdownBanner, className)}>
-          <div className={styles.bannerInfo}>
-            <div className={styles.bannerIconContainer}>
-              <FaClock size={28} color="#fff" />
-            </div>
-            <div className={styles.bannerTextContainer}>
-              <h3 className={styles.bannerTitle}>Encerrado</h3>
-            </div>
+  const units =
+    countdown && !countdown.isFinished
+      ? [
+          { key: "days", value: String(countdown.days), label: countdown.days === 1 ? "dia" : "dias" },
+          { key: "hours", value: pad(countdown.hours), label: "horas" },
+          { key: "minutes", value: pad(countdown.minutes), label: "min" },
+          { key: "seconds", value: pad(countdown.seconds), label: "seg" },
+        ]
+      : null;
+
+  return (
+    <div className={clsx(styles.root, className)}>
+      <section className={clsx(styles.banner, styles[`tone-${tone}`])}>
+        <div className={styles.content}>
+          <div className={styles.text}>
+            <span className={styles.eyebrow}>
+              <Icon size={14} aria-hidden="true" />
+              {eyebrow}
+            </span>
+            <h3 className={styles.title}>{title}</h3>
+            {description && <p className={styles.description}>{description}</p>}
           </div>
-        </div>;
-    }
-    return null;
-  }
-  const title = mode === "untilEnd" ? "Tempo restante" : "Vai começar em:";
-  return <div className={clsx(styles.countdownBanner, className)}>
-      <div className={styles.bannerInfo}>
-        <div className={styles.bannerIconContainer}>
-          <RiHourglassFill color="#fff" />
-        </div>
-        <div className={styles.bannerTextContainer}>
-          <h3 className={styles.bannerTitle}>{title}</h3>
-        </div>
-      </div>
 
-      <div className={styles.countdownGrid}>
-
-        {isMobile && Array.isArray(parts) ? <div className={styles.timeUnit} role="group" aria-label={`Tempo: ${parts.map(p => p.value).join(" ")} (dias horas minutos segundos)`}>
-            <div className={styles.mobileSequence}>
-              {parts.map((part, index) => {
-            const isDay = index === 0;
-            const display = isDay ? String(part.value) : String(part.value).padStart(2, "0");
-            return <div key={index} className={styles.mobileSegment} aria-hidden={false}>
-                    <span className={styles.mobileValue}>{display}</span>
-                    <span className={styles.mobileLabel}>{part.label}</span>
-                  </div>;
-          })}
+          {units && (
+            <div
+              className={styles.countdown}
+              role="timer"
+              aria-label={units.map((u) => `${u.value} ${u.label}`).join(", ")}
+            >
+              {units.map((unit, index) => (
+                <React.Fragment key={unit.key}>
+                  {index > 0 && (
+                    <span className={styles.separator} aria-hidden="true">
+                      :
+                    </span>
+                  )}
+                  <div className={styles.unit} aria-hidden="true">
+                    <span className={styles.unitValue}>{unit.value}</span>
+                    <span className={styles.unitLabel}>{unit.label}</span>
+                  </div>
+                </React.Fragment>
+              ))}
             </div>
-          </div> : Array.isArray(parts) && parts.map((part, index) => <div key={index} className={styles.timeUnit} role="group" aria-label={`${part.value} ${part.label}`}>
-              <span className={styles.timeValue}>{part.value}</span>
-              <span className={styles.timeLabel}>{part.label}</span>
-            </div>)}
-      </div>
-    </div>;
+          )}
+        </div>
+
+        <div className={styles.illustration} aria-hidden="true">
+          {illustrationSrc ? (
+            <span
+              className={styles.illustrationArt}
+              style={
+                {
+                  "--cb-illustration": `url("${illustrationSrc}")`,
+                } as React.CSSProperties
+              }
+            />
+          ) : (
+            <Icon className={styles.illustrationFallback} />
+          )}
+        </div>
+      </section>
+    </div>
+  );
 };
+
 export default DefaultCountdownBanner;

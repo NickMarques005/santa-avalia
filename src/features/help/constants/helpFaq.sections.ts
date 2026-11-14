@@ -163,7 +163,7 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
     category: "Avaliações",
     question: "É possível editar uma avaliação já enviada?",
     answer:
-      "Depois de enviada, a avaliação fica registrada. Para refazê-la, quem gerencia as avaliações do evento precisa reabri-la ou abrir uma nova rodada. Com o evento encerrado, as avaliações ficam bloqueadas para garantir a integridade dos relatórios.",
+      "Depois de enviada, a avaliação fica registrada. Para refazê-la, quem gerencia as avaliações do evento precisa reabri-la. Com o evento encerrado, as avaliações ficam bloqueadas para garantir a integridade dos relatórios.",
     docLink: CompleteDocumentationPaths.EVALUATIONS_TRACKING,
   },
 

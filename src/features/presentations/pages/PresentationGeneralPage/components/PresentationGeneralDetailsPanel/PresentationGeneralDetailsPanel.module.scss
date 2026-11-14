@@ -1,0 +1,32 @@
+.description {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #4b5563;
+  white-space: pre-line;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.86rem;
+
+  dt {
+    color: #6b7280;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 500;
+    color: #1f2937;
+    text-align: right;
+  }
+}

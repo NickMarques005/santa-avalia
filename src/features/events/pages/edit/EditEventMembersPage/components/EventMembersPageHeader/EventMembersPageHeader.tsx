@@ -1,4 +1,5 @@
 import React from "react";
+import HelpButton from "@/features/documentation/components/HelpButton";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { FaUserPlus } from "react-icons/fa6";
 import PageSectionHeader from "@/shared/components/composition/section/PageSectionHeader";
@@ -28,7 +29,7 @@ const EventMembersPageHeader: React.FC<EventMembersPageHeaderProps> = ({
   // também aparece aqui.
   const { otherActiveActors, isSelfActive } = useCollaborationPageView(eventId, "members");
 
-  const actions = (
+  const addAction = (
     <EventPermissionGate anyOf={["canManageMembers", "canInviteGuests"]}>
       <Button
         variant="filled"
@@ -52,7 +53,12 @@ const EventMembersPageHeader: React.FC<EventMembersPageHeaderProps> = ({
           verb="nesta página"
         />
       }
-      rightContent={locked ? undefined : actions}
+      rightContent={
+        <>
+          <HelpButton slug="eventos/introducao/colaboradores" mobileSize="sm" />
+          {!locked && addAction}
+        </>
+      }
     />
   );
 };

@@ -1,11 +1,12 @@
 import React from "react";
 import { FaRegFolderOpen } from "react-icons/fa6";
-import { LuArrowRight } from "react-icons/lu";
+import { LuArrowRight, LuSettings2 } from "react-icons/lu";
 import styles from "./LiveProjectDetailHeader.module.scss";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import GenericProgressBar from "@/shared/components/feedback/progress-bar/GenericProgressBar";
 import Button from "@/shared/components/controls/toggle/button/Button";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import LiveProjectAssignedBadge from "@/features/events/components/_cards/LiveEventProjectCard/components/LiveProjectAssignedBadge/LiveProjectAssignedBadge";
 import { LIVE_PROJECT_STATE_CONFIG } from "@/features/events/constants/liveProjectControls.options";
 import type { LiveEventProjectItem } from "@/features/events/types/event.live.project.types";
@@ -14,11 +15,15 @@ import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 interface LiveProjectDetailHeaderProps {
   project: LiveEventProjectItem;
   onViewEvaluations: () => void;
+  // Detalhe do projeto em Recursos (modo edição); só vem pra quem gerencia recursos.
+  manageTo?: string;
 }
 
-const LiveProjectDetailHeader: React.FC<LiveProjectDetailHeaderProps> = ({ project, onViewEvaluations }) => {
+const LiveProjectDetailHeader: React.FC<LiveProjectDetailHeaderProps> = ({ project, onViewEvaluations, manageTo }) => {
   const { isMobileLargeDown } = useResponsive();
-  const { label: stateLabel, color: stateColor } = LIVE_PROJECT_STATE_CONFIG[project.evaluationState];
+  // null = quem consulta não gerencia nem avalia o projeto: sem andamento e sem atalho para avaliações.
+  const stateConfig = project.evaluationState ? LIVE_PROJECT_STATE_CONFIG[project.evaluationState] : null;
+  const stateColor = stateConfig?.color;
   const hasEvaluations = project.totalEvaluations > 0;
   const progress = hasEvaluations ? (project.completedEvaluations / project.totalEvaluations) * 100 : 0;
   const avatarSize = isMobileLargeDown ? 160 : 220;
@@ -42,9 +47,11 @@ const LiveProjectDetailHeader: React.FC<LiveProjectDetailHeaderProps> = ({ proje
         <h1 className={styles.title}>{project.name}</h1>
 
         <div className={styles.statusesRow}>
-          <span className={styles.stateBadge} style={{ "--state-color": stateColor } as React.CSSProperties}>
-            {stateLabel}
-          </span>
+          {stateConfig && (
+            <span className={styles.stateBadge} style={{ "--state-color": stateColor } as React.CSSProperties}>
+              {stateConfig.label}
+            </span>
+          )}
           {project.isAssignedToMe && <LiveProjectAssignedBadge />}
           {project.groupMembers.length > 0 && (
             <AvatarGroup
@@ -62,23 +69,36 @@ const LiveProjectDetailHeader: React.FC<LiveProjectDetailHeaderProps> = ({ proje
 
         {project.description && <p className={styles.description}>{project.description}</p>}
 
-        <div className={styles.progressBlock}>
-          <div className={styles.progressRow}>
-            <GenericProgressBar progress={progress} height={6} color={stateColor} className={styles.progressBar} />
-            <span className={styles.progressCount}>
-              {hasEvaluations ? `${project.completedEvaluations}/${project.totalEvaluations}` : "—"}
-            </span>
-          </div>
-          <span className={styles.progressCaption}>
-            {hasEvaluations ? "avaliações concluídas no evento" : "nenhum avaliador designado"}
-          </span>
-        </div>
+        {stateConfig ? (
+          <>
+            <div className={styles.progressBlock}>
+              <div className={styles.progressRow}>
+                <GenericProgressBar progress={progress} height={6} color={stateColor} className={styles.progressBar} />
+                <span className={styles.progressCount}>
+                  {hasEvaluations ? `${project.completedEvaluations}/${project.totalEvaluations}` : "—"}
+                </span>
+              </div>
+              <span className={styles.progressCaption}>
+                {hasEvaluations ? "avaliações concluídas no evento" : "nenhum avaliador designado"}
+              </span>
+            </div>
 
-        <div className={styles.actionsRow}>
-          <Button scheme="primary" variant="outline" onClick={onViewEvaluations} rightIcon={LuArrowRight}>
-            Ver avaliações deste projeto
-          </Button>
-        </div>
+            <div className={styles.actionsRow}>
+              <Button scheme="primary" variant="outline" onClick={onViewEvaluations} rightIcon={LuArrowRight}>
+                Ver avaliações deste projeto
+              </Button>
+              {manageTo && (
+                <ButtonLink to={manageTo} variant="outline" scheme="neutral" leftIcon={LuSettings2}>
+                  Gerenciar projeto
+                </ButtonLink>
+              )}
+            </div>
+          </>
+        ) : (
+          <span className={styles.progressCaption}>
+            Você não avalia este projeto — o andamento das avaliações fica com a organização do evento.
+          </span>
+        )}
       </div>
     </div>
   );

@@ -32,7 +32,7 @@ import {
   withAllLabel,
 } from "@/features/reports/constants/reportListControls.constants";
 import type { AdminReportFilterOptions } from "@/features/admin/types/adminReport.types";
-import AdminEventsSearchInput from "@/features/admin/pages/ManageEventsPage/components/AdminEventsSearchInput";
+import AdminSearchInput from "@/features/admin/components/AdminSearchInput";
 import {
   ADMIN_REPORT_LIFECYCLE_CATEGORIES,
   ADMIN_REPORT_STATUS_OPTIONS,
@@ -326,7 +326,7 @@ const ManageReportsControls: React.FC<ManageReportsControlsProps> = ({
   if (isMobileLargeDown) {
     return (
       <div className={styles.controlsSection}>
-        <AdminEventsSearchInput
+        <AdminSearchInput
           value={searchControls.search}
           onChange={searchControls.onSearchChange}
           placeholder="Buscar relatórios..."
@@ -353,7 +353,7 @@ const ManageReportsControls: React.FC<ManageReportsControlsProps> = ({
   return (
     <div className={styles.controlsSection}>
       <DefaultControlRow gap="1rem" className={styles.customRow}>
-        <AdminEventsSearchInput
+        <AdminSearchInput
           value={searchControls.search}
           onChange={searchControls.onSearchChange}
           placeholder="Buscar por título, evento, projeto ou autor..."

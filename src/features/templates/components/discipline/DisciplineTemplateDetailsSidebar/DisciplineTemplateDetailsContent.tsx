@@ -1,5 +1,6 @@
 import React from "react";
-import { LuCalendar, LuClock, LuUser } from "react-icons/lu";
+import { LuCalendar, LuClock } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import { FaGraduationCap } from "react-icons/fa6";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
 import CustomBadge from "@/shared/components/primitives/badge/CustomBadge";
@@ -64,7 +65,7 @@ const DisciplineTemplateDetailsContent: React.FC<
                 <AvatarWrap
                   src={responsible.avatarUrl}
                   alt={responsible.name}
-                  icon={LuUser}
+                  icon={FaRegUser}
                   shape="circle"
                   size={28}
                 />
@@ -108,7 +109,7 @@ const DisciplineTemplateDetailsContent: React.FC<
       <section className={styles.metaList}>
         {isOwnedByCurrentUser && (
           <div className={styles.metaRow}>
-            <LuUser size={13} />
+            <FaRegUser size={13} />
             <span>Criado por você</span>
           </div>
         )}

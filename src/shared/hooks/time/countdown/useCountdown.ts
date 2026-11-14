@@ -2,6 +2,9 @@ import { CountdownResult } from "@/shared/types/time/countdown.types";
 import { computeCountdown, DEFAULT_COUNTDOWN_TICK_INTERVAL } from "@/shared/utils/countdown/computeCountdown";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+// folga depois da virada do segundo, pra o tick nunca cair um pouco antes dela
+const TICK_MARGIN_MS = 20;
+
 export default function useCountdown(
   target?: Date | number | string | null,
   tickInterval = DEFAULT_COUNTDOWN_TICK_INTERVAL
@@ -21,7 +24,6 @@ export default function useCountdown(
   );
 
   const timeoutRef = useRef<number | null>(null);
-  const intervalRef = useRef<number | null>(null);
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -44,36 +46,34 @@ export default function useCountdown(
         clearTimeout(timeoutRef.current);
         timeoutRef.current = null;
       }
-      if (intervalRef.current != null) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-      }
     };
 
-    const scheduleAlignedTicks = () => {
-      // alinha ao próximo segundo (evita drift)
-      const now = Date.now();
-      const msToNextSecond = 1000 - (now % 1000);
-      // usa timeout para alinhar, depois interval regular
+    // Agenda o próximo tick na "virada" do segundo DA CONTAGEM (fração de ms do alvo), não na do relógio.
+    // Alinhar ao relógio só funciona se o alvo cai em segundo cheio; com ms quebrados (ex.: prazo
+    // prorrogado) o tick cai perto da virada e os segundos repetem/pulam. setTimeout reagendado a cada
+    // tick (em vez de setInterval) também não acumula drift.
+    const scheduleNext = () => {
+      const remaining = targetMs - Date.now();
+      if (remaining <= 0) return; // o último tick já gravou isFinished
+      const delay =
+        tickInterval > 1000 ? tickInterval : (remaining % 1000) + TICK_MARGIN_MS;
       timeoutRef.current = window.setTimeout(() => {
-        tick();
-        intervalRef.current = window.setInterval(tick, Math.max(500, tickInterval));
         timeoutRef.current = null;
-      }, msToNextSecond);
+        tick();
+        scheduleNext();
+      }, delay);
     };
 
     // visibilidade: quando aba oculta, limpamos timers; quando volta, recalculamos
     const handleVisibilityChange = () => {
-      if (document.hidden) {
-        clearTimers();
-      } else {
-        // atualiza imediatamente e reagenda
+      clearTimers();
+      if (!document.hidden) {
         tick();
-        scheduleAlignedTicks();
+        scheduleNext();
       }
     };
 
-    scheduleAlignedTicks();
+    scheduleNext();
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {

@@ -1,1 +1,1 @@
-export { default } from "./FormTemplatesPageLayout";
+export { default } from "./FormTemplatesPage";

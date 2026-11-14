@@ -1,8 +1,8 @@
 import React from "react";
 import clsx from "clsx";
-import { LuCheck } from "react-icons/lu";
 import { FaUser } from "react-icons/fa";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
+import AvatarCornerBadge, { AVATAR_BADGE_PRESETS } from "@/shared/components/primitives/avatar/AvatarCornerBadge";
 import styles from "./AvatarSlider.module.scss";
 import { AvatarSliderProps } from "./types";
 
@@ -20,34 +20,34 @@ const AvatarSlider: React.FC<AvatarSliderProps> = ({
   avatarVariant = "filled",
 }) => {
   const visible = items.slice(0, maxVisible);
+  // `status` é atalho para os presets (selo menor, como sempre foi); `badge` explícito tem prioridade.
+  const badgeOf = (item: (typeof items)[number]) =>
+    item.badge ?? (item.status ? { ...AVATAR_BADGE_PRESETS[item.status], size: 15, iconSize: 9 } : undefined);
   const extraCount = items.length - visible.length;
 
   return (
     <div className={clsx(styles.slider, className)}>
-      {visible.map((item) => (
-        <div key={item.id} className={styles.item} title={item.name}>
-          <span className={styles.avatarWrap}>
-            <AvatarWrap
-              src={item.avatar}
-              alt={item.name}
-              icon={FaUser}
-              shape="circle"
-              size={avatarSize}
-              scheme={avatarScheme}
-              variant={avatarVariant}
-            />
-            {item.status && (
-              <span
-                className={clsx(styles.status, styles[`status-${item.status}`])}
-              >
-                {item.status === "done" && <LuCheck size={9} color="#fff" />}
-              </span>
-            )}
-          </span>
-          <span className={styles.name}>{item.name}</span>
-          {item.caption && <span className={styles.caption}>{item.caption}</span>}
-        </div>
-      ))}
+      {visible.map((item) => {
+        const badge = badgeOf(item);
+        return (
+          <div key={item.id} className={styles.item} title={item.name}>
+            <span className={styles.avatarWrap}>
+              <AvatarWrap
+                src={item.avatar}
+                alt={item.name}
+                icon={FaUser}
+                shape="circle"
+                size={avatarSize}
+                scheme={avatarScheme}
+                variant={avatarVariant}
+              />
+              {badge && <AvatarCornerBadge {...badge} />}
+            </span>
+            <span className={styles.name}>{item.name}</span>
+            {item.caption && <span className={styles.caption}>{item.caption}</span>}
+          </div>
+        );
+      })}
 
       {extraCount > 0 && (
         <button type="button" className={styles.item} onClick={onSeeMore}>

@@ -112,7 +112,7 @@ const ReportOriginSelect: React.FC<ReportOriginSelectProps> = ({
       {helper && <p className={styles.helper}>{helper}</p>}
       {warning && (
         <div role="status">
-          <HintMessage variant="warning" icon={LuTriangleAlert}>
+          <HintMessage dismissible={false} variant="warning" icon={LuTriangleAlert}>
             {warning}
           </HintMessage>
         </div>

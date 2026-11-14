@@ -1,57 +1,35 @@
 import { useCallback } from "react";
 import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelToggle";
 import { useExportPanel } from "@/features/export/hooks/useExportPanel";
-import { useUserEditActions } from "./actions/useUserEditActions";
 import { useUserDeleteActions } from "./actions/useUserDeleteActions";
 import { useUserCreateActions } from "./actions/useUserCreateActions";
 import type { AppUser } from "@/features/user/types/user.types";
 import type {
   AdminUser,
   CreateAdminUserPayload,
-  UpdateAdminUserPayload,
 } from "@/features/admin/types/adminUser.types";
 import type { Response } from "@/shared/types/api/response.types";
-import type { EditUserFormValues } from "@/features/admin/components/EditUserFloatingPanel/types";
 import type { CreateUserFormValues } from "@/features/admin/components/CreateUserFloatingPanel/types";
 import type { UserExportFormat } from "@/features/export/hooks/useUsersExport";
 
 export interface UseAdminUserManagementActionsParams {
   filteredUsers: AppUser[];
   createUser: (payload: CreateAdminUserPayload) => Promise<Response<AdminUser>>;
-  updateUser: (
-    id: string,
-    payload: UpdateAdminUserPayload,
-  ) => Promise<Response<AdminUser>>;
-  removeUser: (id: string) => Promise<Response<null>>;
   removeManyUsers: (ids: string[]) => Promise<unknown>;
   isCreating: boolean;
-  isUpdating: boolean;
-  onDeleted?: (userId: string) => void;
   onDeletedMany?: (ids: string[]) => void;
-  onSaved?: (userId: string, data: EditUserFormValues) => void;
   onCreated?: (data: CreateUserFormValues) => void;
 }
 
 export const useAdminUserManagementActions = ({
   filteredUsers,
   createUser,
-  updateUser,
-  removeUser,
   removeManyUsers,
   isCreating,
-  isUpdating,
-  onDeleted,
   onDeletedMany,
-  onSaved,
   onCreated,
 }: UseAdminUserManagementActionsParams) => {
-  const edit = useUserEditActions({ updateUser, isUpdating, onSaved });
-  const remove = useUserDeleteActions({
-    removeUser,
-    removeManyUsers,
-    onDeleted,
-    onDeletedMany,
-  });
+  const remove = useUserDeleteActions({ removeManyUsers, onDeletedMany });
   const create = useUserCreateActions({ createUser, isCreating, onCreated });
 
   // Mobile details panel
@@ -82,18 +60,6 @@ export const useAdminUserManagementActions = ({
   );
 
   return {
-    // Edit
-    editPanel: edit.editPanel,
-    handleEditUser: edit.handleEditUser,
-    handleSaveUser: edit.handleSaveUser,
-    isEditLoading: edit.isEditLoading,
-
-    // Delete individual
-    deletePanel: remove.deletePanel,
-    deletingId: remove.deletingId,
-    handleDeleteUser: remove.handleDeleteUser,
-    handleConfirmDelete: remove.handleConfirmDelete,
-
     // Delete bulk
     bulkDeletePanel: remove.bulkDeletePanel,
     deletingIds: remove.deletingIds,

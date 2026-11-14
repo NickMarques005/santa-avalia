@@ -25,6 +25,7 @@ const ResponseNumberField: React.FC<ResponseNumberFieldProps> = ({
     <div className={clsx(styles.fieldWrapper, className)}>
       <input
         type="number"
+        autoComplete="off"
         id={questionId}
         name={questionId}
         value={numberValue ?? ""}

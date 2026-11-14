@@ -1,10 +1,12 @@
 import React from "react";
-import { LuX } from "react-icons/lu";
+import { LuBell, LuX } from "react-icons/lu";
 import styles from "./MobileUserSidebarHeader.module.scss";
 import { MobileUserSidebarHeaderProps } from "./types";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import IconToggleButtonWithBadge from "@/shared/components/controls/toggle/button/IconToggleButtonWithBadge";
 import { FaUser } from "react-icons/fa6";
+import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
+
 const MobileUserSidebarHeader: React.FC<MobileUserSidebarHeaderProps> = ({
   onClose,
   userName = "Usuário",
@@ -14,6 +16,7 @@ const MobileUserSidebarHeader: React.FC<MobileUserSidebarHeaderProps> = ({
   onNotificationsToggle,
   isNotificationsOpen
 }) => {
+  const { unreadCount } = useNotifications();
   const placeholderIconColor = variant === "dark" ? "rgba(255,255,255,0.7)" : "#6c757d";
   const {
     isMobileMediumDown
@@ -42,7 +45,7 @@ const MobileUserSidebarHeader: React.FC<MobileUserSidebarHeaderProps> = ({
         </div>
       </div>
       {isMobileMediumDown && <div className={styles.togglesContainer} role="toolbar" aria-label="Controles de notificação">
-          {onNotificationsToggle && <IconToggleButtonWithBadge icon="LuBell" iconSize={20} ariaLabel="Notificações" active={isNotificationsOpen} onClick={onNotificationsToggle} badge={null} variant="ghost" />}
+          {onNotificationsToggle && <IconToggleButtonWithBadge icon={LuBell} iconSize={20} ariaLabel="Notificações" active={isNotificationsOpen} onClick={onNotificationsToggle} badge={unreadCount || null} variant="ghost" />}
         </div>}
     </div>;
 };

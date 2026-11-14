@@ -72,11 +72,10 @@ const ResponseDropdownField: React.FC<ResponseDropdownFieldProps> = ({
         onChange={handleChange}
         placeholder={config.placeholder || "Selecione uma opção"}
         variant="none"
-        disabled={readOnly}
+        readOnly={readOnly}
         containerClassName={clsx(
           styles.dropdownContainer,
           showValidation && validationError && styles.invalid,
-          readOnly && styles.readOnly,
         )}
         dropdownClassName={clsx(
           styles.dropdown,

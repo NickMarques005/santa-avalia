@@ -96,7 +96,7 @@ const EditEventMembersPage: React.FC = () => {
           <SectionGridItem>
             <div className={styles.mainColumn}>
               {isClosed && (
-                <InfoMessage
+                <InfoMessage dismissible={false}
                   title={`Evento ${endedLabel}`}
                   description="Depois do fim do evento não é possível convidar, adicionar nem remover membros — a equipe e os avaliadores ficam como estavam, para preservar as avaliações. Papéis de organização e sair do evento continuam disponíveis."
                 />

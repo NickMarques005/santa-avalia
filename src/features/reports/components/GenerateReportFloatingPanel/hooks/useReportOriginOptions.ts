@@ -16,7 +16,7 @@ import {
 
 // Teto de itens carregados pro dropdown — o backend pagina; um evento com
 // mais projetos/disciplinas/avaliações que isso precisaria de busca
-// server-side no dropdown (SelectDropdown não tem), fora do escopo desta rodada.
+// server-side no dropdown (SelectDropdown não tem), fora do escopo.
 const ORIGIN_OPTIONS_LIMIT = 100;
 
 export interface UseReportOriginOptionsParams {
@@ -38,7 +38,7 @@ export interface UseReportOriginOptionsResult {
   isError: boolean;
 }
 
-// "Avaliador: Ana · Formulário X · Rodada 2" — só o que existir; no modo
+// "Avaliador: Ana · Formulário X" — só o que existir; no modo
 // restrito o avaliador é sempre o próprio usuário, então o nome some.
 const buildEvaluationDescription = (
   evaluation: ReportEvaluationOrigin,
@@ -47,7 +47,6 @@ const buildEvaluationDescription = (
   [
     !restricted && evaluation.evaluatorName ? `Avaliador: ${evaluation.evaluatorName}` : null,
     evaluation.formTitle,
-    evaluation.round > 1 ? `Rodada ${evaluation.round}` : null,
   ]
     .filter(Boolean)
     .join(" · ") || undefined;

@@ -1,29 +1,12 @@
 import type { CSSProperties } from "react";
 import { IconType } from "react-icons";
+import type { AvatarScheme, AvatarVariant } from "@/shared/types/components/avatar.types";
 
 export type AvatarWrapShape = "circle" | "rounded" | "banner";
 
-// Mesmo sistema de scheme × variant do Button (ver ButtonScheme/ButtonVariant
-// em shared/types/components/toggle.types.ts) — só que restrito às 4
-// combinações com sentido pra um avatar (sem action/danger/success/warning/
-// google aqui, sem outline/ghost/block também).
-export type AvatarWrapVariant = "filled" | "glass";
-export type AvatarWrapScheme =
-  | "primary"
-  | "neutral"
-  | "white"
-  | "admin"
-  // Gradiente radial coral/vermelho com vinheta — era o ÚNICO fundo do
-  // AvatarWrap antes deste ter scheme/variant. Preservado pra quem já
-  // contava com esse visual (ProjectDetailHeader, DisciplineDetailHeader,
-  // FormDetailHeader).
-  | "sunset"
-  // Gradiente framboesa/vinho do bloco "conector" de
-  // FormAssignmentDetailHeader (projeto ↔ formulário).
-  | "berry"
-  // Gradiente teal/cyan do fallback do LiveEventProjectCard — tema do
-  // Evento em Andamento (ex.: LiveProjectDetailHeader).
-  | "lagoon";
+// Temas compartilhados com o AvatarGroup — ver AvatarScheme/AvatarVariant em shared/types/components/avatar.types.ts.
+export type AvatarWrapVariant = AvatarVariant;
+export type AvatarWrapScheme = AvatarScheme;
 
 export interface AvatarWrapProps {
   src?: string | null;

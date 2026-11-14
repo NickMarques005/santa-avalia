@@ -178,9 +178,9 @@ const EditBasicInfoSection: React.FC<EditBasicInfoSectionProps> = ({
           <div className={`${styles.fieldRow} ${styles.fieldRowGrow}`}>
             <span className={styles.fieldLabel}>Descrição Completa</span>
             {currentEvent.description ? (
-              <span className={styles.fieldValue}>
+              <p className={styles.fullDescription} tabIndex={0}>
                 {currentEvent.description}
-              </span>
+              </p>
             ) : (
               <span className={styles.fieldValueEmpty}>Não informada</span>
             )}

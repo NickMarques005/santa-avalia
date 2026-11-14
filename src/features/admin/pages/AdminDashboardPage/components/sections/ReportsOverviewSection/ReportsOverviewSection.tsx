@@ -4,12 +4,13 @@ import DashboardCardSection from "@/shared/components/layout/dashboard/Dashboard
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
 import { ReportOverviewData } from "@/features/reports/types/report-overview.types";
-import { mockReportOverviewData } from "@/shared/mocks/adminReportOverviewMockData";
+import { useGetAdminReportsOverview } from "@/features/admin/services/dashboard/adminDashboard.api";
 import styles from "./ReportsOverviewSection.module.scss";
 import ReportTypeCard from "./components/ReportTypeCard";
 
 const ReportsOverviewSection: React.FC = () => {
-  const data: ReportOverviewData = mockReportOverviewData;
+  const { data: response } = useGetAdminReportsOverview();
+  const data: ReportOverviewData = response?.data ?? { total: 0, totalExported: 0, counts: [] };
 
   return (
     <DashboardCardSection

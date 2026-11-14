@@ -12,7 +12,11 @@ import {
   getProjectPublishBadge,
   getProjectPhaseBadge,
 } from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectResourcePage/constants/projectStatusBadge.config";
-import { getProjectLockReason, getProjectLockSummary } from "@/features/events/helpers/resourceLockReasons.helper";
+import {
+  getProjectLockReason,
+  getProjectLockSummary,
+  isEventLiveStatus,
+} from "@/features/events/helpers/resourceLockReasons.helper";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useListProjectSessions } from "@/features/events/services/session/useListProjectSessions.api";
@@ -58,9 +62,11 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
   const { isMobileLargeDown } = useResponsive();
   const publishBadge = getProjectPublishBadge(project.isPublished);
   const phaseBadge = getProjectPhaseBadge(project);
+  const { currentEvent } = useCurrentEditEvent();
+  // Evento em andamento: publicado não volta a rascunho — o botão some e o banner explica a retirada.
+  const isLiveLocked = project.isPublished && isEventLiveStatus(currentEvent?.event?.status);
   const publishDisabled = !project.isPublished && !canPublish;
 
-  const { currentEvent } = useCurrentEditEvent();
   const eventId = currentEvent?.event?.id ?? null;
   const period = currentEvent?.event?.period ?? null;
 
@@ -111,7 +117,7 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
   // no banner abaixo da descrição; o backend recusa as mesmas ações.
   const archiveLockReason = getProjectLockReason(project, "archive");
   const deleteLockReason = getProjectLockReason(project, "delete");
-  const lockSummary = getProjectLockSummary(project);
+  const lockSummary = getProjectLockSummary(project, currentEvent?.event?.status);
 
   const baseDropdownActions = getProjectDetailActions({
     canEmergencyUnpublish: canEmergencyUnpublish && project.isPublished,
@@ -199,7 +205,7 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
         )}
 
         {publishDisabled && publishBlockedReason && (
-          <AlertMessage
+          <AlertMessage dismissible={false}
             variant="warning"
             title="Não é possível publicar este projeto"
             description={publishBlockedReason}
@@ -209,9 +215,9 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
         )}
 
         {lockSummary && (
-          <AlertMessage
+          <AlertMessage dismissible={false}
             variant="info"
-            title="Projeto publicado — configuração congelada"
+            title={isLiveLocked ? "Evento em andamento — projeto travado" : "Projeto publicado — configuração congelada"}
             description={lockSummary}
             compact
             className={styles.lockAlert}
@@ -219,7 +225,7 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
         )}
 
         {scheduleMessage && (
-          <AlertMessage
+          <AlertMessage dismissible={false}
             variant="info"
             icon={LuCalendar}
             title={scheduleMessage.title}
@@ -232,18 +238,20 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
 
         <div className={styles.actionsRow}>
           <div className={styles.actionsLeft}>
-            <span title={publishDisabled ? publishBlockedReason : undefined}>
-              <Button
-                leftIcon={project.isPublished ? LuEyeOff : LuEye}
-                variant="filled"
-                scheme="primary"
-                onClick={onTogglePublish}
-                loading={isTogglingPublish}
-                disabled={publishDisabled}
-              >
-                {project.isPublished ? "Despublicar" : "Publicar"}
-              </Button>
-            </span>
+            {!isLiveLocked && (
+              <span title={publishDisabled ? publishBlockedReason : undefined}>
+                <Button
+                  leftIcon={project.isPublished ? LuEyeOff : LuEye}
+                  variant="filled"
+                  scheme="primary"
+                  onClick={onTogglePublish}
+                  loading={isTogglingPublish}
+                  disabled={publishDisabled}
+                >
+                  {project.isPublished ? "Despublicar" : "Publicar"}
+                </Button>
+              </span>
+            )}
             <ControlTooltipWrapper title="Editar">
               <Button
                 leftIcon={LuPencilLine}

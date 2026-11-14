@@ -12,13 +12,6 @@ interface OccurrenceEvaluationGroupListProps {
   hideEnded?: boolean;
 }
 
-// Lista genérica de OccurrenceEvaluationGroup (sessão real ou o bucket
-// sintético "sem sessão") — usada por Minhas Avaliações, que precisa
-// mostrar VÁRIOS grupos ao mesmo tempo (diferente do hub de Avaliações, que
-// só destaca a sessão ativa + o bucket sem sessão). O bucket sem sessão só é
-// filtrado por "esconder encerradas" quando o EventPeriod inteiro já
-// terminou — o que é o comportamento correto pra ele (ver `isUnassigned` em
-// event.live.evaluation.types.ts).
 const OccurrenceEvaluationGroupList: React.FC<OccurrenceEvaluationGroupListProps> = ({
   groups,
   canGrade,

@@ -106,7 +106,11 @@ const ViewEvaluationPage: React.FC = () => {
 
       {evaluation.status === "completed" && (
         <div className={styles.completedNotice} role="status">
-          <span>Avaliação finalizada: você está vendo as respostas enviadas.</span>
+          <span>
+            Avaliação finalizada: você está vendo as respostas enviadas.
+            {/* Só a organização reabre — o avaliador sem gestão é orientado a pedir. */}
+            {bundle.viewer.isEvaluator && !bundle.viewer.canManage && bundle.event?.status === "in_progress" && " Precisa corrigir algo? Peça à organização para reabri-la."}
+          </span>
           <ButtonLink
             to={CompleteEvaluationsPaths.EVALUATION_RESULTS.replace(":evaluationId", encodeURIComponent(evaluation.id))}
             variant="outline"

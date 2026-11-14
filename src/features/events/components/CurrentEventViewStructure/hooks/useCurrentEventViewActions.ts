@@ -4,12 +4,16 @@ import { useEventJoinAction } from "@/features/events/hooks/useEventJoinAction";
 import { useEventShare } from "@/features/events/hooks/useEventShare";
 import { useEventSaveAction } from "@/features/events/hooks/useEventSaveAction";
 import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
+import type { IconType } from "react-icons";
+import { FaUserPlus } from "react-icons/fa6";
+import { LuPencilLine } from "react-icons/lu";
 
 export type CurrentEventSecondaryAction = "save" | "share";
 
 export interface CurrentEventPrimaryAction {
   visible: boolean;
   label: string;
+  icon?: IconType;
   onClick: () => void;
 }
 
@@ -52,11 +56,11 @@ export function useCurrentEventViewActions() {
     if (!eventView) return { visible: false, label: "", onClick: () => {} };
 
     if (isMember) {
-      return { visible: true, label: "Colaborar", onClick: handleCollaborate };
+      return { visible: true, label: "Colaborar", icon: LuPencilLine, onClick: handleCollaborate };
     }
 
     if (canDirectJoin || canRequestParticipation) {
-      return { visible: true, label: "Participar", onClick: handleJoin };
+      return { visible: true, label: "Participar", icon: FaUserPlus, onClick: handleJoin };
     }
 
     return { visible: false, label: "", onClick: () => {} };

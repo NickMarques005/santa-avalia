@@ -8,7 +8,8 @@ import {
   LuFileCheck,
   LuTriangleAlert,
 } from "react-icons/lu";
-import Sparkline from "@/features/evaluations/pages/EvaluationsOverviewPage/components/EvaluationsOverviewDashboard/components/Sparkline";
+import Sparkline from "@/shared/components/display/chart/Sparkline";
+import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
 import type { FormsOverview } from "@/features/form/types/form.item.types";
 import styles from "./FormsKpiCards.module.scss";
 
@@ -96,10 +97,12 @@ const FormsKpiCards: React.FC<FormsKpiCardsProps> = ({
   isLoading,
 }) => {
   const { forms, responses, responseRate, attention } = overview;
-  const sparkPoints = responses.daily.map((value, index) => ({
-    at: String(index),
-    value,
-  }));
+  // `daily` termina hoje: o índice i é o dia (hoje - (n - 1 - i)).
+  const sparkPoints = responses.daily.map((value, index) => {
+    const day = new Date();
+    day.setDate(day.getDate() - (responses.daily.length - 1 - index));
+    return { at: day.toISOString(), value };
+  });
   const hasAttention = attention.total > 0;
 
   return (
@@ -131,7 +134,15 @@ const FormsKpiCards: React.FC<FormsKpiCardsProps> = ({
           tone="red"
           title="Respostas recebidas"
           value={responses.total}
-          visual={<Sparkline points={sparkPoints} color="#b91c1c" />}
+          visual={
+            <Sparkline
+              data={sparkPoints}
+              color="#b91c1c"
+              height="100%"
+              formatValue={(count) => `${count} ${count === 1 ? "resposta" : "respostas"}`}
+              formatLabel={formatDateCompactLabel}
+            />
+          }
           footer={
             <Delta
               diff={responses.currentPeriod - responses.previousPeriod}

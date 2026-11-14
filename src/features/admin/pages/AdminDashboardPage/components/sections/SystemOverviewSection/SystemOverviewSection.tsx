@@ -10,7 +10,7 @@ import { useGetLogSummary } from "@/features/admin/services/operations/adminLogs
 import { useGetStorageOverview } from "@/features/admin/services/operations/adminStorage.api";
 import { formatBytes, formatUptime } from "@/features/admin/helpers/formatOps";
 import styles from "./SystemOverviewSection.module.scss";
-import { SYSTEM_STATUS_CONFIG } from "../../../constants/systemStatus.config";
+import { SYSTEM_STATUS_CONFIG } from "@/features/admin/constants/systemStatus.config";
 import MetricCard from "./components/MetricCard";
 import LogsCard from "./components/LogsCard/LogsCard";
 import StatusCard from "./components/StatusCard";

@@ -14,71 +14,12 @@
 .title {
   margin: 0;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 500;
   color: #111827;
 }
 
 .subtitle {
   margin: 0;
   font-size: 0.8rem;
-  color: $color-muted;
-}
-
-.project {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #fff;
-}
-
-.projectHeader {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.7rem 0.9rem;
-  background: #f9fafb;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.projectName {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #111827;
-}
-
-.form {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.65rem 0.9rem;
-  flex-wrap: wrap;
-
-  & + & {
-    border-top: 1px solid #f3f4f6;
-  }
-}
-
-.formInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-}
-
-.formTitle {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #1f2937;
-}
-
-.formMeta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  font-size: 0.75rem;
   color: $color-muted;
 }

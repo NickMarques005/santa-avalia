@@ -60,7 +60,7 @@ const PanelBody: React.FC<Omit<ResourcesListFloatingPanelProps, "isOpen">> = ({
     if (isError && !data) {
       return (
         <div className={styles.state}>
-          <AlertMessage
+          <AlertMessage dismissible={false}
             variant="danger"
             title="Não foi possível carregar"
             description="Tente de novo em instantes."

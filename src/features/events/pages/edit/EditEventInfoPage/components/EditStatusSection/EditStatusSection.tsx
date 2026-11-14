@@ -3,7 +3,10 @@ import styles from "./EditStatusSection.module.scss";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import DefaultCountdownBanner from "@/shared/components/feedback/banner/DefaultCountdownBanner";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import useEventCountdown from "@/features/events/hooks/useEventCountdown";
+import useCountdown from "@/shared/hooks/time/countdown/useCountdown";
+import images from "@/shared/utils/ui/images/images";
+import { resolveStatusBanner } from "./helpers/resolveStatusBanner";
+import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
 import { AcademicEvent } from "@/features/events/types/event.types";
 import {
@@ -27,13 +30,14 @@ interface EditStatusSectionProps {
 
 type StatusConfig = { label: string; color: string };
 
-const STATUS_CONFIG: Record<EventStatus, StatusConfig> = {
-  upcoming: { label: "Pendente", color: "#c31432" },
-  in_progress: { label: "Em Andamento", color: "#d97706" },
-  closed: { label: "Encerrado", color: "#7c5cf0" },
-  completed: { label: "Concluído", color: "#16a34a" },
-  cancelled: { label: "Cancelado", color: "#7f1d1d" },
-  draft: { label: "Em desenvolvimento", color: "#64748b" },
+// Rótulo vem de eventStatusDisplay (fonte única); aqui só a cor do card
+const STATUS_COLOR: Record<EventStatus, string> = {
+  upcoming: "#c31432",
+  in_progress: "#d97706",
+  closed: "#7c5cf0",
+  completed: "#16a34a",
+  cancelled: "#7f1d1d",
+  draft: "#64748b",
 };
 
 // Mesmo laranja do EventStatusBadge — arquivado é ortogonal ao
@@ -72,22 +76,23 @@ const EditStatusSection: React.FC<EditStatusSectionProps> = ({
 }) => {
   const { isMobileLargeDown } = useResponsive();
   const cardIconSize = isMobileLargeDown ? 16 : 20;
-  const { mode, countdown } = useEventCountdown(
-    currentEvent?.period?.startDate ?? null,
-    currentEvent?.period?.endDate ?? null,
-  );
+  // Recalcula a cada tick do contador (1s), então o banner troca de estado sozinho
+  // quando o alvo é atingido.
+  const banner = resolveStatusBanner(currentEvent, Date.now());
+  const countdown = useCountdown(banner?.countdownTarget ?? null);
   const isPublished = !!currentEvent?.isPublished;
   const statusKey = (currentEvent?.status ??
     (isPublished ? "upcoming" : "draft")) as EventStatus;
   const visibilityKey = (currentEvent?.settings?.visibility ??
     "private") as EventVisibility;
   const isArchived = !!currentEvent?.isArchived;
-  const showCountdown =
-    !isArchived && (statusKey === "in_progress" || statusKey === "upcoming");
   const isCancelled = statusKey === "cancelled";
   const statusInfo = isArchived
     ? ARCHIVED_STATUS_CONFIG
-    : (STATUS_CONFIG[statusKey] ?? STATUS_CONFIG.draft);
+    : {
+        label: getEventStatusDisplay(statusKey).label,
+        color: STATUS_COLOR[statusKey] ?? STATUS_COLOR.draft,
+      };
   const visibilityInfo =
     VISIBILITY_CONFIG[visibilityKey] ?? VISIBILITY_CONFIG.private;
   const VisibilityIcon = visibilityInfo.icon;
@@ -206,11 +211,18 @@ const EditStatusSection: React.FC<EditStatusSectionProps> = ({
           </div>
         )}
 
-        {showCountdown && (
+        {banner && (
           <DefaultCountdownBanner
-            isMobile={isMobileLargeDown}
-            countdown={countdown}
-            mode={mode === "untilEnd" ? "untilEnd" : "untilStart"}
+            tone={banner.tone}
+            icon={banner.icon}
+            eyebrow={banner.eyebrow}
+            title={banner.title}
+            description={banner.description}
+            countdown={banner.countdownTarget !== null ? countdown : null}
+            illustrationSrc={
+              images.event_images.illustrations
+                .live_event_countdown_banner_illustration
+            }
           />
         )}
       </ContentSection>

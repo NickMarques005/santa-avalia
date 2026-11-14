@@ -65,6 +65,8 @@ export interface EvaluationViewer {
   // (o evento não compartilha com avaliadores), `after_event_end` (libera quando o evento terminar) e
   // `needs_submission` (o avaliador ainda não enviou a própria avaliação).
   projectResultAccess: ProjectResultAccess;
+  // O próprio avaliador pode desfazer o "não compareceu" que marcou (até o fim da sessão).
+  canUndoNoShow?: boolean;
 }
 
 export type ProjectResultAccess = "released" | "not_released" | "after_event_end" | "needs_submission";
@@ -75,6 +77,8 @@ export interface EvaluationDetailBundle {
   evaluation: Evaluation;
   form: Form;
   event: EvaluationEventSummary | null;
+  /** Avaliação de apresentação (`event` vem null): a apresentação dona do par projeto×form. */
+  presentation?: { id: string; name: string; status: "draft" | "in_progress" | "finished" } | null;
   project: Project;
   formAssignment: FormAssignment;
   occurrence: Occurrence | null;
@@ -82,5 +86,10 @@ export interface EvaluationDetailBundle {
   assignedEvaluators: EvaluationAssignedEvaluatorSummary[];
   availability: EvaluationAvailability;
   edit: EvaluationEditState | null;
+  /**
+   * Só apresentação ("revisar após enviar"): `enabled` = a regra vale agora; `allowed` = esta avaliação enviada pode
+   * ser revisada (novo envio, sem autosave). Ausente no evento.
+   */
+  revision?: { enabled: boolean; allowed: boolean } | null;
   viewer: EvaluationViewer;
 }

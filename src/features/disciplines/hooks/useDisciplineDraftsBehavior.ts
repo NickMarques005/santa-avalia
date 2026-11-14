@@ -2,7 +2,11 @@ import { useMemo, useState } from "react";
 import { useForm, useFieldArray, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
-import { useCreateManyEventDisciplines } from "@/features/disciplines/services/useCreateManyEventDisciplines.api";
+import {
+  useCreateManyEventDisciplines,
+  type CreateManyEventDisciplinesResult,
+} from "@/features/disciplines/services/useCreateManyEventDisciplines.api";
+import type { CreateEventDisciplineDto } from "@/features/disciplines/services/useCreateEventDiscipline.api";
 import { generateFakeId } from "@/shared/utils/id/generateFakeId";
 import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
 import {
@@ -12,9 +16,18 @@ import {
   makeBlankDisciplineDraft,
 } from "../constants/disciplineDraftSchema";
 
+/** Outro dono das disciplinas (ex.: apresentação) — sem isso, o lote vai para o evento `eventId`. */
+export interface DisciplineDraftsTarget {
+  createMany: (items: CreateEventDisciplineDto[]) => Promise<CreateManyEventDisciplinesResult | undefined>;
+  isSubmitting: boolean;
+  /** Complemento do toast: "ao evento", "à apresentação". */
+  contextLabel: string;
+}
+
 export interface UseDisciplineDraftsBehaviorParams {
   eventId: string | null;
   onDone: () => void;
+  target?: DisciplineDraftsTarget;
 }
 
 function extractErrorMessage(error: unknown, fallback: string): string {
@@ -26,7 +39,7 @@ function extractErrorMessage(error: unknown, fallback: string): string {
 // quanto pela adição a partir de templates (AddDisciplineTemplatesFloatingPanel).
 // Permite adicionar rascunhos por nome avulso (quick add) ou a partir de
 // templates selecionados, e envia tudo de uma vez pra useCreateManyEventDisciplines.
-export function useDisciplineDraftsBehavior({ eventId, onDone }: UseDisciplineDraftsBehaviorParams) {
+export function useDisciplineDraftsBehavior({ eventId, onDone, target }: UseDisciplineDraftsBehaviorParams) {
   const { success, error } = useRequestToast();
   const createManyMutation = useCreateManyEventDisciplines();
 
@@ -138,7 +151,7 @@ export function useDisciplineDraftsBehavior({ eventId, onDone }: UseDisciplineDr
   }, [liveFields]);
 
   const submitAll = async (values: CreateEventDisciplinesBatchValues) => {
-    if (!eventId || values.disciplines.length === 0) return;
+    if ((!eventId && !target) || values.disciplines.length === 0) return;
 
     // O rascunho aceita null em avatarUrl/academicResponsibles.* (espelhando o
     // que o backend persiste — ver disciplineDraftSchema) mas o payload de
@@ -159,15 +172,17 @@ export function useDisciplineDraftsBehavior({ eventId, onDone }: UseDisciplineDr
     }));
 
     try {
-      const response = await createManyMutation.mutateAsync({ eventId, items });
-      const result = response.data;
+      const result = target
+        ? await target.createMany(items)
+        : (await createManyMutation.mutateAsync({ eventId: eventId!, items })).data;
       if (!result) return;
+      const contextLabel = target?.contextLabel ?? "ao evento";
 
       if (result.failed.length === 0) {
         success(
           result.created.length === 1
-            ? `A disciplina ${result.created[0].name} foi adicionada ao evento`
-            : `${result.created.length} disciplinas foram adicionadas ao evento`,
+            ? `A disciplina ${result.created[0].name} foi adicionada ${contextLabel}`
+            : `${result.created.length} disciplinas foram adicionadas ${contextLabel}`,
           result.created.length === 1 ? "Disciplina criada com sucesso" : "Disciplinas criadas com sucesso",
         );
         onDone();
@@ -210,7 +225,7 @@ export function useDisciplineDraftsBehavior({ eventId, onDone }: UseDisciplineDr
     removeDraft,
     commitDraft,
     invalidIds,
-    isSubmitting: createManyMutation.isPending,
+    isSubmitting: target ? target.isSubmitting : createManyMutation.isPending,
     submitAll,
   };
 }

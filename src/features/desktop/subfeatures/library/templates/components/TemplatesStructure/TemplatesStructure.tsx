@@ -1,4 +1,5 @@
-import React, { ReactNode } from "react";
+import React, { useState } from "react";
+import { Outlet } from "react-router-dom";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./TemplatesStructure.module.scss";
 import TemplatesHeader from "../TemplatesHeader";
@@ -14,20 +15,24 @@ import ReportTemplateFloatingPanel from "@/features/templates/components/report/
 import DisciplineTemplateDetailsSidebar from "@/features/templates/components/discipline/DisciplineTemplateDetailsSidebar";
 import AddFormTemplateToEventsFloatingPanel from "@/features/templates/components/form/AddFormTemplateToEventsFloatingPanel";
 import AddTemplateToEventsFloatingPanel from "@/features/templates/components/AddTemplateToEventsFloatingPanel";
+import type { TemplatesOutletContext } from "./templatesOutlet";
 
-export interface TemplatesStructureRenderProps {
-  search: string;
-}
-
-export interface TemplatesStructureProps {
-  children: (props: TemplatesStructureRenderProps) => ReactNode;
-}
-
-const TemplatesStructure: React.FC<TemplatesStructureProps> = ({
-  children,
-}) => {
+// Moldura das abas de modelos (formulários, disciplinas, relatórios): slider de recentes, toolbar com a busca,
+// cards de navegação e os painéis de criar/usar. A página da aba entra pelo <Outlet/> e lê a busca do contexto.
+const TemplatesStructure: React.FC = () => {
   const { currentTab, navigateTo } = useTemplateNavigation();
   const search = useTemplateSearch();
+
+  // Cada aba começa sem busca. Ajusta no próprio render (não em efeito) para a página nova nunca receber o termo antigo.
+  const [searchTab, setSearchTab] = useState(currentTab);
+  if (searchTab !== currentTab) {
+    setSearchTab(currentTab);
+    search.clear();
+  }
+  const outletContext: TemplatesOutletContext = {
+    // Campo vazio já vale vazio, sem esperar o debounce do termo apagado.
+    search: search.value ? search.debouncedValue : "",
+  };
   const {
     onCreateTemplateType,
     isCreateFormTemplateOpen,
@@ -73,7 +78,7 @@ const TemplatesStructure: React.FC<TemplatesStructureProps> = ({
           />
         </div>
       </div>
-      {children({ search: search.debouncedValue })}
+      <Outlet context={outletContext} />
 
       <CreateFormTemplateFloatingPanel isOpen={isCreateFormTemplateOpen} onClose={closeCreateFormTemplate} />
       <CreateDisciplineTemplateFloatingPanel

@@ -117,7 +117,7 @@ const EditEventInvitationsPageContent: React.FC = () => {
       />
 
       {isClosed && (
-        <InfoMessage
+        <InfoMessage dismissible={false}
           title={`Evento ${endedLabel}`}
           description="Convites e solicitações pendentes não podem mais ser aceitos nem reenviados. Ainda é possível recusar solicitações e cancelar convites."
         />

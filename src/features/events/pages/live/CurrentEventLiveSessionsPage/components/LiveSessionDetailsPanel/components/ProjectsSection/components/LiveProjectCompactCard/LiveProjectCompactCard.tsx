@@ -66,7 +66,7 @@ const LiveProjectCompactCard: React.FC<LiveProjectCompactCardProps> = ({
                 name: row.evaluator.name,
                 avatar: row.evaluator.avatarUrl,
               }))}
-            variant="light"
+            scheme="light"
             maxVisible={3}
             size={22}
             hasLabel={false}

@@ -9,7 +9,7 @@ import BaseForm from "@/shared/components/form/BaseForm";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import BaseTabsBar from "@/shared/components/navigation/tab/BaseTabsBar/BaseTabBar";
-import ResourceToolbar from "@/features/events/components/shared/ResourceToolbar";
+import ResourceToolbar from "@/shared/components/composition/toolbar/ResourceToolbar";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import UsableFormTemplateCard from "@/features/templates/components/UsableFormTemplateCard";
 import {

@@ -1,4 +1,5 @@
 import React from "react";
+import EventEvaluationProgress from "@/features/events/components/_cards/shared/EventEvaluationProgress";
 import clsx from "clsx";
 import styles from "./AdminEventGridCard.module.scss";
 import { AdminEventGridCardProps } from "./types";
@@ -10,8 +11,6 @@ import {
   LuCalendarDays,
   LuFolderOpen,
   LuUsersRound,
-  LuClipboardCheck,
-  LuArchive,
 } from "react-icons/lu";
 import { TbHistory, TbTrash } from "react-icons/tb";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
@@ -64,15 +63,10 @@ const AdminEventGridCard: React.FC<AdminEventGridCardProps> = ({
 
           <AppEventStatusBadge
             status={event.status}
+            isArchived={event.isArchived}
             className={styles.statusBadgePosition}
           />
 
-          {event.isArchived && (
-            <div className={styles.archivedBadge} title="Evento arquivado">
-              <LuArchive size={13} />
-              <span>Arquivado</span>
-            </div>
-          )}
 
           {selectionMode && (
             <div
@@ -117,15 +111,7 @@ const AdminEventGridCard: React.FC<AdminEventGridCardProps> = ({
           </div>
         </div>
 
-        {event.evaluationProgress && (
-          <div className={styles.progressRow}>
-            <LuClipboardCheck size={13} />
-            <span>
-              {event.evaluationProgress.completed}/
-              {event.evaluationProgress.total} avaliações concluídas
-            </span>
-          </div>
-        )}
+        <EventEvaluationProgress progress={event.evaluationProgress} />
 
         {lastActivityAt && (
           <div className={styles.updatedAtRow}>

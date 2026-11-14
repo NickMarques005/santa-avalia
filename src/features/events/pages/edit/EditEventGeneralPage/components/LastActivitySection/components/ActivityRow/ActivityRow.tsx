@@ -4,14 +4,14 @@ import styles from "./ActivityRow.module.scss";
 import { ActivityRowProps } from "./types";
 import ActivityAvatar from "../ActivityAvatar";
 import ActivityScopeTag from "../ActivityScopeTag";
-import { splitActivityMessage } from "../../helpers/splitActivityMessage";
-import ActivityMessage from "@/features/activities/components/ActivityMessage";
-import { stripActivityMarkup } from "@/features/activities/helpers/activityMarkup.helpers";
+import { splitActorPrefix } from "../../helpers/splitActorPrefix";
+import MarkupText from "@shared/components/display/text/MarkupText";
+import { stripInlineMarkup } from "@shared/utils/string/inlineMarkup";
 import { formatCompactRelativeTime } from "@/shared/utils/date/formatDate";
 
 // Autor (avatar) · frase da atividade · etiqueta do escopo · quando aconteceu.
 const ActivityRow: React.FC<ActivityRowProps> = ({ activity, isUnread }) => {
-  const { actorName, rest } = splitActivityMessage(
+  const { actorName, rest } = splitActorPrefix(
     activity.message,
     activity.actor?.name,
   );
@@ -20,9 +20,9 @@ const ActivityRow: React.FC<ActivityRowProps> = ({ activity, isUnread }) => {
     <li className={clsx(styles.row, isUnread && styles.unread)}>
       <ActivityAvatar activity={activity} />
 
-      <p className={styles.message} title={stripActivityMarkup(activity.message)}>
+      <p className={styles.message} title={stripInlineMarkup(activity.message)}>
         {actorName && <strong className={styles.actor}>{actorName} </strong>}
-        <ActivityMessage message={rest} />
+        <MarkupText message={rest} />
       </p>
 
       <div className={styles.meta}>

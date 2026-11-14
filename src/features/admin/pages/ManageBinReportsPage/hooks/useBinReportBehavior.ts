@@ -16,9 +16,10 @@ export const useBinReportBehavior = () => {
     limit: PAGE_SIZE,
   });
 
+  const { setTotalItems } = paginationControls;
   useEffect(() => {
-    paginationControls.setTotalItems(service.total);
-  }, [service.total, paginationControls.setTotalItems]);
+    setTotalItems(service.total);
+  }, [service.total, setTotalItems]);
 
   useEffect(() => {
     paginationControls.resetPage();

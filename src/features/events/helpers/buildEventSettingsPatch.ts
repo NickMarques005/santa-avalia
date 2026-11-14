@@ -13,7 +13,6 @@ const SETTINGS_GROUP_KEYS = [
   "evaluation",
   "submissions",
   "formBuilder",
-  "feedback",
   "collaboration",
   "reports",
 ] as const satisfies readonly (keyof EventSettings)[];

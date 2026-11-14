@@ -6,11 +6,11 @@ import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown"
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { DefaultEventMemberCardProps } from "./types";
 import { FaStar } from "react-icons/fa6";
-import { LuUser } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 
 // Fora do componente para não recriar a cada render
 const memberActions: ActionDropdownOption[] = [
-  { label: "Ver Perfil", value: "view", icon: LuUser },
+  { label: "Ver Perfil", value: "view", icon: FaRegUser },
 ];
 
 const DefaultEventMemberCard: React.FC<DefaultEventMemberCardProps> = ({

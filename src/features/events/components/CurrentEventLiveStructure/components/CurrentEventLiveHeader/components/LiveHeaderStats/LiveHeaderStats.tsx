@@ -28,7 +28,7 @@ const LiveHeaderStats: React.FC<LiveHeaderStatsProps> = ({ event, className }) =
           <AvatarGroup
             members={event.members}
             count={event.memberCount}
-            variant="neutral"
+            scheme="gray"
             size={28}
             maxVisible={3}
             hasLabel={false}
@@ -44,7 +44,7 @@ const LiveHeaderStats: React.FC<LiveHeaderStatsProps> = ({ event, className }) =
             <AvatarGroup
               members={onlineMembers}
               count={onlineCount}
-              variant="neutral"
+              scheme="gray"
               size={28}
               maxVisible={3}
               hasLabel={false}

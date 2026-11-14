@@ -55,7 +55,7 @@ const GridWeightsSection: React.FC<GridWeightsSectionProps> = ({
 
       {hasWeightsConfigured ? (
         <div className={styles.gridInfo}>
-          <InfoMessage
+          <InfoMessage dismissible={false}
             description={`${configuredCount} de ${totalCells} células possuem peso configurado (${totalConfiguredPoints.toFixed(2)} pts total).`}
             variant="default"
             compact={true}
@@ -64,7 +64,7 @@ const GridWeightsSection: React.FC<GridWeightsSectionProps> = ({
         </div>
       ) : (
         <div className={styles.gridInfo}>
-          <InfoMessage
+          <InfoMessage dismissible={false}
             description="Nenhuma célula da grade possui peso configurado."
             variant="default"
             compact={true}

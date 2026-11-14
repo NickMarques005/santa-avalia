@@ -81,6 +81,13 @@
     background: #f3f4f6;
   }
 
+  // no painel (desktop) há mouse: realce no hover, que o toque não tem
+  @media (hover: hover) {
+    &:not(.optionSelected):hover {
+      background: #f9fafb;
+    }
+  }
+
   &:focus-visible {
     outline: 2px solid rgba(99, 102, 241, 0.4);
   }

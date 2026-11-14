@@ -30,7 +30,8 @@ const SelectDropdown = <T extends string = string>({
   variant = "red",
   radius = "pill",
   size = "md",
-  disabled = false,
+  disabled: disabledProp = false,
+  readOnly = false,
   dropdownClassName,
   dropdownOptionClassName,
   dropdownOptionActiveClassName,
@@ -38,6 +39,8 @@ const SelectDropdown = <T extends string = string>({
   showClearOption = false,
   clearOptionLabel = "Limpar seleção",
 }: SelectDropdownProps<T>) => {
+  // readOnly trava igual ao disabled, só não esmaece.
+  const disabled = disabledProp || readOnly;
   const handleChange = onChange as ((value: T | undefined) => void) | undefined;
 
   const { open, toggleOpen, close, containerRef } = useSelectDropdown();
@@ -105,7 +108,8 @@ const SelectDropdown = <T extends string = string>({
           styles.container,
           styles[radius],
           styles[size],
-          disabled && styles.disabled,
+          disabledProp && styles.disabled,
+          readOnly && styles.readOnly,
         )}
         onClick={handleClick}
         ref={refTriggerCallback}
@@ -124,7 +128,7 @@ const SelectDropdown = <T extends string = string>({
         {TriggerIcon && (
           <TriggerIcon
             size={iconSize}
-            color={disabled ? "#9ca3af" : "#6b7280"}
+            color={disabledProp ? "#9ca3af" : "#6b7280"}
           />
         )}
         <span className={styles.label}>{selectedLabel}</span>

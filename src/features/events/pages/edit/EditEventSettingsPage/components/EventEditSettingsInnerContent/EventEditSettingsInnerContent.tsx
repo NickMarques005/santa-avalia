@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect } from "react";
+import HelpButton from "@/features/documentation/components/HelpButton";
 import {
   SETTINGS_VIEWS,
   SettingsViewType,
@@ -102,7 +103,7 @@ const EventEditSettingsInnerContent: React.FC<EventEditSettingsInnerContentProps
       if (frozen && isClosed) {
         return (
           <>
-            <InfoMessage
+            <InfoMessage dismissible={false}
               title={`Configuração congelada — evento ${endedLabel}`}
               description="Estas opções valem só enquanto o evento acontece e não podem mais ser alteradas. Visibilidade, permissões, exibição pública e notificações continuam editáveis."
             />
@@ -165,13 +166,20 @@ const EventEditSettingsInnerContent: React.FC<EventEditSettingsInnerContentProps
           />
         }
         bottomContent={
-          <SearchDynamicInputField
-            value={search}
-            onChange={onSearchChange}
-            placeholder="Buscar configuração..."
-            className={styles.searchInput}
-            aria-label="Buscar configuração"
-          />
+          <div className={styles.searchRow}>
+            <SearchDynamicInputField
+              value={search}
+              onChange={onSearchChange}
+              placeholder="Buscar configuração..."
+              className={styles.searchInput}
+              aria-label="Buscar configuração"
+            />
+            <HelpButton
+              slug="eventos/configuracoes"
+              mobileSize="sm"
+              ariaLabel="Ajuda sobre as configurações do evento"
+            />
+          </div>
         }
       />
 

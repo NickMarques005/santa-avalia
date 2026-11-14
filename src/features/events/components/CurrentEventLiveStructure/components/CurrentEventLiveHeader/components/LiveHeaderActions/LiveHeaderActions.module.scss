@@ -12,3 +12,17 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.18);
 }
+
+// Cápsula estreita (abaixo da imagem): Voltar numa linha própria e os ícones centralizados embaixo, quebrando
+// de novo se ainda não couberem — nada vaza pra fora da cápsula. O wrap mora aqui (não no className do pai)
+// pra não depender da ordem em que os CSS modules são carregados.
+.stacked {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.stackedBack {
+  flex-basis: 100%;
+  min-width: 0;
+}

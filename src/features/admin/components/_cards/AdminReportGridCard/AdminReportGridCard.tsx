@@ -4,13 +4,20 @@ import { LuLink, LuRefreshCw, LuTriangleAlert } from "react-icons/lu";
 import ProfileAvatar from "@/shared/components/primitives/avatar/ProfileAvatar";
 import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox";
 import Button from "@/shared/components/controls/toggle/button/Button";
-import { getAvatarColor, getAvatarTextColor } from "@/features/admin/constants/user-status.map.labels";
+import {
+  getAvatarColor,
+  getAvatarTextColor,
+} from "@/features/admin/constants/user-status.map.labels";
 import { REPORT_FORMAT_IMAGES } from "@/features/reports/constants/reportFormatImages";
 import { getReportOrigin } from "@/features/reports/helpers/getReportOrigin";
 import { getReportSubject } from "@/features/reports/helpers/getReportSubject";
 import { formatReportFileSize } from "@/features/reports/helpers/formatReportFileSize";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
-import { ReportOriginBadge, ReportStatusBadge, ReportTypeBadge } from "../../_badges/ReportBadges";
+import {
+  ReportOriginBadge,
+  ReportStatusBadge,
+  ReportTypeBadge,
+} from "../../_badges/ReportBadges";
 import AdminReportCardDropdown from "../shared/AdminReportCardDropdown";
 import type { AdminReportCardBaseProps } from "../adminReportCard.types";
 import styles from "./AdminReportGridCard.module.scss";
@@ -28,7 +35,8 @@ const AdminReportGridCard: React.FC<AdminReportCardBaseProps> = ({
   const isFailed = report.status === "failed";
 
   // Em modo de seleção o card inteiro alterna a seleção; fora dele abre o detalhe.
-  const handleClick = () => (selectionMode ? onToggleSelect?.(report.id) : onAction("view", report));
+  const handleClick = () =>
+    selectionMode ? onToggleSelect?.(report.id) : onAction("view", report);
 
   return (
     <article
@@ -60,14 +68,23 @@ const AdminReportGridCard: React.FC<AdminReportCardBaseProps> = ({
             />
           </div>
         )}
-        <img className={styles.formatIcon} src={REPORT_FORMAT_IMAGES[report.format]} alt={report.format.toUpperCase()} />
+        <img
+          className={styles.formatIcon}
+          src={REPORT_FORMAT_IMAGES[report.format]}
+          alt={report.format.toUpperCase()}
+        />
         <div className={styles.badges}>
           <ReportTypeBadge type={report.type} />
           <ReportStatusBadge status={report.status} />
         </div>
         {!selectionMode && (
           <div className={styles.menu}>
-            <AdminReportCardDropdown report={report} mode="manage" onAction={onAction} />
+            <AdminReportCardDropdown
+              report={report}
+              mode="manage"
+              onAction={onAction}
+              buttonVariant={"ghost"}
+            />
           </div>
         )}
       </div>
@@ -78,7 +95,10 @@ const AdminReportGridCard: React.FC<AdminReportCardBaseProps> = ({
         </h3>
         {report.eventName && <p className={styles.line}>{report.eventName}</p>}
         {subject && (
-          <p className={clsx(styles.line, styles.subject)} title={subject.label}>
+          <p
+            className={clsx(styles.line, styles.subject)}
+            title={subject.label}
+          >
             <subject.icon size={13} />
             <span>{subject.label}</span>
           </p>
@@ -89,7 +109,9 @@ const AdminReportGridCard: React.FC<AdminReportCardBaseProps> = ({
         <div className={styles.error} onClick={(e) => e.stopPropagation()}>
           <p className={styles.errorText}>
             <LuTriangleAlert size={14} />
-            <span>{report.errorMessage || "Não foi possível gerar o relatório."}</span>
+            <span>
+              {report.errorMessage || "Não foi possível gerar o relatório."}
+            </span>
           </p>
           <Button
             variant="filled"
@@ -113,7 +135,12 @@ const AdminReportGridCard: React.FC<AdminReportCardBaseProps> = ({
         <div className={styles.authorInfo}>
           <span className={styles.authorName}>{creatorName}</span>
           <span className={styles.authorMeta}>
-            {[formatDateCompactLabel(report.createdAt), report.fileSizeKb ? formatReportFileSize(report.fileSizeKb) : null]
+            {[
+              formatDateCompactLabel(report.createdAt),
+              report.fileSizeKb
+                ? formatReportFileSize(report.fileSizeKb)
+                : null,
+            ]
               .filter(Boolean)
               .join(" · ")}
           </span>
@@ -125,7 +152,9 @@ const AdminReportGridCard: React.FC<AdminReportCardBaseProps> = ({
         {report.activeShareCount > 0 && (
           <span className={styles.shares}>
             <LuLink size={13} />
-            {report.activeShareCount === 1 ? "1 link" : `${report.activeShareCount} links`}
+            {report.activeShareCount === 1
+              ? "1 link"
+              : `${report.activeShareCount} links`}
           </span>
         )}
       </div>

@@ -1,0 +1,45 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+// Coluna única até o laptop; a partir dele, duas colunas independentes.
+.grid {
+  grid-template-columns: minmax(0, 1fr);
+
+  @include is-laptop-up {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  min-width: 0;
+}
+
+// scroll-margin: ao rolar pelo resumo de requisitos, a seção não encosta no topo.
+// Aplicado no wrapper de cada seção: cresce com o conteúdo e preenche a sobra da coluna, até 560px; daí em
+// diante só o corpo do ContentSection (o último filho) rola — o cabeçalho com as ações fica fixo.
+.card {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 560px;
+  scroll-margin-top: 1rem;
+
+  > section {
+    flex: 1 1 auto;
+    min-height: 0;
+
+    > :last-child {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      @include thin-scrollbar;
+    }
+  }
+}

@@ -30,7 +30,8 @@ const buildGenericMember = (index: number): AvatarGroupMember => ({
 const AvatarGroup: React.FC<AvatarGroupProps> = ({
   members,
   count,
-  variant = "neutral",
+  scheme = "gray",
+  variant = "filled",
   maxVisible = 3,
   label,
   hasLabel = true,
@@ -42,7 +43,7 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
   labelClassName,
   fallbackIcon: FallbackIcon = FaUser,
 }) => {
-  const variantClassName = styles[`variant-${variant}`];
+  const variantClassName = clsx(styles[`scheme-${scheme}`], styles[`variant-${variant}`]);
   const hasRealMembers = !!members && members.length > 0;
 
   // total de membros considerado para label/"+N": count tem prioridade

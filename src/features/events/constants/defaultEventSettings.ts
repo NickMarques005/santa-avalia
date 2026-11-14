@@ -36,7 +36,6 @@ export const DefaultEventSettings: EventSettings = {
 
   evaluation: {
     anonymous: false,
-    multipleRounds: 1,
     feedbackVisibleToPublic: false,
     resultsVisibleToEvaluators: false,
   },
@@ -48,12 +47,6 @@ export const DefaultEventSettings: EventSettings = {
 
   // Sem padrão do evento: cada campo ausente = preferência pessoal de quem edita
   formBuilder: {},
-
-  feedback: {
-    enabled: false,
-    allowPublicComments: false,
-    anonymousFeedback: false,
-  },
 
   collaboration: {
     presence: { live: true, edit: true, formBuilder: true },

@@ -66,12 +66,12 @@ export const eventNotificationSettingsSchema = z.object({
 
 export const eventEvaluationSettingsSchema = z.object({
   anonymous: z.boolean().optional(),
-  multipleRounds: z.number().int().positive().optional(),
   feedbackVisibleToPublic: z.boolean().optional(),
   sessionMode: z.enum(["assigned", "free"]).optional(),
   consolidationMethod: z.enum(["simpleMean", "weightedMean"]).optional(),
   outlierThresholdPoints: z.number().positive().nullable().optional(),
   resultsVisibleToEvaluators: z.boolean().optional(),
+  resultMaxScore: z.union([z.literal(10), z.literal(100)]).nullable().optional(),
 });
 
 export const eventSubmissionSettingsSchema = z.object({
@@ -90,12 +90,6 @@ export const eventFormBuilderSettingsSchema = z.object({
   defaultAverageScore: z.number().min(0).max(1000).nullable().optional(),
   showWeightsToEvaluator: z.boolean().nullable().optional(),
   allowGeneralComment: z.boolean().nullable().optional(),
-});
-
-export const eventFeedbackSettingsSchema = z.object({
-  enabled: z.boolean().optional(),
-  allowPublicComments: z.boolean().optional(),
-  anonymousFeedback: z.boolean().optional(),
 });
 
 export const eventCollaborationSettingsSchema = z.object({
@@ -130,7 +124,6 @@ export const eventSettingsSchema = z.object({
   evaluation: eventEvaluationSettingsSchema.optional(),
   submissions: eventSubmissionSettingsSchema.optional(),
   formBuilder: eventFormBuilderSettingsSchema.optional(),
-  feedback: eventFeedbackSettingsSchema.optional(),
   collaboration: eventCollaborationSettingsSchema.optional(),
   reports: eventReportsSettingsSchema.optional(),
 });

@@ -33,7 +33,7 @@ const SessionsSettingsLayout = () => {
         <UserSessionsSkeleton />
       ) : view.isError ? (
         <div className={styles.error}>
-          <InfoMessage
+          <InfoMessage dismissible={false}
             variant="error"
             title="Não foi possível carregar as sessões"
             description="Verifique sua conexão e tente novamente."

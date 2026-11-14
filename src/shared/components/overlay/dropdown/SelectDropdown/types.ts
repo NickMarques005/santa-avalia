@@ -27,6 +27,8 @@ interface SelectDropdownBaseProps<T> {
   dropdownOptionClassName?: string;
   dropdownOptionActiveClassName?: string;
   disabled?: boolean;
+  /** Bloqueia a abertura sem esmaecer (visualização de respostas). */
+  readOnly?: boolean;
 }
 
 interface SelectDropdownWithClearProps<T> extends SelectDropdownBaseProps<T> {

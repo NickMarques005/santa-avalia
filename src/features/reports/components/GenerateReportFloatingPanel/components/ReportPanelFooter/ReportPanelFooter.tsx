@@ -77,12 +77,12 @@ const ReportPanelFooter: React.FC<ReportPanelFooterProps> = ({
     <footer className={styles.footer}>
       {message && (
         <div role="status">
-          <HintMessage variant="warning">{message}</HintMessage>
+          <HintMessage dismissible={false} variant="warning">{message}</HintMessage>
         </div>
       )}
       {!message && readyMessage && (
         <div role="status">
-          <HintMessage variant="success">{readyMessage}</HintMessage>
+          <HintMessage dismissible={false} variant="success">{readyMessage}</HintMessage>
         </div>
       )}
 

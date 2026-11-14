@@ -9,7 +9,7 @@ const ownershipFilterValues: readonly TemplateOwnershipFilter[] = ["all", "mine"
 // hook só possui o estado dos controles de FormTemplatesToolbar. As
 // contagens do filtro de ownership (pra montar `options` com counts) só
 // existem depois que a query roda, então ficam por conta de quem chama este
-// hook (ver FormTemplatesPageLayout.tsx + getTemplateOwnershipOptions),
+// hook (ver FormTemplatesPage.tsx + getTemplateOwnershipOptions),
 // mesmo padrão de useDisciplineTemplateControls.
 export function useFormTemplateControls() {
   const sorter = useSorter<TemplateSortType>({

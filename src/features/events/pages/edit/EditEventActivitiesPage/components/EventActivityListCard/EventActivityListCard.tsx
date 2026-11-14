@@ -13,8 +13,9 @@ import {
   ACTIVITY_UNREAD_ACCENT_COLOR,
 } from "@/features/activities/constants/activity.map.colors";
 import { getInitials } from "@/shared/utils/string/getInitials";
+import images from "@/shared/utils/ui/images/images";
 import useIsTouchDevice from "@/shared/hooks/ui/useIsTouchDevice";
-import ActivityMessage from "@/features/activities/components/ActivityMessage";
+import MarkupText from "@shared/components/display/text/MarkupText";
 
 type ActionValue = "open_resource" | "mark_read" | "open_profile";
 
@@ -60,6 +61,12 @@ const EventActivityListCard = ({
               alt=""
               className={styles.avatarImg}
             />
+          ) : !activity.actor ? (
+            <img
+              src={images.generic_images.logo.santaavalia_icon_outline_black}
+              alt="Santa Avalia"
+              className={styles.systemAvatar}
+            />
           ) : (
             <span className={styles.avatarInitials}>
               {getInitials(activity.actor?.name)}
@@ -69,7 +76,7 @@ const EventActivityListCard = ({
 
         <div className={styles.content}>
           <div className={styles.topLine}>
-            <p className={styles.message}><ActivityMessage message={activity.message} /></p>
+            <p className={styles.message}><MarkupText message={activity.message} /></p>
 
             {isUnread && <span className={styles.unreadDot} />}
           </div>

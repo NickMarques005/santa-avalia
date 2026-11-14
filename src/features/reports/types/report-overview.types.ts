@@ -3,7 +3,7 @@ import { ReportType } from "./report.types";
 export interface ReportTypeCount {
   type: ReportType;
   count: number;
-  lastGeneratedAt?: string;
+  lastGeneratedAt?: string | null;
   exportedCount: number;
 }
 

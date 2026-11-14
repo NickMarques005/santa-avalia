@@ -28,6 +28,13 @@ $text-muted: #94a3b8;
 .rowLink {
     flex: 1 1 0;
     min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
 }
 
 .content {

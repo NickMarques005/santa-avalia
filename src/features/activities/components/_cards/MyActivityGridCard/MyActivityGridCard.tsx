@@ -5,7 +5,8 @@ import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown"
 import ActivityIconWrap from "@/features/activities/components/ActivityIconWrap";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { getInitials } from "@/shared/utils/string/getInitials";
-import { LuExternalLink, LuCheck, LuUserRound, LuUser } from "react-icons/lu";
+import { LuExternalLink, LuCheck, LuUserRound } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import { TbAlertCircle, TbAlertTriangle } from "react-icons/tb";
 import {
   activityDefaultColorTint,
@@ -15,7 +16,7 @@ import useIsTouchDevice from "@/shared/hooks/ui/useIsTouchDevice";
 import { MyActivityGridCardProps } from "../activity-card.types";
 import images from "@/shared/utils/ui/images/images";
 import { resolveActivityAvatar } from "@/features/activities/constants/activity-avatar.helpers";
-import ActivityMessage from "@/features/activities/components/ActivityMessage";
+import MarkupText from "@shared/components/display/text/MarkupText";
 
 type ActionValue = "open_resource" | "mark_read" | "open_profile";
 
@@ -124,7 +125,7 @@ const MyActivityGridCard = ({
         </div>
       </div>
 
-      <p className={styles.message}><ActivityMessage message={activity.message} /></p>
+      <p className={styles.message}><MarkupText message={activity.message} /></p>
 
       {activity.entity?.label && (
         <div className={styles.entityRow}>
@@ -152,7 +153,7 @@ const MyActivityGridCard = ({
               </span>
             )
           ) : avatarInfo.kind === "account" ? (
-            <LuUser size={14} className={styles.accountIcon} />
+            <FaRegUser size={14} className={styles.accountIcon} />
           ) : (
             <img
               src={images.generic_images.logo.santaavalia_icon_outline_black}

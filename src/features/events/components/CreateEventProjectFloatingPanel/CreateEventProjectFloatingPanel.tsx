@@ -88,7 +88,7 @@ const CreateProjectPanelBody = forwardRef<
         }
       >
         <FloatingPanelContent>
-          {lockReason && <InfoMessage variant="warning" title="Edição de projetos travada" description={lockReason} />}
+          {lockReason && <InfoMessage dismissible={false} variant="warning" title="Edição de projetos travada" description={lockReason} />}
           <CustomWrapper fullHeight={false}>
             <ContentSection
               title="Informações básicas"

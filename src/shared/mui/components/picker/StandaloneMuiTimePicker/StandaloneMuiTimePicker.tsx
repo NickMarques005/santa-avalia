@@ -2,6 +2,7 @@ import React from "react";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import { format, isValid } from "date-fns";
 import { StandaloneMuiTimePickerProps } from "./types";
+import PickerAccentTheme from "../PickerAccentTheme";
 
 /**
  * Converte string de tempo "HH:mm" para Date
@@ -29,9 +30,10 @@ const StandaloneMuiTimePicker: React.FC<StandaloneMuiTimePickerProps> = ({
   placeholder,
   disabled = false,
   readOnly = false,
-  minutesStep = 15,
+  minutesStep = 1,
   textFieldSx,
   className,
+  accentColor,
 }) => {
   // Converte string "HH:mm" para Date
   const valueDate = React.useMemo(() => {
@@ -49,22 +51,26 @@ const StandaloneMuiTimePicker: React.FC<StandaloneMuiTimePickerProps> = ({
   };
 
   return (
-    <TimePicker
-      value={valueDate}
-      onChange={handleChange}
-      disabled={disabled}
-      readOnly={readOnly}
-      minutesStep={minutesStep}
-      slotProps={{
-        textField: {
-          placeholder,
-          size: "small",
-          fullWidth: true,
-          sx: textFieldSx,
-          className,
-        },
-      }}
-    />
+    <PickerAccentTheme accentColor={accentColor}>
+      <TimePicker
+        value={valueDate}
+        onChange={handleChange}
+        disabled={disabled}
+        readOnly={readOnly}
+        minutesStep={minutesStep}
+        // Sem timeSteps a lista de minutos do MUI fica no padrão de 5 em 5, ignorando o minutesStep (igual ao MuiTimePicker).
+        timeSteps={{ hours: 1, minutes: minutesStep }}
+        slotProps={{
+          textField: {
+            placeholder,
+            size: "small",
+            fullWidth: true,
+            sx: textFieldSx,
+            className,
+          },
+        }}
+      />
+    </PickerAccentTheme>
   );
 };
 

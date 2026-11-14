@@ -11,6 +11,7 @@ import {
 } from "@/shared/types/components/toggle.types";
 import IconToggleButtonWithBadge from "../../controls/toggle/button/IconToggleButtonWithBadge";
 import { FaUser } from "react-icons/fa6";
+import BadgeWrapper from "@/shared/components/primitives/badge/BadgeWrapper";
 
 const UserNavigationContainer: React.FC<UserNavigationContainerProps> = ({
   variant = "glass",
@@ -32,8 +33,17 @@ const UserNavigationContainer: React.FC<UserNavigationContainerProps> = ({
     accountData?.userStatus === "awaiting_approval" ||
     accountData?.userStatus === "inactive";
 
+  const iconsHidden = hideMobileIcons && isMobileMediumDown;
+
+  // Sem o sino no header, o avatar carrega as não lidas — as notificações
+  // passam a ser abertas pelo menu da conta.
+  const hiddenUnread =
+    iconsHidden && !userIsRestricted && togglesState.notifications
+      ? toggleBadges?.notifications
+      : undefined;
+
   const renderIconToggle = (item: IconToggleMenuItem) => {
-    if (hideMobileIcons && isMobileMediumDown) return null;
+    if (iconsHidden) return null;
     if (item.hidden) return null;
 
     // Esconde ícone de notificação para usuários com acesso restrito
@@ -87,17 +97,19 @@ const UserNavigationContainer: React.FC<UserNavigationContainerProps> = ({
     return (
       <div key={item.key} className={styles.profile}>
         {shouldUseCompact ? (
-          <CompactUserButton
-            triggerRef={toggleState.ref}
-            open={toggleState.isOpen}
-            onToggle={toggleState.toggle}
-            userName={userName}
-            accountImageUri={accountImageUri ?? undefined}
-            size={headerSizes.avatarSize}
-            className={styles.compactBtn}
-            isAdmin={isAdmin}
-            mode={mode}
-          />
+          <BadgeWrapper badge={hiddenUnread || undefined} position="top-right">
+            <CompactUserButton
+              triggerRef={toggleState.ref}
+              open={toggleState.isOpen}
+              onToggle={toggleState.toggle}
+              userName={userName}
+              accountImageUri={accountImageUri ?? undefined}
+              size={headerSizes.avatarSize}
+              className={styles.compactBtn}
+              isAdmin={isAdmin}
+              mode={mode}
+            />
+          </BadgeWrapper>
         ) : (
           <UserButton
             triggerRef={toggleState.ref}

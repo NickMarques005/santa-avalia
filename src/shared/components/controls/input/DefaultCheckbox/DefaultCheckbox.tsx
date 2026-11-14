@@ -8,6 +8,7 @@ const DefaultCheckbox: React.FC<DefaultCheckboxProps> = ({
   id,
   checked = false,
   disabled = false,
+  readOnly = false,
   color = "#1a73e8",
   size = 24,
   onChange,
@@ -17,7 +18,7 @@ const DefaultCheckbox: React.FC<DefaultCheckboxProps> = ({
   ariaLabel
 }) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!disabled) {
+    if (!disabled && !readOnly) {
       onChange?.(e.target.checked);
     }
   };
@@ -29,7 +30,12 @@ const DefaultCheckbox: React.FC<DefaultCheckboxProps> = ({
 
   return (
     <label
-      className={clsx(styles.checkbox, disabled && styles.disabled, className)}
+      className={clsx(
+        styles.checkbox,
+        (disabled || readOnly) && styles.disabled,
+        readOnly && styles.readOnly,
+        className,
+      )}
       style={
         {
           '--checkbox-size': `${size}px`,
@@ -46,7 +52,7 @@ const DefaultCheckbox: React.FC<DefaultCheckboxProps> = ({
         type="checkbox"
         className={styles.input}
         checked={checked}
-        disabled={disabled}
+        disabled={disabled || readOnly}
         onChange={handleChange}
         name={name}
         value={value}

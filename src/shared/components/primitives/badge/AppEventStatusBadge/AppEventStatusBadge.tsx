@@ -1,3 +1,5 @@
+import clsx from "clsx";
+import { LuRadio } from "react-icons/lu";
 import { EventStatus } from "@/features/events/types/event.structure.types";
 import styles from "./AppEventStatusBadge.module.scss";
 import {
@@ -19,9 +21,10 @@ const AppEventStatusBadge = ({ status, isArchived, className }: AppEventStatusBa
 
   return (
     <span
-      className={`${styles.badge} ${className ?? ""}`}
+      className={clsx(styles.badge, config.emphasis && styles.emphasis, className)}
       style={{ background: config.bg, color: config.text }}
     >
+      {config.emphasis && <LuRadio className={styles.icon} aria-hidden />}
       {config.label}
     </span>
   );

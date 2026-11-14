@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelToggle";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import type { AdminEventItem } from "@/features/events/types/event.item.types";
 
@@ -10,9 +11,16 @@ interface UseEventArchiveActionsParams {
   onChanged?: (ids: string[]) => void;
 }
 
+export type EventArchiveAction = "archive" | "unarchive";
+
+export interface EventArchivePayload {
+  event: AdminEventItem;
+  action: EventArchiveAction;
+}
+
 /**
- * Arquivar/desarquivar são reversíveis — chamam a mutation direto, sem
- * ConfirmationFloatingPanel, só com feedback via toast.
+ * Arquivar/desarquivar mudam o que os participantes veem e podem fazer no
+ * evento — passam por ConfirmationFloatingPanel (individual e em lote).
  */
 export function useEventArchiveActions({
   archiveEvent,
@@ -22,6 +30,8 @@ export function useEventArchiveActions({
   onChanged,
 }: UseEventArchiveActionsParams) {
   const toast = useRequestToast();
+  const archivePanel = useOverlayPanelToggle<EventArchivePayload>();
+  const bulkArchivePanel = useOverlayPanelToggle<EventArchiveAction>();
 
   // archivingId — id do card em arquivamento/desarquivamento individual
   const [archivingId, setArchivingId] = useState<string | null>(null);
@@ -110,12 +120,35 @@ export function useEventArchiveActions({
     [unarchiveManyEvents, toast, onChanged],
   );
 
+  const handleConfirmArchive = useCallback(() => {
+    const payload = archivePanel.payload;
+    if (!payload) return;
+    archivePanel.close();
+    if (payload.action === "archive") void handleArchiveEvent(payload.event);
+    else void handleUnarchiveEvent(payload.event);
+  }, [archivePanel, handleArchiveEvent, handleUnarchiveEvent]);
+
+  const handleConfirmBulkArchive = useCallback(
+    (ids: string[]) => {
+      const action = bulkArchivePanel.payload;
+      if (!action) return;
+      bulkArchivePanel.close();
+      if (action === "archive") void handleBulkArchive(ids);
+      else void handleBulkUnarchive(ids);
+    },
+    [bulkArchivePanel, handleBulkArchive, handleBulkUnarchive],
+  );
+
   return {
     archivingId,
     archivingIds,
-    handleArchiveEvent,
-    handleUnarchiveEvent,
-    handleBulkArchive,
-    handleBulkUnarchive,
+    archivePanel,
+    bulkArchivePanel,
+    openArchive: (event: AdminEventItem) => archivePanel.open({ event, action: "archive" }),
+    openUnarchive: (event: AdminEventItem) => archivePanel.open({ event, action: "unarchive" }),
+    openBulkArchive: () => bulkArchivePanel.open("archive"),
+    openBulkUnarchive: () => bulkArchivePanel.open("unarchive"),
+    handleConfirmArchive,
+    handleConfirmBulkArchive,
   };
 }

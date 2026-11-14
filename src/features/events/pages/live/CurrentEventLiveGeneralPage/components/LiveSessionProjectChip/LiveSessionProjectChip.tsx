@@ -77,7 +77,7 @@ const LiveSessionProjectChip: React.FC<LiveSessionProjectChipProps> = ({ project
           <AvatarGroup
             members={members.map((member) => ({ id: member.id, name: member.name, avatar: member.avatar ?? undefined }))}
             count={members.length}
-            variant="light"
+            scheme="light"
             size={24}
             maxVisible={3}
             hasLabel={false}

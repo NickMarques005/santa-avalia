@@ -1,0 +1,34 @@
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  overflow: hidden;
+  color: #fceef1;
+  background: #c42a3c;
+  border-radius: calc(var(--thumb-size) * 0.27);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// Sem capa: ilustração de projeto tingida de vermelho (mesma técnica do live/view).
+.illustrated {
+  border: 1px solid #fecdd3;
+  background: linear-gradient(160deg, #fff5f6 0%, #fde4e8 100%);
+}
+
+.illustration {
+  width: 62%;
+  height: 62%;
+  -webkit-mask: var(--illustration) center / contain no-repeat;
+  mask: var(--illustration) center / contain no-repeat;
+  background: var(--illustration) center / contain no-repeat;
+  background-color: #de5151;
+  background-blend-mode: luminosity;
+}

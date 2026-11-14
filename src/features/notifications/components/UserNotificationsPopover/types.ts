@@ -16,6 +16,7 @@ export interface UserNotificationsPopoverProps {
   // Painel de um evento (live)
   title?: string;
   showCategoryFilter?: boolean;
+  showCloseButton?: boolean;
   // Dados
   notifications: NotificationData<NotificationType>[];
   isLoading: boolean;

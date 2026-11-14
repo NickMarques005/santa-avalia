@@ -18,6 +18,10 @@
     cursor: default;
     opacity: 0.5;
   }
+
+  &.readOnly {
+    opacity: 1;
+  }
 }
 
 // Cobre exatamente a caixa: o alvo de clique/foco coincide com o que se vê.

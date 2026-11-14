@@ -3,7 +3,8 @@ import clsx from "clsx";
 import { LuCircleCheck, LuStar, LuTriangleAlert, LuUsers } from "react-icons/lu";
 import styles from "./OverviewKpiGrid.module.scss";
 import KpiCard from "../KpiCard";
-import Sparkline from "../Sparkline";
+import Sparkline from "@/shared/components/display/chart/Sparkline";
+import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
 import {
   formatDelta,
   formatPercent,
@@ -46,7 +47,16 @@ const OverviewKpiGrid: React.FC<OverviewKpiGridProps> = ({ stats, isLoading, isE
         title="Taxa de conclusão"
         value={completion?.value != null ? formatPercent(completion.value) : placeholder}
         footer={completion && <Delta info={formatDelta(completion.delta, "pp")} suffix="vs. período anterior" />}
-        spark={completion && <Sparkline points={completion.spark} color="#10b981" />}
+        spark={completion && (
+          <Sparkline
+            data={completion.spark}
+            color="#10b981"
+            height="100%"
+            connectNulls
+            formatValue={formatPercent}
+            formatLabel={formatDateCompactLabel}
+          />
+        )}
       />
 
       <KpiCard
@@ -55,7 +65,16 @@ const OverviewKpiGrid: React.FC<OverviewKpiGridProps> = ({ stats, isLoading, isE
         value={score?.value != null ? formatScore10(score.value) : placeholder}
         valueSuffix={score?.stdDev != null ? `± ${formatScore10(score.stdDev)}` : undefined}
         footer={score && <Delta info={formatDelta(score.delta, "score")} suffix="vs. período anterior" />}
-        spark={score && <Sparkline points={score.spark} color="#7c6cf0" />}
+        spark={score && (
+          <Sparkline
+            data={score.spark}
+            color="#7c6cf0"
+            height="100%"
+            connectNulls
+            formatValue={formatScore10}
+            formatLabel={formatDateCompactLabel}
+          />
+        )}
       />
 
       <KpiCard

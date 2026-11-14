@@ -5,7 +5,9 @@ import {
   LuCalendarDays,
   LuTriangleAlert,
   LuClock,
-  LuFileWarning,
+  LuCalendarX,
+  LuHourglass,
+  LuMegaphone,
 } from "react-icons/lu";
 import styles from "./AdminEventSliderCard.module.scss";
 import { AdminEventItem } from "@/features/events/types/event.item.types";
@@ -17,21 +19,32 @@ interface AdminEventSliderCardProps {
   to: string;
 }
 
+// Rótulos das regras de atenção do Painel (backend: classifyEventAttention), na ordem de urgência.
 const ALERT_CONFIG = {
+  late_start: {
+    label: "Atrasado para iniciar",
+    icon: LuCalendarX,
+    className: "alertLateStart",
+  },
   ending_soon: {
     label: "Encerrando em breve",
     icon: LuClock,
     className: "alertEndingSoon",
   },
   low_progress: {
-    label: "Avaliações paradas",
+    label: "Progresso abaixo do esperado",
     icon: LuTriangleAlert,
     className: "alertLowProgress",
   },
-  stale_draft: {
-    label: "Rascunho esquecido",
-    icon: LuFileWarning,
-    className: "alertStaleDraft",
+  overdue_evaluations: {
+    label: "Avaliações atrasadas",
+    icon: LuHourglass,
+    className: "alertOverdue",
+  },
+  results_pending: {
+    label: "Resultados não divulgados",
+    icon: LuMegaphone,
+    className: "alertResultsPending",
   },
 } as const;
 
@@ -78,7 +91,9 @@ const AdminEventSliderCard: React.FC<AdminEventSliderCardProps> = ({
 }) => {
   const statusConfig = EVENT_STATUS_CONFIG[event.status];
   const hasImage = !!event.imageUrl;
-  const alert = event.alertType ? ALERT_CONFIG[event.alertType] : null;
+  const alert = event.alertType && event.alertType in ALERT_CONFIG
+    ? ALERT_CONFIG[event.alertType as keyof typeof ALERT_CONFIG]
+    : null;
   const AlertIcon = alert?.icon;
   const showProgress =
     event.evaluationProgress &&

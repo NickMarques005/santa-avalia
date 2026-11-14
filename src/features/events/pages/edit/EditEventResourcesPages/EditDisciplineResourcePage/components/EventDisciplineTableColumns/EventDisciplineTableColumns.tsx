@@ -3,7 +3,8 @@ import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox";
 import MuiTableCellContent from "@/shared/mui/components/table/MuiTableCellContent/MuiTableCellContent";
-import { LuCalendar, LuBookOpen, LuUser } from "react-icons/lu";
+import { LuCalendar, LuBookOpen } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import { EditDisciplineItem } from "@/features/events/types/edit/discipline/discipline.types";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
 import HoverOverflowListWrap from "@/shared/components/overlay/popover/HoverOverflowListWrap";
@@ -181,7 +182,7 @@ export const getEventDisciplineColumns = (
               <img src={first.avatarUrl} alt="" className={styles.responsibleAvatar} />
             ) : (
               <div className={styles.responsibleAvatarFallback}>
-                <LuUser size={12} />
+                <FaRegUser size={12} />
               </div>
             )}
             <span className={styles.responsibleName}>{first.name}</span>
@@ -195,7 +196,7 @@ export const getEventDisciplineColumns = (
                       <img src={r.avatarUrl} alt="" className={styles.responsibleAvatar} />
                     ) : (
                       <div className={styles.responsibleAvatarFallback}>
-                        <LuUser size={12} />
+                        <FaRegUser size={12} />
                       </div>
                     )}
                     {r.name}

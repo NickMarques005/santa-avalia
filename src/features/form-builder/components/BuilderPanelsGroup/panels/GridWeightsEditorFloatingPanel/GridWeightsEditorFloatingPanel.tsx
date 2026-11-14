@@ -137,16 +137,19 @@ const GridWeightsEditorFloatingPanel: React.FC<
 
     // Depois, seta apenas os que têm valor (0 é um valor configurado válido;
     // só a célula vazia significa "sem peso definido")
-    Object.entries(localWeights).forEach(([cellKey, value]) => {
-      const points = parseFloat(value);
-      if (!isNaN(points) && points >= 0) {
-        const [rowId, colId] = cellKey.split("-");
-        setGridCellWeight(sectionId, questionId, rowId, colId, points);
-      }
-    });
+    // Percorre linhas/colunas em vez de dar split na chave: rótulo com "-" quebraria o split.
+    grid?.rows.forEach((row) =>
+      grid.cols.forEach((col) => {
+        const points = parseFloat(localWeights[`${row}-${col}`] ?? "");
+        if (!isNaN(points) && points >= 0) {
+          setGridCellWeight(sectionId, questionId, row, col, points);
+        }
+      }),
+    );
     onClose();
   }, [
     canSave,
+    grid,
     localWeights,
     sectionId,
     questionId,
@@ -200,7 +203,7 @@ const GridWeightsEditorFloatingPanel: React.FC<
 
           {/* Erro se a soma não bater com a nota da questão */}
           {sumMismatch && (
-            <InfoMessage
+            <InfoMessage dismissible={false}
               description={
                 isMultipleChoiceGrid
                   ? `A soma dos valores máximos de cada linha (${formatPoints(totalPoints)}) ${exceedsMax ? "ultrapassa" : "é menor que"} a nota da questão (${formatPoints(maxPoints)}). Cada linha soma seu maior valor à nota final — ajuste as células para que essa soma seja exatamente ${formatPoints(maxPoints)}.`

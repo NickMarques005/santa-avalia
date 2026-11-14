@@ -23,7 +23,7 @@ import {
 import FormSubmitSuccess from "../FormSubmitSuccess/FormSubmitSuccess";
 import ResponseValidationBanner from "../validation/ResponseValidationBanner";
 import { QuestionScoreResult } from "@/features/form/types/form-scoring-response.types";
-import { LuRefreshCw } from "react-icons/lu";
+import { LuEye, LuRefreshCw } from "react-icons/lu";
 
 const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({
   header,
@@ -48,9 +48,11 @@ const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({
   isSubmitSuccess = false,
   onResetSuccess,
   onExitForm,
+  onViewResponse,
   successTitle = "Formulário enviado com sucesso!",
   successDescription = "Suas respostas foram registradas. Obrigado por participar!",
   exitFormLabel = "Sair do Formulário",
+  exitFormIcon,
   scoringEnabled = false,
   showWeightsToEvaluator = false,
   getQuestionScore,
@@ -58,6 +60,7 @@ const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({
   onScoringChange,
   onSeeResultsClick,
   scoreResult,
+  manualFinalGrade,
 }) => {
   const isQuestionPaginationMode = questionNavigation?.enabled ?? false;
   const isSectionPaginationMode = sectionNavigation?.enabled ?? false;
@@ -366,7 +369,7 @@ const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({
     return renderDefaultMode();
   };
 
-  // Monta scoreData para FormSubmitSuccess a partir do scoreResult recebido como prop
+  // Monta scoreData para FormSubmitSuccess: pontuação calculada (scoreResult) ou, sem ela, a nota final manual.
   const scoreData =
     scoringEnabled && scoreResult && scoreResult.totalMaxPoints > 0
       ? {
@@ -374,7 +377,9 @@ const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({
           max: scoreResult.totalMaxPoints,
           color: "#e53e3e",
         }
-      : undefined;
+      : manualFinalGrade
+        ? { earned: manualFinalGrade.value, max: manualFinalGrade.max, color: "#e53e3e" }
+        : undefined;
 
   return (
     <div
@@ -391,13 +396,15 @@ const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({
             description={successDescription}
             themeColor={themeColor}
             primaryButtonLabel={
-              onResetSuccess ? "Refazer Formulário" : undefined
+              onResetSuccess ? "Refazer Formulário" : onViewResponse ? "Ver resposta" : undefined
             }
-            onPrimaryButtonClick={onResetSuccess}
-            primaryButtonIcon={LuRefreshCw}
+            onPrimaryButtonClick={onResetSuccess ?? onViewResponse}
+            primaryButtonIcon={onResetSuccess ? LuRefreshCw : LuEye}
             secondaryButtonLabel={onExitForm ? exitFormLabel : undefined}
             onSecondaryButtonClick={onExitForm}
+            secondaryButtonIcon={exitFormIcon}
             onSeeResultsClick={onSeeResultsClick}
+            seeResults={!!onSeeResultsClick}
             scoreData={scoreData}
           />
         </div>

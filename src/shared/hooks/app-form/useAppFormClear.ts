@@ -61,6 +61,9 @@ export const useAppFormClear = (
       // Callback de sucesso
       onSuccess?.();
 
+      // Limpou: fecha a confirmação (em erro ela continua aberta para tentar de novo)
+      setIsConfirmationOpen(false);
+
       if (isPreview) {
         console.log("Respostas limpas com sucesso!");
       }

@@ -15,6 +15,7 @@ import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
 import PresenceFloatingWrapper from "@/shared/components/collaboration/PresenceFloatingWrapper";
 import { useResourcesCollaboration } from "@/features/events/contexts/edit/ResourcesCollaborationContext";
+import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
 import { formatCompactRelativeTime } from "@/shared/utils/date/formatDate";
 import {
@@ -48,6 +49,7 @@ const EditProjectGridCard: React.FC<EditProjectGridCardProps> = ({
   const presentationLabel = getProjectPresentationLabel(project);
   const hasAvatar = project.avatarUrl;
   const [actionsMenuOpen, setActionsMenuOpen] = useState(false);
+  const { currentEvent } = useCurrentEditEvent();
 
   const avatarMembers = project.groupMembers.map((m) => ({
     id: m.id,
@@ -78,7 +80,7 @@ const EditProjectGridCard: React.FC<EditProjectGridCardProps> = ({
             buttonSize="sm"
             iconSize={18}
             showChevron={false}
-            actions={getProjectItemActions(project, !!canManageResources)}
+            actions={getProjectItemActions(project, !!canManageResources, currentEvent?.event?.status)}
             onSelect={(value) =>
               handleProjectItemAction(value, project, handlers)
             }

@@ -22,4 +22,9 @@ export interface FormAssignedEvaluator {
   // FormAssignment.relativeWeight, que é o peso do vínculo form×projeto,
   // não do avaliador dentro do vínculo (RDN-4 §2.2).
   consolidationWeight?: number;
+
+  // Avaliador externo (magic link): linha extra do live, fora dos avaliadores configurados — sem perfil/avatar/horário.
+  isExternal?: boolean;
+  // Avaliou por convite com a própria conta: também linha extra (bônus), mas com perfil (userId real).
+  isInvited?: boolean;
 }

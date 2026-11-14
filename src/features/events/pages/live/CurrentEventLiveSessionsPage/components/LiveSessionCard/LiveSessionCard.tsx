@@ -51,7 +51,7 @@ const LiveSessionCard: React.FC<LiveSessionCardProps> = ({
     : 0;
   const isCompact = variant === "compact";
 
-  const progressColor = temporalState === "ended" ? "#94a3b8" : "#14b8a6";
+  const progressColor = temporalState === "ended" ? "#94a3b8" : "#3d6fcf"; // $live-navy-400
 
   return (
     <div
@@ -160,7 +160,7 @@ const LiveSessionCard: React.FC<LiveSessionCardProps> = ({
             name: e.name,
             avatar: e.avatarUrl ?? undefined,
           }))}
-          variant="light"
+          scheme="light"
           maxVisible={3}
           size={24}
           hasLabel={false}

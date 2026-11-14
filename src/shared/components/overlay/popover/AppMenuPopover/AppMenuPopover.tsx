@@ -15,6 +15,7 @@ const AppMenuPopover: React.FC<AppMenuPopoverProps> = ({
   triggerRef,
   sections = appMenuOptionSections,
   userRole,
+  isAdminArea = false,
   onOptionClick,
   style,
   placement = "bottom-end",
@@ -42,10 +43,11 @@ const AppMenuPopover: React.FC<AppMenuPopoverProps> = ({
         aria-label="Menu do aplicativo"
       >
         {sections.map((section) => {
-          const visibleItems = section.items.filter((it) =>
-            it.allowedRoles
-              ? it.allowedRoles.includes(effectiveRole as string)
-              : true,
+          const visibleItems = section.items.filter(
+            (it) =>
+              (!it.adminAreaOnly || isAdminArea) &&
+              (!it.allowedRoles ||
+                it.allowedRoles.includes(effectiveRole as string)),
           );
           if (visibleItems.length === 0) return null;
 

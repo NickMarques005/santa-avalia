@@ -1,0 +1,198 @@
+$brand: #c93645;
+
+.setup {
+  flex-direction: row;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.description {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #6b7280;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  background: #f1eced;
+  border-radius: 999px;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #e0505f, $brand);
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.progressLabel {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.65rem 0;
+
+  // Trilho ligando as bolinhas das etapas.
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(50% + 13px);
+    bottom: calc(-50% + 13px);
+    left: 11px;
+    width: 2px;
+    background: #ece7e8;
+  }
+}
+
+.stepMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: #fff;
+  background: #fff;
+  border: 2px solid #d6d1d2;
+  border-radius: 50%;
+  font-size: 0.8rem;
+}
+
+.stepMarkRequired {
+  border-color: $brand;
+}
+
+.stepDone .stepMark {
+  background: $brand;
+  border-color: $brand;
+}
+
+.stepText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.stepTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.stepDone .stepTitle {
+  color: #6b7280;
+}
+
+.stepDescription {
+  font-size: 0.78rem;
+  color: #8a8f98;
+}
+
+.levelBadge {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  border-radius: 999px;
+}
+
+.level-required {
+  color: #b42335;
+  background: rgba(235, 77, 90, 0.12);
+}
+
+.level-recommended {
+  color: #9b2c3c;
+  background: #fbeef0;
+}
+
+.level-optional {
+  color: #6b7280;
+  background: #f1f1f2;
+}
+
+.art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38%;
+  max-width: 360px;
+  min-height: 220px;
+  color: rgba(201, 54, 69, 0.55);
+  background: linear-gradient(150deg, #fdf1f2 0%, #f8d9dd 100%);
+  border-radius: 14px;
+}
+
+@include is-mobile-large-down {
+  .setup {
+    flex-direction: column;
+    padding: 1.1rem;
+  }
+
+  .art {
+    display: none;
+  }
+
+  .step {
+    flex-wrap: wrap;
+
+    &:not(:last-child)::after {
+      display: none;
+    }
+
+    button {
+      margin-left: calc(24px + 0.875rem);
+    }
+  }
+}

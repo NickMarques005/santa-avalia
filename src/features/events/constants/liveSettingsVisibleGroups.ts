@@ -21,7 +21,7 @@ export const LIVE_SETTINGS_ALLOWED_SEARCH_ENTRY_IDS: string[] = [
   "evaluation.anonymous",
   "evaluation.feedbackVisibleToPublic",
   "evaluation.resultsVisibleToEvaluators",
-  "evaluation.multipleRounds",
+  "evaluation.resultMaxScore",
   "evaluation.consolidationMethod",
   "evaluation.outlierThresholdPoints",
   "notifications.notifyRoles",

@@ -1,0 +1,13 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.875rem;
+
+  @include is-laptop-down {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include is-mobile-large-down {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./CurrentEventLiveEvaluationsPage.module.scss";
 import LiveEventHeader from "@/features/events/components/LiveEventHeader";
 import SectionGrid from "@/shared/components/composition/grid/SectionGrid";
@@ -21,6 +21,17 @@ import {
 } from "@/features/events/hooks/live";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { computeLiveSessionOverview } from "@/features/events/helpers/live/computeLiveSessionOverview";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import { TbClipboardCheck } from "react-icons/tb";
+import { LuLink } from "react-icons/lu";
+import Button from "@/shared/components/controls/toggle/button/Button";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
+import FloatingPanelHeader from "@/shared/components/overlay/floating-panel/FloatingPanelHeader";
+import FloatingPanelContent from "@/shared/components/overlay/floating-panel/FloatingPanelContent";
+import ExternalEvaluatorsSection from "@/features/external-evaluation/components/ExternalEvaluatorsSection";
+import { buildCurrentEventLivePath } from "@/shared/constants/paths/app/event/currentEventLivePaths";
+import { useGetOpenAssignments } from "@/features/evaluations/services/useGetOpenAssignments.api";
 import type { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
 
 const CurrentEventLiveEvaluationsPage: React.FC = () => {
@@ -34,6 +45,17 @@ const CurrentEventLiveEvaluationsPage: React.FC = () => {
     scope: "evaluation",
     limit: 5,
   });
+
+  // Quem avalia tem um espaço próprio (Minhas avaliações): as designadas por sessão + os projetos abertos para pegar.
+  // A contagem de abertos (mesma query da seção de lá, cache compartilhado) chama atenção para o que só existe lá.
+  const canGrade = !!event?.permissions.canGrade;
+  const { projects: openProjects } = useGetOpenAssignments(event?.id, canGrade);
+
+  // Convite por link (avaliador externo): mesmo gate do backend (canManageEvaluations). O live só existe com o evento
+  // em andamento, então o painel nunca abre travado.
+  const canInvite = !!event?.permissions.canManageEvaluations;
+  const [isInviteOpen, setInviteOpen] = useState(false);
+  const { isMobileLargeDown } = useResponsive();
 
   const controls = useLiveEvaluationControls();
   const expansion = useBoardExpansion();
@@ -80,14 +102,60 @@ const CurrentEventLiveEvaluationsPage: React.FC = () => {
       : []),
   ];
 
+  // Alerta de atenção do resumo = avaliações atrasadas do evento inteiro: zera os outros filtros (a lista precisa bater
+  // com o número do alerta), aplica "Atrasadas" e leva o usuário até a lista.
+  const listRef = useRef<HTMLDivElement>(null);
+  const handleAttentionClick = () => {
+    controls.resetFilters();
+    controls.statusFilterControls.onChange("overdue");
+    listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   if (!event) return null;
 
   return (
     <div className={styles.container}>
       <LiveEventHeader
         title="Avaliações"
-        description="Acompanhe o progresso de todas as avaliações do evento"
-      />
+        description={
+          board.canViewAll
+            ? "Acompanhe o progresso de todas as avaliações do evento"
+            : "Acompanhe o progresso das suas avaliações no evento"
+        }
+      >
+        {canInvite && (
+          <Button
+            variant="outline"
+            scheme="primary"
+            size={isMobileLargeDown ? "sm" : "md"}
+            leftIcon={LuLink}
+            onClick={() => setInviteOpen(true)}
+          >
+            {isMobileLargeDown ? "Convidar" : "Convidar por link"}
+          </Button>
+        )}
+        {canGrade && (
+          <ButtonLink
+            to={buildCurrentEventLivePath("EVALUATIONS_MINE", event.id)}
+            variant="filled"
+            scheme="primary"
+            size={isMobileLargeDown ? "sm" : "md"}
+            leftIcon={TbClipboardCheck}
+          >
+            {isMobileLargeDown ? "Minhas" : "Minhas avaliações"}
+            {openProjects.length > 0 && (
+              <span
+                className={styles.openCount}
+                title={`${openProjects.length} projeto(s) aberto(s) que você pode começar a avaliar`}
+              >
+                {isMobileLargeDown
+                  ? openProjects.length
+                  : `${openProjects.length} ${openProjects.length === 1 ? "disponível" : "disponíveis"}`}
+              </span>
+            )}
+          </ButtonLink>
+        )}
+      </LiveEventHeader>
 
       <SectionGrid className={styles.contentRow} fullHeight={false} gap="md">
         <SectionGridItem>
@@ -111,35 +179,35 @@ const CurrentEventLiveEvaluationsPage: React.FC = () => {
               />
             )}
 
-            <EventLiveEvaluationControls
-              scopeControls={controls.scopeControls}
-              searchControls={controls.searchControls}
-              statusFilterControls={controls.statusFilterControls}
-              disciplineFilterControls={controls.disciplineFilterControls}
-              sessionFilterControls={controls.sessionFilterControls}
-              facets={board.facets}
-              canViewAll={board.canViewAll}
-              urlFilters={urlFilters}
-              isFilterActive={controls.isFilterActive}
-              onClearFilters={controls.resetFilters}
-              allExpanded={expansion.allExpanded}
-              onToggleExpandAll={() => expansion.setAll(!expansion.allExpanded)}
-            />
+            <div ref={listRef} className={styles.listSection}>
+              <EventLiveEvaluationControls
+                searchControls={controls.searchControls}
+                statusFilterControls={controls.statusFilterControls}
+                disciplineFilterControls={controls.disciplineFilterControls}
+                sessionFilterControls={controls.sessionFilterControls}
+                facets={board.facets}
+                urlFilters={urlFilters}
+                isFilterActive={controls.isFilterActive}
+                onClearFilters={controls.resetFilters}
+                allExpanded={expansion.allExpanded}
+                onToggleExpandAll={() => expansion.setAll(!expansion.allExpanded)}
+              />
 
-            <EvaluationsBoard
-              groups={board.groups}
-              sectionCounts={board.sectionCounts}
-              canGrade={!!event.permissions.canGrade}
-              currentUserId={user?.id}
-              focused={focused}
-              expansion={expansion}
-              isLoading={board.isLoading}
-              isRefreshing={board.isRefreshing}
-              isLoadingMore={board.isLoadingMore}
-              hasMore={board.hasMore}
-              onLoadMore={board.loadMore}
-              isFilterActive={controls.isFilterActive}
-            />
+              <EvaluationsBoard
+                groups={board.groups}
+                sectionCounts={board.sectionCounts}
+                canGrade={!!event.permissions.canGrade}
+                currentUserId={user?.id}
+                focused={focused}
+                expansion={expansion}
+                isLoading={board.isLoading}
+                isRefreshing={board.isRefreshing}
+                isLoadingMore={board.isLoadingMore}
+                hasMore={board.hasMore}
+                onLoadMore={board.loadMore}
+                isFilterActive={controls.isFilterActive}
+              />
+            </div>
           </div>
         </SectionGridItem>
 
@@ -148,6 +216,7 @@ const CurrentEventLiveEvaluationsPage: React.FC = () => {
             <EvaluationsSummaryCard
               dashboard={dashboard}
               isLoading={isLoading}
+              onAttentionClick={handleAttentionClick}
             />
             <LiveRecentActivityCard
               activities={activities}
@@ -161,6 +230,20 @@ const CurrentEventLiveEvaluationsPage: React.FC = () => {
           </SectionSidebar>
         </SectionGridItem>
       </SectionGrid>
+
+      {canInvite && (
+        <BaseFloatingPanel isOpen={isInviteOpen} onClose={() => setInviteOpen(false)} height="100%" size="md">
+          <FloatingPanelHeader
+            title="Convidar por link"
+            subtitle="Avaliadores externos avaliam projetos escolhidos por um link, sem precisar de conta."
+            icon={LuLink}
+            onClose={() => setInviteOpen(false)}
+          />
+          <FloatingPanelContent>
+            <ExternalEvaluatorsSection scope={{ kind: "event", eventId: event.id }} />
+          </FloatingPanelContent>
+        </BaseFloatingPanel>
+      )}
     </div>
   );
 };

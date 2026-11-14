@@ -20,6 +20,7 @@ export function useBinEventFilters() {
     searchControls,
     viewToggleControls,
     viewToggleOptions: VIEW_TOGGLE_OPTIONS,
+    isFilterActive: !!searchControls.debouncedSearch.trim(),
   };
 }
 

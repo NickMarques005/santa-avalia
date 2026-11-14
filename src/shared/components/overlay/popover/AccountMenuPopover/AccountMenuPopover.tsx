@@ -9,6 +9,8 @@ import { FaUser } from "react-icons/fa6";
 import { profileViewPath } from "@/shared/constants/paths/main/profilePaths";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import clsx from "clsx";
+import { LuBell, LuGlobe, LuLayers } from "react-icons/lu";
+import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 
 const AccountMenuPopover: React.FC<AccountMenuPopoverProps> = ({
   isOpen,
@@ -21,12 +23,43 @@ const AccountMenuPopover: React.FC<AccountMenuPopoverProps> = ({
   username,
   style,
   placement = "bottom-end",
+  onOpenNotifications,
+  unreadNotifications = 0,
+  onOpenExplore,
+  onOpenPublic,
 }) => {
+  const { isMobileMediumDown } = useResponsive();
   const { handlePopoverOptionClick } = useAccountPopoverOptionsHandler({
     onPopoverClose: onClose,
   });
 
   const isAdmin = userRole === "administrador";
+  // Mesmo breakpoint em que o UserNavigationContainer (hideMobileIcons) tira os ícones do header.
+  const headerShortcuts = isMobileMediumDown
+    ? [
+        {
+          key: "notifications",
+          label: "Notificações",
+          icon: LuBell,
+          onSelect: onOpenNotifications,
+          count: unreadNotifications,
+        },
+        {
+          key: "explore",
+          label: "Explorar",
+          icon: LuLayers,
+          onSelect: onOpenExplore,
+          count: 0,
+        },
+        {
+          key: "public",
+          label: "Área Pública",
+          icon: LuGlobe,
+          onSelect: onOpenPublic,
+          count: 0,
+        },
+      ].filter((item) => item.onSelect)
+    : [];
 
   return (
     <BasePopover
@@ -65,6 +98,32 @@ const AccountMenuPopover: React.FC<AccountMenuPopoverProps> = ({
         )}
 
         <nav className={styles.optionsGroup} role="menu">
+          {headerShortcuts.map(
+            ({ key, label, icon: Icon, onSelect, count }) => (
+              <button
+                key={key}
+                type="button"
+                className={styles.option}
+                onClick={() => {
+                  onClose();
+                  onSelect?.();
+                }}
+                role="menuitem"
+                aria-label={count > 0 ? `${label}, ${count} não lidas` : label}
+              >
+                <div className={styles.optionIcon}>
+                  <Icon size={22} color="#333" />
+                </div>
+                <div className={styles.optionLabel}>{label}</div>
+                {count > 0 && (
+                  <span className={styles.optionCount}>
+                    {count > 99 ? "99+" : count}
+                  </span>
+                )}
+              </button>
+            ),
+          )}
+          {headerShortcuts.length > 0 && <BaseDivider margin={"0.5rem 0"} />}
           {accountPopoverOptions.map(
             ({ key, name: label, icon: Icon, path, hasDivider }) => {
               const content = (

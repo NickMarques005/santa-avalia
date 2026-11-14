@@ -1,0 +1,64 @@
+$accent: #1d4ed8;
+$muted: #6b7280;
+$text: #1f2937;
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid #e5e7eb;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0.5rem 0.875rem;
+  border: none;
+  // O traço da aba ativa cobre a linha da lista.
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: $muted;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    color: $text;
+  }
+}
+
+.active,
+.active:hover {
+  color: $accent;
+  border-bottom-color: $accent;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #eef2f8;
+  color: $muted;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+
+  .active & {
+    background: rgba(29, 78, 216, 0.1);
+    color: $accent;
+  }
+}

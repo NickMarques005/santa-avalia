@@ -56,10 +56,10 @@ export function useAdminEventManagementActions({
           navigate(getEventEditPath(adminEvent.id));
           break;
         case "archive":
-          archive.handleArchiveEvent(adminEvent);
+          archive.openArchive(adminEvent);
           break;
         case "unarchive":
-          archive.handleUnarchiveEvent(adminEvent);
+          archive.openUnarchive(adminEvent);
           break;
         case "trash":
           trash.handleTrashEvent(adminEvent);
@@ -77,8 +77,12 @@ export function useAdminEventManagementActions({
     // Archive
     archivingId: archive.archivingId,
     archivingIds: archive.archivingIds,
-    handleBulkArchive: archive.handleBulkArchive,
-    handleBulkUnarchive: archive.handleBulkUnarchive,
+    archivePanel: archive.archivePanel,
+    handleConfirmArchive: archive.handleConfirmArchive,
+    bulkArchivePanel: archive.bulkArchivePanel,
+    handleOpenBulkArchive: archive.openBulkArchive,
+    handleOpenBulkUnarchive: archive.openBulkUnarchive,
+    handleConfirmBulkArchive: archive.handleConfirmBulkArchive,
 
     // Trash individual
     trashPanel: trash.trashPanel,

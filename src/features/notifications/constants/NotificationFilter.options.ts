@@ -8,8 +8,8 @@ export const notificationCategoryOptions: FilterOption<NotificationCategoryFilte
   [
     { label: "Todos", value: "all" },
     { label: "Eventos", value: "events" },
+    { label: "Avaliações", value: "evaluations" },
     { label: "Solicitações", value: "requests" },
-    { label: "Formulários", value: "forms" },
     { label: "Outros", value: "others" },
   ];
 

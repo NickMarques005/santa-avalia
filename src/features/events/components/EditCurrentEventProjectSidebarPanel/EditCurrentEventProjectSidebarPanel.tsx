@@ -67,7 +67,7 @@ const EditCurrentEventProjectSidebarPanelContent: React.FC<
       }
     >
       <BaseForm methods={methods} onSubmit={submit}>
-        {lockReason && <InfoMessage variant="warning" title="Edição de projetos travada" description={lockReason} />}
+        {lockReason && <InfoMessage dismissible={false} variant="warning" title="Edição de projetos travada" description={lockReason} />}
         <ProjectBasicFieldsForm
           projectId={project.id}
           initialAvatarUrl={project.avatarUrl ?? null}

@@ -12,12 +12,13 @@ const SearchDynamicInputField: React.FC<SearchDynanimcInputFieldProps> = (
     onChange,
     placeholder = "Buscar...",
     iconSize = 18,
-    iconColor = "#888",
     variant = "default",
+    iconColor = variant === "dark" ? "rgba(255, 255, 255, 0.6)" : "#888",
     inputSize = "md",
     className,
     showClear = true,
     clearButtonAriaLabel = "Limpar busca",
+    endAdornment,
     ...rest
   } = props;
   const appliedSize = inputSize;
@@ -46,6 +47,8 @@ const SearchDynamicInputField: React.FC<SearchDynanimcInputFieldProps> = (
         {...(rest as InputHTMLAttributes<HTMLInputElement>)}
       />
 
+      {!value && endAdornment}
+
       {showClear && value && (
         <button
           type="button"
@@ -53,7 +56,7 @@ const SearchDynamicInputField: React.FC<SearchDynanimcInputFieldProps> = (
           aria-label={clearButtonAriaLabel}
           onClick={handleClear}
         >
-          <LuX size={14} color="#999" />
+          <LuX size={14} color="currentColor" />
         </button>
       )}
     </div>

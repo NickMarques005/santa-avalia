@@ -42,7 +42,7 @@ const ChangePasswordSection: FC = () => {
         ) : (
           <>
             {!hasPasswordProvider && (
-              <InfoMessage
+              <InfoMessage dismissible={false}
                 title="Alteração de senha indisponível"
                 description="Você só pode alterar sua senha se tiver um provedor de autenticação por e-mail e senha vinculado à sua conta."
                 variant="warning"

@@ -283,7 +283,7 @@ const ChoiceWeightsEditorFloatingPanel: React.FC<
 
           {/* Erro se a soma não bater com a nota da questão */}
           {sumMismatch && (
-            <InfoMessage
+            <InfoMessage dismissible={false}
               description={
                 exceedsMax
                   ? `A soma dos pontos (${formatPoints(totalPoints)}) ultrapassa a nota da questão (${formatPoints(maxPoints)}). Ajuste os valores para que a soma de todas as opções seja exatamente ${formatPoints(maxPoints)}.`

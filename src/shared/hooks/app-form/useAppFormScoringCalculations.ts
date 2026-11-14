@@ -171,19 +171,21 @@ export const useAppFormScoringCalculations = ({
               break;
 
             case "multiple_choice_grid":
-              if (typeof response === "object" && question.gridWeights) {
+              if (typeof response === "object" && question.gridWeights && question.grid) {
                 earnedPoints = calculateGridPoints(
                   response as Record<string, string>,
                   question.gridWeights.weights,
+                  question.grid,
                 );
               }
               break;
 
             case "checkbox_grid":
-              if (typeof response === "object" && question.gridWeights) {
+              if (typeof response === "object" && question.gridWeights && question.grid) {
                 earnedPoints = calculateCheckboxGridPoints(
                   response as Record<string, string[]>,
                   question.gridWeights.weights,
+                  question.grid,
                   maxPoints,
                 );
               }

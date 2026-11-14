@@ -6,6 +6,9 @@ import PageSectionCard from "@/shared/components/composition/section/PageSection
 import JourneyProgress from "./components/JourneyProgress";
 import JourneyTimeline from "./components/JourneyTimeline";
 import { buildJourneySteps } from "./helpers/buildJourneySteps";
+import SectionViewAllLink from "../SectionViewAllLink";
+import { isEventFinished } from "@/features/events/types/event.structure.types";
+import { getEventPostEventPath } from "@/shared/constants/paths/app/event/eventPaths";
 
 const EventJourneySection: React.FC<EventJourneySectionProps> = ({
   event,
@@ -25,6 +28,15 @@ const EventJourneySection: React.FC<EventJourneySectionProps> = ({
       showIconWrapper={false}
       hasDivider={false}
       className={styles.section}
+      headerRight={
+        isEventFinished(event.status) && (
+          <SectionViewAllLink
+            label="Ver pós-evento"
+            to={getEventPostEventPath(event.id)}
+            ariaLabel="Ver o pós-evento: resultados, ranking e participação"
+          />
+        )
+      }
     >
       <div className={styles.body}>
         <div className={styles.layout}>

@@ -4,6 +4,6 @@ import { EventEvaluationFlagFilterValue } from "../types/event-evaluation.types"
 export const evaluationFlagFilterOptions: SelectDropdownOption<EventEvaluationFlagFilterValue>[] = [
   { label: "Toda situação", value: "all" },
   { label: "Descartadas da consolidação", value: "discarded" },
-  { label: "Edição bloqueada", value: "locked" },
+  { label: "Respostas bloqueadas", value: "locked" },
   { label: "Respondidas com atraso", value: "late" },
 ];

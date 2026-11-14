@@ -13,22 +13,28 @@ import EditDisciplinePanelSidebar from "@/features/disciplines/components/EditDi
 import ConfigureDisciplinesSection from "@/features/disciplines/components/ConfigureDisciplinesSection";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useEditEventCreateDiscipline } from "@/features/events/contexts/edit/EditEventCreateDisciplineContext";
-import { useDisciplineDraftsBehavior } from "@/features/disciplines/hooks/useDisciplineDraftsBehavior";
+import {
+  useDisciplineDraftsBehavior,
+  type DisciplineDraftsTarget,
+} from "@/features/disciplines/hooks/useDisciplineDraftsBehavior";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
 import styles from "./CreateEventDisciplineFloatingPanel.module.scss";
 
 interface CreateDisciplinesPanelBodyProps {
   eventId: string | null;
   onClose: () => void;
+  /** Outro dono (ex.: apresentação) — ver DisciplineDraftsTarget. */
+  target?: DisciplineDraftsTarget;
 }
 
 // Criação de 1 ou várias disciplinas novas a partir do zero (sem templates —
 // isso fica no AddDisciplineTemplatesFloatingPanel). Editar 1 disciplina já
 // existente é um painel separado — EditCurrentEventDisciplineSidebarPanel,
 // em CurrentEventEditPanelsGroup.
-const CreateDisciplinesPanelBody: React.FC<CreateDisciplinesPanelBodyProps> = ({
+export const CreateDisciplinesPanelBody: React.FC<CreateDisciplinesPanelBodyProps> = ({
   eventId,
   onClose,
+  target,
 }) => {
   const {
     methods,
@@ -45,7 +51,7 @@ const CreateDisciplinesPanelBody: React.FC<CreateDisciplinesPanelBodyProps> = ({
     selectedId,
     setSelectedId,
     selectedDraft,
-  } = useDisciplineDraftsBehavior({ eventId, onDone: onClose });
+  } = useDisciplineDraftsBehavior({ eventId, onDone: onClose, target });
 
   const hasInvalid = Object.keys(invalidIds).length > 0;
 

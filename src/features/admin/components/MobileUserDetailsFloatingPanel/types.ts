@@ -6,5 +6,7 @@ export interface MobileUserDetailsFloatingPanelProps {
   user?: AppUser;
   onEdit: (user: AppUser) => void;
   onDelete: (user: AppUser) => void;
+  /** Falso na conta do admin logado (não pode se mandar para a lixeira). */
+  canDelete?: boolean;
   deletingId?: string | null;
 }

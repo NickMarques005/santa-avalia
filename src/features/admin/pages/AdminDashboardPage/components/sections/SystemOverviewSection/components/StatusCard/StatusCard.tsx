@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "../../SystemOverviewSection.module.scss";
-import { StatusConfigEntry } from "@/features/admin/pages/AdminDashboardPage/constants/systemStatus.config";
+import { StatusConfigEntry } from "@/features/admin/constants/systemStatus.config";
 
 interface StatusCardProps {
   cfg: StatusConfigEntry;

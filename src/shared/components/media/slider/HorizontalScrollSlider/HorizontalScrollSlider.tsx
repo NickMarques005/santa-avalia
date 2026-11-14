@@ -16,7 +16,7 @@ const HorizontalScrollSlider = ({
   iconColor = "#252525ff",
 }: Props) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const { canScrollLeft, canScrollRight, hasOverflow } =
+  const { canScrollLeft, canScrollRight } =
     useHorizontalScrollState(containerRef, [children]);
 
   const handleScroll = (direction: "left" | "right") => {
@@ -51,8 +51,7 @@ const HorizontalScrollSlider = ({
         ref={containerRef}
         className={`${styles.scrollContainer} ${maskClass}`}
         role="group"
-        aria-label="Scrollable list"
-        aria-hidden={!hasOverflow}
+        aria-label="Lista com rolagem horizontal"
       >
         {children}
       </div>

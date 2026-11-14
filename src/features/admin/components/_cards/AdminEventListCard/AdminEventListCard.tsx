@@ -1,4 +1,5 @@
 import React from "react";
+import EventEvaluationProgress from "@/features/events/components/_cards/shared/EventEvaluationProgress";
 import clsx from "clsx";
 import styles from "./AdminEventListCard.module.scss";
 import { AdminEventListCardProps } from "./types";
@@ -11,8 +12,6 @@ import {
   LuCalendarDays,
   LuFolderOpen,
   LuUsersRound,
-  LuClipboardCheck,
-  LuArchive,
 } from "react-icons/lu";
 import { TbHistory, TbTrash } from "react-icons/tb";
 import { getStartDayAndMonth } from "@/features/events/helpers/eventData.helpers";
@@ -66,15 +65,10 @@ const AdminEventListCard: React.FC<AdminEventListCardProps> = ({
 
           <AppEventStatusBadge
             status={event.status}
+            isArchived={event.isArchived}
             className={styles.statusBadgePosition}
           />
 
-          {event.isArchived && (
-            <div className={styles.archivedBadge} title="Evento arquivado">
-              <LuArchive size={13} />
-              <span>Arquivado</span>
-            </div>
-          )}
 
           <div className={styles.dateBadgeContainer} aria-hidden>
             {startDayMonth ? (
@@ -117,15 +111,7 @@ const AdminEventListCard: React.FC<AdminEventListCardProps> = ({
           </div>
         </div>
 
-        {event.evaluationProgress && (
-          <div className={styles.progressRow}>
-            <LuClipboardCheck size={13} />
-            <span>
-              {event.evaluationProgress.completed}/
-              {event.evaluationProgress.total} avaliações concluídas
-            </span>
-          </div>
-        )}
+        <EventEvaluationProgress progress={event.evaluationProgress} size="md" />
 
         {lastActivityAt && (
           <div className={styles.updatedAtRow}>

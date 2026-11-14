@@ -3,12 +3,17 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, Cell, ResponsiveContainer } from 
 import { LuClipboardCheck } from "react-icons/lu";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback/EmptyStateFallback";
+import AlertMessage from "@/shared/components/feedback/message/AlertMessage";
+import { isEventLiveStatus } from "@/features/events/helpers/resourceLockReasons.helper";
 import { usePublicationChecklist } from "../../hooks/usePublicationChecklist";
 import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
 import styles from "./PublicationChecklistSectionCard.module.scss";
 
 interface PublicationChecklistSectionCardProps {
   projects: EditProjectItem[];
+  // Evento já publicado: rascunho não participa da avaliação e, em andamento, publicado não volta a rascunho.
+  isEventPublished?: boolean;
+  eventStatus?: string | null;
 }
 
 interface ChecklistTooltipProps {
@@ -32,8 +37,10 @@ const ChecklistTooltip: React.FC<ChecklistTooltipProps> = ({ active, payload }) 
 
 const PublicationChecklistSectionCard: React.FC<
   PublicationChecklistSectionCardProps
-> = ({ projects }) => {
+> = ({ projects, isEventPublished = false, eventStatus }) => {
   const { segments, total } = usePublicationChecklist(projects);
+  const draftCount = segments.find((s) => s.key === "draft")?.count ?? 0;
+  const isLive = isEventLiveStatus(eventStatus);
   const visibleSegments = segments.filter((segment) => segment.count > 0);
 
   const publishedCount = segments.find((s) => s.key === "published")?.count ?? 0;
@@ -127,6 +134,29 @@ const PublicationChecklistSectionCard: React.FC<
           </div>
 
           <span className={styles.totalLabel}>Total: {total} projetos</span>
+
+          {isEventPublished && draftCount > 0 && (
+            <AlertMessage dismissible={false}
+              variant="warning"
+              title={draftCount === 1 ? "1 projeto em rascunho" : `${draftCount} projetos em rascunho`}
+              description={
+                isLive
+                  ? "Projetos em rascunho não são avaliados. Ao publicar um, as avaliações dele são criadas na hora (com sessões designadas, coloque os vínculos numa sessão antes)."
+                  : "Projetos em rascunho não são avaliados. Publique-os antes do início para entrarem na avaliação."
+              }
+              compact
+              className={styles.alert}
+            />
+          )}
+          {isLive && (
+            <AlertMessage dismissible={false}
+              variant="info"
+              title="Evento em andamento"
+              description="Projetos publicados não podem ser despublicados. Para tirar um projeto do evento, use “Retirar do evento” no detalhe do projeto (organizador)."
+              compact
+              className={styles.alert}
+            />
+          )}
         </>
       ) : (
         <EmptyStateFallback

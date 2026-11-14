@@ -24,4 +24,6 @@ export interface BaseViewNavigationProps<VT extends string> {
   backLabel?: string;
   enableOverflowHidden?: boolean;
   useAbsolutePositioning?: boolean;
+  /** Chamado quando a view que saiu termina a animação de saída. */
+  onExitComplete?: () => void;
 }

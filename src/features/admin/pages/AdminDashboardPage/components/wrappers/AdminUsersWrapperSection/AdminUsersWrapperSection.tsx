@@ -4,20 +4,13 @@ import DashboardGridItem from "@/shared/components/layout/dashboard/DashboardGri
 import UserActivitySection from "../../sections/UserActivitySection";
 import AdminUsersSection from "../../sections/AdminUsersSection";
 import styles from "./AdminUsersWrapperSection.module.scss";
-import { AppUser } from "@/features/user/types/user.types";
 import EvaluationActivitySection from "../../sections/EvaluationActivitySection";
 import AdminEventsAttentionSection from "../../sections/AdminEventsAttentionSection";
 import PendingProjectsSection from "../../sections/PendingProjectsSection";
 import FormsActivitySection from "../../sections/FormsActivitySection";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 
-interface AdminUsersWrapperSectionProps {
-  users: AppUser[];
-}
-
-const AdminUsersWrapperSection: React.FC<AdminUsersWrapperSectionProps> = ({
-  users,
-}) => {
+const AdminUsersWrapperSection: React.FC = () => {
   const { isTabletLargeDown } = useResponsive();
 
   return (
@@ -27,7 +20,7 @@ const AdminUsersWrapperSection: React.FC<AdminUsersWrapperSectionProps> = ({
         className={styles.leftCol}
       >
         <DashboardGridItem>
-          <AdminUsersSection users={users} />
+          <AdminUsersSection />
         </DashboardGridItem>
         <DashboardGridItem>
           <EvaluationActivitySection />

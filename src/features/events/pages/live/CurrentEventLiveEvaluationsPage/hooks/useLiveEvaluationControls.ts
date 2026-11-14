@@ -2,14 +2,10 @@ import { useCallback, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useFilter } from "@/shared/hooks/controls/useFilter";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
-import {
-  LIVE_EVALUATION_SCOPE_VALUES,
-  LIVE_EVALUATION_STATUS_FILTER_VALUES,
-} from "@/features/events/constants/liveEvaluationControls.options";
+import { LIVE_EVALUATION_STATUS_FILTER_VALUES } from "@/features/events/constants/liveEvaluationControls.options";
 import type {
   LiveEvaluationStatusFilter,
   LiveEvaluationsQuery,
-  LiveEvaluationsScope,
 } from "@/features/events/types/event.live.evaluation.types";
 
 // Atalhos vindos de outras telas: ?sessionId= pré-seleciona o filtro de sessão; ?projectId= e ?evaluationId= filtram a
@@ -19,12 +15,6 @@ export function useLiveEvaluationControls() {
   const sessionParam = searchParams.get("sessionId");
   const projectId = searchParams.get("projectId") || undefined;
   const evaluationId = searchParams.get("evaluationId") || undefined;
-
-  const scopeControls = useFilter<LiveEvaluationsScope>({
-    allowUndefined: false,
-    initialValue: "all",
-    allowedValues: LIVE_EVALUATION_SCOPE_VALUES,
-  });
 
   const statusFilterControls = useFilter<LiveEvaluationStatusFilter>({
     allowUndefined: false,
@@ -55,7 +45,6 @@ export function useLiveEvaluationControls() {
   const { reset: resetDiscipline } = disciplineFilterControls;
   const { reset: resetSession } = sessionFilterControls;
   const { clearSearch } = searchControls;
-  const { onChange: changeScope } = scopeControls;
 
   const clearUrlFilter = useCallback(
     (name: "projectId" | "evaluationId") => {
@@ -87,20 +76,8 @@ export function useLiveEvaluationControls() {
     );
   }, [resetStatus, resetDiscipline, resetSession, clearSearch, setSearchParams]);
 
-  // As opções de disciplina/sessão saem do escopo (Minhas/Todas): ao trocar de escopo, um filtro selecionado pode
-  // nem existir mais na lista — descarta pra não deixar o usuário preso numa listagem vazia sem entender o motivo.
-  const onScopeChange = useCallback(
-    (scope: LiveEvaluationsScope | undefined) => {
-      changeScope(scope);
-      resetDiscipline();
-      resetSession();
-    },
-    [changeScope, resetDiscipline, resetSession],
-  );
-
   // params prontos pra passar ao service de listagem paginada
   const queryParams: LiveEvaluationsQuery = {
-    scope: scopeControls.selected,
     search: searchControls.debouncedSearch.trim() || undefined,
     status: statusFilterControls.selected === "all" ? undefined : statusFilterControls.selected,
     disciplineId: disciplineFilterControls.selected,
@@ -110,7 +87,6 @@ export function useLiveEvaluationControls() {
   };
 
   return {
-    scopeControls: { ...scopeControls, onChange: onScopeChange },
     statusFilterControls,
     disciplineFilterControls,
     sessionFilterControls,

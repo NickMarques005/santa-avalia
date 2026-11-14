@@ -22,12 +22,18 @@ const TemplatesRoutes: RouteObject[] = [
     ),
     children: [
       { index: true,          element: <Navigate to={`${CompleteDesktopPaths.LIBRARY_TEMPLATES}/formularios`} replace /> },
-      { path: "formularios",  element: <TemplatesStructure>{({ search }) => <FormTemplatesPage search={search} />}</TemplatesStructure> },
+      // Abas da biblioteca: TemplatesStructure é o layout (sem path próprio) e cada aba é uma página no <Outlet/>.
+      {
+        element: <TemplatesStructure />,
+        children: [
+          { path: "formularios", element: <FormTemplatesPage /> },
+          { path: "disciplinas", element: <DisciplineTemplatesPage /> },
+          { path: "relatorios",  element: <ReportTemplatesPage /> },
+        ],
+      },
       // Fora de TemplatesStructure de propósito — página de detalhe não usa
       // as abas/toolbar/busca da biblioteca, só a visualização do template.
       { path: "formularios/:id", element: <FormTemplateDetailsPage /> },
-      { path: "disciplinas",  element: <TemplatesStructure>{({ search }) => <DisciplineTemplatesPage search={search} />}</TemplatesStructure> },
-      { path: "relatorios",   element: <TemplatesStructure>{({ search }) => <ReportTemplatesPage search={search} />}</TemplatesStructure> },
     ],
   },
 ];

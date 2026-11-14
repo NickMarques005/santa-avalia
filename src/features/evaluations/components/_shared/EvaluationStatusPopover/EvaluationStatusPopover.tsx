@@ -6,8 +6,9 @@ import {
   LuMapPin,
   LuVideo,
   LuClipboardList,
-  LuUser,
+  LuArrowRight,
 } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import styles from "./EvaluationStatusPopover.module.scss";
 import { EvaluationStatusPopoverProps } from "./types";
 import BasePopover from "@/shared/components/overlay/popover/BasePopover";
@@ -23,6 +24,10 @@ import {
   formatDateLongLabel,
 } from "@/shared/utils/date/formatDate";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import { buildEventEvaluationsPath } from "@/features/evaluations/helpers/eventEvaluationsPath.helper";
+
+const FINAL_STATUSES: EvaluationStatusPopoverProps["status"][] = ["completed", "not_evaluated", "no_show"];
 
 const EvaluationStatusPopover: React.FC<EvaluationStatusPopoverProps> = ({
   status,
@@ -42,6 +47,8 @@ const EvaluationStatusPopover: React.FC<EvaluationStatusPopoverProps> = ({
   );
 
   const windowStart = occurrence?.startsAt ?? event?.startsAt ?? null;
+  // Respondida/encerrada: não há mais janela pra cronometrar.
+  const isFinalStatus = FINAL_STATUSES.includes(status);
 
   return (
     <BasePopover
@@ -84,9 +91,6 @@ const EvaluationStatusPopover: React.FC<EvaluationStatusPopoverProps> = ({
                 />
               )}
             </div>
-            <span className={styles.headerRound}>
-              Rodada {evaluation.round}
-            </span>
           </div>
         </div>
       </div>
@@ -95,7 +99,7 @@ const EvaluationStatusPopover: React.FC<EvaluationStatusPopoverProps> = ({
         {evaluator && (
           <section className={styles.section}>
             <span className={styles.sectionLabel}>
-              <LuUser size={13} /> Avaliador
+              <FaRegUser size={13} /> Avaliador
             </span>
             <div className={styles.evaluatorCard}>
               <ProfileAvatar
@@ -162,13 +166,29 @@ const EvaluationStatusPopover: React.FC<EvaluationStatusPopoverProps> = ({
           )}
         </section>
 
-        {showTimer && (
+        {showTimer && !isFinalStatus && (
           <EvaluationStatusPopoverTimerSection
             windowStart={windowStart}
             isOpen={isOpen}
           />
         )}
       </div>
+
+      {/* Fora do .body: o link fica fixo embaixo, sem rolar junto com o conteúdo. */}
+      {event && (
+        <div className={styles.footer}>
+          <ButtonLink
+            to={buildEventEvaluationsPath(event, bundle.viewer.isEvaluator)}
+            variant="outline"
+            scheme="neutral"
+            size="sm"
+            leftIcon={LuClipboardList}
+            rightIcon={LuArrowRight}
+          >
+            {bundle.viewer.isEvaluator ? "Minhas avaliações do evento" : "Avaliações do evento"}
+          </ButtonLink>
+        </div>
+      )}
     </BasePopover>
   );
 };

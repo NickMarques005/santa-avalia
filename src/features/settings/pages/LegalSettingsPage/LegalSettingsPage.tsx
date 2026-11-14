@@ -81,10 +81,10 @@ const LegalSettingsPage: FC = () => {
             </div>
           </dl>
         ) : (
-          <InfoMessage variant="warning" compact description="Nenhum aceite registrado ainda para esta conta." />
+          <InfoMessage dismissible={false} variant="warning" compact description="Nenhum aceite registrado ainda para esta conta." />
         )}
         {legal?.acceptedAt && !isUpToDate && (
-          <InfoMessage
+          <InfoMessage dismissible={false}
             variant="warning"
             compact
             description="Há uma versão mais recente dos documentos. Você será convidado a aceitá-la."
@@ -119,7 +119,7 @@ const LegalSettingsPage: FC = () => {
           />
         </div>
         <p className={styles.contact}>
-          Para pedir uma cópia dos seus dados ou tirar dúvidas de privacidade, fale com o encarregado:{" "}
+          Para pedir uma cópia dos seus dados ou tirar dúvidas de privacidade, fale conosco:{" "}
           <TextLink href={`mailto:${LEGAL_PLACEHOLDERS.contactEmail}`} variant="red" size="sm">
             {LEGAL_PLACEHOLDERS.contactEmail}
           </TextLink>

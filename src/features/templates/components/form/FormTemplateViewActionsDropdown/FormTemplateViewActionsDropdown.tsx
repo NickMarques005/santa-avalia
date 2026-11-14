@@ -22,7 +22,7 @@ interface FormTemplateViewActionsDropdownProps {
 
 // Ações do header de FormTemplateDetailsPage — reaproveita o mesmo handler
 // de edit/duplicate/export/archive/delete da listagem (useFormTemplateActions,
-// ver FormTemplatesPageLayout), passando só este template. "Usar em um
+// ver FormTemplatesPage), passando só este template. "Usar em um
 // evento" é a única ação nova, aberta a qualquer viewer (não filtrada por
 // permissão de dono) — ver useAddFormTemplateToEvents.
 const FormTemplateViewActionsDropdown: React.FC<FormTemplateViewActionsDropdownProps> = ({

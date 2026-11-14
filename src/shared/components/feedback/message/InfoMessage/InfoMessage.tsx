@@ -7,10 +7,9 @@ import {
   FiCheckCircle,
   FiInfo,
   FiXCircle,
-  FiX,
 } from "react-icons/fi";
 import { IconType } from "react-icons";
-import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import MessageDismissButton from "../MessageDismissButton";
 
 const iconMap: Record<string, IconType> = {
   success: FiCheckCircle,
@@ -27,17 +26,20 @@ const InfoMessage: FC<InfoMessageProps> = ({
   compact = false,
   hasIcon = true,
   iconSize = 20,
-  dismissible = false,
+  actions,
+  dismissible = true,
   onDismiss,
 }) => {
-  const [dismissed, setDismissed] = useState(false);
+  // Fechar vale para ESTE conteúdo: se a mensagem mudar (ex.: outro erro de validação), ela volta a aparecer.
+  const contentKey = `${title ?? ""}|${description ?? ""}`;
+  const [dismissedKey, setDismissedKey] = useState<string | null>(null);
 
-  if (dismissed) return null;
+  if (dismissible && dismissedKey === contentKey) return null;
 
   const IconComponent = iconMap[variant] || FiInfo;
 
   const handleDismiss = () => {
-    setDismissed(true);
+    setDismissedKey(contentKey);
     onDismiss?.();
   };
 
@@ -60,21 +62,12 @@ const InfoMessage: FC<InfoMessageProps> = ({
         <div className={styles.texts}>
           {title && <strong className={styles.title}>{title}</strong>}
           {description && <p className={styles.description}>{description}</p>}
+          {actions && <div className={styles.actions}>{actions}</div>}
         </div>
       </div>
 
       {dismissible && (
-        <IconToggleButton
-          className={"toggle-compact-responsive"}
-          icon={FiX}
-          iconSize={14}
-          ariaLabel="Fechar mensagem"
-          scheme="neutral"
-          variant="ghost"
-          size={compact ? "xs" : "sm"}
-          radius="circle"
-          onClick={handleDismiss}
-        />
+        <MessageDismissButton compact={compact} onClick={handleDismiss} />
       )}
     </div>
   );

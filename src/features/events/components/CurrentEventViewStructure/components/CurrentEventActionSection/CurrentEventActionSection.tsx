@@ -1,12 +1,12 @@
 import React, { useMemo } from "react";
 import styles from "./CurrentEventActionSection.module.scss";
+import HelpButton from "@/features/documentation/components/HelpButton";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import { CurrentEventActionSectionProps } from "./types";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
 import { TbChevronLeft } from "react-icons/tb";
-import { FaUserPlus } from "react-icons/fa6";
 import clsx from "clsx";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { LuShare2 } from "react-icons/lu";
@@ -44,23 +44,26 @@ const CurrentEventActionSection: React.FC<CurrentEventActionSectionProps> = ({
       <div
         className={clsx(styles.actionsCol, isMobile && styles.actionsColRow)}
       >
-        <Button
-          variant="outline"
-          scheme="white"
-          leftIcon={TbChevronLeft}
-          onClick={() => navigateToEventsRoot()}
-          width={isMobile ? undefined : "100%"}
-          iconOnly={isMobile}
-        >
-          Voltar aos Eventos
-        </Button>
+        <div className={styles.topRow}>
+          <Button
+            variant="outline"
+            scheme="white"
+            leftIcon={TbChevronLeft}
+            onClick={() => navigateToEventsRoot()}
+            width={isMobile ? undefined : "100%"}
+            iconOnly={isMobile}
+          >
+            Voltar aos Eventos
+          </Button>
+          <HelpButton slug="eventos/introducao" variant="outline" scheme="white" />
+        </div>
 
         <div className={styles.mainActions}>
           {primaryAction.visible && (
             <Button
               variant="filled"
               scheme="white"
-              leftIcon={FaUserPlus}
+              leftIcon={primaryAction.icon}
               onClick={primaryAction.onClick}
               disabled={isLoading}
               loading={isLoading}

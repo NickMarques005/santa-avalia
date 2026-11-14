@@ -8,6 +8,7 @@ export interface MyRecentEventItem {
   name: string;
   slug: string | null;
   imageUrl: string | null;
+  isLive: boolean;
   updatedAt: string;
 }
 

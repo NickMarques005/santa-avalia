@@ -1,7 +1,7 @@
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 
 export function useTemplateSearch() {
-  const { search, debouncedSearch, handleSearch, onSearchChange } =
+  const { search, debouncedSearch, handleSearch, onSearchChange, clearSearch } =
     useSearchInput({ debounceMs: 300 });
 
   return {
@@ -11,5 +11,6 @@ export function useTemplateSearch() {
     debouncedValue: debouncedSearch,
     onSearch: handleSearch,
     onSearchChange,
+    clear: clearSearch,
   } as const;
 }

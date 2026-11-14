@@ -1,0 +1,81 @@
+.tile {
+  --s: var(--tile-size, 56px);
+
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+  overflow: hidden;
+  border-radius: calc(var(--s) * 0.28);
+  box-sizing: border-box;
+
+  // Brilho interno (mesmo acabamento do IconTile).
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+  }
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.illustration {
+  position: relative;
+  object-fit: contain;
+  user-select: none;
+}
+
+// Evento: ícone colorido do evento (já vermelho/rosa) sobre fundo claro com toque da marca.
+.event {
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(255, 255, 255, 0.22) 0%, transparent 55%),
+    linear-gradient(145deg, #f04a3c 0%, #c8232c 55%, #8f1d3f 100%);
+  box-shadow:
+    0 calc(var(--s) * 0.16) calc(var(--s) * 0.4) calc(var(--s) * -0.12) rgba(200, 35, 44, 0.55),
+    0 1px 2px rgba(16, 24, 40, 0.08);
+
+  .illustration {
+    width: 60%;
+    height: 60%;
+    filter: drop-shadow(0 3px 6px rgba(200, 35, 44, 0.2)) brightness(1.1) contrast(1.1);
+  }
+}
+
+// Projeto: pasta 3D tingida de vermelho (máscara + luminosity, como ProjectEvaluationGroupCard).
+.project {
+  border: 1px solid #f6dcd9;
+  background: linear-gradient(180deg, #ffffff 0%, #fff1ef 100%);
+  box-shadow:
+    0 calc(var(--s) * 0.14) calc(var(--s) * 0.34) calc(var(--s) * -0.12) rgba(232, 57, 42, 0.3),
+    0 1px 2px rgba(16, 24, 40, 0.05);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tinted {
+  --tint: #de5151;
+
+  position: relative;
+  display: block;
+  width: 64%;
+  height: 64%;
+  -webkit-mask: var(--fallback-image) center / contain no-repeat;
+  mask: var(--fallback-image) center / contain no-repeat;
+  background: var(--fallback-image) center / contain no-repeat;
+  background-color: var(--tint);
+  background-blend-mode: luminosity;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.withImage {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #f4f5fa;
+}

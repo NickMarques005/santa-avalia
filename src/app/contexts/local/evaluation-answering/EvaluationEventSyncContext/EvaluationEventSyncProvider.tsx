@@ -44,6 +44,7 @@ export const EvaluationEventSyncProvider: React.FC<EvaluationEventSyncProviderPr
   const { data: bundle } = useGetEvaluationDetail(evaluationId);
 
   const eventId = bundle?.event?.id;
+  const formId = bundle?.form?.id;
   const isOnEvent = !!eventId && bundle?.event?.status === "in_progress";
 
   // Toast/navegação não são memoizados — fora das deps dos efeitos para não reinscrever no socket.
@@ -67,6 +68,17 @@ export const EvaluationEventSyncProvider: React.FC<EvaluationEventSyncProviderPr
     };
 
     const handleUpdate = (payload: EventSocketUpdatePayload) => {
+      // Revisão do formulário publicada: perguntas/pontuação mudaram — refaz o bundle (as respostas locais ficam).
+      if (
+        payload.kind === "resource" &&
+        payload.resourceType === "form" &&
+        payload.subType === "form_revised" &&
+        payload.resourceId === formId
+      ) {
+        latestRef.current.success("A organização atualizou o formulário desta avaliação. Suas respostas foram mantidas.");
+        refresh();
+        return;
+      }
       if (payload.kind !== "lifecycle" || payload.eventId !== eventId) return;
       const effect = LIFECYCLE_EFFECTS[payload.subType];
       if (!effect) return;
@@ -87,7 +99,7 @@ export const EvaluationEventSyncProvider: React.FC<EvaluationEventSyncProviderPr
       socket.off("event:update", handleUpdate);
       socket.io?.off("reconnect", refresh);
     };
-  }, [socket, isOnEvent, eventId, evaluationId, queryClient]);
+  }, [socket, isOnEvent, eventId, formId, evaluationId, queryClient]);
 
   const value = useMemo(() => ({ isOnEvent }), [isOnEvent]);
 

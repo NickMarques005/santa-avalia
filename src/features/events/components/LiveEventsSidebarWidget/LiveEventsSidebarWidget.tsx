@@ -67,6 +67,7 @@ const LiveEventsSidebarWidget: React.FC<LiveEventsSidebarWidgetProps> = ({
   mode = "full",
   className,
   isMobile = false,
+  allowExpand = true,
 }) => {
   const { liveEvents, isLoading, notificationCount } = useLiveEvents();
   const { isOpen, toggle, close, triggerRef, ref } = useGenericToggle(
@@ -81,7 +82,8 @@ const LiveEventsSidebarWidget: React.FC<LiveEventsSidebarWidgetProps> = ({
   const eventCount = liveEvents.length;
   const hasNotifications = notificationCount > 0;
   const isCompact = mode === "compact";
-  const isFullCollapsed = !isCompact && isContentCollapsed;
+  const isFullCollapsed =
+    !isCompact && (!allowExpand || isContentCollapsed);
 
   return (
     <div
@@ -188,14 +190,14 @@ const LiveEventsSidebarWidget: React.FC<LiveEventsSidebarWidgetProps> = ({
               count={eventCount}
               maxVisible={4}
               size={26}
-              variant="ocean"
+              scheme="ocean"
               hasLabel={false}
               fallbackIcon={LuCalendar}
             />
           </div>
         )}
 
-        {!isCompact && (
+        {!isCompact && allowExpand && (
           <button
             type="button"
             className={styles.collapseToggle}

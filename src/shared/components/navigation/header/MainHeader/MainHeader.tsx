@@ -21,6 +21,8 @@ import AuthNavigationContainer from "../../AuthNavigationContainer";
 import { defaultSolidHeaderToggleItems } from "@/shared/constants/controls/toggle/default-header.toggles";
 import RouteBadge from "@/shared/components/primitives/badge/RouteBadge";
 import { RiMenuFoldLine, RiMenuUnfoldLine } from "react-icons/ri";
+import PublicSearchButton from "@/features/main/components/PublicSearchButton";
+import PublicLiveEventsButton from "@/features/main/components/PublicLiveEventsButton";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 
 const routeMap = {
@@ -95,6 +97,13 @@ const MainHeader: React.FC<MainHeaderProps> = ({
             )}
 
             <div className={styles.right}>
+              {!isSupportVariant && (
+                <>
+                  <PublicSearchButton scheme="light" />
+                  <PublicLiveEventsButton />
+                </>
+              )}
+
               {isSupportVariant && (
                 <div className={styles.routeBadgeWrap}>
                   <RouteBadge variant={variant} />

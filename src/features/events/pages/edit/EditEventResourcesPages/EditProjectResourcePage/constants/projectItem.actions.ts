@@ -9,7 +9,11 @@ import {
 } from "react-icons/lu";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
-import { getProjectLockReason } from "@/features/events/helpers/resourceLockReasons.helper";
+import {
+  getProjectLockReason,
+  isEventLiveStatus,
+  LIVE_PROJECT_UNPUBLISH_REASON,
+} from "@/features/events/helpers/resourceLockReasons.helper";
 
 export type ProjectRowActionType =
   | "open"
@@ -34,9 +38,14 @@ export interface ProjectItemActionHandlers {
 // "Publicar" na linha usa `project.publishReadiness` (calculado na página a partir dos vínculos do
 // evento — vínculo, formulários publicados, pesos e avaliadores; ver useEventProjectsPublishability).
 // Antes só olhava `formCount`, que o backend não preenche, e bloqueava todo projeto. Sem esse dado
-// (listagem sem a página), cai na checagem leve por `formIds`. "Despublicar" nunca é bloqueado aqui.
-function resolvePublishReadiness(project: EditProjectItem): { allowed: boolean; reason?: string } {
-  if (project.isPublished) return { allowed: true };
+// (listagem sem a página), cai na checagem leve por `formIds`. "Despublicar" só trava com o evento em andamento.
+function resolvePublishReadiness(
+  project: EditProjectItem,
+  eventStatus?: string | null,
+): { allowed: boolean; reason?: string } {
+  if (project.isPublished) {
+    return isEventLiveStatus(eventStatus) ? { allowed: false, reason: LIVE_PROJECT_UNPUBLISH_REASON } : { allowed: true };
+  }
   if (project.publishReadiness) {
     return { allowed: project.publishReadiness.canPublish, reason: project.publishReadiness.reason };
   }
@@ -50,8 +59,9 @@ function resolvePublishReadiness(project: EditProjectItem): { allowed: boolean; 
 export function getProjectItemActions(
   project: EditProjectItem,
   canManageResources: boolean,
+  eventStatus?: string | null,
 ): ActionDropdownOption<ProjectRowActionType>[] {
-  const { allowed: publishAllowed, reason: publishBlockedReason } = resolvePublishReadiness(project);
+  const { allowed: publishAllowed, reason: publishBlockedReason } = resolvePublishReadiness(project, eventStatus);
   // Publicado = congelado: arquivar/excluir exigem despublicar antes (e com avaliação iniciada, excluir
   // nunca — só arquivar). Espelha project.service; o motivo aparece no próprio item do menu.
   const archiveLockReason = getProjectLockReason(project, "archive");

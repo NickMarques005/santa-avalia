@@ -14,7 +14,7 @@ const CustomTextAreaField: React.FC<CustomTextAreaFieldProps> = ({
   maxLength,
   // Label props
   label,
-  labelIcon,
+  labelIcon: LabelIcon,
   labelIconSize = 16,
   required = false,
   // Footer props
@@ -54,7 +54,7 @@ const CustomTextAreaField: React.FC<CustomTextAreaFieldProps> = ({
   return <div className={clsx(styles.container, containerClassName)}>
             {/* Label */}
             {label && <label htmlFor={id} className={clsx(styles.label, labelClassName)}>
-                    {labelIcon && labelIcon && <labelIcon size={labelIconSize} color={"currentColor"} />}
+                    {LabelIcon && <LabelIcon size={labelIconSize} color={"currentColor"} />}
                     <span>
                         {label}
                         {required && <span className={styles.required}>*</span>}

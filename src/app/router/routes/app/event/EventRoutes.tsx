@@ -3,6 +3,7 @@ import { EventPaths } from "@/shared/constants/paths/app/event/eventPaths";
 import AppRouteWrapper from "@/features/app/components/AppRouteWrapper/AppRouteWrapper";
 import CurrentEventEditRoutes from "./current-event/CurrentEventEditRoutes";
 import CurrentEventLiveRoutes from "./current-event/CurrentEventLiveRoutes";
+import CurrentEventPostEventRoutes from "./current-event/CurrentEventPostEventRoutes";
 import CurrentEventViewRoutes from "./current-event/CurrentEventViewRoutes";
 
 const AvailableEventsPage = lazy(
@@ -18,6 +19,7 @@ const EventRoutes = [
       CurrentEventViewRoutes,
       CurrentEventEditRoutes,
       CurrentEventLiveRoutes,
+      CurrentEventPostEventRoutes,
     ],
   },
 ];

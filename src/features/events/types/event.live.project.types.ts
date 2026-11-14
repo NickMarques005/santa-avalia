@@ -35,7 +35,8 @@ export interface LiveEventProjectItem {
   // cada avaliador de cada vínculo form×projeto conta como 1 avaliação
   totalEvaluations: number;
   completedEvaluations: number;
-  evaluationState: LiveProjectEvaluationState;
+  // null = quem consulta não gerencia nem avalia este projeto: o andamento não é exibido (totais vêm zerados).
+  evaluationState: LiveProjectEvaluationState | null;
   isAssignedToMe: boolean;
 }
 
@@ -72,9 +73,6 @@ export interface LiveEventProjectsQuery {
 export interface LiveEventProjectsPage {
   items: LiveEventProjectItem[];
   total: number;
-  // false = o usuário não gerencia o evento e só enxerga os projetos que avalia (o backend trata "all" como
-  // "mine") — a tela esconde o seletor Meus/Todos.
-  canViewAll: boolean;
   // summary/facets descrevem o escopo (Meus/Todos), não os filtros
   // refinados — assim o resumo não "encolhe" enquanto o usuário filtra.
   summary: LiveEventProjectSummary;

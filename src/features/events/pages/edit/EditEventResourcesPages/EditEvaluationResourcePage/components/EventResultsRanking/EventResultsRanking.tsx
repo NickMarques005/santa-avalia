@@ -38,7 +38,6 @@ const ProjectBreakdown: React.FC<{ eventId: string; projectId: string }> = ({ ev
               {formatScore(score.score)} / {formatScore(score.maxScore)} · peso {formatScore(score.relativeWeight)}% · {score.evaluationsCount}{" "}
               {score.evaluationsCount === 1 ? "avaliação" : "avaliações"}
               {score.discardedCount > 0 ? ` (${score.discardedCount} descartada${score.discardedCount === 1 ? "" : "s"})` : ""}
-              {score.round > 1 ? ` · rodada ${score.round}` : ""}
             </span>
           </li>
         ))}

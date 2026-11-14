@@ -37,6 +37,17 @@ export function useAdminEventFilters() {
   const statusQueryValue: EventStatus | undefined =
     statusControls.selected !== "all" ? statusControls.selected : undefined;
 
+  const isFilterActive =
+    !!searchControls.debouncedSearch.trim() ||
+    lifecycleControls.selected !== "all" ||
+    statusControls.selected !== "all";
+
+  const resetFilters = () => {
+    searchControls.clearSearch();
+    lifecycleControls.reset();
+    statusControls.reset();
+  };
+
   return {
     searchControls,
     lifecycleControls,
@@ -44,6 +55,8 @@ export function useAdminEventFilters() {
     statusQueryValue,
     viewToggleControls,
     viewToggleOptions: VIEW_TOGGLE_OPTIONS,
+    isFilterActive,
+    resetFilters,
   };
 }
 

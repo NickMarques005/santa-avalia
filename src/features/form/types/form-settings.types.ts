@@ -46,6 +46,15 @@ export interface SettingOption {
   metaMax?: number;
   metaStep?: number;
 
+  /**
+   * Teto dinâmico do campo meta: o valor de outra configuração (ex.: a média fica abaixo de
+   * `evaluation.maxScore`). Quando definido, o meta segue as regras de `averageScoreRules.helper`.
+   */
+  metaMaxSettingKey?: string;
+
+  /** Configurações que acompanham esta na mesma proporção quando ela muda (ex.: média ao trocar a escala). */
+  rescaleSettingKeys?: string[];
+
   /** Condição para mostrar esta opção (dependência de outra) */
   showWhen?: {
     settingKey: string;

@@ -8,8 +8,8 @@ export const BUILDER_SHORTCUTS_DATA: BuilderShortcutGroup[] = [
     category: "navigation",
     categoryLabel: "Navegação",
     shortcuts: [
-      { actionLabel: "Ir para a próxima questão", keys: ["Ctrl", "J"] },
-      { actionLabel: "Ir para a questão anterior", keys: ["Ctrl", "K"] },
+      { actionLabel: "Ir para a próxima questão", keys: ["Alt", "J"] },
+      { actionLabel: "Ir para a questão anterior", keys: ["Alt", "K"] },
       { actionLabel: "Ir para a primeira questão", keys: ["Ctrl", "Home"] },
       { actionLabel: "Ir para a última questão", keys: ["Ctrl", "End"] },
       { actionLabel: "Mover para a seção Formulário", keys: ["Ctrl", "Shift", "1"] },

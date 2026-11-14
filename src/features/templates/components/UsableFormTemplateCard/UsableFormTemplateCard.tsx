@@ -1,5 +1,6 @@
 import React from "react";
-import { LuUser, LuCalendar, LuFileText } from "react-icons/lu";
+import { LuCalendar, LuFileText } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import styles from "./UsableFormTemplateCard.module.scss";
@@ -55,7 +56,7 @@ const UsableFormTemplateCard: React.FC<UsableFormTemplateCardProps> = ({
               className={styles.metaItem}
               title={template.templateAddedBy.name}
             >
-              <LuUser size={12} className={styles.metaIcon} />
+              <FaRegUser size={12} className={styles.metaIcon} />
               <span className={styles.metaText}>
                 {template.templateAddedBy.name}
               </span>

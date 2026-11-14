@@ -16,6 +16,7 @@ import { useLiveEventProjects } from "@/features/events/hooks/live";
 import { useLoadMoreSentinel } from "@/shared/hooks/ui/scroll/useLoadMoreSentinel";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useEventNavigation } from "@/shared/hooks/navigation/nav-types/useEventNavigation";
+import { getCompleteResourcePath } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 
 // Mesmos valores na grid real e no skeleton, para o número de colunas por linha bater.
 const PROJECT_CARD_MIN_WIDTH = 260;
@@ -30,7 +31,6 @@ const CurrentEventLiveProjectsPage: React.FC = () => {
     projects,
     summary,
     facets,
-    canViewAll,
     isLoading,
     isLoadingMore,
     hasMore,
@@ -56,9 +56,7 @@ const CurrentEventLiveProjectsPage: React.FC = () => {
   const emptyDescription = controls.isFilterActive
     ? "Nenhum projeto corresponde à busca ou aos filtros aplicados."
     : isMineScope
-      ? canViewAll
-        ? "Você ainda não foi designado para avaliar nenhum projeto — veja todos na aba Todos."
-        : "Você ainda não foi designado para avaliar nenhum projeto."
+      ? "Você ainda não foi designado para avaliar nenhum projeto — veja todos em Todos."
       : "Ainda não há projetos cadastrados neste evento.";
   const emptyComponent = (
     <EmptyStateFallback
@@ -87,9 +85,11 @@ const CurrentEventLiveProjectsPage: React.FC = () => {
         sorterControls={controls.sorterControls}
         facets={facets}
         summary={summary}
-        canViewAll={canViewAll}
         isFilterActive={controls.isFilterActive}
         onClearFilters={controls.resetFilters}
+        manageProjectsTo={
+          event?.permissions.canManageResources ? getCompleteResourcePath(event.id, "PROJECTS") : undefined
+        }
       />
 
       <div className={styles.gridWrapper}>

@@ -4,6 +4,7 @@ import { AppMenuSection } from "@/shared/types/ui/menu/app-popover-menu.types";
 
 import {
   LuHouse,
+  LuLaptop,
   LuCalendarDays,
   LuStar,
   LuUsers,
@@ -28,6 +29,15 @@ export const appMenuOptionSections: AppMenuSection[] = [
         path: CompleteAppPaths.HOME,
         description: "Visão geral e seção inicial",
         allowedRoles: ["avaliador", "administrador", "gerente"],
+      },
+      {
+        key: "desktop",
+        label: "Área de Trabalho",
+        icon: LuLaptop,
+        path: CompleteAppPaths.DESKTOP,
+        description: "Seus eventos, formulários e relatórios",
+        allowedRoles: ["avaliador", "administrador", "gerente"],
+        adminAreaOnly: true,
       },
       {
         key: "admin",

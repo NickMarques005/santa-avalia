@@ -1,6 +1,7 @@
 import React from "react";
 import clsx from "clsx";
-import { LuCalendarClock, LuSettings, LuUser } from "react-icons/lu";
+import { LuCalendarClock, LuSettings } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import type { IconType } from "react-icons";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import { REPORT_STATUS_CONFIG } from "@/features/admin/constants/report-status.map.labels";
@@ -56,7 +57,7 @@ export const ReportStatusBadge: React.FC<BadgeBaseProps & { status: ReportStatus
 };
 
 const ORIGIN_CONFIG: Record<ReportListOrigin, { label: string; icon: IconType }> = {
-  manual: { label: "Manual", icon: LuUser },
+  manual: { label: "Manual", icon: FaRegUser },
   scheduled: { label: "Agendado", icon: LuCalendarClock },
   auto: { label: "Automático", icon: LuSettings },
 };

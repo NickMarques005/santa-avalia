@@ -55,7 +55,7 @@ const EditResourceEvaluationCard: React.FC<EditResourceEvaluationCardProps> = ({
             buttonSize="sm"
             iconSize={18}
             showChevron={false}
-            actions={getEvaluationItemActions(evaluation)}
+            actions={getEvaluationItemActions(evaluation, handlers.canManage)}
             onSelect={(value) => handleEvaluationItemAction(value, evaluation, handlers)}
             onOpenChange={setActionsMenuOpen}
             dropdownMaxWidth={300}
@@ -65,9 +65,6 @@ const EditResourceEvaluationCard: React.FC<EditResourceEvaluationCardProps> = ({
       >
         <div className={clsx(styles.cover, !cover && styles.coverFallback)}>
           {cover ? <img src={cover} alt={evaluation.title} /> : <LuClipboardCheck size={32} />}
-          {!!evaluation.round && evaluation.round > 1 && (
-            <span className={styles.coverCorner}>Rodada {evaluation.round}</span>
-          )}
           {evaluation.projectImageUrl && (
             <span className={styles.projectWrap}>
               <img src={evaluation.projectImageUrl} alt={evaluation.projectName} />

@@ -6,6 +6,7 @@ import {
   getSizeInPixels,
 } from "@/shared/hooks/ui/useHeaderComponentSize";
 import UserNavigationContainer from "../../UserNavigationContainer";
+import GlobalSearchButton from "@/features/search/components/GlobalSearchButton";
 import WrapperLogoApp from "../../../primitives/logo/WrapperLogoApp";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import { desktopPageHeaderToggleItems } from "@/shared/constants/controls/toggle/desktop-header.toggles";
@@ -50,6 +51,12 @@ const MobileDesktopHeader: React.FC<MobileDesktopHeaderProps> = ({
           </div>
 
           <div className={styles.right}>
+            <GlobalSearchButton
+              variant="ghost"
+              scheme="neutral"
+              size={headerSizes.iconButton}
+              iconSize={20}
+            />
             <UserNavigationContainer
               variant={"ghost"}
               scheme={"neutral"}

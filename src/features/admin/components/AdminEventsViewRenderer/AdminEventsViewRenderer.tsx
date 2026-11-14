@@ -25,6 +25,7 @@ const AdminEventsViewRenderer: React.FC<AdminEventsViewRendererProps> = ({
   pendingIds,
   onToggleSelect,
   onAction,
+  emptyComponent,
 }) => {
   const { isMobileLargeDown } = useResponsive();
   const layoutGap = isMobileLargeDown ? 4 : 8;
@@ -57,6 +58,7 @@ const AdminEventsViewRenderer: React.FC<AdminEventsViewRendererProps> = ({
           <SkeletonCardList cardHeight="88px" />
         }
         isEmpty={isEmpty}
+        emptyComponent={emptyComponent}
         usePagination
         currentPage={currentPage}
         totalPages={totalPages}
@@ -92,6 +94,7 @@ const AdminEventsViewRenderer: React.FC<AdminEventsViewRendererProps> = ({
         />
       }
       isEmpty={isEmpty}
+      emptyComponent={emptyComponent}
       usePagination
       currentPage={currentPage}
       totalPages={totalPages}

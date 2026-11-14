@@ -8,6 +8,9 @@ import {
   patchFormApi,
   type PatchFormPayload,
 } from "@/resources/api/services/forms/formBuilder.api";
+import { patchFormRevisionApi } from "@/resources/api/services/forms/formRevision.api";
+import { buildRevisionDraftPatch, markRevisionDraftPatchSaved } from "../helpers/revisionDraftSync.helpers";
+import { isFormStructureLocked } from "@/features/form/helpers/isFormStructureLocked.helper";
 import { queryClient } from "@/resources/api/queryClient";
 import {
   scheduleAutoSave,
@@ -62,12 +65,22 @@ export const createPersistenceActions: StateCreator<
     // "Resource not found" em saves subsequentes).
     const snapshotChanged = formData.formSnapshot !== lastSyncedFormSnapshot;
 
+    // Revisão aberta: pontuação e configurações são do RASCUNHO (PATCH …/revision) — o form publicado só recebe
+    // metadados (o backend recusa estrutura/pontuação/config nele com 409 FORM_REVISION_OPEN). Sem revisão, form
+    // publicado não recebe `scoring` (congelado; o backend recusaria o PATCH inteiro).
+    const revisionOpen = formData.type === "event" && !!formData.eventId && !!formData.revisionState;
+    const scoringFrozen = revisionOpen || isFormStructureLocked(formData.status);
+    // Só os campos alterados desde o último estado confirmado — colaboradores da mesma revisão não se sobrescrevem.
+    const revisionPatch = revisionOpen
+      ? buildRevisionDraftPatch({ settings: state.settings.settings, scoring: state.scoring.config })
+      : null;
+
     const payload: PatchFormPayload = {
       title: formData.title,
       description: formData.description,
       header: formData.header,
-      settings: state.settings.settings,
-      scoring: state.scoring.config,
+      ...(revisionOpen ? {} : { settings: state.settings.settings }),
+      ...(scoringFrozen ? {} : { scoring: state.scoring.config }),
       theme: state.theme,
       ...(snapshotChanged ? { formSnapshot: formData.formSnapshot } : {}),
       ...(formData.type === "single" ? { sections: state.sections.sections } : {}),
@@ -83,7 +96,14 @@ export const createPersistenceActions: StateCreator<
         },
       }));
 
-      const updated = await patchFormApi(formData.id, payload);
+      const [updated] = await Promise.all([
+        patchFormApi(formData.id, payload),
+        revisionPatch
+          ? patchFormRevisionApi(formData.eventId!, formData.id, revisionPatch).then(() =>
+              markRevisionDraftPatchSaved(revisionPatch),
+            )
+          : Promise.resolve(null),
+      ]);
       const savedAt = updated.updatedAt ?? new Date().toISOString();
 
       persistenceMetadata.lastSavedAt = savedAt;

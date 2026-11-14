@@ -86,14 +86,67 @@
   color: #5b4a52;
 }
 
-// Preenche a coluna, mas sem virar uma barra gigante quando a seção ocupa a largura toda
+// Destaques: linhas compactas (ícone · rótulo · valor) num bloco translúcido
+.highlights {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0.25rem 0.875rem;
+  list-style: none;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--na-border) 70%, transparent);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.highlight {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 0.55rem 0;
+
+  & + & {
+    border-top: 1px dashed color-mix(in srgb, var(--na-border) 85%, transparent);
+  }
+}
+
+.highlightIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--na-accent);
+  background: color-mix(in srgb, var(--na-accent) 12%, #ffffff);
+}
+
+.highlightLabel {
+  font-size: 0.8rem;
+  color: #6b5a62;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.highlightValue {
+  max-width: 14rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2b0f1a;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// A seção estica até a altura da coluna; a CTA assenta no pé (margin-top: auto),
+// então uma seção mais alta que o conteúdo não deixa vazio solto embaixo do botão.
+// Preenche a coluna, mas sem virar uma barra gigante quando a seção ocupa a largura toda.
 .cta {
   width: 100%;
   max-width: 420px;
-}
-
-// A seção estica até a altura da coluna; as pendências assentam no pé
-// (margin-top: auto), então uma seção mais alta que o conteúdo não deixa vazio solto.
-.pendings {
   margin-top: auto;
+  padding-top: 0.25rem;
 }

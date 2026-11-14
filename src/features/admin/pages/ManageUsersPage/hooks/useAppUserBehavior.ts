@@ -61,12 +61,8 @@ export const useAppUserBehavior = () => {
 
     // Mutations
     createUser: service.createUser,
-    updateUser: service.updateUser,
-    removeUser: service.removeUser,
     removeManyUsers: service.removeManyUsers,
     isCreating: service.isCreating,
-    isUpdating: service.isUpdating,
-    isRemoving: service.isRemoving,
     isRemovingMany: service.isRemovingMany,
   } as const;
 };

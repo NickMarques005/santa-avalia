@@ -11,7 +11,7 @@ import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper
 import CheckboxRow from "@/shared/components/controls/toggle/checkbox/CheckboxRow";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
-import ResourceToolbar from "@/features/events/components/shared/ResourceToolbar";
+import ResourceToolbar from "@/shared/components/composition/toolbar/ResourceToolbar";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useLinkProjectForms } from "@/features/events/contexts/edit/LinkProjectFormsContext";
 import { useLinkProjectFormsBehavior } from "@/features/form/hooks/useLinkProjectFormsBehavior";

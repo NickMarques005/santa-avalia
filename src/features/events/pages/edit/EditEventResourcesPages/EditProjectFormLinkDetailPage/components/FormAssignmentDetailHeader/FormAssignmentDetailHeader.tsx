@@ -251,7 +251,7 @@ const FormAssignmentDetailHeader: React.FC<FormAssignmentDetailHeaderProps> = ({
       </div>
 
       {resolvedSession && sessionQuery.data && (
-        <AlertMessage
+        <AlertMessage dismissible={false}
           variant="info"
           icon={LuCalendar}
           compact

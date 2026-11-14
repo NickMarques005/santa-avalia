@@ -1,21 +1,22 @@
 import type { IconType } from "react-icons";
-import {
-  LuCalendarClock,
-  LuClockAlert,
-  LuFileX,
-  LuHourglass,
-  LuLock,
-  LuPencilLine,
-  LuSearchX,
-  LuSend,
-  LuUserX,
-  LuWifiOff,
-} from "react-icons/lu";
 import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import { formatDateCustom } from "@/shared/utils/date/formatDate";
 import type { ResourceStatusTone } from "@/shared/constants/component/resource-status-tone.config";
 import type { EvaluationDetailBundle } from "@/features/evaluations/types/evaluation.detail.types";
 import images from "@/shared/utils/ui/images/images";
+import {
+  FaCalendarAlt,
+  FaClock,
+  FaExclamationTriangle,
+  FaHourglassHalf,
+  FaLock,
+  FaPaperPlane,
+  FaPencilAlt,
+  FaSearch,
+  FaTimesCircle,
+  FaUnlockAlt,
+  FaUserTimes,
+} from "react-icons/fa";
 
 const HOURGLASS_ILLUSTRATION = images.evaluation_images.illustrations.evaluation_results_fallback_hourglass_illustration;
 
@@ -69,7 +70,7 @@ export const resolveViewEvaluationState = (bundle: EvaluationDetailBundle): Eval
       const eventStarted = bundle.event?.status === "in_progress";
       return {
         tone: "info",
-        icon: LuCalendarClock,
+        icon: FaCalendarAlt,
         title: own ? "Esta avaliação ainda não abriu" : `A avaliação de ${name} ainda não abriu`,
         description: eventStarted
           ? "Ela fica disponível quando a sessão deste projeto começar. Até lá não há respostas para mostrar."
@@ -81,7 +82,7 @@ export const resolveViewEvaluationState = (bundle: EvaluationDetailBundle): Eval
     case "available":
       return {
         tone: "info",
-        icon: LuPencilLine,
+        icon: FaPencilAlt,
         title: own ? "Você ainda não começou esta avaliação" : `${name} ainda não começou a avaliação`,
         description: own
           ? withEditNotice(bundle, "Não há respostas para visualizar. Suas respostas aparecem aqui depois que você enviar.")
@@ -93,7 +94,7 @@ export const resolveViewEvaluationState = (bundle: EvaluationDetailBundle): Eval
     case "overdue":
       return {
         tone: "warning",
-        icon: LuClockAlert,
+        icon: FaClock,
         title: own ? "Esta avaliação está atrasada" : `A avaliação de ${name} está atrasada`,
         description: own
           ? withEditNotice(bundle, "A sessão já terminou, mas você ainda pode responder até o fim do evento.")
@@ -106,7 +107,7 @@ export const resolveViewEvaluationState = (bundle: EvaluationDetailBundle): Eval
       if (!own) return null;
       return {
         tone: "warning",
-        icon: LuSend,
+        icon: FaPaperPlane,
         title: "Você ainda não enviou esta avaliação",
         description: withEditNotice(
           bundle,
@@ -118,14 +119,14 @@ export const resolveViewEvaluationState = (bundle: EvaluationDetailBundle): Eval
     case "not_evaluated":
       return {
         tone: "neutral",
-        icon: LuFileX,
+        icon: FaTimesCircle,
         title: own ? "Você não realizou esta avaliação" : `${name} não realizou a avaliação`,
         description: "O evento terminou sem que ela fosse enviada, por isso não há respostas para mostrar.",
       };
     case "no_show":
       return {
         tone: "neutral",
-        icon: LuUserX,
+        icon: FaUserTimes,
         title: "O grupo não compareceu",
         description:
           "A avaliação foi encerrada porque o grupo do projeto não compareceu à apresentação. Não há respostas para mostrar.",
@@ -146,14 +147,14 @@ export const resolveEvaluatorResultsState = (bundle: EvaluationDetailBundle): Ev
     case "not_released":
       return {
         tone: "neutral",
-        icon: LuLock,
+        icon: FaUnlockAlt,
         title: "A nota do projeto é reservada à organização",
         description: "Neste evento, o resultado consolidado não é compartilhado com os avaliadores. A sua avaliação está logo abaixo.",
       };
     case "after_event_end":
       return {
         tone: "info",
-        icon: LuHourglass,
+        icon: FaHourglassHalf,
         fallbackIllustration: HOURGLASS_ILLUSTRATION,
         title: "O resultado aparece quando o evento terminar",
         description: "A organização liberou a nota do projeto para os avaliadores. Ela fica disponível aqui assim que o evento for encerrado.",
@@ -163,7 +164,7 @@ export const resolveEvaluatorResultsState = (bundle: EvaluationDetailBundle): Ev
       const missed = evaluation.status === "not_evaluated" || evaluation.status === "no_show";
       return {
         tone: "warning",
-        icon: LuSend,
+        icon: FaPaperPlane,
         title: missed ? "Esta avaliação não foi enviada" : "Envie sua avaliação para ver o resultado",
         description: missed
           ? "O resultado do projeto só é liberado para quem enviou a própria avaliação."
@@ -182,7 +183,7 @@ export const resolveEvaluationLoadError = (error: Error | null): EvaluationState
   if (status === 403) {
     return {
       tone: "neutral",
-      icon: LuLock,
+      icon: FaLock,
       title: "Você não tem acesso a esta avaliação",
       description: "Só o avaliador responsável e quem gerencia as avaliações do evento podem abri-la.",
       actions: ["back"],
@@ -191,7 +192,7 @@ export const resolveEvaluationLoadError = (error: Error | null): EvaluationState
   if (status === 404 || error === null) {
     return {
       tone: "neutral",
-      icon: LuSearchX,
+      icon: FaSearch,
       title: "Avaliação não encontrada",
       description: "Ela pode ter sido removida ou o link está incorreto.",
       actions: ["back"],
@@ -199,7 +200,7 @@ export const resolveEvaluationLoadError = (error: Error | null): EvaluationState
   }
   return {
     tone: "danger",
-    icon: LuWifiOff,
+    icon: FaExclamationTriangle,
     title: "Não foi possível carregar a avaliação",
     description: "Verifique sua conexão e tente novamente.",
     actions: ["retry", "back"],
@@ -208,7 +209,7 @@ export const resolveEvaluationLoadError = (error: Error | null): EvaluationState
 
 export const RESULTS_LOAD_ERROR_VIEW: EvaluationStateView = {
   tone: "danger",
-  icon: LuWifiOff,
+  icon: FaExclamationTriangle,
   title: "Não foi possível carregar o resultado",
   description: "Verifique sua conexão e tente novamente.",
   actions: ["retry"],
@@ -216,7 +217,7 @@ export const RESULTS_LOAD_ERROR_VIEW: EvaluationStateView = {
 
 export const resolveNoCompletedEvaluationsState = (expectedEvaluators?: number): EvaluationStateView => ({
   tone: "info",
-  icon: LuHourglass,
+  icon: FaHourglassHalf,
   fallbackIllustration: HOURGLASS_ILLUSTRATION,
   title: "Ainda não há avaliações concluídas",
   description: "A nota consolidada aparece assim que a primeira avaliação deste projeto for enviada.",

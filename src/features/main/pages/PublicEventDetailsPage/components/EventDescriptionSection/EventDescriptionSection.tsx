@@ -3,18 +3,46 @@ import styles from "./EventDescriptionSection.module.scss";
 import MidSection from "@/shared/components/composition/section/MidSection";
 import { EventDescriptionSectionProps } from "./types";
 import sectionStyles from "../../../../styles/section-header.module.scss";
-import { LuCalendarDays, LuInfo } from "react-icons/lu";
+import { LuInfo } from "react-icons/lu";
 
-const EventDescriptionSection: React.FC<EventDescriptionSectionProps> = ({
-  name,
-  description,
-  imageUrl,
-  fallbackIllustrationSrc,
-}) => {
-  const paragraphs = description
-    ? description.split("\n").filter((p) => p.trim().length > 0)
-    : [];
-  const hasDescription = paragraphs.length > 0;
+type Block = { type: "p"; text: string } | { type: "ul"; items: string[] };
+
+const BULLET = /^\s*(?:[•\-*–]|\d+[.)])\s+/;
+const SENTENCE_END = /[.!?:;]$/;
+
+// Descrições chegam como texto puro, muitas vezes com quebra de linha "manual" no meio
+// da frase. Linha que não fecha frase continua o parágrafo; linhas com marcador viram lista.
+const parseDescription = (description: string): Block[] => {
+  const blocks: Block[] = [];
+  let paragraphOpen = false;
+
+  for (const raw of description.split("\n")) {
+    const line = raw.trim();
+    const last = blocks[blocks.length - 1];
+
+    if (!line) {
+      paragraphOpen = false;
+      continue;
+    }
+
+    if (BULLET.test(line)) {
+      const item = line.replace(BULLET, "");
+      if (last?.type === "ul") last.items.push(item);
+      else blocks.push({ type: "ul", items: [item] });
+      paragraphOpen = false;
+      continue;
+    }
+
+    if (paragraphOpen && last?.type === "p") last.text += ` ${line}`;
+    else blocks.push({ type: "p", text: line });
+    paragraphOpen = !SENTENCE_END.test(line);
+  }
+
+  return blocks;
+};
+
+const EventDescriptionSection: React.FC<EventDescriptionSectionProps> = ({ description }) => {
+  const blocks = description ? parseDescription(description) : [];
 
   return (
     <MidSection
@@ -23,45 +51,28 @@ const EventDescriptionSection: React.FC<EventDescriptionSectionProps> = ({
       headerClassName={sectionStyles.customHeader}
     >
       <div className={styles.descriptionContainer}>
-        <div className={styles.imageWrap} aria-hidden="true">
-          {imageUrl ? (
-            <>
-              <img src={imageUrl} alt={name} className={styles.image} />
-              <div className={styles.imageOverlay} />
-            </>
-          ) : (
-            <div className={styles.imageFallback}>
-              {fallbackIllustrationSrc ? (
-                <img
-                  src={fallbackIllustrationSrc}
-                  alt=""
-                  className={styles.fallbackIllustration}
-                />
+        {blocks.length > 0 ? (
+          <div className={styles.descriptionBody}>
+            {blocks.map((block, i) =>
+              block.type === "ul" ? (
+                <ul key={i} className={styles.list}>
+                  {block.items.map((item, j) => (
+                    <li key={j}>{item}</li>
+                  ))}
+                </ul>
               ) : (
-                <div className={styles.fallbackIcon}>
-                  <LuCalendarDays size={36} color="currentColor" />
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        <div className={styles.textWrap}>
-          {hasDescription ? (
-            <div className={styles.descriptionBody}>
-              {paragraphs.map((p, i) => (
                 <p key={i} className={styles.paragraph}>
-                  {p}
+                  {block.text}
                 </p>
-              ))}
-            </div>
-          ) : (
-            <div className={styles.emptyState}>
-              <LuInfo size={20} color="currentColor" />
-              <span>Nenhuma descrição disponível para este evento.</span>
-            </div>
-          )}
-        </div>
+              ),
+            )}
+          </div>
+        ) : (
+          <div className={styles.emptyState}>
+            <LuInfo size={20} color="currentColor" />
+            <span>Nenhuma descrição disponível para este evento.</span>
+          </div>
+        )}
       </div>
     </MidSection>
   );

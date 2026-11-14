@@ -1,7 +1,10 @@
 import React from "react";
 import clsx from "clsx";
+import ExternalEvaluatorBadge from "@/features/external-evaluation/components/ExternalEvaluatorBadge";
 import {
   LuChevronRight,
+  LuEye,
+  LuEyeOff,
   LuRotateCcw,
   LuStar,
   LuTriangleAlert,
@@ -12,6 +15,7 @@ import styles from "./PerEvaluatorBreakdown.module.scss";
 import { PerEvaluatorBreakdownProps } from "./types";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import StatusBadge from "@/shared/components/primitives/badge/StatusBadge";
 import { formatDeviationLabel } from "@/features/evaluations/helpers/evaluationConsolidation.helpers";
 import { getInitials } from "@/shared/utils/string/getInitials";
 import { formatFinalGrade } from "@/shared/utils/points/formatFinalGrade";
@@ -30,6 +34,7 @@ const PerEvaluatorBreakdown: React.FC<PerEvaluatorBreakdownProps> = ({
   hasGrade = true,
   canToggleDiscard = true,
   onToggleDiscard,
+  onTogglePublicFeedback,
   onViewDetails,
   pendingEvaluationId,
 }) => {
@@ -70,7 +75,11 @@ const PerEvaluatorBreakdown: React.FC<PerEvaluatorBreakdownProps> = ({
                   </div>
 
                   <div className={styles.identityText}>
-                    <span className={styles.name}>{name}</span>
+                    <span className={styles.name}>
+                      {name}
+                      {entry.isExternal && <ExternalEvaluatorBadge />}
+                      {entry.isInvited && <ExternalEvaluatorBadge variant="invited" />}
+                    </span>
                     {entry.weight !== 1 && <span className={styles.role}>Peso {entry.weight}</span>}
 
                     {entry.grade !== null && (
@@ -112,9 +121,14 @@ const PerEvaluatorBreakdown: React.FC<PerEvaluatorBreakdownProps> = ({
 
                 <div className={styles.feedback}>
                   {entry.generalFeedback ? (
-                    <p className={styles.feedbackText}>
-                      “{entry.generalFeedback}”
-                    </p>
+                    <>
+                      <p className={styles.feedbackText}>
+                        “{entry.generalFeedback}”
+                      </p>
+                      {entry.publicFeedbackHidden && (
+                        <StatusBadge label="Oculto na página pública" tone="danger" size="sm" />
+                      )}
+                    </>
                   ) : (
                     <p className={styles.feedbackEmpty}>
                       Este avaliador não deixou um comentário geral.
@@ -132,6 +146,26 @@ const PerEvaluatorBreakdown: React.FC<PerEvaluatorBreakdownProps> = ({
                   >
                     Ver detalhes
                   </Button>
+                  {entry.generalFeedback && (
+                    <IconToggleButton
+                      icon={entry.publicFeedbackHidden ? LuEye : LuEyeOff}
+                      ariaLabel={
+                        entry.publicFeedbackHidden
+                          ? "Mostrar comentário na página pública"
+                          : "Esconder comentário da página pública"
+                      }
+                      title={
+                        entry.publicFeedbackHidden
+                          ? "Mostrar comentário na página pública"
+                          : "Esconder comentário da página pública"
+                      }
+                      scheme="neutral"
+                      variant="outline"
+                      size="xs"
+                      isLoading={pendingEvaluationId === entry.evaluationId}
+                      onClick={() => onTogglePublicFeedback(entry, !entry.publicFeedbackHidden)}
+                    />
+                  )}
                   {canToggleDiscard && <IconToggleButton
                     icon={isDiscarded ? LuRotateCcw : LuX}
                     ariaLabel={

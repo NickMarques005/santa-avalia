@@ -29,7 +29,14 @@ import GridWeightsSection from "../sections/GridWeightsSection";
 import ScaleScoringInfo from "../sections/ScaleScoringInfo";
 import ScoringPercentageControl from "../sections/ScoringPercentageControl";
 import ScoringPointsPreview from "../sections/ScoringPointsPreview";
-import { TbPercentage, TbRobotFace, TbUser, TbWeight } from "react-icons/tb";
+import { isAutoQuestionWithoutPoints } from "@/shared/lib/scoring/validation";
+import {
+  TbAlertTriangle,
+  TbPercentage,
+  TbRobotFace,
+  TbUser,
+  TbWeight,
+} from "react-icons/tb";
 
 const QuestionWeightFooter: React.FC<QuestionWeightFooterProps> = ({
   sectionId,
@@ -72,6 +79,8 @@ const QuestionWeightFooter: React.FC<QuestionWeightFooterProps> = ({
 
   const maxPoints = questionWeight?.maxPoints ?? 0;
   const hasRubric = questionRubric?.enabled ?? false;
+  const missingPoints =
+    question !== undefined && isFormQuestion(question) && isAutoQuestionWithoutPoints(question);
 
   const rubricLevels = useMemo(() => {
     if (!hasRubric) return [];
@@ -152,6 +161,12 @@ const QuestionWeightFooter: React.FC<QuestionWeightFooterProps> = ({
         {currentPercentage.toFixed(1)}%
       </span>
       <span className={styles.statBadge}>{formatPoints(maxPoints)} pts</span>
+      {missingPoints && (
+        <span className={clsx(styles.statBadge, styles.missingPointsBadge)}>
+          <TbAlertTriangle size={12} color="currentColor" />
+          Sem pontos
+        </span>
+      )}
     </div>
   ) : null;
 
@@ -185,6 +200,20 @@ const QuestionWeightFooter: React.FC<QuestionWeightFooterProps> = ({
           hasRubric={hasRubric}
           rubricLevels={rubricLevels}
           onOpenEditor={handleOpenRubricEditor}
+        />
+      )}
+
+      {missingPoints && (
+        <InfoMessage dismissible={false}
+          title="Nenhum ponto configurado"
+          description={`Defina os pontos ${
+            question && isFormQuestion(question) && questionHasGridWeights(question)
+              ? "das células da grade"
+              : "das opções"
+          }: do jeito que está, qualquer resposta vale 0. O formulário não pode ser publicado assim.`}
+          variant="warning"
+          compact={true}
+          hasIcon={true}
         />
       )}
 

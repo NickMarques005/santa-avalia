@@ -13,3 +13,4 @@ export * from "./useGetLiveProjects.api";
 export * from "./useGetLiveProject.api";
 export * from "./useGetLiveAlerts.api";
 export * from "./useGetEventClosePreview.api";
+export * from "./useGetPostEvent.api";

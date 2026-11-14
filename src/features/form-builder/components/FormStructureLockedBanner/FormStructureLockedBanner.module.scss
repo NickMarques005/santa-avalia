@@ -8,3 +8,23 @@
   align-items: flex-start;
   gap: 0.5rem;
 }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+// Botão no tom do AlertMessage "info" (mesmo azul do ícone), em vez do primário da marca — evita a 3ª cor
+// de destaque disputando com o banner e com o themeColor do form. Seletor encadeado p/ vencer .scheme-*.variant-*.
+.content .actions .infoButton {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+  }
+}

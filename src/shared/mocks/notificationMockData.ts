@@ -1,6 +1,6 @@
-import { NotificationStructure } from "@/features/notifications/types/notification.types";
+import type { NotificationSectionItem } from "@/features/home/pages/OverviewPage/components/sections/NotificationSection/types";
 
-export const mockNotifications: NotificationStructure[] = [
+export const mockNotifications: NotificationSectionItem[] = [
   {
     id: "1",
     title: "Nova mensagem em formulário",

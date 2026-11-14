@@ -1,117 +1,110 @@
-import React, { useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import clsx from "clsx";
 import { LuShieldAlert } from "react-icons/lu";
 import { MdArrowOutward } from "react-icons/md";
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { ADMIN_SYSTEM_LOGS_PATH } from "@/shared/constants/paths/app/admin/adminPaths";
-import { SystemLog } from "@/features/log/types/log.types";
-import {
-  useAlertLogsFilter,
-  AlertLevelFilter,
-  AlertContextFilter,
-} from "../../../hooks/useAlertLogsFilter";
-import AlertLogsControls from "./components/AlertLogsControls/AlertLogsControls";
+import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
+import { useGetLogSummary, useListAdminLogs } from "@/features/admin/services/operations/adminLogs.api";
+import { LOG_CATEGORY_LABEL, LOG_LEVEL_CONFIG } from "@/features/admin/pages/system/AdminSystemLogsPage/constants/adminLogs.options";
+import type { AdminLogItem } from "@/features/admin/types/adminOperations.types";
 import styles from "./AlertLogsSection.module.scss";
-import AlertLevelFilterRow from "./components/AlertLevelFilterRow";
-import AlertLogCard from "@/features/log/components/_cards/AlertLogCard";
 
-const PREVIEW_COUNT = 20;
+type AlertLevel = "error" | "warn";
+type AlertFilter = "all" | AlertLevel;
 
-interface AlertLogsSectionProps {
-  logs: SystemLog[];
-  onViewAll?: () => void;
-}
+const PREVIEW_COUNT = 8;
+const LEVELS: AlertLevel[] = ["error", "warn"];
 
-const AlertLogsSection: React.FC<AlertLogsSectionProps> = ({ logs }) => {
-  const {
-    filtered,
-    counts,
-    levelFilter,
-    contextFilter,
-    setLevelFilter,
-    setContextFilter,
-    toggleLevel,
-  } = useAlertLogsFilter(logs);
+/** Últimos avisos e erros registrados (`admin/logs`); a contagem é das últimas 24h. */
+const AlertLogsSection: React.FC = () => {
+  const [filter, setFilter] = useState<AlertFilter>("all");
+  const { data: summary } = useGetLogSummary();
+  const errors = useListAdminLogs({ level: "error", limit: PREVIEW_COUNT }, { enabled: filter !== "warn" });
+  const warns = useListAdminLogs({ level: "warn", limit: PREVIEW_COUNT }, { enabled: filter !== "error" });
 
-  const preview = filtered.slice(0, PREVIEW_COUNT);
-  const hasMore = filtered.length > PREVIEW_COUNT;
+  const logs = useMemo<AdminLogItem[]>(() => {
+    const merged = [
+      ...(filter !== "warn" ? errors.data?.data ?? [] : []),
+      ...(filter !== "error" ? warns.data?.data ?? [] : []),
+    ];
+    return merged.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, PREVIEW_COUNT);
+  }, [filter, errors.data, warns.data]);
 
-  const handleLevelChange = useCallback(
-    (v: string) => setLevelFilter(v as AlertLevelFilter),
-    [setLevelFilter],
-  );
-  const handleContextChange = useCallback(
-    (v: string) => setContextFilter(v as AlertContextFilter),
-    [setContextFilter],
-  );
+  const last24h = summary?.data?.last24h;
+  const isLoading = (filter !== "warn" && errors.isLoading) || (filter !== "error" && warns.isLoading);
 
   return (
     <DashboardCardSection
       header={{
         title: "Alertas Recentes",
-        subtitle: `${counts.byLevel.error} erros · ${counts.byLevel.warn} avisos`,
+        subtitle: last24h ? `${last24h.error} erros · ${last24h.warn} avisos nas últimas 24h` : "Erros e avisos do sistema",
         actionSlot: (
-          <ButtonLink
-            to={ADMIN_SYSTEM_LOGS_PATH}
-            variant="outline"
-            scheme="admin"
-            size="sm"
-          >
+          <ButtonLink to={ADMIN_SYSTEM_LOGS_PATH} variant="outline" scheme="admin" size="sm">
             Ver <MdArrowOutward />
           </ButtonLink>
         ),
       }}
     >
       <div className={styles.wrapper}>
-        <AlertLogsControls
-          levelFilter={levelFilter}
-          contextFilter={contextFilter}
-          onLevelChange={handleLevelChange}
-          onContextChange={handleContextChange}
-        />
+        <div className={styles.levelRow} role="group" aria-label="Filtrar por nível">
+          {LEVELS.map((level) => {
+            const cfg = LOG_LEVEL_CONFIG[level];
+            const Icon = cfg.icon;
+            const active = filter === level;
+            return (
+              <button
+                key={level}
+                type="button"
+                aria-pressed={active}
+                className={clsx(styles.levelBadge, active && styles.levelBadgeActive)}
+                style={active ? { color: cfg.color, background: cfg.bg, borderColor: cfg.border } : undefined}
+                onClick={() => setFilter(active ? "all" : level)}
+              >
+                <Icon size={12} />
+                {cfg.label}
+                <span className={styles.levelCount}>{last24h?.[level] ?? "—"}</span>
+              </button>
+            );
+          })}
+        </div>
 
-        <AlertLevelFilterRow
-          activeLevel={levelFilter}
-          counts={counts}
-          onToggle={toggleLevel}
-        />
-
-        {preview.length === 0 ? (
+        {!isLoading && logs.length === 0 ? (
           <EmptyStateFallback
             icon={<LuShieldAlert />}
             size="small"
             title="Nenhum alerta encontrado"
-            description="Não há registros para os filtros selecionados."
+            description="Nenhum erro ou aviso registrado nos últimos 30 dias."
           />
         ) : (
           <div className={styles.list}>
-            <AnimatePresence mode="popLayout">
-              {preview.map((log, i) => (
+            {logs.map((log, i) => {
+              const cfg = LOG_LEVEL_CONFIG[log.level];
+              const Icon = cfg.icon;
+              return (
                 <motion.div
                   key={log.id}
+                  className={styles.row}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{
-                    delay: i * 0.04,
-                    duration: 0.28,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  layout
+                  transition={{ delay: i * 0.04, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <AlertLogCard log={log} />
+                  <span className={styles.rowIcon} style={{ color: cfg.color, background: cfg.bg }}>
+                    <Icon size={14} />
+                  </span>
+                  <div className={styles.rowBody}>
+                    <span className={styles.rowMessage} title={log.message}>{log.message}</span>
+                    <span className={styles.rowMeta}>
+                      {LOG_CATEGORY_LABEL[log.category]} · {formatRelativeTimeFromNow(log.createdAt)}
+                    </span>
+                  </div>
                 </motion.div>
-              ))}
-            </AnimatePresence>
+              );
+            })}
           </div>
-        )}
-
-        {hasMore && (
-          <p className={styles.overflowNote}>
-            +{filtered.length - PREVIEW_COUNT} registros adicionais
-          </p>
         )}
       </div>
     </DashboardCardSection>

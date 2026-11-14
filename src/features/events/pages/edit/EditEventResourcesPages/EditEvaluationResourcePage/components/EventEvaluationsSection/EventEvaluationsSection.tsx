@@ -16,6 +16,7 @@ import {
   EventEvaluationStatusFilterValue,
   EventEvaluationViewType,
 } from "../../types/event-evaluation.types";
+import type { ActiveFilterPill } from "@/shared/components/filter/ActiveFilterPills/types";
 import styles from "./EventEvaluationsSection.module.scss";
 
 interface EventEvaluationsSectionProps extends EvaluationItemActionHandlers {
@@ -36,6 +37,7 @@ interface EventEvaluationsSectionProps extends EvaluationItemActionHandlers {
   paginationModel: GridPaginationModel;
   onPaginationModelChange: (model: GridPaginationModel) => void;
   onExport?: () => void;
+  activeFilters?: ActiveFilterPill[];
 }
 
 const EventEvaluationsSection: React.FC<EventEvaluationsSectionProps> = ({
@@ -56,6 +58,7 @@ const EventEvaluationsSection: React.FC<EventEvaluationsSectionProps> = ({
   paginationModel,
   onPaginationModelChange,
   onExport,
+  activeFilters,
   ...actionHandlers
 }) => {
   const viewMode = viewToggleControls.selected ?? "grid";
@@ -75,6 +78,7 @@ const EventEvaluationsSection: React.FC<EventEvaluationsSectionProps> = ({
         sorterControls={sorterControls}
         viewToggleControls={viewToggleControls}
         onExport={onExport}
+        activeFilters={activeFilters}
       />
 
       <View

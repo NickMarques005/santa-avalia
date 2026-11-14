@@ -40,12 +40,21 @@ export interface NextActionPending {
   onResolve?: () => void;
 }
 
+// Fato curto de contexto (prazo, contagem, data) — preenche o card quando não há pendências
+export interface NextActionHighlight {
+  id: string;
+  icon: IconType;
+  label: string;
+  value: string;
+}
+
 export interface EventNextAction {
   key: NextActionKey;
   tone: NextActionTone;
   icon: IconType;
   title: string;
   description: string;
+  highlights: NextActionHighlight[];
   cta: NextActionCta | null;
   pendingsTitle: string | null;
   pendings: NextActionPending[];

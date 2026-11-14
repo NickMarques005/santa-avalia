@@ -2,7 +2,7 @@ import { IconType } from "react-icons";
 import styles from "./ActivityEntityItem.module.scss";
 import type { Activity } from "@/features/activities/types/activity.types";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
-import ActivityMessage from "@/features/activities/components/ActivityMessage";
+import MarkupText from "@shared/components/display/text/MarkupText";
 
 interface ActivityKindConfig {
   icon: IconType;
@@ -56,10 +56,10 @@ function ActivityEntityItem<TKind extends string>({
 
       <div className={styles.info}>
         <span className={styles.message}>
-          {activity.actor && <strong>{activity.actor.name} </strong>}
-          <ActivityMessage message={activity.message} />
+          <MarkupText message={activity.message} />
         </span>
         <span className={styles.time}>
+          {activity.actor?.name && <>{activity.actor.name} · </>}
           {formatRelativeTimeFromNow(activity.createdAt)}
         </span>
       </div>

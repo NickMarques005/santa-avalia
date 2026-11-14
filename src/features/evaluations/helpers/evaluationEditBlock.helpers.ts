@@ -18,6 +18,11 @@ const EDIT_BLOCK_CODES: ReadonlySet<string> = new Set([
   "EVALUATION_OUTSIDE_SESSION",
 ]);
 
+/** A organização publicou uma revisão do formulário depois que a tela o carregou (autosave/envio recusados). */
+export function isFormRevisionChanged(error: unknown): boolean {
+  return error instanceof DefaultRequestError && error.code === "FORM_REVISION_CHANGED";
+}
+
 export function isEditBlockCode(code: unknown): code is string {
   return typeof code === "string" && EDIT_BLOCK_CODES.has(code);
 }
@@ -62,11 +67,45 @@ export function applyEditBlockFromError(queryClient: QueryClient, evaluationId: 
   return true;
 }
 
-/** Título curto do aviso de somente-leitura, por causa. */
-export function editBlockTitle(code: string | null | undefined): string {
+/**
+ * Só o bloqueio MANUAL sai pelo "Desbloquear" (o servidor recusa os outros): a pausa da revisão do form sai ao
+ * publicar/descartar a revisão; a retirada do projeto, ao republicá-lo.
+ */
+export const isManuallyUnlockable = (evaluation: { lockedAt?: unknown; lockReason?: unknown }): boolean =>
+  !!evaluation.lockedAt && evaluation.lockReason !== "form_revision" && evaluation.lockReason !== "project_unpublished";
+
+export const UNLOCKED_MESSAGE = "As respostas foram desbloqueadas.";
+
+/**
+ * Toast de sucesso de uma ação de gestão. Se o servidor devolveu a avaliação na pausa da revisão do form (desbloqueio
+ * manual, reabrir ou voltar a disponível com a revisão pausando), o texto diz que ela segue pausada.
+ */
+export function manageSuccessMessage(message: string, responses: ({ data?: { lockReason?: unknown } | null } | undefined)[]): string {
+  if (!responses.some((response) => response?.data?.lockReason === "form_revision")) return message;
+  return message === UNLOCKED_MESSAGE
+    ? "Bloqueio manual removido — a avaliação segue pausada pela revisão do formulário."
+    : `${message} As respostas ficam pausadas até a revisão do formulário ser publicada ou descartada.`;
+}
+
+/** Por que o "Desbloquear" está indisponível (null = disponível ou sem bloqueio). */
+export function unlockBlockedHint(reason: unknown): string | null {
+  if (reason === "form_revision") return "O formulário está em revisão — as respostas voltam ao publicar ou descartar a revisão.";
+  if (reason === "project_unpublished") return "O projeto foi retirado do evento — republique o projeto para liberar.";
+  return null;
+}
+
+/** Título curto do bloqueio por origem (ver `EvaluationLockReason`). */
+export function lockReasonTitle(reason: unknown): string {
+  if (reason === "form_revision") return "Formulário em ajuste";
+  if (reason === "project_unpublished") return "Projeto retirado do evento";
+  return "Respostas bloqueadas";
+}
+
+/** Título curto do aviso de somente-leitura, por causa (`details.lockReason` separa a pausa da revisão do form). */
+export function editBlockTitle(code: string | null | undefined, details?: Record<string, unknown> | null): string {
   switch (code) {
     case "EVALUATION_LOCKED":
-      return "Avaliação bloqueada";
+      return lockReasonTitle(details?.lockReason);
     case "EVALUATION_NOT_EDITABLE":
       return "Avaliação finalizada";
     case "EVALUATION_DISCARDED":
@@ -80,6 +119,14 @@ export function editBlockTitle(code: string | null | undefined): string {
       return "Evento ainda não começou";
     case "EVALUATOR_NOT_EVENT_MEMBER":
       return "Você saiu do evento";
+    case "PRESENTATION_PROJECT_NOT_RELEASED":
+      return "Aguardando a vez do projeto";
+    case "PRESENTATION_NOT_STARTED":
+      return "Apresentação ainda não começou";
+    case "PRESENTATION_FINISHED":
+      return "Apresentação encerrada";
+    case "EVALUATOR_NOT_PRESENTATION_MEMBER":
+      return "Você saiu da apresentação";
     default:
       return "Avaliação somente leitura";
   }

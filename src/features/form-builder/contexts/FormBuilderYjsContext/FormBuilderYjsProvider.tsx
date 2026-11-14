@@ -6,6 +6,8 @@ import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuil
 import {
   connectFormYjs,
   disconnectFormYjs,
+  onFormYjsCanEdit,
+  onFormYjsReset,
 } from "@/app/stores/form-builder/yjs/formYjsConnection";
 import {
   getSectionsYMap,
@@ -38,6 +40,8 @@ const FormBuilderYjsProvider: React.FC<FormBuilderYjsProviderProps> = ({ childre
   const { user } = useUser();
 
   const [provider, setProvider] = useState<WebsocketProvider | null>(null);
+  // Bump quando o servidor recriou o doc (época nova): a conexão antiga já foi descartada — o effect reconecta limpo.
+  const [connectionGeneration, setConnectionGeneration] = useState(0);
 
   useEffect(() => {
     if (formType !== "event" || !formId || !user) {
@@ -86,6 +90,10 @@ const FormBuilderYjsProvider: React.FC<FormBuilderYjsProviderProps> = ({ childre
 
     connection.provider.on("sync", handleSync);
     sectionsMap.observeDeep(handleRemoteSectionsChange);
+    const unsubscribeReset = onFormYjsReset(() => setConnectionGeneration((generation) => generation + 1));
+    const unsubscribeCanEdit = onFormYjsCanEdit((canEditStructure) =>
+      useFormBuilderStore.setState((state) => ({ ...state, ui: { ...state.ui, canEditStructure } })),
+    );
 
     // `connectFormYjs` devolve a MESMA conexão (sem reconectar) quando o
     // formId bate com a já ativa (ex.: navegar pra fora do builder e voltar
@@ -105,13 +113,15 @@ const FormBuilderYjsProvider: React.FC<FormBuilderYjsProviderProps> = ({ childre
     }
 
     return () => {
+      unsubscribeReset();
+      unsubscribeCanEdit();
       connection.provider.off("sync", handleSync);
       sectionsMap.unobserveDeep(handleRemoteSectionsChange);
       disconnectFormYjs();
       setProvider(null);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [formId, formType, user?.id]);
+  }, [formId, formType, user?.id, connectionGeneration]);
 
   const { entriesByObject, activeActors, remoteDragging, setFocusedItem, setDraggingState } =
     useFormBuilderAwareness(provider);

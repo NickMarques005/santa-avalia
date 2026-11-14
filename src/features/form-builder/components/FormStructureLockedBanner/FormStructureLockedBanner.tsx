@@ -1,10 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import { LuLock } from "react-icons/lu";
 import AlertMessage from "@/shared/components/feedback/message/AlertMessage";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { useCurrentBuildForm } from "@/features/form-builder/contexts/CurrentBuildFormContext";
 import { useBuilderMainMenu } from "@/features/form-builder/contexts/BuilderMainMenuContext";
 import styles from "./FormStructureLockedBanner.module.scss";
+import { OpenFormRevisionPanel } from "@/features/form-builder/components/FormRevision";
+import { useFormRevisionRemoteSync } from "@/features/form-builder/hooks/revision/useFormRevision";
+import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 
 // Aviso do construtor quando o form está publicado/arquivado: seções, perguntas e pontuação ficam
 // somente leitura (o backend recusa e o servidor Yjs descarta edições). Explica o porquê e o caminho
@@ -13,9 +16,28 @@ const FormStructureLockedBanner: React.FC = () => {
   const { currentForm } = useCurrentBuildForm();
   const { handlePublish } = useBuilderMainMenu();
   const isArchived = currentForm?.status === "archived";
+  // Form de evento publicado: dá para corrigir durante o evento por uma REVISÃO (rascunho paralelo) sem despublicar.
+  const canRevise = currentForm?.type === "event" && currentForm.status === "published";
+  const [isRevisionOpen, setIsRevisionOpen] = useState(false);
+  const canEditStructure = useFormBuilderStore((state) => state.ui.canEditStructure);
+  useFormRevisionRemoteSync();
+
+  if (!canEditStructure) {
+    return (
+      <AlertMessage dismissible={false}
+        variant="info"
+        icon={LuLock}
+        compact
+        className={styles.banner}
+        title="Somente leitura"
+        description="Você pode acompanhar este formulário, mas não editá-lo: falta a permissão de gerenciar recursos neste evento. Peça a um organizador."
+      />
+    );
+  }
 
   return (
-    <AlertMessage
+    <>
+    <AlertMessage dismissible={false}
       variant="info"
       icon={LuLock}
       compact
@@ -26,16 +48,27 @@ const FormStructureLockedBanner: React.FC = () => {
           <span>
             {isArchived
               ? "Seções, perguntas e pontuação não podem ser alteradas em um formulário arquivado. Restaure-o para rascunho para editar."
-              : "Seções, perguntas e pontuação não podem ser alteradas enquanto o formulário está publicado, para não invalidar respostas e notas já registradas. Despublique-o para editar."}
+              : canRevise
+                ? "Seções, perguntas e pontuação ficam congeladas enquanto o formulário está publicado. Para corrigir algo com o evento em andamento, abra uma revisão: você edita um rascunho e, ao publicar, as notas já enviadas são recalculadas."
+                : "Seções, perguntas e pontuação não podem ser alteradas enquanto o formulário está publicado, para não invalidar respostas e notas já registradas. Despublique-o para editar."}
           </span>
           {!isArchived && (
-            <Button variant="outline" scheme="neutral" size="sm" onClick={handlePublish}>
-              Gerenciar publicação
-            </Button>
+            <div className={styles.actions}>
+              {canRevise && (
+                <Button variant="filled" scheme="primary" size="sm" className={styles.infoButton} onClick={() => setIsRevisionOpen(true)}>
+                  Editar durante o evento
+                </Button>
+              )}
+              <Button variant="outline" scheme="neutral" size="sm" onClick={handlePublish}>
+                Gerenciar publicação
+              </Button>
+            </div>
           )}
         </div>
       }
     />
+    {canRevise && <OpenFormRevisionPanel isOpen={isRevisionOpen} onClose={() => setIsRevisionOpen(false)} />}
+    </>
   );
 };
 

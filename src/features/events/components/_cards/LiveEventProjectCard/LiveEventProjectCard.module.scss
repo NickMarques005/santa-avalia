@@ -21,12 +21,12 @@
 
   &:hover {
     transform: translateY(-2px);
-    border-color: #99d5cf;
-    box-shadow: 0 8px 22px rgba(15, 118, 110, 0.12);
+    border-color: $live-navy-200;
+    box-shadow: 0 8px 22px rgba($live-navy-500, 0.12);
   }
 
   &:focus-visible {
-    outline: 2px solid #0f766e;
+    outline: 2px solid $live-navy-500;
     outline-offset: 2px;
   }
 }
@@ -57,9 +57,9 @@
   justify-content: center;
   color: rgba(255, 255, 255, 0.85);
   background:
-    radial-gradient(circle at 22% 18%, rgba(94, 234, 212, 0.35), transparent 55%),
-    radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.25), transparent 50%),
-    linear-gradient(135deg, #0f766e 0%, #0e7490 55%, #155e75 100%);
+    radial-gradient(circle at 22% 18%, rgba($live-navy-300, 0.35), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba($live-navy-300, 0.25), transparent 50%),
+    linear-gradient(135deg, $live-navy-400 0%, $live-navy-500 55%, $live-navy-700 100%);
   transition: filter 0.3s ease;
 }
 

@@ -1,5 +1,5 @@
-import React from "react";
-import { LuTrash2, LuExternalLink } from "react-icons/lu";
+import React, { useMemo } from "react";
+import { LuExternalLink, LuPencil, LuTrash2 } from "react-icons/lu";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import ProviderBadge from "@/shared/components/primitives/badge/ProviderBadge";
 import CardLink from "@/shared/components/controls/toggle/link/CardLink";
@@ -15,32 +15,28 @@ import { ROLE_LABELS_SHORT } from "@/shared/types/auth/userRole.types";
 import styles from "./AdminUserTableCard.module.scss";
 import { getInitials } from "@/shared/utils/string/getInitials";
 
-type UserAction = "view" | "delete";
-
-const userActions: ActionDropdownOption<UserAction>[] = [
-  {
-    label: "Ver detalhes",
-    value: "view",
-    icon: LuExternalLink,
-    variant: "default",
-  },
-  {
-    label: "Mover p/ lixeira",
-    value: "delete",
-    icon: LuTrash2,
-    variant: "danger",
-  },
-];
+export type AdminUserCardAction = "profile" | "edit" | "trash";
 
 interface AdminUserTableCardProps {
   user: AppUser;
-  onAction: (value: UserAction, user: AppUser) => void;
+  onAction: (value: AdminUserCardAction, user: AppUser) => void;
+  /** O próprio admin logado: não pode se mandar para a lixeira. */
+  isSelf?: boolean;
 }
 
 const AdminUserTableCard: React.FC<AdminUserTableCardProps> = ({
   user,
   onAction,
+  isSelf = false,
 }) => {
+  const userActions = useMemo<ActionDropdownOption<AdminUserCardAction>[]>(
+    () => [
+      { label: "Ver perfil", value: "profile", icon: LuExternalLink },
+      { label: "Editar usuário", value: "edit", icon: LuPencil, hasBottomDivider: !isSelf },
+      ...(isSelf ? [] : [{ label: "Mover p/ lixeira", value: "trash", icon: LuTrash2, variant: "danger" } as const]),
+    ],
+    [isSelf],
+  );
   const statusCfg = USER_STATUS_CONFIG[user.status ?? "active"];
   const initials = getInitials(user.name);
   const avatarBg = getAvatarColor(user.name);
@@ -110,10 +106,6 @@ const AdminUserTableCard: React.FC<AdminUserTableCardProps> = ({
                 borderColor: statusCfg.border,
               }}
             >
-              <span
-                className={styles.statusDot}
-                style={{ background: statusCfg.color }}
-              />
               {statusCfg.label}
             </span>
           </div>
@@ -126,8 +118,11 @@ const AdminUserTableCard: React.FC<AdminUserTableCardProps> = ({
           actions={userActions}
           onSelect={(value) => onAction(value, user)}
           iconSize={18}
+          iconOnly
+          showChevron={false}
           ariaLabel={`Ações de ${user.name}`}
-          dropdownMaxWidth={170}
+          dropdownMaxWidth={240}
+          buttonVariant={"ghost"}
         />
       </div>
     </div>

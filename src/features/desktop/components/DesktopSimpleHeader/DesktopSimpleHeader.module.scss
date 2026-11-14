@@ -27,6 +27,12 @@
     gap: 0.3rem;
 }
 
+.titleRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 .infoContainer h2 {
     font-size: 26px;
     font-weight: 600;

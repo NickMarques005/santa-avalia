@@ -112,6 +112,8 @@ export interface ButtonProps extends ButtonSharedProps {
   onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
+  /** Dica nativa ao passar o mouse (repassada ao <button>). */
+  title?: string;
   /** Exibe estado de carregamento — desabilita o botão e esconde o conteúdo */
   loading?: boolean;
   /**

@@ -75,14 +75,8 @@ const ManageRequestsPage: React.FC = () => {
     deleteManyRequests,
     isApprovingMany,
     isDeletingMany,
-    onDeletedMany: (ids) => {
-      requestSelection.clearSelection();
-      console.log("solicitações deletadas:", ids);
-    },
-    onApprovedMany: (ids) => {
-      requestSelection.clearSelection();
-      console.log("solicitações aprovadas:", ids);
-    },
+    onDeletedMany: () => requestSelection.clearSelection(),
+    onApprovedMany: () => requestSelection.clearSelection(),
   });
 
   const { isTabletDown, isMobileLargeDown } = useResponsive();

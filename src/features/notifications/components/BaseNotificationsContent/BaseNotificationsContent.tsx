@@ -27,6 +27,7 @@ const BaseNotificationsContent = ({
   onClose,
   title = "Minhas Notificações",
   showCategoryFilter = true,
+  showCloseButton = false,
   notifications,
   isLoading,
   isFetching,
@@ -109,7 +110,7 @@ const BaseNotificationsContent = ({
               iconOnly
               to={CompleteSettingsPaths.NOTIFICATIONS}
             />
-            {isMobileDown && (
+            {(showCloseButton || isMobileDown) && (
               <IconToggleButton
                 icon={LuX}
                 ariaLabel="Fechar painel de notificações"

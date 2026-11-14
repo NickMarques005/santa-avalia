@@ -1,6 +1,9 @@
 import { FormQuestionType } from "../../form/types/form-question-config.types";
 import { QuestionResponseValue, QuestionScoringData } from "../../form/types/form.response.types";
 
+/** Origem do bloqueio: organização (`manual`), pausa da revisão do form ou projeto retirado do evento em andamento. */
+export type EvaluationLockReason = "manual" | "form_revision" | "project_unpublished";
+
 export type EvaluationStatus =
   | "scheduled"           // Avaliação agendada, ainda fora da janela (evento não é in_progress ou Occurrence não abriu)
   | "available"          // Evento começou, avaliação disponível para iniciar
@@ -41,10 +44,11 @@ export interface Evaluation {
     formId: string;
     projectId: string; // Project (evento) OU PresentationProject
     formAssignmentId: string; // FormAssignment (evento) OU PresentationFormAssignment
+    // Avaliador externo (magic link): vem `null` e a identidade fica em `external` (sem perfil).
     evaluatorId: string;
+    external?: { inviteId: string; name: string; email: string } | null;
     eventId?: string; // obrigatório se contextType === "event"
     presentationId?: string; // obrigatório se contextType === "presentation"
-    round: number; // default 1
     answers: EvaluationAnswer[];
     attachments?: EvaluationAttachment[];
     generalFeedback?: string;
@@ -52,11 +56,19 @@ export interface Evaluation {
     scheduledAt?: string | null; // snapshot de FormAssignedEvaluator.scheduledAt (só evento)
     lockedAt?: string | null;
     lockedById?: string | null;
+    // Origem do bloqueio — ver `EvaluationLockReason`.
+    lockReason?: EvaluationLockReason | null;
+    // `Form.revision` vigente no último envio; questões vindas de revisão depois do envio ficam fora da nota.
+    formRevision?: number | null;
+    notApplicableQuestionIds?: string[];
     discarded?: boolean;
     discardedAt?: string | null;
     discardedById?: string | null;
     // Só na visão de gestão — o servidor remove da leitura do próprio avaliador.
     discardReason?: string | null;
+    // Última reabertura pelo organizador (enviada → em andamento); o motivo é mostrado ao avaliador.
+    reopenedAt?: string | null;
+    reopenReason?: string | null;
     finalGrade?: number | null;
     // Snapshot em percentual (0–100) gravado no envio; a consolidação usa ESTE, nunca `finalGrade` cru.
     finalPercentage?: number | null;

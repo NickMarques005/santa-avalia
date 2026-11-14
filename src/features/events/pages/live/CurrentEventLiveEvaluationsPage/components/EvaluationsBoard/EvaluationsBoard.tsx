@@ -18,9 +18,9 @@ import type { useBoardExpansion } from "../../hooks/useBoardExpansion";
 import type { LiveBoardGroup, LiveBoardSection } from "@/features/events/types/event.live.evaluation.types";
 
 const SECTION_LABELS: Record<Exclude<LiveBoardSection, "unassigned">, string> = {
-  active: "Em andamento",
-  future: "Próximas",
-  ended: "Encerradas",
+  active: "Sessões em andamento",
+  future: "Próximas sessões",
+  ended: "Sessões encerradas",
 };
 
 // Carregamentos automáticos por rolagem antes de pedir o clique em "Carregar mais".

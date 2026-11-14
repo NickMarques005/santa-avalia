@@ -134,7 +134,7 @@ const ProjectFormsGridCard: React.FC<ProjectFormsGridCardProps> = ({
             {projectAvatarMembers.length > 0 && (
               <AvatarGroup
                 members={projectAvatarMembers}
-                variant="light"
+                scheme="light"
                 maxVisible={3}
                 size={26}
                 hasLabel={true}
@@ -157,7 +157,7 @@ const ProjectFormsGridCard: React.FC<ProjectFormsGridCardProps> = ({
             <div className={styles.footer}>
               <AvatarGroup
                 members={avatarMembers}
-                variant="light"
+                scheme="light"
                 maxVisible={3}
                 size={26}
                 hasLabel={false}

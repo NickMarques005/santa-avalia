@@ -9,8 +9,6 @@ export interface UseGetConsolidatedResultParams {
   eventId: string | undefined;
   projectId: string | undefined;
   formAssignmentId: string | undefined;
-  // Sem round = o que conta para o projeto (o último com avaliação válida).
-  round?: number;
   enabled?: boolean;
 }
 
@@ -28,15 +26,13 @@ export function useGetConsolidatedResult({
   eventId,
   projectId,
   formAssignmentId,
-  round,
   enabled = true,
 }: UseGetConsolidatedResultParams): UseGetConsolidatedResultResult {
   const ready = !!eventId && !!projectId && !!formAssignmentId;
   const query = useRequestQuery<Response<ConsolidatedResult>>(
-    [...consolidatedKey(eventId ?? "", projectId ?? "", formAssignmentId ?? "", round)],
+    [...consolidatedKey(eventId ?? "", projectId ?? "", formAssignmentId ?? "")],
     {
       endpoint: ready ? EVALUATION_ENDPOINTS.CONSOLIDATED(eventId, projectId, formAssignmentId) : "",
-      queryParams: round ? { round } : undefined,
     },
     { enabled: enabled && ready, staleTime: 1000 * 10, retry: 1 },
   );

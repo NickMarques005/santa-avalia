@@ -134,10 +134,10 @@
 }
 
 .state-in_progress {
-  --chip-border: #99f6e4;
-  --chip-bg: #f7fffe;
-  --mark-border: #14b8a6;
-  --mark-color: #0f766e;
+  --chip-border: $live-navy-200;
+  --chip-bg: $live-navy-50;
+  --mark-border: $live-navy-400;
+  --mark-color: $live-navy-500;
 
   .mark svg {
     animation: spin 1.6s linear infinite;

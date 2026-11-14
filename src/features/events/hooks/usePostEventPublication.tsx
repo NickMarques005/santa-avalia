@@ -10,13 +10,9 @@ import {
 } from "@/features/events/services/live";
 import { mergeLiveLifecycle } from "@/features/events/helpers/live/liveCache.helper";
 import { mergeEventLifecycleEnvelope, type EventDetailQueryData } from "@/features/events/helpers/mergeEventInfoIntoCache";
-import {
-  buildPublishNotes,
-  getPublishResultsBlock,
-  summarizeEventResults,
-} from "@/features/events/helpers/postEventResults.helper";
-import { useGetEventResults } from "@/features/evaluations/services/useGetEventResults.api";
+import { buildPublishNotes, getPublishResultsBlock } from "@/features/events/helpers/postEventResults.helper";
 import { eventResultsKey } from "@/features/evaluations/services/evaluationQueryKeys";
+import type { PostEventResultSummary } from "@/features/events/types/event.postEvent.types";
 import type { AcademicEvent } from "@/features/events/types/event.types";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
@@ -27,7 +23,8 @@ const getErrorMessage = (err: unknown, fallback: string) => (err instanceof Erro
 // Publicar/retirar os resultados do evento encerrado (Fase 6) para quem gerencia o ciclo de vida
 // (`permissions.canManageLifecycle`). Centraliza diálogos, chamadas e atualização do cache; a seção de publicação
 // só renderiza `confirmationProps` (ConfirmationFloatingPanel) e chama `requestPublish`/`requestUnpublish`.
-export function usePostEventPublication(event: EventLiveData) {
+// `result` = resumo do pós-evento (`GET /post-event`); alimenta o diálogo e a regra "nenhum projeto com nota".
+export function usePostEventPublication(event: EventLiveData, result: PostEventResultSummary | null) {
   const { eventId } = useCurrentEventLive();
   const queryClient = useQueryClient();
   const { success, error: toastError } = useRequestToast();
@@ -41,10 +38,10 @@ export function usePostEventPublication(event: EventLiveData) {
   const publishedAt = event.resultsPublishedAt ?? lifecycle?.resultsPublishedAt ?? null;
   const isPublished = !!publishedAt;
 
-  // O resumo (ranqueados/sem nota) alimenta o diálogo e a regra "nenhum projeto com nota"; só quem vê o resultado
-  // consolidado o carrega — para os demais o servidor valida (409 `NO_RESULTS_TO_PUBLISH`).
-  const resultsQuery = useGetEventResults(id, { enabled: !!id && canManage && event.permissions.canViewResults });
-  const digest = useMemo(() => (resultsQuery.data ? summarizeEventResults(resultsQuery.data) : null), [resultsQuery.data]);
+  const digest = useMemo(
+    () => (result ? { rankedCount: result.rankedCount, unrankedCount: result.totalProjects - result.rankedCount } : null),
+    [result],
+  );
 
   const blockedReason = useMemo(
     () => (canManage ? getPublishResultsBlock({ lifecycle, digest }) : null),

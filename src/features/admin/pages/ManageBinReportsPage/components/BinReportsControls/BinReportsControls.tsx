@@ -23,7 +23,7 @@ import {
   reportTypeFilterOptions,
   withAllLabel,
 } from "@/features/reports/constants/reportListControls.constants";
-import AdminEventsSearchInput from "@/features/admin/pages/ManageEventsPage/components/AdminEventsSearchInput";
+import AdminSearchInput from "@/features/admin/components/AdminSearchInput";
 import type { BinReportFiltersApi } from "../../hooks/useBinReportFilters";
 import styles from "./BinReportsControls.module.scss";
 
@@ -94,7 +94,8 @@ const BinReportsControls: React.FC<BinReportsControlsProps> = ({
     />
   );
 
-  const hasItems = totalCount > 0;
+  // Com filtro ativo, totalCount é só o resultado; a lixeira pode ter itens.
+  const hasItems = totalCount > 0 || filters.isFilterActive;
   const bulkButtons = (
     <>
       {onRestoreAll && hasItems && (
@@ -145,7 +146,7 @@ const BinReportsControls: React.FC<BinReportsControlsProps> = ({
       <div className={styles.controlsSection}>
         <div className={styles.mobileTop}>
           {backButton}
-          <AdminEventsSearchInput value={searchControls.search} onChange={searchControls.onSearchChange} placeholder="Buscar na lixeira..." />
+          <AdminSearchInput value={searchControls.search} onChange={searchControls.onSearchChange} placeholder="Buscar na lixeira..." />
         </div>
 
         <div className={styles.mobileRow}>
@@ -177,7 +178,7 @@ const BinReportsControls: React.FC<BinReportsControlsProps> = ({
       <DefaultControlRow gap="1rem" className={styles.customRow}>
         <div className={styles.searchWrap}>
           {backButton}
-          <AdminEventsSearchInput value={searchControls.search} onChange={searchControls.onSearchChange} placeholder="Buscar por título, evento ou autor..." />
+          <AdminSearchInput value={searchControls.search} onChange={searchControls.onSearchChange} placeholder="Buscar por título, evento ou autor..." />
         </div>
         <div className={styles.toggleSection}>{bulkButtons}</div>
       </DefaultControlRow>

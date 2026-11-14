@@ -1,0 +1,30 @@
+// mesmo tamanho do AuthGuestButton (ícone redondo de 40px)
+.toggleBtn {
+  border-radius: 50%;
+  flex-shrink: 0;
+  height: 2.5rem;
+  width: 2.5rem;
+  min-width: 0;
+}
+
+.popover {
+  width: 240px;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+}
+
+// header escuro (MainPage): fundo escuro pra o "Entrar" (texto branco) continuar legível, como no desktop
+.popoverDark {
+  background: rgba(38, 22, 31, 0.96);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+}
+
+.popoverContent {
+  display: flex;
+  flex-direction: column;
+}

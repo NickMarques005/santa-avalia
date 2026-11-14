@@ -7,7 +7,7 @@ import { FaUser } from "react-icons/fa";
 const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   avatarImage,
   size = 44,
-  backgroundColor = "#880e39",
+  backgroundColor = "#bf3555",
   iconColor = "#fff",
   boxShadow,
   fallbackIcon: FallbackIcon = FaUser,
@@ -56,10 +56,7 @@ const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
             justifyContent: "center",
           }}
         >
-          <FallbackIcon
-            size={iconSize}
-            color={iconColor}
-          />
+          <FallbackIcon size={iconSize} color={iconColor} />
         </div>
       )}
     </div>

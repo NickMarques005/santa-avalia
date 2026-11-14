@@ -30,7 +30,7 @@ const LiveHeaderOnlineChip: React.FC<LiveHeaderOnlineChipProps> = ({ members, co
         dot={size === "sm" && count > 0 ? "live" : null}
         icon={
           showAvatars ? (
-            <AvatarGroup members={members} count={count} variant="neutral" size={22} maxVisible={3} hasLabel={false} />
+            <AvatarGroup members={members} count={count} scheme="gray" size={22} maxVisible={3} hasLabel={false} />
           ) : (
             <TbUsers size={17} />
           )

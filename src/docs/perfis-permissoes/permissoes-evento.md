@@ -16,7 +16,7 @@ Cada evento tem sua própria matriz de permissões por papel. Ela vale só para 
 | **Ver atividades do evento** | Ver o histórico de atividades |
 | **Exportar dados** | Exportar dados do evento |
 | **Gerenciar sessões** | Editar sessões e designar vínculos a elas |
-| **Gerenciar avaliações** | Bloquear e desbloquear, marcar não compareceu, abrir nova rodada, descartar avaliações de terceiros e ver o resultado consolidado |
+| **Gerenciar avaliações** | Bloquear e desbloquear, marcar não compareceu, descartar avaliações de terceiros e ver o resultado consolidado |
 | **Gerar relatórios** | Gerar, agendar e compartilhar relatórios do evento |
 
 O **Organizador** e o **Administrador** como membro têm todas as permissões. Excluir o evento e gerenciar Organizadores são ações só do Organizador.

@@ -9,5 +9,5 @@ export interface MobileAdminSidebarProps {
   width?: number | string;
   closeOnEsc?: boolean;
   userRole?: UserRole;
-  adminLocation: Location<any>;
+  adminLocation: Location;
 }

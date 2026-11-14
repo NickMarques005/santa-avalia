@@ -1,14 +1,21 @@
+import { format, isValid, parseISO } from "date-fns";
 import {
   LuActivity,
   LuBan,
+  LuCalendarCheck,
+  LuCalendarClock,
+  LuCalendarRange,
   LuChartBar,
   LuCopy,
   LuFileText,
   LuFlag,
   LuFolderOpen,
   LuGlobe,
+  LuHourglass,
   LuPlay,
   LuRocket,
+  LuTrophy,
+  LuUsers,
 } from "react-icons/lu";
 import type {
   EventReadinessIssue,
@@ -18,6 +25,7 @@ import { resolveEventSchedule } from "../../../helpers/eventSchedule";
 import type {
   EventNextAction,
   NextActionHandlers,
+  NextActionHighlight,
   NextActionInput,
   NextActionPending,
 } from "../types";
@@ -33,6 +41,32 @@ const toMs = (iso: string | null): number | null => {
 
 const pluralize = (count: number, singular: string, plural: string) =>
   count === 1 ? singular : plural;
+
+// "05/11/2026 às 23:59" — mesmo formato do chip da jornada
+const formatDateTime = (iso: string | null | undefined): string | null => {
+  if (!iso) return null;
+  const date = parseISO(iso);
+  return isValid(date) ? format(date, "dd/MM/yyyy 'às' HH:mm") : null;
+};
+
+// Monta destaques descartando os que não têm valor (data ausente etc.)
+const highlights = (
+  ...items: Array<Omit<NextActionHighlight, "value"> & { value: string | null }>
+): NextActionHighlight[] =>
+  items.filter((item): item is NextActionHighlight => Boolean(item.value));
+
+const countLabel = (count: number, singular: string, plural: string) =>
+  `${count} ${pluralize(count, singular, plural)}`;
+
+// Contagens que dizem "o que já está montado" no evento
+const structureHighlights = (input: NextActionInput) => {
+  const projects = input.event.projectIds?.length ?? 0;
+  const members = input.event.memberIds?.length ?? 0;
+  return [
+    { id: "projects", icon: LuFolderOpen, label: "Projetos", value: countLabel(projects, "projeto", "projetos") },
+    { id: "members", icon: LuUsers, label: "Membros", value: countLabel(members, "membro", "membros") },
+  ];
+};
 
 const toPendings = (
   issues: EventReadinessIssue[],
@@ -83,6 +117,7 @@ function resolvePublishAction(
       ...base,
       description:
         "O evento precisa ser publicado para ficar visível para os participantes.",
+      highlights: [],
       cta,
       pendingsTitle: `${blockers.length} ${pluralize(blockers.length, "pendência", "pendências")} para resolver:`,
       pendings: toPendings(blockers, "blocker", handlers),
@@ -96,6 +131,12 @@ function resolvePublishAction(
     description: isReadinessLoaded
       ? "Está tudo pronto. Publique o evento para torná-lo visível para os participantes."
       : "O evento precisa ser publicado para ficar visível para os participantes.",
+    highlights: hasWarnings
+      ? []
+      : highlights(
+          { id: "start", icon: LuCalendarRange, label: "Início previsto", value: formatDateTime(resolveEventSchedule(input.event).startAt) },
+          ...structureHighlights(input),
+        ),
     cta,
     pendingsTitle: hasWarnings
       ? `${warnings.length} ${pluralize(warnings.length, "sugestão", "sugestões")} antes de publicar:`
@@ -122,6 +163,10 @@ function resolveScheduledAction(
       remaining !== null && remaining > 0
         ? `O evento está publicado e começa em ${formatTimeSpan(remaining)}. Revise projetos, formulários e avaliadores antes do início.`
         : "O evento está publicado e vai começar em instantes. Confira os recursos antes dos participantes chegarem.",
+    highlights: highlights(
+      { id: "start", icon: LuCalendarClock, label: "Começa em", value: formatDateTime(startAt) },
+      ...structureHighlights(input),
+    ),
     cta: {
       label: "Gerenciar recursos",
       icon: LuFolderOpen,
@@ -139,9 +184,15 @@ function resolveLiveAction(
   input: NextActionInput,
   handlers: NextActionHandlers,
 ): EventNextAction {
-  const { endAt } = resolveEventSchedule(input.event);
+  const { startAt, endAt } = resolveEventSchedule(input.event);
   const endMs = toMs(endAt);
   const remaining = endMs !== null ? endMs - input.now : null;
+  const extension = input.event.lifecycle?.lastExtension;
+  const liveHighlights = highlights(
+    { id: "end", icon: LuHourglass, label: extension ? "Prazo prorrogado" : "Prazo final", value: formatDateTime(endAt) },
+    { id: "start", icon: LuCalendarCheck, label: "Iniciado em", value: formatDateTime(startAt) },
+    ...structureHighlights(input),
+  );
 
   if (remaining !== null && remaining <= CLOSE_WINDOW_MS) {
     return {
@@ -153,6 +204,7 @@ function resolveLiveAction(
         remaining <= 0
           ? "O prazo de encerramento foi atingido. Revise as avaliações em andamento e encerre o evento."
           : `O evento termina em ${formatTimeSpan(remaining)}. Revise as avaliações em andamento antes de encerrar.`,
+      highlights: liveHighlights,
       cta: {
         label: "Ir para o encerramento",
         icon: LuFlag,
@@ -170,6 +222,7 @@ function resolveLiveAction(
     title: "Acompanhar avaliações",
     description:
       "O evento está em andamento. Acompanhe avaliações, participantes e alertas em tempo real.",
+    highlights: liveHighlights,
     cta: { label: "Abrir evento ao vivo", icon: LuPlay, onClick: handlers.goToLive },
     pendingsTitle: null,
     pendings: [],
@@ -187,6 +240,16 @@ function resolveCompletedAction(
     title: "Gerar relatórios",
     description:
       "O evento foi encerrado. Gere os relatórios com os resultados e o desempenho das avaliações.",
+    highlights: highlights(
+      { id: "ended", icon: LuCalendarCheck, label: "Encerrado em", value: formatDateTime(resolveEventSchedule(input.event).endAt) },
+      {
+        id: "results",
+        icon: LuTrophy,
+        label: "Resultados",
+        value: input.event.lifecycle?.resultsPublishedAt ? "Divulgados" : "Ainda não divulgados",
+      },
+      ...structureHighlights(input),
+    ),
     cta: {
       label: "Gerar relatórios",
       icon: LuFileText,
@@ -210,6 +273,11 @@ function resolveCancelledAction(
     title: "Evento cancelado",
     description:
       "Este evento foi cancelado. Duplique-o para reaproveitar a estrutura em um novo evento.",
+    highlights: highlights(
+      { id: "cancelled", icon: LuBan, label: "Cancelado em", value: formatDateTime(input.event.lifecycle?.cancelledAt) },
+      { id: "reason", icon: LuFileText, label: "Motivo", value: input.event.lifecycle?.cancelReason?.trim() || null },
+      ...structureHighlights(input),
+    ),
     cta: {
       label: "Duplicar evento",
       icon: LuCopy,

@@ -35,7 +35,7 @@ const ChangeRoleSection: FC = () => {
   const infoMessage = (() => {
     if (!user) {
       return (
-        <InfoMessage
+        <InfoMessage dismissible={false}
           title="Usuário não encontrado"
           description="Você precisa estar logado para alterar seu cargo."
           variant="error"
@@ -45,7 +45,7 @@ const ChangeRoleSection: FC = () => {
 
     if (requestSent) {
       return (
-        <InfoMessage
+        <InfoMessage dismissible={false}
           title="Solicitação recebida"
           description="Sua solicitação foi enviada e será analisada por um administrador."
           variant="success"
@@ -55,7 +55,7 @@ const ChangeRoleSection: FC = () => {
 
     if (!canRequestChange && !canChangeDirectly) {
       return (
-        <InfoMessage
+        <InfoMessage dismissible={false}
           title="Troca de cargo não disponível"
           description={
             emailIsInstitutional

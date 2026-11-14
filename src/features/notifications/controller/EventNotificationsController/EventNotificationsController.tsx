@@ -59,6 +59,7 @@ const EventNotificationsController = ({ eventId, isOpen, onClose, triggerRef, pl
       style={style}
       title="Notificações do Evento"
       showCategoryFilter={false}
+      showCloseButton
       notifications={notifications}
       isLoading={isLoading}
       isFetching={isRefetching}

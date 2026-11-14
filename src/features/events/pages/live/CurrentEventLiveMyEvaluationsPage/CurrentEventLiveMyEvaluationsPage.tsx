@@ -7,6 +7,9 @@ import OccurrenceEvaluationGroupList from "../CurrentEventLiveEvaluationsPage/co
 import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
 import { useLiveEventEvaluationGroups } from "@/features/events/hooks/live";
 import { useUser } from "@/app/contexts/global/user/UserContext";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import { LuCalendarFold } from "react-icons/lu";
+import { buildCurrentEventLivePath } from "@/shared/constants/paths/app/event/currentEventLivePaths";
 
 // RDN Evento em Andamento §3.4.3 — dataset já filtrado no serviço (não
 // client-side sobre a lista completa), então nunca vaza a designação de
@@ -30,6 +33,17 @@ const CurrentEventLiveMyEvaluationsPage: React.FC = () => {
         title="Minhas Avaliações"
         description="Sessões e projetos designados a você, e os projetos abertos a qualquer avaliador"
       >
+        {event?.id && (
+          <ButtonLink
+            to={buildCurrentEventLivePath("EVALUATIONS", event.id)}
+            variant="outline"
+            scheme="neutral"
+            size="md"
+            leftIcon={LuCalendarFold}
+          >
+            Avaliações do evento
+          </ButtonLink>
+        )}
         <CheckboxRow
           id="hide-ended-sessions-mine"
           label="Esconder sessões concluídas"

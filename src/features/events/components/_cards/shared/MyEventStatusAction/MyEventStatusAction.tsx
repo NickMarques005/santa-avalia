@@ -5,6 +5,7 @@ import type { MyEventItem } from "@/features/events/types/event.item.types";
 import { isEventFinished } from "@/features/events/types/event.structure.types";
 import {
   getEventLivePath,
+  getEventPostEventPath,
   getEventViewPath,
 } from "@/shared/constants/paths/app/event/eventPaths";
 
@@ -15,13 +16,12 @@ interface MyEventStatusActionProps {
 }
 
 // Ação de um evento publicado nos cards "Meus eventos", conforme a fase:
-// em andamento → página ao vivo; encerrado/concluído → pós-evento (a rota ao vivo
-// troca sozinha pela página de pós-evento); demais (agendado/cancelado) → visualização.
+// em andamento → página ao vivo; encerrado/concluído → pós-evento; demais (agendado/cancelado) → visualização.
 const getAction = (status: MyEventItem["status"], id: string) => {
   if (status === "in_progress")
     return { to: getEventLivePath(id), icon: LuRadio, label: "Ir para o evento em andamento" };
   if (isEventFinished(status))
-    return { to: getEventLivePath(id), icon: LuChartNoAxesColumn, label: "Ver pós-evento" };
+    return { to: getEventPostEventPath(id), icon: LuChartNoAxesColumn, label: "Ver pós-evento" };
   return { to: getEventViewPath(id), icon: LuEye, label: "Visualizar evento" };
 };
 

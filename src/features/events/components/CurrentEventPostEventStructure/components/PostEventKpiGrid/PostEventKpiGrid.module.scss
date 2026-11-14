@@ -1,0 +1,371 @@
+// Mesma escala dos KPIs da página de formulários (FormsKpiCards): valor 2rem com o visual à direita,
+// 2 colunas por container e 2x2 também no celular.
+// O container é o .root (um elemento não consulta a si mesmo): abaixo de 1100px de largura útil cada card
+// teria < ~260px — o título quebra sob o pill e o visual invade o valor —, então vira 2 por linha.
+.root {
+  container: post-event-kpis / inline-size;
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+
+  @container post-event-kpis (max-width: 1100px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include is-tablet-down {
+    gap: 12px;
+  }
+
+  @include is-mobile-large-down {
+    gap: 8px;
+  }
+}
+
+// Cada card também é container: o que não cabe some pela largura do próprio card, não da tela.
+// Valor em coluna "auto" (nunca é coberto); o visual ocupa o resto e encolhe.
+.card {
+  container: post-event-kpi / inline-size;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "head head"
+    "value visual"
+    "hint hint";
+  align-content: space-between;
+  gap: 12px 10px;
+  min-width: 0;
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid #eef0f2;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    border-color: #fecdd3;
+    box-shadow: 0 6px 18px rgba(225, 29, 72, 0.08);
+    transform: translateY(-1px);
+  }
+
+  @include is-tablet-down {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+
+  @include is-mobile-large-down {
+    padding: 10px 12px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+}
+
+.head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+
+  @include is-mobile-large-down {
+    gap: 8px;
+  }
+}
+
+// Ícone com destaque: tinta em degradê + aro interno, glifo maior e mais grosso
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  font-size: 1.4rem;
+  color: #e11d48;
+  background: linear-gradient(145deg, #fff1f3 0%, #ffe0e6 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(225, 29, 72, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 14px -8px rgba(225, 29, 72, 0.45);
+
+  svg {
+    stroke-width: 2.25;
+  }
+
+  @include is-tablet-down {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+  }
+
+  @include is-mobile-large-down {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #4b5563;
+
+  @include is-tablet-down {
+    font-size: 0.8125rem;
+  }
+
+  @include is-mobile-large-down {
+    font-size: 0.72rem;
+    // até 2 linhas, sem estourar o card no grid 2x2
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// O anel/visual já mostra a proporção no celular
+.pill {
+  flex-shrink: 0;
+
+  // Card estreito: o anel já mostra a proporção
+  @container post-event-kpi (max-width: 250px) {
+    display: none;
+  }
+}
+
+.value {
+  grid-area: value;
+  align-self: center;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1b1b2f;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  small {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #9ca3af;
+  }
+
+  @include is-tablet-down {
+    font-size: 1.65rem;
+
+    small {
+      font-size: 0.85rem;
+    }
+  }
+
+  @include is-mobile-large-down {
+    font-size: 1.35rem;
+
+    small {
+      font-size: 0.72rem;
+    }
+  }
+}
+
+.visual {
+  grid-area: visual;
+  align-self: center;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+
+  // Card muito estreito: valor e dica ficam com o espaço todo
+  @container post-event-kpi (max-width: 150px) {
+    display: none;
+  }
+}
+
+.hint {
+  grid-area: hint;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: #6b7280;
+
+  @include is-tablet-down {
+    font-size: 0.75rem;
+  }
+
+  @include is-mobile-large-down {
+    font-size: 0.66rem;
+  }
+}
+
+// Anel de % (avaliações e projetos) com o ícone do estado no centro
+.ringWrap {
+  --ring-color: #e11d48;
+  --ring-track: #ffe4e8;
+  --ring-size: 60px;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  flex-shrink: 0;
+
+  @include is-tablet-down {
+    --ring-size: 48px;
+  }
+
+  @include is-mobile-large-down {
+    --ring-size: 36px;
+  }
+}
+
+.ring_done {
+  --ring-color: #16a34a;
+  --ring-track: #dcfce7;
+}
+
+.ring_none {
+  --ring-color: #9ca3af;
+  --ring-track: #eef0f3;
+}
+
+.ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ringIcon {
+  position: absolute;
+  width: 40%;
+  height: 40%;
+  color: var(--ring-color);
+  stroke-width: 2.4;
+}
+
+.ringTrack,
+.ringValue {
+  fill: none;
+  stroke-width: 4;
+}
+
+.ringTrack {
+  stroke: var(--ring-track);
+}
+
+.ringValue {
+  stroke: var(--ring-color);
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.4s ease;
+}
+
+// Avatares (avaliadores ativos)
+.avatars {
+  --avatar-size: 32px;
+
+  display: flex;
+  flex: none;
+  align-items: center;
+
+  @include is-tablet-down {
+    --avatar-size: 28px;
+  }
+
+  @include is-mobile-large-down {
+    --avatar-size: 22px;
+  }
+}
+
+// flex: none + aspect-ratio: o avatar nunca encolhe só na largura (ficava oval)
+.avatar {
+  display: inline-flex;
+  flex: none;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px #ffffff;
+
+  > * {
+    flex: none;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  & + & {
+    margin-left: calc(var(--avatar-size) * -0.3);
+  }
+
+  // Ícone do fallback proporcional ao avatar
+  svg {
+    width: 45%;
+    height: 45%;
+  }
+}
+
+.more {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--avatar-size);
+  height: var(--avatar-size);
+  margin-left: calc(var(--avatar-size) * -0.3);
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #e11d48;
+  background: #fff1f3;
+  box-shadow: 0 0 0 2px #ffffff, inset 0 0 0 1px rgba(225, 29, 72, 0.2);
+
+  @include is-mobile-large-down {
+    font-size: 0.6rem;
+  }
+}
+
+// Mini gráfico da nota média
+.visual_chart {
+  width: 100%;
+  max-width: 150px;
+  height: 52px;
+  margin-left: auto;
+
+  @include is-tablet-down {
+    height: 44px;
+  }
+
+  @include is-mobile-large-down {
+    height: 32px;
+  }
+}
+
+.chart {
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .ringValue {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

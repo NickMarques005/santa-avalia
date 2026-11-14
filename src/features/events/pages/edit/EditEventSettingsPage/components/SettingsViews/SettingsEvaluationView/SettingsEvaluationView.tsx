@@ -2,8 +2,8 @@ import React from "react";
 import {
   SettingEvaluationAnonymous,
   SettingEvaluationFeedbackPublic,
-  SettingEvaluationMultipleRounds,
   SettingEvaluationResultsVisible,
+  SettingEvaluationResultScale,
   SettingEvaluationConsolidationMethod,
   SettingEvaluationOutlierThreshold,
 } from "../atoms/evaluation.atoms";
@@ -14,7 +14,7 @@ const SettingsEvaluationView: React.FC = () => (
     <SettingEvaluationAnonymous />
     <SettingEvaluationFeedbackPublic />
     <SettingEvaluationResultsVisible />
-    <SettingEvaluationMultipleRounds />
+    <SettingEvaluationResultScale />
     <SettingEvaluationConsolidationMethod />
     <SettingEvaluationOutlierThreshold />
   </div>

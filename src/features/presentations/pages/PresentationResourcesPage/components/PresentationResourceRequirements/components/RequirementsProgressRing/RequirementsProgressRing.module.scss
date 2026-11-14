@@ -1,0 +1,66 @@
+.ring {
+  --ring-size: 60px;
+  --ring-color: #c93645;
+
+  position: relative;
+  flex-shrink: 0;
+  width: var(--ring-size);
+  height: var(--ring-size);
+
+  svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  @include is-mobile-large-down {
+    --ring-size: 48px;
+  }
+}
+
+.ready {
+  --ring-color: #16a34a;
+}
+
+.locked {
+  --ring-color: #9ca3af;
+}
+
+.track,
+.fill {
+  fill: none;
+  stroke-width: 3.2;
+}
+
+.track {
+  stroke: color-mix(in srgb, var(--ring-color) 14%, #fff);
+}
+
+.fill {
+  stroke: var(--ring-color);
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.5s ease;
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--ring-size) * 0.3);
+  font-weight: 700;
+  color: var(--ring-color);
+
+  svg {
+    width: 40%;
+    height: 40%;
+    transform: none;
+  }
+}
+
+.total {
+  font-size: 0.7em;
+  font-weight: 600;
+  opacity: 0.6;
+}

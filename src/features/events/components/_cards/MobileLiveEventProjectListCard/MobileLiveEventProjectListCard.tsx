@@ -15,7 +15,9 @@ const MobileLiveEventProjectListCard: React.FC<MobileLiveEventProjectListCardPro
   onClick,
   className,
 }) => {
-  const { label: stateLabel, color: stateColor } = LIVE_PROJECT_STATE_CONFIG[project.evaluationState];
+  // null = quem consulta não gerencia nem avalia o projeto: o andamento não é exibido.
+  const stateConfig = project.evaluationState ? LIVE_PROJECT_STATE_CONFIG[project.evaluationState] : null;
+  const stateColor = stateConfig?.color ?? "#9ca3af";
   const hasEvaluations = project.totalEvaluations > 0;
   const progress = hasEvaluations ? (project.completedEvaluations / project.totalEvaluations) * 100 : 0;
 
@@ -53,14 +55,20 @@ const MobileLiveEventProjectListCard: React.FC<MobileLiveEventProjectListCardPro
           )}
         </div>
 
-        <div className={styles.stateRow}>
-          <span className={styles.state}>{stateLabel}</span>
-          <span className={styles.progressCount}>
-            {hasEvaluations ? `${project.completedEvaluations}/${project.totalEvaluations}` : "—"}
-          </span>
-        </div>
+        {stateConfig ? (
+          <>
+            <div className={styles.stateRow}>
+              <span className={styles.state}>{stateConfig.label}</span>
+              <span className={styles.progressCount}>
+                {hasEvaluations ? `${project.completedEvaluations}/${project.totalEvaluations}` : "—"}
+              </span>
+            </div>
 
-        <GenericProgressBar progress={progress} height={4} color={stateColor} />
+            <GenericProgressBar progress={progress} height={4} color={stateColor} />
+          </>
+        ) : (
+          <span className={styles.state}>Você não avalia este projeto</span>
+        )}
       </div>
     </div>
   );

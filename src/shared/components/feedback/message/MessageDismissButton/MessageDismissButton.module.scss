@@ -1,0 +1,42 @@
+// Mais compacto que o menor preset (xxs = 28px): a mensagem é o foco, o "X" é secundário.
+.dismiss {
+  --icon-btn-size: 24px !important;
+
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin: -0.25rem -0.35rem 0 0;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  :global(svg) {
+    width: 14px !important;
+    height: 14px !important;
+  }
+}
+
+.compact {
+  --icon-btn-size: 22px !important;
+
+  :global(svg) {
+    width: 12px !important;
+    height: 12px !important;
+  }
+}
+
+@include is-mobile-large-down {
+  .dismiss,
+  .compact {
+    --icon-btn-size: 20px !important;
+    margin: -0.15rem -0.25rem 0 0;
+
+    :global(svg) {
+      width: 11px !important;
+      height: 11px !important;
+    }
+  }
+}

@@ -36,6 +36,7 @@ import {
 } from "../../constants/headerContent.animations";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import clsx from "clsx";
+import HelpButton from "@/features/documentation/components/HelpButton";
 import {
   getEventEditHeaderMoreActions,
   EventEditHeaderMoreActionValue,
@@ -343,6 +344,13 @@ const CurrentEventEditHeaderContent = ({
           <h1 className={styles.title}>{name}</h1>
           {status && <StatusBadge status={status} />}
           {isArchived && <ArchivedBadge />}
+          <HelpButton
+            slug="eventos/editor"
+            size="xs"
+            variant="outline"
+            scheme="white"
+            ariaLabel="Ajuda sobre o editor do evento"
+          />
         </motion.div>
 
         {shortDescription && (

@@ -155,22 +155,32 @@ export function calculateCheckboxesPoints(
  */
 export const calculateDropdownPoints = calculateMultipleChoicePoints;
 
+type GridLabels = { rows: string[]; cols: string[] };
+
+/**
+ * A resposta guarda índices ({ rowIndex: "rowIndex-colIndex" }) e o builder grava os pesos por rótulo
+ * ("Linha-Coluna"): traduz a célula respondida para a chave do peso.
+ */
+const gridWeightKey = (grid: GridLabels, rowIndex: string, cellId: string) =>
+  `${grid.rows[Number(rowIndex)]}-${grid.cols[Number(cellId.slice(cellId.lastIndexOf("-") + 1))]}`;
+
 /**
  * Calcula pontuação automática para Grid (Multiple Choice Grid)
  *
- * @param responses - Mapa de respostas: { rowId: colId }
- * @param gridWeights - Mapa de pesos: { "rowId-colId": points }
+ * @param responses - Mapa de respostas: { rowIndex: "rowIndex-colIndex" }
+ * @param gridWeights - Mapa de pesos: { "rótuloLinha-rótuloColuna": points }
+ * @param grid - Rótulos de linhas/colunas da questão
  * @returns Soma dos pontos de todas as células selecionadas
  */
 export function calculateGridPoints(
   responses: Record<string, string>,
   gridWeights: Record<string, number>,
+  grid: GridLabels,
 ): number {
   let total = 0;
 
-  Object.entries(responses).forEach(([rowId, colId]) => {
-    const cellKey = `${rowId}-${colId}`;
-    total += gridWeights[cellKey] || 0;
+  Object.entries(responses).forEach(([rowIndex, cellId]) => {
+    total += gridWeights[gridWeightKey(grid, rowIndex, cellId)] || 0;
   });
 
   return total;
@@ -179,22 +189,23 @@ export function calculateGridPoints(
 /**
  * Calcula pontuação automática para Checkbox Grid
  *
- * @param responses - Mapa de respostas: { rowId: [colId1, colId2] }
- * @param gridWeights - Mapa de pesos: { "rowId-colId": points }
+ * @param responses - Mapa de respostas: { rowIndex: ["rowIndex-colIndex", ...] }
+ * @param gridWeights - Mapa de pesos: { "rótuloLinha-rótuloColuna": points }
+ * @param grid - Rótulos de linhas/colunas da questão
  * @param maxPoints - Pontos máximos da questão
  * @returns Soma dos pontos (limitado a maxPoints)
  */
 export function calculateCheckboxGridPoints(
   responses: Record<string, string[]>,
   gridWeights: Record<string, number>,
+  grid: GridLabels,
   maxPoints: number,
 ): number {
   let total = 0;
 
-  Object.entries(responses).forEach(([rowId, colIds]) => {
-    colIds.forEach((colId) => {
-      const cellKey = `${rowId}-${colId}`;
-      total += gridWeights[cellKey] || 0;
+  Object.entries(responses).forEach(([rowIndex, cellIds]) => {
+    cellIds.forEach((cellId) => {
+      total += gridWeights[gridWeightKey(grid, rowIndex, cellId)] || 0;
     });
   });
 
@@ -295,12 +306,17 @@ export function calculateQuestionResponsePoints(
       );
 
     case "multiple_choice_grid":
-      return calculateGridPoints(response, questionConfig.gridWeights || {});
+      return calculateGridPoints(
+        response,
+        questionConfig.gridWeights?.weights || {},
+        questionConfig.grid,
+      );
 
     case "checkbox_grid":
       return calculateCheckboxGridPoints(
         response,
-        questionConfig.gridWeights || {},
+        questionConfig.gridWeights?.weights || {},
+        questionConfig.grid,
         weight.maxPoints,
       );
 

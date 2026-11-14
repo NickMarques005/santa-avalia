@@ -1,0 +1,13 @@
+.fallback {
+  padding: 18px 12px;
+}
+
+.spin {
+  animation: search-spin 0.9s linear infinite;
+}
+
+@keyframes search-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

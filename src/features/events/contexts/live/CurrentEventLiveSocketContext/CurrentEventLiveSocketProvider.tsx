@@ -212,7 +212,7 @@ export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProv
         return;
       }
 
-      // submit/lock/unlock/no-show/nova rodada: mudam quem está ativo ou pendente e podem criar linhas novas.
+      // submit/lock/unlock/no-show: mudam quem está ativo ou pendente e podem criar linhas novas.
       // `userStats` (minhas avaliações concluídas) vem na casca.
       scheduleRefresh({
         lists: true,

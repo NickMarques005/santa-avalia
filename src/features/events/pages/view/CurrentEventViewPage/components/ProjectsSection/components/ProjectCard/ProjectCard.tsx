@@ -95,7 +95,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             project={project}
             size={leading ? 26 : 22}
             maxVisible={3}
-            avatarVariant={isGradientLight ? "light" : "neutral"}
+            avatarScheme={isGradientLight ? "light" : "gray"}
             labelVariant={isGradientLight ? "light" : "dark"}
           />
         </div>

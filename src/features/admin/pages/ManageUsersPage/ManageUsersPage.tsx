@@ -1,4 +1,5 @@
-import React, { useMemo } from "react";
+import React, { useCallback, useMemo } from "react";
+import type { AppUser } from "@/features/user/types/user.types";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./ManageUsersPage.module.scss";
 import AdminManageHeader from "@/features/admin/components/AdminManageHeader";
@@ -13,7 +14,6 @@ import useAdminUserManagementActions from "./hooks/useAdminUserManagementActions
 import useAppUserBehavior from "./hooks/useAppUserBehavior";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
 import { LuTrash2 } from "react-icons/lu";
-import EditUserFloatingPanel from "../../components/EditUserFloatingPanel";
 import CreateUserFloatingPanel from "../../components/CreateUserFloatingPanel";
 import MobileUserDetailsFloatingPanel from "../../components/MobileUserDetailsFloatingPanel";
 import { textHighlight } from "@/shared/utils/string/textHighlight";
@@ -21,6 +21,11 @@ import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import ChooseExportThemeFloatingPanel from "@/features/export/components/ChooseExportThemeFloatingPanel";
 import { useAdminUserSelection } from "./hooks/useAdminUserSelection";
 import { useGetPendingAdminRequestCount } from "@/features/admin/services/requests/useGetPendingAdminRequestCount.api";
+import { useAdminUserEdit } from "@/features/admin/hooks/useAdminUserEdit";
+import { useAdminUserTrash } from "@/features/admin/hooks/useAdminUserTrash";
+import AdminUserActionPanels from "@/features/admin/components/AdminUserActionPanels";
+import { useUser } from "@/app/contexts/global/user/UserContext";
+import { isSelfUser } from "@/features/admin/helpers/isSelfUser";
 
 const ManageUsersPage: React.FC = () => {
   const { isTabletDown, isMobileLargeDown } = useResponsive();
@@ -41,11 +46,8 @@ const ManageUsersPage: React.FC = () => {
     paginationModel,
     handlePaginationModelChange,
     createUser,
-    updateUser,
-    removeUser,
     removeManyUsers,
     isCreating,
-    isUpdating,
   } = useAppUserBehavior();
 
   const { data: pendingRequestData } = useGetPendingAdminRequestCount();
@@ -54,19 +56,11 @@ const ManageUsersPage: React.FC = () => {
   const userSelection = useAdminUserSelection();
 
   const {
-    editPanel,
-    deletePanel,
     createPanel,
     mobileDetailsPanel,
-    handleEditUser,
-    handleSaveUser,
-    handleDeleteUser,
-    handleConfirmDelete,
     handleCreateUser,
     handleRowClick,
-    isEditLoading,
     isCreateLoading,
-    deletingId,
     deletingIds,
     bulkDeletePanel,
     handleOpenBulkDelete,
@@ -80,19 +74,16 @@ const ManageUsersPage: React.FC = () => {
   } = useAdminUserManagementActions({
     filteredUsers,
     createUser,
-    updateUser,
-    removeUser,
     removeManyUsers,
     isCreating,
-    isUpdating,
-    onDeleted: (id) => console.log("usuário deletado:", id),
-    onDeletedMany: (ids) => {
-      userSelection.clearSelection();
-      console.log("usuários deletados:", ids);
-    },
-    onSaved: (id, data) => console.log("usuário atualizado:", id, data),
-    onCreated: (data) => console.log("usuário criado:", data),
+    onDeletedMany: () => userSelection.clearSelection(),
   });
+
+  const edit = useAdminUserEdit();
+  const trash = useAdminUserTrash();
+  const handleEditUser = edit.open;
+  const handleDeleteUser = trash.open;
+  const deletingId = trash.trashingId;
 
   const columnVisibilityModel = useMemo(
     () => getManageUsersColumnVisibility({ isTabletDown, isMobileLargeDown }),
@@ -101,11 +92,17 @@ const ManageUsersPage: React.FC = () => {
 
   const hasSelection = !userSelection.selection.isEmpty;
 
+  // A própria conta não entra em "Remover" nem na seleção em lote (o backend também recusa).
+  const { user: me } = useUser();
+  const isSelf = useCallback((user: AppUser) => isSelfUser(user, me), [me]);
+  const selectableUsers = useMemo(() => filteredUsers.filter((user) => !isSelf(user)), [filteredUsers, isSelf]);
+
   const columns = useMemo(
     () =>
       getManageUsersColumns({
         onEdit: handleEditUser,
         onDelete: handleDeleteUser,
+        isSelf,
         deletingId,
         deletingIds,
         isTabletDown,
@@ -116,8 +113,8 @@ const ManageUsersPage: React.FC = () => {
         onToggleSelect: userSelection.selection.toggle,
         onClearSelection: userSelection.clearSelection,
         onTogglePageSelection: () =>
-          userSelection.togglePageSelection(filteredUsers),
-        isPageFullySelected: userSelection.isPageFullySelected(filteredUsers),
+          userSelection.togglePageSelection(selectableUsers),
+        isPageFullySelected: userSelection.isPageFullySelected(selectableUsers),
         hasSelection,
       }),
     [
@@ -127,13 +124,13 @@ const ManageUsersPage: React.FC = () => {
       deletingIds,
       isTabletDown,
       userSelection,
-      filteredUsers,
+      selectableUsers,
+      isSelf,
       hasSelection,
     ],
   );
 
   const isFilterActive = searchQuery.length > 0 || selectedCategory !== "all";
-  const deleteTargetName = deletePanel.payload?.name ?? "este usuário";
   const bulkCount = userSelection.selection.count;
 
   return (
@@ -198,14 +195,7 @@ const ManageUsersPage: React.FC = () => {
         isLoading={isCreateLoading}
       />
 
-      <EditUserFloatingPanel
-        isOpen={editPanel.isOpen}
-        onClose={editPanel.close}
-        user={editPanel.payload}
-        onSave={handleSaveUser}
-        isLoading={isEditLoading}
-        primaryButtonScheme={"admin"}
-      />
+      <AdminUserActionPanels edit={edit} trash={trash} />
 
       <MobileUserDetailsFloatingPanel
         isOpen={mobileDetailsPanel.isOpen}
@@ -213,23 +203,8 @@ const ManageUsersPage: React.FC = () => {
         user={mobileDetailsPanel.payload}
         onEdit={handleEditUser}
         onDelete={handleDeleteUser}
+        canDelete={!mobileDetailsPanel.payload || !isSelf(mobileDetailsPanel.payload)}
         deletingId={deletingId}
-      />
-
-      <ConfirmationFloatingPanel
-        isOpen={deletePanel.isOpen}
-        onClose={deletePanel.close}
-        onConfirm={handleConfirmDelete}
-        title="Remover usuário"
-        description={textHighlight(
-          `Remover "${deleteTargetName}"? O usuário será enviado para a Lixeira e poderá ser recuperado posteriormente.`,
-          [deleteTargetName],
-        )}
-        confirmText="Remover"
-        cancelText="Cancelar"
-        danger
-        icon={LuTrash2}
-        iconSize={32}
       />
 
       <ConfirmationFloatingPanel

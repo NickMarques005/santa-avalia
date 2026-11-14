@@ -23,9 +23,8 @@ Cada pessoa escolhe o canal nas próprias preferências. O evento decide apenas 
 ## Avaliação
 
 - **Anônimas**: escondem a identidade dos avaliadores nos resultados.
-- **Feedback público**: o público vê os comentários das avaliações.
+- **Avaliações públicas**: depois de publicar os resultados, qualquer visitante vê, na página do projeto, as notas individuais, os comentários gerais e quem avaliou (se as avaliações não forem anônimas). Desligado, só os autores do projeto e a organização veem. A organização pode esconder do público o comentário de uma avaliação específica.
 - **Resultado visível aos avaliadores**: com o evento encerrado, cada um vê nota e posição dos projetos que avaliou, nunca as notas de outros avaliadores.
-- **Rodadas**: quantas cada projeto pode ter.
 - **Nota consolidada**: média simples ou ponderada pelo peso de cada avaliador no vínculo.
 - **Avaliação discrepante**: sinaliza a que se afasta da nota consolidada em pelo menos o limite definido, a partir de 3 avaliações.
 
@@ -44,6 +43,6 @@ Os **padrões de formulário** seguem a preferência pessoal de cada editor ou s
 ## O que trava e quando
 
 - **Publicado**: modo de sessões, cálculo da nota e limite de discrepância (mudar a regra alteraria a nota de quem já foi avaliado). Para alterá-los, despublique antes do início.
-- **Encerrado ou cancelado**: além desses, inscrições, formulários personalizados e rodadas.
+- **Encerrado ou cancelado**: além desses, inscrições e formulários personalizados.
 
 O restante segue editável depois do encerramento, quando se ajusta o que sai ao público.

@@ -1,79 +1,85 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import clsx from "clsx";
+import { FaFolderOpen, FaStar } from "react-icons/fa6";
+import { LuClipboardList } from "react-icons/lu";
 import { projectViewPath } from "@/features/main/constants/publicProjectPaths";
+import images from "@/shared/utils/ui/images/images";
 import styles from "./RankingProjectCard.module.scss";
 import { RankingProjectCardProps } from "./types";
-import { FaAward, FaMedal, FaTrophy } from "react-icons/fa6";
-import { LuFolderOpen } from "react-icons/lu";
-import { FiStar, FiTrendingUp, FiUsers } from "react-icons/fi";
-const getRankStyle = (rank: number) => {
-  if (rank === 1) return "gold";
-  if (rank === 2) return "silver";
-  if (rank === 3) return "bronze";
-  return "default";
+import RankingProjectDisciplines from "./RankingProjectDisciplines";
+
+const ILLUSTRATIONS = images.main_images.illustration;
+
+// Pódio com medalha própria (já traz o número); do 4º em diante vai a medalha comum + selo com a posição.
+const PODIUM = {
+  1: { tier: "gold", medal: ILLUSTRATIONS.project_gold_medal_illustration },
+  2: { tier: "silver", medal: ILLUSTRATIONS.project_silver_medal_illustration },
+  3: { tier: "bronze", medal: ILLUSTRATIONS.project_copper_medal_illustration },
+} as const;
+
+const formatGrade = (value: number) =>
+  value.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+const RankingProjectCard: React.FC<RankingProjectCardProps> = ({ project }) => {
+  const podium = PODIUM[project.rank as keyof typeof PODIUM];
+  const tier = podium?.tier ?? "common";
+  const evaluations = project.evaluationsCount ?? 0;
+
+  return (
+    <article className={clsx(styles.card, styles[tier])}>
+      <div className={styles.medal}>
+        <img
+          src={podium?.medal ?? ILLUSTRATIONS.project_common_medal_illustration}
+          alt=""
+          className={styles.medalImage}
+          loading="lazy"
+          draggable={false}
+        />
+        {!podium && <span className={styles.medalRank}>{project.rank}</span>}
+      </div>
+
+      <div className={styles.cover}>
+        {project.avatarUrl ? (
+          <img src={project.avatarUrl} alt="" className={styles.coverImage} loading="lazy" draggable={false} />
+        ) : (
+          <div className={styles.coverFallback}>
+            <FaFolderOpen className={styles.coverIcon} aria-hidden />
+          </div>
+        )}
+      </div>
+
+      <div className={styles.body}>
+        <h3 className={styles.title}>
+          <Link to={projectViewPath(project.slug)} className={styles.titleLink} title={project.name}>
+            <span className={styles.srOnly}>{project.rank}º lugar: </span>
+            {project.name}
+          </Link>
+        </h3>
+
+        <div className={styles.stats}>
+          <span className={styles.stat}>
+            <FaStar className={styles.starIcon} aria-hidden />
+            <strong className={styles.grade}>
+              {project.avgGrade != null ? formatGrade(project.avgGrade) : "—"}
+            </strong>
+            {project.maxScore != null && <span className={styles.muted}>/ {project.maxScore}</span>}
+          </span>
+
+          <span className={styles.statDivider} aria-hidden />
+
+          <span className={styles.stat}>
+            <LuClipboardList className={styles.statIcon} aria-hidden />
+            <span className={styles.muted}>
+              {evaluations} {evaluations === 1 ? "avaliação" : "avaliações"}
+            </span>
+          </span>
+        </div>
+
+        <RankingProjectDisciplines disciplines={project.disciplines ?? []} projectName={project.name} />
+      </div>
+    </article>
+  );
 };
-const RankingProjectCard: React.FC<RankingProjectCardProps> = ({
-  project,
-  rank,
-  isActive = false
-}) => {
-  const rankStyle = getRankStyle(rank);
-  return <article className={clsx(styles.card, styles[rankStyle], {
-    [styles.active]: isActive
-  })}>
-            <div className={clsx(styles.rankBadge, styles[`${rankStyle}Badge`])}>
-                <div className={styles.badgeInner}>
-                    <span className={styles.rankNumber}>{rank}</span>
-                    {rank <= 3 && (rank === 1 ? <FaTrophy color="currentColor" /> : rank === 2 ? <FaMedal color="currentColor" /> : <FaAward color="currentColor" />)}
-                </div>
-            </div>
 
-            <div className={styles.imageContainer}>
-                {project.avatarUrl ? <img src={project.avatarUrl} alt={project.name} className={styles.image} loading="lazy" /> : <div className={styles.imagePlaceholder}>
-                        <LuFolderOpen size={48} color="#b6bbc1" />
-                    </div>}
-
-                <div className={styles.imageOverlay} />
-            </div>
-
-            <div className={styles.content}>
-                <h3 className={styles.title}>
-                    <Link to={projectViewPath(project.slug)} className={styles.titleLink}>
-                        {project.name}
-                    </Link>
-                </h3>
-
-                <div className={styles.stats}>
-                    <div className={styles.stat}>
-                        <FiStar size={18} color="#f59e0b" />
-                        <span className={styles.grade}>{project.avgGrade != null ? project.avgGrade.toFixed(1) : "—"}</span>
-                        {project.maxScore != null && <span className={styles.label}>/ {project.maxScore}</span>}
-                    </div>
-
-                    <div className={styles.statDivider} />
-
-                    <div className={styles.stat}>
-                        <FiUsers size={18} color="#64748b" />
-                        <span className={styles.count}>{project.evaluationsCount || 0}</span>
-                        <span className={styles.label}>avaliações</span>
-                    </div>
-                </div>
-
-                {rank <= 3 && <motion.div className={clsx(styles.positionTag, styles[`${rankStyle}Tag`])} initial={{
-        opacity: 0,
-        y: 10
-      }} animate={{
-        opacity: 1,
-        y: 0
-      }} transition={{
-        delay: 0.2
-      }}>
-                        <FiTrendingUp size={14} color="currentColor" />
-                        <span>Top {rank}</span>
-                    </motion.div>}
-            </div>
-        </article>;
-};
 export default RankingProjectCard;

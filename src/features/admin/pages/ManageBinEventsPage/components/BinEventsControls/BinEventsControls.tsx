@@ -5,7 +5,7 @@ import DefaultControlRow from "@/shared/components/composition/row/DefaultContro
 import ToggleGroup from "@/shared/components/controls/toggle/group/ToggleGroup";
 import { useNavigate } from "react-router-dom";
 import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
-import AdminEventsSearchInput from "@/features/admin/pages/ManageEventsPage/components/AdminEventsSearchInput";
+import AdminSearchInput from "@/features/admin/components/AdminSearchInput";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
@@ -100,7 +100,7 @@ const BinEventsControls: React.FC<BinEventsControlsProps> = ({
             size="md"
           />
 
-          <AdminEventsSearchInput value={searchQuery} onChange={onSearchChange} />
+          <AdminSearchInput value={searchQuery} onChange={onSearchChange} placeholder="Buscar eventos..." />
 
           <ToggleGroup
             options={viewToggleOptions}

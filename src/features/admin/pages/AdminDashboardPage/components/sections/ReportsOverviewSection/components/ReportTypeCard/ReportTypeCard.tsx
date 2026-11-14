@@ -12,9 +12,8 @@ interface ReportTypeCardProps {
 const ReportTypeCard: React.FC<ReportTypeCardProps> = ({ item }) => {
   const cfg = TYPE_CONFIG[item.type];
   const Icon = cfg.icon;
-  const exportedPct = item.count > 0
-    ? Math.round((item.exportedCount / item.count) * 100)
-    : 0;
+  const exportedPct =
+    item.count > 0 ? Math.round((item.exportedCount / item.count) * 100) : 0;
 
   return (
     <div
@@ -59,15 +58,10 @@ const ReportTypeCard: React.FC<ReportTypeCardProps> = ({ item }) => {
 
       <div className={styles.footer}>
         <div className={styles.exportRow}>
-          <span
-            className={styles.exportCount}
-            style={{ color: cfg.accent }}
-          >
+          <span className={styles.exportCount} style={{ color: cfg.accent }}>
             {item.exportedCount}
           </span>
-          <span className={styles.exportLabel}>
-            de {item.count} exportados
-          </span>
+          <span className={styles.exportLabel}>de {item.count} exportados</span>
         </div>
         {item.lastGeneratedAt && (
           <span className={styles.lastGen}>

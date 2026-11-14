@@ -1,0 +1,46 @@
+// Tudo deriva de --s. A prop `size` vem inline em --icon-tile-size-prop; para mudar por breakpoint,
+// defina --icon-tile-size via className (inline ganharia de qualquer media query).
+// Cor: idem — a prop `color` vem em --icon-tile-color-prop; para trocar em hover/estado, defina
+// --icon-tile-color via className e liste `--icon-color` no transition para animar.
+@property --icon-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #6b7280;
+}
+
+.tile {
+    --s: var(--icon-tile-size, var(--icon-tile-size-prop));
+    --icon-color: var(--icon-tile-color, var(--icon-tile-color-prop, #6b7280));
+    --radius: calc(var(--s) * 0.3);
+    --ring-inset: max(3px, calc(var(--s) * 0.083));
+    position: relative;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: var(--s);
+    height: var(--s);
+    box-sizing: border-box;
+    border-radius: var(--radius);
+    color: var(--icon-color);
+    background: linear-gradient(180deg, #fff 0%, color-mix(in srgb, var(--icon-color) 12%, #fff) 100%);
+    border: 1px solid color-mix(in srgb, var(--icon-color) 18%, #fff);
+    box-shadow:
+        0 1px 2px rgba(16, 24, 40, 0.05),
+        0 calc(var(--s) * 0.13) calc(var(--s) * 0.33) calc(var(--s) * -0.1)
+            color-mix(in srgb, var(--icon-color) 28%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: var(--ring-inset);
+        border-radius: calc(var(--radius) - var(--ring-inset));
+        border: 1px solid color-mix(in srgb, var(--icon-color) 10%, transparent);
+        pointer-events: none;
+    }
+
+    > svg {
+        width: calc(var(--s) * 0.43);
+        height: calc(var(--s) * 0.43);
+    }
+}

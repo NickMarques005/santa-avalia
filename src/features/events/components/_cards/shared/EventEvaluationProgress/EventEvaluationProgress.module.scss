@@ -1,0 +1,21 @@
+.progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  font-weight: 500;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+}
+
+.sm {
+  font-size: 0.72rem;
+  padding: 4px 8px;
+}
+
+.md {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+}

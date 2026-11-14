@@ -9,7 +9,6 @@ import {
   NotificationData,
   NotificationCategoryFilter,
   NotificationReadFilter,
-  CATEGORY_FILTER_TYPE_MAP,
 } from "@/features/notifications/types/notification.types";
 import { normalizeNotification } from "@/features/notifications/helpers/normalizeNotification";
 
@@ -37,7 +36,7 @@ export async function fetchNotificationsPage({
   readFilter,
   eventId,
 }: FetchNotificationsPageArgs): Promise<NotificationPaginatedResult> {
-  // Constrói query params — backend recebe types[] e isRead
+  // group = aba (o back classifica pelo gatilho); isRead = só não lidas
   const query: Record<string, string | number | boolean | undefined> = {
     page: pageParam,
     limit,
@@ -46,7 +45,7 @@ export async function fetchNotificationsPage({
   if (eventId) query.eventId = eventId;
 
   if (!eventId && categoryFilter && categoryFilter !== "all") {
-    query.types = CATEGORY_FILTER_TYPE_MAP[categoryFilter].join(",");
+    query.group = categoryFilter;
   }
 
   if (readFilter === "unread") {

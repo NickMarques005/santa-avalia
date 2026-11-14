@@ -1,6 +1,6 @@
 import React from "react";
 import { EventActivity } from "@/features/activities/types/activity.types";
-import ActivityMessage from "@/features/activities/components/ActivityMessage";
+import MarkupText from "@shared/components/display/text/MarkupText";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import styles from "./RecentProjectActivityItem.module.scss";
 import { PROJECT_ACTIVITY_KIND_CONFIG } from "../../../../constants/projectActivity.constants";
@@ -38,11 +38,11 @@ const RecentProjectActivityItem: React.FC<RecentProjectActivityItemProps> = ({
 
       <div className={styles.info}>
         <span className={styles.message}>
-          <strong>{activity.actor?.name}</strong> <ActivityMessage message={activity.message} />
-          <span className={styles.entityLabel}> {activity.entity.label}</span>
+          <MarkupText message={activity.message} />
         </span>
 
         <span className={styles.time}>
+          {activity.actor?.name && <>{activity.actor.name} · </>}
           {formatRelativeTimeFromNow(activity.createdAt)}
         </span>
       </div>

@@ -43,6 +43,8 @@ interface EventProjectColumnsHandlers extends ProjectItemActionHandlers {
   selectionColor?: string;
   // gate de editar/duplicar/publicar/excluir na linha (ver getProjectItemActions)
   canManageResources?: boolean;
+  // Evento em andamento trava o "Despublicar" da linha (ver getProjectItemActions).
+  eventStatus?: string | null;
 }
 
 export const getEventProjectColumns = (
@@ -115,6 +117,7 @@ export const getEventProjectColumns = (
           actions={getProjectItemActions(
             params.row,
             !!handlers?.canManageResources,
+            handlers?.eventStatus,
           )}
           onSelect={(value) =>
             handleProjectItemAction(value, params.row, handlers)

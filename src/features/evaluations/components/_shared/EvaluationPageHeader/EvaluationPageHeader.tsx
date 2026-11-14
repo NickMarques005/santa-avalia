@@ -1,10 +1,13 @@
 import React, { useRef, useState } from "react";
-import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
+import { LuChevronLeft, LuChevronRight, LuCircleHelp } from "react-icons/lu";
+import HelpDrawer from "@/features/documentation/components/HelpDrawer";
 import styles from "./EvaluationPageHeader.module.scss";
 import { EvaluationPageHeaderProps } from "./types";
 import EvaluationDeadlineBadge from "./EvaluationDeadlineBadge";
+import PresentationEvaluationTimer from "@/features/presentations/components/PresentationTimer/PresentationEvaluationTimer";
 import EvaluationFormIllustration from "./EvaluationFormIllustration";
 import EvaluationStatusIconBadge from "./EvaluationStatusIconBadge";
+import EvaluationManageMenu from "./EvaluationManageMenu";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
@@ -23,17 +26,18 @@ const EvaluationPageHeader: React.FC<EvaluationPageHeaderProps> = ({
   showTimer = false,
 }) => {
   const { isMobileLargeDown } = useResponsive();
-  const { project, event, occurrence, evaluation, assignedEvaluators } = bundle;
+  const { project, event, presentation, occurrence, assignedEvaluators } = bundle;
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
 
   const statusTriggerRef = useRef<HTMLButtonElement>(null);
   const [isStatusPopoverOpen, setIsStatusPopoverOpen] = useState(false);
 
   const evaluatorsCount = assignedEvaluators.length;
   const stripMeta = [
-    event?.name,
+    event?.name ?? presentation?.name,
     evaluatorsCount > 0
       ? `${evaluatorsCount} avaliador${evaluatorsCount > 1 ? "es" : ""}`
       : null,
@@ -42,7 +46,6 @@ const EvaluationPageHeader: React.FC<EvaluationPageHeaderProps> = ({
     .join(" · ");
 
   const subtitle = [
-    `Rodada ${evaluation.round}`,
     occurrence
       ? `${formatHourFromISOString(occurrence.startsAt)} – ${formatHourFromISOString(occurrence.endsAt)}`
       : null,
@@ -52,6 +55,7 @@ const EvaluationPageHeader: React.FC<EvaluationPageHeaderProps> = ({
 
   return (
     <header className={styles.header}>
+      <HelpDrawer open={isHelpOpen} onClose={() => setIsHelpOpen(false)} slug="avaliacoes/como-avaliar" />
       <div className={styles.top}>
         <div className={styles.titleRow}>
           <div className={styles.titleLeft}>
@@ -86,7 +90,23 @@ const EvaluationPageHeader: React.FC<EvaluationPageHeaderProps> = ({
           </div>
 
           <div className={styles.titleRight}>
-            {showTimer && <EvaluationDeadlineBadge compact={isMobileLargeDown} />}
+            <IconToggleButton
+              icon={LuCircleHelp}
+              iconSize={20}
+              ariaLabel="Ajuda sobre como avaliar"
+              title="Ajuda"
+              onClick={() => setIsHelpOpen(true)}
+              variant="glass"
+              radius="circle"
+            />
+            <EvaluationManageMenu bundle={bundle} />
+            {/* Apresentação: cronômetro do projeto (componente dela); evento: prazo da sessão. */}
+            {showTimer &&
+              (bundle.presentation ? (
+                <PresentationEvaluationTimer bundle={bundle} compact={isMobileLargeDown} />
+              ) : (
+                <EvaluationDeadlineBadge compact={isMobileLargeDown} />
+              ))}
           </div>
         </div>
       </div>
@@ -124,7 +144,7 @@ const EvaluationPageHeader: React.FC<EvaluationPageHeaderProps> = ({
                 name: evaluator.name,
                 avatar: evaluator.avatarUrl,
               }))}
-              variant="light"
+              scheme="light"
               size={22}
               maxVisible={4}
               hasLabel={false}
@@ -149,7 +169,7 @@ const EvaluationPageHeader: React.FC<EvaluationPageHeaderProps> = ({
         isOpen={isStatusPopoverOpen}
         onClose={() => setIsStatusPopoverOpen(false)}
         triggerRef={statusTriggerRef}
-        showTimer={showTimer}
+        showTimer={showTimer && !bundle.presentation}
       />
     </header>
   );

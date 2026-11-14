@@ -1,0 +1,112 @@
+$border: #e5e7eb;
+$muted: #6b7280;
+$text: #1f2937;
+$danger: #b91c1c;
+
+.fileRow {
+  display: grid;
+  grid-template-columns: auto 44px minmax(0, 1fr) 90px 130px auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem 0.25rem;
+  border-top: 1px solid $border;
+  font-size: 13px;
+  color: $text;
+}
+
+.thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $muted;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileRowMeta {
+  white-space: nowrap;
+  color: $muted;
+}
+
+// Tamanho e data embaixo do nome quando as colunas de metadados somem.
+.fileRowSub {
+  display: none;
+  font-size: 12px;
+  color: $muted;
+}
+
+.fileActions {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.button {
+  height: 30px;
+  padding: 0 0.625rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: $text;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+
+  &:hover:not(:disabled) {
+    background: #f3f4f6;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.buttonDanger {
+  border-color: #fecaca;
+  color: $danger;
+
+  &:hover:not(:disabled) {
+    background: #fef2f2;
+  }
+}
+
+@include is-tablet-down {
+  .fileRow {
+    grid-template-columns: auto 44px minmax(0, 1fr) auto;
+  }
+
+  .fileRowMeta {
+    display: none;
+  }
+
+  .fileRowSub {
+    display: block;
+  }
+}
+
+// Sem a coluna de metadados, os botões passam para uma segunda linha em vez de espremer o nome.
+@include is-mobile-down {
+  .fileRow {
+    grid-template-columns: auto 44px minmax(0, 1fr);
+  }
+
+  .fileActions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}

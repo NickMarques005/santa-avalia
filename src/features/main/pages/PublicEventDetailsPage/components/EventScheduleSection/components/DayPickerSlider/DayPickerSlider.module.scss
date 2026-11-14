@@ -53,6 +53,17 @@
   .chipDay {
     color: #b45309;
   }
+
+  .chipWeekday,
+  .chipMonth {
+    color: #d97706;
+  }
+
+  &:hover {
+    border-color: rgba(217, 119, 6, 0.7);
+    background: #fef3c7;
+    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.1);
+  }
 }
 
 .dayChipExtended.dayChipSelected {

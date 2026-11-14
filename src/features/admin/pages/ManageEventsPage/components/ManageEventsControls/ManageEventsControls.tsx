@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import styles from "./ManageEventsControls.module.scss";
 import { ManageEventsControlsProps } from "./types";
-import AdminEventsSearchInput from "../AdminEventsSearchInput";
+import AdminSearchInput from "@/features/admin/components/AdminSearchInput";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import DefaultControlRow from "@/shared/components/composition/row/DefaultControlRow";
@@ -73,7 +73,7 @@ const ManageEventsControls: React.FC<ManageEventsControlsProps> = ({
   return (
     <div className={`${styles.controlsSection} ${className}`}>
       <DefaultControlRow gap={"1rem"} className={styles.customRow}>
-        <AdminEventsSearchInput value={searchQuery} onChange={onSearchChange} />
+        <AdminSearchInput value={searchQuery} onChange={onSearchChange} placeholder="Buscar eventos..." />
 
         <div className={styles.toggleSection}>
           <ToggleGroup

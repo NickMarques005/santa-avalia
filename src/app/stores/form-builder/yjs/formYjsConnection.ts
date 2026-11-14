@@ -1,6 +1,6 @@
 import * as Y from "yjs";
 import { WebsocketProvider } from "y-websocket";
-import { IndexeddbPersistence } from "y-indexeddb";
+import * as decoding from "lib0/decoding";
 import { getSectionsYMap } from "./formYjsSchema";
 
 /**
@@ -15,11 +15,33 @@ export interface FormYjsConnection {
   userId: string;
   doc: Y.Doc;
   provider: WebsocketProvider;
-  indexeddb: IndexeddbPersistence;
+  /** Época da instância do doc no servidor (recebida antes do sync) — ver `MESSAGE_DOC_EPOCH`. */
+  epoch: string | null;
   undoManager: Y.UndoManager;
 }
 
 let activeConnection: FormYjsConnection | null = null;
+
+/** Espelha `MESSAGE_DOC_EPOCH` do backend (`resources/yjs/formYjsDoc.ts`). */
+const MESSAGE_DOC_EPOCH = 10;
+
+const resetListeners = new Set<() => void>();
+const canEditListeners = new Set<(canEdit: boolean) => void>();
+
+/** O servidor diz, na conexão, se este usuário pode editar a estrutura (`canManageResources`) — sem isso, edições são descartadas lá. */
+export function onFormYjsCanEdit(listener: (canEdit: boolean) => void): () => void {
+  canEditListeners.add(listener);
+  return () => canEditListeners.delete(listener);
+}
+
+/**
+ * Avisado quando a conexão ativa foi descartada porque o servidor recriou o doc (época nova) — quem é dono do ciclo
+ * de vida (`FormBuilderYjsProvider`) reconecta com um Y.Doc limpo.
+ */
+export function onFormYjsReset(listener: () => void): () => void {
+  resetListeners.add(listener);
+  return () => resetListeners.delete(listener);
+}
 
 /**
  * Deriva a URL do servidor y-websocket a partir do mesmo host da API REST
@@ -48,7 +70,36 @@ export function connectFormYjs(formId: string, userId: string): FormYjsConnectio
   const provider = new WebsocketProvider(wsBaseUrl, formId, doc, {
     connect: true,
   });
-  const indexeddb = new IndexeddbPersistence(`form-builder-${formId}`, doc);
+
+  // Cada hidratação do Mongo no servidor cria itens Yjs novos. Mesclar um Y.Doc local de outra instância (reconexão
+  // após o servidor reciclar o doc) deixa as edições locais apontando para itens que o servidor não tem: elas ficam
+  // pendentes lá e nunca são gravadas (era o "rascunho igual ao publicado" da revisão). Época mudou ⇒ Y.Doc novo.
+  provider.messageHandlers[MESSAGE_DOC_EPOCH] = (_encoder, decoder) => {
+    const epoch = decoding.readVarString(decoder);
+    const canEdit = decoding.hasContent(decoder) ? decoding.readVarUint(decoder) === 1 : true;
+    const connection = activeConnection;
+    if (!connection || connection.provider !== provider) return;
+    canEditListeners.forEach((listener) => listener(canEdit));
+    if (connection.epoch === null || connection.epoch === epoch) {
+      connection.epoch = epoch;
+      return;
+    }
+    console.warn(`[FormYjs] Doc recriado no servidor — reconectando com estado limpo. room="${formId}"`);
+    // Fora do handler: destruir o provider dentro do processamento da própria mensagem.
+    setTimeout(() => {
+      if (activeConnection !== connection) return;
+      disconnectFormYjs();
+      resetListeners.forEach((listener) => listener());
+    });
+  };
+
+  // O Y.Doc ficava também no IndexedDB (y-indexeddb), que ressuscitava itens de sessões antigas — removido; apaga a
+  // cópia que já existir no navegador.
+  try {
+    indexedDB.deleteDatabase(`form-builder-${formId}`);
+  } catch {
+    // sem IndexedDB (modo privado restrito etc.) — nada a limpar
+  }
 
   console.log(`[FormYjs] Conectando: room="${formId}" em ${wsBaseUrl}/${formId}`);
   provider.on("status", ({ status }: { status: string }) => {
@@ -77,7 +128,7 @@ export function connectFormYjs(formId: string, userId: string): FormYjsConnectio
     captureTimeout: 0,
   });
 
-  activeConnection = { formId, userId, doc, provider, indexeddb, undoManager };
+  activeConnection = { formId, userId, doc, provider, epoch: null, undoManager };
   return activeConnection;
 }
 
@@ -85,7 +136,6 @@ export function disconnectFormYjs(): void {
   if (!activeConnection) return;
   activeConnection.undoManager.destroy();
   activeConnection.provider.destroy();
-  activeConnection.indexeddb.destroy();
   activeConnection.doc.destroy();
   activeConnection = null;
 }

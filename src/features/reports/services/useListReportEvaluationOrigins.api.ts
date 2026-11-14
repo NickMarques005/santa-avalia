@@ -10,7 +10,6 @@ import type { PaginatedResult } from "@/shared/types/api/pagination.types";
 export interface ReportEvaluationOrigin {
   id: string;
   status: string;
-  round: number;
   projectName: string | null;
   evaluatorName: string | null;
   formTitle: string | null;

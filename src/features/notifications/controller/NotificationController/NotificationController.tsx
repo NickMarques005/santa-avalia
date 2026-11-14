@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type RefObject } from "react";
+import { useFallbackAnchorRef } from "@/shared/hooks/ui/popover/useFallbackAnchorRef";
 import { useNotificationsService } from "@/features/notifications/hooks/useNotificationsService";
 import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
 import UserNotificationsPopover from "../../components/UserNotificationsPopover";
@@ -13,6 +14,8 @@ interface NotificationControllerProps {
   isOpen: boolean;
   onClose: () => void;
   triggerRef?: RefObject<HTMLElement | null>;
+  /** Âncora quando o sino não está na tela (header mobile esconde) — em geral o avatar. */
+  fallbackTriggerRef?: RefObject<HTMLElement | null>;
   placement?: Placement;
   style?: CSSProperties;
 }
@@ -21,9 +24,12 @@ const NotificationController = ({
   isOpen,
   onClose,
   triggerRef,
+  fallbackTriggerRef,
   placement,
   style,
 }: NotificationControllerProps) => {
+  const anchorRef = useFallbackAnchorRef(triggerRef, fallbackTriggerRef);
+
   const { unreadCount } = useNotifications();
 
   // Dois eixos de filtro independentes — estado vive aqui, não no componente de UI
@@ -74,7 +80,7 @@ const NotificationController = ({
     <UserNotificationsPopover
       isOpen={isOpen}
       onClose={onClose}
-      triggerRef={triggerRef}
+      triggerRef={anchorRef}
       placement={placement}
       style={style}
       notifications={notifications}

@@ -29,7 +29,7 @@ const LegalDocumentPage: FC<{ documentKey: LegalDocumentKey }> = ({ documentKey 
             Versão {doc.version} · em vigor desde {formatLegalDate(doc.effectiveDate)}
           </p>
           {LEGAL_IS_DRAFT && (
-            <InfoMessage
+            <InfoMessage dismissible={false}
               variant="warning"
               compact
               title="Versão preliminar"

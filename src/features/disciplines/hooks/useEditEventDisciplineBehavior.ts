@@ -2,7 +2,10 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
-import { useUpdateEventDiscipline } from "@/features/disciplines/services/useUpdateEventDiscipline.api";
+import {
+  useUpdateEventDiscipline,
+  type UpdateEventDisciplineDto,
+} from "@/features/disciplines/services/useUpdateEventDiscipline.api";
 import type { EditDisciplineItem } from "@/features/events/types/edit/discipline/discipline.types";
 import {
   editDisciplineFormSchema,
@@ -17,6 +20,11 @@ export interface UseEditEventDisciplineBehaviorParams {
   eventId: string | null;
   discipline: EditDisciplineItem;
   onDone: () => void;
+  /** Outro dono (ex.: apresentação) — sem isso, salva no evento `eventId`. */
+  target?: {
+    update: (disciplineId: string, payload: UpdateEventDisciplineDto) => Promise<unknown>;
+    isSubmitting: boolean;
+  };
 }
 
 // Edição de 1 disciplina já existente no evento. Criação de novas
@@ -25,6 +33,7 @@ export function useEditEventDisciplineBehavior({
   eventId,
   discipline,
   onDone,
+  target,
 }: UseEditEventDisciplineBehaviorParams) {
   const { success, error } = useRequestToast();
   const updateMutation = useUpdateEventDiscipline();
@@ -58,12 +67,9 @@ export function useEditEventDisciplineBehavior({
   }, [discipline.id, discipline.updatedAt]);
 
   const submit = async (values: EditDisciplineFormValues) => {
-    if (!eventId) return;
+    if (!eventId && !target) return;
     try {
-      await updateMutation.mutateAsync({
-        eventId,
-        disciplineId: discipline.id,
-        payload: {
+      const payload: UpdateEventDisciplineDto = {
           name: values.name.trim(),
           description: values.description?.trim() || undefined,
           // normaliza null -> undefined na saída (o form aceita null pra
@@ -76,8 +82,9 @@ export function useEditEventDisciplineBehavior({
           })),
           avatarUrl: values.avatarUrl ?? undefined,
           image: values.image,
-        },
-      });
+      };
+      if (target) await target.update(discipline.id, payload);
+      else await updateMutation.mutateAsync({ eventId: eventId!, disciplineId: discipline.id, payload });
       success(`As alterações em ${values.name.trim()} foram salvas`, "Disciplina atualizada com sucesso");
       onDone();
     } catch (e) {
@@ -87,7 +94,7 @@ export function useEditEventDisciplineBehavior({
 
   return {
     methods,
-    isSubmitting: updateMutation.isPending,
+    isSubmitting: target ? target.isSubmitting : updateMutation.isPending,
     submit,
   };
 }

@@ -46,7 +46,7 @@ const CurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
   isLoading,
   videoSrc,
 }) => {
-  const { isTabletDown, isLaptopDown } = useResponsive();
+  const { isTabletDown, isTabletLargeDown, isLaptopDown } = useResponsive();
   const reduceMotion = useReducedMotion();
   const metrics = useLiveHeaderMetrics(event);
   const [expanded, setExpanded] = useState(false);
@@ -174,6 +174,7 @@ const CurrentEventLiveHeader: React.FC<CurrentEventLiveHeaderProps> = ({
                   <LiveHeaderActions
                     event={event}
                     className={styles.actionsBelowCapsule}
+                    stackedBack={isTabletLargeDown}
                   />
                 </div>
               </LiveHeaderCollapse>

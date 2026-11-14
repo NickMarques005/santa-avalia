@@ -76,6 +76,15 @@ export const ADMIN_ENDPOINTS = {
   LIST_LOGS: "admin/logs",
   GET_LOG_SUMMARY: "admin/logs/summary",
 
+  // Painel — /admin/dashboard
+  GET_DASHBOARD_STATS: "admin/dashboard/stats",
+  GET_DASHBOARD_EVALUATIONS_TIMELINE: "admin/dashboard/evaluations-timeline",
+  GET_DASHBOARD_USER_ACTIVITY: "admin/dashboard/user-activity",
+  GET_DASHBOARD_FORMS_ACTIVITY: "admin/dashboard/forms-activity",
+  GET_DASHBOARD_PENDING_PROJECTS: "admin/dashboard/pending-projects",
+  GET_DASHBOARD_EVENTS_ATTENTION: "admin/dashboard/events-attention",
+  GET_DASHBOARD_REPORTS_OVERVIEW: "admin/dashboard/reports-overview",
+
   // Sistema — /admin/system
   GET_SYSTEM_HEALTH: "admin/system/health",
 
@@ -180,6 +189,8 @@ export const EVENT_ENDPOINTS = {
     `events/${id}/live/projects/${projectId}/sessions`,
   LIVE_ACTIVE_EVALUATIONS: (id: string) => `events/${id}/live/active-evaluations`, // GET ?limit
   LIVE_ALERTS: (id: string) => `events/${id}/live/alerts`, // GET (só gestor)
+  POST_EVENT: (id: string) => `events/${id}/post-event`, // GET — resultado por papel, engajamento, participação
+  POST_EVENT_PROJECTS: (id: string) => `events/${id}/post-event/projects`, // GET ?search&coverage&page&pageSize (gestão)
   // Ciclo de vida manual (Fase 2) — a permissão é canPublish (live: permissions.canManageLifecycle). O estado
   // (`GET events/:id/lifecycle`) já vem na casca do live (`EventLiveData.lifecycle`), sem endpoint próprio aqui.
   START_EVENT: (id: string) => `events/${id}/start`,
@@ -251,6 +262,11 @@ export const FORM_ENDPOINTS = {
   // GET — URL assinada de reprodução de um vídeo (definitivo) do form; `videoFile` = "<uuid>.mp4|mov"
   VIDEO_URL: (eventId: string, id: string, videoFile: string) => `events/${eventId}/forms/${id}/videos/${videoFile}/url`,
   UPDATE: (eventId: string, id: string) => `events/${eventId}/forms/${id}`,
+  // Revisão do form PUBLICADO (edição durante o evento): GET rascunho · POST abrir · PATCH pontuação/config · DELETE descartar
+  REVISION: (eventId: string, id: string) => `events/${eventId}/forms/${id}/revision`,
+  REVISION_DIFF: (eventId: string, id: string) => `events/${eventId}/forms/${id}/revision/diff`, // GET
+  REVISION_PAUSE_PREVIEW: (eventId: string, id: string) => `events/${eventId}/forms/${id}/revision/pause-preview`, // GET
+  REVISION_PUBLISH: (eventId: string, id: string) => `events/${eventId}/forms/${id}/revision/publish`, // POST
   DELETE: (eventId: string, id: string) => `events/${eventId}/forms/${id}`,
   DUPLICATE: (eventId: string, id: string) =>
     `events/${eventId}/forms/${id}/duplicate`, // POST
@@ -463,7 +479,7 @@ export const EVALUATION_ENDPOINTS = {
   OPEN_ASSIGNMENTS: (eventId: string) => `events/${eventId}/open-assignments`,
   // POST — cria a própria avaliação do vínculo aberto (idempotente: 201 nova / 200 já existente). Erros 403/409 com `code`.
   CLAIM_OPEN_ASSIGNMENT: (eventId: string, formAssignmentId: string) => `events/${eventId}/open-assignments/${formAssignmentId}/claim`,
-  // GET ?eventId&status&statuses(lista, vence status)&round&page&limit(máx 100) — sempre escopado ao próprio
+  // GET ?eventId&status&statuses(lista, vence status)&page&limit(máx 100) — sempre escopado ao próprio
   // avaliador. Itens trazem nomes/extras já resolvidos (eventName, eventEndAt, projectImageUrl, evaluatorAvatarUrl,
   // answeredCount/questionsTotal) e NUNCA as respostas.
   LIST_MINE: "evaluations/mine",
@@ -473,7 +489,7 @@ export const EVALUATION_ENDPOINTS = {
   OVERVIEW_BANNER: "evaluations/overview/banner", // GET — eventos em andamento / recém-encerrados / prestes a começar
   OVERVIEW_STATS: "evaluations/overview/stats", // GET ?period=7d|30d|semester|all — KPIs
   OVERVIEW_CHART: "evaluations/overview/chart", // GET ?period — séries (atividade/por evento/notas) + insights
-  // GET ?evaluatorId&projectId&formAssignmentId&status&round&page&limit(máx 100) — visão de
+  // GET ?evaluatorId&projectId&formAssignmentId&status&page&limit(máx 100) — visão de
   // gestão do evento (exige canManageEvaluations). Mesmos itens da lista acima.
   LIST_BY_EVENT: (eventId: string) => `events/${eventId}/evaluations`,
   // GET — bundle da tela de avaliar (avaliação + formulário + evento + projeto + vínculo + sessão + equipe + `edit`).
@@ -487,14 +503,16 @@ export const EVALUATION_ENDPOINTS = {
   ATTACHMENT: (id: string, attachmentId: string) => `evaluations/${id}/attachments/${attachmentId}`,
   ATTACHMENT_URL: (id: string, attachmentId: string) => `evaluations/${id}/attachments/${attachmentId}/url`,
   SUBMIT: (id: string) => `evaluations/${id}/submit`, // PATCH { answers, generalFeedback?, finalGrade? (só modo manual) }
-  NO_SHOW: (id: string) => `evaluations/${id}/no-show`, // PATCH (gestão)
+  NO_SHOW: (id: string) => `evaluations/${id}/no-show`, // PATCH (gestão ou o próprio avaliador)
+  NO_SHOW_UNDO: (id: string) => `evaluations/${id}/no-show/undo`, // PATCH (só o avaliador que marcou)
   LOCK: (id: string) => `evaluations/${id}/lock`, // PATCH (gestão)
   UNLOCK: (id: string) => `evaluations/${id}/unlock`, // PATCH (gestão) — reabre avaliação enviada/ausente
   DISCARD: (id: string) => `evaluations/${id}/discard`, // PATCH { reason? } (gestão)
   RESTORE_DISCARDED: (id: string) => `evaluations/${id}/restore-discarded`, // PATCH (gestão)
+  PUBLIC_FEEDBACK: (id: string) => `evaluations/${id}/public-feedback`, // PATCH { hidden } (gestão) — comentário na página pública
   // Consolidação (gestão): nota consolidada de 1 vínculo, resultado de 1 projeto e ranking do evento.
   CONSOLIDATED: (eventId: string, projectId: string, formAssignmentId: string) =>
-    `events/${eventId}/projects/${projectId}/form-assignments/${formAssignmentId}/consolidated`, // GET ?round
+    `events/${eventId}/projects/${projectId}/form-assignments/${formAssignmentId}/consolidated`,
   PROJECT_RESULT: (eventId: string, projectId: string) => `events/${eventId}/projects/${projectId}/result`,
   EVENT_RESULTS: (eventId: string) => `events/${eventId}/results`,
 };
@@ -630,6 +648,57 @@ export const PUBLIC_PROJECT_ENDPOINTS = {
   GET_BY_SLUG: (slug: string) => `public/projects/${encodeURIComponent(slug)}`, // GET — detalhe + canonicalSlug
 };
 
+export const PRESENTATION_ENDPOINTS = {
+  CREATE: "presentations", // POST
+  MY: "presentations/me", // GET ?search&status&page&limit
+  FORM_USAGE: (formId: string) => `presentations/form-usage/${formId}`, // GET — apresentações que usam cópias do form
+  DETAIL: (id: string) => `presentations/${id}`, // GET | PATCH | DELETE
+  START: (id: string) => `presentations/${id}/start`, // PATCH
+  FINISH: (id: string) => `presentations/${id}/finish`, // PATCH
+  TURN: (id: string) => `presentations/${id}/turn`, // PATCH { action: "release", projectId } | { action: "end" }
+  PARTICIPANTS: (id: string) => `presentations/${id}/participants`, // POST { userIds }
+  EVALUATIONS: (id: string) => `presentations/${id}/evaluations`, // GET (gestão: todas; participante: as próprias)
+  RESULTS: (id: string) => `presentations/${id}/results`, // GET (gestão: parcial ao vivo; participante: depois de encerrada)
+  RESULTS_EXPORT: (id: string) => `presentations/${id}/results/export`, // GET -> .xlsx (só gestão)
+  PARTICIPANT: (id: string, userId: string) => `presentations/${id}/participants/${userId}`, // DELETE
+  PROJECTS: (id: string) => `presentations/${id}/projects`, // GET | POST
+  PROJECT: (id: string, projectId: string) => `presentations/${id}/projects/${projectId}`, // PATCH | DELETE
+  PROJECT_TIMER: (id: string, projectId: string) => `presentations/${id}/projects/${projectId}/timer`, // PATCH { action: "start" | "pause" | "reset" }
+  PROJECT_FORMS: (id: string, projectId: string) => `presentations/${id}/projects/${projectId}/forms`, // POST { formId } (copia o form da biblioteca)
+  PROJECT_FORM: (id: string, projectId: string, formId: string) =>
+    `presentations/${id}/projects/${projectId}/forms/${formId}`, // DELETE
+  DISCIPLINES_BATCH: (id: string) => `presentations/${id}/disciplines/batch`, // POST { items } (mesmo DTO do evento)
+  DISCIPLINE: (id: string, disciplineId: string) => `presentations/${id}/disciplines/${disciplineId}`, // PATCH | DELETE
+  FORMS_SYNC: (id: string) => `presentations/${id}/forms/sync`, // POST { formIds? } — atualiza cópias desatualizadas (rascunho)
+  DISCIPLINE_PROJECTS: (id: string, disciplineId: string) => `presentations/${id}/disciplines/${disciplineId}/projects`, // PUT { projectIds }
+};
+
 export const PUBLIC_SEARCH_ENDPOINTS = {
   SEARCH: "public/search", // GET ?q&limit — eventos e projetos públicos (q >= 2 caracteres)
+};
+
+export const SEARCH_ENDPOINTS = {
+  SEARCH: "search", // GET ?q&types&limit — busca global do logado (eventos, projetos, formulários, relatórios; q >= 2)
+};
+
+// Convites de avaliador externo — gestão (evento: canManageEvaluations; apresentação: quem gerencia).
+export type ExternalInviteScope = { kind: "event"; eventId: string } | { kind: "presentation"; presentationId: string };
+const externalInvitesBase = (scope: ExternalInviteScope) =>
+  scope.kind === "event" ? `events/${scope.eventId}/external-invites` : `presentations/${scope.presentationId}/external-invites`;
+export const EXTERNAL_INVITE_ENDPOINTS = {
+  LIST: externalInvitesBase, // GET · POST (convidar)
+  TARGETS: (scope: ExternalInviteScope) => `${externalInvitesBase(scope)}/targets`, // GET — projetos × formulários convidáveis
+  REVOKE: (scope: ExternalInviteScope, inviteId: string) => `${externalInvitesBase(scope)}/${inviteId}/revoke`, // PATCH
+  REGENERATE: (scope: ExternalInviteScope, inviteId: string) => `${externalInvitesBase(scope)}/${inviteId}/regenerate`, // POST
+};
+
+// Avaliador externo (magic link) — público, o token é a credencial. Ver backend routes/public/evaluation.public.routes.ts.
+const externalTarget = (token: string, projectId: string, formId: string) =>
+  `public/evaluations/${encodeURIComponent(token)}/targets/${projectId}/${formId}`;
+export const PUBLIC_EVALUATION_ENDPOINTS = {
+  OVERVIEW: (token: string) => `public/evaluations/${encodeURIComponent(token)}`, // GET — quem, onde e a lista de alvos
+  TARGET: externalTarget, // GET (form + rascunho) · PATCH (autosave)
+  SUBMIT: (token: string, projectId: string, formId: string) => `${externalTarget(token, projectId, formId)}/submit`, // PATCH
+  FORM_VIDEO_URL: (token: string, projectId: string, formId: string, videoFile: string) =>
+    `${externalTarget(token, projectId, formId)}/form-videos/${encodeURIComponent(videoFile)}/url`, // GET
 };

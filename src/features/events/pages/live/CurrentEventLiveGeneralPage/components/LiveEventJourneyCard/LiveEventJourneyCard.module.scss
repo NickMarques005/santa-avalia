@@ -35,7 +35,7 @@
 }
 
 .lineDone {
-  background: #14b8a6;
+  background: $live-navy-400;
 }
 
 .lineHidden {
@@ -62,16 +62,16 @@
 }
 
 .state-done .node {
-  background: #14b8a6;
+  background: $live-navy-400;
 }
 
 .state-current .node {
   background: #ffffff;
-  border: 3px solid #14b8a6;
-  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.16);
+  border: 3px solid $live-navy-400;
+  box-shadow: 0 0 0 4px rgba($live-navy-400, 0.16);
 
   .nodeDot {
-    background: #14b8a6;
+    background: $live-navy-400;
   }
 }
 

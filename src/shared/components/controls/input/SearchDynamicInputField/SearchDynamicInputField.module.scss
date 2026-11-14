@@ -42,6 +42,31 @@
   box-shadow: 0 6px 18px rgba(11, 15, 20, 0.04);
 }
 
+.dark {
+  --search-text: #fff;
+  --search-muted: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  &:focus-within {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.32);
+    box-shadow: none;
+  }
+
+  .clearButton {
+    color: rgba(255, 255, 255, 0.7);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+  }
+}
+
 .xs {
   --local-font: #{$font-size-xs};
   gap: 0.5rem;
@@ -93,6 +118,7 @@
 
 .clearButton {
   background: transparent;
+  color: #999;
   border: none;
   cursor: pointer;
   padding: 6px;

@@ -14,7 +14,7 @@ export const NOTIFICATION_CATEGORY_CONFIG: Record<NotificationCategory, { title:
   },
   evaluation: {
     title: "Avaliações",
-    description: "Atribuições, avaliações pendentes, reabertura e novas rodadas.",
+    description: "Atribuições, avaliações pendentes e reabertura.",
   },
   results: {
     title: "Resultados e relatórios",

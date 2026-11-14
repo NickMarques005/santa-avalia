@@ -14,4 +14,7 @@ export interface HintMessageProps {
   icon?: IconType;
   iconSize?: number;
   className?: string;
+  /** "X" no canto direito — ligado por padrão. */
+  dismissible?: boolean;
+  onDismiss?: () => void;
 }

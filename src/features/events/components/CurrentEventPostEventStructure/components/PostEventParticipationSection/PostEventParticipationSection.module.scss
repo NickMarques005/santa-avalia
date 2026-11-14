@@ -1,0 +1,158 @@
+.summary {
+  font-size: 0.78rem;
+  color: #8a8f98;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+  border: 1px solid #ebe7e8;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: #fecdd3;
+    background: linear-gradient(180deg, #fffafa 0%, #ffffff 60%);
+  }
+
+  &:hover .arrow,
+  &:focus-visible .arrow {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(225, 29, 72, 0.35);
+    outline-offset: 2px;
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+
+  strong {
+    overflow: hidden;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #1f2329;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  span {
+    overflow: hidden;
+    font-size: 0.72rem;
+    color: #8a8f98;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.arrow {
+  flex-shrink: 0;
+  align-self: flex-start;
+  color: #e11d48;
+  opacity: 0;
+  transform: translate(-2px, 2px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #ebe7e8;
+}
+
+.grade {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-variant-numeric: tabular-nums;
+
+  small {
+    margin-right: 0.15rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #8a8f98;
+  }
+
+  strong {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1f2329;
+  }
+
+  em {
+    font-size: 0.72rem;
+    font-style: normal;
+    color: #8a8f98;
+  }
+}
+
+.gradeEmpty {
+  color: #c3c6cc !important;
+}
+
+.noScore {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #8a8f98;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+}
+
+.toggle {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e11d48;
+  cursor: pointer;
+}
+
+@include is-tablet-large-down {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include is-mobile-large-down {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

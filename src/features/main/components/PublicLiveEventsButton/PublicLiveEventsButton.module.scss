@@ -1,10 +1,45 @@
+// mesmo dot do LiveEventsSidebarWidget (vermelho + recorte no botão), um pouco menor
+.wrapper {
+  --dot-size: 8px;
+  --dot-gap: 2.5px;
+  --dot-x: 6px;
+  --dot-y: 6px;
+
+  position: relative;
+  display: inline-flex;
+}
+
+.dot {
+  position: absolute;
+  top: calc(var(--dot-y) - var(--dot-size) / 2);
+  right: calc(var(--dot-x) - var(--dot-size) / 2);
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: #ff3b52;
+  pointer-events: none;
+}
+
 .button {
+  --notch-r: calc(var(--dot-size) / 2 + var(--dot-gap));
+  --notch-bleed: 48px;
+
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  width: 40px;
   height: 40px;
-  padding: 0 14px;
+  padding: 0;
+  mask-image: radial-gradient(
+    circle at calc(100% - var(--notch-bleed) - var(--dot-x)) calc(var(--notch-bleed) + var(--dot-y)),
+    transparent calc(var(--notch-r) - 0.5px),
+    #000 calc(var(--notch-r) + 0.5px)
+  );
+  mask-size: calc(100% + var(--notch-bleed) * 2) calc(100% + var(--notch-bleed) * 2);
+  mask-position: calc(var(--notch-bleed) * -1) calc(var(--notch-bleed) * -1);
+  mask-repeat: no-repeat;
+  mask-clip: no-clip;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
   color: #fff;
@@ -12,7 +47,7 @@
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  background: linear-gradient(120deg, #e0303a 0%, #b4236f 48%, #4a3bb8 100%);
+  background: linear-gradient(120deg, #e0303a 0%, #b4236f 48%, #3b75b8 100%);
   background-size: 160% 100%;
   background-position: 0% 50%;
   box-shadow: 0 6px 18px rgba(180, 35, 111, 0.35);
@@ -23,8 +58,7 @@
 
   &:hover {
     background-position: 100% 50%;
-    box-shadow: 0 8px 22px rgba(74, 59, 184, 0.45);
-    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(59, 124, 184, 0.45);
   }
 
   &:focus-visible {
@@ -41,15 +75,6 @@
   }
 }
 
-.count {
-  min-width: 20px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
-  font-size: 0.75rem;
-  line-height: 20px;
-  text-align: center;
-}
 
 .popover {
   background: #fff;

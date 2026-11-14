@@ -42,6 +42,15 @@ export interface SystemServiceCheck {
   detail: string | null;
 }
 
+/** Uma amostra por minuto (última hora): latências em ms (`null` = fora do ar) e memória do Redis. */
+export interface SystemHealthSample {
+  at: string;
+  database: number | null;
+  redis: number | null;
+  storage: number | null;
+  redisUsedBytes: number | null;
+}
+
 export interface SystemQueueSnapshot {
   name: string;
   waiting: number;
@@ -71,6 +80,7 @@ export interface SystemHealth {
   };
   errors24h: number;
   warnings24h: number;
+  history: SystemHealthSample[];
 }
 
 export interface StorageFileItem {
@@ -82,6 +92,8 @@ export interface StorageFileItem {
   thumbnailUrl: string | null;
   // Versão maior (grade e painel de detalhes); a miniatura de 96 px fica pequena nesses tamanhos.
   previewUrl: string | null;
+  // Nome legível vindo do banco (título do relatório, nome original do anexo); só no Navegar.
+  label?: string | null;
 }
 
 export interface StorageGroupUsage {
@@ -142,6 +154,8 @@ export interface StorageFilesPage {
 export interface StorageFolderItem {
   prefix: string;
   name: string;
+  // Nome do evento/projeto/avaliação quando a pasta é o id dele.
+  label: string | null;
   objects: number;
   bytes: number;
 }
@@ -153,17 +167,22 @@ export interface StorageBrowseQuery extends Omit<StorageFilesQuery, "group"> {
 
 export interface StorageBrowseResult extends StorageFilesPage {
   prefix: string;
+  // Nome das pastas-id do caminho aberto, por prefixo (breadcrumb).
+  pathLabels: Record<string, string>;
   folders: StorageFolderItem[];
 }
 
-export interface StorageFileUsage {
-  source: string;
-  title: string;
+// Registro que cita o arquivo (evento, projeto, perfil, formulário…); a lista vem cortada em 20.
+export interface StorageUsagePlace {
+  type: string;
+  typeLabel: string;
+  id: string | null;
+  name: string | null;
 }
 
 export interface StorageFileUsages {
   total: number;
-  items: StorageFileUsage[];
+  places: StorageUsagePlace[];
 }
 
 export interface StorageDeleteResult {

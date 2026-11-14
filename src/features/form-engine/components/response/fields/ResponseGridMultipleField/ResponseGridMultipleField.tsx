@@ -56,7 +56,7 @@ const ResponseGridMultipleField: React.FC<ResponseGridMultipleFieldProps> = ({
                       name={`${questionId}-row-${rowIndex}`}
                       checked={isChecked}
                       onChange={() => handleCellChange(rowIndex, cellId)}
-                      disabled={readOnly}
+                      readOnly={readOnly}
                       size={18}
                       color={controlColor}
                     />

@@ -10,7 +10,7 @@ const DEFAULT_SIZE: Record<NonNullable<AvatarWrapProps["shape"]>, number> = {
   banner: 140,
 };
 
-const ROUNDED_RADIUS_RATIO = 0.12;
+const ROUNDED_RADIUS_RATIO = 0.18;
 
 const AvatarWrap: React.FC<AvatarWrapProps> = ({
   src,

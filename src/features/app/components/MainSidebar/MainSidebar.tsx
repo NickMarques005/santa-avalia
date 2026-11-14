@@ -53,7 +53,7 @@ const MainSidebar: React.FC<MainSidebarProps> = ({
 
         {/* Body com scroll controlado */}
         <div className={styles.body}>
-          <LiveEventsSidebar mode="full" />
+          <LiveEventsSidebar mode="full" allowExpand={false} />
 
           {/* Menu sem scroll */}
           <div className={styles.menuSection}>

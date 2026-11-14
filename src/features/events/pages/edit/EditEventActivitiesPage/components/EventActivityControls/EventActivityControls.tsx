@@ -6,6 +6,7 @@ import ToolbarRow from "@/shared/components/composition/toolbar/ToolbarRow";
 import ToolbarGroup from "@/shared/components/composition/toolbar/ToolbarGroup";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import HelpButton from "@/features/documentation/components/HelpButton";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
 import { FaCheck } from "react-icons/fa6";
@@ -92,6 +93,11 @@ const EventActivityControls: React.FC<EventActivityControlsProps> = ({
           >
             Atualizar
           </Button>
+
+          <HelpButton
+            slug="eventos/introducao/atividades"
+            ariaLabel="Ajuda sobre atividades do evento"
+          />
 
           <ActionDropdown
             iconOnly

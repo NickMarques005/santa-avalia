@@ -25,7 +25,7 @@ Depois de publicado, o evento avança sozinho no horário: de Agendado para Em a
 
 ## Dentro de um evento
 
-A equipe acessa, conforme suas permissões: visão geral (checklist, jornada e próxima ação), recursos (projetos, disciplinas, formulários, vínculos de avaliação e relatórios), informações, sessões, membros, tarefas, atividades, configurações e gestão (publicar, duplicar, arquivar e excluir). Com o evento em andamento, o painel principal é o acompanhamento ao vivo.
+A equipe acessa, conforme suas permissões: visão geral (checklist, jornada e próxima ação), recursos (projetos, disciplinas, formulários, vínculos de avaliação e relatórios), informações, sessões, membros, tarefas, atividades, configurações e gestão (publicar, duplicar, arquivar e excluir). Com o evento em andamento, o painel principal é o acompanhamento ao vivo. Veja [Editor do Evento](/documentacao/eventos/editor) e [Recursos do Evento](/documentacao/eventos/recursos).
 
 ## Próximos passos
 

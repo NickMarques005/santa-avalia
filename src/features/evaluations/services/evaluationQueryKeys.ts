@@ -11,8 +11,8 @@ export const eventEvaluationsKey = (eventId: string, params?: Record<string, unk
 
 export const openAssignmentsKey = (eventId: string) => ["events", eventId, "open-assignments"] as const;
 
-export const consolidatedKey = (eventId: string, projectId: string, formAssignmentId: string, round?: number) =>
-  ["events", eventId, "projects", projectId, "consolidated", formAssignmentId, round ?? "effective"] as const;
+export const consolidatedKey = (eventId: string, projectId: string, formAssignmentId: string) =>
+  ["events", eventId, "projects", projectId, "consolidated", formAssignmentId] as const;
 
 export const projectResultKey = (eventId: string, projectId: string) => ["events", eventId, "projects", projectId, "result"] as const;
 

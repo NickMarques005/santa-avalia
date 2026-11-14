@@ -6,11 +6,15 @@ export type ConsolidationMethod = "simpleMean" | "weightedMean";
 
 export type EvaluationGradeMode = "calculated" | "manual" | "none";
 
-// 1 avaliação concluída do vínculo/round — substitui a lista separada de avaliações + a lista de outliers.
+// 1 avaliação concluída do vínculo — substitui a lista separada de avaliações + a lista de outliers.
 export interface ConsolidatedEntry {
   evaluationId: string;
+  // Id do User, ou `external:<inviteId>` para avaliador externo (magic link).
   evaluatorId: string;
   evaluatorName: string | null;
+  isExternal?: boolean;
+  // Avaliou por convite (magic link) com a própria conta — selo "Convidado".
+  isInvited?: boolean;
   // Nota na escala do formulário e em percentual (0–100); null = concluída sem nota (formulário sem nota).
   grade: number | null;
   percentage: number | null;
@@ -25,28 +29,18 @@ export interface ConsolidatedEntry {
   discardedAt: string | null;
   // Comentário geral que o avaliador deixou ao enviar.
   generalFeedback: string | null;
+  // Gestão escondeu o comentário da página pública do projeto (a nota continua).
+  publicFeedbackHidden: boolean;
   submittedAt: string | null;
 }
 
-export interface ConsolidatedRound {
-  round: number;
-  // Concluídas (descartadas incluídas) e válidas (com nota e não descartadas) do round.
-  completed: number;
-  valid: number;
-}
-
-// GET /events/:eventId/projects/:projectId/form-assignments/:faId/consolidated[?round=]
+// GET /events/:eventId/projects/:projectId/form-assignments/:faId/consolidated
 export interface ConsolidatedResult {
   contextType: Extract<EvaluationContextType, "event">;
   formAssignmentId: string;
   formId: string;
   formTitle: string | null;
   projectId: string;
-  // Round exibido e o que ENTRA no resultado do projeto (o último com avaliação válida).
-  round: number;
-  effectiveRound: number | null;
-  countsForProject: boolean;
-  rounds: ConsolidatedRound[];
   gradeMode: EvaluationGradeMode;
   maxScore: number;
   // Média consolidada na escala do formulário / em percentual — `null` sem avaliação válida (nunca 0).
@@ -75,7 +69,6 @@ export interface ProjectResultFormScore {
   formAssignmentId: string;
   formId: string;
   formTitle: string | null;
-  round: number;
   // Peso aplicado (0–100), renormalizado entre os formulários COM nota — soma 100.
   relativeWeight: number;
   maxScore: number;

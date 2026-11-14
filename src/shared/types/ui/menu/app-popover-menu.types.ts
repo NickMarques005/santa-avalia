@@ -7,6 +7,7 @@ export interface AppMenuOption {
   external?: boolean; // se é link externo
   target?: "_self" | "_blank";
   allowedRoles?: string[];
+  adminAreaOnly?: boolean; // só aparece no menu aberto dentro do admin
   description?: string; // subtítulo / tooltip
   meta?: Record<string, unknown>; // espaço para dados extras
 }

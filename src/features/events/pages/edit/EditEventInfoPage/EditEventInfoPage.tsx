@@ -65,7 +65,7 @@ const EditEventInfoPage: React.FC = () => {
 
       <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>
         {currentEventData.isArchived && (
-          <InfoMessage
+          <InfoMessage dismissible={false}
             variant="warning"
             title="Evento arquivado"
             description="Este evento está arquivado e somente leitura — desarquive em Gestão para voltar a editar as informações."

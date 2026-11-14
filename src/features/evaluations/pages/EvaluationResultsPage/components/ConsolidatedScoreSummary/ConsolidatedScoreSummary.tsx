@@ -84,14 +84,10 @@ const ConsolidatedScoreSummary: React.FC<ConsolidatedScoreSummaryProps> = ({ res
         )}
       </div>
 
-      {!noGrade && !result.countsForProject && (
+      {!noGrade && !hasFinalGrade(result.finalGrade) && (
         <div className={styles.outlierNotice}>
           <LuTriangleAlert size={14} />
-          <span>
-            {result.effectiveRound === null
-              ? "Nenhuma avaliação com nota ainda: este vínculo não entra na nota do projeto."
-              : `Esta rodada não conta para a nota do projeto (vale a rodada ${result.effectiveRound}).`}
-          </span>
+          <span>Nenhuma avaliação com nota ainda: este vínculo não entra na nota do projeto.</span>
         </div>
       )}
 

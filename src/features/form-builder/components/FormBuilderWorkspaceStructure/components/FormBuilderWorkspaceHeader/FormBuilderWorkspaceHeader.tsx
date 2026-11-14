@@ -32,10 +32,11 @@ import SaveAndVersionStatus from "@/features/form-builder/components/SaveAndVers
 import { useFormBuilderSaveStatus } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { useAppNavigation } from "@/shared/hooks/navigation/nav-types/useAppNavigation";
 import { MdSend } from "react-icons/md";
-import { LuUndo2, LuRedo2, LuPalette, LuEye, LuArrowLeft, LuCheck } from "react-icons/lu";
+import { LuUndo2, LuRedo2, LuPalette, LuEye, LuArrowLeft, LuCheck, LuCircleHelp } from "react-icons/lu";
+import HelpDrawer from "@/features/documentation/components/HelpDrawer";
 
 const FormBuilderWorkspaceHeader: FC = () => {
-  const { isMobileLargeDown, isLaptopDown } = useResponsive();
+  const { isMobileLargeDown, isTabletDown, isLaptopDown } = useResponsive();
   const { navigateToFormBuilder } = useAppNavigation();
   const { status: saveStatus, lastSavedAt: lastSavedAtLabel } =
     useFormBuilderSaveStatus();
@@ -48,6 +49,7 @@ const FormBuilderWorkspaceHeader: FC = () => {
   // Contexto de scoring
   const { isEnabled: scoringEnabled } = useBuilderScoring();
   const [formTitle, setFormTitle] = useState("Formulário sem título");
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
 
   // Espaço disponível pro título crescer — TitleCustomInput mede o texto em
   // px e cresce até esse limite. O ref é reaproveitado entre o slot desktop
@@ -109,10 +111,9 @@ const FormBuilderWorkspaceHeader: FC = () => {
   const dropdownOptions = useMemo(() => {
     const options = [...formBuilderActionDropdownOptions];
 
-    if (isMobileLargeDown) {
-      // Em telas is-mobile-large-down, tema e preview saem dos botões do
-      // header e entram no dropdown — abre espaço pras ações de
-      // undo/redo/publicar sem precisar quebrar o header em coluna.
+    if (isTabletDown) {
+      // Do tablet pra baixo, tema e preview saem dos botões do header e entram
+      // no dropdown — sobra espaço pro título sem ele encostar em desfazer/refazer.
       options.unshift(themeActionOption, previewActionOption);
     }
 
@@ -146,7 +147,7 @@ const FormBuilderWorkspaceHeader: FC = () => {
     }
 
     return options;
-  }, [scoringEnabled, currentForm?.type, isMobileLargeDown]);
+  }, [scoringEnabled, currentForm?.type, isTabletDown]);
 
   return (
     <header className={styles.header}>
@@ -179,7 +180,7 @@ const FormBuilderWorkspaceHeader: FC = () => {
                   onChange={onTitleChange}
                   onBlur={onTitleBlur}
                   placeholder="Nome do formulário"
-                  minWidth={160}
+                  minWidth={Math.min(160, titleMaxWidth)}
                   maxWidth={titleMaxWidth}
                 />
               </MuiTooltip>
@@ -225,7 +226,7 @@ const FormBuilderWorkspaceHeader: FC = () => {
                 scheme={"neutral"}
                 radius="circle"
               />
-              {!isMobileLargeDown && (
+              {!isTabletDown && (
                 <>
                   <IconToggleButton
                     icon={LuPalette}
@@ -245,6 +246,25 @@ const FormBuilderWorkspaceHeader: FC = () => {
                     variant={"ghost"}
                     scheme={"neutral"}
                     radius="circle"
+                  />
+                </>
+              )}
+              {!isMobileLargeDown && (
+                <>
+                  <IconToggleButton
+                    icon={LuCircleHelp}
+                    iconSize={22}
+                    ariaLabel="Ajuda sobre o form builder"
+                    title="Ajuda"
+                    onClick={() => setIsHelpOpen(true)}
+                    variant={"ghost"}
+                    scheme={"neutral"}
+                    radius="circle"
+                  />
+                  <HelpDrawer
+                    open={isHelpOpen}
+                    onClose={() => setIsHelpOpen(false)}
+                    slug="form-builder/construindo"
                   />
                 </>
               )}

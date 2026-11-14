@@ -5,12 +5,13 @@ import AdminManageHeader from "@/features/admin/components/AdminManageHeader";
 import { FaCalendarDays } from "react-icons/fa6";
 import ManageEventsControls from "./components/ManageEventsControls";
 import AdminEventsViewRenderer from "@/features/admin/components/AdminEventsViewRenderer";
+import NoAdminEventsFoundFallback from "@/features/admin/components/NoAdminEventsFoundFallback";
 import useAdminEventBehavior from "./hooks/useAdminEventBehavior";
 import useAdminEventSelection from "./hooks/useAdminEventSelection";
 import useAdminEventManagementActions from "./hooks/useAdminEventManagementActions";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
 import { textHighlight } from "@/shared/utils/string/textHighlight";
-import { LuCirclePlay, LuFileText, LuTrash2 } from "react-icons/lu";
+import { LuArchive, LuArchiveRestore, LuCirclePlay, LuFileText, LuTrash2 } from "react-icons/lu";
 import {
   ADMIN_EVENT_LIFECYCLE_CATEGORIES,
   ADMIN_EVENT_STATUS_CATEGORIES,
@@ -46,8 +47,12 @@ const ManageEventsPage: React.FC = () => {
     handleCardAction,
     archivingId,
     archivingIds,
-    handleBulkArchive,
-    handleBulkUnarchive,
+    archivePanel,
+    handleConfirmArchive,
+    bulkArchivePanel,
+    handleOpenBulkArchive,
+    handleOpenBulkUnarchive,
+    handleConfirmBulkArchive,
     trashPanel,
     trashingId,
     handleConfirmTrash,
@@ -75,6 +80,10 @@ const ManageEventsPage: React.FC = () => {
   const viewMode = viewToggleControls.selected ?? "grid";
   const bulkCount = eventSelection.selection.count;
   const trashTargetName = trashPanel.payload?.name ?? "este evento";
+  const archiveTargetName = archivePanel.payload?.event.name ?? "este evento";
+  const isArchiving = archivePanel.payload?.action !== "unarchive";
+  const isBulkArchiving = bulkArchivePanel.payload !== "unarchive";
+  const bulkLabel = bulkCount === 1 ? "1 evento" : `${bulkCount} eventos`;
 
   return (
     <>
@@ -107,16 +116,8 @@ const ManageEventsPage: React.FC = () => {
               selectionCount={bulkCount}
               onEnterSelectionMode={eventSelection.enterSelectionMode}
               onExitSelectionMode={eventSelection.exitSelectionMode}
-              onBulkArchive={() =>
-                handleBulkArchive(
-                  Array.from(eventSelection.selection.selectedIds),
-                )
-              }
-              onBulkUnarchive={() =>
-                handleBulkUnarchive(
-                  Array.from(eventSelection.selection.selectedIds),
-                )
-              }
+              onBulkArchive={handleOpenBulkArchive}
+              onBulkUnarchive={handleOpenBulkUnarchive}
               onBulkTrash={handleOpenBulkTrash}
             />
 
@@ -133,6 +134,13 @@ const ManageEventsPage: React.FC = () => {
               pendingIds={pendingIds}
               onToggleSelect={eventSelection.selection.toggle}
               onAction={handleCardAction}
+              emptyComponent={
+                <NoAdminEventsFoundFallback
+                  mode="manage"
+                  isFilterActive={filters.isFilterActive}
+                  onClearFilters={filters.resetFilters}
+                />
+              }
             />
           </div>
         </div>
@@ -171,6 +179,44 @@ const ManageEventsPage: React.FC = () => {
         cancelText="Cancelar"
         danger
         icon={LuTrash2}
+        iconSize={32}
+      />
+
+      <ConfirmationFloatingPanel
+        isOpen={archivePanel.isOpen}
+        onClose={archivePanel.close}
+        onConfirm={handleConfirmArchive}
+        title={isArchiving ? "Arquivar evento" : "Desarquivar evento"}
+        description={textHighlight(
+          isArchiving
+            ? `Arquivar "${archiveTargetName}"? O evento fica somente leitura e sai das listagens ativas até ser desarquivado.`
+            : `Desarquivar "${archiveTargetName}"? O evento volta às listagens ativas e pode ser editado de novo.`,
+          [archiveTargetName],
+        )}
+        confirmText={isArchiving ? "Arquivar" : "Desarquivar"}
+        cancelText="Cancelar"
+        icon={isArchiving ? LuArchive : LuArchiveRestore}
+        iconSize={32}
+      />
+
+      <ConfirmationFloatingPanel
+        isOpen={bulkArchivePanel.isOpen}
+        onClose={bulkArchivePanel.close}
+        onConfirm={() =>
+          handleConfirmBulkArchive(
+            Array.from(eventSelection.selection.selectedIds),
+          )
+        }
+        title={isBulkArchiving ? "Arquivar eventos selecionados" : "Desarquivar eventos selecionados"}
+        description={textHighlight(
+          isBulkArchiving
+            ? `Arquivar ${bulkLabel}? Eles ficam somente leitura e saem das listagens ativas até serem desarquivados.`
+            : `Desarquivar ${bulkLabel}? Eles voltam às listagens ativas e podem ser editados de novo.`,
+          [bulkLabel],
+        )}
+        confirmText={isBulkArchiving ? `Arquivar ${bulkLabel}` : `Desarquivar ${bulkLabel}`}
+        cancelText="Cancelar"
+        icon={isBulkArchiving ? LuArchive : LuArchiveRestore}
         iconSize={32}
       />
     </>

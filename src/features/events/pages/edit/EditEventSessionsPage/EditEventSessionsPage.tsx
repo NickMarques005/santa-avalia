@@ -264,7 +264,7 @@ const EditEventSessionsPage: React.FC = () => {
 
     return (
       <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>
-        <AlertMessage
+        <AlertMessage dismissible={false}
           variant="danger"
           title="Não foi possível carregar as sessões"
           description={
@@ -326,13 +326,13 @@ const EditEventSessionsPage: React.FC = () => {
             </StatCardGrid>
 
             {isClosed ? (
-              <InfoMessage
+              <InfoMessage dismissible={false}
                 title={`Evento ${endedLabel}`}
                 description="As sessões ficam somente para consulta depois do fim do evento: nome, vínculos e horários não podem mais ser alterados, e o status de cada sessão é Encerrada."
               />
             ) : (
               isStarted && (
-                <InfoMessage
+                <InfoMessage dismissible={false}
                   title="Evento em andamento"
                   description="Os vínculos entre sessões, projetos e formulários estão travados desde o início do evento. Nome, descrição e local de cada sessão ainda podem ser editados."
                 />

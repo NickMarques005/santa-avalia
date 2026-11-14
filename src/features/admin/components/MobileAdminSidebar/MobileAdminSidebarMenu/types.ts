@@ -5,5 +5,5 @@ import { Location } from "react-router-dom";
 export interface MobileAdminSidebarMenuProps {
   menuItems: SidebarMenuItem[];
   userRole?: UserRole;
-  adminLocation: Location<any>;
+  adminLocation: Location;
 }

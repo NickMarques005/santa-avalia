@@ -1,7 +1,8 @@
+import MarkupText from "@shared/components/display/text/MarkupText";
 import React from "react";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import styles from "./NotificationCard.module.scss";
-import { NotificationStructure } from "@/features/notifications/types/notification.types";
+import type { NotificationSectionItem } from "../types";
 import {
   FaArrowsRotate,
   FaBell,
@@ -53,8 +54,8 @@ const FALLBACK: NotificationTypeConfig = {
 };
 
 interface NotificationCardProps {
-  notification: NotificationStructure;
-  onClick?: (n: NotificationStructure) => void;
+  notification: NotificationSectionItem;
+  onClick?: (n: NotificationSectionItem) => void;
 }
 
 const NotificationCard: React.FC<NotificationCardProps> = ({
@@ -110,7 +111,7 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
         </div>
         <div className={styles.messageContainer}>
           <span className={styles.title}>{title}</span>
-          <p className={styles.message}>{message}</p>
+          <p className={styles.message}><MarkupText message={message ?? ""} /></p>
         </div>
       </div>
     </div>

@@ -7,6 +7,7 @@ import {
   ValidationResult,
   validateFormScoring,
   findManualQuestionsWithoutRubric,
+  findAutoQuestionsWithoutPoints,
   calculateScoringStats,
 } from "@/shared/lib/scoring/validation";
 
@@ -71,6 +72,16 @@ export function validateFormForPublish(form: Form): ValidationResult {
     if (missingRubric.length > 0) {
       errors.push(
         `${missingRubric.length} pergunta(s) com pontuação manual sem rubrica configurada.`,
+      );
+    }
+
+    // Regra de publicação: pergunta automática de escolha/grade sem nenhum ponto nas opções/células sempre daria 0.
+    const withoutPoints = findAutoQuestionsWithoutPoints(sections);
+    if (withoutPoints.length > 0) {
+      errors.push(
+        `${withoutPoints.length} pergunta(s) com pontuação automática sem pontos nas opções/células: ${withoutPoints
+          .map((q) => `"${q.questionText || "sem título"}"`)
+          .join(", ")}.`,
       );
     }
   } else {

@@ -53,6 +53,8 @@ export interface EventLivePermissions {
   // Bloquear/desbloquear, marcar não compareceu e abrir a avaliação de terceiros — o `canManageEvaluations` que o
   // backend exige nessas rotas (`canManageResources` sozinho não basta).
   canManageEvaluations: boolean;
+  // Duplicar o evento (o `canEditEvent` de `POST /events/:id/duplicate`).
+  canEditEvent: boolean;
 }
 
 export interface EventLiveDashboardStats {

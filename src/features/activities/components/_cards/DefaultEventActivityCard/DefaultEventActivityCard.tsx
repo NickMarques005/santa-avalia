@@ -15,8 +15,8 @@ import { eventActivityScopeLabelMap } from "@/features/activities/constants/even
 import { resolveActivityAvatar } from "@/features/activities/constants/activity-avatar.helpers";
 import { getInitials } from "@/shared/utils/string/getInitials";
 import ActivityIconWrap from "@/features/activities/components/ActivityIconWrap";
-import ActivityMessage from "@/features/activities/components/ActivityMessage";
-import { stripActivityMarkup } from "@/features/activities/helpers/activityMarkup.helpers";
+import MarkupText from "@shared/components/display/text/MarkupText";
+import { stripInlineMarkup } from "@shared/utils/string/inlineMarkup";
 
 const SEVERITY_ICON_MAP: Record<string, IconType> = {
   critical: FaCircleExclamation,
@@ -97,8 +97,8 @@ const DefaultEventActivityCard: React.FC<DefaultEventActivityCardProps> = ({
 
           <div className={styles.mainContent}>
             <div className={styles.titleRow}>
-              <span className={styles.title} title={stripActivityMarkup(activity.message)}>
-                {activity.message ? <ActivityMessage message={activity.message} /> : kindLabel}
+              <span className={styles.title} title={stripInlineMarkup(activity.message)}>
+                {activity.message ? <MarkupText message={activity.message} /> : kindLabel}
               </span>
               <div className={styles.badgesDataRow}>
                 <div className={styles.badges}>

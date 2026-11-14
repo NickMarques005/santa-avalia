@@ -10,7 +10,7 @@ import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper
 import CheckboxRow from "@/shared/components/controls/toggle/checkbox/CheckboxRow";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import BaseList from "@/shared/components/display/list/BaseList";
-import ResourceToolbar from "@/features/events/components/shared/ResourceToolbar";
+import ResourceToolbar from "@/shared/components/composition/toolbar/ResourceToolbar";
 import useDebouncedValue from "@/shared/hooks/time/delay/useDebounceValue";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";

@@ -106,22 +106,6 @@
   z-index: 6;
 }
 
-.archivedBadge {
-  position: absolute;
-  bottom: 8px;
-  left: 8px;
-  z-index: 5;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
-  border-radius: 20px;
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(4px);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-}
 
 .selectionCheckbox {
   position: absolute;
@@ -215,19 +199,6 @@
   flex-shrink: 0;
 }
 
-.progressRow {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: #2563eb;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  padding: 4px 8px;
-  border-radius: 8px;
-  width: fit-content;
-}
 
 .updatedAtRow {
   display: inline-flex;

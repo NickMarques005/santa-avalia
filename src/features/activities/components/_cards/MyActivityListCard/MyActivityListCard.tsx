@@ -4,7 +4,8 @@ import styles from "./MyActivityListCard.module.scss";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { TbAlertCircle, TbAlertTriangle } from "react-icons/tb";
-import { LuExternalLink, LuCheck, LuUserRound, LuUser } from "react-icons/lu";
+import { LuExternalLink, LuCheck, LuUserRound } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import {
   activityDefaultColorTint,
   activityEntityColorMap,
@@ -14,7 +15,7 @@ import useIsTouchDevice from "@/shared/hooks/ui/useIsTouchDevice";
 import { MyActivityListCardProps } from "../activity-card.types";
 import images from "@/shared/utils/ui/images/images";
 import { resolveActivityAvatar } from "@/features/activities/constants/activity-avatar.helpers";
-import ActivityMessage from "@/features/activities/components/ActivityMessage";
+import MarkupText from "@shared/components/display/text/MarkupText";
 
 type ActionValue = "open_resource" | "mark_read" | "open_profile";
 
@@ -67,7 +68,7 @@ const MyActivityListCard = ({
               </span>
             )
           ) : avatarInfo.kind === "account" ? (
-            <LuUser size={18} className={styles.accountIcon} />
+            <FaRegUser size={18} className={styles.accountIcon} />
           ) : (
             <img
               src={images.generic_images.logo.santaavalia_icon_outline_black}
@@ -79,7 +80,7 @@ const MyActivityListCard = ({
 
         <div className={styles.content}>
           <div className={styles.topLine}>
-            <p className={styles.message}><ActivityMessage message={activity.message} /></p>
+            <p className={styles.message}><MarkupText message={activity.message} /></p>
           </div>
 
           <div className={styles.bottomLine}>

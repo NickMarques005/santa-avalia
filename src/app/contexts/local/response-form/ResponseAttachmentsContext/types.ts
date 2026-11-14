@@ -14,5 +14,7 @@ export interface ResponseAttachmentsContextValue {
 export interface ResponseAttachmentsProviderProps {
   evaluationId: string;
   attachments: EvaluationAttachment[];
+  /** Revisão de avaliação enviada: remover não apaga no servidor (o novo envio poda o que ficar sem referência). */
+  keepOnRemove?: boolean;
   children: ReactNode;
 }

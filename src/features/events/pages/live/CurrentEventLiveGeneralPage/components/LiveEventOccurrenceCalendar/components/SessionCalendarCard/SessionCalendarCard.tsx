@@ -115,7 +115,7 @@ const SessionCalendarCard: React.FC<SessionCalendarCardProps> = ({
               name: evaluator.name,
               avatar: evaluator.avatarUrl,
             }))}
-            variant="light"
+            scheme="light"
             size={20}
             maxVisible={3}
             hasLabel={false}

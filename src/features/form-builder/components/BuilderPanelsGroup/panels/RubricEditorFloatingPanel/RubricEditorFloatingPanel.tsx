@@ -218,7 +218,7 @@ const RubricEditorFloatingPanel: React.FC<RubricEditorFloatingPanelProps> = ({
             <>
               {/* Erros de consistência entre as faixas e a nota da questão */}
               {validationErrors.length > 0 && (
-                <InfoMessage
+                <InfoMessage dismissible={false}
                   description={validationErrors.join(" ")}
                   variant="error"
                   hasIcon

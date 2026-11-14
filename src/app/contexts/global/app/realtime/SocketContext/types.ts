@@ -1,3 +1,4 @@
+import type { PresentationProjectTimer } from "@/features/presentations/types/presentation.types";
 import type { NotificationData } from "@/features/notifications/types/notification.types";
 import type { EventSocketUpdatePayload } from "@/features/events/types/event.update.types";
 import type { EventPresenceUpdatePayload } from "@/features/events/types/event.presence.types";
@@ -46,6 +47,9 @@ export interface ServerToClientEvents {
   // Relatórios — status de geração na room report:{reportId}
   // (progress/RDN-reports-backend-requests.md §7).
   "report:update": (payload: ReportSocketUpdatePayload) => void;
+  // Apresentação (room presentation:{id}): cronômetro de um projeto e mudanças de vez/início/encerramento.
+  "presentation:timer": (payload: PresentationTimerSocketPayload) => void;
+  "presentation:changed": (payload: PresentationChangedSocketPayload) => void;
 
   // Eventos em andamento do usuário — aviso (sem dados) de que a lista de "ao vivo" mudou; o cliente
   // refaz GET /events/me/live. Chega na sala pessoal `live-events_{userId}` (subscribeLiveEvents).
@@ -81,6 +85,8 @@ export interface ClientToServerEvents {
   // Relatórios — entra/sai da room report:{reportId}
   subscribeReport: (reportId: string) => void;
   unsubscribeReport: (reportId: string) => void;
+  subscribePresentation: (presentationId: string) => void;
+  unsubscribePresentation: (presentationId: string) => void;
 
   // Eventos em andamento — entra na sala pessoal; sem `userId`: a sala vem da sessão autenticada do socket.
   subscribeLiveEvents: () => void;
@@ -105,6 +111,18 @@ export interface FormBuilderStatsUpdatePayload {
 // progress/PROGRESS.md §24): nunca carrega downloadUrl — nem null. O
 // cliente sempre busca o link em GET /reports/:id/download depois de ver
 // status "ready"/"persisted" aqui.
+export interface PresentationTimerSocketPayload {
+  presentationId: string;
+  projectId: string;
+  timer: PresentationProjectTimer | null;
+}
+
+export interface PresentationChangedSocketPayload {
+  presentationId: string;
+  // "evaluation": alguém começou/enviou uma avaliação (status e progresso dos projetos mudaram).
+  reason: "turn" | "lifecycle" | "evaluation";
+}
+
 export interface ReportSocketUpdatePayload {
   reportId: string;
   status: ReportStatus;

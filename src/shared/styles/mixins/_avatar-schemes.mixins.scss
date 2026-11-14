@@ -1,0 +1,358 @@
+@use "sass:map";
+@use "../tokens/color-schemes.tokens" as *;
+
+// Temas de avatar — fonte única para AvatarWrap (avatar avulso) e AvatarGroup (avatares sobrepostos).
+// Cada tema é um par scheme × variant (mesma ideia do Button); todo scheme tem filled, glass e outline.
+// Os schemes vêm da paleta do Button (primary/neutral/white/admin), dos schemes fora dela
+// (sunset/berry/lagoon) e dos que nasceram no AvatarGroup (gray/light/dark/ocean) — qualquer um vale nos
+// dois componentes.
+//
+// Regras dos variants:
+//   filled  → preenchimento sólido/gradiente.
+//   glass   → fundo translúcido + blur. No AvatarGroup, avatares sobrepostos deixam o de trás transparecer.
+//   outline → borda colorida sobre fundo opaco (branco nos claros, escuro nos escuros) — não transparent
+//             como no Button, porque o avatar costuma ficar sobreposto a outro elemento. Exceção: white,
+//             feito para fundos escuros/coloridos.
+//
+// Chaves de cada tema (só bg/color/border são obrigatórias; o resto cai no default):
+//   bg, color, shadow     → preenchimento do fallback (sem foto)
+//   border, backdrop      → borda e blur do avatar avulso (AvatarWrap)
+//   ring, ring-shadow     → anel que separa os avatares sobrepostos (AvatarGroup)
+//   extra-*               → bolinha "+N" do AvatarGroup
+//   label                 → texto "N membros" do AvatarGroup
+
+$avatar-scheme-defaults: (
+  shadow: none,
+  backdrop: none,
+  ring: #ffffff,
+  ring-shadow: none,
+  extra-bg: #ffffff,
+  extra-color: #1f2937,
+  extra-shadow: none,
+  extra-weight: 700,
+  label: #333333,
+);
+
+$avatar-glass-blur: blur(6px);
+
+// Partes que se repetem entre os variants dos schemes escuros.
+$avatar-dark-group: (
+  ring: #2a2a2e,
+  extra-bg: #3a3b40,
+  extra-color: #f1f2f4,
+  label: #d8dade,
+);
+
+$avatar-ocean-group: (
+  ring: #0c3d68,
+  ring-shadow: 0 2px 6px rgba(4, 8, 24, 0.35),
+  extra-bg: linear-gradient(145deg, #0f4a7a 0%, #07244f 100%),
+  extra-color: #e6fbff,
+  extra-shadow: (inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.14)),
+  extra-weight: 600,
+  label: #d9f6fb,
+);
+
+$avatar-schemes: (
+  "primary": (
+    filled: (
+      bg: $btn-primary-filled-bg,
+      color: $btn-primary-filled-color,
+      border: $btn-primary-filled-border,
+      ring: #ffdada,
+      extra-color: #e03030,
+      label: #b71c1c,
+    ),
+    glass: (
+      bg: $btn-primary-glass-bg,
+      color: $btn-primary-glass-color,
+      border: $btn-primary-glass-border,
+      backdrop: $avatar-glass-blur,
+      extra-color: #e03030,
+      label: #b71c1c,
+    ),
+    outline: (
+      bg: #ffffff,
+      color: $btn-primary-outline-color,
+      border: $btn-primary-outline-border,
+      ring: #ffdada,
+      extra-color: #e03030,
+      label: #b71c1c,
+    ),
+  ),
+  "neutral": (
+    filled: (
+      bg: $btn-neutral-filled-bg,
+      color: $btn-neutral-filled-color,
+      border: $btn-neutral-filled-border,
+    ),
+    glass: (
+      bg: $btn-neutral-glass-bg,
+      color: $btn-neutral-glass-color,
+      border: $btn-neutral-glass-border,
+      backdrop: $avatar-glass-blur,
+    ),
+    outline: (
+      bg: #ffffff,
+      color: $btn-neutral-outline-color,
+      border: $btn-neutral-outline-border,
+      ring: #d1d5db,
+    ),
+  ),
+  "white": (
+    filled: (
+      bg: $btn-white-filled-bg,
+      color: $btn-white-filled-color,
+      border: $btn-white-filled-border,
+      ring: #d1d5db,
+      extra-bg: #f3f4f6,
+    ),
+    glass: (
+      bg: $btn-white-glass-bg,
+      color: $btn-white-glass-color,
+      border: $btn-white-glass-border,
+      backdrop: $avatar-glass-blur,
+      ring: rgba(255, 255, 255, 0.4),
+      label: #ffffff,
+    ),
+    // Para fundos escuros/coloridos: o fundo do próprio container aparece por dentro da borda.
+    outline: (
+      bg: $btn-white-outline-bg,
+      color: $btn-white-outline-color,
+      border: $btn-white-outline-border,
+      ring: rgba(255, 255, 255, 0.4),
+      label: #ffffff,
+    ),
+  ),
+  "admin": (
+    filled: (
+      bg: $btn-admin-filled-bg,
+      color: $btn-admin-filled-color,
+      border: $btn-admin-filled-border,
+      ring: #d7e3ff,
+      extra-color: #483ed6,
+      label: #3c48a8,
+    ),
+    glass: (
+      bg: $btn-admin-glass-bg,
+      color: $btn-admin-glass-color,
+      border: $btn-admin-glass-border,
+      backdrop: $avatar-glass-blur,
+      extra-color: #483ed6,
+      label: #3c48a8,
+    ),
+    outline: (
+      bg: #ffffff,
+      color: $btn-admin-outline-color,
+      border: $btn-admin-outline-border,
+      ring: #d7e3ff,
+      extra-color: #483ed6,
+      label: #3c48a8,
+    ),
+  ),
+  // Gradiente radial coral/vermelho com vinheta (ProjectDetailHeader, DisciplineDetailHeader, FormDetailHeader).
+  "sunset": (
+    filled: (
+      bg: $scheme-sunset-filled-bg,
+      color: $scheme-sunset-filled-color,
+      border: $scheme-sunset-filled-border,
+      extra-color: #c8384a,
+    ),
+    glass: (
+      bg: $scheme-sunset-glass-bg,
+      color: $scheme-sunset-glass-color,
+      border: $scheme-sunset-glass-border,
+      backdrop: $avatar-glass-blur,
+      extra-color: #c8384a,
+    ),
+    outline: (
+      bg: #ffffff,
+      color: $scheme-sunset-glass-color,
+      border: 1.5px solid rgba(235, 77, 90, 0.45),
+      ring: #fbe3e6,
+      extra-color: #c8384a,
+    ),
+  ),
+  // Gradiente framboesa/vinho do bloco "conector" de FormAssignmentDetailHeader.
+  "berry": (
+    filled: (
+      bg: $scheme-berry-filled-bg,
+      color: $scheme-berry-filled-color,
+      border: $scheme-berry-filled-border,
+      extra-color: #c8264f,
+    ),
+    glass: (
+      bg: $scheme-berry-glass-bg,
+      color: $scheme-berry-glass-color,
+      border: $scheme-berry-glass-border,
+      backdrop: $avatar-glass-blur,
+      extra-color: #c8264f,
+    ),
+    outline: (
+      bg: #ffffff,
+      color: $scheme-berry-glass-color,
+      border: 1.5px solid rgba(200, 38, 79, 0.45),
+      ring: #f8dfe6,
+      extra-color: #c8264f,
+    ),
+  ),
+  // Gradiente teal/cyan do Evento em Andamento (LiveEventProjectCard, LiveProjectDetailHeader).
+  "lagoon": (
+    filled: (
+      bg: $scheme-lagoon-filled-bg,
+      color: $scheme-lagoon-filled-color,
+      border: $scheme-lagoon-filled-border,
+      extra-color: #167690,
+    ),
+    glass: (
+      bg: $scheme-lagoon-glass-bg,
+      color: $scheme-lagoon-glass-color,
+      border: $scheme-lagoon-glass-border,
+      backdrop: $avatar-glass-blur,
+      extra-color: #167690,
+    ),
+    outline: (
+      bg: #ffffff,
+      color: $scheme-lagoon-glass-color,
+      border: 1.5px solid rgba(30, 131, 185, 0.45),
+      ring: #d8eef6,
+      extra-color: #167690,
+    ),
+  ),
+  // Avatar cinza — filled tem borda branca, pensado pra capas/fundos coloridos ou escuros (padrão do
+  // AvatarGroup); glass e outline são a versão discreta para fundos claros (listas, linhas de card).
+  "gray": (
+    filled: (
+      bg: #bbbbbb,
+      color: #ffffff,
+      border: 2px solid #ffffff,
+      extra-color: rgb(80, 24, 24),
+    ),
+    glass: (
+      bg: rgba(156, 163, 175, 0.08),
+      color: #6b7280,
+      border: 1px solid rgba(107, 114, 128, 0.2),
+      backdrop: $avatar-glass-blur,
+      ring: #e5e7eb,
+      extra-bg: #f3f4f6,
+      extra-color: #4b5563,
+      label: #6b7280,
+    ),
+    outline: (
+      bg: #ffffff,
+      color: #6b7280,
+      border: 1.5px solid #c4c8cf,
+      ring: #e5e7eb,
+      extra-bg: #f3f4f6,
+      extra-color: #4b5563,
+      label: #6b7280,
+    ),
+  ),
+  // Avatar branco com ícone/texto escuro — pensado pra fundos claros (corpo de card, células de tabela),
+  // onde a borda branca do gray perde contraste.
+  "light": (
+    filled: (
+      bg: #ffffff,
+      color: #888888,
+      border: 2px solid #e4e6ea,
+      ring: #e4e6ea,
+      extra-bg: #eef0f3,
+      extra-color: #55585f,
+      label: #666b74,
+    ),
+    glass: (
+      bg: rgba(255, 255, 255, 0.65),
+      color: #6b7280,
+      border: 1px solid rgba(228, 230, 234, 0.9),
+      backdrop: $avatar-glass-blur,
+      shadow: 0 1px 2px rgba(16, 24, 40, 0.06),
+      ring: #e4e6ea,
+      extra-bg: #eef0f3,
+      extra-color: #55585f,
+      label: #666b74,
+    ),
+    outline: (
+      bg: #ffffff,
+      color: #666b74,
+      border: 1.5px solid #d1d5db,
+      ring: #e4e6ea,
+      extra-bg: #eef0f3,
+      extra-color: #55585f,
+      label: #666b74,
+    ),
+  ),
+  // Avatar escuro com ícone/texto claro — fundos/temas escuros (painéis, overlays dark).
+  "dark": (
+    filled: map.merge(
+      $avatar-dark-group,
+      (
+        bg: #55585f,
+        color: #ffffff,
+        border: 2px solid #2a2a2e,
+      )
+    ),
+    glass: map.merge(
+      $avatar-dark-group,
+      (
+        bg: rgba(42, 42, 46, 0.55),
+        color: #f1f2f4,
+        border: 1px solid rgba(255, 255, 255, 0.14),
+        backdrop: $avatar-glass-blur,
+      )
+    ),
+    outline: map.merge(
+      $avatar-dark-group,
+      (
+        bg: #2a2a2e,
+        color: #f1f2f4,
+        border: 1.5px solid #6b6e76,
+      )
+    ),
+  ),
+  // Azul-oceano — fundo de oceano do LiveEventsSidebarWidget. O filled usa cores opacas (sem alpha) para
+  // que a sobreposição dos avatares não deixe um transparecer no outro; o glass abre mão disso de propósito.
+  "ocean": (
+    filled: map.merge(
+      $avatar-ocean-group,
+      (
+        bg: linear-gradient(145deg, #2a8fb0 0%, #12507f 55%, #0a2f5c 100%),
+        color: #d9f6fb,
+        shadow: (inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.14)),
+        border: 2px solid #0c3d68,
+      )
+    ),
+    glass: map.merge(
+      $avatar-ocean-group,
+      (
+        bg: rgba(42, 143, 176, 0.22),
+        color: #d9f6fb,
+        border: 1px solid rgba(217, 246, 251, 0.25),
+        backdrop: $avatar-glass-blur,
+      )
+    ),
+    outline: map.merge(
+      $avatar-ocean-group,
+      (
+        bg: #0a2f5c,
+        color: #d9f6fb,
+        border: 1.5px solid #2a8fb0,
+      )
+    ),
+  ),
+);
+
+// Gera `.scheme-X.variant-Y { --avatar-*: … }` para todos os temas. Incluir na raiz do .module.scss do
+// componente; ele aplica `styles["scheme-X"]` + `styles["variant-Y"]` e consome as variáveis.
+@mixin avatar-scheme-classes {
+  @each $scheme, $variants in $avatar-schemes {
+    @each $variant, $theme in $variants {
+      $t: map.merge($avatar-scheme-defaults, $theme);
+
+      .scheme-#{$scheme}.variant-#{$variant} {
+        @each $key, $value in $t {
+          --avatar-#{$key}: #{$value};
+        }
+      }
+    }
+  }
+}

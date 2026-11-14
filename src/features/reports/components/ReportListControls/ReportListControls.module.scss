@@ -53,6 +53,14 @@
   margin-left: auto;
 }
 
-.mobileCta > * {
+// CTA ocupa o resto; ações de ícone (ex.: ajuda) ficam no tamanho natural
+.mobileCta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mobileCta > :last-child {
+  flex: 1;
   width: 100%;
 }

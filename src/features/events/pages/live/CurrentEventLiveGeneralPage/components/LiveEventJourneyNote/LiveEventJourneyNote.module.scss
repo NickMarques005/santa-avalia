@@ -17,11 +17,11 @@
 }
 
 .tone-start {
-  --tone: #14b8a6;
-  --tone-text: #0f766e;
-  --tone-bg-from: #f1fcfa;
-  --tone-bg-to: #dcf5f1;
-  --tone-border: #bdeee6;
+  --tone: $live-navy-400;
+  --tone-text: $live-navy-500;
+  --tone-bg-from: $live-navy-50;
+  --tone-bg-to: $live-navy-100;
+  --tone-border: $live-navy-200;
 }
 
 .tone-ending {

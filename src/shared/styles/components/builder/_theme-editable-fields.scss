@@ -851,3 +851,12 @@
 .theme-yellow .theme-field-icon-color {
   color: #eab308 !important;
 }
+
+// Autofill do navegador (quando ignora autocomplete="off", comum em e-mail): sem o fundo azul/amarelo — o atraso
+// enorme na transição mantém o fundo original do campo; o texto segue a cor normal.
+.theme-input-focus:-webkit-autofill,
+.theme-input-focus:-webkit-autofill:hover,
+.theme-input-focus:-webkit-autofill:focus {
+  transition: background-color 9999s ease-out 0s;
+  -webkit-text-fill-color: currentColor;
+}

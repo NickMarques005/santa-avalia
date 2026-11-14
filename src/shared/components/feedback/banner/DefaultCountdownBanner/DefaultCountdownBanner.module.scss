@@ -1,281 +1,229 @@
-.countdownBanner {
-  margin-top: 1.75rem;
+// Container query: o banner reage à largura da seção (sidebar aberta/fechada),
+// não à da janela.
+.root {
+  container-type: inline-size;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+// Cada tom define só o acento; fundo, borda e brilhos derivam dele.
+.banner {
+  --cb-accent: #c31432;
+  --cb-ink: #2b0f1a;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25%;
+  min-height: 148px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--cb-accent) 16%, #f1e6ea);
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--cb-accent) 9%, transparent) 0%, transparent 55%),
+    radial-gradient(70% 120% at 78% 100%, color-mix(in srgb, var(--cb-accent) 7%, transparent) 0%, transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #fdfafb 100%);
+  box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--cb-accent) 45%, transparent);
+}
+
+.tone-neutral {
+  --cb-accent: #64748b;
+}
+
+.tone-brand {
+  --cb-accent: #c31432;
+}
+
+.tone-live {
+  --cb-accent: #ea580c;
+}
+
+.tone-warning {
+  --cb-accent: #b45309;
+}
+
+.tone-closed {
+  --cb-accent: #7c3aed;
+}
+
+.tone-success {
+  --cb-accent: #15803d;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1.6rem 2rem;
-  border-radius: 20px;
-  background: linear-gradient(135deg, rgb(177, 112, 157) 0%, rgb(204, 77, 87) 100%);
-  box-shadow:
-    0 12px 40px rgba(195, 20, 40, 0.25),
-    0 4px 12px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  position: relative;
-  overflow: hidden;
-  overflow-x: hidden;
   flex-wrap: wrap;
-}
-
-.countdownBanner::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 50%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 100%);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.bannerInfo {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  position: relative;
-  z-index: 2;
-  flex: 0 1 auto;
+  gap: 1.25rem 2rem;
   min-width: 0;
+  padding: 1.5rem 1.75rem;
 }
 
-.bannerIconContainer {
-  width: clamp(40px, 6.5vw, 62px);
-  height: clamp(40px, 6.5vw, 62px);
-  min-width: 40px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 100%);
-  backdrop-filter: blur(6px);
-  border: 2px solid rgba(255, 255, 255, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 3;
-  flex: 0 0 auto;
-
-  span {
-    width: 50%;
-    height: 50%;
-  }
-
-  span svg {
-    width: 100%;
-    height: 100%;
-  }
-}
-
-.bannerTextContainer {
+.text {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
   min-width: 0;
-  flex: 1 1 auto;
-  overflow: hidden;
+  flex: 1 1 260px;
 }
 
-.bannerTitle {
-  font-size: clamp(0.95rem, 2.0vw, 1.1rem);
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
   font-weight: 700;
-  color: #ffffff;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  letter-spacing: 0.9px;
-  line-height: 1.15;
+  color: var(--cb-accent);
+  background: color-mix(in srgb, var(--cb-accent) 10%, #ffffff);
+}
+
+.title {
   margin: 0;
-  position: relative;
-  z-index: 3;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: normal;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--cb-ink);
 }
 
-.countdownGrid {
+.description {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #6b5a62;
+}
+
+.countdown {
   display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  position: relative;
-  z-index: 2;
-  justify-content: flex-end;
-  min-width: 0;
-  flex: 1 1 auto;
+  align-items: flex-start;
+  gap: 0.375rem;
+  flex: 0 0 auto;
 }
 
-.timeUnit {
-  position: relative;
+.unit {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  padding: 1.1rem 0.8rem;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease;
-
-  flex: 0 1 80px;
-  min-width: 56px;
-  max-width: 120px;
+  gap: 0.25rem;
+  min-width: 4rem;
+  padding: 0.625rem 0.5rem 0.5rem;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--cb-accent) 14%, #eee5e9);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 2px rgba(43, 15, 26, 0.04);
 }
 
-.timeUnit:hover {
-  transform: translateY(-6px) scale(1.03);
-}
-
-.timeValue {
-  font-size: clamp(1.6rem, 6vw, 2.4rem);
-  font-weight: 900;
-  color: #ffffff;
+.unitValue {
+  font-size: 1.75rem;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -1px;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--cb-accent);
 }
 
-.timeLabel {
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.95);
+.unitLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  color: #8a7880;
 }
 
-.mobileSequence {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: nowrap;
+.separator {
+  align-self: center;
+  margin-top: -1.1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--cb-accent) 35%, #d8cbd1);
 }
 
-.mobileSegment {
+.illustration {
+  position: relative;
   display: flex;
   align-items: flex-end;
-  gap: 0.15rem;
-  min-width: 34px;
-}
-
-.mobileValue {
-  font-size: 1.1rem;
-  font-weight: 900;
-  color: #fff;
-  line-height: 1;
-  letter-spacing: -0.6px;
-}
-
-.mobileLabel {
-  line-height: 1;
-  font-size: 1rem;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.9);
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  background: radial-gradient(90% 90% at 70% 60%, color-mix(in srgb, var(--cb-accent) 12%, transparent) 0%, transparent 70%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
 
 }
 
-@include is-tablet-large-down {
-  .countdownBanner {
-    flex-direction: column;
+.illustrationArt {
+  position: absolute;
+  inset: 0.75rem 0 0 0;
+  background:
+    var(--cb-illustration) right bottom / contain no-repeat,
+    var(--cb-accent);
+  background-blend-mode: hard-light;
+  mask: var(--cb-illustration) right bottom / contain no-repeat;
+  opacity: 0.85;
+  transition: opacity 0.4s ease;
+}
+
+.illustrationFallback {
+  width: 70%;
+  height: 70%;
+  margin: auto;
+  color: var(--cb-accent);
+  opacity: 0.08;
+  transform: rotate(-12deg);
+}
+
+// Estreito: o contador desce pra baixo do texto (flex-wrap) e a ilustração encolhe.
+@container (max-width: 720px) {
+  .banner {
+    grid-template-columns: minmax(0, 1fr) 22%;
   }
 
-  .bannerInfo {
-    align-self: flex-start;
+  .content {
+    padding: 1.25rem;
   }
 
-  .countdownGrid {
-    align-self: flex-end;
+  .title {
+    font-size: 1.2rem;
+  }
+
+  .unit {
+    min-width: 3.25rem;
+  }
+
+  .unitValue {
+    font-size: 1.4rem;
   }
 }
 
-@include is-tablet-small-down {
-  .countdownBanner {
-    align-items: stretch;
-    gap: 1rem;
-    padding: 1rem 1rem;
-    border-radius: 16px;
+// Celular: ilustração vira só um fundo atrás do conteúdo, e o contador ocupa a largura.
+@container (max-width: 480px) {
+  .banner {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .bannerInfo {
-    justify-content: center;
+  .illustration {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 40%;
+    opacity: 0.35;
   }
 
-  .countdownGrid {
-    justify-content: center;
-  }
-
-  .bannerIconContainer {
-    width: 48px;
-    height: 48px;
-  }
-
-  .timeUnit {
-    flex: 0 1 70px;
-    padding: 1rem 0.6rem;
-    border-radius: 12px;
-    min-width: 56px;
-  }
-
-  .timeValue {
-    font-size: clamp(1.6rem, 6vw, 2.0rem);
-  }
-
-  .timeLabel {
-    font-size: 0.8rem;
-  }
-}
-
-@include is-mobile-large-down {
-
-  .bannerInfo {
-    align-self: auto;
-  }
-
-  .countdownGrid {
-    align-self: auto;
-  }
-
-  .countdownGrid {
-    flex-direction: column;
-  }
-
-  .timeUnit {
-    flex: 1;
+  .countdown {
     width: 100%;
-    max-width: 100%;
-    flex-direction: row;
-    align-items: flex-end;
-
+    justify-content: space-between;
   }
 
-  .mobileValue {
-    font-size: 1.5rem;
+  .unit {
+    flex: 1;
+    min-width: 0;
   }
 
-  .mobileSegment {
-    min-width: 28px;
-  }
-}
-
-@include is-mobile-medium-down {
-  .mobileValue {
-    font-size: 1.25rem;
-  }
-
-  .bannerTitle {
-    font-size: 0.88rem;
-    letter-spacing: 0.5px;
-    line-height: 1.05;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-  }
-
-  .bannerIconContainer {
-    width: 36px;
-    height: 36px;
+  .separator {
+    display: none;
   }
 }

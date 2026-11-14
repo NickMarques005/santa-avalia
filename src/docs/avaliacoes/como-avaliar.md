@@ -22,6 +22,13 @@ A edição é bloqueada quando você já enviou a avaliação; o organizador a *
 
 Integrantes do grupo de um projeto não podem avaliá-lo (conflito de interesse).
 
+## O grupo não compareceu
+
+Se o grupo do projeto não veio apresentar, marque na própria avaliação: antes de começar a responder aparece o aviso **O grupo não compareceu?** no topo; depois, a opção fica no menu **Opções** do cabeçalho (e no menu da sua avaliação nas listas).
+
+- Só a **sua** avaliação é encerrada; a organização é avisada e decide pelos outros avaliadores.
+- Se o grupo chegar, use **O grupo chegou? Voltar a avaliar** até o fim da sessão. Depois disso (ou se foi a organização que marcou), só a organização desfaz.
+
 ## Prazos e lembretes
 
 Você recebe lembretes 24 horas e 1 hora antes do início, aviso quando a sessão de um projeto abre, aviso cerca de 30 minutos antes do fim do evento (se houver avaliação pendente) e um lembrete diário de pendências. O organizador pode desligar alguns desses avisos.

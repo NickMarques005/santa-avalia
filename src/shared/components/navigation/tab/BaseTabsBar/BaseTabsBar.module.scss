@@ -59,6 +59,32 @@
   align-items: center;
 }
 
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  background: rgba(0, 0, 0, 0.055);
+  color: #7a7a7a;
+}
+
+.tabButton.active .count {
+  background: rgba(214, 40, 40, 0.12);
+  color: #d62828;
+}
+
+.light .tabButton .count,
+.dark .tabButton .count {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
 .tabButton.active {
   color: #d62828;
 }

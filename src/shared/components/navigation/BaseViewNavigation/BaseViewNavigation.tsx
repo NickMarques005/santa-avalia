@@ -68,6 +68,7 @@ const BaseViewNavigation = <VT extends string>({
   backLabel,
   enableOverflowHidden = true,
   useAbsolutePositioning = true,
+  onExitComplete,
 }: BaseViewNavigationProps<VT>) => {
   const internalNav = useInternalNavigation<VT>();
 
@@ -105,7 +106,7 @@ const BaseViewNavigation = <VT extends string>({
         overflow: enableOverflowHidden ? 'hidden' : 'visible',
       }}
     >
-      <AnimatePresence mode={navAnimation} initial={false}>
+      <AnimatePresence mode={navAnimation} initial={false} onExitComplete={onExitComplete}>
         <motion.div
           key={String(resolvedCurrentView)}
           initial={variants.initial}

@@ -76,7 +76,7 @@ const ResponseCheckboxesField: React.FC<ResponseCheckboxesFieldProps> = ({
                   name={questionId}
                   checked={isChecked}
                   onChange={() => handleOptionToggle(option.id)}
-                  disabled={readOnly}
+                  readOnly={readOnly}
                   size={20}
                   color={controlColor}
                 />
@@ -103,7 +103,7 @@ const ResponseCheckboxesField: React.FC<ResponseCheckboxesFieldProps> = ({
                 name={questionId}
                 checked={isOtherChecked}
                 onChange={handleOtherToggle}
-                disabled={readOnly}
+                readOnly={readOnly}
                 size={20}
                 color={controlColor}
               />

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import clsx from "clsx";
-import { LuUser } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
 import { getPresenceAvatarColor } from "@/shared/utils/ui/colors/getPresenceAvatarColor";
 import styles from "./ObjectPresenceBadge.module.scss";
@@ -46,7 +46,7 @@ const ObjectPresenceBadge = <
               <AvatarWrap
                 src={actor.avatar}
                 alt={actor.name}
-                icon={LuUser}
+                icon={FaRegUser}
                 shape="circle"
                 size={22}
                 color={color}

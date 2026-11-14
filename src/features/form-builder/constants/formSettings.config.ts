@@ -110,6 +110,8 @@ export const FORM_SETTINGS_CONFIG: SettingSection[] = [{
     min: 1,
     max: 1000,
     step: 1,
+    // A média está na escala da nota: muda junto, na mesma proporção.
+    rescaleSettingKeys: ["evaluation.averageScore"],
     showWhen: {
       settingKey: "evaluation.scoringMode",
       value: ["enabled"],
@@ -118,16 +120,14 @@ export const FORM_SETTINGS_CONFIG: SettingSection[] = [{
   }, {
     id: "set-average-score",
     title: "Definir nota média",
-    description: "Define a nota considerada como média (usada para classificar notas abaixo/acima da média)",
+    description: "Define a nota considerada como média (usada para classificar notas abaixo/acima da média). Fica entre 0 e a nota máxima do formulário.",
     settingKey: "evaluation.setAverageScore",
     defaultValue: false,
     controlType: "toggle-with-meta",
     metaLabel: "Nota média",
     metaSettingKey: "evaluation.averageScore",
-    metaDefaultValue: 5,
-    metaMin: 0,
-    metaMax: 10,
-    metaStep: 0.5,
+    // Limites, passo e valor inicial seguem a nota máxima (averageScoreRules.helper).
+    metaMaxSettingKey: "evaluation.maxScore",
     showWhen: {
       settingKey: "evaluation.scoringMode",
       value: ["enabled"]

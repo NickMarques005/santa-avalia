@@ -1,8 +1,9 @@
 import React from "react";
-import { LuClock, LuHardDrive, LuRotateCcw, LuTrash2 } from "react-icons/lu";
+import { LuClock, LuHardDrive, LuRotateCcw, LuSearchX, LuTrash2 } from "react-icons/lu";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
+import Button from "@/shared/components/controls/toggle/button/Button";
 import AdminManageHeader from "@/features/admin/components/AdminManageHeader";
 import AdminReportsViewRenderer from "@/features/admin/components/AdminReportsViewRenderer";
 import { useAdminReportSelection } from "@/features/admin/hooks/useAdminReportSelection";
@@ -13,8 +14,7 @@ import useAdminReportsBinManagementActions from "./hooks/useAdminReportsBinManag
 import BinReportsControls from "./components/BinReportsControls";
 import styles from "./ManageBinReportsPage.module.scss";
 
-const DELETE_WORD = "excluir";
-const EMPTY_WORD = "esvaziar";
+const EMPTY_BIN_PHRASE = "excluir todos os relatórios";
 
 const ManageBinReportsPage: React.FC = () => {
   const {
@@ -56,7 +56,7 @@ const ManageBinReportsPage: React.FC = () => {
   const selectedIds = Array.from(selection.selection.selectedIds);
   const deleteTargetTitle = deletePanel.payload?.title ?? "este relatório";
   const isLoading = isListLoading || isListFetching;
-  const isEmpty = !isLoading && totalReports === 0;
+  const bulkPhrase = `excluir ${selectedCount} ${selectedCount === 1 ? "relatório" : "relatórios"}`;
 
   return (
     <>
@@ -91,34 +91,43 @@ const ManageBinReportsPage: React.FC = () => {
               onBulkDelete={actions.handleOpenBulkDelete}
             />
 
-            {isEmpty ? (
-              <EmptyStateFallback
-                icon={<LuTrash2 size={28} aria-hidden="true" />}
-                title={filters.isFilterActive ? "Nenhum relatório encontrado" : "A lixeira está vazia"}
-                description={
-                  filters.isFilterActive
-                    ? "Nenhum relatório da lixeira corresponde aos filtros aplicados."
-                    : "Relatórios removidos ficam aqui por 30 dias antes de serem excluídos de vez."
-                }
-                size="small"
-                variant="default"
-                centered
-              />
-            ) : (
-              <AdminReportsViewRenderer
-                mode="bin"
-                reports={reports}
-                isLoading={isLoading}
-                currentPage={paginationControls.currentPage}
-                totalPages={paginationControls.totalPages}
-                onPageChange={paginationControls.onPageChange}
-                selectionMode={selection.selectionMode}
-                selectedIds={selection.selection.selectedIds}
-                pendingIds={actions.pendingIds}
-                onToggleSelect={selection.selection.toggle}
-                onAction={actions.handleCardAction}
-              />
-            )}
+            <AdminReportsViewRenderer
+              mode="bin"
+              reports={reports}
+              isLoading={isLoading}
+              currentPage={paginationControls.currentPage}
+              totalPages={paginationControls.totalPages}
+              onPageChange={paginationControls.onPageChange}
+              selectionMode={selection.selectionMode}
+              selectedIds={selection.selection.selectedIds}
+              pendingIds={actions.pendingIds}
+              onToggleSelect={selection.selection.toggle}
+              onAction={actions.handleCardAction}
+              emptyComponent={
+                filters.isFilterActive ? (
+                  <EmptyStateFallback
+                    icon={<LuSearchX size={28} aria-hidden="true" />}
+                    title="Nenhum relatório encontrado"
+                    description="Nenhum relatório da lixeira corresponde aos filtros aplicados."
+                    size="small"
+                    centered
+                    cta={
+                      <Button variant="outline" scheme="admin" size="sm" onClick={filters.resetFilters}>
+                        Limpar filtros
+                      </Button>
+                    }
+                  />
+                ) : (
+                  <EmptyStateFallback
+                    icon={<LuTrash2 size={28} aria-hidden="true" />}
+                    title="A lixeira está vazia"
+                    description="Relatórios removidos ficam aqui por 30 dias antes de serem excluídos de vez."
+                    size="small"
+                    centered
+                  />
+                )
+              }
+            />
           </div>
         </div>
       </ScreenFrame>
@@ -152,8 +161,8 @@ const ManageBinReportsPage: React.FC = () => {
         icon={LuTrash2}
         iconSize={32}
         requireValidation
-        validationValue={DELETE_WORD}
-        validationInputTitle={`Digite "${DELETE_WORD}" para confirmar`}
+        validationValue={deleteTargetTitle}
+        validationInputTitle={`Digite "${deleteTargetTitle}" para confirmar`}
       />
 
       <ConfirmationFloatingPanel
@@ -172,8 +181,8 @@ const ManageBinReportsPage: React.FC = () => {
         icon={LuTrash2}
         iconSize={32}
         requireValidation
-        validationValue={DELETE_WORD}
-        validationInputTitle={`Digite "${DELETE_WORD}" para confirmar`}
+        validationValue={bulkPhrase}
+        validationInputTitle={`Digite "${bulkPhrase}" para confirmar`}
       />
 
       <ConfirmationFloatingPanel
@@ -182,15 +191,18 @@ const ManageBinReportsPage: React.FC = () => {
         onConfirm={actions.handleConfirmEmptyBin}
         isLoading={isEmptyingBin}
         title="Esvaziar a lixeira"
-        description="Excluir definitivamente todos os relatórios da lixeira? Os arquivos serão apagados e essa ação não pode ser desfeita."
+        description={textHighlight(
+          `Excluir definitivamente todos os ${stats?.count ?? totalReports} relatórios da lixeira${filters.isFilterActive ? " — não só os do filtro atual" : ""}? Os arquivos serão apagados e essa ação não pode ser desfeita.`,
+          [`todos os ${stats?.count ?? totalReports}`],
+        )}
         confirmText="Esvaziar lixeira"
         cancelText="Cancelar"
         danger
         icon={LuTrash2}
         iconSize={32}
         requireValidation
-        validationValue={EMPTY_WORD}
-        validationInputTitle={`Digite "${EMPTY_WORD}" para confirmar`}
+        validationValue={EMPTY_BIN_PHRASE}
+        validationInputTitle={`Digite "${EMPTY_BIN_PHRASE}" para confirmar`}
       />
     </>
   );

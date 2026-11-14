@@ -5,6 +5,7 @@ import { AutoSaveStatus, FormResponses, FormScoringData } from "@/features/form/
 import { formatHourFromISOString } from "@/shared/utils/date/formatDate";
 import { useResponseFormData } from "@/app/contexts/local/response-form/ResponseFormDataContext";
 import { useResponseScoringData } from "@/app/contexts/local/response-form/ResponseScoringDataContext";
+import { requestToastService } from "@/resources/toast/requestToastService";
 
 interface Snapshot {
   responses: FormResponses;
@@ -76,6 +77,10 @@ export const AutoSaveProvider: React.FC<AutoSaveProviderProps> = ({
     } catch (error) {
       console.error("Erro ao salvar rascunho:", error);
       setStatus("error");
+      // Só na 1ª falha da sequência: as novas tentativas automáticas não repetem o aviso (o footer segue mostrando o erro).
+      if (retryCountRef.current === 0) {
+        requestToastService.error("Não foi possível salvar suas respostas. Vamos tentar de novo automaticamente.");
+      }
       if (isEnabledRef.current && retryCountRef.current < MAX_RETRIES) {
         const delay = Math.min(RETRY_BASE_MS * 2 ** retryCountRef.current, RETRY_MAX_MS);
         retryCountRef.current += 1;

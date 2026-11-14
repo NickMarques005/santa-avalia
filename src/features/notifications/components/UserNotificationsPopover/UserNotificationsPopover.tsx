@@ -12,6 +12,7 @@ const UserNotificationsPopover: React.FC<UserNotificationsPopoverProps> = ({
   placement = "bottom-end",
   title,
   showCategoryFilter,
+  showCloseButton,
   notifications,
   isLoading,
   isFetching,
@@ -46,6 +47,7 @@ const UserNotificationsPopover: React.FC<UserNotificationsPopoverProps> = ({
         onClose={onClose}
         title={title}
         showCategoryFilter={showCategoryFilter}
+        showCloseButton={showCloseButton}
         notifications={notifications}
         isLoading={isLoading}
         isFetching={isFetching}

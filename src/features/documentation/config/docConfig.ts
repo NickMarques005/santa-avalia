@@ -89,6 +89,18 @@ export const docConfig: DocSection[] = [
       },
 
       {
+        title: "Editor do Evento",
+        slug: "eventos/editor",
+        file: "eventos/editor",
+      },
+
+      {
+        title: "Recursos do Evento",
+        slug: "eventos/recursos",
+        file: "eventos/recursos",
+      },
+
+      {
         title: "Agendamento",
         slug: "eventos/agendamento",
         file: "eventos/agendamento",
@@ -116,6 +128,12 @@ export const docConfig: DocSection[] = [
         title: "Avaliações durante o Evento",
         slug: "eventos/avaliacoes-evento",
         file: "eventos/avaliacoes-evento",
+      },
+
+      {
+        title: "Imprevistos durante o Evento",
+        slug: "eventos/imprevistos",
+        file: "eventos/imprevistos",
       },
 
       {
@@ -335,6 +353,12 @@ export const docConfig: DocSection[] = [
 
       { title: "Permissões do Evento", slug: "perfis-permissoes/permissoes-evento", file: "perfis-permissoes/permissoes-evento" },
     ],
+  },
+
+  // Apresentações
+  {
+    title: "Apresentações",
+    items: [{ title: "Apresentações", slug: "apresentacoes/introducao", file: "apresentacoes/introducao" }],
   },
 
   // Biblioteca e Área Pública

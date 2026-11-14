@@ -99,16 +99,16 @@ export function useProjectPublicationActions({
       async () => {
         try {
           await emergencyMutation.mutateAsync({ eventId, projectId: project.id });
-          success(`${project.name} foi despublicado via override de emergência`, "Projeto despublicado com sucesso");
+          success(`${project.name} saiu do evento e voltou a rascunho`, "Projeto retirado do evento");
         } catch (e) {
           error(extractErrorMessage(e, "Não foi possível despublicar o projeto."));
         }
       },
       {
-        title: "Despublicar de emergência?",
+        title: "Retirar projeto do evento?",
         description:
-          "Essa ação IGNORA o bloqueio normal que impede despublicar um projeto com avaliações já concluídas vinculadas a ele. Use apenas em situações excepcionais — fica registrada no histórico do evento.",
-        confirmText: "Despublicar mesmo assim",
+          "O projeto volta a rascunho mesmo com avaliações iniciadas. As avaliações enviadas continuam contando no ranking e nos relatórios (até o projeto ser arquivado), as em andamento ficam bloqueadas e as ainda não iniciadas são descartadas. Republicar devolve tudo ao avaliador. Fica registrado no histórico do evento.",
+        confirmText: "Retirar do evento",
         cancelText: "Cancelar",
         danger: true,
         icon: LuTriangleAlert,

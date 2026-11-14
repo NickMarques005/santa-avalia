@@ -4,6 +4,6 @@ import { UserRole } from "@/shared/types/auth/userRole.types";
 
 export interface AdminSidebarMenuProps {
   menuItems: SidebarMenuItem[];
-  adminLocation: Location<any>;
+  adminLocation: Location;
   userRole?: UserRole;
 }

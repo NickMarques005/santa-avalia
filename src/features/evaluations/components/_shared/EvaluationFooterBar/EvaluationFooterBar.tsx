@@ -1,9 +1,9 @@
 import React from "react";
-import { LuFlag } from "react-icons/lu";
+import clsx from "clsx";
+import { LuCircleAlert, LuCheck, LuFlag, LuLoader } from "react-icons/lu";
 import styles from "./EvaluationFooterBar.module.scss";
 import { EvaluationFooterBarProps } from "./types";
 import Button from "@/shared/components/controls/toggle/button/Button";
-import AutoSaveIndicatorBadge from "@/shared/components/primitives/badge/AutoSaveIndicatorBadge";
 import { useAutoSave } from "@/app/contexts/local/response-form/AutoSaveContext";
 
 const EvaluationFooterBar: React.FC<EvaluationFooterBarProps> = ({
@@ -16,6 +16,15 @@ const EvaluationFooterBar: React.FC<EvaluationFooterBarProps> = ({
   disabled = false,
 }) => {
   const { isEnabled: isAutoSaveEnabled, status, lastSavedAt } = useAutoSave();
+
+  // Um único espaço de salvamento: muda só ícone, cor e texto (sem badge) — a largura quase não varia, então a linha do
+  // footer não "respira" a cada autosave. Erro também vira toast (AutoSaveProvider), por ser o caso de perder resposta.
+  const save =
+    status === "saving"
+      ? { icon: LuLoader, text: "Salvando…", tone: styles.saveSaving }
+      : status === "error"
+        ? { icon: LuCircleAlert, text: "Erro ao salvar", tone: styles.saveError }
+        : { icon: LuCheck, text: lastSavedAt ? `Salvo às ${lastSavedAt}` : "Salvamento automático", tone: undefined };
 
   const hasProgress = !!progress && progress.total > 0;
   const percent = hasProgress ? Math.round((progress.answered / progress.total) * 100) : 0;
@@ -41,14 +50,12 @@ const EvaluationFooterBar: React.FC<EvaluationFooterBarProps> = ({
 
       {(hasProgress || isAutoSaveEnabled) && (
         <div className={styles.status}>
-          {isAutoSaveEnabled &&
-            (status === "idle" ? (
-              <span className={styles.saveIdle}>
-                {lastSavedAt ? `Salvo às ${lastSavedAt}` : "Salvamento automático"}
-              </span>
-            ) : (
-              <AutoSaveIndicatorBadge status={status} lastSavedAt={lastSavedAt} compact />
-            ))}
+          {isAutoSaveEnabled && (
+            <span className={clsx(styles.save, save.tone)} role="status" aria-live="polite">
+              <save.icon size={14} aria-hidden="true" className={status === "saving" ? styles.spinning : undefined} />
+              {save.text}
+            </span>
+          )}
           {hasProgress && (
             <div className={styles.progress}>
               <span className={styles.progressText}>

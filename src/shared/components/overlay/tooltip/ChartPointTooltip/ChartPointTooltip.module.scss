@@ -1,0 +1,16 @@
+.tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  background: #111827;
+  color: #f9fafb;
+  font-size: 0.75rem;
+  box-shadow: 0 6px 16px rgba(17, 24, 39, 0.18);
+
+  span {
+    color: #9ca3af;
+    font-size: 0.7rem;
+  }
+}

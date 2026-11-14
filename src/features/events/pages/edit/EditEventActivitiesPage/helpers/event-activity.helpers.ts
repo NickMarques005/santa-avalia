@@ -5,7 +5,7 @@ import {
 import type { ActivityLastSeen } from "@/features/activities/types/activity-last-seen.types";
 import { getActivityScopeLabel } from "@/features/activities/constants/activity-scope.map.labels";
 import { isEventActivityUnread } from "@/features/activities/helpers/activityLastSeen.helpers";
-import { stripActivityMarkup } from "@/features/activities/helpers/activityMarkup.helpers";
+import { stripInlineMarkup } from "@shared/utils/string/inlineMarkup";
 
 /**
  * Exporta atividades para CSV
@@ -28,7 +28,7 @@ export function exportActivitiesToCSV(
 
   const rows = activities.map((activity) => [
     activity.id,
-    `"${stripActivityMarkup(activity.message).replace(/"/g, '""')}"`,
+    `"${stripInlineMarkup(activity.message).replace(/"/g, '""')}"`,
     activity.kind,
     activity.scope,
     activity.actor?.name || "",

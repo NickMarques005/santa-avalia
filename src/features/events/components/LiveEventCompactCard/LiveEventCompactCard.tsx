@@ -4,7 +4,6 @@ import { LuUsers, LuActivity, LuFolder } from "react-icons/lu";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
-import AppEventStatusBadge from "@/shared/components/primitives/badge/AppEventStatusBadge";
 import images from "@/shared/utils/ui/images/images";
 import {
   getEventLivePath,
@@ -54,10 +53,6 @@ const LiveEventCompactCard: React.FC<LiveEventCompactCardProps> = ({
             </div>
           </>
         )}
-
-        <div className={styles.badgeContainer}>
-          <AppEventStatusBadge status={event.status} />
-        </div>
       </div>
 
       <div className={styles.info}>
@@ -87,7 +82,7 @@ const LiveEventCompactCard: React.FC<LiveEventCompactCardProps> = ({
           <AvatarGroup
             members={event.projects}
             count={event.projectCount}
-            variant="light"
+            scheme="light"
             size={26}
             maxVisible={4}
             fallbackIcon={LuFolder}

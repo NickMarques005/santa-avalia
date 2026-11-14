@@ -162,6 +162,11 @@ export interface NotificationData<
   // Aviso do andamento do evento: só no painel "Notificações do Evento" (fora da lista e do contador globais).
   liveOnly?: boolean;
   properties: NotificationProperties<T>;
+  // Gatilho da política no back (ex.: "evaluation_assigned"); decide a aba (group).
+  trigger: string;
+  group: NotificationGroup;
+  // Imagens atuais do evento/projeto citados (o back busca ao listar).
+  media?: NotificationMedia;
   createdAt: string;
   updatedAt?: string;
 }
@@ -180,27 +185,14 @@ export interface ListNotificationsResult {
 // Eixo 1: status de leitura
 export type NotificationReadFilter = "all" | "unread";
 
-// Eixo 2: categoria (agrupa tipos relacionados)
-export type NotificationCategoryFilter =
-  | "all"
-  | "events"
-  | "requests"
-  | "forms"
-  | "others";
+// Aba da lista — o back classifica cada notificação pelo gatilho.
+export type NotificationGroup = "events" | "evaluations" | "requests" | "others";
 
-/**
- * Mapeia cada categoria para os NotificationType que ela agrupa.
- * Usado tanto no frontend (filtro local de fallback) quanto para
- * construir o query param `types` enviado ao backend.
- */
-export const CATEGORY_FILTER_TYPE_MAP: Record<
-  Exclude<NotificationCategoryFilter, "all">,
-  NotificationType[]
-> = {
-  events: ["event", "event_invitation", "event_entry_request"],
-  // Convites/solicitações de entrada em evento também são "solicitações" —
-  // aparecem tanto no filtro de eventos quanto no de solicitações.
-  requests: ["solicitation", "event_invitation", "event_entry_request"],
-  forms: ["form"],
-  others: ["update", "account", "task"],
-};
+export interface NotificationMedia {
+  eventImageUrl?: string;
+  projectImageUrl?: string;
+  projectName?: string;
+}
+
+// Eixo 2: aba ("all" = sem filtro)
+export type NotificationCategoryFilter = "all" | NotificationGroup;

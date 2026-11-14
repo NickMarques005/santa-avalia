@@ -31,15 +31,43 @@ const SessionEvaluationsCard: React.FC<SessionEvaluationsCardProps> = ({
   }, [focusProjectId]);
 
   const { total: totalEvaluations, completed: completedEvaluations } = countGroupStatuses(group);
+  const progressPct = totalEvaluations > 0 ? Math.round((completedEvaluations / totalEvaluations) * 100) : 0;
+  const headTone =
+    totalEvaluations > 0 && completedEvaluations === totalEvaluations
+      ? "done"
+      : totalEvaluations === 0 || group.temporalState === "ended"
+        ? "muted"
+        : "active";
 
   return (
     <div className={styles.card}>
       <CustomCollapsibleSection
         defaultExpanded
+        className={styles.collapsibleSection}
         titleContent={
           <div className={styles.titleBlock}>
-            <span className={styles.headIcon} aria-hidden="true">
-              <TbClipboardCheck size={22} />
+            <span
+              className={`${styles.headIcon} ${styles[`tone_${headTone}`]}`}
+              style={{ "--progress": progressPct } as React.CSSProperties}
+            >
+              <svg
+                className={styles.progressRing}
+                viewBox="0 0 56 56"
+                role="img"
+                aria-label={`${completedEvaluations} de ${totalEvaluations} avaliações concluídas`}
+              >
+                <rect className={styles.progressTrack} x="1" y="1" width="54" height="54" rx="13" />
+                <rect
+                  className={styles.progressBar}
+                  x="1"
+                  y="1"
+                  width="54"
+                  height="54"
+                  rx="13"
+                  pathLength={100}
+                />
+              </svg>
+              <TbClipboardCheck size={22} aria-hidden="true" />
             </span>
             <div className={styles.titleText}>
               <h1 className={styles.title}>

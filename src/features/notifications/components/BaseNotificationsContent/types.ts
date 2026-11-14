@@ -10,6 +10,8 @@ export interface BaseNotificationsContentProps {
   // Painel de um evento (live): título próprio e sem as categorias (todos os avisos são do evento).
   title?: string;
   showCategoryFilter?: boolean;
+  // Botão de fechar fora do mobile (painel aberto por um menu, sem um gatilho que alterne).
+  showCloseButton?: boolean;
   // Dados
   notifications: NotificationData<NotificationType>[];
   isLoading: boolean;

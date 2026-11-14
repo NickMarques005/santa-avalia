@@ -29,6 +29,8 @@ export interface ResponseFormProviderGroupProps {
   // Callbacks de lifecycle — side effects externos ao grupo de providers
   clearAutoSave?: () => void; // limpa rascunho salvo (usado no cleaning e submit)
   markAsSaved?: () => void;   // marca como salvo após submit
+  /** Envio real substituível (avaliador externo pelo magic link); ausente = PATCH /evaluations/:id/submit. */
+  onSubmit?: import("@/shared/hooks/app-form/useAppFormSubmission").SubmitResponseFormHandler;
 
   // Seed para shuffle determinístico — resolvida externamente
   shuffleSeed?: string;

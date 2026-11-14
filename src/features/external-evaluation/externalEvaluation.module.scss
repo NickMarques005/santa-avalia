@@ -1,0 +1,392 @@
+// Páginas públicas do avaliador externo (magic link) — sem o layout do app (não há conta nem menu).
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: #f8f9fb;
+
+  // Header fixo em cima; o resto (lista, estado ou o form de responder, que vem com height: 100%) ocupa o que sobra.
+  > :last-child {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+/* ── Estados (carregando, link inválido, encerrado…) ── */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex: 1;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.stateTitle {
+  margin: 0.25rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.stateText {
+  max-width: 440px;
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+/* ── Lista do convite: resumo + projetos (card) → avaliações (linhas) ── */
+.list {
+  flex: 1;
+  width: 100%;
+  overflow-y: auto;
+  padding: 24px 20px 48px;
+}
+
+// Miolo centralizado (largura vem do ContentContainer); os blocos só se espaçam.
+.listContent {
+  gap: 18px;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 20px;
+  border: 1px solid #eef0f3;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.summaryText {
+  flex: 1;
+  min-width: 0;
+}
+
+.greeting {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+.summaryProgress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  width: 220px;
+}
+
+.summaryProgressHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: #6b7280;
+
+  strong {
+    font-size: 1.05rem;
+    color: #111827;
+  }
+}
+
+.progressTrack {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f1f2f4;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #e8392a, #f06a5d);
+  transition: width 0.4s ease;
+}
+
+.projects,
+.evaluations {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects {
+  gap: 14px;
+}
+
+.projectCard {
+  overflow: hidden;
+  border: 1px solid #eef0f3;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    border-color: #f3d3cf;
+    box-shadow: 0 10px 28px -12px rgba(222, 81, 81, 0.28);
+  }
+
+  // Pasta do projeto acende junto com o card.
+  &:hover .projectTile {
+    border-color: #f1b8b2;
+  }
+}
+
+.projectHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+}
+
+.projectText,
+.evaluationText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.projectName,
+.evaluationTitle {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.projectName {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.projectCount {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4b5563;
+  font-variant-numeric: tabular-nums;
+}
+
+.projectCountDone {
+  background: #dafce0;
+  color: #0a7d57;
+}
+
+.evaluations {
+  gap: 8px;
+  padding: 12px 18px 18px;
+  border-top: 1px solid #f3f4f6;
+  background: #fcfcfd;
+}
+
+// Linha de avaliação — mesmo ícone/hover das linhas do live (EvaluationMainRow): círculo cinza → vermelho.
+.evaluationRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid #eeeeef;
+  border-radius: 14px;
+  background: #fff;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+  // Faixa de destaque à esquerda que aparece no hover.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 0;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: #de5151;
+    opacity: 0;
+    transform: scaleY(0.4);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  &:hover {
+    border-color: #f6d0cf;
+    background: #fffafa;
+    box-shadow: 0 6px 18px -10px rgba(222, 81, 81, 0.35);
+
+    &::before {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    .formIcon {
+      color: #de5151;
+      background: #f8d3d9;
+    }
+
+    .evaluationTitle {
+      color: #de5151;
+    }
+  }
+}
+
+.formIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  color: #5e5b6b;
+  background: #f2f2f2;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+.evaluationTitle {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1f2937;
+  transition: color 0.2s ease;
+}
+
+// Enviada: ícone verde, sem destaque vermelho no hover.
+.evaluationRowDone {
+  &::before {
+    background: #0a9f6e;
+  }
+
+  .formIcon {
+    color: #0a7d57;
+    background: #dafce0;
+  }
+
+  &:hover {
+    border-color: #c9eedb;
+    background: #fbfefc;
+    box-shadow: 0 6px 18px -10px rgba(10, 159, 110, 0.3);
+
+    .formIcon {
+      color: #0a7d57;
+      background: #c8f5d3;
+    }
+
+    .evaluationTitle {
+      color: #1f2937;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evaluationRow,
+  .evaluationRow::before {
+    transition: none;
+  }
+
+  .evaluationRow:hover {
+    transform: none;
+  }
+}
+
+// Pill de estado — sem dot (regra de design): cor + ícone.
+.pill {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pillPending {
+  background: #eef0f4;
+  color: #4b5563;
+}
+
+.pillProgress {
+  background: #e8f0fe;
+  color: #1d4ed8;
+}
+
+.pillDone {
+  background: #dafce0;
+  color: #0a7d57;
+}
+
+@include is-tablet-down {
+  .summary {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .summaryProgress {
+    width: 100%;
+  }
+}
+
+@include is-mobile-large-down {
+  .list {
+    padding: 16px 12px 40px;
+  }
+
+  .summary {
+    padding: 14px 16px;
+  }
+
+  .evaluations {
+    padding: 10px 12px 12px;
+  }
+
+  .evaluationRow {
+    flex-wrap: wrap;
+  }
+
+  .evaluationText {
+    flex-basis: calc(100% - 64px);
+  }
+
+  .formIcon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .projectTile {
+    --tile-size: 52px !important;
+  }
+
+  .evaluationRow > a {
+    flex: 1;
+  }
+}

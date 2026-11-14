@@ -61,7 +61,7 @@ const ResponseGridCheckboxField: React.FC<ResponseGridCheckboxFieldProps> = ({
                       name={`${questionId}-${cellId}`}
                       checked={isChecked}
                       onChange={() => handleCellToggle(rowIndex, cellId)}
-                      disabled={readOnly}
+                      readOnly={readOnly}
                       size={18}
                       color={controlColor}
                     />

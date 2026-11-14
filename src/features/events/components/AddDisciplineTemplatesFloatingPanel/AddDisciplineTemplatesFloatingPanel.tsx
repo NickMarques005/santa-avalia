@@ -11,7 +11,10 @@ import BaseForm from "@/shared/components/form/BaseForm";
 import DisciplineTemplatePicker from "@/features/templates/components/DisciplineTemplatePicker";
 import ConfigureDisciplinesSection from "@/features/disciplines/components/ConfigureDisciplinesSection";
 import EditDisciplinePanelSidebar from "@/features/disciplines/components/EditDisciplinePanelSidebar";
-import { useDisciplineDraftsBehavior } from "@/features/disciplines/hooks/useDisciplineDraftsBehavior";
+import {
+  useDisciplineDraftsBehavior,
+  type DisciplineDraftsTarget,
+} from "@/features/disciplines/hooks/useDisciplineDraftsBehavior";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useAddDisciplineTemplates } from "@/features/events/contexts/edit/AddDisciplineTemplatesContext";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
@@ -21,6 +24,8 @@ import styles from "./AddDisciplineTemplatesFloatingPanel.module.scss";
 interface AddDisciplineTemplatesPanelBodyProps {
   eventId: string | null;
   onClose: () => void;
+  /** Outro dono (ex.: apresentação) — ver DisciplineDraftsTarget. */
+  target?: DisciplineDraftsTarget;
 }
 
 // Corpo do painel num componente à parte — precisa ser filho do
@@ -28,9 +33,9 @@ interface AddDisciplineTemplatesPanelBodyProps {
 // montado) pra que useDisciplineDraftsBehavior desmonte/remonte junto com o
 // AnimatePresence dele: painel de ação pontual, fechar deve sempre voltar
 // zerado da próxima vez (mesmo padrão do CreateEventDisciplineFloatingPanel).
-const AddDisciplineTemplatesPanelBody: React.FC<
+export const AddDisciplineTemplatesPanelBody: React.FC<
   AddDisciplineTemplatesPanelBodyProps
-> = ({ eventId, onClose }) => {
+> = ({ eventId, onClose, target }) => {
   const {
     methods,
     fields,
@@ -43,7 +48,7 @@ const AddDisciplineTemplatesPanelBody: React.FC<
     selectedId,
     setSelectedId,
     selectedDraft,
-  } = useDisciplineDraftsBehavior({ eventId, onDone: onClose });
+  } = useDisciplineDraftsBehavior({ eventId, onDone: onClose, target });
 
   const existingNames = fields.map((f) => f.name);
   const hasInvalid = Object.keys(invalidIds).length > 0;

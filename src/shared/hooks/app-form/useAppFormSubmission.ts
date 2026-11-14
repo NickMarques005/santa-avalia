@@ -9,6 +9,15 @@ export interface OnSubmitResponseFormSuccessParams {
   scoringData?: FormScoringData;
 }
 
+/** Envio real substituível — a página pública do avaliador externo manda pela rota do magic link. */
+export interface SubmitResponseFormParams {
+  responses: FormResponses;
+  scoringData?: FormScoringData;
+  generalComment?: string;
+  finalGrade?: number;
+}
+export type SubmitResponseFormHandler = (params: SubmitResponseFormParams) => Promise<void>;
+
 interface UseAppFormSubmissionOptions {
   formId: string | null;  // ID do formulário
   sections: FormSection[];  // Seções do formulário
@@ -20,6 +29,7 @@ interface UseAppFormSubmissionOptions {
   onReset?: () => void; // Callback para resetar estado de sucesso após um submit bem-sucedido
   validateAverageScore?: () => AverageScoreValidation; // Valida se a nota está abaixo da média e requer justificativa.
   getFinalGrade?: () => number | undefined; // Nota digitada pelo avaliador (só no modo de nota manual).
+  submitOverride?: SubmitResponseFormHandler; // Troca o PATCH /evaluations/:id/submit (ex.: avaliador externo).
 }
 
 interface UseAppFormSubmissionReturn {
@@ -52,6 +62,7 @@ export const useAppFormSubmission = (
     onReset,
     validateAverageScore,
     getFinalGrade,
+    submitOverride,
   } = options;
 
   const submitEvaluation = useSubmitEvaluation();
@@ -76,6 +87,10 @@ export const useAppFormSubmission = (
   const handleRealSubmit = useCallback(
     async (generalComment?: string) => {
       if (!formId) return;
+      if (submitOverride) {
+        await submitOverride({ responses, scoringData, generalComment, finalGrade: getFinalGrade?.() });
+        return;
+      }
       // Único consumidor real (não-preview) é a avaliação de projetos — `formId` aqui é o id da Evaluation
       // (não do Form), ver MakeEvaluationContent, que passa formId={evaluation.id} pro ResponseFormProviderGroup
       // exatamente pra isso. PATCH /evaluations/:id/submit: a nota nasce no servidor; o cliente só manda
@@ -89,7 +104,7 @@ export const useAppFormSubmission = (
         finalGrade: getFinalGrade?.(),
       });
     },
-    [formId, sections, responses, scoringData, submitEvaluation, getFinalGrade],
+    [formId, sections, responses, scoringData, submitEvaluation, getFinalGrade, submitOverride],
   );
 
   const resetFormSuccess = useCallback(() => {

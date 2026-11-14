@@ -1,18 +1,29 @@
 import React, { useMemo } from "react";
 import {
+  LuArrowUpDown,
   LuCalendarClock,
   LuFilter,
   LuFilterX,
   LuGraduationCap,
+  LuSettings2,
 } from "react-icons/lu";
-import { MdSort } from "react-icons/md";
 import ToggleGroup from "@/shared/components/controls/toggle/group/ToggleGroup/index";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import Button from "@/shared/components/controls/toggle/button/Button";
-import ControlsGroup from "@/shared/components/composition/control/ControlsGroup";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import ActionsGroup from "@/shared/components/composition/control/ActionsGroup";
 import SearchWrap from "@/shared/components/composition/control/SearchWrap";
+import ToolbarRow from "@/shared/components/composition/toolbar/ToolbarRow";
+import ToolbarGroup from "@/shared/components/composition/toolbar/ToolbarGroup";
+import FilterSheet, {
+  FilterSheetSection,
+  FilterSheetSelect,
+  FilterSheetTrigger,
+} from "@/shared/components/composition/control/FilterSheet";
+import ActiveFilterPills from "@/shared/components/filter/ActiveFilterPills";
+import type { ActiveFilterPill } from "@/shared/components/filter/ActiveFilterPills/types";
+import { useSimpleToggle } from "@/shared/hooks/toggle/useSimpleToggle";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import {
   liveProjectScopeOptions,
@@ -20,13 +31,13 @@ import {
   liveProjectStateFilterOptions,
 } from "@/features/events/constants/liveProjectControls.options";
 import type { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
-import type { LiveProjectStateFilter } from "@/features/events/types/event.live.project.types";
+import type { LiveProjectSortType } from "@/features/events/types/event.live.project.types";
 import LiveEventProjectSummaryBar from "./components/LiveEventProjectSummaryBar/LiveEventProjectSummaryBar";
 import type { LiveEventProjectControlsProps } from "./types";
 import styles from "./LiveEventProjectControls.module.scss";
-import ToolbarRow from "@/shared/components/composition/toolbar/ToolbarRow";
-import ToolbarGroup from "@/shared/components/composition/toolbar/ToolbarGroup";
 
+// Busca, escopo e ordenação ficam à mostra; disciplina/sessão/status vão para o painel "Filtros" (o mesmo no desktop e
+// no mobile) e, quando ativos, viram pills removíveis — em vez de uma fileira de dropdowns.
 const LiveEventProjectControls: React.FC<LiveEventProjectControlsProps> = ({
   scopeControls,
   searchControls,
@@ -36,112 +47,166 @@ const LiveEventProjectControls: React.FC<LiveEventProjectControlsProps> = ({
   sorterControls,
   facets,
   summary,
-  canViewAll = true,
   isFilterActive,
   onClearFilters,
+  manageProjectsTo,
 }) => {
   const { isMobileLargeDown } = useResponsive();
+  const filterSheet = useSimpleToggle(false);
 
   const disciplineOptions = useMemo<SelectDropdownOption<string>[]>(
-    () =>
-      (facets?.disciplines ?? []).map((d) => ({
-        value: d.id,
-        label: d.name,
-        icon: LuGraduationCap,
-      })),
+    () => (facets?.disciplines ?? []).map((d) => ({ value: d.id, label: d.name, icon: LuGraduationCap })),
     [facets?.disciplines],
   );
 
   const sessionOptions = useMemo<SelectDropdownOption<string>[]>(
-    () =>
-      (facets?.sessions ?? []).map((s) => ({
-        value: s.id,
-        label: s.title,
-        icon: LuCalendarClock,
-      })),
+    () => (facets?.sessions ?? []).map((s) => ({ value: s.id, label: s.title, icon: LuCalendarClock })),
     [facets?.sessions],
+  );
+
+  const labelOf = (options: SelectDropdownOption<string>[], value?: string) =>
+    options.find((option) => option.value === value)?.label;
+
+  const disciplineLabel = labelOf(disciplineOptions, disciplineFilterControls.selected);
+  const sessionLabel = labelOf(sessionOptions, sessionFilterControls.selected);
+  const stateLabel =
+    stateFilterControls.selected && stateFilterControls.selected !== "all"
+      ? labelOf(liveProjectStateFilterOptions, stateFilterControls.selected)
+      : undefined;
+
+  const activeFilters: ActiveFilterPill[] = [
+    ...(stateLabel
+      ? [{ id: "state", label: `Status: ${stateLabel}`, icon: <LuFilter size={14} />, onCancel: () => stateFilterControls.onChange("all") }]
+      : []),
+    ...(sessionLabel
+      ? [{ id: "session", label: `Sessão: ${sessionLabel}`, icon: <LuCalendarClock size={14} />, onCancel: () => sessionFilterControls.onChange(undefined) }]
+      : []),
+    ...(disciplineLabel
+      ? [{ id: "discipline", label: `Disciplina: ${disciplineLabel}`, icon: <LuGraduationCap size={14} />, onCancel: () => disciplineFilterControls.onChange(undefined) }]
+      : []),
+  ];
+
+  const searchField = (
+    <SearchDynamicInputField
+      value={searchControls.search}
+      onChange={searchControls.onSearchChange}
+      placeholder="Buscar projeto..."
+      variant="outlined"
+      inputSize="md"
+      showClear
+    />
+  );
+
+  const scopeToggle = (
+    <ToggleGroup
+      options={liveProjectScopeOptions}
+      value={scopeControls.selected ?? "mine"}
+      onChange={scopeControls.onChange}
+    />
+  );
+
+  const filterTrigger = <FilterSheetTrigger onOpen={filterSheet.open} activeCount={activeFilters.length} />;
+
+  const manageLink = manageProjectsTo && (
+    <ButtonLink to={manageProjectsTo} variant="outline" scheme="neutral" leftIcon={LuSettings2}>
+      Gerenciar projetos
+    </ButtonLink>
   );
 
   return (
     <div className={styles.wrapper}>
-      <ToolbarRow spacingContent wrap>
-        <ToolbarGroup wrap grow>
-          <SearchWrap
-            maxWidth={isMobileLargeDown ? "100%" : "340px"}
-            minWidth="220px"
-          >
-            <SearchDynamicInputField
-              value={searchControls.search}
-              onChange={searchControls.onSearchChange}
-              placeholder="Buscar projeto..."
-              variant="outlined"
-              inputSize="md"
-              showClear
-            />
-          </SearchWrap>
+      {isMobileLargeDown ? (
+        <ToolbarRow wrap>
+          <ToolbarGroup wrap>
+            <SearchWrap maxWidth="100%" minWidth="0">
+              {searchField}
+            </SearchWrap>
+          </ToolbarGroup>
+          <ToolbarGroup wrap>{scopeToggle}</ToolbarGroup>
+          <ActionsGroup pushRight gap="sm">
+            {filterTrigger}
+            {manageLink}
+          </ActionsGroup>
+        </ToolbarRow>
+      ) : (
+        <ToolbarRow spacingContent wrap>
+          <ToolbarGroup wrap grow>
+            <SearchWrap maxWidth="340px" minWidth="220px">
+              {searchField}
+            </SearchWrap>
+            {scopeToggle}
+          </ToolbarGroup>
 
-          {canViewAll && (
-            <ToggleGroup
-              options={liveProjectScopeOptions}
-              value={scopeControls.selected ?? "mine"}
-              onChange={scopeControls.onChange}
+          <ActionsGroup pushRight gap="sm">
+            {filterTrigger}
+            <SelectDropdown<LiveProjectSortType>
+              options={liveProjectSorterOptions}
+              selected={sorterControls.selected}
+              onChange={sorterControls.onChange}
+              icon={LuArrowUpDown}
+              placeholder="Ordenar"
+              dropdownMaxWidth={220}
             />
-          )}
-        </ToolbarGroup>
+            {manageLink}
+          </ActionsGroup>
+        </ToolbarRow>
+      )}
 
-        <ControlsGroup wrap gap="sm">
-          <SelectDropdown<string>
-            options={disciplineOptions}
-            selected={disciplineFilterControls.selected}
-            onChange={disciplineFilterControls.onChange}
-            placeholder="Disciplina"
-            icon={LuGraduationCap}
-            dropdownMaxWidth={260}
-            showClearOption
-            clearOptionLabel="Todas as disciplinas"
-          />
-          <SelectDropdown<string>
-            options={sessionOptions}
-            selected={sessionFilterControls.selected}
-            onChange={sessionFilterControls.onChange}
-            placeholder="Sessão"
-            icon={LuCalendarClock}
-            dropdownMaxWidth={260}
-            showClearOption
-            clearOptionLabel="Todas as sessões"
-          />
-          <SelectDropdown<LiveProjectStateFilter>
+      {activeFilters.length > 0 && (
+        <div className={styles.activeFiltersRow}>
+          <ActiveFilterPills filters={activeFilters} />
+          <Button type="button" leftIcon={LuFilterX} variant="ghost" scheme="neutral" size="sm" onClick={onClearFilters}>
+            Limpar filtros
+          </Button>
+        </div>
+      )}
+
+      {summary && <LiveEventProjectSummaryBar summary={summary} />}
+
+      <FilterSheet
+        subject="Projetos"
+        open={filterSheet.isOpen}
+        onClose={filterSheet.close}
+        onReset={onClearFilters}
+        resetDisabled={!isFilterActive}
+      >
+        <FilterSheetSection title="Status">
+          <FilterSheetSelect
             options={liveProjectStateFilterOptions}
             selected={stateFilterControls.selected}
             onChange={stateFilterControls.onChange}
-            placeholder="Status"
-            icon={LuFilter}
-            dropdownMaxWidth={220}
           />
-          <SelectDropdown
-            options={liveProjectSorterOptions}
-            selected={sorterControls.selected}
-            onChange={sorterControls.onChange}
-            icon={MdSort}
-          />
-        </ControlsGroup>
-
-        {isFilterActive && (
-          <ActionsGroup pushRight gap="md">
-            <Button
-              type="button"
-              leftIcon={LuFilterX}
-              variant="ghost"
-              scheme="neutral"
-              onClick={onClearFilters}
-            >
-              Limpar filtros
-            </Button>
-          </ActionsGroup>
+        </FilterSheetSection>
+        {sessionOptions.length > 0 && (
+          <FilterSheetSection title="Sessão">
+            <FilterSheetSelect
+              options={sessionOptions}
+              selected={sessionFilterControls.selected}
+              onChange={sessionFilterControls.onChange}
+              allLabel="Todas as sessões"
+            />
+          </FilterSheetSection>
         )}
-      </ToolbarRow>
-
-      {summary && <LiveEventProjectSummaryBar summary={summary} />}
+        {disciplineOptions.length > 0 && (
+          <FilterSheetSection title="Disciplina">
+            <FilterSheetSelect
+              options={disciplineOptions}
+              selected={disciplineFilterControls.selected}
+              onChange={disciplineFilterControls.onChange}
+              allLabel="Todas as disciplinas"
+            />
+          </FilterSheetSection>
+        )}
+        {isMobileLargeDown && (
+          <FilterSheetSection title="Ordenar por">
+            <FilterSheetSelect
+              options={liveProjectSorterOptions}
+              selected={sorterControls.selected}
+              onChange={sorterControls.onChange}
+            />
+          </FilterSheetSection>
+        )}
+      </FilterSheet>
     </div>
   );
 };

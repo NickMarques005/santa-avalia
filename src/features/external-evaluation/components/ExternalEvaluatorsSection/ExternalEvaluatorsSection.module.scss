@@ -1,0 +1,346 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.rowInactive {
+  background: #fafafa;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.meta {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+// Pill sem dot (regra de design): cor + ícone.
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.pillActive {
+  background: #dafce0;
+  color: #0a7d57;
+}
+
+.pillExpired {
+  background: #eef0f4;
+  color: #4b5563;
+}
+
+.pillRevoked {
+  background: #fff4e5;
+  color: #c2410c;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+// Quebra pela largura do card (não da viewport): o card pode ser estreito mesmo no desktop.
+.fieldsRow,
+.scopeOptions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+
+  > * {
+    min-width: 0;
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.fieldLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.targetsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+// Escopo: todos × escolher (cards tipo radio)
+.scopeOptions {
+  gap: 8px;
+}
+
+.scopeOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: #d1d5db;
+  }
+}
+
+.scopeOptionActive,
+.scopeOptionActive:hover {
+  border-color: #f5b3ad;
+  background: #fff7f6;
+}
+
+.scopeText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.scopeTitle {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.scopeDescription {
+  font-size: 0.76rem;
+  color: #6b7280;
+}
+
+.targetsToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.targetsSummary {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.linkButton {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e8392a;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Projeto (card) → avaliações (linhas)
+.projectList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.projectCard {
+  border: 1.5px solid #e5e7eb;
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.projectCardActive {
+  border-color: #f5b3ad;
+}
+
+.projectHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: #fafafa;
+  }
+}
+
+.projectCardActive .projectHeader {
+  background: #fff7f6;
+}
+
+.projectText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.projectName {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1f2937;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.projectCount {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.formList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid #f0f0f0;
+  background: #fcfcfd;
+}
+
+.formRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: #d1d5db;
+  }
+}
+
+.formRowActive,
+.formRowActive:hover {
+  border-color: #c7d6fd;
+  background: #f5f8ff;
+}
+
+.formTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.86rem;
+  color: #374151;
+}
+
+.checkBox {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: #fff;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.checkBoxOn {
+  border-color: #e8392a;
+  background: #e8392a;
+}
+
+.projectHeader:focus-visible,
+.formRow:focus-visible,
+.scopeOption:focus-visible {
+  outline: 2px solid #e8392a;
+  outline-offset: 2px;
+}
+
+.link {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  font-family: monospace;
+  font-size: 0.8rem;
+  word-break: break-all;
+  text-align: left;
+}
+
+.warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@include is-mobile-large-down {
+  .row {
+    flex-wrap: wrap;
+  }
+}

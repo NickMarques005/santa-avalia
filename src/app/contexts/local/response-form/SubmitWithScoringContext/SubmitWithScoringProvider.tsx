@@ -26,6 +26,7 @@ export const SubmitWithScoringProvider: React.FC<SubmitWithScoringProviderProps>
     initialGeneralComment = "",
     clearAutoSave,
     markAsSaved,
+    onSubmit,
     children,
 }) => {
     const [manualFinalGrade, setManualFinalGradeState] = useState("");
@@ -99,6 +100,7 @@ export const SubmitWithScoringProvider: React.FC<SubmitWithScoringProviderProps>
         isPreview,
         validateAverageScore,
         getFinalGrade,
+        submitOverride: onSubmit,
         onSuccess: handleSubmitSuccess,
         onError: (error) => {
             hideLoading();

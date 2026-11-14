@@ -41,22 +41,22 @@ function formatDateLong(iso?: string | null): string {
 function formatDateTimeLong(iso: string, timeZone?: string): string {
   const d = new Date(iso);
   if (isNaN(d.getTime())) return "";
-  const opts = timeZone ? { timeZone } : {};
-  const date = d
-    .toLocaleDateString("pt-BR", {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("pt-BR", {
       day: "numeric",
-      month: "short",
+      month: "numeric",
       year: "numeric",
-      ...opts,
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+      ...(timeZone ? { timeZone } : {}),
     })
-    .replace(/./g, "");
-  const time = d.toLocaleTimeString("pt-BR", {
-    hour: "2-digit",
-    minute: "2-digit",
-    ...opts,
-  });
-  return `${date} às ${time}`;
+      .formatToParts(d)
+      .map((p) => [p.type, p.value]),
+  );
+  return `${Number(parts.day)} de ${MONTHS_PT[Number(parts.month) - 1]} de ${parts.year} às ${parts.hour}:${parts.minute}`;
 }
+
 /** Dias do período + dias criados pela prorrogação (marcados com `isExtension`), em ordem. */
 function withExtensionDays(
   days: DayOccurrences[],

@@ -76,7 +76,7 @@ const AdminEventCardDropdown: React.FC<AdminEventCardDropdownProps> = ({
         buttonScheme={buttonScheme}
         radius="circle"
         showChevron={false}
-        dropdownMaxWidth={220}
+        dropdownMaxWidth={280}
       />
     </span>
   );

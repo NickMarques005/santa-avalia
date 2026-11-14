@@ -1,0 +1,30 @@
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+@include is-tablet-down {
+  .page {
+    padding: 1rem;
+  }
+}
+
+@include is-mobile-large-down {
+  .page {
+    padding: 0.875rem;
+  }
+
+  .content {
+    gap: 1rem;
+  }
+}

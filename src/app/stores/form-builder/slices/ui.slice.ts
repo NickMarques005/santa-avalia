@@ -11,6 +11,7 @@ const initialState: UISlice = {
   isDirty: false,
   hasUnsavedChanges: false,
   error: null,
+  canEditStructure: true,
 };
 
 /**

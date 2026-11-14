@@ -9,6 +9,7 @@ const DefaultRadioButton: React.FC<DefaultRadioButtonProps> = ({
   value,
   checked = false,
   disabled = false,
+  readOnly = false,
   color = "#1a73e8",
   size = 20,
   onChange,
@@ -16,14 +17,19 @@ const DefaultRadioButton: React.FC<DefaultRadioButtonProps> = ({
   ariaLabel = "Escolha uma opção",
 }) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!disabled) {
+    if (!disabled && !readOnly) {
       onChange?.(e.target.checked);
     }
   };
 
   return (
     <label
-      className={clsx(styles.radioContainer, disabled && styles.disabled, className)}
+      className={clsx(
+        styles.radioContainer,
+        (disabled || readOnly) && styles.disabled,
+        readOnly && styles.readOnly,
+        className,
+      )}
       style={{
         width: size,
         height: size,
@@ -36,7 +42,7 @@ const DefaultRadioButton: React.FC<DefaultRadioButtonProps> = ({
         type="radio"
         className={styles.radioInput}
         checked={checked}
-        disabled={disabled}
+        disabled={disabled || readOnly}
         onChange={handleChange}
         name={name}
         value={value}

@@ -27,7 +27,7 @@ import { CompleteBuildFormPaths } from "@/shared/constants/paths/app/form-builde
 import { useListFormProjectAssignments } from "@/features/form/services/form-assignment/useListFormProjectAssignments.api";
 import { useListEventProjects } from "@/features/projects/services/useListEventProjects.api";
 import { mapFormAssignmentsToFormProjectAssignmentView } from "@/features/form/helpers/mapFormAssignmentsToFormProjectAssignmentView.helper";
-import { getFormLockReason, getFormLockSummary } from "@/features/events/helpers/resourceLockReasons.helper";
+import { getFormLockReason, getFormLockSummary, isEventLiveStatus } from "@/features/events/helpers/resourceLockReasons.helper";
 import { useFormAssignmentActions } from "@/features/form/hooks/useFormAssignmentActions";
 import { useLinkProjectForms } from "@/features/events/contexts/edit/LinkProjectFormsContext";
 import type { FormProjectAssignmentView } from "@/features/events/types/edit/resource/resource-overview.types";
@@ -92,19 +92,23 @@ const EditFormDetailPage: React.FC = () => {
   // também). Calculado dos vínculos que a página já carrega, então acompanha o estado dos projetos.
   const lockSource = useMemo(
     () => ({
+      status: form?.status,
       projects: linkedProjects.map((p) => ({ name: p.projectName, isPublished: p.isPublished })),
     }),
-    [linkedProjects],
+    [linkedProjects, form?.status],
   );
+  const eventStatus = currentEvent?.event?.status ?? null;
+  // Evento em andamento: form publicado não volta a rascunho — o botão some e o banner aponta a revisão.
+  const isLiveLocked = form?.status === "published" && isEventLiveStatus(eventStatus);
   const lockReasons = useMemo(
     () => ({
-      unpublish: getFormLockReason(lockSource, "unpublish"),
+      unpublish: getFormLockReason(lockSource, "unpublish", eventStatus),
       archive: getFormLockReason(lockSource, "archive"),
       delete: getFormLockReason(lockSource, "delete"),
     }),
-    [lockSource],
+    [lockSource, eventStatus],
   );
-  const lockSummary = useMemo(() => getFormLockSummary(lockSource), [lockSource]);
+  const lockSummary = useMemo(() => getFormLockSummary(lockSource, eventStatus), [lockSource, eventStatus]);
 
   // "Desvincular todos": projeto publicado não pode ser desvinculado (backend recusa) — some da leva;
   // se TODOS estão publicados a ação fica desabilitada, senão só avisa que os publicados ficam de fora.
@@ -302,6 +306,7 @@ const EditFormDetailPage: React.FC = () => {
           hasLinkedProjects={linkedProjects.length > 0}
           lockReasons={lockReasons}
           lockSummary={lockSummary}
+          isLiveLocked={isLiveLocked}
           unlinkAllBlocked={unlinkAllBlocked}
           unlinkAllNote={unlinkAllNote}
           attentionMessages={attentionMessages}

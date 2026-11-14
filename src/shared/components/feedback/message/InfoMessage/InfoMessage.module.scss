@@ -9,6 +9,7 @@
   background-color: #f9f9f9;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
   transition: all 0.2s ease;
+  width: 100%;
   @include accent-bar(var(--message-bar, #ccc));
 }
 
@@ -200,4 +201,12 @@
       margin-top: 0;
     }
   }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
 }

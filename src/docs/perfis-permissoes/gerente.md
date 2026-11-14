@@ -18,7 +18,7 @@ Depende das permissões do evento. Com o preset **Padrão**, o Gerente que **nã
 - gerenciar membros (convidar, remover e, quando o evento permite, adicionar diretamente);
 - gerenciar projetos, disciplinas, formulários, vínculos e sessões;
 - ver as atividades e exportar dados;
-- gerenciar avaliações de terceiros (bloquear, marcar não compareceu, abrir nova rodada, descartar) e ver o resultado consolidado;
+- gerenciar avaliações de terceiros (bloquear, marcar não compareceu, descartar) e ver o resultado consolidado;
 - gerar relatórios.
 
 Nesse preset ele **não** pode publicar, iniciar, encerrar, estender ou cancelar o evento, nem publicar resultados (permissão **Publicar**), nem alterar as configurações do evento (**Gerenciar configurações**). Esses acessos são do Organizador, ou do Gerente quando o preset ou a matriz personalizada os concede. Veja [Permissões do Evento](/documentacao/perfis-permissoes/permissoes-evento).

@@ -16,7 +16,7 @@ const EditPeriodView: React.FC = () => {
   if (isClosed) {
     return (
       <FormViewContainer>
-        <InfoMessage
+        <InfoMessage dismissible={false}
           title={`Período bloqueado — evento ${endedLabel}`}
           description="O período e os horários não podem ser alterados depois que o evento termina: as sessões, as avaliações e os relatórios já dependem dessas datas. Nome, descrição, imagem e local continuam editáveis."
         />

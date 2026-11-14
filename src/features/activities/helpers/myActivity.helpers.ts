@@ -1,7 +1,7 @@
 import { Activity } from "@/features/activities/types/activity.types";
 import type { ActivityLastSeen } from "@/features/activities/types/activity-last-seen.types";
 import { getActivityEntityTypeLabel } from "../constants/activityEntityType.config";
-import { stripActivityMarkup } from "./activityMarkup.helpers";
+import { stripInlineMarkup } from "@shared/utils/string/inlineMarkup";
 
 /**
  * Unicidade de leitura por tipo:
@@ -45,7 +45,7 @@ export function exportMyActivitiesToCSV(activities: Activity[]): string {
   const rows = activities.map((a) => [
     a.id,
     a.activityType,
-    `"${stripActivityMarkup(a.message).replace(/"/g, '""')}"`,
+    `"${stripInlineMarkup(a.message).replace(/"/g, '""')}"`,
     a.entity.label || "",
     a.createdAt,
   ]);

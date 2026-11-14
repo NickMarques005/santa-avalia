@@ -13,7 +13,8 @@ export type UploadContext =
   | "form-screenshot" // snapshot gerado automaticamente — não upload direto do usuário
   | "form-inline" // imagem inserida dentro de seção do form builder
   | "form-reference" // imagem de referência/thumbnail do formulário
-  | "report-logo"; // logo do cabeçalho dos relatórios (PNG/JPG até 2 MB; asset com contagem de referências)
+  | "report-logo" // logo do cabeçalho dos relatórios (PNG/JPG até 2 MB; asset com contagem de referências)
+  | "presentation"; // avatar da apresentação (quadrado)
 
 // Resposta do POST /api/storage/upload
 export interface UploadResponse {

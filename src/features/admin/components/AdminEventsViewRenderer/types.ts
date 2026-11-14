@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { RenderViewType } from "@/shared/types/controls/view.types";
 import type {
   AdminEventCardActionHandler,
@@ -18,4 +19,5 @@ export interface AdminEventsViewRendererProps {
   pendingIds?: Set<string>;
   onToggleSelect?: (id: string) => void;
   onAction: AdminEventCardActionHandler;
+  emptyComponent?: ReactNode;
 }

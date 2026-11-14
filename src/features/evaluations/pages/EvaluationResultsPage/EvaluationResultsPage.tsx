@@ -9,7 +9,6 @@ import { useGetProjectResult } from "@/features/evaluations/services/useGetEvent
 import { useManageEvaluation } from "@/features/evaluations/services/useManageEvaluation.api";
 import FormBuilderLoaderBox from "@/shared/components/feedback/loader/FormBuilderLoaderBox";
 import { SkeletonBox } from "@/shared/components/feedback/skeleton";
-import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
 import FormInputField from "@/shared/components/controls/input/FormInputField";
 import { EvaluationPageHeader } from "@/features/evaluations/components/_shared/EvaluationPageHeader";
@@ -42,10 +41,6 @@ const EvaluationResultsPage: React.FC = () => {
   const { navigateToViewEvaluation } = useEvaluationNavigation();
   const { run: manageEvaluation, pendingVars } = useManageEvaluation();
 
-  // Round exibido: o desta avaliação até a pessoa escolher outro.
-  const [selectedRound, setSelectedRound] = useState<number | undefined>(
-    undefined,
-  );
   const [discardTarget, setDiscardTarget] = useState<ConsolidatedEntry | null>(
     null,
   );
@@ -53,7 +48,6 @@ const EvaluationResultsPage: React.FC = () => {
 
   const canManage = bundle?.viewer.canManage ?? false;
   const eventId = bundle?.evaluation.eventId ?? undefined;
-  const round = selectedRound ?? bundle?.evaluation.round;
 
   const {
     data: consolidated,
@@ -64,7 +58,6 @@ const EvaluationResultsPage: React.FC = () => {
     eventId,
     projectId: bundle?.project.id,
     formAssignmentId: bundle?.formAssignment.id,
-    round,
     enabled: canManage,
   });
 
@@ -117,6 +110,30 @@ const EvaluationResultsPage: React.FC = () => {
       void runAction(entry, "restore");
     },
     [runAction],
+  );
+
+  const handleTogglePublicFeedback = useCallback(
+    async (entry: ConsolidatedEntry, hidden: boolean) => {
+      try {
+        await manageEvaluation({
+          action: hidden ? "hide-public-feedback" : "show-public-feedback",
+          evaluationId: entry.evaluationId,
+          eventId,
+          projectId: bundle?.project.id,
+        });
+        requestToastService.success(
+          hidden
+            ? "O comentário não aparece mais na página pública do projeto."
+            : "O comentário voltou a aparecer na página pública do projeto.",
+        );
+      } catch (error) {
+        requestToastService.error(
+          stripApiErrorPrefix(getRequestErrorMessage(error)) ||
+            "Não foi possível concluir a ação.",
+        );
+      }
+    },
+    [manageEvaluation, eventId, bundle?.project.id],
   );
 
   const handleConfirmDiscard = useCallback(async () => {
@@ -189,18 +206,6 @@ const EvaluationResultsPage: React.FC = () => {
             <EvaluationStateNotice view={resolveNoCompletedEvaluationsState(consolidated.expectedEvaluators)} />
           ) : (
             <>
-              {consolidated.rounds.length > 1 && (
-                <SelectDropdown<string>
-                  options={consolidated.rounds.map((item) => ({
-                    value: String(item.round),
-                    label: `Rodada ${item.round}${item.round === consolidated.effectiveRound ? " (vale para o projeto)" : ""}`,
-                  }))}
-                  selected={String(consolidated.round)}
-                  onChange={(value) => setSelectedRound(Number(value))}
-                  placeholder="Rodada"
-                />
-              )}
-
               <ConsolidatedScoreSummary result={consolidated} />
 
               <PerEvaluatorBreakdown
@@ -209,6 +214,7 @@ const EvaluationResultsPage: React.FC = () => {
                 hasGrade={consolidated.gradeMode !== "none"}
                 canToggleDiscard={consolidated.gradeMode !== "none"}
                 onToggleDiscard={handleToggleDiscard}
+                onTogglePublicFeedback={handleTogglePublicFeedback}
                 onViewDetails={(id) => navigateToViewEvaluation(id)}
                 pendingEvaluationId={pendingVars?.evaluationId ?? null}
               />

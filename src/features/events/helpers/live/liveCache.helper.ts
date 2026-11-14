@@ -166,7 +166,6 @@ function patchGroup(
         const lockedAt = summary.locked ? (current.lockedAt ?? summary.updatedAt) : null;
         const unchanged =
           current.status === summary.status &&
-          current.round === summary.round &&
           (current.lockedAt ?? null) === lockedAt &&
           (summary.startedLate === undefined || current.startedLate === summary.startedLate) &&
           (!summary.updatedAt || current.updatedAt === summary.updatedAt);
@@ -178,7 +177,6 @@ function patchGroup(
           evaluation: {
             ...current,
             status: summary.status,
-            round: summary.round,
             lockedAt,
             startedLate: summary.startedLate ?? current.startedLate,
             updatedAt: summary.updatedAt ?? current.updatedAt,

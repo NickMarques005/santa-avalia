@@ -85,7 +85,7 @@ $btn-action-filled-shadow: 0 8px 22px rgba(186, 59, 139, 0.22);
 
 // Variant caustics (só existe em scheme action) — mesmo fundo do caustics do SidebarIconWrapper;
 // as camadas animadas vêm do mixin caustics-layers (ver btn-action-caustics).
-$btn-action-caustics-bg: linear-gradient(90deg, #8e2893 0%, #d53b4a 105%);
+$btn-action-caustics-bg: linear-gradient(0deg, #8e2893 0%, #d53b4a 105%);
 $btn-action-caustics-glow: radial-gradient(circle at 80% 100%, rgba(255, 59, 82, 0.3), transparent 65%);
 $btn-action-caustics-color: #ffffff;
 $btn-action-caustics-shadow: 0 8px 22px rgba(158, 66, 198, 0.3);

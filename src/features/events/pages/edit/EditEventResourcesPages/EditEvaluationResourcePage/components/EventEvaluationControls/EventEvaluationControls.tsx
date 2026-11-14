@@ -26,6 +26,8 @@ import {
   EventEvaluationStatusFilterValue,
   EventEvaluationViewType,
 } from "../../types/event-evaluation.types";
+import ActiveFilterPills from "@/shared/components/filter/ActiveFilterPills";
+import type { ActiveFilterPill } from "@/shared/components/filter/ActiveFilterPills/types";
 import styles from "./EventEvaluationControls.module.scss";
 
 interface EventEvaluationControlsProps {
@@ -41,6 +43,8 @@ interface EventEvaluationControlsProps {
   viewToggleControls: ViewToggleControls<EventEvaluationViewType>;
   // Exporta (CSV) o recorte filtrado atual — ausente = sem o botão.
   onExport?: () => void;
+  // Filtros vindos da URL (ex.: "Minhas avaliações") — pills removíveis abaixo da barra.
+  activeFilters?: ActiveFilterPill[];
 }
 
 // as opções trazem rótulos pensados pro dropdown ("Todos os projetos"); no sheet a seção já dá o contexto
@@ -59,9 +63,13 @@ const EventEvaluationControls: React.FC<EventEvaluationControlsProps> = ({
   sorterControls,
   viewToggleControls,
   onExport,
+  activeFilters = [],
 }) => {
   const { isMobileLargeDown } = useResponsive();
   const filterSheet = useSimpleToggle(false);
+  const pills = activeFilters.length > 0 && (
+    <ActiveFilterPills filters={activeFilters} />
+  );
   const totalLabel = `${totalCount} avaliaç${totalCount === 1 ? "ão" : "ões"}`;
 
   if (isMobileLargeDown) {
@@ -144,6 +152,7 @@ const EventEvaluationControls: React.FC<EventEvaluationControlsProps> = ({
             />
           </FilterSheetSection>
         </FilterSheet>
+        {pills}
       </div>
     );
   }
@@ -220,6 +229,7 @@ const EventEvaluationControls: React.FC<EventEvaluationControlsProps> = ({
           />
         </div>
       </div>
+      {pills}
     </div>
   );
 };

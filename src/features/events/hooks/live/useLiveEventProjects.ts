@@ -23,8 +23,6 @@ export function useLiveEventProjects(eventId: string | undefined, query: LiveEve
     total: firstPage?.total ?? 0,
     summary: firstPage?.summary,
     facets: firstPage?.facets,
-    // Quem não gerencia só vê os projetos que avalia — a tela esconde o seletor Meus/Todos.
-    canViewAll: firstPage?.canViewAll ?? true,
     isLoading: result.isLoading,
     isLoadingMore: isFetchingNextPage,
     hasMore: !!hasNextPage,

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { RiFileList3Line } from "react-icons/ri";
-import { LuCalendar, LuUser, LuX } from "react-icons/lu";
+import { LuCalendar, LuX } from "react-icons/lu";
+import { FaRegUser } from "react-icons/fa";
 import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
 import FloatingPanelHeader from "@/shared/components/overlay/floating-panel/FloatingPanelHeader";
 import FloatingPanelContent from "@/shared/components/overlay/floating-panel/FloatingPanelContent";
@@ -136,7 +137,7 @@ const CreateFormTemplateFloatingPanel: React.FC<CreateFormTemplateFloatingPanelP
                             </span>
                           ) : (
                             <span className={styles.originBadge}>
-                              <LuUser size={12} /> Individual
+                              <FaRegUser size={12} /> Individual
                             </span>
                           )
                         }

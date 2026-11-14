@@ -142,6 +142,8 @@ const DefaultStructure: React.FC = () => {
           avatarUri={user.avatar || ""}
           userRole={user.role}
           username={user.username}
+          onOpenNotifications={notificationsToggle?.open}
+          unreadNotifications={unreadCount}
           placement="bottom-end"
         />
       )}
@@ -165,6 +167,7 @@ const DefaultStructure: React.FC = () => {
           isOpen={notificationsToggle.isOpen}
           onClose={notificationsToggle.close}
           triggerRef={notificationsToggle.triggerRef}
+          fallbackTriggerRef={accountToggle?.triggerRef}
           placement="bottom-end"
         />
       )}

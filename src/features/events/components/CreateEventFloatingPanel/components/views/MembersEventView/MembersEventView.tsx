@@ -4,7 +4,7 @@ import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper
 import FormViewContainer from "@/shared/components/composition/container/FormViewContainer";
 import styles from "./MembersEventView.module.scss";
 import AddMembersSection from "./components/AddMembersSection";
-import MembersPillsList from "@/features/events/components/_members/MembersPillsList";
+import MembersPillsList from "@/features/user/components/MembersPillsList";
 import ContentGroup from "@/shared/components/composition/group/ContentGroup";
 import { FcContacts, FcDataConfiguration } from "react-icons/fc";
 import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";

@@ -13,6 +13,14 @@ Um **vínculo** liga um **formulário** a um **projeto** e define **quem o avali
 
 Vínculo restrito sem avaliador impede a publicação do projeto.
 
+## Vínculo aberto
+
+Com o evento em andamento, os vínculos abertos aparecem em **Minhas avaliações > Disponíveis para avaliar**. O avaliador clica em **Avaliar** para pegar uma vaga (até o limite de avaliadores do vínculo) e começar.
+
+- **Desistir da vaga**: no menu do formulário, enquanto ainda não começou a responder. A avaliação é apagada e a vaga fica livre; depois de começar, ela fica registrada.
+- Uma avaliação bloqueada aparece com um aviso e o botão **Continuar** fica desativado até o desbloqueio.
+- Quem gerencia avaliações também tem ali as ações de gestão da própria avaliação (bloquear, reabrir, ver resultados).
+
 ## Conflito de interesse
 
 Quem integra o grupo de um projeto (pelo e-mail cadastrado) não pode ser designado como avaliador dele. Veja [Equipe do Projeto](/documentacao/projetos/equipe).

@@ -6,6 +6,7 @@ import MobileAdminSidebar from "@/features/admin/components/MobileAdminSidebar";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import AccountMenuPopover from "@/shared/components/overlay/popover/AccountMenuPopover";
+import { useFallbackAnchorRef } from "@/shared/hooks/ui/popover/useFallbackAnchorRef";
 import AppMenuPopover from "@/shared/components/overlay/popover/AppMenuPopover";
 import useScrollbarWidth from "@/shared/hooks/ui/scroll/useScrollbarWidth";
 import {
@@ -57,6 +58,10 @@ const AdminLayout: React.FC = () => {
   const accountToggle = toggles.account;
   const notificationsToggle = toggles.notifications;
   const appToggle = toggles.app;
+  const appAnchorRef = useFallbackAnchorRef(
+    appToggle?.triggerRef,
+    accountToggle?.triggerRef,
+  );
 
   const notificationsCount = unreadCount;
 
@@ -155,8 +160,9 @@ const AdminLayout: React.FC = () => {
         <AppMenuPopover
           isOpen={appToggle.isOpen ?? false}
           onClose={appToggle.close}
-          triggerRef={appToggle.triggerRef}
+          triggerRef={appAnchorRef}
           userRole={user?.role}
+          isAdminArea
           placement={isTabletDown ? "bottom-end" : "right-start"}
         />
       )}
@@ -171,6 +177,9 @@ const AdminLayout: React.FC = () => {
           avatarUri={user.avatar}
           userRole={user.role}
           username={user.username}
+          onOpenNotifications={notificationsToggle?.open}
+          unreadNotifications={unreadCount}
+          onOpenExplore={appToggle?.open}
           placement={isTabletDown ? "bottom-end" : "right-start"}
         />
       )}
@@ -180,6 +189,7 @@ const AdminLayout: React.FC = () => {
           isOpen={notificationsToggle.isOpen ?? false}
           onClose={notificationsToggle.close}
           triggerRef={notificationsToggle.triggerRef}
+          fallbackTriggerRef={accountToggle?.triggerRef}
           placement={isTabletDown ? "bottom-end" : "right-start"}
           style={{ height: "100vh" }}
         />

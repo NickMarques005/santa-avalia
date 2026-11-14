@@ -13,7 +13,7 @@
 
 .notice {
     width: 100%;
-    max-width: 560px;
+    max-width: 860px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -24,14 +24,6 @@
     background: #fff;
     border: 1px solid #e5e7eb;
     border-radius: 16px;
-}
-
-.iconWrap {
-    display: grid;
-    place-items: center;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
 }
 
 .illustration {
@@ -54,7 +46,7 @@
 
 .description {
     margin: 0;
-    max-width: 440px;
+    max-width: 560px;
     font-size: 14px;
     line-height: 1.55;
     color: #6b7280;
@@ -192,13 +184,11 @@
     }
 
     .notice {
-        max-width: 520px;
         padding: 32px 24px;
     }
 
-    .iconWrap {
-        width: 56px;
-        height: 56px;
+    .iconTile {
+        --icon-tile-size: 56px;
     }
 
     .illustration {
@@ -222,9 +212,8 @@
         border-radius: 14px;
     }
 
-    .iconWrap {
-        width: 52px;
-        height: 52px;
+    .iconTile {
+        --icon-tile-size: 52px;
     }
 
     .illustration {

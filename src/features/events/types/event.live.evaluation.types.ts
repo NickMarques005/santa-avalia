@@ -1,7 +1,7 @@
 import { Occurrence } from "@/shared/types/features/period/period.types";
 import { FormAssignment } from "@/features/form/types/form-assignment.types";
 import { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
-import { Evaluation, EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import { Evaluation, EvaluationLockReason, EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
 import type { ProjectGroupMember } from "@/features/projects/types/project.types";
 import type { LiveEventProjectFacets } from "@/features/events/types/event.live.project.types";
 import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
@@ -26,11 +26,12 @@ export interface LiveEvaluationSummary {
   projectId: string;
   formAssignmentId: string;
   evaluatorId: string;
-  round: number;
   status: EvaluationStatus;
   scheduledAt?: string | null;
   lockedAt?: string | null;
   lockedById?: string | null;
+  // `form_revision` = pausada por uma revisão do formulário (liberada ao publicá-la/descartá-la).
+  lockReason?: EvaluationLockReason | null;
   // Iniciada depois do fim da sessão do vínculo (respondida com atraso).
   startedLate?: boolean;
   createdAt?: string | null;
@@ -39,7 +40,7 @@ export interface LiveEvaluationSummary {
 
 export interface OccurrenceEvaluatorRow {
   evaluator: FormAssignedEvaluator;
-  // Avaliação da rodada mais recente; null = ainda não criada (evento não começou).
+  // Avaliação deste avaliador no vínculo; null = ainda não criada (evento não começou).
   evaluation: LiveEvaluationSummary | null;
 }
 
@@ -95,15 +96,12 @@ export interface OccurrenceEvaluationGroup {
 // Seção da tela, na ordem de foco: em andamento → próximas → encerradas → sem sessão.
 export type LiveBoardSection = "active" | "future" | "ended" | "unassigned";
 
-// "mine" = só as avaliações do próprio usuário.
-export type LiveEvaluationsScope = "mine" | "all";
-
 // open = ainda respondíveis; notDone = o evento encerrou sem resposta (não avaliada / grupo não compareceu).
 export type LiveEvaluationStatusFilter = "all" | "open" | "overdue" | "completed" | "notDone";
 
-// Params prontos pra query de listagem (ver useLiveEvaluationControls).
+// Params prontos pra query de listagem (ver useLiveEvaluationControls). Sem escopo: a aba mostra o evento inteiro para
+// quem gerencia e o backend já restringe às próprias para quem não gerencia; "minhas" tem rota própria.
 export interface LiveEvaluationsQuery {
-  scope: LiveEvaluationsScope;
   search?: string;
   status?: Exclude<LiveEvaluationStatusFilter, "all">;
   disciplineId?: string;
@@ -128,8 +126,8 @@ export interface LiveEvaluationsPage {
   asOf: string;
   // Sessões por seção, já com os filtros.
   sectionCounts: Record<LiveBoardSection, number>;
-  // Descrevem o escopo (Minhas/Todas), não os filtros refinados.
+  // Descrevem o que o usuário enxerga (evento inteiro ou só as próprias), não os filtros refinados.
   facets: LiveEventProjectFacets;
-  // false = só enxerga as próprias avaliações — a tela esconde o seletor Minhas/Todas.
+  // false = só enxerga as próprias avaliações.
   canViewAll: boolean;
 }

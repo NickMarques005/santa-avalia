@@ -15,6 +15,7 @@ import {
   buildCurrentEventLivePath,
   CompleteCurrentEventLivePaths,
 } from "@/shared/constants/paths/app/event/currentEventLivePaths";
+import { buildProjectDetailPath } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 import LiveProjectDetailHeader from "./components/LiveProjectDetailHeader";
 import LiveProjectDisciplinesSection from "./components/LiveProjectDisciplinesSection";
 import LiveProjectSessionsSection from "./components/LiveProjectSessionsSection";
@@ -118,6 +119,7 @@ const CurrentEventLiveProjectDetailPage: React.FC = () => {
       <div className={styles.headerWrapper}>
         <LiveProjectDetailHeader
           project={project}
+          manageTo={event?.permissions.canManageResources ? buildProjectDetailPath(eventId, project.id) : undefined}
           onViewEvaluations={() =>
             navigate(buildEvaluationsPathWithProjectFilter(eventId, project.id))
           }
@@ -127,20 +129,25 @@ const CurrentEventLiveProjectDetailPage: React.FC = () => {
       <div className={styles.sections}>
         <LiveProjectDisciplinesSection disciplines={project.disciplines} />
 
-        <LiveProjectSessionsSection
-          groups={sessionGroups}
-          isLoading={isLoadingSessions}
-          onSelectSession={(sessionId) =>
-            navigate(buildSessionsPathWithFocus(eventId, sessionId))
-          }
-        />
+        {/* Sem andamento visível (não gerencia nem avalia): sessões/avaliações viriam vazias e enganariam. */}
+        {project.evaluationState !== null && (
+          <>
+            <LiveProjectSessionsSection
+              groups={sessionGroups}
+              isLoading={isLoadingSessions}
+              onSelectSession={(sessionId) =>
+                navigate(buildSessionsPathWithFocus(eventId, sessionId))
+              }
+            />
 
-        <LiveProjectEvaluationsSection
-          groups={evaluationGroups}
-          isLoading={isLoadingSessions}
-          canGrade={!!event?.permissions.canGrade}
-          currentUserId={user?.id}
-        />
+            <LiveProjectEvaluationsSection
+              groups={evaluationGroups}
+              isLoading={isLoadingSessions}
+              canGrade={!!event?.permissions.canGrade}
+              currentUserId={user?.id}
+            />
+          </>
+        )}
       </div>
     </div>
   );

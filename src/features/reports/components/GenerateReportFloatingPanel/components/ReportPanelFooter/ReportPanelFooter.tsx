@@ -17,7 +17,8 @@ interface ReportPanelFooterProps {
   onPersistChange: (persist: boolean) => void;
   // Modo restrito do avaliador (RDN §5.1): sempre efêmero, sem agendar.
   restricted: boolean;
-  onSchedule: () => void;
+  // Ausente = sem "Agendar" (evento já terminado: é só gerar).
+  onSchedule?: () => void;
   onGenerate: () => void;
   isGenerating: boolean;
   // Configuração incompleta — trava "Gerar" e "Agendar".
@@ -63,7 +64,7 @@ const ReportPanelFooter: React.FC<ReportPanelFooterProps> = ({
       onClick: onSaveAsTemplate,
     });
   }
-  if (!restricted) {
+  if (!restricted && onSchedule) {
     moreActions.push({
       value: "schedule",
       label: "Agendar",

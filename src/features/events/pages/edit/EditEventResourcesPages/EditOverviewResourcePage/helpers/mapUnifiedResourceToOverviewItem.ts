@@ -11,8 +11,7 @@ import { getEvaluationFlagBadges, getEvaluationStatusBadge } from "../../EditEva
 import { REPORT_ORIGIN_BADGE } from "../../EditReportResourcePage/constants/reportOrigin.config";
 import { REPORT_FORMAT_CONFIG } from "../../EditReportResourcePage/constants/reportFormat.config";
 import { getReportOrigin } from "../../EditReportResourcePage/helpers/getReportOrigin.helper";
-
-const plural = (count: number, singular: string, pluralForm: string) => (count === 1 ? singular : pluralForm);
+import { pluralize } from "@/shared/utils/string/pluralize";
 
 // ResourceOverviewItem.updatedAt é obrigatório (string) por decisão
 // deliberada (ver comentário no tipo) — updatedAt/createdAt são opcionais em
@@ -40,7 +39,7 @@ export function mapUnifiedResourceToOverviewItem(entry: UnifiedResourceEntry): R
       statusLabel: statusBadge.label,
       statusVariant: statusBadge.variant,
       statusIcon: statusBadge.icon,
-      infoText: `Equipe ${leaderFirstName} • ${disciplinesCount} ${plural(disciplinesCount, "disciplina", "disciplinas")}`,
+      infoText: `Equipe ${leaderFirstName} • ${disciplinesCount} ${pluralize(disciplinesCount, "disciplina", "disciplinas")}`,
       updatedAt: resolveUpdatedAt(p.updatedAt, p.createdAt),
       primaryActionLabel: "Abrir",
       deleteBlockedReason: getProjectLockReason(p, "delete"),
@@ -64,7 +63,7 @@ export function mapUnifiedResourceToOverviewItem(entry: UnifiedResourceEntry): R
       statusIcon: isLinked ? LuLink : LuUnlink,
       infoText: `${
         isLinked
-          ? `${projectsCount} ${plural(projectsCount, "projeto vinculado", "projetos vinculados")}`
+          ? `${projectsCount} ${pluralize(projectsCount, "projeto vinculado", "projetos vinculados")}`
           : "Nenhum projeto vinculado"
       }${d.academicResponsibles?.[0] ? ` • ${d.academicResponsibles[0].name}` : ""}`,
       updatedAt: resolveUpdatedAt(d.updatedAt, d.createdAt),
@@ -127,7 +126,7 @@ export function mapUnifiedResourceToOverviewItem(entry: UnifiedResourceEntry): R
     statusLabel: formBadge.label,
     statusVariant: formBadge.variant,
     statusIcon: formBadge.icon,
-    infoText: `${f.responsesCount ?? 0} ${plural(f.responsesCount ?? 0, "resposta", "respostas")}`,
+    infoText: `${f.responsesCount ?? 0} ${pluralize(f.responsesCount ?? 0, "resposta", "respostas")}`,
     updatedAt: resolveUpdatedAt(f.updatedAt, f.createdAt),
     primaryActionLabel: f.status === "draft" ? "Editar" : "Abrir",
     deleteBlockedReason: getFormLockReason(f, "delete"),

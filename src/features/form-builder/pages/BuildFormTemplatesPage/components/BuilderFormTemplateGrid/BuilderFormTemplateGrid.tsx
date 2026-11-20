@@ -1,6 +1,7 @@
 import React from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
+import SkeletonFormTemplateGridCard from "@/shared/components/feedback/skeleton/card/form/SkeletonFormTemplateGridCard";
 import styles from "./BuilderFormTemplateGrid.module.scss";
 import FormTemplateGridCard from "@/features/form/components/_cards/FormTemplateGridCard";
 import { BuilderFormTemplateGridProps } from "./types";
@@ -10,6 +11,10 @@ const BuilderFormTemplateGrid: React.FC<BuilderFormTemplateGridProps> = ({
   formTemplates,
   initialLoading,
   onUseTemplate,
+  hasMore,
+  isLoadingMore,
+  onLoadMore,
+  emptyComponent,
 }) => {
   return (
     <BaseGrid
@@ -23,7 +28,12 @@ const BuilderFormTemplateGrid: React.FC<BuilderFormTemplateGridProps> = ({
         />
       )}
       isEmpty={formTemplates.length === 0}
-      emptyComponent={<EmptyBuilderFormTemplateFallback />}
+      emptyComponent={emptyComponent ?? <EmptyBuilderFormTemplateFallback />}
+      loadMore={onLoadMore}
+      hasMore={hasMore}
+      isLoadingMore={isLoadingMore}
+      paginatedSkeletonItem={<SkeletonFormTemplateGridCard />}
+      paginatedSkeletonRows={1}
       initialLoading={initialLoading}
       wrapperClassName={styles.wrapper}
       className={styles.grid}
@@ -33,7 +43,7 @@ const BuilderFormTemplateGrid: React.FC<BuilderFormTemplateGridProps> = ({
         <SkeletonCardGrid
           gridGap={20}
           cardMinWidth={280}
-          cardHeight="420px"
+          SkeletonRenderer={<SkeletonFormTemplateGridCard />}
           gridClassName={styles.grid}
         />
       }

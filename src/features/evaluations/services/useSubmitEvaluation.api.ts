@@ -10,6 +10,7 @@ import type { Evaluation } from "@/features/evaluations/types/evaluation.types";
 import type { EvaluationDetailBundle } from "@/features/evaluations/types/evaluation.detail.types";
 import { formResponsesToEvaluationAnswers } from "@/features/evaluations/helpers/evaluationAnswers.helpers";
 import { applyEditBlockFromError, isFormRevisionChanged, patchEditStateInCache } from "@/features/evaluations/helpers/evaluationEditBlock.helpers";
+import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
 import { EVALUATIONS_OVERVIEW_KEY, MY_EVALUATIONS_KEY, evaluationDetailKey } from "./evaluationQueryKeys";
 import { getKnownAnsweredIds, rememberSavedAnswers } from "./evaluationAnswerSync";
 
@@ -85,6 +86,22 @@ export function useSubmitEvaluation() {
           ? { status: submitted.status, finalGrade: submitted.finalGrade, finalPercentage: submitted.finalPercentage, gradeSource: submitted.gradeSource, updatedAt: submitted.updatedAt }
           : { status: "completed" },
       );
+      // O envio ENCERRA o cronômetro e devolve o estado final — grava já, sem esperar o socket.
+      const endedTimer = (submitted as { timer?: EvaluationTimer | null } | undefined)?.timer;
+      if (endedTimer !== undefined) {
+        queryClient.setQueryData<DetailCache>([...evaluationDetailKey(evaluationId)], (old) =>
+          old?.data
+            ? {
+                ...old,
+                data: {
+                  ...old.data,
+                  evaluation: { ...old.data.evaluation, timer: endedTimer },
+                  presentation: old.data.presentation ? { ...old.data.presentation, timer: endedTimer } : old.data.presentation,
+                },
+              }
+            : old,
+        );
+      }
       void queryClient.invalidateQueries({ queryKey: [...MY_EVALUATIONS_KEY] });
       void queryClient.invalidateQueries({ queryKey: [...EVALUATIONS_OVERVIEW_KEY] });
       return response;

@@ -3,7 +3,8 @@
 
 import { isFormQuestion } from "@/features/form/types/form-content.types";
 import { FormSection } from "@/features/form/types/form.types";
-import { calculateQuestionMaxPoints } from "./calculations";
+import { calculateQuestionMaxPoints, calculateSectionMaxPoints } from "./calculations";
+import { DEFAULT_SECTION_WEIGHT } from "@/features/form/types/form-scoring.types";
 import { applyQuestionMaxPoints } from "./rescale";
 import { omitObject } from "@/shared/utils/object/omit";
 import { allocateProportionally } from "./allocation";
@@ -157,4 +158,124 @@ export function recalculateSectionQuestionsMaxPoints(
     ...section,
     content: updatedContent,
   };
+}
+// ─── reequilíbrio depois de mudança na estrutura ──────────────────────────────────────────────────────────────────
+
+const SUM_TOLERANCE = 0.01;
+
+/**
+ * Percentuais (somando 100) de um grupo de pesos ativos. Quem já estava mantém a proporção entre si; quem CHEGOU
+ * (pergunta movida/colada/duplicada, seção nova) recebe a parte igual (100/n). Sem chegada e já somando 100 ⇒ nada muda.
+ */
+function rebalancePercentages(items: { id: string; percentage: number; arriving: boolean }[]): Map<string, number> {
+  const result = new Map<string, number>();
+  if (items.length === 0) return result;
+
+  const arriving = items.filter((item) => item.arriving);
+  const staying = items.filter((item) => !item.arriving);
+  const stayingSum = staying.reduce((sum, item) => sum + item.percentage, 0);
+
+  if (arriving.length === 0 && Math.abs(stayingSum - 100) <= SUM_TOLERANCE) {
+    items.forEach((item) => result.set(item.id, item.percentage));
+    return result;
+  }
+  // Todos novos no grupo (ex.: seção colada/duplicada): preserva a proporção que eles já traziam.
+  if (staying.length === 0) {
+    normalizeWeights(items.map((item) => item.percentage)).forEach((value, index) => result.set(items[index].id, value));
+    return result;
+  }
+
+  const arrivingTotal = (arriving.length * 100) / items.length;
+  allocateProportionally(100 - arrivingTotal, staying.map((item) => item.percentage)).forEach((value, index) =>
+    result.set(staying[index].id, value),
+  );
+  allocateProportionally(arrivingTotal, arriving.map(() => 1)).forEach((value, index) => result.set(arriving[index].id, value));
+  return result;
+}
+
+const scoredQuestionIds = (section: FormSection | undefined) =>
+  new Set((section?.content ?? []).filter(isFormQuestion).filter((q) => q.weight?.enabled).map((q) => q.id));
+
+/**
+ * Mantém a pontuação fechando depois de qualquer mudança de ESTRUTURA (mover/colar/duplicar/remover pergunta ou seção,
+ * trocar tipo): perguntas pontuadas de cada seção somam 100% (= pontos da seção) e seções com peso somam 100% (= nota
+ * máxima). Regras:
+ *  - seção que passou a ter pergunta pontuada ganha peso; seção que PERDEU a última pergunta pontuada perde o peso
+ *    (seção com peso ligado e ainda sem perguntas — montagem em andamento — não é tocada);
+ *  - quem sai libera a parte proporcionalmente para quem fica; quem chega recebe a parte igual;
+ *  - percentual que mudou perde a trava manual; `maxPoints` é recalculado (e opções/grade/rubrica reescaladas).
+ * Devolve a MESMA referência quando nada muda (o chamador evita escrita e sync à toa).
+ */
+export function reconcileScoringAfterStructureChange(
+  before: FormSection[],
+  after: FormSection[],
+  formMaxScore: number,
+): FormSection[] {
+  const beforeById = new Map(before.map((section) => [section.id, section]));
+  const arrivingSections = new Set<string>();
+
+  const withSectionToggles = after.map((section) => {
+    const previous = beforeById.get(section.id);
+    const hasScored = scoredQuestionIds(section).size > 0;
+    if (hasScored && !section.weight?.enabled) {
+      arrivingSections.add(section.id);
+      return { ...section, weight: { enabled: true, percentage: 0, maxPoints: 0 } };
+    }
+    if (!hasScored && section.weight?.enabled && previous && scoredQuestionIds(previous).size > 0) {
+      return { ...section, weight: { ...DEFAULT_SECTION_WEIGHT } };
+    }
+    if (section.weight?.enabled && !previous?.weight?.enabled) arrivingSections.add(section.id);
+    return section;
+  });
+
+  const sectionShares = rebalancePercentages(
+    withSectionToggles
+      .filter((section) => section.weight?.enabled)
+      .map((section) => ({ id: section.id, percentage: section.weight!.percentage, arriving: arrivingSections.has(section.id) })),
+  );
+
+  let changed = withSectionToggles.some((section, index) => section !== after[index]);
+
+  const result = withSectionToggles.map((section) => {
+    if (!section.weight?.enabled) return section;
+
+    const sectionPercentage = sectionShares.get(section.id) ?? 0;
+    const previousScored = scoredQuestionIds(beforeById.get(section.id));
+    const questionShares = rebalancePercentages(
+      section.content
+        .filter(isFormQuestion)
+        .filter((q) => q.weight?.enabled)
+        .map((q) => ({ id: q.id, percentage: q.weight!.percentage, arriving: !previousScored.has(q.id) })),
+    );
+
+    let sectionChanged = false;
+    const content = section.content.map((item) => {
+      if (!isFormQuestion(item) || !item.weight?.enabled) return item;
+      const percentage = questionShares.get(item.id) ?? 0;
+      const maxPoints = calculateQuestionMaxPoints(percentage, sectionPercentage, formMaxScore);
+      if (percentage === item.weight.percentage && maxPoints === item.weight.maxPoints) return item;
+      sectionChanged = true;
+      const weight = percentage === item.weight.percentage ? item.weight : { ...omitObject(item.weight, "manuallySetAt"), percentage };
+      return applyQuestionMaxPoints({ ...item, weight }, maxPoints);
+    });
+
+    const sectionMaxPoints = calculateSectionMaxPoints(sectionPercentage, formMaxScore);
+    const weightChanged = sectionPercentage !== section.weight.percentage || sectionMaxPoints !== section.weight.maxPoints;
+    if (!sectionChanged && !weightChanged) return section;
+
+    changed = true;
+    return {
+      ...section,
+      content,
+      weight: weightChanged
+        ? {
+            ...(sectionPercentage === section.weight.percentage ? section.weight : omitObject(section.weight, "manuallySetAt")),
+            percentage: sectionPercentage,
+            maxPoints: sectionMaxPoints,
+          }
+        : section.weight,
+    };
+  });
+
+  return changed ? result : after;
 }

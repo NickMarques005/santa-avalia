@@ -14,6 +14,7 @@ import UserNavigationContainer from "../../UserNavigationContainer";
 import AuthNavigationContainer from "../../AuthNavigationContainer";
 import { defaultGhostHeaderToggleItems } from "@/shared/constants/controls/toggle/default-header.toggles";
 import { LuMenu } from "react-icons/lu";
+import useFloatingObstacle from "@/shared/hooks/ui/drag/useFloatingObstacle";
 
 const containerVariants: Variants = {
   initial: {
@@ -49,7 +50,7 @@ const MobileMainPageHeader: React.FC<MobileMainPageHeaderProps> = ({
   menuToggleKey = "menu",
   leadingActions,
 }) => {
-  const { isMobileSmallDown } = useResponsive();
+  const { isMobileDown } = useResponsive();
   const { user, isVisible, handleInteraction, headerRef } = useMainPageHeader();
   const headerSizes = useHeaderComponentSize("mobile");
   const [bgVisible, setBgVisible] = useState(false);
@@ -83,10 +84,13 @@ const MobileMainPageHeader: React.FC<MobileMainPageHeaderProps> = ({
     };
   }, []);
 
+  // Widgets flutuantes (DraggableFloating) desviam deste elemento.
+  const obstacleRef = useFloatingObstacle();
+
   return (
     <AnimatePresence>
       {isVisible && (
-        <div className="header-fixed-wrapper">
+        <div ref={obstacleRef} className="header-fixed-wrapper">
           <motion.header
             className={styles.header}
             ref={headerRef as React.Ref<HTMLElement>}
@@ -132,7 +136,7 @@ const MobileMainPageHeader: React.FC<MobileMainPageHeaderProps> = ({
                 />
                 <WrapperLogoApp
                   size={headerSizes.logo}
-                  showLabel={!isMobileSmallDown}
+                  showLabel={!isMobileDown}
                   isLink={true}
                   variant={"filled-red"}
                 />

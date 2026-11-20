@@ -60,3 +60,8 @@ export interface ShowLoadingOptions {
   onProgressUpdate?: ProgressUpdateCallback;
 }
 
+
+// Animação pesada carregada sob demanda (import dinâmico → chunk próprio, fora do bundle principal).
+export interface LazyLottieAnimationMeta extends Omit<LottieAnimationMeta, "data"> {
+  load: () => Promise<{ default: unknown }>;
+}

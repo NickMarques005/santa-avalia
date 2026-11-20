@@ -1,5 +1,6 @@
 import React from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Cell, ResponsiveContainer } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import { LuClipboardCheck } from "react-icons/lu";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback/EmptyStateFallback";
@@ -80,7 +81,7 @@ const PublicationChecklistSectionCard: React.FC<
                 <YAxis type="category" dataKey="name" hide />
                 <Tooltip
                   cursor={{ fill: "transparent" }}
-                  content={({ active, payload: tooltipPayload }) => {
+                  content={<FloatingChartTooltip content={({ active, payload: tooltipPayload }) => {
                     if (!active || !tooltipPayload?.length) return null;
                     const entry = tooltipPayload[tooltipPayload.length - 1];
                     const segment = segments.find((s) => s.key === entry.dataKey);
@@ -99,7 +100,7 @@ const PublicationChecklistSectionCard: React.FC<
                         ]}
                       />
                     );
-                  }}
+                  }} />}
                 />
                 {visibleSegments.map((segment, index) => (
                   <Bar

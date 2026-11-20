@@ -43,6 +43,6 @@ Mover para a lixeira remove o formulário da lista e desfaz seus vínculos com p
 
 - **Fazer uma cópia** do formulário
 - **Criar a partir dele** um novo formulário ou um **template**
-- **Usar template** substitui todo o conteúdo do formulário aberto pelo do template, sem desfazer
-- **Importar Questões** traz seções e perguntas de outros formulários para o formulário aberto
+- Na aba **Templates** do editor, escolha um template (ou um formulário do Google) para **adicionar ao final** ou **substituir todo o conteúdo** do formulário aberto. Você marca o que mais entra: título e descrição, cor do tema e configurações. Dá para desfazer com Ctrl+Z, exceto as configurações
+- **Importar Questões** traz seções e perguntas escolhidas uma a uma de outros formulários, de templates ou do Google Forms para o formulário aberto
 - **Exportar** — veja [Google Forms](/documentacao/form-builder/google-forms)

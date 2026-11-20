@@ -11,6 +11,7 @@ import {
   LuUsers,
 } from "react-icons/lu";
 import { Area, AreaChart, ResponsiveContainer, Tooltip } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import ChartPointTooltip from "@/shared/components/overlay/tooltip/ChartPointTooltip";
 import ProfileAvatar from "@/shared/components/primitives/avatar/ProfileAvatar";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
@@ -180,7 +181,7 @@ const ScoreDistributionChart: React.FC<{ distribution: number[]; maxScore: numbe
           </defs>
           <Tooltip
             cursor={{ stroke: "#e11d48", strokeOpacity: 0.3 }}
-            content={({ active, payload }) => {
+            content={<FloatingChartTooltip content={({ active, payload }) => {
               const point = payload?.[0]?.payload as (typeof data)[number] | undefined;
               if (!active || !point) return null;
               // Mostra a contagem real da faixa, não o valor suavizado da curva.
@@ -190,7 +191,7 @@ const ScoreDistributionChart: React.FC<{ distribution: number[]; maxScore: numbe
                   label={`Notas de ${formatScore(point.index * bandSize)} a ${formatScore((point.index + 1) * bandSize)}`}
                 />
               );
-            }}
+            }} />}
           />
           <Area
             type="basis"

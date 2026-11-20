@@ -76,7 +76,6 @@ export const ResponseFormProviderGroup: React.FC<ResponseFormProviderGroupProps>
                 sections={sections}
                 formSettings={formSettings}
                 scoringConfig={scoringConfig}
-                isPreview={isPreview}
               >
                 {/* 7. Limpeza do formulário */}
                 <ResponseFormCleaningProvider

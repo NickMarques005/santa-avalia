@@ -2,6 +2,7 @@ import type { IconType } from "react-icons";
 import type {
   GroupByType,
   ReportAppearance,
+  ReportContext,
   ReportFormatType,
   ReportType,
 } from "@/features/reports/types/report.types";
@@ -13,6 +14,8 @@ export interface ReportPreset {
   id: string;
   title: string;
   description?: string;
+  // Evento ou apresentação (ausente = evento) — o modelo só aparece/aplica na origem do mesmo contexto.
+  context?: ReportContext;
   type: ReportType;
   format: ReportFormatType;
   // Ausente = todas as peças; `[]` = só o conteúdo mandatório.

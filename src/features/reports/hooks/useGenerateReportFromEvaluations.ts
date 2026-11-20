@@ -3,6 +3,7 @@ import { useInfoToast } from "@/shared/hooks/toast/useInfoToast";
 import { useGetEventById } from "@/features/events/services/useGetMyEventById.api";
 import { isEventFinished } from "@/features/events/types/event.structure.types";
 import { useOpenGenerateReport } from "@/features/reports/hooks/useOpenGenerateReport";
+import { eventReportOrigin } from "@/features/reports/helpers/reportOrigin.helpers";
 
 interface UseGenerateReportFromEvaluationsParams {
   // A lista que o usuário está vendo (já filtrada) — o evento do relatório é o único evento dela.
@@ -38,6 +39,6 @@ export function useGenerateReportFromEvaluations({ evaluations, restricted }: Us
       }
     }
 
-    openGenerateReport(event, { restricted });
+    openGenerateReport(eventReportOrigin(event), { restricted });
   }, [eventQuery.data, eventIds.length, restricted, showInfo, openGenerateReport]);
 }

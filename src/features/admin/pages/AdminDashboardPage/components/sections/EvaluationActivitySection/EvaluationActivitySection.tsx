@@ -9,6 +9,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown/SelectDropdown";
 import ChartTooltip from "@/shared/components/overlay/tooltip/ChartTooltip/ChartTooltip";
@@ -121,7 +122,7 @@ const EvaluationActivitySection: React.FC = () => {
                 tickLine={false}
               />
               <Tooltip
-                content={
+                content={<FloatingChartTooltip content={
                   <ChartTooltip
                     formatEntry={(p) => ({
                       label: "submissões",
@@ -129,7 +130,7 @@ const EvaluationActivitySection: React.FC = () => {
                       color: "#2563eb",
                     })}
                   />
-                }
+                } />}
                 cursor={{
                   stroke: "#1d4ed8",
                   strokeWidth: 1,

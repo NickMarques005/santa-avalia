@@ -25,10 +25,8 @@ export const useFormItemsSelection = (
       const newSet = new Set(prev);
 
       if (newSet.has(itemId)) {
-        console.log(`[ItemsSelection] Desmarcando item: ${itemId}`);
         newSet.delete(itemId);
       } else {
-        console.log(`[ItemsSelection] Marcando item: ${itemId}`);
         newSet.add(itemId);
       }
 
@@ -50,15 +48,9 @@ export const useFormItemsSelection = (
 
         if (allSelected) {
           // Desmarca todos
-          console.log(
-            `[ItemsSelection] Desmarcando todos os itens do formulário: ${formId}`
-          );
           formItemIds.forEach((id) => newSet.delete(id));
         } else {
           // Marca todos
-          console.log(
-            `[ItemsSelection] Marcando todos os itens do formulário: ${formId}`
-          );
           formItemIds.forEach((id) => newSet.add(id));
         }
 
@@ -115,15 +107,9 @@ export const useFormItemsSelection = (
 
         if (allSelected) {
           // Desmarca todos os itens da seção
-          console.log(
-            `[ItemsSelection] Desmarcando todos os itens da seção: ${sectionId} (${sectionItemIds.length} itens)`
-          );
           sectionItemIds.forEach((id) => newSet.delete(id));
         } else {
           // Marca todos os itens da seção
-          console.log(
-            `[ItemsSelection] Marcando todos os itens da seção: ${sectionId} (${sectionItemIds.length} itens)`
-          );
           sectionItemIds.forEach((id) => newSet.add(id));
         }
 
@@ -135,7 +121,6 @@ export const useFormItemsSelection = (
 
   // Limpa todas as seleções
   const clearAllSelections = useCallback(() => {
-    console.log("[ItemsSelection] Limpando todas as seleções");
     setSelectedItemIds(new Set());
   }, []);
 

@@ -96,3 +96,15 @@
     color: #6b7280;
     white-space: nowrap;
 }
+
+.empty {
+    grid-column: 1 / -1;
+    padding: 2.5rem 1.5rem;
+}
+
+.emptyActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}

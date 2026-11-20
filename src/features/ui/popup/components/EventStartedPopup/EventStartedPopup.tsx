@@ -1,8 +1,9 @@
 import React from "react";
-import { LuCalendarCheck, LuMapPin, LuX } from "react-icons/lu";
+import { LuMapPin, LuX } from "react-icons/lu";
 import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import images from "@/shared/utils/ui/images/images";
 import styles from "./EventStartedPopup.module.scss";
 
 interface EventStartedPopupProps {
@@ -38,7 +39,13 @@ const EventStartedPopup: React.FC<EventStartedPopupProps> = ({
       {imageUrl ? (
         <img src={imageUrl} alt="" aria-hidden="true" className={styles.bannerImage} />
       ) : (
-        <LuCalendarCheck size={56} className={styles.bannerFallbackIcon} aria-hidden="true" />
+        <img
+          src={images.event_images.icons.event_started_icon}
+          alt=""
+          aria-hidden="true"
+          className={styles.bannerFallbackIcon}
+          draggable={false}
+        />
       )}
       <div className={styles.bannerOverlay} aria-hidden="true" />
       <IconToggleButton
@@ -52,7 +59,6 @@ const EventStartedPopup: React.FC<EventStartedPopupProps> = ({
         radius="circle"
         className={styles.closeButton}
       />
-      <span className={styles.eyebrow}>Evento em andamento</span>
     </div>
 
     <div className={styles.body}>

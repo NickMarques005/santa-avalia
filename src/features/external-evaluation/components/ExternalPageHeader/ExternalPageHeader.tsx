@@ -24,11 +24,29 @@ const CRITICAL_MS = 15 * 60 * 1000;
 const pad = (value: number) => String(value).padStart(2, "0");
 
 /** Contagem até o fim do evento/apresentação — mesmo visual do timer da avaliação do membro. */
-const ExternalDeadlineBadge: React.FC<{ endsAt: string; compact: boolean }> = ({ endsAt, compact }) => {
-  const { days, hours, minutes, seconds, isFinished, totalMs = 0 } = useCountdown(endsAt);
+const ExternalDeadlineBadge: React.FC<{ endsAt: string; compact: boolean }> = ({
+  endsAt,
+  compact,
+}) => {
+  const {
+    days,
+    hours,
+    minutes,
+    seconds,
+    isFinished,
+    totalMs = 0,
+  } = useCountdown(endsAt);
   const critical = !isFinished && totalMs <= CRITICAL_MS;
-  const value = isFinished ? "Encerrado" : days > 0 ? `${days}d ${pad(hours)}h` : `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-  const label = isFinished ? "Prazo" : critical ? "Tempo esgotando" : "Avaliações encerram em";
+  const value = isFinished
+    ? "Encerrado"
+    : days > 0
+      ? `${days}d ${pad(hours)}h`
+      : `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+  const label = isFinished
+    ? "Prazo"
+    : critical
+      ? "Tempo esgotando"
+      : "Avaliações encerram em";
 
   return (
     <div
@@ -56,20 +74,38 @@ const ExternalDeadlineBadge: React.FC<{ endsAt: string; compact: boolean }> = ({
  * Cabeçalho das páginas do avaliador externo (magic link): logo + ajuda/contagem em cima e, embaixo,
  * o evento/apresentação do convite e quem está avaliando.
  */
-const ExternalPageHeader: React.FC<ExternalPageHeaderProps> = ({ context, evaluatorName, onBack }) => {
+const ExternalPageHeader: React.FC<ExternalPageHeaderProps> = ({
+  context,
+  evaluatorName,
+  onBack,
+}) => {
   const { isMobileLargeDown } = useResponsive();
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const isEvent = context?.type !== "presentation";
 
   return (
     <header className={styles.header}>
-      <HelpDrawer open={isHelpOpen} onClose={() => setIsHelpOpen(false)} slug="avaliacoes/como-avaliar" />
+      <HelpDrawer
+        open={isHelpOpen}
+        onClose={() => setIsHelpOpen(false)}
+        slug="avaliacoes/como-avaliar"
+      />
 
       <div className={styles.top}>
         <div className={styles.topInner}>
-          <WrapperLogoApp size={isMobileLargeDown ? "2.25rem" : "2.5rem"} radius="0.7rem" variant="filled-red" showLabel={!isMobileLargeDown} />
+          <WrapperLogoApp
+            size={isMobileLargeDown ? "2.25rem" : "2.5rem"}
+            radius="0.7rem"
+            variant="default"
+            showLabel={!isMobileLargeDown}
+          />
           <div className={styles.topActions}>
-            {context?.endsAt && !context.blocked && <ExternalDeadlineBadge endsAt={context.endsAt} compact={isMobileLargeDown} />}
+            {context?.endsAt && !context.blocked && (
+              <ExternalDeadlineBadge
+                endsAt={context.endsAt}
+                compact={isMobileLargeDown}
+              />
+            )}
             <IconToggleButton
               icon={LuCircleHelp}
               iconSize={20}
@@ -97,19 +133,43 @@ const ExternalPageHeader: React.FC<ExternalPageHeaderProps> = ({ context, evalua
                 radius="circle"
               />
             )}
-            <ExternalMediaTile kind="event" src={context.imageUrl} size={isMobileLargeDown ? 52 : 64} />
+            <ExternalMediaTile
+              kind={isEvent ? "event" : "presentation"}
+              src={context.imageUrl}
+              size={isMobileLargeDown ? 52 : 64}
+            />
             <div className={styles.contextText}>
-              <span className={styles.kicker}>{isEvent ? "Evento" : "Apresentação"}</span>
+              <span className={styles.kicker}>
+                {isEvent ? "Evento" : "Apresentação"}
+              </span>
               <h1 className={styles.contextName}>{context.name}</h1>
-              {context.shortDescription && <p className={styles.contextDescription}>{context.shortDescription}</p>}
+              {context.shortDescription && (
+                <p className={styles.contextDescription}>
+                  {context.shortDescription}
+                </p>
+              )}
             </div>
             {evaluatorName && (
-              <div className={styles.evaluator} title={`Avaliando como ${evaluatorName}`}>
-                <AvatarWrap alt={evaluatorName} icon={LuUserRound} shape="circle" size={32} scheme="neutral" variant="glass" />
+              <div
+                className={styles.evaluator}
+                title={`Avaliando como ${evaluatorName}`}
+              >
+                <AvatarWrap
+                  alt={evaluatorName}
+                  icon={LuUserRound}
+                  shape="circle"
+                  size={32}
+                  scheme="neutral"
+                  variant="glass"
+                />
                 {!isMobileLargeDown && (
                   <span className={styles.evaluatorText}>
-                    <span className={styles.evaluatorLabel}>Avaliando como</span>
-                    <span className={styles.evaluatorName}>{evaluatorName}</span>
+                    <span className={styles.evaluatorLabel}>
+                      Avaliando como
+                    </span>
+                    <span className={styles.evaluatorName}>
+                      {evaluatorName}
+                    </span>
                   </span>
                 )}
               </div>

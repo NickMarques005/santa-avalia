@@ -1,4 +1,5 @@
 import { GridColDef } from "@mui/x-data-grid";
+import { getReportOriginInfo } from "@/features/reports/constants/reportContext.constants";
 import { LuClock, LuFolderOpen } from "react-icons/lu";
 import MuiTableCellContent from "@/shared/mui/components/table/MuiTableCellContent/MuiTableCellContent";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
@@ -49,7 +50,7 @@ const allColumns = (getMenuOptions: ReportsColumnsHandlers["getMenuOptions"]): G
     renderCell: ({ row }) => {
       const typeConfig = TYPE_CONFIG[row.type];
       const TypeIcon = typeConfig.icon;
-      const subtitle = [row.eventName, getReportSubject(row)?.label].filter(Boolean).join(" · ");
+      const subtitle = [getReportOriginInfo(row).name, getReportSubject(row)?.label].filter(Boolean).join(" · ");
       return (
         <MuiTableCellContent>
           <span

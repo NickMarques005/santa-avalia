@@ -1,9 +1,11 @@
-import { useState, useCallback } from "react";
+import { useMemo, useState } from "react";
 import { TimelinePeriodKey } from "@/shared/types/features/period/period.types";
-import { SubmissionChartPoint, SubmissionTimelineResponse } from "@/features/evaluations/types/evaluation-submission.types";
+import { SubmissionChartPoint, SubmissionRecord } from "@/features/evaluations/types/evaluation-submission.types";
 import { groupSubmissionsByPeriod } from "@/features/home/helpers/groupSubmissionsByPeriod";
-import { submissionTimelineMock } from "@/shared/mocks/evaluationSubmissionMockData";
+import { useInsightSubmissions } from "@/features/home/services/homeInsights.api";
 import { PERIOD_TOTAL_LABEL } from "../../../../../../constants/timelinePeriodOptions";
+
+const NO_RECORDS: SubmissionRecord[] = [];
 
 interface UseSubmissionTimelineReturn {
     points: SubmissionChartPoint[];
@@ -14,41 +16,23 @@ interface UseSubmissionTimelineReturn {
     isLoading: boolean;
 }
 
-export function useSubmissionTimeline(initialPeriod: TimelinePeriodKey = "last7days"): UseSubmissionTimelineReturn {
-    const [period, setPeriodState] = useState<TimelinePeriodKey>(initialPeriod);
-    const [isLoading, setIsLoading] = useState(false);
+/** Envios no período (todos os eventos que gerencio) — o back devolve os registros, o agrupamento é daqui. */
+export function useSubmissionTimeline(
+    initialPeriod: TimelinePeriodKey = "last30days",
+): UseSubmissionTimelineReturn {
+    const [period, setPeriod] = useState<TimelinePeriodKey>(initialPeriod);
+    const { data, isLoading, isFetching } = useInsightSubmissions(period);
 
-    const [cache, setCache] = useState<Partial<Record<TimelinePeriodKey, { points: SubmissionChartPoint[]; total: number }>>>(() => {
-        const initial = submissionTimelineMock[initialPeriod] as SubmissionTimelineResponse;
-        const points = groupSubmissionsByPeriod(initial.records, initialPeriod);
-        return { [initialPeriod]: { points, total: initial.records.length } };
-    });
-
-    const setPeriod = useCallback((next: TimelinePeriodKey) => {
-        setPeriodState(next);
-        if (cache[next]) return;
-
-        setIsLoading(true);
-
-        // Substituir por: GET /submissions?period=next
-        Promise.resolve(submissionTimelineMock[next] as SubmissionTimelineResponse).then((response) => {
-            const points = groupSubmissionsByPeriod(response.records, next);
-            setCache((prev) => ({
-                ...prev,
-                [next]: { points, total: response.records.length },
-            }));
-            setIsLoading(false);
-        });
-    }, [cache]);
-
-    const current = cache[period] ?? { points: [], total: 0 };
+    // Enquanto o período novo carrega, o placeholder ainda é do anterior: não agrupar com a régua errada.
+    const records = data?.period === period ? data.records : NO_RECORDS;
+    const points = useMemo(() => groupSubmissionsByPeriod(records, period), [records, period]);
 
     return {
-        points: current.points,
-        total: current.total,
+        points,
+        total: records.length,
         period,
         periodLabel: PERIOD_TOTAL_LABEL[period],
         setPeriod,
-        isLoading,
+        isLoading: isLoading || (isFetching && data?.period !== period),
     };
 }

@@ -28,7 +28,7 @@ const severityClass: Record<string, string> = {
 const EventActivityGridCard = ({
   activity,
   isUnread,
-  onClick,
+  canOpenResource,
   onMarkAsRead,
   onOpenResource,
   onOpenActorProfile,
@@ -54,7 +54,7 @@ const EventActivityGridCard = ({
         activity.severity && styles[severityClass[activity.severity]],
       )}
       style={isUnread ? ({ "--unread-accent": unreadAccentColor } as React.CSSProperties) : undefined}
-      onClick={onClick}
+      onClick={canOpenResource ? onOpenResource : undefined}
       role="button"
       tabIndex={0}
     >
@@ -93,11 +93,15 @@ const EventActivityGridCard = ({
               dropdownMaxWidth={200}
               onSelect={handleSelect}
               actions={[
-                {
-                  label: "Abrir recurso",
-                  value: "open_resource",
-                  icon: LuExternalLink,
-                },
+                ...(canOpenResource
+                  ? [
+                      {
+                        label: "Abrir recurso",
+                        value: "open_resource" as const,
+                        icon: LuExternalLink,
+                      },
+                    ]
+                  : []),
                 ...(canOpenProfile
                   ? [
                       {

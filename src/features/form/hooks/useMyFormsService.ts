@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import { InfiniteData } from "@tanstack/react-query";
 import { PaginatedResult } from "@/shared/types/api/pagination.types";
 import {
@@ -8,6 +7,7 @@ import {
   MyFormsMeta,
 } from "@/features/form/types/form.item.types";
 import { useGetMyForms } from "@/features/form/services/useGetMyForms.api";
+import { useRetainedValue } from "@/shared/hooks/data/useRetainedValue";
 
 interface UseMyFormsServiceOpts {
   scope?: MyFormScope;
@@ -18,6 +18,9 @@ interface UseMyFormsServiceOpts {
   status?: string;
   visibility?: string;
   editedByMe?: boolean;
+  editingNow?: boolean;
+  withOpenRevision?: boolean;
+  excludeFormId?: string | null;
 }
 
 function flattenPages(
@@ -44,6 +47,9 @@ export function useMyFormsService({
   status,
   visibility,
   editedByMe,
+  editingNow,
+  withOpenRevision,
+  excludeFormId,
 }: UseMyFormsServiceOpts = {}) {
   const formsQuery = useGetMyForms({
     scope,
@@ -54,6 +60,9 @@ export function useMyFormsService({
     status,
     visibility,
     editedByMe,
+    editingNow,
+    withOpenRevision,
+    excludeFormId,
   });
 
   const rawCounts = extractCounts(formsQuery.data);
@@ -61,18 +70,15 @@ export function useMyFormsService({
   // PaginatedResult.total, já suportado pelo backend hoje (RDN-3O).
   const total = formsQuery.data?.pages[0]?.total ?? 0;
 
-  // Persiste os counts anteriores enquanto novos dados carregam — evita que
-  // as abas fiquem sem contagem durante a transição de filtros.
-  const countsRef = useRef<MyFormsCounts | undefined>(undefined);
-  if (rawCounts !== undefined) {
-    countsRef.current = rawCounts;
-  }
-  const counts = rawCounts ?? countsRef.current;
+  // A troca de filtro muda a chave da query (sem dado até carregar); as abas
+  // mantêm as contagens anteriores até as novas chegarem.
+  const counts = useRetainedValue(rawCounts);
+  const statusCounts = useRetainedValue(formsQuery.data?.pages[0]?.meta?.statusCounts);
 
   return {
     forms: flattenPages(formsQuery.data),
     counts,
-    statusCounts: formsQuery.data?.pages[0]?.meta?.statusCounts,
+    statusCounts,
     total,
     fetchNextPage: formsQuery.fetchNextPage,
     hasNextPage: Boolean(formsQuery.hasNextPage),

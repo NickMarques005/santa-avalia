@@ -1,22 +1,28 @@
 import React from "react";
 import { MdOutlineAssignment } from "react-icons/md";
+import type { HomeActiveEvaluations } from "@/features/home/types/home-insights.types";
 import HomeCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import styles from "./ActiveEvaluationsSection.module.scss";
 import ActiveEvaluationCard from "./components/ActiveEvaluationCard";
-import { useActiveEvaluations } from "./hooks/useActiveEvaluations";
+import { useActiveEvaluations } from "@/features/home/services/homeInsights.api";
 
 const EvalCardSkeleton: React.FC = () => <div className={styles.skeleton} />;
 
 const ActiveEvaluationsSection: React.FC = () => {
-  const { evaluations, isLoading } = useActiveEvaluations();
+  const { data, isLoading } = useActiveEvaluations();
+  // Fora dos dias de evento quase nunca há sessão aberta: o back cai para as últimas enviadas ("recent").
+  const mode: HomeActiveEvaluations["mode"] = data?.mode ?? "active";
+  const evaluations = data?.items ?? [];
+  const isRecent = mode === "recent";
 
   return (
     <HomeCardSection
-      header={{
-        title: "Avaliações em Andamento",
-        subtitle: "Sessões abertas no momento",
-      }}
+      header={
+        isRecent
+          ? { title: "Avaliações Recentes", subtitle: "Últimas enviadas nos seus eventos" }
+          : { title: "Avaliações em Andamento", subtitle: "Sessões abertas no momento" }
+      }
       className={styles.card}
     >
       {isLoading ? (
@@ -28,15 +34,19 @@ const ActiveEvaluationsSection: React.FC = () => {
       ) : evaluations.length === 0 ? (
         <EmptyStateFallback
           icon={<MdOutlineAssignment />}
-          title="Nenhuma avaliação em andamento"
-          description="Quando avaliadores iniciarem uma sessão, ela aparecerá aqui."
+          title={isRecent ? "Nenhuma avaliação enviada ainda" : "Nenhuma avaliação em andamento"}
+          description={
+            isRecent
+              ? "Quando avaliadores enviarem avaliações nos seus eventos, elas aparecerão aqui."
+              : "Quando avaliadores iniciarem uma sessão, ela aparecerá aqui."
+          }
           size="small"
           centered
         />
       ) : (
         <div className={styles.list}>
           {evaluations.map((item) => (
-            <ActiveEvaluationCard key={item.id} item={item} />
+            <ActiveEvaluationCard key={item.id} item={item} submitted={isRecent} />
           ))}
         </div>
       )}

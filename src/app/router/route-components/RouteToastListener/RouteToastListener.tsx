@@ -98,7 +98,6 @@ const RouteToastListener: React.FC = () => {
       }
 
       if (!user) {
-        console.debug("[RouteToastListener] payload requer auth mas não há sessão ativa.");
         return;
       }
 

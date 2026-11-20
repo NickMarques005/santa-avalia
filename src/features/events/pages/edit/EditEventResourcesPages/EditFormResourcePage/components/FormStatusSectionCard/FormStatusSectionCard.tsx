@@ -8,6 +8,7 @@ import {
   Cell,
   ResponsiveContainer,
 } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import { LuFileText } from "react-icons/lu";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback/EmptyStateFallback";
@@ -100,7 +101,7 @@ const FormStatusSectionCard: React.FC<FormStatusSectionCardProps> = ({
                 <YAxis type="category" dataKey="name" hide />
                 <Tooltip
                   cursor={{ fill: "transparent" }}
-                  content={({ active, payload: tooltipPayload }) => {
+                  content={<FloatingChartTooltip content={({ active, payload: tooltipPayload }) => {
                     if (!active || !tooltipPayload?.length) return null;
                     const entry = tooltipPayload[tooltipPayload.length - 1];
                     const segment = segments.find(
@@ -110,7 +111,7 @@ const FormStatusSectionCard: React.FC<FormStatusSectionCardProps> = ({
                     return (
                       <StatusTooltip active payload={[{ payload: segment }]} />
                     );
-                  }}
+                  }} />}
                 />
                 {visibleSegments.map((segment, index) => (
                   <Bar

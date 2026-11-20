@@ -387,7 +387,7 @@ const BuilderClipboardMenuProvider: React.FC<
 
         case "move_to_selected_section": {
           if (!targetItem) break;
-          moveToSectionBehavior.moveToSelectedSection(targetItem);
+          moveToSectionBehavior.moveToSelectedSection();
           break;
         }
 

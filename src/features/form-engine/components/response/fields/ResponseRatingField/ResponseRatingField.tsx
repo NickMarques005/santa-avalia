@@ -30,7 +30,8 @@ const ResponseRatingField: React.FC<ResponseRatingFieldProps> = ({
   const Icon = iconMap[scale.icon || "star"] || LuStar;
   const handleIconClick = (rating: number) => {
     if (readOnly) return;
-    onChange?.(rating);
+    // Clicar de novo na nota marcada desfaz a resposta.
+    onChange?.(rating === selectedValue ? undefined : rating);
   };
 
   return (

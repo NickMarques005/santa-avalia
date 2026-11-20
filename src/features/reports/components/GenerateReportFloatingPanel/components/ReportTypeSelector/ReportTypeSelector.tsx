@@ -13,24 +13,25 @@ interface ReportTypeSelectorProps {
   // `undefined` = ainda não escolhido (página `/criar`, onde os passos começam em aberto).
   value?: ReportType;
   onChange: (type: ReportType) => void;
-  // Tipos que o usuário pode escolher — o modo restrito do avaliador (RDN
-  // §5.1) só libera `evaluation`; os demais aparecem, mas travados.
-  allowedTypes: ReportType[];
+  // Tipos que a origem oferece (catálogo do contexto), na ordem de exibição.
+  types: ReportType[];
+  // Subconjunto que dá pra escolher — o modo restrito do avaliador (RDN §5.1) só
+  // libera `evaluation`; os demais aparecem, mas travados. Ausente = todos.
+  allowedTypes?: ReportType[];
 }
-
-const REPORT_TYPES: ReportType[] = ["evaluation", "project", "event", "comparative"];
 
 const ReportTypeSelector: React.FC<ReportTypeSelectorProps> = ({
   value,
   onChange,
+  types,
   allowedTypes,
 }) => (
   <div className={styles.grid} role="radiogroup" aria-label="Tipo de relatório">
-    {REPORT_TYPES.map((type) => {
+    {types.map((type) => {
       const cfg = TYPE_CONFIG[type];
       const Icon = REPORT_TYPE_FILLED_ICON[type];
       const selected = value === type;
-      const locked = !allowedTypes.includes(type);
+      const locked = !!allowedTypes && !allowedTypes.includes(type);
 
       return (
         <button

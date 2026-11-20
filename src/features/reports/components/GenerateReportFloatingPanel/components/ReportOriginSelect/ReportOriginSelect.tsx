@@ -1,9 +1,10 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useRef } from "react";
 import { LuBookOpen, LuCalendarDays, LuClipboardCheck, LuFolderOpen, LuTriangleAlert } from "react-icons/lu";
 import type { IconType } from "react-icons";
 import styles from "./ReportOriginSelect.module.scss";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import HintMessage from "@/shared/components/feedback/message/HintMessage";
+import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import type { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
 import type { ReportOriginOption } from "../../hooks/useReportOriginOptions";
 import type {
@@ -13,12 +14,16 @@ import type {
 
 interface ReportOriginSelectProps {
   origin: ReportOriginConfig;
-  eventName: string;
+  originName: string;
   options: ReportOriginOption[];
   value: string | undefined;
   onChange: (value: string | undefined) => void;
   isLoading: boolean;
   isError: boolean;
+  // Mais itens do que o dropdown carrega: mostra a busca (vai ao servidor).
+  searchable?: boolean;
+  search?: string;
+  onSearchChange?: (value: string | React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 const ORIGIN_ICON: Record<ReportOriginKind, IconType> = {
@@ -32,6 +37,13 @@ const ORIGIN_ICON: Record<ReportOriginKind, IconType> = {
 // `undefined` como valor de uma opção.
 const ALL_OPTION_VALUE = "__all__";
 
+const ORIGIN_SEARCH_PLACEHOLDER: Record<ReportOriginKind, string> = {
+  evaluation: "Buscar pelo projeto ou avaliador...",
+  project: "Buscar projeto...",
+  event: "",
+  discipline: "Buscar disciplina...",
+};
+
 const ORIGIN_EMPTY_MESSAGE: Record<ReportOriginKind, string> = {
   evaluation: "Nenhuma avaliação disponível neste evento.",
   project: "Nenhum projeto disponível neste evento.",
@@ -41,15 +53,25 @@ const ORIGIN_EMPTY_MESSAGE: Record<ReportOriginKind, string> = {
 
 const ReportOriginSelect: React.FC<ReportOriginSelectProps> = ({
   origin,
-  eventName,
+  originName,
   options,
   value,
   onChange,
   isLoading,
   isError,
+  searchable = false,
+  search = "",
+  onSearchChange,
 }) => {
   const Icon = ORIGIN_ICON[origin.kind];
   const isOptional = !origin.required;
+
+  // A busca troca as opções: o item já escolhido continua na lista mesmo fora do resultado.
+  const selectedRef = useRef<ReportOriginOption | null>(null);
+  const current = options.find((option) => option.value === value);
+  if (current) selectedRef.current = current;
+  const kept = !current && value && selectedRef.current?.value === value ? selectedRef.current : null;
+  const visibleOptions = useMemo(() => (kept ? [kept, ...options] : options), [kept, options]);
 
   const dropdownOptions = useMemo<SelectDropdownOption<string>[]>(
     () =>
@@ -59,12 +81,12 @@ const ReportOriginSelect: React.FC<ReportOriginSelectProps> = ({
               value: ALL_OPTION_VALUE,
               label: origin.placeholder,
               icon: Icon,
-              hasBottomDivider: options.length > 0,
+              hasBottomDivider: visibleOptions.length > 0,
             },
-            ...options,
+            ...visibleOptions,
           ]
-        : options,
-    [isOptional, origin.placeholder, Icon, options],
+        : visibleOptions,
+    [isOptional, origin.placeholder, Icon, visibleOptions],
   );
 
   // `event` não tem o que escolher: mostra o evento coberto, sem interação.
@@ -76,23 +98,36 @@ const ReportOriginSelect: React.FC<ReportOriginSelectProps> = ({
         </span>
         <span className={styles.staticText}>
           <span className={styles.caption}>{origin.label}</span>
-          <span className={styles.staticValue}>{eventName}</span>
+          <span className={styles.staticValue}>{originName}</span>
         </span>
       </div>
     );
   }
 
-  const warning = options.find((option) => option.value === value)?.warning;
-  const noOptions = !isLoading && !isError && options.length === 0;
+  const warning = visibleOptions.find((option) => option.value === value)?.warning;
+  const isSearching = !!search.trim();
+  const noOptions = !isLoading && !isError && options.length === 0 && !isSearching;
   const helper = isError
     ? "Não foi possível carregar as opções. Feche e abra o painel para tentar de novo."
     : noOptions && origin.required
       ? ORIGIN_EMPTY_MESSAGE[origin.kind]
-      : null;
+      : isSearching && options.length === 0
+        ? "Nada encontrado para essa busca."
+        : null;
 
   return (
     <div className={styles.field}>
       <span className={styles.caption}>{origin.label}</span>
+      {searchable && onSearchChange && (
+        <SearchDynamicInputField
+          value={search}
+          onChange={onSearchChange}
+          placeholder={ORIGIN_SEARCH_PLACEHOLDER[origin.kind]}
+          variant="outlined"
+          inputSize="md"
+          showClear
+        />
+      )}
       <SelectDropdown<string>
         options={dropdownOptions}
         selected={value ?? (isOptional ? ALL_OPTION_VALUE : undefined)}

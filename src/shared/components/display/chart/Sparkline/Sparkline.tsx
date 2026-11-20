@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, YAxis } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import ChartPointTooltip from "@/shared/components/overlay/tooltip/ChartPointTooltip";
 
 export interface SparklinePoint {
@@ -53,7 +54,7 @@ export default function Sparkline({
           <YAxis hide domain={["dataMin", "dataMax"]} />
           <Tooltip
             cursor={{ stroke: color, strokeOpacity: 0.3 }}
-            content={({ active, payload }) => {
+            content={<FloatingChartTooltip content={({ active, payload }) => {
               const point = payload?.[0]?.payload as SparklinePoint | undefined;
               if (!active || !point) return null;
               return (
@@ -62,7 +63,7 @@ export default function Sparkline({
                   label={formatLabel(point.at)}
                 />
               );
-            }}
+            }} />}
           />
           <Area
             type="monotone"

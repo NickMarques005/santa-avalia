@@ -12,6 +12,7 @@ import {
   type DeltaInfo,
 } from "@/features/evaluations/helpers/evaluationOverviewFormat.helpers";
 import type { EvaluationOverviewStatsResponse } from "@/features/evaluations/types/evaluation.overview.types";
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 interface OverviewKpiGridProps {
   stats: EvaluationOverviewStatsResponse | undefined;
@@ -30,8 +31,6 @@ const Delta: React.FC<{ info: DeltaInfo | null; suffix?: string }> = ({ info, su
   ) : (
     <span>Sem comparação no período</span>
   );
-
-const pluralize = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 const OverviewKpiGrid: React.FC<OverviewKpiGridProps> = ({ stats, isLoading, isError }) => {
   const placeholder = isLoading ? "…" : "—";
@@ -84,9 +83,9 @@ const OverviewKpiGrid: React.FC<OverviewKpiGridProps> = ({ stats, isLoading, isE
         footer={
           attention &&
           [
-            pluralize(attention.atRisk, "em risco", "em risco"),
-            pluralize(attention.overdue, "atrasada", "atrasadas"),
-            pluralize(attention.outliers, "outlier", "outliers"),
+            formatCount(attention.atRisk, "em risco", "em risco"),
+            formatCount(attention.overdue, "atrasada", "atrasadas"),
+            formatCount(attention.outliers, "outlier", "outliers"),
           ].join(" · ")
         }
         className={clsx(attention && attention.total > 0 && styles.attention)}
@@ -105,7 +104,7 @@ const OverviewKpiGrid: React.FC<OverviewKpiGridProps> = ({ stats, isLoading, isE
               {coverage.assignmentsWithoutEvaluator > 0 ? (
                 <span className={styles.coverageWarn}>
                   <LuTriangleAlert size={12} aria-hidden="true" />{" "}
-                  {pluralize(coverage.assignmentsWithoutEvaluator, "avaliação sem avaliador", "avaliações sem avaliador")}
+                  {formatCount(coverage.assignmentsWithoutEvaluator, "avaliação sem avaliador", "avaliações sem avaliador")}
                 </span>
               ) : (
                 <span>Todas as avaliações têm avaliador</span>

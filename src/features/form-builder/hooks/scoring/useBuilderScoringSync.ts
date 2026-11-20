@@ -4,6 +4,7 @@ import { syncSectionsWeightUpdatedToYDoc } from "@/app/stores/form-builder/middl
 import { recalculateAllWeights } from "@/shared/lib/scoring/calculations";
 import { getMaxScoreFromSettings } from "@/shared/lib/scoring/sync";
 import { reconcileSectionsScoringDependents } from "@/shared/lib/scoring/rescale";
+import { reconcileScoringAfterStructureChange } from "@/shared/lib/scoring/distribution";
 
 /**
  * Hook para sincronizar automaticamente scoring
@@ -28,17 +29,19 @@ export const useBuilderScoringSync = () => {
     if (!formId || reconciledFormIdRef.current === formId) return;
     reconciledFormIdRef.current = formId;
 
-    const { sections: reconciled, changed } =
-      reconcileSectionsScoringDependents(sections);
+    // Pesos que não fecham (perguntas ≠ 100% da seção, seções ≠ 100% do form, pergunta pontuada em seção sem peso) —
+    // drafts gravados antes do reequilíbrio automático das mudanças de estrutura.
+    const balanced = reconcileScoringAfterStructureChange(sections, sections, getMaxScoreFromSettings(formSettings));
+    const { sections: reconciled, changed } = reconcileSectionsScoringDependents(balanced);
 
-    if (!changed) return;
+    if (!changed && balanced === sections) return;
 
     setSections(reconciled);
     syncSectionsWeightUpdatedToYDoc(
       useFormBuilderStore.getState(),
       reconciled.map((s) => s.id),
     );
-  }, [formId, sections, setSections]);
+  }, [formId, formSettings, sections, setSections]);
 
   // Ref pra não reprocessar o mesmo maxScore em renders seguidos — só
   // inicializado depois do primeiro efeito (ver abaixo), nunca com `null`

@@ -26,6 +26,9 @@ import {
   type LiveEventQueryData,
 } from "@/features/events/services/live";
 import type { LiveEvaluationsPage } from "@/features/events/types/event.live.evaluation.types";
+import type { OpenAssignments } from "@/features/evaluations/types/open-assignment.types";
+import type { Response } from "@/shared/types/api/response.types";
+import { openAssignmentsKey } from "@/features/evaluations/services/evaluationQueryKeys";
 import type { EventSocketUpdatePayload } from "@/features/events/types/event.update.types";
 import type { EventPresenceUpdatePayload } from "@/features/events/types/event.presence.types";
 import type { EventProgressSocketPayload } from "@/features/events/types/event.live.progress.types";
@@ -99,12 +102,14 @@ export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProv
         queryKey: baseKey,
         predicate: (query) => LIVE_LIST_SEGMENTS.has(String(query.queryKey[3])),
       });
+      // "Minhas avaliações" → vínculos abertos: fica fora da chave do live (usa o id real), mas muda junto (envio, bloqueio, ausência).
+      if (roomEventId) queryClient.invalidateQueries({ queryKey: [...openAssignmentsKey(roomEventId)] });
     } else {
       if (pending.active) queryClient.invalidateQueries({ queryKey: [...baseKey, "active-evaluations"] });
       if (pending.board) queryClient.invalidateQueries({ queryKey: [...baseKey, "evaluations"] });
     }
     if (pending.shell) queryClient.invalidateQueries({ queryKey: baseKey, exact: true });
-  }, [cacheEventId, queryClient]);
+  }, [cacheEventId, roomEventId, queryClient]);
 
   const scheduleRefresh = useCallback(
     (what: Partial<PendingRefresh>) => {
@@ -207,6 +212,28 @@ export const CurrentEventLiveSocketProvider: React.FC<CurrentEventLiveSocketProv
 
       // Autosave (~1,5 s por avaliador): as linhas já foram atualizadas acima; só uma avaliação que ACABOU de
       // ficar em andamento muda a lista "em andamento agora" e pede recarga.
+      // Cronômetro: só a linha muda (já remendada acima) — e o chip do vínculo aberto, que vive em outra chave.
+      if (payload.subType === "evaluation_timer_updated") {
+        const timers = new Map(summaries.map((summary) => [summary.evaluationId, summary.timer ?? null]));
+        queryClient.setQueriesData<Response<OpenAssignments>>({ queryKey: [...openAssignmentsKey(roomEventId)] }, (old) => {
+          const projects = old?.data?.projects;
+          if (!projects?.some((project) => project.forms.some((form) => form.evaluationId && timers.has(form.evaluationId)))) return old;
+          return {
+            ...old!,
+            data: {
+              ...old!.data!,
+              projects: projects.map((project) => ({
+                ...project,
+                forms: project.forms.map((form) =>
+                  form.evaluationId && timers.has(form.evaluationId) ? { ...form, timer: timers.get(form.evaluationId) ?? null } : form,
+                ),
+              })),
+            },
+          };
+        });
+        return;
+      }
+
       if (payload.subType === "evaluation_answers_saved") {
         if (becameInProgress) scheduleRefresh({ active: true, board: true });
         return;

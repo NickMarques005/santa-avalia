@@ -11,7 +11,6 @@ export interface UseAutoSavingOptions {
   onSave: () => Promise<void> | void; //Função que será chamada para salvar
   onSuccess?: () => void; //Callback executado quando o save é bem-sucedido
   onError?: (error: unknown) => void; //Callback executado quando o save falha
-  debug?: boolean; //Se true, mostra logs de debug no console
 }
 
 /**
@@ -24,20 +23,10 @@ export const useAutoSaving = ({
   onSave,
   onSuccess,
   onError,
-  debug = false,
 }: UseAutoSavingOptions) => {
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isSavingRef = useRef(false);
   const mountedRef = useRef(true);
-
-  const log = useCallback(
-    (...args: unknown[]) => {
-      if (debug) {
-        console.log("[useAutoSave]", ...args);
-      }
-    },
-    [debug]
-  );
 
   // Cleanup no unmount
   useEffect(() => {
@@ -45,10 +34,9 @@ export const useAutoSaving = ({
       mountedRef.current = false;
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
-        log("Cleanup: timeout cancelado");
       }
     };
-  }, [log]);
+  }, []);
 
   // Lógica principal de auto-save
   useEffect(() => {
@@ -57,13 +45,6 @@ export const useAutoSaving = ({
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
         timeoutRef.current = null;
-        log(
-          "Timeout cancelado (enabled:",
-          enabled,
-          "changes:",
-          hasUnsavedChanges,
-          ")"
-        );
       }
       return;
     }
@@ -71,38 +52,31 @@ export const useAutoSaving = ({
     // Cancela timeout anterior
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
-      log("Timeout anterior cancelado, iniciando novo");
     }
 
     // Debounce: espera X ms após última mudança
     timeoutRef.current = setTimeout(async () => {
       if (!mountedRef.current) {
-        log("Componente desmontado, cancelando save");
         return;
       }
 
       if (isSavingRef.current) {
-        log("Já está salvando, pulando");
         return;
       }
 
       try {
         isSavingRef.current = true;
-        log("Iniciando auto-save...");
 
         await onSave();
 
-        log("✅ Auto-save concluído");
         onSuccess?.();
       } catch (error) {
-        log("❌ Erro no auto-save:", error);
         onError?.(error);
       } finally {
         isSavingRef.current = false;
       }
     }, interval);
 
-    log(`Timeout agendado para ${interval}ms`);
 
     // Cleanup ao mudar dependências
     return () => {
@@ -111,7 +85,7 @@ export const useAutoSaving = ({
         timeoutRef.current = null;
       }
     };
-  }, [hasUnsavedChanges, enabled, interval, onSave, onSuccess, onError, log]);
+  }, [hasUnsavedChanges, enabled, interval, onSave, onSuccess, onError]);
 
   // Retorna função para forçar save imediato
   const forceSave = useCallback(async () => {
@@ -121,25 +95,21 @@ export const useAutoSaving = ({
     }
 
     if (isSavingRef.current) {
-      log("forceSave: já está salvando");
       return;
     }
 
     try {
       isSavingRef.current = true;
-      log("forceSave: iniciando save manual...");
 
       await onSave();
 
-      log("forceSave: ✅ Save manual concluído");
       onSuccess?.();
     } catch (error) {
-      log("forceSave: ❌ Erro:", error);
       onError?.(error);
     } finally {
       isSavingRef.current = false;
     }
-  }, [onSave, onSuccess, onError, log]);
+  }, [onSave, onSuccess, onError]);
 
   return {
     /**

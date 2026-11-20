@@ -12,8 +12,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const logoutUser = async (onSuccess?: () => void) => {
     try {
-      const response = await signOut.mutateAsync();
-      console.log(response);
+      await signOut.mutateAsync();
 
       await firebaseAuthService.logoutFromFirebase();
       success('Você deslogou da sua conta com sucesso.');

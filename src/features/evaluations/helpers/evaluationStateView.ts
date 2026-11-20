@@ -54,6 +54,10 @@ const answerActions = (bundle: EvaluationDetailBundle, action: "evaluate" | "con
 const withEditNotice = (bundle: EvaluationDetailBundle, description: string) =>
   bundle.edit && !bundle.edit.allowed && bundle.edit.message ? `${description} ${bundle.edit.message}` : description;
 
+// Avaliação de apresentação não pode falar de "evento" em nenhum texto.
+const contextOf = (bundle: EvaluationDetailBundle) => (bundle.presentation ? "a apresentação" : "o evento");
+const ofContext = (bundle: EvaluationDetailBundle) => (bundle.presentation ? "da apresentação" : "do evento");
+
 /**
  * O que a visualização mostra no lugar do formulário. `null` = há respostas para exibir (enviada, ou rascunho visto
  * pela gestão). Os demais status não têm respostas: o formulário vazio em leitura parece um bug, então cada um
@@ -74,7 +78,7 @@ export const resolveViewEvaluationState = (bundle: EvaluationDetailBundle): Eval
         title: own ? "Esta avaliação ainda não abriu" : `A avaliação de ${name} ainda não abriu`,
         description: eventStarted
           ? "Ela fica disponível quando a sessão deste projeto começar. Até lá não há respostas para mostrar."
-          : "Ela fica disponível quando o evento começar. Até lá não há respostas para mostrar.",
+          : `Ela fica disponível quando ${contextOf(bundle)} começar. Até lá não há respostas para mostrar.`,
         details: buildDetails([["Abre em", opensAt]]),
         journeyStep: 0,
       };
@@ -97,8 +101,8 @@ export const resolveViewEvaluationState = (bundle: EvaluationDetailBundle): Eval
         icon: FaClock,
         title: own ? "Esta avaliação está atrasada" : `A avaliação de ${name} está atrasada`,
         description: own
-          ? withEditNotice(bundle, "A sessão já terminou, mas você ainda pode responder até o fim do evento.")
-          : "A sessão terminou sem que a avaliação fosse iniciada. Ela ainda pode ser respondida até o fim do evento.",
+          ? withEditNotice(bundle, `A sessão já terminou, mas você ainda pode responder até o fim ${ofContext(bundle)}.`)
+          : `A sessão terminou sem que a avaliação fosse iniciada. Ela ainda pode ser respondida até o fim ${ofContext(bundle)}.`,
         details: buildDetails([["Prazo era", formatDateTime(availability.sessionEndsAt)]]),
         journeyStep: 1,
         actions: own ? answerActions(bundle, "evaluate") : undefined,
@@ -121,7 +125,7 @@ export const resolveViewEvaluationState = (bundle: EvaluationDetailBundle): Eval
         tone: "neutral",
         icon: FaTimesCircle,
         title: own ? "Você não realizou esta avaliação" : `${name} não realizou a avaliação`,
-        description: "O evento terminou sem que ela fosse enviada, por isso não há respostas para mostrar.",
+        description: `${bundle.presentation ? "A apresentação foi encerrada" : "O evento terminou"} sem que ela fosse enviada, por isso não há respostas para mostrar.`,
       };
     case "no_show":
       return {
@@ -149,9 +153,18 @@ export const resolveEvaluatorResultsState = (bundle: EvaluationDetailBundle): Ev
         tone: "neutral",
         icon: FaUnlockAlt,
         title: "A nota do projeto é reservada à organização",
-        description: "Neste evento, o resultado consolidado não é compartilhado com os avaliadores. A sua avaliação está logo abaixo.",
+        description: `${bundle.presentation ? "Nesta apresentação" : "Neste evento"}, o resultado consolidado não é compartilhado com os avaliadores. A sua avaliação está logo abaixo.`,
       };
     case "after_event_end":
+      if (bundle.presentation) {
+        return {
+          tone: "info",
+          icon: FaHourglassHalf,
+          fallbackIllustration: HOURGLASS_ILLUSTRATION,
+          title: "O resultado aparece quando a apresentação for encerrada",
+          description: "A nota e a posição do projeto ficam disponíveis aqui depois que quem organiza encerrar a apresentação. A sua avaliação está logo abaixo.",
+        };
+      }
       return {
         tone: "info",
         icon: FaHourglassHalf,
@@ -185,7 +198,7 @@ export const resolveEvaluationLoadError = (error: Error | null): EvaluationState
       tone: "neutral",
       icon: FaLock,
       title: "Você não tem acesso a esta avaliação",
-      description: "Só o avaliador responsável e quem gerencia as avaliações do evento podem abri-la.",
+      description: "Só o avaliador responsável e quem gerencia as avaliações podem abri-la.",
       actions: ["back"],
     };
   }

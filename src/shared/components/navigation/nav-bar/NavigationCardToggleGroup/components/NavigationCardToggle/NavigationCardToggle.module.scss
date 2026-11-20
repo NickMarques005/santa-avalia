@@ -14,8 +14,11 @@
     overflow: hidden;
 }
 
+// A ilustração é absoluta: reserva o espaço dela à direita para não cobrir o texto.
 .card:has(.illustrationWrap) {
+    --illu-h: 72px;
     min-height: 92px;
+    padding-right: calc(var(--illu-h) + 6px);
 }
 
 .card:hover {
@@ -35,7 +38,8 @@
 
 .illustrationWrap {
     position: absolute;
-    height: 72px;
+    height: var(--illu-h);
+    width: var(--illu-h);
     bottom: -4px;
     right: 4px;
 }
@@ -97,11 +101,8 @@
     }
 
     .card:has(.illustrationWrap) {
+        --illu-h: 60px;
         min-height: 80px;
-    }
-
-    .illustrationWrap {
-        height: 60px;
     }
 
     .label {
@@ -119,11 +120,11 @@
     }
 
     .card:has(.illustrationWrap) {
+        --illu-h: 48px;
         min-height: 68px;
     }
 
     .illustrationWrap {
-        height: 48px;
         right: 2px;
     }
 
@@ -148,11 +149,11 @@
     }
 
     .card:has(.illustrationWrap) {
+        --illu-h: 40px;
         min-height: 48px;
     }
 
     .illustrationWrap {
-        height: 40px;
         right: 0;
     }
 
@@ -174,11 +175,8 @@
     }
 
     .card:has(.illustrationWrap) {
+        --illu-h: 36px;
         min-height: 62px;
-    }
-
-    .illustrationWrap {
-        height: 36px;
     }
 }
 
@@ -204,11 +202,11 @@
 }
 
 .card:where([data-size="compact"]):has(.illustrationWrap) {
+    --illu-h: 44px;
     min-height: 52px;
 }
 
 .card:where([data-size="compact"]) .illustrationWrap {
-    height: 44px;
     bottom: -2px;
 }
 
@@ -220,4 +218,24 @@
     flex-direction: row;
     align-items: baseline;
     gap: 8px;
+}
+
+// Até 550px o count fica sempre embaixo do rótulo, em todos os cards (padrão uniforme).
+@container navigation-card-group (max-width: 550px) {
+    .card:where([data-size="compact"]) .textBlock {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+}
+
+// Cards estreitos (3 lado a lado no celular): ilustração menor sobra mais espaço pro texto.
+@container navigation-card-group (max-width: 450px) {
+    .card:where([data-size="compact"]) {
+        padding-left: 10px;
+    }
+
+    .card:where([data-size="compact"]):has(.illustrationWrap) {
+        --illu-h: 34px;
+    }
 }

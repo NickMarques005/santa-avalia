@@ -59,7 +59,7 @@ export function useRequestMutation<
 
   return useMutation<TData, TError, TVariables, TContext>({
     mutationFn: (args) => makeRequest<TData>(requestConfig(args)),
-    retry: 1,
+    // Sem retry: POST/PATCH não são idempotentes e repetir após uma resposta perdida duplica o efeito.
     ...options,
   });
 }

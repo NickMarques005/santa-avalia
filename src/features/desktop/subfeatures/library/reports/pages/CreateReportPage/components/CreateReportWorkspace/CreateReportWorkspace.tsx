@@ -4,8 +4,10 @@ import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptySt
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { requestToastService } from "@/resources/toast/requestToastService";
 import Button from "@/shared/components/controls/toggle/button/Button";
-import type { AcademicEvent } from "@/features/events/types/event.types";
-import type { MyEventItem } from "@/features/events/types/event.item.types";
+import type { ReportOriginSource } from "@/features/reports/types/reportOrigin.types";
+import { REPORT_CONTEXT_CONFIG } from "@/features/reports/constants/reportContext.constants";
+import { useReportContextTypes } from "@/features/reports/services/useReportCatalog.api";
+import type { ReportOriginRowItem } from "../../helpers/reportOriginRow.helpers";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
 import { initialFromConfig } from "@/features/reports/helpers/reportPreset.helpers";
 import ReportTemplateFloatingPanel from "@/features/templates/components/report/ReportTemplateFloatingPanel";
@@ -30,8 +32,7 @@ import ReportAppearanceFields from "@/features/reports/components/GenerateReport
 import ReportGroupByField from "@/features/reports/components/GenerateReportFloatingPanel/components/ReportGroupByField";
 import ReportPreview from "@/features/reports/components/GenerateReportFloatingPanel/components/ReportPreview";
 import ReportPanelFooter from "@/features/reports/components/GenerateReportFloatingPanel/components/ReportPanelFooter";
-import ReportScheduleFloatingPanel from "@/features/reports/components/GenerateReportFloatingPanel/components/ReportScheduleFloatingPanel";
-import CreateReportEventRow from "../CreateReportEventRow/CreateReportEventRow";
+import CreateReportOriginRow from "../CreateReportOriginRow/CreateReportOriginRow";
 import CreateReportStepper, {
   type StepperStep,
   type StepperStepState,
@@ -43,11 +44,13 @@ import CreateReportPreviewPanel from "../CreateReportPreviewPanel/CreateReportPr
 import styles from "./CreateReportWorkspace.module.scss";
 
 interface CreateReportWorkspaceProps {
-  eventItem: MyEventItem;
-  event: AcademicEvent;
+  // Como a origem aparece no passo 0 / resumo.
+  originRow: ReportOriginRowItem;
+  // Evento ou apresentação, com as regras resolvidas.
+  origin: ReportOriginSource;
   // Modelo aplicado pelos cartões de "Comece de um modelo" — remonta o workspace (ver CreateReportPage).
   preset?: ReportPreset;
-  onChangeEvent: () => void;
+  onChangeOrigin: () => void;
   onApplyTemplate: (preset: ReportPreset) => void;
 }
 
@@ -67,26 +70,18 @@ const LAST_REQUIRED_STEP = 4;
 // (`useGenerateReportForm`) do painel de geração, só que em sequência: o passo N
 // só abre quando o N-1 foi concluído, e tipo/formato começam sem valor.
 const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
-  eventItem,
-  event,
+  originRow,
+  origin,
   preset,
-  onChangeEvent,
+  onChangeOrigin,
   onApplyTemplate,
 }) => {
   const { isLaptopDown } = useResponsive();
-  const defaultAppearance = event.settings?.reports?.appearance;
+  const contextLabel = REPORT_CONTEXT_CONFIG[origin.context].label;
+  const contextTypes = useReportContextTypes(origin.context);
 
-  const form = useGenerateReportForm({
-    eventId: event.id,
-    eventName: event.name,
-    preset,
-    restricted: false,
-    defaultAppearance,
-  });
-  const originOptions = useReportOriginOptions({
-    eventId: event.id,
-    type: form.type,
-  });
+  const form = useGenerateReportForm({ origin, preset, restricted: false });
+  const originOptions = useReportOriginOptions({ origin, type: form.type });
 
   // `stage` = quantos passos já foram concluídos; o passo N abre quando `stage >= N - 1`.
   // Um modelo aplicado já traz o tipo (e formato/peças pré-preenchidos, a confirmar).
@@ -97,7 +92,6 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
     [],
   );
 
-  const [isScheduleOpen, setIsScheduleOpen] = useState(false);
   const [isSaveTemplateOpen, setIsSaveTemplateOpen] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [generatedReportId, setGeneratedReportId] = useState<string | null>(
@@ -171,7 +165,7 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
 
   const steps = useMemo<StepperStep[]>(
     () => [
-      { id: "event", label: "Evento", subtitle: eventItem.name, state: "done" },
+      { id: "event", label: contextLabel, subtitle: originRow.name, state: "done" },
       {
         id: "type",
         label: "Tipo",
@@ -208,7 +202,8 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- stepState só depende de `stage`
     [
-      eventItem.name,
+      contextLabel,
+      originRow.name,
       stage,
       typeLabel,
       originLabel,
@@ -219,7 +214,7 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
   );
 
   const summary = [
-    { label: "Evento", value: eventItem.name },
+    { label: contextLabel, value: originRow.name },
     { label: "Tipo", value: stage >= 1 ? typeLabel : "—" },
     { label: "Origem", value: stage >= 2 ? originLabel : "—" },
     { label: "Formato", value: stage >= 3 ? formatLabel : "—" },
@@ -230,7 +225,7 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
       <ReportPreview
         type={form.type}
         format={form.format}
-        eventName={event.name}
+        originName={origin.name}
         primaryColor={
           form.resolvedAppearance.primaryColor || DEFAULT_REPORT_PRIMARY_COLOR
         }
@@ -282,16 +277,16 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
 
       <div className={styles.center}>
         <section id={STEP_ANCHOR.event} className={styles.eventStep}>
-          <h2 className={styles.eventStepTitle}>0. Evento</h2>
-          <CreateReportEventRow
-            event={eventItem}
+          <h2 className={styles.eventStepTitle}>0. {contextLabel}</h2>
+          <CreateReportOriginRow
+            item={originRow}
             trailing={
               <Button
                 scheme="neutral"
                 variant="outline"
                 size="sm"
                 disabled={isPending}
-                onClick={onChangeEvent}
+                onClick={onChangeOrigin}
               >
                 Alterar
               </Button>
@@ -304,7 +299,7 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
             reportId={generatedReportId}
             format={form.format}
             onGenerateAnother={() => setGeneratedReportId(null)}
-            onStartOver={onChangeEvent}
+            onStartOver={onChangeOrigin}
           />
         ) : (
           <>
@@ -318,7 +313,7 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
               <ReportTypeSelector
                 value={stage >= 1 ? form.type : undefined}
                 onChange={handleTypeChange}
-                allowedTypes={["evaluation", "project", "event", "comparative"]}
+                types={contextTypes}
               />
             </ReportPanelStep>
 
@@ -333,7 +328,7 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
               <ReportOriginSelect
                 key={form.type}
                 origin={form.origin}
-                eventName={event.name}
+                originName={origin.name}
                 options={originOptions.options}
                 value={form.originId}
                 onChange={handleOriginChange}
@@ -408,7 +403,7 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
             >
               <ReportAppearanceFields
                 format={form.format}
-                eventAppearance={defaultAppearance}
+                eventAppearance={origin.defaultAppearance}
                 override={form.appearanceOverride}
                 resolved={form.resolvedAppearance}
                 hasOverride={form.hasAppearanceOverride}
@@ -426,12 +421,11 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
                 persist={form.persist}
                 onPersistChange={form.setPersist}
                 restricted={false}
-                onSchedule={() => setIsScheduleOpen(true)}
                 onSaveAsTemplate={canGenerate ? () => setIsSaveTemplateOpen(true) : undefined}
                 onGenerate={() => generate(form.request)}
                 isGenerating={isPending}
                 validationMessage={footerMessage}
-                generateBlockedReason={null}
+                generateBlockedReason={origin.generateBlockedReason}
                 readyMessage="Tudo pronto para gerar."
                 onPreview={
                   isLaptopDown ? () => setIsPreviewOpen(true) : undefined
@@ -439,7 +433,7 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
               />
             </div>
 
-            <CreateReportTemplates onApply={onApplyTemplate} />
+            <CreateReportTemplates context={origin.context} onApply={onApplyTemplate} />
           </>
         )}
 
@@ -459,15 +453,6 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
         isOpen={isSaveTemplateOpen}
         onClose={() => setIsSaveTemplateOpen(false)}
         prefill={{ config: initialFromConfig(form.reportConfig) }}
-      />
-
-      <ReportScheduleFloatingPanel
-        isOpen={isScheduleOpen}
-        onClose={() => setIsScheduleOpen(false)}
-        eventId={event.id}
-        eventStatus={eventItem.status}
-        reportConfig={form.reportConfig}
-        onScheduled={() => setIsScheduleOpen(false)}
       />
     </div>
   );

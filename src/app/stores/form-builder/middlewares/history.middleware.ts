@@ -577,6 +577,19 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
     };
   },
 
+  applyFormSource: (_args, result) => {
+    const { mode, totalSections = 0, totalContents = 0 } = (result || {}) as {
+      mode?: "append" | "replace";
+      totalSections?: number;
+      totalContents?: number;
+    };
+    return {
+      type: "batch",
+      payload: {},
+      description: `${mode === "replace" ? "Substituir conteúdo por" : "Adicionar"} ${totalSections} seção(ões) e ${totalContents} item(s)`,
+    };
+  },
+
   importFormQuestions: (args, result) => {
     const {
       sectionIds = [],
@@ -918,10 +931,6 @@ export const HISTORY_IGNORE_ACTIONS = new Set([
   "setRelatedEvent",
   "setRelatedProject",
   "loadRelatedData",
-  "setCollaborators",
-  "addCollaborator",
-  "removeCollaborator",
-  "loadCollaborators",
   "copy",
   "cut",
   "paste",
@@ -981,7 +990,6 @@ export function recordHistory(
 
     triggerFormBuilderAutoSave(store, isStructuralActionType(toRecord.type));
 
-    console.log("[recordHistory] Snapshot gravado:", toRecord.description);
   } catch (err) {
     console.error(`[recordHistory:${actionName}] erro:`, err);
   }

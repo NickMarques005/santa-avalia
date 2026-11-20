@@ -1,3 +1,4 @@
+import type { EvaluationTimer, EvaluationTimerAction } from "@/features/evaluations/types/evaluationTimer.types";
 import { useCallback } from "react";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchPagination } from "@/resources/api/FetchPagination";
@@ -17,13 +18,20 @@ import type {
   PresentationSettings,
   PresentationProject,
   PresentationProjectMember,
-  PresentationProjectTimer,
   PresentationStatus,
   PresentationEvaluationItem,
   PresentationResults,
+  PresentationResultsScope,
+  PresentationProjectProgress,
+  PresentationOpenForm,
+  PresentationMyEvaluationsFilter,
+  PageMeta,
   PresentationFormUsage,
   PresentationFormSyncResult,
+  PresentationFormLinkResult,
 } from "@/features/presentations/types/presentation.types";
+import { evaluationDetailKey } from "@/features/evaluations/services/evaluationQueryKeys";
+import type { EvaluationDetailBundle } from "@/features/evaluations/types/evaluation.detail.types";
 import { fullApiServerUrl } from "@/shared/constants/url/server/ServerUrl";
 import type { DynamicImage } from "@/shared/types/features/image/image.types";
 
@@ -80,17 +88,31 @@ export function useGetPresentation(presentationId: string | undefined) {
   );
 }
 
-const stampTimer = (timer: PresentationProjectTimer | null | undefined, syncedAt: number) =>
-  timer ? { ...timer, syncedAt } : null;
+type EvaluationListCache = Response<Array<PresentationEvaluationItem | PresentationProjectProgress>>;
 
-/** Grava o cronômetro de um projeto no cache da lista (resposta da ação ou socket). */
+/**
+ * Grava o cronômetro de uma avaliação nos caches que o mostram (resposta da ação ou socket): as listas da aba Geral
+ * (minhas avaliações e andamento por projeto) e o detalhe aberto na tela de avaliar.
+ */
 export function usePatchPresentationTimer() {
   const queryClient = useQueryClient();
   return useCallback(
-    (presentationId: string, projectId: string, timer: PresentationProjectTimer | null) => {
-      const stamped = stampTimer(timer, Date.now());
-      queryClient.setQueryData<PaginatedResult<PresentationProject>>(presentationProjectsKey(presentationId), (cached) =>
-        cached ? { ...cached, data: cached.data.map((p) => (p.id === projectId ? { ...p, timer: stamped } : p)) } : cached,
+    (presentationId: string, evaluationId: string, timer: EvaluationTimer | null) => {
+      const patchItem = (item: PresentationEvaluationItem) => (item.id === evaluationId ? { ...item, timer } : item);
+      queryClient.setQueriesData<EvaluationListCache>({ queryKey: presentationEvaluationsKey(presentationId) }, (cached) =>
+        cached?.data
+          ? {
+              ...cached,
+              data: cached.data.map((row) =>
+                "evaluations" in row ? { ...row, evaluations: row.evaluations.map(patchItem) } : patchItem(row),
+              ),
+            }
+          : cached,
+      );
+      queryClient.setQueryData<Response<EvaluationDetailBundle>>([...evaluationDetailKey(evaluationId)], (cached) =>
+        cached?.data?.presentation
+          ? { ...cached, data: { ...cached.data, presentation: { ...cached.data.presentation, timer } } }
+          : cached,
       );
     },
     [queryClient],
@@ -102,25 +124,14 @@ export function useListPresentationProjects(presentationId: string | undefined) 
   return useQuery<PaginatedResult<PresentationProject>, Error>({
     queryKey: presentationProjectsKey(presentationId ?? ""),
     queryFn: async () => {
-      const result = await fetchPagination<PresentationProject>({
+      return fetchPagination<PresentationProject>({
         endpoint: PRESENTATION_ENDPOINTS.PROJECTS(presentationId ?? ""),
         query: { page: 1, limit: 100 },
       });
-      const syncedAt = Date.now();
-      return { ...result, data: result.data.map((project) => ({ ...project, timer: stampTimer(project.timer, syncedAt) })) };
     },
     enabled: !!presentationId,
     staleTime: 1000 * 30,
   });
-}
-
-/** Gestão recebe todas as avaliações; participante só as próprias (o servidor decide). Atualiza sozinho durante a apresentação. */
-export function useListPresentationEvaluations(presentationId: string | undefined, { live = false } = {}) {
-  return useRequestQuery<Response<PresentationEvaluationItem[]>>(
-    [...presentationEvaluationsKey(presentationId ?? "")],
-    { endpoint: PRESENTATION_ENDPOINTS.EVALUATIONS(presentationId ?? "") },
-    { enabled: !!presentationId, staleTime: 1000 * 10, refetchInterval: live ? 1000 * 20 : false },
-  );
 }
 
 /** Onde um formulário da biblioteca é usado em apresentações (só o dono recebe a lista). */
@@ -132,11 +143,147 @@ export function usePresentationFormUsage(formId: string | undefined, enabled = t
   );
 }
 
-export function useGetPresentationResults(presentationId: string | undefined, { enabled = true, live = false } = {}) {
-  return useRequestQuery<Response<PresentationResults>>(
-    [...presentationResultsKey(presentationId ?? "")],
-    { endpoint: PRESENTATION_ENDPOINTS.RESULTS(presentationId ?? "") },
-    { enabled: !!presentationId && enabled, staleTime: 1000 * 10, refetchInterval: live ? 1000 * 30 : false, retry: false },
+/**
+ * Sem `page`: o resultado completo. Com `page`: a página do ranking (`scope: "ranking"`, só com nota) ou de todos os
+ * projetos (`scope: "all"`, o ranking primeiro e depois os sem nota) + o resumo geral.
+ */
+export function useGetPresentationResults(
+  presentationId: string | undefined,
+  {
+    enabled = true,
+    live = false,
+    page,
+    limit = 8,
+    scope = "ranking",
+  }: { enabled?: boolean; live?: boolean; page?: number; limit?: number; scope?: PresentationResultsScope } = {},
+) {
+  return useRequestQuery<Response<PresentationResults, PageMeta>>(
+    [...presentationResultsKey(presentationId ?? ""), page ?? "all", page ? limit : "all", page ? scope : "all"],
+    {
+      endpoint: PRESENTATION_ENDPOINTS.RESULTS(presentationId ?? ""),
+      queryParams: page ? { page, limit, scope } : undefined,
+    },
+    {
+      enabled: !!presentationId && enabled,
+      staleTime: 1000 * 10,
+      refetchInterval: live ? 1000 * 30 : false,
+      retry: false,
+      placeholderData: keepPreviousData,
+    },
+  );
+}
+
+export type MyPresentationEvaluationsMeta = PageMeta & { counts: Record<PresentationMyEvaluationsFilter, number> };
+
+/** As MINHAS avaliações, paginadas e filtradas no servidor (counts de cada filtro no meta). */
+export function useListMyPresentationEvaluations(
+  presentationId: string | undefined,
+  { page, filter, limit = 8, live = false }: { page: number; filter: PresentationMyEvaluationsFilter; limit?: number; live?: boolean },
+) {
+  return useRequestQuery<Response<PresentationEvaluationItem[], MyPresentationEvaluationsMeta>>(
+    [...presentationEvaluationsKey(presentationId ?? ""), "mine", filter, page],
+    {
+      endpoint: PRESENTATION_ENDPOINTS.EVALUATIONS(presentationId ?? ""),
+      queryParams: { scope: "mine", filter, page, limit },
+    },
+    {
+      enabled: !!presentationId,
+      staleTime: 1000 * 10,
+      refetchInterval: live ? 1000 * 20 : false,
+      placeholderData: keepPreviousData,
+    },
+  );
+}
+
+/** Vínculos abertos (ninguém designado nem avaliando) para o participante pegar. */
+export function useListOpenPresentationForms(
+  presentationId: string | undefined,
+  { page, limit = 8, enabled = true, live = false }: { page: number; limit?: number; enabled?: boolean; live?: boolean },
+) {
+  return useRequestQuery<Response<PresentationOpenForm[], PageMeta>>(
+    [...presentationEvaluationsKey(presentationId ?? ""), "open", page],
+    { endpoint: PRESENTATION_ENDPOINTS.EVALUATIONS_OPEN(presentationId ?? ""), queryParams: { page, limit } },
+    {
+      enabled: !!presentationId && enabled,
+      staleTime: 1000 * 10,
+      refetchInterval: live ? 1000 * 20 : false,
+      placeholderData: keepPreviousData,
+    },
+  );
+}
+
+/** Gestão: define quem avalia um formulário no projeto (vazio = vínculo aberto). */
+export function useSetPresentationFormEvaluators() {
+  const invalidate = useInvalidatePresentation();
+  return useRequestMutation<
+    Response<{ projectId: string; formId: string; evaluatorIds: string[] }>,
+    DefaultRequestError,
+    { presentationId: string; projectId: string; formId: string; evaluatorIds: string[] }
+  >({
+    requestConfig: ({ presentationId, projectId, formId, evaluatorIds }) => ({
+      endpoint: PRESENTATION_ENDPOINTS.PROJECT_FORM_EVALUATORS(presentationId, projectId, formId),
+      method: "PUT",
+      data: { evaluatorIds },
+    }),
+    retry: false,
+    onSuccess: (_r, { presentationId }) => invalidate(presentationId),
+  });
+}
+
+/** Participante pega um vínculo aberto; devolve a avaliação criada para abrir a tela de avaliar. */
+export function useClaimPresentationForm() {
+  const invalidate = useInvalidatePresentation();
+  return useRequestMutation<
+    Response<{ evaluationId: string | null; projectId: string; formId: string }>,
+    DefaultRequestError,
+    { presentationId: string; projectId: string; formId: string }
+  >({
+    requestConfig: ({ presentationId, projectId, formId }) => ({
+      endpoint: PRESENTATION_ENDPOINTS.PROJECT_FORM_CLAIM(presentationId, projectId, formId),
+      method: "POST",
+    }),
+    retry: false,
+    onSuccess: (_r, { presentationId }) => invalidate(presentationId),
+  });
+}
+
+/** Quem pegou desiste da vaga (antes de enviar): a avaliação some e o vínculo volta a ser aberto. */
+export function useReleasePresentationClaim() {
+  const invalidate = useInvalidatePresentation();
+  return useRequestMutation<
+    Response<{ projectId: string; formId: string }>,
+    DefaultRequestError,
+    { presentationId: string; evaluationId: string }
+  >({
+    requestConfig: ({ presentationId, evaluationId }) => ({
+      endpoint: PRESENTATION_ENDPOINTS.EVALUATION_CLAIM(presentationId, evaluationId),
+      method: "DELETE",
+    }),
+    retry: false,
+    onSuccess: (_r, { presentationId }) => invalidate(presentationId),
+  });
+}
+
+export type PresentationProgressSort = "order" | "least";
+export type PresentationProgressMeta = PageMeta & { counts: { submitted: number; total: number } };
+
+/** Gestão: andamento paginado por projeto (um projeto nunca se divide entre páginas). */
+export function useListPresentationProjectProgress(
+  presentationId: string | undefined,
+  { page, sort, limit = 8, live = false }: { page: number; sort: PresentationProgressSort; limit?: number; live?: boolean },
+) {
+  return useRequestQuery<Response<PresentationProjectProgress[], PresentationProgressMeta>>(
+    [...presentationEvaluationsKey(presentationId ?? ""), "progress", sort, page],
+    {
+      endpoint: PRESENTATION_ENDPOINTS.EVALUATIONS_PROGRESS(presentationId ?? ""),
+      queryParams: { sort, page, limit },
+    },
+    {
+      enabled: !!presentationId,
+      staleTime: 1000 * 10,
+      refetchInterval: live ? 1000 * 20 : false,
+      placeholderData: keepPreviousData,
+    },
   );
 }
 
@@ -251,6 +398,24 @@ export function usePresentationDiscipline() {
   });
 }
 
+/** Vincula um form da biblioteca a vários projetos numa chamada só; sem projectIds = todos os projetos. */
+export function useLinkPresentationForm() {
+  const invalidate = useInvalidatePresentation();
+  return useRequestMutation<
+    Response<PresentationFormLinkResult>,
+    DefaultRequestError,
+    { presentationId: string; formId: string; projectIds?: string[] }
+  >({
+    requestConfig: ({ presentationId, formId, projectIds }) => ({
+      endpoint: PRESENTATION_ENDPOINTS.FORMS_LINK(presentationId),
+      method: "POST",
+      data: projectIds ? { formId, projectIds } : { formId },
+    }),
+    retry: false,
+    onSuccess: (_r, { presentationId }) => invalidate(presentationId),
+  });
+}
+
 /** Troca as cópias desatualizadas pela versão atual da biblioteca (rascunho); sem formIds = todas. */
 export function useSyncPresentationForms() {
   const invalidate = useInvalidatePresentation();
@@ -292,11 +457,19 @@ export function useSetPresentationDisciplineProjects() {
   });
 }
 
+export type PresentationLifecycleAction = "start" | "finish" | "cancel";
+
+const LIFECYCLE_ENDPOINT: Record<PresentationLifecycleAction, (id: string) => string> = {
+  start: PRESENTATION_ENDPOINTS.START,
+  finish: PRESENTATION_ENDPOINTS.FINISH,
+  cancel: PRESENTATION_ENDPOINTS.CANCEL,
+};
+
 export function usePresentationLifecycle() {
   const invalidate = useInvalidatePresentation();
-  return useRequestMutation<Response<Presentation>, DefaultRequestError, { presentationId: string; action: "start" | "finish" }>({
+  return useRequestMutation<Response<Presentation>, DefaultRequestError, { presentationId: string; action: PresentationLifecycleAction }>({
     requestConfig: ({ presentationId, action }) => ({
-      endpoint: action === "start" ? PRESENTATION_ENDPOINTS.START(presentationId) : PRESENTATION_ENDPOINTS.FINISH(presentationId),
+      endpoint: LIFECYCLE_ENDPOINT[action](presentationId),
       method: "PATCH",
     }),
     retry: false,
@@ -304,22 +477,23 @@ export function usePresentationLifecycle() {
   });
 }
 
-export type PresentationTimerAction = "start" | "pause" | "reset";
+export type PresentationTimerAction = EvaluationTimerAction;
 
 export function useControlPresentationTimer() {
   const patchTimer = usePatchPresentationTimer();
   return useRequestMutation<
-    Response<{ projectId: string; timer: PresentationProjectTimer | null }>,
+    Response<{ evaluationId: string; projectId: string; timer: EvaluationTimer | null }>,
     DefaultRequestError,
-    { presentationId: string; projectId: string; action: PresentationTimerAction }
+    { presentationId: string; evaluationId: string; action: PresentationTimerAction }
   >({
-    requestConfig: ({ presentationId, projectId, action }) => ({
-      endpoint: PRESENTATION_ENDPOINTS.PROJECT_TIMER(presentationId, projectId),
+    requestConfig: ({ presentationId, evaluationId, action }) => ({
+      endpoint: PRESENTATION_ENDPOINTS.EVALUATION_TIMER(presentationId, evaluationId),
       method: "PATCH",
       data: { action },
     }),
     retry: false,
-    onSuccess: (response, { presentationId, projectId }) => patchTimer(presentationId, projectId, response.data?.timer ?? null),
+    onSuccess: (response, { presentationId, evaluationId }) =>
+      patchTimer(presentationId, evaluationId, response.data?.timer ?? null),
   });
 }
 

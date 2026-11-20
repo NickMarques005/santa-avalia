@@ -10,7 +10,6 @@ export const ResponseScoringDataProvider: React.FC<ResponseScoringDataProviderPr
   const { scoringData, updateScoringData, clearScoringData } =
     useAppFormScoringData({ initialScoringData });
 
-    console.log(scoringData);
 
   const value = useMemo(
     () => ({ scoringData, updateScoringData, clearScoringData }),

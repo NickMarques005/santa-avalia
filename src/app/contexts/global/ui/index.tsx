@@ -13,7 +13,6 @@ export const UIProviderGroup = ({ children }: { children: ReactNode }) => (
             >
                 <UnsavedDataProvider
                     enableBrowserWarning={true}
-                    debug={import.meta.env.DEV} // Debug apenas em desenvolvimento
                 >
                     {children}
                 </UnsavedDataProvider>

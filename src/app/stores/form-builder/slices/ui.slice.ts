@@ -205,7 +205,6 @@ export const createUISlice: StateCreator<
   },
 
   selectQuestionOption: (option) => {
-    console.log("Selecionando opção de questão: ", option);
     if (!option) {
       set((state) => ({
         ...state,

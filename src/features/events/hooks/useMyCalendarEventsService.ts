@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { useRetainedValue } from "@/shared/hooks/data/useRetainedValue";
 import { useGetMyCalendarEvents } from "@/features/events/services/useGetMyCalendarEvents.api";
 import { useGetMyEventsAwaitingDate } from "@/features/events/services/useGetMyEventsAwaitingDate.api";
 import { PublicationStatusFilter } from "@/features/events/types/event-controls.types";
@@ -44,19 +45,10 @@ export function useMyCalendarEventsService({
     [calendarQuery.data],
   );
 
-  const rawLifecycleCounts = calendarQuery.data?.success
-    ? calendarQuery.data.meta?.counts
-    : undefined;
-
-  // Persiste os counts anteriores enquanto novos dados carregam.
-  // Evita que os tabs de status fiquem sem contagem durante troca de mês/filtro.
-  const lifecycleCountsRef = useRef<MyEventLifecycleCounts | undefined>(
-    undefined,
+  // Mantém as contagens anteriores durante a troca de mês/filtro.
+  const lifecycleCounts = useRetainedValue<MyEventLifecycleCounts>(
+    calendarQuery.data?.success ? calendarQuery.data.meta?.counts : undefined,
   );
-  if (rawLifecycleCounts !== undefined) {
-    lifecycleCountsRef.current = rawLifecycleCounts;
-  }
-  const lifecycleCounts = rawLifecycleCounts ?? lifecycleCountsRef.current;
 
   const awaitingDatePayload = awaitingDateQuery.data?.success
     ? awaitingDateQuery.data.data

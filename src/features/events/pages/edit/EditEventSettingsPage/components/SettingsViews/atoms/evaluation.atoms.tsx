@@ -176,6 +176,41 @@ export const SettingEvaluationConsolidationMethod: React.FC = () => {
   );
 };
 
+// Livre a qualquer momento (inclusive com o evento no ar): só liga/desliga o cronômetro na tela de avaliar.
+export const SettingEvaluationTimerMinutes: React.FC = () => {
+  const { control } = useFormContext<EventSettings>();
+  return (
+    <Controller
+      control={control}
+      name="evaluation.evaluationTimerMinutes"
+      render={({ field }) => (
+        <FormControlRow
+          id="evaluation.evaluationTimerMinutes"
+          label="Tempo por avaliação"
+          description="Liga um cronômetro na tela de avaliar: o avaliador inicia quando começar e vê quanto falta. Passar do tempo só sinaliza (segue contando o excedente) — nada trava. Em branco = desligado."
+          control={
+            <TextField
+              value={field.value ?? ""}
+              onChange={(event) =>
+                field.onChange(event.target.value === "" ? null : Math.max(1, Math.min(180, Math.round(Number(event.target.value)))))
+              }
+              type="number"
+              size="small"
+              placeholder="Desligado"
+              inputProps={{ min: 1, max: 180, step: 1 }}
+              InputProps={{ endAdornment: <span style={{ fontSize: 12, color: "#6b7280" }}>min</span> }}
+              style={{ width: 140 }}
+              aria-label="Tempo por avaliação, em minutos"
+            />
+          }
+          compact
+          hasDivider
+        />
+      )}
+    />
+  );
+};
+
 export const SettingEvaluationOutlierThreshold: React.FC = () => {
   const { control } = useFormContext<EventSettings>();
   const { currentEvent } = useCurrentEditEvent();

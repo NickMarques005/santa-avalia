@@ -17,16 +17,13 @@ export const useGetSettingsRedirectSSOResult = ({
   useEffect(() => {
     const checkRedirectResult = async () => {
       try {
-        console.log("Verificando resultado do redirect para vinculação...");
 
         const result = await firebaseProviderService.getRedirectResult();
 
         if (!result?.user) {
-          console.log("ℹ Nenhum resultado de redirect encontrado.");
           return;
         }
 
-        console.log("Resultado encontrado!!!");
         // Acionar loading de redirect
         setLoading(true);
 

@@ -5,8 +5,21 @@ import type { Form, FormSection } from "@/features/form/types/form.types";
 import type { FormSettings } from "@/features/form/types/form-settings.types";
 import type { FormScoringConfig } from "@/features/form/types/form-scoring.types";
 
-// Revisão do formulário PUBLICADO (edição durante o evento) — ver PLANO_REVISAO_FORM_EM_ANDAMENTO no backend.
+// Revisão do formulário PUBLICADO — ver PLANO_REVISAO_FORM_EM_ANDAMENTO e PLANO_REVISAO_FORM_BIBLIOTECA no backend.
 // Funções puras (sem React Query): o builder é um store Zustand e chama direto, como `formBuilder.api.ts`.
+// `eventId` null = form da biblioteca (rota `forms/:id/revision`; sem pausa, seções vão pelo PATCH do rascunho).
+
+/**
+ * Qual rota de revisão o form usa: o `eventId` (form de evento), `null` (biblioteca) ou `undefined` (sem revisão —
+ * cópia de apresentação, que só muda pelos serviços da apresentação).
+ */
+export const revisionScopeOf = (
+  form: { type?: string | null; eventId?: string | null } | null | undefined,
+): string | null | undefined => {
+  if (form?.type === "event") return form.eventId ?? undefined;
+  if (form?.type === "single") return null;
+  return undefined;
+};
 
 export interface FormRevisionDraft {
   sections: FormSection[];
@@ -37,7 +50,10 @@ export type FormRevisionChangeKind =
   | "question_added"
   | "question_removed"
   | "question_edited"
+  | "question_moved"
   | "question_scoring_changed"
+  | "scoring_rebalanced"
+  | "order_changed"
   | "logic_changed"
   | "content_changed"
   | "max_score_changed"
@@ -45,6 +61,7 @@ export type FormRevisionChangeKind =
 
 export interface FormRevisionChange {
   kind: FormRevisionChangeKind;
+  /** Recursos (seção/pergunta) em `**negrito**` — renderizar com MarkupText. */
   title: string;
   sectionId?: string;
   questionId?: string;
@@ -80,7 +97,7 @@ const unwrap = <T>(res: Response<T>, fallback: string): T => {
   return res.data;
 };
 
-export async function fetchFormRevisionApi(eventId: string, formId: string) {
+export async function fetchFormRevisionApi(eventId: string | null, formId: string) {
   const res = await makeRequest<Response<{ revision: number; draft: FormRevisionDraft }>>({
     endpoint: FORM_ENDPOINTS.REVISION(eventId, formId),
     method: "GET",
@@ -88,7 +105,7 @@ export async function fetchFormRevisionApi(eventId: string, formId: string) {
   return unwrap(res, "Não foi possível carregar a revisão do formulário.");
 }
 
-export async function fetchFormRevisionDiffApi(eventId: string, formId: string) {
+export async function fetchFormRevisionDiffApi(eventId: string | null, formId: string) {
   const res = await makeRequest<Response<FormRevisionDiff>>({
     endpoint: FORM_ENDPOINTS.REVISION_DIFF(eventId, formId),
     method: "GET",
@@ -110,7 +127,7 @@ export async function fetchFormRevisionPausePreviewApi(eventId: string, formId: 
   return unwrap(res, "Não foi possível carregar as avaliações do formulário.");
 }
 
-export async function openFormRevisionApi(eventId: string, formId: string, pauseResponses: boolean) {
+export async function openFormRevisionApi(eventId: string | null, formId: string, pauseResponses: boolean) {
   const res = await makeRequest<Response<{ form: Form; pausedCount: number }>>({
     endpoint: FORM_ENDPOINTS.REVISION(eventId, formId),
     method: "POST",
@@ -120,12 +137,15 @@ export async function openFormRevisionApi(eventId: string, formId: string, pause
 }
 
 export async function patchFormRevisionApi(
-  eventId: string,
+  eventId: string | null,
   formId: string,
-  // Parcial: só os campos alterados (ver revisionDraftSync.helpers).
-  payload: { scoring?: Partial<FormScoringConfig>; settings?: Partial<FormSettings> },
+  // Pontuação/configurações parciais: só os campos alterados (ver revisionDraftSync.helpers). `sections` (inteiras)
+  // só no form da biblioteca — no evento vêm pelo Y.Doc.
+  payload: { scoring?: Partial<FormScoringConfig>; settings?: Partial<FormSettings>; sections?: FormSection[] },
 ) {
-  const res = await makeRequest<Response<{ scoring: FormScoringConfig | null; settings: FormSettings | null }>>({
+  const res = await makeRequest<
+    Response<{ scoring: FormScoringConfig | null; settings: FormSettings | null; sections?: FormSection[] }>
+  >({
     endpoint: FORM_ENDPOINTS.REVISION(eventId, formId),
     method: "PATCH",
     data: payload,
@@ -133,7 +153,7 @@ export async function patchFormRevisionApi(
   return unwrap(res, "Não foi possível salvar o rascunho da revisão.");
 }
 
-export async function discardFormRevisionApi(eventId: string, formId: string) {
+export async function discardFormRevisionApi(eventId: string | null, formId: string) {
   const res = await makeRequest<Response<{ form: Form; unlockedCount: number }>>({
     endpoint: FORM_ENDPOINTS.REVISION(eventId, formId),
     method: "DELETE",
@@ -142,7 +162,7 @@ export async function discardFormRevisionApi(eventId: string, formId: string) {
 }
 
 export async function publishFormRevisionApi(
-  eventId: string,
+  eventId: string | null,
   formId: string,
   payload: { newQuestionsPolicy: NewQuestionsPolicy; confirmRemovals: boolean },
 ) {

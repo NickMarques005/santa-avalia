@@ -12,6 +12,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import styles from "./OverviewChartCard.module.scss";
 import useBreakpointDown from "@/shared/hooks/ui/useBreakpointDown";
 import ToggleGroup from "@/shared/components/controls/toggle/group/ToggleGroup";
@@ -98,7 +99,7 @@ const OverviewChartCard: React.FC<OverviewChartCardProps> = ({ chart, isLoading,
           <CartesianGrid vertical={false} stroke="#eef0f3" />
           <XAxis dataKey="label" tick={axisTick} tickLine={false} axisLine={false} minTickGap={18} />
           <YAxis tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
-          <Tooltip
+          <Tooltip content={<FloatingChartTooltip />}
             cursor={{ fill: "rgba(225, 29, 72, 0.06)" }}
             formatter={(value, name) => [value, name === "completed" ? "Avaliações concluídas" : "Acumulado"]}
           />
@@ -122,7 +123,7 @@ const OverviewChartCard: React.FC<OverviewChartCardProps> = ({ chart, isLoading,
             axisLine={false}
             tickFormatter={(name: string) => (name.length > eventLabelMax ? `${name.slice(0, eventLabelMax - 1)}…` : name)}
           />
-          <Tooltip
+          <Tooltip content={<FloatingChartTooltip />}
             cursor={{ fill: "rgba(225, 29, 72, 0.06)" }}
             formatter={(value, name) => [value, name === "completed" ? "Concluídas" : "Pendentes"]}
           />
@@ -137,7 +138,7 @@ const OverviewChartCard: React.FC<OverviewChartCardProps> = ({ chart, isLoading,
         <CartesianGrid vertical={false} stroke="#eef0f3" />
         <XAxis dataKey="label" tick={axisTick} tickLine={false} axisLine={false} />
         <YAxis tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
-        <Tooltip cursor={{ fill: "rgba(124, 108, 240, 0.08)" }} formatter={(value) => [value, "Avaliações"]} labelFormatter={(label) => `Nota ${label}`} />
+        <Tooltip content={<FloatingChartTooltip />} cursor={{ fill: "rgba(124, 108, 240, 0.08)" }} formatter={(value) => [value, "Avaliações"]} labelFormatter={(label) => `Nota ${label}`} />
         <Bar dataKey="count" fill={SCORE_COLOR} radius={[3, 3, 0, 0]} maxBarSize={28} />
       </BarChart>
     );

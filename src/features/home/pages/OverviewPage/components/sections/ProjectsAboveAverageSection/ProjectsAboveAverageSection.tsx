@@ -1,9 +1,10 @@
 import React from "react";
 import { PieChart, Pie, Cell, Tooltip } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import HomeCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import styles from "./ProjectsAboveAverageSection.module.scss";
-import { useProjectsAboveAverage } from "@/features/home/pages/OverviewPage/components/sections/ProjectsAboveAverageSection/hooks/useProjectsAboveAverage";
-import { scoreDistributionMock } from "@/shared/mocks/evaluationInsightsMockData";
+import { getProjectsAboveAverage } from "@/features/home/helpers/getProjectsAboveAverage";
+import type { HomeScoreDistribution } from "@/features/home/types/home-insights.types";
 import { ChartSegment } from "@/shared/types/charts/base-chart.types";
 
 interface DonutChartProps {
@@ -44,7 +45,7 @@ const DonutChart: React.FC<DonutChartProps> = ({
             <Cell key={i} fill={seg.color} />
           ))}
         </Pie>
-        <Tooltip
+        <Tooltip content={<FloatingChartTooltip />}
           formatter={(value: number, name: string) => [
             `${value} projetos (${total > 0 ? Math.round((value / total) * 100) : 0}%)`,
             name,
@@ -66,9 +67,19 @@ const DonutChart: React.FC<DonutChartProps> = ({
   );
 };
 
-const ProjectsAboveAverageSection: React.FC = () => {
-  const { totalCount, percentage } = useProjectsAboveAverage();
-  const doc = scoreDistributionMock;
+const EMPTY_DISTRIBUTION: HomeScoreDistribution = {
+  bucket_0_4: 0,
+  bucket_5_6: 0,
+  bucket_7_8: 0,
+  bucket_9_10: 0,
+  globalAverage: null,
+  evaluatedProjectCount: 0,
+  totalProjectCount: 0,
+};
+
+const ProjectsAboveAverageSection: React.FC<{ distribution?: HomeScoreDistribution }> = ({ distribution }) => {
+  const doc = distribution ?? EMPTY_DISTRIBUTION;
+  const { totalCount, percentage } = getProjectsAboveAverage(doc);
 
   const buckets: ChartSegment[] = [
     {
@@ -101,7 +112,7 @@ const ProjectsAboveAverageSection: React.FC = () => {
     <HomeCardSection
       header={{
         title: "Média das notas dos projetos",
-        subtitle: "Projetos avaliados por faixa de nota normalizada",
+        subtitle: "Projetos dos seus eventos por faixa de nota (0–10)",
       }}
       className={styles.card}
     >

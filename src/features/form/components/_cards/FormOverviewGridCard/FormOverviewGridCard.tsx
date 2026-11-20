@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import clsx from "clsx";
 import { TbFileTextSpark } from "react-icons/tb";
-import { LuFileText, LuClock, LuFolder } from "react-icons/lu";
+import { LuFileText, LuClock, LuFolder, LuClipboardCheck } from "react-icons/lu";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import FormPresenceAvatars from "@/features/form-builder/components/FormPresenceAvatars";
 import HoverRevealWrapper from "@/shared/components/composition/wrapper/HoverRevealWrapper";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
@@ -16,6 +17,7 @@ import {
   FORM_STATUS_LABEL,
   FORM_STATUS_VARIANT,
   FORM_STATUS_ICON,
+  FORM_REVISION_BADGE,
   FORM_TYPE_TAG_LABEL,
   FORM_TYPE_TAG_ICON,
   FORM_TYPE_TAG_COLOR,
@@ -27,6 +29,7 @@ const FormOverviewGridCard: React.FC<FormOverviewGridCardProps> = ({
   onOpen,
   actions = [],
   onSelectAction,
+  presence,
 }) => {
   const statusLabel = FORM_STATUS_LABEL[item.status] ?? item.status;
   const statusVariant = FORM_STATUS_VARIANT[item.status] ?? "neutral";
@@ -92,6 +95,7 @@ const FormOverviewGridCard: React.FC<FormOverviewGridCardProps> = ({
           ) : (
             <TbFileTextSpark size={32} />
           )}
+          <FormPresenceAvatars actors={presence} />
         </div>
       </HoverRevealWrapper>
 
@@ -103,6 +107,13 @@ const FormOverviewGridCard: React.FC<FormOverviewGridCardProps> = ({
               variant={statusVariant}
               icon={statusIcon}
             />
+            {item.revisionState && (
+              <EventResourceStatusBadge
+                label={FORM_REVISION_BADGE.label}
+                variant={FORM_REVISION_BADGE.variant}
+                icon={FORM_REVISION_BADGE.icon}
+              />
+            )}
             <TagBadge
               label={FORM_TYPE_TAG_LABEL[typeTag]}
               icon={FORM_TYPE_TAG_ICON[typeTag]}
@@ -156,6 +167,14 @@ const FormOverviewGridCard: React.FC<FormOverviewGridCardProps> = ({
               <span className={styles.metaItem}>
                 <LuFileText size={15} /> {item.fieldCount}
               </span>
+              {item.responsesCount !== undefined && (
+                <span
+                  className={styles.metaItem}
+                  title={`${item.responsesCount} resposta${item.responsesCount === 1 ? "" : "s"}`}
+                >
+                  <LuClipboardCheck size={14} /> {item.responsesCount}
+                </span>
+              )}
               {item.updatedAt && (
                 <span className={styles.metaItem}>
                   <LuClock size={13} />{" "}

@@ -1,11 +1,12 @@
 # Importar do Google Forms
 
-Traga formulários do Google Forms para o Santa Avalia e continue editando por aqui. Há dois caminhos:
+Traga formulários do Google Forms para o Santa Avalia e continue editando por aqui. Há três caminhos:
 
 - **Como rascunhos**: cada formulário escolhido vira um rascunho novo na sua biblioteca, com o mesmo título e descrição. Cada importação aceita até **10 formulários**
-- **Perguntas para um formulário aberto**: aproveita as perguntas de um formulário do Google dentro de um que você já está editando (em Importar Questões)
+- **Um formulário inteiro no formulário aberto**: na aba **Templates** do editor, use **Buscar Formulários do Google**, escolha um formulário e decida se ele é adicionado ao final ou substitui o conteúdo atual (com a opção de trazer também o título e a descrição)
+- **Perguntas para um formulário aberto**: escolha só as perguntas que quiser de um formulário do Google dentro de um que você já está editando (em Importar Questões)
 
-Em ambos é preciso conectar a conta Google e escolher os formulários (pelo seletor do Google ou colando link ou ID). Se algum formulário falhar, o motivo é mostrado e os demais são importados normalmente. Importando um único formulário sem ajustes pendentes, o rascunho abre direto no editor; nos outros casos aparece uma lista com os avisos de cada um.
+Em todos é preciso conectar a conta Google e escolher os formulários pelo seletor do Google (como rascunhos e em Importar Questões também dá para colar o link ou ID). Se algum formulário falhar, o motivo é mostrado e os demais são importados normalmente. Importando um único formulário sem ajustes pendentes, o rascunho abre direto no editor; nos outros casos aparece uma lista com os avisos de cada um.
 
 ## O que é importado
 

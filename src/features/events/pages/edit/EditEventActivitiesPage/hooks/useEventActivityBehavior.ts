@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { EventActivity } from "@/features/activities/types/activity.types";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 import { useGetEventActivities } from "@/features/activities/services/useGetEventActivities.api";
@@ -22,20 +22,20 @@ export function useEventActivityBehavior(
 ) {
   const { pageSize = 20 } = options;
 
-  const [page, setPage] = useState(1);
-  const [accumulated, setAccumulated] = useState<EventActivity[]>([]);
-  // rastreia a última página efetivamente anexada (via data.page, não o
-  // state `page`) — com keepPreviousData o hook expõe `data` da página
-  // anterior por um render inteiro depois de `page` já ter avançado, e
-  // reagir a esse `data` obsoleto duplica os itens da página anterior.
-  const lastAppendedPageRef = useRef<number | null>(null);
-
   const { search, debouncedSearch, onSearchChange, clearSearch } = useSearchInput({
     debounceMs: 300,
     minLength: 1,
   });
 
   const { scope, unreadOnly, sort, startDate, endDate } = filters;
+
+  // Página atual + itens das páginas anteriores. Filtro mudou: volta para a página 1 e descarta o acumulado —
+  // ajustado no próprio render (não num effect), senão existe um quadro com a busca concluída e a lista ainda
+  // vazia, e o fallback de "nenhuma atividade" pisca antes dos itens.
+  const filterKey = JSON.stringify([eventId, scope, unreadOnly, sort, startDate, endDate, debouncedSearch]);
+  const [paging, setPaging] = useState({ filterKey, page: 1, previous: [] as EventActivity[] });
+  if (paging.filterKey !== filterKey) setPaging({ filterKey, page: 1, previous: [] });
+  const { page } = paging;
 
   const query = useGetEventActivities({
     eventId,
@@ -48,37 +48,33 @@ export function useEventActivityBehavior(
     startDate,
     endDate,
   });
-  const { data, isFetching, refetch } = query;
+  const { data, isFetching, isPlaceholderData, refetch } = query;
 
-  const resetPagination = useCallback(() => setPage(1), []);
+  // A lista sai direto dos dados. Placeholder (keepPreviousData: página/recorte anterior) não conta: até a
+  // resposta certa chegar, ficam só as páginas anteriores — vazio na página 1, o que mantém o skeleton.
+  const current = data && !isPlaceholderData && data.page === page ? data.data : null;
+  const items = useMemo(
+    () => (current ? [...paging.previous, ...current] : paging.previous),
+    [current, paging.previous],
+  );
 
-  // Qualquer filtro mudando invalida o que já foi acumulado — volta pra
-  // página 1 e descarta o acumulado (evita misturar páginas de recortes
-  // diferentes).
-  useEffect(() => {
-    setPage(1);
-    setAccumulated([]);
-    lastAppendedPageRef.current = null;
-  }, [eventId, scope, unreadOnly, sort, startDate, endDate, debouncedSearch]);
-
-  useEffect(() => {
-    if (!data || data.page === lastAppendedPageRef.current) return;
-    lastAppendedPageRef.current = data.page;
-    setAccumulated((prev) => (data.page === 1 ? data.data : [...prev, ...data.data]));
-  }, [data]);
+  const resetPagination = useCallback(
+    () => setPaging((prev) => ({ ...prev, page: 1, previous: [] })),
+    [],
+  );
 
   const loadMore = useCallback(() => {
-    if (data?.hasMore) setPage((p) => p + 1);
-  }, [data?.hasMore]);
+    if (!data?.hasMore || isPlaceholderData) return;
+    setPaging((prev) => ({ ...prev, page: prev.page + 1, previous: items }));
+  }, [data?.hasMore, isPlaceholderData, items]);
 
   const refreshActivities = useCallback(async () => {
     resetPagination();
-    setAccumulated([]);
     await refetch();
   }, [refetch, resetPagination]);
 
   return {
-    localActivities: accumulated,
+    localActivities: items,
     isRefreshing: isFetching && page === 1,
     isLoadingMore: isFetching && page > 1,
     hasMore: data?.hasMore ?? false,

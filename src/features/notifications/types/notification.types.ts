@@ -15,7 +15,8 @@ export type NotificationType =
   | "account"
   | "event_invitation"
   | "event_entry_request"
-  | "task";
+  | "task"
+  | "presentation";
 
 // Estado de um convite/solicitação de entrada em evento (mesmo registro
 // EventInvitation no backend, resolvido por invitationId). "pending" é o
@@ -116,6 +117,13 @@ export interface TaskNotificationData extends BaseNotificationContent {
   assignedBy?: NotificationAppUser;
 }
 
+// Hoje só "a apresentação começou" (trigger presentation_started).
+export interface PresentationNotificationData extends BaseNotificationContent {
+  presentationId: string;
+  presentationName: string;
+  actor?: NotificationAppUser;
+}
+
 export type NotificationContentMap = {
   form: FormNotificationData;
   event: EventNotificationData;
@@ -125,6 +133,7 @@ export type NotificationContentMap = {
   event_invitation: EventInvitationNotificationData;
   event_entry_request: EventEntryRequestNotificationData;
   task: TaskNotificationData;
+  presentation: PresentationNotificationData;
 };
 
 /**
@@ -141,6 +150,7 @@ export const NOTIFICATION_REQUIRES_ACTION: Record<NotificationType, boolean> = {
   event_invitation: true,
   event_entry_request: true,
   task: false,
+  presentation: false,
 };
 
 export interface NotificationProperties<

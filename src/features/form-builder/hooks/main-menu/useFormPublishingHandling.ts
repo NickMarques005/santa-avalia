@@ -9,6 +9,8 @@ import { validateFormForPublish } from "@/shared/lib/publish/publishValidation";
 import { withEffectiveScoring } from "@/shared/lib/scoring/sync";
 import type { Form } from "@/features/form/types/form.types";
 import type { ValidationResult } from "@/shared/lib/scoring/validation";
+import { cancelScheduledAutoSave } from "@/app/stores/form-builder/helpers/autoSaveScheduler.helpers";
+import { formToastService } from "@/resources/toast/formToastService";
 
 export const useFormPublishingHandling = () => {
   const publishPanel = useGenericToggle(false, "publish-panel");
@@ -18,6 +20,7 @@ export const useFormPublishingHandling = () => {
   const scoringConfig = useFormBuilderStore((s) => s.scoring.config);
   const setFormStatus = useFormBuilderStore((s) => s.setFormStatus);
   const captureVersionSnapshot = useFormBuilderStore((s) => s.captureVersionSnapshot);
+  const saveChanges = useFormBuilderStore((s) => s.saveChanges);
 
   // Forms `type:"event"` publicam/despublicam via rota aninhada
   // (events/:eventId/forms/:id/...) — `type:"single"` via forms/:id/...
@@ -32,6 +35,8 @@ export const useFormPublishingHandling = () => {
   const isUnpublishing = unpublishSingleMutation.isPending || unpublishEventMutation.isPending;
 
   const openPublishFormPanel = useCallback(() => {
+    // Baixa a animação do toast enquanto o usuário revisa o painel.
+    formToastService.preloadPublished();
     publishPanel.open();
   }, [publishPanel]);
 
@@ -63,6 +68,11 @@ export const useFormPublishingHandling = () => {
       const validation = validateFormForPublish(effectiveForm);
       if (!validation.isValid) return validation;
 
+      // Descarrega o autosave pendente ANTES de publicar: senão ele dispara já com o form publicado (409) e a
+      // última edição (ex.: visibilidade escolhida no painel) ficaria fora da versão publicada.
+      cancelScheduledAutoSave();
+      await saveChanges();
+
       if (formData.type === "event" && formData.eventId) {
         await publishEventMutation.mutateAsync({ eventId: formData.eventId, formId });
       } else {
@@ -75,6 +85,7 @@ export const useFormPublishingHandling = () => {
       setFormStatus("published");
 
       publishPanel.close();
+      formToastService.published({ formTitle: formData.title, isEventForm: formData.type === "event" });
 
       // Checkpoint forçado (versão + screenshot, reaproveitando o asset
       // atual se o visual não mudou) — depois do publish, não antes, pra
@@ -84,7 +95,7 @@ export const useFormPublishingHandling = () => {
 
       return validation;
     },
-    [formData, settings, scoringConfig, publishEventMutation, publishSingleMutation, setFormStatus, publishPanel, captureVersionSnapshot],
+    [formData, settings, scoringConfig, saveChanges, publishEventMutation, publishSingleMutation, setFormStatus, publishPanel, captureVersionSnapshot],
   );
 
   // Lança em erro (ao contrário de publishCurrentForm) — quem chama (o novo

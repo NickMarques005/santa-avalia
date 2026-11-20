@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import clsx from "clsx";
 import styles from "./BuilderContentItemBaseCard.module.scss";
@@ -19,11 +19,6 @@ import { CONTENT_GHOST_HEIGHT } from "@/features/form-builder/types/builder-drag
 import { useBuilderDnd } from "@/features/form-builder/contexts/BuilderDndContext";
 import { useFormBuilderYjs } from "@/features/form-builder/contexts/FormBuilderYjsContext";
 import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenceBadge";
-
-const DEBUG = true;
-const dbg = (...args: unknown[]) => {
-  if (DEBUG) console.log("[Builder-DND][ContentGhost]", ...args);
-};
 
 const BuilderContentItemBaseCard = <
   TFeature extends FormContentFeature = FormContentFeature,
@@ -102,79 +97,13 @@ const BuilderContentItemBaseCard = <
   // decoração visual do ghost some.
   const isOverEmptySection = !!overId?.startsWith("section-empty:");
 
-  // IMPORTANTE: enquanto ESTE card está sendo arrastado, ele vira um
-  // "ghost" (BuilderDropBackground) que ocupa o próprio lugar na lista — é
-  // o que mostra a posição de destino. O ghost tem SEMPRE altura fixa
-  // CONTENT_GHOST_HEIGHT (120px), de propósito: cards muito altos (pergunta
-  // com grade/opções longas) tornam o drag difícil de controlar em telas
-  // menores se o ghost mantiver a altura real do card.
-  //
-  // Isso JÁ foi tentado antes e revertido, porque a estratégia de ordenação
-  // (createBuilderSortingStrategy) deslocava os OUTROS itens usando a altura
-  // REAL medida pelo dnd-kit (activeNodeRect.height) — dessincronizada do
-  // ghost fixo, sobrando/faltando espaço. Dessa vez `createBuilderSortingStrategy`
-  // também usa CONTENT_GHOST_HEIGHT (e não a altura real) para deslocar os
-  // vizinhos quando o item ativo é um content — os dois lados concordam no
-  // mesmo valor, então não reabre aquele bug.
-  //
-  // Ainda medimos a altura REAL do próprio card (via ResizeObserver, sempre
-  // que ele NÃO está em drag) — usada só para animar suavemente de volta ao
-  // tamanho real quando o item é solto (ver `isSettling` abaixo).
-  const cardMeasureRef = useRef<HTMLDivElement | null>(null);
-  // Estado (não ref) de propósito: o wrapper de settling abaixo usa este
-  // valor como alvo (`animate={{ height: ownHeight }}`) do spring do
-  // Framer Motion. Se fosse ref, mudanças de altura DURANTE o settling (ex.
-  // desselecionar o card e o footer sumir) não disparariam re-render, e o
-  // spring continuaria animando pro alvo antigo (com footer) já capturado
-  // no último render — exatamente o bug de "footer some mas altura fica
-  // errada" que isso corrige. Como estado, o ResizeObserver atualiza o
-  // valor, o wrapper re-renderiza com o novo alvo, e o Framer Motion
-  // re-mira o spring suavemente a partir do valor atual interpolado.
-  const [ownHeight, setOwnHeight] = useState<number>(CONTENT_GHOST_HEIGHT);
-  const wasDraggingRef = useRef(isDragging);
-  // true por um curto período logo após o drop, enquanto o card anima do
-  // tamanho do ghost (120px) de volta ao tamanho real.
-  const [isSettling, setIsSettling] = useState(false);
-
-  useEffect(() => {
-    if (isDragging || !cardMeasureRef.current) return;
-
-    const node = cardMeasureRef.current;
-    const updateHeight = () => {
-      const height = node.offsetHeight;
-      if (height > 0) {
-        dbg("Altura própria medida:", { id, height });
-        setOwnHeight((prev) => (prev === height ? prev : height));
-      }
-    };
-
-    updateHeight();
-    const resizeObserver = new ResizeObserver(updateHeight);
-    resizeObserver.observe(node);
-    return () => resizeObserver.disconnect();
-  }, [isDragging, id]);
-
-  useEffect(() => {
-    const wasDragging = wasDraggingRef.current;
-    wasDraggingRef.current = isDragging;
-
-    if (isDragging) {
-      dbg("Card virou ghost (isDragging=true):", {
-        id,
-        ghostHeight: CONTENT_GHOST_HEIGHT,
-      });
-      setIsSettling(false);
-      return;
-    }
-
-    if (wasDragging) {
-      dbg("Card foi solto - animando de volta ao tamanho real:", {
-        id,
-        targetHeight: ownHeight,
-      });
-      setIsSettling(true);
-    }
-  }, [isDragging, id, ownHeight]);
+  // Enquanto ESTE card é arrastado, vira um ghost de altura fixa
+  // CONTENT_GHOST_HEIGHT (cards altos ficam difíceis de arrastar); a
+  // createBuilderSortingStrategy usa o mesmo valor pra deslocar os vizinhos.
+  // O wrapper do render fica sempre montado: trava a altura no ghost durante o
+  // drag e, no drop, anima de volta até "auto" — e fica em "auto", então
+  // expandir/recolher depois do drop continua mudando a altura do card.
+  const [isResizing, setIsResizing] = useState(false);
 
   useEffect(() => {
     if (isMobileDevice) setIsHovered(true);
@@ -241,7 +170,6 @@ const BuilderContentItemBaseCard = <
 
   const realCard = (
     <motion.div
-      ref={cardMeasureRef}
       initial={{
         opacity: 0,
         scale: 0.98,
@@ -378,16 +306,6 @@ const BuilderContentItemBaseCard = <
     </motion.div>
   );
 
-  // RENDERIZAÇÃO CONDICIONAL:
-  // - Durante o drag: renderiza só o BuilderDropBackground, com altura fixa
-  //   CONTENT_GHOST_HEIGHT (ver comentário acima).
-  // - Logo após o drop (isSettling): renderiza o card real dentro de um
-  //   wrapper cuja altura anima de CONTENT_GHOST_HEIGHT até a altura real
-  //   medida (ownHeight) — é o "retorna ao tamanho original com
-  //   suavidade". `overflow: hidden` fica só nesse wrapper transitório, pra
-  //   não recortar popovers/menus do card fora desse momento.
-  // - Fora de drag/settle: card real, sem nenhum wrapper extra (idêntico ao
-  //   comportamento de antes dessa mudança).
   return (
     <div
       ref={setNodeRef}
@@ -395,35 +313,32 @@ const BuilderContentItemBaseCard = <
       data-builder-item-id={dataItemId}
       data-builder-item-type={dataItemType}
     >
-      {isDragging ? (
-        isOverEmptySection ? (
-          <div style={{ height: CONTENT_GHOST_HEIGHT }} />
+      <motion.div
+        initial={false}
+        animate={{ height: isDragging ? CONTENT_GHOST_HEIGHT : "auto" }}
+        transition={
+          isDragging
+            ? { duration: 0 }
+            : { type: "spring", stiffness: 300, damping: 36, mass: 0.8 }
+        }
+        onAnimationStart={() => setIsResizing(true)}
+        onAnimationComplete={() => setIsResizing(false)}
+        // Só recorta durante o drag/animação, pra não cortar popovers/menus do card.
+        style={{ overflow: isDragging || isResizing ? "hidden" : undefined }}
+      >
+        {isDragging ? (
+          isOverEmptySection ? (
+            <div style={{ height: CONTENT_GHOST_HEIGHT }} />
+          ) : (
+            <BuilderDropBackground
+              themeColor={themeColor}
+              minHeight={CONTENT_GHOST_HEIGHT}
+            />
+          )
         ) : (
-          <BuilderDropBackground
-            themeColor={themeColor}
-            minHeight={CONTENT_GHOST_HEIGHT}
-          />
-        )
-      ) : isSettling ? (
-        <motion.div
-          style={{ overflow: "hidden" }}
-          initial={{ height: CONTENT_GHOST_HEIGHT }}
-          animate={{ height: ownHeight }}
-          // Damping ratio ~1.15 — assenta suave, sem passar do alvo e
-          // "quicar" de volta (era subamortecida, ratio ~0.9).
-          transition={{
-            type: "spring",
-            stiffness: 300,
-            damping: 36,
-            mass: 0.8,
-          }}
-          onAnimationComplete={() => setIsSettling(false)}
-        >
-          {realCard}
-        </motion.div>
-      ) : (
-        realCard
-      )}
+          realCard
+        )}
+      </motion.div>
     </div>
   );
 };

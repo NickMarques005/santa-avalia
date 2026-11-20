@@ -7,6 +7,8 @@ export interface DefaultRadioButtonProps {
   color?: string;
   size?: number;
   onChange?: (checked: boolean) => void;
+  /** Clique no radio já marcado (permite desmarcar). */
+  onUncheck?: () => void;
   className?: string;
   name?: string;
   value?: string;

@@ -6,7 +6,8 @@ import StatProfileItem from "../StatProfileItem";
 import SkeletonBox from "@/shared/components/feedback/skeleton/box/SkeletonBox";
 import type { ProfileStats } from "@/features/profile/types/profile.types";
 import { useGetProfileStats } from "@/features/profile/services/useProfileQueries.api";
-import { formatScore, pluralize, toPercent } from "@/features/profile/helpers/profile.helpers";
+import { formatScore, toPercent } from "@/features/profile/helpers/profile.helpers";
+import { formatCount } from "@/shared/utils/string/pluralize";
 import styles from "./ProfileStatsGrid.module.scss";
 
 interface StatCard {
@@ -46,7 +47,7 @@ const buildStatCards = (stats: ProfileStats): StatCard[] => {
       icon: LuFolderCheck,
       label: "Projetos avaliados",
       value: evaluations.projects,
-      hint: evaluations.events > 0 ? `em ${pluralize(evaluations.events, "evento", "eventos")}` : "Nenhum ainda",
+      hint: evaluations.events > 0 ? `em ${formatCount(evaluations.events, "evento", "eventos")}` : "Nenhum ainda",
     },
   ];
 

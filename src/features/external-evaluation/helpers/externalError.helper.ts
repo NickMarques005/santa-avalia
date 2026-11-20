@@ -43,7 +43,7 @@ export const resolveExternalIdentityState = (identity: ExternalIdentity): Extern
     return {
       tone: "info",
       title: "Entre com sua conta",
-      text: `Este convite é para ${identity.maskedEmail}, que já tem conta no Santa Avalia. Entre com ela e abra este link de novo — a avaliação fica registrada na sua conta.`,
+      text: `Este convite é para ${identity.maskedEmail}, que já tem conta no Santa Avalia. Entre com ela e você volta direto para cá — a avaliação fica registrada na sua conta.`,
     };
   }
   return {

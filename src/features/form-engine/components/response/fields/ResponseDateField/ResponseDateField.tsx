@@ -36,6 +36,7 @@ const ResponseDateField: React.FC<ResponseDateFieldProps> = ({
         onChange={handleChange}
         placeholder={config.placeholder || "Selecione uma data"}
         readOnly={readOnly}
+        clearable={!readOnly}
         accentColor={accentColor}
         textFieldSx={{
           // Estilos customizados do MUI

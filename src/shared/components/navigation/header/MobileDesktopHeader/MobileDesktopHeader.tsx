@@ -11,6 +11,7 @@ import WrapperLogoApp from "../../../primitives/logo/WrapperLogoApp";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import { desktopPageHeaderToggleItems } from "@/shared/constants/controls/toggle/desktop-header.toggles";
 import { LuMenu } from "react-icons/lu";
+import useFloatingObstacle from "@/shared/hooks/ui/drag/useFloatingObstacle";
 
 const MobileDesktopHeader: React.FC<MobileDesktopHeaderProps> = ({
   onMenuToggle,
@@ -22,8 +23,11 @@ const MobileDesktopHeader: React.FC<MobileDesktopHeaderProps> = ({
   const headerSizes = useHeaderComponentSize("mobile");
   const { navigateToMainRoot } = useMainNavigation();
 
+  // Widgets flutuantes (DraggableFloating) desviam deste elemento.
+  const obstacleRef = useFloatingObstacle();
+
   return (
-    <div className={"header-fixed-wrapper"}>
+    <div ref={obstacleRef} className={"header-fixed-wrapper"}>
       <header className={styles.header}>
         <div className={styles.headerWrapper}>
           <div className={styles.left}>

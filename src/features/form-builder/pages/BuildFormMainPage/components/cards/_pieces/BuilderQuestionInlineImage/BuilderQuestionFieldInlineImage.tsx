@@ -115,7 +115,6 @@ const BuilderQuestionFieldInlineImage: React.FC<
   // Resize complete handler
   const handleResizeStop = useCallback(
     (newWidth: number, newHeight: number) => {
-      console.log("✅ Resize completo:", { newWidth, newHeight });
 
       if (onResizeComplete) {
         onResizeComplete(newWidth, newHeight);

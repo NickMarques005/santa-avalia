@@ -8,7 +8,7 @@ A equipe do evento reúne organizadores, gerentes e avaliadores. Aqui estão as 
 - **Pedido de entrada** — a pessoa pede para participar. Se o evento exigir aprovação, o pedido fica pendente até a organização aprovar ou recusar.
 - **Adição direta** — com essa opção ligada, a organização inclui alguém sem convite.
 
-As regras de inscrição (aprovação, vagas, prazo, adição direta) ficam nas configurações do evento. A entrada por conta própria só existe até a publicação; depois disso, só por convite. Veja [Configurações do Evento](/documentacao/eventos/configuracoes).
+As regras de inscrição (aprovação, vagas, prazo, adição direta) ficam nas configurações do evento. Depois da publicação, quem não foi convidado só entra pedindo participação, e a organização aprova; para fechar a entrada de vez, desative as inscrições ou defina um prazo. Veja [Configurações do Evento](/documentacao/eventos/configuracoes).
 
 ## Gerenciando membros
 

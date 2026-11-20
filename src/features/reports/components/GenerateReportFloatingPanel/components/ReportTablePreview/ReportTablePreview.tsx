@@ -12,7 +12,7 @@ import styles from "./ReportTablePreview.module.scss";
 
 interface ReportTablePreviewProps {
   format: "xlsx" | "csv";
-  eventName: string;
+  originName: string;
   reportLabel: string;
   primaryColor: string;
   tableTheme?: XlsxThemeId;
@@ -25,7 +25,7 @@ const COLUMN_LETTERS = ["A", "B", "C", "D"];
 
 // XLSX: abas por seção, tabela com o tema escolhido (mesma aparência da exportação de listas).
 const XlsxPreview: React.FC<Omit<ReportTablePreviewProps, "format">> = ({
-  eventName,
+  originName,
   reportLabel,
   primaryColor,
   tableTheme,
@@ -44,7 +44,7 @@ const XlsxPreview: React.FC<Omit<ReportTablePreviewProps, "format">> = ({
           {tabs[current]}
         </h4>
         <p className={styles.sheetMeta}>
-          {eventName} · {reportLabel}
+          {originName} · {reportLabel}
         </p>
         {isSummary ? (
           <ExportTablePreview columns={["Campo", "Valor"]} rows={PREVIEW_SHEET_SUMMARY} palette={palette} />
@@ -71,11 +71,11 @@ const XlsxPreview: React.FC<Omit<ReportTablePreviewProps, "format">> = ({
 };
 
 // CSV: o que o Excel mostra ao abrir — grade simples, uma seção embaixo da outra, sem cor nem logo.
-const CsvPreview: React.FC<Omit<ReportTablePreviewProps, "format">> = ({ eventName, reportLabel, sectionLabels }) => {
+const CsvPreview: React.FC<Omit<ReportTablePreviewProps, "format">> = ({ originName, reportLabel, sectionLabels }) => {
   const sections = sectionLabels.length > 0 ? sectionLabels : [];
   const rows: string[][] = [
-    [`Relatório de ${reportLabel} — ${eventName}`],
-    [`${eventName} · Gerado em 15/10/2026 12:30`],
+    [`Relatório de ${reportLabel} — ${originName}`],
+    [`${originName} · Gerado em 15/10/2026 12:30`],
     [],
     [SUMMARY_TITLE.toUpperCase()],
     ["Campo", "Valor"],

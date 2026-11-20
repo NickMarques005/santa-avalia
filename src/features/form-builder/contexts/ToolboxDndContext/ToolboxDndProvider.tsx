@@ -58,7 +58,6 @@ const ToolboxDndProvider: React.FC<ToolboxDndProviderProps> = ({
     const activeId = active.id as string;
     const overId = over.id as string;
 
-    console.log("Drag FINALIZADO. Active ID:", activeId, "Over ID:", overId);
 
     // Item da toolbox sendo dropado
     if (activeId.startsWith("toolbox:")) {

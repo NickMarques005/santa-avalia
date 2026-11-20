@@ -31,14 +31,6 @@ export const CompleteEventPaths: Record<EventPathKey, string> = Object.fromEntri
 export const getEventViewPath = (id: string): string =>
   `${CompleteEventPaths.ROOT}/${id}`;
 
-// URL absoluta (com origin) do evento dentro da área autenticada — usada em
-// qualquer lugar que precise do link "de verdade" (copiar, compartilhar), não
-// só a rota interna do router. Aponta para a mesma rota autenticada de
-// visualização (a rota pública real, por slug, ainda não existe/não busca
-// dados reais — ver RDN de slugs).
-export const getEventPublicUrl = (id: string): string =>
-  `${window.location.origin}${getEventViewPath(id)}`;
-
 export const getEventEditPath = (id: string): string =>
   `${CompleteEventPaths.EDIT_PREFIX}/${id}`;
 

@@ -24,7 +24,7 @@ export interface FormBuilderVersionSnapshot {
   settings?: FormSettings;
   scoring?: FormScoringConfig;
   /** Screenshot 1:1 desta versão — reaproveita o asset do `Form.formSnapshot` atual quando o visual não mudou, ou um upload novo quando mudou. */
-  formSnapshot?: { url: string; imageId: string | null; contentHash?: string | null } | null;
+  formSnapshot?: { url: string; imageId: string | null; contentHash?: string | null; sourceHash?: string | null } | null;
 }
 
 export type FormBuilderVersionTrigger = "publish" | "periodic" | "manual" | "leave";
@@ -43,7 +43,7 @@ export interface FormBuilderVersionEntry {
   title: string;
   label?: string;
   theme?: FormThemeConfig;
-  formSnapshot?: { url: string; imageId: string | null; contentHash?: string | null } | null;
+  formSnapshot?: { url: string; imageId: string | null; contentHash?: string | null; sourceHash?: string | null } | null;
 }
 
 /** Versão completa, com o corpo restaurável — resposta de `GET .../versions/:versionId`. */

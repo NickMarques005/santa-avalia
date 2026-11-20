@@ -47,6 +47,6 @@ export function isMappedContent(
 export interface FlatMappedForm {
   formId: string;
   formTitle: string;
-  formType?: FormType;
+  formType?: FormType | "template";
   items: MappedFormImportableItem[];
 }

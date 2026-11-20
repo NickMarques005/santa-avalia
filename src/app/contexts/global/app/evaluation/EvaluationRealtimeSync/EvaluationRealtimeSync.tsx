@@ -32,6 +32,12 @@ export const EvaluationRealtimeSync = () => {
       if (cached?.data && hasEvaluationStateChanged(cached.data.evaluation, payload)) {
         // O servidor é quem decide `edit` (evento, sessão, bloqueio…): refaz o bundle em vez de remendar à mão.
         void queryClient.invalidateQueries({ queryKey: detailKey });
+      } else if (cached?.data && payload.timer !== undefined) {
+        // Só o cronômetro mudou (iniciar/pausar, outra aba, parada automática): remenda sem refazer a tela.
+        queryClient.setQueryData<EvaluationDetailResponse>(detailKey, {
+          ...cached,
+          data: { ...cached.data, evaluation: { ...cached.data.evaluation, timer: payload.timer } },
+        });
       }
 
       // Listas: junta a rajada (várias avaliações mudam juntas) numa atualização só.

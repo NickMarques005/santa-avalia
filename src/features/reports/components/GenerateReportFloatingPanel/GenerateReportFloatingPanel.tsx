@@ -1,4 +1,3 @@
-import { isEventFinished } from "@/features/events/types/event.structure.types";
 import React, { useEffect, useState } from "react";
 import { LuFileText, LuX } from "react-icons/lu";
 import styles from "./GenerateReportFloatingPanel.module.scss";
@@ -7,9 +6,9 @@ import IconToggleButton from "@/shared/components/controls/toggle/button/IconTog
 import { requestToastService } from "@/resources/toast/requestToastService";
 import useGenerateReport from "@/features/reports/services/useGenerateReport.api";
 import { REPORT_TYPE_MANDATORY_CONTENT } from "@/features/reports/constants/reportTypeVisuals";
-import type { ReportType } from "@/features/reports/types/report.types";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
 import { DEFAULT_REPORT_PRIMARY_COLOR } from "./constants/generateReportPanel.constants";
+import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 import { useGenerateReportForm } from "./hooks/useGenerateReportForm";
 import { useReportOriginOptions } from "./hooks/useReportOriginOptions";
 import ReportPanelStep from "./components/ReportPanelStep";
@@ -26,9 +25,9 @@ import ReportGenerationResult from "./components/ReportGenerationResult";
 import { ReportTemplatePickerButton } from "@/features/reports/components/ReportTemplatePicker";
 import ReportTemplateFloatingPanel from "@/features/templates/components/report/ReportTemplateFloatingPanel";
 import { initialFromConfig } from "@/features/reports/helpers/reportPreset.helpers";
+import { useReportContextTypes } from "@/features/reports/services/useReportCatalog.api";
+import { REPORT_CONTEXT_CONFIG } from "@/features/reports/constants/reportContext.constants";
 import type { GenerateReportFloatingPanelProps } from "./types";
-
-const ALL_REPORT_TYPES: ReportType[] = ["evaluation", "project", "event", "comparative"];
 
 interface PanelBodyProps extends GenerateReportFloatingPanelProps {
   // Avisa o painel-pai que há um agendamento aberto ou uma requisição em voo,
@@ -42,17 +41,19 @@ interface PanelBodyProps extends GenerateReportFloatingPanelProps {
 // é isso que reseta o formulário sem um "reset" manual.
 const PanelBody: React.FC<PanelBodyProps> = ({
   onClose,
-  eventId,
-  eventName,
-  eventStatus,
+  origin,
   preset,
   restricted = false,
-  defaultAppearance,
   onLockChange,
   onApplyPreset,
 }) => {
-  const form = useGenerateReportForm({ eventId, eventName, preset, restricted, defaultAppearance });
-  const originOptions = useReportOriginOptions({ eventId, type: form.type, restricted });
+  const form = useGenerateReportForm({ origin, preset, restricted });
+  const contextTypes = useReportContextTypes(origin.context);
+  // Busca do passo 2 (só aparece com mais itens do que o dropdown carrega); zera ao trocar o tipo.
+  const originSearch = useSearchInput();
+  const { clearSearch: clearOriginSearch } = originSearch;
+  useEffect(() => clearOriginSearch(), [form.type, clearOriginSearch]);
+  const originOptions = useReportOriginOptions({ origin, type: form.type, restricted, search: originSearch.debouncedSearch });
 
   const [isScheduleOpen, setIsScheduleOpen] = useState(false);
   const [isSaveTemplateOpen, setIsSaveTemplateOpen] = useState(false);
@@ -79,11 +80,6 @@ const PanelBody: React.FC<PanelBodyProps> = ({
   // Ao desmontar (painel fechou), libera o bloqueio do pai.
   useEffect(() => () => onLockChange(false), [onLockChange]);
 
-  const canGenerateNow = isEventFinished(eventStatus);
-  const generateBlockedReason = canGenerateNow
-    ? null
-    : "A geração manual só fica disponível depois que o evento for encerrado — você ainda pode agendar.";
-
   const blocksTotal = form.availableBlocks.length;
 
   return (
@@ -95,10 +91,10 @@ const PanelBody: React.FC<PanelBodyProps> = ({
         <div className={styles.headerText}>
           <h2 className={styles.title}>Gerar Relatório</h2>
           <p className={styles.subtitle}>
-            Configure as opções abaixo para gerar o relatório do evento.
+            Configure as opções abaixo para gerar o relatório {REPORT_CONTEXT_CONFIG[origin.context].of}.
           </p>
         </div>
-        {!restricted && !generatedReportId && <ReportTemplatePickerButton label="Usar modelo" onSelect={onApplyPreset} disabled={isPending} />}
+        {!restricted && !generatedReportId && <ReportTemplatePickerButton context={origin.context} label="Usar modelo" onSelect={onApplyPreset} disabled={isPending} />}
         <IconToggleButton
           icon={LuX}
           iconSize={20}
@@ -135,7 +131,8 @@ const PanelBody: React.FC<PanelBodyProps> = ({
                 <ReportTypeSelector
                   value={form.type}
                   onChange={form.setType}
-                  allowedTypes={restricted ? ["evaluation"] : ALL_REPORT_TYPES}
+                  types={contextTypes}
+                  allowedTypes={restricted ? ["evaluation"] : undefined}
                 />
               </ReportPanelStep>
 
@@ -143,12 +140,15 @@ const PanelBody: React.FC<PanelBodyProps> = ({
                 <ReportOriginSelect
                   key={form.type}
                   origin={form.origin}
-                  eventName={eventName}
+                  originName={origin.name}
                   options={originOptions.options}
                   value={form.originId}
                   onChange={form.setOriginId}
                   isLoading={originOptions.isLoading}
                   isError={originOptions.isError}
+                  searchable={originOptions.searchable}
+                  search={originSearch.search}
+                  onSearchChange={originSearch.onSearchChange}
                 />
               </ReportPanelStep>
 
@@ -189,7 +189,7 @@ const PanelBody: React.FC<PanelBodyProps> = ({
               <ReportPanelStep step={5} title="Aparência" optional collapsible>
                 <ReportAppearanceFields
                   format={form.format}
-                  eventAppearance={defaultAppearance}
+                  eventAppearance={origin.defaultAppearance}
                   override={form.appearanceOverride}
                   resolved={form.resolvedAppearance}
                   hasOverride={form.hasAppearanceOverride}
@@ -206,12 +206,12 @@ const PanelBody: React.FC<PanelBodyProps> = ({
               persist={form.persist}
               onPersistChange={form.setPersist}
               restricted={restricted}
-              onSchedule={() => setIsScheduleOpen(true)}
+              onSchedule={origin.canSchedule ? () => setIsScheduleOpen(true) : undefined}
               onSaveAsTemplate={() => setIsSaveTemplateOpen(true)}
               onGenerate={() => generate(form.request)}
               isGenerating={isPending}
               validationMessage={form.validationMessage}
-              generateBlockedReason={generateBlockedReason}
+              generateBlockedReason={origin.generateBlockedReason}
             />
           </div>
 
@@ -219,7 +219,7 @@ const PanelBody: React.FC<PanelBodyProps> = ({
             <ReportPreview
               type={form.type}
               format={form.format}
-              eventName={eventName}
+              originName={origin.name}
               primaryColor={form.resolvedAppearance.primaryColor || DEFAULT_REPORT_PRIMARY_COLOR}
               logoUrl={form.resolvedAppearance.logoUrl}
               showLogo={form.resolvedAppearance.showLogo}
@@ -241,8 +241,7 @@ const PanelBody: React.FC<PanelBodyProps> = ({
       <ReportScheduleFloatingPanel
         isOpen={isScheduleOpen}
         onClose={() => setIsScheduleOpen(false)}
-        eventId={eventId}
-        eventStatus={eventStatus}
+        eventId={origin.id}
         reportConfig={form.reportConfig}
         onScheduled={() => {
           setIsScheduleOpen(false);

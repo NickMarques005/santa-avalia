@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import { LuChartPie } from "react-icons/lu";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback/EmptyStateFallback";
@@ -67,7 +68,7 @@ const EventResourceCompositionSectionCard: React.FC<
                   <Cell key={entry.kind} fill={entry.color} />
                 ))}
               </Pie>
-              <Tooltip
+              <Tooltip content={<FloatingChartTooltip />}
                 formatter={(value: number, _name: string, item) => [
                   `${value} (${Math.round((value / total) * 100)}%)`,
                   item.payload.label,

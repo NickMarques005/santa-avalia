@@ -41,6 +41,12 @@
     max-width: 62%;
 }
 
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
 .title {
     font-size: 1rem;
     font-weight: 600;

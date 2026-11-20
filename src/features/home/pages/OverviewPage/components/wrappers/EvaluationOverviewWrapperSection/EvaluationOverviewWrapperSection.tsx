@@ -1,31 +1,35 @@
-import React from "react";
+import React, { useMemo } from "react";
 import EvaluationCompletionCard from "../../sections/EvaluationCompletionSection/EvaluationCompletionSection";
 import SubmissionTimelineCard from "../../sections/SubmissionTimelineSection/SubmissionTimelineSection";
 import ActiveEvaluationsSection from "../../sections/ActiveEvaluationsSection/ActiveEvaluationsSection";
-import { eventAverageScoreMock } from "@/shared/mocks/evaluationInsightsMockData";
+import { useInsightsOverview } from "@/features/home/services/homeInsights.api";
+import type { HomeInsightEvent } from "@/features/home/types/home-insights.types";
 import DashboardGrid from "@/shared/components/layout/dashboard/DashboardGrid";
 import DashboardGridItem from "@/shared/components/layout/dashboard/DashboardGridItem";
 import styles from "./EvaluationOverviewWrapperSection.module.scss";
 import EvaluatorRankingSection from "../../sections/EvaluatorRankingSection/EvaluatorRankingSection";
 import EvaluationAverageScoreSection from "../../sections/EvaluationAverageScoreSection";
 
-const allEvents = Object.values(eventAverageScoreMock);
+// Comparativo de médias: os 6 mais recentes já vêm marcados (a lista chega em andamento → encerrados recentes).
+const DEFAULT_COMPARED_EVENTS = 6;
 
-const availableEventOptions = allEvents.map((evt) => ({
-  value: evt.eventId,
-  label: evt.eventName,
-}));
+interface EvaluationOverviewWrapperSectionProps {
+  /** Eventos que gerencio (opções do comparativo de médias). */
+  events: HomeInsightEvent[];
+}
 
-const recentEventIds = allEvents.slice(-6).map((evt) => evt.eventId);
+const EvaluationOverviewWrapperSection: React.FC<EvaluationOverviewWrapperSectionProps> = ({ events }) => {
+  const { data: insights, isLoading } = useInsightsOverview();
+  const availableEventOptions = useMemo(() => events.map((e) => ({ value: e.id, label: e.name })), [events]);
+  const recentEventIds = useMemo(() => events.slice(0, DEFAULT_COMPARED_EVENTS).map((e) => e.id), [events]);
 
-const EvaluationOverviewWrapperSection: React.FC = () => {
   return (
     <DashboardGrid columns="1fr 2.8fr" gap="md" className={styles.outerGrid}>
       {/* Coluna esquerda — gap menor entre ranking e active */}
       <div className={styles.leftCol}>
         <DashboardGrid columns="1fr" gap="md" className={styles.leftGrid}>
           <DashboardGridItem className={styles.rankingCell}>
-            <EvaluatorRankingSection />
+            <EvaluatorRankingSection evaluators={insights?.evaluatorRanking ?? []} isLoading={isLoading} />
           </DashboardGridItem>
           <DashboardGridItem className={styles.activeCell}>
             <ActiveEvaluationsSection />
@@ -43,7 +47,7 @@ const EvaluationOverviewWrapperSection: React.FC = () => {
               className={styles.topRightGrid}
             >
               <DashboardGridItem>
-                <EvaluationCompletionCard />
+                <EvaluationCompletionCard completion={insights?.completion} />
               </DashboardGridItem>
               <DashboardGridItem className={styles.scoreCell}>
                 <EvaluationAverageScoreSection

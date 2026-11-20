@@ -13,14 +13,13 @@ import { usePublicProjectRanking } from "@/features/projects/services/public";
 import { SkeletonBox } from "@/shared/components/feedback/skeleton";
 import images from "@/shared/utils/ui/images/images";
 import { formatDateBR } from "@/shared/utils/date/formatDate";
+import { pluralize } from "@/shared/utils/string/pluralize";
 const RANKING_LIMIT = 10;
 const SKELETON_CARDS = 4;
 const EVENT_FALLBACK_ILLUSTRATION =
   images.event_images.illustrations.public_event_illustration;
 const HEADER_ILLUSTRATION =
   images.main_images.illustration.public_projects_ranking_header_illustration;
-
-const plural = (count: number, one: string, many: string) => (count === 1 ? one : many);
 
 // Top 10 de cada evento que publicou resultados nos últimos 3 meses (a API corta em 10 eventos, do mais recente
 // ao mais antigo). Com mais de um, as abas trocam o evento. Sem nenhum (`data: []`) a seção some inteira.
@@ -110,7 +109,7 @@ const RankingProjectSection: React.FC = () => {
                     <LuFolder aria-hidden />
                   </span>
                   <span>
-                    <strong>{event.projectsCount}</strong> {plural(event.projectsCount, "projeto", "projetos")}
+                    <strong>{event.projectsCount}</strong> {pluralize(event.projectsCount, "projeto", "projetos")}
                   </span>
                 </li>
                 {(event.disciplinesCount ?? 0) > 0 && (
@@ -120,7 +119,7 @@ const RankingProjectSection: React.FC = () => {
                     </span>
                     <span>
                       <strong>{event.disciplinesCount}</strong>{" "}
-                      {plural(event.disciplinesCount, "disciplina", "disciplinas")}
+                      {pluralize(event.disciplinesCount, "disciplina", "disciplinas")}
                     </span>
                   </li>
                 )}

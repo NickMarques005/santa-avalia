@@ -74,6 +74,8 @@ export function useCurrentEventViewActions() {
         case "share":
           void shareEvent({
             id: eventView.id,
+            slug: eventView.slug,
+            isPublished: eventView.isPublished,
             name: eventView.name,
             shortDescription: eventView.shortDescription,
           });

@@ -11,12 +11,12 @@ import images from "@/shared/utils/ui/images/images";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useAppNavigation } from "@/shared/hooks/navigation/nav-types/useAppNavigation";
 import { useFormInfoPopovers } from "@/features/form-builder/hooks/ui/useFormInfoPopovers";
-import FormSnapshotRenderTarget from "../../FormSnapshotRenderTarget";
 import BuilderPanelsGroup from "../../BuilderPanelsGroup";
 import BuilderThemeSidebar from "../../BuilderThemeSidebar";
 import BuilderImportQuestionsSidebar from "../../BuilderImportQuestionSidebar";
 import EditFormBasicInfoFloatingPanel from "../../BuilderPanelsGroup/panels/EditFormBasicInfoFloatingPanel";
 import { LuFiles } from "react-icons/lu";
+import FormBuilderExitGuard from "../../FormBuilderExitGuard";
 
 const FormBuilderWorkspaceLayout = () => {
   const { singleFormPopover, eventFormPopover, editFormInfoPanel, formData } =
@@ -28,8 +28,8 @@ const FormBuilderWorkspaceLayout = () => {
   // Captura de screenshot (thumbnail) não depende mais de um hook React —
   // o checkpoint automático (Padrão 3: debounce + teto máximo + guarda de
   // diff) roda dentro da store (`scheduleCheckpoint`, persistence.actions.ts)
-  // e cobre screenshot + versão juntos. `FormSnapshotRenderTarget` abaixo
-  // continua sendo o alvo real da captura.
+  // e cobre screenshot + versão. O alvo da captura (`FormSnapshotRenderTarget`)
+  // fica no `RootLayout`, pra continuar montado depois que o usuário sai daqui.
 
   if (isLoading || isLoadingRelated) {
     return (
@@ -65,6 +65,7 @@ const FormBuilderWorkspaceLayout = () => {
   return (
     <div className={styles.workspaceContainer}>
       <FormBuilderWorkspaceHeader />
+      <FormBuilderExitGuard />
 
       <main className={styles.mainContent}>
         {/* Barra lateral de temas */}
@@ -73,10 +74,6 @@ const FormBuilderWorkspaceLayout = () => {
         <BuilderImportQuestionsSidebar />
         <Outlet />
       </main>
-
-      {/* Fora da viewport — só existe pra servir de alvo de captura do
-          snapshot (thumbnail). Ver `captureFormSnapshot.helper.ts`. */}
-      <FormSnapshotRenderTarget />
 
       {/* Popovers de Informação do Formulário */}
       {formData.type === "single" && (

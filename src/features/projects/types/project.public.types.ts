@@ -2,7 +2,6 @@ import type { PublicDisciplineItem } from "@/features/events/types/event.public.
 
 // Contrato da API pública de projetos (`GET /api/public/projects/**` e `.../events/:slug/projects`).
 // Fonte única dos tipos públicos de projeto (os tipos de mock antigos foram removidos).
-// Não existe `status` do projeto no contrato público (o status do backend ainda é um stub).
 
 export interface PublicProjectItem {
   id: string;

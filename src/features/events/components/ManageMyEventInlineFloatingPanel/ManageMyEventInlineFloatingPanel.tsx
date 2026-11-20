@@ -130,7 +130,7 @@ const ManageMyEventInlineFloatingPanel: React.FC<
   };
 
   const handleShareClick = () => {
-    void shareEvent({ id: event.id, name: event.name });
+    void shareEvent({ id: event.id, slug: event.slug, isPublished: event.isPublished, name: event.name });
   };
 
   const handleDuplicateClick = async () => {

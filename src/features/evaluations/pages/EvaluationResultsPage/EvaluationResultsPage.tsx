@@ -23,6 +23,7 @@ import ConsolidatedScoreSummary from "./components/ConsolidatedScoreSummary";
 import PerEvaluatorBreakdown from "./components/PerEvaluatorBreakdown";
 import FormResultsFallback from "./components/FormResultsFallback";
 import EvaluatorProjectResultCard from "./components/EvaluatorProjectResultCard";
+import PresentationEvaluationResults from "./components/PresentationEvaluationResults";
 import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 import useEvaluationNavigation from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
 import { requestToastService } from "@/resources/toast/requestToastService";
@@ -47,6 +48,8 @@ const EvaluationResultsPage: React.FC = () => {
   const [discardReason, setDiscardReason] = useState("");
 
   const canManage = bundle?.viewer.canManage ?? false;
+  // Apresentação tem resultado próprio (PresentationEvaluationResults): nada das consultas do evento roda.
+  const isPresentation = !!bundle?.presentation;
   const eventId = bundle?.evaluation.eventId ?? undefined;
 
   const {
@@ -58,11 +61,11 @@ const EvaluationResultsPage: React.FC = () => {
     eventId,
     projectId: bundle?.project.id,
     formAssignmentId: bundle?.formAssignment.id,
-    enabled: canManage,
+    enabled: canManage && !isPresentation,
   });
 
   // Avaliador (não gestão): resumo do projeto, quando o evento liberou (evaluation.resultsVisibleToEvaluators).
-  const canViewProjectResult = !canManage && (bundle?.viewer.canViewProjectResult ?? false);
+  const canViewProjectResult = !canManage && !isPresentation && (bundle?.viewer.canViewProjectResult ?? false);
   const {
     data: projectResult,
     isLoading: isProjectResultLoading,
@@ -145,7 +148,7 @@ const EvaluationResultsPage: React.FC = () => {
 
   if (
     isBundleLoading ||
-    (canManage && isConsolidatedLoading && !consolidated)
+    (canManage && !isPresentation && isConsolidatedLoading && !consolidated)
   ) {
     return (
       <FormBuilderLoaderBox
@@ -182,7 +185,9 @@ const EvaluationResultsPage: React.FC = () => {
 
       <div className={styles.content}>
         <div className={styles.columns}>
-          {!canManage ? (
+          {isPresentation ? (
+            <PresentationEvaluationResults bundle={bundle} />
+          ) : !canManage ? (
             // As notas dos outros avaliadores são da organização; o avaliador vê a PRÓPRIA e, se o evento liberou
             // e já terminou, o resultado (nota e posição) do projeto.
             <>

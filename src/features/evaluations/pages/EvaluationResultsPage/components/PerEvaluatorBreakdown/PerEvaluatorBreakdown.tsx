@@ -146,7 +146,7 @@ const PerEvaluatorBreakdown: React.FC<PerEvaluatorBreakdownProps> = ({
                   >
                     Ver detalhes
                   </Button>
-                  {entry.generalFeedback && (
+                  {entry.generalFeedback && onTogglePublicFeedback && (
                     <IconToggleButton
                       icon={entry.publicFeedbackHidden ? LuEye : LuEyeOff}
                       ariaLabel={
@@ -166,7 +166,7 @@ const PerEvaluatorBreakdown: React.FC<PerEvaluatorBreakdownProps> = ({
                       onClick={() => onTogglePublicFeedback(entry, !entry.publicFeedbackHidden)}
                     />
                   )}
-                  {canToggleDiscard && <IconToggleButton
+                  {canToggleDiscard && onToggleDiscard && <IconToggleButton
                     icon={isDiscarded ? LuRotateCcw : LuX}
                     ariaLabel={
                       isDiscarded

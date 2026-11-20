@@ -1,3 +1,5 @@
+import { formatCount } from "@/shared/utils/string/pluralize";
+
 // Rótulos de data/hora da seção "Minhas Avaliações" (fuso local do navegador). `now` entra por parâmetro para a tela
 // re-renderizar com `useNow` e os testes não dependerem do relógio.
 const MIN = 60_000;
@@ -42,13 +44,11 @@ export const formatRemaining = (ms: number) => {
   return `${Math.max(0, minutes)}min`;
 };
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-
 // "2 dias" / "5 horas" / "20 minutos" — maior unidade inteira.
 export const formatStartsIn = (ms: number) => {
-  if (ms >= DAY) return plural(Math.floor(ms / DAY), "dia", "dias");
-  if (ms >= HOUR) return plural(Math.floor(ms / HOUR), "hora", "horas");
-  return plural(Math.max(1, Math.floor(ms / MIN)), "minuto", "minutos");
+  if (ms >= DAY) return formatCount(Math.floor(ms / DAY), "dia", "dias");
+  if (ms >= HOUR) return formatCount(Math.floor(ms / HOUR), "hora", "horas");
+  return formatCount(Math.max(1, Math.floor(ms / MIN)), "minuto", "minutos");
 };
 
 // "OUT" / "SEX" — Intl devolve "out." / "sex.", sem o ponto e em caixa alta para o bloco de data.
@@ -67,6 +67,3 @@ export const formatRelativeDay = (iso: string, now: number) => {
   if (offset === 1) return "amanhã";
   return offset <= 7 ? `em ${offset} dias` : dayMonth(d);
 };
-
-// "08/10"
-export const formatDayMonth = (iso: string) => dayMonth(new Date(iso));

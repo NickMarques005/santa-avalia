@@ -7,6 +7,7 @@ import AdminSidebarMenu from "./AdminSidebarMenu";
 import SidebarGlobalSearch from "@/features/search/components/SidebarGlobalSearch";
 import AdminSidebarHeader from "./AdminSidebarHeader";
 import AdminSidebarToolsMenu from "./AdminSidebarTools";
+import useFloatingObstacle from "@/shared/hooks/ui/drag/useFloatingObstacle";
 
 const AdminSidebar: React.FC<AdminSidebarProps> = ({
   adminLocation,
@@ -21,8 +22,11 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
   const flatMenuItems = menuItems.flatMap((s) => s.items ?? []);
   const toolsBlock = toolsItems?.[0]?.items ?? [];
 
+  // Widgets flutuantes (DraggableFloating) desviam deste elemento.
+  const obstacleRef = useFloatingObstacle();
+
   return (
-    <div className={styles.sidebarWrapper}>
+    <div ref={obstacleRef} className={styles.sidebarWrapper}>
       <Sidebar
         width={"80px"}
         backgroundColor="transparent"

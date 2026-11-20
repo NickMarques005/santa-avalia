@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { Form } from "@/features/form/types/form.types";
 import { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
-import { fetchFormItemsForImportApi } from "@/resources/api/services/forms/formBuilder.api";
+import { fetchFormItemsForImportApi, fetchTemplateItemsForImportApi } from "@/resources/api/services/forms/formBuilder.api";
 import { fetchGoogleFormByIdApi } from "@/resources/api/services/forms/googleForms.api";
 import { FormSelectionOrigin } from "@/features/form-builder/types/form-builder-import.types";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
@@ -25,8 +25,9 @@ export const useFormInsertion = (
     try {
       const ownIds: string[] = [];
       const googleIds: string[] = [];
+      const templateIds: string[] = [];
       selectedFormIds.forEach((origin, id) => {
-        (origin === "google" ? googleIds : ownIds).push(id);
+        (origin === "google" ? googleIds : origin === "template" ? templateIds : ownIds).push(id);
       });
 
       // "own" (recentes/eventos) via GET forms/import-items — só os itens
@@ -41,6 +42,16 @@ export const useFormInsertion = (
           toastError(
             "Não foi possível carregar os itens de um ou mais formulários selecionados."
           );
+        }
+      }
+
+      let templateForms: FormWithSections[] = [];
+      if (templateIds.length > 0) {
+        try {
+          templateForms = await fetchTemplateItemsForImportApi(templateIds);
+        } catch (error) {
+          console.error("[FormInsertion] Erro ao buscar itens dos templates:", error);
+          toastError("Não foi possível carregar os itens de um ou mais templates selecionados.");
         }
       }
 
@@ -92,7 +103,7 @@ export const useFormInsertion = (
 
       // Form (Google) satisfaz FormWithSections estruturalmente (id/title/
       // type/sections + campos extras que o restante do fluxo ignora).
-      const completeForms: FormWithSections[] = [...ownForms, ...googleForms];
+      const completeForms: FormWithSections[] = [...ownForms, ...templateForms, ...googleForms];
 
       if (completeForms.length === 0) {
         console.error("[FormInsertion] Nenhum formulário encontrado");

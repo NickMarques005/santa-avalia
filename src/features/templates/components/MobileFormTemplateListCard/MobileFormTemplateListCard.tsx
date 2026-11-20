@@ -22,7 +22,12 @@ const MobileFormTemplateListCard: React.FC<MobileFormTemplateListCardProps> = ({
   return (
     <article
       className={clsx(styles.card, className)}
-      onClick={() => {}}
+      onClick={() => onMenuAction("view", formTemplate)}
+      onKeyDown={(e) => {
+        if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+        e.preventDefault();
+        onMenuAction("view", formTemplate);
+      }}
       role="button"
       tabIndex={0}
       aria-label={formTemplate.title}

@@ -3,6 +3,7 @@ import clsx from "clsx";
 import styles from "./FormSimpleItemCard.module.scss";
 import { FormSimpleItemCardProps } from "./types";
 import { LuFileQuestion, LuFileText } from "react-icons/lu";
+import TemplateBadge from "@/features/templates/components/TemplateBadge";
 
 const FormSimpleItemCard: React.FC<FormSimpleItemCardProps> = ({
   title,
@@ -10,6 +11,7 @@ const FormSimpleItemCard: React.FC<FormSimpleItemCardProps> = ({
   questionsCount = 0,
   formIcon,
   className,
+  isTemplate = false,
 }) => {
   return (
     <div className={clsx(styles.card, className)}>
@@ -25,6 +27,7 @@ const FormSimpleItemCard: React.FC<FormSimpleItemCardProps> = ({
             <LuFileText size={32} color="#999" />
           </div>
         )}
+        {isTemplate && <TemplateBadge size="sm" variant="solid" />}
       </div>
 
       <div className={styles.info}>

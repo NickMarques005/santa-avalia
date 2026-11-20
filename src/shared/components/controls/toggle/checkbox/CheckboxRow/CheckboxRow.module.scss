@@ -50,13 +50,15 @@
 }
 
 .default {
+  --accent: var(--checkbox-row-accent, #e8392a);
+
   &.checked {
-    border-color: #fde8e6;
-    background-color: #fff5f5;
+    border-color: color-mix(in srgb, var(--accent) 14%, white);
+    background-color: color-mix(in srgb, var(--accent) 5%, white);
 
     .box {
-      background-color: #e8392a;
-      border-color: #e8392a;
+      background-color: var(--accent);
+      border-color: var(--accent);
     }
 
     .avatar {

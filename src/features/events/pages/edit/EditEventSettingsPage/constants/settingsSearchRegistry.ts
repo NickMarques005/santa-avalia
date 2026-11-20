@@ -20,6 +20,7 @@ import {
   SettingEvaluationResultScale,
   SettingEvaluationConsolidationMethod,
   SettingEvaluationOutlierThreshold,
+  SettingEvaluationTimerMinutes,
 } from "../components/SettingsViews/atoms/evaluation.atoms";
 import {
   SettingSubmissionsDeadline,
@@ -218,6 +219,14 @@ export const SETTINGS_SEARCH_REGISTRY: SettingSearchEntry[] = [
     view: SETTINGS_VIEWS.EVALUATION,
     keywords: ["consolidação", "média", "ponderada", "simples", "nota final", "peso do avaliador"],
     component: SettingEvaluationConsolidationMethod,
+  },
+  {
+    id: "evaluation.evaluationTimerMinutes",
+    label: "Tempo por avaliação",
+    section: "Avaliação",
+    view: SETTINGS_VIEWS.EVALUATION,
+    keywords: ["cronômetro", "timer", "tempo", "minutos", "duração", "avaliação"],
+    component: SettingEvaluationTimerMinutes,
   },
   {
     id: "evaluation.outlierThresholdPoints",

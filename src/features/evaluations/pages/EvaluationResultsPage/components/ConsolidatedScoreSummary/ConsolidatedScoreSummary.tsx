@@ -7,7 +7,7 @@ import { formatConsolidationMethodLabel } from "@/features/evaluations/helpers/e
 import images from "@/shared/utils/ui/images/images";
 import { NO_GRADE_LABEL, formatFinalGrade, hasFinalGrade } from "@/shared/utils/points/formatFinalGrade";
 
-const ConsolidatedScoreSummary: React.FC<ConsolidatedScoreSummaryProps> = ({ result }) => {
+const ConsolidatedScoreSummary: React.FC<ConsolidatedScoreSummaryProps> = ({ result, hideDiscards = false }) => {
   const maxScore = result.maxScore;
   const activeOutliers = result.outliers.filter((o) => !o.discarded);
   const illustrationSrc = images.evaluation_images.illustrations.evaluation_results_summary_illustration;
@@ -70,7 +70,7 @@ const ConsolidatedScoreSummary: React.FC<ConsolidatedScoreSummaryProps> = ({ res
                 </span>
               </div>
 
-              <div className={styles.statCell}>
+              {!hideDiscards && <div className={styles.statCell}>
                 <span className={clsx(styles.statIcon, hasDiscarded && styles.statIconWarning)}>
                   <LuTriangleAlert size={17} />
                 </span>
@@ -78,7 +78,7 @@ const ConsolidatedScoreSummary: React.FC<ConsolidatedScoreSummaryProps> = ({ res
                   <span className={styles.statValue}>{result.evaluationsDiscarded}</span>
                   <span className={styles.statLabel}>Descartadas</span>
                 </span>
-              </div>
+              </div>}
             </div>
           </>
         )}

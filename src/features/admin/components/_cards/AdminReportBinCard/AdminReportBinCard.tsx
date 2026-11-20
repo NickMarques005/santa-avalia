@@ -1,4 +1,5 @@
 import React from "react";
+import { getReportOriginInfo } from "@/features/reports/constants/reportContext.constants";
 import clsx from "clsx";
 import { LuRotateCcw, LuTrash2 } from "react-icons/lu";
 import ProfileAvatar from "@/shared/components/primitives/avatar/ProfileAvatar";
@@ -69,7 +70,7 @@ const AdminReportBinCard: React.FC<AdminReportCardBaseProps> = ({
             {report.title}
           </h3>
           <p className={styles.line}>
-            {[report.eventName, subject?.label].filter(Boolean).join(" · ") || "Sem evento"}
+            {[getReportOriginInfo(report).name, subject?.label].filter(Boolean).join(" · ") || "Sem origem"}
           </p>
           <div className={styles.meta}>
             <ProfileAvatar

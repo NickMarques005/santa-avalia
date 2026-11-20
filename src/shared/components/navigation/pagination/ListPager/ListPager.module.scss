@@ -1,0 +1,15 @@
+// margin-top: auto → num pai flex em coluna o pager desce até o fim, mesmo com sobra de espaço.
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: auto;
+}
+
+.range {
+  font-size: 0.78rem;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+}

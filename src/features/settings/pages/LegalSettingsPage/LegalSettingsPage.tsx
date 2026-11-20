@@ -10,6 +10,7 @@ import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useCookieConsentStore } from "@/app/stores/cookie-consent/cookieConsent.store";
 import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
+import { CompleteHelpPaths } from "@/shared/constants/paths/main/helpPaths";
 import { formatLegalDate, LEGAL_DOCUMENTS, LEGAL_PLACEHOLDERS } from "@/legal/legalDocuments.constants";
 import styles from "./LegalSettingsPage.module.scss";
 
@@ -122,6 +123,10 @@ const LegalSettingsPage: FC = () => {
           Para pedir uma cópia dos seus dados ou tirar dúvidas de privacidade, fale conosco:{" "}
           <TextLink href={`mailto:${LEGAL_PLACEHOLDERS.contactEmail}`} variant="red" size="sm">
             {LEGAL_PLACEHOLDERS.contactEmail}
+          </TextLink>{" "}
+          ou pelo{" "}
+          <TextLink to={`${CompleteHelpPaths.CONTACT}?categoria=privacidade`} variant="red" size="sm">
+            formulário de contato
           </TextLink>
           .
         </p>

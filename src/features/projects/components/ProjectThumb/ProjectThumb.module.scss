@@ -1,0 +1,43 @@
+.thumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  overflow: hidden;
+  background: #f4f5fa;
+  border: 2px solid #ced2d4;
+  border-radius: calc(var(--thumb-size) * 0.21);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Ilustração pintada por máscara: cinza em repouso, vermelha no hover do card.
+.illustration {
+  display: block;
+  width: 55%;
+  height: 55%;
+  -webkit-mask: var(--illustration) center / contain no-repeat;
+  mask: var(--illustration) center / contain no-repeat;
+  background: var(--illustration) center / contain no-repeat;
+  background-color: #9aa0ab;
+  background-blend-mode: luminosity;
+  transition: background-color 0.25s ease;
+}
+
+:global([data-thumb-host]:hover) {
+  .thumb {
+    border-color: #de5151;
+    background: #fff8f9;
+  }
+
+  .illustration {
+    background-color: #de5151;
+  }
+}

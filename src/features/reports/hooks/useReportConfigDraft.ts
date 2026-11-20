@@ -1,10 +1,11 @@
 import { useCallback, useMemo, useState } from "react";
-import { REPORT_BLOCK_CATALOG } from "@/features/reports/constants/reportBlockCatalog";
+import { useReportTypeDefinition } from "@/features/reports/services/useReportCatalog.api";
 import type {
   GroupByType,
   ReportAppearance,
   ReportBlockDefinition,
   ReportFormatType,
+  ReportContext,
   ReportGenerateRequest,
   ReportType,
 } from "@/features/reports/types/report.types";
@@ -12,23 +13,16 @@ import type {
 const TOP_N_BLOCK_ID = "top_n_highlight";
 const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
 
-// Só event/comparative têm ranking de vários projetos (o backend recusa groupBy nos outros — D7.6).
-const GROUPABLE_TYPES: ReportType[] = ["event", "comparative"];
-
-export const canGroupReportBy = (type: ReportType) => GROUPABLE_TYPES.includes(type);
-
-const getAllBlockIds = (type: ReportType) => REPORT_BLOCK_CATALOG[type].map((block) => block.id);
-
-const getTopNParam = () => REPORT_BLOCK_CATALOG.comparative.find((block) => block.id === TOP_N_BLOCK_ID)?.param;
-
 // Pedaço da configuração que independe de evento/origem — o que um template guarda e o que o
 // painel de geração pré-carrega.
 export type ReportConfig = Pick<
   ReportGenerateRequest,
-  "type" | "format" | "blocks" | "blockParams" | "groupBy" | "appearance"
+  "context" | "type" | "format" | "blocks" | "blockParams" | "groupBy" | "appearance"
 >;
 
 export interface ReportConfigInitial {
+  // Só informativo aqui (quem cria o rascunho passa o contexto) — o painel de template usa para salvar.
+  context?: ReportContext;
   type?: ReportType;
   format?: ReportFormatType;
   // Ausente = todas as peças; `[]` = só o conteúdo mandatório.
@@ -39,6 +33,8 @@ export interface ReportConfigInitial {
 }
 
 export interface UseReportConfigDraftParams {
+  // Evento ou apresentação: define que tipos e peças existem (catálogo do back).
+  context: ReportContext;
   initial?: ReportConfigInitial;
   // Trava o tipo (geração restrita do avaliador só faz `evaluation`).
   lockedType?: ReportType;
@@ -46,20 +42,24 @@ export interface UseReportConfigDraftParams {
 
 // Estado da configuração do relatório (tipo, formato, peças, agrupar, aparência), sem nada de
 // evento. É a base do painel de geração (`useGenerateReportForm`) e do painel de templates.
-export function useReportConfigDraft({ initial = {}, lockedType }: UseReportConfigDraftParams = {}) {
+export function useReportConfigDraft({ context, initial = {}, lockedType }: UseReportConfigDraftParams) {
   const startType = lockedType ?? initial.type ?? "evaluation";
 
   const [type, setTypeState] = useState<ReportType>(startType);
   const [format, setFormat] = useState<ReportFormatType>(initial.format ?? "pdf");
-  // Peças vêm todas ligadas por padrão (RDN §2: opt-out).
-  const [selectedBlocks, setSelectedBlocks] = useState<string[]>(() => initial.blocks ?? getAllBlockIds(startType));
-  const [topN, setTopNState] = useState<number>(() => initial.topN ?? getTopNParam()?.default ?? 5);
+  // Peças vêm todas ligadas por padrão (RDN §2: opt-out): `null` = todas as do catálogo, que chega pela API.
+  const [selectedBlocks, setSelectedBlocks] = useState<string[] | null>(initial.blocks ?? null);
+  const [topNChoice, setTopNState] = useState<number | null>(initial.topN ?? null);
   const [groupBy, setGroupByState] = useState<GroupByType>(initial.groupBy ?? null);
   // Só o que o usuário sobrescreveu — o resto herda do evento (RDN §7).
   const [appearanceOverride, setAppearanceOverride] = useState<ReportAppearance>(initial.appearance ?? {});
 
-  const blocks = REPORT_BLOCK_CATALOG[type];
-  const canGroupBy = canGroupReportBy(type);
+  const definition = useReportTypeDefinition(context, type);
+  const blocks = useMemo(() => definition?.blocks ?? [], [definition]);
+  const topNParam = blocks.find((block) => block.id === TOP_N_BLOCK_ID)?.param;
+  const topN = topNChoice ?? topNParam?.default ?? 5;
+  // Só tipos com ranking de vários projetos agrupam (o backend recusa nos outros — D7.6).
+  const canGroupBy = definition?.hasRanking ?? false;
   const effectiveGroupBy: GroupByType = canGroupBy ? groupBy : null;
 
   // Blocos de gráfico não existem em CSV (RDN §2/§3) — ficam desabilitados.
@@ -69,7 +69,7 @@ export function useReportConfigDraft({ initial = {}, lockedType }: UseReportConf
 
   // Ordem sempre a do catálogo, nunca a de clique (RDN §2).
   const selectedBlockIds = useMemo(
-    () => availableBlocks.filter((block) => selectedBlocks.includes(block.id)).map((block) => block.id),
+    () => availableBlocks.filter((block) => selectedBlocks === null || selectedBlocks.includes(block.id)).map((block) => block.id),
     [availableBlocks, selectedBlocks],
   );
 
@@ -77,17 +77,21 @@ export function useReportConfigDraft({ initial = {}, lockedType }: UseReportConf
     (next: ReportType) => {
       if (lockedType || next === type) return;
       setTypeState(next);
-      setSelectedBlocks(getAllBlockIds(next));
+      setSelectedBlocks(null);
       setGroupByState(null);
     },
     [lockedType, type],
   );
 
-  const toggleBlock = useCallback((blockId: string) => {
-    setSelectedBlocks((current) =>
-      current.includes(blockId) ? current.filter((id) => id !== blockId) : [...current, blockId],
-    );
-  }, []);
+  const toggleBlock = useCallback(
+    (blockId: string) => {
+      setSelectedBlocks((stored) => {
+        const current = stored ?? blocks.map((block) => block.id);
+        return current.includes(blockId) ? current.filter((id) => id !== blockId) : [...current, blockId];
+      });
+    },
+    [blocks],
+  );
 
   const areAllBlocksSelected = selectedBlockIds.length === availableBlocks.length;
 
@@ -95,18 +99,21 @@ export function useReportConfigDraft({ initial = {}, lockedType }: UseReportConf
   // preservada pra quando voltar a um formato com gráfico.
   const toggleAllBlocks = useCallback(() => {
     const availableIds = availableBlocks.map((block) => block.id);
-    setSelectedBlocks((current) =>
-      areAllBlocksSelected
+    setSelectedBlocks((stored) => {
+      const current = stored ?? blocks.map((block) => block.id);
+      return areAllBlocksSelected
         ? current.filter((id) => !availableIds.includes(id))
-        : Array.from(new Set([...current, ...availableIds])),
-    );
-  }, [areAllBlocksSelected, availableBlocks]);
+        : Array.from(new Set([...current, ...availableIds]));
+    });
+  }, [areAllBlocksSelected, availableBlocks, blocks]);
 
-  const setTopN = useCallback((value: number) => {
-    const param = getTopNParam();
-    if (Number.isNaN(value)) return;
-    setTopNState(Math.min(param?.max ?? 20, Math.max(param?.min ?? 1, Math.round(value))));
-  }, []);
+  const setTopN = useCallback(
+    (value: number) => {
+      if (Number.isNaN(value)) return;
+      setTopNState(Math.min(topNParam?.max ?? 20, Math.max(topNParam?.min ?? 1, Math.round(value))));
+    },
+    [topNParam],
+  );
 
   const setGroupBy = useCallback((next: GroupByType) => setGroupByState(next), []);
 
@@ -123,7 +130,7 @@ export function useReportConfigDraft({ initial = {}, lockedType }: UseReportConf
       appearanceOverride.tableTheme,
   );
 
-  const isTopNActive = type === "comparative" && selectedBlockIds.includes(TOP_N_BLOCK_ID);
+  const isTopNActive = selectedBlockIds.includes(TOP_N_BLOCK_ID);
 
   const config = useMemo<ReportConfig>(() => {
     const appearance: ReportAppearance = {};
@@ -137,6 +144,7 @@ export function useReportConfigDraft({ initial = {}, lockedType }: UseReportConf
     if (format === "xlsx" && appearanceOverride.tableTheme) appearance.tableTheme = appearanceOverride.tableTheme;
 
     return {
+      context,
       type,
       format,
       blocks: selectedBlockIds,
@@ -145,9 +153,12 @@ export function useReportConfigDraft({ initial = {}, lockedType }: UseReportConf
       // CSV é dado bruto: aparência não se aplica (RDN §7).
       ...(format !== "csv" && Object.keys(appearance).length > 0 && { appearance }),
     };
-  }, [type, format, selectedBlockIds, isTopNActive, topN, effectiveGroupBy, appearanceOverride]);
+  }, [context, type, format, selectedBlockIds, isTopNActive, topN, effectiveGroupBy, appearanceOverride]);
 
   return {
+    context,
+    // Catálogo ainda carregando: a lista de peças fica vazia até chegar.
+    isCatalogLoading: !definition,
     type,
     setType,
     format,

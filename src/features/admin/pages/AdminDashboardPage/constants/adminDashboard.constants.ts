@@ -8,6 +8,7 @@ import { IconType } from "react-icons";
 import { ADMIN_SYSTEM_LOGS_PATH, CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
 
 import type { AdminDashboardStats } from "@/features/admin/types/adminDashboard.types";
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 export interface AdminStatCard {
   id: string;
@@ -20,8 +21,6 @@ export interface AdminStatCard {
   build: (stats: AdminDashboardStats) => { value: number; label: string; detail: string };
 }
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-
 export const ADMIN_STAT_CARDS: AdminStatCard[] = [
   {
     id: "users",
@@ -33,7 +32,7 @@ export const ADMIN_STAT_CARDS: AdminStatCard[] = [
     build: ({ users }) => ({
       value: users.active,
       label: "ativos",
-      detail: `${plural(users.newLast7Days, "novo", "novos")} nos últimos 7 dias`,
+      detail: `${formatCount(users.newLast7Days, "novo", "novos")} nos últimos 7 dias`,
     }),
   },
   {
@@ -46,7 +45,7 @@ export const ADMIN_STAT_CARDS: AdminStatCard[] = [
     build: ({ events }) => ({
       value: events.inProgress,
       label: "em andamento",
-      detail: `${plural(events.upcoming, "futuro", "futuros")} · ${events.total} no sistema`,
+      detail: `${formatCount(events.upcoming, "futuro", "futuros")} · ${events.total} no sistema`,
     }),
   },
   {
@@ -59,7 +58,7 @@ export const ADMIN_STAT_CARDS: AdminStatCard[] = [
     build: ({ reports }) => ({
       value: reports.generatedLast30Days,
       label: "gerados em 30 dias",
-      detail: `${plural(reports.exportedLast30Days, "exportado", "exportados")} no período`,
+      detail: `${formatCount(reports.exportedLast30Days, "exportado", "exportados")} no período`,
     }),
   },
   {
@@ -72,7 +71,7 @@ export const ADMIN_STAT_CARDS: AdminStatCard[] = [
     build: ({ alerts }) => ({
       value: alerts.last24h,
       label: "avisos e erros (24h)",
-      detail: `${plural(alerts.errors, "erro", "erros")} · ${plural(alerts.last24h - alerts.errors, "aviso", "avisos")}`,
+      detail: `${formatCount(alerts.errors, "erro", "erros")} · ${formatCount(alerts.last24h - alerts.errors, "aviso", "avisos")}`,
     }),
   },
 ];

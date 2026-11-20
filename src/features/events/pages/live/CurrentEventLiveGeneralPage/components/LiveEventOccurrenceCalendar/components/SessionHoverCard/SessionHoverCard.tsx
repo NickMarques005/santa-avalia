@@ -25,7 +25,7 @@ interface SessionHoverCardProps {
   // true dentro do bottom sheet: sem borda/sombra e sem largura fixa
   embedded?: boolean;
   onViewSession: (sessionId: string) => void;
-  onViewProjects: () => void;
+  onViewProjects: (sessionId: string) => void;
   onOpenProject: (projectId: string) => void;
   onAssignProjects: () => void;
   onFocusEnter?: () => void;
@@ -145,7 +145,7 @@ const SessionHoverCard: React.FC<SessionHoverCardProps> = ({
           scheme="neutral"
           variant="outline"
           size="sm"
-          onClick={onViewProjects}
+          onClick={() => onViewProjects(session.id)}
         >
           Ver projetos
         </Button>

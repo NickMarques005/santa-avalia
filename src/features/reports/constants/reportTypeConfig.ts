@@ -3,6 +3,7 @@ import {
   LuFolderOpen,
   LuCalendarDays,
   LuChartBarBig,
+  LuPresentation,
 } from "react-icons/lu";
 import { IconType } from "react-icons";
 import { ReportType } from "../types/report.types";
@@ -58,5 +59,15 @@ export const TYPE_CONFIG: Record<ReportType, ReportTypeConfig> = {
     accentGlow: "rgba(217,119,6,0.18)",
     trackColor: "rgba(217,119,6,0.08)",
     accentRgb: "217,119,6",
+  },
+  presentation: {
+    label: "Apresentação",
+    sublabel: "Visão geral",
+    icon: LuPresentation,
+    accent: "#db2777",
+    accentLight: "#f9a8d4",
+    accentGlow: "rgba(219,39,119,0.18)",
+    trackColor: "rgba(219,39,119,0.08)",
+    accentRgb: "219,39,119",
   },
 };

@@ -1,0 +1,146 @@
+// Mesmo desenho da linha de vínculo do live (EvaluationListItem flat): sem fundo, divisor vem do card do projeto.
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.25rem;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.formIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: #5e5b6b;
+  background: #f2f2f2;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+.row:hover .formIcon {
+  color: #de5151;
+  background: #f8d3d9;
+}
+
+.formText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.formName {
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #7b7b7d;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.row:hover .formName {
+  color: #de5151;
+}
+
+.evaluatorsInline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #7d828b;
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+  border: none;
+
+  &:hover {
+    color: #de5151;
+  }
+}
+
+.chevron {
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.statusIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.evaluatorList {
+  display: flex;
+  flex-basis: 100%;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.5rem 0 0;
+  list-style: none;
+  border-top: 1px dashed #e5e7eb;
+}
+
+.evaluatorRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.5rem;
+}
+
+.evaluatorName {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #5e5b6b;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grade {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1f2937;
+  font-variant-numeric: tabular-nums;
+}
+
+.openText {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: #0e7490;
+}

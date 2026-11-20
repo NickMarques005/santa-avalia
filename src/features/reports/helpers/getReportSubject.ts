@@ -7,8 +7,8 @@ export interface ReportSubject {
   label: string;
 }
 
-// O que o relatório cobre além do evento, por tipo: projeto, avaliação (formulário · projeto) ou a
-// disciplina do comparativo. O tipo `event` já é descrito só pelo evento. `subjectName` é gravado na
+// O que o relatório cobre além da origem, por tipo: projeto, avaliação (formulário · projeto) ou a
+// disciplina do filtro (comparativo e visões gerais). `subjectName` é gravado na
 // geração — relatórios antigos não o têm (sem linha, exceto no comparativo, que cai em "todas").
 export function getReportSubject(report: Pick<ReportItem, "type" | "subjectName">): ReportSubject | null {
   switch (report.type) {
@@ -19,6 +19,7 @@ export function getReportSubject(report: Pick<ReportItem, "type" | "subjectName"
     case "comparative":
       return { icon: LuGraduationCap, label: report.subjectName ?? "Todas as disciplinas" };
     default:
-      return null;
+      // Visão geral (evento/apresentação): a disciplina do filtro, quando houver.
+      return report.subjectName ? { icon: LuGraduationCap, label: report.subjectName } : null;
   }
 }

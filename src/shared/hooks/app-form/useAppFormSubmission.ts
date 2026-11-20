@@ -72,14 +72,8 @@ export const useAppFormSubmission = (
   const [requiresJustification, setRequiresJustification] = useState(false);
 
   const handlePreviewSubmit = useCallback(
-    async (generalComment?: string) => {
-      console.log("=== PREVIEW SUBMIT ===");
-      console.log("FormId:", formId);
-      console.log("Respostas:", responses);
-      console.log("Total de respostas:", Object.keys(responses).length);
-      if (generalComment) console.log("Justificativa:", generalComment);
+    async () => {
       await new Promise((resolve) => setTimeout(resolve, 2000));
-      console.log("Preview: Formulário enviado com sucesso!");
     },
     [formId, responses],
   );
@@ -151,7 +145,7 @@ export const useAppFormSubmission = (
 
       try {
         if (isPreview) {
-          await handlePreviewSubmit(justification);
+          await handlePreviewSubmit();
         } else {
           await handleRealSubmit(justification);
         }

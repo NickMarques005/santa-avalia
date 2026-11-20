@@ -9,6 +9,10 @@ type Deactivator = () => void;
 
 let activate: Activator | null = null;
 let deactivate: Deactivator | null = null;
+// O alvo é carregado sob demanda (lazy, no RootLayout) — a 1ª captura logo
+// após abrir o form pode chegar antes dele montar.
+const REGISTRATION_TIMEOUT_MS = 5_000;
+let registrationWaiters: Array<() => void> = [];
 
 /**
  * Chamado pelo `FormSnapshotRenderTarget` ao montar. Retorna a função de
@@ -21,6 +25,8 @@ export function registerSnapshotRenderTarget(
 ): () => void {
   activate = activator;
   deactivate = deactivator;
+  registrationWaiters.forEach((resolve) => resolve());
+  registrationWaiters = [];
 
   return () => {
     if (activate === activator) activate = null;
@@ -35,6 +41,12 @@ export function registerSnapshotRenderTarget(
  * montado (ex.: captura disparada fora do form builder).
  */
 export async function activateSnapshotRenderTarget(): Promise<HTMLElement | null> {
+  if (!activate) {
+    await new Promise<void>((resolve) => {
+      registrationWaiters.push(resolve);
+      setTimeout(resolve, REGISTRATION_TIMEOUT_MS);
+    });
+  }
   if (!activate) return null;
   return activate();
 }

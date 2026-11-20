@@ -1,11 +1,15 @@
+// A altura da linha vem da coluna da direita: tarefas com altura fixa (rolam por dentro) +
+// apresentações com a altura do próprio conteúdo. O feed acompanha essa altura.
 .outerGrid {
     align-items: stretch;
-    grid-template-rows: minmax(0, 690px);
+    grid-template-rows: auto;
 }
 
+// contain: size → o feed não dita a altura da linha; estica até a da coluna da direita e rola por dentro.
 .feedCell {
     min-height: 0;
     overflow: hidden;
+    contain: size;
     display: flex;
     flex-direction: column;
 
@@ -27,7 +31,7 @@
 }
 
 .rightGrid {
-    height: 100%;
+    height: auto;
 }
 
 .tasksCell {
@@ -57,9 +61,8 @@
     }
 }
 
-.notifyCell {
+.presentationsCell {
     min-height: 0;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
 
@@ -111,9 +114,9 @@
         height: clamp(420px, 30vh, 500px);
     }
 
-    .notifyCell {
+    .presentationsCell {
         height: auto;
-        max-height: 420px;
+        overflow: visible;
     }
 }
 
@@ -128,10 +131,6 @@
 
     .feedCell {
         height: clamp(400px, 38vh, 420px);
-    }
-
-    .notifyCell {
-        max-height: 420px;
     }
 }
 
@@ -152,9 +151,5 @@
 
     .progressCell {
         height: clamp(280px, 30vh, 320px);
-    }
-
-    .notifyCell {
-        max-height: 400px;
     }
 }

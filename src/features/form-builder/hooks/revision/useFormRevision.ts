@@ -9,6 +9,7 @@ import {
   fetchFormRevisionPausePreviewApi,
   openFormRevisionApi,
   publishFormRevisionApi,
+  revisionScopeOf,
   type FormRevisionDiff,
   type FormRevisionPausePreview,
   type NewQuestionsPolicy,
@@ -31,18 +32,24 @@ const errorMessage = (err: unknown, fallback: string) => stripApiErrorPrefix(get
 
 /**
  * Aplica no store o estado de revisão vindo do servidor SEM recarregar o builder (sem loader nem reset do histórico).
- * As seções chegam pelo Y.Doc (o servidor troca o conteúdo do doc ao abrir/descartar/publicar); aqui só metadados da
- * revisão + pontuação/configurações, que vivem fora do doc — do rascunho quando há revisão aberta, do form senão.
+ * Evento: as seções chegam pelo Y.Doc (o servidor troca o conteúdo do doc ao abrir/descartar/publicar). Biblioteca:
+ * sem Y.Doc, as seções vêm daqui (do rascunho, ou do form publicado ao fechar). Pontuação/configurações vivem fora do
+ * doc — do rascunho quando há revisão aberta, do form senão.
  */
-const applyRevisionState = (form: Form, source?: { settings?: FormSettings | null; scoring?: FormScoringConfig | null }) => {
+const applyRevisionState = (
+  form: Form,
+  source?: { settings?: FormSettings | null; scoring?: FormScoringConfig | null; sections?: Form["sections"] },
+) => {
   const settings = source ? source.settings : form.settings;
   const scoring = source ? source.scoring : form.scoring;
+  const sections = form.type === "single" ? (source ? source.sections : form.sections) : undefined;
   useFormBuilderStore.setState((state) => ({
     ...state,
     formData: state.formData
       ? { ...state.formData, status: form.status, revision: form.revision, revisionState: form.revisionState ?? null }
       : state.formData,
     scoring: { ...state.scoring, config: { ...DEFAULT_FORM_SCORING_CONFIG, ...(scoring ?? {}) } },
+    ...(sections ? { sections: { ...state.sections, sections } } : {}),
   }));
   if (settings) useFormBuilderStore.getState().setSettings(settings);
   const state = useFormBuilderStore.getState();
@@ -81,19 +88,22 @@ const flushPendingSave = async () => {
   await useFormBuilderStore.getState().saveChanges();
 };
 
-// Ações da revisão do form publicado (edição durante o evento) para o builder.
+// Ações da revisão do form publicado para o builder — form de evento ou da biblioteca (`revisionScopeOf`).
 export function useFormRevision() {
   const formId = useFormBuilderStore((state) => state.formData?.id ?? null);
   const eventId = useFormBuilderStore((state) => state.formData?.eventId ?? null);
+  const formType = useFormBuilderStore((state) => state.formData?.type ?? null);
   const revisionState = useFormBuilderStore((state) => state.formData?.revisionState ?? null);
   const [isWorking, setIsWorking] = useState(false);
+  const scope = revisionScopeOf({ type: formType, eventId });
+  const isLibraryForm = scope === null;
 
   const run = useCallback(
-    async <T,>(fn: (eventId: string, formId: string) => Promise<T>, fallback: string): Promise<T | null> => {
-      if (!eventId || !formId) return null;
+    async <T,>(fn: (eventId: string | null, formId: string) => Promise<T>, fallback: string): Promise<T | null> => {
+      if (scope === undefined || !formId) return null;
       setIsWorking(true);
       try {
-        return await fn(eventId, formId);
+        return await fn(scope, formId);
       } catch (err) {
         requestToastService.error(errorMessage(err, fallback));
         return null;
@@ -101,19 +111,22 @@ export function useFormRevision() {
         setIsWorking(false);
       }
     },
-    [eventId, formId],
+    [scope, formId],
   );
 
   const open = useCallback(
     (pauseResponses: boolean) =>
       run(async (ev, id) => {
         await flushPendingSave();
-        const result = await openFormRevisionApi(ev, id, pauseResponses);
+        const result = await openFormRevisionApi(ev, id, ev !== null && pauseResponses);
+        // Rascunho nasce igual ao publicado: as seções do store já são as certas.
         applyRevisionState(result.form);
         requestToastService.success(
-          result.pausedCount > 0
-            ? `Revisão aberta — ${result.pausedCount} avaliação(ões) com respostas pausadas.`
-            : "Revisão aberta — os avaliadores seguem na versão publicada até você publicar.",
+          ev === null
+            ? "Revisão aberta — o formulário publicado segue igual até você publicar."
+            : result.pausedCount > 0
+              ? `Revisão aberta — ${result.pausedCount} avaliação(ões) com respostas pausadas.`
+              : "Revisão aberta — os avaliadores seguem na versão publicada até você publicar.",
         );
         return result;
       }, "Não foi possível abrir a revisão."),
@@ -142,10 +155,11 @@ export function useFormRevision() {
   );
 
   // Informativo (painel de abrir): falha silenciosa — sem toast nem `isWorking`, o painel só não mostra o aviso.
+  // Só evento: a biblioteca não tem avaliações para pausar.
   const loadPausePreview = useCallback(async (): Promise<FormRevisionPausePreview | null> => {
-    if (!eventId || !formId) return null;
-    return fetchFormRevisionPausePreviewApi(eventId, formId).catch(() => null);
-  }, [eventId, formId]);
+    if (!scope || !formId) return null;
+    return fetchFormRevisionPausePreviewApi(scope, formId).catch(() => null);
+  }, [scope, formId]);
 
   const publish = useCallback(
     (newQuestionsPolicy: NewQuestionsPolicy, confirmRemovals: boolean): Promise<PublishFormRevisionResult | null> =>
@@ -158,13 +172,31 @@ export function useFormRevision() {
           result.reopenedCount > 0 ? `${result.reopenedCount} avaliação(ões) reaberta(s)` : null,
           result.unlockedCount > 0 ? `${result.unlockedCount} liberada(s)` : null,
         ].filter(Boolean);
-        requestToastService.success(`Revisão ${result.revision} publicada${parts.length ? ` — ${parts.join(", ")}` : ""}.`);
+        requestToastService.success(
+          parts.length
+            ? `A versão ${result.revision} já está valendo — ${parts.join(", ")}.`
+            : `A versão ${result.revision} já está valendo para as próximas respostas.`,
+          "Revisão publicada",
+        );
         return result;
       }, "Não foi possível publicar a revisão."),
     [run],
   );
 
-  return { revisionState, isRevisionOpen: !!revisionState, isWorking, open, discard, loadDiff, loadPausePreview, publish };
+  return {
+    revisionState,
+    isRevisionOpen: !!revisionState,
+    /** Form da biblioteca: sem pausa nem avaliações (painéis escondem essas partes). */
+    isLibraryForm,
+    /** Este form tem revisão (evento ou biblioteca; cópia de apresentação não). */
+    canRevise: scope !== undefined,
+    isWorking,
+    open,
+    discard,
+    loadDiff,
+    loadPausePreview,
+    publish,
+  };
 }
 
 /**

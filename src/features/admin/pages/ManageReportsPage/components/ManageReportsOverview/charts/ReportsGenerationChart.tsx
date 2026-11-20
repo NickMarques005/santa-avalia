@@ -1,5 +1,6 @@
 import React from "react";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import type { AdminReportSeriesPoint } from "@/features/admin/types/adminReport.types";
 import styles from "../ManageReportsOverview.module.scss";
@@ -28,7 +29,7 @@ const ReportsGenerationChart: React.FC<{ series: AdminReportSeriesPoint[] }> = (
               <CartesianGrid vertical={false} stroke="#eef2f7" />
               <XAxis dataKey="date" tickFormatter={dayLabel} tick={{ fontSize: 11, fill: "#94a3b8" }} tickLine={false} axisLine={false} interval={6} />
               <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "#94a3b8" }} tickLine={false} axisLine={false} />
-              <Tooltip labelFormatter={(label) => dayLabel(String(label))} cursor={{ fill: "rgba(59,130,246,0.06)" }} />
+              <Tooltip content={<FloatingChartTooltip />} labelFormatter={(label) => dayLabel(String(label))} cursor={{ fill: "rgba(59,130,246,0.06)" }} />
               <Legend iconType="square" wrapperStyle={{ fontSize: 12 }} />
               {SERIES.map((s) => (
                 <Bar key={s.key} dataKey={s.key} name={s.label} stackId="origin" fill={s.color} maxBarSize={14} />

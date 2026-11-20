@@ -101,13 +101,6 @@ export function connectFormYjs(formId: string, userId: string): FormYjsConnectio
     // sem IndexedDB (modo privado restrito etc.) — nada a limpar
   }
 
-  console.log(`[FormYjs] Conectando: room="${formId}" em ${wsBaseUrl}/${formId}`);
-  provider.on("status", ({ status }: { status: string }) => {
-    console.log(`[FormYjs] status="${status}" room="${formId}"`);
-  });
-  provider.on("sync", (isSynced: boolean) => {
-    console.log(`[FormYjs] sync=${isSynced} room="${formId}"`);
-  });
   provider.on("connection-error", (event: unknown) => {
     console.error(`[FormYjs] connection-error room="${formId}"`, event);
   });

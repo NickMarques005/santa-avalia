@@ -1,6 +1,6 @@
 # Disciplinas e Projetos do Evento
 
-Disciplinas e projetos são cadastrados nos recursos do evento. Quem cria e edita precisa da permissão **Gerenciar recursos**.
+Disciplinas e projetos são cadastrados nos recursos do evento. Quem cria e edita precisa da permissão **Gerenciar recursos**. Para cadastrar muitos de uma vez, use a [importação via CSV](/documentacao/eventos/criacao/importacao-csv).
 
 ## Disciplinas
 

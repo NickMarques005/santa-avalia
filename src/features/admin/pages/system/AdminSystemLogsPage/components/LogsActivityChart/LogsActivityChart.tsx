@@ -1,5 +1,6 @@
 import React from "react";
 import { Bar, BarChart, CartesianGrid, LabelList, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import type { TooltipProps } from "recharts";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -43,7 +44,7 @@ const LogsActivityChart: React.FC<{ summary: AdminLogSummary }> = ({ summary }) 
             <CartesianGrid vertical={false} stroke="#eef2f7" />
             <XAxis dataKey="date" tickFormatter={dayLabel} tick={{ fontSize: 12, fill: "#64748b" }} tickLine={false} axisLine={false} />
             <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "#94a3b8" }} tickLine={false} axisLine={false} />
-            <Tooltip content={<ChartTooltip />} cursor={{ fill: "rgba(59,130,246,0.06)" }} />
+            <Tooltip content={<FloatingChartTooltip content={<ChartTooltip />} />} cursor={{ fill: "rgba(59,130,246,0.06)" }} />
             <Legend verticalAlign="top" align="right" iconType="square" wrapperStyle={{ fontSize: 12, top: -8 }} />
             {STACK.map((level) => (
               <Bar key={level} dataKey={level} name={LOG_LEVEL_CONFIG[level].label} stackId="level" fill={LOG_LEVEL_CONFIG[level].bar} maxBarSize={56}>

@@ -1,9 +1,13 @@
 import Button from "@/shared/components/controls/toggle/button/Button";
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, Variants } from "framer-motion";
-import { FaCalendarDays, FaCircleDot, FaLocationDot } from "react-icons/fa6";
+import { FaCalendarDays, FaLocationDot } from "react-icons/fa6";
 import { MdArrowOutward } from "react-icons/md";
-import { LuClipboardList } from "react-icons/lu";
+import { LuClipboardList, LuRadio } from "react-icons/lu";
+import { getEventLivePath } from "@/shared/constants/paths/app/event/eventPaths";
+import { CompleteCurrentEventLivePaths } from "@/shared/constants/paths/app/event/currentEventLivePaths";
+import { formatDateBR } from "@/shared/utils/date/formatDate";
 import images from "@/shared/utils/ui/images/images";
 import styles from "./EventSlideCard.module.scss";
 import { EventSlideCardProps } from "./types";
@@ -21,7 +25,17 @@ const contentVariants: Variants = {
     }),
 };
 
+// "12/11/2026 – 14/11/2026" (ou uma data só quando começa e termina no mesmo dia).
+const formatPeriod = (startAt: string | null, endsAt: string | null) => {
+    const start = startAt ? formatDateBR(startAt) : null;
+    const end = endsAt ? formatDateBR(endsAt) : null;
+    if (start && end && start !== end) return `${start} – ${end}`;
+    return start ?? (end ? `Até ${end}` : null);
+};
+
 const EventSlideCard: React.FC<EventSlideCardProps> = ({ event }) => {
+    const navigate = useNavigate();
+    const periodLabel = formatPeriod(event.startAt, event.endsAt);
     return (
         <div className={styles.card}>
             {/* Background image layer */}
@@ -55,13 +69,15 @@ const EventSlideCard: React.FC<EventSlideCardProps> = ({ event }) => {
                     animate="visible"
                 >
                     <span className={styles.chip}>
-                        <FaCircleDot className={styles.chipDot} />
+                        <LuRadio className={styles.chipDot} />
                         Em andamento
                     </span>
-                    <span className={styles.period}>
-                        <FaCalendarDays size={12} />
-                        {event.periodLabel}
-                    </span>
+                    {periodLabel && (
+                        <span className={styles.period}>
+                            <FaCalendarDays size={12} />
+                            {periodLabel}
+                        </span>
+                    )}
                 </motion.div>
 
                 <motion.h2
@@ -87,7 +103,7 @@ const EventSlideCard: React.FC<EventSlideCardProps> = ({ event }) => {
                     </motion.p>
                 )}
 
-                {event.pendingEvaluations !== undefined && (
+                {event.pendingEvaluations > 0 && (
                     <motion.div
                         className={styles.pendingBadge}
                         custom={3}
@@ -112,8 +128,14 @@ const EventSlideCard: React.FC<EventSlideCardProps> = ({ event }) => {
                     initial="hidden"
                     animate="visible"
                 >
-                    <Button variant="outline" scheme="white" onClick={() => {}}>Ver Detalhes</Button>
-                    <Button scheme="white" onClick={() => {}}>Ir para Avaliações
+                    <Button variant="outline" scheme="white" onClick={() => navigate(getEventLivePath(event.id))}>
+                        Ver Detalhes
+                    </Button>
+                    <Button
+                        scheme="white"
+                        onClick={() => navigate(CompleteCurrentEventLivePaths.EVALUATIONS_MINE.replace(":id", encodeURIComponent(event.id)))}
+                    >
+                        Ir para Avaliações
                         <MdArrowOutward size={15} /></Button>
                 </motion.div>
             </div>

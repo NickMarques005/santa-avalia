@@ -13,21 +13,3 @@ export interface CreateRoleChangeRequestPayload {
   message: string;
   requestedRole: string;
 }
-
-export interface CreateEventAccessRequestPayload {
-  title?: string;
-  message?: string;
-  eventId: string;
-  eventTitle: string;
-}
-
-export interface CreateProjectEvaluationRequestPayload {
-  title?: string;
-  message?: string;
-  projectId: string;
-  projectTitle: string;
-  formId?: string;
-  formTitle?: string;
-  eventId?: string;
-  eventTitle?: string;
-}

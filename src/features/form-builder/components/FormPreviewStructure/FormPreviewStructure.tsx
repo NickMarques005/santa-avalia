@@ -58,7 +58,6 @@ const FormPreviewStructure = () => {
     initialScoringData,
   } = usePreviewAutoSaveManager({
     formId,
-    onMarkAsSaved: () => console.log("Preview marcado como salvo"),
   });
 
   // Rastreamento de dados não salvos no unload
@@ -79,9 +78,6 @@ const FormPreviewStructure = () => {
       clearAutoSave={clearAutoSave}
       markAsSaved={markPreviewAsSaved}
       shuffleSeed={shuffleSeed}
-      onResponseChange={(responses) => {
-        console.log("Respostas atualizadas no preview:", responses);
-      }}
     >
       <ResponseFormHandlerComponent extraContent={<PreviewPanelsGroup />} />
     </ResponseFormProviderGroup>

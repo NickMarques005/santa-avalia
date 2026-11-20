@@ -132,6 +132,7 @@ export interface ButtonProps extends ButtonSharedProps {
 interface ButtonLinkBase extends ButtonSharedProps {
   /** Abre o link em nova aba */
   external?: boolean;
+  onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
 }
 
 /** Navegação interna via react-router-dom */

@@ -37,7 +37,10 @@ const PageSkeleton: FC<PageSkeletonProps> = ({
       <SkeletonCardGrid items={contentItems} cardHeight={contentCardHeight ?? 180} />
     )}
     {content === "list" && (
-      <SkeletonCardList items={contentItems} cardHeight={contentCardHeight ?? "80px"} />
+      <SkeletonCardList
+        items={contentItems}
+        cardHeight={typeof contentCardHeight === "number" ? `${contentCardHeight}px` : (contentCardHeight ?? "80px")}
+      />
     )}
   </>
 );

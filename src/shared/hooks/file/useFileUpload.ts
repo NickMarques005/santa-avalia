@@ -3,6 +3,7 @@ import { FilePreview } from "@/shared/types/features/file/file.types";
 import { FileValidationConfig, FileValidationError } from "@/shared/types/features/file/file.validation.types";
 import { arrayToFileList, fileListToArray, getFileListCount, removeFileFromFileList } from "@/shared/utils/file/fileListing";
 import { formatValidationErrors, isImageFile, validateFiles } from "@/shared/utils/file/fileValidation";
+import { requestToastService } from "@/resources/toast/requestToastService";
 
 
 export interface UseFileUploadOptions {
@@ -119,8 +120,7 @@ export const useFileUpload = (
       if (errors.length > 0) {
         onError?.(errors);
 
-        // Mostra alert com erros
-        alert(formatValidationErrors(errors));
+        requestToastService.error(formatValidationErrors(errors));
 
         // Reseta input
         if (inputRef.current) {

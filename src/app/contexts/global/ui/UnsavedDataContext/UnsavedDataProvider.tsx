@@ -24,27 +24,16 @@ import { UnsavedDataContext } from "./UnsavedDataContext";
 export const UnsavedDataProvider: React.FC<UnsavedDataProviderProps> = ({
   children,
   enableBrowserWarning = true,
-  debug = false,
 }) => {
   // Map de fontes: { id: { description, hasUnsavedData } }
   // Ref em vez de state — não precisa re-renderizar quando uma fonte muda;
   // o beforeunload lê o valor atual na hora do evento
   const sourcesRef = useRef<Map<string, UnsavedDataSource>>(new Map());
 
-  const log = useCallback(
-    (...args: unknown[]) => {
-      if (debug) {
-        console.log("[UnsavedDataProvider]", ...args);
-      }
-    },
-    [debug],
-  );
-
   // Registra uma nova fonte de dados não salvos
   const registerSource = useCallback(
     (id: string, description?: string) => {
       if (sourcesRef.current.has(id)) {
-        log(`Fonte "${id}" já está registrada`);
         return;
       }
 
@@ -54,23 +43,20 @@ export const UnsavedDataProvider: React.FC<UnsavedDataProviderProps> = ({
         hasUnsavedData: false,
       });
 
-      log(`Fonte registrada: "${id}"${description ? ` (${description})` : ""}`);
     },
-    [log],
+    [],
   );
 
   // Remove registro de uma fonte
   const unregisterSource = useCallback(
     (id: string) => {
       if (!sourcesRef.current.has(id)) {
-        log(`Tentando remover fonte inexistente: "${id}"`);
         return;
       }
 
       sourcesRef.current.delete(id);
-      log(`Fonte removida: "${id}"`);
     },
-    [log],
+    [],
   );
 
   // Atualiza estado de dados não salvos
@@ -79,20 +65,14 @@ export const UnsavedDataProvider: React.FC<UnsavedDataProviderProps> = ({
       const source = sourcesRef.current.get(id);
 
       if (!source) {
-        log(`Tentando atualizar fonte inexistente: "${id}"`);
         return;
       }
 
-      const previousState = source.hasUnsavedData;
       source.hasUnsavedData = hasUnsavedData;
       // re-set explícito no Map para garantir referência atualizada
       sourcesRef.current.set(id, source);
-
-      if (previousState !== hasUnsavedData) {
-        log(`Fonte "${id}": dados não salvos = ${hasUnsavedData}`);
-      }
     },
-    [log],
+    [],
   );
 
   // Verifica se há alguma fonte com dados não salvos
@@ -116,34 +96,28 @@ export const UnsavedDataProvider: React.FC<UnsavedDataProviderProps> = ({
         return;
       }
 
-      const unsavedSources = getUnsavedSources();
-      log("Tentativa de sair com dados não salvos:", unsavedSources);
-
       // Previne saída e mostra aviso do navegador
       event.preventDefault();
       event.returnValue = ""; // String vazia obrigatória (Chrome)
 
       return ""; // Para navegadores mais antigos
     },
-    [hasAnyUnsavedData, getUnsavedSources, log],
+    [hasAnyUnsavedData, getUnsavedSources],
   );
 
   // Registra listener do beforeunload
   // O listener é recriado sempre que handleBeforeUnload muda (estável na prática)
   useEffect(() => {
     if (!enableBrowserWarning) {
-      log("Aviso do navegador desabilitado");
       return;
     }
 
     window.addEventListener("beforeunload", handleBeforeUnload);
-    log("Listener beforeunload registrado");
 
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
-      log("Listener beforeunload removido");
     };
-  }, [enableBrowserWarning, handleBeforeUnload, log]);
+  }, [enableBrowserWarning, handleBeforeUnload]);
 
   const contextValue: UnsavedDataContextValue = {
     registerSource,

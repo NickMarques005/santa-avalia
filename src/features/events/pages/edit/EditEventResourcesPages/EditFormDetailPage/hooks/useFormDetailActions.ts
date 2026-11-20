@@ -1,9 +1,9 @@
 import { LuCopy, LuGlobe, LuGlobeLock, LuArchive, LuRotateCcw, LuTrash2 } from "react-icons/lu";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
-import { useInfoToast } from "@/shared/hooks/toast/useInfoToast";
 import { useDuplicateEventForm } from "@/features/form/services/useDuplicateEventForm.api";
 import { usePublishEventForm } from "@/features/form/services/usePublishEventForm.api";
+import { formToastService } from "@/resources/toast/formToastService";
 import { useUnpublishEventForm } from "@/features/form/services/useUnpublishEventForm.api";
 import { useArchiveEventForm } from "@/features/form/services/useArchiveEventForm.api";
 import { useRestoreEventForm } from "@/features/form/services/useRestoreEventForm.api";
@@ -26,7 +26,6 @@ export interface UseFormDetailActionsParams {
 // só que sem a variante "de emergência".
 export function useFormDetailActions({ eventId, onDeleted }: UseFormDetailActionsParams) {
   const { success, error } = useRequestToast();
-  const { show: showInfo } = useInfoToast();
   const { confirmAndRun, confirmationProps } = useConfirmAction();
   const duplicateMutation = useDuplicateEventForm();
   const publishMutation = usePublishEventForm();
@@ -68,7 +67,7 @@ export function useFormDetailActions({ eventId, onDeleted }: UseFormDetailAction
       async () => {
         try {
           await publishMutation.mutateAsync({ eventId, formId: form.id });
-          success(`${form.title} já está aceitando respostas`, "Formulário publicado com sucesso");
+          formToastService.published({ formTitle: form.title, isEventForm: true });
         } catch (e) {
           error(extractErrorMessage(e, "Não foi possível publicar o formulário."));
         }
@@ -176,15 +175,6 @@ export function useFormDetailActions({ eventId, onDeleted }: UseFormDetailAction
     );
   };
 
-  // Vínculo com projeto ainda não está implementado de verdade (Projetos e
-  // FormAssignment são Fase C) — ação é só um stub visual por enquanto,
-  // mesmo padrão do handleUnlinkProjects em useDisciplineDetailActions. A
-  // UI de seleção de projetos já existe (AlterFormLinkedProjectsFloatingPanel),
-  // só falta a página trocar esta implementação por abrir o painel.
-  const handleAlterLinkedProjects = () => {
-    showInfo("Vincular formulários a projetos estará disponível quando Projetos for implementado.");
-  };
-
   return {
     handleDuplicate,
     handlePublish,
@@ -192,7 +182,6 @@ export function useFormDetailActions({ eventId, onDeleted }: UseFormDetailAction
     handleArchive,
     handleRestore,
     handleDelete,
-    handleAlterLinkedProjects,
     confirmationProps,
     isMutating:
       duplicateMutation.isPending ||

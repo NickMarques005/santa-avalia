@@ -9,6 +9,7 @@ import {
   FaFileLines,
   FaEnvelope,
   FaListCheck,
+  FaPersonChalkboard,
 } from "react-icons/fa6";
 
 export const notificationTypeOptions: Record<
@@ -38,5 +39,8 @@ export const notificationTypeOptions: Record<
   },
   update: {
     icon: FaArrowsRotate,
+  },
+  presentation: {
+    icon: FaPersonChalkboard,
   },
 };

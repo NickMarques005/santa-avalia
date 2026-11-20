@@ -120,7 +120,6 @@ const FormToolbarActionsProvider: React.FC<FormToolbarActionsProviderProps> = ({
 
   const handleAction = useCallback(
     (actionId: FormToolbarActionType) => {
-      console.log(`[FormToolbar] Action triggered: ${actionId}`);
       switch (actionId) {
         case "search":
           // Abre/fecha a barra de busca

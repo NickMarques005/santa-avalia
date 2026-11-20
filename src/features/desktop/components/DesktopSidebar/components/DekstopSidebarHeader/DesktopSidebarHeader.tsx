@@ -50,7 +50,7 @@ const DesktopSidebarHeader: React.FC<
       <div className={styles.logoContainer}>
         <WrapperLogoApp
           showLabel={!collapsed}
-          size={"3rem"}
+          size={"2.8rem"}
           variant={"filled-red"}
           isLink={true}
           navigateTo={() => navigateToMainRoot()}

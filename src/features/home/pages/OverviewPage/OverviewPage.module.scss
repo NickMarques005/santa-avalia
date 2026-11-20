@@ -1,5 +1,7 @@
 .container {
     width: 100%;
+    // Item flex do layout: sem isso, um filho com largura mínima grande (texto nowrap) alarga a página toda.
+    min-width: 0;
     flex: 1;
     min-height: 100%;
     background: #faf5f5;
@@ -16,6 +18,10 @@
     box-sizing: border-box;
     margin: 0 auto;
 
+    > * {
+        min-width: 0;
+    }
+
     @include is-laptop-down {
         padding: 2rem 1.5rem;
     }
@@ -28,4 +34,11 @@
     @include is-mobile-large-down {
         padding: 0.75rem;
     }
+}
+// Loader no fim do skeleton da primeira carga (mesmo padrão do SkeletonDesktopPage).
+.loaderRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 0;
 }

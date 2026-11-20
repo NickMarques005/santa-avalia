@@ -21,16 +21,13 @@ export const useGetRedirectResult = ({
   useEffect(() => {
     const processRedirect = async () => {
       try {
-        console.log("Tentando buscar resultado de redirecionamento....");
         // Recupera o resultado da autenticação via redirect
         const result = await firebaseAuthService.getSSORedirectResult();
 
-        console.log("Resultado do redirecionamento: ", result);
         if (!result) return;
 
         redirectLoading.setLoading(true);
 
-        console.log("Processando resultado de SSO!!!!!!");
 
         const { idToken, credentials } = result;
 

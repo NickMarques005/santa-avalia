@@ -5,6 +5,7 @@ import {
   LuArchive,
   LuFlag,
   LuFolderOpen,
+  LuGitBranch,
 } from "react-icons/lu";
 import { FaRegUser } from "react-icons/fa";
 import { FormOverviewItem, MyFormScope } from "@/features/form/types/form.item.types";
@@ -39,6 +40,9 @@ export const FORMS_TAB_EMPTY_DESCRIPTION: Record<FormsTabType, string> = {
 };
 
 export const FORMS_DEFAULT_TAB: FormsTabType = "mine";
+
+/** Query param do filtro "Sendo editados agora" em Meus Formulários (link "Ver" do toast). */
+export const FORMS_EDITING_NOW_PARAM = "editandoAgora";
 
 // `scope` de GET forms/me que cada aba consome ("mine" do back inclui os de evento; aqui "meus" são só os avulsos).
 export const FORMS_TAB_SCOPE: Record<FormsTabType, MyFormScope> = {
@@ -113,6 +117,9 @@ export const FORM_STATUS_VARIANT: Record<FormStatus, ResourceBadgeVariant> = {
   archived: "archived",
   closed: "purple",
 };
+
+// Publicado com revisão aberta (`revisionState`): badge extra ao lado do status — o form continua publicado.
+export const FORM_REVISION_BADGE = { label: "Em revisão", variant: "warning", icon: LuGitBranch } as const;
 
 export const FORM_STATUS_ICON: Record<FormStatus, IconType> = {
   draft: LuFilePen,

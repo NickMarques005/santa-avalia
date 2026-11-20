@@ -43,7 +43,6 @@ export interface UseAppFormScoringCalculationsProps {
   scoringData: FormScoringData;
   formSettings: FormSettings;
   scoringConfig: FormScoringConfig;
-  isPreview?: boolean;
 }
 
 // Hook principal para cálculos de scoring do formulário do app
@@ -54,7 +53,6 @@ export const useAppFormScoringCalculations = ({
   scoringData,
   formSettings,
   scoringConfig,
-  isPreview = false,
 }: UseAppFormScoringCalculationsProps) => {
   // Seções percorridas e questões visíveis: só elas entram na nota.
   const { reachableSectionIds, activeQuestionIds } = useMemo(
@@ -422,51 +420,11 @@ export const useAppFormScoringCalculations = ({
     return calculateFormScore();
   }, [scoringConfig.enabled, calculateFormScore]);
 
-  // Submit com cálculo de scoring
-  const submitWithScoring = useCallback(
-    async (generalComment?: string): Promise<FormScoreResult | null> => {
-      if (!scoringConfig.enabled) return null;
-
-      const score = calculateFormScore();
-
-      if (isPreview) {
-        console.log("=== PREVIEW SCORING RESULT ===");
-        console.log(
-          "Final Score:",
-          score.finalScore,
-          "/",
-          scoringConfig.maxScore,
-        );
-        console.log("Percentage:", score.finalPercentage.toFixed(2) + "%");
-        console.log("Below Average:", score.isBelowAverage);
-        console.log("Requires Justification:", score.requiresJustification);
-        console.log("Sections Breakdown:", score.sectionsScore);
-        console.log("Questions Needing Review:", score.questionsNeedingReview);
-        console.log("General Comment:", generalComment);
-        console.log("==============================");
-        return score;
-      } else {
-        // TODO: Enviar para API
-        console.log("=== REAL SCORING - SENDING TO BACKEND ===");
-        console.log("Score Data:", score);
-        console.log("General Comment:", generalComment);
-        console.log("==========================================");
-
-        // Simula delay de rede
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-
-        return score;
-      }
-    },
-    [scoringConfig, isPreview, calculateFormScore],
-  );
-
   return {
     currentScore,
     calculateQuestionScore,
     calculateSectionScore,
     calculateFormScore,
     validateAverageScore,
-    submitWithScoring,
   };
 };

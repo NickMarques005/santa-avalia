@@ -5,8 +5,11 @@ $line: #eceef2;
 $brand: #c8203c;
 $brand-dark: #a81830;
 
+// Container da seção: ela divide a largura com a sidebar, então os cortes seguem a largura do card, não a da tela.
+// 880px → lista desce para baixo da zona principal · 600px → lead encolhe · 440px → layout compacto.
 .root {
   width: 100%;
+  container: current-evals / inline-size;
 }
 
 .card {
@@ -23,25 +26,55 @@ $brand-dark: #a81830;
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
 
-  @include is-tablet-down {
+  @container current-evals (max-width: 880px) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
+// A zona principal é um container próprio: no layout de duas colunas ela fica estreita mesmo com o card largo, então
+// lead, ilustração e grade compacta seguem a largura DELA (560px → lead empilha · 400px → grade compacta).
 .mainZone {
+  container: current-main / inline-size;
+  min-width: 0;
+  padding: 24px;
+
+  @container current-evals (max-width: 880px) {
+    padding: 20px;
+  }
+
+  @container current-evals (max-width: 440px) {
+    padding: 16px;
+  }
+}
+
+.mainGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 24px;
-  min-width: 0;
-  padding: 24px;
+  height: 100%;
 
-  @include is-tablet-down {
-    padding: 20px;
+  @container current-main (max-width: 560px) {
+    gap: 16px;
   }
 
-  @include is-mobile-down {
-    padding: 16px;
+  // Compacto: conteúdo e bloco principal "se dissolvem" (display: contents) e cada parte vira célula desta grade.
+  // Sem lead: ilustração ao lado do eyebrow + título; contexto e botão na largura toda embaixo.
+  // Com lead (data/avatar): lead + título em cima; contexto ao lado da ilustração.
+  @container current-main (max-width: 400px) {
+    grid-template-areas:
+      "head illus"
+      "body body"
+      "actions actions";
+    gap: 14px 12px;
+
+    &:has(.mainLead) {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        "lead head head"
+        "body body illus"
+        "actions actions actions";
+    }
   }
 }
 
@@ -53,25 +86,35 @@ $brand-dark: #a81830;
   align-self: stretch;
   min-width: 0;
 
-  @include is-mobile-down {
-    gap: 16px;
+  @container current-main (max-width: 400px) {
+    display: contents;
   }
 }
 
+// Ilustração encolhe com o card (cqi = % da largura do container) e nunca some.
 .illustrationWrap {
   position: relative;
   flex-shrink: 0;
 
-  @include is-mobile-large-down {
-    display: none;
+  @container current-main (max-width: 400px) {
+    grid-area: illus;
+    align-self: start;
   }
 }
 
 .illustration {
   display: block;
-  width: 190px;
+  width: clamp(140px, 22cqi, 190px);
   max-height: 170px;
   object-fit: contain;
+
+  @container current-main (max-width: 560px) {
+    width: clamp(120px, 28cqi, 160px);
+  }
+
+  @container current-main (max-width: 400px) {
+    width: clamp(88px, 30cqi, 96px);
+  }
 }
 
 // Selo circular do projeto sobre o canto inferior direito da ilustração.
@@ -101,6 +144,13 @@ $brand-dark: #a81830;
     height: 100%;
     object-fit: cover;
   }
+
+  @container current-main (max-width: 400px) {
+    width: 40px;
+    height: 40px;
+    border-width: 2px;
+    font-size: 1.1rem;
+  }
 }
 
 .sideZone {
@@ -111,13 +161,13 @@ $brand-dark: #a81830;
   padding: 20px 24px;
   border-left: 1px solid $line;
 
-  @include is-tablet-down {
+  @container current-evals (max-width: 880px) {
     padding: 16px 20px;
     border-top: 1px solid $line;
     border-left: 0;
   }
 
-  @include is-mobile-down {
+  @container current-main (max-width: 400px) {
     padding: 12px 16px;
   }
 }
@@ -134,12 +184,16 @@ $brand-dark: #a81830;
   row-gap: 8px;
   align-items: start;
 
-  @include is-mobile-large-down {
+  @container current-main (max-width: 560px) {
     grid-template-areas:
       "lead head"
       "body body";
     column-gap: 14px;
     row-gap: 14px;
+  }
+
+  @container current-main (max-width: 400px) {
+    display: contents;
   }
 }
 
@@ -149,7 +203,7 @@ $brand-dark: #a81830;
     "head"
     "body";
 
-  @include is-mobile-large-down {
+  @container current-main (max-width: 560px) {
     grid-template-areas:
       "head"
       "body";
@@ -171,6 +225,10 @@ $brand-dark: #a81830;
 
 .mainHead {
   grid-area: head;
+
+  @container current-main (max-width: 400px) {
+    align-self: center;
+  }
 }
 
 .mainBody {
@@ -211,10 +269,15 @@ $brand-dark: #a81830;
   font-size: 1.35rem;
   font-weight: 600;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 
-  @include is-mobile-down {
-    font-size: 1.1rem;
+  @container current-main (max-width: 560px) {
+    font-size: 1.2rem;
+  }
+
+  @container current-main (max-width: 400px) {
+    font-size: 1.05rem;
   }
 }
 
@@ -247,7 +310,7 @@ $brand-dark: #a81830;
     overflow-wrap: anywhere;
   }
 
-  @include is-mobile-down {
+  @container current-main (max-width: 400px) {
     font-size: 0.85rem;
   }
 }
@@ -259,12 +322,14 @@ $brand-dark: #a81830;
   justify-content: space-between;
   gap: 12px;
 
-  > button {
+  > button:not(:only-child) {
     margin-left: auto;
   }
 
   // Chip e botão na mesma linha se couberem; senão o botão cresce e ocupa a linha de baixo.
-  @include is-mobile-down {
+  @container current-main (max-width: 400px) {
+    grid-area: actions;
+
     > button {
       flex: 1 1 auto;
       margin-left: 0;
@@ -286,7 +351,7 @@ $brand-dark: #a81830;
   height: 96px;
   border-radius: 16px;
 
-  @include is-mobile-large-down {
+  @container current-main (max-width: 560px) {
     width: 56px;
     height: 56px;
     border-radius: 14px;
@@ -306,7 +371,7 @@ $brand-dark: #a81830;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
 
-  @include is-mobile-large-down {
+  @container current-main (max-width: 560px) {
     font-size: 0.625rem;
     font-weight: 600;
     letter-spacing: 0.06em;
@@ -318,7 +383,7 @@ $brand-dark: #a81830;
   font-size: 2rem;
   font-weight: 600;
 
-  @include is-mobile-large-down {
+  @container current-main (max-width: 560px) {
     font-size: 1.375rem;
     font-weight: 700;
   }
@@ -335,7 +400,7 @@ $brand-dark: #a81830;
   font-size: 0.85rem;
 
   // Em telas pequenas a hora vive só no chip.
-  @include is-mobile-large-down {
+  @container current-main (max-width: 560px) {
     display: none;
   }
 }
@@ -354,7 +419,7 @@ $brand-dark: #a81830;
     font-size: 1.05rem;
   }
 
-  @include is-mobile-down {
+  @container current-evals (max-width: 440px) {
     width: 40px;
     height: 48px;
     border-radius: 10px;
@@ -386,21 +451,16 @@ $brand-dark: #a81830;
   color: $body;
   font-size: 2rem;
 
-  @include is-mobile-large-down {
+  @container current-main (max-width: 560px) {
     font-size: 1.5rem;
   }
 }
 
 .leadSm {
-  width: 44px;
-  height: 52px;
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
-  font-size: 1.25rem;
-
-  @include is-mobile-down {
-    width: 40px;
-    height: 48px;
-  }
+  font-size: 1.1rem;
 }
 
 // ── Chips, progresso, botões ─────────────────────────────────────────────────
@@ -418,7 +478,7 @@ $brand-dark: #a81830;
     font-size: 1rem;
   }
 
-  @include is-mobile-down {
+  @container current-main (max-width: 400px) {
     align-self: flex-start;
   }
 }
@@ -436,15 +496,16 @@ $brand-dark: #a81830;
 
 .progress {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 4px 10px;
   width: 100%;
   max-width: 360px;
   margin-top: 2px;
 }
 
 .progressTrack {
-  flex: 1;
+  flex: 1 1 96px;
   height: 6px;
   overflow: hidden;
   border-radius: 999px;
@@ -513,9 +574,9 @@ $brand-dark: #a81830;
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   color: $ink;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 500;
 }
 
@@ -562,9 +623,9 @@ $brand-dark: #a81830;
 .row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
-  padding: 10px 8px;
+  padding: 8px 6px;
   border: 0;
   border-radius: 10px;
   background: none;
@@ -591,7 +652,7 @@ $brand-dark: #a81830;
     }
   }
 
-  @include is-mobile-down {
+  @container current-evals (max-width: 440px) {
     gap: 10px;
     padding: 8px;
   }
@@ -609,7 +670,8 @@ $brand-dark: #a81830;
   display: -webkit-box;
   overflow: hidden;
   color: $ink;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
   line-height: 1.3;
   -webkit-box-orient: vertical;
   line-clamp: 2;
@@ -619,7 +681,7 @@ $brand-dark: #a81830;
 .rowSub {
   overflow: hidden;
   color: $muted;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -639,11 +701,11 @@ $brand-dark: #a81830;
   padding: 14px 24px;
   border-top: 1px solid $line;
 
-  @include is-tablet-down {
+  @container current-evals (max-width: 880px) {
     padding: 12px 20px;
   }
 
-  @include is-mobile-down {
+  @container current-evals (max-width: 440px) {
     gap: 6px;
     padding: 12px 16px;
   }
@@ -689,59 +751,86 @@ $brand-dark: #a81830;
     font-size: 1rem;
   }
 
-  @include is-mobile-down {
+  > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @container current-evals (max-width: 440px) {
     padding: 5px 10px;
     font-size: 0.78rem;
   }
 }
 
-// ── Empty (horizontal) ───────────────────────────────────────────────────────
+// ── Empty ────────────────────────────────────────────────────────────────────
+// Largo: ilustração · texto · ações numa faixa. Médio: ações descem para baixo do texto (o texto nunca fica espremido
+// entre a imagem e os botões). Estreito: tudo empilhado e centralizado.
 
 .empty {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "img text actions";
   align-items: center;
-  gap: 24px;
+  gap: 16px 24px;
   padding: 20px 28px;
   background: #fff;
   border: 1px solid $line;
   border-radius: 20px;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 
-  @include is-tablet-down {
-    flex-direction: column;
-    gap: 16px;
+  @container current-evals (max-width: 900px) {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "img text"
+      "img actions";
+    row-gap: 14px;
+    padding: 20px 24px;
+  }
+
+  @container current-evals (max-width: 520px) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "img"
+      "text"
+      "actions";
+    justify-items: center;
     padding: 20px;
     text-align: center;
   }
 
-  @include is-mobile-down {
+  @container current-evals (max-width: 440px) {
     padding: 16px;
   }
 }
 
 .emptyImage {
-  flex-shrink: 0;
+  grid-area: img;
   width: 120px;
   height: 120px;
   object-fit: contain;
 
-  @include is-mobile-down {
-    width: 88px;
-    height: 88px;
+  @container current-evals (max-width: 440px) {
+    width: 96px;
+    height: 96px;
   }
 }
 
 .emptyText {
-  flex: 1;
+  grid-area: text;
   min-width: 0;
+  max-width: 520px;
 
   h2 {
     margin: 0 0 6px;
     color: $ink;
     font-size: 1.25rem;
     font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
 
-    @include is-mobile-down {
+    @container current-evals (max-width: 440px) {
       font-size: 1.05rem;
     }
   }
@@ -750,8 +839,10 @@ $brand-dark: #a81830;
     margin: 0;
     color: $muted;
     font-size: 0.95rem;
+    line-height: 1.45;
+    text-wrap: pretty;
 
-    @include is-mobile-down {
+    @container current-evals (max-width: 440px) {
       font-size: 0.875rem;
     }
   }
@@ -759,13 +850,17 @@ $brand-dark: #a81830;
 
 .emptyActions {
   display: flex;
-  flex-shrink: 0;
+  grid-area: actions;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
 
-  @include is-mobile-down {
+  @container current-evals (max-width: 520px) {
+    justify-content: center;
+  }
+
+  @container current-evals (max-width: 400px) {
     flex-direction: column;
     align-self: stretch;
+    width: 100%;
   }
 }

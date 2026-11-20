@@ -14,7 +14,6 @@ export const CurrentBuildFormProvider: React.FC<{ children: React.ReactNode }> =
 
   const formData = useFormBuilderStore((state) => state.formData);
   const relatedEvent = useFormBuilderStore((state) => state.relatedData.relatedEvent);
-  const activeCollaborators = useFormBuilderStore((state) => state.collaborators.activeCollaborators);
   const isLoading = useFormBuilderStore((state) => state.ui.isLoading);
   const isLoadingRelated = useFormBuilderStore((state) => state.ui.isLoadingRelated);
   const error = useFormBuilderStore((state) => state.ui.error);
@@ -69,7 +68,6 @@ export const CurrentBuildFormProvider: React.FC<{ children: React.ReactNode }> =
       formId,
       currentForm: formData,
       relatedEvent,
-      activeCollaborators,
       isLoading,
       isLoadingRelated,
       error,
@@ -81,7 +79,6 @@ export const CurrentBuildFormProvider: React.FC<{ children: React.ReactNode }> =
       formId,
       formData,
       relatedEvent,
-      activeCollaborators,
       isLoading,
       isLoadingRelated,
       error,

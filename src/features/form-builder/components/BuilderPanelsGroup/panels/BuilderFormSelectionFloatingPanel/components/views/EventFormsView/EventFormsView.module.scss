@@ -99,10 +99,6 @@
         grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
         gap: 12px;
     }
-
-    .eventSection {
-        padding: 10px;
-    }
 }
 
 @include is-mobile-small-down {

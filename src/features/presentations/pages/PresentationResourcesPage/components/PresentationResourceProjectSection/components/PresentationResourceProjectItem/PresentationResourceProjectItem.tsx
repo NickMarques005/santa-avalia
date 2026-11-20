@@ -1,7 +1,12 @@
 import React from "react";
-import clsx from "clsx";
-import { HiDocumentText } from "react-icons/hi2";
-import { LuEllipsisVertical, LuEye, LuLink, LuPencil, LuRefreshCw, LuTrash2, LuUsers, LuX } from "react-icons/lu";
+import {
+  LuEllipsisVertical,
+  LuEye,
+  LuLink,
+  LuPencil,
+  LuTrash2,
+  LuUsers,
+} from "react-icons/lu";
 import { TbFileAlert } from "react-icons/tb";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
@@ -10,15 +15,16 @@ import type { ActionDropdownOption } from "@/shared/types/components/dropdown.ty
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
 import { getPresentationProjectStatusDisplay } from "@/features/presentations/helpers/presentationProjectStatusDisplay";
 import PresentationProjectThumb from "../PresentationProjectThumb";
+import PresentationProjectFormItem from "./components/PresentationProjectFormItem";
 import type { PresentationResourceProjectItemProps } from "./types";
 import styles from "./PresentationResourceProjectItem.module.scss";
+import { formatCount } from "@/shared/utils/string/pluralize";
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-
-// Um projeto da apresentação: dados, ações e os formulários vinculados como chips.
-// Abaixo de 480px (container query) o Editar sai do botão e entra no menu.
-const PresentationResourceProjectItem: React.FC<PresentationResourceProjectItemProps> = ({
+const PresentationResourceProjectItem: React.FC<
+  PresentationResourceProjectItemProps
+> = ({
   project,
+  formUsage,
   canEdit,
   canEditStructure,
   canRemove,
@@ -30,14 +36,37 @@ const PresentationResourceProjectItem: React.FC<PresentationResourceProjectItemP
   onLinkForm,
   onUnlinkForm,
   onSyncForm,
+  onEditFormEvaluators,
 }) => {
   const hasForms = !!project.forms?.length;
 
   const menu = (withEdit: boolean): ActionDropdownOption[] => [
-    { label: "Visualizar", value: "view", icon: LuEye, onClick: () => onView(project) },
-    ...(withEdit && canEdit ? [{ label: "Editar", value: "edit", icon: LuPencil, onClick: () => onEdit(project) }] : []),
+    {
+      label: "Visualizar",
+      value: "view",
+      icon: LuEye,
+      onClick: () => onView(project),
+    },
+    ...(withEdit && canEdit
+      ? [
+          {
+            label: "Editar",
+            value: "edit",
+            icon: LuPencil,
+            onClick: () => onEdit(project),
+          },
+        ]
+      : []),
     ...(canEdit && canRemove
-      ? [{ label: "Remover", value: "remove", icon: LuTrash2, variant: "danger" as const, onClick: () => onRemove(project) }]
+      ? [
+          {
+            label: "Remover",
+            value: "remove",
+            icon: LuTrash2,
+            variant: "danger" as const,
+            onClick: () => onRemove(project),
+          },
+        ]
       : []),
   ];
 
@@ -64,9 +93,16 @@ const PresentationResourceProjectItem: React.FC<PresentationResourceProjectItemP
             {project.name}
           </span>
           <span className={styles.meta}>
-            <EventResourceStatusBadge {...getPresentationProjectStatusDisplay(project.status)} />
+            <EventResourceStatusBadge
+              {...getPresentationProjectStatusDisplay(project.status)}
+            />
             <span className={styles.members}>
-              <LuUsers /> {plural(project.groupMembers?.length ?? 0, "integrante", "integrantes")}
+              <LuUsers />{" "}
+              {formatCount(
+                project.groupMembers?.length ?? 0,
+                "integrante",
+                "integrantes",
+              )}
             </span>
             {!hasForms && (
               <HoverInfoIconWrap
@@ -84,7 +120,13 @@ const PresentationResourceProjectItem: React.FC<PresentationResourceProjectItemP
         <div className={styles.actions}>
           {canEdit && (
             <span className={styles.wideOnly}>
-              <Button size="sm" variant="ghost" scheme="neutral" leftIcon={LuPencil} onClick={() => onEdit(project)}>
+              <Button
+                size="sm"
+                variant="ghost"
+                scheme="neutral"
+                leftIcon={LuPencil}
+                onClick={() => onEdit(project)}
+              >
                 Editar
               </Button>
             </span>
@@ -97,45 +139,31 @@ const PresentationResourceProjectItem: React.FC<PresentationResourceProjectItemP
       {(hasForms || canEditStructure) && (
         <div className={styles.forms}>
           {(project.forms ?? []).map((form) => (
-            <span key={form.id} className={clsx(styles.formChip, form.outdated && styles.formChipOutdated)}>
-              <HiDocumentText /> {form.title}
-              {form.outdated &&
-                (canEditStructure ? (
-                  <button
-                    type="button"
-                    className={styles.chipSync}
-                    title="Desatualizado — atualizar para a versão da biblioteca"
-                    aria-label={`Atualizar ${form.title}`}
-                    disabled={isSyncing}
-                    onClick={() => onSyncForm(form.id)}
-                  >
-                    <LuRefreshCw />
-                  </button>
-                ) : (
-                  <HoverInfoIconWrap
-                    icon={LuRefreshCw}
-                    scheme="warning"
-                    size="xs"
-                    title="Formulário desatualizado"
-                    description="A versão da biblioteca mudou depois que ele foi vinculado. Só dá para atualizar com a apresentação em rascunho."
-                    ariaLabel={`${form.title} desatualizado`}
-                  />
-                ))}
-              {canEditStructure && (
-                <button
-                  type="button"
-                  className={styles.chipRemove}
-                  aria-label={`Desvincular ${form.title}`}
-                  disabled={isUnlinking}
-                  onClick={() => onUnlinkForm(project, form.id)}
-                >
-                  <LuX />
-                </button>
-              )}
-            </span>
+            <PresentationProjectFormItem
+              key={form.id}
+              form={form}
+              projectName={project.name}
+              usageCount={formUsage[form.id] ?? 1}
+              canEditStructure={canEditStructure}
+              isUnlinking={isUnlinking}
+              isSyncing={isSyncing}
+              onUnlink={() => onUnlinkForm(project, form.id)}
+              onSync={() => onSyncForm(form.id)}
+              onEditEvaluators={
+                onEditFormEvaluators
+                  ? () => onEditFormEvaluators(project, form.id)
+                  : undefined
+              }
+            />
           ))}
           {canEditStructure && (
-            <Button size="sm" variant="ghost" scheme="neutral" leftIcon={LuLink} onClick={() => onLinkForm(project)}>
+            <Button
+              size="sm"
+              variant="ghost"
+              scheme="neutral"
+              leftIcon={LuLink}
+              onClick={() => onLinkForm(project)}
+            >
               Vincular formulário
             </Button>
           )}

@@ -154,18 +154,12 @@ export const useFormQuestionsImportExecution = (options?: ImportOptions) => {
       }> = [];
 
       for (const plan of plans) {
-        console.log(
-          `[ImportExecution] Processando formulário: ${plan.formTitle}`
-        );
 
         for (const sectionPlan of plan.sections) {
           if (sectionPlan.contents.length === 0) continue;
 
           if (sectionPlan.shouldImportSection) {
             // CASO 1: Seção completa foi selecionada
-            console.log(
-              `[ImportExecution] Importando seção completa: ${sectionPlan.sectionTitle}`
-            );
 
             if (insertionPoint.mode === "after-section") {
               importData.push({
@@ -190,9 +184,6 @@ export const useFormQuestionsImportExecution = (options?: ImportOptions) => {
             }
           } else {
             // CASO 2: Apenas conteúdos foram selecionados (sem a seção)
-            console.log(
-              `[ImportExecution] Importando ${sectionPlan.contents.length} itens avulsos`
-            );
 
             if (hasSelectedItem) {
               if (insertionPoint.mode === "after-content") {
@@ -213,9 +204,6 @@ export const useFormQuestionsImportExecution = (options?: ImportOptions) => {
               }
             } else {
               // NÃO TEM ITEM SELECIONADO: cria seção "Importado de:"
-              console.log(
-                `[ImportExecution] Criando seção "Importado de: ${plan.formTitle}"`
-              );
               importData.push({
                 title: `Importado de: ${plan.formTitle}`,
                 isNewSection: true,
@@ -245,16 +233,11 @@ export const useFormQuestionsImportExecution = (options?: ImportOptions) => {
       setIsImporting(true);
 
       try {
-        console.log(
-          `[ImportExecution] Importando ${selectedItems.length} itens...`
-        );
 
         const plans = createImportPlan(selectedItems, sourceForms);
-        console.log("[ImportExecution] Plano de importação:", plans);
 
         await executeImportPlan(plans);
 
-        console.log("[ImportExecution] Importação concluída com sucesso!");
       } catch (error) {
         console.error("[ImportExecution] Erro ao importar itens:", error);
         throw error;

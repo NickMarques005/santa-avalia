@@ -27,7 +27,8 @@ const ResponseLinearScaleField: React.FC<ResponseLinearScaleFieldProps> = ({
 
   const handleValueClick = (scaleValue: number) => {
     if (readOnly) return;
-    onChange?.(scaleValue);
+    // Clicar de novo no valor marcado desfaz a resposta.
+    onChange?.(scaleValue === selectedValue ? undefined : scaleValue);
   };
 
   return (

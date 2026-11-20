@@ -26,8 +26,7 @@ import type {
 } from "@/features/events/types/edit/session/event-session.types";
 import { SessionTransferContext } from "./SessionTransferContext";
 import { SessionTransferContextValue, SessionTransferProviderProps } from "./types";
-
-const pluralize = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 // Copiar/colar/sincronizar/remover sessões desatualizadas (ver
 // docs/plans/PLANO_SESSOES_DESATUALIZADAS.md no backend). Concentra o
@@ -153,7 +152,7 @@ export const SessionTransferProvider: React.FC<SessionTransferProviderProps> = (
       const parts: string[] = [];
       if (clipboard.fields.length > 0) parts.push("informações coladas");
       if (result.movedAssignmentIds.length > 0) {
-        parts.push(pluralize(result.movedAssignmentIds.length, "formulário movido", "formulários movidos"));
+        parts.push(formatCount(result.movedAssignmentIds.length, "formulário movido", "formulários movidos"));
       }
       toast.success({
         title: `Colado em ${titleOf(pasteTarget)}`,
@@ -162,7 +161,7 @@ export const SessionTransferProvider: React.FC<SessionTransferProviderProps> = (
       if (deleteSource && !result.sourceDeleted) {
         toast.info({
           title: "Sessão desatualizada mantida",
-          message: `Ela ainda tem ${pluralize(
+          message: `Ela ainda tem ${formatCount(
             result.remainingAssignments,
             "formulário designado",
             "formulários designados",
@@ -228,7 +227,7 @@ export const SessionTransferProvider: React.FC<SessionTransferProviderProps> = (
         // Só acontece se surgiram formulários novos na origem no meio do caminho.
         toast.info({
           title: "Sincronizada, mas a sessão desatualizada foi mantida",
-          message: `Ela ganhou ${pluralize(
+          message: `Ela ganhou ${formatCount(
             result.remainingAssignments,
             "formulário designado",
             "formulários designados",
@@ -295,7 +294,7 @@ export const SessionTransferProvider: React.FC<SessionTransferProviderProps> = (
               {hasItems && (
                 <>
                   {" "}
-                  <strong>{pluralize(items.length, "formulário designado", "formulários designados")}</strong>{" "}
+                  <strong>{formatCount(items.length, "formulário designado", "formulários designados")}</strong>{" "}
                   ficará sem sessão — para não perdê-lo, use <strong>Sincronizar</strong> ou{" "}
                   <strong>Copiar</strong> antes.
                 </>

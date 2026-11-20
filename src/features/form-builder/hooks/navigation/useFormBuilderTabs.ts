@@ -5,6 +5,7 @@ export const useFormBuilderTabs = () => {
   const mapping = {
     form: CompleteBuildFormPaths.FORM,
     templates: CompleteBuildFormPaths.TEMPLATES,
+    recent: CompleteBuildFormPaths.RECENT,
     settings: CompleteBuildFormPaths.SETTINGS,
   } as const;
 

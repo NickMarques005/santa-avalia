@@ -15,7 +15,7 @@ export interface FormWithSections {
   // Google Form criado e pro cabeçalho do CSV/XLSX. Opcional pra não quebrar
   // nada que já consumia este tipo antes desse campo existir.
   description?: string;
-  type: FormType;
+  type: FormType | "template";
   sections: FormSection[];
   // Idem — só o banner (backend usa `header.bannerUrl` como 1º imageItem do
   // Google Form exportado, já que a Forms API não tem campo de capa/tema).
@@ -35,4 +35,4 @@ export interface BuilderEventFolder extends EventFolderItem {
 // Origem de um form selecionado no painel de importação — forms "own" vêm
 // do mock local (recent/events, gap pré-existente fora de escopo); forms
 // "google" vêm do endpoint real de detalhe (RDN Google Forms §6-A).
-export type FormSelectionOrigin = "own" | "google";
+export type FormSelectionOrigin = "own" | "google" | "template";

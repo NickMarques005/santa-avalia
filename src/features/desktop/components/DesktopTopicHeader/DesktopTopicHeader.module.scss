@@ -6,17 +6,18 @@
     gap: 0.8rem;
     position: relative;
     overflow: hidden;
-    height: 11.2rem;
+    --header-height: 11.2rem;
+    height: var(--header-height);
     border-radius: 18px;
     container-type: inline-size;
 
     @include is-desktop-large-up {
-        height: 13.6rem;
+        --header-height: 13.6rem;
     }
 
     @include is-tablet-down {
         border-radius: 0px;
-        height: 7.6rem;
+        --header-height: 7.6rem;
     }
 }
 
@@ -94,6 +95,7 @@
     top: 0;
     height: 100%;
     width: 55%;
+    max-width: calc(var(--header-height) * 2172 / 600 * 1.25);
     z-index: 1;
     pointer-events: none;
     user-select: none;
@@ -104,6 +106,7 @@
 
     @include is-tablet-down {
         width: 100%;
+        max-width: none;
     }
 }
 

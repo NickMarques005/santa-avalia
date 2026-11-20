@@ -6,7 +6,7 @@ import { UseMutationOptions, useQueryClient } from "@tanstack/react-query";
 
 export type CreateReportScheduleDto = Omit<
   ReportSchedule,
-  "id" | "createdBy" | "updatedBy" | "createdAt" | "updatedAt" | "lastRunAt" | "nextRunAt"
+  "id" | "createdBy" | "updatedBy" | "createdAt" | "updatedAt" | "lastRunAt"
 >;
 
 // progress/RDN-reports-postevento.md §9/§12 — POST /api/reports/schedules.

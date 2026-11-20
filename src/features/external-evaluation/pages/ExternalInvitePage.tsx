@@ -97,7 +97,7 @@ const ExternalInvitePage: React.FC = () => {
     return (
       <ExternalStateScreen view={identityState} context={context}>
         {identity.mode === "account" && identity.status === "login_required" && (
-          <Button variant="filled" scheme="primary" onClick={() => window.location.assign(buildAuthAppUrl(AuthPaths.SIGNIN))}>
+          <Button variant="filled" scheme="primary" onClick={() => window.location.assign(buildAuthAppUrl(`${AuthPaths.SIGNIN}?redirect=${encodeURIComponent(window.location.href)}`))}>
             Entrar
           </Button>
         )}

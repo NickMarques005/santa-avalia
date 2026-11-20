@@ -1,6 +1,7 @@
 import React from "react";
+import { getReportOriginInfo } from "@/features/reports/constants/reportContext.constants";
 import clsx from "clsx";
-import { LuCalendarDays, LuDownload, LuShare2 } from "react-icons/lu";
+import { LuDownload, LuShare2 } from "react-icons/lu";
 import styles from "./DefaultReportGridCard.module.scss";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import { formatCompactRelativeTime } from "@/shared/utils/date/formatDate";
@@ -33,6 +34,8 @@ const DefaultReportGridCard: React.FC<DefaultReportGridCardProps> = ({
   const illustration = REPORT_TYPE_ILLUSTRATION[report.type];
 
   const subject = getReportSubject(report);
+  const sourceInfo = getReportOriginInfo(report);
+  const SourceIcon = sourceInfo.icon;
   const SubjectIcon = subject?.icon;
 
   // Sem hover no toque: no modo compacto as ações ficam só no menu ⋮.
@@ -109,10 +112,10 @@ const DefaultReportGridCard: React.FC<DefaultReportGridCardProps> = ({
           {report.title}
         </h3>
 
-        {report.eventName && (
-          <span className={styles.detail} title={report.eventName}>
-            <LuCalendarDays size={14} />
-            <span className={styles.detailName}>{report.eventName}</span>
+        {sourceInfo.name && (
+          <span className={styles.detail} title={sourceInfo.name}>
+            <SourceIcon size={14} />
+            <span className={styles.detailName}>{sourceInfo.name}</span>
           </span>
         )}
 

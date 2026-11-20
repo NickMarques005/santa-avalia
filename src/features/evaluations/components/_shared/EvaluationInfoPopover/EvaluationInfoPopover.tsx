@@ -32,6 +32,9 @@ import {
 } from "@/shared/types/auth/userRole.types";
 import { BsFolderFill } from "react-icons/bs";
 import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
+import { presentationPath } from "@/features/presentations/constants/presentationPaths";
+import { getPresentationStatusDisplay } from "@/features/presentations/helpers/presentationStatusDisplay";
+import { FaPersonChalkboard } from "react-icons/fa6";
 
 const MAX_VISIBLE_DISCIPLINES = 3;
 
@@ -45,8 +48,9 @@ const EvaluationInfoPopover: React.FC<EvaluationInfoPopoverProps> = ({
     useEventNavigation();
   const { navigateTo } = useNavigationHelper();
 
-  const { event, project, occurrence, teamMembers, assignedEvaluators } =
+  const { event, presentation, project, occurrence, teamMembers, assignedEvaluators } =
     bundle;
+  const presentationStatus = presentation ? getPresentationStatusDisplay(presentation) : null;
 
   const themeColorHex = getThemeColor(bundle.form.theme?.color ?? "blue");
   const completedCount = assignedEvaluators.filter(
@@ -55,6 +59,7 @@ const EvaluationInfoPopover: React.FC<EvaluationInfoPopoverProps> = ({
   const pendingCount = assignedEvaluators.length - completedCount;
   const canStillEvaluate =
     !isEventFinished(event?.status) &&
+    presentation?.status !== "finished" &&
     bundle.evaluation.status !== "not_evaluated" &&
     bundle.evaluation.status !== "no_show";
   const heroStatus: { label: string; tone: ResourceStatusTone } =
@@ -83,15 +88,18 @@ const EvaluationInfoPopover: React.FC<EvaluationInfoPopoverProps> = ({
   const visibleDisciplines = disciplines.slice(0, MAX_VISIBLE_DISCIPLINES);
   const extraDisciplinesCount = disciplines.length - visibleDisciplines.length;
 
+  // Apresentação não tem página de projeto: os projetos ficam na aba Recursos dela.
   const handleGoToEvent = () => {
-    if (!event) return;
-    navigateToEventLiveRoot(event.id);
+    if (event) navigateToEventLiveRoot(event.id);
+    else if (presentation) navigateTo(presentationPath(presentation.id));
+    else return;
     onClose();
   };
 
   const handleGoToProject = () => {
-    if (!event) return;
-    navigateToEventLiveProjectDetail(event.id, project.id);
+    if (event) navigateToEventLiveProjectDetail(event.id, project.id);
+    else if (presentation) navigateTo(presentationPath(presentation.id, "recursos"));
+    else return;
     onClose();
   };
 
@@ -183,6 +191,32 @@ const EvaluationInfoPopover: React.FC<EvaluationInfoPopoverProps> = ({
                 {formatDateLongLabel(event.startsAt)} ·{" "}
                 {formatHourFromISOString(event.startsAt)} -{" "}
                 {formatHourFromISOString(event.endsAt)}
+              </span>
+            </div>
+          </button>
+        )}
+
+        {presentation && presentationStatus && (
+          <button
+            type="button"
+            className={styles.eventCard}
+            style={
+              { "--event-card-tint": themeColorHex } as React.CSSProperties
+            }
+            onClick={handleGoToEvent}
+          >
+            <div
+              className={`${styles.eventCardBg} ${styles.eventCardBgFallback}`}
+              style={{
+                backgroundImage: `url(${images.event_images.illustrations.live_event_popover_abstract_background_fallback_mid_banner})`,
+              }}
+            />
+            <div className={styles.eventCardOverlay} />
+            <div className={styles.eventCardContent}>
+              <span className={styles.eventCardName}>{presentation.name}</span>
+              <span className={styles.eventCardMeta}>
+                <FaPersonChalkboard size={12} />
+                Apresentação · {presentationStatus.label}
               </span>
             </div>
           </button>
@@ -296,18 +330,18 @@ const EvaluationInfoPopover: React.FC<EvaluationInfoPopoverProps> = ({
           variant="outline"
           className={styles.footerButton}
           onClick={handleGoToEvent}
-          disabled={!event}
+          disabled={!event && !presentation}
         >
-          Ver evento
+          {presentation ? "Ver apresentação" : "Ver evento"}
         </Button>
         <Button
           scheme="neutral"
           variant="filled"
           className={styles.footerButton}
           onClick={handleGoToProject}
-          disabled={!event}
+          disabled={!event && !presentation}
         >
-          Ver projeto
+          {presentation ? "Projetos da apresentação" : "Ver projeto"}
         </Button>
       </div>
     </BasePopover>

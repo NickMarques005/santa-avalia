@@ -35,6 +35,12 @@ const ResponseMultipleChoiceField: React.FC<
     onChange?.(optionId);
   };
 
+  // Clicar de novo na opção marcada desfaz a resposta.
+  const handleUncheck = () => {
+    if (readOnly) return;
+    onChange?.(undefined);
+  };
+
   return (
     <div className={clsx(styles.fieldWrapper, className)}>
       <div className={styles.optionsList}>
@@ -58,6 +64,7 @@ const ResponseMultipleChoiceField: React.FC<
                   name={questionId}
                   checked={isSelected}
                   onChange={() => handleOptionChange(option.id)}
+                  onUncheck={handleUncheck}
                   readOnly={readOnly}
                   size={20}
                   color={controlColor}
@@ -85,6 +92,7 @@ const ResponseMultipleChoiceField: React.FC<
                 name={questionId}
                 checked={isOtherSelected}
                 onChange={() => !readOnly && onChange?.(makeOtherValue(""))}
+                onUncheck={handleUncheck}
                 readOnly={readOnly}
                 size={20}
                 color={controlColor}

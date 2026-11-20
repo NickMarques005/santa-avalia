@@ -1,25 +1,38 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { LuCalendarX } from "react-icons/lu";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import Button from "@/shared/components/controls/toggle/button/Button";
-import type { MyEventItem } from "@/features/events/types/event.item.types";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
 import { presetFromTemplate } from "@/features/reports/helpers/reportPreset.helpers";
 import { useGetReportTemplateById } from "@/features/templates/services/report/reportTemplateApi";
 import { REPORT_TEMPLATE_QUERY_PARAM } from "@/features/templates/hooks/useReportTemplateActions";
-import { useGetEventById } from "@/features/events/services/useGetMyEventById.api";
 import CreateReportHero from "./components/CreateReportHero/CreateReportHero";
 import CreateReportTemplateBanner from "./components/CreateReportTemplateBanner/CreateReportTemplateBanner";
-import CreateReportEventPicker from "./components/CreateReportEventPicker/CreateReportEventPicker";
+import CreateReportOriginPicker from "./components/CreateReportOriginPicker/CreateReportOriginPicker";
 import CreateReportWorkspace from "./components/CreateReportWorkspace/CreateReportWorkspace";
 import { useFinishedEvents } from "@/features/reports/hooks/useFinishedEvents";
+import { useFinishedPresentations } from "@/features/reports/hooks/useFinishedPresentations";
+import { eventOriginRow, presentationOriginRow, type ReportOriginRowItem } from "./helpers/reportOriginRow.helpers";
+import { useSelectedReportOrigin } from "./hooks/useSelectedReportOrigin";
 import styles from "./CreateReportPage.module.scss";
 
 const CreateReportPage: React.FC = () => {
-  const finished = useFinishedEvents();
-  const [selected, setSelected] = useState<MyEventItem | null>(null);
+  const finishedEvents = useFinishedEvents();
+  const finishedPresentations = useFinishedPresentations();
+  const [selected, setSelected] = useState<ReportOriginRowItem | null>(null);
+  const sources = useMemo(
+    () => ({
+      event: { items: finishedEvents.events.map(eventOriginRow), isLoading: finishedEvents.isLoading, isError: finishedEvents.isError },
+      presentation: {
+        items: finishedPresentations.presentations.map(presentationOriginRow),
+        isLoading: finishedPresentations.isLoading,
+        isError: finishedPresentations.isError,
+      },
+    }),
+    [finishedEvents, finishedPresentations],
+  );
   // Cada modelo aplicado remonta o workspace com o preset novo (o estado do
   // formulário só lê os `initial*` na montagem).
   const [preset, setPreset] = useState<{ template?: ReportPreset; version: number }>({ version: 0 });
@@ -36,7 +49,7 @@ const CreateReportPage: React.FC = () => {
     setPreset((current) => ({ template: presetFromTemplate(template), version: current.version + 1 }));
   }, [templateQuery.data]);
 
-  const eventQuery = useGetEventById(selected?.id);
+  const selectedOrigin = useSelectedReportOrigin(selected, finishedPresentations.presentations);
 
   const reset = () => {
     setSelected(null);
@@ -47,34 +60,34 @@ const CreateReportPage: React.FC = () => {
     if (!selected) {
       return (
         <div className={styles.picker}>
-          <CreateReportEventPicker
-            events={finished.events}
-            isLoading={finished.isLoading}
-            isError={finished.isError}
+          <CreateReportOriginPicker
+            key={preset.template?.context ?? "event"}
+            sources={sources}
+            initialContext={preset.template?.context}
             onSelect={setSelected}
           />
         </div>
       );
     }
 
-    if (eventQuery.isError) {
+    if (selectedOrigin.isError) {
       return (
         <EmptyStateFallback
           icon={<LuCalendarX />}
-          title="Não foi possível abrir este evento."
-          description="Verifique sua conexão ou escolha outro evento."
+          title="Não foi possível abrir esta origem."
+          description="Verifique sua conexão ou escolha outra."
           size="small"
           variant="minimal"
           cta={
             <Button scheme="primary" variant="outline" onClick={reset}>
-              Escolher outro evento
+              Escolher outra origem
             </Button>
           }
         />
       );
     }
 
-    if (!eventQuery.data) {
+    if (!selectedOrigin.origin) {
       return (
         <div className={styles.loading} role="status" aria-live="polite">
           <BaseLoader size={36} color="#999" />
@@ -84,11 +97,11 @@ const CreateReportPage: React.FC = () => {
 
     return (
       <CreateReportWorkspace
-        key={`${selected.id}-${preset.version}`}
-        eventItem={selected}
-        event={eventQuery.data}
+        key={`${selected.context}-${selected.id}-${preset.version}`}
+        originRow={selected}
+        origin={selectedOrigin.origin}
         preset={preset.template}
-        onChangeEvent={reset}
+        onChangeOrigin={reset}
         onApplyTemplate={(template) =>
           setPreset((current) => ({ template, version: current.version + 1 }))
         }

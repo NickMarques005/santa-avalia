@@ -2,6 +2,7 @@ import {
   formatDateCustom,
   parseDateSafe,
 } from "@/shared/utils/date/formatDate";
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 const MS_PER_DAY = 86_400_000;
 
@@ -25,9 +26,6 @@ const startOfDay = (d: Date) =>
 // Math.round absorve a hora perdida/ganha na virada do horário de verão
 const diffInDays = (from: Date, to: Date) =>
   Math.round((to.getTime() - from.getTime()) / MS_PER_DAY);
-
-const plural = (n: number, singular: string, pluralForm: string) =>
-  `${n} ${n === 1 ? singular : pluralForm}`;
 
 // Date-only local (toISOString converteria para UTC e poderia voltar 1 dia)
 const toLocalIso = (d: Date) =>
@@ -83,13 +81,13 @@ export const buildPeriodSummary = (
     statusLabel =
       untilStart === 1
         ? "Começa amanhã"
-        : `Começa em ${plural(untilStart, "dia", "dias")}`;
+        : `Começa em ${formatCount(untilStart, "dia", "dias")}`;
   } else if (sinceEnd > 0) {
     phase = "finished";
     statusLabel =
       sinceEnd === 1
         ? "Encerrou ontem"
-        : `Encerrado há ${plural(sinceEnd, "dia", "dias")}`;
+        : `Encerrado há ${formatCount(sinceEnd, "dia", "dias")}`;
   } else {
     currentDay = diffInDays(start, today) + 1;
     if (currentDay === 1 && totalDays > 1) statusLabel = "Começa hoje";

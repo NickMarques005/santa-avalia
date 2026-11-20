@@ -1,18 +1,18 @@
 import React from "react";
 import clsx from "clsx";
 import styles from "./UploadButton.module.scss";
+import { LuUpload } from "react-icons/lu";
 import { UploadButtonProps } from "./types";
 const UploadButton: React.FC<UploadButtonProps> = ({
   text = "Escolher arquivo",
   hint,
-  iconName = "LuUpload",
   iconSize = 20,
   onClick,
   square = false,
   className
 }) => {
   return <button type="button" className={clsx(styles.uploadButton, square && styles.square, className)} onClick={onClick}>
-      {iconName && <iconName size={iconSize} color="#64748b" />}
+      <LuUpload size={iconSize} color="#64748b" />
       <span className={styles.text}>{text}</span>
       {hint && <span className={styles.hint}>{hint}</span>}
     </button>;

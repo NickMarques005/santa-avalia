@@ -31,6 +31,7 @@ const StandaloneMuiTimePicker: React.FC<StandaloneMuiTimePickerProps> = ({
   disabled = false,
   readOnly = false,
   minutesStep = 1,
+  clearable = false,
   textFieldSx,
   className,
   accentColor,
@@ -61,6 +62,7 @@ const StandaloneMuiTimePicker: React.FC<StandaloneMuiTimePickerProps> = ({
         // Sem timeSteps a lista de minutos do MUI fica no padrão de 5 em 5, ignorando o minutesStep (igual ao MuiTimePicker).
         timeSteps={{ hours: 1, minutes: minutesStep }}
         slotProps={{
+          field: { clearable },
           textField: {
             placeholder,
             size: "small",

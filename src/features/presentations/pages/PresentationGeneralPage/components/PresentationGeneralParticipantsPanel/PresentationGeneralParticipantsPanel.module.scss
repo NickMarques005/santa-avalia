@@ -1,10 +1,14 @@
+// Mesma moldura das linhas de EditBasicInfoSection: uma caixa com divisórias entre as pessoas.
 .list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
+  background: linear-gradient(135deg, #ffffff, #fafafa);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 .person {
@@ -12,13 +16,19 @@
   align-items: center;
   gap: 0.75rem;
   min-width: 0;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+
+  &:last-child {
+    border-bottom: none;
+  }
 }
 
 .name {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: #1f2937;
   text-overflow: ellipsis;

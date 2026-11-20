@@ -3,7 +3,7 @@ import clsx from "clsx";
 import images from "@/shared/utils/ui/images/images";
 import styles from "./ExternalMediaTile.module.scss";
 
-type MediaKind = "event" | "project";
+type MediaKind = "event" | "presentation" | "project";
 
 interface ExternalMediaTileProps {
   kind: MediaKind;
@@ -15,6 +15,7 @@ interface ExternalMediaTileProps {
 
 const FALLBACK: Record<MediaKind, string> = {
   event: images.event_images.icons.event_colorful_icon,
+  presentation: images.presentation_images.presentation_colorful_icon,
   project: images.event_images.illustrations.event_project_folder_illustration,
 };
 
@@ -28,7 +29,7 @@ const ExternalMediaTile: React.FC<ExternalMediaTileProps> = ({ kind, src, size =
 
   return (
     <span
-      className={clsx(styles.tile, styles[kind], showImage && styles.withImage, className)}
+      className={clsx(styles.tile, styles[kind === "presentation" ? "event" : kind], showImage && styles.withImage, className)}
       style={{ "--tile-size": `${size}px` } as React.CSSProperties}
       aria-hidden="true"
     >

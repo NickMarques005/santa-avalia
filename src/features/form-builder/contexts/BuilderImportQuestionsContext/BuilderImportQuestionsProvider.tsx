@@ -42,10 +42,6 @@ const BuilderImportQuestionsProvider: React.FC<
   // Escuta evento de abertura do sidebar (disparado pelo painel de seleção)
   useEffect(() => {
     const handleOpenSidebar = (event: CustomEvent<{ forms: FormWithSections[] }>) => {
-      console.log(
-        "[ImportQuestions] Recebendo formulários para importação:",
-        event.detail.forms.length
-      );
 
       setFormsToImport(event.detail.forms);
       sidebarBehavior.openSidebar();

@@ -8,7 +8,10 @@ import { FormBuilderThemeProvider } from "@/features/form-builder/contexts/FormB
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useSocket } from "@/app/contexts/global/app/realtime/SocketContext";
 import ViewFormStructure from "@/features/form-builder/components/ViewFormStructure";
-import { CollaborationEnabledProvider } from "@/shared/hooks/collaboration/CollaborationEnabledContext";
+import {
+  CollaborationEnabledProvider,
+  useCollaborationEnabled,
+} from "@/shared/hooks/collaboration/CollaborationEnabledContext";
 import { isPresenceEnabled } from "@/features/events/helpers/presenceSetting.helper";
 import { setEventDefaultQuestionsRequiredOverride } from "@/app/stores/form-builder/helpers/formGlobalSettingsCache.helpers";
 
@@ -31,13 +34,14 @@ const CurrentFormAccessGate = () => {
   const { currentForm, isLoading } = useCurrentBuildForm();
   const { user } = useUser();
   const { socket } = useSocket();
+  const showPresence = useCollaborationEnabled();
 
   const isOwner =
     isLoading || !currentForm || currentForm.type === "event" || !user
       ? true
       : currentForm.ownerId === user.id;
 
-  // Presença do banner "Sessões de Edição Ativas" (Form Builder overview) —
+  // Presença no builder: banner "Sessões de Edição Ativas" (overview) e avatares de quem edita (listas/pill/toast) —
   // conta esse form como "sendo editado agora" enquanto o dono está em
   // qualquer sub-rota (editor, templates, settings, preview real) dentro
   // dele. Quem só está em ViewFormStructure (não-dono) nunca anuncia: ver
@@ -46,11 +50,11 @@ const CurrentFormAccessGate = () => {
   useEffect(() => {
     if (!socket || !isOwner || !formId) return;
 
-    socket.emit("form:join", { formId });
+    socket.emit("form:join", { formId, showPresence });
     return () => {
       socket.emit("form:leave", { formId });
     };
-  }, [socket, isOwner, formId]);
+  }, [socket, isOwner, formId, showPresence]);
 
   return isOwner ? <Outlet /> : <ViewFormStructure />;
 };

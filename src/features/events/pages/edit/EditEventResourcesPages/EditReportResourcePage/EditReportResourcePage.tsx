@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useOpenGenerateReport } from "@/features/reports/hooks/useOpenGenerateReport";
+import { eventReportOrigin } from "@/features/reports/helpers/reportOrigin.helpers";
 import ResourceStatsBar from "@/features/events/components/EditEventResourcesStructure/components/ResourceStatsBar";
 import { GRID_VIEW_MAX_PAGE_SIZE } from "@/features/events/constants/resourcePagination.constants";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
@@ -107,7 +108,7 @@ const EditReportResourcePage: React.FC = () => {
 
         {eventId && <EventReportSchedulesSection eventId={eventId} />}
 
-        {canOpenPanel && <SuggestedReportTemplatesRow onSelect={(preset) => openGenerateReport(event, { preset })} />}
+        {canOpenPanel && <SuggestedReportTemplatesRow onSelect={(preset) => openGenerateReport(eventReportOrigin(event), { preset })} />}
       </div>
 
       <ConfirmationFloatingPanel {...confirmationProps} />

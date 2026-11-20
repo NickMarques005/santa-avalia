@@ -1,0 +1,13 @@
+.floating {
+  position: fixed;
+  top: 0;
+  left: 0;
+  // Acima dos diálogos do MUI (1300), para gráficos dentro de modal.
+  z-index: 1500;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pinned {
+  pointer-events: auto;
+}

@@ -1,6 +1,13 @@
 import React from "react";
 import clsx from "clsx";
-import { LuCheck, LuClipboardCheck, LuFolder, LuLayers, LuListChecks, LuMinus } from "react-icons/lu";
+import {
+  LuCheck,
+  LuClipboardCheck,
+  LuFolder,
+  LuLayers,
+  LuListChecks,
+  LuMinus,
+} from "react-icons/lu";
 import IconTile from "@/shared/components/primitives/icon/IconTile";
 import type { ExternalInviteTargetOptions } from "../../services/externalInvites.api";
 import styles from "./ExternalEvaluatorsSection.module.scss";
@@ -21,20 +28,29 @@ interface ExternalInviteTargetsPickerProps {
 
 /** Caixa de seleção visual (o clique fica no botão/linha que a contém). */
 const CheckBox: React.FC<{ state: CheckState }> = ({ state }) => (
-  <span className={clsx(styles.checkBox, state !== "off" && styles.checkBoxOn)} aria-hidden="true">
+  <span
+    className={clsx(styles.checkBox, state !== "off" && styles.checkBoxOn)}
+    aria-hidden="true"
+  >
     {state === "on" && <LuCheck size={13} strokeWidth={3} />}
     {state === "mixed" && <LuMinus size={13} strokeWidth={3} />}
   </span>
 );
 
-const ScopeOption: React.FC<{ active: boolean; icon: typeof LuLayers; title: string; description: string; onClick: () => void }> = ({
-  active,
-  icon,
-  title,
-  description,
-  onClick,
-}) => (
-  <button type="button" role="radio" aria-checked={active} className={clsx(styles.scopeOption, active && styles.scopeOptionActive)} onClick={onClick}>
+const ScopeOption: React.FC<{
+  active: boolean;
+  icon: typeof LuLayers;
+  title: string;
+  description: string;
+  onClick: () => void;
+}> = ({ active, icon, title, description, onClick }) => (
+  <button
+    type="button"
+    role="radio"
+    aria-checked={active}
+    className={clsx(styles.scopeOption, active && styles.scopeOptionActive)}
+    onClick={onClick}
+  >
     <IconTile icon={icon} size="sm" color={active ? "#e8392a" : undefined} />
     <span className={styles.scopeText}>
       <span className={styles.scopeTitle}>{title}</span>
@@ -47,7 +63,9 @@ const ScopeOption: React.FC<{ active: boolean; icon: typeof LuLayers; title: str
  * Escopo do convite: todos os projetos, ou pares projeto × avaliação (formulário) escolhidos.
  * Marcar o projeto marca todas as avaliações dele; cada avaliação também pode ser marcada sozinha.
  */
-const ExternalInviteTargetsPicker: React.FC<ExternalInviteTargetsPickerProps> = ({
+const ExternalInviteTargetsPicker: React.FC<
+  ExternalInviteTargetsPickerProps
+> = ({
   projects,
   isLoading,
   allTargets,
@@ -55,14 +73,25 @@ const ExternalInviteTargetsPicker: React.FC<ExternalInviteTargetsPickerProps> = 
   selected,
   onToggle,
 }) => {
-  const allKeys = projects.flatMap((project) => project.forms.map((form) => pairKey(project.projectId, form.formId)));
-  const selectedProjects = projects.filter((project) => project.forms.some((form) => selected.has(pairKey(project.projectId, form.formId)))).length;
-  const everythingSelected = allKeys.length > 0 && allKeys.every((key) => selected.has(key));
+  const allKeys = projects.flatMap((project) =>
+    project.forms.map((form) => pairKey(project.projectId, form.formId)),
+  );
+  const selectedProjects = projects.filter((project) =>
+    project.forms.some((form) =>
+      selected.has(pairKey(project.projectId, form.formId)),
+    ),
+  ).length;
+  const everythingSelected =
+    allKeys.length > 0 && allKeys.every((key) => selected.has(key));
 
   return (
     <div className={styles.targetsBlock}>
       <span className={styles.fieldLabel}>O que a pessoa pode avaliar</span>
-      <div className={styles.scopeOptions} role="radiogroup" aria-label="O que a pessoa pode avaliar">
+      <div
+        className={styles.scopeOptions}
+        role="radiogroup"
+        aria-label="O que a pessoa pode avaliar"
+      >
         <ScopeOption
           active={allTargets}
           icon={LuLayers}
@@ -88,22 +117,39 @@ const ExternalInviteTargetsPicker: React.FC<ExternalInviteTargetsPickerProps> = 
                 : `${selected.size} avaliaç${selected.size === 1 ? "ão" : "ões"} em ${selectedProjects} projeto${selectedProjects === 1 ? "" : "s"}`}
             </span>
             {allKeys.length > 0 && (
-              <button type="button" className={styles.linkButton} onClick={() => onToggle(allKeys, !everythingSelected)}>
+              <button
+                type="button"
+                className={styles.linkButton}
+                onClick={() => onToggle(allKeys, !everythingSelected)}
+              >
                 {everythingSelected ? "Limpar seleção" : "Selecionar tudo"}
               </button>
             )}
           </div>
 
           {isLoading && <p className={styles.meta}>Carregando projetos…</p>}
-          {!isLoading && projects.length === 0 && <p className={styles.meta}>Nenhum projeto com avaliação vinculada ainda.</p>}
+          {!isLoading && projects.length === 0 && (
+            <p className={styles.meta}>
+              Nenhum projeto com avaliação vinculada ainda.
+            </p>
+          )}
 
           <div className={styles.projectList}>
             {projects.map((project) => {
-              const keys = project.forms.map((form) => pairKey(project.projectId, form.formId));
+              const keys = project.forms.map((form) =>
+                pairKey(project.projectId, form.formId),
+              );
               const count = keys.filter((key) => selected.has(key)).length;
-              const state: CheckState = count === 0 ? "off" : count === keys.length ? "on" : "mixed";
+              const state: CheckState =
+                count === 0 ? "off" : count === keys.length ? "on" : "mixed";
               return (
-                <div key={project.projectId} className={clsx(styles.projectCard, state !== "off" && styles.projectCardActive)}>
+                <div
+                  key={project.projectId}
+                  className={clsx(
+                    styles.projectCard,
+                    state !== "off" && styles.projectCardActive,
+                  )}
+                >
                   <button
                     type="button"
                     role="checkbox"
@@ -114,7 +160,9 @@ const ExternalInviteTargetsPicker: React.FC<ExternalInviteTargetsPickerProps> = 
                     <IconTile icon={LuFolder} size="sm" color="#e8392a" />
                     <span className={styles.projectText}>
                       <span className={styles.kicker}>Projeto</span>
-                      <span className={styles.projectName}>{project.projectName}</span>
+                      <span className={styles.projectName}>
+                        {project.projectName}
+                      </span>
                     </span>
                     <span className={styles.projectCount}>
                       {count}/{keys.length}
@@ -133,11 +181,20 @@ const ExternalInviteTargetsPicker: React.FC<ExternalInviteTargetsPickerProps> = 
                           type="button"
                           role="checkbox"
                           aria-checked={checked}
-                          className={clsx(styles.formRow, checked && styles.formRowActive)}
+                          className={clsx(
+                            styles.formRow,
+                            checked && styles.formRowActive,
+                          )}
                           onClick={() => onToggle([key], !checked)}
                         >
-                          <IconTile icon={LuClipboardCheck} size="xs" color="#4f7ef8" />
-                          <span className={styles.formTitle}>{form.formTitle}</span>
+                          <IconTile
+                            icon={LuClipboardCheck}
+                            size="xs"
+                            color="#b5b9c1"
+                          />
+                          <span className={styles.formTitle}>
+                            {form.formTitle}
+                          </span>
                           <CheckBox state={checked ? "on" : "off"} />
                         </button>
                       );

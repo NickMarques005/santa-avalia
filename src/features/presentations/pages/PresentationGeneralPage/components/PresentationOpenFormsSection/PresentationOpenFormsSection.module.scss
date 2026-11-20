@@ -1,0 +1,20 @@
+// Mesma grade/caixa de "Minhas avaliações": duas colunas quando cabe, rolagem a partir de 500px.
+.scroll {
+  max-height: 500px;
+  overflow-y: auto;
+  @include thin-scrollbar;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: opacity 0.15s ease;
+
+  &[aria-busy="true"] {
+    opacity: 0.55;
+  }
+}

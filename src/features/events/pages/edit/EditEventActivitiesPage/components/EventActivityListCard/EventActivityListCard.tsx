@@ -27,6 +27,7 @@ const severityClass: Record<string, string> = {
 const EventActivityListCard = ({
   activity,
   isUnread,
+  canOpenResource,
   onMarkAsRead,
   onOpenResource,
   onOpenActorProfile,
@@ -53,7 +54,11 @@ const EventActivityListCard = ({
       )}
       style={isUnread ? ({ "--unread-accent": unreadAccentColor } as React.CSSProperties) : undefined}
     >
-      <div className={styles.mainRow} tabIndex={0}>
+      <div
+        className={clsx(styles.mainRow, canOpenResource && styles.clickable)}
+        tabIndex={0}
+        onClick={canOpenResource ? onOpenResource : undefined}
+      >
         <div className={styles.avatarWrap}>
           {activity.actor?.avatarUrl ? (
             <img
@@ -132,11 +137,15 @@ const EventActivityListCard = ({
           dropdownMaxWidth={200}
           onSelect={handleSelect}
           actions={[
-            {
-              label: "Abrir recurso",
-              value: "open_resource",
-              icon: LuExternalLink,
-            },
+            ...(canOpenResource
+              ? [
+                  {
+                    label: "Abrir recurso",
+                    value: "open_resource" as const,
+                    icon: LuExternalLink,
+                  },
+                ]
+              : []),
             ...(canOpenProfile
               ? [
                   {

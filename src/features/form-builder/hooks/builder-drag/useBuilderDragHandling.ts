@@ -11,13 +11,6 @@ import {
 } from "../../helpers/builder/builderDndCollisionDetection.helpers";
 import { BuilderCanvasRef } from "../../types/builder-drag.types";
 
-const DEBUG = true;
-
-// Logger condicional para debug de drag and drop
-const dbg = (...args: unknown[]) => {
-  if (DEBUG) console.log("[Builder-DND]", ...args);
-};
-
 /**
  * Hook que retorna helpers para drag and drop do builder
  *
@@ -75,29 +68,6 @@ export const useBuilderDragHandling = (
     }
   };
 
-  // Log padronizado da zona detectada — antes só existia para o drag de
-  // toolbox, então o drag de CONTENT (reordenar itens já existentes) não
-  // aparecia no console de jeito nenhum, dificultando diagnosticar posição
-  // errada/colisão estranha nesse caso especificamente.
-  const logZone = (
-    label: string,
-    result: ReturnType<CollisionDetection>,
-  ) => {
-    if (!result || result.length === 0) {
-      dbg(`${label}: sem collision`);
-      return;
-    }
-
-    const detectedId = String(result[0].id);
-    const parsed = parseBuilderDragId(detectedId);
-
-    dbg(`${label}:`, {
-      id: detectedId,
-      type: parsed?.type,
-      data: result[0].data,
-    });
-  };
-
   // Collision detection inteligente baseado no tipo de elemento sendo arrastado
   const collisionDetection: CollisionDetection = useMemo(() => {
     return (args) => {
@@ -118,15 +88,12 @@ export const useBuilderDragHandling = (
 
         // Se NÃO está sobre o canvas, retorna array vazio (sem collision)
         if (!overCanvas) {
-          dbg("Toolbox drag FORA do canvas - sem collision");
           lastZoneRef.current = null;
           return [];
         }
 
         // Se ESTÁ sobre o canvas, usa a detecção normal
-        dbg("Toolbox drag DENTRO do canvas");
         const result = toolboxCollisionDetection(args, lastZoneRef.current);
-        logZone("Collision Detectada (toolbox)", result);
         rememberZone(result);
         return result;
       }
@@ -134,7 +101,6 @@ export const useBuilderDragHandling = (
       // SECTION: Aceita apenas outras seções
       if (activeParsed.type === "section") {
         const result = sectionCollisionDetection(args, activeParsed);
-        logZone("Collision Detectada (section)", result);
         return result;
       }
 
@@ -145,7 +111,6 @@ export const useBuilderDragHandling = (
           activeParsed,
           lastZoneRef.current,
         );
-        logZone("Collision Detectada (content)", result);
         rememberZone(result);
         return result;
       }

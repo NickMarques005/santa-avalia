@@ -51,8 +51,8 @@ import { EditEventProviderGroupProps } from "./types";
 // 9. AddDisciplineTemplatesProvider — estado do painel de Adicionar Templates de Disciplina
 // 10. EditEventCreateFormProvider — estado do painel de criação de form (em branco/template, RDN 3.2 Fase B)
 // 11. EditEventFormDetailProvider — estado do painel de editar 1 form já existente
-// 12. AlterFormLinkedProjectsProvider — estado do painel "Alterar Vinculações" (lado Form, RDN Fase C)
-// 13. EditEventCreateProjectProvider — estado do painel de criação de projeto (RDN Projetos, Fase C)
+// 12. AlterFormLinkedProjectsProvider — estado do painel "Alterar Vinculações" (lado Form)
+// 13. EditEventCreateProjectProvider — estado do painel de criação de projeto
 // 14. EditEventProjectDetailProvider — estado do painel de editar 1 projeto já existente
 // 15. LinkProjectDisciplinesProvider — estado do painel "Anexar Disciplinas"
 // 16. LinkProjectFormsProvider — estado do painel "Vincular Formulário" (lado Projeto)

@@ -48,9 +48,10 @@ const ResponseDropdownField: React.FC<ResponseDropdownFieldProps> = ({
 
   const isOtherSelected = isOtherValue(selectedValue);
 
-  const handleChange = (newValue: string) => {
+  const handleChange = (newValue?: string) => {
     if (readOnly) return;
-    onChange?.(newValue === OTHER_OPTION_ID ? makeOtherValue("") : newValue);
+    // "Limpar seleção" chega como undefined e desfaz a resposta.
+    onChange?.(newValue === undefined ? undefined : newValue === OTHER_OPTION_ID ? makeOtherValue("") : newValue);
   };
 
   // Se não tem opções, mostra mensagem
@@ -70,6 +71,7 @@ const ResponseDropdownField: React.FC<ResponseDropdownFieldProps> = ({
         options={dropdownOptions}
         selected={isOtherSelected ? OTHER_OPTION_ID : selectedValue || ""}
         onChange={handleChange}
+        showClearOption
         placeholder={config.placeholder || "Selecione uma opção"}
         variant="none"
         readOnly={readOnly}

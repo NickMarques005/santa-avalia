@@ -11,7 +11,7 @@ import type { FormStatus } from "@/features/form/types/form.types";
 interface FormsStatusTabsProps {
   selected: FormStatusFilterValue;
   onChange: (value: FormStatusFilterValue) => void;
-  // Total por status da aba ativa; undefined enquanto carrega (a pílula de contagem some).
+  // Total por status da aba ativa; undefined só na primeira carga.
   counts?: Record<FormStatus, number>;
 }
 

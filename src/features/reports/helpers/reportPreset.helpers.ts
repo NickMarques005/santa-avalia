@@ -10,6 +10,7 @@ export const presetFromTemplate = (template: ReportTemplate): ReportPreset => ({
   templateId: template.id,
   title: template.title,
   description: template.description,
+  context: template.context ?? "event",
   type: template.reportType,
   format: template.format,
   blocks: template.blocks,
@@ -20,6 +21,7 @@ export const presetFromTemplate = (template: ReportTemplate): ReportPreset => ({
 
 // Configuração (tipo/formato/peças/agrupar/aparência) de um relatório já gerado — base de "Salvar como template".
 export const configFromReport = (report: ReportItem): ReportConfig => ({
+  context: report.context ?? "event",
   type: report.type,
   format: report.format,
   blocks: report.blocks,
@@ -30,6 +32,7 @@ export const configFromReport = (report: ReportItem): ReportConfig => ({
 
 // ReportConfig → valores iniciais do rascunho (e do painel de template).
 export const initialFromConfig = (config: ReportConfig) => ({
+  context: config.context,
   type: config.type,
   format: config.format,
   blocks: config.blocks,

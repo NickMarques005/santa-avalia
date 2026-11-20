@@ -142,7 +142,7 @@ const CreateFormPanelBody: React.FC<CreateFormPanelBodyProps> = ({ onClose }) =>
               />
             </CustomWrapper>
 
-            <CustomWrapper>
+            <CustomWrapper fullHeight={false}>
               {templates.length === 0 && !isLoadingTemplates ? (
                 <EmptyStateFallback
                   title="Nenhum template encontrado"

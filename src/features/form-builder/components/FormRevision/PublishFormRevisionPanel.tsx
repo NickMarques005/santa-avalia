@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { LuRocket } from "react-icons/lu";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
 import CustomRadioButtonField from "@/shared/components/controls/input/CustomRadioButtonField";
+import MarkupText from "@/shared/components/display/text/MarkupText";
 import { useFormRevision } from "@/features/form-builder/hooks/revision/useFormRevision";
 import type {
   FormRevisionChangeKind,
@@ -22,7 +23,10 @@ const CHANGE_LABELS: Record<FormRevisionChangeKind, string> = {
   question_added: "Pergunta nova",
   question_removed: "Pergunta removida",
   question_edited: "Pergunta editada",
+  question_moved: "Pergunta movida",
   question_scoring_changed: "Pontuação alterada",
+  scoring_rebalanced: "Pesos recalculados",
+  order_changed: "Ordem alterada",
   logic_changed: "Lógica alterada",
   content_changed: "Textos/mídias",
   max_score_changed: "Escala da nota",
@@ -35,14 +39,16 @@ const MAX_CHANGES_SHOWN = 8;
 // publicação aplica): bloqueios impedem publicar; perguntas removidas com resposta aparecem aqui — publicar por este
 // painel é a confirmação; perguntas novas, com avaliações já enviadas, pedem a escolha "fora da nota" × "reabrir".
 const PublishFormRevisionPanel: React.FC<PublishFormRevisionPanelProps> = ({ isOpen, onClose }) => {
-  const { loadDiff, publish, isWorking } = useFormRevision();
+  const { loadDiff, publish, isWorking, isLibraryForm } = useFormRevision();
   const [diff, setDiff] = useState<FormRevisionDiff | null>(null);
   const [policy, setPolicy] = useState<NewQuestionsPolicy>("not_applicable");
+  const [showAllChanges, setShowAllChanges] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
     setDiff(null);
     setPolicy("not_applicable");
+    setShowAllChanges(false);
     let cancelled = false;
     void loadDiff().then((result) => {
       if (cancelled) return;
@@ -69,10 +75,14 @@ const PublishFormRevisionPanel: React.FC<PublishFormRevisionPanelProps> = ({ isO
     : blocked
       ? "Esta revisão ainda não pode ir ao ar. Ajuste os pontos abaixo no rascunho e tente de novo."
       : !diff.hasChanges
-        ? "O rascunho é igual à versão publicada. Publicar só fecha a revisão (e libera respostas pausadas)."
-        : diff.affectsGrades && diff.counts.completed > 0
-          ? `As ${diff.counts.completed} avaliação(ões) já enviadas terão a nota recalculada com a versão nova.`
-          : "As mudanças vão ao ar para todos os avaliadores.";
+        ? isLibraryForm
+          ? "O rascunho é igual à versão publicada. Publicar só fecha a revisão."
+          : "O rascunho é igual à versão publicada. Publicar só fecha a revisão (e libera respostas pausadas)."
+        : isLibraryForm
+          ? "A versão publicada passa a ser esta. As apresentações em rascunho que usam este formulário vão oferecer Atualizar."
+          : diff.affectsGrades && diff.counts.completed > 0
+            ? `As ${diff.counts.completed} avaliação(ões) já enviadas terão a nota recalculada com a versão nova.`
+            : "As mudanças vão ao ar para todos os avaliadores.";
 
   return (
     <ConfirmationFloatingPanel
@@ -97,7 +107,7 @@ const PublishFormRevisionPanel: React.FC<PublishFormRevisionPanelProps> = ({ isO
               <ul className={styles.diffList}>
                 {diff.blocks.map((block, index) => (
                   <li key={`${block.code}-${block.questionId ?? index}`} className={styles.blockItem}>
-                    {block.message}
+                    <MarkupText message={block.message} />
                   </li>
                 ))}
               </ul>
@@ -110,7 +120,7 @@ const PublishFormRevisionPanel: React.FC<PublishFormRevisionPanelProps> = ({ isO
               <ul className={styles.diffList}>
                 {diff.removedAnsweredQuestions.map((question) => (
                   <li key={question.questionId} className={styles.warningItem}>
-                    "{question.title}" — {question.answeredCount} resposta(s) ficam guardadas e saem da nota.
+                    <strong>{question.title}</strong> — {question.answeredCount} resposta(s) ficam guardadas e saem da nota.
                   </li>
                 ))}
               </ul>
@@ -147,13 +157,17 @@ const PublishFormRevisionPanel: React.FC<PublishFormRevisionPanelProps> = ({ isO
             <section className={styles.diffSection}>
               <h4 className={styles.diffTitle}>Mudanças ({diff.changes.length})</h4>
               <ul className={styles.diffList}>
-                {diff.changes.slice(0, MAX_CHANGES_SHOWN).map((change, index) => (
+                {(showAllChanges ? diff.changes : diff.changes.slice(0, MAX_CHANGES_SHOWN)).map((change, index) => (
                   <li key={`${change.kind}-${change.questionId ?? change.sectionId ?? index}`}>
-                    <span className={styles.changeKind}>{CHANGE_LABELS[change.kind]}</span> {change.title}
+                    <span className={styles.changeKind}>{CHANGE_LABELS[change.kind]}</span> <MarkupText message={change.title} />
                   </li>
                 ))}
-                {diff.changes.length > MAX_CHANGES_SHOWN && (
-                  <li className={styles.panelHint}>+ {diff.changes.length - MAX_CHANGES_SHOWN} outra(s)</li>
+                {!showAllChanges && diff.changes.length > MAX_CHANGES_SHOWN && (
+                  <li>
+                    <button type="button" className={styles.showMore} onClick={() => setShowAllChanges(true)}>
+                      Ver mais {diff.changes.length - MAX_CHANGES_SHOWN}
+                    </button>
+                  </li>
                 )}
               </ul>
             </section>

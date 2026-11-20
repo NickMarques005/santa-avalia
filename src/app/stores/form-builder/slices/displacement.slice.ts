@@ -27,12 +27,10 @@ export const createDisplacementSlice: StateCreator<
       const currentIndex = sections.findIndex((s) => s.id === selectedItem.id);
 
       if (currentIndex <= 0) {
-        console.log("Seção já está no topo");
         return false;
       }
 
       get().moveSection(selectedItem.id, currentIndex - 1);
-      console.log(`Seção "${selectedItem.id}" movida para cima`);
       return true;
     }
 
@@ -54,16 +52,12 @@ export const createDisplacementSlice: StateCreator<
         selectedItem.id,
         contentIndex - 1
       );
-      console.log(
-        `Conteúdo "${selectedItem.id}" movido para cima (mesma seção)`
-      );
       return true;
     }
 
     const sectionIndex = sections.indexOf(currentSection);
 
     if (sectionIndex === 0) {
-      console.log("Conteúdo já está no topo do formulário");
       return false;
     }
 
@@ -75,7 +69,6 @@ export const createDisplacementSlice: StateCreator<
       previousSection.id,
       targetIndex
     );
-    console.log(`Conteúdo "${selectedItem.id}" movido para seção anterior`);
     return true;
   },
 
@@ -93,12 +86,10 @@ export const createDisplacementSlice: StateCreator<
       const currentIndex = sections.findIndex((s) => s.id === selectedItem.id);
 
       if (currentIndex === -1 || currentIndex >= sections.length - 1) {
-        console.log("Seção já está no final");
         return false;
       }
 
       get().moveSection(selectedItem.id, currentIndex + 1);
-      console.log(`Seção "${selectedItem.id}" movida para baixo`);
       return true;
     }
 
@@ -120,16 +111,12 @@ export const createDisplacementSlice: StateCreator<
         selectedItem.id,
         contentIndex + 1
       );
-      console.log(
-        `Conteúdo "${selectedItem.id}" movido para baixo (mesma seção)`
-      );
       return true;
     }
 
     const sectionIndex = sections.indexOf(currentSection);
 
     if (sectionIndex >= sections.length - 1) {
-      console.log("Conteúdo já está no final do formulário");
       return false;
     }
 
@@ -137,7 +124,6 @@ export const createDisplacementSlice: StateCreator<
     const targetIndex = 0;
 
     get().moveContentToSection(selectedItem.id, nextSection.id, targetIndex);
-    console.log(`Conteúdo "${selectedItem.id}" movido para próxima seção`);
     return true;
   },
 
@@ -234,7 +220,6 @@ export const createDisplacementSlice: StateCreator<
       );
 
       if (currentIndex <= 0) {
-        console.log("Opção já está no topo");
         return false;
       }
 
@@ -248,7 +233,6 @@ export const createDisplacementSlice: StateCreator<
         options: newOptions,
       });
 
-      console.log(`Opção "${selectedOption.optionId}" movida para cima`);
       return true;
     }
 
@@ -259,7 +243,6 @@ export const createDisplacementSlice: StateCreator<
       );
 
       if (currentIndex <= 0) {
-        console.log("Linha já está no topo");
         return false;
       }
 
@@ -273,7 +256,6 @@ export const createDisplacementSlice: StateCreator<
         grid: { ...question.grid, rows: newRows },
       });
 
-      console.log(`Linha "${selectedOption.optionId}" movida para cima`);
       return true;
     }
 
@@ -284,7 +266,6 @@ export const createDisplacementSlice: StateCreator<
       );
 
       if (currentIndex <= 0) {
-        console.log("Coluna já está no topo");
         return false;
       }
 
@@ -298,7 +279,6 @@ export const createDisplacementSlice: StateCreator<
         grid: { ...question.grid, cols: newCols },
       });
 
-      console.log(`Coluna "${selectedOption.optionId}" movida para cima`);
       return true;
     }
 
@@ -340,7 +320,6 @@ export const createDisplacementSlice: StateCreator<
       );
 
       if (currentIndex === -1 || currentIndex >= question.options.length - 1) {
-        console.log("Opção já está no final");
         return false;
       }
 
@@ -354,7 +333,6 @@ export const createDisplacementSlice: StateCreator<
         options: newOptions,
       });
 
-      console.log(`Opção "${selectedOption.optionId}" movida para baixo`);
       return true;
     }
 
@@ -368,7 +346,6 @@ export const createDisplacementSlice: StateCreator<
         currentIndex === -1 ||
         currentIndex >= question.grid.rows.length - 1
       ) {
-        console.log("Linha já está no final");
         return false;
       }
 
@@ -382,7 +359,6 @@ export const createDisplacementSlice: StateCreator<
         grid: { ...question.grid, rows: newRows },
       });
 
-      console.log(`Linha "${selectedOption.optionId}" movida para baixo`);
       return true;
     }
 
@@ -396,7 +372,6 @@ export const createDisplacementSlice: StateCreator<
         currentIndex === -1 ||
         currentIndex >= question.grid.cols.length - 1
       ) {
-        console.log("Coluna já está no final");
         return false;
       }
 
@@ -410,7 +385,6 @@ export const createDisplacementSlice: StateCreator<
         grid: { ...question.grid, cols: newCols },
       });
 
-      console.log(`Coluna "${selectedOption.optionId}" movida para baixo`);
       return true;
     }
 

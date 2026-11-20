@@ -1,5 +1,6 @@
 import React from "react";
-import { LuBookmarkPlus, LuCalendarDays, LuDownload, LuEllipsisVertical, LuHardDrive, LuShare2, LuTrash2 } from "react-icons/lu";
+import { getReportOriginInfo } from "@/features/reports/constants/reportContext.constants";
+import { LuBookmarkPlus, LuDownload, LuEllipsisVertical, LuHardDrive, LuShare2, LuTrash2 } from "react-icons/lu";
 import { FaRegUser } from "react-icons/fa";
 import styles from "./ReportDetailsHeader.module.scss";
 import Button from "@/shared/components/controls/toggle/button/Button";
@@ -40,6 +41,8 @@ const ReportDetailsHeader: React.FC<ReportDetailsHeaderProps> = ({ report, isDow
   const StatusIcon = status.iconCompact;
   const formatLabel = REPORT_FORMAT_CONFIG[report.format].label;
   const subject = getReportSubject(report);
+  const originInfo = getReportOriginInfo(report);
+  const OriginIcon = originInfo.icon;
   const SubjectIcon = subject?.icon;
   const fileSize = formatReportFileSize(report.fileSizeKb);
 
@@ -69,10 +72,10 @@ const ReportDetailsHeader: React.FC<ReportDetailsHeaderProps> = ({ report, isDow
             </div>
 
             <div className={styles.meta}>
-              {report.eventName && (
-                <span className={styles.metaItem} title={report.eventName}>
-                  <LuCalendarDays size={14} />
-                  {report.eventName}
+              {originInfo.name && (
+                <span className={styles.metaItem} title={originInfo.name}>
+                  <OriginIcon size={14} />
+                  {originInfo.name}
                 </span>
               )}
               {subject && SubjectIcon && (

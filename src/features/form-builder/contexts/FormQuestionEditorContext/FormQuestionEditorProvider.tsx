@@ -80,7 +80,6 @@ const FormQuestionEditorProvider: React.FC<FormQuestionEditorProviderProps> = ({
         (sectionId: string, questionId: string, imageData: InlineImageData) => {
             storeUpdateQuestion(sectionId, questionId, { inlineImage: imageData });
 
-            console.log("Atualização da imagem: ", imageData);
         },
         [storeUpdateQuestion]
     );

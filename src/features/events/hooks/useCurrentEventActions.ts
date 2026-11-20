@@ -6,12 +6,16 @@ interface UseCurrentEventActionsParams {
   eventId?: string | null;
   eventName?: string | null;
   eventShortDescription?: string | null;
+  eventSlug?: string | null;
+  eventIsPublished?: boolean | null;
 }
 
 export function useCurrentEventActions({
   eventId,
   eventName,
   eventShortDescription,
+  eventSlug,
+  eventIsPublished,
 }: UseCurrentEventActionsParams) {
   const { navigateToEventView } = useEventNavigation();
   const { shareEvent } = useEventShare();
@@ -25,10 +29,12 @@ export function useCurrentEventActions({
     if (!eventId || !eventName) return;
     void shareEvent({
       id: eventId,
+      slug: eventSlug,
+      isPublished: eventIsPublished,
       name: eventName,
       shortDescription: eventShortDescription,
     });
-  }, [eventId, eventName, eventShortDescription, shareEvent]);
+  }, [eventId, eventName, eventShortDescription, eventSlug, eventIsPublished, shareEvent]);
 
   // Handler para o ActionDropdown do header — duplicate é interceptado antes
   // de chegar aqui (CurrentEventEditHeaderContent/MobileCurrentEventEditHeader

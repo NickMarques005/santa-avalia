@@ -1,9 +1,7 @@
 import { useCallback } from "react";
-import { getEventPublicUrl } from "@/shared/constants/paths/app/event/eventPaths";
-import { useCopyEventLink } from "@/features/events/hooks/useCopyEventLink";
+import { getEventShareUrl, useCopyEventLink, type EventLinkTarget } from "@/features/events/hooks/useCopyEventLink";
 
-export interface ShareEventParams {
-  id: string;
+export interface ShareEventParams extends EventLinkTarget {
   name: string;
   shortDescription?: string | null;
 }
@@ -14,8 +12,8 @@ export function useEventShare() {
   const { copyEventLink } = useCopyEventLink();
 
   const shareEvent = useCallback(
-    async ({ id, name, shortDescription }: ShareEventParams) => {
-      const url = getEventPublicUrl(id);
+    async ({ name, shortDescription, ...target }: ShareEventParams) => {
+      const url = getEventShareUrl(target);
       const canUseNativeShare =
         typeof navigator !== "undefined" && typeof navigator.share === "function";
 
@@ -36,7 +34,7 @@ export function useEventShare() {
         }
       }
 
-      return copyEventLink(id);
+      return copyEventLink(target);
     },
     [copyEventLink],
   );

@@ -30,6 +30,8 @@ export interface MyEvaluationsSectionKpis {
   completedProjectsCount: number;
   completedEventsCount: number;
   lastSubmitted: { at: string; projectName: string | null; eventName: string | null } | null;
+  // done: balanço só do evento mais recente — perdidas de eventos antigos não viram pendência eterna.
+  lastEvent: { eventId: string; eventName: string | null; completed: number; total: number; missed: number } | null;
 }
 
 export interface MyEvaluationsSection {

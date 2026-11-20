@@ -7,6 +7,7 @@ const SLUG_BUILD_ROOT = `${BUILD_ROUTE}/:id`; // "criar/:id"
 export const BuildFormSubPaths = {
   FORM: "", // Root do workspace
   TEMPLATES: "templates",
+  RECENT: "recentes",
   SETTINGS: "configuracoes",
 } as const;
 

@@ -90,6 +90,7 @@ const OverviewTasksPageContent: React.FC = () => {
           onViewAll={() => navigate(`${CompleteDesktopPaths.ACTIVITIES_TASKS}/meus`)}
           onTaskClick={openEdit}
           onMarkDone={handleMarkDone}
+          onCreateTask={openCreate}
           initialLoading={isLoading}
         />
       </div>

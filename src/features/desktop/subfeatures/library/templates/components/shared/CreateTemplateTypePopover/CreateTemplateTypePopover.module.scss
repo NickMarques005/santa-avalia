@@ -155,3 +155,52 @@
         right: -12px;
     }
 }
+// Celular: cards viram linhas compactas (ícone pequeno à esquerda, texto ao lado).
+@include is-mobile-large-down {
+    .panel {
+        width: min(320px, calc(100vw - 1.5rem));
+    }
+
+    .cardsRow {
+        gap: 0.5rem;
+    }
+
+    .card {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        column-gap: 0.75rem;
+        align-items: center;
+        height: auto;
+        padding: 0.625rem 0.75rem;
+        border-radius: 14px;
+        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+
+        &:hover .cardIcon {
+            transform: none;
+            opacity: 1;
+        }
+    }
+
+    .cardIcon {
+        position: static;
+        grid-row: 1 / span 2;
+        width: 36px;
+        height: 36px;
+        padding: 7px;
+        font-size: 22px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.2);
+        opacity: 1;
+        transform: none;
+    }
+
+    .cardTitle {
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    .cardDescription {
+        font-size: 0.7rem;
+        line-height: 1.25;
+    }
+}

@@ -5,6 +5,12 @@ import {
     LuClipboardCheck,
     LuBell,
     LuActivity,
+    LuBookOpen,
+    LuFileChartColumn,
+    LuFileText,
+    LuListChecks,
+    LuSettings2,
+    LuUsers,
 } from "react-icons/lu";
 import { FaRegUser } from "react-icons/fa";
 
@@ -15,7 +21,21 @@ import { FaRegUser } from "react-icons/fa";
 export function getActivityFeedIcon(entityType?: string): React.ReactNode {
     switch (entityType) {
         case "event":
+        case "event-info":
             return <LuCalendar />;
+        case "event-settings":
+            return <LuSettings2 />;
+        case "discipline":
+            return <LuBookOpen />;
+        case "form":
+        case "form-builder":
+            return <LuFileText />;
+        case "task":
+            return <LuListChecks />;
+        case "report":
+            return <LuFileChartColumn />;
+        case "manage-user":
+            return <LuUsers />;
         case "project":
             return <LuFolder />;
         case "evaluation":

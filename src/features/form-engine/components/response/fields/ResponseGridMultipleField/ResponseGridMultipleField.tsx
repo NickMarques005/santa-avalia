@@ -24,6 +24,14 @@ const ResponseGridMultipleField: React.FC<ResponseGridMultipleFieldProps> = ({
     onChange?.(newValue);
   };
 
+  // Clicar de novo na célula marcada desfaz a linha; sem nenhuma linha, a pergunta fica sem resposta.
+  const handleRowClear = (rowIndex: number) => {
+    if (readOnly) return;
+    const rest = { ...gridValue };
+    delete rest[rowIndex];
+    onChange?.(Object.keys(rest).length > 0 ? rest : undefined);
+  };
+
   return (
     <div className={clsx(styles.fieldWrapper, className)}>
       <div className={styles.gridContainer}>
@@ -56,6 +64,7 @@ const ResponseGridMultipleField: React.FC<ResponseGridMultipleFieldProps> = ({
                       name={`${questionId}-row-${rowIndex}`}
                       checked={isChecked}
                       onChange={() => handleCellChange(rowIndex, cellId)}
+                      onUncheck={() => handleRowClear(rowIndex)}
                       readOnly={readOnly}
                       size={18}
                       color={controlColor}

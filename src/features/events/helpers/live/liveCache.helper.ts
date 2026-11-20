@@ -1,3 +1,4 @@
+import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
 import type { AcademicEvent } from "@/features/events/types/event.types";
 import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
 import type { EventPresenceUpdatePayload } from "@/features/events/types/event.presence.types";
@@ -126,6 +127,10 @@ export function hasLiveProgressChanged(
 // ─── Listagens de avaliação (grupos por sessão / sessões do projeto) ────────────────────────────────────
 
 /** Normaliza o `data` de um `event:update` de avaliação (um resumo, uma lista ou nada). */
+// Mesmo cronômetro: rodando/parado, tempo e última ação iguais (cada envio traz um objeto novo).
+const sameTimer = (a: EvaluationTimer | null | undefined, b: EvaluationTimer | null) =>
+  (a ?? null) === b || (!!a && !!b && a.running === b.running && a.elapsedMs === b.elapsedMs && a.updatedAt === b.updatedAt);
+
 export function toEvaluationSummaries(data: unknown): EvaluationProgressSocketSummary[] {
   const list = Array.isArray(data) ? data : data ? [data] : [];
   return list.filter(
@@ -168,6 +173,7 @@ function patchGroup(
           current.status === summary.status &&
           (current.lockedAt ?? null) === lockedAt &&
           (summary.startedLate === undefined || current.startedLate === summary.startedLate) &&
+          (summary.timer === undefined || sameTimer(current.timer, summary.timer)) &&
           (!summary.updatedAt || current.updatedAt === summary.updatedAt);
         if (unchanged) return row;
 
@@ -179,6 +185,7 @@ function patchGroup(
             status: summary.status,
             lockedAt,
             startedLate: summary.startedLate ?? current.startedLate,
+            timer: summary.timer !== undefined ? summary.timer : current.timer,
             updatedAt: summary.updatedAt ?? current.updatedAt,
           },
         };

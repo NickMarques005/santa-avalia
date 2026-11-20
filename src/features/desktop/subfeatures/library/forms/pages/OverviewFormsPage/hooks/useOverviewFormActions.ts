@@ -18,6 +18,7 @@ import { useUser } from "@/app/contexts/global/user/UserContext";
 interface UseOverviewFormActionsOptions {
   onRemoveItem: (id: string) => void;
   onArchiveItem: (id: string) => void;
+  onRestoreItem: (item: FormOverviewItem) => void;
 }
 
 // Alvo mínimo de navegação — cobre tanto FormOverviewItem (grid) quanto
@@ -30,6 +31,7 @@ interface OpenableFormTarget {
 export function useOverviewFormActions({
   onRemoveItem,
   onArchiveItem,
+  onRestoreItem,
 }: UseOverviewFormActionsOptions) {
   const { success, error } = useRequestToast();
   const navigate = useNavigate();
@@ -123,10 +125,11 @@ export function useOverviewFormActions({
         onLinkToProject: linkToProject,
         onViewInEvent: viewInEvent,
         onArchive: (target) => onArchiveItem(target.id),
+        onRestore: onRestoreItem,
         onDelete: (target) => onRemoveItem(target.id),
       });
     },
-    [editItem, duplicateItem, linkToProject, viewInEvent, onArchiveItem, onRemoveItem],
+    [editItem, duplicateItem, linkToProject, viewInEvent, onArchiveItem, onRestoreItem, onRemoveItem],
   );
 
   const getActionsFor = useCallback(

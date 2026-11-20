@@ -6,6 +6,7 @@ import { formatHourFromISOString } from "@/shared/utils/date/formatDate";
 import { useResponseFormData } from "@/app/contexts/local/response-form/ResponseFormDataContext";
 import { useResponseScoringData } from "@/app/contexts/local/response-form/ResponseScoringDataContext";
 import { requestToastService } from "@/resources/toast/requestToastService";
+import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 
 interface Snapshot {
   responses: FormResponses;
@@ -75,6 +76,12 @@ export const AutoSaveProvider: React.FC<AutoSaveProviderProps> = ({
       setLastSavedAt(formatHourFromISOString(new Date().toISOString()));
       idleTimerRef.current = setTimeout(() => setStatus("idle"), afterMs);
     } catch (error) {
+      // A avaliação deixou de existir (ex.: apresentação cancelada): não há onde salvar — sem aviso nem nova tentativa.
+      if (error instanceof DefaultRequestError && error.status === 404) {
+        savedRef.current = snapshot;
+        setStatus("idle");
+        return;
+      }
       console.error("Erro ao salvar rascunho:", error);
       setStatus("error");
       // Só na 1ª falha da sequência: as novas tentativas automáticas não repetem o aviso (o footer segue mostrando o erro).

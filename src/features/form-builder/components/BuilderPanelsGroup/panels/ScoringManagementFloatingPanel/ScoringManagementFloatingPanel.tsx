@@ -23,6 +23,7 @@ import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenc
 import { formatPoints } from "@/shared/utils/points/formatPoints";
 import { TbWeight } from "react-icons/tb";
 import { LuX } from "react-icons/lu";
+import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 
 const SCORING_PRESENCE_OBJECT_ID = "scoring-panel";
 
@@ -66,14 +67,15 @@ const ScoringManagementFloatingPanel: React.FC<
     canSave,
   } = useScoringManagementState(isOpen);
 
+  const { error: showError } = useRequestToast();
+
   // Salvamento
   const { saveChanges, isSaving } = useScoringManagementSave({
     onSuccess: () => {
       onClose();
     },
-    onError: (error) => {
-      console.error("Erro ao salvar configurações de scoring:", error);
-      // TODO: Mostrar toast de erro
+    onError: () => {
+      showError("Não foi possível salvar a pontuação. Tente novamente.");
     },
   });
 

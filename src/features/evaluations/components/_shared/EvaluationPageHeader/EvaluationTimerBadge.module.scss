@@ -1,3 +1,17 @@
+// Cores registradas (@property): o navegador interpola o gradiente, então a troca de estado (correndo → pausado →
+// esgotado → encerrado) vira uma transição suave em vez de um salto.
+@property --timer-primary {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #ef4444;
+}
+
+@property --timer-dark {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #dc2626;
+}
+
 .timerPill {
     --timer-primary: #ef4444;
     --timer-dark: #dc2626;
@@ -13,6 +27,10 @@
     box-shadow: 0 6px 18px rgba(239, 68, 68, 0.2);
     color: #fff;
     overflow: hidden;
+    transition:
+        --timer-primary 0.7s ease,
+        --timer-dark 0.7s ease,
+        box-shadow 0.7s ease;
 
     &::before {
         content: "";

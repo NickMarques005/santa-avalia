@@ -111,10 +111,6 @@ const EditEventActivitiesPage: React.FC = () => {
     onOpenActorProfile: openActorProfile,
   });
 
-  const handleActivityClick = (activity: EventActivity) => {
-    console.log("Activity clicked:", activity);
-  };
-
   const hasActiveFilters =
     scopeFilter !== "all" ||
     isRangeActive ||
@@ -166,7 +162,6 @@ const EditEventActivitiesPage: React.FC = () => {
           view={view}
           groups={groupedActivities}
           activityLastSeen={lastSeen}
-          onActivityClick={handleActivityClick}
           onMarkAsRead={handleMarkAsRead}
           onOpenResource={handleOpenResource}
           onOpenActorProfile={handleOpenActorProfile}

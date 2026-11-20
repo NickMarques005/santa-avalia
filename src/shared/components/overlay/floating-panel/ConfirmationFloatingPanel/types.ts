@@ -4,6 +4,8 @@ import { IconType } from "react-icons";
 export interface ConfirmationFloatingPanelProps {
   isOpen: boolean;
   onClose: () => void;
+  // Botão de cancelar com ação própria (ex.: "Manter aberto" segue a navegação); X/Esc/fundo continuam em onClose.
+  onCancel?: () => void;
   onConfirm: () => void | Promise<void>;
   isLoading?: boolean;
   title?: string;

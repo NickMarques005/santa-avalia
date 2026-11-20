@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import clsx from "clsx";
 import styles from "./EditEventResourcesStructure.module.scss";
@@ -25,6 +25,8 @@ import { useAddDisciplineTemplates } from "../../contexts/edit/AddDisciplineTemp
 import EditEventResourceTabBar from "./components/EditEventResourceTabBar/EditEventResourceTabBar";
 import ResourceActionsRenderer from "./components/ResourceActionsRenderer/ResourceActionsRenderer";
 import { ResourceMobileActionsToolbar } from "./components/ResourceActionsRenderer";
+import EventImportResourcesPanel from "../EventImportResourcesPanel";
+import type { ImportResourceKind } from "@/features/resource-import/constants/importTemplates";
 
 const RESOURCE_PAGE_META: Record<
   EditResourceTabType,
@@ -93,6 +95,13 @@ const EditEventResourcesStructureContent: React.FC = () => {
   const { open: openAddDisciplineTemplates } = useAddDisciplineTemplates();
   const { isTabletSmallDown } = useResponsive();
   const { labels: breadcrumbLabels } = useResourceBreadcrumbLabels();
+  // kind fica guardado ao fechar para o painel não trocar de conteúdo durante a animação de saída
+  const [importKind, setImportKind] = useState<ImportResourceKind>("projects");
+  const [isImportOpen, setIsImportOpen] = useState(false);
+  const openImport = (kind: ImportResourceKind) => {
+    setImportKind(kind);
+    setIsImportOpen(true);
+  };
   // Presença de página (nível 1) — "quem está vendo/mexendo em Recursos
   // agora", populando o CollaboratorStack do header. Se mescla naturalmente
   // com as entries de object/field presence de ResourcesCollaborationProvider
@@ -137,8 +146,15 @@ const EditEventResourcesStructureContent: React.FC = () => {
           activeTab={activeTab}
           onCreateResource={handleCreateEventResource}
           onAddDisciplineTemplates={openAddDisciplineTemplates}
+          onImportResources={openImport}
         />
       )}
+      <EventImportResourcesPanel
+        eventId={eventId}
+        kind={importKind}
+        isOpen={isImportOpen}
+        onClose={() => setIsImportOpen(false)}
+      />
       <div
         className={clsx(
           pageStyles.content,
@@ -180,6 +196,7 @@ const EditEventResourcesStructureContent: React.FC = () => {
                 activeTab={activeTab}
                 onCreateResource={handleCreateEventResource}
                 onAddDisciplineTemplates={openAddDisciplineTemplates}
+                onImportResources={openImport}
               />
             ) : undefined
           }

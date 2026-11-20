@@ -1,5 +1,6 @@
-import type { PresentationProjectTimer } from "@/features/presentations/types/presentation.types";
+import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
 import type { NotificationData } from "@/features/notifications/types/notification.types";
+import type { FormPresenceUpdatePayload } from "@/features/form-builder/types/form-presence.types";
 import type { EventSocketUpdatePayload } from "@/features/events/types/event.update.types";
 import type { EventPresenceUpdatePayload } from "@/features/events/types/event.presence.types";
 import type { EvaluationRealtimePayload } from "@/features/evaluations/helpers/evaluationRealtime.helpers";
@@ -24,6 +25,9 @@ export interface ServerToClientEvents {
   // sempre que form:join/form:leave muda a contagem. Consumido pelo banner
   // do Form Builder overview pra atualizar sem esperar refetch.
   "form-builder:stats:update": (payload: FormBuilderStatsUpdatePayload) => void;
+
+  // Form builder — quem está editando cada form assinado (form:presence:subscribe). Snapshot completo.
+  "form:presence": (payload: FormPresenceUpdatePayload) => void;
 
   // Avaliação — a avaliação do próprio avaliador mudou (autosave, envio, bloqueio, reabertura, descarte, nota).
   // Room pessoal (a mesma de `notification:new`); o payload completo só chega ao dono.
@@ -64,8 +68,12 @@ export interface ClientToServerEvents {
   // Form builder — presença de sessão de edição (banner "Sessões de Edição
   // Ativas"). Sem `userId`: o servidor resolve a identidade a partir do
   // socket autenticado, nunca confia no payload do cliente pra isso.
-  "form:join": (data: { formId: string }) => void;
+  // `showPresence: false`: presença desligada no evento — conta no banner, não aparece como avatar.
+  "form:join": (data: { formId: string; showPresence?: boolean }) => void;
   "form:leave": (data: { formId: string }) => void;
+  // Assina/cancela a presença (avatares) de vários forms; o servidor só aceita os que o usuário pode ver.
+  "form:presence:subscribe": (data: { formIds: string[] }) => void;
+  "form:presence:unsubscribe": (data: { formIds: string[] }) => void;
 
   // Avaliação
   "evaluation:join": (data: { projectId: string; eventId: string }) => void;
@@ -113,14 +121,19 @@ export interface FormBuilderStatsUpdatePayload {
 // status "ready"/"persisted" aqui.
 export interface PresentationTimerSocketPayload {
   presentationId: string;
+  evaluationId: string;
   projectId: string;
-  timer: PresentationProjectTimer | null;
+  timer: EvaluationTimer | null;
 }
 
 export interface PresentationChangedSocketPayload {
   presentationId: string;
   // "evaluation": alguém começou/enviou uma avaliação (status e progresso dos projetos mudaram).
-  reason: "turn" | "lifecycle" | "evaluation";
+  // "cancelled": voltou para rascunho e as avaliações foram apagadas (vem com quem cancelou, para o aviso).
+  reason: "turn" | "lifecycle" | "evaluation" | "cancelled";
+  presentationName?: string;
+  actorId?: string;
+  actorName?: string | null;
 }
 
 export interface ReportSocketUpdatePayload {

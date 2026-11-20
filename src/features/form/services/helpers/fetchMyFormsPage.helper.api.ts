@@ -21,6 +21,9 @@ interface FetchMyFormsPageArgs {
     // evento em que participa"). Pedido de backend em RDN-3O; até existir,
     // o parâmetro é ignorado e o resultado fica mais amplo do que deveria.
     editedByMe?: boolean;
+    editingNow?: boolean;
+    withOpenRevision?: boolean;
+    excludeFormId?: string;
   };
 }
 

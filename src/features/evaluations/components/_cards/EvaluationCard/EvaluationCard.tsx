@@ -12,7 +12,6 @@ import {
   LuClock,
   LuClockAlert,
   LuExternalLink,
-  LuFileChartColumn,
   LuPlay,
   LuPencil,
   LuCirclePlay,
@@ -36,14 +35,13 @@ import { getStartDayAndMonth } from "@/features/events/helpers/eventData.helpers
 import { getGradeTone, type GradeTone } from "../../../constants/evaluationGradeTone.config";
 import { NO_GRADE_LABEL, formatFinalGrade, hasFinalGrade } from "@/shared/utils/points/formatFinalGrade";
 
-type ActionValue = "open" | "export_one";
+type ActionValue = "open";
 type PillTone = "green" | "blue" | "amber" | "red" | "indigo" | "neutral";
 
 export interface EvaluationCardProps {
   evaluation: BaseEvaluationItem;
   variant?: "grid" | "list";
   onClick?: (evaluation: BaseEvaluationItem) => void;
-  onExportOne?: (evaluation: BaseEvaluationItem) => void;
 }
 
 // "Hoje 00:08" / "Ontem 15:59" entram no meio da frase do rodapé.
@@ -65,7 +63,6 @@ const EvaluationCard: React.FC<EvaluationCardProps> = ({
   evaluation,
   variant = "grid",
   onClick,
-  onExportOne,
 }) => {
   const status = evaluation.status ?? "not_evaluated";
   const isCompleted = status === "completed";
@@ -132,14 +129,10 @@ const EvaluationCard: React.FC<EvaluationCardProps> = ({
 
   const handleSelect = (value: ActionValue) => {
     if (value === "open") open();
-    if (value === "export_one") onExportOne?.(evaluation);
   };
 
   const menuActions = [
     { label: "Ver detalhes", value: "open" as const, icon: LuExternalLink },
-    ...(onExportOne
-      ? [{ label: "Exportar esta avaliação", value: "export_one" as const, icon: LuFileChartColumn }]
-      : []),
   ];
 
   // Grid: mesmo botão dos cards de Form/Projeto (white filled). Sem foto, no hover do card vira vidro escuro
@@ -328,30 +321,33 @@ const EvaluationCard: React.FC<EvaluationCardProps> = ({
   if (variant === "list") {
     return (
       <div className={clsx(styles.listCard, isScheduled && styles.scheduled)} {...shellProps}>
-        <div className={styles.listThumb}>
-          <div className={styles.imageWrapper}>{image}</div>
-        </div>
+        {/* Grid interno: o layout responde à largura do card (container query), não à viewport. */}
+        <div className={styles.listGrid}>
+          <div className={styles.listThumb}>
+            <div className={styles.imageWrapper}>{image}</div>
+          </div>
 
-        <div className={styles.listMain}>
-          {eyebrow}
-          <h3 className={styles.listTitle} title={evaluation.projectName}>
-            {evaluation.projectName}
-          </h3>
-        </div>
+          <div className={styles.listMain}>
+            {eyebrow}
+            <h3 className={styles.listTitle} title={evaluation.projectName}>
+              {evaluation.projectName}
+            </h3>
+          </div>
 
-        <div className={clsx(styles.listCol, styles.listForm)}>
-          {formRow}
-          {evaluatorRow}
-        </div>
+          <div className={clsx(styles.listCol, styles.listForm)}>
+            {formRow}
+            {evaluatorRow}
+          </div>
 
-        <div className={clsx(styles.listCol, styles.listStatus)}>
-          {statusPill}
-          <span className={styles.meta}>{meta}</span>
-        </div>
+          <div className={clsx(styles.listCol, styles.listStatus)}>
+            {statusPill}
+            <span className={styles.meta} title={meta}>{meta}</span>
+          </div>
 
-        <div className={styles.listRing}>{ring}</div>
-        <div className={styles.listCta}>{cta}</div>
-        {listActions}
+          <div className={styles.listRing}>{ring}</div>
+          <div className={styles.listCta}>{cta}</div>
+          <div className={styles.listMenu}>{listActions}</div>
+        </div>
       </div>
     );
   }

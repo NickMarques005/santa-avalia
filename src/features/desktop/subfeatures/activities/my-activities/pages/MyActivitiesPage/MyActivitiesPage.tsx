@@ -155,7 +155,6 @@ const MyActivitiesPage: React.FC = () => {
           view={view}
           groups={groupedActivities}
           activityLastSeen={lastSeen}
-          onActivityClick={() => {}}
           onMarkAsRead={handleMarkAsRead}
           onOpenResource={handleOpenResource}
           onOpenActorProfile={handleOpenActorProfile}

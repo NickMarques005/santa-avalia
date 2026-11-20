@@ -81,6 +81,12 @@ export const docConfig: DocSection[] = [
           },
 
           {
+            title: "Importar via CSV",
+            slug: "eventos/criacao/importacao-csv",
+            file: "eventos/criacao/importacao-csv",
+          },
+
+          {
             title: "Formulários do Evento",
             slug: "eventos/criacao/formularios",
             file: "eventos/criacao/formularios",
@@ -302,6 +308,11 @@ export const docConfig: DocSection[] = [
         title: "Relatório do Evento e Comparativo",
         slug: "relatorios/desempenho",
         file: "relatorios/desempenho",
+      },
+      {
+        title: "Relatórios de Apresentação",
+        slug: "relatorios/apresentacoes",
+        file: "relatorios/apresentacoes",
       },
 
       {

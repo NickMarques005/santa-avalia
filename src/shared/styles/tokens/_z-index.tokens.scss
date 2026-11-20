@@ -16,6 +16,9 @@ $z-index-toolbox-local:             60;
 $z-index-toolbox-overlay-local:     62;
 
 // Camada de layout fixo
+// Widget flutuante arrastável (DraggableFloating): acima do conteúdo, ABAIXO do backdrop das sidebars mobile
+// (78/80) e de headers/bottom nav — esses ele evita por colisão, os com backdrop cobrem ele.
+$z-index-floating-widget:           76;
 $z-index-sidebar-local:             80;
 $z-index-sidebar-overlay-local:     78;
 $z-index-component-fixed:           90;

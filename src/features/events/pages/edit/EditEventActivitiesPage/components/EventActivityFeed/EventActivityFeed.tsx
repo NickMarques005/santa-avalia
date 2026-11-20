@@ -1,3 +1,4 @@
+import { resolveEventActivityResourcePath } from "@/features/activities/helpers/eventActivityResourcePath.helpers";
 import { EventActivity } from "@/features/activities/types/activity.types";
 import type { ActivityLastSeen } from "@/features/activities/types/activity-last-seen.types";
 import { ActivityGroup } from "../../helpers/activityGrouping";
@@ -23,7 +24,6 @@ interface EventActivityFeedProps {
   view: RenderViewType;
   groups: ActivityGroup[];
   activityLastSeen: ActivityLastSeen | null;
-  onActivityClick?: (activity: EventActivity) => void;
   onMarkAsRead: (activity: EventActivity) => void;
   onOpenResource: (activity: EventActivity) => void;
   onOpenActorProfile: (activity: EventActivity) => void;
@@ -38,7 +38,6 @@ const EventActivityFeed = ({
   view,
   groups,
   activityLastSeen,
-  onActivityClick,
   onMarkAsRead,
   onOpenResource,
   onOpenActorProfile,
@@ -59,7 +58,7 @@ const EventActivityFeed = ({
   const cardProps = (activity: EventActivity) => ({
     activity,
     isUnread: isEventActivityUnread(activity, activityLastSeen),
-    onClick: () => onActivityClick?.(activity),
+    canOpenResource: resolveEventActivityResourcePath(activity.eventId, activity) !== null,
     onMarkAsRead: () => onMarkAsRead(activity),
     onOpenResource: () => onOpenResource(activity),
     onOpenActorProfile: () => onOpenActorProfile(activity),

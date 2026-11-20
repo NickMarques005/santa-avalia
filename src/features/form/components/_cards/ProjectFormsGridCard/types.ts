@@ -1,4 +1,5 @@
 import { CardActionItem } from "@/features/form/components/_cards/FormOverviewGridCard/types";
+import type { FormPresenceActor } from "@/features/form-builder/types/form-presence.types";
 import { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
 
 export interface ProjectFormsGridCardProps {
@@ -7,4 +8,6 @@ export interface ProjectFormsGridCardProps {
   onOpen?: (form: EditFormItem) => void;
   actions?: CardActionItem[];
   onSelectAction?: (value: string) => void;
+  /** Quem está editando o form agora (avatares no canto inferior esquerdo do cover). */
+  presence?: FormPresenceActor[];
 }

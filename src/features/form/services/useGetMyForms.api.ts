@@ -18,6 +18,12 @@ interface UseGetMyFormsArgs {
   status?: string;
   visibility?: string;
   editedByMe?: boolean;
+  /** Só forms que o usuário editou com outras pessoas editando agora. */
+  editingNow?: boolean;
+  /** Com status "draft": inclui os publicados com revisão aberta. */
+  withOpenRevision?: boolean;
+  /** Tira um form do resultado (o que está aberto no builder). */
+  excludeFormId?: string | null;
 }
 
 export function useGetMyForms({
@@ -27,6 +33,9 @@ export function useGetMyForms({
   status,
   visibility,
   editedByMe,
+  editingNow,
+  withOpenRevision,
+  excludeFormId,
   limit = DEFAULT_LIMIT,
   enabled = true,
 }: UseGetMyFormsArgs) {
@@ -40,6 +49,9 @@ export function useGetMyForms({
     status ?? null,
     visibility ?? null,
     editedByMe ?? null,
+    editingNow ?? null,
+    withOpenRevision ?? null,
+    excludeFormId ?? null,
   ] as const;
 
   return useInfiniteQuery<PaginatedResult<FormOverviewItem, MyFormsMeta>, Error>({
@@ -60,13 +72,17 @@ export function useGetMyForms({
           status: status ?? undefined,
           visibility: visibility ?? undefined,
           editedByMe,
+          editingNow: editingNow || undefined,
+          withOpenRevision: withOpenRevision || undefined,
+          excludeFormId: excludeFormId || undefined,
         },
       });
     },
     getNextPageParam: (last) => last.nextPage,
     initialPageParam: 1,
     enabled,
-    staleTime: 1000 * 60 * 2,
+    // "Sendo editados agora" muda a todo instante — sem cache.
+    staleTime: editingNow ? 0 : 1000 * 60 * 2,
     retry: 2,
   });
 }

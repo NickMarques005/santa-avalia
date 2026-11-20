@@ -4,8 +4,6 @@ import { formatMessageTime } from "@/shared/utils/date/formatDate";
 import {
   LuMail,
   LuUserCog,
-  LuCalendarDays,
-  LuClipboardList,
   LuChevronDown,
   LuChevronUp,
 } from "react-icons/lu";
@@ -16,16 +14,12 @@ const TYPE_ICON_MAP: Record<RequestData["type"], IconType> = {
   account_validation: LuMail,
   account_reactivation: LuMail,
   role_change: LuUserCog,
-  event_access: LuCalendarDays,
-  project_evaluation: LuClipboardList,
 };
 
 const TYPE_COLORS: Record<RequestData["type"], { bg: string; icon: string }> = {
   account_validation: { bg: "#2563eb", icon: "#fff" },
   account_reactivation: { bg: "#25eb85", icon: "#fff" },
   role_change: { bg: "#8b5cf6", icon: "#fff" },
-  event_access: { bg: "#0891b2", icon: "#fff" },
-  project_evaluation: { bg: "#d97706", icon: "#fff" },
 };
 
 interface ContextualDetail {
@@ -39,22 +33,6 @@ const getContextualDetails = (request: RequestData): ContextualDetail[] => {
       return request.requestedRole
         ? [{ label: "Cargo solicitado", value: request.requestedRole }]
         : [];
-
-    case "event_access":
-      return request.eventTitle
-        ? [{ label: "Evento", value: request.eventTitle }]
-        : [];
-
-    case "project_evaluation": {
-      const details: ContextualDetail[] = [];
-      if (request.eventTitle)
-        details.push({ label: "Evento", value: request.eventTitle });
-      if (request.projectTitle)
-        details.push({ label: "Projeto", value: request.projectTitle });
-      if (request.formTitle)
-        details.push({ label: "Formulário", value: request.formTitle });
-      return details;
-    }
 
     default:
       return [];

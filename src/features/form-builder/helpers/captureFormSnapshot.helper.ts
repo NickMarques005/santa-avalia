@@ -39,7 +39,7 @@ const MAX_CAPTURE_WIDTH_PX = 1100;
  * seções fora desse recorte não altera a imagem final, mesmo que o
  * conteúdo do form como um todo tenha mudado.
  */
-export async function captureFormSnapshotBlob(): Promise<{ blob: Blob; contentHash: string } | null> {
+export async function captureFormSnapshotBlob(): Promise<{ blob: Blob; contentHash: string; imagesComplete: boolean } | null> {
   const target = await activateSnapshotRenderTarget();
   if (!target) {
     console.warn(
@@ -71,7 +71,7 @@ export async function captureFormSnapshotBlob(): Promise<{ blob: Blob; contentHa
     });
     if (!blob) return null;
 
-    return { blob, contentHash };
+    return { blob, contentHash, imagesComplete: !target.hasAttribute("data-images-incomplete") };
   } catch (error) {
     console.warn("[captureFormSnapshot] Falha ao capturar snapshot:", error);
     return null;

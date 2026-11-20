@@ -7,16 +7,64 @@ import { createFormBuilderAction } from "@/features/form-builder/types/form-buil
 import { recordHistory } from "../middlewares/history.middleware";
 import {
   syncContentAddedToYDoc,
+  syncFormToYDoc,
   syncContentRemovedFromYDoc,
   syncSectionsAddedToYDoc,
   syncSectionsRemovedFromYDoc,
 } from "../middlewares/yjsSync.middleware";
 import { infoToastService } from "@/resources/toast/infoToastService";
+import { reconcileScoringInStore } from "../helpers/scoring-reconcile.helpers";
+import { pruneDanglingLogicInStore } from "../helpers/logic-prune.helpers";
+import { cloneSectionsWithFreshIds, remapVisibilityRule } from "../helpers/clone-sections.helpers";
+import { isFormQuestion } from "@/features/form/types/form-content.types";
+import { updateStateWithSections } from "../helpers/form-sync.helpers";
+import { triggerFormBuilderAutoSave } from "./persistence.actions";
+
+// Reaponta as condições das perguntas recém-importadas para os ids novos (o addMultipleContent sempre gera ids).
+const remapImportedConditions = (
+  set: (fn: (state: FormBuilderStore) => Partial<FormBuilderStore>) => void,
+  get: () => FormBuilderStore,
+  idMap: Map<string, string>,
+) => {
+  const newIds = new Set(idMap.values());
+  const touched: [string, string][] = [];
+  const next = get().sections.sections.map((section) => ({
+    ...section,
+    content: section.content.map((content) => {
+      const rule = isFormQuestion(content) && newIds.has(content.id) ? content.conditional?.visibleIf : undefined;
+      if (!rule || !isFormQuestion(content)) return content;
+      touched.push([section.id, content.id]);
+      return { ...content, conditional: { ...content.conditional, visibleIf: remapVisibilityRule(rule, idMap) } };
+    }),
+  }));
+  if (touched.length === 0) return;
+  set((state) => updateStateWithSections(state, next));
+  touched.forEach(([sectionId, contentId]) => syncFormToYDoc(get(), "updateQuestion", [sectionId, contentId], undefined));
+};
 
 // Mensagens de feedback rápido (copiar/recortar/colar/excluir) — sempre no
 // formato "N <singular|plural>", refletindo a contagem real de itens afetados.
 const itemsCountLabel = (count: number, singular: string, plural: string) =>
   `${count} ${count === 1 ? singular : plural}`;
+
+// Recortar + colar é MOVER: o item mantém o id (respostas, lógica condicional e a revisão do form casam por id —
+// id novo virava "pergunta removida + pergunta nova"). Copiar continua gerando id novo.
+const pastedId = (operation: string | null | undefined, id: string) => (operation === "cut" ? id : nanoid());
+
+// No recorte, a origem sai ANTES de inserir (com o mesmo id, a remoção depois apagaria o próprio item colado) e o
+// clipboard é limpo, o que torna no-op as remoções que os chamadores ainda disparam depois. Colar ancorado num dos
+// itens recortados não faz nada (`false`).
+const detachCutSource = (
+  get: () => FormBuilderStore,
+  operation: string | null | undefined,
+  anchorId?: string,
+): boolean => {
+  if (operation !== "cut") return true;
+  if (anchorId && get().clipboard.items.some((item) => item.id === anchorId)) return false;
+  get().removeClipboardSourceItems();
+  get().clearClipboard();
+  return true;
+};
 
 // Ações de edição de itens do formulário
 export const createEditActions: StateCreator<
@@ -64,7 +112,6 @@ export const createEditActions: StateCreator<
     infoToastService.show(
       itemsCountLabel(selectedItems.length, "item copiado", "itens copiados")
     );
-    console.log(`Copiado ${selectedItems.length} item(s)`);
   },
 
   cut: () => {
@@ -102,7 +149,6 @@ export const createEditActions: StateCreator<
     infoToastService.show(
       itemsCountLabel(selectedItems.length, "item recortado", "itens recortados")
     );
-    console.log(`Recortado ${selectedItems.length} item(s)`);
   },
 
   // Paste genérico
@@ -128,16 +174,14 @@ export const createEditActions: StateCreator<
       );
     }
 
-    if (operation === "cut") {
-      get().removeClipboardSourceItems();
-    }
-
     get().clearClipboard();
   },
 
   // Paste de seções
 
   pasteSections: (items, operation, position) => {
+    const scoringBefore = get().sections.sections;
+    if (!detachCutSource(get, operation)) return;
     const { sections } = get().sections;
 
     const newSections: FormSection[] = items.map((item) => {
@@ -145,14 +189,14 @@ export const createEditActions: StateCreator<
 
       return {
         ...originalSection,
-        id: nanoid(),
+        id: pastedId(operation, originalSection.id),
         title:
           operation === "copy"
             ? `${originalSection.title} (cópia)`
             : originalSection.title,
         content: originalSection.content.map((content) => ({
           ...content,
-          id: nanoid(),
+          id: pastedId(operation, content.id),
         })),
       };
     });
@@ -174,6 +218,7 @@ export const createEditActions: StateCreator<
 
     syncSectionsAddedToYDoc(get(), newSections.map((s) => s.id));
 
+    reconcileScoringInStore(set, get, scoringBefore);
     get().recordState(
       createFormBuilderAction(
         "paste.sections",
@@ -185,15 +230,16 @@ export const createEditActions: StateCreator<
     infoToastService.show(
       itemsCountLabel(newSections.length, "seção colada", "seções coladas")
     );
-    console.log(`Colado ${newSections.length} seção(ões)`);
   },
 
   pasteSectionsAfter: (afterSectionId) => {
+    const scoringBefore = get().sections.sections;
     const { clipboard } = get();
     const { items, operation } = clipboard;
-    const { sections } = get().sections;
 
     if (items.length === 0) return;
+    if (!detachCutSource(get, operation, afterSectionId)) return;
+    const { sections } = get().sections;
 
     const afterIndex = sections.findIndex((s) => s.id === afterSectionId);
     if (afterIndex === -1) return;
@@ -202,14 +248,14 @@ export const createEditActions: StateCreator<
       const originalSection = item.data as FormSection;
       return {
         ...originalSection,
-        id: nanoid(),
+        id: pastedId(operation, originalSection.id),
         title:
           operation === "copy"
             ? `${originalSection.title} (cópia)`
             : originalSection.title,
         content: originalSection.content.map((content) => ({
           ...content,
-          id: nanoid(),
+          id: pastedId(operation, content.id),
         })),
       };
     });
@@ -224,12 +270,9 @@ export const createEditActions: StateCreator<
 
     syncSectionsAddedToYDoc(get(), newSections.map((s) => s.id));
 
-    if (operation === "cut") {
-      get().removeClipboardSourceItems();
-    }
-
     get().clearClipboard();
 
+    reconcileScoringInStore(set, get, scoringBefore);
     get().recordState(
       createFormBuilderAction(
         "paste.sections",
@@ -244,11 +287,13 @@ export const createEditActions: StateCreator<
   },
 
   pasteSectionsBefore: (beforeSectionId) => {
+    const scoringBefore = get().sections.sections;
     const { clipboard } = get();
     const { items, operation } = clipboard;
-    const { sections } = get().sections;
 
     if (items.length === 0) return;
+    if (!detachCutSource(get, operation, beforeSectionId)) return;
+    const { sections } = get().sections;
 
     const beforeIndex = sections.findIndex((s) => s.id === beforeSectionId);
     if (beforeIndex === -1) return;
@@ -257,14 +302,14 @@ export const createEditActions: StateCreator<
       const originalSection = item.data as FormSection;
       return {
         ...originalSection,
-        id: nanoid(),
+        id: pastedId(operation, originalSection.id),
         title:
           operation === "copy"
             ? `${originalSection.title} (cópia)`
             : originalSection.title,
         content: originalSection.content.map((content) => ({
           ...content,
-          id: nanoid(),
+          id: pastedId(operation, content.id),
         })),
       };
     });
@@ -279,12 +324,9 @@ export const createEditActions: StateCreator<
 
     syncSectionsAddedToYDoc(get(), newSections.map((s) => s.id));
 
-    if (operation === "cut") {
-      get().removeClipboardSourceItems();
-    }
-
     get().clearClipboard();
 
+    reconcileScoringInStore(set, get, scoringBefore);
     get().recordState(
       createFormBuilderAction(
         "paste.sections",
@@ -301,6 +343,8 @@ export const createEditActions: StateCreator<
   // Paste de conteúdo
 
   pasteContents: (items, targetSectionId, operation, position) => {
+    const scoringBefore = get().sections.sections;
+    if (!detachCutSource(get, operation)) return;
     const targetSection = get().sections.sections.find(
       (s) => s.id === targetSectionId
     );
@@ -314,7 +358,7 @@ export const createEditActions: StateCreator<
       const originalContent = item.data as FormContent;
       return {
         ...originalContent,
-        id: nanoid(),
+        id: pastedId(operation, originalContent.id),
       };
     });
 
@@ -341,6 +385,7 @@ export const createEditActions: StateCreator<
 
     syncContentAddedToYDoc(get(), targetSectionId, newContents.map((c) => c.id));
 
+    reconcileScoringInStore(set, get, scoringBefore);
     get().recordState(
       createFormBuilderAction(
         "paste.contents",
@@ -355,16 +400,15 @@ export const createEditActions: StateCreator<
     infoToastService.show(
       itemsCountLabel(newContents.length, "item colado", "itens colados")
     );
-    console.log(
-      `Colado ${newContents.length} item(s) na seção ${targetSectionId}`
-    );
   },
 
   pasteAfterItem: (afterItemId, targetSectionId) => {
+    const scoringBefore = get().sections.sections;
     const { clipboard } = get();
     const { items, operation } = clipboard;
 
     if (items.length === 0) return;
+    if (!detachCutSource(get, operation, afterItemId)) return;
 
     const targetSection = get().sections.sections.find(
       (s) => s.id === targetSectionId
@@ -382,7 +426,7 @@ export const createEditActions: StateCreator<
       const originalContent = item.data as FormContent;
       return {
         ...originalContent,
-        id: nanoid(),
+        id: pastedId(operation, originalContent.id),
       };
     });
 
@@ -402,12 +446,9 @@ export const createEditActions: StateCreator<
 
     syncContentAddedToYDoc(get(), targetSectionId, newContents.map((c) => c.id));
 
-    if (operation === "cut") {
-      get().removeClipboardSourceItems();
-    }
-
     get().clearClipboard();
 
+    reconcileScoringInStore(set, get, scoringBefore);
     get().recordState(
       createFormBuilderAction(
         "content.paste",
@@ -422,10 +463,12 @@ export const createEditActions: StateCreator<
   },
 
   pasteBeforeItem: (beforeItemId, targetSectionId) => {
+    const scoringBefore = get().sections.sections;
     const { clipboard } = get();
     const { items, operation } = clipboard;
 
     if (items.length === 0) return;
+    if (!detachCutSource(get, operation, beforeItemId)) return;
 
     const targetSection = get().sections.sections.find(
       (s) => s.id === targetSectionId
@@ -443,7 +486,7 @@ export const createEditActions: StateCreator<
       const originalContent = item.data as FormContent;
       return {
         ...originalContent,
-        id: nanoid(),
+        id: pastedId(operation, originalContent.id),
       };
     });
 
@@ -463,12 +506,9 @@ export const createEditActions: StateCreator<
 
     syncContentAddedToYDoc(get(), targetSectionId, newContents.map((c) => c.id));
 
-    if (operation === "cut") {
-      get().removeClipboardSourceItems();
-    }
-
     get().clearClipboard();
 
+    reconcileScoringInStore(set, get, scoringBefore);
     get().recordState(
       createFormBuilderAction(
         "content.paste",
@@ -515,13 +555,13 @@ export const createEditActions: StateCreator<
       syncContentRemovedFromYDoc(get(), sourceContext.sectionId, contentIdsToRemove);
     }
 
-    console.log(`Removido ${items.length} item(s) originais (cut)`);
   },
 
   // Outras ações de edição
 
   // Duplicar itens
   duplicate: () => {
+    const scoringBefore = get().sections.sections;
     const { editSelection } = get();
     const { selectedItems } = editSelection;
 
@@ -574,21 +614,17 @@ export const createEditActions: StateCreator<
     }
 
     // Registra UMA ÚNICA AÇÃO no histórico
-    const totalDuplicated =
-      duplicatedSectionIds.length + duplicatedContentIds.length;
-
+    reconcileScoringInStore(set, get, scoringBefore);
     recordHistory(get(), "duplicate", [selectedItems], {
       sectionIds: duplicatedSectionIds,
       contentIds: duplicatedContentIds,
     });
 
-    console.log(
-      `Duplicado ${totalDuplicated} item(s) - Registrado como ação única no histórico`
-    );
   },
 
   // Deletar itens selecionados
   deleteSelected: () => {
+    const scoringBefore = get().sections.sections;
     const { editSelection } = get();
     const { selectedItems } = editSelection;
 
@@ -642,6 +678,7 @@ export const createEditActions: StateCreator<
     // Registra uma única ação no histórico
     const totalDeleted = deletedSectionIds.length + deletedContentIds.length;
 
+    reconcileScoringInStore(set, get, scoringBefore);
     recordHistory(get(), "deleteSelected", [selectedItems], {
       sectionIds: deletedSectionIds,
       contentIds: deletedContentIds,
@@ -650,30 +687,25 @@ export const createEditActions: StateCreator<
     infoToastService.show(
       itemsCountLabel(totalDeleted, "item excluído", "itens excluídos")
     );
-    console.log(
-      `Deletado ${totalDeleted} item(s) - Registrado como ação única no histórico`
-    );
   },
 
   // Selecionar todos os itens do formulário
   selectAll: () => {
     get().selectAllForEdit();
-    console.log("Todos os itens selecionados");
   },
 
   // Selecionar todos os itens da seção
   selectAllInSection: (sectionId) => {
     get().selectAllForEdit(sectionId);
-    console.log(`✅ Todos os itens da seção ${sectionId} selecionados`);
   },
 
   // Desselecionar todos os itens do formulário
   deselectAll: () => {
     get().clearEditSelection();
-    console.log("❌ Seleção limpa");
   },
 
   importFormQuestions: (importData) => {
+    const scoringBefore = get().sections.sections;
   if (importData.length === 0) {
     console.warn("Nenhum dado para importar");
     return;
@@ -681,6 +713,10 @@ export const createEditActions: StateCreator<
 
   const importedSectionIds: string[] = [];
   const importedContentIds: string[] = [];
+  // id na origem → id novo, para as condições das perguntas importadas continuarem apontando para as perguntas certas.
+  const importedIdMap = new Map<string, string>();
+  const mapIds = (contents: FormContent[], newIds: string[]) =>
+    contents.forEach((content, index) => newIds[index] && importedIdMap.set(content.id, newIds[index]));
   let totalSections = 0;
   let totalContents = 0;
 
@@ -715,6 +751,7 @@ export const createEditActions: StateCreator<
           undefined,  // Não adiciona após certo item pois não há nenhum dentro da seção
           false     // Não registrar no histórico
         );
+        mapIds(data.contents, contentIds);
         importedContentIds.push(...contentIds);
         totalContents += data.contents.length;
       }
@@ -727,12 +764,16 @@ export const createEditActions: StateCreator<
           data.afterContentId,
           false     // Não registrar no histórico
         );
+        mapIds(data.contents, contentIds);
         importedContentIds.push(...contentIds);
         totalContents += data.contents.length;
       }
     }
   });
 
+  remapImportedConditions(set, get, importedIdMap);
+  pruneDanglingLogicInStore(set, get);
+  reconcileScoringInStore(set, get, scoringBefore);
   // Registra UMA ÚNICA AÇÃO no histórico
   recordHistory(
     get(),
@@ -746,8 +787,39 @@ export const createEditActions: StateCreator<
     }
   );
 
-  console.log(
-    `📥 Importado ${totalSections} seção(ões) e ${totalContents} item(s) - Registrado como ação única no histórico`
-  );
 },
+
+  applyFormSource: ({ sections, mode, header, themeColor, settings }) => {
+    const before = get().sections.sections;
+    const added = cloneSectionsWithFreshIds(sections);
+    const kept = mode === "replace" ? [] : before;
+
+    get().setSections([...kept, ...added].map((section, order) => ({ ...section, order })));
+    if (mode === "replace") syncSectionsRemovedFromYDoc(get(), before.map((s) => s.id));
+    syncSectionsAddedToYDoc(get(), added.map((s) => s.id));
+
+    // Settings antes do reconcile: a nota máxima sai delas.
+    if (settings) get().setSettings(settings);
+    pruneDanglingLogicInStore(set, get);
+    reconcileScoringInStore(set, get, before);
+
+    if (header || themeColor) {
+      set((state) => ({
+        ...state,
+        formData: state.formData && header
+          ? { ...state.formData, header: { ...(state.formData.header ?? { title: "" }), ...header } }
+          : state.formData,
+        theme: themeColor ? { ...state.theme, color: themeColor } : state.theme,
+        ui: { ...state.ui, isDirty: true, hasUnsavedChanges: true },
+      }));
+    }
+
+    recordHistory(get(), "applyFormSource", [mode], {
+      mode,
+      totalSections: added.length,
+      totalContents: added.reduce((total, section) => total + section.content.length, 0),
+    });
+    // O registro acima é estrutural: em form de evento ele não salva via REST, e header/tema/settings só vão por lá.
+    if (header || themeColor || settings) triggerFormBuilderAutoSave(get(), false);
+  },
 });

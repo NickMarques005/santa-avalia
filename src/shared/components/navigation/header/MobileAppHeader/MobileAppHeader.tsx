@@ -12,6 +12,7 @@ import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNa
 import { appHeaderToggleItems } from "@/shared/constants/controls/toggle/app-header.toggles";
 import { LuMenu } from "react-icons/lu";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import useFloatingObstacle from "@/shared/hooks/ui/drag/useFloatingObstacle";
 
 const MobileAppHeader: React.FC<MobileAppHeaderProps> = ({
   onMenuToggle,
@@ -23,8 +24,11 @@ const MobileAppHeader: React.FC<MobileAppHeaderProps> = ({
   const headerSizes = useHeaderComponentSize("mobile");
   const { navigateToMainRoot } = useMainNavigation();
 
+  // Widgets flutuantes (DraggableFloating) desviam deste elemento.
+  const obstacleRef = useFloatingObstacle();
+
   return (
-    <div className={"header-fixed-wrapper"}>
+    <div ref={obstacleRef} className={"header-fixed-wrapper"}>
       <header className={styles.header}>
         <div className={styles.headerWrapper}>
           <div className={styles.left}>

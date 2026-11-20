@@ -11,6 +11,7 @@ import WrapperLogoApp from "../../../primitives/logo/WrapperLogoApp";
 import { adminHeaderToggleItems } from "@/shared/constants/controls/toggle/admin-header.toggles";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import { LuMenu } from "react-icons/lu";
+import useFloatingObstacle from "@/shared/hooks/ui/drag/useFloatingObstacle";
 
 const MobileAdminHeader: React.FC<MobileAdminHeaderProps> = ({
   onMenuToggle,
@@ -22,8 +23,11 @@ const MobileAdminHeader: React.FC<MobileAdminHeaderProps> = ({
   const headerSizes = useHeaderComponentSize("mobile");
   const { navigateToMainRoot } = useMainNavigation();
 
+  // Widgets flutuantes (DraggableFloating) desviam deste elemento.
+  const obstacleRef = useFloatingObstacle();
+
   return (
-    <div className={"header-fixed-wrapper"}>
+    <div ref={obstacleRef} className={"header-fixed-wrapper"}>
       <header className={styles.header}>
         <div className={styles.headerWrapper}>
           <div className={styles.left}>

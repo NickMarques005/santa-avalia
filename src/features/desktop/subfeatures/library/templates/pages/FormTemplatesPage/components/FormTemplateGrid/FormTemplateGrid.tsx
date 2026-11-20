@@ -1,6 +1,7 @@
 import React from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
+import SkeletonFormTemplateGridCard from "@/shared/components/feedback/skeleton/card/form/SkeletonFormTemplateGridCard";
 import SelectableWrapper from "@/shared/components/controls/toggle/selectable/SelectableWrapper";
 import styles from "./FormTemplateGrid.module.scss";
 import { FormTemplateGridProps } from "./types";
@@ -74,7 +75,7 @@ const FormTemplateGrid: React.FC<FormTemplateGridProps> = ({
         <SkeletonCardGrid
           gridGap={16}
           cardMinWidth={240}
-          cardHeight="320px"
+          SkeletonRenderer={<SkeletonFormTemplateGridCard />}
           gridClassName={styles.grid}
         />
       }

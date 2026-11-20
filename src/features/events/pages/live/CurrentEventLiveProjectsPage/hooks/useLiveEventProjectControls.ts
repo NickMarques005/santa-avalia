@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useFilter } from "@/shared/hooks/controls/useFilter";
 import { useSorter } from "@/shared/hooks/controls/useSorter";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
@@ -15,9 +16,14 @@ import type {
 } from "@/features/events/types/event.live.project.types";
 
 export function useLiveEventProjectControls() {
+  // `?sessionId=` (vindo do "Ver projetos" do calendário): abre em "Todos" já filtrado pela sessão — os projetos
+  // da sessão nem sempre são do usuário. Só vale na entrada; depois o filtro é estado local como os demais.
+  const [searchParams] = useSearchParams();
+  const initialSessionId = searchParams.get("sessionId");
+
   const scopeControls = useFilter<LiveProjectScope>({
     allowUndefined: false,
-    initialValue: "mine",
+    initialValue: initialSessionId ? "all" : "mine",
     allowedValues: LIVE_PROJECT_SCOPE_VALUES,
   });
 
@@ -34,7 +40,7 @@ export function useLiveEventProjectControls() {
   });
 
   const disciplineFilterControls = useFilter<string>({ allowUndefined: true });
-  const sessionFilterControls = useFilter<string>({ allowUndefined: true });
+  const sessionFilterControls = useFilter<string>({ allowUndefined: true, initialValue: initialSessionId });
 
   const searchControls = useSearchInput({ debounceMs: 400 });
 

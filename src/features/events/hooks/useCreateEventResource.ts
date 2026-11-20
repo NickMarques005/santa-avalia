@@ -4,6 +4,7 @@ import { useEditEventCreateForm } from "@/features/events/contexts/edit/EditEven
 import { useEditEventCreateProject } from "@/features/events/contexts/edit/EditEventCreateProjectContext";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useOpenGenerateReport } from "@/features/reports/hooks/useOpenGenerateReport";
+import { eventReportOrigin } from "@/features/reports/helpers/reportOrigin.helpers";
 
 export const useCreateEventResource = () => {
   const { open: openCreateDiscipline } = useEditEventCreateDiscipline();
@@ -26,7 +27,7 @@ export const useCreateEventResource = () => {
       case "report": {
         const event = currentEvent?.event;
         // Evento cancelado não gera nem agenda (mesma regra de useGenerateReportAction).
-        if (event && event.status !== "cancelled") openGenerateReport(event);
+        if (event && event.status !== "cancelled") openGenerateReport(eventReportOrigin(event));
         break;
       }
       default:

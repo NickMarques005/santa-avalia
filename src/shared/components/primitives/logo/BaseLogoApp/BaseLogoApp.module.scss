@@ -14,13 +14,20 @@
 }
 
 .logoLabel {
-  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: $font-logo;
   font-size: 1.2rem;
   font-weight: 600;
-  color: #b30000;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #a3405a 0%, #b30000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
 .logoLabel.custom-white {
+  background: none;
+  -webkit-text-fill-color: currentColor;
   color: white;
 }
 

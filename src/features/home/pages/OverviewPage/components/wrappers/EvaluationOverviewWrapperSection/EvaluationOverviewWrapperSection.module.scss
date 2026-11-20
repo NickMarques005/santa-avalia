@@ -30,7 +30,14 @@
 }
 
 .activeCell {
-    flex-shrink: 0;
+    // Divide a coluna com o ranking: a lista rola dentro do card em vez de esticar a coluna.
+    flex: 1.15;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    > * { flex: 1; min-height: 0; }
 }
 
 .rightCol {
@@ -107,10 +114,12 @@
         display: grid !important;
         grid-template-columns: 1fr 1fr !important;
         height: auto;
-        max-height: 420px;
+        grid-template-rows: 420px;
     }
 
-    .rankingCell {
+    .rankingCell,
+    .activeCell {
+        min-height: 0;
         overflow: hidden;
     }
 
@@ -139,9 +148,6 @@
 }
 
 @include is-tablet-down {
-    .activeCell {
-        height: auto;
-    }
 
     .topRightCell {
         height: auto;
@@ -167,6 +173,7 @@
 
     .leftGrid {
         grid-template-columns: 1fr !important;
+        grid-auto-rows: 420px;
         max-height: none;
     }
 

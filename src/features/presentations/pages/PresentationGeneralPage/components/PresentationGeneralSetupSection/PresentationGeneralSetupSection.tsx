@@ -1,9 +1,8 @@
 import React from "react";
 import clsx from "clsx";
-import { FaPersonChalkboard } from "react-icons/fa6";
 import { LuCheck } from "react-icons/lu";
 import Button from "@/shared/components/controls/toggle/button/Button";
-import IconWrapper from "@/shared/components/primitives/icon/IconWrapper";
+import images from "@/shared/utils/ui/images/images";
 import PresentationGeneralPanel from "../PresentationGeneralPanel";
 import { LEVEL_LABEL, STEP_ACTION } from "./constants";
 import type { PresentationGeneralSetupSectionProps } from "./types";
@@ -67,9 +66,14 @@ const PresentationGeneralSetupSection: React.FC<PresentationGeneralSetupSectionP
       </ol>
     </div>
 
-    {/* Lugar da ilustração da apresentação (ainda sem o asset final). */}
     <div className={styles.art} aria-hidden="true">
-      <IconWrapper icon={FaPersonChalkboard} size={72} />
+      <div className={styles.artFrame}>
+        <img
+          src={images.presentation_images.preparing_presentation_section_illustration}
+          alt=""
+          draggable={false}
+        />
+      </div>
     </div>
   </PresentationGeneralPanel>
 );

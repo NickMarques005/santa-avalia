@@ -1,5 +1,6 @@
 import React from "react";
 import { LuFileText, LuClock, LuChevronRight } from "react-icons/lu";
+import { FORM_REVISION_BADGE } from "@/features/form/constants/formOverview.constants";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import styles from "./FormBuilderDraftCard.module.scss";
@@ -45,7 +46,12 @@ const FormBuilderDraftCard: React.FC<FormBuilderDraftCardProps> = ({
       </div>
 
       <div className={styles.info}>
-        <EventResourceStatusBadge label={statusLabel} variant={statusVariant} icon={statusIcon} />
+        <div className={styles.badges}>
+          <EventResourceStatusBadge label={statusLabel} variant={statusVariant} icon={statusIcon} />
+          {draft.inRevision && (
+            <EventResourceStatusBadge {...FORM_REVISION_BADGE} />
+          )}
+        </div>
         <h4
           className={styles.title}
           title={draft.title}

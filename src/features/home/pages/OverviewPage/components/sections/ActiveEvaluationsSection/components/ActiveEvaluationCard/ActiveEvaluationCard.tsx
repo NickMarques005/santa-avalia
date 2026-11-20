@@ -3,6 +3,7 @@ import { LuClock, LuFileText } from "react-icons/lu";
 import { ActiveEvaluationItem } from "@/features/evaluations/types/evaluation.item.types";
 import styles from "./ActiveEvaluationCard.module.scss";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
+import ProfileAvatar from "@/shared/components/primitives/avatar/ProfileAvatar";
 
 function getProgressColor(pct: number) {
   if (pct >= 80) return "#dc2626";
@@ -20,18 +21,12 @@ function getProgressBadgeStyle(pct: number) {
 
 interface Props {
   item: ActiveEvaluationItem;
+  /** Já enviada (fallback "recentes"): mostra a nota no lugar do progresso. */
+  submitted?: boolean;
 }
 
-const ActiveEvaluationCard: React.FC<Props> = ({ item }) => {
+const ActiveEvaluationCard: React.FC<Props> = ({ item, submitted = false }) => {
   const pct = item.progressPct;
-  const evaluatorInitials = item.evaluatorName
-    .trim()
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
   const badgeStyle = getProgressBadgeStyle(pct);
 
   return (
@@ -50,19 +45,10 @@ const ActiveEvaluationCard: React.FC<Props> = ({ item }) => {
           </span>
         )}
         {/* Avatar do avaliador — canto inferior direito */}
-        <div className={styles.evaluatorBadge}>
-          {item.evaluatorAvatar ? (
-            <img
-              src={item.evaluatorAvatar}
-              alt={item.evaluatorName}
-              className={styles.evaluatorImg}
-            />
-          ) : (
-            <span className={styles.evaluatorInitials}>
-              {evaluatorInitials}
-            </span>
-          )}
-          <span className={styles.activeDot} />
+        <div className={styles.evaluatorBadge} title={item.evaluatorName}>
+          {/* Sem foto: o avatar padrão do app (ícone), não iniciais. */}
+          <ProfileAvatar avatarImage={item.evaluatorAvatar} size={18} />
+          {!submitted && <span className={styles.activeDot} />}
         </div>
       </div>
 
@@ -78,7 +64,7 @@ const ActiveEvaluationCard: React.FC<Props> = ({ item }) => {
             <span className={styles.eventName}>{item.eventName}</span>
           </div>
 
-          <div className={styles.progressRow}>
+          {!submitted && <div className={styles.progressRow}>
             <div className={styles.progressTrack}>
               <div
                 className={styles.progressFill}
@@ -91,17 +77,23 @@ const ActiveEvaluationCard: React.FC<Props> = ({ item }) => {
                 /{item.criteriaTotal}
               </span>
             </span>
-          </div>
+          </div>}
         </div>
 
-        {/* Badge de % + tempo */}
+        {/* Badge de % (ou nota, se enviada) + tempo */}
         <div className={styles.rightCol}>
-          <div className={styles.pctBadge} style={badgeStyle}>
-            {pct}%
-          </div>
+          {submitted ? (
+            <div className={styles.pctBadge} title="Nota final (0–10)">
+              {item.score == null ? "—" : item.score.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}
+            </div>
+          ) : (
+            <div className={styles.pctBadge} style={badgeStyle}>
+              {pct}%
+            </div>
+          )}
           <span className={styles.elapsed}>
             <LuClock size={10} />
-            {formatRelativeTimeFromNow(item.startedAt)}
+            {formatRelativeTimeFromNow(item.lastActivityAt)}
           </span>
         </div>
       </div>

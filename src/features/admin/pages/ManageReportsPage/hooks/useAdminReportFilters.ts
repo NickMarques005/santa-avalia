@@ -20,6 +20,7 @@ import type {
   ListAdminReportsQuery,
 } from "@/features/admin/types/adminReport.types";
 import { LuGrid2X2, LuTable2 } from "react-icons/lu";
+import type { AdminReportContextFilterValue } from "../constants/adminReportFilters.options";
 
 export type AdminReportViewType = "table" | "grid";
 
@@ -41,6 +42,7 @@ export function useAdminReportFilters() {
   const formatFilterControls = useFilter<ReportFormatFilterValue>({ allowUndefined: false, initialValue: ALL });
   const originFilterControls = useFilter<ReportOriginFilterValue>({ allowUndefined: false, initialValue: ALL });
   const statusFilterControls = useFilter<AdminReportStatusFilterValue>({ allowUndefined: false, initialValue: ALL });
+  const contextFilterControls = useFilter<AdminReportContextFilterValue>({ allowUndefined: false, initialValue: ALL });
   // "all" ou o id (as opções vêm de `GET /admin/reports/filter-options`)
   const eventFilterControls = useFilter<string>({ allowUndefined: false, initialValue: ALL });
   const creatorFilterControls = useFilter<string>({ allowUndefined: false, initialValue: ALL });
@@ -68,6 +70,7 @@ export function useAdminReportFilters() {
   }, [isRangeActive, periodUnit, anchorDate]);
 
   const attributeFilters = [
+    contextFilterControls,
     typeFilterControls,
     formatFilterControls,
     originFilterControls,
@@ -103,6 +106,7 @@ export function useAdminReportFilters() {
       type: pick(typeFilterControls.selected),
       format: pick(formatFilterControls.selected),
       origin: pick(originFilterControls.selected),
+      context: pick(contextFilterControls.selected),
       status: pick(statusFilterControls.selected),
       eventId: pick(eventFilterControls.selected),
       createdBy: pick(creatorFilterControls.selected),
@@ -117,6 +121,7 @@ export function useAdminReportFilters() {
       typeFilterControls.selected,
       formatFilterControls.selected,
       originFilterControls.selected,
+      contextFilterControls.selected,
       statusFilterControls.selected,
       eventFilterControls.selected,
       creatorFilterControls.selected,
@@ -133,6 +138,7 @@ export function useAdminReportFilters() {
     typeFilterControls,
     formatFilterControls,
     originFilterControls,
+    contextFilterControls,
     statusFilterControls,
     eventFilterControls,
     creatorFilterControls,

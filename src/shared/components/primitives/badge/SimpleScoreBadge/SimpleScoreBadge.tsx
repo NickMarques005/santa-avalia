@@ -1,6 +1,9 @@
 import { FC, useMemo } from "react";
 import clsx from "clsx";
 import styles from "./SimpleScoreBadge.module.scss";
+import type { IconType } from "react-icons";
+import { FaAward } from "react-icons/fa";
+import { LuMinus, LuStar, LuTrendingDown } from "react-icons/lu";
 import { SimpleScoreBadgeProps, ScoreBadgeVariant } from "./types";
 
 /**
@@ -16,16 +19,16 @@ function resolveVariant(percentage: number, averagePercentage?: number): ScoreBa
   if (percentage >= 50) return "warning";
   return "danger";
 }
-function resolveIcon(variant: ScoreBadgeVariant): string {
+function resolveIcon(variant: ScoreBadgeVariant): IconType {
   switch (variant) {
     case "success":
-      return "FaAward";
+      return FaAward;
     case "warning":
-      return "LuMinus";
+      return LuMinus;
     case "danger":
-      return "LuTrendingDown";
+      return LuTrendingDown;
     default:
-      return "LuStar";
+      return LuStar;
   }
 }
 const ICON_SIZES: Record<NonNullable<SimpleScoreBadgeProps["size"]>, number> = {
@@ -48,13 +51,13 @@ export const SimpleScoreBadge: FC<SimpleScoreBadgeProps> = ({
     return Math.min(100, Math.max(0, averageScore / maxPoints * 100));
   }, [averageScore, maxPoints]);
   const variant = useMemo(() => resolveVariant(percentage, averagePercentage), [percentage, averagePercentage]);
-  const icon = resolveIcon(variant);
+  const Icon = resolveIcon(variant);
   const iconSize = ICON_SIZES[size];
   const fmt = (n: number) => Number.isInteger(n) ? String(n) : n.toFixed(decimalPlaces);
   const tooltipLabel = averagePercentage !== undefined ? `${fmt(earnedPoints)} de ${fmt(maxPoints)} pts (${Math.round(percentage)}%) — Média: ${Math.round(averagePercentage)}%` : `${fmt(earnedPoints)} de ${fmt(maxPoints)} pts (${Math.round(percentage)}%)`;
   return <div className={clsx(styles.badge, styles[size], styles[variant], className)} title={tooltipLabel}>
       <span className={styles.iconWrapper}>
-        {icon && <icon size={iconSize} color="currentColor" />}
+        <Icon size={iconSize} color="currentColor" />
       </span>
 
       <span className={styles.content}>

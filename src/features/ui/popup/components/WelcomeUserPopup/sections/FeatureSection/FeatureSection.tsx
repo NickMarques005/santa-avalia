@@ -1,17 +1,23 @@
 import React from "react";
-import { LuX } from "react-icons/lu";
+import { LuArrowRight, LuX } from "react-icons/lu";
 import clsx from "clsx";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import styles from "./FeatureSection.module.scss";
 import { WelcomeFeatureItem, WelcomeFeatureSlide } from "../../types";
 
 export interface FeatureSectionProps {
   slide: WelcomeFeatureSlide;
   onClose: () => void;
+  onCtaClick: () => void;
   isNavigatingForward: boolean;
 }
 
-const FeatureSection: React.FC<FeatureSectionProps> = ({ slide, onClose }) => {
+const FeatureSection: React.FC<FeatureSectionProps> = ({
+  slide,
+  onClose,
+  onCtaClick,
+}) => {
   return (
     <div className={styles.section}>
       <div
@@ -24,6 +30,7 @@ const FeatureSection: React.FC<FeatureSectionProps> = ({ slide, onClose }) => {
             alt=""
             aria-hidden="true"
             className={styles.bgImage}
+            draggable={false}
           />
         )}
 
@@ -43,6 +50,20 @@ const FeatureSection: React.FC<FeatureSectionProps> = ({ slide, onClose }) => {
       <div className={styles.content}>
         <h2 className={styles.title}>{slide.title}</h2>
         <p className={styles.description}>{slide.description}</p>
+
+        {slide.cta && (
+          <ButtonLink
+            to={slide.cta.to}
+            onClick={onCtaClick}
+            variant="ghost"
+            scheme="primary"
+            size="sm"
+            rightIcon={LuArrowRight}
+            className={styles.cta}
+          >
+            {slide.cta.label}
+          </ButtonLink>
+        )}
 
         <div
           className={clsx(

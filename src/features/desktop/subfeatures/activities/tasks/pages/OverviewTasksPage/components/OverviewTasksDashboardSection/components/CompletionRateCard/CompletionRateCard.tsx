@@ -3,6 +3,7 @@ import classNames from "classnames";
 import styles from "./CompletionRateCard.module.scss";
 import { LuTrendingUp, LuTrendingDown } from "react-icons/lu";
 import { AreaChart, Area, XAxis, ResponsiveContainer, Tooltip } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import ChartPointTooltip from "@/shared/components/overlay/tooltip/ChartPointTooltip";
 import { CompletionHistoryPoint } from "@/features/tasks/types/task-overview-summary.types";
 
@@ -54,11 +55,11 @@ const CompletionRateCard: React.FC<CompletionRateCardProps> = ({
             />
             <Tooltip
               cursor={{ stroke: "#C81E2C", strokeOpacity: 0.3 }}
-              content={({ active, payload }) => {
+              content={<FloatingChartTooltip content={({ active, payload }) => {
                 const point = payload?.[0]?.payload as CompletionHistoryPoint | undefined;
                 if (!active || !point) return null;
                 return <ChartPointTooltip value={`${point.value}% concluídas`} label={point.label} />;
-              }}
+              }} />}
             />
             <Area
               type="monotone"

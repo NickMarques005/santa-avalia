@@ -4,7 +4,7 @@ import PageSectionCard from "@/shared/components/composition/section/PageSection
 import type { PostEventParticipation } from "@/features/events/types/event.postEvent.types";
 import { PARTICIPATION_STATUS, formatScore } from "../../helpers/postEventDisplay.helper";
 import PostEventPill from "../PostEventPill";
-import PostEventProjectAvatar from "../PostEventProjectAvatar";
+import ProjectCoverAvatar from "@/shared/components/display/ranking/ProjectCoverAvatar";
 import styles from "./PostEventParticipationSection.module.scss";
 
 interface PostEventParticipationSectionProps {
@@ -47,7 +47,7 @@ const PostEventParticipationSection: React.FC<PostEventParticipationSectionProps
               onClick={() => onOpenEvaluation(item.evaluationId)}
             >
               <div className={styles.top}>
-                <PostEventProjectAvatar image={item.projectImage} />
+                <ProjectCoverAvatar image={item.projectImage} />
                 <div className={styles.names}>
                   <strong title={item.projectName}>{item.projectName}</strong>
                   <span>{item.disciplineName ?? "Projeto"}</span>

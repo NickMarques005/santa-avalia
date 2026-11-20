@@ -26,8 +26,16 @@ import {
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { buildEventEvaluationsPath } from "@/features/evaluations/helpers/eventEvaluationsPath.helper";
+import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
+import { presentationPath } from "@/features/presentations/constants/presentationPaths";
+import { getPresentationStatusDisplay } from "@/features/presentations/helpers/presentationStatusDisplay";
+import { FaPersonChalkboard } from "react-icons/fa6";
 
-const FINAL_STATUSES: EvaluationStatusPopoverProps["status"][] = ["completed", "not_evaluated", "no_show"];
+const FINAL_STATUSES: EvaluationStatusPopoverProps["status"][] = [
+  "completed",
+  "not_evaluated",
+  "no_show",
+];
 
 const EvaluationStatusPopover: React.FC<EvaluationStatusPopoverProps> = ({
   status,
@@ -39,7 +47,10 @@ const EvaluationStatusPopover: React.FC<EvaluationStatusPopoverProps> = ({
   showTimer = false,
 }) => {
   const { isTabletDown } = useResponsive();
-  const { evaluation, occurrence, event } = bundle;
+  const { evaluation, occurrence, event, presentation } = bundle;
+  const presentationStatus = presentation
+    ? getPresentationStatusDisplay(presentation)
+    : null;
   const statusEntry = EVALUATION_RESOURCE_STATUS[status];
   const badgeSize = isTabletDown ? "sm" : "md";
   const evaluator = bundle.assignedEvaluators.find(
@@ -105,7 +116,9 @@ const EvaluationStatusPopover: React.FC<EvaluationStatusPopoverProps> = ({
               <ProfileAvatar
                 avatarImage={evaluator.avatarUrl}
                 size={40}
-                backgroundColor={getThemeColor(bundle.form.theme?.color ?? "blue")}
+                backgroundColor={getThemeColor(
+                  bundle.form.theme?.color ?? "blue",
+                )}
               />
               <div className={styles.evaluatorInfo}>
                 <span className={styles.evaluatorName} title={evaluator.name}>
@@ -121,50 +134,67 @@ const EvaluationStatusPopover: React.FC<EvaluationStatusPopoverProps> = ({
           </section>
         )}
 
-        <section className={styles.section}>
-          <span className={styles.sectionLabel}>
-            <LuRepeat size={13} /> Rotina
-          </span>
-
-          {occurrence ? (
-            <div className={styles.routineCard}>
-              <span className={styles.routineTitle}>
-                {occurrence.meta?.title ?? "Sessão de avaliação"}
-              </span>
-              <span className={styles.routineMeta}>
-                <LuClock size={12} />
-                {formatDateLongLabel(occurrence.startsAt)} ·{" "}
-                {formatHourFromISOString(occurrence.startsAt)} –{" "}
-                {formatHourFromISOString(occurrence.endsAt)}
-              </span>
-              {occurrence.meta?.location && (
-                <span className={styles.routineMeta}>
-                  <LuMapPin size={12} />
-                  {occurrence.meta.location}
-                </span>
-              )}
-              {occurrence.meta?.isVirtual && (
-                <span className={styles.routineTag}>
-                  <LuVideo size={12} /> Sessão remota
-                </span>
-              )}
-            </div>
-          ) : event ? (
-            <div className={styles.routineCard}>
-              <span className={styles.routineTitle}>Janela do evento</span>
-              <span className={styles.routineMeta}>
-                <LuClock size={12} />
-                {formatDateLongLabel(event.startsAt)} ·{" "}
-                {formatHourFromISOString(event.startsAt)} –{" "}
-                {formatHourFromISOString(event.effectiveEndAt)}
-              </span>
-            </div>
-          ) : (
-            <span className={styles.emptyText}>
-              Nenhuma sessão vinculada a esta avaliação.
+        {/* Apresentação não tem rotina/sessões: mostra a própria apresentação. */}
+        {presentation && presentationStatus ? (
+          <section className={styles.section}>
+            <span className={styles.sectionLabel}>
+              <FaPersonChalkboard size={13} /> Apresentação
             </span>
-          )}
-        </section>
+            <div className={styles.routineCard}>
+              <span className={styles.routineTitle}>{presentation.name}</span>
+              <EventResourceStatusBadge
+                label={presentationStatus.label}
+                icon={presentationStatus.icon}
+                variant={presentationStatus.variant}
+              />
+            </div>
+          </section>
+        ) : (
+          <section className={styles.section}>
+            <span className={styles.sectionLabel}>
+              <LuRepeat size={13} /> Rotina
+            </span>
+
+            {occurrence ? (
+              <div className={styles.routineCard}>
+                <span className={styles.routineTitle}>
+                  {occurrence.meta?.title ?? "Sessão de avaliação"}
+                </span>
+                <span className={styles.routineMeta}>
+                  <LuClock size={12} />
+                  {formatDateLongLabel(occurrence.startsAt)} ·{" "}
+                  {formatHourFromISOString(occurrence.startsAt)} –{" "}
+                  {formatHourFromISOString(occurrence.endsAt)}
+                </span>
+                {occurrence.meta?.location && (
+                  <span className={styles.routineMeta}>
+                    <LuMapPin size={12} />
+                    {occurrence.meta.location}
+                  </span>
+                )}
+                {occurrence.meta?.isVirtual && (
+                  <span className={styles.routineTag}>
+                    <LuVideo size={12} /> Sessão remota
+                  </span>
+                )}
+              </div>
+            ) : event ? (
+              <div className={styles.routineCard}>
+                <span className={styles.routineTitle}>Janela do evento</span>
+                <span className={styles.routineMeta}>
+                  <LuClock size={12} />
+                  {formatDateLongLabel(event.startsAt)} ·{" "}
+                  {formatHourFromISOString(event.startsAt)} –{" "}
+                  {formatHourFromISOString(event.effectiveEndAt)}
+                </span>
+              </div>
+            ) : (
+              <span className={styles.emptyText}>
+                Nenhuma sessão vinculada a esta avaliação.
+              </span>
+            )}
+          </section>
+        )}
 
         {showTimer && !isFinalStatus && (
           <EvaluationStatusPopoverTimerSection
@@ -175,6 +205,20 @@ const EvaluationStatusPopover: React.FC<EvaluationStatusPopoverProps> = ({
       </div>
 
       {/* Fora do .body: o link fica fixo embaixo, sem rolar junto com o conteúdo. */}
+      {presentation && (
+        <div className={styles.footer}>
+          <ButtonLink
+            to={presentationPath(presentation.id)}
+            variant="outline"
+            scheme="neutral"
+            size="sm"
+            leftIcon={FaPersonChalkboard}
+            rightIcon={LuArrowRight}
+          >
+            Ver apresentação
+          </ButtonLink>
+        </div>
+      )}
       {event && (
         <div className={styles.footer}>
           <ButtonLink
@@ -185,7 +229,9 @@ const EvaluationStatusPopover: React.FC<EvaluationStatusPopoverProps> = ({
             leftIcon={LuClipboardList}
             rightIcon={LuArrowRight}
           >
-            {bundle.viewer.isEvaluator ? "Minhas avaliações do evento" : "Avaliações do evento"}
+            {bundle.viewer.isEvaluator
+              ? "Minhas avaliações do evento"
+              : "Avaliações do evento"}
           </ButtonLink>
         </div>
       )}

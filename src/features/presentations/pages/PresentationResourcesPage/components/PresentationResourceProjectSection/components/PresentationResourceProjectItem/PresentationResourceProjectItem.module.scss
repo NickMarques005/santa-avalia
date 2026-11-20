@@ -82,54 +82,6 @@
   border-top: 1px dashed #ece7e8;
 }
 
-.formChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.6rem;
-  font-size: 0.78rem;
-  color: #374151;
-  background: #f4f1f2;
-  border-radius: 999px;
-}
-
-// Versão da biblioteca mudou depois do vínculo.
-.formChipOutdated {
-  color: #92400e;
-  background: #fef3c7;
-}
-
-.chipSync {
-  display: inline-flex;
-  padding: 0;
-  color: #b45309;
-  cursor: pointer;
-  background: none;
-  border: none;
-
-  &:hover:not(:disabled) {
-    color: #78350f;
-  }
-
-  &:disabled {
-    cursor: default;
-    opacity: 0.5;
-  }
-}
-
-.chipRemove {
-  display: inline-flex;
-  padding: 0;
-  color: #6b7280;
-  cursor: pointer;
-  background: none;
-  border: none;
-
-  &:hover {
-    color: #b91c1c;
-  }
-}
-
 @include is-mobile-large-down {
   .project {
     gap: 0.55rem;

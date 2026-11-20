@@ -1,7 +1,8 @@
 import { TabOption } from "@/shared/types/components/tab.types";
 import { LuCalendar, LuClock } from "react-icons/lu";
 import { SiGoogleforms } from "react-icons/si";
-export type FormSelectionTabType = "recent" | "events" | "google";
+import { TbCube } from "react-icons/tb";
+export type FormSelectionTabType = "recent" | "events" | "templates" | "google";
 
 export const formSelectionTabOptions: TabOption<FormSelectionTabType>[] = [
   {
@@ -13,6 +14,11 @@ export const formSelectionTabOptions: TabOption<FormSelectionTabType>[] = [
     label: "Eventos",
     value: "events",
     icon: LuCalendar,
+  },
+  {
+    label: "Templates",
+    value: "templates",
+    icon: TbCube,
   },
   {
     label: "Google Forms",

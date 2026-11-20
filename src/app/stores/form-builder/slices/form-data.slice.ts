@@ -76,7 +76,6 @@ export const createFormDataSlice: StateCreator<
 
     titleDebounceTimer = setTimeout(() => {
       recordHistory(get(), "updateTitle", [title], undefined);
-      console.log("[updateTitle] 📝 Gravado no histórico após debounce");
     }, DEBOUNCE_DELAY);
   },
 
@@ -112,7 +111,6 @@ export const createFormDataSlice: StateCreator<
 
     descriptionDebounceTimer = setTimeout(() => {
       recordHistory(get(), "updateDescription", [description], undefined);
-      console.log("[updateDescription] 📝 Gravado no histórico após debounce");
     }, DEBOUNCE_DELAY);
   },
 
@@ -153,7 +151,6 @@ export const createFormDataSlice: StateCreator<
 
     headerTitleDebounceTimer = setTimeout(() => {
       recordHistory(get(), "updateHeaderTitle", [title], undefined);
-      console.log("[updateHeaderTitle] 📝 Gravado no histórico após debounce");
     }, DEBOUNCE_DELAY);
   },
 
@@ -194,7 +191,6 @@ export const createFormDataSlice: StateCreator<
 
     headerDescriptionDebounceTimer = setTimeout(() => {
       recordHistory(get(), "updateHeaderDescription", [description], undefined);
-      console.log("[updateHeaderDescription] 📝 Gravado no histórico após debounce");
     }, DEBOUNCE_DELAY);
   },
 
@@ -341,12 +337,18 @@ export const createFormDataSlice: StateCreator<
   // edição de conteúdo do usuário), mas marca dirty e dispara o autosave
   // REST direto, já que não passa por `recordHistory`.
   setFormSnapshot: function (
-    snapshot: { url: string; imageId: string | null; contentHash?: string | null } | null,
+    snapshot: { url: string; imageId: string | null; contentHash?: string | null; sourceHash?: string | null } | null,
+    options?: { silent?: boolean },
   ) {
     const currentForm = get().formData;
 
     if (!currentForm) {
       console.warn("Tentando definir snapshot sem formulário carregado");
+      return;
+    }
+
+    if (options?.silent) {
+      set((state) => ({ ...state, formData: { ...currentForm, formSnapshot: snapshot } }));
       return;
     }
 

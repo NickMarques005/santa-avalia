@@ -14,6 +14,7 @@ Traz os dados do projeto (integrantes, disciplinas), a **nota final** e o percen
 - **Desvio padrão:** quanto os avaliadores divergiram entre si; exige 2 ou mais avaliações válidas.
 - **Outliers:** avaliações que passaram do limite de divergência configurado no evento. Só sinaliza; quem decide descartar é o organizador.
 - **Feedbacks consolidados:** comentários gerais dos avaliadores, sem os de avaliações descartadas.
+- **Tempo de avaliação:** o que o cronômetro marcou em cada avaliação válida, com a média e o que passou do tempo sugerido.
 - **Comparação com a média do evento:** a nota do projeto ao lado da média do evento e da média de cada uma de suas disciplinas.
 - **Sinalização de atenção:** formulários em que a nota ficou abaixo da nota de referência definida no formulário.
 - **Gráfico de notas:** aproveitamento por critério; no Word e no Excel vira tabela com barras.

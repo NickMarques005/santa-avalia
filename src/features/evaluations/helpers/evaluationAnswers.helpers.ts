@@ -2,6 +2,7 @@ import { FormResponses, FormScoringData } from "@/features/form/types/form.respo
 import { FormSection } from "@/features/form/types/form.types";
 import { isFormQuestion } from "@/features/form/types/form-content.types";
 import { EvaluationAnswer } from "@/features/evaluations/types/evaluation.types";
+import { isEmptyAnswer } from "@/shared/lib/validation/question-answer-validation";
 
 // Converte EvaluationAnswer[] (formato persistido, RDN-4 §2.1.1) pro par
 // responses/scoringData que ResponseFormProviderGroup consome como estado
@@ -24,8 +25,6 @@ export function evaluationAnswersToScoringData(answers: EvaluationAnswer[]): For
   return scoringData;
 }
 
-const isEmptyResponse = (value: unknown): boolean => value === undefined || value === null || value === "";
-
 // Caminho inverso — usado no autosave/submit pra montar EvaluationAnswer[] a
 // partir do estado vivo do form (responses/scoringData), espelhando 1:1 o
 // formato que o FormResponseRenderer produz, sem camada de mapeamento
@@ -46,7 +45,7 @@ export function formResponsesToEvaluationAnswers(
     for (const content of section.content) {
       if (!isFormQuestion(content)) continue;
       const value = responses[content.id];
-      if (isEmptyResponse(value)) {
+      if (isEmptyAnswer(value)) {
         if (knownAnsweredIds?.has(content.id)) {
           answers.push({ questionId: content.id, sectionId: section.id, questionType: content.questionType, answer: null });
         }
@@ -66,5 +65,5 @@ export function formResponsesToEvaluationAnswers(
 
 // Ids das perguntas com resposta de verdade num conjunto de respostas (base do `knownAnsweredIds` da próxima chamada).
 export function answeredQuestionIds(answers: EvaluationAnswer[]): Set<string> {
-  return new Set(answers.filter((answer) => !isEmptyResponse(answer.answer)).map((answer) => answer.questionId));
+  return new Set(answers.filter((answer) => !isEmptyAnswer(answer.answer)).map((answer) => answer.questionId));
 }

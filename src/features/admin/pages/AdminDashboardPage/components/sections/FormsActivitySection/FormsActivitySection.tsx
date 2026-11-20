@@ -1,6 +1,7 @@
 import React from "react";
 import { LuFileText, LuTrendingUp, LuTrendingDown } from "react-icons/lu";
 import { AreaChart, Area, ResponsiveContainer, Tooltip } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import styles from "./FormsActivitySection.module.scss";
 import { useFormsActivityBehavior } from "../../../hooks/useFormsActivityBehavior";
 
@@ -111,7 +112,7 @@ const FormsActivitySection: React.FC = () => {
                     />
                   </linearGradient>
                 </defs>
-                <Tooltip content={<SparkTooltip />} />
+                <Tooltip content={<FloatingChartTooltip content={<SparkTooltip />} />} />
                 <Area
                   type="monotone"
                   dataKey="responses"

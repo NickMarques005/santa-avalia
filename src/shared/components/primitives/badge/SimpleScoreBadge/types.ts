@@ -1,6 +1,5 @@
 export type ScoreBadgeVariant = "success" | "warning" | "danger" | "neutral";
 export interface SimpleScoreBadgeProps {
-  icon?: ReactNode; // Nome do ícone (opcional, pode ser inferido pelo percentual)
   /** Pontuação obtida (ex: 7.5) */
   earnedPoints: number;
   /** Pontuação mínima (ex: 5) */

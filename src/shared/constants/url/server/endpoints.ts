@@ -133,6 +133,8 @@ export const NOTIFICATION_ENDPOINTS = {
   UNREAD_COUNT: "notifications/unread-count",
   EVENT_PROGRESS_UNSEEN: "notifications/event-progress/unseen",
   EVENT_PROGRESS_SEEN: "notifications/event-progress/seen",
+  // Avisos que viram popup (apresentação começou/encerrou, resultados, cargo) — visto via MARK_BATCH_READ.
+  POPUPS_UNSEEN: "notifications/popups/unseen",
   // Web Push (FCM)
   PUSH_DEVICES: "notifications/push/devices",
   PUSH_DEVICE: (id: string) => `notifications/push/devices/${id}`,
@@ -145,8 +147,6 @@ export const REQUEST_ENDPOINTS = {
   LIST_MY: "requests/my",
   CREATE_ROLE_CHANGE: "requests/role-change",
   REQUEST_ACCOUNT_VALIDATION: "requests/account-validation",
-  CREATE_EVENT_ACCESS: "requests/event-access",
-  CREATE_PROJECT_EVALUATION: "requests/project-evaluation",
 };
 
 export const EVENT_ENDPOINTS = {
@@ -262,11 +262,12 @@ export const FORM_ENDPOINTS = {
   // GET — URL assinada de reprodução de um vídeo (definitivo) do form; `videoFile` = "<uuid>.mp4|mov"
   VIDEO_URL: (eventId: string, id: string, videoFile: string) => `events/${eventId}/forms/${id}/videos/${videoFile}/url`,
   UPDATE: (eventId: string, id: string) => `events/${eventId}/forms/${id}`,
-  // Revisão do form PUBLICADO (edição durante o evento): GET rascunho · POST abrir · PATCH pontuação/config · DELETE descartar
-  REVISION: (eventId: string, id: string) => `events/${eventId}/forms/${id}/revision`,
-  REVISION_DIFF: (eventId: string, id: string) => `events/${eventId}/forms/${id}/revision/diff`, // GET
-  REVISION_PAUSE_PREVIEW: (eventId: string, id: string) => `events/${eventId}/forms/${id}/revision/pause-preview`, // GET
-  REVISION_PUBLISH: (eventId: string, id: string) => `events/${eventId}/forms/${id}/revision/publish`, // POST
+  // Revisão do form PUBLICADO: GET rascunho · POST abrir · PATCH rascunho · DELETE descartar.
+  // `eventId` null = form da biblioteca (`forms/:id/revision`, sem pausa).
+  REVISION: (eventId: string | null, id: string) => `${eventId ? `events/${eventId}/` : ""}forms/${id}/revision`,
+  REVISION_DIFF: (eventId: string | null, id: string) => `${eventId ? `events/${eventId}/` : ""}forms/${id}/revision/diff`, // GET
+  REVISION_PAUSE_PREVIEW: (eventId: string, id: string) => `events/${eventId}/forms/${id}/revision/pause-preview`, // GET (só evento)
+  REVISION_PUBLISH: (eventId: string | null, id: string) => `${eventId ? `events/${eventId}/` : ""}forms/${id}/revision/publish`, // POST
   DELETE: (eventId: string, id: string) => `events/${eventId}/forms/${id}`,
   DUPLICATE: (eventId: string, id: string) =>
     `events/${eventId}/forms/${id}/duplicate`, // POST
@@ -308,9 +309,10 @@ export const MY_FORM_ENDPOINTS = {
   IMPORT_ITEMS: "forms/import-items", // GET ?ids=a,b,c — só {id,title,type,sections} dos forms (sem settings/theme/etc), para a sidebar de Importar Questões
   GET_FORMS_OVERVIEW: "forms/overview", // GET — painel da FormsOverviewPage ("Meus Formulários"): KPIs, barra de status e atenção; escopado ao usuário autenticado, independente de aba selecionada
   GET_BUILDER_STATS: "forms/builder-stats", // GET — banner do Form Builder overview; buildingNowCount vem de presença de socket (form:join/form:leave)
+  GET_FORMS_PRESENCE: "forms/presence", // GET ?ids=a,b — { [formId]: actors[] } (quem está editando agora)
+  GET_FORMS_EDITING_NOW: "forms/presence/editing-now", // GET — forms que o usuário editou com outras pessoas editando agora
   CREATE: "forms", // POST — cria type:"single"
   USE_TEMPLATE: (templateId: string) => `forms/from-template/${templateId}`, // POST { title? } — já existe no backend (form.routes.ts)
-  APPLY_TEMPLATE: (id: string, templateId: string) => `forms/${id}/apply-template/${templateId}`, // POST — sobrescreve um form single já existente (em draft) com o template
   GET_BY_ID: (id: string) => `forms/${id}`,
   UPDATE: (id: string) => `forms/${id}`,
   DELETE: (id: string) => `forms/${id}`,
@@ -322,12 +324,7 @@ export const MY_FORM_ENDPOINTS = {
   DUPLICATE_FROM: (id: string) => `forms/${id}/duplicate-into-mine`, // POST — duplicar form visível de outro dono pra biblioteca própria
   SAVE_AS_TEMPLATE: (id: string) => `forms/${id}/save-as-template`, // POST — já confirmado existente (RDN-3B §4), reaproveitado aqui
   ATTACH_TO_EVENTS: (id: string) => `forms/${id}/attach-to-events`, // POST { eventIds } — vínculo em lote a evento(s)
-  // Colaboradores ativos — pedido ao backend em
-  // progress/RDN-3M-form-builder-backend-requests.md (Tarefa 3, Fase 3 de
-  // colaboração), ainda não implementado no servidor.
-  COLLABORATORS: (id: string) => `forms/${id}/collaborators`, // GET
-  // Link de visualização somente-leitura (só `type:"single"`) — contrato
-  // fechado em RDN-3M §6, ainda não implementado no servidor.
+  // Link de visualização somente-leitura (só `type:"single"`).
   CREATE_VIEW_LINK: (id: string) => `forms/${id}/view-link`, // POST — get-or-create
   REGENERATE_VIEW_LINK: (id: string) => `forms/${id}/view-link/regenerate`, // POST
   REVOKE_VIEW_LINK: (id: string) => `forms/${id}/view-link`, // DELETE
@@ -364,6 +361,7 @@ export const GOOGLE_FORMS_ENDPOINTS = {
 export const PROJECT_ENDPOINTS = {
   LIST: (eventId: string) => `events/${eventId}/projects`,
   CREATE: (eventId: string) => `events/${eventId}/projects`,
+  IMPORT: (eventId: string) => `events/${eventId}/projects/batch`, // POST { items } — importação CSV
   GET_BY_ID: (eventId: string, id: string) => `events/${eventId}/projects/${id}`,
   UPDATE: (eventId: string, id: string) => `events/${eventId}/projects/${id}`,
   DELETE: (eventId: string, id: string) => `events/${eventId}/projects/${id}`,
@@ -494,6 +492,8 @@ export const EVALUATION_ENDPOINTS = {
   LIST_BY_EVENT: (eventId: string) => `events/${eventId}/evaluations`,
   // GET — bundle da tela de avaliar (avaliação + formulário + evento + projeto + vínculo + sessão + equipe + `edit`).
   DETAIL: (id: string) => `evaluations/${id}/detail`,
+  // PATCH { action: start|pause|reset } — cronômetro da avaliação de evento ("Tempo por avaliação").
+  EVENT_TIMER: (eventId: string, id: string) => `events/${eventId}/evaluations/${id}/timer`,
   UPDATE: (id: string) => `evaluations/${id}`, // PATCH — autosave incremental { answers?, generalFeedback? }
   // Anexos das questões file_upload (só imagem JPG/PNG/WebP e PDF, até 10 MB): POST multipart { file, questionId } → anexo;
   // DELETE; GET .../url?inline=1 → { url (assinada, 60 s), name, mimeType, inline } — só imagem abre inline.
@@ -548,6 +548,7 @@ export const TEMPLATE_FORM_ENDPOINTS = {
   UPDATE: (id: string) => `templates/forms/${id}`, // PATCH
   SET_VISIBILITY: (id: string) => `templates/forms/${id}/visibility`, // PATCH { visibility: "shared"|"global" }
   INCREMENT_USAGE: (id: string) => `templates/forms/${id}/increment-usage`, // POST
+  IMPORT_ITEMS: "templates/forms/import-items", // GET ?ids=a,b — só {id,title,sections}, para a aba Templates do Importar Questões
   ARCHIVE: (id: string) => `templates/forms/${id}/archive`, // POST
   UNARCHIVE: (id: string) => `templates/forms/${id}/unarchive`, // POST
   DUPLICATE: (id: string) => `templates/forms/${id}/duplicate`, // POST
@@ -576,6 +577,7 @@ export const REPORT_ENDPOINTS = {
   GENERATE: "reports/generate", // POST
   LIST: "reports", // GET (persistidos, paginado)
   COUNTS: "reports/counts", // GET (totais por tipo/formato/origem do mesmo escopo da lista)
+  CATALOG: "reports/catalog", // GET (tipos e peças por contexto — evento × apresentação)
   STATUS: (reportId: string) => `reports/${reportId}/status`, // GET
   PREVIEW: (reportId: string) => `reports/${reportId}/preview`, // GET -> { content } (conteúdo que originou o arquivo; null em relatórios antigos)
   DOWNLOAD: (reportId: string) => `reports/${reportId}/download`, // GET -> signed URL
@@ -651,30 +653,57 @@ export const PUBLIC_PROJECT_ENDPOINTS = {
 export const PRESENTATION_ENDPOINTS = {
   CREATE: "presentations", // POST
   MY: "presentations/me", // GET ?search&status&page&limit
+  MY_HOME: "presentations/me/home", // GET — seção do Home (ao vivo, ações, próxima, recentes, último resultado)
   FORM_USAGE: (formId: string) => `presentations/form-usage/${formId}`, // GET — apresentações que usam cópias do form
   DETAIL: (id: string) => `presentations/${id}`, // GET | PATCH | DELETE
   START: (id: string) => `presentations/${id}/start`, // PATCH
   FINISH: (id: string) => `presentations/${id}/finish`, // PATCH
+  CANCEL: (id: string) => `presentations/${id}/cancel`, // PATCH — volta p/ rascunho e apaga as avaliações
   TURN: (id: string) => `presentations/${id}/turn`, // PATCH { action: "release", projectId } | { action: "end" }
   PARTICIPANTS: (id: string) => `presentations/${id}/participants`, // POST { userIds }
-  EVALUATIONS: (id: string) => `presentations/${id}/evaluations`, // GET (gestão: todas; participante: as próprias)
+  EVALUATIONS: (id: string) => `presentations/${id}/evaluations`, // GET (gestão: todas; participante: as próprias) | ?scope=mine&filter&page&limit
+  EVALUATIONS_PROGRESS: (id: string) => `presentations/${id}/evaluations/progress`, // GET ?sort=order|least&page&limit (gestão, por projeto)
   RESULTS: (id: string) => `presentations/${id}/results`, // GET (gestão: parcial ao vivo; participante: depois de encerrada)
   RESULTS_EXPORT: (id: string) => `presentations/${id}/results/export`, // GET -> .xlsx (só gestão)
   PARTICIPANT: (id: string, userId: string) => `presentations/${id}/participants/${userId}`, // DELETE
   PROJECTS: (id: string) => `presentations/${id}/projects`, // GET | POST
+  PROJECTS_IMPORT: (id: string) => `presentations/${id}/projects/batch`, // POST { items } — importação CSV
   PROJECT: (id: string, projectId: string) => `presentations/${id}/projects/${projectId}`, // PATCH | DELETE
-  PROJECT_TIMER: (id: string, projectId: string) => `presentations/${id}/projects/${projectId}/timer`, // PATCH { action: "start" | "pause" | "reset" }
+  EVALUATION_TIMER: (id: string, evaluationId: string) => `presentations/${id}/evaluations/${evaluationId}/timer`, // PATCH { action: "start" | "pause" | "reset" }
   PROJECT_FORMS: (id: string, projectId: string) => `presentations/${id}/projects/${projectId}/forms`, // POST { formId } (copia o form da biblioteca)
   PROJECT_FORM: (id: string, projectId: string, formId: string) =>
     `presentations/${id}/projects/${projectId}/forms/${formId}`, // DELETE
   DISCIPLINES_BATCH: (id: string) => `presentations/${id}/disciplines/batch`, // POST { items } (mesmo DTO do evento)
   DISCIPLINE: (id: string, disciplineId: string) => `presentations/${id}/disciplines/${disciplineId}`, // PATCH | DELETE
+  PROJECT_FORM_EVALUATORS: (id: string, projectId: string, formId: string) =>
+    `presentations/${id}/projects/${projectId}/forms/${formId}/evaluators`, // PUT { evaluatorIds } (vazio = aberto)
+  PROJECT_FORM_CLAIM: (id: string, projectId: string, formId: string) =>
+    `presentations/${id}/projects/${projectId}/forms/${formId}/claim`, // POST — pega um vínculo aberto
+  EVALUATION_CLAIM: (id: string, evaluationId: string) => `presentations/${id}/evaluations/${evaluationId}/claim`, // DELETE — desiste da vaga
+  EVALUATIONS_OPEN: (id: string) => `presentations/${id}/evaluations/open`, // GET ?page&limit — vínculos abertos
+  FORMS_LINK: (id: string) => `presentations/${id}/forms/link`, // POST { formId, projectIds? } — vincula a vários projetos (ausente = todos)
   FORMS_SYNC: (id: string) => `presentations/${id}/forms/sync`, // POST { formIds? } — atualiza cópias desatualizadas (rascunho)
   DISCIPLINE_PROJECTS: (id: string, disciplineId: string) => `presentations/${id}/disciplines/${disciplineId}/projects`, // PUT { projectIds }
 };
 
 export const PUBLIC_SEARCH_ENDPOINTS = {
   SEARCH: "public/search", // GET ?q&limit — eventos e projetos públicos (q >= 2 caracteres)
+};
+
+export const PUBLIC_CONTACT_ENDPOINTS = {
+  SEND: "public/contact", // POST { name, email, category, subject, message } — Ajuda → Contato (5/IP/hora)
+};
+
+// Home do app — tudo pessoal (recorte do usuário logado).
+export const HOME_ENDPOINTS = {
+  SUMMARY: "home/summary", // GET — eventos em andamento + números dos cards
+  // Gestão (somando os eventos com canManageEvaluations):
+  INSIGHT_EVENTS: "home/insights/events", // GET — opções do comparativo de médias
+  RECENTLY_EDITED: "home/insights/recently-edited", // GET
+  ACTIVE_EVALUATIONS: "home/insights/active-evaluations", // GET — { mode: active|recent, items }
+  EVENT_AVERAGES: "home/insights/averages", // GET ?eventIds=a,b (até 8)
+  OVERVIEW: "home/insights/overview", // GET — distribuição, status, ranking
+  SUBMISSIONS: "home/insights/submissions", // GET ?period=
 };
 
 export const SEARCH_ENDPOINTS = {

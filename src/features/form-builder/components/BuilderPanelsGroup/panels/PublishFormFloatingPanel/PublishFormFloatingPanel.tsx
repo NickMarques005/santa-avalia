@@ -47,13 +47,22 @@ const PublishFormFloatingPanel: React.FC<PublishFormFloatingPanelProps> = ({
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const isEventForm = formData?.type === "event";
-  const visibility: FormVisibility = formData?.settings?.visibility ?? "private";
+  const visibility: FormVisibility =
+    settings?.visibility ?? "private";
 
   const validation = useMemo(() => {
     if (!formData) {
-      return { isValid: false, errors: ["Formulário ainda não carregado."], warnings: [] };
+      return {
+        isValid: false,
+        errors: ["Formulário ainda não carregado."],
+        warnings: [],
+      };
     }
-    const effectiveForm = withEffectiveScoring(formData as Form, settings, scoringConfig);
+    const effectiveForm = withEffectiveScoring(
+      formData as Form,
+      settings,
+      scoringConfig,
+    );
     return validateFormForPublish(effectiveForm);
   }, [formData, settings, scoringConfig]);
 
@@ -78,11 +87,15 @@ const PublishFormFloatingPanel: React.FC<PublishFormFloatingPanelProps> = ({
       if (!result.isValid) {
         // Não deveria acontecer (botão já fica desabilitado quando inválido)
         // — mas se a validação mudar sob os pés do usuário, mostra o motivo.
-        setSubmitError(result.errors[0] ?? "Formulário inválido para publicação.");
+        setSubmitError(
+          result.errors[0] ?? "Formulário inválido para publicação.",
+        );
       }
     } catch (error) {
       const message = error instanceof Error ? error.message : "";
-      setSubmitError(message || "Não foi possível publicar o formulário. Tente novamente.");
+      setSubmitError(
+        message || "Não foi possível publicar o formulário. Tente novamente.",
+      );
     }
   }, [formId, validation.isValid, isPublishing, publishCurrentForm]);
 
@@ -135,7 +148,8 @@ const PublishFormFloatingPanel: React.FC<PublishFormFloatingPanelProps> = ({
           </DefaultSection>
 
           <DefaultSection title="Antes de publicar" icon={TbAlertCircle}>
-            {validation.errors.length === 0 && validation.warnings.length === 0 ? (
+            {validation.errors.length === 0 &&
+            validation.warnings.length === 0 ? (
               <p className={styles.readyMessage}>Tudo certo para publicar.</p>
             ) : (
               <ValidationControl

@@ -6,7 +6,7 @@ import SkeletonBox from "@/shared/components/feedback/skeleton/box/SkeletonBox";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
 import { useGetProfileDisciplines } from "@/features/profile/services/useProfileQueries.api";
-import { pluralize } from "@/features/profile/helpers/profile.helpers";
+import { formatCount } from "@/shared/utils/string/pluralize";
 import type { ProfileAboutSectionProps } from "./types";
 import styles from "./ProfileAboutSection.module.scss";
 
@@ -108,7 +108,7 @@ const ProfileAboutSection: React.FC<ProfileAboutSectionProps> = ({ username, abo
                   <li key={discipline.name} className={styles.chip}>
                     {discipline.name}
                     {discipline.eventCount > 1 && (
-                      <span className={styles.chipCount}>{pluralize(discipline.eventCount, "evento", "eventos")}</span>
+                      <span className={styles.chipCount}>{formatCount(discipline.eventCount, "evento", "eventos")}</span>
                     )}
                   </li>
                 ))}

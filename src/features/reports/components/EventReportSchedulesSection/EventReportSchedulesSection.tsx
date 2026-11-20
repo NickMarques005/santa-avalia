@@ -1,6 +1,6 @@
 import React from "react";
 import clsx from "clsx";
-import { LuCalendarClock, LuFlagTriangleRight, LuPause, LuPlay, LuTrash2 } from "react-icons/lu";
+import { LuFlagTriangleRight, LuPause, LuPlay, LuTrash2 } from "react-icons/lu";
 import styles from "./EventReportSchedulesSection.module.scss";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
@@ -19,15 +19,8 @@ interface EventReportSchedulesSectionProps {
 const formatDateTime = (iso?: string | null) =>
   iso ? new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "—";
 
-const describeWhen = (schedule: ReportSchedule): string => {
-  if (schedule.frequency === "on_event_complete") return "Ao encerrar o evento";
-  if (schedule.frequency === "once") return `Em ${formatDateTime(schedule.scheduledAt)}`;
-  return schedule.frequency;
-};
-
-// "Já executado" = agendamento pontual que já rodou (o backend o desliga sozinho depois da execução).
-const hasAlreadyRun = (schedule: ReportSchedule) =>
-  schedule.frequency === "once" && !!schedule.lastRunAt;
+// O evento só encerra uma vez: depois de rodar, o agendamento vira histórico (sem pausar/ativar).
+const hasAlreadyRun = (schedule: ReportSchedule) => !!schedule.lastRunAt;
 
 // Agendamentos do usuário logado para ESTE evento (`GET /reports/schedules?eventId=`): pausar/ativar e excluir.
 // Criar é pelo painel de relatório ("Agendar relatório").
@@ -80,20 +73,18 @@ const EventReportSchedulesSection: React.FC<EventReportSchedulesSectionProps> = 
                 REPORT_FORMAT_OPTIONS.find((option) => option.value === config.format)?.label ??
                 config.format;
               const done = hasAlreadyRun(schedule);
-              const WhenIcon =
-                schedule.frequency === "on_event_complete" ? LuFlagTriangleRight : LuCalendarClock;
               return (
                 <li
                   key={schedule.id}
                   className={clsx(styles.item, !schedule.enabled && styles.paused)}
                 >
-                  <WhenIcon size={18} className={styles.itemIcon} aria-hidden="true" />
+                  <LuFlagTriangleRight size={18} className={styles.itemIcon} aria-hidden="true" />
                   <div className={styles.itemBody}>
                     <span className={styles.itemTitle}>
                       {TYPE_CONFIG[config.type].label} · {formatLabel}
                     </span>
                     <span className={styles.itemMeta}>
-                      {describeWhen(schedule)}
+                      Ao encerrar o evento
                       {done
                         ? ` · gerado em ${formatDateTime(schedule.lastRunAt)}`
                         : schedule.enabled

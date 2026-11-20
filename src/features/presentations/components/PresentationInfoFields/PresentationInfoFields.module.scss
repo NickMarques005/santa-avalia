@@ -1,25 +1,5 @@
-.fields {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
 .dateField {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
   max-width: 280px;
-}
-
-.label {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #374151;
-}
-
-.hint {
-  font-size: 0.75rem;
-  color: #6b7280;
 }
 
 .topRow {
@@ -44,4 +24,8 @@
   .topFields {
     width: 100%;
   }
+}
+
+.pastDateAlert {
+  margin-top: 0.75rem;
 }

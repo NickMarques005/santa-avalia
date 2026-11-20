@@ -3,6 +3,7 @@ import styles from "./MainBottomNavigation.module.scss";
 import { MainBottomNavigationProps } from "./types";
 import { MenuTabKey } from "../../tab/MenuTabBar/types";
 import { RouteMap, useMenuTabNavigation } from "@/shared/hooks/navigation/tabs/useMenuTabNavigation";
+import useFloatingObstacle from "@/shared/hooks/ui/drag/useFloatingObstacle";
 
 export default function MainBottomNavigation<
   Key extends MenuTabKey = MenuTabKey,
@@ -38,8 +39,11 @@ export default function MainBottomNavigation<
     gridTemplateColumns: `repeat(${options.length}, 1fr)`,
   };
 
+  // Widgets flutuantes (DraggableFloating) desviam deste elemento.
+  const obstacleRef = useFloatingObstacle();
+
   return (
-    <div className="nav-bottom-fixed-wrapper">
+    <div ref={obstacleRef} className="nav-bottom-fixed-wrapper">
       <nav
         className={styles.bottomNav}
         style={gridStyle}

@@ -6,8 +6,6 @@ import { getAnswerValidationError, isEmptyAnswer } from "./question-answer-valid
 
 type QuestionContent = Extract<FormContent, { type: "question" }>;
 
-const isEmptyResponse = (response: unknown) => response === undefined || response === null || response === "";
-
 /**
  * Verifica se uma questão obrigatória tem resposta preenchida.
  * Retorna a mensagem de erro ou null se estiver ok.
@@ -56,7 +54,7 @@ export function getScoringError(
   if (!weight?.enabled || weight.scoringType !== "manual") return null;
 
   if (responses) {
-    if (isEmptyResponse(responses[content.id])) return null;
+    if (isEmptyAnswer(responses[content.id])) return null;
   }
 
   const label = content.question || "Questão sem título";
@@ -91,7 +89,7 @@ export function countQuestionProgress(
   const counted = required.length > 0 ? required : questions;
 
   return {
-    answered: counted.filter((question) => !isEmptyResponse(responses[question.id])).length,
+    answered: counted.filter((question) => !isEmptyAnswer(responses[question.id])).length,
     total: counted.length,
     onlyRequired: required.length > 0,
   };

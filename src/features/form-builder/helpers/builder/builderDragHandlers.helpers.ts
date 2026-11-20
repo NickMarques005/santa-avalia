@@ -15,12 +15,6 @@ import {
 import { parseBuilderDragId } from "./builderDnd.helpers";
 import { isOverCanvas } from "./builderDndCollisionDetection.helpers";
 
-const DEBUG = true;
-
-const dbg = (...args: unknown[]) => {
-  if (DEBUG) console.log("[DragHandlers]", ...args);
-};
-
 // DRAG START
 
 export const handleDragStartEvent = (
@@ -30,7 +24,6 @@ export const handleDragStartEvent = (
   const id = String(event.active.id);
   const parsed = parseBuilderDragId(id);
 
-  dbg("Drag Start:", id, parsed);
 
   if (!parsed) {
     return {
@@ -141,7 +134,6 @@ export const isDropOnTrashCan = (
     overData?.type === "trash-can" || overData?.cancelsDropOperation === true;
 
   if (isTrashCanId || isTrashCanData) {
-    dbg("🗑️ Drop detectado na LIXEIRA - cancelando operação");
     return true;
   }
 
@@ -170,18 +162,11 @@ export const validateCanvasBoundaries = (
   const pointerCoords = lastPointerCoords.current;
   const overCanvas = isOverCanvas(pointerCoords, canvasRect);
 
-  dbg("Canvas boundary check:", {
-    pointerCoords,
-    hasCanvasRect: !!canvasRect,
-    overCanvas,
-  });
 
   if (!overCanvas) {
-    dbg(" Drop FORA do canvas - cancelando operação");
     return false;
   }
 
-  dbg("Drop DENTRO do canvas - processando");
   return true;
 };
 
@@ -198,7 +183,6 @@ export const handleToolboxDrop = ({
     // Fallback: append ao final da última seção
     const lastSection = sections[sections.length - 1];
     if (lastSection) {
-      dbg("Toolbox - Fallback append to last section");
       onDropField(fieldType, lastSection.id);
     }
     return;
@@ -212,17 +196,8 @@ export const handleToolboxDrop = ({
   // DROP EM CONTENT
   if (overParsed.type === "content") {
     if (isAppendAfter) {
-      dbg("Toolbox - Append after content:", {
-        fieldType,
-        sectionId: overParsed.sectionId,
-      });
       onDropField(fieldType, overParsed.sectionId);
     } else {
-      dbg("Toolbox - Before content:", {
-        fieldType,
-        sectionId: overParsed.sectionId,
-        contentId: overParsed.contentId,
-      });
       onDropField(fieldType, overParsed.sectionId, overParsed.contentId);
     }
     return;
@@ -230,10 +205,6 @@ export const handleToolboxDrop = ({
 
   // DROP EM SECTION-EMPTY
   if (overParsed.type === "section-empty") {
-    dbg("Toolbox - Empty section:", {
-      fieldType,
-      sectionId: overParsed.sectionId,
-    });
     onDropField(fieldType, overParsed.sectionId);
     return;
   }
@@ -258,7 +229,6 @@ export const handleContentDrop = ({
     );
     if (currentSection) {
       const targetIndex = currentSection.content.length;
-      dbg("Content - Fallback append to current section");
       moveContent(activeParsed.sectionId, activeParsed.contentId, targetIndex);
     }
     return;
@@ -299,12 +269,6 @@ export const handleContentDrop = ({
           : overIndex + 1
         : overIndex;
 
-      dbg("Content - Same section:", {
-        contentId: activeParsed.contentId,
-        targetSectionId: overParsed.sectionId,
-        targetIndex,
-        isAppendAfter,
-      });
 
       moveContent(overParsed.sectionId, activeParsed.contentId, targetIndex);
     } else {
@@ -312,12 +276,6 @@ export const handleContentDrop = ({
       // outra seção), então "depois do item alvo" é sempre overIndex + 1.
       const targetIndex = isAppendAfter ? overIndex + 1 : overIndex;
 
-      dbg("Content - Cross section:", {
-        contentId: activeParsed.contentId,
-        targetSectionId: overParsed.sectionId,
-        targetIndex,
-        isAppendAfter,
-      });
 
       moveContentToSection(
         activeParsed.contentId,
@@ -330,10 +288,6 @@ export const handleContentDrop = ({
 
   // DROP EM SECTION-EMPTY
   if (overParsed.type === "section-empty") {
-    dbg("Content - Empty section:", {
-      contentId: activeParsed.contentId,
-      targetSectionId: overParsed.sectionId,
-    });
     moveContentToSection(activeParsed.contentId, overParsed.sectionId, 0);
     return;
   }
@@ -357,11 +311,6 @@ export const handleSectionReorder = ({
 
   if (oldIndex === -1 || newIndex === -1 || oldIndex === newIndex) return;
 
-  dbg("Section reorder:", {
-    sectionId: activeParsed.sectionId,
-    oldIndex,
-    newIndex,
-  });
 
   moveSection(activeParsed.sectionId, newIndex);
 };

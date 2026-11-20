@@ -55,6 +55,19 @@
   }
 }
 
+.hasVisual {
+  --visual-max: 130px;
+  grid-template-columns: auto minmax(0, 0.8fr);
+
+  @include is-tablet-down {
+    --visual-max: 96px;
+  }
+
+  @include is-mobile-large-down {
+    --visual-max: 56px;
+  }
+}
+
 .highlighted {
   background: linear-gradient(180deg, #fffbf2 0%, #fff7e6 100%);
   border-color: #fde3b0;
@@ -184,16 +197,19 @@
 .visual {
   grid-area: visual;
   align-self: center;
-  width: 130px;
+  justify-self: end;
+  width: 100%;
+  max-width: var(--visual-max);
+  min-width: 0;
   height: 52px;
+  // Sem isso o SVG do gráfico (largura em px) empurra a coluna e passa por cima do valor.
+  contain: inline-size;
 
   @include is-tablet-down {
-    width: 96px;
     height: 44px;
   }
 
   @include is-mobile-large-down {
-    width: 56px;
     height: 32px;
   }
 
@@ -205,18 +221,16 @@
 
 .ring {
   display: block;
-  width: 56px;
-  height: 56px;
+  width: min(56px, 100%);
+  height: auto;
   margin-left: auto;
 
   @include is-tablet-down {
-    width: 46px;
-    height: 46px;
+    width: min(46px, 100%);
   }
 
   @include is-mobile-large-down {
-    width: 32px;
-    height: 32px;
+    width: min(32px, 100%);
   }
 }
 

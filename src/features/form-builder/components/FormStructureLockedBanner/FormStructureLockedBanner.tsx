@@ -11,16 +11,31 @@ import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuil
 
 // Aviso do construtor quando o form está publicado/arquivado: seções, perguntas e pontuação ficam
 // somente leitura (o backend recusa e o servidor Yjs descarta edições). Explica o porquê e o caminho
-// para editar — despublicar (publicado) ou restaurar para rascunho (arquivado).
+// para editar — revisão (publicado), despublicar ou restaurar para rascunho (arquivado).
 const FormStructureLockedBanner: React.FC = () => {
   const { currentForm } = useCurrentBuildForm();
   const { handlePublish } = useBuilderMainMenu();
   const isArchived = currentForm?.status === "archived";
-  // Form de evento publicado: dá para corrigir durante o evento por uma REVISÃO (rascunho paralelo) sem despublicar.
-  const canRevise = currentForm?.type === "event" && currentForm.status === "published";
+  const isLibraryForm = currentForm?.type === "single";
+  // Publicado (evento ou biblioteca): corrige-se por uma REVISÃO (rascunho paralelo) sem despublicar.
+  const canRevise = (currentForm?.type === "event" || isLibraryForm) && currentForm?.status === "published";
   const [isRevisionOpen, setIsRevisionOpen] = useState(false);
   const canEditStructure = useFormBuilderStore((state) => state.ui.canEditStructure);
   useFormRevisionRemoteSync();
+
+  // Cópia usada numa apresentação: nunca é editada aqui — a apresentação puxa a versão nova do original.
+  if (currentForm?.type === "presentation") {
+    return (
+      <AlertMessage dismissible={false}
+        variant="info"
+        icon={LuLock}
+        compact
+        className={styles.banner}
+        title="Cópia da apresentação — somente leitura"
+        description="Este formulário é a cópia usada numa apresentação. Para mudar algo, edite o original na sua biblioteca e use Atualizar nos Recursos da apresentação (enquanto ela estiver em rascunho)."
+      />
+    );
+  }
 
   if (!canEditStructure) {
     return (
@@ -48,15 +63,17 @@ const FormStructureLockedBanner: React.FC = () => {
           <span>
             {isArchived
               ? "Seções, perguntas e pontuação não podem ser alteradas em um formulário arquivado. Restaure-o para rascunho para editar."
-              : canRevise
-                ? "Seções, perguntas e pontuação ficam congeladas enquanto o formulário está publicado. Para corrigir algo com o evento em andamento, abra uma revisão: você edita um rascunho e, ao publicar, as notas já enviadas são recalculadas."
-                : "Seções, perguntas e pontuação não podem ser alteradas enquanto o formulário está publicado, para não invalidar respostas e notas já registradas. Despublique-o para editar."}
+              : canRevise && isLibraryForm
+                ? "Seções, perguntas e pontuação ficam congeladas enquanto o formulário está publicado. Para corrigir algo, abra uma revisão: você edita um rascunho e o publicado segue igual até você publicar. As apresentações que usam este formulário passam a oferecer a versão nova em Atualizar."
+                : canRevise
+                  ? "Seções, perguntas e pontuação ficam congeladas enquanto o formulário está publicado. Para corrigir algo com o evento em andamento, abra uma revisão: você edita um rascunho e, ao publicar, as notas já enviadas são recalculadas."
+                  : "Seções, perguntas e pontuação não podem ser alteradas enquanto o formulário está publicado, para não invalidar respostas e notas já registradas. Despublique-o para editar."}
           </span>
           {!isArchived && (
             <div className={styles.actions}>
               {canRevise && (
                 <Button variant="filled" scheme="primary" size="sm" className={styles.infoButton} onClick={() => setIsRevisionOpen(true)}>
-                  Editar durante o evento
+                  {isLibraryForm ? "Revisar formulário" : "Editar durante o evento"}
                 </Button>
               )}
               <Button variant="outline" scheme="neutral" size="sm" onClick={handlePublish}>

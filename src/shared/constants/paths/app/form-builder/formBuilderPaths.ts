@@ -6,10 +6,7 @@ export const FormBuilderPaths = {
   ROOT,
   BUILD_FORM: "criar",
   FORM_RESULTS: "resultados",
-  // Link de visualização somente-leitura de forms `type:"single"` — ver
-  // `progress/rdns/RDN - prompt-single-form-view-link.md`. Rota/página
-  // ainda não implementada (Fase B em andamento); path reservado aqui pra
-  // já ficar correto quando a página for construída.
+  // Link de visualização somente-leitura de forms `type:"single"`.
   VIEW_BY_TOKEN: "ver",
 } as const;
 

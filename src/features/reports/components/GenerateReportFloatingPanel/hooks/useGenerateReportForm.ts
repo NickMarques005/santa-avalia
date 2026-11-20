@@ -1,49 +1,35 @@
 import { useCallback, useMemo, useState } from "react";
 import { REPORT_TYPE_ORIGIN } from "@/features/reports/constants/reportTypeVisuals";
+import { REPORT_CONTEXT_CONFIG } from "@/features/reports/constants/reportContext.constants";
 import { useReportConfigDraft } from "@/features/reports/hooks/useReportConfigDraft";
-import type {
-  EventReportAppearance,
-  ReportFilters,
-  ReportGenerateRequest,
-  ReportType,
-} from "@/features/reports/types/report.types";
+import { useReportTypeDefinition } from "@/features/reports/services/useReportCatalog.api";
+import type { ReportFilters, ReportGenerateRequest, ReportType } from "@/features/reports/types/report.types";
+import type { ReportOriginSource } from "@/features/reports/types/reportOrigin.types";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
 
 export const REPORT_TITLE_MAX_LENGTH = 120;
 
-// Espelha o título padrão do backend (generateReport.service) — só pra mostrar de placeholder.
-const TITLE_TYPE_LABEL: Record<ReportType, string> = {
-  evaluation: "avaliação",
-  project: "projeto",
-  event: "evento",
-  comparative: "comparativo",
-};
-
 export interface UseGenerateReportFormParams {
-  eventId: string;
-  eventName: string;
+  // Evento ou apresentação de onde o relatório sai (regras já resolvidas).
+  origin: ReportOriginSource;
   // Modelo aplicado (template salvo ou modelo pronto): pré-carrega tipo/formato/peças/agrupar/aparência.
   // Template salvo também manda `templateId` no request (o servidor conta o uso).
   preset?: ReportPreset;
   // RDN §5.1 — geração restrita do avaliador: só `evaluation`, sempre efêmera.
   restricted: boolean;
-  // EventSettings.reports.appearance — default do evento (RDN §7).
-  defaultAppearance?: EventReportAppearance;
 }
 
 // Estado do formulário do painel de geração (RDN §8 passo 1: type, filters,
 // format, blocks, appearance, persist). Fica num hook pra a prévia, o rodapé e
 // o agendamento lerem exatamente a mesma configuração. A parte que não depende
-// de evento (tipo/formato/peças/agrupar/aparência) vem de `useReportConfigDraft`,
+// da origem (tipo/formato/peças/agrupar/aparência) vem de `useReportConfigDraft`,
 // compartilhada com o painel de templates.
-export function useGenerateReportForm({
-  eventId,
-  eventName,
-  preset,
-  restricted,
-  defaultAppearance,
-}: UseGenerateReportFormParams) {
+export function useGenerateReportForm({ origin: source, preset: requestedPreset, restricted }: UseGenerateReportFormParams) {
+  const { defaultAppearance } = source;
+  // Modelo de outro contexto (ex.: template de apresentação aberto num evento) não se aplica: começa do zero.
+  const preset = requestedPreset && (requestedPreset.context ?? "event") === source.context ? requestedPreset : undefined;
   const draft = useReportConfigDraft({
+    context: source.context,
     initial: preset && {
       type: preset.type,
       format: preset.format,
@@ -63,7 +49,9 @@ export function useGenerateReportForm({
   const { type, setType: setDraftType } = draft;
   const persist = restricted ? false : persistChoice;
   const origin = REPORT_TYPE_ORIGIN[type];
-  const defaultTitle = `Relatório de ${TITLE_TYPE_LABEL[type]} — ${eventName}`;
+  // Mesmo título padrão do backend (catálogo) — só de placeholder.
+  const titleLabel = useReportTypeDefinition(source.context, type)?.titleLabel;
+  const defaultTitle = titleLabel ? `Relatório de ${titleLabel} — ${source.name}` : source.name;
 
   // Trocar o tipo invalida a origem escolhida (era uma avaliação/projeto do tipo anterior).
   const setType = useCallback(
@@ -92,13 +80,13 @@ export function useGenerateReportForm({
   // Configuração pronta pra POST /reports/generate (menos `persist`) — também
   // é o `reportConfig` do agendamento (RDN §9).
   const reportConfig = useMemo<Omit<ReportGenerateRequest, "persist">>(() => {
-    const filters: ReportFilters = { eventId };
-    if (type === "evaluation") filters.evaluationId = originId;
-    if (type === "project") filters.projectId = originId;
-    if (type === "comparative" && originId) filters.disciplineId = originId;
+    const filters: ReportFilters = { [REPORT_CONTEXT_CONFIG[source.context].originKey]: source.id };
+    if (origin.kind === "evaluation") filters.evaluationId = originId;
+    if (origin.kind === "project") filters.projectId = originId;
+    if (origin.kind === "discipline" && originId) filters.disciplineId = originId;
 
     return { ...draft.config, filters };
-  }, [eventId, type, originId, draft.config]);
+  }, [source.context, source.id, origin.kind, originId, draft.config]);
 
   const request = useMemo<ReportGenerateRequest>(
     () => ({
@@ -113,11 +101,12 @@ export function useGenerateReportForm({
   // `blocks: []` = só o conteúdo mandatório (resumo, e no comparativo o ranking) — o backend
   // distingue `[]` de "todas" desde a Fase 7, então desmarcar todas as peças é um pedido válido.
   const validationMessage = useMemo<string | null>(() => {
+    if (draft.isCatalogLoading) return "Carregando as opções do relatório…";
     if (origin.required && !originId) {
       return type === "evaluation" ? "Selecione a avaliação de origem." : "Selecione o projeto de origem.";
     }
     return null;
-  }, [origin.required, originId, type]);
+  }, [draft.isCatalogLoading, origin.required, originId, type]);
 
   return {
     ...draft,

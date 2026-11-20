@@ -12,7 +12,7 @@ As configurações definem como o evento se comporta: quem vê, quem entra, como
 
 Pessoas podem pedir para entrar, com aprovação opcional, limite de vagas e prazo (sem valor, não há restrição). A organização também pode adicionar membros diretamente.
 
-- A entrada por conta própria só existe **até a publicação**; depois, só por convite.
+- Depois da publicação, ninguém entra direto: o botão vira **Solicitar participação** e a organização aprova, mesmo que a aprovação esteja desligada. Isso vale enquanto as inscrições estiverem ativas e o evento não tiver terminado; para fechar de vez, desative as inscrições ou defina um prazo.
 - O prazo vale até o fim do dia escolhido (horário de Brasília).
 - O limite de vagas vale ao pedir entrada e ao aprovar um pedido; se o evento lotou, o pedido continua pendente. Convites e adições da organização ignoram o limite.
 
@@ -27,6 +27,7 @@ Cada pessoa escolhe o canal nas próprias preferências. O evento decide apenas 
 - **Resultado visível aos avaliadores**: com o evento encerrado, cada um vê nota e posição dos projetos que avaliou, nunca as notas de outros avaliadores.
 - **Nota consolidada**: média simples ou ponderada pelo peso de cada avaliador no vínculo.
 - **Avaliação discrepante**: sinaliza a que se afasta da nota consolidada em pelo menos o limite definido, a partir de 3 avaliações.
+- **Tempo por avaliação**: liga um cronômetro na tela de avaliar (em minutos; em branco, desligado). Pode ser mudado a qualquer momento, inclusive com o evento em andamento.
 
 ## Projetos e formulários
 

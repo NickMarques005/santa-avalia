@@ -9,6 +9,7 @@ import {
   ResponsiveContainer,
   TooltipProps,
 } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown/SelectDropdown";
 import { TIMELINE_PERIOD_OPTIONS } from "@/features/home/constants/timelinePeriodOptions";
@@ -190,7 +191,7 @@ const UserActivitySection: React.FC = () => {
                 tickLine={false}
               />
               <Tooltip
-                content={<ActivityTooltip />}
+                content={<FloatingChartTooltip content={<ActivityTooltip />} />}
                 cursor={{ fill: "rgba(37,99,235,0.04)" }}
               />
 

@@ -120,7 +120,6 @@ const BuilderQuestionFieldWrapper: React.FC<
   };
 
   const handleResizeInlineImage = (newWidth: number, newHeight: number) => {
-    console.log("Resize completo:", { newWidth, newHeight }); // Debug
     if (effectiveInlineImage)
       handleInlineImageChange({
         ...effectiveInlineImage,

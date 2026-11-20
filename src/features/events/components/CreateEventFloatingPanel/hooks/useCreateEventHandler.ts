@@ -160,7 +160,6 @@ export const useCreateEventHandler = ({
       });
     },
     (errors) => {
-      console.debug("[CreateEvent] RHF client errors:", errors);
 
       const firstErrorField = pickFirstInvalidFieldPath(errors);
       if (firstErrorField) {

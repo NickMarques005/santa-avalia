@@ -109,10 +109,6 @@ export const CreateEventFormProvider = forwardRef<
   const { isValid, isDirty } = useFormState({ control: methods.control });
 
   useEffect(() => {
-    console.debug("[CreateEventFormProvider] form validity changed:", {
-      isValid,
-      isDirty,
-    });
   }, [isValid, isDirty]);
 
   // membros adicionados localmente via UI (antes do submit)

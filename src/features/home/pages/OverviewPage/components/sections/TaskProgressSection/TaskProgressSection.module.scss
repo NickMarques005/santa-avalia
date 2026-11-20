@@ -38,11 +38,11 @@ $red-light: #fecaca;
     align-items: center;
     gap: 0.1rem;
     pointer-events: none;
-    padding-bottom: 0.3rem;
+    padding-bottom: 0;
 }
 
 .percent {
-    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-size: clamp(1.35rem, 1.7vw, 1.75rem);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.04em;
@@ -52,7 +52,7 @@ $red-light: #fecaca;
     background-clip: text;
 
     @include is-tablet-down {
-        font-size: clamp(1.8rem, 2vw, 2.2rem);
+        font-size: clamp(1.5rem, 2vw, 1.9rem);
     }
 }
 
@@ -65,49 +65,96 @@ $red-light: #fecaca;
 }
 
 .summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.75rem 0.25rem 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;
+    padding-top: 0.75rem;
 }
 
-.summaryItem {
+// Cada tile: ícone em chip tingido + número + rótulo. O tom vem de --tile-*.
+.summaryTile {
+    --tile-bg: #f9fafb;
+    --tile-border: #f0f1f3;
+    --tile-icon-bg: #ffffff;
+    --tile-icon: #6b7280;
+    --tile-value: #111827;
+
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.5rem 0.6rem;
+    border-radius: 12px;
+    background: var(--tile-bg);
+    border: 1px solid var(--tile-border);
+}
+
+.tone-done {
+    --tile-bg: #fef2f2;
+    --tile-border: #{$red-light};
+    --tile-icon-bg: #{$red-mid};
+    --tile-icon: #ffffff;
+    --tile-value: #{$red-mid};
+}
+
+.tone-pending {
+    --tile-bg: #fdf8f8;
+    --tile-border: #efe0e0;
+    --tile-icon-bg: #efe0e0;
+    --tile-icon: #{$red-dark};
+    --tile-value: #4b5563;
+}
+
+.summaryIcon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--tile-icon-bg);
+    color: var(--tile-icon);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
+}
+
+.summaryText {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 0.15rem;
-    flex: 1;
+    gap: 0.1rem;
+    min-width: 0;
 }
 
 .summaryValue {
     font-size: 1.05rem;
-    font-weight: 800;
-    color: #111827;
+    font-weight: 700;
+    color: var(--tile-value);
     line-height: 1;
+    font-variant-numeric: tabular-nums;
 }
 
 .summaryKey {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 500;
-    color: #9ca3af;
-    text-align: center;
-    display: flex;
-    align-items: center;
+    color: #6b7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.summaryDivider {
-    width: 1px;
-    height: 24px;
-    background: #f3f4f6;
-    flex-shrink: 0;
-}
+// Card estreito: tile empilhado e centralizado, sem o chip do ícone (senão "Pendentes" corta).
+@container (max-width: 420px) {
+    .summaryTile {
+        flex-direction: column;
+        justify-content: center;
+        padding: 0.45rem 0.25rem;
+        gap: 0;
+    }
 
-.dot {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    margin-right: 0.3rem;
-    flex-shrink: 0;
+    .summaryIcon {
+        display: none;
+    }
+
+    .summaryText {
+        align-items: center;
+    }
 }

@@ -41,7 +41,6 @@ const RECURRENCE_LABELS: Record<EventPeriodSlot["recurrence"], string> = {
 
 const SlotRow: React.FC<SlotRowProps> = ({
   index,
-  field,
   remove,
   onUpdate,
   isExpanded,
@@ -60,7 +59,6 @@ const SlotRow: React.FC<SlotRowProps> = ({
   const endDate = period?.endDate;
   const isSingleDay = !endDate || endDate === startDate;
 
-  console.log(`${index} slot:`, field.id);
 
   if (!slot) return null;
 

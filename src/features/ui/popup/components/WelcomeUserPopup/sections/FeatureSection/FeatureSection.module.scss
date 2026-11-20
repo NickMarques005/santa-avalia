@@ -6,10 +6,9 @@
 
 .imageHeader {
   position: relative;
-  height: 185px;
+  height: 110px;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 1.15rem 1.15rem 0 0;
 }
 
 .bgImage {
@@ -19,6 +18,9 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  opacity: 0.45;
+  pointer-events: none;
+  user-select: none;
 }
 
 .closeButton {
@@ -52,6 +54,10 @@
   color: var(--color-text-secondary);
   line-height: 1.6;
   margin: 0;
+}
+
+.cta {
+  align-self: flex-start;
 }
 
 .featureList {

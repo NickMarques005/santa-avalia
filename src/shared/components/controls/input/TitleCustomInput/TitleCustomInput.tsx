@@ -19,6 +19,7 @@ const TitleCustomInput: FC<TitleCustomInputProps & React.InputHTMLAttributes<HTM
   value,
   onChange,
   onBlur,
+  onKeyDown,
   placeholder = "Nome do formulário",
   minWidth = 200,
   maxWidth = 500,
@@ -45,6 +46,13 @@ const TitleCustomInput: FC<TitleCustomInputProps & React.InputHTMLAttributes<HTM
         minWidth={minWidth}
         maxWidth={maxWidth}
         onBlur={onBlur}
+        // Campo único: Enter confirma saindo do foco (quem usa salva no onBlur).
+        onKeyDown={(e) => {
+          onKeyDown?.(e);
+          if (e.defaultPrevented || e.key !== "Enter" || e.nativeEvent.isComposing) return;
+          e.preventDefault();
+          e.currentTarget.blur();
+        }}
       />
     </div>
   );

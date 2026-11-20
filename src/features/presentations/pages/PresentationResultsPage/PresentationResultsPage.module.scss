@@ -1,0 +1,139 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.875rem;
+
+  @include is-laptop-down {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include is-mobile-large-down {
+    gap: 0.625rem;
+  }
+}
+
+// Container: texto e pódio lado a lado no card largo; empilhados quando estreito (o pódio usa cqi).
+.highlight {
+  container: presentation-result / inline-size;
+}
+
+.split {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  max-width: 420px;
+
+  p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #5f6670;
+  }
+}
+
+.illustration {
+  width: 100%;
+  max-width: 220px;
+  max-height: 150px;
+  margin-bottom: 0.25rem;
+  object-fit: contain;
+  object-position: left bottom;
+  opacity: 0.85;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #1f2329;
+  }
+}
+
+.lockNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: #6b7280;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.podiumSlot {
+  --podium-step-width: clamp(80px, 14cqi, 120px);
+  display: flex;
+  justify-content: center;
+  padding-left: 1.5rem;
+  border-left: 1px solid #f0edee;
+}
+
+.note {
+  font-size: 0.74rem;
+  color: #7d828b;
+}
+
+@container presentation-result (max-width: 640px) {
+  .split {
+    flex-direction: column;
+  }
+
+  .text {
+    max-width: none;
+  }
+
+  .podiumSlot {
+    --podium-step-width: clamp(68px, 26cqi, 112px);
+    padding: 1rem 0 0;
+    border-left: none;
+    border-top: 1px solid #f0edee;
+  }
+}
+
+// Contador no cabeçalho das listas ("8 projetos").
+.countPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #b4233c;
+  white-space: nowrap;
+  background: #fdecef;
+  border-radius: 999px;
+}

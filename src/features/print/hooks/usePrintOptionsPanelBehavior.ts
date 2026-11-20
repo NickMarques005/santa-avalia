@@ -20,14 +20,12 @@ export const usePrintOptionsPanelBehavior = (): PrintOptionsPanelState => {
 
   const openPrintPanel = useCallback(
     (type: PrintDocumentType) => {
-      console.log(`🖨️ Abrindo painel de impressão: ${type}`);
       openPanel(type);
     },
     [openPanel]
   );
 
   const closePrintPanel = useCallback(() => {
-    console.log("🖨️ Fechando painel de impressão");
     closePanel();
   }, [closePanel]);
 

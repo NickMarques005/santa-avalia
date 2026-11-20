@@ -9,7 +9,6 @@ export const useStartAppHandling = () => {
 
   const handleStartApp = async () => {
     try {
-      console.log(user);
       if (!user) {
         // Se o usuário não estiver logado será redirecionado para cadastro
         hardNavigateToSignUp();

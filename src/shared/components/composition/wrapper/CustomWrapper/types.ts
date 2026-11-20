@@ -12,6 +12,8 @@ export interface CustomWrapperProps {
   children: React.ReactNode;
   variant?: CustomWrapperVariant;
   padding?: string;
+  /** Espaço entre os filhos (ex.: várias ContentSection). Sem gap por padrão. */
+  gap?: string;
   className?: string;
   hoverable?: boolean;
   clickable?: boolean;

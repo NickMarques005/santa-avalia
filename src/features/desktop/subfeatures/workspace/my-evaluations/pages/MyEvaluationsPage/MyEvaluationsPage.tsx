@@ -49,7 +49,7 @@ const MyEvaluationsPage: React.FC = () => {
     filteredEvaluations,
   } = useMyEvaluationsControls(localEvaluations, debouncedSearch);
 
-  const { handleExportCSV, handleGenerateReport, handleViewStats } =
+  const { handleExportCSV, handleGenerateReport } =
     useMyEvaluationsActions({ filteredEvaluations });
 
   const [page, setPage] = useState(0);
@@ -112,7 +112,6 @@ const MyEvaluationsPage: React.FC = () => {
         isRefreshing={isRefreshing}
         onExportCSV={handleExportCSV}
         onGenerateReport={handleGenerateReport}
-        onViewStats={handleViewStats}
       />
 
       <MyEvaluationsRenderer
@@ -128,7 +127,6 @@ const MyEvaluationsPage: React.FC = () => {
             ? navigateToViewEvaluation(e.id)
             : navigateToMakeEvaluation(e.id)
         }
-        onExportOne={(e) => console.log("Exportar avaliação", e.id)}
       />
     </ScreenFrame>
   );

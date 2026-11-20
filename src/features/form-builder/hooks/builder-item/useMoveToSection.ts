@@ -27,7 +27,7 @@ export interface MoveToSectionHookReturn {
     id: string | null;
     hasSelected: boolean;
   };
-  moveToSelectedSection: (item: SelectedBuilderItem) => void;
+  moveToSelectedSection: () => void;
   // Informações sobre os itens que serão movidos
   itemsToMove: SelectedBuilderItem[];
   hasItemsToMove: boolean;
@@ -138,9 +138,6 @@ export const useMoveToSection = ({
         moveContentToSection(itemsToMove[0].id, targetSectionId);
       }
 
-      console.log(
-        `Moveu ${itemsToMove.length} item(s) para seção: ${targetSectionId}`
-      );
 
       // Fecha o painel após mover
       close();
@@ -156,7 +153,7 @@ export const useMoveToSection = ({
 
   // Move para a seção que já está selecionada (atalho rápido)
   const moveToSelectedSection = useCallback(
-    (item: SelectedBuilderItem) => {
+    () => {
       if (!selectedSection.hasSelected || !selectedSection.id) {
         console.warn("Não há seção selecionada para mover o item");
         return;
@@ -177,9 +174,6 @@ export const useMoveToSection = ({
         moveContentToSection(itemsToMove[0].id, selectedSection.id);
       }
 
-      console.log(
-        `Moveu item ${item.id} para seção selecionada: ${selectedSection.id}`
-      );
     },
     [selectedSection, moveContentToSection, moveMultipleContentsToSection, itemsToMove]
   );

@@ -36,6 +36,7 @@ const ResponseTimeField: React.FC<ResponseTimeFieldProps> = ({
         onChange={handleChange}
         placeholder={config.placeholder || "HH:mm"}
         readOnly={readOnly}
+        clearable={!readOnly}
         accentColor={accentColor}
         textFieldSx={{
           // Estilos customizados do MUI

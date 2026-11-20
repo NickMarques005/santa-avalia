@@ -15,7 +15,6 @@ export interface ResponseScoringCalculationsProviderProps {
   sections: FormSection[];
   formSettings: FormSettings;
   scoringConfig: FormScoringConfig;
-  isPreview?: boolean;
   children: ReactNode;
 }
 
@@ -31,7 +30,4 @@ export interface ResponseScoringCalculationsContextValue {
 
   // Validações
   validateAverageScore: () => AverageScoreValidation;
-
-  // Submit
-  submitWithScoring: (generalComment?: string) => Promise<FormScoreResult | null>;
 }

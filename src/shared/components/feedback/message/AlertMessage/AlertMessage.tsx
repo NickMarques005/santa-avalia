@@ -56,7 +56,7 @@ const AlertMessage: FC<AlertMessageProps> = ({
         )}
         <div className={styles.texts}>
           {title && <strong className={styles.title}>{title}</strong>}
-          {description && <p className={styles.description}>{description}</p>}
+          {description && <div className={styles.description}>{description}</div>}
           {actions && <div className={styles.actions}>{actions}</div>}
         </div>
       </div>

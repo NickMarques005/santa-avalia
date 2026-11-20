@@ -1,11 +1,12 @@
 import { CardActionItem } from "@/features/form/components/_cards/FormOverviewGridCard/types";
 import { FormOverviewItem, isProjectFormItem, isSingleFormItem } from "@/features/form/types/form.item.types";
-import { LuPencil, LuCopy, LuTrash2, LuArchive, LuLink, LuShare2, LuFilePlus2, LuLayoutTemplate, LuExternalLink } from "react-icons/lu";
+import { LuPencil, LuCopy, LuTrash2, LuArchive, LuLink, LuShare2, LuFilePlus2, LuLayoutTemplate, LuExternalLink, LuArchiveRestore } from "react-icons/lu";
 
 export interface FormItemActionHandlers {
   onEdit?: (item: FormOverviewItem) => void;
   onDuplicate?: (item: FormOverviewItem) => void;
   onArchive?: (item: FormOverviewItem) => void;
+  onRestore?: (item: FormOverviewItem) => void;
   onDelete?: (item: FormOverviewItem) => void;
   onLinkToProject?: (item: FormOverviewItem) => void;
   onViewInEvent?: (item: FormOverviewItem) => void;
@@ -46,7 +47,12 @@ export function getFormItemActions(item: FormOverviewItem, isOwner = true): Card
     hasBottomDivider: true,
   };
 
-  actions.push({ label: "Arquivar", value: "archive", icon: LuArchive });
+  // Arquivado volta para rascunho (nunca direto para publicado).
+  actions.push(
+    item.status === "archived"
+      ? { label: "Restaurar", value: "restore", icon: LuArchiveRestore }
+      : { label: "Arquivar", value: "archive", icon: LuArchive },
+  );
   actions.push({
     label: "Excluir",
     value: "delete",
@@ -88,6 +94,9 @@ export function handleFormItemAction(
       break;
     case "archive":
       handlers.onArchive?.(item);
+      break;
+    case "restore":
+      handlers.onRestore?.(item);
       break;
     case "delete":
       handlers.onDelete?.(item);

@@ -15,6 +15,7 @@ import type {
   EvaluationOverviewBannerItem,
   OverviewBannerPhase,
 } from "@/features/evaluations/types/evaluation.overview.types";
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 interface LiveEvaluationBannerCardProps {
   item: EvaluationOverviewBannerItem;
@@ -48,16 +49,13 @@ const SEGMENTS = [
   { key: "closedWithoutGrade", label: "Sem nota", className: styles.segClosed },
 ] as const;
 
-const plural = (n: number, one: string, many: string) =>
-  `${n} ${n === 1 ? one : many}`;
-
 const buildTitle = (item: EvaluationOverviewBannerItem): string => {
   if (item.total === 0) return "Nenhuma avaliação neste evento";
   if (item.phase === "upcoming")
-    return plural(item.total, "avaliação programada", "avaliações programadas");
+    return formatCount(item.total, "avaliação programada", "avaliações programadas");
   if (item.pendingCount === 0) return "Todas as avaliações concluídas";
   if (item.phase === "ended") return "Avaliações encerradas";
-  return plural(
+  return formatCount(
     item.pendingCount,
     "avaliação pendente",
     "avaliações pendentes",
@@ -142,7 +140,7 @@ const LiveEvaluationBannerCard: React.FC<LiveEvaluationBannerCardProps> = ({
           {item.activeEvaluatorsCount !== null && item.phase !== "ended" && (
             <span className={styles.chip}>
               <LuUsers size={14} aria-hidden="true" />
-              {plural(
+              {formatCount(
                 item.activeEvaluatorsCount,
                 "avaliador ativo",
                 "avaliadores ativos",

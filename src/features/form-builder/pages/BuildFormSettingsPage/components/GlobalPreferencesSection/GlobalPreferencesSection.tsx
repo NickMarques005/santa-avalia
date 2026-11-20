@@ -21,6 +21,7 @@ const RELEVANT_SETTING_KEYS = [
   "autoVersioningEnabled",
   "defaultQuestionsRequired",
   "confirmBeforeDeleteQuestion",
+  "formSessionOnExit",
 ] as const;
 
 interface GlobalPreferencesSectionProps {

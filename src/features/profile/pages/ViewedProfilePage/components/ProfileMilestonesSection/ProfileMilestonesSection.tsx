@@ -4,7 +4,7 @@ import { LuClipboardCheck, LuLogIn } from "react-icons/lu";
 import { eventViewPath } from "@/features/main/constants/publicEventPaths";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
 import { useGetProfileMilestones } from "@/features/profile/services/useProfileQueries.api";
-import { pluralize } from "@/features/profile/helpers/profile.helpers";
+import { formatCount } from "@/shared/utils/string/pluralize";
 import type { ProfileMilestoneItem } from "@/features/profile/types/profile.types";
 import styles from "./ProfileMilestonesSection.module.scss";
 
@@ -19,7 +19,7 @@ const MilestoneText: React.FC<{ milestone: ProfileMilestoneItem }> = ({ mileston
   if (milestone.type === "evaluated") {
     return (
       <>
-        Concluiu {pluralize(milestone.count ?? 0, "avaliação", "avaliações")} em {eventLink}
+        Concluiu {formatCount(milestone.count ?? 0, "avaliação", "avaliações")} em {eventLink}
       </>
     );
   }

@@ -17,6 +17,7 @@ import {
   syncFormDataWithSections,
   structuralDirtyFlags,
 } from "../helpers/form-sync.helpers";
+import { reconcileScoringInStore } from "../helpers/scoring-reconcile.helpers";
 
 const initialState: SectionsSlice = {
   sections: [],
@@ -161,7 +162,6 @@ export const createSectionsSlice: StateCreator<
     }
 
     if (currentIndex === newIndex) {
-      console.log("Seção já está na posição desejada");
       return;
     }
 
@@ -191,6 +191,7 @@ export const createSectionsSlice: StateCreator<
 
   // Remove uma seção específica
   removeSection: function (sectionId) {
+    const scoringBefore = get().sections.sections;
     const state = get();
     const updatedSections = state.sections.sections
       .filter((section) => section.id !== sectionId)
@@ -216,11 +217,13 @@ export const createSectionsSlice: StateCreator<
 
     pruneDanglingLogicInStore(set, get);
     syncFormToYDoc(get(), "removeSection", [sectionId], undefined);
+    reconcileScoringInStore(set, get, scoringBefore);
     recordHistory(get(), "removeSection", [sectionId], undefined);
   },
 
   // Remove múltiplas seções
   removeMultipleSections: function (sectionIds, recordToHistory = true) {
+    const scoringBefore = get().sections.sections;
     if (sectionIds.length === 0) return;
 
     const state = get();
@@ -244,14 +247,15 @@ export const createSectionsSlice: StateCreator<
 
     pruneDanglingLogicInStore(set, get);
     syncFormToYDoc(get(), "removeMultipleSections", [sectionIds], undefined);
+    reconcileScoringInStore(set, get, scoringBefore);
     if (recordToHistory) {
       recordHistory(get(), "removeMultipleSections", [sectionIds], undefined);
-      console.log(`Removidas ${sectionIds.length} section(s)`);
     }
   },
 
   // Duplica uma seção específica
   duplicateSection: function (sectionId) {
+    const scoringBefore = get().sections.sections;
     const { sections } = get().sections;
     const sectionIndex = sections.findIndex((s) => s.id === sectionId);
     const section = sections[sectionIndex];
@@ -289,6 +293,7 @@ export const createSectionsSlice: StateCreator<
     );
 
     syncFormToYDoc(get(), "duplicateSection", [sectionId], duplicated.id);
+    reconcileScoringInStore(set, get, scoringBefore);
     recordHistory(get(), "duplicateSection", [sectionId], duplicated.id);
 
     return duplicated.id;
@@ -296,6 +301,7 @@ export const createSectionsSlice: StateCreator<
 
   // Duplica múltiplas seções
   duplicateMultipleSections: function (sectionIds, recordToHistory = true) {
+    const scoringBefore = get().sections.sections;
     if (sectionIds.length === 0) return [];
 
     const { sections } = get().sections;
@@ -356,10 +362,10 @@ export const createSectionsSlice: StateCreator<
     const newIds = duplicatedSections.map((s) => s.id);
 
     syncFormToYDoc(get(), "duplicateMultipleSections", [sectionIds], newIds);
+    reconcileScoringInStore(set, get, scoringBefore);
     // Registra no histórico somente se recordToHistory for true
     if (recordToHistory) {
       recordHistory(get(), "duplicateMultipleSections", [sectionIds], newIds);
-      console.log(`Duplicadas ${duplicatedSections.length} section(s)`);
     }
 
     return newIds;

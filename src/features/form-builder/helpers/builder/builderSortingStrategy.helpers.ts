@@ -3,11 +3,6 @@ import type { ClientRect } from "@dnd-kit/core";
 import type { SortingStrategy } from "@dnd-kit/sortable";
 import { CONTENT_GHOST_HEIGHT, SECTION_GHOST_HEIGHT, OverData } from "@/features/form-builder/types/builder-drag.types";
 
-const DEBUG = true;
-const dbg = (...args: unknown[]) => {
-  if (DEBUG) console.log("[Builder-DND][SortStrategy]", ...args);
-};
-
 const defaultScale = { scaleX: 1, scaleY: 1 };
 
 const isStaticBuilderItem = (id: string | undefined): boolean =>
@@ -70,10 +65,6 @@ export const createBuilderSortingStrategy = (
     const activeNodeRect = rects[activeIndex] ?? fallbackActiveRect;
 
     if (!activeNodeRect) {
-      dbg("Sem activeNodeRect - abortando (retorna null)", {
-        activeIndex,
-        index,
-      });
       return null;
     }
 
@@ -190,10 +181,6 @@ export const createBuilderSortingStrategy = (
       const overIndexRect = rects[overIndex];
 
       if (!overIndexRect) {
-        dbg("Sem overIndexRect - abortando (retorna null)", {
-          activeIndex,
-          overIndex,
-        });
         return null;
       }
 
@@ -224,15 +211,6 @@ export const createBuilderSortingStrategy = (
 
         y = targetNewBottom + gapAfterTarget - activeNodeRect.top;
 
-        dbg("Item ATIVO (ghost DEPOIS do alvo - appendAfter):", {
-          activeId,
-          overId: itemIds[overIndex],
-          activeIndex,
-          overIndex,
-          targetShiftY,
-          gapAfterTarget,
-          y,
-        });
       } else {
         y =
           activeIndex < overIndex
@@ -241,39 +219,12 @@ export const createBuilderSortingStrategy = (
               (activeNodeRect.top + displacementHeight)
             : overIndexRect.top - activeNodeRect.top;
 
-        dbg("Item ATIVO (ghost na posição de destino):", {
-          activeId,
-          overId: itemIds[overIndex],
-          activeIndex,
-          overIndex,
-          activeNodeHeight: activeNodeRect.height,
-          displacementHeight,
-          y,
-        });
       }
 
       return { x: 0, y, ...defaultScale };
     }
 
     const y = shiftYFor(index);
-
-    const isBoundaryItem =
-      index === activeIndex - 1 ||
-      index === activeIndex + 1 ||
-      index === overIndex - 1 ||
-      index === overIndex ||
-      index === overIndex + 1;
-
-    if (isBoundaryItem) {
-      dbg("Item na borda do deslocamento:", {
-        id: itemIds[index],
-        index,
-        prevId: itemIds[index - 1],
-        nextId: itemIds[index + 1],
-        displacementHeight,
-        y,
-      });
-    }
 
     return { x: 0, y, ...defaultScale };
   };

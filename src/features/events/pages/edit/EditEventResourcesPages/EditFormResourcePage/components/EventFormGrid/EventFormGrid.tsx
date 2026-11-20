@@ -6,6 +6,7 @@ import { TbFileSearch } from "react-icons/tb";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
 import ProjectFormsGridCard from "@/features/form/components/_cards/ProjectFormsGridCard";
+import useFormsPresence from "@/features/form-builder/services/useFormsPresence.api";
 import SelectableWrapper from "@/shared/components/controls/toggle/selectable/SelectableWrapper";
 import {
   getFormItemActions,
@@ -50,6 +51,7 @@ const EventFormGrid: React.FC<EventFormGridProps> = ({
   ...handlers
 }) => {
   const totalPages = Math.max(1, Math.ceil(total / paginationModel.pageSize));
+  const presence = useFormsPresence(items.map((form) => form.id));
 
   return (
     <BaseGrid<EditFormItem>
@@ -100,6 +102,7 @@ const EventFormGrid: React.FC<EventFormGridProps> = ({
           >
             <ProjectFormsGridCard
               form={form}
+              presence={presence[form.id]}
               onOpen={onOpenItem}
               actions={getFormItemActions(canManageResources, form.status, form.sectionsCount, form)}
               onSelectAction={(value) =>

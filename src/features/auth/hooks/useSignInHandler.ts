@@ -64,7 +64,6 @@ export const useSignInHandler = (): UseSignInLogic => {
       return true;
     } catch (err) {
       await firebaseAuthService.logoutFromFirebase();
-      console.log("Erro ao logar: ", err);
 
       if (isFirebaseError(err)) {
         if (

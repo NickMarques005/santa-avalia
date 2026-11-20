@@ -22,14 +22,17 @@ export const SectionCard: React.FC<{
 }> = ({ main, side, stats, illustration, illustrationBadge }) => (
   <section className={styles.card}>
     <div className={styles.cardBody}>
+      {/* mainZone = container (largura da zona) · mainGrid = a grade que reage a ele. */}
       <div className={styles.mainZone}>
-        <div className={styles.mainContent}>{main}</div>
-        {illustration && (
-          <div className={styles.illustrationWrap}>
-            <img className={styles.illustration} src={illustration} alt="" loading="lazy" />
-            {illustrationBadge && <div className={styles.illustrationBadge}>{illustrationBadge}</div>}
-          </div>
-        )}
+        <div className={styles.mainGrid}>
+          <div className={styles.mainContent}>{main}</div>
+          {illustration && (
+            <div className={styles.illustrationWrap}>
+              <img className={styles.illustration} src={illustration} alt="" loading="lazy" />
+              {illustrationBadge && <div className={styles.illustrationBadge}>{illustrationBadge}</div>}
+            </div>
+          )}
+        </div>
       </div>
       <aside className={styles.sideZone}>{side}</aside>
     </div>

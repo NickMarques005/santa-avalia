@@ -20,27 +20,28 @@ export interface UseListReportEvaluationOriginsParams {
   // Modo restrito do avaliador (RDN Relatórios §5.1): só as próprias
   // avaliações (`/evaluations/mine`). Fora dele, a visão de gestão do evento.
   restricted: boolean;
+  // Busca no servidor (nome do projeto; na gestão, também do avaliador) — para eventos com mais avaliações que `limit`.
+  search?: string;
   limit?: number;
   enabled?: boolean;
 }
 
-// Alimenta o "Filtro de origem" do tipo `evaluation`. Sem busca server-side:
-// o teto é o do backend (100 por página) — um evento com mais avaliações que
-// isso precisaria de busca no dropdown (SelectDropdown ainda não tem).
+// Alimenta o "Filtro de origem" do tipo `evaluation` (100 por página + `search`).
 export function useListReportEvaluationOrigins({
   eventId,
   restricted,
+  search,
   limit = 100,
   enabled = true,
 }: UseListReportEvaluationOriginsParams): UseQueryResult<PaginatedResult<ReportEvaluationOrigin>, Error> {
   return useQuery<PaginatedResult<ReportEvaluationOrigin>, Error>({
-    queryKey: ["reports", "origin-evaluations", { eventId, restricted, limit }] as const,
+    queryKey: ["reports", "origin-evaluations", { eventId, restricted, limit, search: search || null }] as const,
     queryFn: () =>
       fetchPagination<ReportEvaluationOrigin>({
         endpoint: restricted
           ? EVALUATION_ENDPOINTS.LIST_MINE
           : EVALUATION_ENDPOINTS.LIST_BY_EVENT(eventId),
-        query: { page: 1, limit, ...(restricted && { eventId }) },
+        query: { page: 1, limit, search: search || undefined, ...(restricted && { eventId }) },
       }),
     placeholderData: keepPreviousData,
     enabled: !!eventId && enabled,

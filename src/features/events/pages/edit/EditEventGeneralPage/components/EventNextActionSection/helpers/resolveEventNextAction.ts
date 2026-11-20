@@ -29,6 +29,7 @@ import type {
   NextActionInput,
   NextActionPending,
 } from "../types";
+import { pluralize } from "@/shared/utils/string/pluralize";
 
 // Faltando menos que isso pro fim, "Encerrar evento" passa na frente de "Acompanhar".
 const CLOSE_WINDOW_MS = DAY_MS;
@@ -38,9 +39,6 @@ const toMs = (iso: string | null): number | null => {
   const ms = Date.parse(iso);
   return Number.isNaN(ms) ? null : ms;
 };
-
-const pluralize = (count: number, singular: string, plural: string) =>
-  count === 1 ? singular : plural;
 
 // "05/11/2026 às 23:59" — mesmo formato do chip da jornada
 const formatDateTime = (iso: string | null | undefined): string | null => {

@@ -13,8 +13,7 @@ export interface UseListEventProjectsParams {
   // "Publicado"/"Rascunho" — independente de `scheduled` (ver abaixo).
   isPublished?: boolean;
   // "Agendado" de verdade (Project.isScheduled) — publicado + sessão
-  // designada. Substitui o antigo filtro por ProjectStatus (sempre
-  // "scheduled" hoje, stub até Evaluations existir — RDN-3C §3.2).
+  // designada.
   scheduled?: boolean;
   disciplineId?: string;
   sort?: ProjectSortValue;

@@ -1,0 +1,22 @@
+.icon {
+  display: block;
+  flex-shrink: 0;
+  transform-origin: center;
+  overflow: visible;
+
+  // Cor resolvida da folha: `--form-doc-fill` (pai, por CSS) > `--form-doc-color` (prop `color`).
+  --form-doc-resolved: var(--form-doc-fill, var(--form-doc-color, #b83034));
+}
+
+.body {
+  fill: var(--form-doc-resolved);
+}
+
+.fold {
+  // Mesma cor da folha, escurecida (opaca) — acompanha qualquer `color`/override.
+  fill: var(--form-doc-fold, color-mix(in srgb, var(--form-doc-resolved) 62%, #000));
+}
+
+.lines {
+  fill: var(--form-doc-lines, #{rgba($color-white, 0.88)});
+}

@@ -1,4 +1,4 @@
-import { FormStatus, FormType, FormUser } from "./form.types";
+import { FormRevisionState, FormStatus, FormType, FormUser } from "./form.types";
 import { FormSettings, FormVisibility } from "./form-settings.types";
 import { FormThemeConfig } from "./form-theme.types";
 import { AttentionMessage } from "@/shared/types/ui/attentionMessage.types";
@@ -13,6 +13,8 @@ interface BaseFormItem {
   createdAt: string;
   updatedAt: string;
   formSnapshotUrl?: string;
+  // Publicado com revisão aberta (rascunho paralelo) — ver Form.revisionState.
+  revisionState?: FormRevisionState | null;
 
   // Denormalizado de FormSettings.visibility — precisa estar no item de
   // listagem (não só no settings completo) pra filtrar "Todos" e decidir
@@ -152,7 +154,8 @@ export interface FormsOverview {
 // Escopo de listagem de GET forms/me — mesmo papel de "scope":"my" em EVENT_ENDPOINTS.GET_MY_EVENTS, mas aqui os valores
 // viram os filtros da Biblioteca (Todos/Meus/De Projetos/Públicos) em vez de um único "my" fixo (RDN-3G).
 // `individual` (só os avulsos meus) não é filtro da página — é o que o seletor de form do evento usa.
-export type MyFormScope = "all" | "mine" | "project" | "public" | "individual";
+// "worked" = os meus + os de evento que já editei (aba Recentes do builder); não tem contagem em `counts`.
+export type MyFormScope = "all" | "mine" | "project" | "public" | "individual" | "worked";
 
 export interface MyFormsCounts {
   all: number;

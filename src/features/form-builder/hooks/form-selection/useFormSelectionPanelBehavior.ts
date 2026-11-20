@@ -10,17 +10,14 @@ export const useFormSelectionPanelBehavior = () => {
   const [searchQuery, setSearchQuery] = useState("");
 
   const openFormSelectionPanel = useCallback(() => {
-    console.log("Abrindo painel de atalhos");
     importQuestionPanel.open();
   }, [importQuestionPanel]);
 
   const closeFormSelectionPanel = useCallback(() => {
-    console.log("Fechando painel de atalhos");
     importQuestionPanel.close();
   }, [importQuestionPanel]);
 
   const handleSetActiveTab = useCallback((tab: FormSelectionTabType) => {
-    console.log(`[FormSelection] Mudando para tab: ${tab}`);
     setActiveTab(tab);
     setSearchQuery("");
   }, []);

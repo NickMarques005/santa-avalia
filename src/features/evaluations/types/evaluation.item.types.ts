@@ -96,8 +96,11 @@ export interface ActiveEvaluationItem {
   projectId: string;
   projectName: string;
   projectImage?: string;
-  startedAt: string;
+  /** Última alteração (autosave) — o card mostra "há X min". */
+  lastActivityAt: string;
   progressPct: number;
   criteriaFilled: number;
   criteriaTotal: number;
+  /** Só nas enviadas (fallback "recentes" do Home): nota final 0–10. */
+  score?: number | null;
 }

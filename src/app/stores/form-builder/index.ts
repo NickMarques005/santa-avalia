@@ -17,14 +17,11 @@ import {
   createRelatedDataSlice,
   resetRelatedDataSlice,
 } from "./slices/related-data.slice";
-import {
-  createCollaboratorsSlice,
-  resetCollaboratorsSlice,
-} from "./slices/collaborators.slice";
 
 // Actions
 import { createApiActions } from "./actions/api.actions";
 import { createPersistenceActions } from "./actions/persistence.actions";
+import { cancelScheduledAutoSave } from "./helpers/autoSaveScheduler.helpers";
 import { createValidationActions } from "./actions/validation.actions";
 import { createEditSelectionSlice, resetEditSelectionSlice } from "./slices/editSelection.slice";
 import { createClipboardSlice, resetClipboardSlice } from "./slices/clipboard.slice";
@@ -49,7 +46,6 @@ const createFormBuilderStore: StateCreator<FormBuilderStore, [], []> = (
   const themeSlice = createThemeSlice(set, get, store);
   const uiSlice = createUISlice(set, get, store);
   const relatedDataSlice = createRelatedDataSlice(set, get, store);
-  const collaboratorsSlice = createCollaboratorsSlice(set, get, store);
   const editSelectionSlice = createEditSelectionSlice(set, get, store);
   const clipboardSlice = createClipboardSlice(set, get, store);
   const historySlice = createHistorySlice(set, get, store);
@@ -73,10 +69,29 @@ const createFormBuilderStore: StateCreator<FormBuilderStore, [], []> = (
         return;
       }
 
+      // Voltando pro form que já está em memória (pill da sessão): mostra o
+      // que tem e revalida por trás. Com alteração não enviada, não recarrega
+      // (sobrescreveria o que o usuário fez) — tenta enviar de novo.
+      const current = get();
+      if (current.formData?.id === formId) {
+        if (current.ui.hasUnsavedChanges || current.ui.isSaving) {
+          current.saveChanges().catch(() => {});
+          return;
+        }
+        await apiActions.loadForm(formId, { silent: true });
+        return;
+      }
+
+      // Trocando de form sem sair do builder (aba Recentes, busca): envia antes o que ficou pendente do anterior —
+      // o loadForm zera `hasUnsavedChanges`, e o autosave agendado não salvaria mais nada.
+      if (current.formData?.id && current.ui.hasUnsavedChanges) {
+        cancelScheduledAutoSave();
+        await current.saveChanges().catch(() => {});
+      }
+
       // Carrega formulário existente
       await apiActions.loadForm(formId);
       await apiActions.loadRelatedData();
-      await apiActions.loadCollaborators();
     },
 
     reset: () => {
@@ -88,7 +103,6 @@ const createFormBuilderStore: StateCreator<FormBuilderStore, [], []> = (
       resetSettingsSlice(set);
       resetUISlice(set);
       resetRelatedDataSlice(set);
-      resetCollaboratorsSlice(set);
       resetEditSelectionSlice(set);
       resetClipboardSlice(set);
       resetHistorySlice(set);
@@ -106,7 +120,6 @@ const createFormBuilderStore: StateCreator<FormBuilderStore, [], []> = (
     ...themeSlice,
     ...uiSlice,
     ...relatedDataSlice,
-    ...collaboratorsSlice,
     ...editSelectionSlice,
     ...clipboardSlice,
     ...historySlice,
@@ -180,10 +193,6 @@ export const selectSelectedContent = (state: FormBuilderStore) => {
 
 // Dados relacionados
 export const selectRelatedData = (state: FormBuilderStore) => state.relatedData;
-
-// Colaboradores
-export const selectCollaborators = (state: FormBuilderStore) =>
-  state.collaborators.activeCollaborators;
 
 // Edit Selection
 export const selectEditSelection = (state: FormBuilderStore) => state.editSelection;

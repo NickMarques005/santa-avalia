@@ -14,11 +14,6 @@ export const uploadImage = async (
   file: File,
   context: UploadContext,
 ): Promise<UploadResponse> => {
-  console.log("[uploadImage] iniciando", {
-    context,
-    fileName: file.name,
-    fileSize: file.size,
-  });
 
   const formData = new FormData();
   formData.append("file", file);
@@ -30,9 +25,5 @@ export const uploadImage = async (
     body: formData,
   });
 
-  console.log("[uploadImage] concluído", {
-    url: response.data?.url,
-    imageId: response.data?.imageId,
-  });
   return response.data!;
 };

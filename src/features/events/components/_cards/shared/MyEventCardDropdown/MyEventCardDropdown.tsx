@@ -40,9 +40,6 @@ const MyEventCardDropdown: React.FC<MyEventCardDropdownProps> = ({
 
   const handleAction = useCallback(
     (action: MyEventMenuAction) => {
-      console.log(`[MyEventCardDropdown] action=${action}`, {
-        eventId: event.id,
-      });
       onAction?.(action, { event });
     },
     [event, onAction],

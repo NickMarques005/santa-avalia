@@ -6,9 +6,11 @@ import {
   EventEntryRequestNotificationData,
   UpdateNotificationData,
   TaskNotificationData,
+  PresentationNotificationData,
 } from "@/features/notifications/types/notification.types";
+import { presentationPath } from "@/features/presentations/constants/presentationPaths";
 import { CompleteFormBuilderPaths } from "@/shared/constants/paths/app/form-builder/formBuilderPaths";
-import { getEventViewPath } from "@/shared/constants/paths/app/event/eventPaths";
+import { getEventPostEventPath, getEventViewPath } from "@/shared/constants/paths/app/event/eventPaths";
 import { CompleteCurrentEventEditPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
 import { CompleteCurrentEventLivePaths } from "@/shared/constants/paths/app/event/currentEventLivePaths";
 import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
@@ -42,6 +44,8 @@ export function resolveNotificationRoute(
       const { eventId, metadata } = content as EventNotificationData;
       // Andamento do evento (avaliador começou, não compareceu, sessão…): leva às avaliações do live.
       if (notification.liveOnly) return internal(CompleteCurrentEventLivePaths.EVALUATIONS.replace(":id", eventId));
+      // Evento encerrado: os resultados ficam no pós-evento.
+      if (metadata?.popup === "event_closed") return internal(getEventPostEventPath(eventId));
       // Avisos de avaliação (designação, sessão abriu, lembrete, reabertura) trazem a(s) avaliação(ões) no metadata:
       // o clique leva direto a ela (ou à lista, quando são várias) em vez de à página do evento.
       const evaluationId = typeof metadata?.evaluationId === "string" ? metadata.evaluationId : null;
@@ -89,6 +93,13 @@ export function resolveNotificationRoute(
         ? `${CompleteDesktopPaths.ACTIVITIES_TASKS}/eventos`
         : `${CompleteDesktopPaths.ACTIVITIES_TASKS}/meus`;
       return internal(`${base}?taskId=${taskId}`);
+    }
+
+    case "presentation": {
+      const { presentationId } = content as PresentationNotificationData;
+      return internal(
+        presentationPath(presentationId, notification.trigger === "presentation_finished" ? "resultados" : "geral"),
+      );
     }
 
     default:

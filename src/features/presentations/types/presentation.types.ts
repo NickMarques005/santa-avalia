@@ -1,9 +1,13 @@
+import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
+import type { ListPagerMeta } from "@/shared/components/navigation/pagination/ListPager";
+import type { ProjectPodiumItem } from "@/shared/components/display/ranking/ProjectPodium";
 // presentation.types.ts
 import { WithAudit } from "../../../shared/types/audit/audit.types";
 import { WithLifecycle } from "../../../shared/types/lifecycle/lifecycle.types";
 import { CompactAppUser } from "../../user/types/user.types";
 import { DynamicImage } from "../../../shared/types/features/image/image.types";
 import type { EditDisciplineItem } from "../../events/types/edit/discipline/discipline.types";
+import type { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 // =================================
 // ENUMS / UNION TYPES
@@ -69,19 +73,6 @@ export interface PresentationProjectMember {
 }
 
 /**
- * Cronômetro do projeto ("Tempo por projeto"). `elapsedMs` vale no instante `syncedAt` (carimbado no cliente ao
- * receber) — enquanto `running`, o tempo atual é `elapsedMs + (agora − syncedAt)`, sem depender do relógio do servidor.
- */
-export interface PresentationProjectTimer {
-  running: boolean;
-  elapsedMs: number;
-  /** Quem fez a última ação (null na pausa automática sem autor). */
-  updatedBy: string | null;
-  updatedAt: string | null;
-  syncedAt?: number;
-}
-
-/**
  * Projeto dentro de uma apresentação.
  * Entidade independente dos projetos de eventos.
  */
@@ -89,13 +80,39 @@ export interface PresentationProjectTimer {
 export interface PresentationProjectForm {
   id: string;
   title: string;
+  /** Participantes que avaliam este formulário no projeto; vazio = vínculo aberto (qualquer participante pega). */
+  evaluatorIds?: string[];
+  /** A vaga foi pega por quem avalia (pode desistir), não designada pela gestão. */
+  claimed?: boolean;
+  /** Avaliações do par projeto×form (designados, quem pegou, convidados e externos). */
+  evaluations?: Array<{
+    /** Id do User ou `external:<inviteId>`. */
+    evaluatorId: string;
+    name: string;
+    avatar: string | null;
+    isExternal: boolean;
+    status: string;
+  }>;
   /** A versão da biblioteca mudou depois da cópia. */
   outdated?: boolean;
   /** A origem ainda existe publicada (dá para gerar cópia nova). */
   originAvailable?: boolean;
+  /** Form da biblioteca de onde a cópia saiu — diz se um form da biblioteca já está no projeto. */
+  originFormId?: string | null;
+  /** O usuário pode editar a origem — atalho para o builder e botão Atualizar. */
+  canEditOrigin?: boolean;
+  description?: string | null;
+  themeColor?: FormThemeColor | null;
+  formSnapshotUrl?: string | null;
+  questionCount?: number;
 }
 
-export type PresentationFormSyncSkipReason = "not_linked" | "up_to_date" | "origin_unavailable" | "not_owner";
+export interface PresentationFormLinkResult {
+  linked: number;
+  alreadyLinked: number;
+}
+
+export type PresentationFormSyncSkipReason = "not_linked" | "up_to_date" | "origin_unavailable" | "no_edit_permission";
 
 export interface PresentationFormSyncResult {
   updated: Array<{ from: string; to: string }>;
@@ -142,7 +159,6 @@ export interface PresentationProject {
   totalGrade?: number | null;
 
   /** Cronômetro (null = nunca iniciado). */
-  timer?: PresentationProjectTimer | null;
 
   createdAt?: string;
   updatedAt?: string;
@@ -296,6 +312,8 @@ export interface CompactPresentation {
   creatorId: string;
   participantCount: number;
   projectCount: number;
+  /** Só na lista "minhas": o usuário gerencia (pode gerar relatório, editar…). */
+  canManage?: boolean;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -315,6 +333,16 @@ export interface PresentationEvaluationItem {
   finalGrade: number | null;
   submittedAt: string | null;
   updatedAt: string | null;
+  /** Cronômetro desta avaliação; null = nunca iniciado (ou "Tempo por projeto" desligado). */
+  timer?: EvaluationTimer | null;
+  /** Vaga pega num vínculo aberto (não designada): quem pegou pode desistir antes de enviar. */
+  claimed?: boolean;
+}
+
+/** Vínculo projeto×form sem ninguém avaliando — qualquer participante pode pegar. */
+export interface PresentationOpenForm {
+  projectId: string;
+  formId: string;
 }
 
 // =================================
@@ -324,6 +352,8 @@ export interface PresentationEvaluationItem {
 export interface PresentationProjectResult {
   projectId: string;
   name: string;
+  /** URL do avatar do projeto. */
+  image?: string | null;
   /** 0–10 (avaliações → formulário → projeto, média simples ou ponderada); null = sem nota. */
   grade: number | null;
   /** Pela nota de corte; null = sem corte ou sem nota. */
@@ -332,8 +362,14 @@ export interface PresentationProjectResult {
   position: number | null;
   submittedCount: number;
   totalCount: number;
+  /** Avaliadores distintos que enviaram avaliação do projeto (e quantos deles são externos). */
+  evaluatorCount?: number;
+  externalEvaluatorCount?: number;
   forms: Array<{ formId: string; title: string; grade: number | null; submittedCount: number; totalCount: number }>;
 }
+
+/** Página do resultado: `ranking` = só com nota; `all` = todos (ranking primeiro, depois os sem nota); `projects` = todos em ordem alfabética. */
+export type PresentationResultsScope = "ranking" | "all" | "projects";
 
 export interface PresentationResultEvaluation {
   id: string;
@@ -343,6 +379,8 @@ export interface PresentationResultEvaluation {
   formTitle: string;
   evaluatorId: string;
   evaluatorName: string;
+  /** Foto do avaliador membro; null = sem foto ou externo (ícone padrão). */
+  evaluatorAvatar?: string | null;
   isExternal?: boolean;
   status: string;
   /** 0–10; null = não enviada ou sem nota. */
@@ -368,6 +406,35 @@ export interface PresentationFormUsage {
   canSync: boolean;
 }
 
+export interface PresentationResultsSummary {
+  /** Média das notas dos projetos com nota; null = nenhum com nota. */
+  average: number | null;
+  submitted: number;
+  total: number;
+  gradedCount: number;
+  ungradedCount: number;
+  /** Aprovados pela nota de corte; null = sem corte. */
+  passedCount?: number | null;
+  /** Projetos sem nenhuma avaliação enviada. */
+  unevaluatedCount: number;
+}
+
+/** Andamento de um projeto (GET evaluations/progress): todas as avaliações dele, de todos os forms. */
+export interface PresentationProjectProgress {
+  projectId: string;
+  submitted: number;
+  /** Esperadas: as avaliações existentes + 1 por vínculo aberto que ninguém pegou. */
+  total: number;
+  evaluations: PresentationEvaluationItem[];
+  /** Formulários do projeto ainda abertos (ninguém designado nem avaliando). */
+  openFormIds: string[];
+}
+
+export type PresentationMyEvaluationsFilter = "all" | "todo" | "in_progress" | "completed";
+
+/** Meta de paginação das listas da aba Geral (o mesmo do ListPager). */
+export type PageMeta = ListPagerMeta;
+
 export interface PresentationResults {
   status: PresentationStatus;
   /** Ainda em andamento (só a gestão vê). */
@@ -378,6 +445,9 @@ export interface PresentationResults {
   passingGrade?: number | null;
   /** A nota do projeto usa os pesos por formulário. */
   weighted?: boolean;
+  summary: PresentationResultsSummary;
+  /** 1º–3º (empates incluídos), fora da paginação. */
+  podium: ProjectPodiumItem[];
   projects: PresentationProjectResult[];
   /** Gestão: todas; participante: só as próprias. */
   evaluations: PresentationResultEvaluation[];

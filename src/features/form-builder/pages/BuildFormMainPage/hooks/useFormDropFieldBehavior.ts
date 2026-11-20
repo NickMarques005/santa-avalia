@@ -60,11 +60,6 @@ export const useFormDropFieldBehavior = (): UseFormDropFieldBehaviorReturn => {
         return;
       }
 
-      console.log("[Drop Field]", {
-        fieldType,
-        targetSectionId,
-        targetItemId,
-      });
 
       /**
        * Helper genérico para adicionar qualquer tipo de conteúdo
@@ -100,12 +95,10 @@ export const useFormDropFieldBehavior = (): UseFormDropFieldBehaviorReturn => {
             addAfterFn(targetSectionId, previousItem.id);
           } else {
             // É o primeiro item, adiciona no início (order 0)
-            console.log("Adiciona no início da seção!!!!");
             addFn(targetSectionId, 0);
           }
         } else {
           // ========== ADICIONAR NO FINAL DA SEÇÃO ==========
-          console.log("Adiciona no final da seção!!!!");
           addFn(targetSectionId);
         }
       };

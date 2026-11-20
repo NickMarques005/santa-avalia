@@ -93,11 +93,6 @@ const restoreSnapshot = (
   snapshot: FormBuilderSnapshot
 ) => {
   set((state) => {
-    console.log("[restoreSnapshot] 🔄 Aplicando snapshot:", {
-      hasFormData: !!snapshot.formData,
-      sectionsCount: snapshot.sections.length,
-      formTitle: snapshot.formData?.title,
-    });
 
     if (!snapshot.formData) {
       return {
@@ -168,12 +163,6 @@ export const createHistorySlice: StateCreator<
     // pra esse tipo de formulário.
     if (state.formData?.type === "event") return;
 
-    console.log("[recordState] 📝 Gravando estado:", {
-      type: action.type,
-      description: action.description,
-      isRecording: state.history.isRecording,
-      isPaused: state.history.isPaused,
-    });
 
     if (!state.history.isRecording || state.history.isPaused) {
       console.warn("[recordState] ⚠️ Gravação desabilitada ou pausada");
@@ -202,7 +191,6 @@ export const createHistorySlice: StateCreator<
         newPast = newPast.slice(newPast.length - config.maxSize);
       }
 
-      console.log("[recordState] Gravado! Histórico:", newPast.length);
 
       return {
         history: {
@@ -278,11 +266,6 @@ export const createHistorySlice: StateCreator<
     const targetState = past[targetIndex];
     const lastState = past[past.length - 1];
 
-    console.log("[undo] ↶ Desfazendo:", {
-      action: lastState.action.type,
-      description: lastState.action.description,
-      voltandoPara: targetState.action.description,
-    });
 
     // Pausa recording
     get().pauseRecording();
@@ -311,10 +294,6 @@ export const createHistorySlice: StateCreator<
     // settings.slice.ts (updateSetting/resetSettings).
     triggerFormBuilderAutoSave(get(), false);
 
-    console.log("[undo] Desfeito! Histórico:", {
-      past: get().history.past.length,
-      future: get().history.future.length,
-    });
   },
 
   /**
@@ -342,10 +321,6 @@ export const createHistorySlice: StateCreator<
 
     const nextState = future[0];
 
-    console.log("[redo] ↷ Refazendo:", {
-      action: nextState.action.type,
-      description: nextState.action.description,
-    });
 
     // Pausa recording
     get().pauseRecording();
@@ -372,10 +347,6 @@ export const createHistorySlice: StateCreator<
     // então precisa disparar o autosave REST diretamente.
     triggerFormBuilderAutoSave(get(), false);
 
-    console.log("[redo] Refeito! Histórico:", {
-      past: get().history.past.length,
-      future: get().history.future.length,
-    });
   },
 
   /**

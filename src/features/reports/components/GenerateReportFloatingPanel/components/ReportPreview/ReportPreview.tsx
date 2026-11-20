@@ -30,7 +30,7 @@ import type {
 interface ReportPreviewProps {
   type: ReportType;
   format: ReportFormatType;
-  eventName: string;
+  originName: string;
   primaryColor: string;
   logoUrl?: string;
   // false = relatório sem logo (some o quadro do cabeçalho).
@@ -206,7 +206,7 @@ const MandatorySample: React.FC<{ type: ReportType }> = ({ type }) => {
 const ReportPreview: React.FC<ReportPreviewProps> = ({
   type,
   format,
-  eventName,
+  originName,
   primaryColor,
   logoUrl,
   showLogo = true,
@@ -234,7 +234,7 @@ const ReportPreview: React.FC<ReportPreviewProps> = ({
         {format === "csv" || format === "xlsx" ? (
           <ReportTablePreview
             format={format}
-            eventName={eventName}
+            originName={originName}
             reportLabel={TYPE_CONFIG[type].label}
             primaryColor={primaryColor}
             tableTheme={tableTheme}
@@ -254,7 +254,7 @@ const ReportPreview: React.FC<ReportPreviewProps> = ({
                 </span>
               )}
               <div className={styles.bandText}>
-                <span className={styles.bandTitle}>{eventName}</span>
+                <span className={styles.bandTitle}>{originName}</span>
                 <span className={styles.bandSubtitle}>Relatório de {TYPE_CONFIG[type].label}</span>
               </div>
             </div>

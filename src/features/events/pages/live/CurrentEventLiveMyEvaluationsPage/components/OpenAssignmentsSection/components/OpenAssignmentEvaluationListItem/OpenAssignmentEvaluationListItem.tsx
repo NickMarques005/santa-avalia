@@ -7,6 +7,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import AlertMessage from "@/shared/components/feedback/message/AlertMessage";
 import EvaluationStatusPill from "@/features/evaluations/components/_shared/EvaluationStatusPill";
+import EvaluationStopwatchChip from "@/features/evaluations/components/_shared/EvaluationStopwatch/EvaluationStopwatchChip";
 import images from "@/shared/utils/ui/images/images";
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
@@ -54,6 +55,7 @@ const OpenAssignmentEvaluationListItem: React.FC<OpenAssignmentEvaluationListIte
   const canManage = event?.permissions.canManageEvaluations === true;
   // Atalho pro formulário em Recursos — mesma regra do live (quem gerencia recursos ou avaliações).
   const canOpenForm = canManage || event?.permissions.canManageResources === true;
+  const timerMinutes = event?.settings?.evaluation?.evaluationTimerMinutes ?? null;
   const { handleAction, isManaging, dialogs, confirmAndRun } = useEvaluationRowActions({ canManage, fallbackEventId: eventId });
 
   const handleStart = (form: OpenAssignmentForm) => {
@@ -193,6 +195,11 @@ const OpenAssignmentEvaluationListItem: React.FC<OpenAssignmentEvaluationListIte
                     dueAt={form.sessionEndsAt}
                   />
                 )}
+                <EvaluationStopwatchChip
+                  timer={form.timer}
+                  durationMinutes={timerMinutes}
+                  finished={!form.evaluationStatus || !OPEN_STATUSES.includes(form.evaluationStatus)}
+                />
                 {form.slotsLeft !== null && form.state !== "full" && (
                   <span>
                     {form.slotsLeft} {form.slotsLeft === 1 ? "vaga restante" : "vagas restantes"}

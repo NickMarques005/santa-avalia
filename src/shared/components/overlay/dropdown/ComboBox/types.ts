@@ -34,6 +34,9 @@ export interface ComboBoxProps {
   loadingMoreLabel?: string;
 
   selectedLabels?: string[];
+  // "count": o gatilho mostra só "N {resourceNamePlural}" (nomes ficam no title/dropdown) — para
+  // espaços estreitos onde a lista de nomes não cabe.
+  selectedDisplay?: "labels" | "count";
   resourceNameSingular?: string;
   resourceNamePlural?: string;
 

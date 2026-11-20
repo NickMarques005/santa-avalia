@@ -4,6 +4,7 @@ import { useInternalNavigation } from "@/app/contexts/navigation/InternalNavigat
 import RecentFormsView from "./RecentFormsView";
 import EventFormsView from "./EventFormsView";
 import GoogleFormsView from "./GoogleFormsView";
+import TemplateFormsView from "./TemplateFormsView";
 import { FormSelectionTabType } from "@/features/form-builder/constants/importQuestionTab.options";
 
 interface FormSelectionViewNavigationProps {
@@ -20,6 +21,8 @@ const defaultTabToComponent = (
       return <RecentFormsView />;
     case "events":
       return <EventFormsView />;
+    case "templates":
+      return <TemplateFormsView />;
     case "google":
       return <GoogleFormsView />;
     default:
@@ -43,7 +46,7 @@ const FormSelectionViewNavigation: React.FC<
   const isNavigatingForward = useMemo(() => {
     if (!previousTab) return true;
 
-    const tabOrder: FormSelectionTabType[] = ["recent", "events", "google"];
+    const tabOrder: FormSelectionTabType[] = ["recent", "events", "templates", "google"];
     const currentIndex = tabOrder.indexOf(activeTab);
     const prevIndex = tabOrder.indexOf(previousTab);
 

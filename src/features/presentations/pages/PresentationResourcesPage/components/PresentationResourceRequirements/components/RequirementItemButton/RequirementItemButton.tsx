@@ -1,7 +1,13 @@
 import React from "react";
 import clsx from "clsx";
 import type { IconType } from "react-icons";
-import { LuChevronRight, LuCircle, LuCircleCheck, LuCircleDashed, LuLock } from "react-icons/lu";
+import {
+  LuChevronRight,
+  LuCircle,
+  LuCircleCheck,
+  LuCircleDashed,
+  LuLock,
+} from "react-icons/lu";
 import type { RequirementStatus } from "../../types";
 import type { RequirementItemButtonProps } from "./types";
 import styles from "./RequirementItemButton.module.scss";
@@ -21,7 +27,10 @@ const STATUS_LABEL: Record<RequirementStatus, string> = {
 };
 
 // Um requisito/recurso: ícone de estado (sem dot), nome e contagem. Leva até a seção correspondente.
-const RequirementItemButton: React.FC<RequirementItemButtonProps> = ({ item, onSelect }) => {
+const RequirementItemButton: React.FC<RequirementItemButtonProps> = ({
+  item,
+  onSelect,
+}) => {
   const Icon = STATUS_ICON[item.status];
 
   return (

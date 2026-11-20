@@ -1,5 +1,5 @@
 import type { ProfileEventItem } from "@/features/profile/types/profile.types";
-import { pluralize } from "@/features/profile/helpers/profile.helpers";
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 const VISIBILITY_LABEL: Record<string, string> = {
   private: "Privado",
@@ -18,7 +18,7 @@ export const describeEventRole = (event: ProfileEventItem): string => {
 /** "48 projetos · 14 membros" (projetos escondidos pelo evento chegam como 0 e não aparecem). */
 export const describeEventCounts = (event: ProfileEventItem): string => {
   const parts: string[] = [];
-  if (event.projectCount > 0) parts.push(pluralize(event.projectCount, "projeto", "projetos"));
-  parts.push(pluralize(event.memberCount, "membro", "membros"));
+  if (event.projectCount > 0) parts.push(formatCount(event.projectCount, "projeto", "projetos"));
+  parts.push(formatCount(event.memberCount, "membro", "membros"));
   return parts.join(" · ");
 };

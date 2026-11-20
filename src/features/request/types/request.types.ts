@@ -3,9 +3,7 @@ import { CompactAppUser } from "../../user/types/user.types";
 export type RequestType =
   | "account_validation"
   | "account_reactivation"
-  | "role_change"
-  | "event_access"
-  | "project_evaluation";
+  | "role_change";
 
 export type RequestStatus = "pending" | "approved" | "rejected";
 
@@ -35,16 +33,6 @@ export interface RequestData {
 
   // role_change_request
   requestedRole?: string;
-
-  // event_access_request
-  eventId?: string;
-  eventTitle?: string;
-
-  // project_evaluation_request
-  projectId?: string;
-  projectTitle?: string;
-  formId?: string;
-  formTitle?: string;
 
   createdAt: Date;
   expiresAt?: Date;

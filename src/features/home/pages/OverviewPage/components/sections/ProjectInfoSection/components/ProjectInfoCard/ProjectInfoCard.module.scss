@@ -95,3 +95,39 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+// 2 por linha em container estreito (o .infoCell do EventOverviewWrapperSection).
+@container (max-width: 520px) {
+    .card {
+        gap: 0.5rem;
+        padding: 0.7rem 0.7rem 0.7rem 0.85rem;
+        border-radius: 12px;
+    }
+
+    .iconWrapper {
+        width: 26px;
+        height: 26px;
+
+        svg {
+            width: 13px;
+            height: 13px;
+        }
+    }
+
+    .label {
+        font-size: 0.68rem;
+    }
+
+    .value {
+        font-size: 1.25rem;
+    }
+
+    .sub {
+        font-size: 0.62rem;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+}

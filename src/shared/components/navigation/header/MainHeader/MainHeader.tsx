@@ -24,6 +24,7 @@ import { RiMenuFoldLine, RiMenuUnfoldLine } from "react-icons/ri";
 import PublicSearchButton from "@/features/main/components/PublicSearchButton";
 import PublicLiveEventsButton from "@/features/main/components/PublicLiveEventsButton";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import useFloatingObstacle from "@/shared/hooks/ui/drag/useFloatingObstacle";
 
 const routeMap = {
   events: MainPaths.EVENTS,
@@ -40,7 +41,7 @@ const MainHeader: React.FC<MainHeaderProps> = ({
   variant = "default",
 }) => {
   const { navigateToMainRoot } = useMainNavigation();
-  const { isTabletSmallDown } = useResponsive();
+  const { isTabletSmallDown, isTabletDown } = useResponsive();
 
   const headerSizes = useHeaderComponentSize("main");
   const isToggleMenuActive = sidebarToggle.isOpen;
@@ -48,9 +49,12 @@ const MainHeader: React.FC<MainHeaderProps> = ({
 
   const isSupportVariant = variant === "doc" || variant === "help";
 
+  // Widgets flutuantes (DraggableFloating) desviam deste elemento.
+  const obstacleRef = useFloatingObstacle();
+
   return (
     <>
-      <div className="header-fixed-wrapper">
+      <div ref={obstacleRef} className="header-fixed-wrapper">
         <header className={styles.header}>
           <div className={styles.headerWrapper}>
             <div className={styles.left}>
@@ -77,8 +81,8 @@ const MainHeader: React.FC<MainHeaderProps> = ({
               <WrapperLogoApp
                 navigateTo={navigateToMainRoot}
                 variant={"default"}
-                showLabel
                 size={headerSizes.logo}
+                showLabel={!isTabletDown}
               />
             </div>
 

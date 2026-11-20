@@ -8,6 +8,7 @@ import AppSidebarHeader from "./AppSidebarHeader";
 import AppSidebarToolsMenu from "./AppSidebarTools/AppSidebarTools";
 import SidebarGlobalSearch from "@/features/search/components/SidebarGlobalSearch";
 import LiveEventsSidebarWidget from "@/features/events/components/LiveEventsSidebarWidget";
+import useFloatingObstacle from "@/shared/hooks/ui/drag/useFloatingObstacle";
 
 const AppSidebar: React.FC<AppSidebarProps> = ({
   appLocation,
@@ -22,8 +23,11 @@ const AppSidebar: React.FC<AppSidebarProps> = ({
   const flatMenuItems = menuItems.flatMap((s) => s.items ?? []);
   const toolsBlock = toolsItems?.[0]?.items ?? [];
 
+  // Widgets flutuantes (DraggableFloating) desviam deste elemento.
+  const obstacleRef = useFloatingObstacle();
+
   return (
-    <div className={styles.sidebarWrapper}>
+    <div ref={obstacleRef} className={styles.sidebarWrapper}>
       <Sidebar
         width={"80px"}
         backgroundColor="transparent"

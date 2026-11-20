@@ -1,6 +1,15 @@
 import React, { useMemo, useRef, useState } from "react";
 import clsx from "clsx";
-import { LuBan, LuCheck, LuClock, LuCopy, LuRefreshCw, LuSend, LuUserPlus, LuUserRoundCheck } from "react-icons/lu";
+import {
+  LuBan,
+  LuCheck,
+  LuClock,
+  LuCopy,
+  LuRefreshCw,
+  LuSend,
+  LuUserPlus,
+  LuUserRoundCheck,
+} from "react-icons/lu";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import Button from "@/shared/components/controls/toggle/button/Button";
@@ -41,14 +50,18 @@ interface ExternalEvaluatorsSectionProps {
 
 type InviteView = "list" | "create" | "link";
 
-const STATUS_PILL: Record<ExternalInviteStatus, { label: string; icon: React.ElementType; className: string }> = {
+const STATUS_PILL: Record<
+  ExternalInviteStatus,
+  { label: string; icon: React.ElementType; className: string }
+> = {
   active: { label: "Ativo", icon: LuCheck, className: styles.pillActive },
   expired: { label: "Vencido", icon: LuClock, className: styles.pillExpired },
   revoked: { label: "Revogado", icon: LuBan, className: styles.pillRevoked },
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const errorMessage = (error: unknown, fallback: string) => (error instanceof Error && error.message ? error.message : fallback);
+const errorMessage = (error: unknown, fallback: string) =>
+  error instanceof Error && error.message ? error.message : fallback;
 
 /** Link em claro: só existe na resposta de convidar/regenerar — mostramos uma vez, com botão de copiar. */
 interface LinkView {
@@ -62,20 +75,26 @@ interface LinkView {
  * apresentação. Lista → Convidar → Link navegam por views dentro do próprio card (sem painel sobre painel).
  * Quem não pode gerenciar avaliações recebe 403 na listagem: a seção simplesmente não aparece.
  */
-const ExternalEvaluatorsSection: React.FC<ExternalEvaluatorsSectionProps> = (props) => {
+const ExternalEvaluatorsSection: React.FC<ExternalEvaluatorsSectionProps> = (
+  props,
+) => {
   const [linkName, setLinkName] = useState("");
-  const viewMetadata = useMemo<Partial<Record<InviteView, ViewMeta<InviteView>>>>(
+  const viewMetadata = useMemo<
+    Partial<Record<InviteView, ViewMeta<InviteView>>>
+  >(
     () => ({
       create: {
         id: "create",
         title: "Convidar avaliador externo",
-        description: "A pessoa recebe por e-mail um link pessoal para avaliar sem criar conta. O link vale enquanto as avaliações estiverem abertas.",
+        description:
+          "A pessoa recebe por e-mail um link pessoal para avaliar sem criar conta. O link vale enquanto as avaliações estiverem abertas.",
         icon: null,
       },
       link: {
         id: "link",
         title: `Link de ${linkName}`,
-        description: "Enviamos este link por e-mail. Ele só aparece agora — se perder, gere um novo (o anterior para de funcionar).",
+        description:
+          "Enviamos este link por e-mail. Ele só aparece agora — se perder, gere um novo (o anterior para de funcionar).",
         icon: null,
       },
     }),
@@ -83,20 +102,21 @@ const ExternalEvaluatorsSection: React.FC<ExternalEvaluatorsSectionProps> = (pro
   );
 
   return (
-    <InternalNavigationProvider<InviteView> initialView="list" viewMetadata={viewMetadata}>
+    <InternalNavigationProvider<InviteView>
+      initialView="list"
+      viewMetadata={viewMetadata}
+    >
       <ExternalEvaluatorsContent {...props} onLinkName={setLinkName} />
     </InternalNavigationProvider>
   );
 };
 
-const ExternalEvaluatorsContent: React.FC<ExternalEvaluatorsSectionProps & { onLinkName: (name: string) => void }> = ({
-  scope,
-  locked = false,
-  appearance = "card",
-  onLinkName,
-}) => {
+const ExternalEvaluatorsContent: React.FC<
+  ExternalEvaluatorsSectionProps & { onLinkName: (name: string) => void }
+> = ({ scope, locked = false, appearance = "card", onLinkName }) => {
   const { success, error } = useRequestToast();
-  const { currentView, navigateTo, goBack, reset } = useInternalNavigation<InviteView>();
+  const { currentView, navigateTo, goBack, reset } =
+    useInternalNavigation<InviteView>();
   const invitesQuery = useExternalInvites(scope);
   const createInvite = useCreateExternalInvite(scope);
   const revokeInvite = useRevokeExternalInvite(scope);
@@ -114,8 +134,14 @@ const ExternalEvaluatorsContent: React.FC<ExternalEvaluatorsSectionProps & { onL
   const currentViewRef = useRef(currentView);
   currentViewRef.current = currentView;
 
-  const targetsQuery = useExternalInviteTargets(scope, currentView === "create");
-  const projects = useMemo(() => targetsQuery.data?.data?.projects ?? [], [targetsQuery.data]);
+  const targetsQuery = useExternalInviteTargets(
+    scope,
+    currentView === "create",
+  );
+  const projects = useMemo(
+    () => targetsQuery.data?.data?.projects ?? [],
+    [targetsQuery.data],
+  );
 
   if (invitesQuery.isError) return null;
   const invites = invitesQuery.data?.data ?? [];
@@ -149,9 +175,14 @@ const ExternalEvaluatorsContent: React.FC<ExternalEvaluatorsSectionProps & { onL
     });
 
   const handleCreate = async () => {
-    if (name.trim().length < 2) return setFormError("Informe o nome de quem vai avaliar.");
-    if (!EMAIL_PATTERN.test(email.trim())) return setFormError("Informe um e-mail válido — o link é enviado para ele.");
-    if (!allTargets && selected.size === 0) return setFormError("Escolha ao menos uma avaliação.");
+    if (name.trim().length < 2)
+      return setFormError("Informe o nome de quem vai avaliar.");
+    if (!EMAIL_PATTERN.test(email.trim()))
+      return setFormError(
+        "Informe um e-mail válido — o link é enviado para ele.",
+      );
+    if (!allTargets && selected.size === 0)
+      return setFormError("Escolha ao menos uma avaliação.");
     setFormError(null);
 
     const targets = allTargets
@@ -161,10 +192,18 @@ const ExternalEvaluatorsContent: React.FC<ExternalEvaluatorsSectionProps & { onL
           return { projectId, formId };
         });
     try {
-      const response = await createInvite.mutateAsync({ name: name.trim(), email: email.trim(), targets });
+      const response = await createInvite.mutateAsync({
+        name: name.trim(),
+        email: email.trim(),
+        targets,
+      });
       if (!response.data) return;
       resetForm();
-      showLink({ name: response.data.invite.name, link: response.data.link, warnings: response.data.warnings });
+      showLink({
+        name: response.data.invite.name,
+        link: response.data.link,
+        warnings: response.data.warnings,
+      });
     } catch (e) {
       setFormError(errorMessage(e, "Não foi possível criar o convite."));
     }
@@ -173,7 +212,8 @@ const ExternalEvaluatorsContent: React.FC<ExternalEvaluatorsSectionProps & { onL
   const handleRegenerate = async (invite: ExternalInvite) => {
     try {
       const response = await regenerateInvite.mutateAsync(invite.id);
-      if (response.data) showLink({ name: invite.name, link: response.data.link });
+      if (response.data)
+        showLink({ name: invite.name, link: response.data.link });
     } catch (e) {
       error(errorMessage(e, "Não foi possível gerar um novo link."));
     }
@@ -183,7 +223,10 @@ const ExternalEvaluatorsContent: React.FC<ExternalEvaluatorsSectionProps & { onL
     if (!toRevoke) return;
     try {
       await revokeInvite.mutateAsync(toRevoke.id);
-      success("O link deixou de funcionar. O que já foi enviado continua valendo.", "Convite revogado");
+      success(
+        "O link deixou de funcionar. O que já foi enviado continua valendo.",
+        "Convite revogado",
+      );
     } catch (e) {
       error(errorMessage(e, "Não foi possível revogar o convite."));
     } finally {
@@ -216,7 +259,10 @@ const ExternalEvaluatorsContent: React.FC<ExternalEvaluatorsSectionProps & { onL
           const pill = STATUS_PILL[invite.status];
           const active = invite.status === "active";
           return (
-            <div key={invite.id} className={clsx(styles.row, !active && styles.rowInactive)}>
+            <div
+              key={invite.id}
+              className={clsx(styles.row, !active && styles.rowInactive)}
+            >
               <div className={styles.info}>
                 <p className={styles.name}>
                   {invite.name}
@@ -226,10 +272,17 @@ const ExternalEvaluatorsContent: React.FC<ExternalEvaluatorsSectionProps & { onL
                   </span>
                 </p>
                 <p className={styles.meta}>
-                  {invite.email} · {invite.completedCount} enviada{invite.completedCount === 1 ? "" : "s"} ·{" "}
-                  {invite.accessCount} acesso{invite.accessCount === 1 ? "" : "s"}
-                  {invite.lastAccessAt ? ` (último ${formatRelativeTimeFromNow(invite.lastAccessAt)})` : ""} ·{" "}
-                  {invite.allTargets ? "todos os projetos" : `${invite.targets.length} avaliaç${invite.targets.length === 1 ? "ão" : "ões"}`}
+                  {invite.email} · {invite.completedCount} enviada
+                  {invite.completedCount === 1 ? "" : "s"} ·{" "}
+                  {invite.accessCount} acesso
+                  {invite.accessCount === 1 ? "" : "s"}
+                  {invite.lastAccessAt
+                    ? ` (último ${formatRelativeTimeFromNow(invite.lastAccessAt)})`
+                    : ""}{" "}
+                  ·{" "}
+                  {invite.allTargets
+                    ? "todos os projetos"
+                    : `${invite.targets.length} avaliaç${invite.targets.length === 1 ? "ão" : "ões"}`}
                 </p>
               </div>
               {active && !locked && (
@@ -239,12 +292,21 @@ const ExternalEvaluatorsContent: React.FC<ExternalEvaluatorsSectionProps & { onL
                     scheme="neutral"
                     size="xs"
                     leftIcon={LuRefreshCw}
-                    loading={regenerateInvite.isPending && regenerateInvite.variables === invite.id}
+                    loading={
+                      regenerateInvite.isPending &&
+                      regenerateInvite.variables === invite.id
+                    }
                     onClick={() => handleRegenerate(invite)}
                   >
                     Novo link
                   </Button>
-                  <Button variant="ghost" scheme="danger" size="xs" leftIcon={LuBan} onClick={() => setToRevoke(invite)}>
+                  <Button
+                    variant="ghost"
+                    scheme="danger"
+                    size="xs"
+                    leftIcon={LuBan}
+                    onClick={() => setToRevoke(invite)}
+                  >
                     Revogar
                   </Button>
                 </div>
@@ -258,7 +320,14 @@ const ExternalEvaluatorsContent: React.FC<ExternalEvaluatorsSectionProps & { onL
   const renderCreate = () => (
     <div className={styles.form}>
       <div className={styles.fieldsRow}>
-        <FormInputField id="external-invite-name" value={name} onChange={(e) => setName(e.target.value)} showTitle title="Nome" required />
+        <FormInputField
+          id="external-invite-name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          showTitle
+          title="Nome"
+          required
+        />
         <FormInputField
           id="external-invite-email"
           type="email"
@@ -277,12 +346,23 @@ const ExternalEvaluatorsContent: React.FC<ExternalEvaluatorsSectionProps & { onL
         selected={selected}
         onToggle={toggle}
       />
-      {formError && <InfoMessage dismissible={false} variant="error" description={formError} compact />}
+      {formError && (
+        <InfoMessage
+          dismissible={false}
+          variant="error"
+          description={formError}
+          compact
+        />
+      )}
       <div className={styles.footer}>
         <Button variant="outline" scheme="neutral" onClick={cancelCreate}>
           Cancelar
         </Button>
-        <Button leftIcon={LuSend} loading={createInvite.isPending} onClick={handleCreate}>
+        <Button
+          leftIcon={LuSend}
+          loading={createInvite.isPending}
+          onClick={handleCreate}
+        >
           Enviar convite
         </Button>
       </div>
@@ -296,21 +376,24 @@ const ExternalEvaluatorsContent: React.FC<ExternalEvaluatorsSectionProps & { onL
         {linkView.warnings && (
           <div className={styles.warnings}>
             {linkView.warnings.conflictedProjects.length > 0 && (
-              <InfoMessage dismissible={false}
+              <InfoMessage
+                dismissible={false}
                 variant="warning"
                 description={`Ficaram de fora por conflito de interesse (a pessoa integra o grupo): ${linkView.warnings.conflictedProjects.join(", ")}.`}
                 compact
               />
             )}
             {linkView.warnings.formsWithUpload.length > 0 && (
-              <InfoMessage dismissible={false}
+              <InfoMessage
+                dismissible={false}
                 variant="warning"
                 description={`Perguntas de envio de arquivo não aparecem para externos e ficam fora da nota: ${linkView.warnings.formsWithUpload.map((form) => form.name).join(", ")}.`}
                 compact
               />
             )}
             {linkView.warnings.existingAccount && (
-              <InfoMessage dismissible={false}
+              <InfoMessage
+                dismissible={false}
                 variant="default"
                 description="Esse e-mail já tem conta no Santa Avalia: ao abrir o link, a pessoa entra com ela e a avaliação fica registrada na conta (sem precisar ser membro do evento)."
                 compact
@@ -335,14 +418,23 @@ const ExternalEvaluatorsContent: React.FC<ExternalEvaluatorsSectionProps & { onL
     return renderList();
   };
 
-  const headerRight = !locked && currentView === "list" && settledView === "list" && (
-    <Button variant="outline" scheme="neutral" size="sm" leftIcon={LuUserPlus} onClick={() => navigateTo("create")}>
-      Convidar
-    </Button>
-  );
+  const headerRight = !locked &&
+    currentView === "list" &&
+    settledView === "list" && (
+      <Button
+        variant="outline"
+        scheme="neutral"
+        size="sm"
+        leftIcon={LuUserPlus}
+        onClick={() => navigateTo("create")}
+      >
+        Convidar
+      </Button>
+    );
 
   const title = "Avaliadores externos";
-  const description = "Pessoas sem conta que avaliam por um link pessoal. As notas contam na consolidação com o peso médio.";
+  const description =
+    "Pessoas sem conta que avaliam por um link pessoal. As notas contam na consolidação com o peso médio.";
   const body = (
     <>
       <BaseViewNavigation<InviteView>
@@ -370,11 +462,19 @@ const ExternalEvaluatorsContent: React.FC<ExternalEvaluatorsSectionProps & { onL
   );
 
   return appearance === "section" ? (
-    <ContentSection title={title} description={description} headerSmallContent={headerRight}>
+    <ContentSection
+      title={title}
+      description={description}
+      headerSmallContent={headerRight}
+    >
       {body}
     </ContentSection>
   ) : (
-    <PageSectionCard title={title} description={description} headerRight={headerRight}>
+    <PageSectionCard
+      title={title}
+      description={description}
+      headerRight={headerRight}
+    >
       {body}
     </PageSectionCard>
   );

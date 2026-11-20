@@ -1,3 +1,5 @@
+import { pluralize } from "@/shared/utils/string/pluralize";
+
 /**
  * Validação de UMA resposta contra a configuração da questão (limites, formato, opções, grids).
  *
@@ -66,8 +68,6 @@ const compileRegex = (pattern: string | undefined, fullMatch: boolean): RegExp |
   }
 };
 
-const plural = (n: number, singular: string, pluralForm: string) => (n === 1 ? singular : pluralForm);
-
 const isUrl = (value: string): boolean => {
   try {
     const url = new URL(value);
@@ -95,10 +95,10 @@ const validateText = (value: string, v: Record<string, any>): string | null => {
 
   if (v.category === "length" && typeof v.lengthValue === "number") {
     if (v.lengthOperator === "min_chars" && text.length < v.lengthValue) {
-      return custom(`O texto deve ter no mínimo ${v.lengthValue} ${plural(v.lengthValue, "caractere", "caracteres")}.`);
+      return custom(`O texto deve ter no mínimo ${v.lengthValue} ${pluralize(v.lengthValue, "caractere", "caracteres")}.`);
     }
     if (v.lengthOperator === "max_chars" && text.length > v.lengthValue) {
-      return custom(`O texto deve ter no máximo ${v.lengthValue} ${plural(v.lengthValue, "caractere", "caracteres")}.`);
+      return custom(`O texto deve ter no máximo ${v.lengthValue} ${pluralize(v.lengthValue, "caractere", "caracteres")}.`);
     }
   }
 
@@ -188,10 +188,10 @@ const validateCheckboxes = (value: unknown, q: AnswerValidatableQuestion): strin
   if (otherError) return otherError;
   const { minSelections, maxSelections } = v;
   if (typeof minSelections === "number" && value.length < minSelections) {
-    return v.message || `Selecione no mínimo ${minSelections} ${plural(minSelections, "opção", "opções")}.`;
+    return v.message || `Selecione no mínimo ${minSelections} ${pluralize(minSelections, "opção", "opções")}.`;
   }
   if (typeof maxSelections === "number" && value.length > maxSelections) {
-    return v.message || `Selecione no máximo ${maxSelections} ${plural(maxSelections, "opção", "opções")}.`;
+    return v.message || `Selecione no máximo ${maxSelections} ${pluralize(maxSelections, "opção", "opções")}.`;
   }
   return null;
 };
@@ -200,7 +200,7 @@ const validateFiles = (value: unknown, q: AnswerValidatableQuestion): string | n
   if (!Array.isArray(value) || !value.every((id) => typeof id === "string")) return "Resposta em formato inválido.";
   if (new Set(value).size !== value.length) return "Resposta em formato inválido.";
   const max = q.fileConfig?.maxFiles;
-  if (typeof max === "number" && value.length > max) return `Envie no máximo ${max} ${plural(max, "arquivo", "arquivos")}.`;
+  if (typeof max === "number" && value.length > max) return `Envie no máximo ${max} ${pluralize(max, "arquivo", "arquivos")}.`;
   return null;
 };
 

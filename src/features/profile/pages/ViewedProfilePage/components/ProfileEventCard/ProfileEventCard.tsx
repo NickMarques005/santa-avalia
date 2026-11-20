@@ -6,12 +6,8 @@ import GenericProgressBar from "@/shared/components/feedback/progress-bar/Generi
 import { eventViewPath } from "@/features/main/constants/publicEventPaths";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import { formatPeriodLabel } from "@/shared/utils/date/formatDate";
-import {
-  formatScore,
-  getProfileEventStatusDisplay,
-  pluralize,
-  toPercent,
-} from "@/features/profile/helpers/profile.helpers";
+import { formatScore, getProfileEventStatusDisplay, toPercent } from "@/features/profile/helpers/profile.helpers";
+import { formatCount } from "@/shared/utils/string/pluralize";
 import { describeEventCounts, describeEventRole } from "./profileEventCard.helpers";
 import type { ProfileEventCardProps } from "./types";
 import styles from "./ProfileEventCard.module.scss";
@@ -66,7 +62,7 @@ const ProfileEventCard: React.FC<ProfileEventCardProps> = ({ event, isOwner, cla
             <div className={styles.progress}>
               <span className={styles.progressText}>
                 {isOwner ? "Você avaliou" : "Avaliou"} {evaluation.completed} de{" "}
-                {pluralize(evaluation.assigned, "avaliação", "avaliações")}
+                {formatCount(evaluation.assigned, "avaliação", "avaliações")}
               </span>
               <GenericProgressBar
                 progress={toPercent(evaluation.completed, evaluation.assigned)}

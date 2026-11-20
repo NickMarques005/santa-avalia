@@ -10,6 +10,7 @@ import {
 import type { SessionIdleState } from "@/features/events/helpers/live/resolveSessionIdleState";
 import type { Occurrence } from "@/shared/types/features/period/period.types";
 import styles from "./SessionIdleBanner.module.scss";
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 const COUNTDOWN_TICK_MS = 30_000;
 
@@ -29,8 +30,6 @@ interface SessionIdleBannerProps {
   onViewResults: () => void;
   onCreateSession: () => void;
 }
-
-const pluralize = (count: number, singular: string, plural: string) => `${count} ${count === 1 ? singular : plural}`;
 
 const SessionIdleBanner: React.FC<SessionIdleBannerProps> = ({
   state,
@@ -80,8 +79,8 @@ const SessionIdleBanner: React.FC<SessionIdleBannerProps> = ({
         <>
           <h3 className={styles.title}>Todas as sessões foram concluídas</h3>
           <p className={styles.subtitle}>
-            {pluralize(stats.totalSessions, "sessão", "sessões")} ·{" "}
-            {pluralize(stats.completedEvaluations, "avaliação realizada", "avaliações realizadas")}
+            {formatCount(stats.totalSessions, "sessão", "sessões")} ·{" "}
+            {formatCount(stats.completedEvaluations, "avaliação realizada", "avaliações realizadas")}
           </p>
           <Button scheme="white" variant="filled" onClick={onViewResults} className={styles.cta}>
             Ver resultados

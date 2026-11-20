@@ -1,5 +1,5 @@
 // formGlobalSettings.config.ts
-import { RiFileAddLine, RiHistoryLine, RiNotificationLine, RiSendPlaneLine, RiStarLine } from "react-icons/ri";
+import { RiFileAddLine, RiFileTextLine, RiHistoryLine, RiNotificationLine, RiSendPlaneLine, RiStarLine } from "react-icons/ri";
 import { SettingOption, SettingSection } from "@/features/form/types/form-settings.types";
 import { FormGlobalSettings } from "@/features/settings/types/formGlobalSettings.types";
 
@@ -124,6 +124,32 @@ export const FORM_GLOBAL_SETTINGS_SECTIONS: SettingSection[] = [{
     settingKey: "defaultNotifyOnSubmission",
     defaultValue: true,
     controlType: "toggle",
+  }],
+}, {
+  id: "form-session",
+  title: "Sessão do formulário",
+  description: "O que acontece com o formulário quando você sai do editor",
+  icon: RiFileTextLine,
+  options: [{
+    id: "form-session-on-exit",
+    title: "Ao sair do formulário",
+    description: "Escolha se o formulário continua aberto para você voltar de onde parou ou se fecha quando você sai. Nenhuma alteração é perdida",
+    settingKey: "formSessionOnExit",
+    defaultValue: "ask",
+    controlType: "select",
+    selectOptions: [{
+      value: "ask",
+      label: "Perguntar",
+      description: "Pergunta a cada saída do editor",
+    }, {
+      value: "keep",
+      label: "Manter aberto",
+      description: "Continua aberto para você voltar depois",
+    }, {
+      value: "close",
+      label: "Fechar",
+      description: "Fecha ao sair do editor",
+    }],
   }],
 }, {
   id: "versioning",

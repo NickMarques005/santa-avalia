@@ -1,11 +1,10 @@
 import React, { useRef, useState } from "react";
 import {
   LuPlus,
-  LuDownload,
-  LuUpload,
   LuLayers,
   LuFilePlus,
   LuFileText,
+  LuFileUp,
 } from "react-icons/lu";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import Button from "@/shared/components/controls/toggle/button/Button";
@@ -35,6 +34,7 @@ const ResourceActionsRenderer: React.FC<ResourceActionsRendererProps> = ({
   activeTab,
   onCreateResource,
   onAddDisciplineTemplates,
+  onImportResources,
 }) => {
   const { open: openCreateForm } = useEditEventCreateForm();
   const [isCreatePopoverOpen, setIsCreatePopoverOpen] = useState(false);
@@ -68,49 +68,31 @@ const ResourceActionsRenderer: React.FC<ResourceActionsRendererProps> = ({
             triggerRef={createTriggerRef}
             onSelect={handleSelectResourceType}
           />
-          <Button
-            variant="outline"
-            scheme="neutral"
-            leftIcon={LuUpload}
-            onClick={() => console.log("importar recursos")}
-          >
-            Importar
-          </Button>
         </EventPermissionGate>
-        <Button
-          variant="outline"
-          scheme="neutral"
-          leftIcon={LuDownload}
-          onClick={() => console.log("exportar recursos")}
-        >
-          Exportar
-        </Button>
       </>
     );
   }
 
   if (activeTab === "projects") {
     return (
-      <>
+      <EventPermissionGate require="canManageResources">
         <Button
           variant="outline"
           scheme="neutral"
-          leftIcon={LuDownload}
-          onClick={() => console.log("exportar projetos")}
+          leftIcon={LuFileUp}
+          onClick={() => onImportResources?.("projects")}
         >
-          Exportar
+          Importar CSV
         </Button>
-        <EventPermissionGate require="canManageResources">
-          <Button
-            variant="filled"
-            scheme="primary"
-            leftIcon={LuPlus}
-            onClick={() => onCreateResource("project")}
-          >
-            Criar Projeto
-          </Button>
-        </EventPermissionGate>
-      </>
+        <Button
+          variant="filled"
+          scheme="primary"
+          leftIcon={LuPlus}
+          onClick={() => onCreateResource("project")}
+        >
+          Criar Projeto
+        </Button>
+      </EventPermissionGate>
     );
   }
 
@@ -120,18 +102,18 @@ const ResourceActionsRenderer: React.FC<ResourceActionsRendererProps> = ({
         <Button
           variant="outline"
           scheme="neutral"
-          leftIcon={LuUpload}
-          onClick={() => console.log("importar disciplinas")}
-        >
-          Importar
-        </Button>
-        <Button
-          variant="outline"
-          scheme="neutral"
           leftIcon={LuLayers}
           onClick={onAddDisciplineTemplates}
         >
           Adicionar templates
+        </Button>
+        <Button
+          variant="outline"
+          scheme="neutral"
+          leftIcon={LuFileUp}
+          onClick={() => onImportResources?.("disciplines")}
+        >
+          Importar CSV
         </Button>
         <Button
           variant="filled"
@@ -148,14 +130,6 @@ const ResourceActionsRenderer: React.FC<ResourceActionsRendererProps> = ({
   if (activeTab === "forms") {
     return (
       <EventPermissionGate require="canManageResources">
-        <Button
-          variant="outline"
-          scheme="neutral"
-          leftIcon={LuUpload}
-          onClick={() => console.log("importar formulários")}
-        >
-          Importar
-        </Button>
         <ActionDropdown
           label="Novo formulário"
           icon={LuPlus}

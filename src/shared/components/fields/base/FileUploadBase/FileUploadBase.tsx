@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import clsx from "clsx";
 import styles from "./FileUploadBase.module.scss";
 import { FileFieldProps } from "@/shared/types/components/base-fields.types";
+import { requestToastService } from "@/resources/toast/requestToastService";
 
 const FileUploadBase: React.FC<FileFieldProps> = ({
   id,
@@ -21,13 +22,13 @@ const FileUploadBase: React.FC<FileFieldProps> = ({
     const selectedFiles = Array.from(e.target.files || []);
 
     if (maxFiles && files.length + selectedFiles.length > maxFiles) {
-      window.alert(`Você pode enviar no máximo ${maxFiles} arquivo(s)`);
+      requestToastService.error(`Você pode enviar no máximo ${maxFiles} arquivo(s)`);
       return;
     }
 
     const oversized = selectedFiles.filter((f) => f.size > maxSizeMB * 1024 * 1024);
     if (oversized.length > 0) {
-      window.alert(`Alguns arquivos excedem o tamanho máximo de ${maxSizeMB}MB`);
+      requestToastService.error(`Alguns arquivos excedem o tamanho máximo de ${maxSizeMB}MB`);
       return;
     }
 

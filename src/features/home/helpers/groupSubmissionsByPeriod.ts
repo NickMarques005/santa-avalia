@@ -14,9 +14,6 @@ function formatDayLabel(date: Date): string {
  * Agrupa registros brutos em pontos de gráfico de acordo com o período.
  * Todos os buckets são pré-populados com zero para garantir eixo X completo.
  * A janela de tempo é calculada retroativamente a partir de `now`.
- *
- * Em produção, `now` será `new Date()`. Em desenvolvimento usa NOW_MOCK
- * para que os registros do mock caiam nos buckets corretos.
  */
 export function groupSubmissionsByPeriod(
     records: SubmissionRecord[],

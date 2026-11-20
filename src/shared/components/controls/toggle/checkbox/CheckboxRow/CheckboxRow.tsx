@@ -15,6 +15,7 @@ const CheckboxRow: React.FC<CheckboxRowProps> = ({
   avatarUrl,
   avatarFallbackIcon: AvatarFallbackIcon,
   avatarThemeColor,
+  accentColor,
 }) => {
   const [imageFailed, setImageFailed] = useState(false);
   const showAvatar = !!avatarUrl || !!AvatarFallbackIcon;
@@ -29,6 +30,7 @@ const CheckboxRow: React.FC<CheckboxRowProps> = ({
         checked && styles.checked,
         disabled && styles.disabled,
       )}
+      style={accentColor ? ({ "--checkbox-row-accent": accentColor } as React.CSSProperties) : undefined}
     >
       <input
         type="checkbox"

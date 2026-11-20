@@ -11,9 +11,11 @@ import {
   LabelList,
   ReferenceLine,
 } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import HomeCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import ChartTooltip from "@/shared/components/overlay/tooltip/ChartTooltip/ChartTooltip";
 import ComboBox from "@/shared/components/overlay/dropdown/ComboBox";
+import { LuChartColumn } from "react-icons/lu";
 import { MAX_COMPARABLE_EVENTS } from "@/features/events/types/event-average-score.types";
 import { useContainerSize } from "@/shared/hooks/ui/useContainerSize";
 import AverageLabel from "./components/AverageLabel";
@@ -59,12 +61,20 @@ const EvaluationAverageScoreSection: React.FC<
             : "Comparativo de desempenho entre eventos",
         actionSlot: (
           <ComboBox
+            // Os padrões chegam depois do primeiro render: remonta para o ComboBox pegar a seleção inicial.
+            key={recentEventIds.join(",")}
             options={availableEvents}
             initialSelected={selectedEventIds}
             onChange={setSelectedEventIds}
-            placeholder="Selecionar eventos…"
+            placeholder="Escolher eventos…"
+            icon={LuChartColumn}
             allowMultiple
-            style={{ minWidth: 200 }}
+            selectedDisplay="count"
+            showHeader
+            title={`Eventos no gráfico (até ${MAX_COMPARABLE_EVENTS})`}
+            resourceNameSingular="evento comparado"
+            resourceNamePlural="eventos comparados"
+            style={{ width: 230, maxWidth: "100%" }}
           />
         ),
       }}
@@ -146,7 +156,7 @@ const EvaluationAverageScoreSection: React.FC<
               )}
 
               <Tooltip
-                content={
+                content={<FloatingChartTooltip content={
                   <ChartTooltip
                     formatEntry={(p) => ({
                       label: `média · ${p.payload["evaluatedProjects"]}/${p.payload["totalProjects"]} projetos`,
@@ -154,7 +164,7 @@ const EvaluationAverageScoreSection: React.FC<
                       color: getScoreBarColor(Number(p.value)),
                     })}
                   />
-                }
+                } />}
                 cursor={{ fill: "rgba(185,28,28,0.04)" }}
               />
 

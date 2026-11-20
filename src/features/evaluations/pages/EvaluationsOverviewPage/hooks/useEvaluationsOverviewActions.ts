@@ -17,10 +17,5 @@ export function useEvaluationsOverviewActions({
 
   const handleGenerateReport = useGenerateReportFromEvaluations({ evaluations: filteredEvaluations, restricted: false });
 
-  const handleViewStats = useCallback(() => {
-    // TODO: navegar pra página/painel de estatísticas de avaliação
-    console.log("Ver estatísticas");
-  }, []);
-
-  return { handleExportCSV, handleGenerateReport, handleViewStats };
+  return { handleExportCSV, handleGenerateReport };
 }

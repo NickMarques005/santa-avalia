@@ -6,6 +6,7 @@ import type { EventLiveData } from "@/features/events/types/event.live.types";
 import LiveHeaderPopoverShell from "../LiveHeaderPopoverShell/LiveHeaderPopoverShell";
 import LiveHeaderMetricBar from "../LiveHeaderMetricBar/LiveHeaderMetricBar";
 import styles from "./LiveHeaderProgressPopover.module.scss";
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 interface LiveHeaderProgressPopoverProps {
   isOpen: boolean;
@@ -15,9 +16,6 @@ interface LiveHeaderProgressPopoverProps {
 }
 
 const percent = (part: number, total: number) => (total > 0 ? Math.min(100, Math.round((part / total) * 100)) : 0);
-
-const plural = (count: number, singular: string, pluralForm: string) =>
-  `${count} ${count === 1 ? singular : pluralForm}`;
 
 // Detalhamento do progresso do evento: projetos finalizados, avaliações
 // feitas, o que ainda falta pra terminar tudo e a quebra por situação.
@@ -72,8 +70,8 @@ const LiveHeaderProgressPopover: React.FC<LiveHeaderProgressPopoverProps> = ({
           "Todas as avaliações previstas foram concluídas."
         ) : (
           <>
-            Faltam <strong>{plural(remainingEvaluations, "avaliação", "avaliações")}</strong> em{" "}
-            <strong>{plural(remainingProjects, "projeto", "projetos")}</strong> para concluir tudo.
+            Faltam <strong>{formatCount(remainingEvaluations, "avaliação", "avaliações")}</strong> em{" "}
+            <strong>{formatCount(remainingProjects, "projeto", "projetos")}</strong> para concluir tudo.
           </>
         )}
       </div>

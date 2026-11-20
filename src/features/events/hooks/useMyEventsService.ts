@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRetainedValue } from "@/shared/hooks/data/useRetainedValue";
 import { InfiniteData } from "@tanstack/react-query";
 import { PaginatedResult } from "@/shared/types/api/pagination.types";
 import {
@@ -61,15 +61,8 @@ export function useMyEventsService({
     lifecycle,
   });
 
-  const rawCounts = extractCounts(eventsQuery.data);
-
-  // Persiste os counts anteriores enquanto novos dados carregam.
-  // Evita que as abas fiquem sem contagem durante a transição de filtros.
-  const countsRef = useRef<MyEventsCounts | undefined>(undefined);
-  if (rawCounts !== undefined) {
-    countsRef.current = rawCounts;
-  }
-  const counts = rawCounts ?? countsRef.current;
+  // Mantém as contagens anteriores enquanto o filtro novo carrega.
+  const counts = useRetainedValue(extractCounts(eventsQuery.data));
 
   return {
     events: flattenPages(eventsQuery.data),

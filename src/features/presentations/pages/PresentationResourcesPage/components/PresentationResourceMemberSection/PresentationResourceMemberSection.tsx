@@ -5,6 +5,7 @@ import ContentSection from "@/shared/components/composition/section/ContentSecti
 import Button from "@/shared/components/controls/toggle/button/Button";
 import ProfileAvatar from "@/shared/components/primitives/avatar/ProfileAvatar";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
+import { getPresentationMemberRoleDisplay } from "@/features/presentations/helpers/presentationMemberRoleDisplay";
 import AddPresentationMembersFloatingPanel from "../AddPresentationMembersFloatingPanel";
 import { usePresentationMemberActions } from "./hooks/usePresentationMemberActions";
 import type { PresentationResourceMemberSectionProps } from "./types";
@@ -42,13 +43,8 @@ const PresentationResourceMemberSection: React.FC<PresentationResourceMemberSect
                 <ProfileAvatar avatarImage={participant.user.avatar} size={36} />
                 <span className={styles.info}>
                   <span className={styles.name}>{participant.user.name}</span>
-                  <span className={styles.role}>{participant.user.role}</span>
                 </span>
-                {isCreator ? (
-                  <EventResourceStatusBadge label="Criador" variant="purple" />
-                ) : participant.canManage ? (
-                  <EventResourceStatusBadge label="Gerencia" variant="info" />
-                ) : null}
+                <EventResourceStatusBadge {...getPresentationMemberRoleDisplay(participant, presentation.creatorId)} />
                 {canEdit && isDraft && !isCreator && (
                   <Button
                     size="sm"

@@ -25,12 +25,12 @@ const describePausePreview = ({ open, alreadyLocked }: FormRevisionPausePreview)
 };
 
 const OpenFormRevisionPanel: React.FC<OpenFormRevisionPanelProps> = ({ isOpen, onClose }) => {
-  const { open, loadPausePreview, isWorking } = useFormRevision();
+  const { open, loadPausePreview, isWorking, isLibraryForm } = useFormRevision();
   const [pauseResponses, setPauseResponses] = useState(false);
   const [preview, setPreview] = useState<FormRevisionPausePreview | null>(null);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || isLibraryForm) return;
     setPreview(null);
     let cancelled = false;
     void loadPausePreview().then((result) => !cancelled && setPreview(result));
@@ -54,12 +54,17 @@ const OpenFormRevisionPanel: React.FC<OpenFormRevisionPanelProps> = ({ isOpen, o
       onClose={onClose}
       onConfirm={handleConfirm}
       isLoading={isWorking}
-      title="Editar o formulário durante o evento?"
-      description="Você vai editar um rascunho desta versão. Os avaliadores continuam respondendo a versão publicada até você publicar a revisão — aí as notas já enviadas são recalculadas."
+      title={isLibraryForm ? "Revisar o formulário?" : "Editar o formulário durante o evento?"}
+      description={
+        isLibraryForm
+          ? "Você vai editar um rascunho desta versão. O formulário publicado segue igual até você publicar a revisão; depois, as apresentações que o usam podem puxar a versão nova."
+          : "Você vai editar um rascunho desta versão. Os avaliadores continuam respondendo a versão publicada até você publicar a revisão — aí as notas já enviadas são recalculadas."
+      }
       confirmText="Abrir revisão"
       cancelText="Cancelar"
       icon={LuPencilLine}
     >
+      {!isLibraryForm && (
       <div className={styles.panelOption}>
         <CustomCheckboxField
           label="Bloquear respostas enquanto edito"
@@ -77,6 +82,7 @@ const OpenFormRevisionPanel: React.FC<OpenFormRevisionPanelProps> = ({ isOpen, o
         </span>
         {preview && <span className={styles.panelInfo}>{describePausePreview(preview)}</span>}
       </div>
+      )}
     </ConfirmationFloatingPanel>
   );
 };

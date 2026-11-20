@@ -1,19 +1,21 @@
 import React from "react";
-import { LuArrowRight, LuCalendarCheck, LuCircleCheck, LuClipboardCheck, LuClock, LuFolderCheck, LuLayers } from "react-icons/lu";
+import { LuArrowRight, LuCalendar, LuCircleCheck, LuCircleSlash, LuClipboardCheck, LuClock, LuFolderCheck, LuLayers } from "react-icons/lu";
 import images from "@/shared/utils/ui/images/images";
 import { Eyebrow, MainBlock, MetaList, ProgressBar, ProjectAvatar, SectionCard, SectionPanel, SectionRow } from "./SectionParts";
-import { formatDayMonth, formatPastMoment } from "./sectionFormat.helpers";
+import { formatPastMoment } from "./sectionFormat.helpers";
 import type { SectionStateProps } from "./sectionStates.types";
 import styles from "./MyCurrentEvaluationsSection.module.scss";
 
+// "Done" = nada aberto nem por vir ("tudo em dia"), não "tudo concluído". O título conta só o que foi enviado; a barra e as
+// não realizadas olham apenas o evento mais recente, para perdidas antigas não ficarem para sempre no topo.
 const DoneSectionState: React.FC<SectionStateProps> = ({ section, now, onViewResponse, onShowStatus }) => {
   const { counts, items, kpis } = section;
-  const { lastSubmitted } = kpis;
+  const { lastSubmitted, lastEvent } = kpis;
 
   const title =
     counts.completed === 0
-      ? "Nenhuma avaliação concluída"
-      : `Você concluiu ${counts.completed} de ${counts.total} ${counts.total === 1 ? "avaliação" : "avaliações"}`;
+      ? "Nenhuma avaliação pendente"
+      : `Você já enviou ${counts.completed} ${counts.completed === 1 ? "avaliação" : "avaliações"}`;
 
   return (
     <SectionCard
@@ -28,15 +30,20 @@ const DoneSectionState: React.FC<SectionStateProps> = ({ section, now, onViewRes
             }
             title={title}
           >
-            {counts.total > 0 && (
+            <MetaList
+              items={[
+                { icon: LuCalendar, text: lastEvent?.eventName ? `Último evento: ${lastEvent.eventName}` : null },
+                { icon: LuClock, text: lastSubmitted ? `Última enviada ${formatPastMoment(lastSubmitted.at, now)}` : null },
+              ]}
+            />
+            {lastEvent && lastEvent.total > 0 && (
               <ProgressBar
-                answered={counts.completed}
-                total={counts.total}
+                answered={lastEvent.completed}
+                total={lastEvent.total}
                 tone="green"
-                label={`${counts.completed} de ${counts.total} ${counts.total === 1 ? "avaliação concluída" : "avaliações concluídas"}`}
+                label={`${lastEvent.completed} de ${lastEvent.total} ${lastEvent.total === 1 ? "concluída" : "concluídas"} no evento`}
               />
             )}
-            {lastSubmitted && <MetaList items={[{ icon: LuClock, text: `Última enviada ${formatPastMoment(lastSubmitted.at, now)}` }]} />}
           </MainBlock>
           {counts.completed > 0 && (
             <div className={styles.actions}>
@@ -83,15 +90,15 @@ const DoneSectionState: React.FC<SectionStateProps> = ({ section, now, onViewRes
             </>
           ),
         },
-        ...(lastSubmitted
+        // Informativo (sem alerta): o evento já passou, não há o que fazer — o detalhe fica na aba "Não avaliadas".
+        ...(lastEvent && lastEvent.missed > 0
           ? [
               {
-                key: "last",
-                icon: LuCalendarCheck,
+                key: "missed",
+                icon: LuCircleSlash,
                 content: (
                   <>
-                    Última em {formatDayMonth(lastSubmitted.at)}
-                    {lastSubmitted.projectName && ` · ${lastSubmitted.projectName}`}
+                    <strong>{lastEvent.missed}</strong> não {lastEvent.missed === 1 ? "realizada" : "realizadas"} no último evento
                   </>
                 ),
               },

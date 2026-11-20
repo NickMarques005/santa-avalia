@@ -6,6 +6,7 @@ import { ChoiceWeightsSectionProps } from "./types";
 import { TbCheck, TbCheckbox, TbEdit, TbPlus } from "react-icons/tb";
 
 const ChoiceWeightsSection: React.FC<ChoiceWeightsSectionProps> = ({
+  questionType,
   options,
   maxPoints,
   onOpenEditor,
@@ -13,10 +14,13 @@ const ChoiceWeightsSection: React.FC<ChoiceWeightsSectionProps> = ({
 }) => {
   const hasWeightsConfigured = options.some((opt) => opt.weight?.enabled);
   const configuredCount = options.filter((opt) => opt.weight?.enabled).length;
-  const totalConfiguredPoints = options.reduce(
-    (sum, opt) => sum + (opt.weight?.points || 0),
-    0,
-  );
+  // Caixas de seleção somam as opções marcadas; nas de escolha única a nota é a
+  // da opção escolhida, então o que importa é a mais alta.
+  const isCheckboxes = questionType === "checkboxes";
+  const points = options.map((opt) => opt.weight?.points || 0);
+  const configuredPoints = isCheckboxes
+    ? points.reduce((sum, p) => sum + p, 0)
+    : Math.max(0, ...points);
 
   return (
     <div className={clsx(styles.choiceWeightsSection, className)}>
@@ -53,7 +57,7 @@ const ChoiceWeightsSection: React.FC<ChoiceWeightsSectionProps> = ({
             {options.slice(0, 3).map((opt) => (
               <div key={opt.id} className={styles.optionWeightTag}>
                 <span className={styles.optionLabel}>{opt.label}</span>
-                <span className={styles.optionPoints}>
+                <span className={clsx(styles.optionPoints, "theme-primary-color")}>
                   {opt.weight?.points?.toFixed(1) || 0} pts
                 </span>
                 {opt.weight?.isCorrect && <TbCheck size={12} color="#10b981" />}
@@ -66,9 +70,11 @@ const ChoiceWeightsSection: React.FC<ChoiceWeightsSectionProps> = ({
             </span>
           )}
           <div className={styles.totalPoints}>
-            <span className={styles.totalLabel}>Total configurado:</span>
+            <span className={styles.totalLabel}>
+              {isCheckboxes ? "Total configurado:" : "Nota máxima possível:"}
+            </span>
             <span className={styles.totalValue}>
-              {totalConfiguredPoints.toFixed(2)} / {maxPoints.toFixed(2)} pts
+              {configuredPoints.toFixed(2)} / {maxPoints.toFixed(2)} pts
             </span>
           </div>
         </div>

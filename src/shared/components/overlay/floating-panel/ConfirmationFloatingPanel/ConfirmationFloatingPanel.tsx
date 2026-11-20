@@ -33,6 +33,7 @@ const ConfirmationFloatingPanel: React.FC<ConfirmationFloatingPanelProps> = ({
   validationInputPlaceholder,
   validationErrorMessage,
   children,
+  onCancel,
 }) => {
   const [validationInput, setValidationInput] = useState("");
 
@@ -116,7 +117,7 @@ const ConfirmationFloatingPanel: React.FC<ConfirmationFloatingPanelProps> = ({
 
       <FloatingPanelFooter>
         <Button
-          onClick={onClose}
+          onClick={onCancel ?? onClose}
           disabled={isLoading}
           size="md"
           radius="pill"

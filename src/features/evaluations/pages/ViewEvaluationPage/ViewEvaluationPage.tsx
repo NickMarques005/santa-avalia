@@ -55,7 +55,6 @@ const ViewEvaluationPage: React.FC = () => {
     scoringData,
     formSettings,
     scoringConfig,
-    isPreview: false,
   });
 
   // Só o caminho que o avaliador percorreu (seções puladas e perguntas ocultas não aparecem como "sem resposta").

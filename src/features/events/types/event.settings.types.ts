@@ -55,6 +55,8 @@ export interface EventEvaluationSettings {
   resultsVisibleToEvaluators?: boolean;
   /** Escala da nota final no ranking/resultados. null = automática (a comum dos formulários; diferentes ⇒ 0 a 10). */
   resultMaxScore?: 10 | 100 | null;
+  /** "Tempo por avaliação" (minutos): cronômetro na tela de avaliar. null/ausente = desligado. */
+  evaluationTimerMinutes?: number | null;
 }
 
 // Prazo de avaliação dos projetos do evento e o que acontece depois dele —

@@ -1,0 +1,170 @@
+// Ícone grande que vaza pela esquerda; o conteúdo começa depois dele.
+$icon-gutter: 78px;
+$close-gutter: 40px;
+
+.pill {
+  --pill-surface: #fff;
+  --pill-border: #{rgba($color-secondary, 0.9)};
+  --pill-title: #{$color-primary};
+  --pill-muted: #{rgba($color-primary, 0.7)};
+  --pill-shadow: 0 6px 18px #{rgba($color-primary, 0.12)};
+
+  position: relative;
+  width: min(420px, calc(100vw - 2 * #{$spacing-md} - 10px));
+  // Espaço pro ícone que vaza pela esquerda.
+  margin-left: 10px;
+  background: var(--pill-surface);
+  border: 1.5px solid var(--pill-border);
+  border-radius: 26px;
+  box-shadow: var(--pill-shadow);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    --pill-shadow: 0 10px 24px #{rgba($color-primary, 0.16)};
+  }
+
+  // Arrastando (o DraggableFloating marca o pai): sombra elevada.
+  :global([data-dragging]) & {
+    --pill-shadow: 0 18px 40px #{rgba($color-primary, 0.24)};
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.error {
+  --pill-surface: color-mix(in srgb, #{$color-danger} 6%, #{$color-white});
+  --pill-border: #{rgba($color-danger, 0.45)};
+  --pill-muted: #{$color-danger};
+}
+
+// Cobre o card todo: clicar em qualquer lugar (fora do X/ações) volta pro form.
+.openArea {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 0;
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--pill-title);
+    outline-offset: 2px;
+  }
+}
+
+.iconWrap {
+  position: absolute;
+  z-index: 1;
+  left: 4px;
+  top: 40%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px #{rgba($color-primary, 0.28)});
+  transition: transform 0.2s ease;
+
+  .pill:hover & {
+    transform: translateY(calc(-50% - 1px)) scale(1.03);
+  }
+
+  .error & {
+    --form-doc-fill: #{$color-danger};
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// Texto em cima, footer embaixo. Sem clique próprio: o clique cai no openArea.
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xs;
+  min-width: 0;
+  padding: 0.75rem;
+  pointer-events: none;
+  margin-left: $icon-gutter;
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-right: $close-gutter;
+  line-height: 1.2;
+}
+
+.title {
+  font-size: 1.025rem;
+  font-weight: 500;
+  color: var(--pill-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status {
+  font-size: $font-size-sm;
+  font-weight: 400;
+  color: var(--pill-muted);
+  white-space: nowrap;
+
+  .saving & {
+    animation: pulse 1.4s ease-in-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-xs;
+  min-height: 32px;
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-3xs;
+  pointer-events: auto;
+}
+
+.people {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2xs;
+  margin-left: auto;
+}
+
+.peopleLabel {
+  font-size: $font-size-xs;
+  color: var(--pill-muted);
+  white-space: nowrap;
+
+  @include is-tablet-small-down {
+    display: none;
+  }
+}
+
+.close {
+  position: absolute;
+  z-index: 2;
+  top: $spacing-xs;
+  right: $spacing-sm;
+}

@@ -50,7 +50,6 @@ export const useUserOptionHandler = ({
         logout();
         break;
       default:
-        console.log("Opção não reconhecida");
     }
 
     onUserModalClose(); // Fecha o modal depois de clicar na opção

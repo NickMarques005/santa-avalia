@@ -1,0 +1,68 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.2rem 0.6rem 0.2rem 0.2rem;
+  font: inherit;
+  font-size: 0.78rem;
+  color: #374151;
+  cursor: pointer;
+  background: #f4f1f2;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: #e2dcdd;
+  }
+}
+
+.chipActive {
+  border-color: #d6cfd0;
+}
+
+// Versão da biblioteca mudou depois do vínculo.
+.chipOutdated {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.chipIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  font-size: 0.72rem;
+  border-radius: 999px;
+}
+
+.chipTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chipAlert {
+  flex-shrink: 0;
+  color: #b45309;
+}
+
+// Vínculo aberto (ninguém designado): rótulo pequeno no chip, sem dot.
+.chipOpen {
+  flex-shrink: 0;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #0e7490;
+  background: #cffafe;
+  border-radius: 999px;
+}
+
+.chipNotEvaluated {
+  color: #6b7280;
+  background: #f3f4f6;
+}

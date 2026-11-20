@@ -1,15 +1,17 @@
 import React, { useState } from "react";
 import clsx from "clsx";
 import { TbFileTextSpark } from "react-icons/tb";
-import { LuFileText, LuClock, LuFolder, LuTriangleAlert, LuStar } from "react-icons/lu";
+import { LuFileText, LuClock, LuFolder, LuTriangleAlert, LuStar, LuClipboardCheck } from "react-icons/lu";
 import HoverManyInfoIconWrap from "@/shared/components/primitives/icon/HoverManyInfoIconWrap";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import FormPresenceAvatars from "@/features/form-builder/components/FormPresenceAvatars";
 import HoverRevealWrapper from "@/shared/components/composition/wrapper/HoverRevealWrapper";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
 import PresenceFloatingWrapper from "@/shared/components/collaboration/PresenceFloatingWrapper";
 import { useResourcesCollaboration } from "@/features/events/contexts/edit/ResourcesCollaborationContext";
+import { FORM_REVISION_BADGE } from "@/features/form/constants/formOverview.constants";
 import { getFormStatusBadge } from "@/features/events/pages/edit/EditEventResourcesPages/EditFormResourcePage/constants/formBadge.config";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { ProjectFormsGridCardProps } from "./types";
@@ -22,6 +24,7 @@ const ProjectFormsGridCard: React.FC<ProjectFormsGridCardProps> = ({
   onOpen,
   actions = [],
   onSelectAction,
+  presence,
 }) => {
   const statusBadge = getFormStatusBadge(form.status);
   const hasFormSnapshot = form.formSnapshotUrl;
@@ -91,6 +94,7 @@ const ProjectFormsGridCard: React.FC<ProjectFormsGridCardProps> = ({
             ) : (
               <TbFileTextSpark size={32} />
             )}
+            <FormPresenceAvatars actors={presence} />
           </div>
         </HoverRevealWrapper>
 
@@ -102,6 +106,13 @@ const ProjectFormsGridCard: React.FC<ProjectFormsGridCardProps> = ({
                 variant={statusBadge.variant}
                 icon={statusBadge.icon}
               />
+              {form.revisionState && (
+                <EventResourceStatusBadge
+                  label={FORM_REVISION_BADGE.label}
+                  variant={FORM_REVISION_BADGE.variant}
+                  icon={FORM_REVISION_BADGE.icon}
+                />
+              )}
               {hasScoring && (
                 <EventResourceStatusBadge
                   label="Com pontuação"
@@ -167,6 +178,14 @@ const ProjectFormsGridCard: React.FC<ProjectFormsGridCardProps> = ({
                 <span className={styles.metaItem}>
                   <LuFileText size={15} /> {form.fieldCount}
                 </span>
+                {form.responsesCount !== undefined && (
+                  <span
+                    className={styles.metaItem}
+                    title={`${form.responsesCount} resposta${form.responsesCount === 1 ? "" : "s"}`}
+                  >
+                    <LuClipboardCheck size={14} /> {form.responsesCount}
+                  </span>
+                )}
                 {form.updatedAt && (
                   <span className={styles.metaItem}>
                     <LuClock size={13} />{" "}

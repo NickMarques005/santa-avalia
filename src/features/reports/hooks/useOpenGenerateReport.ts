@@ -1,17 +1,8 @@
 import { useCallback } from "react";
 import { useGenerateReportPanel } from "@/app/contexts/global/app/report/GenerateReportPanelContext";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
-import type { EventReportAppearance, ReportType } from "@/features/reports/types/report.types";
+import type { ReportType } from "@/features/reports/types/report.types";
+import type { ReportOriginSource } from "@/features/reports/types/reportOrigin.types";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
-
-// O mínimo de um evento que o painel de geração precisa (AcademicEvent e MyEventItem satisfazem).
-export interface GenerateReportEventInfo {
-  id: string;
-  name: string;
-  // Opcional porque o evento carregado pode ainda não ter status — sem ele o painel não abre.
-  status?: EventStatus;
-  settings?: { reports?: { appearance?: EventReportAppearance } } | null;
-}
 
 export interface OpenGenerateReportOptions {
   preset?: ReportPreset;
@@ -23,22 +14,16 @@ export interface OpenGenerateReportOptions {
 
 const presetForType = (type: ReportType): ReportPreset => ({ id: `type-${type}`, title: "", type, format: "pdf" });
 
-// Único jeito de abrir o painel global "Gerar relatório" a partir de uma tela de evento/avaliações.
-// Sem evento (ex.: biblioteca) a tela navega para /biblioteca/relatorios/criar, que tem o seletor de evento.
+// Único jeito de abrir o painel global "Gerar relatório" a partir de uma tela de evento ou apresentação — a origem vem
+// de `eventReportOrigin` / `presentationReportOrigin` (null = origem ainda incompleta, o painel não abre).
+// Sem origem (ex.: biblioteca) a tela navega para /biblioteca/relatorios/criar, que tem o seletor.
 export function useOpenGenerateReport() {
   const { open } = useGenerateReportPanel();
 
   return useCallback(
-    (event: GenerateReportEventInfo, { preset, type, restricted }: OpenGenerateReportOptions = {}) => {
-      if (!event.status) return;
-      open({
-        eventId: event.id,
-        eventName: event.name,
-        eventStatus: event.status,
-        defaultAppearance: event.settings?.reports?.appearance,
-        restricted,
-        preset: preset ?? (type ? presetForType(type) : undefined),
-      });
+    (origin: ReportOriginSource | null, { preset, type, restricted }: OpenGenerateReportOptions = {}) => {
+      if (!origin) return;
+      open({ origin, restricted, preset: preset ?? (type ? presetForType(type) : undefined) });
     },
     [open],
   );

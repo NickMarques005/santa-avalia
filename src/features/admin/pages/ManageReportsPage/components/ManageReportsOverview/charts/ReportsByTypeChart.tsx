@@ -1,5 +1,6 @@
 import React from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import type { ReportType } from "@/features/reports/types/report.types";
@@ -45,7 +46,7 @@ const ReportsByTypeChart: React.FC<{ byType: AdminReportStats["byType"] }> = ({ 
                       <Cell key={d.type} fill={d.color} stroke="none" />
                     ))}
                 </Pie>
-                <Tooltip cursor={false} />
+                <Tooltip content={<FloatingChartTooltip />} cursor={false} />
               </PieChart>
             </ResponsiveContainer>
             <div className={styles.donutCenter}>

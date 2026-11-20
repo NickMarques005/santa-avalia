@@ -3,6 +3,7 @@ import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { LuClipboardX, LuSearchX } from "react-icons/lu";
 import FormOverviewGridCard from "@/features/form/components/_cards/FormOverviewGridCard";
+import useFormsPresence from "@/features/form-builder/services/useFormsPresence.api";
 import type { FormOverviewItem } from "@/features/form/types/form.item.types";
 import type { RenderViewType } from "@/shared/types/controls/view.types";
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
@@ -38,6 +39,9 @@ const FormsOverviewRenderer: React.FC<FormsOverviewRendererProps> = ({
   hasMore = false,
   isLoadingMore = false,
 }) => {
+  // Avatares de quem está editando agora — só a grade mostra (no cover do card).
+  const presence = useFormsPresence(view === "list" ? [] : items.map((item) => item.id));
+
   if (view === "list") {
     return (
       <FormsOverviewTable
@@ -69,6 +73,7 @@ const FormsOverviewRenderer: React.FC<FormsOverviewRendererProps> = ({
       renderCard={(item) => (
         <FormOverviewGridCard
           item={item}
+          presence={presence[item.id]}
           onOpen={onOpen}
           actions={getActionsFor(item)}
           onSelectAction={(value) => onSelectAction(value, item)}

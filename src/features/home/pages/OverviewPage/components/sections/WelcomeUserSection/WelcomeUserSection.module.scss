@@ -81,9 +81,15 @@
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
     white-space: nowrap;
     flex-shrink: 0;
+    max-width: 100%;
 
     @media (max-width: 768px) {
         align-self: flex-start;
+    }
+
+    @include is-mobile-large-down {
+        white-space: normal;
+        padding: 0.4rem 0.85rem;
     }
 }
 
@@ -91,4 +97,10 @@
     font-size: 0.85rem;
     color: #333;
     text-transform: capitalize;
+}
+
+@include is-mobile-large-down {
+    .dateText {
+        font-size: 0.78rem;
+    }
 }

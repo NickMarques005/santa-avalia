@@ -61,7 +61,7 @@ const CardSelectWrapper: React.FC<CardSelectWrapperProps> = ({
         <input
           type="checkbox"
           checked={isSelected}
-          onChange={() => { }}
+          readOnly
           className={styles.checkboxInput}
           tabIndex={-1}
           aria-hidden="true"

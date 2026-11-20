@@ -84,6 +84,7 @@ const WelcomeUserPopup: React.FC<WelcomeUserPopupProps> = ({
               <FeatureSection
                 slide={currentSlide}
                 onClose={handleClose}
+                onCtaClick={onComplete}
                 isNavigatingForward={isNavigatingForward}
               />
             )}

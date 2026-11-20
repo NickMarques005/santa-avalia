@@ -3,18 +3,23 @@ import { PieChart, Pie, Cell } from "recharts";
 import HomeCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import styles from "./TaskProgressSection.module.scss";
 import { AssignedTaskItemData } from "@/features/tasks/types/task.item.types";
+import { LuCircleCheck, LuClock, LuListChecks } from "react-icons/lu";
+import clsx from "clsx";
 
 interface TaskProgressSectionProps {
     tasks: AssignedTaskItemData[];
+    /** As tarefas são as últimas concluídas (nada pendente no período). */
+    allDone?: boolean;
 }
 
-const OUTER_RATIO   = 0.88;
-const INNER_RATIO   = 0.66;
+// Buraco maior que o rótulo central: o "64% concluído" precisa de folga até o arco.
+const OUTER_RATIO   = 0.96;
+const INNER_RATIO   = 0.74;
 const CORNER        = 16;
 const COLOR_PENDING = "#efe0e0";
 const MAX_HEIGHT    = 180;  // teto absoluto para o gráfico
 
-const TaskProgressSection: React.FC<TaskProgressSectionProps> = ({ tasks }) => {
+const TaskProgressSection: React.FC<TaskProgressSectionProps> = ({ tasks, allDone = false }) => {
     const { done, pending, percent } = useMemo(() => {
         const done    = tasks.filter((t) => t.completed).length;
         const pending = tasks.length - done;
@@ -65,7 +70,7 @@ const TaskProgressSection: React.FC<TaskProgressSectionProps> = ({ tasks }) => {
 
     return (
         <HomeCardSection
-            header={{ title: "Progresso das Tarefas", subtitle: "Checklist do período atual" }}
+            header={{ title: "Progresso das Tarefas", subtitle: allDone ? "Tudo em dia · nada pendente" : "Checklist do período atual" }}
             className={styles.card}
         >
             <div className={styles.content} ref={contentRef}>
@@ -115,26 +120,21 @@ const TaskProgressSection: React.FC<TaskProgressSectionProps> = ({ tasks }) => {
                 </div>
 
                 <div className={styles.summary} ref={summaryRef}>
-                    <div className={styles.summaryItem}>
-                        <span className={styles.summaryValue}>{tasks.length}</span>
-                        <span className={styles.summaryKey}>Total</span>
-                    </div>
-                    <div className={styles.summaryDivider} />
-                    <div className={styles.summaryItem}>
-                        <span className={styles.summaryValue} style={{ color: "#b91c1c" }}>{done}</span>
-                        <span className={styles.summaryKey}>
-                            <span className={styles.dot} style={{ background: "#b91c1c" }} />
-                            Feitas
-                        </span>
-                    </div>
-                    <div className={styles.summaryDivider} />
-                    <div className={styles.summaryItem}>
-                        <span className={styles.summaryValue} style={{ color: "#9ca3af" }}>{pending}</span>
-                        <span className={styles.summaryKey}>
-                            <span className={styles.dot} style={{ background: COLOR_PENDING }} />
-                            Pendentes
-                        </span>
-                    </div>
+                    {[
+                        { key: "total", label: "Total", value: tasks.length, Icon: LuListChecks },
+                        { key: "done", label: "Feitas", value: done, Icon: LuCircleCheck },
+                        { key: "pending", label: "Pendentes", value: pending, Icon: LuClock },
+                    ].map(({ key, label, value, Icon }) => (
+                        <div key={key} className={clsx(styles.summaryTile, styles[`tone-${key}`])}>
+                            <span className={styles.summaryIcon} aria-hidden>
+                                <Icon size={14} />
+                            </span>
+                            <span className={styles.summaryText}>
+                                <span className={styles.summaryValue}>{value}</span>
+                                <span className={styles.summaryKey}>{label}</span>
+                            </span>
+                        </div>
+                    ))}
                 </div>
             </div>
         </HomeCardSection>

@@ -25,4 +25,6 @@ export interface CheckboxRowProps {
   // informada, o círculo vira um iconWrap "themed" (fundo suave + ícone na
   // cor), sobrepondo a cor padrão/estado checked. Independe de avatarUrl.
   avatarThemeColor?: string;
+  // Cor do estado marcado na variante default (ex.: cor do tema do form). Sem ela, o vermelho do app.
+  accentColor?: string;
 }

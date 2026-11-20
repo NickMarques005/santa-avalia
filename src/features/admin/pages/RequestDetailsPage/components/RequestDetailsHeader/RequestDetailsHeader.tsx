@@ -4,8 +4,6 @@ import { formatFullDateTime } from "@/shared/utils/date/formatDate";
 import {
   LuMail,
   LuUserCog,
-  LuCalendarDays,
-  LuClipboardList,
   LuClock,
   LuCheck,
   LuX,
@@ -22,16 +20,12 @@ const TYPE_ICON_MAP: Record<RequestData["type"], IconType> = {
   account_validation: LuMail,
   account_reactivation: LuMail,
   role_change: LuUserCog,
-  event_access: LuCalendarDays,
-  project_evaluation: LuClipboardList,
 };
 
 const TYPE_LABELS: Record<RequestData["type"], string> = {
   account_validation: "Validação de Conta",
   account_reactivation: "Reativação de Conta",
   role_change: "Mudança de Cargo",
-  event_access: "Acesso a Evento",
-  project_evaluation: "Avaliação de Projeto",
 };
 
 const PRIORITY_LABELS: Record<RequestData["priority"], string> = {

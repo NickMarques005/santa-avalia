@@ -1,5 +1,6 @@
 import React from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import styles from "./DistributionDonut.module.scss";
 import { DistributionDonutProps } from "./types";
 import type { ProjectDistributionItem } from "@/features/events/types/event-project.types";
@@ -68,7 +69,7 @@ const DistributionDonut: React.FC<DistributionDonutProps> = ({
                 />
               ))}
             </Pie>
-            <Tooltip content={<DonutTooltip />} cursor={false} />
+            <Tooltip content={<FloatingChartTooltip content={<DonutTooltip />} />} cursor={false} />
           </PieChart>
         </ResponsiveContainer>
       )}

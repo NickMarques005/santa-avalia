@@ -14,7 +14,7 @@ import type {
   ReportTemplate,
   UpdateReportTemplateDto,
 } from "@/features/templates/types/template-report.types";
-import type { ReportFormatType, ReportType } from "@/features/reports/types/report.types";
+import type { ReportContext, ReportFormatType, ReportType } from "@/features/reports/types/report.types";
 
 // Todos os hooks de ReportTemplate num só módulo (os de form/discipline são um arquivo por hook, quase
 // idênticos entre si): o que muda de um para outro é só endpoint/método, então vai por `requestConfig`.
@@ -32,6 +32,8 @@ export interface UseListReportTemplatesParams {
   search?: string;
   sort?: TemplateSortType;
   ownership?: TemplateOwnershipFilter;
+  // Só os modelos deste contexto (evento × apresentação).
+  context?: ReportContext;
   reportType?: ReportType;
   format?: ReportFormatType;
   includeArchived?: boolean;
@@ -44,12 +46,13 @@ export function useListReportTemplates({
   search,
   sort,
   ownership,
+  context,
   reportType,
   format,
   includeArchived,
   enabled = true,
 }: UseListReportTemplatesParams = {}) {
-  const params = { page, limit, search, sort, ownership, reportType, format, includeArchived };
+  const params = { page, limit, search, sort, ownership, context, reportType, format, includeArchived };
 
   return useQuery<PaginatedResult<ReportTemplate, ReportTemplatesListMeta>, Error>({
     queryKey: [REPORT_TEMPLATES_KEY, "list", params],

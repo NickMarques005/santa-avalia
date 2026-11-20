@@ -7,6 +7,7 @@ import DesktopSidebarHeader from "./components/DekstopSidebarHeader";
 import { useSidebarControlsBehavior } from "./hooks/useSidebarControlsBehavior";
 import SidebarGlobalSearch from "@/features/search/components/SidebarGlobalSearch";
 import LiveEventsSidebar from "@/features/events/components/LiveEventsSidebarWidget";
+import useFloatingObstacle from "@/shared/hooks/ui/drag/useFloatingObstacle";
 
 const DesktopSidebar = ({
   collapsed,
@@ -24,8 +25,12 @@ const DesktopSidebar = ({
     handleMouseEnterSidebar, handleMouseLeaveSidebar,
     showSidebarControls } = useSidebarControlsBehavior();
 
+  // Widgets flutuantes (DraggableFloating) desviam deste elemento.
+  const obstacleRef = useFloatingObstacle();
+
   return (
     <div
+      ref={obstacleRef}
       className={styles.sidebarWrapper}
       onMouseEnter={handleMouseEnterSidebar}
       onMouseLeave={handleMouseLeaveSidebar}

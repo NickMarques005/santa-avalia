@@ -70,7 +70,7 @@ const CurrentEventEditStructure: React.FC<CurrentEventEditStructureProps> = ({
   children,
 }) => {
   const { isTabletDown, isLaptopLargeDown, isMobileLargeDown } = useResponsive();
-  const PAGE_GAP = isTabletDown ? 10 : 20;
+  const PAGE_GAP = isTabletDown ? 0 : 20;
   const CUSTOM_DESKTOP_HEADER_HEIGHT = isLaptopLargeDown
     ? DEFAULT_LAPTOP_HEADER_EXPANDED_HEIGHT
     : DEFAULT_DESKTOP_HEADER_EXPANDED_HEIGHT;
@@ -111,6 +111,8 @@ const CurrentEventEditStructure: React.FC<CurrentEventEditStructureProps> = ({
       eventId: currentEvent?.event?.id,
       eventName: currentEvent?.event?.name,
       eventShortDescription: currentEvent?.event?.shortDescription,
+      eventSlug: currentEvent?.event?.slug,
+      eventIsPublished: currentEvent?.event?.isPublished,
     });
 
   const renderContent = () => {

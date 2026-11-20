@@ -2,7 +2,7 @@ import { FormType } from "@/features/form/types/form.types";
 
 export interface FormTitleContainerProps {
   formTitle: string;
-  formType?: FormType;
+  formType?: FormType | "template";
   itemsCount: number;
   selectedCount: number;
   isExpanded: boolean;

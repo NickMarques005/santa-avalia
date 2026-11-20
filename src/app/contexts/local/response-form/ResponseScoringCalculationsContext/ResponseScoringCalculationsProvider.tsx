@@ -17,7 +17,6 @@ export const ResponseScoringCalculationsProvider: React.FC<ResponseScoringCalcul
     sections,
     formSettings,
     scoringConfig,
-    isPreview = false,
     children,
 }) => {
     // Dados brutos de scoring
@@ -30,7 +29,6 @@ export const ResponseScoringCalculationsProvider: React.FC<ResponseScoringCalcul
     const {
         currentScore,
         validateAverageScore,
-        submitWithScoring,
     } = useAppFormScoringCalculations({
         formId,
         sections,
@@ -38,7 +36,6 @@ export const ResponseScoringCalculationsProvider: React.FC<ResponseScoringCalcul
         scoringData,
         formSettings,
         scoringConfig,
-        isPreview,
     });
 
     // Index para acesso rápido a scores de questões
@@ -70,7 +67,6 @@ export const ResponseScoringCalculationsProvider: React.FC<ResponseScoringCalcul
         getQuestionScore,
         getSectionScore,
         validateAverageScore,
-        submitWithScoring,
     }), [
         scoringConfig.enabled,
         formSettings.evaluation.showWeightsToEvaluator,
@@ -78,7 +74,6 @@ export const ResponseScoringCalculationsProvider: React.FC<ResponseScoringCalcul
         getQuestionScore,
         getSectionScore,
         validateAverageScore,
-        submitWithScoring,
     ]);
 
     return (

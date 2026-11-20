@@ -57,4 +57,6 @@ export interface FormBuilderDraftItem {
   sectionsCount: number;
   fieldCount: number;
   formSnapshotUrl?: string;
+  /** Publicado com revisão aberta — entra na lista como rascunho a retomar. */
+  inRevision: boolean;
 }

@@ -173,6 +173,7 @@ export type EventResourceSubType =
   | "evaluation_discard_restored"
   // Nota recalculada por uma revisão do formulário.
   | "evaluation_rescored"
+  | "evaluation_timer_updated"
   | "task_created"
   | "task_updated"
   | "task_status_changed"

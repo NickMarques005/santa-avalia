@@ -21,10 +21,5 @@ export function useMyEvaluationsActions({
   // Avaliador gerando o relatório das próprias avaliações (geração restrita, RDN Relatórios §5.1).
   const handleGenerateReport = useGenerateReportFromEvaluations({ evaluations: filteredEvaluations, restricted: true });
 
-  const handleViewStats = useCallback(() => {
-    // TODO: navegar pra painel de estatísticas pessoais de avaliação
-    console.log("Ver estatísticas");
-  }, []);
-
-  return { handleExportCSV, handleGenerateReport, handleViewStats };
+  return { handleExportCSV, handleGenerateReport };
 }

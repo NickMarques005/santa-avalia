@@ -7,6 +7,7 @@ const CustomWrapper: React.FC<CustomWrapperProps> = ({
   children,
   variant = "elevated",
   padding,
+  gap,
   className = "",
   hoverable = false,
   clickable = false,
@@ -22,7 +23,7 @@ const CustomWrapper: React.FC<CustomWrapperProps> = ({
 }) => {
   const isClickable = clickable || !!onClick;
 
-  const inlineStyle = padding ? { ...style, padding } : style;
+  const inlineStyle = padding || gap ? { ...style, padding, gap } : style;
 
   // Props de acessibilidade
   const accessibilityProps = {

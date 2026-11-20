@@ -57,9 +57,7 @@ export const useFormRemovalModalBehavior = ({
           }
 
           try {
-            console.log("🗑️ Executando remoção do formulário:", formId);
             await onConfirmRemoval(formId);
-            console.log("✅ Formulário movido para lixeira com sucesso");
           } catch (error) {
             console.error("❌ Erro ao mover formulário para lixeira:", error);
           }

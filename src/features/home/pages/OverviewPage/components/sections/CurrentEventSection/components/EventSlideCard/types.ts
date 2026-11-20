@@ -1,5 +1,5 @@
-import { CurrentEventItem } from "@/features/events/types/event.item.types";
+import type { HomeCurrentEvent } from "@/features/home/types/home-summary.types";
 
 export interface EventSlideCardProps {
-    event: CurrentEventItem;
+    event: HomeCurrentEvent;
 }

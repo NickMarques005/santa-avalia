@@ -44,7 +44,7 @@ const EditEventInfoToolbar: React.FC<EditEventInfoToolbarProps> = ({
 
   const handleCopyLink = () => {
     if (!currentEvent.id) return;
-    void copyEventLink(currentEvent.id);
+    void copyEventLink({ id: currentEvent.id, slug: currentEvent.slug, isPublished });
   };
 
   return (

@@ -2,6 +2,7 @@ import { GeneralTemplate } from "./template-base.types";
 import type {
   GroupByType,
   ReportAppearance,
+  ReportContext,
   ReportFormatType,
   ReportType,
 } from "@/features/reports/types/report.types";
@@ -12,6 +13,8 @@ export interface ReportTemplate extends GeneralTemplate {
   templateType: "report";
   title: string;
   description?: string;
+  // Ausente = evento (templates anteriores à apresentação).
+  context?: ReportContext;
   reportType: ReportType;
   format: ReportFormatType;
   // Ausente = todas as peças; `[]` = só o conteúdo mandatório (mesma semântica do generate).
@@ -25,6 +28,7 @@ export interface CreateReportTemplateDto {
   title: string;
   description?: string;
   tags?: string[];
+  context?: ReportContext;
   reportType: ReportType;
   format: ReportFormatType;
   blocks?: string[];

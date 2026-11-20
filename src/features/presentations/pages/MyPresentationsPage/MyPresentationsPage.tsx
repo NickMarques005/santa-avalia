@@ -19,7 +19,7 @@ import { useListMyPresentations } from "@/features/presentations/services/presen
 import { presentationPath } from "@/features/presentations/constants/presentationPaths";
 import type { PresentationStatus } from "@/features/presentations/types/presentation.types";
 import PresentationCard from "./components/PresentationCard";
-import CreatePresentationFloatingPanel from "./components/CreatePresentationFloatingPanel";
+import CreatePresentationFloatingPanel from "@/features/presentations/components/CreatePresentationFloatingPanel";
 import styles from "./MyPresentationsPage.module.scss";
 import HelpButton from "@/features/documentation/components/HelpButton";
 

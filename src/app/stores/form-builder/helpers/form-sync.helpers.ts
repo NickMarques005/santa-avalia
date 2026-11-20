@@ -113,35 +113,5 @@ export const validateFormDataSync = (state: FormBuilderStore): boolean => {
     return false;
   }
 
-  console.log("[validateFormDataSync] ✅ FormData e sections sincronizados");
   return true;
-};
-
-/**
- * HELPER: Log de debug para verificar estado
- */
-export const debugFormBuilderState = (
-  state: FormBuilderStore,
-  label?: string
-) => {
-  const prefix = label ? `[${label}]` : "[FormBuilderState]";
-
-  console.group(`${prefix} 🔍 Debug State`);
-  console.log("formData:", {
-    id: state.formData?.id,
-    title: state.formData?.title,
-    sectionsCount: state.formData?.sections.length ?? 0,
-  });
-  console.log("sections.sections:", {
-    count: state.sections.sections.length,
-    ids: state.sections.sections.map((s) => s.id),
-  });
-  console.log("history:", {
-    past: state.history.past.length,
-    future: state.history.future.length,
-    isRecording: state.history.isRecording,
-    isPaused: state.history.isPaused,
-  });
-  console.log("isSynced:", validateFormDataSync(state));
-  console.groupEnd();
 };

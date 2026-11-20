@@ -90,5 +90,10 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
+
+    // Em coluna com flex-start o filho fica com a largura do conteúdo: um título nowrap passaria por cima do chevron.
+    > * {
+      max-width: 100%;
+    }
   }
 }

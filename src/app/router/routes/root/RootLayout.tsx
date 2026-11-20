@@ -1,4 +1,5 @@
-import { Suspense } from "react";
+import { Suspense, lazy } from "react";
+import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { useModalManager } from "@/app/contexts/global/ui/ModalManagerContext";
 import { Outlet } from "react-router-dom";
 import ModalRenderer from "@/shared/components/overlay/modal/ModalRenderer";
@@ -9,8 +10,15 @@ import AppPopupControllerGroup from "@/features/ui/popup/controllers/app";
 import AppPanelControllerGroup from "@/features/ui/panel/controllers";
 import CookieNotice from "@/features/legal/components/CookieNotice";
 import EventProgressToastController from "@/features/notifications/components/EventProgressToastController";
+import NotificationPopupController from "@/features/notifications/components/NotificationPopupController";
 import RouteProgressBar from "../../route-components/RouteProgressBar";
 import RouteLoadingFallback from "../../route-components/RouteLoadingFallback";
+import FormSessionPillController from "@/features/form-builder/components/FormSessionPillController";
+import FormsEditingNowToastController from "@/features/form-builder/components/FormsEditingNowToastController";
+
+const FormSnapshotRenderTarget = lazy(
+  () => import("@/features/form-builder/components/FormSnapshotRenderTarget"),
+);
 //import { resourceToastService } from "@/resources/toast/resourceToastService";
 //import { requestToastService } from "@/resources/toast/requestToastService";
 
@@ -21,6 +29,7 @@ import RouteLoadingFallback from "../../route-components/RouteLoadingFallback";
  */
 const RootLayout = () => {
   const { modals } = useModalManager();
+  const hasBuilderForm = useFormBuilderStore((s) => !!s.formData?.id);
 
   return (
     <>
@@ -33,6 +42,12 @@ const RootLayout = () => {
       {/* Toasts de marco/fase do evento (catch-up + ao vivo) — precisa do router para navegar */}
       <EventProgressToastController />
 
+      {/* Popups das notificações: apresentação começou/encerrou, resultados publicados, cargo alterado */}
+      <NotificationPopupController />
+
+      {/* Toast único "forms que você editou estão sendo editados agora" (persistente) */}
+      <FormsEditingNowToastController />
+
       {/* Barra de progresso do topo — reflete navegação/carregamento real */}
       <RouteProgressBar />
 
@@ -43,6 +58,17 @@ const RootLayout = () => {
 
       {/* Renderizador de modais globais */}
       <ModalRenderer modals={modals} />
+
+      {/* Alvo (fora da viewport) do screenshot do form builder — aqui e não
+          no builder pra captura funcionar depois que o usuário sai dele. */}
+      {hasBuilderForm && (
+        <Suspense fallback={null}>
+          <FormSnapshotRenderTarget />
+        </Suspense>
+      )}
+
+      {/* Pill da sessão do form (fora do builder, enquanto o store guarda um form) */}
+      <FormSessionPillController />
 
       {/* Renderizador de impressão */}
       <PrintRenderer />

@@ -77,7 +77,6 @@ export const useFormPrintingHandling = (): UseFormPrintingHandlingReturn => {
       return;
     }
 
-    console.log("📄 Preparando formulário para impressão...");
 
     // Valida se os dados podem ser preparados
     const testData = getPrintableData(formOptions);
@@ -132,7 +131,6 @@ export const useFormPrintingHandling = (): UseFormPrintingHandlingReturn => {
         }
 
         setStatus("completed");
-        console.log("✅ Formulário impresso com sucesso");
       } catch (error) {
         console.error("❌ Erro ao imprimir formulário:", error);
         setStatus("error");
@@ -180,7 +178,6 @@ export const useFormPrintingHandling = (): UseFormPrintingHandlingReturn => {
         }
 
         setStatus("completed");
-        console.log("✅ Preview aberto com sucesso");
       } catch (error) {
         console.error("❌ Erro ao visualizar formulário:", error);
         setStatus("error");

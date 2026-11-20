@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { LuChevronDown, LuChevronRight } from "react-icons/lu";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import { formatBytes, formatPercent } from "@/features/admin/helpers/formatOps";
 import type { StorageOverview } from "@/features/admin/types/adminOperations.types";
@@ -35,7 +36,7 @@ const StorageDistributionCard: React.FC<StorageDistributionCardProps> = ({ overv
                   <Cell key={group.key} fill={GROUP_COLORS[index % GROUP_COLORS.length]} />
                 ))}
               </Pie>
-              <Tooltip formatter={(value) => formatBytes(Number(value))} />
+              <Tooltip content={<FloatingChartTooltip />} formatter={(value) => formatBytes(Number(value))} />
             </PieChart>
           </ResponsiveContainer>
           <div className={styles.center}>

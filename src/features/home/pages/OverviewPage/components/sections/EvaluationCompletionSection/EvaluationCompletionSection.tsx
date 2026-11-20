@@ -1,39 +1,38 @@
-import React, { useState } from "react";
+import React, { useMemo } from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import HomeCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
-import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown/SelectDropdown";
 import ChartTooltip from "@/shared/components/overlay/tooltip/ChartTooltip/ChartTooltip";
 import { RechartsPayloadEntry } from "@/shared/components/overlay/tooltip/ChartTooltip/types";
-import { evaluationInsightEvents } from "@/shared/mocks/evaluationInsightsMockData";
 import { EVALUATION_COMPLETION_STATUS_CONFIG } from "@/features/home/constants/evaluationCompletionStatusConfig";
-import { useEvaluationCompletionData } from "./hooks/useEvaluationCompletionData";
+import type { HomeInsightsOverview } from "@/features/home/types/home-insights.types";
+import type { CompletionSlice } from "./types";
 import styles from "./EvaluationCompletionSection.module.scss";
 
 const OUTER_RADIUS = "86%";
 const INNER_RADIUS = "58%";
 
-const eventOptions = evaluationInsightEvents.map((evt) => ({
-  value: evt.id,
-  label: evt.name,
-}));
+interface EvaluationCompletionCardProps {
+  /** Status das avaliações somando os eventos que gerencio. */
+  completion?: HomeInsightsOverview["completion"];
+}
 
-const EvaluationCompletionCard: React.FC = () => {
-  const [selectedId, setSelectedId] = useState(evaluationInsightEvents[0].id);
-  const { slices, total } = useEvaluationCompletionData(selectedId);
+const EvaluationCompletionCard: React.FC<EvaluationCompletionCardProps> = ({ completion }) => {
+  const slices = useMemo<CompletionSlice[]>(
+    () => [
+      { key: "completed", value: completion?.completed ?? 0 },
+      { key: "pending", value: completion?.pending ?? 0 },
+      { key: "absent", value: completion?.absent ?? 0 },
+    ],
+    [completion],
+  );
+  const total = slices.reduce((sum, s) => sum + s.value, 0);
 
   return (
     <HomeCardSection
       header={{
         title: "Desempenho das Avaliações",
-        subtitle: "Distribuição de status por evento",
-        actionSlot: (
-          <SelectDropdown
-            options={eventOptions}
-            selected={selectedId}
-            onChange={setSelectedId}
-            variant="red"
-          />
-        ),
+        subtitle: "Status das avaliações dos seus eventos",
       }}
       style={{ flex: "1.2" }}
     >
@@ -86,7 +85,7 @@ const EvaluationCompletionCard: React.FC = () => {
                   })}
                 </Pie>
                 <Tooltip
-                  content={
+                  content={<FloatingChartTooltip content={
                     <ChartTooltip
                       formatEntry={(p: RechartsPayloadEntry) => {
                         const key = p.payload["key"] as string;
@@ -100,7 +99,7 @@ const EvaluationCompletionCard: React.FC = () => {
                         };
                       }}
                     />
-                  }
+                  } />}
                 />
               </PieChart>
             </ResponsiveContainer>

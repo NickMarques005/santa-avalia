@@ -6,6 +6,7 @@ import type {
   BulkRevokeReportSharesResult,
   BulkTrashReportsResult,
 } from "@/features/admin/types/adminReport.types";
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 interface UseAdminReportManagementActionsParams {
   removeManyReports: (ids: string[]) => Promise<Response<BulkTrashReportsResult>>;
@@ -14,8 +15,6 @@ interface UseAdminReportManagementActionsParams {
 }
 
 const errorMessage = (err: unknown, fallback: string) => (err instanceof Error && err.message ? err.message : fallback);
-
-const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
 // Ações em lote da página de gerenciamento (lixeira e revogar links, com confirmação). As de um relatório só
 // ficam em useAdminReportCardActions, compartilhadas com o Painel.
@@ -44,8 +43,8 @@ export function useAdminReportManagementActions({
         const moved = result.data?.movedCount ?? ids.length;
         const skipped = result.data?.notFoundIds?.length ?? 0;
         toast.success(
-          `${plural(moved, "relatório movido", "relatórios movidos")} para a lixeira.` +
-            (skipped > 0 ? ` ${plural(skipped, "não pôde ser movido", "não puderam ser movidos")} (em andamento ou já removidos).` : ""),
+          `${formatCount(moved, "relatório movido", "relatórios movidos")} para a lixeira.` +
+            (skipped > 0 ? ` ${formatCount(skipped, "não pôde ser movido", "não puderam ser movidos")} (em andamento ou já removidos).` : ""),
         );
         onTrashedMany?.(ids);
       } catch (err) {
@@ -69,7 +68,7 @@ export function useAdminReportManagementActions({
         toast.success(
           revoked === 0
             ? "Os relatórios selecionados não tinham links ativos."
-            : `${plural(revoked, "link revogado", "links revogados")}.`,
+            : `${formatCount(revoked, "link revogado", "links revogados")}.`,
         );
       } catch (err) {
         toast.error(errorMessage(err, "Erro ao revogar os links de compartilhamento."));

@@ -53,9 +53,12 @@ export function validateSection(section: FormSection): ValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
 
-  // Se peso está desativado, não valida
+  // Peso desativado: só não pode sobrar pergunta pontuada (os pontos dela não entrariam em lugar nenhum).
   if (!section.weight?.enabled) {
-    return { isValid: true, errors, warnings };
+    if (section.content.filter(isFormQuestion).some((q) => q.weight?.enabled)) {
+      errors.push(`Seção "${section.title || "Sem título"}" tem perguntas pontuadas mas está sem peso`);
+    }
+    return { isValid: errors.length === 0, errors, warnings };
   }
 
   // Verifica se seção pode ter peso
@@ -77,7 +80,7 @@ export function validateSection(section: FormSection): ValidationResult {
   const questionsWithWeight = questions.filter((q) => q.weight?.enabled);
 
   if (questionsWithWeight.length === 0 && section.weight.enabled) {
-    warnings.push(
+    errors.push(
       `Seção "${section.title || "Sem título"}" tem peso ativo mas nenhuma questão com peso`,
     );
   }
@@ -93,7 +96,7 @@ export function validateSection(section: FormSection): ValidationResult {
     Math.abs(totalQuestionPercentage - 100) > tolerance &&
     questionsWithWeight.length > 0
   ) {
-    warnings.push(
+    errors.push(
       `Seção "${section.title || "Sem título"}": pesos das questões somam ${totalQuestionPercentage.toFixed(2)}% (esperado: 100%)`,
     );
   }
@@ -242,7 +245,7 @@ export function validateFormScoring(form: Form): ValidationResult {
 
   const tolerance = 0.1;
   if (Math.abs(totalPoints - form.scoring.maxScore) > tolerance) {
-    warnings.push(
+    errors.push(
       `Total de pontos calculado (${formatPoints(totalPoints)}) difere da nota máxima (${formatPoints(form.scoring.maxScore)})`,
     );
   }

@@ -10,6 +10,8 @@ export interface PresentationOutletContext {
   canManage: boolean;
   /** Estrutura (projetos, forms, remover membros) só muda em rascunho. */
   isDraft: boolean;
+  /** Gestão: desde que começou; participante: depois de encerrada. */
+  canViewResults: boolean;
   /** Motivo de não poder iniciar ainda (null = pronta). */
   startBlocker: string | null;
   /** Abre o painel "Editar apresentação" (avatar, nome, descrição, período) — fica na moldura. */

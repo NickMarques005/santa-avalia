@@ -29,6 +29,15 @@ Se o grupo do projeto não veio apresentar, marque na própria avaliação: ante
 - Só a **sua** avaliação é encerrada; a organização é avisada e decide pelos outros avaliadores.
 - Se o grupo chegar, use **O grupo chegou? Voltar a avaliar** até o fim da sessão. Depois disso (ou se foi a organização que marcou), só a organização desfaz.
 
+## Cronômetro da avaliação
+
+Se o evento definiu um **Tempo por avaliação**, o cabeçalho mostra o cronômetro junto com o prazo da sessão: o que estiver em destaque fica grande e o outro aparece pequeno no canto — toque nele para trocar.
+
+- Você **inicia, pausa e retoma** o cronômetro (ele não começa sozinho). A organização pode zerá-lo.
+- Passar do tempo **não trava nada**: o cronômetro muda de cor e passa a contar o excedente (por exemplo, **+02:15**).
+- Ao **enviar** a avaliação, ou quando o evento é **encerrado** ou **cancelado**, o cronômetro é **encerrado** com o tempo usado. Se a avaliação for bloqueada, ele pausa.
+- A organização acompanha o tempo de cada avaliação ao vivo na aba **Avaliações** do acompanhamento.
+
 ## Prazos e lembretes
 
 Você recebe lembretes 24 horas e 1 hora antes do início, aviso quando a sessão de um projeto abre, aviso cerca de 30 minutos antes do fim do evento (se houver avaliação pendente) e um lembrete diário de pendências. O organizador pode desligar alguns desses avisos.

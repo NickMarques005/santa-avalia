@@ -4,6 +4,8 @@ import HelpDrawer from "@/features/documentation/components/HelpDrawer";
 import styles from "./EvaluationPageHeader.module.scss";
 import { EvaluationPageHeaderProps } from "./types";
 import EvaluationDeadlineBadge from "./EvaluationDeadlineBadge";
+import EvaluationTimersSwitcher from "./EvaluationTimersSwitcher";
+import { eventStopwatchMinutes } from "@/features/evaluations/helpers/evaluationStopwatch.helpers";
 import PresentationEvaluationTimer from "@/features/presentations/components/PresentationTimer/PresentationEvaluationTimer";
 import EvaluationFormIllustration from "./EvaluationFormIllustration";
 import EvaluationStatusIconBadge from "./EvaluationStatusIconBadge";
@@ -100,10 +102,13 @@ const EvaluationPageHeader: React.FC<EvaluationPageHeaderProps> = ({
               radius="circle"
             />
             <EvaluationManageMenu bundle={bundle} />
-            {/* Apresentação: cronômetro do projeto (componente dela); evento: prazo da sessão. */}
+            {/* Apresentação: cronômetro desta avaliação; evento: prazo da sessão — mesclado com o cronômetro quando o
+                "Tempo por avaliação" está ligado. */}
             {showTimer &&
               (bundle.presentation ? (
                 <PresentationEvaluationTimer bundle={bundle} compact={isMobileLargeDown} />
+              ) : eventStopwatchMinutes(bundle) ? (
+                <EvaluationTimersSwitcher bundle={bundle} compact={isMobileLargeDown} />
               ) : (
                 <EvaluationDeadlineBadge compact={isMobileLargeDown} />
               ))}

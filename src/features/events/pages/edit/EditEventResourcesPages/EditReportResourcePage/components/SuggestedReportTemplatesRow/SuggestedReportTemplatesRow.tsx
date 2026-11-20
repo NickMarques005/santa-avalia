@@ -15,7 +15,7 @@ interface SuggestedReportTemplatesRowProps {
 // Atalhos para o painel de geração com tipo, formato e peças já escolhidos: seus templates mais usados
 // primeiro, depois os modelos prontos do app.
 const SuggestedReportTemplatesRow: React.FC<SuggestedReportTemplatesRowProps> = ({ onSelect }) => {
-  const { presets } = useReportTemplatePresets();
+  const { presets } = useReportTemplatePresets("event");
 
   if (presets.length === 0) return null;
 
@@ -26,7 +26,7 @@ const SuggestedReportTemplatesRow: React.FC<SuggestedReportTemplatesRowProps> = 
           <h3 className={styles.title}>Modelos de relatório</h3>
           <p className={styles.subtitle}>Comece de um template e ajuste as peças antes de gerar.</p>
         </div>
-        <ReportTemplatePickerButton onSelect={onSelect} />
+        <ReportTemplatePickerButton context="event" onSelect={onSelect} />
       </div>
 
       <GenericHorizontalCardSlider

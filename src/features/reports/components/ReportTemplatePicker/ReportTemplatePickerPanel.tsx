@@ -11,7 +11,8 @@ import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import useDebouncedValue from "@/shared/hooks/time/delay/useDebounceValue";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
-import { BUILTIN_REPORT_PRESETS } from "@/features/reports/constants/reportPresets.constants";
+import { builtinReportPresets } from "@/features/reports/constants/reportPresets.constants";
+import type { ReportContext } from "@/features/reports/types/report.types";
 import { REPORT_FORMAT_OPTIONS } from "@/features/reports/components/GenerateReportFloatingPanel/constants/generateReportPanel.constants";
 import { presetFromTemplate } from "@/features/reports/helpers/reportPreset.helpers";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
@@ -32,12 +33,14 @@ const formatLabel = (format: ReportPreset["format"]) =>
 
 interface ReportTemplatePickerPanelProps {
   isOpen: boolean;
+  // Só os modelos do contexto da origem (evento × apresentação).
+  context: ReportContext;
   onClose: () => void;
   onConfirm: (preset: ReportPreset) => void;
 }
 
 // Monta do zero a cada abertura (fica dentro do BaseFloatingPanel) — busca, página e escolha começam limpas.
-const PanelBody: React.FC<Omit<ReportTemplatePickerPanelProps, "isOpen">> = ({ onClose, onConfirm }) => {
+const PanelBody: React.FC<Omit<ReportTemplatePickerPanelProps, "isOpen">> = ({ context, onClose, onConfirm }) => {
   const [tab, setTab] = useState<PickerTab>("saved");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -52,14 +55,16 @@ const PanelBody: React.FC<Omit<ReportTemplatePickerPanelProps, "isOpen">> = ({ o
     limit: PAGE_SIZE,
     search: debouncedSearch,
     sort: "mostUsed",
+    context,
     enabled: tab === "saved",
   });
 
   const savedPresets = useMemo(() => (savedQuery.data?.data ?? []).map(presetFromTemplate), [savedQuery.data]);
   const builtinPresets = useMemo(() => {
     const term = debouncedSearch.toLowerCase();
-    return term ? BUILTIN_REPORT_PRESETS.filter((preset) => preset.title.toLowerCase().includes(term)) : BUILTIN_REPORT_PRESETS;
-  }, [debouncedSearch]);
+    const builtin = builtinReportPresets(context);
+    return term ? builtin.filter((preset) => preset.title.toLowerCase().includes(term)) : builtin;
+  }, [debouncedSearch, context]);
 
   const presets = tab === "saved" ? savedPresets : builtinPresets;
   const isLoading = tab === "saved" && savedQuery.isLoading;

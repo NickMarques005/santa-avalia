@@ -6,6 +6,18 @@
   }
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  @include is-mobile-large-down {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+}
+
 .googleButton {
   background: #7248B6 !important;
   color: #fff !important;

@@ -1,0 +1,21 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.cover {
+  position: absolute;
+  left: $spacing-xs;
+  bottom: $spacing-xs;
+  z-index: 2;
+  padding: $spacing-3xs;
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: $box-shadow-sm;
+}
+
+.inline {
+  flex-shrink: 0;
+}

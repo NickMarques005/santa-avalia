@@ -3,6 +3,7 @@ import { useEditEventPublication } from "@/features/events/contexts/edit/EditEve
 import { useEventManagementPermissions } from "@/features/events/hooks/useEventManagementPermissions";
 import useNow from "@/shared/hooks/time/now/useNow";
 import { useOpenGenerateReport } from "@/features/reports/hooks/useOpenGenerateReport";
+import { eventReportOrigin } from "@/features/reports/helpers/reportOrigin.helpers";
 import type { AcademicEvent } from "@/features/events/types/event.types";
 import { useGeneralPageNavigation } from "../../../hooks/useGeneralPageNavigation";
 import { resolveEventNextAction } from "../helpers/resolveEventNextAction";
@@ -41,7 +42,7 @@ export function useEventNextAction(event: AcademicEvent): EventNextAction {
       publish: requestPublish,
       duplicate: requestDuplicate,
       goToResources: () => navigation.toResource("OVERVIEW"),
-      goToReports: () => openGenerateReport(event),
+      goToReports: () => openGenerateReport(eventReportOrigin(event)),
       goToLive: navigation.toLive,
       goToReadinessFix: navigation.toReadinessFix,
     },

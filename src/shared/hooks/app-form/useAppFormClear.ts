@@ -49,10 +49,8 @@ export const useAppFormClear = (
       if (isPreview) {
         // Preview mode: simula delay
         await new Promise((resolve) => setTimeout(resolve, 2500));
-        console.log("Preview: Formulário limpo");
       } else {
         // Production mode: pode ter lógica adicional (limpar draft do backend, etc)
-        console.log("Limpando formulário...");
       }
 
       // Executa callback de limpeza
@@ -63,10 +61,6 @@ export const useAppFormClear = (
 
       // Limpou: fecha a confirmação (em erro ela continua aberta para tentar de novo)
       setIsConfirmationOpen(false);
-
-      if (isPreview) {
-        console.log("Respostas limpas com sucesso!");
-      }
     } catch (error) {
       console.error("Erro ao limpar formulário:", error);
     } finally {

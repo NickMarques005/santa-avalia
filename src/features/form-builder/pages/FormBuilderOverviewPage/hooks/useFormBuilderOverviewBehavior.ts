@@ -28,6 +28,7 @@ function toDraftItem(form: FormOverviewItem): FormBuilderDraftItem {
     sectionsCount: form.sectionsCount,
     fieldCount: form.fieldCount,
     formSnapshotUrl: form.formSnapshotUrl,
+    inRevision: !!form.revisionState,
   };
 }
 
@@ -41,9 +42,12 @@ export function useFormBuilderOverviewBehavior() {
   // type:"single" quanto type:"event" (desde que já editados por ele ao
   // menos uma vez — `editedByMe`, ver RDN-3O; até o backend suportar esse
   // filtro, a fatia de forms de evento pode vir mais ampla do que deveria).
+  // Publicados com revisão aberta também entram (`withOpenRevision`): de evento e
+  // os avulsos da biblioteca revisados para apresentações.
   const individualDraftsService = useMyFormsService({
     scope: "individual",
     status: "draft",
+    withOpenRevision: true,
     sort: "recent",
     limit: DRAFTS_DISPLAY_LIMIT,
   });
@@ -51,6 +55,7 @@ export function useFormBuilderOverviewBehavior() {
   const projectDraftsService = useMyFormsService({
     scope: "project",
     status: "draft",
+    withOpenRevision: true,
     sort: "recent",
     limit: DRAFTS_DISPLAY_LIMIT,
     editedByMe: true,

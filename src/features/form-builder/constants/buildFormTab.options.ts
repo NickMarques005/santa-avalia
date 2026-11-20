@@ -1,6 +1,6 @@
 import { TabOption } from "@/shared/types/components/tab.types";
-import { LuFileText, LuLayoutTemplate, LuSettings } from "react-icons/lu";
-export type BuildFormTabType = "form" | "templates" | "settings";
+import { LuFileText, LuHistory, LuLayoutTemplate, LuSettings } from "react-icons/lu";
+export type BuildFormTabType = "form" | "templates" | "recent" | "settings";
 
 export const buildFormTabOptions: TabOption<BuildFormTabType>[] = [
   {
@@ -12,6 +12,11 @@ export const buildFormTabOptions: TabOption<BuildFormTabType>[] = [
     label: "Templates",
     value: "templates",
     icon: LuLayoutTemplate,
+  },
+  {
+    label: "Recentes",
+    value: "recent",
+    icon: LuHistory,
   },
   {
     label: "Configurações",

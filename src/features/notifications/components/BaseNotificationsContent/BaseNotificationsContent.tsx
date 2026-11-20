@@ -14,7 +14,7 @@ import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useNotificationAutoRead } from "@/features/notifications/hooks/useNotificationAutoRead";
 import { useNotificationCardActions } from "@/features/notifications/hooks/useNotificationCardActions";
 import { TbSettings2 } from "react-icons/tb";
-import { LuX } from "react-icons/lu";
+import { LuCheckCheck, LuX } from "react-icons/lu";
 import VirtualizedList from "@/shared/components/display/list/VirtualizedList";
 import { NotificationData } from "@/features/notifications/types/notification.types";
 import { notificationReadOptions } from "@/features/notifications/constants/NotificationFilter.options";
@@ -33,8 +33,10 @@ const BaseNotificationsContent = ({
   isFetching,
   isLoadingMore,
   hasNextPage,
+  isMarkingAllAsRead,
   unreadCount,
   onMarkAsRead,
+  onMarkAllAsRead,
   onMarkBatchAsRead,
   onLoadMore,
   onRefetch,
@@ -101,6 +103,16 @@ const BaseNotificationsContent = ({
               isLoading={isFetching}
               size="md"
               iconSize={18}
+            />
+            <IconToggleButton
+              icon={LuCheckCheck}
+              ariaLabel="Marcar todas como lidas"
+              title="Marcar todas como lidas"
+              onClick={onMarkAllAsRead}
+              disabled={unreadCount === 0 || isMarkingAllAsRead}
+              size="md"
+              iconSize={18}
+              variant="ghost"
             />
             <ButtonLink
               size="md"

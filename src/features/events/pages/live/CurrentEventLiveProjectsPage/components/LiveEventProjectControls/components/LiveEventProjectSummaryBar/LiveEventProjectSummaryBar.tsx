@@ -2,6 +2,7 @@ import React from "react";
 import { LIVE_PROJECT_STATE_CONFIG } from "@/features/events/constants/liveProjectControls.options";
 import type { LiveEventProjectSummary } from "@/features/events/types/event.live.project.types";
 import styles from "./LiveEventProjectSummaryBar.module.scss";
+import { pluralize } from "@/shared/utils/string/pluralize";
 
 interface LiveEventProjectSummaryBarProps {
   summary: LiveEventProjectSummary;
@@ -13,18 +14,16 @@ interface SummaryItem {
   color: string;
 }
 
-const plural = (count: number, singular: string, pluralForm: string) => (count === 1 ? singular : pluralForm);
-
 const LiveEventProjectSummaryBar: React.FC<LiveEventProjectSummaryBarProps> = ({ summary }) => {
   const items: SummaryItem[] = [
     {
       key: "total",
-      label: `${summary.total} ${plural(summary.total, "projeto", "projetos")}`,
+      label: `${summary.total} ${pluralize(summary.total, "projeto", "projetos")}`,
       color: "#1e4e9a", // $live-navy-500
     },
     {
       key: "completed",
-      label: `${summary.completed} ${plural(summary.completed, "avaliado", "avaliados")}`,
+      label: `${summary.completed} ${pluralize(summary.completed, "avaliado", "avaliados")}`,
       color: LIVE_PROJECT_STATE_CONFIG.completed.color,
     },
     {
@@ -34,7 +33,7 @@ const LiveEventProjectSummaryBar: React.FC<LiveEventProjectSummaryBarProps> = ({
     },
     {
       key: "pending",
-      label: `${summary.pending} ${plural(summary.pending, "pendente", "pendentes")}`,
+      label: `${summary.pending} ${pluralize(summary.pending, "pendente", "pendentes")}`,
       color: LIVE_PROJECT_STATE_CONFIG.pending.color,
     },
   ];

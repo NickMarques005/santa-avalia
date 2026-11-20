@@ -1,15 +1,19 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSocket } from "@/app/contexts/global/app/realtime/SocketContext";
 import { evaluationDetailKey } from "@/features/evaluations/services/evaluationQueryKeys";
 import { useInvalidatePresentation, usePatchPresentationTimer } from "@/features/presentations/services/presentation.api";
+import { useUser } from "@/app/contexts/global/user/UserContext";
+import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
+import { presentationPath } from "@/features/presentations/constants/presentationPaths";
+import { presentationToastService } from "@/resources/toast/presentationToastService";
 import type {
   PresentationChangedSocketPayload as ChangedPayload,
   PresentationTimerSocketPayload as TimerPayload,
 } from "@/app/contexts/global/app/realtime/SocketContext/types";
 
 /**
- * Room `presentation:{id}`: cronômetros (gravados direto no cache da lista de projetos) e mudanças de vez/início/
+ * Room `presentation:{id}`: cronômetros das avaliações (gravados direto nos caches das listas e do detalhe) e mudanças de vez/início/
  * encerramento (relê a apresentação). Na tela de avaliar, `evaluationId` faz o bundle reler também — a vez liberada
  * destrava a avaliação na hora. Re-inscreve ao reconectar (mesmo padrão de `useReportSocketStatus`).
  */
@@ -18,6 +22,13 @@ export function usePresentationRealtime(presentationId: string | null | undefine
   const queryClient = useQueryClient();
   const patchTimer = usePatchPresentationTimer();
   const invalidate = useInvalidatePresentation();
+  const { user } = useUser();
+  const { navigateTo } = useNavigationHelper();
+  // Em ref: mudam a cada render e não podem re-assinar a room.
+  const userIdRef = useRef(user?.id);
+  userIdRef.current = user?.id;
+  const navigateRef = useRef(navigateTo);
+  navigateRef.current = navigateTo;
 
   useEffect(() => {
     if (!socket || !presentationId) return;
@@ -27,11 +38,27 @@ export function usePresentationRealtime(presentationId: string | null | undefine
     socket.on("connect", subscribe);
 
     const handleTimer = (payload: TimerPayload) => {
-      if (payload.presentationId === presentationId) patchTimer(presentationId, payload.projectId, payload.timer);
+      if (payload.presentationId === presentationId) patchTimer(presentationId, payload.evaluationId, payload.timer);
     };
     const handleChanged = (payload: ChangedPayload) => {
       if (payload.presentationId !== presentationId) return;
       invalidate(presentationId);
+      if (payload.reason === "cancelled") {
+        // Quem cancelou já recebeu a confirmação; os demais são avisados. A avaliação aberta deixou de existir:
+        // sai da tela (sem reler o detalhe, que daria 404) e volta para a apresentação.
+        if (payload.actorId !== userIdRef.current) {
+          presentationToastService.cancelled(presentationId, {
+            presentationName: payload.presentationName ?? "Apresentação",
+            actorName: payload.actorName,
+            wasEvaluating: !!evaluationId,
+          });
+        }
+        if (evaluationId) {
+          queryClient.removeQueries({ queryKey: [...evaluationDetailKey(evaluationId)] });
+          navigateRef.current(presentationPath(presentationId));
+        }
+        return;
+      }
       // Avaliação de outra pessoa não mexe na que está aberta aqui (evita recarregar o form de quem responde).
       if (evaluationId && payload.reason !== "evaluation") void queryClient.invalidateQueries({ queryKey: [...evaluationDetailKey(evaluationId)] });
     };

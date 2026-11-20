@@ -4,8 +4,7 @@ import { useExternalInvites } from "@/features/external-evaluation/services/exte
 import type { Presentation, PresentationProject } from "@/features/presentations/types/presentation.types";
 import { RESOURCE_SECTION_IDS } from "../../../constants";
 import type { RequirementItem, RequirementsSummary } from "../types";
-
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 const buildSummary = (presentation: Presentation, done: number, total: number): RequirementsSummary => {
   if (presentation.status === "in_progress") {
@@ -47,14 +46,14 @@ export const usePresentationResourceRequirements = (
       {
         id: "projects",
         label: "Projetos",
-        meta: projects.length ? plural(projects.length, "projeto", "projetos") : "Nenhum projeto",
+        meta: projects.length ? formatCount(projects.length, "projeto", "projetos") : "Nenhum projeto",
         status: isDone("projects") ? "done" : "pending",
         targetId: RESOURCE_SECTION_IDS.projects,
       },
       {
         id: "forms",
         label: "Formulários",
-        meta: projects.length === 0 ? "Depende de projetos" : `${withForm} de ${plural(projects.length, "projeto", "projetos")}`,
+        meta: projects.length === 0 ? "Depende de projetos" : `${withForm} de ${formatCount(projects.length, "projeto", "projetos")}`,
         status: projects.length === 0 ? "locked" : isDone("forms") ? "done" : "pending",
         targetId: RESOURCE_SECTION_IDS.projects,
       },
@@ -65,7 +64,7 @@ export const usePresentationResourceRequirements = (
       {
         id: "members",
         label: "Membros",
-        meta: memberCount > 1 ? plural(memberCount, "membro", "membros") : "Só você",
+        meta: memberCount > 1 ? formatCount(memberCount, "membro", "membros") : "Só você",
         status: memberCount > 1 ? "done" : "empty",
         targetId: RESOURCE_SECTION_IDS.members,
       },
@@ -74,7 +73,7 @@ export const usePresentationResourceRequirements = (
             {
               id: "externalEvaluators" as const,
               label: "Avaliadores externos",
-              meta: activeInvites ? plural(activeInvites, "convite ativo", "convites ativos") : "Nenhum convidado",
+              meta: activeInvites ? formatCount(activeInvites, "convite ativo", "convites ativos") : "Nenhum convidado",
               status: activeInvites ? ("done" as const) : ("empty" as const),
               targetId: RESOURCE_SECTION_IDS.externalEvaluators,
             },
@@ -83,7 +82,7 @@ export const usePresentationResourceRequirements = (
       {
         id: "disciplines",
         label: "Disciplinas",
-        meta: disciplineCount ? plural(disciplineCount, "vinculada", "vinculadas") : "Nenhuma vinculada",
+        meta: disciplineCount ? formatCount(disciplineCount, "vinculada", "vinculadas") : "Nenhuma vinculada",
         status: disciplineCount ? "done" : "empty",
         targetId: RESOURCE_SECTION_IDS.disciplines,
       },

@@ -1,4 +1,5 @@
 import type { Presentation, PresentationProject } from "@/features/presentations/types/presentation.types";
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 export type PresentationSetupStepId = "projects" | "forms" | "evaluators" | "period";
 export type PresentationSetupLevel = "required" | "recommended" | "optional";
@@ -10,8 +11,6 @@ export interface PresentationSetupStep {
   level: PresentationSetupLevel;
   done: boolean;
 }
-
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 // Etapas de preparo, derivadas do que já existe. As obrigatórias espelham o `assertReadyToStart` do backend
 // (ao menos um projeto, todo projeto com formulário) — o botão Iniciar usa o mesmo cálculo.
@@ -27,7 +26,7 @@ export const getPresentationSetupSteps = (
       id: "projects",
       label: "Adicionar projetos",
       description: projects.length
-        ? `${plural(projects.length, "projeto adicionado", "projetos adicionados")}.`
+        ? `${formatCount(projects.length, "projeto adicionado", "projetos adicionados")}.`
         : "Os trabalhos que serão apresentados e avaliados.",
       level: "required",
       done: projects.length > 0,
@@ -39,7 +38,7 @@ export const getPresentationSetupSteps = (
         projects.length === 0
           ? "Cada projeto precisa de ao menos um formulário."
           : withoutForm > 0
-            ? `Falta vincular em ${plural(withoutForm, "projeto", "projetos")}.`
+            ? `Falta vincular em ${formatCount(withoutForm, "projeto", "projetos")}.`
             : "Todos os projetos têm formulário.",
       level: "required",
       done: projects.length > 0 && withoutForm === 0,
@@ -49,7 +48,7 @@ export const getPresentationSetupSteps = (
       label: "Adicionar avaliadores",
       description:
         participantCount > 1
-          ? `${plural(participantCount, "membro avalia", "membros avaliam")} os projetos.`
+          ? `${formatCount(participantCount, "membro avalia", "membros avaliam")} os projetos.`
           : "Adicione membros ou envie o link de avaliador externo.",
       level: "recommended",
       done: participantCount > 1,
@@ -70,6 +69,6 @@ export const getPresentationSetupSteps = (
 export const getPresentationStartBlocker = (projects: PresentationProject[]): string | null => {
   if (projects.length === 0) return "Adicione ao menos um projeto.";
   const withoutForm = projects.filter((p) => !p.formIds?.length).length;
-  if (withoutForm > 0) return `Vincule um formulário a ${plural(withoutForm, "projeto", "projetos")}.`;
+  if (withoutForm > 0) return `Vincule um formulário a ${formatCount(withoutForm, "projeto", "projetos")}.`;
   return null;
 };

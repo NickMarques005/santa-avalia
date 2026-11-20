@@ -126,7 +126,7 @@ const ReportAppearanceFields: React.FC<ReportAppearanceFieldsProps> = ({
             leftIcon={LuRotateCcw}
             onClick={onReset}
           >
-            Restaurar padrão do evento
+            Restaurar padrão
           </Button>
         </div>
       )}

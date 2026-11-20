@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { getReportOriginInfo } from "@/features/reports/constants/reportContext.constants";
 import { LuCalendarDays, LuDownload, LuLink, LuRefreshCw, LuTrash2, LuTriangleAlert, LuX } from "react-icons/lu";
 import clsx from "clsx";
 import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
@@ -106,7 +107,7 @@ const PanelBody: React.FC<PanelBodyProps> = ({ report, initialTab = "details", o
             )}
 
             <dl className={styles.list}>
-              <Row label="Evento">{report.eventName ?? "—"}</Row>
+              <Row label={getReportOriginInfo(report).label}>{getReportOriginInfo(report).name ?? "—"}</Row>
               {subject && <Row label="Assunto">{subject.label}</Row>}
               <Row label="Formato">{REPORT_FORMAT_LABELS[report.format]}</Row>
               <Row label="Tamanho">{formatReportFileSize(report.fileSizeKb)}</Row>

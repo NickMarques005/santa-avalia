@@ -1,14 +1,19 @@
 import React from "react";
-import { LuTrophy, LuUsers } from "react-icons/lu";
+import { LuCircleCheck, LuCircleX, LuTrophy, LuUsers } from "react-icons/lu";
 import styles from "./EvaluatorProjectResultCard.module.scss";
 import type { EvaluatorProjectResultCardProps } from "./types";
+import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
 import { NO_GRADE_LABEL, formatFinalGrade, hasFinalGrade } from "@/shared/utils/points/formatFinalGrade";
 
 /**
  * Resultado do PROJETO para quem o avaliou (evento terminado e `evaluation.resultsVisibleToEvaluators` ligado): nota,
  * posição e nota por formulário. Sem pesos, descartes nem notas dos outros avaliadores — isso é da organização.
  */
-const EvaluatorProjectResultCard: React.FC<EvaluatorProjectResultCardProps> = ({ result }) => {
+const EvaluatorProjectResultCard: React.FC<EvaluatorProjectResultCardProps> = ({
+  result,
+  passed = null,
+  partialNote = "Resultado parcial: ainda pode mudar até o evento ser encerrado.",
+}) => {
   const graded = hasFinalGrade(result.displayScore);
   const positionLabel =
     result.rank === null
@@ -20,6 +25,13 @@ const EvaluatorProjectResultCard: React.FC<EvaluatorProjectResultCardProps> = ({
       <header className={styles.header}>
         <span className={styles.eyebrow}>Resultado do projeto</span>
         <h3 className={styles.title}>{result.projectName}</h3>
+        {passed !== null && (
+          <EventResourceStatusBadge
+            label={passed ? "Aprovado" : "Reprovado"}
+            icon={passed ? LuCircleCheck : LuCircleX}
+            variant={passed ? "success" : "danger"}
+          />
+        )}
       </header>
 
       <div className={styles.summary}>
@@ -62,7 +74,7 @@ const EvaluatorProjectResultCard: React.FC<EvaluatorProjectResultCardProps> = ({
       )}
 
       {result.status === "provisional" && (
-        <p className={styles.note}>Resultado parcial: ainda pode mudar até o evento ser encerrado.</p>
+        <p className={styles.note}>{partialNote}</p>
       )}
     </section>
   );

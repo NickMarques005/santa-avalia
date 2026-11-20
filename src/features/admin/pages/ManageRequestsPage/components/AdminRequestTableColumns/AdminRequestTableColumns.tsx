@@ -17,7 +17,6 @@ import { IconType } from "react-icons";
 import {
   LuMail,
   LuUserCog,
-  LuCalendarDays,
   LuClipboardList,
   LuCheck,
   LuEllipsisVertical,
@@ -40,16 +39,12 @@ const TYPE_ICON_MAP: Record<RequestType, IconType> = {
   account_validation: LuMail,
   account_reactivation: LuUserCheck,
   role_change: LuUserCog,
-  event_access: LuCalendarDays,
-  project_evaluation: LuClipboardList,
 };
 
 const TYPE_LABEL_MAP: Record<RequestType, string> = {
   account_validation: "Validação de Conta",
   account_reactivation: "Reativação de Conta",
   role_change: "Mudança de Cargo",
-  event_access: "Acesso a Evento",
-  project_evaluation: "Avaliação de Projeto",
 };
 
 const PRIORITY_LABEL_MAP: Record<RequestPriority, string> = {

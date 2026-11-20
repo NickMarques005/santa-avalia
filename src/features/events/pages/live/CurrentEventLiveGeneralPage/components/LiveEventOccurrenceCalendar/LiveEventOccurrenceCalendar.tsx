@@ -119,11 +119,11 @@ const LiveEventOccurrenceCalendar: React.FC<LiveEventOccurrenceCalendarProps> = 
   const { active, openNow, scheduleOpen, scheduleClose, cancelClose, close } = useHoverCardController();
 
   const navigate = useNavigate();
-  const { navigateToEventLiveSub, navigateToEventLiveProjectDetail, navigateToEventEditSub } = useEventNavigation();
+  const { navigateToEventLiveProjectDetail, navigateToEventEditSub } = useEventNavigation();
 
   // Callbacks estaveis (os cards sao memoizados) que leem a navegacao mais recente
-  const navRef = useRef({ navigateToEventLiveSub, navigateToEventLiveProjectDetail, navigateToEventEditSub, navigate });
-  navRef.current = { navigateToEventLiveSub, navigateToEventLiveProjectDetail, navigateToEventEditSub, navigate };
+  const navRef = useRef({ navigateToEventLiveProjectDetail, navigateToEventEditSub, navigate });
+  navRef.current = { navigateToEventLiveProjectDetail, navigateToEventEditSub, navigate };
 
   const openSession = useCallback(
     (sessionId: string) => {
@@ -134,10 +134,16 @@ const LiveEventOccurrenceCalendar: React.FC<LiveEventOccurrenceCalendarProps> = 
     },
     [close, eventId],
   );
-  const openProjects = useCallback(() => {
-    close();
-    navRef.current.navigateToEventLiveSub(eventId, "PROJECTS");
-  }, [close, eventId]);
+  // Abre a aba Projetos já filtrada pela sessão (mesmo `?sessionId=` da aba Sessões).
+  const openProjects = useCallback(
+    (sessionId: string) => {
+      close();
+      navRef.current.navigate(
+        `${buildCurrentEventLivePath("PROJECTS", eventId)}?sessionId=${encodeURIComponent(sessionId)}`,
+      );
+    },
+    [close, eventId],
+  );
   const openProject = useCallback(
     (projectId: string) => {
       close();

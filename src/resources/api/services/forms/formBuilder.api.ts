@@ -4,6 +4,7 @@ import {
   MY_FORM_ENDPOINTS,
   FORM_ENDPOINTS,
   EVENT_ENDPOINTS,
+  TEMPLATE_FORM_ENDPOINTS,
 } from "@/shared/constants/url/server/endpoints";
 import { Response } from "@/shared/types/api/response.types";
 import type { PaginatedResult } from "@/shared/types/api/pagination.types";
@@ -16,7 +17,6 @@ import type {
 import type { FormSettings } from "@/features/form/types/form-settings.types";
 import type { FormScoringConfig } from "@/features/form/types/form-scoring.types";
 import type { FormThemeConfig } from "@/features/form/types/form-theme.types";
-import type { CompactCollaborator } from "@/features/user/types/user.types";
 import type { AcademicEvent } from "@/features/events/types/event.types";
 import type {
   FormBuilderVersionEntry,
@@ -63,6 +63,17 @@ export async function fetchFormItemsForImportApi(
   return res.data ?? [];
 }
 
+// Mesmo contrato do de cima, para templates (aba Templates do Importar Questões).
+export async function fetchTemplateItemsForImportApi(ids: string[]): Promise<FormWithSections[]> {
+  if (ids.length === 0) return [];
+  const res = await makeRequest<Response<FormWithSections[]>>({
+    endpoint: TEMPLATE_FORM_ENDPOINTS.IMPORT_ITEMS,
+    method: "GET",
+    queryParams: { ids: ids.join(",") },
+  });
+  return res.data ?? [];
+}
+
 // Payload parcial — cobre metadados (título/descrição/header/status) e os
 // campos fora do Y.Doc (settings/scoring/theme), decisão fechada em
 // `progress/rdns/RDN - Form Builder Completo.md` §4/§7: todos autosalvam
@@ -80,7 +91,7 @@ export interface PatchFormPayload {
   sections?: FormSection[];
   // Fonte gravável de `formSnapshotUrl` — backend deriva a URL de leitura a
   // partir deste campo (mesmo padrão de `Project.image`/`avatarUrl`).
-  formSnapshot?: { url: string; imageId: string | null; contentHash?: string | null } | null;
+  formSnapshot?: { url: string; imageId: string | null; contentHash?: string | null; sourceHash?: string | null } | null;
 }
 
 export async function patchFormApi(
@@ -96,16 +107,6 @@ export async function patchFormApi(
     throw new Error(res.error || res.message || "Falha ao salvar formulário");
   }
   return res.data;
-}
-
-export async function fetchFormCollaboratorsApi(
-  formId: string,
-): Promise<CompactCollaborator[]> {
-  const res = await makeRequest<Response<CompactCollaborator[]>>({
-    endpoint: MY_FORM_ENDPOINTS.COLLABORATORS(formId),
-    method: "GET",
-  });
-  return res.data ?? [];
 }
 
 const VERSIONS_PAGE_LIMIT = 20;

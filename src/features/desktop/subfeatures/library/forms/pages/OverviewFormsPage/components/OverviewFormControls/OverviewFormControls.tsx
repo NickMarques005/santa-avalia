@@ -1,5 +1,5 @@
 import React from "react";
-import { LuPlus, LuList, LuGrid2X2 } from "react-icons/lu";
+import { LuPlus, LuList, LuGrid2X2, LuUsers } from "react-icons/lu";
 import BaseToolbar from "@/shared/components/composition/toolbar/BaseToolbar";
 import ToolbarRow from "@/shared/components/composition/toolbar/ToolbarRow";
 import ToolbarGroup from "@/shared/components/composition/toolbar/ToolbarGroup";
@@ -26,6 +26,18 @@ import type { MyFormsCounts } from "@/features/form/types/form.item.types";
 import OverviewFormTypeToggle from "../OverviewFormTypeToggle";
 import FormsStatusTabs from "../FormsStatusTabs";
 import { MdSort } from "react-icons/md";
+import FilterSheet, {
+  FilterSheetSection,
+  FilterSheetSelect,
+  FilterSheetTrigger,
+} from "@/shared/components/composition/control/FilterSheet";
+import { useSimpleToggle } from "@/shared/hooks/toggle/useSimpleToggle";
+import type { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
+
+const editingNowOptions: SelectDropdownOption<"all" | "editing">[] = [
+  { value: "all", label: "Todos" },
+  { value: "editing", label: "Sendo editados agora", icon: LuUsers },
+];
 
 const viewOptions: ViewToggleOption<RenderViewType>[] = [
   { value: "grid", icon: LuGrid2X2, ariaLabel: "Visualizar em grade" },
@@ -38,6 +50,9 @@ interface OverviewFormControlsProps {
   onNavigateToTab: (tab: FormsTabType) => void;
   status: FormStatusFilterValue;
   onStatusChange: (status: FormStatusFilterValue) => void;
+  /** Filtro "Sendo editados agora" (forms que você editou com outras pessoas editando agora). */
+  editingNow?: boolean;
+  onEditingNowChange?: (value: boolean) => void;
   statusCounts?: Record<FormStatus, number>;
   counts?: MyFormsCounts;
   sorterControls: FilterControls<FormOverviewSortValue>;
@@ -51,6 +66,8 @@ const OverviewFormControls: React.FC<OverviewFormControlsProps> = ({
   onNavigateToTab,
   status,
   onStatusChange,
+  editingNow = false,
+  onEditingNowChange,
   statusCounts,
   counts,
   sorterControls,
@@ -58,15 +75,107 @@ const OverviewFormControls: React.FC<OverviewFormControlsProps> = ({
   onCreateForm,
 }) => {
   const { isMobileLargeDown } = useResponsive();
+  const filterSheet = useSimpleToggle(false);
+  const showEditingNow = tab !== "public" && Boolean(onEditingNowChange);
+
+  const viewToggle = (
+    <ToggleGroup
+      options={viewOptions}
+      value={viewToggleControls.selected ?? "grid"}
+      onChange={viewToggleControls.onChange}
+      variant="square"
+    />
+  );
+
+  const typeAndStatusRows = (
+    <>
+      <ToolbarRow wrap>
+        <div className={styles.tabs}>
+          <OverviewFormTypeToggle selected={tab} onNavigate={onNavigateToTab} counts={counts} />
+        </div>
+      </ToolbarRow>
+
+      {tab !== "public" && (
+        <ToolbarRow wrap>
+          <FormsStatusTabs selected={status} onChange={onStatusChange} counts={statusCounts} />
+        </ToolbarRow>
+      )}
+    </>
+  );
+
+  // Mobile: ordenação + "Sendo editados agora" vão para o FilterSheet, sobra uma linha só de controles.
+  if (isMobileLargeDown) {
+    const sortChanged = sorterControls.selected !== undefined && sorterControls.selected !== "recent";
+    const activeFilterCount = Number(sortChanged) + Number(showEditingNow && editingNow);
+
+    return (
+      <BaseToolbar className={styles.toolbar}>
+        <ToolbarRow>
+          <SearchWrap maxWidth="100%" minWidth="0">
+            <EventsSearchInput
+              value={searchControls.search}
+              onChange={searchControls.onSearchChange}
+              placeholder="Buscar formulários..."
+            />
+          </SearchWrap>
+        </ToolbarRow>
+
+        <ToolbarRow spacingContent>
+          <FilterSheetTrigger onOpen={filterSheet.open} activeCount={activeFilterCount} />
+          {viewToggle}
+        </ToolbarRow>
+
+        <ToolbarRow>
+          <Button
+            variant="filled"
+            scheme="danger"
+            size="md"
+            leftIcon={LuPlus}
+            onClick={onCreateForm}
+            className={styles.fullWidthBtn}
+          >
+            Criar Formulário
+          </Button>
+        </ToolbarRow>
+
+        {typeAndStatusRows}
+
+        <FilterSheet
+          subject="Formulários"
+          open={filterSheet.isOpen}
+          onClose={filterSheet.close}
+          onReset={() => {
+            sorterControls.onChange("recent");
+            onEditingNowChange?.(false);
+          }}
+          resetDisabled={activeFilterCount === 0}
+        >
+          {showEditingNow && (
+            <FilterSheetSection title="Edição">
+              <FilterSheetSelect
+                options={editingNowOptions}
+                selected={editingNow ? "editing" : "all"}
+                onChange={(value) => onEditingNowChange?.(value === "editing")}
+              />
+            </FilterSheetSection>
+          )}
+          <FilterSheetSection title="Ordenar por">
+            <FilterSheetSelect
+              options={formOverviewSorterOptions}
+              selected={sorterControls.selected}
+              onChange={(value) => sorterControls.onChange(value ?? "recent")}
+            />
+          </FilterSheetSection>
+        </FilterSheet>
+      </BaseToolbar>
+    );
+  }
 
   return (
     <BaseToolbar className={styles.toolbar}>
       <ToolbarRow spacingContent wrap>
-        <ToolbarGroup grow wrap={isMobileLargeDown}>
-          <SearchWrap
-            maxWidth={isMobileLargeDown ? "100%" : "280px"}
-            minWidth="220px"
-          >
+        <ToolbarGroup grow>
+          <SearchWrap maxWidth="280px" minWidth="220px">
             <EventsSearchInput
               value={searchControls.search}
               onChange={searchControls.onSearchChange}
@@ -82,59 +191,37 @@ const OverviewFormControls: React.FC<OverviewFormControlsProps> = ({
             dropdownMaxWidth={190}
             icon={MdSort}
           />
+
+          {showEditingNow && (
+            <Button
+              variant={editingNow ? "glass" : "outline"}
+              scheme={editingNow ? "primary" : "neutral"}
+              size="md"
+              leftIcon={LuUsers}
+              onClick={() => onEditingNowChange?.(!editingNow)}
+              aria-pressed={editingNow}
+            >
+              Sendo editados agora
+            </Button>
+          )}
         </ToolbarGroup>
 
         <ToolbarGroup wrap>
-          <ToggleGroup
-            options={viewOptions}
-            value={viewToggleControls.selected ?? "grid"}
-            onChange={viewToggleControls.onChange}
-            variant="square"
-          />
-
-          {!isMobileLargeDown && (
-            <>
-              <VerticalDivider />
-              <Button
-                variant="filled"
-                scheme="danger"
-                size="md"
-                leftIcon={LuPlus}
-                onClick={onCreateForm}
-              >
-                Criar Formulário
-              </Button>
-            </>
-          )}
-        </ToolbarGroup>
-      </ToolbarRow>
-
-      {isMobileLargeDown && (
-        <ToolbarRow>
+          {viewToggle}
+          <VerticalDivider />
           <Button
             variant="filled"
             scheme="danger"
             size="md"
             leftIcon={LuPlus}
             onClick={onCreateForm}
-            className={styles.fullWidthBtn}
           >
             Criar Formulário
           </Button>
-        </ToolbarRow>
-      )}
-
-      <ToolbarRow wrap>
-        <div className={styles.tabs}>
-          <OverviewFormTypeToggle selected={tab} onNavigate={onNavigateToTab} counts={counts} />
-        </div>
+        </ToolbarGroup>
       </ToolbarRow>
 
-      {tab !== "public" && (
-        <ToolbarRow>
-          <FormsStatusTabs selected={status} onChange={onStatusChange} counts={statusCounts} />
-        </ToolbarRow>
-      )}
+      {typeAndStatusRows}
     </BaseToolbar>
   );
 };

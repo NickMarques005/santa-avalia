@@ -1,4 +1,5 @@
 import React from "react";
+import { getReportOriginInfo } from "@/features/reports/constants/reportContext.constants";
 import clsx from "clsx";
 import { LuLink, LuRefreshCw, LuTriangleAlert } from "react-icons/lu";
 import ProfileAvatar from "@/shared/components/primitives/avatar/ProfileAvatar";
@@ -31,6 +32,7 @@ const AdminReportGridCard: React.FC<AdminReportCardBaseProps> = ({
   onAction,
 }) => {
   const subject = getReportSubject(report);
+  const originName = getReportOriginInfo(report).name;
   const creatorName = report.createdByName ?? "Usuário removido";
   const isFailed = report.status === "failed";
 
@@ -93,7 +95,7 @@ const AdminReportGridCard: React.FC<AdminReportCardBaseProps> = ({
         <h3 className={styles.title} title={report.title}>
           {report.title}
         </h3>
-        {report.eventName && <p className={styles.line}>{report.eventName}</p>}
+        {originName && <p className={styles.line}>{originName}</p>}
         {subject && (
           <p
             className={clsx(styles.line, styles.subject)}

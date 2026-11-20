@@ -24,7 +24,6 @@ const BuilderTabNavigationProvider: React.FC<BuilderTabNavigationProviderProps> 
 
     const moveToTab = useCallback((tab: BuilderTabSection) => {
         onTabChange(tab);
-        console.log("Mudança de tab: ", tab);
     }, [onTabChange]);
 
     const value: BuilderTabNavigationContextValue = useMemo(

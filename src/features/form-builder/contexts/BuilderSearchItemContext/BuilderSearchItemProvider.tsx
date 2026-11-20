@@ -58,7 +58,6 @@ const BuilderSearchItemProvider: React.FC<BuilderSearchItemProviderProps> = ({ c
    */
   const navigateToItem = useCallback(
     (result: BuilderSearchResultItem) => {
-      console.log(`[BuilderSearch] Navegando para: [${result.type}] ${result.name}`);
 
       if (result.type === "section") {
         selectItem({
@@ -141,16 +140,9 @@ const BuilderSearchItemProvider: React.FC<BuilderSearchItemProviderProps> = ({ c
     setSearchResults(results);
     setIsSearching(false);
 
-    console.log(`[BuilderSearch] Busca realizada: "${searchQuery}"`);
-    console.log(`[BuilderSearch] Resultados encontrados: ${results.length}`);
-    results.forEach((result, index) => {
-      console.log(`  ${index + 1}. [${result.type}] ${result.name}`);
-    });
-
     // Navega automaticamente para o primeiro resultado (se houver)
     if (results.length > 0) {
       const firstResult = results[0];
-      console.log(`[BuilderSearch] Navegando automaticamente para o primeiro resultado`);
       navigateToItem(firstResult);
     }
   }, [searchQuery, sections, normalizeText, getContentName, getContentPreview, navigateToItem]);
@@ -161,7 +153,6 @@ const BuilderSearchItemProvider: React.FC<BuilderSearchItemProviderProps> = ({ c
    */
   const selectSearchResult = useCallback(
     (result: BuilderSearchResultItem) => {
-      console.log(`[BuilderSearch] Resultado selecionado manualmente`);
       navigateToItem(result);
     },
     [navigateToItem]

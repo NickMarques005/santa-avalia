@@ -2,12 +2,6 @@ import { ClientRect, CollisionDetection, closestCenter } from "@dnd-kit/core";
 import { BuilderDragParsedId } from "@/features/form-builder/types/builder-drag.types";
 import { parseBuilderDragId } from "./builderDnd.helpers";
 
-const DEBUG = true;
-
-const dbg = (...args: unknown[]) => {
-  if (DEBUG) console.log("[Collision-GoogleForms]", ...args);
-};
-
 type CollisionArgs = Parameters<CollisionDetection>[0];
 type DroppableContainer = CollisionArgs["droppableContainers"][number];
 
@@ -102,7 +96,6 @@ const resolveSectionScopedDropZone = (
 
   // Se só tem seções vazias, usa lógica geométrica para detectar qual seção está sob o cursor
   if (contentContainers.length === 0 && emptyContainers.length > 0) {
-    dbg("Only empty sections - usando detecção geométrica");
 
     const emptySectionsWithRect = emptyContainers
       .map((container) => ({
@@ -114,7 +107,6 @@ const resolveSectionScopedDropZone = (
       .sort((a, b) => a.rect!.top - b.rect!.top);
 
     if (emptySectionsWithRect.length === 0) {
-      dbg("Nenhuma seção vazia com rect válido");
       return [];
     }
 
@@ -126,21 +118,14 @@ const resolveSectionScopedDropZone = (
       const sectionBottom = next ? next.rect!.top : Infinity;
 
       if (pointerY >= sectionTop && pointerY < sectionBottom) {
-        dbg("Seção vazia detectada:", current.id, {
-          pointerY,
-          sectionTop,
-          sectionBottom,
-        });
         return [{ id: current.container.id }];
       }
     }
 
     if (pointerY < emptySectionsWithRect[0].rect!.top) {
-      dbg("Cursor acima de todas - retorna primeira seção vazia");
       return [{ id: emptySectionsWithRect[0].container.id }];
     }
 
-    dbg("Cursor abaixo de todas - retorna última seção vazia");
     const lastEmpty = emptySectionsWithRect[emptySectionsWithRect.length - 1];
     return [{ id: lastEmpty.container.id }];
   }
@@ -164,7 +149,6 @@ const resolveSectionScopedDropZone = (
     .sort((a, b) => a.rect!.top - b.rect!.top);
 
   if (allItems.length === 0) {
-    dbg("No items with rects");
     return [];
   }
 
@@ -231,7 +215,6 @@ const resolveSectionScopedDropZone = (
     const firstBoundary = sectionBoundaries[0];
 
     if (firstBoundary && pointerY < firstBoundary.top) {
-      dbg("Pointer acima da primeira seção - alvo é o início dela");
       const firstSectionContents = allItems.filter((item) => {
         if (item.type !== "content") return false;
         const parsed = parseBuilderDragId(String(item.container.id));
@@ -249,11 +232,9 @@ const resolveSectionScopedDropZone = (
       return [{ id: `section-empty:${firstBoundary.sectionId}` }];
     }
 
-    dbg("Pointer abaixo de todas as seções - fallback para a última");
     const lastBoundary = sectionBoundaries[sectionBoundaries.length - 1];
     if (lastBoundary) {
       if (lastBoundary.lastContentId) {
-        dbg("Fallback: append after last content of last section");
         return [
           { id: lastBoundary.lastContentId, data: { appendAfter: true } },
         ];
@@ -264,7 +245,6 @@ const resolveSectionScopedDropZone = (
     return [];
   }
 
-  dbg("Current section:", currentSection.sectionId);
 
   /**
    * PASSO 2: Filtra contents DESTA seção
@@ -278,11 +258,9 @@ const resolveSectionScopedDropZone = (
     );
   });
 
-  dbg("Contents in section:", contentsInSection.length);
 
   if (contentsInSection.length === 0) {
     const emptyId = `section-empty:${currentSection.sectionId}`;
-    dbg("Section empty:", emptyId);
     return [{ id: emptyId }];
   }
 
@@ -320,17 +298,9 @@ const resolveSectionScopedDropZone = (
       );
 
       if (stayBefore) {
-        dbg(
-          "Insert BEFORE last content (top 30%, com histerese):",
-          currentId,
-        );
         return [{ id: current.container.id }];
       }
 
-      dbg(
-        "Append AFTER last content (bottom 70%+, com histerese):",
-        currentId,
-      );
       return [{ id: current.container.id, data: { appendAfter: true } }];
     } else {
       const center = rect.top + rect.height / 2;
@@ -351,7 +321,6 @@ const resolveSectionScopedDropZone = (
       );
 
       if (stayBefore) {
-        dbg(`Insert BEFORE content ${i} (com histerese):`, currentId);
         return [{ id: current.container.id }];
       }
     }
@@ -359,10 +328,6 @@ const resolveSectionScopedDropZone = (
 
   const lastContent = contentsInSection[lastContentIndex];
   if (lastContent) {
-    dbg(
-      "Far below last content - append after:",
-      String(lastContent.container.id),
-    );
     return [{ id: lastContent.container.id, data: { appendAfter: true } }];
   }
 
@@ -396,7 +361,6 @@ export const toolboxCollisionDetection = (
       pointerCoordinates.y <= rect.bottom;
 
     if (isOverTrashCan) {
-      dbg("🗑️ OVER TRASH CAN!");
       return [
         { id: trashCanContainer.id, data: trashCanContainer.data.current },
       ];
@@ -406,19 +370,6 @@ export const toolboxCollisionDetection = (
   const result = resolveSectionScopedDropZone(pointerY, containers, {
     previous,
   });
-
-  if (result && result.length > 0) {
-    const detectedId = String(result[0].id);
-    const parsed = parseBuilderDragId(detectedId);
-
-    if (parsed) {
-      dbg("Collision Detectada:", {
-        id: detectedId,
-        type: parsed.type,
-        data: result[0].data,
-      });
-    }
-  }
 
   return result;
 };
@@ -467,7 +418,6 @@ export const sectionCollisionDetection = (
   });
 
   if (sectionHeaderContainers.length === 0) {
-    dbg("Nenhum header de seção disponível para colisão");
     return [];
   }
 
@@ -486,14 +436,9 @@ export const sectionCollisionDetection = (
     .sort((a, b) => a.rect!.top - b.rect!.top);
 
   if (headersWithRect.length === 0) {
-    dbg("Nenhum header com rect válido");
     return [];
   }
 
-  dbg("📍 Detecção de colisão de seção:", {
-    pointerY,
-    totalHeaders: headersWithRect.length,
-  });
 
   /**
    * LÓGICA DE DETECÇÃO:
@@ -513,13 +458,11 @@ export const sectionCollisionDetection = (
 
     // Caso especial: ÚLTIMO header
     if (!next) {
-      dbg(`Último header detectado: ${current.id}`);
       return [{ id: current.id }];
     }
 
     // METADE SUPERIOR: insere ANTES deste header
     if (pointerY < center) {
-      dbg(`Inserir ANTES do header: ${current.id} (acima do centro)`);
       return [{ id: current.id }];
     }
 
@@ -527,7 +470,6 @@ export const sectionCollisionDetection = (
     const nextHeaderTop = next.rect!.top;
     if (pointerY < nextHeaderTop) {
       // Cursor está entre este header e o próximo → retorna o PRÓXIMO
-      dbg(`Inserir ANTES do próximo header: ${next.id} (entre headers)`);
       return [{ id: next.id }];
     }
 
@@ -536,7 +478,6 @@ export const sectionCollisionDetection = (
 
   // Fallback: retorna o último header (improvável chegar aqui)
   const lastHeader = headersWithRect[headersWithRect.length - 1];
-  dbg(`Fallback: último header ${lastHeader.id}`);
   return [{ id: lastHeader.id }];
 };
 

@@ -17,7 +17,7 @@ import { useGetPostEventProjects } from "@/features/events/services/live";
 import type { PostEventProjectCoverage, PostEventProjectSort } from "@/features/events/types/event.postEvent.types";
 import { COVERAGE_DISPLAY, FLAG_DISPLAY, formatScore } from "../../helpers/postEventDisplay.helper";
 import PostEventPill from "../PostEventPill";
-import PostEventProjectAvatar from "../PostEventProjectAvatar";
+import ProjectCoverAvatar from "@/shared/components/display/ranking/ProjectCoverAvatar";
 import styles from "./PostEventProjectsSection.module.scss";
 
 interface PostEventProjectsSectionProps {
@@ -107,7 +107,7 @@ const PostEventProjectsSection: React.FC<PostEventProjectsSectionProps> = ({ eve
                   </td>
                   <td>
                     <span className={styles.project}>
-                      <PostEventProjectAvatar image={row.projectImage} size="sm" />
+                      <ProjectCoverAvatar image={row.projectImage} size="sm" />
                       <span className={styles.name} title={row.projectName}>
                         {row.projectName}
                       </span>

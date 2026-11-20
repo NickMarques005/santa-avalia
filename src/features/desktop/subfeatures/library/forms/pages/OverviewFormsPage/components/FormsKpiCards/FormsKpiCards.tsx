@@ -41,7 +41,7 @@ const KpiShell: React.FC<KpiShellProps> = ({
   visual,
   highlighted,
 }) => (
-  <article className={clsx(styles.card, highlighted && styles.highlighted)}>
+  <article className={clsx(styles.card, visual && styles.hasVisual, highlighted && styles.highlighted)}>
     <header className={styles.head}>
       <span
         className={clsx(styles.icon, styles[`tone_${tone}`])}

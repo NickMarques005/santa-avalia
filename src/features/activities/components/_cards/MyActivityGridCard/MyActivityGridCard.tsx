@@ -29,7 +29,6 @@ const MyActivityGridCard = ({
   activity,
   isUnread,
   canOpenResource,
-  onClick,
   onMarkAsRead,
   onOpenResource,
   onOpenActorProfile,
@@ -54,7 +53,7 @@ const MyActivityGridCard = ({
         { [styles.unread]: isUnread },
         activity.severity && styles[severityClass[activity.severity]],
       )}
-      onClick={onClick}
+      onClick={canOpenResource ? onOpenResource : undefined}
       role="button"
       tabIndex={0}
     >

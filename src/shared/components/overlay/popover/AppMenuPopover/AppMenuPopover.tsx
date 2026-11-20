@@ -52,7 +52,7 @@ const AppMenuPopover: React.FC<AppMenuPopoverProps> = ({
           if (visibleItems.length === 0) return null;
 
           return (
-            <React.Fragment key={section.id}>
+            <div key={section.id} className={styles.section} role="none">
               {section.title && (
                 <div className={styles.sectionTitle}>{section.title}</div>
               )}
@@ -98,7 +98,7 @@ const AppMenuPopover: React.FC<AppMenuPopoverProps> = ({
                   </React.Fragment>
                 ))}
               </nav>
-            </React.Fragment>
+            </div>
           );
         })}
       </div>

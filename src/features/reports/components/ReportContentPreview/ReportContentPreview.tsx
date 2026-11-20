@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import clsx from "clsx";
 import HorizontalScrollSlider from "@/shared/components/media/slider/HorizontalScrollSlider";
 import Pagination from "@/shared/components/navigation/pagination/BasePagination";
+import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
+import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 import { formatReportCell } from "@/features/reports/helpers/formatReportCell";
 import type { ReportFormatType } from "@/features/reports/types/report.types";
 import type { ReportContent, ReportPart } from "@/features/reports/types/reportContent.types";
@@ -16,15 +18,40 @@ type TablePart = Extract<ReportPart, { type: "table" }>;
 
 const TablePartView: React.FC<{ part: TablePart }> = ({ part }) => {
   const [page, setPage] = useState(1);
-  const total = part.rows.length;
+  const { search, debouncedSearch, onSearchChange } = useSearchInput();
+  const term = debouncedSearch.trim().toLocaleLowerCase("pt-BR");
+
+  // Busca em qualquer coluna, pelo texto exibido; guarda o índice original (destaque/total apontam para ele).
+  const matches = useMemo(() => {
+    const indexed = part.rows.map((row, index) => ({ row, index }));
+    if (!term) return indexed;
+    return indexed.filter(({ row }) =>
+      part.columns.some((column) =>
+        String(formatReportCell(row[column.key] ?? null, column.kind) ?? "").toLocaleLowerCase("pt-BR").includes(term),
+      ),
+    );
+  }, [part, term]);
+  useEffect(() => setPage(1), [term]);
+
+  const total = matches.length;
   const totalPages = Math.max(1, Math.ceil(total / TABLE_PAGE_SIZE));
   const start = (Math.min(page, totalPages) - 1) * TABLE_PAGE_SIZE;
-  const visible = part.rows.slice(start, start + TABLE_PAGE_SIZE);
+  const visible = matches.slice(start, start + TABLE_PAGE_SIZE);
   const highlight = new Set(part.highlightRows);
   const totals = new Set(part.totalRows);
 
   return (
     <div className={styles.tableBlock}>
+      {part.rows.length > TABLE_PAGE_SIZE && (
+        <SearchDynamicInputField
+          value={search}
+          onChange={onSearchChange}
+          placeholder="Buscar na tabela..."
+          variant="outlined"
+          inputSize="sm"
+          showClear
+        />
+      )}
       <div className={styles.tableScroll}>
         <table className={styles.table}>
           <thead>
@@ -37,8 +64,7 @@ const TablePartView: React.FC<{ part: TablePart }> = ({ part }) => {
             </tr>
           </thead>
           <tbody>
-            {visible.map((row, index) => {
-              const rowIndex = start + index;
+            {visible.map(({ row, index: rowIndex }) => {
               return (
                 <tr key={rowIndex} className={clsx(highlight.has(rowIndex) && styles.rowHighlight, totals.has(rowIndex) && styles.rowTotal)}>
                   {part.columns.map((column) => (
@@ -55,7 +81,7 @@ const TablePartView: React.FC<{ part: TablePart }> = ({ part }) => {
 
       <div className={styles.tableFooter}>
         <span className={styles.rowCount}>
-          {total === 0 ? "Nenhuma linha" : `Mostrando ${start + 1}–${start + visible.length} de ${total} ${total === 1 ? "linha" : "linhas"}`}
+          {total === 0 ? (term ? "Nenhuma linha encontrada" : "Nenhuma linha") : `Mostrando ${start + 1}–${start + visible.length} de ${total} ${total === 1 ? "linha" : "linhas"}`}
         </span>
         {totalPages > 1 && (
           <Pagination currentPage={Math.min(page, totalPages)} totalPages={totalPages} onPageChange={setPage} size="sm" variant="primary" />

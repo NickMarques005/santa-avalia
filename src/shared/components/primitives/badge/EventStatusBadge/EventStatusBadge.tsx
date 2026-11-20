@@ -5,8 +5,7 @@ import { EventStatus } from "@/features/events/types/event.structure.types";
 import { EventStatusBadgeProps, CompleteEventStatusConfig } from "./types";
 import { LuClock, LuArchive, LuFlag } from "react-icons/lu";
 import { FaPlay } from "react-icons/fa6";
-import { MdCheckCircle } from "react-icons/md";
-import { TbCancel, TbEdit } from "react-icons/tb";
+import { TbCalendarCheck, TbCancel, TbEdit } from "react-icons/tb";
 
 const STATUS_MAP: Record<EventStatus, CompleteEventStatusConfig> = {
   upcoming: {
@@ -29,7 +28,7 @@ const STATUS_MAP: Record<EventStatus, CompleteEventStatusConfig> = {
   },
   completed: {
     label: "Este evento já foi concluído.",
-    icon: MdCheckCircle,
+    icon: TbCalendarCheck,
     variant: "completed",
     color: "#14532d",
   },

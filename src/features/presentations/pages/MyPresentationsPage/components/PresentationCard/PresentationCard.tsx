@@ -10,13 +10,12 @@ import type { CompactPresentation } from "@/features/presentations/types/present
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { formatDateBR, formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import styles from "./PresentationCard.module.scss";
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 interface PresentationCardProps {
   presentation: CompactPresentation;
   onClick: () => void;
 }
-
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 const PresentationCard: React.FC<PresentationCardProps> = ({ presentation, onClick }) => {
   const { user } = useUser();
@@ -85,10 +84,10 @@ const PresentationCard: React.FC<PresentationCardProps> = ({ presentation, onCli
 
           <div className={styles.footer}>
             <div className={styles.footerMeta}>
-              <span className={styles.metaItem} title={plural(presentation.projectCount, "projeto", "projetos")}>
+              <span className={styles.metaItem} title={formatCount(presentation.projectCount, "projeto", "projetos")}>
                 <LuFolder size={15} /> {presentation.projectCount}
               </span>
-              <span className={styles.metaItem} title={plural(presentation.participantCount, "membro", "membros")}>
+              <span className={styles.metaItem} title={formatCount(presentation.participantCount, "membro", "membros")}>
                 <LuUsers size={15} /> {presentation.participantCount}
               </span>
             </div>

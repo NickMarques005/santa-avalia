@@ -120,7 +120,6 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
     }, [openConfirmArchivalModal]);
 
     const handlePrint = useCallback(() => {
-        console.log("Iniciando processo de impressão");
         if (!canPrint) {
             console.warn("Formulário não pode ser impresso (vazio ou inválido)");
             return;
@@ -133,10 +132,8 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
     }, [openShortcutsPanel]);
 
     const handleSaveForm = useCallback(async () => {
-        console.log("Salvando formulário manualmente");
         try {
             await saveChanges();
-            console.log("Formulário salvo com sucesso");
         } catch (error) {
             console.error("Erro ao salvar formulário:", error);
             throw error;

@@ -1,3 +1,4 @@
+import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
 import type { EventLiveDashboardStats } from "./event.live.types";
 import type { EventPendingEvaluationsSummary } from "./event.lifecycle.types";
 import type { LiveEvaluationSummary } from "./event.live.evaluation.types";
@@ -25,5 +26,7 @@ export interface EvaluationProgressSocketSummary {
   answeredCount: number;
   locked: boolean;
   startedLate?: boolean;
+  // Cronômetro do avaliador ("Tempo por avaliação"), já calculado no envio.
+  timer?: EvaluationTimer | null;
   updatedAt: string | null;
 }

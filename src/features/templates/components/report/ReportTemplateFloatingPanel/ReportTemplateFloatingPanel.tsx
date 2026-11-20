@@ -25,9 +25,9 @@ import {
 } from "@/features/templates/hooks/useReportTemplateForm";
 import type { TemplateVisibility } from "@/features/templates/types/template-base.types";
 import type { ReportTemplateFloatingPanelProps } from "./types";
+import { useReportContextTypes } from "@/features/reports/services/useReportCatalog.api";
 import styles from "./ReportTemplateFloatingPanel.module.scss";
 
-const ALL_REPORT_TYPES = ["evaluation", "project", "event", "comparative"] as const;
 
 const VISIBILITY_HINT: Record<TemplateVisibility, string> = {
   personal: "Só você vê e usa este template.",
@@ -50,6 +50,7 @@ const PanelBody: React.FC<PanelBodyProps> = ({ onClose, template, prefill, onSav
     },
   });
   const { draft } = form;
+  const contextTypes = useReportContextTypes(draft.context);
 
   React.useEffect(() => {
     onLockChange(form.isSubmitting);
@@ -108,7 +109,7 @@ const PanelBody: React.FC<PanelBodyProps> = ({ onClose, template, prefill, onSav
           </ReportPanelStep>
 
           <ReportPanelStep step={2} title="Tipo de relatório" description="O evento e a origem você escolhe ao usar o template.">
-            <ReportTypeSelector value={draft.type} onChange={draft.setType} allowedTypes={[...ALL_REPORT_TYPES]} />
+            <ReportTypeSelector value={draft.type} onChange={draft.setType} types={contextTypes} />
           </ReportPanelStep>
 
           <ReportPanelStep step={3} title="Formato padrão" description="Pode ser trocado na hora de gerar.">

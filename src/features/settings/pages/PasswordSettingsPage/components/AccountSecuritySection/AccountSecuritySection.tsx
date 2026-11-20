@@ -8,8 +8,7 @@ import { useGetUserSessions } from "@/features/settings/services/session";
 import { useLoginMethods } from "@/app/contexts/global/user/LoginMethodsContext";
 import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
 import styles from "./AccountSecuritySection.module.scss";
-
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 const AccountSecuritySection: FC = () => {
   const { linkedProviders, isProcessing } = useLoginMethods();
@@ -35,7 +34,7 @@ const AccountSecuritySection: FC = () => {
         <SettingsLinkRow
           icon={LuMonitorSmartphone}
           title="Dispositivos conectados"
-          description={isLoading ? "Carregando..." : plural(sessionCount, "sessão ativa", "sessões ativas")}
+          description={isLoading ? "Carregando..." : formatCount(sessionCount, "sessão ativa", "sessões ativas")}
           to={CompleteSettingsPaths.SESSIONS}
           actionLabel="Gerenciar"
         />

@@ -1,3 +1,4 @@
+import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
 import { Occurrence } from "@/shared/types/features/period/period.types";
 import { FormAssignment } from "@/features/form/types/form-assignment.types";
 import { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
@@ -34,6 +35,8 @@ export interface LiveEvaluationSummary {
   lockReason?: EvaluationLockReason | null;
   // Iniciada depois do fim da sessão do vínculo (respondida com atraso).
   startedLate?: boolean;
+  // Cronômetro do avaliador ("Tempo por avaliação"), já calculado pelo servidor.
+  timer?: EvaluationTimer | null;
   createdAt?: string | null;
   updatedAt?: string | null;
 }

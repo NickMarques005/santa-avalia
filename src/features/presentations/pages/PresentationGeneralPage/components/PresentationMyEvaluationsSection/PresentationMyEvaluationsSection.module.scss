@@ -1,0 +1,54 @@
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  // Faixa vermelho-clara: separa o progresso (e o filtro) da grade de itens logo abaixo.
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #fbd5d5;
+  border-radius: 10px;
+  background: #fdf2f2;
+}
+
+.progress {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 320px;
+}
+
+.progressLabel {
+  font-size: 0.78rem;
+  color: #6b7280;
+
+  strong {
+    font-weight: 600;
+    color: #111827;
+  }
+}
+
+// Duas colunas quando cabe; auto-fill acompanha a largura da seção, não da tela.
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: opacity 0.15s ease;
+
+  // Trocando de página/filtro: a página anterior fica esmaecida até a nova chegar.
+  &[aria-busy="true"] {
+    opacity: 0.55;
+  }
+}
+
+// Caixa da lista: altura mínima pequena e teto de 500px; passou disso, rola por dentro (o pager fica fora, embaixo).
+.scroll {
+  min-height: 300px;
+  max-height: 500px;
+  overflow-y: auto;
+  @include thin-scrollbar;
+}

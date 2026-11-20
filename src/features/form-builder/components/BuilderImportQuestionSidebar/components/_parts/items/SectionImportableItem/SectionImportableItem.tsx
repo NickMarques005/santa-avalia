@@ -21,9 +21,6 @@ const SectionImportableItem: React.FC<SectionImportableItemProps> = ({
     e.stopPropagation();
 
     if (onSelectAllFromSection) {
-      console.log(
-        `[SectionItem] Duplo clique - selecionando todos os itens da seção: ${item.id}`,
-      );
       onSelectAllFromSection(item.id, item.formId);
     }
   };

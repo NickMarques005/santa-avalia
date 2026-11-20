@@ -1,11 +1,12 @@
 import { WelcomePopupStatus } from "@/features/ui/popup/types/popup.welcome.types";
 import { UserRole } from "@/shared/types/auth/userRole.types";
+import { AppRolePermission } from "@/shared/constants/permissions/appRolePermissions";
 
 export type WelcomeSlideKey =
   | "welcome"
-  | "role_avaliador"
-  | "role_gerente"
-  | "role_admin"
+  | "feature_evaluate"
+  | "feature_manage_events"
+  | "feature_admin_panel"
   | "support";
 
 export type FeatureLayout = "list" | "grid";
@@ -24,6 +25,10 @@ interface BaseSlide {
   key: WelcomeSlideKey;
   backgroundGradient: string;
   backgroundImage?: string;
+  /** Sem permissão = todos veem; com permissão = só cargos que a têm (rolePermissions). */
+  permission?: AppRolePermission;
+  /** Atalho para a área que o slide apresenta; o clique conclui o popup. */
+  cta?: { label: string; to: string };
 }
 
 export interface WelcomeHeroSlide extends BaseSlide {

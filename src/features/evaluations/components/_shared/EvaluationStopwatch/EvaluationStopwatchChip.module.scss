@@ -1,0 +1,40 @@
+// Pílula pequena do cronômetro: correndo (vermelho), pausado (âmbar), esgotado (vermelho escuro), sem dot.
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.running {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.paused {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.critical {
+  color: #fff;
+  background: #ef4444;
+}
+
+.expired {
+  color: #fff;
+  background: #991b1b;
+}
+
+// Encerrado (avaliação enviada): verde, com o tempo usado.
+.finished {
+  color: #15803d;
+  background: #dcfce7;
+}

@@ -4,16 +4,20 @@ import HomeCardSection from "@/shared/components/layout/dashboard/DashboardCardS
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import styles from "./EvaluatorRankingSection.module.scss";
 import EvaluatorRankCard from "./components/EvaluatorRankingCard";
-import { useEvaluatorRanking } from "./hooks/useEvaluatorRanking";
+import type { EvaluatorRankingItem } from "@/features/evaluations/types/evaluation.item.types";
 
-const EvaluatorRankingSection: React.FC = () => {
-  const { evaluators, isLoading } = useEvaluatorRanking();
+interface EvaluatorRankingSectionProps {
+  evaluators: EvaluatorRankingItem[];
+  isLoading?: boolean;
+}
+
+const EvaluatorRankingSection: React.FC<EvaluatorRankingSectionProps> = ({ evaluators, isLoading = false }) => {
 
   return (
     <HomeCardSection
       header={{
         title: "Ranking de Avaliadores",
-        subtitle: "Ordenado por avaliações concluídas",
+        subtitle: "Quem mais concluiu avaliações nos seus eventos",
       }}
       className={styles.card}
     >

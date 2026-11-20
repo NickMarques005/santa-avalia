@@ -20,7 +20,6 @@ export const PrintProvider: React.FC<PrintProviderProps> = ({ children }) => {
   );
 
   const openPrintOptionsPanel = useCallback((type: PrintDocumentType) => {
-    console.log(`📄 Abrindo painel de impressão: ${type}`);
     setState((prev) => ({
       ...prev,
       documentType: type,
@@ -31,7 +30,6 @@ export const PrintProvider: React.FC<PrintProviderProps> = ({ children }) => {
   }, []);
 
   const closePrintOptionsPanel = useCallback(() => {
-    console.log("📄 Fechando painel de impressão");
     setState((prev) => ({
       ...prev,
       isPanelOptionsOpen: false,
@@ -39,12 +37,10 @@ export const PrintProvider: React.FC<PrintProviderProps> = ({ children }) => {
   }, []);
 
   const updateFormOptions = useCallback((options: Partial<FormPrintOptions>) => {
-    console.log("📄 Atualizando opções de impressão:", options);
     setFormOptions((prev) => ({ ...prev, ...options }));
   }, []);
 
   const resetFormOptions = useCallback(() => {
-    console.log("📄 Resetando opções de impressão para padrão");
     setFormOptions(DEFAULT_FORM_PRINT_OPTIONS);
   }, []);
 

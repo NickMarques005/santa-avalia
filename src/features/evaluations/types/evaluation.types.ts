@@ -1,3 +1,4 @@
+import type { EvaluationTimer } from "./evaluationTimer.types";
 import { FormQuestionType } from "../../form/types/form-question-config.types";
 import { QuestionResponseValue, QuestionScoringData } from "../../form/types/form.response.types";
 
@@ -56,6 +57,8 @@ export interface Evaluation {
     scheduledAt?: string | null; // snapshot de FormAssignedEvaluator.scheduledAt (só evento)
     lockedAt?: string | null;
     lockedById?: string | null;
+    /** Cronômetro do avaliador (evento: "Tempo por avaliação"), já calculado pelo servidor. */
+    timer?: EvaluationTimer | null;
     // Origem do bloqueio — ver `EvaluationLockReason`.
     lockReason?: EvaluationLockReason | null;
     // `Form.revision` vigente no último envio; questões vindas de revisão depois do envio ficam fora da nota.

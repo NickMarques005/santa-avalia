@@ -119,3 +119,45 @@
     color: #9ca3af;
     font-weight: 500;
 }
+
+// 2 por linha em container estreito (o .gridScroll do RecentlyEditedEventsSection).
+@container (max-width: 520px) {
+    .card {
+        border-radius: 12px;
+    }
+
+    .imageSection {
+        height: 92px;
+    }
+
+    .iconWrapper {
+        padding: 0.65rem;
+    }
+
+    .statusOverlay {
+        top: 6px;
+        right: 6px;
+    }
+
+    .statusBadge {
+        padding: 0.2rem 0.45rem;
+        font-size: 0.56rem;
+    }
+
+    .content {
+        padding: 0.6rem 0.65rem;
+        gap: 0.35rem;
+    }
+
+    .title {
+        font-size: 0.8rem;
+    }
+
+    .meta {
+        gap: 0.2rem 0.5rem;
+    }
+
+    .metaItem {
+        font-size: 0.66rem;
+    }
+}

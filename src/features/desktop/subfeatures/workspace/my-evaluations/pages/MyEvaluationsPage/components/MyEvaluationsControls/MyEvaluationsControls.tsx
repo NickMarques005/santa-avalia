@@ -17,7 +17,7 @@ import {
   LuList,
   LuRefreshCw,
 } from "react-icons/lu";
-import { PiFileCsv, PiChartBar } from "react-icons/pi";
+import { PiFileCsv } from "react-icons/pi";
 import { evaluationStatusFilterOptions } from "@/features/evaluations/constants/evaluationStatusFilter.options";
 import { evaluationPeriodOptions } from "@/features/evaluations/constants/EvaluationPeriodFilter.options";
 import type {
@@ -55,7 +55,6 @@ interface MyEvaluationsControlsProps {
   isRefreshing?: boolean;
   onExportCSV: () => void;
   onGenerateReport: () => void;
-  onViewStats: () => void;
 }
 
 const MyEvaluationsControls: React.FC<MyEvaluationsControlsProps> = ({
@@ -78,7 +77,6 @@ const MyEvaluationsControls: React.FC<MyEvaluationsControlsProps> = ({
   isRefreshing,
   onExportCSV,
   onGenerateReport,
-  onViewStats,
 }) => {
   const allOption = evaluationStatusFilterOptions.find(
     (opt) => opt.value === "all",
@@ -167,12 +165,10 @@ const MyEvaluationsControls: React.FC<MyEvaluationsControlsProps> = ({
             showChevron={false}
             actions={[
               { label: "Gerar relatório", value: "report", icon: LuFileText },
-              { label: "Estatísticas", value: "stats", icon: PiChartBar },
               { label: "Exportar CSV", value: "export", icon: PiFileCsv },
             ]}
             onSelect={(v) => {
               if (v === "report") onGenerateReport();
-              if (v === "stats") onViewStats();
               if (v === "export") onExportCSV();
             }}
           />

@@ -51,11 +51,15 @@ const EditPresentationInfoBody: React.FC<BodyProps> = ({ presentation, onClose }
       <FloatingPanelHeader
         title="Editar apresentação"
         icon={LuPencil}
-        subtitle="Avatar, nome, descrição e período."
+        subtitle="Avatar, nome, descrição e data prevista."
         onClose={onClose}
       />
       <FloatingPanelContent>
-        <PresentationInfoFields values={values} onChange={setValues} />
+        <PresentationInfoFields
+          values={values}
+          onChange={setValues}
+          warnPastDate={presentation.status === "draft"}
+        />
       </FloatingPanelContent>
       <FloatingPanelFooter>
         <Button type="button" scheme="neutral" variant="outline" onClick={onClose}>

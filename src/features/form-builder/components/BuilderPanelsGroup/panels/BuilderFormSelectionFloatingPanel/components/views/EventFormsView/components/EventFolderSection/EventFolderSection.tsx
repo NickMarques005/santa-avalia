@@ -4,6 +4,8 @@ import BuilderEventFolderCard from "../BuilderEventFolderCard";
 import FormSimpleItemCard from "@/features/form/components/_cards/FormSimpleItemCard";
 import CardSelectWrapper from "@/shared/components/controls/select/CardSelectWrapper";
 import Button from "@/shared/components/controls/toggle/button/Button";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
+import { FaRegFileAlt } from "react-icons/fa";
 import useListEventForms from "@/features/form/services/useListEventForms.api";
 import { BuilderEventFolder } from "@/features/form-builder/types/form-builder-import.types";
 import { ImportableFormItem } from "@/features/form/types/form.item.types";
@@ -84,7 +86,16 @@ const EventFolderSection: React.FC<EventFolderSectionProps> = ({
         onToggle={onToggle}
       />
 
-      {isExpanded && (
+      {isExpanded && formsToRender.length === 0 && !canLoadMore && !isFetching && (
+        <EmptyStateFallback
+          icon={<FaRegFileAlt />}
+          title="Não há formulários neste evento."
+          size="small"
+          variant="minimal"
+        />
+      )}
+
+      {isExpanded && (formsToRender.length > 0 || canLoadMore) && (
         <div className={styles.formsGrid}>
           {formsToRender.map((form) => (
             <CardSelectWrapper

@@ -37,10 +37,15 @@ export const createVersioningActions: StateCreator<
   [],
   VersioningActions
 > = (set, get) => ({
+  refreshFormSnapshot: async () => {
+    await captureAndConfirmScreenshot(get);
+  },
+
   captureVersionSnapshot: async (trigger, options) => {
     const state = get();
     const formData = state.formData;
-    if (!formData?.id) return null;
+    // Sem permissão de editar, o backend recusa criar versão (cópia de apresentação, membro sem canManageResources).
+    if (!formData?.id || !state.ui.canEditStructure) return null;
 
     // Padrão 3: sem `force` (checkpoint automático), só cria uma versão se
     // algo realmente mudou desde o último checkpoint — evita duplicar uma
@@ -66,7 +71,9 @@ export const createVersioningActions: StateCreator<
     // Falha na captura: segue com o `formSnapshot` que já estava
     // confirmado (mesmo que desatualizado) — nunca bloqueia a versão.
 
-    const latest = get();
+    // Saída do builder direto pra outro form: se o store já trocou de form
+    // durante a captura, a versão usa o estado lido no início.
+    const latest = get().formData?.id === formData.id ? get() : state;
     const latestFormData = latest.formData ?? formData;
     const eventId = latestFormData.type === "event" ? (latestFormData.eventId ?? null) : null;
 

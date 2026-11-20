@@ -26,7 +26,7 @@ Se você precisa de inscrições, várias sessões, pesos entre formulários ou 
 ## Passo a passo
 
 1. **Criar** — em **Nova apresentação**, informe o nome e, se quiser, descrição e data. Com data, ela aparece como **Agendada**, mas o início continua manual.
-2. **Projetos** — na aba Geral, adicione os projetos com nome, imagem, descrição e a equipe que vai apresentar (nome, e-mail e RA dos alunos, e quem é o líder). Os alunos não precisam ter conta no app.
+2. **Projetos** — na aba Geral, adicione os projetos com nome, imagem, descrição e a equipe que vai apresentar (nome, e-mail e RA dos alunos, e quem é o líder). Os alunos não precisam ter conta no app. Para cadastrar vários de uma vez, use a [importação via CSV](/documentacao/eventos/criacao/importacao-csv).
 3. **Formulários** — vincule a cada projeto ao menos um formulário **publicado** da sua [Biblioteca](/documentacao/biblioteca/introducao). A apresentação recebe uma **cópia** do formulário: mudanças no original depois não afetam as avaliações. Para trocar, desvincule e vincule de novo antes de iniciar.
 4. **Membros e disciplinas** — na aba Configurações, adicione as pessoas que vão avaliar (usuários do app, sem convite) e, se quiser, as disciplinas da apresentação.
 5. **Iniciar** — com ao menos um projeto e todos os projetos com formulário, use **Iniciar apresentação**. A avaliação é liberada para todos os membros.

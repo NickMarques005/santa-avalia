@@ -1,4 +1,5 @@
 import type {
+  ReportContext,
   ReportFormatType,
   ReportItem,
   ReportListOrigin,
@@ -45,6 +46,8 @@ export interface ListAdminReportsQuery {
   format?: ReportFormatType;
   status?: ReportStatus;
   origin?: ReportListOrigin;
+  // Evento ou apresentação.
+  context?: ReportContext;
   eventId?: string;
   createdBy?: string;
   // AAAA-MM-DD (dia inteiro, fuso do admin)

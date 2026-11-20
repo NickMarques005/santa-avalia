@@ -88,7 +88,6 @@ export function useCollaboratorService({
       // debug: mostrar chaves do map
       // (apenas em dev para não poluir logs em produção)
       if (process.env.NODE_ENV !== "production") {
-        console.log(`[useCollaboratorService] map keys (${Array.from(map.keys()).length}):`, Array.from(map.keys()));
       }
       */
       return result;

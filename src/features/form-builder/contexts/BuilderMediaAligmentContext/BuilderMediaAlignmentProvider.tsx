@@ -95,7 +95,6 @@ const BuilderMediaAlignmentProvider: React.FC<BuilderMediaAlignmentProviderProps
                     },
                 });
 
-                console.log(`Imagem inline da questão alinhada: ${alignment}`);
                 return;
             }
 
@@ -115,7 +114,6 @@ const BuilderMediaAlignmentProvider: React.FC<BuilderMediaAlignmentProviderProps
                     },
                 });
 
-                console.log(`Item de imagem alinhado: ${alignment}`);
                 return;
             }
         },

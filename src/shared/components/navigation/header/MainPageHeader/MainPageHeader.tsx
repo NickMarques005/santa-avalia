@@ -13,6 +13,7 @@ import { MainPageHeaderProps } from "./types";
 import UserNavigationContainer from "../../UserNavigationContainer";
 import { defaultGhostHeaderToggleItems } from "@/shared/constants/controls/toggle/default-header.toggles";
 import { useScrollPast } from "@/shared/hooks/ui/scroll/useScrollPath";
+import useFloatingObstacle from "@/shared/hooks/ui/drag/useFloatingObstacle";
 
 const INACTIVITY_DELAY = 5_500;
 
@@ -127,10 +128,13 @@ const MainPageHeader: React.FC<MainPageHeaderProps> = ({
     mass: 1,
   } as const;
 
+  // Widgets flutuantes (DraggableFloating) desviam deste elemento.
+  const obstacleRef = useFloatingObstacle();
+
   return (
     <AnimatePresence>
       {isVisible && (
-        <div className="header-fixed-wrapper">
+        <div ref={obstacleRef} className="header-fixed-wrapper">
           <motion.header
             className={styles.header}
             ref={headerRef as React.Ref<HTMLElement>}

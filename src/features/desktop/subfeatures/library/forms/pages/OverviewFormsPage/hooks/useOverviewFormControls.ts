@@ -8,6 +8,7 @@ import type { RenderViewType } from "@/shared/types/controls/view.types";
 import {
   FORM_SORT_VALUES,
   FORM_STATUS_FILTER_VALUES,
+  FORMS_EDITING_NOW_PARAM,
   FORMS_TAB_SCOPE,
   FORMS_TAB_SLUG,
   FORMS_TAB_TYPES,
@@ -46,8 +47,21 @@ export function useOverviewFormControls(options: UseOverviewFormControlsOptions 
   // Público só tem publicados — o filtro de status não existe lá, mesmo que venha na URL.
   const status: FormStatusFilterValue =
     tab === "public" ? "all" : (FORM_STATUS_FILTER_VALUES.find((v) => v === statusParam) ?? "all");
-  const setStatus = (value: FormStatusFilterValue) =>
-    setSearchParams(value === "all" ? {} : { status: value }, { replace: true });
+  // "Sendo editados agora" (?editandoAgora=1, vem do toast "Ver") combina com o status.
+  const editingNow = searchParams.get(FORMS_EDITING_NOW_PARAM) === "1";
+  const updateParams = (next: { status?: FormStatusFilterValue; editingNow?: boolean }) => {
+    const nextStatus = next.status ?? status;
+    const nextEditingNow = next.editingNow ?? editingNow;
+    setSearchParams(
+      {
+        ...(nextStatus !== "all" ? { status: nextStatus } : {}),
+        ...(nextEditingNow ? { [FORMS_EDITING_NOW_PARAM]: "1" } : {}),
+      },
+      { replace: true },
+    );
+  };
+  const setStatus = (value: FormStatusFilterValue) => updateParams({ status: value });
+  const setEditingNow = (value: boolean) => updateParams({ editingNow: value });
 
   const sorterHook = useSorter<FormOverviewSortValue>({
     initialValue: initialSort,
@@ -69,6 +83,8 @@ export function useOverviewFormControls(options: UseOverviewFormControlsOptions 
     navigateToTab: navigateTo,
     status,
     setStatus,
+    editingNow,
+    setEditingNow,
     sortOrder,
     scope: FORMS_TAB_SCOPE[tab ?? "mine"],
   };

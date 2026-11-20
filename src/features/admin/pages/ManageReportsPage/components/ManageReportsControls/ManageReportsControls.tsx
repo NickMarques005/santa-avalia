@@ -34,6 +34,7 @@ import {
 import type { AdminReportFilterOptions } from "@/features/admin/types/adminReport.types";
 import AdminSearchInput from "@/features/admin/components/AdminSearchInput";
 import {
+  ADMIN_REPORT_CONTEXT_OPTIONS,
   ADMIN_REPORT_LIFECYCLE_CATEGORIES,
   ADMIN_REPORT_STATUS_OPTIONS,
   buildAllOption,
@@ -92,6 +93,7 @@ const ManageReportsControls: React.FC<ManageReportsControlsProps> = ({
     formatFilterControls,
     statusFilterControls,
     originFilterControls,
+    contextFilterControls,
     eventFilterControls,
     creatorFilterControls,
     sorterControls,
@@ -207,6 +209,7 @@ const ManageReportsControls: React.FC<ManageReportsControlsProps> = ({
       { id: "type", name: "Tipo", options: reportTypeFilterOptions, control: typeFilterControls },
       { id: "format", name: "Formato", options: reportFormatFilterOptions, control: formatFilterControls },
       { id: "status", name: "Status", options: ADMIN_REPORT_STATUS_OPTIONS, control: statusFilterControls },
+      { id: "context", name: "Evento ou apresentação", options: ADMIN_REPORT_CONTEXT_OPTIONS, control: contextFilterControls },
       { id: "origin", name: "Origem", options: reportOriginFilterOptions, control: originFilterControls },
       { id: "event", name: "Evento", options: eventOptions, control: eventFilterControls },
       { id: "creator", name: "Criado por", options: creatorOptions, control: creatorFilterControls },
@@ -236,6 +239,7 @@ const ManageReportsControls: React.FC<ManageReportsControlsProps> = ({
     }
     return pillsList;
   }, [
+    contextFilterControls,
     typeFilterControls,
     formatFilterControls,
     statusFilterControls,
@@ -292,6 +296,9 @@ const ManageReportsControls: React.FC<ManageReportsControlsProps> = ({
       </FilterSheetSection>
       <FilterSheetSection title="Status">
         <FilterSheetSelect options={withAllLabel(ADMIN_REPORT_STATUS_OPTIONS)} selected={statusFilterControls.selected} onChange={statusFilterControls.onChange} />
+      </FilterSheetSection>
+      <FilterSheetSection title="Evento ou apresentação">
+        <FilterSheetSelect options={ADMIN_REPORT_CONTEXT_OPTIONS} selected={contextFilterControls.selected} onChange={contextFilterControls.onChange} />
       </FilterSheetSection>
       <FilterSheetSection title="Origem">
         <FilterSheetSelect options={withAllLabel(reportOriginFilterOptions)} selected={originFilterControls.selected} onChange={originFilterControls.onChange} />

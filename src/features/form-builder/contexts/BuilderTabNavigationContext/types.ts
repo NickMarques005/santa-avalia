@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 
-export type BuilderTabSection = "form" | "templates" | "settings";
+export type BuilderTabSection = "form" | "templates" | "recent" | "settings";
 
 export interface BuilderTabNavigationContextValue {
   // Tab atual

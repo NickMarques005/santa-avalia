@@ -1,6 +1,6 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
-import { useActivityFeedRedirect } from "@/shared/hooks/navigation/redirects/useActivityFeedRedirect";
 import styles from "./ActivityFeedCard.module.scss";
 import { getActivityFeedIcon } from "@/features/home/helpers/getActivityFeedIcon";
 import MarkupText from "@shared/components/display/text/MarkupText";
@@ -9,7 +9,10 @@ export interface ActivityFeedItem {
     id: string | number;
     message: string;
     createdAt: string;
-    entity?: { type: string; id: string; label?: string };
+    /** Tipo da entidade (escopo da atividade) — define o ícone. */
+    iconType?: string;
+    /** Destino ao clicar; null/ausente = item não clicável. */
+    to?: string | null;
 }
 
 interface ActivityFeedCardProps {
@@ -18,9 +21,7 @@ interface ActivityFeedCardProps {
 }
 
 const ActivityFeedCard: React.FC<ActivityFeedCardProps> = ({ item, isLast }) => {
-    const { redirectToActivity } = useActivityFeedRedirect();
-    const isClickable = Boolean(item.entity?.type && item.entity?.id);
-    const icon = getActivityFeedIcon(item.entity?.type);
+    const icon = getActivityFeedIcon(item.iconType);
 
     return (
         <li className={styles.item}>
@@ -38,13 +39,10 @@ const ActivityFeedCard: React.FC<ActivityFeedCardProps> = ({ item, isLast }) => 
                     {formatRelativeTimeFromNow(item.createdAt)}
                 </span>
 
-                {isClickable ? (
-                    <span
-                        className={styles.messageLink}
-                        onClick={() => redirectToActivity(item.entity!.type, item.entity!.id)}
-                    >
+                {item.to ? (
+                    <Link to={item.to} className={styles.messageLink}>
                         <MarkupText message={item.message} />
-                    </span>
+                    </Link>
                 ) : (
                     <span className={styles.message}><MarkupText message={item.message} /></span>
                 )}

@@ -1,25 +1,48 @@
 import React, { useMemo } from "react";
-import PresentationGeneralPanel from "../PresentationGeneralPanel";
-import { buildPresentationDetails } from "./helpers/buildPresentationDetails";
+import clsx from "clsx";
+import { LuInfo } from "react-icons/lu";
+import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
+import ContentSection from "@/shared/components/composition/section/ContentSection";
+import { buildPresentationDetails, type PresentationDetail } from "./helpers/buildPresentationDetails";
 import type { PresentationGeneralDetailsPanelProps } from "./types";
 import styles from "./PresentationGeneralDetailsPanel.module.scss";
 
-// Descrição + resumo das datas e regras da apresentação.
+const DetailGroup: React.FC<{ label: string; rows: PresentationDetail[] }> = ({ label, rows }) => (
+  <>
+    <div className={styles.metaDivider}>{label}</div>
+    {rows.map(({ term, value, empty }) => (
+      <div key={term} className={styles.metaRow}>
+        <span className={styles.metaLabel}>{term}</span>
+        <span className={clsx(styles.metaValue, empty && styles.metaValueEmpty)}>{value}</span>
+      </div>
+    ))}
+  </>
+);
+
+// Descrição + datas e regras da apresentação, no formato de linhas de EditBasicInfoSection.
 const PresentationGeneralDetailsPanel: React.FC<PresentationGeneralDetailsPanelProps> = ({ presentation }) => {
-  const details = useMemo(() => buildPresentationDetails(presentation), [presentation]);
+  const { dates, rules } = useMemo(() => buildPresentationDetails(presentation), [presentation]);
 
   return (
-    <PresentationGeneralPanel title="Detalhes">
-      {presentation.description && <p className={styles.description}>{presentation.description}</p>}
-      <dl className={styles.details}>
-        {details.map(({ term, value }) => (
-          <div key={term} className={styles.row}>
-            <dt>{term}</dt>
-            <dd>{value}</dd>
+    <CustomWrapper variant="outlined">
+      <ContentSection title="Detalhes" groupIcon={LuInfo} groupIconSize={20}>
+        <div className={styles.fieldsList}>
+          <div className={styles.fieldRow}>
+            <span className={styles.fieldLabel}>Descrição</span>
+            {presentation.description ? (
+              <p className={styles.fullDescription} tabIndex={0}>
+                {presentation.description}
+              </p>
+            ) : (
+              <span className={styles.fieldValueEmpty}>Não informada</span>
+            )}
           </div>
-        ))}
-      </dl>
-    </PresentationGeneralPanel>
+
+          <DetailGroup label="Datas" rows={dates} />
+          <DetailGroup label="Regras" rows={rules} />
+        </div>
+      </ContentSection>
+    </CustomWrapper>
   );
 };
 

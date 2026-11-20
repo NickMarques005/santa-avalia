@@ -45,6 +45,7 @@ const ComboBox: React.FC<ComboBoxProps> = ({
   loadingLabel = "Carregando...",
   loadingMoreLabel = "Carregando mais...",
   selectedLabels,
+  selectedDisplay = "labels",
   resourceNameSingular = "selecionado",
   resourceNamePlural = "selecionados",
   totalOptionsCount,
@@ -110,7 +111,7 @@ const ComboBox: React.FC<ComboBoxProps> = ({
   // Measures real available width and drops whole labels (right to left)
   // into the "+N" count — never truncates a name mid-word.
   const { visibleLabels, overflowCount, measureRef } = useTruncatedLabelList({
-    labels: !isOpen ? resolvedSelectedLabels : [],
+    labels: !isOpen && selectedDisplay === "labels" ? resolvedSelectedLabels : [],
     containerRef: triggerLabelRowRef,
     reservedWidth: 8, // small buffer; the "+N" badge width is handled separately below
   });
@@ -148,7 +149,13 @@ const ComboBox: React.FC<ComboBoxProps> = ({
         {/* Hidden measuring span: same text styles as .triggerLabel, used only to get real pixel width */}
         <span ref={measureRef} className={styles.measurer} aria-hidden="true" />
 
-        {!isOpen && selected.length > 0 ? (
+        {!isOpen && selected.length > 0 && selectedDisplay === "count" ? (
+          <div className={styles.triggerLabelRow}>
+            <span className={styles.triggerLabel} title={resolvedSelectedLabels.join(", ")}>
+              {selected.length} {resourceLabel}
+            </span>
+          </div>
+        ) : !isOpen && selected.length > 0 ? (
           <div className={styles.triggerLabelRow} ref={triggerLabelRowRef}>
             {visibleLabels.length > 0 && !hasUnresolvedLabels ? (
               <span

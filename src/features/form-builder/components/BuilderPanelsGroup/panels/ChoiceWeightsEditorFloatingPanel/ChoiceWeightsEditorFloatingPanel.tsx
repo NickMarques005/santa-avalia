@@ -20,6 +20,7 @@ import { omitObject } from "@/shared/utils/object/omit";
 import { OTHER_OPTION_ID } from "@/shared/lib/validation/question-answer-validation";
 import { formatPoints } from "@/shared/utils/points/formatPoints";
 import { TbEqual, TbTrash, TbCheckbox } from "react-icons/tb";
+import { FORM_THEME_COLORS } from "@/features/form-builder/constants/form.theme.map.colors";
 
 interface LocalChoiceOption extends ChoiceOptionItem {
   pointsInput: string;
@@ -330,6 +331,7 @@ const ChoiceWeightsEditorFloatingPanel: React.FC<
                       labelFontWeight={500}
                       labelColor="#374151"
                       checkboxPosition="left"
+                      color={themeColor && FORM_THEME_COLORS[themeColor]}
                       gap="8px"
                       size={18}
                     />

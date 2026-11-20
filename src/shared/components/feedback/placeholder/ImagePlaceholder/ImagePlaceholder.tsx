@@ -3,6 +3,7 @@ import clsx from "clsx";
 import styles from "./ImagePlaceholder.module.scss";
 import { ImagePlaceholderProps } from "./types";
 import { LuImagePlus } from "react-icons/lu";
+import { requestToastService } from "@/resources/toast/requestToastService";
 
 const ImagePlaceholder: React.FC<ImagePlaceholderProps> = ({
   onImageSelect,
@@ -25,7 +26,7 @@ const ImagePlaceholder: React.FC<ImagePlaceholderProps> = ({
       if (file) {
         // Verifica tamanho do arquivo
         if (maxSizeInMB && file.size > maxSizeInMB * 1024 * 1024) {
-          alert(`Arquivo muito grande. Tamanho máximo: ${maxSizeInMB}MB`);
+          requestToastService.error(`Arquivo muito grande. Tamanho máximo: ${maxSizeInMB}MB`);
           return;
         }
         const reader = new FileReader();
@@ -47,7 +48,7 @@ const ImagePlaceholder: React.FC<ImagePlaceholderProps> = ({
       if (file && file.type.startsWith("image/")) {
         // Verifica tamanho do arquivo
         if (maxSizeInMB && file.size > maxSizeInMB * 1024 * 1024) {
-          alert(`Arquivo muito grande. Tamanho máximo: ${maxSizeInMB}MB`);
+          requestToastService.error(`Arquivo muito grande. Tamanho máximo: ${maxSizeInMB}MB`);
           return;
         }
         const reader = new FileReader();

@@ -1,5 +1,5 @@
 import React from "react";
-import { CurrentEventItem } from "@/features/events/types/event.item.types";
+import type { HomeCurrentEvent } from "@/features/home/types/home-summary.types";
 import { CurrentEventSectionProps } from "./types";
 import EventSlideCard from "./components/EventSlideCard";
 import NoCurrentEventFallbackCard from "./components/NoCurrentEventFallbackCard/NoCurrentEventFallbackCard";
@@ -8,7 +8,7 @@ import AutoPlaySlider from "@/shared/components/media/slider/AutoPlaySlider";
 const CurrentEventSection: React.FC<CurrentEventSectionProps> = ({
   events,
 }) => {
-  const currentEvents: CurrentEventItem[] =
+  const currentEvents: HomeCurrentEvent[] =
     Array.isArray(events) && events.length > 0 ? events : [];
 
   if (currentEvents.length === 0) {

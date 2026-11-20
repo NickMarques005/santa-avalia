@@ -6,12 +6,9 @@ import { UseMutationOptions, useQueryClient } from "@tanstack/react-query";
 
 export interface UpdateReportScheduleVariables {
   scheduleId: string;
-  // Só o que o backend aceita editar (UpdateReportScheduleDto): ligar/desligar e reprogramar.
+  // Só o que o backend aceita editar (UpdateReportScheduleDto): pausar/ativar.
   payload: {
     enabled?: boolean;
-    scheduledAt?: string;
-    weekday?: number;
-    hour?: number;
   };
 }
 

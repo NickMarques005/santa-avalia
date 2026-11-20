@@ -8,7 +8,6 @@ import { STORAGE_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
  * Chamado diretamente por useImageHandling.
  */
 export const deleteImage = async (imageId: string): Promise<void> => {
-  console.log("[deleteImage] deletando:", imageId);
 
   await makeFileRequest({
     endpoint: STORAGE_ENDPOINTS.DELETE_IMAGE,
@@ -16,5 +15,4 @@ export const deleteImage = async (imageId: string): Promise<void> => {
     queryParams: { imageId },
   });
 
-  console.log("[deleteImage] concluído:", imageId);
 };

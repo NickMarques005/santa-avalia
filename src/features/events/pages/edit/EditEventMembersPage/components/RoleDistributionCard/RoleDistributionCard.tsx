@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import styles from "./RoleDistributionCard.module.scss";
 import { EventMember } from "@/features/events/types/event.types";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 
 interface RoleDistributionCardProps {
@@ -62,7 +63,7 @@ const RoleDistributionCard: React.FC<RoleDistributionCardProps> = ({
                 <Cell key={entry.key} fill={entry.color} />
               ))}
             </Pie>
-            <Tooltip
+            <Tooltip content={<FloatingChartTooltip />}
               formatter={(value: number, name: string) => [
                 `${value} (${Math.round((value / total) * 100)}%)`,
                 name,

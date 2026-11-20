@@ -53,7 +53,11 @@ const MyActivityListCard = ({
         activity.severity && styles[severityClass[activity.severity]],
       )}
     >
-      <div className={styles.mainRow} tabIndex={0}>
+      <div
+        className={clsx(styles.mainRow, canOpenResource && styles.clickable)}
+        tabIndex={0}
+        onClick={canOpenResource ? onOpenResource : undefined}
+      >
         <div className={styles.avatarWrap}>
           {avatarInfo.kind === "actor" ? (
             avatarInfo.avatarUrl ? (

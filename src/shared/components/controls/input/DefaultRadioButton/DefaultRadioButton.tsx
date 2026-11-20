@@ -13,6 +13,7 @@ const DefaultRadioButton: React.FC<DefaultRadioButtonProps> = ({
   color = "#1a73e8",
   size = 20,
   onChange,
+  onUncheck,
   className,
   ariaLabel = "Escolha uma opção",
 }) => {
@@ -20,6 +21,11 @@ const DefaultRadioButton: React.FC<DefaultRadioButtonProps> = ({
     if (!disabled && !readOnly) {
       onChange?.(e.target.checked);
     }
+  };
+
+  // Radio nativo não desmarca: clicar no já marcado não dispara change. `checked` (prop) ainda é o estado de antes do clique.
+  const handleClick = () => {
+    if (checked && !disabled && !readOnly) onUncheck?.();
   };
 
   return (
@@ -44,6 +50,7 @@ const DefaultRadioButton: React.FC<DefaultRadioButtonProps> = ({
         checked={checked}
         disabled={disabled || readOnly}
         onChange={handleChange}
+        onClick={handleClick}
         name={name}
         value={value}
       />

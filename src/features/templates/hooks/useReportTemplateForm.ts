@@ -40,6 +40,8 @@ export function useReportTemplateForm({ template, prefill, onSaved }: UseReportT
   const isEditing = !!template;
 
   const draft = useReportConfigDraft({
+    // Template novo (sem prefill) é de evento; os salvos a partir de uma apresentação trazem o contexto.
+    context: template?.context ?? prefill?.config.context ?? "event",
     initial: template
       ? {
           type: template.reportType,
@@ -72,10 +74,11 @@ export function useReportTemplateForm({ template, prefill, onSaved }: UseReportT
 
   const submit = async () => {
     if (validationMessage || isSubmitting) return;
-    const { type, format, blocks, blockParams, groupBy, appearance } = draft.config;
+    const { context, type, format, blocks, blockParams, groupBy, appearance } = draft.config;
     const payload = {
       title: trimmedTitle,
       description: description.trim() || undefined,
+      context,
       reportType: type,
       format,
       blocks,

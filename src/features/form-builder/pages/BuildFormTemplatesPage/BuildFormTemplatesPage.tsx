@@ -1,93 +1,136 @@
-import { FC } from "react";
+import { FC, useEffect, useMemo, useState } from "react";
 import clsx from "clsx";
+import { useNavigate } from "react-router-dom";
 import BuilderFormTemplateGrid from "./components/BuilderFormTemplateGrid";
 import styles from "./BuildFormTemplatesPage.module.scss";
 import BuildFormTemplatesHeader from "./components/BuildFormTemplatesHeader";
+import ApplyFormSourcePanel, { ApplyFormSource } from "./components/ApplyFormSourcePanel";
 import { useFormBuilderTheme } from "../../contexts/FormBuilderThemeContext";
-import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
-import { useTemplateFormService } from "@/features/templates/hooks/useTemplateFormService";
-import { useApplyFormTemplateToForm } from "@/features/form/services/useApplyFormTemplateToForm.api";
-import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
+import { useInfiniteRequestQuery } from "@/resources/api/useInfiniteRequestQuery";
+import { fetchPagination } from "@/resources/api/FetchPagination";
+import { TEMPLATE_FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
+import { useGetFormTemplateById } from "@/features/templates/services/form/useGetFormTemplateById.api";
+import { useIncrementFormTemplateUsage } from "@/features/templates/services/form/useIncrementFormTemplateUsage.api";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
+import useDebouncedValue from "@/shared/hooks/time/delay/useDebounceValue";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
+import images from "@/shared/utils/ui/images/images";
 import { mapFormTemplateToEditFormTemplateItem } from "@/features/templates/helpers/mapFormTemplateToEditFormTemplateItem.helper";
-import { EditFormTemplateItem } from "@/features/templates/types/template-form.types";
-import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
+import { FormTemplate } from "@/features/templates/types/template-form.types";
+import { useGoogleFormSource } from "./hooks/useGoogleFormSource";
 
-function extractErrorMessage(error: unknown, fallback: string): string {
-  return error instanceof Error && error.message ? error.message : fallback;
-}
+const PAGE_SIZE = 24;
 
 const BuildFormTemplatesPage: FC = () => {
   const { theme } = useFormBuilderTheme();
-  // Selectors separados (não um objeto literal) — useSyncExternalStore
-  // compara o snapshot por referência; um `=> ({...})` novo a cada chamada
-  // nunca é `Object.is`-igual ao anterior, o que reagenda outro render que
-  // gera outro objeto novo, em loop infinito ("Maximum update depth
-  // exceeded"). Mesmo padrão já usado em useFormBuilderActions/useSection.
-  const loadForm = useFormBuilderStore((s) => s.loadForm);
-  const formId = useFormBuilderStore((s) => s.formData?.id);
-  const formType = useFormBuilderStore((s) => s.formData?.type);
-  const formStatus = useFormBuilderStore((s) => s.formData?.status);
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search.trim(), 300);
 
-  const templatesQuery = useTemplateFormService().useList({ limit: 24, sort: "mostUsed" });
-  const templates = templatesQuery.data?.data ?? [];
-  const items: EditFormTemplateItem[] = templates.map(mapFormTemplateToEditFormTemplateItem);
+  const templatesQuery = useInfiniteRequestQuery<FormTemplate>({
+    queryKey: ["template-forms", "builder", debouncedSearch],
+    fetchPage: (page) =>
+      fetchPagination<FormTemplate>({
+        endpoint: TEMPLATE_FORM_ENDPOINTS.LIST,
+        query: { page, limit: PAGE_SIZE, sort: "mostUsed", search: debouncedSearch || undefined },
+      }),
+  });
+  const items = useMemo(
+    () => (templatesQuery.data?.pages ?? []).flatMap((page) => page.data).map(mapFormTemplateToEditFormTemplateItem),
+    [templatesQuery.data],
+  );
 
-  const applyTemplateMutation = useApplyFormTemplateToForm();
-  const { confirmAndRun, confirmationProps } = useConfirmAction();
+  // A listagem não traz as seções: o template completo só é buscado quando o usuário escolhe um.
+  const [selectedTemplateId, setSelectedTemplateId] = useState<string>();
+  const templateQuery = useGetFormTemplateById(selectedTemplateId);
+  const incrementUsage = useIncrementFormTemplateUsage();
   const { success, error } = useRequestToast();
 
-  // Aplicar template só sobrescreve `sections` via PATCH REST — forms
-  // `event` sincronizam sections via Yjs (não via REST) e forms fora de
-  // `draft` podem já ter respostas/avaliadores em andamento (ver
-  // FormTemplateService.applyFormTemplateToExistingFormService no backend).
-  const canApply = formType === "single" && formStatus === "draft";
+  useEffect(() => {
+    if (!templateQuery.isError) return;
+    error("Não foi possível carregar o template.");
+    setSelectedTemplateId(undefined);
+  }, [templateQuery.isError, error]);
 
-  const handleUseTemplate = (item: EditFormTemplateItem) => {
-    if (!formId) return;
-    if (!canApply) {
-      error(
-        formType !== "single"
-          ? "Aplicar um template só é possível em formulários individuais."
-          : "Aplicar um template só é possível em formulários ainda em rascunho.",
-      );
-      return;
-    }
-    confirmAndRun(
-      async () => {
-        try {
-          await applyTemplateMutation.mutateAsync({ formId, templateId: item.id });
-          await loadForm(formId);
-          success(`"${item.title}" foi aplicado a este formulário`, "Template aplicado com sucesso");
-        } catch (e) {
-          error(extractErrorMessage(e, "Não foi possível aplicar o template."));
-        }
+  const google = useGoogleFormSource();
+  const navigate = useNavigate();
+
+  const templateSource = useMemo<ApplyFormSource | null>(() => {
+    const template = templateQuery.data;
+    if (!selectedTemplateId || template?.id !== selectedTemplateId) return null;
+    return {
+      kind: "template",
+      title: template.title,
+      sections: template.sections ?? [],
+      header: {
+        ...template.header,
+        title: template.title,
+        description: template.description,
       },
-      {
-        title: "Usar este template?",
-        description: `O conteúdo atual deste formulário será substituído pelo template "${item.title}". Essa ação não pode ser desfeita.`,
-        confirmText: "Usar template",
-        cancelText: "Cancelar",
-        danger: true,
-      },
+      themeColor: template.theme?.color,
+      settings: template.settings,
+    };
+  }, [selectedTemplateId, templateQuery.data]);
+
+  const source = templateSource ?? google.source;
+
+  const handleApplied = () => {
+    if (!source) return;
+    if (source.kind === "template" && selectedTemplateId) incrementUsage.mutate({ id: selectedTemplateId });
+    success(
+      `"${source.title}" foi aplicado a este formulário`,
+      source.kind === "template" ? "Template aplicado" : "Formulário do Google aplicado",
     );
+    // Volta pra aba Formulário (rota index do builder) pra mostrar o resultado.
+    navigate("..", { relative: "path" });
+  };
+
+  const handleClosePanel = () => {
+    setSelectedTemplateId(undefined);
+    google.clearSource();
+  };
+
+  const handleLoadMore = () => {
+    if (templatesQuery.hasNextPage && !templatesQuery.isFetchingNextPage) templatesQuery.fetchNextPage();
   };
 
   return (
     <div className={clsx(styles.container, theme.color && `theme-${theme.color}`)}>
       <div className={clsx(styles.contentWrapper, "theme-canvas-bg")}>
-        <BuildFormTemplatesHeader />
+        <BuildFormTemplatesHeader
+          search={search}
+          onSearchChange={setSearch}
+          onPickGoogleForm={google.pickGoogleForm}
+          isGoogleBusy={google.isBusy}
+        />
 
         <div className={styles.content}>
           <BuilderFormTemplateGrid
             formTemplates={items}
             initialLoading={templatesQuery.isLoading}
-            onUseTemplate={handleUseTemplate}
+            onUseTemplate={(item) => setSelectedTemplateId(item.id)}
+            hasMore={!!templatesQuery.hasNextPage}
+            isLoadingMore={templatesQuery.isFetchingNextPage}
+            onLoadMore={handleLoadMore}
+            emptyComponent={
+              debouncedSearch ? (
+                <EmptyStateFallback
+                  title="Nenhum template encontrado"
+                  description="Tente buscar por outro nome."
+                  illustrationSrc={images.state_images.illustrations.large_not_found}
+                  illustrationAlt="Sem resultados"
+                  size="small"
+                />
+              ) : undefined
+            }
           />
         </div>
       </div>
 
-      <ConfirmationFloatingPanel {...confirmationProps} />
+      <ApplyFormSourcePanel
+        source={source}
+        onClose={handleClosePanel}
+        onApplied={handleApplied}
+      />
     </div>
   );
 };

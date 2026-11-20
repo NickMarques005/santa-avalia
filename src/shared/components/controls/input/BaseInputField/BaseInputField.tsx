@@ -55,20 +55,22 @@ const BaseInputField = forwardRef<HTMLInputElement, BaseInputFieldProps>(
       }, 30);
     };
 
+    // Enter vai para o próximo campo de texto do form (ou do painel/dialog); no último, sai do foco.
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        const form = (e.target as HTMLElement).closest("form");
-        if (!form) return;
-        const inputs = Array.from(
-          form.querySelectorAll<HTMLElement>(
-            "input:not([disabled]), select:not([disabled]), textarea:not([disabled])",
-          ),
-        );
-        const index = inputs.indexOf(e.target as HTMLElement);
-        const next = inputs[index + 1];
-        if (next) next.focus();
-      }
+      if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+      e.preventDefault();
+      const input = e.currentTarget;
+      const scope = input.closest("form") ?? input.closest('[role="dialog"]');
+      const fields = scope
+        ? Array.from(
+            scope.querySelectorAll<HTMLElement>(
+              'input:not([disabled]):not([readonly]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="file"]):not([type="range"]), select:not([disabled]), textarea:not([disabled]):not([readonly])',
+            ),
+          )
+        : [];
+      const next = fields[fields.indexOf(input) + 1];
+      if (next) next.focus();
+      else input.blur();
     };
 
     return (

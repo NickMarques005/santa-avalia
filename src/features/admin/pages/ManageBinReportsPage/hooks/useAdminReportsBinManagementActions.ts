@@ -9,6 +9,7 @@ import type {
   EmptyReportsBinResult,
   RestoreAllReportsResult,
 } from "@/features/admin/types/adminReport.types";
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 interface UseAdminReportsBinManagementActionsParams {
   restoreReport: (id: string) => Promise<unknown>;
@@ -22,8 +23,6 @@ interface UseAdminReportsBinManagementActionsParams {
 }
 
 const errorMessage = (err: unknown, fallback: string) => (err instanceof Error && err.message ? err.message : fallback);
-
-const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
 // Ações da lixeira de relatórios. Restaurar é reversível (vai direto, com toast); excluir de vez, restaurar tudo
 // e esvaziar passam por confirmação.
@@ -83,7 +82,7 @@ export function useAdminReportsBinManagementActions({
       return withPending(ids, async () => {
         try {
           const result = await restoreMany(ids);
-          toast.success(`${plural(result.data?.restoredCount ?? ids.length, "relatório restaurado", "relatórios restaurados")}.`);
+          toast.success(`${formatCount(result.data?.restoredCount ?? ids.length, "relatório restaurado", "relatórios restaurados")}.`);
           onRestoredMany?.();
         } catch (err) {
           toast.error(errorMessage(err, "Erro ao restaurar os relatórios."));
@@ -97,7 +96,7 @@ export function useAdminReportsBinManagementActions({
     restoreAllPanel.close();
     try {
       const result = await restoreAll();
-      toast.success(`${plural(result.data?.restoredCount ?? 0, "relatório restaurado", "relatórios restaurados")}.`);
+      toast.success(`${formatCount(result.data?.restoredCount ?? 0, "relatório restaurado", "relatórios restaurados")}.`);
     } catch (err) {
       toast.error(errorMessage(err, "Erro ao restaurar os relatórios."));
     }
@@ -126,7 +125,7 @@ export function useAdminReportsBinManagementActions({
       await withPending(ids, async () => {
         try {
           const result = await permanentDeleteMany(ids);
-          toast.success(`${plural(result.data?.deletedCount ?? ids.length, "relatório excluído", "relatórios excluídos")} definitivamente.`);
+          toast.success(`${formatCount(result.data?.deletedCount ?? ids.length, "relatório excluído", "relatórios excluídos")} definitivamente.`);
           onDeletedMany?.();
         } catch (err) {
           toast.error(errorMessage(err, "Erro ao excluir os relatórios."));
@@ -140,7 +139,7 @@ export function useAdminReportsBinManagementActions({
     emptyBinPanel.close();
     try {
       const result = await emptyBin();
-      toast.success(`Lixeira esvaziada: ${plural(result.data?.deletedCount ?? 0, "relatório excluído", "relatórios excluídos")}.`);
+      toast.success(`Lixeira esvaziada: ${formatCount(result.data?.deletedCount ?? 0, "relatório excluído", "relatórios excluídos")}.`);
     } catch (err) {
       toast.error(errorMessage(err, "Erro ao esvaziar a lixeira."));
     }

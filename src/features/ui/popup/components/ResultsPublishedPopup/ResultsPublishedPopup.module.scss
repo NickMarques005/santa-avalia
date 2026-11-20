@@ -1,0 +1,146 @@
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  // Luz quente vinda de cima: dá o tom de "conquista" sem ilustração.
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(251, 191, 36, 0.18) 0%, rgba(251, 191, 36, 0) 60%),
+    var(--color-surface, #fff);
+}
+
+.closeButton {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+}
+
+// Troféu animado em anéis
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 168px;
+  margin-top: 0.75rem;
+}
+
+.ringOuter,
+.ringInner {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.ringOuter {
+  width: 148px;
+  height: 148px;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, rgba(251, 191, 36, 0.04) 70%);
+  border: 1px solid rgba(245, 158, 11, 0.16);
+}
+
+.ringInner {
+  width: 112px;
+  height: 112px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.24);
+}
+
+// Reserva o espaço do troféu enquanto o JSON carrega (o hero não pula).
+.trophy {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 132px;
+}
+
+.sparkle {
+  position: absolute;
+  color: #f59e0b;
+}
+
+.sparkleLeft {
+  top: 34px;
+  left: calc(50% - 86px);
+}
+
+.sparkleRight {
+  bottom: 30px;
+  right: calc(50% - 82px);
+  opacity: 0.75;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 1.75rem 0;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: $font-size-xs;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b45309;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text-primary);
+}
+
+.message {
+  margin: 0;
+  font-size: $font-size-md;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+// Números do evento: faixa única dividida, sem cards separados.
+.stats {
+  display: flex;
+  margin: 1.1rem 1.5rem 0;
+  padding: 0.75rem 0;
+  border: 1px solid var(--color-border, #ececec);
+  border-radius: 14px;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 0.1rem;
+  margin: 0;
+
+  & + & {
+    border-left: 1px solid var(--color-border, #ececec);
+  }
+}
+
+.statValue {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  font-size: $font-size-xs;
+  color: var(--color-text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem 1.5rem 1.25rem;
+}

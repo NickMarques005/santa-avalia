@@ -1,0 +1,31 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fdfdfd;
+  border-radius: 14px;
+  box-shadow: $shadow-ambient-lg;
+  overflow: hidden;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.875rem 1rem 0.75rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 0.75rem 1rem 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}

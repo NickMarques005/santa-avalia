@@ -12,6 +12,7 @@ Peças opcionais:
 - **Avaliações realizadas:** uma linha por avaliação concluída, válida ou descartada.
 - **Distribuição de notas:** quantos projetos caíram em cada faixa de 0 a 10, com nota normalizada para comparar formulários de escalas diferentes.
 - **Participação dos avaliadores:** avaliações atribuídas, concluídas, pendentes e não realizadas, com taxa de conclusão.
+- **Tempo de avaliação:** tempo médio e maior tempo por projeto, e quantas avaliações passaram do tempo sugerido (sem nomes de avaliadores).
 - **Projetos sem avaliação:** os que não têm nenhuma avaliação concluída.
 - **Breakdown por disciplina:** projetos, média, maior e menor nota de cada disciplina. Não se aplica quando o evento tem uma só.
 - **Seção de atenção:** projetos abaixo da nota de referência de algum formulário.

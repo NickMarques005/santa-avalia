@@ -53,10 +53,6 @@ const BuilderItemFooterActions: React.FC<BuilderItemFooterActionsProps> = ({
 
   // Renderiza QuestionWeightFooter apenas se for questão
   const shouldShowWeightFooter = !!sectionId && !!isQuestion && !!questionType;
-  console.log("SectionId: ", sectionId);
-  console.log("ItemId: ", itemId);
-  console.log("ItemType: ", itemType);
-  console.log("QuestionType: ", questionType);
   return (
     <div className={styles.footer}>
       <div className={styles.actions}>

@@ -9,6 +9,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 
 import styles from "./DefaultStackedBarChart.module.scss";
 import { DefaultStackedBarChartProps } from "./types";
@@ -62,7 +63,7 @@ const DefaultStackedBarChart: React.FC<DefaultStackedBarChartProps> = ({
             stroke="#6b7280"
             tick={{ fontSize: 12 }}
           />
-          <Tooltip
+          <Tooltip content={<FloatingChartTooltip />}
             contentStyle={{
               backgroundColor: "white",
               border: "1px solid #e5e7eb",

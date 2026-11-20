@@ -8,6 +8,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import HomeCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown/SelectDropdown";
 import ChartTooltip from "@/shared/components/overlay/tooltip/ChartTooltip/ChartTooltip";
@@ -18,13 +19,13 @@ import { useSubmissionTimeline } from "./hooks/useSubmissionTimeline";
 
 const SubmissionTimelineSection: React.FC = () => {
   const { points, total, period, periodLabel, setPeriod, isLoading } =
-    useSubmissionTimeline("last7days");
+    useSubmissionTimeline("last30days");
 
   return (
     <HomeCardSection
       header={{
         title: "Submissões",
-        subtitle: "Ritmo de envio de avaliações",
+        subtitle: "Ritmo de envio nos eventos que você gerencia",
         actionSlot: (
           <SelectDropdown
             options={TIMELINE_PERIOD_OPTIONS}
@@ -79,7 +80,7 @@ const SubmissionTimelineSection: React.FC = () => {
                 tickLine={false}
               />
               <Tooltip
-                content={
+                content={<FloatingChartTooltip content={
                   <ChartTooltip
                     formatEntry={(p) => ({
                       label: "submissões",
@@ -87,7 +88,7 @@ const SubmissionTimelineSection: React.FC = () => {
                       color: "#d93131",
                     })}
                   />
-                }
+                } />}
                 cursor={{
                   stroke: "#b91c1c",
                   strokeWidth: 1,

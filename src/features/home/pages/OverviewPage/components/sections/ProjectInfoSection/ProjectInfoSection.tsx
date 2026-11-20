@@ -6,13 +6,21 @@ import {
   LuCircleCheck,
 } from "react-icons/lu";
 import styles from "./ProjectInfoSection.module.scss";
-import { scoreDistributionMock } from "@/shared/mocks/evaluationInsightsMockData";
+import type { HomeScoreDistribution } from "@/features/home/types/home-insights.types";
 import ProjectInfoCard from "./components/ProjectInfoCard";
-import { useProjectsAboveAverage } from "../ProjectsAboveAverageSection/hooks/useProjectsAboveAverage";
+import { getProjectsAboveAverage } from "@/features/home/helpers/getProjectsAboveAverage";
 
-const ProjectInfoSection: React.FC = () => {
-  const { aboveCount, totalCount } = useProjectsAboveAverage();
-  const doc = scoreDistributionMock;
+const ProjectInfoSection: React.FC<{ distribution?: HomeScoreDistribution }> = ({ distribution }) => {
+  const doc: HomeScoreDistribution = distribution ?? {
+    bucket_0_4: 0,
+    bucket_5_6: 0,
+    bucket_7_8: 0,
+    bucket_9_10: 0,
+    globalAverage: null,
+    evaluatedProjectCount: 0,
+    totalProjectCount: 0,
+  };
+  const { aboveCount, totalCount } = getProjectsAboveAverage(doc);
 
   const buckets = [
     { label: "0 – 4", value: doc.bucket_0_4 },
@@ -27,10 +35,10 @@ const ProjectInfoSection: React.FC = () => {
     (doc.totalProjectCount ?? totalCount) - evaluatedCount;
   const coveragePercent = doc.totalProjectCount
     ? Math.round((evaluatedCount / doc.totalProjectCount) * 100)
-    : Math.round((evaluatedCount / totalCount) * 100);
-  const topBucketLabel = buckets.reduce((a, b) =>
-    b.value > a.value ? b : a,
-  ).label;
+    : 0;
+  // Sem nota nenhuma não há faixa "mais comum".
+  const topBucketLabel =
+    totalCount > 0 ? buckets.reduce((a, b) => (b.value > a.value ? b : a)).label : "—";
 
   const cards = [
     {

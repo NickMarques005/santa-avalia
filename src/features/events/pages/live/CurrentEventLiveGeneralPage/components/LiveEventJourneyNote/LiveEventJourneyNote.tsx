@@ -13,6 +13,7 @@ import {
 import { formatLiveClockTime, formatLiveDateTime } from "@/features/events/helpers/live/formatLiveClock";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
 import styles from "./LiveEventJourneyNote.module.scss";
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 // Esta nota só existe para `in_progress`: com o evento encerrado/concluído o layout troca a experiência ao vivo
 // inteira pela página de pós-evento (CurrentEventLiveLayout). A situação (sessão rodando / sem sessão / prazo
@@ -36,8 +37,6 @@ const resolvePhase = ({ total, current, daysLeft, elapsedRatio }: EventDayProgre
   if (elapsedRatio < 0.2 || (total > 1 && current === 1)) return "start";
   return "middle";
 };
-
-const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
 interface LiveEventJourneyNoteProps {
   event: EventLiveData;
@@ -81,7 +80,7 @@ const LiveEventJourneyNote: React.FC<LiveEventJourneyNoteProps> = ({ event, mome
     ? `Prorrogado até ${formatLiveDateTime(scheduledEndAt ?? event.effectiveEndAt ?? "")}`
     : dayProgress && dayProgress.total > 1
       ? `Dia ${dayProgress.current} de ${dayProgress.total} · ${
-          dayProgress.daysLeft > 0 ? `faltam ${plural(dayProgress.daysLeft, "dia", "dias")}` : "último dia"
+          dayProgress.daysLeft > 0 ? `faltam ${formatCount(dayProgress.daysLeft, "dia", "dias")}` : "último dia"
         }`
       : "Evento de um único dia";
 
@@ -139,7 +138,7 @@ const LiveEventJourneyNote: React.FC<LiveEventJourneyNoteProps> = ({ event, mome
                     {day.state === "done" ? (
                       <TbCheck size={14} strokeWidth={3} aria-label="Dia concluído" />
                     ) : day.sessionsCount > 0 ? (
-                      plural(day.sessionsCount, "sessão", "sessões")
+                      formatCount(day.sessionsCount, "sessão", "sessões")
                     ) : (
                       "—"
                     )}

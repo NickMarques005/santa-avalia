@@ -4,6 +4,7 @@ import FormBuilderWorkspaceStructure from "@/features/form-builder/components/Fo
 import BuildFormMainPage from "@/features/form-builder/pages/BuildFormMainPage";
 import BuildFormTemplatesPage from "@/features/form-builder/pages/BuildFormTemplatesPage";
 import BuildFormSettingsPage from "@/features/form-builder/pages/BuildFormSettingsPage";
+import BuildFormRecentPage from "@/features/form-builder/pages/BuildFormRecentPage";
 
 const BuilderWorkspaceRoutes: RouteObject = {
   element: <FormBuilderWorkspaceStructure />,
@@ -15,6 +16,10 @@ const BuilderWorkspaceRoutes: RouteObject = {
     {
       path: BuildFormSubPaths.TEMPLATES,
       element: <BuildFormTemplatesPage />,
+    },
+    {
+      path: BuildFormSubPaths.RECENT,
+      element: <BuildFormRecentPage />,
     },
     {
       path: BuildFormSubPaths.SETTINGS,

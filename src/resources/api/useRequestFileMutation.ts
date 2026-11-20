@@ -25,7 +25,7 @@ export function useRequestFileMutation<
 
   return useMutation<TData, TError, TVariables>({
     mutationFn: (args) => makeFileRequest<TData>(requestConfig(args)),
-    retry: 1,
+    // Sem retry: POST/PATCH não são idempotentes e repetir após uma resposta perdida duplica o efeito.
     ...options,
   });
 }

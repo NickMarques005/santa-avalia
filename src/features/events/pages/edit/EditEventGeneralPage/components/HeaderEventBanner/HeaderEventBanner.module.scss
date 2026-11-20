@@ -62,6 +62,7 @@
   flex-wrap: wrap;
   gap: 0.5rem 0.875rem;
   min-width: 0;
+  max-width: 75%;
 }
 
 .eventTitle {
@@ -78,7 +79,7 @@
 
 .eventDescription {
   margin: 0;
-  max-width: 640px;
+  max-width: 70%;
   font-size: 0.9rem;
   font-weight: 400;
   line-height: 1.45;
@@ -99,7 +100,7 @@
   }
 
   .eventDescription {
-    max-width: 100%;
+    max-width: 80%;
   }
 }
 
@@ -158,8 +159,14 @@
     height: 42px;
   }
 
+  .titleLine {
+    max-width: 100%;
+    justify-content: center;
+  }
+
   .eventTitle {
     font-size: 1.35rem;
+    text-align: center;
   }
 
   .eventDescription {
@@ -169,6 +176,8 @@
     line-clamp: 2;
     overflow: hidden;
     font-size: 0.85rem;
+    text-align: center;
+    max-width: 100%;
   }
 
   // Pílulas viram o balão de info e as ações viram só ícones: ficam lado a lado

@@ -12,5 +12,3 @@ export const toPercent = (done: number, total: number): number => (total > 0 ? M
 export const getProfileEventStatusDisplay = (status: ProfileEventStatus): EventStatusDisplay =>
   getEventStatusDisplay(status === "completed" ? "closed" : status);
 
-export const pluralize = (count: number, singular: string, plural: string): string =>
-  `${count} ${count === 1 ? singular : plural}`;

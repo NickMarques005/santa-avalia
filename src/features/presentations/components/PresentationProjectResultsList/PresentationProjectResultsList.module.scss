@@ -1,0 +1,295 @@
+// Lista de projetos do resultado: mesma moldura com divisórias dos painéis da lateral.
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: linear-gradient(135deg, #ffffff, #fafafa);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: opacity 0.15s ease;
+
+  &[aria-busy="true"] {
+    opacity: 0.55;
+  }
+}
+
+.item {
+  border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.itemOpen {
+  background: #fdf8f9;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: none;
+
+  &:hover .name {
+    color: #de5151;
+  }
+}
+
+.position {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6b7280;
+  background: #f4f1f2;
+  border-radius: 8px;
+
+  &[data-podium="1"] {
+    color: #a16207;
+    background: #fef3c7;
+  }
+
+  &[data-podium="2"] {
+    color: #475569;
+    background: #e2e8f0;
+  }
+
+  &[data-podium="3"] {
+    color: #9a3412;
+    background: #ffedd5;
+  }
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #1f2937;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.bar {
+  height: 4px;
+  overflow: hidden;
+  background: #f1eced;
+  border-radius: 999px;
+
+  span {
+    display: block;
+    height: 100%;
+    background: #de5151;
+    border-radius: inherit;
+    transition: width 0.3s ease;
+  }
+}
+
+.grade {
+  flex-shrink: 0;
+  min-width: 2.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1f2937;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+
+  &[data-passed="true"] {
+    color: #15803d;
+  }
+
+  &[data-passed="false"] {
+    color: #b91c1c;
+  }
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: #9ca3af;
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 0.8rem 0.75rem 2.95rem;
+}
+
+.detailsMeta {
+  font-size: 0.74rem;
+  color: #6b7280;
+}
+
+.forms {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    color: #374151;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.formTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.evaluations {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evaluation {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.78rem;
+  color: #374151;
+}
+
+.evaluationHead {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+.evaluationGrade {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.evaluationForm {
+  font-size: 0.72rem;
+  color: #7d828b;
+}
+
+.feedback {
+  color: #6b7280;
+  font-style: italic;
+  white-space: pre-line;
+}
+
+// Com avatar na linha: o detalhe alinha com o nome.
+.detailsWithImage {
+  padding-left: calc(2.95rem + 34px + 0.7rem);
+}
+
+// Fora do ranking: posição neutra e um rótulo no lugar da barra.
+.position[data-state="answered"],
+.position[data-state="pending"] {
+  color: #9ca3af;
+  background: #f5f5f6;
+}
+
+.stateLabel {
+  overflow: hidden;
+  font-size: 0.72rem;
+  color: #7d828b;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &[data-state="answered"] {
+    color: #4f6b8a;
+  }
+}
+
+.muted {
+  color: #9ca3af;
+}
+
+.answeredTag {
+  margin-left: auto;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #4f6b8a;
+  background: #eef3f8;
+  border-radius: 999px;
+}
+
+// Sem ranking ("Projetos que participaram"): no lugar da nota, o motivo de não ter.
+.statePill {
+  flex-shrink: 0;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 999px;
+
+  &[data-state="answered"] {
+    color: #4f6b8a;
+    background: #eef3f8;
+  }
+
+  &[data-state="pending"] {
+    color: #6b7280;
+    background: #f3f4f6;
+  }
+}
+
+// Sem a coluna da posição o detalhe alinha com o nome (com ou sem avatar).
+.detailsPlain {
+  padding-left: 0.8rem;
+}
+
+.detailsPlainWithImage {
+  padding-left: calc(0.8rem + 34px + 0.7rem);
+}
+
+// Separador só quando há algo acima (contagem ou lista de formulários).
+.evaluationsDivided {
+  padding-top: 0.5rem;
+  border-top: 1px dashed #e5e7eb;
+}
+
+// Formulário e comentário alinham com o nome, depois do avatar (22px + gap).
+.evaluation .evaluationForm,
+.evaluation .feedback {
+  padding-left: calc(22px + 0.35rem);
+}

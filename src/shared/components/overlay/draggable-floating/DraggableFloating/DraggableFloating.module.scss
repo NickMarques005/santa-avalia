@@ -1,0 +1,45 @@
+// Área permitida: o padding (margem + safe area + insets do consumidor) é o que o hook mede como limite.
+.bounds {
+  --floating-margin: #{$spacing-md};
+  --floating-inset-top: 0px;
+  --floating-inset-right: 0px;
+  --floating-inset-bottom: 0px;
+  --floating-inset-left: 0px;
+
+  position: fixed;
+  inset: 0;
+  z-index: $z-index-floating-widget;
+  pointer-events: none;
+  padding:
+    calc(var(--floating-margin) + var(--floating-inset-top) + env(safe-area-inset-top, 0px))
+    calc(var(--floating-margin) + var(--floating-inset-right) + env(safe-area-inset-right, 0px))
+    calc(var(--floating-margin) + var(--floating-inset-bottom) + env(safe-area-inset-bottom, 0px))
+    calc(var(--floating-margin) + var(--floating-inset-left) + env(safe-area-inset-left, 0px));
+}
+
+.floating {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: calc(100% - 2 * var(--floating-margin));
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+
+  &[data-ready] {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &[data-dragging] {
+    transition: none;
+    cursor: grabbing;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-ready] {
+      transition: none;
+    }
+  }
+}

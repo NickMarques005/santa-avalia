@@ -23,6 +23,7 @@ const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
       style,
       className,
       "aria-label": ariaLabel,
+      onClick,
       ...rest
     },
     ref,
@@ -69,6 +70,7 @@ const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
       className: linkClass,
       style: cssVars,
       "aria-label": ariaLabel,
+      onClick,
     };
 
     if ("to" in rest && rest.to) {

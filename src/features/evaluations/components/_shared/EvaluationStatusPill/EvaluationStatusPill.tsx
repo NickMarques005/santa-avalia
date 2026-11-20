@@ -15,18 +15,21 @@ interface EvaluationStatusPillProps {
   // Fim da sessão — base do "Atrasada há X".
   dueAt?: string | null;
   className?: string;
+  // Rótulo próprio da tela (ex.: "Aguardando a vez" na apresentação) mantendo a cor do status.
+  label?: string;
 }
 
 // Pill de status de UMA avaliação (cor + rótulo), a mesma da lista de avaliadores do live e de "Disponíveis para avaliar".
-const EvaluationStatusPill: React.FC<EvaluationStatusPillProps> = ({ status, startedLate, dueAt, className }) => {
+const EvaluationStatusPill: React.FC<EvaluationStatusPillProps> = ({ status, startedLate, dueAt, className, label }) => {
   const color = evaluationStatusColors[status];
   return (
     <span className={clsx(styles.pill, className)} style={{ color: color?.text, background: color?.bg }}>
-      {status === "completed" && startedLate
+      {label ??
+        (status === "completed" && startedLate
         ? "Concluída com atraso"
         : status === "overdue"
           ? overdueLabel(dueAt)
-          : STATUS_LABELS[status]}
+          : STATUS_LABELS[status])}
     </span>
   );
 };

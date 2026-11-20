@@ -11,17 +11,15 @@ import { ConditionGroup } from "./form-question-config.types";
 // `published` é um gate de propósito, não um estado com significado único:
 // - `type:"event"` — libera `assignedEvaluatorIds` a responder e destrava o
 //   avanço do evento/apresentação para as próximas etapas.
-// - `type:"single"` — NÃO libera acesso de terceiros (isso nunca acontece
-//   pra single) e ainda não tem efeito funcional: o único propósito
-//   mapeado (habilitar o dono a iniciar preenchimentos avulsos, gerando
-//   `EvaluationRecord`s) depende de uma feature ainda não implementada.
-//   `published`/`draft`/`archived` já podem ser setados normalmente — só
-//   não há regra de negócio ativa reagindo a isso além do lock de estrutura.
+// - `type:"single"` — só um form publicado pode ser vinculado a uma
+//   apresentação, aparece para outras pessoas quando a visibilidade é
+//   `public`/`unlisted` (catálogo, leitura e "duplicar para os meus") e pode
+//   ser arquivado. Publicar também trava a estrutura.
 // Ver `progress/rdns/RDN - publicacao-formularios.md`.
 export type FormStatus = "draft" | "published" | "archived" | "closed";
 
-// Tipo do formulário
-export type FormType = "single" | "event";
+// Tipo do formulário. `presentation` = cópia usada numa apresentação (somente leitura no builder).
+export type FormType = "single" | "event" | "presentation";
 
 // Usuário do formulário (alias para melhor semântica)
 export type FormUser = CompactCollaborator;
@@ -91,7 +89,7 @@ export interface FormStructure {
   // partir deste campo, mesmo padrão de `Project.image`/`avatarUrl`). Enviar
   // no PATCH após capturar/subir a imagem — nunca ler `.url` para exibir,
   // usar sempre `formSnapshotUrl`.
-  formSnapshot?: { url: string; imageId: string | null; contentHash?: string | null } | null;
+  formSnapshot?: { url: string; imageId: string | null; contentHash?: string | null; sourceHash?: string | null } | null;
   sections: FormSection[];
   collaborators?: FormUser[]; // usuários colaboradores que estão trabalhando (no momento) no formulário
   createdBy?: FormUser;

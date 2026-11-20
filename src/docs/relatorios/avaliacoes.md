@@ -12,6 +12,7 @@ Projeto, evento, avaliador, formulário, situação (concluída, descartada...),
 - **Breakdown por seção:** pontos, máximo e aproveitamento de cada seção.
 - **Comparação com a média do formulário:** a nota desta avaliação contra a média das avaliações válidas do mesmo formulário. Só aparece com 2 ou mais avaliações.
 - **Feedback do avaliador:** o comentário geral deixado ao enviar.
+- **Tempo de avaliação:** quanto o cronômetro marcou, comparado ao tempo sugerido. Passar do tempo só é sinalizado.
 
 Em formulários com **nota informada manualmente**, a nota por questão e o breakdown por seção não se aplicam; a nota final está no resumo.
 

@@ -4,6 +4,7 @@ import {
   FaFolderOpen,
   FaCalendarDays,
   FaRankingStar,
+  FaPersonChalkboard,
 } from "react-icons/fa6";
 import images from "@/shared/utils/ui/images/images";
 import type { ReportType } from "../types/report.types";
@@ -13,6 +14,7 @@ export const REPORT_TYPE_DESCRIPTIONS: Record<ReportType, string> = {
   project: "Relatório consolidado por projeto.",
   event: "Visão geral do evento, participação e resultados.",
   comparative: "Ranking e comparação entre os projetos.",
+  presentation: "Ranking, notas por formulário e participação da apresentação.",
 };
 
 export const REPORT_TYPE_FILLED_ICON: Record<ReportType, IconType> = {
@@ -20,6 +22,7 @@ export const REPORT_TYPE_FILLED_ICON: Record<ReportType, IconType> = {
   project: FaFolderOpen,
   event: FaCalendarDays,
   comparative: FaRankingStar,
+  presentation: FaPersonChalkboard,
 };
 
 // Ilustração do card da biblioteca por tipo (sem URL, o card cai no ícone do tipo).
@@ -28,6 +31,8 @@ export const REPORT_TYPE_ILLUSTRATION: Record<ReportType, string | undefined> = 
   project: images.report_images.report_type_project_illustration,
   event: images.report_images.report_type_event_illustration,
   comparative: images.report_images.report_type_comparative_illustration,
+  // Sem ilustração própria: o card usa o ícone do tipo.
+  presentation: undefined,
 };
 
 // progress/RDN-reports-postevento.md §2 — conteúdo mandatório de cada tipo
@@ -38,6 +43,7 @@ export const REPORT_TYPE_MANDATORY_CONTENT: Record<ReportType, string> = {
   project: "Projeto e membros, nota final consolidada e método de agregação",
   event: "Resumo executivo: projetos, avaliações concluídas e participação",
   comparative: "Tabela ranqueada com nota final, desvio padrão e nº de avaliações",
+  presentation: "Resumo: escala, nota de corte, projetos, avaliações enviadas e nota média",
 };
 
 // Filtro mínimo obrigatório por tipo (RDN §2): evaluation → evaluationId,
@@ -80,6 +86,13 @@ export const REPORT_TYPE_ORIGIN: Record<ReportType, ReportOriginConfig> = {
     label: "Disciplina",
     placeholder: "Todas as disciplinas",
     description: "Opcional — restrinja o ranking a uma única disciplina.",
+    required: false,
+  },
+  presentation: {
+    kind: "discipline",
+    label: "Disciplina",
+    placeholder: "Todas as disciplinas",
+    description: "Opcional — restrinja o relatório a uma única disciplina da apresentação.",
     required: false,
   },
 };

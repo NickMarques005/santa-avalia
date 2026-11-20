@@ -4,14 +4,16 @@ import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import { ReportTemplatePickerButton } from "@/features/reports/components/ReportTemplatePicker";
 import { useReportTemplatePresets } from "@/features/reports/hooks/useReportTemplatePresets";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
+import type { ReportContext } from "@/features/reports/types/report.types";
 import styles from "./CreateReportTemplates.module.scss";
 
 interface CreateReportTemplatesProps {
+  context: ReportContext;
   onApply: (preset: ReportPreset) => void;
 }
 
-const CreateReportTemplates: React.FC<CreateReportTemplatesProps> = ({ onApply }) => {
-  const { presets } = useReportTemplatePresets();
+const CreateReportTemplates: React.FC<CreateReportTemplatesProps> = ({ context, onApply }) => {
+  const { presets } = useReportTemplatePresets(context);
 
   return (
     <section className={styles.section}>
@@ -20,7 +22,7 @@ const CreateReportTemplates: React.FC<CreateReportTemplatesProps> = ({ onApply }
           <h3 className={styles.title}>Comece de um modelo</h3>
           <p className={styles.subtitle}>Preenche tipo, formato e conteúdo de uma só vez. Seus templates aparecem primeiro.</p>
         </div>
-        <ReportTemplatePickerButton onSelect={onApply} />
+        <ReportTemplatePickerButton context={context} onSelect={onApply} />
       </header>
 
       <div className={styles.grid}>

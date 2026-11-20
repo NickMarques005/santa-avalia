@@ -224,7 +224,6 @@ const BuilderDndProvider: React.FC<BuilderDndProviderProps> = ({
 
     // TRASH CAN DETECTION (prioridade máxima para toolbox)
     if (activeParsed.type === "toolbox" && isDropOnTrashCan(overIdLocal, overDataCurrent)) {
-      console.log("🗑️ Drop na lixeira - operação cancelada");
       resetDragStateAndRemote();
       return;
     }

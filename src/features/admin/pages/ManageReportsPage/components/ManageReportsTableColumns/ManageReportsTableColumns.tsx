@@ -1,3 +1,4 @@
+import { getReportOriginInfo } from "@/features/reports/constants/reportContext.constants";
 import {
   GridColDef,
   GridRenderCellParams,
@@ -128,12 +129,12 @@ export const getManageReportsColumns = (
     },
     {
       field: "event",
-      headerName: "Evento",
+      headerName: "Evento / apresentação",
       flex: 1.4,
       minWidth: 150,
       sortable: false,
       renderCell: ({ row }: GridRenderCellParams<AdminReportItem>) =>
-        cell(row.id, <span className={styles.text} title={row.eventName ?? undefined}>{row.eventName ?? "—"}</span>),
+        cell(row.id, <span className={styles.text} title={getReportOriginInfo(row).name ?? undefined}>{getReportOriginInfo(row).name ?? "—"}</span>),
     },
     {
       field: "type",

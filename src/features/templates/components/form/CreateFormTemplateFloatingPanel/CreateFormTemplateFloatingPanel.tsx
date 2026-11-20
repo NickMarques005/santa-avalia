@@ -37,7 +37,9 @@ const VISIBILITY_LABELS: Record<TemplateVisibility, string> = {
 // ou de um evento em que participa) — POST forms/:id/save-as-template
 // (sempre personal) seguido de PATCH com os metadados escolhidos aqui e,
 // se aplicável, promoção de visibilidade (ver useCreateFormTemplateBehavior).
-const CreateFormTemplateFloatingPanel: React.FC<CreateFormTemplateFloatingPanelProps> = ({ isOpen, onClose }) => {
+const CreateFormTemplateFloatingPanel: React.FC<
+  CreateFormTemplateFloatingPanelProps
+> = ({ isOpen, onClose }) => {
   const {
     search,
     setSearch,
@@ -70,7 +72,9 @@ const CreateFormTemplateFloatingPanel: React.FC<CreateFormTemplateFloatingPanelP
   const visibilityOptions: FilterOption<TemplateVisibility>[] = [
     { value: "personal", label: VISIBILITY_LABELS.personal },
     { value: "shared", label: VISIBILITY_LABELS.shared },
-    ...(isAdmin ? [{ value: "global" as const, label: VISIBILITY_LABELS.global }] : []),
+    ...(isAdmin
+      ? [{ value: "global" as const, label: VISIBILITY_LABELS.global }]
+      : []),
   ];
 
   return (
@@ -94,7 +98,11 @@ const CreateFormTemplateFloatingPanel: React.FC<CreateFormTemplateFloatingPanelP
       <BaseForm methods={methods} onSubmit={submit} className={styles.form}>
         <FloatingPanelContent>
           <div className={styles.sections}>
-            <ContentSection compact title="Formulário de origem" description="Escolha o formulário que vai virar template.">
+            <ContentSection
+              compact
+              title="Formulário de origem"
+              description="Escolha o formulário que vai virar template."
+            >
               <div className={styles.searchWrapper}>
                 <SearchDynamicInputField
                   placeholder="Buscar nos seus formulários..."
@@ -132,7 +140,10 @@ const CreateFormTemplateFloatingPanel: React.FC<CreateFormTemplateFloatingPanelP
                         questionsCount={form.fieldCount}
                         formIcon={
                           form.type === "event" ? (
-                            <span className={styles.originBadge} title={form.eventName}>
+                            <span
+                              className={styles.originBadge}
+                              title={form.eventName}
+                            >
                               <LuCalendar size={12} /> {form.eventName}
                             </span>
                           ) : (
@@ -149,7 +160,11 @@ const CreateFormTemplateFloatingPanel: React.FC<CreateFormTemplateFloatingPanelP
             </ContentSection>
 
             <CustomWrapper fullHeight={false}>
-              <ContentSection compact title="Dados do template" description="Esses dados podem ser editados depois na biblioteca.">
+              <ContentSection
+                compact
+                title="Dados do template"
+                description="Esses dados podem ser editados depois na biblioteca."
+              >
                 <FormField name="title" controller>
                   {({ field, fieldState }) => (
                     <FormInputField
@@ -158,7 +173,11 @@ const CreateFormTemplateFloatingPanel: React.FC<CreateFormTemplateFloatingPanelP
                       onChange={field?.onChange}
                       onBlur={field?.onBlur}
                       errorMessage={fieldState?.error?.message}
-                      placeholder={selectedForm ? selectedForm.title : "Selecione um formulário acima"}
+                      placeholder={
+                        selectedForm
+                          ? selectedForm.title
+                          : "Selecione um formulário acima"
+                      }
                       disabled={!selectedFormId}
                       showTitle
                       title="Título"
@@ -205,7 +224,9 @@ const CreateFormTemplateFloatingPanel: React.FC<CreateFormTemplateFloatingPanelP
                         </button>
                       </span>
                     ))}
-                    {tags.length === 0 && <span className={styles.emptyHint}>Nenhuma tag</span>}
+                    {tags.length === 0 && (
+                      <span className={styles.emptyHint}>Nenhuma tag</span>
+                    )}
                   </div>
                   <BaseInputField
                     id="create-form-template-tag-input"
@@ -250,7 +271,13 @@ const CreateFormTemplateFloatingPanel: React.FC<CreateFormTemplateFloatingPanelP
         </FloatingPanelContent>
 
         <FloatingPanelFooter>
-          <Button type="button" scheme="neutral" variant="outline" onClick={handleClose} disabled={isSubmitting}>
+          <Button
+            type="button"
+            scheme="neutral"
+            variant="outline"
+            onClick={handleClose}
+            disabled={isSubmitting}
+          >
             Cancelar
           </Button>
           <Button

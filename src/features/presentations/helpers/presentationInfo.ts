@@ -1,4 +1,4 @@
-import { format } from "date-fns";
+import { format, isBefore, parseISO, startOfToday } from "date-fns";
 import type { PresentationPeriod } from "@/features/presentations/types/presentation.types";
 
 /** Avatar: o atual (já salvo) ou um upload novo ainda em temp/ — o backend move ao salvar. */
@@ -34,6 +34,10 @@ export const toPresentationInfoPayload = (v: PresentationInfoValues) => ({
   period: v.startDate ? { startDate: new Date(`${v.startDate}T00:00:00`).toISOString() } : null,
   image: v.image,
 });
+
+/** Data marcada antes de hoje ("yyyy-MM-dd" ou ISO salvo). O dia de hoje não conta como passado. */
+export const isPastPresentationDate = (date?: string | null): boolean =>
+  !!date && isBefore(parseISO(date), startOfToday());
 
 export const validatePresentationInfo = (v: PresentationInfoValues): string | null =>
   v.name.trim().length < 3 ? "O nome precisa ter ao menos 3 caracteres." : null;

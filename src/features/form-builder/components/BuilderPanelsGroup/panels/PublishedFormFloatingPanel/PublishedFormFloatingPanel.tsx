@@ -4,9 +4,11 @@ import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFl
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import DefaultSection from "@/shared/components/composition/section/DefaultSection";
+import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { useBuilderMainMenu } from "@/features/form-builder/contexts/BuilderMainMenuContext";
+import { useFormRevision } from "@/features/form-builder/hooks/revision/useFormRevision";
 import {
   FORM_STATUS_LABEL,
   FORM_STATUS_VARIANT,
@@ -23,6 +25,8 @@ const PublishedFormFloatingPanel: React.FC<PublishedFormFloatingPanelProps> = ({
   const formData = useFormBuilderStore((s) => s.formData);
   const { unpublishCurrentForm, isUnpublishing } = useBuilderMainMenu();
   const [submitError, setSubmitError] = useState<string | null>(null);
+  // Com revisão aberta o form segue publicado, mas despublicar deixaria o rascunho da revisão órfão (o back recusa: FORM_REVISION_OPEN).
+  const { isRevisionOpen } = useFormRevision();
 
   const isEventForm = formData?.type === "event";
   const publishedByName = formData?.publishedBy?.name;
@@ -34,15 +38,18 @@ const PublishedFormFloatingPanel: React.FC<PublishedFormFloatingPanelProps> = ({
   }, [isUnpublishing, onClose]);
 
   const handleUnpublish = useCallback(async () => {
-    if (!formId || isUnpublishing) return;
+    if (!formId || isUnpublishing || isRevisionOpen) return;
     setSubmitError(null);
     try {
       await unpublishCurrentForm(formId);
     } catch (error) {
       const message = error instanceof Error ? error.message : "";
-      setSubmitError(message || "Não foi possível despublicar o formulário. Tente novamente.");
+      setSubmitError(
+        message ||
+          "Não foi possível despublicar o formulário. Tente novamente.",
+      );
     }
-  }, [formId, isUnpublishing, unpublishCurrentForm]);
+  }, [formId, isRevisionOpen, isUnpublishing, unpublishCurrentForm]);
 
   return (
     <BaseFloatingPanel
@@ -94,6 +101,15 @@ const PublishedFormFloatingPanel: React.FC<PublishedFormFloatingPanelProps> = ({
           </DefaultSection>
 
           <DefaultSection title="Despublicar" icon={LuGlobeLock}>
+            {isRevisionOpen && (
+              <InfoMessage
+                variant="warning"
+                title="Revisão em andamento"
+                description="Não é possível despublicar com uma revisão aberta. Publique ou descarte a revisão antes."
+                dismissible={false}
+                compact
+              />
+            )}
             <p className={styles.warningMessage}>
               {isEventForm
                 ? "O formulário volta a ficar em rascunho, editável, e os avaliadores deixam de conseguir enviar novas respostas. Respostas já recebidas são mantidas."
@@ -118,17 +134,19 @@ const PublishedFormFloatingPanel: React.FC<PublishedFormFloatingPanelProps> = ({
             Fechar
           </Button>
 
-          <Button
-            scheme="danger"
-            variant="filled"
-            onClick={handleUnpublish}
-            disabled={isUnpublishing}
-            size="md"
-            radius="pill"
-          >
-            <LuGlobeLock size={16} />
-            {isUnpublishing ? "Despublicando..." : "Despublicar"}
-          </Button>
+          {!isRevisionOpen && (
+            <Button
+              scheme="danger"
+              variant="filled"
+              onClick={handleUnpublish}
+              disabled={isUnpublishing}
+              size="md"
+              radius="pill"
+            >
+              <LuGlobeLock size={16} />
+              {isUnpublishing ? "Despublicando..." : "Despublicar"}
+            </Button>
+          )}
         </div>
       </div>
     </BaseFloatingPanel>

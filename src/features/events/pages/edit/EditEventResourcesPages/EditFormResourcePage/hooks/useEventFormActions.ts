@@ -3,6 +3,7 @@ import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useDuplicateEventForm } from "@/features/form/services/useDuplicateEventForm.api";
 import { usePublishEventForm } from "@/features/form/services/usePublishEventForm.api";
+import { formToastService } from "@/resources/toast/formToastService";
 import { usePublishManyEventForms } from "@/features/form/services/usePublishManyEventForms.api";
 import { useArchiveEventForm } from "@/features/form/services/useArchiveEventForm.api";
 import { useRestoreEventForm } from "@/features/form/services/useRestoreEventForm.api";
@@ -63,7 +64,7 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
       async () => {
         try {
           await publishMutation.mutateAsync({ eventId, formId: form.id });
-          success(`${form.title} já está aceitando respostas`, "Formulário publicado com sucesso");
+          formToastService.published({ formTitle: form.title, isEventForm: true });
         } catch (e) {
           error(extractErrorMessage(e, "Não foi possível publicar o formulário."));
         }

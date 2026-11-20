@@ -39,6 +39,4 @@ export interface UnsavedDataProviderProps {
   // Se true (padrão), registra o listener de beforeunload no browser
   // Desabilitar é útil em testes ou em contextos onde o aviso não é desejado
   enableBrowserWarning?: boolean;
-  // Se true, loga operações no console para facilitar debug
-  debug?: boolean;
 }

@@ -22,6 +22,8 @@ import { syncFormToYDoc } from "../middlewares/yjsSync.middleware";
 import { syncFormDataWithSections, updateStateWithSections, structuralDirtyFlags } from "../helpers/form-sync.helpers";
 import { insertAfterItem, insertAtOrder, reorderContent } from "../helpers/form-content-order.helpers";
 import { getDefaultQuestionsRequiredCache } from "../helpers/formGlobalSettingsCache.helpers";
+import { reconcileScoringInStore } from "../helpers/scoring-reconcile.helpers";
+import { getQuestionScoringType } from "@/shared/lib/scoring/compability";
 
 // Templates de criação por tipo
 const createQuestionTemplate = (
@@ -153,6 +155,16 @@ const transformQuestionToType = (
     inlineImage: currentQuestion.inlineImage,
     activeFeatures: [...persistentFeatures, ...(template.activeFeatures || [])],
     description: currentQuestion.description,
+    // Mesma família de pontuação (auto↔auto, manual↔manual): segue pontuada com o mesmo peso. Fora disso o peso sai e o
+    // reequilíbrio (reconcileScoringInStore) devolve a parte dela às outras perguntas da seção.
+    ...(currentQuestion.weight?.enabled &&
+    getQuestionScoringType(newType) !== "none" &&
+    getQuestionScoringType(newType) === getQuestionScoringType(currentQuestion.questionType)
+      ? {
+          weight: { ...currentQuestion.weight, scoringType: getQuestionScoringType(newType) },
+          rubric: currentQuestion.rubric,
+        }
+      : {}),
   };
 
   const optionBasedTypes: FormQuestionType[] = [
@@ -192,7 +204,7 @@ const transformQuestionToType = (
   }
 
   if (currentIsGridBased && newIsGridBased && "grid" in currentQuestion) {
-    return { ...baseTransformed, grid: currentQuestion.grid };
+    return { ...baseTransformed, grid: currentQuestion.grid, gridWeights: baseTransformed.weight ? currentQuestion.gridWeights : undefined };
   }
 
   if (currentIsOptionBased && newIsGridBased && "options" in currentQuestion) {
@@ -235,11 +247,9 @@ export const createContentSlice: StateCreator<
     const section = get().sections.sections.find((s) => s.id === sectionId);
     if (!section) return "";
 
-    console.log("ADD QUESTION chamado!!!!", { sectionId, questionType, order });
 
     // Define a ordem: se order fornecido, usa ele; senão, adiciona no final
     const newOrder = order ?? section.content.length;
-    console.log("newOrder:", newOrder);
     
     const newQuestion = createQuestionTemplate(questionType, newOrder);
 
@@ -392,6 +402,7 @@ export const createContentSlice: StateCreator<
   },
 
   changeQuestionType: function (sectionId, questionId, newType) {
+    const scoringBefore = get().sections.sections;
     const section = get().sections.sections.find((s) => s.id === sectionId);
     const currentContent = section?.content.find((c) => c.id === questionId);
 
@@ -433,6 +444,7 @@ export const createContentSlice: StateCreator<
     // Trocar o tipo da origem pode deixar o operador/valor de uma condição sem sentido
     pruneDanglingLogicInStore(set, get);
     syncFormToYDoc(get(), "changeQuestionType", [sectionId, questionId, newType], undefined);
+    reconcileScoringInStore(set, get, scoringBefore);
     // Registra no histórico
     recordHistory(
       get(),
@@ -848,6 +860,7 @@ export const createContentSlice: StateCreator<
   // Operações Genéricas
 
   removeContent: function (sectionId, itemId) {
+    const scoringBefore = get().sections.sections;
     set((state) => {
       const updatedSections = state.sections.sections.map((s) =>
         s.id === sectionId
@@ -874,6 +887,7 @@ export const createContentSlice: StateCreator<
 
     pruneDanglingLogicInStore(set, get);
     syncFormToYDoc(get(), "removeContent", [sectionId, itemId], undefined);
+    reconcileScoringInStore(set, get, scoringBefore);
     // Registra no histórico
     recordHistory(get(), "removeContent", [sectionId, itemId], undefined);
   },
@@ -883,6 +897,7 @@ export const createContentSlice: StateCreator<
     itemIds,
     recordToHistory = true
   ) {
+    const scoringBefore = get().sections.sections;
     if (itemIds.length === 0) return;
 
     const state = get();
@@ -923,6 +938,7 @@ export const createContentSlice: StateCreator<
 
     pruneDanglingLogicInStore(set, get);
     syncFormToYDoc(get(), "removeMultipleContents", [sectionId, itemIds], undefined);
+    reconcileScoringInStore(set, get, scoringBefore);
     if (recordToHistory) {
       recordHistory(
         get(),
@@ -930,7 +946,6 @@ export const createContentSlice: StateCreator<
         [sectionId, itemIds],
         undefined
       );
-      console.log(`Removidos ${itemIds.length} item(s) da seção ${sectionId}`);
     }
   },
 
@@ -940,6 +955,7 @@ export const createContentSlice: StateCreator<
     afterItemId,
     recordToHistory = true
   ) {
+    const scoringBefore = get().sections.sections;
     const section = get().sections.sections.find((s) => s.id === sectionId);
     if (!section) {
       console.warn(`Seção não encontrada: ${sectionId}`);
@@ -989,6 +1005,7 @@ export const createContentSlice: StateCreator<
     });
 
     syncFormToYDoc(get(), "addContent", [sectionId, content, afterItemId], newContent.id);
+    reconcileScoringInStore(set, get, scoringBefore);
     // Registra no histórico
     if (recordToHistory) {
       recordHistory(
@@ -1008,6 +1025,7 @@ export const createContentSlice: StateCreator<
     afterItemId,
     recordToHistory = true
   ) {
+    const scoringBefore = get().sections.sections;
     const section = get().sections.sections.find((s) => s.id === sectionId);
     if (!section) {
       console.warn(`Seção não encontrada: ${sectionId}`);
@@ -1062,6 +1080,7 @@ export const createContentSlice: StateCreator<
     const contentIds = newContents.map((c) => c.id);
 
     syncFormToYDoc(get(), "addMultipleContent", [sectionId, contents, afterItemId], contentIds);
+    reconcileScoringInStore(set, get, scoringBefore);
     // Registra no histórico
     if (recordToHistory) {
       recordHistory(
@@ -1076,6 +1095,7 @@ export const createContentSlice: StateCreator<
   },
 
   duplicateContent: function (sectionId, itemId) {
+    const scoringBefore = get().sections.sections;
     const section = get().sections.sections.find((s) => s.id === sectionId);
     const item = section?.content.find((c) => c.id === itemId);
     if (!section || !item) return "";
@@ -1121,6 +1141,7 @@ export const createContentSlice: StateCreator<
     });
 
     syncFormToYDoc(get(), "duplicateContent", [sectionId, itemId], duplicated.id);
+    reconcileScoringInStore(set, get, scoringBefore);
     // Registra no histórico
     recordHistory(
       get(),
@@ -1137,6 +1158,7 @@ export const createContentSlice: StateCreator<
     itemIds,
     recordToHistory = true
   ) {
+    const scoringBefore = get().sections.sections;
     if (itemIds.length === 0) return [];
 
     const section = get().sections.sections.find((s) => s.id === sectionId);
@@ -1214,6 +1236,7 @@ export const createContentSlice: StateCreator<
     const newIds = duplicatedItems.map((item) => item.id);
 
     syncFormToYDoc(get(), "duplicateMultipleContents", [sectionId, itemIds], newIds);
+    reconcileScoringInStore(set, get, scoringBefore);
     // Registra no histórico somente se recordToHistory for true
     if (recordToHistory) {
       recordHistory(
@@ -1221,9 +1244,6 @@ export const createContentSlice: StateCreator<
         "duplicateMultipleContents",
         [sectionId, itemIds],
         newIds
-      );
-      console.log(
-        `Duplicados ${duplicatedItems.length} item(s) na seção ${sectionId}`
       );
     }
 
@@ -1286,7 +1306,6 @@ export const createContentSlice: StateCreator<
     }
 
     if (currentIndex === newIndex) {
-      console.log("Item já está na posição desejada");
       return;
     }
 
@@ -1323,6 +1342,7 @@ export const createContentSlice: StateCreator<
   targetSectionId: string,
   targetIndex?: number
 ) {
+    const scoringBefore = get().sections.sections;
   const { sections } = get().sections;
 
   // Encontra a seção de origem do item
@@ -1399,6 +1419,7 @@ export const createContentSlice: StateCreator<
   get().clearEditSelection();
 
   syncFormToYDoc(get(), "moveContentToSection", [itemId, targetSectionId, targetIndex], undefined);
+  reconcileScoringInStore(set, get, scoringBefore);
   // Registra no histórico
   recordHistory(
     get(),
@@ -1412,6 +1433,7 @@ export const createContentSlice: StateCreator<
     itemIds: string[],
     targetSectionId: string
   ) {
+    const scoringBefore = get().sections.sections;
     const { sections } = get().sections;
 
     const targetSection = sections.find((s) => s.id === targetSectionId);
@@ -1487,13 +1509,11 @@ export const createContentSlice: StateCreator<
       };
     });
 
-    console.log(
-      `Movidos ${itemsToMove.length} itens para seção: ${targetSectionId}`
-    );
 
     get().clearEditSelection();
 
     syncFormToYDoc(get(), "moveMultipleContentsToSection", [itemIds, targetSectionId], undefined);
+    reconcileScoringInStore(set, get, scoringBefore);
     // Registra no histórico
     recordHistory(
       get(),

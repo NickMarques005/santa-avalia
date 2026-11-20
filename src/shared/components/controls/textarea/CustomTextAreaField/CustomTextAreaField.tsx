@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import clsx from "clsx";
 import styles from "./CustomTextAreaField.module.scss";
+import { LuCircleAlert } from "react-icons/lu";
 import { CustomTextAreaFieldProps } from "./types";
 const CustomTextAreaField: React.FC<CustomTextAreaFieldProps> = ({
   // Textarea props
@@ -20,7 +21,7 @@ const CustomTextAreaField: React.FC<CustomTextAreaFieldProps> = ({
   // Footer props
   showCharCount = false,
   errorMessage,
-  errorIcon = "LuAlertCircle",
+  errorIcon: ErrorIcon = LuCircleAlert,
   errorIconSize = 14,
   // Style props
   containerClassName,
@@ -68,7 +69,7 @@ const CustomTextAreaField: React.FC<CustomTextAreaFieldProps> = ({
             {(errorMessage || showCharCount) && <div className={clsx(styles.footer, footerClassName)}>
                     {/* Error Message */}
                     {errorMessage && <span className={clsx(styles.errorMessage, errorClassName)}>
-                            {errorIcon && <errorIcon size={errorIconSize} color="currentColor" />}
+                            <ErrorIcon size={errorIconSize} color="currentColor" />
                             {errorMessage}
                         </span>}
 

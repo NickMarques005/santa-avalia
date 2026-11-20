@@ -17,7 +17,7 @@ const WrapperLogoApp: React.FC<WrapperLogoAppProps> = ({
   isLink = true,
   showLabel = true,
   navigateTo,
-  size = "44px",
+  size = "40px",
   radius = "0.75rem",
   variant = "default",
   className,
@@ -26,17 +26,17 @@ const WrapperLogoApp: React.FC<WrapperLogoAppProps> = ({
   const normalized = normalizeSize(size);
   const cssSize = normalized.css;
   const pxSize = normalized.px ?? 44;
-  const labelFontPx = Math.max(10, Math.round(pxSize * 0.42));
+  const labelFontPx = Math.max(10, Math.round(pxSize * 0.46));
 
   const imgSrc = LOGO_IMAGE_MAP[variant] ?? images.generic_images.logo.santaavalia_icon_default;
 
-  const wrapperStyle: React.CSSProperties = {
+  // Variáveis CSS que o SCSS usa — CSSProperties não tipa custom properties, daí o cast do objeto.
+  const wrapperStyle = {
     ...style,
-    // variáveis css que o SCSS usa
-    ["--logo-size" as any]: cssSize,
-    ["--logo-radius" as any]: radius,
-    ["--label-font-size" as any]: `${labelFontPx}px`,
-  };
+    "--logo-size": cssSize,
+    "--logo-radius": radius,
+    "--label-font-size": `${labelFontPx}px`,
+  } as React.CSSProperties;
 
   const LogoInner = (
     <div
@@ -52,7 +52,7 @@ const WrapperLogoApp: React.FC<WrapperLogoAppProps> = ({
       </div>
 
       {showLabel && (
-        <span className={styles.wrapperLogoLabel}>SantaAvalia</span>
+        <span className={styles.wrapperLogoLabel}>Santa Avalia</span>
       )}
     </div>
   );
@@ -76,15 +76,9 @@ const WrapperLogoApp: React.FC<WrapperLogoAppProps> = ({
   }
 
   return (
-    <button
-      type="button"
-      className={styles.wrapperLogoLinkWrapper}
-      onClick={() => {}}
-      aria-label="Logo"
-      style={{ background: "transparent", border: "none", padding: 0 }}
-    >
+    <span className={styles.wrapperLogoLinkWrapper} style={{ cursor: "default" }}>
       {LogoInner}
-    </button>
+    </span>
   );
 };
 

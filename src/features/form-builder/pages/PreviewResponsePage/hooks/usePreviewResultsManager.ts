@@ -45,7 +45,6 @@ export const usePreviewResultsManager = (
           submittedAt: new Date().toISOString(),
         };
         setItem(key, result);
-        console.log("Resultado do preview salvo em localStorage");
       } catch (error) {
         console.error("Erro ao salvar resultado do preview:", error);
       }
@@ -58,9 +57,6 @@ export const usePreviewResultsManager = (
     try {
       const key = getFormPreviewResultKey(formId);
       const result = getItem<FormPreviewResult>(key);
-      if (result) {
-        console.log("Resultado do preview carregado:", new Date(result.submittedAt).toLocaleString());
-      }
       return result;
     } catch (error) {
       console.error("Erro ao carregar resultado do preview:", error);
@@ -73,7 +69,6 @@ export const usePreviewResultsManager = (
     try {
       const key = getFormPreviewResultKey(formId);
       removeItem(key);
-      console.log("Resultado do preview removido");
     } catch (error) {
       console.error("Erro ao limpar resultado do preview:", error);
     }

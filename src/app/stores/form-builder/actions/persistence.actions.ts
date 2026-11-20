@@ -8,9 +8,10 @@ import {
   patchFormApi,
   type PatchFormPayload,
 } from "@/resources/api/services/forms/formBuilder.api";
-import { patchFormRevisionApi } from "@/resources/api/services/forms/formRevision.api";
+import { patchFormRevisionApi, revisionScopeOf } from "@/resources/api/services/forms/formRevision.api";
 import { buildRevisionDraftPatch, markRevisionDraftPatchSaved } from "../helpers/revisionDraftSync.helpers";
 import { isFormStructureLocked } from "@/features/form/helpers/isFormStructureLocked.helper";
+import { waitForScreenshotQueue } from "./checkpoint.helpers";
 import { queryClient } from "@/resources/api/queryClient";
 import {
   scheduleAutoSave,
@@ -50,7 +51,8 @@ export const createPersistenceActions: StateCreator<
     const state = get();
     const formData = state.formData;
 
-    if (!formData?.id || !state.ui.hasUnsavedChanges) {
+    // Sem permissão de editar (cópia de apresentação, ou membro sem canManageResources no evento): o backend recusaria.
+    if (!formData?.id || !state.ui.hasUnsavedChanges || !state.ui.canEditStructure) {
       return;
     }
 
@@ -68,12 +70,17 @@ export const createPersistenceActions: StateCreator<
     // Revisão aberta: pontuação e configurações são do RASCUNHO (PATCH …/revision) — o form publicado só recebe
     // metadados (o backend recusa estrutura/pontuação/config nele com 409 FORM_REVISION_OPEN). Sem revisão, form
     // publicado não recebe `scoring` (congelado; o backend recusaria o PATCH inteiro).
-    const revisionOpen = formData.type === "event" && !!formData.eventId && !!formData.revisionState;
+    const revisionScope = revisionScopeOf(formData);
+    const revisionOpen = revisionScope !== undefined && !!formData.revisionState;
     const scoringFrozen = revisionOpen || isFormStructureLocked(formData.status);
     // Só os campos alterados desde o último estado confirmado — colaboradores da mesma revisão não se sobrescrevem.
     const revisionPatch = revisionOpen
       ? buildRevisionDraftPatch({ settings: state.settings.settings, scoring: state.scoring.config })
       : null;
+    // Form da biblioteca em revisão: sem Y.Doc, as seções do rascunho vão inteiras no PATCH …/revision.
+    const revisionSections = revisionOpen && formData.type === "single" ? state.sections.sections : undefined;
+    const revisionPayload =
+      revisionPatch || revisionSections ? { ...(revisionPatch ?? {}), ...(revisionSections ? { sections: revisionSections } : {}) } : null;
 
     const payload: PatchFormPayload = {
       title: formData.title,
@@ -83,7 +90,7 @@ export const createPersistenceActions: StateCreator<
       ...(scoringFrozen ? {} : { scoring: state.scoring.config }),
       theme: state.theme,
       ...(snapshotChanged ? { formSnapshot: formData.formSnapshot } : {}),
-      ...(formData.type === "single" ? { sections: state.sections.sections } : {}),
+      ...(formData.type === "single" && !scoringFrozen ? { sections: state.sections.sections } : {}),
     };
 
     try {
@@ -96,14 +103,18 @@ export const createPersistenceActions: StateCreator<
         },
       }));
 
-      const [updated] = await Promise.all([
+      const [updated, revisionSaved] = await Promise.all([
         patchFormApi(formData.id, payload),
-        revisionPatch
-          ? patchFormRevisionApi(formData.eventId!, formData.id, revisionPatch).then(() =>
-              markRevisionDraftPatchSaved(revisionPatch),
-            )
+        revisionPayload
+          ? patchFormRevisionApi(revisionScope ?? null, formData.id, revisionPayload).then((saved) => {
+              if (revisionPatch) markRevisionDraftPatchSaved(revisionPatch);
+              return saved;
+            })
           : Promise.resolve(null),
       ]);
+      // Seções que o backend devolveu do rascunho (imagens já fora de temp/), mesma regra de absorção do PATCH do form.
+      const savedSections = revisionSections ? revisionSaved?.sections : updated.sections;
+      const sentSections = revisionSections ?? payload.sections;
       const savedAt = updated.updatedAt ?? new Date().toISOString();
 
       persistenceMetadata.lastSavedAt = savedAt;
@@ -140,8 +151,8 @@ export const createPersistenceActions: StateCreator<
           payload.header !== undefined &&
           JSON.stringify(s.formData?.header) === JSON.stringify(payload.header);
         const sectionsUnchanged =
-          payload.sections !== undefined &&
-          JSON.stringify(s.sections.sections) === JSON.stringify(payload.sections);
+          sentSections !== undefined &&
+          JSON.stringify(s.sections.sections) === JSON.stringify(sentSections);
 
         return {
           ...s,
@@ -152,15 +163,15 @@ export const createPersistenceActions: StateCreator<
                 ...(headerUnchanged && updated.header
                   ? { header: updated.header }
                   : {}),
-                ...(sectionsUnchanged && updated.sections
-                  ? { sections: updated.sections }
+                ...(sectionsUnchanged && savedSections
+                  ? { sections: savedSections }
                   : {}),
                 ...(snapshotChanged ? { formSnapshot: updated.formSnapshot ?? null } : {}),
               }
             : null,
           sections:
-            sectionsUnchanged && updated.sections
-              ? { sections: updated.sections }
+            sectionsUnchanged && savedSections
+              ? { sections: savedSections }
               : s.sections,
           ui: {
             ...s.ui,
@@ -269,6 +280,44 @@ export function buildCheckpointSignature(store: FormBuilderStore): string {
   });
 }
 
+// Screenshot com cadência própria, mais curta que a da versão: quem edita e
+// sai rápido já sai com o thumbnail certo. Sem screenshot nenhum (form que
+// acabou de ganhar a 1ª seção), espera só o suficiente pra juntar a edição.
+const SCREENSHOT_DEBOUNCE_MS = 15_000;
+const SCREENSHOT_MISSING_DELAY_MS = 3_000;
+
+// Se o conteúdo desenhado não mudou, a captura nem roda: `captureAndConfirmScreenshot` compara com o `sourceHash`.
+let screenshotTimer: ReturnType<typeof setTimeout> | null = null;
+let runScreenshot: (() => void) | null = null;
+
+function scheduleScreenshot(store: FormBuilderStore): void {
+  if (!store.formData?.id) return;
+  if (screenshotTimer) clearTimeout(screenshotTimer);
+  screenshotTimer = null;
+  runScreenshot = null;
+
+  if (store.sections.sections.length === 0) return;
+
+  const delay = store.formData.formSnapshot ? SCREENSHOT_DEBOUNCE_MS : SCREENSHOT_MISSING_DELAY_MS;
+  runScreenshot = () => void store.refreshFormSnapshot();
+  screenshotTimer = setTimeout(() => {
+    screenshotTimer = null;
+    const run = runScreenshot;
+    runScreenshot = null;
+    run?.();
+  }, delay);
+}
+
+/** Antes de fechar o form: roda já o screenshot agendado e espera a fila terminar (senão o reset o descartaria). */
+export function flushScreenshot(): Promise<unknown> {
+  if (screenshotTimer) clearTimeout(screenshotTimer);
+  screenshotTimer = null;
+  const run = runScreenshot;
+  runScreenshot = null;
+  run?.();
+  return waitForScreenshotQueue();
+}
+
 /** Chamado por `loadForm` — sem isso, o timer/assinatura de um form anterior
  * (já vencidos) criariam um checkpoint redundante ou uma recaptura de
  * imagem desnecessária na primeira edição do form recém-aberto, em vez de
@@ -276,6 +325,10 @@ export function buildCheckpointSignature(store: FormBuilderStore): string {
 export function resetCheckpointState(store: FormBuilderStore): void {
   if (checkpointTimer) clearTimeout(checkpointTimer);
   checkpointTimer = null;
+  // O loadForm já confere o screenshot logo em seguida (refreshFormSnapshot).
+  if (screenshotTimer) clearTimeout(screenshotTimer);
+  screenshotTimer = null;
+  runScreenshot = null;
   lastCheckpointAt = Date.now();
   lastCheckpointSignature = buildCheckpointSignature(store);
   lastKnownSectionsCount = store.sections.sections.length;
@@ -346,6 +399,7 @@ export function triggerFormBuilderAutoSave(
   if (!isAutoSaveEnabled()) return;
 
   scheduleCheckpoint(store);
+  scheduleScreenshot(store);
 
   const isEventForm = store.formData?.type === "event";
   if (isStructuralChange && isEventForm) return;

@@ -18,6 +18,7 @@ export const LIVE_SETTINGS_VISIBLE_GROUPS: SettingsViewType[] = [
 // átomos renderizados em SettingsNotificationsLiveView/SettingsEvaluationView/SettingsCollaborationView,
 // já que a busca renderiza o átomo direto.
 export const LIVE_SETTINGS_ALLOWED_SEARCH_ENTRY_IDS: string[] = [
+  "evaluation.evaluationTimerMinutes",
   "evaluation.anonymous",
   "evaluation.feedbackVisibleToPublic",
   "evaluation.resultsVisibleToEvaluators",

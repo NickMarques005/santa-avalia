@@ -1,23 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import FormResponseRenderer from "@/features/form-engine/components/response/FormResponseRenderer";
-import { useFormBuilderTheme } from "@/features/form-builder/contexts/FormBuilderThemeContext";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { registerSnapshotRenderTarget } from "@/features/form-builder/helpers/snapshot/snapshotRenderTargetController";
 import type { FormHeader, FormSection } from "@/features/form/types/form.types";
+import type { FormThemeColor } from "@/features/form/types/form-theme.types";
 import styles from "./FormSnapshotRenderTarget.module.scss";
 
 const noop = () => {};
 
 // Teto de segurança pra espera de imagens (banner/avatar do header) antes da
 // captura — nunca deve travar o fluxo de publish/autosave que dispara o
-// snapshot; se alguma imagem não carregar a tempo, segue com o layout como
-// está (melhor um snapshot com uma imagem faltando do que nenhum snapshot).
+// snapshot; se alguma imagem não carregar a tempo, o alvo é marcado com
+// `data-images-incomplete` e a captura só vale se o form ainda não tem imagem.
 const IMAGE_LOAD_TIMEOUT_MS = 2500;
 
 interface SnapshotData {
   header?: FormHeader;
   sections: FormSection[];
+  themeColor: FormThemeColor;
 }
 
 /**
@@ -31,9 +32,9 @@ interface SnapshotData {
  * capturado mais baixo que o conteúdo real, cortado/esticado errado no
  * `cropToOutputAspectRatio` (captureFormSnapshot.helper.ts).
  */
-function waitForImagesToLoad(container: HTMLElement): Promise<void> {
+function waitForImagesToLoad(container: HTMLElement): Promise<boolean> {
   const images = Array.from(container.querySelectorAll("img"));
-  if (images.length === 0) return Promise.resolve();
+  const loaded = () => images.every((img) => img.complete && img.naturalWidth > 0);
 
   const pending = images
     .filter((img) => !img.complete)
@@ -45,19 +46,20 @@ function waitForImagesToLoad(container: HTMLElement): Promise<void> {
         }),
     );
 
-  if (pending.length === 0) return Promise.resolve();
+  if (pending.length === 0) return Promise.resolve(loaded());
 
   const timeout = new Promise<void>((resolve) => {
     setTimeout(resolve, IMAGE_LOAD_TIMEOUT_MS);
   });
 
-  return Promise.race([Promise.all(pending).then(() => {}), timeout]);
+  return Promise.race([Promise.all(pending), timeout]).then(loaded);
 }
 
 /**
  * Alvo real da captura de snapshot do form builder (ver
- * `captureFormSnapshot.helper.ts`). Fica sempre montado dentro de
- * `FormBuilderWorkspaceLayout`, mas SEM custo nenhum fora de uma captura:
+ * `captureFormSnapshot.helper.ts`). Fica montado no `RootLayout` (não no
+ * builder) pra captura seguir funcionando depois que o usuário sai do
+ * builder (checkpoint "leave", timers pendentes). SEM custo nenhum fora de uma captura:
  * não assina o store (nenhum `useFormBuilderStore(selector)`), só
  * renderiza a árvore pesada do `FormResponseRenderer` quando `data` é
  * populado imperativamente por `activateSnapshotRenderTarget`.
@@ -71,7 +73,6 @@ function waitForImagesToLoad(container: HTMLElement): Promise<void> {
 const FormSnapshotRenderTarget = () => {
   const [data, setData] = useState<SnapshotData | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const { theme } = useFormBuilderTheme();
 
   useEffect(() => {
     return registerSnapshotRenderTarget(
@@ -83,6 +84,7 @@ const FormSnapshotRenderTarget = () => {
           setData({
             header: state.formData?.header,
             sections: state.sections.sections,
+            themeColor: state.theme.color ?? "blue",
           });
 
           // Dois rAF: o 1º garante que o commit do React já pintou a nova
@@ -96,7 +98,11 @@ const FormSnapshotRenderTarget = () => {
                 resolve(null);
                 return;
               }
-              waitForImagesToLoad(node).then(() => resolve(node));
+              // Marca quando alguma imagem falhou/não carregou a tempo — quem captura decide (ver captureNow).
+              waitForImagesToLoad(node).then((ok) => {
+                node.toggleAttribute("data-images-incomplete", !ok);
+                resolve(node);
+              });
             });
           });
         }),
@@ -109,7 +115,7 @@ const FormSnapshotRenderTarget = () => {
   return (
     <div
       ref={containerRef}
-      className={clsx(styles.offscreenTarget, `theme-${theme.color}`)}
+      className={clsx(styles.offscreenTarget, `theme-${data.themeColor}`)}
       data-form-snapshot-target
     >
       <FormResponseRenderer
@@ -120,7 +126,7 @@ const FormSnapshotRenderTarget = () => {
         onClear={noop}
         readOnly
         showProgressBar={false}
-        themeColor={theme.color}
+        themeColor={data.themeColor}
       />
     </div>
   );

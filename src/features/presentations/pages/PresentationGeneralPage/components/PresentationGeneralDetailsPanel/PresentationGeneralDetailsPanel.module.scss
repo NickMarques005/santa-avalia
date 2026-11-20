@@ -1,32 +1,94 @@
-.description {
-  margin: 0;
-  font-size: 0.86rem;
-  color: #4b5563;
-  white-space: pre-line;
-}
-
-.details {
+// Moldura e linhas no padrão de EditBasicInfoSection (fieldRow + divisores de grupo).
+.fieldsList {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  margin: 0;
+  background: linear-gradient(135deg, #ffffff, #fafafa);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  border-radius: 10px;
+  overflow: hidden;
 }
 
-.row {
+.fieldRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.6rem 0.9rem;
+}
+
+.fieldLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.fullDescription {
+  max-height: 220px;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  @include thin-scrollbar;
+
+  &:focus-visible {
+    outline: 2px solid rgba(195, 20, 50, 0.35);
+    outline-offset: 2px;
+  }
+}
+
+.fieldValueEmpty {
+  font-size: 0.82rem;
+  color: #c4cad4;
+  font-style: italic;
+}
+
+.metaDivider {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #9ca3af;
+  letter-spacing: 0.2px;
+  background: #f9fafb;
+  border-top: 1px solid rgba(229, 231, 235, 0.7);
+  border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+}
+
+.metaRow {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  font-size: 0.86rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid rgba(229, 231, 235, 0.5);
 
-  dt {
-    color: #6b7280;
+  &:last-child {
+    border-bottom: none;
   }
+}
 
-  dd {
-    margin: 0;
-    font-weight: 500;
-    color: #1f2937;
-    text-align: right;
-  }
+.metaLabel {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.metaValue {
+  font-size: 0.8rem;
+  color: #6b7280;
+  text-align: right;
+  word-break: break-word;
+}
+
+.metaValueEmpty {
+  color: #a3aab3;
+  font-style: italic;
 }

@@ -2,6 +2,8 @@ import { FormThemeColor } from "@/features/form/types/form-theme.types";
 import { ScoringMode } from "@/features/form/types/form-scoring.types";
 import { SubmissionMode } from "@/features/form/types/form-settings.types";
 
+export type FormSessionOnExit = "ask" | "keep" | "close";
+
 /** Preferências globais do usuário para o Form Builder — auto-provisionadas com defaults no backend na primeira leitura. */
 export interface FormGlobalSettings {
   autoVersioningEnabled: boolean;
@@ -25,6 +27,8 @@ export interface FormGlobalSettings {
   defaultConfirmationMessage: string;
   /** Seed de `settings.notifications.notifyOnSubmission` em formulários novos. */
   defaultNotifyOnSubmission: boolean;
+  /** O que acontece com o form aberto ao sair do builder: perguntar no pill, manter o atalho ou fechar (após salvar). */
+  formSessionOnExit: FormSessionOnExit;
 }
 
 export type UpdateFormGlobalSettingsValues = Partial<FormGlobalSettings>;

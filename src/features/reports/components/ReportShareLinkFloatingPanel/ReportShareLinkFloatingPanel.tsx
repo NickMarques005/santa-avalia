@@ -16,6 +16,10 @@ import useRevokeReportShareLink from "@/features/reports/services/useRevokeRepor
 // Validade do magic link (RDN Relatórios §10): default 7 dias, máximo 30.
 const EXPIRY_OPTIONS_DAYS = [7, 14, 30] as const;
 const DEFAULT_EXPIRY_DAYS = 7;
+// Cada abertura do link conta um acesso (download); ao atingir o limite o link expira. `null` = sem limite.
+const ACCESS_LIMIT_OPTIONS = [null, 1, 10, 50] as const;
+const accessLimitLabel = (limit: number | null) =>
+  limit === null ? "Sem limite" : `${limit} ${limit === 1 ? "acesso" : "acessos"}`;
 
 export interface ReportShareLinkFloatingPanelProps {
   isOpen: boolean;
@@ -34,6 +38,7 @@ const PanelBody: React.FC<PanelBodyProps> = ({ onClose, reportId, reportTitle, o
   const { success, error } = useRequestToast();
   const { copy, copied } = useCopyToClipboard();
   const [expiresInDays, setExpiresInDays] = useState<number>(DEFAULT_EXPIRY_DAYS);
+  const [maxAccesses, setMaxAccesses] = useState<number | null>(null);
   const [created, setCreated] = useState<CreateReportShareLinkResponse | null>(null);
 
   const { mutate: createLink, isPending: isCreating } = useCreateReportShareLink({
@@ -95,7 +100,13 @@ const PanelBody: React.FC<PanelBodyProps> = ({ onClose, reportId, reportTitle, o
           <>
             <p className={styles.text}>
               Qualquer pessoa com este link pode baixar o relatório, sem precisar de login, até{" "}
-              <strong>{formatFullDateTime(created.share.expiresAt)}</strong>.
+              <strong>{formatFullDateTime(created.share.expiresAt)}</strong>
+              {created.share.maxAccesses ? (
+                <>
+                  {" "}ou até <strong>{accessLimitLabel(created.share.maxAccesses)}</strong>, o que vier primeiro
+                </>
+              ) : null}
+              .
             </p>
 
             <div className={styles.linkRow}>
@@ -161,6 +172,24 @@ const PanelBody: React.FC<PanelBodyProps> = ({ onClose, reportId, reportTitle, o
               </div>
             </div>
 
+            <div className={styles.field}>
+              <span className={styles.caption}>Limite de acessos</span>
+              <div className={styles.chips} role="radiogroup" aria-label="Limite de acessos">
+                {ACCESS_LIMIT_OPTIONS.map((limit) => (
+                  <button
+                    key={limit ?? "none"}
+                    type="button"
+                    role="radio"
+                    aria-checked={maxAccesses === limit}
+                    className={clsx(styles.chip, maxAccesses === limit && styles.chipActive)}
+                    onClick={() => setMaxAccesses(limit)}
+                  >
+                    {accessLimitLabel(limit)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div className={styles.actions}>
               <Button scheme="neutral" variant="ghost" onClick={onClose} disabled={isCreating}>
                 Cancelar
@@ -171,7 +200,7 @@ const PanelBody: React.FC<PanelBodyProps> = ({ onClose, reportId, reportTitle, o
                 leftIcon={LuLink}
                 loading={isCreating}
                 disabled={!reportId}
-                onClick={() => reportId && createLink({ reportId, expiresInDays })}
+                onClick={() => reportId && createLink({ reportId, expiresInDays, maxAccesses: maxAccesses ?? undefined })}
               >
                 Gerar link
               </Button>

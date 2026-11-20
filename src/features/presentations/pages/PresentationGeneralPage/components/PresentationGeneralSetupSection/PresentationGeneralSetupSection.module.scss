@@ -1,6 +1,7 @@
 $brand: #c93645;
 
 .setup {
+  container: presentation-setup / inline-size;
   flex-direction: row;
   gap: 1.5rem;
   padding: 1.5rem;
@@ -169,19 +170,33 @@ $brand: #c93645;
   width: 38%;
   max-width: 360px;
   min-height: 220px;
-  color: rgba(201, 54, 69, 0.55);
-  background: linear-gradient(150deg, #fdf1f2 0%, #f8d9dd 100%);
+}
+
+.artFrame {
+  width: 100%;
+  overflow: hidden;
   border-radius: 14px;
+  line-height: 0;
+
+  img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    user-select: none;
+  }
+}
+
+// Abaixo de 500px a ilustração fica espremida e não acrescenta nada; a checklist ocupa tudo.
+@container presentation-setup (max-width: 500px) {
+  .art {
+    display: none;
+  }
 }
 
 @include is-mobile-large-down {
   .setup {
     flex-direction: column;
     padding: 1.1rem;
-  }
-
-  .art {
-    display: none;
   }
 
   .step {

@@ -5,7 +5,7 @@ import styles from "./RecentlyEditedEventSection.module.scss";
 import EditedEventCard from "./components/EditedEventCard";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import { RecentlyEditedEventItem } from "@/features/events/types/event.item.types";
-import { useRecentlyEditedEvents } from "./hooks/useRecentlyEditedEvents";
+import { useRecentlyEditedEvents } from "@/features/home/services/homeInsights.api";
 
 interface RecentlyEditedEventsSectionProps {
     onEventClick?: (eventId: string) => void;
@@ -16,7 +16,7 @@ const RecentlyEditedEventsSection: React.FC<RecentlyEditedEventsSectionProps> = 
     onEventClick,
     onViewAll,
 }) => {
-    const { events, isLoading } = useRecentlyEditedEvents();
+    const { data: events = [], isLoading } = useRecentlyEditedEvents();
 
     return (
         <HomeCardSection
@@ -40,6 +40,7 @@ const RecentlyEditedEventsSection: React.FC<RecentlyEditedEventsSectionProps> = 
                         <EditedEventCard event={event} onClick={onEventClick} />
                     )}
                     minCardWidth={200}
+                    className={styles.eventsGrid}
                     maxColumns={3}
                     gap={12}
                     cardAspectRatio={null}

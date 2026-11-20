@@ -41,7 +41,7 @@ export default function SessionExpiredModal({ onStay }: SessionExpiredModalProps
         <div className={styles.actions}>
           <ButtonLink
             ref={signInRef}
-            href={buildAuthAppUrl(AuthPaths.SIGNIN)}
+            href={buildAuthAppUrl(`${AuthPaths.SIGNIN}?redirect=${encodeURIComponent(window.location.href)}`)}
             size="lg"
             radius="rounded"
             width="100%"

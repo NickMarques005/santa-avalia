@@ -7,7 +7,6 @@ export const useFormSelectionToImportPanel = () => {
   const { state, actions } = useBuilderFormSelection();
 
   const openFormSelectionPanel = useCallback(() => {
-    console.log("[FormToolbar] Abrindo painel de importação de questões");
     actions.openPanel();
   }, [actions]);
 

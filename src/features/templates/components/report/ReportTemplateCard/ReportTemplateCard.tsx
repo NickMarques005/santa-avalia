@@ -8,7 +8,7 @@ import CustomBadge from "@/shared/components/primitives/badge/CustomBadge";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import { REPORT_FORMAT_OPTIONS } from "@/features/reports/components/GenerateReportFloatingPanel/constants/generateReportPanel.constants";
-import { REPORT_BLOCK_CATALOG } from "@/features/reports/constants/reportBlockCatalog";
+import { useReportTypeDefinition } from "@/features/reports/services/useReportCatalog.api";
 import TemplateBadge from "@/features/templates/components/TemplateBadge";
 import { getTemplateVisibilityBadgeProps } from "@/features/templates/constants/templateVisibility.config";
 import { ReportTemplateCardProps } from "./types";
@@ -29,7 +29,7 @@ const ReportTemplateCard: React.FC<ReportTemplateCardProps> = ({
   const FormatIcon = format?.icon;
   const visibility = getTemplateVisibilityBadgeProps(template.visibility);
 
-  const totalBlocks = REPORT_BLOCK_CATALOG[template.reportType].length;
+  const totalBlocks = useReportTypeDefinition(template.context ?? "event", template.reportType)?.blocks.length ?? 0;
   const blocksLabel =
     template.blocks === undefined
       ? "Todas as peças"

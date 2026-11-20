@@ -18,6 +18,7 @@ import { useEventTaskBehavior } from "./hooks/useEventTaskBehavior";
 import { useEventTaskControls } from "./hooks/useEventTaskControls";
 import { useEventTaskActions } from "./hooks/useEventTaskActions";
 import type { ManualTask } from "@/features/tasks/types/task.types";
+import { useOpenTaskFromQueryParam } from "@/features/tasks/hooks/useOpenTaskFromQueryParam";
 import { LuPlus } from "react-icons/lu";
 import EventMainTasksSection from "./components/EventMainTasksSection/EventMainTasksSection";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
@@ -61,6 +62,9 @@ const EditEventTasksPageContent: React.FC<{ eventId: string | null }> = ({ event
   const { open: openCreate } = useCreateEventTask();
   const { open: openEdit } = useEditTask();
   const { open: openDetails, close: closeDetails } = useTaskDetails();
+
+  // Abre a sidebar direto quando a página vem com ?taskId= (ex.: clique numa atividade de tarefa).
+  useOpenTaskFromQueryParam(openDetails);
 
   const handleTaskClick = (task: ManualTask) => {
     openDetails(task);

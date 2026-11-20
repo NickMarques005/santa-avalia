@@ -1,0 +1,18 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+// Encerrado: o bloco do tempo fica verde (tempo usado). O --timer-accent pinta rótulo e barra do painel base;
+// a classe dobrada ganha do .timerSection sem depender da ordem dos estilos.
+.timerSectionFinished.timerSectionFinished {
+  --timer-accent: #16a34a;
+
+  border-color: #bbf7d0;
+  background: linear-gradient(160deg, #f0fdf4 0%, #fff 65%);
+}
+
+.progressFillFinished.progressFillFinished {
+  background: #16a34a;
+}

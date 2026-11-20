@@ -72,6 +72,7 @@ export const eventEvaluationSettingsSchema = z.object({
   outlierThresholdPoints: z.number().positive().nullable().optional(),
   resultsVisibleToEvaluators: z.boolean().optional(),
   resultMaxScore: z.union([z.literal(10), z.literal(100)]).nullable().optional(),
+  evaluationTimerMinutes: z.number().int().min(1).max(180).nullable().optional(),
 });
 
 export const eventSubmissionSettingsSchema = z.object({

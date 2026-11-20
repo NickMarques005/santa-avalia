@@ -1,0 +1,55 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  // Dentro da caixa com rolagem os cards (overflow: hidden) encolheriam; mantêm a altura e a caixa rola.
+  > * {
+    flex-shrink: 0;
+  }
+  transition: opacity 0.15s ease;
+
+  &[aria-busy="true"] {
+    opacity: 0.55;
+  }
+}
+
+.extra {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bar {
+  width: 72px;
+}
+
+.count {
+  min-width: 2.2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  margin: 0;
+  padding: 0.8rem 0.25rem;
+  font-size: 0.8rem;
+  color: #7d828b;
+}
+
+@include is-mobile-large-down {
+  .bar {
+    display: none;
+  }
+}
+
+// Caixa da lista: altura mínima pequena e teto de 500px; passou disso, rola por dentro (o pager fica fora, embaixo).
+.scroll {
+  min-height: 300px;
+  max-height: 500px;
+  overflow-y: auto;
+  @include thin-scrollbar;
+}

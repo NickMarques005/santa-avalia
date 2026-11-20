@@ -18,32 +18,33 @@ const PresentationRevisionBanner: React.FC<PresentationRevisionBannerProps> = ({
 
   return (
     <div className={className}>
+      {/* O botão fica dentro da própria mensagem (actions), sem ocupar uma linha só para ele. */}
       {isRevising ? (
-        <>
-          <InfoMessage
-            dismissible={false}
-            variant="default"
-            title="Revisando a avaliação"
-            description="As alterações só valem quando você enviar de novo. Até lá, a nota enviada continua valendo — se cancelar, nada muda."
-            compact
-          />
-          <Button variant="outline" scheme="neutral" size="sm" leftIcon={LuX} onClick={cancelRevision}>
-            Cancelar revisão
-          </Button>
-        </>
+        <InfoMessage
+          dismissible={false}
+          variant="default"
+          title="Revisando a avaliação"
+          description="As alterações só valem quando você enviar de novo. Até lá, a nota enviada continua valendo — se cancelar, nada muda."
+          compact
+          actions={
+            <Button variant="outline" scheme="neutral" size="sm" leftIcon={LuX} onClick={cancelRevision}>
+              Cancelar revisão
+            </Button>
+          }
+        />
       ) : (
-        <>
-          <InfoMessage
-            dismissible={false}
-            variant="success"
-            title="Avaliação enviada"
-            description="Você pode revisar e reenviar até a apresentação encerrar."
-            compact
-          />
-          <Button variant="outline" scheme="primary" size="sm" leftIcon={LuPencilLine} onClick={startRevision}>
-            Revisar avaliação
-          </Button>
-        </>
+        <InfoMessage
+          dismissible={false}
+          variant="success"
+          title="Avaliação enviada"
+          description="Você pode revisar e reenviar até a apresentação encerrar."
+          compact
+          actions={
+            <Button variant="outline" scheme="success" size="sm" leftIcon={LuPencilLine} onClick={startRevision}>
+              Revisar avaliação
+            </Button>
+          }
+        />
       )}
     </div>
   );

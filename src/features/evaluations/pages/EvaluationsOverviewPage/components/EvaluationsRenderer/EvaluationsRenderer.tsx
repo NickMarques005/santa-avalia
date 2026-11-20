@@ -15,7 +15,6 @@ interface EvaluationsRendererProps {
   totalPages: number;
   onPageChange: (page: number) => void;
   onEvaluationClick?: (evaluation: BaseEvaluationItem) => void;
-  onExportOne?: (evaluation: BaseEvaluationItem) => void;
 }
 
 const EvaluationsRenderer = ({
@@ -27,7 +26,6 @@ const EvaluationsRenderer = ({
   totalPages,
   onPageChange,
   onEvaluationClick,
-  onExportOne,
 }: EvaluationsRendererProps) => {
   const emptyComponent = (
     <EmptyStateFallback
@@ -52,7 +50,6 @@ const EvaluationsRenderer = ({
   const cardProps = (evaluation: BaseEvaluationItem) => ({
     evaluation,
     onClick: onEvaluationClick,
-    onExportOne,
   });
 
   if (view === "list") {

@@ -3,7 +3,8 @@ import { LuCircleCheck, LuFileText } from "react-icons/lu";
 import styles from "./ReportInfoCard.module.scss";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import { formatScheduledDateTime } from "@/shared/utils/date/formatDate";
-import { REPORT_BLOCK_CATALOG } from "@/features/reports/constants/reportBlockCatalog";
+import { useReportTypeDefinition } from "@/features/reports/services/useReportCatalog.api";
+import { getReportOriginInfo, reportContextOf } from "@/features/reports/constants/reportContext.constants";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import { REPORT_TYPE_MANDATORY_CONTENT } from "@/features/reports/constants/reportTypeVisuals";
 import { formatReportFileSize } from "@/features/reports/helpers/formatReportFileSize";
@@ -23,13 +24,15 @@ interface ReportInfoCardProps {
 
 const ReportInfoCard: React.FC<ReportInfoCardProps> = ({ report }) => {
   const subject = getReportSubject(report);
+  const originInfo = getReportOriginInfo(report);
+  const definition = useReportTypeDefinition(reportContextOf(report), report.type);
   const origin = REPORT_ORIGIN_BADGE[getReportOrigin(report)];
 
   const details: { label: string; value: string }[] = [
     { label: "Tipo", value: TYPE_CONFIG[report.type].label },
     { label: "Formato", value: REPORT_FORMAT_CONFIG[report.format].label },
-    { label: "Evento", value: report.eventName ?? EMPTY },
-    ...(subject ? [{ label: report.type === "comparative" ? "Disciplina" : "Assunto", value: subject.label }] : []),
+    { label: originInfo.label, value: originInfo.name ?? EMPTY },
+    ...(subject ? [{ label: report.type === "project" || report.type === "evaluation" ? "Assunto" : "Disciplina", value: subject.label }] : []),
     { label: "Origem", value: origin.label },
     { label: "Criado por", value: report.createdByName ?? EMPTY },
     { label: "Criado em", value: formatDateTime(report.createdAt) },
@@ -38,7 +41,7 @@ const ReportInfoCard: React.FC<ReportInfoCardProps> = ({ report }) => {
   ];
 
   // Peças opcionais escolhidas na geração (com o parâmetro, ex.: "Top 5") — o conteúdo mandatório do tipo vem sempre.
-  const catalog = REPORT_BLOCK_CATALOG[report.type];
+  const catalog = definition?.blocks ?? [];
   const contentItems = [
     REPORT_TYPE_MANDATORY_CONTENT[report.type],
     ...(report.blocks ?? []).map((id) => {

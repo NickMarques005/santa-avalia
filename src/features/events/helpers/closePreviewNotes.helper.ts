@@ -1,6 +1,5 @@
 import type { EventClosePreview } from "@/features/events/types/event.lifecycle.types";
-
-const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+import { formatCount } from "@/shared/utils/string/pluralize";
 
 // Frases do diálogo "Encerrar evento" a partir do `close-preview` (Fase 5). Só descreve o que o encerramento FAZ — as
 // avaliações abertas têm resumo próprio (`LivePendingEvaluationsSummary`). A última frase vale sempre: avisa que o
@@ -23,12 +22,12 @@ export const buildClosePreviewNotes = (preview: EventClosePreview): string[] => 
 
   if (preview.formsToClose > 0) {
     notes.push(
-      `${plural(preview.formsToClose, "formulário publicado será encerrado", "formulários publicados serão encerrados")}.`,
+      `${formatCount(preview.formsToClose, "formulário publicado será encerrado", "formulários publicados serão encerrados")}.`,
     );
   }
   if (preview.onCompleteReports > 0) {
     notes.push(
-      `${plural(preview.onCompleteReports, "relatório automático será gerado", "relatórios automáticos serão gerados")} com o resultado final.`,
+      `${formatCount(preview.onCompleteReports, "relatório automático será gerado", "relatórios automáticos serão gerados")} com o resultado final.`,
     );
   }
 

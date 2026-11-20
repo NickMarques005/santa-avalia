@@ -22,6 +22,9 @@ export const PREVIEW_BLOCK_KIND: Record<string, PreviewWidgetKind> = {
   std_deviation: "chip",
   outliers: "chip",
   event_average_comparison: "chip",
+  presentation_average_comparison: "chip",
+  form_grades: "table",
+  evaluation_time: "chip",
   attention_flag: "chip",
   score_chart: "columns",
   project_ranking: "table",
@@ -92,6 +95,11 @@ export const PREVIEW_TABLES: Record<string, PreviewRow[]> = {
     { label: "Projeto Exemplo B · Metodologia", value: "85%" },
     { label: "Projeto Exemplo C · Metodologia", value: "78%" },
   ],
+  form_grades: [
+    { label: "Banca · peso 60%", value: "5,4" },
+    { label: "Pôster · peso 40%", value: "3,2" },
+    { label: "Nota final", value: "8,6" },
+  ],
   top_n_highlight: [
     { label: "1º Projeto Exemplo A", value: "9,1" },
     { label: "2º Projeto Exemplo B", value: "8,7" },
@@ -127,6 +135,8 @@ export const PREVIEW_CHIPS: Record<string, { text: string; tone: "neutral" | "wa
   std_deviation: { text: "Desvio padrão entre avaliadores: 0,42", tone: "neutral" },
   outliers: { text: "1 avaliação destoante identificada", tone: "warning" },
   event_average_comparison: { text: "+0,6 acima da média do evento", tone: "neutral" },
+  presentation_average_comparison: { text: "+0,6 acima da média da apresentação", tone: "neutral" },
+  evaluation_time: { text: "Tempo médio por avaliação: 9min 40s", tone: "neutral" },
   attention_flag: { text: "Nota abaixo da média configurada do formulário", tone: "warning" },
 };
 

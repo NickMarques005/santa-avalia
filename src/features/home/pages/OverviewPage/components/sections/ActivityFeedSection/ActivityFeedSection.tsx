@@ -1,5 +1,7 @@
 import React from "react";
-import { LuActivity } from "react-icons/lu";
+import { LuActivity, LuArrowRight } from "react-icons/lu";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import HomeCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import ActivityFeedCard, {
   ActivityFeedItem,
@@ -21,9 +23,10 @@ const ActivityFeedSection: React.FC<ActivityFeedSectionProps> = ({ items }) => {
         title: "Atividades Recentes",
         subtitle: "Últimas ações no sistema",
         actionSlot: (
-          <a className={styles.viewAllLink} href={""}>
+          <ButtonLink to={CompleteDesktopPaths.ACTIVITIES_MY_ACTIVITIES} variant="outline" scheme="neutral" size="sm">
             Ver todas
-          </a>
+            <LuArrowRight size={13} />
+          </ButtonLink>
         ),
       }}
       className={styles.card}

@@ -1,6 +1,10 @@
 import images from "@/shared/utils/ui/images/images";
 import { WelcomeHeroSlide, WelcomeFeatureSlide, WelcomeSlide } from "../types";
 import { UserRole } from "@/shared/types/auth/userRole.types";
+import { userHasPermissionBasedOnRole } from "@/shared/utils/permissions/userPermissions";
+import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
+import { CompleteAppPaths } from "@/shared/constants/paths/app/appPaths";
+import { helpRootPath } from "@/shared/constants/paths/main/helpPaths";
 
 export const WELCOME_POPUP_KEY = "welcome_v1";
 export const WELCOME_POPUP_VERSION = 1;
@@ -20,16 +24,22 @@ const SLIDE_WELCOME: WelcomeHeroSlide = {
     "Gerencie eventos acadêmicos do início ao fim — de feiras de ciências a bancas de TCC. Crie projetos, configure avaliações colaborativas e acompanhe os resultados em um único lugar.",
 };
 
-// Slide role: Avaliador
+// Funcionalidade: avaliar (ACCESS_EVALUATION_PAGE)
 
-const SLIDE_ROLE_AVALIADOR: WelcomeFeatureSlide = {
-  key: "role_avaliador",
+const SLIDE_FEATURE_EVALUATE: WelcomeFeatureSlide = {
+  key: "feature_evaluate",
+  permission: "ACCESS_EVALUATION_PAGE",
   layout: "feature",
   backgroundGradient:
     "linear-gradient(145deg, #2e1a1e 0%, #381b4e 50%, #3847b6 100%)",
-  title: "Seu papel como avaliador",
+  backgroundImage: onboarding.feature_evaluate_section_illustration,
+  title: "Avaliações práticas e organizadas",
   description:
-    "No Santa Avalia, você será designado para avaliar projetos em eventos e apresentações de forma prática e organizada. Sua contribuição é essencial para o sucesso acadêmico!",
+    "Quando for designado para avaliar projetos em eventos e apresentações, você encontra tudo em um só lugar: a agenda, os formulários com os critérios do evento e o histórico das suas avaliações.",
+  cta: {
+    label: "Ver minhas avaliações",
+    to: CompleteDesktopPaths.WORKSPACE_MY_EVALUATIONS,
+  },
   featureLayout: "list",
   features: [
     {
@@ -59,16 +69,22 @@ const SLIDE_ROLE_AVALIADOR: WelcomeFeatureSlide = {
   ],
 };
 
-// Slide role: Gerente
+// Funcionalidade: organizar eventos (CREATE_EVENT)
 
-const SLIDE_ROLE_GERENTE: WelcomeFeatureSlide = {
-  key: "role_gerente",
+const SLIDE_FEATURE_MANAGE_EVENTS: WelcomeFeatureSlide = {
+  key: "feature_manage_events",
+  permission: "CREATE_EVENT",
   layout: "feature",
   backgroundGradient:
     "linear-gradient(145deg, #2e1a1e 0%, #381b4e 50%, #3847b6 100%)",
+  backgroundImage: onboarding.feature_manage_events_section_illustration,
   title: "Do evento ao relatório, sem fricção",
   description:
     "Crie o evento, cadastre os projetos dos alunos, monte formulários de avaliação com critérios e pesos customizados, avalie em tempo real e veja os insights consolidados no relatório final.",
+  cta: {
+    label: "Ir para meus eventos",
+    to: CompleteDesktopPaths.WORKSPACE_MY_EVENTS,
+  },
   featureLayout: "grid",
   features: [
     {
@@ -89,16 +105,19 @@ const SLIDE_ROLE_GERENTE: WelcomeFeatureSlide = {
   ],
 };
 
-// Slide role: Administrador
+// Funcionalidade: painel do admin (ACCESS_ADMIN_PANEL)
 
-const SLIDE_ROLE_ADMIN: WelcomeFeatureSlide = {
-  key: "role_admin",
+const SLIDE_FEATURE_ADMIN_PANEL: WelcomeFeatureSlide = {
+  key: "feature_admin_panel",
+  permission: "ACCESS_ADMIN_PANEL",
   layout: "feature",
   backgroundGradient:
-    "linear-gradient(145deg, #1a1a2e 0%, #2d1b4e 50%, #1a0a3e 100%)",
+    "linear-gradient(145deg, #2e1a1e 0%, #4a1b4e 50%, #7a35c2 100%)",
+  backgroundImage: onboarding.feature_admin_panel_section_illustration,
   title: "Visão completa. Controle total.",
   description:
-    "Como administrador, você tem o controle central da plataforma. Gerencie usuários, eventos e o sistema com segurança, transparência e eficiência.",
+    "O painel do admin é o controle central da plataforma: gerencie usuários, eventos e o sistema com segurança, transparência e eficiência.",
+  cta: { label: "Abrir painel do admin", to: CompleteAppPaths.ADMIN },
   featureLayout: "list",
   features: [
     {
@@ -150,10 +169,12 @@ const SLIDE_SUPPORT: WelcomeFeatureSlide = {
   key: "support",
   layout: "feature",
   backgroundGradient:
-    "linear-gradient(145deg, #1a0a2e 0%, #2d1040 50%, #0f172a 100%)",
+    "linear-gradient(145deg, #1e1a2e 0%, #1b3550 50%, #2f86b8 100%)",
+  backgroundImage: onboarding.feature_document_support_section_illustration,
   title: "Documentação e suporte",
   description:
     "Acesse guias detalhados e nossa base de conhecimento a qualquer momento pelo menu de ajuda. Em caso de dúvidas ou problemas, nossa equipe de suporte está disponível para ajudar.",
+  cta: { label: "Central de ajuda", to: helpRootPath() },
   featureLayout: "grid",
   features: [
     {
@@ -181,22 +202,30 @@ const SLIDE_SUPPORT: WelcomeFeatureSlide = {
   ],
 };
 
-// Slides por cargo
+// Ordem fixa; cada slide de funcionalidade só aparece para quem tem a permissão.
+
+const SLIDES: WelcomeSlide[] = [
+  SLIDE_WELCOME,
+  SLIDE_FEATURE_EVALUATE,
+  SLIDE_FEATURE_MANAGE_EVENTS,
+  SLIDE_FEATURE_ADMIN_PANEL,
+  SLIDE_SUPPORT,
+];
 
 export function getSlidesForRole(role: UserRole): WelcomeSlide[] {
-  switch (role) {
-    case "avaliador":
-      return [SLIDE_WELCOME, SLIDE_ROLE_AVALIADOR, SLIDE_SUPPORT];
-    case "gerente":
-      return [SLIDE_WELCOME, SLIDE_ROLE_GERENTE, SLIDE_SUPPORT];
-    case "administrador":
-      return [
-        SLIDE_WELCOME,
-        SLIDE_ROLE_GERENTE,
-        SLIDE_ROLE_ADMIN,
-        SLIDE_SUPPORT,
-      ];
-    default:
-      return [SLIDE_WELCOME, SLIDE_SUPPORT];
-  }
+  return SLIDES.filter(
+    (slide) =>
+      !slide.permission || userHasPermissionBasedOnRole(role, slide.permission),
+  );
+}
+
+/** Funcionalidades que o cargo novo liberou e o anterior não tinha (popup "Seu cargo mudou"). */
+export function getUnlockedFeatureSlides(previous: UserRole, next: UserRole): WelcomeFeatureSlide[] {
+  return SLIDES.filter(
+    (slide): slide is WelcomeFeatureSlide =>
+      slide.layout === "feature" &&
+      !!slide.permission &&
+      userHasPermissionBasedOnRole(next, slide.permission) &&
+      !userHasPermissionBasedOnRole(previous, slide.permission),
+  );
 }

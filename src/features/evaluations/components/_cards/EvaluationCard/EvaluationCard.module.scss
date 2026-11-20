@@ -541,20 +541,30 @@ $card-hover-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 2
 }
 
 // ---------- Lista ----------
+// A largura útil depende da sidebar/painéis ao lado, então o layout segue a largura do próprio card
+// (container query). Do largo ao estreito: colunas lado a lado → form sob o título → empilhado
+// estilo card mobile (status sob o form, sem CTA: o card inteiro abre a avaliação).
 
 .listCard {
-    display: flex;
+    container: evaluation-list-card / inline-size;
+}
+
+.listGrid {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1.2fr) minmax(0, 1fr) minmax(150px, 200px) 58px 112px auto;
+    grid-template-areas: "thumb main form status ring cta menu";
     align-items: center;
-    gap: 16px;
+    column-gap: 16px;
+    row-gap: 4px;
     padding: 8px 12px 8px 8px;
     min-height: 88px;
 }
 
 .listThumb {
+    grid-area: thumb;
     position: relative;
-    width: 120px;
+    width: 100%;
     height: 72px;
-    flex-shrink: 0;
     border-radius: 10px;
     overflow: hidden;
 
@@ -565,10 +575,10 @@ $card-hover-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 2
 }
 
 .listMain {
+    grid-area: main;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    flex: 1 1 220px;
     min-width: 0;
 }
 
@@ -591,30 +601,30 @@ $card-hover-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 2
 }
 
 .listForm {
+    grid-area: form;
     flex-direction: column;
     justify-content: center;
     gap: 6px;
-    flex: 1 1 220px;
 }
 
 .listStatus {
+    grid-area: status;
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
     gap: 6px;
-    flex: 0 0 180px;
 
     .meta {
+        display: block;
+        max-width: 100%;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-width: 100%;
-        display: block;
     }
 }
 
 .listRing {
-    flex-shrink: 0;
+    grid-area: ring;
 
     .ring {
         box-shadow: 0 0 0 1px #eef0f3, 0 2px 6px rgba(15, 23, 42, 0.06);
@@ -622,34 +632,190 @@ $card-hover-shadow: 0 8px 28px rgba(182, 73, 73, 0.2), 0 2px 8px rgba(200, 20, 2
 }
 
 .listCta {
+    grid-area: cta;
     display: flex;
     justify-content: center;
-    flex: 0 0 120px;
 }
 
-@include is-laptop-down {
+.listMenu {
+    grid-area: menu;
+}
+
+// Médio: o form desce para baixo do título (sem divisória); o avaliador sai.
+@container evaluation-list-card (max-width: 1000px) {
+    .listGrid {
+        grid-template-columns: 120px minmax(0, 1fr) minmax(140px, 180px) 58px 112px auto;
+        grid-template-areas:
+            "thumb main status ring cta menu"
+            "thumb form status ring cta menu";
+    }
+
+    .listThumb,
+    .listStatus,
+    .listRing,
+    .listCta,
+    .listMenu {
+        grid-row: 1 / span 2;
+    }
+
+    .listMain {
+        align-self: end;
+    }
+
     .listForm {
-        display: none;
+        align-self: start;
+        padding-left: 0;
+        border-left: 0;
+
+        .evaluatorRow {
+            display: none;
+        }
     }
 }
 
-@include is-tablet-down {
+// Estreito: empilhado como o card mobile — título, form e status numa coluna; nota à direita.
+@container evaluation-list-card (max-width: 720px) {
+    .listGrid {
+        grid-template-columns: 96px minmax(0, 1fr) auto auto;
+        grid-template-areas:
+            "thumb main ring menu"
+            "thumb form ring menu"
+            "thumb status ring menu";
+        column-gap: 12px;
+        padding: 8px;
+    }
+
+    .listThumb,
+    .listRing,
+    .listMenu {
+        grid-row: 1 / span 3;
+    }
+
+    .listThumb {
+        align-self: stretch;
+        height: auto;
+        min-height: 80px;
+    }
+
+    .listStatus {
+        grid-row: status;
+        align-self: center;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 2px;
+    }
+
+    .listMenu {
+        align-self: start;
+    }
+
     .listCta {
         display: none;
     }
 }
 
-@include is-mobile-large-down {
-    .listCard {
-        gap: 12px;
+// Mínimo (celular): duas faixas. Em cima capa quadrada + evento/título (até 2 linhas) + menu;
+// embaixo, em largura cheia, form e status, com o anel à direita.
+@container evaluation-list-card (max-width: 460px) {
+    .listGrid {
+        grid-template-columns: 56px minmax(0, 1fr) auto;
+        grid-template-areas:
+            "thumb main menu"
+            "form form ring"
+            "status status ring";
+        column-gap: 12px;
+        row-gap: 6px;
+        padding: 10px 8px 10px 10px;
+        min-height: 0;
     }
 
     .listThumb {
-        width: 72px;
-        height: 64px;
+        grid-row: thumb;
+        align-self: start;
+        width: 56px;
+        height: 56px;
+        min-height: 0;
+
+        .fallbackStars {
+            gap: 2px;
+            font-size: 4.5px;
+        }
+    }
+
+    .listMain {
+        align-self: center;
+        gap: 3px;
+    }
+
+    .listTitle {
+        font-size: 0.95rem;
+        line-height: 1.3;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow-wrap: anywhere;
+    }
+
+    .listMenu {
+        grid-row: menu;
+        align-self: start;
+        margin: -4px -2px 0 0;
+    }
+
+    .listForm {
+        margin-top: 4px;
+        padding-top: 10px;
+        border-top: 1px solid #f1f2f4;
     }
 
     .listStatus {
+        min-width: 0;
+
+        .pill {
+            flex-shrink: 0;
+        }
+
+        .meta {
+            flex: 1;
+        }
+    }
+
+    // A divisória continua por baixo do gap até a borda, sem quebrar na coluna do anel.
+    .listRing {
+        grid-row: ring;
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        margin: 4px 0 0 -12px;
+        padding: 10px 0 0 12px;
+        border-top: 1px solid #f1f2f4;
+
+        .ring {
+            width: 46px;
+            height: 46px;
+
+            .ringSvg {
+                inset: 4px;
+                width: 38px;
+                height: 38px;
+            }
+        }
+
+        .ringLabel {
+            font-size: 0.7rem;
+        }
+
+        .ringGrade .ringLabel {
+            font-size: 0.82rem;
+        }
+    }
+
+    .formChip {
         display: none;
     }
 }

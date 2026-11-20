@@ -5,20 +5,23 @@ import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useMyFormsService } from "@/features/form/hooks/useMyFormsService";
 import { useDeleteMyForm } from "@/features/form/services/useDeleteMyForm.api";
 import { useArchiveMyForm } from "@/features/form/services/useArchiveMyForm.api";
-import type { MyFormScope } from "@/features/form/types/form.item.types";
+import { useRestoreMyForm } from "@/features/form/services/useRestoreMyForm.api";
+import { useRestoreEventForm } from "@/features/form/services/useRestoreEventForm.api";
+import { isProjectFormItem, type FormOverviewItem, type MyFormScope } from "@/features/form/types/form.item.types";
 import type { FormStatusFilterValue } from "@/features/form/constants/formOverview.constants";
 
 interface UseOverviewFormBehaviorOptions {
   scope: MyFormScope;
   sort: string;
   status: FormStatusFilterValue;
+  editingNow?: boolean;
 }
 
 function extractErrorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;
 }
 
-export function useOverviewFormBehavior({ scope, sort, status }: UseOverviewFormBehaviorOptions) {
+export function useOverviewFormBehavior({ scope, sort, status, editingNow }: UseOverviewFormBehaviorOptions) {
   const { success, error } = useRequestToast();
   const { search, debouncedSearch, onSearchChange, clearSearch } = useSearchInput();
 
@@ -37,6 +40,7 @@ export function useOverviewFormBehavior({ scope, sort, status }: UseOverviewForm
     sort,
     search: debouncedSearch,
     status: status === "all" ? undefined : status,
+    editingNow,
   });
 
   const deleteMutation = useDeleteMyForm();
@@ -66,6 +70,27 @@ export function useOverviewFormBehavior({ scope, sort, status }: UseOverviewForm
     [archiveMutation, success, error],
   );
 
+  const restoreMyMutation = useRestoreMyForm();
+  const restoreEventMutation = useRestoreEventForm();
+
+  // Form de evento vai pela rota do evento (exige gerenciar recursos e evento aberto).
+  const restoreItem = useCallback(
+    async (item: FormOverviewItem) => {
+      try {
+        if (isProjectFormItem(item)) {
+          await restoreEventMutation.mutateAsync({ eventId: item.eventId, formId: item.id });
+          refetch();
+        } else {
+          await restoreMyMutation.mutateAsync({ formId: item.id });
+        }
+        success("O formulário voltou como rascunho", "Formulário restaurado");
+      } catch (e) {
+        error(extractErrorMessage(e, "Não foi possível restaurar o formulário."));
+      }
+    },
+    [restoreMyMutation, restoreEventMutation, refetch, success, error],
+  );
+
   return {
     items,
     counts,
@@ -84,6 +109,7 @@ export function useOverviewFormBehavior({ scope, sort, status }: UseOverviewForm
     refresh: refetch,
     removeItem,
     archiveItem,
+    restoreItem,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,

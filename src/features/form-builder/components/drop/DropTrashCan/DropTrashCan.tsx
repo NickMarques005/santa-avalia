@@ -25,14 +25,12 @@ const DropTrashCan: React.FC<DropTrashCanProps> = ({
   // Controla renderização com delay para animação de saída
   useEffect(() => {
     if (isVisible) {
-      //console.log("[DropTrashCan] Lixeira APARECENDO");
       setShouldRender(true);
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
         timeoutRef.current = null;
       }
     } else {
-      console.log("[DropTrashCan] Lixeira ESCONDENDO");
       // Delay para permitir animação de saída
       timeoutRef.current = setTimeout(() => {
         setShouldRender(false);

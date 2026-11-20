@@ -36,7 +36,24 @@ export interface ReportAppearance {
   tableTheme?: XlsxThemeId;
 }
 
-export type ReportType = "evaluation" | "project" | "event" | "comparative";
+// De onde o relatório sai. Ausente nos relatórios antigos = evento.
+export type ReportContext = "event" | "presentation";
+
+export type ReportType = "evaluation" | "project" | "event" | "comparative" | "presentation";
+
+// Catálogo servido pelo back (GET /reports/catalog): que tipos cada contexto oferece e com quais peças.
+export interface ReportTypeDefinition {
+  type: ReportType;
+  label: string;
+  titleLabel: string;
+  subtitle: string;
+  requiredFilter: "eventId" | "presentationId" | "projectId" | "evaluationId";
+  // Tipos com ranking de vários projetos: aceitam disciplina e agrupamento.
+  hasRanking: boolean;
+  blocks: ReportBlockDefinition[];
+}
+
+export type ReportCatalog = Record<ReportContext, ReportTypeDefinition[]>;
 
 export type ReportFormatType = "pdf" | "csv" | "xlsx" | "docx";
 
@@ -65,6 +82,7 @@ export type ReportStatus =
 
 export interface ReportFilters {
   eventId?: string;
+  presentationId?: string;
   projectId?: string;
   evaluationId?: string;
   disciplineId?: string;
@@ -88,8 +106,12 @@ export interface ReportItem {
   // gerada sob demanda via GET /download — não persiste no banco
   downloadUrl?: string | null;
   downloadUrlExpiresAt?: string | null;
+  // Ausente = evento.
+  context?: ReportContext;
   eventId?: string;
   eventName?: string;
+  presentationId?: string | null;
+  presentationName?: string | null;
   // Projeto / "formulário · projeto" / disciplina do comparativo — gravado na geração (ausente em relatórios antigos).
   subjectName?: string | null;
   // se foi gerado por agendamento
@@ -122,6 +144,8 @@ export interface CompactReportView {
 }
 
 export interface ReportGenerateRequest {
+  // Ausente = evento.
+  context?: ReportContext;
   type: ReportType;
   format: ReportFormatType;
   title?: string;
@@ -146,23 +170,16 @@ export interface ReportDownloadResponse {
 }
 
 // Agendamento
-export type ScheduleFrequency =
-  | "once"
-  | "daily"
-  | "weekly"
-  | "on_event_complete";
+// Único modo: gerar sozinho quando o evento encerrar.
+export type ScheduleFrequency = "on_event_complete";
 
 export interface ReportSchedule {
   id: string;
   reportConfig: Omit<ReportGenerateRequest, "persist">;
   frequency: ScheduleFrequency;
-  scheduledAt?: string;
-  weekday?: number;
-  hour?: number;
-  eventId?: string;
+  eventId: string;
   enabled: boolean;
   lastRunAt?: string | null;
-  nextRunAt?: string | null;
   createdBy: string;
   updatedBy?: string | null;
   createdAt: string;

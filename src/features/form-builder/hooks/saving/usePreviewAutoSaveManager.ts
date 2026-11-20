@@ -28,12 +28,11 @@ export const usePreviewAutoSaveManager = (
     handleAutoSave: baseHandleAutoSave,
     clearAutoSave: baseClearAutoSave,
     getAutoSavedDraft,
-  } = useAppFormAutoSave({ formId, isPreview: true });
+  } = useAppFormAutoSave({ formId });
 
   const [initialResponses] = useState<FormResponses>(() => {
     const draft = getAutoSavedDraft();
     if (draft?.responses && Object.keys(draft.responses).length > 0) {
-      console.log("Carregando respostas do rascunho salvo...");
       return draft.responses;
     }
     return {};
@@ -42,7 +41,6 @@ export const usePreviewAutoSaveManager = (
   const [initialScoringData] = useState<FormScoringData>(() => {
     const draft = getAutoSavedDraft();
     if (draft?.scoringData && Object.keys(draft.scoringData).length > 0) {
-      console.log("Carregando scoring do rascunho salvo...");
       return draft.scoringData;
     }
     return {};

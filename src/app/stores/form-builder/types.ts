@@ -12,7 +12,6 @@ import type {
   FormImage,
   FormVideo,
 } from "@/features/form/types/form-content.types";
-import type { CompactCollaborator } from "@/features/user/types/user.types";
 import type { AcademicEvent } from "@/features/events/types/event.types";
 import type { SelectedBuilderItem, SelectedQuestionOption } from "@/features/form-builder/types/form-builder-selection.types";
 import { ChoiceOptionItem, FormQuestionType } from "@/features/form/types/form-question-config.types";
@@ -62,11 +61,6 @@ export interface RelatedDataSlice {
   relatedEvent: AcademicEvent | null;
 }
 
-// Slice de colaboradores
-export interface CollaboratorsSlice {
-  activeCollaborators: CompactCollaborator[];
-}
-
 // Slice de tema
 export type ThemeSlice = FormThemeConfig;
 
@@ -111,7 +105,11 @@ export interface FormDataActions {
   // Fonte gravável do `formSnapshotUrl` (thumbnail do form) — não passa por
   // undo/redo (mesmo tratamento de `updateSetting`, é metadado derivado),
   // mas dispara o autosave REST. Ver `checkpoint.helpers.ts` (`captureAndConfirmScreenshot`).
-  setFormSnapshot: (snapshot: { url: string; imageId: string | null; contentHash?: string | null } | null) => void;
+  // `silent`: só atualiza o store (sem marcar alteração nem disparar autosave) — vai junto no próximo save.
+  setFormSnapshot: (
+    snapshot: { url: string; imageId: string | null; contentHash?: string | null; sourceHash?: string | null } | null,
+    options?: { silent?: boolean },
+  ) => void;
 }
 
 // Actions de tema
@@ -280,20 +278,12 @@ export interface RelatedDataActions {
   loadRelatedData: () => Promise<void>;
 }
 
-// Actions de colaboradores
-export interface CollaboratorsActions {
-  setCollaborators: (collaborators: CompactCollaborator[]) => void;
-  addCollaborator: (collaborator: CompactCollaborator) => void;
-  removeCollaborator: (userId: string) => void;
-  loadCollaborators: () => Promise<void>;
-}
-
 // Actions de API
 export interface ApiActions {
-  loadForm: (formId: string) => Promise<void>;
+  /** `silent`: não liga `isLoading` (revalidação por trás, sem loader cheio). */
+  loadForm: (formId: string, options?: { silent?: boolean }) => Promise<void>;
   refetchForm: () => Promise<void>;
   loadRelatedData: () => Promise<void>;
-  loadCollaborators: () => Promise<void>;
 }
 
 // Actions de persistência
@@ -559,6 +549,17 @@ export interface EditActions {
       contents: FormContent[];
     }>
   ) => void;
+  // Aplica um form inteiro (template, Google Form) numa entrada só do histórico.
+  applyFormSource: (source: ApplyFormSourceInput) => void;
+}
+
+// Só os campos presentes são aplicados; o painel de aplicação decide quais entram.
+export interface ApplyFormSourceInput {
+  sections: FormSection[];
+  mode: "append" | "replace";
+  header?: Partial<FormHeader>;
+  themeColor?: FormThemeColor;
+  settings?: FormSettings;
 }
 
 export type BuilderHistorySlice = HistorySlice<
@@ -601,7 +602,6 @@ export interface FormBuilderState {
   theme: ThemeSlice,
   ui: UISlice;
   relatedData: RelatedDataSlice;
-  collaborators: CollaboratorsSlice;
   editSelection: EditSelectionSlice;
   clipboard: ClipboardSlice;
   history: BuilderHistorySlice;
@@ -613,6 +613,8 @@ export interface FormBuilderState {
 // `form-builder-version.types.ts`. Distinto de `BuilderHistoryActions`
 // (undo/redo de sessão) e do log de auditoria (planejado à parte).
 export interface VersioningActions {
+  /** Atualiza só o screenshot (sem versão) — sobe imagem só se o topo do form mudou visualmente. */
+  refreshFormSnapshot: () => Promise<void>;
   captureVersionSnapshot: (
     trigger: FormBuilderVersionTrigger,
     options?: { force?: boolean },
@@ -631,7 +633,6 @@ export interface FormBuilderActions
     DisplacementActions,
     UIActions,
     RelatedDataActions,
-    CollaboratorsActions,
     ApiActions,
     PersistenceActions,
     ValidationActions,

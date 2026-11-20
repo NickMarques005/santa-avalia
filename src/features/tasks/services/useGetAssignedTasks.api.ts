@@ -7,30 +7,38 @@ import type { ManualTaskStatus } from "@/features/tasks/types/task.types";
 
 const DEFAULT_LIMIT = 20;
 
+/** Com `recentDoneDays`: recorte vazio → o back devolve as últimas concluídas e marca "recentDone". */
+export interface AssignedTasksMeta {
+  fallback?: "recentDone";
+}
+
 interface UseGetAssignedTasksArgs {
   page?: number;
   limit?: number;
   status?: ManualTaskStatus | "all";
+  /** Recorte da checklist do Home: abertas + concluídas nos últimos N dias. */
+  recentDoneDays?: number;
   enabled?: boolean;
 }
 
-// GET /tasks/assigned — projeção leve (AssignedTaskItemData), qualquer
-// escopo onde o usuário é assignee. Alimenta ChecklistSection/
-// TaskProgressSection do dashboard Home.
+// GET /tasks/assigned — projeção leve (AssignedTaskItemData) de "minhas tarefas"
+// (pessoais + atribuídas em evento/projeto). Alimenta ChecklistSection/
+// TaskProgressSection do Home.
 export function useGetAssignedTasks({
   page = 1,
   limit = DEFAULT_LIMIT,
   status,
+  recentDoneDays,
   enabled = true,
 }: UseGetAssignedTasksArgs = {}) {
-  const key = ["tasks", "assigned", page, limit, status ?? null] as const;
+  const key = ["tasks", "assigned", page, limit, status ?? null, recentDoneDays ?? null] as const;
 
-  return useQuery<PaginatedResult<AssignedTaskItemData>, Error>({
+  return useQuery<PaginatedResult<AssignedTaskItemData, AssignedTasksMeta | undefined>, Error>({
     queryKey: key,
     queryFn: () =>
-      fetchPagination<AssignedTaskItemData>({
+      fetchPagination<AssignedTaskItemData, AssignedTasksMeta | undefined>({
         endpoint: TASK_ENDPOINTS.LIST_ASSIGNED,
-        query: { page, limit, status: status && status !== "all" ? status : undefined },
+        query: { page, limit, status: status && status !== "all" ? status : undefined, recentDoneDays },
       }),
     placeholderData: keepPreviousData,
     enabled,

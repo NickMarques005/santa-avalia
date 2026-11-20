@@ -8,6 +8,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown/SelectDropdown";
 import styles from "./ResourceActivityTimelineSectionCard.module.scss";
@@ -91,13 +92,12 @@ const ResourceActivityTimelineSectionCard: React.FC<
                   width={28}
                 />
                 <Tooltip
-                  content={<ResourceActivityTooltip />}
+                  content={<FloatingChartTooltip content={<ResourceActivityTooltip />} />}
                   cursor={{
                     stroke: "#ef4444",
                     strokeWidth: 1,
                     strokeDasharray: "4 3",
                   }}
-                  wrapperStyle={{ zIndex: 1300 }}
                 />
                 <Area
                   type="monotone"

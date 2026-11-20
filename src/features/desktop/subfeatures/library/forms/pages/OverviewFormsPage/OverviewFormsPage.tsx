@@ -29,6 +29,8 @@ const OverviewFormsPage: React.FC = () => {
     navigateToTab,
     status,
     setStatus,
+    editingNow,
+    setEditingNow,
     sortOrder,
     scope,
   } = useOverviewFormControls();
@@ -42,10 +44,11 @@ const OverviewFormsPage: React.FC = () => {
     onSearchChange,
     removeItem,
     archiveItem,
+    restoreItem,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useOverviewFormBehavior({ scope, sort: sortOrder, status });
+  } = useOverviewFormBehavior({ scope, sort: sortOrder, status, editingNow });
 
   const {
     openItem,
@@ -58,6 +61,7 @@ const OverviewFormsPage: React.FC = () => {
   } = useOverviewFormActions({
     onRemoveItem: removeItem,
     onArchiveItem: archiveItem,
+    onRestoreItem: restoreItem,
   });
 
   const { open: openCreateFormPanel } = useCreateFormPanel();
@@ -77,7 +81,7 @@ const OverviewFormsPage: React.FC = () => {
 
   const isInitialLoading = useInitialLoading({ isLoading: isOverviewLoading }, recentFormsQuery);
 
-  const isFilterActive = status !== "all" || search.trim().length > 0;
+  const isFilterActive = status !== "all" || editingNow || search.trim().length > 0;
 
   // URL de aba inexistente (ou /formularios sem aba) cai na aba padrão.
   if (!tab) {
@@ -113,6 +117,8 @@ const OverviewFormsPage: React.FC = () => {
         onNavigateToTab={navigateToTab}
         status={status}
         onStatusChange={setStatus}
+        editingNow={editingNow}
+        onEditingNowChange={setEditingNow}
         statusCounts={statusCounts}
         counts={counts}
         sorterControls={sorterControls}

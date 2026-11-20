@@ -3,6 +3,8 @@ import { FaFileCsv, FaFilePdf, FaFileWord } from "react-icons/fa";
 import { FaFileExcel } from "react-icons/fa6";
 import {
   LuActivity,
+  LuSheet,
+  LuTimer,
   LuArrowLeftRight,
   LuBookOpen,
   LuChartBarBig,
@@ -49,7 +51,7 @@ export const REPORT_FORMAT_DESCRIPTIONS: Record<ReportFormatType, string> = {
   csv: "Dado bruto para integrar com outros sistemas — sem gráficos nem aparência.",
 };
 
-// Ícone de cada peça do catálogo (reportBlockCatalog.ts). Ids compartilhados
+// Ícone de cada peça do catálogo (GET /reports/catalog). Ids compartilhados
 // entre tipos (section_breakdown, evaluator_feedback, attention_flag) têm um
 // ícone só, mesma regra do catálogo.
 export const REPORT_BLOCK_ICON: Record<string, IconType> = {
@@ -64,6 +66,9 @@ export const REPORT_BLOCK_ICON: Record<string, IconType> = {
   std_deviation: LuActivity,
   outliers: LuTriangleAlert,
   event_average_comparison: LuArrowLeftRight,
+  presentation_average_comparison: LuArrowLeftRight,
+  form_grades: LuSheet,
+  evaluation_time: LuTimer,
   attention_flag: LuFlag,
   score_chart: LuChartColumn,
   project_ranking: LuTrophy,

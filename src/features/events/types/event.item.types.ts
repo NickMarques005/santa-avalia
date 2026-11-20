@@ -10,20 +10,6 @@ export interface EventFolderItem {
   formsCount: number;
 }
 
-export interface CurrentEventItem {
-  id: string;
-  name: string;
-  status: EventStatus;
-  /** Período formatado como string legível (ex: "22 Mai – 26 Mai") */
-  periodLabel: string;
-  /** Local do evento — derivado de EventLocation.name + address */
-  locationLabel?: string;
-  /** Imagem de capa do evento */
-  imageUrl?: string | null;
-  /** Quantidade de avaliações pendentes do usuário neste evento */
-  pendingEvaluations?: number;
-}
-
 /**
  * Visão administrativa de um evento.
  */

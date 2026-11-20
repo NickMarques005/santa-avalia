@@ -14,10 +14,8 @@ export interface CreateFormAssignmentVars {
   payload: CreateFormAssignmentDto;
 }
 
-// POST events/:eventId/projects/:projectId/form-assignments — backend
-// deveria bloquear se Project.isPublished (gap registrado no RDN, ainda
-// não implementado no backend — o gate real hoje é só client-side, ver
-// EditFormAssignmentContext/LinkProjectFormsFloatingPanel).
+// POST events/:eventId/projects/:projectId/form-assignments — o back recusa (409) se o projeto
+// estiver publicado; a UI só esconde a ação antes para não chegar nesse erro.
 export function useCreateFormAssignment() {
   const queryClient = useQueryClient();
 

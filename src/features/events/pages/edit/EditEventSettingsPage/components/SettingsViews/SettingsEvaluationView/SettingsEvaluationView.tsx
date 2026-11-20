@@ -6,11 +6,13 @@ import {
   SettingEvaluationResultScale,
   SettingEvaluationConsolidationMethod,
   SettingEvaluationOutlierThreshold,
+  SettingEvaluationTimerMinutes,
 } from "../atoms/evaluation.atoms";
 import styles from "../SettingsViews.module.scss";
 
 const SettingsEvaluationView: React.FC = () => (
   <div className={styles.viewContent}>
+    <SettingEvaluationTimerMinutes />
     <SettingEvaluationAnonymous />
     <SettingEvaluationFeedbackPublic />
     <SettingEvaluationResultsVisible />

@@ -7,6 +7,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 
 import styles from "./DefaultPieChart.module.scss";
 import { DefaultPieChartProps } from "./types";
@@ -39,7 +40,7 @@ const DefaultPieChart: React.FC<DefaultPieChartProps> = ({
               />
             ))}
           </Pie>
-          <Tooltip
+          <Tooltip content={<FloatingChartTooltip />}
             contentStyle={{
               backgroundColor: "white",
               border: "1px solid #e5e7eb",

@@ -6,10 +6,11 @@ import ProtectedUserRoleRouteWrapper from "@/app/router/routes/protected/Protect
 const MyPresentationsPage = lazy(() => import("@/features/presentations/pages/MyPresentationsPage"));
 const PresentationStructure = lazy(() => import("@/features/presentations/components/PresentationStructure/PresentationStructure"));
 const PresentationGeneralPage = lazy(() => import("@/features/presentations/pages/PresentationGeneralPage"));
+const PresentationResultsPage = lazy(() => import("@/features/presentations/pages/PresentationResultsPage"));
 const PresentationResourcesPage = lazy(() => import("@/features/presentations/pages/PresentationResourcesPage"));
 const PresentationSettingsPage = lazy(() => import("@/features/presentations/pages/PresentationSettingsPage"));
 
-// "Minhas apresentações" + a página de cada uma (geral/recursos/configurações). A apresentação acontece na
+// "Minhas apresentações" + a página de cada uma (geral/resultados/recursos/configurações). A apresentação acontece na
 // mesma página — sem rota "ao vivo" e sem rota global de apresentações.
 const MyPresentationRoutes: RouteObject[] = [
   {
@@ -27,6 +28,7 @@ const MyPresentationRoutes: RouteObject[] = [
         children: [
           { index: true, element: <Navigate to="geral" replace /> },
           { path: "geral", element: <PresentationGeneralPage /> },
+          { path: "resultados", element: <PresentationResultsPage /> },
           { path: "recursos", element: <PresentationResourcesPage /> },
           { path: "configuracoes", element: <PresentationSettingsPage /> },
         ],

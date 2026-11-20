@@ -1,8 +1,9 @@
-import { LuCalendarDays, LuClipboardCheck, LuFolderOpen, LuTable, LuTrophy } from "react-icons/lu";
+import { LuCalendarDays, LuClipboardCheck, LuFolderOpen, LuPresentation, LuSheet, LuTable, LuTrophy } from "react-icons/lu";
+import type { ReportContext } from "@/features/reports/types/report.types";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
 
 // Modelos prontos do app (não são entidades salvas — os do usuário são os templates de relatório,
-// ver features/templates). Os ids das peças precisam existir em REPORT_BLOCK_CATALOG do tipo.
+// ver features/templates). Os ids das peças precisam existir no catálogo do tipo no contexto (GET /reports/catalog).
 export const BUILTIN_REPORT_PRESETS: ReportPreset[] = [
   {
     id: "event-executive-summary",
@@ -49,4 +50,28 @@ export const BUILTIN_REPORT_PRESETS: ReportPreset[] = [
     blocks: ["top_n_highlight", "attention_flag"],
     icon: LuTable,
   },
+  {
+    id: "presentation-results",
+    title: "Resultado da apresentação",
+    description: "Ranking com situação, notas por formulário e quem ficou abaixo do corte.",
+    context: "presentation",
+    type: "presentation",
+    format: "pdf",
+    blocks: ["project_ranking", "form_grades", "score_distribution_chart", "attention_flag"],
+    icon: LuPresentation,
+  },
+  {
+    id: "presentation-spreadsheet",
+    title: "Planilha da apresentação",
+    description: "Notas por formulário, avaliações e participação, em planilha.",
+    context: "presentation",
+    type: "presentation",
+    format: "xlsx",
+    blocks: ["project_ranking", "form_grades", "evaluations_list", "evaluator_participation"],
+    icon: LuSheet,
+  },
 ];
+
+// Modelos prontos de um contexto (os sem `context` são de evento).
+export const builtinReportPresets = (context: ReportContext): ReportPreset[] =>
+  BUILTIN_REPORT_PRESETS.filter((preset) => (preset.context ?? "event") === context);

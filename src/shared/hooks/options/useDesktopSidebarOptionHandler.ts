@@ -24,7 +24,6 @@ export const useDesktopSidebarOptionHandler = ({
                 handleAppMenu();
                 break;
             default:
-                console.log("Opção não reconhecida");
         }
     };
 

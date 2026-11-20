@@ -1,3 +1,4 @@
+import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
 import { Form } from "@/features/form/types/form.types";
 import { FormAssignment } from "@/features/form/types/form-assignment.types";
 import { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
@@ -24,6 +25,8 @@ export interface EvaluationEventSummary {
   // Fim efetivo do evento em andamento — usado como fallback do timer quando
   // o FormAssignment não tem sessão vinculada (occurrence null).
   effectiveEndAt: string;
+  // "Tempo por avaliação" (minutos) do evento; null = cronômetro desligado.
+  evaluationTimerMinutes?: number | null;
 }
 
 // Avaliador atribuído + progresso dele nesse vínculo — hasCompleted não
@@ -78,7 +81,13 @@ export interface EvaluationDetailBundle {
   form: Form;
   event: EvaluationEventSummary | null;
   /** Avaliação de apresentação (`event` vem null): a apresentação dona do par projeto×form. */
-  presentation?: { id: string; name: string; status: "draft" | "in_progress" | "finished" } | null;
+  presentation?: {
+    id: string;
+    name: string;
+    status: "draft" | "in_progress" | "finished";
+    /** Cronômetro desta avaliação ("Tempo por projeto"). */
+    timer?: EvaluationTimer | null;
+  } | null;
   project: Project;
   formAssignment: FormAssignment;
   occurrence: Occurrence | null;

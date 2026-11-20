@@ -12,8 +12,6 @@ const FILTER_TO_TYPE: Partial<Record<InvitationFilterType, RequestType>> = {
   account_validation: "account_validation",
   account_reactivation: "account_reactivation",
   role_change: "role_change",
-  event_access: "event_access",
-  project_evaluation: "project_evaluation",
 };
 
 export function useRequestsBehavior() {

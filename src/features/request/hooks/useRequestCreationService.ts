@@ -2,14 +2,10 @@ import { useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useListMyRequests } from "@/features/request/services/useListMyRequests.api";
 import { useCreateRoleChangeRequest } from "@/features/request/services/useCreateRoleChangeRequest.api";
-import { useCreateEventAccessRequest } from "@/features/request/services/useCreateEventAccessRequest.api";
-import { useCreateProjectEvaluationRequest } from "@/features/request/services/useCreateProjectEvaluationRequest.api";
 import { useCreateAccountValidationRequest } from "@/features/request/services/useCreateAccountValidationRequest.api";
 import type {
   CreateRoleChangeRequestPayload,
   RequestAccountValidationPayload,
-  CreateEventAccessRequestPayload,
-  CreateProjectEvaluationRequestPayload,
 } from "@/features/request/types/request.payload.types";
 
 export function useRequestCreationService(enabled = true) {
@@ -30,14 +26,6 @@ export function useRequestCreationService(enabled = true) {
     onSuccess: invalidateMyRequests,
   });
 
-  const eventAccessMutation = useCreateEventAccessRequest({
-    onSuccess: invalidateMyRequests,
-  });
-
-  const projectEvaluationMutation = useCreateProjectEvaluationRequest({
-    onSuccess: invalidateMyRequests,
-  });
-
   const requestRoleChange = useCallback(
     (payload: CreateRoleChangeRequestPayload) =>
       roleChangeMutation.mutateAsync(payload),
@@ -52,20 +40,6 @@ export function useRequestCreationService(enabled = true) {
     [],
   );
 
-  const requestEventAccess = useCallback(
-    (payload: CreateEventAccessRequestPayload) =>
-      eventAccessMutation.mutateAsync(payload),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
-  );
-
-  const requestProjectEvaluation = useCallback(
-    (payload: CreateProjectEvaluationRequestPayload) =>
-      projectEvaluationMutation.mutateAsync(payload),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
-  );
-
   return {
     myRequests: listMyQuery.data?.data ?? [],
 
@@ -75,23 +49,15 @@ export function useRequestCreationService(enabled = true) {
 
     requestRoleChange,
     requestAccountValidation,
-    requestEventAccess,
-    requestProjectEvaluation,
 
     isRequestingRoleChange: roleChangeMutation.isPending,
     isRequestingAccountValidation: accountValidationMutation.isPending,
-    isRequestingEventAccess: eventAccessMutation.isPending,
-    isRequestingProjectEvaluation: projectEvaluationMutation.isPending,
 
     roleChangeError: roleChangeMutation.error,
     accountValidationError: accountValidationMutation.error,
-    eventAccessError: eventAccessMutation.error,
-    projectEvaluationError: projectEvaluationMutation.error,
 
     listMyQuery,
     roleChangeMutation,
     accountValidationMutation,
-    eventAccessMutation,
-    projectEvaluationMutation,
   };
 }

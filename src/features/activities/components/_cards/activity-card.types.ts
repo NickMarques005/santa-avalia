@@ -11,6 +11,4 @@ export interface BaseActivityCardProps {
 
 export type MyActivityListCardProps = BaseActivityCardProps;
 
-export interface MyActivityGridCardProps extends BaseActivityCardProps {
-  onClick?: () => void;
-}
+export type MyActivityGridCardProps = BaseActivityCardProps;

@@ -1,0 +1,195 @@
+// Cores registradas (@property): o navegador interpola o gradiente, então a troca de estado (correndo → pausado →
+// esgotado → encerrado) vira uma transição suave em vez de um salto.
+@property --timer-primary {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #ef4444;
+}
+
+@property --timer-dark {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #dc2626;
+}
+
+// Mesmo desenho da pílula de tempo da avaliação do evento (EvaluationTimerBadge), com estados do cronômetro da
+// apresentação: parado (grafite), correndo (vermelho), pausado (âmbar) e esgotado (vermelho escuro pulsando).
+.timerPill {
+    --timer-primary: #ef4444;
+    --timer-dark: #dc2626;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 18px 5px 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: linear-gradient(135deg, var(--timer-primary), var(--timer-dark));
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.2);
+    color: #fff;
+    overflow: hidden;
+    transition:
+        --timer-primary 0.7s ease,
+        --timer-dark 0.7s ease,
+        box-shadow 0.7s ease;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 60%);
+        pointer-events: none;
+    }
+}
+
+.state_idle {
+    --timer-primary: #4b5563;
+    --timer-dark: #1f2937;
+
+    box-shadow: 0 6px 18px rgba(31, 41, 55, 0.18);
+}
+
+// Encerrado (avaliação enviada): verde, com o tempo usado.
+.state_finished {
+    --timer-primary: #16a34a;
+    --timer-dark: #15803d;
+
+    box-shadow: 0 6px 18px rgba(22, 163, 74, 0.22);
+}
+
+.state_paused {
+    --timer-primary: #f59e0b;
+    --timer-dark: #c2410c;
+
+    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.28);
+}
+
+.stopwatch {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease;
+
+    &:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.28);
+        transform: scale(1.06);
+    }
+
+    &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        cursor: default;
+        opacity: 0.75;
+    }
+}
+
+// Selo play/pause no canto inferior direito do círculo (posicionado pelo .stopwatch).
+.stopwatchBadge {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    display: grid;
+    place-items: center;
+    width: 13px;
+    height: 13px;
+    color: var(--timer-dark);
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+}
+
+.textStack {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    padding: 0;
+    line-height: 1;
+    color: inherit;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.label {
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.82);
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.value {
+    font-family: var(--font-heading, "Poppins", "Inter", sans-serif);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+}
+
+.timerPillCritical {
+    --timer-primary: #dc2626;
+    --timer-dark: #b91c1c;
+    animation: presentation-timer-glow 2.6s ease-in-out infinite;
+}
+
+.timerPillExpired {
+    --timer-primary: #b91c1c;
+    --timer-dark: #7f1d1d;
+    animation: presentation-timer-glow 2s ease-in-out infinite;
+}
+
+.timerPillCompact {
+    gap: 7px;
+    padding: 4px 12px 4px 4px;
+
+    .stopwatch {
+        width: 26px;
+        height: 26px;
+    }
+
+    .value {
+        font-size: 14px;
+    }
+}
+
+@keyframes presentation-timer-glow {
+    0%,
+    100% {
+        box-shadow: 0 6px 18px rgba(220, 38, 38, 0.22);
+    }
+
+    50% {
+        box-shadow: 0 6px 22px rgba(220, 38, 38, 0.42);
+    }
+}
+
+@include is-mobile-down {
+    .timerPill {
+        padding: 4px 14px 4px 5px;
+        gap: 8px;
+    }
+
+    .value {
+        font-size: 16px;
+    }
+}

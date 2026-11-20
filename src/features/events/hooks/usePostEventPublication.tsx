@@ -17,6 +17,7 @@ import type { AcademicEvent } from "@/features/events/types/event.types";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
+import { resultsToastService } from "@/resources/toast/resultsToastService";
 
 const getErrorMessage = (err: unknown, fallback: string) => (err instanceof Error && err.message ? err.message : fallback);
 
@@ -69,11 +70,12 @@ export function usePostEventPublication(event: EventLiveData, result: PostEventR
     try {
       const response = await publishMutation.mutateAsync({ id });
       await applyUpdate(response.data);
-      success(`Os resultados de ${event.name} agora estão publicados`, "Resultados publicados");
+      // Quem publicou não recebe o popup (o back o exclui do aviso): a confirmação é este toast.
+      resultsToastService.published({ eventName: event.name });
     } catch (err) {
       toastError(getErrorMessage(err, "Erro ao publicar os resultados."));
     }
-  }, [publishMutation, id, applyUpdate, success, toastError, event.name]);
+  }, [publishMutation, id, applyUpdate, toastError, event.name]);
 
   const runUnpublish = useCallback(async () => {
     try {
@@ -86,6 +88,7 @@ export function usePostEventPublication(event: EventLiveData, result: PostEventR
   }, [unpublishMutation, id, applyUpdate, success, toastError]);
 
   const requestPublish = useCallback(() => {
+    resultsToastService.preloadPublished();
     const notes = buildPublishNotes({
       digest,
       feedbackVisibleToPublic: event.settings?.evaluation?.feedbackVisibleToPublic === true,

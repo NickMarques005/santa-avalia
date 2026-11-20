@@ -408,7 +408,6 @@ export const buildClipboardMenuActions = (
         );
       }
     }
-    console.log(targetItem);
 
     // Opção "Mover para Seção"
     // Só mostra se:

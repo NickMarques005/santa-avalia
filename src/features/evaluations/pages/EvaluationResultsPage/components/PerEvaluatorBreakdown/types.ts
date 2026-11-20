@@ -8,9 +8,10 @@ export interface PerEvaluatorBreakdownProps {
   hasGrade?: boolean;
   // Descartar/restaurar só vale com o evento em andamento ou encerrado — fora disso o botão some.
   canToggleDiscard?: boolean;
-  onToggleDiscard: (entry: ConsolidatedEntry, discarded: boolean) => void;
+  // Ausentes = sem a ação (apresentação: não há descarte nem página pública).
+  onToggleDiscard?: (entry: ConsolidatedEntry, discarded: boolean) => void;
   // Esconde/mostra o comentário na página pública do projeto.
-  onTogglePublicFeedback: (entry: ConsolidatedEntry, hidden: boolean) => void;
+  onTogglePublicFeedback?: (entry: ConsolidatedEntry, hidden: boolean) => void;
   onViewDetails: (evaluationId: string) => void;
   pendingEvaluationId?: string | null;
 }

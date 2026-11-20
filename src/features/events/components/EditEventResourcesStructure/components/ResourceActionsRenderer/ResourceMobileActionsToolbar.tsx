@@ -1,12 +1,11 @@
 import React from "react";
 import {
   LuPlus,
-  LuDownload,
-  LuUpload,
   LuLayers,
   LuFilePlus,
   LuFolderPlus,
   LuFileText,
+  LuFileUp,
 } from "react-icons/lu";
 import { TbCube } from "react-icons/tb";
 import FloatingVerticalActionToolbar from "@/shared/components/overlay/toolbar/FloatingVerticalActionToolbar";
@@ -32,6 +31,7 @@ const ResourceMobileActionsToolbar: React.FC<ResourceActionsRendererProps> = ({
   activeTab,
   onCreateResource,
   onAddDisciplineTemplates,
+  onImportResources,
 }) => {
   const { currentEvent } = useCurrentEditEvent();
   const { canManageResources } = useEventManagementPermissions(
@@ -44,6 +44,7 @@ const ResourceMobileActionsToolbar: React.FC<ResourceActionsRendererProps> = ({
     canManageResources,
     onCreateResource,
     onAddDisciplineTemplates,
+    onImportResources,
     openCreateForm,
     generateReportAction,
   });
@@ -64,6 +65,7 @@ function getMobileResourceActions(
     canManageResources: boolean;
     onCreateResource: ResourceActionsRendererProps["onCreateResource"];
     onAddDisciplineTemplates?: () => void;
+    onImportResources?: ResourceActionsRendererProps["onImportResources"];
     openCreateForm: (mode: CreateEventFormInitialMode) => void;
     generateReportAction: { label: string; onClick: () => void } | null;
   },
@@ -72,60 +74,39 @@ function getMobileResourceActions(
     canManageResources,
     onCreateResource,
     onAddDisciplineTemplates,
+    onImportResources,
     openCreateForm,
     generateReportAction,
   } = handlers;
 
   if (activeTab === "overview") {
-    return [
-      ...(canManageResources
-        ? [
-            ...eventResourceActionDropdownOptions.map((opt) => ({
-              value: `create-${opt.value}`,
-              label: `Criar ${opt.label}`,
-              icon: opt.icon ?? LuPlus,
-              onClick: () => onCreateResource(opt.value),
-              scheme: "primary" as const,
-            })),
-            {
-              value: "import-overview",
-              label: "Importar",
-              icon: LuUpload,
-              onClick: () => console.log("importar recursos"),
-              scheme: "white" as const,
-            },
-          ]
-        : []),
-      {
-        value: "export-overview",
-        label: "Exportar",
-        icon: LuDownload,
-        scheme: "white" as const,
-        onClick: () => console.log("exportar recursos"),
-      },
-    ];
+    if (!canManageResources) return [];
+    return eventResourceActionDropdownOptions.map((opt) => ({
+      value: `create-${opt.value}`,
+      label: `Criar ${opt.label}`,
+      icon: opt.icon ?? LuPlus,
+      onClick: () => onCreateResource(opt.value),
+      scheme: "primary" as const,
+    }));
   }
 
   if (activeTab === "projects") {
+    if (!canManageResources) return [];
     return [
       {
-        value: "export-projects",
-        label: "Exportar",
-        icon: LuDownload,
+        value: "import-projects",
+        label: "Importar CSV",
+        icon: LuFileUp,
         scheme: "white" as const,
-        onClick: () => console.log("exportar projetos"),
+        onClick: () => onImportResources?.("projects"),
       },
-      ...(canManageResources
-        ? [
-            {
-              value: "create-project",
-              label: "Criar Projeto",
-              icon: LuFolderPlus,
-              onClick: () => onCreateResource("project"),
-              scheme: "primary" as const,
-            },
-          ]
-        : []),
+      {
+        value: "create-project",
+        label: "Criar Projeto",
+        icon: LuFolderPlus,
+        onClick: () => onCreateResource("project"),
+        scheme: "primary" as const,
+      },
     ];
   }
 
@@ -133,18 +114,18 @@ function getMobileResourceActions(
     if (!canManageResources) return [];
     return [
       {
-        value: "import-disciplines",
-        label: "Importar",
-        icon: LuUpload,
-        scheme: "white" as const,
-        onClick: () => console.log("importar disciplinas"),
-      },
-      {
         value: "add-discipline-templates",
         label: "Adicionar templates",
         icon: LuLayers,
         scheme: "white" as const,
         onClick: () => onAddDisciplineTemplates?.(),
+      },
+      {
+        value: "import-disciplines",
+        label: "Importar CSV",
+        icon: LuFileUp,
+        scheme: "white" as const,
+        onClick: () => onImportResources?.("disciplines"),
       },
       {
         value: "create-discipline",
@@ -159,13 +140,6 @@ function getMobileResourceActions(
   if (activeTab === "forms") {
     if (!canManageResources) return [];
     return [
-      {
-        value: "import-forms",
-        label: "Importar",
-        icon: LuUpload,
-        scheme: "white" as const,
-        onClick: () => console.log("importar formulários"),
-      },
       {
         value: "create-form-blank",
         label: "Novo formulário em branco",

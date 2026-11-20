@@ -4,6 +4,8 @@ import styles from "../../EvaluationListItem.module.scss";
 import { FaUser } from "react-icons/fa";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
 import EvaluationStatusPill from "@/features/evaluations/components/_shared/EvaluationStatusPill";
+import EvaluationStopwatchChip from "@/features/evaluations/components/_shared/EvaluationStopwatch/EvaluationStopwatchChip";
+import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
 import AlertMessage from "@/shared/components/feedback/message/AlertMessage";
 import ExternalEvaluatorBadge from "@/features/external-evaluation/components/ExternalEvaluatorBadge";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
@@ -50,6 +52,8 @@ const EvaluatorRow: React.FC<EvaluatorRowProps> = ({
   const status = evaluation?.status ?? "scheduled";
   const isOpen = OPEN_STATUSES.includes(status);
   const isLocked = !!evaluation?.lockedAt && isOpen;
+  // "Tempo por avaliação": tempo restante (ou excedente) ao vivo; encerrada mostra o tempo usado.
+  const timerMinutes = useCurrentEventLive().event?.settings?.evaluation?.evaluationTimerMinutes ?? null;
 
   const actions: ActionDropdownOption<EvaluationRowActionType>[] = evaluation
     ? [
@@ -93,6 +97,7 @@ const EvaluatorRow: React.FC<EvaluatorRowProps> = ({
       {!compact && evaluation?.updatedAt && status !== "overdue" && (
         <span className={styles.time}>{activityLabel(evaluation.updatedAt)}</span>
       )}
+      <EvaluationStopwatchChip timer={evaluation?.timer} durationMinutes={timerMinutes} finished={!isOpen} />
       <EvaluationStatusPill
         status={status}
         startedLate={evaluation?.startedLate}

@@ -1,5 +1,5 @@
 import React from "react";
-import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
+import BuilderQuestionFieldWrapper from "../../cards/_parts/BuilderQuestionFieldWrapper";
 import { ShortTextBuilderFieldProps } from "./types";
 import BuilderEditableInput from "../_editable-fields/BuilderEditableInput";
 import { TextValidationConfig } from "@/shared/types/form/form-question-config.types";

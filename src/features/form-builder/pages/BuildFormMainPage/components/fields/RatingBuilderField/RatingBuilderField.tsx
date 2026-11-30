@@ -1,5 +1,5 @@
 import React from "react";
-import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
+import BuilderQuestionFieldWrapper from "../../cards/_parts/BuilderQuestionFieldWrapper";
 import { RatingBuilderFieldProps } from "./types";
 import type { ScaleConfig } from "@/shared/types/form/form-question-config.types";
 import BuilderEditableRating from "../_editable-fields/BuilderEditableRating";

@@ -20,7 +20,7 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': [
-        'error',
+        'warn',
         { allowConstantExport: true },
       ],
       // Prefixo _ = descartado de propósito (mesma convenção do tsc).

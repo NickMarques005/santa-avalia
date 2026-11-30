@@ -1,5 +1,5 @@
 import React from "react";
-import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
+import BuilderQuestionFieldWrapper from "../../cards/_parts/BuilderQuestionFieldWrapper";
 import { FileUploadBuilderFieldProps } from "./types";
 import type { QuestionFileConfig } from "@/shared/types/form/form-question-config.types";
 import BuilderEditableFileUpload from "../_editable-fields/BuilderEditableFileUpload";

@@ -5,7 +5,7 @@ import { BuilderTitleDescriptionCardProps } from "./types";
 import { useFormContentFeature } from "@/features/form-builder/contexts/FormContentFeatureContext";
 import { useFormBuilderCollapse } from "@/features/form-builder/contexts/FormBuilderCollapseContext";
 import BuilderContentItemBaseCard from "../BuilderContentItemBaseCard";
-import BuilderItemTitleHeader from "../_pieces/BuilderItemTitleHeader";
+import BuilderItemTitleHeader from "../_parts/BuilderItemTitleHeader";
 import { FormTitleDescriptionFeature } from "@/shared/types/form/form-feature.types";
 import { useBuilderDnd } from "@/features/form-builder/contexts/BuilderDndContext";
 import { useFormBuilderYjs } from "@/features/form-builder/contexts/FormBuilderYjsContext";

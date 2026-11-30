@@ -4,7 +4,7 @@ import { isFormVideo } from "@/shared/types/form/form-content.types";
 import { BuilderVideoCardProps } from "./types";
 import { useFormContentFeature } from "@/features/form-builder/contexts/FormContentFeatureContext";
 import { useFormBuilderCollapse } from "@/features/form-builder/contexts/FormBuilderCollapseContext";
-import BuilderItemTitleHeader from "../_pieces/BuilderItemTitleHeader";
+import BuilderItemTitleHeader from "../_parts/BuilderItemTitleHeader";
 import BuilderContentItemBaseCard from "../BuilderContentItemBaseCard";
 import { FormImageFeature } from "@/shared/types/form/form-feature.types";
 import { useBuilderDnd } from "@/features/form-builder/contexts/BuilderDndContext";

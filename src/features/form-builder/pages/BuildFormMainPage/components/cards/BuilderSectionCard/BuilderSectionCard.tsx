@@ -37,7 +37,7 @@ import {
 } from "react-icons/lu";
 import { BiCollapseVertical, BiExpandVertical } from "react-icons/bi";
 import { useSectionHasScoring } from "@/features/form-builder/hooks/scoring/useItemHasScoring";
-import ScoringIndicator from "../_pieces/ScoringIndicator";
+import ScoringIndicator from "../_parts/ScoringIndicator";
 
 const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
   id,

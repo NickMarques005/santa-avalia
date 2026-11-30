@@ -1,6 +1,6 @@
 import React from "react";
 import { QuestionValidationSlot } from "../_features/AnswerValidationFeature";
-import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
+import BuilderQuestionFieldWrapper from "../../cards/_parts/BuilderQuestionFieldWrapper";
 import { GridMultipleBuilderFieldProps } from "./types";
 import BuilderEditableGrid from "../_editable-fields/BuilderEditableOptionGrid";
 import { QuestionGridConfig } from "@/shared/types/form/form-question-config.types";

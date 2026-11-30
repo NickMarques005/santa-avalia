@@ -15,7 +15,7 @@ import { SelectedBuilderItem } from "@/shared/types/form-builder/form-builder-se
 import { BuilderFormListProps } from "./types";
 import { useBuilderSectionPreview } from "../../hooks/useBuilderSectionPreview";
 import { parseBuilderDragId } from "@/features/form-builder/helpers/builder/builderDnd.helpers";
-import EmptySectionContainer from "../cards/_pieces/EmptySectionContainer";
+import EmptySectionContainer from "../cards/_parts/EmptySectionContainer";
 
 /**
  * Componente que renderiza a lista de seções e conteúdos do form builder

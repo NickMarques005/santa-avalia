@@ -9,7 +9,7 @@ import { useFormBuilderCollapse } from "@/features/form-builder/contexts/FormBui
 import { SelectedBuilderItem } from "@/shared/types/form-builder/form-builder-selection.types";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { BuilderContentItemBaseCardProps } from "./types";
-import BuilderItemFooterActions from "../_pieces/BuilderItemFooterActions";
+import BuilderItemFooterActions from "../_parts/BuilderItemFooterActions";
 import { FormContentFeature } from "@/shared/types/form/form-feature.types";
 import { useBuilderClipboardMenu } from "@/features/form-builder/contexts/BuilderClipboardMenuContext";
 import { useFormBuilderClipboard } from "@/features/form-builder/contexts/FormBuilderClipboardContext";

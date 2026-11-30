@@ -1,5 +1,5 @@
 import React from "react";
-import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
+import BuilderQuestionFieldWrapper from "../../cards/_parts/BuilderQuestionFieldWrapper";
 import { NumberBuilderFieldProps } from "./types";
 import BuilderEditableNumber from "../_editable-fields/BuilderEditableNumber";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";

@@ -1,5 +1,5 @@
 import React from "react";
-import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
+import BuilderQuestionFieldWrapper from "../../cards/_parts/BuilderQuestionFieldWrapper";
 import { MultipleChoiceBuilderFieldProps } from "./types";
 import BuilderEditableOptions from "../_editable-fields/BuilderEditableOptions";
 import {

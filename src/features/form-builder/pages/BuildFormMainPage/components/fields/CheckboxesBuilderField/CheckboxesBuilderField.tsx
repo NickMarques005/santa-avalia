@@ -1,6 +1,6 @@
 import React from "react";
 import { QuestionValidationSlot } from "../_features/AnswerValidationFeature";
-import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
+import BuilderQuestionFieldWrapper from "../../cards/_parts/BuilderQuestionFieldWrapper";
 import { CheckboxesBuilderFieldProps } from "./types";
 import BuilderEditableOptions from "../_editable-fields/BuilderEditableOptions";
 import {

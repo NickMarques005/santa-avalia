@@ -1,6 +1,6 @@
 import React from "react";
 import { QuestionValidationSlot } from "../_features/AnswerValidationFeature";
-import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
+import BuilderQuestionFieldWrapper from "../../cards/_parts/BuilderQuestionFieldWrapper";
 import { TimeBuilderFieldProps } from "./types";
 import BuilderEditableTime from "../_editable-fields/BuilderEditableTime";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";

@@ -32,13 +32,13 @@ function savedLabel(lastSavedAt: string, now: number): string {
 }
 
 /**
- * Sessão de "formulário aberto" — o form que o store do builder ainda guarda depois que o usuário sai dele
- * (uma por vez, porque o store só tem um form). Decide visibilidade, status do salvamento, quem aparece nos
- * avatares e as ações; a UI só renderiza.
+ * Sessão de "formulário aberto": o form que o store do builder ainda guarda depois que o usuário sai dele
+ * (um por vez, porque o store só tem um form). Decide visibilidade, status do salvamento, avatares e ações;
+ * a UI só renderiza.
  *
- * Regras: some dentro do builder; ao sair, segue a preferência `formSessionOnExit` (perguntar no painel de
- * saída do builder, manter ou fechar); "fechar" limpa o store do builder, mas só depois de salvar tudo e do screenshot pendente; a sessão expira 30 min fora do
- * builder, nunca com alteração não salva.
+ * Some dentro do builder. Ao sair, segue `formSessionOnExit` (perguntar, manter ou fechar). Fechar limpa o
+ * store, mas só depois de salvar tudo e do screenshot pendente. Expira após 30 min fora do builder, nunca
+ * com alteração não salva.
  */
 export function useOpenFormSession() {
   const { pathname } = useLocation();

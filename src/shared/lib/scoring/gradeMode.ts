@@ -1,12 +1,12 @@
 import type { FormSettings } from "@/shared/types/form/form-settings.types";
 
 /**
- * Nota final da avaliação — espelho do `gradeMode.helper` do backend (a regra é do servidor; aqui só decide o que a
- * tela mostra). `finalGrade` tem 3 estados, derivados de 2 settings do formulário:
+ * Nota final da avaliação. Espelha o `gradeMode.helper` do backend: a regra é do servidor, aqui só decide
+ * o que a tela mostra. `finalGrade` vem de duas settings do formulário:
  *  - `calculated`: `scoringMode = "enabled"` — o servidor calcula pelo scoring;
  *  - `manual`: `scoringMode = "none"` + `requireManualFinalGrade` — o avaliador digita (0..maxScore) ao finalizar;
- *  - `none` (padrão): ninguém produz nota ⇒ `null` (nunca 0 por ausência).
- * `isScoringEnabled` (`scoringMode !== "none"`) NÃO muda: continua sendo "scoring ligado".
+ *  - `none` (padrão): ninguém produz nota, então é `null` (nunca 0 por ausência).
+ * `isScoringEnabled` (`scoringMode !== "none"`) segue significando só "scoring ligado".
  */
 export type GradeMode = "calculated" | "manual" | "none";
 

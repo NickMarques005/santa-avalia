@@ -1,4 +1,3 @@
-// src/stores/core/types.ts
 import type { StateCreator } from "zustand";
 import type { PersistOptions } from "zustand/middleware";
 

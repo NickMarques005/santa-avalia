@@ -1,4 +1,3 @@
-// src/shared/components/sidebar/MobileMainSidebarMenu.tsx
 import React from "react";
 import { Menu, MenuItem } from "react-pro-sidebar";
 import { Link, useLocation } from "react-router-dom";

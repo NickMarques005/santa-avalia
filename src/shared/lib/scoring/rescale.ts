@@ -1,12 +1,7 @@
-// shared/lib/scoring/rescale.ts
 /**
- * RESCALE PROPORCIONAL DE DEPENDENTES DE PONTUAÇÃO
- * =================================================
- * Quando o `maxPoints` de uma questão muda (por mudança de peso da seção,
- * da própria questão, ou da nota máxima do formulário), os valores absolutos
- * configurados dentro dela — pesos de opções, pesos de células de grid,
- * faixas de rubrica — precisam se ajustar proporcionalmente para continuar
- * condizentes com a nova nota da questão.
+ * Reescala proporcional dos dependentes de pontuação. Quando o `maxPoints` de uma questão muda (peso da seção,
+ * da questão ou nota máxima), os valores absolutos dentro dela — pesos de opções, células de grid e faixas
+ * de rubrica — acompanham na mesma proporção.
  */
 
 import { FormQuestion, isFormQuestion } from "@/shared/types/form/form-content.types";
@@ -47,11 +42,9 @@ import { updateRubricPointsProportionally } from "./rubrics";
 const ROUNDING_TOLERANCE = 0.01;
 
 /**
- * Reescala pesos de opções (multiple_choice/checkboxes/dropdown) proporcionalmente.
- * Preserva zeros (opção que vale 0 continua valendo 0). Corrige o drift de
- * arredondamento (2 casas por opção) no último item pesado, para que a soma
- * de todas as opções continue batendo exatamente com newMaxPoints — regra
- * usada em checkboxes.
+ * Reescala os pesos de opções (multiple_choice/checkboxes/dropdown). Opção que vale 0 continua valendo 0.
+ * A sobra de arredondamento vai para a última opção com peso, para a soma bater com `newMaxPoints`
+ * (necessário em checkboxes).
  */
 export function rescaleOptionWeights(
   options: ChoiceOptionItem[],
@@ -223,14 +216,8 @@ export function applyQuestionMaxPoints(
 }
 
 /**
- * RECONCILIAÇÃO DE DADOS JÁ SALVOS (self-heal)
- * =============================================
- * `applyQuestionMaxPoints` só reage a uma MUDANÇA de maxPoints — não corrige
- * questões cujos dependentes já estavam fora de sincronia com o maxPoints
- * atual (ex: rubrica configurada com um maxPoints antigo, antes deste
- * rescale automático existir). Estas funções comparam o que está salvo com
- * o maxPoints vigente e corrigem o drift, independente de ter havido uma
- * mudança "ao vivo" ou não.
+ * Reconciliação de dados salvos. `applyQuestionMaxPoints` só reage a mudança de `maxPoints`; estas funções
+ * comparam o que está salvo com o `maxPoints` atual e corrigem dependentes que já estavam fora de sincronia.
  */
 export function reconcileQuestionScoringDependents(
   question: FormQuestion,

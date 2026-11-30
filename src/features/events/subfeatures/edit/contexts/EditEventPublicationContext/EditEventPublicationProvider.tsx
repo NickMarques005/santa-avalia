@@ -22,18 +22,16 @@ import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-pane
 import { EditEventPublicationContext } from "./EditEventPublicationContext";
 import { EditEventPublicationProviderProps } from "./types";
 
-// Centraliza a lógica de publish/unpublish num único lugar: antes disso, CurrentEventEditHeaderContent,
-// MobileCurrentEventEditHeader e EditEventManagementPage cada um chamava o serviço + montava seu
-// próprio toast/confirm, triplicando a mesma lógica. Agora os três só consomem useEditEventPublication().
+// Publicar e despublicar num lugar só: CurrentEventEditHeaderContent, MobileCurrentEventEditHeader e
+// EditEventManagementPage consomem useEditEventPublication().
 //
-// Fluxo de publicar: a prontidão vem do BACKEND (fonte única). `requestPublish` sempre
-// recalcula antes de abrir qualquer coisa — com pendências (blockers) abre o painel de pendências
-// agrupadas com links para corrigir; sem pendências abre a confirmação mostrando quando o evento
-// inicia/encerra (fuso do evento). O `POST /publish` reexecuta a checagem: se algo mudou entre a
-// confirmação e o clique, o 422 `EVENT_NOT_READY` reabre o painel de pendências.
+// Publicar: a prontidão vem do backend. `requestPublish` sempre recalcula antes de abrir algo — com
+// pendências, abre o painel agrupado com links para corrigir; sem pendências, abre a confirmação com início
+// e fim no fuso do evento. O `POST /publish` checa de novo: se algo mudou nesse meio-tempo, o 422
+// `EVENT_NOT_READY` reabre o painel de pendências.
 //
-// Despublicar: 409 `EVENT_HAS_EVALUATIONS` (já há avaliação em andamento/concluída) oferece o override
-// de emergência numa segunda confirmação — o servidor só o aceita de organizador/admin.
+// Despublicar: o 409 `EVENT_HAS_EVALUATIONS` (avaliação em andamento/concluída) oferece o override de
+// emergência numa segunda confirmação, que o servidor só aceita de organizador/admin.
 export const EditEventPublicationProvider: React.FC<
   EditEventPublicationProviderProps
 > = ({ children }) => {

@@ -1,45 +1,14 @@
-import { lazy } from "react";
+import { lazyPage } from "@/app/router/helpers/lazyPage";
 import { Navigate, RouteObject } from "react-router-dom";
 import {
   CompleteSettingsPaths,
   SettingsPaths,
 } from "@/shared/constants/paths/app/settings/settingsPaths";
 
-const SettingsStructure = lazy(() => import("@/features/settings/components/SettingsStructure"));
-
-const ProfileSettingsPage = lazy(
-  () =>
-    import("@/features/settings/pages/ProfileSettingsPage/ProfileSettingsPage"),
-);
-const AccountSettingsPage = lazy(
-  () => import("@/features/settings/pages/AccountSettingsPage"),
-);
-const LoginMethodsSettingsPage = lazy(
-  () => import("@/features/settings/pages/LoginMethodsSettingsPage"),
-);
-const PasswordSettingsPage = lazy(
-  () => import("@/features/settings/pages/PasswordSettingsPage"),
-);
-const SessionsSettingsPage = lazy(
-  () => import("@/features/settings/pages/SessionsSettingsPage"),
-);
-const NotificationsSettingsPage = lazy(
-  () => import("@/features/settings/pages/NotificationsSettingsPage"),
-);
-const FormBuilderGlobalSettingsPage = lazy(
-  () => import("@/features/settings/pages/FormBuilderGlobalSettingsPage"),
-);
-const HelpSettingsPage = lazy(
-  () => import("@/features/settings/pages/HelpSettingsPage"),
-);
-const LegalSettingsPage = lazy(
-  () => import("@/features/settings/pages/LegalSettingsPage"),
-);
-
 const SettingsRoutes: RouteObject[] = [
   {
     path: SettingsPaths.ROOT.replace("/", ""),
-    element: <SettingsStructure />,
+    lazy: lazyPage(() => import("@/features/settings/components/SettingsStructure")),
     children: [
       {
         index: true,
@@ -47,33 +16,33 @@ const SettingsRoutes: RouteObject[] = [
       },
 
       // Perfil e Conta
-      { path: SettingsPaths.PROFILE, element: <ProfileSettingsPage /> },
+      { path: SettingsPaths.PROFILE, lazy: lazyPage(() => import("@/features/settings/pages/ProfileSettingsPage/ProfileSettingsPage")) },
       {
         path: SettingsPaths.ACCOUNT_MANAGEMENT,
-        element: <AccountSettingsPage />,
+        lazy: lazyPage(() => import("@/features/settings/pages/AccountSettingsPage")),
       },
       {
         path: SettingsPaths.LOGIN_METHODS,
-        element: <LoginMethodsSettingsPage />,
+        lazy: lazyPage(() => import("@/features/settings/pages/LoginMethodsSettingsPage")),
       },
 
       // Autenticação
-      { path: SettingsPaths.AUTHENTICATION, element: <PasswordSettingsPage /> },
-      { path: SettingsPaths.SESSIONS, element: <SessionsSettingsPage /> },
+      { path: SettingsPaths.AUTHENTICATION, lazy: lazyPage(() => import("@/features/settings/pages/PasswordSettingsPage")) },
+      { path: SettingsPaths.SESSIONS, lazy: lazyPage(() => import("@/features/settings/pages/SessionsSettingsPage")) },
 
       // Preferências
       {
         path: SettingsPaths.NOTIFICATIONS,
-        element: <NotificationsSettingsPage />,
+        lazy: lazyPage(() => import("@/features/settings/pages/NotificationsSettingsPage")),
       },
       {
         path: SettingsPaths.FORM_BUILDER,
-        element: <FormBuilderGlobalSettingsPage />,
+        lazy: lazyPage(() => import("@/features/settings/pages/FormBuilderGlobalSettingsPage")),
       },
 
       // Suporte
-      { path: SettingsPaths.HELP, element: <HelpSettingsPage /> },
-      { path: SettingsPaths.LEGAL, element: <LegalSettingsPage /> },
+      { path: SettingsPaths.HELP, lazy: lazyPage(() => import("@/features/settings/pages/HelpSettingsPage")) },
+      { path: SettingsPaths.LEGAL, lazy: lazyPage(() => import("@/features/settings/pages/LegalSettingsPage")) },
     ],
   },
 ];

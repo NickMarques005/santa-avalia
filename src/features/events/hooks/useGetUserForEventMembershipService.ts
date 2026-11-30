@@ -1,4 +1,3 @@
-// src/features/events/hooks/useGetUsersForMembershipService.ts
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { USER_ENDPOINTS } from "@/shared/constants/url/server/endpoints";

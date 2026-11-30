@@ -1,9 +1,7 @@
-import { lazy } from "react";
+import { lazyPage } from "@/app/router/helpers/lazyPage";
 import { Outlet, RouteObject } from "react-router-dom";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import ProtectedUserRoleRouteWrapper from "@/app/router/routes/protected/ProtectedUserRoleRouteWrapper";
-
-const MyEventsPage = lazy(() => import("@/features/desktop/subfeatures/workspace/my-events/pages/MyEventsPage"));
 
 const MyEventRoutes: RouteObject[] = [
   {
@@ -14,7 +12,7 @@ const MyEventRoutes: RouteObject[] = [
       </ProtectedUserRoleRouteWrapper>
     ),
     children: [
-      { index: true, element: <MyEventsPage /> },
+      { index: true, lazy: lazyPage(() => import("@/features/desktop/subfeatures/workspace/my-events/pages/MyEventsPage")) },
     ],
   },
 ];

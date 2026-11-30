@@ -1,4 +1,3 @@
-// src/layouts/default/hooks/useDefaultToggleBehavior.ts
 import useMultiToggle from "@/shared/hooks/toggle/useMultiToggle";
 
 export const useDefaultToggleBehavior = () => {

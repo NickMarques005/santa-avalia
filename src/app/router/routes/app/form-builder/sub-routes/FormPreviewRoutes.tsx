@@ -1,22 +1,18 @@
-import { lazy } from "react";
+import { lazyPage } from "@/app/router/helpers/lazyPage";
 import { RouteObject } from "react-router-dom";
 import { PreviewFormPaths, PreviewFormSubPaths } from "@/shared/constants/paths/app/form-builder/previewFormSubPaths";
 
-const FormPreviewStructure = lazy(() => import("@/features/form-builder/components/FormPreviewStructure"));
-const FormPreviewPage = lazy(() => import("@/features/form-builder/pages/FormPreviewPage/FormPreviewPage"));
-const PreviewResponsePage = lazy(() => import("@/features/form-builder/pages/PreviewResponsePage/PreviewResponsePage"));
-
 const FormPreviewRoutes: RouteObject = {
   path: PreviewFormPaths.ROOT,  // preview
-  element: <FormPreviewStructure />,
+  lazy: lazyPage(() => import("@/features/form-builder/components/FormPreviewStructure")),
   children: [
     {
       index: true,
-      element: <FormPreviewPage />,
+      lazy: lazyPage(() => import("@/features/form-builder/pages/FormPreviewPage/FormPreviewPage")),
     },
     {
       path: PreviewFormSubPaths.RESPONSE, // response
-      element: <PreviewResponsePage />,
+      lazy: lazyPage(() => import("@/features/form-builder/pages/PreviewResponsePage/PreviewResponsePage")),
     },
   ],
 };

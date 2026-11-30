@@ -1,4 +1,3 @@
-// shared/components/floating-panel/FloatingPanelContent/FloatingPanelContent.tsx
 import React from "react";
 import clsx from "clsx";
 import styles from "./FloatingPanelContent.module.scss";

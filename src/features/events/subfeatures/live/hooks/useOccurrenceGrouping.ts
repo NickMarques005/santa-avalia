@@ -5,10 +5,8 @@ import {
   occurrenceDistanceFromNow,
 } from "@/features/events/subfeatures/live/helpers/occurrenceTemporalState";
 
-// Recalcula temporalState e reordena os grupos por "mais perto de agora"
-// — uma sessão ativa agora sempre primeiro,
-// as demais por distância mínima até now (não só "mais próxima no futuro").
-// Puro: não busca dados, só deriva a partir do que o mock/serviço devolveu.
+// Recalcula temporalState e ordena os grupos por proximidade de agora: sessão ativa primeiro, depois as
+// demais pela distância mínima até now (passadas ou futuras). Só deriva, não busca dados.
 export function useOccurrenceGrouping(
   groups: OccurrenceEvaluationGroup[],
   now: Date = new Date()

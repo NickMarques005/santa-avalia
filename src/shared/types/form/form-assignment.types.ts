@@ -18,9 +18,8 @@ export interface FormAssignment {
   // informativa/visual — o horário do avaliador pode ser validado contra o
   // período do evento inteiro, não só a janela da sessão. Default true.
   restrictedToSessionPeriod: boolean;
-  // Peso relativo (0-100) deste form dentro do projeto — soma de todos os
-  // FormAssignment de um projeto deve ser 100 se algum estiver definido
-  // (validado no backend só na hora de publicar o projeto, Fase C).
+  // Peso relativo (0-100) deste form no projeto. Se algum FormAssignment do projeto tiver peso, a soma
+  // deve dar 100 (o backend valida ao publicar o projeto).
   relativeWeight?: number | null;
   createdAt: string;
   updatedAt?: string;

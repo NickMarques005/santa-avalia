@@ -26,10 +26,8 @@ interface UseEventActivityControlsOptions {
   storageKeyPrefix?: string | null;
 }
 
-// Dono do estado de UI dos filtros (período/scope/não-lidas/ordenação/view)
-// + dos contadores agregados (stats endpoint, não mais contados sobre um
-// array carregado inteiro). Os parâmetros resolvidos (startDate/endDate/
-// scope/unreadOnly/sort) são o que a página passa a useGetEventActivities —
+// Estado de UI dos filtros (período/scope/não-lidas/ordenação/view) e contadores agregados (endpoint de
+// stats). Os parâmetros resolvidos (startDate/endDate/scope/unreadOnly/sort) vão para useGetEventActivities;
 // este hook não filtra nada em memória.
 export function useEventActivityControls(
   eventId: string,

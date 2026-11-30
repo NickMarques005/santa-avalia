@@ -114,10 +114,7 @@ export interface EventMemberSocketPayload {
   event?: AcademicEvent;
 }
 
-// Cobre CRUD de projetos/disciplinas/forms/form-assignments
-// (e, futuramente, occurrence). "discipline" é o único resourceType com
-// emissor tratado no frontend por enquanto; os demais chegam nas próximas
-// fases (Forms/Projetos/FormAssignment).
+// CRUD de projetos/disciplinas/forms/form-assignments. No front, só "discipline" tem tratamento por enquanto.
 export type EventResourceType =
   | "discipline"
   | "form"
@@ -197,11 +194,9 @@ export interface EventResourceSocketPayload {
 }
 
 /**
- * `kind: "task"` — conquistas do checklist automático de progresso do evento
- * (EventMainTask, `useGetEventProgress`/`EventMainTasksSection`). Sem
- * relação com `resourceType:"task"` acima, que é CRUD de tarefa manual
- * (ManualTask) — famílias separadas, mesmo slot de `kind` reservado desde
- * sempre (ver comentário de `EventSocketKind`).
+ * `kind: "task"`: conquistas do checklist automático de progresso (EventMainTask,
+ * `useGetEventProgress`/`EventMainTasksSection`). Não tem relação com `resourceType:"task"`, que é o CRUD
+ * de tarefa manual (ManualTask).
  */
 export type EventMainTaskSocketSubType = "main_task_completed" | "main_task_phase_completed";
 

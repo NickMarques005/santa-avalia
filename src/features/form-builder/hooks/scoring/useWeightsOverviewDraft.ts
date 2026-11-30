@@ -1,4 +1,3 @@
-// hooks/scoring/useWeightsOverviewDraft.ts
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { FormSection } from "@/shared/types/form/form.types";
 import { FormQuestion, isFormQuestion } from "@/shared/types/form/form-content.types";
@@ -49,13 +48,9 @@ export interface UseWeightsOverviewDraftReturn {
 }
 
 /**
- * Rascunho local (fora do Zustand) das seções, editável livremente dentro do
- * `WeightsOverviewFloatingPanel` — só é aplicado no store real (e persistido)
- * quando o usuário clica em "Salvar" no painel. Reaproveita as MESMAS
- * funções puras de `shared/lib/scoring/*` usadas por
- * `app/stores/form-builder/slices/scoring.slice.ts`, espelhando a mesma
- * orquestração de cada action (set/enable/disable de peso, distribuição
- * igual) — sem `get()/set()`, sem `recordHistory`, sem sync Yjs.
+ * Rascunho local das seções (fora do Zustand), editado livremente no `WeightsOverviewFloatingPanel` e só
+ * aplicado ao store quando o usuário salva. Usa as mesmas funções de `shared/lib/scoring/*` e a mesma
+ * orquestração das actions de `scoring.slice.ts`, mas sem `get()/set()`, histórico ou sync Yjs.
  */
 export function useWeightsOverviewDraft(
   isOpen: boolean,

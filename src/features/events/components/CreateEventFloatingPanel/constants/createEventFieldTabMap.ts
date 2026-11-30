@@ -1,4 +1,3 @@
-// src/features/desktop/.../constants/createEventFieldTabMap.ts
 import { CreateEventTabType } from "@/features/events/constants/createEventTab.options";
 
 // Mapa mínimo: só os campos que hoje têm validação required/bloqueante

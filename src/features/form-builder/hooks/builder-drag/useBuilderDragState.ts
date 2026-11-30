@@ -1,15 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { BuilderCanvasRef, DragState, PointerCoords } from "../../types/builder-drag.types";
 
-/**
- * Hook que gerencia todo o estado relacionado ao drag and drop
- *
- * Responsabilidades:
- * - Estado de drag (activeItem, overId, etc)
- * - Tracking de pointer global
- * - Referência do canvas
- * - Observer de altura do overlay
- */
+/** Estado do drag and drop: item ativo, alvo, posição global do ponteiro, ref do canvas e altura do overlay. */
 export const useBuilderDragState = () => {
   const [dragState, setDragState] = useState<DragState>({
     activeItem: null,
@@ -65,13 +57,8 @@ export const useBuilderDragState = () => {
     };
   }, []);
 
-  // IMPORTANTE: memoizados com useCallback — sem isso, cada um vira uma
-  // função NOVA a cada render deste hook. Como `setCanvasRef` é consumido
-  // como dependência de um useEffect em BuilderCanvas, uma identidade
-  // instável fazia esse efeito (e o setState dentro dele) rodar de novo a
-  // cada render do provider — inclusive a cada evento de drag-over —
-  // multiplicando renders desnecessários bem no momento (drag ativo) em que
-  // menos podemos correr risco de instabilidade.
+  // Memoizados porque `setCanvasRef` é dependência de um useEffect no BuilderCanvas: com identidade instável
+  // o efeito (e o setState dele) rodaria a cada render do provider, inclusive a cada drag-over.
   const setCanvasRef = useCallback((ref: BuilderCanvasRef) => {
     setCanvasRefState(ref);
   }, []);

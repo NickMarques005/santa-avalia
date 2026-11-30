@@ -1,4 +1,3 @@
-// src/features/desktop/.../hooks/useEventCreationValidation.ts
 import { useCallback } from "react";
 import { UseFormReturn, FieldPath } from "react-hook-form";
 import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";

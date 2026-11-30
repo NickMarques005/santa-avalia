@@ -87,10 +87,8 @@ export const useFormPublishingHandling = () => {
       publishPanel.close();
       formToastService.published({ formTitle: formData.title, isEventForm: formData.type === "event" });
 
-      // Checkpoint forçado (versão + screenshot, reaproveitando o asset
-      // atual se o visual não mudou) — depois do publish, não antes, pra
-      // não capturar um estado que ainda ia ser bloqueado pela validação.
-      // Best-effort: não afeta o resultado do publish em si.
+      // Checkpoint forçado (versão + screenshot, reaproveitando o asset se o visual não mudou). Roda depois do
+      // publish para não capturar um estado que a validação ainda barraria. Best-effort: não afeta o publish.
       captureVersionSnapshot("publish", { force: true });
 
       return validation;

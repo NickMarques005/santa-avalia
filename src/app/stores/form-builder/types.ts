@@ -64,7 +64,7 @@ export interface RelatedDataSlice {
 // Slice de tema
 export type ThemeSlice = FormThemeConfig;
 
-// Slice de settings - agora é diretamente FormSettings, não aninhado
+// Slice de settings: é o próprio FormSettings, sem aninhamento.
 export interface SettingsSlice {
   settings: FormSettings;
 }

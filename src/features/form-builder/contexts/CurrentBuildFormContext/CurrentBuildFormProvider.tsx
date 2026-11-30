@@ -27,14 +27,10 @@ export const CurrentBuildFormProvider: React.FC<{ children: React.ReactNode }> =
   useEffect(() => {
     initialize(formId);
 
-    // Ao trocar de form ou sair do builder (cleanup roda ANTES do próximo
-    // `initialize`, com `formData` ainda do form que está sendo deixado —
-    // `loadForm` só troca `formData`/`sections` depois do fetch resolver,
-    // nunca de forma síncrona), tenta um checkpoint de versão "leave":
-    // captureVersionSnapshot já decide sozinha (throttle de 2h + nº de
-    // seções/questões alteradas no backend) se vale a pena criar uma versão
-    // nova. Best-effort: já engole os próprios erros, nunca deve bloquear a
-    // navegação.
+    // Ao trocar de form ou sair do builder, tenta um checkpoint de versão "leave". O cleanup roda antes do
+    // próximo `initialize`, ainda com o `formData` do form que está sendo deixado (`loadForm` só troca
+    // depois do fetch). `captureVersionSnapshot` decide se vale criar versão (throttle de 2h + quantidade de
+    // mudanças no backend) e engole os próprios erros, então nunca bloqueia a navegação.
     return () => {
       void captureVersionSnapshot("leave");
     };

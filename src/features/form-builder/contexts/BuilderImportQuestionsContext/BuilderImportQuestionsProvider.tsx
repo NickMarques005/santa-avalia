@@ -12,12 +12,8 @@ import { useFormItemsSelection } from "../../hooks/import-questions/useFormItems
 import { useFormQuestionsImportExecution } from "../../hooks/import-questions/useFormQuestionsImportExecution";
 
 /**
- * Provider para gerenciar a importação de questões no sidebar
- * Responsabilidades:
- * - Receber formulários completos do painel de seleção
- * - Converter formulários em flat lists para renderização
- * - Gerenciar seleção de itens (questões, seções, etc)
- * - Executar importação de itens selecionados para o formulário atual
+ * Importação de questões na sidebar: recebe os formulários escolhidos, converte em listas lineares,
+ * controla a seleção e importa os itens marcados no formulário atual.
  */
 const BuilderImportQuestionsProvider: React.FC<
   BuilderImportQuestionsProviderProps

@@ -228,10 +228,8 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
           break;
         }
         case "resource": {
-          // Recursos são listas paginadas — mesmo padrão do "member": sem
-          // merge de cache, só invalidação (o hook de lista refaz a busca).
-          // "discipline" (Fase A), "form" (Fase B) e "project"/
-          // "form_assignment" (Fase C) têm consumidor no frontend.
+          // Recursos são listas paginadas: como em "member", só invalida o cache e o hook de lista refaz a busca.
+          // "discipline", "form", "project" e "form_assignment" têm consumidor no front.
           switch (payload.resourceType) {
             case "discipline":
               queryClient.invalidateQueries({

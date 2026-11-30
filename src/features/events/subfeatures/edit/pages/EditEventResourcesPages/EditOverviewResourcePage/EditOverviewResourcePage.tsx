@@ -90,8 +90,7 @@ const EditOverviewResourcePage: React.FC = () => {
     pageSize: 24,
   });
 
-  // Reseta pra página 1 sempre que busca/tipo/ordenação/atenção mudam — mesmo
-  // padrão de useEventProjectControls/EditProjectResourcePage (Fase C).
+  // Volta para a página 1 quando busca, tipo, ordenação ou atenção mudam (como em EditProjectResourcePage).
   useEffect(() => {
     setPaginationModel((prev) => (prev.page === 0 ? prev : { ...prev, page: 0 }));
   }, [

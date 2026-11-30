@@ -31,8 +31,7 @@ interface EventFormGridProps extends FormItemActionHandlers {
   canManageResources?: boolean;
 }
 
-// `items` já vem só com a página atual (busca real via useListEventForms,
-// server-side) — diferente de Disciplinas na Fase A, nada de re-fatiar aqui.
+// `items` já vem só com a página atual (useListEventForms, server-side); nada de re-fatiar aqui.
 const EventFormGrid: React.FC<EventFormGridProps> = ({
   items,
   total,

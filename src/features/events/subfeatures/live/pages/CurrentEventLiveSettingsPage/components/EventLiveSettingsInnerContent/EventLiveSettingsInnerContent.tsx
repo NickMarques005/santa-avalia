@@ -35,13 +35,10 @@ interface EventLiveSettingsInnerContentProps {
   readOnly?: boolean;
 }
 
-// Subconjunto curado de EventSettings pro evento em andamento — só os grupos
-// de LIVE_SETTINGS_VISIBLE_GROUPS (Avaliação/Notificações/Colaboração
-// inteiros, exceto Notificações que usa SettingsNotificationsLiveView com
-// menos campos, ver LIVE_SETTINGS_ALLOWED_SEARCH_ENTRY_IDS). Reaproveita a
-// mesma navegação/busca/save de EventEditSettingsInnerContent — ambos
-// operam sobre o mesmo EventSettings/form (EditEventSettingsProvider), só
-// mudam o que é exposto na tela.
+// Subconjunto de EventSettings exposto no evento em andamento: os grupos de LIVE_SETTINGS_VISIBLE_GROUPS
+// (Avaliação, Notificações e Colaboração), com Notificações reduzida via SettingsNotificationsLiveView
+// (ver LIVE_SETTINGS_ALLOWED_SEARCH_ENTRY_IDS). Navegação, busca e save são os de
+// EventEditSettingsInnerContent, sobre o mesmo form do EditEventSettingsProvider.
 const EventLiveSettingsInnerContent: React.FC<EventLiveSettingsInnerContentProps> = ({
   eventId,
   readOnly = false,

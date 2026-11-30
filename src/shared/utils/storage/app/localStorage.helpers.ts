@@ -1,5 +1,3 @@
-// src/shared/utils/storage/app/localStorage.helpers.ts
-
 import { LocalStorageKey } from "@/shared/constants/storage/local/localStorage-keys";
 
 export const localStorageSet = (

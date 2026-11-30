@@ -11,13 +11,8 @@ export type ProjectSortValue = "recent" | "nameAsc" | "grade";
 export type ProjectViewType = "grid" | "list";
 export type ProjectAttentionFilterValue = "all" | "attention";
 
-// Diferente da Fase A (Disciplinas, client-side por decisão de escopo), a
-// listagem de Projetos é server-side de verdade (Fase C) — este hook só
-// gerencia o ESTADO dos controles de UI; busca/filtro/ordenação de fato
-// acontecem via useListEventProjects (query params), não aqui.
-// disciplineOptions, diferente de projectOptions em Forms (Fase B, sem
-// fonte real ainda), já tem fonte real desde a Fase A — busca a lista
-// completa de disciplinas do evento pra popular o dropdown.
+// Só o estado dos controles de UI; busca, filtro e ordenação acontecem no backend via useListEventProjects
+// (query params). `disciplineOptions` busca a lista completa de disciplinas do evento para o dropdown.
 export function useEventProjectControls(eventId: string | null) {
   const searchControls = useSearchInput({ debounceMs: 300 });
 

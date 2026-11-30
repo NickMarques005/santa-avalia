@@ -31,13 +31,9 @@ const MIN_TIMELINE_WIDTH_PX = 640;
 const MIN_CARD_WIDTH_PX = 170;
 
 const MS_PER_MINUTE = 60_000;
-// Passos candidatos (minutos) pra régua de horas — do mais fino ao mais
-// grosso. O passo de verdade é escolhido em runtime (ver axisStepMinutes)
-// com base na largura real disponível por minuto de range: um passo fixo
-// (ex: sempre 15min) fica ótimo num dia curto/com poucas sessões, mas num
-// dia longo (ex: 08h-18h) com poucas sessões (sem o scaling de
-// MIN_CARD_WIDTH_PX puxando a largura pra cima) sobra pouquíssimo espaço por
-// tick — os horários (ex: "08h15", "08h30") acabam se sobrepondo.
+// Passos candidatos da régua (minutos), do mais fino ao mais grosso. O passo é escolhido em runtime
+// (axisStepMinutes) pela largura disponível por minuto: num dia longo com poucas sessões, um passo fixo
+// de 15min sobreporia os rótulos ("08h15", "08h30").
 const AXIS_STEP_CANDIDATES_MINUTES = [5, 10, 15, 20, 30, 60, 120];
 // Espaço mínimo (px) entre dois ticks pro horário renderizar legível — maior
 // em telas pequenas (mobileLarge/600px pra baixo), onde cada tick some entre
@@ -48,16 +44,9 @@ const MIN_PX_PER_TICK_SMALL_SCREEN = 84;
 // Bate com `margin.item.vertical` nas options do vis-timeline abaixo.
 const ITEM_VERTICAL_MARGIN_PX = 18;
 
-// Altura inicial do `.mount` antes da primeira medição real (ver
-// `mountHeightPx`/ResizeObserver abaixo) — só evita um flash de altura 0 no
-// primeiro paint, antes do vis-timeline sequer existir. Depois disso, a
-// altura nunca mais é um valor "adivinhado": é sempre a altura real do
-// conteúdo, lida ao vivo do próprio `.vis-timeline` (dom.root) e animada via
-// CSS `transition` (ver `.mount` no .scss) — inclusive DURANTE uma troca de
-// dia, onde a mudança fica escondida por baixo do `BaseLoader` (ver
-// `isDayTransitioning` mais abaixo) até estabilizar no valor final; o
-// usuário nunca vê o valor intermediário, só a transição suave do tamanho
-// antigo pro novo quando o loading sai.
+// Altura inicial do `.mount` só para o primeiro paint não ter altura 0. Depois, a altura é sempre a real do
+// conteúdo (`.vis-timeline`, via ResizeObserver) e anima por CSS `transition`. Na troca de dia, a mudança
+// acontece por baixo do `BaseLoader` (`isDayTransitioning`), e o usuário só vê a transição final.
 const STANDARD_TIMELINE_HEIGHT_PX = 260;
 
 // Timeline (vis-timeline) da aba Sessões: a janela de tempo
@@ -114,26 +103,14 @@ const LiveSessionsTimeline: React.FC<LiveSessionsTimelineProps> = ({ groups, ran
   const chronologicalOrderRef = useRef(chronologicalOrder);
   chronologicalOrderRef.current = chronologicalOrder;
 
-  // Dias que não são "hoje" (passados ou futuros) não contêm o instante
-  // "Agora" dentro da janela [rangeStartMs, rangeEndMs]. Se deixar
-  // `showCurrentTime` ligado mesmo assim, o vis-timeline extrapola a posição
-  // do marcador (toScreen calcula x proporcional à janela visível, sem
-  // clampar em min/max) pra um x muito fora da área renderizada — e como os
-  // painéis do vis-timeline são overflow:visible (ver .scss), esse x vira
-  // scroll horizontal "gigante" em `.outer` só pra alcançar um marcador que
-  // não faz sentido fora do dia selecionado.
+  // Fora de "hoje", o instante atual não está em [rangeStartMs, rangeEndMs]. Com `showCurrentTime` ligado o
+  // vis-timeline posiciona o marcador sem clampar, e como os painéis são overflow:visible isso gera um scroll
+  // horizontal enorme em `.outer`.
   const isNowWithinRange = now.getTime() >= range.rangeStartMs && now.getTime() <= range.rangeEndMs;
 
-  // A largura de cada item no vis-timeline é só proporção do tempo (duração
-  // do item / duração total do range) × largura do mount — então "dar um
-  // min-width pro mount" sozinho não resolve nada: com o range fixo, mais
-  // itens (ou itens mais curtos) sempre geram itens mais estreitos, não
-  // importa o quão largo o mount seja em termos absolutos. O que precisa ser
-  // garantido é que a sessão MAIS CURTA do dia ainda renderize com pelo
-  // menos MIN_CARD_WIDTH_PX — a partir dela, escala a largura do mount
-  // inteiro (todo o resto fica proporcionalmente maior, nunca menor). O
-  // `.outer` (overflow-x: auto) cuida do scroll horizontal quando isso passa
-  // da largura da viewport.
+  // No vis-timeline a largura de cada item é (duração do item / duração do range) × largura do mount, então
+  // um min-width no mount não basta. O que se garante é que a sessão mais curta do dia tenha pelo menos
+  // MIN_CARD_WIDTH_PX, escalando o mount inteiro a partir dela. O `.outer` (overflow-x: auto) faz o scroll.
   const mountMinWidthPx = useMemo(() => {
     const totalRangeMs = range.rangeEndMs - range.rangeStartMs;
     if (totalRangeMs <= 0 || groups.length === 0) return MIN_TIMELINE_WIDTH_PX;
@@ -222,19 +199,10 @@ const LiveSessionsTimeline: React.FC<LiveSessionsTimelineProps> = ({ groups, ran
     const timeline = new Timeline(mountRef.current, itemsRef.current, options);
     timelineRef.current = timeline;
 
-    // O vis-timeline sempre registra, no elemento raiz, os reconhecedores
-    // Hammer.js padrão do preset (tap, press, pan, swipe, pinch, rotate) —
-    // independente de moveable/zoomable/selectable, que só desligam o
-    // HANDLER de cada gesto, nunca o reconhecedor em si. Enquanto um
-    // reconhecedor de pan/swipe/pinch está ATIVO, o Hammer calcula um
-    // touch-action PRÓPRIO a partir dele (não a partir do `touch-action` CSS
-    // real do elemento — ver .module.scss) e usa ESSE valor pra decidir se
-    // chama `preventDefault()` em cada arrasto, o que trava o scroll nativo
-    // do `.outer` no touch. Como moveable, zoomable e selectable são sempre
-    // false aqui, nenhum desses três gestos tem função nenhuma — desativando
-    // os três de vez, a ação computada fica vazia e o Hammer não chama mais
-    // preventDefault(). "tap" e "press" continuam ativos (é o que abre o
-    // popover do card no toque).
+    // O vis-timeline registra no root os reconhecedores Hammer.js do preset (tap, press, pan, swipe, pinch,
+    // rotate); moveable/zoomable/selectable só desligam os handlers. Com pan/swipe/pinch ativos, o Hammer calcula
+    // o próprio touch-action e chama `preventDefault()` nos arrastos, travando o scroll nativo do `.outer` no
+    // touch. Esses gestos não têm uso aqui, então são desligados. "tap" e "press" ficam (abrem o popover do card).
     type HammerRecognizerLike = { set: (options: Record<string, unknown>) => void };
     type HammerManagerLike = { get: (name: string) => HammerRecognizerLike | null };
     const hammer = (timeline as unknown as { hammer?: HammerManagerLike }).hammer;
@@ -242,21 +210,9 @@ const LiveSessionsTimeline: React.FC<LiveSessionsTimelineProps> = ({ groups, ran
     hammer?.get("swipe")?.set({ enable: false });
     hammer?.get("pinch")?.set({ enable: false });
 
-    // O ItemSet interno (dono dos cards) cria um SEGUNDO Hammer manager,
-    // independente do de cima, num elemento diferente: `.vis-panel.vis-center`
-    // (o painel com overflow que efetivamente contém os itens — não o
-    // `.vis-timeline`/dom.root tratado acima). Esse manager sempre habilita
-    // um reconhecedor "pan" com `direction: ALL` (serviria pra arrastar um
-    // item selecionado — irrelevante aqui, selectable/editable são false) e
-    // mantém o "swipe" padrão do preset (direction horizontal) ativo. Como
-    // são instâncias Hammer distintas em elementos distintos, desligar só a
-    // de cima não basta: esse painel calcula seu PRÓPRIO touch-action
-    // ("none"/"pan-y") a partir desses dois reconhecedores e, sendo
-    // ANCESTRAL do ponto tocado (o card), essa restrição prevalece sobre o
-    // valor mais permissivo do `.vis-timeline" acima (touch-action efetivo =
-    // interseção com TODOS os ancestrais, não só o mais próximo) — por isso
-    // o swipe horizontal continuava travado mesmo com o hammer do root já
-    // desabilitado.
+    // O ItemSet (dono dos cards) cria um segundo Hammer manager em `.vis-panel.vis-center`, com "pan" em todas
+    // as direções e o "swipe" horizontal do preset. Como esse painel é ancestral do card e o touch-action efetivo
+    // é a interseção de todos os ancestrais, ele também trava o swipe horizontal; precisa ser desligado à parte.
     const itemSetHammer = (timeline as unknown as { itemSet?: { hammer?: HammerManagerLike } }).itemSet?.hammer;
     itemSetHammer?.get("pan")?.set({ enable: false });
     itemSetHammer?.get("swipe")?.set({ enable: false });
@@ -291,12 +247,8 @@ const LiveSessionsTimeline: React.FC<LiveSessionsTimelineProps> = ({ groups, ran
     timeline.setWindow(range.rangeStartMs, range.rangeEndMs, { animation: false });
   }, [range.rangeStartMs, range.rangeEndMs]);
 
-  // Detecta troca de dia de verdade (não dispara por causa do "Agora"
-  // recalculando `range` a cada segundo pra um dia sem sessão — ver
-  // buildSessionsTimelineRange — porque compara os VALORES, não a
-  // identidade do objeto) e liga o loading. A partir daqui, até a conclusão
-  // detectada no efeito de sync do DataSet mais abaixo, a UI mostra só o
-  // `BaseLoader` por cima.
+  // Detecta troca real de dia comparando valores (o `range` de um dia sem sessão é recriado a cada segundo
+  // pelo "Agora", ver buildSessionsTimelineRange) e liga o loading até o sync do DataSet terminar.
   useEffect(() => {
     if (prevRangeKeyRef.current === rangeKey) return;
     prevRangeKeyRef.current = rangeKey;
@@ -356,12 +308,9 @@ const LiveSessionsTimeline: React.FC<LiveSessionsTimelineProps> = ({ groups, ran
     );
   }, [groups]);
 
-  // Conclusão da troca de dia (ver `isDayTransitioning` acima): só desliga o
-  // loading quando TODOS os grupos do dia novo já têm elemento renderizado
-  // (ou não há nenhum). Os dois `requestAnimationFrame` encadeados dão um
-  // respiro pro vis-timeline reempilhar com a altura real dos cards (ver o
-  // ResizeObserver de "nudge" logo abaixo) antes de revelar — a timeline só
-  // aparece quando já está pronta, nunca no meio do redesenho.
+  // Fim da troca de dia: só desliga o loading quando todos os grupos do dia novo têm elemento renderizado
+  // (ou não há grupos). Os dois `requestAnimationFrame` dão tempo de o vis-timeline reempilhar com a altura
+  // real dos cards antes de revelar.
   useEffect(() => {
     if (!isDayTransitioningRef.current) return;
     const allRendered = groups.every((group) => elementsRef.current.has(group.occurrence.id));
@@ -383,15 +332,9 @@ const LiveSessionsTimeline: React.FC<LiveSessionsTimelineProps> = ({ groups, ran
     };
   }, [groups, renderedItemIds]);
 
-  // O vis-timeline empilha (evita sobreposição de sessões concorrentes) na
-  // hora que o item entra no DataSet — mas nesse momento o card ainda não
-  // pintou de verdade (o portal React só comita DEPOIS, num commit
-  // separado), então ele empilha com altura ~0 e os cards ficam sobrepostos
-  // até algo forçar um reempilhamento. `stackDirty` (interno do vis-timeline)
-  // só é marcado de novo quando um item recebe `setData` — por isso, ao
-  // detectar que o conteúdo portalizado ganhou altura de verdade, a gente
-  // republica o próprio item no DataSet (sem mudar nada, só id) só pra
-  // disparar esse `setData`/reempilhamento com a altura real.
+  // O vis-timeline empilha (para sessões concorrentes não se sobreporem) quando o item entra no DataSet, mas o
+  // card portalizado ainda não pintou e tem altura ~0. O reempilhamento só acontece quando um item recebe
+  // `setData` (`stackDirty`), então, quando o conteúdo ganha altura, o item é republicado sem mudanças.
   useEffect(() => {
     if (renderedItemIds.length === 0) return;
     const dataset = itemsRef.current;

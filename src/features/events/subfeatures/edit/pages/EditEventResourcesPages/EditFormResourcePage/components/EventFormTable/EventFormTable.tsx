@@ -18,8 +18,7 @@ interface EventFormTableProps {
   onRowClick?: (row: EditFormItem) => void;
 }
 
-// paginationMode="server" — `items` já vem só com a página atual (busca real
-// via useListEventForms), diferente de Disciplinas na Fase A (client-side).
+// paginationMode="server": `items` já vem só com a página atual (useListEventForms).
 const EventFormTable: React.FC<EventFormTableProps> = ({
   columns,
   items,

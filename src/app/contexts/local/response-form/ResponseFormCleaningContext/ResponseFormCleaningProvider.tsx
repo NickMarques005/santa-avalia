@@ -6,14 +6,8 @@ import { useResponseFormData } from "@/app/contexts/local/response-form/Response
 import { useResponseScoringData } from "@/app/contexts/local/response-form/ResponseScoringDataContext";
 
 /**
- * ResponseFormCleaningProvider
- *
- * Responsabilidade: orquestrar a limpeza completa do formulário.
- *
- * Fluxo de limpeza:
- * 1. clearResponses() — limpa respostas do formulário
- * 2. clearScoringData() — limpa rubricas e pontuações manuais
- * 3. onClear?.() — callback externo opcional
+ * Limpeza completa do formulário, nesta ordem: `clearResponses()` (respostas), `clearScoringData()`
+ * (rubricas e notas manuais) e `onClear?.()` (callback externo).
  */
 export const ResponseFormCleaningProvider: React.FC<ResponseFormCleaningProviderProps> = ({
   onClear,

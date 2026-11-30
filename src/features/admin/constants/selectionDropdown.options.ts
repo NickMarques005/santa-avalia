@@ -1,5 +1,3 @@
-// shared/constants/options/dropdown/ui/selectionDropdown.options.ts
-
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import {
   PiSelectionBackgroundBold,

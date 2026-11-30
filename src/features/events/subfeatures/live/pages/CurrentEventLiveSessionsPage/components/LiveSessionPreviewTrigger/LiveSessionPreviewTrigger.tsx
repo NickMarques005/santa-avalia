@@ -21,17 +21,12 @@ interface LiveSessionPreviewTriggerProps {
   style?: React.CSSProperties;
 }
 
-// Card de sessão + painel de detalhe sob demanda, só no clique (sem hover —
-// abrir sozinho ao passar o mouse incomodava mais do que ajudava). O painel
-// é um DefaultDrawer: lateral direita em telas normais, vira gaveta inferior
-// a partir de isMobileLargeDown.
+// Card de sessão que abre o painel de detalhe no clique (sem hover). O painel é um DefaultDrawer: lateral
+// direita em telas normais, gaveta inferior a partir de isMobileLargeDown.
 //
-// O botão que abre e o <DefaultDrawer> ficam como IRMÃOS aqui (não um dentro
-// do outro) de propósito: o DefaultDrawer é portalizado pro body, mas eventos
-// sintéticos do React continuam subindo pela ÁRVORE DE COMPONENTES, não pelo
-// DOM — se o onClick de abrir estivesse num ancestral comum do botão E do
-// drawer, um clique no backdrop borbulharia de volta pra esse onClick e
-// reabria o painel na hora (o fechar "não funcionava").
+// Botão e <DefaultDrawer> são irmãos de propósito. O drawer é portalizado, mas eventos sintéticos do React
+// sobem pela árvore de componentes, não pelo DOM: com o onClick de abrir num ancestral comum, o clique no
+// backdrop subiria até ele e reabriria o painel.
 const LiveSessionPreviewTrigger: React.FC<LiveSessionPreviewTriggerProps> = ({
   group,
   siblingGroups,

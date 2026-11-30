@@ -9,10 +9,8 @@ export interface FormStatusCounts {
   closed: number;
 }
 
-// Sem endpoint de contagem agregada por status no backend: deriva os totais via
-// 4 buscas leves (limit:1, só lemos o `total` da paginação), mesma
-// estratégia usada em Disciplinas na Fase A, mas sem baixar a lista inteira
-// já que aqui a listagem principal é paginada de verdade.
+// Sem endpoint de contagem por status: deriva os totais de 4 buscas leves (limit:1, lendo só o `total`
+// da paginação), sem baixar a lista inteira.
 export function useFormStatusCounts(eventId: string | null): {
   counts: FormStatusCounts;
   isLoading: boolean;

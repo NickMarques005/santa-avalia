@@ -94,7 +94,7 @@ function expandDaily(
     result.set(iso, [...existing, occurrenceFromSlot(slot)]);
   });
 
-  // included dates outside the rule
+  // datas incluídas fora da regra
   slot.includedDates?.forEach((iso) => {
     const d = parseDate(iso);
     if (isExcluded(d, slot.excludedDates) || isExcluded(d, periodExcluded)) return;

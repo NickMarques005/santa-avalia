@@ -28,10 +28,8 @@ export function isScheduledAtWithinSession(
 ): boolean {
   const date = parseISO(iso);
   if (!isValid(date)) return true;
-  // `startsAt`/`endsAt` são obrigatórios no tipo, mas isso não garante o
-  // runtime — sessões vindas da API sem esses campos preenchidos não podem
-  // derrubar o painel inteiro (parseISO(undefined) estoura por dentro,
-  // antes mesmo do isValid rodar).
+  // `startsAt`/`endsAt` são obrigatórios no tipo, mas sessão da API sem eles não pode derrubar o painel
+  // (parseISO(undefined) lança antes do isValid).
   if (!session.startsAt || !session.endsAt) return true;
   const startsAt = parseISO(session.startsAt);
   const endsAt = parseISO(session.endsAt);
@@ -39,15 +37,10 @@ export function isScheduledAtWithinSession(
   return date >= startsAt && date <= endsAt;
 }
 
-// Usado tanto na validação de save (useEditFormAssignmentBehavior) quanto
-// na checagem de conflito ao mover de sessão (useSessionAssignmentActions)
-// — critério único de "horário de avaliador incompatível", pra não
-// duplicar a regra nos dois lugares.
-//
-// `restrictedToSessionPeriod` (default true, ver FormAssignment) — quando
-// false, a sessão designada é só informativa/visual: ignora `session` e
-// valida sempre contra o período do evento inteiro, mesmo com sessão
-// atribuída.
+// Critério único de "horário de avaliador incompatível", usado na validação do save
+// (useEditFormAssignmentBehavior) e no conflito ao mover de sessão (useSessionAssignmentActions).
+// Com `restrictedToSessionPeriod` false (default true, ver FormAssignment) a sessão é só informativa e a
+// validação usa sempre o período do evento inteiro.
 export function getEvaluatorsOutsideWindow(
   evaluators: FormAssignedEvaluator[],
   session: EventSession | null,

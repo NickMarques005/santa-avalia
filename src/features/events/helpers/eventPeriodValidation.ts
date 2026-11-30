@@ -1,4 +1,3 @@
-// src/shared/utils/validation/period/validatePeriod.ts
 import {
   EventPeriodSlot,
   SingleSlot,
@@ -23,13 +22,10 @@ export interface PeriodValidationIssue {
   field?: string;
 }
 
-// Validação de domínio do período — cobertura de slots, recorrência plausível
-// e coerência de datas. Não depende de hooks do React: pode ser chamada tanto
-// de dentro de um componente (via useValidatePeriod abaixo) quanto de fora,
-// como em handlers de submit (ex: useEventCreationValidation).
-// O schema Zod (periodSchema) valida forma (datas parseáveis, endDate >= startDate);
-// esta função valida semântica de negócio (os slots realmente cobrem o evento?),
-// que não é prática de expressar em superRefine sem perder legibilidade.
+// Validação de negócio do período: cobertura dos slots, recorrência plausível e coerência de datas. Não usa
+// hooks, então serve tanto em componente (useValidatePeriod) quanto em handler de submit
+// (useEventCreationValidation). O Zod (periodSchema) cuida da forma (datas válidas, endDate >= startDate);
+// a cobertura dos slots ficaria ilegível num superRefine.
 export function validateEventPeriod(
   slots: EventPeriodSlot[] = [],
   startDate?: string | null,
@@ -37,10 +33,8 @@ export function validateEventPeriod(
 ): PeriodValidationIssue[] {
   const issues: PeriodValidationIssue[] = [];
 
-  // Período é opcional (pode ser definido depois) — se nada foi preenchido
-  // (sem startDate, sem endDate, sem slots), não há o que validar. Só passa a
-  // validar de verdade a partir do momento em que o usuário começa a
-  // preencher algo (ex: slots sem startDate continua sendo erro real).
+  // O período é opcional. Sem startDate, endDate e slots não há o que validar; a partir do primeiro campo
+  // preenchido, valida de verdade (slots sem startDate é erro).
   const hasStartDate = !!(startDate && String(startDate).trim());
   const hasEndDate = !!(endDate && String(endDate).trim());
   const hasSlots = Array.isArray(slots) && slots.length > 0;
@@ -94,11 +88,8 @@ export function validateEventPeriod(
   const isDateInRange = (d: Date, from: Date, to: Date) =>
     d.getTime() >= from.getTime() && d.getTime() <= to.getTime();
 
-  // Interseção da janela do período com a vigência própria do slot
-  // (effectiveStartDate/effectiveEndDate) — sem isso, um slot daily/weekly
-  // cuja vigência termina antes do fim do período seria contado como
-  // "cobrindo" o último dia do evento, gerando falso-negativo no warning
-  // de coversLast.
+  // Interseção da janela do período com a vigência do slot (effectiveStartDate/effectiveEndDate): um slot
+  // daily/weekly que termina antes do fim do período não cobre o último dia.
   const effectiveWindow = (slot: EventPeriodSlot, from: Date, to: Date) => {
     const effStart = slot.effectiveStartDate
       ? parseDateLocal(slot.effectiveStartDate)

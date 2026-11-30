@@ -39,15 +39,10 @@ export function buildEventSettingsPatch(
   return patch;
 }
 
-// RolePermissionsSchema do backend exige canEditEvent/canManageMembers como
-// boolean em qualquer role incluída no PATCH — o default de "avaliador"
-// (defaultEventRolePermissions.ts) só define canGrade/canViewActivities, então
-// sem isso o primeiro toggle numa permissão de avaliador quebraria com 400.
-// Exportado porque EditEventSettingsProvider também aplica isso ao montar os
-// defaults do form (buildDefaults) — sem essa normalização "na entrada", o
-// form nasce com roles.avaliador faltando esses 2 campos obrigatórios do
-// schema, e QUALQUER save (mesmo de um campo não relacionado a roles) falha
-// na validação cheia do form com um erro genérico e sem pista de onde é.
+// O RolePermissionsSchema do backend exige canEditEvent/canManageMembers como boolean em toda role enviada
+// no PATCH, e o default de "avaliador" (defaultEventRolePermissions.ts) só define canGrade/canViewActivities;
+// sem completar, o PATCH volta 400. Exportado porque o EditEventSettingsProvider aplica o mesmo nos defaults
+// do form (buildDefaults): senão o form nasce inválido e qualquer save falha com erro genérico.
 export function normalizeEventRolePermissions(
   roles: EventRolePermissionsMap,
 ): EventRolePermissionsMap {

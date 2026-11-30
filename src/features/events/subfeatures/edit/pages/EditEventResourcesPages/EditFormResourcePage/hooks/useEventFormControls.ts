@@ -9,13 +9,8 @@ import {
   EventFormViewType,
 } from "../types.ts/event-form.types";
 
-// Diferente da Fase A (Disciplinas, client-side por decisão de escopo), a
-// listagem de Forms é server-side de verdade — este hook só gerencia o
-// ESTADO dos controles de UI; busca/filtro/ordenação de fato acontecem via
-// useListEventForms (query params), não aqui. `projectOptions` fica vazio
-// até Projetos/FormAssignment (Fase C) popularem projectId/projectName nos
-// itens reais — o filtro de projeto continua existente na UI, mas sem
-// opções úteis por enquanto.
+// Só o estado dos controles de UI; busca, filtro e ordenação acontecem no backend via useListEventForms
+// (query params). `projectOptions` só tem "Todos os projetos": o filtro de projeto ainda não tem fonte de opções.
 export function useEventFormControls() {
   const searchControls = useSearchInput({ debounceMs: 300 });
 

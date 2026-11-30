@@ -12,12 +12,8 @@ import {
 } from "../../helpers/builder/builderFormMapping.helper";
 
 /**
- * Hook para converter formulários em flat lists para renderização
- *
- * Estrutura da flat list:
- * - Cada formulário vira uma lista linear de itens
- * - Seções e conteúdos são mapeados com IDs compostos
- * - Facilita renderização e seleção de itens
+ * Converte cada formulário numa lista linear de itens (seções e conteúdos com IDs compostos),
+ * que é o formato usado para renderizar e selecionar na importação.
  */
 export const useFormFlatMapping = (forms: FormWithSections[]) => {
   // Mapeia cada formulário para sua flat list

@@ -5,23 +5,13 @@ import type {
 } from "@/shared/types/form/form.types";
 
 /**
- * HELPER: Flags de dirty para mutações de sections/content.
+ * Flags de dirty para mutações de seções/conteúdo.
  *
- * Em forms `type:"event"` essa estrutura já sincroniza pro Y.Doc a cada
- * mutação (`yjsSync.middleware.ts`) e persiste via WebSocket + IndexedDB
- * — nunca entra no PATCH REST (`persistence.actions.ts`
- * exclui `sections` do payload pra `event`, e `triggerFormBuilderAutoSave`
- * pula o autosave REST pra mudança estrutural em form `event`). Forçar
- * `isDirty`/`hasUnsavedChanges` pra `true` nesse caso deixava o aviso de
- * "dados não salvos" (`UnsavedDataProvider`) preso pra sempre: nada nunca
- * dispara o PATCH que resetaria essas flags. Por isso aqui simplesmente
- * preserva o valor atual (uma mudança já não-REST não pode "sujar" nem
- * "limpar" esse estado) — se já havia uma edição REST pendente (título,
- * settings, etc.), continua true até o autosave dela resolver; se não havia
- * nenhuma, permanece false, refletindo a realidade (Yjs já cobriu).
+ * Em `type:"event"` a estrutura salva pelo Y.Doc (WebSocket + IndexedDB) e nunca entra no PATCH REST. Se
+ * marcasse `isDirty`/`hasUnsavedChanges`, nenhum PATCH viria limpar as flags e o aviso de "dados não salvos"
+ * ficaria preso. Então preserva o valor atual: continua true se havia edição REST pendente, false se não.
  *
- * Em `type:"single"` mantém o comportamento de sempre: força `true`, já que
- * é o único jeito de persistir a estrutura (não tem Yjs cobrindo nada).
+ * Em `type:"single"` marca true, porque o PATCH é o único jeito de salvar a estrutura.
  */
 export const structuralDirtyFlags = (
   state: FormBuilderStore

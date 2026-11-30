@@ -17,20 +17,16 @@ export const useBuilderScoringSync = () => {
   const updateScoringConfig = useFormBuilderStore((state) => state.updateScoringConfig);
   const setSections = useFormBuilderStore((state) => state.setSections);
 
-  // Self-heal: corrige rubricas/pesos de opções/grid que ficaram fora de
-  // sincronia com o maxPoints da questão (dados salvos antes do rescale
-  // automático existir, ou de algum caminho que ainda não recalcula os
-  // dependentes). Roda só uma vez por formulário carregado, não a cada
-  // edição — reconciliação é idempotente mas não precisa rodar em toda
-  // mudança de `sections`.
+  // Corrige rubricas e pesos de opções/grid fora de sincronia com o maxPoints da questão (dados salvos
+  // assim ou caminhos que não recalculam os dependentes). A reconciliação é idempotente; roda uma vez por
+  // formulário carregado, não a cada mudança de `sections`.
   const reconciledFormIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!formId || reconciledFormIdRef.current === formId) return;
     reconciledFormIdRef.current = formId;
 
-    // Pesos que não fecham (perguntas ≠ 100% da seção, seções ≠ 100% do form, pergunta pontuada em seção sem peso) —
-    // drafts gravados antes do reequilíbrio automático das mudanças de estrutura.
+    // Pesos que não fecham: perguntas ≠ 100% da seção, seções ≠ 100% do form ou pergunta pontuada em seção sem peso.
     const balanced = reconcileScoringAfterStructureChange(sections, sections, getMaxScoreFromSettings(formSettings));
     const { sections: reconciled, changed } = reconcileSectionsScoringDependents(balanced);
 

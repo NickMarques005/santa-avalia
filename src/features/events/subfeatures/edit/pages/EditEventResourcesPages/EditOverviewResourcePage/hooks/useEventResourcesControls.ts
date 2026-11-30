@@ -15,9 +15,8 @@ export type ResourcesTableViewType = "list" | "grid";
 // (useEventFormControls) / EventProjectAttentionFilterValue.
 export type ResourcesAttentionFilterValue = "all" | "attention";
 
-// Só o ESTADO dos controles da toolbar (busca/tipo/ordenação/visualização) —
-// busca/filtro/ordenação de fato acontecem via useListEventResources (query
-// params), mesmo padrão de useEventProjectControls (Fase C de Projetos).
+// Só o estado dos controles da toolbar (busca/tipo/ordenação/visualização); a busca acontece no backend
+// via useListEventResources (query params), como em useEventProjectControls.
 export function useResourcesTableControls() {
   const searchControls = useSearchInput({ debounceMs: 300 });
 

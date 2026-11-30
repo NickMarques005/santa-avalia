@@ -66,22 +66,16 @@ export const useFormBuilderSaveStatus = (): {
 };
 
 /**
- * Hook para o indicador de "nova versão criada" — visível por alguns
- * segundos toda vez que `getLastVersionCreatedAt()` muda de valor (uma
- * versão foi de fato criada, não só reaproveitada/pulada pelo throttle de
- * 2h). Mesmo padrão de auto-hide de `useFormBuilderSaveStatus`, mas
- * disparado por MUDANÇA de valor em vez de uma transição de estado
- * booleana (não existe um "idle -> criando -> criado", só o timestamp final).
+ * Indicador de "nova versão criada": aparece por alguns segundos quando `getLastVersionCreatedAt()` muda,
+ * ou seja, quando uma versão foi de fato criada (não pulada pelo throttle de 2h). Reage à mudança do
+ * timestamp, já que não há um estado "criando".
  */
 export const useFormBuilderVersionStatus = (): { visible: boolean } => {
   const lastVersionCreatedAt = useStore((state) => state.getLastVersionCreatedAt());
 
   const [visible, setVisible] = useState(false);
-  // Inicializa com o valor já presente no mount (em vez de `null`) — esse
-  // timestamp é um módulo global, não escopado ao form aberto, então sem
-  // isso qualquer entrada no builder após UMA versão já ter sido criada na
-  // sessão (em qualquer form) disparava o badge na hora, sem uma versão
-  // nova de fato ter sido criada agora.
+  // Começa com o valor do mount, não `null`: o timestamp é global (não por form), então senão o badge
+  // apareceria ao entrar no builder depois de qualquer versão criada na sessão.
   const lastSeenRef = useRef<string | null>(lastVersionCreatedAt);
   const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 

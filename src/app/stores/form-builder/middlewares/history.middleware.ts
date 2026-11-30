@@ -329,13 +329,11 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
   },
 
   duplicate: (_args, result) => {
-    //const [selectedItems] = args as [Array<{ type: string; id: string }>];
     const { sectionIds = [], contentIds = [] } = (result || {}) as {
       sectionIds?: string[];
       contentIds?: string[];
     };
 
-    //const totalCount = sectionIds.length + contentIds.length;
     const sectionCount = sectionIds.length;
     const contentCount = contentIds.length;
 

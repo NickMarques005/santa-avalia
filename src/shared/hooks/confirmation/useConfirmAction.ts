@@ -1,4 +1,3 @@
-// src/shared/hooks/confirmation/useConfirmAction.ts
 import { useCallback, useRef, useState } from "react";
 import { IconType } from "react-icons";
 

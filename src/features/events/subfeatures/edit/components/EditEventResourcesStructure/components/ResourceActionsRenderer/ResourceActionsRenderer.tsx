@@ -26,10 +26,8 @@ const newFormOptions = [
   },
 ];
 
-// Renderiza as ações do header (botões à direita do título) de acordo com
-// a aba de recurso ativa. Extraído de EditEventResourcesStructure para essa
-// não crescer a cada nova página de recurso implementada — cada aba nova só
-// precisa de um branch aqui, não mais mexer no arquivo da estrutura.
+// Ações do header (botões à direita do título) conforme a aba de recurso ativa. Cada aba nova só
+// precisa de um branch aqui, sem mexer em EditEventResourcesStructure.
 const ResourceActionsRenderer: React.FC<ResourceActionsRendererProps> = ({
   activeTab,
   onCreateResource,

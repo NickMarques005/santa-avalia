@@ -87,17 +87,9 @@ export const createVersioningActions: StateCreator<
       formSnapshot: snapshotForVersion,
     };
 
-    // Recalcula a assinatura sobre `latest` (pós-await), não sobre a
-    // capturada no início da função — `captureAndConfirmScreenshot` chama
-    // `saveChanges()` por dentro, que absorve de volta `header`/`sections`
-    // com os `imageId` já movidos de `temp/` pro definitivo (ver
-    // `saveChanges`, persistence.actions.ts). Gravar a assinatura antiga
-    // (ainda com `temp/...`) deixava `lastCheckpointSignature` desalinhada
-    // do estado real assim que essa troca de id acontecia — o próximo
-    // `scheduleCheckpoint` via esse "algo mudou" (só o id normalizado, não
-    // conteúdo de fato) e agendava um checkpoint fantasma ~90s depois,
-    // criando uma versão praticamente idêntica com um screenshot novo
-    // desnecessário.
+    // A assinatura é recalculada sobre `latest` (depois do await): `captureAndConfirmScreenshot` chama
+    // `saveChanges()`, que troca os `imageId` de `temp/` pelos definitivos. Com a assinatura antiga, o próximo
+    // `scheduleCheckpoint` veria só essa troca de id como mudança e criaria uma versão quase idêntica.
     const finalFullSignature = buildCheckpointSignature(latest);
 
     try {

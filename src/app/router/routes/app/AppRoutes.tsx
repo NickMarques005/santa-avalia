@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { lazyPage } from "@/app/router/helpers/lazyPage";
 import { Navigate, RouteObject } from "react-router-dom";
 import { CompleteAppPaths, default as AppPaths } from "@/shared/constants/paths/app/appPaths";
 import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
@@ -11,14 +11,11 @@ import SettingsRoutes from "./settings/SettingsRoutes";
 import NotificationRoutes from "./notifications/NotificationRoutes";
 import { HomeRoutes } from "./home/HomeRoutes";
 
-const AppAuthorizationShell = lazy(() => import("@/features/app/components/AppAuthorizationShell"));
-const AppPageStructure = lazy(() => import("@/features/app/components/AppStructure"));
-
 // Rotas do app autenticado
 const AppRoutes: RouteObject[] = [
   {
     path: AppPaths.ROOT,
-    element: <AppAuthorizationShell />,
+    lazy: lazyPage(() => import("@/features/app/components/AppAuthorizationShell")),
     errorElement: <NotFoundErrorPage />,
     children: [
       // Desktop
@@ -28,7 +25,7 @@ const AppRoutes: RouteObject[] = [
 
       {
         path: "",
-        element: <AppPageStructure/>,
+        lazy: lazyPage(() => import("@/features/app/components/AppStructure")),
         children: [
           // redirecionamento inicial do /app para /app/home
           { index: true, element: <Navigate to={CompleteAppPaths.HOME} replace /> },

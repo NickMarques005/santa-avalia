@@ -1,4 +1,3 @@
-// src/resources/api/services/event/useCurrentMyEventService.ts
 import { useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { findEventInQueryCacheSync } from "@/features/events/services/helpers/findEventInQueryCacheSync.helper.api";

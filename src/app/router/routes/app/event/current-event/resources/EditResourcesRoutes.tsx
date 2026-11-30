@@ -1,26 +1,12 @@
-import { lazy } from "react";
+import { lazyPage } from "@/app/router/helpers/lazyPage";
 import { Navigate, RouteObject } from "react-router-dom";
 import {
   CurrentEventResourceSubPaths,
   CurrentEventResourceDetailSubPaths,
 } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 
-const EditOverviewResourcePage = lazy(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditOverviewResourcePage"));
-const EditProjectResourcePage = lazy(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditProjectResourcePage"));
-const EditProjectFormLinksPage = lazy(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditProjectFormLinksPage"));
-const EditProjectFormLinkDetailPage = lazy(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditProjectFormLinkDetailPage"));
-const EditDisciplineResourcePage = lazy(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditDisciplineResourcePage"));
-const EditEventResourcesStructure = lazy(() => import("@/features/events/subfeatures/edit/components/EditEventResourcesStructure/EditEventResourcesStructure"));
-const EditFormResourcePage = lazy(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditFormResourcePage"));
-const EditProjectDetailPage = lazy(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditProjectDetailPage"));
-const EditDisciplineDetailPage = lazy(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditDisciplineDetailPage"));
-const EditFormDetailPage = lazy(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditFormDetailPage"));
-const EditFormBinPage = lazy(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditFormBinPage"));
-const EditReportResourcePage = lazy(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditReportResourcePage"));
-const EditEvaluationResourcePage = lazy(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditEvaluationResourcePage/EditEvaluationResourcePage"));
-
 const EditResourcesRoutes: RouteObject = {
-  element: <EditEventResourcesStructure />,
+  lazy: lazyPage(() => import("@/features/events/subfeatures/edit/components/EditEventResourcesStructure/EditEventResourcesStructure")),
   children: [
     {
       index: true,
@@ -28,51 +14,51 @@ const EditResourcesRoutes: RouteObject = {
     },
     {
       path: CurrentEventResourceSubPaths.OVERVIEW,
-      element: <EditOverviewResourcePage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditOverviewResourcePage")),
     },
     {
       path: CurrentEventResourceSubPaths.PROJECTS,
-      element: <EditProjectResourcePage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditProjectResourcePage")),
     },
     {
       path: CurrentEventResourceDetailSubPaths.PROJECT_FORM_LINKS,
-      element: <EditProjectFormLinksPage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditProjectFormLinksPage")),
     },
     {
       path: CurrentEventResourceDetailSubPaths.PROJECT_FORM_LINK_DETAIL,
-      element: <EditProjectFormLinkDetailPage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditProjectFormLinkDetailPage")),
     },
     {
       path: CurrentEventResourceDetailSubPaths.PROJECT_DETAIL,
-      element: <EditProjectDetailPage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditProjectDetailPage")),
     },
     {
       path: CurrentEventResourceSubPaths.DISCIPLINES,
-      element: <EditDisciplineResourcePage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditDisciplineResourcePage")),
     },
     {
       path: CurrentEventResourceDetailSubPaths.DISCIPLINE_DETAIL,
-      element: <EditDisciplineDetailPage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditDisciplineDetailPage")),
     },
     {
       path: CurrentEventResourceSubPaths.FORMS,
-      element: <EditFormResourcePage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditFormResourcePage")),
     },
     {
       path: CurrentEventResourceDetailSubPaths.FORM_BIN,
-      element: <EditFormBinPage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditFormBinPage")),
     },
     {
       path: CurrentEventResourceDetailSubPaths.FORM_DETAIL,
-      element: <EditFormDetailPage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditFormDetailPage")),
     },
     {
       path: CurrentEventResourceSubPaths.EVALUATIONS,
-      element: <EditEvaluationResourcePage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditEvaluationResourcePage/EditEvaluationResourcePage")),
     },
     {
       path: CurrentEventResourceSubPaths.REPORTS,
-      element: <EditReportResourcePage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditReportResourcePage")),
     },
   ],
 };

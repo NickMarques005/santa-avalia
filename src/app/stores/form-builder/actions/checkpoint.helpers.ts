@@ -33,15 +33,15 @@ export function waitForScreenshotQueue(): Promise<unknown> {
 /**
  * Confere e, se preciso, refaz o thumbnail do form.
  *
- * Regra única: o `formSnapshot` guarda o `sourceHash` (hash do título/header/seções/tema que ele desenha).
- * Bateu com o form atual → nada a fazer, nem captura. Não bateu (edição, aba fechada antes da captura, outro
- * colaborador, form antigo sem o campo) → captura; se os pixels saírem iguais aos da imagem atual (mudança fora
- * do recorte), não sobe nada e só atualiza o `sourceHash`, que vai junto no próximo save.
+ * O `formSnapshot` guarda o `sourceHash` (hash do título/header/seções/tema que ele desenha). Se bate com o
+ * form atual, não há nada a fazer. Se não bate (edição, aba fechada antes da captura, outro colaborador, form
+ * sem o campo), captura; se os pixels saírem iguais aos da imagem atual (mudança fora do recorte), não sobe
+ * nada e só atualiza o `sourceHash`, que vai no próximo save.
  *
- * Captura nova: sobe a imagem e força um `saveChanges` pra voltar com o `formSnapshot` CONFIRMADO (id
- * permanente, não `temp/`), que `captureVersionSnapshot` reaproveita na versão.
+ * Com captura nova, sobe a imagem e força um `saveChanges` para receber o `formSnapshot` confirmado (id
+ * permanente), que `captureVersionSnapshot` reaproveita na versão.
  *
- * Trocou de form no meio → descarta. Best-effort: nunca lança.
+ * Se o form for trocado no meio, descarta. Best-effort: nunca lança.
  */
 export function captureAndConfirmScreenshot(
   get: () => FormBuilderStore,

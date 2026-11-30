@@ -14,10 +14,8 @@ export interface UseMobileEditSelectionGestureResult {
   onTouchMove: (e: React.TouchEvent) => void;
   onTouchEnd: (e: React.TouchEvent) => void;
   onTouchCancel: (e: React.TouchEvent) => void;
-  // true enquanto uma interação touch está em andamento neste elemento -
-  // fonte síncrona (não depende de re-render/estado) pra suprimir o
-  // contextmenu nativo mesmo num frame onde isMobileDevice ainda não
-  // assentou (ex: primeiro toque logo após montar).
+  // true durante um toque neste elemento. É síncrono (não espera render) para suprimir o contextmenu
+  // nativo mesmo antes de `isMobileDevice` assentar, como no primeiro toque logo após montar.
   isTouchActive: () => boolean;
   // Chame no handler de click do card: consome o "eco" do long press e/ou
   // alterna a seleção (se já há seleção múltipla ativa). Retorna true

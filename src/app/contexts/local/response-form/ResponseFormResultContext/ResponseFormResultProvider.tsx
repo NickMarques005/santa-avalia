@@ -8,13 +8,8 @@ import { getFormPreviewResultKey } from "@/shared/constants/storage/local/localS
 import { ResponseFormResultProviderProps } from "./types";
 
 /**
- * Provider para o gerenciamento de resultado do formulário de preview.
- *
- * Centraliza o resultado do formulário de preview.
- * - Inicializa lendo do localStorage
- * - Após submit, atualiza estado em memória e persiste no localStorage
- * - Deve viver no layout wrapper das rotas do preview para sobreviver
- *   à navegação entre /preview e /preview/response
+ * Resultado do formulário de preview. Lê do localStorage ao iniciar e grava após o submit. Fica no layout
+ * das rotas do preview para sobreviver à navegação entre /preview e /preview/response.
  */
 export const ResponseFormResultProvider: React.FC<ResponseFormResultProviderProps> = ({
   formId,

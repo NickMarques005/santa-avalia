@@ -26,9 +26,7 @@ export interface UseListEventFormsParams {
   enabled?: boolean;
 }
 
-// Listagem paginada de GET events/:id/forms — busca/filtro/ordenação de
-// verdade feitos pelo backend (diferente de Disciplinas na Fase A, aqui a
-// listagem é server-side desde o início).
+// Listagem paginada de GET events/:id/forms; busca, filtro e ordenação são feitos pelo backend.
 export function useListEventForms({
   eventId,
   page = 1,

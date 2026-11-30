@@ -1,5 +1,3 @@
-// features/form-builder/store/slices/scoring.slice.ts
-
 import type { StateCreator } from "zustand";
 import type { FormBuilderStore, ScoringActions, ScoringSlice } from "../types";
 import {

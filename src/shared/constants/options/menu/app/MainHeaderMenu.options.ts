@@ -1,4 +1,3 @@
-// src/shared/constants/options/tab/mainHeaderOptions.ts
 import { MenuTabOption } from "@/shared/components/navigation/tab/MenuTabBar/types";
 import MainPaths from "@/shared/constants/paths/mainPaths";
 import {

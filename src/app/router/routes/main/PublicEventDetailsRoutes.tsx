@@ -1,18 +1,12 @@
+import { lazyPage } from "@/app/router/helpers/lazyPage";
 import { Navigate, RouteObject } from "react-router-dom";
-import { lazy } from "react";
-const PublicEventDetailsPageStructure = lazy(() => import("@/features/main/components/PublicEventDetailsStructure"));
-const PublicEventDetailsPage = lazy(() => import("@/features/main/pages/PublicEventDetailsPage"));
-const PublicEventDisciplinesPage = lazy(() => import("@/features/main/pages/PublicEventDisciplinesPage"));
-const PublicEventProjectsPage = lazy(() => import("@/features/main/pages/PublicEventProjectsPage"));
-const PublicEventCollaboratorsPage = lazy(() => import("@/features/main/pages/PublicEventCollaboratorsPage"));
 
 import { PublicEventPaths } from "@/features/main/constants/publicEventPaths";
-
 
 const PublicEventDetailsRoutes: RouteObject = {
   // ":slug" (slug do servidor, {nome}-{hash8}) — encaixa sob /eventos
   path: PublicEventPaths.VIEW,
-  element: <PublicEventDetailsPageStructure />,
+  lazy: lazyPage(() => import("@/features/main/components/PublicEventDetailsStructure")),
   children: [
     // /eventos/:slug → redireciona para /detalhes
     {
@@ -23,25 +17,25 @@ const PublicEventDetailsRoutes: RouteObject = {
     // /eventos/:slug/detalhes
     {
       path: PublicEventPaths.DETAILS,
-      element: <PublicEventDetailsPage />,
+      lazy: lazyPage(() => import("@/features/main/pages/PublicEventDetailsPage")),
     },
 
     // /eventos/:slug/disciplinas
     {
       path: PublicEventPaths.DISCIPLINES,
-      element: <PublicEventDisciplinesPage />,
+      lazy: lazyPage(() => import("@/features/main/pages/PublicEventDisciplinesPage")),
     },
 
     // /eventos/:slug/projetos
     {
       path: PublicEventPaths.PROJECTS,
-      element: <PublicEventProjectsPage />,
+      lazy: lazyPage(() => import("@/features/main/pages/PublicEventProjectsPage")),
     },
 
     // /eventos/:slug/colaboradores
     {
       path: PublicEventPaths.COLLABORATORS,
-      element: <PublicEventCollaboratorsPage />,
+      lazy: lazyPage(() => import("@/features/main/pages/PublicEventCollaboratorsPage")),
     },
   ],
 };

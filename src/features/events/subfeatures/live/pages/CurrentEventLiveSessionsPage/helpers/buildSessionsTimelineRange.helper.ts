@@ -2,14 +2,9 @@ import type { Occurrence } from "@/shared/types/common/period/period.types";
 
 const MS_PER_MINUTE = 60_000;
 const MIN_SPAN_MINUTES = 120;
-// Respiro de UMA marcação da régua (ver `timeAxis: { scale: "minute", step:
-// 15 }` em LiveSessionsTimeline) antes do primeiro e depois do último
-// horário com card — ex: primeiro card às 08:00 mostra a marcação das
-// 07:45, último card terminando às 17:00 mostra a marcação das 17:15. Isso
-// substitui um `margin` que era aplicado via CSS no `.vis-group`: como esse
-// margin só deslocava a caixa dos cards sem mexer na régua (que continuava
-// alinhada ao range "cru"), card e horário ficavam fora de sincronia. Fazer
-// esse respiro fazendo parte do próprio range resolve isso na raiz.
+// Respiro de uma marcação da régua (`step: 15` em LiveSessionsTimeline) antes do primeiro e depois do último
+// card: card às 08:00 mostra a marcação das 07:45; card terminando às 17:00 mostra a das 17:15. O respiro faz
+// parte do range para régua e cards ficarem alinhados (margin via CSS deslocaria só os cards).
 const EDGE_PADDING_MINUTES = 15;
 
 export interface SessionsTimelineRange {

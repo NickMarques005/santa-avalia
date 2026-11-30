@@ -4,11 +4,8 @@ import * as decoding from "lib0/decoding";
 import { getSectionsYMap } from "./formYjsSchema";
 
 /**
- * Conexão Yjs ativa do Form Builder — só existe para `formData.type ===
- * "event"`. O builder só
- * edita um formulário por vez, então um único slot module-level (não um
- * Map por formId) é suficiente — mesmo padrão de `persistenceMetadata` em
- * `actions/persistence.actions.ts`.
+ * Conexão Yjs ativa do builder, só para `formData.type === "event"`. O builder edita um form por vez,
+ * então basta um slot no módulo (como `persistenceMetadata` em `actions/persistence.actions.ts`).
  */
 export interface FormYjsConnection {
   formId: string;
@@ -107,14 +104,10 @@ export function connectFormYjs(formId: string, userId: string): FormYjsConnectio
     console.warn(`[FormYjs] connection-close room="${formId}"`, event);
   });
 
-  // Undo/redo só das próprias ações: trackedOrigins
-  // filtra por userId (cada action do Zustand vira sua própria
-  // doc.transact(fn, userId) — ver yjsSync.middleware.ts). captureTimeout=0
-  // desliga o agrupamento automático de transações consecutivas com a mesma
-  // origin que o Y.UndoManager faz por padrão (~500ms) — sem isso, dois
-  // cliques rápidos em "adicionar pergunta" virariam um único passo de
-  // undo, regredindo a UX que o HistorySlice atual já garante (uma action =
-  // um passo).
+  // Undo/redo só das próprias ações: `trackedOrigins` filtra por userId (cada action vira um
+  // `doc.transact(fn, userId)`). `captureTimeout=0` desliga o agrupamento de transações seguidas (~500ms
+  // por padrão), para que cada action seja um passo de undo — dois cliques rápidos em "adicionar pergunta"
+  // não podem virar um só.
   const undoManager = new Y.UndoManager(sectionsMap, {
     trackedOrigins: new Set([userId]),
     captureTimeout: 0,

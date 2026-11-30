@@ -1,4 +1,3 @@
-// src/shared/hooks/form/useFocusFieldAcrossNavigation.ts
 import { useCallback } from "react";
 import { FieldPath, FieldValues, UseFormReturn } from "react-hook-form";
 

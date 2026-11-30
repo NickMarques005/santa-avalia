@@ -1,4 +1,3 @@
-// shared/lib/form-flow/formFlowTrail.ts
 // O "porquê" da lógica condicional, só para a prévia do builder: quais seções o caminho atual pulou (e qual regra
 // causou o salto) e quais perguntas estão ocultas. Não decide nada — o caminho vem de `resolveFormFlow`; aqui só se
 // reavalia qual regra de cada seção percorrida disparou. Por isso não existe cópia no backend.

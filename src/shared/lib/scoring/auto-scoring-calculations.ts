@@ -18,15 +18,7 @@ export function withOtherOption(
   return [...options, { id: OTHER_OPTION_ID, weight: optionsConfig.otherWeight }];
 }
 
-/**
- * Calcula pontuação automática para questões do tipo Linear Scale
- *
- * @param response - Valor selecionado pelo aluno (ex: 7 em escala 0-10)
- * @param scaleMin - Valor mínimo da escala
- * @param scaleMax - Valor máximo da escala
- * @param maxPoints - Pontos máximos da questão
- * @returns Pontuação calculada proporcionalmente
- */
+/** Escala linear: pontos proporcionais à posição do valor entre `scaleMin` e `scaleMax` (ex.: 7 em 0–10). */
 export function calculateLinearScalePoints(
   response: number,
   scaleMin: number,
@@ -43,14 +35,7 @@ export function calculateLinearScalePoints(
   return Math.round(points * 100) / 100;
 }
 
-/**
- * Calcula pontuação automática para questões do tipo Rating
- *
- * @param response - Número de estrelas/corações selecionados (ex: 4)
- * @param scaleMax - Máximo de estrelas/corações (ex: 5)
- * @param maxPoints - Pontos máximos da questão
- * @returns Pontuação calculada proporcionalmente
- */
+/** Rating: pontos proporcionais às estrelas/corações marcados sobre `scaleMax`. */
 export function calculateRatingPoints(
   response: number,
   scaleMax: number,
@@ -67,13 +52,7 @@ export function calculateRatingPoints(
   return Math.round(points * 100) / 100;
 }
 
-/**
- * Calcula pontuação automática para Multiple Choice
- *
- * @param selectedOptionId - ID da opção selecionada
- * @param options - Array de opções com seus pesos
- * @returns Pontos da opção selecionada (0 se não configurado)
- */
+/** Múltipla escolha: o peso da opção marcada (0 se não tiver peso). */
 export function calculateMultipleChoicePoints(
   selectedOptionId: string,
   options: Array<{ id: string; weight?: { enabled: boolean; points: number } }>,
@@ -87,15 +66,7 @@ export function calculateMultipleChoicePoints(
   return selectedOption.weight.points;
 }
 
-/**
- * Calcula pontuação automática para Checkboxes (múltipla seleção)
- *
- * @param selectedOptionIds - Array de IDs das opções selecionadas
- * @param options - Array de opções com seus pesos
- * @param maxPoints - Pontos máximos da questão (limite superior)
- * @param strategy - Estratégia de cálculo: "sum" | "capped" | "percentage"
- * @returns Pontuação calculada
- */
+/** Checkboxes: combina os pesos das opções marcadas conforme `strategy` ("sum" | "capped" | "percentage"). */
 export function calculateCheckboxesPoints(
   selectedOptionIds: string[],
   options: Array<{
@@ -161,12 +132,8 @@ const gridWeightKey = (grid: GridLabels, rowIndex: string, cellId: string) =>
   `${grid.rows[Number(rowIndex)]}-${grid.cols[Number(cellId.slice(cellId.lastIndexOf("-") + 1))]}`;
 
 /**
- * Calcula pontuação automática para Grid (Multiple Choice Grid)
- *
- * @param responses - Mapa de respostas: { rowIndex: "rowIndex-colIndex" }
- * @param gridWeights - Mapa de pesos: { "rótuloLinha-rótuloColuna": points }
- * @param grid - Rótulos de linhas/colunas da questão
- * @returns Soma dos pontos de todas as células selecionadas
+ * Grade de múltipla escolha: soma o peso das células marcadas.
+ * `responses` é `{ rowIndex: "rowIndex-colIndex" }`; `gridWeights` usa a chave "rótuloLinha-rótuloColuna".
  */
 export function calculateGridPoints(
   responses: Record<string, string>,
@@ -183,13 +150,8 @@ export function calculateGridPoints(
 }
 
 /**
- * Calcula pontuação automática para Checkbox Grid
- *
- * @param responses - Mapa de respostas: { rowIndex: ["rowIndex-colIndex", ...] }
- * @param gridWeights - Mapa de pesos: { "rótuloLinha-rótuloColuna": points }
- * @param grid - Rótulos de linhas/colunas da questão
- * @param maxPoints - Pontos máximos da questão
- * @returns Soma dos pontos (limitado a maxPoints)
+ * Grade de caixas: soma o peso das células marcadas, limitado a `maxPoints`.
+ * `responses` é `{ rowIndex: ["rowIndex-colIndex", ...] }`; `gridWeights` usa a chave "rótuloLinha-rótuloColuna".
  */
 export function calculateCheckboxGridPoints(
   responses: Record<string, string[]>,
@@ -208,12 +170,7 @@ export function calculateCheckboxGridPoints(
   return Math.min(total, maxPoints);
 }
 
-/**
- * Factory function: retorna a função de cálculo apropriada para cada tipo
- *
- * @param questionType - Tipo da questão
- * @returns Função de cálculo ou null se não aplicável
- */
+/** Função de cálculo automático para o tipo da questão, ou `null` se o tipo não pontua sozinho. */
 export function getAutoScoringCalculator(questionType: FormQuestionType) {
   const calculators = {
     linear_scale: calculateLinearScalePoints,
@@ -228,12 +185,7 @@ export function getAutoScoringCalculator(questionType: FormQuestionType) {
   return calculators[questionType as keyof typeof calculators] || null;
 }
 
-/**
- * Valida se uma questão pode ter pontuação automática
- *
- * @param questionType - Tipo da questão
- * @returns true se pode ter auto-scoring
- */
+/** Se o tipo da questão aceita pontuação automática. */
 export function canQuestionHaveAutoScoring(
   questionType: FormQuestionType,
 ): boolean {

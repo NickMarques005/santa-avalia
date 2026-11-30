@@ -31,10 +31,8 @@ const TEMPORAL_ICON: Record<string, React.ComponentType<{ size?: number }>> = {
   ended: TbCalendarEvent,
 };
 
-// Um dos poucos pontos que navega pra outra sub-rota do live com query
-// própria (idem CurrentEventLiveProjectDetailPage) — a aba Sessões ainda não
-// expõe esse foco via useEventNavigation, então cada consumidor monta a
-// própria query string.
+// Navega para outra sub-rota do live com query própria (como CurrentEventLiveProjectDetailPage): a aba
+// Sessões não expõe esse foco pelo useEventNavigation, então a query string é montada aqui.
 function buildSessionsPathWithFocus(eventId: string, sessionId: string): string {
   const path = CompleteCurrentEventLivePaths.SESSIONS.replace(":id", encodeURIComponent(eventId));
   return `${path}?sessionId=${encodeURIComponent(sessionId)}`;

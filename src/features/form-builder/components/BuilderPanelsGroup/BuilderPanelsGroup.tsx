@@ -1,4 +1,3 @@
-// components/floating-panels/BuilderPanelsGroup.tsx
 import React from "react";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { useBuilderClipboardMenu } from "@/features/form-builder/contexts/BuilderClipboardMenuContext";

@@ -1,10 +1,8 @@
 import type { SessionFormAssignmentItem } from "@/features/events/subfeatures/edit/types/session/session-assignable-item.types";
 
-// Único critério de "vínculo form×projeto sem sessão designada"
-// (modo de sessão "designada") — fonte única consumida tanto por
-// SessionsAlertBanners/useSessionsPageData (aviso na página de Sessões)
-// quanto pela checagem de prontidão de publicação do evento (que agora vive
-// no backend — `sessions_unassigned` em eventPublishReadiness.service.ts).
+// Critério único de "vínculo form×projeto sem sessão designada" (modo de sessão "designada"), usado no aviso
+// da página de Sessões (SessionsAlertBanners/useSessionsPageData). A prontidão de publicação aplica a mesma
+// regra no backend (`sessions_unassigned` em eventPublishReadiness.service.ts).
 export function getUnassignedFormAssignments(
   assignments: SessionFormAssignmentItem[],
 ): SessionFormAssignmentItem[] {

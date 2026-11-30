@@ -1,4 +1,3 @@
-// src/features/desktop/.../hooks/pickFirstInvalidFieldPath.ts
 import { FieldErrors, FieldPath } from "react-hook-form";
 import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 

@@ -1,4 +1,3 @@
-// shared/lib/scoring/allocation.ts
 // Reparte um total entre itens mantendo a soma exata e preferindo inteiros.
 
 const CENTS = 100;

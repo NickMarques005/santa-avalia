@@ -18,8 +18,7 @@ interface EventProjectTableProps {
   onRowClick?: (row: EditProjectItem) => void;
 }
 
-// paginationMode="server" — `items` já vem só com a página atual (busca real
-// via useListEventProjects), diferente de Disciplinas na Fase A (client-side).
+// paginationMode="server": `items` já vem só com a página atual (useListEventProjects).
 const EventProjectTable: React.FC<EventProjectTableProps> = ({
   columns,
   items,

@@ -4,16 +4,10 @@ import type {
   CollaborationEntry,
 } from "@/shared/types/collaboration/collaboration.types";
 
-// Domínio "members" — compartilhado por EditEventMembersPage e
-// EditEventInvitationsPage (nunca montadas ao mesmo tempo, rotas distintas,
-// então a presence "atravessa" naturalmente de uma pra outra). Diferente de
-// Sessões, aqui não existe edição de campo/formulário: mudanças de função e
-// aceite/rejeição de convite são ações one-shot via dropdown, cada uma já
-// protegida por diálogo de confirmação + toast. Por isso não há
-// `TField`/RemoteEditIndicator neste domínio — só presence de página
-// (useCollaborationPageView, ver EventMembersPageHeader/EditEventInvitationsPage)
-// e, opcionalmente, presence de objeto enquanto o menu de ações de uma linha
-// está aberto.
+// Domínio "members", compartilhado por EditEventMembersPage e EditEventInvitationsPage (rotas distintas,
+// então a presença passa de uma para a outra). Não há edição de campo: mudar função e aceitar/rejeitar
+// convite são ações únicas com confirmação + toast. Por isso não existe `TField`/RemoteEditIndicator aqui,
+// só presença de página (useCollaborationPageView) e, opcional, de objeto com o menu de uma linha aberto.
 export type MembersTargetType = "member-action" | "invitation-action";
 
 // Alias sobre o tipo genérico — mesmo padrão de SessionEditingEntry.

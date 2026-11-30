@@ -36,13 +36,9 @@ const BuilderHistoryProvider: React.FC<
     const handleCanRedo = useFormBuilderStore((s) => s.canRedo);
     const handleGetHistorySize = useFormBuilderStore((s) => s.getHistorySize);
 
-    // Forms `event`: o undo/redo real vive no `Y.UndoManager` (fora do
-    // Zustand) — `pastLength`/`futureLength` acima ficam travados em 0 pra
-    // esse tipo (`recordState` nem grava nele, ver `history.slice.ts`), então
-    // nada disparava re-render quando o undoStack/redoStack do Yjs mudava:
-    // os botões acendiam só por coincidência, quando alguma OUTRA mudança de
-    // estado forçava um re-render deste provider. Assina os eventos do
-    // próprio `Y.UndoManager` pra forçar o re-render que faltava.
+    // Em forms `event` o undo/redo vive no `Y.UndoManager`, fora do Zustand: `pastLength`/`futureLength` ficam
+    // em 0 (`recordState` não grava, ver `history.slice.ts`) e nada re-renderiza quando a pilha do Yjs muda.
+    // Assinar os eventos do UndoManager força esse re-render para os botões refletirem o estado.
     const { provider: yjsProvider } = useFormBuilderYjs();
     const [undoManagerTick, setUndoManagerTick] = useState(0);
     const bumpUndoManagerTick = useCallback(() => setUndoManagerTick((t) => t + 1), []);

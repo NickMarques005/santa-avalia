@@ -143,18 +143,13 @@ const EditProjectResourcePage: React.FC = () => {
 
   const total = projectsQuery.data?.total ?? 0;
 
-  // Sem filtro de isPublished na API (só status/ProjectStatus) — stats/
-  // checklist precisam de um recorte mais amplo que a página atual pra não
-  // ficarem enganosos. Mesma estratégia de "limit alto" já usada em
-  // Disciplinas na Fase A; se o evento tiver mais de 100 projetos, os
-  // números viram aproximação (registrar como possível pedido futuro de
-  // endpoint agregado, mesma classe de gap já documentada em Forms).
+  // A API não filtra por isPublished (só por ProjectStatus), e stats/checklist precisam de um recorte maior
+  // que a página atual. Usa um limit alto: acima de 100 projetos, os números viram aproximação.
   const statsQuery = useListEventProjects({ eventId, limit: 100, sort: "recent" });
   const statsItems = useMemo(() => statsQuery.data?.data ?? [], [statsQuery.data]);
 
-  // Recorte pro card "Vínculos de formulário" da sidebar — vínculos que JÁ
-  // EXISTEM (não mais os "gaps" de useFormLinkageGaps), mesma fonte
-  // event-wide que a página /vinculos usa, só que com limit baixo.
+  // Recorte para o card "Vínculos de formulário" da sidebar: vínculos existentes, da mesma fonte do evento
+  // que a página /vinculos usa, com limit baixo.
   const formLinksQuery = useListEventFormAssignments({ eventId, limit: 6 });
   const formLinks = useMemo(() => formLinksQuery.data?.data ?? [], [formLinksQuery.data]);
   const formLinksTotal = formLinksQuery.data?.total ?? 0;

@@ -1,4 +1,3 @@
-// src/shared/components/fallback/NoAppUsersFoundFallback.tsx
 import React from "react";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { FaUsersSlash } from "react-icons/fa6";

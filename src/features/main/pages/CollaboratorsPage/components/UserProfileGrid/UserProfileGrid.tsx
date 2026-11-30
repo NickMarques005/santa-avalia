@@ -1,4 +1,3 @@
-// src/features/.../components/grid/UserProfileGrid.tsx
 import React from "react";
 import UserProfileCard from "../../../../../user/components/_cards/UserProfileCard";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";

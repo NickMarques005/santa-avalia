@@ -1,4 +1,3 @@
-// src/shared/hooks/navigation/useMenuTabNavigation.ts
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, matchPath } from "react-router-dom";
 import { MenuTabKey, MenuTabOption } from "@/shared/components/navigation/tab/MenuTabBar/types";

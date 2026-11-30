@@ -25,11 +25,9 @@ const persistenceMetadata: PersistenceMetadata = {
   saveInterval: 5000, // 5 segundos
 };
 
-// Último `formSnapshot` já confirmado no backend — evita reenviar a mesma
-// referência (temp do Cloudinary já consumida/movida na primeira vez) em
-// todo autosave subsequente, já que `formSnapshot` só muda via
-// `setFormSnapshot` (captura/publish), não a cada edição de título/conteúdo.
-// `undefined` = ainda não inicializado (antes do primeiro `loadForm`).
+// Último `formSnapshot` confirmado pelo backend. Só reenviamos quando muda: a referência temp do Cloudinary
+// é consumida no primeiro save, e o snapshot só muda via `setFormSnapshot` (captura/publish).
+// `undefined` = antes do primeiro `loadForm`.
 let lastSyncedFormSnapshot: PatchFormPayload["formSnapshot"] | undefined =
   undefined;
 
@@ -56,15 +54,10 @@ export const createPersistenceActions: StateCreator<
       return;
     }
 
-    // Estrutura (sections/content) só entra no PATCH REST para forms
-    // `type:"single"` — em `type:"event"` ela já autosalva via o Y.Doc
-    //, este PATCH cobre só title/description/header/
-    // settings/scoring/theme.
-    // `formSnapshot` só entra no payload quando mudou desde o último save
-    // confirmado — reenviá-lo em todo autosave (título, descrição, etc.)
-    // sobrecarrega o backend à toa e reaponta pra uma referência temp do
-    // Cloudinary que já foi consumida/movida na primeira vez (causa do 500
-    // "Resource not found" em saves subsequentes).
+    // Em `type:"event"` a estrutura (sections/content) salva pelo Y.Doc; o PATCH leva só
+    // title/description/header/settings/scoring/theme. Em `type:"single"` leva tudo.
+    // `formSnapshot` só vai quando mudou desde o último save confirmado: reenviar uma referência temp do
+    // Cloudinary já consumida faz o backend responder 500 "Resource not found".
     const snapshotChanged = formData.formSnapshot !== lastSyncedFormSnapshot;
 
     // Revisão aberta: pontuação e configurações são do RASCUNHO (PATCH …/revision) — o form publicado só recebe
@@ -119,33 +112,18 @@ export const createPersistenceActions: StateCreator<
 
       persistenceMetadata.lastSavedAt = savedAt;
       if (snapshotChanged) {
-        // Rebaseia com o `formSnapshot` CONFIRMADO pelo backend (já movido
-        // de temp/ pro id permanente quando aplicável), não com o que foi
-        // enviado — sem isso `lastSyncedFormSnapshot` (e o estado local)
-        // ficavam travados no id temp para sempre, mesmo depois do backend
-        // já ter movido o asset. Necessário pro fluxo de checkpoint
-        // (`captureVersionSnapshot`, versioning.actions.ts) conseguir
-        // reaproveitar o id permanente numa versão em vez de reenviar um
-        // temp/ já consumido.
+        // Rebaseia com o `formSnapshot` confirmado pelo backend (já com id permanente, fora de `temp/`), não com o
+        // enviado. É esse id que `captureVersionSnapshot` (versioning.actions.ts) reaproveita na versão.
         lastSyncedFormSnapshot = updated.formSnapshot ?? formData.formSnapshot;
       }
 
       set((s) => {
-        // Absorve de volta o `header`/`sections`/`formSnapshot` que o
-        // backend devolveu no PATCH — importante pros campos de imagem
-        // (`bannerImageId`, `imageReferenceImageId`, `formSnapshot.imageId`):
-        // depois que o backend move uma imagem de `temp/` pra definitivo, o
-        // `imageId` muda no banco, e sem isto o frontend continuaria
-        // reenviando o `imageId` de `temp/` antigo em todo autosave
-        // seguinte (mesmo problema que o guard
-        // `lastSyncedFormSnapshot` acima evita para o `formSnapshot`).
+        // Absorve `header`/`sections`/`formSnapshot` devolvidos pelo PATCH. Quando o backend move uma imagem de
+        // `temp/` para o definitivo, o `imageId` muda (`bannerImageId`, `imageReferenceImageId`,
+        // `formSnapshot.imageId`) e o front precisa do novo para não reenviar o temporário.
         //
-        // Só absorve `header`/`sections` se nada mudou localmente desde que
-        // este payload foi enviado (comparação com o que foi de fato
-        // mandado, não com o estado no momento da resposta) — evita
-        // sobrescrever uma edição concorrente feita enquanto o PATCH estava
-        // em voo. `formSnapshot` não tem essa concorrência (só muda via
-        // `setFormSnapshot`, nunca por digitação do usuário), absorve direto.
+        // `header`/`sections` só são absorvidos se nada mudou localmente desde o envio, para não sobrescrever
+        // edição feita com o PATCH em voo. `formSnapshot` não é editado pelo usuário e é absorvido direto.
         const headerUnchanged =
           payload.header !== undefined &&
           JSON.stringify(s.formData?.header) === JSON.stringify(payload.header);
@@ -245,13 +223,9 @@ export const getLastSavedAt = (): string | null => {
   return persistenceMetadata.lastSavedAt;
 };
 
-// Cadência do checkpoint automático (versão + screenshot juntos, Padrão 3):
-// debounce resetável de 90s (edições seguidas reagendam), com um teto
-// máximo de 20min desde o último checkpoint — se o usuário editar
-// continuamente sem nunca dar 90s de pausa, força um checkpoint na próxima
-// edição em vez de deixar a sessão inteira sem nenhum ponto de restauração.
-// Fora do state reativo de propósito, mesmo padrão de `persistenceMetadata`
-// acima.
+// Cadência do checkpoint automático (versão + screenshot): debounce de 90s reiniciado a cada edição, com
+// teto de 20min desde o último checkpoint para quem edita sem pausa não ficar sem ponto de restauração.
+// Fica fora do state reativo, como `persistenceMetadata`.
 const CHECKPOINT_DEBOUNCE_MS = 90_000; // 90 segundos
 const CHECKPOINT_MAX_INTERVAL_MS = 20 * 60 * 1000; // 20 minutos
 
@@ -350,11 +324,8 @@ export function getLastCheckpointSignature(): string | null {
 function scheduleCheckpoint(store: FormBuilderStore): void {
   if (!store.formData?.id) return;
 
-  // Cancela qualquer timer pendente ANTES de checar a assinatura — sem
-  // isso, editar e depois desfazer (undo) de volta ao estado do último
-  // checkpoint faria essa função retornar cedo (assinatura igual) e
-  // deixaria o timer antigo (agendado pra um conteúdo que já não existe
-  // mais) disparar mesmo assim.
+  // Cancela o timer pendente antes de comparar a assinatura: se o usuário edita e desfaz de volta ao último
+  // checkpoint, a função retorna cedo e o timer antigo não pode disparar.
   if (checkpointTimer) clearTimeout(checkpointTimer);
   checkpointTimer = null;
 
@@ -377,19 +348,13 @@ function scheduleCheckpoint(store: FormBuilderStore): void {
 }
 
 /**
- * Ponto único de disparo do autosave debounced — chamado a partir de
- * `recordHistory()` (history.middleware.ts) e de `updateSetting`/
- * `resetSettings` (settings.slice.ts, que não passa por recordHistory
- * porque settings não é rastreado no undo/redo). `store` já é o retorno
- * de `get()` no call-site, então `store.saveChanges` está disponível sem
- * precisar importar o hook da store aqui (evitaria import circular).
+ * Ponto único do autosave com debounce. Chamado por `recordHistory()` (history.middleware.ts) e por
+ * `updateSetting`/`resetSettings` (settings.slice.ts), que não passam pelo histórico. `store` é o `get()`
+ * do chamador, o que evita importar o hook da store aqui (import circular).
  *
- * `isStructuralChange`: seções/conteúdo, pra forms `type:"event"`, não
- * disparam este autosave REST — já sincronizam via Y.Doc.
- * Pra `type:"single"`, disparam normalmente (não tem Yjs cobrindo
- * nada). O checkpoint automático (`scheduleCheckpoint`) roda ANTES desse
- * early-return — precisa cobrir os dois tipos, inclusive edição estrutural
- * pura de `event` (que nunca chega no PATCH REST abaixo).
+ * `isStructuralChange`: em forms `type:"event"` mudança de seções/conteúdo não dispara o PATCH, já vai pelo
+ * Y.Doc; em `type:"single"` dispara. O `scheduleCheckpoint` roda antes desse retorno, porque o checkpoint
+ * cobre os dois tipos, inclusive edição estrutural de `event`.
  */
 export function triggerFormBuilderAutoSave(
   store: FormBuilderStore,

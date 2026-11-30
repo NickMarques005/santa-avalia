@@ -1,14 +1,8 @@
-import { lazy } from "react";
+import { lazyPage } from "@/app/router/helpers/lazyPage";
 import { Navigate, Outlet, RouteObject } from "react-router-dom";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import ProtectedUserRoleRouteWrapper from "@/app/router/routes/protected/ProtectedUserRoleRouteWrapper";
 import { TemplateSelectionProvider } from "@/features/templates/contexts/TemplateSelectionContext";
-
-const TemplatesStructure       = lazy(() => import("@/features/desktop/subfeatures/library/templates/components/TemplatesStructure"));
-const FormTemplatesPage        = lazy(() => import("@/features/desktop/subfeatures/library/templates/pages/FormTemplatesPage"));
-const FormTemplateDetailsPage  = lazy(() => import("@/features/desktop/subfeatures/library/templates/pages/FormTemplateDetailsPage"));
-const DisciplineTemplatesPage  = lazy(() => import("@/features/desktop/subfeatures/library/templates/pages/DisciplineTemplatesPage"));
-const ReportTemplatesPage      = lazy(() => import("@/features/desktop/subfeatures/library/templates/pages/ReportTemplatesPage"));
 
 const TemplatesRoutes: RouteObject[] = [
   {
@@ -24,16 +18,16 @@ const TemplatesRoutes: RouteObject[] = [
       { index: true,          element: <Navigate to={`${CompleteDesktopPaths.LIBRARY_TEMPLATES}/formularios`} replace /> },
       // Abas da biblioteca: TemplatesStructure é o layout (sem path próprio) e cada aba é uma página no <Outlet/>.
       {
-        element: <TemplatesStructure />,
+        lazy: lazyPage(() => import("@/features/desktop/subfeatures/library/templates/components/TemplatesStructure")),
         children: [
-          { path: "formularios", element: <FormTemplatesPage /> },
-          { path: "disciplinas", element: <DisciplineTemplatesPage /> },
-          { path: "relatorios",  element: <ReportTemplatesPage /> },
+          { path: "formularios", lazy: lazyPage(() => import("@/features/desktop/subfeatures/library/templates/pages/FormTemplatesPage")) },
+          { path: "disciplinas", lazy: lazyPage(() => import("@/features/desktop/subfeatures/library/templates/pages/DisciplineTemplatesPage")) },
+          { path: "relatorios",  lazy: lazyPage(() => import("@/features/desktop/subfeatures/library/templates/pages/ReportTemplatesPage")) },
         ],
       },
       // Fora de TemplatesStructure de propósito — página de detalhe não usa
       // as abas/toolbar/busca da biblioteca, só a visualização do template.
-      { path: "formularios/:id", element: <FormTemplateDetailsPage /> },
+      { path: "formularios/:id", lazy: lazyPage(() => import("@/features/desktop/subfeatures/library/templates/pages/FormTemplateDetailsPage")) },
     ],
   },
 ];

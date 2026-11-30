@@ -5,20 +5,12 @@ import type { FormContent } from "@/shared/types/form/form-content.types";
 /**
  * Estrutura do formulário dentro do Y.Doc.
  *
- * Seções e conteúdo são `Y.Map<id, Y.Map<campos>>` (não `Y.Array`).
- * `Y.Array.delete()` tombstona o item — não é possível reinserir a mesma
- * instância em outra posição, então "mover" num Y.Array exige recriar o
- * item, destruindo a identidade CRDT dele bem no meio de uma reordenação
- * (justo a operação mais comum no builder, via dnd-kit). Como o modelo já
- * tem `order: number` explícito por seção/conteúdo (não posição implícita
- * de array), reordenar vira um `.set("order", n)` pontual num Y.Map já
- * existente — 100% granular, sem recriar nada. Leitura ordena por `order`.
+ * Seções e conteúdo são `Y.Map<id, Y.Map<campos>>`, não `Y.Array`: no Y.Array mover exige apagar e recriar o
+ * item, perdendo a identidade CRDT justo na operação mais comum do builder. Como cada item já tem `order`
+ * explícito, reordenar é um `.set("order", n)` no Y.Map existente, e a leitura ordena por `order`.
  *
- * `weight` (SectionWeight) entra no Y.Doc como campo normal da seção —
- * scoring por seção/questão é parte da estrutura colaborativa (mesmo
- * tratamento de `content`, ver `yjsSync.middleware.ts`), não do domínio
- * REST-only. Só o `FormScoringConfig` global (escala, autoDistribute —
- * `scoring.slice.ts`) e Settings/Theme continuam fora do Y.Doc, via REST.
+ * `weight` (SectionWeight) é campo normal da seção: scoring por seção/questão faz parte da estrutura
+ * colaborativa. Só `FormScoringConfig` global (`scoring.slice.ts`), Settings e Theme ficam fora, via REST.
  */
 
 export const FORM_YDOC_SECTIONS_KEY = "sections";
@@ -85,11 +77,8 @@ export function getSectionContentYMap(sectionMap: SectionYMap): Y.Map<ContentYMa
 }
 
 /**
- * Substitui o conteúdo inteiro do Y.Doc pelo snapshot local — usado só na
- * conexão inicial, quando o formulário acabou de ser criado e o Y.Doc do
- * servidor ainda está vazio (ver `formYjsConnection.ts`). Nunca chamado a
- * partir de uma action estrutural do Zustand (isso quebraria convergência —
- * ver `yjsSync.middleware.ts`).
+ * Substitui o conteúdo do Y.Doc pelo snapshot local. Só na conexão inicial, com o form recém-criado e o doc do
+ * servidor vazio (`formYjsConnection.ts`). Nunca a partir de action estrutural, o que quebraria a convergência.
  */
 export function hydrateSectionsYMap(doc: Y.Doc, sections: FormSection[]): void {
   const sectionsMap = getSectionsYMap(doc);

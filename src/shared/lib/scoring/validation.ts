@@ -43,12 +43,7 @@ export function canSectionHaveWeight(section: FormSection): boolean {
   return questions.some((q) => canQuestionHaveWeight(q.questionType));
 }
 
-/**
- * Valida seção completa
- * @param section - Seção a validar
- * @param formMaxScore - Nota máxima do formulário
- * @returns Resultado da validação
- */
+/** Valida pesos e pontos de uma seção e de suas questões. */
 export function validateSection(section: FormSection): ValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -135,11 +130,7 @@ export function validateSection(section: FormSection): ValidationResult {
 
 // VALIDAÇÃO DE PESOS GERAIS
 
-/**
- * Valida consistência de pesos do formulário inteiro
- * @param sections - Seções do formulário
- * @returns Resultado da validação
- */
+/** Valida se os pesos do formulário inteiro fecham. */
 export function validateWeightConsistency(
   sections: FormSection[],
 ): ValidationResult {
@@ -189,11 +180,7 @@ export function validateWeightConsistency(
 
 // VALIDAÇÃO COMPLETA DO FORMULÁRIO
 
-/**
- * Valida se formulário está pronto para scoring
- * @param form - Formulário completo
- * @returns Resultado da validação
- */
+/** Valida se o formulário está pronto para usar pontuação. */
 export function validateFormScoring(form: Form): ValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -259,11 +246,7 @@ export function validateFormScoring(form: Form): ValidationResult {
 
 // BUSCA DE QUESTÕES/SEÇÕES COM PROBLEMAS
 
-/**
- * Encontra questões sem peso em modo scoring ativo
- * @param sections - Seções do formulário
- * @returns Array de referências às questões sem peso
- */
+/** Questões sem peso com a pontuação ligada. */
 export function findQuestionsWithoutWeight(
   sections: FormSection[],
 ): QuestionReference[] {
@@ -293,11 +276,7 @@ export function findQuestionsWithoutWeight(
   return questionsWithoutWeight;
 }
 
-/**
- * Encontra seções sem peso em modo scoring ativo
- * @param sections - Seções do formulário
- * @returns Array de IDs de seções sem peso
- */
+/** IDs das seções sem peso com a pontuação ligada. */
 export function findSectionsWithoutWeight(sections: FormSection[]): string[] {
   return sections
     .filter((section) => {
@@ -310,11 +289,7 @@ export function findSectionsWithoutWeight(sections: FormSection[]): string[] {
     .map((s) => s.id);
 }
 
-/**
- * Encontra questões manuais sem rubrica
- * @param sections - Seções do formulário
- * @returns Array de referências às questões sem rubrica
- */
+/** Questões de correção manual sem rubrica. */
 export function findManualQuestionsWithoutRubric(
   sections: FormSection[],
 ): QuestionReference[] {

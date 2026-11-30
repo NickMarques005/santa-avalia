@@ -1,4 +1,3 @@
-// hooks/toggle/useOverlayPanel.ts
 import { useCallback, useState } from "react";
 import { useSimpleToggle } from "./useSimpleToggle";
 

@@ -10,9 +10,8 @@ export interface FormBuilderThemeContextValue {
   openThemeSidebar: () => void;
   closeThemeSidebar: () => void;
   toggleThemeSidebar: () => void;
-  // Presence genérico (Socket.io, mesmo padrão de Settings) — quem mais
-  // tem a sidebar de tema aberta agora. Settings/Scoring/
-  // Theme nunca usam Yjs awareness, mesmo mecanismo em todo lugar.
+  // Quem mais está com a sidebar de tema aberta. Settings, Scoring e Theme usam presença via Socket.io,
+  // nunca o awareness do Yjs.
   otherActiveActors: CollaborationActor[];
   isSelfActive: boolean;
   // Presença por bloco (mesmo padrão de Settings) —

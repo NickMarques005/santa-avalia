@@ -1,31 +1,24 @@
 /**
- * Aggregate maintained per event in `event_score_aggregates`.
+ * Agregado por evento guardado em `event_score_aggregates`. O backend atualiza a cada mudança da média
+ * normalizada de um projeto (nova avaliação → recalcula a média do projeto → atualiza soma/contagem do evento).
  *
- * The backend updates this document whenever a project's normalized average changes:
- *   - on new evaluation: recalculate project average → update event sum/count
- *
- * Stored fields allow recomputing the event average at any time:
  *   eventAverage = projectNormalizedScoreSum / evaluatedProjectCount
  *
- * GET /dashboard/events/average-score?eventIds=evt-1,evt-2
- * returns EventAverageScoreAggregate[] for the requested events only.
+ * `GET /dashboard/events/average-score?eventIds=evt-1,evt-2` devolve só os eventos pedidos.
  */
 export interface EventAverageScoreAggregate {
     eventId: string;
     eventName: string;
-    /** Sum of all project normalized averages (0–10 scale) in this event */
+    /** Soma das médias normalizadas dos projetos (escala 0–10). */
     projectNormalizedScoreSum: number;
     /** Number of projects that have at least one evaluation */
     evaluatedProjectCount: number;
-    /** Total projects in the event (including unevaluated) */
+    /** Total de projetos do evento, avaliados ou não. */
     totalProjectCount: number;
     updatedAt: string; // ISO 8601
 }
 
-/**
- * Chart-ready shape derived in the hook.
- * The component only renders — no math.
- */
+/** Formato pronto para o gráfico, montado no hook; o componente só renderiza. */
 export interface EventAverageScoreChartRow {
     eventId: string;    // id do evento
     name: string;       // shortened event name for x-axis

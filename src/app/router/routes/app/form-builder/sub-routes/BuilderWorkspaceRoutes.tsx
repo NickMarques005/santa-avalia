@@ -1,31 +1,25 @@
-import { lazy } from "react";
+import { lazyPage } from "@/app/router/helpers/lazyPage";
 import {  RouteObject } from "react-router-dom";
 import { BuildFormSubPaths } from "@/shared/constants/paths/app/form-builder/buildFormSubPaths";
 
-const FormBuilderWorkspaceStructure = lazy(() => import("@/features/form-builder/components/FormBuilderWorkspaceStructure"));
-const BuildFormMainPage = lazy(() => import("@/features/form-builder/pages/BuildFormMainPage"));
-const BuildFormTemplatesPage = lazy(() => import("@/features/form-builder/pages/BuildFormTemplatesPage"));
-const BuildFormSettingsPage = lazy(() => import("@/features/form-builder/pages/BuildFormSettingsPage"));
-const BuildFormRecentPage = lazy(() => import("@/features/form-builder/pages/BuildFormRecentPage"));
-
 const BuilderWorkspaceRoutes: RouteObject = {
-  element: <FormBuilderWorkspaceStructure />,
+  lazy: lazyPage(() => import("@/features/form-builder/components/FormBuilderWorkspaceStructure")),
   children: [
     {
       index: true,
-      element: <BuildFormMainPage />,
+      lazy: lazyPage(() => import("@/features/form-builder/pages/BuildFormMainPage")),
     },
     {
       path: BuildFormSubPaths.TEMPLATES,
-      element: <BuildFormTemplatesPage />,
+      lazy: lazyPage(() => import("@/features/form-builder/pages/BuildFormTemplatesPage")),
     },
     {
       path: BuildFormSubPaths.RECENT,
-      element: <BuildFormRecentPage />,
+      lazy: lazyPage(() => import("@/features/form-builder/pages/BuildFormRecentPage")),
     },
     {
       path: BuildFormSubPaths.SETTINGS,
-      element: <BuildFormSettingsPage />,
+      lazy: lazyPage(() => import("@/features/form-builder/pages/BuildFormSettingsPage")),
     },
   ],
 };

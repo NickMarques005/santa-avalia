@@ -85,11 +85,9 @@ const BuilderDndProvider: React.FC<BuilderDndProviderProps> = ({
     canvasRef
   );
 
-  // Drag remoto — publica no Awareness do Yjs o que este usuário
-  // está arrastando agora, pra outros colaboradores verem o stack de
-  // preview + esmaecerem o item original na tela deles. Nunca usado pra
-  // sincronizar a reordenação em si (isso já converge via CRDT/Zustand) —
-  // é só sinalização efêmera, limpa no drop/cancel.
+  // Publica no Awareness do Yjs o que este usuário está arrastando, para os outros verem o stack de preview
+  // e o item original esmaecido. É só sinalização efêmera, limpa no drop/cancel; a reordenação em si
+  // converge via CRDT/Zustand.
   const { setDraggingState } = useFormBuilderYjs();
   const draggingStaticRef = useRef<Omit<FormBuilderDraggingState, "pointer"> | null>(
     null,
@@ -107,20 +105,14 @@ const BuilderDndProvider: React.FC<BuilderDndProviderProps> = ({
   // de estratégia a cada chamada, sempre com o valor mais recente.
   const overDataRef = useRef<OverData | null>(null);
 
-  // Ref (não state, mesmo motivo do overDataRef acima) com a altura REAL da
-  // seção ativa, capturada em handleDragStart ANTES dela colapsar pro
-  // BuilderDropIndicator — ver handleDragStartEvent/dropOverlayHeight. A
-  // estratégia de ordenação precisa desse valor pra compensar o reflow
-  // causado pelo colapso (ver builderSortingStrategy.helpers.ts).
+  // Altura real da seção ativa, capturada no início do drag antes de ela colapsar para o
+  // BuilderDropIndicator. A estratégia de ordenação usa esse valor para compensar o reflow do colapso
+  // (ver builderSortingStrategy.helpers.ts). Ref pelo mesmo motivo do overDataRef.
   const activeRealHeightRef = useRef<number | null>(null);
 
-  // Estratégia de ordenação customizada: evita que headers/footers/marcadores
-  // de seção sejam deslocados visualmente durante o drag de content items
-  // (ver builderSortingStrategy.helpers.ts). Depende só de allBuilderItemIds
-  // — NÃO deve depender de nada que mude a cada evento de drag-over (ex.
-  // overId/overData), senão o SortableContext recebe uma nova função de
-  // estratégia a cada frame do drag, o que pode remedir/re-renderizar em
-  // loop.
+  // Estratégia de ordenação que não desloca headers/footers/marcadores de seção durante o drag de conteúdo
+  // (ver builderSortingStrategy.helpers.ts). Depende só de allBuilderItemIds: se dependesse de algo que muda
+  // a cada drag-over, o SortableContext receberia uma função nova por frame e remediria em loop.
   const sortingStrategy = useMemo(
     () => createBuilderSortingStrategy(allBuilderItemIds, overDataRef, activeRealHeightRef),
     [allBuilderItemIds]
@@ -150,13 +142,10 @@ const BuilderDndProvider: React.FC<BuilderDndProviderProps> = ({
   const handleDragStart = useCallback((event: DragStartEvent) => {
     const result = handleDragStartEvent(event, sections);
 
-    // Zera a ref pra não herdar o "appendAfter" de um drag anterior sem
-    // relação, antes do primeiro onDragOver deste novo drag chegar.
+    // Zera a ref para não herdar o "appendAfter" de um drag anterior antes do primeiro onDragOver deste.
     overDataRef.current = null;
 
-    // Captura a altura REAL do item ativo (medida antes de qualquer colapso
-    // visual) pra a estratégia de ordenação — ver comentário no
-    // useRef acima. Mesmo valor que já é computado como dropOverlayHeight.
+    // Altura real do item ativo, medida antes de qualquer colapso visual (mesmo valor de dropOverlayHeight).
     activeRealHeightRef.current = result.dropOverlayHeight;
 
     updateDragState({
@@ -350,22 +339,14 @@ const BuilderDndProvider: React.FC<BuilderDndProviderProps> = ({
     return () => window.clearInterval(intervalId);
   }, [isDraggingNow, canvasRef, lastPointerCoords, setDraggingState]);
 
-  // MEASURING: por padrão o dnd-kit remede os droppables continuamente
-  // durante o drag ("WhileDragging"), via ResizeObserver por droppable. Ao
-  // arrastar um item da toolbox (ou reordenar content), o placeholder de
-  // drop (ToolboxDropPlaceholder/BuilderFormList) insere um elemento real no
-  // fluxo do documento, o que pode disparar remedição, mudar o `over`
-  // detectado, trocar o placeholder de lugar, remedir de novo — um loop
-  // síncrono que estourava "Maximum update depth exceeded" ao cruzar de
-  // seção. A colisão geométrica desses dois casos (ver
-  // builderDndCollisionDetection.helpers.ts) já usa apenas pointerY + rects
-  // estáticos, então medir só uma vez ao iniciar o drag ("BeforeDragging")
-  // quebra esse ciclo sem perder precisão.
+  // Por padrão o dnd-kit remede os droppables durante todo o drag ("WhileDragging"). Ao arrastar da toolbox
+  // ou reordenar conteúdo, o placeholder entra no fluxo do documento, o que remede, muda o `over`, move o
+  // placeholder e remede de novo: um loop que estoura "Maximum update depth exceeded" ao cruzar de seção.
+  // A colisão desses casos (builderDndCollisionDetection.helpers.ts) usa só pointerY + rects estáticos,
+  // então medir uma vez no início ("BeforeDragging") basta.
   //
-  // Reordenar SEÇÃO é diferente: ao iniciar esse drag, todas as seções
-  // colapsam (ver `isDraggingAnySection` em BuilderFormList), o que desloca
-  // os headers das seções abaixo — precisamos da remedição contínua padrão
-  // (WhileDragging) nesse caso para a colisão de headers continuar precisa.
+  // Reordenar seção é diferente: todas as seções colapsam no início (`isDraggingAnySection` em
+  // BuilderFormList) e os headers abaixo se deslocam, então a colisão precisa da remedição contínua.
   const activeDragType = parseBuilderDragId(dragState.currentActiveId)?.type;
   const measuring = useMemo(
     () => ({

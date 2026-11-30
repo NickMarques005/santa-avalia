@@ -1,4 +1,3 @@
-// src/.../utils/formatPeriod.ts
 /**
  * Helpers para manipular EventPeriod / slots e gerar labels legíveis.
  *

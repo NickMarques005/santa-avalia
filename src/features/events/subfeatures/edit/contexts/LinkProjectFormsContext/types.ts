@@ -1,9 +1,8 @@
 import React from "react";
 import { EditProjectItem } from "@/features/events/subfeatures/edit/types/project/edit-project.types";
 
-// Painel "Vincular Formulário" (lado Projeto) — só adiciona vínculos novos,
-// mesmo espírito de AlterFormLinkedProjectsContext (lado Form). Ver plano
-// da Fase C, seção "Decisões de arquitetura para FormAssignment".
+// Painel "Vincular Formulário" (lado Projeto): só adiciona vínculos novos, como
+// AlterFormLinkedProjectsContext (lado Form).
 export interface LinkProjectFormsContextValue {
   isOpen: boolean;
   project: EditProjectItem | null;

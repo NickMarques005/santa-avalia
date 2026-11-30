@@ -1,4 +1,3 @@
-// @/shared/hooks/events/useEventRolesForm.ts
 import { useCallback, useEffect } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { EventRolePermissionsMap } from "@/shared/types/event/event.permissions.types";

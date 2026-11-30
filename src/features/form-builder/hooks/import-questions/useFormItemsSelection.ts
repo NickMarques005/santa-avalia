@@ -4,14 +4,7 @@ import {
   isMappedContent,
 } from "../../types/builder-form-mapping.types";
 
-/**
- * Hook para gerenciar seleção de itens dos formulários
- * Responsabilidades:
- * - Selecionar/desselecionar itens individuais
- * - Selecionar todos os itens de um formulário
- * - Verificar se item está selecionado
- * - Obter lista de itens selecionados
- */
+/** Seleção de itens para importar: individual, por formulário inteiro e consulta do que está marcado. */
 export const useFormItemsSelection = (
   allMappedItems: MappedFormImportableItem[]
 ) => {

@@ -2,11 +2,7 @@ import { generateDefaultRubricLevels, QuestionRubric, RubricLevel } from "@/shar
 
 // GERAÇÃO DE RUBRICAS
 
-/**
- * Gera template de rubrica padrão para uma questão
- * @param maxPoints - Pontos máximos da questão
- * @returns Configuração de rubrica pronta para uso
- */
+/** Rubrica padrão para uma questão que vale `maxPoints`. */
 export function generateDefaultRubric(maxPoints: number): QuestionRubric {
   return {
     enabled: true,
@@ -15,13 +11,7 @@ export function generateDefaultRubric(maxPoints: number): QuestionRubric {
   };
 }
 
-/**
- * Reescala a pontuação fixa de cada nível quando maxPoints muda.
- * Mantém as proporções dos níveis existentes
- * @param rubric - Rubrica atual
- * @param newMaxPoints - Novos pontos máximos
- * @returns Rubrica com pontos atualizados
- */
+/** Reescala os pontos de cada nível para o novo `maxPoints`, mantendo a proporção entre eles. */
 export function updateRubricPointsProportionally(
   rubric: QuestionRubric,
   newMaxPoints: number,
@@ -50,13 +40,7 @@ export function updateRubricPointsProportionally(
   };
 }
 
-/**
- * Valida se os níveis de rubrica têm pontuações consistentes com a
- * pontuação máxima da questão.
- * @param levels - Níveis da rubrica
- * @param maxPoints - Pontos máximos esperados
- * @returns Objeto com validação e erros
- */
+/** Confere se os pontos dos níveis batem com o `maxPoints` da questão. */
 export function validateRubricLevels(
   rawLevels: RubricLevel[],
   maxPoints: number,

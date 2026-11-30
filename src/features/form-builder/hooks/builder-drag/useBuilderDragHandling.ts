@@ -12,12 +12,8 @@ import {
 import { BuilderCanvasRef } from "../../types/builder-drag.types";
 
 /**
- * Hook que retorna helpers para drag and drop do builder
- *
- * Responsabilidades:
- * - Modifiers condicionais (vertical para sections/content)
- * - Collision detection por tipo de elemento
- * - Canvas boundary detection para toolbox drag
+ * Helpers de drag and drop do builder: modifiers (vertical para seções/conteúdo), detecção de colisão
+ * por tipo de elemento e limite do canvas para o drag vindo da toolbox.
  */
 export const useBuilderDragHandling = (
   currentActiveId: string,
@@ -42,12 +38,9 @@ export const useBuilderDragHandling = (
 
   // COLLISION DETECTION
 
-  // Guarda a última zona de drop detectada (id + appendAfter) para dar
-  // histerese aos limiares geométricos em builderDndCollisionDetection —
-  // sem isso, o pointer parado bem em cima da linha de 50%/30% de um card
-  // (que é justamente onde ele fica quando o usuário segura perto da borda
-  // pra pedir auto-scroll) faz a decisão "antes"/"depois" alternar a cada
-  // frame, travando o placeholder num tremor entre as duas posições.
+  // Última zona de drop (id + appendAfter), usada como histerese nos limiares de builderDndCollisionDetection.
+  // Sem ela, o ponteiro parado sobre a linha de 50%/30% de um card (onde fica quando o usuário segura perto
+  // da borda para auto-scroll) alterna "antes"/"depois" a cada frame e o placeholder treme.
   const lastZoneRef = useRef<DropZoneHysteresis | null>(null);
 
   // Zera a histerese sempre que um novo drag começa (ou o anterior termina)

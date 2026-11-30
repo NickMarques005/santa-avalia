@@ -19,20 +19,15 @@ import type { FormBuilderYjsProviderProps } from "./types";
 import { useFormBuilderAwareness } from "@/features/form-builder/hooks/useFormBuilderAwareness";
 
 /**
- * Dono do ciclo de vida da conexão Yjs do Form Builder — conecta quando um
- * form `type: "event"` termina de carregar, desconecta ao trocar de form ou
- * desmontar. Também é quem faz a ponte Y.Doc → Zustand: na primeira
- * sincronização com o servidor, decide entre hidratar o Y.Doc a partir do
- * snapshot que acabou de carregar (form recém-criado, doc do servidor ainda
- * vazio) ou puxar a estrutura do Y.Doc pro Zustand (doc já existente,
- * fonte de verdade passa a ser ele); depois disso, qualquer mudança
- * estrutural remota — de outro colaborador OU de um undo/redo local via
- * Y.UndoManager (ver `slices/history.slice.ts`) — reflete no Zustand via
- * `sectionsMap.observeDeep`.
+ * Ciclo de vida da conexão Yjs do Form Builder: conecta quando um form `type: "event"` termina de carregar
+ * e desconecta ao trocar de form ou desmontar.
  *
- * A direção contrária (Zustand → Y.Doc) é responsabilidade de
- * `middlewares/yjsSync.middleware.ts`, chamado a partir das próprias
- * actions de seção/conteúdo — este provider não participa dela.
+ * Também faz a ponte Y.Doc → Zustand. Na primeira sincronização, se o doc do servidor está vazio (form
+ * recém-criado), hidrata o Y.Doc com o snapshot carregado; senão, puxa a estrutura do Y.Doc para o Zustand e
+ * ele vira a fonte de verdade. Depois, toda mudança estrutural remota — de outro colaborador ou de
+ * undo/redo local via Y.UndoManager (`slices/history.slice.ts`) — chega ao Zustand por `sectionsMap.observeDeep`.
+ *
+ * O sentido Zustand → Y.Doc fica em `middlewares/yjsSync.middleware.ts`, chamado pelas actions.
  */
 const FormBuilderYjsProvider: React.FC<FormBuilderYjsProviderProps> = ({ children }) => {
   const formId = useFormBuilderStore((state) => state.formData?.id ?? null);
@@ -70,16 +65,11 @@ const FormBuilderYjsProvider: React.FC<FormBuilderYjsProviderProps> = ({ childre
       }
     };
 
-    // Toda transação LOCAL (`syncFormToYDoc`/`withYjsTransaction` em
-    // `yjsSync.middleware.ts`) já usa `connection.userId` como origin, e o
-    // Zustand já foi atualizado de forma síncrona pela própria action ANTES
-    // dessa transação existir — reprocessar o eco dela aqui é redundante e
-    // reentrante (Yjs dispara `observeDeep` de forma síncrona, ainda dentro
-    // do `doc.transact()` da action que a gerou), o que pode fazer uma
-    // action em andamento (ex.: `updateSection`, que lê `get()` antes do
-    // `set()`) escrever por cima do que esse eco acabou de aplicar. Só
-    // reprocessar origins de fato externas: outro colaborador, ou o job de
-    // resolve de imagem do backend (`IMAGE_RESOLVE_ORIGIN`).
+    // Transações locais (`syncFormToYDoc`/`withYjsTransaction`) usam `connection.userId` como origin, e a action
+    // já atualizou o Zustand antes delas. Reprocessar esse eco é redundante e reentrante: o `observeDeep` dispara
+    // ainda dentro do `doc.transact()`, e uma action em andamento (ex.: `updateSection`, que lê `get()` antes do
+    // `set()`) escreveria por cima. Só origins externas passam: outro colaborador ou o resolve de imagem do
+    // backend (`IMAGE_RESOLVE_ORIGIN`).
     const handleRemoteSectionsChange = (
       _events: Y.YEvent<Y.AbstractType<unknown>>[],
       transaction: Y.Transaction,
@@ -95,19 +85,10 @@ const FormBuilderYjsProvider: React.FC<FormBuilderYjsProviderProps> = ({ childre
       useFormBuilderStore.setState((state) => ({ ...state, ui: { ...state.ui, canEditStructure } })),
     );
 
-    // `connectFormYjs` devolve a MESMA conexão (sem reconectar) quando o
-    // formId bate com a já ativa (ex.: navegar pra fora do builder e voltar
-    // pro mesmo form sem passar por um formId diferente no meio, ou o
-    // double-invoke do StrictMode) — nesse caso o provider já pode estar
-    // `synced` de uma sincronização anterior, e o evento `"sync"` do
-    // y-websocket só dispara quando o booleano *muda* de valor (ver
-    // `WebsocketProvider`), então o listener acima registrado agora nunca
-    // seria chamado e este mount ficaria com o `sections` do snapshot REST
-    // (que pra `type:"event"` é só o seed inicial, não a estrutura viva —
-    // scoring por seção/questão só vive no Y.Doc, ver `yjsSync.middleware.ts`).
-    // Sem isto, era exatamente esse o cenário que fazia pesos/rubricas
-    // "sumirem" ao navegar pro builder e reaparecerem só com F5 (que sempre
-    // recria a conexão do zero, sempre `unsynced` no mount).
+    // `connectFormYjs` devolve a mesma conexão quando o formId é o da ativa (voltar ao mesmo form, double-invoke
+    // do StrictMode). Ela pode já estar `synced`, e o `"sync"` do y-websocket só dispara quando o valor muda,
+    // então o listener acima nunca seria chamado e o mount ficaria com o `sections` do REST — que em
+    // `type:"event"` é só o seed; o scoring por seção/questão vive no Y.Doc.
     if (connection.provider.synced) {
       handleSync(true);
     }

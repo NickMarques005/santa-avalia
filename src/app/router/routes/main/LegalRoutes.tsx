@@ -1,26 +1,24 @@
-import { lazy } from "react";
+import { lazyPage } from "@/app/router/helpers/lazyPage";
 import { RouteObject } from "react-router-dom";
 import MainPaths from "@/shared/constants/paths/mainPaths";
 import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
-
-const LegalDocumentPage = lazy(() => import("@/features/legal/pages/LegalDocumentPage"));
 
 const relative = (p: string) => p.replace(/^\/+/, "");
 
 const LegalRoutes: RouteObject[] = [
   {
     path: relative(MainPaths.TERMS),
-    element: <LegalDocumentPage documentKey="terms" />,
+    lazy: lazyPage(() => import("@/features/legal/pages/LegalDocumentPage"), { render: (LegalDocumentPage) => <LegalDocumentPage documentKey="terms" /> }),
     errorElement: <NotFoundErrorPage />,
   },
   {
     path: relative(MainPaths.PRIVACY),
-    element: <LegalDocumentPage documentKey="privacy" />,
+    lazy: lazyPage(() => import("@/features/legal/pages/LegalDocumentPage"), { render: (LegalDocumentPage) => <LegalDocumentPage documentKey="privacy" /> }),
     errorElement: <NotFoundErrorPage />,
   },
   {
     path: relative(MainPaths.COOKIES),
-    element: <LegalDocumentPage documentKey="cookies" />,
+    lazy: lazyPage(() => import("@/features/legal/pages/LegalDocumentPage"), { render: (LegalDocumentPage) => <LegalDocumentPage documentKey="cookies" /> }),
     errorElement: <NotFoundErrorPage />,
   },
 ];

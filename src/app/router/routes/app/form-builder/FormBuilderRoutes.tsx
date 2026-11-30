@@ -1,23 +1,18 @@
-import { lazy } from "react";
+import { lazyPage } from "@/app/router/helpers/lazyPage";
 import { RouteObject } from "react-router-dom";
 import { FormBuilderPaths } from "@/shared/constants/paths/app/form-builder/formBuilderPaths";
 import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
 import BuilderCurrentFormRoutes from "./sub-routes/BuilderCurrentFormRoutes";
 
-const FormFrameStructure = lazy(() => import("@/features/form-builder/components/FormFrameStructure"));
-const FormBuilderOverviewPage = lazy(() => import("@/features/form-builder/pages/FormBuilderOverviewPage"));
-const FormResultsPage = lazy(() => import("@/features/form-builder/pages/FormResultsPage"));
-const FormViewByTokenPage = lazy(() => import("@/features/form-builder/pages/FormViewByTokenPage"));
-
 const FormBuilderRoutes: RouteObject[] = [
   {
     path: FormBuilderPaths.ROOT,
-    element: <FormFrameStructure />,
+    lazy: lazyPage(() => import("@/features/form-builder/components/FormFrameStructure")),
     errorElement: <NotFoundErrorPage />,
     children: [
-      { index: true, element: <FormBuilderOverviewPage /> },
+      { index: true, lazy: lazyPage(() => import("@/features/form-builder/pages/FormBuilderOverviewPage")) },
       { path: `${FormBuilderPaths.BUILD_FORM}/:id`, ...BuilderCurrentFormRoutes },
-      { path: FormBuilderPaths.FORM_RESULTS, element: <FormResultsPage /> },
+      { path: FormBuilderPaths.FORM_RESULTS, lazy: lazyPage(() => import("@/features/form-builder/pages/FormResultsPage")) },
       // Link de visualização somente-leitura (`type:"single"`) — sibling,
       // não aninhado em BuilderCurrentFormRoutes: aquela subárvore carrega
       // por :id via o store Zustand completo (CurrentBuildFormProvider),
@@ -26,7 +21,7 @@ const FormBuilderRoutes: RouteObject[] = [
       // direto (sem Outlet/store), então não precisa de rota filha.
       {
         path: `${FormBuilderPaths.VIEW_BY_TOKEN}/:viewToken`,
-        element: <FormViewByTokenPage />,
+        lazy: lazyPage(() => import("@/features/form-builder/pages/FormViewByTokenPage")),
       },
     ],
   },

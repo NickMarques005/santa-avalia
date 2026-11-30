@@ -21,11 +21,9 @@ export interface FormBuilderYjsContextValue {
   // contexto pra não duplicar a assinatura em `provider.awareness` por
   // componente consumidor.
   entriesByObject: Map<string, CollaborationEntry<FormBuilderTargetType, FormBuilderField>[]>;
-  // Presence de nível de documento (quem está conectado agora, com ou sem
-  // foco em um campo) — ver `useFormBuilderAwareness.activeActors`.
+  // Todos os conectados ao documento, com ou sem foco em campo (`useFormBuilderAwareness.activeActors`).
   activeActors: CollaborationActor[];
-  // Drags remotos em andamento agora — ver
-  // `useFormBuilderAwareness.remoteDragging`.
+  // Drags remotos em andamento (`useFormBuilderAwareness.remoteDragging`).
   remoteDragging: FormBuilderAwarenessState[];
   setFocusedItem: (item: FormBuilderAwarenessState["focusedItem"]) => void;
   setDraggingState: (dragging: FormBuilderDraggingState | null) => void;

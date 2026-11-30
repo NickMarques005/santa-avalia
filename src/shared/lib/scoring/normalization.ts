@@ -1,30 +1,13 @@
-// shared/lib/scoring/normalization.ts
-/**
- * SISTEMA DE NORMALIZAÇÃO AUTOMÁTICA DE PESOS
- * ============================================
- * Garante que a soma dos pesos SEMPRE dá 100%
- * Quando um peso muda, os outros se ajustam proporcionalmente
- */
+/** Normalização de pesos: a soma sempre fecha em 100% e, quando um peso muda, os outros se ajustam na proporção. */
 
 import { WeightItem } from "@/shared/types/form/form-scoring.types";
 import { omitObject } from "@/shared/utils/object/omit";
 import { allocateProportionally } from "./allocation";
 
 /**
- * Normaliza pesos para somar 100%
- * Distribui o excesso/falta proporcionalmente entre os outros items —
- * mas nunca mexe em itens travados (`manuallySetAt` definido), que o
- * usuário fixou manualmente num valor exato (ex: 50/30/20).
- *
- * Quando não sobra espaço suficiente entre os itens destravados para
- * absorver a mudança (incluindo o caso "todos travados"), destrava o item
- * manual mais antigo (menor `manuallySetAt`) e repete até sobrar espaço —
- * mesma regra cobre os dois casos.
- *
- * @param items - Items com pesos (seções ou questões)
- * @param changedId - ID do item que foi alterado (sempre tratado como travado)
- * @param newPercentage - Novo percentual do item alterado
- * @returns Items com pesos normalizados
+ * Aplica `newPercentage` ao item `changedId` e redistribui a diferença proporcionalmente entre os demais.
+ * Itens com `manuallySetAt` foram fixados pelo usuário e não são tocados. Se os itens livres não absorvem
+ * a diferença (inclusive quando todos estão travados), destrava o mais antigo e tenta de novo.
  */
 export function normalizeWeightsAfterChange<T extends WeightItem>(
   items: T[],
@@ -133,13 +116,7 @@ export function normalizeWeightsAfterChange<T extends WeightItem>(
   });
 }
 
-/**
- * Valida se soma dos pesos está correta (100%)
- * Tolerance de 0.01 para erros de arredondamento
- *
- * @param items - Items com pesos
- * @returns true se soma está OK
- */
+/** Confere se a soma dos pesos dá 100%, com tolerância de 0,01 para arredondamento. */
 export function validateWeightsSum<T extends WeightItem>(
   items: T[],
   tolerance: number = 0.01,
@@ -153,13 +130,7 @@ export function validateWeightsSum<T extends WeightItem>(
   return Math.abs(sum - 100) <= tolerance;
 }
 
-/**
- * Ajusta pequenos erros de arredondamento
- * Adiciona/remove diferença do maior item
- *
- * @param items - Items com pesos
- * @returns Items com soma exata de 100%
- */
+/** Joga a sobra de arredondamento no maior item para a soma fechar em 100% exatos. */
 export function fixRoundingErrors<T extends WeightItem>(items: T[]): T[] {
   const enabledItems = items.filter((item) => item.enabled);
 

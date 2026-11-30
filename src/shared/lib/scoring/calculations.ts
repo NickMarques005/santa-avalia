@@ -6,16 +6,8 @@ import { FormSection } from "@/shared/types/form/form.types";
 import { applyQuestionMaxPoints } from "./rescale";
 
 /**
- * Calcula pontos máximos de uma questão com base no peso e escala
- * @param questionPercentage - Peso da questão dentro da seção (0-100)
- * @param sectionPercentage - Peso da seção no formulário (0-100)
- * @param formMaxScore - Nota máxima do formulário (ex: 10, 100)
- * @returns Pontos máximos que a questão vale
- *
- * @example
- * calculateQuestionMaxPoints(60, 40, 10)
- * // Questão vale 60% de uma seção que vale 40% (4 pts) de um formulário com nota máxima 10
- * // = 2.4 pontos
+ * Pontos máximos de uma questão: peso da questão (0–100) sobre o peso da seção (0–100) sobre a nota máxima.
+ * Ex.: (60, 40, 10) → a seção vale 4 pts e a questão, 60% disso = 2,4 pts.
  */
 export function calculateQuestionMaxPoints(
   questionPercentage: number,
@@ -42,17 +34,7 @@ export function calculateQuestionMaxPoints(
   return Math.round(questionPoints * 100) / 100;
 }
 
-/**
- * Calcula pontos máximos de uma seção
- * @param sectionPercentage - Peso da seção (0-100)
- * @param formMaxScore - Nota máxima do formulário
- * @returns Pontos máximos da seção
- *
- * @example
- * calculateSectionMaxPoints(40, 10)
- * // Seção vale 40% de um formulário com nota máxima 10
- * // = 4 pontos
- */
+/** Pontos máximos de uma seção: `sectionPercentage` (0–100) da nota máxima. Ex.: (40, 10) → 4 pts. */
 export function calculateSectionMaxPoints(
   sectionPercentage: number,
   formMaxScore: number,
@@ -66,13 +48,7 @@ export function calculateSectionMaxPoints(
   return Math.round(points * 100) / 100;
 }
 
-/**
- * Calcula pontuação total do formulário (soma de todos os pesos configurados)
- * Útil para validar se a distribuição está correta
- * @param sections - Seções do formulário
- * @param formMaxScore - Nota máxima configurada
- * @returns Total de pontos considerando todos os pesos ativos
- */
+/** Soma dos pontos de todos os pesos ativos — serve para conferir se a distribuição fecha na nota máxima. */
 export function calculateFormTotalPoints(
   sections: FormSection[],
   formMaxScore: number,
@@ -93,12 +69,7 @@ export function calculateFormTotalPoints(
 }
 
 
-/**
- * Atualiza maxPoints de um SectionWeight
- * @param sectionWeight - Peso atual da seção
- * @param formMaxScore - Nota máxima do formulário
- * @returns SectionWeight atualizado
- */
+/** Recalcula o `maxPoints` de um peso de seção para a nota máxima atual. */
 export function recalculateSectionWeight(
   sectionWeight: SectionWeight,
   formMaxScore: number,
@@ -112,12 +83,7 @@ export function recalculateSectionWeight(
   };
 }
 
-/**
- * Recalcula todos os maxPoints de seções e questões
- * @param sections - Seções do formulário
- * @param formMaxScore - Nota máxima do formulário
- * @returns Seções com maxPoints recalculados
- */
+/** Recalcula o `maxPoints` de todas as seções e questões. */
 export function recalculateAllWeights(
   sections: FormSection[],
   formMaxScore: number,
@@ -152,12 +118,7 @@ export function recalculateAllWeights(
   });
 }
 
-/**
- * Sincroniza FormScoringConfig com FormSettings.evaluation
- * @param scoringMode - Modo de scoring das settings
- * @param maxScore - Nota máxima das settings
- * @returns Objeto parcial de FormScoringConfig para atualizar
- */
+/** Converte `scoringMode`/`maxScore` das settings no trecho equivalente de `FormScoringConfig`. */
 export function syncScoringConfigWithSettings(
   scoringMode: ScoringMode,
   maxScore: number,

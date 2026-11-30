@@ -5,12 +5,7 @@ export const reorderContent = (content: FormContent[]): FormContent[] => {
   return content.map((item, index) => ({ ...item, order: index }));
 };
 
-/**
- * Insere um item na posição especificada por 'order' e reordena o array
- * @param content - Array de conteúdo existente
- * @param newItem - Novo item a ser inserido
- * @returns Array atualizado e reordenado
- */
+/** Insere o item na posição do seu `order` e renumera o array. */
 export const insertAtOrder = (
   content: FormContent[],
   newItem: FormContent

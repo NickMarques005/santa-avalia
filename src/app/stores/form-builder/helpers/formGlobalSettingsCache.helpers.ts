@@ -1,12 +1,7 @@
 /**
- * Cache module-level (fora do state reativo, mesmo padrão de
- * `persistenceMetadata`/`lastVersionCreatedAt`) do valor atual de
- * `defaultQuestionsRequired` (Configurações Globais do Form Builder) —
- * `FormGlobalSettingsProvider` (contexto React, sessão) escreve aqui sempre
- * que a configuração muda; `content.slice.ts` lê na hora de criar uma nova
- * questão, sem precisar receber o valor por parâmetro em cada action de
- * criação (`addQuestion`/`addQuestionAfter`/etc, chamadas de vários pontos
- * da UI que não têm acesso direto ao contexto de settings).
+ * Valor atual de `defaultQuestionsRequired` (Configurações Globais do builder), guardado fora do state reativo.
+ * `FormGlobalSettingsProvider` escreve aqui quando a configuração muda e `content.slice.ts` lê ao criar
+ * questão, sem precisar passar o valor por cada action de criação chamada de vários pontos da UI.
  */
 let defaultQuestionsRequired = false;
 // Padrão do evento (settings.formBuilder.defaultQuestionsRequired) enquanto um form de evento está aberto; vence o pessoal.

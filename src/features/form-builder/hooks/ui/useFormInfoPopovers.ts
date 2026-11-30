@@ -1,4 +1,3 @@
-// src/features/form-builder/hooks/useFormInfoPopovers.ts
 import { useMemo } from "react";
 import { FormStatus, FormType } from "@/shared/types/form/form.types";
 import { useFormPopovers } from "../../contexts/FormPopoversContext";

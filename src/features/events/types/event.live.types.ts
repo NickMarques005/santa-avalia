@@ -13,11 +13,8 @@ import {
   EventSubmissionSettings,
 } from "../../../shared/types/event/event.settings.types";
 
-// Subconjunto de EventSettings relevante para a aba "Configurações" do evento
-// em andamento — visibility/roles/registration/
-// formBuilder/feedback ficam fora do escopo dessa superfície (edição só faz
-// sentido antes do evento começar, ou o risco de alterar no meio é alto
-// demais).
+// Subconjunto de EventSettings editável na aba "Configurações" do evento em andamento. Visibilidade, papéis,
+// inscrição, formBuilder e feedback ficam de fora: mudar no meio do evento é arriscado demais.
 export interface EventLiveSettings {
   evaluation?: EventEvaluationSettings;
   notifications?: EventNotificationSettings;
@@ -127,9 +124,8 @@ export interface EventLiveData {
   // Prévia dos membros (não a lista completa — o total é memberCount), pra
   // renderizar AvatarGroup sem um fetch extra.
   members: EventCompactMember[];
-  // "Membros ativos agora" — snapshot inicial da presença, mesmo
-  // shape de EventPresenceUpdatePayload (onlineCount/onlineMembers). Mocado
-  // por enquanto; no futuro alimentado pela room event:{id} do socket.
+  // "Membros ativos agora": snapshot inicial da presença, no mesmo shape de EventPresenceUpdatePayload
+  // (onlineCount/onlineMembers). Depois disso, atualiza pela room event:{id} do socket.
   activeNowCount: number;
   onlineMembers: EventCompactMember[];
 

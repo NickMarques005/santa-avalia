@@ -12,17 +12,12 @@ import type {
 } from "../types/awareness.types";
 
 /**
- * Adapta o Awareness nativo do Yjs (`provider.awareness`) pro mesmo formato
- * genérico de `CollaborationEntry` usado no resto do produto —
- * permite reusar `ObjectPresenceBadge`/`RemoteEditIndicator` sem duplicar
- * componente de UI. Diferente do `useCollaboration` genérico (Socket.io),
- * aqui o transporte é o próprio provider y-websocket da conexão Yjs (ver
- * `yjs/formYjsConnection.ts`) — não existe room/domain, é escopado ao
- * documento do formulário.
+ * Adapta o Awareness do Yjs (`provider.awareness`) ao formato `CollaborationEntry` usado no resto do app,
+ * para reaproveitar `ObjectPresenceBadge`/`RemoteEditIndicator`. Ao contrário do `useCollaboration`
+ * (Socket.io), o transporte é o próprio y-websocket da conexão Yjs (`yjs/formYjsConnection.ts`): não há
+ * room/domain, o escopo é o documento do formulário.
  *
- * `setFocusedItem` publica o estado local (chamar ao focar/desfocar um
- * campo de seção/pergunta). O formato do awareness state segue o
- * contrato de colaboração do form builder.
+ * `setFocusedItem` publica o estado local; chame ao focar/desfocar um campo de seção ou pergunta.
  */
 export function useFormBuilderAwareness(provider: WebsocketProvider | null): {
   entriesByObject: Map<string, CollaborationEntry<FormBuilderTargetType, FormBuilderField>[]>;
@@ -89,10 +84,8 @@ export function useFormBuilderAwareness(provider: WebsocketProvider | null): {
     return map;
   }, [states, user?.id]);
 
-  // Todo mundo conectado ao documento agora, independente de estar com o
-  // foco em algum campo — usado pra presence de nível de documento (ex:
-  // "Colaborando agora" no popover de informações), diferente de
-  // `entriesByObject` que só cobre quem está focado em um item específico.
+  // Todos os conectados ao documento, com ou sem foco em campo — presença do documento inteiro
+  // (ex.: "Colaborando agora"). `entriesByObject` cobre só quem está focado em um item.
   const activeActors = useMemo(() => {
     const seen = new Map<string, FormBuilderAwarenessState["actor"]>();
     states.forEach((state) => {
@@ -102,10 +95,8 @@ export function useFormBuilderAwareness(provider: WebsocketProvider | null): {
     return Array.from(seen.values());
   }, [states, user?.id]);
 
-  // Todos os drags remotos em andamento agora (nunca inclui o próprio
-  // usuário).
-  // Usado pelo overlay de stack de drag e pelo dimming local dos itens
-  // sendo arrastados por outra pessoa.
+  // Drags remotos em andamento (nunca inclui o próprio usuário). Alimenta o overlay de stack de drag e o
+  // esmaecimento local dos itens que outra pessoa está arrastando.
   const remoteDragging = useMemo(() => {
     const result: FormBuilderAwarenessState[] = [];
     states.forEach((state) => {

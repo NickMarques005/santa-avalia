@@ -1,4 +1,3 @@
-// src/shared/components/navigation/tab/AppMainMenuTabBar/AppMainMenuTabBar.tsx
 import { RouteMap, useMenuTabNavigation } from "@/shared/hooks/navigation/tabs/useMenuTabNavigation";
 import MenuTabBar from "../MenuTabBar";
 import { MenuTabKey } from "../MenuTabBar/types";

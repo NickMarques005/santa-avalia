@@ -1,4 +1,3 @@
-// src/shared/components/navigation/bottom/MainBottomNavigation/MainBottomNavigation.tsx
 import styles from "./MainBottomNavigation.module.scss";
 import { MainBottomNavigationProps } from "./types";
 import { MenuTabKey } from "../../tab/MenuTabBar/types";

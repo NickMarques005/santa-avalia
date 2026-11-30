@@ -14,12 +14,9 @@ export interface UseAlterFormLinkedProjectsBehaviorParams {
   onDone: () => void;
 }
 
-// "Alterar Vinculações" (lado Form) — só ADICIONA. Projetos já vinculados
-// (project.formIds inclui este form) aparecem pré-marcados e não são
-// desmarcáveis aqui; remover um vínculo específico é feito em
-// ProjectFormsSection (detalhe do projeto), onde o FormAssignment já está
-// carregado com seu id. Ver plano da Fase C, seção "Decisões de arquitetura
-// para FormAssignment".
+// "Alterar Vinculações" (lado Form): só adiciona. Projetos já vinculados aparecem marcados e não podem ser
+// desmarcados aqui; remover um vínculo é em ProjectFormsSection (detalhe do projeto), onde o
+// FormAssignment já está carregado com seu id.
 export function useAlterFormLinkedProjectsBehavior({
   eventId,
   form,

@@ -23,15 +23,7 @@ import { BuilderMainMenuContextValue, BuilderMainMenuProviderProps } from "./typ
 import useFormBuilderNavigation from "@/shared/hooks/navigation/nav-types/useFormBuilderNavigation";
 import { useBuilderScoring } from "../BuilderScoringContext";
 
-/**
- * Provider do Contexto do Menu Principal do Form Builder
- * Agrupa todas as funcionalidades relacionadas ao menu principal
- * - Personalizar tema
- * - Visualizar formulário
- * - Publicar formulário
- * - Fazer uma cópia do formulário
- * - Mover formulário para a lixeira
- */
+/** Ações do menu principal do builder: tema, visualizar, publicar, copiar e mover para a lixeira. */
 const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ children }) => {
     const { currentForm } = useCurrentBuildForm();
     const { toggleThemeSidebar, isThemeSidebarOpen } = useFormBuilderTheme();

@@ -11,12 +11,8 @@ const BuilderFormMappingProvider: React.FC<BuilderFormMappingProviderProps> = ({
   const sections = useFormBuilderStore((s) => s.sections.sections);
 
   /**
-   * Gera mapeamento completo dos itens do builder
-   * 
-   * Estrutura de cada seção:
-   * 1. section (header)
-   * 2. section-empty OU content items
-   * 3. section-footer (sempre no final)
+   * Mapeamento linear dos itens do builder. Cada seção gera, em ordem: `section` (header),
+   * `section-empty` ou os itens de conteúdo, e `section-footer`.
    */
   const allMappedBuilderItems = useMemo<MappedBuilderItem[]>(() => {
     const items: MappedBuilderItem[] = [];

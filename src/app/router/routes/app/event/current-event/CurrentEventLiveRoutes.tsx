@@ -1,37 +1,12 @@
+import { lazyPage } from "@/app/router/helpers/lazyPage";
 import { Navigate, RouteObject } from "react-router-dom";
 import { CurrentEventLivePaths } from "@/shared/constants/paths/app/event/currentEventLivePaths";
-import { lazy } from "react";
-
-const CurrentEventLivePageStructure = lazy(
-  () => import("@/features/events/subfeatures/live/components/CurrentEventLiveStructure"),
-);
-const CurrentEventLiveGeneralPage = lazy(
-  () => import("@/features/events/subfeatures/live/pages/CurrentEventLiveGeneralPage"),
-);
-const CurrentEventLiveSessionsPage = lazy(
-  () => import("@/features/events/subfeatures/live/pages/CurrentEventLiveSessionsPage"),
-);
-const CurrentEventLiveProjectsPage = lazy(
-  () => import("@/features/events/subfeatures/live/pages/CurrentEventLiveProjectsPage"),
-);
-const CurrentEventLiveProjectDetailPage = lazy(
-  () => import("@/features/events/subfeatures/live/pages/CurrentEventLiveProjectDetailPage"),
-);
-const CurrentEventLiveEvaluationsPage = lazy(
-  () => import("@/features/events/subfeatures/live/pages/CurrentEventLiveEvaluationsPage"),
-);
-const CurrentEventLiveMyEvaluationsPage = lazy(
-  () => import("@/features/events/subfeatures/live/pages/CurrentEventLiveMyEvaluationsPage"),
-);
-const CurrentEventLiveSettingsPage = lazy(
-  () => import("@/features/events/subfeatures/live/pages/CurrentEventLiveSettingsPage"),
-);
 
 // A avaliação individual (/avaliacoes/:evaluationId) NÃO vive aqui: é uma rota
 // desacoplada do namespace do evento (ver EvaluationsRoutes).
 const CurrentEventLiveRoutes: RouteObject = {
   path: CurrentEventLivePaths.ROOT, // "em-andamento/:id"
-  element: <CurrentEventLivePageStructure />,
+  lazy: lazyPage(() => import("@/features/events/subfeatures/live/components/CurrentEventLiveStructure")),
   children: [
     // /eventos/em-andamento/:id → /geral
     {
@@ -42,40 +17,40 @@ const CurrentEventLiveRoutes: RouteObject = {
     // /geral (dashboard)
     {
       path: CurrentEventLivePaths.DASHBOARD,
-      element: <CurrentEventLiveGeneralPage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/live/pages/CurrentEventLiveGeneralPage")),
     },
 
     // /sessoes (detalhe de sessão é um drawer/painel, não uma rota própria —
     // ver LiveSessionPreviewTrigger)
     {
       path: CurrentEventLivePaths.SESSIONS,
-      element: <CurrentEventLiveSessionsPage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/live/pages/CurrentEventLiveSessionsPage")),
     },
 
     // /projetos e /projetos/:projectId
     {
       path: CurrentEventLivePaths.PROJECTS,
-      element: <CurrentEventLiveProjectsPage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/live/pages/CurrentEventLiveProjectsPage")),
     },
     {
       path: CurrentEventLivePaths.PROJECT_DETAIL,
-      element: <CurrentEventLiveProjectDetailPage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/live/pages/CurrentEventLiveProjectDetailPage")),
     },
 
     // /avaliacoes (+ "minhas": visão Meus, além do Todos)
     {
       path: CurrentEventLivePaths.EVALUATIONS,
-      element: <CurrentEventLiveEvaluationsPage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/live/pages/CurrentEventLiveEvaluationsPage")),
     },
     {
       path: CurrentEventLivePaths.EVALUATIONS_MINE,
-      element: <CurrentEventLiveMyEvaluationsPage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/live/pages/CurrentEventLiveMyEvaluationsPage")),
     },
 
     // /configuracoes
     {
       path: CurrentEventLivePaths.SETTINGS,
-      element: <CurrentEventLiveSettingsPage />,
+      lazy: lazyPage(() => import("@/features/events/subfeatures/live/pages/CurrentEventLiveSettingsPage")),
     },
   ],
 };

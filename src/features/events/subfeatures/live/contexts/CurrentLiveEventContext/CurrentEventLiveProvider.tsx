@@ -4,13 +4,11 @@ import { CurrentEventLiveContext } from "./CurrentEventLiveContext";
 import type { CurrentEventLiveProviderProps } from "./types";
 import { useGetLiveEvent } from "@/features/events/subfeatures/live/services";
 
-// Casca do evento em andamento — só o que header/tabs precisam pra
-// renderizar (EventLiveData). Projetos e avaliações são paginados por
-// natureza e vivem em hooks próprios (features/events/hooks/live), não
-// aqui — ver plano da rebuild do Evento em Andamento.
+// Casca do evento em andamento: só o que header e tabs precisam (EventLiveData). Projetos e avaliações são
+// paginados e ficam em hooks próprios.
 //
 // O cache da query guarda o envelope da API (`{ data: EventLiveData }`) e o socket do live
-// (CurrentEventLiveSocketProvider) o mantém em dia — aqui só se desembrulha o `data`.
+// (CurrentEventLiveSocketProvider) o mantém em dia; aqui só se desembrulha o `data`.
 export const CurrentEventLiveProvider: React.FC<CurrentEventLiveProviderProps> = ({ children }) => {
   const { id: routeId } = useParams<{ id?: string }>();
   const eventId = routeId ?? null;

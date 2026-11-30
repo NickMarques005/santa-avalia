@@ -1,4 +1,3 @@
-// shared/lib/form-flow/pruneDanglingLogic.ts
 // Limpa a lógica condicional que ficou "solta" depois de apagar uma pergunta, uma seção ou uma opção:
 // - condição cuja pergunta de origem não existe mais, cujo operador não serve mais ao tipo da origem (tipo trocado) ou
 //   cuja opção escolhida não existe mais é removida;

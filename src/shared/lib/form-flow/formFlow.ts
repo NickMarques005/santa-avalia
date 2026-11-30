@@ -1,4 +1,3 @@
-// shared/lib/form-flow/formFlow.ts
 // Lógica condicional do formulário: dado o formulário e as respostas, quais
 // seções o avaliador percorre e quais questões ele vê. É a fonte única do que
 // "conta" numa avaliação — obrigatórias, validação e nota só olham as questões

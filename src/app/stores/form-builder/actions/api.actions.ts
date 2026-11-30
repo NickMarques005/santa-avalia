@@ -13,14 +13,9 @@ import {
 import { fetchFormRevisionApi, revisionScopeOf } from "@/resources/api/services/forms/formRevision.api";
 import { markRevisionDraftSynced } from "../helpers/revisionDraftSync.helpers";
 
-// Dedup de chamadas concorrentes pro mesmo formId — o StrictMode do React
-// (dev) dispara o efeito de montagem duas vezes, e sem isso cada chamada
-// gravava seu próprio snapshot "form.load" no histórico (ver `recordState`
-// abaixo), inflando `history.past` pra 2+ entradas sem nenhuma edição real
-// do usuário: `canUndo()` (que exige `past.length > 1`, tratando a entrada
-// inicial como baseline não-desfazível) ficava `true` só de entrar na tela,
-// e um `undo()` nessas condições saltava pra um snapshot que não era
-// realmente "o início".
+// Junta chamadas concorrentes para o mesmo formId. O StrictMode monta o efeito duas vezes e cada chamada
+// gravaria seu snapshot "form.load", deixando `history.past` com 2+ entradas sem edição: `canUndo()`
+// (que exige `past.length > 1`) ficaria true ao entrar e o `undo()` voltaria para um falso início.
 let inFlightLoadFormId: string | null = null;
 let inFlightLoadPromise: Promise<void> | null = null;
 
@@ -165,12 +160,8 @@ export const createApiActions: StateCreator<
       }
 
 
-      // Grava o snapshot recém-carregado como baseline do histórico —
-      // `clearHistory()` antes garante que isto fique idempotente (sempre
-      // exatamente 1 entrada em `past` após o load, nunca 2+, mesmo se
-      // `loadForm` acabar rodando mais de uma vez pro mesmo form). Sem essa
-      // baseline, o primeiro `undo()` real (após a primeira edição) não
-      // teria pra onde voltar.
+      // O snapshot carregado é a baseline do histórico: sem ela o primeiro `undo()` não teria para onde voltar.
+      // O `clearHistory()` antes garante exatamente 1 entrada em `past`, mesmo se `loadForm` rodar de novo.
       get().clearHistory();
       get().recordState({
         type: "form.load",

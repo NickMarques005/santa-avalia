@@ -60,10 +60,7 @@ export const useAppFormScoringCalculations = ({
     [sections, responses],
   );
 
-  /**
-   * Calcula pontuação de uma questão específica
-   * Agora considera scoringData para questões manuais
-   */
+  /** Pontuação de uma questão, incluindo a nota manual (`scoringData`) nas questões de correção manual. */
   const calculateQuestionScore = useCallback(
     (
       question: FormQuestion,

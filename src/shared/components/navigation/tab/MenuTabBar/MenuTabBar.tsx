@@ -1,4 +1,3 @@
-// src/shared/components/navigation/tab/MenuTabBar/MenuTabBar.tsx
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import clsx from "clsx";

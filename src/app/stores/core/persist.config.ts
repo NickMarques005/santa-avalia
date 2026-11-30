@@ -1,4 +1,3 @@
-// src/stores/core/persist.config.ts
 import { createJSONStorage } from "zustand/middleware";
 import type { StateStorage } from "zustand/middleware";
 import type { PersistConfig, ZustandPersistOptions } from "./types";

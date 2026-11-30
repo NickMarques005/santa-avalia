@@ -20,7 +20,7 @@ export const createSettingsSlice: StateCreator<
   [],
   { settings: SettingsSlice } & SettingsActions
 > = (set, get) => ({
-  // State - agora é flat, não aninhado
+  // Flat: o slice é o próprio FormSettings.
   settings: initialState,
 
   // Actions
@@ -54,10 +54,8 @@ export const createSettingsSlice: StateCreator<
       };
     });
 
-    // Settings não entra no undo/redo (não está em HISTORY_ACTION_MAP,
-    // decisão implícita já existente antes desta mudança) — mas ainda
-    // precisa disparar o autosave REST, daí a chamada direta em vez de
-    // passar por `recordHistory`.
+    // Settings não entram no undo/redo (fora do HISTORY_ACTION_MAP), mas precisam disparar o autosave REST;
+    // por isso a chamada direta em vez de `recordHistory`.
     triggerFormBuilderAutoSave(get(), false);
   },
 
@@ -67,13 +65,9 @@ export const createSettingsSlice: StateCreator<
     return lodashGet(currentSettings, settingKey);
   },
 
-  // NB: também usado como fallback de hidratação em `loadForm` quando o
-  // form carregado não tem settings salvas ainda — por isso não marca
-  // `hasUnsavedChanges`/dispara autosave aqui (mesmo tratamento que
-  // `setSettings`/`setTheme`, que são hidratação pura). Se no futuro
-  // existir um botão de "restaurar padrão" explícito pro usuário, ele
-  // deve chamar `updateSetting`/`triggerFormBuilderAutoSave` por conta
-  // própria após resetar, não mudar esta action.
+  // Também serve de hidratação em `loadForm` quando o form não tem settings salvas, por isso não marca
+  // `hasUnsavedChanges` nem dispara autosave (igual a `setSettings`/`setTheme`). Um "restaurar padrão"
+  // acionado pelo usuário deve chamar `updateSetting`/`triggerFormBuilderAutoSave` por conta própria.
   resetSettings: () => {
     set((state) => {
       return {

@@ -9,8 +9,7 @@ interface SiblingsSectionProps {
   onSelect: (sessionId: string) => void;
 }
 
-// "Sessões da mesma etapa" — outras ocorrências do mesmo dia, excluindo a
-// atual (o grouping já filtra isso antes de chegar aqui).
+// "Sessões da mesma etapa": outras ocorrências do mesmo dia, sem a atual (o grouping já filtra).
 const SiblingsSection: React.FC<SiblingsSectionProps> = ({
   siblingGroups,
   onSelect,

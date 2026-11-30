@@ -230,10 +230,7 @@ export interface ResourceCompositionEntry {
 }
 
 // ---------------------------------------------------------------------
-// Em atenção — cross-kind (project/form hoje; discipline não tem sinal
-// próprio de atenção). Movido pra cá (antes só existia no mock) porque
-// `ResourceAttentionSectionCard` (compartilhado) já consome dado real na
-// página de Projetos — o mock nunca devia ser a fonte do tipo.
+// Em atenção: tipo comum a projeto e form (disciplina não tem sinal próprio de atenção).
 // ---------------------------------------------------------------------
 export interface ResourceAttentionItem {
   id: string;

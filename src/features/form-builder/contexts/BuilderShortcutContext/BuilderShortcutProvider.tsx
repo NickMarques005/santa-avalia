@@ -1,5 +1,3 @@
-// src/features/form-builder/contexts/BuilderShortcutContext/BuilderShortcutProvider.tsx
-
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BuilderShortcutContext } from "./BuilderShortcutContext";
 import {

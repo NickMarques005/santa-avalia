@@ -14,10 +14,8 @@ import { useAlterFormLinkedProjects } from "@/features/events/subfeatures/edit/c
 import { useAlterFormLinkedProjectsBehavior } from "@/features/form/hooks/useAlterFormLinkedProjectsBehavior";
 import styles from "./AlterFormLinkedProjectsFloatingPanel.module.scss";
 
-// Só ADICIONA vínculos novos — projetos já vinculados (formIds já inclui
-// este form) aparecem marcados e travados. Remover 1 vínculo específico é
-// feito em ProjectFormsSection (detalhe do projeto), não aqui — ver plano
-// da Fase C.
+// Só adiciona vínculos: projetos já vinculados aparecem marcados e travados. Remover um vínculo é feito
+// em ProjectFormsSection, no detalhe do projeto.
 const AlterFormLinkedProjectsFloatingPanel: React.FC = () => {
   const { isOpen, form, close } = useAlterFormLinkedProjects();
   const { currentEvent } = useCurrentEditEvent();

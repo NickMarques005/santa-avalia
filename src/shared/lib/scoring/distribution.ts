@@ -1,4 +1,3 @@
-// shared/lib/scoring/distribution.ts
 // DISTRIBUIÇÃO IGUAL DE PESOS
 
 import { isFormQuestion } from "@/shared/types/form/form-content.types";
@@ -28,12 +27,7 @@ export function distributeWeightsEqually(itemCount: number): number[] {
   return weights;
 }
 
-/**
- * Normaliza pesos para somarem exatamente 100%
- * Preserva as proporções relativas entre os itens
- * @param weights - Array de pesos atuais
- * @returns Array normalizado que soma 100%
- */
+/** Ajusta os pesos para somarem exatamente 100%, mantendo a proporção entre eles. */
 export function normalizeWeights(weights: number[]): number[] {
   if (weights.length === 0) return [];
 
@@ -49,11 +43,7 @@ export function normalizeWeights(weights: number[]): number[] {
   return allocateProportionally(100, weights);
 }
 
-/**
- * Distribui pesos igualmente apenas entre seções que têm peso ativo
- * @param sections - Seções do formulário
- * @returns Seções atualizadas com pesos distribuídos
- */
+/** Divide o peso igualmente entre as seções que têm peso ativo. */
 export function distributeEnabledSectionWeights(
   sections: FormSection[],
 ): FormSection[] {
@@ -78,13 +68,8 @@ export function distributeEnabledSectionWeights(
 }
 
 /**
- * Distribui pesos igualmente entre questões de uma seção.
- * Reseta os percentuais para uma divisão igual — usar apenas quando o
- * usuário pede explicitamente essa redistribuição (botão "Distribuir
- * igualmente"), nunca como efeito colateral de uma mudança de peso da seção.
- * @param section - Seção com questões
- * @param formMaxScore - Nota máxima do formulário (para recalcular maxPoints)
- * @returns Seção atualizada com pesos das questões distribuídos
+ * Divide o peso igualmente entre as questões da seção. Só para o botão "Distribuir igualmente":
+ * descarta os percentuais configurados, então nunca deve rodar como efeito de outra mudança.
  */
 export function distributeSectionQuestionWeights(
   section: FormSection,
@@ -128,13 +113,8 @@ export function distributeSectionQuestionWeights(
 }
 
 /**
- * Recalcula o `maxPoints` das questões de uma seção PRESERVANDO os
- * percentuais já configurados — usar quando apenas o peso/nota da seção
- * mudou (ou a nota máxima do formulário), sem alterar quantas questões
- * estão pontuáveis nem a proporção entre elas.
- * @param section - Seção com questões (já com o weight.percentage atualizado)
- * @param formMaxScore - Nota máxima do formulário
- * @returns Seção com maxPoints das questões recalculados e dependentes reescalados
+ * Recalcula o `maxPoints` das questões mantendo os percentuais. Use quando só o peso da seção
+ * (ou a nota máxima) mudou; espera `section.weight.percentage` já atualizado.
  */
 export function recalculateSectionQuestionsMaxPoints(
   section: FormSection,
@@ -197,14 +177,13 @@ const scoredQuestionIds = (section: FormSection | undefined) =>
   new Set((section?.content ?? []).filter(isFormQuestion).filter((q) => q.weight?.enabled).map((q) => q.id));
 
 /**
- * Mantém a pontuação fechando depois de qualquer mudança de ESTRUTURA (mover/colar/duplicar/remover pergunta ou seção,
- * trocar tipo): perguntas pontuadas de cada seção somam 100% (= pontos da seção) e seções com peso somam 100% (= nota
- * máxima). Regras:
- *  - seção que passou a ter pergunta pontuada ganha peso; seção que PERDEU a última pergunta pontuada perde o peso
- *    (seção com peso ligado e ainda sem perguntas — montagem em andamento — não é tocada);
- *  - quem sai libera a parte proporcionalmente para quem fica; quem chega recebe a parte igual;
- *  - percentual que mudou perde a trava manual; `maxPoints` é recalculado (e opções/grade/rubrica reescaladas).
- * Devolve a MESMA referência quando nada muda (o chamador evita escrita e sync à toa).
+ * Fecha a pontuação depois de mudança de estrutura (mover, colar, duplicar, remover ou trocar o tipo de item):
+ * perguntas pontuadas de cada seção somam 100% e seções com peso somam 100%.
+ *  - seção que ganha a primeira pergunta pontuada recebe peso; a que perde a última, perde o peso
+ *    (seção com peso ligado e ainda vazia está em montagem e não é tocada);
+ *  - quem sai devolve sua parte proporcionalmente; quem entra recebe parte igual;
+ *  - percentual alterado perde a trava manual e o `maxPoints` é recalculado (com opções/grade/rubrica reescaladas).
+ * Retorna a mesma referência quando nada muda, para o chamador pular escrita e sync.
  */
 export function reconcileScoringAfterStructureChange(
   before: FormSection[],

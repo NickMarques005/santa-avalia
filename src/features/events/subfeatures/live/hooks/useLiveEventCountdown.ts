@@ -4,13 +4,9 @@ import type { EventLiveData } from "@/features/events/types/event.live.types";
 import { getScheduledEndAt } from "@/features/events/helpers/getScheduledEndAt.helper";
 
 export interface LiveEventCountdownResult extends EventCountdownResult {
-  // Fração de tempo decorrido entre effectiveStartAt e effectiveEndAt (0 no
-  // início do evento, 1 quando o tempo acaba) — pronta pra virar o arco do
-  // CircularCountdown. useEventCountdown só sabe "quanto falta"
-  // (countdown.totalMs), não "quanto já passou"; computamos aqui a partir
-  // da duração total do evento em vez de recalcular com Date.now() direto
-  // (o que não re-renderizaria a cada tick — usamos countdown.totalMs, que
-  // já é atualizado pelo useCountdown interno, como fonte do "agora").
+  // Fração decorrida entre effectiveStartAt e effectiveEndAt (0 no início, 1 no fim), para o arco do
+  // CircularCountdown. Deriva de countdown.totalMs, que o useCountdown já atualiza a cada tick; Date.now()
+  // direto não re-renderizaria.
   progress: number;
 }
 

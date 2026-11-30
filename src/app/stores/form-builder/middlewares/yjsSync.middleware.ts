@@ -9,38 +9,19 @@ import {
 } from "../yjs/formYjsSchema";
 
 /**
- * Espelha actions estruturais do Zustand (seções/conteúdo) no Y.Doc
- * compartilhado, pra formulários `type: "event"`.
- * Mesmo padrão manual de `history.middleware.ts` (chamado explicitamente
- * logo após cada `set()`, não é um middleware genérico automático).
+ * Espelha no Y.Doc as actions estruturais do Zustand (seções/conteúdo) de forms `type: "event"`. Como o
+ * `history.middleware.ts`, é chamado explicitamente logo após cada `set()`.
  *
- * Decisão de escopo: TODA a árvore de seções/conteúdo (incluindo edição de
- * campos existentes, não só add/remove/move/duplicate) entra no Y.Doc — a
- * regra é "estrutura", e dois professores editando
- * o texto de perguntas diferentes ao mesmo tempo é exatamente o cenário de
- * concorrência que o Yjs existe pra resolver. Isso
- * inclui `section.weight`/`question.weight`/`.rubric`/`.gridWeights` — scoring
- * por seção/questão é estrutura, não Settings/Theme (esses sim ficam de fora,
- * via REST); só o `FormScoringConfig` global (escala/autoDistribute) é REST-only.
- *
- * Decisão de escopo #2: a sincronização roda SEMPRE que a mutação acontece,
- * independente do parâmetro `recordToHistory` de cada action. Undo/redo
- * local (HistorySlice) e convergência CRDT (Y.Doc) são preocupações
- * ortogonais — uma action chamada com `recordToHistory: false` (ex.: as
- * sub-chamadas de `duplicate()`/`deleteSelected()` em `edit.actions.ts`)
- * ainda precisa refletir no documento compartilhado, só não vira um passo
- * de undo individual.
- *
- * Decisão de escopo #3: em vez de tentar recriar com precisão cirúrgica
- * qual `order` mudou em cada ação, todo handler que insere/remove/duplica
- * seção ou conteúdo resincroniza o campo `order` de TODOS os irmãos do
- * mesmo nível depois da mutação (`syncAllSectionOrders`/
- * `syncSectionContentOrders`) — os helpers de reindexação do Zustand
- * (`reorderContent`, `insertAtOrder`, os `.map((x,i)=>({...x,order:i}))`
- * espalhados pelas slices) já normalizam a ordem inteira a cada chamada, e
- * resincronizar tudo é barato (só `.set("order", n)` pontual por Y.Map já
- * existente) e muito mais simples/robusto do que replicar caso a caso quais
- * índices mudaram.
+ * Escopo:
+ *  - Toda a árvore de seções/conteúdo entra no Y.Doc, inclusive edição de campos: dois professores editando
+ *    perguntas diferentes ao mesmo tempo é o caso que o Yjs resolve. Isso inclui `weight`, `rubric` e
+ *    `gridWeights`; só `FormScoringConfig` global (escala/autoDistribute), Settings e Theme vão por REST.
+ *  - A sincronização roda sempre, independente de `recordToHistory`. Undo local e convergência CRDT são
+ *    coisas separadas: as sub-chamadas de `duplicate()`/`deleteSelected()` não viram passo de undo, mas
+ *    precisam chegar ao documento.
+ *  - Ao inserir/remover/duplicar, todo handler regrava o `order` de todos os irmãos do nível
+ *    (`syncAllSectionOrders`/`syncSectionContentOrders`). O Zustand já renormaliza a ordem inteira a cada
+ *    mudança, e regravar é barato (`.set("order", n)` por Y.Map) e mais robusto que descobrir o que mudou.
  */
 
 type SyncHandler = (
@@ -182,14 +163,9 @@ const YJS_SYNC_ACTION_MAP: Record<string, SyncHandler> = {
   // Seções
   addSection: (doc, store, _args, result) => syncSection(doc, store, result as string),
   addSectionAfter: (doc, store, _args, result) => syncSection(doc, store, result as string),
-  // `updateSection` também é usado pelas actions de scoring (`scoring.slice.ts`)
-  // pra sobrescrever `content` inteiro (pesos/rubricas recalculados em lote nas
-  // questões da seção) — `syncSectionFields` ignora a chave `content` (ela vive
-  // num Y.Map aninhado, não é um campo flat da seção), então sem isso essas
-  // mudanças nunca chegavam no Y.Doc: a próxima `sectionsMap.observeDeep`
-  // (inclusive a da própria transação, ao tocar os demais campos da seção)
-  // resincronizava o Zustand a partir do Y.Doc ainda desatualizado e zerava o
-  // scoring que acabara de ser aplicado localmente.
+  // As actions de scoring usam `updateSection` para trocar o `content` inteiro (pesos/rubricas recalculados
+  // em lote). `syncSectionFields` ignora `content` (vive num Y.Map aninhado), então ele é sincronizado aqui;
+  // senão o próximo `observeDeep` puxaria o Y.Doc desatualizado e zeraria o scoring recém-aplicado.
   updateSection: (doc, store, args) => {
     const [sectionId, updates] = args as [string, { content?: { id: string }[] }];
     syncSectionFields(doc, store, sectionId);
@@ -327,11 +303,9 @@ export function syncFormToYDoc(
 }
 
 /**
- * Helpers diretos para o punhado de actions de paste/clipboard
- * (`edit.actions.ts`) que não passam por `recordHistory` — usam
- * `setSections()`/`recordState()` direto. Ver chamadas em `pasteSections`,
- * `pasteContents`, `pasteAfterItem`, `pasteBeforeItem`,
- * `removeClipboardSourceItems`.
+ * Sync para as actions de paste/clipboard (`edit.actions.ts`) que usam `setSections()`/`recordState()`
+ * direto em vez de `recordHistory`: `pasteSections`, `pasteContents`, `pasteAfterItem`,
+ * `pasteBeforeItem`, `removeClipboardSourceItems`.
  */
 function withYjsTransaction(store: FormBuilderStore, fn: (doc: Y.Doc) => void): void {
   if (store.formData?.type !== "event") return;
@@ -345,13 +319,10 @@ export function syncSectionsAddedToYDoc(store: FormBuilderStore, sectionIds: str
 }
 
 /**
- * Sincroniza peso de seção + pesos/rubricas de questão de um conjunto de
- * seções já atualizado no Zustand — usado pelas actions de scoring em lote
- * (`setSectionWeight`, `enableSectionWeight`, `disableSectionWeight`,
- * `distributeWeightsEquallyBetweenSections`, `normalizeSectionWeights` em
- * `scoring.slice.ts`), que preferem `setSections()` (setter puro, sem sync
- * automático — mesmo padrão de `edit.actions.ts` acima) a `updateSection()`
- * porque redistribuem peso entre várias seções de uma vez.
+ * Sincroniza peso de seção e pesos/rubricas das questões de um conjunto de seções já atualizado no Zustand.
+ * Usado pelas actions de scoring em lote de `scoring.slice.ts` (`setSectionWeight`, `enable/disableSectionWeight`,
+ * `distributeWeightsEquallyBetweenSections`, `normalizeSectionWeights`), que usam `setSections()` por mexerem
+ * em várias seções de uma vez.
  */
 export function syncSectionsWeightUpdatedToYDoc(
   store: FormBuilderStore,

@@ -127,15 +127,9 @@ export const createSectionsSlice: StateCreator<
 
   // Atualiza uma seção específica
   updateSection: function (sectionId, updates) {
-    // Lê `state.sections.sections` de DENTRO do updater (não via `get()`
-    // antes do `set()`) — mesmo padrão de `updateImage`/`updateQuestion` em
-    // `content.slice.ts`. Necessário pra forms `type:"event"`: um eco Yjs
-    // reentrante (`sectionsMap.observeDeep`, disparado sincronamente por
-    // outra sync que aconteceu bem antes desta chamada) pode já ter
-    // atualizado `sections.sections` entre o carregamento do módulo e esta
-    // chamada; ler fora do updater capturaria um snapshot potencialmente
-    // obsoleto e o `map()` sobre o array INTEIRO reverteria qualquer seção
-    // que não estivesse nesse snapshot.
+    // Lê `state.sections.sections` dentro do updater, não via `get()` antes do `set()` (mesmo padrão de
+    // `content.slice.ts`). Em forms `event`, um eco Yjs reentrante pode ter atualizado as seções no meio do
+    // caminho; um snapshot lido fora do updater estaria velho e o `map()` sobre o array reverteria essas seções.
     set((state) => {
       const updatedSections = state.sections.sections.map((section) =>
         section.id === sectionId ? { ...section, ...updates } : section,

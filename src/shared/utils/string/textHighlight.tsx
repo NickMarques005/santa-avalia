@@ -1,4 +1,3 @@
-// shared/utils/text/highlight.tsx
 import React from "react";
 
 /**

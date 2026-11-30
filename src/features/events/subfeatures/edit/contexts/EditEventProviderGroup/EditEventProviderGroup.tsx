@@ -25,40 +25,30 @@ import { CollaborationEnabledProvider } from "@/shared/hooks/collaboration/Colla
 import { isPresenceEnabled } from "@/features/events/helpers/presenceSetting.helper";
 import { EditEventProviderGroupProps } from "./types";
 
-// Grupo de providers escopado à rota de edição do evento — reúne os contextos de edição
-// que precisam ficar disponíveis para todas as sub-páginas de edição de evento.
-// Ordem de aninhamento:
-// 1. EditEventSocketProvider — mais alto, sincroniza o cache via socket (room event:{id})
+// Providers da rota de edição do evento, disponíveis para todas as sub-páginas. Ordem de aninhamento:
+// 1. EditEventSocketProvider — sincroniza o cache pela room event:{id}
 // 2. EditEventSettingsProvider — form de EventSettings
 // 3. EditEventInfoProvider — form + estado do EventInfoEditFloatingPanel
-// 3.1 InfoEditingPresenceProvider — presença de colaboração do domínio "info"
-//. Montado aqui (não na página, como em
-//     Sessões) porque precisa cobrir tanto EditEventInfoPage quanto
-//     EventInfoEditFloatingPanel (renderizado por CurrentEventEditPanelsGroup,
-//     irmão da página roteada em CurrentEventEditStructure, não descendente
-//     dela) — ambos precisam consumir o mesmo contexto.
-// 3.2 ResourcesCollaborationProvider — presença de colaboração do domínio
-//     "resources" (Projetos/Disciplinas/Forms).
-//     Mesmo motivo de 3.1: EditCurrentEvent{Project,Discipline,Form}
-//     SidebarPanel são renderizados por CurrentEventEditPanelsGroup, irmãos
-//     da página roteada (EditEventResourcesPages/*), não descendentes —
-//     precisa cobrir os dois.
-// 4. EditEventPublicationProvider — estado + ações de publish/unpublish (sempre com confirmação)
+// 3.1 InfoEditingPresenceProvider — presença do domínio "info"
+// 3.2 ResourcesCollaborationProvider — presença do domínio "resources" (Projetos/Disciplinas/Forms)
+//     Os dois ficam aqui, e não na página, porque os painéis laterais (CurrentEventEditPanelsGroup) são
+//     irmãos da página roteada, não descendentes, e ambos consomem o mesmo contexto.
+// 4. EditEventPublicationProvider — publicar/despublicar (sempre com confirmação)
 // 5. EditEventLifecycleProvider — duplicar/arquivar/desarquivar/excluir/congelar (idem)
-// 6. EditEventAddMembersProvider — estado do painel de Adicionar Membros
-// 7. EditEventCreateDisciplineProvider — estado do painel de criação em lote de disciplinas
-// 8. EditEventDisciplineDetailProvider — estado do painel de editar 1 disciplina já existente
-// 9. AddDisciplineTemplatesProvider — estado do painel de Adicionar Templates de Disciplina
-// 10. EditEventCreateFormProvider — estado do painel de criação de form (em branco/template)
-// 11. EditEventFormDetailProvider — estado do painel de editar 1 form já existente
-// 12. AlterFormLinkedProjectsProvider — estado do painel "Alterar Vinculações" (lado Form)
-// 13. EditEventCreateProjectProvider — estado do painel de criação de projeto
-// 14. EditEventProjectDetailProvider — estado do painel de editar 1 projeto já existente
-// 15. LinkProjectDisciplinesProvider — estado do painel "Anexar Disciplinas"
-// 16. LinkProjectFormsProvider — estado do painel "Vincular Formulário" (lado Projeto)
-// 17. EditFormAssignmentProvider — estado do painel "Editar Vinculação" de 1 FormAssignment
-// 18. LinkDisciplineProjectsProvider — estado do painel "Anexar a Projetos" (lado Disciplina)
-// 19. EditEventSessionSettingsProvider — estado do painel de Configurações de Sessões (sessionMode)
+// 6. EditEventAddMembersProvider — painel de Adicionar Membros
+// 7. EditEventCreateDisciplineProvider — criação de disciplinas em lote
+// 8. EditEventDisciplineDetailProvider — edição de uma disciplina
+// 9. AddDisciplineTemplatesProvider — Adicionar Templates de Disciplina
+// 10. EditEventCreateFormProvider — criação de form (em branco/template)
+// 11. EditEventFormDetailProvider — edição de um form
+// 12. AlterFormLinkedProjectsProvider — "Alterar Vinculações" (lado Form)
+// 13. EditEventCreateProjectProvider — criação de projeto
+// 14. EditEventProjectDetailProvider — edição de um projeto
+// 15. LinkProjectDisciplinesProvider — "Anexar Disciplinas"
+// 16. LinkProjectFormsProvider — "Vincular Formulário" (lado Projeto)
+// 17. EditFormAssignmentProvider — "Editar Vinculação" de um FormAssignment
+// 18. LinkDisciplineProjectsProvider — "Anexar a Projetos" (lado Disciplina)
+// 19. EditEventSessionSettingsProvider — Configurações de Sessões (sessionMode)
 
 export const EditEventProviderGroup: React.FC<EditEventProviderGroupProps> = ({
   children,

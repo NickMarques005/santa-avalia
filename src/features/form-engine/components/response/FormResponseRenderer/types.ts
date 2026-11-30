@@ -1,4 +1,3 @@
-// FormResponseRenderer/types.ts
 import type { IconType } from "react-icons";
 import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 import { FormHeader, FormSection } from "@/shared/types/form/form.types";

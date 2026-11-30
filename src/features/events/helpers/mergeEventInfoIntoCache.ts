@@ -65,14 +65,10 @@ export function mergeEventInfoIntoCache<T extends AcademicEvent | null | undefin
   return { ...old, ...safePatch };
 }
 
-// Shape real guardada em ["current-my-event", ...] no React Query: o envelope
-// cru que useRequestQuery armazena (Response<AcademicEvent | null> — o mesmo
-// JSON que o backend devolve). `select` em useGetEventBySlug desembrulha isso
-// pra AcademicEvent só na LEITURA (o valor retornado pelo hook) — nunca
-// reescreve o cache. setQueryData/getQueryData sempre operam nesse nível
-// (envelope), não no AcademicEvent direto: escrever/ler AcademicEvent aqui
-// por engano faz um merge sem nenhum efeito visível (a UI continua lendo o
-// `.data` antigo) — foi exatamente esse bug (cache só atualizava no refresh).
+// Shape guardada em ["current-my-event", ...]: o envelope cru do useRequestQuery
+// (Response<AcademicEvent | null>, o JSON do backend). O `select` de useGetEventBySlug só desembrulha na
+// leitura. setQueryData/getQueryData operam no envelope; mexer direto no AcademicEvent não tem efeito
+// visível, porque a UI continua lendo o `.data` antigo.
 export type EventDetailQueryData = Response<AcademicEvent | null>;
 
 /** Mesma lógica de mergeEventInfoIntoCache, mas operando no envelope do cache. */

@@ -15,10 +15,8 @@ interface FormLinkageSectionCardProps {
 
 const MAX_VISIBLE = 6;
 
-// Mostra vínculos projeto<->formulário que JÁ EXISTEM (não mais os "gaps" de
-// useFormLinkageGaps, que é sobre o que falta vincular) — ver
-// EditProjectResourcePage, que agora alimenta isto com
-// useListEventFormAssignments em vez de useFormLinkageGaps.
+// Vínculos projeto↔formulário existentes, vindos de useListEventFormAssignments (o que falta vincular
+// é com useFormLinkageGaps).
 const FormLinkageSectionCard: React.FC<FormLinkageSectionCardProps> = ({
   items,
   totalCount,

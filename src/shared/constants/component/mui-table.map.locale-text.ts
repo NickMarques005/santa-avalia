@@ -1,4 +1,3 @@
-// src/shared/mui/locale/defaultMuiTablePtBrLocaleText.ts
 export const defaultMuiTablePtBrLocaleText = {
   // básicos / overlays
   noRowsLabel: "Nenhum registro encontrado",

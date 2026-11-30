@@ -1,9 +1,7 @@
-import { lazy } from "react";
+import { lazyPage } from "@/app/router/helpers/lazyPage";
 import { RouteObject } from "react-router-dom";
 import ProtectedUserRoleRouteWrapper from "@/app/router/routes/protected/ProtectedUserRoleRouteWrapper";
 import AppPaths from "@/shared/constants/paths/app/appPaths";
-
-const OpenNotificationPage = lazy(() => import("@/features/notifications/pages/OpenNotificationPage"));
 
 export const NOTIFICATION_OPEN_ROUTE_PATH = `${AppPaths.NOTIFICATIONS}/abrir/:id`;
 
@@ -12,11 +10,13 @@ export const NOTIFICATION_OPEN_ROUTE_PATH = `${AppPaths.NOTIFICATIONS}/abrir/:id
 const NotificationRoutes: RouteObject[] = [
   {
     path: NOTIFICATION_OPEN_ROUTE_PATH,
-    element: (
-      <ProtectedUserRoleRouteWrapper requiredRoles={["administrador", "gerente", "avaliador"]}>
-        <OpenNotificationPage />
-      </ProtectedUserRoleRouteWrapper>
-    ),
+    lazy: lazyPage(() => import("@/features/notifications/pages/OpenNotificationPage"), {
+      render: (OpenNotificationPage) => (
+        <ProtectedUserRoleRouteWrapper requiredRoles={["administrador", "gerente", "avaliador"]}>
+          <OpenNotificationPage />
+        </ProtectedUserRoleRouteWrapper>
+      ),
+    }),
   },
 ];
 

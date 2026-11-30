@@ -18,23 +18,15 @@ import { getFormYjsConnection } from "../yjs/formYjsConnection";
 import { triggerFormBuilderAutoSave } from "../actions/persistence.actions";
 
 /**
- * Undo/redo de formulários `type: "event"` não passa por aqui —
- * eles usam `Y.UndoManager`, escopado no `sectionsMap` do
- * Y.Doc (ver `yjs/formYjsConnection.ts`), pra resolver nativamente "só
- * desfazer as próprias ações sem conflitar com colaborador" via
- * `trackedOrigins` por `userId`. `HistorySlice` (snapshot completo, abaixo)
- * continua sendo o mecanismo real só pra `type: "single"`.
+ * Forms `type: "event"` não usam este histórico: o undo/redo deles é o `Y.UndoManager` escopado no
+ * `sectionsMap` (`yjs/formYjsConnection.ts`), que com `trackedOrigins` por `userId` desfaz só as próprias
+ * ações sem conflitar com colaboradores. O `HistorySlice` (snapshot completo) vale só para `type: "single"`.
  *
- * `undo()`/`redo()` do Y.UndoManager só mutam o Y.Doc — quem reflete isso
- * de volta no Zustand é o listener `observeDeep` registrado na conexão
- * (ver o provider que chama `connectFormYjs`), o mesmo caminho usado pra
- * updates remotos de outros colaboradores. Nenhum `restoreSnapshot` aqui.
+ * `undo()`/`redo()` do UndoManager mexem só no Y.Doc; quem leva a mudança ao Zustand é o `observeDeep` da
+ * conexão, o mesmo caminho das atualizações remotas.
  *
- * `getHistorySize()` abaixo já lê `undoStack.length`/`redoStack.length` do
- * Y.UndoManager pra forms `event` (mesmo padrão de `canUndo`/`canRedo`) —
- * `BuilderHistoryContext` precisa chamar `getHistorySize()` diretamente
- * (não selecionar `history.past.length`/`history.future.length` via
- * Zustand), senão volta a ficar parado em 0 pra `event`.
+ * Para forms `event`, `getHistorySize()` lê o tamanho das pilhas do UndoManager. Por isso o
+ * `BuilderHistoryContext` chama `getHistorySize()` em vez de selecionar `history.past/future.length`, que ficam em 0.
  */
 function getEventFormUndoManager(state: FormBuilderStore) {
   if (state.formData?.type !== "event") return null;

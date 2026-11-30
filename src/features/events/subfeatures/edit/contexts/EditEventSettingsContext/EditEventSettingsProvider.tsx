@@ -57,14 +57,10 @@ export const EditEventSettingsProvider: React.FC<
       // no backend (currentPreset ?? "custom"), pra UI e API nunca
       // divergirem sobre se a matriz deveria estar travada.
       permissionPreset: event?.settings?.permissionPreset ?? "custom",
-      // roles TAMBÉM não pode vir de `merged` (deepMergeWithDefaults): esse
-      // merge é recursivo por chave, então uma permissão que o preset ativo
-      // do evento não define mas que DefaultEventSettings.roles (usado só
-      // como scaffold pros OUTROS grupos) por acaso define vazava pro form
-      // como se tivesse sido salva — mesma classe de bug corrigida em
-      // eventSettings.service.ts (rolesFromPreset). roles usa exatamente o
-      // que a API devolveu; só cai pro default quando o evento nunca teve
-      // roles salvo (novo/legado).
+      // roles também não vem de `merged`: o deepMergeWithDefaults é recursivo por chave, e uma permissão que o
+      // preset do evento não define, mas DefaultEventSettings.roles define, apareceria no form como se estivesse
+      // salva (mesma regra de rolesFromPreset no eventSettings.service.ts do backend). Usa exatamente o que a
+      // API devolveu e só cai no default quando o evento nunca salvou roles.
       roles: normalizeEventRolePermissions(
         event?.settings?.roles ?? DefaultEventRolePermissions,
       ),

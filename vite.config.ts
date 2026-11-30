@@ -78,6 +78,12 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: (id) => {
+          // Helper de interop CJS do Rollup: sem regra, cai num chunk qualquer (ex.: vendor-charts) e o
+          // vendor-react passa a importar de lá, fechando um ciclo que avalia libs antes do React existir.
+          if (id.includes("commonjsHelpers")) {
+            return "vendor-react";
+          }
+
           // React core
           if (
             id.includes("node_modules/react/") ||

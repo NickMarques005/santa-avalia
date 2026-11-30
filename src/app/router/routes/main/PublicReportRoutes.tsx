@@ -5,7 +5,7 @@ import { PublicReportPaths } from "@/features/reports/constants/publicReportPath
 
 const PublicReportSharePage = lazy(() => import("@/features/reports/pages/PublicReportSharePage"));
 
-// Magic link de relatório compartilhado (RDN Relatórios §10) — público, sem
+// Magic link de relatório compartilhado — público, sem
 // login. O backend gera `${FRONTEND_BASE_URL}/relatorio/{token}`.
 const PublicReportRoutes: RouteObject[] = [
   {

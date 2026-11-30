@@ -47,7 +47,7 @@ const FormOverviewGridCard: React.FC<FormOverviewGridCardProps> = ({
   }));
 
   // Dono só faz sentido pra form `single` (individual) — `event` não tem um
-  // único dono, é colaborativo entre membros do evento/projeto (RDN-3G).
+  // único dono, é colaborativo entre membros do evento/projeto.
   const ownerFirstName = !isProjectForm ? item.createdBy?.name?.split(" ")[0] : undefined;
 
   return (

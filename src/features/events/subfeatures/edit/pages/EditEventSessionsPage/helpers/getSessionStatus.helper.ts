@@ -12,8 +12,7 @@ export const SESSION_STATUS_LABELS: Record<SessionStatus, string> = {
 
 // Comparação "naive" (sem timezone-aware math): nenhum utilitário de data
 // com timezone existe hoje em src/shared/utils/date/*, então isso é
-// consistente com o resto do app, não uma regressão desta feature (ver
-// progress/RDN-3K-*.md).
+// consistente com o resto do app.
 function getSessionTemporalStatus(session: EventSession, now: Date): SessionStatus {
   const startsAt = new Date(session.startsAt).getTime();
   const endsAt = new Date(session.endsAt).getTime();

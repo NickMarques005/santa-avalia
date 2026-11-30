@@ -16,7 +16,7 @@ export interface UnassignFormAssignmentFromSessionVars {
 
 // DELETE events/:eventId/sessions/:id/assignments/:formAssignmentId —
 // remove a designação de um único FormAssignment desta sessão, sem
-// designar outra no lugar (RDN — ver progress/RDN-3H-event-sessions.md).
+// designar outra no lugar.
 export function useUnassignFormAssignmentFromSession() {
   const queryClient = useQueryClient();
 

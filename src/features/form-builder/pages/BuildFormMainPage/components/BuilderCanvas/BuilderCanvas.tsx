@@ -158,7 +158,7 @@ const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
 
         <MarqueeSelectionBox rect={marqueeRect} themeColor={themeColor} />
 
-        {/* Stack de drag remoto (Fase 3) — indicador de "outro usuário está
+        {/* Stack de drag remoto — indicador de "outro usuário está
             arrastando isto agora", perto do cursor de quem arrasta. Montado
             AQUI DENTRO (não no nível da página) de propósito: precisa ser
             filho deste mesmo container com scroll pra ficar preso/recortado

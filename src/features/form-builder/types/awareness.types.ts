@@ -2,11 +2,8 @@ import type { CollaborationActor } from "@/shared/types/collaboration/collaborat
 import type { FormQuestionType } from "@/shared/types/form/form-question-config.types";
 
 /**
- * Ver `progress/rdns/RDN_-_COLABORACAO_TEMPO_REAL_FORM_BUILDER.md` §3.2 —
- * schema fechado no RDN de colaboração original. Estendido na Fase 3
- * (implementação completa) pra cobrir os 4 tipos de card do canvas
- * (question/image/title-description além de section) — ver
- * `progress/PLANO-fase3-form-builder.md`.
+ * Schema do awareness do form builder: cobre os 4 tipos de card do canvas
+ * (question/image/title-description e section).
  */
 export type FormBuilderTargetType =
   | "section"
@@ -28,8 +25,7 @@ export interface FormBuilderAwarenessState {
 }
 
 /**
- * Preview de drag remoto — não faz parte do RDN original (feature nova
- * decidida na sessão de planejamento da Fase 3). Nunca é um cursor
+ * Preview de drag remoto. Nunca é um cursor
  * persistente: só existe enquanto `dragging` está definido, publicado
  * durante um drag ativo (canvas ou toolbox) e limpo no drop/cancel.
  */

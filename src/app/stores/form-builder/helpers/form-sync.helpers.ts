@@ -9,7 +9,7 @@ import type {
  *
  * Em forms `type:"event"` essa estrutura já sincroniza pro Y.Doc a cada
  * mutação (`yjsSync.middleware.ts`) e persiste via WebSocket + IndexedDB
- * (RDN Completo §4/§7) — nunca entra no PATCH REST (`persistence.actions.ts`
+ * — nunca entra no PATCH REST (`persistence.actions.ts`
  * exclui `sections` do payload pra `event`, e `triggerFormBuilderAutoSave`
  * pula o autosave REST pra mudança estrutural em form `event`). Forçar
  * `isDirty`/`hasUnsavedChanges` pra `true` nesse caso deixava o aviso de

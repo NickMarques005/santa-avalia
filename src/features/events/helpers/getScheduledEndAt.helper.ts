@@ -5,7 +5,7 @@ interface EventEndFields {
 
 /**
  * Fim que vale para o evento: o prorrogado (`extendedEndAt`) quando posterior ao derivado do período
- * (`effectiveEndAt`). Espelha `getScheduledEndAt` do backend (Fase 2) — prorrogar nunca encurta, então um
+ * (`effectiveEndAt`). Espelha `getScheduledEndAt` do backend — prorrogar nunca encurta, então um
  * `extendedEndAt` anterior ao período é ignorado. Use isto (e não `effectiveEndAt`) em contadores e rótulos
  * de "término" de eventos em andamento.
  */

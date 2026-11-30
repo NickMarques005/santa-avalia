@@ -10,7 +10,7 @@ type ActionableReport = Pick<ReportItem, "id" | "title" | "status" | "restricted
 
 // Só o que o backend realmente serve: link de download existe em `ready`/
 // `persisted` (reportStatus.service.ts) e magic link só sobre `persisted` não
-// restrito (reportShare.service.ts, RDN §10/§5.1).
+// restrito (reportShare.service.ts).
 export const canDownloadReport = (report: Pick<ReportItem, "status">) =>
   report.status === "ready" || report.status === "persisted";
 

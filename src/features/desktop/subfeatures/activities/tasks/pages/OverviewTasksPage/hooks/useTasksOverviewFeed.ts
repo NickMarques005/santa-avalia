@@ -5,8 +5,8 @@ import { useGetRecentTaskActivity } from "@/features/tasks/services/useGetRecent
 
 // Organiza o que os 4 endpoints de dashboard já entregam prontos —
 // GET /tasks/overview-summary, /tasks/urgent, /tasks/events-pending e
-// /tasks/recent-activity — sem nenhuma agregação client-side (RDN Tasks §9:
-// as heurísticas do summary são responsabilidade do backend).
+// /tasks/recent-activity — sem nenhuma agregação client-side (as
+// heurísticas do summary são responsabilidade do backend).
 export function useTasksOverviewFeed() {
   const summaryQuery = useGetTasksOverviewSummary();
   const urgentQuery = useGetUrgentTasks({ limit: 7 });

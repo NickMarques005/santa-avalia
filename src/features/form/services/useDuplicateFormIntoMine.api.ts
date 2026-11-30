@@ -10,7 +10,7 @@ export interface DuplicateFormIntoMineVars {
 // POST forms/:id/duplicate-into-mine — duplica um form visível (público ou
 // unlisted) de outro dono pra biblioteca própria do usuário atual. Ação de
 // não-dono ("Criar formulário a partir dele"), nunca edita o original —
-// dono continua sendo só quem criou (RDN-3G)
+// dono continua sendo só quem criou
 export function useDuplicateFormIntoMine() {
   const queryClient = useQueryClient();
 

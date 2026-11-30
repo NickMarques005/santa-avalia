@@ -12,7 +12,7 @@ export interface BuilderItemTitleHeaderProps {
   isCollapsed?: boolean;
   onTitleChange?: (title: string) => void;
   onDescriptionChange?: (description: string) => void;
-  // Publica/limpa awareness por campo (Fase 3) — `isFocused=true` ao entrar
+  // Publica/limpa awareness por campo — `isFocused=true` ao entrar
   // em modo de edição do campo, `false` ao sair (blur/Enter/Escape).
   onTitleFocusChange?: (isFocused: boolean) => void;
   onDescriptionFocusChange?: (isFocused: boolean) => void;

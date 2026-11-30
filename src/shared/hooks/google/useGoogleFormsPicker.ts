@@ -16,7 +16,7 @@ export interface UseGoogleFormsPickerResult {
 // drive.file só concede acesso a um arquivo quando o usuário o seleciona
 // explicitamente aqui dentro (ou quando o próprio app cria o arquivo) — não
 // existe forma de acessar um form existente só sabendo o ID sem esse clique
-// de seleção (RDN "Importacao e Exportacao Google Forms", decisão 3).
+// de seleção (decisão 3).
 export const useGoogleFormsPicker = (): UseGoogleFormsPickerResult => {
   const [isPickerLoading, setIsPickerLoading] = useState(false);
   const pickerReadyRef = useRef<Promise<void> | null>(null);

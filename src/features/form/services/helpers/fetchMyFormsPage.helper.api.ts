@@ -18,7 +18,7 @@ interface FetchMyFormsPageArgs {
     visibility?: string;
     // Só tem efeito com scope:"project" — filtra pra forms type:"event" que
     // o usuário atual já editou ao menos uma vez (não simplesmente "de um
-    // evento em que participa"). Pedido de backend em RDN-3O; até existir,
+    // evento em que participa"). Enquanto o backend não suportar o filtro,
     // o parâmetro é ignorado e o resultado fica mais amplo do que deveria.
     editedByMe?: boolean;
     editingNow?: boolean;

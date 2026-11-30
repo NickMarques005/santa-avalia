@@ -78,8 +78,8 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
   const { entriesByObject: awarenessEntries, setFocusedItem, remoteDragging } =
     useFormBuilderYjs();
   const presenceEntries = awarenessEntries.get(sectionId) ?? [];
-  // Dimming remoto: alguém mais está arrastando esta seção agora? (feature
-  // nova da Fase 3 — indicador visual, nunca lock).
+  // Dimming remoto: alguém mais está arrastando esta seção agora? (só
+  // indicador visual, nunca lock).
   const isBeingDraggedRemotely = remoteDragging.some(
     (state) => state.dragging?.sectionId === sectionId,
   );

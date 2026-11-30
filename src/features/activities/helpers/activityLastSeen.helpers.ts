@@ -2,8 +2,7 @@ import type { ActivityLastSeen } from "@/features/activities/types/activity-last
 import type { EventActivity } from "@/features/activities/types/activity.types";
 
 /**
- * isUnread(activity, lastSeen) do RDN (activities-rules.txt, seção
- * "READ / SEEN"). Nunca lê activity.isRead — EventActivity não tem esse
+ * isUnread(activity, lastSeen). Nunca lê activity.isRead — EventActivity não tem esse
  * campo. lastSeen ausente (usuário nunca abriu o feed do evento) = tudo
  * não lido.
  */
@@ -24,7 +23,7 @@ export function isEventActivityUnread(
 
 /**
  * Contagem de não lidas usando o watermark como corte — não itera todo o
- * histórico. Ver RDN, seção "Contagem de não lidas (badge)".
+ * histórico.
  */
 export function countUnreadEventActivities(
   activities: EventActivity[],

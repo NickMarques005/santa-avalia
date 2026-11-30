@@ -12,7 +12,7 @@ function toAssignedTaskUser(member: EventMember): AssignedTaskUser {
 }
 
 // Assignees de task event/project — sempre validados contra os membros do
-// evento (nunca contra snapshot de grupo de projeto, ver RDN Tasks §2/§8).
+// evento (nunca contra snapshot de grupo de projeto).
 const AssigneesField: React.FC<AssigneesFieldProps> = ({ eventId, value, onChange, disabled }) => {
   const excludedIds = useMemo(() => new Set(value.map((v) => v.id)), [value]);
 

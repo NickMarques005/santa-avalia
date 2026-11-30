@@ -16,7 +16,7 @@ const EMPTY_SUMMARY: TasksOverviewSummary = {
 };
 
 // GET /tasks/overview-summary — heurísticas de primeira versão, ainda não
-// validadas com produto (RDN Tasks §9/§14).
+// validadas com produto.
 export function useGetTasksOverviewSummary(opts?: { enabled?: boolean }) {
   return useRequestQuery<TasksOverviewSummary>(
     ["tasks", "overview-summary"],

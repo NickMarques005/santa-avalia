@@ -21,7 +21,7 @@ export interface UseSessionAssignmentActionsParams {
 // Ponto único de designação de sessão — usado tanto pelo onDragEnd do board
 // (SessionsDndProvider) quanto pelo controle inline "Mover para sessão" do
 // modo lista, para garantir a mesma checagem de conflito e o mesmo aviso de
-// confirmação nos dois modos (RDN — ver progress/RDN-3H-event-sessions.md
+// confirmação nos dois modos (sessions.md
 // §5). O atalho "designar projeto inteiro" também passa por aqui, com todos
 // os formAssignmentIds do projeto de uma vez (1 chamada em lote).
 export function useSessionAssignmentActions({

@@ -15,7 +15,7 @@ interface ReportPanelFooterProps {
   titlePlaceholder: string;
   persist: boolean;
   onPersistChange: (persist: boolean) => void;
-  // Modo restrito do avaliador (RDN §5.1): sempre efêmero, sem agendar.
+  // Modo restrito do avaliador: sempre efêmero, sem agendar.
   restricted: boolean;
   // Ausente = sem "Agendar" (evento já terminado: é só gerar).
   onSchedule?: () => void;
@@ -23,7 +23,7 @@ interface ReportPanelFooterProps {
   isGenerating: boolean;
   // Configuração incompleta — trava "Gerar" e "Agendar".
   validationMessage: string | null;
-  // Gate de status do evento (RDN §5.2) — trava só "Gerar"; agendar continua.
+  // Gate de status do evento — trava só "Gerar"; agendar continua.
   generateBlockedReason: string | null;
   // Aviso verde quando está tudo certo (página `/criar`); o painel não passa.
   readyMessage?: string;

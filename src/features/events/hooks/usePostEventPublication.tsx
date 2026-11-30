@@ -21,7 +21,7 @@ import { resultsToastService } from "@/resources/toast/resultsToastService";
 
 const getErrorMessage = (err: unknown, fallback: string) => (err instanceof Error && err.message ? err.message : fallback);
 
-// Publicar/retirar os resultados do evento encerrado (Fase 6) para quem gerencia o ciclo de vida
+// Publicar/retirar os resultados do evento encerrado para quem gerencia o ciclo de vida
 // (`permissions.canManageLifecycle`). Centraliza diálogos, chamadas e atualização do cache; a seção de publicação
 // só renderiza `confirmationProps` (ConfirmationFloatingPanel) e chama `requestPublish`/`requestUnpublish`.
 // `result` = resumo do pós-evento (`GET /post-event`); alimenta o diálogo e a regra "nenhum projeto com nota".

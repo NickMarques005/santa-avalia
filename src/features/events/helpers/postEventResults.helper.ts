@@ -1,7 +1,7 @@
 import { isEventFinished } from "@/shared/types/event/event.structure.types";
 import type { EventLifecycleInfo } from "@/features/events/types/event.lifecycle.types";
 
-// Funções PURAS da publicação dos resultados (Fase 6).
+// Funções PURAS da publicação dos resultados.
 // O servidor é quem decide (409 com `code`); estas funções só evitam oferecer o botão quando já se sabe que vai falhar.
 
 export interface PublishResultsCounts {

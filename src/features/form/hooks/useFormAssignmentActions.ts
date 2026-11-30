@@ -75,10 +75,10 @@ export function useFormAssignmentActions({ eventId }: UseFormAssignmentActionsPa
   };
 
   // Remoção em massa — 1 DELETE em lote (ver
-  // useDeleteFormAssignmentsBulk.api.ts / progress/RDN-3L-bulk-unlink-endpoints.md),
+  // useDeleteFormAssignmentsBulk.api.ts),
   // não mais N DELETE soltos em Promise.allSettled. Itens de projeto
   // publicado são descartados aqui também (mesmo gate client-side de
-  // handleRemove acima — RDN FormAssignment seção 4). `formId` é opcional
+  // handleRemove acima). `formId` é opcional
   // e só usado quando a leva parte da tela de detalhe do Form (invalida a
   // listagem "Projetos vinculados" por formId).
   const handleRemoveMany = (

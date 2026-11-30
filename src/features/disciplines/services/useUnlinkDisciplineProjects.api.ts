@@ -18,7 +18,7 @@ export interface UnlinkDisciplineProjectsVars {
 
 // POST events/:eventId/disciplines/:disciplineId/projects/unlink — 1
 // updateMany ($pull do disciplineId) no backend em vez de 1 PATCH por
-// projeto (ver progress/RDN-3L-bulk-unlink-endpoints.md). Endpoint ainda
+// projeto. Endpoint ainda
 // não existe no servidor — usado por useDisciplineDetailActions assim que
 // o backend publicar.
 export function useUnlinkDisciplineProjects() {

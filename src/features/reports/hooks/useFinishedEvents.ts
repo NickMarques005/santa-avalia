@@ -6,7 +6,7 @@ import type { MyEventItem } from "@/shared/types/event/event.item.types";
 // eventos encerrados que isso encontra os mais recentes primeiro.
 const LIMIT = 50;
 
-// Eventos em que a geração manual de relatório é permitida (RDN §5.2: encerrado
+// Eventos em que a geração manual de relatório é permitida (encerrado
 // ou concluído). `GET /events` só filtra um status por vez, então são duas
 // consultas mescladas, mais recentes primeiro.
 export function useFinishedEvents() {

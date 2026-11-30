@@ -77,7 +77,7 @@ export const createBuilderSortingStrategy = (
     // card colapsar para o ghost) — senão o espaço aberto na lista (fixo,
     // 120px) e o quanto os vizinhos se deslocam (baseado na altura real,
     // podendo ser bem maior) ficam dessincronizados, reproduzindo o mesmo
-    // bug que já foi corrigido uma vez nesse fluxo.
+    // desalinhamento que esta estratégia existe para evitar.
     //
     // SEÇÕES TAMBÉM colapsam pra um ghost de tamanho fixo — pro
     // BuilderDropIndicator (`isSection`, ver BuilderSectionCard), NÃO pra um

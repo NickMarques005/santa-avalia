@@ -17,11 +17,10 @@ export interface AssignFormAssignmentsToSessionVars {
 
 // POST events/:eventId/sessions/:id/assign — designa 1+ FormAssignments a
 // esta sessão, substituindo atomicamente a designação anterior de cada um
-// (regra de exclusividade do RDN — um FormAssignment pertence a no máximo 1
+// (regra de exclusividade — um FormAssignment pertence a no máximo 1
 // ProjectSessionAssignment ativo). O atalho "designar projeto inteiro" usa
 // esta mesma mutation com todos os formAssignmentIds do projeto de uma vez
-// (1 chamada em lote, decisão registrada em
-// progress/RDN-3H-event-sessions.md §5) — a UI é responsável por confirmar
+// (1 chamada em lote) — a UI é responsável por confirmar
 // com o usuário antes de chamar quando algum item já está designado a uma
 // sessão diferente (useSessionAssignmentActions).
 export function useAssignFormAssignmentsToSession() {

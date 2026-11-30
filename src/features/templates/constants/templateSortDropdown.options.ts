@@ -2,7 +2,7 @@ import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
 import { GLOBAL_SORTER_MAP } from "@/shared/constants/controls/sorter/sorterMap";
 
 // Valores canônicos do app (GLOBAL_SORTER_MAP) — não usar "createdAt"/
-// "updatedAt" soltos aqui, mesmo padrão já corrigido pra listagem de
+// "updatedAt" soltos aqui, mesmo padrão da listagem de
 // disciplinas (dateAsc/dateDesc, não "recent"/"oldest"/"createdAt").
 export type TemplateSortType =
   | "dateDesc"

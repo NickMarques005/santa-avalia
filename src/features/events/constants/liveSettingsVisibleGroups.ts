@@ -1,6 +1,6 @@
 import { SETTINGS_VIEWS, SettingsViewType } from "@/features/events/subfeatures/edit/types/settings.view.types";
 
-// RDN Evento em Andamento §5.2 — grupos de EventSettings que continuam
+// Grupos de EventSettings que continuam
 // fazendo sentido editar durante in_progress. visibility/roles/registration/
 // submissions (prazo de avaliação PRÉ-evento)/formBuilder/feedback ficam de
 // fora (risco alto, ou sem efeito prático nesse momento do evento — ver

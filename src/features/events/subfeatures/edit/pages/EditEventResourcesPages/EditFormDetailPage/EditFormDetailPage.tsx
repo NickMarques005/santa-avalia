@@ -57,7 +57,7 @@ const EditFormDetailPage: React.FC = () => {
 
   // "Projetos vinculados" — busca compacta só pelos projetos de fato
   // referenciados pelos FormAssignment deste form, não o catálogo inteiro
-  // do evento (ver progress/RDN-3E-form-linked-projects-endpoint.md).
+  // do evento.
   const assignmentsQuery = useListFormProjectAssignments(eventId, form?.id, {
     enabled: !!form,
   });

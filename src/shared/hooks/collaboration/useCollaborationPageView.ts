@@ -7,10 +7,10 @@ const PAGE_VIEW_TARGET_TYPE = "page-view";
 const PAGE_VIEW_OBJECT_ID = "page";
 
 /**
- * Presença de página (nível 1, RDN de Colaboração §3.4 — "quem está vendo
+ * Presença de página (nível 1 — "quem está vendo
  * esta aba agora"). Não existe um contrato `DomainPresenceEntry` próprio no
- * backend ainda (Fase 1 não implementou nível 1, só Object/Field — ver
- * progress/PROGRESS.md §14): isso reaproveita o mecanismo de object/field
+ * backend (só existe presença de objeto/campo):
+ * isso reaproveita o mecanismo de object/field
  * presence já existente tratando a própria página como um "objeto" fixo
  * (`objectId: "page"`, nunca colide com um id real de entidade), anunciado
  * ao montar e encerrado ao desmontar. TTL de desconexão (nativo do

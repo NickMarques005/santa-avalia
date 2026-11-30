@@ -5,7 +5,7 @@ export interface FormAssignmentSessionCardProps {
   item: SessionFormAssignmentItem;
   // Slot pra affordance de drag (modo board) ou controle "Mover para sessão"
   // (modo lista) — o card em si não tem ciência de dnd-kit nem de sessões,
-  // só renderiza o vínculo (ver progress/RDN-3H-event-sessions.md §4/§6).
+  // só renderiza o vínculo (sessions.md §4/§6).
   trailingSlot?: ReactNode;
   // Faixa horizontal no topo do card — usada pelo handle de drag em telas
   // estreitas, onde uma alça vertical espremida do lado direito atrapalha o
@@ -15,8 +15,7 @@ export interface FormAssignmentSessionCardProps {
   className?: string;
   // Só usado pela sidebar de designação — indica visualmente que este item
   // já está designado a alguma sessão (item.currentSessionId != null), pra
-  // não parecer disponível quando já não está (ver
-  // progress/RDN-3I-sessions-live-collab-dnd.md §6).
+  // não parecer disponível quando já não está.
   showAssignedBadge?: boolean;
   // true nas instâncias renderizadas dentro de DraggableAssignmentCard (board
   // de edição) e no DragOverlay — nesses casos o card já tem suas próprias

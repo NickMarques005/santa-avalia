@@ -23,8 +23,7 @@ const buildDefaultValues = (
 // Painel dedicado a editar só period.slots (horários) — sem tocar
 // startDate/endDate do evento. Reaproveita o endpoint PATCH events/:id/info
 // existente (sempre reenviando o período inteiro, com as datas inalteradas)
-// em vez de um endpoint dedicado — ver
-// progress/RDN-3K-sessions-page-redesign-backend-sync.md item 4.
+// em vez de um endpoint dedicado.
 // Sem Context próprio (diferente de EventInfoEditFloatingPanel): é um
 // painel de propósito único, e BaseFloatingPanel já desmonta os children
 // quando isOpen=false, então o form remonta do zero (com dados frescos) a

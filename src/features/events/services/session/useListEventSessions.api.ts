@@ -22,8 +22,7 @@ export interface UseListEventSessionsParams {
   search?: string;
 }
 
-// GET events/:eventId/sessions — paginado 20/página por padrão (RDN — ver
-// progress/RDN-3H-event-sessions.md). Usado diretamente pelo board/lista de
+// GET events/:eventId/sessions — paginado 20/página por padrão. Usado diretamente pelo board/lista de
 // Sessões (useSessionsPageData) para renderizar só a página atual como
 // colunas/linhas — sem agregar todas as páginas do backend de uma vez.
 // `meta.counts` traz as contagens do evento inteiro (inclui `orphaned`).

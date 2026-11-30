@@ -130,8 +130,8 @@ const READINESS_RESOURCE_KEYS: ReadonlySet<unknown> = new Set([
   "members",
 ]);
 
-// Prontidão de publicação vinda do BACKEND (GET /events/:id/publish-readiness) — antes era uma cópia
-// client-side das regras, sujeita a divergir do que o publish realmente exigia. Aqui só se traduz o
+// Prontidão de publicação vinda do BACKEND (GET /events/:id/publish-readiness), a mesma regra que o
+// publish aplica. Aqui só se traduz o
 // resultado para o que o header, o popover e a página de Gestão já consomem.
 export function useEventPublishReadiness({
   eventId,

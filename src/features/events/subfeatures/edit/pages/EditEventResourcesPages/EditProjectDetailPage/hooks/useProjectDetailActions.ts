@@ -172,7 +172,7 @@ export function useProjectDetailActions({ eventId, onDeleted }: UseProjectDetail
   // o array vive no próprio projeto (mesmo endpoint de handleUnlinkDiscipline
   // acima, só que esvaziando tudo em vez de filtrar 1 id). Formulários são
   // entidades FormAssignment próprias — 1 DELETE em lote (ver
-  // useDeleteFormAssignmentsBulk.api.ts / progress/RDN-3L-bulk-unlink-endpoints.md).
+  // useDeleteFormAssignmentsBulk.api.ts).
   // Só entram na leva os assignments que o projeto não publicado permite
   // remover (mesmo gate de handleRemove/handleRemoveMany — o backend também
   // recusa remover vínculo de projeto publicado, inclusive em lote).

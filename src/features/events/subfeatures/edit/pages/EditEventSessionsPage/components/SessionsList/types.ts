@@ -32,7 +32,7 @@ export interface SessionsListProps {
   isRemovingProjectFromSession?: boolean;
   isUpdatingSession?: boolean;
   // Só relevante em modo edição — em modo visualização a sidebar de
-  // designação não é renderizada (ver progress/RDN-3I-sessions-live-collab-dnd.md §3).
+  // designação não é renderizada (dnd.md §3).
   isEditMode: boolean;
   // Evento já começou: o modo edição só altera dados básicos — sem arrastar nem designar.
   structureLocked?: boolean;

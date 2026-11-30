@@ -12,7 +12,7 @@ const FALLBACK: MyActivityStats = {
 };
 
 // GET /activities/mine/stats — soma as 3 fontes (event+app via watermark,
-// user via isRead). todayCount conta só EventActivity por ora (RDN §5).
+// user via isRead). todayCount conta só EventActivity por ora.
 export function useGetMyActivityStats(opts?: { enabled?: boolean }) {
   return useRequestQuery<MyActivityStats>(
     ["activities", "mine", "stats"],

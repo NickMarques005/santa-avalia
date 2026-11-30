@@ -47,7 +47,7 @@ export interface AdminEventItem {
     | "results_pending"
     | null;
 
-  // Campos de gestão administrativa (ManageEventsPage) — ver RDN-admin-manage-events.
+  // Campos de gestão administrativa (ManageEventsPage).
   // Opcionais aqui porque outros consumidores deste tipo (ex: widgets do
   // dashboard admin) não precisam preenchê-los; a página de gestão sempre
   // recebe esses campos populados pelo backend.

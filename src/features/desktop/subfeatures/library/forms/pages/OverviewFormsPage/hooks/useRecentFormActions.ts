@@ -3,7 +3,7 @@
 // usuário atual). Mesma lógica de ViewFormStructure.tsx (Compartilhar/Criar
 // formulário a partir dele/Criar template a partir dele), só que aqui o
 // usuário nunca está "na página do form" — o link de compartilhar precisa
-// ser montado a partir do id, não de window.location.href (RDN-3O).
+// ser montado a partir do id, não de window.location.href.
 import { useCallback } from "react";
 import { LuFilePlus2, LuLayoutTemplate } from "react-icons/lu";
 import { useUser } from "@/app/contexts/global/user/UserContext";

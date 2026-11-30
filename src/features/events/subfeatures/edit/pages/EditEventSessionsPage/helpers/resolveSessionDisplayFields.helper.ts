@@ -13,9 +13,8 @@ export interface ResolvedSessionFields {
 }
 
 // Resolve os campos de exibição de uma sessão aplicando a regra de herança
-// do RDN: override na própria EventSession, senão slot.meta, senão (só pra
-// location) o defaultLocation do período inteiro (ver
-// progress/RDN-3I-sessions-live-collab-dnd.md §8). `title` nunca é
+// do domínio: override na própria EventSession, senão slot.meta, senão (só pra
+// location) o defaultLocation do período inteiro. `title` nunca é
 // undefined — cai pra string vazia quando não há override nem meta, pra
 // quem renderiza decidir o fallback textual ("Sessão sem nome").
 export function resolveSessionDisplayFields(

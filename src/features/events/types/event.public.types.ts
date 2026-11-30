@@ -57,7 +57,7 @@ export interface PublicEventDetails extends PublicEventItem {
   /** Sempre `[]` por enquanto (evento ainda não tem tags). */
   tags: string[];
   display: PublicEventDisplay;
-  /** Resultados (Fase 6): `published` só com o evento encerrado e os resultados liberados pelo organizador. */
+  /** Resultados: `published` só com o evento encerrado e os resultados liberados pelo organizador. */
   results: PublicEventResults;
 }
 

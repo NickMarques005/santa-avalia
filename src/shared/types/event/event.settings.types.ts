@@ -42,8 +42,7 @@ export interface EventEvaluationSettings {
   // "assigned": avaliação de um FormAssignment só é liberada dentro da janela
   // da EventSession designada a ele. "free" (default): designação de sessão
   // é opcional/decorativa, avaliação liberada durante todo o EventPeriod.
-  // Só editável enquanto o evento está em draft (mesma trava do período) —
-  // ver progress/RDN-3H-event-sessions.md.
+  // Só editável enquanto o evento está em draft (mesma trava do período).
   sessionMode?: "assigned" | "free";
   // Como as notas dos avaliadores viram a nota do projeto (ausente = média simples). Travado após publicar o evento.
   consolidationMethod?: "simpleMean" | "weightedMean";
@@ -112,7 +111,7 @@ export interface EventDisplaySettings {
 }
 
 // Configurações da funcionalidade de Relatórios para este evento
-// (progress/RDN-reports-postevento.md §5.1/§7).
+// (postevento.md §5.1/§7).
 export interface EventReportsSettings {
   // Se true, um avaliador sem `canGenerateReports` ainda pode gerar o
   // próprio relatório "evaluation" (só das avaliações que ele fez) — sempre

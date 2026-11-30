@@ -11,7 +11,7 @@ interface UseEventSaveActionArgs {
 // Toggle de "Salvar evento" — otimista (o card/botão reflete o novo estado
 // na hora, sem esperar a resposta) com rollback silencioso em erro. Ação de
 // baixo risco e sempre reversível, então não usa loading bloqueante nem
-// confirmação (RDN — Salvar Evento §6).
+// confirmação.
 export function useEventSaveAction({ id, isSaved: isSavedFromServer }: UseEventSaveActionArgs) {
   const qc = useQueryClient();
   const [optimisticIsSaved, setOptimisticIsSaved] = useState<boolean | undefined>(undefined);
@@ -33,7 +33,7 @@ export function useEventSaveAction({ id, isSaved: isSavedFromServer }: UseEventS
       { id },
       {
         onError: () => {
-          // rollback silencioso — sem toast, ação de baixo risco (RDN §6)
+          // rollback silencioso — sem toast, ação de baixo risco
           setOptimisticIsSaved(!nextIsSaved);
         },
         onSettled: () => {

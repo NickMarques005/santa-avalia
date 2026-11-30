@@ -37,7 +37,7 @@ const resolveOverlayConfig = (
 const ModalRenderer = ({ modals }: Props) => {
   const [renderedModals, setRenderedModals] = useState<ModalInstance[]>([]);
 
-  // Scroll lock centralizado (antes ficava no BaseModal)
+  // Scroll lock centralizado aqui (e não em cada modal)
   useEffect(() => {
     if (modals.length > 0) {
       document.body.style.overflow = "hidden";

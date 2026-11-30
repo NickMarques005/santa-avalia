@@ -37,7 +37,6 @@ function extractCounts(
 
 // Espelha useMyEventsService — um único endpoint (forms/me) com `scope`,
 // já que Todos/Individuais/De Projeto compartilham o shape FormOverviewItem
-// (RDN-3G)
 export function useMyFormsService({
   scope,
   limit = 12,
@@ -67,7 +66,7 @@ export function useMyFormsService({
 
   const rawCounts = extractCounts(formsQuery.data);
   // total real (não limitado à página carregada) — vem de
-  // PaginatedResult.total, já suportado pelo backend hoje (RDN-3O).
+  // PaginatedResult.total, já suportado pelo backend hoje.
   const total = formsQuery.data?.pages[0]?.total ?? 0;
 
   // A troca de filtro muda a chave da query (sem dado até carregar); as abas

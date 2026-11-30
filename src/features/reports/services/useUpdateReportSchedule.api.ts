@@ -12,7 +12,7 @@ export interface UpdateReportScheduleVariables {
   };
 }
 
-// PATCH /api/reports/schedules/:scheduleId — progress/RDN-reports-postevento.md §12.
+// PATCH /api/reports/schedules/:scheduleId.
 export function useUpdateReportSchedule(
   options?: UseMutationOptions<Response<ReportSchedule>, Error, UpdateReportScheduleVariables>
 ) {

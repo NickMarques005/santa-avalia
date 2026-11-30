@@ -3,7 +3,7 @@ import { LuGlobe, LuLock, LuLink } from "react-icons/lu";
 import { FormVisibility } from "@/shared/types/form/form-settings.types";
 
 // Label/variant/ícone de visibilidade — mesmo padrão de FORM_STATUS_* em
-// formOverview.constants.ts, reaproveitado pelo card e pelos badges (RDN-3G)
+// formOverview.constants.ts, reaproveitado pelo card e pelos badges
 export const FORM_VISIBILITY_LABEL: Record<FormVisibility, string> = {
   public: "Público",
   unlisted: "Não listado",

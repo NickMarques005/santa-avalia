@@ -10,7 +10,7 @@ export interface SessionRowCardBadge {
 
 export interface SessionRowCardProps {
   session: EventSession;
-  // Herança título/local/modalidade (RDN — ver resolveSessionDisplayFields.helper.ts).
+  // Herança título/local/modalidade.
   period?: EventPeriod | null;
   onClick: () => void;
   className?: string;

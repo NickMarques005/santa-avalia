@@ -6,12 +6,12 @@ import { UseMutationOptions, useQueryClient } from "@tanstack/react-query";
 
 export interface CreateReportShareLinkDto {
   reportId: string;
-  expiresInDays?: number; // default 7, máximo 30 (RDN §10)
+  expiresInDays?: number; // default 7, máximo 30
   maxAccesses?: number;
 }
 
-// Verificado contra o backend real (reportShare.service.ts): devolve
-// `{ share, shareUrl }` — não `{ shareLink, publicUrl }` como a RDN propunha — e
+// Devolve (reportShare.service.ts):
+// `{ share, shareUrl }` — e
 // `share` é um recorte do documento (sem createdBy/revokedAt).
 export interface CreateReportShareLinkResponse {
   share: Pick<
@@ -21,8 +21,8 @@ export interface CreateReportShareLinkResponse {
   shareUrl: string; // {FRONTEND_BASE_URL}/relatorio/{token-em-claro} — só aparece aqui, nunca mais recuperável
 }
 
-// Só sobre relatório persistido; bloqueado se restrictedSelfService (RDN de
-// backend §8). progress/RDN-reports-postevento.md §10 — POST /api/reports/:reportId/share.
+// Só sobre relatório persistido; bloqueado se restrictedSelfService.
+// POST /api/reports/:reportId/share.
 export function useCreateReportShareLink(
   options?: UseMutationOptions<Response<CreateReportShareLinkResponse>, Error, CreateReportShareLinkDto>
 ) {

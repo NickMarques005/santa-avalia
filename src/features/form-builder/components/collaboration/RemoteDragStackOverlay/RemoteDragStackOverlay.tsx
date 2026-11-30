@@ -11,9 +11,7 @@ const MAX_VISIBLE_CARDS = 3;
 const AVATAR_SIZE = 20;
 
 /**
- * Indicador de "outro usuário está arrastando isto agora" — feature nova da
- * Fase 3 (não fazia parte do RDN original), decidida na sessão de
- * planejamento em `progress/PLANO-fase3-form-builder.md`. Nunca é um
+ * Indicador de "outro usuário está arrastando isto agora". Nunca é um
  * cursor persistente: só existe enquanto `useFormBuilderYjs().remoteDragging`
  * tiver entradas, publicado/limpo por `BuilderDndProvider` durante um drag
  * ativo (canvas ou toolbox).

@@ -8,7 +8,7 @@ export interface OpenGenerateReportOptions {
   preset?: ReportPreset;
   // Atalho: abre já com o tipo escolhido (todas as peças, PDF). `preset` vence.
   type?: ReportType;
-  // Geração restrita do avaliador (RDN §5.1).
+  // Geração restrita do avaliador.
   restricted?: boolean;
 }
 

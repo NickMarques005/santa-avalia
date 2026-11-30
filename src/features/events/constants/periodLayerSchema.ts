@@ -1,10 +1,8 @@
 import { z } from "zod";
 
-// Espelha SlotMeta (src/shared/types/features/period/period.types.ts) — mesmo
+// Espelha SlotMeta (shared/types/common/period/period.types.ts) — mesmo
 // schema usado no fluxo de edição (editPeriodLayerSchema.ts), replicado aqui
-// porque o fluxo de criação descartava esses campos silenciosamente (bug
-// pré-existente, corrigido junto com o ajuste de effectiveStartDate/
-// effectiveEndDate).
+// porque o fluxo de criação descartaria esses campos silenciosamente.
 const slotMetaSchema = z
   .object({
     title: z.string().nullable().optional(),

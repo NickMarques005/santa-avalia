@@ -39,8 +39,7 @@ interface LinkDisciplineProjectsPanelBodyProps {
 // vinculado", já que desvincular é uma ação separada (Desvincular, na
 // própria seção de Projetos vinculados). Sem endpoint dedicado de "anexar
 // em lote" — cada projeto selecionado recebe um PATCH próprio com
-// disciplineIds atualizado (UpdateProjectDto já aceita o array completo,
-// ver progress/RDN-3C-projects-formassignment-backend-requests.md §4),
+// disciplineIds atualizado (UpdateProjectDto já aceita o array completo),
 // disparados em paralelo via Promise.allSettled.
 const LinkDisciplineProjectsPanelBody: React.FC<
   LinkDisciplineProjectsPanelBodyProps

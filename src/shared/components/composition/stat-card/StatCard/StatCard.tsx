@@ -7,7 +7,7 @@ import SkeletonBox from "@/shared/components/feedback/skeleton/box/SkeletonBox";
 // Card de estatística genérico (accent bar + icon wrap + valor) — movido de
 // EditEventMembersPage/components/MemberStatCard pra shared, já que
 // EditEventSessionsPage passou a ser um segundo consumidor real com a mesma
-// forma (ver progress/RDN-3K-sessions-page-redesign-backend-sync.md).
+// forma.
 const StatCard: React.FC<StatCardProps> = ({
   icon: Icon,
   iconSize = 20,

@@ -10,7 +10,7 @@ interface ReportStatusConfig {
   iconCompact: IconType;
 }
 
-// Alinhado ao ciclo de vida canônico (progress/RDN-reports-postevento.md §4):
+// Alinhado ao ciclo de vida canônico (postevento.md §4):
 // requested -> generating -> ready -> (persisted | expired) / failed
 export const REPORT_STATUS_CONFIG: Record<ReportStatus, ReportStatusConfig> = {
   requested: {

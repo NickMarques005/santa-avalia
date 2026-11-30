@@ -4,13 +4,12 @@ import type { ReportSchedule } from "@/shared/types/report/report.types";
 import type { Response } from "@/shared/types/api/response.types";
 import { UseQueryOptions, UseQueryResult } from "@tanstack/react-query";
 
-// progress/RDN-reports-postevento.md §12 — GET /api/reports/schedules
+// GET /api/reports/schedules
 // (agendamentos do usuário logado, não paginado — volume baixo por natureza).
 //
-// Verificado contra o backend real (progress/PROGRESS.md §25): devolve
+// Devolve
 // `ReportSchedule[]` corretamente formatado (`fmt()`, id-keyed), incluindo
-// `reportConfig.blockParams` correto (o bug de Map do Mongoose zerando
-// `blockParams` em create/update foi corrigido do lado do backend).
+// `reportConfig.blockParams`.
 export function useListReportSchedules(
   eventId?: string,
   options?: Omit<

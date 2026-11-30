@@ -5,8 +5,7 @@ import type {
 } from "@/shared/types/collaboration/collaboration.types";
 
 // Recursos (Projetos/Disciplinas/Forms) — três tipos de entidade editável,
-// exatamente o exemplo usado na própria RDN de Colaboração (§3.1) pra
-// justificar um domínio único ("resources") discriminado por targetType, em
+// por isso um domínio único ("resources") discriminado por targetType, em
 // vez de um domínio por sub-aba.
 export type ResourceTargetType =
   | "project-field"
@@ -25,7 +24,7 @@ export type ResourceTargetType =
 export type ResourceField = "info" | "responsibles" | "team";
 
 // Alias sobre o tipo genérico — mesma decisão já tomada em
-// SessionEditingEntry (RDN §8): nomes locais da feature, sem duplicar o
+// SessionEditingEntry: nomes locais da feature, sem duplicar o
 // shape.
 export type ResourceCollaborationEntry = CollaborationEntry<
   ResourceTargetType,

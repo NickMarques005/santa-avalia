@@ -86,7 +86,7 @@ const EditProjectDetailPage: React.FC = () => {
 
   // Busca compacta só pelos forms de fato referenciados pelos
   // FormAssignments deste projeto (tipicamente 1-5), não o catálogo inteiro
-  // do evento — ver progress/RDN-3D-linked-resources-compact-endpoints.md §2.
+  // do evento.
   const assignmentFormIds = useMemo(
     () => Array.from(new Set(assignments.map((a) => a.formId))),
     [assignments],

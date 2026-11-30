@@ -7,7 +7,7 @@ const projectImageSchema = z
 
 // Campos "básicos" de um projeto — nome/descrição/imagem/equipe, editáveis
 // tanto na criação quanto na edição (sidebar "Editar informações"). Baixo
-// risco pelo RDN — sempre livres, mesmo com isPublished: true. disciplineIds
+// risco — sempre livres, mesmo com isPublished: true. disciplineIds
 // NÃO entra aqui (é um painel separado, "Anexar Disciplinas").
 export const projectGroupMemberSchema = z.object({
   id: z.string(),

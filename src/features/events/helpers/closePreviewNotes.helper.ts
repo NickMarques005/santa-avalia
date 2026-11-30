@@ -1,7 +1,7 @@
 import type { EventClosePreview } from "@/features/events/types/event.lifecycle.types";
 import { formatCount } from "@/shared/utils/string/pluralize";
 
-// Frases do diálogo "Encerrar evento" a partir do `close-preview` (Fase 5). Só descreve o que o encerramento FAZ — as
+// Frases do diálogo "Encerrar evento" a partir do `close-preview`. Só descreve o que o encerramento FAZ — as
 // avaliações abertas têm resumo próprio (`LivePendingEvaluationsSummary`). A última frase vale sempre: avisa que o
 // resultado é congelado e como as correções posteriores aparecem.
 export const buildClosePreviewNotes = (preview: EventClosePreview): string[] => {

@@ -5,7 +5,7 @@ import type { CompactPresentation } from "@/features/presentations/types/present
 // Teto da consulta — a lista é um seletor com busca local (mesmo teto de useFinishedEvents).
 const LIMIT = 50;
 
-// Apresentações em que o usuário pode gerar relatório: encerradas e geridas por ele (D2/D3).
+// Apresentações em que o usuário pode gerar relatório: encerradas e geridas por ele.
 export function useFinishedPresentations() {
   const query = useListMyPresentations({ status: "finished", limit: LIMIT });
   const data = query.data;

@@ -3,7 +3,7 @@ import { REPORT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { Response } from "@/shared/types/api/response.types";
 import { UseMutationOptions, useQueryClient } from "@tanstack/react-query";
 
-// Dono do relatório ou admin (progress/RDN-reports-postevento.md §12 —
+// Dono do relatório ou admin (postevento.md §12 —
 // DELETE /api/reports/:reportId).
 export function useDeleteReport(options?: UseMutationOptions<Response<null>, Error, string>) {
   const queryClient = useQueryClient();

@@ -14,23 +14,23 @@ import {
 } from "../../../shared/types/event/event.settings.types";
 
 // Subconjunto de EventSettings relevante para a aba "Configurações" do evento
-// em andamento (RDN Evento em Andamento §5.2) — visibility/roles/registration/
+// em andamento — visibility/roles/registration/
 // formBuilder/feedback ficam fora do escopo dessa superfície (edição só faz
 // sentido antes do evento começar, ou o risco de alterar no meio é alto
-// demais — ver RDN §5.2 pra justificativa por grupo).
+// demais).
 export interface EventLiveSettings {
   evaluation?: EventEvaluationSettings;
   notifications?: EventNotificationSettings;
   submissions?: EventSubmissionSettings;
   collaboration?: EventCollaborationSettings;
   // Painel de pós-evento: `allowEvaluatorSelfReports` decide se o avaliador
-  // comum vê a geração restrita (RDN Relatórios §5.1) e `appearance` é o
+  // comum vê a geração restrita e `appearance` é o
   // default de cor/logo do painel de geração (§7).
   reports?: EventReportsSettings;
 }
 
 // Flags de permissão já resolvidas pro usuário logado — vêm prontas do
-// backend (RDN: "um fetch só"), nunca recalculadas no client a partir de
+// backend, nunca recalculadas no client a partir de
 // EventRolePermissionsMap (esse cálculo pertence ao contexto de Edit).
 export interface EventLivePermissions {
   isOrganizer: boolean;
@@ -39,7 +39,7 @@ export interface EventLivePermissions {
   canManageResources: boolean;
   canGrade: boolean;
   canExportData: boolean;
-  // Espelha EventRolePermissionsMap.canGenerateReports (RDN Relatórios §5.1),
+  // Espelha EventRolePermissionsMap.canGenerateReports,
   // já resolvido pro usuário logado — controla a seção de relatórios do
   // painel de pós-evento.
   canGenerateReports: boolean;
@@ -90,8 +90,8 @@ export interface EventLiveDashboardStats {
   evaluatorCount: number;
 }
 
-// Estatísticas do usuário logado — alimenta o painel de encerramento (RDN
-// §4.3) sem precisar de um fetch adicional no momento da transição.
+// Estatísticas do usuário logado — alimenta o painel de encerramento
+// sem precisar de um fetch adicional no momento da transição.
 export interface EventLiveUserStats {
   evaluationsCompletedByUser: number;
   projectsEvaluatedByUser: number;
@@ -119,7 +119,7 @@ export interface EventLiveData {
   location?: EventLocation | null;
   effectiveStartAt?: string | null;
   effectiveEndAt?: string | null;
-  // Fim prorrogado (Fase 2) — o fim que vale é getScheduledEndAt(event).
+  // Fim prorrogado — o fim que vale é getScheduledEndAt(event).
   extendedEndAt?: string | null;
 
   memberCount: number;
@@ -127,7 +127,7 @@ export interface EventLiveData {
   // Prévia dos membros (não a lista completa — o total é memberCount), pra
   // renderizar AvatarGroup sem um fetch extra.
   members: EventCompactMember[];
-  // "Membros ativos agora" (RDN §3.1.1) — snapshot inicial da presença, mesmo
+  // "Membros ativos agora" — snapshot inicial da presença, mesmo
   // shape de EventPresenceUpdatePayload (onlineCount/onlineMembers). Mocado
   // por enquanto; no futuro alimentado pela room event:{id} do socket.
   activeNowCount: number;
@@ -148,7 +148,7 @@ export interface EventLiveData {
   publishedAt?: string | null;
   startedAt?: string | null;
   completedAt?: string | null;
-  // Resultados liberados ao público/participantes (Fase 6) — vem para todos os membros; `null` = não publicados.
+  // Resultados liberados ao público/participantes — vem para todos os membros; `null` = não publicados.
   resultsPublishedAt?: string | null;
 
   // Estado operacional + ações possíveis + pendências. Só vem para quem pode gerenciar o ciclo de vida

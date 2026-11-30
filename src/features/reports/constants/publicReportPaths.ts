@@ -1,4 +1,4 @@
-// Página pública do magic link de relatório (RDN Relatórios §10). O backend
+// Página pública do magic link de relatório. O backend
 // monta a URL como `${FRONTEND_BASE_URL}/relatorio/{token}` (reportShare.service),
 // então esse prefixo e o parâmetro `:token` são um contrato — não renomear
 // sem mudar o backend junto.

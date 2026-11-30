@@ -6,9 +6,9 @@ export interface FormViewLinkResponse {
   viewToken: string;
 }
 
-// POST forms/:id/view-link — get-or-create (RDN-3M §6): se já existe
+// POST forms/:id/view-link — get-or-create: se já existe
 // viewToken, devolve o mesmo; se não, gera e persiste. Só faz sentido pra
-// forms `type:"single"` (ver `progress/rdns/RDN - prompt-single-form-view-link.md`).
+// forms `type:"single"`.
 // Backend responde via `handleSuccess` (`{ data: { viewToken } }`, ver
 // `responseHandler.ts`) — por isso não usa `useRequestMutation` puro, que
 // devolveria o envelope inteiro em vez do `viewToken`.

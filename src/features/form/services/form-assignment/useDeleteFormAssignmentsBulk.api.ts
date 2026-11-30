@@ -26,7 +26,7 @@ export interface DeleteFormAssignmentsBulkVars {
 }
 
 // DELETE events/:eventId/form-assignments/batch — 1 deleteMany no backend
-// em vez de N DELETE soltos (ver progress/RDN-3L-bulk-unlink-endpoints.md).
+// em vez de N DELETE soltos.
 // Endpoint ainda não existe no servidor — usado por
 // useFormAssignmentActions.handleRemoveMany assim que o backend publicar.
 export function useDeleteFormAssignmentsBulk() {

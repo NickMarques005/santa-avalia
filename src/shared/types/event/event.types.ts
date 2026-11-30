@@ -29,7 +29,7 @@ export interface AcademicEventBase {
   status?: EventStatus;
   effectiveStartAt?: string;
   effectiveEndAt?: string;
-  // Ciclo de vida agendado (Fase 2): fim prorrogado (vale quando posterior a effectiveEndAt — ver
+  // Ciclo de vida agendado: fim prorrogado (vale quando posterior a effectiveEndAt — ver
   // getScheduledEndAt) e início/fim REAIS, nulos enquanto a transição não aconteceu.
   extendedEndAt?: string | null;
   actualStartAt?: string | null;
@@ -45,7 +45,7 @@ export interface AcademicEventBase {
     cancelledAt?: string | null;
     cancelReason?: string | null;
     rankFrozenAt?: string | null;
-    // Resultados liberados ao público/participantes (Fase 6); ausente/`null` = não publicados.
+    // Resultados liberados ao público/participantes; ausente/`null` = não publicados.
     resultsPublishedAt?: string | null;
     lastExtension?: {
       previousEndAt: string;

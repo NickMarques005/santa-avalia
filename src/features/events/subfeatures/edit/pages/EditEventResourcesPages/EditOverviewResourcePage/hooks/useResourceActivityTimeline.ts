@@ -17,7 +17,7 @@ interface UseResourceActivityTimelineReturn {
 }
 
 // GET /events/:id/resource-activity?period=... — lista plana, o backend não
-// precisa mais de eventStartAt aproximado pro período "all" (RDN §6).
+// precisa mais de eventStartAt aproximado pro período "all".
 export function useResourceActivityTimeline(
   eventId: string,
   initialPeriod: ResourceActivityPeriodKey = "last7days",
@@ -29,7 +29,7 @@ export function useResourceActivityTimeline(
 
   // groupResourceActivityByPeriod só usa eventStartAt pra saber onde começar
   // os buckets de "all" — o backend não filtra mais por data nesse período
-  // (RDN §6), então basta o registro mais antigo já devolvido, sem precisar
+  //, então basta o registro mais antigo já devolvido, sem precisar
   // de nenhuma aproximação de data de criação do evento.
   const eventStartAt = useMemo(() => {
     if (period !== "all" || records.length === 0) return undefined;

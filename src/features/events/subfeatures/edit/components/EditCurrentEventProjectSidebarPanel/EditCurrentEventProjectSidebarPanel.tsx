@@ -38,8 +38,7 @@ const EditCurrentEventProjectSidebarPanelContent: React.FC<
   // Presença de colaboração — anuncia enquanto o painel está aberto para
   // este projeto, encerra no fechamento (não no fim da animação de saída,
   // ver onExited/RetractableSidebar). Edição é all-or-nothing (um único
-  // submit), por isso um sinal só de "info", sem indicador por campo (ver
-  // RDN de Colaboração §4/item 5 do plano desta feature).
+  // submit), por isso um sinal só de "info", sem indicador por campo.
   const { announceStart, announceStop } = useResourcesCollaboration();
   useEffect(() => {
     if (!isOpen) return;

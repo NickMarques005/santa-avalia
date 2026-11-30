@@ -26,7 +26,7 @@ export default function ToolboxItem({
   });
 
   // Dimming remoto: outro colaborador está arrastando este mesmo tipo de
-  // campo da toolbox agora? (feature nova da Fase 3).
+  // campo da toolbox agora?
   const { remoteDragging } = useFormBuilderYjs();
   const isBeingDraggedRemotely = remoteDragging.some(
     (state) =>

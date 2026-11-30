@@ -18,7 +18,7 @@ interface ReportBlocksChecklistProps {
   mandatoryContent: string;
 }
 
-// Passo 4 — peças opcionais do tipo escolhido (RDN §2). O bloco parametrizado
+// Passo 4 — peças opcionais do tipo escolhido. O bloco parametrizado
 // (`top_n_highlight`) ganha um stepper logo abaixo enquanto está ligado.
 const ReportBlocksChecklist: React.FC<ReportBlocksChecklistProps> = ({
   blocks,

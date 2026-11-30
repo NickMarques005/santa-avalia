@@ -107,7 +107,7 @@ export function useEventTaskActions({ tasks }: UseEventTaskActionsParams) {
 
   // Exclusão é irreversível — diferente de cancelar, que só muda status e
   // preserva a task na lista (soft-delete no backend, sem UI de
-  // restauração — ver RDN Tasks §7).
+  // restauração).
   const handleRemove = useCallback(
     (task: ManualTask) => {
       confirmAndRun(

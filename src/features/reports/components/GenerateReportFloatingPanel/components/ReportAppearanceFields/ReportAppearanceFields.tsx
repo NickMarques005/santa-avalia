@@ -31,7 +31,7 @@ interface ReportAppearanceFieldsProps {
   onReset: () => void;
 }
 
-// Passo 5 — tema mínimo (RDN §7): cor principal + logo, herdando do evento e
+// Passo 5 — tema mínimo: cor principal + logo, herdando do evento e
 // sobrescrevendo só o que o usuário mexer. CSV é dado bruto: não se aplica.
 const ReportAppearanceFields: React.FC<ReportAppearanceFieldsProps> = ({
   format,

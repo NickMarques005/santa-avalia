@@ -13,8 +13,7 @@ import type {
 
 /**
  * Adapta o Awareness nativo do Yjs (`provider.awareness`) pro mesmo formato
- * genérico de `CollaborationEntry` usado no resto do produto (ver
- * `progress/rdns/RDN_-_COLABORACAO_TEMPO_REAL_FORM_BUILDER.md` §3.1) —
+ * genérico de `CollaborationEntry` usado no resto do produto —
  * permite reusar `ObjectPresenceBadge`/`RemoteEditIndicator` sem duplicar
  * componente de UI. Diferente do `useCollaboration` genérico (Socket.io),
  * aqui o transporte é o próprio provider y-websocket da conexão Yjs (ver
@@ -22,9 +21,8 @@ import type {
  * documento do formulário.
  *
  * `setFocusedItem` publica o estado local (chamar ao focar/desfocar um
- * campo de seção/pergunta) — o RDN de colaboração especifica o formato do
- * awareness state mas não o setter; completado aqui como parte da
- * implementação (Tarefa 3).
+ * campo de seção/pergunta). O formato do awareness state segue o
+ * contrato de colaboração do form builder.
  */
 export function useFormBuilderAwareness(provider: WebsocketProvider | null): {
   entriesByObject: Map<string, CollaborationEntry<FormBuilderTargetType, FormBuilderField>[]>;
@@ -105,7 +103,7 @@ export function useFormBuilderAwareness(provider: WebsocketProvider | null): {
   }, [states, user?.id]);
 
   // Todos os drags remotos em andamento agora (nunca inclui o próprio
-  // usuário) — feature nova da Fase 3, não faz parte do RDN original.
+  // usuário).
   // Usado pelo overlay de stack de drag e pelo dimming local dos itens
   // sendo arrastados por outra pessoa.
   const remoteDragging = useMemo(() => {

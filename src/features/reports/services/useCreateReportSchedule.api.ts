@@ -9,7 +9,7 @@ export type CreateReportScheduleDto = Omit<
   "id" | "createdBy" | "updatedBy" | "createdAt" | "updatedAt" | "lastRunAt"
 >;
 
-// progress/RDN-reports-postevento.md §9/§12 — POST /api/reports/schedules.
+// POST /api/reports/schedules.
 // `reportConfig.persist` não existe no tipo (agendado é sempre persistido).
 export function useCreateReportSchedule(
   options?: UseMutationOptions<Response<ReportSchedule>, Error, CreateReportScheduleDto>

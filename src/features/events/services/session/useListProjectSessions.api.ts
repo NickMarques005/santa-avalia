@@ -5,9 +5,9 @@ import type { EventSession } from "@/features/events/subfeatures/edit/types/sess
 
 // GET events/:eventId/projects/:projectId/sessions — sessões designadas a
 // qualquer FormAssignment deste projeto (um projeto pode ter mais de uma
-// agora, cada FormAssignment com sua própria sessão — RDN, seção 3). Não
+// agora, cada FormAssignment com sua própria sessão). Não
 // usado pela página de Sessões desta leva (que trabalha no nível do
-// evento), mas a rota já existe no RDN e o custo de adicionar o hook agora
+// evento), mas a rota já existe e o custo de adicionar o hook agora
 // é baixo — útil para a página de detalhe de projeto mais adiante.
 export function useListProjectSessions(
   eventId: string | null,

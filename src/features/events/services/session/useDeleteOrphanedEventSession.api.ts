@@ -12,7 +12,7 @@ export interface DeleteOrphanedEventSessionVars {
 }
 
 // DELETE events/:eventId/sessions/:id — único caso em que delete direto de
-// EventSession é permitido pelo RDN: sessões com orphaned === true (a data
+// EventSession é permitido: sessões com orphaned === true (a data
 // que as originou deixou de existir na expansão atual do EventPeriod). A UI
 // que chama este hook deve garantir que a sessão é órfã antes de oferecer
 // a ação — o backend também rejeita caso contrário.

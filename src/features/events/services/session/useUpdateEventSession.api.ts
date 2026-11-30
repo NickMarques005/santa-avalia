@@ -21,8 +21,7 @@ export interface UpdateEventSessionVars {
 // PATCH events/:eventId/sessions/:id — título/descrição/localização/isVirtual.
 // A rota já existe no backend e aceita title/description/location (nullable —
 // null explícito limpa o override e volta a herdar do slot); isVirtual ainda
-// não é aceito pelo DTO do backend — ver
-// progress/RDN-3J-sessions-backend-sync-requests.md.
+// não é aceito pelo DTO do backend.
 export function useUpdateEventSession() {
   const queryClient = useQueryClient();
   const { success } = useResourceToast();

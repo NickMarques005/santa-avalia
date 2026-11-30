@@ -10,7 +10,7 @@ export interface AttachFormToEventsVars {
 }
 
 // POST forms/:id/attach-to-events — vincula um form individual a 1+
-// eventos de uma vez. Painel "Vincular a Evento(s)" (multi-seleção), RDN-3G
+// eventos de uma vez. Painel "Vincular a Evento(s)" (multi-seleção).
 export function useAttachFormToEvents() {
   const queryClient = useQueryClient();
 

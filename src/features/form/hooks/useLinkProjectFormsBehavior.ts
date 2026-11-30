@@ -23,7 +23,7 @@ export interface UseLinkProjectFormsBehaviorParams {
 // projeto/evento, não na hora de vincular. Mesmo espírito de
 // useAlterFormLinkedProjectsBehavior (lado Form): nunca remove candidato da
 // lista, só desabilita. Painel inteiro fica desabilitado se
-// project.isPublished (gate client-side, RDN FormAssignment seção 4).
+// project.isPublished (gate client-side).
 export function useLinkProjectFormsBehavior({
   eventId,
   project,

@@ -28,8 +28,7 @@ import { SessionTransferContext } from "./SessionTransferContext";
 import { SessionTransferContextValue, SessionTransferProviderProps } from "./types";
 import { formatCount } from "@/shared/utils/string/pluralize";
 
-// Copiar/colar/sincronizar/remover sessões desatualizadas (ver
-// docs/plans/PLANO_SESSOES_DESATUALIZADAS.md no backend). Concentra o
+// Copiar/colar/sincronizar/remover sessões desatualizadas. Concentra o
 // clipboard (em memória), o estado dos painéis e as chamadas ao backend — as
 // colunas só disparam ações via useSessionTransfer(). Designação é MOVIDA, não
 // copiada (um formulário só pode estar em uma sessão), e a sessão

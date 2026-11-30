@@ -99,8 +99,7 @@ export function useDisciplineDetailActions({ eventId, onDeleted }: UseDiscipline
     );
   };
 
-  // 1 chamada em lote (ver useUnlinkDisciplineProjects.api.ts /
-  // progress/RDN-3L-bulk-unlink-endpoints.md), não mais 1 PATCH por projeto
+  // 1 chamada em lote (useUnlinkDisciplineProjects.api.ts), não 1 PATCH por projeto
   // em Promise.allSettled. Usado tanto pela seleção manual (seção
   // "Projetos vinculados") quanto por handleUnlinkAllProjects abaixo — para
   // "todos", omite `projects` e deixa o backend resolver a lista atual.

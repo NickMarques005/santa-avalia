@@ -1,4 +1,4 @@
-// Espelha `event.readiness.types.ts` do backend (Fase 1.A) — a prontidão de publicação é calculada
+// Espelha `event.readiness.types.ts` do backend — a prontidão de publicação é calculada
 // SÓ lá (`GET /events/:id/publish-readiness`, reexecutada no `POST /publish`); o front apenas exibe.
 
 export type EventReadinessSeverity = "blocker" | "warning";
@@ -26,7 +26,7 @@ export type EventReadinessCode =
   | "registration_without_deadline"
   | "registration_deadline_after_event"
   | "registration_capacity_below_members"
-  // Formulário vinculado que não gera nota: não entra no resultado/ranking — só informa (Fase 4b-6).
+  // Formulário vinculado que não gera nota: não entra no resultado/ranking — só informa.
   | "forms_without_grade";
 
 export type EventReadinessFixTarget =

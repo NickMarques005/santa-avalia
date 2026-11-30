@@ -128,7 +128,7 @@ export const getFormsOverviewColumns = (
     width: 160,
     sortable: false,
     // Dono só faz sentido pra form `single` (individual) — `event` não tem
-    // um único dono, é colaborativo entre membros do evento/projeto (RDN-3G).
+    // um único dono, é colaborativo entre membros do evento/projeto.
     renderCell: (params) =>
       !isProjectFormItem(params.row) && params.row.createdBy ? (
         <MuiTableCellContent>

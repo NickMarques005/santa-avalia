@@ -148,8 +148,7 @@ export interface ProjectFormAttachment {
 export type EditProjectDetail = EditProjectItem & {
   fullDescription?: string;
   // Não confiar nesse campo vindo populado do GET de detalhe — não há
-  // confirmação de que o backend hidrata isso (ver
-  // progress/RDN-3D-linked-resources-compact-endpoints.md). EditProjectDetailPage
+  // confirmação de que o backend hidrata isso. EditProjectDetailPage
   // resolve as disciplinas vinculadas por conta própria, buscando
   // disciplineIds via useListEventDisciplines({ ids }).
   disciplines?: ProjectDisciplineLink[];

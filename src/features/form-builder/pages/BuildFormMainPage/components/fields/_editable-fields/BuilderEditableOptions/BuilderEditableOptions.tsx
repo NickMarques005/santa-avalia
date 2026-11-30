@@ -39,7 +39,7 @@ const BuilderEditableOptions: React.FC<BuilderEditableOptionsProps> = ({
   );
   const { error } = useRequestToast();
 
-  // Awareness por campo "options" (Fase 3) — só faz sentido pra perguntas
+  // Awareness por campo "options" — só faz sentido pra perguntas
   // reais (grid/preview não passam questionId aqui do mesmo jeito, mas
   // `questionId` já é opcional na prop, então o guard cobre isso).
   const { entriesByObject: awarenessEntries, setFocusedItem } = useFormBuilderYjs();

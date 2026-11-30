@@ -9,7 +9,7 @@ interface UseGetRecentFormsArgs {
 
 // GET forms/recent — feed global (não user-scoped), backend limita a N
 // registros ordenado por lastEditedAt. Não reaproveitar useMyFormsService
-// aqui: é outro escopo de dado, não uma fatia do "meus formulários" (RDN-3G)
+// aqui: é outro escopo de dado, não uma fatia do "meus formulários"
 export function useGetRecentForms({ limit, enabled = true }: UseGetRecentFormsArgs = {}) {
   return useRequestQuery<RecentFormItemData[]>(
     ["forms", "recent", limit ?? null],

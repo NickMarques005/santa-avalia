@@ -27,7 +27,7 @@ import type { ReportFormatType } from "@/shared/types/report/report.types";
 
 // Cor padrão da aparência — usada quando o evento não define
 // `reports.appearance.primaryColor`. Só pinta a prévia e o seletor: o request
-// só leva a cor se o usuário sobrescrever (RDN §7).
+// só leva a cor se o usuário sobrescrever.
 export const DEFAULT_REPORT_PRIMARY_COLOR = "#E22828";
 
 export interface ReportFormatOption {

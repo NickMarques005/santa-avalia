@@ -5,7 +5,7 @@
 // Regra: publicado = congelado. Para mexer, despublique. A cadeia é
 //   editar/excluir/arquivar form  → o form não pode estar ligado a projeto publicado
 //   despublicar projeto           → sem avaliação iniciada (senão, override de emergência)
-// Evento em andamento: nada publicado é despublicado (PLANO_TRAVAS_RECURSOS_EVENTO) — o form muda pela revisão e o
+// Evento em andamento: nada publicado é despublicado — o form muda pela revisão e o
 // projeto só sai pela retirada de emergência (organizador). Criar/vincular/publicar seguem livres.
 
 /** Evento em andamento — despublicar trava (o backend responde `EVENT_STARTED`). */

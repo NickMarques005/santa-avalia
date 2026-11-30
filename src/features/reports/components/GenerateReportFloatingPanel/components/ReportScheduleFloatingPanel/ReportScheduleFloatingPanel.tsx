@@ -17,7 +17,7 @@ interface ReportScheduleFloatingPanelProps {
   onScheduled: () => void;
 }
 
-// Agendamento (RDN §9) = gerar sozinho quando o evento encerrar: o resultado já vem congelado e o organizador recebe
+// Agendamento = gerar sozinho quando o evento encerrar: o resultado já vem congelado e o organizador recebe
 // o aviso #20. Data/hora, diária e semanal saíram (antes do fim davam relatório parcial; depois, é só gerar).
 const ReportScheduleFloatingPanel: React.FC<ReportScheduleFloatingPanelProps> = ({
   isOpen,

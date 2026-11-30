@@ -23,8 +23,8 @@ function extractErrorMessage(error: unknown, fallback: string): string {
 }
 
 // Ações da lista de forms — mesma forma de useEventDisciplineActions.
-// Restaurar sempre volta pra "draft" (regra do backend, ver RDN Tarefa 3
-// Fase B seção 1): nunca oferecer/sugerir publish direto do archived.
+// Restaurar sempre volta pra "draft" (regra do backend):
+// nunca oferecer/sugerir publish direto do archived.
 export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
   const { success, error } = useRequestToast();
   const { confirmAndRun, confirmationProps } = useConfirmAction();

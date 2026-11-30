@@ -80,7 +80,7 @@ export interface EventLifecycleSocketPayload {
 
 export interface EventSettingsSocketPayload {
   kind: "settings";
-  // grupos de topo alterados nesse PATCH (RDN 1.3) — usado como base pra uma
+  // grupos de topo alterados nesse PATCH — usado como base pra uma
   // futura invalidação seletiva; por ora o merge no client é sempre "settings"
   // inteiro, então groups fica disponível mas não é obrigatório consumir.
   groups: string[];
@@ -114,7 +114,7 @@ export interface EventMemberSocketPayload {
   event?: AcademicEvent;
 }
 
-// RDN Tarefa 3 — cobre CRUD de projetos/disciplinas/forms/form-assignments
+// Cobre CRUD de projetos/disciplinas/forms/form-assignments
 // (e, futuramente, occurrence). "discipline" é o único resourceType com
 // emissor tratado no frontend por enquanto; os demais chegam nas próximas
 // fases (Forms/Projetos/FormAssignment).
@@ -157,7 +157,7 @@ export type EventResourceSubType =
   | "session_assignment_changed"
   | "sessions_regenerated"
   | "evaluation_status_changed"
-  // Fase 3a-1 — emitidos pelo backend para resourceType "evaluation"; `data` = resumo de andamento
+  // Emitidos pelo backend para resourceType "evaluation"; `data` = resumo de andamento
   // (sem respostas/nota). A avaliação completa só vai ao avaliador (`evaluation:updated`, room pessoal).
   | "evaluation_answers_saved"
   | "evaluation_submitted"
@@ -168,7 +168,7 @@ export type EventResourceSubType =
   // Vínculo aberto: pegou / desistiu da vaga.
   | "evaluation_claimed"
   | "evaluation_released"
-  // Fase 4a — reabrir (unlock de avaliação enviada/ausente) e descartar/restaurar da consolidação.
+  // Reabrir (unlock de avaliação enviada/ausente) e descartar/restaurar da consolidação.
   | "evaluation_reopened"
   | "evaluation_discarded"
   | "evaluation_discard_restored"

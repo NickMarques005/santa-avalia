@@ -3,8 +3,7 @@ import { FormStatus } from "@/shared/types/form/form.types";
 import { FormAssignedEvaluator } from "@/shared/types/form/form-assigned-evaluator.types";
 
 // Uma linha da listagem event-wide de FormAssignments (GET
-// /events/:eventId/form-assignments, ver progress/RDN-3H-event-sessions.md
-// §9 item 1) — junta FormAssignment + dados de exibição do Form + do
+// /events/:eventId/form-assignments) — junta FormAssignment + dados de exibição do Form + do
 // Project + a designação de sessão atual, para alimentar a sidebar de
 // designação, os banners de alerta e a checagem de conflito de drag com uma
 // única fonte de dados (evita N+1 no frontend).

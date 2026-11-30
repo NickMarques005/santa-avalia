@@ -99,7 +99,7 @@ const LIFECYCLE_FIELDS = [
   "archivedAt",
   "archivedBy",
   "archiveReason",
-  // Fase 2: prorrogação, horários reais e estado operacional mudam nas transições do agendador/manuais.
+  // Prorrogação, horários reais e estado operacional mudam nas transições do agendador/manuais.
   "extendedEndAt",
   "actualStartAt",
   "actualEndAt",

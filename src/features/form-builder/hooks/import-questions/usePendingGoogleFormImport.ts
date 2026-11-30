@@ -11,7 +11,7 @@ interface PendingGoogleImportLocationState {
 // Formulário"): a criação só manda title/description pro backend — as
 // seções já mapeadas do Google Form chegam aqui via location.state e são
 // inseridas no form recém-criado (ainda vazio) assim que ele termina de
-// carregar, reaproveitando a mesma action de import da Fase 1
+// carregar, reaproveitando a mesma action de import
 // (`importFormQuestions`), sem precisar de nenhum endpoint novo.
 export function usePendingGoogleFormImport() {
   const location = useLocation();

@@ -16,7 +16,7 @@ interface UseEventTaskBehaviorParams {
 }
 
 // GET /tasks/events não tem parâmetro de busca textual nem de relatedType
-// (RDN Tasks §6) — os dois só filtram a página já carregada (client-side),
+// — os dois só filtram a página já carregada (client-side),
 // mesma ressalva de useMyTaskBehavior/useEventTasksBehavior.
 export function useEventTaskBehavior({
   eventId,

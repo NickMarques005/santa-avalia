@@ -10,7 +10,7 @@ import type { GoogleFormImportDraftResult } from "@/shared/types/google-forms/go
 // useFormInsertion, que roda fora da árvore de queries do React Query, num
 // fluxo disparado por evento. Mesmo padrão de fetchFormByIdApi em
 // formBuilder.api.ts. O backend já devolve o form mapeado pro tipo `Form`
-// do produto (RDN "Importacao e Exportacao Google Forms" §6-A) — nenhum
+// do produto — nenhum
 // tipo de "forma bruta do Google" precisa existir no frontend.
 export async function fetchGoogleFormByIdApi(
   formId: string,

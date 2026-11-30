@@ -8,7 +8,7 @@ import ReportLogoField from "@/features/reports/components/ReportLogoField/Repor
 import { appearancePatchFromLogoValue, logoValueFromAppearance } from "@/features/reports/helpers/reportLogo.helpers";
 import { DEFAULT_REPORT_PRIMARY_COLOR } from "@/features/reports/components/GenerateReportFloatingPanel/constants/generateReportPanel.constants";
 
-// progress/RDN-reports-postevento.md §5.1 — geração restrita: avaliador sem
+// Geração restrita: avaliador sem
 // `canGenerateReports` ainda pode gerar seu próprio relatório "evaluation".
 export const SettingReportsAllowEvaluatorSelfReports: React.FC = () => {
   const { control } = useFormContext<EventSettings>();
@@ -40,7 +40,7 @@ export const SettingReportsAllowEvaluatorSelfReports: React.FC = () => {
   );
 };
 
-// progress/RDN-reports-postevento.md §7 — tema mínimo aplicado por padrão. `null` = voltar ao padrão (o PATCH do
+// Tema mínimo aplicado por padrão. `null` = voltar ao padrão (o PATCH do
 // backend faz merge: omitir a chave não limparia o valor salvo).
 export const SettingReportsPrimaryColor: React.FC = () => {
   const { control } = useFormContext<EventSettings>();

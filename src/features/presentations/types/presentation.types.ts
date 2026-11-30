@@ -192,7 +192,7 @@ export interface PresentationParticipant {
 // =================================
 
 // =================================
-// CONFIGURAÇÕES (PLANO_CONFIGURACOES_APRESENTACAO)
+// CONFIGURAÇÕES
 // =================================
 
 export interface PresentationSettings {

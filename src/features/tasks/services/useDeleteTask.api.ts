@@ -10,7 +10,7 @@ export interface DeleteTaskVars {
 }
 
 // DELETE /tasks/:id — soft-delete no backend, sem endpoint de restauração
-// hoje; do ponto de vista do frontend é irreversível (RDN Tasks §7).
+// hoje; do ponto de vista do frontend é irreversível.
 export function useDeleteTask() {
   const queryClient = useQueryClient();
 

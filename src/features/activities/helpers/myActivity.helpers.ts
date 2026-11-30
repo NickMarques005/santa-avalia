@@ -8,7 +8,7 @@ import { stripInlineMarkup } from "@shared/utils/string/inlineMarkup";
  * - user: isRead persistido por usuário
  * - event/app: usam o mesmo watermark global (lastSeenAt) — AppActivity não
  *   tem isRead próprio, é lido via ActivityLastSeen(scope:"global") igual a
- *   EventActivity (RDN Activities §3/§8).
+ *   EventActivity.
  */
 export function isMyActivityUnread(
   activity: Activity,

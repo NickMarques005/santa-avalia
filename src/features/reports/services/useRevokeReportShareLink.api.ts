@@ -8,7 +8,7 @@ export interface RevokeReportShareLinkDto {
   shareId: string;
 }
 
-// progress/RDN-reports-postevento.md §10 — DELETE /api/reports/:reportId/share/:shareId.
+// DELETE /api/reports/:reportId/share/:shareId.
 export function useRevokeReportShareLink(
   options?: UseMutationOptions<Response<null>, Error, RevokeReportShareLinkDto>
 ) {

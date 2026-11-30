@@ -47,27 +47,27 @@ export function useReportConfigDraft({ context, initial = {}, lockedType }: UseR
 
   const [type, setTypeState] = useState<ReportType>(startType);
   const [format, setFormat] = useState<ReportFormatType>(initial.format ?? "pdf");
-  // Peças vêm todas ligadas por padrão (RDN §2: opt-out): `null` = todas as do catálogo, que chega pela API.
+  // Peças vêm todas ligadas por padrão: `null` = todas as do catálogo, que chega pela API.
   const [selectedBlocks, setSelectedBlocks] = useState<string[] | null>(initial.blocks ?? null);
   const [topNChoice, setTopNState] = useState<number | null>(initial.topN ?? null);
   const [groupBy, setGroupByState] = useState<GroupByType>(initial.groupBy ?? null);
-  // Só o que o usuário sobrescreveu — o resto herda do evento (RDN §7).
+  // Só o que o usuário sobrescreveu — o resto herda do evento.
   const [appearanceOverride, setAppearanceOverride] = useState<ReportAppearance>(initial.appearance ?? {});
 
   const definition = useReportTypeDefinition(context, type);
   const blocks = useMemo(() => definition?.blocks ?? [], [definition]);
   const topNParam = blocks.find((block) => block.id === TOP_N_BLOCK_ID)?.param;
   const topN = topNChoice ?? topNParam?.default ?? 5;
-  // Só tipos com ranking de vários projetos agrupam (o backend recusa nos outros — D7.6).
+  // Só tipos com ranking de vários projetos agrupam (o backend recusa nos outros).
   const canGroupBy = definition?.hasRanking ?? false;
   const effectiveGroupBy: GroupByType = canGroupBy ? groupBy : null;
 
-  // Blocos de gráfico não existem em CSV (RDN §2/§3) — ficam desabilitados.
+  // Blocos de gráfico não existem em CSV — ficam desabilitados.
   const isBlockDisabled = useCallback((block: ReportBlockDefinition) => format === "csv" && block.chart, [format]);
 
   const availableBlocks = useMemo(() => blocks.filter((block) => !isBlockDisabled(block)), [blocks, isBlockDisabled]);
 
-  // Ordem sempre a do catálogo, nunca a de clique (RDN §2).
+  // Ordem sempre a do catálogo, nunca a de clique.
   const selectedBlockIds = useMemo(
     () => availableBlocks.filter((block) => selectedBlocks === null || selectedBlocks.includes(block.id)).map((block) => block.id),
     [availableBlocks, selectedBlocks],
@@ -150,7 +150,7 @@ export function useReportConfigDraft({ context, initial = {}, lockedType }: UseR
       blocks: selectedBlockIds,
       ...(isTopNActive && { blockParams: { [TOP_N_BLOCK_ID]: topN } }),
       ...(effectiveGroupBy && { groupBy: effectiveGroupBy }),
-      // CSV é dado bruto: aparência não se aplica (RDN §7).
+      // CSV é dado bruto: aparência não se aplica.
       ...(format !== "csv" && Object.keys(appearance).length > 0 && { appearance }),
     };
   }, [context, type, format, selectedBlockIds, isTopNActive, topN, effectiveGroupBy, appearanceOverride]);

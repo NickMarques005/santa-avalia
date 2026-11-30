@@ -12,7 +12,7 @@ interface UseMyTaskBehaviorParams {
   sortOrder: MyTaskSortOrder;
 }
 
-// GET /tasks/mine não tem parâmetro de busca textual (RDN Tasks §6) — o
+// GET /tasks/mine não tem parâmetro de busca textual — o
 // filtro/ordenação por status/prioridade/prazo é sempre server-side, mas a
 // busca por texto só filtra a página já carregada (client-side), documentado
 // aqui de propósito pra não parecer um bug se o resultado "sumir" itens de

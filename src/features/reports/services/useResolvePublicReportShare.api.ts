@@ -8,7 +8,7 @@ export interface ResolvePublicReportShareResponse {
 }
 
 // Rota pública (sem auth) — GET /reports/public/:token?format=json
-// (progress/RDN-reports-postevento.md §10). Cada resolução conta como um
+// (postevento.md §10). Cada resolução conta como um
 // acesso no magic link (`accessCount`/`maxAccesses`), por isso nunca refaz a
 // chamada sozinha: sem retry, sem refetch por foco/reconexão e sem cache reaproveitado.
 export function useResolvePublicReportShare(

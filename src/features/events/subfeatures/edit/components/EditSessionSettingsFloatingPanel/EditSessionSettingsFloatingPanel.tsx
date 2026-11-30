@@ -24,7 +24,7 @@ const SESSION_MODE_OPTIONS = [
   },
 ];
 
-// Escopo v1 (progress/RDN-3H-event-sessions.md §7): só edita
+// Escopo v1 (sessions.md §7): só edita
 // sessionMode. Só editável enquanto o evento está em rascunho (mesma trava
 // usada em todo o resto do app para "evento ainda editável").
 const EditSessionSettingsFloatingPanel: React.FC = () => {

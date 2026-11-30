@@ -4,7 +4,7 @@ import { MY_FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { FormViewLinkResponse } from "./useCreateFormViewLink.api";
 
 // POST forms/:id/view-link/regenerate — sempre gera um novo token,
-// invalidando o anterior imediatamente (RDN-3M §6). Usado quando o dono
+// invalidando o anterior imediatamente. Usado quando o dono
 // suspeita que o link vazou. Mesmo envelope de `useCreateFormViewLink`
 // (`{ data: { viewToken } }`) — precisa desembrulhar `data`.
 export function useRegenerateFormViewLink() {

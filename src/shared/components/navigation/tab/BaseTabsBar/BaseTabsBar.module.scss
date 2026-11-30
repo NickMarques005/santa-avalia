@@ -1,5 +1,5 @@
 // Raiz: wrapper que carrega fundo/borda inferior (e as variantes abaixo). Ocupa
-// o papel que antes era do .tabsContainer, então o comportamento padrão é o
+// o papel de container das abas, então o comportamento padrão é o
 // mesmo; tabbarWrapperClassName permite, por ex., esticar a borda até 100%.
 .tabsWrapper {
   display: flex;

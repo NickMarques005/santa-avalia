@@ -42,7 +42,7 @@ const BuilderTitleDescriptionCard: React.FC<
   const isItemBeingDragged = activeItem?.id === itemId;
   const isCollapsed = isContentCollapsed(itemId) || isItemBeingDragged;
 
-  // Awareness por campo (título vs. descrição) — feature nova da Fase 3.
+  // Awareness por campo (título vs. descrição).
   // O card-base (BuilderContentItemBaseCard) já publica presença em nível
   // de item via `isSelected`; aqui só enriquecemos com o campo específico
   // enquanto o usuário está de fato editando texto, revertendo pro nível

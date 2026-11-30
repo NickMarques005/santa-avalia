@@ -4,7 +4,7 @@ import { triggerFormBuilderAutoSave } from "../actions/persistence.actions";
 
 // Ações estruturais (seções/conteúdo) — pra forms `type:"event"` não
 // disparam o autosave REST em `triggerFormBuilderAutoSave`, já sincronizam
-// via Y.Doc (RDN Completo §4/§7).
+// via Y.Doc.
 const STRUCTURAL_TYPE_PREFIXES = ["section.", "content."];
 const STRUCTURAL_TYPES = new Set([
   "batch",

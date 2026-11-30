@@ -13,7 +13,7 @@ export type TemplateVisibility = "personal" | "shared" | "global";
 
 /**
  * Campos que TODO template precisa, independente do tipo de conteúdo —
- * TemplateDiscipline e FormTemplate estendem esta base (RDN de Templates,
+ * TemplateDiscipline e FormTemplate estendem esta base (
  * seção 3). isArchived/archivedAt/archivedBy vêm de WithLifecycle;
  * createdAt/updatedAt/createdBy/updatedBy vêm de WithAudit.
  */

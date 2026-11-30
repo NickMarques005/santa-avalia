@@ -1,8 +1,8 @@
 import { FormTemplate, EditFormTemplateItem } from "@/features/templates/types/template-form.types";
 
 // Shape "solto" de seção pra leitura defensiva — o contrato do frontend
-// (FormTemplate.sections: FormSection[], campo `content`) é o correto (ver
-// RDN Tarefa 3 Fase B seção 2), mas o backend hoje ainda pode responder no
+// (FormTemplate.sections: FormSection[], campo `content`) é o correto,
+// mas o backend ainda pode responder no
 // formato antigo (`questions`) até a migração de model acontecer. Calcular
 // fieldCount olhando os dois evita quebrar a contagem enquanto isso não roda.
 interface LooseFormTemplateSection {

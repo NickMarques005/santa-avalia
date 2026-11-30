@@ -15,11 +15,11 @@ export interface UseGenerateReportFormParams {
   // Modelo aplicado (template salvo ou modelo pronto): pré-carrega tipo/formato/peças/agrupar/aparência.
   // Template salvo também manda `templateId` no request (o servidor conta o uso).
   preset?: ReportPreset;
-  // RDN §5.1 — geração restrita do avaliador: só `evaluation`, sempre efêmera.
+  // Geração restrita do avaliador: só `evaluation`, sempre efêmera.
   restricted: boolean;
 }
 
-// Estado do formulário do painel de geração (RDN §8 passo 1: type, filters,
+// Estado do formulário do painel de geração (filters,
 // format, blocks, appearance, persist). Fica num hook pra a prévia, o rodapé e
 // o agendamento lerem exatamente a mesma configuração. A parte que não depende
 // da origem (tipo/formato/peças/agrupar/aparência) vem de `useReportConfigDraft`,
@@ -78,7 +78,7 @@ export function useGenerateReportForm({ origin: source, preset: requestedPreset,
   }, [draft.appearanceOverride, defaultAppearance]);
 
   // Configuração pronta pra POST /reports/generate (menos `persist`) — também
-  // é o `reportConfig` do agendamento (RDN §9).
+  // é o `reportConfig` do agendamento.
   const reportConfig = useMemo<Omit<ReportGenerateRequest, "persist">>(() => {
     const filters: ReportFilters = { [REPORT_CONTEXT_CONFIG[source.context].originKey]: source.id };
     if (origin.kind === "evaluation") filters.evaluationId = originId;
@@ -99,7 +99,7 @@ export function useGenerateReportForm({ origin: source, preset: requestedPreset,
   );
 
   // `blocks: []` = só o conteúdo mandatório (resumo, e no comparativo o ranking) — o backend
-  // distingue `[]` de "todas" desde a Fase 7, então desmarcar todas as peças é um pedido válido.
+  // distingue `[]` de "todas", então desmarcar todas as peças é um pedido válido.
   const validationMessage = useMemo<string | null>(() => {
     if (draft.isCatalogLoading) return "Carregando as opções do relatório…";
     if (origin.required && !originId) {

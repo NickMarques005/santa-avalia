@@ -11,7 +11,7 @@ export interface UseEventSettingsUpdateServiceParams {
   id: string;
 }
 
-// Serviço de update de EventSettings (RDN 1.3) — mutation + merge do cache de
+// Serviço de update de EventSettings — mutation + merge do cache de
 // detalhe (["current-my-event", id]). Sem invalidação de ["events"]: settings
 // não aparece nos cards de listagem, diferente de name/image em useEventInfoUpdateService.
 export function useEventSettingsUpdateService({ id }: UseEventSettingsUpdateServiceParams) {

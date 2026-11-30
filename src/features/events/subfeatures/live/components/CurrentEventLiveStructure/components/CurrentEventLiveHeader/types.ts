@@ -6,8 +6,8 @@ import type { LiveSessionOverview } from "@/features/events/types/event.live.ove
 export type CurrentEventLiveHeaderProps = {
   event: EventLiveData | null;
   isLoading: boolean;
-  // background animation do header — ver videos.liveEvent (RDN Evento em
-  // Andamento §3.1.2). Sem ele, o fundo cai só no gradiente animado de CSS.
+  // background animation do header — ver videos.liveEvent.
+  // Sem ele, o fundo cai só no gradiente animado de CSS.
   videoSrc?: string;
 };
 

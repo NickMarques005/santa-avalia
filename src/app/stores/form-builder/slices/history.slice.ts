@@ -18,8 +18,8 @@ import { getFormYjsConnection } from "../yjs/formYjsConnection";
 import { triggerFormBuilderAutoSave } from "../actions/persistence.actions";
 
 /**
- * Undo/redo de formulários `type: "event"` não passa por aqui — RDN
- * Completo §5: troca pra `Y.UndoManager`, escopado no `sectionsMap` do
+ * Undo/redo de formulários `type: "event"` não passa por aqui —
+ * eles usam `Y.UndoManager`, escopado no `sectionsMap` do
  * Y.Doc (ver `yjs/formYjsConnection.ts`), pra resolver nativamente "só
  * desfazer as próprias ações sem conflitar com colaborador" via
  * `trackedOrigins` por `userId`. `HistorySlice` (snapshot completo, abaixo)

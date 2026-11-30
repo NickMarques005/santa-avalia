@@ -16,9 +16,7 @@ export interface UseListEventFormAssignmentsParams {
 
 // GET events/:eventId/form-assignments — listagem event-wide (não por
 // projeto) de FormAssignments, já denormalizada com dados de exibição do
-// Form/Project e a designação de sessão atual. Endpoint novo, pedido ao
-// backend em progress/RDN-3H-event-sessions.md §9 item 1 — não existe no
-// servidor ainda. Alimenta a sidebar de designação de sessões, os banners
+// Form/Project e a designação de sessão atual. Alimenta a sidebar de designação de sessões, os banners
 // de alerta e a checagem de conflito de drag da página de Sessões.
 export function useListEventFormAssignments({
   eventId,

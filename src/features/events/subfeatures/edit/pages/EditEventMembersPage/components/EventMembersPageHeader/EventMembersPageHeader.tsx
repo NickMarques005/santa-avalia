@@ -23,7 +23,7 @@ const EventMembersPageHeader: React.FC<EventMembersPageHeaderProps> = ({
   const { currentEvent } = useCurrentEditEvent();
   const eventId = currentEvent?.event?.id ?? null;
 
-  // Presença de página (nível 1, RDN de Colaboração §3.4) — domínio "members"
+  // Presença de página (nível 1) — domínio "members"
   // é compartilhado com EditEventInvitationsPage (ver
   // MembersCollaborationContext), então quem está vendo Convites Pendentes
   // também aparece aqui.

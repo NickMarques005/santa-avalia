@@ -2,7 +2,7 @@ import { ConsolidationMethod } from "@/features/evaluations/types/evaluation.con
 
 // Só formatação/apresentação — o cálculo em si mora no service
 // (evaluationConsolidation.service.ts) e, quando o backend existir, vira
-// sempre leitura de GET .../consolidated (RDN-4 §4), nunca recalculado no
+// sempre leitura de GET .../consolidated, nunca recalculado no
 // frontend.
 export function formatConsolidationMethodLabel(method: ConsolidationMethod): string {
   return method === "weightedMean" ? "Média ponderada" : "Média simples";

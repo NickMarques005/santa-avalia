@@ -15,7 +15,6 @@ import { ConditionGroup } from "./form-question-config.types";
 //   apresentação, aparece para outras pessoas quando a visibilidade é
 //   `public`/`unlisted` (catálogo, leitura e "duplicar para os meus") e pode
 //   ser arquivado. Publicar também trava a estrutura.
-// Ver `progress/rdns/RDN - publicacao-formularios.md`.
 export type FormStatus = "draft" | "published" | "archived" | "closed";
 
 // Tipo do formulário. `presentation` = cópia usada numa apresentação (somente leitura no builder).
@@ -116,7 +115,7 @@ export interface Form extends FormStructure {
   projects?: { id: string; name: string; avatarUrl: string | null; isPublished?: boolean }[];
   // Só presente em `type:"single"` — fonte de verdade de dono usada pelo
   // backend (`assertSingleFormOwnership`); `createdBy` é só trilha de
-  // auditoria e não é confiável pra gate de propriedade (RDN-3G).
+  // auditoria e não é confiável pra gate de propriedade.
   ownerId?: string | null;
   isPublished: boolean;
   publishedBy?: FormUser;
@@ -128,8 +127,6 @@ export interface Form extends FormStructure {
   revision?: number;
   revisionState?: FormRevisionState | null;
   // Link de visualização somente-leitura — só usado quando `type:"single"`.
-  // Ver `progress/rdns/RDN - prompt-single-form-view-link.md` e
-  // `progress/RDN-3M-form-builder-backend-requests.md` §6.
   viewToken?: string | null;
 }
 

@@ -24,7 +24,7 @@ export interface FormBuilderYjsContextValue {
   // Presence de nível de documento (quem está conectado agora, com ou sem
   // foco em um campo) — ver `useFormBuilderAwareness.activeActors`.
   activeActors: CollaborationActor[];
-  // Drags remotos em andamento agora (feature nova da Fase 3) — ver
+  // Drags remotos em andamento agora — ver
   // `useFormBuilderAwareness.remoteDragging`.
   remoteDragging: FormBuilderAwarenessState[];
   setFocusedItem: (item: FormBuilderAwarenessState["focusedItem"]) => void;

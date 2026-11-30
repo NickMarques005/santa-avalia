@@ -34,5 +34,5 @@ export interface BuilderEventFolder extends EventFolderItem {
 
 // Origem de um form selecionado no painel de importação — forms "own" vêm
 // do mock local (recent/events, gap pré-existente fora de escopo); forms
-// "google" vêm do endpoint real de detalhe (RDN Google Forms §6-A).
+// "google" vêm do endpoint real de detalhe.
 export type FormSelectionOrigin = "own" | "google" | "template";

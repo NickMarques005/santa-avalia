@@ -25,8 +25,7 @@ export interface DisciplineBase {
 }
 
 // Disciplina de evento não suporta arquivamento (diferente de Template de
-// Disciplina, que legitimamente usa) — ver texto de tarefas do backend sobre
-// o bug de arquivamento indevido persistido nesse recurso.
+// Disciplina, que usa).
 export type Discipline = WithAudit<DisciplineBase>;
 
 export interface DisciplineItem {

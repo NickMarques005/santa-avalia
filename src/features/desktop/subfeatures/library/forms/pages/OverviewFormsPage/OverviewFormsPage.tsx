@@ -116,7 +116,7 @@ const OverviewFormsPage: React.FC = () => {
   // "Editados recentemente" é uma seção opcional: some da página inteira
   // (sem título, sem empty state) quando não há nenhum form editado nas
   // últimas 48h em todo o app — não é "meus formulários", então uma lista
-  // vazia é um estado normal, não um erro (RDN-3O).
+  // vazia é um estado normal, não um erro.
   const showRecentSection = !recentFormsQuery.isLoading && recentItems.length > 0;
 
   // Painel do topo (KPIs + barra de status) — forms do usuário autenticado (single

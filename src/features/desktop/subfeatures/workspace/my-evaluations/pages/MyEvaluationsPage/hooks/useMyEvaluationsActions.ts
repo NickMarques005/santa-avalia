@@ -18,7 +18,7 @@ export function useMyEvaluationsActions({
     );
   }, [filteredEvaluations]);
 
-  // Avaliador gerando o relatório das próprias avaliações (geração restrita, RDN Relatórios §5.1).
+  // Avaliador gerando o relatório das próprias avaliações (geração restrita).
   const handleGenerateReport = useGenerateReportFromEvaluations({ evaluations: filteredEvaluations, restricted: true });
 
   return { handleExportCSV, handleGenerateReport };

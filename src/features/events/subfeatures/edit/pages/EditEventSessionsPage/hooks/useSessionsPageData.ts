@@ -21,8 +21,7 @@ export interface UseSessionsPageDataParams {
 // continuam agregados por inteiro (useListAllEventFormAssignments): é o
 // "pool" de itens designáveis do evento (não uma lista de "colunas"),
 // necessário completo para a checagem de conflito de drag/move e pros
-// agrupamentos por projeto (board/sidebar), ver
-// progress/RDN-3H-event-sessions.md §6.
+// agrupamentos por projeto (board/sidebar).
 export function useSessionsPageData({ page, limit, orphaned }: UseSessionsPageDataParams) {
   const { currentEvent } = useCurrentEditEvent();
   const event = currentEvent?.event;

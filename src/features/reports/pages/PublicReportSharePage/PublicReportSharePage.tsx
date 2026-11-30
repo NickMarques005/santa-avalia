@@ -6,7 +6,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import useResolvePublicReportShare from "@/features/reports/services/useResolvePublicReportShare.api";
 
-// Destino do magic link `/relatorio/:token` (RDN Relatórios §10): resolve o
+// Destino do magic link `/relatorio/:token`: resolve o
 // token numa signed URL e dispara o download. Falha sempre com a mesma mensagem
 // genérica — o backend nunca revela se o token existiu, expirou ou foi revogado.
 const PublicReportSharePage: React.FC = () => {

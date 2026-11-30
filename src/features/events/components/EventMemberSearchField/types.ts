@@ -14,7 +14,7 @@ export interface EventMemberSearchFieldProps {
   // Quando informado, só membros cujo papel tem essa permissão efetiva no
   // evento (considerando overrides em eventRoleOverrides) aparecem como
   // resultado — ex: "canGrade" no fluxo de designar avaliadores, pra não
-  // deixar adicionar quem não tem permissão de avaliar (RDN de permissões).
+  // deixar adicionar quem não tem permissão de avaliar.
   requiredPermission?: EventPermissionKey;
   eventRoleOverrides?: EventRolePermissionsMap | null;
 }

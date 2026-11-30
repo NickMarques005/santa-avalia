@@ -86,7 +86,7 @@ export const versionsActionOption: ActionDropdownOption<FormBuilderActionType> =
 
 /**
  * Opção de link de visualização — só pra forms `type:"single"` (renderizada
- * condicionalmente, ver `progress/rdns/RDN - prompt-single-form-view-link.md`).
+ * condicionalmente).
  */
 export const shareLinkActionOption: ActionDropdownOption<FormBuilderActionType> = {
   value: "share-link",

@@ -6,12 +6,12 @@ export type ErrorCode =
   | "NOT_ORGANIZER"
   | "INSUFFICIENT_EVENT_PERMISSION"
   | "ACCOUNT_INACTIVE"
-  // Fluxo de publicação do evento (Fase 1)
+  // Fluxo de publicação do evento
   | "EVENT_NOT_READY"
   | "EVENT_HAS_EVALUATIONS"
   | "EVENT_ARCHIVED"
   | "EVENT_SCHEDULE_FAILED"
-  // Evento em andamento (Fase 2/3) — encerrar com avaliações abertas exige confirmação (resumo em `error.data`);
+  // Evento em andamento — encerrar com avaliações abertas exige confirmação (resumo em `error.data`);
   // autosave/submit de avaliação depois que o evento acabou (encerrado/cancelado).
   | "EVENT_HAS_PENDING_EVALUATIONS"
   | "EVENT_ALREADY_FINISHED"
@@ -19,7 +19,7 @@ export type ErrorCode =
   // (`error.data.count`); colar quando a sessão de origem foi removida no meio do caminho.
   | "SESSION_HAS_ASSIGNMENTS"
   | "SESSION_SOURCE_NOT_FOUND"
-  // Avaliações (Fase 4): por que autosave/submit/gestão foram recusados. Os 409 de edição fecham a página em somente-leitura.
+  // Avaliações: por que autosave/submit/gestão foram recusados. Os 409 de edição fecham a página em somente-leitura.
   | "EVALUATION_NOT_EDITABLE"
   | "EVALUATION_DISCARDED"
   | "EVALUATION_LOCKED"

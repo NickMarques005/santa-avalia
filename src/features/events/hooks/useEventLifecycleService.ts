@@ -16,9 +16,9 @@ export interface UseEventLifecycleServiceParams {
   id: string;
 }
 
-// Serviço de gestão do evento (RDN 1.2) — duplicar/arquivar/desarquivar/excluir.
+// Serviço de gestão do evento — duplicar/arquivar/desarquivar/excluir.
 // Cada operação decide o que fazer com o cache de detalhe conforme o shape
-// da própria resposta (ver RDN): archive/unarchive mergeiam campos de
+// da própria resposta: archive/unarchive mergeiam campos de
 // lifecycle no envelope existente; duplicate não mexe no cache de detalhe
 // (é outro evento — só invalida listagens); delete remove o cache inteiro.
 export function useEventLifecycleService({ id }: UseEventLifecycleServiceParams) {

@@ -18,7 +18,7 @@ interface UseFormTemplateActionsParams {
 
 // Handler único de ações de FormTemplates — mesmo padrão de
 // useDisciplineTemplateActions, com duplicate/export a mais (próprios de
-// form template) e "view" navegando pra rota de detalhe (F7) em vez de
+// form template) e "view" navegando pra rota de detalhe em vez de
 // abrir sidebar, já que aqui há conteúdo (sections) que vale a pena
 // visualizar de verdade, diferente de disciplina.
 //

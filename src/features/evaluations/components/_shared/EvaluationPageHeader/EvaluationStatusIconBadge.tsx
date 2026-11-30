@@ -9,9 +9,8 @@ interface EvaluationStatusIconBadgeProps {
   status: EvaluationStatus;
 }
 
-// Badge circular sobreposto ao canto da ilustração — substitui o
-// ResourceStatusBadge que antes ficava solto no header (agora só disponível
-// dentro do EvaluationStatusPopover).
+// Badge circular sobreposto ao canto da ilustração. O ResourceStatusBadge
+// completo só aparece dentro do EvaluationStatusPopover.
 const EvaluationStatusIconBadge: React.FC<EvaluationStatusIconBadgeProps> = ({
   status,
 }) => {

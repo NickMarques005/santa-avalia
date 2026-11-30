@@ -21,8 +21,8 @@ export function useDisciplineTemplateActions() {
   const [addToEventTarget, setAddToEventTarget] =
     useState<TemplateDiscipline | null>(null);
 
-  // Idem, pro sidebar de "Ver Detalhes" (Fase 4) e "Editar" (Fase 5) do
-  // plano de templates — ainda não têm painel próprio nesta fase.
+  // Idem, pro sidebar de "Ver Detalhes" e "Editar" de
+  // templates — ainda não têm painel próprio.
   const [viewTarget, setViewTarget] = useState<TemplateDiscipline | null>(null);
   const [editTarget, setEditTarget] = useState<TemplateDiscipline | null>(null);
 

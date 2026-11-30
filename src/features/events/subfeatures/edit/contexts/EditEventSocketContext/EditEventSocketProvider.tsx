@@ -188,7 +188,7 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
           // `completed` depois de congelar): listas, ranking e consolidação são refeitos, com o debounce de sempre.
           // Retirar o cancelamento apaga avaliações/resultados: idem.
           if (payload.subType === "closed" || payload.subType === "reopened") scheduleEvaluationsRefresh(true);
-          // Publicar/retirar os resultados (Fase 6) muda o selo do ranking e libera/bloqueia descartar avaliações.
+          // Publicar/retirar os resultados muda o selo do ranking e libera/bloqueia descartar avaliações.
           if (payload.subType === "results_published" || payload.subType === "results_unpublished") {
             scheduleEvaluationsRefresh(true);
           }
@@ -223,7 +223,7 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
           // Sem toast pra terceiros aqui de propósito — o autor já recebe
           // confirmação direto no onSuccess da própria mutation (ResourceToast),
           // e o aviso pra colaboradores vira registro no Activity Feed, não
-          // interrupção (ver progress/rdns/RDN - TOASTS DE COLABORACAO E
+          // interrupção (TOASTS DE COLABORACAO E
           // ATIVIDADES DE EVENTO.md).
           break;
         }
@@ -333,7 +333,7 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
             case "task":
               // Tasks são listas paginadas — mesmo padrão de invalidação
               // acima, sem merge de cache. scope:"personal" nunca emite aqui
-              // (sem room por usuário, ver RDN Tasks §11) — só event/project.
+              // (sem room por usuário) — só event/project.
               queryClient.invalidateQueries({
                 queryKey: ["tasks", "events"],
               });
@@ -355,8 +355,7 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
               // sessions_regenerated) afetam tanto a lista de sessões
               // quanto currentSessionId da listagem event-wide de
               // FormAssignments — invalidar as duas árvores é mais simples
-              // e correto do que tentar granularidade por subType (RDN —
-              // ver progress/RDN-3H-event-sessions.md).
+              // e correto do que tentar granularidade por subType.
               queryClient.invalidateQueries({
                 queryKey: ["events", eventId, "sessions"],
               });

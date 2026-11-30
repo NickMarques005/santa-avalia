@@ -5,7 +5,7 @@ import type {
   TaskRelated,
 } from "@/features/tasks/types/task.types";
 
-// POST /tasks — corpo por escopo (RDN Tasks §6). scope decide o resto dos
+// POST /tasks — corpo por escopo. scope decide o resto dos
 // campos exigidos: eventId é sempre obrigatório em "event"/"project", e
 // projectId só existe em "project". dueDate é sempre ISO 8601 completo ou
 // null.

@@ -14,7 +14,7 @@ export type ProjectPublishAssignment = Pick<
 >;
 
 // Replica client-side as 3 regras reais de publishProjectService no
-// backend (ver RDN de Projetos seção 2) — só pra UX (tooltip/desabilitar
+// backend — só pra UX (tooltip/desabilitar
 // botão), nunca fonte de verdade: o servidor valida de novo e o erro real
 // sempre aparece via toast em caso de 4xx.
 export function computeProjectPublishReadiness(

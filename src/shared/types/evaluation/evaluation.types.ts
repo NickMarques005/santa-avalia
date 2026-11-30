@@ -29,7 +29,7 @@ export interface EvaluationAnswer {
     sectionId: string;
     questionType: FormQuestionType;
     answer: QuestionResponseValue; // era string | string[] | number — não cobria grid/boolean
-    scoringData?: QuestionScoringData; // rubrica/pontuação manual selecionada pelo avaliador (RDN-4 §2.1.1)
+    scoringData?: QuestionScoringData; // rubrica/pontuação manual selecionada pelo avaliador
     notes?: string;
 }
 
@@ -41,7 +41,7 @@ export type EvaluationGradeSource = "calculated" | "manual";
 
 export interface Evaluation {
     id: string;
-    contextType: EvaluationContextType; // discrimina Evento vs Apresentação (RDN-4 §2.1)
+    contextType: EvaluationContextType; // discrimina Evento vs Apresentação
     formId: string;
     projectId: string; // Project (evento) OU PresentationProject
     formAssignmentId: string; // FormAssignment (evento) OU PresentationFormAssignment

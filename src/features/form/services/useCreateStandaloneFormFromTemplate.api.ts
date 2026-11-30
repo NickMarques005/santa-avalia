@@ -12,7 +12,7 @@ export interface CreateStandaloneFormFromTemplateVars {
 
 // POST forms/from-template/:templateId — copia o template como snapshot
 // independente; editar o template depois não afeta o form já criado.
-// Endpoint já existente no backend (form.routes.ts), RDN-3G
+// Endpoint do backend: form.routes.ts.
 // Backend responde envelopado (`{ data, message, type }`) — ver nota em
 // useCreateStandaloneForm.api.ts.
 export function useCreateStandaloneFormFromTemplate() {

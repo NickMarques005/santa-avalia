@@ -18,8 +18,7 @@ export interface UseListEventDisciplinesParams {
   academicResponsible?: DisciplineAcademicResponsibleFilterValue;
   sort?: DisciplineSortValue;
   // Busca compacta por ids específicos (ex: disciplinas vinculadas a um
-  // projeto) — backend ignora paginação normal quando presente, ver
-  // progress/RDN-3D-linked-resources-compact-endpoints.md §2.
+  // projeto) — backend ignora paginação normal quando presente.
   ids?: string[];
   enabled?: boolean;
 }

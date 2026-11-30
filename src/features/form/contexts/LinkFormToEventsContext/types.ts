@@ -5,7 +5,7 @@ import React from "react";
 // do fluxo de criação (EditEventCreateFormContext "own" mode, que cria o
 // vínculo já na hora de criar/escolher o form dentro do evento) — aqui o
 // form já existe e o usuário escolhe depois a quais eventos vinculá-lo
-// (RDN-3G).
+//.
 export interface LinkFormToEventsContextValue {
   isOpen: boolean;
   formId: string | null;

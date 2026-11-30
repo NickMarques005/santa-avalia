@@ -6,8 +6,8 @@ import styles from "./SessionsAlertBanners.module.scss";
 import { SessionsAlertBannersProps } from "./types";
 
 // 3 banners, todos derivados de dados já buscados pela página
-// (useSessionsPageData) — sem endpoint agregado novo, justificado em
-// progress/RDN-3H-event-sessions.md §6 (a contagem de desatualizadas vem de
+// (useSessionsPageData) — sem endpoint agregado novo
+// (a contagem de desatualizadas vem de
 // `meta.counts` da própria listagem). O segundo é suprimido em sessionMode
 // "free" (designação é opcional/decorativa nesse modo). O terceiro fica
 // visível enquanto o filtro "só desatualizadas" está ligado, para dar o

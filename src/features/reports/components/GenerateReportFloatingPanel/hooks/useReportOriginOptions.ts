@@ -27,7 +27,7 @@ const ORIGIN_OPTIONS_LIMIT = 100;
 export interface UseReportOriginOptionsParams {
   origin: Pick<ReportOriginSource, "context" | "id">;
   type: ReportType;
-  // RDN §5.1 — geração restrita do avaliador: a origem `evaluation` vem só das
+  // Geração restrita do avaliador: a origem `evaluation` vem só das
   // próprias avaliações (`/evaluations/mine`), não da visão de gestão.
   restricted?: boolean;
   // Termo já com debounce.
@@ -158,7 +158,7 @@ function usePresentationOriginSource(presentationId: string | undefined, kind: R
   }, [kind, term, projectsQuery.data, projectsQuery.isLoading, projectsQuery.isError, detailQuery.data, detailQuery.isLoading, detailQuery.isError, resultsQuery.data, resultsQuery.isLoading, resultsQuery.isError]);
 }
 
-// Opções do "Filtro de origem" (passo 2) por tipo de relatório — RDN §2: projeto, avaliação ou disciplina (opcional)
+// Opções do "Filtro de origem" (passo 2) por tipo de relatório: projeto, avaliação ou disciplina (opcional)
 // da origem; os tipos que cobrem a origem inteira não escolhem nada. Cada contexto busca nas suas próprias listas.
 export function useReportOriginOptions({ origin, type, restricted = false, search }: UseReportOriginOptionsParams): UseReportOriginOptionsResult {
   const term = search?.trim() || undefined;

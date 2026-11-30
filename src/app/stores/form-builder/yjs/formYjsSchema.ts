@@ -3,9 +3,7 @@ import type { FormSection } from "@/shared/types/form/form.types";
 import type { FormContent } from "@/shared/types/form/form-content.types";
 
 /**
- * Estrutura do formulário dentro do Y.Doc — ver
- * `progress/rdns/RDN - Form Builder Completo.md` §1/§5 e
- * `progress/rdns/RDN_-_COLABORACAO_TEMPO_REAL_FORM_BUILDER.md`.
+ * Estrutura do formulário dentro do Y.Doc.
  *
  * Seções e conteúdo são `Y.Map<id, Y.Map<campos>>` (não `Y.Array`).
  * `Y.Array.delete()` tombstona o item — não é possível reinserir a mesma

@@ -15,7 +15,7 @@ interface UseEventTasksBehaviorParams {
   sortOrder: EventTasksSortOrder;
 }
 
-// GET /tasks/events não tem parâmetro de busca textual (RDN Tasks §6) — só
+// GET /tasks/events não tem parâmetro de busca textual — só
 // filtra a página já carregada (client-side), mesmo padrão/ressalva de
 // useMyTaskBehavior.
 export function useEventTasksBehavior({

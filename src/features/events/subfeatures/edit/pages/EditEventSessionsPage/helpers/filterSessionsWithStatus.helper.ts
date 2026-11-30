@@ -9,7 +9,7 @@ export interface FilterSessionsParams {
   period?: EventPeriod | null;
 }
 
-// Fase 1 (client-side) — filtra só o que já está carregado na página atual
+// Filtro client-side — filtra só o que já está carregado na página atual
 // (ver useSessionsFilterControls.ts).
 export function filterSessionsWithStatus(
   items: SessionWithStatus[],

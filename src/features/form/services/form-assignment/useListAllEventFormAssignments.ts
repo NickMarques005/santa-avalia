@@ -13,7 +13,7 @@ const PAGE_LIMIT = 100;
 // memória de uma vez — é o "pool" de itens designáveis do evento, não uma
 // lista de "colunas" (diferente das sessões, que são paginadas de verdade
 // em useListEventSessions.api.ts). Volume pequeno por evento, mesmo
-// raciocínio de progress/RDN-3H-event-sessions.md §6.
+// raciocínio de useListEventSessions.
 async function fetchAllEventFormAssignments(
   eventId: string,
 ): Promise<SessionFormAssignmentItem[]> {

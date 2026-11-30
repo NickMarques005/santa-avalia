@@ -14,11 +14,11 @@ export interface LiveEventCountdownResult extends EventCountdownResult {
   progress: number;
 }
 
-// RDN Evento em Andamento §3.1 — o timer do header é sempre "tempo restante
+// O timer do header é sempre "tempo restante
 // até o fim" (mode: "untilEnd"), nunca "até começar" (esse é o preview de
 // upcoming, fora do escopo do modo live).
 export function useLiveEventCountdown(event: EventLiveData | null): LiveEventCountdownResult {
-  // O fim que vale considera a prorrogação (Fase 2): estender o evento reinicia o "tempo restante".
+  // O fim que vale considera a prorrogação: estender o evento reinicia o "tempo restante".
   const scheduledEndAt = getScheduledEndAt(event);
   const result = useEventCountdown(null, scheduledEndAt);
 

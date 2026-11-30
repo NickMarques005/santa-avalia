@@ -9,7 +9,7 @@ export interface PublishEventResultsVars {
   id: string;
 }
 
-// Libera os resultados do evento encerrado ao público/participantes (Fase 6); `data` = evento atualizado.
+// Libera os resultados do evento encerrado ao público/participantes; `data` = evento atualizado.
 // 409 com `code`: EVENT_NOT_COMPLETED · RESULTS_NOT_FROZEN · RESULTS_ALREADY_PUBLISHED · NO_RESULTS_TO_PUBLISH · EVENT_ARCHIVED.
 type Data = Response<AcademicEvent>;
 

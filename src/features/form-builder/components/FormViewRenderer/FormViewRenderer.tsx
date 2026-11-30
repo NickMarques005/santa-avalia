@@ -22,13 +22,13 @@ interface FormViewRendererProps {
 /**
  * Visualização somente-leitura da estrutura de um form — seções, perguntas
  * e configuração, sem preenchimento nem submissão possível em nenhuma
- * hipótese (ver `progress/rdns/RDN - prompt-single-form-view-link.md`).
+ * hipótese.
  *
  * Reaproveita `FormResponseRenderer` no mesmo modo estático já usado por
  * `FormSnapshotRenderTarget` (sem `ResponseFormProviderGroup`, sem
  * autosave/scoring/navegação/store) — não `FormPreviewStructure`, que é o
  * fluxo interativo de preenchimento e permitiria enviar respostas através
- * do link, o que o RDN proíbe explicitamente.
+ * do link, o que a regra do link de visualização proíbe.
  *
  * Só o conteúdo — ações e navegação ficam no header da página
  * (`FormViewHeader` em FormViewByTokenPage, `FormTemplateViewHeader` em

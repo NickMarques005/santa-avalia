@@ -38,7 +38,6 @@ interface EventEditHeaderMoreActionsPermissions {
 // "Duplicar evento" exige canDuplicate (organizador ou canEditEvent —
 // mesma regra do card em EditEventManagementPage). "Sair do evento" não
 // depende de nenhuma permissão de gestão — qualquer membro pode sair.
-// "Exportar dados" saiu: era um stub sem ação (ver PLANO_CONFIGURACOES_EVENTO).
 export function getEventEditHeaderMoreActions({
   canDuplicate,
   canReopen = false,

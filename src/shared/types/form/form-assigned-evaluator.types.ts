@@ -20,7 +20,7 @@ export interface FormAssignedEvaluator {
   // Peso desse avaliador na consolidação de notas entre avaliadores
   // (ConsolidationMethod "weightedMean"). Não confundir com
   // FormAssignment.relativeWeight, que é o peso do vínculo form×projeto,
-  // não do avaliador dentro do vínculo (RDN-4 §2.2).
+  // não do avaliador dentro do vínculo.
   consolidationWeight?: number;
 
   // Avaliador externo (magic link): linha extra do live, fora dos avaliadores configurados — sem perfil/avatar/horário.

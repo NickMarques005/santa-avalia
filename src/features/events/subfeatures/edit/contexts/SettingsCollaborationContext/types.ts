@@ -7,7 +7,7 @@ import type { SettingsViewType } from "@/features/events/subfeatures/edit/types/
 
 // Único TargetType do domínio "settings": cada seção do formulário
 // (Exibição, Avaliação, Cargos...) é o "objeto" de colaboração — não há
-// campo individual anunciado (RDN §1/§4: EventSettings é salvo como um único
+// campo individual anunciado (EventSettings é salvo como um único
 // PATCH via SettingsSaveFooter, não campo a campo como Sessões, então
 // indicador por campo em dezenas de controles seria ruído, não sinal).
 export type SettingsTargetType = "settings-section";

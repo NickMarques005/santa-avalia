@@ -88,8 +88,7 @@ const EditEventSessionsPage: React.FC = () => {
   const { searchControls, statusFilterControls, isFilterActive } =
     useSessionsFilterControls();
 
-  // Fase 1 (client-side, restrito à página atual) — ver
-  // hooks/useSessionsFilterControls.ts e progress/RDN-3K-*.md item 1.
+  // Filtro client-side, restrito à página atual — ver hooks/useSessionsFilterControls.ts.
   const filteredSessionsWithStatus = useMemo(
     () =>
       filterSessionsWithStatus(sessionsWithStatus, {
@@ -110,8 +109,7 @@ const EditEventSessionsPage: React.FC = () => {
   );
 
   // Contagens por status calculadas só sobre a página atual (12 sessões) —
-  // limitação real até o backend entregar contagens agregadas (ver
-  // progress/RDN-3K-sessions-page-redesign-backend-sync.md item 2).
+  // limitação real até o backend entregar contagens agregadas.
   const statusCounts = useMemo(() => {
     const counts = { upcoming: 0, ongoing: 0, ended: 0 };
     sessionsWithStatus.forEach(({ status }) => {

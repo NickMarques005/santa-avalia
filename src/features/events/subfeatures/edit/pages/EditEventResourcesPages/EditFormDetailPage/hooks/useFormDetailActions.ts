@@ -19,7 +19,7 @@ export interface UseFormDetailActionsParams {
   onDeleted: () => void;
 }
 
-// Regra de transição de status do backend (RDN Tarefa 3 Fase B seção 1):
+// Regra de transição de status do backend:
 // publish exige draft→published; archive exige draft/published→archived; restore
 // exige archived→draft; unpublish (POST .../unpublish) exige published→draft
 // — mesmo par publish/unpublish de Projetos (ver useProjectPublicationActions),

@@ -17,7 +17,7 @@ export interface ReportEvaluationOrigin {
 
 export interface UseListReportEvaluationOriginsParams {
   eventId: string;
-  // Modo restrito do avaliador (RDN Relatórios §5.1): só as próprias
+  // Modo restrito do avaliador: só as próprias
   // avaliações (`/evaluations/mine`). Fora dele, a visão de gestão do evento.
   restricted: boolean;
   // Busca no servidor (nome do projeto; na gestão, também do avaliador) — para eventos com mais avaliações que `limit`.

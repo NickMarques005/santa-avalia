@@ -18,7 +18,7 @@ import { DisciplineItem } from "@/shared/types/discipline/discipline.types";
 export type OccurrenceTemporalState = "ended" | "active" | "future";
 
 // Avaliação no live é RESUMO: andamento (status/lock/datas), nunca respostas, comentário ou nota — nem para o
-// organizador (privacidade do autosave, Fase 3a-1). O tipo `Evaluation` completo só existe na tela do avaliador.
+// organizador (privacidade do autosave). O tipo `Evaluation` completo só existe na tela do avaliador.
 export interface LiveEvaluationSummary {
   id: string;
   contextType: Evaluation["contextType"];

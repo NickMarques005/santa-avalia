@@ -24,7 +24,7 @@ interface UseOverviewFormActionsOptions {
 
 // Alvo mínimo de navegação — cobre tanto FormOverviewItem (grid) quanto
 // RecentFormItemData (slider "Editados recentemente"), que não carrega o
-// item completo, só o suficiente pra abrir (RDN-3G)
+// item completo, só o suficiente pra abrir
 interface OpenableFormTarget {
   id: string;
 }
@@ -46,7 +46,7 @@ export function useOverviewFormActions({
   // "Todos" mistura forms `single` de outros donos (só público+publicado,
   // ver listMyFormsService) com os próprios — ações de edição (editar/
   // duplicar/vincular/arquivar/excluir) só fazem sentido pro dono, então o
-  // menu some por completo pra quem não é (RDN-3G). Abrir o card ainda
+  // menu some por completo pra quem não é. Abrir o card ainda
   // funciona: a rota do Form Builder já resolve pro modo somente-leitura
   // sozinha (CurrentFormAccessGate), com as próprias ações de "não-dono".
   // Forms `type:"event"` não têm "dono" individual — permissão já é
@@ -66,7 +66,7 @@ export function useOverviewFormActions({
 
   // Um form da listagem não tem "lugar próprio" pra abrir — a única forma
   // de trabalhar nele é pelo Form Builder, então clicar no card/linha
-  // sempre navega pra lá (RDN-3G).
+  // sempre navega pra lá.
   const openItem = useCallback(
     (item: OpenableFormTarget) => {
       navigateToBuildFormRoot(item.id);

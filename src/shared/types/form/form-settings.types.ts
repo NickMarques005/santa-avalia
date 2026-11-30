@@ -113,7 +113,7 @@ export interface FormEvaluationSettings {
  * - "unlisted": qualquer pessoa com o link acessa em modo visualização, mas
  *   não aparece listado em "Todos".
  * - "public": acessa em modo visualização e aparece listado em "Todos".
- * Em todos os casos, editar continua restrito ao dono (RDN-3G).
+ * Em todos os casos, editar continua restrito ao dono.
  */
 export type FormVisibility = "public" | "private" | "unlisted";
 

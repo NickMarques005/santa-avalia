@@ -15,7 +15,7 @@ export interface UseGoogleFormsAuthenticationResult {
 }
 
 // Popup OAuth próprio (Google Identity Services), nunca reaproveitando o
-// login do app (RDN "Importacao e Exportacao Google Forms", decisão 4).
+// login do app (decisão 4).
 // Token de curta duração, uso pontual, nunca persistido (decisão 5) — só
 // vive em useState, nada de localStorage/sessionStorage.
 //

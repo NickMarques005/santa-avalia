@@ -17,7 +17,7 @@ interface EditEventInvitationsTableColumnsParams {
   // Evento terminado: aceitar e reenviar ficam de fora (o backend também recusa); recusar e cancelar seguem.
   locked?: boolean;
   // Presença de objeto (opcional) — quem mais está com o menu de ações desta
-  // linha aberto agora, indexado por invitationId (ver RDN §4: indicador,
+  // linha aberto agora, indexado por invitationId (
   // nunca lock).
   entriesByTarget?: Map<string, MembersCollaborationEntry[]>;
   onActionsOpenChange?: (invitationId: string, open: boolean) => void;

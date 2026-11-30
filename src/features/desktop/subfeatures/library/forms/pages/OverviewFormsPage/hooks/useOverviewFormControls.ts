@@ -29,7 +29,7 @@ interface UseOverviewFormControlsOptions {
 
 // Não filtra/ordena mais client-side — só compõe o estado de UI dos
 // controles e devolve os query params que useMyFormsService precisa (busca/
-// ordenação viram parâmetros de servidor, RDN-3G). A aba (público/meus/
+// ordenação viram parâmetros de servidor). A aba (público/meus/
 // projetos) vem da rota, não de um filtro — `tab` é undefined em URL inválida.
 export function useOverviewFormControls(options: UseOverviewFormControlsOptions = {}) {
   const {

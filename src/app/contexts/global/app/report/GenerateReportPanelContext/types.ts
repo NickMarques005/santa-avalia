@@ -6,7 +6,7 @@ import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
 export interface GenerateReportPanelPayload {
   origin: ReportOriginSource;
   preset?: ReportPreset;
-  // Geração restrita do avaliador (RDN §5.1): só `evaluation`, sempre efêmera, sem agendar nem compartilhar.
+  // Geração restrita do avaliador: só `evaluation`, sempre efêmera, sem agendar nem compartilhar.
   restricted?: boolean;
 }
 

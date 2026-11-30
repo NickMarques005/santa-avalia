@@ -9,8 +9,7 @@ export interface UnpublishEventProjectVars {
 }
 
 // POST events/:eventId/projects/:id/unpublish — bloqueado com 409 se há
-// Evaluation completed vinculada (hoje sempre 0 na prática, ver RDN de
-// backend seção 4) — nesse caso usar useEmergencyUnpublishEventProject.
+// Evaluation completed vinculada — nesse caso usar useEmergencyUnpublishEventProject.
 export function useUnpublishEventProject() {
   const queryClient = useQueryClient();
 

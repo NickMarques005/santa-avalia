@@ -14,7 +14,7 @@ export interface EventProgressSocketPayload {
   at: string;
 }
 
-// `data` do `event:update` com `resourceType: "evaluation"` (Fase 3a-1): só andamento — nunca respostas,
+// `data` do `event:update` com `resourceType: "evaluation"`: só andamento — nunca respostas,
 // comentário ou nota. Em ações em lote (no_show) pode vir uma lista.
 export interface EvaluationProgressSocketSummary {
   evaluationId: string;

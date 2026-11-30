@@ -63,7 +63,7 @@ const MembersTableSection: React.FC<MembersTableSectionProps> = ({
   organizerCount,
 }) => {
   // Presença de objeto (opcional) — quem mais está com o menu de ações desta
-  // linha aberto agora (ver RDN §4: indicador, nunca lock).
+  // linha aberto agora (nunca lock).
   const { entriesByTarget, announceStart, announceStop } = useMembersCollaboration();
 
   const columns = React.useMemo(

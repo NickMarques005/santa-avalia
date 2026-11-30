@@ -58,7 +58,7 @@ export const createPersistenceActions: StateCreator<
 
     // Estrutura (sections/content) só entra no PATCH REST para forms
     // `type:"single"` — em `type:"event"` ela já autosalva via o Y.Doc
-    // (RDN Completo §4/§7), este PATCH cobre só title/description/header/
+    //, este PATCH cobre só title/description/header/
     // settings/scoring/theme.
     // `formSnapshot` só entra no payload quando mudou desde o último save
     // confirmado — reenviá-lo em todo autosave (título, descrição, etc.)
@@ -137,9 +137,8 @@ export const createPersistenceActions: StateCreator<
         // depois que o backend move uma imagem de `temp/` pra definitivo, o
         // `imageId` muda no banco, e sem isto o frontend continuaria
         // reenviando o `imageId` de `temp/` antigo em todo autosave
-        // seguinte (mesma classe de bug que já causou 500 "Resource not
-        // found" com `formSnapshot`, corrigido lá com o guard
-        // `lastSyncedFormSnapshot` acima).
+        // seguinte (mesmo problema que o guard
+        // `lastSyncedFormSnapshot` acima evita para o `formSnapshot`).
         //
         // Só absorve `header`/`sections` se nada mudou localmente desde que
         // este payload foi enviado (comparação com o que foi de fato
@@ -386,8 +385,8 @@ function scheduleCheckpoint(store: FormBuilderStore): void {
  * precisar importar o hook da store aqui (evitaria import circular).
  *
  * `isStructuralChange`: seções/conteúdo, pra forms `type:"event"`, não
- * disparam este autosave REST — já sincronizam via Y.Doc (RDN Completo
- * §4/§7). Pra `type:"single"`, disparam normalmente (não tem Yjs cobrindo
+ * disparam este autosave REST — já sincronizam via Y.Doc.
+ * Pra `type:"single"`, disparam normalmente (não tem Yjs cobrindo
  * nada). O checkpoint automático (`scheduleCheckpoint`) roda ANTES desse
  * early-return — precisa cobrir os dois tipos, inclusive edição estrutural
  * pura de `event` (que nunca chega no PATCH REST abaixo).

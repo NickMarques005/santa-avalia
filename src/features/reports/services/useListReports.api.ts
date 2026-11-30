@@ -16,12 +16,11 @@ export interface UseListReportsParams {
   enabled?: boolean;
 }
 
-// Lista relatórios persistidos (progress/RDN-reports-postevento.md §12 — GET /api/reports).
+// Lista relatórios persistidos (postevento.md §12 — GET /api/reports).
 //
-// Verificado contra o backend real (progress/PROGRESS.md §25): `GET /reports`
+// `GET /reports`
 // devolve `ReportItem[]` completo (documento formatado por `fmt()`, id-keyed),
-// não a `CompactReportView` mais enxuta que a RDN original propunha —
-// `CompactReportView` nunca foi implementada no backend (dead code lá), não
+// não uma `CompactReportView` — não
 // usar como tipo de retorno daqui. Envelope confirmado: `data` = array,
 // `meta = {total,page,limit,totalPages}` — bate com `PaginatedResult`.
 export function useListReports({

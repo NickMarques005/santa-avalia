@@ -44,8 +44,8 @@ export function useEventProjectControls(eventId: string | null) {
     // valor selecionado no dropdown (ficava travado em "recent"). "nameAsc"
     // (não "name_asc") pra bater com mapProjectSortToDatabase no backend
     // (ver src/domains/projects/repositories/project.repository.ts) — "grade"
-    // ainda não tem case lá (cai no sort default), depende da Tarefa 4
-    // (Avaliações/avgGrade), ver progress/RDN-3C.
+    // ainda não tem case lá (cai no sort default), depende do backend
+    // expor avgGrade nas avaliações.
     allowedValues: ["recent", "nameAsc", "grade"],
   });
 

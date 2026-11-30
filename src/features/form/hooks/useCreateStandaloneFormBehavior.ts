@@ -33,7 +33,7 @@ export interface UseCreateStandaloneFormBehaviorParams {
 }
 
 // Espelha useCreateEventFormBehavior, sem eventId: cria form avulso
-// type:"single" (painel global "Criar Formulário", RDN-3G)
+// type:"single" (painel global "Criar Formulário")
 export function useCreateStandaloneFormBehavior({
   initialMode = "blank",
   onDone,

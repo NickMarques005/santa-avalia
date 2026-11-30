@@ -63,7 +63,7 @@ const EventEditSettingsInnerContent: React.FC<EventEditSettingsInnerContentProps
 
   // Sinaliza qual seção está aberta agora, pro badge de outros usuários em
   // SettingsGroupSection — nunca na tela de grupos em si (não é uma seção
-  // editável) nem durante busca (RDN §3.4/§4: indicador, nunca lock).
+  // editável) nem durante busca (nunca lock).
   const { announceSectionStart, announceSectionStop } = useSettingsCollaboration();
   useEffect(() => {
     if (currentView === SETTINGS_VIEWS.GROUPS) return;

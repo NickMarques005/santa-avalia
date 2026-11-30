@@ -68,8 +68,7 @@ const BuilderContentItemBaseCard = <
     });
 
   // Awareness (Yjs) cobre os 4 tipos de card do canvas (question, image,
-  // title-description e section) — schema estendido na Fase 3 (ver
-  // `progress/PLANO-fase3-form-builder.md`). `itemType` já é um
+  // title-description e section). `itemType` já é um
   // `FormBuilderTargetType` válido pros 3 tipos tratados aqui (section usa
   // seu próprio wiring em `BuilderSectionCard`).
   const { entriesByObject: awarenessEntries, setFocusedItem, remoteDragging } =
@@ -81,8 +80,8 @@ const BuilderContentItemBaseCard = <
 
   // Dimming remoto: alguém mais está arrastando este item agora — seja
   // diretamente (drag do próprio item) ou porque a SEÇÃO inteira dele está
-  // sendo arrastada (feature nova da Fase 3 — indicador visual, nunca
-  // lock, mesma filosofia do RDN).
+  // sendo arrastada (indicador visual, nunca
+  // lock).
   const isBeingDraggedRemotely = remoteDragging.some(
     (state) =>
       state.dragging?.items.some((previewItem) => previewItem.id === itemId) ||

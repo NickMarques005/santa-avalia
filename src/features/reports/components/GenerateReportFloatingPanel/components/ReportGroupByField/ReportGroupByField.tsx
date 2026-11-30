@@ -7,7 +7,7 @@ interface ReportGroupByFieldProps {
   onChange: (checked: boolean) => void;
 }
 
-// Só event/comparative têm ranking de vários projetos; o backend recusa agrupamento nos demais (D7.6).
+// Só event/comparative têm ranking de vários projetos; o backend recusa agrupamento nos demais.
 const ReportGroupByField: React.FC<ReportGroupByFieldProps> = ({ checked, onChange }) => (
   <CheckboxRow
     id="report-group-by-discipline"

@@ -1,7 +1,6 @@
 // useFormBuilderOverviewBehavior.ts — composição de queries (stats + drafts
 // + templates) consumida pela FormBuilderOverviewPage. Ações imperativas
 // (navegar, criar, remover) ficam em useFormBuilderOverviewActions.ts
-// (RDN-3G)
 import { useMemo } from "react";
 import { useFormBuilderStats } from "@/features/form-builder/pages/FormBuilderOverviewPage/services/useFormBuilderStats.api";
 import { useMyFormsService } from "@/features/form/hooks/useMyFormsService";
@@ -15,7 +14,7 @@ const DRAFTS_DISPLAY_LIMIT = 8;
 // Sem sort "mostUsed" real no endpoint de templates — busca uma página
 // maior e deriva "populares nesta semana" client-side (lastUsedAt <= 7 dias)
 // a partir dela. Aproximação: templates fora dessa página não entram na
-// contagem (ver RDN-3O, que pede um jeito melhor de calcular isso).
+// contagem (que pede um jeito melhor de calcular isso).
 const TEMPLATES_USAGE_SAMPLE_LIMIT = 100;
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -40,7 +39,7 @@ export function useFormBuilderOverviewBehavior() {
 
   // "Continuando de onde você parou" — rascunhos DO PRÓPRIO usuário, tanto
   // type:"single" quanto type:"event" (desde que já editados por ele ao
-  // menos uma vez — `editedByMe`, ver RDN-3O; até o backend suportar esse
+  // menos uma vez — `editedByMe`; até o backend suportar esse
   // filtro, a fatia de forms de evento pode vir mais ampla do que deveria).
   // Publicados com revisão aberta também entram (`withOpenRevision`): de evento e
   // os avulsos da biblioteca revisados para apresentações.

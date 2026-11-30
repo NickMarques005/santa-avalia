@@ -22,7 +22,7 @@ import SessionCardDragOverlay from "@/features/events/subfeatures/edit/component
 
 // Kanban simples (mover-entre-containers), não lista ordenável — por isso
 // useDraggable/useDroppable puros do dnd-kit bastam, sem SortableContext
-// (ver progress/RDN-3H-event-sessions.md §4). Único "tipo" de droppable
+// (sessions.md §4). Único "tipo" de droppable
 // (colunas de sessão), então pointerWithin já resolve colisão sem detecção
 // fatiada por tipo como no Form Builder.
 export const SessionsDndProvider: React.FC<SessionsDndProviderProps> = ({

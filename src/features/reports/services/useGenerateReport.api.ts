@@ -10,7 +10,7 @@ import { UseMutationOptions, useQueryClient } from "@tanstack/react-query";
 // Backend responde envelopado (`{ data, message, type }`) — nunca tipar o
 // retorno como `ReportGenerateResponse` puro (ver useCreateFormTemplate.api.ts).
 // Dispara requested -> generating -> ready/persisted/failed via socket
-// (progress/RDN-reports-postevento.md §8; report:update — ver
+// (postevento.md §8; report:update — ver
 // SocketContext/types.ts).
 export function useGenerateReport(
   options?: UseMutationOptions<Response<ReportGenerateResponse>, Error, ReportGenerateRequest>

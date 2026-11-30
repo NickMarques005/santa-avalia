@@ -32,24 +32,24 @@ import { EditEventProviderGroupProps } from "./types";
 // 2. EditEventSettingsProvider — form de EventSettings
 // 3. EditEventInfoProvider — form + estado do EventInfoEditFloatingPanel
 // 3.1 InfoEditingPresenceProvider — presença de colaboração do domínio "info"
-//     (ver RDN Colaboração Tempo Real). Montado aqui (não na página, como em
+//. Montado aqui (não na página, como em
 //     Sessões) porque precisa cobrir tanto EditEventInfoPage quanto
 //     EventInfoEditFloatingPanel (renderizado por CurrentEventEditPanelsGroup,
 //     irmão da página roteada em CurrentEventEditStructure, não descendente
 //     dela) — ambos precisam consumir o mesmo contexto.
 // 3.2 ResourcesCollaborationProvider — presença de colaboração do domínio
-//     "resources" (Projetos/Disciplinas/Forms — RDN Colaboração Tempo Real,
-//     Fase D). Mesmo motivo de 3.1: EditCurrentEvent{Project,Discipline,Form}
+//     "resources" (Projetos/Disciplinas/Forms).
+//     Mesmo motivo de 3.1: EditCurrentEvent{Project,Discipline,Form}
 //     SidebarPanel são renderizados por CurrentEventEditPanelsGroup, irmãos
 //     da página roteada (EditEventResourcesPages/*), não descendentes —
 //     precisa cobrir os dois.
 // 4. EditEventPublicationProvider — estado + ações de publish/unpublish (sempre com confirmação)
 // 5. EditEventLifecycleProvider — duplicar/arquivar/desarquivar/excluir/congelar (idem)
 // 6. EditEventAddMembersProvider — estado do painel de Adicionar Membros
-// 7. EditEventCreateDisciplineProvider — estado do painel de criação em lote de disciplinas (RDN 3.1)
+// 7. EditEventCreateDisciplineProvider — estado do painel de criação em lote de disciplinas
 // 8. EditEventDisciplineDetailProvider — estado do painel de editar 1 disciplina já existente
 // 9. AddDisciplineTemplatesProvider — estado do painel de Adicionar Templates de Disciplina
-// 10. EditEventCreateFormProvider — estado do painel de criação de form (em branco/template, RDN 3.2 Fase B)
+// 10. EditEventCreateFormProvider — estado do painel de criação de form (em branco/template)
 // 11. EditEventFormDetailProvider — estado do painel de editar 1 form já existente
 // 12. AlterFormLinkedProjectsProvider — estado do painel "Alterar Vinculações" (lado Form)
 // 13. EditEventCreateProjectProvider — estado do painel de criação de projeto

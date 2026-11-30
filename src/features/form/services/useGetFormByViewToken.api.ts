@@ -3,7 +3,7 @@ import { MY_FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { Form } from "@/shared/types/form/form.types";
 
 // GET forms/view/:viewToken — requer autenticação, somente leitura,
-// disponível em qualquer status (RDN-3M §6). Mesmo shape de `Form` do
+// disponível em qualquer status. Mesmo shape de `Form` do
 // GET /forms/:id normal.
 export function useGetFormByViewToken(viewToken: string | null) {
   return useRequestQuery<Form | null>(

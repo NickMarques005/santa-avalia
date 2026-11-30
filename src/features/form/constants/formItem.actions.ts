@@ -20,7 +20,7 @@ export interface FormItemActionHandlers {
 // conforme o tipo do item, sem precisar de configuração externa. isOwner
 // default true: todos os call sites atuais operam sobre recursos do
 // próprio usuário (listagens "minhas") — só passa false explicitamente
-// quem visualiza um form público/unlisted de outro dono (RDN-3G).
+// quem visualiza um form público/unlisted de outro dono.
 export function getFormItemActions(item: FormOverviewItem, isOwner = true): CardActionItem[] {
   if (!isOwner) {
     return getViewOnlyFormItemActions();
@@ -65,7 +65,7 @@ export function getFormItemActions(item: FormOverviewItem, isOwner = true): Card
 
 // Ações de quem visualiza um form público/unlisted de outro dono — nunca
 // inclui editar/arquivar/excluir. Editar continua exclusivo do dono
-// (RDN-3G).
+//.
 export function getViewOnlyFormItemActions(): CardActionItem[] {
   return [
     { label: "Compartilhar", value: "share", icon: LuShare2 },

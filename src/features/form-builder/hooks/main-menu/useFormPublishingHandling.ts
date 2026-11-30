@@ -24,7 +24,7 @@ export const useFormPublishingHandling = () => {
 
   // Forms `type:"event"` publicam/despublicam via rota aninhada
   // (events/:eventId/forms/:id/...) — `type:"single"` via forms/:id/...
-  // (RDN publicação, ver plano). Os dois mutation hooks ficam sempre
+  // (ver plano). Os dois mutation hooks ficam sempre
   // montados (regra de hooks); só um é de fato chamado por vez.
   const publishSingleMutation = usePublishMyForm();
   const publishEventMutation = usePublishEventForm();

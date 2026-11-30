@@ -9,8 +9,7 @@ export interface FormStatusCounts {
   closed: number;
 }
 
-// Sem endpoint de contagem agregada por status no backend (ver
-// progress/RDN-3B-forms-backend-requests.md seção 4) — deriva os totais via
+// Sem endpoint de contagem agregada por status no backend: deriva os totais via
 // 4 buscas leves (limit:1, só lemos o `total` da paginação), mesma
 // estratégia usada em Disciplinas na Fase A, mas sem baixar a lista inteira
 // já que aqui a listagem principal é paginada de verdade.

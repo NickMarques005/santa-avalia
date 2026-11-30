@@ -160,7 +160,7 @@ const PresentationResultsPage: React.FC = () => {
             )}
             {canManage && (
               <div className={styles.actions}>
-                {/* Planilha = dados agora; relatório = documento formatado, só com a apresentação encerrada (D3/D6). */}
+                {/* Planilha = dados agora; relatório = documento formatado, só com a apresentação encerrada. */}
                 <Button variant="outline" leftIcon={LuDownload} loading={isExporting} onClick={exportXlsx}>
                   Exportar planilha
                 </Button>

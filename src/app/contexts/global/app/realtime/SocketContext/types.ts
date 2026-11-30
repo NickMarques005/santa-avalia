@@ -39,7 +39,7 @@ export interface ServerToClientEvents {
   // Evento — snapshot completo de presença (quem está online) na room event:{id}
   "presence:update": (payload: EventPresenceUpdatePayload) => void;
 
-  // Evento em andamento (Fase 3) — snapshot agregado do andamento das avaliações, coalescido pelo backend
+  // Evento em andamento — snapshot agregado do andamento das avaliações, coalescido pelo backend
   // (no máx. 1 a cada 2 s por evento) na room event:{id}.
   "event:progress": (payload: EventProgressSocketPayload) => void;
 
@@ -49,7 +49,7 @@ export interface ServerToClientEvents {
   "collab:presence": (payload: CollabPresencePayload) => void;
 
   // Relatórios — status de geração na room report:{reportId}
-  // (progress/RDN-reports-backend-requests.md §7).
+  // (requests.md §7).
   "report:update": (payload: ReportSocketUpdatePayload) => void;
   // Apresentação (room presentation:{id}): cronômetro de um projeto e mudanças de vez/início/encerramento.
   "presentation:timer": (payload: PresentationTimerSocketPayload) => void;
@@ -115,8 +115,7 @@ export interface FormBuilderStatsUpdatePayload {
   buildingNowCount: number;
 }
 
-// Confirmado contra a implementação real do backend (auditoria em
-// progress/PROGRESS.md §24): nunca carrega downloadUrl — nem null. O
+// Nunca carrega downloadUrl — nem null. O
 // cliente sempre busca o link em GET /reports/:id/download depois de ver
 // status "ready"/"persisted" aqui.
 export interface PresentationTimerSocketPayload {

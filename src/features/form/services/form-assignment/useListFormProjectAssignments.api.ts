@@ -6,8 +6,7 @@ import type { FormAssignment } from "@/shared/types/form/form-assignment.types";
 // GET events/:eventId/forms/:formId/form-assignments — direção inversa de
 // useListProjectFormAssignments (por formId em vez de projectId), pra
 // popular "Projetos vinculados" no detalhe do Form. Endpoint ainda não
-// existe no backend, ver progress/RDN-3E-form-linked-projects-endpoint.md
-// §2 — enquanto isso, a query sempre volta vazia/erro 404, e a seção
+// existe no backend — enquanto isso, a query sempre volta vazia/erro 404, e a seção
 // degrada pro EmptyStateFallback.
 export function useListFormProjectAssignments(
   eventId: string | null,

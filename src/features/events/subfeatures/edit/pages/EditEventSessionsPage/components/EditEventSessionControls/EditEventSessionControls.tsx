@@ -7,8 +7,7 @@ import { sessionStatusFilterOptions } from "../../constants/sessionStatusFilter.
 import styles from "./EditEventSessionControls.module.scss";
 import { EditEventSessionControlsProps } from "./types";
 
-// Fase 1 (client-side, restrito à página atual) — ver useSessionsFilterControls.ts
-// e progress/RDN-3K-sessions-page-redesign-backend-sync.md item 1.
+// Filtro client-side, restrito à página atual — ver useSessionsFilterControls.ts.
 const EditEventSessionControls: React.FC<EditEventSessionControlsProps> = ({
   searchControls,
   statusFilterControls,

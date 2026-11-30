@@ -13,7 +13,7 @@ export interface ReportEventInfo {
   settings?: { reports?: { appearance?: EventReportAppearance } } | null;
 }
 
-// Geração manual só com o evento encerrado (RDN §5.2); antes disso dá pra agendar para quando encerrar.
+// Geração manual só com o evento encerrado; antes disso dá pra agendar para quando encerrar.
 export function eventReportOrigin(event: ReportEventInfo & { status: EventStatus }): ReportOriginSource;
 export function eventReportOrigin(event: ReportEventInfo | null | undefined): ReportOriginSource | null;
 export function eventReportOrigin(event: ReportEventInfo | null | undefined): ReportOriginSource | null {
@@ -35,7 +35,7 @@ export function eventReportOrigin(event: ReportEventInfo | null | undefined): Re
   };
 }
 
-// Apresentação: só encerrada e sem agendamento (D3/D7). Sem padrão próprio de aparência.
+// Apresentação: só encerrada e sem agendamento. Sem padrão próprio de aparência.
 export function presentationReportOrigin(presentation: { id: string; name: string; status: PresentationStatus }): ReportOriginSource {
   const canGenerate = presentation.status === "finished";
   return {

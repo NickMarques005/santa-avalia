@@ -4,8 +4,7 @@ import { isFormImage, isFormQuestion } from "@/shared/types/form/form-content.ty
 
 /**
  * Prévia client-side de "isto será convertido/simplificado" mostrada antes
- * de confirmar a exportação pra Google Forms (RDN "Importacao e Exportacao
- * Google Forms" §6-C) — sem round-trip ao backend. Espelha as mesmas
+ * de confirmar a exportação pra Google Forms — sem round-trip ao backend. Espelha as mesmas
  * categorias do mapeamento real (`mapFormToGoogleForm.helper.ts` no backend,
  * fonte de verdade), mas é uma heurística aproximada só pra UI: a conversão
  * de fato acontece no backend no momento do export.

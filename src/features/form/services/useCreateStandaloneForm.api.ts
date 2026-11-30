@@ -6,11 +6,11 @@ import type { FormOverviewItem } from "@/shared/types/form/form.item.types";
 import type { CreateStandaloneFormDto } from "@/shared/types/form/form.dto.types";
 
 // POST forms — cria form avulso type:"single" (status "draft"), fora de
-// qualquer evento. Usado pelo painel global "Criar Formulário" (RDN-3G)
+// qualquer evento. Usado pelo painel global "Criar Formulário"
 // Backend responde envelopado (`{ data, message, type }`, ver
 // `handleSuccess`) — nunca tipar o retorno como `FormOverviewItem` puro,
-// senão `mutateAsync(...).id` vem `undefined` (ver bug de "criar a partir
-// de versão" mandando PATCH /forms/undefined).
+// senão `mutateAsync(...).id` vem `undefined` e o PATCH seguinte
+// vai para /forms/undefined.
 export function useCreateStandaloneForm() {
   const queryClient = useQueryClient();
 

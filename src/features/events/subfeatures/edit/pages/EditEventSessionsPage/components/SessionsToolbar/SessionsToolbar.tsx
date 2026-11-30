@@ -7,7 +7,7 @@ import styles from "./SessionsToolbar.module.scss";
 import { SessionsToolbarProps } from "./types";
 
 // Presença de página (CollaboratorStack) foi movida para
-// EditEventSessionsPageHeader (topo da página, ver RDN de Colaboração) — este
+// EditEventSessionsPageHeader (topo da página) — este
 // toolbar não a renderiza mais.
 const SessionsToolbar: React.FC<SessionsToolbarProps> = ({
   isEditMode,

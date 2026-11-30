@@ -19,7 +19,7 @@ export interface UseListEventFormsParams {
   sort?: EventFormSortValue;
   // Busca compacta por ids específicos (ex: formulários vinculados a um
   // projeto via FormAssignment) — backend ignora paginação normal quando
-  // presente, ver progress/RDN-3D-linked-resources-compact-endpoints.md §2.
+  // presente.
   ids?: string[];
   // "Em atenção" — filtro real do backend (publicado sem seção, rascunho sem projeto)
   needsAttention?: boolean;
@@ -28,7 +28,7 @@ export interface UseListEventFormsParams {
 
 // Listagem paginada de GET events/:id/forms — busca/filtro/ordenação de
 // verdade feitos pelo backend (diferente de Disciplinas na Fase A, aqui a
-// listagem é server-side desde o início, ver RDN Tarefa 3 Fase B seção 3).
+// listagem é server-side desde o início).
 export function useListEventForms({
   eventId,
   page = 1,

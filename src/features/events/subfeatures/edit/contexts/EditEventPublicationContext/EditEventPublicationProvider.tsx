@@ -26,7 +26,7 @@ import { EditEventPublicationProviderProps } from "./types";
 // MobileCurrentEventEditHeader e EditEventManagementPage cada um chamava o serviço + montava seu
 // próprio toast/confirm, triplicando a mesma lógica. Agora os três só consomem useEditEventPublication().
 //
-// Fluxo de publicar (Fase 1): a prontidão vem do BACKEND (fonte única). `requestPublish` sempre
+// Fluxo de publicar: a prontidão vem do BACKEND (fonte única). `requestPublish` sempre
 // recalcula antes de abrir qualquer coisa — com pendências (blockers) abre o painel de pendências
 // agrupadas com links para corrigir; sem pendências abre a confirmação mostrando quando o evento
 // inicia/encerra (fuso do evento). O `POST /publish` reexecuta a checagem: se algo mudou entre a

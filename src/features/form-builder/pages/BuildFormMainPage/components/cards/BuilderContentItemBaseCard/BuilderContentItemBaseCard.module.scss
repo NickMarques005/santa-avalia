@@ -30,8 +30,8 @@
     pointer-events: all;
   }
 
-  // Item sendo arrastado por outro colaborador agora (Yjs awareness,
-  // Fase 3) — só sinalização visual, nunca bloqueia interação local.
+  // Item sendo arrastado por outro colaborador agora (Yjs awareness) —
+  // só sinalização visual, nunca bloqueia interação local.
   &.remoteDragging {
     pointer-events: all;
   }

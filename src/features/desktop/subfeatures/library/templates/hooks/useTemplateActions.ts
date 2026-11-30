@@ -62,7 +62,7 @@ export function useTemplateActions() {
     [recentTemplatesQuery.data],
   );
 
-  // "Ver detalhes" do card: form já tem rota própria (F7), navega direto; template de relatório abre a
+  // "Ver detalhes" do card: form já tem rota própria, navega direto; template de relatório abre a
   // geração com ele aplicado.
   // Discipline não tem rota — abre o mesmo DisciplineTemplateDetailsSidebar
   // de DisciplineTemplatesPage, mas precisa da entidade completa (o preview

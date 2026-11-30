@@ -14,7 +14,7 @@ export type ProjectDetailActionValue =
 
 export interface GetProjectDetailActionsOptions {
   // Só aparece quando o projeto está publicado E o usuário atual é
-  // organizador/admin (RDN de Projetos seção 2 — ação de risco elevado,
+  // organizador/admin (
   // nunca botão principal).
   canEmergencyUnpublish?: boolean;
   // Habilita "Desvincular todos os recursos" — precisa de ao menos 1

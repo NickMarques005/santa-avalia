@@ -5,7 +5,7 @@ import type { ReportSocketUpdatePayload } from "@/app/contexts/global/app/realti
 import type { Response } from "@/shared/types/api/response.types";
 import type { ReportStatusResponse } from "@/features/reports/services/useGetReportStatus.api";
 
-// Assina a room report:{reportId} (progress/RDN-reports-backend-requests.md
+// Assina a room report:{reportId} (requests.md
 // §7). Diferente do EditEventSocketProvider (um provider fixo por rota, uma
 // room por vez), aqui é um hook chamável por qualquer card/linha que esteja
 // exibindo um relatório em "requested"/"generating" — várias instâncias
@@ -35,8 +35,8 @@ export function useReportSocketStatus(reportId: string | null | undefined) {
       // idempotência — descarta updates atrasados/duplicados
       if (cachedUpdatedAt && payload.updatedAt <= cachedUpdatedAt) return;
 
-      // ReportStatusResponse é o ReportItem completo (progress/PROGRESS.md
-      // §25) — o payload do socket só traz status/errorMessage/updatedAt.
+      // ReportStatusResponse é o ReportItem completo
+      // — o payload do socket só traz status/errorMessage/updatedAt.
       // Sem cache prévio não dá pra fabricar um ReportItem válido (faltam
       // id/title/type/format), então só faz merge em cima do que já foi
       // buscado via useGetReportStatus; sem isso, ignora — a query eventual

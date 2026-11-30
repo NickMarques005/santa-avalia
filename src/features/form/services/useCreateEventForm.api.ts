@@ -11,8 +11,8 @@ export interface CreateEventFormVars {
 }
 
 // POST events/:eventId/forms — cria form tipo "event" em branco (status
-// "draft"). theme/settings dependem do backend aceitar esses campos (RDN
-// Tarefa 3 Fase B seção 2) — title/description sempre funcionam.
+// "draft"). theme/settings dependem do backend aceitar esses campos
+// — title/description sempre funcionam.
 // Backend responde envelopado (`{ data, message, type }`, ver
 // `handleSuccess`) — nunca tipar o retorno como `EditFormItem` puro, senão
 // `mutateAsync(...).id` vem `undefined` (ver useCreateStandaloneForm.api.ts).

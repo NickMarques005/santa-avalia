@@ -33,7 +33,7 @@ export function usePostEventActions(event: EventLiveData) {
   const openGenerateReport = useOpenGenerateReport();
   const { archiveEvent, isArchiving } = useEventLifecycleService({ id: event.id });
 
-  // RDN Relatórios §5.1: sem `canGenerateReports`, o avaliador com `allowEvaluatorSelfReports` gera só o das
+  // Sem `canGenerateReports`, o avaliador com `allowEvaluatorSelfReports` gera só o das
   // próprias avaliações (restrito, sem biblioteca).
   const canGenerateReports = permissions.canGenerateReports;
   const reportsRestricted =

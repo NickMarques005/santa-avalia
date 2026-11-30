@@ -1,5 +1,5 @@
 // Converte entre o valor de um <input type="date"> (YYYY-MM-DD, local) e o
-// ISO 8601 completo que o backend exige (RDN Tasks §6: dueDate sempre
+// ISO 8601 completo que o backend exige (dueDate sempre
 // z.string().datetime() ou null). Due date é tratado como "até o fim desse
 // dia" — não expomos hora no formulário, só a data.
 export function toDateInputValue(iso?: string | null): string {

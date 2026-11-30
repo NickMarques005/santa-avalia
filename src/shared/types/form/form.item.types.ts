@@ -18,7 +18,7 @@ interface BaseFormItem {
 
   // Denormalizado de FormSettings.visibility — precisa estar no item de
   // listagem (não só no settings completo) pra filtrar "Todos" e decidir
-  // ações de não-dono sem buscar o form inteiro (RDN-3G)
+  // ações de não-dono sem buscar o form inteiro
   visibility: FormVisibility;
 
   // Derivado de attentionReasons do backend (computeFormAttentionMessages.helper.ts). Alimenta o
@@ -100,7 +100,7 @@ export interface ImportableFormItem {
 
 // DTO leve de formulário recente para o dashboard/slider.
 // Retornado por GET /forms/recent — backend limita a N registros,
-// ordenado por lastEditedAt. Filtro exato pedido em RDN-3O: editados há
+// ordenado por lastEditedAt: editados há
 // menos de 2 dias, excluindo excluído/arquivado/privado (form ou evento).
 export interface RecentFormItemData {
   formId: string;
@@ -114,7 +114,7 @@ export interface RecentFormItemData {
   formSnapshotUrl?: string;
   // Precisa vir no DTO pra decidir client-side se quem está vendo pode
   // navegar pro Form Builder (dono) ou só tem as ações de não-dono
-  // (Compartilhar/Criar formulário.../Criar template..., RDN-3O) — mesmo
+  // (Compartilhar/Criar formulário.../Criar template...) — mesmo
   // campo já usado em BaseFormItem, aqui só o suficiente pra comparar id.
   createdBy: FormUser;
 }
@@ -150,7 +150,7 @@ export interface FormsOverview {
 }
 
 // Escopo de listagem de GET forms/me — mesmo papel de "scope":"my" em EVENT_ENDPOINTS.GET_MY_EVENTS, mas aqui os valores
-// viram os filtros da Biblioteca (Todos/Meus/De Projetos/Públicos) em vez de um único "my" fixo (RDN-3G).
+// viram os filtros da Biblioteca (Todos/Meus/De Projetos/Públicos) em vez de um único "my" fixo.
 // `individual` (só os avulsos meus) não é filtro da página — é o que o seletor de form do evento usa.
 // "worked" = os meus + os de evento que já editei (aba Recentes do builder); não tem contagem em `counts`.
 export type MyFormScope = "all" | "mine" | "project" | "public" | "individual" | "worked";

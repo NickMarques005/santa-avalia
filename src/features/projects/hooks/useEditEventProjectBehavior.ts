@@ -20,8 +20,8 @@ export interface UseEditEventProjectBehaviorParams {
 }
 
 // Edição de "informações básicas" de 1 projeto já existente (nome/
-// descrição/equipe) — sempre livre, mesmo com isPublished: true (RDN
-// Projetos seção 2, mudanças de baixo risco). disciplineIds NÃO entra
+// descrição/equipe) — sempre livre, mesmo com isPublished: true
+// (mudanças de baixo risco). disciplineIds NÃO entra
 // aqui, é o painel separado "Anexar Disciplinas".
 export function useEditEventProjectBehavior({
   eventId,

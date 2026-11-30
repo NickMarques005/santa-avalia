@@ -42,7 +42,7 @@ export interface EventRolePermissions {
   canManageSessions?: boolean;
   // Pode bloquear/desbloquear, reabrir, marcar não compareceu e descartar avaliações de terceiros
   canManageEvaluations?: boolean;
-  // Pode solicitar geração de relatórios (progress/RDN-reports-postevento.md
+  // Pode solicitar geração de relatórios (postevento.md
   // §5.1) — acesso pleno a todos os tipos/ações. Sem isso, avaliador só gera
   // se `EventSettings.reports.allowEvaluatorSelfReports` liberar a geração
   // restrita (própria avaliação, sempre efêmera).

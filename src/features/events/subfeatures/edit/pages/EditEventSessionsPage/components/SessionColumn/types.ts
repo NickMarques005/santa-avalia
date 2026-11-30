@@ -24,7 +24,7 @@ export interface SessionColumnProps {
   isRemovingProject?: boolean;
   // Presente só em modo edição — injeta useDroppable (ref + estado "isOver")
   // em volta do corpo da coluna; SessionColumn em si não conhece dnd-kit
-  // (ver progress/RDN-3I-sessions-live-collab-dnd.md §2/§3). Também usado
+  // (dnd.md §2/§3). Também usado
   // como sinal de "estamos em modo edição" pro empty state (EmptyDraggable
   // vs EmptyStateFallback) e pra habilitar edição de título/descrição/informações.
   bodyWrapper?: (children: ReactNode) => ReactNode;

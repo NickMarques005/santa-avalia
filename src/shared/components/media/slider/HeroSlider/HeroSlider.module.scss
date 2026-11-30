@@ -321,8 +321,8 @@
     pointer-events: none;
 }
 
-// Navegação numa pílula de vidro só: o desfoque fica recortado no formato dela (antes era um blur numa caixa
-// retangular invisível, que aparecia sobre o horizonte).
+// Navegação numa pílula de vidro só: o desfoque fica recortado no formato dela (um blur numa caixa
+// retangular invisível apareceria sobre o horizonte).
 .controls {
     position: relative;
     z-index: 1;

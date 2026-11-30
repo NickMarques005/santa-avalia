@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-// Espelha SlotMeta (src/shared/types/features/period/period.types.ts) — sem
-// locationId/id/extra (campos mortos, cortados no RDN de normalização de
-// meta) e locationName renomeado para location (texto livre, não há
+// Espelha SlotMeta (shared/types/common/period/period.types.ts) — sem
+// locationId/id/extra (campos sem uso) e
+// locationName vira location (texto livre, não há
 // entidade de Local no sistema). .nullable() se mantém pra tolerar null
 // vindo de forms/estado intermediário — o backend nunca devolve null (omite
 // a chave quando vazia), mas aceita null como "limpar o campo" na entrada.
@@ -55,8 +55,8 @@ export const editEventSlotSchema = z.discriminatedUnion("recurrence", [
   weeklySlot,
 ]);
 
-// Espelha EventPeriod.meta — sem defaultLocationId/extra (campos mortos,
-// cortados no RDN de normalização de meta), com defaultLocation (texto
+// Espelha EventPeriod.meta — sem defaultLocationId/extra (campos sem uso),
+// com defaultLocation (texto
 // livre) no lugar.
 const editPeriodMetaSchema = z
   .object({

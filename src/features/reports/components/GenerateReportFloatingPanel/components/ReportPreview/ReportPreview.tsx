@@ -141,7 +141,7 @@ const renderWidget = (block: ReportBlockDefinition, topN: number): React.ReactNo
   }
 };
 
-// Conteúdo mandatório de cada tipo (RDN §2) — sempre presente na prévia.
+// Conteúdo mandatório de cada tipo — sempre presente na prévia.
 const MandatorySample: React.FC<{ type: ReportType }> = ({ type }) => {
   if (type === "event") {
     return (

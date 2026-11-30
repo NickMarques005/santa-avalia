@@ -21,13 +21,13 @@ import { setEventDefaultQuestionsRequiredOverride } from "@/app/stores/form-buil
 // qual sub-rota tentou acessar. Enquanto o form ainda está carregando,
 // mantém o <Outlet/> normal: o enforcement de verdade (404 pra rascunho/
 // privado de outro dono) é responsabilidade do backend
-// (`assertFormViewAccess`), isso aqui é só gating de UI (RDN-3G).
+// (`assertFormViewAccess`), isso aqui é só gating de UI.
 //
 // Usa `ownerId` (fonte de verdade de dono pro backend, ver
 // `assertSingleFormOwnership`) — NUNCA `createdBy`: esse último é só
 // trilha de auditoria, frequentemente ausente/nulo em forms existentes, e
-// comparar contra ele fazia esse gate liberar o editor pra qualquer
-// visitante sempre que `createdBy` estivesse vazio (bug de segurança real).
+// comparar contra ele liberaria o editor pra qualquer
+// visitante sempre que `createdBy` estivesse vazio.
 // Forms `type:"event"` não têm `ownerId` (dono é o evento/projeto,
 // permissão já resolvida pelo middleware de rota) — sempre liberado aqui.
 const CurrentFormAccessGate = () => {

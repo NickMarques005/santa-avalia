@@ -11,7 +11,7 @@ export interface UpdateMyFormVars {
 
 // PATCH forms/:id — edição de informações básicas de um form individual
 // (fora de qualquer evento). Equivalente de useUpdateEventForm pro form
-// global de MY_FORM_ENDPOINTS (RDN-3G).
+// global de MY_FORM_ENDPOINTS.
 export function useUpdateMyForm() {
   const queryClient = useQueryClient();
 

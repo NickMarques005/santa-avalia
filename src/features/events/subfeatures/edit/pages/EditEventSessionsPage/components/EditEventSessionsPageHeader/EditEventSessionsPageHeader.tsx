@@ -12,7 +12,7 @@ interface EditEventSessionsPageHeaderProps {
 }
 
 // Espelho de EventMembersPageHeader — mesmo PageSectionHeader compartilhado,
-// sem cabeçalho ilustrado próprio (ver progress/RDN-3K-*.md).
+// sem cabeçalho ilustrado próprio.
 const EditEventSessionsPageHeader: React.FC<EditEventSessionsPageHeaderProps> = ({
   onOpenSchedule,
 }) => {

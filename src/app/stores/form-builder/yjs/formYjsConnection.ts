@@ -5,7 +5,7 @@ import { getSectionsYMap } from "./formYjsSchema";
 
 /**
  * Conexão Yjs ativa do Form Builder — só existe para `formData.type ===
- * "event"` (RDN de colaboração §1: single form nunca usa Yjs). O builder só
+ * "event"`. O builder só
  * edita um formulário por vez, então um único slot module-level (não um
  * Map por formId) é suficiente — mesmo padrão de `persistenceMetadata` em
  * `actions/persistence.actions.ts`.
@@ -46,9 +46,8 @@ export function onFormYjsReset(listener: () => void): () => void {
 /**
  * Deriva a URL do servidor y-websocket a partir do mesmo host da API REST
  * (`VITE_SERVER_URL`) — servidor Yjs roda no mesmo processo Node do backend
- * principal (RDN de colaboração §2, "single-server"). Path exato
- * (`/yjs/forms`) é uma proposta a confirmar com o backend — ver
- * `progress/RDN-3M-form-builder-backend-requests.md`.
+ * principal ("single-server"). Path exato
+ * (`/yjs/forms`).
  */
 function resolveYjsWebsocketBaseUrl(): string {
   const serverUrl = import.meta.env.VITE_SERVER_URL as string;
@@ -108,7 +107,7 @@ export function connectFormYjs(formId: string, userId: string): FormYjsConnectio
     console.warn(`[FormYjs] connection-close room="${formId}"`, event);
   });
 
-  // Undo/redo só das próprias ações (RDN Completo §5): trackedOrigins
+  // Undo/redo só das próprias ações: trackedOrigins
   // filtra por userId (cada action do Zustand vira sua própria
   // doc.transact(fn, userId) — ver yjsSync.middleware.ts). captureTimeout=0
   // desliga o agrupamento automático de transações consecutivas com a mesma

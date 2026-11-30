@@ -75,8 +75,7 @@ export async function fetchTemplateItemsForImportApi(ids: string[]): Promise<For
 }
 
 // Payload parcial — cobre metadados (título/descrição/header/status) e os
-// campos fora do Y.Doc (settings/scoring/theme), decisão fechada em
-// `progress/rdns/RDN - Form Builder Completo.md` §4/§7: todos autosalvam
+// campos fora do Y.Doc (settings/scoring/theme): todos autosalvam
 // via este mesmo PATCH REST, independente do tipo do form.
 export interface PatchFormPayload {
   title?: string;
@@ -87,7 +86,7 @@ export interface PatchFormPayload {
   scoring?: FormScoringConfig;
   theme?: FormThemeConfig;
   // Só enviado pra forms `type:"single"` — em `type:"event"` a estrutura
-  // sincroniza via Y.Doc, não por este PATCH (RDN Completo §4/§7).
+  // sincroniza via Y.Doc, não por este PATCH.
   sections?: FormSection[];
   // Fonte gravável de `formSnapshotUrl` — backend deriva a URL de leitura a
   // partir deste campo (mesmo padrão de `Project.image`/`avatarUrl`).

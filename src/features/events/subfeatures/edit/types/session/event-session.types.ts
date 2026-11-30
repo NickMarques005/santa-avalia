@@ -1,4 +1,4 @@
-// Espelha o RDN de Sessões do Evento (progress/RDN-3H-event-sessions.md) —
+// Sessões do evento —
 // EventSession é a materialização persistida de um encontro concreto gerado
 // a partir de um EventPeriodSlot; ProjectSessionAssignment designa um
 // FormAssignment (não um Project inteiro) a uma dessas sessões.
@@ -14,8 +14,7 @@ export interface EventSession {
 
   // Override de exibição — sobrescreve slot.meta.title/description/location/
   // isVirtual só para esta sessão específica. null/ausente = herda do slot
-  // (ver helpers/session/resolveSessionDisplayFields.helper.ts e
-  // progress/RDN-3I-sessions-live-collab-dnd.md §8).
+  // (ver helpers/session/resolveSessionDisplayFields.helper.ts).
   title?: string | null;
   description?: string | null;
   location?: string | null;

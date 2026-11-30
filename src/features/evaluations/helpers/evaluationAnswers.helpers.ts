@@ -4,7 +4,7 @@ import { isFormQuestion } from "@/shared/types/form/form-content.types";
 import { EvaluationAnswer } from "@/shared/types/evaluation/evaluation.types";
 import { isEmptyAnswer } from "@/shared/lib/validation/question-answer-validation";
 
-// Converte EvaluationAnswer[] (formato persistido, RDN-4 §2.1.1) pro par
+// Converte EvaluationAnswer[] (formato persistido) pro par
 // responses/scoringData que ResponseFormProviderGroup consome como estado
 // inicial (initialResponses/initialScoringData).
 export function evaluationAnswersToFormResponses(answers: EvaluationAnswer[]): FormResponses {
@@ -28,7 +28,7 @@ export function evaluationAnswersToScoringData(answers: EvaluationAnswer[]): For
 // Caminho inverso — usado no autosave/submit pra montar EvaluationAnswer[] a
 // partir do estado vivo do form (responses/scoringData), espelhando 1:1 o
 // formato que o FormResponseRenderer produz, sem camada de mapeamento
-// própria (mesma decisão do RDN-4 §2.1.1).
+// própria.
 //
 // O servidor MESCLA por `questionId` (autosave incremental): uma resposta que o avaliador apagou e simplesmente não
 // é enviada continuaria valendo lá. Por isso, as perguntas que o servidor já conhece (`knownAnsweredIds`) e agora

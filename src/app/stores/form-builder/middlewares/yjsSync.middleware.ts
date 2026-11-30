@@ -10,15 +10,15 @@ import {
 
 /**
  * Espelha actions estruturais do Zustand (seções/conteúdo) no Y.Doc
- * compartilhado, pra formulários `type: "event"` — ver RDN Completo §1/§7.
+ * compartilhado, pra formulários `type: "event"`.
  * Mesmo padrão manual de `history.middleware.ts` (chamado explicitamente
  * logo após cada `set()`, não é um middleware genérico automático).
  *
  * Decisão de escopo: TODA a árvore de seções/conteúdo (incluindo edição de
  * campos existentes, não só add/remove/move/duplicate) entra no Y.Doc — a
- * tabela do RDN Completo §7 fala em "estrutura", e dois professores editando
+ * regra é "estrutura", e dois professores editando
  * o texto de perguntas diferentes ao mesmo tempo é exatamente o cenário de
- * concorrência que o Yjs existe pra resolver (RDN de colaboração §1). Isso
+ * concorrência que o Yjs existe pra resolver. Isso
  * inclui `section.weight`/`question.weight`/`.rubric`/`.gridWeights` — scoring
  * por seção/questão é estrutura, não Settings/Theme (esses sim ficam de fora,
  * via REST); só o `FormScoringConfig` global (escala/autoDistribute) é REST-only.

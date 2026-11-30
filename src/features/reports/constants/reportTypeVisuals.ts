@@ -34,7 +34,7 @@ export const REPORT_TYPE_ILLUSTRATION: Record<ReportType, string | undefined> = 
   presentation: images.report_images.report_type_presentation_illustration,
 };
 
-// progress/RDN-reports-postevento.md §2 — conteúdo mandatório de cada tipo
+// Conteúdo mandatório de cada tipo
 // (sempre presente, não toggleável). Só pra informar o usuário do que entra
 // mesmo com todas as peças opcionais desligadas.
 export const REPORT_TYPE_MANDATORY_CONTENT: Record<ReportType, string> = {
@@ -45,7 +45,7 @@ export const REPORT_TYPE_MANDATORY_CONTENT: Record<ReportType, string> = {
   presentation: "Resumo: escala, nota de corte, projetos, avaliações enviadas e nota média",
 };
 
-// Filtro mínimo obrigatório por tipo (RDN §2): evaluation → evaluationId,
+// Filtro mínimo obrigatório por tipo: evaluation → evaluationId,
 // project → projectId, event → só eventId (nada a escolher), comparative →
 // eventId + disciplineId opcional.
 export type ReportOriginKind = "evaluation" | "project" | "event" | "discipline";

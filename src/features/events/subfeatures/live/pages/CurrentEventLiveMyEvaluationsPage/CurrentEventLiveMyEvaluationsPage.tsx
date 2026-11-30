@@ -12,7 +12,7 @@ import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { LuCalendarFold } from "react-icons/lu";
 import { buildCurrentEventLivePath } from "@/shared/constants/paths/app/event/currentEventLivePaths";
 
-// RDN Evento em Andamento §3.4.3 — dataset já filtrado no serviço (não
+// Dataset já filtrado no serviço (não
 // client-side sobre a lista completa), então nunca vaza a designação de
 // outros avaliadores mesmo que só a UI escondesse.
 const CurrentEventLiveMyEvaluationsPage: React.FC = () => {

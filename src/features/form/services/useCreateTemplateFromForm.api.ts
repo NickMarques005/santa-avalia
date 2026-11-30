@@ -9,9 +9,9 @@ export interface CreateTemplateFromFormVars {
 }
 
 // POST forms/:id/save-as-template — já confirmado existente no backend
-// para forms próprios (RDN-3B §4). Reaproveitado aqui também pra "Criar
+// para forms próprios. Reaproveitado aqui também pra "Criar
 // template a partir dele", quando o form é de outro dono e está
-// público/unlisted (ação de não-dono, RDN-3G)
+// público/unlisted (ação de não-dono)
 // Backend responde envelopado (`{ data, message, type }`, ver
 // `handleSuccess`) — nunca tipar o retorno como `FormTemplate` puro, senão
 // `mutateAsync(...).id` vem `undefined` (ver useCreateEventForm.api.ts).

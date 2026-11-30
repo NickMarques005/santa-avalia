@@ -5,7 +5,7 @@ import {
   FormBuilderDragPreviewKind,
 } from "@/features/form-builder/types/awareness.types";
 
-// Rótulo curto pro card de preview no stack de drag remoto (Fase 3) — não
+// Rótulo curto pro card de preview no stack de drag remoto — não
 // precisa do texto completo, só o suficiente pra identificar o item.
 function contentPreviewLabel(content: FormContent): string {
   switch (content.type) {

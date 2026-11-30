@@ -11,11 +11,11 @@ export interface FormBuilderThemeContextValue {
   closeThemeSidebar: () => void;
   toggleThemeSidebar: () => void;
   // Presence genérico (Socket.io, mesmo padrão de Settings) — quem mais
-  // tem a sidebar de tema aberta agora. RDN Completo §4: Settings/Scoring/
+  // tem a sidebar de tema aberta agora. Settings/Scoring/
   // Theme nunca usam Yjs awareness, mesmo mecanismo em todo lugar.
   otherActiveActors: CollaborationActor[];
   isSelfActive: boolean;
-  // Presença por bloco (Fase 3, iguala o padrão já usado em Settings) —
+  // Presença por bloco (mesmo padrão de Settings) —
   // ex: "cabeçalho do formulário" vs. "cor" dentro da sidebar de tema.
   entriesByObject: Map<string, CollaborationEntry<FormBuilderThemeTargetType>[]>;
   announceStart: (targetType: FormBuilderThemeTargetType, objectId: string) => void;

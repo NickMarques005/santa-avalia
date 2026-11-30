@@ -12,7 +12,7 @@ export function computeOccurrenceTemporalState(occurrence: Occurrence, now: Date
 }
 
 // Distância "até agora" usada pra ordenar sessões da mais relevante pra
-// menos relevante (RDN Evento em Andamento §3.4.2): uma sessão que começou
+// menos relevante: uma sessão que começou
 // há 10min e ainda está na janela é mais relevante que uma que começa em 3h.
 export function occurrenceDistanceFromNow(occurrence: Occurrence, now: Date): number {
   const nowMs = now.getTime();

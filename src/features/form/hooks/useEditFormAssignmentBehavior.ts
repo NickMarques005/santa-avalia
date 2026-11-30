@@ -155,7 +155,7 @@ export function useEditFormAssignmentBehavior({
   const updateMutation = useUpdateFormAssignment();
 
   // Restrito sem avaliador nenhum = ninguém pode avaliar esse vínculo —
-  // bloqueado no save, não só no publish (RDN FormAssignment).
+  // bloqueado no save, não só no publish.
   const isRestrictedWithoutEvaluators = accessMode === "restricted" && evaluators.size === 0;
 
   // Horário do avaliador fora da janela da sessão designada (ou fora do

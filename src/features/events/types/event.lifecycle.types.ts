@@ -1,4 +1,4 @@
-// Ciclo de vida manual do evento (Fase 2/3) — espelha `EventLifecycleInfo` do backend
+// Ciclo de vida manual do evento — espelha `EventLifecycleInfo` do backend
 // (`GET /events/:id/lifecycle`; no live vem em `EventLiveData.lifecycle`, só para quem gerencia).
 
 export interface EventLifecycleActions {
@@ -17,7 +17,7 @@ export interface EventPendingEvaluationsSummary {
   perEvaluator: { evaluatorId: string; pending: number }[];
 }
 
-// `GET /events/:id/close-preview` (Fase 5) — o que acontece se o organizador encerrar AGORA. Só informa: o servidor não
+// `GET /events/:id/close-preview` — o que acontece se o organizador encerrar AGORA. Só informa: o servidor não
 // bloqueia o encerramento por nada daqui (a única confirmação exigida é `acknowledgePending`).
 export interface EventClosePreview {
   // Dá para encerrar agora (só estado do evento).
@@ -70,9 +70,9 @@ export interface EventLifecycleInfo {
   actualEndAt: string | null;
   cancelledAt: string | null;
   cancelReason: string | null;
-  // Resultados congelados no encerramento (Fase 5) — sem isso não dá para publicar (evento encerrado antes da Fase 5).
+  // Resultados congelados no encerramento — sem isso não dá para publicar.
   rankFrozenAt: string | null;
-  // Resultados liberados ao público/participantes (Fase 6); `null` = não publicados.
+  // Resultados liberados ao público/participantes; `null` = não publicados.
   resultsPublishedAt: string | null;
   lastExtension: EventLifecycleExtension | null;
   lastTransitionError: EventLifecycleTransitionError | null;

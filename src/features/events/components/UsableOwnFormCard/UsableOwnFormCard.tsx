@@ -18,7 +18,7 @@ interface UsableOwnFormCardProps {
 
 // Card do modo "A partir dos meus formulários" — mesma composição visual de
 // UsableFormTemplateCard, mas pra um form individual já existente do
-// próprio usuário (RDN-3G)
+// próprio usuário
 const UsableOwnFormCard: React.FC<UsableOwnFormCardProps> = ({ form, onUse }) => {
   return (
     <div className={styles.card}>

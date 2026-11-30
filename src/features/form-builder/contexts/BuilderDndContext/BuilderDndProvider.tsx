@@ -45,8 +45,8 @@ import {
 import { toCanvasRelativeCoords } from "../../helpers/builder/builderDragCoords.helpers";
 import type { FormBuilderDraggingState } from "../../types/awareness.types";
 
-// Throttle de publicação de posição do pointer durante drag remoto (Fase 3)
-// — bem abaixo do limite de 50 updates/s por conexão já documentado no RDN
+// Throttle de publicação de posição do pointer durante drag remoto
+// — bem abaixo do limite de 50 updates/s por conexão do servidor
 // de colaboração, suficiente pro stack visual (não é cursor de precisão).
 const DRAG_POINTER_PUBLISH_INTERVAL_MS = 80;
 
@@ -85,7 +85,7 @@ const BuilderDndProvider: React.FC<BuilderDndProviderProps> = ({
     canvasRef
   );
 
-  // Drag remoto (Fase 3) — publica no Awareness do Yjs o que este usuário
+  // Drag remoto — publica no Awareness do Yjs o que este usuário
   // está arrastando agora, pra outros colaboradores verem o stack de
   // preview + esmaecerem o item original na tela deles. Nunca usado pra
   // sincronizar a reordenação em si (isso já converge via CRDT/Zustand) —
@@ -328,7 +328,7 @@ const BuilderDndProvider: React.FC<BuilderDndProviderProps> = ({
 
   // Publica a posição do pointer (throttled) enquanto o drag estiver ativo
   // — só liga o intervalo durante o drag, nunca fora dele (nunca vira
-  // cursor persistente, ver decisão registrada no plano da Fase 3).
+  // cursor persistente).
   const isDraggingNow = !!(dragState.activeItem || dragState.activeToolboxItem);
   useEffect(() => {
     if (!isDraggingNow || !draggingStaticRef.current) return;

@@ -1,8 +1,8 @@
 import type { EventLifecycleSubType } from "@/features/events/types/event.update.types";
 
-// Toast por subtype de ciclo de vida (Fase 1.B) — compartilhado entre o socket da edição
-// (EditEventSocketProvider) e o do live (CurrentEventLiveSocketProvider). Antes qualquer subtype
-// ≠ "archived" virava "desarquivado por outro membro", o que estava errado para publish/unpublish/started/…
+// Toast por subtype de ciclo de vida — compartilhado entre o socket da edição
+// (EditEventSocketProvider) e o do live (CurrentEventLiveSocketProvider). Cada subtype tem a sua
+// mensagem (publish/unpublish/started/…), não só "desarquivado por outro membro".
 // `deleted` é tratado à parte (redireciona) e nunca chega aqui.
 // `isSystem`: a transição veio do agendador (started/completed automáticos), não de um membro.
 export function getLifecycleToastMessage(subType: EventLifecycleSubType, isSystem: boolean): string | null {

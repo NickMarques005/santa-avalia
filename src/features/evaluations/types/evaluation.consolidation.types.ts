@@ -1,6 +1,6 @@
 import type { EvaluationContextType } from "../../../shared/types/evaluation/evaluation.types";
 
-// Contratos de leitura da consolidação (Fase 4b) — espelham `consolidation.dto.ts` do backend. Tudo é CALCULADO no
+// Contratos de leitura da consolidação — espelham `consolidation.dto.ts` do backend. Tudo é CALCULADO no
 // servidor (a partir do `finalPercentage` das avaliações concluídas e não descartadas); o front só exibe.
 export type ConsolidationMethod = "simpleMean" | "weightedMean";
 
@@ -79,7 +79,7 @@ export interface ProjectResultFormScore {
   outlierEvaluationIds: string[];
 }
 
-// Revisão pós-encerramento (Fase 5): a nota mudou DEPOIS do resultado ser congelado (avaliação descartada/restaurada).
+// Revisão pós-encerramento: a nota mudou DEPOIS do resultado ser congelado (avaliação descartada/restaurada).
 // `closingDisplayScore` = a nota do projeto ao encerrar (`null` = sem nota na época); só faz sentido com `revised`.
 export interface ResultRevision {
   revised: boolean;
@@ -131,9 +131,9 @@ export interface EventResultItem extends ResultRevision {
 export interface EventResults {
   eventId: string;
   status: ProjectResultStatus;
-  // Quando o resultado foi congelado no encerramento; `null` = ainda não (em andamento ou encerrado antes da Fase 5).
+  // Quando o resultado foi congelado no encerramento; `null` = ainda não.
   frozenAt: string | null;
-  // Quando o organizador liberou os resultados ao público/participantes (Fase 6); `null` = não publicados.
+  // Quando o organizador liberou os resultados ao público/participantes; `null` = não publicados.
   resultsPublishedAt: string | null;
   method: ConsolidationMethod;
   summary: { totalProjects: number; rankedCount: number; unrankedCount: number; revisedCount: number };

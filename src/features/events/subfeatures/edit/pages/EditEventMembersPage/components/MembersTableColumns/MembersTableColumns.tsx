@@ -77,7 +77,7 @@ interface MembersTableColumnsParams {
   currentUserId?: string | null;
   organizerCount: number;
   // Presença de objeto (opcional) — quem mais está com o menu de ações desta
-  // linha aberto agora, indexado por memberId (ver RDN §4: indicador, nunca
+  // linha aberto agora, indexado por memberId (nunca
   // lock).
   entriesByTarget?: Map<string, MembersCollaborationEntry[]>;
   onActionsOpenChange?: (memberId: string, open: boolean) => void;

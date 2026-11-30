@@ -3,8 +3,8 @@ import { useFilter } from "@/shared/hooks/controls/useFilter";
 
 export type SessionStatusFilterValue = "all" | "upcoming" | "ongoing" | "ended";
 
-// Fase 1 (client-side, restrito à página atual de sessões carregadas) — ver
-// progress/RDN-3K-sessions-page-redesign-backend-sync.md item 1 pro corte
+// Filtro client-side, restrito à página atual de sessões carregadas. Para um
+// corte
 // futuro pra query params server-side (useSessionsPageData passaria
 // debouncedSearch/selected direto pra useListEventSessions).
 export function useSessionsFilterControls() {

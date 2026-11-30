@@ -5,7 +5,7 @@ import type { Form, FormSection } from "@/shared/types/form/form.types";
 import type { FormSettings } from "@/shared/types/form/form-settings.types";
 import type { FormScoringConfig } from "@/shared/types/form/form-scoring.types";
 
-// Revisão do formulário PUBLICADO — ver PLANO_REVISAO_FORM_EM_ANDAMENTO e PLANO_REVISAO_FORM_BIBLIOTECA no backend.
+// Revisão do formulário PUBLICADO (form de evento e da biblioteca).
 // Funções puras (sem React Query): o builder é um store Zustand e chama direto, como `formBuilder.api.ts`.
 // `eventId` null = form da biblioteca (rota `forms/:id/revision`; sem pausa, seções vão pelo PATCH do rascunho).
 

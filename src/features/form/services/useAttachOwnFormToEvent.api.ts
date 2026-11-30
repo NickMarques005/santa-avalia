@@ -12,7 +12,7 @@ export interface AttachOwnFormToEventVars {
 
 // POST events/:eventId/forms/from-own — anexa um form individual do próprio
 // usuário a este evento. 3ª opção do dropdown de criação em Edit Event
-// ("A partir dos meus formulários"), RDN-3G
+// ("A partir dos meus formulários").
 // Backend responde envelopado (`{ data, message, type }`) — nunca tipar o
 // retorno como `EditFormItem` puro, senão `mutateAsync(...).id` vem
 // `undefined` (ver useCreateStandaloneForm.api.ts).

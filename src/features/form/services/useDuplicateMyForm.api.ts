@@ -11,7 +11,7 @@ export interface DuplicateMyFormVars {
 // POST forms/:id/duplicate — duplica um form próprio do usuário (dono
 // duplicando o próprio form). Distinto de useDuplicateFormIntoMine
 // (forms/:id/duplicate-into-mine), que copia um form visível de outro
-// dono pra biblioteca própria (RDN-3G).
+// dono pra biblioteca própria.
 export function useDuplicateMyForm() {
   const queryClient = useQueryClient();
 

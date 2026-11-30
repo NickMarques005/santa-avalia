@@ -1,9 +1,8 @@
 import { BuilderCanvasRef, PointerCoords } from "../../types/builder-drag.types";
 
 /**
- * Conversão de coordenada do pointer pro drag remoto (Fase 3 — indicador de
- * "outro usuário está arrastando isto agora", feature nova, não faz parte do
- * RDN original). Nunca usamos `clientX/clientY` bruto entre usuários
+ * Conversão de coordenada do pointer pro drag remoto (indicador de
+ * "outro usuário está arrastando isto agora"). Nunca usamos `clientX/clientY` bruto entre usuários
  * diferentes: viewport, scroll e resolução divergem. Em vez disso,
  * publicamos a posição relativa ao CONTEÚDO do canvas (inclui scrollTop) —
  * o mesmo sistema de coordenadas (px a partir do canto superior esquerdo do

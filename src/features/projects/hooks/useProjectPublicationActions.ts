@@ -23,7 +23,7 @@ export interface UseProjectPublicationActionsParams {
 }
 
 // isPublished (trava de configuração) vs. status (leitura de execução) são
-// eixos independentes — ver RDN de Projetos seção 1. Este hook só cuida da
+// eixos independentes. Este hook só cuida da
 // trava (publish/unpublish/emergency-unpublish); status é sempre lido do
 // backend, nunca escrito daqui.
 export function useProjectPublicationActions({
@@ -36,7 +36,7 @@ export function useProjectPublicationActions({
   const { isOrganizer } = useEventManagementPermissions(currentEvent?.event);
   const isAdmin = user?.role === "administrador";
   // Despublicar de emergência é ação de risco elevado — exige organizador
-  // OU admin, não basta canManageResources (RDN de Projetos seção 2).
+  // OU admin, não basta canManageResources.
   const canEmergencyUnpublish = isOrganizer || isAdmin;
 
   const publishMutation = usePublishEventProject();

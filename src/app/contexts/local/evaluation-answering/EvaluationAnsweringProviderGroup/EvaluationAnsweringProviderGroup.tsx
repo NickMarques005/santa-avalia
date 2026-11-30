@@ -12,7 +12,7 @@ import { EvaluationTimerProvider } from "../EvaluationTimerContext";
  * ResponseFormProviderGroup (que continua cuidando de responses/scoring/
  * paginação/autosave/submit do formulário em si, montado com
  * isPreview={false}); só a camada de cima muda entre preview e avaliação
- * real (RDN-4 §2.1.1).
+ * real.
  */
 export const EvaluationAnsweringProviderGroup: React.FC<EvaluationAnsweringProviderGroupProps> = ({
   evaluationId,

@@ -3,8 +3,8 @@ import { FormSettings } from "./form-settings.types";
 import { FormThemeColor } from "./form-theme.types";
 
 // Payload de criação de um form de evento em branco (POST events/:eventId/forms).
-// theme/settings dependem de correção de model no backend (RDN Tarefa 3
-// Fase B, seção 2) — mandados mesmo assim, ver nota no hook de criação.
+// theme/settings podem não ser aplicados pelo model do backend; são
+// mandados mesmo assim, ver nota no hook de criação.
 export interface CreateEventFormDto {
   title: string;
   description?: string;
@@ -21,7 +21,7 @@ export interface CreateEventFormFromTemplateDto {
 }
 
 // POST forms — cria form avulso type:"single", fora de qualquer evento
-// (painel global "Criar Formulário", RDN-3G)
+// (painel global "Criar Formulário")
 export interface CreateStandaloneFormDto {
   title: string;
   description?: string;

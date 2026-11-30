@@ -64,9 +64,8 @@ const EditEventManagementPage: React.FC = () => {
       ? publishReadiness.reasons
       : [];
 
-  // Presença de página (nível 1, sem entidade/campo — esta tela é só ações,
-  // ver progress/TODO-colaboracao-tempo-real-pendencias.md "Observação sobre
-  // Gestão"). verb="nesta página" porque ninguém "edita" nada aqui.
+  // Presença de página (nível 1, sem entidade/campo — esta tela é só ações);
+  // por isso verb="nesta página": ninguém "edita" nada aqui.
   const { otherActiveActors, isSelfActive } = useCollaborationPageView(
     currentEvent?.event.id ?? null,
     "management",

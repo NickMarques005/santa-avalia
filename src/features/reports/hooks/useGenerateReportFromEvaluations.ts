@@ -8,7 +8,7 @@ import { eventReportOrigin } from "@/features/reports/helpers/reportOrigin.helpe
 interface UseGenerateReportFromEvaluationsParams {
   // A lista que o usuário está vendo (já filtrada) — o evento do relatório é o único evento dela.
   evaluations: { eventId: string }[];
-  // Avaliador gerando o relatório das próprias avaliações (RDN §5.1) em vez de um gestor do evento.
+  // Avaliador gerando o relatório das próprias avaliações em vez de um gestor do evento.
   restricted: boolean;
 }
 

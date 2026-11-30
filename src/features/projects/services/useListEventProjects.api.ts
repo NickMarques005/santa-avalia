@@ -24,8 +24,7 @@ export interface UseListEventProjectsParams {
   sort?: ProjectSortValue;
   // Busca compacta por ids específicos (ex: projetos vinculados a um form
   // via FormAssignment) — dispensa page/limit normais, backend devolve
-  // todos os matches numa página só. Pedido em
-  // progress/RDN-3E-form-linked-projects-endpoint.md §3, ainda não
+  // todos os matches numa página só. Ainda não
   // implementado no servidor.
   ids?: string[];
   // "Em atenção" — filtro real do backend (sem vínculo, form vinculado não publicado, restrito sem avaliador)
@@ -35,8 +34,7 @@ export interface UseListEventProjectsParams {
 
 // Listagem paginada de GET events/:id/projects — server-side de verdade
 // (busca/status/disciplina/ordenação). Confirmar com o backend se os
-// parâmetros além de page/limit já são suportados (ver
-// progress/RDN-3C-projects-formassignment-backend-requests.md seção 5).
+// parâmetros além de page/limit já são suportados.
 export function useListEventProjects({
   eventId,
   page = 1,

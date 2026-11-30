@@ -1,5 +1,5 @@
-// Esquema de IDs compostos do drag-and-drop de Sessões (RDN — ver
-// progress/RDN-3H-event-sessions.md §4). Diferente do Form Builder, não há
+// Esquema de IDs compostos do drag-and-drop de Sessões.
+// Diferente do Form Builder, não há
 // reordenação dentro de um container (ProjectSessionAssignment não tem
 // campo de ordem) — é só mover-entre-containers, então os ids só precisam
 // carregar "o que é" e "de onde veio", sem SortableContext.

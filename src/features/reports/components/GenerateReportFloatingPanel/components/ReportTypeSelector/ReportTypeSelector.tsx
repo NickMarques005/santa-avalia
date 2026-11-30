@@ -15,7 +15,7 @@ interface ReportTypeSelectorProps {
   onChange: (type: ReportType) => void;
   // Tipos que a origem oferece (catálogo do contexto), na ordem de exibição.
   types: ReportType[];
-  // Subconjunto que dá pra escolher — o modo restrito do avaliador (RDN §5.1) só
+  // Subconjunto que dá pra escolher — o modo restrito do avaliador só
   // libera `evaluation`; os demais aparecem, mas travados. Ausente = todos.
   allowedTypes?: ReportType[];
 }

@@ -3,7 +3,7 @@ import { REPORT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { Response } from "@/shared/types/api/response.types";
 import { UseMutationOptions, useQueryClient } from "@tanstack/react-query";
 
-// DELETE /api/reports/schedules/:scheduleId — quem tem `canGenerateReports` no evento (progress/RDN-reports-postevento.md §12).
+// DELETE /api/reports/schedules/:scheduleId — quem tem `canGenerateReports` no evento (postevento.md §12).
 export function useDeleteReportSchedule(options?: UseMutationOptions<Response<null>, Error, string>) {
   const queryClient = useQueryClient();
   return useRequestMutation<Response<null>, string>({

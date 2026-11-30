@@ -13,7 +13,7 @@ import useCreateReportShareLink, {
 } from "@/features/reports/services/useCreateReportShareLink.api";
 import useRevokeReportShareLink from "@/features/reports/services/useRevokeReportShareLink.api";
 
-// Validade do magic link (RDN Relatórios §10): default 7 dias, máximo 30.
+// Validade do magic link: default 7 dias, máximo 30.
 const EXPIRY_OPTIONS_DAYS = [7, 14, 30] as const;
 const DEFAULT_EXPIRY_DAYS = 7;
 // Cada abertura do link conta um acesso (download); ao atingir o limite o link expira. `null` = sem limite.
@@ -213,7 +213,7 @@ const PanelBody: React.FC<PanelBodyProps> = ({ onClose, reportId, reportTitle, o
 };
 
 // Só relatórios `persisted` e não `restrictedSelfService` chegam aqui (o
-// backend também bloqueia — RDN §10/§5.1), então a UI que abre este painel já
+// backend também bloqueia), então a UI que abre este painel já
 // filtra isso.
 const ReportShareLinkFloatingPanel: React.FC<ReportShareLinkFloatingPanelProps> = (props) => {
   const [isLocked, setIsLocked] = useState(false);

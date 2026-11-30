@@ -13,8 +13,7 @@ export interface UseEditSessionSettingsBehaviorParams {
   onDone: () => void;
 }
 
-// Edita só EventEvaluationSettings.sessionMode (escopo v1, ver
-// progress/RDN-3H-event-sessions.md §7) — reaproveita a mutation genérica
+// Edita só EventEvaluationSettings.sessionMode — reaproveita a mutation genérica
 // de settings do evento com um payload parcial em vez de um endpoint
 // dedicado. isEditable reflete !currentEvent.isPublished (mesma trava usada
 // em todo o resto do app para "evento ainda em rascunho").

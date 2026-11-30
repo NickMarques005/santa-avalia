@@ -5,7 +5,7 @@ import {
   computeProjectPublishReadiness,
   ProjectPublishReadiness,
 } from "@/features/projects/helpers/computeProjectPublishReadiness.helper";
-import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
+import type { EditFormItem } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
 
 export interface UseProjectPublishReadinessParams {
   eventId: string | null;

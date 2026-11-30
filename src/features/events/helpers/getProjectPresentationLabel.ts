@@ -1,4 +1,4 @@
-import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
+import { EditProjectItem } from "@/features/events/subfeatures/edit/types/project/edit-project.types";
 import { formatScheduledDateTime } from "@/shared/utils/date/formatDate";
 
 // Resolve qual dos 4 estados de agendamento mostrar no card, a partir do

@@ -2,7 +2,7 @@ import {
   ResourceActivityChartPoint,
   ResourceActivityEvent,
   ResourceActivityPeriodKey,
-} from "@/features/events/types/edit/resource/resource-activity.types";
+} from "@/features/events/subfeatures/edit/types/resource/resource-activity.types";
 
 // Trunca uma data pro início do dia (fuso local — o mesmo do rótulo exibido),
 // usado como chave de bucket.

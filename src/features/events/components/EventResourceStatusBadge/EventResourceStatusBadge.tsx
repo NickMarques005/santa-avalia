@@ -2,7 +2,7 @@ import React from "react";
 import clsx from "clsx";
 import { IconType } from "react-icons";
 import { LuArchive, LuCheck, LuX, LuTriangleAlert, LuMinus, LuInfo, LuFlag } from "react-icons/lu";
-import { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
+import { ResourceBadgeVariant } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
 import styles from "./EventResourceStatusBadge.module.scss";
 
 interface EventResourceStatusBadgeProps {

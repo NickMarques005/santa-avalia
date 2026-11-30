@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { PROJECT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { EditProjectDetail } from "@/features/events/types/edit/project/edit-project.types";
+import type { EditProjectDetail } from "@/features/events/subfeatures/edit/types/project/edit-project.types";
 
 // GET events/:eventId/projects/:id — envelope {success,data} ou entidade
 // crua, `select` desembrulha só na leitura (mesmo padrão de useGetEventFormById).

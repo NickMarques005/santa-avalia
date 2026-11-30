@@ -5,7 +5,7 @@ import type { PaginatedResult } from "@/shared/types/api/pagination.types";
 import type {
   EventSession,
   EventSessionListMeta,
-} from "@/features/events/types/edit/session/event-session.types";
+} from "@/features/events/subfeatures/edit/types/session/event-session.types";
 
 export interface UseListEventSessionsParams {
   eventId: string | null;

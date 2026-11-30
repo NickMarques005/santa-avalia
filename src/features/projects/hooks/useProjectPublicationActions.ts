@@ -2,12 +2,12 @@ import { LuGlobe, LuGlobeLock, LuTriangleAlert } from "react-icons/lu";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUser } from "@/app/contexts/global/user/UserContext";
-import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
+import { useCurrentEditEvent } from "@/features/events/subfeatures/edit/contexts/CurrentEditEventContext";
 import { useEventManagementPermissions } from "@/features/events/hooks/useEventManagementPermissions";
 import { usePublishEventProject } from "@/features/projects/services/usePublishEventProject.api";
 import { useUnpublishEventProject } from "@/features/projects/services/useUnpublishEventProject.api";
 import { useEmergencyUnpublishEventProject } from "@/features/projects/services/useEmergencyUnpublishEventProject.api";
-import type { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
+import type { EditProjectItem } from "@/features/events/subfeatures/edit/types/project/edit-project.types";
 
 function extractErrorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;

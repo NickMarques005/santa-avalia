@@ -13,7 +13,7 @@ import { useMyFormsService } from "@/features/form/hooks/useMyFormsService";
 import { useTemplateFormService } from "@/features/templates/hooks/useTemplateFormService";
 import { mapFormTemplateToEditFormTemplateItem } from "@/features/templates/helpers/mapFormTemplateToEditFormTemplateItem.helper";
 import { useFormGlobalSettings } from "@/app/contexts/global/app/form/FormGlobalSettingsContext";
-import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
+import { useCurrentEditEvent } from "@/features/events/subfeatures/edit/contexts/CurrentEditEventContext";
 import { buildNewFormCreationPayload } from "@/features/form/helpers/buildNewFormCreationPayload.helper";
 import { CompleteBuildFormPaths } from "@/shared/constants/paths/app/form-builder/buildFormSubPaths";
 import type { EditFormTemplateItem } from "@/features/templates/types/template-form.types";

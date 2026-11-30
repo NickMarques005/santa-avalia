@@ -1,4 +1,4 @@
-import { AvailableEventsHeaderHighlights } from "@/features/events/pages/view/AvailableEventsPage/types/availableEventsHighlights.types";
+import { AvailableEventsHeaderHighlights } from "@/features/events/subfeatures/view/pages/AvailableEventsPage/types/availableEventsHighlights.types";
 import { useGetAvailableEventsHighlights } from "@/features/events/services/useGetAvailableEventHighlights.api";
 
 

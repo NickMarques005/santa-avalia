@@ -6,7 +6,7 @@ import { WithAudit } from "../../../shared/types/audit/audit.types";
 import { WithLifecycle } from "../../../shared/types/lifecycle/lifecycle.types";
 import { CompactAppUser } from "../../../shared/types/user/user.types";
 import { DynamicImage } from "../../../shared/types/common/image/image.types";
-import type { EditDisciplineItem } from "../../events/types/edit/discipline/discipline.types";
+import type { EditDisciplineItem } from "../../events/subfeatures/edit/types/discipline/discipline.types";
 import type { FormThemeColor } from "@/shared/types/form/form-theme.types";
 
 // =================================

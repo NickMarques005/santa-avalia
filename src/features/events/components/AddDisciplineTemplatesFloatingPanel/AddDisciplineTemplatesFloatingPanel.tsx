@@ -15,8 +15,8 @@ import {
   useDisciplineDraftsBehavior,
   type DisciplineDraftsTarget,
 } from "@/features/disciplines/hooks/useDisciplineDraftsBehavior";
-import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
-import { useAddDisciplineTemplates } from "@/features/events/contexts/edit/AddDisciplineTemplatesContext";
+import { useCurrentEditEvent } from "@/features/events/subfeatures/edit/contexts/CurrentEditEventContext";
+import { useAddDisciplineTemplates } from "@/features/events/subfeatures/edit/contexts/AddDisciplineTemplatesContext";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
 import SectionGrid from "@/shared/components/composition/grid/SectionGrid";
 import styles from "./AddDisciplineTemplatesFloatingPanel.module.scss";

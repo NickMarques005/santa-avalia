@@ -1,14 +1,14 @@
 import { useCallback, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { TbEyeOff, TbSpeakerphone } from "react-icons/tb";
-import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
+import { useCurrentEventLive } from "@/features/events/subfeatures/live/contexts/CurrentLiveEventContext";
 import {
   liveEventKey,
   usePublishEventResults,
   useUnpublishEventResults,
   type LiveEventQueryData,
-} from "@/features/events/services/live";
-import { mergeLiveLifecycle } from "@/features/events/helpers/live/liveCache.helper";
+} from "@/features/events/subfeatures/live/services";
+import { mergeLiveLifecycle } from "@/features/events/subfeatures/live/helpers/liveCache.helper";
 import { mergeEventLifecycleEnvelope, type EventDetailQueryData } from "@/features/events/helpers/mergeEventInfoIntoCache";
 import { buildPublishNotes, getPublishResultsBlock } from "@/features/events/helpers/postEventResults.helper";
 import { eventResultsKey } from "@/features/evaluations/services/evaluationQueryKeys";

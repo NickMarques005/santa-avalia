@@ -11,7 +11,7 @@ import type { EvaluationDetailBundle } from "@/features/evaluations/types/evalua
 import { formResponsesToEvaluationAnswers } from "@/features/evaluations/helpers/evaluationAnswers.helpers";
 import { applyEditBlockFromError, isFormRevisionChanged, patchEditStateInCache } from "@/features/evaluations/helpers/evaluationEditBlock.helpers";
 import type { EvaluationTimer } from "@/shared/types/evaluation/evaluationTimer.types";
-import { liveEventKey } from "@/features/events/services/live/useGetLiveEvent.api";
+import { liveEventKey } from "@/features/events/subfeatures/live/services/useGetLiveEvent.api";
 import { presentationEvaluationsKey, presentationProjectsKey } from "@/features/presentations/services/presentation.api";
 import { EVALUATIONS_OVERVIEW_KEY, MY_EVALUATIONS_KEY, eventEvaluationsKey, evaluationDetailKey } from "./evaluationQueryKeys";
 import { getKnownAnsweredIds, rememberSavedAnswers } from "./evaluationAnswerSync";

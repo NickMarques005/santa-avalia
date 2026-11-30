@@ -1,6 +1,6 @@
 import type { FormAssignment } from "@/shared/types/form/form-assignment.types";
-import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
-import type { ProjectFormAssignmentView } from "@/features/events/types/edit/project/edit-project.types";
+import type { EditFormItem } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
+import type { ProjectFormAssignmentView } from "@/features/events/subfeatures/edit/types/project/edit-project.types";
 
 // Cruza os FormAssignment de um projeto (só carregam formId) com a
 // listagem de forms do evento (useListEventForms) pra resolver

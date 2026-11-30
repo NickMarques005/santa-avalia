@@ -10,7 +10,7 @@ import ImageUploadField from "@/shared/components/controls/input/ImageUploadFiel
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import SearchMemberOptionCard from "@/features/user/components/_cards/SearchMemberOptionCard";
 import { useImageHandling } from "@/shared/hooks/ui/image/useImageHandling";
-import { useOptionalCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
+import { useOptionalCurrentEditEvent } from "@/features/events/subfeatures/edit/contexts/CurrentEditEventContext";
 import { useGetEventMembers } from "@/features/events/services/useGetEventMembers.api";
 import { AcademicResponsible } from "@/shared/types/discipline/discipline.types";
 import { AcademicResponsiblesFieldProps } from "./types";

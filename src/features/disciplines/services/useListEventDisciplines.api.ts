@@ -2,11 +2,11 @@ import { useQuery, keepPreviousData, UseQueryResult } from "@tanstack/react-quer
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { DISCIPLINE_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { PaginatedResult } from "@/shared/types/api/pagination.types";
-import type { EditDisciplineItem } from "@/features/events/types/edit/discipline/discipline.types";
-import type { DisciplineTypeFilterValue } from "@/features/events/pages/edit/EditEventResourcesPages/EditDisciplineResourcePage/constants/disciplineTypeFilter.options";
-import type { DisciplineLinkageFilterValue } from "@/features/events/pages/edit/EditEventResourcesPages/EditDisciplineResourcePage/constants/disciplineLinkageFilter.options";
-import type { DisciplineSortValue } from "@/features/events/pages/edit/EditEventResourcesPages/EditDisciplineResourcePage/constants/disciplineSorter.options";
-import type { DisciplineAcademicResponsibleFilterValue } from "@/features/events/pages/edit/EditEventResourcesPages/EditDisciplineResourcePage/constants/disciplineAcademicResponsibleFilter.options";
+import type { EditDisciplineItem } from "@/features/events/subfeatures/edit/types/discipline/discipline.types";
+import type { DisciplineTypeFilterValue } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditDisciplineResourcePage/constants/disciplineTypeFilter.options";
+import type { DisciplineLinkageFilterValue } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditDisciplineResourcePage/constants/disciplineLinkageFilter.options";
+import type { DisciplineSortValue } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditDisciplineResourcePage/constants/disciplineSorter.options";
+import type { DisciplineAcademicResponsibleFilterValue } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditDisciplineResourcePage/constants/disciplineAcademicResponsibleFilter.options";
 
 export interface UseListEventDisciplinesParams {
   eventId: string | null;

@@ -11,8 +11,8 @@ import ContentSection from "@/shared/components/composition/section/ContentSecti
 import TagBatchInput from "@/shared/components/controls/input/TagBatchInput";
 import EditDisciplinePanelSidebar from "@/features/disciplines/components/EditDisciplinePanelSidebar";
 import ConfigureDisciplinesSection from "@/features/disciplines/components/ConfigureDisciplinesSection";
-import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
-import { useEditEventCreateDiscipline } from "@/features/events/contexts/edit/EditEventCreateDisciplineContext";
+import { useCurrentEditEvent } from "@/features/events/subfeatures/edit/contexts/CurrentEditEventContext";
+import { useEditEventCreateDiscipline } from "@/features/events/subfeatures/edit/contexts/EditEventCreateDisciplineContext";
 import {
   useDisciplineDraftsBehavior,
   type DisciplineDraftsTarget,

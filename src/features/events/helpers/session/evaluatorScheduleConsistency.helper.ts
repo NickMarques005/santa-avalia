@@ -1,6 +1,6 @@
 import { isValid, parseISO } from "date-fns";
 import type { FormAssignedEvaluator } from "@/shared/types/form/form-assigned-evaluator.types";
-import type { EventSession } from "@/features/events/types/edit/session/event-session.types";
+import type { EventSession } from "@/features/events/subfeatures/edit/types/session/event-session.types";
 import type { EventPeriod } from "@/shared/types/common/period/period.types";
 
 // EventPeriod não tem horário único (só startDate/endDate, ver

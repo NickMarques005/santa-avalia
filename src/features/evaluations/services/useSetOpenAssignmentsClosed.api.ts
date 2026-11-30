@@ -3,7 +3,7 @@ import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { EVALUATION_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import type { Response } from "@/shared/types/api/response.types";
-import { liveEventKey } from "@/features/events/services/live/useGetLiveEvent.api";
+import { liveEventKey } from "@/features/events/subfeatures/live/services/useGetLiveEvent.api";
 import { eventEvaluationsKey, openAssignmentsKey } from "./evaluationQueryKeys";
 
 export interface SetOpenAssignmentsClosedVars {

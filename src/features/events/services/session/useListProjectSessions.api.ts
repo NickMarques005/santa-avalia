@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { EVENT_SESSION_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { EventSession } from "@/features/events/types/edit/session/event-session.types";
+import type { EventSession } from "@/features/events/subfeatures/edit/types/session/event-session.types";
 
 // GET events/:eventId/projects/:projectId/sessions — sessões designadas a
 // qualquer FormAssignment deste projeto (um projeto pode ter mais de uma

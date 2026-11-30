@@ -2,7 +2,7 @@ import { LuCalendarClock, LuCheckCheck, LuPresentation, LuUserX } from "react-ic
 import {
   RESULT_BADGES,
   type ProjectStatusBadge,
-} from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectResourcePage/constants/projectStatusBadge.config";
+} from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditProjectResourcePage/constants/projectStatusBadge.config";
 import type { PresentationProjectStatus } from "@/features/presentations/types/presentation.types";
 
 // Fonte única do badge de status do projeto da apresentação: os resultados (em avaliação/avaliado/incompleto/

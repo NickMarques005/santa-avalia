@@ -6,7 +6,7 @@ import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import ReportContentPreview from "@/features/reports/components/ReportContentPreview";
-import { REPORT_FORMAT_CONFIG } from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage/constants/reportFormat.config";
+import { REPORT_FORMAT_CONFIG } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditReportResourcePage/constants/reportFormat.config";
 import { canDownloadReport } from "@/features/reports/hooks/useReportActions";
 import type { ReportItem } from "@/shared/types/report/report.types";
 import type { ReportContent } from "@/features/reports/types/reportContent.types";

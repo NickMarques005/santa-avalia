@@ -13,7 +13,7 @@ import {
   ASSIGNMENT_STATUS_COLORS,
   describeAssignmentProgress,
   getAssignmentProgressStatus,
-} from "@/features/events/pages/live/CurrentEventLiveEvaluationsPage/components/SessionEvaluationsCard/components/EvaluationListItem/EvaluationListItem.helpers";
+} from "@/features/events/subfeatures/live/pages/CurrentEventLiveEvaluationsPage/components/SessionEvaluationsCard/components/EvaluationListItem/EvaluationListItem.helpers";
 import type { PresentationEvaluationItem } from "@/features/presentations/types/presentation.types";
 import { OPEN_STATUSES, formatGrade } from "../../../../helpers/presentationEvaluation.helpers";
 import styles from "./PresentationFormProgressItem.module.scss";

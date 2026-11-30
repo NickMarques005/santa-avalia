@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { DISCIPLINE_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { EditDisciplineItem } from "@/features/events/types/edit/discipline/discipline.types";
+import type { EditDisciplineItem } from "@/features/events/subfeatures/edit/types/discipline/discipline.types";
 import type { AcademicResponsible } from "@/shared/types/discipline/discipline.types";
 
 export interface CreateEventDisciplineDto {

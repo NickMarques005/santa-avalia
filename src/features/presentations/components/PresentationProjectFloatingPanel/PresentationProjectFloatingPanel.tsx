@@ -26,7 +26,7 @@ import {
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useSavePresentationProject } from "@/features/presentations/services/presentation.api";
 import type { PresentationProject } from "@/features/presentations/types/presentation.types";
-import type { EditDisciplineItem } from "@/features/events/types/edit/discipline/discipline.types";
+import type { EditDisciplineItem } from "@/features/events/subfeatures/edit/types/discipline/discipline.types";
 
 interface PresentationProjectFloatingPanelProps {
   presentationId: string;

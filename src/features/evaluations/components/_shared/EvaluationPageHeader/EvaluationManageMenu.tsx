@@ -7,11 +7,11 @@ import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-pane
 import { getNoShowConfirmOptions } from "@/features/evaluations/helpers/evaluationLockConfirm.helpers";
 import { useManageEvaluation, type ManageEvaluationAction } from "@/features/evaluations/services/useManageEvaluation.api";
 import { ReopenEvaluationPanel } from "@/features/evaluations/components/_shared/ReopenEvaluationPanel";
-import DiscardEvaluationPanel from "@/features/events/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage/components/DiscardEvaluationPanel";
+import DiscardEvaluationPanel from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditEvaluationResourcePage/components/DiscardEvaluationPanel";
 import {
   getEvaluationManageActions,
   type EvaluationRowActionType,
-} from "@/features/events/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage/constants/evaluationItem.actions";
+} from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditEvaluationResourcePage/constants/evaluationItem.actions";
 import { isEventFinished } from "@/shared/types/event/event.structure.types";
 import { requestToastService } from "@/resources/toast/requestToastService";
 import getRequestErrorMessage from "@/shared/utils/server/getServerResponseErrorMessage";

@@ -1,8 +1,8 @@
 import { EventResourceActionType } from "@/features/events/constants/eventResourceActionDropdown.options";
-import { useEditEventCreateDiscipline } from "@/features/events/contexts/edit/EditEventCreateDisciplineContext";
-import { useEditEventCreateForm } from "@/features/events/contexts/edit/EditEventCreateFormContext";
-import { useEditEventCreateProject } from "@/features/events/contexts/edit/EditEventCreateProjectContext";
-import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
+import { useEditEventCreateDiscipline } from "@/features/events/subfeatures/edit/contexts/EditEventCreateDisciplineContext";
+import { useEditEventCreateForm } from "@/features/events/subfeatures/edit/contexts/EditEventCreateFormContext";
+import { useEditEventCreateProject } from "@/features/events/subfeatures/edit/contexts/EditEventCreateProjectContext";
+import { useCurrentEditEvent } from "@/features/events/subfeatures/edit/contexts/CurrentEditEventContext";
 import { useOpenGenerateReport } from "@/features/reports/hooks/useOpenGenerateReport";
 import { eventReportOrigin } from "@/features/reports/helpers/reportOrigin.helpers";
 

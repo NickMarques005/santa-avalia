@@ -2,8 +2,8 @@ import { useQuery, keepPreviousData, UseQueryResult } from "@tanstack/react-quer
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { PROJECT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { PaginatedResult } from "@/shared/types/api/pagination.types";
-import type { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
-import type { ProjectSortValue } from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectResourcePage/hooks/useEventProjectControls";
+import type { EditProjectItem } from "@/features/events/subfeatures/edit/types/project/edit-project.types";
+import type { ProjectSortValue } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditProjectResourcePage/hooks/useEventProjectControls";
 
 // Total de projetos em atenção do evento (independe dos filtros)
 export interface EventProjectsMeta {

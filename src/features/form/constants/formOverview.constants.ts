@@ -9,7 +9,7 @@ import {
 } from "react-icons/lu";
 import { FaRegUser } from "react-icons/fa";
 import { FormOverviewItem, MyFormScope } from "@/shared/types/form/form.item.types";
-import { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
+import { ResourceBadgeVariant } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
 import { FormStatus } from "../../../shared/types/form/form.types";
 
 // Abas da Biblioteca de formulários — cada uma é uma rota/coleção própria (não um filtro), como em Templates:

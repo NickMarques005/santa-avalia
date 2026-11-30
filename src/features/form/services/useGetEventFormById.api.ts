@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { EditFormDetail } from "@/features/events/types/edit/resource/resource-overview.types";
+import type { EditFormDetail } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
 
 // GET events/:eventId/forms/:id — mesmo padrão de useGetEventDisciplineById:
 // a API pode devolver o envelope {success,data} ou a entidade crua, então

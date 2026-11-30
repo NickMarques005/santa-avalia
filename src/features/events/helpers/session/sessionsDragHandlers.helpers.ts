@@ -1,5 +1,5 @@
 import { parseSessionsDragId, parseSessionsDropId } from "./sessionsDnd.helpers";
-import type { SessionFormAssignmentItem } from "@/features/events/types/edit/session/session-assignable-item.types";
+import type { SessionFormAssignmentItem } from "@/features/events/subfeatures/edit/types/session/session-assignable-item.types";
 
 export interface ResolvedSessionsDrag {
   formAssignmentIds: string[];

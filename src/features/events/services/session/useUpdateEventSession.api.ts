@@ -10,7 +10,7 @@ import { EVENT_SESSION_ENDPOINTS } from "@/shared/constants/url/server/endpoints
 import type {
   EventSession,
   UpdateEventSessionPayload,
-} from "@/features/events/types/edit/session/event-session.types";
+} from "@/features/events/subfeatures/edit/types/session/event-session.types";
 
 export interface UpdateEventSessionVars {
   eventId: string;

@@ -6,7 +6,7 @@ import {
   OptimisticListPatchContext,
 } from "@/resources/api/optimisticUpdate";
 import { DISCIPLINE_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { EditDisciplineItem } from "@/features/events/types/edit/discipline/discipline.types";
+import type { EditDisciplineItem } from "@/features/events/subfeatures/edit/types/discipline/discipline.types";
 import type { CreateEventDisciplineDto } from "./useCreateEventDiscipline.api";
 
 export type UpdateEventDisciplineDto = Partial<CreateEventDisciplineDto>;

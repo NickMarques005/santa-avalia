@@ -11,7 +11,7 @@ import type { ActionDropdownOption } from "@/shared/types/components/dropdown.ty
 import { formatScheduledDateTime } from "@/shared/utils/date/formatDate";
 import { REPORT_STATUS_CONFIG } from "@/features/admin/constants/report-status.map.labels";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
-import { REPORT_FORMAT_CONFIG } from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage/constants/reportFormat.config";
+import { REPORT_FORMAT_CONFIG } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditReportResourcePage/constants/reportFormat.config";
 import { formatReportFileSize } from "@/features/reports/helpers/formatReportFileSize";
 import { getReportSubject } from "@/features/reports/helpers/getReportSubject";
 import { canDownloadReport, canShareReport } from "@/features/reports/hooks/useReportActions";

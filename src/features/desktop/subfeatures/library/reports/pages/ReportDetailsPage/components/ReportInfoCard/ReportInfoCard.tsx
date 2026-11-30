@@ -9,9 +9,9 @@ import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import { REPORT_TYPE_MANDATORY_CONTENT } from "@/features/reports/constants/reportTypeVisuals";
 import { formatReportFileSize } from "@/features/reports/helpers/formatReportFileSize";
 import { getReportSubject } from "@/features/reports/helpers/getReportSubject";
-import { REPORT_FORMAT_CONFIG } from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage/constants/reportFormat.config";
-import { REPORT_ORIGIN_BADGE } from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage/constants/reportOrigin.config";
-import { getReportOrigin } from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage/helpers/getReportOrigin.helper";
+import { REPORT_FORMAT_CONFIG } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditReportResourcePage/constants/reportFormat.config";
+import { REPORT_ORIGIN_BADGE } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditReportResourcePage/constants/reportOrigin.config";
+import { getReportOrigin } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditReportResourcePage/helpers/getReportOrigin.helper";
 import type { ReportItem } from "@/shared/types/report/report.types";
 
 const EMPTY = "—";

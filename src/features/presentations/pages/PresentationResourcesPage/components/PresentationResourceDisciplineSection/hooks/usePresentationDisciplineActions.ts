@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { getErrorMessage } from "@/shared/utils/error/getErrorMessage";
 import type { DisciplineDraftsTarget } from "@/features/disciplines/hooks/useDisciplineDraftsBehavior";
-import type { EditDisciplineItem } from "@/features/events/types/edit/discipline/discipline.types";
+import type { EditDisciplineItem } from "@/features/events/subfeatures/edit/types/discipline/discipline.types";
 import {
   useCreatePresentationDisciplines,
   usePresentationDiscipline,

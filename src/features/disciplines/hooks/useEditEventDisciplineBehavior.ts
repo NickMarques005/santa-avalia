@@ -6,7 +6,7 @@ import {
   useUpdateEventDiscipline,
   type UpdateEventDisciplineDto,
 } from "@/features/disciplines/services/useUpdateEventDiscipline.api";
-import type { EditDisciplineItem } from "@/features/events/types/edit/discipline/discipline.types";
+import type { EditDisciplineItem } from "@/features/events/subfeatures/edit/types/discipline/discipline.types";
 import {
   editDisciplineFormSchema,
   EditDisciplineFormValues,

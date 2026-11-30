@@ -1,6 +1,6 @@
 import type { IconType } from "react-icons";
 import { LuBriefcase, LuClipboardCheck, LuCrown, LuShieldCheck } from "react-icons/lu";
-import type { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
+import type { ResourceBadgeVariant } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
 import { ROLE_LABELS_SHORT } from "@/shared/types/auth/userRole.types";
 import type { PresentationParticipant } from "../types/presentation.types";
 

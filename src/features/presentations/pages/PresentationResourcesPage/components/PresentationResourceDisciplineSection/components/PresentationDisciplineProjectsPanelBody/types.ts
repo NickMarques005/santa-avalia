@@ -1,4 +1,4 @@
-import type { EditDisciplineItem } from "@/features/events/types/edit/discipline/discipline.types";
+import type { EditDisciplineItem } from "@/features/events/subfeatures/edit/types/discipline/discipline.types";
 import type { PresentationProject } from "@/features/presentations/types/presentation.types";
 
 export interface PresentationDisciplineProjectsPanelBodyProps {

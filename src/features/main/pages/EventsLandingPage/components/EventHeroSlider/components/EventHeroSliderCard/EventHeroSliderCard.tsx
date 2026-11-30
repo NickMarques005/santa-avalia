@@ -9,7 +9,7 @@ import { formatCount } from "@/shared/utils/string/pluralize";
 import useNow from "@/shared/hooks/time/now/useNow";
 import images from "@/shared/utils/ui/images/images";
 import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
-import { buildEventDayProgress, countEventDays } from "@/features/events/helpers/live/eventDays";
+import { buildEventDayProgress, countEventDays } from "@/features/events/subfeatures/live/helpers/eventDays";
 import styles from "./EventHeroSliderCard.module.scss";
 import { EventHeroSliderCardProps } from "./types";
 import {

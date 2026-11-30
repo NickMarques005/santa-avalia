@@ -3,7 +3,7 @@ import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 import { useListEventForms } from "@/features/form/services/useListEventForms.api";
 import { useCreateFormAssignment } from "@/features/form/services/form-assignment/useCreateFormAssignment.api";
-import type { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
+import type { EditProjectItem } from "@/features/events/subfeatures/edit/types/project/edit-project.types";
 
 function extractErrorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;

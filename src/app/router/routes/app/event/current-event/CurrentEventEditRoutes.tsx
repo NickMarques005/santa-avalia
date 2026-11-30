@@ -4,38 +4,38 @@ import {
   CurrentEventEditSubPaths,
 } from "@/shared/constants/paths/app/event/currentEventEditPaths";
 import EditResourcesRoutes from "./resources/EditResourcesRoutes";
-import { CurrentEditEventProvider } from "@/features/events/contexts/edit/CurrentEditEventContext";
+import { CurrentEditEventProvider } from "@/features/events/subfeatures/edit/contexts/CurrentEditEventContext";
 import { lazy } from "react";
 
 const CurrentEventEditStructure = lazy(
-  () => import("@/features/events/components/CurrentEventEditStructure"),
+  () => import("@/features/events/subfeatures/edit/components/CurrentEventEditStructure"),
 );
 const EditEventGeneralPage = lazy(
-  () => import("@/features/events/pages/edit/EditEventGeneralPage"),
+  () => import("@/features/events/subfeatures/edit/pages/EditEventGeneralPage"),
 );
 const EditEventInfoPage = lazy(
-  () => import("@/features/events/pages/edit/EditEventInfoPage"),
+  () => import("@/features/events/subfeatures/edit/pages/EditEventInfoPage"),
 );
 const EditEventMembersPage = lazy(
-  () => import("@/features/events/pages/edit/EditEventMembersPage"),
+  () => import("@/features/events/subfeatures/edit/pages/EditEventMembersPage"),
 );
 const EditEventInvitationsPage = lazy(
-  () => import("@/features/events/pages/edit/EditEventInvitationsPage"),
+  () => import("@/features/events/subfeatures/edit/pages/EditEventInvitationsPage"),
 );
 const EditEventTasksPage = lazy(
-  () => import("@/features/events/pages/edit/EditEventTasksPage"),
+  () => import("@/features/events/subfeatures/edit/pages/EditEventTasksPage"),
 );
 const EditEventActivitiesPage = lazy(
-  () => import("@/features/events/pages/edit/EditEventActivitiesPage"),
+  () => import("@/features/events/subfeatures/edit/pages/EditEventActivitiesPage"),
 );
 const EditEventSettingsPage = lazy(
-  () => import("@/features/events/pages/edit/EditEventSettingsPage"),
+  () => import("@/features/events/subfeatures/edit/pages/EditEventSettingsPage"),
 );
 const EditEventManagementPage = lazy(
-  () => import("@/features/events/pages/edit/EditEventManagementPage"),
+  () => import("@/features/events/subfeatures/edit/pages/EditEventManagementPage"),
 );
 const EditEventSessionsPage = lazy(
-  () => import("@/features/events/pages/edit/EditEventSessionsPage"),
+  () => import("@/features/events/subfeatures/edit/pages/EditEventSessionsPage"),
 );
 
 const CurrentEventEditRoutes: RouteObject = {

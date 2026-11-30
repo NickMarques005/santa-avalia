@@ -1,6 +1,6 @@
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { ACTIVITY_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { ResourceActivityEvent } from "@/features/events/types/edit/resource/resource-activity.types";
+import type { ResourceActivityEvent } from "@/features/events/subfeatures/edit/types/resource/resource-activity.types";
 import type { GetResourceActivityTimelineArgs } from "./activity.dto.types";
 import { unwrapEnvelope } from "./helpers/unwrapEnvelope.helper";
 

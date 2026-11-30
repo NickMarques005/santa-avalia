@@ -1,4 +1,4 @@
-import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
+import { useCurrentEditEvent } from "@/features/events/subfeatures/edit/contexts/CurrentEditEventContext";
 import { getProjectEditLockReason } from "@/features/events/helpers/projectEditLock.helper";
 
 // Trava de UI da edição dos dados dos projetos (prazo `submissions.deadline`). O backend recusa as mesmas ações

@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUpdateEventProject } from "@/features/projects/services/useUpdateEventProject.api";
-import type { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
+import type { EditProjectItem } from "@/features/events/subfeatures/edit/types/project/edit-project.types";
 import {
   projectBasicFieldsSchema,
   ProjectBasicFieldsValues,

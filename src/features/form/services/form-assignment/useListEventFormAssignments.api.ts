@@ -2,7 +2,7 @@ import { useQuery, keepPreviousData, UseQueryResult } from "@tanstack/react-quer
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { FORM_ASSIGNMENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { PaginatedResult } from "@/shared/types/api/pagination.types";
-import type { SessionFormAssignmentItem } from "@/features/events/types/edit/session/session-assignable-item.types";
+import type { SessionFormAssignmentItem } from "@/features/events/subfeatures/edit/types/session/session-assignable-item.types";
 
 export interface UseListEventFormAssignmentsParams {
   eventId: string | null;

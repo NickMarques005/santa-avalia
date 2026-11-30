@@ -1,5 +1,5 @@
-import type { AvailableEventSorterValue } from "@/features/events/pages/view/AvailableEventsPage/constants/availableEventsSorter.options";
-import type { AvailableEventCategory } from "@/features/events/pages/view/AvailableEventsPage/hooks/useAvailableEventControls";
+import type { AvailableEventSorterValue } from "@/features/events/subfeatures/view/pages/AvailableEventsPage/constants/availableEventsSorter.options";
+import type { AvailableEventCategory } from "@/features/events/subfeatures/view/pages/AvailableEventsPage/hooks/useAvailableEventControls";
 import {
   useGetAvailableEvents,
   type AvailableEventsCounts,

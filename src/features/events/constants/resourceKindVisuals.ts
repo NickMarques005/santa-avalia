@@ -6,7 +6,7 @@ import {
   TbStar,
   TbChartBar,
 } from "react-icons/tb";
-import { ResourceKind } from "@/features/events/types/edit/resource/resource-overview.types";
+import { ResourceKind } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
 
 export const KIND_ICON: Record<ResourceKind, React.ComponentType<{ size?: number; color?: string }>> = {
   project: TbFolder,

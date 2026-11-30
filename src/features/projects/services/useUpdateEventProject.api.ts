@@ -6,7 +6,7 @@ import {
   OptimisticListPatchContext,
 } from "@/resources/api/optimisticUpdate";
 import { PROJECT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
+import type { EditProjectItem } from "@/features/events/subfeatures/edit/types/project/edit-project.types";
 import type { UpdateProjectDto } from "@/features/projects/types/project.dto.types";
 
 export interface UpdateEventProjectVars {

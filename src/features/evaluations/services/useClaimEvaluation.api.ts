@@ -4,7 +4,7 @@ import { EVALUATION_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import type { Response } from "@/shared/types/api/response.types";
 import type { ClaimEvaluationResult } from "@/features/evaluations/types/open-assignment.types";
-import { liveEventKey } from "@/features/events/services/live/useGetLiveEvent.api";
+import { liveEventKey } from "@/features/events/subfeatures/live/services/useGetLiveEvent.api";
 import { EVALUATIONS_OVERVIEW_KEY, MY_EVALUATIONS_KEY, eventEvaluationsKey, openAssignmentsKey } from "./evaluationQueryKeys";
 
 export interface ClaimEvaluationVars {

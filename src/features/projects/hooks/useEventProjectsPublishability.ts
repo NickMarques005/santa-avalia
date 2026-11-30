@@ -4,7 +4,7 @@ import {
   computeProjectPublishReadiness,
   type ProjectPublishReadiness,
 } from "@/features/projects/helpers/computeProjectPublishReadiness.helper";
-import type { SessionFormAssignmentItem } from "@/features/events/types/edit/session/session-assignable-item.types";
+import type { SessionFormAssignmentItem } from "@/features/events/subfeatures/edit/types/session/session-assignable-item.types";
 import type { FormStatus } from "@/shared/types/form/form.types";
 
 interface PublishabilityProject {

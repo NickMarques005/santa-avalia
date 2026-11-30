@@ -1,6 +1,6 @@
 import type { IconType } from "react-icons";
 import { LuCalendarClock, LuFilePen, LuFlag, LuRadio } from "react-icons/lu";
-import type { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
+import type { ResourceBadgeVariant } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
 import type { Presentation, CompactPresentation } from "@/features/presentations/types/presentation.types";
 
 // Fonte única de rótulo/ícone/cor do status da apresentação (mesmo papel de eventStatusDisplay).

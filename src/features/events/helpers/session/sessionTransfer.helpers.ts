@@ -2,8 +2,8 @@ import type {
   EventSession,
   SessionClipboard,
   SessionCopyField,
-} from "@/features/events/types/edit/session/event-session.types";
-import type { SessionFormAssignmentItem } from "@/features/events/types/edit/session/session-assignable-item.types";
+} from "@/features/events/subfeatures/edit/types/session/event-session.types";
+import type { SessionFormAssignmentItem } from "@/features/events/subfeatures/edit/types/session/session-assignable-item.types";
 
 // Regras puras do copiar/colar/sincronizar de sessões (ver
 // docs/plans/PLANO_SESSOES_DESATUALIZADAS.md no backend). Só estes 4 campos

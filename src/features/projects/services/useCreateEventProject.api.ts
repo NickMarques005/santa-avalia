@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { PROJECT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
+import type { EditProjectItem } from "@/features/events/subfeatures/edit/types/project/edit-project.types";
 import type { CreateProjectDto } from "@/features/projects/types/project.dto.types";
 
 export interface CreateEventProjectVars {

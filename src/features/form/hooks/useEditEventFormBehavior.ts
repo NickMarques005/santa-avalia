@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUpdateEventForm } from "@/features/form/services/useUpdateEventForm.api";
-import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
+import type { EditFormItem } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
 import { DEFAULT_FORM_SETTINGS } from "@/shared/types/form/form-settings.types";
 import {
   eventFormBasicFieldsSchema,

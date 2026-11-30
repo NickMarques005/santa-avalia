@@ -8,7 +8,7 @@ import CurrentEventViewRoutes from "./current-event/CurrentEventViewRoutes";
 const AppRouteWrapper = lazy(() => import("@/features/app/components/AppRouteWrapper/AppRouteWrapper"));
 
 const AvailableEventsPage = lazy(
-  () => import("@/features/events/pages/view/AvailableEventsPage"),
+  () => import("@/features/events/subfeatures/view/pages/AvailableEventsPage"),
 );
 
 const EventRoutes = [

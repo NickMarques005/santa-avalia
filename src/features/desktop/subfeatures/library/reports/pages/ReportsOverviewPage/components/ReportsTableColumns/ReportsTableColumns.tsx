@@ -5,10 +5,10 @@ import MuiTableCellContent from "@/shared/mui/components/table/MuiTableCellConte
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
-import type { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
-import { REPORT_FORMAT_CONFIG } from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage/constants/reportFormat.config";
-import { REPORT_ORIGIN_BADGE } from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage/constants/reportOrigin.config";
-import { getReportOrigin } from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage/helpers/getReportOrigin.helper";
+import type { ResourceBadgeVariant } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
+import { REPORT_FORMAT_CONFIG } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditReportResourcePage/constants/reportFormat.config";
+import { REPORT_ORIGIN_BADGE } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditReportResourcePage/constants/reportOrigin.config";
+import { getReportOrigin } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditReportResourcePage/helpers/getReportOrigin.helper";
 import { REPORT_STATUS_CONFIG } from "@/features/admin/constants/report-status.map.labels";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import { getReportSubject } from "@/features/reports/helpers/getReportSubject";

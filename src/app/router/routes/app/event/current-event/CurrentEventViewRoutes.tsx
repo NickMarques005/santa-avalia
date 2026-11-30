@@ -3,10 +3,10 @@ import { CurrentEventViewPaths } from "@/shared/constants/paths/app/event/curren
 import { lazy } from "react";
 
 const CurrentEventViewPageStructure = lazy(
-  () => import("@/features/events/components/CurrentEventViewStructure"),
+  () => import("@/features/events/subfeatures/view/components/CurrentEventViewStructure"),
 );
 const CurrentEventViewPage = lazy(
-  () => import("@/features/events/pages/view/CurrentEventViewPage"),
+  () => import("@/features/events/subfeatures/view/pages/CurrentEventViewPage"),
 );
 
 const CurrentEventViewRoutes: RouteObject = {

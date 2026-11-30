@@ -6,8 +6,8 @@ import {
   OptimisticArrayPatchContext,
 } from "@/resources/api/optimisticUpdate";
 import { EVENT_SESSION_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { AssignSessionPayload } from "@/features/events/types/edit/session/event-session.types";
-import type { SessionFormAssignmentItem } from "@/features/events/types/edit/session/session-assignable-item.types";
+import type { AssignSessionPayload } from "@/features/events/subfeatures/edit/types/session/event-session.types";
+import type { SessionFormAssignmentItem } from "@/features/events/subfeatures/edit/types/session/session-assignable-item.types";
 
 export interface AssignFormAssignmentsToSessionVars {
   eventId: string;

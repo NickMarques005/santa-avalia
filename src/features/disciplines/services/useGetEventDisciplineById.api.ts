@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { DISCIPLINE_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { EditDisciplineDetail } from "@/features/events/types/edit/discipline/discipline.types";
+import type { EditDisciplineDetail } from "@/features/events/subfeatures/edit/types/discipline/discipline.types";
 
 // GET events/:eventId/disciplines/:id — mesmo padrão de useGetEventBySlug: a
 // API pode devolver o envelope {success,data} ou a entidade crua, então

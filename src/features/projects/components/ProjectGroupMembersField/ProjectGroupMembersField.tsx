@@ -7,7 +7,7 @@ import FormInputField from "@/shared/components/controls/input/FormInputField";
 import CheckboxRow from "@/shared/components/controls/toggle/checkbox/CheckboxRow";
 import ImageUploadField from "@/shared/components/controls/input/ImageUploadField";
 import FieldErrorMessage from "@/shared/components/display/error/FieldErrorMessage";
-import ProjectTeamMemberCard from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectDetailPage/components/ProjectTeamMemberCard";
+import ProjectTeamMemberCard from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditProjectDetailPage/components/ProjectTeamMemberCard";
 import { generateFakeId } from "@/shared/utils/id/generateFakeId";
 import { useImageHandling } from "@/shared/hooks/ui/image/useImageHandling";
 import type {

@@ -4,7 +4,7 @@ import { EVENT_SESSION_ENDPOINTS } from "@/shared/constants/url/server/endpoints
 import type {
   PasteSessionPayload,
   PasteSessionResponse,
-} from "@/features/events/types/edit/session/event-session.types";
+} from "@/features/events/subfeatures/edit/types/session/event-session.types";
 
 export interface PasteEventSessionVars {
   eventId: string;

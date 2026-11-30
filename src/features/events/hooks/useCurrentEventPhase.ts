@@ -1,4 +1,4 @@
-import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
+import { useCurrentEditEvent } from "@/features/events/subfeatures/edit/contexts/CurrentEditEventContext";
 import {
   getEventEndedLabel,
   isEventClosedStatus,

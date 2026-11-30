@@ -1,0 +1,350 @@
+import React from "react";
+import { SettingVisibility } from "../components/SettingsViews/atoms/visibility.atoms";
+import {
+  SettingRegistrationEnabled,
+  SettingRegistrationApproval,
+  SettingRegistrationMaxParticipants,
+  SettingRegistrationDeadline,
+  SettingRegistrationAllowDirectAdd,
+} from "../components/SettingsViews/atoms/registration.atoms";
+import {
+  SettingNotificationNotifyRoles,
+  SettingNotificationReminderBeforeStart,
+  SettingNotificationReminderEndingSoon,
+  SettingNotificationReminderPendingEvaluations,
+} from "../components/SettingsViews/atoms/notification.atoms";
+import {
+  SettingEvaluationAnonymous,
+  SettingEvaluationFeedbackPublic,
+  SettingEvaluationResultsVisible,
+  SettingEvaluationResultScale,
+  SettingEvaluationConsolidationMethod,
+  SettingEvaluationOutlierThreshold,
+  SettingEvaluationTimerMinutes,
+} from "../components/SettingsViews/atoms/evaluation.atoms";
+import {
+  SettingSubmissionsDeadline,
+  SettingSubmissionsEditsAfterDeadline,
+} from "../components/SettingsViews/atoms/submissions.atoms";
+import {
+  SettingFormBuilderAllowGeneralComment,
+  SettingFormBuilderAutoVersioning,
+  SettingFormBuilderAverageScore,
+  SettingFormBuilderMaxScore,
+  SettingFormBuilderQuestionsRequired,
+  SettingFormBuilderRequireJustification,
+  SettingFormBuilderScoringMode,
+  SettingFormBuilderShowWeights,
+} from "../components/SettingsViews/atoms/formBuilder.atoms";
+import { SettingCollaborationPresence } from "../components/SettingsViews/atoms/collaboration.atoms";
+import {
+  SettingReportsAllowEvaluatorSelfReports,
+  SettingReportsPrimaryColor,
+  SettingReportsLogo,
+} from "../components/SettingsViews/atoms/reports.atoms";
+import {
+  SETTINGS_VIEWS,
+  SettingsViewType,
+} from "@/features/events/subfeatures/edit/types/settings.view.types";
+import { SettingRolesPermissions } from "../components/SettingsViews/atoms/roles.atoms";
+import {
+  SettingDisplayShowProjects,
+  SettingDisplayShowDisciplines,
+  SettingDisplayShowMembers,
+} from "../components/SettingsViews/atoms/display.atoms";
+
+export interface SettingSearchEntry {
+  id: string;
+  label: string;
+  section: string;
+  view: SettingsViewType;
+  keywords?: string[];
+  component: React.ComponentType;
+}
+
+export const SETTINGS_SEARCH_REGISTRY: SettingSearchEntry[] = [
+  {
+    id: "visibility",
+    label: "Visibilidade do Evento",
+    section: "Visibilidade do Evento",
+    view: SETTINGS_VIEWS.VISIBILITY,
+    keywords: ["público", "privado", "não listado", "acesso", "link"],
+    component: SettingVisibility,
+  },
+  {
+    id: "roles.permissions",
+    label: "Permissões por cargo",
+    section: "Permissões por Cargo",
+    view: SETTINGS_VIEWS.ROLES,
+    keywords: [
+      "cargo", "permissão", "papel", "role", "organizador",
+      "administrador", "gerente", "avaliador", "acesso",
+    ],
+    component: SettingRolesPermissions,
+  },
+  {
+    id: "display.showProjects",
+    label: "Exibir projetos",
+    section: "Exibição Pública",
+    view: SETTINGS_VIEWS.DISPLAY,
+    keywords: ["projetos", "exibir", "página pública", "vitrine"],
+    component: SettingDisplayShowProjects,
+  },
+  {
+    id: "display.showDisciplines",
+    label: "Exibir disciplinas",
+    section: "Exibição Pública",
+    view: SETTINGS_VIEWS.DISPLAY,
+    keywords: ["disciplinas", "exibir", "página pública"],
+    component: SettingDisplayShowDisciplines,
+  },
+  {
+    id: "display.showMembers",
+    label: "Exibir membros",
+    section: "Exibição Pública",
+    view: SETTINGS_VIEWS.DISPLAY,
+    keywords: ["membros", "exibir", "página pública", "participantes"],
+    component: SettingDisplayShowMembers,
+  },
+  {
+    id: "registration.enabled",
+    label: "Habilitar inscrições",
+    section: "Inscrições / Participantes",
+    view: SETTINGS_VIEWS.REGISTRATION,
+    keywords: ["inscrição", "entrada", "participação", "solicitar"],
+    component: SettingRegistrationEnabled,
+  },
+  {
+    id: "registration.requireApproval",
+    label: "Exigir aprovação",
+    section: "Inscrições / Participantes",
+    view: SETTINGS_VIEWS.REGISTRATION,
+    keywords: ["aprovação", "pendente", "gerente", "aceitar"],
+    component: SettingRegistrationApproval,
+  },
+  {
+    id: "registration.maxParticipants",
+    label: "Vagas máximas",
+    section: "Inscrições / Participantes",
+    view: SETTINGS_VIEWS.REGISTRATION,
+    keywords: ["vagas", "limite", "capacidade", "lotação"],
+    component: SettingRegistrationMaxParticipants,
+  },
+  {
+    id: "registration.registrationDeadline",
+    label: "Prazo de inscrição",
+    section: "Inscrições / Participantes",
+    view: SETTINGS_VIEWS.REGISTRATION,
+    keywords: ["prazo", "data", "deadline", "encerramento"],
+    component: SettingRegistrationDeadline,
+  },
+  {
+    id: "registration.allowDirectAdd",
+    label: "Adicionar membros diretamente",
+    section: "Inscrições / Participantes",
+    view: SETTINGS_VIEWS.REGISTRATION,
+    keywords: ["adicionar", "direto", "membro", "convite", "sem aceite"],
+    component: SettingRegistrationAllowDirectAdd,
+  },
+  {
+    id: "notifications.notifyRoles",
+    label: "Cargos que recebem alertas",
+    section: "Notificações",
+    view: SETTINGS_VIEWS.NOTIFICATIONS,
+    keywords: ["cargo", "papel", "quem recebe", "alerta", "destinatário", "organização"],
+    component: SettingNotificationNotifyRoles,
+  },
+  {
+    id: "notifications.reminders.beforeStart",
+    label: "Lembretes antes do início",
+    section: "Notificações",
+    view: SETTINGS_VIEWS.NOTIFICATIONS,
+    keywords: ["lembrete", "antes", "início", "24 horas", "1 hora", "aviso"],
+    component: SettingNotificationReminderBeforeStart,
+  },
+  {
+    id: "notifications.reminders.endingSoon",
+    label: "Aviso de que o evento está acabando",
+    section: "Notificações",
+    view: SETTINGS_VIEWS.NOTIFICATIONS,
+    keywords: ["fim", "acabando", "encerrar", "falta pouco", "aviso"],
+    component: SettingNotificationReminderEndingSoon,
+  },
+  {
+    id: "notifications.reminders.pendingEvaluations",
+    label: "Lembrete de avaliações pendentes",
+    section: "Notificações",
+    view: SETTINGS_VIEWS.NOTIFICATIONS,
+    keywords: ["lembrete", "pendente", "avaliação", "avaliador", "cobrança"],
+    component: SettingNotificationReminderPendingEvaluations,
+  },
+  {
+    id: "evaluation.anonymous",
+    label: "Avaliações anônimas",
+    section: "Avaliação",
+    view: SETTINGS_VIEWS.EVALUATION,
+    keywords: ["anônimo", "identidade", "ocultar", "avaliador"],
+    component: SettingEvaluationAnonymous,
+  },
+  {
+    id: "evaluation.feedbackVisibleToPublic",
+    label: "Avaliações públicas",
+    section: "Avaliação",
+    view: SETTINGS_VIEWS.EVALUATION,
+    keywords: ["feedback", "comentário", "avaliações", "nota", "público", "visível", "resultado"],
+    component: SettingEvaluationFeedbackPublic,
+  },
+  {
+    id: "evaluation.resultsVisibleToEvaluators",
+    label: "Resultado visível aos avaliadores",
+    section: "Avaliação",
+    view: SETTINGS_VIEWS.EVALUATION,
+    keywords: ["resultado", "nota", "posição", "ranking", "avaliador", "ver resultado"],
+    component: SettingEvaluationResultsVisible,
+  },
+  {
+    id: "evaluation.resultMaxScore",
+    label: "Escala da nota final",
+    section: "Avaliação",
+    view: SETTINGS_VIEWS.EVALUATION,
+    keywords: ["escala", "nota máxima", "ranking", "resultado", "0 a 10", "0 a 100", "porcentagem"],
+    component: SettingEvaluationResultScale,
+  },
+  {
+    id: "evaluation.consolidationMethod",
+    label: "Cálculo da nota consolidada",
+    section: "Avaliação",
+    view: SETTINGS_VIEWS.EVALUATION,
+    keywords: ["consolidação", "média", "ponderada", "simples", "nota final", "peso do avaliador"],
+    component: SettingEvaluationConsolidationMethod,
+  },
+  {
+    id: "evaluation.evaluationTimerMinutes",
+    label: "Tempo por avaliação",
+    section: "Avaliação",
+    view: SETTINGS_VIEWS.EVALUATION,
+    keywords: ["cronômetro", "timer", "tempo", "minutos", "duração", "avaliação"],
+    component: SettingEvaluationTimerMinutes,
+  },
+  {
+    id: "evaluation.outlierThresholdPoints",
+    label: "Limite para avaliação discrepante",
+    section: "Avaliação",
+    view: SETTINGS_VIEWS.EVALUATION,
+    keywords: ["outlier", "discrepante", "desvio", "fora da curva", "limite", "pontos"],
+    component: SettingEvaluationOutlierThreshold,
+  },
+  {
+    id: "submissions.deadline",
+    label: "Prazo para editar os projetos",
+    section: "Projetos e Prazo de Edição",
+    view: SETTINGS_VIEWS.SUBMISSIONS,
+    keywords: ["prazo", "data", "deadline", "projeto", "travar", "editar", "dados do projeto"],
+    component: SettingSubmissionsDeadline,
+  },
+  {
+    id: "submissions.allowEditsAfterDeadline",
+    label: "Permitir editar após o prazo",
+    section: "Projetos e Prazo de Edição",
+    view: SETTINGS_VIEWS.SUBMISSIONS,
+    keywords: ["edição", "prazo", "deadline", "projeto", "alterar", "liberar", "dados do projeto"],
+    component: SettingSubmissionsEditsAfterDeadline,
+  },
+  {
+    id: "formBuilder.autoVersioningEnabled",
+    label: "Versionamento automático",
+    section: "Formulários Personalizados",
+    view: SETTINGS_VIEWS.FORM_BUILDER,
+    keywords: ["versão", "versionamento", "histórico", "checkpoint", "formulário"],
+    component: SettingFormBuilderAutoVersioning,
+  },
+  {
+    id: "formBuilder.defaultQuestionsRequired",
+    label: "Perguntas obrigatórias por padrão",
+    section: "Formulários Personalizados",
+    view: SETTINGS_VIEWS.FORM_BUILDER,
+    keywords: ["pergunta", "obrigatória", "required", "formulário", "padrão"],
+    component: SettingFormBuilderQuestionsRequired,
+  },
+  {
+    id: "formBuilder.defaultScoringMode",
+    label: "Pontuação ao criar formulário",
+    section: "Formulários Personalizados",
+    view: SETTINGS_VIEWS.FORM_BUILDER,
+    keywords: ["pontuação", "nota", "escala", "formulário", "padrão"],
+    component: SettingFormBuilderScoringMode,
+  },
+  {
+    id: "formBuilder.defaultMaxScore",
+    label: "Nota máxima padrão",
+    section: "Formulários Personalizados",
+    view: SETTINGS_VIEWS.FORM_BUILDER,
+    keywords: ["nota máxima", "escala", "10", "100", "formulário"],
+    component: SettingFormBuilderMaxScore,
+  },
+
+  {
+    id: "formBuilder.requireJustificationBelowAverage",
+    label: "Exigir justificativa para nota abaixo da média",
+    section: "Formulários Personalizados",
+    view: SETTINGS_VIEWS.FORM_BUILDER,
+    keywords: ["justificativa", "nota baixa", "abaixo da média", "avaliador"],
+    component: SettingFormBuilderRequireJustification,
+  },
+  {
+    id: "formBuilder.defaultAverageScore",
+    label: "Nota média de referência",
+    section: "Formulários Personalizados",
+    view: SETTINGS_VIEWS.FORM_BUILDER,
+    keywords: ["média", "referência", "justificativa", "nota"],
+    component: SettingFormBuilderAverageScore,
+  },
+  {
+    id: "formBuilder.allowGeneralComment",
+    label: "Permitir comentário geral",
+    section: "Formulários Personalizados",
+    view: SETTINGS_VIEWS.FORM_BUILDER,
+    keywords: ["comentário", "comentario", "feedback", "observação", "avaliador", "conclusão"],
+    component: SettingFormBuilderAllowGeneralComment,
+  },
+  {
+    id: "formBuilder.showWeightsToEvaluator",
+    label: "Mostrar pesos ao avaliador",
+    section: "Formulários Personalizados",
+    view: SETTINGS_VIEWS.FORM_BUILDER,
+    keywords: ["peso", "pesos", "avaliador", "pergunta", "formulário"],
+    component: SettingFormBuilderShowWeights,
+  },
+  {
+    id: "collaboration.presence",
+    label: "Presença online",
+    section: "Colaboração em Tempo Real",
+    view: SETTINGS_VIEWS.COLLABORATION,
+    keywords: ["presença", "online", "quem está editando", "ao vivo", "form builder", "colaboração", "status"],
+    component: SettingCollaborationPresence,
+  },
+  {
+    id: "reports.allowEvaluatorSelfReports",
+    label: "Avaliadores podem gerar o próprio relatório",
+    section: "Relatórios",
+    view: SETTINGS_VIEWS.REPORTS,
+    keywords: ["relatório", "avaliador", "efêmero", "geração restrita"],
+    component: SettingReportsAllowEvaluatorSelfReports,
+  },
+  {
+    id: "reports.appearance.primaryColor",
+    label: "Cor principal dos relatórios",
+    section: "Relatórios",
+    view: SETTINGS_VIEWS.REPORTS,
+    keywords: ["relatório", "cor", "tema", "aparência"],
+    component: SettingReportsPrimaryColor,
+  },
+  {
+    id: "reports.appearance.logoImageId",
+    label: "Logo dos relatórios",
+    section: "Relatórios",
+    view: SETTINGS_VIEWS.REPORTS,
+    keywords: ["relatório", "logo", "marca", "aparência"],
+    component: SettingReportsLogo,
+  },
+];

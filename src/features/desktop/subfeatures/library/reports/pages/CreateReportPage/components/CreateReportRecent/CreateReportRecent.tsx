@@ -4,7 +4,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
 import { formatCompactRelativeTime } from "@/shared/utils/date/formatDate";
-import { REPORT_FORMAT_CONFIG } from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage/constants/reportFormat.config";
+import { REPORT_FORMAT_CONFIG } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditReportResourcePage/constants/reportFormat.config";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import useListReports from "@/features/reports/services/useListReports.api";
 import useReportActions, { canDownloadReport } from "@/features/reports/hooks/useReportActions";

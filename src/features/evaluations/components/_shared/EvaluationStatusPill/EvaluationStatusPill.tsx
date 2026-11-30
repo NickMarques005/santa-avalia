@@ -6,7 +6,7 @@ import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.type
 import {
   STATUS_LABELS,
   overdueLabel,
-} from "@/features/events/pages/live/CurrentEventLiveEvaluationsPage/components/SessionEvaluationsCard/components/EvaluationListItem/EvaluationListItem.helpers";
+} from "@/features/events/subfeatures/live/pages/CurrentEventLiveEvaluationsPage/components/SessionEvaluationsCard/components/EvaluationListItem/EvaluationListItem.helpers";
 
 interface EvaluationStatusPillProps {
   status: EvaluationStatus;

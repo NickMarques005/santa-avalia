@@ -3,28 +3,28 @@ import { CurrentEventLivePaths } from "@/shared/constants/paths/app/event/curren
 import { lazy } from "react";
 
 const CurrentEventLivePageStructure = lazy(
-  () => import("@/features/events/components/CurrentEventLiveStructure"),
+  () => import("@/features/events/subfeatures/live/components/CurrentEventLiveStructure"),
 );
 const CurrentEventLiveGeneralPage = lazy(
-  () => import("@/features/events/pages/live/CurrentEventLiveGeneralPage"),
+  () => import("@/features/events/subfeatures/live/pages/CurrentEventLiveGeneralPage"),
 );
 const CurrentEventLiveSessionsPage = lazy(
-  () => import("@/features/events/pages/live/CurrentEventLiveSessionsPage"),
+  () => import("@/features/events/subfeatures/live/pages/CurrentEventLiveSessionsPage"),
 );
 const CurrentEventLiveProjectsPage = lazy(
-  () => import("@/features/events/pages/live/CurrentEventLiveProjectsPage"),
+  () => import("@/features/events/subfeatures/live/pages/CurrentEventLiveProjectsPage"),
 );
 const CurrentEventLiveProjectDetailPage = lazy(
-  () => import("@/features/events/pages/live/CurrentEventLiveProjectDetailPage"),
+  () => import("@/features/events/subfeatures/live/pages/CurrentEventLiveProjectDetailPage"),
 );
 const CurrentEventLiveEvaluationsPage = lazy(
-  () => import("@/features/events/pages/live/CurrentEventLiveEvaluationsPage"),
+  () => import("@/features/events/subfeatures/live/pages/CurrentEventLiveEvaluationsPage"),
 );
 const CurrentEventLiveMyEvaluationsPage = lazy(
-  () => import("@/features/events/pages/live/CurrentEventLiveMyEvaluationsPage"),
+  () => import("@/features/events/subfeatures/live/pages/CurrentEventLiveMyEvaluationsPage"),
 );
 const CurrentEventLiveSettingsPage = lazy(
-  () => import("@/features/events/pages/live/CurrentEventLiveSettingsPage"),
+  () => import("@/features/events/subfeatures/live/pages/CurrentEventLiveSettingsPage"),
 );
 
 // A avaliação individual (/avaliacoes/:evaluationId) NÃO vive aqui: é uma rota

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useListEventProjects } from "@/features/projects/services/useListEventProjects.api";
 import { useCreateFormAssignment } from "@/features/form/services/form-assignment/useCreateFormAssignment.api";
-import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
+import type { EditFormItem } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
 
 function extractErrorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;

@@ -12,8 +12,8 @@ import { isManuallyUnlockable, manageSuccessMessage, UNLOCKED_MESSAGE } from "@/
 import { getLockConfirmOptions, getNoShowConfirmOptions } from "@/features/evaluations/helpers/evaluationLockConfirm.helpers";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
-import DiscardEvaluationPanel from "@/features/events/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage/components/DiscardEvaluationPanel";
-import type { EvaluationRowActionType } from "@/features/events/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage/constants/evaluationItem.actions";
+import DiscardEvaluationPanel from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditEvaluationResourcePage/components/DiscardEvaluationPanel";
+import type { EvaluationRowActionType } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditEvaluationResourcePage/constants/evaluationItem.actions";
 import type { LiveEvaluationSummary } from "@/features/events/types/event.live.evaluation.types";
 
 // O mínimo de uma avaliação para as ações de linha (live e "Disponíveis para avaliar").

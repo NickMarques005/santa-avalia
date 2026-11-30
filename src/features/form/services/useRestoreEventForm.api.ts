@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
+import type { EditFormItem } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
 
 export interface RestoreEventFormVars {
   eventId: string;

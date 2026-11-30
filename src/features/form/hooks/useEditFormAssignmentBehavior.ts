@@ -5,7 +5,7 @@ import { useUpdateFormAssignment } from "@/features/form/services/form-assignmen
 import type { FormAssignment } from "@/shared/types/form/form-assignment.types";
 import type { FormAssignedEvaluator } from "@/shared/types/form/form-assigned-evaluator.types";
 import type { EventMember } from "@/shared/types/event/event.types";
-import type { EventSession } from "@/features/events/types/edit/session/event-session.types";
+import type { EventSession } from "@/features/events/subfeatures/edit/types/session/event-session.types";
 import type { EventPeriod } from "@/shared/types/common/period/period.types";
 import { DEFAULT_OPEN_EVALUATORS_LIMIT } from "@/features/form/constants/openEvaluatorsLimit.constants";
 import { getEvaluatorsOutsideWindow } from "@/features/events/helpers/session/evaluatorScheduleConsistency.helper";

@@ -2,7 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { Response } from "@/shared/types/api/response.types";
-import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
+import type { EditFormItem } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
 import type { CreateEventFormFromTemplateDto } from "@/shared/types/form/form.dto.types";
 
 export interface CreateEventFormFromTemplateVars {

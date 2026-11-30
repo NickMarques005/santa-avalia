@@ -2,8 +2,8 @@ import { useQuery, keepPreviousData, UseQueryResult } from "@tanstack/react-quer
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { PaginatedResult } from "@/shared/types/api/pagination.types";
-import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
-import type { EventFormSortValue, EventFormStatusFilterValue } from "@/features/events/pages/edit/EditEventResourcesPages/EditFormResourcePage/types.ts/event-form.types";
+import type { EditFormItem } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
+import type { EventFormSortValue, EventFormStatusFilterValue } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditFormResourcePage/types.ts/event-form.types";
 
 // Total de forms em atenção do evento (independe dos filtros)
 export interface EventFormsMeta {

@@ -10,9 +10,9 @@ import HoverRevealWrapper from "@/shared/components/composition/wrapper/HoverRev
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
 import PresenceFloatingWrapper from "@/shared/components/collaboration/PresenceFloatingWrapper";
-import { useResourcesCollaboration } from "@/features/events/contexts/edit/ResourcesCollaborationContext";
+import { useResourcesCollaboration } from "@/features/events/subfeatures/edit/contexts/ResourcesCollaborationContext";
 import { FORM_REVISION_BADGE } from "@/features/form/constants/formOverview.constants";
-import { getFormStatusBadge } from "@/features/events/pages/edit/EditEventResourcesPages/EditFormResourcePage/constants/formBadge.config";
+import { getFormStatusBadge } from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/EditFormResourcePage/constants/formBadge.config";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { ProjectFormsGridCardProps } from "./types";
 import styles from "./ProjectFormGridCard.module.scss";

@@ -3,7 +3,7 @@ import type {
   EventActivityScope,
 } from "@/features/activities/types/activity.types";
 import type { ActivityLastSeenScope } from "@/features/activities/types/activity-last-seen.types";
-import type { ResourceActivityPeriodKey } from "@/features/events/types/edit/resource/resource-activity.types";
+import type { ResourceActivityPeriodKey } from "@/features/events/subfeatures/edit/types/resource/resource-activity.types";
 
 export type ActivitySortOrder = "recent" | "oldest";
 

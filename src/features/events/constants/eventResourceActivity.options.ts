@@ -1,4 +1,4 @@
-import { ResourceActivityPeriodKey } from "@/features/events/types/edit/resource/resource-activity.types";
+import { ResourceActivityPeriodKey } from "@/features/events/subfeatures/edit/types/resource/resource-activity.types";
 
 export const RESOURCE_ACTIVITY_PERIOD_OPTIONS: {
   value: ResourceActivityPeriodKey;

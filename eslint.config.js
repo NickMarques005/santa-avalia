@@ -30,4 +30,23 @@ export default tseslint.config(
       ],
     },
   },
+  // Camadas: shared/ e resources/ são a base do app e não conhecem as features.
+  // `warn` enquanto a reorganização (PLANO_ORGANIZACAO_FRONT R1/R2) zera as violações; depois vira `error`.
+  {
+    files: ['src/shared/**/*.{ts,tsx}', 'src/resources/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'warn',
+        {
+          patterns: [
+            {
+              group: ['@/features/*', '@features/*', '@*-feature/*', '**/features/*'],
+              message:
+                'shared/ e resources/ não importam features/. Mova o tipo/componente para shared/ (ou o uso para a feature).',
+            },
+          ],
+        },
+      ],
+    },
+  },
 )

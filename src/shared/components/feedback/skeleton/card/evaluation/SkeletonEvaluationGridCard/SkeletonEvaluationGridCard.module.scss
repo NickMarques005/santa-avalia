@@ -1,0 +1,85 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px;
+  background: #fdfdfd;
+  border-radius: 12px;
+  box-shadow: $shadow-ambient-lg;
+}
+
+.media {
+  position: relative;
+  height: 150px;
+  flex-shrink: 0;
+}
+
+.pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.dateTile {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+}
+
+.ring {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  padding: 12px 6px;
+  min-width: 0;
+}
+
+// Cada linha tem a altura real do texto (font-size × line-height); a barra fica centralizada nela.
+.row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.eyebrow {
+  height: 17px;
+  gap: 6px;
+}
+
+.title {
+  height: 21px;
+}
+
+.formRow {
+  height: 23px;
+}
+
+.evaluatorRow {
+  height: 24px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 6px 2px;
+  border-top: 1px solid #f1f2f4;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}

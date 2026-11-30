@@ -1,3 +1,4 @@
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import { useEffect, useMemo, useState } from "react";
 import { useTemplatesOutlet } from "@/features/desktop/subfeatures/library/templates/components/TemplatesStructure/templatesOutlet";
 import styles from "./FormTemplatesPage.module.scss";
@@ -15,7 +16,7 @@ import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-pane
 import EditFormTemplateSidebar from "@/features/templates/components/form/EditFormTemplateSidebar";
 import SingleFormTemplateExportFloatingPanel from "@/features/templates/components/form/export/SingleFormTemplateExportFloatingPanel";
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = GRID_PAGE_SIZE;
 
 const FormTemplatesPage: React.FC = () => {
   const { search } = useTemplatesOutlet();

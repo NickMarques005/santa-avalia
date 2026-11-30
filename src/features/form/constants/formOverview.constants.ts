@@ -25,6 +25,9 @@ export const FORMS_TAB_LABEL: Record<FormsTabType, string> = {
   project: "Projetos",
 };
 
+// Rota da lixeira da biblioteca (irmã das abas, mesmo nível de `:tab`)
+export const FORMS_BIN_SLUG = "lixeira";
+
 // Segmento da URL (biblioteca/formularios/:tab)
 export const FORMS_TAB_SLUG: Record<FormsTabType, string> = {
   public: "publicos",

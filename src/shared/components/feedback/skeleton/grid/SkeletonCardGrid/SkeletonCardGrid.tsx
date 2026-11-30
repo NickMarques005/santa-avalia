@@ -1,6 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from "react";
 import styles from "./SkeletonCardGrid.module.scss";
 import SkeletonBox from "../../box/SkeletonBox";
+import { cappedGridColumns } from "@/shared/utils/ui/size/cappedGridColumns";
 
 interface SkeletonCardGridProps {
   items?: number;
@@ -66,7 +67,7 @@ const SkeletonCardGrid: FC<SkeletonCardGridProps> = ({
       ref={containerRef}
       className={`${styles.grid}${gridClassName ? ` ${gridClassName}` : ""}`}
       style={{
-        gridTemplateColumns: `repeat(auto-fill, minmax(${cardMinWidth}px, 1fr))`,
+        gridTemplateColumns: cappedGridColumns(cardMinWidth, gridGap, maxColumns),
         gap: `${gridGap}px`,
       }}
     >

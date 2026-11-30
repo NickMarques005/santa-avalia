@@ -11,10 +11,10 @@ export type TimeHHMM = string; // formato esperado: "HH:mm" (validar em runtime)
 export type Timezone = string; // IANA timezone, ex: "America/Sao_Paulo"
 
 export interface SlotMeta {
-  title?: string; // ex: "Sessão de Avaliação A"
-  description?: string; // descrição curta
-  location?: string; // texto livre - nome do local/sala/ambiente (não há entidade de Local no sistema)
-  isVirtual?: boolean; // sessão remota
+  title?: string | null; // ex: "Sessão de Avaliação A"
+  description?: string | null; // descrição curta
+  location?: string | null; // texto livre - nome do local/sala/ambiente (não há entidade de Local no sistema)
+  isVirtual?: boolean | null; // sessão remota
 }
 
 export type Recurrence = "single" | "daily" | "weekly";
@@ -27,20 +27,20 @@ export interface BaseSlot {
   endTime: TimeHHMM;
   // zona horária opcional por slot — em geral preferir timezone no EventPeriod
   // se não fornecido, usa EventPeriod.timezone
-  timezone?: Timezone;
+  timezone?: Timezone | null;
   // Limita a aplicação da regra do slot dentro do EventPeriod
   // (útil quando um slot só vale para parte do período do evento)
-  effectiveStartDate?: DateString; // inclusive
-  effectiveEndDate?: DateString; // inclusive
+  effectiveStartDate?: DateString | null; // inclusive
+  effectiveEndDate?: DateString | null; // inclusive
   // para recurrences: intervalo entre repetições (ex: a cada 2 semanas)
-  interval?: number; // default 1
+  interval?: number | null; // default 1
   // dias da semana aplicáveis. 0 = Domingo, 1 = Segunda ... 6 = Sábado
-  weekdays?: number[];
+  weekdays?: number[] | null;
   // exceções e inclusões específicas (datas YYYY-MM-DD)
-  excludedDates?: DateString[]; // datas que serão puladas
-  includedDates?: DateString[]; // datas adicionais fora da regra
+  excludedDates?: DateString[] | null; // datas que serão puladas
+  includedDates?: DateString[] | null; // datas adicionais fora da regra
   // metadados descritivos
-  meta?: SlotMeta;
+  meta?: SlotMeta | null;
 }
 
 export interface SingleSlot extends BaseSlot {

@@ -11,40 +11,13 @@ import {
   useLiveEventProjectDetail,
   useLiveEventProjectSessions,
 } from "@/features/events/hooks/live";
-import {
-  buildCurrentEventLivePath,
-  CompleteCurrentEventLivePaths,
-} from "@/shared/constants/paths/app/event/currentEventLivePaths";
+import { buildCurrentEventLivePath } from "@/shared/constants/paths/app/event/currentEventLivePaths";
+import { buildLiveEvaluationsPathForProject, buildLiveSessionsPathWithFocus } from "@/features/events/helpers/live/liveProjectPaths";
 import { buildProjectDetailPath } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 import LiveProjectDetailHeader from "./components/LiveProjectDetailHeader";
 import LiveProjectDisciplinesSection from "./components/LiveProjectDisciplinesSection";
 import LiveProjectSessionsSection from "./components/LiveProjectSessionsSection";
 import LiveProjectEvaluationsSection from "./components/LiveProjectEvaluationsSection";
-
-// A aba Avaliações não recebe filtro via useEventNavigation (só troca :id) —
-// mesma técnica pontual usada pelo card de resumo de sessões da aba
-// Avaliações (query param direto pelo router, sem estender o helper genérico).
-function buildEvaluationsPathWithProjectFilter(
-  eventId: string,
-  projectId: string,
-): string {
-  const path = CompleteCurrentEventLivePaths.EVALUATIONS.replace(
-    ":id",
-    encodeURIComponent(eventId),
-  );
-  return `${path}?projectId=${encodeURIComponent(projectId)}`;
-}
-
-function buildSessionsPathWithFocus(
-  eventId: string,
-  sessionId: string,
-): string {
-  const path = CompleteCurrentEventLivePaths.SESSIONS.replace(
-    ":id",
-    encodeURIComponent(eventId),
-  );
-  return `${path}?sessionId=${encodeURIComponent(sessionId)}`;
-}
 
 const CurrentEventLiveProjectDetailPage: React.FC = () => {
   const { projectId } = useParams<{ projectId: string }>();
@@ -121,7 +94,7 @@ const CurrentEventLiveProjectDetailPage: React.FC = () => {
           project={project}
           manageTo={event?.permissions.canManageResources ? buildProjectDetailPath(eventId, project.id) : undefined}
           onViewEvaluations={() =>
-            navigate(buildEvaluationsPathWithProjectFilter(eventId, project.id))
+            navigate(buildLiveEvaluationsPathForProject(eventId, project.id))
           }
         />
       </div>
@@ -136,7 +109,7 @@ const CurrentEventLiveProjectDetailPage: React.FC = () => {
               groups={sessionGroups}
               isLoading={isLoadingSessions}
               onSelectSession={(sessionId) =>
-                navigate(buildSessionsPathWithFocus(eventId, sessionId))
+                navigate(buildLiveSessionsPathWithFocus(eventId, sessionId))
               }
             />
 

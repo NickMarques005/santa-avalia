@@ -57,7 +57,7 @@ export function toActiveEvaluationItem(item: BaseEvaluationItem): ActiveEvaluati
     projectId: item.projectId,
     projectName: item.projectName,
     projectImage: item.projectImageUrl ?? undefined,
-    startedAt: item.startedAt ?? item.updatedAt,
+    lastActivityAt: item.updatedAt ?? item.startedAt,
     progressPct: total > 0 ? Math.min(100, Math.round((filled / total) * 100)) : 0,
     criteriaFilled: filled,
     criteriaTotal: total,

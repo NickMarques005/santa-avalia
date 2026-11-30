@@ -5,7 +5,6 @@
   padding: 1.6rem 2.5rem;
   border-bottom: none;
   overflow: hidden;
-  will-change: transform, opacity;
   pointer-events: auto;
 }
 
@@ -40,12 +39,22 @@
   z-index: 2;
 }
 
+.compactActions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  // Sem evento em andamento o botão não renderiza: o espaço some junto.
+  &:empty {
+    display: none;
+  }
+}
+
 .clipWrapper {
   overflow: hidden;
   flex: 1 1 0;
   min-width: 0;
   height: calc(var(--control-height) + 1rem);
-  will-change: transform, opacity;
 }
 
 .contentRow {
@@ -55,7 +64,6 @@
   width: 100%;
   gap: 16px;
   height: 100%;
-  will-change: transform;
   min-width: max-content;
 }
 

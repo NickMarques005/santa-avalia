@@ -8,7 +8,6 @@ import {
 import UserNavigationContainer from "../../UserNavigationContainer";
 import GlobalSearchButton from "@/features/search/components/GlobalSearchButton";
 import WrapperLogoApp from "../../../primitives/logo/WrapperLogoApp";
-import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import { desktopPageHeaderToggleItems } from "@/shared/constants/controls/toggle/desktop-header.toggles";
 import { LuMenu } from "react-icons/lu";
 import useFloatingObstacle from "@/shared/hooks/ui/drag/useFloatingObstacle";
@@ -21,7 +20,6 @@ const MobileDesktopHeader: React.FC<MobileDesktopHeaderProps> = ({
   headerBadges,
 }) => {
   const headerSizes = useHeaderComponentSize("mobile");
-  const { navigateToMainRoot } = useMainNavigation();
 
   // Widgets flutuantes (DraggableFloating) desviam deste elemento.
   const obstacleRef = useFloatingObstacle();
@@ -47,7 +45,6 @@ const MobileDesktopHeader: React.FC<MobileDesktopHeaderProps> = ({
               />
             </button>
             <WrapperLogoApp
-              navigateTo={navigateToMainRoot}
               variant={"filled-red"}
               showLabel={false}
               size={headerSizes.logo}

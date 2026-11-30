@@ -1,0 +1,41 @@
+@use "../../styles/landing" as *;
+
+.slot {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  // O raio vem do contexto (palco, coluna, painel)
+  border-radius: inherit;
+}
+
+.placeholder {
+  background: $landing-slot-surface;
+  border: 1px solid $landing-border;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.placeholderBody {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.label {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.32);
+  text-align: center;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

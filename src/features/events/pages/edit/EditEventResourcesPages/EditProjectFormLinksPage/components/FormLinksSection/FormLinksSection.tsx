@@ -33,6 +33,7 @@ interface FormLinksSectionProps {
   onToggleSelect?: (id: string) => void;
   onClearSelection: () => void;
   onUnlinkSelected?: () => void;
+  onSetAccessModeSelected?: (mode: FormLinksAccessModeFilterValue) => void;
   onUnlinkAll: () => void;
   onAddLinks: () => void;
   onOpenForm: (formId: string) => void;
@@ -65,6 +66,7 @@ const FormLinksSection: React.FC<FormLinksSectionProps> = ({
   onToggleSelect,
   onClearSelection,
   onUnlinkSelected,
+  onSetAccessModeSelected,
   onUnlinkAll,
   onAddLinks,
   onOpenForm,
@@ -91,6 +93,7 @@ const FormLinksSection: React.FC<FormLinksSectionProps> = ({
         selectedCount={selectedCount}
         onClearSelection={onClearSelection}
         onUnlinkSelected={onUnlinkSelected}
+        onSetAccessModeSelected={onSetAccessModeSelected}
         onUnlinkAll={onUnlinkAll}
         onAddLinks={onAddLinks}
         canManageResources={canManageResources}

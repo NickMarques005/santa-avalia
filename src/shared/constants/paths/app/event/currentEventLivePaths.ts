@@ -42,3 +42,7 @@ export const CompleteCurrentEventLivePaths: Record<Key, string> = Object.fromEnt
 // serve pra navegação imperativa).
 export const buildCurrentEventLivePath = (subKey: keyof typeof CompleteCurrentEventLivePaths, id: string) =>
   CompleteCurrentEventLivePaths[subKey].replace(/:id/g, encodeURIComponent(id));
+
+// `state` de navegação para quem leva ao live sem saber o status atual (ex.: aviso "o evento está acabando"):
+// se o evento já não estiver em andamento, o layout do live manda para a página de visualização.
+export const LIVE_OR_VIEW_STATE = { liveOrView: true } as const;

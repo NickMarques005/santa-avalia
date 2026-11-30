@@ -103,6 +103,14 @@
   color: #475569;
 }
 
+.eventSummary {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #334155;
+  line-height: 1.5;
+}
+
 .footerSummary {
   display: inline-flex;
   align-items: center;
@@ -134,7 +142,7 @@
   border: 0;
   font: inherit;
   font-weight: 600;
-  color: $color-primary;
+  color: $color-primary-light;
   background: none;
   cursor: pointer;
 

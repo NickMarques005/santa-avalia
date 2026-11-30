@@ -1,6 +1,6 @@
 import React from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
+import SkeletonReportGridCard from "@/shared/components/feedback/skeleton/card/report/SkeletonReportGridCard";
 import styles from "./ReportsGrid.module.scss";
 import { ReportsGridProps } from "./types";
 import DefaultReportGridCard from "@/features/reports/components/_cards/DefaultReportGridCard";
@@ -36,14 +36,7 @@ const ReportsGrid: React.FC<ReportsGridProps> = ({
       isEmpty={reports.length === 0}
       emptyComponent={<EmptyReportFallback />}
       initialLoading={isLoading}
-      initialLoadingComponent={
-        <SkeletonCardGrid
-          gridGap={isMobile ? 12 : 18}
-          cardMinWidth={isMobile ? 160 : 280}
-          cardHeight={isMobile ? "230px" : "260px"}
-          gridClassName={isMobile ? styles.reportsGridMobile : styles.reportsGrid}
-        />
-      }
+      skeletonCard={<SkeletonReportGridCard compact={isMobile} />}
       wrapperClassName={styles.reportsGridWrapper}
       className={isMobile ? styles.reportsGridMobile : styles.reportsGrid}
       minCardWidth={isMobile ? 160 : 280}

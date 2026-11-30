@@ -1,7 +1,3 @@
-// HeroSection não define sua própria altura — ela vem do grid pai (initContainer).
-// Em desktop: place-items: center self-end no grid alinha o conteúdo na base.
-// Em laptop-down: coluna única, hero ocupa toda a largura disponível centralizado.
-
 .container {
   display: flex;
   flex-direction: column;
@@ -33,7 +29,7 @@
 
   @include is-laptop-down {
     align-items: center;
-    width: 80%;
+    width: 85%;
     max-width: 800px;
   }
 

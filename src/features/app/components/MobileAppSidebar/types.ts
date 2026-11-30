@@ -9,5 +9,5 @@ export interface MobileAppSidebarProps {
   width?: number | string;
   closeOnEsc?: boolean;
   userRole?: UserRole;
-  appLocation: Location<any>;
+  appLocation: Location<unknown>;
 }

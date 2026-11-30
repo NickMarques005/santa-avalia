@@ -8,7 +8,7 @@ export interface DesktopSidebarProps {
     collapsed: boolean;
     handleToggleSidebarCollapse: () => void;
     handleToggleSidebarRtl: () => void;
-    desktopLocation: Location<any>;
+    desktopLocation: Location<unknown>;
     desktopMenuItems: SidebarStructure[];
     desktopMenuSettingItems: SidebarSettingsStructure[];
     user: UserData | null;

@@ -1,11 +1,11 @@
 import { firebaseProviderService } from "@/resources/firebase/services/FirebaseProviderService";
-import { useAuthService } from "@/features/auth/hooks/useAuthService";
+import { useGetCustomToken } from "@/features/auth/services/getCustomToken";
 import { useSettingsLoginMethodsService } from "@/features/settings/hooks/useSettingsLoginMethodsService";
 import { ProviderId } from "@/shared/types/auth/authProvider.types";
 
 export const useOAuthProviderLinker = () => {
   const { linkUserProvider } = useSettingsLoginMethodsService();
-  const { getCustomToken } = useAuthService();
+  const getCustomToken = useGetCustomToken();
 
   const handleOAuthLinkProvider = async (providerId: ProviderId): Promise<string> => {
     try {

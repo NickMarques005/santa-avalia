@@ -98,7 +98,7 @@ const drawSheetTable = (
     margin: { left: 14, right: 14 },
     // Rodapé com número de página
     didDrawPage: (data) => {
-      const pageCount = doc.getNumberOfPages();
+      const pageCount = doc.internal.getNumberOfPages();
       doc.setFontSize(7.5);
       doc.setTextColor(...COLORS.metaText);
       doc.text(

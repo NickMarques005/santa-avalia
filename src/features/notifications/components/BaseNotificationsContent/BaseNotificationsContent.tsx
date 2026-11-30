@@ -18,10 +18,16 @@ import { LuCheckCheck, LuX } from "react-icons/lu";
 import VirtualizedList from "@/shared/components/display/list/VirtualizedList";
 import { NotificationData } from "@/features/notifications/types/notification.types";
 import { notificationReadOptions } from "@/features/notifications/constants/NotificationFilter.options";
-import { SkeletonCardList } from "@/shared/components/feedback/skeleton";
+import { SkeletonAvatarRow } from "@/shared/components/feedback/skeleton";
 import RefreshButton from "@/shared/components/controls/toggle/button/RefreshButton";
 
 const LIST_HEIGHT = 580;
+// Mesma silhueta do NotificationCard: avatar 44 + título + 2 linhas de mensagem.
+const SKELETON_LINES = [
+  { width: "55%", height: 15 },
+  { width: "94%", height: 13 },
+  { width: "70%", height: 13 },
+];
 
 const BaseNotificationsContent = ({
   onClose,
@@ -157,7 +163,15 @@ const BaseNotificationsContent = ({
           autoLoadLimit={2}
           initialLoading={isLoading}
           initialLoadingComponent={
-            <SkeletonCardList items={6} cardHeight="108px" />
+            <div aria-hidden>
+              {Array.from({ length: 7 }, (_, i) => (
+                <SkeletonAvatarRow
+                  key={i}
+                  lines={SKELETON_LINES}
+                  className={styles.skeletonRow}
+                />
+              ))}
+            </div>
           }
           paginatedLoadingComponent={
             <BaseLoader size={16} color="currentColor" />

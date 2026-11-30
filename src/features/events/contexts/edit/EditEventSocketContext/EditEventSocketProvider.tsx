@@ -186,7 +186,8 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
           queryClient.invalidateQueries({ queryKey: eventPublishReadinessKey(eventId) });
           // Encerrar finaliza as avaliações abertas (`not_evaluated`) e congela o resultado (o servidor só emite
           // `completed` depois de congelar): listas, ranking e consolidação são refeitos, com o debounce de sempre.
-          if (payload.subType === "closed") scheduleEvaluationsRefresh(true);
+          // Retirar o cancelamento apaga avaliações/resultados: idem.
+          if (payload.subType === "closed" || payload.subType === "reopened") scheduleEvaluationsRefresh(true);
           // Publicar/retirar os resultados (Fase 6) muda o selo do ranking e libera/bloqueia descartar avaliações.
           if (payload.subType === "results_published" || payload.subType === "results_unpublished") {
             scheduleEvaluationsRefresh(true);

@@ -76,10 +76,10 @@
 
 .initContainer {
   display: grid;
-  grid-template-columns: 50% 50%;
+  grid-template-columns: 55% 45%;
   grid-column-gap: 5%;
   place-items: center self-end;
-  max-width: 76.875rem;
+  max-width: 86rem;
   width: 100%;
 
   @include is-laptop-down {
@@ -104,10 +104,13 @@
   width: 100%;
 }
 
-.featuresShowcaseWrapper {
+.resultsWrapper {
   width: 100%;
   position: relative;
   z-index: 2;
+  // Recorte só na horizontal e na borda da tela: o palco dos Resultados pode
+  // sair do container sem criar rolagem lateral; o fundo segue sangrando na vertical
+  overflow-x: clip;
 }
 
 .ctaWrapper {

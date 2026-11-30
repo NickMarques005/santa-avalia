@@ -1,0 +1,171 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #ece7e8;
+  border-radius: 12px;
+}
+
+.blockHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  p {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+    color: #6b6b75;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.75rem;
+  background: #f6f5f5;
+  border-radius: 10px;
+
+  strong {
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.1;
+    color: #6b6b75;
+  }
+
+  span {
+    font-size: 0.75rem;
+    color: #6b6b75;
+  }
+
+  &.ok strong {
+    color: #2f7a4a;
+  }
+
+  &.error {
+    background: #fdf0f0;
+
+    strong {
+      color: #c42a3c;
+    }
+  }
+
+  &.warning {
+    background: #fff7ea;
+
+    strong {
+      color: #b86a00;
+    }
+  }
+}
+
+.filters {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  background: #f3f1f2;
+  border-radius: 8px;
+}
+
+.filter {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  color: #6b6b75;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+
+  &.active {
+    font-weight: 500;
+    color: #1f1f24;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.issues,
+.ready {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 280px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  @include thin-scrollbar;
+}
+
+.issues li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.82rem;
+  border-radius: 8px;
+
+  svg {
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  &.error {
+    color: #8f1f2d;
+    background: #fdf0f0;
+  }
+
+  &.warning {
+    color: #8a5200;
+    background: #fff7ea;
+  }
+}
+
+.line {
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.ready li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid #f1eeef;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.readyName {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #1f1f24;
+}
+
+.readyMeta {
+  font-size: 0.75rem;
+  color: #6b6b75;
+}
+
+.more {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #6b6b75;
+}
+
+@include is-mobile-large-down {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}

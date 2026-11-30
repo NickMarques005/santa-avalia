@@ -2,7 +2,7 @@ import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
 import styles from "./HeroSlider.module.scss";
-import { useHeroSliderBehavior } from "./hooks/useHeroSliderBehavior";
+import { DEFAULT_AUTOPLAY_INTERVAL, useHeroSliderBehavior } from "./hooks/useHeroSliderBehavior";
 import { HeroSliderProps } from "./types";
 import { getCardTransform, getSlidePosition } from "./helpers/heroSliderPositions";
 import {
@@ -17,6 +17,8 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
   renderSlide,
   mascotImageUrl,
   getBackgroundUrl,
+  background,
+  horizon,
   autoPlayInterval,
   colorVariant = "dark",
   className,
@@ -27,13 +29,17 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
   const { isTabletDown } = useResponsive();
 
   const hasMascot = !!mascotImageUrl;
+  const hasControls = total > 1;
 
   const applyMascotOffset = hasMascot && !isTabletDown;
 
   const handleNav = (fn: () => void) => { fn(); resetTimer(); };
 
   return (
-    <div className={`${styles.outerWrapper} ${styles[`variant-${colorVariant}`]}`}>
+    <div
+      className={`${styles.outerWrapper} ${styles[`variant-${colorVariant}`]} ${background ? styles.customBackground : ""}`}
+    >
+      {background && <div className={styles.backdrop}>{background}</div>}
       <div
         className={`
           ${styles.root}
@@ -42,7 +48,7 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
         `}
       >
         {/* Backgrounds absolutos atrás de tudo */}
-        {getBackgroundUrl && (
+        {!background && getBackgroundUrl && (
           <AnimatePresence mode="wait">
             <motion.div
               key={`bg-${index}`}
@@ -55,7 +61,7 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
             />
           </AnimatePresence>
         )}
-        <div className={styles.bgBase} />
+        {!background && <div className={styles.bgBase} />}
         <div className={styles.bgGlow} />
         <div className={styles.bgNoise} aria-hidden="true" />
 
@@ -112,19 +118,28 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
             />
           </motion.div>
         )}
+      </div>
 
-        {total > 1 && (
-          <div className={styles.controlsBar}>
-            <div className={styles.controls}>
+      {/* Fora do root: ocupa a largura toda da tela e funciona como a base (horizonte) da seção.
+          Com um slide só não há controles, mas o horizonte continua numa faixa fina. */}
+      {(hasControls || horizon) && (
+        <div className={`${styles.controlsBar} ${hasControls ? "" : styles.horizonOnly}`}>
+          {horizon && <div className={styles.horizon}>{horizon}</div>}
+          {/* --hs-autoplay: o indicador ativo enche no mesmo tempo do autoplay (o timer reinicia a cada troca). */}
+          {hasControls && (
+            <div
+              className={styles.controls}
+              style={{ ["--hs-autoplay" as string]: `${autoPlayInterval ?? DEFAULT_AUTOPLAY_INTERVAL}ms` }}
+            >
               <button
                 className={styles.arrowBtn}
                 onClick={() => handleNav(goPrev)}
                 disabled={isAnimating}
                 aria-label="Slide anterior"
               >
-                <MdChevronLeft size={24} />
+                <MdChevronLeft size={20} />
               </button>
-
+  
               <div className={styles.dotsRow}>
                 {Array.from({ length: total }).map((_, i) => (
                   <button
@@ -135,19 +150,19 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
                   />
                 ))}
               </div>
-
+  
               <button
                 className={styles.arrowBtn}
                 onClick={() => handleNav(goNext)}
                 disabled={isAnimating}
                 aria-label="Próximo slide"
               >
-                <MdChevronRight size={24} />
+                <MdChevronRight size={20} />
               </button>
             </div>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

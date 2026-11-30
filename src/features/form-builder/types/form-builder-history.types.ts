@@ -116,7 +116,7 @@ export interface FormBuilderActionPayload {
   color?: string;
 
   // Permite outras propriedades
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 // Ação de histórico do Form Builder

@@ -1,0 +1,245 @@
+// Mesmo grid e mesmas container queries de EvaluationCard (variant="list").
+.card {
+  container: skeleton-evaluation-list-card / inline-size;
+  background: #fdfdfd;
+  border-radius: 12px;
+  box-shadow: $shadow-ambient-lg;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1.2fr) minmax(0, 1fr) minmax(150px, 200px) 58px 112px auto;
+  grid-template-areas: "thumb main form status ring cta menu";
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 4px;
+  padding: 8px 12px 8px 8px;
+  min-height: 88px;
+}
+
+.thumb {
+  grid-area: thumb;
+  position: relative;
+  height: 72px;
+}
+
+.main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+// Linhas com a altura real do texto (font-size × line-height).
+.row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.eyebrow {
+  height: 17px;
+  gap: 6px;
+}
+
+.title {
+  height: 24px;
+}
+
+.formRow {
+  height: 23px;
+}
+
+.evaluatorRow {
+  height: 24px;
+}
+
+.col {
+  display: flex;
+  align-self: stretch;
+  padding-left: 16px;
+  border-left: 1px solid #f1f2f4;
+  min-width: 0;
+}
+
+.form {
+  grid-area: form;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.status {
+  grid-area: status;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.meta {
+  height: 19px;
+  width: 100%;
+}
+
+.ring {
+  grid-area: ring;
+  display: flex;
+}
+
+.ringDisc {
+  width: 58px;
+  height: 58px;
+}
+
+.cta {
+  grid-area: cta;
+  display: flex;
+  justify-content: center;
+}
+
+.menu {
+  grid-area: menu;
+  display: flex;
+}
+
+@container skeleton-evaluation-list-card (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 120px minmax(0, 1fr) minmax(140px, 180px) 58px 112px auto;
+    grid-template-areas:
+      "thumb main status ring cta menu"
+      "thumb form status ring cta menu";
+  }
+
+  .thumb,
+  .status,
+  .ring,
+  .cta,
+  .menu {
+    grid-row: 1 / span 2;
+  }
+
+  .main {
+    align-self: end;
+  }
+
+  .form {
+    align-self: start;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .evaluatorRow {
+    display: none;
+  }
+}
+
+@container skeleton-evaluation-list-card (max-width: 720px) {
+  .grid {
+    grid-template-columns: 96px minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "thumb main ring menu"
+      "thumb form ring menu"
+      "thumb status ring menu";
+    column-gap: 12px;
+    padding: 8px;
+  }
+
+  .thumb,
+  .ring,
+  .menu {
+    grid-row: 1 / span 3;
+  }
+
+  .thumb {
+    align-self: stretch;
+    height: auto;
+    min-height: 80px;
+  }
+
+  .status {
+    grid-row: status;
+    align-self: center;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding-left: 0;
+    border-left: 0;
+    padding-top: 2px;
+  }
+
+  .meta {
+    flex: 1;
+  }
+
+  .menu {
+    align-self: start;
+  }
+
+  .cta {
+    display: none;
+  }
+}
+
+@container skeleton-evaluation-list-card (max-width: 460px) {
+  .grid {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "thumb main menu"
+      "form form ring"
+      "status status ring";
+    column-gap: 12px;
+    row-gap: 6px;
+    padding: 10px 8px 10px 10px;
+    min-height: 0;
+  }
+
+  .thumb {
+    grid-row: thumb;
+    align-self: start;
+    width: 56px;
+    height: 56px;
+    min-height: 0;
+  }
+
+  .main {
+    align-self: center;
+    gap: 3px;
+  }
+
+  .title {
+    height: 20px;
+  }
+
+  .menu {
+    grid-row: menu;
+    align-self: start;
+    margin: -4px -2px 0 0;
+  }
+
+  .form {
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid #f1f2f4;
+  }
+
+  .ring {
+    grid-row: ring;
+    align-self: stretch;
+    align-items: center;
+    margin: 4px 0 0 -12px;
+    padding: 10px 0 0 12px;
+    border-top: 1px solid #f1f2f4;
+  }
+
+  .ringDisc {
+    width: 46px;
+    height: 46px;
+  }
+
+  .chip {
+    display: none;
+  }
+}

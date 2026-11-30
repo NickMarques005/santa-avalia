@@ -4,7 +4,7 @@ import { LuFileX, LuHardDrive } from "react-icons/lu";
 import UnderlineTabsBar from "@/shared/components/navigation/tab/UnderlineTabsBar";
 import { AdminFilesPaths, CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
-import AdminManageHeader from "@/features/admin/components/AdminManageHeader";
+import ManageHeader from "@/shared/components/composition/header/ManageHeader";
 import { useGetStorageOverview, useScanStorageOrphans } from "@/features/admin/services/operations/adminStorage.api";
 import { formatBytes } from "@/features/admin/helpers/formatOps";
 import styles from "./AdminFilesStructure.module.scss";
@@ -23,7 +23,7 @@ const AdminFilesStructure: React.FC = () => {
   return (
     <ScreenFrame withBody={false}>
       <div className={styles.page}>
-        <AdminManageHeader
+        <ManageHeader
           title="Arquivos"
           subtitle="Veja quanto espaço o app usa, navegue pelos arquivos e limpe o que não é mais necessário"
           icon={LuHardDrive}

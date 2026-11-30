@@ -11,6 +11,7 @@ import { useGetEventGeneral } from "@/features/events/services/useGetEventGenera
 import { useEventChecklistProgress } from "./hooks/useEventChecklistProgress";
 import { isEventClosedStatus } from "@/features/events/helpers/eventStatusHandler";
 import { toAsyncSectionState } from "./helpers/toAsyncSectionState";
+import { useInitialLoading } from "@/shared/hooks/loading/useInitialLoading";
 
 import HeaderEventBanner from "./components/HeaderEventBanner";
 import EventResourceGridSection from "./components/EventResourceGridSection";
@@ -20,6 +21,7 @@ import PreparationChecklistSection from "./components/PreparationChecklistSectio
 import LastActivitySection from "./components/LastActivitySection";
 import ProjectDistributionSection from "./components/ProjectDistributionSection";
 import EventTasksSection from "./components/EventTasksSection";
+import EditEventGeneralSkeleton from "./components/EditEventGeneralSkeleton";
 
 const RECENT_ACTIVITIES_LIMIT = 5;
 const PENDING_TASKS_LIMIT = 4;
@@ -51,7 +53,11 @@ const EditEventGeneralPage: React.FC = () => {
     refetch: lastSeenQuery.refetch,
   });
 
+  // Stat cards e jornada dependem de /general e /progress: sem eles a página mostraria "—" e 0%.
+  const isInitialLoading = useInitialLoading(generalQuery, checklist.loadState);
+
   if (!currentEvent) return null;
+  if (isInitialLoading) return <EditEventGeneralSkeleton />;
 
   const event = currentEvent.event;
 

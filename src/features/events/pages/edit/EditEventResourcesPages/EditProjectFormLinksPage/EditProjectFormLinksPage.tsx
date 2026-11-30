@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import EditEventPageSkeleton from "@/features/events/components/EditEventPageSkeleton";
+import { useInitialLoading } from "@/shared/hooks/loading/useInitialLoading";
 import { useNavigate } from "react-router-dom";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import { LuLink, LuLayers } from "react-icons/lu";
@@ -34,7 +36,7 @@ import { getFormLinksColumns } from "./components/FormLinksTableColumns/FormLink
 import FormLinksSection from "./components/FormLinksSection/FormLinksSection";
 import MissingEvaluatorsSectionCard from "./components/MissingEvaluatorsSectionCard";
 import AddFormAssignmentsFloatingPanel from "@/features/events/components/AddFormAssignmentsFloatingPanel";
-import { GRID_VIEW_MAX_PAGE_SIZE } from "@/features/events/constants/resourcePagination.constants";
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 
 const EditProjectFormLinksPage: React.FC = () => {
   const navigate = useNavigate();
@@ -77,11 +79,11 @@ const EditProjectFormLinksPage: React.FC = () => {
   useEffect(() => {
     if (
       viewMode === "grid" &&
-      paginationModel.pageSize > GRID_VIEW_MAX_PAGE_SIZE
+      paginationModel.pageSize !== GRID_PAGE_SIZE
     ) {
       setPaginationModel((prev) => ({
         ...prev,
-        pageSize: GRID_VIEW_MAX_PAGE_SIZE,
+        pageSize: GRID_PAGE_SIZE,
         page: 0,
       }));
     }
@@ -203,7 +205,7 @@ const EditProjectFormLinksPage: React.FC = () => {
     isPageFullySelected,
   } = useFormLinksSelection();
 
-  const { handleRemove, handleRemoveMany, confirmationProps } =
+  const { handleRemove, handleRemoveMany, handleSetAccessModeMany, confirmationProps } =
     useFormAssignmentActions({ eventId });
 
   const { open: openEditAssignment } = useEditFormAssignment();
@@ -272,6 +274,16 @@ const EditProjectFormLinksPage: React.FC = () => {
       if (succeededIds) clearSelection();
     });
   }, [handleRemoveMany, selectedItems, isProjectPublished, clearSelection]);
+
+  // Vai pelos ids (não só a página carregada): o backend aplica a regra vínculo a vínculo.
+  const handleSetAccessModeSelected = useCallback(
+    (mode: "restricted" | "open") => {
+      void handleSetAccessModeMany([...selection.selectedIds], mode)?.then((result) => {
+        if (result) clearSelection();
+      });
+    },
+    [handleSetAccessModeMany, selection.selectedIds, clearSelection],
+  );
 
   // "Desvincular todos" atinge todos os vínculos que batem com o filtro
   // atual (search/projeto), não só a página carregada — busca todas as
@@ -345,6 +357,9 @@ const EditProjectFormLinksPage: React.FC = () => {
     ],
   );
 
+  // Os stats do topo dependem desta query: a página espera a primeira resposta para não montar vazia
+  if (useInitialLoading(formLinksQuery)) return <EditEventPageSkeleton />;
+
   return (
     <SectionGrid columns={outerColumns} gap="md">
       <SectionGridItem>
@@ -390,6 +405,9 @@ const EditProjectFormLinksPage: React.FC = () => {
             onClearSelection={clearSelection}
             onUnlinkSelected={
               selection.count > 0 ? handleUnlinkSelected : undefined
+            }
+            onSetAccessModeSelected={
+              canManageResources && selection.count > 0 ? handleSetAccessModeSelected : undefined
             }
             onUnlinkAll={handleUnlinkAll}
             onAddLinks={() => setIsAddPanelOpen(true)}

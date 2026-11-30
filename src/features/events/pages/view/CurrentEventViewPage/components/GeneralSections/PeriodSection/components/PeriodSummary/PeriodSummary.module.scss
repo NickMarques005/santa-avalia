@@ -89,24 +89,24 @@ $gray-100: #f3f4f6;
   color: $gray-500;
 }
 
-.statusDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
 .status-upcoming {
   background: $red-50;
   color: $red-700;
 }
 
+// Laranja do tom "live" (eventStatusDisplay).
 .status-ongoing {
-  background: $green-50;
-  color: $green-700;
+  background: #fff7ed;
+  color: #c2410c;
 
-  .statusDot {
+  svg {
     animation: pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-ongoing svg {
+    animation: none;
   }
 }
 

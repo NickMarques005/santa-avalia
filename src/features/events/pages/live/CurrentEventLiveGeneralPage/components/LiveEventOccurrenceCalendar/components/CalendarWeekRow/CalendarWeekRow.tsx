@@ -4,6 +4,7 @@ import { LuCalendar, LuClockArrowUp } from "react-icons/lu";
 import type { CalendarCardTarget, CalendarPreviewMode, CalendarSession } from "../../types";
 import type { CalendarDay, PeriodSegment } from "../../helpers/calendarGrid";
 import SessionCalendarCard from "../SessionCalendarCard/SessionCalendarCard";
+import NeuroNoiseShader from "@/shared/components/primitives/background/NeuroNoiseShader";
 import styles from "./CalendarWeekRow.module.scss";
 
 const MAX_VISIBLE_SESSIONS = 2;
@@ -56,6 +57,7 @@ const CalendarWeekRow: React.FC<CalendarWeekRowProps> = ({
           }}
           title={eventName}
         >
+          <NeuroNoiseShader color="#9fdcff" highlight="#f2fbff" scale={0.14} intensity={0.4} />
           {segment.isStart && (
             <span className={styles.barLabel}>
               <LuCalendar size={14} aria-hidden="true" />
@@ -79,6 +81,7 @@ const CalendarWeekRow: React.FC<CalendarWeekRowProps> = ({
           }}
           title="Prazo prorrogado"
         >
+          <NeuroNoiseShader color="#9fdcff" highlight="#f2fbff" scale={0.14} intensity={0.4} />
           {extension.isStart && (
             <span className={styles.barLabel}>
               <LuClockArrowUp size={14} aria-hidden="true" />

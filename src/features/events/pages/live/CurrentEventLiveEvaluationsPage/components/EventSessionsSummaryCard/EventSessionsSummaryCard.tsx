@@ -127,8 +127,13 @@ const EventSessionsSummaryCard: React.FC<EventSessionsSummaryCardProps> = ({
                       )}
                     </div>
 
+                    {/* Sessão órfã (sem projeto) ou só com vínculo aberto sem avaliador: "0/0" não diz nada. */}
                     <span className={styles.countText}>
-                      {completedEvaluations}/{totalEvaluations} avaliações
+                      {totalEvaluations > 0
+                        ? `${completedEvaluations}/${totalEvaluations} avaliações`
+                        : group.projects.length > 0
+                          ? `${group.projects.length} ${group.projects.length === 1 ? "projeto" : "projetos"}`
+                          : "Nenhum projeto nesta sessão"}
                     </span>
                   </div>
 

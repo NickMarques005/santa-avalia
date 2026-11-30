@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useState } from "react";
+import EditEventPageSkeleton from "@/features/events/components/EditEventPageSkeleton";
+import { useRetainedValue } from "@/shared/hooks/data/useRetainedValue";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import ResourceStatsBar from "@/features/events/components/EditEventResourcesStructure/components/ResourceStatsBar";
-import { GRID_VIEW_MAX_PAGE_SIZE } from "@/features/events/constants/resourcePagination.constants";
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { useGetEventEvaluations } from "@/features/evaluations/services/useGetEventEvaluations.api";
@@ -55,11 +57,11 @@ const EditEvaluationResourcePage: React.FC = () => {
     onlyMine,
   ]);
 
-  // Grid usa cards maiores que a lista — trava o pageSize num teto menor (ver GRID_VIEW_MAX_PAGE_SIZE).
+  // No grid o pageSize é sempre GRID_PAGE_SIZE, pra fechar as linhas.
   const viewMode = viewToggleControls.selected ?? "grid";
   useEffect(() => {
-    if (viewMode === "grid" && paginationModel.pageSize > GRID_VIEW_MAX_PAGE_SIZE) {
-      setPaginationModel((prev) => ({ ...prev, pageSize: GRID_VIEW_MAX_PAGE_SIZE, page: 0 }));
+    if (viewMode === "grid" && paginationModel.pageSize !== GRID_PAGE_SIZE) {
+      setPaginationModel((prev) => ({ ...prev, pageSize: GRID_PAGE_SIZE, page: 0 }));
     }
   }, [viewMode, paginationModel.pageSize]);
 
@@ -78,12 +80,16 @@ const EditEvaluationResourcePage: React.FC = () => {
   });
 
   const stats = useEventEvaluationStats(evaluations);
+  const hasLoadedOnce = useRetainedValue(isLoading ? undefined : true);
   const { actionHandlers, discardPanelProps, reopenPanelProps, confirmationProps } = useEventEvaluationActions(eventId);
 
   const handleExport = useCallback(() => {
     const timestamp = new Date().toISOString().split("T")[0];
     downloadEvaluationsCSV(filtered, `avaliacoes-${timestamp}.csv`);
   }, [filtered]);
+
+  // Os stats saem da própria lista; espera só o primeiro carregamento (alternar "só minhas" não volta ao skeleton)
+  if (isLoading && !hasLoadedOnce) return <EditEventPageSkeleton />;
 
   return (
     <div className={styles.mainColumn}>

@@ -7,6 +7,7 @@ import {
   LuCalendarRange,
   LuChartBar,
   LuCopy,
+  LuRotateCcw,
   LuFileText,
   LuFlag,
   LuFolderOpen,
@@ -58,7 +59,7 @@ const countLabel = (count: number, singular: string, plural: string) =>
 
 // Contagens que dizem "o que já está montado" no evento
 const structureHighlights = (input: NextActionInput) => {
-  const projects = input.event.projectIds?.length ?? 0;
+  const projects = input.projectCount;
   const members = input.event.memberIds?.length ?? 0;
   return [
     { id: "projects", icon: LuFolderOpen, label: "Projetos", value: countLabel(projects, "projeto", "projetos") },
@@ -264,26 +265,31 @@ function resolveCancelledAction(
   input: NextActionInput,
   handlers: NextActionHandlers,
 ): EventNextAction {
+  // Quem pode publicar retira o cancelamento (volta a rascunho); os demais só duplicam.
+  const canReopen = input.permissions.canPublish && !input.event.isArchived;
   return {
-    key: "duplicate_event",
+    key: canReopen ? "reopen_event" : "duplicate_event",
     tone: "neutral",
     icon: LuBan,
     title: "Evento cancelado",
-    description:
-      "Este evento foi cancelado. Duplique-o para reaproveitar a estrutura em um novo evento.",
+    description: canReopen
+      ? "Este evento foi cancelado. Retire o cancelamento para voltar ao rascunho com a estrutura de antes de começar, ou duplique-o para um novo evento."
+      : "Este evento foi cancelado. Duplique-o para reaproveitar a estrutura em um novo evento.",
     highlights: highlights(
       { id: "cancelled", icon: LuBan, label: "Cancelado em", value: formatDateTime(input.event.lifecycle?.cancelledAt) },
       { id: "reason", icon: LuFileText, label: "Motivo", value: input.event.lifecycle?.cancelReason?.trim() || null },
       ...structureHighlights(input),
     ),
-    cta: {
-      label: "Duplicar evento",
-      icon: LuCopy,
-      onClick: handlers.duplicate,
-      loading: input.lifecycle.isDuplicating,
-      disabled: !input.permissions.canDuplicate,
-      disabledReason: "Você não tem permissão para duplicar este evento",
-    },
+    cta: canReopen
+      ? { label: "Retirar cancelamento", icon: LuRotateCcw, onClick: handlers.reopen, loading: input.lifecycle.isReopening }
+      : {
+          label: "Duplicar evento",
+          icon: LuCopy,
+          onClick: handlers.duplicate,
+          loading: input.lifecycle.isDuplicating,
+          disabled: !input.permissions.canDuplicate,
+          disabledReason: "Você não tem permissão para duplicar este evento",
+        },
     pendingsTitle: null,
     pendings: [],
   };

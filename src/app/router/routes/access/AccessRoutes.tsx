@@ -1,6 +1,5 @@
 import { RouteObject } from "react-router-dom";
 import AwaitingApprovalPage from "@/features/access/pages/AwaitingApprovalPage";
-import { AwaitingApprovalGuard } from "../protected/AwaitingApprovalGuard";
 import AccessPaths from "@/shared/constants/paths/accessPaths";
 import AccessStructure from "@/features/access/components/AccessStructure/AccessStructure";
 import ReactivationRequestPage from "@/features/access/pages/ReactivationRequestPage";
@@ -13,11 +12,7 @@ const AccessRoutes: RouteObject[] = [
     children: [
       {
         path: AccessPaths.AWAITING_APPROVAL,
-        element: (
-          <AwaitingApprovalGuard>
-            <AwaitingApprovalPage />
-          </AwaitingApprovalGuard>
-        ),
+        element: <AwaitingApprovalPage />,
       },
       {
         // Etapa 1 — envia identifier para receber email com link

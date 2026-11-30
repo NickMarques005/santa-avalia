@@ -1,0 +1,23 @@
+@use "../tokens/evaluation-theme.tokens" as *;
+
+// Ilustração P&B tingida por uma cor: a imagem vira fundo misturado com a cor e também a máscara,
+// então o alfa da própria imagem preserva a transparência.
+// - hard-light: mantém preto e branco e põe a cor nos tons médios (ilustrações no themeColor).
+// - luminosity: usa só a luminância da imagem sobre a cor (marcas d'água/fallbacks em tom único).
+// $image é um `url(...)` ou uma custom property com ele, ex.: var(--illustration).
+@mixin tinted-illustration($image, $tint: $evaluation-theme-color, $blend: hard-light) {
+  background-color: $tint;
+  background-image: $image;
+  background-blend-mode: $blend;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  -webkit-mask-image: $image;
+  mask-image: $image;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}

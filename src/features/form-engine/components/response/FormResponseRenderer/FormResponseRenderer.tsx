@@ -37,6 +37,7 @@ const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({
   showValidation = false,
   validationErrors = [],
   validationErrorMap = {},
+  onValidationErrorClick,
   className,
   questionNumbering,
   sectionNavigation,
@@ -424,6 +425,7 @@ const FormResponseRenderer: React.FC<FormResponseRendererProps> = ({
             {validationErrors.length > 0 && (
               <ResponseValidationBanner
                 errors={validationErrors}
+                onErrorClick={onValidationErrorClick}
                 className={styles.validationBanner}
               />
             )}

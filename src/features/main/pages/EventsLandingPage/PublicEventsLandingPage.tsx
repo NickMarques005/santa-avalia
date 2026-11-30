@@ -13,7 +13,10 @@ import BaseEventCard from "@/features/events/components/_cards/BaseEventCard/Bas
 import { usePublicEventsLanding } from "@/features/events/services/public";
 import PublicRequestErrorState from "@/features/main/components/PublicRequestErrorState";
 import EventHeroSlider from "./components/EventHeroSlider/EventHeroSlider";
+import EventsFallbackBanner from "./components/EventsFallbackBanner";
+import EventsHeroSkeleton from "./components/EventsHeroSkeleton";
 import EventCarouselCard from "./components/EventCarouselCard/EventCarouselCard";
+import { useEventsLandingHero } from "./hooks/useEventsLandingHero";
 import {
   allEventsPath,
   eventViewPath,
@@ -30,18 +33,17 @@ const PublicEventsLandingPage: React.FC = () => {
 
   usePageTitle("Eventos");
 
-  // Um request só: hero (em andamento), carrossel (próximos) e grid (recentes) já vêm recortados pela API.
+  // Um request só: hero (em andamento + a caminho), carrossel (próximos) e grid (recentes) já vêm recortados pela API.
   // `isPending` (e não `isLoading`): a query só dispara depois da sessão global resolver (`usePublicQueryScope`),
   // e até lá `isLoading` é false — o skeleton precisa cobrir essa espera para não piscar o estado vazio.
   const { data: landing, isPending, isFetching, isError, error, refetch } =
     usePublicEventsLanding();
 
-  const inProgressEvents = landing?.inProgress ?? [];
-  const upcomingEvents = landing?.upcoming ?? [];
+  const { heroKind, heroEvents, upcomingEvents } = useEventsLandingHero(landing, isPending);
   const recentEvents = landing?.recent ?? [];
   const hasNoEvents =
     !!landing &&
-    inProgressEvents.length + upcomingEvents.length + recentEvents.length === 0;
+    heroEvents.length + upcomingEvents.length + recentEvents.length === 0;
 
   const renderContent = () => {
     if (isPending) {
@@ -139,19 +141,15 @@ const PublicEventsLandingPage: React.FC = () => {
 
   return (
     <div className={styles.page}>
-      {/* Hero: eventos em andamento (some quando não há nenhum) */}
-      {isPending && (
+      {/* Topo: em andamento + a caminho mais próximos; sem nenhum dos dois, o banner de fallback.
+          Erro sem dados não vira "sem eventos": o topo some e o conteúdo mostra o erro. */}
+      {heroKind && (
         <section className={styles.heroSection}>
-          {/* Mesma altura do HeroSlider: a página não "pula" quando o hero carrega */}
-          <SkeletonBox height="clamp(500px, 56vh, 600px)" radius={0} />
-        </section>
-      )}
-      {inProgressEvents.length > 0 && (
-        <section className={styles.heroSection}>
-          <EventHeroSlider
-            events={inProgressEvents}
-            mascotImageUrl={EVENT_HERO_SLIDER_IMAGE_URL}
-          />
+          {heroKind === "loading" && <EventsHeroSkeleton />}
+          {heroKind === "slider" && (
+            <EventHeroSlider events={heroEvents} mascotImageUrl={EVENT_HERO_SLIDER_IMAGE_URL} />
+          )}
+          {heroKind === "fallback" && <EventsFallbackBanner />}
         </section>
       )}
 

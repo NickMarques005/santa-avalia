@@ -30,11 +30,18 @@
 }
 
 .fallback {
+  position: relative;
   width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+// Acima do canvas do NeuroNoiseShader
+.fallbackIcon {
+  position: relative;
+  z-index: 1;
 }
 
 // Tema (scheme × variant) vem das variáveis --avatar-* geradas pelo mixin compartilhado com o AvatarGroup.

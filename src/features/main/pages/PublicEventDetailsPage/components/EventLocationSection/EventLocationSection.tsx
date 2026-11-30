@@ -2,6 +2,7 @@ import React from "react";
 import styles from "./EventLocationSection.module.scss";
 import MidSection from "@/shared/components/composition/section/MidSection";
 import CustomMapPreview from "@/shared/components/media/map/CustomMapPreview";
+import MapEmptyState from "@/shared/components/media/map/MapEmptyState";
 import sectionStyles from "../../../../styles/section-header.module.scss";
 import type { EventLocation } from "@/features/events/types/event.structure.types";
 import { TRANSPORT_MODES } from "@/features/main/constants/event-location.constants";
@@ -54,20 +55,9 @@ const EventLocationSection: React.FC<EventLocationSectionProps> = ({
             </div>}
         </div>
 
-        <div className={styles.mapWrap}>
-          {hasCoords ? <CustomMapPreview lat={location.latitude!} lng={location.longitude!} zoom={14} height="100%" className={styles.map} /> : <div className={styles.mapFallback}>
-              <div className={styles.mapFallbackIcon}>
-                <LuMapPinOff size={28} color="#6a6a70" />
-              </div>
-              <div className={styles.mapFallbackTitleContainer}>
-                <p className={styles.mapFallbackTitle}>Mapa indisponível</p>
-                <p className={styles.mapFallbackText}>
-                  Coordenadas não configuradas para este evento.
-                </p>
-              </div>
-
-            </div>}
-        </div>
+        {hasCoords ? <div className={styles.mapWrap}>
+            <CustomMapPreview lat={location.latitude!} lng={location.longitude!} zoom={14} height="100%" className={styles.map} />
+          </div> : <MapEmptyState title="Mapa indisponível" description="Coordenadas não configuradas para este evento." icon={<LuMapPinOff size={36} aria-hidden="true" />} className={styles.mapFallback} />}
       </div>
     </MidSection>;
 };

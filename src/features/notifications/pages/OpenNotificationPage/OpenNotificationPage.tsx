@@ -28,7 +28,7 @@ const OpenNotificationPage = () => {
 
     const route = resolveNotificationRoute(notification);
     if (route?.type === "internal") {
-      navigate(route.path, { replace: true });
+      navigate(route.path, { replace: true, state: route.state });
     } else if (route?.type === "external") {
       window.location.replace(route.url);
     } else {

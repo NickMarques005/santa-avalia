@@ -204,6 +204,7 @@ const ResponseRubricSelectorCard: React.FC<ResponseRubricSelectorCardProps> = ({
                 disabled={false}
                 selectedClassName="theme-selectable-card selected"
                 selectedCheckboxClassName="theme-selectable-checkbox"
+                selectedBadgeClassName="theme-badge"
               />
             );
           })}
@@ -227,6 +228,7 @@ const ResponseRubricSelectorCard: React.FC<ResponseRubricSelectorCardProps> = ({
             maxHeight={200}
             showCharCount
             labelClassName="theme-text-heading"
+            requiredClassName="theme-text-primary"
             textareaClassName="theme-input-border theme-input-focus"
             charCountClassName="theme-text-muted"
           />

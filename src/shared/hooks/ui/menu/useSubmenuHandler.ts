@@ -92,7 +92,7 @@ export function useSubmenuHandler(): SubmenuHandlerReturn {
       if (existing) return existing;
 
       // Cria novo ref e registra IMEDIATAMENTE
-      const newRef = { current: null } as React.RefObject<HTMLDivElement>;
+      const newRef = { current: null } as unknown as React.RefObject<HTMLDivElement>;
       submenuRefsMap.current.set(actionValue, newRef);
       return newRef;
     },

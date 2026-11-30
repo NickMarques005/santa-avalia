@@ -5,6 +5,7 @@ import styles from "./ReportAppearanceFields.module.scss";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import HintMessage from "@/shared/components/feedback/message/HintMessage";
 import ReportLogoField from "@/features/reports/components/ReportLogoField/ReportLogoField";
+import ColorPickerField from "@/shared/components/controls/input/ColorPickerField";
 import { appearancePatchFromLogoValue, logoValueFromAppearance } from "@/features/reports/helpers/reportLogo.helpers";
 import ExportThemeSelector from "@/features/export/components/ExportThemeSelector";
 import {
@@ -64,22 +65,13 @@ const ReportAppearanceFields: React.FC<ReportAppearanceFieldsProps> = ({
       <div className={styles.grid}>
         <div className={styles.cell}>
           <span className={styles.caption}>Cor principal</span>
-          <div className={styles.control}>
-            <label className={styles.swatch} style={{ backgroundColor: color }}>
-              <input
-                type="color"
-                className={styles.colorInput}
-                value={color}
-                disabled={isCsv}
-                aria-label="Escolher cor principal do relatório"
-                onChange={(e) => onChange({ primaryColor: e.target.value })}
-              />
-            </label>
-            <span className={styles.controlText}>
-              <span className={styles.controlName}>{colorName}</span>
-              <span className={styles.controlValue}>{color.toUpperCase()}</span>
-            </span>
-          </div>
+          <ColorPickerField
+            value={color}
+            caption={colorName}
+            disabled={isCsv}
+            ariaLabel="Escolher cor principal do relatório"
+            onChange={(primaryColor) => onChange({ primaryColor })}
+          />
         </div>
       </div>
 

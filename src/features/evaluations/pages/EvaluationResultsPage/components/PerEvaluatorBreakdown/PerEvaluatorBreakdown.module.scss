@@ -21,8 +21,8 @@
     height: 36px;
     border-radius: 50%;
     flex-shrink: 0;
-    background: color-mix(in srgb, var(--evaluation-theme-color, #dc2626) 10%, #fff);
-    color: var(--evaluation-theme-color, #dc2626);
+    background: color-mix(in srgb, $evaluation-theme-color 10%, #fff);
+    color: $evaluation-theme-color;
 }
 
 .headerText {
@@ -54,10 +54,11 @@
     flex-direction: column;
 }
 
+// Item = linha (avaliador, comentário, ações) + faixa do descarte embaixo, com a largura toda para o motivo.
 .row {
     display: flex;
-    align-items: stretch;
-    gap: 22px;
+    flex-direction: column;
+    gap: 12px;
     padding: 18px 0;
     border-top: 1px solid #f0f1f3;
 
@@ -66,8 +67,46 @@
     }
 }
 
+.rowMain {
+    display: flex;
+    align-items: stretch;
+    gap: 22px;
+}
+
+// Só a linha esmaece; a faixa do descarte fica legível.
 .rowDiscarded {
     opacity: 0.55;
+}
+
+.discardNote {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-left: 52px; // alinha com o nome (avatar 40 + gap 12)
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #f9fafb;
+    border: 1px solid #f0f1f3;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #4b5563;
+
+    svg {
+        flex-shrink: 0;
+        margin-top: 2px;
+        color: #9ca3af;
+    }
+}
+
+.discardNoteText {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.discardNoteLabel {
+    font-weight: 600;
+    color: #374151;
 }
 
 .identity {
@@ -86,7 +125,7 @@
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    background: var(--evaluation-theme-color, #dc2626);
+    background: $evaluation-theme-color;
     color: #fff;
     font-weight: 700;
     font-size: 0.85rem;
@@ -138,7 +177,7 @@
 }
 
 .starFilled {
-    color: var(--evaluation-theme-color, #dc2626);
+    color: $evaluation-theme-color;
 }
 
 .grade {
@@ -152,8 +191,7 @@
     color: #9ca3af;
 }
 
-.outlierBadge,
-.discardedBadge {
+.outlierBadge {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -168,11 +206,6 @@
 .outlierBadge {
     background: rgba(217, 119, 6, 0.1);
     color: #b45309;
-}
-
-.discardedBadge {
-    background: #f3f4f6;
-    color: #6b7280;
 }
 
 .feedback {
@@ -209,9 +242,13 @@
 }
 
 @include is-tablet-small-down {
-    .row {
+    .rowMain {
         flex-wrap: wrap;
         gap: 0.5rem;
+    }
+
+    .discardNote {
+        margin-left: 0;
     }
 
     .identity {

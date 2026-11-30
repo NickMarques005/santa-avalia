@@ -2,7 +2,6 @@ import React, { useLayoutEffect, useRef, useState } from "react";
 import { LuGraduationCap } from "react-icons/lu";
 import type { DisciplineItem } from "@/features/disciplines/types/discipline.types";
 import HoverOverflowListWrap from "@/shared/components/overlay/popover/HoverOverflowListWrap";
-import LiveProjectDisciplineBadge from "@/features/events/components/_cards/LiveEventProjectCard/components/LiveProjectDisciplineBadge/LiveProjectDisciplineBadge";
 import styles from "./LiveEventDisciplinePills.module.scss";
 
 const MAX_ROWS = 2;
@@ -14,8 +13,13 @@ interface LiveEventDisciplinePillsProps {
 }
 
 // `measure`: cópia invisível só para medir larguras — sem <img>, não baixa o avatar duas vezes.
-const DisciplinePill: React.FC<{ discipline: DisciplineItem; measure?: boolean }> = ({ discipline, measure }) => (
-  <div className={styles.pill} data-pill title={discipline.name}>
+// `row`: mesma informação em linha de lista, para o popover do "+X".
+const DisciplinePill: React.FC<{ discipline: DisciplineItem; measure?: boolean; row?: boolean }> = ({
+  discipline,
+  measure,
+  row,
+}) => (
+  <div className={row ? styles.row : styles.pill} data-pill title={discipline.name}>
     {measure || !discipline.avatarUrl ? (
       <span className={styles.avatarFallback}>{!measure && <LuGraduationCap size={16} />}</span>
     ) : (
@@ -89,8 +93,9 @@ const LiveEventDisciplinePills: React.FC<LiveEventDisciplinePillsProps> = ({ dis
           <HoverOverflowListWrap
             items={hidden}
             getKey={(discipline) => discipline.id}
-            renderItem={(discipline) => <LiveProjectDisciplineBadge discipline={discipline} variant="plain" />}
+            renderItem={(discipline) => <DisciplinePill discipline={discipline} row />}
             title="Outras disciplinas"
+            maxWidth={320}
             className={styles.more}
             ariaLabel={`Mais ${hiddenCount} disciplinas`}
           >

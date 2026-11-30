@@ -2,16 +2,19 @@ import React from "react";
 import { Link } from "react-router-dom";
 import styles from "./ProjectSection.module.scss";
 import { ProjectSectionProps } from "./types";
-import { RiFolderOpenFill } from "react-icons/ri";
-import { FaChevronRight } from "react-icons/fa6";
+import { LuChevronRight, LuFolder } from "react-icons/lu";
 import { buildProjectDetailPath } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 import BaseList from "@/shared/components/display/list/BaseList";
+import IconTile from "@/shared/components/primitives/icon/IconTile";
 import { usePaginatedItems } from "@/shared/hooks/data/usePaginatedItems";
 import type { FormPopoverProjectItem } from "@/features/form-builder/hooks/ui/useFormInfoPopovers";
 
 const PAGE_SIZE = 3;
 
-const ProjectSection: React.FC<ProjectSectionProps> = ({ eventId, projects = [] }) => {
+const ProjectSection: React.FC<ProjectSectionProps> = ({
+  eventId,
+  projects = [],
+}) => {
   const { page, setPage, totalPages, pageItems } = usePaginatedItems(
     projects,
     PAGE_SIZE,
@@ -39,37 +42,34 @@ const ProjectSection: React.FC<ProjectSectionProps> = ({ eventId, projects = [] 
               ? buildProjectDetailPath(eventId, project.id)
               : undefined;
 
+            const content = (
+              <>
+                {project.avatarUrl ? (
+                  <img
+                    src={project.avatarUrl}
+                    alt=""
+                    className={styles.projectImage}
+                  />
+                ) : (
+                  <IconTile icon={LuFolder} size={40} color="#ef4444" />
+                )}
+                <span className={styles.projectName}>{project.name}</span>
+                {projectHref && (
+                  <LuChevronRight
+                    size={16}
+                    className={styles.chevron}
+                    aria-hidden="true"
+                  />
+                )}
+              </>
+            );
+
             return projectHref ? (
               <Link to={projectHref} className={styles.projectCard}>
-                {project.avatarUrl ? (
-                  <img
-                    src={project.avatarUrl}
-                    alt={project.name}
-                    className={styles.projectImage}
-                  />
-                ) : (
-                  <div className={styles.projectIcon}>
-                    <RiFolderOpenFill size={20} color="#fff" />
-                  </div>
-                )}
-                <span className={styles.projectName}>{project.name}</span>
-                <FaChevronRight size={14} className={styles.chevron} />
+                {content}
               </Link>
             ) : (
-              <div className={styles.projectCard}>
-                {project.avatarUrl ? (
-                  <img
-                    src={project.avatarUrl}
-                    alt={project.name}
-                    className={styles.projectImage}
-                  />
-                ) : (
-                  <div className={styles.projectIcon}>
-                    <RiFolderOpenFill size={20} color="#fff" />
-                  </div>
-                )}
-                <span className={styles.projectName}>{project.name}</span>
-              </div>
+              <div className={styles.projectCard}>{content}</div>
             );
           }}
         />

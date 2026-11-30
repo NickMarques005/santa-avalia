@@ -7,7 +7,7 @@ export interface RouteToastPayload {
   variant?: RouteToastVariant;
   message: string;
   title?: string;
-  data?: any;
+  data?: unknown;
   handlerName?: string;
   targetPath?: string;
 }

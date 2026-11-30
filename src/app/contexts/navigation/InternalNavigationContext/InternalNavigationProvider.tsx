@@ -106,7 +106,7 @@ export function InternalNavigationProvider<
   );
 
   return (
-    <InternalNavigationContext.Provider value={api}>
+    <InternalNavigationContext.Provider value={api as unknown as InternalNavigationApi}>
       {children}
     </InternalNavigationContext.Provider>
   );

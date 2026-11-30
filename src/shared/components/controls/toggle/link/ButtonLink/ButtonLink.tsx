@@ -2,6 +2,7 @@ import { forwardRef } from "react";
 import clsx from "clsx";
 import { Link as RouterLink } from "react-router-dom";
 import styles from "./ButtonLink.module.scss";
+import NeuroNoiseShader from "@/shared/components/primitives/background/NeuroNoiseShader";
 import { ButtonLinkProps } from "@/shared/types/components/toggle.types";
 import { BUTTON_ICON_SIZE } from "@/shared/constants/controls/control-size.constants";
 
@@ -49,21 +50,24 @@ const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
     );
 
     const content = (
-      <span className={styles.content}>
-        {LeftIcon && (
-          <span className={styles.iconLeft} aria-hidden="true">
-            <LeftIcon size={resolvedIconSize} color={"currentColor"} />
-          </span>
-        )}
-        {!isIconOnly && children && (
-          <span className={styles.label}>{children}</span>
-        )}
-        {RightIcon && (
-          <span className={styles.iconRight} aria-hidden="true">
-            <RightIcon size={resolvedIconSize} color={"currentColor"} />
-          </span>
-        )}
-      </span>
+      <>
+        {variant === "caustics" && <NeuroNoiseShader scale={0.075} intensity={0.4} speed={1} />}
+        <span className={styles.content}>
+          {LeftIcon && (
+            <span className={styles.iconLeft} aria-hidden="true">
+              <LeftIcon size={resolvedIconSize} color={"currentColor"} />
+            </span>
+          )}
+          {!isIconOnly && children && (
+            <span className={styles.label}>{children}</span>
+          )}
+          {RightIcon && (
+            <span className={styles.iconRight} aria-hidden="true">
+              <RightIcon size={resolvedIconSize} color={"currentColor"} />
+            </span>
+          )}
+        </span>
+      </>
     );
 
     const commonProps = {

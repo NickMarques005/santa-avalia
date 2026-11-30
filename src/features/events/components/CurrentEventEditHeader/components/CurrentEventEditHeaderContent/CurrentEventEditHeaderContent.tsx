@@ -166,12 +166,15 @@ const CurrentEventEditHeaderContent = ({
     isUnpublishing,
     publishReadiness,
   } = useEditEventPublication();
-  const { requestDuplicate, requestLeaveEvent } = useEditEventLifecycle();
+  const { requestDuplicate, requestLeaveEvent, requestReopen } = useEditEventLifecycle();
   const { open: openEditInfoPanel } = useEditEventInfo();
   const { canPublish, canDuplicate } = useEventManagementPermissions(
     currentEvent?.event,
   );
-  const moreActions = getEventEditHeaderMoreActions({ canDuplicate });
+  const moreActions = getEventEditHeaderMoreActions({
+    canDuplicate,
+    canReopen: canPublish && currentEvent?.event?.status === "cancelled" && !currentEvent?.event?.isArchived,
+  });
   const { onlineCount, onlineMembers, isPresenceReady, isEnabled: isPresenceOn } = useEventPresence();
   const [isPresenceOpen, setIsPresenceOpen] = useState(false);
   const presenceTriggerRef = useRef<HTMLButtonElement>(null);
@@ -289,6 +292,10 @@ const CurrentEventEditHeaderContent = ({
           dropdownVariant="light"
           actions={moreActions}
           onSelect={(v) => {
+            if (v === "reopen") {
+              requestReopen();
+              return;
+            }
             if (v === "duplicate") {
               requestDuplicate();
               return;

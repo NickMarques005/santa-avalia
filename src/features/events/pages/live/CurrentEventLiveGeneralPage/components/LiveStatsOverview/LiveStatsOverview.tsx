@@ -7,6 +7,7 @@ import { useLiveEventPresence, useLiveEventSessionsProgress } from "@/features/e
 import type { EventLiveData } from "@/features/events/types/event.live.types";
 import LiveStatCard from "../LiveStatCard/LiveStatCard";
 import LiveStatCardGrid from "../LiveStatCard/LiveStatCardGrid";
+import { summarizeLiveWork } from "@/features/events/helpers/live/summarizeLiveWork";
 import styles from "./LiveStatsOverview.module.scss";
 
 interface LiveStatsOverviewProps {
@@ -19,8 +20,9 @@ const LiveStatsOverview: React.FC<LiveStatsOverviewProps> = ({ event }) => {
   const { onlineCount, onlineMembers } = useLiveEventPresence(event);
   const sessions = useLiveEventSessionsProgress(event);
 
-  const { completedCount, totalScheduledEvaluations, evaluatedProjectCount } = event.dashboard;
-  const evaluationsPercent = percent(completedCount, totalScheduledEvaluations);
+  const { totalScheduledEvaluations, evaluatedProjectCount } = event.dashboard;
+  const { resolvedCount, resolvedWithoutGrade } = summarizeLiveWork(event.dashboard);
+  const evaluationsPercent = percent(resolvedCount, totalScheduledEvaluations);
   const projectsPercent = percent(evaluatedProjectCount, event.projectCount);
 
   return (
@@ -28,10 +30,10 @@ const LiveStatsOverview: React.FC<LiveStatsOverviewProps> = ({ event }) => {
       <LiveStatCard
         icon={TbClipboardCheck}
         tone="teal"
-        label="Avaliações concluídas"
+        label="Avaliações finalizadas"
         value={
           <>
-            {completedCount}
+            {resolvedCount}
             <span className={styles.valueMuted}>/{totalScheduledEvaluations}</span>
           </>
         }
@@ -40,7 +42,11 @@ const LiveStatsOverview: React.FC<LiveStatsOverviewProps> = ({ event }) => {
             <span className={styles.donutLabel}>{evaluationsPercent}%</span>
           </CircularProgressChart>
         }
-        footer={`${evaluationsPercent}% do total de avaliações`}
+        footer={
+          resolvedWithoutGrade > 0
+            ? `${evaluationsPercent}% do total · ${resolvedWithoutGrade} sem nota`
+            : `${evaluationsPercent}% do total de avaliações`
+        }
       />
 
       <LiveStatCard

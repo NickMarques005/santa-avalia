@@ -30,6 +30,16 @@ export interface HeroSliderProps {
    * Retorna a URL da imagem de fundo desfocado por índice do slide ativo.
    */
   getBackgroundUrl?: (index: number) => string | null | undefined;
+  /**
+   * Fundo próprio, de largura total, atrás do slider (ex.: AmbientGlowBackdrop). Quando presente, substitui a imagem
+   * desfocada e a base em gradiente da variante; os halos atrás do card e do mascote continuam.
+   */
+  background?: ReactNode;
+  /**
+   * Camada decorativa centrada na borda de cima da barra de controles (ex.: HorizonShader). Sem ela, a borda é
+   * uma linha fina estática em CSS — que também serve de fallback enquanto o shader não fica pronto.
+   */
+  horizon?: ReactNode;
   /** Intervalo do autoplay em ms (padrão: 7000) */
   autoPlayInterval?: number;
   className?: string;

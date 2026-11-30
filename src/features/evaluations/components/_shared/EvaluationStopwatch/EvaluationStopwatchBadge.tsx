@@ -4,6 +4,7 @@ import { LuCheck, LuPause, LuPlay, LuTimer } from "react-icons/lu";
 import { formatTimerMs, useEvaluationTimerClock } from "@/features/evaluations/hooks/useEvaluationTimerClock";
 import type { EvaluationTimer, EvaluationTimerAction } from "@/features/evaluations/types/evaluationTimer.types";
 import EvaluationStopwatchPopover from "./EvaluationStopwatchPopover";
+import TimerDigits from "@/shared/components/display/text/TimerDigits";
 import styles from "./EvaluationStopwatchBadge.module.scss";
 
 export interface EvaluationStopwatchBadgeProps {
@@ -91,8 +92,7 @@ const EvaluationStopwatchBadge: React.FC<EvaluationStopwatchBadgeProps> = ({
           aria-label={toggleLabel}
           title={finished ? "Cronômetro encerrado" : !isRunning && startBlockedReason ? startBlockedReason : toggleLabel}
         >
-          {/* Ilustração do cronômetro entra aqui quando chegar; por ora, o ícone. O selo (play/pause) fica no canto
-              do próprio círculo, sem invadir o texto ao lado. */}
+          {/* O selo (play/pause) fica no canto do próprio círculo, sem invadir o texto ao lado. */}
           <LuTimer size={compact ? 15 : 17} color="#fff" aria-hidden="true" />
           <span className={styles.stopwatchBadge} aria-hidden="true">
             {finished ? <LuCheck size={8} /> : isRunning ? <LuPause size={8} /> : <LuPlay size={8} />}
@@ -108,7 +108,9 @@ const EvaluationStopwatchBadge: React.FC<EvaluationStopwatchBadgeProps> = ({
           title={compact ? `${label}: ${value}` : undefined}
         >
           {!compact && <span className={styles.label}>{label}</span>}
-          <span className={styles.value}>{value}</span>
+          <span className={styles.value}>
+            <TimerDigits value={value} />
+          </span>
         </button>
       </div>
 

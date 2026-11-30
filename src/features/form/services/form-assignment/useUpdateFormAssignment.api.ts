@@ -46,6 +46,8 @@ export function useUpdateFormAssignment() {
       queryClient.invalidateQueries({
         queryKey: ["events", eventId, "form-assignments"],
       });
+      // "Em atenção" dos projetos (restrito sem avaliador) vem do servidor
+      queryClient.invalidateQueries({ queryKey: ["events", eventId, "projects"] });
     },
   });
 }

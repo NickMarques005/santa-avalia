@@ -12,7 +12,9 @@ Calculada e manual nunca convivem no mesmo formulário. A **nota máxima** defin
 
 ## Como os pesos funcionam
 
-- **Seção** — percentual do formulário; os pesos das seções devem somar **100%**
+Na pontuação, **cada seção é um critério da avaliação** (ex.: "Inovação", "Metodologia", "Apresentação"). O peso da seção define quanto aquele critério vale na nota final, e os relatórios mostram a nota por critério a partir das seções. Para descrever o que se espera em cada nível de um critério, use as **rubricas** das perguntas da seção (veja abaixo).
+
+- **Seção (critério)** — percentual do formulário; os pesos das seções devem somar **100%**
 - **Pergunta** — percentual dentro da seção
 - **Opção** — pontos de cada alternativa em escolha. Em escolha única, o valor da opção é a nota da pergunta; em caixas de seleção, os pontos somam. A opção **Outro** também pode ter peso
 - **Grades** — pontos por célula (linha × coluna)

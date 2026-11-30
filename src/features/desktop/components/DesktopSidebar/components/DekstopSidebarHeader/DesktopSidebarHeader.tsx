@@ -1,7 +1,6 @@
 import React from "react";
 import clsx from "clsx";
 import { AnimatePresence, Variants } from "framer-motion";
-import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import WrapperLogoApp from "@/shared/components/primitives/logo/WrapperLogoApp";
 import { DesktopSidebarHeaderProps } from "./types";
 import styles from "./DesktopSidebarHeader.module.scss";
@@ -17,7 +16,6 @@ const toggleVariants: Variants = {
 const DesktopSidebarHeader: React.FC<
   DesktopSidebarHeaderProps & { showControls?: boolean }
 > = ({ collapsed, handleToggleSidebarCollapse, showControls = false }) => {
-  const { navigateToMainRoot } = useMainNavigation();
 
   return (
     <div className={styles.sidebarHeader}>
@@ -53,7 +51,6 @@ const DesktopSidebarHeader: React.FC<
           size={"2.8rem"}
           variant={"filled-red"}
           isLink={true}
-          navigateTo={() => navigateToMainRoot()}
         />
       </div>
     </div>

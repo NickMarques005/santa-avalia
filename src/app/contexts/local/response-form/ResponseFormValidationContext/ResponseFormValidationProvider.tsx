@@ -1,6 +1,7 @@
 import React, { useMemo, useCallback, useState, useEffect } from "react";
 import { ResponseFormValidationContext } from "./ResponseFormValidationContext";
 import {
+  ResponseFormFocusRequest,
   ResponseFormValidationContextValue,
   ResponseFormValidationProviderProps,
 } from "./types";
@@ -30,6 +31,17 @@ export const ResponseFormValidationProvider: React.FC<
   const validationErrorMap = useMemo(() => buildResponseFormErrorMap(issues), [issues]);
 
   const hasValidationErrors = issues.length > 0;
+
+  // Pedido de foco numa questão com erro; o nonce repete o pulo mesmo quando a questão é a mesma.
+  const [focusRequest, setFocusRequest] = useState<ResponseFormFocusRequest | null>(null);
+
+  const focusValidationIssue = useCallback(
+    (index: number) => {
+      const issue = issues[index];
+      if (issue) setFocusRequest({ questionId: issue.questionId, nonce: Date.now() });
+    },
+    [issues]
+  );
 
    /**
    * Revalidação reativa: roda sempre que responses ou scoringData mudam,
@@ -62,6 +74,8 @@ export const ResponseFormValidationProvider: React.FC<
     const found = collectResponseFormIssues(allContents, responses, scoringData);
 
     setIssues(found);
+    // Envio barrado: leva o usuário à primeira questão com erro, onde quer que ela esteja.
+    if (found.length > 0) setFocusRequest({ questionId: found[0].questionId, nonce: Date.now() });
 
     return { isValid: found.length === 0, errors: found.map((issue) => issue.message) };
   }, [responses, scoringData, getValidSections]);
@@ -111,6 +125,8 @@ export const ResponseFormValidationProvider: React.FC<
       validationErrorMap,
       hasValidationErrors,
       clearValidationErrors,
+      focusRequest,
+      focusValidationIssue,
       // Funções de validação
       validateResponses,
       validateSection,
@@ -121,6 +137,8 @@ export const ResponseFormValidationProvider: React.FC<
       validationErrorMap,
       hasValidationErrors,
       clearValidationErrors,
+      focusRequest,
+      focusValidationIssue,
       validateResponses,
       validateSection,
       validateQuestion,

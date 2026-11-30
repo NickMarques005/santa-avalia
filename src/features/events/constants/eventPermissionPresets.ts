@@ -31,6 +31,7 @@ export const OpenEventRolePermissions: EventRolePermissionsMap = {
     canGrade: true,
     canPublish: true,
     canManageSessions: true,
+    canManageEvaluations: true,
     canGenerateReports: true,
   },
   avaliador: {
@@ -39,7 +40,6 @@ export const OpenEventRolePermissions: EventRolePermissionsMap = {
     canManageResources: true,
     canInviteGuests: true,
     canManageSessions: true,
-    canGenerateReports: true,
   },
 };
 
@@ -53,6 +53,8 @@ export const StrictEventRolePermissions: EventRolePermissionsMap = {
     canManageResources: true,
     canViewActivities: true,
     canManageSessions: true,
+    canManageEvaluations: true,
+    canGenerateReports: true,
   },
   avaliador: {
     canGrade: true,

@@ -1,4 +1,6 @@
-import { Variant } from "@/shared/components/controls/toggle/link/BaseLink/types";
+import type { BaseLinkProps } from "@/shared/components/controls/toggle/link/BaseLink/types";
+
+type Variant = BaseLinkProps["variant"];
 
 /**
  * Estrutura base de link de navegação

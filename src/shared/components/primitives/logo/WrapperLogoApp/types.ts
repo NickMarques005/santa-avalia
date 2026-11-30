@@ -10,7 +10,8 @@ export type WrapperLogoVariant =
 export interface WrapperLogoAppProps {
   isLink?: boolean;
   showLabel?: boolean;
-  navigateTo?: () => void;
+  // Efeito extra ao clicar (ex.: fechar a sidebar); a navegação para a home é do próprio link.
+  onClick?: () => void;
   size?: number | string | DefaultComponentSizeDefinitions;
   radius?: string;
   variant?: WrapperLogoVariant;

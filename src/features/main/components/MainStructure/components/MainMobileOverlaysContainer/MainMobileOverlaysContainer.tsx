@@ -37,7 +37,7 @@ const MainMobileOverlaysContainer: React.FC<MainMobileOverlaysContainerProps> = 
           onClose={onAwaitingApprovalClose}
           triggerRef={awaitingApprovalTriggerRef}
           name={user.name}
-          email={user.email}
+          email={user.email ?? ""}
           avatarUri={user.avatar}
           status={user.status as "awaiting_approval"}
         />

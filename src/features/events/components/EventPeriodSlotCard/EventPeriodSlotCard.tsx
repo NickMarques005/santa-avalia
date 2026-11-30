@@ -3,6 +3,7 @@ import styles from "./EventPeriodSlotCard.module.scss";
 import {
   TbCalendarEvent,
   TbCalendarRepeat,
+  TbCalendarStats,
   TbMapPin,
   TbRepeat,
   TbVideo,
@@ -29,8 +30,12 @@ const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
 const EventPeriodSlotCard: React.FC<EventPeriodSlotCardProps> = ({
   slot,
   colorIndex = 0,
+  occurrences,
+  onMouseEnter,
+  onMouseLeave,
 }) => {
   const RecIcon = RECURRENCE_ICON[slot.recurrence] ?? TbCalendarEvent;
+  const showOccurrences = slot.recurrence !== "single" && occurrences !== undefined;
   const duration = getPeriodSlotDurationLabel(slot.startTime, slot.endTime);
   const weekdays = slot.recurrence === "weekly" ? new Set(slot.weekdays ?? []) : null;
 
@@ -43,7 +48,12 @@ const EventPeriodSlotCard: React.FC<EventPeriodSlotCardProps> = ({
           .join(" – ");
 
   return (
-    <article className={styles.card} style={periodSlotColorVars(getPeriodSlotColor(colorIndex))}>
+    <article
+      className={styles.card}
+      style={periodSlotColorVars(getPeriodSlotColor(colorIndex))}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+    >
       {/* Coluna do horário — leitura rápida "das 9h às 12h" */}
       <div className={styles.time}>
         <span className={styles.timeStart}>{slot.startTime}</span>
@@ -53,7 +63,7 @@ const EventPeriodSlotCard: React.FC<EventPeriodSlotCardProps> = ({
 
       <div className={styles.body}>
         <div className={styles.header}>
-          <h4 className={styles.title} title={slot.meta?.title}>
+          <h4 className={styles.title} title={slot.meta?.title ?? undefined}>
             {slot.meta?.title || "Horário sem título"}
           </h4>
           <span className={styles.recBadge}>
@@ -66,12 +76,18 @@ const EventPeriodSlotCard: React.FC<EventPeriodSlotCardProps> = ({
           <p className={styles.description}>{slot.meta.description}</p>
         )}
 
-        {(dateLabel || slot.meta?.location) && (
+        {(dateLabel || showOccurrences || slot.meta?.location) && (
           <div className={styles.meta}>
             {dateLabel && (
               <span className={styles.metaItem}>
                 <TbCalendarEvent size={14} aria-hidden="true" />
                 {dateLabel}
+              </span>
+            )}
+            {showOccurrences && (
+              <span className={styles.metaItem}>
+                <TbCalendarStats size={14} aria-hidden="true" />
+                {occurrences === 1 ? "1 ocorrência" : `${occurrences} ocorrências`}
               </span>
             )}
             {slot.meta?.location && (

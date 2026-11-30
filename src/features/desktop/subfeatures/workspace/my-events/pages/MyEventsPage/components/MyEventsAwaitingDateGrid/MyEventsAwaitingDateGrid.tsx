@@ -2,15 +2,12 @@ import React from "react";
 import { LuCalendarClock } from "react-icons/lu";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import MyEventGridCard from "@/features/events/components/_cards/MyEventGridCard";
-import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import SkeletonMyEventGridCard from "@/shared/components/feedback/skeleton/card/event/SkeletonMyEventGridCard";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import type { MyEventItem } from "@/features/events/types/event.item.types";
 import { MyEventsAwaitingDateGridProps } from "./types";
 import styles from "./MyEventsAwaitingDateGrid.module.scss";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-
-const EVENT_CARD_HEIGHT = 300;
 
 const MyEventsAwaitingDateGrid: React.FC<MyEventsAwaitingDateGridProps> = ({
   events,
@@ -35,14 +32,7 @@ const MyEventsAwaitingDateGrid: React.FC<MyEventsAwaitingDateGridProps> = ({
       minCardWidth={240}
       gap={12}
       initialLoading={isLoading}
-      initialLoadingComponent={
-        <SkeletonCardGrid
-          gridGap={12}
-          cardMinWidth={240}
-          cardHeight={`${EVENT_CARD_HEIGHT}px`}
-          SkeletonRenderer={SkeletonMyEventGridCard}
-        />
-      }
+      skeletonCard={<SkeletonMyEventGridCard />}
       isEmpty={isEmpty}
       emptyComponent={
         <EmptyStateFallback

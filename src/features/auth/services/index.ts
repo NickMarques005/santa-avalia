@@ -5,6 +5,4 @@ export * from './signUpUser';
 export * from "./ssoUser";
 export * from "./resendAccountVerification";
 export * from "./useVerifyUserAccount";
-export * from "./requestResetPassword";
 export * from "./validateResetPasswordToken";
-export * from "./resetPassword";

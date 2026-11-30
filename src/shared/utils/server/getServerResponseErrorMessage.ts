@@ -16,8 +16,9 @@ export default function getRequestErrorMessage(err: unknown): string {
       if (isApiErrorResponse(anyErr.data)) {
         return anyErr.data.error ?? anyErr.data.message ?? String(anyErr.data);
       }
-      if (typeof anyErr.data.message === "string") return anyErr.data.message;
-      if (typeof anyErr.data.error === "string") return anyErr.data.error;
+      const data = anyErr.data as { message?: unknown; error?: unknown };
+      if (typeof data.message === "string") return data.message;
+      if (typeof data.error === "string") return data.error;
     }
 
     return `Erro (${anyErr.status ?? "desconhecido"})`;

@@ -11,10 +11,8 @@ import {
 } from "@/features/form/types/form-question-config.types";
 
 // Configuração base de questão do builder
-export interface BuilderQuestionConfigBase extends Omit<FormQuestion, 'questionType'> {
-  // Herda tudo de FormQuestion (id, order, type: "question", activeFeatures, etc)
-  // Mas permite sobrescrever questionType nos tipos específicos
-}
+// Tudo de FormQuestion menos questionType, que cada config específica sobrescreve.
+export type BuilderQuestionConfigBase = Omit<FormQuestion, 'questionType'>;
 
 /**
  * Configurações específicas por tipo de questão

@@ -28,7 +28,7 @@ export function formatSessionTimeRange(startsAt: string, endsAt: string, timezon
 export function formatSessionDay(iso: string, timezone: string): string {
   const text = new Intl.DateTimeFormat("pt-BR", {
     timeZone: timezone,
-    weekday: "short",
+    weekday: "long",
     day: "numeric",
     month: "long",
   }).format(new Date(iso));

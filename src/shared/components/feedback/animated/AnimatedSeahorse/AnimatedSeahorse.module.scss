@@ -4,7 +4,9 @@
   align-items: center;
 }
 
+// Ocupa o container (que já tem o `size` pedido) — com 150px fixos dependia do flex encolher o svg,
+// o que o `svg { flex-shrink: 0 }` global desfaz.
 .seahorse {
-  width: 150px;
-  height: 150px;
+  width: 100%;
+  height: 100%;
 }

@@ -114,3 +114,12 @@
     padding: 0.75rem 0.75rem 1rem;
   }
 }
+
+// Primeira carga do catálogo (tipos/peças): o corpo só monta depois dele.
+.loadingArea {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}

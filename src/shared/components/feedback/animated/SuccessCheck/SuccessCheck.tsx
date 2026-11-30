@@ -1,13 +1,9 @@
-import { useState } from 'react';
 import Lottie from 'lottie-react';
 import checkAnimationData from '@shared/animations/animation-check.json';
 import { SuccessCheckProps } from './types';
 
 const SuccessCheck = ({ onComplete, size = 100 }: SuccessCheckProps) => {
-  const [playing, setPlaying] = useState(true);
-
   const handleComplete = () => {
-    setPlaying(false);
     if (onComplete) onComplete();
   };
 

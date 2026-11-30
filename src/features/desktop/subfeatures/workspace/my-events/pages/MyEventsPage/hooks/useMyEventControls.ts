@@ -2,13 +2,21 @@ import { useSorter } from "@/shared/hooks/controls/useSorter";
 import { useFilter } from "@/shared/hooks/controls/useFilter";
 import { useViewToggle } from "@/shared/hooks/controls/useViewToggle";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
-import type { MyEventStatusFilterValue } from "@/shared/constants/controls/filter/eventTypeFilterMap";
+import { useSearchParams } from "react-router-dom";
+import {
+  isValidMyEventStatusFilterValue,
+  type MyEventStatusFilterValue,
+} from "@/shared/constants/controls/filter/eventTypeFilterMap";
 import type { GlobalSorterValue } from "@/shared/constants/controls/sorter/sorterMap";
 import type { GlobalPeriodFilterValue } from "@/shared/constants/controls/filter/filterMap";
 import type { RenderViewType } from "@/shared/types/controls/view.types";
 import { PublicationStatusFilter } from "@/features/events/types/event-controls.types";
 
 export function useMyEventControls() {
+  // `?status=` (ex.: "Ver todos" dos rascunhos no banner de /eventos) só define o filtro inicial.
+  const [searchParams] = useSearchParams();
+  const statusParam = searchParams.get("status") ?? undefined;
+
   const sorterControls = useSorter<GlobalSorterValue>({
     allowUndefined: true,
     initialValue: "dateDesc",
@@ -16,7 +24,7 @@ export function useMyEventControls() {
 
   const statusFilterControls = useFilter<MyEventStatusFilterValue>({
     allowUndefined: true,
-    initialValue: "all",
+    initialValue: isValidMyEventStatusFilterValue(statusParam) ? statusParam : "all",
   });
 
   // Filtro específico da calendar view: só distingue publicado/rascunho

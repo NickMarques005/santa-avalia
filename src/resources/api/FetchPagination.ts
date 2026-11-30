@@ -6,7 +6,7 @@ import { makeRequest } from "./MakeRequest";
 
 interface FetchPaginationArgs {
   endpoint: string;
-  query: Record<string, any>;
+  query: Record<string, unknown>;
 }
 
 export async function fetchPagination<T, TMeta = undefined>({
@@ -16,7 +16,7 @@ export async function fetchPagination<T, TMeta = undefined>({
   const payload = await makeRequest<PaginatedResponse<T>>({
     endpoint,
     method: "GET",
-    queryParams: query,
+    queryParams: query as NonNullable<Parameters<typeof makeRequest>[0]["queryParams"]>,
   });
 
   if (!payload || !payload.success) {
@@ -33,7 +33,7 @@ export async function fetchPagination<T, TMeta = undefined>({
   };
 
   const { page, limit, total, totalPages: _tp, ...extraMeta } =
-    rawMeta as any;
+    rawMeta as { page: number; limit: number; total: number; totalPages?: number } & Record<string, unknown>;
   const hasMore = page * limit < total;
 
   return {

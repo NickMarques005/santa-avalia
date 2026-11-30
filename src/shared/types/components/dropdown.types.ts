@@ -34,7 +34,8 @@ export interface ComboBoxOption {
   value: string;
   variant?: DropdownOptionVariant;
   hasBottomDivider?: boolean;
-  [key: string]: any;
+  // Texto curto ao lado do rótulo na lista.
+  status?: React.ReactNode;
 }
 
 export type DropdownVariant = "red" | "black" | "blue" | "none";

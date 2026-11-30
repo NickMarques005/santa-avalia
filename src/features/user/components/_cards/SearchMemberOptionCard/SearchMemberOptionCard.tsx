@@ -92,6 +92,7 @@ const SearchMemberOptionCard: React.FC<SearchMemberOptionCardProps> = ({
             onChange={() => onAdd?.(user)}
             ariaLabel={selected ? `Remover ${user.name} da seleção` : `Selecionar ${user.name}`}
             size={compact ? 16 : 20}
+            color="#e81a1a"
           />
         ) : (
           <IconToggleButton

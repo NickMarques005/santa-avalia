@@ -107,6 +107,7 @@ const MainStructure = () => {
               togglesState={togglesState}
               accountData={accountData}
               headerBadges={headerBadges}
+              scrollContainerRef={layoutRef}
               leadingActions={leadingActions}
             />
 
@@ -168,6 +169,7 @@ const MainStructure = () => {
               headerBadges={headerBadges}
               scrollContainerRef={layoutRef}
               leadingActions={leadingActions}
+              compactActions={<PublicLiveEventsButton />}
             />
 
             {user && (

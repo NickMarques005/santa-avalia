@@ -43,6 +43,7 @@ const LiveEventProjectControls: React.FC<LiveEventProjectControlsProps> = ({
   searchControls,
   disciplineFilterControls,
   sessionFilterControls,
+  targetPills,
   stateFilterControls,
   sorterControls,
   facets,
@@ -68,23 +69,23 @@ const LiveEventProjectControls: React.FC<LiveEventProjectControlsProps> = ({
     options.find((option) => option.value === value)?.label;
 
   const disciplineLabel = labelOf(disciplineOptions, disciplineFilterControls.selected);
-  const sessionLabel = labelOf(sessionOptions, sessionFilterControls.selected);
   const stateLabel =
     stateFilterControls.selected && stateFilterControls.selected !== "all"
       ? labelOf(liveProjectStateFilterOptions, stateFilterControls.selected)
       : undefined;
 
-  const activeFilters: ActiveFilterPill[] = [
+  const sheetFilters: ActiveFilterPill[] = [
     ...(stateLabel
       ? [{ id: "state", label: `Status: ${stateLabel}`, icon: <LuFilter size={14} />, onCancel: () => stateFilterControls.onChange("all") }]
-      : []),
-    ...(sessionLabel
-      ? [{ id: "session", label: `Sessão: ${sessionLabel}`, icon: <LuCalendarClock size={14} />, onCancel: () => sessionFilterControls.onChange(undefined) }]
       : []),
     ...(disciplineLabel
       ? [{ id: "discipline", label: `Disciplina: ${disciplineLabel}`, icon: <LuGraduationCap size={14} />, onCancel: () => disciplineFilterControls.onChange(undefined) }]
       : []),
   ];
+  // Sessão/projeto moram na URL e o nome vem do backend: o pill não depende das opções do painel nem do resultado.
+  const activeFilters: ActiveFilterPill[] = [...targetPills, ...sheetFilters];
+  // Contador do botão "Filtros" = o que se escolhe dentro do painel (a sessão conta quando é uma só).
+  const sheetCount = sheetFilters.length + (sessionFilterControls.selected ? 1 : 0);
 
   const searchField = (
     <SearchDynamicInputField
@@ -105,7 +106,7 @@ const LiveEventProjectControls: React.FC<LiveEventProjectControlsProps> = ({
     />
   );
 
-  const filterTrigger = <FilterSheetTrigger onOpen={filterSheet.open} activeCount={activeFilters.length} />;
+  const filterTrigger = <FilterSheetTrigger onOpen={filterSheet.open} activeCount={sheetCount} />;
 
   const manageLink = manageProjectsTo && (
     <ButtonLink to={manageProjectsTo} variant="outline" scheme="neutral" leftIcon={LuSettings2}>

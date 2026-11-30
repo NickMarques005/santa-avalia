@@ -5,13 +5,10 @@ import { ResponseLinearScaleFieldProps } from "./types";
 import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 
 const ResponseLinearScaleField: React.FC<ResponseLinearScaleFieldProps> = ({
-  questionId,
   config,
   value,
   onChange,
   readOnly = false,
-  showValidation = false,
-  validationError,
   className,
   themeColor = "blue",
 }) => {

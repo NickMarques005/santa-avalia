@@ -137,17 +137,20 @@ const FormBuilderWorkspaceHeader: FC = () => {
     const versionsInsertIndex = options.findIndex((o) => o.value === "shortcuts");
     options.splice(versionsInsertIndex, 0, versionsActionOption);
 
-    if (currentForm?.type === "single") {
-      // Arquivar/Excluir — zona de risco, só pro dono de form avulso (form
-      // de projeto não tem dono individual, ver formBuilderActionDropdown
-      // .options.ts). Sempre por último, separado do resto por divisória.
+    // Arquivar/Mover para lixeira — zona de risco, sempre por último e separada por divisória. Form individual (dono)
+    // e form do evento (quem edita já tem canManageResources, a mesma permissão da página do evento). Por status,
+    // igual ao backend: arquiva rascunho/publicado; encerrado não arquiva nem vai para a lixeira.
+    const isManageableType = currentForm?.type === "single" || currentForm?.type === "event";
+    const status = currentForm?.status;
+    if (isManageableType && status !== "closed") {
+      const canArchive = status === "draft" || status === "published";
       const lastOption = options[options.length - 1];
       options[options.length - 1] = { ...lastOption, hasBottomDivider: true };
-      options.push(archiveActionOption, trashActionOption);
+      options.push(...(canArchive ? [archiveActionOption] : []), trashActionOption);
     }
 
     return options;
-  }, [scoringEnabled, currentForm?.type, isTabletDown]);
+  }, [scoringEnabled, currentForm?.type, currentForm?.status, isTabletDown]);
 
   return (
     <header className={styles.header}>

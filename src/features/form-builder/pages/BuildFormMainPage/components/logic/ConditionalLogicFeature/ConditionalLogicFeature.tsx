@@ -41,7 +41,8 @@ const ConditionalLogicFeature: React.FC<ConditionalLogicFeatureProps> = ({
     const label = `"${question?.question || "Pergunta sem título"}": lógica condicional — `;
     return collectFormFlowIssues(sections)
       .filter((issue) => issue.startsWith(label))
-      .map((issue) => issue.slice(label.length));
+      .map((issue) => issue.slice(label.length))
+      .filter((issue, i, all) => all.indexOf(issue) === i);
   }, [sections, question]);
 
   if (!question) return null;
@@ -71,7 +72,6 @@ const ConditionalLogicFeature: React.FC<ConditionalLogicFeatureProps> = ({
         group={group}
         sources={sources}
         themeColor={themeColor}
-        matchPrefix="Mostrar se"
         onChange={handleChange}
       />
 

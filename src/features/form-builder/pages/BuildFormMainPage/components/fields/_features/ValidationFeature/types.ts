@@ -1,8 +1,8 @@
-import { ValidationConfig } from "@/features/form/types/form-question-config.types";
+import { TextValidationConfig } from "@/features/form/types/form-question-config.types";
 
 export interface ValidationFeatureProps {
-  validation?: ValidationConfig;
-  onValidationChange: (validation: ValidationConfig) => void;
+  validation?: TextValidationConfig;
+  onValidationChange: (validation: TextValidationConfig) => void;
   themeColor?: string;
   className?: string;
 }

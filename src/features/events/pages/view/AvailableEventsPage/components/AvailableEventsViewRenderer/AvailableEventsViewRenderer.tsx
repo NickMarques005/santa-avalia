@@ -1,8 +1,6 @@
 import React from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import BaseList from "@/shared/components/display/list/BaseList";
-import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
-import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
 import SkeletonAppEventGridCard from "@/shared/components/feedback/skeleton/card/event/SkeletonAppEventGridCard";
 import SkeletonAppEventListCard from "@/shared/components/feedback/skeleton/card/event/SkeletonAppEventListCard";
 import SkeletonMobileAppEventListCard from "@/shared/components/feedback/skeleton/card/event/SkeletonMobileAppEventListCard";
@@ -14,8 +12,6 @@ import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import AppEventGridCard from "@/features/events/components/_cards/AppEventGridCard";
 import AppEventListCard from "@/features/events/components/_cards/AppEventListCard";
 import MobileAppEventListCard from "@/features/events/components/_cards/MobileAppEventListCard";
-
-const EVENT_CARD_HEIGHT = 400;
 
 const AvailableEventsViewRenderer: React.FC<
   AvailableEventsViewRendererProps
@@ -53,18 +49,8 @@ const AvailableEventsViewRenderer: React.FC<
         }
         gap={layoutGap}
         initialLoading={isLoading}
-        initialLoadingComponent={
-          isMobileLargeDown ? (
-            <SkeletonCardList
-              cardHeight="120px"
-              SkeletonRenderer={SkeletonMobileAppEventListCard}
-            />
-          ) : (
-            <SkeletonCardList
-              cardHeight="160px"
-              SkeletonRenderer={SkeletonAppEventListCard}
-            />
-          )
+        skeletonItem={
+          isMobileLargeDown ? <SkeletonMobileAppEventListCard /> : <SkeletonAppEventListCard />
         }
         isEmpty={isEmpty}
         usePagination
@@ -89,14 +75,7 @@ const AvailableEventsViewRenderer: React.FC<
       minCardWidth={280}
       gap={layoutGap}
       initialLoading={isLoading}
-      initialLoadingComponent={
-        <SkeletonCardGrid
-          gridGap={layoutGap}
-          cardMinWidth={280}
-          cardHeight={`${EVENT_CARD_HEIGHT}px`}
-          SkeletonRenderer={SkeletonAppEventGridCard}
-        />
-      }
+      skeletonCard={<SkeletonAppEventGridCard />}
       isEmpty={isEmpty}
       usePagination
       currentPage={currentPage}

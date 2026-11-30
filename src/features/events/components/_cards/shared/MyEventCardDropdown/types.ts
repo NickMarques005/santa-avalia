@@ -1,4 +1,5 @@
-import { ButtonScheme, ButtonSize } from "@/shared/types/components/toggle.types";
+import { ButtonScheme } from "@/shared/types/components/toggle.types";
+import type { ControlSize } from "@/shared/types/ui/control.types";
 import type { MyEventItem } from "@/features/events/types/event.item.types";
 import type { UserData } from "@/features/user/types/user.types";
 
@@ -14,6 +15,6 @@ export type MyEventCardDropdownProps = {
   currentUser?: UserData | null;
   onAction?: (action: MyEventMenuAction, ctx: { event: MyEventItem }) => void;
   buttonScheme?: ButtonScheme;
-  buttonSize?: ButtonSize;
+  buttonSize?: ControlSize;
   iconSize?: number;
 };

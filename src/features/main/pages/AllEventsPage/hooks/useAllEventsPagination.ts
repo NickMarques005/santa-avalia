@@ -1,9 +1,10 @@
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import { useEffect } from "react";
 import { useSearchParam } from "@/shared/hooks/params/useSearchParam";
 import { numberParam } from "@/shared/lib/params/search-params.serializers";
 import { MAIN_LAYOUT_SCROLL_ID } from "@/shared/constants/layout/scroll.constants";
 
-export const ITEMS_PER_PAGE = 20;
+export const ITEMS_PER_PAGE = GRID_PAGE_SIZE;
 
 const pageParam = numberParam(1);
 

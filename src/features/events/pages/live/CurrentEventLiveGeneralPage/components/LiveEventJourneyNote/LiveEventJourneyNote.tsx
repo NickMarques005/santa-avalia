@@ -1,16 +1,23 @@
 import React, { useCallback } from "react";
 import clsx from "clsx";
-import { TbCheck, TbClipboardCheck, TbClock } from "react-icons/tb";
+import type { IconType } from "react-icons";
+import { TbCheck, TbClipboardCheck, TbClock, TbHourglassHigh, TbPlayerPause, TbPlayerPlay } from "react-icons/tb";
 import HorizontalScrollSlider from "@/shared/components/media/slider/HorizontalScrollSlider/HorizontalScrollSlider";
 import { DEFAULT_EVENT_TIMEZONE } from "@/features/events/helpers/formatEventSchedule.helper";
 import type { JourneyMoment } from "@/features/events/helpers/live/journeyMoment";
+import { summarizeLiveWork } from "@/features/events/helpers/live/summarizeLiveWork";
 import { getScheduledEndAt } from "@/features/events/helpers/getScheduledEndAt.helper";
 import {
   buildEventDayProgress,
   findNextSession,
+  isActiveOccurrence,
   type EventDayProgress,
 } from "@/features/events/helpers/live/eventDays";
-import { formatLiveClockTime, formatLiveDateTime } from "@/features/events/helpers/live/formatLiveClock";
+import {
+  formatLiveClockTime,
+  formatLiveDateTime,
+  formatLiveTimeRange,
+} from "@/features/events/helpers/live/formatLiveClock";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
 import styles from "./LiveEventJourneyNote.module.scss";
 import { formatCount } from "@/shared/utils/string/pluralize";
@@ -27,6 +34,13 @@ const NOTE_COPY: Record<NoteKey, { eyebrow: string; title: string }> = {
   start: { eyebrow: "Início do evento", title: "O evento começou!" },
   middle: { eyebrow: "Em andamento", title: "O evento está a todo vapor" },
   ending: { eyebrow: "Reta final", title: "Estamos na reta final" },
+};
+
+// Hoje sem sessão: o card em destaque mostra o momento em vez de um "—" vazio.
+const TODAY_ICON: Record<JourneyMoment, IconType> = {
+  running: TbPlayerPlay,
+  idle: TbPlayerPause,
+  extended: TbHourglassHigh,
 };
 
 const NEXT_SESSION_PREFIX = { today: "hoje às", tomorrow: "amanhã às" } as const;
@@ -62,9 +76,10 @@ const LiveEventJourneyNote: React.FC<LiveEventJourneyNoteProps> = ({ event, mome
       el.getBoundingClientRect().left - container.getBoundingClientRect().left - (container.clientWidth - el.clientWidth) / 2;
   }, []);
 
-  const { completedCount, totalScheduledEvaluations } = event.dashboard;
+  const { totalScheduledEvaluations } = event.dashboard;
+  const { resolvedCount } = summarizeLiveWork(event.dashboard);
   const evaluationsLabel =
-    totalScheduledEvaluations > 0 ? `${completedCount} de ${totalScheduledEvaluations} avaliações concluídas` : null;
+    totalScheduledEvaluations > 0 ? `${resolvedCount} de ${totalScheduledEvaluations} avaliações finalizadas` : null;
 
   const nextSessionText = nextSession
     ? nextSession.isLive
@@ -75,6 +90,7 @@ const LiveEventJourneyNote: React.FC<LiveEventJourneyNoteProps> = ({ event, mome
     : null;
 
   const copy = NOTE_COPY[noteKey];
+  const TodayIcon = TODAY_ICON[moment];
 
   const subtitle = isExtended
     ? `Prorrogado até ${formatLiveDateTime(scheduledEndAt ?? event.effectiveEndAt ?? "")}`
@@ -82,9 +98,29 @@ const LiveEventJourneyNote: React.FC<LiveEventJourneyNoteProps> = ({ event, mome
       ? `Dia ${dayProgress.current} de ${dayProgress.total} · ${
           dayProgress.daysLeft > 0 ? `faltam ${formatCount(dayProgress.daysLeft, "dia", "dias")}` : "último dia"
         }`
-      : "Evento de um único dia";
+      : `Evento de um único dia${
+          dayProgress?.days[0] ? ` · ${formatCount(dayProgress.days[0].sessionsCount, "sessão", "sessões")}` : ""
+        }`;
 
   const percent = dayProgress ? Math.round(dayProgress.elapsedRatio * 100) : 0;
+
+  // Um dia só: um slider com um único card de dia não diz nada — a unidade de progresso vira a sessão.
+  const isSingleDay = dayProgress?.total === 1;
+  const daySessions = isSingleDay
+    ? event.occurrences
+        .filter(isActiveOccurrence)
+        .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))
+        .map((occurrence) => {
+          const nowMs = now.getTime();
+          const state =
+            Date.parse(occurrence.endsAt) <= nowMs
+              ? "done"
+              : Date.parse(occurrence.startsAt) <= nowMs
+                ? "today"
+                : "upcoming";
+          return { occurrence, state };
+        })
+    : [];
 
   return (
     <div className={clsx(styles.note, styles[`tone-${noteKey}`])}>
@@ -121,7 +157,36 @@ const LiveEventJourneyNote: React.FC<LiveEventJourneyNoteProps> = ({ event, mome
           </div>
         )}
 
-        {dayProgress && (
+        {isSingleDay && daySessions.length > 0 && (
+          <HorizontalScrollSlider>
+            <ol className={styles.days}>
+              {daySessions.map(({ occurrence, state }) => (
+                <li
+                  key={occurrence.id}
+                  ref={state === "today" ? centerOnToday : undefined}
+                  className={clsx(styles.day, styles.session, styles[`day-${state}`])}
+                  aria-current={state === "today" ? "time" : undefined}
+                >
+                  <span className={styles.dayWeekday}>
+                    {state === "today" ? "Agora" : formatLiveClockTime(occurrence.startsAt)}
+                  </span>
+                  <span className={styles.sessionTitle} title={occurrence.meta?.title ?? undefined}>
+                    {occurrence.meta?.title ?? "Sessão"}
+                  </span>
+                  <span className={styles.daySessions}>
+                    {state === "done" ? (
+                      <TbCheck size={14} strokeWidth={3} aria-label="Sessão concluída" />
+                    ) : (
+                      formatLiveTimeRange(occurrence.startsAt, occurrence.endsAt)
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </HorizontalScrollSlider>
+        )}
+
+        {dayProgress && !isSingleDay && (
           <HorizontalScrollSlider>
             <ol className={styles.days}>
               {dayProgress.days.map((day) => (
@@ -139,6 +204,8 @@ const LiveEventJourneyNote: React.FC<LiveEventJourneyNoteProps> = ({ event, mome
                       <TbCheck size={14} strokeWidth={3} aria-label="Dia concluído" />
                     ) : day.sessionsCount > 0 ? (
                       formatCount(day.sessionsCount, "sessão", "sessões")
+                    ) : day.state === "today" ? (
+                      <TodayIcon size={16} strokeWidth={2.5} aria-label={copy.eyebrow} />
                     ) : (
                       "—"
                     )}

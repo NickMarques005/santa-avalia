@@ -18,6 +18,7 @@ const CurrentEventLiveSessionsPage: React.FC = () => {
     now,
     scope,
     setScope,
+    hasAssignedSessions,
     days,
     selectedDayIndex,
     setSelectedDayIndex,
@@ -59,6 +60,7 @@ const CurrentEventLiveSessionsPage: React.FC = () => {
           <LiveSessionsControlBar
             scope={scope}
             onScopeChange={setScope}
+            showScope={hasAssignedSessions}
             days={days}
             selectedDayIndex={selectedDayIndex}
             onSelectDay={setSelectedDayIndex}

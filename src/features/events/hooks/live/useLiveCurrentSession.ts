@@ -9,7 +9,7 @@ import { useLiveEventEvaluationGroups } from "./useLiveEventEvaluationGroups";
 // Reaproveita a query de useLiveEventEvaluationGroups (mesma queryKey → o
 // header e a aba Geral compartilham um único fetch).
 export function useLiveCurrentSession(eventId?: string) {
-  const { groups, isLoading } = useLiveEventEvaluationGroups(eventId);
+  const { groups, unassignedGroup, isLoading } = useLiveEventEvaluationGroups(eventId);
 
   return useMemo(() => {
     const activeGroup = groups.find((group) => group.temporalState === "active");
@@ -21,6 +21,11 @@ export function useLiveCurrentSession(eventId?: string) {
 
     const currentSession: LiveSessionOverview | null = activeGroup ? computeLiveSessionOverview(activeGroup) : null;
 
-    return { currentSession, nextOccurrence, groups, isLoading };
-  }, [groups, isLoading]);
+    // Vínculos de horário livre (sem sessão): avaliáveis durante qualquer sessão — o card mostra quando a sessão não tem projetos próprios.
+    const freeSession: LiveSessionOverview | null = unassignedGroup?.projects.length
+      ? computeLiveSessionOverview(unassignedGroup)
+      : null;
+
+    return { currentSession, freeSession, nextOccurrence, groups, isLoading };
+  }, [groups, unassignedGroup, isLoading]);
 }

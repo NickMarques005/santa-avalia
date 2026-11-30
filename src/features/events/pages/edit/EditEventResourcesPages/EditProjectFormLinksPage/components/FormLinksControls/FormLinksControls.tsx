@@ -38,6 +38,11 @@ const ACCESS_MODE_FILTER_OPTIONS: SelectDropdownOption<FormLinksAccessModeFilter
   { value: "open", label: "Acesso aberto", icon: LuLockOpen },
 ];
 
+const ACCESS_MODE_BULK_ACTIONS: ActionDropdownOption<FormLinksAccessModeFilterValue>[] = [
+  { value: "open", label: "Tornar aberto", icon: LuLockOpen },
+  { value: "restricted", label: "Tornar restrito", icon: LuLock },
+];
+
 interface FormLinksControlsProps {
   totalCount: number;
   searchControls: SearchInputControls;
@@ -50,6 +55,7 @@ interface FormLinksControlsProps {
   selectedCount: number;
   onClearSelection: () => void;
   onUnlinkSelected?: () => void;
+  onSetAccessModeSelected?: (mode: FormLinksAccessModeFilterValue) => void;
   onUnlinkAll: () => void;
   onAddLinks: () => void;
   canManageResources?: boolean;
@@ -67,6 +73,7 @@ const FormLinksControls: React.FC<FormLinksControlsProps> = ({
   selectedCount,
   onClearSelection,
   onUnlinkSelected,
+  onSetAccessModeSelected,
   onUnlinkAll,
   onAddLinks,
   canManageResources = true,
@@ -170,6 +177,18 @@ const FormLinksControls: React.FC<FormLinksControlsProps> = ({
             <span className={styles.selectionCount}>
               {selectedCount} selecionado{selectedCount === 1 ? "" : "s"}
             </span>
+            {onSetAccessModeSelected && (
+              <ActionDropdown<FormLinksAccessModeFilterValue>
+                label="Modo de acesso"
+                icon={LuLock}
+                buttonVariant="outline"
+                buttonScheme="neutral"
+                buttonSize="sm"
+                actions={ACCESS_MODE_BULK_ACTIONS}
+                onSelect={onSetAccessModeSelected}
+                ariaLabel="Alterar o modo de acesso dos selecionados"
+              />
+            )}
             {onUnlinkSelected && (
               <Button
                 variant="outline"

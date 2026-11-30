@@ -65,6 +65,9 @@ export function getScoringError(
     if (!data?.rubric?.selectedLevelId) {
       return `"${label}" aguarda seleção de nível na rubrica`;
     }
+    if (rubric.requireJustification && !data.rubric.justification?.trim()) {
+      return `"${label}" exige justificativa na rubrica`;
+    }
   } else {
     if (data?.manualScore === undefined || data?.manualScore === null) {
       return `"${label}" aguarda pontuação manual`;

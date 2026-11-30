@@ -11,7 +11,7 @@ import {
   createSectionsSlice,
   resetSectionsSlice,
 } from "./slices/sections.slice";
-import { createContentSlice, resetContentSlice } from "./slices/content.slice";
+import { createContentSlice } from "./slices/content.slice";
 import { createUISlice, resetUISlice } from "./slices/ui.slice";
 import {
   createRelatedDataSlice,
@@ -22,7 +22,6 @@ import {
 import { createApiActions } from "./actions/api.actions";
 import { createPersistenceActions } from "./actions/persistence.actions";
 import { cancelScheduledAutoSave } from "./helpers/autoSaveScheduler.helpers";
-import { createValidationActions } from "./actions/validation.actions";
 import { createEditSelectionSlice, resetEditSelectionSlice } from "./slices/editSelection.slice";
 import { createClipboardSlice, resetClipboardSlice } from "./slices/clipboard.slice";
 import { createEditActions } from "./actions/edit.actions";
@@ -56,7 +55,6 @@ const createFormBuilderStore: StateCreator<FormBuilderStore, [], []> = (
   // Cria actions
   const apiActions = createApiActions(set, get, store);
   const persistenceActions = createPersistenceActions(set, get, store);
-  const validationActions = createValidationActions(set, get, store);
   const editActions = createEditActions(set, get, store);
   const versioningActions = createVersioningActions(set, get, store);
 
@@ -98,7 +96,6 @@ const createFormBuilderStore: StateCreator<FormBuilderStore, [], []> = (
       // Reset de todos os slices
       resetFormDataSlice(set);
       resetSectionsSlice(set);
-      resetContentSlice(set);
       resetThemeSlice(set);
       resetSettingsSlice(set);
       resetUISlice(set);
@@ -129,7 +126,6 @@ const createFormBuilderStore: StateCreator<FormBuilderStore, [], []> = (
     // Actions
     ...apiActions,
     ...persistenceActions,
-    ...validationActions,
     ...lifecycleActions,
     ...editActions,
     ...versioningActions,

@@ -27,7 +27,7 @@ const QuestionValidationSlot: React.FC<QuestionValidationSlotProps> = ({
 
   return (
     <AnswerValidationFeature
-      question={fieldConfig as any}
+      question={fieldConfig}
       themeColor={themeColor}
       onValidationChange={(validation) =>
         updateQuestion(sectionId, fieldConfig.id, {

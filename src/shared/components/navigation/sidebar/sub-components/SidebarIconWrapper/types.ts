@@ -11,7 +11,7 @@ export interface SidebarIconWrapperProps {
   size?: number;          // tamanho do ícone (px)
   badge?: ReactNode;      // componente de badge
   className?: string;
-  // "live": treatment animado (caustics) no lugar do fundo ativo padrão —
+  // "live": treatment animado (<NeuroNoiseShader />) no lugar do fundo ativo padrão —
   // usado quando o usuário está dentro da rota de evento em andamento.
   variant?: SidebarIconWrapperVariant;
 }

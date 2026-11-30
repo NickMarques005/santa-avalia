@@ -1,4 +1,4 @@
-import { LuCopy, LuGlobe, LuGlobeLock, LuArchive, LuRotateCcw, LuTrash2 } from "react-icons/lu";
+import { LuCopy, LuGlobe, LuGlobeLock, LuArchive, LuArchiveRestore, LuTrash2 } from "react-icons/lu";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useDuplicateEventForm } from "@/features/form/services/useDuplicateEventForm.api";
@@ -20,7 +20,7 @@ export interface UseFormDetailActionsParams {
 }
 
 // Regra de transição de status do backend (RDN Tarefa 3 Fase B seção 1):
-// publish exige draft→published; archive exige published→archived; restore
+// publish exige draft→published; archive exige draft/published→archived; restore
 // exige archived→draft; unpublish (POST .../unpublish) exige published→draft
 // — mesmo par publish/unpublish de Projetos (ver useProjectPublicationActions),
 // só que sem a variante "de emergência".
@@ -136,17 +136,17 @@ export function useFormDetailActions({ eventId, onDeleted }: UseFormDetailAction
       async () => {
         try {
           await restoreMutation.mutateAsync({ eventId, formId: form.id });
-          success(`${form.title} voltou a ser um rascunho`, "Formulário restaurado com sucesso");
+          success(`${form.title} voltou a ser um rascunho`, "Formulário desarquivado com sucesso");
         } catch (e) {
-          error(extractErrorMessage(e, "Não foi possível restaurar o formulário."));
+          error(extractErrorMessage(e, "Não foi possível desarquivar o formulário."));
         }
       },
       {
-        title: "Restaurar para rascunho?",
-        description: `"${form.title}" volta a ser um rascunho — não fica publicado automaticamente.`,
-        confirmText: "Restaurar para rascunho",
+        title: "Desarquivar formulário?",
+        description: `"${form.title}" volta como rascunho, com as respostas preservadas. Para aceitar respostas de novo, publique-o depois.`,
+        confirmText: "Desarquivar",
         cancelText: "Cancelar",
-        icon: LuRotateCcw,
+        icon: LuArchiveRestore,
       },
     );
   };
@@ -158,16 +158,16 @@ export function useFormDetailActions({ eventId, onDeleted }: UseFormDetailAction
       async () => {
         try {
           await deleteMutation.mutateAsync({ eventId, formId: form.id });
-          success(`${form.title} foi removido do evento`, "Formulário excluído com sucesso");
+          success(`${form.title} fica 30 dias na lixeira antes de ser excluído de vez`, "Formulário movido para a lixeira");
           onDeleted();
         } catch (e) {
-          error(extractErrorMessage(e, "Não foi possível excluir o formulário."));
+          error(extractErrorMessage(e, "Não foi possível mover o formulário para a lixeira."));
         }
       },
       {
-        title: "Excluir formulário?",
-        description: `Tem certeza que deseja excluir ${form.title}? Essa ação não pode ser desfeita.`,
-        confirmText: "Excluir",
+        title: "Mover para a lixeira?",
+        description: `${form.title} sai do evento e os vínculos com projetos são desfeitos. Ele fica 30 dias na lixeira e pode ser restaurado como rascunho.`,
+        confirmText: "Mover para lixeira",
         cancelText: "Cancelar",
         danger: true,
         icon: LuTrash2,

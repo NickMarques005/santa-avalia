@@ -97,10 +97,7 @@ export const getEventDisciplineColumns = (
           buttonScheme="neutral"
           buttonSize="md"
           showChevron={false}
-          actions={getDisciplineItemActions(
-            params.row,
-            !!handlers?.canManageResources,
-          )}
+          actions={getDisciplineItemActions(!!handlers?.canManageResources)}
           onSelect={(value) =>
             handleDisciplineItemAction(value, params.row, handlers)
           }

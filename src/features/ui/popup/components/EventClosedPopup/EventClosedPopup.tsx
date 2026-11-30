@@ -1,6 +1,6 @@
 import React from "react";
 import clsx from "clsx";
-import { LuCircleCheckBig, LuFolderOpen, LuListChecks, LuX } from "react-icons/lu";
+import { LuBan, LuCircleCheckBig, LuFolderOpen, LuListChecks, LuX } from "react-icons/lu";
 import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
@@ -14,13 +14,16 @@ interface EventClosedPopupProps {
   imageUrl?: string | null;
   /** Encerrado antes do horário previsto por um organizador. */
   closedEarly?: boolean;
+  /** Variante "Evento cancelado": status vermelho, motivo no lugar dos números e ação "Ver evento". */
+  cancelled?: boolean;
+  cancelReason?: string | null;
   projectCount?: number | null;
   evaluationCount?: number | null;
   onDismiss: () => void;
   onViewResults: () => void;
 }
 
-const { event_closed_illustration } = images.event_images.illustrations;
+const { resource_closed_illustration } = images.popup_images;
 
 // Irmão do PresentationFinishedPopup: ilustração no topo + selo com a imagem do evento.
 const EventClosedPopup: React.FC<EventClosedPopupProps> = ({
@@ -28,6 +31,8 @@ const EventClosedPopup: React.FC<EventClosedPopupProps> = ({
   eventName,
   imageUrl,
   closedEarly = false,
+  cancelled = false,
+  cancelReason,
   projectCount,
   evaluationCount,
   onDismiss,
@@ -44,7 +49,7 @@ const EventClosedPopup: React.FC<EventClosedPopupProps> = ({
       value: evaluationCount,
       label: evaluationCount === 1 ? "avaliação concluída" : "avaliações concluídas",
     },
-  ].filter((row) => typeof row.value === "number");
+  ].filter((row) => !cancelled && typeof row.value === "number");
 
   return (
     <BaseFloatingPanel
@@ -56,15 +61,13 @@ const EventClosedPopup: React.FC<EventClosedPopupProps> = ({
       contentClassName={styles.panel}
     >
       <div className={styles.banner}>
-        {event_closed_illustration && (
-          <img
-            src={event_closed_illustration}
-            alt=""
-            aria-hidden="true"
-            className={styles.bannerImage}
-            draggable={false}
-          />
-        )}
+        <img
+          src={resource_closed_illustration}
+          alt=""
+          aria-hidden="true"
+          className={styles.bannerImage}
+          draggable={false}
+        />
         <IconToggleButton
           icon={LuX}
           iconSize={18}
@@ -82,14 +85,21 @@ const EventClosedPopup: React.FC<EventClosedPopupProps> = ({
       </div>
 
       <div className={styles.body}>
-        <span className={styles.status}>
-          <LuCircleCheckBig size={14} aria-hidden="true" />
-          {closedEarly ? "Encerrado antes do previsto" : "Evento encerrado"}
+        <span className={clsx(styles.status, cancelled && styles.statusCancelled)}>
+          {cancelled ? <LuBan size={14} aria-hidden="true" /> : <LuCircleCheckBig size={14} aria-hidden="true" />}
+          {cancelled ? "Evento cancelado" : closedEarly ? "Encerrado antes do previsto" : "Evento encerrado"}
         </span>
         <h2 className={styles.title}>{eventName}</h2>
         <p className={styles.message}>
-          O evento chegou ao fim. Obrigado por fazer parte! Veja como foi a participação e acompanhe os resultados.
+          {cancelled
+            ? "A organização cancelou este evento. As avaliações em aberto foram encerradas e o evento em andamento não está mais disponível."
+            : "O evento chegou ao fim. Obrigado por fazer parte! Veja como foi a participação e acompanhe os resultados."}
         </p>
+        {cancelled && cancelReason?.trim() && (
+          <p className={styles.reason}>
+            <strong>Motivo:</strong> {cancelReason.trim()}
+          </p>
+        )}
 
         {rows.length > 0 && (
           <ul className={styles.rows}>
@@ -112,7 +122,7 @@ const EventClosedPopup: React.FC<EventClosedPopupProps> = ({
           Fechar
         </Button>
         <Button scheme="action" radius="pill" onClick={onViewResults}>
-          Ver resultados
+          {cancelled ? "Ver evento" : "Ver resultados"}
         </Button>
       </div>
     </BaseFloatingPanel>

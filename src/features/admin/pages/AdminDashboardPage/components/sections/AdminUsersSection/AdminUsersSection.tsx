@@ -6,6 +6,7 @@ import { MdArrowOutward } from "react-icons/md";
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import styles from "./AdminUsersSection.module.scss";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { CompleteAdminManageUserPaths } from "@/shared/constants/paths/app/admin/adminPaths";
 import { profileViewPath } from "@/shared/constants/paths/main/profilePaths";
@@ -57,7 +58,9 @@ const AdminUsersSection: React.FC = () => {
         }}
         className={styles.card}
       >
-        {!isLoading && users.length === 0 ? (
+        {isLoading ? (
+          <SkeletonCardList items={PREVIEW_COUNT} cardHeight="56px" />
+        ) : users.length === 0 ? (
           <EmptyStateFallback
             icon={<LuUsers />}
             size="small"

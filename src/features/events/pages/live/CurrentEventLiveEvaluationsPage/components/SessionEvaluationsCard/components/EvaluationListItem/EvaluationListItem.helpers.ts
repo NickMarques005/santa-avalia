@@ -65,9 +65,15 @@ export type AssignmentProgressStatus = "completed" | "in_progress" | "overdue" |
 export interface AssignmentProgressCounts {
   total: number;
   completed: number;
+  /** Não compareceu / não avaliado: finalizadas sem nota. */
+  noGrade: number;
   inProgress: number;
   overdue: number;
 }
+
+// Finalizada = nada mais a fazer: com nota (completed) ou sem nota (no_show / not_evaluated).
+export const isFinishedStatus = (status?: EvaluationStatus | null) =>
+  status === "completed" || status === "no_show" || status === "not_evaluated";
 
 const ASSIGNMENT_STATUS_LABELS: Record<AssignmentProgressStatus, string> = {
   ...STATUS_LABELS,
@@ -90,10 +96,11 @@ export const getAssignmentProgressStatus = (
   counts: AssignmentProgressCounts,
   aggregateStatus: EvaluationStatus,
 ): AssignmentProgressStatus => {
-  if (counts.total > 0 && counts.completed >= counts.total) return "completed";
+  const finished = counts.completed + counts.noGrade;
+  if (counts.total > 0 && finished >= counts.total) return counts.completed > 0 ? "completed" : aggregateStatus;
   if (counts.inProgress > 0) return "in_progress";
   if (counts.overdue > 0) return "overdue";
-  if (counts.completed > 0) return "partial";
+  if (finished > 0) return "partial";
   return aggregateStatus;
 };
 
@@ -105,6 +112,7 @@ export const describeAssignmentProgress = (
 ) => {
   const label = status === "overdue" ? overdueLabel(dueAt) : ASSIGNMENT_STATUS_LABELS[status];
   const parts = [`${counts.completed} de ${counts.total} ${counts.total === 1 ? "avaliação enviada" : "avaliações enviadas"}`];
+  if (counts.noGrade > 0) parts.push(`${counts.noGrade} sem nota (não compareceu)`);
   if (counts.inProgress > 0) parts.push(`${counts.inProgress} em andamento`);
   if (counts.overdue > 0) parts.push(`${counts.overdue} ${counts.overdue === 1 ? "atrasada" : "atrasadas"}`);
   return { label, detail: `${label} — ${parts.join(" · ")}`, Icon: ASSIGNMENT_STATUS_ICONS[status] };

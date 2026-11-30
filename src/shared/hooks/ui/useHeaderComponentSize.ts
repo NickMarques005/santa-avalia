@@ -1,10 +1,9 @@
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import { DefaultComponentSizeDefinitions } from "@/shared/types/ui/size.types";
 
 /**
  * Tamanhos padronizados para componentes do header
  */
-export type HeaderComponentSizeDefinitions = DefaultComponentSizeDefinitions;
+export type HeaderComponentSizeDefinitions = keyof typeof HEADER_COMPONENT_SIZES;
 /**
  * Mapeamento de tamanhos em pixels
  */

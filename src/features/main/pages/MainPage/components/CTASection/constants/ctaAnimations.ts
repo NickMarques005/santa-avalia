@@ -5,11 +5,6 @@ export const sectionVariants: Variants = {
   visible:  {},
 } as const;
 
-export const backgroundVariants: Variants = {
-  hidden:  { x: '-100%' },
-  visible: { x: 0, transition: { duration: 0.8, ease: 'easeOut' } },
-} as const;
-
 export const imageVariants: Variants = {
   hidden:  { opacity: 0, scale: 0.95 },
   visible: {
@@ -24,6 +19,10 @@ export const buttonVariants: Variants = {
   visible: {
     opacity: 1,
     pointerEvents: 'auto' as const,
-    transition: { delay: 3.6, duration: 0.7, ease: 'easeOut' },
+    // Atraso só na entrada; a escala volta do hover sem esperar
+    transition: {
+      default: { delay: 3.6, duration: 0.7, ease: 'easeOut' },
+      scale: { type: 'spring', stiffness: 260, damping: 20 },
+    },
   },
 } as const;

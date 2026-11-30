@@ -11,9 +11,7 @@ import {
 } from "react-icons/lu";
 import { TbColumns1 } from "react-icons/tb";
 
-export interface QuestionFeatureOption extends ActionDropdownOption<FormQuestionFeature> {
-  // Propriedades adicionais
-}
+export type QuestionFeatureOption = ActionDropdownOption<FormQuestionFeature>;
 
 // Opção de descrição - disponível para todos os tipos
 const DESCRIPTION_OPTION: QuestionFeatureOption = {

@@ -19,6 +19,8 @@ interface UseGetMyEventsArgs {
   search?: string;
   updatedFilter?: string;
   lifecycle?: "active" | "archived";
+  /** Só eventos que o usuário pode editar (filtro do backend). */
+  canEdit?: boolean;
 }
 
 export function useGetMyEvents({
@@ -29,6 +31,7 @@ export function useGetMyEvents({
   search,
   updatedFilter,
   lifecycle,
+  canEdit,
   limit = DEFAULT_LIMIT,
   enabled = true,
 }: UseGetMyEventsArgs) {
@@ -43,6 +46,7 @@ export function useGetMyEvents({
     search ?? null,
     updatedFilter ?? null,
     lifecycle ?? null,
+    canEdit ?? null,
   ] as const;
 
   return useInfiniteQuery<PaginatedResult<MyEventItem, MyEventsMeta>, Error>({
@@ -61,6 +65,7 @@ export function useGetMyEvents({
         search: search || undefined,
         updatedFilter: updatedFilter ?? undefined,
         lifecycle: lifecycle ?? undefined,
+        canEdit: canEdit || undefined,
       };
 
       return fetchMyEventsPage({

@@ -6,7 +6,11 @@ import type { EventLiveData } from "@/features/events/types/event.live.types";
 import LiveHeaderPopoverShell from "../LiveHeaderPopoverShell/LiveHeaderPopoverShell";
 import LiveHeaderMetricBar from "../LiveHeaderMetricBar/LiveHeaderMetricBar";
 import styles from "./LiveHeaderProgressPopover.module.scss";
+import { summarizeLiveWork } from "@/features/events/helpers/live/summarizeLiveWork";
 import { formatCount } from "@/shared/utils/string/pluralize";
+import Button from "@/shared/components/controls/toggle/button/Button";
+import { useSetOpenAssignmentsClosed } from "@/features/evaluations/services/useSetOpenAssignmentsClosed.api";
+import { useResourceToast } from "@/shared/hooks/toast/useResourceToast";
 
 interface LiveHeaderProgressPopoverProps {
   isOpen: boolean;
@@ -25,16 +29,42 @@ const LiveHeaderProgressPopover: React.FC<LiveHeaderProgressPopoverProps> = ({
   triggerRef,
   event,
 }) => {
-  const { completedCount, totalScheduledEvaluations, evaluatedProjectCount, inProgressCount, pendingCount, overdueCount, noShowCount } =
-    event.dashboard;
+  const {
+    completedCount,
+    totalScheduledEvaluations,
+    evaluatedProjectCount,
+    inProgressCount,
+    pendingCount,
+    overdueCount,
+    noShowCount,
+    openAwaitingCount,
+    pendingProjectCount,
+  } = event.dashboard;
 
-  const remainingEvaluations = Math.max(0, totalScheduledEvaluations - completedCount);
-  const remainingProjects = Math.max(0, event.projectCount - evaluatedProjectCount);
-  const isEverythingDone = totalScheduledEvaluations > 0 && remainingEvaluations === 0;
+  const { remaining, resolvedCount, resolvedWithoutGrade, isAllResolved, isAllCompleted, openAcceptingCount, openClosableCount } =
+    summarizeLiveWork(event.dashboard);
+  // Nada pendente, mas vínculo aberto ainda aceita avaliador novo: só acaba de vez quando as vagas são encerradas.
+  const onlyOpenSlotsLeft = !isAllResolved && remaining === 0 && openAcceptingCount > 0;
+  const closeOpenSlots = useSetOpenAssignmentsClosed();
+  const toast = useResourceToast();
+  const handleCloseOpenSlots = () =>
+    closeOpenSlots.mutate(
+      { eventId: event.id, closed: true },
+      {
+        onSuccess: (response) =>
+          toast.success({
+            title: "Vagas encerradas",
+            message: `${formatCount(response.data?.updated ?? 0, "vínculo aberto", "vínculos abertos")} não aceita mais avaliador novo.`,
+          }),
+        onError: (err) => toast.error({ title: "Não foi possível encerrar as vagas", message: err.message }),
+      },
+    );
 
   const breakdown = [
     { label: "Em andamento", value: inProgressCount },
     { label: "Pendentes", value: pendingCount },
+    ...(openAwaitingCount > 0 ? [{ label: "Abertas sem avaliador", value: openAwaitingCount }] : []),
+    ...(openAcceptingCount > 0 ? [{ label: "Abertas com vagas", value: openAcceptingCount }] : []),
     ...(overdueCount > 0 ? [{ label: "Atrasadas", value: overdueCount }] : []),
     { label: "Ausências", value: noShowCount },
   ];
@@ -46,7 +76,7 @@ const LiveHeaderProgressPopover: React.FC<LiveHeaderProgressPopoverProps> = ({
       triggerRef={triggerRef}
       icon={TbChecklist}
       eyebrow="Progresso do evento"
-      title={`${percent(completedCount, totalScheduledEvaluations)}% concluído`}
+      title={`${percent(resolvedCount, totalScheduledEvaluations)}% concluído`}
       footer={
         <ButtonLink
           to={buildCurrentEventLivePath("EVALUATIONS", event.id)}
@@ -61,20 +91,43 @@ const LiveHeaderProgressPopover: React.FC<LiveHeaderProgressPopoverProps> = ({
       }
     >
       <div className={styles.metrics}>
-        <LiveHeaderMetricBar label="Avaliações concluídas" done={completedCount} total={totalScheduledEvaluations} />
+        <LiveHeaderMetricBar label="Avaliações finalizadas" done={resolvedCount} total={totalScheduledEvaluations} />
         <LiveHeaderMetricBar label="Projetos avaliados" done={evaluatedProjectCount} total={event.projectCount} />
       </div>
 
-      <div className={isEverythingDone ? styles.doneBox : styles.remaining}>
-        {isEverythingDone ? (
-          "Todas as avaliações previstas foram concluídas."
+      <div className={isAllResolved ? styles.doneBox : styles.remaining}>
+        {isAllResolved ? (
+          isAllCompleted ? (
+            "Todas as avaliações previstas foram concluídas."
+          ) : (
+            `Avaliações encerradas: ${completedCount} concluídas · ${resolvedWithoutGrade} sem nota.`
+          )
+        ) : onlyOpenSlotsLeft ? (
+          <>
+            Nada pendente, mas <strong>{formatCount(openAcceptingCount, "vínculo aberto", "vínculos abertos")}</strong>{" "}
+            ainda {openAcceptingCount === 1 ? "aceita" : "aceitam"} avaliador novo. Encerre as vagas para concluir as
+            avaliações de vez.
+          </>
         ) : (
           <>
-            Faltam <strong>{formatCount(remainingEvaluations, "avaliação", "avaliações")}</strong> em{" "}
-            <strong>{formatCount(remainingProjects, "projeto", "projetos")}</strong> para concluir tudo.
+            Faltam <strong>{formatCount(remaining, "avaliação", "avaliações")}</strong> em{" "}
+            <strong>{formatCount(pendingProjectCount, "projeto", "projetos")}</strong> para concluir tudo.
           </>
         )}
       </div>
+
+      {event.permissions.canManageEvaluations && openClosableCount > 0 && (
+        <Button
+          scheme="primary"
+          variant="outline"
+          size="sm"
+          width="100%"
+          loading={closeOpenSlots.isPending}
+          onClick={handleCloseOpenSlots}
+        >
+          Encerrar vagas abertas ({openClosableCount})
+        </Button>
+      )}
 
       <ul className={styles.breakdown}>
         {breakdown.map((item) => (

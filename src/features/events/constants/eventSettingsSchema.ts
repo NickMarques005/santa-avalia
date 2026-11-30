@@ -85,8 +85,6 @@ export const eventFormBuilderSettingsSchema = z.object({
   defaultQuestionsRequired: z.boolean().nullable().optional(),
   defaultScoringMode: z.enum(["none", "enabled"]).nullable().optional(),
   defaultMaxScore: z.number().min(1).max(1000).nullable().optional(),
-  defaultSubmissionMode: z.enum(["single", "singleWithRevision", "multiple"]).nullable().optional(),
-  defaultConfirmationMessage: z.string().max(500).nullable().optional(),
   requireJustificationBelowAverage: z.boolean().nullable().optional(),
   defaultAverageScore: z.number().min(0).max(1000).nullable().optional(),
   showWeightsToEvaluator: z.boolean().nullable().optional(),

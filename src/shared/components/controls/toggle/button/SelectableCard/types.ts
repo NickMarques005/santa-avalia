@@ -17,6 +17,7 @@ export interface SelectableCardProps {
   className?: string;
   selectedClassName?: string;
   selectedCheckboxClassName?: string;
+  selectedBadgeClassName?: string;
 
   // Icon
   checkIcon?: IconType;

@@ -639,9 +639,18 @@ export default function VirtualizedGrid<T extends object>({
           }}
         >
           {rowData.map((item, colIndex) => (
+            // rowHeight é piso: a linha cresce com o card mais alto e o
+            // measureElement do virtualizer corrige as posições. O grid de 1
+            // célula faz o card (height: 100%) preencher a altura esticada.
             <div
               key={rowIndex * columns + colIndex}
-              style={{ width: itemWidth, height: rowHeight, flexShrink: 0 }}
+              style={{
+                width: itemWidth,
+                minHeight: rowHeight,
+                flexShrink: 0,
+                display: "grid",
+                gridTemplateColumns: "minmax(0, 1fr)",
+              }}
             >
               {renderCard(item, rowIndex * columns + colIndex)}
             </div>

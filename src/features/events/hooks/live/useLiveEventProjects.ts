@@ -23,6 +23,7 @@ export function useLiveEventProjects(eventId: string | undefined, query: LiveEve
     total: firstPage?.total ?? 0,
     summary: firstPage?.summary,
     facets: firstPage?.facets,
+    targets: firstPage?.targets,
     isLoading: result.isLoading,
     isLoadingMore: isFetchingNextPage,
     hasMore: !!hasNextPage,

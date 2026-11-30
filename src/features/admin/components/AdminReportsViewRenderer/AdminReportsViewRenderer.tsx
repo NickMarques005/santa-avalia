@@ -1,8 +1,6 @@
 import React, { type ReactNode } from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import BaseList from "@/shared/components/display/list/BaseList";
-import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
-import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import AdminReportGridCard from "../_cards/AdminReportGridCard";
 import AdminReportBinCard from "../_cards/AdminReportBinCard";
@@ -66,7 +64,7 @@ const AdminReportsViewRenderer: React.FC<AdminReportsViewRendererProps> = ({
         renderItem={(report) => <AdminReportBinCard key={report.id} {...cardProps(report)} />}
         gap={layoutGap}
         initialLoading={isLoading}
-        initialLoadingComponent={<SkeletonCardList cardHeight="112px" />}
+        skeletonCardHeight="112px"
         isEmpty={isEmpty}
         emptyComponent={emptyComponent}
         usePagination
@@ -85,13 +83,7 @@ const AdminReportsViewRenderer: React.FC<AdminReportsViewRendererProps> = ({
       minCardWidth={REPORT_CARD_MIN_WIDTH}
       gap={layoutGap}
       initialLoading={isLoading}
-      initialLoadingComponent={
-        <SkeletonCardGrid
-          gridGap={layoutGap}
-          cardMinWidth={REPORT_CARD_MIN_WIDTH}
-          cardHeight={`${REPORT_CARD_HEIGHT}px`}
-        />
-      }
+      skeletonCardHeight={REPORT_CARD_HEIGHT}
       isEmpty={isEmpty}
       emptyComponent={emptyComponent}
       usePagination

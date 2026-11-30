@@ -1,6 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import styles from "./EvaluationTimerBadge.module.scss";
+import TimerDigits from "@/shared/components/display/text/TimerDigits";
 import { useEvaluationTimer } from "@/app/contexts/local/evaluation-answering/EvaluationTimerContext";
 
 interface EvaluationTimerBadgeProps {
@@ -33,7 +34,9 @@ const EvaluationTimerBadge: React.FC<EvaluationTimerBadgeProps> = ({ compact = f
 
       <div className={styles.textStack}>
         {!compact && <span className={styles.label}>{label}</span>}
-        <span className={styles.value}>{timeRemainingLabel}</span>
+        <span className={styles.value}>
+          <TimerDigits value={timeRemainingLabel} />
+        </span>
       </div>
     </div>
   );

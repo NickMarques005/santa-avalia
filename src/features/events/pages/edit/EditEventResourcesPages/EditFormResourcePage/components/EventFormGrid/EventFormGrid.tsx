@@ -1,7 +1,6 @@
 ﻿import React from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import { TbFileSearch } from "react-icons/tb";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
@@ -58,11 +57,8 @@ const EventFormGrid: React.FC<EventFormGridProps> = ({
       items={items}
       isEmpty={items.length === 0}
       initialLoading={isLoading}
-      initialLoadingComponent={
-        <SkeletonCardGrid gridGap={16} cardMinWidth={280} cardHeight={285} />
-      }
+      skeletonCardHeight={285}
       minCardWidth={280}
-      maxColumns={5}
       gap={16}
       usePagination
       currentPage={paginationModel.page + 1}

@@ -11,7 +11,10 @@ import {
   useLiveEventActivities,
   useLiveEventPresence,
 } from "@/features/events/hooks/live";
-import { getScheduledEndAt, isEventEndExtended } from "@/features/events/helpers/getScheduledEndAt.helper";
+import {
+  getScheduledEndAt,
+  isEventEndExtended,
+} from "@/features/events/helpers/getScheduledEndAt.helper";
 import LiveEventOccurrenceCalendar from "./components/LiveEventOccurrenceCalendar/LiveEventOccurrenceCalendar";
 import LiveStatsOverview from "./components/LiveStatsOverview/LiveStatsOverview";
 import LiveCurrentSessionCard from "./components/LiveCurrentSessionCard/LiveCurrentSessionCard";
@@ -27,6 +30,7 @@ const CurrentEventLiveGeneralPage: React.FC = () => {
   const { onlineIds } = useLiveEventPresence(event);
   const {
     currentSession,
+    freeSession,
     groups: sessionGroups,
     isLoading: isSessionLoading,
   } = useLiveCurrentSession(event?.id);
@@ -58,6 +62,7 @@ const CurrentEventLiveGeneralPage: React.FC = () => {
             <LiveCurrentSessionCard
               eventId={event.id}
               session={currentSession}
+              freeSession={freeSession}
               groups={sessionGroups}
               isLoading={isSessionLoading}
             />
@@ -107,7 +112,9 @@ const CurrentEventLiveGeneralPage: React.FC = () => {
               eventName={event.name}
               occurrences={event.occurrences}
               period={event.period}
-              extendedEndAt={isEventEndExtended(event) ? getScheduledEndAt(event) : null}
+              extendedEndAt={
+                isEventEndExtended(event) ? getScheduledEndAt(event) : null
+              }
               initialDate={event.effectiveStartAt}
               canManageResources={event.permissions.canManageResources === true}
             />

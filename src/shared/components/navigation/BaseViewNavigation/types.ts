@@ -1,12 +1,13 @@
 import { CSSProperties } from "react";
+import type { TargetAndTransition, Transition } from "framer-motion";
 
 export type AnimationPreset = "slide" | "fade" | "scale" | "stack";
 
 export interface MotionVariantsShape {
-  initial: Record<string, any>;
-  animate: Record<string, any>;
-  exit: Record<string, any>;
-  transition: Record<string, any>;
+  initial: TargetAndTransition;
+  animate: TargetAndTransition;
+  exit: TargetAndTransition;
+  transition: Transition;
 }
 
 export interface BaseViewNavigationProps<VT extends string> {

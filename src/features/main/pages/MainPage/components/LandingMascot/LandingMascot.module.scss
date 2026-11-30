@@ -1,0 +1,35 @@
+// Mascote com volume: sombra curta e escura + glow largo coral/vinho, e brilho
+// especular recortado pelo próprio ícone, mais forte no canto superior esquerdo.
+// Quem usa pode ajustar --mascot-volume, --mascot-glow e --mascot-spec
+.mascot {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  transform: perspective(40em) rotateY(-12deg) rotateX(6deg);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter:
+      drop-shadow(0 0.08em 0.06em var(--mascot-volume, rgba(40, 4, 12, 0.6)))
+      drop-shadow(0 0.3em 0.6em var(--mascot-glow, rgba(255, 70, 100, 0.45)));
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, var(--mascot-spec, 0.7)) 0%,
+      rgba(255, 255, 255, calc(var(--mascot-spec, 0.7) * 0.35)) 30%,
+      rgba(255, 255, 255, 0) 60%
+    );
+    mix-blend-mode: soft-light;
+    -webkit-mask: var(--mascot-src) center / contain no-repeat;
+    mask: var(--mascot-src) center / contain no-repeat;
+  }
+}

@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
+import EditEventPageSkeleton from "@/features/events/components/EditEventPageSkeleton";
+import { useInitialLoading } from "@/shared/hooks/loading/useInitialLoading";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useOpenGenerateReport } from "@/features/reports/hooks/useOpenGenerateReport";
 import { eventReportOrigin } from "@/features/reports/helpers/reportOrigin.helpers";
 import ResourceStatsBar from "@/features/events/components/EditEventResourcesStructure/components/ResourceStatsBar";
-import { GRID_VIEW_MAX_PAGE_SIZE } from "@/features/events/constants/resourcePagination.constants";
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import Button from "@/shared/components/controls/toggle/button/Button";
@@ -42,11 +44,11 @@ const EditReportResourcePage: React.FC = () => {
     sorterControls.selected,
   ]);
 
-  // Grid usa cards maiores que a lista — trava o pageSize num teto menor (ver GRID_VIEW_MAX_PAGE_SIZE).
+  // No grid o pageSize é sempre GRID_PAGE_SIZE, pra fechar as linhas.
   const viewMode = viewToggleControls.selected ?? "grid";
   useEffect(() => {
-    if (viewMode === "grid" && paginationModel.pageSize > GRID_VIEW_MAX_PAGE_SIZE) {
-      setPaginationModel((prev) => ({ ...prev, pageSize: GRID_VIEW_MAX_PAGE_SIZE, page: 0 }));
+    if (viewMode === "grid" && paginationModel.pageSize !== GRID_PAGE_SIZE) {
+      setPaginationModel((prev) => ({ ...prev, pageSize: GRID_PAGE_SIZE, page: 0 }));
     }
   }, [viewMode, paginationModel.pageSize]);
 
@@ -70,6 +72,9 @@ const EditReportResourcePage: React.FC = () => {
   // Evento cancelado não gera nem agenda.
   const canOpenPanel = !!event && !!eventStatus && eventStatus !== "cancelled";
   const openGenerateReport = useOpenGenerateReport();
+
+  // Os stats do topo dependem das contagens: a página espera a primeira resposta para não montar vazia
+  if (useInitialLoading(countsQuery)) return <EditEventPageSkeleton />;
 
   return (
     <div className={styles.mainColumn}>

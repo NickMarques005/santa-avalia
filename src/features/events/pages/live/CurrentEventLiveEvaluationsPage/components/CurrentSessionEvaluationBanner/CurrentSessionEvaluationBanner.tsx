@@ -1,9 +1,14 @@
 import React from "react";
-import { TbClock, TbMapPin, TbPresentation, TbUsers } from "react-icons/tb";
+import { TbCalendarTime, TbClock, TbClockPlay, TbMapPin, TbPresentation, TbUsers } from "react-icons/tb";
 import styles from "./CurrentSessionEvaluationBanner.module.scss";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import GenericProgressBar from "@/shared/components/feedback/progress-bar/GenericProgressBar";
-import { formatLiveTimeRange } from "@/features/events/helpers/live/formatLiveClock";
+import useCountdown from "@/shared/hooks/time/countdown/useCountdown";
+import {
+  formatLiveClockTime,
+  formatLiveDuration,
+  formatLiveTimeRange,
+} from "@/features/events/helpers/live/formatLiveClock";
 import type { Occurrence } from "@/shared/types/features/period/period.types";
 import type { LiveSessionOverview } from "@/features/events/types/event.live.overview.types";
 import type { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
@@ -11,6 +16,8 @@ import type { FormAssignedEvaluator } from "@/features/form/types/form-assigned-
 interface CurrentSessionEvaluationBannerProps {
   session: LiveSessionOverview | null;
   nextOccurrence: Occurrence | null;
+  // Vínculos de horário livre: avaliáveis em qualquer sessão — é o que a sessão sem projetos próprios oferece.
+  freeSession: LiveSessionOverview | null;
   evaluators: FormAssignedEvaluator[];
   isLoading: boolean;
 }
@@ -18,9 +25,13 @@ interface CurrentSessionEvaluationBannerProps {
 const CurrentSessionEvaluationBanner: React.FC<CurrentSessionEvaluationBannerProps> = ({
   session,
   nextOccurrence,
+  freeSession,
   evaluators,
   isLoading,
 }) => {
+  // Sessão sem projetos designados (intervalo, abertura, visitação…): o banner acompanha o horário em vez de avaliações.
+  const isOpenSlot = !!session && session.totalProjects === 0;
+  const countdown = useCountdown(isOpenSlot ? session.occurrence.endsAt : null, 30_000);
   if (isLoading) {
     return (
       <div className={styles.banner} aria-busy="true">
@@ -49,6 +60,9 @@ const CurrentSessionEvaluationBanner: React.FC<CurrentSessionEvaluationBannerPro
   const { occurrence, totalProjects, totalEvaluations, completedEvaluations } = session;
   const meta = occurrence.meta;
   const progress = totalEvaluations > 0 ? (completedEvaluations / totalEvaluations) * 100 : 0;
+  const durationMs = Date.parse(occurrence.endsAt) - Date.parse(occurrence.startsAt);
+  const timeProgress = durationMs > 0 ? (1 - (countdown.totalMs ?? 0) / durationMs) * 100 : 0;
+  const freePending = freeSession ? freeSession.totalEvaluations - freeSession.completedEvaluations : 0;
 
   return (
     <div className={styles.banner}>
@@ -60,7 +74,7 @@ const CurrentSessionEvaluationBanner: React.FC<CurrentSessionEvaluationBannerPro
             <span className={styles.liveDot} aria-hidden="true" />
             AO VIVO
           </span>
-          <span className={styles.topLabel}>Avaliações em andamento</span>
+          <span className={styles.topLabel}>{isOpenSlot ? "Sessão em andamento" : "Avaliações em andamento"}</span>
         </div>
 
         <h3 className={styles.sessionTitle}>{meta?.title ?? "Sessão em andamento"}</h3>
@@ -79,34 +93,75 @@ const CurrentSessionEvaluationBanner: React.FC<CurrentSessionEvaluationBannerPro
         </div>
 
         <div className={styles.progressBlock}>
-          <GenericProgressBar progress={progress} height={8} color="#5eead4" animated />
+          <GenericProgressBar progress={isOpenSlot ? timeProgress : progress} height={8} color="#5eead4" animated />
           <span className={styles.progressCaption}>
-            {completedEvaluations} de {totalEvaluations} avaliações concluídas
+            {isOpenSlot
+              ? `Termina em ${formatLiveDuration(countdown)} · às ${formatLiveClockTime(occurrence.endsAt)}`
+              : `${completedEvaluations} de ${totalEvaluations} avaliações concluídas`}
           </span>
         </div>
       </div>
 
-      <div className={styles.sideCard}>
-        <div className={styles.sideRow}>
-          <span className={styles.sideIcon}>
-            <TbUsers size={16} />
-          </span>
-          <span className={styles.sideLabel}>Projetos nesta sessão</span>
-        </div>
-        <span className={styles.sideValue}>{totalProjects}</span>
+      {isOpenSlot && freePending > 0 && (
+        <SideCard
+          icon={<TbClockPlay size={16} />}
+          label="Em horário livre"
+          value={freePending}
+          footer={`${freePending === 1 ? "avaliação aberta" : "avaliações abertas"} durante todo o evento`}
+        />
+      )}
+      {isOpenSlot && freePending === 0 && nextOccurrence && (
+        <SideCard
+          icon={<TbCalendarTime size={16} />}
+          label="Próxima sessão"
+          value={formatLiveClockTime(nextOccurrence.startsAt)}
+          footer={nextOccurrence.meta?.title ?? formatLiveTimeRange(nextOccurrence.startsAt, nextOccurrence.endsAt)}
+        />
+      )}
 
-        <div className={styles.sideFooter}>
-          <AvatarGroup
-            members={evaluators.map((e) => ({ id: e.userId, name: e.name, avatar: e.avatarUrl }))}
-            size={30}
-            maxVisible={4}
-            hasLabel={false}
-          />
-          <span className={styles.sideFooterLabel}>Avaliadores designados</span>
+      {!isOpenSlot && (
+        <div className={styles.sideCard}>
+          <div className={styles.sideRow}>
+            <span className={styles.sideIcon}>
+              <TbUsers size={16} />
+            </span>
+            <span className={styles.sideLabel}>Projetos nesta sessão</span>
+          </div>
+          <span className={styles.sideValue}>{totalProjects}</span>
+
+          <div className={styles.sideFooter}>
+            <AvatarGroup
+              members={evaluators.map((e) => ({
+                id: e.userId,
+                name: e.name,
+                avatar: e.avatarUrl,
+              }))}
+              size={30}
+              maxVisible={4}
+              hasLabel={false}
+            />
+            <span className={styles.sideFooterLabel}>Avaliadores designados</span>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
+
+const SideCard: React.FC<{
+  icon: React.ReactNode;
+  label: string;
+  value: React.ReactNode;
+  footer: string;
+}> = ({ icon, label, value, footer }) => (
+  <div className={styles.sideCard}>
+    <div className={styles.sideRow}>
+      <span className={styles.sideIcon}>{icon}</span>
+      <span className={styles.sideLabel}>{label}</span>
+    </div>
+    <span className={styles.sideValue}>{value}</span>
+    <span className={styles.sideFooterLabel}>{footer}</span>
+  </div>
+);
 
 export default CurrentSessionEvaluationBanner;

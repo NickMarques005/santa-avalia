@@ -173,6 +173,7 @@ function patchGroup(
           current.status === summary.status &&
           (current.lockedAt ?? null) === lockedAt &&
           (summary.startedLate === undefined || current.startedLate === summary.startedLate) &&
+          (summary.discarded === undefined || !!current.discarded === summary.discarded) &&
           (summary.timer === undefined || sameTimer(current.timer, summary.timer)) &&
           (!summary.updatedAt || current.updatedAt === summary.updatedAt);
         if (unchanged) return row;
@@ -185,6 +186,7 @@ function patchGroup(
             status: summary.status,
             lockedAt,
             startedLate: summary.startedLate ?? current.startedLate,
+            discarded: summary.discarded ?? current.discarded,
             timer: summary.timer !== undefined ? summary.timer : current.timer,
             updatedAt: summary.updatedAt ?? current.updatedAt,
           },

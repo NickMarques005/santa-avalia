@@ -1,4 +1,4 @@
-import { ProgressUpdateCallback } from "@/shared/types/ui/animation.types";
+import { ProgressUpdateCallback } from "@/shared/types/components/progress-bar.types";
 import React from "react";
 
 export interface AppLoadingContextValue {

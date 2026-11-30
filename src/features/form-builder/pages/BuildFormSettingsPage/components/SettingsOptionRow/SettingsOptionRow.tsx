@@ -1,5 +1,4 @@
-import Button from "@/shared/components/controls/toggle/button/Button";
-import React, { useState } from "react";
+import React from "react";
 import styles from "./SettingsOptionRow.module.scss";
 import { useBuilderSettings } from "@/features/form-builder/contexts/BuilderSettingsContext/useBuilderSettings";
 import { useSettingOptionValues } from "./hooks/useSettingOptionValues";
@@ -27,10 +26,6 @@ const SettingsOptionRow: React.FC<SettingsOptionRowProps> = ({
     handleMetaInput,
   } = useSettingOptionValues(option, disabled);
 
-  // Estado local para controlar expansão do metaRow (tipo message)
-  const [isMessageExpanded, setIsMessageExpanded] = useState(false);
-  const [tempMessageValue, setTempMessageValue] = useState<string>("");
-
   // Verifica se a opção deve ser exibida (dependências)
   const shouldShow = shouldShowOption(option, formSettings);
 
@@ -38,27 +33,7 @@ const SettingsOptionRow: React.FC<SettingsOptionRowProps> = ({
     return null;
   }
 
-  // Handlers para tipo message
-  const handleEditClick = () => {
-    setTempMessageValue(value || "");
-    setIsMessageExpanded(true);
-  };
-
-  const handleSaveMessage = () => {
-    handleChange(tempMessageValue);
-    setIsMessageExpanded(false);
-  };
-
-  const handleCancelMessage = () => {
-    setTempMessageValue("");
-    setIsMessageExpanded(false);
-  };
-
-  // Verifica se deve mostrar metaRow
-  const shouldShowMetaRow =
-    option.controlType === "message"
-      ? isMessageExpanded
-      : option.controlType === "toggle-with-meta" && Boolean(value);
+  const shouldShowMetaRow = option.controlType === "toggle-with-meta" && Boolean(value);
 
   return (
     <div className={styles.row}>
@@ -76,7 +51,6 @@ const SettingsOptionRow: React.FC<SettingsOptionRowProps> = ({
               onChange={handleChange}
               themeColor={themeColor}
               disabled={disabled}
-              onEditClick={handleEditClick}
               metaValue={metaValue}
               onMetaChange={(next: unknown) => handleMetaInput(String(next ?? ""))}
             />
@@ -94,45 +68,6 @@ const SettingsOptionRow: React.FC<SettingsOptionRowProps> = ({
             >
               <div className={styles.metaWrapper}>
                 <div className={styles.metaContent}>
-                  {option.controlType === "message" && (
-                    <>
-                      <FormInputField
-                        id={`${option.id}-message`}
-                        type="text"
-                        value={tempMessageValue}
-                        onChange={(e) => setTempMessageValue(e.target.value)}
-                        placeholder="Digite a mensagem de confirmação..."
-                        variant="default"
-                        theme="form"
-                        showTitle={false}
-                        maxWidth="100%"
-                        wrapperClassName={"theme-input-focus"}
-                      />
-
-                      <div className={styles.metaActions}>
-                        <Button
-                          scheme="neutral"
-                          variant="ghost"
-                          onClick={handleCancelMessage}
-                          size="sm"
-                          className="theme-secondary-btn"
-                        >
-                          Cancelar
-                        </Button>
-
-                        <Button
-                          scheme="neutral"
-                          variant="ghost"
-                          onClick={handleSaveMessage}
-                          size="sm"
-                          className="theme-primary-btn"
-                        >
-                          Salvar
-                        </Button>
-                      </div>
-                    </>
-                  )}
-
                   {option.controlType === "toggle-with-meta" && (
                     <div className={styles.metaFieldRow}>
                       <span className={styles.metaLabel}>

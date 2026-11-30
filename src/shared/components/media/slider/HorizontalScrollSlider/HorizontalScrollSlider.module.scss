@@ -2,6 +2,9 @@
   position: relative;
   flex: 1 1 0;
   min-width: 0;
+  // O flex:1 é pra largura (em linha). Num pai em coluna ele cresceria na
+  // altura e abriria um vão quando a página fica curta (ex.: lista carregando).
+  max-height: fit-content;
   --btn-size: 28px;
   --btn-offset: 4px;
   --btn-zone: calc(var(--btn-size) + var(--btn-offset) * 2);

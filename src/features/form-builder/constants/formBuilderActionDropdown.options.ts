@@ -21,15 +21,9 @@ export const formBuilderActionDropdownOptions: ActionDropdownOption<FormBuilderA
   icon: LuKeyboard
 }];
 
-/**
- * Opções de Arquivar/Excluir — só pra forms `type:"single"` (o dono
- * individual tem controle total sobre o ciclo de vida). Forms
- * `type:"event"` não têm dono individual, e removê-los daqui evita que
- * qualquer colaborador com acesso de edição apague o form do evento
- * inteiro sem querer (ver `CurrentFormAccessGate`). Renderizadas juntas,
- * no fim do dropdown, como zona de risco (RDN pedido pelo usuário —
- * excluir/arquivar formulário avulso pelo próprio Form Builder).
- */
+// Opções de Arquivar/Mover para lixeira — form individual (dono) e form do evento (quem edita já tem
+// canManageResources, a mesma permissão da página do evento). Renderizadas juntas, no fim do dropdown, como zona de
+// risco; a visibilidade por status fica no FormBuilderWorkspaceHeader.
 export const archiveActionOption: ActionDropdownOption<FormBuilderActionType> = {
   value: "archive",
   label: "Arquivar",

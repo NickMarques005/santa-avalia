@@ -55,8 +55,10 @@ const valueScale = (digits: number) => (digits <= 4 ? 1 : Math.max(0.5, 1 - (dig
 
 const SegmentedArcGauge: React.FC<SegmentedArcGaugeProps> = ({ data }) => {
   const total = SEGMENTS.reduce((sum, { key }) => sum + data[key], 0);
-  const scale = valueScale(String(data.completed).length + String(total).length);
-  const percent = total === 0 ? 0 : Math.round((data.completed / total) * 100);
+  // Finalizadas = com nota + sem nota (não avaliada / não compareceu): nada mais a fazer nelas.
+  const finished = data.completed + data.notEvaluated + data.noShow;
+  const scale = valueScale(String(finished).length + String(total).length);
+  const percent = total === 0 ? 0 : Math.round((finished / total) * 100);
 
   let cursor = START_DEG;
   const arcs = SEGMENTS.flatMap(({ key, className }) => {
@@ -77,7 +79,7 @@ const SegmentedArcGauge: React.FC<SegmentedArcGaugeProps> = ({ data }) => {
         viewBox={`0 0 ${SIZE} ${SIZE}`}
         className={styles.svg}
         role="img"
-        aria-label={`${data.completed} de ${total} avaliações concluídas, ${percent}% do total`}
+        aria-label={`${finished} de ${total} avaliações finalizadas, ${percent}% do total`}
       >
         <path d={TRACK_PATH} className={styles.track} />
         {arcs.map((arc) => (
@@ -91,10 +93,10 @@ const SegmentedArcGauge: React.FC<SegmentedArcGaugeProps> = ({ data }) => {
         aria-hidden="true"
       >
         <span className={styles.value}>
-          {data.completed}
+          {finished}
           <span className={styles.total}>/{total}</span>
         </span>
-        <span className={styles.caption}>avaliações concluídas</span>
+        <span className={styles.caption}>avaliações finalizadas</span>
         <span className={styles.percent}>{percent}% do total</span>
       </div>
     </div>

@@ -16,6 +16,8 @@ export interface ModalInstance {
 }
 
 export type ModalMapEntry = {
+  // Cada modal tem props próprias e o mapa é indexado por ModalType: o tipo do componente precisa ficar aberto aqui.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   component: React.ComponentType<any>;
   overlayConfig?: OverlayConfig;
 };

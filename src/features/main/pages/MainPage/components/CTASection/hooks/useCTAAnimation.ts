@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useAnimation, useInView }      from 'framer-motion';
 
-const FULL_TEXT            = 'Conecte, Avalie';
+const FULL_TEXT            = 'Inspire, Avalie';
 const INITIAL_DELAY_MS     = 900;
 const TYPING_INTERVAL_MS   = 75;
 const PAUSE_AFTER_COMMA_MS = 950;

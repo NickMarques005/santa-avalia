@@ -1,6 +1,9 @@
 import styles from "./CtaSection.module.scss";
+import { useAuthAppNavigation } from "@/shared/hooks/navigation/nav-types/useAuthAppNavigation";
 
 const CtaSection = () => {
+  const { hardNavigateToSignUp } = useAuthAppNavigation();
+
   return (
     <section className={styles.ctaSection}>
       <div className={styles.sectionContent}>
@@ -10,7 +13,7 @@ const CtaSection = () => {
             Junte-se a centenas de professores e coordenadores que já estão usando nossa plataforma
           </p>
           <div className={styles.ctaButtons}>
-            <button className={styles.ctaButtonPrimary}>Começar Agora</button>
+            <button type="button" className={styles.ctaButtonPrimary} onClick={hardNavigateToSignUp}>Começar Agora</button>
           </div>
         </div>
       </div>

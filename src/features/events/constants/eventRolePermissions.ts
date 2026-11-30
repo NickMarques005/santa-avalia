@@ -9,6 +9,7 @@ export const EVENT_ROLE_PERMISSION_DEFINITIONS = [
   { key: "canViewActivities", label: "Ver atividades do evento" },
   { key: "canExportData", label: "Exportar dados"},
   { key: "canManageSessions", label: "Gerenciar sessões" },
+  { key: "canManageEvaluations", label: "Gerenciar avaliações" },
   { key: "canGenerateReports", label: "Gerar relatórios" }
 ] as const;
 

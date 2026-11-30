@@ -22,7 +22,7 @@ const partVariant = (i: number) => ({
     transition: {
       delay: i * 0.1,
       duration: 0.4,
-      ease: 'easeOut',
+      ease: 'easeOut' as const,
     },
   },
 });
@@ -35,7 +35,7 @@ const swimAnimation = {
   transition: {
     duration: 6,
     repeat: Infinity,
-    ease: 'easeInOut',
+    ease: 'easeInOut' as const,
     repeatType: 'mirror' as const,
   },
 };
@@ -46,7 +46,7 @@ const finFlapVariant = {
   transition: {
     duration: 1.5,
     repeat: Infinity,
-    ease: 'easeInOut',
+    ease: 'easeInOut' as const,
     repeatType: 'mirror' as const,
   },
 };

@@ -28,6 +28,8 @@ export interface ConfirmActionOptions {
   validationInputTitle?: string;
   validationInputPlaceholder?: string;
   validationErrorMessage?: string;
+  // Checkbox de ciência obrigatório antes de confirmar (ação que apaga dados).
+  acknowledgementLabel?: string;
 }
 
 interface PendingConfirmation {
@@ -120,6 +122,7 @@ export function useConfirmAction() {
       validationInputTitle: pending?.options.validationInputTitle,
       validationInputPlaceholder: pending?.options.validationInputPlaceholder,
       validationErrorMessage: pending?.options.validationErrorMessage,
+      acknowledgementLabel: pending?.options.acknowledgementLabel,
     },
   };
 }

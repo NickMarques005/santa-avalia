@@ -2,9 +2,7 @@ import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { FormTitleDescriptionFeature } from "@/features/form/types/form-feature.types";
 import { LuFileText } from "react-icons/lu";
 
-export interface TitleDescriptionFeatureOption extends ActionDropdownOption<FormTitleDescriptionFeature> {
-  // Propriedades adicionais se necessário
-}
+export type TitleDescriptionFeatureOption = ActionDropdownOption<FormTitleDescriptionFeature>;
 
 // Mapeamento de funcionalidades para Title-Description
 export const TITLE_DESCRIPTION_FEATURES: TitleDescriptionFeatureOption[] = [

@@ -1,10 +1,11 @@
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 import { useGetMyTasks } from "@/features/tasks/services/useGetMyTasks.api";
 import type { ManualTaskStatus } from "@/features/tasks/types/task.types";
 import type { MyTaskSortOrder } from "@/features/tasks/types/task-controls.types";
 
-const PAGE_LIMIT = 20;
+const PAGE_LIMIT = GRID_PAGE_SIZE;
 
 interface UseMyTaskBehaviorParams {
   statusFilter: ManualTaskStatus | "all";

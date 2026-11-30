@@ -1,23 +1,44 @@
 import React from "react";
-import { LuCalendar, LuFileText } from "react-icons/lu";
+import { LuCalendar, LuFilePlus2, LuFileText } from "react-icons/lu";
 import { FaRegUser } from "react-icons/fa";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import styles from "./UsableFormTemplateCard.module.scss";
 import { EditFormTemplateItem } from "@/features/templates/types/template-form.types";
 import TemplateBadge from "../TemplateBadge";
+import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
+import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 
 interface UsableFormTemplateCardProps {
   template: EditFormTemplateItem;
-  onUse: (template: EditFormTemplateItem) => void;
+  onUse: (template: EditFormTemplateItem) => void | Promise<unknown>;
   onOpenPreview?: (template: EditFormTemplateItem) => void;
+  /** Onde o formulário novo vai parar; o padrão fala da biblioteca. */
+  useConfirmDescription?: string;
 }
+
+const DEFAULT_USE_DESCRIPTION =
+  "Um novo formulário é criado na sua biblioteca com as mesmas seções, perguntas e configurações do template, e o editor abre em seguida. O template não é alterado.";
 
 const UsableFormTemplateCard: React.FC<UsableFormTemplateCardProps> = ({
   template,
   onUse,
   onOpenPreview,
+  useConfirmDescription = DEFAULT_USE_DESCRIPTION,
 }) => {
+  const { confirmAndRun, confirmationProps } = useConfirmAction();
+
+  const handleUse = () =>
+    confirmAndRun(() => onUse(template), {
+      title: `Usar "${template.title}"?`,
+      description: useConfirmDescription,
+      confirmText: "Criar formulário",
+      cancelText: "Cancelar",
+      danger: false,
+      icon: LuFilePlus2,
+      keepOpenWhileRunning: true,
+    });
+
   return (
     <div className={styles.card}>
       <button
@@ -79,12 +100,14 @@ const UsableFormTemplateCard: React.FC<UsableFormTemplateCardProps> = ({
           variant="outline"
           scheme="primary"
           size="sm"
-          onClick={() => onUse(template)}
+          onClick={handleUse}
           className={styles.useButton}
         >
           Usar este
         </Button>
       </div>
+
+      <ConfirmationFloatingPanel {...confirmationProps} />
     </div>
   );
 };

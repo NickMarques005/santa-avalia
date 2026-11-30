@@ -31,8 +31,7 @@ export const REPORT_TYPE_ILLUSTRATION: Record<ReportType, string | undefined> = 
   project: images.report_images.report_type_project_illustration,
   event: images.report_images.report_type_event_illustration,
   comparative: images.report_images.report_type_comparative_illustration,
-  // Sem ilustração própria: o card usa o ícone do tipo.
-  presentation: undefined,
+  presentation: images.report_images.report_type_presentation_illustration,
 };
 
 // progress/RDN-reports-postevento.md §2 — conteúdo mandatório de cada tipo

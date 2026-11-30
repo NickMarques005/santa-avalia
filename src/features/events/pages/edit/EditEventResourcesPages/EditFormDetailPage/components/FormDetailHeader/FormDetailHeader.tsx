@@ -2,7 +2,7 @@ import React from "react";
 import {
   LuEye,
   LuEyeOff,
-  LuRotateCcw,
+  LuArchiveRestore,
   LuPencilLine,
   LuExternalLink,
   LuTrash2,
@@ -60,7 +60,7 @@ interface FormDetailHeaderProps {
 
 // Botão principal muda com form.status: draft mostra "Publicar", published
 // mostra "Despublicar" (mesmo par publish/unpublish de ProjectDetailHeader) e
-// archived mostra "Restaurar para rascunho" — cada status só oferece a
+// archived mostra "Desarquivar" — cada status só oferece a
 // transição que o backend de fato aceita.
 const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
   form,
@@ -86,7 +86,7 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
 
   const baseDropdownActions = getFormDetailActions({
     hasLinkedProjects,
-    canArchive: form.status === "published",
+    canArchive: form.status === "draft" || form.status === "published",
     archiveBlockedReason: lockReasons?.archive,
     unlinkAllBlocked,
     unlinkAllNote,
@@ -98,7 +98,7 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
         : action,
     ),
     {
-      label: "Excluir",
+      label: "Mover para lixeira",
       value: "delete" as const,
       icon: LuTrash2,
       variant: "danger" as const,
@@ -212,13 +212,13 @@ const FormDetailHeader: React.FC<FormDetailHeaderProps> = ({
             )}
             {form.status === "archived" && (
               <Button
-                leftIcon={LuRotateCcw}
+                leftIcon={LuArchiveRestore}
                 variant="filled"
                 scheme="primary"
                 onClick={onRestore}
                 loading={isMutating}
               >
-                Restaurar para rascunho
+                Desarquivar
               </Button>
             )}
 

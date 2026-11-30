@@ -55,6 +55,7 @@ export type EventLifecycleSubType =
   | "closed"
   | "completed"
   | "cancelled"
+  | "reopened"
   | "extended"
   | "rescheduled"
   | "results_published"

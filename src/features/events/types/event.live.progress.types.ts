@@ -26,6 +26,7 @@ export interface EvaluationProgressSocketSummary {
   answeredCount: number;
   locked: boolean;
   startedLate?: boolean;
+  discarded?: boolean;
   // Cronômetro do avaliador ("Tempo por avaliação"), já calculado no envio.
   timer?: EvaluationTimer | null;
   updatedAt: string | null;

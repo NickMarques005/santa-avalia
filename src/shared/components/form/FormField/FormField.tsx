@@ -7,6 +7,8 @@ import {
   ControllerRenderProps,
   ControllerFieldState,
   FieldError,
+  FieldPath,
+  get,
 } from "react-hook-form";
 import { FormFieldProps, FormFieldRenderProp } from "./types";
 
@@ -42,15 +44,14 @@ const FormField = <TFieldValues extends FieldValues = FieldValues>({
   if (controller) {
     return (
       <Controller
-        // `name` dinâmico: cast localizado para contornar limitações de tipagem do RHF
-        name={name as any}
+        name={name}
         control={(control ?? (methods.control as Control<TFieldValues>)) as Control<TFieldValues>}
-        rules={rules as any}
+        rules={rules}
         render={({
           field,
           fieldState,
         }: {
-          field: ControllerRenderProps<TFieldValues, any>;
+          field: ControllerRenderProps<TFieldValues, FieldPath<TFieldValues>>;
           fieldState: ControllerFieldState;
         }) => {
           if (isRenderProp<TFieldValues>(children)) {
@@ -66,10 +67,10 @@ const FormField = <TFieldValues extends FieldValues = FieldValues>({
 
   // REGISTER (uncontrolled) MODE
   if (isRenderProp<TFieldValues>(children)) {
-    const reg = methods.register(name as any);
+    const reg = methods.register(name);
 
     // Extrai erro bruto (pode ser complex / nested)
-    const rawError: FieldError | undefined = (methods.formState.errors as any)[name as any];
+    const rawError = get(methods.formState.errors, name) as FieldError | undefined;
 
     // Mapeia para ControllerFieldState completo (preenchendo isValidating)
     const mappedFieldState: ControllerFieldState = rawError
@@ -93,7 +94,7 @@ const FormField = <TFieldValues extends FieldValues = FieldValues>({
 
   // Caso children seja um elemento (<input />), clonamos e espalhamos register props
   if (React.isValidElement(children)) {
-    const reg = methods.register(name as any);
+    const reg = methods.register(name);
     return React.cloneElement(children, { ...reg });
   }
 

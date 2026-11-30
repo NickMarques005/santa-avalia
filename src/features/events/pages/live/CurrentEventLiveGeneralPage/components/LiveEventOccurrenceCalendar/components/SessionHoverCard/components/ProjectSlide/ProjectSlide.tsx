@@ -12,6 +12,7 @@ const PROJECT_STATE_LABEL: Record<LiveSessionProjectState, string> = {
   completed: "Concluído",
   in_progress: "Em avaliação",
   pending: "Aguardando",
+  open: "Aberto",
   unassigned: "Sem avaliador",
 };
 

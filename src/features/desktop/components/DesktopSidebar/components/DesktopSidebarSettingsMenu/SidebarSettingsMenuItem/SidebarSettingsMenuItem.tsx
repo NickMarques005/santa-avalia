@@ -23,7 +23,7 @@ const SidebarSettingsMenuItem = forwardRef<HTMLDivElement, Props>(
       if (item.key) {
         return (
           <button
-            onClick={() => onClick(item.key!)}
+            onClick={() => onClick(item.key as DesktopSidebarMenuKey)}
             style={{
               display: "flex",
               width: "100%",

@@ -1,4 +1,4 @@
-import { LuCopy, LuFilePlus2, LuGlobe, LuArchive, LuRotateCcw, LuTrash2 } from "react-icons/lu";
+import { LuCopy, LuFilePlus2, LuGlobe, LuArchive, LuArchiveRestore, LuTrash2 } from "react-icons/lu";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useDuplicateEventForm } from "@/features/form/services/useDuplicateEventForm.api";
@@ -7,6 +7,7 @@ import { formToastService } from "@/resources/toast/formToastService";
 import { usePublishManyEventForms } from "@/features/form/services/usePublishManyEventForms.api";
 import { useArchiveEventForm } from "@/features/form/services/useArchiveEventForm.api";
 import { useRestoreEventForm } from "@/features/form/services/useRestoreEventForm.api";
+import { useRestoreManyEventForms } from "@/features/form/services/useRestoreManyEventForms.api";
 import { useDeleteEventForm } from "@/features/form/services/useDeleteEventForm.api";
 import { useCreateEventFormFromTemplate } from "@/features/form/services/useCreateEventFormFromTemplate.api";
 import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
@@ -32,6 +33,7 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
   const publishManyMutation = usePublishManyEventForms();
   const archiveMutation = useArchiveEventForm();
   const restoreMutation = useRestoreEventForm();
+  const restoreManyMutation = useRestoreManyEventForms();
   const deleteMutation = useDeleteEventForm();
   const createFromTemplateMutation = useCreateEventFormFromTemplate();
 
@@ -112,17 +114,68 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
       async () => {
         try {
           await restoreMutation.mutateAsync({ eventId, formId: form.id });
-          success(`${form.title} voltou a ser um rascunho`, "Formulário restaurado com sucesso");
+          success(`${form.title} voltou a ser um rascunho`, "Formulário desarquivado com sucesso");
         } catch (e) {
-          error(extractErrorMessage(e, "Não foi possível restaurar o formulário."));
+          error(extractErrorMessage(e, "Não foi possível desarquivar o formulário."));
         }
       },
       {
-        title: "Restaurar para rascunho?",
-        description: `"${form.title}" volta a ser um rascunho — não fica publicado automaticamente.`,
-        confirmText: "Restaurar para rascunho",
+        title: "Desarquivar formulário?",
+        description: `"${form.title}" volta como rascunho, com as respostas preservadas. Para aceitar respostas de novo, publique-o depois.`,
+        confirmText: "Desarquivar",
         cancelText: "Cancelar",
-        icon: LuRotateCcw,
+        icon: LuArchiveRestore,
+      },
+    );
+  };
+
+  // Desarquivar em lote: 1 chamada ao endpoint de bulk-restore. O chamador só manda arquivados (modo
+  // "Desarquivar vários"), mas o backend revalida cada um — os que falharem voltam em `failed` e seguem
+  // selecionados. Resolve com o resumo, ou undefined se o diálogo for cancelado.
+  const handleRestoreManyForms = (forms: EditFormItem[]) => {
+    if (!eventId || forms.length === 0) return Promise.resolve(undefined);
+
+    return confirmAndRun(
+      async () => {
+        try {
+          const response = await restoreManyMutation.mutateAsync({ eventId, formIds: forms.map((f) => f.id) });
+          const restored = response.data?.restored ?? [];
+          const failed = response.data?.failed ?? [];
+
+          if (restored.length > 0) {
+            success(
+              restored.length === 1
+                ? "1 formulário voltou a ser um rascunho"
+                : `${restored.length} formulários voltaram a ser rascunhos`,
+              "Formulários desarquivados com sucesso",
+            );
+          }
+          if (failed.length > 0) {
+            const titleById = new Map(forms.map((f) => [f.id, f.title]));
+            const first = failed[0];
+            const firstTitle = titleById.get(first.id) ?? "Formulário";
+            error(
+              failed.length === 1
+                ? `"${firstTitle}" não pôde ser desarquivado: ${first.reason}`
+                : `${failed.length} formulários não puderam ser desarquivados (ex.: "${firstTitle}": ${first.reason})`,
+            );
+          }
+
+          return { restoredCount: restored.length, failedCount: failed.length };
+        } catch (e) {
+          error(extractErrorMessage(e, "Não foi possível desarquivar os formulários selecionados."));
+          return { restoredCount: 0, failedCount: forms.length };
+        }
+      },
+      {
+        title: "Desarquivar formulários selecionados?",
+        description: `${forms.length} formulário${forms.length === 1 ? "" : "s"} ${
+          forms.length === 1 ? "voltará" : "voltarão"
+        } como rascunho, com as respostas preservadas. Para aceitar respostas de novo, publique depois.`,
+        confirmText: "Desarquivar",
+        cancelText: "Cancelar",
+        keepOpenWhileRunning: true,
+        icon: LuArchiveRestore,
       },
     );
   };
@@ -136,15 +189,15 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
       async () => {
         try {
           await deleteMutation.mutateAsync({ eventId, formId: form.id });
-          success(`${form.title} foi removido do evento`, "Formulário excluído com sucesso");
+          success(`${form.title} fica 30 dias na lixeira antes de ser excluído de vez`, "Formulário movido para a lixeira");
         } catch (e) {
-          error(extractErrorMessage(e, "Não foi possível excluir o formulário."));
+          error(extractErrorMessage(e, "Não foi possível mover o formulário para a lixeira."));
         }
       },
       {
-        title: "Excluir formulário?",
-        description: `Tem certeza que deseja excluir ${form.title}? Essa ação não pode ser desfeita.`,
-        confirmText: "Excluir",
+        title: "Mover para a lixeira?",
+        description: `${form.title} sai do evento e os vínculos com projetos são desfeitos. Ele fica 30 dias na lixeira e pode ser restaurado como rascunho.`,
+        confirmText: "Mover para lixeira",
         cancelText: "Cancelar",
         danger: true,
         icon: LuTrash2,
@@ -175,27 +228,27 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
         if (succeededIds.length > 0) {
           success(
             succeededIds.length === 1
-              ? "1 formulário foi removido do evento"
-              : `${succeededIds.length} formulários foram removidos do evento`,
-            "Formulários excluídos com sucesso",
+              ? "1 formulário foi movido para a lixeira"
+              : `${succeededIds.length} formulários foram movidos para a lixeira`,
+            "Formulários movidos para a lixeira",
           );
         }
         if (failedCount > 0) {
           error(
             failedCount === 1
-              ? "1 formulário não pôde ser excluído."
-              : `${failedCount} formulários não puderam ser excluídos.`,
+              ? "1 formulário não pôde ir para a lixeira."
+              : `${failedCount} formulários não puderam ir para a lixeira.`,
           );
         }
 
         return succeededIds;
       },
       {
-        title: "Excluir formulários selecionados?",
-        description: `Tem certeza que deseja excluir ${forms.length} formulário${
-          forms.length === 1 ? "" : "s"
-        }? Essa ação não pode ser desfeita.`,
-        confirmText: "Excluir",
+        title: "Mover formulários selecionados para a lixeira?",
+        description: `${forms.length} formulário${forms.length === 1 ? "" : "s"} ${
+          forms.length === 1 ? "sai" : "saem"
+        } do evento e os vínculos com projetos são desfeitos. Ficam 30 dias na lixeira e podem ser restaurados como rascunho.`,
+        confirmText: "Mover para lixeira",
         cancelText: "Cancelar",
         danger: true,
         keepOpenWhileRunning: true,
@@ -244,7 +297,7 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
         title: "Arquivar formulários selecionados?",
         description: `Tem certeza que deseja arquivar ${forms.length} formulário${
           forms.length === 1 ? "" : "s"
-        }? Só formulários publicados podem ser arquivados.`,
+        }? Eles saem das listagens ativas, com as respostas preservadas; dá para desarquivar depois.`,
         confirmText: "Arquivar",
         cancelText: "Cancelar",
         keepOpenWhileRunning: true,
@@ -350,6 +403,7 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
     handlePublishManyForms,
     handleArchiveForm,
     handleRestoreForm,
+    handleRestoreManyForms,
     handleDeleteForm,
     handleDeleteManyForms,
     handleArchiveManyForms,
@@ -360,6 +414,7 @@ export function useEventFormActions({ eventId }: UseEventFormActionsParams) {
       publishManyMutation.isPending ||
       archiveMutation.isPending ||
       restoreMutation.isPending ||
+      restoreManyMutation.isPending ||
       deleteMutation.isPending,
   };
 }

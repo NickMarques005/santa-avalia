@@ -1,0 +1,76 @@
+.controlsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.searchWrap {
+  display: flex;
+  flex: 1;
+  gap: 0.75rem;
+  align-items: center;
+  min-width: 240px;
+  max-width: 460px;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.filtersRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.totalCount {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  color: #7a7a7a;
+  white-space: nowrap;
+}
+
+.selectionBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  background: #fdf1f2;
+  border: 1px solid #f6d3d8;
+  border-radius: 12px;
+}
+
+.selectionCount {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #a3202f;
+}
+
+.selectionActions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+@include is-tablet-small-down {
+  .searchWrap {
+    max-width: none;
+  }
+}

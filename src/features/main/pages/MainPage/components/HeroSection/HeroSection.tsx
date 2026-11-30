@@ -45,8 +45,9 @@ const HeroSection = ({ goToEvents }: HeroSectionProps) => {
         style={{ willChange: "transform, opacity" }}
       >
         <AppExplanationContainer
-          title="Eventos e Avaliações Acadêmicas da Unisanta"
-          subtitle="Eventos acadêmicos e projetos centralizados em um só lugar, permitindo que avaliadores interajam e atribuam notas de forma prática e eficiente."
+          title="Avaliação acadêmica,"
+          highlight="do evento ao resultado."
+          subtitle="Organize eventos acadêmicos, avalie projetos por critério e acompanhe os resultados em relatórios completos, tudo em um só lugar."
         >
           <SeeEventsContainer goToEvents={goToEvents} />
         </AppExplanationContainer>

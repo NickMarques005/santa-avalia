@@ -4,6 +4,8 @@ import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
 import EventConfirmationVisual from "@/features/events/components/EventConfirmationVisual";
+import { useKickoffPopupStore } from "@/app/stores/kickoff-popup/kickoffPopup.store";
+import { silenceEventProgressToasts } from "@/features/events/helpers/eventProgressToast.helper";
 
 export interface RequestJoinParams {
   eventId: string;
@@ -21,23 +23,22 @@ export function useEventJoinAction() {
   const { success, error } = useRequestToast();
   const { confirmAndRun, confirmationProps } = useConfirmAction();
   const { navigateToEventEditRoot } = useEventNavigation();
+  const showKickoff = useKickoffPopupStore((s) => s.show);
 
   const requestJoin = useCallback(
     ({ eventId, eventName, eventImageUrl, isDirect }: RequestJoinParams) => {
       void confirmAndRun(
         async () => {
           try {
+            // Antes do request: o back emite os marcos logo após a entrada e pode chegar antes da resposta.
+            if (isDirect) silenceEventProgressToasts(eventId);
             const response = await createEntryRequest.mutateAsync(eventId);
-            success(
-              response.data.joined
-                ? `Você entrou em ${eventName}`
-                : "Sua solicitação está aguardando aprovação dos organizadores",
-              response.data.joined ? "Bem-vindo(a) ao evento!" : "Solicitação enviada com sucesso",
-            );
-            // Entrada imediata (sem aprovação) — já leva o usuário pro
-            // editor do evento em que acabou de entrar.
-            if (response.data.joined && eventId) {
+            // Entrada imediata (sem aprovação): popup de início + editor do evento. Com aprovação, só o toast.
+            if (response.data.joined) {
+              showKickoff({ kind: "event", mode: "joined", id: eventId, name: eventName, imageUrl: eventImageUrl });
               navigateToEventEditRoot(eventId);
+            } else {
+              success("Sua solicitação está aguardando aprovação dos organizadores", "Solicitação enviada com sucesso");
             }
           } catch (e) {
             error(
@@ -63,7 +64,7 @@ export function useEventJoinAction() {
         },
       );
     },
-    [confirmAndRun, createEntryRequest, success, error, navigateToEventEditRoot],
+    [confirmAndRun, createEntryRequest, success, error, navigateToEventEditRoot, showKickoff],
   );
 
   return { requestJoin, confirmationProps };

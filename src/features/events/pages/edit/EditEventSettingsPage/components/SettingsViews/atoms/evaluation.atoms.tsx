@@ -18,7 +18,7 @@ export const SettingEvaluationAnonymous: React.FC = () => {
         <FormControlRow
           id="evaluation.anonymous"
           label="Avaliações anônimas"
-          description="Ocultar identidade dos avaliadores nos resultados."
+          description="Ocultar quem avalia nos resultados e, no evento ao vivo, das listas de avaliação de quem não gerencia (cada avaliador vê só as próprias)."
           control={
             <MuiSwitchButton
               id={field.name}

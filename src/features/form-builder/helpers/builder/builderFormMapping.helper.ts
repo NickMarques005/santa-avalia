@@ -84,6 +84,7 @@ export function mapFormToFlatList(form: Form): FlatMappedForm {
       const contentItem: MappedFormContent = {
         id: `form:${form.id}:section:${section.id}:content:${content.id}`,
         type: "content",
+        contentType: content.type,
         formId: form.id,
         sectionId: section.id,
         contentId: content.id,

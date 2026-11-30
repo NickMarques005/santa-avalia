@@ -1,0 +1,215 @@
+// O card é o próprio container: o rodapé e a tipografia respondem à largura
+// do card, não à da tela.
+.statCard {
+    --card-px: 1.1rem;
+    --icon-size: 42px;
+    container: stat-card / inline-size;
+    min-width: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-block: 1.05rem 0.95rem;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    border-radius: 16px;
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 1px 3px rgba(15, 23, 42, 0.05);
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        border-color 180ms ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        border-color: rgba(218, 46, 66, 0.22);
+        box-shadow:
+            0 8px 22px rgba(218, 46, 66, 0.1),
+            0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    &[data-tone="muted"]:hover {
+        border-color: rgba(15, 23, 42, 0.11);
+        box-shadow:
+            0 8px 20px rgba(15, 23, 42, 0.07),
+            0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    // Evento em andamento: laranja do tom "live" (eventStatusDisplay).
+    &[data-tone="live"],
+    &[data-tone="live"]:hover {
+        border-color: rgba(249, 115, 22, 0.45);
+        background: linear-gradient(180deg, #fff7ed 0%, #ffffff 70%);
+        box-shadow:
+            0 0 0 3px rgba(249, 115, 22, 0.1),
+            0 8px 20px rgba(249, 115, 22, 0.12);
+    }
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+    padding-inline: var(--card-px);
+}
+
+.iconBox {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: linear-gradient(155deg, #e5495c 0%, #c62839 65%, #ab1f30 100%);
+    box-shadow:
+        0 6px 14px rgba(198, 40, 57, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -6px 10px rgba(0, 0, 0, 0.08);
+
+    svg {
+        width: calc(var(--icon-size) * 0.48);
+        height: calc(var(--icon-size) * 0.48);
+    }
+
+    [data-tone="muted"] & {
+        color: #64748b;
+        background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        box-shadow: 0 4px 10px rgba(100, 116, 139, 0.06);
+    }
+
+    [data-tone="live"] & {
+        background: linear-gradient(155deg, #fb923c 0%, #f97316 60%, #ea580c 100%);
+        box-shadow:
+            0 6px 14px rgba(249, 115, 22, 0.35),
+            inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+        svg {
+            animation: statLiveBlink 1.6s ease-in-out infinite;
+        }
+    }
+}
+
+.cardLabel {
+    min-width: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #8a94a6;
+    text-transform: uppercase;
+    letter-spacing: 0.55px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cardBody {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-inline: var(--card-px);
+}
+
+.cardValue {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #16202f;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.cardSubtitle {
+    margin: 0;
+    font-size: 0.74rem;
+    color: #6b7686;
+    line-height: 1.42;
+}
+
+.cardFooter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.7rem;
+    padding-inline: var(--card-px);
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+// Texto à esquerda, aside à direita; o aside quebra pra baixo se não couber.
+.footerRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.5rem;
+    min-height: 1.4rem;
+}
+
+.footerText {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #5b6576;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    svg {
+        flex-shrink: 0;
+    }
+}
+
+@keyframes statLiveBlink {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .iconBox svg {
+        animation: none !important;
+    }
+}
+
+// Card estreito (2 colunas em tela média, 4 colunas apertadas).
+@container stat-card (max-width: 240px) {
+    .statCard {
+        --card-px: 0.85rem;
+        --icon-size: 34px;
+    }
+
+    .cardHeader {
+        gap: 0.5rem;
+    }
+
+    .iconBox {
+        border-radius: 10px;
+    }
+
+    .cardLabel {
+        font-size: 0.64rem;
+        letter-spacing: 0.4px;
+    }
+
+    .cardValue {
+        font-size: 0.95rem;
+    }
+
+    .cardSubtitle {
+        font-size: 0.7rem;
+    }
+
+    .footerText {
+        font-size: 0.68rem;
+    }
+}

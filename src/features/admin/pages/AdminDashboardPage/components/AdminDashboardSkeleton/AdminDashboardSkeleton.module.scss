@@ -1,0 +1,47 @@
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+
+    @include is-tablet-large-down {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include is-mobile-down {
+        grid-template-columns: 1fr;
+    }
+}
+
+.row {
+    display: grid;
+    gap: 1rem;
+
+    @include is-tablet-large-down {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.usersRow {
+    grid-template-columns: 1fr 1.2fr;
+}
+
+.insightsRow {
+    grid-template-columns: 1fr 0.8fr;
+}
+
+.col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.miniRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+
+    @include is-tablet-down {
+        grid-template-columns: 1fr;
+    }
+}

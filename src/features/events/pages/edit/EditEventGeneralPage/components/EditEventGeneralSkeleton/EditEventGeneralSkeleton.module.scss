@@ -1,0 +1,25 @@
+.banner {
+  height: 184px !important;
+
+  @include is-tablet-down {
+    height: 140px !important;
+  }
+}
+
+.statCell {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+.statGhost {
+  display: grid;
+  visibility: hidden;
+}
+
+.statShimmer {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}

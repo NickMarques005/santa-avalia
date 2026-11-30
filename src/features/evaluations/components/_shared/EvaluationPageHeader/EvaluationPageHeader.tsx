@@ -92,16 +92,19 @@ const EvaluationPageHeader: React.FC<EvaluationPageHeaderProps> = ({
           </div>
 
           <div className={styles.titleRight}>
-            <IconToggleButton
-              icon={LuCircleHelp}
-              iconSize={20}
-              ariaLabel="Ajuda sobre como avaliar"
-              title="Ajuda"
-              onClick={() => setIsHelpOpen(true)}
-              variant="glass"
-              radius="circle"
-            />
-            <EvaluationManageMenu bundle={bundle} />
+            {/* Mobile: a Ajuda vai para dentro do menu de 3 pontos (EvaluationManageMenu compacto). */}
+            {!isMobileLargeDown && (
+              <IconToggleButton
+                icon={LuCircleHelp}
+                iconSize={20}
+                ariaLabel="Ajuda sobre como avaliar"
+                title="Ajuda"
+                onClick={() => setIsHelpOpen(true)}
+                variant="glass"
+                radius="circle"
+              />
+            )}
+            <EvaluationManageMenu bundle={bundle} compact={isMobileLargeDown} onHelp={() => setIsHelpOpen(true)} />
             {/* Apresentação: cronômetro desta avaliação; evento: prazo da sessão — mesclado com o cronômetro quando o
                 "Tempo por avaliação" está ligado. */}
             {showTimer &&

@@ -297,7 +297,8 @@ const BuilderContentItemBaseCard = <
               onDuplicate={handleDuplicate}
               onDelete={handleDelete}
               onToggleRequired={onToggleRequired}
-              onToggleFeature={onToggleFeature}
+              // O rodapé só devolve features de availableFeatures (TFeature).
+              onToggleFeature={onToggleFeature as ((feature: FormContentFeature) => void) | undefined}
               themeColor={themeColor}
             />
           </motion.div>

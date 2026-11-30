@@ -1,7 +1,8 @@
 // useOverviewFormActions.ts
 import { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { LuCopy } from "react-icons/lu";
+import { LuArchiveRestore, LuCopy } from "react-icons/lu";
+import { useRestoreManyMyForms } from "@/features/form/services/useRestoreManyMyForms.api";
 import {
   getFormItemActions,
   handleFormItemAction,
@@ -37,6 +38,7 @@ export function useOverviewFormActions({
   const navigate = useNavigate();
   const { navigateToBuildFormRoot } = useFormBuilderNavigation();
   const duplicateMutation = useDuplicateMyForm();
+  const restoreManyMutation = useRestoreManyMyForms();
   const linkFormToEvents = useLinkFormToEvents();
   const { confirmAndRun, confirmationProps } = useConfirmAction();
   const { user } = useUser();
@@ -137,7 +139,63 @@ export function useOverviewFormActions({
     [isOwnedByCurrentUser],
   );
 
+  // Desarquivar vários: só forms individuais seus (o backend revalida cada um). Resolve com o resumo, ou
+  // undefined se o diálogo for cancelado.
+  const restoreManyItems = useCallback(
+    (items: FormOverviewItem[]) => {
+      if (items.length === 0) return Promise.resolve(undefined);
+
+      return confirmAndRun(
+        async () => {
+          try {
+            const response = await restoreManyMutation.mutateAsync({ formIds: items.map((item) => item.id) });
+            const restored = response.data?.restored ?? [];
+            const failed = response.data?.failed ?? [];
+
+            if (restored.length > 0) {
+              success(
+                restored.length === 1
+                  ? "1 formulário voltou a ser um rascunho"
+                  : `${restored.length} formulários voltaram a ser rascunhos`,
+                "Formulários desarquivados com sucesso",
+              );
+            }
+            if (failed.length > 0) {
+              const titleById = new Map(items.map((item) => [item.id, item.title]));
+              const first = failed[0];
+              const firstTitle = titleById.get(first.id) ?? "Formulário";
+              error(
+                failed.length === 1
+                  ? `"${firstTitle}" não pôde ser desarquivado: ${first.reason}`
+                  : `${failed.length} formulários não puderam ser desarquivados (ex.: "${firstTitle}": ${first.reason})`,
+              );
+            }
+
+            return { failedCount: failed.length };
+          } catch (e) {
+            error(e instanceof Error && e.message ? e.message : "Não foi possível desarquivar os formulários selecionados.");
+            return { failedCount: items.length };
+          }
+        },
+        {
+          title: "Desarquivar formulários selecionados?",
+          description: `${items.length} formulário${items.length === 1 ? "" : "s"} ${
+            items.length === 1 ? "voltará" : "voltarão"
+          } como rascunho, com as respostas preservadas. Para aceitar respostas de novo, publique depois.`,
+          confirmText: "Desarquivar",
+          cancelText: "Cancelar",
+          keepOpenWhileRunning: true,
+          icon: LuArchiveRestore,
+        },
+      );
+    },
+    [confirmAndRun, restoreManyMutation, success, error],
+  );
+
   return {
+    isOwnedByCurrentUser,
+    restoreManyItems,
+    isRestoringMany: restoreManyMutation.isPending,
     openItem,
     editItem,
     duplicateItem,

@@ -3,12 +3,19 @@ import { Link } from "react-router-dom";
 import clsx from "clsx";
 import { formatDuration, intervalToDuration } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { LuArrowLeft, LuArrowRight, LuDownload, LuShare2 } from "react-icons/lu";
+import {
+  LuArrowLeft,
+  LuArrowRight,
+  LuDownload,
+  LuShare2,
+} from "react-icons/lu";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import images from "@/shared/utils/ui/images/images";
 import { formatEffectiveDateRangeParts } from "@/shared/utils/date/formatDate";
-import { CompleteEventPaths, getEventViewPath } from "@/shared/constants/paths/app/event/eventPaths";
+import {
+  CompleteEventPaths,
+  getEventViewPath,
+} from "@/shared/constants/paths/app/event/eventPaths";
 import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
 import type { PostEventActions } from "../../hooks/usePostEventActions";
@@ -19,18 +26,36 @@ interface PostEventHeaderProps {
   actions: PostEventActions;
 }
 
-const formatEventDuration = (startAt?: string | null, endAt?: string | null): string | null => {
+const formatEventDuration = (
+  startAt?: string | null,
+  endAt?: string | null,
+): string | null => {
   if (!startAt || !endAt) return null;
-  const duration = intervalToDuration({ start: new Date(startAt), end: new Date(endAt) });
-  return formatDuration(duration, { locale: ptBR, format: ["days", "hours"] }) || null;
+  const duration = intervalToDuration({
+    start: new Date(startAt),
+    end: new Date(endAt),
+  });
+  return (
+    formatDuration(duration, { locale: ptBR, format: ["days", "hours"] }) ||
+    null
+  );
 };
 
-const PostEventHeader: React.FC<PostEventHeaderProps> = ({ event, actions }) => {
+const PostEventHeader: React.FC<PostEventHeaderProps> = ({
+  event,
+  actions,
+}) => {
   // Mobile: as 3 ações viram só ícone (com aria-label) em vez de botões largos.
   const { isMobileLargeDown: iconOnly } = useResponsive();
   const status = getEventStatusDisplay(event.status);
-  const range = formatEffectiveDateRangeParts(event.effectiveStartAt, event.effectiveEndAt);
-  const duration = formatEventDuration(event.effectiveStartAt, event.effectiveEndAt);
+  const range = formatEffectiveDateRangeParts(
+    event.effectiveStartAt,
+    event.effectiveEndAt,
+  );
+  const duration = formatEventDuration(
+    event.effectiveStartAt,
+    event.effectiveEndAt,
+  );
 
   return (
     <header className={styles.header}>
@@ -64,7 +89,11 @@ const PostEventHeader: React.FC<PostEventHeaderProps> = ({ event, actions }) => 
                 )}
               </>
             )}
-            {duration && <strong className={styles.duration}>{duration}</strong>}
+            {duration && (
+              <span>
+                <strong className={styles.duration}>{duration} </strong>no total
+              </span>
+            )}
           </p>
         )}
       </div>
@@ -81,7 +110,13 @@ const PostEventHeader: React.FC<PostEventHeaderProps> = ({ event, actions }) => 
           >
             Voltar ao evento
           </Button>
-          <span title={actions.canShare ? undefined : "Disponível depois que o resultado for divulgado."}>
+          <span
+            title={
+              actions.canShare
+                ? undefined
+                : "Disponível depois que o resultado for divulgado."
+            }
+          >
             <Button
               scheme="neutral"
               variant="outline"

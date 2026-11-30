@@ -1,7 +1,6 @@
 import React, { useMemo } from "react";
 import clsx from "clsx";
 import {
-  TbAlertTriangle,
   TbClipboardList,
   TbClock,
   TbUsers,
@@ -60,7 +59,6 @@ const LiveSessionCard: React.FC<LiveSessionCardProps> = ({
         styles[`state-${temporalState}`],
         isCompact && styles.compact,
         isActive && styles.active,
-        isEmpty && styles.warning,
         className,
       )}
       style={style}
@@ -78,14 +76,6 @@ const LiveSessionCard: React.FC<LiveSessionCardProps> = ({
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
     >
-      {isEmpty && (
-        // Selo de sessão órfã — barra de acento (não um border-left reto, que
-        // colidia com o card arredondado) clipada pelo próprio raio do card.
-        <span className={styles.warningBarClip} aria-hidden="true">
-          <span className={styles.warningBar} />
-        </span>
-      )}
-
       {temporalState === "active" && (
         <span className={styles.liveBadge}>
           <span className={styles.liveDot} aria-hidden="true" />
@@ -94,15 +84,8 @@ const LiveSessionCard: React.FC<LiveSessionCardProps> = ({
       )}
 
       <div className={styles.header}>
-        <span
-          className={clsx(styles.headIcon, isEmpty && styles.headIconWarning)}
-          aria-hidden="true"
-        >
-          {isEmpty ? (
-            <TbAlertTriangle size={18} />
-          ) : (
-            <TbClipboardList size={18} />
-          )}
+        <span className={styles.headIcon} aria-hidden="true">
+          <TbClipboardList size={18} />
         </span>
         <div className={styles.titleBlock}>
           <span className={styles.title} title={main}>
@@ -129,9 +112,7 @@ const LiveSessionCard: React.FC<LiveSessionCardProps> = ({
       </div>
 
       {isEmpty ? (
-        <p className={styles.emptyText}>
-          Sessão órfã — sem projetos designados
-        </p>
+        <span className={styles.emptyText}>Sem projetos designados</span>
       ) : (
         !isCompact && (
           <div className={styles.progressBlock}>

@@ -49,6 +49,7 @@ const MainPageHeader: React.FC<MainPageHeaderProps> = ({
   headerBadges,
   scrollContainerRef,
   leadingActions,
+  compactActions,
 }) => {
   const { isVisible, handleInteraction, headerRef } = useMainPageHeader();
   const { navigateToMainRoot } = useMainNavigation();
@@ -145,10 +146,9 @@ const MainPageHeader: React.FC<MainPageHeaderProps> = ({
             onMouseEnter={handleHeaderMouseEnter}
             onMouseLeave={handleHeaderMouseLeave}
             role="banner"
-            style={{
-              transformOrigin: "center top",
-              willChange: "opacity, transform",
-            }}
+            // Sem will-change fixo: ele vira "backdrop root" e o blur dos
+            // botões glass passa a amostrar só o header, com faixas na tela.
+            style={{ transformOrigin: "center top" }}
           >
             <motion.div
               className={styles.headerBg}
@@ -185,6 +185,21 @@ const MainPageHeader: React.FC<MainPageHeaderProps> = ({
                   showLabel={false}
                 />
               </motion.button>
+
+              <AnimatePresence>
+                {isCompact && compactActions && (
+                  <motion.div
+                    key="compact-actions"
+                    className={styles.compactActions}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -8 }}
+                    transition={{ duration: 0.35, ease: [0.22, 0.9, 0.3, 1] }}
+                  >
+                    {compactActions}
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <motion.div
                 className={styles.clipWrapper}

@@ -20,12 +20,19 @@ export interface SubmitWithScoringProviderProps {
   children: React.ReactNode;
 }
 
+export interface JustificationScore {
+  finalScore: number;
+  averageScore: number;
+}
+
 export interface SubmitWithScoringContextValue {
   // Estados
   isSubmitting: boolean;
   isSubmitSuccess: boolean;
   requiresJustification: boolean;
   scoreResult: FormScoreResult | null;
+  // Nota e média da última checagem de "abaixo da média" — o que o painel de justificativa mostra (vale no modo manual).
+  justificationScore: JustificationScore | null;
 
   // Nota final: `manual` = o avaliador digita ao finalizar (opt-in do organizador); nos demais modos não há campo.
   gradeMode: GradeMode;

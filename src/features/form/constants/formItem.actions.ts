@@ -47,14 +47,14 @@ export function getFormItemActions(item: FormOverviewItem, isOwner = true): Card
     hasBottomDivider: true,
   };
 
-  // Arquivado volta para rascunho (nunca direto para publicado).
-  actions.push(
-    item.status === "archived"
-      ? { label: "Restaurar", value: "restore", icon: LuArchiveRestore }
-      : { label: "Arquivar", value: "archive", icon: LuArchive },
-  );
+  // Arquivado volta para rascunho (nunca direto para publicado); encerrado não arquiva nem desarquiva.
+  if (item.status === "archived") {
+    actions.push({ label: "Desarquivar", value: "restore", icon: LuArchiveRestore });
+  } else if (item.status === "draft" || item.status === "published") {
+    actions.push({ label: "Arquivar", value: "archive", icon: LuArchive });
+  }
   actions.push({
-    label: "Excluir",
+    label: "Mover para lixeira",
     value: "delete",
     icon: LuTrash2,
     variant: "danger",

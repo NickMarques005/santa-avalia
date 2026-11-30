@@ -76,7 +76,7 @@ const LinkProjectFormsFloatingPanel: React.FC = () => {
       )}
 
       <FloatingPanelContent>
-        <CustomWrapper padding="1rem" variant="outlined">
+        <CustomWrapper padding="1rem" variant="outlined" fullHeight={false} >
           {isPublished ? (
             <p className={styles.disabledNotice}>
               Este projeto já está publicado — despublique-o para vincular novos
@@ -109,7 +109,9 @@ const LinkProjectFormsFloatingPanel: React.FC = () => {
                     onChange={() => toggle(form.id)}
                     avatarFallbackIcon={LuFileText}
                     avatarThemeColor={
-                      form.theme?.color ? getThemeColor(form.theme.color) : "#94a3b8"
+                      form.theme?.color
+                        ? getThemeColor(form.theme.color)
+                        : "#94a3b8"
                     }
                   />
                 );

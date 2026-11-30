@@ -1,3 +1,4 @@
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { FaChartSimple } from "react-icons/fa6";
 import { LuFilePlus } from "react-icons/lu";
@@ -19,7 +20,7 @@ import type { ReportItem } from "@/features/reports/types/report.types";
 import ReportsRenderer from "./components/ReportsRenderer";
 import HelpButton from "@/features/documentation/components/HelpButton";
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = GRID_PAGE_SIZE;
 
 const ReportsOverviewPage: React.FC = () => {
   const { isMobileLargeDown } = useResponsive();

@@ -2,6 +2,7 @@ import { GridColDef } from "@mui/x-data-grid";
 import { LuCalendar, LuFileText, LuFolder, LuTriangleAlert } from "react-icons/lu";
 import { FaRegUser } from "react-icons/fa";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
+import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox";
 import MuiTableCellContent from "@/shared/mui/components/table/MuiTableCellContent/MuiTableCellContent";
 import HoverManyInfoIconWrap from "@/shared/components/primitives/icon/HoverManyInfoIconWrap";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
@@ -29,6 +30,18 @@ export interface FormsOverviewColumnsHandlers {
   // — single nunca pertence a um evento, então a coluna não faz sentido
   // quando a listagem em questão só tem forms individuais.
   includeEventColumn?: boolean;
+  // Presente só no modo de seleção em lote
+  selection?: FormsOverviewSelection;
+}
+
+// Seleção em lote da listagem (grade e tabela usam o mesmo contrato)
+export interface FormsOverviewSelection {
+  selectedIds: Set<string>;
+  onToggle: (id: string) => void;
+  onTogglePage: () => void;
+  isPageFullySelected: boolean;
+  isPageSelectionDisabled: boolean;
+  getDisabledReason: (item: FormOverviewItem) => string | undefined;
 }
 
 export const getFormsOverviewColumns = (
@@ -225,7 +238,55 @@ export const getFormsOverviewColumns = (
   },
   ];
 
-  return handlers.includeEventColumn === false
-    ? columns.filter((col) => col.field !== "eventName")
-    : columns;
+  const visibleColumns =
+    handlers.includeEventColumn === false ? columns.filter((col) => col.field !== "eventName") : columns;
+
+  const selection = handlers.selection;
+  if (!selection) return visibleColumns;
+
+  // Coluna de seleção só no modo de seleção em lote (ex.: desarquivar vários)
+  const selectionColumn: GridColDef<FormOverviewItem> = {
+    field: "selection",
+    headerName: "",
+    minWidth: 52,
+    maxWidth: 52,
+    sortable: false,
+    filterable: false,
+    disableExport: true,
+    disableColumnMenu: true,
+    align: "center",
+    headerAlign: "center",
+    renderHeader: () => (
+      <div className={styles.selectionHeader}>
+        <DefaultCheckbox
+          checked={selection.isPageFullySelected}
+          disabled={selection.isPageSelectionDisabled}
+          onChange={selection.onTogglePage}
+          size={18}
+          ariaLabel="Selecionar todos da página"
+        />
+      </div>
+    ),
+    renderCell: (params) => {
+      const disabledReason = selection.getDisabledReason(params.row);
+      return (
+        // O clique no checkbox não abre o formulário (a linha abre ao clicar)
+        <div className={styles.selectionCell} title={disabledReason} onClick={(event) => event.stopPropagation()}>
+          <DefaultCheckbox
+            checked={selection.selectedIds.has(params.row.id)}
+            disabled={!!disabledReason}
+            onChange={() => selection.onToggle(params.row.id)}
+            size={18}
+            ariaLabel={
+              disabledReason
+                ? `${params.row.title} não pode ser selecionado: ${disabledReason}`
+                : `Selecionar ${params.row.title}`
+            }
+          />
+        </div>
+      );
+    },
+  };
+
+  return [selectionColumn, ...visibleColumns];
 };

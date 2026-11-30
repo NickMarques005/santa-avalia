@@ -1,4 +1,3 @@
-import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client';
 import "@/shared/lib/validation/zodErrorMap";    // Registra o error map do Zod em pt-BR antes de qualquer schema rodar
 import "@/shared/styles/index.ts";              // Estilos globais do app

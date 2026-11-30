@@ -1,6 +1,6 @@
 import React from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
+import SkeletonReportTemplateCard from "@/shared/components/feedback/skeleton/card/report/SkeletonReportTemplateCard";
 import SelectableWrapper from "@/shared/components/controls/toggle/selectable/SelectableWrapper";
 import ReportTemplateCard from "@/features/templates/components/report/ReportTemplateCard";
 import { getReportTemplateMenuOptions } from "@/features/templates/helpers/getReportTemplateMenuOptions.helper";
@@ -61,9 +61,7 @@ const ReportTemplateGrid: React.FC<ReportTemplateGridProps> = ({
     currentPage={currentPage}
     totalPages={totalPages}
     onPageChange={onPageChange}
-    initialLoadingComponent={
-      <SkeletonCardGrid gridGap={16} cardMinWidth={260} cardHeight="320px" gridClassName={styles.grid} />
-    }
+    skeletonCard={<SkeletonReportTemplateCard />}
   />
 );
 

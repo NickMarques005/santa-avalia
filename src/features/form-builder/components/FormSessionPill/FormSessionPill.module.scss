@@ -1,5 +1,7 @@
 // Ícone grande que vaza pela esquerda; o conteúdo começa depois dele.
-$icon-gutter: 78px;
+$icon-width: 64px;
+// left do ícone + largura + gap até o texto, menos o padding do .content.
+$icon-gutter: calc(4px + #{$icon-width} + 14px - 0.75rem);
 $close-gutter: 40px;
 
 .pill {
@@ -56,22 +58,20 @@ $close-gutter: 40px;
   }
 }
 
-.iconWrap {
+.formIcon {
   position: absolute;
+  width: $icon-width;
+  height: auto;
   z-index: 1;
   left: 4px;
   top: 40%;
-  transform: translateY(-50%);
+  transform: translateY(-50%) rotate(-8deg);
   pointer-events: none;
   filter: drop-shadow(0 4px 6px #{rgba($color-primary, 0.28)});
   transition: transform 0.2s ease;
 
   .pill:hover & {
-    transform: translateY(calc(-50% - 1px)) scale(1.03);
-  }
-
-  .error & {
-    --form-doc-fill: #{$color-danger};
+    transform: translateY(calc(-50% - 1px)) rotate(-8deg) scale(1.03);
   }
 
   @media (prefers-reduced-motion: reduce) {

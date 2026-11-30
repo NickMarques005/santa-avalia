@@ -3,7 +3,7 @@ import styles from "./EventFormPopoverHeader.module.scss";
 import clsx from "clsx";
 import { EventFormPopoverHeaderProps } from "./types";
 import { FaFileLines } from "react-icons/fa6";
-import { LuArchive, LuCircle, LuCircleCheck, LuPencil } from "react-icons/lu";
+import { LuArchive, LuCircleCheck, LuPencil, LuPencilLine } from "react-icons/lu";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 
 const EventFormPopoverHeader: React.FC<EventFormPopoverHeaderProps> = ({
@@ -23,7 +23,7 @@ const EventFormPopoverHeader: React.FC<EventFormPopoverHeaderProps> = ({
     status === "published"
       ? LuCircleCheck
       : status === "draft"
-        ? LuCircle
+        ? LuPencilLine
         : LuArchive;
 
   return (
@@ -54,7 +54,7 @@ const EventFormPopoverHeader: React.FC<EventFormPopoverHeaderProps> = ({
         <h3 className={styles.title}>{title || "Formulário sem título"}</h3>
         <div className={styles.meta}>
           <span className={styles.statusBadge} data-status={status}>
-            {StatusIcon && <StatusIcon size={12} color="#fff" />}
+            <StatusIcon size={12} aria-hidden="true" />
             <span className={styles.statusText}>{statusLabel}</span>
           </span>
         </div>

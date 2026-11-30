@@ -14,6 +14,8 @@ import styles from "./LiveSessionsControlBar.module.scss";
 interface LiveSessionsControlBarProps {
   scope: LiveSessionsScope;
   onScopeChange: (scope: LiveSessionsScope) => void;
+  // Some quando nenhuma sessão tem projeto designado (não há "minhas").
+  showScope: boolean;
   days: SessionsDayBucket[];
   selectedDayIndex: number;
   onSelectDay: (index: number) => void;
@@ -26,6 +28,7 @@ interface LiveSessionsControlBarProps {
 const LiveSessionsControlBar: React.FC<LiveSessionsControlBarProps> = ({
   scope,
   onScopeChange,
+  showScope,
   days,
   selectedDayIndex,
   onSelectDay,
@@ -33,11 +36,13 @@ const LiveSessionsControlBar: React.FC<LiveSessionsControlBarProps> = ({
 }) => {
   return (
     <div className={styles.wrapper}>
-      <ToggleGroup
-        options={liveSessionsScopeOptions}
-        value={scope}
-        onChange={onScopeChange}
-      />
+      {showScope && (
+        <ToggleGroup
+          options={liveSessionsScopeOptions}
+          value={scope}
+          onChange={onScopeChange}
+        />
+      )}
 
       {days.length > 0 && (
         <div className={styles.controlBarWrapper}>

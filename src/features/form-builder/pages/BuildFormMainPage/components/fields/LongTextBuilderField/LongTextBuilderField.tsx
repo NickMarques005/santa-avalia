@@ -38,10 +38,10 @@ const LongTextBuilderField: React.FC<LongTextBuilderFieldProps> = ({
         placeholder={fieldConfig.placeholder || "Resposta de texto longo"}
         onPlaceholderChange={handlePlaceholderChange}
         onValidationChange={handleValidationChange}
-        validation={fieldConfig.validation}
+        validation={fieldConfig.validation as TextValidationConfig | undefined}
         isSelected={isSelected}
         disabled={false}
-        theme={themeColor}
+        themeColor={themeColor}
         questionId={fieldConfig.id}
       />
     </BuilderQuestionFieldWrapper>

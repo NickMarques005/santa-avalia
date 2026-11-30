@@ -13,6 +13,7 @@ import RoleChangedPopup from "@/features/ui/popup/components/RoleChangedPopup";
 import EventClosedPopup from "@/features/ui/popup/components/EventClosedPopup";
 import { resolveNotificationRoute } from "../../helpers/resolveNotificationRoute";
 import {
+  isEventCancelledNotification,
   isPopupNotification,
   useGetUnseenPopupNotifications,
   useMarkPopupNotificationSeen,
@@ -112,9 +113,9 @@ const NotificationPopups: React.FC = () => {
   }, [current, markSeen]);
 
   const goTo = useCallback(
-    (path: string) => {
+    (path: string, state?: unknown) => {
       dismiss();
-      navigate(path);
+      navigate(path, { state });
     },
     [dismiss, navigate],
   );
@@ -122,7 +123,7 @@ const NotificationPopups: React.FC = () => {
   const openNotification = useCallback(() => {
     if (!current) return;
     const route = resolveNotificationRoute(current);
-    if (route?.type === "internal") goTo(route.path);
+    if (route?.type === "internal") goTo(route.path, route.state);
     else dismiss();
   }, [current, goTo, dismiss]);
 
@@ -176,6 +177,7 @@ const NotificationPopups: React.FC = () => {
     case "event_completed":
     case "event_schedule_changed": {
       const content = current.properties.content as EventNotificationData;
+      const cancelled = isEventCancelledNotification(current);
       return (
         <EventClosedPopup
           key={current.id}
@@ -183,6 +185,8 @@ const NotificationPopups: React.FC = () => {
           eventName={content.eventName}
           imageUrl={(metadata.imageUrl as string | null | undefined) ?? null}
           closedEarly={current.trigger === "event_schedule_changed"}
+          cancelled={cancelled}
+          cancelReason={cancelled ? ((metadata.reason as string | null | undefined) ?? null) : null}
           projectCount={numberOf(metadata.projectCount)}
           evaluationCount={numberOf(metadata.evaluationCount)}
           onDismiss={dismiss}

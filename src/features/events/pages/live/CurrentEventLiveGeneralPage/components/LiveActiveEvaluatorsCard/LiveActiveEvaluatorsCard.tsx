@@ -1,7 +1,15 @@
 import React from "react";
 import clsx from "clsx";
-import { TbUserCheck } from "react-icons/tb";
+import { TbArrowRight, TbUserCheck } from "react-icons/tb";
+import { LuCircleCheck } from "react-icons/lu";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
+import Button from "@/shared/components/controls/toggle/button/Button";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
+import SuccessStateFallback from "@/shared/components/feedback/success-state/SuccessStateFallback/SuccessStateFallback";
+import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
+import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
+import { summarizeLiveWork } from "@/features/events/helpers/live/summarizeLiveWork";
+import { formatCount } from "@/shared/utils/string/pluralize";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import type { LiveActiveEvaluation } from "@/features/events/types/event.live.overview.types";
 import styles from "./LiveActiveEvaluatorsCard.module.scss";
@@ -21,14 +29,100 @@ const getInitials = (name: string) =>
     .map((part) => part[0]?.toUpperCase())
     .join("");
 
-const LiveActiveEvaluatorsCard: React.FC<LiveActiveEvaluatorsCardProps> = ({ evaluations, onlineIds, isLoading }) => (
+// Ninguém avaliando: diz se ainda falta algo (com atalho pras avaliações) ou se o evento já fechou tudo.
+const IdleFallback: React.FC = () => {
+  const { event } = useCurrentEventLive();
+  const { navigateToEventLiveSub } = useEventNavigation();
+  if (!event) return null;
+
+  const { completedCount, openAwaitingCount, pendingProjectCount } =
+    event.dashboard;
+  const {
+    remaining,
+    resolvedWithoutGrade,
+    hasNothingPlanned,
+    isAllResolved,
+    isAllCompleted,
+  } = summarizeLiveWork(event.dashboard);
+
+  if (hasNothingPlanned) {
+    return (
+      <EmptyStateFallback
+        icon={<TbUserCheck size={28} />}
+        title="Nenhuma avaliação prevista"
+        description="Os projetos do evento ainda não têm formulários vinculados."
+        size="small"
+        className={styles.fallback}
+      />
+    );
+  }
+
+  if (isAllResolved) {
+    return (
+      <SuccessStateFallback
+        icon={<LuCircleCheck size={36} color="currentColor" />}
+        title={
+          isAllCompleted
+            ? "Todas as avaliações foram concluídas"
+            : "Avaliações encerradas"
+        }
+        description={
+          isAllCompleted
+            ? `${formatCount(completedCount, "avaliação concluída", "avaliações concluídas")} no evento.`
+            : `${formatCount(completedCount, "concluída", "concluídas")} · ${resolvedWithoutGrade} sem nota (não compareceu ou não avaliado).`
+        }
+        size="small"
+        className={styles.fallback}
+      />
+    );
+  }
+
+  return (
+    <EmptyStateFallback
+      icon={<TbUserCheck size={28} />}
+      title="Ninguém está avaliando no momento"
+      description={
+        <>
+          {formatCount(remaining, "avaliação pendente", "avaliações pendentes")}{" "}
+          em {formatCount(pendingProjectCount, "projeto", "projetos")}
+          {openAwaitingCount > 0 &&
+            ` · ${formatCount(openAwaitingCount, "vínculo aberto", "vínculos abertos")} aguardando avaliador`}
+          .
+        </>
+      }
+      size="small"
+      className={styles.fallback}
+      cta={
+        <Button
+          scheme="neutral"
+          variant={"outline"}
+          size="sm"
+          rightIcon={TbArrowRight}
+          onClick={() => navigateToEventLiveSub(event.id, "EVALUATIONS")}
+        >
+          Verificar
+        </Button>
+      }
+    />
+  );
+};
+
+const LiveActiveEvaluatorsCard: React.FC<LiveActiveEvaluatorsCardProps> = ({
+  evaluations,
+  onlineIds,
+  isLoading,
+}) => (
   <PageSectionCard
     title="Quem está avaliando agora"
     icon={TbUserCheck}
     iconSize={18}
     className={styles.card}
     contentClassName={styles.content}
-    headerRight={evaluations.length > 0 ? <span className={styles.countBadge}>{evaluations.length}</span> : undefined}
+    headerRight={
+      evaluations.length > 0 ? (
+        <span className={styles.countBadge}>{evaluations.length}</span>
+      ) : undefined
+    }
   >
     {isLoading ? (
       <ul className={styles.list} aria-busy="true">
@@ -43,12 +137,7 @@ const LiveActiveEvaluatorsCard: React.FC<LiveActiveEvaluatorsCardProps> = ({ eva
         ))}
       </ul>
     ) : evaluations.length === 0 ? (
-      <div className={styles.empty}>
-        <span className={styles.emptyIcon}>
-          <TbUserCheck size={22} />
-        </span>
-        <p>Ninguém está avaliando no momento</p>
-      </div>
+      <IdleFallback />
     ) : (
       <ul className={styles.list}>
         {evaluations.map((evaluation) => {
@@ -57,14 +146,21 @@ const LiveActiveEvaluatorsCard: React.FC<LiveActiveEvaluatorsCardProps> = ({ eva
             <li key={evaluation.evaluationId} className={styles.row}>
               <span className={styles.avatarWrap}>
                 {evaluation.evaluator.avatarUrl ? (
-                  <img src={evaluation.evaluator.avatarUrl} alt={evaluation.evaluator.name} className={styles.avatar} />
+                  <img
+                    src={evaluation.evaluator.avatarUrl}
+                    alt={evaluation.evaluator.name}
+                    className={styles.avatar}
+                  />
                 ) : (
                   <span className={clsx(styles.avatar, styles.avatarFallback)}>
                     {getInitials(evaluation.evaluator.name)}
                   </span>
                 )}
                 <span
-                  className={clsx(styles.presenceDot, isOnline ? styles.online : styles.away)}
+                  className={clsx(
+                    styles.presenceDot,
+                    isOnline ? styles.online : styles.away,
+                  )}
                   role="img"
                   aria-label={isOnline ? "Online" : "Ausente"}
                 />
@@ -72,12 +168,18 @@ const LiveActiveEvaluatorsCard: React.FC<LiveActiveEvaluatorsCardProps> = ({ eva
 
               <div className={styles.info}>
                 <span className={styles.name}>{evaluation.evaluator.name}</span>
-                <span className={styles.subtitle} title={`${evaluation.projectName} · ${evaluation.formName}`}>
+                <span
+                  className={styles.subtitle}
+                  title={`${evaluation.projectName} · ${evaluation.formName}`}
+                >
                   {evaluation.projectName} · {evaluation.formName}
                 </span>
               </div>
 
-              <time className={styles.time} dateTime={evaluation.lastActivityAt}>
+              <time
+                className={styles.time}
+                dateTime={evaluation.lastActivityAt}
+              >
                 {formatRelativeTimeFromNow(evaluation.lastActivityAt)}
               </time>
             </li>

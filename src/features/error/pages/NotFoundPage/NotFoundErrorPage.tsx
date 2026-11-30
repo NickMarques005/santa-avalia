@@ -12,7 +12,6 @@ const NotFoundErrorPage = () => {
           <div className={styles.logoCircle}>
             <BaseLogoApp
               showLabel={false}
-              isLink={false}
               variant="outline-white"
             />
           </div>

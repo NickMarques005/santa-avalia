@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import styles from "./EditEventMembersPage.module.scss";
 import pageStyles from "../EditEventPages.module.scss";
+import EditEventPageSkeleton from "@/features/events/components/EditEventPageSkeleton";
+import { useInitialLoading } from "@/shared/hooks/loading/useInitialLoading";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useEditEventAddMembers } from "@/features/events/contexts/edit/EditEventAddMembersContext";
@@ -79,6 +81,9 @@ const EditEventMembersPage: React.FC = () => {
     confirmationProps,
   } = useEventMemberActions({ eventId, organizerCount });
 
+  // Cards de resumo dependem da lista completa: sem ela a página montaria vazia
+  const isInitialLoading = useInitialLoading(statsQuery);
+
   // Grid externo: lado a lado em laptop+, coluna única abaixo
   const outerColumns = isLaptopDown ? "1fr" : "1fr 380px";
 
@@ -87,6 +92,8 @@ const EditEventMembersPage: React.FC = () => {
     : isLaptopDown
       ? "1fr 1fr"
       : "1fr";
+
+  if (isInitialLoading) return <EditEventPageSkeleton />;
 
   return (
     <MembersCollaborationProvider eventId={eventId}>

@@ -46,24 +46,20 @@
 .eventImageFallback {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  background:
+    radial-gradient(70% 80% at 50% 25%, rgba(255, 255, 255, 0.35) 0%, transparent 70%),
+    linear-gradient(160deg, #df85a3 0%, #bc3845 100%);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.fallbackIconCircle {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #eff1f4 0%, #e4e7ec 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 3px solid rgba(255, 255, 255, 0.8);
-  box-shadow:
-    0 8px 16px rgba(0, 0, 0, 0.08),
-    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+.fallbackIcon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 6px 14px rgba(110, 20, 40, 0.35));
 }
 
 .eventOverlay {

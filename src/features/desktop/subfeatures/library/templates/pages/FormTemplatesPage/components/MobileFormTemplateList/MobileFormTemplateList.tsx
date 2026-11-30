@@ -1,6 +1,5 @@
 import React from "react";
 import BaseList from "@/shared/components/display/list/BaseList";
-import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
 import styles from "./MobileFormTemplateList.module.scss";
 import EmptyFormTemplateFallback from "@/features/desktop/subfeatures/library/templates/pages/FormTemplatesPage/components/EmptyFormTemplateFallback";
 import { MobileFormTemplateListProps } from "./types";
@@ -41,7 +40,7 @@ const MobileFormTemplateList: React.FC<MobileFormTemplateListProps> = ({
       listClassName={styles.list}
       emptyComponent={<EmptyFormTemplateFallback />}
       initialLoading={isLoading}
-      initialLoadingComponent={<SkeletonCardList cardHeight={"110px"} />}
+      skeletonCardHeight="110px"
       paginatedSkeletonCount={3}
     />
   );

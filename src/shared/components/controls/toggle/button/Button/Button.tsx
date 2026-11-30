@@ -1,6 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import styles from "./Button.module.scss";
+import NeuroNoiseShader from "@/shared/components/primitives/background/NeuroNoiseShader";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import { ButtonProps } from "@/shared/types/components/toggle.types";
 import { BUTTON_ICON_SIZE } from "@/shared/constants/controls/control-size.constants";
@@ -66,6 +67,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         )}
         {...rest}
       >
+        {variant === "caustics" && <NeuroNoiseShader />}
         <span className={styles.content} aria-hidden={loading}>
           {LeftIcon && (
             <span className={styles.iconLeft} aria-hidden="true">

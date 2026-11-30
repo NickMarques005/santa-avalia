@@ -24,6 +24,7 @@ export const DefaultEventRolePermissions: EventRolePermissionsMap = {
     canViewActivities: true,
     canExportData: true,
     canManageSessions: true,
+    canManageEvaluations: true,
     canGenerateReports: true
   },
   avaliador: {

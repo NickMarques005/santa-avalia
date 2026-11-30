@@ -11,10 +11,23 @@ import type { NotificationData } from "@/features/notifications/types/notificati
 // podem trazer o mesmo fato — só o primeiro a "reivindicar" mostra o toast.
 const shown = new Set<string>();
 
+// Quem acaba de entrar num evento não recebe a rajada de marcos/fases (os já feitos e o que a própria entrada
+// concluiu): o resumo vai no popup de início. Depois da janela, os toasts voltam ao normal.
+const JOIN_SILENCE_MS = 30_000;
+const silencedUntil = new Map<string, number>();
+
+export const silenceEventProgressToasts = (eventId: string) => {
+  silencedUntil.set(eventId, Date.now() + JOIN_SILENCE_MS);
+};
+
+const isMilestoneKey = (progressKey: string) => progressKey.startsWith("task:") || progressKey.startsWith("phase:");
+
 export const claimEventProgressToast = (eventId: string, progressKey: string): boolean => {
   const id = `${eventId}:${progressKey}`;
   if (shown.has(id)) return false;
   shown.add(id);
+  // Silenciado conta como "já mostrado": quem chama segue marcando como visto, e o catch-up não repete depois.
+  if (isMilestoneKey(progressKey) && (silencedUntil.get(eventId) ?? 0) > Date.now()) return false;
   return true;
 };
 

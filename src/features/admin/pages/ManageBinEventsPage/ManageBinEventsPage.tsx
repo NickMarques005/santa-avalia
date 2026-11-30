@@ -78,8 +78,11 @@ const ManageBinEventsPage: React.FC = () => {
   // Com busca ativa, totalEvents conta só o resultado da busca — a lixeira
   // pode ter itens mesmo com 0 resultados, e "esvaziar" apaga tudo.
   const binMayHaveItems = totalEvents > 0 || filters.isFilterActive;
-  const bulkPhrase = `excluir ${bulkCount} ${bulkCount === 1 ? "evento" : "eventos"}`;
-  const emptyBinPhrase = "excluir todos os eventos";
+  // Excluir evento apaga em cascata: no lote e no esvaziar, o aceite explícito substitui a frase digitada.
+  const cascadeAcknowledgement = "Entendo que os projetos, formulários e avaliações vinculados também serão apagados.";
+  const emptyBinConfirmText = filters.isFilterActive
+    ? "Esvaziar lixeira"
+    : `Excluir ${totalEvents === 1 ? "1 evento" : `${totalEvents} eventos`}`;
 
   return (
     <>
@@ -218,9 +221,7 @@ const ManageBinEventsPage: React.FC = () => {
         danger
         icon={LuTrash2}
         iconSize={32}
-        requireValidation
-        validationValue={bulkPhrase}
-        validationInputTitle={`Digite "${bulkPhrase}" para confirmar`}
+        acknowledgementLabel={cascadeAcknowledgement}
       />
 
       <ConfirmationFloatingPanel
@@ -234,15 +235,13 @@ const ManageBinEventsPage: React.FC = () => {
             : `Excluir permanentemente todos os ${totalEvents} evento${totalEvents !== 1 ? "s" : ""} da lixeira? Projetos, formulários e avaliações vinculados também serão perdidos. Esta ação não pode ser desfeita.`,
           [filters.isFilterActive ? "todos os eventos da lixeira" : `todos os ${totalEvents}`],
         )}
-        confirmText="Esvaziar lixeira"
+        confirmText={emptyBinConfirmText}
         cancelText="Cancelar"
         danger
         icon={LuTrash2}
         iconSize={32}
         isLoading={isEmptyingBin}
-        requireValidation
-        validationValue={emptyBinPhrase}
-        validationInputTitle={`Digite "${emptyBinPhrase}" para confirmar`}
+        acknowledgementLabel={cascadeAcknowledgement}
       />
     </>
   );

@@ -10,6 +10,8 @@ export interface BaseListProps<T extends object> {
   paginatedLoadingComponent?: ReactNode;
   paginatedSkeletonCount?: number;
   paginatedSkeletonItem?: ReactNode | ((index: number) => ReactNode);
+  /** Formato de um item: usado em todos os skeletons (inicial, reload, loadMore). */
+  skeletonItem?: ReactNode | ((index: number) => ReactNode);
   emptyComponent?: ReactNode;
   isEmpty?: boolean;
   cardAspectRatio?: string;

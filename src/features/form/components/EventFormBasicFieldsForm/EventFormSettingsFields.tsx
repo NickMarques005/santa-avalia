@@ -15,12 +15,6 @@ const scoringModeOptions = [
   { value: "enabled", label: "Com pontuação" },
 ];
 
-const submissionModeOptions = [
-  { value: "single", label: "Única submissão" },
-  { value: "singleWithRevision", label: "Única, com revisão até o fim do evento" },
-  { value: "multiple", label: "Múltiplas submissões" },
-];
-
 // Regras de preenchimento e pontuação do formulário. Precisa estar dentro de um <BaseForm>.
 const EventFormSettingsFields: React.FC<EventFormSettingsFieldsProps> = ({
   formId = "new",
@@ -68,20 +62,6 @@ const EventFormSettingsFields: React.FC<EventFormSettingsFieldsProps> = ({
           )}
         </FormField>
       )}
-
-      <FormField name="submissionMode" controller>
-        {({ field, fieldState }) => (
-          <FormSelectField
-            id={`event-form-submission-mode-${formId}`}
-            value={(field?.value as string) ?? "singleWithRevision"}
-            onChange={(e) => field?.onChange(e.target.value)}
-            options={submissionModeOptions}
-            showTitle
-            title="Submissão"
-            errorMessage={fieldState?.error?.message}
-          />
-        )}
-      </FormField>
 
       <FormField name="visibility" controller>
         {({ field, fieldState }) => (

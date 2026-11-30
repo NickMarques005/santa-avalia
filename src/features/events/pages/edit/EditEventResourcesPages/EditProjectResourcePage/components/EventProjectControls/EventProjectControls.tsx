@@ -27,8 +27,8 @@ import {
   SearchInputControls,
   ViewToggleControls,
 } from "@/shared/types/controls/control.types";
-import ResourcePublishSelectionBar from "@/features/events/components/ResourcePublishSelectionBar";
-import type { ResourcePublishModeControls } from "@/features/events/components/ResourcePublishSelectionBar/types";
+import SelectionModeBar from "@/shared/components/composition/action-bar/SelectionModeBar";
+import type { SelectionModeControls } from "@/shared/components/composition/action-bar/SelectionModeBar";
 import FilterSheet, {
   FilterSheetSection,
   FilterSheetSelect,
@@ -54,7 +54,7 @@ interface EventProjectControlsProps {
   onArchiveSelected?: () => void;
   onDeleteSelected?: () => void;
   // Modo "publicar vários" (só para quem pode gerenciar recursos) — ausente = sem o botão.
-  publishMode?: ResourcePublishModeControls;
+  publishMode?: SelectionModeControls;
 }
 
 // as opções trazem o rótulo "Publicação: todos" (pensado para o dropdown); no sheet a seção já dá o contexto
@@ -96,12 +96,15 @@ const EventProjectControls: React.FC<EventProjectControlsProps> = ({
       )}
 
       {publishMode?.isActive && (
-        <ResourcePublishSelectionBar
+        <SelectionModeBar
+          actionVerb="publicar"
+          actionLabel="Publicar"
+          actionIcon={LuGlobe}
           singularLabel="projeto"
           pluralLabel="projetos"
           selectedCount={publishMode.selectedCount}
           selectableCount={publishMode.selectableCount}
-          isPublishing={publishMode.isPublishing}
+          isRunning={publishMode.isRunning}
           onConfirm={publishMode.onConfirm}
           onCancel={publishMode.onCancel}
         />

@@ -182,13 +182,11 @@ const EditEventResourcesStructureContent: React.FC = () => {
           title={meta.title}
           description={meta.description}
           presence={
-            !isTabletSmallDown ? (
-              <CollaboratorStack
-                otherActors={otherActiveActors}
-                isSelfActive={isSelfActive}
-                verb="por aqui"
-              />
-            ) : undefined
+            <CollaboratorStack
+              otherActors={otherActiveActors}
+              isSelfActive={isSelfActive}
+              verb="por aqui"
+            />
           }
           rightContent={
             !isTabletSmallDown ? (

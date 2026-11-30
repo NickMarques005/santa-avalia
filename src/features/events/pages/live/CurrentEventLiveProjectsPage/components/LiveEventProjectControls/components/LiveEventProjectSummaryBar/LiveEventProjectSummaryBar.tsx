@@ -38,6 +38,14 @@ const LiveEventProjectSummaryBar: React.FC<LiveEventProjectSummaryBarProps> = ({
     },
   ];
 
+  if (summary.open > 0) {
+    items.push({
+      key: "open",
+      label: `${summary.open} ${pluralize(summary.open, "aberto", "abertos")}`,
+      color: LIVE_PROJECT_STATE_CONFIG.open.color,
+    });
+  }
+
   // só aparece quando existe — é um alerta, não uma métrica de rotina
   if (summary.unassigned > 0) {
     items.push({

@@ -29,6 +29,8 @@ import {
 } from "@/features/events/pages/live/CurrentEventLiveEvaluationsPage/components/SessionEvaluationsCard/components/EvaluationListItem/EvaluationListItem.helpers";
 import { useEvaluationNavigation } from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
 import { useResourceToast } from "@/shared/hooks/toast/useResourceToast";
+import { useBreakpointDown } from "@/shared/hooks/ui/useBreakpointDown";
+import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 
 interface OpenAssignmentEvaluationListItemProps {
   eventId: string;
@@ -57,6 +59,7 @@ const OpenAssignmentEvaluationListItem: React.FC<OpenAssignmentEvaluationListIte
   const canOpenForm = canManage || event?.permissions.canManageResources === true;
   const timerMinutes = event?.settings?.evaluation?.evaluationTimerMinutes ?? null;
   const { handleAction, isManaging, dialogs, confirmAndRun } = useEvaluationRowActions({ canManage, fallbackEventId: eventId });
+  const isMobileLargeDown = useBreakpointDown("mobileLarge");
 
   const handleStart = (form: OpenAssignmentForm) => {
     claim.mutate(
@@ -98,7 +101,7 @@ const OpenAssignmentEvaluationListItem: React.FC<OpenAssignmentEvaluationListIte
       return (
         <Button
           variant="filled"
-          scheme="primary"
+          scheme="white"
           size="md"
           disabled={!!form.lockedAt || status === "scheduled"}
           onClick={() => navigateToMakeEvaluation(evaluationId)}
@@ -117,7 +120,7 @@ const OpenAssignmentEvaluationListItem: React.FC<OpenAssignmentEvaluationListIte
     return (
       <Button
         variant="filled"
-        scheme="primary"
+        scheme="white"
         size="md"
         loading={claim.isPending && claim.variables?.formAssignmentId === form.formAssignmentId}
         disabled={claim.isPending}
@@ -204,6 +207,21 @@ const OpenAssignmentEvaluationListItem: React.FC<OpenAssignmentEvaluationListIte
                   <span>
                     {form.slotsLeft} {form.slotsLeft === 1 ? "vaga restante" : "vagas restantes"}
                   </span>
+                )}
+                {form.evaluatedBy?.count > 0 && (
+                  <>
+                    <span className={styles.metaSeparator} aria-hidden="true">·</span>
+                    <AvatarGroup
+                      members={form.evaluatedBy.members.map((m) => ({ id: m.id, name: m.name, avatar: m.avatarUrl ?? undefined }))}
+                      count={form.evaluatedBy.count}
+                      maxVisible={isMobileLargeDown ? 3 : 5}
+                      scheme="light"
+                      size={22}
+                      singleMemberLabel="já avaliou"
+                      multipleMembersLabel="já avaliaram"
+                      labelClassName={styles.evaluatedByLabel}
+                    />
+                  </>
                 )}
               </div>
             </div>

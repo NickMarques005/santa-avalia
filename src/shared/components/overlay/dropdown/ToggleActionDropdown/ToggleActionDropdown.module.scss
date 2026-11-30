@@ -63,6 +63,9 @@
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
   padding: 6px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
 .dropdownOption {

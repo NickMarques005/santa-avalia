@@ -60,16 +60,44 @@ $header-padding-x-tablet: 20px;
   color: #6b7280;
 }
 
-// tamanho reduzido pra headers secundários/aninhados (ex: sidebar de
-// configuração dentro de um FloatingPanel maior) — mantém o mesmo padding e
-// separador, só encolhe título/subtítulo pra dar menos ênfase visual.
 .size-sm {
   .title {
-    font-size: 17px;
+    font-size: 20px;
   }
 
   .subtitle {
     font-size: 13px;
+  }
+}
+
+.header.size-xs {
+  padding: 14px 18px 12px;
+  gap: 0.5rem;
+
+  .headerTop {
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  .titleRow {
+    gap: 0.6rem;
+
+    svg {
+      margin-top: 0.15rem;
+    }
+  }
+
+  .headerTitleContainer {
+    gap: 0.1rem;
+  }
+
+  .title {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .subtitle {
+    font-size: 12.5px;
   }
 }
 

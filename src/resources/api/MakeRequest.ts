@@ -13,6 +13,8 @@ export interface MakeRequestOptions<TData = unknown> {
   pathParams?: string;
   arrayFormat?: "repeat" | "comma";
   headers?: Record<string, string>;
+  // "omit" manda a requisição sem o cookie de sessão (a API pública responde como anônimo)
+  credentials?: RequestCredentials;
 }
 
 const makeHeaders = (token?: Token, extraHeaders?: Record<string, string>): HeadersInit => {
@@ -35,7 +37,8 @@ export const makeRequest = async <T = unknown>(
     queryParams,
     pathParams,
     arrayFormat = "repeat",
-    headers
+    headers,
+    credentials = "include",
   } = options;
 
   let url = pathParams
@@ -72,7 +75,7 @@ if (queryParams) {
   const res = await fetch(url, {
     method,
     headers: makeHeaders(token, headers),
-    credentials: "include",
+    credentials,
     body: method !== "GET" && data ? JSON.stringify(data) : undefined,
   });
 

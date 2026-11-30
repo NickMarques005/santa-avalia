@@ -27,7 +27,6 @@ export const eventFormBasicFieldsSchema = z.object({
   oneQuestionPerPage: z.boolean(),
   scoringMode: z.enum(["none", "enabled"]),
   requireManualFinalGrade: z.boolean(),
-  submissionMode: z.enum(["single", "singleWithRevision", "multiple"]),
 });
 
 export type EventFormBasicFieldsValues = z.infer<typeof eventFormBasicFieldsSchema>;
@@ -40,11 +39,10 @@ export const DEFAULT_EVENT_FORM_BASIC_FIELDS: EventFormBasicFieldsValues = {
   oneQuestionPerPage: false,
   scoringMode: "none",
   requireManualFinalGrade: false,
-  submissionMode: "singleWithRevision",
 };
 
-/** Aplica as preferências globais do usuário (cor de tema, layout, pontuação,
- * submissão) como default dos campos do painel "Novo formulário" — o
+/** Aplica as preferências globais do usuário (cor de tema, layout, pontuação)
+ * como default dos campos do painel "Novo formulário" — o
  * usuário ainda pode trocar por formulário, só muda o valor inicial. */
 export function buildDefaultEventFormBasicFields(
   personalSettings: FormGlobalSettings | null,
@@ -60,6 +58,5 @@ export function buildDefaultEventFormBasicFields(
     themeColor: globalSettings.defaultThemeColor ?? DEFAULT_EVENT_FORM_BASIC_FIELDS.themeColor,
     oneQuestionPerPage: globalSettings.defaultOneQuestionPerPage,
     scoringMode: globalSettings.defaultScoringMode,
-    submissionMode: globalSettings.defaultSubmissionMode,
   };
 }

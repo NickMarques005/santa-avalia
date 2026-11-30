@@ -1,0 +1,94 @@
+// Luz ambiente, não feixes: manchas grandes e muito desfocadas que respiram devagar sobre a base vinho.
+// Camadas, de baixo pra cima: base → cúpula → brilhos → grade → vinheta. Nada captura clique.
+.backdrop {
+  --agb-base-top: #1d0710;
+  --agb-base-bottom: #0b0305;
+  --agb-dome: rgba(214, 40, 66, 0.2);
+  --agb-warm: rgba(255, 111, 97, 0.16);
+  --agb-deep: rgba(150, 12, 38, 0.45);
+  --agb-grid-line: rgba(255, 214, 220, 0.03);
+  --agb-vignette: rgba(6, 1, 3, 0.92);
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  user-select: none;
+}
+
+.base {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--agb-base-top) 0%, var(--agb-base-bottom) 100%);
+}
+
+// Cúpula: luz difusa larga descendo do topo — dá profundidade sem desenhar feixes.
+.dome {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 55% at 50% -12%, var(--agb-dome) 0%, transparent 70%);
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+// Coral quente no alto à direita, atrás dos cards ao lado.
+.glowWarm {
+  top: -18%;
+  right: 6%;
+  width: 38%;
+  height: 70%;
+  background: var(--agb-warm);
+}
+
+// Carmim profundo embaixo à esquerda, atrás do mascote.
+.glowDeep {
+  bottom: -30%;
+  left: 4%;
+  width: 46%;
+  height: 80%;
+  background: var(--agb-deep);
+  animation-duration: 32s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(6%, 8%, 0) scale(1.12);
+  }
+}
+
+// Grade fina que esmaece rumo às bordas.
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--agb-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--agb-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000 20%, transparent 80%);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--agb-vignette) 0%, transparent 22%, transparent 78%, var(--agb-vignette) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    animation: none;
+  }
+}

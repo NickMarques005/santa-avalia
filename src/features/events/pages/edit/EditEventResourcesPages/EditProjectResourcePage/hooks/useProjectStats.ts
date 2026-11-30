@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
-import { ResourceAttentionItem } from "@/features/events/types/edit/resource/resource-overview.types";
 import {
   PROJECT_EVALUATED_STAT_CONFIG,
   PROJECT_STATS_CONFIG,
@@ -22,7 +21,7 @@ export interface ProjectStatResult {
 // "Avaliados" (Project.status === "evaluated").
 export const useProjectStats = (
   projects: EditProjectItem[],
-  attentionItems: ResourceAttentionItem[],
+  attentionCount: number,
   isEventClosed = false,
 ): ProjectStatResult[] => {
   return useMemo(() => {
@@ -30,7 +29,7 @@ export const useProjectStats = (
     const published = projects.filter((p) => p.isPublished).length;
     const scheduled = projects.filter((p) => p.isScheduled).length;
     const evaluated = projects.filter((p) => p.status === "evaluated").length;
-    const attention = attentionItems.length;
+    const attention = attentionCount;
 
     const valueByKey: Record<ProjectStatKey, number> = {
       total,
@@ -46,5 +45,5 @@ export const useProjectStats = (
       ...config,
       value: valueByKey[config.key],
     }));
-  }, [projects, attentionItems, isEventClosed]);
+  }, [projects, attentionCount, isEventClosed]);
 };

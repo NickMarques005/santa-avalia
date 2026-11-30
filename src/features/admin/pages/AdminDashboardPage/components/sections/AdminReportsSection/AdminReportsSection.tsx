@@ -5,6 +5,7 @@ import { MdArrowOutward } from "react-icons/md";
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
+import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import AdminReportInlineCard from "@/features/admin/components/_cards/AdminReportInlineCard";
 import { useListAdminReports } from "@/features/admin/services/reportManagement/useListAdminReports.api";
@@ -34,7 +35,9 @@ const AdminReportsSection: React.FC = () => {
         }}
         style={{ flex: "1 1 0%" }}
       >
-        {!isLoading && reports.length === 0 ? (
+        {isLoading ? (
+          <SkeletonCardList items={PREVIEW_COUNT} cardHeight="64px" />
+        ) : reports.length === 0 ? (
           <EmptyStateFallback
             icon={<LuFileText />}
             size="small"

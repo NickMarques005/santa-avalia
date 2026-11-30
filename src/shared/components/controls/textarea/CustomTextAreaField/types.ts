@@ -28,6 +28,7 @@ export interface CustomTextAreaFieldProps {
   // Style props (classNames)
   containerClassName?: string;
   labelClassName?: string;
+  requiredClassName?: string;
   textareaClassName?: string;
   footerClassName?: string;
   charCountClassName?: string;

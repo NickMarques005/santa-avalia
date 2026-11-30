@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import clsx from "clsx";
-import { LuGitBranch, LuPlus, LuTrash2 } from "react-icons/lu";
+import { LuCornerDownRight, LuGitBranch, LuPlus, LuTrash2 } from "react-icons/lu";
 import styles from "./SectionFlowEditor.module.scss";
 import { SectionFlowEditorProps } from "./types";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
@@ -59,9 +59,14 @@ const SectionFlowEditor: React.FC<SectionFlowEditorProps> = ({
 
   const issues = useMemo(() => {
     const name = `"${section?.title || `Seção ${sectionIndex + 1}`}"`;
-    return collectFormFlowIssues(sections)
-      .filter((issue) => issue.startsWith(`Seção ${name}:`))
-      .map((issue) => issue.slice(`Seção ${name}: `.length));
+    // Duas condições com o mesmo problema geram a mesma frase: mostra uma vez só.
+    return [
+      ...new Set(
+        collectFormFlowIssues(sections)
+          .filter((issue) => issue.startsWith(`Seção ${name}:`))
+          .map((issue) => issue.slice(`Seção ${name}: `.length)),
+      ),
+    ];
   }, [sections, section, sectionIndex]);
 
   if (!section) return null;
@@ -122,7 +127,7 @@ const SectionFlowEditor: React.FC<SectionFlowEditorProps> = ({
         <div key={index} className={styles.rule}>
           <div className={styles.ruleHeader}>
             <LuGitBranch size={15} />
-            <span>Se</span>
+            <span>Regra {index + 1}</span>
             <button
               type="button"
               className={styles.removeRule}
@@ -138,14 +143,18 @@ const SectionFlowEditor: React.FC<SectionFlowEditorProps> = ({
             group={rule.when}
             sources={sources}
             themeColor={themeColor}
-            matchPrefix="Se"
+            leadLabel="Se"
+            keepLastCondition
             onChange={(when) =>
               save({ rules: rules.map((r, i) => (i === index ? { ...r, when } : r)) })
             }
           />
 
           <div className={styles.thenRow}>
-            <span className={styles.label}>então</span>
+            <span className={styles.thenLabel}>
+              <LuCornerDownRight size={15} aria-hidden="true" />
+              então
+            </span>
             <SelectDropdown<string>
               options={actionOptions}
               selected={toValue(rule.then)}

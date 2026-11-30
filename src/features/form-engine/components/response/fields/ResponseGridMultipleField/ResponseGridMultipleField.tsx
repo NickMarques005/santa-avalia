@@ -53,7 +53,7 @@ const ResponseGridMultipleField: React.FC<ResponseGridMultipleFieldProps> = ({
               <div className={clsx(styles.gridCell, styles.gridRowLabel)}>
                 {row}
               </div>
-              {grid.cols.map((col, colIndex) => {
+              {grid.cols.map((_col, colIndex) => {
                 const cellId = `${rowIndex}-${colIndex}`;
                 const isChecked = gridValue[rowIndex] === cellId;
 

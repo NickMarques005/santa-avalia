@@ -8,18 +8,9 @@ import { CollaboratorStackProps } from "./types";
 
 const MAX_VISIBLE_AVATARS = 3;
 
-// Presença de página (nível 1, RDN de Colaboração §2/§3.4) — "Você e mais N
-// estão editando" na toolbar. Diferente do ObjectPresenceBadge (que mostra
-// quem está em CADA card), este resume "quem está editando algo agora, em
-// qualquer lugar da página" — e aparece tanto pra quem está editando quanto
-// pra quem só está visualizando (o próprio botão "Editar Sessões" não gate-ia
-// mais este componente).
-//
-// Só faz sentido mostrar isso quando há OUTRA pessoa presente/editando junto
-// — "Você está nesta página" sozinho é ruído (óbvio pra quem já está lá), não
-// sinal de colaboração. Por isso o componente inteiro some sempre que
-// `otherActors` está vazio, mesmo com isSelfActive=true; `isSelfActive` só
-// entra na composição do rótulo quando já há pelo menos +1 outro ator.
+// Presença de página: grupo compacto de avatares de quem mais está aqui agora. O texto ("Ana está
+// editando") fica só no tooltip/aria-label para não ocupar espaço na toolbar. Some quando não há
+// outra pessoa: "você está nesta página" sozinho é ruído.
 const CollaboratorStack: React.FC<CollaboratorStackProps> = ({
   otherActors,
   isSelfActive,
@@ -27,49 +18,35 @@ const CollaboratorStack: React.FC<CollaboratorStackProps> = ({
   className,
 }) => {
   const label = useMemo(() => {
-    if (isSelfActive) {
-      if (otherActors.length === 1) return `Você e ${otherActors[0].name} estão ${verb}`;
-      return `Você e mais ${otherActors.length} membros estão ${verb}`;
-    }
-    if (otherActors.length === 1) return `${otherActors[0].name} está ${verb}`;
-    return `${otherActors.length} membros estão ${verb}`;
+    const names = otherActors.map((actor) => actor.name);
+    const who = names.length === 1 ? `${names[0]} está` : `${names.slice(0, -1).join(", ")} e ${names.at(-1)} estão`;
+    return `${who} ${verb}${isSelfActive ? " com você" : ""}`;
   }, [otherActors, isSelfActive, verb]);
 
   if (otherActors.length === 0) return null;
 
   const visible = otherActors.slice(0, MAX_VISIBLE_AVATARS);
   const overflow = otherActors.length - visible.length;
-  const title = [...(isSelfActive ? ["Você"] : []), ...otherActors.map((actor) => actor.name)].join(
-    ", ",
-  );
 
   return (
-    <div className={clsx(styles.wrap, className)} title={title}>
-      <div className={styles.avatars}>
-        {visible.map((actor, index) => {
-          const color = getPresenceAvatarColor(actor.id);
-          return (
-            <span
-              key={actor.id}
-              className={styles.avatarPulse}
-              style={{ color, zIndex: visible.length - index }}
-            >
-              <AvatarWrap
-                src={actor.avatar}
-                alt={actor.name}
-                icon={FaRegUser}
-                shape="circle"
-                size={22}
-                color={color}
-                className={styles.avatar}
-              />
-            </span>
-          );
-        })}
-        {overflow > 0 && <span className={styles.overflow}>+{overflow}</span>}
-      </div>
-
-      <span className={styles.label}>{label}</span>
+    <div className={clsx(styles.wrap, className)} title={label} aria-label={label} role="status">
+      {visible.map((actor, index) => {
+        const color = getPresenceAvatarColor(actor.id);
+        return (
+          <span key={actor.id} className={styles.avatarPulse} style={{ color, zIndex: visible.length - index }}>
+            <AvatarWrap
+              src={actor.avatar}
+              alt={actor.name}
+              icon={FaRegUser}
+              shape="circle"
+              size={24}
+              color={color}
+              className={styles.avatar}
+            />
+          </span>
+        );
+      })}
+      {overflow > 0 && <span className={styles.overflow}>+{overflow}</span>}
     </div>
   );
 };

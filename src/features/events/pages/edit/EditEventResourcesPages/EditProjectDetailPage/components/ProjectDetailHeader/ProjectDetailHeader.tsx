@@ -1,5 +1,11 @@
 import React, { useMemo } from "react";
-import { LuEye, LuEyeOff, LuPencilLine, LuTrash2, LuCalendar } from "react-icons/lu";
+import {
+  LuEye,
+  LuEyeOff,
+  LuPencilLine,
+  LuTrash2,
+  LuCalendar,
+} from "react-icons/lu";
 import { FaRegFolderOpen } from "react-icons/fa6";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
@@ -64,7 +70,8 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
   const phaseBadge = getProjectPhaseBadge(project);
   const { currentEvent } = useCurrentEditEvent();
   // Evento em andamento: publicado não volta a rascunho — o botão some e o banner explica a retirada.
-  const isLiveLocked = project.isPublished && isEventLiveStatus(currentEvent?.event?.status);
+  const isLiveLocked =
+    project.isPublished && isEventLiveStatus(currentEvent?.event?.status);
   const publishDisabled = !project.isPublished && !canPublish;
 
   const eventId = currentEvent?.event?.id ?? null;
@@ -92,7 +99,10 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
       const resolved = resolveSessionDisplayFields(session, period);
       return {
         title: "Projeto agendado",
-        description: formatSessionScheduleLabel(session, resolved.location) as React.ReactNode,
+        description: formatSessionScheduleLabel(
+          session,
+          resolved.location,
+        ) as React.ReactNode,
       };
     }
 
@@ -117,7 +127,10 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
   // no banner abaixo da descrição; o backend recusa as mesmas ações.
   const archiveLockReason = getProjectLockReason(project, "archive");
   const deleteLockReason = getProjectLockReason(project, "delete");
-  const lockSummary = getProjectLockSummary(project, currentEvent?.event?.status);
+  const lockSummary = getProjectLockSummary(
+    project,
+    currentEvent?.event?.status,
+  );
 
   const baseDropdownActions = getProjectDetailActions({
     canEmergencyUnpublish: canEmergencyUnpublish && project.isPublished,
@@ -205,7 +218,8 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
         )}
 
         {publishDisabled && publishBlockedReason && (
-          <AlertMessage dismissible={false}
+          <AlertMessage
+            dismissible={false}
             variant="warning"
             title="Não é possível publicar este projeto"
             description={publishBlockedReason}
@@ -215,9 +229,14 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
         )}
 
         {lockSummary && (
-          <AlertMessage dismissible={false}
+          <AlertMessage
+            dismissible={false}
             variant="info"
-            title={isLiveLocked ? "Evento em andamento — projeto travado" : "Projeto publicado — configuração congelada"}
+            title={
+              isLiveLocked
+                ? "Evento em andamento — projeto travado"
+                : "Projeto publicado — configuração congelada"
+            }
             description={lockSummary}
             compact
             className={styles.lockAlert}
@@ -225,7 +244,8 @@ const ProjectDetailHeader: React.FC<ProjectDetailHeaderProps> = ({
         )}
 
         {scheduleMessage && (
-          <AlertMessage dismissible={false}
+          <AlertMessage
+            dismissible={false}
             variant="info"
             icon={LuCalendar}
             title={scheduleMessage.title}

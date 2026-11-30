@@ -38,6 +38,8 @@ export interface LiveEventProjectItem {
   // null = quem consulta não gerencia nem avalia este projeto: o andamento não é exibido (totais vêm zerados).
   evaluationState: LiveProjectEvaluationState | null;
   isAssignedToMe: boolean;
+  // Gestão: dá para marcar o projeto inteiro como "não compareceu" (nada respondido e algo ainda pendente).
+  canMarkNoShow?: boolean;
 }
 
 export interface LiveEventProjectSummary {
@@ -45,6 +47,7 @@ export interface LiveEventProjectSummary {
   completed: number;
   inProgress: number;
   pending: number;
+  open: number;
   unassigned: number;
 }
 
@@ -60,13 +63,21 @@ export interface LiveEventProjectFacets {
   sessions: LiveEventProjectSessionOption[];
 }
 
+// Os ids de sessão/projeto da URL já com nome — resolvidos no evento inteiro, então o pill do filtro tem rótulo mesmo
+// com a lista vazia ou fora do escopo. Id que não existe no evento não volta.
+export interface LiveFilterTargets {
+  sessions: LiveEventProjectSessionOption[];
+  projects: { id: string; name: string }[];
+}
+
 // Params prontos pra query de listagem (ver useLiveEventProjectControls).
 export interface LiveEventProjectsQuery {
   scope: LiveProjectScope;
   sort: LiveProjectSortType;
   search?: string;
   disciplineId?: string;
-  sessionId?: string;
+  sessionIds?: string[];
+  projectIds?: string[];
   state?: LiveProjectEvaluationState;
 }
 
@@ -77,4 +88,5 @@ export interface LiveEventProjectsPage {
   // refinados — assim o resumo não "encolhe" enquanto o usuário filtra.
   summary: LiveEventProjectSummary;
   facets: LiveEventProjectFacets;
+  targets: LiveFilterTargets;
 }

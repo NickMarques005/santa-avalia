@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./ManageEventsPage.module.scss";
-import AdminManageHeader from "@/features/admin/components/AdminManageHeader";
+import ManageHeader from "@/shared/components/composition/header/ManageHeader";
 import { FaCalendarDays } from "react-icons/fa6";
 import ManageEventsControls from "./components/ManageEventsControls";
 import AdminEventsViewRenderer from "@/features/admin/components/AdminEventsViewRenderer";
@@ -89,7 +89,7 @@ const ManageEventsPage: React.FC = () => {
     <>
       <ScreenFrame withBody={false}>
         <div className={styles.eventsContainer}>
-          <AdminManageHeader
+          <ManageHeader
             title="Gerenciar Eventos"
             subtitle="Gerencie e monitore todos os eventos da plataforma"
             icon={FaCalendarDays}

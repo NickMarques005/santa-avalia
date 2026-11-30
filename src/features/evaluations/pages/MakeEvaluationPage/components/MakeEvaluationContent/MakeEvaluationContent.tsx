@@ -40,8 +40,11 @@ const MakeEvaluationContent: React.FC = () => {
     () => ({
       ...baseFeatures,
       autoSaveDraft: baseFeatures.autoSaveDraft && !isLocked && !isRevising,
-      // Nota manual: o campo da nota mora no painel de confirmação — sem ele não há onde digitá-la.
-      confirmBeforeSubmit: baseFeatures.confirmBeforeSubmit || resolveGradeMode(bundle?.form.settings) === "manual",
+      // Nota manual e comentário geral moram no painel de confirmação — sem ele não há onde preenchê-los.
+      confirmBeforeSubmit:
+        baseFeatures.confirmBeforeSubmit ||
+        resolveGradeMode(bundle?.form.settings) === "manual" ||
+        bundle?.form.settings?.evaluation?.allowGeneralComment !== false,
     }),
     [baseFeatures, isLocked, isRevising, bundle?.form.settings],
   );

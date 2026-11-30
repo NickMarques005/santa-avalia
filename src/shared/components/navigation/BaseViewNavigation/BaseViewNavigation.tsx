@@ -15,25 +15,25 @@ const getAnimationVariants = (
 ): MotionVariantsShape => {
   const direction = isForward ? 1 : -1;
 
-  const baseSlide = {
+  const baseSlide: MotionVariantsShape = {
     initial: { x: 100 * direction, opacity: 0 },
     animate: { x: 0, opacity: 1 },
     exit: { x: -100 * direction, opacity: 0 },
     transition: { duration: 0.28, ease: "easeInOut" },
   };
-  const baseFade = {
+  const baseFade: MotionVariantsShape = {
     initial: { opacity: 0, scale: 0.99 },
     animate: { opacity: 1, scale: 1 },
     exit: { opacity: 0, scale: 0.99 },
     transition: { duration: 0.22, ease: "easeInOut" },
   };
-  const baseScale = {
+  const baseScale: MotionVariantsShape = {
     initial: { scale: 0.98, opacity: 0 },
     animate: { scale: 1, opacity: 1 },
     exit: { scale: 0.98, opacity: 0 },
     transition: { duration: 0.24, ease: "easeOut" },
   };
-  const baseStack = {
+  const baseStack: MotionVariantsShape = {
     initial: { x: 20 * direction, y: 12, scale: 0.995, opacity: 0 },
     animate: { x: 0, y: 0, scale: 1, opacity: 1 },
     exit: { x: -20 * direction, y: -12, scale: 0.995, opacity: 0 },

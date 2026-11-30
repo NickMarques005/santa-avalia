@@ -67,3 +67,19 @@
         justify-content: flex-start;
     }
 }
+
+.stacked {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+
+    .left,
+    .right {
+        max-width: 100%;
+    }
+
+    .right {
+        display: block;
+        width: 100%;
+    }
+}

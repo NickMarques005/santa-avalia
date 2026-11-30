@@ -16,7 +16,8 @@ Quem gerencia avaliações pode:
 - **Bloquear ou desbloquear** a edição do avaliador;
 - **Reabrir** uma avaliação enviada: ela volta a ser editável e a **nota some até o novo envio**;
 - **Marcar como "não compareceu"** quando o grupo não se apresentou;
-- **Descartar da consolidação** (com motivo opcional, visível só à organização) ou **restaurar**: a avaliação descartada sai da média, do ranking e dos destaques, mas não é apagada.
+- **Descartar da consolidação** (com motivo opcional, visível só à organização) ou **restaurar**: a avaliação descartada sai da média, do ranking e dos destaques, mas não é apagada. Ela continua na lista de avaliações do evento com o selo **Descartada**, e o motivo aparece nos resultados.
+  - **Restaurar** devolve a avaliação à nota **com as mesmas respostas**: não abre uma nova avaliação. Para o avaliador responder de novo, restaure e depois use **Reabrir**. Uma avaliação descartada não pode ser reaberta direto.
 
 Enquanto uma **revisão do formulário** estiver pausando as respostas, as avaliações desse formulário não podem ser desbloqueadas: elas voltam sozinhas quando a revisão é publicada ou descartada. Se você remover um bloqueio manual ou reabrir uma avaliação nesse período, ela continua pausada até o fim da revisão.
 

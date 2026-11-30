@@ -1,6 +1,6 @@
 import React from "react";
 import clsx from "clsx";
-import { TbAlertTriangle, TbCheck, TbLoader2 } from "react-icons/tb";
+import { TbAlertTriangle, TbCheck, TbLoader2, TbLockOpen } from "react-icons/tb";
 import { LuFolder } from "react-icons/lu";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import type {
@@ -14,6 +14,7 @@ const STATE_LABEL: Record<LiveSessionProjectState, string> = {
   completed: "Concluído",
   in_progress: "Em avaliação",
   pending: "Aguardando",
+  open: "Aberto · aguardando avaliador",
   unassigned: "Sem avaliador",
 };
 
@@ -21,6 +22,7 @@ const StateMark: React.FC<{ state: LiveSessionProjectState }> = ({ state }) => {
   if (state === "completed") return <TbCheck size={14} strokeWidth={3} />;
   if (state === "in_progress") return <TbLoader2 size={14} />;
   if (state === "unassigned") return <TbAlertTriangle size={14} />;
+  if (state === "open") return <TbLockOpen size={14} />;
   return null;
 };
 

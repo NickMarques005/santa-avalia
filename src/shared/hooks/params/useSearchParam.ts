@@ -1,5 +1,5 @@
 import { ParamMap, ParamSerializer, SetParamOptions } from "@/shared/types/params/search-params.types";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 
 /**
@@ -75,4 +75,37 @@ export function useSetSearchParams(options: SetParamOptions = {}) {
     },
     [mode, setSearchParams]
   );
+}
+
+/**
+ * Lista num search param repetido (`?id=a&id=b`), sem duplicatas. Lista vazia remove o param.
+ *
+ * @example
+ * const [sessionIds, setSessionIds] = useSearchParamList("sessionId");
+ * setSessionIds(sessionIds.filter((id) => id !== removed));
+ */
+export function useSearchParamList(key: string, options: SetParamOptions = {}): [string[], (next: string[]) => void] {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { mode = "replace" } = options;
+
+  // Referência estável enquanto o conteúdo não muda (entra em queryKey/deps).
+  const raw = searchParams.getAll(key).filter(Boolean).join("\n");
+  const values = useMemo(() => (raw ? [...new Set(raw.split("\n"))] : []), [raw]);
+
+  const setValues = useCallback(
+    (next: string[]) => {
+      setSearchParams(
+        (prev) => {
+          const updated = new URLSearchParams(prev);
+          updated.delete(key);
+          new Set(next).forEach((value) => updated.append(key, value));
+          return updated;
+        },
+        { replace: mode === "replace" }
+      );
+    },
+    [key, mode, setSearchParams]
+  );
+
+  return [values, setValues];
 }

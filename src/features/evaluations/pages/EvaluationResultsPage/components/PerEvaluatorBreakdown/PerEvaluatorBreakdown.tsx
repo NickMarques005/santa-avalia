@@ -3,6 +3,7 @@ import clsx from "clsx";
 import ExternalEvaluatorBadge from "@/features/external-evaluation/components/ExternalEvaluatorBadge";
 import {
   LuChevronRight,
+  LuCircleSlash,
   LuEye,
   LuEyeOff,
   LuRotateCcw,
@@ -65,10 +66,8 @@ const PerEvaluatorBreakdown: React.FC<PerEvaluatorBreakdownProps> = ({
             const filledStars = starsFromPercentage(entry.percentage);
 
             return (
-              <div
-                key={entry.evaluationId}
-                className={clsx(styles.row, isDiscarded && styles.rowDiscarded)}
-              >
+              <div key={entry.evaluationId} className={styles.row}>
+              <div className={clsx(styles.rowMain, isDiscarded && styles.rowDiscarded)}>
                 <div className={styles.identity}>
                   <div className={styles.avatar}>
                     <span>{getInitials(name)}</span>
@@ -109,11 +108,6 @@ const PerEvaluatorBreakdown: React.FC<PerEvaluatorBreakdownProps> = ({
                         <LuTriangleAlert size={11} />
                         {formatDeviationLabel(entry.deviation)} em relação à
                         média
-                      </span>
-                    )}
-                    {isDiscarded && (
-                      <span className={styles.discardedBadge} title={entry.discardReason ?? undefined}>
-                        Descartada{entry.discardReason ? `: ${entry.discardReason}` : ""}
                       </span>
                     )}
                   </div>
@@ -185,6 +179,16 @@ const PerEvaluatorBreakdown: React.FC<PerEvaluatorBreakdownProps> = ({
                     onClick={() => onToggleDiscard(entry, !isDiscarded)}
                   />}
                 </div>
+              </div>
+              {isDiscarded && (
+                <div className={styles.discardNote}>
+                  <LuCircleSlash size={14} aria-hidden="true" />
+                  <span className={styles.discardNoteText}>
+                    <span className={styles.discardNoteLabel}>Descartada da consolidação</span>
+                    {entry.discardReason ? ` — ${entry.discardReason}` : " (sem motivo informado)"}
+                  </span>
+                </div>
+              )}
               </div>
             );
           })}

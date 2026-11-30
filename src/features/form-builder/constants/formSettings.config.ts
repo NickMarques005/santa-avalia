@@ -5,7 +5,7 @@ import { formVisibilityOptions } from "@/features/form/constants/formVisibility.
 /**
  * Configuração completa de todas as seções do formulário
  */
-import { RiFileChartLine, RiGlobalLine, RiNotificationLine, RiSendPlaneLine, RiStarLine, RiUserLine } from "react-icons/ri";
+import { RiGlobalLine, RiStarLine, RiUserLine } from "react-icons/ri";
 export const FORM_SETTINGS_CONFIG: SettingSection[] = [{
   id: "visibility",
   title: "Visibilidade",
@@ -103,7 +103,7 @@ export const FORM_SETTINGS_CONFIG: SettingSection[] = [{
   }, {
     id: "max-score",
     title: "Nota máxima",
-    description: "Escala de pontuação do formulário (ex: 10, 100)",
+    description: "Escala da nota do formulário — calculada ou dada pelo avaliador (ex: 10, 100)",
     settingKey: "evaluation.maxScore",
     defaultValue: 10,
     controlType: "number",
@@ -128,9 +128,11 @@ export const FORM_SETTINGS_CONFIG: SettingSection[] = [{
     metaSettingKey: "evaluation.averageScore",
     // Limites, passo e valor inicial seguem a nota máxima (averageScoreRules.helper).
     metaMaxSettingKey: "evaluation.maxScore",
+    // Vale para qualquer nota: a calculada (pontuação) ou a digitada pelo avaliador (nota final manual).
     showWhen: {
       settingKey: "evaluation.scoringMode",
-      value: ["enabled"]
+      value: ["enabled"],
+      anyOf: [{ settingKey: "evaluation.requireManualFinalGrade", value: true }]
     }
   }, {
     id: "require-justification-below-average",
@@ -162,163 +164,42 @@ export const FORM_SETTINGS_CONFIG: SettingSection[] = [{
     defaultValue: true,
     controlType: "toggle"
   }]
-}, {
-  id: "submission",
-  title: "Submissão de Avaliações",
-  description: "Controle como as avaliações podem ser enviadas e editadas",
-  icon: RiSendPlaneLine,
-  options: [{
-    id: "submission-mode",
-    title: "Modo de submissão",
-    description: "Define se avaliações podem ser editadas após o envio",
-    settingKey: "submission.mode",
-    defaultValue: "singleWithRevision",
-    controlType: "select",
-    selectOptions: [{
-      value: "single",
-      label: "Única",
-      description: "Não pode editar depois"
-    }, {
-      value: "singleWithRevision",
-      label: "Única com revisão",
-      description: "Pode editar até o fim do evento"
-    }, {
-      value: "multiple",
-      label: "Múltiplas",
-      description: "Permite reavaliações"
-    }]
-  }, {
-    id: "allow-submission-after-event",
-    title: "Permitir envio após o fim do evento",
-    description: "Permite que avaliadores enviem avaliações mesmo após o evento terminar (não contará para nota do projeto)",
-    settingKey: "submission.allowSubmissionAfterEvent",
-    defaultValue: false,
-    controlType: "toggle"
-  }, {
-    id: "confirmation-message",
-    title: "Mensagem de confirmação",
-    description: "Mensagem personalizada exibida após o envio da avaliação",
-    settingKey: "submission.confirmationMessage",
-    defaultValue: "",
-    controlType: "message"
-  }]
-}, {
-  id: "reports",
-  title: "Relatórios e Consolidação",
-  description: "Configure como os resultados serão agregados e apresentados",
-  icon: RiFileChartLine,
-  options: [{
-    id: "include-comments",
-    title: "Incluir comentários",
-    description: "Exibe comentários e justificativas dos avaliadores nos relatórios",
-    settingKey: "reports.includeComments",
-    defaultValue: true,
-    controlType: "toggle"
-  }, {
-    id: "aggregation-method",
-    title: "Método de agregação",
-    description: "Como combinar notas quando há múltiplos avaliadores para o mesmo projeto",
-    settingKey: "reports.aggregationMethod",
-    defaultValue: "mean",
-    controlType: "select",
-    selectOptions: [{
-      value: "mean",
-      label: "Média aritmética",
-      description: "Soma dividida pela quantidade"
-    }, {
-      value: "median",
-      label: "Mediana",
-      description: "Valor do meio, ignora extremos"
-    }, {
-      value: "trimmedMean",
-      label: "Média aparada",
-      description: "Remove 10% maior/menor"
-    }, {
-      value: "weightedMean",
-      label: "Média ponderada",
-      description: "Avaliadores com pesos diferentes"
-    }]
-  }, {
-    id: "show-score-breakdown",
-    title: "Mostrar detalhamento por critério",
-    description: "Exibe pontuação separada por seção/critério no relatório",
-    settingKey: "reports.showScoreBreakdownByCriteria",
-    defaultValue: true,
-    controlType: "toggle"
-  }, {
-    id: "generate-comparative-charts",
-    title: "Gerar gráficos comparativos",
-    description: "Cria visualizações comparando projetos e avaliadores",
-    settingKey: "reports.generateComparativeCharts",
-    defaultValue: true,
-    controlType: "toggle"
-  }]
-}, {
-  id: "notifications",
-  title: "Notificações",
-  description: "Gerencie alertas sobre atividades de avaliação",
-  icon: RiNotificationLine,
-  options: [{
-    id: "notify-on-submission",
-    title: "Notificar ao receber avaliação",
-    description: "Envia notificação quando um avaliador submete o formulário",
-    settingKey: "notifications.notifyOnSubmission",
-    defaultValue: true,
-    controlType: "toggle"
-  }, {
-    id: "notify-on-below-average",
-    title: "Notificar em caso de nota abaixo da média",
-    description: "Alerta quando uma nota abaixo da média definida é atribuída",
-    settingKey: "notifications.notifyOnBelowAverage",
-    defaultValue: false,
-    controlType: "toggle",
-    showWhen: {
-      settingKey: "evaluation.setAverageScore",
-      value: true
-    }
-  }, {
-    id: "notification-channel",
-    title: "Canal de notificação",
-    description: "Como você deseja receber as notificações",
-    settingKey: "notifications.channel",
-    defaultValue: "inApp",
-    controlType: "select",
-    selectOptions: [{
-      value: "inApp",
-      label: "Apenas no aplicativo"
-    }, {
-      value: "email",
-      label: "Apenas por e-mail"
-    }, {
-      value: "both",
-      label: "Aplicativo e e-mail"
-    }]
-  }]
 }];
 
+type NestedObject = Record<string, unknown>;
+
 // Obter valor de uma configuração usando chave aninhada
-export function getNestedValue(obj: any, path: string): any {
-  return path.split(".").reduce((current, key) => current?.[key], obj);
+export function getNestedValue(obj: unknown, path: string): unknown {
+  return path.split(".").reduce<unknown>((current, key) => (current as NestedObject | undefined)?.[key], obj);
 }
 
 // Definir valor de uma configuração usando chave aninhada
-export function setNestedValue(obj: any, path: string, value: any): void {
+export function setNestedValue(obj: NestedObject, path: string, value: unknown): void {
   const keys = path.split(".");
   const lastKey = keys.pop()!;
-  const target = keys.reduce((current, key) => {
+  const target = keys.reduce<NestedObject>((current, key) => {
     if (!(key in current)) current[key] = {};
-    return current[key];
+    return current[key] as NestedObject;
   }, obj);
   target[lastKey] = value;
 }
 
-// Validar se configurações atendem às dependências
+const findOptionBySettingKey = (settingKey: string): SettingOption | undefined =>
+  FORM_SETTINGS_CONFIG.flatMap((section) => section.options).find(
+    (option) => option.settingKey === settingKey || option.metaSettingKey === settingKey,
+  );
+
+// Validar se configurações atendem às dependências. Em cascata: depender de uma opção que está escondida não conta
+// (ex.: "Exigir justificativa" depende de "Definir nota média", que some quando o formulário não tem nota).
 export function shouldShowOption(option: SettingOption, currentSettings: FormSettings): boolean {
   if (!option.showWhen) return true;
-  const matches = (settingKey: string, expectedValue: unknown) => {
+  const holds = (settingKey: string, expectedValue: unknown) => {
     const actualValue = getNestedValue(currentSettings, settingKey);
-    return Array.isArray(expectedValue) ? expectedValue.includes(actualValue) : actualValue === expectedValue;
+    const matches = Array.isArray(expectedValue) ? expectedValue.includes(actualValue) : actualValue === expectedValue;
+    if (!matches) return false;
+    const parent = findOptionBySettingKey(settingKey);
+    return !parent || parent === option || shouldShowOption(parent, currentSettings);
   };
-  if (matches(option.showWhen.settingKey, option.showWhen.value)) return true;
-  return (option.showWhen.anyOf ?? []).some((condition) => matches(condition.settingKey, condition.value));
+  if (holds(option.showWhen.settingKey, option.showWhen.value)) return true;
+  return (option.showWhen.anyOf ?? []).some((condition) => holds(condition.settingKey, condition.value));
 }

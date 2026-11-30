@@ -23,6 +23,7 @@ export const CompleteDocumentationPaths = {
   EVENTS_FORMS: `/${ROOT}/eventos/criacao/formularios`,
   EVENTS_SCHEDULING: `/${ROOT}/eventos/agendamento`,
   EVENTS_EVALUATIONS: `/${ROOT}/eventos/avaliacoes-evento`,
+  EVENTS_LIVE: `/${ROOT}/eventos/ao-vivo`,
   EVENTS_CLOSING: `/${ROOT}/eventos/encerramento`,
 
   // Projetos

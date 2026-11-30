@@ -2,8 +2,8 @@ import { FormSettings } from "@/features/form/types/form-settings.types";
 
 export interface BuilderSettingsContextValue {
   formSettings: FormSettings;
-  updateFormSetting: (settingKey: string, value: any) => void;
-  getFormSetting: (settingKey: string) => any;
+  updateFormSetting: (settingKey: string, value: unknown) => void;
+  getFormSetting: (settingKey: string) => unknown;
   resetFormSettings: () => void;
   isFormSettingEnabled: (settingKey: string) => boolean;
 }

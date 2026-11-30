@@ -36,6 +36,29 @@
   border-radius: 12px;
 }
 
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: #e22948;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  }
+
+  &:hover .name {
+    color: #e22948;
+  }
+
+  &:hover .avatarFallback {
+    color: #e22948;
+    background: #fde8ec;
+  }
+}
+
 .cardHeader {
   display: flex;
   align-items: center;
@@ -60,8 +83,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #e22948;
-  background: #fde8ec;
+  color: #64748b;
+  background: #f1f5f9;
 }
 
 .name {
@@ -72,7 +95,10 @@
   line-height: 1.25;
   color: #0f172a;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
 }
 
 .description {
@@ -100,6 +126,7 @@
     border-color 0.15s ease;
 
   &:hover {
+    background: #f9f1f4;
     color: #e22948;
     border-color: #e22948;
   }
@@ -111,8 +138,8 @@
 }
 
 .moreCount {
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 .arrow {

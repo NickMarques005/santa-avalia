@@ -18,7 +18,8 @@ interface PresentationFinishedPopupProps {
   onViewResults: () => void;
 }
 
-const { presentation_colorful_icon, illustrations } = images.presentation_images;
+const { presentation_colorful_icon } = images.presentation_images;
+const { resource_closed_illustration } = images.popup_images;
 
 // Ilustração no topo + selo (avatar da apresentação) no canto inferior direito; corpo alinhado à esquerda.
 const PresentationFinishedPopup: React.FC<PresentationFinishedPopupProps> = ({
@@ -53,15 +54,13 @@ const PresentationFinishedPopup: React.FC<PresentationFinishedPopupProps> = ({
       contentClassName={styles.panel}
     >
       <div className={styles.banner}>
-        {illustrations.presentation_finished_illustration && (
-          <img
-            src={illustrations.presentation_finished_illustration}
-            alt=""
-            aria-hidden="true"
-            className={styles.bannerImage}
-            draggable={false}
-          />
-        )}
+        <img
+          src={resource_closed_illustration}
+          alt=""
+          aria-hidden="true"
+          className={styles.bannerImage}
+          draggable={false}
+        />
         <IconToggleButton
           icon={LuX}
           iconSize={18}

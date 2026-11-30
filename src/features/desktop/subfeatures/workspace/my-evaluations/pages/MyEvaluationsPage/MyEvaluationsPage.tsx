@@ -1,3 +1,4 @@
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import React, { useEffect, useMemo, useState } from "react";
 import { useGetMyEvaluations } from "@/features/evaluations/services/useGetMyEvaluations.api";
 import useEvaluationNavigation from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
@@ -12,7 +13,7 @@ import MyEvaluationsHeader from "./components/MyEvaluationsHeader";
 import MyCurrentEvaluationsSection from "./components/MyCurrentEvaluationsSection";
 import { useGetMyEvaluationsSection } from "@/features/evaluations/services/useGetMyEvaluationsSection.api";
 
-const MY_EVALUATIONS_PAGE_SIZE = 20;
+const MY_EVALUATIONS_PAGE_SIZE = GRID_PAGE_SIZE;
 
 const MyEvaluationsPage: React.FC = () => {
   const feed = useGetMyEvaluations();
@@ -80,7 +81,10 @@ const MyEvaluationsPage: React.FC = () => {
   if (isLoadingSection) {
     return (
       <ScreenFrame header={<MyEvaluationsHeader />}>
-        <PageSkeleton sections={[200, 48]} content="list" />
+        <PageSkeleton
+          sections={[200, 48]}
+          content={<MyEvaluationsRenderer view={view} evaluations={[]} hasActiveFilters={false} isLoading currentPage={1} totalPages={1} onPageChange={() => {}} />}
+        />
       </ScreenFrame>
     );
   }

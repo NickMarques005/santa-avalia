@@ -28,6 +28,8 @@ export function usePublishManyEventForms() {
       queryClient.invalidateQueries({ queryKey: ["events", eventId, "forms"] });
       // formStatus vem embutido na listagem de vínculos (usada p/ liberar "Publicar" dos projetos).
       queryClient.invalidateQueries({ queryKey: ["events", eventId, "form-assignments"] });
+      // "Em atenção" dos projetos (form vinculado não publicado) vem do servidor
+      queryClient.invalidateQueries({ queryKey: ["events", eventId, "projects"] });
     },
   });
 }

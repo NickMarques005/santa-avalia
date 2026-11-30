@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import EditEventPageSkeleton from "@/features/events/components/EditEventPageSkeleton";
+import { useInitialLoading } from "@/shared/hooks/loading/useInitialLoading";
 import { useNavigate } from "react-router-dom";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import styles from "./EditProjectResourcePage.module.scss";
@@ -20,9 +22,9 @@ import { useProjectAttentionItems } from "./hooks/useProjectAttentionItems";
 import { useEventProjectActions } from "./hooks/useEventProjectActions";
 import { useEventProjectsPublishability } from "@/features/projects/hooks/useEventProjectsPublishability";
 import {
-  usePublishSelection,
-  type PublishSelectionEligibility,
-} from "@/features/events/hooks/usePublishSelection";
+  useEligibleSelection,
+  type SelectionEligibility,
+} from "@/shared/hooks/ui/selection/useEligibleSelection";
 import { useListEventProjects } from "@/features/projects/services/useListEventProjects.api";
 import { useListEventFormAssignments } from "@/features/form/services/form-assignment/useListEventFormAssignments.api";
 import { useEditEventProjectDetail } from "@/features/events/contexts/edit/EditEventProjectDetailContext";
@@ -35,7 +37,7 @@ import EventProjectResourceSection from "./components/EventProjectsSection";
 import { useGetEventActivities } from "@/features/activities/services/useGetEventActivities.api";
 import { RESOURCE_PAGE_ACTIVITY_MAX_VISIBLE } from "@/features/events/constants/resourceActivityVisibility.constants";
 import { computeProjectAttentionMessages } from "./helpers/computeProjectAttentionMessages.helper";
-import { GRID_VIEW_MAX_PAGE_SIZE } from "@/features/events/constants/resourcePagination.constants";
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import { getProjectSelectionLockReason } from "@/features/events/helpers/resourceLockReasons.helper";
 import { buildProjectFormLinksPath } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 
@@ -99,27 +101,20 @@ const EditProjectResourcePage: React.FC = () => {
     attentionFilterControls.selected,
   ]);
 
-  // Grid usa cards maiores que a tabela — trava o pageSize num teto menor
-  // ao trocar pra essa visualização (ver GRID_VIEW_MAX_PAGE_SIZE).
+  // No grid o pageSize é sempre GRID_PAGE_SIZE, pra fechar as linhas.
   const viewMode = viewToggleControls.selected ?? "list";
   useEffect(() => {
-    if (viewMode === "grid" && paginationModel.pageSize > GRID_VIEW_MAX_PAGE_SIZE) {
-      setPaginationModel((prev) => ({ ...prev, pageSize: GRID_VIEW_MAX_PAGE_SIZE, page: 0 }));
+    if (viewMode === "grid" && paginationModel.pageSize !== GRID_PAGE_SIZE) {
+      setPaginationModel((prev) => ({ ...prev, pageSize: GRID_PAGE_SIZE, page: 0 }));
     }
   }, [viewMode, paginationModel.pageSize]);
 
-  // "Em atenção" não é um filtro real no backend (sem endpoint de
-  // issue/diagnóstico, ver computeProjectAttentionMessages.helper.ts) —
-  // quando ativo, busca um recorte maior (mesmo teto de 100 já usado pra
-  // stats/checklist) já filtrado por search/status/disciplina/sort, e
-  // filtra + pagina client-side em cima dele. Pedido de endpoint real no
-  // texto pro backend.
-  const isAttentionFilterActive = attentionFilterControls.selected === "attention";
-
+  // "Em atenção" é filtro do backend (needsAttention) — pagina no servidor como os demais
   const projectsQuery = useListEventProjects({
     eventId,
-    page: isAttentionFilterActive ? 1 : paginationModel.page + 1,
-    limit: isAttentionFilterActive ? 100 : paginationModel.pageSize,
+    page: paginationModel.page + 1,
+    limit: paginationModel.pageSize,
+    needsAttention: attentionFilterControls.selected === "attention",
     search: searchControls.debouncedSearch,
     isPublished:
       publishFilterControls.selected === "all"
@@ -136,7 +131,7 @@ const EditProjectResourcePage: React.FC = () => {
   // publicação em lote usam o mesmo resultado. Antes só olhava `formCount` (nunca preenchido).
   const { isReady: isPublishabilityReady, getReadiness } = useEventProjectsPublishability(eventId);
 
-  const fetchedItems = useMemo(
+  const items = useMemo(
     () =>
       (projectsQuery.data?.data ?? []).map((project) => ({
         ...project,
@@ -146,20 +141,7 @@ const EditProjectResourcePage: React.FC = () => {
     [projectsQuery.data, getReadiness],
   );
 
-  const attentionFilteredItems = useMemo(
-    () => fetchedItems.filter((project) => project.attentionMessages.length > 0),
-    [fetchedItems],
-  );
-
-  const items = useMemo(() => {
-    if (!isAttentionFilterActive) return fetchedItems;
-    const start = paginationModel.page * paginationModel.pageSize;
-    return attentionFilteredItems.slice(start, start + paginationModel.pageSize);
-  }, [isAttentionFilterActive, fetchedItems, attentionFilteredItems, paginationModel]);
-
-  const total = isAttentionFilterActive
-    ? attentionFilteredItems.length
-    : projectsQuery.data?.total ?? 0;
+  const total = projectsQuery.data?.total ?? 0;
 
   // Sem filtro de isPublished na API (só status/ProjectStatus) — stats/
   // checklist precisam de um recorte mais amplo que a página atual pra não
@@ -199,18 +181,17 @@ const EditProjectResourcePage: React.FC = () => {
 
   // Só projetos aptos entram na seleção de publicação (o backend revalida cada um ao publicar).
   const getPublishEligibility = useCallback(
-    (project: EditProjectItem): PublishSelectionEligibility => {
-      if (project.isPublished) return { canPublish: false, reason: "Este projeto já está publicado." };
+    (project: EditProjectItem): SelectionEligibility => {
+      if (project.isPublished) return { eligible: false, reason: "Este projeto já está publicado." };
       if (!isPublishabilityReady) {
-        return { canPublish: false, reason: "Verificando os requisitos de publicação…" };
+        return { eligible: false, reason: "Verificando os requisitos de publicação…" };
       }
-      return (
-        project.publishReadiness ?? { canPublish: false, reason: "Não foi possível verificar os requisitos." }
-      );
+      if (!project.publishReadiness) return { eligible: false, reason: "Não foi possível verificar os requisitos." };
+      return { eligible: project.publishReadiness.canPublish, reason: project.publishReadiness.reason };
     },
     [isPublishabilityReady],
   );
-  const publishSelection = usePublishSelection(items, getPublishEligibility);
+  const publishSelection = useEligibleSelection(items, getPublishEligibility);
   const isPublishMode = canManageResources && publishSelection.isActive;
 
   const handleEnterPublishMode = useCallback(() => {
@@ -229,7 +210,7 @@ const EditProjectResourcePage: React.FC = () => {
   const getPublishSelectionDisabledReason = useCallback(
     (project: EditProjectItem) => {
       const eligibility = getPublishEligibility(project);
-      return eligibility.canPublish ? undefined : (eligibility.reason ?? "Este projeto não pode ser publicado.");
+      return eligibility.eligible ? undefined : (eligibility.reason ?? "Este projeto não pode ser publicado.");
     },
     [getPublishEligibility],
   );
@@ -340,8 +321,11 @@ const EditProjectResourcePage: React.FC = () => {
     ],
   );
 
-  const { items: attentionItems } = useProjectAttentionItems(eventId);
-  const stats = useProjectStats(statsItems, attentionItems, isEventClosedStatus(currentEvent?.event?.status));
+  const { items: attentionItems, total: attentionTotal } = useProjectAttentionItems(eventId);
+  const stats = useProjectStats(statsItems, attentionTotal, isEventClosedStatus(currentEvent?.event?.status));
+
+  // Os stats do topo dependem desta query: a página espera a primeira resposta para não montar vazia
+  if (useInitialLoading(statsQuery)) return <EditEventPageSkeleton />;
 
   return (
     <SectionGrid columns={outerColumns} gap="md">
@@ -378,7 +362,7 @@ const EditProjectResourcePage: React.FC = () => {
                     isActive: isPublishMode,
                     selectedCount: publishSelection.selectedItems.length,
                     selectableCount: publishSelection.selectableCount,
-                    isPublishing: isMutating,
+                    isRunning: isMutating,
                     onEnter: handleEnterPublishMode,
                     onConfirm: handlePublishSelected,
                     onCancel: publishSelection.exit,

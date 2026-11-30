@@ -1,0 +1,128 @@
+@use "../../../../styles/landing" as *;
+
+$row-gap: 20px;
+
+// Fade nas bordas e miolo apagado atrás do título/mascote
+$marquee-mask: linear-gradient(
+  90deg,
+  transparent 0%,
+  #000 9%,
+  #000 28%,
+  rgba(0, 0, 0, 0.32) 41%,
+  rgba(0, 0, 0, 0.32) 59%,
+  #000 72%,
+  #000 91%,
+  transparent 100%
+);
+
+// Centralizado e limitado a 2000px: em telas largas o conjunto de 8 cards
+// (~2400px) ainda cobre a fileira inteira e o fade lateral fica nas bordas dele
+.marquee {
+  position: absolute;
+  inset: 0;
+  max-width: $landing-cta-stage-max;
+  margin-inline: auto;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: $row-gap;
+  // Fileiras um pouco abaixo do centro: a de cima não cobre a superfície
+  padding-top: 5%;
+  perspective: 1400px;
+  -webkit-mask-image: $marquee-mask;
+  mask-image: $marquee-mask;
+  opacity: 0;
+  transition: opacity 0.9s ease-out;
+
+  &[data-ready="true"] {
+    opacity: 1;
+  }
+
+  @media (max-width: 767.98px) {
+    gap: 14px;
+  }
+}
+
+// Fileira em perspectiva; mais funda = mais escura, mais transparente e mais
+// desfocada. Blur no wrapper (uma camada por fileira, não por card)
+.row {
+  --row-opacity: 0.7;
+  --row-blur: 1px;
+  --row-brightness: 0.78;
+  --row-depth: -120px;
+  --row-duration: 70s;
+
+  width: 116%;
+  margin-left: -8%;
+  transform: translateZ(var(--row-depth)) rotateX(8deg) rotateZ(-2deg);
+  opacity: var(--row-opacity);
+  filter: blur(var(--row-blur)) brightness(var(--row-brightness));
+
+  &[data-row="1"] {
+    --row-opacity: 0.58;
+    --row-blur: 1.6px;
+    --row-brightness: 0.68;
+    --row-depth: -170px;
+    --row-duration: 85s;
+  }
+
+  &[data-row="2"] {
+    --row-opacity: 0.48;
+    --row-blur: 2.2px;
+    --row-brightness: 0.6;
+    --row-depth: -220px;
+    --row-duration: 78s;
+  }
+
+  // Sem hover (toque) o blur sai: só o escurecimento fica
+  @media (hover: none) {
+    filter: brightness(var(--row-brightness));
+  }
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee var(--row-duration) linear infinite;
+
+  &[data-direction="right"] {
+    animation-direction: reverse;
+  }
+}
+
+.group {
+  display: flex;
+  gap: $row-gap;
+  padding-right: $row-gap;
+
+  @media (max-width: 767.98px) {
+    gap: 14px;
+    padding-right: 14px;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+// Pausa no hover da fileira, com foco por teclado, fora da tela e no playground congelado
+.row:hover .track,
+.marquee:focus-within .track,
+[data-inview="false"] .track,
+[data-frozen="true"] .track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

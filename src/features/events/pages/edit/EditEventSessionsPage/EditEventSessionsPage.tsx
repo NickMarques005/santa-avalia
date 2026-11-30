@@ -1,9 +1,15 @@
 import React, { useEffect, useMemo, useState } from "react";
 import clsx from "clsx";
-import { LuCalendarDays, LuCircleCheck, LuClock, LuPlay, LuTrash2 } from "react-icons/lu";
+import {
+  LuCalendarDays,
+  LuCircleCheck,
+  LuClock,
+  LuPlay,
+  LuTrash2,
+} from "react-icons/lu";
 import pageStyles from "../EditEventPages.module.scss";
 import styles from "./EditEventSessionsPage.module.scss";
-import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
+import EditEventPageSkeleton from "@/features/events/components/EditEventPageSkeleton";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import AlertMessage from "@/shared/components/feedback/message/AlertMessage";
 import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
@@ -129,12 +135,17 @@ const EditEventSessionsPage: React.FC = () => {
   // meio da paginação seria confusa (ver hooks/useSessionsFilterControls.ts).
   useEffect(() => {
     setPage(1);
-  }, [searchControls.debouncedSearch, statusFilterControls.selected, onlyOutdated]);
+  }, [
+    searchControls.debouncedSearch,
+    statusFilterControls.selected,
+    onlyOutdated,
+  ]);
 
   // Resolveu a última desatualizada (sincronizou/removeu) com o filtro ligado:
   // volta para a lista completa em vez de deixar uma tela vazia.
   useEffect(() => {
-    if (onlyOutdated && hasSessionCounts && outdatedCount === 0) setOnlyOutdated(false);
+    if (onlyOutdated && hasSessionCounts && outdatedCount === 0)
+      setOnlyOutdated(false);
   }, [onlyOutdated, hasSessionCounts, outdatedCount]);
 
   useEffect(() => {
@@ -184,7 +195,9 @@ const EditEventSessionsPage: React.FC = () => {
       // acontecer: item real sempre vence, fantasma correspondente é
       // descartado.
       const existingIds = new Set(existing.map((a) => a.assignmentId));
-      const dedupedPending = pendingItems.filter((item) => !existingIds.has(item.assignmentId));
+      const dedupedPending = pendingItems.filter(
+        (item) => !existingIds.has(item.assignmentId),
+      );
       merged.set(sessionId, [...existing, ...dedupedPending]);
     }
     return merged;
@@ -204,7 +217,10 @@ const EditEventSessionsPage: React.FC = () => {
   // mesmo projeto também tenha formulários designados não são afetadas.
   // Confirmação obrigatória (ação em lote, destrutiva) — a descrição
   // destaca o nome da sessão pra deixar claro que só ELA é afetada.
-  const handleRemoveProjectFromSession = async (sessionId: string, projectId: string) => {
+  const handleRemoveProjectFromSession = async (
+    sessionId: string,
+    projectId: string,
+  ) => {
     const items = (assignmentsBySession.get(sessionId) ?? []).filter(
       (item) => item.projectId === projectId,
     );
@@ -212,23 +228,29 @@ const EditEventSessionsPage: React.FC = () => {
 
     const session = sessions.find((s) => s.id === sessionId);
     const sessionTitle =
-      (session && resolveSessionDisplayFields(session, period).title) || "Sessão sem nome";
+      (session && resolveSessionDisplayFields(session, period).title) ||
+      "Sessão sem nome";
     const projectName = items[0].projectName;
 
     await confirmAndRun(
       async () => {
         await Promise.all(
-          items.map((item) => unassignFormAssignment(sessionId, item.assignmentId)),
+          items.map((item) =>
+            unassignFormAssignment(sessionId, item.assignmentId),
+          ),
         );
       },
       {
         title: "Remover formulários desta sessão?",
         description: (
           <>
-            Isso vai remover {items.length === 1 ? "o formulário" : `os ${items.length} formulários`}{" "}
+            Isso vai remover{" "}
+            {items.length === 1
+              ? "o formulário"
+              : `os ${items.length} formulários`}{" "}
             do projeto <strong>{projectName}</strong> designados apenas à sessão{" "}
-            <strong>{sessionTitle}</strong>. Formulários deste projeto em outras sessões não serão
-            afetados.
+            <strong>{sessionTitle}</strong>. Formulários deste projeto em outras
+            sessões não serão afetados.
           </>
         ),
         danger: true,
@@ -239,13 +261,7 @@ const EditEventSessionsPage: React.FC = () => {
     );
   };
 
-  if (isLoading) {
-    return (
-      <div className={styles.loaderWrap}>
-        <BaseLoader color={"#666"} size={24} />
-      </div>
-    );
-  }
+  if (isLoading) return <EditEventPageSkeleton />;
 
   if (error) {
     // Só exibimos error.message quando é um erro de API conhecido
@@ -264,7 +280,8 @@ const EditEventSessionsPage: React.FC = () => {
 
     return (
       <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>
-        <AlertMessage dismissible={false}
+        <AlertMessage
+          dismissible={false}
           variant="danger"
           title="Não foi possível carregar as sessões"
           description={
@@ -279,155 +296,161 @@ const EditEventSessionsPage: React.FC = () => {
 
   return (
     <SessionsEditingPresenceProvider eventId={eventId}>
-    <AssignToSessionPanelProvider
-      sessions={sessions}
-      period={period}
-      onAssign={moveFormAssignmentsToSession}
-    >
-    <SessionTransferProvider
-      eventId={eventId}
-      period={period}
-      assignmentsBySession={assignmentsBySession}
-    >
-      <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>
-        <div className={styles.infoWrapper}>
-          <div className={styles.topContent}>
-            <EditEventSessionsPageHeader
-              onOpenSchedule={() => setScheduleOpen(true)}
-            />
-            <StatCardGrid>
-              <StatCard
-                icon={LuCalendarDays}
-                value={totalSessions}
-                label="Total de sessões"
-                accentColor="#ef2828"
-              />
-              <StatCard
-                icon={LuPlay}
-                value={statusCounts.ongoing}
-                label="Em andamento"
-                subLabel="Nesta página"
-                accentColor="#10b981"
-              />
-              <StatCard
-                icon={LuClock}
-                value={statusCounts.upcoming}
-                label="Futuras"
-                subLabel="Nesta página"
-                accentColor="#6366f1"
-              />
-              <StatCard
-                icon={LuCircleCheck}
-                value={statusCounts.ended}
-                label="Encerradas"
-                subLabel="Nesta página"
-                accentColor="#64748b"
-              />
-            </StatCardGrid>
-
-            {isClosed ? (
-              <InfoMessage dismissible={false}
-                title={`Evento ${endedLabel}`}
-                description="As sessões ficam somente para consulta depois do fim do evento: nome, vínculos e horários não podem mais ser alterados, e o status de cada sessão é Encerrada."
-              />
-            ) : (
-              isStarted && (
-                <InfoMessage dismissible={false}
-                  title="Evento em andamento"
-                  description="Os vínculos entre sessões, projetos e formulários estão travados desde o início do evento. Nome, descrição e local de cada sessão ainda podem ser editados."
+      <AssignToSessionPanelProvider
+        sessions={sessions}
+        period={period}
+        onAssign={moveFormAssignmentsToSession}
+      >
+        <SessionTransferProvider
+          eventId={eventId}
+          period={period}
+          assignmentsBySession={assignmentsBySession}
+        >
+          <div
+            className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}
+          >
+            <div className={styles.infoWrapper}>
+              <div className={styles.topContent}>
+                <EditEventSessionsPageHeader
+                  onOpenSchedule={() => setScheduleOpen(true)}
                 />
-              )
-            )}
+                <StatCardGrid>
+                  <StatCard
+                    icon={LuCalendarDays}
+                    value={totalSessions}
+                    label="Total de sessões"
+                    accentColor="#ef2828"
+                  />
+                  <StatCard
+                    icon={LuPlay}
+                    value={statusCounts.ongoing}
+                    label="Em andamento"
+                    subLabel="Nesta página"
+                    accentColor="#10b981"
+                  />
+                  <StatCard
+                    icon={LuClock}
+                    value={statusCounts.upcoming}
+                    label="Futuras"
+                    subLabel="Nesta página"
+                    accentColor="#6366f1"
+                  />
+                  <StatCard
+                    icon={LuCircleCheck}
+                    value={statusCounts.ended}
+                    label="Encerradas"
+                    subLabel="Nesta página"
+                    accentColor="#64748b"
+                  />
+                </StatCardGrid>
 
-            <SessionsAlertBanners
-              emptySessionsCount={emptySessionsCount}
-              unassignedCount={unassignedAssignments.length}
-              sessionMode={sessionMode}
-              outdatedCount={outdatedCount}
-              isShowingOutdatedOnly={onlyOutdated}
-              onToggleOutdatedOnly={() => setOnlyOutdated((prev) => !prev)}
-            />
+                {isClosed ? (
+                  <InfoMessage
+                    dismissible={false}
+                    title={`Evento ${endedLabel}`}
+                    description="As sessões ficam somente para consulta depois do fim do evento: nome, vínculos e horários não podem mais ser alterados, e o status de cada sessão é Encerrada."
+                  />
+                ) : (
+                  isStarted && (
+                    <InfoMessage
+                      dismissible={false}
+                      title="Evento em andamento"
+                      description="Os vínculos entre sessões, projetos e formulários estão travados desde o início do evento. Nome, descrição e local de cada sessão ainda podem ser editados."
+                    />
+                  )
+                )}
 
-            <EditEventSessionControls
-              searchControls={searchControls}
-              statusFilterControls={statusFilterControls}
-              resultCount={filteredSessions.length}
-              totalCount={sessions.length}
-              isFilterActive={isFilterActive}
-            />
+                <SessionsAlertBanners
+                  emptySessionsCount={emptySessionsCount}
+                  unassignedCount={unassignedAssignments.length}
+                  sessionMode={sessionMode}
+                  outdatedCount={outdatedCount}
+                  isShowingOutdatedOnly={onlyOutdated}
+                  onToggleOutdatedOnly={() => setOnlyOutdated((prev) => !prev)}
+                />
 
-            <SessionsToolbar
-              isEditMode={isEditMode}
-              structureLocked={isStarted}
-              onToggleEditMode={handleToggleEditMode}
-              onOpenSidebar={() => setSidebarOpen(true)}
-              onOpenSettings={openSettings}
-            />
+                <EditEventSessionControls
+                  searchControls={searchControls}
+                  statusFilterControls={statusFilterControls}
+                  resultCount={filteredSessions.length}
+                  totalCount={sessions.length}
+                  isFilterActive={isFilterActive}
+                />
 
-            <BaseDivider margin="0" />
-          </div>
-
-          <div className={styles.listArea}>
-            {totalSessions === 0 ? (
-              <EmptyStateFallback
-                illustrationSrc={
-                  images.state_images.illustrations.large_no_event_secondary
-                }
-                title="Nenhuma sessão ainda"
-                description="Sessões são geradas automaticamente a partir do período do evento. Use “Editar Horários do Evento” para configurar os horários e gerar as sessões aqui."
-              />
-            ) : filteredSessions.length === 0 ? (
-              <EmptyStateFallback
-                illustrationSrc={
-                  images.state_images.illustrations.large_not_found
-                }
-                title="Nenhuma sessão corresponde à busca"
-                description="Os resultados são limitados à página atual. Tente limpar a busca ou o filtro de status."
-              />
-            ) : (
-              <>
-                <SessionsList
-                  sessions={filteredSessions}
-                  assignments={assignments}
-                  assignmentsBySession={assignmentsBySessionForDisplay}
-                  projectGroups={projectGroups}
-                  period={period}
-                  now={now}
-                  eventStatus={eventStatus}
-                  onMove={moveFormAssignmentsToSession}
-                  onUnassign={unassignFormAssignment}
-                  onRemoveAll={handleRemoveAllFromSession}
-                  onRemoveProjectFromSession={handleRemoveProjectFromSession}
-                  onUpdateSession={updateSession}
-                  isRemovingAll={isMoving}
-                  isRemovingProjectFromSession={isUnassigning}
-                  isUpdatingSession={isUpdatingSession}
+                <SessionsToolbar
                   isEditMode={isEditMode}
                   structureLocked={isStarted}
-                  sidebarOpen={sidebarOpen}
-                  onCloseSidebar={() => setSidebarOpen(false)}
+                  onToggleEditMode={handleToggleEditMode}
+                  onOpenSidebar={() => setSidebarOpen(true)}
+                  onOpenSettings={openSettings}
                 />
 
-                <Pagination
-                  currentPage={sessionsPagination.page}
-                  totalPages={sessionsPagination.totalPages}
-                  onPageChange={setPage}
-                  className={styles.pagination}
-                />
-              </>
-            )}
+                <BaseDivider margin="0" />
+              </div>
+
+              <div className={styles.listArea}>
+                {totalSessions === 0 ? (
+                  <EmptyStateFallback
+                    illustrationSrc={
+                      images.state_images.illustrations.large_no_event_secondary
+                    }
+                    title="Nenhuma sessão ainda"
+                    description="Sessões são geradas automaticamente a partir do período do evento. Use “Editar Horários do Evento” para configurar os horários e gerar as sessões aqui."
+                  />
+                ) : filteredSessions.length === 0 ? (
+                  <EmptyStateFallback
+                    illustrationSrc={
+                      images.state_images.illustrations.large_not_found
+                    }
+                    title="Nenhuma sessão corresponde à busca"
+                    description="Os resultados são limitados à página atual. Tente limpar a busca ou o filtro de status."
+                  />
+                ) : (
+                  <>
+                    <SessionsList
+                      sessions={filteredSessions}
+                      assignments={assignments}
+                      assignmentsBySession={assignmentsBySessionForDisplay}
+                      projectGroups={projectGroups}
+                      period={period}
+                      now={now}
+                      eventStatus={eventStatus}
+                      onMove={moveFormAssignmentsToSession}
+                      onUnassign={unassignFormAssignment}
+                      onRemoveAll={handleRemoveAllFromSession}
+                      onRemoveProjectFromSession={
+                        handleRemoveProjectFromSession
+                      }
+                      onUpdateSession={updateSession}
+                      isRemovingAll={isMoving}
+                      isRemovingProjectFromSession={isUnassigning}
+                      isUpdatingSession={isUpdatingSession}
+                      isEditMode={isEditMode}
+                      structureLocked={isStarted}
+                      sidebarOpen={sidebarOpen}
+                      onCloseSidebar={() => setSidebarOpen(false)}
+                    />
+
+                    <Pagination
+                      currentPage={sessionsPagination.page}
+                      totalPages={sessionsPagination.totalPages}
+                      onPageChange={setPage}
+                      className={styles.pagination}
+                    />
+                  </>
+                )}
+              </div>
+            </div>
+
+            <ConfirmationFloatingPanel {...confirmationProps} />
+
+            <EventScheduleFloatingPanel
+              isOpen={scheduleOpen}
+              onClose={() => setScheduleOpen(false)}
+            />
           </div>
-        </div>
-
-        <ConfirmationFloatingPanel {...confirmationProps} />
-
-        <EventScheduleFloatingPanel
-          isOpen={scheduleOpen}
-          onClose={() => setScheduleOpen(false)}
-        />
-      </div>
-    </SessionTransferProvider>
-    </AssignToSessionPanelProvider>
+        </SessionTransferProvider>
+      </AssignToSessionPanelProvider>
     </SessionsEditingPresenceProvider>
   );
 };

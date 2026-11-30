@@ -1,9 +1,10 @@
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import { useEffect } from "react";
 import { usePagination } from "@/shared/hooks/pagination/usePagination";
 import { useAdminEventManagementService } from "@/features/admin/hooks/useAdminEventManagementService";
 import { useAdminEventFilters } from "./useAdminEventFilters";
 
-export const PAGE_SIZE = 12;
+export const PAGE_SIZE = GRID_PAGE_SIZE;
 
 export const useAdminEventBehavior = () => {
   const filters = useAdminEventFilters();

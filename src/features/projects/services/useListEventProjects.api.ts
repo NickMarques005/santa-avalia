@@ -5,6 +5,11 @@ import type { PaginatedResult } from "@/shared/types/api/pagination.types";
 import type { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
 import type { ProjectSortValue } from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectResourcePage/hooks/useEventProjectControls";
 
+// Total de projetos em atenção do evento (independe dos filtros)
+export interface EventProjectsMeta {
+  counts?: { attention: number };
+}
+
 export interface UseListEventProjectsParams {
   eventId: string | null;
   page?: number;
@@ -23,6 +28,8 @@ export interface UseListEventProjectsParams {
   // progress/RDN-3E-form-linked-projects-endpoint.md §3, ainda não
   // implementado no servidor.
   ids?: string[];
+  // "Em atenção" — filtro real do backend (sem vínculo, form vinculado não publicado, restrito sem avaliador)
+  needsAttention?: boolean;
   enabled?: boolean;
 }
 
@@ -40,8 +47,9 @@ export function useListEventProjects({
   disciplineId,
   sort,
   ids,
+  needsAttention,
   enabled = true,
-}: UseListEventProjectsParams): UseQueryResult<PaginatedResult<EditProjectItem>, Error> {
+}: UseListEventProjectsParams): UseQueryResult<PaginatedResult<EditProjectItem, EventProjectsMeta>, Error> {
   const idsKey = ids && ids.length > 0 ? [...ids].sort().join(",") : null;
   const key = [
     "events",
@@ -56,13 +64,14 @@ export function useListEventProjects({
       disciplineId: disciplineId ?? null,
       sort: sort ?? null,
       ids: idsKey,
+      needsAttention: needsAttention ?? null,
     },
   ] as const;
 
-  return useQuery<PaginatedResult<EditProjectItem>, Error>({
+  return useQuery<PaginatedResult<EditProjectItem, EventProjectsMeta>, Error>({
     queryKey: key,
     queryFn: () =>
-      fetchPagination<EditProjectItem>({
+      fetchPagination<EditProjectItem, EventProjectsMeta>({
         endpoint: PROJECT_ENDPOINTS.LIST(eventId ?? ""),
         query: {
           page,
@@ -73,6 +82,7 @@ export function useListEventProjects({
           disciplineId: disciplineId && disciplineId !== "all" ? disciplineId : undefined,
           sort,
           ids: idsKey || undefined,
+          needsAttention: needsAttention || undefined,
         },
       }),
     placeholderData: keepPreviousData,

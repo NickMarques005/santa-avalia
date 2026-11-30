@@ -1,6 +1,6 @@
 import {
-  BuilderGridCheckboxConfig,
+  BuilderCheckboxGridConfig,
   BuilderFieldBaseProps,
 } from "@/features/form-builder/types/builder-config.types";
 
-export type GridCheckboxBuilderFieldProps = BuilderFieldBaseProps<BuilderGridCheckboxConfig>;
+export type GridCheckboxBuilderFieldProps = BuilderFieldBaseProps<BuilderCheckboxGridConfig>;

@@ -8,7 +8,6 @@ import {
 import UserNavigationContainer from "../../UserNavigationContainer";
 import GlobalSearchButton from "@/features/search/components/GlobalSearchButton";
 import WrapperLogoApp from "../../../primitives/logo/WrapperLogoApp";
-import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import { appHeaderToggleItems } from "@/shared/constants/controls/toggle/app-header.toggles";
 import { LuMenu } from "react-icons/lu";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
@@ -22,7 +21,6 @@ const MobileAppHeader: React.FC<MobileAppHeaderProps> = ({
   headerBadges,
 }) => {
   const headerSizes = useHeaderComponentSize("mobile");
-  const { navigateToMainRoot } = useMainNavigation();
 
   // Widgets flutuantes (DraggableFloating) desviam deste elemento.
   const obstacleRef = useFloatingObstacle();
@@ -48,7 +46,6 @@ const MobileAppHeader: React.FC<MobileAppHeaderProps> = ({
               }}
             />
             <WrapperLogoApp
-              navigateTo={navigateToMainRoot}
               variant={"filled-red"}
               showLabel={false}
               size={headerSizes.logo}

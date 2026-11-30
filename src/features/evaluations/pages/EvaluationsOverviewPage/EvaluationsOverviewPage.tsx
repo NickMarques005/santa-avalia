@@ -1,3 +1,4 @@
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import React, { useEffect, useMemo, useState } from "react";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import EvaluationsOverviewHeader from "./components/EvaluationsOverviewHeader";
@@ -20,7 +21,7 @@ import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavi
 import type { EvaluationOverviewBannerItem } from "@/features/evaluations/types/evaluation.overview.types";
 import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
 
-const EVALUATIONS_PAGE_SIZE = 20;
+const EVALUATIONS_PAGE_SIZE = GRID_PAGE_SIZE;
 // "Continue de onde parou": as mais recentes entre as em andamento.
 const CONTINUE_SECTION_LIMIT = 12;
 
@@ -135,7 +136,10 @@ const EvaluationsOverviewPage: React.FC = () => {
       <ScreenFrame bodyVariant="custom">
         <EvaluationsOverviewHeader />
         <ScreenContent>
-          <PageSkeleton sections={[96, 380, 48]} content="list" />
+          <PageSkeleton
+            sections={[96, 380, 48]}
+            content={<EvaluationsRenderer view={view} evaluations={[]} hasActiveFilters={false} isLoading currentPage={1} totalPages={1} onPageChange={() => {}} />}
+          />
         </ScreenContent>
       </ScreenFrame>
     );

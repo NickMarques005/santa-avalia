@@ -1,3 +1,5 @@
+import SkeletonTaskGridCard from "@/shared/components/feedback/skeleton/card/task/SkeletonTaskGridCard";
+import SkeletonTaskListCard from "@/shared/components/feedback/skeleton/card/task/SkeletonTaskListCard";
 import BaseList from "@/shared/components/display/list/BaseList";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
@@ -78,10 +80,10 @@ const MyTasksRenderer = ({
           <MyTaskCard {...cardProps(task)} variant="grid" />
         )}
         initialLoading={initialLoading}
+        skeletonCard={<SkeletonTaskGridCard kind="my" />}
         reloadLoading={isRefreshing}
         minCardWidth={280}
         gap={12}
-        maxColumns={4}
         emptyComponent={emptyComponent}
         usePagination
         currentPage={currentPage}
@@ -97,6 +99,7 @@ const MyTasksRenderer = ({
       items={tasks}
       renderItem={(task) => <MyTaskCard {...cardProps(task)} variant="list" />}
       initialLoading={initialLoading}
+      skeletonItem={<SkeletonTaskListCard kind="my" />}
       reloadLoading={isRefreshing}
       gap={8}
       emptyComponent={emptyComponent}

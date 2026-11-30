@@ -2,7 +2,7 @@ import React, { useCallback, useMemo } from "react";
 import type { AppUser } from "@/features/user/types/user.types";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./ManageUsersPage.module.scss";
-import AdminManageHeader from "@/features/admin/components/AdminManageHeader";
+import ManageHeader from "@/shared/components/composition/header/ManageHeader";
 import { FaCircleCheck, FaClock, FaUsers, FaUsersGear } from "react-icons/fa6";
 import ManageUsersControls from "./components/ManageUsersControls/ManageUsersControls";
 import {
@@ -137,7 +137,7 @@ const ManageUsersPage: React.FC = () => {
     <>
       <ScreenFrame withBody={false}>
         <div className={styles.usersContainer}>
-          <AdminManageHeader
+          <ManageHeader
             title="Gerenciar Usuários"
             subtitle="Gerencie e monitore todos os usuários da plataforma"
             icon={FaUsersGear}

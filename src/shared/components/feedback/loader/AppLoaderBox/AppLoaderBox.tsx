@@ -2,6 +2,7 @@ import React from "react";
 import styles from "./AppLoaderBox.module.scss";
 import type { AppLoaderBoxProps } from "./types";
 import videos from "@/shared/utils/ui/videos/videos";
+import images from "@/shared/utils/ui/images/images";
 
 const AppLoaderBox: React.FC<AppLoaderBoxProps> = ({
   size = 160,
@@ -48,9 +49,9 @@ const AppLoaderBox: React.FC<AppLoaderBoxProps> = ({
               <div className={styles.shieldWrapper}>
                 <div className={styles.shieldBadge}>
                   <img
-                    src="/vectors/admin-shield.svg"
-                    alt="Shield"
-                    className={styles.shieldSvg}
+                    src={images.admin_images.access_verification_illustration}
+                    alt=""
+                    className={styles.adminIllustration}
                     draggable={false}
                   />
                 </div>

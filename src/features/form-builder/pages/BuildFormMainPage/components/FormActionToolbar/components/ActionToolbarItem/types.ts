@@ -1,5 +1,6 @@
+import type { IconType } from "react-icons";
 export interface ActionToolbarItemProps {
-  icon: ReactNode;
+  icon: IconType;
   label: string;
   onClick: () => void;
   disabled?: boolean;

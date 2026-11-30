@@ -9,7 +9,8 @@ const noop = () => {};
 // visualização) quanto por `FormTemplate` (visualização de template), que
 // não tem `header` mas tem `sections`/`theme` no mesmo shape.
 interface FormViewRendererForm {
-  header?: FormHeader;
+  // Template só guarda as imagens do header (sem título/descrição).
+  header?: Partial<FormHeader> | null;
   sections: FormSection[];
   theme?: Form["theme"];
 }
@@ -41,7 +42,7 @@ const FormViewRenderer: React.FC<FormViewRendererProps> = ({ form }) => {
   return (
     <div className={styles.content}>
       <FormResponseRenderer
-        header={form.header}
+        header={(form.header ?? undefined) as FormHeader | undefined}
         sections={form.sections}
         responses={{}}
         onSubmit={noop}

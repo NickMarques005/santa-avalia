@@ -1,4 +1,8 @@
-import { LuUnlink } from "react-icons/lu";
+import { LuLock, LuLockOpen, LuUnlink } from "react-icons/lu";
+import {
+  useUpdateAccessModeBulk,
+  type FormAssignmentAccessMode,
+} from "@/features/form/services/form-assignment/useUpdateAccessModeBulk.api";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useDeleteFormAssignment } from "@/features/form/services/form-assignment/useDeleteFormAssignment.api";
@@ -25,6 +29,7 @@ export function useFormAssignmentActions({ eventId }: UseFormAssignmentActionsPa
   const { confirmAndRun, confirmationProps } = useConfirmAction();
   const deleteMutation = useDeleteFormAssignment();
   const deleteManyMutation = useDeleteFormAssignmentsBulk();
+  const accessModeManyMutation = useUpdateAccessModeBulk();
   const { open: openEditAssignment } = useEditFormAssignment();
 
   const handleEdit = (assignment: FormAssignment, projectId: string, isPublished: boolean) => {
@@ -146,12 +151,65 @@ export function useFormAssignmentActions({ eventId }: UseFormAssignmentActionsPa
     );
   };
 
+  // Aberto/restrito em lote. Sem gate de publicado aqui: o backend aplica a regra vínculo a vínculo
+  // (resolveAccessModeChange) e devolve os pulados com o motivo.
+  const handleSetAccessModeMany = (assignmentIds: string[], accessMode: FormAssignmentAccessMode) => {
+    if (!eventId || assignmentIds.length === 0) return Promise.resolve(undefined);
+    const modeLabel = accessMode === "open" ? "aberto" : "restrito";
+    const count = assignmentIds.length;
+
+    return confirmAndRun(
+      async () => {
+        try {
+          const response = await accessModeManyMutation.mutateAsync({ eventId, assignmentIds, accessMode });
+          const result = response?.data;
+          const updated = result?.updatedIds.length ?? 0;
+          const unchanged = result?.unchangedIds.length ?? 0;
+          const skipped = result?.skipped ?? [];
+
+          if (updated > 0) {
+            success(
+              updated === 1 ? `1 vínculo passou para ${modeLabel}` : `${updated} vínculos passaram para ${modeLabel}`,
+              "Modo de acesso atualizado",
+            );
+          } else if (unchanged > 0 && skipped.length === 0) {
+            success(`Os vínculos selecionados já estavam em modo ${modeLabel}`, "Nada a alterar");
+          }
+          if (skipped.length > 0) {
+            // Motivos iguais agrupados: "3 vínculos não mudaram: <motivo>"
+            const byReason = new Map<string, number>();
+            skipped.forEach(({ reason }) => byReason.set(reason, (byReason.get(reason) ?? 0) + 1));
+            byReason.forEach((n, reason) =>
+              error(`${n === 1 ? "1 vínculo não mudou" : `${n} vínculos não mudaram`}: ${reason}`),
+            );
+          }
+          return result;
+        } catch (e) {
+          error(extractErrorMessage(e, "Não foi possível alterar o modo de acesso dos vínculos selecionados."));
+          return undefined;
+        }
+      },
+      {
+        title: `Tornar ${modeLabel}?`,
+        description:
+          accessMode === "open"
+            ? `${count === 1 ? "1 vínculo selecionado passa" : `${count} vínculos selecionados passam`} a aceitar qualquer avaliador do evento, até o limite de vagas. Quem já avalia continua.`
+            : `${count === 1 ? "1 vínculo selecionado passa" : `${count} vínculos selecionados passam`} a aceitar só os avaliadores designados. Quem já avalia continua.`,
+        confirmText: accessMode === "open" ? "Tornar aberto" : "Tornar restrito",
+        cancelText: "Cancelar",
+        keepOpenWhileRunning: true,
+        icon: accessMode === "open" ? LuLockOpen : LuLock,
+      },
+    );
+  };
+
   return {
     handleEdit,
     handleRemove,
     handleRemoveMany,
+    handleSetAccessModeMany,
     confirmationProps,
-    isMutating: deleteMutation.isPending || deleteManyMutation.isPending,
+    isMutating: deleteMutation.isPending || deleteManyMutation.isPending || accessModeManyMutation.isPending,
   };
 }
 

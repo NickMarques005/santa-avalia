@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import styles from "./EditLocationSection.module.scss";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import CustomMapPreview from "@/shared/components/media/map/CustomMapPreview";
+import MapEmptyState from "@/shared/components/media/map/MapEmptyState";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import Button from "@/shared/components/controls/toggle/button/Button/Button";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
@@ -148,46 +149,33 @@ const EditLocationSection: React.FC<EditLocationSectionProps> = ({
                 />
               </div>
             ) : (
-              <div className={styles.mapPlaceholder}>
-                {/* EmptyStateFallback duplicado (com/sem cta) em vez de
-                    gatear só o botão: cta é ReactNode, e o Gate sempre
-                    retorna um elemento (mesmo vazio), o que deixaria o
-                    wrapper .emptyState__cta renderizado sem permissão. */}
-                <EventPermissionGate
-                  require="canEditEvent"
-                  fallback={
-                    <EmptyStateFallback
-                      title="Coordenadas não definidas"
-                      description="Configure latitude e longitude para visualizar o mapa do evento."
-                      icon={<FaMapLocationDot size={42} aria-hidden="true" />}
-                      iconImgBackground={MAP_ILLUSTRATION_BG}
-                      size="medium"
-                      showCircularBackground
-                      centered
-                    />
-                  }
-                >
-                  <EmptyStateFallback
+              // Duplicado (com/sem cta) em vez de gatear só o botão: o Gate
+              // sempre retorna um elemento, o que deixaria o wrapper do cta
+              // renderizado sem permissão.
+              <EventPermissionGate
+                require="canEditEvent"
+                fallback={
+                  <MapEmptyState
                     title="Coordenadas não definidas"
                     description="Configure latitude e longitude para visualizar o mapa do evento."
-                    icon={<FaMapLocationDot size={42} aria-hidden="true" />}
-                    iconImgBackground={MAP_ILLUSTRATION_BG}
-                    size="medium"
-                    showCircularBackground
-                    centered
-                    cta={
-                      <Button
-                        variant="filled"
-                        scheme="neutral"
-                        size="sm"
-                        onClick={() => setIsCoordsPanelOpen(true)}
-                      >
-                        Definir coordenadas
-                      </Button>
-                    }
                   />
-                </EventPermissionGate>
-              </div>
+                }
+              >
+                <MapEmptyState
+                  title="Coordenadas não definidas"
+                  description="Configure latitude e longitude para visualizar o mapa do evento."
+                  cta={
+                    <Button
+                      variant="filled"
+                      scheme="neutral"
+                      size="sm"
+                      onClick={() => setIsCoordsPanelOpen(true)}
+                    >
+                      Definir coordenadas
+                    </Button>
+                  }
+                />
+              </EventPermissionGate>
             )}
           </div>
         </div>

@@ -3,6 +3,8 @@ import { useAcceptInvitation } from "@/features/events/services/useAcceptInvitat
 import { useRejectInvitation } from "@/features/events/services/useRejectInvitation.api";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { EventInvitationNotificationData } from "@/features/notifications/types/notification.types";
+import { useKickoffPopupStore } from "@/app/stores/kickoff-popup/kickoffPopup.store";
+import { silenceEventProgressToasts } from "@/features/events/helpers/eventProgressToast.helper";
 
 function extractErrorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;
@@ -20,21 +22,25 @@ export function useEventInvitationNotificationActions({
   const { success, error: toastError } = useRequestToast();
   const acceptInvitationMutation = useAcceptInvitation();
   const rejectInvitationMutation = useRejectInvitation();
+  const showKickoff = useKickoffPopupStore((s) => s.show);
 
   const acceptInvitation = useCallback(
     async (notificationId: string, content: EventInvitationNotificationData) => {
       try {
+        // Antes do request: os marcos da entrada podem chegar antes da resposta (o resumo vai no popup).
+        silenceEventProgressToasts(content.eventId);
         await acceptInvitationMutation.mutateAsync({
           eventId: content.eventId,
           invitationId: content.invitationId,
         });
-        success(`Você entrou em "${content.eventName}".`, "Bem-vindo(a) ao evento!");
+        // Aceite fica na tela atual (sino/notificações): o botão do popup é que leva ao evento.
+        showKickoff({ kind: "event", mode: "joined", id: content.eventId, name: content.eventName, openOnStart: true });
         onMarkAsRead(notificationId);
       } catch (e) {
         toastError(extractErrorMessage(e, "Não foi possível aceitar o convite."));
       }
     },
-    [acceptInvitationMutation, success, toastError, onMarkAsRead],
+    [acceptInvitationMutation, showKickoff, toastError, onMarkAsRead],
   );
 
   const rejectInvitation = useCallback(

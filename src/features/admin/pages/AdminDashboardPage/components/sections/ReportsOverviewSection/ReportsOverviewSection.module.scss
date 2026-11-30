@@ -1,10 +1,37 @@
+// 6 trilhas: 3 cards por linha (span 2). A última linha nunca fica com buraco — com 2 sobrando cada um
+// ocupa metade (span 3); com 1, a linha inteira. Vale para qualquer quantidade de tipos.
 .grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 0.65rem;
 
-    @container (max-width: 750px) {
+    > * {
+        grid-column: span 2;
+    }
+
+    > :nth-last-child(2):nth-child(3n + 1),
+    > :last-child:nth-child(3n + 2) {
+        grid-column: span 3;
+    }
+
+    > :last-child:nth-child(3n + 1) {
+        grid-column: 1 / -1;
+    }
+
+    @container (max-width: 620px) {
         grid-template-columns: repeat(2, 1fr);
+
+        > *,
+        > :nth-last-child(2):nth-child(3n + 1),
+        > :last-child:nth-child(3n + 2),
+        > :last-child:nth-child(3n + 1) {
+            grid-column: auto;
+        }
+
+        // Sobrou um card sozinho: ocupa a linha (em 1 coluna isso já é o normal).
+        > :last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+        }
     }
 
     @container (max-width: 400px) {

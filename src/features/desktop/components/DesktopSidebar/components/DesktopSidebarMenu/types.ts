@@ -6,6 +6,6 @@ export interface DesktopSidebarMenuProps {
     collapsed: boolean;
     rtl: boolean;
     menuItems: SidebarStructure[];
-    desktopLocation: Location<any>;
+    desktopLocation: Location<unknown>;
     userRole?: UserRole;
 }

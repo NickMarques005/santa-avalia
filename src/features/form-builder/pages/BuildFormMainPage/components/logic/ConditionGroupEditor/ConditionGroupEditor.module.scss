@@ -4,25 +4,74 @@
   gap: 0.5rem;
 }
 
-.matchRow {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  font-size: 13px;
-  color: #6b7280;
-}
-
+// [conector] [pergunta | operador | valor] [remover] — colunas fixas para as linhas alinharem.
 .row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 2rem;
   align-items: center;
   gap: 0.5rem;
-  flex-wrap: wrap;
 }
 
-.cell {
-  flex: 1 1 160px;
-  min-width: 140px;
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+
+  @include is-tablet-small-down {
+    grid-template-columns: minmax(0, 1fr);
+
+    > span:empty {
+      display: none;
+    }
+  }
+}
+
+.lead {
+  display: flex;
+  justify-content: center;
+}
+
+.leadLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+// E/OU entre as condições: clicável, troca o modo do grupo inteiro.
+.connector {
+  min-width: 2.25rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: #fff;
+  color: #374151;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+
+  &:hover {
+    border-color: #9ca3af;
+    background: #f3f4f6;
+  }
+}
+
+.connectorAny {
+  border-color: #fcd34d;
+  background: #fffbeb;
+  color: #b45309;
+
+  &:hover {
+    border-color: #f59e0b;
+    background: #fef3c7;
+  }
+}
+
+.remove {
+  display: flex;
+  justify-content: center;
 }
 
 .valueInput {
@@ -39,6 +88,11 @@
   &:focus {
     outline: none;
   }
+}
+
+.valueInputMissing {
+  border-color: #fca5a5;
+  background: #fffafa;
 }
 
 .iconButton,
@@ -60,8 +114,21 @@
   }
 }
 
-.addButton {
-  align-self: flex-start;
+.iconButton {
+  padding: 0.375rem;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  padding-left: 3rem; // alinha com as perguntas (coluna do conector + gap)
+}
+
+.matchHint {
+  font-size: 12px;
+  color: #9ca3af;
 }
 
 .empty {

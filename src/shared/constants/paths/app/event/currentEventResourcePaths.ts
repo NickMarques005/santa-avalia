@@ -70,6 +70,8 @@ export const CurrentEventResourceDetailSubPaths = {
   PROJECT_FORM_LINK_DETAIL: `${CurrentEventResourceSubPaths.PROJECTS}/vinculos/:assignmentId`,
   PROJECT_DETAIL: `${CurrentEventResourceSubPaths.PROJECTS}/:projectId`,
   DISCIPLINE_DETAIL: `${CurrentEventResourceSubPaths.DISCIPLINES}/:disciplineId`,
+  // Lixeira de formulários do evento — registrada antes de FORM_DETAIL (senão "lixeira" seria lido como :formId)
+  FORM_BIN: `${CurrentEventResourceSubPaths.FORMS}/lixeira`,
   FORM_DETAIL: `${CurrentEventResourceSubPaths.FORMS}/:formId`,
 } as const;
 
@@ -93,3 +95,6 @@ export const ONLY_MINE_EVALUATIONS_PARAM = "minhas";
 
 export const buildResourceEvaluationsPath = (id: string, onlyMine = false): string =>
   `${getCompleteResourcePath(id, "EVALUATIONS")}${onlyMine ? `?${ONLY_MINE_EVALUATIONS_PARAM}=1` : ""}`;
+
+export const buildFormBinPath = (id: string): string =>
+  `${getCompleteResourcePath(id, "FORMS")}/lixeira`;

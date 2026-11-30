@@ -40,7 +40,8 @@ interface EvaluationsBoardProps {
   isLoadingMore: boolean;
   hasMore: boolean;
   onLoadMore: () => void;
-  isFilterActive: boolean;
+  // texto da lista vazia — a página sabe o recorte (sessão/projeto da URL, outros filtros)
+  empty: { title: string; description: string };
 }
 
 // Renderer da aba Avaliações: TODAS as avaliações, agrupadas por sessão (contexto secundário) e ordenadas por foco —
@@ -59,7 +60,7 @@ const EvaluationsBoard: React.FC<EvaluationsBoardProps> = ({
   isLoadingMore,
   hasMore,
   onLoadMore,
-  isFilterActive,
+  empty,
 }) => {
   const { isExpanded, setExpanded, version } = expansion;
 
@@ -135,12 +136,8 @@ const EvaluationsBoard: React.FC<EvaluationsBoardProps> = ({
         isEmpty={!isLoading && groups.length === 0}
         emptyComponent={
           <EmptyStateFallback
-            title="Nenhuma avaliação encontrada"
-            description={
-              isFilterActive
-                ? "Nenhuma avaliação corresponde à busca ou aos filtros aplicados."
-                : "Quando houver vínculos de avaliação no evento, eles aparecem aqui."
-            }
+            title={empty.title}
+            description={empty.description}
             illustrationSrc={images.state_images.illustrations.small_calendar_empty}
             size="small"
             showCircularBackground

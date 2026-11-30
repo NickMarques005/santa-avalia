@@ -4,6 +4,6 @@ import { UserRole } from "@/shared/types/auth/userRole.types";
 
 export interface AppSidebarMenuProps {
   menuItems: SidebarMenuItem[];
-  appLocation: Location<any>;
+  appLocation: Location<unknown>;
   userRole?: UserRole;
 }

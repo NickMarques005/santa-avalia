@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import styles from "./ProjectEvaluationGroupCard.module.scss";
 import ProjectGroupCard from "@/features/projects/components/_cards/ProjectGroupCard";
 import EvaluationListItem from "../EvaluationListItem";
+import { isFinishedStatus } from "../EvaluationListItem/EvaluationListItem.helpers";
 import type { OccurrenceProjectGroup } from "@/features/events/types/event.live.evaluation.types";
 
 interface ProjectEvaluationGroupCardProps {
@@ -30,14 +31,16 @@ const ProjectEvaluationGroupCard: React.FC<ProjectEvaluationGroupCardProps> = ({
   dueAt,
 }) => {
   // Na aba paginada o projeto pode ter linhas em várias páginas: o total certo vem do servidor.
+  // Vínculo sem avaliador (aberto que ninguém pegou) conta como 1 avaliação prevista.
   const totalEvaluations =
-    project.summary?.total ?? project.formAssignments.reduce((acc, fa) => acc + fa.evaluators.length, 0);
-  const completedEvaluations =
-    project.summary?.completed ??
-    project.formAssignments.reduce(
-      (acc, fa) => acc + fa.evaluators.filter((row) => row.evaluation?.status === "completed").length,
-      0
-    );
+    project.summary?.total ?? project.formAssignments.reduce((acc, fa) => acc + Math.max(fa.evaluators.length, 1), 0);
+  // Finalizadas = com nota + não compareceu / não avaliado (nada mais a fazer nelas).
+  const completedEvaluations = project.summary
+    ? project.summary.completed + project.summary.noGrade
+    : project.formAssignments.reduce(
+        (acc, fa) => acc + fa.evaluators.filter((row) => isFinishedStatus(row.evaluation?.status)).length,
+        0
+      );
 
   return (
     <ProjectGroupCard

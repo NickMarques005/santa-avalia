@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { IconType } from "react-icons";
 import type { AvatarScheme, AvatarVariant } from "@/shared/types/components/avatar.types";
+import type { NeuroNoiseTuning } from "@/shared/components/primitives/background/NeuroNoiseShader";
 
 export type AvatarWrapShape = "circle" | "rounded" | "banner";
 
@@ -28,6 +29,8 @@ export interface AvatarWrapProps {
   scheme?: AvatarWrapScheme;
   // Cor de fundo do fallback (sem src) — sobrepõe o bg do scheme/variant, ex: para diferenciar avatares por usuário (cor por tema de formulário, por exemplo).
   color?: string;
+  // Luz d'água animada sobre o fallback (sem src). true = padrão do <NeuroNoiseShader />; objeto = ajuste fino.
+  caustics?: boolean | Partial<NeuroNoiseTuning>;
   className?: string;
   style?: CSSProperties;
 }

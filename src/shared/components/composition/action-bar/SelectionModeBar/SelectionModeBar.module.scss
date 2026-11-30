@@ -1,0 +1,27 @@
+.row {
+    width: 100%;
+    display: flex;
+}
+
+.summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: #fef2f2;
+}
+
+.count {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #e02121;
+    white-space: nowrap;
+}
+
+.hint {
+    font-size: 0.75rem;
+    color: #6b7280;
+    white-space: nowrap;
+}

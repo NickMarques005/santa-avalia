@@ -11,6 +11,8 @@ export interface AppLayoutConfig {
 export interface AppLayoutContext {
   config: AppLayoutConfig;
   updateConfig?: (config: Partial<AppLayoutConfig>) => void;
+  // Abre a sidebar mobile do app — para headers próprios que substituem o MobileAppHeader.
+  openMobileMenu?: () => void;
 }
 
 /**

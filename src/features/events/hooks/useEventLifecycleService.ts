@@ -4,6 +4,8 @@ import useArchiveEvent from "@/features/events/services/useArchiveEvent.api";
 import useUnarchiveEvent from "@/features/events/services/useUnarchiveEvent.api";
 import useDuplicateEvent from "@/features/events/services/useDuplicateEvent.api";
 import useDeleteEvent from "@/features/events/services/useDeleteEvent.api";
+import useReopenEvent from "@/features/events/services/useReopenEvent.api";
+import { eventPublishReadinessKey } from "@/features/events/services/useGetEventPublishReadiness.api";
 import {
   mergeEventLifecycleEnvelope,
   type EventDetailQueryData,
@@ -66,6 +68,16 @@ export function useEventLifecycleService({ id }: UseEventLifecycleServiceParams)
     },
   });
 
+  // Volta a rascunho: status, travas e prontidão mudam juntos — refaz o detalhe inteiro em vez de mesclar.
+  const reopenMutation = useReopenEvent({
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["current-my-event", id] });
+      void qc.invalidateQueries({ queryKey: eventPublishReadinessKey(id) });
+      invalidateListings();
+    },
+  });
+
+  const reopenEvent = useCallback(() => reopenMutation.mutateAsync({ id }), [reopenMutation, id]);
   const archiveEvent = useCallback(() => archiveMutation.mutateAsync({ id }), [archiveMutation, id]);
   const unarchiveEvent = useCallback(() => unarchiveMutation.mutateAsync({ id }), [unarchiveMutation, id]);
   const duplicateEvent = useCallback(
@@ -80,6 +92,8 @@ export function useEventLifecycleService({ id }: UseEventLifecycleServiceParams)
     unarchiveEvent,
     duplicateEvent,
     deleteEvent,
+    reopenEvent,
+    isReopening: reopenMutation.isPending,
     isArchiving: archiveMutation.isPending,
     isUnarchiving: unarchiveMutation.isPending,
     isDuplicating: duplicateMutation.isPending,

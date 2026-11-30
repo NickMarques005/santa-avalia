@@ -18,6 +18,7 @@ interface FetchMyEventsPageArgs {
     search?: string;
     updatedFilter?: string;
     lifecycle?: "active" | "archived";
+    canEdit?: boolean;
   };
 }
 

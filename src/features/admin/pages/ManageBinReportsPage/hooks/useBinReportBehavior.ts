@@ -1,9 +1,10 @@
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import { useEffect } from "react";
 import { usePagination } from "@/shared/hooks/pagination/usePagination";
 import { useAdminReportsBinService } from "@/features/admin/hooks/useAdminReportsBinService";
 import { useBinReportFilters } from "./useBinReportFilters";
 
-export const PAGE_SIZE = 12;
+export const PAGE_SIZE = GRID_PAGE_SIZE;
 
 export const useBinReportBehavior = () => {
   const filters = useBinReportFilters();

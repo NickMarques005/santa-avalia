@@ -1,10 +1,15 @@
-import { ZodObject, ZodRawShape, ZodTypeAny, ZodEffects, z } from "zod";
+import { ZodObject, ZodRawShape, ZodTypeAny, ZodEffects, UnknownKeysParam, z } from "zod";
+
+// Schema de formulário: objeto Zod puro ou com refine/superRefine (ZodEffects) por cima.
+export type ZodFormSchema<T extends ZodRawShape = ZodRawShape> =
+  | ZodObject<T, UnknownKeysParam, ZodTypeAny>
+  | ZodEffects<ZodObject<T, UnknownKeysParam, ZodTypeAny>>;
 
 // Função para validar um campo específico de um objeto usando Zod.
 export const validateField = (
-  schema: ZodObject<any> | ZodEffects<ZodObject<any>>,
+  schema: ZodFormSchema,
   field: string,
-  formData: any
+  formData: object
 ): string => {
   try {
     // Se for ZodEffects, extrai o schema original
@@ -12,7 +17,7 @@ export const validateField = (
       schema instanceof z.ZodEffects ? schema._def.schema : schema;
 
     const fieldSchema = baseSchema.pick({ [field]: true });
-    fieldSchema.parse({ [field]: formData[field] });
+    fieldSchema.parse({ [field]: (formData as Record<string, unknown>)[field] });
     return "";
   } catch (err) {
     if (err instanceof z.ZodError) {
@@ -24,8 +29,8 @@ export const validateField = (
 
 // Função para validar todos os campos de um formulário de uma vez.
 export const validateForm = <T extends ZodRawShape>(
-    schema: ZodObject<T, any, ZodTypeAny> | ZodEffects<ZodObject<T, any, ZodTypeAny>>,  // Aceita tanto ZodObject quanto ZodEffects
-    values: { [K in keyof T]: any }  // O objeto com os valores a serem validados
+    schema: ZodFormSchema<T>,
+    values: { [K in keyof T]: unknown }  // O objeto com os valores a serem validados
 ) => {
     // Fazemos a validação do formulário inteiro com o método `safeParse`.
     const result = schema.safeParse(values);
@@ -42,9 +47,9 @@ export const validateForm = <T extends ZodRawShape>(
  * Valida todos os refines que afetam um campo específico.
  */
 export const validateRefinesForField = (
-  schema: ZodObject<any> | ZodEffects<ZodObject<any>>,
+  schema: ZodFormSchema,
   field: string,
-  formData: Record<string, any>
+  formData: object
 ): string => {
   const result = schema.safeParse(formData);
 

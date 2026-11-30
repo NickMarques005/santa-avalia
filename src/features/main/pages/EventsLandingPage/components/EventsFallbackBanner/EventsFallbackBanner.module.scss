@@ -1,0 +1,158 @@
+// Camada externa em largura total (fundo/luzes de ponta a ponta); o conteúdo vive no `.inner`,
+// com o mesmo max-width do hero de evento em andamento e o mesmo respiro do conteúdo da página.
+// Altura: 2/3 do hero (`--events-fallback-height`, no .page) — tudo dentro é dimensionado para caber nela.
+.banner {
+  --fb-ink: #2b0b12;
+  --fb-ink-soft: #5d4a4f;
+  --fb-icon: #7c1d2e;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  min-height: var(--events-fallback-height);
+  overflow: hidden;
+  background: #fdf3f4;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-items: center;
+  column-gap: 2.5rem;
+  width: 100%;
+  max-width: $hero-content-max-width;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+
+  @include is-tablet-large-down {
+    column-gap: 1.5rem;
+  }
+
+  @include is-tablet-down {
+    padding-inline: 1rem;
+  }
+
+  @include is-mobile-large-down {
+    padding-inline: 0.75rem;
+  }
+}
+
+.contentArea {
+  grid-area: content;
+  min-width: 0;
+  padding-block: 2rem;
+  padding-inline-start: 2.5rem;
+
+  @include is-laptop-down {
+    padding-inline-start: 0.5rem;
+  }
+}
+
+// A imagem é cortada na base: a área encosta no fundo do banner.
+.illustrationArea {
+  grid-area: illus;
+  align-self: end;
+  min-width: 0;
+  padding-top: 1.5rem;
+}
+
+.sideArea {
+  grid-area: side;
+  min-width: 0;
+  padding-block: 1.25rem;
+}
+
+.layout-with-side {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(280px, 0.75fr);
+  grid-template-areas: "content illus side";
+}
+
+.layout-content-first {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "content illus";
+}
+
+.layout-illustration-first {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas: "illus content";
+
+  .contentArea {
+    padding-inline: 0 2.5rem;
+
+    @include is-laptop-down {
+      padding-inline: 0 0.5rem;
+    }
+  }
+}
+
+// Tablet: altura livre, duas colunas — a lista desce para baixo do texto e a ilustração ocupa as duas linhas.
+@include is-tablet-down {
+  .banner {
+    min-height: 0;
+  }
+
+  .layout-with-side {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "content illus"
+      "side illus";
+
+    .contentArea {
+      padding-block: 2rem 0;
+    }
+
+    .sideArea {
+      align-self: start;
+      padding-block: 1.25rem 1.5rem;
+    }
+  }
+
+  .layout-content-first {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+
+  .layout-illustration-first {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  }
+
+  .contentArea {
+    padding-block: 2rem;
+  }
+
+  .illustrationArea {
+    padding-top: 1.25rem;
+  }
+}
+
+// Celular: uma coluna — texto → lista → ilustração (ancorada na base).
+@include is-mobile-large-down {
+  .inner,
+  .layout-with-side,
+  .layout-content-first,
+  .layout-illustration-first {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "content"
+      "side"
+      "illus";
+  }
+
+  .contentArea,
+  .layout-with-side .contentArea,
+  .layout-illustration-first .contentArea {
+    padding: 1.75rem 0 0;
+  }
+
+  .sideArea,
+  .layout-with-side .sideArea {
+    padding: 1.25rem 0 0;
+  }
+
+  .illustrationArea {
+    padding-top: 1rem;
+  }
+}

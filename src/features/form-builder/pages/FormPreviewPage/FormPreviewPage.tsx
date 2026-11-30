@@ -7,6 +7,7 @@ import { useCurrentBuildForm } from "@/features/form-builder/contexts/CurrentBui
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import images from "@/shared/utils/ui/images/images";
 import FormPreviewHeader from "./components/FormPreviewHeader";
+import PreviewLogicTrail from "./components/PreviewLogicTrail";
 import BuilderVideoPlaybackProvider from "@/features/form-builder/components/BuilderVideoPlaybackProvider";
 import FormResponseRenderer from "@/features/form-engine/components/response/FormResponseRenderer";
 import { useQuestionNumbering } from "@/app/contexts/local/response-form/QuestionNumberingContext";
@@ -18,6 +19,7 @@ import useFormBuilderNavigation from "@/shared/hooks/navigation/nav-types/useFor
 import { useResponseFormCleaning } from "@/app/contexts/local/response-form/ResponseFormCleaningContext";
 import { useResponseScoringData } from "@/app/contexts/local/response-form/ResponseScoringDataContext";
 import { useSubmitWithScoring } from "@/app/contexts/local/response-form/SubmitWithScoringContext";
+import { parseManualFinalGrade } from "@/shared/lib/scoring/gradeMode";
 import { useResponseFormValidation } from "@/app/contexts/local/response-form/ResponseFormValidationContext";
 
 const FormPreviewPage: React.FC = () => {
@@ -42,10 +44,18 @@ const FormPreviewPage: React.FC = () => {
   // Contexts de funcionalidades
   const questionNumbering = useQuestionNumbering();
   const formProgressBar = useFormProgressBar();
-  const { handleStartFormSubmission, scoreResult } = useSubmitWithScoring();
+  const { handleStartFormSubmission, scoreResult, gradeMode, maxScore, manualFinalGrade } =
+    useSubmitWithScoring();
+
+  // Nota digitada no painel de conclusão (modo manual) — aparece na tela de sucesso.
+  const parsedFinalGrade =
+    gradeMode === "manual" ? parseManualFinalGrade(manualFinalGrade, maxScore) : null;
+  const manualFinalGradeData = parsedFinalGrade?.ok
+    ? { value: parsedFinalGrade.value, max: maxScore }
+    : undefined;
 
   // Erros de validação — vivem no ResponseFormValidationProvider
-  const { validationErrors, validationErrorMap, hasValidationErrors } =
+  const { validationErrors, validationErrorMap, hasValidationErrors, focusValidationIssue } =
     useResponseFormValidation();
 
   // Context de limpeza do form
@@ -153,6 +163,9 @@ const FormPreviewPage: React.FC = () => {
               onExitForm={() =>
                 currentForm?.id && navigateToBuildFormRoot(currentForm.id)
               }
+              successTitle="Teste da prévia concluído"
+              successDescription="Isto foi só uma simulação: nenhuma resposta foi registrada. Confira o resultado ou refaça o teste."
+              exitFormLabel="Voltar ao editor"
               scoringEnabled={scoringEnabled}
               showWeightsToEvaluator={showWeightsToEvaluator}
               getQuestionScore={getQuestionScore}
@@ -161,13 +174,20 @@ const FormPreviewPage: React.FC = () => {
               showValidation={hasValidationErrors}
               validationErrors={validationErrors}
               validationErrorMap={validationErrorMap}
+              onValidationErrorClick={focusValidationIssue}
               onSeeResultsClick={handleNavigateToResponses}
               scoreResult={scoreResult}
+              manualFinalGrade={manualFinalGradeData}
             />
             </BuilderVideoPlaybackProvider>
           )}
         </div>
       </div>
+
+      {/* Fora do conteúdo rolável: fica parado no canto enquanto a prévia rola. */}
+      {!isSubmitSuccess && (
+        <PreviewLogicTrail sections={currentForm?.sections ?? []} responses={responses} />
+      )}
     </div>
   );
 };

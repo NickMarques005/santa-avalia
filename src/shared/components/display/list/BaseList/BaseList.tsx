@@ -2,7 +2,8 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import { useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
 import styles from "./BaseList.module.scss";
-import SkeletonCardList from "../../../feedback/skeleton/list/SkeletonCardList";
+import SkeletonBox from "../../../feedback/skeleton/box/SkeletonBox";
+import { useSkeletonItemHeight } from "@/shared/hooks/ui/useSkeletonItemHeight";
 import { BaseListProps } from "./types";
 import Pagination from "@/shared/components/navigation/pagination/BasePagination";
 
@@ -15,6 +16,7 @@ const BaseList = <T extends object>({
   paginatedLoadingComponent,
   paginatedSkeletonCount,
   paginatedSkeletonItem,
+  skeletonItem,
   skeletonCardHeight,
   emptyComponent,
   isEmpty,
@@ -49,6 +51,10 @@ const BaseList = <T extends object>({
   const lastCallRef = useRef<number>(0);
   const autoLoadCountRef = useRef<number>(0);
   const prevItemsLengthRef = useRef<number>(items.length);
+
+  // Skeletons moram nesta mesma lista e travam na altura medida do item real.
+  const skeletonShape = skeletonItem ?? paginatedSkeletonItem;
+  const { height: skeletonHeight, measureRef } = useSkeletonItemHeight(skeletonShape);
 
   const [localInitialVisible, setLocalInitialVisible] = useState(false);
   const [localPaginatedVisible, setLocalPaginatedVisible] = useState(false);
@@ -159,27 +165,29 @@ const BaseList = <T extends object>({
     if ("__isLoader" in item) {
       return (
         <div key="loader" className={styles.loaderWrapper}>
-          {paginatedLoadingComponent ?? (
-            <SkeletonCardList cardHeight={skeletonCardHeight} />
-          )}
+          {paginatedLoadingComponent}
         </div>
       );
     }
     if ("__isSkeleton" in item) {
-      const skeletonContent = paginatedSkeletonItem ? (
-        typeof paginatedSkeletonItem === "function" ? (
-          paginatedSkeletonItem(item.__skeletonId)
+      const skeletonContent = skeletonShape ? (
+        typeof skeletonShape === "function" ? (
+          skeletonShape(item.__skeletonId)
         ) : (
-          paginatedSkeletonItem
+          skeletonShape
         )
       ) : (
-        <SkeletonCardList cardHeight={skeletonCardHeight} />
+        <SkeletonBox
+          height={skeletonHeight ? "100%" : (skeletonCardHeight ?? "80px")}
+          width="100%"
+          animationDelay={`${item.__skeletonId * 0.05}s`}
+        />
       );
       return (
         <div
           key={`skeleton-${item.__skeletonId}`}
           className={clsx(styles.cardWrapper, cardClassName)}
-          style={cardStyle}
+          style={{ ...cardStyle, height: skeletonHeight }}
         >
           {skeletonContent}
         </div>
@@ -211,6 +219,7 @@ const BaseList = <T extends object>({
       return (
         <div
           key={index}
+          ref={index === 0 ? measureRef : undefined}
           className={clsx(styles.sidebarRow, cardClassName)}
           style={{
             ["--sidebar-width" as string]: `${leftSidebarWidth}px`,
@@ -232,6 +241,7 @@ const BaseList = <T extends object>({
     return (
       <div
         key={index}
+        ref={index === 0 ? measureRef : undefined}
         className={clsx(styles.cardWrapper, cardClassName)}
         style={cardStyle}
       >
@@ -240,18 +250,26 @@ const BaseList = <T extends object>({
     );
   };
 
+  const containerClass = clsx(
+    styles.listContainer,
+    scrollable && styles.scrollable,
+    containerClassName,
+  );
+  const containerStyle = {
+    ["--card-aspect-ratio" as string]: cardAspectRatio,
+    ["--card-max-width" as string]: cardMaxWidth ? `${cardMaxWidth}px` : "none",
+    ["--list-gap" as string]: `${gap}px`,
+  };
+
   if (initialLoading || localInitialVisible) {
+    const skeletons: ListItem[] = Array.from({ length: paginatedSkeletonCount ?? 4 }, (_, i) => ({
+      __isSkeleton: true,
+      __skeletonId: i,
+    }));
     return (
-      <div
-        ref={wrapperRef}
-        className={clsx(
-          styles.listContainer,
-          scrollable && styles.scrollable,
-          containerClassName,
-        )}
-      >
+      <div ref={wrapperRef} className={containerClass} style={containerStyle}>
         {initialLoadingComponent ?? (
-          <SkeletonCardList cardHeight={skeletonCardHeight} />
+          <div className={clsx(styles.list, listClassName)}>{skeletons.map(renderListItem)}</div>
         )}
       </div>
     );
@@ -260,21 +278,7 @@ const BaseList = <T extends object>({
   const isListEmpty = isEmpty ?? (!initialLoading && items.length === 0);
 
   return (
-    <div
-      ref={wrapperRef}
-      className={clsx(
-        styles.listContainer,
-        scrollable && styles.scrollable,
-        containerClassName,
-      )}
-      style={{
-        ["--card-aspect-ratio" as string]: cardAspectRatio,
-        ["--card-max-width" as string]: cardMaxWidth
-          ? `${cardMaxWidth}px`
-          : "none",
-        ["--list-gap" as string]: `${gap}px`,
-      }}
-    >
+    <div ref={wrapperRef} className={containerClass} style={containerStyle}>
       {isListEmpty ? (
         <div className={clsx(styles.emptyWrapper, emptyWrapperClassName)}>
           {emptyComponent ?? (

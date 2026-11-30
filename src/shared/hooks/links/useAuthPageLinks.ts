@@ -15,7 +15,6 @@ export const useAuthPageLinks = () => {
             label: "Criar Conta",
             navigateTo: hardNavigateToSignUp,
             variant: "outlined-red",
-            toggleVariant: "",
         }
     ]
 

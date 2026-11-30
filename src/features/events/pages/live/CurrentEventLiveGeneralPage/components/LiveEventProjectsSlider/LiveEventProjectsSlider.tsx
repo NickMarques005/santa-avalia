@@ -43,7 +43,14 @@ const LiveEventProjectsSlider: React.FC<LiveEventProjectsSliderProps> = ({ event
       <ul ref={trackRef} className={styles.track} onScroll={updateArrows}>
         {projects.map((project) => (
           <li key={project.id} className={styles.item}>
-            <article className={styles.card}>
+            <Link
+              to={buildCurrentEventLivePath("PROJECT_DETAIL", eventId).replace(
+                ":projectId",
+                encodeURIComponent(project.id),
+              )}
+              className={`${styles.card} ${styles.cardLink}`}
+              aria-label={`Ver projeto ${project.name}`}
+            >
               <div className={styles.cardHeader}>
                 {project.avatarUrl ? (
                   <img src={project.avatarUrl} alt="" className={styles.avatar} />
@@ -58,7 +65,7 @@ const LiveEventProjectsSlider: React.FC<LiveEventProjectsSliderProps> = ({ event
               </div>
               {project.description && <p className={styles.description}>{project.description}</p>}
               <MemberAvatars project={project} size={20} maxVisible={3} />
-            </article>
+            </Link>
           </li>
         ))}
 

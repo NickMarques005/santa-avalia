@@ -23,10 +23,14 @@ export const isEventClosedNotification = (n: NotificationData) =>
   n.trigger === "event_completed" ||
   (n.trigger === "event_schedule_changed" && n.properties.content.metadata?.popup === "event_closed");
 
+/** Evento cancelado (event_schedule_changed marcado no metadata). */
+export const isEventCancelledNotification = (n: NotificationData) =>
+  n.trigger === "event_schedule_changed" && n.properties.content.metadata?.popup === "event_cancelled";
+
 export const isPopupNotification = (n: NotificationData): n is NotificationData & { trigger: PopupTrigger } =>
   (POPUP_TRIGGERS as readonly string[]).includes(n.trigger) &&
-  // Prorrogação/cancelamento também são event_schedule_changed: só o encerramento vira popup.
-  (n.trigger !== "event_schedule_changed" || isEventClosedNotification(n));
+  // Prorrogação também é event_schedule_changed: só encerramento e cancelamento viram popup.
+  (n.trigger !== "event_schedule_changed" || isEventClosedNotification(n) || isEventCancelledNotification(n));
 
 /** Catch-up: avisos em popup ainda não vistos (refaz ao voltar para a aba). */
 export function useGetUnseenPopupNotifications(userId: string | undefined) {

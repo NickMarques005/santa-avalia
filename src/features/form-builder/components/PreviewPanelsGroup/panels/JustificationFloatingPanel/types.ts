@@ -6,6 +6,7 @@ export interface JustificationFloatingPanelProps {
   onClose: () => void;
   onSubmit: (justification: string) => void;
   isLoading?: boolean;
-  scoreResult: FormScoreResult | null;
+  // Nota comparada com a média (calculada ou a digitada no modo manual).
+  scoreResult: Pick<FormScoreResult, "finalScore" | "averageScore"> | null;
   themeColor?: FormThemeColor;
 }

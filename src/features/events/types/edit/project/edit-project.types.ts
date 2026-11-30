@@ -25,11 +25,13 @@ interface EditProjectItemBase {
   groupMembers: ProjectGroupMember[];
   compactDisciplines?: DisciplineItem[];
 
-  // Derivado client-side (computeProjectAttentionMessages.helper.ts) — sem
-  // endpoint de "issue"/diagnóstico no backend ainda, ver
-  // progress/RDN-3C-projects-formassignment-backend-requests.md. Alimenta o
+  // Derivado de attentionReasons (computeProjectAttentionMessages.helper.ts):
+  // sem vínculo, form vinculado não publicado, vínculo restrito sem avaliador. Alimenta o
   // HoverManyInfoIconWrap na tabela/grid e o filtro "Em atenção".
   attentionMessages?: AttentionMessage[];
+
+  // Vem do backend (listagem por evento): por que o projeto está "Em atenção". Vazio = sem pendência.
+  attentionReasons?: { code: "no-form" | "unpublished-form" | "restricted-no-evaluator"; message: string }[];
 
   // Derivado client-side (useEventProjectsPublishability) a partir dos vínculos do evento — decide se
   // "Publicar" (linha e publicação em lote) fica liberado e o motivo quando não. Só UX; o backend

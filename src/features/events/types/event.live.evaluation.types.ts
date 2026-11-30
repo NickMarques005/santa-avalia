@@ -4,7 +4,7 @@ import { FormAssignment } from "@/features/form/types/form-assignment.types";
 import { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
 import { Evaluation, EvaluationLockReason, EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
 import type { ProjectGroupMember } from "@/features/projects/types/project.types";
-import type { LiveEventProjectFacets } from "@/features/events/types/event.live.project.types";
+import type { LiveEventProjectFacets, LiveFilterTargets } from "@/features/events/types/event.live.project.types";
 import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
 
 // A sessão NÃO possui projetos: quem é designado a ela é o FormAssignment
@@ -35,6 +35,8 @@ export interface LiveEvaluationSummary {
   lockReason?: EvaluationLockReason | null;
   // Iniciada depois do fim da sessão do vínculo (respondida com atraso).
   startedLate?: boolean;
+  // Descartada da consolidação (continua `completed`; o motivo fica nos resultados).
+  discarded?: boolean;
   // Cronômetro do avaliador ("Tempo por avaliação"), já calculado pelo servidor.
   timer?: EvaluationTimer | null;
   createdAt?: string | null;
@@ -52,6 +54,8 @@ export interface OccurrenceEvaluatorRow {
 export interface LiveEvaluationCounts {
   total: number;
   completed: number;
+  /** Finalizadas sem nota (não compareceu / não avaliado): fecham o progresso, mas não são "concluídas". */
+  noGrade: number;
   overdue: number;
   inProgress: number;
 }
@@ -99,8 +103,9 @@ export interface OccurrenceEvaluationGroup {
 // Seção da tela, na ordem de foco: em andamento → próximas → encerradas → sem sessão.
 export type LiveBoardSection = "active" | "future" | "ended" | "unassigned";
 
-// open = ainda respondíveis; notDone = o evento encerrou sem resposta (não avaliada / grupo não compareceu).
-export type LiveEvaluationStatusFilter = "all" | "open" | "overdue" | "completed" | "notDone";
+// open = ainda respondíveis; completed = enviadas que contam na nota; discarded = descartadas da consolidação;
+// notDone = o evento encerrou sem resposta (não avaliada / grupo não compareceu).
+export type LiveEvaluationStatusFilter = "all" | "open" | "overdue" | "completed" | "discarded" | "notDone";
 
 // Params prontos pra query de listagem (ver useLiveEvaluationControls). Sem escopo: a aba mostra o evento inteiro para
 // quem gerencia e o backend já restringe às próprias para quem não gerencia; "minhas" tem rota própria.
@@ -108,8 +113,8 @@ export interface LiveEvaluationsQuery {
   search?: string;
   status?: Exclude<LiveEvaluationStatusFilter, "all">;
   disciplineId?: string;
-  sessionId?: string;
-  projectId?: string;
+  sessionIds?: string[];
+  projectIds?: string[];
   evaluationId?: string;
 }
 
@@ -133,4 +138,5 @@ export interface LiveEvaluationsPage {
   facets: LiveEventProjectFacets;
   // false = só enxerga as próprias avaliações.
   canViewAll: boolean;
+  targets: LiveFilterTargets;
 }

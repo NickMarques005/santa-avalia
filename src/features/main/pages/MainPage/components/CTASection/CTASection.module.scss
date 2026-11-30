@@ -1,70 +1,152 @@
+@use "../../styles/landing" as *;
+
 .container {
   width: 100%;
-  padding: 5rem 2rem;
-  @include flexCenter;
+  min-height: clamp(560px, 52vw, 780px);
   position: relative;
-  overflow: hidden;
+  isolation: isolate;
+  // Só na horizontal: o fundo sobe por cima do fim da section anterior
+  overflow-x: clip;
 
-  @include is-tablet-down {
-    padding: 4rem 1.5rem;
-  }
-
-  @include is-mobile-down {
-    padding: 3rem 1rem;
+  @media (max-width: 767.98px) {
+    min-height: 640px;
   }
 }
 
-.backgroundSlide {
+// O pulso chega a ~1600px de diâmetro: a camada sobra --pulse-room acima e
+// nas laterais (o overflow-x: clip da section corta só na borda da tela; em
+// cima ele passa por baixo dos Resultados). Embaixo termina na base da section,
+// com fade, para não aumentar a altura da página durante a animação
+.pulseLayer {
+  --pulse-room: 900px;
   position: absolute;
+  inset: calc(var(--pulse-room) * -1) calc(var(--pulse-room) * -1) 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 220px), transparent 100%);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 220px), transparent 100%);
+}
+
+// Véu e luz são caixas com tamanho próprio (não esticam com a largura da
+// section); o degradê vai até a borda da caixa com closest-side, sem corte
+.veil {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1100px, 96%);
+  height: 42%;
+  translate: -50% -50%;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(18, 4, 10, 0.55) 0%,
+    rgba(18, 4, 10, 0.25) 55%,
+    rgba(18, 4, 10, 0) 100%
+  );
+}
+
+// Luz vermelha atrás do mascote. A caixa ocupa a altura toda da section e
+// some (closest-side) antes de tocar o topo e a base, então nunca é cortada;
+// a largura tem teto para não esticar até as bordas em telas grandes
+.glow {
+  position: absolute;
+  left: 50%;
   top: 0;
-  left: 0;
+  width: min(1600px, 100%);
+  height: 100%;
+  translate: -50% 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    // Núcleo quente colado no mascote
+    radial-gradient(circle min(340px, 30vw) at 51% 47%, rgba(255, 82, 112, 0.22) 0%, rgba(255, 82, 112, 0) 100%),
+    // Halo carmim largo
+    radial-gradient(closest-side at 50% 50%, rgba(214, 32, 68, 0.3) 0%, rgba(214, 32, 68, 0.22) 45%, rgba(214, 32, 68, 0.06) 78%, rgba(214, 32, 68, 0) 100%);
+
+  @media (max-width: 767.98px) {
+    background:
+      radial-gradient(circle 46vw at 50% 42%, rgba(255, 82, 112, 0.28) 0%, rgba(255, 82, 112, 0) 100%),
+      radial-gradient(closest-side at 50% 46%, rgba(214, 32, 68, 0.24) 0%, rgba(214, 32, 68, 0.16) 55%, rgba(214, 32, 68, 0) 100%);
+  }
+}
+
+// Posição e tamanho medidos na mockup (centro em 51.4% x 44.7%, ~48% da altura)
+.mascot {
+  position: absolute;
+  left: 51.4%;
+  top: 47%;
+  height: 66%;
+  aspect-ratio: 1726 / 1814;
+  translate: -50% -50%;
+  z-index: 3;
+  pointer-events: none;
+
+  @media (max-width: 767.98px) {
+    top: 42%;
+    height: 54%;
+  }
+}
+
+.mascotFloat {
+  position: relative;
   width: 100%;
   height: 100%;
-  @include flexCenter;
-  overflow: hidden;
-  z-index: 1;
+  will-change: translate, rotate;
+  // Curva senoidal (sem o "freio" do ease-in-out padrão nos extremos) e o
+  // balanço num período diferente da subida: quando um para, o outro ainda
+  // está em movimento, então o mascote nunca fica parado
+  animation:
+    mascotBob 7s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate,
+    mascotSway 9.2s cubic-bezier(0.37, 0, 0.63, 1) -2.3s infinite alternate;
+
+  [data-frozen="true"] & {
+    animation-play-state: paused;
+  }
 }
 
-.wrapper {
-  @include flexCenter(true);
-  position: relative;
-  width: 100%;
-  max-width: 500px;
-  z-index: 2;
-  height: 460px;
-
-  @include is-laptop-down {
-    height: 400px;
-    max-width: 450px;
+@keyframes mascotBob {
+  from {
+    translate: 0 -6px;
   }
 
-  @include is-tablet-down {
-    height: 300px;
-    max-width: 580px;
+  to {
+    translate: 0 6px;
+  }
+}
+
+@keyframes mascotSway {
+  from {
+    rotate: -1deg;
   }
 
-  @include is-mobile-down {
-    height: 280px;
-    max-width: 420px;
+  to {
+    rotate: 1deg;
   }
 }
 
 .image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascotFloat {
+    animation: none;
+  }
+}
+
+// Palco do título e do botão: ocupa a section; só o botão recebe ponteiro
+.wrapper {
+  @include flexCenter(true);
   position: absolute;
-  height: 650px;
-  object-fit: cover;
-  z-index: 0;
-
-  @include is-tablet-down {
-    height: 450px;
-  }
-
-  @include is-mobile-down {
-    height: 400px;
-    left: -10%;
-    bottom: -30%;
-    object-fit: contain;
-  }
+  inset: 0;
+  z-index: 4;
+  padding-inline: 1rem;
+  pointer-events: none;
 }
 
 .backgroundText {
@@ -77,6 +159,8 @@
   color: white;
   position: absolute;
   z-index: 2;
+  // Um pouco acima do centro, como na mockup
+  translate: 0 -0.15em;
   text-shadow:
     -1px -1px 0 #b13b62,
     1px -1px 0 #b13b62,
@@ -118,6 +202,7 @@
   -webkit-text-fill-color: transparent;
   mix-blend-mode: screen;
   z-index: 1;
+  translate: 0 -0.15em;
   opacity: 0;
 
   @include is-tablet-down {
@@ -165,33 +250,71 @@
 
 .ctaButton {
   @include buttonResetBase;
-  @include hoverScale;
   position: absolute;
-  bottom: -10px;
+  // Centro do botão em ~65% da altura (mockup); o horizontal segue centralizado
+  top: 65%;
+  translate: 0 -50%;
   z-index: 3;
+  pointer-events: auto;
   color: #4c2121;
-  padding: 1.4rem 5rem;
+  padding: 1.2rem 4.25rem;
   font-size: 1.25rem;
-  font-weight: 600;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-  background: linear-gradient(0deg, rgb(243, 234, 234), rgb(235, 255, 255));
-  transition: none;
+  font-weight: 500;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.25),
+    0 0 36px rgba(255, 107, 121, 0.35),
+    inset 0 -3px 8px rgba(214, 120, 140, 0.25);
+  background: linear-gradient(180deg, #ffffff 0%, #fbe9ee 60%, #f4d3dc 100%);
+  // A escala fica com o framer-motion; sombra, borda e tom ficam aqui
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+
+  // Tom rosado do hover (degradê não anima, então entra por opacidade)
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(180deg, #fff6f8 0%, #ffdfe7 55%, #ffc8d4 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: #fff;
+    // Mesmas 3 camadas da base, para a sombra interpolar sem salto
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.3),
+      0 0 60px rgba(255, 107, 121, 0.55),
+      inset 0 -3px 8px rgba(214, 120, 140, 0.35);
+
+    &::before {
+      opacity: 1;
+    }
+  }
 
   @include is-mobile-large-down {
-    width: 100%;
+    width: calc(100% - 2rem);
+    max-width: 360px;
   }
 
   @include is-mobile-down {
     font-size: 1rem;
     padding: 1rem 3rem;
-    bottom: -25px;
-
+    top: 62%;
   }
 }
 
+// Centro da section: metade da altura da section = 50% da camada + metade da sobra
 .pulseEffect {
   position: absolute;
+  left: calc(50% - 100px);
+  top: calc(50% + var(--pulse-room) / 2 - 100px);
   width: 200px;
   height: 200px;
   border-radius: 50%;

@@ -1,0 +1,39 @@
+@use "../../styles/fallback-text" as text;
+
+.content {
+  @include text.fallback-content;
+}
+
+.title {
+  @include text.fallback-title;
+}
+
+.subtitle {
+  @include text.fallback-subtitle;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 0.5rem;
+
+  @include is-mobile-large-down {
+    justify-content: center;
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+
+  @include is-mobile-down {
+    flex-direction: column;
+  }
+}
+
+.action {
+  font-weight: 500;
+
+  @include is-mobile-down {
+    width: 100%;
+    justify-content: center;
+  }
+}

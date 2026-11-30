@@ -1,5 +1,5 @@
 // formGlobalSettings.config.ts
-import { RiFileAddLine, RiFileTextLine, RiHistoryLine, RiNotificationLine, RiSendPlaneLine, RiStarLine } from "react-icons/ri";
+import { RiFileAddLine, RiFileTextLine, RiHistoryLine, RiStarLine } from "react-icons/ri";
 import { SettingOption, SettingSection } from "@/features/form/types/form-settings.types";
 import { FormGlobalSettings } from "@/features/settings/types/formGlobalSettings.types";
 
@@ -67,63 +67,14 @@ export const FORM_GLOBAL_SETTINGS_SECTIONS: SettingSection[] = [{
   }, {
     id: "default-max-score",
     title: "Nota máxima padrão",
-    description: "Escala de pontuação usada em formulários novos (ex: 10, 100)",
+    // Sempre visível: formulário sem pontuação também usa a escala quando exige a nota final do avaliador.
+    description: "Escala da nota em formulários novos — calculada ou dada pelo avaliador (ex: 10, 100)",
     settingKey: "defaultMaxScore",
     defaultValue: 10,
     controlType: "number",
     min: 1,
     max: 1000,
     step: 1,
-    showWhen: {
-      settingKey: "defaultScoringMode",
-      value: ["enabled"],
-    },
-  }],
-}, {
-  id: "submission",
-  title: "Envio e respostas",
-  description: "Comportamento padrão de submissão para formulários novos",
-  icon: RiSendPlaneLine,
-  options: [{
-    id: "default-submission-mode",
-    title: "Modo de submissão padrão",
-    description: "Define se avaliações podem ser editadas após o envio em formulários novos",
-    settingKey: "defaultSubmissionMode",
-    defaultValue: "singleWithRevision",
-    controlType: "select",
-    selectOptions: [{
-      value: "single",
-      label: "Única",
-      description: "Não pode editar depois",
-    }, {
-      value: "singleWithRevision",
-      label: "Única com revisão",
-      description: "Pode editar até o fim do evento",
-    }, {
-      value: "multiple",
-      label: "Múltiplas",
-      description: "Permite reavaliações",
-    }],
-  }, {
-    id: "default-confirmation-message",
-    title: "Mensagem de confirmação padrão",
-    description: "Texto exibido após o envio em formulários novos (pode editar por formulário depois)",
-    settingKey: "defaultConfirmationMessage",
-    defaultValue: "",
-    controlType: "text",
-  }],
-}, {
-  id: "notifications",
-  title: "Notificações",
-  description: "Alertas sobre novas respostas",
-  icon: RiNotificationLine,
-  options: [{
-    id: "default-notify-on-submission",
-    title: "Notificar ao receber avaliação",
-    description: "Formulários novos já nascem notificando você a cada envio recebido",
-    settingKey: "defaultNotifyOnSubmission",
-    defaultValue: true,
-    controlType: "toggle",
   }],
 }, {
   id: "form-session",

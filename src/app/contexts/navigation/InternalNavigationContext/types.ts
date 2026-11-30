@@ -1,9 +1,10 @@
+import type { IconType } from "react-icons";
 /** Campos mínimos que todo meta deve ter */
 export type ViewMetaBase<ViewType extends string> = {
   id: ViewType;
   title: string;
   description: string;
-  icon: ReactNode;
+  icon?: IconType | null;
   [key: string]: unknown;
 };
 export type ViewMeta<ViewType extends string = string, Extra extends Record<string, unknown> = Record<string, unknown>> = ViewMetaBase<ViewType> & Extra;

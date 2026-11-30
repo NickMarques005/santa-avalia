@@ -185,31 +185,6 @@ export const SettingFormBuilderMaxScore: React.FC = () => (
   />
 );
 
-export const SettingFormBuilderSubmissionMode: React.FC = () => (
-  <ChoiceRow
-    fieldKey="defaultSubmissionMode"
-    label="Modo de envio ao criar formulário"
-    description="Se a avaliação enviada pode ser revisada, em formulários novos do evento."
-    options={[
-      { value: "single", label: "Única" },
-      { value: "singleWithRevision", label: "Única com revisão" },
-      { value: "multiple", label: "Múltiplas" },
-    ]}
-  />
-);
-
-export const SettingFormBuilderConfirmationMessage: React.FC = () => (
-  <InputRow
-    fieldKey="defaultConfirmationMessage"
-    label="Mensagem de confirmação padrão"
-    description="Texto exibido após o envio, em formulários novos do evento. Em branco = preferência pessoal."
-    type="text"
-    placeholder="Pessoal"
-    width={300}
-    max={500}
-  />
-);
-
 export const SettingFormBuilderRequireJustification: React.FC = () => (
   <ChoiceRow
     fieldKey="requireJustificationBelowAverage"

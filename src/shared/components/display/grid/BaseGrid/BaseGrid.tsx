@@ -2,7 +2,8 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
 import styles from "./BaseGrid.module.scss";
-import SkeletonCardGrid from "../../../feedback/skeleton/grid/SkeletonCardGrid";
+import { cappedGridColumns } from "@/shared/utils/ui/size/cappedGridColumns";
+import { useSkeletonItemHeight } from "@/shared/hooks/ui/useSkeletonItemHeight";
 import SkeletonBox from "../../../feedback/skeleton/box/SkeletonBox";
 import type { BaseGridProps } from "./types";
 import Pagination from "@/shared/components/navigation/pagination/BasePagination";
@@ -12,11 +13,11 @@ const BaseGrid = <T extends object>({
   renderCard,
   reloadLoading = false,
   initialLoading = false,
-  initialLoadingComponent,
   paginatedLoadingComponent,
   paginatedSkeletonCount,
   paginatedSkeletonItem,
   skeletonCard,
+  skeletonCardHeight = 180,
   paginatedSkeletonRows = 2,
   emptyComponent,
   isEmpty,
@@ -34,7 +35,7 @@ const BaseGrid = <T extends object>({
   manualLoadComponent,
   autoLoadLimit = Infinity,
   loadMoreDebounceMs = 800,
-  maxColumns = 4,
+  maxColumns = 6,
   // Pagination props
   usePagination = false,
   currentPage = 1,
@@ -52,28 +53,10 @@ const BaseGrid = <T extends object>({
   const [localInitialVisible, setLocalInitialVisible] = useState(false);
   const [localPaginatedVisible, setLocalPaginatedVisible] = useState(false);
 
-  // Mede o height real do primeiro card renderizado (via ResizeObserver) e
-  // mantém em cache: skeletons (initial/reload/loadMore) usam esse valor
-  // pra bater com o height de qualquer card que o BaseGrid estiver
-  // renderizando, em vez de um height fixo arbitrário. O ref sobrevive a
-  // `items` esvaziando (ex.: troca de filtro), então o cache continua
-  // valendo pro próximo skeleton mesmo sem card na tela naquele instante.
-  const [firstCardEl, setFirstCardEl] = useState<HTMLDivElement | null>(null);
-  const cardHeightRef = useRef<number | undefined>(undefined);
-  const [skeletonCardHeight, setSkeletonCardHeight] = useState<number | undefined>(undefined);
-
-  useEffect(() => {
-    if (!firstCardEl || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(([entry]) => {
-      const h = entry.contentRect.height;
-      if (h > 0 && Math.round(h) !== cardHeightRef.current) {
-        cardHeightRef.current = Math.round(h);
-        setSkeletonCardHeight(cardHeightRef.current);
-      }
-    });
-    ro.observe(firstCardEl);
-    return () => ro.disconnect();
-  }, [firstCardEl]);
+  // Skeletons (inicial/reload/loadMore) moram neste mesmo grid e travam na
+  // altura medida do card real — largura e altura sempre iguais às do item.
+  const skeletonShape = skeletonCard ?? paginatedSkeletonItem;
+  const { height: skeletonHeight, measureRef } = useSkeletonItemHeight(skeletonShape);
   const initialTimerRef = useRef<number | null>(null);
   const paginatedTimerRef = useRef<number | null>(null);
   const initialStartRef = useRef<number | null>(null);
@@ -166,13 +149,6 @@ const BaseGrid = <T extends object>({
     };
   }, [isLoadingMore, reloadLoading, loadMoreDebounceMs]);
 
-  // A grade real só é limitada a `maxColumns` quando `maxCardWidth` está
-  // definido (é ele que trava `containerMaxWidth`) — sem isso o CSS
-  // `auto-fill` deixa a grade crescer livremente. Os skeletons espelham
-  // esse mesmo limite condicional pra não ficarem mais estreitos que a
-  // grade real em telas largas.
-  const skeletonMaxColumns = maxCardWidth ? maxColumns : undefined;
-
   const showLoaderItem = isLoadingMore || reloadLoading || localPaginatedVisible;
   const manualSentinelActive =
     !usePagination &&
@@ -222,15 +198,7 @@ const BaseGrid = <T extends object>({
     if ("__isLoader" in item) {
       return (
         <div key={`loader-${index}`} className={styles.loaderWrapper}>
-          {paginatedLoadingComponent ?? (
-            <SkeletonCardGrid
-              cardMinWidth={minCardWidth}
-              gridGap={gap}
-              maxColumns={skeletonMaxColumns}
-              cardHeight={skeletonCardHeight ? `${skeletonCardHeight}px` : undefined}
-              SkeletonRenderer={skeletonCard}
-            />
-          )}
+          {paginatedLoadingComponent}
         </div>
       );
     }
@@ -242,7 +210,7 @@ const BaseGrid = <T extends object>({
           : skeletonItem
         : (
             <SkeletonBox
-              height={skeletonCardHeight ? `${skeletonCardHeight}px` : "180px"}
+              height={skeletonHeight ? "100%" : `${skeletonCardHeight}px`}
               width="100%"
               radius="10px"
               animationDelay={`${item.__skeletonId * 0.05}s`}
@@ -253,6 +221,7 @@ const BaseGrid = <T extends object>({
         <div
           key={`skeleton-${item.__skeletonId}`}
           className={clsx(styles.cardWrapper, cardClassName)}
+          style={{ height: skeletonHeight, aspectRatio: cardAspectRatio ?? undefined }}
         >
           {skeletonContent}
         </div>
@@ -286,7 +255,7 @@ const BaseGrid = <T extends object>({
     return (
       <div
         key={index}
-        ref={index === 0 ? setFirstCardEl : undefined}
+        ref={index === 0 ? measureRef : undefined}
         className={clsx(styles.cardWrapper, cardClassName)}
         style={wrapperStyle}
       >
@@ -295,30 +264,33 @@ const BaseGrid = <T extends object>({
     );
   };
 
+  const containerMaxWidth = maxCardWidth
+    ? `calc(${maxCardWidth}px * ${maxColumns} + ${gap}px * ${Math.max(0, maxColumns - 1)})`
+    : "100%";
+
+  const gridStyle: React.CSSProperties = {
+    gridTemplateColumns: cappedGridColumns(minCardWidth, gap, maxColumns),
+    gap,
+    maxWidth: containerMaxWidth,
+    width: "100%",
+    margin: "0 auto",
+  };
+
   if (initialLoading || localInitialVisible) {
+    const skeletons: RowItem[] = Array.from({ length: Math.max(columns * 2, 4) }, (_, i) => ({
+      __isSkeleton: true,
+      __skeletonId: i,
+    }));
     return (
       <div ref={wrapperRef} className={clsx(styles.gridContainer, wrapperClassName)}>
-        {initialLoadingComponent ?? (
-          <SkeletonCardGrid
-            items={Math.max(columns * 2, 4)}
-            cardMinWidth={minCardWidth}
-            gridGap={gap}
-            maxColumns={skeletonMaxColumns}
-            cardHeight={skeletonCardHeight ? `${skeletonCardHeight}px` : undefined}
-            SkeletonRenderer={skeletonCard}
-          />
-        )}
+        <div className={clsx(styles.grid, className)} style={gridStyle}>
+          {skeletons.map(renderItem)}
+        </div>
       </div>
     );
   }
 
   const isGridEmpty = isEmpty ?? (!initialLoading && items.length === 0);
-
-  const gridTemplateColumns = `repeat(auto-fill, minmax(${minCardWidth}px, 1fr))`;
-
-  const containerMaxWidth = maxCardWidth
-    ? `calc(${maxCardWidth}px * ${maxColumns} + ${gap}px * ${Math.max(0, maxColumns - 1)})`
-    : "100%";
 
   return (
     <div ref={wrapperRef} className={clsx(styles.gridContainer, wrapperClassName)}>
@@ -333,16 +305,7 @@ const BaseGrid = <T extends object>({
         </div>
       ) : (
         <>
-          <div
-            className={clsx(styles.grid, className)}
-            style={{
-              gridTemplateColumns,
-              gap,
-              maxWidth: containerMaxWidth,
-              width: "100%",
-              margin: "0 auto",
-            }}
-          >
+          <div className={clsx(styles.grid, className)} style={gridStyle}>
             {itemsWithLoaders.map(renderItem)}
           </div>
 

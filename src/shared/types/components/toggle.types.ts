@@ -42,7 +42,7 @@ export type TogglesMap = Record<string, ToggleState | undefined>;
 
 /**
  * Define a aparência da forma do botão.
- * `caustics` (fundo "oceano com caustics" animado, o mesmo do SidebarIconWrapper) só tem estilo em
+ * `caustics` (degradê com a luz animada do <NeuroNoiseShader />) só tem estilo em
  * `scheme="action"` — em outro scheme o botão fica sem fundo.
  */
 export type ButtonVariant = "filled" | "outline" | "ghost" | "glass" | "block" | "caustics";

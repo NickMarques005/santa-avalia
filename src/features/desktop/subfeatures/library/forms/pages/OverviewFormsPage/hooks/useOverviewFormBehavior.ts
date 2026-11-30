@@ -50,9 +50,9 @@ export function useOverviewFormBehavior({ scope, sort, status, editingNow }: Use
     async (id: string) => {
       try {
         await deleteMutation.mutateAsync({ formId: id });
-        success("O formulário foi removido da sua biblioteca", "Formulário excluído com sucesso");
+        success("Ele fica 30 dias na lixeira antes de ser excluído de vez", "Formulário movido para a lixeira");
       } catch (e) {
-        error(extractErrorMessage(e, "Não foi possível excluir o formulário."));
+        error(extractErrorMessage(e, "Não foi possível mover o formulário para a lixeira."));
       }
     },
     [deleteMutation, success, error],
@@ -83,9 +83,9 @@ export function useOverviewFormBehavior({ scope, sort, status, editingNow }: Use
         } else {
           await restoreMyMutation.mutateAsync({ formId: item.id });
         }
-        success("O formulário voltou como rascunho", "Formulário restaurado");
+        success("O formulário voltou como rascunho", "Formulário desarquivado");
       } catch (e) {
-        error(extractErrorMessage(e, "Não foi possível restaurar o formulário."));
+        error(extractErrorMessage(e, "Não foi possível desarquivar o formulário."));
       }
     },
     [restoreMyMutation, restoreEventMutation, refetch, success, error],

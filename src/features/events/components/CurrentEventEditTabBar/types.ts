@@ -1,4 +1,4 @@
-import { TabVariant } from "@/shared/components/navigation/tab/BaseTabsBar/types";
+import { TabVariant } from "@/shared/types/components/tab.types";
 
 export interface CurrentEventEditTabBarProps {
     variant: TabVariant;

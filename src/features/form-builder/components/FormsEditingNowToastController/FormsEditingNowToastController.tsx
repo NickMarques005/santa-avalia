@@ -59,7 +59,7 @@ const FormsEditingNowToasts: React.FC<{ userId: string }> = ({ userId }) => {
     const tab = items.every((item) => item.type === "event") ? "project" : "mine";
     const view = () => {
       close();
-      navigate(`/${CompleteDesktopPaths.LIBRARY_FORMS}/${FORMS_TAB_SLUG[tab]}?${FORMS_EDITING_NOW_PARAM}=1`);
+      navigate(`${CompleteDesktopPaths.LIBRARY_FORMS}/${FORMS_TAB_SLUG[tab]}?${FORMS_EDITING_NOW_PARAM}=1`);
     };
 
     // Mesmo `id`: o react-hot-toast atualiza o toast aberto em vez de empilhar outro.

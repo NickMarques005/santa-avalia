@@ -1,6 +1,7 @@
 import React from "react";
 import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
 import { RatingBuilderFieldProps } from "./types";
+import type { ScaleConfig } from "@/features/form/types/form-question-config.types";
 import BuilderEditableRating from "../_editable-fields/BuilderEditableRating";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 
@@ -15,7 +16,7 @@ const RatingBuilderField: React.FC<RatingBuilderFieldProps> = ({
 }) => {
   const { updateQuestion } = useBuilderFormActions();
 
-  const handleScaleChange = (newScale: any) => {
+  const handleScaleChange = (newScale: ScaleConfig) => {
     updateQuestion(sectionId, fieldConfig.id, { scale: newScale });
   };
 

@@ -76,8 +76,8 @@ export interface ScoringSlice {
 
 export interface SettingsActions {
   setSettings: (settings: FormSettings) => void;
-  updateSetting: (settingKey: string, value: any) => void;
-  getSetting: (settingKey: string) => any;
+  updateSetting: (settingKey: string, value: unknown) => void;
+  getSetting: (settingKey: string) => unknown;
   resetSettings: () => void;
   getSettings: () => FormSettings;
 }
@@ -296,13 +296,6 @@ export interface PersistenceActions {
 }
 
 // Actions de validação
-export interface ValidationActions {
-  validateForm: () => boolean;
-  validateSection: (sectionId: string) => boolean;
-  validateQuestion: (sectionId: string, questionId: string) => boolean;
-  getValidationErrors: () => string[];
-}
-
 // Actions de inicialização e reset
 export interface LifecycleActions {
   initialize: (formId: string | null) => Promise<void>;
@@ -635,7 +628,6 @@ export interface FormBuilderActions
     RelatedDataActions,
     ApiActions,
     PersistenceActions,
-    ValidationActions,
     LifecycleActions,
     EditSelectionActions,
     ClipboardActions,

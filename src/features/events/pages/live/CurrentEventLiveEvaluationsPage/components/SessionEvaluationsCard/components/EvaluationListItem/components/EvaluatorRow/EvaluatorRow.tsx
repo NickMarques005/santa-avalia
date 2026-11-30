@@ -1,5 +1,5 @@
 import React from "react";
-import { LuEye, LuLock } from "react-icons/lu";
+import { LuChartColumn, LuEye, LuLock } from "react-icons/lu";
 import styles from "../../EvaluationListItem.module.scss";
 import { FaUser } from "react-icons/fa";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
@@ -60,9 +60,12 @@ const EvaluatorRow: React.FC<EvaluatorRowProps> = ({
         ...((isCurrentUser || canManage) && VIEWABLE_STATUSES.includes(status)
           ? [{ label: "Ver respostas", value: "view" as const, icon: LuEye }]
           : []),
-        // O live não lista descartadas: descartar/restaurar fica nos resultados e na página de edição.
+        ...(canManage && status === "completed"
+          ? [{ label: "Ver resultados", value: "results" as const, icon: LuChartColumn }]
+          : []),
+        // Descartada continua listada (marcada): o menu traz "Restaurar"; enviadas trazem "Descartar".
         ...(canManage
-          ? getEvaluationManageActions(evaluation, { consolidation: false })
+          ? getEvaluationManageActions(evaluation)
           : isCurrentUser
             ? getSelfNoShowAction(evaluation)
             : []),
@@ -101,6 +104,7 @@ const EvaluatorRow: React.FC<EvaluatorRowProps> = ({
       <EvaluationStatusPill
         status={status}
         startedLate={evaluation?.startedLate}
+        discarded={evaluation?.discarded}
         dueAt={dueAt}
         className={styles.statusBadge}
       />

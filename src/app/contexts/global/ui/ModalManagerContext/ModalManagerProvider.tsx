@@ -2,11 +2,10 @@ import React, { useCallback, useMemo, useState } from "react";
 import { v4 as uuid } from "uuid";
 import { ModalManagerContext } from "./ModalManagerContext";
 import {
-  ModalOptions,
   ModalManagerContextType,
   ModalOpenParams
 } from "./types";
-import { ModalInstance, ModalType } from "@/shared/types/components/modal.types";
+import { ModalInstance } from "@/shared/types/components/modal.types";
 
 export const ModalManagerProvider = ({ children }: { children: React.ReactNode }) => {
   const [stack, setStack] = useState<ModalInstance[]>([]);
@@ -24,7 +23,6 @@ export const ModalManagerProvider = ({ children }: { children: React.ReactNode }
         props,
         isBlocking: options.isBlocking ?? true,
         onClose: options.onClose,
-        priority: options.priority ?? 0,
       };
       setStack((prev) => (options.replace ? [newModal] : [...prev, newModal]));
       return id;
@@ -40,13 +38,13 @@ export const ModalManagerProvider = ({ children }: { children: React.ReactNode }
   }, []);
 
   const replaceModal = useCallback(
-    (args: { type: ModalType; props?: any; options?: ModalOptions }): string => {
+    (args: ModalOpenParams): string => {
       return openModal({ ...args, options: { ...args.options, replace: true } });
     },
     [openModal]
   );
 
-  const updateModal = useCallback((id: string, newProps: Partial<any>) => {
+  const updateModal = useCallback((id: string, newProps: Record<string, unknown>) => {
     setStack((prev) =>
       prev.map((m) => (m.id === id ? { ...m, props: { ...m.props, ...newProps } } : m))
     );

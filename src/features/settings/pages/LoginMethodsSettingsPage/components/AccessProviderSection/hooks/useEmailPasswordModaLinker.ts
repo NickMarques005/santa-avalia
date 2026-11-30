@@ -3,7 +3,7 @@ import { useModalManager } from "@/app/contexts/global/ui/ModalManagerContext";
 import { useEffect, useRef, useState } from "react";
 import { isFirebaseError } from "@/shared/types/type-guards/isFirebaseError";
 import { firebaseAuthService } from "@/resources/firebase/services/FirebaseAuthService";
-import { useAuthService } from "@/features/auth/hooks/useAuthService";
+import { useGetCustomToken } from "@/features/auth/services/getCustomToken";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { firebaseProviderService } from "@/resources/firebase/services/FirebaseProviderService";
 import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
@@ -14,7 +14,7 @@ import { ShowPasswordState } from "@/shared/types/auth/authForm.types";
 export const useLinkEmailPasswordModalLinker = () => {
   const { user } = useUser();
   const { openModal, closeModal, updateModal } = useModalManager();
-  const { getCustomToken } = useAuthService();
+  const getCustomToken = useGetCustomToken();
   const { linkUserProvider } = useSettingsLoginMethodsService();
   const { refreshProviders } = useLoginMethods();
   const { error, success } = useRequestToast();

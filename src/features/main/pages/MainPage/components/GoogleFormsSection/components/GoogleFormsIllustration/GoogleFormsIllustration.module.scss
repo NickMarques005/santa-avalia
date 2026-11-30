@@ -1,0 +1,577 @@
+@use "../../../../styles/landing" as *;
+
+// Ilustração do Google Forms: tamanhos em em, escalando com a largura do container
+// (--fx-font vem da config em cqi). Cores copiadas da referência "master"
+.illustration {
+  // Google Forms
+  --gf-paper: #f7f2fb;
+  --gf-band: #d9ccfa;
+  --gf-band-top: #6b4fe0;
+  --gf-title-bg: #efe7fb;
+  --gf-ink: #2a2147;
+  --gf-ink-soft: #4a4263;
+  --gf-line: #e2daee;
+  --gf-radio: #7d6cc9;
+  // Santa Avalia: base opaca (o vidro antigo já composto sobre o fundo da landing),
+  // para nada das fibras aparecer por dentro do card
+  --sa-glass-top: #631426;
+  --sa-glass-bottom: #380b18;
+  --sa-border: rgba(255, 107, 121, 0.42);
+  --sa-rim: rgba(255, 205, 214, 0.55);
+  --sa-ink: #fbeef1;
+  --sa-ink-soft: rgba(251, 238, 241, 0.72);
+  --sa-box: rgba(255, 255, 255, 0.04);
+  --sa-box-border: rgba(255, 255, 255, 0.09);
+  --sa-red: #d8304a;
+  --sa-red-deep: #8e1830;
+  --sa-grade: #ff4d63;
+  // Mascote: volume (sombra curta) e glow (sombra larga coral/vinho)
+  --mascot-volume: rgba(40, 4, 12, 0.6);
+  --mascot-glow: rgba(255, 70, 100, 0.45);
+  --mascot-spec: 0.7;
+
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  font-family: var(--font-heading);
+  font-size: var(--fx-font, 1.45cqi);
+  line-height: 1.3;
+}
+
+.sceneInner {
+  position: absolute;
+  inset: 0;
+  // Perspectiva aplicada aqui (pai direto dos painéis); sem preserve-3d, a ordem do DOM
+  // decide o empilhamento: fibras, pulsos, painéis e chips
+}
+
+// Fibras: atrás de tudo, pontas escondidas atrás dos painéis e esmaecidas
+.fibers {
+  position: absolute;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  $tips: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 18%, #000 82%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: $tips;
+  mask-image: $tips;
+}
+
+// Painéis
+
+// Card + badge: o grupo fica plano e centralizado no ponto da config; só o card inclina
+.cardGroup {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05em;
+  padding-bottom: 1.2em;
+  border-radius: 0.9em;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.googlePanel {
+  // 0 a 1: pulse vermelho quando o export do Santa Avalia chega (via GSAP)
+  --export-pulse: 0;
+
+  background: var(--gf-paper);
+  color: var(--gf-ink);
+  border-top: 0.3em solid var(--gf-band-top);
+  box-shadow:
+    0 0.15em 0 rgba(255, 255, 255, 0.6) inset,
+    0 2.5em 4em -1em rgba(10, 2, 20, 0.7),
+    0 0 3em rgba(120, 90, 230, 0.25),
+    0 0 calc(1em + var(--export-pulse) * 3em) calc(var(--export-pulse) * 0.4em)
+      rgba(255, 60, 90, calc(var(--export-pulse) * 0.6));
+
+  // Brilho vermelho por dentro do card, vindo do topo
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(120% 70% at 50% 0%, rgba(255, 70, 100, 0.22), rgba(255, 70, 100, 0) 70%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 90, 110, 0.8),
+      inset 0 0 2.2em rgba(255, 60, 90, 0.35);
+    opacity: var(--export-pulse);
+  }
+}
+
+.googleHeader {
+  padding: 0.7em 1em;
+  background: var(--gf-band);
+  font-size: 1.15em;
+  font-weight: 500;
+}
+
+.googleTitle {
+  margin-top: -1.05em;
+  padding: 0.5em 0.9em 0.7em;
+  background: var(--gf-title-bg);
+  border-bottom: 1px solid var(--gf-line);
+  font-size: 1.3em;
+  font-weight: 500;
+}
+
+.question {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  margin-inline: 0.9em;
+  padding-bottom: 0.65em;
+  font-size: 0.92em;
+
+  .googlePanel & + & {
+    padding-top: 0.6em;
+  }
+
+  .googlePanel & {
+    border-bottom: 1px solid var(--gf-line);
+  }
+
+  .googlePanel &:last-child {
+    border-bottom: none;
+  }
+
+  .santaPanel & {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+}
+
+.googleBox {
+  padding: 0.6em;
+  border-radius: 0.5em;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.questionLabel {
+  font-weight: 500;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding-left: 0.4em;
+  color: var(--gf-ink-soft);
+
+  .santaPanel & {
+    color: var(--sa-ink-soft);
+  }
+}
+
+.radio {
+  flex-shrink: 0;
+  width: 0.95em;
+  height: 0.95em;
+  border-radius: 50%;
+  border: 1.5px solid var(--gf-radio);
+
+  .santaPanel & {
+    border-color: rgba(255, 255, 255, 0.42);
+  }
+}
+
+.radioChecked {
+  border-color: #5a3fd1;
+  background: radial-gradient(circle, #5a3fd1 0 45%, rgba(90, 63, 209, 0) 50%);
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 0.4em;
+}
+
+.scaleItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 0.92em;
+}
+
+.input {
+  padding: 0.55em 0.7em;
+  border-radius: 0.45em;
+  border: 1px solid var(--gf-line);
+  background: #fff;
+  color: #8a8299;
+  font-size: 0.9em;
+
+  .santaPanel & {
+    border-color: transparent;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(251, 238, 241, 0.45);
+  }
+}
+
+// Vinho escuro com filete claro de 1px no topo
+.santaPanel {
+  background: linear-gradient(180deg, var(--sa-glass-top), var(--sa-glass-bottom));
+  border: 1px solid var(--sa-border);
+  color: var(--sa-ink);
+  // Mais respiro que o Google Forms, como na referência
+  gap: 1.35em;
+  box-shadow:
+    inset 0 1px 0 var(--sa-rim),
+    0 2.5em 4em -1em rgba(10, 0, 4, 0.75),
+    0 0 3.5em rgba(255, 50, 80, 0.22);
+}
+
+.santaHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.75em 1em;
+  background: rgba(0, 0, 0, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 1.15em;
+  font-weight: 500;
+}
+
+.santaHeaderMascot {
+  width: 1.9em;
+}
+
+.santaTags {
+  display: flex;
+  gap: 0.5em;
+  padding-inline: 0.9em;
+}
+
+.weightPill,
+.scoringPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.3em 0.85em;
+  border-radius: 999px;
+  font-size: 0.92em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.weightPill {
+  background: var(--sa-red);
+  color: #fff;
+  box-shadow: 0 0 1em rgba(255, 60, 90, 0.35);
+}
+
+.scoringPill {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--sa-ink-soft);
+
+  svg {
+    flex-shrink: 0;
+    width: 0.95em;
+    height: 0.95em;
+  }
+}
+
+.santaBox {
+  padding: 0.6em;
+  border-radius: 0.5em;
+  background: var(--sa-box);
+  border: 1px solid var(--sa-box-border);
+}
+
+// Conteúdo da questão: o Google Forms começa preenchido e o Santa Avalia vazio (o
+// GSAP troca conteúdo e espaço vazio ao longo do loop)
+.questionContent {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+
+  .santaPanel & {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+// Espaço vazio da questão (contorno tracejado + linhas-esqueleto)
+.slot {
+  --slot-line: rgba(255, 220, 230, 0.2);
+  --slot-bar: rgba(255, 255, 255, 0.07);
+
+  position: absolute;
+  inset: 0 0 0.65em;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6em;
+  padding-inline: 0.8em;
+  border: 1px dashed var(--slot-line);
+  border-radius: 0.5em;
+  pointer-events: none;
+
+  .santaBox &,
+  .googleBox & {
+    inset: 0.3em;
+  }
+
+  .googlePanel & {
+    --slot-line: rgba(125, 108, 201, 0.35);
+    --slot-bar: rgba(42, 33, 71, 0.08);
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  span {
+    height: 0.55em;
+    width: 58%;
+    border-radius: 999px;
+    background: var(--slot-bar);
+  }
+
+  span + span {
+    width: 36%;
+  }
+}
+
+// Contorno que acende quando um card encaixa na questão
+.landing {
+  position: absolute;
+  inset: -0.2em -0.3em 0.1em;
+  border-radius: 0.55em;
+  border: 1px solid rgba(255, 140, 160, 0.85);
+  box-shadow: 0 0 1.2em rgba(255, 70, 100, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.finalGrade {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0.2em 0.9em 0;
+  padding: 0.7em 0.8em;
+  border-radius: 0.5em;
+  background: rgba(0, 0, 0, 0.22);
+  font-size: 1.05em;
+  font-weight: 500;
+}
+
+// Começa escondida: aparece contando quando os pesos são aplicados (GSAP)
+.finalGradeValue {
+  display: inline-block;
+  opacity: 0;
+  visibility: hidden;
+  font-variant-numeric: tabular-nums;
+  color: var(--sa-grade);
+  font-size: 1.5em;
+  font-weight: 500;
+  text-shadow: 0 0 0.6em rgba(255, 60, 90, 0.45);
+}
+
+// Badges circulares acima dos cards: mesmo tamanho, profundidade e brilho, cada um
+// na sua cor. O encaixe centraliza; a face é o que o GSAP anima
+.badge {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: var(--badge-size, 7.5cqi);
+  aspect-ratio: 1;
+  transform: translate(-50%, -1.1em);
+}
+
+.badgeFace {
+  --badge-light: #8a5cf0;
+  --badge-dark: #2a1257;
+  --badge-rim: rgba(196, 170, 255, 0.55);
+  --badge-glow: rgba(140, 100, 255, 0.4);
+
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, var(--badge-light), var(--badge-dark) 72%);
+  border: 1px solid var(--badge-rim);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -0.3em 0.6em rgba(0, 0, 0, 0.35),
+    0 0.5em 0.9em -0.2em rgba(10, 0, 6, 0.6),
+    0 0 1.6em var(--badge-glow);
+  will-change: transform;
+
+  img {
+    width: 62%;
+    height: 62%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 0.12em 0.15em rgba(10, 0, 6, 0.45));
+  }
+}
+
+// Face escura na cor de cada um: o logo (roxo / vinho claro) fica mais claro que o fundo
+.badgeGoogle {
+  --badge-light: #6b45d6;
+  --badge-dark: #1f0c45;
+}
+
+.badgeSanta {
+  --badge-light: #8c1d36;
+  --badge-dark: #2c0712;
+  --badge-rim: rgba(255, 107, 121, 0.5);
+  --badge-glow: rgba(255, 60, 90, 0.35);
+
+  img {
+    width: 70%;
+    height: 70%;
+  }
+}
+
+// Card claro com espessura (sombra sólida embaixo) e sombra projetada; viaja da
+// questão do Google Forms até a do Santa Avalia (posição via GSAP)
+.floatCard {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  padding: 0.8em 0.9em;
+  border-radius: 0.7em;
+  background: linear-gradient(180deg, #fbf4f7, #f1e3ea);
+  color: var(--gf-ink);
+  box-shadow:
+    0 0.35em 0 #d6bcc8,
+    0 1.6em 2.4em -0.6em rgba(10, 0, 6, 0.65);
+  will-change: transform;
+}
+
+.floatCardTitle {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.floatOption {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.9em;
+  color: var(--gf-ink-soft);
+}
+
+.floatScale {
+  display: flex;
+  justify-content: space-between;
+}
+
+.floatInput {
+  height: 1.6em;
+  border-radius: 0.4em;
+  border: 1px solid var(--gf-line);
+  background: #fff;
+}
+
+// Selo "Pesos ✓": pílula vermelha com espessura
+.weightBadge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  padding: 0.45em 1em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e8435c, #b8213a);
+  color: #fff;
+  font-size: 1.15em;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 218, 0.6),
+    0 0.3em 0 var(--sa-red-deep),
+    0 1.2em 2em -0.5em rgba(255, 40, 70, 0.45);
+  opacity: 0;
+  visibility: hidden;
+
+  svg {
+    flex-shrink: 0;
+    width: 1.05em;
+    height: 1.05em;
+    stroke-width: 3;
+  }
+}
+
+// Passos num trilho compacto e centralizado, ligados por um traço curto; acendem em
+// sequência (opacidade via GSAP)
+.steps {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  border: 1px solid rgba(255, 107, 121, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+
+  @include is-mobile-down {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.25rem;
+    border-radius: 1rem;
+  }
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.3rem;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: $landing-text-soft;
+  white-space: nowrap;
+
+  & + &::before {
+    content: "";
+    width: 1.1rem;
+    height: 1px;
+    margin-right: 0.25rem;
+    background: rgba(255, 107, 121, 0.35);
+  }
+
+  @include is-mobile-down {
+    & + &::before {
+      display: none;
+    }
+  }
+}
+
+.stepNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  background: rgba(255, 107, 121, 0.16);
+  color: $landing-accent;
+  font-size: 0.75rem;
+  font-weight: 500;
+}

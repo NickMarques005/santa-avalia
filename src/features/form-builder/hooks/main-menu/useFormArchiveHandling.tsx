@@ -1,24 +1,36 @@
 import { useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import { useArchiveMyForm } from "@/features/form/services/useArchiveMyForm.api";
+import { useArchiveEventForm } from "@/features/form/services/useArchiveEventForm.api";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useFormBuilderNavigation } from "@/shared/hooks/navigation/nav-types/useFormBuilderNavigation";
+import { getCompleteResourcePath } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 
-export const useFormArchiveHandling = () => {
+// `eventId` presente = form do evento: vai pela rota do evento (canManageResources + evento aberto, e atualiza as
+// listas do evento) e volta para a aba de formulários do evento; sem ele, form individual da biblioteca.
+export const useFormArchiveHandling = (eventId?: string | null) => {
   const { success, error } = useRequestToast();
+  const navigate = useNavigate();
   const { navigateToFormBuilderRoot } = useFormBuilderNavigation();
-  const archiveMutation = useArchiveMyForm();
+  const archiveMyMutation = useArchiveMyForm();
+  const archiveEventMutation = useArchiveEventForm();
 
   const executeFormArchival = useCallback(
     async (formId: string) => {
       try {
-        await archiveMutation.mutateAsync({ formId });
+        if (eventId) {
+          await archiveEventMutation.mutateAsync({ eventId, formId });
+        } else {
+          await archiveMyMutation.mutateAsync({ formId });
+        }
         success("O formulário saiu das listagens ativas", "Formulário arquivado com sucesso");
-        navigateToFormBuilderRoot();
+        if (eventId) navigate(getCompleteResourcePath(eventId, "FORMS"));
+        else navigateToFormBuilderRoot();
       } catch (e) {
         error(e instanceof Error ? e.message : "Não foi possível arquivar o formulário.");
       }
     },
-    [archiveMutation, success, error, navigateToFormBuilderRoot]
+    [eventId, archiveEventMutation, archiveMyMutation, success, error, navigate, navigateToFormBuilderRoot]
   );
 
   const cancelFormArchival = useCallback(() => {}, []);
@@ -26,6 +38,6 @@ export const useFormArchiveHandling = () => {
   return {
     executeFormArchival,
     cancelFormArchival,
-    isArchiving: archiveMutation.isPending,
+    isArchiving: archiveMyMutation.isPending || archiveEventMutation.isPending,
   };
 };

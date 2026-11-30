@@ -9,10 +9,16 @@
     --hs-card-shadow: rgba(0, 0, 0, 0.55);
     --hs-card-bg: rgba(255, 255, 255, 0.05);
     --hs-ctrl-bg: rgba(10, 12, 16, 0.72);
-    --hs-ctrl-border: rgba(255, 255, 255, 0.1);
     --hs-dot-active: #e2e8f0;
     --hs-dot-hover: rgba(255, 255, 255, 0.55);
-    --hs-arrow-hover-bg: rgba(255, 255, 255, 0.35);
+    --hs-nav-bg: rgba(16, 18, 24, 0.55);
+    --hs-nav-border: rgba(255, 255, 255, 0.1);
+    --hs-nav-icon: rgba(241, 245, 249, 0.75);
+    --hs-nav-hover: rgba(255, 255, 255, 0.08);
+    --hs-dot: rgba(255, 255, 255, 0.24);
+    --hs-dot-glow: rgba(226, 232, 240, 0.4);
+    --hs-horizon-line: rgba(255, 255, 255, 0.12);
+    --hs-horizon-glow: rgba(255, 255, 255, 0.04);
 }
 
 .variant-red {
@@ -26,10 +32,16 @@
     --hs-card-shadow: rgba(122, 61, 61, 0.4);
     --hs-card-bg: rgba(255, 255, 255, 0.05);
     --hs-ctrl-bg: rgba(24, 12, 12, 0.72);
-    --hs-ctrl-border: rgba(239, 68, 68, 0.2);
     --hs-dot-active: #ef4444;
     --hs-dot-hover: rgba(252, 165, 165, 0.7);
-    --hs-arrow-hover-bg: rgba(239, 68, 68, 0.6);
+    --hs-nav-bg: rgba(28, 8, 14, 0.55);
+    --hs-nav-border: rgba(255, 140, 152, 0.18);
+    --hs-nav-icon: rgba(255, 228, 232, 0.78);
+    --hs-nav-hover: rgba(255, 120, 135, 0.14);
+    --hs-dot: rgba(255, 220, 226, 0.22);
+    --hs-dot-glow: rgba(239, 68, 68, 0.55);
+    --hs-horizon-line: rgba(255, 120, 135, 0.22);
+    --hs-horizon-glow: rgba(200, 16, 46, 0.16);
 }
 
 .variant-blue {
@@ -43,24 +55,89 @@
     --hs-card-shadow: rgba(0, 20, 80, 0.45);
     --hs-card-bg: rgba(255, 255, 255, 0.05);
     --hs-ctrl-bg: rgba(4, 10, 20, 0.72);
-    --hs-ctrl-border: rgba(59, 130, 246, 0.22);
     --hs-dot-active: #3b82f6;
     --hs-dot-hover: rgba(147, 197, 253, 0.7);
-    --hs-arrow-hover-bg: rgba(37, 99, 235, 0.45);
+    --hs-nav-bg: rgba(6, 12, 26, 0.55);
+    --hs-nav-border: rgba(96, 165, 250, 0.2);
+    --hs-nav-icon: rgba(219, 234, 254, 0.78);
+    --hs-nav-hover: rgba(59, 130, 246, 0.16);
+    --hs-dot: rgba(219, 234, 254, 0.24);
+    --hs-dot-glow: rgba(59, 130, 246, 0.5);
+    --hs-horizon-line: rgba(96, 165, 250, 0.22);
+    --hs-horizon-glow: rgba(37, 99, 235, 0.14);
 }
 
+// A altura da seção mora aqui: root (slides) cresce e a barra de controles fica embaixo, em largura total.
 .outerWrapper {
+    position: relative;
+    isolation: isolate;
     width: 100%;
+    // min-height (não height): com mascote o root pode pedir mais espaço e a seção cresce junto.
+    min-height: clamp(520px, 58vh, 620px);
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     background: var(--hs-outer-bg);
 }
 
+// Fundo próprio (prop `background`): largura total, atrás do root, sem capturar clique.
+.backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+// Com fundo próprio o root fica transparente e o bgGlow vira dois halos suaves: atrás do card ativo
+// (deslocado como ele quando há mascote) e atrás do mascote.
+.customBackground {
+    .root {
+        background: transparent;
+    }
+
+    .bgGlow::before {
+        top: 50%;
+        right: auto;
+        left: 50%;
+        width: min(72%, 860px);
+        height: 95%;
+        translate: -50% -50%;
+        background: radial-gradient(ellipse at center, var(--hs-glow-primary) 0%, transparent 66%);
+        filter: blur(28px);
+        opacity: 0.75;
+    }
+
+    .bgGlow::after {
+        bottom: -12%;
+        left: clamp(-80px, 35.29vw - 454px, 100px);
+        width: var(--hs-mascot-width);
+        height: 75%;
+        background: radial-gradient(ellipse at 50% 60%, var(--hs-glow-secondary) 0%, transparent 66%);
+        filter: blur(24px);
+        opacity: 0.7;
+    }
+
+    // Mesmo deslocamento do card ativo com mascote (12% da largura do card: min(60%, 680px)).
+    .hasMascot .bgGlow::before {
+        left: calc(50% + min(7.2%, 82px));
+    }
+
+    .root:not(.hasMascot) .bgGlow::after {
+        display: none;
+    }
+}
+
 .root {
+    // Mascote: largura responsiva + proporção da ilustração (980×1230) + respiro acima dela.
+    --hs-mascot-width: clamp(370px, 41.18vw - 96px, 420px);
+    --hs-mascot-ratio: 1.255;
+    --hs-mascot-headroom: 32px;
+
     position: relative;
     width: 100%;
-    max-width: 1600px;
-    height: clamp(520px, 58vh, 620px);
+    max-width: $hero-content-max-width;
+    flex: 1 1 auto;
+    min-height: 0;
     border-radius: 24px;
     overflow: hidden;
     isolation: isolate;
@@ -70,6 +147,11 @@
 
     -webkit-mask-image: linear-gradient(to right, transparent 0%, black 25%, black 75%, transparent 100%);
     mask-image: linear-gradient(to right, transparent 0%, black 25%, black 75%, transparent 100%);
+}
+
+// O mascote nunca é cortado no topo: a altura do root cobre a ilustração (bottom: -20px do .mascotWrapper) + respiro.
+.hasMascot {
+    min-height: calc(var(--hs-mascot-width) * var(--hs-mascot-ratio) - 20px + var(--hs-mascot-headroom));
 }
 
 .bgImage {
@@ -178,101 +260,209 @@
     left: clamp(-80px, 35.29vw - 454px, 100px);
     z-index: 20;
     pointer-events: none;
-    filter: drop-shadow(0 -8px 32px rgba(0, 0, 0, 0.5));
+    filter: drop-shadow(0 -8px 32px rgba(0, 0, 0, 0.5)) brightness(1.1) contrast(1.05);
+
 }
 
 .mascotImage {
-    width: clamp(370px, 41.18vw - 96px, 420px);
+    width: var(--hs-mascot-width);
     height: auto;
     display: block;
     user-select: none;
 }
 
+// Base da seção em largura total. A borda de cima é a camada `horizon` (shader) quando existe; a linha fina em CSS
+// (::before) é o fallback e some quando o canvas do shader marca data-ready.
 .controlsBar {
     position: relative;
     z-index: 30;
     flex-shrink: 0;
+    width: 100%;
     height: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--hs-ctrl-bg);
-    border: 1px solid var(--hs-ctrl-border);
+    background:
+        linear-gradient(180deg, var(--hs-horizon-glow) 0%, transparent 28px),
+        var(--hs-ctrl-bg);
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent 0%, var(--hs-horizon-line) 18%, var(--hs-horizon-line) 82%, transparent 100%);
+        transition: opacity 0.6s ease;
+    }
+
+    &:has([data-ready="true"])::before {
+        opacity: 0;
+    }
 }
 
+// Slide único: só a faixa do horizonte. O recorte corta apenas embaixo — o brilho sobe sobre o root,
+// mas a metade de baixo do shader não vaza para a página abaixo da seção.
+.horizonOnly {
+    height: 24px;
+    clip-path: inset(-56px 0 0 0);
+}
+
+// Centrada na borda de cima: metade sobre o root, metade dentro da barra. Abaixo dos controles e sem clique.
+.horizon {
+    position: absolute;
+    top: -56px;
+    left: 0;
+    right: 0;
+    height: 112px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+// Navegação numa pílula de vidro só: o desfoque fica recortado no formato dela (antes era um blur numa caixa
+// retangular invisível, que aparecia sobre o horizonte).
 .controls {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
-    gap: 12px;
-    backdrop-filter: blur(16px);
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--hs-nav-bg);
+    border: 1px solid var(--hs-nav-border);
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
     white-space: nowrap;
 }
 
 .arrowBtn {
-    width: 42px;
-    height: 42px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #f8fafc;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: var(--hs-nav-icon);
     cursor: pointer;
     flex-shrink: 0;
-    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    transition: background 0.2s ease, color 0.2s ease;
 
-    &:hover:not(:disabled) {
-        background: var(--hs-arrow-hover-bg);
-        border-color: transparent;
-        transform: scale(1.1);
+    &:hover {
+        background: var(--hs-nav-hover);
+        color: #fff;
     }
 
+    &:focus-visible {
+        outline: 2px solid var(--hs-dot-active);
+        outline-offset: 1px;
+    }
+
+    // Desabilitado só durante a transição do slide: sem esmaecer, senão pisca a cada troca.
     &:disabled {
-        opacity: 0.28;
         cursor: default;
     }
 }
 
 .dotsRow {
+    --hs-dot-size: 6px;
+
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 0 2px;
+    padding: 0 6px;
 }
 
+// Botão com a largura do ponto (círculo; o ativo vira pílula) e altura maior só para facilitar o clique.
 .dotBtn {
-    width: 10px;
-    height: 10px;
-    border-radius: 20px;
-    border: none;
-    background: rgba(255, 255, 255, 0.32);
-    cursor: pointer;
+    position: relative;
+    width: var(--hs-dot-size);
+    height: 20px;
     padding: 0;
-    transition: background 0.2s, width 0.25s, transform 0.2s;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 
-    &:hover {
+    &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: var(--hs-dot-size);
+        translate: 0 -50%;
+        border-radius: 999px;
+        background: var(--hs-dot);
+        transition: background 0.2s ease;
+    }
+
+    &:hover::before {
         background: var(--hs-dot-hover);
-        transform: scale(1.2);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--hs-dot-active);
+        outline-offset: 2px;
+        border-radius: 999px;
     }
 }
 
+// Ativo: trilho largo que enche no tempo do autoplay e recomeça na próxima troca.
 .dotActive {
-    width: 24px;
-    height: 10px;
-    border-radius: 999px;
-    background: var(--hs-dot-active);
-    transform: none;
+    width: 30px;
 
-    &:hover {
+    &::before,
+    &:hover::before {
+        background: var(--hs-dot);
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        height: var(--hs-dot-size);
+        // Largura (não scaleX): escala esticaria o border-radius e achataria a ponta esquerda.
+        width: var(--hs-dot-size);
+        translate: 0 -50%;
+        border-radius: 999px;
         background: var(--hs-dot-active);
-        transform: none;
+        box-shadow: 0 0 10px var(--hs-dot-glow);
+        animation: dotFill var(--hs-autoplay, 7000ms) linear forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::after {
+            width: 100%;
+            animation: none;
+        }
+    }
+}
+
+@keyframes dotFill {
+    from {
+        width: var(--hs-dot-size);
+    }
+    to {
+        width: 100%;
     }
 }
 
 @include is-tablet-down {
+    .outerWrapper {
+        min-height: clamp(500px, 55vh, 580px);
+    }
+
     .root {
-        height: clamp(500px, 55vh, 580px);
         border-radius: 18px;
 
         -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
@@ -288,12 +478,33 @@
     .mascotWrapper {
         display: none;
     }
+
+    // Mascote escondido: a altura volta a ser só a da seção.
+    .hasMascot {
+        min-height: 0;
+    }
+
+    // Sem mascote visível o card fica centrado: halo junto, sem o do mascote.
+    .customBackground {
+        .hasMascot .bgGlow::before {
+            left: 50%;
+        }
+
+        .bgGlow::after {
+            display: none;
+        }
+    }
 }
 
 @include is-mobile-large-down {
-    .root {
+    .outerWrapper {
         height: auto;
         min-height: 460px;
+    }
+
+    // Wrapper sem altura fixa: o root garante o espaço dos slides e cresce até o min-height da seção.
+    .root {
+        min-height: 400px;
         border-radius: 14px;
 
         -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);

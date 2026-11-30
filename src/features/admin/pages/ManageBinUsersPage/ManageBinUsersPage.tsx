@@ -275,7 +275,7 @@ const ManageBinUsersPage: React.FC = () => {
           `Excluir permanentemente todos os ${totalUsers} usuário${totalUsers !== 1 ? "s" : ""} da lixeira? Esta ação não pode ser desfeita.`,
           [`todos os ${totalUsers}`],
         )}
-        confirmText="Esvaziar lixeira"
+        confirmText={`Excluir ${totalUsers === 1 ? "1 usuário" : `${totalUsers} usuários`}`}
         cancelText="Cancelar"
         danger
         icon={LuTrash2}

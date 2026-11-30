@@ -84,7 +84,7 @@ export function useEventActivityControls(
     return { startDate: interval.start.toISOString(), endDate: interval.end.toISOString() };
   }, [isRangeActive, periodUnitFilter.selected, anchorDate]);
 
-  const { data: stats } = useGetEventActivityStats(eventId);
+  const { data: stats, isLoading: isStatsLoading } = useGetEventActivityStats(eventId);
   const scopeCounts = stats?.byScope ?? {};
   const totalInTimeRange = stats?.total ?? 0;
   const unreadInScopeCount = stats?.unread ?? 0;
@@ -107,6 +107,8 @@ export function useEventActivityControls(
     setView: viewToggle.onChange,
     scopeCounts,
     totalInTimeRange,
+    // Resumo do cabeçalho e chips dependem das stats: a página espera a primeira resposta
+    isStatsLoading,
     startDate,
     endDate,
   };

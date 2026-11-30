@@ -1,0 +1,115 @@
+.card {
+  --fpc-color: #c42a3c;
+
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.85rem 0.95rem;
+  background: #fff;
+  border: 1px solid #ece7e8;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(40, 20, 25, 0.04);
+
+  &.done {
+    --fpc-color: #2f8a55;
+  }
+
+  &.error {
+    --fpc-color: #d0661a;
+
+    border-color: #f5d9c4;
+  }
+}
+
+// Cor do IconTile segue o estado do card (ver doc do IconTile: --icon-tile-color + --icon-color no transition)
+.iconTile {
+  --icon-tile-color: var(--fpc-color);
+  transition: --icon-color 0.2s ease;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #24242a;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.size {
+  font-size: 0.75rem;
+  color: #85808a;
+}
+
+.remove {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 1rem;
+  color: #85808a;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    color: #c42a3c;
+    background: #fdf1f2;
+  }
+}
+
+.progressRow {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.bar {
+  flex: 1;
+  min-width: 0;
+}
+
+.status {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 0.3rem;
+  align-items: center;
+  max-width: 55%;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #6f6a73;
+}
+
+.done .status,
+.error .status {
+  color: var(--fpc-color);
+}

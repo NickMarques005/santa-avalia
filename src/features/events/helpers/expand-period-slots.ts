@@ -41,7 +41,7 @@ function eachDayBetween(start: Date, end: Date): Date[] {
   return days;
 }
 
-function isExcluded(date: Date, excludedDates?: string[]): boolean {
+function isExcluded(date: Date, excludedDates?: string[] | null): boolean {
   if (!excludedDates?.length) return false;
   const iso = toISO(date);
   return excludedDates.includes(iso);
@@ -51,7 +51,7 @@ function occurrenceFromSlot(slot: EventPeriodSlot): SlotOccurrence {
   return {
     startTime: slot.startTime,
     endTime: slot.endTime,
-    title: slot.meta?.title,
+    title: slot.meta?.title ?? undefined,
   };
 }
 

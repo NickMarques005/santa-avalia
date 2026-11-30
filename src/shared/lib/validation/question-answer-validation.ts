@@ -13,9 +13,31 @@ import { pluralize } from "@/shared/utils/string/pluralize";
  *  - `signature` não tem regra de conteúdo; `file_upload` é uma lista de ids de anexos (a pertença de cada id à avaliação é checada no servidor).
  */
 
+// Campos de regra que este módulo lê: união solta das configs de validação de todos os tipos de questão.
+export interface AnswerValidationRule {
+  message?: string;
+  category?: string;
+  textOperator?: string;
+  textValue?: string;
+  lengthOperator?: string;
+  lengthValue?: number;
+  regexOperator?: string;
+  regexPattern?: string;
+  customRegex?: string;
+  min?: number;
+  max?: number;
+  minDate?: string;
+  maxDate?: string;
+  minTime?: string;
+  maxTime?: string;
+  requireAllRows?: boolean;
+  minSelections?: number;
+  maxSelections?: number;
+}
+
 export interface AnswerValidatableQuestion {
   questionType?: string;
-  validation?: Record<string, any>;
+  validation?: AnswerValidationRule;
   min?: number;
   max?: number;
   scale?: { min?: number; max?: number; step?: number };
@@ -77,7 +99,7 @@ const isUrl = (value: string): boolean => {
   }
 };
 
-const validateText = (value: string, v: Record<string, any>): string | null => {
+const validateText = (value: string, v: AnswerValidationRule): string | null => {
   const text = value.trim();
   const custom = (fallback: string) => v.message || fallback;
 
@@ -122,7 +144,7 @@ const validateText = (value: string, v: Record<string, any>): string | null => {
   return null;
 };
 
-const validateEmail = (value: string, v: Record<string, any> = {}): string | null => {
+const validateEmail = (value: string, v: AnswerValidationRule = {}): string | null => {
   const text = value.trim();
   if (!EMAIL_PATTERN.test(text)) return v.message || "Informe um e-mail válido.";
   const custom = compileRegex(v.customRegex, true);
@@ -140,7 +162,7 @@ const validateNumber = (value: unknown, q: AnswerValidatableQuestion): string | 
   return null;
 };
 
-const validateDate = (value: unknown, v: Record<string, any> = {}): string | null => {
+const validateDate = (value: unknown, v: AnswerValidationRule = {}): string | null => {
   if (typeof value !== "string" || !ISO_DATE_PREFIX.test(value)) return null;
   const day = value.slice(0, 10);
   if (typeof v.minDate === "string" && ISO_DATE_PREFIX.test(v.minDate) && day < v.minDate.slice(0, 10)) {
@@ -152,7 +174,7 @@ const validateDate = (value: unknown, v: Record<string, any> = {}): string | nul
   return null;
 };
 
-const validateTime = (value: unknown, v: Record<string, any> = {}): string | null => {
+const validateTime = (value: unknown, v: AnswerValidationRule = {}): string | null => {
   if (typeof value !== "string" || !TIME_PATTERN.test(value)) return null;
   const time = value.slice(0, 5);
   if (typeof v.minTime === "string" && TIME_PATTERN.test(v.minTime) && time < v.minTime.slice(0, 5)) {

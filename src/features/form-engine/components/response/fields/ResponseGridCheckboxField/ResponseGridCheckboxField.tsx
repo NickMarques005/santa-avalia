@@ -49,7 +49,7 @@ const ResponseGridCheckboxField: React.FC<ResponseGridCheckboxFieldProps> = ({
               <div className={clsx(styles.gridCell, styles.gridRowLabel)}>
                 {row}
               </div>
-              {grid.cols.map((col, colIndex) => {
+              {grid.cols.map((_col, colIndex) => {
                 const cellId = `${rowIndex}-${colIndex}`;
                 const currentRow = gridValue[rowIndex] || [];
                 const isChecked = currentRow.includes(cellId);

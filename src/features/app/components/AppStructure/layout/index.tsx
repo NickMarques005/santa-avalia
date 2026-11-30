@@ -51,7 +51,9 @@ const AppLayout: React.FC = () => {
     throttleMs: 60,
   });
 
-  const { toggles, handleToggleOption } = useAppToggleBehavior();
+  const { toggles, handleToggleOption, open } = useAppToggleBehavior();
+  // Páginas que trocam o header mobile por um próprio (ex.: edit event) abrem a sidebar por aqui.
+  const openMobileMenu = useCallback(() => open("menu"), [open]);
 
   const { handleOptionClick } = useAppSidebarOptionHandler({
     handleNotifications: () => handleToggleOption("notifications"),
@@ -109,8 +111,9 @@ const AppLayout: React.FC = () => {
     () => ({
       config: layoutConfig,
       updateConfig,
+      openMobileMenu,
     }),
-    [layoutConfig, updateConfig],
+    [layoutConfig, updateConfig, openMobileMenu],
   );
 
   const showDesktopSidebar = !layoutConfig.hideDesktopSidebar && !isTabletDown;

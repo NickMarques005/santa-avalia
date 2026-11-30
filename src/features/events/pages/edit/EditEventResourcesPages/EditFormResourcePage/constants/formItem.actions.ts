@@ -6,7 +6,7 @@ import {
   LuArchive,
   LuTrash2,
   LuEye,
-  LuRotateCcw,
+  LuArchiveRestore,
 } from "react-icons/lu";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
@@ -36,9 +36,9 @@ export interface FormItemActionHandlers {
 
 // Editar/duplicar/publicar/arquivar/restaurar/excluir são ações de
 // gerenciamento — só aparecem pra quem tem canManageResources; "Abrir" é
-// leitura, disponível pra qualquer um com acesso à aba; "Abrir no Construtor" edita o conteúdo, então exige canManageResources. Publicar/Arquivar/
-// Restaurar são mutuamente exclusivos por status (mesma regra da página de
-// detalhe — não existe endpoint de "despublicar" isolado). Com `sectionsCount`, "Publicar" fica
+// leitura, disponível pra qualquer um com acesso à aba; "Abrir no Construtor" edita o conteúdo, então exige canManageResources.
+// Por status (mesma regra do backend): rascunho → Publicar e Arquivar; publicado → Arquivar; arquivado →
+// Desarquivar (volta para rascunho); encerrado → nenhuma das três. Com `sectionsCount`, "Publicar" fica
 // desabilitado (com o motivo) enquanto o backend recusaria — formulário sem nenhuma seção. Com `form`
 // (projetos vinculados), "Arquivar"/"Excluir" ficam desabilitados (com o motivo) quando o formulário
 // está ligado a um projeto publicado — o backend recusaria (ver resourceLockReasons.helper.ts).
@@ -78,7 +78,7 @@ export const getFormItemActions = (
               },
             ]
           : []),
-        ...(status === "published"
+        ...(status === "draft" || status === "published"
           ? [
               {
                 label: "Arquivar",
@@ -93,15 +93,15 @@ export const getFormItemActions = (
         ...(status === "archived"
           ? [
               {
-                label: "Restaurar para rascunho",
+                label: "Desarquivar",
                 value: "restore",
-                icon: LuRotateCcw,
+                icon: LuArchiveRestore,
                 hasBottomDivider: true,
               },
             ]
           : []),
         {
-          label: "Excluir",
+          label: "Mover para lixeira",
           value: "delete",
           icon: LuTrash2,
           variant: "danger",

@@ -1,0 +1,70 @@
+// Bloco de vidro da grade: retângulo 4:3 arredondado, preenchimento branco translúcido e filete claro.
+// viewBox + filete sem escala: o mesmo desenho serve para qualquer background-size.
+$glass-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 75' preserveAspectRatio='none'%3E%3Crect x='3' y='3' width='94' height='69' rx='13' fill='%23ffffff' fill-opacity='0.22' stroke='%23ffffff' stroke-opacity='0.7' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 45%, rgba(240, 160, 176, 0.28) 100%),
+    linear-gradient(var(--fb-direction), #fffafa 0%, #fdf0f2 38%, #f9d9df 72%, #f4c1cb 100%);
+}
+
+.intense-right {
+  --fb-direction: 100deg;
+  --fb-focus-x: 82%;
+}
+
+.intense-left {
+  --fb-direction: 260deg;
+  --fb-focus-x: 18%;
+}
+
+// Grade de vidro: forte no lado da ilustração/lista e embaixo, quase some atrás do texto.
+.tiles {
+  position: absolute;
+  inset: -2px;
+  background-image: $glass-tile;
+  background-size: 88px 66px;
+  background-position: center bottom;
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 110% at var(--fb-focus-x) 100%,
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 55%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 110% at var(--fb-focus-x) 100%,
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 55%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+
+  @include is-tablet-down {
+    background-size: 76px 57px;
+  }
+
+  @include is-mobile-large-down {
+    background-size: 64px 48px;
+  }
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 38% 55% at var(--fb-focus-x) 70%, rgba(232, 90, 118, 0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 40% at calc(100% - var(--fb-focus-x)) 15%, rgba(255, 255, 255, 0.75) 0%, transparent 70%);
+}
+
+// Empilhado (celular): a ilustração fica embaixo, então o foco desce para o centro da base.
+@include is-mobile-large-down {
+  .intense-right,
+  .intense-left {
+    --fb-direction: 180deg;
+    --fb-focus-x: 50%;
+  }
+}

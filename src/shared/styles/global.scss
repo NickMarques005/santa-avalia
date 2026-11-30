@@ -22,6 +22,12 @@ html, body, #root {
   height: 100%;
 }
 
+// Ícone (react-icons é <svg>) ao lado de texto longo num flex não pode ser espremido.
+// Seletor de elemento: qualquer classe que precise do contrário ainda sobrescreve.
+svg {
+  flex-shrink: 0;
+}
+
 html, body {
   overflow: hidden;
 }

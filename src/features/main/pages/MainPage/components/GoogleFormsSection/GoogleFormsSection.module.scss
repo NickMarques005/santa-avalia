@@ -1,0 +1,214 @@
+@use "../../styles/landing" as *;
+
+@include landing-reveal-keyframes;
+
+// Tons do canto roxo (malha e linhas). Registrados para poder animar: na
+// entrada começam no roxo/azul do Google Forms e viram vinho junto com o
+// destaque do título (convert do SectionTitle). O valor inicial é o final
+@property --gf-tint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(150, 22, 46);
+}
+
+@property --gf-tint-alt {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(110, 18, 40);
+}
+
+@property --gf-line-tint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(255, 72, 102);
+}
+
+// Roxo segura até a onda do título começar (1s de 2.4s) e troca no mesmo ritmo
+@keyframes gf-tint {
+  from,
+  42% {
+    --gf-tint: rgb(91, 63, 209);
+    --gf-tint-alt: rgb(61, 99, 224);
+    --gf-line-tint: rgb(146, 118, 255);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+
+.section {
+  @include landing-container;
+  // Fundo aberto: sem cor sólida, só camadas translúcidas sobre a cor da página
+  // Cores (canais RGB) e alphas centralizados para ajuste
+  --gf-bleed: clamp(80px, 14vh, 160px);
+  --gf-violet: 91, 63, 209;
+  --gf-blue: 61, 99, 224;
+  --gf-wine: 110, 18, 40;
+  --gf-red: 150, 22, 46;
+  --gf-mesh-alpha: 0.2;
+  --gf-wash-alpha: 0.32;
+  --gf-grain-opacity: 0.05;
+
+  position: relative;
+  isolation: isolate;
+  // Só na horizontal: o fade vertical do fundo passa por cima das vizinhas
+  overflow-x: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+  scroll-margin-top: 6rem;
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-reveal="pending"] {
+      --gf-tint: rgb(91, 63, 209);
+      --gf-tint-alt: rgb(61, 99, 224);
+      --gf-line-tint: rgb(146, 118, 255);
+    }
+
+    &[data-reveal="done"] {
+      animation: gf-tint 2.4s linear backwards;
+    }
+  }
+
+  @include is-laptop-down {
+    gap: 2rem;
+  }
+
+  @include is-tablet-down {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  // Grão fino contra banding, com o mesmo recorte do fundo
+  &::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--gf-bleed) * -1) 0;
+    z-index: -1;
+    pointer-events: none;
+    @include landing-grain(var(--gf-grain-opacity));
+    @include landing-edge-fade;
+  }
+}
+
+
+// Camada de fundo: passa da section em cima e embaixo e some antes de encostar nas vizinhas.
+// Malha suave, lavado vinho com pico no interior e campos de linhas onduladas nos cantos (WavyLines)
+.backdrop {
+  position: absolute;
+  inset: calc(var(--gf-bleed) * -1) 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 45% at 4% 18%, color-mix(in srgb, var(--gf-tint) calc(var(--gf-mesh-alpha) * 100%), transparent) 0%, transparent 100%),
+    radial-gradient(ellipse 32% 38% at 10% 42%, color-mix(in srgb, var(--gf-tint-alt) calc(var(--gf-mesh-alpha) * 60%), transparent) 0%, transparent 100%),
+    radial-gradient(ellipse 38% 40% at 96% 82%, rgba(var(--gf-red), var(--gf-mesh-alpha)) 0%, rgba(var(--gf-red), 0) 100%),
+    radial-gradient(ellipse 55% 42% at 62% 50%, rgba(var(--gf-wine), var(--gf-wash-alpha)) 0%, rgba(var(--gf-wine), calc(var(--gf-wash-alpha) * 0.4)) 45%, rgba(var(--gf-wine), 0) 100%);
+  @include landing-edge-fade;
+}
+
+// Linhas no canto superior esquerdo, no tom animado; mais fracas atrás do título
+.linesTop {
+  color: var(--gf-line-tint);
+  $area: radial-gradient(ellipse 34% 48% at 0% 20%, #000 0%, rgba(0, 0, 0, 0) 100%);
+  $behind-title: radial-gradient(ellipse 24% 16% at 20% 38%, rgba(0, 0, 0, 0.45) 0%, #000 100%);
+  -webkit-mask-image: $area, $behind-title;
+  -webkit-mask-composite: source-in;
+  mask-image: $area, $behind-title;
+  mask-composite: intersect;
+}
+
+// Linhas vinho/vermelho no canto inferior direito, sobre a luz da ilustração
+.linesBottom {
+  color: rgb(255, 72, 102);
+  -webkit-mask-image: radial-gradient(ellipse 34% 48% at 100% 80%, #000 0%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(ellipse 34% 48% at 100% 80%, #000 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.linesTop,
+.linesBottom {
+  @include is-mobile-down {
+    display: none;
+  }
+}
+
+.textCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+
+  // Link do fim da coluna
+  > :last-child {
+    @include landing-reveal($translate: 0 8px, $delay: 0.8s);
+  }
+}
+
+.subtitle {
+  @include landing-subtitle;
+  max-width: 44ch;
+  @include landing-reveal($translate: 0 12px, $delay: 0.25s);
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: $landing-text-soft;
+  // Entram um a um; o ✓ de cada um se desenha logo depois
+  @include landing-reveal($translate: 0 8px, $duration: 0.6s, $delay: 0.4s, $step: 110ms);
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  background: rgba(255, 107, 121, 0.14);
+  color: $landing-accent;
+
+  svg {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  // O traço do ✓ (~23 unidades) cabe num dash de 24
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal="done"] & svg > * {
+      stroke-dasharray: 24;
+      animation: check-draw 0.5s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+      animation-delay: calc(0.65s + var(--i, 0) * 110ms);
+    }
+  }
+}
+
+.illustrationCol {
+  min-width: 0;
+  @include landing-reveal($translate: 64px 0, $rotate: 3deg, $scale: 0.96, $duration: 1.3s, $delay: 0.3s);
+}
+
+// Reserva o espaço da ilustração enquanto o chunk carrega
+.illustrationFallback {
+  width: 100%;
+  aspect-ratio: 765 / 570;
+}
+
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}

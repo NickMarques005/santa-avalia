@@ -1,0 +1,17 @@
+.banner {
+    flex-shrink: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: $max-custom-card-builder-width;
+    align-self: center;
+}
+
+@include is-mobile-large-down {
+    .banner {
+        padding: 12px 16px 0;
+    }
+}

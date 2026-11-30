@@ -4,7 +4,7 @@ import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import { FiAlertCircle, FiEye, FiShare2 } from "react-icons/fi";
 import { HiArrowLeft, HiBars3 } from "react-icons/hi2";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa6";
-import { LuGlobe, LuGlobeLock } from "react-icons/lu";
+import { LuGlobe, LuGlobeLock, LuLayoutList } from "react-icons/lu";
 import styles from "./MobileCurrentEventEditHeader.module.scss";
 import CurrentEventEditTabBar from "../../../CurrentEventEditTabBar";
 import MobileEditEventSidebar from "@/features/events/components/MobileEditEventSidebar";
@@ -85,6 +85,7 @@ const MobileCurrentEventEditHeader: React.FC<
   notFound = false,
   progressMotion,
   backTo = CompleteDesktopPaths.WORKSPACE_MY_EVENTS,
+  onOpenAppMenu,
   onVisualize,
   onShare,
   onMoreAction,
@@ -119,7 +120,7 @@ const MobileCurrentEventEditHeader: React.FC<
     isUnpublishing,
     publishReadiness,
   } = useEditEventPublication();
-  const { requestDuplicate, requestLeaveEvent } = useEditEventLifecycle();
+  const { requestDuplicate, requestLeaveEvent, requestReopen } = useEditEventLifecycle();
   const { canPublish, canDuplicate } =
     useEventManagementPermissions(currentEvent?.event);
   const [isSetupOpen, setIsSetupOpen] = useState(false);
@@ -143,7 +144,10 @@ const MobileCurrentEventEditHeader: React.FC<
           },
         ]
       : []),
-    ...getEventEditHeaderMoreActions({ canDuplicate }),
+    ...getEventEditHeaderMoreActions({
+      canDuplicate,
+      canReopen: canPublish && currentEvent?.event?.status === "cancelled" && !currentEvent?.event?.isArchived,
+    }),
   ];
 
   const titleShellVariants: Variants = {
@@ -193,6 +197,19 @@ const MobileCurrentEventEditHeader: React.FC<
         <div className={styles.content}>
           <div className={styles.headerActionToolbar}>
             <div className={styles.toolbarLeft}>
+              {onOpenAppMenu && (
+                <Button
+                  variant="outline"
+                  scheme="white"
+                  size="sm"
+                  radius="pill"
+                  leftIcon={HiBars3}
+                  iconOnly
+                  onClick={onOpenAppMenu}
+                  aria-label="Abrir menu do app"
+                />
+              )}
+
               <ButtonLink
                 to={backTo}
                 variant="outline"
@@ -210,7 +227,7 @@ const MobileCurrentEventEditHeader: React.FC<
                   scheme="white"
                   size="sm"
                   radius="pill"
-                  leftIcon={HiBars3}
+                  leftIcon={LuLayoutList}
                   iconOnly
                   onClick={() => setIsSidebarOpen(true)}
                   aria-label="Abrir navegação de edição do evento"
@@ -273,6 +290,10 @@ const MobileCurrentEventEditHeader: React.FC<
                   onSelect={(v) => {
                     if (v === "visualize") {
                       onVisualize?.();
+                      return;
+                    }
+                    if (v === "reopen") {
+                      requestReopen();
                       return;
                     }
                     if (v === "duplicate") {

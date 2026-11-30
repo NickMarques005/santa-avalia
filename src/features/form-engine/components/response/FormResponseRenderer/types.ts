@@ -63,5 +63,6 @@ export interface FormResponseRendererProps {
   // Validação e erros
   showValidation?: boolean;
   validationErrors?: string[];  // Lista plana de erros
-  validationErrorMap?: Record<string, string>;  // Mapeamento de mensagem de erro específica por questão
+  validationErrorMap?: Record<string, string>;
+  onValidationErrorClick?: (index: number) => void; // Clique num erro do banner leva à questão  // Mapeamento de mensagem de erro específica por questão
 }

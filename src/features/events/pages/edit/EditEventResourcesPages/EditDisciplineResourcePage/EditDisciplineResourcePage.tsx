@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import EditEventPageSkeleton from "@/features/events/components/EditEventPageSkeleton";
+import { useInitialLoading } from "@/shared/hooks/loading/useInitialLoading";
 import { useNavigate } from "react-router-dom";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import styles from "./EditDisciplineResourcePage.module.scss";
@@ -204,6 +206,9 @@ const EditDisciplineResourcePage: React.FC = () => {
   );
 
   const stats = useDisciplineStats(disciplines);
+
+  // Os stats do topo dependem desta query: a página espera a primeira resposta para não montar vazia
+  if (useInitialLoading(disciplinesQuery)) return <EditEventPageSkeleton />;
 
   return (
     <SectionGrid columns={outerColumns} gap="md">

@@ -5,6 +5,7 @@ import { LuShieldAlert } from "react-icons/lu";
 import { MdArrowOutward } from "react-icons/md";
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { ADMIN_SYSTEM_LOGS_PATH } from "@/shared/constants/paths/app/admin/adminPaths";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
@@ -72,7 +73,9 @@ const AlertLogsSection: React.FC = () => {
           })}
         </div>
 
-        {!isLoading && logs.length === 0 ? (
+        {isLoading ? (
+          <SkeletonCardList items={PREVIEW_COUNT} cardHeight="52px" />
+        ) : logs.length === 0 ? (
           <EmptyStateFallback
             icon={<LuShieldAlert />}
             size="small"

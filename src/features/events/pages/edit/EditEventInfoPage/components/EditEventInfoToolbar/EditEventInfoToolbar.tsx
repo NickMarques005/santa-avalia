@@ -10,7 +10,7 @@ import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
 import { AcademicEvent } from "@/features/events/types/event.types";
 import { EventStatus } from "@/features/events/types/event.structure.types";
 import { useEditEventInfo } from "@/features/events/contexts/edit/EditEventInfoContext";
-import { useCopyEventLink } from "@/features/events/hooks/useCopyEventLink";
+import { getEventShareUrl, useCopyEventLink } from "@/features/events/hooks/useCopyEventLink";
 import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import EventPermissionGate from "@/features/events/components/EventPermissionGate";
 import { useCollaborationPageView } from "@/shared/hooks/collaboration/useCollaborationPageView";
@@ -45,6 +45,12 @@ const EditEventInfoToolbar: React.FC<EditEventInfoToolbarProps> = ({
   const handleCopyLink = () => {
     if (!currentEvent.id) return;
     void copyEventLink({ id: currentEvent.id, slug: currentEvent.slug, isPublished });
+  };
+
+  // Publicado abre a página pública; rascunho abre a visão do app (mesmo link do "Copiar link").
+  const handlePreview = () => {
+    if (!currentEvent.id) return;
+    window.open(getEventShareUrl({ id: currentEvent.id, slug: currentEvent.slug, isPublished }), "_blank", "noopener");
   };
 
   return (
@@ -155,6 +161,7 @@ const EditEventInfoToolbar: React.FC<EditEventInfoToolbarProps> = ({
                 variant="outline"
                 scheme="neutral"
                 size="sm"
+                onClick={handlePreview}
               >
                 Pré-visualizar
               </Button>

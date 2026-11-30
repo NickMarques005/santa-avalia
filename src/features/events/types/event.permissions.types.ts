@@ -11,6 +11,7 @@ export const EVENT_ROLE_PERMISSIONS = [
   "canViewActivities",
   "canExportData",
   "canManageSessions",
+  "canManageEvaluations",
   "canGenerateReports"
 ] as const;
 
@@ -39,6 +40,8 @@ export interface EventRolePermissions {
   // Pode entrar no modo edição de Sessões (designar projetos/formulários
   // por drag-and-drop, editar título/descrição/local de uma sessão)
   canManageSessions?: boolean;
+  // Pode bloquear/desbloquear, reabrir, marcar não compareceu e descartar avaliações de terceiros
+  canManageEvaluations?: boolean;
   // Pode solicitar geração de relatórios (progress/RDN-reports-postevento.md
   // §5.1) — acesso pleno a todos os tipos/ações. Sem isso, avaliador só gera
   // se `EventSettings.reports.allowEvaluatorSelfReports` liberar a geração

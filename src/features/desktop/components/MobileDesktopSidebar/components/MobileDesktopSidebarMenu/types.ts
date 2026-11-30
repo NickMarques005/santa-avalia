@@ -5,5 +5,5 @@ import { Location } from "react-router-dom";
 export interface MobileDesktopSidebarMenuProps {
   menuItems: SidebarStructure[];
   userRole?: UserRole;
-  desktopLocation: Location<any>;
+  desktopLocation: Location<unknown>;
 }

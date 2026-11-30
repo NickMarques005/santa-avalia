@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import useBreakpointDown from "@/shared/hooks/ui/useBreakpointDown";
 import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
 import { useEventNavigation } from "@/shared/hooks/navigation/nav-types/useEventNavigation";
@@ -44,19 +45,31 @@ const LiveSessionPreviewTrigger: React.FC<LiveSessionPreviewTriggerProps> = ({
   const { navigateToEventLiveProjectDetail } = useEventNavigation();
 
   const [isOpen, setIsOpen] = useState(false);
-  const hasAutoFocusedRef = useRef(false);
+  const [, setSearchParams] = useSearchParams();
 
+  // Abre toda vez que a URL passa a apontar para esta sessão (deep-link ou "Sessões da mesma etapa").
   useEffect(() => {
-    if (!isFocused || hasAutoFocusedRef.current) return;
-    hasAutoFocusedRef.current = true;
-    setIsOpen(true);
+    if (isFocused) setIsOpen(true);
   }, [isFocused]);
 
-  const close = () => setIsOpen(false);
+  // Fechar tira o ?sessionId= desta sessão: escolher a mesma sessão de novo precisa mudar a URL para reabrir.
+  const close = () => {
+    setIsOpen(false);
+    if (!isFocused) return;
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete("sessionId");
+        return next;
+      },
+      { replace: true },
+    );
+  };
 
   const handleProjectClick = (projectId: string) => {
     if (!eventId) return;
-    close();
+    // Sem limpar a URL: voltar do projeto reabre esta sessão.
+    setIsOpen(false);
     navigateToEventLiveProjectDetail(eventId, projectId);
   };
 

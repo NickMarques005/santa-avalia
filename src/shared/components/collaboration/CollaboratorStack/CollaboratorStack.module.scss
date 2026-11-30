@@ -1,18 +1,14 @@
 .wrap {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
-    padding: 0.3rem 0.7rem 0.3rem 0.4rem;
+    flex-shrink: 0;
+    padding: 3px;
     border-radius: 999px;
     background: #ffffff;
     box-shadow:
-        0 4px 12px rgba(15, 23, 42, 0.10),
+        0 2px 8px rgba(15, 23, 42, 0.08),
         0 0 0 1px rgba(15, 23, 42, 0.05);
-}
-
-.avatars {
-    display: flex;
-    align-items: center;
+    cursor: default;
 }
 
 .avatar {
@@ -26,7 +22,7 @@
     box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px currentColor;
 
     & + & {
-        margin-left: -8px;
+        margin-left: -6px;
     }
 
     &::after {
@@ -47,22 +43,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 22px;
-    height: 22px;
-    margin-left: -8px;
+    width: 24px;
+    height: 24px;
+    margin-left: -6px;
     border-radius: 50%;
     background: #1e293b;
     color: #fff;
     font-size: 0.62rem;
-    font-weight: 700;
+    font-weight: 500;
     box-shadow: 0 0 0 2px #fff;
-}
-
-.label {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #1e293b;
-    white-space: nowrap;
 }
 
 @keyframes collaborator-blink {

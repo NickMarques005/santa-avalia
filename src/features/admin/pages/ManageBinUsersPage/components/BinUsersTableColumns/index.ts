@@ -1,1 +1,0 @@
-export { getBinUsersColumns } from "./BinUsersTableColumns";

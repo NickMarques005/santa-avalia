@@ -1,3 +1,4 @@
+import type { FormType } from "@/features/form/types/form.types";
 import type {
   BasePrintOptions,
   PrintedDocumentMetadata,
@@ -61,11 +62,10 @@ export const DEFAULT_FORM_PRINT_OPTIONS: FormPrintOptions = {
 // Metadados do formulário impresso
 export interface PrintableFormMetadata extends PrintedDocumentMetadata {
   formId?: string;
-  formType?: "single" | "event";
+  formType?: FormType;
   totalSections: number;
   totalQuestions: number;
   eventId?: string;
-  projectId?: string;
 }
 
 // Questão preparada para impressão (versão simplificada)

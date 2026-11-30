@@ -1,10 +1,11 @@
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 import { useGetEventTasks } from "@/features/tasks/services/useGetEventTasks.api";
 import type { ManualTaskStatus, TaskPriority, TaskRelatedType } from "@/features/tasks/types/task.types";
 import type { TaskSortOrder } from "./useEventTaskControls";
 
-const PAGE_LIMIT = 12;
+const PAGE_LIMIT = GRID_PAGE_SIZE;
 
 interface UseEventTaskBehaviorParams {
   eventId: string | null;

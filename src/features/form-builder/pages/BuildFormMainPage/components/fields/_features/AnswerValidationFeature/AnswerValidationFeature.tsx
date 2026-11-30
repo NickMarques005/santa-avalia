@@ -4,7 +4,7 @@ import { LuShieldCheck } from "react-icons/lu";
 import baseStyles from "../ValidationFeature/ValidationFeature.module.scss";
 import styles from "./AnswerValidationFeature.module.scss";
 import { AnswerValidationFeatureProps } from "./types";
-import { getValidationConfigIssues } from "@/shared/lib/validation/question-config-issues";
+import { getValidationConfigIssues, type ConfigIssueValidationRule } from "@/shared/lib/validation/question-config-issues";
 
 const toNumber = (value: string): number | undefined =>
   value === "" ? undefined : Number(value);
@@ -17,23 +17,23 @@ const AnswerValidationFeature: React.FC<AnswerValidationFeatureProps> = ({
   themeColor = "blue",
   className,
 }) => {
-  const validation: Record<string, any> = question.validation ?? {};
+  const validation: ConfigIssueValidationRule = question.validation ?? {};
   const issues = getValidationConfigIssues(question);
 
-  const patch = (changes: Record<string, unknown>) =>
+  const patch = (changes: ConfigIssueValidationRule) =>
     onValidationChange({ ...validation, ...changes });
 
   const rangeInput = (
     label: string,
     type: "number" | "date" | "time",
-    key: string,
+    key: keyof ConfigIssueValidationRule,
     extra: React.InputHTMLAttributes<HTMLInputElement> = {},
   ) => (
     <div className={baseStyles.field}>
       <label className={baseStyles.label}>{label}</label>
       <input
         type={type}
-        value={validation[key] ?? ""}
+        value={String(validation[key] ?? "")}
         onChange={(e) =>
           patch({
             [key]:

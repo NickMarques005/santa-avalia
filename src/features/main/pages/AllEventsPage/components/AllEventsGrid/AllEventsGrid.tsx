@@ -3,7 +3,6 @@ import styles from "./AllEventsGrid.module.scss";
 import { AllEventsGridProps } from "./types";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import BaseEventCard from "@/features/events/components/_cards/BaseEventCard/BaseEventCard";
-import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { mapPublicEventToCardData } from "@/features/main/helpers/public-event-mappers";
 import PublicRequestErrorState from "@/features/main/components/PublicRequestErrorState";
@@ -80,14 +79,7 @@ const AllEventsGrid: React.FC<AllEventsGridProps> = ({
         minCardWidth={220}
         gap={12}
         maxColumns={4}
-        initialLoadingComponent={
-          <SkeletonCardGrid
-            gridGap={12}
-            cardMinWidth={220}
-            cardHeight={`${ROW_HEIGHT - 20}px`}
-            gridClassName={styles.grid}
-          />
-        }
+        skeletonCardHeight={ROW_HEIGHT - 20}
         className={styles.grid}
         wrapperClassName={styles.gridWrapperInner}
         usePagination

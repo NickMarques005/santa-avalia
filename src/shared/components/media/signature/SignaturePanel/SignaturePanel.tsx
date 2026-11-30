@@ -95,6 +95,8 @@ const SignaturePanel: React.FC<SignaturePanelProps> = ({
             onClick={handleClear}
             disabled={isEmpty}
             size="md"
+            variant="filled"
+            scheme="white"
           >
             Limpar
           </Button>

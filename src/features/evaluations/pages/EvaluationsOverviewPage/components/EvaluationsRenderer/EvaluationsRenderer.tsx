@@ -1,3 +1,5 @@
+import SkeletonEvaluationGridCard from "@/shared/components/feedback/skeleton/card/evaluation/SkeletonEvaluationGridCard";
+import SkeletonEvaluationListCard from "@/shared/components/feedback/skeleton/card/evaluation/SkeletonEvaluationListCard";
 import BaseList from "@/shared/components/display/list/BaseList";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
@@ -57,7 +59,8 @@ const EvaluationsRenderer = ({
       <BaseList<BaseEvaluationItem>
         items={evaluations}
         renderItem={(e) => <EvaluationCard {...cardProps(e)} variant="list" />}
-        reloadLoading={isLoading}
+        skeletonItem={<SkeletonEvaluationListCard />}
+        initialLoading={isLoading}
         gap={8}
         emptyComponent={emptyComponent}
         usePagination
@@ -72,10 +75,10 @@ const EvaluationsRenderer = ({
     <BaseGrid<BaseEvaluationItem>
       items={evaluations}
       renderCard={(e) => <EvaluationCard {...cardProps(e)} variant="grid" />}
-      reloadLoading={isLoading}
+      skeletonCard={<SkeletonEvaluationGridCard />}
+      initialLoading={isLoading}
       minCardWidth={300}
       gap={16}
-      maxColumns={4}
       emptyComponent={emptyComponent}
       usePagination
       currentPage={currentPage}

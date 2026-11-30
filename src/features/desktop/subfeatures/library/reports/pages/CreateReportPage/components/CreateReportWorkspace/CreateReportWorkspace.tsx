@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { LuFileSearch } from "react-icons/lu";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
@@ -41,6 +41,7 @@ import CreateReportSuccess from "../CreateReportSuccess/CreateReportSuccess";
 import CreateReportTemplates from "../CreateReportTemplates/CreateReportTemplates";
 import CreateReportRecent from "../CreateReportRecent/CreateReportRecent";
 import CreateReportPreviewPanel from "../CreateReportPreviewPanel/CreateReportPreviewPanel";
+import { useScrollToElement } from "@/shared/hooks/ui/scroll/useScrollToElement";
 import styles from "./CreateReportWorkspace.module.scss";
 
 interface CreateReportWorkspaceProps {
@@ -116,10 +117,10 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
     },
   });
 
-  // O formulário de uma configuração nova começa no topo.
-  useEffect(() => {
-    if (generatedReportId) window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [generatedReportId]);
+  // Ao pedir a geração, o card de acompanhamento (loading → resultado) toma o lugar do formulário;
+  // se ele não estiver à vista (usuário clicou lá embaixo), rola o container da página até ele.
+  const [generationCard, setGenerationCard] = useState<HTMLDivElement | null>(null);
+  useScrollToElement(generationCard, { block: "start" });
 
   const scrollToStep = useCallback((id: string) => {
     document
@@ -295,12 +296,14 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
         </section>
 
         {generatedReportId ? (
-          <CreateReportSuccess
-            reportId={generatedReportId}
-            format={form.format}
-            onGenerateAnother={() => setGeneratedReportId(null)}
-            onStartOver={onChangeOrigin}
-          />
+          <div ref={setGenerationCard}>
+            <CreateReportSuccess
+              reportId={generatedReportId}
+              format={form.format}
+              onGenerateAnother={() => setGeneratedReportId(null)}
+              onStartOver={onChangeOrigin}
+            />
+          </div>
         ) : (
           <>
             <ReportPanelStep

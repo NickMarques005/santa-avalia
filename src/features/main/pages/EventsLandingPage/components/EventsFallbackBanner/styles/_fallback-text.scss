@@ -1,0 +1,63 @@
+@use "@shared-styles/config/style-global-config" as *;
+
+// Tipografia compartilhada pelos conteúdos do banner (autenticado × visitante). Pesos só 400/500.
+// Dimensionada para a altura do banner (2/3 do hero): título em até 2 linhas no desktop.
+
+@mixin fallback-title {
+  margin: 0;
+  font-size: clamp(2.25rem, 1rem + 1.6vw, 3rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--fb-ink);
+  text-wrap: balance;
+
+  @include is-tablet-large-down {
+    font-size: 2.125rem;
+  }
+
+  @include is-tablet-down {
+    font-size: 2rem;
+  }
+
+  @include is-mobile-large-down {
+    font-size: 1.75rem;
+  }
+
+  @include is-mobile-down {
+    font-size: 1.5rem;
+  }
+}
+
+@mixin fallback-subtitle {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--fb-ink-soft);
+  text-wrap: pretty;
+
+  @include is-tablet-down {
+    font-size: 1rem;
+  }
+
+  @include is-mobile-large-down {
+    margin-inline: auto;
+    font-size: 0.9375rem;
+  }
+}
+
+// Bloco de texto: alinhado à esquerda; centralizado só quando empilha (celular).
+@mixin fallback-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.875rem;
+
+  @include is-mobile-large-down {
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+}

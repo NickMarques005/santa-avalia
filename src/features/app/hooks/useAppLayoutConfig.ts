@@ -46,14 +46,9 @@ export function useCustomLayoutConfig(config: Partial<AppLayoutConfig>) {
 
     return () => {
       // Cria um objeto resetConfig apenas com as chaves que foram alteradas
-      const resetConfig = Object.keys(config).reduce<Partial<AppLayoutConfig>>(
-        (acc, key) => {
-          const configKey = key as keyof AppLayoutConfig;
-          acc[configKey] = DEFAULT_APP_LAYOUT_CONFIG[configKey];
-          return acc;
-        },
-        {}
-      );
+      const resetConfig = Object.fromEntries(
+        Object.keys(config).map((key) => [key, DEFAULT_APP_LAYOUT_CONFIG[key as keyof AppLayoutConfig]]),
+      ) as Partial<AppLayoutConfig>;
 
       updateConfig?.(resetConfig);
     };

@@ -8,6 +8,7 @@ const CurrentEventViewHeader: React.FC<CurrentEventViewHeaderProps> = ({
   eventView,
   isLoading,
   primaryAction,
+  secondaryActions,
   onSecondaryAction,
   isSaved,
 }) => {
@@ -46,8 +47,8 @@ const CurrentEventViewHeader: React.FC<CurrentEventViewHeaderProps> = ({
           <CurrentEventActionSection
             isLoading={isLoading}
             primaryAction={primaryAction}
+            secondaryActions={secondaryActions}
             onSecondaryAction={onSecondaryAction}
-            isSaved={isSaved}
           />
         </div>
       </div>

@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import EditEventPageSkeleton from "@/features/events/components/EditEventPageSkeleton";
+import { useInitialLoading } from "@/shared/hooks/loading/useInitialLoading";
 import { useNavigate } from "react-router-dom";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import styles from "./EditOverviewResourcePage.module.scss";
@@ -31,7 +33,7 @@ import { useOverviewResourceActions } from "./hooks/useOverviewResourceActions";
 import { useListEventResources, UnifiedResourceEntry } from "./services/useListEventResources.api";
 import { useGetResourceOverviewSummary } from "./services/useGetResourceOverviewSummary.api";
 import { mapUnifiedResourceToOverviewItem } from "./helpers/mapUnifiedResourceToOverviewItem";
-import { GRID_VIEW_MAX_PAGE_SIZE } from "@/features/events/constants/resourcePagination.constants";
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import { getResourceTypeFilterOptions } from "./constants/resourceTypeFilter.options";
 import useEvaluationNavigation from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
 import useReportActions from "@/features/reports/hooks/useReportActions";
@@ -85,7 +87,7 @@ const EditOverviewResourcePage: React.FC = () => {
 
   const [paginationModel, setPaginationModel] = useState<GridPaginationModel>({
     page: 0,
-    pageSize: 25,
+    pageSize: 24,
   });
 
   // Reseta pra página 1 sempre que busca/tipo/ordenação/atenção mudam — mesmo
@@ -99,12 +101,11 @@ const EditOverviewResourcePage: React.FC = () => {
     attentionFilterControls.selected,
   ]);
 
-  // Grid usa cards maiores que a tabela — trava o pageSize num teto menor
-  // ao trocar pra essa visualização (ver GRID_VIEW_MAX_PAGE_SIZE).
+  // No grid o pageSize é sempre GRID_PAGE_SIZE, pra fechar as linhas.
   const viewMode = viewToggleControls.selected ?? "list";
   useEffect(() => {
-    if (viewMode === "grid" && paginationModel.pageSize > GRID_VIEW_MAX_PAGE_SIZE) {
-      setPaginationModel((prev) => ({ ...prev, pageSize: GRID_VIEW_MAX_PAGE_SIZE, page: 0 }));
+    if (viewMode === "grid" && paginationModel.pageSize !== GRID_PAGE_SIZE) {
+      setPaginationModel((prev) => ({ ...prev, pageSize: GRID_PAGE_SIZE, page: 0 }));
     }
   }, [viewMode, paginationModel.pageSize]);
 
@@ -246,6 +247,9 @@ const EditOverviewResourcePage: React.FC = () => {
     ],
     [stats],
   );
+
+  // Os stats do topo dependem desta query: a página espera a primeira resposta para não montar vazia
+  if (useInitialLoading(summaryQuery)) return <EditEventPageSkeleton />;
 
   return (
     <SectionGrid columns={outerColumns} gap="md">

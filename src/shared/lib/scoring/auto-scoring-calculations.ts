@@ -1,9 +1,5 @@
 import type { FormQuestionType } from "@/features/form/types/form-question-config.types";
-import type { QuestionWeight } from "@/features/form/types/form-scoring.types";
-import {
-  OTHER_OPTION_ID,
-  toOptionId,
-} from "@/shared/lib/validation/question-answer-validation";
+import { OTHER_OPTION_ID } from "@/shared/lib/validation/question-answer-validation";
 
 type ScorableOption = {
   id: string;
@@ -252,75 +248,4 @@ export function canQuestionHaveAutoScoring(
   ];
 
   return autoScoringTypes.includes(questionType);
-}
-
-/**
- * Calcula pontuação de uma resposta de questão
- * Wrapper universal que detecta o tipo e aplica o cálculo correto
- *
- * @param questionType - Tipo da questão
- * @param response - Resposta do aluno (varia por tipo)
- * @param questionConfig - Configuração da questão (scale, options, grid, etc)
- * @param weight - Configuração de peso da questão
- * @returns Pontuação calculada ou null se não aplicável
- */
-export function calculateQuestionResponsePoints(
-  questionType: FormQuestionType,
-  response: any,
-  questionConfig: any,
-  weight: QuestionWeight,
-): number | null {
-  if (!weight.enabled || weight.scoringType !== "auto") {
-    return null;
-  }
-
-  switch (questionType) {
-    case "linear_scale":
-      return calculateLinearScalePoints(
-        response,
-        questionConfig.scale.min,
-        questionConfig.scale.max,
-        weight.maxPoints,
-      );
-
-    case "rating":
-      return calculateRatingPoints(
-        response,
-        questionConfig.scale.max,
-        weight.maxPoints,
-      );
-
-    case "multiple_choice":
-    case "dropdown":
-      return calculateMultipleChoicePoints(
-        toOptionId(response),
-        withOtherOption(questionConfig.options, questionConfig.optionsConfig),
-      );
-
-    case "checkboxes":
-      return calculateCheckboxesPoints(
-        (response as string[]).map(toOptionId),
-        withOtherOption(questionConfig.options, questionConfig.optionsConfig),
-        weight.maxPoints,
-        "capped", // estratégia padrão
-      );
-
-    case "multiple_choice_grid":
-      return calculateGridPoints(
-        response,
-        questionConfig.gridWeights?.weights || {},
-        questionConfig.grid,
-      );
-
-    case "checkbox_grid":
-      return calculateCheckboxGridPoints(
-        response,
-        questionConfig.gridWeights?.weights || {},
-        questionConfig.grid,
-        weight.maxPoints,
-      );
-
-    default:
-      return null;
-  }
 }

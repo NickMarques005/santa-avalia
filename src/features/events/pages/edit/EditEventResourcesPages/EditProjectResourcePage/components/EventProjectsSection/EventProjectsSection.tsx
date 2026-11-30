@@ -17,7 +17,7 @@ import {
   ProjectViewType,
 } from "../../hooks/useEventProjectControls";
 import { ProjectItemActionHandlers } from "../../constants/projectItem.actions";
-import type { ResourcePublishModeControls } from "@/features/events/components/ResourcePublishSelectionBar/types";
+import type { SelectionModeControls } from "@/shared/components/composition/action-bar/SelectionModeBar";
 import styles from "./EventProjectsSection.module.scss";
 
 interface EventProjectsSectionProps extends ProjectItemActionHandlers {
@@ -45,7 +45,7 @@ interface EventProjectsSectionProps extends ProjectItemActionHandlers {
   onDeleteSelected?: () => void;
   // Modo "publicar vários": controles da barra + regra de seleção do grid (a tabela recebe a mesma
   // regra via `columns`). Ausente = comportamento padrão de seleção (arquivar/excluir).
-  publishMode?: ResourcePublishModeControls;
+  publishMode?: SelectionModeControls;
   getSelectionDisabledReason?: (item: EditProjectItem) => string | undefined;
   selectionColor?: string;
   onOpenItem?: (item: EditProjectItem) => void;

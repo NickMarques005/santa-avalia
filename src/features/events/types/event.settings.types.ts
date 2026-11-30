@@ -1,7 +1,6 @@
 import { EventRolePermissionsMap, EventPermissionPreset } from "./event.permissions.types";
 import { EventRole, EventVisibility } from "./event.structure.types";
 import type { ScoringMode } from "@/features/form/types/form-scoring.types";
-import type { SubmissionMode } from "@/features/form/types/form-settings.types";
 
 // Avisos automáticos do evento. O CANAL (in-app/push/e-mail) é decisão de cada usuário
 // (notificationPreferences); aqui o evento só decide se o aviso existe e quem da organização o recebe.
@@ -83,8 +82,6 @@ export interface EventFormBuilderSettings {
   defaultQuestionsRequired?: boolean | null;
   defaultScoringMode?: ScoringMode | null;
   defaultMaxScore?: number | null;
-  defaultSubmissionMode?: SubmissionMode | null;
-  defaultConfirmationMessage?: string | null;
   requireJustificationBelowAverage?: boolean | null;
   // Nota média de referência da justificativa (em branco = metade da nota máxima)
   defaultAverageScore?: number | null;

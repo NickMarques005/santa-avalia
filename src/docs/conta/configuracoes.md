@@ -32,7 +32,7 @@ Os canais são app, push e e-mail; avaliações e tarefas não têm e-mail. O pu
 
 ## Padrões do construtor de formulários
 
-Padrões pessoais aplicados a formulários novos (obrigatoriedade, numeração, paginação, pontuação, modo de submissão, versionamento automático, cor do tema e outros). Veja [Configurações do Formulário](/documentacao/form-builder/configuracoes).
+Padrões pessoais aplicados a formulários novos (obrigatoriedade, numeração, paginação, pontuação, versionamento automático, cor do tema e outros). Veja [Configurações do Formulário](/documentacao/form-builder/configuracoes).
 
 ## Termos e privacidade
 

@@ -47,7 +47,7 @@
 
 // reserva o espaco da barra (8px + 24px + folga) acima do numero do dia
 .underBar {
-  padding-top: 36px;
+  padding-top: 44px; // barra (8 + 28) + respiro antes do número do dia
 }
 
 .today {
@@ -73,8 +73,8 @@
 }
 
 .bar {
-  @include surface(0);
-  @include caustics-layers($size: 120px, $opacity: 0.2, $opacity-secondary: 0.12);
+  overflow: hidden;
+  isolation: isolate;
   position: absolute;
   top: 8px;
   z-index: 1;

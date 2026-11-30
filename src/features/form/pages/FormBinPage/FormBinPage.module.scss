@@ -1,0 +1,47 @@
+.binContainer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: 100%;
+  max-width: $max-screen-width;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.embeddedContainer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.contentBox {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: 100%;
+}
+
+.list {
+  width: 100%;
+}
+
+@include is-tablet-down {
+  .binContainer {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .contentBox {
+    gap: 1rem;
+  }
+}
+
+@include is-mobile-down {
+  .binContainer {
+    padding: 0.875rem;
+  }
+}

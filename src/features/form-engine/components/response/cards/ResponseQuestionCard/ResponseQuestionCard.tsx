@@ -81,6 +81,7 @@ const ResponseQuestionCard: React.FC<ResponseQuestionCardProps> = ({
 
   return (
     <div
+      data-question-id={question.id}
       className={clsx(
         styles.questionCard,
         "theme-card-border",

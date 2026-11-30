@@ -14,6 +14,7 @@ const SelectableCard: React.FC<SelectableCardProps> = ({
   className,
   selectedClassName,
   selectedCheckboxClassName,
+  selectedBadgeClassName,
   checkIcon: CheckIcon = LuCheck,
   checkIconSize = 14,
 }) => {
@@ -55,9 +56,19 @@ const SelectableCard: React.FC<SelectableCardProps> = ({
           {description && <p className={styles.description}>{description}</p>}
         </div>
         <div className={styles.rightContent}>
-          <div className={styles.badgeContainer}>
+          <div
+            className={clsx(
+              styles.badgeContainer,
+              selected && selectedBadgeClassName,
+            )}
+          >
             {badge && (
-              <span className={clsx(styles.badge, "theme-text-muted")}>
+              <span
+                className={clsx(
+                  styles.badge,
+                  !(selected && selectedBadgeClassName) && "theme-text-muted",
+                )}
+              >
                 {badge}
               </span>
             )}

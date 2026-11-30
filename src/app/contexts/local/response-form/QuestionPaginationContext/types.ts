@@ -1,11 +1,11 @@
-import { PageFormContent } from "@/features/form/types/form.response.types";
+import { QuestionPageInfo } from "@/features/form/types/form.response.types";
 import { FormSection } from "@/features/form/types/form.types";
 
 export interface QuestionPaginationContextValue {
   isEnabled: boolean;
   currentPage: number;
   totalPages: number;
-  currentPageContent: PageFormContent | null;
+  currentPageContent: QuestionPageInfo | null;
   canGoBack: boolean;
   canGoForward: boolean;
   isLastPage: boolean;

@@ -1,3 +1,4 @@
+import type { IconType } from "react-icons";
 // builder-drag.types.ts
 import { FormSection } from "@/features/form/types/form.types";
 import { FormContent, FormContentType } from "@/features/form/types/form-content.types";
@@ -52,7 +53,7 @@ export interface DragActiveToolboxItem {
   type: "toolbox";
   fieldType: FormQuestionType;
   label: string;
-  icon?: ReactNode;
+  icon?: IconType;
 }
 export interface DragState {
   activeItem: DragActiveItem | null;

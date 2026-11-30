@@ -2,12 +2,11 @@ import React from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
-import Button from "@/shared/components/controls/toggle/button/Button";
+import ColorPickerField from "@/shared/components/controls/input/ColorPickerField";
 import { EventSettings } from "@/features/events/types/event.settings.types";
 import ReportLogoField from "@/features/reports/components/ReportLogoField/ReportLogoField";
 import { appearancePatchFromLogoValue, logoValueFromAppearance } from "@/features/reports/helpers/reportLogo.helpers";
 import { DEFAULT_REPORT_PRIMARY_COLOR } from "@/features/reports/components/GenerateReportFloatingPanel/constants/generateReportPanel.constants";
-import styles from "../SettingsAtoms.module.scss";
 
 // progress/RDN-reports-postevento.md §5.1 — geração restrita: avaliador sem
 // `canGenerateReports` ainda pode gerar seu próprio relatório "evaluation".
@@ -57,21 +56,13 @@ export const SettingReportsPrimaryColor: React.FC = () => {
             label="Cor principal"
             description="Cor do cabeçalho e dos destaques dos relatórios (PDF, Word e planilha). Pode ser trocada em cada relatório gerado."
             control={
-              <div className={styles.colorControl}>
-                <input
-                  type="color"
-                  className={styles.colorInput}
-                  value={color}
-                  onChange={(event) => field.onChange(event.target.value)}
-                  aria-label="Cor principal dos relatórios"
-                />
-                <span>{color.toUpperCase()}</span>
-                {field.value && (
-                  <Button type="button" variant="ghost" scheme="neutral" size="sm" onClick={() => field.onChange(null)}>
-                    Usar padrão
-                  </Button>
-                )}
-              </div>
+              <ColorPickerField
+                value={color}
+                onChange={field.onChange}
+                onReset={field.value ? () => field.onChange(null) : undefined}
+                caption={field.value ? "Personalizada" : "Padrão"}
+                ariaLabel="Cor principal dos relatórios"
+              />
             }
             compact
             hasDivider
@@ -107,6 +98,8 @@ export const SettingReportsLogo: React.FC = () => {
                 }}
               />
             }
+            compact
+            stacked
           />
         );
       }}

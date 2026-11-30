@@ -5,6 +5,8 @@ import { useResponseFormCleaning } from "@/app/contexts/local/response-form/Resp
 import { useSubmitWithScoring } from "@/app/contexts/local/response-form/SubmitWithScoringContext";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
 import JustificationFloatingPanel from "./panels/JustificationFloatingPanel";
+import { FinalGradeField } from "@/features/evaluations/components/_shared/FinalGradeField";
+import { GeneralCommentField } from "@/features/evaluations/components/_shared/GeneralCommentField";
 import { GrSend } from "react-icons/gr";
 import { LuTrash2 } from "react-icons/lu";
 
@@ -19,15 +21,19 @@ const PreviewPanelsGroup: React.FC = () => {
   const {
     isSubmitting,
     requiresJustification,
-    scoreResult,
+    justificationScore,
     checkScoring,
     submitWithoutJustification,
     submitWithJustification,
     cancelSubmitJustification,
+    gradeMode,
+    validateManualFinalGrade,
   } = useSubmitWithScoring();
 
-  // Handler do modal de confirmação
+  // Handler do modal de confirmação — mesma ordem da avaliação real: nota final primeiro, depois a média.
   const handleConfirmSubmit = async () => {
+    // Nota manual inválida/vazia mantém o painel aberto com o erro no campo.
+    if (!validateManualFinalGrade()) return;
     submitConfirmation.closeConfirmation();
 
     // ETAPA 1: Verifica se precisa justificativa (SEM loading)
@@ -58,7 +64,10 @@ const PreviewPanelsGroup: React.FC = () => {
         confirmText="Simular Envio"
         cancelText="Cancelar"
         icon={GrSend}
-      />
+      >
+        {gradeMode === "manual" && <FinalGradeField />}
+        <GeneralCommentField />
+      </ConfirmationFloatingPanel>
 
       {/* Modal de justificativa */}
       <JustificationFloatingPanel
@@ -66,7 +75,7 @@ const PreviewPanelsGroup: React.FC = () => {
         onClose={handleCancelJustification}
         onSubmit={submitWithJustification}
         isLoading={isSubmitting}
-        scoreResult={scoreResult}
+        scoreResult={justificationScore}
         themeColor={theme?.color}
       />
 

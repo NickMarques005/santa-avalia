@@ -24,6 +24,8 @@ export function getLifecycleToastMessage(subType: EventLifecycleSubType, isSyste
       return "O evento foi concluído: todas as tarefas principais foram cumpridas.";
     case "cancelled":
       return "O evento foi cancelado por outro membro.";
+    case "reopened":
+      return "O cancelamento foi retirado por outro membro: o evento voltou a ser rascunho.";
     case "extended":
       return "O prazo do evento foi estendido por outro membro.";
     case "rescheduled":

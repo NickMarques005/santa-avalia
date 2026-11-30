@@ -13,10 +13,7 @@ export interface DisciplineItemActionHandlers {
 // Editar/duplicar/excluir são ações de gerenciamento — só aparecem pra quem
 // tem canManageResources (organizador ou role com a permissão); "Ver
 // projetos" é leitura, fica disponível pra qualquer um com acesso à aba.
-export const getDisciplineItemActions = (
-  discipline: EditDisciplineItem,
-  canManageResources: boolean,
-) => [
+export const getDisciplineItemActions = (canManageResources: boolean) => [
   { label: "Ver projetos", value: "open", icon: LuFolderOpen },
   ...(canManageResources
     ? [

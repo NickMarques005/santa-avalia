@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import styles from "./MainPage.module.scss";
 import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import { useStartAppHandling } from "@/shared/hooks/main/useStartAppHandling";
@@ -6,11 +7,13 @@ import { WaveBackground } from "@/features/main/pages/MainPage/components/WaveBa
 import ModelSection from "./components/ModelSection";
 import HeroSection from "./components/HeroSection";
 import GlowOverlay from "./components/GlowOverlay";
-import HighlightsSection from "./components/HighlightsSection";
-import FeaturesShowcaseSection from "./components/FeaturesShowcaseSection";
+import EventDaySection from "./components/EventDaySection";
+import ResultsSection from "./components/ResultsSection";
 import CTASection from "./components/CTASection";
 import HeroBackground from "./components/HeroBackground";
-import FeaturesPurposeContainer from "./components/FeaturesPurposeContainer";
+
+// Seções abaixo do hero (Showcase, Fluxo, Formulários, Google Forms), carregadas sob demanda
+const PurposeSections = lazy(() => import("./components/PlatformSections"));
 
 const MainPage = () => {
   const { navigateToEvents } = useMainNavigation();
@@ -39,15 +42,17 @@ const MainPage = () => {
       <GlowOverlay />
 
       <div className={styles.purposeWrapper}>
-        <FeaturesPurposeContainer />
+        <Suspense fallback={null}>
+          <PurposeSections />
+        </Suspense>
       </div>
 
       <div className={styles.highlightsWrapper}>
-        <HighlightsSection />
+        <EventDaySection />
       </div>
 
-      <div className={styles.featuresShowcaseWrapper}>
-        <FeaturesShowcaseSection />
+      <div className={styles.resultsWrapper}>
+        <ResultsSection />
       </div>
 
       <div className={styles.ctaWrapper}>

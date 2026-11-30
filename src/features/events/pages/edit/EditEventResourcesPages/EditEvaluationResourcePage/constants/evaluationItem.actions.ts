@@ -42,7 +42,7 @@ export function resolveEvaluationOpenTarget(evaluation: BaseEvaluationItem, curr
 // Fonte única das ações de GESTÃO de uma avaliação (página de edição, live e tela da avaliação) — espelha
 // `decideLock/decideUnlock/decideNoShow/decideDiscard` do backend: enviada → reabrir (+ descartar/restaurar);
 // não compareceu → voltar a disponível; em curso → bloquear/desbloquear e marcar não compareceu; "não avaliada" → nada.
-// Descartada não reabre (restaure antes). `consolidation: false` omite descartar/restaurar (o live não lista descartadas).
+// Descartada não reabre (restaure antes). `consolidation: false` omite descartar/restaurar (vagas abertas de "Minhas avaliações").
 export function getEvaluationManageActions(
   evaluation: Pick<BaseEvaluationItem, "status" | "lockedAt" | "discarded"> & { lockReason?: EvaluationLockReason | null },
   { consolidation = true }: { consolidation?: boolean } = {},

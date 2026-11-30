@@ -1,6 +1,6 @@
 // src/features/form-builder/hooks/useFormInfoPopovers.ts
 import { useMemo } from "react";
-import { FormStatus } from "@/features/form/types/form.types";
+import { FormStatus, FormType } from "@/features/form/types/form.types";
 import { useFormPopovers } from "../../contexts/FormPopoversContext";
 import { useCurrentBuildForm } from "../../contexts/CurrentBuildFormContext";
 import { useFormBuilderYjs } from "../../contexts/FormBuilderYjsContext";
@@ -13,7 +13,7 @@ export interface FormPopoverProjectItem {
 }
 
 interface FormPopoverData {
-  type: "single" | "event";
+  type: FormType;
   formId: string;
   formImage?: string;
   title: string;

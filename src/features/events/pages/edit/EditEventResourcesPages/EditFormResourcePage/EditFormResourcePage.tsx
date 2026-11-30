@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import EditEventPageSkeleton from "@/features/events/components/EditEventPageSkeleton";
 import { useNavigate } from "react-router-dom";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import styles from "./EditFormResourcePage.module.scss";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useEventManagementPermissions } from "@/features/events/hooks/useEventManagementPermissions";
 import EventPermissionGate from "@/features/events/components/EventPermissionGate";
-import { buildFormDetailPath } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
+import { buildFormBinPath, buildFormDetailPath } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 import { CompleteBuildFormPaths } from "@/shared/constants/paths/app/form-builder/buildFormSubPaths";
 import { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
 import SectionGrid from "@/shared/components/composition/grid/SectionGrid";
@@ -22,9 +23,9 @@ import { useFormAttentionItems } from "./hooks/useFormAttentionItems";
 import { useListEventForms } from "@/features/form/services/useListEventForms.api";
 import { useEventFormActions } from "./hooks/useEventFormActions";
 import {
-  usePublishSelection,
-  type PublishSelectionEligibility,
-} from "@/features/events/hooks/usePublishSelection";
+  useEligibleSelection,
+  type SelectionEligibility,
+} from "@/shared/hooks/ui/selection/useEligibleSelection";
 import { computeFormPublishReadiness } from "@/features/form/helpers/computeFormPublishReadiness.helper";
 import { useTemplateFormService } from "@/features/templates/hooks/useTemplateFormService";
 import { mapFormTemplateToEditFormTemplateItem } from "@/features/templates/helpers/mapFormTemplateToEditFormTemplateItem.helper";
@@ -40,7 +41,7 @@ import { useGetEventActivities } from "@/features/activities/services/useGetEven
 import { RESOURCE_PAGE_ACTIVITY_MAX_VISIBLE } from "@/features/events/constants/resourceActivityVisibility.constants";
 import type { EditFormTemplateItem } from "@/features/templates/types/template-form.types";
 import { computeFormAttentionMessages } from "./helpers/computeFormAttentionMessages.helper";
-import { GRID_VIEW_MAX_PAGE_SIZE } from "@/features/events/constants/resourcePagination.constants";
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import { getFormSelectionLockReason } from "@/features/events/helpers/resourceLockReasons.helper";
 
 const EditFormResourcePage: React.FC = () => {
@@ -108,38 +109,32 @@ const EditFormResourcePage: React.FC = () => {
     attentionFilterControls.selected,
   ]);
 
-  // Grid usa cards maiores que a tabela — trava o pageSize num teto menor
-  // ao trocar pra essa visualização (ver GRID_VIEW_MAX_PAGE_SIZE).
+  // No grid o pageSize é sempre GRID_PAGE_SIZE, pra fechar as linhas.
   const viewMode = viewToggleControls.selected ?? "list";
   useEffect(() => {
     if (
       viewMode === "grid" &&
-      paginationModel.pageSize > GRID_VIEW_MAX_PAGE_SIZE
+      paginationModel.pageSize !== GRID_PAGE_SIZE
     ) {
       setPaginationModel((prev) => ({
         ...prev,
-        pageSize: GRID_VIEW_MAX_PAGE_SIZE,
+        pageSize: GRID_PAGE_SIZE,
         page: 0,
       }));
     }
   }, [viewMode, paginationModel.pageSize]);
 
-  // "Em atenção" não é um filtro real no backend (sem endpoint de
-  // issue/diagnóstico, ver computeFormAttentionMessages.helper.ts) —
-  // quando ativo, busca um recorte maior já filtrado por
-  // search/status/sort, e filtra + pagina client-side em cima dele.
-  const isAttentionFilterActive =
-    attentionFilterControls.selected === "attention";
-
+  // "Em atenção" é filtro do backend (needsAttention) — pagina no servidor como os demais
   const formsQuery = useListEventForms({
     eventId,
-    page: isAttentionFilterActive ? 1 : paginationModel.page + 1,
-    limit: isAttentionFilterActive ? 100 : paginationModel.pageSize,
+    page: paginationModel.page + 1,
+    limit: paginationModel.pageSize,
     search: searchControls.debouncedSearch,
     status: statusFilterControls.selected,
     sort: sorterControls.selected,
+    needsAttention: attentionFilterControls.selected === "attention",
   });
-  const fetchedItems = useMemo(
+  const items = useMemo(
     () =>
       (formsQuery.data?.data ?? []).map((form) => ({
         ...form,
@@ -148,28 +143,7 @@ const EditFormResourcePage: React.FC = () => {
     [formsQuery.data],
   );
 
-  const attentionFilteredItems = useMemo(
-    () => fetchedItems.filter((form) => form.attentionMessages.length > 0),
-    [fetchedItems],
-  );
-
-  const items = useMemo(() => {
-    if (!isAttentionFilterActive) return fetchedItems;
-    const start = paginationModel.page * paginationModel.pageSize;
-    return attentionFilteredItems.slice(
-      start,
-      start + paginationModel.pageSize,
-    );
-  }, [
-    isAttentionFilterActive,
-    fetchedItems,
-    attentionFilteredItems,
-    paginationModel,
-  ]);
-
-  const total = isAttentionFilterActive
-    ? attentionFilteredItems.length
-    : (formsQuery.data?.total ?? 0);
+  const total = formsQuery.data?.total ?? 0;
 
   const {
     selection,
@@ -184,6 +158,7 @@ const EditFormResourcePage: React.FC = () => {
     handlePublishForm,
     handleArchiveForm,
     handleRestoreForm,
+    handleRestoreManyForms,
     handleDeleteForm,
     handleDeleteManyForms,
     handleArchiveManyForms,
@@ -194,17 +169,44 @@ const EditFormResourcePage: React.FC = () => {
 
   // Só formulários aptos (rascunho com ao menos 1 seção) entram na seleção de publicação — mesma
   // regra de publishFormService; o backend revalida cada um ao publicar.
-  const getPublishEligibility = useCallback(
-    (form: EditFormItem): PublishSelectionEligibility => computeFormPublishReadiness(form),
+  const getPublishEligibility = useCallback((form: EditFormItem): SelectionEligibility => {
+    const readiness = computeFormPublishReadiness(form);
+    return { eligible: readiness.canPublish, reason: readiness.reason };
+  }, []);
+  const publishSelection = useEligibleSelection<EditFormItem>(items, getPublishEligibility);
+  const isPublishMode = canManageResources && publishSelection.isActive;
+
+  // Desarquivar vários: só arquivados entram (mesma regra de restoreFormService; o backend revalida)
+  const getRestoreEligibility = useCallback(
+    (form: EditFormItem): SelectionEligibility =>
+      form.status === "archived"
+        ? { eligible: true }
+        : { eligible: false, reason: "Só formulários arquivados podem ser desarquivados." },
     [],
   );
-  const publishSelection = usePublishSelection(items, getPublishEligibility);
-  const isPublishMode = canManageResources && publishSelection.isActive;
+  const restoreSelection = useEligibleSelection<EditFormItem>(items, getRestoreEligibility);
+  const isRestoreMode = canManageResources && restoreSelection.isActive;
+  // Qual modo de seleção dedicado está ligado (no máximo um por vez)
+  const activeMode = isPublishMode ? publishSelection : isRestoreMode ? restoreSelection : null;
 
   const handleEnterPublishMode = useCallback(() => {
     clearSelection();
+    restoreSelection.exit();
     publishSelection.enter();
-  }, [clearSelection, publishSelection]);
+  }, [clearSelection, publishSelection, restoreSelection]);
+
+  const handleEnterRestoreMode = useCallback(() => {
+    clearSelection();
+    publishSelection.exit();
+    restoreSelection.enter();
+  }, [clearSelection, publishSelection, restoreSelection]);
+
+  const handleRestoreSelected = useCallback(() => {
+    void handleRestoreManyForms(restoreSelection.selectedItems)?.then((result) => {
+      // Mesmo comportamento do publicar vários: os desarquivados saem sozinhos da seleção
+      if (result && result.failedCount === 0) restoreSelection.exit();
+    });
+  }, [handleRestoreManyForms, restoreSelection]);
 
   const handlePublishSelected = useCallback(() => {
     void handlePublishManyForms(publishSelection.selectedItems)?.then((result) => {
@@ -214,12 +216,14 @@ const EditFormResourcePage: React.FC = () => {
     });
   }, [handlePublishManyForms, publishSelection]);
 
-  const getPublishSelectionDisabledReason = useCallback(
+  // Dica do checkbox desabilitado no modo de seleção dedicado que estiver ligado
+  const getModeSelectionDisabledReason = useCallback(
     (form: EditFormItem) => {
-      const eligibility = getPublishEligibility(form);
-      return eligibility.canPublish ? undefined : (eligibility.reason ?? "Este formulário não pode ser publicado.");
+      if (!activeMode) return undefined;
+      const eligibility = activeMode.getEligibility(form);
+      return eligibility.eligible ? undefined : (eligibility.reason ?? "Este formulário não pode ser selecionado.");
     },
-    [getPublishEligibility],
+    [activeMode],
   );
 
   const { open: openFormDetail } = useEditEventFormDetail();
@@ -284,16 +288,16 @@ const EditFormResourcePage: React.FC = () => {
     () =>
       getEventFormColumns({
         ...formActionHandlers,
-        // No modo "publicar vários" a coluna de seleção usa a seleção DEDICADA (só itens aptos);
-        // fora dele, a seleção padrão de arquivar/excluir.
-        ...(isPublishMode
+        // Nos modos "publicar vários"/"desarquivar vários" a coluna de seleção usa a seleção DEDICADA
+        // (só itens aptos); fora deles, a seleção padrão de arquivar/excluir.
+        ...(activeMode
           ? {
-              selectedIds: publishSelection.selectedIds,
-              onToggleSelect: publishSelection.toggle,
-              onTogglePageSelection: publishSelection.togglePage,
-              isPageFullySelected: publishSelection.isPageFullySelected,
-              isPageSelectionDisabled: publishSelection.selectableCount === 0,
-              getSelectionDisabledReason: getPublishSelectionDisabledReason,
+              selectedIds: activeMode.selectedIds,
+              onToggleSelect: activeMode.toggle,
+              onTogglePageSelection: activeMode.togglePage,
+              isPageFullySelected: activeMode.isPageFullySelected,
+              isPageSelectionDisabled: activeMode.selectableCount === 0,
+              getSelectionDisabledReason: getModeSelectionDisabledReason,
             }
           : {
               selectedIds: selection.selectedIds,
@@ -308,13 +312,8 @@ const EditFormResourcePage: React.FC = () => {
       }),
     [
       formActionHandlers,
-      isPublishMode,
-      publishSelection.selectedIds,
-      publishSelection.toggle,
-      publishSelection.togglePage,
-      publishSelection.isPageFullySelected,
-      publishSelection.selectableCount,
-      getPublishSelectionDisabledReason,
+      activeMode,
+      getModeSelectionDisabledReason,
       selection.selectedIds,
       selection.toggle,
       togglePageSelection,
@@ -326,7 +325,7 @@ const EditFormResourcePage: React.FC = () => {
     ],
   );
 
-  const { counts } = useFormStatusCounts(eventId);
+  const { counts, isLoading: isCountsLoading } = useFormStatusCounts(eventId);
   const stats = useFormStats(counts);
   const { items: attentionItems } = useFormAttentionItems(eventId);
 
@@ -348,6 +347,9 @@ const EditFormResourcePage: React.FC = () => {
   const handleViewTemplateLibrary = useCallback(() => {
     navigate(`${CompleteDesktopPaths.LIBRARY_TEMPLATES}/formularios`);
   }, [navigate]);
+
+  // Os stats do topo dependem das contagens por status: a página espera a primeira resposta
+  if (isCountsLoading) return <EditEventPageSkeleton />;
 
   return (
     <SectionGrid columns={outerColumns} gap="md">
@@ -381,22 +383,37 @@ const EditFormResourcePage: React.FC = () => {
                 selection.count > 0 ? handleDeleteSelected : undefined
               }
               onOpenItem={handleOpenForm}
-              selectedIds={isPublishMode ? publishSelection.selectedIds : selection.selectedIds}
-              onToggleSelect={isPublishMode ? publishSelection.toggle : selection.toggle}
+              selectedIds={activeMode ? activeMode.selectedIds : selection.selectedIds}
+              onToggleSelect={activeMode ? activeMode.toggle : selection.toggle}
               publishMode={
                 canManageResources
                   ? {
                       isActive: isPublishMode,
                       selectedCount: publishSelection.selectedItems.length,
                       selectableCount: publishSelection.selectableCount,
-                      isPublishing: isMutating,
+                      isRunning: isMutating,
                       onEnter: handleEnterPublishMode,
                       onConfirm: handlePublishSelected,
                       onCancel: publishSelection.exit,
                     }
                   : undefined
               }
-              getSelectionDisabledReason={isPublishMode ? getPublishSelectionDisabledReason : getSelectionLockReason}
+              binPath={canManageResources && eventId ? buildFormBinPath(eventId) : undefined}
+              restoreMode={
+                // Só aparece com arquivados no evento (ou com o modo já ligado)
+                canManageResources && (counts.archived > 0 || isRestoreMode)
+                  ? {
+                      isActive: isRestoreMode,
+                      selectedCount: restoreSelection.selectedItems.length,
+                      selectableCount: restoreSelection.selectableCount,
+                      isRunning: isMutating,
+                      onEnter: handleEnterRestoreMode,
+                      onConfirm: handleRestoreSelected,
+                      onCancel: restoreSelection.exit,
+                    }
+                  : undefined
+              }
+              getSelectionDisabledReason={activeMode ? getModeSelectionDisabledReason : getSelectionLockReason}
               canManageResources={canManageResources}
               {...formActionHandlers}
             />

@@ -8,10 +8,21 @@ import {
   calcPeriodDuration,
 } from "@/shared/utils/date/formatDate";
 import { TbCalendarCheck } from "react-icons/tb";
-import { RiCheckboxCircleFill, RiEarthLine } from "react-icons/ri";
-import { LuAlarmClock, LuUsersRound } from "react-icons/lu";
+import { RiEarthLine } from "react-icons/ri";
+import { eventViewPath } from "@/features/main/constants/publicEventPaths";
+import {
+  LuAlarmClock,
+  LuCalendarDays,
+  LuExternalLink,
+  LuLock,
+  LuRadio,
+  LuUsersRound,
+} from "react-icons/lu";
+import { formatEventDuration } from "@/features/events/helpers/eventPeriodFormat";
+import { getScheduledEndAt } from "@/features/events/helpers/getScheduledEndAt.helper";
 import { FiEdit3 } from "react-icons/fi";
-import { FcCalendar } from "react-icons/fc";
+import { MdOutlineTimer } from "react-icons/md";
+import StatCard from "./components/StatCard";
 
 interface EventStatsSectionProps {
   eventView: EventViewData | null;
@@ -36,9 +47,10 @@ const SCHEDULE_SUB: Record<string, string> = {
 };
 
 const EventStatsSection: React.FC<EventStatsSectionProps> = ({ eventView }) => {
+  // Início/fim reais (com horário dos slots e prorrogação); o period só tem datas.
   const { mode, countdown } = useEventCountdown(
-    eventView?.period?.startDate ?? null,
-    eventView?.period?.endDate ?? null,
+    eventView?.effectiveStartAt ?? eventView?.period?.startDate ?? null,
+    getScheduledEndAt(eventView) ?? eventView?.period?.endDate ?? null,
   );
 
   if (!eventView) return null;
@@ -47,12 +59,21 @@ const EventStatsSection: React.FC<EventStatsSectionProps> = ({ eventView }) => {
   const status = eventView.status ?? (isPublished ? "upcoming" : "draft");
   const membersCount = eventView.memberCount ?? 0;
 
-  // calcPeriodDuration retorna "N dias" ou null se datas insuficientes
-  const durationLabel =
-    calcPeriodDuration(
-      eventView.period?.startDate,
-      eventView.period?.endDate,
-    ) ?? "Indefinida";
+  const daysLabel = calcPeriodDuration(
+    eventView.period?.startDate,
+    eventView.period?.endDate,
+  );
+  // Horas somadas das sessões; sem sessões, cai pro total de dias.
+  const hoursLabel = formatEventDuration(eventView.period);
+  const durationLabel = hoursLabel ?? daysLabel ?? "Indefinida";
+  const isSingleDay =
+    !eventView.period?.endDate ||
+    eventView.period.endDate === eventView.period.startDate;
+  const durationSub = !hoursLabel
+    ? "Total de duração do evento."
+    : isSingleDay
+      ? "Somando as sessões do dia."
+      : `Somando as sessões dos ${daysLabel}.`;
 
   const startStr = formatDateCompactLabel(eventView.period?.startDate);
   const endStr = formatDateCompactLabel(eventView.period?.endDate);
@@ -74,166 +95,189 @@ const EventStatsSection: React.FC<EventStatsSectionProps> = ({ eventView }) => {
 
   const countdownTitle = mode === "untilEnd" ? "Encerra em" : "Início em";
 
-  const countdownParts: { value: number; label: string }[] = [];
+  // "2d 4h", "10h 44min", "3min 12s" — no máximo duas unidades.
+  let countdownLabel: string | null = null;
   if (showCountdown && !countdown.isFinished) {
-    if (countdown.days)
-      countdownParts.push({
-        value: countdown.days,
-        label: countdown.days === 1 ? "dia" : "dias",
-      });
-    if (countdown.hours)
-      countdownParts.push({
-        value: countdown.hours,
-        label: countdown.hours === 1 ? "hora" : "horas",
-      });
-    if (countdown.minutes)
-      countdownParts.push({
-        value: countdown.minutes,
-        label: countdown.minutes === 1 ? "min" : "min",
-      });
-    if (!countdown.days && !countdown.hours)
-      countdownParts.push({ value: countdown.seconds, label: "seg" });
+    const parts = [
+      countdown.days && `${countdown.days}d`,
+      countdown.hours && `${countdown.hours}h`,
+      countdown.minutes && `${countdown.minutes}min`,
+      !countdown.days && !countdown.hours && `${countdown.seconds}s`,
+    ].filter(Boolean);
+    countdownLabel = parts.slice(0, 2).join(" ");
   }
+
+  const publishedLabel = eventView.publishedAt
+    ? formatDateCompactLabel(eventView.publishedAt)
+    : null;
+
+  // Etapas da barra do Agendamento: agendado → ao vivo → encerrado.
+  const scheduleStep = isEventFinished(status)
+    ? 3
+    : isActive
+      ? 2
+      : status === "upcoming"
+        ? 1
+        : 0;
+  const scheduleFooter =
+    status === "cancelled"
+      ? "Cancelado"
+      : isActive
+        ? "Acontecendo agora"
+        : isEventFinished(status)
+          ? "Finalizado"
+          : isScheduled
+            ? "Confirmado"
+            : "Pendente";
+
+  const vacancies = eventView.availableVacancies;
+  const capacity = vacancies != null ? membersCount + vacancies : null;
+  const capacityPercent = capacity
+    ? Math.min(100, Math.round((membersCount / capacity) * 100))
+    : null;
 
   return (
     <div className={styles.statsGridWrapper}>
       <div className={styles.statsGrid}>
-        {/* Status de publicação */}
-        <article className={styles.statCard}>
-          <div className={styles.cardHeader}>
-            <div
-              className={`${styles.iconBox} ${isPublished ? styles.iconAccent : styles.iconMuted}`}
-            >
-              {isPublished ? <RiEarthLine size={16} /> : <FiEdit3 size={16} />}
-            </div>
-            <span className={styles.cardLabel}>Status</span>
-          </div>
-          <div className={styles.cardBody}>
-            <h1 className={styles.cardValue}>
-              {isPublished ? "Publicado" : "Rascunho"}
-            </h1>
-            <div className={styles.cardSubtitle}>
-              {isPublished
-                ? "Evento publicado e visível para o público."
-                : "Evento ainda não publicado."}
-            </div>
-          </div>
-          <div className={styles.cardFooter}>
-            <span
-              className={`${styles.footerBadge} ${isPublished ? styles.badgeSuccess : styles.badgeMuted}`}
-            >
-              {isPublished ? (
-                <>
-                  <RiCheckboxCircleFill size={11} />
-                  Acessível
-                </>
-              ) : (
-                "Não publicado"
-              )}
-            </span>
-          </div>
-        </article>
-
-        {/* Agendamento */}
-        <article className={styles.statCard}>
-          <div className={styles.cardHeader}>
-            <div className={`${styles.iconBox} ${styles.iconAccent}`}>
-              <TbCalendarCheck />
-            </div>
-            <span className={styles.cardLabel}>Agendamento</span>
-          </div>
-          <div className={styles.cardBody}>
-            <h1 className={styles.cardValue}>
-              {SCHEDULE_LABEL[status] ?? "Agendado"}
-            </h1>
-            <div className={styles.cardSubtitle}>
-              {SCHEDULE_SUB[status] ?? "Consulte as datas do evento."}
-            </div>
-          </div>
-          <div className={styles.cardFooter}>
-            <div className={styles.progressDots}>
-              <span className={`${styles.dot} ${styles.dotFilled}`} />
-              <span
-                className={`${styles.dot} ${isScheduled ? styles.dotFilled : styles.dotEmpty}`}
-              />
-              <span
-                className={`${styles.dot} ${isActive || isEventFinished(status) ? styles.dotFilled : styles.dotEmpty}`}
-              />
-            </div>
-            <span className={styles.footerText}>
-              {status === "cancelled"
-                ? "Cancelado"
-                : isEventFinished(status)
-                  ? "Finalizado"
-                  : isScheduled
-                    ? "Confirmado"
-                    : "Pendente"}
-            </span>
-          </div>
-        </article>
-
-        {/* Duração */}
-        <article className={styles.statCard}>
-          <div className={styles.cardHeader}>
-            <div className={`${styles.iconBox} ${styles.iconAccent}`}>
-              <LuAlarmClock />
-            </div>
-            <span className={styles.cardLabel}>Duração</span>
-          </div>
-          <div className={styles.cardBody}>
-            <h1 className={styles.cardValue}>{durationLabel}</h1>
-            <div className={styles.cardSubtitle}>
-              Total de duração do evento.
-            </div>
-          </div>
-          <div className={styles.cardFooter}>
-            {countdownParts.length > 0 ? (
-              <div
-                className={styles.countdownRow}
-                aria-live="polite"
-                aria-label={countdownTitle}
+        <StatCard
+          tone={isPublished ? "accent" : "muted"}
+          icon={isPublished ? <RiEarthLine /> : <FiEdit3 />}
+          label="Status"
+          value={isPublished ? "Publicado" : "Rascunho"}
+          subtitle={
+            isPublished
+              ? "Evento publicado e visível para o público."
+              : "Evento ainda não publicado."
+          }
+          footerText={
+            isPublished
+              ? publishedLabel
+                ? `Publicado em ${publishedLabel}`
+                : "Aberto ao público"
+              : "Visível só para membros"
+          }
+          footerAside={
+            eventView.hasPublicPage ? (
+              <a
+                href={eventViewPath(eventView.slug)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles.footerBadge} ${styles.badgeSuccess} ${styles.badgeLink}`}
               >
-                <span className={styles.countdownTitle}>{countdownTitle}:</span>
-                {countdownParts.map((p, i) => (
-                  <span key={i} className={styles.countdownChip}>
-                    <span className={styles.countdownNum}>{p.value}</span>
-                    <span className={styles.countdownUnit}>{p.label}</span>
-                  </span>
-                ))}
-              </div>
+                Página pública
+                <LuExternalLink size={11} />
+              </a>
+            ) : isPublished ? (
+              <span className={`${styles.footerBadge} ${styles.badgeMuted}`}>
+                <LuLock size={11} />
+                Só membros
+              </span>
             ) : (
-              <span className={styles.footerText}>
-                <FcCalendar size={14} /> {dateRange}
+              <span className={`${styles.footerBadge} ${styles.badgeMuted}`}>
+                <LuLock size={11} />
+                Privado
               </span>
-            )}
-          </div>
-        </article>
+            )
+          }
+        />
 
-        {/* Participantes */}
-        <article className={styles.statCard}>
-          <div className={styles.cardHeader}>
-            <div className={`${styles.iconBox} ${styles.iconAccent}`}>
-              <LuUsersRound />
+        <StatCard
+          tone={isActive ? "live" : "accent"}
+          icon={isActive ? <LuRadio /> : <TbCalendarCheck />}
+          label="Agendamento"
+          value={SCHEDULE_LABEL[status] ?? "Agendado"}
+          subtitle={SCHEDULE_SUB[status] ?? "Consulte as datas do evento."}
+          footerTrack={
+            <div
+              className={styles.segmentTrack}
+              data-cancelled={status === "cancelled" || undefined}
+              role="img"
+              aria-label={`Etapa ${scheduleStep} de 3: ${scheduleFooter}`}
+            >
+              {[1, 2, 3].map((step) => (
+                <span
+                  key={step}
+                  className={styles.segment}
+                  data-filled={step <= scheduleStep || undefined}
+                  data-live={(isActive && step === 2) || undefined}
+                />
+              ))}
             </div>
-            <span className={styles.cardLabel}>Participantes</span>
-          </div>
-          <div className={styles.cardBody}>
-            <h1 className={styles.cardValue}>{membersLabel}</h1>
-            <div className={styles.cardSubtitle}>
-              Usuários confirmados neste evento.
-            </div>
-          </div>
-          <div className={styles.cardFooter}>
-            <span className={styles.footerText}>
-              {membersCount} confirmados
-            </span>
-            {membersCount > 0 && (
-              <span className={`${styles.footerBadge} ${styles.badgeSuccess}`}>
-                100%
+          }
+          footerText={scheduleFooter}
+          footerAside={
+            <span className={styles.footerValue}>{scheduleStep}/3</span>
+          }
+        />
+
+        <StatCard
+          icon={<LuAlarmClock />}
+          label="Duração"
+          value={durationLabel}
+          subtitle={durationSub}
+          footerText={
+            countdownLabel ? (
+              <>
+                <MdOutlineTimer size={15} />
+                {countdownTitle}
+              </>
+            ) : (
+              <>
+                <LuCalendarDays size={13} />
+                {dateRange}
+              </>
+            )
+          }
+          footerAside={
+            countdownLabel ? (
+              <span
+                className={`${styles.footerBadge} ${styles.badgeAccent} ${styles.tabular}`}
+              >
+                {countdownLabel}
               </span>
-            )}
-          </div>
-        </article>
+            ) : (
+              daysLabel && (
+                <span className={`${styles.footerBadge} ${styles.badgeMuted}`}>
+                  {daysLabel}
+                </span>
+              )
+            )
+          }
+        />
+
+        <StatCard
+          icon={<LuUsersRound />}
+          label="Participantes"
+          value={membersLabel}
+          subtitle="Usuários confirmados neste evento."
+          footerTrack={
+            capacityPercent != null && (
+              <div className={styles.capacityTrack} aria-hidden="true">
+                <span style={{ width: `${capacityPercent}%` }} />
+              </div>
+            )
+          }
+          footerText={
+            capacity != null
+              ? `${membersCount} de ${capacity} vagas`
+              : `${membersCount} ${membersCount === 1 ? "confirmado" : "confirmados"}`
+          }
+          footerAside={
+            capacityPercent != null ? (
+              <span className={`${styles.footerValue} ${styles.tabular}`}>
+                {capacityPercent}%
+              </span>
+            ) : (
+              <span
+                className={`${styles.footerBadge} ${eventView.isOpenForRegistration ? styles.badgeSuccess : styles.badgeMuted}`}
+              >
+                {eventView.isOpenForRegistration
+                  ? "Inscrições abertas"
+                  : "Inscrições fechadas"}
+              </span>
+            )
+          }
+        />
       </div>
     </div>
   );

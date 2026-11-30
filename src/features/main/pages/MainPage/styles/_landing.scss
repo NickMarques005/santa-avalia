@@ -1,0 +1,287 @@
+// Base visual das seções da landing abaixo do hero
+// Os valores saem do que o MainPage já usa (gradiente do título do hero,
+// coral dos acentos, textos rosados do accordion); não é uma paleta nova
+
+// Partials não recebem o additionalData do Vite, então o config entra aqui
+@use "@shared-styles/config/style-global-config" as *;
+
+// Cores
+$landing-accent: #ff6b79;
+$landing-accent-strong: #f5436a;
+$landing-accent-gradient: linear-gradient(180deg, #ffa4b8 0%, #f5436a 80%, #ff2f44 100%);
+$landing-text: #ffffff;
+$landing-text-body: rgba(237, 222, 226, 0.85);
+$landing-text-muted: #b8a0b2;
+$landing-text-soft: #cfb8c5;
+$landing-numeral: rgba(255, 164, 184, 0.22);
+
+// Superfícies e bordas
+// Vinho escuro na mesma linguagem do EventDaySection (radial rosado + linear vinho), mais contido
+$landing-shell-bg:
+  radial-gradient(ellipse 80% 55% at 50% 0%, rgba(207, 65, 86, 0.2), transparent 70%),
+  linear-gradient(160deg, #3d0f20 0%, #2b0d18 55%, #1d0b12 100%);
+$landing-shell-border: rgba(255, 164, 184, 0.14);
+$landing-surface: rgba(255, 255, 255, 0.03);
+$landing-surface-raised: rgba(255, 255, 255, 0.05);
+$landing-slot-surface: rgba(48, 27, 27, 0.4);
+$landing-border: rgba(255, 255, 255, 0.08);
+$landing-border-soft: rgba(255, 255, 255, 0.06);
+
+// Junções da CTA: fundo da página (.mainContainer) em cima e o radial do
+// MainPageFooter embaixo (centro e borda, já compostos sobre o fundo da página)
+$landing-page-bg: #301b1b;
+$landing-footer-core: rgb(75, 19, 36);
+$landing-footer-edge: rgb(30, 10, 15);
+
+// Raios
+$landing-radius-shell: 40px;
+$landing-radius-stage: 24px;
+$landing-radius-slot: 16px;
+
+// Largura e ritmo
+$landing-max-width: 1280px;
+// Palco largo da CTA: marquee e superfície do mar usam a mesma largura
+$landing-cta-stage-max: 2000px;
+
+// Mesma largura e mesmas margens laterais em todas as seções
+@mixin landing-container {
+  width: 100%;
+  max-width: $landing-max-width;
+  margin-inline: auto;
+  padding-inline: 2rem;
+
+  @include is-tablet-down {
+    padding-inline: 1.5rem;
+  }
+
+  @include is-mobile-down {
+    padding-inline: 1rem;
+  }
+}
+
+// Palco: superfície levemente mais clara, borda de 1px
+// Luz do palco, coerente com a luz ambiente que vem de cima: filete claro no
+// topo, brilho interno descendo do topo e borda coral translúcida que vai
+// apagando para baixo (variáveis --light-edge-*, --light-rim-* e
+// --light-stage-glow-* no PlatformSections; fora de lá ficam desligadas)
+@mixin landing-stage {
+  position: relative;
+  border-radius: $landing-radius-stage;
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 50% 0%,
+      rgba(255, 164, 184, var(--light-stage-glow-alpha, 0)) 0%,
+      rgba(255, 164, 184, calc(var(--light-stage-glow-alpha, 0) * 0.4)) 40%,
+      rgba(255, 164, 184, 0) 100%
+    ),
+    $landing-surface;
+  border: 1px solid $landing-border;
+  box-shadow: inset 0 1px 0 rgba(255, 200, 210, var(--light-rim-top-alpha, 0));
+
+  // Anel de 1px sobre a borda, recortado por máscara (mesma técnica do feixe do Fluxo)
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 107, 121, var(--light-edge-alpha, 0)) 0%,
+      rgba(255, 107, 121, calc(var(--light-edge-alpha, 0) * 0.45)) 35%,
+      rgba(255, 107, 121, calc(var(--light-edge-alpha, 0) * 0.2)) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+}
+
+// Subtítulo das seções
+@mixin landing-subtitle {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  line-height: 1.65;
+  color: $landing-text-body;
+  margin: 0;
+}
+
+// Link em coral (os "Ver em …")
+@mixin landing-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 0.92rem;
+  color: $landing-accent;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: color 0.2s ease;
+
+  svg {
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    color: #ffa4b8;
+
+    svg {
+      transform: translateX(3px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $landing-accent;
+    outline-offset: 3px;
+  }
+}
+
+// Foco visível padrão dos controles da landing
+@mixin landing-focus {
+  &:focus-visible {
+    outline: 2px solid $landing-accent;
+    outline-offset: 2px;
+  }
+}
+
+// Faixa vinho de largura total com o brilho rosado por trás (EventDaySection)
+@mixin landing-wine-band {
+  position: relative;
+
+  box-shadow:
+    0 0px 40px rgba(255, 218, 218, 0.4),
+    0 -10px 200px rgba(255, 60, 90, 0.3),
+    0 -460px 500px rgba(128, 0, 32, 0.04);
+
+  background:
+    radial-gradient(circle at 50% 50%, rgba(207, 65, 86, 0.235), transparent 80%),
+    linear-gradient(145deg, #450019, #110d16fb);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 140%;
+    height: 140%;
+    background: radial-gradient(
+      circle,
+      rgba(236, 124, 141, 0.574),
+      rgba(255, 50, 80, 0.15),
+      transparent 80%
+    );
+    filter: blur(100px);
+    z-index: 0;
+    pointer-events: none;
+    left: -20%;
+  }
+}
+
+// Fundo aberto das seções: esmaece todas as bordas de uma camada, vertical e
+// horizontal combinados por interseção, para não haver borda dura nas vizinhas
+@mixin landing-edge-fade($v-stop: 28%, $h-stop: 14%) {
+  $v: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 $v-stop, #000 (100% - $v-stop), rgba(0, 0, 0, 0) 100%);
+  $h: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 $h-stop, #000 (100% - $h-stop), rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: $v, $h;
+  -webkit-mask-composite: source-in;
+  mask-image: $v, $h;
+  mask-composite: intersect;
+}
+
+// Grão fino contra banding (SVG feTurbulence), em overlay
+@mixin landing-grain($opacity) {
+  opacity: $opacity;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+// Entrada das seções (uma vez, ao entrar na tela). A seção recebe
+// data-reveal="pending" | "done" (useReveal); os filhos escolhem de onde vêm.
+// Só opacity e as propriedades individuais translate/scale/rotate (somam ao
+// transform que o elemento já tenha) e, opcional, blur. Sem preferência por
+// menos movimento, nada fica escondido
+$landing-reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+// Com um leve passo além do fim, para peças pequenas que "encaixam"
+$landing-reveal-pop: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+// Incluir uma vez na raiz de cada módulo que usa landing-reveal (os nomes de
+// keyframes são locais ao CSS module)
+@mixin landing-reveal-keyframes {
+  @keyframes landing-reveal {
+    from {
+      opacity: 0;
+      translate: var(--reveal-translate);
+      scale: var(--reveal-scale);
+      rotate: var(--reveal-rotate);
+    }
+  }
+
+  @keyframes landing-reveal-blur {
+    from {
+      opacity: 0;
+      translate: var(--reveal-translate);
+      scale: var(--reveal-scale);
+      rotate: var(--reveal-rotate);
+      filter: blur(var(--reveal-blur));
+    }
+  }
+
+  @keyframes landing-reveal-clip {
+    from {
+      opacity: 0;
+      translate: var(--reveal-translate);
+      scale: var(--reveal-scale);
+      rotate: var(--reveal-rotate);
+      clip-path: var(--reveal-clip);
+    }
+  }
+}
+
+// $index: posição na cascata (padrão var(--i, 0)); $rotate aceita eixo
+// ("x 12deg"); $blur só em elemento sem filter próprio; $clip é o recorte
+// inicial (inset(...)), excludente com $blur
+@mixin landing-reveal(
+  $translate: 0 24px,
+  $scale: 1,
+  $rotate: 0deg,
+  $blur: null,
+  $clip: null,
+  $duration: 0.9s,
+  $delay: 0s,
+  $step: 80ms,
+  $index: var(--i, 0),
+  $ease: $landing-reveal-ease
+) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal="pending"] & {
+      opacity: 0;
+    }
+
+    [data-reveal="done"] & {
+      --reveal-translate: #{$translate};
+      --reveal-scale: #{$scale};
+      --reveal-rotate: #{$rotate};
+      animation-duration: $duration;
+      animation-timing-function: $ease;
+      animation-delay: calc(#{$delay} + #{$index} * #{$step});
+      animation-fill-mode: backwards;
+
+      @if $blur {
+        --reveal-blur: #{$blur};
+        animation-name: landing-reveal-blur;
+      } @else if $clip {
+        --reveal-clip: #{$clip};
+        animation-name: landing-reveal-clip;
+      } @else {
+        animation-name: landing-reveal;
+      }
+    }
+  }
+}

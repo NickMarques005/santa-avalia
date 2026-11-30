@@ -121,19 +121,10 @@ const EditFormDetailPage: React.FC = () => {
         ? "Todos os projetos vinculados estão publicados. Despublique-os para desvincular."
         : `${publishedLinkedCount} projeto${publishedLinkedCount === 1 ? "" : "s"} publicado${publishedLinkedCount === 1 ? "" : "s"} não ${publishedLinkedCount === 1 ? "será desvinculado" : "serão desvinculados"} — despublique primeiro.`;
 
-  // Atenção: mesma regra da listagem (computeFormAttentionMessages), com os vínculos já carregados aqui.
-  // Espera os vínculos chegarem pra não piscar "sem projeto" enquanto carrega.
-  const isLinksLoading = assignmentsQuery.isLoading || projectsQuery.isLoading;
+  // Atenção: motivos do servidor, mesma regra da listagem (o detalhe é invalidado junto com os vínculos)
   const attentionMessages = useMemo(
-    () =>
-      form && !isLinksLoading
-        ? computeFormAttentionMessages({
-            status: form.status,
-            sectionsCount: form.sectionsCount,
-            projects: linkedProjects.map((p) => ({ id: p.projectId, name: p.projectName })),
-          })
-        : [],
-    [form, isLinksLoading, linkedProjects],
+    () => (form ? computeFormAttentionMessages(form) : []),
+    [form],
   );
   const publishReadiness = form ? computeFormPublishReadiness(form) : undefined;
   const publishBlockedReason =

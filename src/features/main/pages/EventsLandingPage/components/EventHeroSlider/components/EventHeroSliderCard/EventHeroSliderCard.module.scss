@@ -1,50 +1,90 @@
+
 .card {
+  --card-text: #f8fafc;
+  --card-muted: rgba(248, 250, 252, 0.62);
+  --card-faint: rgba(248, 250, 252, 0.4);
+  --card-accent: #ef3347;
+
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
+  background: linear-gradient(180deg, #2a0a12 0%, #1b070c 100%);
+  color: var(--card-text);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .cardActive {
-  background: rgba(255, 255, 255, 0.055);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 120, 135, 0.28);
   box-shadow:
-    0 32px 80px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 32px 80px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  &:hover {
+    border-color: rgba(255, 120, 135, 0.42);
+  }
 }
 
 .cardAdjacent {
-  background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+
+  // O conteúdo esmaece pelo framer (variant "dimmed"); aqui só a imagem e o botão.
+  .imageArea {
+    opacity: 0.55;
+  }
+
+  .action {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
+// ── Imagem ───────────────────────────────────────────────────────────────────
+
 .imageArea {
+  transition: opacity 0.3s ease;
   position: relative;
-  width: 100%;
-  flex: 0 0 52%;
+  flex: 1 1 auto;
+  min-height: 120px;
   overflow: hidden;
+
+  // Funde a foto no corpo do card.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 45%;
+    background: linear-gradient(to top, #2a0a12 0%, rgba(42, 10, 18, 0) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
 }
 
 .image {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.55s ease;
+  transition: transform 0.6s ease;
 
   .cardActive:hover & {
-    transform: scale(1.025);
+    transform: scale(1.03);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
 .imagePlaceholder {
-  width: 100%;
-  height: 100%;
-  position: relative;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   background: #0e0608;
 
@@ -52,8 +92,6 @@
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 0;
-    pointer-events: none;
     background-image: var(--placeholder-bg-image);
     background-size: cover;
     background-position: center;
@@ -64,20 +102,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background:
-      linear-gradient(
-        160deg,
-        rgba(120, 10, 18, 0.55) 0%,
-        rgba(60, 5, 10, 0.35)   45%,
-        rgba(10, 4, 6, 0.65)    100%
-      ),
-      radial-gradient(
-        ellipse 80% 60% at 50% 100%,
-        rgba(6, 2, 4, 0.75) 0%,
-        transparent 70%
-      );
+    background: linear-gradient(160deg, rgba(120, 10, 18, 0.55) 0%, rgba(60, 5, 10, 0.35) 45%, rgba(10, 4, 6, 0.65) 100%);
   }
 }
 
@@ -85,89 +110,101 @@
   position: absolute;
   bottom: 0;
   left: 50%;
+  z-index: 1;
   transform: translateX(-50%);
-  height: 75%;
+  height: 80%;
   max-height: 180px;
-  min-height: 100px;
   width: auto;
   object-fit: contain;
-  z-index: 2;
-  pointer-events: none;
-  user-select: none;
   opacity: 0.45;
   filter: invert(90%) brightness(1.1);
-
-  mask-image: linear-gradient(
-    to top,
-    transparent 0%,
-    rgba(0, 0, 0, 0.1) 15%,
-    rgba(0, 0, 0, 0.5) 35%,
-    black 68%
-  );
-  -webkit-mask-image: linear-gradient(
-    to top,
-    transparent 0%,
-    rgba(0, 0, 0, 0.1) 15%,
-    rgba(0, 0, 0, 0.5) 35%,
-    black 68%
-  );
+  user-select: none;
 }
 
-.adjacentOverlay {
+// Vidro vermelho translúcido: chama atenção sobre qualquer foto sem virar um bloco chapado.
+.statusBadge {
   position: absolute;
-  inset: 0;
-  background: rgba(8, 6, 10, 0.45);
-  pointer-events: none;
-}
-
-.liveBadge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(8, 6, 10, 0.68);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(239, 68, 68, 0.38);
-  color: #fca5a5;
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  top: 14px;
+  left: 14px;
   z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(239, 51, 71, 0.62), rgba(176, 14, 38, 0.48));
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  border: 1px solid rgba(255, 170, 178, 0.45);
+  box-shadow:
+    0 6px 20px rgba(200, 16, 46, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(80, 0, 12, 0.35);
 }
 
-.liveDot {
-  color: #ef4444;
+// Dot branco com onda pulsando (o "ao vivo").
+.statusDot {
+  position: relative;
+  width: 8px;
+  height: 8px;
   flex-shrink: 0;
-  animation: pulseDot 1.5s ease-in-out infinite;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #fff;
+    animation: livePing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      animation: none;
+    }
+  }
 }
 
-@keyframes pulseDot {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.2; }
+@keyframes livePing {
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }
 
 .content {
-  flex: 1;
-  min-height: 0;
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.1rem 1.25rem 1.15rem;
-  overflow: hidden;
+  gap: 0.875rem;
+  padding: 0.25rem 1.5rem 1.25rem;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
 }
 
 .title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #f8fafc;
-  line-height: 1.25;
   margin: 0;
-  flex-shrink: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--card-text);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
@@ -176,103 +213,216 @@
 }
 
 .description {
-  font-size: 0.85rem;
-  color: rgba(248, 250, 252, 0.55);
-  line-height: 1.45;
   margin: 0;
-  flex-shrink: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--card-muted);
   display: -webkit-box;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
 .meta {
   display: flex;
-  gap: 0.3rem;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.chip {
+.metaItem {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  color: rgba(248, 250, 252, 0.65);
-  font-size: 0.78rem;
-  line-height: 1;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: 0.875rem;
+  color: rgba(248, 250, 252, 0.85);
+
+  svg {
+    flex-shrink: 0;
+    color: var(--card-muted);
+  }
+
+  // Divisor fino entre data e local.
+  & + & {
+    margin-left: 0.875rem;
+    padding-left: 0.875rem;
+    border-left: 1px solid var(--card-faint);
+  }
 }
 
-.chipText {
+.metaText {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 120px;
 }
 
-.action {
-  flex-shrink: 0;
-  padding-top: 0.1rem;
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-size: 0.85rem;
 }
+
+.progressDay {
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.progressTrack {
+  flex: 1;
+  min-width: 48px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+
+  > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #c8102e, var(--card-accent));
+    box-shadow: 0 0 12px rgba(239, 51, 71, 0.55);
+  }
+}
+
+.progressEnds {
+  flex-shrink: 0;
+  color: var(--card-muted);
+}
+
+// A caminho: no lugar da barra "Dia X de Y", uma faixa de vidro com a contagem.
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(239, 51, 71, 0.16), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 120, 135, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  font-size: 1rem;
+  color: rgba(248, 250, 252, 0.9);
+
+  svg {
+    flex-shrink: 0;
+    color: var(--card-accent);
+  }
+
+  strong {
+    font-size: 1.35em;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--card-text);
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--card-faint);
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.statsText {
+  font-size: 0.875rem;
+  color: rgba(248, 250, 252, 0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// .footer na frente: ganha da transição do próprio ButtonLink (mesma especificidade, ordem de CSS incerta).
+.footer .action {
+  transition: opacity 0.3s ease, visibility 0.3s, background 0.2s, box-shadow 0.2s, transform 0.15s;
+  margin-left: auto;
+}
+
+// ── Responsivo ───────────────────────────────────────────────────────────────
 
 @include is-tablet-down {
   .content {
-    padding: 0.9rem 1rem 1rem;
-    gap: 0.45rem;
+    gap: 0.75rem;
+    padding: 0.25rem 1.125rem 1.125rem;
   }
 
-  .title { font-size: 1.05rem; }
-  .description { font-size: 0.78rem; }
-  .chip { font-size: 0.75rem; }
+  .title {
+    font-size: 1.15rem;
+  }
+
+  .description {
+    font-size: 0.82rem;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
 }
 
 @include is-mobile-large-down {
-  .imageArea { flex: 0 0 46%; }
+  .statusBadge {
+    top: 10px;
+    left: 10px;
+    font-size: 0.72rem;
+  }
 
   .content {
-    padding: 0.75rem 0.875rem 0.875rem;
-    gap: 0.4rem;
+    gap: 0.625rem;
+    padding: 0.125rem 1rem 1rem;
   }
 
   .title {
-    font-size: 1rem;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    font-size: 1.05rem;
   }
 
-  .description { font-size: 0.74rem; }
-  .chip { font-size: 0.62rem; }
+  .metaItem,
+  .statsText,
+  .progress {
+    font-size: 0.78rem;
+  }
+
+  .countdown {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  // Data e local um por linha: sem divisor.
+  .meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .metaItem + .metaItem {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .metaItem {
+    max-width: 100%;
+  }
+
+  .footer {
+    padding-top: 0.75rem;
+  }
 }
 
 @include is-mobile-down {
-  .title {
-    font-size: 0.95rem;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-  }
-
-  .description { font-size: 0.65rem; }
-
-  .chip {
-    font-size: 0.55rem;
-    padding: 1px 4px;
-  }
-
-  .chipText { max-width: 100%; }
-}
-
-@media (max-width: 350px) {
-  .action {
-    .actionLinkContainer { width: 100%; }
-
-    .actionLink {
-      max-width: 100%;
-      width: 100%;
-      text-align: center;
-    }
+  .footer .action {
+    width: 100%;
+    margin-left: 0;
   }
 }

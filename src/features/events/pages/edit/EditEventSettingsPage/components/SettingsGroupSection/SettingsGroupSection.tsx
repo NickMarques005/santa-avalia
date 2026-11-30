@@ -49,7 +49,7 @@ const SettingsGroupSection: React.FC<SettingsGroupSectionProps> = ({
               <ActionPanel
                 title={group.title}
                 description={group.description}
-                icon={group.icon}
+                icon={group.icon ?? undefined}
                 variant={"red"}
                 onClick={() => onNavigate(group.id)}
               />

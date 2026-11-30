@@ -17,10 +17,21 @@ interface EvaluationStatusPillProps {
   className?: string;
   // Rótulo próprio da tela (ex.: "Aguardando a vez" na apresentação) mantendo a cor do status.
   label?: string;
+  // Descartada da consolidação: vence o status (é sempre uma concluída).
+  discarded?: boolean;
 }
 
+const DISCARDED_COLOR = { text: "#b42318", bg: "#fef3f2" };
+
 // Pill de status de UMA avaliação (cor + rótulo), a mesma da lista de avaliadores do live e de "Disponíveis para avaliar".
-const EvaluationStatusPill: React.FC<EvaluationStatusPillProps> = ({ status, startedLate, dueAt, className, label }) => {
+const EvaluationStatusPill: React.FC<EvaluationStatusPillProps> = ({ status, startedLate, dueAt, className, label, discarded }) => {
+  if (discarded) {
+    return (
+      <span className={clsx(styles.pill, className)} style={{ color: DISCARDED_COLOR.text, background: DISCARDED_COLOR.bg }}>
+        Descartada
+      </span>
+    );
+  }
   const color = evaluationStatusColors[status];
   return (
     <span className={clsx(styles.pill, className)} style={{ color: color?.text, background: color?.bg }}>

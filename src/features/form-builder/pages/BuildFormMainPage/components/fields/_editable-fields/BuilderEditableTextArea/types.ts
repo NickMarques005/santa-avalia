@@ -1,13 +1,13 @@
 
-import { ValidationConfig } from "@/shared/types/components/base-fields.types";
+import { TextValidationConfig } from "@/features/form/types/form-question-config.types";
 import { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 export interface BuilderEditableTextareaProps {
   questionId?: string;
   placeholder?: string;
-  validation?: ValidationConfig;
+  validation?: TextValidationConfig;
   onPlaceholderChange?: (value: string) => void;
-  onValidationChange?: (validation: ValidationConfig) => void;
+  onValidationChange?: (validation: TextValidationConfig) => void;
   disabled?: boolean;
   isSelected?: boolean;
   className?: string;

@@ -1,0 +1,116 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.1rem;
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  min-height: 220px;
+  height: 100%;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.title,
+.desc,
+.due {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+// títulos h5 usam Poppins com line-height normal (≈ 1.5)
+.title {
+  height: calc(0.95rem * 1.5);
+}
+
+.desc {
+  height: calc(0.85rem * 1.4);
+}
+
+// badge "md" do CustomBadge: 0.8125rem × 1.5 + padding vertical
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: calc(0.8125rem * 1.5 + 0.375rem);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid #f3f4f6;
+}
+
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.due {
+  width: auto;
+  height: calc(0.8125rem * 1.5);
+}
+
+// DefaultTaskCard
+.default {
+  gap: 1rem;
+  padding: 1.25rem;
+
+  .content {
+    gap: 0.5rem;
+  }
+
+  .title {
+    height: calc(0.92rem * 1.5);
+  }
+
+  .desc {
+    height: calc(0.8125rem * 1.4);
+  }
+
+  .footer {
+    gap: 0.75rem;
+    border-top: none;
+  }
+
+  .footerLeft {
+    gap: 0.4rem;
+  }
+}
+
+// MyTaskCard
+.my {
+  border-width: 1px;
+  border-radius: 12px;
+  min-height: 200px;
+
+  .title {
+    height: calc(0.83rem * 1.5);
+  }
+}

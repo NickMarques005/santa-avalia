@@ -264,16 +264,16 @@ export const formatMessageTime = (isoOrDate?: string | Date): string => {
 
 /**
  * Calcula a duração em dias entre duas date-only strings ("YYYY-MM-DD").
- * Retorna string legível: "1 dia", "5 dias" ou null se dados insuficientes.
- * Seguro para date-only strings.
+ * Retorna string legível: "1 dia", "5 dias" ou null sem início.
+ * Sem `end` o evento é de um dia só (o período guarda endDate nulo nesse caso).
  */
 export const calcPeriodDuration = (
   start?: string | null,
   end?: string | null,
 ): string | null => {
-  if (!start || !end) return null;
+  if (!start) return null;
   const s = parseDateSafe(start);
-  const e = parseDateSafe(end);
+  const e = parseDateSafe(end ?? start);
   const days = Math.round((e.getTime() - s.getTime()) / (1000 * 60 * 60 * 24));
   if (days <= 0) return "1 dia";
   const total = days + 1;

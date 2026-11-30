@@ -1,13 +1,11 @@
 import { useEffect } from "react";
 import { useAuthSession } from "@/app/contexts/global/auth/AuthSessionContext";
 import { authSession } from "@/resources/api/helper/authSessionClient";
-import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useModalManager } from "@/app/contexts/global/ui/ModalManagerContext";
 import { useIdleSessionChecker } from "@/shared/hooks/session/useIdleSessionChecker";
 
 const AuthSessionHandler = () => {
   const { isSessionExpired, setSessionExpired, handleCheckSession, activateSessionExpiration } = useAuthSession();
-  const { clearUser } = useUser();
   const { openModal, closeModal } = useModalManager();
 
   // Verificador de sessão durante inatividade
@@ -27,15 +25,14 @@ const AuthSessionHandler = () => {
           setSessionExpired(false);
         },
       },
-      options: { isBlocking: true, priority: 10 }
+      options: { isBlocking: true }
     });
   };
 
   useEffect(() => {
-    authSession.onSessionExpired(() => {
-      clearUser();
-      setSessionExpired(true);
-    });
+    // Não limpa o usuário aqui: sem ele, as rotas protegidas mandam para "não autorizado" antes do modal,
+    // e o "Entrar novamente" voltaria para a página de erro em vez da página atual.
+    authSession.onSessionExpired(() => setSessionExpired(true));
   }, []);
 
   useEffect(() => {

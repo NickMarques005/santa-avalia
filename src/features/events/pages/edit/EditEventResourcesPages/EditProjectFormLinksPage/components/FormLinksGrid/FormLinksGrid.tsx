@@ -2,7 +2,6 @@ import React from "react";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import SelectableWrapper from "@/shared/components/controls/toggle/selectable/SelectableWrapper";
 import { IoDocumentAttachOutline } from "react-icons/io5";
 import ProjectFormAssignmentCard from "@/features/events/components/ProjectFormAssignmentCard";
@@ -48,9 +47,7 @@ const FormLinksGrid: React.FC<FormLinksGridProps> = ({
     <BaseGrid<SessionFormAssignmentItem>
       items={items}
       initialLoading={isLoading}
-      initialLoadingComponent={
-        <SkeletonCardGrid gridGap={16} cardMinWidth={220} cardHeight={260} />
-      }
+      skeletonCardHeight={260}
       renderCard={(item) => (
         <SelectableWrapper
           key={item.assignmentId}

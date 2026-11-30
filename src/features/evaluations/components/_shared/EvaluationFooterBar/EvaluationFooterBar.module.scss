@@ -28,7 +28,7 @@
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    background: var(--evaluation-theme-color, #dc2626);
+    background: $evaluation-theme-color;
     color: #fff;
     font-weight: 700;
 
@@ -40,6 +40,7 @@
 }
 
 .identityText {
+    text-align: left;
     display: flex;
     flex-direction: column;
     line-height: 1.2;
@@ -74,12 +75,12 @@
 }
 
 .actions button.finalizeButton {
-    background: var(--evaluation-theme-color, #dc2626);
-    border-color: var(--evaluation-theme-color, #dc2626);
+    background: $evaluation-theme-color;
+    border-color: $evaluation-theme-color;
     color: #fff;
 
     &:hover:not(:disabled) {
-        background: var(--evaluation-theme-color, #dc2626);
+        background: $evaluation-theme-color;
         filter: brightness(0.92);
     }
 }
@@ -108,6 +109,7 @@
 }
 
 .progressTrack {
+    display: block;
     height: 6px;
     border-radius: 999px;
     background: #e5e7eb;
@@ -115,16 +117,51 @@
 }
 
 .progressFill {
+    display: block;
     height: 100%;
     border-radius: inherit;
-    background: var(--evaluation-theme-color, #dc2626);
+    background: $evaluation-theme-color;
     transition: width 0.3s ease;
+}
+
+// Itens do status/identidade são botões que abrem um popover com o detalhe (no mobile só sobra o ícone).
+.trigger {
+    border: none;
+    background: transparent;
+    padding: 4px 6px;
+    margin: -4px -6px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    transition: background 0.15s ease;
+
+    &:hover,
+    &[aria-expanded="true"] {
+        background: #f3f4f6;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $evaluation-theme-color;
+        outline-offset: 1px;
+    }
+}
+
+.iconWrap {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #f3f4f6;
+    color: #6b7280;
 }
 
 .save {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     font-size: 0.78rem;
     color: #9ca3af;
     white-space: nowrap;
@@ -133,25 +170,52 @@
 
 .saveSaving {
     color: #6b7280;
+
+    .iconWrap {
+        background: rgba(59, 130, 246, 0.12);
+        color: #3b82f6;
+    }
 }
 
 .saveError {
     color: #dc2626;
     font-weight: 600;
-}
 
-.spinning {
-    animation: footer-save-spin 0.9s linear infinite;
-}
-
-@keyframes footer-save-spin {
-    to {
-        transform: rotate(360deg);
+    .iconWrap {
+        background: rgba(239, 68, 68, 0.12);
+        color: #dc2626;
     }
 }
 
-// Faixa intermediária (até 900px): some o "Você está avaliando como" e o progresso encolhe para caber numa linha só.
-@include is-tablet-down {
+.progressTrigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.progressIcon {
+    background: color-mix(in srgb, #{$evaluation-theme-color} 14%, transparent);
+    color: $evaluation-theme-color;
+}
+
+.pulsing {
+    animation: footer-save-pulse 1s ease-in-out infinite;
+}
+
+@keyframes footer-save-pulse {
+    50% {
+        transform: translateY(-2px);
+        opacity: 0.6;
+    }
+}
+
+// Compactação pela largura do próprio footer, sempre numa linha só: cada degrau tira o que é menos essencial.
+.footer {
+    container: evaluation-footer / inline-size;
+}
+
+@container evaluation-footer (max-width: 900px) {
     .identityHint {
         display: none;
     }
@@ -161,27 +225,43 @@
     }
 
     .progress {
-        min-width: 96px;
+        min-width: 72px;
+        flex-basis: 110px;
+    }
+}
+
+@container evaluation-footer (max-width: 760px) {
+    .identityRole,
+    .progressLabel {
+        display: none;
+    }
+}
+
+@container evaluation-footer (max-width: 600px) {
+    .saveText,
+    .finalizeExtra {
+        display: none;
+    }
+
+    .status {
+        gap: 10px;
+    }
+
+    .progress {
+        min-width: 56px;
+        flex-basis: 72px;
+    }
+}
+
+@container evaluation-footer (max-width: 420px) {
+    .identityText {
+        display: none;
     }
 }
 
 @include is-mobile-large-down {
     .footer {
-        padding: 12px 16px;
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .status {
-        margin-left: 0;
-        justify-content: space-between;
-    }
-
-    .actions {
-        justify-content: stretch;
-
-        > * {
-            flex: 1;
-        }
+        gap: 10px;
+        padding: 10px 12px;
     }
 }

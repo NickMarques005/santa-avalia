@@ -7,6 +7,7 @@
   position: relative;
   width: 100%;
   height: 100%;
+  left: -4rem;
 
   @include is-laptop-down {
     position: absolute;

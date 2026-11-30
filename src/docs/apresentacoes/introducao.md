@@ -46,5 +46,6 @@ A nota de cada projeto vai de **0 a 10**: primeiro a média das avaliações env
 
 - Durante a apresentação, quem gerencia acompanha o **resultado parcial**, que muda conforme as avaliações chegam, e o **andamento por projeto** (quantas avaliações já foram enviadas).
 - Os demais membros veem o resultado depois do encerramento.
+- Avaliação marcada como **não compareceu** não conta na nota nem no total esperado. Se todas as avaliações de um projeto forem "não compareceu", ele aparece como **Não apresentou** e fica fora do ranking.
 - Cada membro só abre o detalhe das próprias avaliações. A nota individual de outra pessoa aparece só para quem gerencia.
 - Quem gerencia pode **exportar o resultado** em planilha (Excel).

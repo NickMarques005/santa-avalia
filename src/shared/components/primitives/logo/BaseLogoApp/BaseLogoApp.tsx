@@ -5,8 +5,6 @@ import clsx from "clsx";
 
 const BaseLogoApp: React.FC<BaseLogoAppProps> = ({
   showLabel = true,
-  isLink = true,
-  navigateTo,
   variant = "default",
   size = 45
 }) => {
@@ -43,13 +41,7 @@ const BaseLogoApp: React.FC<BaseLogoAppProps> = ({
     </div>
   );
 
-  return isLink ? (
-    <a className={styles.logoLinkWrapper} onClick={navigateTo}>
-      {logoContent}
-    </a>
-  ) : (
-    logoContent
-  );
+  return logoContent;
 };
 
 export default BaseLogoApp;

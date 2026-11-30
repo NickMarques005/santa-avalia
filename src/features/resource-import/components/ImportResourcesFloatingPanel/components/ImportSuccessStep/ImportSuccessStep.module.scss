@@ -1,0 +1,132 @@
+// Ocupa o corpo inteiro do painel e centraliza o conteúdo nos dois eixos
+.success {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 1.5rem 0.5rem;
+  text-align: center;
+}
+
+.illustration {
+  display: block;
+  width: clamp(132px, 28vh, 210px);
+  height: auto;
+  user-select: none;
+  animation: success-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: center;
+  max-width: 380px;
+  animation: success-rise 0.4s ease-out 0.08s both;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #1f1f24;
+}
+
+.description {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #6b6b75;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 420px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: success-rise 0.4s ease-out 0.16s both;
+
+  li {
+    display: flex;
+    gap: 0.55rem;
+    align-items: flex-start;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: left;
+    border-radius: 10px;
+
+    svg {
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+  }
+}
+
+.neutral {
+  color: #4a4a52;
+  background: #f6f5f5;
+}
+
+.error {
+  color: #8f1f2d;
+  background: #fdf0f0;
+}
+
+@keyframes success-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes success-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .illustration,
+  .text,
+  .summary {
+    animation: none;
+  }
+}
+
+// Telas baixas: ilustração e espaçamentos menores para caber sem rolagem
+@media (max-height: 640px) {
+  .success {
+    gap: 0.85rem;
+    padding-block: 0.75rem;
+  }
+
+  .illustration {
+    width: clamp(96px, 22vh, 140px);
+  }
+
+  .title {
+    font-size: 1.05rem;
+  }
+}

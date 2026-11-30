@@ -1,18 +1,14 @@
-import { validateField, validateForm, validateRefinesForField } from "@/shared/constants/validations/validateField";
+import { validateField, validateForm, validateRefinesForField, type ZodFormSchema } from "@/shared/constants/validations/validateField";
 import { useState } from "react";
-import { ZodObject, ZodRawShape, ZodTypeAny, ZodEffects } from "zod";
-
-type Schema<T extends ZodRawShape> =
-  | ZodObject<T, any, ZodTypeAny>
-  | ZodEffects<ZodObject<T, any, ZodTypeAny>>;
+import { ZodRawShape } from "zod";
 
 export const useFormValidation = <T extends ZodRawShape>(config: {
-  schema: Schema<T>;
-  initialValues: Record<keyof T, any>;
+  schema: ZodFormSchema<T>;
+  initialValues: Record<keyof T, string>;
 }) => {
   const { schema, initialValues } = config;
 
-  const [values, setValues] = useState<Record<keyof T, any>>(initialValues);
+  const [values, setValues] = useState<Record<keyof T, string>>(initialValues);
   const [errors, setErrors] = useState<Partial<Record<keyof T, string>>>({});
 
   // Verifica mudanças entre os campos do form
@@ -58,7 +54,7 @@ export const useFormValidation = <T extends ZodRawShape>(config: {
     const cleared = Object.keys(initialValues).reduce((acc, key) => {
       acc[key as keyof T] = "";
       return acc;
-    }, {} as Record<keyof T, any>);
+    }, {} as Record<keyof T, string>);
 
     setValues(cleared);
   };

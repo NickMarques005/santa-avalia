@@ -1,0 +1,249 @@
+@use "../../styles/landing" as *;
+
+@include landing-reveal-keyframes;
+
+.section {
+  @include landing-container;
+  // Fundo aberto: só camadas translúcidas sobre a cor da página.
+  // Só vinho, carmim e coral; nada no fundo passa de ~#4a1a26
+  --rs-bleed: clamp(80px, 14vh, 160px);
+  --rs-wine: 110, 18, 40;
+  --rs-carmine: 150, 22, 46;
+  --rs-coral: 255, 107, 121;
+  --rs-wash-alpha: 0.34;
+  --rs-floor-alpha: 0.2;
+  --rs-grain-opacity: 0.05;
+
+  position: relative;
+  isolation: isolate;
+  // Sem recorte aqui: as peças do palco podem passar da largura do container;
+  // o recorte horizontal fica no .resultsWrapper do MainPage (borda da tela)
+  display: grid;
+  grid-template-columns: minmax(0, 62fr) minmax(0, 34fr);
+  grid-template-areas: "stage text";
+  align-items: center;
+  column-gap: 4%;
+  // Mesmo ritmo entre seções do PlatformSections ($section-gap); embaixo o
+  // respiro inteiro, porque o CTA é uma faixa com borda e no estado "reports"
+  // o pódio recuado desce até a base do palco
+  padding-block: clamp(4rem, 7vw, 6rem) clamp(7.5rem, 11vw, 10rem);
+
+  @include is-tablet-small-down {
+    padding-block: 3rem 5rem;
+  }
+  scroll-margin-top: 6rem;
+
+  @include is-tablet-small-down {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "text" "stage";
+    row-gap: 2.5rem;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--rs-bleed) * -1) 0;
+    z-index: -1;
+    pointer-events: none;
+    @include landing-grain(var(--rs-grain-opacity));
+    @include landing-edge-fade;
+  }
+}
+
+// Luz ambiente vinho larga (pico atrás da ilustração), um chão carmim sob os
+// artefatos e um campo de linhas onduladas no canto superior esquerdo (WavyLines)
+.backdrop {
+  position: absolute;
+  inset: calc(var(--rs-bleed) * -1) 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 26% at 32% 78%, rgba(var(--rs-carmine), var(--rs-floor-alpha)) 0%, rgba(var(--rs-carmine), 0) 100%),
+    radial-gradient(ellipse 22% 18% at 30% 72%, rgba(var(--rs-coral), 0.05) 0%, rgba(var(--rs-coral), 0) 100%),
+    radial-gradient(ellipse 60% 46% at 38% 50%, rgba(var(--rs-wine), var(--rs-wash-alpha)) 0%, rgba(var(--rs-wine), calc(var(--rs-wash-alpha) * 0.4)) 50%, rgba(var(--rs-wine), 0) 100%);
+  @include landing-edge-fade;
+}
+
+// Linhas no canto superior esquerdo, atrás do palco (área de luz)
+.lines {
+  color: rgb(255, 72, 102);
+  -webkit-mask-image: radial-gradient(ellipse 30% 44% at 0% 22%, #000 0%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(ellipse 30% 44% at 0% 22%, #000 0%, rgba(0, 0, 0, 0) 100%);
+
+  @include is-mobile-down {
+    display: none;
+  }
+}
+
+.textCol {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+
+  // Link do fim da coluna
+  > :last-child {
+    @include landing-reveal($translate: 0 8px, $delay: 0.75s);
+  }
+}
+
+.subtitle {
+  @include landing-subtitle;
+  max-width: 34ch;
+  @include landing-reveal($translate: 0 12px, $delay: 0.25s);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+// Em repouso nenhum item é vermelho: ícone cinza, hairline neutra e texto baixo.
+// Hover, foco visível e item fixado (toque/teclado) acendem em coral
+.item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.85rem 0.75rem 0.85rem 1.25rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  @include landing-reveal($translate: 0 0, $clip: inset(0 100% 0 0), $duration: 0.9s, $delay: 0.4s, $step: 110ms, $ease: cubic-bezier(0.65, 0, 0.25, 1));
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0;
+  }
+
+  &::before {
+    width: 1px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  &::after {
+    width: 2px;
+    background: $landing-accent;
+    transform: scaleY(0);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $landing-accent;
+    outline-offset: 2px;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &[data-pinned] {
+    &::after {
+      transform: scaleY(1);
+    }
+
+    .itemIcon {
+      color: $landing-accent;
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    .itemTitle {
+      color: $landing-text;
+    }
+
+    .itemDescription {
+      color: $landing-text-body;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after,
+    .itemIcon::before {
+      transition: none;
+    }
+  }
+}
+
+// Círculo de vidro com borda coral; o fundo vinho com glow do item ativo é
+// uma camada que só muda a opacidade
+.itemIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  color: #e6a3ae;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 60%, rgba(var(--rs-coral), 0.06) 100%);
+  border: 1px solid rgba(var(--rs-coral), 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -6px 12px rgba(var(--rs-carmine), 0.18),
+    0 4px 14px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: color 200ms ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: radial-gradient(circle at 35% 30%, #6a1426 0%, #3a0a17 80%);
+    border: 1px solid rgba(var(--rs-coral), 0.75);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 0 14px rgba(var(--rs-coral), 0.32);
+    opacity: 0;
+    transition: opacity 260ms ease;
+  }
+
+  svg {
+    position: relative;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+}
+
+.itemText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.itemTitle {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #e9dde2;
+  transition: color 200ms ease;
+}
+
+.itemDescription {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: $landing-text-muted;
+  transition: color 200ms ease;
+}
+
+.stageCol {
+  grid-area: stage;
+  min-width: 0;
+}

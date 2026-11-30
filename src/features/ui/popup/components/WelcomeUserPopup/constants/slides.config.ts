@@ -21,7 +21,7 @@ const SLIDE_WELCOME: WelcomeHeroSlide = {
     "linear-gradient(145deg, #0f182a 0%, #1c2d47 50%, #112c4a 100%)",
   title: "Bem-vindo ao Santa Avalia",
   message:
-    "Gerencie eventos acadêmicos do início ao fim — de feiras de ciências a bancas de TCC. Crie projetos, configure avaliações colaborativas e acompanhe os resultados em um único lugar.",
+    "Organize eventos e apresentações acadêmicas do início ao fim — de feiras de ciências a bancas de TCC. Cadastre projetos, monte formulários de avaliação, acompanhe tudo em tempo real e consolide os resultados em relatórios.",
 };
 
 // Funcionalidade: avaliar (ACCESS_EVALUATION_PAGE)
@@ -35,7 +35,7 @@ const SLIDE_FEATURE_EVALUATE: WelcomeFeatureSlide = {
   backgroundImage: onboarding.feature_evaluate_section_illustration,
   title: "Avaliações práticas e organizadas",
   description:
-    "Quando for designado para avaliar projetos em eventos e apresentações, você encontra tudo em um só lugar: a agenda, os formulários com os critérios do evento e o histórico das suas avaliações.",
+    "Quando você for designado para avaliar projetos em eventos e apresentações — ou pegar um vínculo aberto —, tudo fica em um só lugar: a agenda, os formulários com os critérios e o histórico das suas avaliações.",
   cta: {
     label: "Ver minhas avaliações",
     to: CompleteDesktopPaths.WORKSPACE_MY_EVALUATIONS,
@@ -56,7 +56,7 @@ const SLIDE_FEATURE_EVALUATE: WelcomeFeatureSlide = {
       iconShadowColor: "rgba(81, 190, 18, 0.22)",
       title: "Avalie projetos e apresentações",
       description:
-        "Seja designado para avaliar projetos com critérios definidos pelo evento.",
+        "Responda o formulário com os critérios definidos, com cronômetro e salvamento automático.",
     },
     {
       image: onboarding.report,
@@ -64,7 +64,7 @@ const SLIDE_FEATURE_EVALUATE: WelcomeFeatureSlide = {
       iconShadowColor: "rgba(21, 62, 128, 0.22)",
       title: "Acompanhe seus resultados",
       description:
-        "Veja suas avaliações realizadas e acesse relatórios com análises importantes.",
+        "Veja as avaliações que você enviou e os resultados quando a organização divulgar.",
     },
   ],
 };
@@ -80,7 +80,7 @@ const SLIDE_FEATURE_MANAGE_EVENTS: WelcomeFeatureSlide = {
   backgroundImage: onboarding.feature_manage_events_section_illustration,
   title: "Do evento ao relatório, sem fricção",
   description:
-    "Crie o evento, cadastre os projetos dos alunos, monte formulários de avaliação com critérios e pesos customizados, avalie em tempo real e veja os insights consolidados no relatório final.",
+    "Crie o evento, cadastre ou importe os projetos dos alunos, monte formulários com critérios e pesos customizados, acompanhe as avaliações em tempo real e consolide os resultados nos relatórios.",
   cta: {
     label: "Ir para meus eventos",
     to: CompleteDesktopPaths.WORKSPACE_MY_EVENTS,
@@ -100,7 +100,14 @@ const SLIDE_FEATURE_MANAGE_EVENTS: WelcomeFeatureSlide = {
       iconBg: "#eff6ff",
       iconShadowColor: "rgba(29, 78, 216, 0.22)",
       title: "Gestão de Projetos",
-      description: "Cadastre e acompanhe os projetos dos seus alunos.",
+      description: "Cadastre os projetos um a um ou importe por planilha CSV.",
+    },
+    {
+      image: onboarding.report,
+      iconBg: "#f0f5fd",
+      iconShadowColor: "rgba(21, 62, 128, 0.22)",
+      title: "Relatórios",
+      description: "Gere relatórios em PDF, Word ou Excel com ranking, notas e análises.",
     },
   ],
 };
@@ -132,9 +139,9 @@ const SLIDE_FEATURE_ADMIN_PANEL: WelcomeFeatureSlide = {
       image: onboarding.management,
       iconBg: "#eff6ff",
       iconShadowColor: "rgba(216, 29, 85, 0.22)",
-      title: "Gerenciar eventos",
+      title: "Gerenciar eventos e relatórios",
       description:
-        "Crie, edite e acompanhe todos os eventos, fases e configurações.",
+        "Acompanhe todos os eventos e relatórios da plataforma, com lixeira para restaurar o que foi excluído.",
     },
     {
       image: onboarding.activity,

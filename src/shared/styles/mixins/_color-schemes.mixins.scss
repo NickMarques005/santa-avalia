@@ -1,6 +1,5 @@
 @use "../tokens/color-schemes.tokens" as *;
 @use "../tokens/shadows.tokens" as *;
-@use "ocean-caustics.mixins" as caustics;
 
 // Primary
 
@@ -209,22 +208,10 @@
   }
 }
 
-// Fundo "oceano com caustics" do SidebarIconWrapper (gradiente azul → rosa → roxo + 2 camadas animadas).
-// Quem usa precisa deixar o conteúdo acima das camadas: o filho direto que não é o overlay de loading
-// (`role="status"`, já absolute) ganha z-index — cobre Button/ButtonLink (.content) e IconToggleButton (.iconWrap).
+// Degradê roxo → vermelho; a luz animada é o <NeuroNoiseShader /> que Button/ButtonLink põem como 1º filho
+// (canvas [data-shader], absolute). O resto do conteúdo, fora o overlay de loading (`role="status"`,
+// já absolute), sobe acima dele.
 @mixin btn-action-caustics {
-  @include caustics.caustics-layers(
-    $size: 90px,
-    $opacity: 0.35,
-    $opacity-secondary: 0.12,
-    $filter: blur(1px) brightness(2.2) saturate(1.2),
-    $inset: 0,
-    $duration-x: 11s,
-    $duration-y: 9s,
-    $drift-x: 30px,
-    $drift-y: 15px
-  );
-
   position: relative;
   // .button base é overflow: visible; aqui as camadas precisam ser cortadas pelo raio do botão.
   overflow: hidden;
@@ -234,7 +221,7 @@
   border: none;
   transition: transform 160ms ease, filter 180ms ease, box-shadow 180ms ease;
 
-  > :not([role="status"]) {
+  > :not([role="status"]):not([data-shader]) {
     position: relative;
     z-index: 1;
     // legibilidade sobre as camadas claras (mesmo recurso do ícone do SidebarIconWrapper)
@@ -253,11 +240,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-
-    &::before,
-    &::after {
-      animation: none;
-    }
 
     &:hover {
       filter: none;

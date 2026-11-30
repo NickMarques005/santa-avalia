@@ -145,18 +145,11 @@ $gray-100: #f3f4f6;
   border-radius: 0;
 }
 
+// Fallback ocupa o lugar do wrapper do mapa (sem a borda sólida dele)
 .mapFallback {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  background: $gray-100;
-}
-
-.mapEmptyState {
-  max-width: 320px;
-  text-align: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 260px;
 }
 
 @include is-tablet-large-down {
@@ -169,7 +162,8 @@ $gray-100: #f3f4f6;
     justify-content: flex-start;
   }
 
-  .mapPreviewWrapper {
+  .mapPreviewWrapper,
+  .mapFallback {
     width: 100%;
     min-height: 220px;
     max-height: 320px;

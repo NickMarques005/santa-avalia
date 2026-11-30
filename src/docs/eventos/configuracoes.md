@@ -33,7 +33,7 @@ Cada pessoa escolhe o canal nas próprias preferências. O evento decide apenas 
 
 O **prazo de edição** define até quando nome, descrição, equipe e disciplinas dos projetos podem mudar. Depois dele (fim do dia), criar e editar projetos fica bloqueado, inclusive para organizadores, salvo se a edição após o prazo for liberada. Avaliações, vínculos e publicação não são afetados.
 
-Os **padrões de formulário** seguem a preferência pessoal de cada editor ou são fixados para o evento. Versionamento automático e perguntas obrigatórias por padrão valem para todos os editores; os demais (pontuação, nota máxima, modo de envio, mensagem de confirmação, justificativa abaixo da média, visibilidade dos pesos, comentário geral) são só valores iniciais de formulários em branco criados no evento, sem afetar os existentes nem os vindos de template ou Google Forms.
+Os **padrões de formulário** seguem a preferência pessoal de cada editor ou são fixados para o evento. Versionamento automático e perguntas obrigatórias por padrão valem para todos os editores; os demais (pontuação, nota máxima, justificativa abaixo da média, visibilidade dos pesos, comentário geral) são só valores iniciais de formulários em branco criados no evento, sem afetar os existentes nem os vindos de template ou Google Forms.
 
 ## Colaboração e relatórios
 

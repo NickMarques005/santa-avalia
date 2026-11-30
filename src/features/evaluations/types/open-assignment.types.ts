@@ -24,6 +24,8 @@ export interface OpenAssignmentForm {
   timer: EvaluationTimer | null;
   sessionStartsAt: string | null;
   sessionEndsAt: string | null;
+  // Outros avaliadores que já concluíram este vínculo: total + os 5 mais recentes.
+  evaluatedBy: { count: number; members: { id: string; name: string; avatarUrl: string | null }[] };
 }
 
 export interface OpenAssignmentProject {

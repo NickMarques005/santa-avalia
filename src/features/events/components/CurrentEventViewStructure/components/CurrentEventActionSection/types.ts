@@ -1,3 +1,4 @@
+import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import type {
   CurrentEventPrimaryAction,
   CurrentEventSecondaryAction,
@@ -6,6 +7,6 @@ import type {
 export type CurrentEventActionSectionProps = {
   isLoading: boolean;
   primaryAction: CurrentEventPrimaryAction;
+  secondaryActions: ActionDropdownOption<CurrentEventSecondaryAction>[];
   onSecondaryAction: (action: CurrentEventSecondaryAction) => void;
-  isSaved: boolean;
 };

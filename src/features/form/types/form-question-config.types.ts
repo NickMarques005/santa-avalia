@@ -201,7 +201,7 @@ export interface QuestionStructure {
   rubric?: QuestionRubric; // Rubricas da questão
 
   /* metadados livres */
-  meta?: Record<string, any>;
+  meta?: Record<string, unknown>;
 }
 
 /* Type guards para QuestionStructure */
@@ -251,7 +251,7 @@ export interface QuestionConfigBase {
   hasInlineImage?: boolean;
   inlineImage?: InlineImageData;
   activeFeatures?: FormQuestionFeature[];
-  meta?: Record<string, any>;
+  meta?: Record<string, unknown>;
 }
 
 /* variantes específicas */

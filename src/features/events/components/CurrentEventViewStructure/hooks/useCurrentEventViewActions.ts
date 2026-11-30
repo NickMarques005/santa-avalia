@@ -6,9 +6,12 @@ import { useEventSaveAction } from "@/features/events/hooks/useEventSaveAction";
 import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
 import type { IconType } from "react-icons";
 import { FaUserPlus } from "react-icons/fa6";
-import { LuPencilLine } from "react-icons/lu";
+import { LuExternalLink, LuPencilLine, LuRadio, LuShare2 } from "react-icons/lu";
+import { IoBookmark, IoBookmarkOutline } from "react-icons/io5";
+import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
+import { publicEventUrl } from "@/features/main/constants/publicEventPaths";
 
-export type CurrentEventSecondaryAction = "save" | "share";
+export type CurrentEventSecondaryAction = "save" | "share" | "edit" | "public";
 
 export interface CurrentEventPrimaryAction {
   visible: boolean;
@@ -24,7 +27,7 @@ export interface CurrentEventPrimaryAction {
 // membro).
 export function useCurrentEventViewActions() {
   const { eventView } = useCurrentEventView();
-  const { navigateToEventEditRoot } = useEventNavigation();
+  const { navigateToEventEditRoot, navigateToEventLiveRoot } = useEventNavigation();
   const { requestJoin, confirmationProps } = useEventJoinAction();
   const { shareEvent } = useEventShare();
   const { isSaved, toggleSave } = useEventSaveAction({
@@ -55,6 +58,15 @@ export function useCurrentEventViewActions() {
   const primaryAction = useMemo<CurrentEventPrimaryAction>(() => {
     if (!eventView) return { visible: false, label: "", onClick: () => {} };
 
+    if (isMember && eventView.status === "in_progress") {
+      return {
+        visible: true,
+        label: "Acompanhar ao vivo",
+        icon: LuRadio,
+        onClick: () => navigateToEventLiveRoot(eventView.id),
+      };
+    }
+
     if (isMember) {
       return { visible: true, label: "Colaborar", icon: LuPencilLine, onClick: handleCollaborate };
     }
@@ -64,13 +76,43 @@ export function useCurrentEventViewActions() {
     }
 
     return { visible: false, label: "", onClick: () => {} };
-  }, [eventView, isMember, canDirectJoin, canRequestParticipation, handleCollaborate, handleJoin]);
+  }, [eventView, isMember, canDirectJoin, canRequestParticipation, handleCollaborate, handleJoin, navigateToEventLiveRoot]);
+
+  // "Editar evento" só vai pro menu quando o botão principal virou "Acompanhar
+  // ao vivo" — fora disso o próprio botão "Colaborar" já leva ao editor.
+  const isLivePrimary = isMember && eventView?.status === "in_progress";
+
+  const secondaryActions = useMemo<
+    ActionDropdownOption<CurrentEventSecondaryAction>[]
+  >(
+    () => [
+      ...(isLivePrimary
+        ? [{ value: "edit" as const, label: "Editar evento", icon: LuPencilLine }]
+        : []),
+      ...(eventView?.hasPublicPage
+        ? [{ value: "public" as const, label: "Ver página pública", icon: LuExternalLink }]
+        : []),
+      {
+        value: "save",
+        label: isSaved ? "Remover dos salvos" : "Salvar evento",
+        icon: isSaved ? IoBookmark : IoBookmarkOutline,
+      },
+      { value: "share", label: "Compartilhar", icon: LuShare2 },
+    ],
+    [isLivePrimary, eventView?.hasPublicPage, isSaved],
+  );
 
   const handleSecondaryAction = useCallback(
     (action: CurrentEventSecondaryAction) => {
       if (!eventView) return;
 
       switch (action) {
+        case "edit":
+          handleCollaborate();
+          break;
+        case "public":
+          window.open(publicEventUrl(eventView.slug), "_blank", "noopener");
+          break;
         case "share":
           void shareEvent({
             id: eventView.id,
@@ -85,10 +127,16 @@ export function useCurrentEventViewActions() {
           break;
       }
     },
-    [eventView, shareEvent, toggleSave],
+    [eventView, shareEvent, toggleSave, handleCollaborate],
   );
 
-  return { primaryAction, handleSecondaryAction, isSaved, confirmationProps };
+  return {
+    primaryAction,
+    secondaryActions,
+    handleSecondaryAction,
+    isSaved,
+    confirmationProps,
+  };
 }
 
 export default useCurrentEventViewActions;

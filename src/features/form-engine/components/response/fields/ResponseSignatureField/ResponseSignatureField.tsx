@@ -5,6 +5,7 @@ import styles from "./ResponseSignatureField.module.scss";
 import { ResponseSignatureFieldProps } from "./types";
 import SignaturePanel from "@/shared/components/media/signature/SignaturePanel";
 import { LuPenTool, LuTrash2 } from "react-icons/lu";
+import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 
 const ResponseSignatureField: React.FC<ResponseSignatureFieldProps> = ({
   value,
@@ -30,7 +31,10 @@ const ResponseSignatureField: React.FC<ResponseSignatureFieldProps> = ({
   };
 
   return (
-    <div className={clsx(styles.fieldWrapper, className)}>
+    <div
+      className={clsx(styles.fieldWrapper, className)}
+      style={{ "--theme-color": getThemeColor(themeColor) } as React.CSSProperties}
+    >
       <div
         className={clsx(
           styles.signatureCanvas,
@@ -68,7 +72,7 @@ const ResponseSignatureField: React.FC<ResponseSignatureFieldProps> = ({
           >
             Editar Assinatura
           </Button>
-          <Button leftIcon={LuTrash2} onClick={handleClearSignature} size="sm">
+          <Button leftIcon={LuTrash2} onClick={handleClearSignature} size="sm" variant="filled" scheme="white">
             Limpar
           </Button>
         </div>

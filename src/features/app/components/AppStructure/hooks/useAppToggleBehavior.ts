@@ -46,6 +46,8 @@ export const useAppToggleBehavior = () => {
   return {
     toggles,
     handleToggleOption,
+    // Estável (useCallback) — dá pra repassar no contexto do layout sem re-renderizar as rotas.
+    open,
     closeAll,
   };
 };

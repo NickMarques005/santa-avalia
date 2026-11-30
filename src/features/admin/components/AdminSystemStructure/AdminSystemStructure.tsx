@@ -4,7 +4,7 @@ import { LuActivity, LuListChecks, LuServer } from "react-icons/lu";
 import UnderlineTabsBar from "@/shared/components/navigation/tab/UnderlineTabsBar";
 import { AdminSystemPaths, CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
-import AdminManageHeader from "@/features/admin/components/AdminManageHeader";
+import ManageHeader from "@/shared/components/composition/header/ManageHeader";
 import { useGetSystemHealth } from "@/features/admin/services/operations/adminSystem.api";
 import { sumQueues } from "@/features/admin/helpers/systemQueues";
 import styles from "./AdminSystemStructure.module.scss";
@@ -24,7 +24,7 @@ const AdminSystemStructure: React.FC = () => {
   return (
     <ScreenFrame withBody={false}>
       <div className={styles.page}>
-        <AdminManageHeader
+        <ManageHeader
           title="Sistema"
           subtitle="Saúde dos serviços, filas de tarefas, uso de recursos do servidor e logs dos últimos 7 dias"
           icon={LuServer}

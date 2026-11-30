@@ -5,7 +5,6 @@ import {
   LuChevronsUpDown,
   LuFilter,
   LuFilterX,
-  LuFolder,
   LuGraduationCap,
 } from "react-icons/lu";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
@@ -29,7 +28,7 @@ import type { EventLiveEvaluationControlsProps } from "./types";
 import styles from "./EventLiveEvaluationControls.module.scss";
 
 // Busca e expandir ficam à mostra; status/sessão/disciplina vão para o painel "Filtros" (o mesmo no desktop e no
-// mobile) e, quando ativos, viram pills removíveis — junto dos atalhos vindos da URL (projeto/avaliação). Sem seletor
+// mobile) e, quando ativos, viram pills removíveis — junto dos de sessão/projeto/avaliação da URL. Sem seletor
 // Minhas/Todas: as próprias avaliações têm rota dedicada (Minhas avaliações).
 const EventLiveEvaluationControls: React.FC<EventLiveEvaluationControlsProps> = ({
   searchControls,
@@ -37,7 +36,8 @@ const EventLiveEvaluationControls: React.FC<EventLiveEvaluationControlsProps> = 
   disciplineFilterControls,
   sessionFilterControls,
   facets,
-  urlFilters,
+  targetPills,
+  evaluationPill,
   isFilterActive,
   onClearFilters,
   allExpanded,
@@ -63,30 +63,25 @@ const EventLiveEvaluationControls: React.FC<EventLiveEvaluationControlsProps> = 
     statusFilterControls.selected && statusFilterControls.selected !== "all"
       ? labelOf(liveEvaluationStatusFilterOptions, statusFilterControls.selected)
       : undefined;
-  const sessionLabel = labelOf(sessionOptions, sessionFilterControls.selected);
   const disciplineLabel = labelOf(disciplineOptions, disciplineFilterControls.selected);
 
-  // Contador do botão "Filtros" = só o que se escolhe dentro do painel; os atalhos da URL entram só como pills.
   const sheetFilters: ActiveFilterPill[] = [
     ...(statusLabel
       ? [{ id: "status", label: `Status: ${statusLabel}`, icon: <LuFilter size={14} />, onCancel: () => statusFilterControls.onChange("all") }]
-      : []),
-    ...(sessionLabel
-      ? [{ id: "session", label: `Sessão: ${sessionLabel}`, icon: <LuCalendarClock size={14} />, onCancel: () => sessionFilterControls.onChange(undefined) }]
       : []),
     ...(disciplineLabel
       ? [{ id: "discipline", label: `Disciplina: ${disciplineLabel}`, icon: <LuGraduationCap size={14} />, onCancel: () => disciplineFilterControls.onChange(undefined) }]
       : []),
   ];
+  // Sessão/projeto (da URL) com nome vindo do backend: o pill existe mesmo quando a sessão não está nas opções do
+  // painel (sem avaliação sua nela) ou a lista volta vazia.
   const activeFilters: ActiveFilterPill[] = [
-    ...(urlFilters ?? []).map((filter) => ({
-      id: `url-${filter.label}`,
-      label: filter.label,
-      icon: <LuFolder size={14} />,
-      onCancel: filter.onClear,
-    })),
+    ...(evaluationPill ? [evaluationPill] : []),
+    ...targetPills,
     ...sheetFilters,
   ];
+  // Contador do botão "Filtros" = o que se escolhe dentro do painel (a sessão conta quando é uma só).
+  const sheetCount = sheetFilters.length + (sessionFilterControls.selected ? 1 : 0);
 
   const searchField = (
     <SearchDynamicInputField
@@ -99,7 +94,7 @@ const EventLiveEvaluationControls: React.FC<EventLiveEvaluationControlsProps> = 
     />
   );
 
-  const filterTrigger = <FilterSheetTrigger onOpen={filterSheet.open} activeCount={sheetFilters.length} />;
+  const filterTrigger = <FilterSheetTrigger onOpen={filterSheet.open} activeCount={sheetCount} />;
 
   return (
     <div className={styles.wrapper}>
@@ -126,7 +121,7 @@ const EventLiveEvaluationControls: React.FC<EventLiveEvaluationControlsProps> = 
       ) : (
         <ToolbarRow spacingContent wrap>
           <ToolbarGroup wrap grow>
-            <SearchWrap maxWidth="340px" minWidth="220px">
+            <SearchWrap width="420px" minWidth="220px">
               {searchField}
             </SearchWrap>
           </ToolbarGroup>

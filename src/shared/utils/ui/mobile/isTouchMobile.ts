@@ -3,8 +3,7 @@ export const isTouchDevice = (): boolean => {
 
   const hasTouchSupport =
     'ontouchstart' in window ||
-    navigator.maxTouchPoints > 0 ||
-    (navigator as any).msMaxTouchPoints > 0;
+    navigator.maxTouchPoints > 0;
 
   const isSmallScreen = window.innerWidth <= 1024;
 

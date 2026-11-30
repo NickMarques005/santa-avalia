@@ -26,6 +26,9 @@ const PERMISSION_LABELS: Partial<Record<EventPermissionKey, string>> = {
   canInviteGuests: "Convidar",
   canViewActivities: "Ver atividades",
   canExportData: "Exportar dados",
+  canManageSessions: "Gerenciar sessões",
+  canManageEvaluations: "Gerenciar avaliações",
+  canGenerateReports: "Gerar relatórios",
 };
 
 const getRoleStyle = (

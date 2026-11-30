@@ -7,8 +7,9 @@ import { CloseButtonVariant } from "@/shared/components/controls/toggle/button/C
 // aninhados/secundários (ex: EditDisciplinePanelSidebar dentro de um
 // FloatingPanel maior) pra dar menos ênfase que o header do painel pai —
 // componentes que compõem um header hierarquicamente devem repassar esse
-// mesmo size adiante.
-export type FloatingPanelHeaderSize = "sm" | "md";
+// mesmo size adiante. "xs" é o compacto (popups/avisos curtos): encolhe
+// também padding, ícone e botão de fechar.
+export type FloatingPanelHeaderSize = "xs" | "sm" | "md";
 
 export interface FloatingPanelHeaderProps {
   title: string;

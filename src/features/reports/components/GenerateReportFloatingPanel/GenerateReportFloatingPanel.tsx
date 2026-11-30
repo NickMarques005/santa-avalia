@@ -25,7 +25,8 @@ import ReportGenerationResult from "./components/ReportGenerationResult";
 import { ReportTemplatePickerButton } from "@/features/reports/components/ReportTemplatePicker";
 import ReportTemplateFloatingPanel from "@/features/templates/components/report/ReportTemplateFloatingPanel";
 import { initialFromConfig } from "@/features/reports/helpers/reportPreset.helpers";
-import { useReportContextTypes } from "@/features/reports/services/useReportCatalog.api";
+import { useReportCatalog, useReportContextTypes } from "@/features/reports/services/useReportCatalog.api";
+import LoadingState from "@/shared/components/feedback/loader/LoadingState";
 import { REPORT_CONTEXT_CONFIG } from "@/features/reports/constants/reportContext.constants";
 import type { GenerateReportFloatingPanelProps } from "./types";
 
@@ -49,6 +50,7 @@ const PanelBody: React.FC<PanelBodyProps> = ({
 }) => {
   const form = useGenerateReportForm({ origin, preset, restricted });
   const contextTypes = useReportContextTypes(origin.context);
+  const { isLoading: isCatalogLoading } = useReportCatalog();
   // Busca do passo 2 (só aparece com mais itens do que o dropdown carrega); zera ao trocar o tipo.
   const originSearch = useSearchInput();
   const { clearSearch: clearOriginSearch } = originSearch;
@@ -106,7 +108,16 @@ const PanelBody: React.FC<PanelBodyProps> = ({
         />
       </header>
 
-      {generatedReportId ? (
+      {isCatalogLoading ? (
+        <div className={styles.loadingArea}>
+          <LoadingState
+            icon={<LuFileText size={20} />}
+            color="#dc2626"
+            title="Preparando o relatório"
+            description="Carregando os tipos e o conteúdo disponíveis…"
+          />
+        </div>
+      ) : generatedReportId ? (
         <div className={styles.resultArea}>
           <ReportGenerationResult
             reportId={generatedReportId}

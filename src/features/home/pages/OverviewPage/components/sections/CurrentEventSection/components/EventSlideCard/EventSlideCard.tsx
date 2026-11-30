@@ -4,7 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { motion, Variants } from "framer-motion";
 import { FaCalendarDays, FaLocationDot } from "react-icons/fa6";
 import { MdArrowOutward } from "react-icons/md";
-import { LuClipboardList, LuRadio } from "react-icons/lu";
+import { LuClipboardList } from "react-icons/lu";
+import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
 import { getEventLivePath } from "@/shared/constants/paths/app/event/eventPaths";
 import { CompleteCurrentEventLivePaths } from "@/shared/constants/paths/app/event/currentEventLivePaths";
 import { formatDateBR } from "@/shared/utils/date/formatDate";
@@ -32,6 +33,9 @@ const formatPeriod = (startAt: string | null, endsAt: string | null) => {
     if (start && end && start !== end) return `${start} – ${end}`;
     return start ?? (end ? `Até ${end}` : null);
 };
+
+// O slide só mostra eventos em andamento — rótulo e ícone vêm da fonte única.
+const LIVE_STATUS = getEventStatusDisplay("in_progress");
 
 const EventSlideCard: React.FC<EventSlideCardProps> = ({ event }) => {
     const navigate = useNavigate();
@@ -69,8 +73,8 @@ const EventSlideCard: React.FC<EventSlideCardProps> = ({ event }) => {
                     animate="visible"
                 >
                     <span className={styles.chip}>
-                        <LuRadio className={styles.chipDot} />
-                        Em andamento
+                        <LIVE_STATUS.icon className={styles.chipIcon} />
+                        {LIVE_STATUS.label}
                     </span>
                     {periodLabel && (
                         <span className={styles.period}>
@@ -105,7 +109,7 @@ const EventSlideCard: React.FC<EventSlideCardProps> = ({ event }) => {
 
                 {event.pendingEvaluations > 0 && (
                     <motion.div
-                        className={styles.pendingBadge}
+                        className={styles.pendingNote}
                         custom={3}
                         variants={contentVariants}
                         initial="hidden"
@@ -147,15 +151,17 @@ const EventSlideCard: React.FC<EventSlideCardProps> = ({ event }) => {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.2, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
-                {event.imageUrl ? (
-                    <img src={event.imageUrl} alt={event.name} className={styles.img} />
-                ) : (
-                    <img
-                        src={images.event_images.logo.santaavalia_event_icon_transparency}
-                        alt="event-icon"
-                        className={styles.iconImg}
-                    />
-                )}
+                <div className={styles.imageInner}>
+                    {event.imageUrl ? (
+                        <img src={event.imageUrl} alt={event.name} className={styles.img} />
+                    ) : (
+                        <img
+                            src={images.event_images.logo.santaavalia_event_icon_transparency}
+                            alt="event-icon"
+                            className={styles.iconImg}
+                        />
+                    )}
+                </div>
             </motion.div>
         </div>
     );

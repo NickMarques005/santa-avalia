@@ -12,6 +12,7 @@ import { isManuallyUnlockable, manageSuccessMessage, UNLOCKED_MESSAGE } from "@/
 import { getLockConfirmOptions, getNoShowConfirmOptions } from "@/features/evaluations/helpers/evaluationLockConfirm.helpers";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
+import DiscardEvaluationPanel from "@/features/events/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage/components/DiscardEvaluationPanel";
 import type { EvaluationRowActionType } from "@/features/events/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage/constants/evaluationItem.actions";
 import type { LiveEvaluationSummary } from "@/features/events/types/event.live.evaluation.types";
 
@@ -26,18 +27,39 @@ const MANAGE_ACTIONS = {
   unlock: { api: "unlock", applies: isManuallyUnlockable, message: UNLOCKED_MESSAGE },
   noShow: { api: "no-show", applies: () => true, message: "Marcado como não compareceu." },
   backToAvailable: { api: "unlock", applies: () => true, message: "A avaliação voltou a ficar disponível." },
+  restore: { api: "restore", applies: () => true, message: "A avaliação voltou para a nota consolidada." },
 } as const;
 
 /**
  * Ações de uma linha de avaliação (ver respostas/resultados + gestão: bloquear, desbloquear, reabrir, não compareceu,
- * voltar a disponível), com as confirmações e o painel de reabrir. Fonte única para o live (EvaluationListItem) e para
+ * voltar a disponível, descartar/restaurar), com as confirmações e os painéis de reabrir e de descartar. Fonte única para o live (EvaluationListItem) e para
  * "Disponíveis para avaliar" — renderize `dialogs` uma vez no componente.
  */
 export function useEvaluationRowActions({ canManage, fallbackEventId }: { canManage: boolean; fallbackEventId?: string | null }) {
   const { navigateToViewEvaluation, navigateToEvaluationResults } = useEvaluationNavigation();
   const { run: manageEvaluation, isPending: isManaging } = useManageEvaluation();
   const [reopenTarget, setReopenTarget] = useState<ReopenEvaluationTarget | null>(null);
+  const [discardTarget, setDiscardTarget] = useState<{ evaluation: RowActionEvaluation; evaluatorName?: string } | null>(null);
+  const [discardReason, setDiscardReason] = useState("");
   const { confirmAndRun, confirmationProps } = useConfirmAction();
+
+  const confirmDiscard = async () => {
+    if (!discardTarget) return;
+    const { evaluation } = discardTarget;
+    setDiscardTarget(null);
+    try {
+      await manageEvaluation({
+        action: "discard",
+        evaluationId: evaluation.id,
+        eventId: eventIdOf(evaluation),
+        projectId: evaluation.projectId,
+        reason: discardReason,
+      });
+      requestToastService.success("A avaliação saiu da nota consolidada.");
+    } catch (error) {
+      requestToastService.error(stripApiErrorPrefix(getRequestErrorMessage(error)) || "Não foi possível descartar a avaliação.");
+    }
+  };
 
   const eventIdOf = (evaluation: RowActionEvaluation) => evaluation.eventId ?? fallbackEventId ?? "";
 
@@ -68,6 +90,10 @@ export function useEvaluationRowActions({ canManage, fallbackEventId }: { canMan
     if (action === "reopen") {
       return setReopenTarget({ id: first.id, eventId: eventIdOf(first), projectId: first.projectId, evaluatorName });
     }
+    if (action === "discard") {
+      setDiscardReason("");
+      return setDiscardTarget({ evaluation: first, evaluatorName });
+    }
     if (action === "lock" || action === "unlock") {
       const count = evaluations.filter(MANAGE_ACTIONS[action].applies).length;
       if (count === 0) return;
@@ -91,6 +117,16 @@ export function useEvaluationRowActions({ canManage, fallbackEventId }: { canMan
   const dialogs = (
     <>
       {canManage && <ReopenEvaluationPanel target={reopenTarget} onClose={() => setReopenTarget(null)} />}
+      {canManage && (
+        <DiscardEvaluationPanel
+          isOpen={!!discardTarget}
+          evaluatorName={discardTarget?.evaluatorName}
+          reason={discardReason}
+          onReasonChange={setDiscardReason}
+          onClose={() => setDiscardTarget(null)}
+          onConfirm={confirmDiscard}
+        />
+      )}
       <ConfirmationFloatingPanel {...confirmationProps} />
     </>
   );

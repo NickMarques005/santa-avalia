@@ -11,8 +11,13 @@ import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-pane
 
 const CurrentEventViewLayout: React.FC = () => {
   const { eventView, isLoading, error } = useCurrentEventView();
-  const { primaryAction, handleSecondaryAction, isSaved, confirmationProps } =
-    useCurrentEventViewActions();
+  const {
+    primaryAction,
+    secondaryActions,
+    handleSecondaryAction,
+    isSaved,
+    confirmationProps,
+  } = useCurrentEventViewActions();
 
   const renderContent = () => {
     if (isLoading) {
@@ -47,6 +52,7 @@ const CurrentEventViewLayout: React.FC = () => {
               eventView={eventView}
               isLoading={isLoading}
               primaryAction={primaryAction}
+              secondaryActions={secondaryActions}
               onSecondaryAction={handleSecondaryAction}
               isSaved={isSaved}
             />

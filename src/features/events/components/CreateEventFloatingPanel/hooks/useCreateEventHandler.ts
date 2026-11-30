@@ -18,6 +18,7 @@ import { pickFirstInvalidFieldPath } from "./pickFirstInvalidFieldPath";
 import { CreateEventTabType } from "@/features/events/constants/createEventTab.options";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { HiOutlineSparkles } from "react-icons/hi2";
+import { useKickoffPopupStore } from "@/app/stores/kickoff-popup/kickoffPopup.store";
 
 type UseCreateEventHandlerArgs = {
   methods: UseFormReturn<CreateEventFormValues>;
@@ -40,6 +41,7 @@ export const useCreateEventHandler = ({
   const { navigateToEventEditRoot } = useEventNavigation();
   const { error: toastError } = useRequestToast();
   const { setItem } = useSessionStorage();
+  const showKickoff = useKickoffPopupStore((s) => s.show);
   const { validate: validateBusinessRules } =
     useEventCreationValidation(methods);
   const { confirmAndRun, confirmationProps } = useConfirmAction();
@@ -72,18 +74,19 @@ export const useCreateEventHandler = ({
       onClose?.();
 
       if (newEvent && newEvent.id) {
+        // O sucesso vira o popup de início; o toast só fica para avisar o que o back não conseguiu criar.
         const warnings = newEvent.warnings ?? [];
-        const routeToastPayload: RouteToastPayload = {
-          type: "resource",
-          variant: warnings.length > 0 ? "info" : "success",
-          title: "Evento criado com sucesso",
-          message: [
-            `O evento "${newEvent.name}" já está disponível em sua lista.`,
-            ...warnings,
-          ].join(" "),
-        };
+        if (warnings.length > 0) {
+          const routeToastPayload: RouteToastPayload = {
+            type: "resource",
+            variant: "info",
+            title: "Alguns itens não foram criados",
+            message: warnings.join(" "),
+          };
+          setItem(SessionStorageKeys.ROUTE_TOAST, routeToastPayload);
+        }
 
-        setItem(SessionStorageKeys.ROUTE_TOAST, routeToastPayload);
+        showKickoff({ kind: "event", mode: "created", id: newEvent.id, name: newEvent.name });
         navigateToEventEditRoot(newEvent.id);
       }
     } catch (err: unknown) {

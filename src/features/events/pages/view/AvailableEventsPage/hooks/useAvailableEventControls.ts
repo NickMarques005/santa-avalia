@@ -1,3 +1,4 @@
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 import { useFilter } from "@/shared/hooks/controls/useFilter";
 import { useSorter } from "@/shared/hooks/controls/useSorter";
@@ -12,7 +13,7 @@ import { LuGrid2X2, LuList } from "react-icons/lu";
 
 export type AvailableEventCategory = "all" | "published" | "draft";
 
-export const PAGE_SIZE = 20;
+export const PAGE_SIZE = GRID_PAGE_SIZE;
 
 const VIEW_TOGGLE_OPTIONS: ToggleOption<RenderViewType>[] = [
   { value: "grid", icon: LuGrid2X2, ariaLabel: "Visualizar em grade" },

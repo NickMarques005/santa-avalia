@@ -36,7 +36,6 @@ export function preparePrintableData(
     totalSections: form.sections.length,
     totalQuestions: 0, // Será calculado abaixo
     eventId: form.eventId,
-    projectId: form.projectId,
   };
 
   // Prepara seções
@@ -114,6 +113,7 @@ function preparePrintableQuestion(
 
   const printable: PrintableQuestion = {
     id: question.id,
+    type: "question",
     questionType: question.questionType,
     question: question.question,
     description: options.includeDescriptions ? question.description : undefined,

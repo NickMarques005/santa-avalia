@@ -6,6 +6,7 @@ import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLive
 import { splitSessionTitle } from "../../helpers/splitSessionTitle.helper";
 import { useLiveSessionsNow } from "../../hooks/useLiveSessionsNow";
 import { computeOccurrenceTemporalState } from "@/features/events/helpers/live/occurrenceTemporalState";
+import { CompleteCurrentEventEditPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
 import { DEFAULT_EVENT_TIMEZONE } from "@/features/events/helpers/formatEventSchedule.helper";
 import type { OccurrenceEvaluationGroup } from "@/features/events/types/event.live.evaluation.types";
 import SessionDrawerHeader from "./components/SessionDrawerHeader";
@@ -67,12 +68,19 @@ const LiveSessionDetailsPanel: React.FC<LiveSessionDetailsPanelProps> = ({
 
   // Atrasadas (sessão terminou, ainda respondíveis) x encerradas sem resposta (não avaliada / ausente).
   const evaluationStatuses = projects.flatMap((p) =>
-    p.formAssignments.flatMap((fa) => fa.evaluators.map((row) => row.evaluation?.status)),
+    p.formAssignments.flatMap((fa) =>
+      fa.evaluators.map((row) => row.evaluation?.status),
+    ),
   );
   const overdueCount = evaluationStatuses.filter((s) => s === "overdue").length;
-  const notEvaluatedCount = evaluationStatuses.filter((s) => s === "not_evaluated" || s === "no_show").length;
+  const notEvaluatedCount = evaluationStatuses.filter(
+    (s) => s === "not_evaluated" || s === "no_show",
+  ).length;
 
   const canGrade = !!event?.permissions.canGrade;
+  const manageSessionsPath = event?.permissions.canManageSessions
+    ? CompleteCurrentEventEditPaths.SESSIONS.replace(":id", event.id)
+    : undefined;
 
   const goToSibling = (sessionId: string) => {
     onClose?.();
@@ -97,7 +105,7 @@ const LiveSessionDetailsPanel: React.FC<LiveSessionDetailsPanelProps> = ({
         endsAt={occurrence.endsAt}
         now={now}
         timezone={event?.lifecycle?.timezone ?? DEFAULT_EVENT_TIMEZONE}
-        location={occurrence.meta?.location}
+        location={occurrence.meta?.location ?? undefined}
         projectsCount={projectRows.length}
         evaluationsDone={completedEvaluations}
         evaluationsTotal={totalEvaluations}
@@ -113,12 +121,10 @@ const LiveSessionDetailsPanel: React.FC<LiveSessionDetailsPanelProps> = ({
           onProjectClick={onProjectClick}
           canGrade={canGrade}
           currentUserId={user?.id}
+          manageSessionsPath={manageSessionsPath}
         />
 
-        <SiblingsSection
-          siblingGroups={siblingGroups}
-          onSelect={goToSibling}
-        />
+        <SiblingsSection siblingGroups={siblingGroups} onSelect={goToSibling} />
       </div>
     </section>
   );

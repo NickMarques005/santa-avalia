@@ -20,6 +20,8 @@ export type EditFormItem = Omit<
   // projectId/projectName singular (que nunca era populado de verdade).
   projects?: { id: string; name: string; avatarUrl?: string; isPublished?: boolean }[];
   responsesCount?: number; // calculado no backend
+  // Vem do backend (listagem do evento): por que o form está "Em atenção". Vazio = sem pendência.
+  attentionReasons?: { code: "no-sections" | "no-project"; message: string }[];
   sectionsCount: number;
   fieldCount: number;
   activeUsers: FormUser[];

@@ -1,3 +1,4 @@
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import React, { useEffect, useState } from "react";
 import { FaPersonChalkboard } from "react-icons/fa6";
 import { LuPlus } from "react-icons/lu";
@@ -6,7 +7,7 @@ import DesktopTopicHeader from "@/features/desktop/components/DesktopTopicHeader
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown/SelectDropdown";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
+import SkeletonPresentationCard from "@/shared/components/feedback/skeleton/card/presentation/SkeletonPresentationCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
@@ -32,7 +33,7 @@ const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
   { value: "finished", label: "Encerrada" },
 ];
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = GRID_PAGE_SIZE;
 
 // Lista só as minhas apresentações (criador ou participante) — não existe rota global de apresentações.
 const MyPresentationsPage: React.FC = () => {
@@ -153,7 +154,7 @@ const MyPresentationsPage: React.FC = () => {
           isEmpty={!isLoading && presentations.length === 0}
           emptyComponent={emptyState}
           initialLoading={isLoading}
-          initialLoadingComponent={<SkeletonCardGrid gridGap={16} cardMinWidth={260} cardHeight="290px" />}
+          skeletonCard={<SkeletonPresentationCard />}
           minCardWidth={260}
           gap={16}
           usePagination

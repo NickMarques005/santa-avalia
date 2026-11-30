@@ -94,6 +94,7 @@ const ExternalPageHeader: React.FC<ExternalPageHeaderProps> = ({
       <div className={styles.top}>
         <div className={styles.topInner}>
           <WrapperLogoApp
+            isLink={false}
             size={isMobileLargeDown ? "2.25rem" : "2.5rem"}
             radius="0.7rem"
             variant="default"

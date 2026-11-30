@@ -1,5 +1,5 @@
-import React, { useRef } from "react";
-import { Outlet } from "react-router-dom";
+import React, { Suspense, useRef } from "react";
+import { Outlet, useMatch } from "react-router-dom";
 import { motion, useMotionValue, useTransform, useSpring, MotionValue } from "framer-motion";
 import styles from "./CurrentEventEditStructure.module.scss";
 import clsx from "clsx";
@@ -10,7 +10,8 @@ import {
   ScreenSidePanelProvider,
   useScreenSidePanel,
 } from "@/shared/components/composition/screen/ScreenSidePanel";
-import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
+import EditEventPageSkeleton from "../EditEventPageSkeleton";
+import EditEventGeneralSkeleton from "../../pages/edit/EditEventGeneralPage/components/EditEventGeneralSkeleton";
 import CurrentEventEditNotFoundFallback from "../CurrentEventEditFallback";
 import useMinimumDurationLoading from "@/shared/hooks/loading/useMinimumDurationLoading";
 import { CurrentEventEditStructureProps } from "./types";
@@ -30,10 +31,11 @@ import {
 } from "../CurrentEventEditHeader/hooks/useMobileCurrentEventHeaderAnimation";
 import { EditEventProviderGroup } from "../../contexts/edit/EditEventProviderGroup";
 import CurrentEventEditPanelsGroup from "../CurrentEventEditPanelsGroup";
-import { useCustomLayoutConfig } from "@/features/app/hooks/useAppLayoutConfig";
+import { useAppLayoutConfig, useCustomLayoutConfig } from "@/features/app/hooks/useAppLayoutConfig";
 import { useCurrentEditEvent } from "../../contexts/edit/CurrentEditEventContext";
 import { useCurrentEventActions } from "../../hooks/useCurrentEventActions";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
+import { CompleteCurrentEventEditPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
 
 // motion() sobre o próprio elemento renderizado pelo ScreenBackdrop —
 // ScreenBackdrop já é um <section>, então envolvemos com motion(ScreenBackdrop)
@@ -53,11 +55,18 @@ const CurrentEventEditContentSection: React.FC<
   CurrentEventEditContentSectionProps
 > = ({ paddingSpring, content }) => {
   const { widthSpring } = useScreenSidePanel();
+  // Vai como variável CSS (somada ao padding responsivo no .backdrop), não como paddingRight inline.
+  const sidePanelWidth = useTransform(widthSpring, (px) => `${px}px`);
 
   return (
     <MotionScreenBackdrop
       className={clsx(styles.contentSection)}
-      style={{ paddingTop: paddingSpring, paddingRight: widthSpring }}
+      style={
+        {
+          paddingTop: paddingSpring,
+          "--side-panel-width": sidePanelWidth,
+        } as React.ComponentProps<typeof MotionScreenBackdrop>["style"]
+      }
     >
       <ScreenPanel>
         <ScreenBody>{content}</ScreenBody>
@@ -76,6 +85,7 @@ const CurrentEventEditStructure: React.FC<CurrentEventEditStructureProps> = ({
     : DEFAULT_DESKTOP_HEADER_EXPANDED_HEIGHT;
 
   useCustomLayoutConfig({ hideMobileHeader: true });
+  const { openMobileMenu } = useAppLayoutConfig();
 
   // 3 tiers: desktop > tablet (isTabletDown) > mobile (isMobileLargeDown,
   // dentro do range de isTabletDown) — sincronizado com o que
@@ -115,14 +125,14 @@ const CurrentEventEditStructure: React.FC<CurrentEventEditStructureProps> = ({
       eventIsPublished: currentEvent?.event?.isPublished,
     });
 
+  // A raiz redireciona para a Geral, então as duas usam o skeleton dela; as demais abas, o padrão.
+  const isGeneralMatch = useMatch(CompleteCurrentEventEditPaths.GENERAL);
+  const isRootMatch = useMatch(CompleteCurrentEventEditPaths.ROOT);
+  const pageSkeleton =
+    isGeneralMatch || isRootMatch ? <EditEventGeneralSkeleton /> : <EditEventPageSkeleton />;
+
   const renderContent = () => {
-    if (isLoading) {
-      return (
-        <div className={styles.fallbackContent}>
-          <BaseLoader size={32} color={"#999"} />
-        </div>
-      );
-    }
+    if (isLoading) return pageSkeleton;
 
     if (error) {
       return (
@@ -132,7 +142,13 @@ const CurrentEventEditStructure: React.FC<CurrentEventEditStructureProps> = ({
       );
     }
 
-    return children ?? <Outlet />;
+    return (
+      children ?? (
+        <Suspense fallback={pageSkeleton}>
+          <Outlet />
+        </Suspense>
+      )
+    );
   };
 
   return (
@@ -146,6 +162,7 @@ const CurrentEventEditStructure: React.FC<CurrentEventEditStructureProps> = ({
               currentEvent={currentEvent}
               progressMotion={progressMotion}
               backTo={CompleteDesktopPaths.WORKSPACE_MY_EVENTS}
+              onOpenAppMenu={openMobileMenu}
               onVisualize={handleVisualize}
               onShare={handleShare}
               onMoreAction={handleHeaderMoreAction}

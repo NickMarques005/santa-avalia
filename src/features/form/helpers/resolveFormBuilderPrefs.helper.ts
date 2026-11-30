@@ -8,8 +8,6 @@ const OVERRIDABLE_KEYS = [
   "defaultQuestionsRequired",
   "defaultScoringMode",
   "defaultMaxScore",
-  "defaultSubmissionMode",
-  "defaultConfirmationMessage",
 ] as const satisfies readonly (keyof EventFormBuilderSettings & keyof FormGlobalSettings)[];
 
 export type EventOverridableKey = (typeof OVERRIDABLE_KEYS)[number];

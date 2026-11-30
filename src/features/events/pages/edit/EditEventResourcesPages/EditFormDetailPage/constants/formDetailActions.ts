@@ -14,7 +14,7 @@ export type FormDetailActionValue =
 
 export interface GetFormDetailActionsOptions {
   hasLinkedProjects: boolean;
-  // "Arquivar" só é uma transição válida a partir de published (ver
+  // "Arquivar" só é uma transição válida a partir de draft/published (ver
   // useFormDetailActions/handleArchive) — desabilitado fora desse status em
   // vez de escondido, pra deixar claro que a ação existe mas não se aplica.
   canArchive: boolean;

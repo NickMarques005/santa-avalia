@@ -9,6 +9,7 @@ import { LuChevronDown } from "react-icons/lu";
 
 const ResponseValidationBanner: React.FC<ResponseValidationBannerProps> = ({
   errors,
+  onErrorClick,
   className,
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -123,7 +124,17 @@ const ResponseValidationBanner: React.FC<ResponseValidationBannerProps> = ({
                     <span className={styles.bullet} aria-hidden="true">
                       •
                     </span>
-                    <span>{error}</span>
+                    {onErrorClick ? (
+                      <button
+                        type="button"
+                        className={styles.errorLink}
+                        onClick={() => onErrorClick(index)}
+                      >
+                        {error}
+                      </button>
+                    ) : (
+                      <span>{error}</span>
+                    )}
                   </li>
                 ))}
               </motion.ul>

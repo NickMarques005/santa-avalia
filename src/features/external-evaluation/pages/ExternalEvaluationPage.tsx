@@ -75,7 +75,7 @@ const ExternalEvaluationForm: React.FC<ExternalFormProps> = ({ bundle, readOnly,
   const questionNumbering = useQuestionNumbering();
   const formProgressBar = useFormProgressBar();
   const { isEnabled: scoringEnabled, showWeightsToEvaluator, getQuestionScore } = useResponseScoringCalculations();
-  const { validationErrors, validationErrorMap, hasValidationErrors } = useResponseFormValidation();
+  const { validationErrors, validationErrorMap, hasValidationErrors, focusValidationIssue } = useResponseFormValidation();
   const formClear = useResponseFormCleaning();
   const submitConfirmation = useSubmitConfirmation();
   const progress = useMemo(() => countQuestionProgress(shuffledSections, responses), [shuffledSections, responses]);
@@ -85,6 +85,7 @@ const ExternalEvaluationForm: React.FC<ExternalFormProps> = ({ bundle, readOnly,
     isSubmitSuccess,
     requiresJustification,
     scoreResult,
+    justificationScore,
     checkScoring,
     submitWithoutJustification,
     submitWithJustification,
@@ -174,6 +175,7 @@ const ExternalEvaluationForm: React.FC<ExternalFormProps> = ({ bundle, readOnly,
           showValidation={hasValidationErrors}
           validationErrors={validationErrors}
           validationErrorMap={validationErrorMap}
+          onValidationErrorClick={focusValidationIssue}
           scoreResult={scoreResult}
           manualFinalGrade={manualFinalGradeData}
         />
@@ -209,7 +211,7 @@ const ExternalEvaluationForm: React.FC<ExternalFormProps> = ({ bundle, readOnly,
         onClose={cancelSubmitJustification}
         onSubmit={submitWithJustification}
         isLoading={isSubmitting}
-        scoreResult={scoreResult}
+        scoreResult={justificationScore}
         themeColor={form.theme?.color}
       />
 

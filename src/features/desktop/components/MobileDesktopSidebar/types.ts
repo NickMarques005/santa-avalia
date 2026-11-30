@@ -9,5 +9,5 @@ export interface MobileDesktopSidebarProps {
   width?: number | string;
   closeOnEsc?: boolean;
   userRole?: UserRole;
-  desktopLocation: Location<any>;
+  desktopLocation: Location<unknown>;
 }

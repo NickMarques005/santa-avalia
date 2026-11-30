@@ -125,7 +125,7 @@ const NotificationCard = ({
       return;
     }
 
-    navigate(route.path);
+    navigate(route.path, { state: route.state });
     onNavigate?.();
   }, [id, read, requiresAction, onMarkAsRead, notification, navigate, onNavigate]);
 

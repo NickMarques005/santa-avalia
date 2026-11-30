@@ -4,7 +4,7 @@ import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import Button from "@/shared/components/controls/toggle/button/Button";
-import AdminManageHeader from "@/features/admin/components/AdminManageHeader";
+import ManageHeader from "@/shared/components/composition/header/ManageHeader";
 import AdminReportsViewRenderer from "@/features/admin/components/AdminReportsViewRenderer";
 import { useAdminReportSelection } from "@/features/admin/hooks/useAdminReportSelection";
 import { formatStorageSize } from "@/features/reports/helpers/formatStorageSize";
@@ -14,7 +14,6 @@ import useAdminReportsBinManagementActions from "./hooks/useAdminReportsBinManag
 import BinReportsControls from "./components/BinReportsControls";
 import styles from "./ManageBinReportsPage.module.scss";
 
-const EMPTY_BIN_PHRASE = "excluir todos os relatórios";
 
 const ManageBinReportsPage: React.FC = () => {
   const {
@@ -56,13 +55,14 @@ const ManageBinReportsPage: React.FC = () => {
   const selectedIds = Array.from(selection.selection.selectedIds);
   const deleteTargetTitle = deletePanel.payload?.title ?? "este relatório";
   const isLoading = isListLoading || isListFetching;
-  const bulkPhrase = `excluir ${selectedCount} ${selectedCount === 1 ? "relatório" : "relatórios"}`;
+  // Total real da lixeira (stats), não só o do filtro: "esvaziar" apaga tudo.
+  const emptyBinCount = stats?.count ?? totalReports;
 
   return (
     <>
       <ScreenFrame withBody={false}>
         <div className={styles.binContainer}>
-          <AdminManageHeader
+          <ManageHeader
             title="Lixeira de Relatórios"
             subtitle="Relatórios removidos da plataforma"
             icon={LuTrash2}
@@ -180,9 +180,6 @@ const ManageBinReportsPage: React.FC = () => {
         danger
         icon={LuTrash2}
         iconSize={32}
-        requireValidation
-        validationValue={bulkPhrase}
-        validationInputTitle={`Digite "${bulkPhrase}" para confirmar`}
       />
 
       <ConfirmationFloatingPanel
@@ -192,17 +189,14 @@ const ManageBinReportsPage: React.FC = () => {
         isLoading={isEmptyingBin}
         title="Esvaziar a lixeira"
         description={textHighlight(
-          `Excluir definitivamente todos os ${stats?.count ?? totalReports} relatórios da lixeira${filters.isFilterActive ? " — não só os do filtro atual" : ""}? Os arquivos serão apagados e essa ação não pode ser desfeita.`,
-          [`todos os ${stats?.count ?? totalReports}`],
+          `Excluir definitivamente todos os ${emptyBinCount} relatórios da lixeira${filters.isFilterActive ? " — não só os do filtro atual" : ""}? Os arquivos serão apagados e essa ação não pode ser desfeita.`,
+          [`todos os ${emptyBinCount}`],
         )}
-        confirmText="Esvaziar lixeira"
+        confirmText={`Excluir ${emptyBinCount === 1 ? "1 relatório" : `${emptyBinCount} relatórios`}`}
         cancelText="Cancelar"
         danger
         icon={LuTrash2}
         iconSize={32}
-        requireValidation
-        validationValue={EMPTY_BIN_PHRASE}
-        validationInputTitle={`Digite "${EMPTY_BIN_PHRASE}" para confirmar`}
       />
     </>
   );

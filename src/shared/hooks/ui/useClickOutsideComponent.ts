@@ -13,7 +13,7 @@ interface UseClickOutsideParams {
    * Ref para Map de elementos dinâmicos (ex: items de menu)
    * Usado apenas para compatibilidade, mas recomenda-se usar additionalRefs
    */
-  additionalRefsMap?: React.RefObject<Map<any, HTMLElement | null>>;
+  additionalRefsMap?: React.RefObject<Map<unknown, HTMLElement | null>>;
 }
 
 // Hook para detectar cliques fora de um componente

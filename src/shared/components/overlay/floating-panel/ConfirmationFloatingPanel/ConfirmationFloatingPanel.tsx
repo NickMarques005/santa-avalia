@@ -1,5 +1,6 @@
 import Button from "@/shared/components/controls/toggle/button/Button";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
+import CheckboxRow from "@/shared/components/controls/toggle/checkbox/CheckboxRow";
 import clsx from "clsx";
 import { FiAlertCircle } from "react-icons/fi";
 import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFloatingPanel";
@@ -32,21 +33,26 @@ const ConfirmationFloatingPanel: React.FC<ConfirmationFloatingPanelProps> = ({
   validationInputTitle,
   validationInputPlaceholder,
   validationErrorMessage,
+  acknowledgementLabel,
   children,
   onCancel,
 }) => {
   const [validationInput, setValidationInput] = useState("");
+  const [acknowledged, setAcknowledged] = useState(false);
+  const acknowledgementId = useId();
 
-  // Zera o campo sempre que o painel fecha/reabre — o mesmo componente é
+  // Zera o campo e o aceite sempre que o painel fecha/reabre — o mesmo componente é
   // reaproveitado por várias ações (excluir, arquivar, etc) via useConfirmAction.
   useEffect(() => {
     if (!isOpen) {
       setValidationInput("");
+      setAcknowledged(false);
     }
   }, [isOpen]);
 
   const isValidationSatisfied =
-    !requireValidation || validationInput.trim() === validationValue.trim();
+    (!requireValidation || validationInput.trim() === validationValue.trim()) &&
+    (!acknowledgementLabel || acknowledged);
   // Não fecha aqui: `onConfirm` só resolve a promise de confirmação (ver
   // useConfirmAction) — a ação em si roda por fora, no caller. Fechar aqui
   // forçaria o painel a sumir antes da ação terminar, mesmo com
@@ -110,6 +116,19 @@ const ConfirmationFloatingPanel: React.FC<ConfirmationFloatingPanelProps> = ({
             errorMessage={validationErrorMessage}
             disabled={isLoading}
           />
+        )}
+
+        {acknowledgementLabel && (
+          <div className={styles.extra}>
+            <CheckboxRow
+              id={acknowledgementId}
+              label={acknowledgementLabel}
+              checked={acknowledged}
+              onChange={setAcknowledged}
+              disabled={isLoading}
+              accentColor={danger ? "#dc2626" : undefined}
+            />
+          </div>
         )}
 
         {children && <div className={styles.extra}>{children}</div>}

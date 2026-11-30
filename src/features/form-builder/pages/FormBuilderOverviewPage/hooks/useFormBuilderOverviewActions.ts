@@ -47,11 +47,12 @@ export function useFormBuilderOverviewActions({
   const handleUseTemplate = useCallback(
     async (template: EditFormTemplateItem) => {
       try {
-        const newForm = await createFromTemplateMutation.mutateAsync({
+        const res = await createFromTemplateMutation.mutateAsync({
           templateId: template.id,
           payload: {},
         });
-        goToEditor(newForm.id);
+        if (!res.data) throw new Error(res.error || res.message || "Falha ao criar formulário");
+        goToEditor(res.data.id);
       } catch (e) {
         error(extractErrorMessage(e, "Não foi possível criar o formulário a partir do template."));
       }

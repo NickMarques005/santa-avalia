@@ -56,21 +56,30 @@
   align-items: center;
   justify-content: center;
   color: rgba(255, 255, 255, 0.85);
-  background:
-    radial-gradient(circle at 22% 18%, rgba($live-navy-300, 0.35), transparent 55%),
-    radial-gradient(circle at 85% 90%, rgba($live-navy-300, 0.25), transparent 50%),
-    linear-gradient(135deg, $live-navy-400 0%, $live-navy-500 55%, $live-navy-700 100%);
+  background: $live-project-cover-bg;
   transition: filter 0.3s ease;
+}
+
+// Acima do canvas do NeuroNoiseShader (z-index 0)
+.coverIcon {
+  position: relative;
+  z-index: 1;
+}
+
+.coverWrap {
+  border-radius: 12px;
 }
 
 .card:hover .coverFallback {
   filter: brightness(1.08);
 }
 
+// Esquerda: a direita é do menu que aparece no hover
 .assignedBadge {
   position: absolute;
   top: 0.5rem;
-  right: 0.5rem;
+  left: 0.5rem;
+  z-index: 1;
 }
 
 .body {
@@ -149,6 +158,15 @@
   font-weight: 700;
   color: #4b5563;
   font-variant-numeric: tabular-nums;
+}
+
+.openNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--state-color);
 }
 
 .progressCaption {

@@ -3,8 +3,14 @@ import clsx from "clsx";
 import styles from "./FloatingPanelHeader.module.scss";
 import CloseButton from "@/shared/components/controls/toggle/button/CloseButton";
 import UnsavedBadge from "@/shared/components/primitives/badge/UnsavedBadge";
-import { FloatingPanelHeaderProps } from "./types";
+import { FloatingPanelHeaderProps, FloatingPanelHeaderSize } from "./types";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+
+const ICON_SIZE: Record<FloatingPanelHeaderSize, number> = {
+  xs: 18,
+  sm: 20,
+  md: 22,
+};
 
 const FloatingPanelHeader: React.FC<FloatingPanelHeaderProps> = ({
   title,
@@ -24,7 +30,15 @@ const FloatingPanelHeader: React.FC<FloatingPanelHeaderProps> = ({
   size = "md",
 }) => {
   const { isMobileLargeDown } = useResponsive();
-  const resolvedIconSize = iconSize ?? (size === "sm" ? 18 : 22);
+  const resolvedIconSize = iconSize ?? ICON_SIZE[size];
+  const closeSize =
+    size === "xs"
+      ? isMobileLargeDown
+        ? "xs"
+        : "sm"
+      : isMobileLargeDown
+        ? "sm"
+        : "lg";
 
   return (
     <header className={clsx(styles.header, styles[`size-${size}`], className)}>
@@ -32,7 +46,9 @@ const FloatingPanelHeader: React.FC<FloatingPanelHeaderProps> = ({
         <div className={styles.titleRow}>
           {Icon && <Icon size={resolvedIconSize} color={iconColor} />}
           <div className={styles.headerTitleContainer}>
-            <h2 id={titleId} className={styles.title}>{title}</h2>
+            <h2 id={titleId} className={styles.title}>
+              {title}
+            </h2>
             {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
           </div>
         </div>
@@ -40,7 +56,7 @@ const FloatingPanelHeader: React.FC<FloatingPanelHeaderProps> = ({
         {closeComponent ?? (
           <CloseButton
             variant={closeButtonVariant}
-            size={isMobileLargeDown ? "sm" : "lg"}
+            size={closeSize}
             onClick={onClose}
             disabled={actionsDisabled}
           />

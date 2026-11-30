@@ -9,5 +9,5 @@ export interface RowProps {
   align?: "start" | "center" | "end" | "stretch";
   justify?: "start" | "center" | "space-between" | "stretch";
   style?: CSSProperties;
-  [key: string]: any;
+  [key: string]: unknown;
 }

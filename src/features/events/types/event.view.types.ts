@@ -16,8 +16,13 @@ export interface EventViewData {
   status?: string;
   imageUrl?: string | null;
   period?: EventPeriod | null;
+  effectiveStartAt?: string | null;
+  effectiveEndAt?: string | null;
+  extendedEndAt?: string | null;
   location?: EventLocation | null;
   isPublished: boolean;
+  /** Acessível na área pública (publicado, status público, não privado/arquivado). */
+  hasPublicPage?: boolean;
   publishedAt?: string | null;
   setupPercent?: number;
   memberCount: number;

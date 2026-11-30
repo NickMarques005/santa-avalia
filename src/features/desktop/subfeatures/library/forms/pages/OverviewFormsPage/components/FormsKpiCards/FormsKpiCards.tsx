@@ -116,7 +116,7 @@ const FormsKpiCards: React.FC<FormsKpiCardsProps> = ({
           tone="red"
           title="Formulários ativos"
           value={forms.published}
-          caption={`de ${forms.total} em Meus e Projetos`}
+          caption={`de ${forms.total} na minha biblioteca`}
           footer={
             forms.publishedThisWeek > 0 ? (
               <span className={styles.up}>

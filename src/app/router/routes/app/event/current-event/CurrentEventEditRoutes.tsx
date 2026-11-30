@@ -68,13 +68,7 @@ const CurrentEventEditRoutes: RouteObject = {
       ],
     },
     { path: CurrentEventEditSubPaths.TASKS, element: <EditEventTasksPage /> },
-    {
-      path: CurrentEventEditSubPaths.ACTIVITIES,
-      children: [
-        { index: true, element: <EditEventActivitiesPage /> },
-        { path: ":activityId", element: <div>Detalhes da atividade</div> },
-      ],
-    },
+    { path: CurrentEventEditSubPaths.ACTIVITIES, element: <EditEventActivitiesPage /> },
     {
       path: CurrentEventEditSubPaths.SETTINGS,
       children: [{ index: true, element: <EditEventSettingsPage /> }],

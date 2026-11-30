@@ -1,8 +1,9 @@
+import type { IconType } from "react-icons";
 import { UserRole } from "@/shared/types/auth/userRole.types";
 export interface MenuOption<TKey = string> {
   key: TKey;
   name: string;
-  icon: ReactNode;
+  icon: IconType;
   allowedRoles?: UserRole[];
 }
 export interface MenuPopoverProps<TKey = string> {

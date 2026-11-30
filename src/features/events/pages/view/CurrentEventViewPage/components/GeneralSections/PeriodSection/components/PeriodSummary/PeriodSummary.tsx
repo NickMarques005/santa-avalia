@@ -4,10 +4,24 @@ import { TbClock } from "react-icons/tb";
 import styles from "./PeriodSummary.module.scss";
 import type { PeriodSummaryProps } from "./types";
 import { buildPeriodSummary } from "../../helpers/period-summary.helpers";
+import type { PeriodPhase } from "../../helpers/period-summary.helpers";
+import {
+  formatMinutes,
+  minutesBetween,
+} from "../../helpers/schedule-days.helpers";
+import { LuCalendarClock, LuFlag, LuRadio } from "react-icons/lu";
+import type { IconType } from "react-icons";
+
+const PHASE_ICON: Record<PeriodPhase, IconType> = {
+  upcoming: LuCalendarClock,
+  ongoing: LuRadio,
+  finished: LuFlag,
+};
 
 const PeriodSummary: React.FC<PeriodSummaryProps> = ({
   startDate,
   endDate,
+  dayTimeBounds,
 }) => {
   const summary = useMemo(
     () => buildPeriodSummary(startDate, endDate),
@@ -23,6 +37,21 @@ const PeriodSummary: React.FC<PeriodSummaryProps> = ({
     currentDay,
   } = summary;
 
+  // Um dia só: "1 dia" não é duração — vale o intervalo entre a primeira e a última sessão.
+  const dayMinutes =
+    totalDays === 1 && dayTimeBounds
+      ? minutesBetween(dayTimeBounds.start, dayTimeBounds.end)
+      : 0;
+  const durationValue =
+    dayMinutes > 0
+      ? formatMinutes(dayMinutes)
+      : `${totalDays} ${totalDays === 1 ? "dia" : "dias"}`;
+  const durationRange =
+    dayMinutes > 0
+      ? `${rangeLabel} · ${dayTimeBounds!.start} às ${dayTimeBounds!.end}`
+      : rangeLabel;
+  const PhaseIcon = PHASE_ICON[phase];
+
   return (
     <div className={styles.summary}>
       <div className={styles.header}>
@@ -33,16 +62,14 @@ const PeriodSummary: React.FC<PeriodSummaryProps> = ({
         <div className={styles.headline}>
           <span className={styles.label}>Duração do evento</span>
           <div className={styles.valueRow}>
-            <strong className={styles.days}>
-              {totalDays} {totalDays === 1 ? "dia" : "dias"}
-            </strong>
+            <strong className={styles.days}>{durationValue}</strong>
             <span className={styles.separator} aria-hidden="true" />
-            <span className={styles.range}>{rangeLabel}</span>
+            <span className={styles.range}>{durationRange}</span>
           </div>
         </div>
 
         <span className={clsx(styles.status, styles[`status-${phase}`])}>
-          <span className={styles.statusDot} aria-hidden="true" />
+          <PhaseIcon size={12} aria-hidden="true" />
           {statusLabel}
         </span>
       </div>

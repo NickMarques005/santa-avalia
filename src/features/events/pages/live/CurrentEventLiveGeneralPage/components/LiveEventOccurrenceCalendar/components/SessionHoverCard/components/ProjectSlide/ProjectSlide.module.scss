@@ -75,6 +75,11 @@
   color: $cal-finished-text;
 }
 
+.state-open {
+  background: $cal-scheduled-tint;
+  color: $cal-scheduled-text;
+}
+
 .state-unassigned {
   background: #fef3c7;
   color: #92400e;

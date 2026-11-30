@@ -135,6 +135,42 @@
   padding: 1rem 0;
 }
 
+// Datas excluídas do período (as mesmas hachuradas no calendário)
+.excludedBlock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.excludedTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.excludedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.excludedChip {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #4b5563;
+  background: #f5f1f3;
+  border: 1px dashed #e2d8dd;
+}
+
 .calendarBlock {
   margin-top: auto;
   padding-top: 1rem;

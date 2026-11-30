@@ -144,6 +144,12 @@
   }
 }
 
+.state-open {
+  --chip-border: $live-navy-200;
+  --mark-border: $live-navy-400;
+  --mark-color: $live-navy-500;
+}
+
 .state-unassigned {
   --chip-border: #fdba74;
   --chip-bg: #fff8f1;

@@ -6,7 +6,7 @@ import clsx from "clsx";
 import styles from "./ActionDropdownSubmenu.module.scss";
 import { useSubmenuPosition } from "@/shared/hooks/ui/menu/useSubmenuPosition";
 import { ActionDropdownSubmenuProps } from "./types";
-const ActionDropdownSubmenu = forwardRef<HTMLDivElement, ActionDropdownSubmenuProps<any>>(({
+const ActionDropdownSubmenu = forwardRef<HTMLDivElement, ActionDropdownSubmenuProps<string>>(({
   options,
   onSelect,
   parentRef,
@@ -36,7 +36,7 @@ const ActionDropdownSubmenu = forwardRef<HTMLDivElement, ActionDropdownSubmenuPr
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isReady, openLeft]);
-  const handleSelect = (value: any, metadata?: Record<string, unknown>) => {
+  const handleSelect = (value: string, metadata?: Record<string, unknown>) => {
     onSelect(value, metadata);
     onClose();
   };
@@ -69,7 +69,7 @@ const ActionDropdownSubmenu = forwardRef<HTMLDivElement, ActionDropdownSubmenuPr
             handleSelect(option.value);
           }
         }}>
-                  {option.iconName && option.iconName && <option.iconName size={20} color="currentColor" style={{
+                  {option.icon && <option.icon size={20} color="currentColor" style={{
             marginRight: 8
           }} />}
                   {option.label}
@@ -80,4 +80,8 @@ const ActionDropdownSubmenu = forwardRef<HTMLDivElement, ActionDropdownSubmenuPr
       </AnimatePresence>, document.body);
 });
 ActionDropdownSubmenu.displayName = "ActionDropdownSubmenu";
-export default ActionDropdownSubmenu;
+
+// forwardRef apaga o genérico; o cast devolve o tipo do valor (T) para quem usa.
+export default ActionDropdownSubmenu as <T extends string>(
+  props: ActionDropdownSubmenuProps<T> & React.RefAttributes<HTMLDivElement>,
+) => React.ReactElement | null;

@@ -4,6 +4,7 @@ import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { ACCOUNT_VALIDATION_BODY_DEFAULTS } from "@/features/request/constants/defaultRequestBodies";
 import { RequestSubmitStatus } from "@/features/request/types/request.types";
+import { getErrorMessage } from "@/shared/utils/error/getErrorMessage";
 
 interface UseAccountValidationRequestReturn {
   submitStatus: RequestSubmitStatus;
@@ -65,11 +66,8 @@ export const useAccountValidationRequest =
         });
 
         return true;
-      } catch (err: any) {
-        const msg =
-          err?.response?.data?.error ??
-          "Não foi possível enviar a solicitação. Tente novamente.";
-        error(msg);
+      } catch (err) {
+        error(getErrorMessage(err, "Não foi possível enviar a solicitação. Tente novamente."));
         setSubmitStatus("idle");
         return false;
       }

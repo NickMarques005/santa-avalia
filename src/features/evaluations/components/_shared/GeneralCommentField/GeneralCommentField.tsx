@@ -6,7 +6,7 @@ import { useSubmitWithScoring } from "@/app/contexts/local/response-form/SubmitW
 import styles from "./GeneralCommentField.module.scss";
 
 // Mesmo teto do servidor (`GENERAL_FEEDBACK_MAX_LENGTH`).
-const GENERAL_COMMENT_MAX_LENGTH = 2000;
+const GENERAL_COMMENT_MAX_LENGTH = 500;
 
 /**
  * Comentário geral opcional sobre o projeto, no painel "Concluir avaliação". Não é uma pergunta do formulário:

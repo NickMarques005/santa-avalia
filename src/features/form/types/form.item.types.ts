@@ -21,9 +21,7 @@ interface BaseFormItem {
   // ações de não-dono sem buscar o form inteiro (RDN-3G)
   visibility: FormVisibility;
 
-  // Derivado client-side (computeFormAttentionMessages.helper.ts) — sem
-  // endpoint de "issue"/diagnóstico no backend ainda, ver
-  // progress/RDN-3B-forms-backend-requests.md. Alimenta o
+  // Derivado de attentionReasons do backend (computeFormAttentionMessages.helper.ts). Alimenta o
   // HoverManyInfoIconWrap na tabela/grid e o filtro "Em atenção".
   attentionMessages?: AttentionMessage[];
 

@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React from "react";
 import styles from "./CurrentEventActionSection.module.scss";
 import HelpButton from "@/features/documentation/components/HelpButton";
 import Button from "@/shared/components/controls/toggle/button/Button";
@@ -8,33 +8,16 @@ import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
 import { TbChevronLeft } from "react-icons/tb";
 import clsx from "clsx";
-import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
-import { LuShare2 } from "react-icons/lu";
-import { IoBookmark, IoBookmarkOutline } from "react-icons/io5";
 import type { CurrentEventSecondaryAction } from "../../hooks/useCurrentEventViewActions";
 
 const CurrentEventActionSection: React.FC<CurrentEventActionSectionProps> = ({
   isLoading,
   primaryAction,
+  secondaryActions,
   onSecondaryAction,
-  isSaved,
 }) => {
   const { navigateToEventsRoot } = useEventNavigation();
   const { isTabletLargeDown } = useResponsive();
-
-  const secondaryActions = useMemo<
-    ActionDropdownOption<CurrentEventSecondaryAction>[]
-  >(
-    () => [
-      {
-        value: "save",
-        label: isSaved ? "Remover dos salvos" : "Salvar evento",
-        icon: isSaved ? IoBookmark : IoBookmarkOutline,
-      },
-      { value: "share", label: "Compartilhar", icon: LuShare2 },
-    ],
-    [isSaved],
-  );
 
   // no mobile vira row com ícones
   const isMobile = isTabletLargeDown;

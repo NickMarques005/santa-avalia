@@ -3,9 +3,9 @@ import { ErrorCode } from "./errorCode.types";
 export class DefaultRequestError extends Error {
   status: number;
   code?: ErrorCode;
-  data?: any;
+  data?: unknown;
 
-  constructor(message: string, status: number, data?: any, code?: ErrorCode) {
+  constructor(message: string, status: number, data?: unknown, code?: ErrorCode) {
     super(message);
     this.name = "DefaultRequestError";
     this.status = status;

@@ -6,6 +6,10 @@ export interface EditEventLifecycleContextValue {
   requestDuplicate: () => void;
   isDuplicating: boolean;
 
+  // Retirar o cancelamento — volta a rascunho apagando avaliações/resultados; confirmação com ciência.
+  requestReopen: () => void;
+  isReopening: boolean;
+
   // Arquivar — reversível, mas tira o evento das listagens ativas e trava
   // edição; sempre com confirmação.
   requestArchive: () => void;

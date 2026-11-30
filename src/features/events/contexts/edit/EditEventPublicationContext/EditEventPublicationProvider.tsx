@@ -61,10 +61,13 @@ export const EditEventPublicationProvider: React.FC<
   const { confirmAndRun, confirmationProps } = useConfirmAction();
   // Instância separada: a confirmação do override de emergência abre DENTRO do fluxo de "Despublicar"
   // (que ainda está fechando o painel da 1ª confirmação) — compartilhar o estado faria uma fechar a outra.
-  const { confirmAndRun: confirmOverride, confirmationProps: overrideConfirmationProps } =
-    useConfirmAction();
+  const {
+    confirmAndRun: confirmOverride,
+    confirmationProps: overrideConfirmationProps,
+  } = useConfirmAction();
 
-  const [blockersReadiness, setBlockersReadiness] = useState<EventPublishReadinessData | null>(null);
+  const [blockersReadiness, setBlockersReadiness] =
+    useState<EventPublishReadinessData | null>(null);
   const [isBlockersOpen, setIsBlockersOpen] = useState(false);
   const [isRechecking, setIsRechecking] = useState(false);
   const [isCheckingReadiness, setIsCheckingReadiness] = useState(false);
@@ -85,14 +88,27 @@ export const EditEventPublicationProvider: React.FC<
           : `${event?.name} inicia em ${formatEventScheduleDateTime(schedule.scheduledStartAt)} (${getEventTimezoneLabel(publishReadiness.timezone)})`;
       success(detail, "Evento publicado com sucesso");
     } catch (err) {
-      if (err instanceof DefaultRequestError && err.code === EVENT_NOT_READY_CODE && err.data) {
+      if (
+        err instanceof DefaultRequestError &&
+        err.code === EVENT_NOT_READY_CODE &&
+        err.data
+      ) {
         // Algo mudou desde a verificação: mostra as pendências atuais em vez de um toast genérico.
         openBlockers(err.data as EventPublishReadinessData);
         return;
       }
-      toastError(err instanceof Error ? err.message : "Erro ao publicar o evento.");
+      toastError(
+        err instanceof Error ? err.message : "Erro ao publicar o evento.",
+      );
     }
-  }, [publishEvent, success, toastError, event?.name, publishReadiness.timezone, openBlockers]);
+  }, [
+    publishEvent,
+    success,
+    toastError,
+    event?.name,
+    publishReadiness.timezone,
+    openBlockers,
+  ]);
 
   const openPublishConfirmation = useCallback(
     (readiness: EventPublishReadinessData) => {
@@ -120,7 +136,9 @@ export const EditEventPublicationProvider: React.FC<
     try {
       const readiness = await refreshReadiness();
       if (!readiness) {
-        toastError("Não foi possível verificar as pendências do evento. Tente novamente.");
+        toastError(
+          "Não foi possível verificar as pendências do evento. Tente novamente.",
+        );
         return;
       }
       if (!readiness.canPublish) {
@@ -140,7 +158,9 @@ export const EditEventPublicationProvider: React.FC<
     try {
       const readiness = await refreshReadiness();
       if (!readiness) {
-        toastError("Não foi possível verificar as pendências do evento. Tente novamente.");
+        toastError(
+          "Não foi possível verificar as pendências do evento. Tente novamente.",
+        );
         return;
       }
       if (readiness.canPublish) {
@@ -157,19 +177,32 @@ export const EditEventPublicationProvider: React.FC<
   const unpublishWithOverride = useCallback(async () => {
     try {
       await unpublishEvent({ emergency: true });
-      success(`${event?.name} voltou a ficar editável`, "Evento despublicado com sucesso");
+      success(
+        `${event?.name} voltou a ficar editável`,
+        "Evento despublicado com sucesso",
+      );
     } catch (err) {
-      toastError(err instanceof Error ? err.message : "Erro ao despublicar o evento.");
+      toastError(
+        err instanceof Error ? err.message : "Erro ao despublicar o evento.",
+      );
     }
   }, [unpublishEvent, success, toastError, event?.name]);
 
   const unpublish = useCallback(async () => {
     try {
       await unpublishEvent();
-      success(`${event?.name} voltou a ficar editável`, "Evento despublicado com sucesso");
+      success(
+        `${event?.name} voltou a ficar editável`,
+        "Evento despublicado com sucesso",
+      );
     } catch (err) {
-      if (err instanceof DefaultRequestError && err.code === EVENT_HAS_EVALUATIONS_CODE) {
-        const started = (err.data as { startedEvaluations?: number } | undefined)?.startedEvaluations;
+      if (
+        err instanceof DefaultRequestError &&
+        err.code === EVENT_HAS_EVALUATIONS_CODE
+      ) {
+        const started = (
+          err.data as { startedEvaluations?: number } | undefined
+        )?.startedEvaluations;
         void confirmOverride(unpublishWithOverride, {
           title: "Despublicar mesmo assim?",
           description: `Este evento já tem ${
@@ -183,9 +216,18 @@ export const EditEventPublicationProvider: React.FC<
         });
         return;
       }
-      toastError(err instanceof Error ? err.message : "Erro ao despublicar o evento.");
+      toastError(
+        err instanceof Error ? err.message : "Erro ao despublicar o evento.",
+      );
     }
-  }, [unpublishEvent, success, toastError, event?.name, confirmOverride, unpublishWithOverride]);
+  }, [
+    unpublishEvent,
+    success,
+    toastError,
+    event?.name,
+    confirmOverride,
+    unpublishWithOverride,
+  ]);
 
   const requestUnpublish = useCallback(() => {
     void confirmAndRun(unpublish, {

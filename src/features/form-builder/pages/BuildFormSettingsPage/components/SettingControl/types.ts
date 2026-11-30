@@ -3,11 +3,10 @@ import { FormThemeColor } from "@/features/form/types/form-theme.types";
 
 export interface SettingsControlProps {
   option: SettingOption;
-  value: any;
-  onChange: (value: any) => void;
+  value: unknown;
+  onChange: (value: unknown) => void;
   themeColor: FormThemeColor;
   disabled?: boolean;
-  onEditClick?: () => void;
-  metaValue?: any;
-  onMetaChange?: (value: any) => void;
+  metaValue?: unknown;
+  onMetaChange?: (value: unknown) => void;
 }

@@ -197,7 +197,7 @@ const ScoringManagementFloatingPanel: React.FC<
             <div className={styles.headerTitleContainer}>
               <h2 className={styles.title}>Critérios e Pesos</h2>
               <p className={styles.subtitle}>
-                Configure o sistema de pontuação do formulário
+                Cada seção do formulário é um critério da avaliação: o peso dela define quanto vale na nota final
               </p>
             </div>
 

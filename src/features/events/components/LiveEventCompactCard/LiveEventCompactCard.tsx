@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { LuUsers, LuActivity, LuFolder } from "react-icons/lu";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import Button from "@/shared/components/controls/toggle/button/Button";
+import NeuroNoiseShader from "@/shared/components/primitives/background/NeuroNoiseShader";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import images from "@/shared/utils/ui/images/images";
 import {
@@ -26,9 +27,7 @@ const LiveEventCompactCard: React.FC<LiveEventCompactCardProps> = ({
 
   return (
     <article className={`${styles.card} ${className ?? ""}`}>
-      <div
-        className={`${styles.imageWrapper} ${!event.image ? styles.imageWrapperFallback : ""}`}
-      >
+      <div className={styles.imageWrapper}>
         {/* Camada de crossfade do hover — fica sempre no DOM com opacity: 0,
         o :hover do .card só sobe a opacity dela (ver SCSS). Isso é o que
         torna a troca de gradiente suave; alterar "background" direto no
@@ -43,6 +42,12 @@ const LiveEventCompactCard: React.FC<LiveEventCompactCardProps> = ({
           </>
         ) : (
           <>
+            <NeuroNoiseShader
+              color="#8fd8ff"
+              highlight="#f2fbff"
+              scale={0.25}
+              intensity={0.4}
+            />
             <div className={styles.causticsVignette} />
             <div className={styles.imagePlaceholder}>
               <img

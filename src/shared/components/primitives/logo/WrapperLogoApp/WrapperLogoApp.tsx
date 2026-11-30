@@ -3,6 +3,8 @@ import images from "@/shared/utils/ui/images/images";
 import styles from "./WrapperLogoApp.module.scss";
 import { WrapperLogoAppProps, WrapperLogoVariant } from "./types";
 import clsx from "clsx";
+import { Link } from "react-router-dom";
+import MainPaths from "@/shared/constants/paths/mainPaths";
 import { normalizeSize } from "@/shared/utils/ui/size/componentSize";
 
 const LOGO_IMAGE_MAP: Record<WrapperLogoVariant, string> = {
@@ -16,7 +18,7 @@ const LOGO_IMAGE_MAP: Record<WrapperLogoVariant, string> = {
 const WrapperLogoApp: React.FC<WrapperLogoAppProps> = ({
   isLink = true,
   showLabel = true,
-  navigateTo,
+  onClick,
   size = "40px",
   radius = "0.75rem",
   variant = "default",
@@ -59,26 +61,15 @@ const WrapperLogoApp: React.FC<WrapperLogoAppProps> = ({
 
   if (!isLink) return LogoInner;
 
-  if (typeof navigateTo === "function") {
-    return (
-      <a
-        className={styles.wrapperLogoLinkWrapper}
-        onClick={(e) => {
-          e.preventDefault();
-          navigateTo();
-        }}
-        href="#"
-        aria-label="Ir para página inicial"
-      >
-        {LogoInner}
-      </a>
-    );
-  }
-
   return (
-    <span className={styles.wrapperLogoLinkWrapper} style={{ cursor: "default" }}>
+    <Link
+      to={MainPaths.ROOT}
+      onClick={onClick}
+      className={styles.wrapperLogoLinkWrapper}
+      aria-label="Ir para a página inicial"
+    >
       {LogoInner}
-    </span>
+    </Link>
   );
 };
 

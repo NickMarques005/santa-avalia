@@ -7,3 +7,9 @@ $live-navy-400: #3d92cf; // preenchimentos (barras, nós, bordas ativas)
 $live-navy-500: #1e6a9a; // base: texto/ícone de acento
 $live-navy-700: #0f345c; // texto/ícone escuro
 $live-navy-900: #0a1c3f; // gradientes e sombras escuras
+
+// Fallback (sem imagem) do projeto no live: card da lista e avatar do detalhe.
+$live-project-cover-bg:
+  radial-gradient(circle at 22% 18%, rgba($live-navy-300, 0.35), transparent 55%),
+  radial-gradient(circle at 85% 90%, rgba($live-navy-300, 0.25), transparent 50%),
+  linear-gradient(135deg, $live-navy-400 0%, $live-navy-500 55%, $live-navy-700 100%);

@@ -1,6 +1,6 @@
 /// Ação genérica de histórico
 /// Cada feature define suas próprias ações específicas
-export interface HistoryAction<TType = string, TPayload = any> {
+export interface HistoryAction<TType = string, TPayload = unknown> {
   type: TType;
   description?: string;
   timestamp: number;
@@ -12,7 +12,7 @@ export interface HistoryAction<TType = string, TPayload = any> {
  * TSnapshot: tipo do snapshot completo da funcionalidade
  * TSelection: tipo do snapshot de seleção (opcional)
  */
-export interface HistoryState<TSnapshot, TSelection = any> {
+export interface HistoryState<TSnapshot, TSelection = unknown> {
   id: string;
   timestamp: number;
   action: HistoryAction;
@@ -37,7 +37,7 @@ export interface HistoryConfig {
 }
 
 // Slice genérico de histórico
-export interface HistorySlice<TSnapshot, TSelection = any> {
+export interface HistorySlice<TSnapshot, TSelection = unknown> {
   past: HistoryState<TSnapshot, TSelection>[];
   future: HistoryState<TSnapshot, TSelection>[];
   currentCheckpoint: string | null;
@@ -47,7 +47,7 @@ export interface HistorySlice<TSnapshot, TSelection = any> {
 }
 
 // Actions genéricas de histórico
-export interface HistoryActions<TSnapshot, TSelection = any> {
+export interface HistoryActions<TSnapshot, TSelection = unknown> {
   // Recording
   recordState: (
     action: HistoryAction,

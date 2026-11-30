@@ -3,6 +3,7 @@ import clsx from "clsx";
 import styles from "./AvatarWrap.module.scss";
 import { AvatarWrapProps } from "./types";
 import { normalizeSize } from "@/shared/utils/ui/size/componentSize";
+import NeuroNoiseShader from "@/shared/components/primitives/background/NeuroNoiseShader";
 
 const DEFAULT_SIZE: Record<NonNullable<AvatarWrapProps["shape"]>, number> = {
   circle: 64,
@@ -10,7 +11,7 @@ const DEFAULT_SIZE: Record<NonNullable<AvatarWrapProps["shape"]>, number> = {
   banner: 140,
 };
 
-const ROUNDED_RADIUS_RATIO = 0.18;
+const ROUNDED_RADIUS_RATIO = 0.12;
 
 const AvatarWrap: React.FC<AvatarWrapProps> = ({
   src,
@@ -24,6 +25,7 @@ const AvatarWrap: React.FC<AvatarWrapProps> = ({
   variant = "filled",
   scheme = "primary",
   color,
+  caustics,
   className,
   style,
 }) => {
@@ -71,7 +73,8 @@ const AvatarWrap: React.FC<AvatarWrapProps> = ({
           aria-hidden
           style={color ? { background: color } : undefined}
         >
-          <Icon size={iconSize} color="currentColor" />
+          {caustics && <NeuroNoiseShader {...(caustics === true ? {} : caustics)} />}
+          <Icon size={iconSize} color="currentColor" className={styles.fallbackIcon} />
         </div>
       )}
     </div>

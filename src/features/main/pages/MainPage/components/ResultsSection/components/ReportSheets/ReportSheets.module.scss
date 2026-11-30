@@ -1,0 +1,368 @@
+// Folhas claras dos relatórios; medidas em px do palco lógico
+$ink: #3b0c1a;
+$ink-soft: #6d4a55;
+$wine: #6d1a2c;
+$rule: rgba(120, 20, 45, 0.12);
+$section-bg: #f9dfe5;
+
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  color: $ink;
+  // Onda rosada no pé da folha, como na referência
+  background:
+    radial-gradient(ellipse 70% 30% at 100% 100%, rgba(240, 150, 170, 0.35) 0%, rgba(240, 150, 170, 0) 100%),
+    linear-gradient(170deg, #fffafb 0%, #fbeef1 100%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 26px 50px -16px rgba(12, 0, 4, 0.6),
+    0 0 0 1px rgba(120, 20, 45, 0.15);
+}
+
+.badge {
+  position: absolute;
+  top: -11px;
+  right: 14px;
+  z-index: 6;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(12, 0, 4, 0.25);
+  // Fica acima da película de recuo, então apaga junto pela opacidade
+  opacity: calc(1 - var(--dim, 0) * 0.8);
+  transition: opacity 560ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.pdf {
+  background: #e0475f;
+}
+
+.xlsx {
+  background: #3f9d55;
+}
+
+.docx {
+  background: #4a6fd8;
+}
+
+.institution {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: $ink-soft;
+}
+
+.institutionIcon {
+  width: 20px;
+  height: 20px;
+  color: $wine;
+}
+
+.meta {
+  margin-top: 6px;
+  font-size: 10px;
+  color: $ink-soft;
+}
+
+.sectionBar {
+  margin-top: 12px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  background: $section-bg;
+}
+
+.subheading {
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.footer {
+  margin-top: auto;
+  font-size: 8.5px;
+  color: $ink-soft;
+}
+
+// PDF
+.pdfSheet {
+  width: 335px;
+  height: 415px;
+  padding: 22px 20px 14px;
+}
+
+.pdfTitle {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 500;
+  color: $ink;
+}
+
+.pdfTable {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-size: 10px;
+
+  th {
+    padding: 6px 8px;
+    font-weight: 500;
+    text-align: left;
+    color: #fff;
+    background: $wine;
+
+    &:first-child {
+      border-top-left-radius: 4px;
+      text-align: center;
+    }
+
+    &:last-child {
+      border-top-right-radius: 4px;
+      text-align: center;
+    }
+  }
+
+  td {
+    padding: 4px 8px;
+    background: #fff;
+    border-bottom: 1px solid $rule;
+
+    &:first-child,
+    &:last-child {
+      text-align: center;
+    }
+
+    &:last-child {
+      font-weight: 500;
+    }
+  }
+}
+
+.criteria {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.criterion {
+  display: grid;
+  grid-template-columns: 72px 1fr 26px;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+}
+
+.criterionBar {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  background: #f2dde3;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #c4203f 0%, #e8566e 100%);
+    transform: scaleX(var(--fill));
+    transform-origin: left;
+  }
+}
+
+.criterionValue {
+  font-weight: 500;
+  text-align: right;
+}
+
+// XLSX: janela de planilha com letras de coluna, números de linha e abas
+.xlsxSheet {
+  width: 440px;
+  height: 360px;
+  overflow: visible;
+  background: #fffafb;
+}
+
+.windowBar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid $rule;
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ef6a5e;
+
+    &:nth-child(2) {
+      background: #f4bf4f;
+    }
+
+    &:nth-child(3) {
+      background: #61c454;
+    }
+  }
+}
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 10px;
+
+  th,
+  td {
+    border: 1px solid $rule;
+    text-align: center;
+  }
+
+  th:first-child {
+    width: 22px;
+  }
+
+  th:nth-child(2) {
+    width: 96px;
+  }
+}
+
+.columnLetters th {
+  padding: 4px 0;
+  font-weight: 400;
+  color: $ink-soft;
+  background: #f7eaee;
+}
+
+.rowNumber {
+  font-weight: 400;
+  color: $ink-soft;
+  background: #f7eaee;
+}
+
+.gridHead th:not(.rowNumber) {
+  padding: 6px 4px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #fff;
+  background: $wine;
+
+  small {
+    display: block;
+    font-size: 9px;
+    font-weight: 400;
+  }
+
+  &:nth-child(2) {
+    text-align: left;
+    padding-left: 8px;
+  }
+}
+
+.grid tbody td {
+  height: 40px;
+  padding: 4px;
+  background: #fff;
+}
+
+.grid tbody .projectCell {
+  padding-left: 8px;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.grid tbody .finalCell {
+  font-weight: 500;
+  background: #fbd9e0;
+}
+
+.gridHead th.finalHead {
+  background: #8a1f36;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: auto;
+  padding: 8px 14px 10px;
+  border-top: 1px solid $rule;
+  font-size: 11px;
+  color: $ink-soft;
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.tabActive {
+  padding-bottom: 3px;
+  color: $wine;
+  border-bottom: 2px solid #c4203f;
+}
+
+// DOCX
+.docxSheet {
+  width: 320px;
+  height: 415px;
+  padding: 22px 20px 14px;
+}
+
+.docxTitle {
+  margin-top: 14px;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.docxEvent {
+  font-size: 14px;
+}
+
+.paragraph {
+  margin: 8px 0 0;
+  font-size: 9.5px;
+  line-height: 1.55;
+}
+
+.chart {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.chartAxis {
+  stroke: rgba(120, 20, 45, 0.35);
+  stroke-width: 1;
+}
+
+.chartValue,
+.chartLabel {
+  font-size: 9px;
+  text-anchor: middle;
+  fill: $ink;
+}
+
+.chartValue {
+  font-weight: 500;
+}
+
+.caption {
+  margin-top: 2px;
+  font-size: 9px;
+  text-align: center;
+  color: $ink-soft;
+}

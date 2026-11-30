@@ -1,3 +1,4 @@
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import { useEffect, useMemo, useState } from "react";
 import { useTemplatesOutlet } from "@/features/desktop/subfeatures/library/templates/components/TemplatesStructure/templatesOutlet";
 import styles from "./ReportTemplatesPage.module.scss";
@@ -12,7 +13,7 @@ import ReportTemplatesToolbar from "./components/ReportTemplatesToolbar";
 import ReportTemplateGrid from "./components/ReportTemplatesGrid";
 import { useReportTemplateControls } from "./hooks/useReportTemplateControls";
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = GRID_PAGE_SIZE;
 
 const ReportTemplatesPage: React.FC = () => {
   const { search } = useTemplatesOutlet();

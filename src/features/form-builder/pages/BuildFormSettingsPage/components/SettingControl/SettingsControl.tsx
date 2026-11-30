@@ -1,4 +1,3 @@
-import Button from "@/shared/components/controls/toggle/button/Button";
 import React from "react";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
@@ -14,7 +13,6 @@ const SettingsControl: React.FC<SettingsControlProps> = ({
   onChange,
   themeColor,
   disabled = false,
-  onEditClick,
 }) => {
   const gradient = getThemeGradient(themeColor);
 
@@ -77,7 +75,7 @@ const SettingsControl: React.FC<SettingsControlProps> = ({
         <FormInputField
           id={option.id}
           type="number"
-          value={value ?? option.defaultValue}
+          value={(value ?? option.defaultValue) as number | undefined}
           onChange={(e) => onChange(Number(e.target.value))}
           min={option.min}
           max={option.max}
@@ -89,40 +87,6 @@ const SettingsControl: React.FC<SettingsControlProps> = ({
           wrapperClassName={"theme-input-focus"}
         />
       </div>
-    );
-  }
-
-  if (option.controlType === "text") {
-    return (
-      <div className={styles.textControl}>
-        <FormInputField
-          id={option.id}
-          type="text"
-          value={value ?? ""}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder={option.title}
-          disabled={disabled}
-          variant="default"
-          theme="form"
-          maxWidth="400px"
-          wrapperClassName={"theme-input-focus"}
-        />
-      </div>
-    );
-  }
-
-  if (option.controlType === "message") {
-    return (
-      <Button
-        scheme="neutral"
-        variant="ghost"
-        onClick={onEditClick}
-        disabled={disabled}
-        size="sm"
-        className="theme-secondary-btn"
-      >
-        Editar
-      </Button>
     );
   }
 

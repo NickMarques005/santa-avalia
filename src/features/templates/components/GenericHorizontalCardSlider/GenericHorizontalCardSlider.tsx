@@ -43,7 +43,6 @@ function GenericHorizontalCardSlider<T>({
       el.removeEventListener("scroll", updateScrollState);
       window.removeEventListener("resize", updateScrollState);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items.length]);
 
   const scrollByAmount = (direction: "prev" | "next") => {

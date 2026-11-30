@@ -4,6 +4,7 @@ import { TbClipboardCheck, TbFolderOpen } from "react-icons/tb";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import { useLiveEventPresence } from "@/features/events/hooks/live";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
+import { summarizeLiveWork } from "@/features/events/helpers/live/summarizeLiveWork";
 import styles from "./LiveHeaderStats.module.scss";
 
 interface LiveHeaderStatsProps {
@@ -18,8 +19,9 @@ const percent = (part: number, total: number) => (total > 0 ? Math.min(100, Math
 // (container query no próprio bloco, não na viewport).
 const LiveHeaderStats: React.FC<LiveHeaderStatsProps> = ({ event, className }) => {
   const { onlineCount, onlineMembers, isSocialEnabled } = useLiveEventPresence(event);
-  const { completedCount, totalScheduledEvaluations, evaluatedProjectCount } = event.dashboard;
-  const evaluationsPercent = percent(completedCount, totalScheduledEvaluations);
+  const { totalScheduledEvaluations, evaluatedProjectCount } = event.dashboard;
+  const { resolvedCount } = summarizeLiveWork(event.dashboard);
+  const evaluationsPercent = percent(resolvedCount, totalScheduledEvaluations);
 
   return (
     <div className={clsx(styles.wrapper, className)}>
@@ -77,7 +79,7 @@ const LiveHeaderStats: React.FC<LiveHeaderStatsProps> = ({ event, className }) =
           </span>
           <div className={styles.text}>
             <span className={styles.value}>
-              {completedCount}/{totalScheduledEvaluations}
+              {resolvedCount}/{totalScheduledEvaluations}
               <span className={styles.percent}>{evaluationsPercent}%</span>
             </span>
             <span
@@ -86,7 +88,7 @@ const LiveHeaderStats: React.FC<LiveHeaderStatsProps> = ({ event, className }) =
               aria-valuenow={evaluationsPercent}
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-label="Avaliações concluídas"
+              aria-label="Avaliações finalizadas"
             >
               <span className={styles.fill} style={{ width: `${evaluationsPercent}%` }} />
             </span>

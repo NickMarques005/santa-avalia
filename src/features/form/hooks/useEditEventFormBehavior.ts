@@ -43,8 +43,7 @@ export function useEditEventFormBehavior({
     scoringMode: f.settings?.evaluation?.scoringMode ?? DEFAULT_EVENT_FORM_BASIC_FIELDS.scoringMode,
     requireManualFinalGrade:
       f.settings?.evaluation?.requireManualFinalGrade ?? DEFAULT_EVENT_FORM_BASIC_FIELDS.requireManualFinalGrade,
-    submissionMode:
-      f.settings?.submission?.mode ?? DEFAULT_EVENT_FORM_BASIC_FIELDS.submissionMode,
+
   });
 
   const methods = useForm<EventFormBasicFieldsValues>({
@@ -85,10 +84,6 @@ export function useEditEventFormBehavior({
               scoringMode: values.scoringMode,
               // A nota manual só existe sem pontuação automática.
               requireManualFinalGrade: values.scoringMode === "none" && values.requireManualFinalGrade,
-            },
-            submission: {
-              ...(form.settings?.submission ?? DEFAULT_FORM_SETTINGS.submission),
-              mode: values.submissionMode,
             },
           },
         },

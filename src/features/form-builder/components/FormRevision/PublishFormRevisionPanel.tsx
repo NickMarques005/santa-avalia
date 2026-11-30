@@ -4,6 +4,8 @@ import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-pane
 import CustomRadioButtonField from "@/shared/components/controls/input/CustomRadioButtonField";
 import MarkupText from "@/shared/components/display/text/MarkupText";
 import { useFormRevision } from "@/features/form-builder/hooks/revision/useFormRevision";
+import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
+import { scrollBuilderItemIntoView } from "@/features/form-builder/helpers/builder/builderDataAttributes.helper";
 import type {
   FormRevisionChangeKind,
   FormRevisionDiff,
@@ -43,6 +45,18 @@ const PublishFormRevisionPanel: React.FC<PublishFormRevisionPanelProps> = ({ isO
   const [diff, setDiff] = useState<FormRevisionDiff | null>(null);
   const [policy, setPolicy] = useState<NewQuestionsPolicy>("not_applicable");
   const [showAllChanges, setShowAllChanges] = useState(false);
+  const sections = useFormBuilderStore((s) => s.sections.sections);
+  const selectItem = useFormBuilderStore((s) => s.selectItem);
+
+  // Leva à pergunta do bloqueio no construtor; sem a pergunta no rascunho, o bloqueio fica só como texto.
+  const sectionIdOf = (questionId?: string) =>
+    questionId ? sections.find((section) => section.content.some((content) => content.id === questionId))?.id : undefined;
+
+  const goToQuestion = (questionId: string, sectionId: string) => {
+    selectItem({ id: questionId, type: "question", sectionId });
+    onClose();
+    requestAnimationFrame(() => scrollBuilderItemIntoView(questionId, "question", { block: "center" }));
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -105,11 +119,19 @@ const PublishFormRevisionPanel: React.FC<PublishFormRevisionPanelProps> = ({ isO
             <section className={styles.diffSection}>
               <h4 className={styles.diffTitle}>Não pode ir ao ar com respostas já dadas</h4>
               <ul className={styles.diffList}>
-                {diff.blocks.map((block, index) => (
-                  <li key={`${block.code}-${block.questionId ?? index}`} className={styles.blockItem}>
-                    <MarkupText message={block.message} />
-                  </li>
-                ))}
+                {diff.blocks.map((block, index) => {
+                  const sectionId = sectionIdOf(block.questionId);
+                  return (
+                    <li key={`${block.code}-${block.questionId ?? index}`} className={styles.blockItem}>
+                      <MarkupText message={block.message} />{" "}
+                      {block.questionId && sectionId && (
+                        <button type="button" className={styles.showMore} onClick={() => goToQuestion(block.questionId!, sectionId)}>
+                          Ir para a pergunta
+                        </button>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           )}

@@ -10,10 +10,11 @@ import { formSorterOptions } from "../../constants/formSorter.options";
 import EventFormViewToggle from "../EventFormViewToggle/EventFormViewToggle";
 import { withDefinedOnly } from "@/shared/utils/composition/withDefinedOnly";
 import { TiDelete } from "react-icons/ti";
-import { LuArchive, LuGlobe, LuTrash2 } from "react-icons/lu";
+import { LuArchive, LuArchiveRestore, LuGlobe, LuTrash2 } from "react-icons/lu";
 import { FilterControls, SearchInputControls, ViewToggleControls } from "@/shared/types/controls/control.types";
-import ResourcePublishSelectionBar from "@/features/events/components/ResourcePublishSelectionBar";
-import type { ResourcePublishModeControls } from "@/features/events/components/ResourcePublishSelectionBar/types";
+import SelectionModeBar from "@/shared/components/composition/action-bar/SelectionModeBar";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import type { SelectionModeControls } from "@/shared/components/composition/action-bar/SelectionModeBar";
 import FilterSheet, {
   FilterSheetSection,
   FilterSheetSelect,
@@ -44,7 +45,11 @@ interface EventFormControlsProps {
   onArchiveSelected?: () => void;
   onDeleteSelected?: () => void;
   // Modo "publicar vários" (só para quem pode gerenciar recursos) — ausente = sem o botão.
-  publishMode?: ResourcePublishModeControls;
+  publishMode?: SelectionModeControls;
+  // Modo "desarquivar vários" — ausente = sem o botão (sem permissão ou sem arquivados)
+  restoreMode?: SelectionModeControls;
+  // Lixeira de formulários do evento — ausente = sem o botão (sem permissão)
+  binPath?: string;
 }
 
 const EventFormControls: React.FC<EventFormControlsProps> = ({
@@ -61,8 +66,11 @@ const EventFormControls: React.FC<EventFormControlsProps> = ({
   onArchiveSelected,
   onDeleteSelected,
   publishMode,
+  restoreMode,
+  binPath,
 }) => {
   const { isMobileLargeDown } = useResponsive();
+  const isModeActive = !!publishMode?.isActive || !!restoreMode?.isActive;
   const filterSheet = useSimpleToggle(false);
 
   const extras = (
@@ -80,18 +88,36 @@ const EventFormControls: React.FC<EventFormControlsProps> = ({
       )}
 
       {publishMode?.isActive && (
-        <ResourcePublishSelectionBar
+        <SelectionModeBar
+          actionVerb="publicar"
+          actionLabel="Publicar"
+          actionIcon={LuGlobe}
           singularLabel="formulário"
           pluralLabel="formulários"
           selectedCount={publishMode.selectedCount}
           selectableCount={publishMode.selectableCount}
-          isPublishing={publishMode.isPublishing}
+          isRunning={publishMode.isRunning}
           onConfirm={publishMode.onConfirm}
           onCancel={publishMode.onCancel}
         />
       )}
 
-      {!publishMode?.isActive && selectedCount > 0 && (
+      {restoreMode?.isActive && (
+        <SelectionModeBar
+          actionVerb="desarquivar"
+          actionLabel="Desarquivar"
+          actionIcon={LuArchiveRestore}
+          singularLabel="formulário"
+          pluralLabel="formulários"
+          selectedCount={restoreMode.selectedCount}
+          selectableCount={restoreMode.selectableCount}
+          isRunning={restoreMode.isRunning}
+          onConfirm={restoreMode.onConfirm}
+          onCancel={restoreMode.onCancel}
+        />
+      )}
+
+      {!isModeActive && selectedCount > 0 && (
         <div className={styles.selectRow}>
           <div className={styles.selectionSummary}>
             <span className={styles.selectionCount}>
@@ -116,7 +142,7 @@ const EventFormControls: React.FC<EventFormControlsProps> = ({
                 leftIcon={LuTrash2}
                 onClick={onDeleteSelected}
               >
-                Excluir
+                Mover para lixeira
               </Button>
             )}
             <Button
@@ -169,6 +195,19 @@ const EventFormControls: React.FC<EventFormControlsProps> = ({
                 aria-label="Publicar vários"
                 onClick={publishMode.onEnter}
               />
+            )}
+            {restoreMode && !restoreMode.isActive && (
+              <Button
+                variant="outline"
+                scheme="neutral"
+                iconOnly
+                leftIcon={LuArchiveRestore}
+                aria-label="Desarquivar vários"
+                onClick={restoreMode.onEnter}
+              />
+            )}
+            {binPath && (
+              <ButtonLink to={binPath} variant="outline" scheme="neutral" iconOnly leftIcon={LuTrash2} aria-label="Lixeira" />
             )}
             <EventFormViewToggle
               selected={viewToggleControls.selected}
@@ -268,6 +307,22 @@ const EventFormControls: React.FC<EventFormControlsProps> = ({
             >
               Publicar vários
             </Button>
+          )}
+          {restoreMode && !restoreMode.isActive && (
+            <Button
+              variant="outline"
+              scheme="neutral"
+              size="sm"
+              leftIcon={LuArchiveRestore}
+              onClick={restoreMode.onEnter}
+            >
+              Desarquivar vários
+            </Button>
+          )}
+          {binPath && (
+            <ButtonLink to={binPath} variant="outline" scheme="neutral" size="sm" leftIcon={LuTrash2}>
+              Lixeira
+            </ButtonLink>
           )}
           <EventFormViewToggle
             selected={viewToggleControls.selected}

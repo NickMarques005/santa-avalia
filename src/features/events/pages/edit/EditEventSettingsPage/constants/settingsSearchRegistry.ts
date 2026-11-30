@@ -30,13 +30,11 @@ import {
   SettingFormBuilderAllowGeneralComment,
   SettingFormBuilderAutoVersioning,
   SettingFormBuilderAverageScore,
-  SettingFormBuilderConfirmationMessage,
   SettingFormBuilderMaxScore,
   SettingFormBuilderQuestionsRequired,
   SettingFormBuilderRequireJustification,
   SettingFormBuilderScoringMode,
   SettingFormBuilderShowWeights,
-  SettingFormBuilderSubmissionMode,
 } from "../components/SettingsViews/atoms/formBuilder.atoms";
 import { SettingCollaborationPresence } from "../components/SettingsViews/atoms/collaboration.atoms";
 import {
@@ -284,22 +282,7 @@ export const SETTINGS_SEARCH_REGISTRY: SettingSearchEntry[] = [
     keywords: ["nota máxima", "escala", "10", "100", "formulário"],
     component: SettingFormBuilderMaxScore,
   },
-  {
-    id: "formBuilder.defaultSubmissionMode",
-    label: "Modo de envio ao criar formulário",
-    section: "Formulários Personalizados",
-    view: SETTINGS_VIEWS.FORM_BUILDER,
-    keywords: ["envio", "submissão", "revisão", "reavaliação", "formulário"],
-    component: SettingFormBuilderSubmissionMode,
-  },
-  {
-    id: "formBuilder.defaultConfirmationMessage",
-    label: "Mensagem de confirmação padrão",
-    section: "Formulários Personalizados",
-    view: SETTINGS_VIEWS.FORM_BUILDER,
-    keywords: ["mensagem", "confirmação", "após o envio", "formulário"],
-    component: SettingFormBuilderConfirmationMessage,
-  },
+
   {
     id: "formBuilder.requireJustificationBelowAverage",
     label: "Exigir justificativa para nota abaixo da média",

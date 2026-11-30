@@ -1,6 +1,5 @@
 import React from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import SkeletonFormTemplateGridCard from "@/shared/components/feedback/skeleton/card/form/SkeletonFormTemplateGridCard";
 import SelectableWrapper from "@/shared/components/controls/toggle/selectable/SelectableWrapper";
 import styles from "./FormTemplateGrid.module.scss";
@@ -71,14 +70,7 @@ const FormTemplateGrid: React.FC<FormTemplateGridProps> = ({
       currentPage={currentPage}
       totalPages={totalPages}
       onPageChange={onPageChange}
-      initialLoadingComponent={
-        <SkeletonCardGrid
-          gridGap={16}
-          cardMinWidth={240}
-          SkeletonRenderer={<SkeletonFormTemplateGridCard />}
-          gridClassName={styles.grid}
-        />
-      }
+      skeletonCard={<SkeletonFormTemplateGridCard />}
     />
   );
 };

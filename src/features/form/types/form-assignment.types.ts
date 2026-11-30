@@ -9,6 +9,11 @@ export interface FormAssignment {
   accessMode: "restricted" | "open";         // acesso restrito para avaliadores selecionados ou aberto para qualquer um usar
   // Teto de avaliadores (designados + os que se adicionam) quando aberto. Ausente = padrão do servidor (10).
   openEvaluatorsLimit?: number | null;
+  // Só aberto: quando a gestão encerrou as vagas (ninguém novo pega a avaliação). Ausente/null = aceitando.
+  openClosedAt?: string | null;
+  // Só aberto, no live: vagas já ocupadas. Na visão de quem não gerencia as linhas dos outros não vêm, então
+  // `evaluators.length` não serve para saber se ainda há vaga.
+  openTakenCount?: number | null;
   // Se false, a sessão designada a este vínculo (se houver) é só
   // informativa/visual — o horário do avaliador pode ser validado contra o
   // período do evento inteiro, não só a janela da sessão. Default true.

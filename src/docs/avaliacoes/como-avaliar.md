@@ -28,6 +28,7 @@ Se o grupo do projeto não veio apresentar, marque na própria avaliação: ante
 
 - Só a **sua** avaliação é encerrada; a organização é avisada e decide pelos outros avaliadores.
 - Se o grupo chegar, use **O grupo chegou? Voltar a avaliar** até o fim da sessão. Depois disso (ou se foi a organização que marcou), só a organização desfaz.
+- Em **apresentações** vale o mesmo, avaliação por avaliação (o grupo pode faltar numa disciplina e apresentar em outra). Dá para desfazer enquanto a apresentação estiver em andamento, e quem gerencia a apresentação também marca e desfaz pelo menu **Opções**.
 
 ## Cronômetro da avaliação
 

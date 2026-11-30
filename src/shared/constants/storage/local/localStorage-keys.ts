@@ -5,6 +5,7 @@ export const LocalStorageKeys = {
   USER_SETTINGS: "user_settings",
   FORM_PREVIEW_DRAFT: 'form-preview-draft',
   FORM_PREVIEW_RESULT: 'form-preview-result',
+  LIVE_EVENTS_WIDGET_COLLAPSED: "live_events_widget_collapsed",
 } as const;
 
 export type LocalStorageKey = typeof LocalStorageKeys[keyof typeof LocalStorageKeys];

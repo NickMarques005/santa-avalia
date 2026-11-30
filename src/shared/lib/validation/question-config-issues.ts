@@ -6,10 +6,32 @@
  * publicação (front e servidor) os rejeita. Mantenha a lógica idêntica nos dois.
  */
 
+// Campos de regra que este módulo lê: união solta das configs de validação de todos os tipos de questão.
+export interface ConfigIssueValidationRule {
+  message?: string;
+  category?: string;
+  textOperator?: string;
+  textValue?: string;
+  lengthOperator?: string;
+  lengthValue?: number;
+  regexOperator?: string;
+  regexPattern?: string;
+  customRegex?: string;
+  min?: number;
+  max?: number;
+  minDate?: string;
+  maxDate?: string;
+  minTime?: string;
+  maxTime?: string;
+  requireAllRows?: boolean;
+  minSelections?: number;
+  maxSelections?: number;
+}
+
 export interface ConfigIssueQuestion {
   questionType?: string;
   question?: string;
-  validation?: Record<string, any>;
+  validation?: ConfigIssueValidationRule;
   min?: number;
   max?: number;
   step?: number;
@@ -31,7 +53,7 @@ const isValidRegex = (pattern: string): boolean => {
 
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
-const textIssues = (v: Record<string, any>): string[] => {
+const textIssues = (v: ConfigIssueValidationRule): string[] => {
   const issues: string[] = [];
   if (v.category === "text" && v.textOperator && v.textOperator !== "is_url" && !v.textValue) {
     issues.push("A validação de texto está sem o texto a verificar.");

@@ -16,7 +16,8 @@ export type NextActionKey =
   | "follow_evaluations"
   | "close_event"
   | "generate_reports"
-  | "duplicate_event";
+  | "duplicate_event"
+  | "reopen_event";
 
 // Tom visual da seção (cor de acento + fundo)
 export type NextActionTone = "brand" | "success" | "warning" | "neutral";
@@ -65,6 +66,8 @@ export interface EventNextAction {
 export interface NextActionInput {
   event: AcademicEvent;
   now: number;
+  // Total real de projetos (API) — `event.projectIds` nunca é preenchido no back.
+  projectCount: number;
   permissions: {
     canPublish: boolean;
     canManageResources: boolean;
@@ -80,12 +83,14 @@ export interface NextActionInput {
   };
   lifecycle: {
     isDuplicating: boolean;
+    isReopening: boolean;
   };
 }
 
 export interface NextActionHandlers {
   publish: () => void;
   duplicate: () => void;
+  reopen: () => void;
   goToResources: () => void;
   goToReports: () => void;
   goToLive: () => void;

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { TbChevronRight, TbFolderX, TbListDetails } from "react-icons/tb";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import type { OccurrenceProjectGroup } from "@/features/events/types/event.live.evaluation.types";
 import LiveProjectCompactCard from "./components/LiveProjectCompactCard";
 import styles from "./ProjectsSection.module.scss";
@@ -18,6 +19,8 @@ interface ProjectsSectionProps {
   onProjectClick?: (projectId: string) => void;
   canGrade: boolean;
   currentUserId?: string;
+  // Sessões no editar evento — só vem pra quem pode mexer nelas.
+  manageSessionsPath?: string;
 }
 
 const ProjectsSection: React.FC<ProjectsSectionProps> = ({
@@ -25,6 +28,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   onProjectClick,
   canGrade,
   currentUserId,
+  manageSessionsPath,
 }) => {
   const [expandedProjectId, setExpandedProjectId] = useState<string | null>(
     null,
@@ -34,7 +38,9 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   const isEmpty = projectRows.length === 0;
   const visibleProjectRows = useMemo(
     () =>
-      showAllProjects ? projectRows : projectRows.slice(0, PROJECT_PREVIEW_COUNT),
+      showAllProjects
+        ? projectRows
+        : projectRows.slice(0, PROJECT_PREVIEW_COUNT),
     [projectRows, showAllProjects],
   );
 
@@ -51,7 +57,9 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             className={styles.sectionLink}
             onClick={() => setShowAllProjects((v) => !v)}
           >
-            {showAllProjects ? "Ver menos" : `Ver todos (${projectRows.length})`}
+            {showAllProjects
+              ? "Ver menos"
+              : `Ver todos (${projectRows.length})`}
             <TbChevronRight size={13} />
           </button>
         )}
@@ -64,6 +72,18 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           description="Nenhum projeto foi designado a esta sessão ainda."
           size="compact"
           variant="minimal"
+          cta={
+            manageSessionsPath && (
+              <ButtonLink
+                variant="filled"
+                scheme="white"
+                radius="pill"
+                to={manageSessionsPath}
+              >
+                Gerenciar sessões
+              </ButtonLink>
+            )
+          }
         />
       ) : (
         <ul className={styles.list}>

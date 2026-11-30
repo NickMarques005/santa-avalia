@@ -34,6 +34,7 @@ const PresentationFormProgressItem: React.FC<PresentationFormProgressItemProps> 
   const counts = {
     total: rows.length,
     completed: countOf("completed"),
+    noGrade: countOf("no_show") + countOf("not_evaluated"),
     inProgress: countOf("in_progress"),
     overdue: countOf("overdue"),
   };

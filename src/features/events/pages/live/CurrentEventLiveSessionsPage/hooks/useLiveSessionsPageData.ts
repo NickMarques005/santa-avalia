@@ -27,6 +27,9 @@ export function useLiveSessionsPageData() {
   const evaluatorId = scope === "mine" ? user?.id : undefined;
 
   const { groups, isLoading } = useLiveEventEvaluationGroups(event?.id, { evaluatorId });
+  // Sem nenhum projeto designado em sessão alguma, ninguém tem sessão "sua" — Minhas/Todas não faz sentido.
+  // Em "mine" o toggle só apareceu porque havia, então segue visível pra poder voltar.
+  const hasAssignedSessions = scope === "mine" || groups.some((g) => g.projects.length > 0);
 
   // "Dia N" é contado a partir do primeiro dia do evento (não do primeiro dia
   // com sessões do escopo atual).
@@ -88,6 +91,7 @@ export function useLiveSessionsPageData() {
     now,
     scope,
     setScope,
+    hasAssignedSessions,
     days,
     selectedDayIndex,
     setSelectedDayIndex,

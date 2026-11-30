@@ -7,6 +7,11 @@ export interface ResponseFormValidationProviderProps {
   children: React.ReactNode;
 }
 
+export interface ResponseFormFocusRequest {
+  questionId: string;
+  nonce: number;
+}
+
 // Contexto de validação
 export interface ResponseFormValidationContextValue {
   // Estado de erros — consumido diretamente pela UI
@@ -14,6 +19,8 @@ export interface ResponseFormValidationContextValue {
   validationErrorMap: Record<string, string>;
   hasValidationErrors: boolean;
   clearValidationErrors: () => void;
+  focusRequest: ResponseFormFocusRequest | null;
+  focusValidationIssue: (index: number) => void;
 
   // Funções de validação
   validateResponses: () => Promise<BaseValidationResult>;

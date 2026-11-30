@@ -17,6 +17,8 @@ import SignatureBuilderField from "./SignatureBuilderField";
 import { BuilderFieldBaseProps } from "@/features/form-builder/types/builder-config.types";
 import { FormQuestionType } from "@/features/form/types/form-question-config.types";
 
+// Cada campo recebe a config do próprio tipo; quem consulta indexa pelo questionType da questão, então o genérico fica aberto.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const FormFieldBuilderRegistry: Record<FormQuestionType, React.FC<BuilderFieldBaseProps<any>>> = {
   checkboxes: CheckboxesBuilderField,
   short_text: ShortTextBuilderField,

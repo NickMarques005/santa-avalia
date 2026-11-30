@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { IconType } from "react-icons";
 
-export type AlertMessageVariant = "danger" | "warning" | "info";
+export type AlertMessageVariant = "danger" | "warning" | "info" | "success";
 
 export interface AlertMessageProps {
   title?: string;

@@ -7,5 +7,5 @@ export interface ToolboxItemProps {
   description?: string;
   icon?: IconType;
   className?: string;
-  data?: Record<string, any>; // metadata
+  data?: Record<string, unknown>; // metadata
 }

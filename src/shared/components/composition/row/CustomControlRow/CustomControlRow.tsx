@@ -12,11 +12,12 @@ const CustomControlRow: React.FC<CustomControlRowProps> = ({
   className,
   compact = false,
   hasDivider = false,
+  stacked = false,
 }) => {
   return (
     <>
       <div
-        className={clsx(styles.row, className, compact && styles.compact)}
+        className={clsx(styles.row, className, compact && styles.compact, stacked && styles.stacked)}
         data-row-id={id}
       >
         <div className={styles.left}>

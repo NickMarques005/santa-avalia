@@ -10,7 +10,7 @@ import { REPORT_FORMAT_IMAGES } from "@/features/reports/constants/reportFormatI
 import { getReportOrigin } from "@/features/reports/helpers/getReportOrigin";
 import { getReportSubject } from "@/features/reports/helpers/getReportSubject";
 import { formatReportFileSize } from "@/features/reports/helpers/formatReportFileSize";
-import { daysUntilPurge, formatPurgeIn, formatRemovedAgo } from "@/features/reports/helpers/formatTrashRetention";
+import { daysUntilPurge, formatPurgeIn, formatRemovedAgo } from "@/shared/utils/date/formatTrashRetention";
 import { ReportOriginBadge, ReportTypeBadge } from "../../_badges/ReportBadges";
 import AdminReportCardDropdown from "../shared/AdminReportCardDropdown";
 import type { BinReportItem } from "@/features/admin/types/adminReport.types";

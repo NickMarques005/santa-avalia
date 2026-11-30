@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import type { IconType } from "react-icons";
 
 export type ControlSize = "xs" | "sm" | "md" | "lg";
 
@@ -59,7 +59,7 @@ export interface ActionsControl extends BaseControl {
   actions: {
     id: string;
     label: string;
-    icon: ReactNode;
+    icon: IconType;
     actionKey: "distributeAll" | "normalizeWeights";
   }[];
 }

@@ -170,6 +170,7 @@ const CreateFormPanelBody: React.FC<CreateFormPanelBodyProps> = ({
                       key={template.id}
                       template={template}
                       onUse={submitTemplate}
+                      useConfirmDescription="Um novo formulário é criado neste evento com as mesmas seções, perguntas e configurações do template, e o editor abre em seguida. O template não é alterado."
                     />
                   ))}
                 </div>

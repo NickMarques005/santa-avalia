@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { deadlineSchema } from "./eventSettingsSchema";
+import { deadlineSchema, eventVisibilityEnum } from "./eventSettingsSchema";
 import { EVENT_PERMISSION_PRESETS } from "@/features/events/types/event.permissions.types";
 
 const eventRoleSchema = z.enum([
@@ -13,7 +13,7 @@ const permissionPresetSchema = z.enum(EVENT_PERMISSION_PRESETS);
 
 export const simpleSettingsSchema = z.object({
   // visibilidade do evento
-  visibility: z.enum(["public", "private", "unlisted"]).optional(),
+  visibility: eventVisibilityEnum.optional(),
 
   // preset de permissões — expandido pelo backend em EventRolePermissionsMap
   permissionPreset: permissionPresetSchema.optional(),

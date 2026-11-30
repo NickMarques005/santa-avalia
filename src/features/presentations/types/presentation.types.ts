@@ -33,7 +33,8 @@ export type PresentationProjectStatus =
   | "in_progress"
   | "evaluated"
   | "incomplete"
-  | "not_evaluated";
+  | "not_evaluated"
+  | "no_show";
 
 // =================================
 // PERÍODO
@@ -362,6 +363,8 @@ export interface PresentationProjectResult {
   position: number | null;
   submittedCount: number;
   totalCount: number;
+  /** Todas as avaliações do projeto foram "não compareceu": não apresentou (fica fora do ranking). */
+  noShow?: boolean;
   /** Avaliadores distintos que enviaram avaliação do projeto (e quantos deles são externos). */
   evaluatorCount?: number;
   externalEvaluatorCount?: number;

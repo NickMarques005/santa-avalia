@@ -16,6 +16,10 @@ Avaliação não iniciada de uma sessão que terminou fica **atrasada**: pode se
 
 São salvas automaticamente. O avaliador pode continuar e editar até enviar, enquanto o evento estiver em andamento; quem já iniciou segue mesmo depois que a janela da sessão fecha. A organização acompanha tudo no [acompanhamento ao vivo](/documentacao/eventos/ao-vivo), e o avaliador recebe um lembrete diário enquanto tiver pendências.
 
+Em **Minhas avaliações** (e no topo da aba **Avaliações**), o avaliador vê um resumo da própria situação: quantas faltam, quantas estão atrasadas, quando começa a próxima sessão ou, ao final, que está tudo concluído. **Minhas avaliações** só mostra as sessões em que ele tem algo a avaliar.
+
+Na aba **Avaliações**, o filtro de status separa **Abertas**, **Atrasadas**, **Concluídas**, **Descartadas** (fora da nota consolidada) e **Não realizadas**.
+
 ## Convidar avaliadores por link
 
 Quem gerencia as avaliações pode convidar qualquer pessoa, com ou sem conta, para avaliar projetos escolhidos. O convite fica em dois lugares:

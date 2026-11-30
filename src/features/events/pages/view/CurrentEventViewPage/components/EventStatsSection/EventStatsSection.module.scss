@@ -1,145 +1,67 @@
 .statsGridWrapper {
-    container-type: inline-size;
-    container-name: stats-grid;
+    container: stats-grid / inline-size;
 }
 
+// minmax(0, 1fr): sem isso a coluna cresce até o conteúdo nowrap dos rodapés
+// e a grade estoura a largura disponível.
 .statsGrid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.875rem;
 }
 
-.statCard {
-    --card-px: 1.1rem;
-    position: relative;
-    background: #ffffff;
-    border: 1px solid rgba(15, 23, 42, 0.07);
-    border-radius: 16px;
-    padding-block: 1.05rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    box-shadow:
-        0 1px 2px rgba(15, 23, 42, 0.04),
-        0 1px 3px rgba(15, 23, 42, 0.05);
-    transition:
-        transform 180ms ease,
-        box-shadow 180ms ease,
-        border-color 180ms ease;
+// 4 colunas só quando cada card tem ~230px; abaixo disso, 2; no estreito, 1.
+@container stats-grid (max-width: 980px) {
+    .statsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
 }
 
-.statCard:hover {
-    transform: translateY(-2px);
-    border-color: rgba(15, 23, 42, 0.11);
-    box-shadow:
-        0 8px 20px rgba(15, 23, 42, 0.07),
-        0 2px 6px rgba(15, 23, 42, 0.06);
+@container stats-grid (max-width: 440px) {
+    .statsGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.6rem;
+    }
 }
 
-.statCard:has(.iconAccent):hover {
-    border-color: rgba(218, 46, 66, 0.22);
-    box-shadow:
-        0 8px 22px rgba(218, 46, 66, 0.1),
-        0 2px 6px rgba(15, 23, 42, 0.05);
+@supports not (container-type: inline-size) {
+    @include is-desktop-down {
+        .statsGrid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @include is-mobile-large-down {
+        .statsGrid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
 }
 
-.cardHeader {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding-inline: var(--card-px);
-}
+// ── Conteúdo dos rodapés (passado ao StatCard) ──
 
-.iconBox {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.footerValue {
     flex-shrink: 0;
-    position: relative;
-}
-
-.iconBox svg {
-    position: relative;
-    z-index: 1;
-    width: 20px;
-    height: 20px;
-}
-
-.iconAccent {
-    color: #ffffff;
-    background: linear-gradient(155deg, #e5495c 0%, #c62839 65%, #ab1f30 100%);
-    box-shadow:
-        0 6px 14px rgba(198, 40, 57, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        inset 0 -6px 10px rgba(0, 0, 0, 0.08);
-}
-
-.iconMuted {
-    color: #64748b;
-    background:
-        linear-gradient(180deg,
-            rgba(248, 250, 252, 0.98) 0%,
-            rgba(241, 245, 249, 0.96) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.9) inset,
-        0 4px 10px rgba(100, 116, 139, 0.06);
-}
-
-.cardLabel {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    color: #8a94a6;
-    text-transform: uppercase;
-    letter-spacing: 0.55px;
-}
-
-.cardBody {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    flex: 1;
-    padding-inline: var(--card-px);
-}
-
-.cardValue {
-    font-size: 1.1rem;
-    font-weight: 600;
     color: #16202f;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-    word-break: break-word;
 }
 
-.cardSubtitle {
-    font-size: 0.74rem;
-    color: #6b7686;
-    line-height: 1.42;
-}
-
-.cardFooter {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding-top: 0.6rem;
-    padding-inline: var(--card-px);
-    border-top: 1px solid rgba(15, 23, 42, 0.1);
-    flex-wrap: wrap;
-    margin-top: auto;
+.tabular {
+    font-variant-numeric: tabular-nums;
 }
 
 .footerBadge {
+    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     gap: 0.28rem;
-    font-size: 0.66rem;
+    font-size: 0.68rem;
     font-weight: 700;
-    padding: 0.2rem 0.5rem;
+    padding: 0.22rem 0.55rem;
     border-radius: 999px;
+    white-space: nowrap;
 }
 
 .badgeSuccess {
@@ -148,192 +70,91 @@
     border: 1px solid rgba(30, 142, 62, 0.16);
 }
 
+.badgeLink {
+    text-decoration: none;
+    transition: background 150ms ease, border-color 150ms ease;
+
+    &:hover {
+        background: rgba(30, 142, 62, 0.16);
+        border-color: rgba(30, 142, 62, 0.3);
+    }
+
+    &:focus-visible {
+        outline: 2px solid #1e8e3e;
+        outline-offset: 2px;
+    }
+}
+
 .badgeMuted {
     background: rgba(100, 116, 139, 0.08);
     color: #64748b;
     border: 1px solid rgba(100, 116, 139, 0.14);
 }
 
-.progressDots {
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
-}
-
-.dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    display: block;
-    flex-shrink: 0;
-}
-
-.dotFilled {
-    background: #c62839;
-    box-shadow: 0 0 0 3px rgba(198, 40, 57, 0.09);
-}
-
-.dotEmpty {
-    background: #e2e8f0;
-    border: 1px solid #cbd5e1;
-}
-
-.footerText {
-    font-size: 0.7rem;
-    color: #6b7686;
-    font-weight: 650;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.28rem;
-}
-
-.countdownRow {
-    display: flex;
-    align-items: center;
-    gap: 0.32rem;
-    flex-wrap: wrap;
-}
-
-.countdownTitle {
-    font-size: 0.66rem;
-    font-weight: 700;
-    color: #c62839;
-    white-space: nowrap;
-}
-
-.countdownChip {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.16rem;
-    padding: 0.18rem 0.4rem;
-    border-radius: 7px;
+.badgeAccent {
     background: rgba(198, 40, 57, 0.08);
-    border: 1px solid rgba(198, 40, 57, 0.12);
-}
-
-.countdownNum {
-    font-size: 0.78rem;
-    font-weight: 600;
     color: #ab1f30;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
+    border: 1px solid rgba(198, 40, 57, 0.16);
 }
 
-.countdownUnit {
-    font-size: 0.58rem;
-    font-weight: 700;
-    color: #8f1726;
-    text-transform: lowercase;
+// Barra segmentada do Agendamento: pontas externas arredondadas, cortes retos no meio.
+.segmentTrack {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    height: 6px;
 }
 
-@container stats-grid (max-width: 900px) {
-    .statsGrid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.7rem;
+.segment {
+    background: #e7ebf1;
+    transition: background 200ms ease;
+
+    &:first-child {
+        border-radius: 999px 0 0 999px;
     }
 
-    .statCard {
-        --card-px: 0.9rem;
-        padding-block: 0.92rem 0.82rem;
-        gap: 0.5rem;
+    &:last-child {
+        border-radius: 0 999px 999px 0;
     }
 
-    .iconBox {
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
-        border-radius: 11px;
+    &[data-filled] {
+        background: linear-gradient(90deg, #e5495c, #c62839);
     }
 
-    .cardValue {
-        font-size: 0.98rem;
-    }
-
-    .cardSubtitle {
-        font-size: 0.71rem;
+    &[data-live] {
+        background: linear-gradient(90deg, #fb923c, #f97316);
+        animation: segmentLive 1.8s ease-in-out infinite;
     }
 }
 
-@container stats-grid (max-width: 520px) {
-    .statsGrid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.6rem;
-    }
+.segmentTrack[data-cancelled] .segment[data-filled] {
+    background: #cbd5e1;
+}
 
-    .statCard {
-        --card-px: 0.75rem;
-        padding-block: 0.8rem 0.7rem;
-        border-radius: 14px;
-    }
-
-    .cardHeader {
-        gap: 0.52rem;
-    }
-
-    .iconBox {
-        width: 31px;
-        height: 31px;
-        min-width: 31px;
-        border-radius: 9px;
-    }
-
-    .iconBox svg {
-        width: 17px;
-        height: 17px;
-    }
-
-    .cardValue {
-        font-size: 0.9rem;
-    }
-
-    .cardLabel {
-        font-size: 0.6rem;
-        letter-spacing: 0.42px;
-    }
-
-    .cardSubtitle {
-        font-size: 0.68rem;
-    }
-
-    .footerText,
-    .footerBadge {
-        font-size: 0.62rem;
+@keyframes segmentLive {
+    50% {
+        opacity: 0.55;
     }
 }
 
-@container stats-grid (max-width: 360px) {
-    .statsGrid {
-        grid-template-columns: 1fr;
-        gap: 0.6rem;
-    }
+// Ocupação de vagas (Participantes).
+.capacityTrack {
+    height: 6px;
+    border-radius: 999px;
+    background: #e7ebf1;
+    overflow: hidden;
 
-    .statCard {
-        --card-px: 0.92rem;
-        padding-block: 0.88rem;
-    }
-
-    .iconBox {
-        width: 38px;
-        height: 38px;
-        min-width: 38px;
-    }
-
-    .cardValue {
-        font-size: 1rem;
+    span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #e5495c, #c62839);
+        transition: width 300ms ease;
     }
 }
 
-@supports not (container-type: inline-size) {
-    @include is-desktop-down {
-        .statsGrid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-
-    @include is-mobile-large-down {
-        .statsGrid {
-            grid-template-columns: 1fr;
-        }
+@media (prefers-reduced-motion: reduce) {
+    .segment[data-live] {
+        animation: none;
     }
 }

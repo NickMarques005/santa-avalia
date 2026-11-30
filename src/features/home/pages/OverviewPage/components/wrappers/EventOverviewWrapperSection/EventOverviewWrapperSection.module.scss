@@ -1,7 +1,8 @@
 
 .outerGrid {
     align-items: stretch;
-    grid-template-rows: minmax(0, clamp(550px, 62vh, 680px));
+    // Altura mínima, nunca máxima: a linha cresce com o conteúdo da coluna direita (donut + cards).
+    grid-template-rows: minmax(clamp(550px, 62vh, 680px), auto);
 }
 
 .eventsCell,
@@ -23,14 +24,11 @@
 
 .donutCell {
     flex: 1;
-    min-height: 0;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
 
     > * {
         flex: 1;
-        min-height: 0;
     }
 }
 
@@ -42,7 +40,7 @@
 @include is-laptop-down {
     .outerGrid {
         grid-template-columns: 1fr 1fr !important;
-        grid-template-rows: minmax(0, 740px);
+        grid-template-rows: minmax(740px, auto);
     }
 }
 

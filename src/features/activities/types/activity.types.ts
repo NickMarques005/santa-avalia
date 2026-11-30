@@ -66,6 +66,7 @@ export type EventActivityKind =
   | "event-started"
   | "event-completed"
   | "event-cancelled"
+  | "event-reopened"
   | "event-extended"
   | "event-results-published"
   | "event-results-unpublished"

@@ -3,6 +3,7 @@ import styles from "./CurrentEventLiveMyEvaluationsPage.module.scss";
 import LiveEventHeader from "@/features/events/components/LiveEventHeader";
 import CheckboxRow from "@/shared/components/controls/toggle/checkbox/CheckboxRow/CheckboxRow";
 import OpenAssignmentsSection from "./components/OpenAssignmentsSection";
+import MyLiveEvaluationsBanner from "@/features/events/components/MyLiveEvaluationsBanner";
 import OccurrenceEvaluationGroupList from "../CurrentEventLiveEvaluationsPage/components/OccurrenceEvaluationGroupList/OccurrenceEvaluationGroupList";
 import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext";
 import { useLiveEventEvaluationGroups } from "@/features/events/hooks/live";
@@ -25,7 +26,8 @@ const CurrentEventLiveMyEvaluationsPage: React.FC = () => {
 
   // Bucket sem sessão primeiro — nunca "encerra" antes do fim do EventPeriod
   // (sessionMode "free"), então é sempre a seção mais persistente da lista.
-  const allGroups = unassignedGroup?.projects.length ? [unassignedGroup, ...groups] : groups;
+  // Sessão sem nada meu (0 de 0) não aparece: aqui só interessa o que eu avalio.
+  const allGroups = (unassignedGroup ? [unassignedGroup, ...groups] : groups).filter((group) => group.projects.length > 0);
 
   return (
     <div className={styles.container}>
@@ -51,6 +53,8 @@ const CurrentEventLiveMyEvaluationsPage: React.FC = () => {
           onChange={setHideEnded}
         />
       </LiveEventHeader>
+
+      {event?.id && event.permissions.canGrade && <MyLiveEvaluationsBanner eventId={event.id} />}
 
       {event?.id && event.permissions.canGrade && <OpenAssignmentsSection eventId={event.id} />}
 

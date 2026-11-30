@@ -1,8 +1,14 @@
 .searchWrap {
   flex: 1;
   max-width: 400px;
-  min-width: 180px;
   min-width: 0;
+}
+
+// Largura preferida que encolhe junto com a linha (base = --search-width, sem crescer além dela)
+.sized {
+  flex: 0 1 var(--search-width);
+  width: var(--search-width);
+  max-width: 100%;
 }
 
 .noGrow {
@@ -10,7 +16,7 @@
 }
 
 @include is-tablet-down {
-  .searchWrap {
+  .searchWrap:not(.sized) {
     max-width: 500px;
     min-width: 240px;
   }
@@ -18,6 +24,7 @@
 
 @include is-mobile-large-down {
   .searchWrap {
+    flex: 1 1 auto;
     width: 100%;
     max-width: 100%;
     min-width: 0;

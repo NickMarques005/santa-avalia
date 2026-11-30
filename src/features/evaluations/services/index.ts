@@ -10,3 +10,4 @@ export * from "./useManageEvaluation.api";
 export * from "./useGetEvaluationsOverview.api";
 export * from "./useGetOpenAssignments.api";
 export * from "./useClaimEvaluation.api";
+export * from "./useSetOpenAssignmentsClosed.api";

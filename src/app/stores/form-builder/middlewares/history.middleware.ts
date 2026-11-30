@@ -96,7 +96,7 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
     };
   },
 
-  duplicateSection: (args, result) => {
+  duplicateSection: (_args, result) => {
     const duplicatedId = result as string;
     return {
       type: "section.duplicate",
@@ -328,7 +328,7 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
     };
   },
 
-  duplicate: (args, result) => {
+  duplicate: (_args, result) => {
     //const [selectedItems] = args as [Array<{ type: string; id: string }>];
     const { sectionIds = [], contentIds = [] } = (result || {}) as {
       sectionIds?: string[];
@@ -408,7 +408,7 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
     };
   },
 
-  deleteSelected: (args, result) => {
+  deleteSelected: (_args, result) => {
     const { sectionIds = [], contentIds = [] } = (result || {}) as {
       sectionIds?: string[];
       contentIds?: string[];
@@ -561,7 +561,7 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
     };
   },
 
-  updateHeader: (args) => {
+  updateHeader: () => {
     return {
       type: "form.updateHeader",
       payload: {},
@@ -569,7 +569,7 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
     };
   },
 
-  updateMetadata: (args) => {
+  updateMetadata: () => {
     return {
       type: "form.updateMetadata",
       payload: {},
@@ -590,7 +590,7 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
     };
   },
 
-  importFormQuestions: (args, result) => {
+  importFormQuestions: (_args, result) => {
     const {
       sectionIds = [],
       contentIds = [],
@@ -650,7 +650,7 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
   },
 
   updateScoringConfig: (args) => {
-    const [updates] = args as [Record<string, any>];
+    const [updates] = args as [Record<string, unknown>];
     return {
       type: "update_scoring_config",
       payload: { updates },
@@ -793,7 +793,7 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
     const [sectionId, questionId] = args as [
       string,
       string,
-      Record<string, any>,
+      Record<string, unknown>,
     ];
     return {
       type: "update_question_rubric",
@@ -806,7 +806,7 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
     const [sectionId, questionId] = args as [
       string,
       string,
-      Record<string, any>,
+      Record<string, unknown>,
     ];
     return {
       type: "add_rubric_level",
@@ -820,7 +820,7 @@ export const HISTORY_ACTION_MAP: Record<string, HistoryActionMapper> = {
       string,
       string,
       string,
-      Record<string, any>,
+      Record<string, unknown>,
     ];
     return {
       type: "update_rubric_level",
@@ -897,10 +897,6 @@ export const HISTORY_IGNORE_ACTIONS = new Set([
   "getTotalContentCount",
   "isFormEmpty",
   "isSectionEmpty",
-  "validateForm",
-  "validateSection",
-  "validateQuestion",
-  "getValidationErrors",
   "recordState",
   "undo",
   "redo",

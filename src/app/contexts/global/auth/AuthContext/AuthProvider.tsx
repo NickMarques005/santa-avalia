@@ -3,11 +3,11 @@ import { AuthContext } from './AuthContext';
 import { useLoading } from '@/shared/hooks/loading/useLoading';
 import { firebaseAuthService } from '@/resources/firebase/services/FirebaseAuthService';
 import { useRequestToast } from '@/shared/hooks/toast/useRequestToast';
-import { useAuthService } from '@/features/auth/hooks/useAuthService';
+import { useSignOutUser } from '@/features/auth/services';
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const authLoading = useLoading();
-  const { signOut } = useAuthService();
+  const signOut = useSignOutUser();
   const { success, error } = useRequestToast();
 
   const logoutUser = async (onSuccess?: () => void) => {

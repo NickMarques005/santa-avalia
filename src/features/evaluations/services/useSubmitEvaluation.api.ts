@@ -11,7 +11,9 @@ import type { EvaluationDetailBundle } from "@/features/evaluations/types/evalua
 import { formResponsesToEvaluationAnswers } from "@/features/evaluations/helpers/evaluationAnswers.helpers";
 import { applyEditBlockFromError, isFormRevisionChanged, patchEditStateInCache } from "@/features/evaluations/helpers/evaluationEditBlock.helpers";
 import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
-import { EVALUATIONS_OVERVIEW_KEY, MY_EVALUATIONS_KEY, evaluationDetailKey } from "./evaluationQueryKeys";
+import { liveEventKey } from "@/features/events/services/live/useGetLiveEvent.api";
+import { presentationEvaluationsKey, presentationProjectsKey } from "@/features/presentations/services/presentation.api";
+import { EVALUATIONS_OVERVIEW_KEY, MY_EVALUATIONS_KEY, eventEvaluationsKey, evaluationDetailKey } from "./evaluationQueryKeys";
 import { getKnownAnsweredIds, rememberSavedAnswers } from "./evaluationAnswerSync";
 
 export interface SubmitEvaluationParams {
@@ -104,6 +106,17 @@ export function useSubmitEvaluation() {
       }
       void queryClient.invalidateQueries({ queryKey: [...MY_EVALUATIONS_KEY] });
       void queryClient.invalidateQueries({ queryKey: [...EVALUATIONS_OVERVIEW_KEY] });
+      // Listas do contexto (live do evento / apresentação): o socket só as corrige enquanto a tela delas está montada —
+      // quem avaliou fora dela voltaria ao cache antigo ("Em andamento") até recarregar a página.
+      const { eventId, presentationId } = submitted ?? cached?.data?.evaluation ?? {};
+      if (eventId) {
+        void queryClient.invalidateQueries({ queryKey: [...liveEventKey(eventId)] });
+        void queryClient.invalidateQueries({ queryKey: [...eventEvaluationsKey(eventId)] });
+      }
+      if (presentationId) {
+        void queryClient.invalidateQueries({ queryKey: [...presentationEvaluationsKey(presentationId)] });
+        void queryClient.invalidateQueries({ queryKey: [...presentationProjectsKey(presentationId)] });
+      }
       return response;
     },
     [mutate, queryClient],

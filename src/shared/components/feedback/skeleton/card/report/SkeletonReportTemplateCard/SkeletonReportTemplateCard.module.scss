@@ -1,0 +1,96 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #fdfdfd;
+  border-radius: 14px;
+  box-shadow: $shadow-ambient-lg;
+  overflow: hidden;
+  height: 100%;
+}
+
+.cover {
+  position: relative;
+  height: 120px;
+  flex-shrink: 0;
+}
+
+.coverIcon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.formatChip {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.625rem;
+}
+
+.templateBadge {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.contentWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.875rem 1rem 0;
+}
+
+.title,
+.desc,
+.meta {
+  display: flex;
+  align-items: center;
+}
+
+// h3 em Poppins com line-height normal (≈ 1.5)
+.title {
+  height: calc($font-size-lg * 1.5);
+}
+
+// badge "sm" do CustomBadge: 0.75rem × 1.5 + padding vertical
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: calc(0.75rem * 1.5 + 0.3rem);
+}
+
+.desc {
+  height: calc($font-size-sm * 1.5);
+}
+
+.meta {
+  gap: 0.3125rem;
+  height: calc($font-size-xs * 1.5);
+}
+
+.footerWrap {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.divider {
+  height: 1px;
+  background-color: #d7dde5;
+  flex-shrink: 0;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem 1rem;
+}

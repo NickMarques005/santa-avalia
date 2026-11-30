@@ -48,7 +48,7 @@ const ContinueEvaluationCard: React.FC<ContinueEvaluationCardProps> = ({
         </span>
 
         <span className={styles.pausedSince}>
-          Você parou {formatRelativeTimeFromNow(item.startedAt)}
+          Você parou {formatRelativeTimeFromNow(item.lastActivityAt)}
         </span>
       </div>
 

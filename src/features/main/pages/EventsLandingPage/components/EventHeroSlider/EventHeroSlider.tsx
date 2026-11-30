@@ -4,6 +4,8 @@ import type { HeroSliderRenderContext } from "@/shared/components/media/slider/H
 import type { EventHeroSliderProps } from "./types";
 import EventHeroSliderCard from "./components/EventHeroSliderCard";
 import { eventViewPath } from "@/features/main/constants/publicEventPaths";
+import AmbientGlowBackdrop from "@/shared/components/primitives/background/AmbientGlowBackdrop";
+import HorizonShader from "@/shared/components/primitives/background/HorizonShader";
 
 const EventHeroSlider: React.FC<EventHeroSliderProps> = ({
   events,
@@ -18,7 +20,8 @@ const EventHeroSlider: React.FC<EventHeroSliderProps> = ({
       mascotImageUrl={mascotImageUrl}
       className={className}
       colorVariant="red"
-      getBackgroundUrl={(i) => events[i]?.imageUrl ?? null}
+      background={<AmbientGlowBackdrop />}
+      horizon={<HorizonShader />}
       renderSlide={({ index, position }: HeroSliderRenderContext) => (
         <EventHeroSliderCard
           event={events[index]}

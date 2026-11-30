@@ -1,0 +1,159 @@
+// Medidas em px do palco lógico
+.window {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  height: 440px;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #4a1022;
+  background: linear-gradient(170deg, #fdf3f5 0%, #f8e6eb 100%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 30px 56px -16px rgba(12, 0, 4, 0.6),
+    0 0 0 1px rgba(120, 20, 45, 0.18),
+    0 0 40px rgba(255, 107, 121, 0.18);
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #f1dfe4;
+  border-bottom: 1px solid rgba(120, 20, 45, 0.08);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ef6a5e;
+
+    &:nth-child(2) {
+      background: #f4bf4f;
+    }
+
+    &:nth-child(3) {
+      background: #61c454;
+    }
+  }
+}
+
+.address {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: #6d4a55;
+  background: rgba(255, 255, 255, 0.75);
+
+  svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 18px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: #2f7a3e;
+  background: #dcf1dd;
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.title {
+  margin-top: 10px;
+  font-size: 21px;
+  font-weight: 500;
+  color: #3b0c1a;
+}
+
+.subtitle {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #3b0c1a;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(120, 20, 45, 0.08);
+  font-size: 13px;
+}
+
+.position {
+  color: #6d4a55;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.name {
+  color: #3b0c1a;
+}
+
+// Trilho claro com o preenchimento proporcional à nota
+.bar {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  background: #f2dde3;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #c4203f 0%, #e8566e 100%);
+    transform: scaleX(var(--fill));
+    transform-origin: left;
+  }
+}
+
+.grade {
+  font-weight: 500;
+  color: #3b0c1a;
+}

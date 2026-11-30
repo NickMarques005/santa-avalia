@@ -51,6 +51,9 @@ export function useResourceImport({ kind, owner, existingNames = [], existingDis
   const [preview, setPreview] = useState<Preview | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [isReading, setIsReading] = useState(false);
+  // Fica após um erro de leitura para o card do arquivo mostrar o que falhou
+  const [pickedFile, setPickedFile] = useState<{ name: string; size: number } | null>(null);
+  const [readProgress, setReadProgress] = useState(0);
   const [outcome, setOutcome] = useState<ImportOutcome | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -67,15 +70,20 @@ export function useResourceImport({ kind, owner, existingNames = [], existingDis
     setFileError(null);
     setOutcome(null);
     setSubmitError(null);
+    setPickedFile(null);
+    setReadProgress(0);
   };
 
   const loadFile = async (picked: File) => {
     reset();
     setIsReading(true);
     setFileName(picked.name);
+    setPickedFile({ name: picked.name, size: picked.size });
+    // leitura dos bytes vai até 90%; o resto é a análise das linhas
+    const onProgress = (percent: number) => setReadProgress(Math.round(percent * 0.9));
     try {
       if (kind === "projects") {
-        const parsed = await readCsvFile(picked, PROJECT_IMPORT_COLUMNS);
+        const parsed = await readCsvFile(picked, PROJECT_IMPORT_COLUMNS, onProgress);
         setFile(parsed);
         setPreview({
           kind,
@@ -86,10 +94,11 @@ export function useResourceImport({ kind, owner, existingNames = [], existingDis
           }),
         });
       } else {
-        const parsed = await readCsvFile(picked, DISCIPLINE_IMPORT_COLUMNS);
+        const parsed = await readCsvFile(picked, DISCIPLINE_IMPORT_COLUMNS, onProgress);
         setFile(parsed);
         setPreview({ kind, data: prepareDisciplineImport(parsed.records, existingNames) });
       }
+      setReadProgress(100);
     } catch (err) {
       setFileName(null);
       setFileError(err instanceof CsvImportError ? err.message : "Não foi possível ler o arquivo.");
@@ -170,6 +179,8 @@ export function useResourceImport({ kind, owner, existingNames = [], existingDis
     fileWarnings: file?.fileWarnings ?? [],
     fileError,
     isReading,
+    pickedFile,
+    readProgress,
     preview,
     issues,
     readyCount,

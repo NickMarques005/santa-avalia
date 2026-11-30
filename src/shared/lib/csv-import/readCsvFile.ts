@@ -64,12 +64,30 @@ export function parseCsvText<K extends string>(text: string, columns: readonly I
   return { headers, records, fileWarnings };
 }
 
-export async function readCsvFile<K extends string>(file: File, columns: readonly ImportColumn<K>[]) {
+/** Lê os bytes reportando o andamento (0–100) quando pedido. */
+const readBytes = (file: File, onProgress?: (percent: number) => void) =>
+  !onProgress
+    ? file.arrayBuffer()
+    : new Promise<ArrayBuffer>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onprogress = (event) => {
+          if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
+        };
+        reader.onload = () => resolve(reader.result as ArrayBuffer);
+        reader.onerror = () => reject(new CsvImportError("Não foi possível ler o arquivo."));
+        reader.readAsArrayBuffer(file);
+      });
+
+export async function readCsvFile<K extends string>(
+  file: File,
+  columns: readonly ImportColumn<K>[],
+  onProgress?: (percent: number) => void,
+) {
   if (!/\.csv$/i.test(file.name)) {
     throw new CsvImportError("Envie um arquivo .csv (no Excel: Salvar como → CSV).");
   }
   if (file.size > CSV_MAX_BYTES) throw new CsvImportError("O arquivo passa de 1 MB.");
-  return parseCsvText(decodeCsvBytes(await file.arrayBuffer()), columns);
+  return parseCsvText(decodeCsvBytes(await readBytes(file, onProgress)), columns);
 }
 
 /** Célula com várias entradas ("Matemática | Física"). */

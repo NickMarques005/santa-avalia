@@ -50,5 +50,5 @@ export const useInternalNavigation = <
     return fallback;
   }
 
-  return ctx as InternalNavigationApi<ViewType, Meta>;
+  return ctx as unknown as InternalNavigationApi<ViewType, Meta>;
 };

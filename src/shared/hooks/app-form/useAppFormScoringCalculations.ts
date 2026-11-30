@@ -380,10 +380,11 @@ export const useAppFormScoringCalculations = ({
   ]);
 
   /**
-   * Valida se nota está abaixo da média
+   * Valida se nota está abaixo da média. `finalScoreOverride` = nota que vale de fato quando não é a calculada
+   * (ex.: a digitada pelo avaliador no modo manual); ausente = nota calculada pelo scoring.
    */
   const validateAverageScore = useCallback(
-    (): AverageScoreValidation => {
+    (finalScoreOverride?: number): AverageScoreValidation => {
       const averageScore = formSettings.evaluation.setAverageScore
         ? formSettings.evaluation.averageScore
         : undefined;
@@ -396,8 +397,7 @@ export const useAppFormScoringCalculations = ({
         };
       }
 
-      const scoreResult = calculateFormScore();
-      const totalScore = scoreResult.finalScore;
+      const totalScore = finalScoreOverride ?? calculateFormScore().finalScore;
 
       const isBelowAverage = totalScore < averageScore;
       const requiresJustification =
@@ -409,6 +409,8 @@ export const useAppFormScoringCalculations = ({
         isBelowAverage,
         requiresJustification,
         difference: Math.round(difference * 100) / 100,
+        finalScore: totalScore,
+        averageScore,
       };
     },
     [formSettings, calculateFormScore],

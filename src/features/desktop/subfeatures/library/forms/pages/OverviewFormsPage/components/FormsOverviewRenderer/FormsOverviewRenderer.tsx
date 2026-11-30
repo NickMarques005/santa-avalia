@@ -8,6 +8,8 @@ import type { FormOverviewItem } from "@/features/form/types/form.item.types";
 import type { RenderViewType } from "@/shared/types/controls/view.types";
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import FormsOverviewTable from "../FormsOverviewTable";
+import type { FormsOverviewSelection } from "../FormsOverviewTableColumns";
+import SelectableWrapper from "@/shared/components/controls/toggle/selectable/SelectableWrapper";
 
 interface FormsOverviewRendererProps {
   view: RenderViewType;
@@ -21,6 +23,8 @@ interface FormsOverviewRendererProps {
   loadMore?: () => void;
   hasMore?: boolean;
   isLoadingMore?: boolean;
+  // Modo de seleção em lote (ex.: desarquivar vários) — ausente = sem checkbox
+  selection?: FormsOverviewSelection;
 }
 
 // Alterna entre grade (BaseGrid + FormOverviewGridCard) e lista (MuiBaseTable
@@ -38,6 +42,7 @@ const FormsOverviewRenderer: React.FC<FormsOverviewRendererProps> = ({
   loadMore,
   hasMore = false,
   isLoadingMore = false,
+  selection,
 }) => {
   // Avatares de quem está editando agora — só a grade mostra (no cover do card).
   const presence = useFormsPresence(view === "list" ? [] : items.map((item) => item.id));
@@ -55,6 +60,7 @@ const FormsOverviewRenderer: React.FC<FormsOverviewRendererProps> = ({
         hasMore={hasMore}
         isLoadingMore={isLoadingMore}
         loadMore={loadMore}
+        selection={selection}
       />
     );
   }
@@ -70,15 +76,34 @@ const FormsOverviewRenderer: React.FC<FormsOverviewRendererProps> = ({
   return (
     <BaseGrid<FormOverviewItem>
       items={items}
-      renderCard={(item) => (
-        <FormOverviewGridCard
-          item={item}
-          presence={presence[item.id]}
-          onOpen={onOpen}
-          actions={getActionsFor(item)}
-          onSelectAction={(value) => onSelectAction(value, item)}
-        />
-      )}
+      renderCard={(item) => {
+        const card = (
+          <FormOverviewGridCard
+            item={item}
+            presence={presence[item.id]}
+            onOpen={onOpen}
+            actions={getActionsFor(item)}
+            onSelectAction={(value) => onSelectAction(value, item)}
+          />
+        );
+        if (!selection) return card;
+
+        const disabledReason = selection.getDisabledReason(item);
+        return (
+          <SelectableWrapper
+            selected={selection.selectedIds.has(item.id)}
+            onToggle={() => selection.onToggle(item.id)}
+            ariaLabel={
+              disabledReason ? `${item.title} não pode ser selecionado: ${disabledReason}` : `Selecionar ${item.title}`
+            }
+            disabled={!!disabledReason}
+            disabledReason={disabledReason}
+            alwaysVisible
+          >
+            {card}
+          </SelectableWrapper>
+        );
+      }}
       isEmpty={items.length === 0}
       reloadLoading={reloadLoading}
       initialLoading={initialLoading}
@@ -86,7 +111,6 @@ const FormsOverviewRenderer: React.FC<FormsOverviewRendererProps> = ({
       hasMore={hasMore}
       isLoadingMore={isLoadingMore}
       minCardWidth={280}
-      maxColumns={4}
       gap={16}
       cardAspectRatio="auto"
       emptyComponent={

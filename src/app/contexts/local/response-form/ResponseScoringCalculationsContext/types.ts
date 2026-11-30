@@ -29,5 +29,5 @@ export interface ResponseScoringCalculationsContextValue {
   getSectionScore: (sectionId: string) => SectionScoreResult | null;
 
   // Validações
-  validateAverageScore: () => AverageScoreValidation;
+  validateAverageScore: (finalScoreOverride?: number) => AverageScoreValidation;
 }

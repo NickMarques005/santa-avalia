@@ -15,6 +15,10 @@ import { useResponseFormCleaning } from "../ResponseFormCleaningContext";
 import { useResponseFormValidation } from "../ResponseFormValidationContext";
 import { useSubmitConfirmation } from "../SubmitConfirmationContext";
 import { useResponseFormResult } from "../ResponseFormResultContext";
+import type { AverageScoreValidation } from "@/features/form/types/form-scoring-response.types";
+import type { JustificationScore } from "./types";
+
+const NO_JUSTIFICATION: AverageScoreValidation = { isBelowAverage: false, requiresJustification: false, difference: 0 };
 
 export const SubmitWithScoringProvider: React.FC<SubmitWithScoringProviderProps> = ({
     formId,
@@ -59,7 +63,7 @@ export const SubmitWithScoringProvider: React.FC<SubmitWithScoringProviderProps>
     const { scoringData } = useResponseScoringData();
     const { handleClearAll } = useResponseFormCleaning();
     const { validateResponses } = useResponseFormValidation();
-    const { openConfirmation } = useSubmitConfirmation();
+    const { isEnabled: isConfirmationEnabled, openConfirmation } = useSubmitConfirmation();
 
     // currentScore é o FormScoreResult calculado em tempo real — fonte de verdade do score
     const { validateAverageScore, currentScore } = useResponseScoringCalculations();
@@ -67,11 +71,22 @@ export const SubmitWithScoringProvider: React.FC<SubmitWithScoringProviderProps>
     // Nullable — não existe fora do contexto de preview
     const resultContext = useResponseFormResult();
 
-    const handleStartFormSubmission = useCallback(async () => {
-        const result = await validateResponses();
-        if (!result.isValid) return;
-        openConfirmation();
-    }, [validateResponses, openConfirmation]);
+    // Média x nota que vale de fato: a calculada, a digitada (manual) ou nenhuma. Sem nota não há o que justificar —
+    // no modo manual a checagem só roda depois do painel de conclusão validar a nota.
+    const [justificationScore, setJustificationScore] = useState<JustificationScore | null>(null);
+    const validateAverageForGrade = useCallback((): AverageScoreValidation => {
+        const finalGrade = gradeMode === "manual" ? getFinalGrade() : undefined;
+        const validation =
+            gradeMode === "none" || (gradeMode === "manual" && finalGrade === undefined)
+                ? NO_JUSTIFICATION
+                : validateAverageScore(finalGrade);
+        setJustificationScore(
+            validation.finalScore !== undefined && validation.averageScore !== undefined
+                ? { finalScore: validation.finalScore, averageScore: validation.averageScore }
+                : null,
+        );
+        return validation;
+    }, [gradeMode, getFinalGrade, validateAverageScore]);
 
     const handleSubmitSuccess = useCallback(
         ({ responses: submittedResponses, scoringData: submittedScoringData }: OnSubmitResponseFormSuccessParams) => {
@@ -98,7 +113,7 @@ export const SubmitWithScoringProvider: React.FC<SubmitWithScoringProviderProps>
         responses,
         scoringData,
         isPreview,
-        validateAverageScore,
+        validateAverageScore: validateAverageForGrade,
         getFinalGrade,
         submitOverride: onSubmit,
         onSuccess: handleSubmitSuccess,
@@ -125,6 +140,14 @@ export const SubmitWithScoringProvider: React.FC<SubmitWithScoringProviderProps>
         await executeSubmit(generalCommentEnabled ? generalComment.trim() : undefined);
     }, [executeSubmit, showFormSubmitLoading, generalCommentEnabled, generalComment]);
 
+    // Form sem "confirmar antes de enviar": não há painel para abrir, então segue direto para o envio.
+    const handleStartFormSubmission = useCallback(async () => {
+        const result = await validateResponses();
+        if (!result.isValid) return;
+        if (isConfirmationEnabled) return openConfirmation();
+        if (!(await checkScoring())) await submitWithoutJustification();
+    }, [validateResponses, isConfirmationEnabled, openConfirmation, checkScoring, submitWithoutJustification]);
+
     const submitWithJustification = useCallback(
         async (justification: string) => {
             showFormSubmitLoading("Enviando formulário", true);
@@ -143,6 +166,7 @@ export const SubmitWithScoringProvider: React.FC<SubmitWithScoringProviderProps>
             isSubmitSuccess,
             requiresJustification,
             scoreResult: currentScore ?? null,  // Resultado da pontuação final calculada
+            justificationScore,
             gradeMode,
             maxScore,
             manualFinalGrade,
@@ -164,6 +188,7 @@ export const SubmitWithScoringProvider: React.FC<SubmitWithScoringProviderProps>
             isSubmitSuccess,
             requiresJustification,
             currentScore,
+            justificationScore,
             gradeMode,
             maxScore,
             manualFinalGrade,

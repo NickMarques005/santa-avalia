@@ -9,18 +9,22 @@
   position: relative;
   height: 156px;
   flex-shrink: 0;
-  // Fundo enquanto a ilustração não existe (e por trás dela).
   background:
     radial-gradient(90% 120% at 15% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 55%),
     linear-gradient(135deg, #b91c3a 0%, #8f1f4d 60%, #5b1a4a 100%);
 }
 
 .bannerImage {
+  // Ilustração apoiada na base do header, centralizada.
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  left: 50%;
+  bottom: 0;
+  width: 70%;
+  max-height: calc(100% - 12px);
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
   user-select: none;
 }
 
@@ -80,6 +84,19 @@
   font-weight: 600;
   color: #15803d;
   background: #ecfdf3;
+}
+
+.statusCancelled {
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
+.reason {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: inherit;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
 }
 
 .title {

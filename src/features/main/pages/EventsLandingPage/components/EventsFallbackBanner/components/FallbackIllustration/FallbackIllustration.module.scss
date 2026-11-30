@@ -1,0 +1,135 @@
+// A imagem (1221×901) é cortada na base: o bloco encosta no fundo do banner e cresce só para cima.
+.illustration {
+  --fi-icon-size: 60px;
+  --fi-icon-glyph: 26px;
+
+  position: relative;
+  width: min(100%, 500px);
+  margin-inline: auto;
+  line-height: 0;
+}
+
+.image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+// Sombra de contato sob o mascote: elipse escura e difusa na base.
+.shadow {
+  position: absolute;
+  z-index: 0;
+  left: 8%;
+  bottom: -14px;
+  width: 62%;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(110, 14, 34, 0.32) 0%, rgba(110, 14, 34, 0.12) 45%, transparent 72%);
+  filter: blur(6px);
+}
+
+.glassIcon {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--fi-icon-size);
+  height: var(--fi-icon-size);
+  border-radius: 18px;
+  color: var(--fb-icon, #7c1d2e);
+  font-size: var(--fi-icon-glyph);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 236, 240, 0.38));
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 14px 32px rgba(150, 30, 55, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  animation: float 6s ease-in-out infinite alternate;
+
+  svg {
+    width: 1em;
+    height: 1em;
+  }
+}
+
+.slot-left {
+  top: 16%;
+  left: 0;
+}
+
+.slot-top {
+  top: 0;
+  left: 60%;
+  animation-delay: -2s;
+}
+
+.slot-right {
+  bottom: 20%;
+  right: 0;
+  animation-delay: -4s;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0) rotate(-2deg);
+  }
+  to {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glassIcon {
+    animation: none;
+  }
+}
+
+@include is-tablet-large-down {
+  .illustration {
+    --fi-icon-size: 50px;
+    --fi-icon-glyph: 22px;
+  }
+
+  .glassIcon {
+    border-radius: 15px;
+  }
+}
+
+@include is-tablet-down {
+  .illustration {
+    width: min(100%, 380px);
+  }
+}
+
+@include is-mobile-large-down {
+  .illustration {
+    --fi-icon-size: 44px;
+    --fi-icon-glyph: 19px;
+
+    width: min(100%, 300px);
+  }
+
+  .glassIcon {
+    border-radius: 13px;
+  }
+
+  .shadow {
+    height: 30px;
+    bottom: -10px;
+  }
+}
+
+// Telas estreitas: dois ícones bastam, o do topo disputaria espaço com o texto.
+@include is-mobile-down {
+  .illustration {
+    width: min(100%, 260px);
+  }
+
+  .slot-top {
+    display: none;
+  }
+}

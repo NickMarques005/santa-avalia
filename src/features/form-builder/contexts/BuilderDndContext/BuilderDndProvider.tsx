@@ -127,7 +127,7 @@ const BuilderDndProvider: React.FC<BuilderDndProviderProps> = ({
   );
 
   // TRANSITION para operações não-urgentes
-  const [isPending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
 
   // SENSORS
 

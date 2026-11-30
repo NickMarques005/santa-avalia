@@ -9,7 +9,6 @@ import UserNavigationContainer from "../../UserNavigationContainer";
 import GlobalSearchButton from "@/features/search/components/GlobalSearchButton";
 import WrapperLogoApp from "../../../primitives/logo/WrapperLogoApp";
 import { adminHeaderToggleItems } from "@/shared/constants/controls/toggle/admin-header.toggles";
-import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import { LuMenu } from "react-icons/lu";
 import useFloatingObstacle from "@/shared/hooks/ui/drag/useFloatingObstacle";
 
@@ -21,7 +20,6 @@ const MobileAdminHeader: React.FC<MobileAdminHeaderProps> = ({
   headerBadges,
 }) => {
   const headerSizes = useHeaderComponentSize("mobile");
-  const { navigateToMainRoot } = useMainNavigation();
 
   // Widgets flutuantes (DraggableFloating) desviam deste elemento.
   const obstacleRef = useFloatingObstacle();
@@ -47,7 +45,6 @@ const MobileAdminHeader: React.FC<MobileAdminHeaderProps> = ({
               />
             </button>
             <WrapperLogoApp
-              navigateTo={navigateToMainRoot}
               variant={"filled-admin"}
               showLabel={false}
               size={headerSizes.logo}

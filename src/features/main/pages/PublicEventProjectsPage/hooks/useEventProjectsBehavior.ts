@@ -1,3 +1,4 @@
+import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 import { useCallback, useEffect, useRef } from "react";
 import { usePublicEventProjects } from "@/features/projects/services/public";
 import type { PublicProjectItem } from "@/features/projects/types/project.public.types";
@@ -7,7 +8,7 @@ import { numberParam } from "@/shared/lib/params/search-params.serializers";
 import { MAIN_LAYOUT_SCROLL_ID } from "@/shared/constants/layout/scroll.constants";
 import { getPublicErrorKind } from "@/shared/utils/server/publicRequestError";
 
-export const PROJECTS_PER_PAGE = 12;
+export const PROJECTS_PER_PAGE = GRID_PAGE_SIZE;
 
 const pageParam = numberParam(1);
 

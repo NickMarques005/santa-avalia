@@ -40,20 +40,22 @@ const BuilderMainMenuProvider: React.FC<BuilderMainMenuProviderProps> = ({ child
     const { openFormPreviewInNewTab } = useFormBuilderNavigation();
     const { openScoringManagementPanel, openWeightsOverviewPanel } = useBuilderScoring();
 
+    // Form do evento arquiva/exclui pela rota do evento (mesma permissão de editá-lo: canManageResources)
+    const eventFormEventId = currentForm?.type === "event" ? (currentForm.eventId ?? null) : null;
+
     // Lógica de Remoção
-    const { executeFormRemoval, cancelFormRemoval } = useFormRemovalHandling();
+    const { executeFormRemoval, cancelFormRemoval } = useFormRemovalHandling(eventFormEventId);
 
     const { openConfirmRemovalModal, isModalOpen: isRemovalModalOpen } = useFormRemovalModalBehavior({
         formId: currentForm?.id,
         formTitle: currentForm?.title,
+        isEventForm: !!eventFormEventId,
         onConfirmRemoval: executeFormRemoval,
         onCancelRemoval: cancelFormRemoval,
     });
 
-    // Lógica de Arquivamento — só faz sentido pra forms `type:"single"`
-    // (form de projeto não tem "dono" individual pra arquivar sozinho, ver
-    // formBuilderActionDropdown.options.ts)
-    const { executeFormArchival, cancelFormArchival } = useFormArchiveHandling();
+    // Lógica de Arquivamento
+    const { executeFormArchival, cancelFormArchival } = useFormArchiveHandling(eventFormEventId);
 
     const { openConfirmArchivalModal, isModalOpen: isArchivalModalOpen } = useFormArchiveModalBehavior({
         formId: currentForm?.id,

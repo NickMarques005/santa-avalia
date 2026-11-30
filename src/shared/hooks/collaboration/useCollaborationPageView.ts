@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useSocket } from "@/app/contexts/global/app/realtime/SocketContext";
 import { useCollaboration } from "./useCollaboration";
 import type { CollaborationActor } from "@/shared/types/collaboration/collaboration.types";
 
@@ -31,12 +32,27 @@ export function useCollaborationPageView(
     string
   >(eventId, domain);
 
+  const { socket } = useSocket();
+
+  // Reanuncia quando o socket fica pronto, reconecta (o servidor limpa a presença na desconexão) ou a
+  // colaboração é ligada — announceStart muda junto com socket/enabled. O anúncio vai um tick depois
+  // para sair após o subscribeEvent do provider do evento (effects do pai rodam depois dos do filho);
+  // o servidor só aceita anúncios de quem já entrou na room.
   useEffect(() => {
     if (!eventId) return;
-    announceStart(PAGE_VIEW_TARGET_TYPE, PAGE_VIEW_OBJECT_ID);
-    return () => announceStop(PAGE_VIEW_OBJECT_ID);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [eventId]);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const announce = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => announceStart(PAGE_VIEW_TARGET_TYPE, PAGE_VIEW_OBJECT_ID), 0);
+    };
+    announce();
+    socket?.on("connect", announce);
+    return () => {
+      clearTimeout(timer);
+      socket?.off("connect", announce);
+      announceStop(PAGE_VIEW_OBJECT_ID);
+    };
+  }, [eventId, socket, announceStart, announceStop]);
 
   return { otherActiveActors, isSelfActive };
 }

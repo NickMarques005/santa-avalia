@@ -1,1 +1,0 @@
-export { default as baseModalStyles } from "./_modalBaseStyles.module.scss";

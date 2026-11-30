@@ -84,6 +84,9 @@ const LiveEvaluationBannerCard: React.FC<LiveEvaluationBannerCardProps> = ({
         ? formatEndsIn(item.endsAt, now)
         : null;
   const hasEvaluations = item.total > 0;
+  // Mesma regra do live: não compareceu/não avaliado é finalizada sem nota e conta no progresso.
+  const withoutGrade = item.segments.closedWithoutGrade;
+  const resolvedCount = item.completedCount + withoutGrade;
 
   return (
     <div className={`${styles.card} ${hasEvaluations ? "" : styles.noRing}`}>
@@ -110,7 +113,7 @@ const LiveEvaluationBannerCard: React.FC<LiveEvaluationBannerCardProps> = ({
             <div
               className={styles.bar}
               role="img"
-              aria-label={`${item.completedCount} de ${item.total} avaliações concluídas`}
+              aria-label={`${resolvedCount} de ${item.total} avaliações finalizadas`}
             >
               {SEGMENTS.map(({ key, label, className }) => {
                 const count = item.segments[key];
@@ -125,7 +128,8 @@ const LiveEvaluationBannerCard: React.FC<LiveEvaluationBannerCardProps> = ({
               })}
             </div>
             <span className={styles.subtitle}>
-              {item.completedCount} de {item.total} concluídas
+              {resolvedCount} de {item.total} finalizadas
+              {withoutGrade > 0 && ` · ${withoutGrade} sem nota`}
             </span>
           </>
         )}

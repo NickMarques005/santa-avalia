@@ -1,5 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 import type { AcademicEvent } from "@/features/events/types/event.types";
+import { findItemInQueryCache } from "@/resources/api/helper/findItemInQueryCache";
 
 /**
  * Procura **sincronamente** um AcademicEvent em cache do react-query.
@@ -17,71 +18,9 @@ export function findEventInQueryCacheSync(
 ): AcademicEvent | undefined {
   if (!id) return undefined;
 
-  // getQueriesData exige um filtro object (v4+). Usamos queryKey com exact: false para prefix matching.
-  const entries = queryClient.getQueriesData({
-    queryKey: keyPrefix,
-    exact: false,
-  }) as Array<[readonly unknown[], unknown]>;
-
-  for (const [key, data] of entries) {
-    if (!Array.isArray(key)) continue;
-    if (!data) continue;
-
-    try {
-      const maybe: any = data;
-
-      // infiniteQuery shape: { pages: [{ data: T[] , ...meta}, ...] }
-      if (maybe && Array.isArray(maybe.pages)) {
-        for (const page of maybe.pages) {
-          if (!page) continue;
-          const items = Array.isArray(page.data) ? page.data : [];
-          for (const item of items) {
-            const maybeId =
-              (item && (item.id)) ??
-              null;
-            if (maybeId != null && String(maybeId) === String(id))
-              return item as AcademicEvent;
-          }
-        }
-      }
-      // paginated single-page shape: { data: T[] }
-      else if (maybe && Array.isArray(maybe.data)) {
-        for (const item of maybe.data) {
-          const maybeId =
-            (item && (item.id)) ??
-            null;
-          if (maybeId != null && String(maybeId) === String(id))
-            return item as AcademicEvent;
-        }
-      }
-      // fallback: raw array
-      else if (Array.isArray(maybe)) {
-        for (const item of maybe) {
-          const maybeId =
-            (item && (item.id)) ??
-            null;
-          if (maybeId != null && String(maybeId) === String(id))
-            return item as AcademicEvent;
-        }
-      }
-      // fallback: single object
-      else {
-        const item = maybe;
-        const maybeId =
-          (item && (item.id)) ??
-          null;
-        if (maybeId != null && String(maybeId) === String(id))
-          return item as AcademicEvent;
-      }
-    } catch (err) {
-      if (process.env.NODE_ENV !== "production") {
-        console.warn(
-          "findEventInQueryCacheSync: erro ao processar cache entry",
-          { key, err }
-        );
-      }
-    }
-  }
-
-  return undefined;
+  return findItemInQueryCache<AcademicEvent>({
+    queryClient,
+    keyPrefix,
+    match: (event) => event.id != null && String(event.id) === String(id),
+  });
 }

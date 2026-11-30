@@ -1,5 +1,7 @@
 import React from "react";
-import { LuPlus, LuList, LuGrid2X2, LuUsers } from "react-icons/lu";
+import { LuPlus, LuList, LuGrid2X2, LuUsers, LuArchiveRestore, LuTrash2 } from "react-icons/lu";
+import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
+import SelectionModeBar, { type SelectionModeControls } from "@/shared/components/composition/action-bar/SelectionModeBar";
 import BaseToolbar from "@/shared/components/composition/toolbar/BaseToolbar";
 import ToolbarRow from "@/shared/components/composition/toolbar/ToolbarRow";
 import ToolbarGroup from "@/shared/components/composition/toolbar/ToolbarGroup";
@@ -58,6 +60,10 @@ interface OverviewFormControlsProps {
   sorterControls: FilterControls<FormOverviewSortValue>;
   viewToggleControls: ViewToggleControls<RenderViewType>;
   onCreateForm?: () => void;
+  // Modo "desarquivar vários" — ausente = sem o botão (nenhum arquivado seu na aba)
+  restoreMode?: SelectionModeControls;
+  // Caminho da lixeira da biblioteca (forms individuais do usuário)
+  binPath?: string;
 }
 
 const OverviewFormControls: React.FC<OverviewFormControlsProps> = ({
@@ -73,10 +79,49 @@ const OverviewFormControls: React.FC<OverviewFormControlsProps> = ({
   sorterControls,
   viewToggleControls,
   onCreateForm,
+  restoreMode,
+  binPath,
 }) => {
   const { isMobileLargeDown } = useResponsive();
   const filterSheet = useSimpleToggle(false);
   const showEditingNow = tab !== "public" && Boolean(onEditingNowChange);
+
+  const restoreButton = restoreMode && !restoreMode.isActive && (
+    <Button
+      variant="outline"
+      scheme="neutral"
+      size="md"
+      leftIcon={LuArchiveRestore}
+      iconOnly={isMobileLargeDown}
+      aria-label="Desarquivar vários"
+      onClick={restoreMode.onEnter}
+    >
+      {isMobileLargeDown ? undefined : "Desarquivar vários"}
+    </Button>
+  );
+
+  const binLink = binPath && (
+    <ButtonLink to={binPath} variant="outline" scheme="neutral" size="md" leftIcon={LuTrash2} iconOnly={isMobileLargeDown} aria-label="Lixeira">
+      {isMobileLargeDown ? undefined : "Lixeira"}
+    </ButtonLink>
+  );
+
+  const restoreBar = restoreMode?.isActive && (
+    <ToolbarRow>
+      <SelectionModeBar
+        actionVerb="desarquivar"
+        actionLabel="Desarquivar"
+        actionIcon={LuArchiveRestore}
+        singularLabel="formulário"
+        pluralLabel="formulários"
+        selectedCount={restoreMode.selectedCount}
+        selectableCount={restoreMode.selectableCount}
+        isRunning={restoreMode.isRunning}
+        onConfirm={restoreMode.onConfirm}
+        onCancel={restoreMode.onCancel}
+      />
+    </ToolbarRow>
+  );
 
   const viewToggle = (
     <ToggleGroup
@@ -122,7 +167,11 @@ const OverviewFormControls: React.FC<OverviewFormControlsProps> = ({
 
         <ToolbarRow spacingContent>
           <FilterSheetTrigger onOpen={filterSheet.open} activeCount={activeFilterCount} />
-          {viewToggle}
+          <ToolbarGroup>
+            {restoreButton}
+            {binLink}
+            {viewToggle}
+          </ToolbarGroup>
         </ToolbarRow>
 
         <ToolbarRow>
@@ -139,6 +188,8 @@ const OverviewFormControls: React.FC<OverviewFormControlsProps> = ({
         </ToolbarRow>
 
         {typeAndStatusRows}
+
+        {restoreBar}
 
         <FilterSheet
           subject="Formulários"
@@ -207,6 +258,8 @@ const OverviewFormControls: React.FC<OverviewFormControlsProps> = ({
         </ToolbarGroup>
 
         <ToolbarGroup wrap>
+          {restoreButton}
+          {binLink}
           {viewToggle}
           <VerticalDivider />
           <Button
@@ -222,6 +275,8 @@ const OverviewFormControls: React.FC<OverviewFormControlsProps> = ({
       </ToolbarRow>
 
       {typeAndStatusRows}
+
+      {restoreBar}
     </BaseToolbar>
   );
 };

@@ -19,7 +19,7 @@ export const useSettingOptionValues = (option: SettingOption, disabled: boolean)
   const { getFormSetting, updateFormSetting } = useBuilderSettings();
 
   const value = getFormSetting(option.settingKey);
-  const metaValue: number | undefined = option.metaSettingKey ? getFormSetting(option.metaSettingKey) : undefined;
+  const metaValue: number | undefined = option.metaSettingKey ? (getFormSetting(option.metaSettingKey) as number | undefined) : undefined;
 
   const dynamicMax: number | undefined = option.metaMaxSettingKey
     ? Number(getFormSetting(option.metaMaxSettingKey)) || DEFAULT_FORM_MAX_SCORE

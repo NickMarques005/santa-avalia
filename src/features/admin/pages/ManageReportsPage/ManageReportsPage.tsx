@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { LuCircleCheck, LuFileText, LuTrash2, LuTriangleAlert, LuUnlink } from "react-icons/lu";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
-import AdminManageHeader from "@/features/admin/components/AdminManageHeader";
+import ManageHeader from "@/shared/components/composition/header/ManageHeader";
 import AdminReportsViewRenderer from "@/features/admin/components/AdminReportsViewRenderer";
 import { useAdminReportSelection } from "@/features/admin/hooks/useAdminReportSelection";
 import { useAdminReportCardActions } from "@/features/admin/hooks/useAdminReportCardActions";
@@ -90,7 +90,7 @@ const ManageReportsPage: React.FC = () => {
     <>
       <ScreenFrame withBody={false}>
         <div className={styles.reportsContainer}>
-          <AdminManageHeader
+          <ManageHeader
             title="Gerenciar Relatórios"
             subtitle="Acompanhe, baixe e organize os relatórios gerados na plataforma"
             icon={LuFileText}

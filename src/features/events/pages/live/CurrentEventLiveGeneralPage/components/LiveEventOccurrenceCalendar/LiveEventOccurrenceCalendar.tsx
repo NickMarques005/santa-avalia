@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { parseISO, startOfMonth } from "date-fns";
+import { format, parseISO, startOfMonth } from "date-fns";
 import type { EventPeriod, Occurrence } from "@/shared/types/features/period/period.types";
 import BasePopover from "@/shared/components/overlay/popover/BasePopover";
 import DefaultBottomSheet from "@/shared/components/overlay/bottom-sheet/DefaultBottomSheet";
@@ -115,6 +115,15 @@ const LiveEventOccurrenceCalendar: React.FC<LiveEventOccurrenceCalendarProps> = 
         .map((day) => ({ key: day.key, sessions: sessionsByDay.get(day.key) ?? EMPTY_SESSIONS })),
     [weeks, sessionsByDay],
   );
+
+  // Mês vazio na agenda: aponta o mês com sessão mais próximo (o seguinte antes do anterior).
+  const monthKey = format(month, "yyyy-MM");
+  const jumpMonthKey = useMemo(() => {
+    if (!isAgendaMode || agendaDays.length > 0) return null;
+    const keys = occurrences.filter(isActiveOccurrence).map((o) => sessionDayKey(o.startsAt, timezone).slice(0, 7));
+    const next = keys.filter((key) => key > monthKey).sort()[0];
+    return next ?? keys.filter((key) => key < monthKey).sort().at(-1) ?? null;
+  }, [isAgendaMode, agendaDays.length, occurrences, timezone, monthKey]);
 
   const { active, openNow, scheduleOpen, scheduleClose, cancelClose, close } = useHoverCardController();
 
@@ -236,6 +245,19 @@ const LiveEventOccurrenceCalendar: React.FC<LiveEventOccurrenceCalendarProps> = 
       {isAgendaMode ? (
         <CalendarAgendaList
           days={agendaDays}
+          monthLabel={formatMonthTitle(month).toLowerCase()}
+          jumpTarget={
+            jumpMonthKey
+              ? {
+                  direction: jumpMonthKey > monthKey ? "next" : "prev",
+                  monthLabel: formatMonthTitle(parseISO(`${jumpMonthKey}-01`)).toLowerCase(),
+                  onJump: () => {
+                    close();
+                    setMonth(startOfMonth(parseISO(`${jumpMonthKey}-01`)));
+                  },
+                }
+              : null
+          }
           timezone={timezone}
           activeId={activeId}
           onPreview={handlePreview}

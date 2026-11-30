@@ -26,7 +26,7 @@ export function buildEvaluationBoardRows(
   let currentSection: LiveBoardSection | null = null;
 
   for (const group of groups) {
-    // "Sem sessão" já se identifica pelo título do próprio cabeçalho — não ganha rótulo de seção.
+    // "Horário livre" já se identifica pelo título do próprio cabeçalho — não ganha rótulo de seção.
     if (group.section !== currentSection) {
       currentSection = group.section;
       if (group.section !== "unassigned") {

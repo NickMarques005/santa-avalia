@@ -8,6 +8,7 @@ import { useUser } from "@/app/contexts/global/user/UserContext";
 import EmptyMyEventsFallback from "../EmptyMyEventsFallback";
 import SkeletonMyEventGridCard from "@/shared/components/feedback/skeleton/card/event/SkeletonMyEventGridCard";
 
+// altura mínima/estimativa da linha; cards com mais conteúdo esticam a linha
 const EVENT_CARD_HEIGHT = 300;
 
 const MyEventsGrid: React.FC<MyEventsGridProps> = ({

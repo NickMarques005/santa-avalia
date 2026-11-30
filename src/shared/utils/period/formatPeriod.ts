@@ -193,7 +193,7 @@ export function countOccurrencesForPeriod(
   period?: EventPeriod | null,
   opts?: { maxDaysLimit?: number; maxSample?: number },
 ): PeriodCountResult {
-  if (!period) return { count: 0, isTruncated: false, occurrencesSample: [] };
+  if (!period?.startDate) return { count: 0, isTruncated: false, occurrencesSample: [] };
   const maxDaysLimit = opts?.maxDaysLimit ?? 365;
   const maxSample = opts?.maxSample ?? 12;
 

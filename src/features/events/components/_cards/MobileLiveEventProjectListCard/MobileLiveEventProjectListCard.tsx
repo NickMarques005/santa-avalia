@@ -18,7 +18,8 @@ const MobileLiveEventProjectListCard: React.FC<MobileLiveEventProjectListCardPro
   // null = quem consulta não gerencia nem avalia o projeto: o andamento não é exibido.
   const stateConfig = project.evaluationState ? LIVE_PROJECT_STATE_CONFIG[project.evaluationState] : null;
   const stateColor = stateConfig?.color ?? "#9ca3af";
-  const hasEvaluations = project.totalEvaluations > 0;
+  // Aberto e ninguém pegou: ainda não há avaliação para contar.
+  const hasEvaluations = project.totalEvaluations > 0 && project.evaluationState !== "open";
   const progress = hasEvaluations ? (project.completedEvaluations / project.totalEvaluations) * 100 : 0;
 
   return (

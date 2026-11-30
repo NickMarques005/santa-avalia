@@ -5,6 +5,11 @@ import type { PaginatedResult } from "@/shared/types/api/pagination.types";
 import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
 import type { EventFormSortValue, EventFormStatusFilterValue } from "@/features/events/pages/edit/EditEventResourcesPages/EditFormResourcePage/types.ts/event-form.types";
 
+// Total de forms em atenção do evento (independe dos filtros)
+export interface EventFormsMeta {
+  counts?: { attention: number };
+}
+
 export interface UseListEventFormsParams {
   eventId: string | null;
   page?: number;
@@ -16,6 +21,8 @@ export interface UseListEventFormsParams {
   // projeto via FormAssignment) — backend ignora paginação normal quando
   // presente, ver progress/RDN-3D-linked-resources-compact-endpoints.md §2.
   ids?: string[];
+  // "Em atenção" — filtro real do backend (publicado sem seção, rascunho sem projeto)
+  needsAttention?: boolean;
   enabled?: boolean;
 }
 
@@ -30,8 +37,9 @@ export function useListEventForms({
   status,
   sort,
   ids,
+  needsAttention,
   enabled = true,
-}: UseListEventFormsParams): UseQueryResult<PaginatedResult<EditFormItem>, Error> {
+}: UseListEventFormsParams): UseQueryResult<PaginatedResult<EditFormItem, EventFormsMeta>, Error> {
   const idsKey = ids && ids.length > 0 ? [...ids].sort().join(",") : null;
 
   const key = [
@@ -45,13 +53,14 @@ export function useListEventForms({
       status: status ?? null,
       sort: sort ?? null,
       ids: idsKey,
+      needsAttention: needsAttention ?? null,
     },
   ] as const;
 
-  return useQuery<PaginatedResult<EditFormItem>, Error>({
+  return useQuery<PaginatedResult<EditFormItem, EventFormsMeta>, Error>({
     queryKey: key,
     queryFn: () =>
-      fetchPagination<EditFormItem>({
+      fetchPagination<EditFormItem, EventFormsMeta>({
         endpoint: FORM_ENDPOINTS.LIST(eventId ?? ""),
         query: {
           page,
@@ -60,6 +69,7 @@ export function useListEventForms({
           status: status && status !== "all" ? status : undefined,
           sort,
           ids: idsKey || undefined,
+          needsAttention: needsAttention || undefined,
         },
       }),
     placeholderData: keepPreviousData,

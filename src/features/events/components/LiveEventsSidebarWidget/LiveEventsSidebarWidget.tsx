@@ -4,6 +4,7 @@ import { motion, useReducedMotion, Variants } from "framer-motion";
 import { LuChevronUp, LuChevronDown, LuCalendar } from "react-icons/lu";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import { useLiveEvents } from "@/app/contexts/global/app/event/LiveEventsContext";
+import { useLocalStorage } from "@/app/contexts/global/storage/LocalStorageContext";
 import { useGenericToggle } from "@/shared/hooks/toggle/useGenericToggle";
 import BackgroundSideRays from "@/shared/components/primitives/background/BackgroundSideRays";
 import { LiveEventsSidebarWidgetProps } from "./types";
@@ -74,7 +75,10 @@ const LiveEventsSidebarWidget: React.FC<LiveEventsSidebarWidgetProps> = ({
     false,
     "live-events-sidebar-widget",
   );
-  const [isContentCollapsed, setIsContentCollapsed] = React.useState(false);
+  const { getItem, setItem, keys } = useLocalStorage();
+  const [isContentCollapsed, setIsContentCollapsed] = React.useState(
+    () => getItem<boolean>(keys.LIVE_EVENTS_WIDGET_COLLAPSED) === true,
+  );
   const reduceMotion = useReducedMotion();
 
   if (isLoading || liveEvents.length === 0) return null;
@@ -203,7 +207,8 @@ const LiveEventsSidebarWidget: React.FC<LiveEventsSidebarWidgetProps> = ({
             className={styles.collapseToggle}
             onClick={(e) => {
               e.stopPropagation();
-              setIsContentCollapsed((prev) => !prev);
+              setIsContentCollapsed(!isContentCollapsed);
+              setItem(keys.LIVE_EVENTS_WIDGET_COLLAPSED, !isContentCollapsed);
             }}
             aria-label={
               isContentCollapsed ? "Expandir detalhes" : "Recolher detalhes"

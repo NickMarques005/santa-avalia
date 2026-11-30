@@ -2,7 +2,6 @@ import React from "react";
 import WrapperLogoApp from "../../../primitives/logo/WrapperLogoApp";
 import styles from "./MainHeader.module.scss";
 import { MainHeaderProps } from "./types";
-import { useMainNavigation } from "@/shared/hooks/navigation/nav-types/useMainNavigation";
 import {
   MainHeaderOptionKey,
   mainHeaderOptions,
@@ -40,7 +39,6 @@ const MainHeader: React.FC<MainHeaderProps> = ({
   headerBadges,
   variant = "default",
 }) => {
-  const { navigateToMainRoot } = useMainNavigation();
   const { isTabletSmallDown, isTabletDown } = useResponsive();
 
   const headerSizes = useHeaderComponentSize("main");
@@ -79,7 +77,6 @@ const MainHeader: React.FC<MainHeaderProps> = ({
               )}
 
               <WrapperLogoApp
-                navigateTo={navigateToMainRoot}
                 variant={"default"}
                 size={headerSizes.logo}
                 showLabel={!isTabletDown}

@@ -66,4 +66,7 @@ export interface AverageScoreValidation {
   isBelowAverage: boolean;
   requiresJustification: boolean;
   difference: number; // Diferença em relação à média
+  // Nota comparada e a média (para o painel de justificativa); ausentes quando não há média/nota.
+  finalScore?: number;
+  averageScore?: number;
 }

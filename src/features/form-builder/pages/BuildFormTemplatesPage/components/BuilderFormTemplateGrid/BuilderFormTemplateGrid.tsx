@@ -1,6 +1,5 @@
 import React from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import SkeletonFormTemplateGridCard from "@/shared/components/feedback/skeleton/card/form/SkeletonFormTemplateGridCard";
 import styles from "./BuilderFormTemplateGrid.module.scss";
 import FormTemplateGridCard from "@/features/form/components/_cards/FormTemplateGridCard";
@@ -32,21 +31,13 @@ const BuilderFormTemplateGrid: React.FC<BuilderFormTemplateGridProps> = ({
       loadMore={onLoadMore}
       hasMore={hasMore}
       isLoadingMore={isLoadingMore}
-      paginatedSkeletonItem={<SkeletonFormTemplateGridCard />}
+      skeletonCard={<SkeletonFormTemplateGridCard />}
       paginatedSkeletonRows={1}
       initialLoading={initialLoading}
       wrapperClassName={styles.wrapper}
       className={styles.grid}
       minCardWidth={280}
       gap={20}
-      initialLoadingComponent={
-        <SkeletonCardGrid
-          gridGap={20}
-          cardMinWidth={280}
-          SkeletonRenderer={<SkeletonFormTemplateGridCard />}
-          gridClassName={styles.grid}
-        />
-      }
     />
   );
 };

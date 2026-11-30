@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import WrapperLogoApp from "../../../primitives/logo/WrapperLogoApp";
@@ -15,6 +15,20 @@ import AuthNavigationContainer from "../../AuthNavigationContainer";
 import { defaultGhostHeaderToggleItems } from "@/shared/constants/controls/toggle/default-header.toggles";
 import { LuMenu } from "react-icons/lu";
 import useFloatingObstacle from "@/shared/hooks/ui/drag/useFloatingObstacle";
+import { useScrollPast } from "@/shared/hooks/ui/scroll/useScrollPath";
+
+// Mesmo fundo do MainPageHeader desktop: escuro + blur ao rolar.
+const BG_TRANSPARENT = {
+  backgroundColor: "rgba(0, 0, 0, 0)",
+  backdropFilter: "blur(0px)",
+  boxShadow: "0 1px 0 rgba(0,0,0,0)",
+};
+
+const BG_SCROLLED = {
+  backgroundColor: "rgba(40, 22, 32, 0.88)",
+  backdropFilter: "blur(14px)",
+  boxShadow: "0 1px 0 rgba(255,255,255,0.07)",
+};
 
 const containerVariants: Variants = {
   initial: {
@@ -49,40 +63,16 @@ const MobileMainPageHeader: React.FC<MobileMainPageHeaderProps> = ({
   onMenuToggle,
   menuToggleKey = "menu",
   leadingActions,
+  scrollContainerRef,
 }) => {
   const { isMobileDown } = useResponsive();
   const { user, isVisible, handleInteraction, headerRef } = useMainPageHeader();
   const headerSizes = useHeaderComponentSize("mobile");
-  const [bgVisible, setBgVisible] = useState(false);
-  const tickingRef = useRef(false);
+  const bgVisible = useScrollPast(80, scrollContainerRef);
 
   // Deriva o toggle do menu do mapa
   const menuToggle = togglesState?.[menuToggleKey];
   const authToggle = togglesState?.["auth"];
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const threshold = Math.round(window.innerHeight * 0.15);
-    const onScroll = () => {
-      if (tickingRef.current) return;
-      tickingRef.current = true;
-      window.requestAnimationFrame(() => {
-        const y = window.scrollY || window.pageYOffset || 0;
-        setBgVisible(y > threshold);
-        tickingRef.current = false;
-      });
-    };
-    const initY = typeof window !== "undefined" ? window.scrollY || 0 : 0;
-    setBgVisible(initY > threshold);
-    window.addEventListener("scroll", onScroll, {
-      passive: true,
-    });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
 
   // Widgets flutuantes (DraggableFloating) desviam deste elemento.
   const obstacleRef = useFloatingObstacle();
@@ -107,18 +97,8 @@ const MobileMainPageHeader: React.FC<MobileMainPageHeaderProps> = ({
             <motion.div
               className={styles.headerBg}
               aria-hidden
-              animate={{
-                background: bgVisible
-                  ? "linear-gradient(180deg, rgba(38, 22, 31, 1) 60%, rgba(48, 27, 36, 0.8) 100%)"
-                  : "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%)",
-                boxShadow: bgVisible
-                  ? "0 6px 22px rgba(0,0,0,0.22)"
-                  : "0 6px 12px rgba(11,15,20,0.03)",
-              }}
-              transition={{
-                duration: 0.8,
-                ease: [0.22, 0.9, 0.3, 1],
-              }}
+              animate={bgVisible ? BG_SCROLLED : BG_TRANSPARENT}
+              transition={{ duration: 0.75, ease: [0.22, 0.9, 0.3, 1] }}
             />
 
             <div className={styles.inner}>

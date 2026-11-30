@@ -98,6 +98,25 @@
   }
 }
 
+.success {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #14532d;
+
+  .iconWrap {
+    background-color: #dcfce7;
+    color: #16a34a;
+  }
+
+  .title {
+    color: #166534;
+  }
+
+  .description {
+    color: #15803d;
+  }
+}
+
 .compact {
   padding: 0.625rem 0.75rem;
   font-size: $font-size-sm;

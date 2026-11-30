@@ -10,6 +10,7 @@ import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
 import { useCreatePresentation } from "@/features/presentations/services/presentation.api";
 import { presentationPath } from "@/features/presentations/constants/presentationPaths";
+import { useKickoffPopupStore } from "@/app/stores/kickoff-popup/kickoffPopup.store";
 import PresentationInfoFields from "@/features/presentations/components/PresentationInfoFields/PresentationInfoFields";
 import {
   EMPTY_PRESENTATION_INFO,
@@ -26,7 +27,8 @@ interface CreatePresentationFloatingPanelProps {
 const CreatePresentationFloatingPanel: React.FC<CreatePresentationFloatingPanelProps> = ({ isOpen, onClose }) => {
   const [values, setValues] = useState(EMPTY_PRESENTATION_INFO);
   const createMutation = useCreatePresentation();
-  const { success, error } = useRequestToast();
+  const { error } = useRequestToast();
+  const showKickoff = useKickoffPopupStore((s) => s.show);
   const { navigateTo } = useNavigationHelper();
 
   const close = () => {
@@ -39,9 +41,18 @@ const CreatePresentationFloatingPanel: React.FC<CreatePresentationFloatingPanelP
     if (invalid) return error(invalid);
     try {
       const response = await createMutation.mutateAsync(toPresentationInfoPayload(values));
-      success("Agora adicione os projetos e vincule os formulários.", "Apresentação criada");
       close();
-      if (response.data) navigateTo(presentationPath(response.data.id));
+      const created = response.data;
+      if (created) {
+        showKickoff({
+          kind: "presentation",
+          mode: "created",
+          id: created.id,
+          name: created.name,
+          imageUrl: created.image?.url,
+        });
+        navigateTo(presentationPath(created.id));
+      }
     } catch (e) {
       error(e instanceof Error && e.message ? e.message : "Não foi possível criar a apresentação.");
     }

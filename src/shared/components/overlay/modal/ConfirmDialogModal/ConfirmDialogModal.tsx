@@ -3,7 +3,7 @@ import React from "react";
 import { FiX } from "react-icons/fi";
 import BaseModal from "../BaseModal/BaseModal";
 import { ConfirmDialogModalProps, IconProps } from "./types";
-import modalStyles from "@shared-styles/components/modal/_modalBaseStyles.module.scss";
+import modalStyles from "./ModalBase.module.scss";
 import clsx from "clsx";
 
 const ConfirmDialogModal: React.FC<ConfirmDialogModalProps> = ({

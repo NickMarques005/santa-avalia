@@ -22,7 +22,7 @@ const EditEventSessionsPageHeader: React.FC<EditEventSessionsPageHeaderProps> = 
     <EventPermissionGate require="canManageSessions">
       <Button
         variant="filled"
-        scheme="primary"
+        scheme="white"
         leftIcon={LuCalendarCog}
         onClick={onOpenSchedule}
       >

@@ -34,7 +34,7 @@ export function resolveSessionDisplayFields(
     description: ownDescription || meta?.description?.trim() || undefined,
     location:
       ownLocation || meta?.location?.trim() || period?.meta?.defaultLocation?.trim() || undefined,
-    isVirtual: session.isVirtual ?? meta?.isVirtual,
+    isVirtual: session.isVirtual ?? meta?.isVirtual ?? undefined,
     titleInherited: !ownTitle,
     descriptionInherited: !ownDescription,
     locationInherited: !ownLocation,

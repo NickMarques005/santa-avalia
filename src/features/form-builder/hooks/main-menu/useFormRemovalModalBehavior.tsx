@@ -5,6 +5,8 @@ import { LuTrash2 } from "react-icons/lu";
 type UseFormRemovalModalBehaviorArgs = {
   formId?: string;
   formTitle?: string;
+  // Form do evento: a confirmação avisa que os vínculos com projetos são desfeitos
+  isEventForm?: boolean;
   onConfirmRemoval: (formId: string) => void | Promise<void>;
   onCancelRemoval?: () => void;
 };
@@ -12,6 +14,7 @@ type UseFormRemovalModalBehaviorArgs = {
 export const useFormRemovalModalBehavior = ({
   formId,
   formTitle,
+  isEventForm = false,
   onConfirmRemoval,
   onCancelRemoval,
 }: UseFormRemovalModalBehaviorArgs) => {
@@ -36,7 +39,9 @@ export const useFormRemovalModalBehavior = ({
       type: "CONFIRM_DIALOG",
       props: {
         titleMessage: "Mover para a lixeira?",
-        description: `Tem certeza que deseja mover "${displayTitle}" para a lixeira? Esta ação pode ser desfeita posteriormente.`,
+        description: isEventForm
+          ? `Tem certeza que deseja mover "${displayTitle}" para a lixeira? Ele sai do evento e os vínculos com projetos são desfeitos; fica 30 dias na lixeira e pode ser restaurado como rascunho. Não é possível se já houver avaliação iniciada ou projeto publicado usando o formulário.`
+          : `Tem certeza que deseja mover "${displayTitle}" para a lixeira? Ele fica 30 dias na lixeira e pode ser restaurado como rascunho.`,
         cancelText: "Cancelar",
         confirmText: "Mover para lixeira",
         icon: <LuTrash2 />,
@@ -72,7 +77,7 @@ export const useFormRemovalModalBehavior = ({
     });
 
     modalIdRef.current = id;
-  }, [formId, formTitle, openModal, closeModal, updateModal, onConfirmRemoval, onCancelRemoval]);
+  }, [formId, formTitle, isEventForm, openModal, closeModal, updateModal, onConfirmRemoval, onCancelRemoval]);
 
   // Cleanup: fecha modal se componente desmontar
   useEffect(() => {

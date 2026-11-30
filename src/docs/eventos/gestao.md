@@ -27,7 +27,7 @@ Ao publicar, o evento fica **Agendado**, início e encerramento passam a ser aut
 
 Volta o evento a **Rascunho** e cancela o início e o encerramento automáticos, sem mudar dados nem acessos. Libera o que a publicação trava, como o cálculo da nota e o modo de sessões.
 
-- Só é possível **antes de o evento começar**. Em andamento, é preciso encerrar ou cancelar; encerrado ou cancelado não volta a rascunho.
+- Só é possível **antes de o evento começar**. Em andamento, é preciso encerrar ou cancelar; encerrado não volta a rascunho; cancelado volta retirando o cancelamento (abaixo).
 - Havendo avaliações iniciadas ou concluídas, organizadores e administradores podem despublicar mesmo assim, como override de emergência registrado nas atividades.
 
 ## Ciclo de vida manual
@@ -37,7 +37,8 @@ Volta o evento a **Rascunho** e cancela o início e o encerramento automáticos,
 | **Iniciar agora** | Agendado | Começa antes do previsto; as avaliações já podem ser iniciadas e os membros são avisados |
 | **Estender prazo** | Agendado ou Em andamento | Novo término, até 30 dias de uma vez. Exige motivo, vale para todos e fica no histórico |
 | **Encerrar evento** | Em andamento | Encerra antes do previsto. Veja [Encerramento](/documentacao/eventos/encerramento) |
-| **Cancelar evento** | Agendado ou Em andamento | Exige motivo (3 a 500 caracteres), cancela o agendamento e avisa os membros; avaliações em aberto viram não avaliadas |
+| **Cancelar evento** | Agendado ou Em andamento | Exige motivo (3 a 500 caracteres), cancela o agendamento e avisa os membros; avaliações em aberto viram não avaliadas e o acompanhamento ao vivo fecha para todos |
+| **Retirar cancelamento** | Cancelado | Volta a **Rascunho** com tudo o que existia antes de começar (projetos, formulários, vínculos, sessões, membros e convites). Apaga as avaliações, com respostas e anexos, e os resultados; elas são criadas de novo no próximo início. Depois é só ajustar o período e publicar |
 
 ## Membros e endereço
 

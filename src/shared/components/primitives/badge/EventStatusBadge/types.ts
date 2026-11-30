@@ -1,3 +1,4 @@
+import type { IconType } from "react-icons";
 import { EventStatus } from "@/features/events/types/event.structure.types";
 export interface EventStatusBadgeProps {
   status: EventStatus;
@@ -12,7 +13,7 @@ export interface EventStatusBadgeProps {
 }
 export interface CompleteEventStatusConfig {
   label: string;
-  icon: ReactNode;
+  icon: IconType;
   variant: string;
   color: string;
 }

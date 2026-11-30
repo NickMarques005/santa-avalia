@@ -1,3 +1,4 @@
+import type { IconType } from "react-icons";
 import { ActionDropdownOption } from "../../../shared/types/components/dropdown.types";
 import { FormContent } from "../../form/types/form-content.types";
 import { FormSection } from "../../form/types/form.types";
@@ -49,7 +50,7 @@ export type ClipboardItemType = "section" | "content";
 export interface ClipboardMenuAction {
   id: ClipboardMenuActionType;
   label: string;
-  icon?: ReactNode;
+  icon?: IconType;
   shortcut?: string;
   disabled?: boolean;
   hidden?: boolean;

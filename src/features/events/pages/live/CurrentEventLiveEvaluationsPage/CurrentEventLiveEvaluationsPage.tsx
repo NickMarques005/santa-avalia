@@ -5,6 +5,7 @@ import SectionGrid from "@/shared/components/composition/grid/SectionGrid";
 import SectionGridItem from "@/shared/components/composition/grid/SectionGridItem";
 import SectionSidebar from "@/shared/components/composition/section/SectionSidebar";
 import CurrentSessionEvaluationBanner from "./components/CurrentSessionEvaluationBanner";
+import MyLiveEvaluationsBanner from "@/features/events/components/MyLiveEvaluationsBanner";
 import EventLiveEvaluationControls from "./components/EventLiveEvaluationControls";
 import EvaluationsBoard from "./components/EvaluationsBoard";
 import EvaluationsSummaryCard from "./components/EvaluationsSummaryCard";
@@ -21,6 +22,7 @@ import {
 } from "@/features/events/hooks/live";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { computeLiveSessionOverview } from "@/features/events/helpers/live/computeLiveSessionOverview";
+import { resolveLiveUrlTargets, type ResolvedLiveUrlTargets } from "@/features/events/helpers/live/liveUrlTargets";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { TbClipboardCheck } from "react-icons/tb";
 import { LuLink } from "react-icons/lu";
@@ -34,13 +36,69 @@ import { buildCurrentEventLivePath } from "@/shared/constants/paths/app/event/cu
 import { useGetOpenAssignments } from "@/features/evaluations/services/useGetOpenAssignments.api";
 import type { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
 
+// Lista vazia: com sessão/projeto na URL o texto fala deles pelo nome (e de "suas" avaliações para quem não gerencia —
+// o backend só devolve as próprias); senão, o genérico.
+function describeEmptyEvaluations(
+  urlTargets: ResolvedLiveUrlTargets,
+  hasOtherFilters: boolean,
+  canViewAll: boolean,
+  isFilterActive: boolean,
+) {
+  const { hasSessions, hasProjects, missingSessions, missingProjects, sessionList, projectList, isPluralSessions, isPluralProjects } = urlTargets;
+  const sessions = `${isPluralSessions ? "sessões" : "sessão"} ${sessionList}`;
+  const yours = canViewAll ? "" : " para você";
+  const othersSuffix = " corresponde à busca ou aos outros filtros.";
+
+  if (missingProjects)
+    return {
+      title: isPluralProjects ? "Projetos não encontrados" : "Projeto não encontrado",
+      description: "O projeto do link não participa mais deste evento — pode ter sido removido ou despublicado.",
+    };
+  if (missingSessions)
+    return {
+      title: isPluralSessions ? "Sessões não encontradas" : "Sessão não encontrada",
+      description: "A sessão do link não existe mais neste evento.",
+    };
+  if (hasSessions && hasProjects)
+    return {
+      title: "Nenhuma avaliação nesse recorte",
+      description: hasOtherFilters
+        ? `Nenhuma avaliação de ${projectList} ${isPluralSessions ? "nas" : "na"} ${sessions}${othersSuffix}`
+        : `${projectList} não ${isPluralProjects ? "têm" : "tem"} avaliações${yours} ${isPluralSessions ? "nas" : "na"} ${sessions}.`,
+    };
+  if (hasSessions)
+    return {
+      title: isPluralSessions ? "Nenhuma avaliação nestas sessões" : "Nenhuma avaliação nesta sessão",
+      description: hasOtherFilters
+        ? `Nenhuma avaliação ${isPluralSessions ? "das" : "da"} ${sessions}${othersSuffix}`
+        : canViewAll
+          ? `Ainda não há vínculos de avaliação ${isPluralSessions ? "nas" : "na"} ${sessions}.`
+          : `Você não tem avaliações ${isPluralSessions ? "nas" : "na"} ${sessions}.`,
+    };
+  if (hasProjects)
+    return {
+      title: isPluralProjects ? "Nenhuma avaliação destes projetos" : "Nenhuma avaliação deste projeto",
+      description: hasOtherFilters
+        ? `Nenhuma avaliação de ${projectList}${othersSuffix}`
+        : canViewAll
+          ? `${projectList} ainda não ${isPluralProjects ? "têm" : "tem"} vínculos de avaliação.`
+          : `Você não avalia ${projectList}.`,
+    };
+  return {
+    title: "Nenhuma avaliação encontrada",
+    description: isFilterActive
+      ? "Nenhuma avaliação corresponde à busca ou aos filtros aplicados."
+      : "Quando houver vínculos de avaliação no evento, eles aparecem aqui.",
+  };
+}
+
 const CurrentEventLiveEvaluationsPage: React.FC = () => {
   const { event } = useCurrentEventLive();
   const { user } = useUser();
   // Banner, resumo e sessões da lateral olham o evento INTEIRO (sem busca/filtro/paginação) — não podem encolher
   // enquanto o usuário filtra a lista. A lista em si (EvaluationsBoard) tem a sua própria consulta, paginada.
   const { groups, dashboard, isLoading } = useLiveEventEvaluationGroups(event?.id);
-  const { nextOccurrence, isLoading: isSessionLoading } = useLiveCurrentSession(event?.id);
+  const { nextOccurrence, freeSession, isLoading: isSessionLoading } = useLiveCurrentSession(event?.id);
   const { activities, isLoading: isActivitiesLoading } = useLiveEventActivities(event?.id, {
     scope: "evaluation",
     limit: 5,
@@ -62,12 +120,13 @@ const CurrentEventLiveEvaluationsPage: React.FC = () => {
   const board = useLiveEvaluations(event?.id, controls.queryParams);
 
   // ?projectId= mudou: volta aos padrões (com o filtro, sessão e projeto já abrem sozinhos).
-  const { projectId, evaluationId } = controls;
-  const focused = !!projectId || !!evaluationId;
+  const { projectIds, evaluationId } = controls;
+  const projectKey = projectIds.join(",");
+  const focused = !!projectKey || !!evaluationId;
   const { setAll: resetExpansion } = expansion;
   useEffect(() => {
-    if (projectId || evaluationId) resetExpansion(null);
-  }, [projectId, evaluationId, resetExpansion]);
+    if (projectKey || evaluationId) resetExpansion(null);
+  }, [projectKey, evaluationId, resetExpansion]);
 
   // Sessões podem se sobrepor: um banner por sessão em andamento. Avaliadores
   // designados a QUALQUER vínculo da sessão, sem repetir — alimenta o AvatarGroup
@@ -91,16 +150,23 @@ const CurrentEventLiveEvaluationsPage: React.FC = () => {
     [groups],
   );
 
-  // O nome vem da própria lista filtrada (só tem esse projeto); até carregar, rótulo genérico.
-  const filteredProjectName = board.groups[0]?.projects[0]?.projectName;
-  const urlFilters = [
-    ...(projectId
-      ? [{ label: `Projeto: ${filteredProjectName ?? "filtrado"}`, onClear: () => controls.clearUrlFilter("projectId") }]
-      : []),
-    ...(evaluationId
-      ? [{ label: filteredProjectName ? `Avaliação de ${filteredProjectName}` : "Avaliação específica", onClear: () => controls.clearUrlFilter("evaluationId") }]
-      : []),
-  ];
+  const urlTargets = resolveLiveUrlTargets({
+    sessionIds: controls.sessionIds,
+    projectIds,
+    targets: board.targets,
+    isResolving: board.isLoading || board.isRefreshing,
+  });
+  // Avaliação única (link de atividade): o nome do projeto vem da própria lista, que só tem ela.
+  const evaluationProjectName = board.groups[0]?.projects[0]?.projectName;
+  const evaluationPill = evaluationId
+    ? {
+        id: "evaluation",
+        label: evaluationProjectName ? `Avaliação de ${evaluationProjectName}` : "Avaliação específica",
+        icon: <TbClipboardCheck size={14} />,
+        onCancel: controls.clearEvaluationId,
+      }
+    : undefined;
+  const empty = describeEmptyEvaluations(urlTargets, controls.hasOtherFilters, board.canViewAll, controls.isFilterActive);
 
   // Alerta de atenção do resumo = avaliações atrasadas do evento inteiro: zera os outros filtros (a lista precisa bater
   // com o número do alerta), aplica "Atrasadas" e leva o usuário até a lista.
@@ -166,6 +232,7 @@ const CurrentEventLiveEvaluationsPage: React.FC = () => {
                   key={session.occurrence.id}
                   session={session}
                   nextOccurrence={nextOccurrence}
+                  freeSession={freeSession}
                   evaluators={evaluators}
                   isLoading={false}
                 />
@@ -174,19 +241,23 @@ const CurrentEventLiveEvaluationsPage: React.FC = () => {
               <CurrentSessionEvaluationBanner
                 session={null}
                 nextOccurrence={nextOccurrence}
+                freeSession={null}
                 evaluators={[]}
                 isLoading={isSessionLoading}
               />
             )}
+
+            {canGrade && <MyLiveEvaluationsBanner eventId={event.id} showMyEvaluationsLink />}
 
             <div ref={listRef} className={styles.listSection}>
               <EventLiveEvaluationControls
                 searchControls={controls.searchControls}
                 statusFilterControls={controls.statusFilterControls}
                 disciplineFilterControls={controls.disciplineFilterControls}
-                sessionFilterControls={controls.sessionFilterControls}
+                sessionFilterControls={controls.sessionSheetControls}
+                targetPills={urlTargets.buildPills(controls.removeTarget)}
+                evaluationPill={evaluationPill}
                 facets={board.facets}
-                urlFilters={urlFilters}
                 isFilterActive={controls.isFilterActive}
                 onClearFilters={controls.resetFilters}
                 allExpanded={expansion.allExpanded}
@@ -205,7 +276,7 @@ const CurrentEventLiveEvaluationsPage: React.FC = () => {
                 isLoadingMore={board.isLoadingMore}
                 hasMore={board.hasMore}
                 onLoadMore={board.loadMore}
-                isFilterActive={controls.isFilterActive}
+                empty={empty}
               />
             </div>
           </div>

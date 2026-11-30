@@ -20,7 +20,7 @@ const PrintOptionsFloatingPanel: React.FC<PrintOptionsFloatingPanelProps> = ({
   const [localOptions, setLocalOptions] = useState<FormPrintOptions>(formOptions);
 
   const handleOptionChange = useCallback(
-    (key: keyof FormPrintOptions, value: any) => {
+    <K extends keyof FormPrintOptions>(key: K, value: FormPrintOptions[K]) => {
       const newOptions = { ...localOptions, [key]: value };
       setLocalOptions(newOptions);
       updateFormOptions({ [key]: value });

@@ -24,9 +24,11 @@ import EventMainTasksSection from "./components/EventMainTasksSection/EventMainT
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useGetEventProgress } from "@/features/events/services/useGetEventProgress.api";
 import clsx from "clsx";
+import EditEventPageSkeleton from "@/features/events/components/EditEventPageSkeleton";
 
 const EditEventTasksPageContent: React.FC<{ eventId: string | null }> = ({ eventId }) => {
-  const { data: progressData } = useGetEventProgress({ id: eventId });
+  const progressQuery = useGetEventProgress({ id: eventId });
+  const progressData = progressQuery.data;
   const { phases, progress } = useEventMainTasks(progressData?.data.taskStatuses ?? {});
 
   const {
@@ -86,6 +88,9 @@ const EditEventTasksPageContent: React.FC<{ eventId: string | null }> = ({ event
     priorityFilter !== "all" ||
     relatedTypeFilter !== "all" ||
     Boolean(debouncedSearch);
+
+  // As fases/progresso do topo vêm de /progress: sem ele a página montaria com 0%
+  if (progressQuery.isLoading) return <EditEventPageSkeleton />;
 
   return (
     <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>

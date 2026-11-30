@@ -52,17 +52,6 @@ export function buildNewFormCreationPayload(
         ...(showWeights != null && { showWeightsToEvaluator: showWeights }),
         ...(allowComment != null && { allowGeneralComment: allowComment }),
       },
-      submission: {
-        ...DEFAULT_FORM_SETTINGS.submission,
-        mode: values.submissionMode,
-        confirmationMessage:
-          globalSettings?.defaultConfirmationMessage ?? DEFAULT_FORM_SETTINGS.submission.confirmationMessage,
-      },
-      notifications: {
-        ...DEFAULT_FORM_SETTINGS.notifications,
-        notifyOnSubmission:
-          globalSettings?.defaultNotifyOnSubmission ?? DEFAULT_FORM_SETTINGS.notifications.notifyOnSubmission,
-      },
     },
   };
 }

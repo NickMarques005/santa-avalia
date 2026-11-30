@@ -424,10 +424,10 @@ export const sectionCollisionDetection = (
   // Mapeia headers com seus rects e ordena verticalmente
   const headersWithRect = sectionHeaderContainers
     .map((container) => {
-      const parsed = parseBuilderDragId(String(container.id))!;
+      const parsed = parseBuilderDragId(String(container.id));
       return {
         id: String(container.id),
-        sectionId: parsed.sectionId,
+        sectionId: parsed && "sectionId" in parsed ? parsed.sectionId : "",
         rect: container.rect.current as ClientRect | null,
         container,
       };

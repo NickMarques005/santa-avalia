@@ -1,4 +1,17 @@
-import type { QueryClient, QueryFilters } from "@tanstack/react-query";
+import type { QueryClient } from "@tanstack/react-query";
+
+type CachePage = { data?: unknown } | null | undefined;
+
+// Itens de uma entrada do cache: infinite ({ pages: [{ data: T[] }] }), paginada ({ data: T[] }), array cru ou um objeto só.
+const itemsOf = (data: unknown): unknown[] => {
+  if (Array.isArray(data)) return data;
+  const shape = data as { pages?: unknown; data?: unknown };
+  if (Array.isArray(shape.pages)) {
+    return (shape.pages as CachePage[]).flatMap((page) => (Array.isArray(page?.data) ? page.data : []));
+  }
+  if (Array.isArray(shape.data)) return shape.data;
+  return [data];
+};
 
 /**
  * Procura um item T no cache do react-query.
@@ -9,65 +22,18 @@ import type { QueryClient, QueryFilters } from "@tanstack/react-query";
  *
  * Retorna o primeiro item T encontrado ou undefined.
  */
-export async function findItemInQueryCache<T>(args: {
+export function findItemInQueryCache<T>(args: {
   queryClient: QueryClient;
   keyPrefix?: readonly unknown[]; // ex: ['events']
   match: (item: T) => boolean;
-}): Promise<T | undefined> {
+}): T | undefined {
   const { queryClient, keyPrefix, match } = args;
+  const entries = queryClient.getQueriesData(keyPrefix ? { queryKey: keyPrefix, exact: false } : {});
 
-  // QueryFilters generic - usar readonly unknown[] para compatibilidade com getQueriesData
-  const filters: QueryFilters<readonly unknown[]> = keyPrefix
-    ? { queryKey: keyPrefix, exact: false }
-    : ({} as QueryFilters<readonly unknown[]>);
-
-  // getQueriesData espera um filters (v4+) — retornará [queryKey, data][]
-  const all = queryClient.getQueriesData(filters) as Array<[readonly unknown[], unknown]>;
-
-  for (const [key, data] of all) {
-    // opcional: garantir que key seja array
-    if (!Array.isArray(key)) continue;
-
-    // Normalizar data — pode ser:
-    // - infinite query result: { pages: PaginatedResult<T>[] }
-    // - paginated result: { data: T[] }
-    // - ou até um array (não esperado aqui)
+  for (const [, data] of entries) {
     if (data == null) continue;
-
-    // Narrow at runtime and iterate safely
-    try {
-      // se for infinite query (has pages)
-      // nota: usamos (data as any) para acessar dinamicamente, mas validamos shape antes
-      const maybe = data as any;
-
-      if (maybe && Array.isArray(maybe.pages)) {
-        for (const page of maybe.pages) {
-          const items = (page && Array.isArray(page.data)) ? page.data : [];
-          for (const it of items) {
-            if (match(it as T)) return it as T;
-          }
-        }
-      } else if (maybe && Array.isArray(maybe.data)) {
-        // paginated result
-        for (const it of maybe.data) {
-          if (match(it as T)) return it as T;
-        }
-      } else if (Array.isArray(maybe)) {
-        // fallback: data is a raw array
-        for (const it of maybe) {
-          if (match(it as T)) return it as T;
-        }
-      } else {
-        // fallback: data may be a single object (T)
-        if (match(maybe as T)) return maybe as T;
-      }
-    } catch (err) {
-      // não queremos quebrar a busca se algum item for inesperado
-      // só log em dev
-      if (process.env.NODE_ENV !== "production") {
-        // eslint-disable-next-line no-console
-        console.warn("findItemInQueryCache: erro ao processar cache entry", { key, err });
-      }
+    for (const item of itemsOf(data)) {
+      if (item != null && match(item as T)) return item as T;
     }
   }
 

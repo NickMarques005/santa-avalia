@@ -15,6 +15,7 @@ import EventActivityControls from "./components/EventActivityControls";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
 import { LuInbox, LuSearchX } from "react-icons/lu";
 import clsx from "clsx";
+import EditEventPageSkeleton from "@/features/events/components/EditEventPageSkeleton";
 import { formatActivitySummary } from "./helpers/event-activity.helpers";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
@@ -42,6 +43,7 @@ const EditEventActivitiesPage: React.FC = () => {
     setSortOrder,
     scopeCounts,
     totalInTimeRange,
+    isStatsLoading,
     startDate,
     endDate,
     view,
@@ -116,6 +118,8 @@ const EditEventActivitiesPage: React.FC = () => {
     isRangeActive ||
     showUnreadOnly ||
     Boolean(debouncedSearch);
+
+  if (isStatsLoading) return <EditEventPageSkeleton />;
 
   return (
     <div className={clsx(pageStyles.content, pageStyles.maxWidthContainer)}>

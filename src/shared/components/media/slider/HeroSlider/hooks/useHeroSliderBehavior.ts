@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 
 const ANIMATION_DURATION = 520;
-const DEFAULT_INTERVAL = 7000;
+export const DEFAULT_AUTOPLAY_INTERVAL = 7000;
 
 export interface UseHeroSliderOptions {
   total: number;
@@ -20,7 +20,7 @@ export interface UseHeroSliderReturn {
 
 export function useHeroSliderBehavior({
   total,
-  autoPlayInterval = DEFAULT_INTERVAL,
+  autoPlayInterval = DEFAULT_AUTOPLAY_INTERVAL,
 }: UseHeroSliderOptions): UseHeroSliderReturn {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);

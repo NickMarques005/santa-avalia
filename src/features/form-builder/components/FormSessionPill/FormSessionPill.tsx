@@ -5,7 +5,7 @@ import { LuRotateCw, LuX } from "react-icons/lu";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
-import FormDocumentIcon from "@/shared/components/primitives/icon/FormDocumentIcon";
+import images from "@/shared/utils/ui/images/images";
 import type { AvatarGroupMember } from "@/shared/types/components/avatar.types";
 import type { FormSessionSaveState } from "@/features/form-builder/hooks/useOpenFormSession";
 import styles from "./FormSessionPill.module.scss";
@@ -23,6 +23,7 @@ interface FormSessionPillProps {
 }
 
 const AVATAR_SIZE = 24;
+const { generic_form_icon } = images.form_images.illustrations;
 
 /**
  * Pill do form aberto — só apresentação; regra em useOpenFormSession, arraste no DraggableFloating.
@@ -50,9 +51,7 @@ const FormSessionPill: React.FC<FormSessionPillProps> = ({
         title="Voltar ao formulário"
       />
 
-      <span className={styles.iconWrap} aria-hidden>
-        <FormDocumentIcon size={90} tilt={-8} />
-      </span>
+      <img className={styles.formIcon} src={generic_form_icon} alt="" aria-hidden />
 
       <div className={styles.content}>
         <div className={styles.texts}>

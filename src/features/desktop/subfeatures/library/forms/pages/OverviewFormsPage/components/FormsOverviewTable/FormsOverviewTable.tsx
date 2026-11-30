@@ -4,7 +4,7 @@ import MuiBaseTable from "@/shared/mui/components/table/MuiBaseTable";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { LuClipboardX, LuSearchX } from "react-icons/lu";
 import { FormOverviewItem, isProjectFormItem } from "@/features/form/types/form.item.types";
-import { getFormsOverviewColumns } from "../FormsOverviewTableColumns";
+import { getFormsOverviewColumns, type FormsOverviewSelection } from "../FormsOverviewTableColumns";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import styles from "./FormsOverviewTable.module.scss";
 
@@ -23,6 +23,8 @@ interface FormsOverviewTableProps {
   hasMore?: boolean;
   isLoadingMore?: boolean;
   loadMore?: () => void;
+  // Modo de seleção em lote (ex.: desarquivar vários)
+  selection?: FormsOverviewSelection;
 }
 
 const FormsOverviewTable: React.FC<FormsOverviewTableProps> = ({
@@ -36,6 +38,7 @@ const FormsOverviewTable: React.FC<FormsOverviewTableProps> = ({
   hasMore = false,
   isLoadingMore = false,
   loadMore,
+  selection,
 }) => {
   const [paginationModel, setPaginationModel] = useState<GridPaginationModel>({
     page: 0,
@@ -51,8 +54,8 @@ const FormsOverviewTable: React.FC<FormsOverviewTableProps> = ({
 
   const columns = useMemo(
     () =>
-      getFormsOverviewColumns({ getActionsFor, onSelectAction, includeEventColumn }),
-    [getActionsFor, onSelectAction, includeEventColumn],
+      getFormsOverviewColumns({ getActionsFor, onSelectAction, includeEventColumn, selection }),
+    [getActionsFor, onSelectAction, includeEventColumn, selection],
   );
 
   const rows = useMemo(() => {

@@ -1,4 +1,4 @@
-import { LuCircleCheck, LuCircleDashed, LuLoader, LuUserX } from "react-icons/lu";
+import { LuCircleCheck, LuCircleDashed, LuDoorOpen, LuLoader, LuUserX } from "react-icons/lu";
 import type { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
 import type { ViewToggleOption } from "@/shared/types/controls/view.types";
 import type {
@@ -34,6 +34,7 @@ export const LIVE_PROJECT_STATE_FILTER_VALUES = [
   "pending",
   "in_progress",
   "completed",
+  "open",
   "unassigned",
 ] as const satisfies readonly LiveProjectStateFilter[];
 
@@ -42,6 +43,7 @@ export const liveProjectStateFilterOptions: SelectDropdownOption<LiveProjectStat
   { value: "pending", label: "Pendente", icon: LuCircleDashed },
   { value: "in_progress", label: "Em andamento", icon: LuLoader },
   { value: "completed", label: "Concluído", icon: LuCircleCheck },
+  { value: "open", label: "Aberto", icon: LuDoorOpen },
   { value: "unassigned", label: "Sem avaliador", icon: LuUserX },
 ];
 
@@ -54,5 +56,6 @@ export const LIVE_PROJECT_STATE_CONFIG: Record<
   completed: { label: "Concluído", color: "#059669" },
   in_progress: { label: "Em andamento", color: "#2563eb" },
   pending: { label: "Pendente", color: "#d97706" },
+  open: { label: "Aberto · aguardando avaliador", color: "#2563eb" },
   unassigned: { label: "Sem avaliador", color: "#6b7280" },
 };

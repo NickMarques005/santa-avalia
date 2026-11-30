@@ -1535,11 +1535,3 @@ export const createContentSlice: StateCreator<
     return section?.content ?? [];
   },
 });
-
-// Reset do slice
-export const resetContentSlice = (
-  set: Parameters<StateCreator<FormBuilderStore>>[0]
-) => {
-  // Content está nas sections, então não há estado separado para resetar
-  // O reset acontece via resetSectionsSlice
-};

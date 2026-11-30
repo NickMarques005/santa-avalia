@@ -24,6 +24,7 @@
     align-items: center;
     gap: 10px;
     min-width: 0;
+    flex: 1 1 auto;
 }
 
 .titleInfoTrigger {
@@ -31,6 +32,8 @@
     align-items: center;
     gap: 10px;
     min-width: 0;
+    flex: 1 1 auto;
+    max-width: max-content;
     padding: 4px 6px;
     margin: -4px -6px;
     border: none;
@@ -118,6 +121,7 @@
     align-items: center;
     gap: 6px;
     flex-wrap: nowrap;
+    flex-shrink: 0;
 }
 
 .projectStrip {

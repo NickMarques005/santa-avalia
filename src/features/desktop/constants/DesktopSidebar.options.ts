@@ -65,9 +65,7 @@ export const desktopSidebarSettingsOptions: SidebarSettingsStructure[] = [{
     icon: TbBellFilled,
     iconActive: TbBellRingingFilled,
     key: "notifications"
-  }]
-}, {
-  items: [{
+  }, {
     label: "Configurações",
     path: `${CompleteSettingsPaths.ROOT}`,
     icon: RiSettingsFill

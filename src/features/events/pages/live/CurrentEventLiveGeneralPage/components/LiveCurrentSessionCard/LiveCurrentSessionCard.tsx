@@ -17,6 +17,8 @@ import HorizontalScrollSlider from "@/shared/components/media/slider/HorizontalS
 import LiveSessionHero from "../LiveSessionHero/LiveSessionHero";
 import LiveSessionProjectChip from "../LiveSessionProjectChip/LiveSessionProjectChip";
 import SessionIdleBanner from "../SessionIdleBanner/SessionIdleBanner";
+import { summarizeLiveWork } from "@/features/events/helpers/live/summarizeLiveWork";
+import { formatCount } from "@/shared/utils/string/pluralize";
 import styles from "./LiveCurrentSessionCard.module.scss";
 
 const MAX_UPCOMING_SESSIONS = 3;
@@ -24,6 +26,8 @@ const MAX_UPCOMING_SESSIONS = 3;
 interface LiveCurrentSessionCardProps {
   eventId: string;
   session: LiveSessionOverview | null;
+  // vínculos de horário livre — ocupam o corpo quando a sessão atual não tem projetos próprios
+  freeSession: LiveSessionOverview | null;
   // sessões do evento (sem o bucket "sem sessão"); alimentam o estado sem sessão ao vivo
   groups: OccurrenceEvaluationGroup[];
   isLoading: boolean;
@@ -32,12 +36,16 @@ interface LiveCurrentSessionCardProps {
 const LiveCurrentSessionCard: React.FC<LiveCurrentSessionCardProps> = ({
   eventId,
   session,
+  freeSession,
   groups,
   isLoading,
 }) => {
   const { event } = useCurrentEventLive();
-  const { navigateToEventLiveSub, navigateToEventEditSub } =
-    useEventNavigation();
+  const {
+    navigateToEventLiveSub,
+    navigateToEventEditSub,
+    navigateToEventLiveProjectDetail,
+  } = useEventNavigation();
 
   const renderIdleBody = () => {
     const now = new Date();
@@ -48,7 +56,9 @@ const LiveCurrentSessionCard: React.FC<LiveCurrentSessionCardProps> = ({
     const upcoming = (
       isRecap
         ? sessions
-            .filter((s) => s.status !== "cancelled" && s.status !== "superseded")
+            .filter(
+              (s) => s.status !== "cancelled" && s.status !== "superseded",
+            )
             .sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt))
         : getUpcomingSessions(sessions, now)
     ).slice(0, MAX_UPCOMING_SESSIONS);
@@ -88,8 +98,11 @@ const LiveCurrentSessionCard: React.FC<LiveCurrentSessionCardProps> = ({
                     {occurrence.meta?.title ?? "Sessão"}
                   </span>
                   <span className={styles.upcomingProjects}>
-                    {isRecap && overview
-                      ? `${overview.completedEvaluations}/${overview.totalEvaluations} avaliações`
+                    {/* Vincular avaliações a uma sessão é opcional: sem vínculo próprio, ela só aparece como concluída. */}
+                    {isRecap
+                      ? overview && overview.totalEvaluations > 0
+                        ? `${overview.completedEvaluations}/${overview.totalEvaluations} avaliações`
+                        : "Concluída"
                       : `${projectCount} ${projectCount === 1 ? "projeto" : "projetos"}`}
                   </span>
                 </li>
@@ -121,11 +134,8 @@ const LiveCurrentSessionCard: React.FC<LiveCurrentSessionCardProps> = ({
         nextSession={getUpcomingSessions(sessions, now)[0] ?? null}
         stats={{
           totalSessions: sessions.length,
-          completedEvaluations: groups.reduce(
-            (total, group) =>
-              total + computeLiveSessionOverview(group).completedEvaluations,
-            0,
-          ),
+          // Conta o evento todo: avaliações de horário livre não pertencem a nenhuma sessão.
+          completedEvaluations: event?.dashboard.completedCount ?? 0,
         }}
         canManageSessions={event?.permissions.canManageResources === true}
         timezone={event?.period?.timezone}
@@ -148,25 +158,90 @@ const LiveCurrentSessionCard: React.FC<LiveCurrentSessionCardProps> = ({
 
     if (!session) return renderIdleBody();
 
+    // Sessão sem projetos próprios: mostra os vínculos de horário livre (avaliáveis agora) e, sem eles, o evento
+    // inteiro — nunca "0/0".
+    if (session.projects.length === 0 && freeSession) {
+      return renderProjectsBody(
+        freeSession,
+        "Avaliações de horário livre",
+        "sem horário fixo",
+      );
+    }
+
+    if (session.projects.length === 0 && event) {
+      const { totalScheduledEvaluations, pendingProjectCount } = event.dashboard;
+      const { isAllResolved, resolvedCount } = summarizeLiveWork(event.dashboard);
+
+      return (
+        <div className={styles.body}>
+          <div className={styles.projectsBlock}>
+            <p className={styles.blockLabel}>Progresso do evento</p>
+            <p className={styles.eventSummary}>
+              {pendingProjectCount > 0
+                ? `Há ${formatCount(pendingProjectCount, "projeto", "projetos")} ainda sem avaliações ou com avaliação pendente.`
+                : isAllResolved
+                  ? "Todas as avaliações do evento foram encerradas."
+                  : "Esta sessão não tem avaliações próprias."}
+            </p>
+          </div>
+
+          <footer className={styles.footer}>
+            <span className={styles.footerSummary}>
+              <span className={styles.footerIcon} aria-hidden="true">
+                <TbClipboardCheck size={18} />
+              </span>
+              {resolvedCount}/{totalScheduledEvaluations} avaliações no evento
+            </span>
+            <button
+              type="button"
+              className={styles.footerLink}
+              onClick={() => navigateToEventLiveSub(eventId, "PROJECTS")}
+            >
+              Ver todos os projetos
+              <TbArrowRight size={16} aria-hidden="true" />
+            </button>
+          </footer>
+        </div>
+      );
+    }
+
+    return renderProjectsBody(
+      session,
+      "Projetos atribuídos a esta sessão",
+      "nesta sessão",
+    );
+  };
+
+  const renderProjectsBody = (
+    overview: LiveSessionOverview,
+    label: string,
+    scopeLabel: string,
+  ) => {
     const {
       projects,
       totalProjects,
       completedProjects,
       totalEvaluations,
       completedEvaluations,
-    } = session;
+    } = overview;
 
     return (
       <div className={styles.body}>
         <div className={styles.projectsBlock}>
-          <p className={styles.blockLabel}>Projetos atribuídos a esta sessão</p>
+          <p className={styles.blockLabel}>{label}</p>
           {projects.length > 0 ? (
-            <HorizontalScrollSlider>
+            <HorizontalScrollSlider scrollAmount="page">
               <ul className={styles.projectTrack}>
                 {projects.map((project) => (
                   <LiveSessionProjectChip
                     key={project.projectId}
                     project={project}
+                    onClick={() =>
+                      navigateToEventLiveProjectDetail(
+                        eventId,
+                        project.projectId,
+                      )
+                    }
                   />
                 ))}
               </ul>
@@ -185,7 +260,7 @@ const LiveCurrentSessionCard: React.FC<LiveCurrentSessionCardProps> = ({
             </span>
             {completedProjects} de {totalProjects}{" "}
             {totalProjects === 1 ? "projeto avaliado" : "projetos avaliados"}{" "}
-            nesta sessão
+            {scopeLabel}
           </span>
           <span className={styles.footerEvaluations}>
             {completedEvaluations}/{totalEvaluations} avaliações

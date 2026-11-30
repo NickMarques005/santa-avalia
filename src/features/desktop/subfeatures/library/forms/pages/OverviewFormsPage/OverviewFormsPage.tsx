@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useCallback, useMemo } from "react";
 import { Navigate } from "react-router-dom";
+import { useEligibleSelection, type SelectionEligibility } from "@/shared/hooks/ui/selection/useEligibleSelection";
+import { isProjectFormItem, type FormOverviewItem } from "@/features/form/types/form.item.types";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
-import { FORMS_DEFAULT_TAB, FORMS_TAB_EMPTY_DESCRIPTION, FORMS_TAB_SLUG } from "@/features/form/constants/formOverview.constants";
+import { FORMS_BIN_SLUG, FORMS_DEFAULT_TAB, FORMS_TAB_EMPTY_DESCRIPTION, FORMS_TAB_SLUG } from "@/features/form/constants/formOverview.constants";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
@@ -58,11 +60,54 @@ const OverviewFormsPage: React.FC = () => {
     isEditPanelOpen,
     closeEditPanel,
     confirmationProps,
+    isOwnedByCurrentUser,
+    restoreManyItems,
+    isRestoringMany,
   } = useOverviewFormActions({
     onRemoveItem: removeItem,
     onArchiveItem: archiveItem,
     onRestoreItem: restoreItem,
   });
+
+  // Desarquivar vários: só forms individuais seus e arquivados (form de evento desarquiva pela página do evento)
+  const getRestoreEligibility = useCallback(
+    (item: FormOverviewItem): SelectionEligibility => {
+      if (item.status !== "archived") return { eligible: false, reason: "Só formulários arquivados podem ser desarquivados." };
+      if (isProjectFormItem(item)) return { eligible: false, reason: "Formulário de evento: desarquive pela página do evento." };
+      if (!isOwnedByCurrentUser(item)) return { eligible: false, reason: "Só quem criou o formulário pode desarquivá-lo." };
+      return { eligible: true };
+    },
+    [isOwnedByCurrentUser],
+  );
+  const restoreSelection = useEligibleSelection<FormOverviewItem>(items, getRestoreEligibility);
+
+  const handleRestoreSelected = useCallback(() => {
+    void restoreManyItems(restoreSelection.selectedItems)?.then((result) => {
+      // Os desarquivados saem sozinhos da seleção; sai do modo quando nada falhou
+      if (result && result.failedCount === 0) restoreSelection.exit();
+    });
+  }, [restoreManyItems, restoreSelection]);
+
+  const restoreGridSelection = useMemo(
+    () =>
+      restoreSelection.isActive
+        ? {
+            selectedIds: restoreSelection.selectedIds,
+            onToggle: restoreSelection.toggle,
+            onTogglePage: restoreSelection.togglePage,
+            isPageFullySelected: restoreSelection.isPageFullySelected,
+            isPageSelectionDisabled: restoreSelection.selectableCount === 0,
+            getDisabledReason: (item: FormOverviewItem) => {
+              const eligibility = restoreSelection.getEligibility(item);
+              return eligibility.eligible ? undefined : eligibility.reason;
+            },
+          }
+        : undefined,
+    [restoreSelection],
+  );
+
+  // O botão só aparece na aba com arquivados (ou com o modo já ligado)
+  const showRestoreMode = tab !== "public" && ((statusCounts?.archived ?? 0) > 0 || restoreSelection.isActive);
 
   const { open: openCreateFormPanel } = useCreateFormPanel();
 
@@ -85,7 +130,7 @@ const OverviewFormsPage: React.FC = () => {
 
   // URL de aba inexistente (ou /formularios sem aba) cai na aba padrão.
   if (!tab) {
-    return <Navigate to={`/${CompleteDesktopPaths.LIBRARY_FORMS}/${FORMS_TAB_SLUG[FORMS_DEFAULT_TAB]}`} replace />;
+    return <Navigate to={`${CompleteDesktopPaths.LIBRARY_FORMS}/${FORMS_TAB_SLUG[FORMS_DEFAULT_TAB]}`} replace />;
   }
 
   if (isInitialLoading) {
@@ -124,6 +169,20 @@ const OverviewFormsPage: React.FC = () => {
         sorterControls={sorterControls}
         viewToggleControls={viewToggleControls}
         onCreateForm={openCreateFormPanel}
+        binPath={`${CompleteDesktopPaths.LIBRARY_FORMS}/${FORMS_BIN_SLUG}`}
+        restoreMode={
+          showRestoreMode
+            ? {
+                isActive: restoreSelection.isActive,
+                selectedCount: restoreSelection.selectedItems.length,
+                selectableCount: restoreSelection.selectableCount,
+                isRunning: isRestoringMany,
+                onEnter: restoreSelection.enter,
+                onConfirm: handleRestoreSelected,
+                onCancel: restoreSelection.exit,
+              }
+            : undefined
+        }
       />
 
       <div className={styles.gridSection}>
@@ -139,6 +198,7 @@ const OverviewFormsPage: React.FC = () => {
           loadMore={fetchNextPage}
           hasMore={hasNextPage}
           isLoadingMore={isFetchingNextPage}
+          selection={restoreGridSelection}
         />
       </div>
 

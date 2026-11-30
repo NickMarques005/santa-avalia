@@ -2,7 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import styles from "./EventSection.module.scss";
 import { EventSectionProps } from "./types";
-import { FaChevronRight, FaClock, FaLocationDot, FaRegCalendar } from "react-icons/fa6";
+import { FaChevronRight, FaClock, FaLocationDot } from "react-icons/fa6";
+import images from "@/shared/utils/ui/images/images";
 import { CompleteCurrentEventEditPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
 
 const EventSection: React.FC<EventSectionProps> = ({
@@ -14,7 +15,10 @@ const EventSection: React.FC<EventSectionProps> = ({
   formatDate,
 }) => {
   const eventHref = eventId
-    ? CompleteCurrentEventEditPaths.ROOT.replace(":id", encodeURIComponent(eventId))
+    ? CompleteCurrentEventEditPaths.ROOT.replace(
+        ":id",
+        encodeURIComponent(eventId),
+      )
     : undefined;
 
   const cardContent = (
@@ -28,16 +32,18 @@ const EventSection: React.FC<EventSectionProps> = ({
         />
       ) : (
         <div className={styles.eventImageFallback}>
-          <div className={styles.fallbackIconCircle}>
-            <FaRegCalendar size={32} color="#999" />
-          </div>
+          <img
+            src={images.event_images.icons.event_colorful_icon}
+            alt=""
+            aria-hidden="true"
+            className={styles.fallbackIcon}
+            draggable={false}
+          />
         </div>
       )}
       <div className={styles.eventOverlay}>
         <div className={styles.eventInfo}>
-          <h5 className={styles.eventName}>
-            {eventName || "Evento sem nome"}
-          </h5>
+          <h5 className={styles.eventName}>{eventName || "Evento sem nome"}</h5>
           <div className={styles.eventDetails}>
             {eventDate && (
               <div className={styles.eventDetail}>
@@ -54,9 +60,7 @@ const EventSection: React.FC<EventSectionProps> = ({
                 <div className={styles.detailIconWrap}>
                   <FaLocationDot size={12} color="#fff" />
                 </div>
-                <span className={styles.eventDetailLabel}>
-                  {eventLocation}
-                </span>
+                <span className={styles.eventDetailLabel}>{eventLocation}</span>
               </div>
             )}
           </div>

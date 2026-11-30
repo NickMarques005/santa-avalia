@@ -120,7 +120,7 @@ const WeightsOverviewFloatingPanel: React.FC<
     >
       <FloatingPanelHeader
         title="Gerenciar Pesos"
-        subtitle="Ajuste os pesos de todas as seções e questões pontuáveis em um só lugar"
+        subtitle="Cada seção é um critério da avaliação. Ajuste os pesos das seções e das questões pontuáveis em um só lugar"
         onClose={requestClose}
         hasUnsavedChanges={hasChanges}
         icon={TbAdjustmentsHorizontal}

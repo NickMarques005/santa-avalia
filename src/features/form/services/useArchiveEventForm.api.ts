@@ -22,6 +22,8 @@ export function useArchiveEventForm() {
       queryClient.invalidateQueries({ queryKey: ["events", eventId, "forms", formId] });
       // formStatus vem embutido na listagem de vínculos (gate "pode publicar este projeto?").
       queryClient.invalidateQueries({ queryKey: ["events", eventId, "form-assignments"] });
+      // "Em atenção" dos projetos (form vinculado não publicado) vem do servidor
+      queryClient.invalidateQueries({ queryKey: ["events", eventId, "projects"] });
     },
   });
 }

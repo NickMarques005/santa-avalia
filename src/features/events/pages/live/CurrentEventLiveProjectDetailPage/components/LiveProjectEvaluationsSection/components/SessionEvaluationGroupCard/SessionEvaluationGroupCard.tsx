@@ -1,13 +1,29 @@
 import React from "react";
 import clsx from "clsx";
-import { TbClipboardCheck, TbClock } from "react-icons/tb";
+import { TbBroadcast, TbCalendarEvent, TbCircleCheck, TbClock } from "react-icons/tb";
+import type { IconType } from "react-icons";
 import styles from "./SessionEvaluationGroupCard.module.scss";
+import IconTile from "@/shared/components/primitives/icon/IconTile";
 import CustomCollapsibleSection from "@/shared/components/composition/collapsible/CustomCollapsibleSection";
 import EvaluationListItem from "@/features/events/pages/live/CurrentEventLiveEvaluationsPage/components/SessionEvaluationsCard/components/EvaluationListItem";
 import { formatLiveTimeRange } from "@/features/events/helpers/live/formatLiveClock";
+import { computeProjectProgress } from "@/features/events/helpers/live/computeLiveSessionOverview";
 import { splitSessionTitle } from "@/features/events/pages/live/CurrentEventLiveSessionsPage/helpers/splitSessionTitle.helper";
 import { TEMPORAL_STATE_META } from "@/features/events/pages/live/CurrentEventLiveSessionsPage/components/LiveSessionDetailsPanel/constants/temporalState.constants";
-import type { OccurrenceEvaluationGroup } from "@/features/events/types/event.live.evaluation.types";
+import type {
+  OccurrenceEvaluationGroup,
+  OccurrenceTemporalState,
+} from "@/features/events/types/event.live.evaluation.types";
+
+type Tile = { icon: IconType; color: string };
+
+// Horário livre usa o mesmo tile da aba Avaliações; sessões com horário trocam ícone e cor pelo estado.
+const UNASSIGNED_TILE: Tile = { icon: TbClock, color: "#d97706" };
+const STATE_TILE: Record<OccurrenceTemporalState, Tile> = {
+  active: { icon: TbBroadcast, color: "#dc2626" },
+  future: { icon: TbCalendarEvent, color: "#6366f1" },
+  ended: { icon: TbCircleCheck, color: "#64748b" },
+};
 
 interface SessionEvaluationGroupCardProps {
   group: OccurrenceEvaluationGroup;
@@ -26,14 +42,14 @@ const SessionEvaluationGroupCard: React.FC<SessionEvaluationGroupCardProps> = ({
   const formAssignments = project?.formAssignments ?? [];
   const { main, sub } = splitSessionTitle(group.occurrence.meta?.title);
 
-  const totalEvaluations = formAssignments.reduce((acc, fa) => acc + fa.evaluators.length, 0);
-  const completedEvaluations = formAssignments.reduce(
-    (acc, fa) => acc + fa.evaluators.filter((row) => row.evaluation?.status === "completed").length,
-    0,
-  );
+  // Vínculo aberto que ninguém pegou conta como 1 prevista (mesma regra do resto do live).
+  const { totalEvaluations, completedEvaluations } = project
+    ? computeProjectProgress(project)
+    : { totalEvaluations: 0, completedEvaluations: 0 };
 
   const stateMeta = TEMPORAL_STATE_META[group.temporalState];
   const StateIcon = stateMeta.icon;
+  const tile = group.isUnassigned ? UNASSIGNED_TILE : STATE_TILE[group.temporalState];
 
   return (
     <div className={styles.wrapper}>
@@ -42,13 +58,10 @@ const SessionEvaluationGroupCard: React.FC<SessionEvaluationGroupCardProps> = ({
         className={styles.section}
         titleContent={
           <div className={styles.titleBlock}>
-            <span className={styles.headIcon} aria-hidden="true">
-              <TbClipboardCheck size={20} />
-            </span>
+            <IconTile icon={tile.icon} size={40} color={tile.color} />
             <div className={styles.titleText}>
               <h2 className={styles.sessionName}>{main}</h2>
               <span className={styles.metaChip}>
-                <TbClock size={14} />
                 {group.isUnassigned
                   ? "Disponível durante todo o evento"
                   : formatLiveTimeRange(group.occurrence.startsAt, group.occurrence.endsAt)}

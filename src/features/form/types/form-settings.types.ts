@@ -1,12 +1,11 @@
 // form-settings.types.ts
 
-import { ReactNode } from "react";
 import { ScoringMode } from "./form-scoring.types";
 import { IconType } from "react-icons";
 
 // ESTRUTURA DE CONFIGURAÇÕES DO FORMULÁRIO
 
-export type SettingOptionControlType = "toggle" | "select" | "number" | "text" | "message" | "toggle-with-meta";
+export type SettingOptionControlType = "toggle" | "select" | "number" | "toggle-with-meta";
 
 // Opção individual de configuração
 export interface SettingOption {
@@ -58,7 +57,7 @@ export interface SettingOption {
   /** Condição para mostrar esta opção (dependência de outra) */
   showWhen?: {
     settingKey: string;
-    value: any;
+    value: unknown;
     /** Alternativas: a opção também aparece se QUALQUER destas condições valer (OU com a principal). */
     anyOf?: { settingKey: string; value: unknown }[];
   };
@@ -106,60 +105,6 @@ export interface FormEvaluationSettings {
   allowGeneralComment?: boolean; // Campo opcional de comentário geral ao concluir (ausente = ligado)
 }
 
-// CONFIGURAÇÕES DE SUBMISSÃO
-
-/**
- * Modos de submissão
- */
-export type SubmissionMode = "single" // Uma submissão, não pode editar depois
-| "singleWithRevision" // Uma submissão, mas pode revisar até fim do evento
-| "multiple"; // Múltiplas submissões (ex: reavaliações)
-
-/**
- * Configurações de submissão
- */
-export interface FormSubmissionSettings {
-  mode: SubmissionMode;
-  allowSubmissionAfterEvent: boolean; // Se permite enviar após evento terminar (não conta para nota)
-  confirmationMessage?: string; // Mensagem exibida após submissão
-}
-
-// CONFIGURAÇÕES DE RELATÓRIOS
-
-/**
- * Métodos de agregação de múltiplas avaliações
- */
-export type AggregationMethod = "mean" // Média aritmética
-| "median" // Mediana (ignora extremos)
-| "trimmedMean" // Média aparada (remove 10% maior/menor)
-| "weightedMean"; // Média ponderada (avaliadores podem ter pesos diferentes)
-
-/**
- * Configurações de relatórios
- */
-export interface FormReportsSettings {
-  includeComments: boolean;
-  aggregationMethod: AggregationMethod;
-  showScoreBreakdownByCriteria: boolean;
-  generateComparativeCharts: boolean;
-}
-
-// CONFIGURAÇÕES DE NOTIFICAÇÕES
-
-/**
- * Canais de notificação
- */
-export type NotificationChannel = "inApp" | "email" | "both";
-
-/**
- * Configurações de notificações
- */
-export interface FormNotificationsSettings {
-  notifyOnSubmission: boolean;
-  notifyOnBelowAverage: boolean; // Se notifica quando nota < média
-  channel: NotificationChannel;
-}
-
 // CONFIGURAÇÕES DE VISIBILIDADE
 
 /**
@@ -181,9 +126,6 @@ export interface FormSettings {
   visibility: FormVisibility;
   experience: FormExperienceSettings;
   evaluation: FormEvaluationSettings;
-  submission: FormSubmissionSettings;
-  reports: FormReportsSettings;
-  notifications: FormNotificationsSettings;
 }
 
 // VALORES PADRÃO
@@ -209,21 +151,5 @@ export const DEFAULT_FORM_SETTINGS: FormSettings = {
     requireJustificationBelowAverage: false,
     showWeightsToEvaluator: true,
     allowGeneralComment: true
-  },
-  submission: {
-    mode: "singleWithRevision",
-    allowSubmissionAfterEvent: false,
-    confirmationMessage: undefined
-  },
-  reports: {
-    includeComments: true,
-    aggregationMethod: "mean",
-    showScoreBreakdownByCriteria: true,
-    generateComparativeCharts: true
-  },
-  notifications: {
-    notifyOnSubmission: true,
-    notifyOnBelowAverage: false,
-    channel: "inApp"
   }
 };

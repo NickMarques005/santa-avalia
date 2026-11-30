@@ -22,7 +22,7 @@
   transition: all 0.2s ease;
 
   &:hover:not(.readOnly) {
-    border-color: #1a73e8;
+    border-color: var(--theme-color, #1a73e8);
     background-color: #f8f9fa;
   }
 
@@ -34,7 +34,7 @@
 
   &.hasSignature {
     background-color: #fff;
-    border-color: #1a73e8;
+    border-color: var(--theme-color, #1a73e8);
     border-style: solid;
     padding: 12px;
   }

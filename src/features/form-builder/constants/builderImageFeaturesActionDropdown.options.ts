@@ -2,9 +2,7 @@ import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { FormImageFeature } from "@/features/form/types/form-feature.types";
 import { LuFileText, LuType } from "react-icons/lu";
 
-export interface ImageFeatureOption extends ActionDropdownOption<FormImageFeature> {
-  // Propriedades adicionais se necessário
-}
+export type ImageFeatureOption = ActionDropdownOption<FormImageFeature>;
 
 // Mapeamento de funcionalidades para Image
 export const IMAGE_FEATURES: ImageFeatureOption[] = [

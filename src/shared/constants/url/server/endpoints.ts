@@ -198,6 +198,7 @@ export const EVENT_ENDPOINTS = {
   COMPLETE_EVENT: (id: string) => `events/${id}/complete`, // POST { acknowledgePending? }
   EXTEND_EVENT: (id: string) => `events/${id}/extend`, // POST { newEndAt, reason }
   CANCEL_EVENT: (id: string) => `events/${id}/cancel`, // POST { reason }
+  REOPEN_EVENT: (id: string) => `events/${id}/reopen`, // POST — retira o cancelamento (volta a rascunho)
   // Pós-evento (Fase 6): liberar/retirar os resultados do público — mesma permissão do ciclo de vida (canPublish).
   PUBLISH_RESULTS: (id: string) => `events/${id}/results/publish`, // POST
   UNPUBLISH_RESULTS: (id: string) => `events/${id}/results/unpublish`, // POST
@@ -280,6 +281,7 @@ export const FORM_ENDPOINTS = {
     `events/${eventId}/forms/${id}/unpublish`, // POST
   ARCHIVE: (eventId: string, id: string) =>
     `events/${eventId}/forms/${id}/archive`, // POST
+  RESTORE_MANY: (eventId: string) => `events/${eventId}/forms/restore`, // POST { ids } — desarquivar em lote
   RESTORE: (eventId: string, id: string) =>
     `events/${eventId}/forms/${id}/restore`, // POST — sempre volta pra "draft"
   CREATE_FROM_OWN: (eventId: string) =>
@@ -294,6 +296,19 @@ export const FORM_ENDPOINTS = {
   DELETE_VERSION: (eventId: string, id: string, versionId: string) =>
     `events/${eventId}/forms/${id}/versions/${versionId}`, // DELETE
   CLEAR_VERSIONS: (eventId: string, id: string) => `events/${eventId}/forms/${id}/versions`, // DELETE — apaga todas
+};
+
+// Lixeira de formulários — mesmo conjunto de rotas para a biblioteca (`forms/bin`, só forms individuais do
+// usuário) e para o evento (`events/:eventId/forms/bin`, exige gerenciar recursos).
+const formBinRoot = (eventId?: string | null) => (eventId ? `events/${eventId}/forms/bin` : "forms/bin");
+export const FORM_BIN_ENDPOINTS = {
+  LIST: formBinRoot, // GET ?search=&sort=&page=&limit= (meta.stats)
+  EMPTY: formBinRoot, // DELETE — esvaziar
+  RESTORE: (eventId: string | null, id: string) => `${formBinRoot(eventId)}/${id}/restore`, // PATCH
+  RESTORE_MANY: (eventId: string | null) => `${formBinRoot(eventId)}/batch/restore`, // PATCH { ids }
+  RESTORE_ALL: (eventId: string | null) => `${formBinRoot(eventId)}/restore-all`, // PATCH
+  PERMANENT_DELETE: (eventId: string | null, id: string) => `${formBinRoot(eventId)}/${id}`, // DELETE
+  PERMANENT_DELETE_MANY: (eventId: string | null) => `${formBinRoot(eventId)}/batch`, // DELETE { ids }
 };
 
 // Forms individuais/globais — /forms/... (RDN Tarefa 3 Fase G). Distinto de
@@ -320,6 +335,7 @@ export const MY_FORM_ENDPOINTS = {
   UNPUBLISH: (id: string) => `forms/${id}/unpublish`, // POST
   ARCHIVE: (id: string) => `forms/${id}/archive`, // POST
   RESTORE: (id: string) => `forms/${id}/restore`, // POST
+  RESTORE_MANY: "forms/restore", // POST { ids } — desarquivar em lote só forms individuais
   DUPLICATE: (id: string) => `forms/${id}/duplicate`, // POST — duplicar form próprio
   DUPLICATE_FROM: (id: string) => `forms/${id}/duplicate-into-mine`, // POST — duplicar form visível de outro dono pra biblioteca própria
   SAVE_AS_TEMPLATE: (id: string) => `forms/${id}/save-as-template`, // POST — já confirmado existente (RDN-3B §4), reaproveitado aqui
@@ -400,6 +416,7 @@ export const FORM_ASSIGNMENT_ENDPOINTS = {
   // Remove N vínculos numa única chamada (1 deleteMany no backend) — body
   // { assignmentIds: string[] }.
   BULK_DELETE: (eventId: string) => `events/${eventId}/form-assignments/batch`, // DELETE
+  BULK_ACCESS_MODE: (eventId: string) => `events/${eventId}/form-assignments/batch/access-mode`, // PATCH { assignmentIds, accessMode }
   // Cria N vínculos numa única chamada — body { items: CreateFormAssignmentsBulkItemDto[] }.
   // Usado pelo floating panel "Adicionar Vinculação" da página /vinculos.
   BULK_CREATE: (eventId: string) => `events/${eventId}/form-assignments/batch`, // POST
@@ -477,6 +494,9 @@ export const EVALUATION_ENDPOINTS = {
   OPEN_ASSIGNMENTS: (eventId: string) => `events/${eventId}/open-assignments`,
   // POST — cria a própria avaliação do vínculo aberto (idempotente: 201 nova / 200 já existente). Erros 403/409 com `code`.
   CLAIM_OPEN_ASSIGNMENT: (eventId: string, formAssignmentId: string) => `events/${eventId}/open-assignments/${formAssignmentId}/claim`,
+  // PATCH { closed, formAssignmentIds? } — encerra/reabre vagas de vínculos abertos (canManageEvaluations). Sem ids age
+  // só nos vínculos com ≥1 avaliação concluída; com ids encerra mesmo sem concluída (o front pede aceite).
+  OPEN_ASSIGNMENTS_CLOSURE: (eventId: string) => `events/${eventId}/open-assignments/closure`,
   // GET ?eventId&status&statuses(lista, vence status)&page&limit(máx 100) — sempre escopado ao próprio
   // avaliador. Itens trazem nomes/extras já resolvidos (eventName, eventEndAt, projectImageUrl, evaluatorAvatarUrl,
   // answeredCount/questionsTotal) e NUNCA as respostas.
@@ -505,6 +525,8 @@ export const EVALUATION_ENDPOINTS = {
   SUBMIT: (id: string) => `evaluations/${id}/submit`, // PATCH { answers, generalFeedback?, finalGrade? (só modo manual) }
   NO_SHOW: (id: string) => `evaluations/${id}/no-show`, // PATCH (gestão ou o próprio avaliador)
   NO_SHOW_UNDO: (id: string) => `evaluations/${id}/no-show/undo`, // PATCH (só o avaliador que marcou)
+  // PATCH (gestão) — projeto inteiro: pendentes viram no_show + vagas abertas encerradas; 409 se já há resposta.
+  PROJECT_NO_SHOW: (eventId: string, projectId: string) => `events/${eventId}/evaluations/projects/${projectId}/no-show`,
   LOCK: (id: string) => `evaluations/${id}/lock`, // PATCH (gestão)
   UNLOCK: (id: string) => `evaluations/${id}/unlock`, // PATCH (gestão) — reabre avaliação enviada/ausente
   DISCARD: (id: string) => `evaluations/${id}/discard`, // PATCH { reason? } (gestão)

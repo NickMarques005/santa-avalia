@@ -1,4 +1,5 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useEffect } from "react";
+import { useResponseFormValidation } from "@/app/contexts/local/response-form/ResponseFormValidationContext";
 import { FormSection } from "@/features/form/types/form.types";
 import {
   ResponseFormNavigationMode,
@@ -20,6 +21,31 @@ export interface UseResponseAppFormNavigationReturn {
   questionNavigation: QuestionNavigationConfig | null;
   reset: () => void;
   goToIndex: (index: number) => void;
+}
+
+// A questão pode ainda não estar no DOM (página recém-trocada, animação de entrada): tenta por alguns frames.
+function scrollToQuestion(questionId: string, delay: number) {
+  let frame = 0;
+  let raf = 0;
+  const attempt = () => {
+    const card = document.querySelector<HTMLElement>(
+      `[data-question-id="${CSS.escape(questionId)}"]`,
+    );
+    if (!card) {
+      if (++frame < 30) raf = requestAnimationFrame(attempt);
+      return;
+    }
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    card
+      .querySelector<HTMLElement>("input:not([type=hidden]), textarea, select")
+      ?.focus({ preventScroll: true });
+  };
+  const timer = window.setTimeout(attempt, delay);
+  return () => {
+    window.clearTimeout(timer);
+    cancelAnimationFrame(raf);
+  };
 }
 
 export const useResponseAppFormNavigation = ({
@@ -193,6 +219,22 @@ export const useResponseAppFormNavigation = ({
       onNavigationChange,
     ],
   );
+
+  // Envio barrado ou clique num erro do banner: abre a página da questão e rola até ela.
+  const { focusRequest } = useResponseFormValidation();
+  useEffect(() => {
+    if (!focusRequest) return;
+    const { questionId } = focusRequest;
+    const index =
+      mode === "pagination"
+        ? allQuestions.findIndex((q) => q.content.id === questionId)
+        : sections.findIndex((s) => s.content.some((c) => c.id === questionId));
+
+    const changesPage = index >= 0 && index !== currentIndex;
+    if (changesPage) goToIndex(index);
+    // Trocando de página, espera o scroll-to-top da troca para não ser sobrescrito por ele.
+    return scrollToQuestion(questionId, changesPage ? 250 : 0);
+  }, [focusRequest]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return {
     sectionNavigation,

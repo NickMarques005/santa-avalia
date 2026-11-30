@@ -1,0 +1,300 @@
+@use "../../styles/landing" as *;
+
+@include landing-reveal-keyframes;
+
+.section {
+  @include landing-container;
+  scroll-margin-top: 6rem;
+}
+
+// Contêiner quase preto com tom vinho
+.shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 3.5rem 2.5rem 2.5rem;
+  border-radius: $landing-radius-shell;
+  background: $landing-shell-bg;
+  border: 1px solid $landing-shell-border;
+  // Profundidade para o painel entrar inclinado
+  perspective: 1600px;
+  // Entrada: a moldura sobe e cresce de leve; depois setas, abas e painel
+  @include landing-reveal($translate: 0 40px, $scale: 0.97, $duration: 1.1s);
+  // Filete claro no topo, como as bordas das seções vinho da página
+  // Por fora, rim light do halo do hero batendo no topo (variáveis no PlatformSections)
+  box-shadow:
+    inset 0 1px 0 rgba(255, 200, 210, 0.12),
+    0 -1px 0 rgba(var(--light-coral, 255, 107, 121), calc(var(--light-shell-rim-alpha, 0.18) * 0.6)),
+    0 -24px 60px -36px rgba(var(--light-coral, 255, 107, 121), var(--light-shell-rim-alpha, 0.18));
+
+  @include is-tablet-down {
+    padding: 2.5rem 1.25rem 1.25rem;
+    border-radius: 32px;
+    gap: 1.5rem;
+  }
+
+  @include is-mobile-down {
+    padding: 2rem 0.75rem 0.75rem;
+    border-radius: 24px;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  max-width: 16ch;
+}
+
+// Setas no canto superior direito; no mobile descem para baixo do título
+.arrows {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  display: flex;
+  gap: 0.5rem;
+  @include landing-reveal($translate: 0 8px, $delay: 0.5s);
+
+  @include is-tablet-down {
+    position: static;
+    margin-top: 1.25rem;
+  }
+}
+
+.arrowButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid $landing-border;
+  color: $landing-text-soft;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  &:hover {
+    background: $landing-surface-raised;
+    color: $landing-text;
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  @include landing-focus;
+}
+
+// Barra de abas em pílula; no mobile rola na horizontal
+.tabsTrack {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.tabList {
+  position: relative;
+  display: flex;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.3rem;
+  border-radius: 999px;
+  border: 1px solid $landing-border;
+  background: $landing-surface;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tab {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: $landing-text-muted;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  @include landing-reveal($translate: 0 10px, $duration: 0.7s, $delay: 0.35s, $step: 70ms);
+
+  &:hover {
+    color: $landing-text-soft;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $landing-accent;
+    outline-offset: -2px;
+  }
+
+  @include is-mobile-down {
+    padding: 0.6rem 1rem;
+    font-size: 0.88rem;
+  }
+}
+
+.tabActive {
+  color: $landing-text;
+  font-weight: 500;
+
+  &:hover {
+    color: $landing-text;
+  }
+}
+
+// Fundo da aba ativa + barra coral na base
+.tabIndicator {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: $landing-surface-raised;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 22%;
+    right: 22%;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: $landing-accent;
+  }
+}
+
+.tabIcon,
+.tabLabel {
+  position: relative;
+}
+
+.tabIcon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+// Painel interno, levemente mais claro e sem borda própria
+.panel {
+  border-radius: $landing-radius-stage;
+  // Rosado translúcido para clarear o vinho sem virar cinza
+  background: rgba(255, 190, 205, 0.06);
+  padding: 0.75rem;
+  display: grid;
+  // Entra deitado para trás (topo longe) e se endireita, como uma tela sendo erguida
+  transform-origin: 50% 100%;
+  @include landing-reveal($translate: 0 48px, $rotate: x 12deg, $duration: 1.3s, $delay: 0.45s);
+}
+
+// Todos na mesma célula; o inativo some (sem ocupar foco nem leitura) e o
+// ativo entra com fade e um leve deslize
+.panelContent {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  opacity: 0;
+  translate: 0 8px;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    translate 0.2s ease,
+    visibility 0s linear 0.2s;
+
+  @include is-tablet-down {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.panelContentActive {
+  opacity: 1;
+  translate: 0 0;
+  visibility: visible;
+  transition:
+    opacity 0.3s ease-out 0.12s,
+    translate 0.3s ease-out 0.12s,
+    visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panelContent {
+    transition: none;
+  }
+}
+
+.textCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem 0 1.5rem 1.5rem;
+
+  @include is-tablet-down {
+    padding: 1rem 0.75rem 0;
+  }
+}
+
+.panelTitle {
+  margin: 0;
+  font-family: var(--font-hero);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  letter-spacing: -0.02em;
+  color: $landing-text;
+}
+
+.panelText {
+  @include landing-subtitle;
+  font-size: 0.98rem;
+}
+
+// CTA claro
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding: 0.8rem 1.3rem;
+  border-radius: 12px;
+  background: #fff4f6;
+  color: #1c0a10;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease;
+
+  svg {
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    background: #ffffff;
+
+    svg {
+      transform: translateX(3px);
+    }
+  }
+
+  @include landing-focus;
+}
+
+.slotCol {
+  min-width: 0;
+  border-radius: $landing-radius-slot;
+}

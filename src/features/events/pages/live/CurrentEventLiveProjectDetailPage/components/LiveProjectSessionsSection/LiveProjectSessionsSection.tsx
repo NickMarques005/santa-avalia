@@ -2,8 +2,11 @@ import React from "react";
 import { TbCalendarEvent, TbChevronRight, TbClock, TbMapPin } from "react-icons/tb";
 import styles from "./LiveProjectSessionsSection.module.scss";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
+import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
+import images from "@/shared/utils/ui/images/images";
 import GenericProgressBar from "@/shared/components/feedback/progress-bar/GenericProgressBar";
 import { formatLiveTimeRange } from "@/features/events/helpers/live/formatLiveClock";
+import { computeProjectProgress } from "@/features/events/helpers/live/computeLiveSessionOverview";
 import { splitSessionTitle } from "@/features/events/pages/live/CurrentEventLiveSessionsPage/helpers/splitSessionTitle.helper";
 import { TEMPORAL_STATE_META } from "@/features/events/pages/live/CurrentEventLiveSessionsPage/components/LiveSessionDetailsPanel/constants/temporalState.constants";
 import type { OccurrenceEvaluationGroup, OccurrenceTemporalState } from "@/features/events/types/event.live.evaluation.types";
@@ -43,14 +46,21 @@ const LiveProjectSessionsSection: React.FC<LiveProjectSessionsSectionProps> = ({
           ))}
         </div>
       ) : groups.length === 0 ? (
-        <p className={styles.empty}>Este projeto ainda não está vinculado a nenhuma sessão.</p>
+        <EmptyStateFallback
+          title="Nenhuma sessão com horário marcado"
+          description="Avaliações fora de sessão ficam disponíveis durante todo o evento, no horário livre."
+          illustrationSrc={images.state_images.illustrations.small_document_empty}
+          size="small"
+          showCircularBackground
+          centered
+        />
       ) : (
         <div className={styles.grid}>
           {groups.map((group) => {
             const project = group.projects[0];
-            const rows = project?.formAssignments.flatMap((fa) => fa.evaluators) ?? [];
-            const totalEvaluations = rows.length;
-            const completedEvaluations = rows.filter((row) => row.evaluation?.status === "completed").length;
+            const { totalEvaluations, completedEvaluations } = project
+              ? computeProjectProgress(project)
+              : { totalEvaluations: 0, completedEvaluations: 0 };
             const progress = totalEvaluations > 0 ? (completedEvaluations / totalEvaluations) * 100 : 0;
 
             const meta = TEMPORAL_STATE_META[group.temporalState];

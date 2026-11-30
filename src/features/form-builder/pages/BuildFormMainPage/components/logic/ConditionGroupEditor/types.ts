@@ -6,6 +6,8 @@ export interface ConditionGroupEditorProps {
   sources: LogicSourceQuestion[];
   onChange: (group: ConditionGroup) => void;
   themeColor?: string;
-  // Texto antes do "todas/qualquer" quando há mais de uma condição.
-  matchPrefix?: string;
+  // Texto na frente da primeira condição (ex.: "Se"); as seguintes mostram o conector E/OU.
+  leadLabel?: string;
+  // A única condição não tem botão de remover — quem chama remove o bloco inteiro (ex.: a regra do fluxo).
+  keepLastCondition?: boolean;
 }

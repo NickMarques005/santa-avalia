@@ -59,19 +59,7 @@ import { EditEventProviderGroupProps } from "./types";
 // 17. EditFormAssignmentProvider — estado do painel "Editar Vinculação" de 1 FormAssignment
 // 18. LinkDisciplineProjectsProvider — estado do painel "Anexar a Projetos" (lado Disciplina)
 // 19. EditEventSessionSettingsProvider — estado do painel de Configurações de Sessões (sessionMode)
-//
-// IMPORTANTE — nenhum provider deste grupo deve renderizar <FormProvider> (react-hook-form)
-// em volta de {children}: {children} aqui é a rota inteira de edição (header, todas as
-// sub-páginas via <Outlet/>, painéis), então um <FormProvider> ambíguo nesse nível vaza pra
-// TODO descendente. Como FormProvider é só um Context.Provider, o mais interno na árvore
-// sempre vence pro useFormContext()/<Controller> — dois forms empilhados aqui (ex: Settings
-// e Info) fazem o mais interno "sequestrar" silenciosamente os campos do outro, sem erro
-// nenhum (foi exatamente o bug que corrigimos: EditEventInfoProvider envolvia {children} com
-// o form de Info, escondendo o form de Settings de EditEventSettingsPage). Cada provider aqui
-// deve só expor `methods` (o UseFormReturn) via seu próprio Context/hook (useEditEventSettings,
-// useEditEventInfo, ...); quem monta o <FormProvider {...methods}> é o componente de
-// página/painel que a feature realmente é dona e renderiza (ex: EditEventSettingsPage,
-// EventInfoEditFloatingPanel) — nunca este grupo.
+
 export const EditEventProviderGroup: React.FC<EditEventProviderGroupProps> = ({
   children,
 }) => {

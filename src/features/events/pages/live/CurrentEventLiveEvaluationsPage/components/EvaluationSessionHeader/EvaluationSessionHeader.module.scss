@@ -1,61 +1,118 @@
-// Secundário: texto mais claro, sem moldura
-.titleBlock {
+// Faixa clicável: o tile começa na margem da busca (margem negativa só para o fundo do hover respirar) e o chevron
+// fica no mesmo eixo do toggle dos cards de projeto (32px + 16px de padding + 1px de borda).
+.header {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  min-width: 0;
+  gap: 0.875rem;
+  width: calc(100% + 0.5rem);
+  margin-left: -0.5rem;
+  padding: 0.625rem 17px 0.625rem 0.5rem;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #eef2f6;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #f8fafc;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 2px;
+  }
 }
 
 .titleText {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  gap: 0.125rem;
   min-width: 0;
 }
 
 .title {
-  font-size: 0.92rem;
+  overflow: hidden;
+  font-size: 0.95rem;
   font-weight: 600;
-  color: #475569;
+  color: #1e293b;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .subtitle {
-  font-size: 0.76rem;
-  color: #94a3b8;
-}
-
-.count {
+  overflow: hidden;
   font-size: 0.78rem;
-  font-weight: 500;
-  color: #94a3b8;
+  color: #64748b;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.stateIcon {
+.progress {
+  display: flex;
   flex-shrink: 0;
+  align-items: center;
+  gap: 0.625rem;
 }
 
-.stateActive {
-  color: #16a34a;
+.progressTrack {
+  width: 120px;
+  height: 6px;
+  overflow: hidden;
+  background: #e2e8f0;
+  border-radius: 999px;
 }
 
-.stateFuture {
-  color: #6366f1;
+.progressFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.3s ease;
 }
 
-.stateEnded {
-  color: #94a3b8;
-}
-
-.stateUnassigned {
-  color: #d97706;
+.progressText {
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #475569;
+  white-space: nowrap;
 }
 
 .overdueBadge {
+  flex-shrink: 0;
+  padding: 0.28rem 0.6rem;
   font-size: 0.72rem;
   font-weight: 600;
   color: #9a3412;
-  background: #ffedd5;
-  padding: 0.28rem 0.6rem;
-  border-radius: 999px;
   white-space: nowrap;
+  background: #ffedd5;
+  border-radius: 999px;
+}
+
+.chevronBox {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #64748b;
+}
+
+.chevron {
+  transition: transform 180ms ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+@include is-mobile-large-down {
+  .progressTrack {
+    display: none;
+  }
 }

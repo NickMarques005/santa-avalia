@@ -1,7 +1,10 @@
 import React, { useState } from "react";
-import { LuUndo2, LuUserX } from "react-icons/lu";
+import { LuCircleHelp, LuEllipsisVertical, LuUndo2, LuUserX } from "react-icons/lu";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import { useSelfNoShow } from "@/features/evaluations/hooks/useSelfNoShow";
+import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
+import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
+import { getNoShowConfirmOptions } from "@/features/evaluations/helpers/evaluationLockConfirm.helpers";
 import { useManageEvaluation, type ManageEvaluationAction } from "@/features/evaluations/services/useManageEvaluation.api";
 import { ReopenEvaluationPanel } from "@/features/evaluations/components/_shared/ReopenEvaluationPanel";
 import DiscardEvaluationPanel from "@/features/events/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage/components/DiscardEvaluationPanel";
@@ -15,6 +18,7 @@ import getRequestErrorMessage from "@/shared/utils/server/getServerResponseError
 import stripApiErrorPrefix from "@/shared/utils/server/stripApiErrorPrefix";
 import { manageSuccessMessage, UNLOCKED_MESSAGE } from "@/features/evaluations/helpers/evaluationEditBlock.helpers";
 import type { EvaluationDetailBundle } from "@/features/evaluations/types/evaluation.detail.types";
+import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 
 const DIRECT: Partial<Record<EvaluationRowActionType, { action: ManageEvaluationAction; message: string }>> = {
   lock: { action: "lock", message: "As respostas foram bloqueadas." },
@@ -24,36 +28,78 @@ const DIRECT: Partial<Record<EvaluationRowActionType, { action: ManageEvaluation
   restore: { action: "restore", message: "A avaliação voltou para a nota consolidada." },
 };
 
-// Avaliador sem gestão: "Opções ▾" só com o "não compareceu" da própria avaliação (marcar / desfazer o que ele marcou).
+// Avaliador sem gestão (e apresentação, onde a gestão só tem isso): "Opções ▾" só com o "não compareceu" (marcar / desfazer).
 // "Gerenciar ▾" da tela da avaliação — só gestão. Mesmas ações (e regras) das listas: evento em andamento → todas;
 // evento terminado → só descartar/restaurar (o backend ainda aceita até os resultados serem publicados).
-const EvaluationManageMenu: React.FC<{ bundle: EvaluationDetailBundle }> = ({ bundle }) => {
+interface MenuTriggerProps<T extends string> {
+  label: string;
+  ariaLabel: string;
+  actions: ActionDropdownOption<T>[];
+  onSelect: (value: T) => void;
+  disabled?: boolean;
+  compact?: boolean;
+  onHelp?: () => void;
+}
+
+const HELP = "help";
+
+// Compacto (mobile): gatilho de 3 pontos e a Ajuda entra como primeiro item — o header não comporta os dois botões.
+const MenuTrigger = <T extends string>({ label, ariaLabel, actions, onSelect, disabled, compact, onHelp }: MenuTriggerProps<T>) => {
+  const items: ActionDropdownOption<T | typeof HELP>[] =
+    compact && onHelp
+      ? [{ label: "Ajuda: como avaliar", value: HELP, icon: LuCircleHelp, hasBottomDivider: actions.length > 0 }, ...actions]
+      : actions;
+  if (items.length === 0) return null;
+  return (
+    <ActionDropdown<T | typeof HELP>
+      {...(compact
+        ? { iconOnly: true, icon: LuEllipsisVertical, iconSize: 20, showChevron: false, radius: "circle" as const, buttonVariant: "glass" as const }
+        : { label, buttonVariant: "outline" as const })}
+      buttonScheme="neutral"
+      ariaLabel={compact ? "Mais opções" : ariaLabel}
+      disabled={disabled}
+      actions={items}
+      onSelect={(value) => (value === HELP ? onHelp?.() : onSelect(value as T))}
+      dropdownMaxWidth={400}
+    />
+  );
+};
+
+interface EvaluationManageMenuProps {
+  bundle: EvaluationDetailBundle;
+  compact?: boolean;
+  onHelp?: () => void;
+}
+
+const EvaluationManageMenu: React.FC<EvaluationManageMenuProps> = ({ bundle, compact = false, onHelp }) => {
   const { evaluation, event, project } = bundle;
   const { run: manageEvaluation, isPending } = useManageEvaluation();
   const [reopenOpen, setReopenOpen] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
   const [discardReason, setDiscardReason] = useState("");
   const selfNoShow = useSelfNoShow(bundle);
+  const { confirmAndRun, confirmationProps } = useConfirmAction();
 
   if (!bundle.viewer.canManage || !event) {
     const selfActions = [
       ...(selfNoShow.canMark
         ? [{ label: "Marcar não compareceu", value: "noShow" as const, icon: LuUserX, variant: "danger" as const }]
         : []),
-      ...(selfNoShow.canUndo ? [{ label: "O grupo chegou? Voltar a avaliar", value: "undoNoShow" as const, icon: LuUndo2 }] : []),
+      ...(selfNoShow.canUndo
+        ? [{ label: bundle.viewer.isEvaluator ? "O grupo chegou? Voltar a avaliar" : "Voltar a disponível", value: "undoNoShow" as const, icon: LuUndo2 }]
+        : []),
     ];
-    if (selfActions.length === 0) return null;
+    if (selfActions.length === 0 && !compact) return null;
     return (
       <>
-        <ActionDropdown
+        <MenuTrigger
           label="Opções"
-          buttonVariant="outline"
-          buttonScheme="neutral"
           ariaLabel="Opções da avaliação"
+          compact={compact}
+          onHelp={onHelp}
           disabled={selfNoShow.isPending}
           actions={selfActions}
           onSelect={(value) => void (value === "noShow" ? selfNoShow.markNoShow() : selfNoShow.undoNoShow())}
-          dropdownMaxWidth={400}
         />
         {selfNoShow.dialogs}
       </>
@@ -69,7 +115,7 @@ const EvaluationManageMenu: React.FC<{ bundle: EvaluationDetailBundle }> = ({ bu
       : isEventFinished(event.status)
         ? all.filter((a) => a.value === "discard" || a.value === "restore")
         : [];
-  if (actions.length === 0) return null;
+  if (actions.length === 0 && !compact) return null;
 
   const run = async (action: ManageEvaluationAction, message: string, reason?: string) => {
     try {
@@ -87,21 +133,24 @@ const EvaluationManageMenu: React.FC<{ bundle: EvaluationDetailBundle }> = ({ bu
       return setDiscardOpen(true);
     }
     const direct = DIRECT[value];
-    if (direct) void run(direct.action, direct.message);
+    if (!direct) return;
+    // Mesma confirmação das listas: encerra a avaliação e avisa o avaliador
+    if (value === "noShow") return void confirmAndRun(() => run(direct.action, direct.message), getNoShowConfirmOptions(1, evaluatorName));
+    void run(direct.action, direct.message);
   };
 
   return (
     <>
-      <ActionDropdown
+      <MenuTrigger
         label="Gerenciar"
-        buttonVariant="outline"
-        buttonScheme="neutral"
         ariaLabel="Gerenciar avaliação"
+        compact={compact}
+        onHelp={onHelp}
         disabled={isPending}
         actions={actions}
         onSelect={handleSelect}
-        dropdownMaxWidth={400}
       />
+      <ConfirmationFloatingPanel {...confirmationProps} />
       <ReopenEvaluationPanel
         target={reopenOpen ? { id: evaluation.id, eventId: event.id, projectId: project.id, evaluatorName } : null}
         onClose={() => setReopenOpen(false)}

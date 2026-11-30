@@ -33,7 +33,7 @@ export const createSettingsSlice: StateCreator<
     });
   },
 
-  updateSetting: (settingKey: string, value: any) => {
+  updateSetting: (settingKey: string, value: unknown) => {
     set((state) => {
       const currentSettings: FormSettings = state.settings.settings;
 

@@ -25,6 +25,7 @@ export function useLiveEvaluations(eventId: string | undefined, query: LiveEvalu
     total: firstPage?.total ?? 0,
     sectionCounts: firstPage?.sectionCounts ?? EMPTY_SECTION_COUNTS,
     facets: firstPage?.facets,
+    targets: firstPage?.targets,
     // Quem não gerencia só vê as próprias avaliações — a tela esconde o seletor Minhas/Todas.
     canViewAll: firstPage?.canViewAll ?? true,
     isLoading: result.isLoading,

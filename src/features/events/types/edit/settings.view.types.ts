@@ -44,7 +44,6 @@ export const SETTINGS_VIEW_METADATA: Record<
     id: SETTINGS_VIEWS.GROUPS,
     title: "Grupos de Configurações",
     description: "Selecione uma categoria para editar",
-    icon: "FaCog",
   },
   [SETTINGS_VIEWS.VISIBILITY]: {
     id: SETTINGS_VIEWS.VISIBILITY,

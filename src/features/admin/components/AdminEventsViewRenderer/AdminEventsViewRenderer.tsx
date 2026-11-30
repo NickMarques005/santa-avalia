@@ -1,8 +1,6 @@
 import React from "react";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import BaseList from "@/shared/components/display/list/BaseList";
-import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
-import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
 import AdminEventGridCard from "../_cards/AdminEventGridCard";
 import AdminEventListCard from "../_cards/AdminEventListCard";
 import type { AdminEventCardEvent } from "../_cards/adminEventCard.types";
@@ -54,9 +52,7 @@ const AdminEventsViewRenderer: React.FC<AdminEventsViewRendererProps> = ({
         )}
         gap={layoutGap}
         initialLoading={isLoading}
-        initialLoadingComponent={
-          <SkeletonCardList cardHeight="88px" />
-        }
+        skeletonCardHeight="88px"
         isEmpty={isEmpty}
         emptyComponent={emptyComponent}
         usePagination
@@ -86,13 +82,7 @@ const AdminEventsViewRenderer: React.FC<AdminEventsViewRendererProps> = ({
       minCardWidth={280}
       gap={layoutGap}
       initialLoading={isLoading}
-      initialLoadingComponent={
-        <SkeletonCardGrid
-          gridGap={layoutGap}
-          cardMinWidth={280}
-          cardHeight={`${EVENT_CARD_HEIGHT}px`}
-        />
-      }
+      skeletonCardHeight={EVENT_CARD_HEIGHT}
       isEmpty={isEmpty}
       emptyComponent={emptyComponent}
       usePagination

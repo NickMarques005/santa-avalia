@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from "react";
-import { LuArchive, LuTrash2, LuCopy, LuLogOut } from "react-icons/lu";
+import { LuArchive, LuTrash2, LuCopy, LuLogOut, LuRotateCcw } from "react-icons/lu";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useEventLifecycleService } from "@/features/events/hooks/useEventLifecycleService";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
@@ -30,6 +30,8 @@ export const EditEventLifecycleProvider: React.FC<
     unarchiveEvent,
     duplicateEvent,
     deleteEvent,
+    reopenEvent,
+    isReopening,
     isArchiving,
     isUnarchiving,
     isDuplicating,
@@ -83,6 +85,34 @@ export const EditEventLifecycleProvider: React.FC<
       },
     );
   }, [confirmAndRun, duplicateEvent, openEventEditRootInNewTab, success, toastError]);
+
+  // Retirar o cancelamento: volta a rascunho apagando o que a execução criou — confirmação com ciência explícita.
+  const requestReopen = useCallback(() => {
+    void confirmAndRun(
+      async () => {
+        try {
+          await reopenEvent();
+          success("O evento voltou a ser rascunho. Ajuste o período e publique de novo quando quiser.", "Cancelamento retirado");
+        } catch (err) {
+          if (isConflict(err)) {
+            showInfo(err.message || "O evento já não está cancelado.");
+            return;
+          }
+          toastError(err instanceof Error ? err.message : "Erro ao retirar o cancelamento.");
+        }
+      },
+      {
+        title: "Retirar o cancelamento?",
+        description:
+          "O evento volta a ser rascunho com a estrutura de antes de começar: projetos, formulários, vínculos, sessões e membros continuam. As avaliações (respostas e anexos) e os resultados são apagados — no próximo início elas são criadas de novo.",
+        confirmText: "Retirar cancelamento",
+        cancelText: "Cancelar",
+        icon: LuRotateCcw,
+        keepOpenWhileRunning: true,
+        acknowledgementLabel: "Entendo que as avaliações e os resultados deste evento serão apagados.",
+      },
+    );
+  }, [confirmAndRun, reopenEvent, success, isConflict, showInfo, toastError]);
 
   const requestArchive = useCallback(() => {
     void confirmAndRun(
@@ -219,6 +249,8 @@ export const EditEventLifecycleProvider: React.FC<
     () => ({
       requestDuplicate,
       isDuplicating,
+      requestReopen,
+      isReopening,
       requestArchive,
       isArchiving,
       unarchiveEvent: unarchive,
@@ -231,6 +263,8 @@ export const EditEventLifecycleProvider: React.FC<
     [
       requestDuplicate,
       isDuplicating,
+      requestReopen,
+      isReopening,
       requestArchive,
       isArchiving,
       unarchive,

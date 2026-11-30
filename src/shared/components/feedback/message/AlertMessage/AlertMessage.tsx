@@ -1,6 +1,6 @@
 import { FC, useState } from "react";
 import classNames from "classnames";
-import { LuTriangleAlert, LuCircleAlert, LuInfo } from "react-icons/lu";
+import { LuTriangleAlert, LuCircleAlert, LuCircleCheck, LuInfo } from "react-icons/lu";
 import { IconType } from "react-icons";
 import MessageDismissButton from "../MessageDismissButton";
 import { AlertMessageProps } from "./types";
@@ -10,6 +10,7 @@ const iconMap: Record<string, IconType> = {
   danger: LuCircleAlert,
   warning: LuTriangleAlert,
   info: LuInfo,
+  success: LuCircleCheck,
 };
 
 const AlertMessage: FC<AlertMessageProps> = ({

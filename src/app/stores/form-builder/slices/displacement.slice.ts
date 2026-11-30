@@ -10,7 +10,7 @@ export const createDisplacementSlice: StateCreator<
   [],
   [],
   DisplacementActions
-> = (set, get) => ({
+> = (_set, get) => ({
   // ===== DISPLACEMENT DE ITENS (EXISTENTE) =====
 
   moveSelectedItemUp: function () {

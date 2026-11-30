@@ -72,7 +72,7 @@ export const buildUsersXlsxPayload = (
 ): XlsxExportPayload => {
   const active = users.filter((u) => u.status === "active");
   const inactive = users.filter((u) => u.status === "inactive");
-  const pending = users.filter((u) => u.status === "pending");
+  const pending = users.filter((u) => u.status === "awaiting_approval");
 
   const sheets: ExportSheet[] = [
     buildUsersSheet({ users, sheetName: "Todos" }),
@@ -82,7 +82,7 @@ export const buildUsersXlsxPayload = (
   if (inactive.length)
     sheets.push(buildUsersSheet({ users: inactive, sheetName: "Inativos" }));
   if (pending.length)
-    sheets.push(buildUsersSheet({ users: pending, sheetName: "Pendentes" }));
+    sheets.push(buildUsersSheet({ users: pending, sheetName: "Aguardando aprovação" }));
 
   return {
     filename: buildExportFilename({ entity: "usuarios", context }),

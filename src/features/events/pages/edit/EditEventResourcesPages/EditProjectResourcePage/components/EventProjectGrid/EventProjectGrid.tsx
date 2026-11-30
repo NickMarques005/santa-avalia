@@ -4,7 +4,6 @@ import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { TbFolderSearch } from "react-icons/tb";
 import SelectableWrapper from "@/shared/components/controls/toggle/selectable/SelectableWrapper";
-import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
 import EditProjectGridCard from "../EditProjectGridCard/EditProjectGridCard";
 import { EditProjectItem } from "@/features/events/types/edit/project/edit-project.types";
 import { ProjectItemActionHandlers } from "../../constants/projectItem.actions";
@@ -49,7 +48,7 @@ const EventProjectGrid: React.FC<EventProjectGridProps> = ({
   <BaseGrid<EditProjectItem>
     items={items}
     initialLoading={isLoading}
-    initialLoadingComponent={<SkeletonCardGrid gridGap={16} cardMinWidth={260} cardHeight={285} />}
+    skeletonCardHeight={285}
     renderCard={(project) => {
       const disabledReason = getSelectionDisabledReason?.(project);
       return (

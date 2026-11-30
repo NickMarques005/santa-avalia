@@ -162,49 +162,10 @@
   display: block;
 }
 
+// Fallback ocupa o lugar do .mapWrap (sem a borda/sombra dele)
 .mapFallback {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 2rem;
-  text-align: center;
-}
-
-.mapFallbackIcon {
-  width: 56px;
-  height: 56px;
-  border-radius: 999px;
-  background: linear-gradient(160deg, #fefefe 0%, #e5e6eb 100%);
-  border: 2px solid #e5e6eb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 0.25rem;
-}
-
-.mapFallbackTitleContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.mapFallbackTitle {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #374151;
-}
-
-.mapFallbackText {
-  margin: 0;
-  font-size: 0.8rem;
-  color: #9ca3af;
-  max-width: 28ch;
-  line-height: 1.5;
+  min-height: 240px;
+  max-width: 480px;
 }
 
 @include is-tablet-down {
@@ -213,7 +174,8 @@
     min-height: unset;
   }
 
-  .mapWrap {
+  .mapWrap,
+  .mapFallback {
     min-height: 220px;
     max-width: 100%;
   }
@@ -233,7 +195,8 @@
 }
 
 @include is-mobile-large-down {
-  .mapWrap {
+  .mapWrap,
+  .mapFallback {
     min-height: 180px;
   }
 

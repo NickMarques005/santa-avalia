@@ -14,6 +14,7 @@ const HorizontalScrollSlider = ({
   children,
   buttonVariant = "filled",
   iconColor = "#252525ff",
+  scrollAmount = SCROLL_AMOUNT,
 }: Props) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const { canScrollLeft, canScrollRight } =
@@ -22,7 +23,8 @@ const HorizontalScrollSlider = ({
   const handleScroll = (direction: "left" | "right") => {
     const el = containerRef.current;
     if (!el) return;
-    const amount = direction === "left" ? -SCROLL_AMOUNT : SCROLL_AMOUNT;
+    const step = scrollAmount === "page" ? el.clientWidth * 0.8 : scrollAmount;
+    const amount = direction === "left" ? -step : step;
     el.scrollBy({
       left: amount,
       behavior: "smooth",

@@ -166,6 +166,11 @@ export default defineConfig({
             return "vendor-motion";
           }
 
+          // GSAP: só a ilustração do Google Forms usa, entra junto do chunk lazy dela
+          if (id.includes("node_modules/gsap/") || id.includes("node_modules/@gsap/")) {
+            return "vendor-gsap";
+          }
+
           // Partículas
           if (
             id.includes("node_modules/tsparticles/") ||
@@ -272,7 +277,6 @@ export default defineConfig({
           if (id.includes("node_modules/html2canvas-pro/")) {
             return "vendor-snapshot";
           }
-
           // Utilitários leves
           if (
             id.includes("node_modules/clsx/") ||

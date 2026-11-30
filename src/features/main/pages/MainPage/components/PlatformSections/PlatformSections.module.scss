@@ -1,0 +1,225 @@
+@use "sass:list";
+@use "sass:string";
+@use "../../styles/landing" as *;
+
+// Ritmo vertical entre as seções (~120–160px)
+$section-gap: clamp(7.5rem, 11vw, 10rem);
+
+// Decaimento suave de uma luz: em vez de ir do pico ao zero em linha reta (que
+// marca a borda e vira "borrão"), segue uma curva com queda rápida no começo e
+// cauda longa, como luz real se espalhando. Termina na mesma cor com alpha 0
+// $color: triplet RGB (ex.: var(--light-coral)); $alpha: pico; $reach: onde chega a zero
+@function light-falloff($color, $alpha, $reach: 100%) {
+  $curve: (0: 1, 0.12: 0.85, 0.25: 0.64, 0.4: 0.4, 0.55: 0.21, 0.7: 0.09, 0.85: 0.025, 1: 0);
+  $stops: ();
+
+  @each $at, $k in $curve {
+    $stops: list.append(
+      $stops,
+      string.unquote("rgba(#{$color}, calc(#{$alpha} * #{$k})) calc(#{$reach} * #{$at})"),
+      $separator: comma
+    );
+  }
+
+  @return $stops;
+}
+
+// Some com a camada perto do topo e da base do wrapper, para não desenhar uma
+// linha no encontro com o hero e com o EventDaySection
+@mixin edge-fade {
+  $fade: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0,
+    #000 var(--light-edge-fade),
+    #000 calc(100% - var(--light-edge-fade)),
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-image: $fade;
+  mask-image: $fade;
+}
+
+.sections {
+  // Iluminação do trecho: valores de ajuste num lugar só
+  // Cores em triplets RGB para variar só o alpha
+  --light-coral: 255, 107, 121; // $landing-accent
+  --light-rose: 207, 65, 86; // rosa do fundo do shell
+  --light-wine: 128, 0, 32; // vinho do fundo do shell
+
+  // Topo: halo que escorre do hero para trás do Showcase (nasce acima do wrapper,
+  // então não há borda no encontro com o hero)
+  --light-hero-alpha: 0.2;
+  --light-hero-w: min(1400px, 120%);
+  --light-hero-h: 900px;
+  // Rim light externo do shell do Showcase
+  --light-shell-rim-alpha: 0.18;
+
+  // Base: nada aqui; a luz que sobe vem do brilho próprio do EventDaySection
+
+  // Vinheta nas laterais (escurece as bordas da tela); esmaece em cima e embaixo
+  // ao longo de --light-edge-fade para não marcar o começo/fim do wrapper
+  --light-vignette-alpha: 0.3;
+  --light-vignette-size: 22%;
+  --light-edge-fade: 20rem;
+
+  // Brilho de piso sob a faixa do Fluxo
+  --light-floor-alpha: 0.12;
+  --light-floor-w: min(1100px, 90%);
+  --light-floor-h: 280px;
+
+  // Filete neon entre Formulários e Google Forms
+  --light-divider-alpha: 0.6;
+  --light-divider-glow: 4px;
+
+  // Palcos (lido pelo mixin landing-stage): borda coral e brilho interno no topo
+  --light-edge-alpha: 0.26;
+  --light-rim-top-alpha: 0.08;
+  --light-stage-glow-alpha: 0.06;
+
+  // Grão
+  --light-grain-opacity: 0.04;
+
+  // Destaque dos títulos (o SectionTitle lê esta variável; fora daqui fica sem brilho)
+  --landing-title-glow: drop-shadow(0 0 18px rgba(var(--light-coral), 0.25));
+
+  // Respiração do brilho de piso
+  --light-breath-min: 0.7;
+  --light-breath-duration: 14s;
+
+  position: relative;
+  isolation: isolate;
+  // Só corta na horizontal: as luzes passam da largura sem gerar scroll
+  overflow-x: clip;
+
+  display: flex;
+  flex-direction: column;
+  gap: $section-gap;
+  width: 100%;
+  padding-block: 4rem 6rem;
+
+  @include is-mobile-down {
+    --light-hero-h: 600px;
+    --light-vignette-size: 14%;
+    --light-edge-fade: 10rem;
+
+    gap: 5rem;
+    padding-block: 2rem 4rem;
+  }
+
+  // Vinheta lateral, esmaecida em cima e embaixo pela máscara
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, var(--light-vignette-alpha)) 0%,
+      rgba(0, 0, 0, 0) var(--light-vignette-size),
+      rgba(0, 0, 0, 0) calc(100% - var(--light-vignette-size)),
+      rgba(0, 0, 0, var(--light-vignette-alpha)) 100%
+    );
+    @include edge-fade;
+  }
+
+  // Grão fino acima das luzes e abaixo do conteúdo, contra banding
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    @include edge-fade;
+    opacity: var(--light-grain-opacity);
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+// Formulários e Google Forms dividem o mesmo intervalo, com a linha no meio
+.formsGroup {
+  display: flex;
+  flex-direction: column;
+  gap: calc(#{$section-gap} / 2);
+
+  @include is-mobile-down {
+    gap: 2.5rem;
+  }
+}
+
+.dividerWrap {
+  @include landing-container;
+}
+
+.divider {
+  margin: 0;
+  border: 0;
+  height: 1px;
+  // Filete neon: some nas pontas, coral no meio; o drop-shadow segue o alpha do degradê
+  background: linear-gradient(
+    90deg,
+    rgba(var(--light-coral), 0) 0%,
+    rgba(var(--light-coral), var(--light-divider-alpha)) 50%,
+    rgba(var(--light-coral), 0) 100%
+  );
+  filter: drop-shadow(0 0 var(--light-divider-glow) rgba(var(--light-coral), 0.5));
+}
+
+.showcaseZone,
+.workflowZone {
+  position: relative;
+}
+
+// Halo do hero descendo atrás do shell do Showcase
+.showcaseZone::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: -12rem;
+  left: 50%;
+  width: var(--light-hero-w);
+  height: var(--light-hero-h);
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 30%,
+    rgba(var(--light-rose), var(--light-hero-alpha)) 0%,
+    rgba(var(--light-wine), calc(var(--light-hero-alpha) * 0.5)) 45%,
+    rgba(var(--light-wine), 0) 100%
+  );
+}
+
+// Brilho de piso sob a faixa do Fluxo, no tom do feixe (z-index -1: abaixo do conteúdo)
+.workflowZone::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  bottom: calc(var(--light-floor-h) / -2);
+  left: 50%;
+  width: var(--light-floor-w);
+  height: var(--light-floor-h);
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse closest-side,
+    light-falloff(var(--light-coral), var(--light-floor-alpha))
+  );
+}
+
+// Respiração lenta de opacidade no brilho de piso, só enquanto o trecho está visível
+@keyframes light-breath {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: var(--light-breath-min);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .breathing .workflowZone::after {
+    animation: light-breath var(--light-breath-duration) ease-in-out infinite;
+  }
+}

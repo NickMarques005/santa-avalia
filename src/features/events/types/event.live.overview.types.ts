@@ -14,7 +14,8 @@ import type { ProjectGroupMember } from "@/features/projects/types/project.types
 // - completed: todas as avaliações (avaliador × vínculo) concluídas
 // - in_progress: alguma concluída ou em andamento/pausada
 // - pending: nada iniciado
-export type LiveSessionProjectState = "completed" | "in_progress" | "pending" | "unassigned";
+// - open: o que falta são só vínculos abertos que ninguém pegou (não é falha: qualquer avaliador habilitado pode pegar)
+export type LiveSessionProjectState = "completed" | "in_progress" | "pending" | "open" | "unassigned";
 
 export interface LiveSessionProjectProgress {
   projectId: string;
@@ -27,8 +28,10 @@ export interface LiveSessionProjectProgress {
   // cada avaliador de cada vínculo conta como 1 avaliação (X/X avaliações)
   totalEvaluations: number;
   completedEvaluations: number;
-  // vínculos designados à sessão sem nenhum avaliador (gradedEvaluators vazio)
+  // vínculos DESIGNADOS (restritos) sem nenhum avaliador — o aberto vazio não conta aqui
   unassignedFormAssignmentCount: number;
+  // vínculos abertos que ninguém pegou; cada um vale 1 avaliação pendente em totalEvaluations
+  openAwaitingCount: number;
   state: LiveSessionProjectState;
 }
 

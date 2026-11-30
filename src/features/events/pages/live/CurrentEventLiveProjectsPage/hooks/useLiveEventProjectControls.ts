@@ -1,8 +1,9 @@
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useFilter } from "@/shared/hooks/controls/useFilter";
 import { useSorter } from "@/shared/hooks/controls/useSorter";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
+import { useSearchParamList } from "@/shared/hooks/params/useSearchParam";
 import {
   LIVE_PROJECT_SCOPE_VALUES,
   LIVE_PROJECT_SORT_VALUES,
@@ -15,17 +16,25 @@ import type {
   LiveProjectStateFilter,
 } from "@/features/events/types/event.live.project.types";
 
+// Sessão e projeto moram na URL (`?sessionId=`, `?projectId=`, repetíveis): `sessionId` traz os projetos da sessão,
+// `projectId` o projeto em si. Chegando por link, a aba abre em "Todos" — o recorte nem sempre é do usuário.
 export function useLiveEventProjectControls() {
-  // `?sessionId=` (vindo do "Ver projetos" do calendário): abre em "Todos" já filtrado pela sessão — os projetos
-  // da sessão nem sempre são do usuário. Só vale na entrada; depois o filtro é estado local como os demais.
-  const [searchParams] = useSearchParams();
-  const initialSessionId = searchParams.get("sessionId");
+  const [sessionIds, setSessionIds] = useSearchParamList("sessionId");
+  const [projectIds, setProjectIds] = useSearchParamList("projectId");
+  const [, setSearchParams] = useSearchParams();
+  const hasUrlTargets = sessionIds.length > 0 || projectIds.length > 0;
 
   const scopeControls = useFilter<LiveProjectScope>({
     allowUndefined: false,
-    initialValue: initialSessionId ? "all" : "mine",
+    initialValue: hasUrlTargets ? "all" : "mine",
     allowedValues: LIVE_PROJECT_SCOPE_VALUES,
   });
+
+  // A página já montada pode receber um link novo (o initialValue só vale no 1º render).
+  const { onChange: changeScope } = scopeControls;
+  useEffect(() => {
+    if (hasUrlTargets) changeScope("all");
+  }, [hasUrlTargets, changeScope]);
 
   const sorterControls = useSorter<LiveProjectSortType>({
     allowUndefined: false,
@@ -40,41 +49,57 @@ export function useLiveEventProjectControls() {
   });
 
   const disciplineFilterControls = useFilter<string>({ allowUndefined: true });
-  const sessionFilterControls = useFilter<string>({ allowUndefined: true, initialValue: initialSessionId });
-
   const searchControls = useSearchInput({ debounceMs: 400 });
 
-  const isFilterActive =
+  // O que não veio da URL: decide se o fallback fala "…ou aos outros filtros".
+  const hasOtherFilters =
     stateFilterControls.selected !== "all" ||
     !!disciplineFilterControls.selected ||
-    !!sessionFilterControls.selected ||
     !!searchControls.debouncedSearch.trim();
+  const isFilterActive = hasOtherFilters || hasUrlTargets;
 
-  // reset/onChange/clearSearch são estáveis (useCallback nos hooks-base)
+  // reset/clearSearch são estáveis (useCallback nos hooks-base)
   const { reset: resetState } = stateFilterControls;
   const { reset: resetDiscipline } = disciplineFilterControls;
-  const { reset: resetSession } = sessionFilterControls;
   const { clearSearch } = searchControls;
-  const { onChange: changeScope } = scopeControls;
+
+  const removeTarget = useCallback(
+    (kind: "session" | "project", id: string) => {
+      if (kind === "session") setSessionIds(sessionIds.filter((value) => value !== id));
+      else setProjectIds(projectIds.filter((value) => value !== id));
+    },
+    [sessionIds, projectIds, setSessionIds, setProjectIds],
+  );
 
   const resetFilters = useCallback(() => {
     resetState();
     resetDiscipline();
-    resetSession();
     clearSearch();
-  }, [resetState, resetDiscipline, resetSession, clearSearch]);
+    setSearchParams(
+      (prev) => {
+        prev.delete("sessionId");
+        prev.delete("projectId");
+        return prev;
+      },
+      { replace: true },
+    );
+  }, [resetState, resetDiscipline, clearSearch, setSearchParams]);
 
-  // As opções de disciplina/sessão saem do escopo (Meus/Todos): ao trocar de
-  // escopo, um filtro selecionado pode nem existir mais na lista — descarta
-  // pra não deixar o usuário preso numa listagem vazia sem entender o motivo.
+  // As opções de disciplina saem do escopo (Meus/Todos): ao trocar, a escolhida pode nem existir mais na lista —
+  // descarta pra não prender o usuário numa listagem vazia. Sessão/projeto ficam: têm nome próprio no pill.
   const onScopeChange = useCallback(
     (scope: LiveProjectScope | undefined) => {
       changeScope(scope);
       resetDiscipline();
-      resetSession();
     },
-    [changeScope, resetDiscipline, resetSession]
+    [changeScope, resetDiscipline],
   );
+
+  // O painel escolhe uma sessão por vez (trocar substitui); várias só chegam por link.
+  const sessionSheetControls = {
+    selected: sessionIds.length === 1 ? sessionIds[0] : undefined,
+    onChange: (value: string | undefined) => setSessionIds(value ? [value] : []),
+  };
 
   // params prontos pra passar ao service de listagem paginada
   const queryParams: LiveEventProjectsQuery = {
@@ -82,7 +107,8 @@ export function useLiveEventProjectControls() {
     sort: sorterControls.selected,
     search: searchControls.debouncedSearch.trim() || undefined,
     disciplineId: disciplineFilterControls.selected,
-    sessionId: sessionFilterControls.selected,
+    sessionIds,
+    projectIds,
     state: stateFilterControls.selected === "all" ? undefined : stateFilterControls.selected,
   };
 
@@ -91,8 +117,12 @@ export function useLiveEventProjectControls() {
     sorterControls,
     stateFilterControls,
     disciplineFilterControls,
-    sessionFilterControls,
+    sessionSheetControls,
     searchControls,
+    sessionIds,
+    projectIds,
+    removeTarget,
+    hasOtherFilters,
     isFilterActive,
     resetFilters,
     queryParams,

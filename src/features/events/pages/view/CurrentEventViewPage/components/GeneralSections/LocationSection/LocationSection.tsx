@@ -1,11 +1,10 @@
 import React from "react";
 import CustomMapPreview from "@/shared/components/media/map/CustomMapPreview";
+import MapEmptyState from "@/shared/components/media/map/MapEmptyState";
 import { LuMapPin, LuExternalLink } from "react-icons/lu";
 import styles from "./LocationSection.module.scss";
 import type { LocationSectionProps } from "./types";
-import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { FaMapMarkedAlt } from "react-icons/fa";
-import { GrMap } from "react-icons/gr";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard/PageSectionCard";
 
 // Gera o link de busca do Google Maps a partir de coordenadas ou, na falta delas, do endereço em texto
@@ -82,8 +81,8 @@ const LocationSection: React.FC<LocationSectionProps> = ({ location }) => {
           )}
         </div>
 
-        <div className={styles.mapPreviewWrapper}>
-          {hasCoords ? (
+        {hasCoords ? (
+          <div className={styles.mapPreviewWrapper}>
             <CustomMapPreview
               lat={location.latitude!}
               lng={location.longitude!}
@@ -92,21 +91,18 @@ const LocationSection: React.FC<LocationSectionProps> = ({ location }) => {
               className={styles.customMapPreview}
               disableInteraction
             />
-          ) : (
-            <div className={styles.mapFallback}>
-              <EmptyStateFallback
-                icon={<GrMap size={24} />}
-                title="Mapa indisponível"
-                description={
-                  location.address
-                    ? "A localização exata ainda não foi configurada. Use o endereço informado para chegar ao local."
-                    : "Os organizadores ainda não configuraram a localização deste evento."
-                }
-                className={styles.mapEmptyState}
-              />
-            </div>
-          )}
-        </div>
+          </div>
+        ) : (
+          <MapEmptyState
+            title="Mapa indisponível"
+            description={
+              location.address
+                ? "A localização exata ainda não foi configurada. Use o endereço informado para chegar ao local."
+                : "Os organizadores ainda não configuraram a localização deste evento."
+            }
+            className={styles.mapFallback}
+          />
+        )}
       </div>
     </PageSectionCard>
   );

@@ -11,6 +11,7 @@ import LiveProjectAssignedBadge from "@/features/events/components/_cards/LiveEv
 import { LIVE_PROJECT_STATE_CONFIG } from "@/features/events/constants/liveProjectControls.options";
 import type { LiveEventProjectItem } from "@/features/events/types/event.live.project.types";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import { LIVE_PROJECT_COVER_CAUSTICS } from "@/features/events/constants/liveProjectCover.constants";
 
 interface LiveProjectDetailHeaderProps {
   project: LiveEventProjectItem;
@@ -24,7 +25,9 @@ const LiveProjectDetailHeader: React.FC<LiveProjectDetailHeaderProps> = ({ proje
   // null = quem consulta não gerencia nem avalia o projeto: sem andamento e sem atalho para avaliações.
   const stateConfig = project.evaluationState ? LIVE_PROJECT_STATE_CONFIG[project.evaluationState] : null;
   const stateColor = stateConfig?.color;
-  const hasEvaluations = project.totalEvaluations > 0;
+  // Aberto e ninguém pegou: ainda não há avaliação para contar.
+  const isOpenAwaiting = project.evaluationState === "open";
+  const hasEvaluations = project.totalEvaluations > 0 && !isOpenAwaiting;
   const progress = hasEvaluations ? (project.completedEvaluations / project.totalEvaluations) * 100 : 0;
   const avatarSize = isMobileLargeDown ? 160 : 220;
   const fallbackIconSize = isMobileLargeDown ? 28 : 36;
@@ -32,7 +35,7 @@ const LiveProjectDetailHeader: React.FC<LiveProjectDetailHeaderProps> = ({ proje
   return (
     <div className={styles.wrap}>
       <AvatarWrap
-        src={undefined}
+        src={project.avatarUrl}
         alt={project.name}
         icon={FaRegFolderOpen}
         shape="rounded"
@@ -41,6 +44,9 @@ const LiveProjectDetailHeader: React.FC<LiveProjectDetailHeaderProps> = ({ proje
         aspectRatio={14 / 9}
         scheme="lagoon"
         variant="filled"
+        // mesmo fundo do card da lista (variável definida no .wrap)
+        color="var(--live-project-cover-bg)"
+        caustics={LIVE_PROJECT_COVER_CAUSTICS}
       />
 
       <div className={styles.info}>
@@ -79,7 +85,11 @@ const LiveProjectDetailHeader: React.FC<LiveProjectDetailHeaderProps> = ({ proje
                 </span>
               </div>
               <span className={styles.progressCaption}>
-                {hasEvaluations ? "avaliações concluídas no evento" : "nenhum avaliador designado"}
+                {hasEvaluations
+                  ? "avaliações finalizadas no evento"
+                  : isOpenAwaiting
+                    ? "avaliação aberta: qualquer avaliador do evento pode começar"
+                    : "nenhum avaliador designado"}
               </span>
             </div>
 

@@ -33,6 +33,9 @@ export interface ConfirmationFloatingPanelProps {
   validationInputTitle?: string;
   validationInputPlaceholder?: string;
   validationErrorMessage?: string;
+  // Alternativa mais leve ao campo digitado: um checkbox com este texto ("Entendo que…") precisa
+  // estar marcado para habilitar o confirmar. Para ações em massa com efeito em cascata.
+  acknowledgementLabel?: string;
   // Conteúdo extra renderizado acima dos botões (depois da descrição e do
   // campo de validação) — ex: um checkbox de opção da ação. Se tiver estado,
   // o filho deve ser um componente com estado próprio: passar um ReactNode

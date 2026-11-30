@@ -1,6 +1,6 @@
 import React from "react";
 import { LuArrowRight } from "react-icons/lu";
-import GenericHorizontalCardSlider from "@/features/templates/components/GenericHorizontalCardSlider";
+import GenericHorizontalCardSlider from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/components/GenericHorizontalCardSlider";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import { ReportTemplatePickerButton } from "@/features/reports/components/ReportTemplatePicker";
 import { useReportTemplatePresets } from "@/features/reports/hooks/useReportTemplatePresets";

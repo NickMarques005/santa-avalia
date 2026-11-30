@@ -5,7 +5,7 @@ import type {
   CreateAdminUserPayload,
 } from "@/features/admin/types/adminUser.types";
 import type { Response } from "@/shared/types/api/response.types";
-import type { CreateUserFormValues } from "@/features/admin/components/CreateUserFloatingPanel/types";
+import type { CreateUserFormValues } from "@/features/admin/pages/ManageUsersPage/components/CreateUserFloatingPanel/types";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 
 interface UseUserCreateActionsParams {

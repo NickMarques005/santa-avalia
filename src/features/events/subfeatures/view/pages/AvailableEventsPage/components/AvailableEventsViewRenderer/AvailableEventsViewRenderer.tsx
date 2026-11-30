@@ -9,9 +9,9 @@ import type { AppEventItem } from "@/shared/types/event/event.item.types";
 import type { AvailableEventsViewRendererProps } from "./types";
 import styles from "./AvailableEventsViewRenderer.module.scss";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import AppEventGridCard from "@/features/events/subfeatures/view/components/AppEventGridCard";
-import AppEventListCard from "@/features/events/subfeatures/view/components/AppEventListCard";
-import MobileAppEventListCard from "@/features/events/subfeatures/view/components/MobileAppEventListCard";
+import AppEventGridCard from "@/features/events/subfeatures/view/pages/AvailableEventsPage/components/AppEventGridCard";
+import AppEventListCard from "@/features/events/subfeatures/view/pages/AvailableEventsPage/components/AppEventListCard";
+import MobileAppEventListCard from "@/features/events/subfeatures/view/pages/AvailableEventsPage/components/MobileAppEventListCard";
 
 const AvailableEventsViewRenderer: React.FC<
   AvailableEventsViewRendererProps

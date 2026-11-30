@@ -5,7 +5,7 @@ import pageStyles from "../../styles/public-event-page.module.scss";
 import MidSection from "@/shared/components/composition/section/MidSection";
 import BasePillsList from "@/shared/components/display/list/BasePillsList/BasePillsList";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import UserProfilePillCard from "@/features/user/components/_cards/UserProfilePillCard/UserProfilePillCard";
+import UserProfilePillCard from "@/features/main/pages/PublicEventCollaboratorsPage/components/UserProfilePillCard/UserProfilePillCard";
 import { usePublicEventDetails } from "../../contexts/PublicEventDetailsContext";
 import { useEventCollaboratorsBehavior } from "./hooks/useEventCollaboratorsBehavior";
 import sectionStyles from "../../styles/section-header.module.scss";

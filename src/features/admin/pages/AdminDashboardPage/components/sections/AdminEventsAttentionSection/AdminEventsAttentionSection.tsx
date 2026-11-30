@@ -8,7 +8,7 @@ import { FiCalendar } from "react-icons/fi";
 import { AdminEventItem } from "@/shared/types/event/event.item.types";
 import styles from "./AdminEventsAttentionSection.module.scss";
 import { useAdminEventsBehavior } from "../../../hooks/useAdminEventsBehavior";
-import AdminEventSliderCard from "@/features/admin/components/_cards/AdminEventSliderCard";
+import AdminEventSliderCard from "@/features/admin/pages/AdminDashboardPage/components/AdminEventSliderCard";
 import { getEventViewPath } from "@/shared/constants/paths/app/event/eventPaths";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteAdminManageEventPaths } from "@/shared/constants/paths/app/admin/adminPaths";

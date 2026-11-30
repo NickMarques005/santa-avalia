@@ -18,7 +18,7 @@ import type {
 import type { AvatarGroupMember } from "@/shared/types/components/avatar.types";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import CustomBadge from "@/shared/components/primitives/badge/CustomBadge";
-import ChecklistProgressBadge from "../shared/ChecklistProgressBadge";
+import ChecklistProgressBadge from "../../../../../../../tasks/components/_cards/shared/ChecklistProgressBadge";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useTaskCardActions } from "@/features/tasks/hooks/useTaskCardActions";
 import type { TaskCardActionValue } from "@/features/tasks/hooks/useTaskCardActions";

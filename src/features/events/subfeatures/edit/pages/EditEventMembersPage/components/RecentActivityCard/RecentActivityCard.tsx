@@ -4,7 +4,7 @@ import { LuArrowRight, LuActivity } from "react-icons/lu";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import DefaultEventActivityCard from "@/features/activities/components/_cards/DefaultEventActivityCard";
+import DefaultEventActivityCard from "@/features/events/subfeatures/edit/pages/EditEventMembersPage/components/DefaultEventActivityCard";
 import { useGetEventActivities } from "@/features/activities/services/useGetEventActivities.api";
 import { useActivityLastSeen } from "@/features/activities/hooks/useActivityLastSeen";
 import { isEventActivityUnread } from "@/features/activities/helpers/activityLastSeen.helpers";

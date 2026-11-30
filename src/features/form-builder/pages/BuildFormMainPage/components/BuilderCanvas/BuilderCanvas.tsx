@@ -20,9 +20,9 @@ import MarqueeSelectionBox from "@/shared/components/utility/selection/MarqueeSe
 import BuilderFloatingSaveBadge from "../BuilderFloatingSaveBadge";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import RemoteDragStackOverlay from "../../../../components/collaboration/RemoteDragStackOverlay";
-import FormStructureLockedBanner from "../../../../components/FormStructureLockedBanner";
-import PresentationFormSyncBanner from "../../../../components/PresentationFormSyncBanner";
-import { FormRevisionBanner } from "../../../../components/FormRevision";
+import FormStructureLockedBanner from "../FormStructureLockedBanner";
+import PresentationFormSyncBanner from "../PresentationFormSyncBanner";
+import { FormRevisionBanner } from "../FormRevision";
 import { useIsFormStructureLocked } from "../../../../hooks/useIsFormStructureLocked";
 
 const BuilderCanvas: React.FC<BuilderCanvasProps> = ({

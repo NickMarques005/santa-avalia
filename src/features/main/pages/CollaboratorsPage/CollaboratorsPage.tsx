@@ -16,7 +16,7 @@ import type { AppUser } from "@/shared/types/user/user.types";
 import HeaderCollaboratorsContainer from "./components/HeaderCollaboatorsContainer";
 import MidSection from "../../../../shared/components/composition/section/MidSection";
 import CustomAnimatedSlider from "@/shared/components/media/slider/CustomAnimatedSlider";
-import UserProfileSliderCard from "@/features/user/components/_cards/UserProfileSliderCard";
+import UserProfileSliderCard from "@/features/main/pages/CollaboratorsPage/components/UserProfileSliderCard";
 import SkeletonSliderCard from "@/shared/components/feedback/skeleton/card/SkeletonSliderCard";
 import ContentContainer from "@/shared/components/layout/ContentContainer";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";

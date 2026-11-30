@@ -4,7 +4,7 @@ import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import SelectableWrapper from "@/shared/components/controls/toggle/selectable/SelectableWrapper";
 import { IoDocumentAttachOutline } from "react-icons/io5";
-import ProjectFormAssignmentCard from "@/features/events/subfeatures/edit/components/ProjectFormAssignmentCard";
+import ProjectFormAssignmentCard from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/components/ProjectFormAssignmentCard";
 import { toProjectFormAssignmentView } from "@/features/form/helpers/mapEventFormAssignmentItem.helper";
 import type { SessionFormAssignmentItem } from "@/features/events/subfeatures/edit/types/session/session-assignable-item.types";
 

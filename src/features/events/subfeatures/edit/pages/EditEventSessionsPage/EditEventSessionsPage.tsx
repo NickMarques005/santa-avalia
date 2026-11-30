@@ -29,7 +29,7 @@ import SessionsToolbar from "./components/SessionsToolbar";
 import SessionsList from "./components/SessionsList";
 import EditEventSessionsPageHeader from "./components/EditEventSessionsPageHeader";
 import EditEventSessionControls from "./components/EditEventSessionControls";
-import EventScheduleFloatingPanel from "@/features/events/subfeatures/edit/components/EventScheduleFloatingPanel";
+import EventScheduleFloatingPanel from "@/features/events/subfeatures/edit/pages/EditEventSessionsPage/components/EventScheduleFloatingPanel";
 import { useSessionsPageData } from "./hooks/useSessionsPageData";
 import { useSessionAssignmentActions } from "./hooks/useSessionAssignmentActions";
 import { useSessionInfoActions } from "./hooks/useSessionInfoActions";

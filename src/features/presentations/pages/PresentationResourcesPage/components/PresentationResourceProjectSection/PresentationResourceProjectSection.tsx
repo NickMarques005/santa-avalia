@@ -10,7 +10,7 @@ import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
 import PresentationProjectFloatingPanel from "@/features/presentations/components/PresentationProjectFloatingPanel/PresentationProjectFloatingPanel";
 import LinkPresentationFormFloatingPanel from "@/features/presentations/components/LinkPresentationFormFloatingPanel/LinkPresentationFormFloatingPanel";
-import PresentationFormEvaluatorsFloatingPanel from "@/features/presentations/components/PresentationFormEvaluatorsFloatingPanel";
+import PresentationFormEvaluatorsFloatingPanel from "@/features/presentations/pages/PresentationResourcesPage/components/PresentationFormEvaluatorsFloatingPanel";
 import { usePresentationOutlet } from "@/features/presentations/components/PresentationStructure/presentationOutlet";
 import type { PresentationProject, PresentationProjectForm } from "@/features/presentations/types/presentation.types";
 import PresentationResourceProjectItem from "./components/PresentationResourceProjectItem";

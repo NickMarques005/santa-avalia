@@ -10,8 +10,8 @@ import {
 } from "@/features/admin/constants/user-status.map.labels";
 import { ReportType } from "@/shared/types/report/report.types";
 import type { AdminReportItem } from "@/features/admin/types/adminReport.types";
-import type { AdminReportMenuAction } from "../adminReportCard.types";
-import { buildAdminReportMenuOptions } from "../shared/adminReportMenuOptions";
+import type { AdminReportMenuAction } from "../../../../components/_cards/adminReportCard.types";
+import { buildAdminReportMenuOptions } from "../../../../components/_cards/shared/adminReportMenuOptions";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import styles from "./AdminReportInlineCard.module.scss";
 import images from "@/shared/utils/ui/images/images";

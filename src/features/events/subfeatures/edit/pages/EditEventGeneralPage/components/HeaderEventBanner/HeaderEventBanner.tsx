@@ -4,7 +4,7 @@ import { HeaderEventBannerProps } from "./types";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useBannerActions } from "./hooks/useBannerActions";
 import BannerBackground from "./components/BannerBackground";
-import EventStatusIndicator from "@/features/events/subfeatures/edit/components/EventStatusIndicator";
+import EventStatusIndicator from "@/features/events/subfeatures/edit/pages/EditEventGeneralPage/components/EventStatusIndicator";
 import BannerInfoPills from "./components/BannerInfoPills";
 import BannerActions from "./components/BannerActions";
 import { BiCalendarStar } from "react-icons/bi";

@@ -14,7 +14,7 @@ import useListReports from "@/features/reports/services/useListReports.api";
 import useReportCounts from "@/features/reports/services/useReportCounts.api";
 import { useReportListControls } from "@/features/reports/hooks/useReportListControls";
 import ReportShareLinkFloatingPanel from "@/features/reports/components/ReportShareLinkFloatingPanel";
-import EventReportSchedulesSection from "@/features/reports/components/EventReportSchedulesSection/EventReportSchedulesSection";
+import EventReportSchedulesSection from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/components/EventReportSchedulesSection/EventReportSchedulesSection";
 import EventReportsSection from "./components/EventReportsSection";
 import SuggestedReportTemplatesRow from "./components/SuggestedReportTemplatesRow";
 import { useEventReportActions } from "./hooks/useEventReportActions";

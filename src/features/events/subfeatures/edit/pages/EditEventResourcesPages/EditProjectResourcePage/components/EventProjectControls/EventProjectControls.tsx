@@ -36,7 +36,7 @@ import FilterSheet, {
 } from "@/shared/components/composition/control/FilterSheet";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useSimpleToggle } from "@/shared/hooks/toggle/useSimpleToggle";
-import FormLinksButtonLink from "@/features/events/subfeatures/edit/components/FormLinksButtonLink";
+import FormLinksButtonLink from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/components/FormLinksButtonLink";
 import styles from "./EventProjectControls.module.scss";
 
 interface EventProjectControlsProps {

@@ -5,7 +5,7 @@ import ManageRequestsHeader from "./components/ManageRequestsHeader/ManageReques
 import AdminRequestControls from "./components/AdminRequestControls/AdminRequestControls";
 import AdminRequestTable from "./components/AdminRequestTable/AdminRequestTable";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
-import RejectRequestFloatingPanel from "@/features/invitation/components/RejectRequestFloatingPanel";
+import RejectRequestFloatingPanel from "@/features/admin/pages/ManageRequestsPage/components/RejectRequestFloatingPanel";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { getAdminRequestColumnVisibility } from "./components/AdminRequestTableColumns/AdminRequestTableColumns";
 import { useRequestsBehavior } from "./hooks/useRequestsBehavior";

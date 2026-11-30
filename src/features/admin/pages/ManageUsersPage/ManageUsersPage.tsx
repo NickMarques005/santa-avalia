@@ -14,8 +14,8 @@ import useAdminUserManagementActions from "./hooks/useAdminUserManagementActions
 import useAppUserBehavior from "./hooks/useAppUserBehavior";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
 import { LuTrash2 } from "react-icons/lu";
-import CreateUserFloatingPanel from "../../components/CreateUserFloatingPanel";
-import MobileUserDetailsFloatingPanel from "../../components/MobileUserDetailsFloatingPanel";
+import CreateUserFloatingPanel from "./components/CreateUserFloatingPanel";
+import MobileUserDetailsFloatingPanel from "./components/MobileUserDetailsFloatingPanel";
 import { textHighlight } from "@/shared/utils/string/textHighlight";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import ChooseExportThemeFloatingPanel from "@/features/export/components/ChooseExportThemeFloatingPanel";

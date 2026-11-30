@@ -14,7 +14,7 @@ import FormField from "@/shared/components/form/FormField";
 import FormInputField from "@/shared/components/controls/input/FormInputField";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
-import { createUserSchema } from "../../validations/createUserSchema.validation";
+import { createUserSchema } from "../../../../validations/createUserSchema.validation";
 
 const CreateUserFloatingPanel: React.FC<CreateUserFloatingPanelProps> = ({
   isOpen,

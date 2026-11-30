@@ -35,7 +35,7 @@ import { computeFormLinkAttentionMessages } from "./helpers/computeFormLinkAtten
 import { getFormLinksColumns } from "./components/FormLinksTableColumns/FormLinksTableColumns";
 import FormLinksSection from "./components/FormLinksSection/FormLinksSection";
 import MissingEvaluatorsSectionCard from "./components/MissingEvaluatorsSectionCard";
-import AddFormAssignmentsFloatingPanel from "@/features/events/subfeatures/edit/components/AddFormAssignmentsFloatingPanel";
+import AddFormAssignmentsFloatingPanel from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/components/AddFormAssignmentsFloatingPanel";
 import { GRID_PAGE_SIZE } from "@shared/constants/layout/grid.constants";
 
 const EditProjectFormLinksPage: React.FC = () => {

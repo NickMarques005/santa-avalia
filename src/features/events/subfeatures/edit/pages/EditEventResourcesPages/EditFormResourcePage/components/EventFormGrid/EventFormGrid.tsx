@@ -4,7 +4,7 @@ import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptySt
 import { TbFileSearch } from "react-icons/tb";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import { EditFormItem } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
-import ProjectFormsGridCard from "@/features/form/components/_cards/ProjectFormsGridCard";
+import ProjectFormsGridCard from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/components/ProjectFormsGridCard";
 import useFormsPresence from "@/features/form-builder/services/useFormsPresence.api";
 import SelectableWrapper from "@/shared/components/controls/toggle/selectable/SelectableWrapper";
 import {

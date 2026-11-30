@@ -7,7 +7,7 @@ import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
 import SkeletonCardList from "@/shared/components/feedback/skeleton/list/SkeletonCardList";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import AdminReportInlineCard from "@/features/admin/components/_cards/AdminReportInlineCard";
+import AdminReportInlineCard from "@/features/admin/pages/AdminDashboardPage/components/AdminReportInlineCard";
 import { useListAdminReports } from "@/features/admin/services/reportManagement/useListAdminReports.api";
 import { useAdminReportCardActions } from "@/features/admin/hooks/useAdminReportCardActions";
 import AdminReportActionPanels from "@/features/admin/components/AdminReportActionPanels";

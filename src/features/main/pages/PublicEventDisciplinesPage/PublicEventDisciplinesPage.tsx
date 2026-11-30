@@ -12,8 +12,8 @@ import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptySt
 import {
   ClickCardTrigger,
   PublicDisciplineHoverCard,
-} from "@/features/main/components/PublicResourceHoverCards";
-import PillDisciplineCard from "@/features/disciplines/components/_cards/PillDisciplineCard";
+} from "@/features/main/pages/PublicEventDisciplinesPage/components/PublicResourceHoverCards";
+import PillDisciplineCard from "@/features/main/pages/PublicEventDisciplinesPage/components/PillDisciplineCard";
 import { useEventDisciplinesBehavior } from "./hooks/useEventDisciplinesBehavior";
 import clsx from "clsx";
 import { MdError, MdSchool } from "react-icons/md";

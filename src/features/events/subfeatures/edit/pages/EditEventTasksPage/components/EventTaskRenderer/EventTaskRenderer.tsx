@@ -2,7 +2,7 @@ import SkeletonTaskGridCard from "@/shared/components/feedback/skeleton/card/tas
 import SkeletonTaskListCard from "@/shared/components/feedback/skeleton/card/task/SkeletonTaskListCard";
 import BaseList from "@/shared/components/display/list/BaseList";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import DefaultTaskCard from "@/features/tasks/components/_cards/DefaultTaskCard";
+import DefaultTaskCard from "@/features/events/subfeatures/edit/pages/EditEventTasksPage/components/DefaultTaskCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { LuInbox, LuSearchX } from "react-icons/lu";
 import styles from "./EventTaskRenderer.module.scss";

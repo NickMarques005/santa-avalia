@@ -4,7 +4,7 @@ import ContentSection from "@/shared/components/composition/section/ContentSecti
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import CollapsibleActionGroup from "@/shared/components/composition/action-bar/CollapsibleActionGroup";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import DisciplinePillCard from "@/features/events/subfeatures/edit/components/DisciplinePillCard";
+import DisciplinePillCard from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/components/DisciplinePillCard";
 import { usePaginatedItems } from "@/shared/hooks/data/usePaginatedItems";
 import { ProjectDisciplineLink } from "@/features/events/subfeatures/edit/types/project/edit-project.types";
 import { RiBookShelfLine } from "react-icons/ri";

@@ -5,7 +5,7 @@ import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback/EmptyStateFallback";
 import styles from "./SuggestedDisciplineTemplatesSectionCard.module.scss";
 import { TemplateDiscipline } from "@/features/templates/types/template-discipline.types";
-import DisciplineTemplateCard from "@/features/disciplines/components/_cards/DisciplineTemplateCard";
+import DisciplineTemplateCard from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/components/DisciplineTemplateCard";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 
 const DISCIPLINE_TEMPLATES_ROUTE = `${CompleteDesktopPaths.LIBRARY_TEMPLATES}/disciplinas`;

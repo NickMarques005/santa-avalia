@@ -6,7 +6,7 @@ import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptySt
 import CollapsibleActionGroup from "@/shared/components/composition/action-bar/CollapsibleActionGroup";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import SelectableWrapper from "@/shared/components/controls/toggle/selectable/SelectableWrapper";
-import ProjectFormAssignmentCard from "@/features/events/subfeatures/edit/components/ProjectFormAssignmentCard";
+import ProjectFormAssignmentCard from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/components/ProjectFormAssignmentCard";
 import { usePaginatedItems } from "@/shared/hooks/data/usePaginatedItems";
 import { ProjectFormAssignmentView } from "@/features/events/subfeatures/edit/types/project/edit-project.types";
 import type { SelectionState } from "@/shared/types/ui/selection.types";

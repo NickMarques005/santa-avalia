@@ -10,7 +10,7 @@ import { LuChartColumn, LuUndo2, LuUserX } from "react-icons/lu";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import type { useSelfNoShow } from "@/features/evaluations/hooks/useSelfNoShow";
-import PresentationRevisionBanner from "@/features/presentations/components/PresentationRevisionBanner/PresentationRevisionBanner";
+import PresentationRevisionBanner from "@/features/evaluations/pages/MakeEvaluationPage/components/PresentationRevisionBanner/PresentationRevisionBanner";
 
 interface MakeEvaluationNoticesProps {
   bundle: EvaluationDetailBundle;

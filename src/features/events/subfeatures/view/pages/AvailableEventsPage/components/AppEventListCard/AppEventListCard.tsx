@@ -1,9 +1,9 @@
 import React from "react";
 import clsx from "clsx";
 import styles from "./AppEventListCard.module.scss";
-import overlay from "../../../../components/_cards/styles/EventCardOverlay.module.scss";
+import overlay from "../../../../../../components/_cards/styles/EventCardOverlay.module.scss";
 import images from "@/shared/utils/ui/images/images";
-import AppEventCardDropdown from "../../../../components/_cards/shared/AppEventCardDropdown";
+import AppEventCardDropdown from "../../../../../../components/_cards/shared/AppEventCardDropdown";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import { AppEventListCardProps } from "./types";
 import { TbCalendarEvent, TbEdit, TbHistory } from "react-icons/tb";

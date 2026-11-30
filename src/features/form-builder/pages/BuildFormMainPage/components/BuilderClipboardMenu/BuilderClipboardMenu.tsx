@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo } from "react";
 import ReactDOM from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { useBuilderClipboardMenu } from "../../contexts/BuilderClipboardMenuContext";
+import { useBuilderClipboardMenu } from "../../../../contexts/BuilderClipboardMenuContext";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import styles from "./BuilderClipboardMenu.module.scss";
 import clsx from "clsx";

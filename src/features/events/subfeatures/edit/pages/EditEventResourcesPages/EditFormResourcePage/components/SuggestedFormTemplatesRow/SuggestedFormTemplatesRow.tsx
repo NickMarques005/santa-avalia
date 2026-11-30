@@ -2,9 +2,9 @@ import React from "react";
 import { EditFormTemplateItem } from "@/features/templates/types/template-form.types";
 import styles from "./SuggestedFormTemplatesRow.module.scss";
 import { useTemplateCardColors } from "@/features/templates/hooks/useTemplateCardColors";
-import GenericHorizontalCardSlider from "@/features/templates/components/GenericHorizontalCardSlider";
-import SuggestedFormTemplateCard from "@/features/templates/components/SuggestedFormTemplateCard";
-import LibraryTemplateCard from "@/features/templates/components/LibraryTemplateCard";
+import GenericHorizontalCardSlider from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/components/GenericHorizontalCardSlider";
+import SuggestedFormTemplateCard from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/components/SuggestedFormTemplateCard";
+import LibraryTemplateCard from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/components/LibraryTemplateCard";
 
 interface SuggestedFormTemplatesRowProps {
   templates: EditFormTemplateItem[];

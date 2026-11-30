@@ -5,7 +5,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import { useCurrentBuildForm } from "@/features/form-builder/contexts/CurrentBuildFormContext";
 import { useBuilderMainMenu } from "@/features/form-builder/contexts/BuilderMainMenuContext";
 import styles from "./FormStructureLockedBanner.module.scss";
-import { OpenFormRevisionPanel } from "@/features/form-builder/components/FormRevision";
+import { OpenFormRevisionPanel } from "@/features/form-builder/pages/BuildFormMainPage/components/FormRevision";
 import { useFormRevisionRemoteSync } from "@/features/form-builder/hooks/revision/useFormRevision";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 

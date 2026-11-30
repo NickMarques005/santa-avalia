@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import HomeCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import styles from "./ChecklistSection.module.scss";
 import { ChecklistSectionProps } from "./types";
-import ChecklistTaskCard from "@/features/tasks/components/_cards/ChecklistTaskCard";
+import ChecklistTaskCard from "@/features/home/pages/OverviewPage/components/ChecklistTaskCard";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { SkeletonCardList } from "@/shared/components/feedback/skeleton";

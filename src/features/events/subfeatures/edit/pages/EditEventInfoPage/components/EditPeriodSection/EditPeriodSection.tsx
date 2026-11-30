@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import styles from "./EditPeriodSection.module.scss";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import EventPeriodSlotCard from "@/features/events/subfeatures/edit/components/EventPeriodSlotCard";
+import EventPeriodSlotCard from "@/features/events/subfeatures/edit/pages/EditEventInfoPage/components/EventPeriodSlotCard";
 import { EventPeriod } from "@/shared/types/common/period/period.types";
 import { RiCalendarEventFill } from "react-icons/ri";
 import { MdAccessTime } from "react-icons/md";
@@ -13,7 +13,7 @@ import {
   getPeriodWorkloadMinutes,
 } from "@/features/events/helpers/periodSlotDisplay";
 import { LuCalendarCheck, LuCalendarFold } from "react-icons/lu";
-import EventPeriodCalendar from "@/features/events/subfeatures/edit/components/EventPeriodCalendar";
+import EventPeriodCalendar from "@/features/events/subfeatures/edit/pages/EditEventInfoPage/components/EventPeriodCalendar";
 import { getEventTimezoneLabel } from "@/features/events/helpers/formatEventSchedule.helper";
 import {
   formatDateCompactLabel,

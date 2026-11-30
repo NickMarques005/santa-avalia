@@ -8,7 +8,7 @@ import type {
   PublicEvaluationsAccessState,
   PublicProjectEvaluation,
 } from "@/features/projects/types/project.public.types";
-import ProjectEvaluationCard from "@/features/evaluations/components/_cards/ProjectEvaluationCard";
+import ProjectEvaluationCard from "@/features/main/pages/PublicProjectDetailsPage/components/ProjectEvaluationCard";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { getEventPostEventPath } from "@/shared/constants/paths/app/event/eventPaths";

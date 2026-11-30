@@ -9,7 +9,7 @@ import {
   GridColumnVisibilityModel,
   GridPaginationModel,
 } from "@mui/x-data-grid";
-import NoUserInvitationFoundFallback from "@/features/admin/components/NoUserInvitationFoundFallback";
+import NoUserInvitationFoundFallback from "@/features/admin/pages/ManageRequestsPage/components/NoUserInvitationFoundFallback";
 import { getAdminRequestColumns } from "../AdminRequestTableColumns/AdminRequestTableColumns";
 import AdminRequestTableToolbar from "../AdminRequestTableToolbar/AdminRequestTableToolbar";
 import { useNavigate } from "react-router-dom";

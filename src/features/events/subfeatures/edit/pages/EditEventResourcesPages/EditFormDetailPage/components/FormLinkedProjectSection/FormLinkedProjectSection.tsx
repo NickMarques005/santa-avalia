@@ -6,7 +6,7 @@ import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptySt
 import CollapsibleActionGroup from "@/shared/components/composition/action-bar/CollapsibleActionGroup";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import SelectableWrapper from "@/shared/components/controls/toggle/selectable/SelectableWrapper";
-import ProjectPillCard from "@/features/events/subfeatures/edit/components/ProjectPillCard";
+import ProjectPillCard from "@/features/events/subfeatures/edit/pages/EditEventResourcesPages/components/ProjectPillCard";
 import { usePaginatedItems } from "@/shared/hooks/data/usePaginatedItems";
 import { FormProjectAssignmentView } from "@/features/events/subfeatures/edit/types/resource/resource-overview.types";
 import { RiFolderUnknowLine } from "react-icons/ri";

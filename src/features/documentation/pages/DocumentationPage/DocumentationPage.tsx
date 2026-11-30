@@ -10,7 +10,7 @@ import {
   docPath,
 } from "@/shared/constants/paths/main/documentationPaths";
 import AppRouteBreadcrumb from "@/shared/components/navigation/breadcrumb/AppRouteBreadcrumb";
-import DocPageNavigation from "@/features/documentation/components/DocPageNavigation/DocPageNavigation";
+import DocPageNavigation from "@/features/documentation/pages/DocumentationPage/components/DocPageNavigation/DocPageNavigation";
 import styles from "./DocumentationPage.module.scss";
 import { DocContentProps } from "./types";
 import DocRenderer from "../../components/DocumentationRenderer";

@@ -6,7 +6,7 @@ import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import BaseList from "@/shared/components/display/list/BaseList";
 import LiveEventHeader from "@/features/events/subfeatures/live/components/LiveEventHeader";
 import LiveEventProjectCard from "@/features/events/subfeatures/live/components/LiveEventProjectCard";
-import MobileLiveEventProjectListCard from "@/features/events/subfeatures/live/components/MobileLiveEventProjectListCard";
+import MobileLiveEventProjectListCard from "@/features/events/subfeatures/live/pages/CurrentEventLiveProjectsPage/components/MobileLiveEventProjectListCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import LiveEventProjectControls from "./components/LiveEventProjectControls";
 import { useLiveEventProjectControls } from "./hooks/useLiveEventProjectControls";

@@ -1,0 +1,13 @@
+# Servidor estático no Railway: entrega o build do Vite e devolve o index.html para as rotas do SPA (F5 em rota interna).
+{
+	admin off
+	persist_config off
+	auto_https off
+}
+
+:{$PORT:3000} {
+	root * dist
+	encode gzip
+	try_files {path} /index.html
+	file_server
+}

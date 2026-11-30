@@ -9,8 +9,8 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import BaseForm from "@/shared/components/form/BaseForm";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import TagBatchInput from "@/shared/components/controls/input/TagBatchInput";
-import EditDisciplinePanelSidebar from "@/features/disciplines/components/EditDisciplinePanelSidebar";
-import ConfigureDisciplinesSection from "@/features/disciplines/components/ConfigureDisciplinesSection";
+import EditDisciplinePanelSidebar from "@/features/events/components/EditDisciplinePanelSidebar";
+import ConfigureDisciplinesSection from "@/features/events/components/ConfigureDisciplinesSection";
 import { useCurrentEditEvent } from "@/features/events/subfeatures/edit/contexts/CurrentEditEventContext";
 import { useEditEventCreateDiscipline } from "@/features/events/subfeatures/edit/contexts/EditEventCreateDisciplineContext";
 import {

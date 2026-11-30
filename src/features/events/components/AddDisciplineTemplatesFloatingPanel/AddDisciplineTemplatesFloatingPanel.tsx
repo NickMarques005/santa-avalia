@@ -8,9 +8,9 @@ import FloatingPanelFooter from "@/shared/components/overlay/floating-panel/Floa
 import FloatingPanelWrapper from "@/shared/components/overlay/floating-panel/FloatingPanelWrapper";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import BaseForm from "@/shared/components/form/BaseForm";
-import DisciplineTemplatePicker from "@/features/templates/components/DisciplineTemplatePicker";
-import ConfigureDisciplinesSection from "@/features/disciplines/components/ConfigureDisciplinesSection";
-import EditDisciplinePanelSidebar from "@/features/disciplines/components/EditDisciplinePanelSidebar";
+import DisciplineTemplatePicker from "@/features/events/components/DisciplineTemplatePicker";
+import ConfigureDisciplinesSection from "@/features/events/components/ConfigureDisciplinesSection";
+import EditDisciplinePanelSidebar from "@/features/events/components/EditDisciplinePanelSidebar";
 import {
   useDisciplineDraftsBehavior,
   type DisciplineDraftsTarget,

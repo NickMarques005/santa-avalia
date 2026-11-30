@@ -12,7 +12,7 @@ import BaseTabsBar from "@/shared/components/navigation/tab/BaseTabsBar/BaseTabB
 import ResourceToolbar from "@/shared/components/composition/toolbar/ResourceToolbar";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import UsableFormTemplateCard from "@/features/templates/components/UsableFormTemplateCard";
-import UsableOwnFormCard from "@/features/form/components/UsableOwnFormCard/UsableOwnFormCard";
+import UsableOwnFormCard from "@/features/events/components/UsableOwnFormCard/UsableOwnFormCard";
 import {
   EventFormBasicInfoFields,
   EventFormSettingsFields,

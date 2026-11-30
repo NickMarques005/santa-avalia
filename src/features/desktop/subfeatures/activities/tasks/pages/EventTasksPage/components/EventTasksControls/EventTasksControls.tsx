@@ -29,7 +29,7 @@ import { taskStatusFilterOptions } from "@/features/tasks/constants/task-status.
 import { taskPriorityFilterOptions } from "@/features/tasks/constants/task-priority.map";
 import PillFilterGroup from "@/shared/components/filter/PillFilterGroup";
 import ComboBox from "@/shared/components/overlay/dropdown/ComboBox";
-import TaskViewToggle from "@/features/tasks/components/TaskViewToggle";
+import TaskViewToggle from "@/features/desktop/components/TaskViewToggle";
 import { eventTasksSortOptions } from "@/features/tasks/constants/eventTaskSort.options";
 import { EventTasksSortOrder } from "@/features/tasks/types/task-controls.types";
 import clsx from "clsx";

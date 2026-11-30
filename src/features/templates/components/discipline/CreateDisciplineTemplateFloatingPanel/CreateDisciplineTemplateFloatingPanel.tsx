@@ -11,7 +11,7 @@ import ContentSection from "@/shared/components/composition/section/ContentSecti
 import FieldGroup from "@/shared/components/composition/group/FieldGroup";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import EventCompactPillsList from "@/features/events/components/EventCompactPillsList";
-import DefaultDisciplineCard from "@/features/disciplines/components/_cards/DefaultDisciplineCard";
+import DefaultDisciplineCard from "@/features/templates/components/_cards/DefaultDisciplineCard";
 import FormInputField from "@/shared/components/controls/input/FormInputField";
 import FormTextAreaField from "@/shared/components/controls/textarea/FormTextAreaField";
 import BaseInputField from "@/shared/components/controls/input/BaseInputField";

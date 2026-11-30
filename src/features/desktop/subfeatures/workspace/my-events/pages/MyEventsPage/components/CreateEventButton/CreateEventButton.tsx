@@ -1,5 +1,5 @@
 import Button from "@/shared/components/controls/toggle/button/Button";
-import WithRolePermission from "@/features/permission/components/WithRolePermission";
+import WithRolePermission from "@/features/desktop/components/WithRolePermission";
 import { CreateEventButtonProps } from "./types";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import ComponentFixedWrapper from "@/shared/components/composition/wrapper/ComponentFixedWrapper";

@@ -7,7 +7,7 @@ import { LuInbox, LuSearchX } from "react-icons/lu";
 import styles from "./MyTasksRenderer.module.scss";
 import type { ManualTask } from "@/features/tasks/types/task.types";
 import type { RenderViewType } from "@/shared/types/controls/view.types";
-import MyTaskCard from "@/features/tasks/components/_cards/MyTaskCard";
+import MyTaskCard from "@/features/desktop/components/_cards/MyTaskCard";
 
 interface MyTasksRendererProps {
   view: RenderViewType;

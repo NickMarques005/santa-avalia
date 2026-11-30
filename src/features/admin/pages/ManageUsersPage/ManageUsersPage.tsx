@@ -18,7 +18,7 @@ import CreateUserFloatingPanel from "./components/CreateUserFloatingPanel";
 import MobileUserDetailsFloatingPanel from "./components/MobileUserDetailsFloatingPanel";
 import { textHighlight } from "@/shared/utils/string/textHighlight";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import ChooseExportThemeFloatingPanel from "@/features/export/components/ChooseExportThemeFloatingPanel";
+import ChooseExportThemeFloatingPanel from "@/features/admin/components/ChooseExportThemeFloatingPanel";
 import { useAdminUserSelection } from "./hooks/useAdminUserSelection";
 import { useGetPendingAdminRequestCount } from "@/features/admin/services/requests/useGetPendingAdminRequestCount.api";
 import { useAdminUserEdit } from "@/features/admin/hooks/useAdminUserEdit";

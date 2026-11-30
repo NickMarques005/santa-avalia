@@ -6,7 +6,7 @@ import FloatingPanelHeader from "@/shared/components/overlay/floating-panel/Floa
 import FloatingPanelContent from "@/shared/components/overlay/floating-panel/FloatingPanelContent";
 import FloatingPanelFooter from "@/shared/components/overlay/floating-panel/FloatingPanelFooter";
 import Button from "@/shared/components/controls/toggle/button/Button";
-import SelectEventsPicker from "@/features/events/components/SelectEventsPicker";
+import SelectEventsPicker from "@/features/templates/components/SelectEventsPicker";
 import { useAddFormTemplateToEvents } from "@/features/templates/hooks/useAddFormTemplateToEvents";
 import { FormTemplate } from "@/features/templates/types/template-form.types";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";

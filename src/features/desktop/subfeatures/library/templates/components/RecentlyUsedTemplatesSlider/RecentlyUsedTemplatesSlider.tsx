@@ -4,7 +4,7 @@ import CustomAnimatedSlider from "@/shared/components/media/slider/CustomAnimate
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import { BaseTemplateItem } from "@/features/templates/types/template-base.types";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback/EmptyStateFallback";
-import RecentlyUsedTemplateCard from "@/features/templates/components/RecentlyUsedTemplateCard/RecentlyUsedTemplateCard";
+import RecentlyUsedTemplateCard from "@/features/desktop/components/RecentlyUsedTemplateCard/RecentlyUsedTemplateCard";
 import { RecentlyUsedTemplatesSliderProps } from "./types";
 
 const RecentlyUsedTemplatesSlider: React.FC<

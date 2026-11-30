@@ -9,7 +9,7 @@ import SnapCarousel from "@/shared/components/media/carousel/SnapCarousel/SnapCa
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import SkeletonBox from "@/shared/components/feedback/skeleton/box/SkeletonBox";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
-import BaseEventCard from "@/features/events/components/_cards/BaseEventCard/BaseEventCard";
+import BaseEventCard from "@/features/main/components/_cards/BaseEventCard/BaseEventCard";
 import { usePublicEventsLanding } from "@/features/events/services/public";
 import PublicRequestErrorState from "@/features/main/components/PublicRequestErrorState";
 import EventHeroSlider from "./components/EventHeroSlider/EventHeroSlider";

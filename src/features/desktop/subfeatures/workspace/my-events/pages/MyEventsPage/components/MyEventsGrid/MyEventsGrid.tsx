@@ -1,5 +1,5 @@
 import React from "react";
-import MyEventGridCard from "@/features/events/components/_cards/MyEventGridCard";
+import MyEventGridCard from "@/features/desktop/components/_cards/MyEventGridCard";
 import type { MyEventItem } from "@/shared/types/event/event.item.types";
 import styles from "./MyEventsGrid.module.scss";
 import { MyEventsGridProps } from "./types";

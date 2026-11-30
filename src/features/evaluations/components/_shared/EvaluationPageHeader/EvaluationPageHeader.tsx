@@ -6,7 +6,7 @@ import { EvaluationPageHeaderProps } from "./types";
 import EvaluationDeadlineBadge from "./EvaluationDeadlineBadge";
 import EvaluationTimersSwitcher from "./EvaluationTimersSwitcher";
 import { eventStopwatchMinutes } from "@/features/evaluations/helpers/evaluationStopwatch.helpers";
-import PresentationEvaluationTimer from "@/features/presentations/components/PresentationTimer/PresentationEvaluationTimer";
+import PresentationEvaluationTimer from "@/features/evaluations/components/PresentationTimer/PresentationEvaluationTimer";
 import EvaluationFormIllustration from "./EvaluationFormIllustration";
 import EvaluationStatusIconBadge from "./EvaluationStatusIconBadge";
 import EvaluationManageMenu from "./EvaluationManageMenu";

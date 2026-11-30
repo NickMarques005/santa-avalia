@@ -1,7 +1,7 @@
 import React from "react";
 import { LuCalendarClock } from "react-icons/lu";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import MyEventGridCard from "@/features/events/components/_cards/MyEventGridCard";
+import MyEventGridCard from "@/features/desktop/components/_cards/MyEventGridCard";
 import SkeletonMyEventGridCard from "@/shared/components/feedback/skeleton/card/event/SkeletonMyEventGridCard";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import type { MyEventItem } from "@/shared/types/event/event.item.types";

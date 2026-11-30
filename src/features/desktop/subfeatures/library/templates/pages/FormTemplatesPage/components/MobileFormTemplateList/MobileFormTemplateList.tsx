@@ -3,7 +3,7 @@ import BaseList from "@/shared/components/display/list/BaseList";
 import styles from "./MobileFormTemplateList.module.scss";
 import EmptyFormTemplateFallback from "@/features/desktop/subfeatures/library/templates/pages/FormTemplatesPage/components/EmptyFormTemplateFallback";
 import { MobileFormTemplateListProps } from "./types";
-import MobileFormTemplateListCard from "@/features/templates/components/MobileFormTemplateListCard";
+import MobileFormTemplateListCard from "@/features/desktop/components/MobileFormTemplateListCard";
 import { manageFormTemplatesDropdownOptions } from "@/features/templates/constants/manageFormTemplatesDropdown.options";
 import { canArchiveOrDeleteTemplate, canEditTemplate } from "@/features/templates/helpers/templatePermission.helper";
 

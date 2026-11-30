@@ -3,7 +3,7 @@ import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import SkeletonReportGridCard from "@/shared/components/feedback/skeleton/card/report/SkeletonReportGridCard";
 import styles from "./ReportsGrid.module.scss";
 import { ReportsGridProps } from "./types";
-import DefaultReportGridCard from "@/features/reports/components/_cards/DefaultReportGridCard";
+import DefaultReportGridCard from "@/features/desktop/components/_cards/DefaultReportGridCard";
 import EmptyReportFallback from "../EmptyReportsFallback";
 
 const ReportsGrid: React.FC<ReportsGridProps> = ({

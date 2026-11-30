@@ -8,13 +8,13 @@ import { useTemplateNavigation } from "../../hooks/useTemplateNavigation";
 import { useTemplateSearch } from "../../hooks/useTemplateSearch";
 import { useTemplateActions } from "../../hooks/useTemplateActions";
 import RecentlyUsedTemplatesSlider from "../RecentlyUsedTemplatesSlider";
-import TemplatesNavigationCards from "@/features/templates/components/TemplatesNavigationCards";
+import TemplatesNavigationCards from "@/features/desktop/components/TemplatesNavigationCards";
 import CreateFormTemplateFloatingPanel from "@/features/templates/components/form/CreateFormTemplateFloatingPanel";
 import CreateDisciplineTemplateFloatingPanel from "@/features/templates/components/discipline/CreateDisciplineTemplateFloatingPanel";
 import ReportTemplateFloatingPanel from "@/features/templates/components/report/ReportTemplateFloatingPanel";
 import DisciplineTemplateDetailsSidebar from "@/features/templates/components/discipline/DisciplineTemplateDetailsSidebar";
 import AddFormTemplateToEventsFloatingPanel from "@/features/templates/components/form/AddFormTemplateToEventsFloatingPanel";
-import AddTemplateToEventsFloatingPanel from "@/features/templates/components/AddTemplateToEventsFloatingPanel";
+import AddTemplateToEventsFloatingPanel from "@/features/desktop/components/AddTemplateToEventsFloatingPanel";
 import type { TemplatesOutletContext } from "./templatesOutlet";
 
 // Moldura das abas de modelos (formulários, disciplinas, relatórios): slider de recentes, toolbar com a busca,

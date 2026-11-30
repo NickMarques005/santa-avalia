@@ -8,7 +8,7 @@ import type {
 } from "@/features/activities/types/activity.types";
 import styles from "./RecentTaskActivityCard.module.scss";
 import BaseList from "@/shared/components/display/list/BaseList";
-import ActivityEntityItem from "@/features/activities/components/ActivityEntityItem";
+import ActivityEntityItem from "@/features/desktop/components/ActivityEntityItem";
 import { TASK_ACTIVITY_KIND_CONFIG } from "@/features/activities/constants/taskActivityKind.config";
 
 type TaskActivityKind = Extract<

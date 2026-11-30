@@ -1,6 +1,6 @@
 import React from "react";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
-import EventTaskCard from "@/features/tasks/components/_cards/EventTaskCard/EventTaskCard";
+import EventTaskCard from "@/features/desktop/components/_cards/EventTaskCard/EventTaskCard";
 import { LuFlame, LuArrowRight, LuPlus } from "react-icons/lu";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import type { ManualTask } from "@/features/tasks/types/task.types";

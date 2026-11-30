@@ -15,7 +15,7 @@ import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-pane
 import { LuTrash2, LuRotateCcw } from "react-icons/lu";
 import { textHighlight } from "@/shared/utils/string/textHighlight";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import ChooseExportThemeFloatingPanel from "@/features/export/components/ChooseExportThemeFloatingPanel";
+import ChooseExportThemeFloatingPanel from "@/features/admin/components/ChooseExportThemeFloatingPanel";
 
 const ManageBinUsersPage: React.FC = () => {
   const { isTabletDown, isMobileLargeDown } = useResponsive();

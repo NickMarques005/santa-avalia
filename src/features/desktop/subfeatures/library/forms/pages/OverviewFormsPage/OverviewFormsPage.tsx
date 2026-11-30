@@ -7,7 +7,7 @@ import { FORMS_BIN_SLUG, FORMS_DEFAULT_TAB, FORMS_TAB_EMPTY_DESCRIPTION, FORMS_T
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
-import EditMyFormSidebarPanel from "@/features/form/components/EditMyFormSidebarPanel";
+import EditMyFormSidebarPanel from "@/features/desktop/components/EditMyFormSidebarPanel";
 import styles from "./OverviewFormsPage.module.scss";
 import { useOverviewFormBehavior } from "./hooks/useOverviewFormBehavior";
 import { useOverviewFormControls } from "./hooks/useOverviewFormControls";

@@ -1,4 +1,4 @@
-import type { BaseEventCardData } from "@/features/events/components/_cards/BaseEventCard/types";
+import type { BaseEventCardData } from "@/features/main/components/_cards/BaseEventCard/types";
 import type { PublicEventItem } from "@/features/events/types/event.public.types";
 
 /** Mapeia um evento da API pública (lista/landing) para o BaseEventCardData. `startDate` é a referência da data relativa. */

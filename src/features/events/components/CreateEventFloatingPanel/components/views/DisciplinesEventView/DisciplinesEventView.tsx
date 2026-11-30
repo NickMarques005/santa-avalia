@@ -2,7 +2,7 @@ import React from "react";
 import { useFormContext, useFieldArray } from "react-hook-form";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
 import FormViewContainer from "@/shared/components/composition/container/FormViewContainer";
-import DisciplineTemplatePicker from "@/features/templates/components/DisciplineTemplatePicker";
+import DisciplineTemplatePicker from "@/features/events/components/DisciplineTemplatePicker";
 import EventDisciplineSection from "./components/EventDisciplineSection";
 import { CreateEventFormValues } from "@/features/events/constants/createEventSchema";
 import { useTemplateDisciplineHandling } from "./hooks/useTemplateDisciplineHandling";

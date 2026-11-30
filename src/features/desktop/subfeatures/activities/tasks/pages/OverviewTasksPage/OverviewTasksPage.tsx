@@ -7,7 +7,7 @@ import EventsWithPendingTasksCard from "./components/EventsWithPendingTasksCard/
 import RecentTaskActivityCard from "./components/RecentTaskActivityCard/RecentTaskActivityCard";
 import PageSkeleton from "@/shared/components/feedback/skeleton/page/PageSkeleton";
 import SectionSidebar from "@/shared/components/composition/section/SectionSidebar";
-import CreatePersonalTaskFloatingPanel from "@/features/tasks/components/CreatePersonalTaskFloatingPanel";
+import CreatePersonalTaskFloatingPanel from "@/features/desktop/components/CreatePersonalTaskFloatingPanel";
 import EditTaskSidebar from "@/features/tasks/components/EditTaskSidebar";
 import { CreatePersonalTaskProvider, useCreatePersonalTask } from "@/features/tasks/contexts/CreatePersonalTaskContext";
 import { EditTaskProvider, useEditTask } from "@/features/tasks/contexts/EditTaskContext";

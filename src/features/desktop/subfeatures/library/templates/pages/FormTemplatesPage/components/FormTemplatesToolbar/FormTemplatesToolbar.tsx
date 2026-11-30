@@ -2,7 +2,7 @@ import React from "react";
 import BaseToolbar from "@/shared/components/composition/toolbar/BaseToolbar";
 import ToolbarRow from "@/shared/components/composition/toolbar/ToolbarRow";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
-import TemplateFilterOwnershipGroup from "@/features/templates/components/TemplateFilterOwnershipGroup";
+import TemplateFilterOwnershipGroup from "@/features/desktop/components/TemplateFilterOwnershipGroup";
 import { templateSortDropdownOptions } from "@/features/templates/constants/templateSortDropdown.options";
 import styles from "./FormTemplatesToolbar.module.scss";
 import { FormTemplatesToolbarProps } from "./types";

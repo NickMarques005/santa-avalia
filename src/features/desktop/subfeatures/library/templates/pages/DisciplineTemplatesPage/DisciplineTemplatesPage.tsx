@@ -12,7 +12,7 @@ import { useTemplateSelection } from "@/features/templates/contexts/TemplateSele
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { getTemplateOwnershipOptions } from "@/features/templates/constants/templateOwnership.options";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
-import AddTemplateToEventsFloatingPanel from "@/features/templates/components/AddTemplateToEventsFloatingPanel";
+import AddTemplateToEventsFloatingPanel from "@/features/desktop/components/AddTemplateToEventsFloatingPanel";
 import DisciplineTemplateDetailsSidebar from "@/features/templates/components/discipline/DisciplineTemplateDetailsSidebar";
 import EditDisciplineTemplateSidebar from "@/features/templates/components/discipline/EditDisciplineTemplateSidebar";
 

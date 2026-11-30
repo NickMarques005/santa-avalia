@@ -9,7 +9,7 @@ import FilterSheet, {
 } from "@/shared/components/composition/control/FilterSheet";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useSimpleToggle } from "@/shared/hooks/toggle/useSimpleToggle";
-import TemplateFilterOwnershipGroup from "@/features/templates/components/TemplateFilterOwnershipGroup";
+import TemplateFilterOwnershipGroup from "@/features/desktop/components/TemplateFilterOwnershipGroup";
 import { templateSortDropdownOptions } from "@/features/templates/constants/templateSortDropdown.options";
 import {
   reportFormatFilterOptions,

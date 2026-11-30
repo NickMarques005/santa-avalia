@@ -25,7 +25,7 @@ import { taskStatusFilterOptions } from "@/features/tasks/constants/task-status.
 import { myTaskSortOptions } from "@/features/tasks/constants/myTaskSort.options";
 import PillFilterGroup from "@/shared/components/filter/PillFilterGroup";
 import { IconType } from "react-icons";
-import MyTaskViewToggle from "../../../../../../../../tasks/components/TaskViewToggle";
+import MyTaskViewToggle from "../../../../../../../components/TaskViewToggle";
 import { MyTaskSortOrder } from "@/features/tasks/types/task-controls.types";
 
 // Sem contagem por status aqui — GET /tasks/mine não devolve um breakdown

@@ -8,8 +8,8 @@ import { MyEventsListProps } from "./types";
 import VirtualizedList from "@/shared/components/display/list/VirtualizedList";
 import EmptyMyEventsFallback from "../EmptyMyEventsFallback";
 import { useUser } from "@/app/contexts/global/user/UserContext";
-import MobileMyEventListCard from "@/features/events/components/_cards/MobileMyEventListCard";
-import MyEventListCard from "@/features/events/components/_cards/MyEventListCard";
+import MobileMyEventListCard from "@/features/desktop/components/_cards/MobileMyEventListCard";
+import MyEventListCard from "@/features/desktop/components/_cards/MyEventListCard";
 
 const MyEventsList: React.FC<MyEventsListProps> = ({
   events,

@@ -1,4 +1,4 @@
-import NewNotificationBadge from "@/features/notifications/components/NewNotificationBadge";
+import NewNotificationBadge from "@/features/desktop/components/NewNotificationBadge";
 import { DesktopSidebarBadgeProps } from "./types";
 import { BadgeSize } from "@/shared/components/primitives/badge/BaseBadge/types";
 

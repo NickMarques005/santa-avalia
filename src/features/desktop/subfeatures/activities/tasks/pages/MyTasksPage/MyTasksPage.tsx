@@ -3,7 +3,7 @@ import styles from "./MyTasksPage.module.scss";
 import MyTaskControls from "./components/MyTaskControls";
 import MyTasksRenderer from "./components/MyTasksRenderer";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
-import CreatePersonalTaskFloatingPanel from "@/features/tasks/components/CreatePersonalTaskFloatingPanel";
+import CreatePersonalTaskFloatingPanel from "@/features/desktop/components/CreatePersonalTaskFloatingPanel";
 import EditTaskSidebar from "@/features/tasks/components/EditTaskSidebar";
 import TaskDetailsSidebar from "@/features/tasks/components/TaskDetailsSidebar";
 import { CreatePersonalTaskProvider, useCreatePersonalTask } from "@/features/tasks/contexts/CreatePersonalTaskContext";

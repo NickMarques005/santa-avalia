@@ -245,6 +245,20 @@
   }
 }
 
+// O vermelho leva a máscara complementar na mesma onda: só existe onde o roxo
+// já saiu, senão o brilho coral e a borda das letras vazam em volta do roxo
+.convertTo {
+  $mask: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask: $mask 0% 0 / 250% 100% no-repeat;
+  mask: $mask 0% 0 / 250% 100% no-repeat;
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal="done"] & {
+      animation: convert-sweep 1.4s cubic-bezier(0.65, 0, 0.35, 1) 1s backwards;
+    }
+  }
+}
+
 @keyframes convert-sweep {
   from {
     -webkit-mask-position: 100% 0;

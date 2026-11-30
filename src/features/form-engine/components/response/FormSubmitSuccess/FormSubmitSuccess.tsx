@@ -27,7 +27,7 @@ const FormSubmitSuccess: React.FC<FormSubmitSuccessProps> = ({
   seeResultsButtonLabel = "Ver Resultado",
 }) => {
   const animationConfig = AnimationHelpers.formSubmitSuccess();
-  const formBuilderIconSrc = images.form_images.illustrations.generic_form_icon;
+  const formBuilderIconSrc = images.form_images.icons.generic_form_icon;
 
   const PrimaryButtonIcon = primaryButtonIcon;
   const SecondaryButtonIcon = secondaryButtonIcon;

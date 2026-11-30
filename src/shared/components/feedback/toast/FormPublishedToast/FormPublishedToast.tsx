@@ -18,7 +18,7 @@ export interface FormPublishedToastProps {
   isEventForm?: boolean;
 }
 
-const { generic_form_icon } = images.form_images.illustrations;
+const { generic_form_icon } = images.form_images.icons;
 const animation = LazyLottieAnimations.formPublished;
 
 /** Toast de form publicado: ícone do form com o check + confete tocando no canto inferior direito. */

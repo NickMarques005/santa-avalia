@@ -1,4 +1,4 @@
-import html2canvas from "html2canvas-pro";
+// html2canvas-pro (~430 KB) só é baixado na hora da primeira captura, não no boot do app.
 import {
   activateSnapshotRenderTarget,
   deactivateSnapshotRenderTarget,
@@ -49,6 +49,7 @@ export async function captureFormSnapshotBlob(): Promise<{ blob: Blob; contentHa
   }
 
   try {
+    const { default: html2canvas } = await import("html2canvas-pro");
     const sourceCanvas = await html2canvas(target, {
       backgroundColor: "#ffffff",
       scale: Math.min(1, MAX_CAPTURE_WIDTH_PX / target.clientWidth || 1),

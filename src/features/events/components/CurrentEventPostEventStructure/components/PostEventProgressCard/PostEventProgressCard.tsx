@@ -7,7 +7,13 @@ import SearchDynamicInputField from "@/shared/components/controls/input/SearchDy
 import ProfileAvatar from "@/shared/components/primitives/avatar/ProfileAvatar";
 import type { EventLiveDashboardStats } from "@/features/events/types/event.live.types";
 import type { PostEventEvaluatorProgress } from "@/features/events/types/event.postEvent.types";
-import { buildProgressHint, buildProgressLegend, GLASS_AVATAR_PROPS, percentOf } from "../../helpers/postEventDisplay.helper";
+import {
+  buildProgressHint,
+  buildProgressLegend,
+  GLASS_AVATAR_PROPS,
+  percentOf,
+  postEventDoneShare,
+} from "../../helpers/postEventDisplay.helper";
 import PostEventPill from "../PostEventPill";
 import styles from "./PostEventProgressCard.module.scss";
 
@@ -128,8 +134,7 @@ const EvaluatorProgressList: React.FC<{ evaluators: PostEventEvaluatorProgress[]
 };
 
 const PostEventProgressCard: React.FC<PostEventProgressCardProps> = ({ dashboard, showHint, evaluators }) => {
-  const total = dashboard.totalScheduledEvaluations;
-  const pct = percentOf(dashboard.completedCount, total);
+  const { done, total, pct } = postEventDoneShare(dashboard);
   const legend = buildProgressLegend(dashboard);
   const hint = showHint ? buildProgressHint(dashboard) : null;
 
@@ -151,7 +156,7 @@ const PostEventProgressCard: React.FC<PostEventProgressCardProps> = ({ dashboard
           aria-valuenow={pct}
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-label="Avaliações concluídas"
+          aria-label="Avaliações realizadas"
         >
           <CircularProgressChart value={pct} size={132} thickness={13} color="#e11d48" trackColor="#ffe4e8">
             <span className={styles.ringCenter}>
@@ -160,7 +165,7 @@ const PostEventProgressCard: React.FC<PostEventProgressCardProps> = ({ dashboard
                 <small>%</small>
               </strong>
               <span>
-                {dashboard.completedCount} de {total} concluídas
+                {done} de {total} realizadas
               </span>
             </span>
           </CircularProgressChart>

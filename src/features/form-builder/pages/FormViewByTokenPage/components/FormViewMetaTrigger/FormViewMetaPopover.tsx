@@ -33,7 +33,7 @@ const FormViewMetaPopover: FC<FormViewMetaPopoverProps> = ({
       {formTitle && (
         <div className={styles.formRow}>
           <img
-            src={images.form_images.illustrations.generic_form_icon}
+            src={images.form_images.icons.generic_form_icon}
             alt="Ícone de formulário"
             className={styles.formIcon}
           />

@@ -10,7 +10,7 @@ const GoogleFormsPlaceholderContent: React.FC<
   GoogleFormsPlaceholderContentProps
 > = ({ onConnect, isAuthenticating }) => {
   const googleFormsIconSrc =
-    images.form_images.illustrations.google_forms_logo_icon;
+    images.form_images.icons.google_forms_logo_icon;
 
   return (
     <div className={styles.placeholderContent}>

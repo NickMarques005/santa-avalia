@@ -1,8 +1,10 @@
+import { lazy } from "react";
 import { RouteObject } from "react-router-dom";
 import { CompleteDocumentationPaths } from "@/shared/constants/paths/main/documentationPaths";
 import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
-import DocumentationLayout from "@/features/documentation/components/DocumentationLayout";
-import DocumentationPage from "@/features/documentation/pages/DocumentationPage/DocumentationPage";
+
+const DocumentationLayout = lazy(() => import("@/features/documentation/components/DocumentationLayout"));
+const DocumentationPage = lazy(() => import("@/features/documentation/pages/DocumentationPage/DocumentationPage"));
 
 /**
  * DocumentationRoutes

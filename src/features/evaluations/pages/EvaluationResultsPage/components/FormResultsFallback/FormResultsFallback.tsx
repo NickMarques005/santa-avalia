@@ -67,7 +67,7 @@ const FormResultsFallback: React.FC<FormResultsFallbackProps> = ({
             }
             src={
               form.formSnapshotUrl ??
-              images.form_images.illustrations.generic_form_icon
+              images.form_images.icons.generic_form_icon
             }
             alt=""
           />

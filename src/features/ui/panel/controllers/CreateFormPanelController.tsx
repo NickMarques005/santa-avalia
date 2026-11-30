@@ -1,11 +1,20 @@
-import React from "react";
-import CreateFormFloatingPanel from "@/features/form/components/CreateFormFloatingPanel/CreateFormFloatingPanel";
+import React, { lazy } from "react";
+import { useCreateFormPanel } from "@/app/contexts/global/app/form/CreateFormPanelContext";
+import MountWhenOpened from "@/shared/components/utility/lazy/MountWhenOpened";
 
-// CreateFormFloatingPanel lê o contexto global internamente (mesmo padrão de
-// CreateEventFormFloatingPanel) — o controller só existe pra ficar montado
-// junto com os demais em AppPanelControllerGroup.
+const CreateFormFloatingPanel = lazy(
+  () => import("@/features/form/components/CreateFormFloatingPanel/CreateFormFloatingPanel"),
+);
+
+// CreateFormFloatingPanel lê o contexto global internamente; aqui o estado só decide quando baixar o painel.
 const CreateFormPanelController: React.FC = () => {
-  return <CreateFormFloatingPanel />;
+  const { isOpen } = useCreateFormPanel();
+
+  return (
+    <MountWhenOpened isOpen={isOpen}>
+      <CreateFormFloatingPanel />
+    </MountWhenOpened>
+  );
 };
 
 export default CreateFormPanelController;

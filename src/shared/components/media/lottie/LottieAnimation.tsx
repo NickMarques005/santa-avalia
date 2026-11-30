@@ -1,6 +1,8 @@
-import React from "react";
-import Lottie from "lottie-react";
+import React, { lazy, Suspense } from "react";
 import { LottieAnimationProps } from "./types";
+
+// lottie-web (~650 KB) só baixa quando uma animação aparece; o wrapper já reserva o tamanho.
+const Lottie = lazy(() => import("lottie-react"));
 
 const LottieAnimation: React.FC<LottieAnimationProps> = ({
   animationData,
@@ -22,16 +24,18 @@ const LottieAnimation: React.FC<LottieAnimationProps> = ({
         lineHeight: 0, // Remove espaço extra do inline
       }}
     >
-      <Lottie
-        animationData={animationData}
-        loop={loop}
-        autoplay={autoplay}
-        style={{
-          width: `${width}px`,
-          height: `${height}px`,
-          objectFit: "contain", // Mantém proporção
-        }}
-      />
+      <Suspense fallback={null}>
+        <Lottie
+          animationData={animationData}
+          loop={loop}
+          autoplay={autoplay}
+          style={{
+            width: `${width}px`,
+            height: `${height}px`,
+            objectFit: "contain", // Mantém proporção
+          }}
+        />
+      </Suspense>
     </div>
   );
 };

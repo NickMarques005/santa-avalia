@@ -4,6 +4,9 @@ import type { EventLiveDashboardStats } from "@/features/events/types/event.live
 // - pendente = não iniciada + atrasada + em andamento + vínculo aberto que ninguém pegou + designado sem avaliador;
 // - não compareceu / não avaliado = finalizadas sem nota: contam no progresso (`resolvedCount`), não como concluídas com nota;
 // - vínculo aberto que ainda aceita avaliador novo não é pendência, mas segura o "tudo resolvido" até encerrar as vagas.
+// Pós-evento: "realizada" (`doneCount`) = concluída + grupo não compareceu (o avaliador fez a parte dele); o que falta
+// para o total (`missedCount`: não avaliada, resíduo aberto, vaga sem avaliador) é o que de fato não aconteceu.
+// FONTE ÚNICA: nunca compare `completedCount` com o total para dizer "falta avaliação" — use este resumo.
 export function summarizeLiveWork(dashboard: EventLiveDashboardStats) {
   const {
     totalScheduledEvaluations,
@@ -23,9 +26,12 @@ export function summarizeLiveWork(dashboard: EventLiveDashboardStats) {
   const resolvedWithoutGrade = noShowCount + notEvaluatedCount;
 
   const isAllResolved = totalScheduledEvaluations > 0 && remaining === 0 && openAcceptingCount === 0;
+  const doneCount = completedCount + noShowCount;
 
   return {
     remaining,
+    doneCount,
+    missedCount: Math.max(0, totalScheduledEvaluations - doneCount),
     resolvedCount: completedCount + resolvedWithoutGrade,
     resolvedWithoutGrade,
     openAcceptingCount,

@@ -14,9 +14,11 @@ import type {
   CsvExportPayload,
   PdfTableExportPayload,
 } from "./types";
-import { xlsxDriver } from "./drivers/xlsxDriver";
 import { csvDriver } from "./drivers/csvDriver";
-import { pdfDriver } from "./drivers/pdfDriver";
+
+// xlsx-js-style (~1,5 MB) e jspdf só são baixados na hora de exportar, não junto da página que oferece o botão.
+const loadXlsxDriver = () => import("./drivers/xlsxDriver").then((m) => m.xlsxDriver);
+const loadPdfDriver = () => import("./drivers/pdfDriver").then((m) => m.pdfDriver);
 
 interface ExportXlsx {
   format: "xlsx";
@@ -45,6 +47,9 @@ export const useExport = (options?: UseExportOptions) => {
       setLastResult(null);
 
       try {
+        const xlsxDriver = request.format === "xlsx" ? await loadXlsxDriver() : null;
+        const pdfDriver = request.format === "pdf" ? await loadPdfDriver() : null;
+
         // Drivers são síncronos internamente, mas rodamos em micro-task
         // para não travar a UI durante a serialização de datasets grandes
         await new Promise<void>((resolve, reject) => {
@@ -52,13 +57,13 @@ export const useExport = (options?: UseExportOptions) => {
             try {
               switch (request.format) {
                 case "xlsx":
-                  xlsxDriver(request.payload);
+                  xlsxDriver!(request.payload);
                   break;
                 case "csv":
                   csvDriver(request.payload);
                   break;
                 case "pdf":
-                  pdfDriver(request.payload);
+                  pdfDriver!(request.payload);
                   break;
               }
               resolve();

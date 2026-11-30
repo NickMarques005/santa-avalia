@@ -177,7 +177,7 @@ const PostEventManagementSection: React.FC<PostEventManagementSectionProps> = ({
                 <dd>{averageCompletion}%</dd>
               </div>
               <div>
-                <dt>Avaliações concluídas</dt>
+                <dt>Avaliações realizadas</dt>
                 <dd>
                   {completedEvaluations}
                   <small>/ {totalEvaluations}</small>

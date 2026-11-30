@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { LuInfo, LuTriangleAlert } from "react-icons/lu";
 import type { EventLiveDashboardStats } from "@/features/events/types/event.live.types";
 import images from "@/shared/utils/ui/images/images";
-import { buildAttentionNotice, percentOf } from "../../helpers/postEventDisplay.helper";
+import { buildAttentionNotice, postEventDoneShare } from "../../helpers/postEventDisplay.helper";
 import styles from "./PostEventAttentionBanner.module.scss";
 import { FaCheck } from "react-icons/fa6";
 
@@ -15,7 +15,7 @@ const PostEventAttentionBanner: React.FC<PostEventAttentionBannerProps> = ({ das
   const notice = buildAttentionNotice(dashboard);
   const Icon = notice.tone === "success" ? FaCheck : notice.tone === "neutral" ? LuInfo : LuTriangleAlert;
   const isAlert = notice.tone === "danger" || notice.tone === "warning";
-  const pct = percentOf(dashboard.completedCount, dashboard.totalScheduledEvaluations);
+  const { pct } = postEventDoneShare(dashboard);
 
   return (
     <section className={clsx(styles.banner, styles[notice.tone])} role="status">
@@ -47,7 +47,7 @@ const PostEventAttentionBanner: React.FC<PostEventAttentionBannerProps> = ({ das
             aria-valuenow={pct}
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-label="Avaliações concluídas"
+            aria-label="Avaliações realizadas"
           >
             <span className={styles.fill} style={{ width: `${pct}%` }} />
           </span>

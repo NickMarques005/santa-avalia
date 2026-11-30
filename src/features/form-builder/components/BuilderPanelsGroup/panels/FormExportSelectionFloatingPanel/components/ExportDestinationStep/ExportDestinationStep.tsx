@@ -238,7 +238,7 @@ const ExportDestinationStep: React.FC<ExportDestinationStepProps> = ({
           disabled={disabled || !hasSelection || isGoogleBusy}
         >
           <img
-            src={images.form_images.illustrations.google_forms_logo_icon}
+            src={images.form_images.icons.google_forms_logo_icon}
             alt="Google Forms"
             className={styles.destinationIcon}
           />

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSocket } from "@/app/contexts/global/app/realtime/SocketContext";
@@ -6,11 +6,6 @@ import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useAppReady } from "@/shared/hooks/app/useAppReady";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import type { UserRole } from "@/shared/types/auth/userRole.types";
-import PresentationStartedPopup from "@/features/ui/popup/components/PresentationStartedPopup";
-import PresentationFinishedPopup from "@/features/ui/popup/components/PresentationFinishedPopup";
-import ResultsPublishedPopup from "@/features/ui/popup/components/ResultsPublishedPopup";
-import RoleChangedPopup from "@/features/ui/popup/components/RoleChangedPopup";
-import EventClosedPopup from "@/features/ui/popup/components/EventClosedPopup";
 import { resolveNotificationRoute } from "../../helpers/resolveNotificationRoute";
 import {
   isEventCancelledNotification,
@@ -24,6 +19,13 @@ import type {
   NotificationData,
   PresentationNotificationData,
 } from "../../types/notification.types";
+
+// Popups só baixam quando uma notificação chega na fila (lottie e afins fora do boot).
+const PresentationStartedPopup = lazy(() => import("@/features/ui/popup/components/PresentationStartedPopup"));
+const PresentationFinishedPopup = lazy(() => import("@/features/ui/popup/components/PresentationFinishedPopup"));
+const ResultsPublishedPopup = lazy(() => import("@/features/ui/popup/components/ResultsPublishedPopup"));
+const RoleChangedPopup = lazy(() => import("@/features/ui/popup/components/RoleChangedPopup"));
+const EventClosedPopup = lazy(() => import("@/features/ui/popup/components/EventClosedPopup"));
 
 // Já enfileirados nesta sessão: o catch-up (refetch ao focar) e o socket não repetem o mesmo popup.
 const claimed = new Set<string>();
@@ -215,7 +217,11 @@ const NotificationPopups: React.FC = () => {
 // Nada de popup antes do app estar pronto (mesmo gate do EventProgressToastController).
 const NotificationPopupController: React.FC = () => {
   const appReady = useAppReady();
-  return appReady ? <NotificationPopups /> : null;
+  return appReady ? (
+    <Suspense fallback={null}>
+      <NotificationPopups />
+    </Suspense>
+  ) : null;
 };
 
 export default NotificationPopupController;

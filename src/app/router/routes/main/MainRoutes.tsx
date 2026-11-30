@@ -1,9 +1,6 @@
 import { RouteObject } from "react-router-dom";
 import MainPaths from "@/shared/constants/paths/mainPaths";
-import { MainStructure } from "@/features/main/components/MainStructure";
 import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
-import DefaultStructure from "@/features/app/components/DefaultStructure";
-import SupportStructure from "@/features/app/components/SupportStructure";
 import PublicEventRoutes from "./PublicEventRoutes";
 import PublicProjectRoutes from "./PublicProjectRoutes";
 import PublicReportRoutes from "./PublicReportRoutes";
@@ -13,6 +10,12 @@ import DocumentationRoutes from "./DocumentationRoutes";
 import HelpRoutes from "./HelpRoutes";
 import LegalRoutes from "./LegalRoutes";
 import { lazy } from "react";
+
+const MainStructure = lazy(() =>
+  import("@/features/main/components/MainStructure").then((m) => ({ default: m.MainStructure })),
+);
+const DefaultStructure = lazy(() => import("@/features/app/components/DefaultStructure"));
+const SupportStructure = lazy(() => import("@/features/app/components/SupportStructure"));
 
 const MainPage = lazy(() => import("@/features/main/pages/MainPage"));
 const AboutPage = lazy(() => import("@/features/main/pages/AboutPage"));

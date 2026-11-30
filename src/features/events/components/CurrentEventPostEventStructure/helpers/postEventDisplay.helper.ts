@@ -1,6 +1,7 @@
 import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
 import type { EventLiveDashboardStats } from "@/features/events/types/event.live.types";
 import type { PostEventProjectCoverage, PostEventProjectFlag } from "@/features/events/types/event.postEvent.types";
+import { summarizeLiveWork } from "@/features/events/helpers/live/summarizeLiveWork";
 
 export type PostEventTone = "success" | "warning" | "danger" | "neutral" | "info";
 
@@ -22,27 +23,41 @@ export interface AttentionNotice {
   description: string;
 }
 
-// Leitura retrospectiva da cobertura das avaliações — o evento já terminou.
+// Realizadas (concluídas + grupo não compareceu) sobre o previsto — a mesma conta no banner, no KPI e no progresso.
+export const postEventDoneShare = (dashboard: EventLiveDashboardStats) => {
+  const { doneCount, missedCount } = summarizeLiveWork(dashboard);
+  return { done: doneCount, missing: missedCount, total: dashboard.totalScheduledEvaluations, pct: percentOf(doneCount, dashboard.totalScheduledEvaluations) };
+};
+
+// "31 com nota e 1 em que o grupo não compareceu" — só quando houve ausência.
+const describeDone = (dashboard: EventLiveDashboardStats) =>
+  dashboard.noShowCount > 0
+    ? `${dashboard.completedCount} com nota e ${dashboard.noShowCount} em que o grupo não compareceu`
+    : null;
+
+// Leitura retrospectiva da cobertura das avaliações — o evento já terminou. "Grupo não compareceu" é avaliação
+// realizada (sem nota), não falta: só não avaliada / vaga sem avaliador viram ponto de atenção.
 export const buildAttentionNotice = (dashboard: EventLiveDashboardStats): AttentionNotice => {
-  const { totalScheduledEvaluations: total, completedCount: done } = dashboard;
-  const missing = total - done;
-  const pct = percentOf(done, total);
+  const { done, missing, total, pct } = postEventDoneShare(dashboard);
+  const breakdown = describeDone(dashboard);
 
   if (total === 0) {
     return { tone: "neutral", eyebrow: "Resumo", title: "Nenhuma avaliação foi agendada", description: "O evento não teve avaliações previstas." };
   }
-  if (done === total) {
+  if (missing === 0) {
     return {
       tone: "success",
       eyebrow: "Tudo certo",
-      title: "Todas as avaliações foram concluídas",
-      description: `As ${total} avaliações previstas foram realizadas.`,
+      title: "Todas as avaliações foram realizadas",
+      description: breakdown
+        ? `As ${total} avaliações previstas foram realizadas: ${breakdown}.`
+        : `As ${total} avaliações previstas foram concluídas.`,
     };
   }
-  const description = `${done} de ${total} avaliações foram concluídas. ${missing} ${missing === 1 ? "avaliação prevista ainda não foi realizada" : "avaliações previstas ainda não foram realizadas"}.`;
-  if (done === 0) return { tone: "danger", eyebrow: "Ponto de atenção", title: "Nenhuma avaliação foi concluída", description };
-  if (pct < 40) return { tone: "danger", eyebrow: "Ponto de atenção", title: "Poucas avaliações foram concluídas", description };
-  return { tone: "warning", eyebrow: "Ponto de atenção", title: "Nem todas as avaliações foram concluídas", description };
+  const description = `${done} de ${total} avaliações foram realizadas${breakdown ? ` (${breakdown})` : ""}. ${missing} ${missing === 1 ? "avaliação prevista não foi realizada" : "avaliações previstas não foram realizadas"}.`;
+  if (done === 0) return { tone: "danger", eyebrow: "Ponto de atenção", title: "Nenhuma avaliação foi realizada", description };
+  if (pct < 40) return { tone: "danger", eyebrow: "Ponto de atenção", title: "Poucas avaliações foram realizadas", description };
+  return { tone: "warning", eyebrow: "Ponto de atenção", title: "Nem todas as avaliações foram realizadas", description };
 };
 
 export interface ProgressLegendItem {
@@ -63,13 +78,17 @@ export const buildProgressLegend = (dashboard: EventLiveDashboardStats): Progres
   { key: "noShow", label: "Grupo não compareceu", value: dashboard.noShowCount, tone: "danger" },
 ];
 
-// Dica abaixo do progresso: o que ficou sem avaliação e o efeito na nota.
+// Dica abaixo do progresso: o que ficou sem nota (não realizada ou grupo ausente) e o efeito na nota do projeto.
 export const buildProgressHint = (dashboard: EventLiveDashboardStats): string | null => {
-  const notDone = notEvaluatedOf(dashboard) + dashboard.noShowCount;
-  if (notDone > 0) {
-    return `${notDone} ${notDone === 1 ? "avaliação não foi realizada" : "avaliações não foram realizadas"}. Os projetos afetados podem ficar sem nota ou com nota parcial.`;
-  }
-  return null;
+  const { missing } = postEventDoneShare(dashboard);
+  const parts = [
+    missing > 0 ? `${missing} ${missing === 1 ? "avaliação não foi realizada" : "avaliações não foram realizadas"}` : null,
+    dashboard.noShowCount > 0
+      ? `${dashboard.noShowCount} ${dashboard.noShowCount === 1 ? "ficou" : "ficaram"} sem nota porque o grupo não compareceu`
+      : null,
+  ].filter((part): part is string => part !== null);
+  if (parts.length === 0) return null;
+  return `${parts.join("; ")}. Os projetos afetados podem ficar sem nota ou com nota parcial.`;
 };
 
 // Evento encerrado: qualquer estado aberto (resíduo) aparece como "Não avaliada".

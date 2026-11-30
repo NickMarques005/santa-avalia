@@ -45,7 +45,7 @@ const SectionTitle = ({ lead, highlight, as: Tag = "h2", align = "start", reveal
     if (reveal === "convert") {
       return (
         <span className={styles.inner}>
-          <span className={styles.gradient}>{highlight}</span>
+          <span className={`${styles.gradient} ${styles.convertTo}`}>{highlight}</span>
           <span className={styles.convertFrom} aria-hidden>
             {highlight}
           </span>

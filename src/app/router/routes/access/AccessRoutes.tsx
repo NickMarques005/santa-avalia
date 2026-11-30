@@ -1,10 +1,12 @@
+import { lazy } from "react";
 import { RouteObject } from "react-router-dom";
-import AwaitingApprovalPage from "@/features/access/pages/AwaitingApprovalPage";
 import AccessPaths from "@/shared/constants/paths/accessPaths";
-import AccessStructure from "@/features/access/components/AccessStructure/AccessStructure";
-import ReactivationRequestPage from "@/features/access/pages/ReactivationRequestPage";
 import { ReactivationRequestGuard } from "../protected/ReactivationRequestGuard";
-import ReactivationConfirmPage from "@/features/access/pages/ReactivationConfirmPage";
+
+const AwaitingApprovalPage = lazy(() => import("@/features/access/pages/AwaitingApprovalPage"));
+const AccessStructure = lazy(() => import("@/features/access/components/AccessStructure/AccessStructure"));
+const ReactivationRequestPage = lazy(() => import("@/features/access/pages/ReactivationRequestPage"));
+const ReactivationConfirmPage = lazy(() => import("@/features/access/pages/ReactivationConfirmPage"));
 
 const AccessRoutes: RouteObject[] = [
   {

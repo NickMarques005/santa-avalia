@@ -31,8 +31,8 @@ const PostEventParticipationSection: React.FC<PostEventParticipationSectionProps
       variant="plain"
       headerRight={
         <span className={styles.summary}>
-          {participation.completed} {participation.completed === 1 ? "concluída" : "concluídas"} ·{" "}
-          {participation.notCompleted} {participation.notCompleted === 1 ? "não concluída" : "não concluídas"}
+          {participation.completed} {participation.completed === 1 ? "realizada" : "realizadas"} ·{" "}
+          {participation.notCompleted} {participation.notCompleted === 1 ? "não realizada" : "não realizadas"}
         </span>
       }
     >

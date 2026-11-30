@@ -11,7 +11,7 @@ const LiveHeaderBackground: React.FC<LiveHeaderBackgroundProps> = ({ videoSrc })
     {videoSrc && (
       <div className={styles.videoStage}>
         <video className={styles.bgVideo} autoPlay muted loop playsInline>
-          <source src={videoSrc} type="video/webm" />
+          <source src={videoSrc} />
         </video>
       </div>
     )}

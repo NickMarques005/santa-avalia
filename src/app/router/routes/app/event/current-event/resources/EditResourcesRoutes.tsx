@@ -1,21 +1,23 @@
+import { lazy } from "react";
 import { Navigate, RouteObject } from "react-router-dom";
 import {
   CurrentEventResourceSubPaths,
   CurrentEventResourceDetailSubPaths,
 } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
-import EditOverviewResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditOverviewResourcePage";
-import EditProjectResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectResourcePage";
-import EditProjectFormLinksPage from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectFormLinksPage";
-import EditProjectFormLinkDetailPage from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectFormLinkDetailPage";
-import EditDisciplineResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditDisciplineResourcePage";
-import EditEventResourcesStructure from "@/features/events/components/EditEventResourcesStructure/EditEventResourcesStructure";
-import EditFormResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditFormResourcePage";
-import EditProjectDetailPage from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectDetailPage";
-import EditDisciplineDetailPage from "@/features/events/pages/edit/EditEventResourcesPages/EditDisciplineDetailPage";
-import EditFormDetailPage from "@/features/events/pages/edit/EditEventResourcesPages/EditFormDetailPage";
-import EditFormBinPage from "@/features/events/pages/edit/EditEventResourcesPages/EditFormBinPage";
-import EditReportResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage";
-import EditEvaluationResourcePage from "@/features/events/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage/EditEvaluationResourcePage";
+
+const EditOverviewResourcePage = lazy(() => import("@/features/events/pages/edit/EditEventResourcesPages/EditOverviewResourcePage"));
+const EditProjectResourcePage = lazy(() => import("@/features/events/pages/edit/EditEventResourcesPages/EditProjectResourcePage"));
+const EditProjectFormLinksPage = lazy(() => import("@/features/events/pages/edit/EditEventResourcesPages/EditProjectFormLinksPage"));
+const EditProjectFormLinkDetailPage = lazy(() => import("@/features/events/pages/edit/EditEventResourcesPages/EditProjectFormLinkDetailPage"));
+const EditDisciplineResourcePage = lazy(() => import("@/features/events/pages/edit/EditEventResourcesPages/EditDisciplineResourcePage"));
+const EditEventResourcesStructure = lazy(() => import("@/features/events/components/EditEventResourcesStructure/EditEventResourcesStructure"));
+const EditFormResourcePage = lazy(() => import("@/features/events/pages/edit/EditEventResourcesPages/EditFormResourcePage"));
+const EditProjectDetailPage = lazy(() => import("@/features/events/pages/edit/EditEventResourcesPages/EditProjectDetailPage"));
+const EditDisciplineDetailPage = lazy(() => import("@/features/events/pages/edit/EditEventResourcesPages/EditDisciplineDetailPage"));
+const EditFormDetailPage = lazy(() => import("@/features/events/pages/edit/EditEventResourcesPages/EditFormDetailPage"));
+const EditFormBinPage = lazy(() => import("@/features/events/pages/edit/EditEventResourcesPages/EditFormBinPage"));
+const EditReportResourcePage = lazy(() => import("@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage"));
+const EditEvaluationResourcePage = lazy(() => import("@/features/events/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage/EditEvaluationResourcePage"));
 
 const EditResourcesRoutes: RouteObject = {
   element: <EditEventResourcesStructure />,

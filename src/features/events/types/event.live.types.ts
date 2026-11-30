@@ -72,6 +72,8 @@ export interface EventLiveDashboardStats {
   openClosableCount?: number;
   // Projetos com algo por fazer (não iniciada, atrasada, em andamento ou vínculo aguardando).
   pendingProjectCount: number;
+  // Só as enviadas COM nota. Para "falta avaliação?" / progresso NÃO compare com o total: use `summarizeLiveWork`
+  // (grupo não compareceu é realizada sem nota e ficaria contada como faltando).
   completedCount: number;
   pendingCount: number;
   // Não iniciadas cuja sessão já terminou (atrasadas) — fora de pendingCount.

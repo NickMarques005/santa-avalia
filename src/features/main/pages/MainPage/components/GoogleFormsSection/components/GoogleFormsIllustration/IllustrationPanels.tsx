@@ -7,7 +7,7 @@ import LandingMascot from "../../../LandingMascot";
 const CHOICES = ["Excelente", "Bom", "Regular"];
 const SCALE = [1, 2, 3, 4, 5];
 
-const GOOGLE_FORMS_LOGO = images.form_images.illustrations.google_forms_logo_icon;
+const GOOGLE_FORMS_LOGO = images.form_images.icons.google_forms_logo_icon;
 const SANTA_AVALIA_LOGO = images.generic_images.logo.santaavalia_icon_default;
 
 type DivRef = RefObject<HTMLDivElement | null>;

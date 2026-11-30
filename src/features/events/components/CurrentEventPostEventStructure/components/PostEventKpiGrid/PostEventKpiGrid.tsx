@@ -23,6 +23,7 @@ import {
   formatScore,
   GLASS_AVATAR_PROPS,
   percentOf,
+  postEventDoneShare,
   type PostEventTone,
 } from "../../helpers/postEventDisplay.helper";
 import PostEventPill from "../PostEventPill";
@@ -62,24 +63,23 @@ const buildKpis = (
   const notCovered = projectCount - dashboard.evaluatedProjectCount;
   const engagement = overview?.engagement ?? null;
   const result = overview?.result ?? null;
-  const evaluationsPct = percentOf(
-    dashboard.completedCount,
-    dashboard.totalScheduledEvaluations,
-  );
+  const { done, pct: evaluationsPct } = postEventDoneShare(dashboard);
   const projectsPct = percentOf(dashboard.evaluatedProjectCount, projectCount);
 
   return [
     {
       key: "evaluations",
       icon: LuCheck,
-      label: "Avaliações concluídas",
-      value: String(dashboard.completedCount),
+      label: "Avaliações realizadas",
+      value: String(done),
       unit: `/ ${dashboard.totalScheduledEvaluations}`,
       pct: dashboard.totalScheduledEvaluations > 0 ? evaluationsPct : undefined,
       visual: { kind: "ring", pct: evaluationsPct },
       hint:
         dashboard.totalScheduledEvaluations > 0 && evaluationsPct === 100
-          ? "Todas as avaliações foram concluídas."
+          ? dashboard.noShowCount > 0
+            ? `Todas realizadas; ${dashboard.noShowCount} sem nota (grupo não compareceu).`
+            : "Todas as avaliações foram concluídas."
           : `${evaluationsPct}% das avaliações previstas.`,
     },
     {

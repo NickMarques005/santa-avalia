@@ -14,7 +14,7 @@ const FormSelectionHeader: React.FC<FormSelectionHeaderProps> = ({
 }) => {
   const { isMobileLargeDown, isMobileDown } = useResponsive();
 
-  const formBuilderIconSrc = images.form_images.illustrations.generic_form_icon;
+  const formBuilderIconSrc = images.form_images.icons.generic_form_icon;
   const searchInputPlaceholder = !isMobileDown
     ? "Pesquisar formulários"
     : "Pesquisar forms";

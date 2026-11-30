@@ -1,10 +1,12 @@
+import { lazy } from "react";
 import {  RouteObject } from "react-router-dom";
 import { BuildFormSubPaths } from "@/shared/constants/paths/app/form-builder/buildFormSubPaths";
-import FormBuilderWorkspaceStructure from "@/features/form-builder/components/FormBuilderWorkspaceStructure";
-import BuildFormMainPage from "@/features/form-builder/pages/BuildFormMainPage";
-import BuildFormTemplatesPage from "@/features/form-builder/pages/BuildFormTemplatesPage";
-import BuildFormSettingsPage from "@/features/form-builder/pages/BuildFormSettingsPage";
-import BuildFormRecentPage from "@/features/form-builder/pages/BuildFormRecentPage";
+
+const FormBuilderWorkspaceStructure = lazy(() => import("@/features/form-builder/components/FormBuilderWorkspaceStructure"));
+const BuildFormMainPage = lazy(() => import("@/features/form-builder/pages/BuildFormMainPage"));
+const BuildFormTemplatesPage = lazy(() => import("@/features/form-builder/pages/BuildFormTemplatesPage"));
+const BuildFormSettingsPage = lazy(() => import("@/features/form-builder/pages/BuildFormSettingsPage"));
+const BuildFormRecentPage = lazy(() => import("@/features/form-builder/pages/BuildFormRecentPage"));
 
 const BuilderWorkspaceRoutes: RouteObject = {
   element: <FormBuilderWorkspaceStructure />,

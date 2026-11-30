@@ -32,7 +32,7 @@ const FormViewMetaTrigger: FC<FormViewMetaTriggerProps> = ({
         <ProfileAvatar avatarImage={createdBy?.avatar} size={34} />
         <span className={styles.badge}>
           <img
-            src={images.form_images.illustrations.generic_form_icon}
+            src={images.form_images.icons.generic_form_icon}
             alt=""
             className={styles.badgeIcon}
           />

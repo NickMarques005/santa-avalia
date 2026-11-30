@@ -4,7 +4,8 @@ import {
   CompleteSettingsPaths,
   SettingsPaths,
 } from "@/shared/constants/paths/app/settings/settingsPaths";
-import SettingsStructure from "@/features/settings/components/SettingsStructure";
+
+const SettingsStructure = lazy(() => import("@/features/settings/components/SettingsStructure"));
 
 const ProfileSettingsPage = lazy(
   () =>

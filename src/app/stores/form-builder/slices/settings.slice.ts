@@ -1,6 +1,8 @@
 import { StateCreator } from "zustand";
 import type { SettingsActions, SettingsSlice } from "../types";
-import { get as lodashGet, set as lodashSet, cloneDeep } from "lodash";
+import lodashGet from "lodash/get";
+import lodashSet from "lodash/set";
+import cloneDeep from "lodash/cloneDeep";
 import {
   DEFAULT_FORM_SETTINGS,
   type FormSettings,

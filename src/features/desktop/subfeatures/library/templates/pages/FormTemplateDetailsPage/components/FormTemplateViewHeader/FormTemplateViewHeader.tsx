@@ -46,7 +46,7 @@ const FormTemplateViewHeader: FC<FormTemplateViewHeaderProps> = ({ template }) =
 
           <div className={styles.iconBlock}>
             <img
-              src={images.form_images.illustrations.generic_form_icon}
+              src={images.form_images.icons.generic_form_icon}
               alt="Ícone de template de formulário"
               className={styles.formTitleIcon}
               loading="lazy"

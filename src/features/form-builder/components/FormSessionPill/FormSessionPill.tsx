@@ -23,7 +23,7 @@ interface FormSessionPillProps {
 }
 
 const AVATAR_SIZE = 24;
-const { generic_form_icon } = images.form_images.illustrations;
+const { generic_form_icon } = images.form_images.icons;
 
 /**
  * Pill do form aberto — só apresentação; regra em useOpenFormSession, arraste no DraggableFloating.

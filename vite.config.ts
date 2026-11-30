@@ -45,6 +45,10 @@ export default defineConfig({
     },
     host: HOST,
     port: PORT,
+    // Transforma o grafo estático do entry ao subir o servidor, antes do primeiro acesso.
+    warmup: {
+      clientFiles: ["./src/main.tsx"],
+    },
     hmr: {
       protocol: "wss",
       host: HOST,
@@ -64,13 +68,12 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
+        // Compilador persistente do sass-embedded (Dart nativo, fora da thread do Vite): ~6x mais rápido
+        // que o `sass` JS nos ~1.700 .scss que recebem o additionalData abaixo.
+        api: "modern-compiler",
         additionalData: `
           @use "@shared-styles/config/style-global-config" as *;
         `,
-        includePaths: [
-          path.resolve(__dirname, "./src/shared/styles"),
-          path.resolve(__dirname, "./src/shared"),
-        ],
       },
     },
   },
@@ -92,12 +95,19 @@ export default defineConfig({
             return "vendor-react";
           }
 
-          // MUI X — pacotes mais pesados, separados para lazy loading
-          if (
-            id.includes("node_modules/@mui/x-data-grid/") ||
-            id.includes("node_modules/@mui/x-date-pickers/")
-          ) {
-            return "vendor-mui-x";
+          // MUI X — data grid e date pickers em chunks separados: o LocalizationProvider dos pickers
+          // fica no main.tsx (boot) e, juntos, arrastavam o data grid inteiro para a primeira tela.
+          if (id.includes("node_modules/@mui/x-data-grid/")) {
+            return "vendor-mui-x-grid";
+          }
+          if (id.includes("node_modules/@mui/x-date-pickers/")) {
+            return "vendor-mui-x-pickers";
+          }
+
+          // lodash — chunk próprio: o recharts também usa módulos internos dele e, sem isso, o Rollup os
+          // colocava em vendor-charts, que virava dependência do boot (o store do builder usa lodash/get).
+          if (id.includes("node_modules/lodash/")) {
+            return "vendor-lodash";
           }
 
           // MUI Core

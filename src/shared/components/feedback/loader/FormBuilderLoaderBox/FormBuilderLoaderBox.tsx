@@ -10,7 +10,7 @@ const FormBuilderLoaderBox: React.FC<FormBuilderLoaderBoxProps> = ({
   message = "Carregando formulário",
   showMessage = true,
 }) => {
-  const formBuilderIconSrc = images.form_images.illustrations.generic_form_icon;
+  const formBuilderIconSrc = images.form_images.icons.generic_form_icon;
 
   return (
     <div className={styles.loaderWrapper}>

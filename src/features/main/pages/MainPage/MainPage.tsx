@@ -41,23 +41,25 @@ const MainPage = () => {
       </div>
       <GlowOverlay />
 
-      <div className={styles.purposeWrapper}>
-        <Suspense fallback={null}>
+      {/* Um Suspense só para tudo abaixo do hero: enquanto o chunk carrega,
+          as seções seguintes não sobem para o lugar das que ainda faltam */}
+      <Suspense fallback={null}>
+        <div className={styles.purposeWrapper}>
           <PurposeSections />
-        </Suspense>
-      </div>
+        </div>
 
-      <div className={styles.highlightsWrapper}>
-        <EventDaySection />
-      </div>
+        <div className={styles.highlightsWrapper}>
+          <EventDaySection />
+        </div>
 
-      <div className={styles.resultsWrapper}>
-        <ResultsSection />
-      </div>
+        <div className={styles.resultsWrapper}>
+          <ResultsSection />
+        </div>
 
-      <div className={styles.ctaWrapper}>
-        <CTASection handleStartApp={handleStartApp} />
-      </div>
+        <div className={styles.ctaWrapper}>
+          <CTASection handleStartApp={handleStartApp} />
+        </div>
+      </Suspense>
     </div>
   );
 };

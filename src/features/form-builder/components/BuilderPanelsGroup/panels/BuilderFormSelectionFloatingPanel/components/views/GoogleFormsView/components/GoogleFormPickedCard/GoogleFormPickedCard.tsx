@@ -20,7 +20,7 @@ const GoogleFormPickedCard: React.FC<GoogleFormPickedCardProps> = ({
             <img src={thumbnailUrl} alt={name} className={styles.coverImage} />
           ) : (
             <img
-              src={images.form_images.illustrations.google_form_content_icon}
+              src={images.form_images.icons.google_form_content_icon}
               alt=""
               className={styles.fallbackImage}
             />

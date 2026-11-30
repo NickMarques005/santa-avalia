@@ -33,6 +33,7 @@ export interface PostEventEvaluatorProgress {
   name: string;
   avatarUrl: string | null;
   external: boolean;
+  // Realizadas: enviadas + grupo não compareceu (regra do backend, EVALUATION_DONE_STATUSES).
   completed: number;
   total: number;
 }

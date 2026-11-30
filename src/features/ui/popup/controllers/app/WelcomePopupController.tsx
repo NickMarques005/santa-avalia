@@ -1,7 +1,9 @@
-import React, { useCallback, useState } from "react";
+import React, { lazy, useCallback, useState } from "react";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useWelcomePopupBehavior } from "../../components/WelcomeUserPopup/hooks/useWelcomePopupBehavior";
-import WelcomeUserPopup from "../../components/WelcomeUserPopup/WelcomeUserPopup";
+import MountWhenOpened from "@/shared/components/utility/lazy/MountWhenOpened";
+
+const WelcomeUserPopup = lazy(() => import("../../components/WelcomeUserPopup/WelcomeUserPopup"));
 
 const WelcomePopupController: React.FC = () => {
   const { user } = useUser();
@@ -25,12 +27,14 @@ const WelcomePopupController: React.FC = () => {
   }, [markAsCompleted]);
 
   return (
-    <WelcomeUserPopup
-      isOpen={isOpen}
-      onClose={handleClose}
-      onComplete={handleComplete}
-      userRole={user?.role ?? null}
-    />
+    <MountWhenOpened isOpen={isOpen}>
+      <WelcomeUserPopup
+        isOpen={isOpen}
+        onClose={handleClose}
+        onComplete={handleComplete}
+        userRole={user?.role ?? null}
+      />
+    </MountWhenOpened>
   );
 };
 

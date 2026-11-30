@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import clsx from "clsx";
 import { BuilderEditableTextareaProps } from "./types";
-import styles from "./BuilderEditableTextarea.module.scss";
+import styles from "./BuilderEditableTextArea.module.scss";
 import AutoExpandTextarea from "@/shared/components/controls/textarea/AutoExpandTextArea";
 import { useFormContentFeature } from "@/features/form-builder/contexts/FormContentFeatureContext";
 import ValidationFeature from "../../_features/ValidationFeature";

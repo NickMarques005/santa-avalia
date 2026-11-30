@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import clsx from "clsx";
-import styles from "./AutoExpandTextarea.module.scss";
+import styles from "./AutoExpandTextArea.module.scss";
 import { AutoExpandTextareaProps } from "./types";
 
 const AutoExpandTextarea: React.FC<AutoExpandTextareaProps> = ({
